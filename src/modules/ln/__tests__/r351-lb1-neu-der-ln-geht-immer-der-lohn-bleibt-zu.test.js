@@ -23,9 +23,6 @@
 //  geschlossen — keine Lohnwirkung » (pas d'erreur, pas de « Danke! » muet).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { ABSCHLUSS_KEY } from "../../abschluss/repository.js";
@@ -36,7 +33,8 @@ import { lnLohnWirkungText, lnLohnMonatZu, ersterZuMonat } from "../lnMonatSperr
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = quelle();
-const LNM = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/components/LnManagementView.jsx"), "utf8");
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
+const LNM = lmvQuelle();
 
 // KW 40/2026 : lundi 28.09 → dimanche 04.10 ; jour 3 = jeudi 01.10.2026.
 const TAG = "28.09-04.10.26";

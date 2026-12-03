@@ -9,6 +9,7 @@ import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js";   // HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -69,17 +70,17 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <input type="file" className="kf-datei-wahl" accept="image/*,application/pdf" onChange={set("datei")} data-feld="datei" /></label>
         <FeldFehler x={fehlerVon("datei")} />
         <label className="lbl">{tt("Mitarbeiter")} *
-          <select className="inp" value={f.maId} onChange={set("maId")} data-feld="maId">
+          <JosanWahl className="inp" value={f.maId} onChange={set("maId")} data-feld="maId">
             <option value="">—</option>
             {mitarbeiter.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <FeldFehler x={fehlerVon("maId")} />
         <label className="lbl">{tt("Transaktion")} *
-          <select className="inp" value={f.transaktionId} onChange={set("transaktionId")} data-feld="transaktionId" disabled={ersetzen}>
+          <JosanWahl className="inp" value={f.transaktionId} onChange={set("transaktionId")} data-feld="transaktionId" disabled={ersetzen}>
             <option value="">—</option>
             {karten.filter((k) => k.transaktion && (!f.maId || (k.maId || k.transaktion.maId) === f.maId)).map((k) => (
               <option key={k.transaktion.id} value={k.transaktion.id}>{(k.nummer ? k.nummer + " · " : "") + (instantTag(k.transaktion.gesendetAm || k.transaktion.createdAt) || "") + " · " + euro(k.transaktion.betrag)}</option>))}   {/* M3 c3ox (29.11) : le JOUR DE BERLIN, celui que comparent la porte 901700 et plausibilitaet (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
-          </select></label>
+          </JosanWahl></label>
         <FeldFehler x={fehlerVon("transaktionId")} />
         <fieldset className="lbl" data-feld="eingang"><legend>{tt("Eingang über")} *</legend>
           {EINGANG.map(([v, l]) => (
@@ -219,11 +220,11 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
       <div className="sec-h"><span className="sec-n">🛈</span><span className="sec-t">{tt("Stellvertretend hochgeladene Belege")} ({liste.length})</span></div>
       <div className="sec-b">
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 150px", minWidth: 0 }}>{tt("Manager")}<select className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</select></label>
-          <label className="lbl" style={{ flex: "1 1 150px", minWidth: 0 }}>{tt("Mitarbeiter")}<select className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</select></label>
-          <label className="lbl" style={{ flex: "1 1 120px", minWidth: 0 }}>{tt("von")}<input className="inp" type="date" value={fl.von} onChange={set("von")} data-filter="von" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px", minWidth: 0 }}>{tt("bis")}<input className="inp" type="date" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px", minWidth: 0 }}>{tt("Abweichung")}<select className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></select></label>
+          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Manager")}<JosanWahl className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</JosanWahl></label>
+          <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Mitarbeiter")}<JosanWahl className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</JosanWahl></label>
+          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("von")}<input className="inp" type="date" value={fl.von} onChange={set("von")} data-filter="von" /></label>
+          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("bis")}<input className="inp" type="date" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
+          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("Abweichung")}<JosanWahl className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></JosanWahl></label>
         </div>
         {fehler && <div className="hint rot">{fehler}</div>}
         <div className="kf-liste">{liste.map((z) => {
@@ -235,20 +236,20 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
           const archiv = z.ersetzt_datei_ids || [];
           const ma = maName(z.mitarbeiter_id);
           return (
-          <div key={z.id} className="kf-item" data-zeile={z.id} style={{ overflowWrap: "anywhere", minWidth: 0 }}>
+          <div key={z.id} className="kf-item" data-zeile={z.id} style={{ overflowWrap: "anywhere" }}>
             <div className="kf-item-h" data-teil="kopf"><b>{tt({ hochladen: "Hochgeladen", ersetzen: "Ersetzt", entfernen: "Entfernt" }[z.aktion] || z.aktion)}</b>
               <span>· {new Date(z.am).toLocaleString("de-DE")}</span>
               <span data-teil="akteur" title={z.akteur || undefined}>· {konto || tt("unbekanntes Konto")}{rolle ? " (" + rolle + ")" : ""}</span>
               {z.abweichung && <span className="kf-chip rot">{tt("Abweichung")}</span>}</div>
-            <div className="kf-item-z" style={{ minWidth: 0 }}><span title={ma ? undefined : z.mitarbeiter_id}>{tt("Mitarbeiter")}: <b>{ma || tt("unbekannt")}</b></span>
+            <div className="kf-item-z"><span title={ma ? undefined : z.mitarbeiter_id}>{tt("Mitarbeiter")}: <b>{ma || tt("unbekannt")}</b></span>
               <span data-teil="transaktion" title={z.transaktion_id || undefined}>{tx ? tt("Transaktion") + ": " + tx : tt("Transaktion") + " " + kurzId(z.transaktion_id)}</span>
               <span>{tt("Eingang über")}: {tt(EINGANG_LABEL[z.eingang] || z.eingang)}{z.eingang_am ? " · " + datumDe(z.eingang_am) : ""}</span></div>
             <div className="hint" style={{ margin: 0 }}>{tt("Begründung")}: {z.begruendung}{z.abweichung_grund ? " · " + tt("Abweichung") + ": " + z.abweichung_grund : ""}</div>
-            {(z.datei_name || groesse) && <div className="hint" data-teil="datei" style={{ margin: 0, display: "flex", gap: 6, alignItems: "baseline", minWidth: 0 }}>
+            {(z.datei_name || groesse) && <div className="hint" data-teil="datei" style={{ margin: 0, display: "flex", gap: 6, alignItems: "baseline" }}>
               {z.datei_name && <span title={z.datei_name} style={{ ...ELLIPSE, flex: "0 1 auto" }}>{z.datei_name}</span>}
               {groesse && <span style={{ flex: "0 0 auto", whiteSpace: "nowrap" }}>{z.datei_name ? "· " : ""}{groesse}</span>}</div>}
             {archiv.length > 0 && <div className="hint" data-teil="archiv" style={{ margin: 0 }}>{archiv.length === 1 ? tt("Ersetzte Datei archiviert") : archiv.length + " " + tt("frühere Dateien archiviert")}</div>}
-            <details data-teil="pruefdetails" style={{ minWidth: 0, maxWidth: "100%", fontSize: "var(--fs-xs)" }}>
+            <details data-teil="pruefdetails" style={{ maxWidth: "100%", fontSize: "var(--fs-xs)" }}>
               <summary>{tt("Prüfdetails")}</summary>
               <div style={BRECHEN}>
                 {z.datei_name && <div>{tt("Datei")}: {z.datei_name}</div>}

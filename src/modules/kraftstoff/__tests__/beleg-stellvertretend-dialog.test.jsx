@@ -7,6 +7,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 const karte = {};
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => karte[d] === "an" }));
+// Wortlaut 459 (M13, 03.12) : les listes du dialogue passent par JosanWahl, qui ne rend ses lignes qu'à l'ouverture. Le
+// VRAI composant est rendu ; ses props sont gardées pour relire ses <option> exactement comme le natif les rendait.
+const W = vi.hoisted(() => ({ wahlen: [] }));
+vi.mock("../../gemeinsam/JosanWahl.jsx", async (orig) => {
+  const Echt = (await orig()).default;
+  const { createElement: ce } = await import("react");
+  return { default: (p) => { W.wahlen.push(p); return ce(Echt, p); } };
+});
 
 const { formularFehler, plausibilitaet, markeText, kontrolleFiltern, BELEG_STELLVERTRETEND_SCHALTER, betragZahl, belegStellvertretend } = await import("../belegStellvertretend.js");
 const { BelegStellvertretendDialog, StellvertretendZeile, StellvertretendMarke, StellvertretendKontrolle } = await import("../components/BelegStellvertretend.jsx");
@@ -44,6 +52,7 @@ describe("Dialog — champs obligatoires", () => {
     expect(formularFehler({ ...voll, ersetzenBestaetigt: true }, { ersetzen: true })).toEqual([]);
   });
   it("le dialogue montre chaque champ, les quatre canaux, et la plausibilité", () => {
+    W.wahlen.length = 0;
     const html = renderToStaticMarkup(<BelegStellvertretendDialog a={a} />);
     for (const feld of ["datei", "maId", "transaktionId", "eingang", "begruendung", "eingangAm", "belegDatum", "belegBetrag", "liter"])
       expect(html).toContain(`data-feld="${feld}"`);
@@ -52,8 +61,11 @@ describe("Dialog — champs obligatoires", () => {
     expect(html).toContain('data-plausi="mitarbeiter"');
     expect(html).toMatch(/accept="image\/\*,application\/pdf"/);
     // la transaction et le Mitarbeiter viennent préremplis de la carte
-    expect(html).toMatch(/<option value="ma-a" selected="">Probe Fahrer<\/option>/);
-    expect(html).toMatch(/<option value="tx-a" selected="">/);
+    expect(html).not.toContain("<select");   // Wortlaut 459
+    const optionen = W.wahlen.filter((p) => p["data-feld"] === "maId" || p["data-feld"] === "transaktionId")
+      .map((p) => renderToStaticMarkup(<select value={p.value} onChange={() => {}}>{p.children}</select>)).join("");
+    expect(optionen).toMatch(/<option value="ma-a" selected="">Probe Fahrer<\/option>/);
+    expect(optionen).toMatch(/<option value="tx-a" selected="">/);
   });
 });
 

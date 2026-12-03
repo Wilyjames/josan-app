@@ -2,7 +2,8 @@
 // (hooks.js reSetzen → lnMonatVerriegeltFuer) refusait APRÈS le clic. Le bouton lit le même mois, avant.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-const V = readFileSync(new URL("../components/LnManagementView.jsx", import.meta.url), "utf8");
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
+const V = lmvQuelle();
 const H = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
 const R = readFileSync(new URL("../managementRepository.js", import.meta.url), "utf8");
 describe("RE setzen : le mois clos, avant le clic", () => {

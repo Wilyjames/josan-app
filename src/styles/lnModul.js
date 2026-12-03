@@ -124,4 +124,49 @@ export const LN_MODUL_CSS = `
   .ln-mgmt[data-anker="ln"] .seg2.ln-reiter>button{padding:9px 10px 11px;font-size:var(--fs-sm)}
   .ln-mgmt[data-anker="ln"]>.plan-toolbar>.btn-dark{margin-left:0}
 }
+/* M9 (03.12) LN-STRUKTUR D — sous AN de ln:struktur_1203 seulement : ces classes et attributs (ln-struktur-*, ln-contact-zu,
+   data-ln-zone) ne sont rendus que par LnStrukturKopf / LnStrukturSicht. Jetons seuls ; ni fixed, ni sticky, ni z-index, ni
+   transform ; cibles ≥ 44 px ; 390 px sans débordement. */
+.ln-mgmt[data-anker="ln"] .ln-struktur-gruppe{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-gruppe-t{margin:4px 0 0;font-size:var(--fs-md);font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile{border:1px solid color-mix(in srgb,var(--tinte) 10%,transparent);border-radius:12px;background:var(--flaeche);min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:var(--tap,44px);padding:8px 12px;cursor:pointer;overflow-wrap:anywhere}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary:focus-visible,.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--tinte) 8%,transparent)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>.ln-card{margin:8px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr-ic{margin-left:auto;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr{margin:8px 0;border:1px solid color-mix(in srgb,var(--tinte) 10%,transparent);border-radius:12px;background:var(--flaeche)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary{display:flex;align-items:center;min-height:var(--tap,44px);padding:0 12px;cursor:pointer}
+.ln-mgmt[data-anker="ln"] .ln-struktur-box{margin:0 0 12px;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage>.wchip{min-height:var(--tap,44px);padding:0 14px;cursor:pointer;font:inherit}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage>.wchip.on{background:var(--akzent-weich)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage>.ln-card{flex:1 1 100%;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-contact-zu{display:inline-block;margin-left:6px}
+.ln-mgmt[data-anker="ln"] .ln-contact-zu>summary{display:inline-flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
+.ln-mgmt[data-anker="ln"] .ln-contact-zu[open]>a{display:inline-flex;align-items:center;min-height:var(--tap,44px);margin-right:10px}
+/* C-3 (03.12) : l'en-tête et la barre de CHAQUE module (ModulKopf + ModulBereiche, leur feuille d'origine) ; ici seulement
+   leur rang dans la colonne de l'écran LN (qui range ses blocs par order) : en-tête, barre, recherche, seconde ligne, contenu */
+.ln-mgmt[data-anker="ln"]>.mod-kopf{order:-6}
+.ln-mgmt[data-anker="ln"]>.mod-bereiche{order:-5}
+.shell .content .ln-mgmt[data-anker="ln"]>.mod-kopf+.mod-bereiche{--sz-luecke:14px}   /* la colonne LN espace de 14 px (et non 12) : la barre se colle à l'en-tête, sans filet */
+.ln-mgmt[data-anker="ln"] .plan-toolbar[data-ln-zone]>.ln-struktur-hinweis{align-self:center;margin-left:auto;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .sec-act>[data-anker="ln.kopf-anmahnen"]{min-height:var(--tap,44px)}
+.ln-mgmt[data-anker="ln"] .plan-toolbar[data-ln-zone] .ln-reiter>button{min-height:var(--tap,44px)}
+/* M9 (03.12) LN-STRUKTUR C-2 — sous AN seulement (classes rendues par LnSec / BoxKarte sous ln:struktur_1203) : l'aide sur une
+   ligne + « ⓘ » ; dans « Fehlend », l'encart Vorschlag en une ligne, « Zuordnen … » et « ⓘ » repliés. */
+.ln-mgmt[data-anker="ln"] .ln-struktur-sub{display:flex;align-items:center;gap:4px;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-sub-kurz{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info{flex:0 0 auto;min-width:var(--tap,44px);min-height:var(--tap,44px);border:0;background:none;cursor:pointer;font:inherit;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info[aria-expanded="true"]{color:var(--akzent)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-vorschlag-z{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-vorschlag-z>.btn-mini{min-height:var(--tap,44px)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zuordnen>summary{display:inline-flex;align-items:center;min-height:var(--tap,44px);cursor:pointer;list-style:none}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zuordnen>summary::-webkit-details-marker{display:none}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter{align-items:center}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>details[open]{flex:1 1 100%}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>details>.rowbtns,.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>details>.fns{margin-top:6px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info-zu>summary{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap,44px);min-height:var(--tap,44px);cursor:pointer;list-style:none;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-info-zu>summary::-webkit-details-marker{display:none}
+.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>.btn-mini,.ln-mgmt[data-anker="ln"] .ln-struktur-weiter>.linkbtn{min-height:var(--tap,44px)}
 `;

@@ -13,3 +13,15 @@
    de cible tactile (`.shell:not(#tel-tablet) .main :is(…input…)`, min-width:var(--tap), 1,3,1), qui reste à 44 px.
    ============================================================ */
 .modal input[type=file].kf-datei-wahl{max-width:100%;box-sizing:border-box}
+
+/* ============================================================
+   M9 (03.12.2026) — KONTROLLE « Stellvertretend hochgeladene Belege » : le `min-width:0` qui laisse rétrécir les
+   filtres, la carte et ses lignes au téléphone passe du JSX (neuf `style={{ minWidth: 0 }}`, rouge du banc
+   agenten-responsive-planung (b)) à cette feuille. Même effet, même portée : la seule section
+   data-anker="kraftstoff.beleg-stellvertretend-kontrolle" — aucun autre écran ne bouge, styles.js n'est pas touché.
+   ============================================================ */
+[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] .sec-b>div>label.lbl,
+[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] .kf-item[data-zeile],
+[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] .kf-item-z,
+[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] .hint[data-teil="datei"],
+[data-anker="kraftstoff.beleg-stellvertretend-kontrolle"] details[data-teil="pruefdetails"]{min-width:0}

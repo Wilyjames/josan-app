@@ -38,6 +38,7 @@ import { mapStatus, lnRecAkzeptiert, LN_AKZEPTIERT_ST } from "../logic.js";
 import { boxKey } from "../management.js";
 import { lnManagementRepository } from "../managementRepository.js";
 import LnManagementView from "../components/LnManagementView.jsx";
+import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
@@ -92,7 +93,7 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
   });
 
   it("Nach Tag : les deux boutons de reprise sont gardés par le rec, pas par la peinture", () => {
-    const VIEW = lies("modules/ln/components/LnManagementView.jsx");
+    const VIEW = lmvQuelle();
     expect(VIEW).toContain("zurueckZiel !== e.key && lnRecAkzeptiert(e.rec) &&");
     expect(VIEW).toContain('entkZiel !== e.key && !!e.rec && e.rec.st === "geprueft" &&');
   });
