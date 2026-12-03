@@ -22,7 +22,8 @@ import { projekteRepository } from "../repository.js";
 import { schreibGeste } from "../eingabe.js";
 import { nachtragNaechste } from "../nachtrag.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
-import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto } from "../nachtragModell.js";
+import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer } from "../nachtragModell.js";
+import { LnErfassen, LnRechnungNrFeld, RechnungsSchluesselFeld } from "./LvLosePanel.jsx";   // revue M3 (M2) : les saisies de LosBlock, réutilisées
 import { lvRechnungenLesen, lvImportieren, fuerSchirm, modellNachtraege } from "../nachtragModellSchirm.js";
 import TrackerCockpit from "./TrackerCockpit.jsx";
 import TrackerAlarm from "./TrackerAlarm.jsx";
@@ -72,14 +73,14 @@ function Uebersicht({ stand, projekt }) {
   return (
     <div style={{ overflowX: "auto" }}>
       <table className="tbl" data-testid="nm-uebersicht"><thead><tr>
-        <th>{tt("Los")}</th><th className="r">{tt("Entwürfe")}</th><th className="r">{tt("beantragt offen (Anz.)")}</th><th className="r">{tt("davon überfällig")}</th>
+        <th>{tt("Los")}</th><th className="r">{tt("Entwürfe")}</th><th className="r">{tt("beantragt offen (Anz.)")}</th><th className="r">{tt("davon überfällig")}</th><th className="r">{tt("ohne Position")}</th>
         <th className="r">{tt("genehmigt (Anz.)")}</th><th className="r">{tt("abgelehnt (Anz.)")}</th>
         <th className="r">{tt("Beantragt offen netto")}</th><th className="r">{tt("Genehmigt netto")}</th><th className="r">{tt("Genehmigt brutto")}</th>
       </tr></thead><tbody>
         {stand.lose.map((t) => (
           <tr key={t.losId} data-testid={`nm-uebersicht-${t.losId}`}>
             <td>{name(t)}</td><td className="r tnum">{t.kpi.entwuerfe}</td><td className="r tnum">{t.kpi.beantragtOffen}</td>
-            <td className={"r tnum" + (t.kpi.ueberfaellig > 0 ? " trk-rot" : "")}>{t.kpi.ueberfaellig}</td>
+            <td className={"r tnum" + (t.kpi.ueberfaellig > 0 ? " trk-rot" : "")}>{t.kpi.ueberfaellig}</td><td className={"r tnum" + (t.kpi.ohnePosition > 0 ? " trk-rot" : "")}>{t.kpi.ohnePosition}</td>
             <td className="r tnum">{t.kpi.genehmigt}</td><td className="r tnum">{t.kpi.abgelehnt}</td>
             <td className="r tnum">{ctEuro(t.kpi.beantragtOffenCt)}</td><td className="r tnum">{ctEuro(t.kpi.genehmigtCt)}</td><td className="r tnum">{ctEuro(t.kpi.genehmigtBruttoCt)}</td>
           </tr>))}
@@ -101,7 +102,7 @@ function Register({ stand, projekt }) {
       </tr></thead><tbody>
         {stand.register.map((z) => (
           <tr key={z.schluessel} data-testid="nm-register-zeile" data-status={z.status}>
-            <td className="tnum">{z.ntNr}</td><td>{name(z.losId)}</td><td className="tnum">{z.position}</td><td>{z.kurztext}</td>
+            <td className="tnum">{z.ntNr}</td><td>{name(z.losId)}</td><td className="tnum">{z.ohnePosition ? <span className="kf-chip rot" data-testid="nm-ohne-position">⚠ {tt("ohne Position")}</span> : z.position}</td><td>{z.kurztext}</td>
             <td className="r tnum">{euro(z.preis)}<div className="fns" data-testid="nm-preis-art">{tt(z.preisFix ? "fest (beim Beantragen)" : "LV-Preis (vorläufig)")}</div></td>
             <td className="r tnum">{menge(z.mengeBeantragt)}</td><td className="r tnum">{ctEuro(z.betragBeantragtCt)}</td><td className="tnum">{tag(z.beantragtAm)}</td>
             <td><span className={"kf-chip " + (STATUS_CHIP[z.status] || "grau")}>{tt(z.status)}</span>
@@ -134,6 +135,10 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const ok = stand && !stand.fehler;
   const lose = ok ? stand.lose : [];
   const kurz = (t) => `Los ${t.code}`;
+  const losVon = (n) => (projekt.lose || []).find((l) => l && `lv:${l.id}` === clean(n && n.ref)) || null;   // D11 : le Los dont le LV fige le prix
+  const onLos = (id) => (fn) => speichern((p) => ({ lose: (p.lose || []).map((l) => (l && l.id === id ? fn(l) : l)) }));
+  // revue M3 (9) : un NT encore en cours (Entwurf ou Beantragt) pour ce Los → avertissement, SANS blocage.
+  const laufendFuer = (losId) => (losId ? alle.filter((x) => x && clean(x.ref) === `lv:${losId}` && ["erfasst", "pruefung", "eingereicht"].includes(x.status)) : []);
   // Le montant d'un Nachtrag = celui du MODÈLE (Σ des lignes du registre : genehmigt s'il l'est, sinon beantragt, au prix figé D11), jamais `n.betrag` saisi à part.
   const betragModell = (n) => euro(((ok && stand.register) || []).filter((z) => z.nachtragId === n.id).reduce((s, z) => s + (z.status === MODELL_STATUS.GENEHMIGT ? z.betragGenehmigtCt : z.betragBeantragtCt), 0) / 100);
 
@@ -159,7 +164,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
     try {
       for (let i = 0; i < g.schritte.length; i++) {
         const s = g.schritte[i], letzter = i === g.schritte.length - 1;
-        await projekteRepository.nachtragStatus(n.id, s, akteur, letzter ? notiz : "", { istGf, ...(s === "genehmigt" && mengenGenehmigt ? { mengenGenehmigt } : {}) });
+        await projekteRepository.nachtragStatus(n.id, s, akteur, letzter ? notiz : "", { istGf, ...(s === "genehmigt" && mengenGenehmigt ? { mengenGenehmigt } : {}), ...(s === "eingereicht" ? { preiseFix: preiseFixFuer(n, losVon(n)) } : {}) });
       }
       melde(`${tt("Gespeichert ✓")} · ${ntNr} → ${tt(g.nach)}`);
       setGrund((x) => ({ ...x, [n.id]: "" })); setMengen((x) => ({ ...x, [n.id]: undefined }));
@@ -175,7 +180,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
     const { ntNr, ...eintrag } = neu; void ntNr;
     const n = await projekteRepository.nachtragErfassen({ ...eintrag, nrKunde, clientRequestId: crid }, akteur);
     const weg = modellSchritte(n.status).find((g) => g.nach === MODELL_STATUS.BEANTRAGT);
-    for (const s of (weg ? weg.schritte : [])) await projekteRepository.nachtragStatus(n.id, s, akteur, "", { istGf });
+    for (const s of (weg ? weg.schritte : [])) await projekteRepository.nachtragStatus(n.id, s, akteur, "", { istGf, ...(s === "eingereicht" ? { preiseFix: preiseFixFuer(n, los) } : {}) });
     return n;
   };
   const nrVorschau = (losId, gespeichert) => {
@@ -209,8 +214,9 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
         {ok && ansicht === "cockpit" && <>
           <TrackerCockpit projekt={projekt} stand={stand} bloecke={lose.map((t) => t.alarm)} onLos={(id) => setAnsicht(`los:${id}`)} />
           <div className="fns" data-testid="nm-cockpit-register">
-            {tt("Nachträge")}: {tt("Entwürfe")} {c.entwuerfe} · {tt("beantragt offen")} {c.beantragtOffen} · <span className={c.ueberfaellig > 0 ? "trk-rot" : undefined} data-testid="nm-cockpit-ueberfaellig">{tt("überfällig")} (&gt; {stand.param.nachfassenTage} {tt("Tage")}) {c.ueberfaellig}</span> · {tt("genehmigt")} {c.genehmigt} · {tt("abgelehnt")} {c.abgelehnt}
+            {tt("Nachträge")}: {tt("Entwürfe")} {c.entwuerfe} · {tt("beantragt offen")} {c.beantragtOffen} · <span className={c.ueberfaellig > 0 ? "trk-rot" : undefined} data-testid="nm-cockpit-ueberfaellig">{tt("überfällig")} (&gt; {stand.param.nachfassenTage} {tt("Tage")}) {c.ueberfaellig}</span> · {tt("genehmigt")} {c.genehmigt} · {tt("abgelehnt")} {c.abgelehnt}{c.ohnePosition > 0 && <> · <span className="trk-rot" data-testid="nm-cockpit-ohne-position">⚠ {tt("ohne Position")} {c.ohnePosition}</span></>}
           </div>
+          <div className="fns" data-testid="nm-cockpit-ln-abweichung">{tt("Bezahlt = Rechnungen brutto ÷ (1 + MwSt.)")} · {tt("LN-Wert × Preis − Rechnung netto (Information)")}: {c.lnWertAbweichungCt > 0 ? "+" : ""}{ctEuro(c.lnWertAbweichungCt)}{c.bezahltZukunft > 0 && <> · <span className="trk-ocker" data-testid="nm-cockpit-zukunft">⚠ {tt("Zahlungsdatum in der Zukunft")}: {c.bezahltZukunft}</span></>}</div>
           {dbAbw.length > 0 && <div className="fns" data-testid="nm-cockpit-budget-db">{tt("Budget DB (Information)")}: {dbAbw.map((t) => `${kurz(t)} ${ctEuro(t.kpi.budgetDbCt)} (${tt("Abweichung")} ${t.kpi.budgetDbAbweichungCt > 0 ? "+" : ""}${ctEuro(t.kpi.budgetDbAbweichungCt)})`).join(" · ")}</div>}
         </>}
 
@@ -251,8 +257,9 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
           </ul>}
         </div>}
 
+        {ok && ansicht === "antrag" && lose.length > 0 && laufendFuer(antragLos || lose[0].losId).length > 0 && <div className="hint" role="status" data-testid="nm-antrag-laeuft">⚠ {tt("Für dieses Los läuft bereits ein Nachtrag")}: {laufendFuer(antragLos || lose[0].losId).map((x) => { const e = eintraege.find((y) => y.n.id === x.id); return `${e ? e.ntNr : clean(x.nr)} (${tt(MODELL_STATUS[x.status === "eingereicht" ? "BEANTRAGT" : "ENTWURF"])})`; }).join(", ")} — {tt("nachfassen oder trotzdem einen neuen beantragen")}.</div>}
         {ok && ansicht === "antrag" && (lose.length
-          ? <TrackerAntrag key={antragLos || "erst"} projekt={projekt} losId={antragLos || ""} param={stand.param}
+          ? <TrackerAntrag key={antragLos || "erst"} onLos={setAntragLos} projekt={projekt} losId={antragLos || ""} param={stand.param}
             lose={(projekt.lose || []).filter(Boolean).map((los) => ({ los, losT: lose.find((x) => x.losId === los.id) })).filter((x) => x.losT)}
             nachtraege={alle} akteur={akteur} darf={darfNachtrag} toast={toast} onGeaendert={() => q.refetch && q.refetch()}
             onUebernehmen={uebernehmen} nrVorschau={nrVorschau} />
@@ -262,6 +269,14 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
           <div key={t.losId} data-testid={`nm-los-${t.losId}`}>
             {(t.bestellNr || (t.zeitraum && t.zeitraum.von)) && <div className="fns">{t.bestellNr ? `${tt("Bestell-Nr.")} ${t.bestellNr}` : ""}{t.bestellNr && t.zeitraum && t.zeitraum.von ? " · " : ""}{t.zeitraum && t.zeitraum.von ? `${tt("Zeitraum")} ${tag(t.zeitraum.von)} – ${tag(t.zeitraum.bis)}` : ""}</div>}
             <TrackerLos los={(projekt.lose || []).find((l) => l && l.id === t.losId) || {}} t={t} rang={i} param={stand.param} darf={darf} onSpeichern={speichern} />
+            {t.ln.some((x) => x.bezahltZukunft) && <div className="hint" data-testid="nm-zahlung-zukunft">⚠ {tt("Zahlungsdatum in der Zukunft")}: {t.ln.filter((x) => x.bezahltZukunft).map((x) => `${x.ln || x.rechnungNr} (${tag(x.bezahltAm)})`).join(", ")} — {tt("zählt als bezahlt, wie im Modell")}</div>}
+            {darf && (() => { const appLos = (projekt.lose || []).find((l) => l && l.id === t.losId) || {}; const ohneRe = (appLos.abrufe || []).map((a, j) => [a, j]).filter(([a]) => a && !a.rechnungNr); return (
+              <div data-testid="nm-ln-erfassung">
+                {ohneRe.length > 0 && <ul className="kf-liste pj-abstand" data-testid="nm-ohne-rechnung">{ohneRe.map(([a, j]) => (
+                  <li key={j} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}><b>{a.ln || `LN ${j + 1}`}</b><span className="fns">{tt("ohne Rechnung")}</span><LnRechnungNrFeld a={a} i={j} onLos={onLos(t.losId)} /></li>))}</ul>}
+                <RechnungsSchluesselFeld losId={t.losId} schluessel={appLos.rechnungsSchluessel} onLos={onLos(t.losId)} />
+                <LnErfassen los={{ positionen: (appLos.positionen || []).filter(Boolean) }} onSpeichern={(abruf) => onLos(t.losId)((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />
+              </div>); })()}
           </div>))}
 
         {ok && ansicht === "lv" && <>

@@ -144,6 +144,26 @@ describe("③ clé AN + drapeau : les vues du modèle", () => {
     expect(ids.length).toBeGreaterThan(0); expect(new Set(ids).size).toBe(ids.length);
     expect(vue("nachtraege")).not.toContain('data-testid="nm-mehr"');
   });
+  it("revue M3 (9) : NT-Antrag — un NT en cours pour le Los → avertissement, le formulaire reste (pas de blocage)", () => {
+    const html = vue("antrag");
+    expect(html).toContain('data-testid="nm-antrag-laeuft"'); expect(html).toContain("NT-010-001"); expect(html).toContain('data-testid="nt-antrag-register"');
+    const ohne = rendre(modellProjekt(), { ansichtStart: "antrag" }, daten([]));
+    expect(ohne).not.toContain("nm-antrag-laeuft");
+  });
+  it("revue M3 (M2) : onglet Los — saisie LN, Rechnungs-Nr. des LN sans facture, Rechnungsschlüssel (composants de LosBlock)", () => {
+    const html = vue("los:los_010");
+    expect(html).toContain('data-testid="nm-ln-erfassung"'); expect(html).toContain('data-testid="lv-ln-erfassen"');
+    expect(html).toContain("Rechnungen erkennen an"); expect(html).toContain('aria-label="Rechnungs-Nr. 010-4"');
+  });
+  it("revue M3 (7) : un NT sans position est visible « ⚠ ohne Position » et compté à part", () => {
+    const nt = [...register(), { id: "NT-07", projektId: "p-t51", nr: "NT-07", ref: "lv:los_012", status: "erfasst", betreff: "Pauschale (erfunden)", betrag: 100, positionen: [] }];
+    const html = rendre(modellProjekt(), { ansichtStart: "nachtraege" }, daten(nt));
+    expect(html).toContain('data-testid="nm-ohne-position"'); expect(html).toContain("Pauschale (erfunden)");
+    expect(rendre(modellProjekt(), { ansichtStart: "cockpit" }, daten(nt))).toContain('data-testid="nm-cockpit-ohne-position"');
+  });
+  it("revue M3 (M1/5) : Cockpit — payé = factures nettes, écart LN × prix − facture en information", () => {
+    expect(vue("cockpit")).toContain('data-testid="nm-cockpit-ln-abweichung"');
+  });
   it("un calcul qui jette : message, l'écran ne tombe pas", () => {
     const html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><NachtragModellPanel projekt={{ ...modellProjekt(), lose: [null, { get id() { throw new Error("kaputt (erfunden)"); } }] }} /></QueryClientProvider>);
     expect(html).toContain('data-testid="nm-rechenfehler"');

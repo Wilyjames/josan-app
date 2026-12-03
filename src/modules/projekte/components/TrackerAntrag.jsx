@@ -27,7 +27,7 @@ const menge = (x) => (x == null || !Number.isFinite(+x) ? "–" : String(Math.ro
  * @param nachtraege les Nachträge (pour retrouver celui de ce formulaire, une fois enregistré)
  */
 export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, losId = "", param = null, nachtraege = null,
-  akteur = null, darf = false, toast = null, onSchliessen = null, onGeaendert = null, onUebernehmen = null, nrVorschau = null }) {
+  akteur = null, darf = false, toast = null, onSchliessen = null, onGeaendert = null, onUebernehmen = null, nrVorschau = null, onLos = null }) {   // onLos(id) optionnel : le Los choisi remonte (avertissement du modèle)
   // M11 (NACHTRAG-MODELL-1203, D10) : `onUebernehmen({ antrag, los, nrKunde, crid })` (optionnel) écrit le Nachtrag à la place
   // du nachtragErfassen d'ici et rend le Nachtrag ; `nrVorschau(losId, gespeichert)` (optionnel) = le n° NT-<Los>-NNN affiché.
   const projekt = pP && typeof pP === "object" ? pP : {};   // peint à vide sans contrat (banc audit-schirm-rendu)
@@ -38,7 +38,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
   const [crid] = useState(() => "ntantrag-" + uid());          // un geste = un Nachtrag (double clic, file)
   const [gespeichertId, setGespeichertId] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const losWechseln = (id) => { setWahl(id); setEingaben({}); setGespeichertId(null); };   // D4 : changer de Los vide la saisie
+  const losWechseln = (id) => { setWahl(id); setEingaben({}); setGespeichertId(null); if (typeof onLos === "function") onLos(id); };   // D4 : changer de Los vide la saisie
 
   const eintrag = lose.find((x) => x.los.id === wahl) || lose[0] || null;
   const los = (eintrag && eintrag.los) || {};

@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import {
   nachtragModell, modellLn, modellRegister, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, modellProjekt, modellStatus,
-  modellParameter, losCode, ct, ctMal, brutto, nettoAusBrutto, MODELL_STATUS, STATUS, LN_STATUS, modellStand,
+  modellParameter, losCode, ct, ctMal, brutto, nettoAusBrutto, MODELL_STATUS, STATUS, LN_STATUS, modellStand, betragCt, preiseFixFuer,
 } from "../nachtragModell.js";
 import { HANDLUNG } from "../alarmZentrale.js";
 
@@ -90,10 +90,10 @@ describe("Alarm — §2.8 R, §3.3 Handlung, §4.5 Handlungsbedarf", () => {
   it("Rest 2 750 / 13 750 = 20 % → Alarm, R = ROUNDUP(13 750 × 50 % − 2 750) = 4 125", () => {
     expect(p.rest).toBe(2750); expect(p.restAnteil).toBe(0.2); expect(p.status).toBe(STATUS.ALARM); expect(p.ntSchwelle).toBe(4125);
   });
-  it("KPI : payé = valeur LN (D3) 286 000,00 €, Rest, POS. ALARM 1, tuile « 1 Alarm »", () => {
+  it("KPI : payé = facture brute ÷ 1,19 (revue M3 M1) = 286 000,00 € ici, Rest, POS. ALARM 1, tuile « 1 Alarm »", () => {
     expect(r.lose[0].kpi.bezahltCt).toBe(28600000); expect(r.lose[0].kpi.restCt).toBe(73260000 - 28600000);
     expect(r.lose[0].kpi.posAlarm).toBe(1); expect(r.lose[0].kachel).toBe("1 Alarm"); expect(r.lose[0].kpi.lnBezahlt).toBe(1);
-    expect(r.lose[0].kpi.bezahltRechnungAbweichungCt).toBe(0);
+    expect(r.lose[0].kpi.lnWertAbweichungCt).toBe(0);
   });
   it("Handlung « ➜ NT jetzt beantragen » ; Handlungsbedarf prio 4 en tête", () => {
     expect(p.handlung).toBe(HANDLUNG.JETZT);
@@ -125,17 +125,17 @@ describe("§2.5 / D4 — statut des LN, doublons dans le MÊME Los, 2ᵉ occurre
     { ln: "LN 3", rechnungNr: "", mengen: { [P1]: 5 } },                                  // RE fehlt
     { ln: "LN 4", rechnungNr: "R4", rechnungBrutto: 0, mengen: { [P1]: 5 } },             // RE fehlt (brut ≤ 0)
     { ln: "LN 5", rechnungNr: "R5", rechnungBrutto: 30.94, mengen: { [P1]: 1 } },         // RE offen (sans date)
-    { ln: "LN 6", rechnungNr: "R6", rechnungBrutto: 30.94, bezahltAm: "2027-04-01", mengen: { [P1]: 1 } },   // date future → RE offen
+    { ln: "LN 6", rechnungNr: "R6", rechnungBrutto: 30.94, bezahltAm: "2027-04-01", mengen: { [P1]: 1 } },   // date future → Bezahlt + ⚠ (revue M3, 5)
     { ln: "LN 7", rechnungNr: "r1 ", rechnungBrutto: 30.94, mengen: { [P1]: 1 } },        // casse/espaces : même RE → Doppelt
   ];
   const ln = modellLn({ id: "l", positionen: LV, abrufe }, PARAM, HEUTE);
   it("statuts dans l'ordre", () => {
-    expect(ln.map((x) => x.status)).toEqual(["", "LN fehlt", "Bezahlt", "⚠ Doppelt", "⚠ Doppelt", "RE fehlt", "RE fehlt", "RE offen", "RE offen", "⚠ Doppelt"]);
-    expect(ln[8].bezahltZukunft).toBe(true);
+    expect(ln.map((x) => x.status)).toEqual(["", "LN fehlt", "Bezahlt", "⚠ Doppelt", "⚠ Doppelt", "RE fehlt", "RE fehlt", "RE offen", "Bezahlt", "⚠ Doppelt"]);
+    expect(ln[8].bezahltZukunft).toBe(true); expect(ln[2].bezahltZukunft).toBe(false);
   });
   it("la 1re occurrence compte (payée), les doublons nulle part", () => {
     const r = nachtragModell({ lose: [los("010", { abrufe })] }, { param: PARAM, heute: HEUTE });
-    expect(pos(r, 0).mengeBezahlt).toBe(10); expect(pos(r, 0).inOffenenRE).toBe(2); expect(r.lose[0].kpi.reOffenAnzahl).toBe(2);
+    expect(pos(r, 0).mengeBezahlt).toBe(11); expect(pos(r, 0).inOffenenRE).toBe(1); expect(r.lose[0].kpi.reOffenAnzahl).toBe(1); expect(r.lose[0].kpi.bezahltZukunft).toBe(1);
   });
   it("même Rechnungs-Nr. dans DEUX Lose : pas un doublon (D4)", () => {
     const r = nachtragModell({ lose: [los("010", { abrufe: [lnBezahlt(1, { [P1]: 10 }, { re: "R1" })] }), los("011", { abrufe: [lnBezahlt(1, { [P1]: 10 }, { re: "R1" })] })] }, { param: PARAM, heute: HEUTE });
@@ -338,4 +338,58 @@ describe("périmètre, paramètres, pont", () => {
     expect(JSON.stringify(r)).not.toMatch(/NaN|Infinity/);
   });
   it("MODELL_STATUS figé", () => { expect(Object.isFrozen(MODELL_STATUS)).toBe(true); });
+});
+
+describe("revue M3 (03.12) — corrections avant la pose", () => {
+  it("M1 : payé / reste / offen = factures brutes ÷ 1,19 ; consommation en quantités ; écart LN × prix − facture = information", () => {
+    // LN payé : 100 h × 26 € = 2 600,00 € de valeur LN, mais facture brute 2 975,00 € → 2 500,00 € net ; RE offen 1 190,00 € brut → 1 000,00 €.
+    const r = nachtragModell({ lose: [los("010", { abrufe: [
+      { ln: "LN 1", datum: "2027-01-31", rechnungNr: "R1", rechnungBrutto: 2975, bezahltAm: "2027-02-10", mengen: { [P1]: 100 } },
+      { ln: "LN 2", datum: "2027-02-28", rechnungNr: "R2", rechnungBrutto: 1190, mengen: { [P1]: 50 } }] })] }, { param: PARAM, heute: HEUTE });
+    const k = r.lose[0].kpi;
+    expect(k.bezahltCt).toBe(250000); expect(k.restCt).toBe(73260000 - 250000); expect(k.reOffenCt).toBe(100000);
+    expect(k.lnWertBezahltCt).toBe(260000); expect(k.lnWertAbweichungCt).toBe(10000); expect(k.lnWertOffenCt).toBe(130000);
+    expect(pos(r, 0).mengeBezahlt).toBe(100); expect(pos(r, 0).inOffenenRE).toBe(50);
+    expect(r.lose[0].summe.betragBezahlt).toBe(2600);   // la ligne SUMME des positions reste en quantités × prix (§1.3 J28)
+    const feb = r.monate.find((m) => m.monat === "2027-02-01").lose[0];
+    expect(feb.bezahltCt).toBe(250000); expect(feb.restEndeCt).toBe(73260000 - 250000);
+    expect(r.cockpit.bezahltCt).toBe(250000); expect(r.cockpit.lnWertAbweichungCt).toBe(10000);
+  });
+  it("(3) D4 : une ligne non valide (LN fehlt / RE fehlt) ne réserve pas son n° ; la ligne valide suivante compte", () => {
+    const ln = modellLn({ id: "l", positionen: LV, abrufe: [
+      { ln: "LN 1", rechnungNr: "", mengen: { [P1]: 1 } },                                    // RE fehlt (LN 1 non réservé)
+      { rechnungNr: "R1", rechnungBrutto: 30.94, mengen: { [P1]: 1 } },                      // LN fehlt (R1 non réservé)
+      { ln: "LN 1", rechnungNr: "R1", rechnungBrutto: 30.94, mengen: { [P1]: 1 } },          // valide → RE offen
+      { ln: "LN 1", rechnungNr: "R9", rechnungBrutto: 30.94, mengen: { [P1]: 1 } }] }, PARAM, HEUTE);   // 2ᵉ occurrence valide → Doppelt
+    expect(ln.map((x) => x.status)).toEqual(["RE fehlt", "LN fehlt", "RE offen", "⚠ Doppelt"]);
+  });
+  it("(5) date de paiement future = Bezahlt (comme le classeur) + ⚠ bezahltZukunft", () => {
+    const r = nachtragModell({ lose: [los("010", { abrufe: [lnBezahlt(1, { [P1]: 10 }, { bezahltAm: "2027-06-01" })] })] }, { param: PARAM, heute: HEUTE });
+    expect(r.lose[0].ln[0]).toMatchObject({ status: "Bezahlt", bezahltZukunft: true }); expect(pos(r, 0).mengeBezahlt).toBe(10);
+    expect(r.cockpit.bezahltZukunft).toBe(1);
+  });
+  it("(6) montant au prix exact, un seul arrondi : 4,255 € × 3 = 12,765 → 1 277 ct (pas 426 × 3 = 1 278)", () => {
+    expect(betragCt(4.255, 3)).toBe(1277); expect(ctMal(ct(4.255), 3)).toBe(1278);
+    expect(betragCt(4.2, 4250)).toBe(1785000); expect(betragCt(26, 687.5)).toBe(1787500); expect(betragCt(-1.005, 1)).toBe(-101);
+    const r = nachtragModell({ lose: [los("010", { positionen: [{ nr: "09.01.0001.", kurztext: "x", preis: 4.255, mengeLV: 3 }] })] }, { param: PARAM, heute: HEUTE });
+    expect(r.lose[0].kpi.budgetCt).toBe(1277); expect(r.lose[0].positionen[0].preis).toBe(4.255);
+  });
+  it("(6) Alarm-Zentrale : tri stable (% Rest, puis ordre du LV) — égalités dans l'ordre du LV", () => {
+    const r = nachtragModell({ lose: [los("010", { abrufe: [lnBezahlt(1, { [P1]: 11000, "01.02.0010": 7000 }, { preise: { [P1]: 26, "01.02.0010": 25 } })] })] }, { param: PARAM, heute: HEUTE });
+    const z = r.lose[0].alarm.zeilen;
+    expect(z.slice(0, 2).map((x) => x.nr)).toEqual([P1, "01.02.0010"]);   // 20 % = 20 % → ordre du LV
+    const reste = z.slice(2).map((x) => x.zeile); expect(reste).toEqual([...reste].sort((a, b) => a - b));
+    expect(z.every((x) => !("schluessel" in x) || x.schluessel === undefined)).toBe(true);
+  });
+  it("(7) un NT sans position : visible « ohne Position », compté à part, sans effet", () => {
+    const r = nachtragModell({ lose: [los("010")] }, { nachtraege: [nt("x", "l010", "erfasst", [], { betreff: "Pauschale", betrag: 500 }), nt("y", "l010", "eingereicht", [{ nr: "", menge: 2 }])], param: PARAM, heute: HEUTE });
+    expect(r.register.map((z) => [z.ntNr, z.ohnePosition, z.kurztext])).toEqual([["NT-010-001", true, "Pauschale"], ["NT-010-002", true, "?"]]);
+    expect(r.lose[0].kpi).toMatchObject({ ohnePosition: 2, entwuerfe: 0, beantragtOffen: 0, budgetCt: 73260000 });
+    expect(r.cockpit.ohnePosition).toBe(2); expect(pos(r, 0).ntBeantragt).toBe(0);
+  });
+  it("(4) D11 : les prix à figer au passage à « eingereicht » = le prix du LV maintenant (même pour un Entwurf de l'ancien circuit)", () => {
+    const l = los("010", { positionen: LV.map((p) => (p.nr === "01.01.0010." ? { ...p, preis: 27.5 } : p)) });
+    expect(preiseFixFuer({ positionen: [{ nr: "01.01.0010", menge: 5, preis: 20 }, { nr: "99.9", menge: 1, preis: 3 }] }, l)).toEqual({ "01.01.0010": 27.5 });
+    expect(preiseFixFuer({ positionen: [] }, l)).toBe(null);
+  });
 });

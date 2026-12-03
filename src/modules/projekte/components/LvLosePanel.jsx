@@ -47,7 +47,7 @@ function Balken({ label, wert, soll, stufe, testid, an = false }) {
   );
 }
 
-function LnErfassen({ los, onSpeichern }) {
+export function LnErfassen({ los, onSpeichern }) {   // M11 : réutilisé tel quel par l'onglet Los du Nachtrag-Modell
   const [ln, setLn] = useState(""), [nr, setNr] = useState(""), [datum, setDatum] = useState("");
   const [mengen, setMengen] = useState({});
   const gelesen = lnMengenAusEingabe(mengen), summe = Object.keys(gelesen.mengen).length; const [laeuft, setLaeuft] = useState(false);   // audit 11.11 : « 5,5 » est une quantité (`+"5,5"` valait NaN : bouton gris)
@@ -82,8 +82,27 @@ function LnErfassen({ los, onSpeichern }) {
   );
 }
 
+/** La Rechnungs-Nr. d'un LN qui n'en a pas (ligne `i` des abrufe du Los). M11 : sorti de LosBlock, même balisage, réutilisé par l'onglet Los du modèle. */
+export function LnRechnungNrFeld({ a, i, onLos }) {
+  return (
+    <input className="inp w-kurz" aria-label={`${tt("Rechnungs-Nr.")} ${a.ln || i + 1}`} placeholder={tt("Rechnungs-Nr.")}
+      onBlur={(e) => clean(e.target.value) && onLos((l) => ({ ...l, abrufe: l.abrufe.map((x, j) => (j === i ? { ...x, rechnungNr: clean(e.target.value) } : x)) }))} />
+  );
+}
+
+/** Le Rechnungsschlüssel du Los. M11 : sorti de LosBlock, même balisage, réutilisé par l'onglet Los du modèle. */
+export function RechnungsSchluesselFeld({ losId, schluessel = [], onLos }) {
+  const [schl, setSchl] = useState((schluessel || []).join(", "));
+  return (
+    <div className="fgrid no-print pj-abstand">
+      <label className="f2"><span className="lbl">{tt("Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.)")}</span>
+        <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)} onFocus={fokusMerken("lv.schluessel:" + losId)}
+          onBlur={(e) => feldGeaendert("lv.schluessel:" + losId, e) && onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
+    </div>
+  );
+}
+
 function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t = null, gesperrt = "" }) {
-  const [schl, setSchl] = useState((los.rechnungsSchluessel || []).join(", "));
   // T51 F1 (audit ba-13) : sous AN, les chiffres sont ceux du Tracker (tracker.js via trackerDaten : au PAIEMENT, E2 ; % Rest, E14).
   // Même position = même Rest partout. AUS : losStand, à l'identique.
   const T = an && t ? t : null; const tPos = (nr) => (T ? T.positionen.find((x) => x.nr === clean(nr).replace(/\.+$/, "")) : null);
@@ -141,21 +160,12 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
               <span className="fns">{a.rechnungNr ? `${tt("Rechnung")} ${a.rechnungNr}` : tt("ohne Rechnung")}</span>
 {T && T.ln[i] ? <span className={"kf-chip " + (T.ln[i].status === "Bezahlt" ? "grau" : "orange")} data-testid="lv-ln-status">{tt(T.ln[i].status || "–")}</span>
                 : <span className={"kf-chip " + (a.gezaehlt ? "grau" : "orange")}>{a.gezaehlt ? tt("abgezogen") : `${tt("offen")} · ${tt(GRUND[a.grund])}`}</span>}
-              {darf && !a.rechnungNr && (
-                <input className="inp w-kurz" aria-label={`${tt("Rechnungs-Nr.")} ${a.ln || i + 1}`} placeholder={tt("Rechnungs-Nr.")}
-                  onBlur={(e) => clean(e.target.value) && onLos((l) => ({ ...l, abrufe: l.abrufe.map((x, j) => (j === i ? { ...x, rechnungNr: clean(e.target.value) } : x)) }))} />
-              )}
+              {darf && !a.rechnungNr && <LnRechnungNrFeld a={a} i={i} onLos={onLos} />}
             </li>
           ))}
         </ul>
       )}
-      {darf && (
-        <div className="fgrid no-print pj-abstand">
-          <label className="f2"><span className="lbl">{tt("Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.)")}</span>
-            <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)} onFocus={fokusMerken("lv.schluessel:" + s.id)}
-              onBlur={(e) => feldGeaendert("lv.schluessel:" + s.id, e) && onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
-        </div>
-      )}
+      {darf && <RechnungsSchluesselFeld losId={s.id} schluessel={los.rechnungsSchluessel} onLos={onLos} />}
       {darf && <LnErfassen los={s} onSpeichern={(abruf) => onLos((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />}
       {darfNachtrag && losAlarm && (
         <button type="button" className="btn-ghost sm" data-testid="lv-nachtrag-beantragen" style={{ minHeight: 44 }} disabled={an && !!gesperrt}

@@ -53,6 +53,8 @@ const num = (x) => (istZahl(x) ? (typeof x === "number" ? x : Number(String(x).r
 export const ct = (euro) => { const n = num(euro); const a = Math.round(Math.abs(n) * 100 + EPS); return n < 0 ? -a : a; };
 /** Centimes × quantité → centimes entiers. */
 export const ctMal = (preisCt, menge) => { const v = preisCt * num(menge); const a = Math.round(Math.abs(v) + EPS); return v < 0 ? -a : a; };
+/** Revue M3 (6) : le montant au prix EXACT, un seul arrondi à la fin : ct = round(prix × quantité × 100). */
+export const betragCt = (preis, menge) => { const v = num(preis) * num(menge) * 100; const a = Math.round(Math.abs(v) + EPS); return v < 0 ? -a : a; };
 /** Net → brut, et l'inverse, au centime. */
 export const brutto = (nettoCt, mwst) => ctMal(nettoCt, 1 + mwst);
 export const nettoAusBrutto = (bruttoCt, mwst) => { const v = bruttoCt / (1 + mwst); const a = Math.round(Math.abs(v) + EPS); return v < 0 ? -a : a; };
@@ -102,25 +104,44 @@ export function modellRegister(lose = [], nachtraege = [], param = {}, heute = "
     const bTag = beantragtAm ? tagNr(beantragtAm.slice(0, 10)) : null;
     const alterTage = wort === MODELL_STATUS.BEANTRAGT && bTag !== null && heuteTag !== null ? heuteTag - bTag : null;
     const gAm = verlaufTs(n, "genehmigt");
-    (Array.isArray(n.positionen) ? n.positionen : []).filter(Boolean).forEach((p, j) => {
-      const nr = nrKey(p.nr); if (!nr) return;
+    const gueltig = (Array.isArray(n.positionen) ? n.positionen : []).filter((p) => p && nrKey(p.nr));
+    if (!gueltig.length) {   // revue M3 (7) : un NT sans position reste VISIBLE (« ⚠ ohne Position »), compté à part, sans effet sur les positions
+      zeilen.push({ schluessel: `${n.id}:-`, nachtragId: n.id, ntNr, nrApp: txt(n.nr), losId: los.id, appStatus: n.status, status: wort, ohnePosition: true,
+        position: "", kurztext: txt(n.betreff) || "?", einheit: "", imLv: false, preisCt: 0, preis: 0, preisFix: false, mengeBeantragt: 0, betragBeantragtCt: 0,
+        mengeGenehmigt: null, mengeFehlt: false, betragGenehmigtCt: 0, bruttoCt: 0, betragApp: num(n.betrag),
+        beantragtAm: beantragtAm ? beantragtAm.slice(0, 10) : null, genehmigtAm: gAm ? gAm.slice(0, 10) : null,
+        alterTage, ueberfaellig: alterTage !== null && alterTage > P.nachfassenTage, bemerkung: txt(n.begruendung) });
+    }
+    gueltig.forEach((p, j) => {
+      const nr = nrKey(p.nr);
       const lvPos = lv.get(nr) || null;
-      // D11 : Entwurf → le prix du LV, vivant ; dès Beantragt → le prix stocké sur la position (figé), sinon celui du LV.
-      const preisCt = wort === MODELL_STATUS.ENTWURF || !istZahl(p.preis) ? (lvPos ? ct(lvPos.preis) : 0) : ct(p.preis);
+      // D11 : Entwurf → le prix du LV, vivant ; dès Beantragt → le prix stocké sur la position (figé au passage à « eingereicht »
+      // par le geste du modèle, cf. preisFixPatch), sinon celui du LV.
+      const preisRoh = wort === MODELL_STATUS.ENTWURF || !istZahl(p.preis) ? (lvPos ? num(lvPos.preis) : 0) : num(p.preis);
+      const preisCt = ct(preisRoh);
       const mengeBeantragt = num(p.menge);
       const genehmigt = wort === MODELL_STATUS.GENEHMIGT;
       const mg = genehmigt ? mengeGenehmigtVon(p) : null;
-      const betragGenehmigtCt = genehmigt ? ctMal(preisCt, mg || 0) : 0;
+      const betragGenehmigtCt = genehmigt ? betragCt(preisRoh, mg || 0) : 0;
       zeilen.push({ schluessel: `${n.id}:${j}`, nachtragId: n.id, ntNr, nrApp: txt(n.nr), losId: los.id, appStatus: n.status, status: wort,
         position: nr, kurztext: lvPos ? txt(lvPos.kurztext) : (txt(p.kurztext) || "?"), einheit: lvPos ? txt(lvPos.einheit) : txt(p.einheit), imLv: !!lvPos,
-        preisCt, preis: eur(preisCt), preisFix: wort !== MODELL_STATUS.ENTWURF && istZahl(p.preis),
-        mengeBeantragt, betragBeantragtCt: ctMal(preisCt, mengeBeantragt),
+        preisCt, preis: preisRoh, preisFix: wort !== MODELL_STATUS.ENTWURF && istZahl(p.preis),
+        mengeBeantragt, betragBeantragtCt: betragCt(preisRoh, mengeBeantragt),
         mengeGenehmigt: mg, mengeFehlt: genehmigt && mg == null, betragGenehmigtCt, bruttoCt: brutto(betragGenehmigtCt, P.mwst),
         beantragtAm: beantragtAm ? beantragtAm.slice(0, 10) : null, genehmigtAm: gAm ? gAm.slice(0, 10) : null,
         alterTage, ueberfaellig: alterTage !== null && alterTage > P.nachfassenTage, bemerkung: txt(n.begruendung) });
     });
   }
   return zeilen;
+}
+
+/** D11 (revue M3, 4) : les prix à FIGER au passage à « eingereicht » = le prix du LV du Los, maintenant, par position
+ *  (y compris pour un Entwurf saisi par l'ancien circuit avec un autre prix). Rend { [nr tel que stocké]: preis } ou null. */
+export function preiseFixFuer(nachtrag, los) {
+  const lv = new Map(((los && los.positionen) || []).filter(Boolean).map((p) => [nrKey(p.nr), p]));
+  const aus = {};
+  for (const p of (nachtrag && Array.isArray(nachtrag.positionen) ? nachtrag.positionen : [])) { const q = p && lv.get(nrKey(p.nr)); if (q && istZahl(q.preis)) aus[txt(p.nr)] = num(q.preis); }
+  return Object.keys(aus).length ? aus : null;
 }
 
 /** Le prochain n° de Nachtrag d'un Los (D10) : un de plus que le nombre de Nachträge déjà rattachés à ce Los. */
@@ -136,7 +157,7 @@ const zeileLeer = (a) => !a || (!txt(a.ln) && !txt(a.datum) && !txt(a.rechnungNr
 /** Le statut et la valeur de chaque LN d'UN Los (D4 : doublon dans le Los, la 1re occurrence compte). */
 export function modellLn(los, param = {}, heute = "") {
   const P = modellParameter(param); const heuteTag = tagNr(txt(heute));
-  const preis = new Map((los.positionen || []).filter(Boolean).map((p) => [nrKey(p.nr), ct(p.preis)]));
+  const preis = new Map((los.positionen || []).filter(Boolean).map((p) => [nrKey(p.nr), num(p.preis)]));
   const lnGesehen = new Set(), reGesehen = new Set();
   return (los.abrufe || []).map((a, index) => {
     let status, bezahltZukunft = false;
@@ -146,19 +167,21 @@ export function modellLn(los, param = {}, heute = "") {
     else if (!lnK) status = LN_STATUS.LN_FEHLT;
     else if (lnGesehen.has(lnK) || (reK && reGesehen.has(reK))) status = LN_STATUS.DOPPELT;
     else if (!reK || num(a.rechnungBrutto) <= 0) status = LN_STATUS.RE_FEHLT;
-    else if (bezTag !== null && (heuteTag === null || bezTag <= heuteTag)) status = LN_STATUS.BEZAHLT;
-    else { status = LN_STATUS.RE_OFFEN; bezahltZukunft = bezTag !== null; }
-    if (status) { if (lnK) lnGesehen.add(lnK); if (reK) reGesehen.add(reK); }
+    // revue M3 (5) : une date de paiement saisie = « Bezahlt », comme le classeur, même future (⚠ bezahltZukunft, information).
+    else if (bezTag !== null) { status = LN_STATUS.BEZAHLT; bezahltZukunft = heuteTag !== null && bezTag > heuteTag; }
+    else status = LN_STATUS.RE_OFFEN;
+    // revue M3 (3) : seules les lignes VALIDES (payées ou facture ouverte) réservent leur n° pour le contrôle des doublons.
+    if (status === LN_STATUS.BEZAHLT || status === LN_STATUS.RE_OFFEN) { lnGesehen.add(lnK); reGesehen.add(reK); }
     const mengen = {};
     for (const [k, v] of Object.entries((a && a.mengen) || {})) { const nk = nrKey(k); if (nk) mengen[nk] = (mengen[nk] || 0) + num(v); }   // D17 : par clé
     const unbekannt = Object.keys(mengen).filter((k) => !preis.has(k) && mengen[k] !== 0);
-    const wertNettoCt = status ? Object.entries(mengen).reduce((s, [k, m]) => s + ctMal(preis.get(k) || 0, m), 0) : 0;
+    const wertNettoCt = status ? Object.entries(mengen).reduce((s, [k, m]) => s + betragCt(preis.get(k) || 0, m), 0) : 0;
     const wertBruttoCt = status ? brutto(wertNettoCt, P.mwst) : null;
-    const reCt = ct(a && a.rechnungBrutto);
+    const reCt = ct(a && a.rechnungBrutto); const reNettoCt = nettoAusBrutto(reCt, P.mwst);
     const abweichungCt = status && reCt !== 0 ? reCt - wertBruttoCt : null;
     return { index, ln: txt(a && a.ln), status, mengen, unbekannt, wertNettoCt, wertBruttoCt, wertBrutto: wertBruttoCt === null ? null : eur(wertBruttoCt),
       abweichungCt, abweichung: abweichungCt === null ? null : eur(abweichungCt), abweichungSignal: abweichungCt !== null && Math.abs(abweichungCt) > ct(P.toleranzEur),
-      rechnungNr: txt(a && a.rechnungNr), rechnungBruttoCt: reCt, rechnungBrutto: eur(reCt), datum: txt(a && a.datum), bezahltAm: txt(a && a.bezahltAm),
+      rechnungNr: txt(a && a.rechnungNr), rechnungBruttoCt: reCt, rechnungBrutto: eur(reCt), rechnungNettoCt: reNettoCt, datum: txt(a && a.datum), bezahltAm: txt(a && a.bezahltAm),
       bezahltZukunft, validiert: !!(a && a.validiert === true), kurvenDatum: status === LN_STATUS.BEZAHLT ? txt(a.bezahltAm) : null };
   });
 }
@@ -190,13 +213,14 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   const regPos = (nr, st) => reg.filter((r) => r.position === nr && r.status === st);
 
   const positionen = (L.positionen || []).filter(Boolean).map((p, zeile) => {
-    const nr = nrKey(p.nr), preisCt = ct(p.preis), mengeLV = num(p.mengeLV);
+    const nr = nrKey(p.nr), preisRoh = num(p.preis), preisCt = ct(p.preis), mengeLV = num(p.mengeLV);
     const gen = regPos(nr, MODELL_STATUS.GENEHMIGT), bea = regPos(nr, MODELL_STATUS.BEANTRAGT);
     const mengeNT = gen.reduce((s, r) => s + (r.mengeGenehmigt || 0), 0);              // D2 : le registre seul
     const gesamt = mengeLV + mengeNT;
-    const betragGesamtCt = ctMal(preisCt, mengeLV) + gen.reduce((s, r) => s + r.betragGenehmigtCt, 0);   // D11 : NT au prix figé
+    const lvBetragCt = betragCt(preisRoh, mengeLV);
+    const betragGesamtCt = lvBetragCt + gen.reduce((s, r) => s + r.betragGenehmigtCt, 0);   // D11 : NT au prix figé
     const mengeBezahlt = summe(bezahlt, nr), rest = gesamt - mengeBezahlt;
-    const betragBezahltCt = ctMal(preisCt, mengeBezahlt);
+    const betragBezahltCt = betragCt(preisRoh, mengeBezahlt);
     const restAnteil = gesamt === 0 ? 0 : rest / gesamt;
     const status = statusVon(restAnteil, gesamt, P);                                     // D9 : gesamt 0 → « – »
     const inOffenenRE = summe(offen, nr);
@@ -206,11 +230,11 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     const ntSchwelle = istAlarm(status) ? Math.max(0, aufrunden(gesamt * P.ziel - rest)) : 0;            // R
     const ntBedarf = verbrauch > 0 ? Math.max(0, aufrunden(verbrauch * restMonate - rest)) : 0;          // W (D8)
     const ntVorschlag = Math.max(ntSchwelle, ntBedarf);                                                  // D7
-    const z = { zeile, nr, nrAnzeige: txt(p.nrAnzeige) || txt(p.nr), kurztext: txt(p.kurztext), einheit: txt(p.einheit), preisCt, preis: eur(preisCt), mengeLV, mengeNT, gesamt,
+    const z = { zeile, nr, nrAnzeige: txt(p.nrAnzeige) || txt(p.nr), kurztext: txt(p.kurztext), einheit: txt(p.einheit), preisCt, preis: preisRoh, lvBetragCt, mengeLV, mengeNT, gesamt,
       betragGesamtCt, betragGesamt: eur(betragGesamtCt), mengeBezahlt, betragBezahltCt, betragBezahlt: eur(betragBezahltCt),
       rest, betragRestCt: betragGesamtCt - betragBezahltCt, betragRest: eur(betragGesamtCt - betragBezahltCt), restAnteil, status,
       inOffenenRE, restNachOffenenRE: rest - inOffenenRE, jeBezahltemLN: bezahlt.length ? mengeBezahlt / bezahlt.length : 0,
-      ntSchwelle, ntBedarf, ntVorschlag, ntVorschlagCt: ctMal(preisCt, ntVorschlag),
+      ntSchwelle, ntBedarf, ntVorschlag, ntVorschlagCt: betragCt(preisRoh, ntVorschlag),
       ntBeantragt: bea.reduce((s, r) => s + r.mengeBeantragt, 0), ntUeberfaellig: bea.some((r) => r.ueberfaellig),
       verbrauch, reichweite, erschoepftAm, erschoepftVorEnde: erschoepftAm !== null && ende !== null && tagNr(erschoepftAm) < ende,
       ohneMenge: !(gesamt > 0) };
@@ -219,12 +243,16 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   });
 
   const sum = (f) => positionen.reduce((s, p) => s + f(p), 0);
-  const budgetCt = sum((p) => p.betragGesamtCt), bezahltCt = sum((p) => p.betragBezahltCt), restCt = budgetCt - bezahltCt;   // D3
+  // D3 : le budget = Σ positions × prix. Revue M3 (M1) : PAYÉ, RESTE et OFFEN suivent le classeur (G8, I5) = factures brutes ÷ (1 + MwSt) ;
+  // la valeur LN (quantités × prix) des LN payés est une INFORMATION (écart affiché, jamais compté).
+  const budgetCt = sum((p) => p.betragGesamtCt);
+  const bezahltCt = nettoAusBrutto(bezahlt.reduce((s, x) => s + x.rechnungBruttoCt, 0), P.mwst), restCt = budgetCt - bezahltCt;
   const restAnteil = budgetCt === 0 ? 0 : restCt / budgetCt;
-  const reOffenCt = offen.reduce((s, x) => s + x.wertNettoCt, 0);
-  const lvNettoCt = sum((p) => ctMal(p.preisCt, p.mengeLV));
+  const reOffenCt = nettoAusBrutto(offen.reduce((s, x) => s + x.rechnungBruttoCt, 0), P.mwst);
+  const lnWertBezahltCt = sum((p) => p.betragBezahltCt), lnWertOffenCt = offen.reduce((s, x) => s + x.wertNettoCt, 0);
+  const lvNettoCt = sum((p) => p.lvBetragCt);
   const budgetDbCt = istZahl(L.budgetNetto) ? ct(L.budgetNetto) : null;
-  const nt = (st) => reg.filter((r) => r.status === st);
+  const nt = (st) => reg.filter((r) => r.status === st && !r.ohnePosition);   // revue M3 (7) : un NT sans position est compté À PART (kpi.ohnePosition)
   const anzahl = (st) => new Set(nt(st).map((r) => r.nachtragId)).size;
   const kpi = { lvNettoCt, lvNetto: eur(lvNettoCt), budgetCt, budget: eur(budgetCt), bezahltCt, bezahltNetto: eur(bezahltCt), restCt, restNetto: eur(restCt), restAnteil,
     status: statusVon(restAnteil, budgetCt, P), statusKurz: budgetCt > 0 ? statusVon(restAnteil, budgetCt, P, { kurz: true }) : "",
@@ -234,19 +262,22 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     letzterBezahlterLN: letzterTag === null ? null : isoVonTag(letzterTag), monateAbStart,
     // D3 : informations comparées
     budgetDbCt, budgetDbAbweichungCt: budgetDbCt === null ? null : budgetDbCt - budgetCt,
-    bezahltRechnungCt: nettoAusBrutto(bezahlt.reduce((s, x) => s + x.rechnungBruttoCt, 0), P.mwst),
-    reOffenRechnungCt: nettoAusBrutto(offen.reduce((s, x) => s + x.rechnungBruttoCt, 0), P.mwst),
+    lnWertBezahltCt, lnWertOffenCt, lnWertAbweichungCt: lnWertBezahltCt - bezahltCt,   // revue M3 (M1) : LN × prix − facture nette, information
+    bezahltZukunft: bezahlt.filter((x) => x.bezahltZukunft).length,                       // revue M3 (5) : ⚠ « Zahlungsdatum in der Zukunft »
     // §2.9 / D6 : le registre du Los
     entwuerfe: anzahl(MODELL_STATUS.ENTWURF), beantragtOffen: anzahl(MODELL_STATUS.BEANTRAGT), genehmigt: anzahl(MODELL_STATUS.GENEHMIGT), abgelehnt: anzahl(MODELL_STATUS.ABGELEHNT),
     beantragtOffenCt: nt(MODELL_STATUS.BEANTRAGT).reduce((s, r) => s + r.betragBeantragtCt, 0), genehmigtCt: nt(MODELL_STATUS.GENEHMIGT).reduce((s, r) => s + r.betragGenehmigtCt, 0),
     ueberfaellig: new Set(nt(MODELL_STATUS.BEANTRAGT).filter((r) => r.ueberfaellig).map((r) => r.nachtragId)).size,
     balken: balken(restAnteil, 86) };
   kpi.genehmigtBruttoCt = brutto(kpi.genehmigtCt, P.mwst);
-  kpi.bezahltRechnungAbweichungCt = kpi.bezahltRechnungCt - bezahltCt;
-  const summeZeile = { betragGesamt: kpi.budget, betragBezahlt: kpi.bezahltNetto, betragRest: kpi.restNetto, restAnteil, status: statusVon(restAnteil, budgetCt, P) };
+  kpi.ohnePosition = new Set(reg.filter((r) => r.ohnePosition).map((r) => r.nachtragId)).size;   // revue M3 (7)
+  // La ligne SUMME du tableau des positions (§1.3 H28/J28/L28) : en quantités × prix, comme le classeur.
+  const sRestCt = budgetCt - lnWertBezahltCt, sAnteil = budgetCt === 0 ? 0 : sRestCt / budgetCt;
+  const summeZeile = { betragGesamt: kpi.budget, betragBezahlt: eur(lnWertBezahltCt), betragRest: eur(sRestCt), restAnteil: sAnteil, status: statusVon(sAnteil, budgetCt, P) };
   // L'Alarm-Zentrale du Los (§1.6 / §3.3) : positions classées par % Rest croissant (départage : ordre du LV), D9 hors classement.
-  const zeilen = positionen.filter((p) => !p.ohneMenge).map((p) => ({ ...p, restQuote: p.restAnteil, bezahlt: p.mengeBezahlt, erschoepft: p.erschoepftAm, ntInPruefung: 0, schluessel: p.restAnteil + p.zeile / 1e6 }))
-    .sort((a, b) => a.schluessel - b.schluessel);
+  // revue M3 (6) : tri stable (% Rest, puis ordre du LV), sans clé additionnée.
+  const zeilen = positionen.filter((p) => !p.ohneMenge).map((p) => ({ ...p, restQuote: p.restAnteil, bezahlt: p.mengeBezahlt, erschoepft: p.erschoepftAm, ntInPruefung: 0 }))
+    .sort((a, b) => (a.restAnteil - b.restAnteil) || (a.zeile - b.zeile));
   const titel = txt(L.titel);
   const block = { id: L.id, projektNr: txt(L.projektNr), titel, parameter: { ...P, firma: txt(param.auftraggeber) || "Auftraggeber" }, letzterBezahlt: kpi.letzterBezahlterLN,
     monateAbStart, budget: { soll: kpi.budget, restQuote: restAnteil, status: kpi.status }, zeilen, ohneMenge: positionen.filter((p) => p.ohneMenge).map((p) => p.nr),
@@ -273,11 +304,12 @@ export function modellMonate(lose, { param = {}, heute = "" } = {}) {
       const budgetCt = x.kpi.lvNettoCt + x.register.filter((r) => r.status === MODELL_STATUS.GENEHMIGT && (tagNr(r.genehmigtAm) === null || tagNr(r.genehmigtAm) < naechster))
         .reduce((s, r) => s + r.betragGenehmigtCt, 0);
       const bez = x.ln.filter((l) => l.status === LN_STATUS.BEZAHLT && tagNr(l.bezahltAm) !== null);
-      const imMonatCt = bez.filter((l) => { const t = tagNr(l.bezahltAm); return t >= von && t < naechster; }).reduce((s, l) => s + l.wertNettoCt, 0);
-      const bisherCt = bez.filter((l) => tagNr(l.bezahltAm) < naechster).reduce((s, l) => s + l.wertNettoCt, 0);
+      // revue M3 (M1) : comme le classeur (§2.9), factures brutes payées ÷ (1 + MwSt), au mois du paiement.
+      const imMonatCt = nettoAusBrutto(bez.filter((l) => { const t = tagNr(l.bezahltAm); return t >= von && t < naechster; }).reduce((s, l) => s + l.rechnungBruttoCt, 0), P.mwst);
+      const bisherCt = nettoAusBrutto(bez.filter((l) => tagNr(l.bezahltAm) < naechster).reduce((s, l) => s + l.rechnungBruttoCt, 0), P.mwst);
       const restEndeCt = budgetCt - bisherCt;
       return { losId: x.losId, budgetCt, budget: eur(budgetCt), bezahltCt: imMonatCt, bezahltNetto: eur(imMonatCt), restEndeCt, restEnde: eur(restEndeCt),
-        alarmGrenze: eur(ctMal(budgetCt, P.alarm)), restAnteil: budgetCt === 0 ? 0 : restEndeCt / budgetCt };
+        alarmGrenze: eur(betragCt(budgetCt / 100, P.alarm)), restAnteil: budgetCt === 0 ? 0 : restEndeCt / budgetCt };
     });
     const bud = jeLos.reduce((s, j) => s + j.budgetCt, 0);
     out.push({ monat: edate(P.beginn, m), lose: jeLos, restAnteilGesamt: bud === 0 ? 0 : jeLos.reduce((s, j) => s + j.restEndeCt, 0) / bud, alarm: P.alarm });
@@ -302,7 +334,7 @@ export function nachtragModell(projekt, { nachtraege = [], param = {}, heute = "
     status: budgetCt > 0 ? statusVon(restAnteil, budgetCt, P, { kurz: true }) : "", lnBezahlt: s((k) => k.lnBezahlt),
     restNachOffenenRE: eur(s((k) => k.restNachOffenenRECt)), reOffenNetto: eur(s((k) => k.reOffenCt)), reOffenAnzahl: s((k) => k.reOffenAnzahl),
     posAlarm: s((k) => k.posAlarm), loseMitAlarm: ml.filter((x) => x.kpi.posAlarm > 0).length, ntVorschlagCt: s((k) => k.ntVorschlagCt), ntVorschlagEur: eur(s((k) => k.ntVorschlagCt)),
-    entwuerfe: s((k) => k.entwuerfe), beantragtOffen: s((k) => k.beantragtOffen), genehmigt: s((k) => k.genehmigt), abgelehnt: s((k) => k.abgelehnt), ueberfaellig: s((k) => k.ueberfaellig) };
+    entwuerfe: s((k) => k.entwuerfe), ohnePosition: s((k) => k.ohnePosition), lnWertAbweichungCt: s((k) => k.lnWertAbweichungCt), bezahltZukunft: s((k) => k.bezahltZukunft), beantragtOffen: s((k) => k.beantragtOffen), genehmigt: s((k) => k.genehmigt), abgelehnt: s((k) => k.abgelehnt), ueberfaellig: s((k) => k.ueberfaellig) };
   return { modell: true, param: P, lose: ml, cockpit, monate: modellMonate(ml, { param: P, heute }), register };
 }
 
@@ -346,7 +378,7 @@ export function ntAntragZuNachtrag({ projektId, los, rang = 0, antrag, nachtraeg
     .map((z) => ({ nr: z.nr, kurztext: z.kurztext, einheit: z.einheit, preis: z.preis, menge: z.antrag }));
   if (!pos.length) return null;
   const ntNr = naechsteNtNr(los, rang, nachtraege);
-  const nettoCt = pos.reduce((s, p) => s + ctMal(ct(p.preis), p.menge), 0);
+  const nettoCt = pos.reduce((s, p) => s + betragCt(p.preis, p.menge), 0);
   return { projektId, ref: `lv:${los.id}`, typ: "budget", betreff: `${ntNr} · Mengenermittlung ${txt(los.kurz) || txt(los.projektNr) || ntNr}`,
     betrag: eur(nettoCt), menge: pos.length === 1 ? pos[0].menge : 0, einheit: pos.length === 1 ? pos[0].einheit : "",
     positionen: pos, begruendung: txt(begruendung) || ntNr, ntNr };

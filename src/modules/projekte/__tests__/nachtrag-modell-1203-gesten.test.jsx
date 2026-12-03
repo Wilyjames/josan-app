@@ -117,3 +117,35 @@ describe("Parameter — la case du modèle : la Leitung seule", () => {
     expect(aufrufe).toHaveLength(0);
   });
 });
+
+describe("revue M3 (03.12)", () => {
+  const lvPreis = (losId, nr) => +vierLose().lose.find((l) => l.id === losId).positionen.find((x) => String(x.nr).replace(/\.+$/, "") === nr).preis;
+  it("(4) D11 : « beantragen » fige le prix du LV AU PAS « eingereicht » (preiseFix), pas avant", async () => {
+    const baum = await schirm({ ansichtStart: "nachtraege" });
+    await geste(baum, "NT-02", "Beantragt").props.onClick();
+    expect(aufrufe[0][5]).not.toHaveProperty("preiseFix");
+    expect(aufrufe[1][2]).toBe("eingereicht"); expect(aufrufe[1][5].preiseFix).toEqual({ "03.01.0010": lvPreis("los_010", "03.01.0010") });
+  });
+  it("(4) D10 + D11 : le NT-Antrag fige aussi le prix au pas « eingereicht »", async () => {
+    const baum = await schirm({ ansichtStart: "antrag" });
+    await finden(baum, "data-testid", "nt-antrag-register")[0].props.onClick();
+    const ein = aufrufe.find((a) => a[2] === "eingereicht");
+    expect(Object.keys(ein[5].preiseFix).length).toBeGreaterThan(0);
+    for (const [nr, pr] of Object.entries(ein[5].preiseFix)) expect(pr).toBe(lvPreis("los_010", nr.replace(/\.+$/, "")));
+  });
+  it("(M2) onglet Los : la Rechnungs-Nr. d'un LN sans facture s'écrit par la porte aendern (composant de LosBlock)", async () => {
+    const baum = await schirm({ ansichtStart: "los:los_010" });
+    const feld = finden(baum, "aria-label", "Rechnungs-Nr. 010-4")[0];
+    expect(feld).toBeTruthy();
+    await feld.props.onBlur({ target: { value: " RE-77 " } });
+    const a = aufrufe.find((x) => x[0] === "aendern");
+    expect(a[1]).toBe("p-t51");
+    const neu = a[2](projekt());
+    expect(neu.lose.find((l) => l.id === "los_010").abrufe[3].rechnungNr).toBe("RE-77");
+    expect(neu.lose.find((l) => l.id === "los_011").abrufe.every((x, i) => x.rechnungNr === projekt().lose[1].abrufe[i].rechnungNr)).toBe(true);
+  });
+  it("(M2) sans droit projekte : ni saisie LN, ni Rechnungs-Nr., ni Rechnungsschlüssel", async () => {
+    const baum = await schirm({ ansichtStart: "los:los_010", darf: false });
+    expect(finden(baum, "data-testid", "nm-ln-erfassung")).toHaveLength(0);
+  });
+});
