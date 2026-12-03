@@ -46,3 +46,48 @@ Un grand projet « Offenbach » regroupe 4 sous-projets (noms et numéros d'Eins
 - À CHAQUE envoi : le message standard (variables remplies) + le PDF du LN en pièce jointe. Le LN-Manager voit l'aperçu avant la Freigabe et peut ajuster le texte de CET envoi (sans changer le standard).
 - Stockage : table de réglages (RLS Leitung) ; historique des changements (qui, quand) ; aucun secret dans cette table.
 - Note Microsoft : l'envoi depuis une autre adresse exige que l'application Azure ait le droit d'envoyer pour cette boîte (Application Access Policy ou boîte partagée autorisée).
+
+## Données propriétaire 03.12 : les 4 chantiers (sur pièces : Angebotsabgabe + Bestellung InfraGO + Einsatztabelle)
+Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicherungsleistungen 2027 » · Vergabevorgangsnummer 26FEI88159 · Rahmenvertrag 0011/EIN/92370841 (zentral 4700005530) · Kreditor 40143164.
+| Projekt (exact) | Infrago-Nr | Bahnhof | Besetzung/Schicht | Schichten |
+|---|---|---|---|---|
+| BS FFM UPVA Mühlberg | G011513010 | Bf Frankfurt Mühlberg | SA-UV + 2 SIPO | 06:00–14:30 · 14:00–22:30 · 22:00–06:30 |
+| BS OFF UPVA Kaiserlei | G011513011 | Offenbach-Kaiserlei | SA-UV + 2 SIPO | idem |
+| BS OFF UPVA Ledermuseum | G011513012 | Offenbach-Ledermuseum | SA + 2 SIPO | idem |
+| BS OFF UPVA Marktplatz | G011513013 | Offenbach-Marktplatz | SA + 2 SIPO | idem |
+- Bestellnummer vue : 0011/PQF/42636550 sur la Bestellung Marktplatz SEULEMENT — ne pas la recopier sur les 3 autres ; champ Bestell-Nr par projet, saisi depuis les pièces.
+- Einsatztabelle : colonnes « Gemeldet als » / « Abgerechnet als » par jour → l'LN (Abgerechnet) peut différer du gemeldet ; l'LN préparé part du plan, le LN-Manager corrige.
+- Début vu : Mo 14.12.2026 (tableau marqué « SIMULATION, keine echte Schicht » → ne rien importer comme réel).
+- Ansprechpartner InfraGO, téléphones, adresse e-mail Josan et noms MA : visibles sur les pièces, NON recopiés ici (règle « aucun nom ») ; la propriétaire/Leitung les saisit dans l'app (champ Ansprechpartner du projet).
+- Saisie des 4 projets : par l'UI Projekte (Leitung) ou migration de données en staging puis prod après lot OF-1 — aucun nom de personne.
+
+## Complément propriétaire 03.12 (2) : rythme d'envoi + répartition des modules
+« Le LN sera envoyé chaque lundi pour toute la semaine précédente (lundi→dimanche), donc un envoi par semaine le lundi, mais ça doit être programmable. Tous les réglages doivent être flexibles. Le module en jeu c'est Projekte & Nachträge, où se fera l'envoi du LN par mail, le ciblage des 4 Schichten… le Bearbeitung du vorbereitet se fera dans LN. »
+→ Modifications du plan OF :
+- **Écran « LN-Versand (E-Mail) » dans Projekte & Nachträge** (plus dans Verwaltung & System) : onglet/section par projet + réglage global. Contient : ciblage (quels projets/Schichten sont « Infrago Büro », coche par projet et par Schicht 06/14/22), Absender, Empfänger To/CC/BCC, Standardnachricht, **Zeitplan**, historique des envois.
+- **Zeitplan programmable** : défaut = hebdomadaire, lundi, heure réglable (défaut 08:00 Europe/Berlin), période = semaine précédente Mo 00:00 → So 24:00. Réglable : jour, heure, rythme (hebdo / quotidien / manuel seulement), période (semaine précédente / jour précédent), par projet ou global. Pause possible.
+- **Envoi** = UN mail par projet et par période, avec en pièces jointes les PDF des LN FREIGEGEBEN de la période (ou un PDF hebdo regroupé si le modèle le prévoit — à trancher par M9 selon le gabarit Infrago, par défaut 1 PDF par LN).
+- **LN pas encore freigegeben au moment de l'envoi** : rien ne part en silence ; l'envoi attend, la cloche du LN-Manager liste ce qui manque (« 3 LN der KW 51 noch nicht freigegeben »), bouton « Jetzt senden (ohne fehlende) » ou « Warten ». Un LN freigegeben après coup = envoi de complément (réglable : auto / manuel).
+- Idempotence : un envoi par (projet, période, version) ; renvoi manuel avec motif ; journal (date, nb destinataires, message-id).
+- **Module LN** : uniquement préparation auto (au plan) → Bearbeitung → signature pad bureau → Freigabe ; affiche l'état d'envoi (« geplant Mo 08:00 », « versendet », « Fehler »). Aucun envoi immédiat à la Freigabe (remplace la ligne « Déclenchement : à la Freigabe » d'OF-2).
+- Cron serveur (pg_cron, minute hors 0/1/14/15/30/45) qui appelle `ln-mail` pour les envois échus ; tout jugé au serveur ; clé AUS = rien ne part.
+
+## Complément propriétaire 03.12 (3) : plusieurs adresses d'envoi
+« Pour l'email qui send on doit mettre 3 emails, mais on doit paramétrer cela de l'écran dans l'app. »
+→ L'écran gère une LISTE d'Absender (pas de limite codée ; 3 au départ), ajout/retrait par la Leitung, « Testmail senden » par adresse, état « freigegeben / nicht freigegeben » mémorisé. Chaque projet (et chaque type d'envoi : LN, Einladung) choisit son Absender dans la liste ; défaut global choisi dans la liste. MS_SENDER_MAILBOX devient OPTIONNEL (repli seulement si la liste est vide). Côté Microsoft : les 3 boîtes doivent être autorisées pour l'application (même Access Policy / groupe).
+
+## Complément propriétaire 03.12 (4) : les 3 adresses = les 3 gestionnaires du projet
+« Les 3 emails n'envoient pas en même temps, ce sont les 3 personnes qui vont gérer le projet. »
+→ Chaque envoi part d'UNE seule adresse. Les adresses de la liste sont celles des gestionnaires (boîtes personnelles M365) ; chacune peut être reliée à un compte app.
+- Par projet : « Zuständig für den Versand » = une adresse de la liste (changeable à tout moment par la Leitung) + « Vertretung » optionnelle (utilisée si la zuständige est marquée abwesend ou n'a pas le Testmail OK).
+- Envoi automatique du lundi : part de l'adresse zuständige du projet à ce moment. Envoi manuel / renvoi : part de l'adresse de la personne connectée si elle est dans la liste, sinon de la zuständige.
+- Réponses du client : arrivent naturellement dans la boîte de l'expéditeur (pas de Reply-To forcé ; réglable).
+- Historique : chaque envoi note l'adresse expéditrice. Adresses = données de config en base (jamais dans le dépôt/bus).
+
+## Complément propriétaire 03.12 (5) : règle d'or « rien ne part sans Freigabe » + signature si nécessaire
+« L'envoi ne se fait que sur Freigabe, quand le LN a été freigegeben par le manager après correction et signature s'il faut. »
+→ Règle dure, jugée AU SERVEUR (ln-mail refuse sinon) : un LN n'est envoyé QUE s'il est freigegeben. Jamais de brouillon, jamais de LN vorbereitet non relu.
+- Signature bureau : réglage par projet « Unterschrift vor Freigabe erforderlich » (ja/nein, défaut ja pour Infrago Büro). Si ja : Freigabe impossible sans signature. Si nein : correction → Freigabe directe.
+- Le Zeitplan (lundi, semaine précédente) ne fait que regrouper et expédier les LN DÉJÀ freigegeben de la période. Retire « Jetzt senden (ohne fehlende) » comme envoi d'un non-freigegeben : il n'existe pas ; il envoie seulement les freigegeben et laisse les autres en attente.
+- LN freigegeben APRÈS le lundi : part automatiquement au prochain passage du cron (complément de la même période), réglable « sofort nach Freigabe / nächster Termin ».
+- Secrets constatés 03.12 16:26Z (noms seuls, staging + prod) : MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET. MS_SENDER_MAILBOX absent = normal (adresses gérées dans l'écran).
