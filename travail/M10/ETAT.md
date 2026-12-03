@@ -5,7 +5,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 ## Tableau
 | lot | clé (AUS) | branche | tête | état | migrations |
 |---|---|---|---|---|---|
-| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | 584281726 | en cours (fenêtre 1) | aucune prévue (réserve 20261203120000–120090) |
+| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | c873ef4e85 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
 | R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 584281726 | en cours (fenêtre 2) | réserve 20261203100000–100090 |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | 584281726 | en cours (fenêtre 3) | réserve 20261203110000–110090 |
 
@@ -19,7 +19,28 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
   lot R seul ; lieu de montage du Cockpit pour EL/Abteilung = lot QV-2 seul. ETAT-CIBLE / manifest : conflits d'ajout résolus par M10 au merge.
 - Bancs de départ sur la base (environnement vérifié) : zwilling-messung-1203.test.jsx 8/8, netz-messung-1203-pglite 15/15,
   zwilling-was-waere-1203-browser 1/1.
+- 03.12 ~20:25Z — **LOT L LIVRÉ** `m10/zw-lernen-1203` @c873ef4e85 (d243ff03a = empreinte AUS prise sur la base AVANT de toucher
+  le Cockpit ; c873ef4e8 = le lot). Client seul, 0 migration, 0 écriture, 0 lecture neuve : réutilise netz_messung(30) déjà lu par le Cockpit
+  (schritte[] : n, median_wt, mit_frist, im_soll) et frist_werktage des modèles chargés.
+  - Clé `zwilling:lernen_1203` dans `zwillingLernen.js` (lernenAn/lernenDarf/lernenSichtbar) + tagesbericht:netz + rôle Leitung (juge de wasWaereDarf)
+    + carte Messung allumée et lue. Carte `LernKarte.jsx` montée par UNE ligne juste après MessungKarte (NetzCockpit.jsx : 1 import + 1 ligne).
+  - (a) délai proposé = médiane mesurée si ≥ 5 cas (bornée 1–30 jours ouvrés, borne de l'éditeur), seulement si ≠ Frist actuelle ; ancien/nouveau,
+    médiane, n, période affichés. (b) brouillon d'escalade Erinnerung → Vertretung → Leitung si ≥ 5 cas avec Frist et < 80 % dans les temps ;
+    Lohn/Geld : « Erinnerung » seul. (c) étape déplaçable EL → Sicherung/Fuhrpark : indice + preuve mesurée, fonction pure `verschiebbareSchritte`.
+  - Boutons « Simulieren » / « Als Entwurf öffnen » = `entwurfOeffnen()` vers le lot R ; sans lot R : « Simulieren ist nicht verfügbar … Nichts
+    wurde geändert. » Mesure illisible : « Die Messung konnte nicht gelesen werden — keine Vorschläge. »
+  - Bancs : zwilling-lernen-1203-aus 9/9 (paires md5 contre la base : clé absente / « aus » / « AN » / hors Leitung / sans netz / sans mesure,
+    + contre-épreuve AN ; REJOUÉ par M10 : 9/9) · zwilling-lernen-1203 18/18 · zwilling-lernen-1203-browser 1/1 (390/1280 × clair/sombre ×
+    avec/sans R : 0 débordement, cibles ≥ 44 px, AA, 0 appel réseau) · zwilling-messung-1203 8/8 · zwilling-was-waere-1203 23/23 ·
+    zwilling-was-waere-1203-browser 1/1 · netz-cockpit-1202-aus 3/3 · netz-cockpit-1202 11/11 · -r2 14/14 · -r3 13/13 · -browser 4/4 ·
+    netz-vorschlaege-folgen-1202-client 7/7 · npm run build 0.
+  - Captures : travail/M10/L/lernen-{390,1280}-{hell,dunkel}-{mit,ohne}-R.png.
+  - Partagé : docs/schalter/ETAT-CIBLE.md (+1 ligne après zwilling:messung_1203). Fiche docs/schalter/zwilling-lernen-1203.md.
 
 ## Questions à M3
 1. Numéros de migration : M10 a pris les réserves ci-dessus (préfixe du jour, après 20261203000300 de M9, uniques dans les branches
    connues). À confirmer ou renuméroter par M3 avant la pose.
+2. (L) Le lot L ne s'affiche que si `zwilling:messung_1203` est AN (il lit sa mesure). Dépendance acceptée ?
+3. (L) Les délais (a) sont aussi proposés pour les étapes Lohn/Geld (un délai ne monte aucun niveau ; la spéc n'interdit que l'escalade > 1
+   et le déplacement). Les exclure quand même ?
+4. (L) Liste de mots Lohn/Geld/Wochenplan volontairement large (dans le doute : protégé ; ex. tout « Auslagen » = Geld, « planen » = Wochenplan). OK ?
