@@ -1,0 +1,242 @@
+{
+ "vor-pruefen-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-fehlend-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-abrechnung-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-woche-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-archiv-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-pruefen-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-fehlend-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-abrechnung-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-woche-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-archiv-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-pruefen-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-fehlend-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-abrechnung-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-woche-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-archiv-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-pruefen-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-fehlend-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-abrechnung-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-woche-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "vor-archiv-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-pruefen-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-fehlend-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-abrechnung-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-woche-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-archiv-390-light": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-pruefen-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-fehlend-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-abrechnung-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-woche-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-archiv-1280-light": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-pruefen-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-fehlend-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-abrechnung-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-woche-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-archiv-390-dark": {
+  "quer": false,
+  "sw": 390,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-pruefen-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-fehlend-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-abrechnung-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-woche-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ },
+ "nach-archiv-1280-dark": {
+  "quer": false,
+  "sw": 1280,
+  "klein": [],
+  "hatRoot": true
+ }
+}

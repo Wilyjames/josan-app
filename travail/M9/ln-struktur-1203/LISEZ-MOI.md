@@ -13,3 +13,17 @@ Données factices : monde local `?dev=dispo` (Vite + Chromium, aucune requête h
 Au téléphone, la feuille de la maison efface les tuiles de chiffres (décision du 09.11, refonte/ln.js) : sous AN les quatre
 chiffres ne s'y voient donc pas — les mêmes compteurs sont sur les pilules des zones ; « Fehlende anmahnen » a sa propre
 ligne, visible partout (l'en-tête `.ln-kopf` est effacé partout par szene.js).
+
+## C-2 (03.12, demande M3) — les `nach-*.jpg` sont remplacées par l'état C-2 ; `mess-c2.json` : 0 débordement, 0 cible < 44 px
+Hauteur de la zone Fehlend (même monde factice, même geste : la première puce de jour ouverte) :
+
+| | C | C-2 |
+|---|---|---|
+| 390 px (clair) | 9 682 px | 3 897 px (−60 %) |
+| 390 px (sombre) | 9 782 px | 3 897 px |
+| 1280 px (clair) | 6 233 px | 2 830 px (−55 %) |
+| 1280 px (sombre) | 6 247 px | 2 830 px |
+
+Ce qui fait la différence : (a) l'encart Vorschlag en une ligne, Zuordnen … et ⓘ repliés ; (b) Fehlend ne liste plus que les
+boxes SANS LN (5 = le chiffre de la tête) — les 9 dont le LN est zugeordnet sont dans « ✓ Erledigt (9) · diese Woche »,
+replié en bas (règle « erledigt » du 03.12) ; (c) l'aide de chaque section sur une ligne + ⓘ.
