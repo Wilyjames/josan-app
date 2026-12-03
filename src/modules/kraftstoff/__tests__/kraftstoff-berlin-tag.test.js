@@ -95,7 +95,8 @@ describe("③ Beleg stellvertretend — libellé de l'option au jour de Berlin (
     const tx = { id: "tx-a", maId: "ma-a", betrag: 40, createdAt, gesendetAm };
     const a = { id: "an-a", maId: "ma-a", name: "Probe Fahrer", status: "ausgezahlt", nummer: "T-7", transaktion: tx, beleg: { status: "fehlt" } };
     const html = renderToStaticMarkup(h(BelegStellvertretendDialog, { a }));
-    const m = /<option value="tx-a"[^>]*>([^<]*)<\/option>/.exec(html);
+    // Wortlaut 459 (M13, 03.12) : la liste est une JosanWahl ; la transaction préchoisie se lit sur son bouton, tel qu'affiché.
+    const m = /data-feld="transaktionId"[^>]*><span class="jw-wert[^"]*"[^>]*>([^<]*)<\/span>/.exec(html);
     return m && m[1];
   };
   for (const [x, soll, name] of FAELLE)
