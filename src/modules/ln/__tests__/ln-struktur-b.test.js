@@ -80,8 +80,8 @@ describe("② la tête : quatre chiffres", () => {
 describe("③ la file Zu prüfen : un document une fois", () => {
   const W = "24.08-30.08";
   const tag = (bi, d, extra = {}) => ({ key: `${W}|${bi}|${d}`, bi, d, title: `B${bi}`, lnStatus: "eingereicht", rec: { fileId: `f${bi}${d}` }, ...extra });
-  it("cartes eingereicht seulement ; un jour en double compte une fois", () => {
-    const r = zuPruefenFile({ liste: [tag(0, 0), tag(0, 0), tag(0, 1), { ...tag(1, 0), lnStatus: "akzeptiert" }, { ...tag(1, 1), lnStatus: "angefordert" }] });
+  it("cartes eingereicht seulement (+ « akzeptiert » sans rec accepté, revue C-3 ③) ; un jour en double compte une fois", () => {
+    const r = zuPruefenFile({ liste: [tag(0, 0), tag(0, 0), tag(0, 1), { ...tag(1, 0), lnStatus: "akzeptiert", rec: { st: "geprueft" } }, { ...tag(1, 1), lnStatus: "angefordert" }] });
     expect(r.karten.map((e) => e.key)).toEqual([`${W}|0|0`, `${W}|0|1`]);
     expect([r.anzahl, r.doppelt]).toEqual([2, 1]);
   });
@@ -122,7 +122,7 @@ describe("③ la file Zu prüfen : un document une fois", () => {
     expect(dateiIds({ rec: { dateien: [{ fileId: "a" }, { fileId: "b" }, { fileId: "a" }] } })).toEqual(["a", "b"]);
     expect(dateiIds({ fileId: " c " })).toEqual(["c"]);
     expect(dateiIds(null)).toEqual([]);
-    expect(zuPruefenFile()).toEqual({ karten: [], anfragen: [], dossiers: [], anzahl: 0, doppelt: 0, andereWochen: 0, postfachAndereWochen: 0 });
+    expect(zuPruefenFile()).toEqual({ karten: [], anfragen: [], dossiers: [], dossiersAndereWochen: [], anzahl: 0, doppelt: 0, andereWochen: 0, postfachAndereWochen: 0 });
     // C-2 (c) : sans fichier, l'id de la pièce (papier, retour signé sans fichier)
     expect(belegIds({ id: "d-9" })).toEqual(["id:d-9"]);
     expect(belegIds({ rec: { lnId: "ln-1" } })).toEqual(["id:ln-1"]);

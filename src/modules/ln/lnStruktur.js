@@ -12,6 +12,7 @@
 //  PAIE : rien ici ne lit un taux, un montant ou la Zeiterfassung ; la file et la tête ne portent que des compteurs de LN.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { lnRecAkzeptiert } from "./logic.js";
 
 export const LN_STRUKTUR_SCHALTER = "ln:struktur_1203";
 let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
@@ -124,9 +125,10 @@ const anfrageIds = (a) => {
  * `doppelt` : combien de lignes la dédoublonnage a retirées (le banc le mesure).
  */
 export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offen = () => true, woche = "", inWoche = () => true } = {}) {
-  const karten = (Array.isArray(liste) ? liste : []).filter((e) => e && e.lnStatus === "eingereicht");
+  // revue M3 C-3 ③ : un jour « akzeptiert » SANS rec accepté (lnRecAkzeptiert) n'est pas décidé — il reste ici (« Entscheidung fehlt »)
+  const karten = (Array.isArray(liste) ? liste : []).filter((e) => e && (e.lnStatus === "eingereicht" || entscheidungFehlt(e)));
   const keys = new Set(); const kartenOhneDoppel = [];
-  let doppelt = 0; let andereWochen = 0; let postfachAndereWochen = 0;
+  let doppelt = 0; let andereWochen = 0; let postfachAndereWochen = 0; const dossiersAndereWochen = [];
   const gesehen = new Set();
   for (const e of karten) {
     const k = txt(e.key);
@@ -154,14 +156,25 @@ export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offe
   const ds = [];
   for (const d of Array.isArray(dossiers) ? dossiers : []) {
     if (!d || !offen(d)) continue;
-    if (!inWoche(d)) { postfachAndereWochen += 1; continue; }   // revue M3 (03.12) ① : « Zu prüfen · Woche » — l'Eingang d'une autre semaine est compté à part
+    if (!inWoche(d)) { postfachAndereWochen += 1; dossiersAndereWochen.push(d); continue; }   // revue C-3 ① : gardé à part — l'Eingang monté les retire aussi (ausDateien)   // revue M3 (03.12) ① : « Zu prüfen · Woche » — l'Eingang d'une autre semaine est compté à part
     const ids = belegIds(d);
     if (ids.some((f) => gesehen.has(f))) { doppelt += 1; continue; }
     ids.forEach((f) => gesehen.add(f));
     ds.push(d);
   }
-  return { karten: kartenOhneDoppel, anfragen, dossiers: ds, anzahl: kartenOhneDoppel.length + anfragen.length + ds.length, doppelt, andereWochen, postfachAndereWochen };
+  // revue C-3 ④ : des listes au MÊME contenu gardent le MÊME tableau d'un calcul à l'autre (les useMemo de la vue tiennent)
+  const v = _letzteFile;
+  const out = { karten: stabil(v && v.karten, kartenOhneDoppel), anfragen: stabil(v && v.anfragen, anfragen), dossiers: stabil(v && v.dossiers, ds),
+    dossiersAndereWochen: stabil(v && v.dossiersAndereWochen, dossiersAndereWochen),
+    anzahl: kartenOhneDoppel.length + anfragen.length + ds.length, doppelt, andereWochen, postfachAndereWochen };
+  _letzteFile = out;
+  return out;
 }
+let _letzteFile = null;
+/** Le tableau d'avant s'il a exactement les mêmes éléments (mêmes références, même ordre) ; sinon le nouveau. */
+const stabil = (alt, neu) => (Array.isArray(alt) && alt.length === neu.length && alt.every((x, i) => x === neu[i]) ? alt : neu);
+/** Revue C-3 ③ : « akzeptiert » sans rec accepté — la décision manque encore. */
+export const entscheidungFehlt = (e) => !!e && e.lnStatus === "akzeptiert" && !lnRecAkzeptiert(e.rec);
 
 /** Les cartes de la file, groupées Baustelle → jour (l'ordre de la liste d'entrée est gardé dans chaque groupe). */
 export function nachBaustelle(karten = []) {
@@ -182,6 +195,7 @@ export function ausDateien(file, zurueckDossiers = null) {
     ...(Array.isArray(f.karten) ? f.karten : []).flatMap(belegIds),
     ...(Array.isArray(f.anfragen) ? f.anfragen : []).flatMap(anfrageIds),
     ...(Array.isArray(zurueckDossiers) ? zurueckDossiers : []).flatMap(belegIds),
+    ...(Array.isArray(f.dossiersAndereWochen) ? f.dossiersAndereWochen : []).flatMap(belegIds),   // revue C-3 ① : l'Eingang monté = la semaine seule
   ]);
 }
 

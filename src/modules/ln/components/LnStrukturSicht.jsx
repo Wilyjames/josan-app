@@ -15,10 +15,10 @@
 //   · entscheidungen : les jours décidés (angenommen / abgelehnt), repliés.
 //  PAIE : aucun taux, aucun montant, aucune Zeiterfassung ne passe ici.
 // ============================================================
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { LnSec } from "./LnSec.jsx";
-import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge } from "../lnStruktur.js";
+import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
@@ -28,7 +28,7 @@ const tagWort = (e) => `${e && e.d != null && DAYS_S[e.d] ? tt(DAYS_S[e.d]) : ""
 /** Revue M3 (03.12) ③ : jamais la clé brute d'un jour à l'écran — sans libellé, « Tag unbekannt ». */
 export const tagText = (e) => tagWort(e) || tt("Tag unbekannt");
 
-const LEER = Object.freeze({ karten: [], anfragen: [], dossiers: [], anzahl: 0, andereWochen: 0, postfachAndereWochen: 0 });
+const LEER = Object.freeze({ karten: [], anfragen: [], dossiers: [], dossiersAndereWochen: [], anzahl: 0, andereWochen: 0, postfachAndereWochen: 0 });
 
 /** Un bloc replié ; son contenu n'est rendu (donc lu) qu'une fois ouvert. */
 export function Aufklapp({ titel, anker, n = 0, start = false, children }) {
@@ -82,7 +82,7 @@ export default function LnStrukturSicht({
   // revue M3 (03.12) ④ : l'objet `file` est recalculé à chaque rendu de la vue ; l'ensemble, lui, ne change que si son CONTENU
   // change — le même objet est rendu tant que les fichiers sont les mêmes (l'Eingang du Postfach ne se re-rend pas pour rien)
   const ausRef = useRef(null);
-  const ausNeu = ausDateien(f, zurueckDossiers);
+  const ausNeu = useMemo(() => ausDateien(f, zurueckDossiers), [f.karten, f.anfragen, f.dossiersAndereWochen, zurueckDossiers]);   // revue C-3 ④
   if (!gleicheMenge(ausRef.current, ausNeu)) ausRef.current = ausNeu;
   const aus = ausRef.current;
   const L = Array.isArray(liste) ? liste : [];
@@ -107,7 +107,7 @@ export default function LnStrukturSicht({
         {gruppen.map((g) => (
           <div key={g.key} className="ln-struktur-gruppe" data-anker="ln.struktur.baustelle">
             <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
-            {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)}
+            {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={entscheidungFehlt(e) ? tt("Entscheidung fehlt") : null} />)}
           </div>))}
         {f.anzahl === 0 && (vollstaendig
           ? <div className="okrow" data-anker="ln.struktur.nichts">✓ <span>{tt("Nichts zu prüfen in dieser Woche.")}</span></div>

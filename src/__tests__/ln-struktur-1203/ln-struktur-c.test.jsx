@@ -554,12 +554,13 @@ describe("revue M3 (03.12) ② ③ : le juge de LnZentrale, « → neuer LN unte
     lnStrukturSetzen(true);
     return renderToStaticMarkup(createElement(LnStrukturSicht, { seg, wocheTag: TAG, file: zuPruefenFile({ liste }), liste, karte: () => null, boxKarte: () => null, postfachGelesen: true }));
   };
-  it("② un jour « akzeptiert » sans pièce acceptée (lnRecAkzeptiert faux) n'est PAS Erledigt ; acceptée → Erledigt", () => {
+  it("② un jour « akzeptiert » sans pièce acceptée (lnRecAkzeptiert faux) n'est PAS Erledigt — il reste à prüfen (revue C-3 ③) ; acceptée → Erledigt", () => {
     const ok = { key: "k-ok", d: 1, dd: new Date("2026-11-10T00:00:00Z"), lnStatus: "akzeptiert", rec: { st: "geprueft" } };
     const faux = { key: "k-faux", d: 2, dd: new Date("2026-11-11T00:00:00Z"), lnStatus: "akzeptiert", rec: { st: "hochgeladen" } };
     const h = sicht([ok, faux]);
     expect(h).toContain('data-key="k-ok"');
-    expect(h).not.toContain('data-key="k-faux"');
+    expect(h.match(/data-key="k-faux"/g)).toHaveLength(1);   // dans la file, une fois — pas dans Erledigt
+    expect(h).toContain("Entscheidung fehlt");
     expect(sicht([ok, faux], "entscheidungen")).not.toContain('data-key="k-faux"');
   });
   it("② un jour « abgelehnt » reste Erledigt (décision prise) et sa ligne dit « → neuer LN unter Fehlend »", () => {
