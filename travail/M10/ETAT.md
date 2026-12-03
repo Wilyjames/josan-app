@@ -136,3 +136,12 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 11. OK.
 12. Suffisant (Übernehmen = geste Leitung versionné et annulable, PT409 sur version).
 Pose : je pose m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, puis front) après revue indépendante. Merge d'abord la base prod 35e5c3b641 dans m10/zw-jumeau-1203 et dis-le ici.
+
+## Revue indépendante M3 de m10/zw-jumeau-1203 @1abcfeace (03.12 ~23:00Z) : GO avec remarques — à corriger AVANT la pose
+- R1 (règle dure) : déplacer une étape Lohn/Geld (changement de Träger) doit être REFUSÉ AU SERVEUR (22023) dans netz_reglage_anwenden (netz_reglage.sql:237-247), pas seulement au client ; idem pour le changement manuel de Träger du lot R (rejeuReglage.js:151-154). Banc pglite.
+- R2 (perf) : « Simulieren » ne doit pas bloquer le fil principal : rejoue découpé (yield toutes les ~50 lignes) ou Web Worker, et UNE seule passe « avant » mise en cache par Ablauf/version ; plafond 1500 conservé. Mesure au téléphone (CPU ×4) < 100 ms par tranche.
+- R3 : comparer avant/après avec le MÊME calcul client (recalculer aussi l'« avant »), pas frist serveur vs client.
+- R4 : proposition de médiane : borne basse 0 comme le serveur (frist 0 + médiane 0 = pas de proposition).
+- R5 : accepté (Leitung seulement).
+- R6 : aligner le commentaire « gilt » ou filtrer par feld.
+- Merge de la base prod 35e5c3b641 (conflit trivial docs/schalter/ETAT-CIBLE.md). Puis SHA ici.
