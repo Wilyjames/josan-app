@@ -33,7 +33,7 @@ function startWerte(projekt) {
 
 /** M11 (NACHTRAG-MODELL-1203, D2/D3) : `modell` (optionnel) — ni NT manuel €, ni « Budget gesamt » du Tracker (le budget
  *  du modèle = Σ positions × prix, dans le Cockpit). Absent = l'écran d'aujourd'hui. */
-export default function TrackerParameter({ projekt = {}, nachtraege = [], darf = false, onSpeichern = null, modell = false }) {
+export default function TrackerParameter({ projekt = {}, nachtraege = [], darf = false, onSpeichern = null, modell = false, zahlen = null }) {   // M11 (revue M3) : `zahlen` = { [losId]: { lvNetto, lvBrutto, ntRegisterNetto } } du MOTEUR du modèle — un seul calcul ; absent = losBudget
   const [f, setF] = useState(() => startWerte(projekt));
   const [fehler, setFehler] = useState("");
   const par = trackerParameter(projekt);
@@ -79,7 +79,7 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
             </tr></thead>
             <tbody>
               {(projekt.lose || []).map((l, i) => {
-                const b = losBudget(l, nachtraege, par); const e = f.lose[l.id] || {};
+                const b = (modell && zahlen && zahlen[l.id]) || losBudget(l, nachtraege, par); const e = f.lose[l.id] || {};
                 return (
                   <tr key={l.id} data-testid={`tp-los-${l.projektNr}`}>
                     <td><span aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, marginRight: 6, background: losFarbe(l, i) }} />{l.projektNr}</td>
@@ -91,7 +91,7 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
                     <td className="r"><input className="inp w-betrag" aria-label={`${tt("Budget netto")} ${l.projektNr}`} value={e.budgetNetto || ""} placeholder={zahl(b.lvNetto)} readOnly={!darf} onChange={setLos(l.id, "budgetNetto")} /></td>
                     {!modell && <td className="r"><input className="inp w-betrag" aria-label={`${tt("NT manuell")} ${l.projektNr}`} value={e.ntManuellNetto || ""} placeholder="0" readOnly={!darf} onChange={setLos(l.id, "ntManuellNetto")} />
                       {b.ntManuellAbweichung && <div className="fns" data-testid="tp-nt-abweichung">{tt("Menge NT manuell × Preis")}: {euro(b.ntManuellMengenWert)}</div>}</td>}
-                    <td className="r tnum">{euro(b.ntRegisterNetto)}</td>
+                    <td className="r tnum" data-testid={modell ? "tp-nt-register" : undefined}>{euro(b.ntRegisterNetto)}</td>
                     {!modell && <td className="r tnum" data-testid="tp-budget-gesamt">{euro(b.gesamtNetto)}</td>}
                     <td><JosanWahl className="inp" aria-label={`${tt("Farbe")} ${l.projektNr}`} value={e.farbe || ""} disabled={!darf} onChange={setLos(l.id, "farbe")}>
                       <option value="">{tt("Standard")}</option>

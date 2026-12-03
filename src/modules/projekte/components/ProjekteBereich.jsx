@@ -784,7 +784,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           sd={data && data.stammdaten ? data.stammdaten : null}
           verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
           drole={drole} akteur={akteur} toast={toast} />
-      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} />
+      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} modellExtras={modell ? (n) => <><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>{darfSchreiben && nachtragNaechste(n.status).includes("abgerechnet") && <button className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert="abgerechnet" onClick={() => statusSetzen(n, "abgerechnet")}>→ {tt(AKTION_LABEL.abgerechnet)}</button>}{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}</> : undefined} />
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
@@ -1071,7 +1071,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le liseré de la carte porte la couleur du statut : on voit d'un
               coup d'œil ce qui dort en « erfasst » et ce qui est acquis. */}
           {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerRegister projekt={projekt} nachtraege={projektNachtraege} />}{/* T51 W3 : le registre du Tracker, read_from projekte:nachtrag_tracker (AUS : pas monté, la liste reste telle quelle) ; les gestes restent sur les cartes */}<div className="kf-liste">
-          {projektNachtraege.map((n) => {
+          {!modell && projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.
             const naechste = nachtragNaechste(n.status)   // PN-10 : genehmigt → storniert sous projekte:nachtrag_storno

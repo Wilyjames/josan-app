@@ -15,7 +15,8 @@ import { PROJEKTE_QK } from "../repository.js";
 import LvLosePanel from "../components/LvLosePanel.jsx";
 import NachtragModellPanel from "../components/NachtragModellPanel.jsx";
 import ProjekteBereich from "../components/ProjekteBereich.jsx";
-import { NACHTRAG_MODELL_SCHALTER } from "../nachtragModell.js";
+import { NACHTRAG_MODELL_SCHALTER, modellStand } from "../nachtragModell.js";
+import { euro } from "../../../lib/format.js";
 import { vierLose, register } from "./fixtures/t51-vier-lose.js";
 import { flach, alle } from "./rev-projekte-1111-flach.js";
 
@@ -127,6 +128,22 @@ describe("③ clé AN + drapeau : les vues du modèle", () => {
     expect(par).toContain('data-testid="nm-schalter"');
     expect(par).not.toContain("NT genehmigt netto (manuell)");
   });
+  it("revue M3 (2) : UN seul calcul — Parameter « NT aus Register » = le NT genehmigt du Cockpit ; LV netto + NT = Budget du Cockpit", () => {
+    const st = modellStand(modellProjekt(), daten(), { heute: "2026-12-31" });
+    const par = vue("parameter");
+    const zellen = [...par.matchAll(/data-testid="tp-nt-register">([^<]*)</g)].map((m) => m[1]);
+    expect(zellen).toEqual(st.lose.map((t) => euro(t.kpi.genehmigtCt / 100)));
+    expect(st.lose.some((t) => t.kpi.genehmigtCt > 0)).toBe(true);
+    const cockpit = vue("cockpit");
+    for (const t of st.lose) { expect(t.kpi.lvNettoCt + t.kpi.genehmigtCt).toBe(t.kpi.budgetCt); expect(cockpit).toContain(euro(t.kpi.budget)); }
+  });
+  it("revue M3 (1) : le menu « … » porte les gestes d'aujourd'hui, une fois par Nachtrag ; absent sans modellExtras", () => {
+    const html = vue("nachtraege", { modellExtras: (n) => <button type="button" data-extra={n.id}>x</button> });
+    const ids = [...html.matchAll(/data-extra="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBe([...html.matchAll(/data-testid="nm-mehr"/g)].length);
+    expect(ids.length).toBeGreaterThan(0); expect(new Set(ids).size).toBe(ids.length);
+    expect(vue("nachtraege")).not.toContain('data-testid="nm-mehr"');
+  });
   it("un calcul qui jette : message, l'écran ne tombe pas", () => {
     const html = renderToStaticMarkup(<QueryClientProvider client={queryClient}><NachtragModellPanel projekt={{ ...modellProjekt(), lose: [null, { get id() { throw new Error("kaputt (erfunden)"); } }] }} /></QueryClientProvider>);
     expect(html).toContain('data-testid="nm-rechenfehler"');
@@ -144,9 +161,9 @@ describe("④ ProjekteBereich : les anciens calculs absents pour un projet du mo
     const lv = alle(baum, (n) => n.type && n.type.name === "LvLosePanel");
     // TrackerRegister reste monté (ligne de ProjekteBereich gelée par t51-w3-register) : c'est LUI qui se tait pour un projet du modèle
     const reg = alle(baum, (n) => n.type && n.type.name === "TrackerRegister").map((n) => flach(n.type, n.props)).filter(Boolean).length;
-    return { kandidaten: anker("projekte.nachtrag-kandidaten"), nachtraege: anker("projekte.nachtraege"), chips, lv, register: reg };
+    return { kandidaten: anker("projekte.nachtrag-kandidaten"), nachtraege: anker("projekte.nachtraege"), karten: anker("chefin-nachtrag"), chips, lv, register: reg };
   };
-  it("clé AN + drapeau : ni Kandidaten, ni forecast, ni registre T51 ; la liste des Nachträge reste ; LvLosePanel reçoit les droits", () => {
+  it("clé AN + drapeau : ni Kandidaten, ni forecast, ni registre T51, ni cartes ; la section Nachträge reste ; LvLosePanel reçoit les droits", () => {
     _readFromFuerBank({ [NACHTRAG_MODELL_SCHALTER]: "an", "projekte:nachtrag_tracker": "an" });
     const s = schirm(modellProjekt());
     expect(s.kandidaten).toBe(0);
@@ -154,6 +171,11 @@ describe("④ ProjekteBereich : les anciens calculs absents pour un projet du mo
     expect(s.register).toBe(0);
     expect(s.nachtraege).toBe(1);
     expect(s.lv[0].props).toMatchObject({ darfEntscheiden: true, drole: "chefin", darfLeitung: true });
+    // revue M3 (1) : plus de cartes ; leurs gestes hors modèle passent dans le menu « … » (mêmes portes, mêmes ancres)
+    expect(s.karten).toBe(0);
+    const extra = s.lv[0].props.modellExtras(register()[0]);
+    const anker = JSON.stringify(extra, (k, v) => (k === "_owner" || typeof v === "function" ? undefined : v));
+    expect(anker).toContain("projekte.nachtrag-pdf");
   });
   it("clé AN, projet sans drapeau : tout est là", () => {
     _readFromFuerBank({ [NACHTRAG_MODELL_SCHALTER]: "an", "projekte:nachtrag_tracker": "an" });
@@ -161,6 +183,7 @@ describe("④ ProjekteBereich : les anciens calculs absents pour un projet du mo
     expect(s.kandidaten).toBe(1);
     expect(s.chips).toMatch(/Restbudget|Marge nicht messbar/);
     expect(s.register).toBe(1);
+    expect(s.karten).toBeGreaterThan(0); expect(s.lv[0].props.modellExtras).toBeUndefined();
   });
   it("clé AUS, projet AVEC drapeau : tout est là", () => {
     const s = schirm(modellProjekt());

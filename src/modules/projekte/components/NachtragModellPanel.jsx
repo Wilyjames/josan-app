@@ -22,7 +22,7 @@ import { projekteRepository } from "../repository.js";
 import { schreibGeste } from "../eingabe.js";
 import { nachtragNaechste } from "../nachtrag.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
-import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS } from "../nachtragModell.js";
+import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto } from "../nachtragModell.js";
 import { lvRechnungenLesen, lvImportieren, fuerSchirm, modellNachtraege } from "../nachtragModellSchirm.js";
 import TrackerCockpit from "./TrackerCockpit.jsx";
 import TrackerAlarm from "./TrackerAlarm.jsx";
@@ -115,7 +115,7 @@ function Register({ stand, projekt }) {
 }
 
 export default function NachtragModellPanel({ projekt = {}, darf = false, darfNachtrag = false, darfEntscheiden = false, darfLeitung = false, drole = null,
-  akteur = null, toast = null, ansichtStart = "cockpit" }) {
+  akteur = null, toast = null, ansichtStart = "cockpit", modellExtras = null }) {   // modellExtras(n) : les gestes d'aujourd'hui hors du modèle (PDF, Bearbeiten, Zahlung, Nachweis, abgerechnet), rendus par ProjekteBereich avec SES portes
   const q = useQuery({ queryKey: LV_QK, queryFn: lvRechnungenLesen });
   const heute = heuteIso();
   const daten = q.data || LEER;
@@ -244,6 +244,8 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
                       <button key={g.nach} type="button" className="btn-ghost sm" style={{ minHeight: 44 }} data-testid="nm-geste" data-id={n.id} data-nach={g.nach}
                         disabled={!!laeuft} onClick={() => geste(e, g)}>→ {tt(GESTE_WORT[g.nach] || g.nach)}</button>))}
                   </div>}
+                  {typeof modellExtras === "function" && <details className="no-print" data-testid="nm-mehr"><summary className="linkbtn" aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")} style={{ minHeight: 44, minWidth: 44, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>…</summary>
+                    <div className="kf-lt-akt" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{modellExtras(n)}</div></details>}
                 </li>);
             })}
           </ul>}
@@ -269,7 +271,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
 
         {ok && ansicht === "parameter" && <>
           {(darf || darfLeitung) && <ModellSchalter projekt={projekt} darfLeitung={darfLeitung} onSpeichern={speichern} />}
-          <TrackerParameter projekt={projekt} nachtraege={alle} darf={darf} onSpeichern={speichern} modell />
+          <TrackerParameter projekt={projekt} nachtraege={alle} darf={darf} onSpeichern={speichern} modell zahlen={ok ? Object.fromEntries(lose.map((t) => [t.losId, { lvNetto: t.kpi.lvNetto, lvBrutto: brutto(t.kpi.lvNettoCt, stand.param.mwst) / 100, ntRegisterNetto: t.kpi.genehmigtCt / 100 }])) : null} />
         </>}
       </div>
     </section>
