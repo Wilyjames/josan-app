@@ -1154,7 +1154,9 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
   // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
   // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
   const frei = letzteFreigabe(d);
-  if (freigabeMitnehmen && frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
+  // OF-1 (03.12) : un LN Büro (variante figée) repart SANS signature (plus haut) et donc sans Freigabe : la
+  // Freigabe d'un LN Büro suit la signature bureau, jamais une reprise. Sans variante : la règle d'hier.
+  if (freigabeMitnehmen && frei && !d.variante && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
     const text = `Freigabe übernommen aus v${d.version}`;
     neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
     neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];

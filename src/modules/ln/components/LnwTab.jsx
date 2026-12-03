@@ -26,7 +26,7 @@
 //  avec son motif, quand le Kunde n'est pas réglé ou qu'un code de rôle n'a
 //  pas de correspondance.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument } from "../projektBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -106,7 +106,7 @@ export default function LnwTab({
   // d'écriture de la maison, qui descendent maintenant jusqu'ici.
   akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, mutiereStammdaten = null, /* HOTFIX LN-ZEITRAUM 11.11 : la porte des Stammdaten de l'hôte */ // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
 }) {
-  // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
+  const bueroProjekte = useBueroProjekte(); /* OF-1 (ln:projekt_buero_1203) : AUS = null, rien lu */ // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
   // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
   // masque l'autre en silence.
   const kannSenden = darfBereich("dokument-senden", drole, schreibRechte);
@@ -359,7 +359,7 @@ export default function LnwTab({
   // destinataires.
   const sendenGeste = async (id, { ziele = [], von = "" } = {}) => {
     const dok = await vollesDokument(id, dokQ.data);   // K3-SCHALTER-D2 (PRÜFER-20 ROT 1) : le gabarit lit le contenu — sous tables la fiche complète (dokument_lesen), jamais la tête
-    const gab = dok ? gabaritFuerDokument(dok) : null;
+    const gab = dok ? gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, bueroProjekte) }) : null;   // OF-1 : AUS = la variante nulle, le gabarit d'aujourd'hui
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
     // W5 (b) : sous `ln:ordre_unterschrift`, libérer puis envoyer en un geste ; AUS : versenden seul, comme hier
@@ -479,7 +479,7 @@ export default function LnwTab({
 
       {gewaehlt && gruppe && (
         <LnwVorbereitung
-          lnZeitraum={grundlage ? grundlage.lnZeitraum : null}
+          lnZeitraum={grundlage ? grundlage.lnZeitraum : null} bueroProjekte={bueroProjekte}
           stammdaten={sd}
           kundeName={(grundlage && grundlage.kundeName) || clean(gewaehlt.kunde)}
           einsaetze={einsaetze}

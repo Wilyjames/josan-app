@@ -34,7 +34,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
 // ============================================================
-import { useMemo, useState } from "react";
+import { MEHRERE_BUERO_CODE } from "../projektBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   // W5 (b) 12.11 : le verbe unique sous ln:ordre_unterschrift (même ligne : fichier zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -97,10 +97,10 @@ export default function LnwVorbereitung({
   planStaende = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
-  lnZeitraum = null, onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
+  lnZeitraum = null, bueroProjekte = null, onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast, baustellen = null, ergaenzen = null, onQuittieren = null, // W2 : les clés de la grappe, et les Pflichtangaben de la routine commune (lnwPlanEingaben.js)
 }) {
   const [laeuft, setLaeuft] = useState(false);
-  const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
+  const [bueroWahl, setBueroWahl] = useState(null); /* OF-1 : le projet Büro choisi par le LN-Manager quand plusieurs répondent */ const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState(null); // W2 : la période dont la porte a refusé — le refus se dit DANS sa carte, pas seulement en tête
 
   const entscheidung = useMemo(
     () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
@@ -113,10 +113,10 @@ export default function LnwVorbereitung({
     const r = lnwVorbereiten({
       kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
-      akte, baustelleKey, kopf, sd: stammdaten || null, lnZeitraum, // LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App · HOTFIX LN-ZEITRAUM 11.11 : la découpe du réglage de la Baustelle, la même que le planFolger
+      akte, baustelleKey, kopf, sd: stammdaten || null, lnZeitraum, ...(Array.isArray(bueroProjekte) ? { projekte: bueroProjekte, bueroProjektId: bueroWahl } : {}), // OF-1 (AUS : rien de passé) · LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App · HOTFIX LN-ZEITRAUM 11.11 : la découpe du réglage de la Baustelle, la même que le planFolger
     }); return lnwPlanErgaenztAlle(r, ergaenzen); // W2 : la MÊME fassung que le planFolger
   }, [kunde, einsaetze, ist, befund, personalnummern, material,
-    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten, lnZeitraum]);
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten, lnZeitraum, bueroProjekte, bueroWahl]);
 
   // ============================================================
   //  07.10.2026 · Wortlaut 410 ① à ③ — LE DERNIER ÉTAT MODIFIÉ PRIME.
@@ -337,7 +337,7 @@ export default function LnwVorbereitung({
 
       {/* ---- les périodes ---- */}
       {lage && lage.refus &&
-        <div className="lnwv-warn" data-testid="lnwv-lage-refus">{tt(lage.refus.text)}</div>}
+        <div className="lnwv-warn" data-testid="lnwv-lage-refus">{tt(lage.refus.text)}{lage.refus.code === MEHRERE_BUERO_CODE && Array.isArray(lage.refus.projekte) && <div data-testid="lnwv-buero-wahl">{lage.refus.projekte.map((p) => (   /* OF-1 : jamais de choix automatique — le LN-Manager rattache */ <button key={p.id} type="button" className="btn-ghost" data-testid={`lnwv-buero-wahl-${p.id}`} onClick={() => setBueroWahl(p.id)}>{p.name}</button>))}</div>}</div>}
 
       {lage && !lage.refus &&
         <>

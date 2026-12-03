@@ -371,7 +371,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // (`LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN`), à trancher par le propriétaire.
   // Allumée, un Leistungsnachweis ne se signe que libéré (`letzteFreigabe`) ou
   // parti (`gesendet`, `zurück erhalten`) ; Checkliste et Kontrolle jamais.
-  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {
+  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && zone.id !== BUERO_ZONE_ID && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {   // OF-1 : le bureau signe AVANT la Freigabe (préparer → corriger → signer → Freigabe) ; zone absente hors variante
     return refus("nicht_freigegeben", { zustand: d.zustand });
   }
   const name = txt(person && person.name);

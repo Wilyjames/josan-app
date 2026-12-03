@@ -45,7 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
+import { bueroFreigabeRefus } from "../../modules/ln/projektBuero.js"; /* OF-1 (03.12) : la garde de la Freigabe Büro (AUS : jamais) */ import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
 import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
@@ -1000,7 +1000,7 @@ const _ablageRoh = {
    *  @leser freigabeStand src/modules/ln/postfach.js src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
-  async freigeben(id, { von = null, grund = "", gabarit = null, einsaetze = null, empfaenger = null, profile = null } = {}) {
+  async freigeben(id, { von = null, grund = "", gabarit = null, einsaetze = null, empfaenger = null, profile = null, bueroProjekt = null } = {}) {   // OF-1 : `bueroProjekt` (optionnel) = le projet Büro du LN, s'il lève l'obligation de signature
     const nein = wache("freigeben");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1025,7 +1025,7 @@ const _ablageRoh = {
     // c est qu il y en ait un — sans lui, rien ne se mesure, et sans mesure rien
     // ne se libère.
     const G = gabarit || gabaritFuerDokument(dok);
-    let plan;
+    /* OF-1 (03.12, ln:projekt_buero_1203 ; AUS : null) — un LN Büro ne se libère qu'après la signature du bureau. */ const bueroNein = bueroFreigabeRefus({ dokument: dok, gabarit: G, projekt: bueroProjekt }); if (bueroNein) return { refus: refus(bueroNein.code, { text: bueroNein.text }) }; let plan;
     try { plan = await messeDokumentPdf(G, dok); }
     catch (e) {
       return { refus: refus("freigabe_ohne_pdf_mass", { grund: (e && e.message) || String(e) }) };

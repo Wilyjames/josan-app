@@ -90,3 +90,91 @@ export function bueroFreigabeErlaubt({ dokument = null, projekt = null } = {}, {
 export function lnwVarianteFuer(projekt, { an = lnProjektBueroAn() } = {}) {
   return an && istBueroProjekt(projekt) ? LNW_VARIANTE_INFRAGO_BUERO : null;
 }
+
+// ------------------------------------------------------------
+//  OF-1 · ÉTAPE 3 (03.12) — LE BRANCHEMENT. Toujours pur : la liste des projets est une ENTRÉE.
+//  AUS (ou liste absente) : chaque fonction rend la réponse d'aujourd'hui (aucune variante, rien de forcé).
+// ------------------------------------------------------------
+export const MEHRERE_BUERO_CODE = "mehrere_buero_projekte";
+export const MEHRERE_BUERO_TEXT = "Mehrere Büro-Projekte: bitte zuordnen";
+export const FREIGABE_NACH_BUERO_CODE = "unterschrift_vor_freigabe";
+export const FREIGABE_NACH_BUERO_TEXT = "Freigabe erst nach der Unterschrift des LN-Managements";
+
+const istObjekt = (x) => !!x && typeof x === "object";
+const zielAus = (e) => ({ pnr: txt(e.pnr), anr: txt(e.anr), baustelle: txt(e.baustelle) });
+
+/** Le choix de la variante pour une préparation : la tête (`kopf` : pnr, anr, baustelle) et les Einsätze.
+ *  Rend { variante, projekt, mehrere } :
+ *   · un seul projet Büro répond → variante "infrago_buero", projekt ;
+ *   · plusieurs → JAMAIS de choix ici : `mehrere` les nomme (sauf `projektId` = le choix du LN-Manager parmi eux) ;
+ *   · aucun, AUS, liste absente → { variante: null, projekt: null, mehrere: [] }. */
+export function lnwBueroWahl({ kopf = null, einsaetze = null } = {}, projekte, { an = lnProjektBueroAn(), projektId = null } = {}) {
+  const leer = { variante: null, projekt: null, mehrere: [] };
+  if (!an || !Array.isArray(projekte) || !projekte.length) return leer;
+  const ziele = [kopf, ...(Array.isArray(einsaetze) ? einsaetze : [])].filter(istObjekt).map(zielAus);
+  if (!ziele.length) return leer;
+  const kand = projekte.filter((p) => istBueroProjekt(p) && ziele.some((e) => gehoertZuProjekt(p, e)));
+  if (!kand.length) return leer;
+  if (kand.length === 1) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: kand[0], mehrere: [] };
+  const gewaehlt = txt(projektId) ? kand.find((p) => txt(p.id) === txt(projektId)) : null;
+  if (gewaehlt) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: gewaehlt, mehrere: [] };
+  return { variante: null, projekt: null, mehrere: kand };
+}
+
+/** Le refus « plusieurs projets Büro » d'une préparation, avec le choix à offrir. */
+export function mehrereBueroRefus(mehrere) {
+  return { code: MEHRERE_BUERO_CODE, text: MEHRERE_BUERO_TEXT,
+    projekte: (Array.isArray(mehrere) ? mehrere : []).map((p) => ({ id: txt(p.id), name: txt(p.name) || txt(p.pnr) || txt(p.id) })) };
+}
+
+const feldWert = (dok, name) => {
+  const f = dok && dok.felder ? dok.felder[name] : null;
+  return f && typeof f === "object" ? txt(f.wert) : txt(f);
+};
+
+/** La variante d'un document rangé : FIGÉE (`dok.variante`, posée à la signature bureau) d'abord ; sinon
+ *  recalculée depuis les projets (un seul projet Büro répond : la variante ; plusieurs ou aucun : null). */
+export function lnwVarianteFuerDokument(dok, projekte, { an = lnProjektBueroAn() } = {}) {
+  if (!istObjekt(dok)) return null;
+  if (txt(dok.variante)) return txt(dok.variante);
+  return lnwBueroWahl({ kopf: dokumentZiel(dok) }, projekte, { an }).variante;
+}
+
+/** Ce qu'un document (ou un dossier du Postfach : `anr`, `baustelle`) dit de son rattachement. */
+function dokumentZiel(dok) {
+  return { anr: txt(dok.anr) || feldWert(dok, "anr") || feldWert(dok, "b1_projekt"),
+    pnr: txt(dok.pnr) || feldWert(dok, "b1_projektNr"), baustelle: feldWert(dok, "baustelle") || txt(dok.baustelleName) || (typeof dok.baustelle === "string" ? txt(dok.baustelle) : "") };
+}
+
+/** Le projet Büro UNIQUE d'un document ou d'un dossier, ou null (aucun, plusieurs, AUS). */
+export function bueroProjektFuerDokument(dok, projekte, { an = lnProjektBueroAn() } = {}) {
+  if (!istObjekt(dok)) return null;
+  return lnwBueroWahl({ kopf: dokumentZiel(dok) }, projekte, { an }).projekt;
+}
+
+/** Le lecteur `varianteFuer(dok)` à passer au Postfach (postfach.js#postfachLesen). AUS ou liste absente : null
+ *  (le Postfach d'aujourd'hui, sans même un appel). */
+export function bueroVarianteLeser(projekte, { an = lnProjektBueroAn() } = {}) {
+  if (!an || !Array.isArray(projekte) || !projekte.length) return null;
+  return (dok) => lnwVarianteFuerDokument(dok, projekte, { an });
+}
+
+/** planFolger — un LN Büro naît du plan quoi qu'en disent `ln:vorbereitet_nur_auf_wunsch` et `ln:auf_kommando` :
+ *  la LN-Art est forcée « Vorbereitet ». `wahl` = le résultat de lnwBueroWahl (porté par la préparation). */
+export function bueroErzwingtVorbereitung(wahl) {
+  return !!(wahl && wahl.variante === LNW_VARIANTE_INFRAGO_BUERO && wahl.projekt);
+}
+
+/** La garde de la Freigabe (porte `dokumentAblage.freigeben`) : null = permis, sinon le refus nommé, texte allemand.
+ *  Un LN est « Büro » si son gabarit l'est, s'il porte la variante figée, ou si l'appelant nomme son projet Büro.
+ *  Le projet (s'il est connu) peut lever l'obligation (`unterschrift_vor_freigabe === false`) ; inconnu : ja. AUS : null. */
+export function bueroFreigabeRefus({ dokument = null, gabarit = null, projekt = null } = {}, { an = lnProjektBueroAn() } = {}) {
+  if (!an) return null;
+  const buero = (istObjekt(gabarit) && txt(gabarit.variante) === LNW_VARIANTE_INFRAGO_BUERO)
+    || (istObjekt(dokument) && txt(dokument.variante) === LNW_VARIANTE_INFRAGO_BUERO)
+    || istBueroProjekt(projekt);
+  if (!buero) return null;
+  if (projekt && !unterschriftVorFreigabe(projekt)) return null;
+  if (bueroUnterschrieben(dokument)) return null;
+  return { code: FREIGABE_NACH_BUERO_CODE, text: FREIGABE_NACH_BUERO_TEXT };
+}
