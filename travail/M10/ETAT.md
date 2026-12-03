@@ -1,8 +1,6 @@
 # M10 — état (rempli par M10)
-Mission : OF-2 (envoi LN par e-mail via Microsoft Graph), clé ln:mail_ms_1203 AUS. Spécification : travail/M3/OFFENBACH-LN-MAIL-1203.md.
-Branche : m10/of2-mail-1203 (base fc3f77f57a = prod 03.12 16:57Z).
-Partage du travail : OF-1 (ciblage projets, variante LNW_INFRAGO_BUERO, signature bureau) = M9 → NE PAS toucher. src/modules/ln/* et src/legacy/App.jsx = M9.
-Interface OF-1 ↔ OF-2 : ln-mail lit l'état « freigegeben » du LN existant ; le réglage « Unterschrift vor Freigabe erforderlich » est stocké par OF-2 et lu par OF-1.
+Mission : SUITE DU JUMEAU NUMÉRIQUE (lots L, R, QV-2+Entlastung), 3 fenêtres max. Spécification : travail/M3/JUMEAU-SUITE-1203.md. (OF-2 reste chez M9.)
+Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base fc3f77f57a = prod 03.12 16:57Z).
 
 ## Journal M10
 (vide)
