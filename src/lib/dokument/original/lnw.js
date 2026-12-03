@@ -52,6 +52,7 @@ import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 import { UNTERSCHRIFT_FELDER, zeilenFeld } from "./unterschriftFelder.js";
 // OF-1 (03.12) : la variante « Infrago Büro », lue sur le GABARIT seulement (une entrée pure).
 import { istInfragoBueroGabarit, infragoBueroFeld, bueroBlockschrift, BUERO_ZONE_ID } from "../../lnwInfragoBuero.js";
+import { lnQrText, lnQrMatrix, LN_QR_PRAEFIX } from "../../../modules/ln/lnQr.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
@@ -186,6 +187,28 @@ export const BUERO_VORDRUCK = Object.freeze({
   kopf: Object.freeze({ decke: { x: 542, y: 505.8, w: 69, h: 6.6 }, text: "Für die Richtigkeit: LN-Management", x: 542.3, y: 507.1 }),
   block: Object.freeze({ decke: { x: 542, y: 443.2, w: 103, h: 6.6 }, text: "Firma und Funktion in Blockschrift:", x: 542.3, y: 444.5 }),
 });
+// OF-1 (03.12) · LE QR DU RETOUR, variante Büro seule : ≈ 18 mm (51 pt, zone calme comprise), dans la marge
+// blanche SOUS le cadre (entre la légende des jours et la ligne SUMME), l'identifiant en clair dessous.
+// Contenu `JOSAN-LN:<id>:v<version>` (modules/ln/lnQr.js) — aucune donnée de personne, aucune URL.
+export const BUERO_QR = Object.freeze({ x: 180, y: 72, seite: 51, ruhe: 4, textY: 63 });
+function bueroQr(s, D) {
+  const text = lnQrText(D);
+  if (!text) return;
+  const Q = BUERO_QR;
+  const m = lnQrMatrix(text);
+  const modul = Q.seite / (m.groesse + 2 * Q.ruhe);
+  s.decke({ x: Q.x, y: Q.y, w: Q.seite, h: Q.seite });
+  for (let r = 0; r < m.groesse; r += 1) {
+    for (let c = 0; c < m.groesse; c += 1) {
+      if (!m.dunkel(r, c)) continue;
+      let l = 1;
+      while (c + l < m.groesse && m.dunkel(r, c + l)) l += 1;
+      s.decke({ x: Q.x + (Q.ruhe + c) * modul, y: Q.y + Q.seite - (Q.ruhe + r + 1) * modul, w: l * modul, h: modul, ton: [0, 0, 0] });
+      c += l - 1;
+    }
+  }
+  s.zelle("buero.qr.text", text.slice(LN_QR_PRAEFIX.length + 1), { x: Q.x - 40, y: Q.textY, max: Q.seite + 80, size: 6, min: 4, ausrichtung: "center" });
+}
 function bueroVordruck(s) {
   const V = BUERO_VORDRUCK;
   for (const k of ["kopf", "block"]) s.decke(V[k].decke);
@@ -225,6 +248,7 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   const buero = istInfragoBueroGabarit(G);
   if (buero) {
     bueroVordruck(s);
+    bueroQr(s, D);
     const lnm = signiert.get(BUERO_ZONE_ID);
     if (lnm) {
       await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, lnm.bild, infragoBueroFeld(BUERO_ZONE_ID));
