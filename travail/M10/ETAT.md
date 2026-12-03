@@ -6,9 +6,9 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 | lot | clé (AUS) | branche | tête | état | migrations |
 |---|---|---|---|---|---|
 | L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | d4168d8f02 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
-| R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 15ec8b720d | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
+| R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 46bdc677da | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
-| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 1abcfeace | bancs combinés verts, build 0 | 20261203100000 seule |
+| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 8b86c329b | bancs combinés verts, build 0 | 20261203100000 seule |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -189,3 +189,30 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   rép. 3 : délais Lohn/Geld gardés, étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » ; R4 : borne basse 0 (Frist 0 + médiane 0 =
   rien) ; tutoiement vérifié. Bancs : lernen 19/19 · -aus 9/9 · -browser 1/1 · audit-schirm-rendu 563/563 · eslint 0 · build 0. Captures refaites.
   Conséquence transmise à la fenêtre R : accepter une Frist 0–30 (était 1–30).
+- 04.12 — **R r3 @46bdc677da (revue M3)** : base 35e5c3b641 fusionnée ; empreintes AUS rejouées sur 35e5c3b641 = identiques.
+  · R1 : `netz_reglage_schutz(text,int)` (service_role seul ; même classement que le moteur : netz_motor_schutz + netz_schutz_klasse_von sous
+    netz:schutz_erweitert_1202 ; rend paie / geld / neu / unbekannt — dans le doute refusé). `netz_reglage_anwenden` (Träger) : 22023 AVANT écriture
+    si l'étape est protégée, et APRÈS si l'étape devient paie/geld/unbekannt (déplacement VERS une fonction de paie ; l'exception annule l'écriture).
+    Même juge dans `netz_reglage_zurueck` (initiative R : un retour de Träger déplace aussi). Client : même refus. Migration 20261203100000
+    CORRIGÉE EN PLACE (non posée) ; inverse : 9 fonctions. Banc pglite R1 : Lohn 22023, Geld 22023, vers lohn_buchhaltung 22023 (modèle intact),
+    juge en échec = unbekannt, libre écrit, retour sur étape devenue Lohn 22023, rien écrit sur refus, Frist d'une étape Lohn réglable, juge non appelable (42501).
+  · R2 : calcul dans un Worker (src/modules/zwillingRechner/, `?worker&inline` : le banc schnell-ansicht cas 13 interdit « new Worker( » dans
+    tagesbericht, non modifié ; inline car un fichier de plus dépassait MAX_ASSETS 140) ; né au clic, arrêté à la réponse / Verwerfen / démontage ;
+    vérifié sous la CSP de prod (worker-src 'self' blob:). Passe « avant » en cache par Ablauf+version ; plan/comparaison en tranches de 400 lignes.
+    Mesure Chromium 390 px, CPU ×4, volume réel (48 Abläufe, 3 742 étapes, 5 000 gestes ; Ablauf de 167 étapes) : plus longue tâche 0–67 ms
+    (Frist), 0–56 ms (chaîne, avant en cache), 0–50 ms (Verwerfen en cours) ; total ≈ 1,8–1,9 s / ≈ 0,95 s ; témoin : l'ancien calcul = UNE tâche de 2,7–3,6 s.
+  · R3 : « avant » recalculé par le jumeau pour tout l'Ablauf testé (même calcul que « après »). R6 : « gilt » défini et vrai. Frist 0–30.
+  · Bancs : netz-reglage-pglite 9/9 · rejeu-reglage 21/21 · -entwuerfe 9/9 (dont Frist 0 de L, Träger Lohn/Geld refusé) · -aus 3/3 ·
+    -browser 2/2 · schnell-ansicht 43/43 · netz-cockpit-1202 aus 3 / 11 · netz-steuerung aus 3 / 7 · was-wäre 23 · eslint 0 · build 0 (140 assets = borne).
+    Serveur : versionen 3 ms · anwenden 4 ms · zurueck 3 ms. Captures travail/M10/R/ (17, dont « rechnet »).
+- 04.12 — **INTÉGRATION r2 `m10/zw-jumeau-1203` @8b86c329b** = 1abcfeace + base prod 35e5c3b641 + L @d4168d8f02 + QV-2 @ef0d66cf24 + R @46bdc677da
+  (merges ; seuls conflits : ETAT-CIBLE.md, union sans doublon ; JSON valides). Diff contre 35e5c3b641 : 49 fichiers, +5 074 / −2.
+  Bancs combinés (un fichier à la fois) : AUS md5 lernen 9/9 · qv2 2/2 · rejeu 3/3 ; lernen 19 · qv2 15 · rejeu 21 · entwuerfe 9 · netz-reglage-pglite 9 ·
+  qv2-pglite 2 · netz-cockpit-1202 aus 3 / 11 / r2 14 / r3 13 · messung 8 · was-wäre 23 · netz-steuerung aus 3 / 7 · netz-qv-vorschlaege-pglite 11 ·
+  audit-schirm-rendu 566/566 · schnell-ansicht 43/43 · Chromium lernen 1 · qv2 2 · rejeu 2 · netz-cockpit 4 · was-wäre 1 · build 0 ·
+  db-manifest vergleich : 1 écart, PRÉEXISTANT (policy event_log_2027_07), hors M10.
+  → **PRÊT POUR LA POSE PAR M3** (migration 20261203100000 staging → prod, puis front), puis allumage après Prüfung (ordre ci-dessus : R, L, QV-2).
+  Banc de bout en bout Chromium (3 clés AN, parcours L → R, Entlastung → R, EL lecture seule, AUS à l'octet) en cours : branche m10/zw-e2e-1204.
+- Questions M3 nouvelles : 13. (R) Worker dans src/modules/zwillingRechner/ (hors tagesbericht à cause du banc schnell-ansicht cas 13) et embarqué
+  inline (+~24 Ko au chunk tagesbericht) : OK ? 14. (R) Les étapes « Kunde » (Rechnung) ne sont PAS bloquées au déplacement de Träger (seulement
+  paie/geld/neu/unbekannt) : les bloquer aussi ?
