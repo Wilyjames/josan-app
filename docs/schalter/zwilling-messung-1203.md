@@ -38,3 +38,18 @@ Schlüssel AUS (sofort). Inverse: verweigert 55000 unter dem Schlüssel; entfern
   Fehler = nicht gelesen).
 - `src/modules/tagesbericht/__tests__/zwilling-was-waere-1203-browser.test.js` (die Karte in Chromium 390 / 1280 × hell /
   dunkel: kein Überlauf, Kontrast AA).
+
+## M-2 (03.12, Review M3, nicht blockierend) — Migration `20261203000300_netz_messung_2.sql`
+Inverse `supabase/rollback/20261203000300_netz_messung_2_inverse.sql` (verweigert 55000 unter dem Schlüssel; gibt den Körper
+von 20261203000100 Byte für Byte zurück; nie automatisch). Derselbe Schlüssel, dieselbe Signatur, dieselben Rechte.
+1. **Engpass** nur mit überfälligen Schritten **oder** einer Median-Dauer > 0 (vorher konnte eine Funktion ohne Verzug mit
+   Median 0 als « meist 0 Werktagen » erscheinen). Auch im Client.
+2. **Bekannte Grenze:** ein wieder geöffneter Schritt (`grund = wieder_offen`, 20261201001500) bekommt ein neues
+   `eroeffnet_am` — seine Dauer wird ab der Wiederöffnung gezählt, also **unterschätzt**.
+3. `auto_geschlossen` zählt nur noch **Schritte**, die der Motor geschlossen hat (`vorschlag_id` leer); die vom Motor
+   geschlossenen **Vorschläge** stehen getrennt in `auto_vorschlaege`. Karte: « Das Netz hat N Schritte selbst
+   abgeschlossen. » und « … N Vorschläge selbst erledigt. »
+4. Höchstens **20 000** erledigte Schritte werden gelesen (die jüngsten); `gekappt` sagt, ob es mehr gab.
+5. **Cockpit:** die Messung wird **nach** der gebündelten Lesung gelesen, getrennt und ohne sie aufzuhalten; bis sie da ist,
+   fehlt nur die Karte (Auftrag der Eigentümerin: « ne doit pas ralentir l'app »).
+6. `schritte[].funktion_id`: `null` ohne Funktion (vorher `''`), wie `funktionen` und `engpaesse`.

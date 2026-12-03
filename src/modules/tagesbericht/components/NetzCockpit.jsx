@@ -78,6 +78,9 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
   const [fehler, setFehler] = useState([]);
+  // M-2 (5) (M3 ; la propriétaire : « ne doit pas ralentir l'app ») : la mesure est lue APRÈS le reste, à part, sans le retarder.
+  // undefined = pas encore arrivée (aucune carte) ; null = illisible (« nicht gelesen ») ; sinon la réponse.
+  const [messung, setMessung] = useState(() => (start && typeof start === "object" && "messung" in start ? start.messung : undefined));
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [frage, setFrage] = useState(null);   // { art, … } : la confirmation ouverte
@@ -95,7 +98,6 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       ["versionen", an.steuerung, () => steuerungRepo.versionen()],
       ["einstufung", an.einstufung === true && an.steuerung === true, () => einstufungRepo.lesen()],   // r3 : « n neue Abläufe » (clé AUS : aucune lecture)
       ["automatik", an.automatik === true && an.leitung === true, () => automatikRepo.heute()],   // M9 (02.12) netz-vorschlaege-folgen : ce que le réseau fait lui-même (clé AUS : aucune lecture)
-      ["messung", an.messung === true && an.leitung === true, () => messungRepo.lesen(30)],   // M9 (03.12) zwilling-messung : les mesures des 30 derniers jours (clé AUS : aucune lecture)
     ].filter(([, ja]) => ja === true);
     const r = await Promise.all(teile.map(([, , f]) => Promise.resolve().then(f).catch(() => ({ fehler: "x", code: null }))));
     const neu = {}; const f = [];
@@ -104,6 +106,10 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       else neu[k] = r[i];
     });
     setDaten(neu); setFehler(f);
+    if (an.messung === true && an.leitung === true) {   // M-2 (5) : APRÈS la lecture groupée, non attendue (clé AUS : aucune lecture)
+      Promise.resolve().then(() => messungRepo.lesen(30)).catch(() => ({ fehler: "x", code: null }))
+        .then((m) => setMessung(istFehler(m) ? null : m));
+    }
   }, [an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, an.messung, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo, messungRepo]);
   useEffect(() => {
     if (start) return undefined;
@@ -367,7 +373,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </ul>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(T.lohn)}</p>
       </div>
-      {an.messung === true && an.leitung === true && daten ? <MessungKarte messung={daten.messung} funktionen={funktionen} /> : null}{/* M9 (03.12) zwilling-messung : clé zwilling:messung_1203 (AUS : rien) */}
+      {an.messung === true && an.leitung === true && daten && messung !== undefined ? <MessungKarte messung={messung} funktionen={funktionen} /> : null}{/* M9 (03.12) zwilling-messung : clé zwilling:messung_1203 (AUS : rien) */}
       {an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
         zuordnungen={zuordnungen} heute={heute} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) */}
 

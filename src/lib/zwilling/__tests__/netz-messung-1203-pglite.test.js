@@ -115,6 +115,56 @@ describe("③ la fenêtre de Berlin", () => {
   });
 });
 
+// M9 (03.12) M-2 (20261203000300, revue M3 non bloquante) : goulot, fermetures séparées, plafond, funktion_id null, inverse
+describe("⑤ M-2", () => {
+  const M2 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261203000300_netz_messung_2.sql"), "utf8");
+  const M2INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261203000300_netz_messung_2_inverse.sql"), "utf8");
+  const M1 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261203000100_netz_messung.sql"), "utf8");
+  const koerper = (sql) => { const i = sql.indexOf("create or replace function public.netz_messung(p_tage int default 30)");
+    const a = sql.indexOf("as $$", i) + 5; return sql.slice(a, sql.indexOf("$$;", a)); };
+  const live = async () => (await eins("select prosrc s from pg_proc where oid = 'public.netz_messung(int)'::regprocedure")).s;
+  beforeAll(async () => { await schalter({ [CLE]: "an" }); });
+  it("(1) une fonction sans retard, au délai médian 0, n'est pas un goulot", async () => {
+    await vg("lager", 1, "banc:g1", "lager_pruefen", "2026-12-03T07:00:00Z", "2026-12-03T09:00:00Z", null, "erledigt");   // même jour : 0 j.
+    const r = await messung("chefin", 1);
+    expect(r.funktionen.find((f) => f.funktion_id === "lager_pruefen")).toMatchObject({ n: 1, median_wt: 0, ueberfaellig: 0 });
+    expect(r.engpaesse.map((e) => e.funktion_id)).toEqual(["einsatzleitung", "verwaltung"]);
+  });
+  it("(3) étapes et propositions fermées par le moteur : comptées à part", async () => {
+    await q(`insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, signal, stufe, schutz, simuliert, zustand,
+      erstellt_am, erledigt_am, erledigt_von, grund, vorschlag_id) values ('banc:v-a1', 'schliessen', 'banc', 1, 'banc:v-a1', 'glocke:banc', 3,
+      'kunde', false, 'ausgefuehrt', '2026-12-03T10:00:00Z', '2026-12-03T10:00:00Z', 'motor', 'fakt_da', gen_random_uuid())`);
+    const r = await messung();
+    expect([r.auto_geschlossen, r.auto_vorschlaege, r.auto_gruende]).toEqual([3, 1, { fakt_da: 2, signal_weg: 1 }]);
+  });
+  it("(6) une étape sans fonction : funktion_id null partout (schritte comme funktionen)", async () => {
+    await vg("ohne", 1, "banc:f1", null, "2026-12-01T08:00:00Z", "2026-12-02T09:00:00Z", null, "erledigt");
+    const r = await messung();
+    expect(r.schritte.find((x) => x.ablauf_id === "ohne").funktion_id).toBeNull();
+    expect(r.funktionen.some((x) => x.funktion_id === null)).toBe(true);
+    expect(JSON.stringify(r)).not.toMatch(/"funktion_id":""/);
+  });
+  it("(4) au plus 20 000 étapes faites lues (les plus récentes) ; gekappt le dit", async () => {
+    expect((await messung("chefin", 1)).gekappt).toBe(false);
+    await q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, funktion_id, frist, eroeffnet_am, stand, geschlossen_am, geschlossen_von, grund)
+      select 'masse', 1, 'banc:m' || g, 'motor', 'masse_f', null, '2026-12-03T06:00:00Z', 'geschlossen', '2026-12-03T06:00:00Z'::timestamptz + g * interval '1 ms', 'motor', 'erledigt'
+        from generate_series(1, 20001) g`);
+    const r = await messung("chefin", 1);
+    expect(r.gekappt).toBe(true);
+    expect(r.gesamt.n).toBe(20000);
+    await q("update public.netz_motor_vorgaenge set grund = 'signal_weg' where ablauf_id = 'masse'");   // hors mesure pour la suite
+  }, 300_000);
+  it("inverse M-2 : 55000 sous la clé ; clé AUS : le corps de 000100 à l'octet ; la migration se rejoue", async () => {
+    expect(await live()).toBe(koerper(M2));
+    await expect(db.exec(M2INV)).rejects.toMatchObject({ code: "55000" });
+    await ohne(CLE);
+    await db.exec(M2INV);
+    expect(await live()).toBe(koerper(M1));
+    await db.exec(M2);
+    expect(await live()).toBe(koerper(M2));
+  });
+});
+
 describe("④ objets, inverse", () => {
   it("SECURITY DEFINER, search_path '' ; netz_messung : authenticated ; les aides : service_role seul", async () => {
     const m = await q(`select p.proname n, p.prosecdef d, p.proconfig c, has_function_privilege('authenticated', p.oid, 'execute') auth,

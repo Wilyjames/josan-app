@@ -34,11 +34,13 @@ export function messungSicht(m, funktionen = []) {
   const zeilen = [];
   for (const e of liste(m.engpaesse).slice(0, 3)) {
     const ue = ganz(e.ueberfaellig) || 0; const em = ganz(e.median_wt);
-    if (!ue && em === null) continue;
+    if (!ue && !em) continue;   // M-2 (1) : sans retard ni délai (médiane 0 ou absente), pas un goulot
     const teile = [ue ? `${ue} ${ue === 1 ? "Schritt" : "Schritte"} überfällig` : null, em !== null ? `meist ${wt(em)}` : null].filter(Boolean);
     zeilen.push({ art: "engpass", text: `Engpass: ${name(funktionen, e.funktion_id)} — ${teile.join(", ")}` });
   }
-  const auto = ganz(m.auto_geschlossen);
-  if (auto) zeilen.push({ art: "auto", text: `Das Netz hat ${auto} ${auto === 1 ? "Signal" : "Signale"} selbst geschlossen.` });
+  // M-2 (3) : les étapes et les propositions fermées par le réseau, à part (auto_vorschlaege : serveur 20261203000300)
+  const auto = ganz(m.auto_geschlossen); const vor = ganz(m.auto_vorschlaege);
+  if (auto) zeilen.push({ art: "auto", text: `Das Netz hat ${auto} ${auto === 1 ? "Schritt" : "Schritte"} selbst abgeschlossen.` });
+  if (vor) zeilen.push({ art: "auto_vorschlaege", text: `Das Netz hat ${vor} ${vor === 1 ? "Vorschlag" : "Vorschläge"} selbst erledigt.` });
   return { satz, zeilen };
 }

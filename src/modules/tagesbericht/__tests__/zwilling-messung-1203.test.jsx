@@ -25,7 +25,11 @@ describe("① messungSicht", () => {
     const s = messungSicht(MESS, F);
     expect(s.satz).toBe("Letzte 30 Tage: 42 Schritte erledigt, 75 % in der Frist, meist nach 2 Werktagen.");
     expect(s.zeilen.map((z) => z.text)).toEqual(["Engpass: Personalbüro — 3 Schritte überfällig, meist 4 Werktagen",
-      "Engpass: Disposition — meist 1 Werktag", "Das Netz hat 12 Signale selbst geschlossen."]);
+      "Engpass: Disposition — meist 1 Werktag", "Das Netz hat 12 Schritte selbst abgeschlossen."]);
+  });
+  it("M-2 : médiane 0 sans retard = pas un goulot ; étapes et propositions fermées par le réseau, à part", () => {
+    const s = messungSicht({ ...MESS, engpaesse: [{ funktion_id: "personal_buero", ueberfaellig: 0, median_wt: 0 }], auto_geschlossen: 1, auto_vorschlaege: 2 }, F);
+    expect(s.zeilen.map((z) => z.text)).toEqual(["Das Netz hat 1 Schritt selbst abgeschlossen.", "Das Netz hat 2 Vorschläge selbst erledigt."]);
   });
   it("rien de mesuré ; sans Frist : pas de pourcentage ; forme inconnue ou erreur : null", () => {
     expect(messungSicht({ ...MESS, gesamt: { n: 0, median_wt: null, mit_frist: 0, im_soll: 0 }, engpaesse: [], auto_geschlossen: 0 }, F).satz)
@@ -60,7 +64,21 @@ describe("② rendu", () => {
     expect(c.rufe.length).toBe(4);
     expect(KARTE(r).length).toBe(0);
   });
-  it("AN (Leitung) : netz_messung(30) dans la lecture groupée ; la carte ; sans Leitung : rien", async () => {
+  it("M-2 (5) : la mesure est lue APRÈS la lecture groupée, à part ; tant qu'elle n'est pas là, le Cockpit est là sans la carte", async () => {
+    let los; const spaet = new Promise((r) => { los = r; });
+    const rufe = [];
+    _bancNetzClientSetzen({ rpc: async (name) => { rufe.push(name);
+      if (name === "netz_messung") { await spaet; return { data: MESS, error: null }; }
+      return { data: LESEN[name] === undefined ? {} : LESEN[name], error: null }; } });
+    const el = createElement(NetzCockpit, { modelle: M, funktionen: F, laufend: LAUFEND, an: { ...AN, messung: true }, jetzt: JETZT });
+    zeichnen(el); await ruhe(); let r = zeichnen(el);
+    expect(rufe.indexOf("netz_messung")).toBe(4);   // après les 4 lectures du Cockpit
+    expect(r.finde((k) => k.props && k.props["data-cockpit"] === "zustand").length + r.allesText().length).toBeGreaterThan(0);
+    expect(KARTE(r).length).toBe(0);                 // la mesure lente ne retient rien
+    los(); await ruhe(); r = zeichnen(el);
+    expect(KARTE(r).length).toBe(1);
+  });
+  it("AN (Leitung) : netz_messung(30), lue à part après le reste ; la carte ; sans Leitung : rien", async () => {
     const { c, r } = await zwei({ ...AN, messung: true }, { netz_messung: MESS });
     expect(c.rufe.filter(([n]) => n === "netz_messung")).toEqual([["netz_messung", { p_tage: 30 }]]);
     expect(c.rufe.length).toBe(5);
