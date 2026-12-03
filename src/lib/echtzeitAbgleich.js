@@ -211,24 +211,44 @@ export function zieleFuer(k) {
   return null;
 }
 
+// 28.10.2026 · EXT-31 · Audit P04 (Entscheid Koordinator #38, 19:49Z) — une
+// clé INCONNUE ne relit plus tout : seulement les lecteurs de sa FAMILLE (les
+// deux premiers segments, `state:eventlog_neu` → `state:eventlog`), ou rien ;
+// elle reste nommée au log. Le filet de 120 s et le retour au premier plan
+// (`tout`) relisent tout, comme avant : rien n'est perdu, c'est retardé.
+const familieVon = (k) => k.split(/[:_]/).slice(0, 2).join(":");
+// Les cibles écrites à la main priment sur la carte générée, comme dans `zieleFuer`.
+const familienAus = (karten) => {
+  const aus = new Map();   // famille → Map(queryKey sérialisé → queryKey)
+  for (const m of karten) for (const [schl, ziele] of Object.entries(m)) {
+    const f = familieVon(schl);
+    if (!aus.has(f)) aus.set(f, new Map());
+    for (const z of ziele) aus.get(f).set(JSON.stringify(z), z);
+  }
+  return aus;
+};
+let FAMILIEN = null;   // [handgeschrieben, generiert], construit une fois
+function familienZiele(k) {
+  if (!FAMILIEN) FAMILIEN = [familienAus([ECHTZEIT_ZIELE, ECHTZEIT_PRAEFIX_ZIELE]), familienAus([ECHTZEIT_KARTE, ECHTZEIT_KARTE_PRAEFIX])];
+  const f = familieVon(k);
+  const g = FAMILIEN[0].get(f) || FAMILIEN[1].get(f);
+  return g ? [...g.values()] : [];
+}
+
 export function invalidierungFuer({ tout = false, keys = [] } = {}, drossel = null) {
   if (tout) { if (drossel) drossel.merken(); return { alle: true, queryKeys: [] }; }
   const qk = new Map();
-  let unbekannt = false;
   for (const k of keys) {
-    const ziele = zieleFuer(k);
-    if (!ziele) {   // inconnue : tout relire (freiné), comme avant — et on la nomme
-      unbekannt = true;
+    let ziele = zieleFuer(k);
+    if (!ziele) {   // inconnue : sa famille, ou rien — et on la nomme
+      ziele = typeof k === "string" && k ? familienZiele(k) : [];
       if (typeof k === "string" && k && !UNBEKANNT_GESEHEN.has(k)) {
         UNBEKANNT_GESEHEN.add(k);
-        try { console.info("[echtzeit] Schlüssel ohne Zuordnung (alles neu lesen):", k); } catch { /* sans console */ }
+        try { console.info("[echtzeit] Schlüssel ohne Zuordnung (nur seine Familie):", k, ziele.length); } catch { /* sans console */ }
       }
-      continue;
     }
     for (const z of ziele) qk.set(JSON.stringify(z), z);
   }
-  if (unbekannt && (!drossel || drossel.darf())) return { alle: true, queryKeys: [] };
-  if (unbekannt) return { alle: false, queryKeys: [...qk.values()], aufgeschoben: true };
   return { alle: false, queryKeys: [...qk.values()] };
 }
 

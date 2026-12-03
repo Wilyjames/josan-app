@@ -179,7 +179,7 @@ const setze = (liste, dok) => {
   const kopie = liste.slice();
   kopie[i] = dok;
   return kopie;
-};  /* R3.3 P3 : le document seul pour dokument_setzen (storage → setTeil), un seul point */ const nurDok = (dok) => ({ dok });
+};  /* R3.3 P3 : le document seul pour dokument_setzen (storage → setTeil), un seul point */ const nurDok = (dok, ohneGeste = false) => (ohneGeste ? { dok, ohneGeste: true } : { dok });   /* R3.5.5 (EXT-25 Nachtrag2) : `ohneGeste` — la naissance du planFolger, refusée, ne va pas en file (storage.js sSet) */
 
 // L'ENVELOPPE PORTE LE CODE AU PREMIER RANG, ET ELLE EST NOMMÉE AU BALAYAGE.
 // Leçon de `klaerungSpur` (05.09, écart Abbildung) : une enveloppe que le
@@ -518,7 +518,7 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null } = {}) { // R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, ohneGeste = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
@@ -541,7 +541,7 @@ const _ablageRoh = {
         id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
-      await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
+      await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
       invalidateDokumente();
       dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) });
       return { art: "angelegt", dokument: dok };
@@ -556,7 +556,7 @@ const _ablageRoh = {
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
     return { art: "neue_version", dokument: neu };
