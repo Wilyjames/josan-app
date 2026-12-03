@@ -1160,3 +1160,9 @@ sperrGrund visible (🔒) sous les champs fermés par un droit ; Treffpunkt Kast
 
 ## 03.12 17:47Z — PROD front = m9/kraftstoff-rouges-1203 @b7ec261325 (base fc3f77f57a)
 n286 ⑬ (euro() dans lexofficeStatus, illisible → « — ») + responsive (b) (minWidth en CSS borné). Revue indépendante GO (+ correctif NaN). Staging 17:38Z, smoke 0/0. Prod : carte INCHANGÉE (1339 · 4b48095fcb72), cmp paie IDENTIQUE ×2, 0 erreur. NOUVELLE BASE PROD = b7ec261325.
+
+## 03.12 19:29Z — PROD front = m9/ln-struktur-1203 @151c3a7ac7 (A+B+C+C-2+C-2bis+C-3, base b7ec261325), clé ln:struktur_1203 AUS
+Revues indépendantes GO (C-2, C-3, remarques à corriger avant allumage). Staging 19:20Z, smoke 0/0. Prod : carte INCHANGÉE, cmp paie IDENTIQUE ×2, 2 lignes « info Hook ran successfully » (pas d'erreur). NOUVELLE BASE PROD = 151c3a7ac7. Allumage après le commit des 4 retouches.
+
+## 03.12 20:33Z — PROD front = m9/ln-struktur-1203 @75379f8d45 (retouches revue C-3) puis ln:struktur_1203 → "an" (staging 20:33:34Z, prod 20:33:35Z)
+Ordre propriétaire « allume dès que c'est prêt ». Pose : carte INCHANGÉE, cmp IDENTIQUE ×2, 0 erreur. Allumage : cmp paie après IDENTIQUE ; carte prod 1340 clés md5 81f14a37390a, seul diff = ln:struktur_1203 → "an" ; smoke 0/0. NOUVELLE BASE PROD = 75379f8d45. Retour : clé → "aus".
