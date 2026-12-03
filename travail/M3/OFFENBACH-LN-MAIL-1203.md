@@ -94,3 +94,11 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 
 ## Complément propriétaire 03.12 (6) : le Bauüberwacher signe TOUJOURS
 « Non, le Bauüberwacher doit toujours signer. » → Variante Büro = SEULE la zone Sakra devient « Für die Richtigkeit: LN-Management ». La zone Auftraggeber/Bauüberwacher reste celle du standard Infrago (signature + Blockschrift). Signatures requises : LN-Management + Bauüberwacher. Remplace l'ancienne ligne « la zone auftraggeber est RETIRÉE ».
+
+## Complément propriétaire 03.12 (7) : l'e-mail sert à faire signer le Bauüberwacher
+« Quand on envoie par mail, c'est justement parce que le Bauüberwacher signe. »
+→ Ordre : préparation auto → Bearbeitung → signature LN-Management (pad) → Freigabe → envoi e-mail (lundi) au Bauüberwacher → il signe la zone Auftraggeber → retour signé.
+- Freigabe et envoi exigent SEULEMENT ln_management. La zone Auftraggeber part VIDE (titre standard), à signer par le destinataire.
+- Statut LN après envoi : « versendet · wartet auf Unterschrift Bauüberwacher ». Complet = retour signé enregistré (dépôt du PDF signé via le Postfach/Upload existant, rattaché au même LN) → « vollständig ».
+- Relance : si pas de retour après N jours ouvrés (réglable, défaut 5), cloche au LN-Manager + bouton « erneut senden ».
+- (Plus tard, option : lecture automatique de la boîte de l'expéditeur pour les retours — pas dans OF-1/OF-2.)
