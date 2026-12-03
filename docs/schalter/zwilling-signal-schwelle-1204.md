@@ -40,7 +40,10 @@ In der Karte « 🧪 Einstellung testen » (Los R) bietet « Was ändern? » zus
    dieses Signals der letzten 4 Wochen (`netz_zwilling_verlauf(28)`) — bereit = echter Start des Motors (sonst der nächste
    Lauf nach seiner Entstehung); mit N Stunden = max(bereit, erster Lauf ≥ Entstehung + N h); er findet statt, wenn das Signal
    dann noch da ist, die Leitung nicht vorher entschieden hat und es im Fenster liegt. Verglichen: geltende Schwelle (alt) gegen
-   neue (neu). **Kein Aufruf, nichts geschrieben.** Gezeigt:
+   neue (neu). **Kein Aufruf, nichts geschrieben.** Ein Durchlauf über die Gesten + eine Sortierung der Vorschläge des
+   Signals; kein Worker nötig: schlimmster Fall des Verlaufs (5 000 Vorschläge eines Signals, 5 000 Gesten — die Obergrenze je
+   Liste des Servers) in Chromium **17 ms, CPU ×4 51 ms** (< 100 ms, Bank `…-browser`); kein « new Worker( » in tagesbericht.
+   Gezeigt:
    - automatische Starts (= geöffnete Schritte) alt → neu;
    - **weniger ausgelöst** (Signal vorher verschwunden — Fehlstart vermieden), **mehr ausgelöst** (Schwelle gesenkt);
    - später / früher gestartet (Anzahl, Median in Stunden), vorher von Hand entschieden, am Stichtag noch in der Wartezeit;
@@ -92,7 +95,7 @@ gelöscht: Zurücksetzen fügt eine Version hinzu).
 
 ## AUS
 Die drei RPC antworten 55000 vor jedem Lesen (auch für Mitarbeiter: der Schlüssel vor dem Recht); nichts wird geschrieben.
-Die Pforte des Motors tut, was sie gestern tat. Die Karte von Los R ist Byte für Byte die von 63d1396bc (zugeklappt, offen,
+Die Pforte des Motors tut, was sie gestern tat. Die Karte von Los R ist Byte für Byte die von 46bdc677da (Los R nach der Prüfung M3) (zugeklappt, offen,
 Entwurf `signal_schwelle` → « nicht verfügbar »); Cockpit und Steuerung Byte für Byte 35e5c3b641.
 
 ## Zurück
@@ -111,7 +114,7 @@ Tabellen bleiben (Verlauf « wer, wann, warum »; ohne den Block wirken sie nich
 - `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-karte.test.jsx` — die Karte (AUS: 4 Wahlen von gestern,
   « nicht verfügbar », 0 Aufrufe; AN: 1 Lesen, Simulieren 0, Übernehmen 1, Verwerfen 0, Zurücksetzen 1, 42501, PT409).
 - `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basen).
-- `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-browser.test.js` — Chromium 390 / 1280 × hell / dunkel.
+- `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-browser.test.js` — Chromium 390 / 1280 × hell / dunkel; Nachspielen im schlimmsten Fall unter CPU ×4 < 100 ms (CDP `Emulation.setCPUThrottlingRate`).
 
 ## Offene Frage an M3
 Der Zwilling der Steuerung (`src/lib/zwilling/reglerSimulation.js`, Los P) kennt die Schwelle nicht: unter AN kann sein

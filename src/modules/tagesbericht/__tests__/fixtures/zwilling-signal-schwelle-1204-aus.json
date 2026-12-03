@@ -1,12 +1,12 @@
 {
- "_zweck": "Empreintes md5 du rendu serveur (vrai React) prises sur la BASE avec src/modules/tagesbericht/__tests__/_signal-schwelle-aus-render.js : Cockpit / Steuerung sur 35e5c3b641 (prod, avant les lots R et S), la carte du lot R sur 63d1396bc (lot R fusionné, avant le lot S).",
+ "_zweck": "Empreintes md5 du rendu serveur (vrai React) prises sur la BASE avec src/modules/tagesbericht/__tests__/_signal-schwelle-aus-render.js : Cockpit / Steuerung sur 35e5c3b641 (prod, avant les lots R et S), la carte du lot R sur 46bdc677da (lot R après la revue M3, avant le lot S).",
  "basis_cockpit": "35e5c3b641",
- "basis_karte": "63d1396bc",
+ "basis_karte": "46bdc677da",
  "cockpit_leitung": "921f1e90246f3ca8bbcf0d1e589e837e",
  "cockpit_verwaltung": "59ad71f8e2851c73683f9146329144c0",
  "steuerung": "8cf8097a2febe519f484768c6620a0f0",
  "r_cockpit_leitung": "a1511f14115c1cafb50fff8cf66788a3",
- "r_karte": "d16a89c56cbe304df4709975a8f16b3a",
+ "r_karte": "a437259869db1216d4c5cb9bee3c1200",
  "r_karte_schwelle": "c952c0ce5de4387cb0db229589ed2028",
  "laengen": {
   "cockpit_leitung": 22714,

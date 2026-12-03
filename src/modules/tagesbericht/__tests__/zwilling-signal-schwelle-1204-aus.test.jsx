@@ -2,7 +2,7 @@
 //  ZWILLING · « Schwelle eines Signals » (lot S, M10 04.12) — RENDU SERVEUR, VRAI React. AUS = l'app d'hier À L'OCTET :
 //  empreintes md5 prises sur la base (fixtures/zwilling-signal-schwelle-1204-aus.json) avec le MÊME rendu
 //  (_signal-schwelle-aus-render.js) — Cockpit (Leitung, hors Leitung) et Steuerung = 35e5c3b641 ; la carte du lot R (repliée
-//  dans le Cockpit, ouverte, ouverte sur un brouillon signal_schwelle) = 63d1396bc (lot R, avant le lot S) — sous la clé
+//  dans le Cockpit, ouverte, ouverte sur un brouillon signal_schwelle) = 46bdc677da (lot R après la revue M3, avant le lot S) — sous la clé
 //  absente, « aus », « AN », « true », « ». AN : la carte repliée reste la même ; seul le brouillon signal_schwelle montre la
 //  partie neuve (« Bitte warten … » : aucune lecture au rendu). DONNÉES INVENTÉES.
 // ============================================================
@@ -28,7 +28,7 @@ describe("lot S — AUS à l'octet", () => {
       expect(md5(steuerung(mitS(KARTE, w))), String(w)).toBe(BASIS.steuerung);
     }
   });
-  it("lot R allumé, clé S absente / « aus » / « AN » / « true » / « » : la carte du lot R = 63d1396bc (repliée, ouverte, brouillon signal_schwelle)", async () => {
+  it("lot R allumé, clé S absente / « aus » / « AN » / « true » / « » : la carte du lot R = 46bdc677da (repliée, ouverte, brouillon signal_schwelle)", async () => {
     for (const w of AUS) {
       expect(md5(cockpit(mitS(R, w), "chefin")), String(w)).toBe(BASIS.r_cockpit_leitung);
       expect(md5(await regelKarte(mitS(R, w))), String(w)).toBe(BASIS.r_karte);

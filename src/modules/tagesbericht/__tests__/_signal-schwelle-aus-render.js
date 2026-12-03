@@ -2,7 +2,7 @@
 //  M10 (04.12) lot S — LE RENDU des bancs AUS (vrai React, rendu serveur) : l'onglet Abläufe avec le Cockpit (Leitung, hors
 //  Leitung), « Vorschläge des Netzes » avec la Steuerung, la carte « Einstellung testen » du lot R (repliée dans le Cockpit ;
 //  ouverte avec un verlauf ; ouverte sur un brouillon « signal_schwelle »). Le MÊME fichier a servi à prendre les empreintes
-//  de la base (35e5c3b641 : Cockpit, Steuerung ; 63d1396bc : la carte du lot R, avant le lot S). DONNÉES INVENTÉES.
+//  de la base (35e5c3b641 : Cockpit, Steuerung ; 46bdc677da : la carte du lot R après la revue M3, avant le lot S). DONNÉES INVENTÉES.
 // ============================================================
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

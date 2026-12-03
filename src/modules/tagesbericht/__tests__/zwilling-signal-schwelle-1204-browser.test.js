@@ -128,4 +128,20 @@ describe("ZWILLING · Schwelle eines Signals — Chromium, 390/1280 × clair/som
     }
     expect(fehler).toEqual([]);
   }, 600000);
+  it("le rejeu d'une Schwelle sur le fil principal, pire cas du verlauf (5 000 propositions, 5 000 gestes), CPU ×4 : < 100 ms", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+    await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+    await page.goto(`${basis}${SEITE}`, { timeout: 120000 });
+    await page.waitForSelector("[data-cockpit='regel-test']", { timeout: 90000 });
+    const cdp = await page.context().newCDPSession(page);
+    const frei = await page.evaluate(() => window.__schwelleMessen());
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    const x4 = await page.evaluate(() => window.__schwelleMessen());
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    const zeile = `[schwelle] rejeu pire cas : ${frei.ms} ms ; CPU ×4 : ${x4.ms} ms (${x4.vorschlaege} propositions, départs ${JSON.stringify(x4.starts)})`;
+    if (process.env.SCHWELLE_BILDER) fs.writeFileSync(path.join(process.env.SCHWELLE_BILDER, "messung.txt"), zeile + "\n");
+    expect(x4.vorschlaege).toBe(5000);
+    expect(x4.ms).toBeLessThan(100);
+    await page.close();
+  }, 300000);
 });

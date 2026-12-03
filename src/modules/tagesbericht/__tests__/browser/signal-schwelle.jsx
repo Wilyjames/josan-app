@@ -12,6 +12,7 @@ import { _bancNetzClientSetzen } from "../../netzVorschlaege.js";
 import { _bancReglageClientSetzen } from "../../rejeuReglageDienst.js";
 import { _bancSchwelleClientSetzen } from "../../zwillingSignalSchwelle.js";
 import { entwurfNeu, entwurfOeffnen } from "../../zwillingEntwurf.js";
+import { schwelleAenderung, schwelleVergleich } from "../../signalSchwelle.js";
 import { STANDARD } from "../../../../lib/zwilling/reglerSimulation.js";
 import AblaufVerwaltung from "../../components/AblaufVerwaltung.jsx";
 import { M, F, LAUFEND, VORSCHLAEGE, LEITUNG, VERSIONEN, ECHT, KARTE_NETZ, JETZT } from "../_netz-cockpit-daten.js";
@@ -53,6 +54,20 @@ const DATEN = { tagesbericht_netz_vorschlaege_lesen: VORSCHLAEGE, netz_leitung_l
 const client = { rpc: async (n) => { window.__rufe.push(n); return { data: n in DATEN ? DATEN[n] : null, error: null }; } };
 _bancNetzClientSetzen(client); _bancReglageClientSetzen(client); _bancSchwelleClientSetzen(client);
 window.__entwurf = (e) => entwurfOeffnen(entwurfNeu(e));
+// le pire cas du verlauf (le serveur plafonne chaque liste à 5 000 lignes) : 5 000 propositions d'UN signal, 5 000 gestes —
+// le rejeu d'une Schwelle sur le fil principal, meilleur de 3 (ms)
+window.__schwelleMessen = () => {
+  const n = 5000; const t0 = Date.parse("2026-11-05T00:00:00Z");
+  const v = { ...VERLAUF,
+    vorschlaege: Array.from({ length: n }, (_, i) => ({ id: pt(10000 + i), tun: "starten", ablauf_id: "krankmeldung", nr: null, anlass: `k:${pt(20000 + i)}`, quelle: SIG,
+      stand: "offen", erstellt_am: new Date(t0 + i * 7 * 60_000).toISOString(), entschieden_am: null })),
+    aktionen: Array.from({ length: n }, (_, i) => ({ id: pt(30000 + i), schluessel: `x:${i}`, aktion: i % 3 ? "starten" : "schliessen", vorschlag_id: pt(10000 + i),
+      ablauf_id: "krankmeldung", nr: 1, signal: SIG, stufe: 2, simuliert: false, zustand: "ausgefuehrt", erstellt_am: new Date(t0 + i * 7 * 60_000 + 3_600_000).toISOString() })) };
+  const a = schwelleAenderung({ art: "signal_schwelle", signal: SIG, wert: 4 }, SCHWELLEN);
+  let best = Infinity; let r = null;
+  for (let k = 0; k < 3; k += 1) { const t = performance.now(); r = schwelleVergleich(v, a); best = Math.min(best, performance.now() - t); }
+  return { ms: Math.round(best * 10) / 10, vorschlaege: r.vorschlaege, starts: r.starts };
+};
 const s = document.createElement("style");
 s.textContent = css;
 document.head.appendChild(s);
