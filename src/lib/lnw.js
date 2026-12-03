@@ -107,7 +107,7 @@ import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWi
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
 import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Proprietaire : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
-import { funktionsCode } from "./funktionen.js";
+import { funktionsCode } from "./funktionen.js"; import { gsmrJeSakraZeile } from "./sakraGsmr.js";   // M9 lot (9) 03.12 : plan:sakra_gsmr_auto_1203 (AUS) — GSM-R 1 sur chaque ligne Sakra
 import { lnwPauseDeklariertAn, lnwPauseEntscheid, LNW_PAUSE_TEXT } from "./lnwPauseDeklariert.js";   // n°723 (zeit:lnw_pause_deklariert_1122, AUS)
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
@@ -778,7 +778,7 @@ export function lnwEntwurf({
   blaetter.forEach((bl, i) => {
     const n = i + 1;
     const p = (s) => `b${n}_${s}`;
-    tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => zeileFuerTabelle(typ, z, k + 1, materialProTag));
+    tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => gsmrJeSakraZeile(z, zeileFuerTabelle(typ, z, k + 1, materialProTag)));
 
     if (istFwd) {
       setze(p("sap"), txt(kopf.sapIh) || txt(kopf.sap), "plan");

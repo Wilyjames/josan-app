@@ -328,6 +328,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:vws_zeile_eingabe_1121",
   "lohn:wochenstunden_vertrag_am",
   "plan:nicht_gesendet_hinweis",
+  "plan:sakra_gsmr_auto_1203",
   "plan:schicht_entfernt_maid_1122",
   "plan:senden_hinweis",
   "plan:treffpunkt_nur_uk_kraft",
