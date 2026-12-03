@@ -18,6 +18,7 @@ import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgel
   anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
+import { ErledigtHuelle } from "./LnErledigt.jsx";   // M9 (03.12) LN-STRUKTUR C-2
 
 function Sec({ n, t, sub, children }) {
   return (
@@ -460,7 +461,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </Sec>
 
       {/* ---------- Déjà zugeordnet ---------- */}
-      <Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}
+      <ErledigtHuelle n={zugeordnet.length} anker="ln.struktur.erledigt-rechnung"><Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}
         sub="Baustellen mit bestätigter Rechnung. RE-Haken fehlt? Hier nachsetzen.">
         {zugeordnet.length ? zugeordnet.map((e) => (
           <div key={e.key} className="drow">
@@ -492,7 +493,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             <ZahlungseingangFeld e={e} toast={toast} darfSchreiben={darfSchreiben} />{/* L3 v2 (C12) : rechnung:bezahlt_1130 */}{darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
           </div>
         )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
-      </Sec>
+      </Sec></ErledigtHuelle>{/* M9 (03.12) LN-STRUKTUR C-2 : sous ln:struktur_1203, les factures confirmées descendent dans « ✓ Erledigt » (replié) ; AUS : la section d'hier */}
 
       {/* ---------- Sans facture au registre ---------- */}
       {offen.length > 0 &&

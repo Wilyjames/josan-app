@@ -21,6 +21,16 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const H = vi.hoisted(() => ({ schalter: {} }));
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (d) => H.schalter[d] === "an" }));
+// Wortlaut 459 (M13, 03.12) : le choix du compte passe par JosanWahl, qui ne rend ses lignes qu'à l'ouverture. Le VRAI
+// composant est rendu ; ses props sont gardées pour relire ses <option> exactement comme le natif les rendait.
+const W = vi.hoisted(() => ({ wahlen: [] }));
+vi.mock("../../modules/gemeinsam/JosanWahl.jsx", async (orig) => {
+  const Echt = (await orig()).default;
+  const { createElement: ce } = await import("react");
+  return { default: (p) => { W.wahlen.push(p); return ce(Echt, p); } };
+});
+const optionenVon = (anker) => W.wahlen.filter((p) => p["data-anker"] === anker)
+  .map((p) => renderToStaticMarkup(createElement("select", { value: p.value, onChange: () => {} }, p.children))).join("");
 
 const gt = await import("../../modules/abwesenheit/gespraechTermin.js");
 const lade = (p) => import(p).then((m) => m.default).catch(() => null);
@@ -136,8 +146,11 @@ describe("② le choix du MA, Gespräch sans maId", () => {
     expect(wahl).not.toHaveBeenCalled();
   });
   it("la boîte du choix : aucune option choisie d'office, même si le nom de la demande est celui d'un compte", () => {
-    const h = renderToStaticMarkup(createElement(Dialog2, { modus: "wahl", name: "Testa Muster", konten: KONTEN, onFertig: () => {} }));
-    expect(h).toContain('data-anker="gespraech-termin-ma"');
+    W.wahlen.length = 0;
+    const schirm = renderToStaticMarkup(createElement(Dialog2, { modus: "wahl", name: "Testa Muster", konten: KONTEN, onFertig: () => {} }));
+    expect(schirm).toContain('data-anker="gespraech-termin-ma"');
+    expect(schirm).not.toContain("<select");   // Wortlaut 459
+    const h = schirm + optionenVon("gespraech-termin-ma");
     expect(h).toContain('<option value="" selected="">');
     expect(h).not.toMatch(new RegExp(`value="${ANNA}" selected|value="${ANNA2}" selected`));
     expect(h).toContain("Testa Muster · m-1");

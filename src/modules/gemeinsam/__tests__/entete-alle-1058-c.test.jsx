@@ -9,6 +9,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { lmvVorA, lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : la vue est en trois fichiers (vue + EintragKarte + BoxKarte)
 
 const AN = { "ui:entete_alle_1123": "an" };
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
@@ -70,7 +71,8 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 describe("n°1058-c · AUS = la base, octet pour octet", () => {
   for (const rel of Object.keys(BASIS_MD5)) {
     it(`${rel.split("/").pop()} sans les ajouts de 1058-c = de1b1cdadb`, () => {
-      expect(md5(ohne1058c(rel, lies(rel)))).toBe(BASIS_MD5[rel]);
+      // M9 (03.12) LN-STRUKTUR A : la vue d'avant l'extraction neutre (reconstruite à l'octet, banc ln-struktur-a-extraktion ①), puis les retraits de 1058-c
+      expect(md5(ohne1058c(rel, rel.endsWith("LnManagementView.jsx") ? lmvVorA() : lies(rel)))).toBe(BASIS_MD5[rel]);
     });
   }
 });
@@ -116,7 +118,10 @@ describe("n°1058-c · LN", () => {
   });
 
   it("l'écran LN : sous AN il annonce ses Bereiche et ne rend plus LnBereiche ; AUS la ligne d'hier", () => {
-    const src = lies("../../ln/components/LnManagementView.jsx");
+    const src = lmvVorC(lmvQuelle());   // M9 (03.12) LN-STRUKTUR A : la vue + ses deux cartes ; C : sans les gardes strukturAn (paires exactes)
+    // LN-STRUKTUR C (ln:struktur_1203) : sous sa clé, la bande annonce les cinq zones ; sinon, la ligne d'hier, inchangée
+    expect(lmvQuelle()).toContain("useModulBandMelden(\"ln\", lnBandAn ? { bereiche: strukturAn ? LN_ZONEN : ordreAn ? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: strukturAn ? zoneVonSeg(seg) : ordreAn ? gruppeVon(seg) : bereichVon(seg), onWahl: setSeg, da: ");
+    expect(lmvQuelle()).toContain("{lnBandAn ? null : strukturAn ? null /* C-3 : les zones sont la barre ModulBereiche de LnStrukturKopf */ : <LnBereiche");   // C-3 (03.12) : sous ln:struktur, plus de cartes ; la bande (ou ModulBereiche) porte les zones
     expect(src).toMatch(/useModulBandMelden\("ln", lnBandAn \? \{ bereiche: ordreAn \? LN_ORDRE_GRUPPEN : LN_BEREICHE, aktiv: ordreAn \? gruppeVon\(seg\) : bereichVon\(seg\), onWahl: setSeg, da: /);
     expect(src).toContain("{lnBandAn ? null : <LnBereiche aktiv={ordreAn ? gruppeVon(seg) : bereichVon(seg)}");
     // l'annonce précède le seul retour anticipé (`if (!week) return …`) : le nombre de hooks ne dépend pas de la semaine
