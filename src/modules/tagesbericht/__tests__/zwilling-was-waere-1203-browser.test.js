@@ -23,9 +23,9 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-const messen = () => {
+const messen = (sel = "[data-cockpit='was-waere']") => {
   const d = document.documentElement;
-  const c = document.querySelector("[data-cockpit='was-waere']");
+  const c = document.querySelector(sel);
   const alle = c ? [c, ...c.querySelectorAll("*")] : [];
   const rechts = Math.max(...alle.map((e) => e.getBoundingClientRect().right));
   const links = Math.min(...alle.map((e) => e.getBoundingClientRect().left));
@@ -91,6 +91,12 @@ describe("ZWILLING · Was wäre, wenn? — Chromium, 390/1280 × clair/sombre ×
         if (m.rufe.length !== vorher) fehler.push(`${name}: appel réseau au clic ${JSON.stringify(m.rufe.slice(vorher))}`);
         if (art === "ausfall") expect(m.text).toContain("Vertretung für Personalbüro: ja (1)");
       }
+      // M9 (03.12) lot M : la carte des mesures, mêmes critères
+      const mm = await page.evaluate(messen, "[data-cockpit='messung']");
+      const mname = `${breite}px ${dark === "1" ? "dunkel" : "hell"} Messung`;
+      if (mm.rechts > breite + 0.5 || mm.links < -0.5) fehler.push(`${mname}: déborde (${mm.links}…${mm.rechts})`);
+      if (mm.schwach.length) fehler.push(`${mname}: contraste ${mm.schwach.join(" | ")}`);
+      expect(mm.text).toContain("Letzte 30 Tage: 42 Schritte erledigt, 75 % in der Frist");
       await page.close();
     }
     expect(fehler).toEqual([]);

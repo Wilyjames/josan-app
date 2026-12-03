@@ -2386,6 +2386,14 @@
     "20261203000050": [
       "funktion:netz_qv_vorschlaege_an()",
       "koerper:netz_qv_vorschlaege_an()"
+    ],
+    "20261203000100": [
+      "funktion:netz_messung(p_tage integer)",
+      "funktion:netz_messung_an()",
+      "funktion:netz_messung_werktage(p_von date, p_bis date)",
+      "koerper:netz_messung(p_tage integer)",
+      "koerper:netz_messung_an()",
+      "koerper:netz_messung_werktage(p_von date, p_bis date)"
     ]
   },
   "jamais": {

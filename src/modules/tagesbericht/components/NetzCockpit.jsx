@@ -22,9 +22,10 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
-import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
+import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, messungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js";
 import { steuerungFehler } from "../netzSteuerung.js";
+import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
@@ -73,7 +74,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
-  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, start = null, jetzt = null } = {}) {
+  steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null } = {}) {
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
   const [fehler, setFehler] = useState([]);
@@ -94,6 +95,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       ["versionen", an.steuerung, () => steuerungRepo.versionen()],
       ["einstufung", an.einstufung === true && an.steuerung === true, () => einstufungRepo.lesen()],   // r3 : « n neue Abläufe » (clé AUS : aucune lecture)
       ["automatik", an.automatik === true && an.leitung === true, () => automatikRepo.heute()],   // M9 (02.12) netz-vorschlaege-folgen : ce que le réseau fait lui-même (clé AUS : aucune lecture)
+      ["messung", an.messung === true && an.leitung === true, () => messungRepo.lesen(30)],   // M9 (03.12) zwilling-messung : les mesures des 30 derniers jours (clé AUS : aucune lecture)
     ].filter(([, ja]) => ja === true);
     const r = await Promise.all(teile.map(([, , f]) => Promise.resolve().then(f).catch(() => ({ fehler: "x", code: null }))));
     const neu = {}; const f = [];
@@ -102,7 +104,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       else neu[k] = r[i];
     });
     setDaten(neu); setFehler(f);
-  }, [an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo]);
+  }, [an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, an.messung, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo, messungRepo]);
   useEffect(() => {
     if (start) return undefined;
     let lebt = true;
@@ -365,6 +367,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         </ul>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-lohn="">{tt(T.lohn)}</p>
       </div>
+      {an.messung === true && an.leitung === true && daten ? <MessungKarte messung={daten.messung} funktionen={funktionen} /> : null}{/* M9 (03.12) zwilling-messung : clé zwilling:messung_1203 (AUS : rien) */}
       {an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
         zuordnungen={zuordnungen} heute={heute} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) */}
 
@@ -481,6 +484,23 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
           </div>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+/** M9 (03.12) zwilling-messung : la carte compacte des mesures — une phrase, au plus 4 lignes ; illisible : « nicht gelesen ». */
+function MessungKarte({ messung, funktionen }) {
+  const sicht = messungSicht(messung, funktionen);
+  return (
+    <div style={S.karte} data-cockpit="messung">
+      <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>📏 {tt(MESSUNG_TEXT.titel)}</h3>
+      {sicht ? <>
+        <p style={S.satz} data-messung-satz="">{sicht.satz}</p>
+        {sicht.zeilen.length ? <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" }} data-messung-liste="">
+          {sicht.zeilen.map((z) => <li key={z.text} style={S.text} data-messung-art={z.art}>{z.text}</li>)}
+        </ul> : null}
+        <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(MESSUNG_TEXT.was)}</p>
+      </> : <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-messung-nicht-gelesen="">{tt(MESSUNG_TEXT.nicht_gelesen)}</p>}
     </div>
   );
 }

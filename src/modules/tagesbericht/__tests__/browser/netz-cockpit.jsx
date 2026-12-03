@@ -3,7 +3,8 @@
 //  Le VRAI onglet « Abläufe » (AblaufVerwaltung) sous la VRAIE feuille de l'app, dans le cadre de l'équipe (.tb-modul),
 //  clé netz:cockpit_1202 « an » et les clés des blocs du réseau. Client Supabase simulé (aucun réseau).
 //  ?dark=1 html[data-theme=dark] · ?was=zu  « Was ist das hier? » déjà replié · ?leer=1  rien en attente · ?nach=1  r3c « Nachtragen ».
-//  ?ww=1  M9 (03.12) : la clé zwilling:was_waere_1203 « an » (carte « Was wäre, wenn? ») et des affectations dans le Stamm.
+//  ?ww=1  M9 (03.12) : les clés zwilling:was_waere_1203 et zwilling:messung_1203 « an » (cartes « Was wäre, wenn? » et « So läuft
+//         es »), des affectations dans le Stamm, une réponse de netz_messung.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -24,11 +25,13 @@ const leer = q.get("leer") === "1";
 const steuern = q.get("steuern") || "";
 const ww = q.get("ww") === "1";
 schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an", ...(steuern === "weiter" ? { "netz:echt_fortsetzen_1202": "an" } : {}),
-  ...(ww ? { "zwilling:was_waere_1203": "an" } : {}) }));
+  ...(ww ? { "zwilling:was_waere_1203": "an", "zwilling:messung_1203": "an" } : {}) }));
 window.__rufe = [];
 const DATEN = { tagesbericht_netz_vorschlaege_lesen: leer ? [] : VORSCHLAEGE, netz_leitung_lesen: leer ? { testmodus: false, offen: [], schritte: [], entschieden: [] } : LEITUNG,
   netz_echt_status: steuern === "weiter" ? { echt: false, automatisch: false } : ECHT, netz_steuerung_versionen: steuern === "weiter" ? { ...VERSIONEN, version: 8 } : VERSIONEN,
   netz_schutz_einstufung: { an: true, anzahl_offen: leer ? 0 : 2, anzahl_frei: 0, offen: [], klassen: {} } };   // r3 : « 2 neue Abläufe – bitte einstufen »
+if (ww) DATEN.netz_messung = { tage: 30, von: "2026-11-03", bis: "2026-12-02", gesamt: { n: 42, median_wt: 2, mit_frist: 40, im_soll: 30 }, schritte: [], funktionen: [],
+  engpaesse: [{ funktion_id: F[0].id, ueberfaellig: 3, median_wt: 4 }, { funktion_id: F[1].id, ueberfaellig: 0, median_wt: 1 }], auto_geschlossen: 12, auto_gruende: { fakt_da: 12 } };
 if (steuern === "weiter" && !leer) DATEN.netz_leitung_lesen = { ...LEITUNG, testmodus: true };
 let steuerN = 0;
 _bancNetzClientSetzen({ rpc: async (n) => { window.__rufe.push(n);

@@ -650,3 +650,12 @@ export function wasWaereAn() {
 export function wasWaereDarf(drole) {
   try { return istProfil(drole) && istAdmin(drole) === true; } catch { return false; }
 }
+
+/** M9 (03.12) zwilling-messung : LES MESURES — clé `zwilling:messung_1203`, serveur (netz_messung(), 20261203000100) ET client, en
+ *  plus de `tagesbericht:netz`. AN : le Cockpit lit netz_messung(30) dans sa lecture groupée (Leitung) et montre une carte compacte
+ *  (délai réel, part dans les temps, goulot, signaux fermés seuls). AUS : l'écran d'hier, octet pour octet, aucun appel.
+ *  docs/schalter/zwilling-messung-1203.md (hier : sans) */
+export const MESSUNG_SCHALTER = "zwilling:messung_1203";
+export function messungAn() {
+  try { return tagesberichtNetzAn() && schalterAn(MESSUNG_SCHALTER) === true; } catch { return false; }
+}

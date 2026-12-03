@@ -2575,6 +2575,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:messung_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-messung-1203.md",
+   "migration": "20261203000100_netz_messung.sql",
+   "bemerkung": "03.12 (M9, lot zwilling-messung-1203 = lot M, ordre de la propriétaire via M3 « Exécute et mets l'écran », étape 7 du concept) : AUS (clé absente) = public.netz_messung() répond 55000 avant toute autre lecture ; le Cockpit ne la lit pas, aucune carte. AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) lit en NOMBRES, sur les p_tage (1..90, défaut 30) derniers jours de Berlin en intervalle d'horodatage (index netz_motor_vorgaenge_geschlossen / netz_motor_aktionen_erledigt) : les étapes suivies par le réseau faites (grund erledigt / fakt_da) — délai réel en jours ouvrés RP (médiane, moyenne), part tenue dans les temps, par étape et par fonction ; les goulots (étapes ouvertes en retard, puis délai) ; les signaux fermés automatiquement par le moteur, par motif. Aucun nom, porteur ni Anlass. Lecture seule, aucune table neuve. Clé client jumelle : la même (schalter.js, messungAn) — une carte compacte « So läuft es » dans le Cockpit, lue dans la lecture groupée. Inverse : refuse 55000 sous la clé, retire les 3 fonctions. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,

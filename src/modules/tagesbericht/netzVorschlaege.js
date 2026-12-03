@@ -468,6 +468,13 @@ export const automatikRepository = Object.freeze({
   heute() { return aufruf(AUTOMATIK_NICHT, (s) => s.rpc("netz_automatik_heute", {})); },
 });
 
+/** M9 (03.12) zwilling-messung : les mesures des 30 derniers jours (des nombres) — clé zwilling:messung_1203 (sinon 55000),
+ *  Leitung seule. → { tage, von, bis, gesamt, schritte, funktionen, engpaesse, auto_geschlossen, auto_gruende } | { fehler } */
+const MESSUNG_NICHT = "Die Messung konnte nicht geladen werden.";
+export const messungRepository = Object.freeze({
+  lesen(tage = 30) { return aufruf(MESSUNG_NICHT, (s) => s.rpc("netz_messung", { p_tage: tage })); },
+});
+
 // ------------------------------------------------------------
 //  M9 (01.12) netz-leitung-entscheid : ENTSCHEIDUNGEN DES MOTORS (serveur 20261201004200, clé netz:leitung_entscheid_1201 ;
 //  écran components/NetzLeitung.jsx, clé client netz:leitung_bildschirm_1201) (hier : sans). Deux portes SEULEMENT : la
