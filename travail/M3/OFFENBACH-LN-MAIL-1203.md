@@ -125,3 +125,7 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 
 ## 03.12 ~19:30Z — Microsoft configuré par la propriétaire (constat sur capture)
 App Entra : Mail.Read + Mail.Send en type **Anwendung**, consentement admin accordé (« Gewährt für Josan GmbH ») ; User.Read délégué. Secrets MS_TENANT_ID/MS_CLIENT_ID/MS_CLIENT_SECRET présents staging+prod. Reste conseillé : Application Access Policy (ou RBAC for Applications) limitant aux 3 boîtes des gestionnaires. → OF-2 peut lire les réponses (retours signés) : lecture limitée aux réponses portant [LN …] / conversationId des envois, pièces PDF seulement.
+
+## Complément propriétaire 03.12 (11) : case « Leistungsnachweis - Nr. » remplie, préfixe lettre par projet
+« Oui remplis la case Leistungsnachweis Nr aussi, commence par une lettre pour le projet. »
+→ Variante Büro : numéro = <Lettre>-<AAAA>-<NNNN> (ex. F-2026-0001), compteur par projet et par année, attribué à la PRÉPARATION du LN, jamais réutilisé ; une nouvelle version garde le numéro (la version est dans le QR). Lettre = réglage par projet dans l'écran Projekte (1 lettre A–Z, unique parmi les projets Büro, validée). Valeurs par défaut proposées : F = BS FFM UPVA Mühlberg (Frankfurt), K = Kaiserlei, L = Ledermuseum, M = Marktplatz. Le même numéro sert dans l'objet du mail « [LN F-2026-0001] » et sous le QR.
