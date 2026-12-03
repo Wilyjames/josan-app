@@ -102,3 +102,10 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Statut LN après envoi : « versendet · wartet auf Unterschrift Bauüberwacher ». Complet = retour signé enregistré (dépôt du PDF signé via le Postfach/Upload existant, rattaché au même LN) → « vollständig ».
 - Relance : si pas de retour après N jours ouvrés (réglable, défaut 5), cloche au LN-Manager + bouton « erneut senden ».
 - (Plus tard, option : lecture automatique de la boîte de l'expéditeur pour les retours — pas dans OF-1/OF-2.)
+
+## Complément propriétaire 03.12 (8) : matériel sur la ligne du LN
+« Quand on met un matériel, ça doit se mettre sur la ligne… 1 Sakra a toujours 1 GSMR. »
+→ LN préparé (variante Büro, OF-1) : le matériel planifié dans le Kasten (Material/Gerät du jour) est reporté dans les colonnes 5 du LN (GSMR, WGH, EG, EB, Sh2, PKW/km) sur la ligne de la personne qui le porte (ou la ligne du chef d'équipe si le matériel est au Kasten sans porteur).
+- Règle fixe : toute ligne de Tätigkeit C (Sakra) reçoit GSMR = 1 d'office (modifiable en Bearbeitung).
+- Rien d'inventé d'autre : un matériel sans correspondance de colonne reste en Bemerkungen.
+- Vérifier si la préparation standard (hors Büro) fait déjà ce report ; si non, le proposer sous clé séparée.
