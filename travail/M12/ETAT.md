@@ -68,3 +68,4 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Bancs : of3-einladung (kern, porte, modèles, pglite) + lnVersand + 34 bancs admin-accounts existants (541/541) + scanners migration : tout vert.
 - Jamais journalisé : lien, jeton, adresse (seul le code Graph assaini).
 - 19cf6dcb22 (précision M3) : échec Graph sur le chemin MS → 502 « Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen » (grund ms_versand), jamais de repli silencieux sur Brevo. Bancs 59 fichiers / 879 tests verts. Migration 20261203001300 confirmée par M3.
+- fe96cbdd1a : kit staging OF-2/OF-3 (scripts/of2-of3-staging + docs/schalter/staging-pruefung-of2-of3.md), lecture/essai seulement, sortie masquée. Retour simulé hors ligne 3/3.
