@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { PAUSE_DEF, setPausenregel } from "../../lohn.js";
 import { LNW_INFRAGO, AUSFALL_NACH_STATUS, normKunde } from "../../kunden.js";
 import { lnwVorbereiten } from "../../lnw.js";
-import { neuesDokument } from "../objekt.js";
+import { neuesDokument, normDokument, entscheidungEintrag, D_FREIGABE } from "../objekt.js";
 import { dokumentPdfAusgabe } from "../pdf.js";
 import { gabaritFuerDokument } from "../gabarite.js";
 import { unterschreiben } from "../unterschrift.js";
@@ -25,6 +25,8 @@ import {
   LNW_VARIANTE_INFRAGO_BUERO, lnwGabaritVariante, istInfragoBueroGabarit, bueroBlockschrift,
 } from "../../lnwInfragoBuero.js";
 import { LNW_FWD } from "../../kunden.js";
+import { BUERO_VORDRUCK } from "../original/lnw.js";
+import { vollstaendigkeit, postfachLesen } from "../../../modules/ln/postfach.js";
 import {
   lnProjektBueroSetzen, lnwVarianteFuer, LN_MODUS_INFRAGO_BUERO,
 } from "../../../modules/ln/projektBuero.js";
@@ -175,7 +177,7 @@ describe("OF-1 PDF · ② la variante Büro (AN + projet ciblé)", () => {
     expect(await bilderMitOrt((await ausgabe(lnw(SIGNIERT).gabarit, lnw(SIGNIERT).dok)).bytes)).toHaveLength(basis.length + 2);
   }, 90000);
 
-  it("Büro sans signature bureau : rien d'apposé (une signature `auftraggeber` égarée non plus) ; non signée = la feuille d'aujourd'hui", async () => {
+  it("Büro sans signature bureau : rien d'apposé (une signature `auftraggeber` égarée non plus) ; le vierge Büro est posé quand même", async () => {
     lnProjektBueroSetzen(true);
     const { dok } = lnw([sig("auftraggeber", "P-Bauer Max")]);
     const G = gabaritFuerDokument(dok, { variante: lnwVarianteFuer(P_BUERO) });
@@ -184,7 +186,9 @@ describe("OF-1 PDF · ② la variante Büro (AN + projet ciblé)", () => {
     expect(await bilderMitOrt(a.bytes)).toEqual(basis);
     expect(Object.keys(orte(a)).filter((k) => k.startsWith("unterschrift."))).toEqual([]);
     const leer = lnw([]).dok;
-    expect(md5((await ausgabe(gabaritFuerDokument(leer, { variante: LNW_VARIANTE_INFRAGO_BUERO }), leer)).bytes)).toBe(MD5_INFRAGO_LEER);
+    const b = await ausgabe(gabaritFuerDokument(leer, { variante: LNW_VARIANTE_INFRAGO_BUERO }), leer);
+    expect(md5(b.bytes)).not.toBe(MD5_INFRAGO_LEER);
+    expect(orte(b)["buero.vordruck.kopf"]).toBe("Für die Richtigkeit: LN-Management");
   }, 90000);
 
   it("la porte du pad : `auftraggeber` et `sakra` sont des zones inconnues de la variante", () => {
@@ -195,5 +199,119 @@ describe("OF-1 PDF · ② la variante Büro (AN + projet ciblé)", () => {
       const r = unterschreiben(dok, zonen, { zone, person: { name: "P-X", drole: "chefin" }, bild: STRICH, zeit: "2026-06-18T05:10:00.000Z" });
       expect(r.refus && r.refus.code, zone).toBe("zone_unbekannt");
     }
+  });
+});
+
+describe("OF-1 PDF · ③ le vierge de la variante (clé AN, variante Büro seulement)", () => {
+  it("les libellés SAKRA recouverts et réécrits, la case du Bauüberwacher dit « entfällt » ; relu par pdf.js", async () => {
+    const { dok } = lnw([sig(BUERO_ZONE_ID, "P-Buero Muster")]);
+    const a = await ausgabe(gabaritFuerDokument(dok, { variante: LNW_VARIANTE_INFRAGO_BUERO }), dok);
+    const o = orte(a);
+    expect(o["buero.vordruck.kopf"]).toBe("Für die Richtigkeit: LN-Management");
+    expect(o["buero.vordruck.block"]).toBe("Firma und Funktion in Blockschrift:");
+    expect(o["buero.vordruck.auftraggeber"]).toBe("entfällt");
+    const doc = await pdfjs.getDocument({ data: new Uint8Array(a.bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true }).promise;
+    const text = (await (await doc.getPage(1)).getTextContent()).items.map((x) => x.str).join(" ");
+    for (const t of ["Für die Richtigkeit: LN-Management", "Firma und Funktion in Blockschrift:", "entfällt", "LN-Management · P-Buero Muster"]) expect(text).toContain(t);
+    // Les couvertures restent DANS le cadre (546/479 et les traits du vierge ne sont pas touchés : 513,2 / 470 / 441,7).
+    for (const k of ["kopf", "block", "agDatum", "agBlock"]) {
+      const d = BUERO_VORDRUCK[k].decke;
+      expect(d.y, k).toBeGreaterThan(442.5);
+      expect(d.y + d.h, k).toBeLessThan(512.8);
+      expect(d.y > 470.6 || d.y + d.h < 469.6, k).toBe(true);
+    }
+  }, 90000);
+
+  it("hors variante (AUS, ou Infrago standard sous AN) : aucun libellé du vierge n'est touché", async () => {
+    lnProjektBueroSetzen(true);
+    const { gabarit, dok } = lnw(SIGNIERT);
+    const o = orte(await ausgabe(gabarit, dok));
+    expect(Object.keys(o).filter((k) => k.startsWith("buero."))).toEqual([]);
+  }, 90000);
+});
+
+describe("OF-1 · ④ la variante FIGÉE à la signature bureau (normDokument, unterschreiben, gabaritFuerDokument)", () => {
+  // md5 du JSON de normDokument épinglé sur ec1f3b4648 (AVANT `variante`), même fixture.
+  const FIX = { id: "dok-1", vorlage: "LNW-INFRAGO", vorlageVersion: "x", anr: "A-1", baustelle: "B", zeitraum: { von: "2026-06-15", bis: "2026-06-17" },
+    felder: { b1_monat: { wert: "06" } }, tabellen: { blatt1: [] }, zustand: "entwurf", erstelltAm: "2026-06-18T06:00:00.000Z",
+    unterschriften: [{ zone: "sakra", name: "P-S", zeit: "2026-06-18T05:10:00.000Z", bild: "data:image/png;base64,AA" }], verlauf: [] };
+  const MD5_NORM_ALT = "358019c9c7a50686bf0fbdf677278a7c";
+
+  it("sans variante : normDokument rend l'objet d'avant, au JSON près ; posée, elle est gardée", () => {
+    for (const d of [FIX, { ...FIX, variante: "" }, { ...FIX, variante: null }, { ...FIX, variante: "  " }]) {
+      const n = normDokument(d);
+      expect(md5(JSON.stringify(n))).toBe(MD5_NORM_ALT);
+      expect(Object.prototype.hasOwnProperty.call(n, "variante")).toBe(false);
+    }
+    const n = normDokument({ ...FIX, variante: LNW_VARIANTE_INFRAGO_BUERO });
+    expect(n.variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
+    expect(normDokument(n).variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
+    const { variante, ...rest } = n;
+    expect(variante).toBeTruthy();
+    expect(md5(JSON.stringify(rest))).toBe(MD5_NORM_ALT);
+  });
+
+  const freigegeben = (dok) => ({ ...dok, entscheidungen: [...(dok.entscheidungen || []),
+    entscheidungEintrag({ art: D_FREIGABE, am: "2026-06-18T06:30:00.000Z", von: "P-Manager", version: dok.version, grund: "" })] });
+
+  it("la signature `ln_management` fige `variante` ; une autre zone ne pose rien", () => {
+    const { dok } = lnw();
+    const d0 = freigegeben(dok);
+    const G = gabaritFuerDokument(d0, { variante: LNW_VARIANTE_INFRAGO_BUERO });
+    const r = unterschreiben(d0, G.unterschriften.filter((u) => u.art === "zone"),
+      { zone: BUERO_ZONE_ID, person: { name: "P-Buero Muster", drole: "chefin" }, bild: STRICH, zeit: "2026-06-18T07:00:00.000Z" });
+    expect(r.refus).toBeUndefined();
+    expect(r.dokument.variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
+    // Figée : le recalcul (projet repassé en standard → variante null) ne la change plus.
+    const G2 = gabaritFuerDokument(r.dokument, { variante: null });
+    expect(G2.variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
+    expect(G2.unterschriften).toBe(INFRAGO_BUERO_UNTERSCHRIFTEN);
+    // Standard : la Sakra signe, aucune variante n'apparaît.
+    const Gs = gabaritFuerDokument(d0);
+    const rs = unterschreiben(d0, Gs.unterschriften.filter((u) => u.art === "zone"),
+      { zone: "sakra", person: { name: "P-Sakra Muster" }, bild: STRICH, zeit: "2026-06-18T07:00:00.000Z",
+        einsaetze: dreiTage() });
+    expect(rs.refus).toBeUndefined();
+    expect(Object.prototype.hasOwnProperty.call(rs.dokument, "variante")).toBe(false);
+  });
+
+  it("non signé : la variante se recalcule (entrée), rien n'est figé", () => {
+    const { dok } = lnw();
+    expect(gabaritFuerDokument(dok, { variante: lnwVarianteFuer(P_BUERO, { an: true }) }).variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
+    expect(gabaritFuerDokument(dok, { variante: lnwVarianteFuer(P_BUERO, { an: false }) }).variante).toBeUndefined();
+  });
+});
+
+describe("OF-1 · ⑤ le Postfach : complétude de la variante = `ln_management` signée, rien d'autre", () => {
+  it("vollstaendigkeit : figée sur le document ou passée par l'appelant ; standard inchangé", () => {
+    const offen = lnw().dok;
+    const signiert = { ...lnw([sig(BUERO_ZONE_ID, "P-Buero Muster")]).dok, variante: LNW_VARIANTE_INFRAGO_BUERO };
+    const v0 = vollstaendigkeit(offen, LNW_INFRAGO, { variante: LNW_VARIANTE_INFRAGO_BUERO });
+    expect(v0.gemessen).toBe(true);
+    expect(v0.offenImApp).toEqual([BUERO_ZONE_ID]);
+    expect(v0.vollstaendigImApp).toBe(false);
+    const v1 = vollstaendigkeit(signiert, LNW_INFRAGO);
+    expect(v1.offenImApp).toEqual([]);
+    expect(v1.vollstaendigImApp).toBe(true);
+    expect(v1.imApp).toBe(1);   // la seule zone signée dans l'app ; la Blockschrift reste une case du modèle (comme celle de la Sakra)
+    // Standard : sakra + auftraggeber, comme aujourd'hui ; une signature `ln_management` n'y compte pas.
+    const vs = vollstaendigkeit({ ...signiert, variante: undefined }, LNW_INFRAGO);
+    expect(vs.offenImApp).toEqual(["sakra", "auftraggeber"]);
+    expect(vs.vollstaendigImApp).toBe(false);
+    expect(vollstaendigkeit(normDokument(lnw(SIGNIERT).dok), LNW_INFRAGO).vollstaendigImApp).toBe(true);
+    // Un FWD ne prend jamais la variante.
+    expect(vollstaendigkeit(offen, LNW_FWD, { variante: LNW_VARIANTE_INFRAGO_BUERO }).offenImApp).not.toContain(BUERO_ZONE_ID);
+  });
+
+  it("postfachLesen : la variante figée, ou `varianteFuer` (recalcul) ; sans rien, le dossier d'aujourd'hui", () => {
+    const signiert = { ...lnw([sig(BUERO_ZONE_ID, "P-Buero Muster")]).dok, variante: LNW_VARIANTE_INFRAGO_BUERO };
+    const offen = { ...lnw().dok, id: "dok-of1-offen", wurzel: "dok-of1-offen" };
+    const voll = (r, id) => r.dossiers.find((d) => d.dokumentId === id || d.id === id || (d.nachweise && d.wurzel === id)) || r.dossiers.find((d) => JSON.stringify(d).includes(id));
+    const r1 = postfachLesen({ dokumente: [signiert] });
+    expect(r1.dossiers[0].nachweise.vollstaendigkeit.vollstaendigImApp).toBe(true);
+    const r2 = postfachLesen({ dokumente: [offen], varianteFuer: () => LNW_VARIANTE_INFRAGO_BUERO });
+    expect(voll(r2, "dok-of1-offen").nachweise.vollstaendigkeit.offenImApp).toEqual([BUERO_ZONE_ID]);
+    const r3 = postfachLesen({ dokumente: [offen] });
+    expect(voll(r3, "dok-of1-offen").nachweise.vollstaendigkeit.offenImApp).toEqual(["sakra", "auftraggeber"]);
   });
 });

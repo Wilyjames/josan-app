@@ -120,9 +120,10 @@ export function gabaritFuerDokument(dok, { variante = null } = {}) {
       // document : les réécrire ferait deux formats pour une seule feuille.
       datumText: (x) => txt(x),
     });
-    // OF-1 (03.12) : `variante` est une ENTRÉE (décidée en amont, projektBuero.js#lnwVarianteFuer) ;
-    // absente, le gabarit d'aujourd'hui, objet pour objet.
-    return r && r.gabarit ? lnwGabaritVariante(r.gabarit, variante) : null;
+    // OF-1 (03.12) : `variante` est une ENTRÉE (recalculée en amont tant que le LN n'est pas signé,
+    // projektBuero.js#lnwVarianteFuer) ; absente des deux côtés, le gabarit d'aujourd'hui, objet pour objet.
+    // La variante FIGÉE sur le document (posée à la signature bureau) passe avant le recalcul.
+    return r && r.gabarit ? lnwGabaritVariante(r.gabarit, txt(dok.variante) || variante) : null;
   }
   return null;
 }

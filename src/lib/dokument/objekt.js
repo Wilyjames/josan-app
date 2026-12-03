@@ -600,6 +600,9 @@ export function normDokument(d) {
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
     vorlageVersion: txt(d.vorlageVersion),
+    // OF-1 (03.12) · la variante de gabarit FIGÉE à la signature bureau (« infrago_buero ») ; nommée
+    // SEULEMENT quand elle est posée (absente = l'objet d'aujourd'hui, clé ln:projekt_buero_1203 AUS à l'octet).
+    ...(txt(d.variante) ? { variante: txt(d.variante) } : {}),
     akte: txt(d.akte) || null,
     // 29.09.2026 · Wortlaut 246 — L'A-NUMMER D'UNE CHECKLISTE. Une Checkliste
     // appartient à UNE A-Nummer, et deux A-Nummern d'une même AKTE font deux

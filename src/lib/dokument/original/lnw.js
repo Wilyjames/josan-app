@@ -175,6 +175,28 @@ const INFRAGO_SPALTEN = Object.freeze([
   { feld: "bemerkungen", x: 685, max: 120, zeilenMax: 2, size: 6.5, min: 4.5 },
 ]);
 
+// OF-1 (03.12) · LE VIERGE DE LA VARIANTE BÜRO, et d'elle seule. Les libellés imprimés du vierge (Helvetica 5 pt,
+// mesurés au pdf.js sur lnw-infrago.pdf) sont recouverts d'un blanc AU RAS du texte — aucun trait du cadre n'est
+// touché — puis réécrits dans la même police et la même taille :
+//   · « Sachlich richtig durch SAKRA: »                → « Für die Richtigkeit: LN-Management »
+//   · « Firma und Name des SAKRA in Blockschrift: »    → « Firma und Funktion in Blockschrift: »
+//   · la case du Bauüberwacher garde son titre ; ses deux libellés intérieurs cèdent la place à un « entfällt » sobre.
+export const BUERO_VORDRUCK = Object.freeze({
+  kopf: Object.freeze({ decke: { x: 542, y: 505.8, w: 69, h: 6.6 }, text: "Für die Richtigkeit: LN-Management", x: 542.3, y: 507.1 }),
+  block: Object.freeze({ decke: { x: 542, y: 443.2, w: 103, h: 6.6 }, text: "Firma und Funktion in Blockschrift:", x: 542.3, y: 444.5 }),
+  agDatum: Object.freeze({ decke: { x: 679.1, y: 471.1, w: 46.5, h: 6.6 } }),
+  agBlock: Object.freeze({ decke: { x: 679.1, y: 443.2, w: 117, h: 6.6 } }),
+  entfaellt: Object.freeze({ text: "entfällt", x: 680, y: 485, max: 124, size: 7 }),
+});
+function bueroVordruck(s) {
+  const V = BUERO_VORDRUCK;
+  for (const k of ["kopf", "block", "agDatum", "agBlock"]) s.decke(V[k].decke);
+  s.zelle("buero.vordruck.kopf", V.kopf.text, { x: V.kopf.x, y: V.kopf.y, max: 132, size: 5, min: 4 });
+  s.zelle("buero.vordruck.block", V.block.text, { x: V.block.x, y: V.block.y, max: 132, size: 5, min: 4 });
+  s.zelle("buero.vordruck.auftraggeber", V.entfaellt.text,
+    { x: V.entfaellt.x, y: V.entfaellt.y, max: V.entfaellt.max, size: V.entfaellt.size, min: 5, ausrichtung: "center" });
+}
+
 async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   const s = stift(pdf, page, fonts, protokoll, seite);
   const p = (k) => wert(D, `b${n}_${k}`);
@@ -205,6 +227,7 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   // et RIEN d'autre — ni Sakra, ni Bauüberwacher (« signé uniquement par le bureau »), même si une
   // signature de ces zones traînait sur le document. Hors variante, ce bloc n'existe pas.
   if (istInfragoBueroGabarit(G)) {
+    bueroVordruck(s);
     const buero = signiert.get(BUERO_ZONE_ID);
     if (buero) {
       await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, buero.bild, infragoBueroFeld(BUERO_ZONE_ID));
