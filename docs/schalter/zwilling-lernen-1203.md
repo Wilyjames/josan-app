@@ -11,7 +11,7 @@ Cockpit unter « 📏 So läuft es » die Karte « 🎓 Das Netz lernt »:
 
 | Liste | Regel | Entwurf (an Los R) |
 |---|---|---|
-| (a) Fristen aus der Messung | Schritt mit **≥ 5** erledigten Fällen (`schritte[].n`), Median bekannt; vorgeschlagene Frist = Median, begrenzt auf 1–30 Werktage (Grenze des Ablauf-Editors); nur wenn ≠ heutige Frist. Angezeigt: alte → neue Frist, Median, n, Zeitraum (Quelle: Messung). | `frist`, `beleg {median_wt, n, tage}`, `alt` |
+| (a) Fristen aus der Messung | Schritt mit **≥ 5** erledigten Fällen (`schritte[].n`), Median bekannt; vorgeschlagene Frist = Median, begrenzt auf 0–30 Werktage (Grenzen des Servers, Review M3 R4); nur wenn ≠ heutige Frist (Frist 0 und Median 0: nichts). Lohn-/Geld-Schritte: vorgeschlagen, markiert « 🔒 Lohn/Geld – nur Vorschlag, Leitung entscheidet » (Antwort M3 Nr. 3). Angezeigt: alte → neue Frist, Median, n, Zeitraum (Quelle: Messung). | `frist`, `beleg {median_wt, n, tage}`, `alt` |
 | (b) Erinnern, wenn es oft zu spät wird | ≥ 5 Fälle mit Frist, < 80 % in der Frist → Erinnerung → Vertretung → Leitung. **Lohn/Geld: nur Erinnerung** (nie über den 1. Palier). | `eskalation` |
 | (c) Könnte wandern (Hinweis) | `verschiebbareSchritte` (unten), ≥ 5 Fälle. | `traeger` (`alt` = einsatzleitung) |
 
@@ -55,3 +55,10 @@ Schlüssel AUS (sofort). Nichts zu entfernen (keine Migration, keine Daten).
   Klick mit / ohne Zuhörer, 0 Aufruf, « nicht gelesen », Schalter.
 - `src/modules/tagesbericht/__tests__/zwilling-lernen-1203-browser.test.js` — Chromium 390 / 1280 × hell / dunkel × mit / ohne
   Los R: kein Überlauf, Ziele ≥ 44 px, Kontrast AA, kein Netzaufruf beim Klick.
+
+## Review M3 (04.12)
+- Basis 35e5c3b641 gemergt (merge, kein rebase); der SSR-Abdruck des Cockpits ist auf 35e5c3b641 **unverändert** (auf einem
+  temporären Worktree bei 35e5c3b641 neu gerendert: 4 md5 + Längen identisch; Vermerk `auch_gleich_auf` in der Fixture).
+- Nr. 1: Fristvorschläge für Lohn/Geld bleiben, mit Etikett; nie Eskalation > 1 Palier, nie Verschieben (unverändert).
+- R4: untere Grenze 0 wie der Server.
+- Nr. 3: Duzen überall geprüft (keine Sie-Form in Karte und Texten).

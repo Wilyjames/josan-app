@@ -39,6 +39,7 @@ function Bereich({ titel, art, daten, zeile, knopf, meldung, onOeffnen }) {
           return (
             <li key={k} style={S.zeile} data-lern-zeile={art}>
               <p style={S.text}>{fett(zeile(z))}</p>
+              {z.lohnGeld ? <p className="tb-hinweis" style={S.muted} data-lern-schutz="">🔒 {tt(L.lohn_marke)}</p> : null}
               {z.entwurf ? <button type="button" className="tb-knopf" style={S.knopf} data-lern-geste={art} onClick={() => onOeffnen(z, k)}>{tt(knopf)}</button> : null}
               {m ? <p className="tb-hinweis" style={S.muted} data-lern-meldung={m.ok ? "geoeffnet" : "nicht_verfuegbar"}>{tt(m.ok ? L.geoeffnet : L.nicht_verfuegbar)}</p> : null}
             </li>

@@ -95,19 +95,22 @@ function gemessen(messung, modelle) {
 const beleg = (x, tage) => ({ n: ganz(x.n), median_wt: ganz(x.median_wt), mit_frist: ganz(x.mit_frist), im_soll: ganz(x.im_soll), tage });
 const nachN = (a, b) => (b.beleg.n || 0) - (a.beleg.n || 0) || a.ablaufId.localeCompare(b.ablaufId) || a.nr - b.nr;
 
-/** (a) Propositions de délai : étape à ≥ `min` cas, médiane connue ; délai proposé = la médiane (1…30 jours ouvrés, la borne de
- *  l'éditeur des Abläufe), seulement s'il diffère du délai actuel. → { gelesen, liste, weitere } ; liste : { ablaufId, nr,
- *  ablaufName, titel, funktionId, alt, neu, beleg, entwurf }. Mesure illisible : { gelesen: false, liste: [] }. */
-export function fristVorschlaege({ messung, modelle = [], min = LERN_MIN_FAELLE, max = LERN_MAX } = {}) {
+/** (a) Propositions de délai : étape à ≥ `min` cas, médiane connue ; délai proposé = la médiane (0…30 jours ouvrés, les bornes
+ *  du serveur — R4 de la revue M3 : 0 comme le serveur), seulement s'il diffère du délai actuel (Frist 0 + médiane 0 : rien).
+ *  Étape Lohn / Geld : proposée quand même (un délai ne monte aucun niveau), marquée `lohnGeld` (« nur Vorschlag, Leitung
+ *  entscheidet » — réponse M3 n° 3). → { gelesen, liste, weitere } ; liste : { ablaufId, nr, ablaufName, titel, funktionId, alt,
+ *  neu, lohnGeld, beleg, entwurf }. Mesure illisible : { gelesen: false, liste: [] }. */
+export function fristVorschlaege({ messung, modelle = [], funktionen = [], min = LERN_MIN_FAELLE, max = LERN_MAX } = {}) {
   if (!messungLesbar(messung)) return { gelesen: false, liste: [], weitere: 0 };
   const alle = [];
   for (const { x, m, s } of gemessen(messung, modelle)) {
     const n = ganz(x.n); const med = ganz(x.median_wt); const alt = ganz(s.frist_werktage);
     if (n === null || n < min || med === null || alt === null) continue;
-    const neu = Math.min(Math.max(med, 1), FRIST_WERKTAGE_MAX);
+    const neu = Math.min(Math.max(med, 0), FRIST_WERKTAGE_MAX);   // R4 (M3) : borne basse 0 comme le serveur (hier : 1)
     if (neu === alt) continue;
     const b = beleg(x, messung.tage);
-    alle.push({ ablaufId: m.id, nr: x.nr, ablaufName: txt(m.name), titel: txt(s.titel), funktionId: txt(s.funktion_id) || null, alt, neu, beleg: b,
+    const lohnGeldHier = lohnGeld(schrittSchutz({ ablaufId: m.id, nr: x.nr, modell: m, schritt: s, funktionen }));
+    alle.push({ ablaufId: m.id, nr: x.nr, ablaufName: txt(m.name), titel: txt(s.titel), funktionId: txt(s.funktion_id) || null, alt, neu, lohnGeld: lohnGeldHier, beleg: b,
       entwurf: entwurfNeu({ art: "frist", ablaufId: m.id, nr: x.nr, wert: neu, quelle: "lernen", alt, beleg: { median_wt: b.median_wt, n: b.n, tage: b.tage } }) });
   }
   alle.sort(nachN);
@@ -190,7 +193,7 @@ export function verschiebbareSchritte({ modelle = [], funktionen = [], messung =
 /** Les trois listes d'un coup (l'écran les mémoïse). */
 export function lernSicht({ messung, modelle = [], funktionen = [] } = {}) {
   if (!messungLesbar(messung)) return null;
-  return { tage: messung.tage, fristen: fristVorschlaege({ messung, modelle }), eskalation: eskalationVorschlaege({ messung, modelle, funktionen }),
+  return { tage: messung.tage, fristen: fristVorschlaege({ messung, modelle, funktionen }), eskalation: eskalationVorschlaege({ messung, modelle, funktionen }),
     wandern: verschiebbareSchritte({ modelle, funktionen, messung }) };
 }
 
@@ -215,6 +218,7 @@ export const LERN_TEXT = Object.freeze({
   nichts: "Keine Vorschläge: die gemessenen Schritte passen zu ihren Fristen.",
   nicht_gelesen: "Die Messung konnte nicht gelesen werden — keine Vorschläge.",
   lohn: "Lohn und Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du.",
+  lohn_marke: "Lohn/Geld – nur Vorschlag, Leitung entscheidet",   // réponse M3 n° 3 : l'étiquette d'un délai proposé sur une étape Lohn / Geld
 });
 
 export function fristZeile(z) {
