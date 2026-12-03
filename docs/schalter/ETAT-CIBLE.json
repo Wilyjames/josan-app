@@ -2565,6 +2565,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:qv_vorschlaege_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-qv-vorschlaege-1203.md",
+   "migration": "20261203000050_netz_qv_vorschlaege.sql",
+   "bemerkung": "03.12 (M9, lot netz-qv-vorschlaege-1203, demande de M3 après la lecture Q-V : fuite, la liste des propositions était lisible par tout compte Büro) : AUS (clé absente) = tagesbericht_netz_vorschlaege_lesen() rend la liste d'hier à l'octet pour tout compte. AN = filtrage CÔTÉ SERVEUR selon les profils de netz_leitstand (20261201002000) : Leitung tout ; Einsatzleitung les propositions dont le modèle d'Ablauf a une étape EL, plus ses autres Abteilungen ; Abteilung une proposition d'étape chez une de ses fonctions, ou d'Ablauf entier dont le modèle a une étape chez elle ; Büro sans fonction : liste vide (pas 42501) ; Mitarbeiter 42501 comme hier. Mêmes champs, même ordre. Les gestes Ja / Nein et le Cockpit restent à la Leitung. Rien d'écrit. Inverse : refuse 55000 sous la clé, rend le corps de 20261201001200. Comme toute clé netz:*, « an » fait refuser les inverses du réseau. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,

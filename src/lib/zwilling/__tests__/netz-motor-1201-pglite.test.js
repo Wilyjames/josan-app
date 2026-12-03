@@ -31,12 +31,16 @@ const I1 = lies("rollback", "20261201001000_netz_motor_grund_inverse.sql");
 const I2 = lies("rollback", "20261201001100_netz_motor_lauf_inverse.sql");
 const I3 = lies("rollback", "20261201001200_netz_motor_vorschlaege_lesen_inverse.sql");
 const N1C = lies("migrations", "20261128900300_netz_vorschlaege.sql");
-/** le corps (prosrc) de tagesbericht_netz_vorschlaege_lesen tel que 20261128900300 le pose */
-const LESEN_ALT = (() => {
-  const i = N1C.indexOf("create or replace function public.tagesbericht_netz_vorschlaege_lesen()");
-  const a = N1C.indexOf("as $$", i) + "as $$".length;
-  return N1C.slice(a, N1C.indexOf("$$;", a));
-})();
+/** le corps (prosrc) de tagesbericht_netz_vorschlaege_lesen tel qu'une migration le pose */
+const lesenKoerper = (sql) => {
+  const i = sql.indexOf("create or replace function public.tagesbericht_netz_vorschlaege_lesen()");
+  const a = sql.indexOf("as $$", i) + "as $$".length;
+  return sql.slice(a, sql.indexOf("$$;", a));
+};
+const LESEN_ALT = lesenKoerper(N1C);
+// M9 (03.12) netz-qv : 20261203000050 redéfinit ensuite la lecture (filtre Q-V, clé AUS = la requête de 001200 à l'identique) ;
+// le corps de 001200 se lit donc dans SON fichier, et le corps en vigueur doit être celui de la DERNIÈRE migration qui le pose
+const QV = (() => { try { return lies("migrations", "20261203000050_netz_qv_vorschlaege.sql"); } catch { return null; } })();
 
 const EL = KONTEN.einsatzleiter.sub;   // titulaire einsatzleitung (= Leitung du palier 3)
 const VW = KONTEN.teamleiter.sub;      // titulaire verwaltung
@@ -121,7 +125,9 @@ describe("NETZ · le moteur côté serveur (20261201001000 … 001200)", () => {
     expect(await als("chefin", "select public.netz_motor_lesen() r")).toMatch(/^42501 .*ausgeschaltet/);
     expect(await eins("select public.netz_motor_vorschlag_zu($1) r", [id])).toEqual({ r: false });
     // le corps redéfini : celui de 20261128900300 à UNE ligne près (remplacée par deux)
-    const neu = (await eins("select prosrc s from pg_proc where oid = 'public.tagesbericht_netz_vorschlaege_lesen()'::regprocedure")).s;
+    const live = (await eins("select prosrc s from pg_proc where oid = 'public.tagesbericht_netz_vorschlaege_lesen()'::regprocedure")).s;
+    expect(live).toBe(QV ? lesenKoerper(QV) : lesenKoerper(M3));   // M9 (03.12) netz-qv : le corps en vigueur = la dernière migration
+    const neu = lesenKoerper(M3);
     const alt = LESEN_ALT.split("\n"); const jetzt = neu.split("\n");
     const weg = alt.filter((l) => !jetzt.includes(l)); const dazu = jetzt.filter((l) => !alt.includes(l));
     expect(weg.map((l) => l.trim())).toEqual(["from public.tagesbericht_netz_vorschlaege v where v.stand = 'offen'), '[]'::jsonb);"]);
