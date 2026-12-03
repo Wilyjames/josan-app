@@ -8,7 +8,7 @@ Reproduits sur un checkout propre, TZ=UTC et TZ=Europe/Berlin, vitest un fichier
 | 2 | dateien/agenten-nachspiel-sain-dateien | banc : monde écrit en heure de Berlin (« 23:30Z = 00:30 le 16 à Berlin »), fuseau non épinglé | TZ épinglé au chargement (convention de 89 bancs) | 18ed4af005 |
 | 3 | dateien/mod-1111-4-leere-eintraege | banc : `monday` stocké à minuit Berlin (22:00Z), lu comme dimanche en UTC | idem | 32ae163e15 |
 | 4 | w2-datenschicht ×2 | carte `src/lib/echtzeitKarte.js` non régénérée depuis fecb7a53f0 (clé C21 plan:krank_offen_hinweis_1130 + 4 autres) | régénérée PAR LE GÉNÉRATEUR ; diff strictement additif (planungsfaelle/ketten/erfahrung/unterweisung ajoutés comme lecteurs, 3 clés ln 1130 en KARTE, 5 clés en OHNE_LESER) ; aucun lecteur retiré ; 11 bancs echtzeitKarte verts | 22dbcfa223 |
-| 5 | p0.design-premium | 2 `!important` neufs : styles/mobilA.js:32 (MOBIL-A P2-3, 56bf908626, 30.11) ; feuille 101 / plafond 99 ; doc non mise à jour | **NON CORRIGÉ — décision M3** (voir plus bas) | — |
+| 5 | p0.design-premium | 2 `!important` NÉCESSAIRES neufs (MOBIL-A P2-3, styles/mobilA.js:32) ; feuille 101 / plafond 99 | option (a) de M3 : 2 marques MORTES retirées (.side-brand / .side-close sous max-width:1020px), recensement Chromium + géométrie identique ; banc zwei-tote-important-chromium ; plafond inchangé | c9f177d165 |
 | 6 | lohn/m2-lohn-entscheide-1111 ×3 | banc : la nuit DST (24./25.10, 28./29.03) n'existe qu'en heure de Berlin ; sous AUS netMinutes compte en fuseau de l'appareil ; fuseau non épinglé | TZ épinglé au chargement ; AUCUN calcul de paie touché, aucune donnée de paie lue | 42c4e1e530 |
 | 7a | aus-06-08 ×2 (AUS-08) | VRAIE FAUTE serveur : 20261202000480 crée netz_schutz_klassen(+_verlauf) sans ligne tabellen_klassen → werksreset_tabellen refuse 23514 pour tout profil (sortie d'usine bloquée en prod) | migration neuve 20261203004130 : les deux tables classe `system` (analogie 20261201001000 netz_motor_stufen / _einstellungen_verlauf) — **NON POSÉE ; numéro à confirmer par A** | cdc47c3303 |
 | 7b | wortlaut-459 ×2 | VRAIE FAUTE : 6 `<select>` natifs revenus (GespraechTermin2Dialog 410b388165 ×1, BelegStellvertretend c0e45bdfd7 ×5) | passés sur JosanWahl (value/onChange/ref/id/data-* inchangés) ; 3 bancs qui lisaient `<option selected>` relisent les options du vrai composant / le libellé de son bouton ; plafond 4 inchangé ; 14 bancs voisins verts | 17939f96f5 |
@@ -20,4 +20,5 @@ Les deux `!important` sont NÉCESSAIRES (preuve : retirés, mobil-a/p2-bureau-te
 - src/lib/echtzeitKarte.js est sous src/lib/** (fichier « compte A ») : fichier GÉNÉRÉ, régénéré par son script, comme fecb7a53f0 (M3).
 - Migration 20261203004130 : à poser par A (staging puis prod). Numéro libre dans les 150 branches récentes.
 
-POINT D'ARRÊT : 7 bancs sur 8 verts (UTC + Berlin), n°5 en attente de décision M3.
+Revue M3 : régression ref JosanWahl (React 19) corrigée → 35e5c3b641 (banc josanwahl-ref-1203-chromium), EN PROD 22:32Z avec la migration 20261203004130.
+POINT D'ARRÊT : 8 bancs sur 8 verts. Tête c9f177d165 (option a), à poser au train suivant. Hors liste, rouge déjà sur la base : wortlaut-474-portrait ⑥.
