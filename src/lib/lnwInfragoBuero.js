@@ -65,3 +65,36 @@ export function infragoBueroFeld(zone) {
   const z = String(zone == null ? "" : zone).trim();
   return Object.prototype.hasOwnProperty.call(INFRAGO_BUERO_FELDER, z) ? INFRAGO_BUERO_FELDER[z] : null;
 }
+
+// ------------------------------------------------------------
+//  OF-1 · LE CHOIX DE LA VARIANTE (tranche PDF, 03.12). Une ENTRÉE pure : le gabarit porte
+//  `variante: "infrago_buero"` et la liste de zones de la variante, ou il reste celui d'aujourd'hui,
+//  objet pour objet. `lnwGabarit` (lnwVordruck.js) n'est pas touché : la variante s'applique PAR-DESSUS
+//  son résultat (l'importer là-bas ferait un cycle de modules avec ce fichier, qui le lit au chargement).
+//  Le moteur PDF (dokument/original/lnw.js) ne lit que `gabarit.variante` ; qui décide (clé AN + projet
+//  ciblé) est en amont (modules/ln/projektBuero.js#lnwVarianteFuer).
+// ------------------------------------------------------------
+/** La valeur de `gabarit.variante` (égale à `projekte.ln_modus` du projet ciblé). */
+export const LNW_VARIANTE_INFRAGO_BUERO = "infrago_buero";
+
+/** Le gabarit porte-t-il la variante bureau ? Seul un gabarit Infrago peut la porter. */
+export function istInfragoBueroGabarit(gabarit) {
+  return !!gabarit && typeof gabarit === "object"
+    && String(gabarit.variante || "").trim() === LNW_VARIANTE_INFRAGO_BUERO
+    && String(gabarit.id || "").trim() === LNW_INFRAGO_BUERO_VORLAGE;
+}
+
+/** Le gabarit de la variante : un Infrago, zones remplacées par INFRAGO_BUERO_UNTERSCHRIFTEN.
+ *  Sans variante, ou un gabarit qui n'est pas Infrago (FWD, FSG, autre) : rendu TEL QUEL (même objet). */
+export function lnwGabaritVariante(gabarit, variante = null) {
+  if (String(variante == null ? "" : variante).trim() !== LNW_VARIANTE_INFRAGO_BUERO) return gabarit;
+  if (!gabarit || typeof gabarit !== "object" || String(gabarit.id || "").trim() !== LNW_INFRAGO_BUERO_VORLAGE) return gabarit;
+  return { ...gabarit, variante: LNW_VARIANTE_INFRAGO_BUERO, unterschriften: INFRAGO_BUERO_UNTERSCHRIFTEN };
+}
+
+/** La Blockschrift de la zone bureau telle que le gabarit la déclare : { firma, funktion } ou null. */
+export function bueroBlockschrift(gabarit) {
+  const liste = (gabarit && Array.isArray(gabarit.unterschriften)) ? gabarit.unterschriften : [];
+  const k = liste.find((u) => u && u.art === "kennung" && u.blockschrift && u.blockschrift.vonZone === BUERO_ZONE_ID);
+  return k ? { firma: k.blockschrift.firma || "", funktion: k.blockschrift.funktion || "" } : null;
+}

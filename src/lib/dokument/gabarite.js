@@ -26,6 +26,7 @@ import { CHECKLISTE_VORLAGE, checklisteGabarit } from "../checkliste.js";
 import { KONTROLLE_VORLAGE_ID, kontrolleGabarit } from "../kontrolle.js";
 import { lnwGabarit } from "../lnwVordruck.js";
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../kunden.js";
+import { lnwGabaritVariante } from "../lnwInfragoBuero.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -93,7 +94,7 @@ function kontrolleFreigabeAusDokument(dok) {
  *  connu ici. `null` n'est jamais remplacé par un gabarit « générique » :
  *  un papier imprimé sur le mauvais modèle serait un autre document.
  */
-export function gabaritFuerDokument(dok) {
+export function gabaritFuerDokument(dok, { variante = null } = {}) {
   const v = txt(dok && dok.vorlage);
   if (!v) return null;
   if (v === CHECKLISTE_VORLAGE) return checklisteGabarit(jahrDesZeitraums(dok));
@@ -119,7 +120,9 @@ export function gabaritFuerDokument(dok) {
       // document : les réécrire ferait deux formats pour une seule feuille.
       datumText: (x) => txt(x),
     });
-    return r && r.gabarit ? r.gabarit : null;
+    // OF-1 (03.12) : `variante` est une ENTRÉE (décidée en amont, projektBuero.js#lnwVarianteFuer) ;
+    // absente, le gabarit d'aujourd'hui, objet pour objet.
+    return r && r.gabarit ? lnwGabaritVariante(r.gabarit, variante) : null;
   }
   return null;
 }

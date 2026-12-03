@@ -50,6 +50,8 @@ import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 // 02.10.2026 — où se pose chaque trait : la MÊME table que l'écran du mode
 // client lit, dans un fichier sans dépendance (voir son en-tête).
 import { UNTERSCHRIFT_FELDER, zeilenFeld } from "./unterschriftFelder.js";
+// OF-1 (03.12) : la variante « Infrago Büro », lue sur le GABARIT seulement (une entrée pure).
+import { istInfragoBueroGabarit, infragoBueroFeld, bueroBlockschrift, BUERO_ZONE_ID } from "../../lnwInfragoBuero.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
@@ -173,7 +175,7 @@ const INFRAGO_SPALTEN = Object.freeze([
   { feld: "bemerkungen", x: 685, max: 120, zeilenMax: 2, size: 6.5, min: 4.5 },
 ]);
 
-async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite) {
+async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   const s = stift(pdf, page, fonts, protokoll, seite);
   const p = (k) => wert(D, `b${n}_${k}`);
   s.zelle("monat", p("monat"), { x: 294, y: 494, max: 34, size: 9, min: 5.5, ausrichtung: "center", fett: true });
@@ -199,6 +201,22 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite) {
   });
 
   const signiert = unterschriftenNachZone(D);
+  // OF-1 (03.12) · LA VARIANTE BÜRO : la zone `ln_management` dans la case Sakra (infragoBueroFeld),
+  // et RIEN d'autre — ni Sakra, ni Bauüberwacher (« signé uniquement par le bureau »), même si une
+  // signature de ces zones traînait sur le document. Hors variante, ce bloc n'existe pas.
+  if (istInfragoBueroGabarit(G)) {
+    const buero = signiert.get(BUERO_ZONE_ID);
+    if (buero) {
+      await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, buero.bild, infragoBueroFeld(BUERO_ZONE_ID));
+      s.zelle(`unterschrift.${BUERO_ZONE_ID}.datum`, zeitBerlin(buero.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
+      // La firme est imprimée sur le vierge ; la Blockschrift porte la FONCTION, puis le nom que la
+      // signature porte déjà (aucun autre nom).
+      const block = bueroBlockschrift(G);
+      const text = [block && block.funktion, txt(buero.name)].filter(Boolean).join(" · ");
+      s.zelle(`unterschrift.${BUERO_ZONE_ID}.name`, text || null, { x: 594, y: 453, max: 82, size: 7, min: 4.5 });
+    }
+    return;
+  }
   const sakra = signiert.get("sakra");
   if (sakra) {
     await s.bild("unterschrift.sakra.bild", sakra.bild, UNTERSCHRIFT_FELDER.infrago.sakra);
@@ -230,7 +248,7 @@ export async function lnwFuellen({ pdf, leer, fonts, G, D, protokoll }, art) {
       const [kopie] = await pdf.copyPages(await leer(), [0]);
       pdf.addPage(kopie);
     }
-    await blatt(pdf, pdf.getPage(i), fonts, { ...D, tabellen: D.tabellen || {} }, liste[i], protokoll, i + 1);
+    await blatt(pdf, pdf.getPage(i), fonts, { ...D, tabellen: D.tabellen || {} }, liste[i], protokoll, i + 1, G);
   }
   // La feuille annexe : ce que le gabarit de la maison porte et que le
   // formulaire n'imprime pas (la commande de matériel, un jour qui déborde).

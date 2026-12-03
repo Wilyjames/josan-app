@@ -11,7 +11,7 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { gehoertZuProjekt } from "../projekte/logic.js";
 import { einsatzAusKasten } from "../projekte/einsatzProjekt.js";
-import { BUERO_ZONE_ID } from "../../lib/lnwInfragoBuero.js";
+import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js";
 
 export const LN_PROJEKT_BUERO_SCHALTER = "ln:projekt_buero_1203";
 let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
@@ -82,4 +82,11 @@ export function bueroFreigabeErlaubt({ dokument = null, projekt = null } = {}, {
   if (!unterschriftVorFreigabe(projekt)) return { ok: true };
   if (bueroUnterschrieben(dokument)) return { ok: true };
   return { ok: false, grund: "unterschrift_vor_freigabe" };
+}
+
+/** Tranche PDF (03.12) — la variante de gabarit à passer au chooser (gabarite.js#gabaritFuerDokument,
+ *  lnwInfragoBuero.js#lnwGabaritVariante) pour un LN de ce projet : "infrago_buero" seulement si la clé
+ *  est AN ET le projet est « Infrago Büro » ; sinon null (le gabarit d'aujourd'hui). */
+export function lnwVarianteFuer(projekt, { an = lnProjektBueroAn() } = {}) {
+  return an && istBueroProjekt(projekt) ? LNW_VARIANTE_INFRAGO_BUERO : null;
 }
