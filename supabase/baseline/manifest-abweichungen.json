@@ -2382,6 +2382,10 @@
       "index:netz_motor_aktionen_anlass_erledigt",
       "index:tagesbericht_netz_vorschlaege_folgen",
       "spalte:tagesbericht_netz_vorschlaege.folgen_geprueft_am"
+    ],
+    "20261203000050": [
+      "funktion:netz_qv_vorschlaege_an()",
+      "koerper:netz_qv_vorschlaege_an()"
     ]
   },
   "jamais": {
