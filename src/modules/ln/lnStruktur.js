@@ -121,7 +121,7 @@ export function zuPruefenFile({ liste = [], maAnfragen = [], dossiers = [], offe
     if (!a) continue;
     const bk = txt(a.box && a.box.key);
     const tage = a.box && Array.isArray(a.box.tage) ? a.box.tage.map((t) => txt(t && t.key)).filter(Boolean) : [];
-    const ids = dateiIds(a.box);
+    const ids = [...new Set([...dateiIds(a.box), ...dateiIds(a.box && a.box.boxRec)])];   // la box porte son fichier dans boxRec
     if ((bk && boxMitKarte.has(bk)) || tage.some((t) => keys.has(t)) || ids.some((f) => dateien.has(f))) { doppelt += 1; continue; }
     ids.forEach((f) => dateien.add(f));
     anfragen.push(a);
@@ -146,4 +146,35 @@ export function nachBaustelle(karten = []) {
     m.get(k).eintraege.push(e);
   }
   return [...m.values()];
+}
+
+/** Les fichiers déjà dans la file (cartes, envois de MA — leur box ou son boxRec —, retours signés) : l'Eingang du Postfach
+ *  ne les remontre pas (`ohneDateien`). */
+export function ausDateien(file, zurueckDossiers = null) {
+  const f = file || {};
+  return new Set([
+    ...(Array.isArray(f.karten) ? f.karten : []).flatMap(dateiIds),
+    ...(Array.isArray(f.anfragen) ? f.anfragen : []).flatMap((a) => [...dateiIds(a && a.box), ...dateiIds(a && a.box && a.box.boxRec)]),
+    ...(Array.isArray(zurueckDossiers) ? zurueckDossiers : []).flatMap(dateiIds),
+  ]);
+}
+
+/** L'Eingang du Postfach monté dans « Zu prüfen » : les dossiers dont un fichier est DÉJÀ dans la file (carte, envoi de MA)
+ *  sont retirés de la lecture. Sans ensemble (ou vide) : la lecture telle quelle — le même objet, rien ne bouge à AUS. */
+export function ohneDateien(lesung, aus) {
+  if (!aus || !aus.size || !lesung || !Array.isArray(lesung.dossiers)) return lesung;
+  return { ...lesung, dossiers: lesung.dossiers.filter((d) => !dateiIds(d).some((f) => aus.has(f))) };
+}
+
+/** Les ancres que les onglets d'hier portaient — elles restent sur le même onglet. */
+export const LN_STRUKTUR_ANKER = Object.freeze({
+  ar: "ln-volet-ausgabe-rueckgabe", praesenz: "ln-volet-praesenz", postfach: "ln-volet-postfach", dossier: "ln-volet-dossier",
+});
+
+/** Le prochain pas (LnKopf d'hier : `ln.kopf-schritt`) : la file si elle n'est pas vide, sinon ce qui manque. */
+export function kopfSchritt(z, laedt) {
+  if (laedt || !z) return null;
+  if (z.pruefen > 0) return "pruefen";
+  if (z.fehlend > 0) return "fehlend";
+  return null;
 }

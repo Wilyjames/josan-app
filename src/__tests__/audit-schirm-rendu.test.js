@@ -539,6 +539,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "anschlaege/AushangWarnung", "lohn/LohnUngeklaertSignal",   // `if (!offen.length) return null` · M3.w11d (22.11) : lohn:gruppe_maid_1122 AUS, ou rien sans maId au nom partagé → null ; peint nourri : m3-w11d-1122/lohn-ungeklaert-signal
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
+      "ln/LnStrukturSicht",                // M9 (03.12) LN-STRUKTUR C : sans onglet neuf ouvert (`seg`), rien — la vue LN rend ses onglets d'hier ; peinte nourrie : ln-struktur-1203/ln-struktur-c
       // 07.10.2026 — le bloc de la Mappe « Aushänge zu bestätigen » se tait
       // quand rien n'est lu ou que tout est confirmé : un « tout va bien »
       // fabriqué serait pire qu'un silence. Il PEINT dès que les deux

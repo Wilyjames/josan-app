@@ -124,4 +124,30 @@ export const LN_MODUL_CSS = `
   .ln-mgmt[data-anker="ln"] .seg2.ln-reiter>button{padding:9px 10px 11px;font-size:var(--fs-sm)}
   .ln-mgmt[data-anker="ln"]>.plan-toolbar>.btn-dark{margin-left:0}
 }
+/* M9 (03.12) LN-STRUKTUR D — sous AN de ln:struktur_1203 seulement : ces classes et attributs (ln-struktur-*, ln-contact-zu,
+   data-ln-zone) ne sont rendus que par LnStrukturKopf / LnStrukturSicht. Jetons seuls ; ni fixed, ni sticky, ni z-index, ni
+   transform ; cibles ≥ 44 px ; 390 px sans débordement. */
+.ln-mgmt[data-anker="ln"] .ln-struktur-gruppe{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-gruppe-t{margin:4px 0 0;font-size:var(--fs-md);font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile{border:1px solid color-mix(in srgb,var(--tinte) 10%,transparent);border-radius:12px;background:var(--flaeche);min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:var(--tap,44px);padding:8px 12px;cursor:pointer;overflow-wrap:anywhere}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary:focus-visible,.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--tinte) 8%,transparent)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>.ln-card{margin:8px}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr-ic{margin-left:auto;color:var(--tx-muted)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr{margin:8px 0;border:1px solid color-mix(in srgb,var(--tinte) 10%,transparent);border-radius:12px;background:var(--flaeche)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary{display:flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
+.ln-mgmt[data-anker="ln"] .ln-struktur-box{margin:0 0 12px;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 0}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage>.wchip{min-height:var(--tap,44px);padding:0 14px;cursor:pointer;font:inherit}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage>.wchip.on{background:var(--akzent-weich)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-tage>.ln-card{flex:1 1 100%;min-width:0}
+.ln-mgmt[data-anker="ln"] .ln-contact-zu{display:inline-block;margin-left:6px}
+.ln-mgmt[data-anker="ln"] .ln-contact-zu>summary{display:inline-flex;align-items:center;min-height:var(--tap,44px);cursor:pointer}
+.ln-mgmt[data-anker="ln"] .ln-contact-zu[open]>a{display:inline-flex;align-items:center;min-height:var(--tap,44px);margin-right:10px}
+.ln-mgmt[data-anker="ln"]>.ln-struktur-aktionen{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:0 0 10px}
+.ln-mgmt[data-anker="ln"]>.ln-struktur-aktionen>.btn-dark{min-height:var(--tap,44px)}
+.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary{padding:0 12px}
+.ln-mgmt[data-anker="ln"]>.kpis[data-anker="ln.kopf-zahlen"] .kpi.klickbar{min-height:var(--tap,44px);cursor:pointer}
+.ln-mgmt[data-anker="ln"] .plan-toolbar[data-ln-zone] .ln-reiter>button{min-height:var(--tap,44px)}
 `;
