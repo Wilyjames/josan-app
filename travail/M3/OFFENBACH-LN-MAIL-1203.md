@@ -109,3 +109,7 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Règle fixe : toute ligne de Tätigkeit C (Sakra) reçoit GSMR = 1 d'office (modifiable en Bearbeitung).
 - Rien d'inventé d'autre : un matériel sans correspondance de colonne reste en Bemerkungen.
 - Vérifier si la préparation standard (hors Büro) fait déjà ce report ; si non, le proposer sous clé séparée.
+
+## Complément propriétaire 03.12 (9) : GSMR automatique dès la planification
+« Donc quand un Sakra est programmé, il a automatiquement 1 GSMR. »
+→ Lot séparé, tous chantiers, clé plan:sakra_gsmr_auto_1203 (AUS) : quand une personne est planifiée avec la Tätigkeit Sakra (C) dans un Kasten, le matériel du jour reçoit automatiquement 1 GSMR porté par cette personne (type GSMR ; l'appareil précis reste au choix de la Dispo/Material s'il est suivi par numéro). Retirer le Sakra ou changer sa Tätigkeit retire ce GSMR auto (jamais un GSMR posé à la main). Pas de doublon si un GSMR est déjà là. Le LN (préparé ou non) le reprend via la règle (8).
