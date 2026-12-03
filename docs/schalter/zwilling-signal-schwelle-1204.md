@@ -1,0 +1,119 @@
+# Schalter `zwilling:signal_schwelle_1204` — Die Schwelle eines Signals (Los S)
+
+04.12.2026, M10 (Los S, Branche `m10/zw-signal-schwelle-1204`, auf Los R `m10/zw-rejeu-1203`). Migration
+`20261204100000_netz_signal_schwelle.sql` (Bereich 20261204100000–20261204100090 bei M3 angefragt), Inverse
+`supabase/rollback/20261204100000_netz_signal_schwelle_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).
+Schlüssel **Server und Client** (`read_from`), zusätzlich zu `tagesbericht:netz`. Lebt in der Karte « 🧪 Einstellung testen »
+von Los R: ohne `zwilling:rejeu_reglage_1203` AN wird nichts montiert.
+
+## Die Schwelle — Definition und warum
+**Schwelle = « Wartezeit » eines Signaltyps in Stunden (0–168; 0 = keine).** Das Netz startet einen Ablauf **von selbst**
+(Stufe ≥ 2: Motor ⓔ; Stufe 3: `netz_vorschlaege_folgen` ⓓ) aus dem Vorschlag dieses Signals erst, wenn der Vorschlag
+mindestens N Stunden alt ist **und das Signal noch da ist**. Verschwindet das Signal vorher, schließt der Motor den Vorschlag
+wie heute (`schliessen`, Grund `signal_weg`) — **ein Fehlstart weniger**. Solange die Zeit fehlt, gibt die Pforte `null`
+zurück: der Motor versucht es beim nächsten Lauf (alle 15 min), `netz_vorschlaege_folgen` zählt « bleibt » (bestehende
+Rotation).
+
+Warum so: das Netz hat keine Zahl je Signal, an der ein « Schwellenwert » hängen könnte (eine Glocke ist ein Ereignis, kein
+Messwert). Was es gibt und was weh tut, sind **Fehlstarts**: eine Glocke klingelt, das Netz startet sofort einen Ablauf, und
+eine Stunde später ist der Anlass weg (zurückgezogen, erledigt). Eine Wartezeit ist die einzige Schwelle, die (a) der Motor
+heute schon prüfen kann (Alter des Vorschlags, Signal da / weg), (b) im Verlauf der letzten 4 Wochen nachspielbar ist
+(Entstehung, Start, Schließen « signal weg » sind dort), (c) nie eine Stufe hebt.
+
+Nicht berührt: das **Ja der Leitung** (manuell), Gesten der Stufe 1 (Vorschlag), Schließen, Weitergeben, Erinnern.
+**Eine Schwelle hebt nie eine Stufe** — sie hält nur einen Start zurück. **Lohn / Geld: höchstens Stufe 1** (dort startet das
+Netz nie von selbst; die Schwelle wirkt nicht — die Karte sagt es). Keine Zeile von `netz_motor_stufen` wird gelesen oder
+geschrieben.
+
+**Welche Signale:** nur `glocke:*` und `ereignis:*` (Fakten, die schnell verschwinden können). Abgelehnt (22023 am Server,
+die Karte erklärt es): `kalender:*` (periodisch, verschwindet nicht von selbst), `schritt:*` / `ende:*` / `kette:*` (folgen
+einem erledigten Schritt), `frist:*`, `regel:*`, und jedes pseudonymisierte Signal (`pt_…`, uuid). Die Schwelle gilt je
+**Typ** (`glocke:krank_gemeldet`), wie `quelle` der Vorschläge.
+
+## Was AN liefert — nur die Leitung
+In der Karte « 🧪 Einstellung testen » (Los R) bietet « Was ändern? » zusätzlich **« Schwelle eines Signals »**; ein Entwurf
+`signal_schwelle` (Vertrag `zwillingEntwurf.js`, z. B. aus Los L) öffnet die Karte direkt dort (statt « nicht verfügbar »).
+1. **Signal** (Glocken / Ereignisse der letzten 4 Wochen und schon eingestellte) und **Wartezeit** in Stunden; « Gilt jetzt ».
+   Die geltenden Schwellen werden beim **Montieren dieses Teils** gelesen (`netz_signal_schwellen_lesen`, 1 Aufruf) — nie beim
+   Rendern des Cockpits.
+2. **Simulieren** — beim Klick, im Browser (`src/modules/tagesbericht/signalSchwelle.js`, rein): jeder Vorschlag « starten »
+   dieses Signals der letzten 4 Wochen (`netz_zwilling_verlauf(28)`) — bereit = echter Start des Motors (sonst der nächste
+   Lauf nach seiner Entstehung); mit N Stunden = max(bereit, erster Lauf ≥ Entstehung + N h); er findet statt, wenn das Signal
+   dann noch da ist, die Leitung nicht vorher entschieden hat und es im Fenster liegt. Verglichen: geltende Schwelle (alt) gegen
+   neue (neu). **Kein Aufruf, nichts geschrieben.** Gezeigt:
+   - automatische Starts (= geöffnete Schritte) alt → neu;
+   - **weniger ausgelöst** (Signal vorher verschwunden — Fehlstart vermieden), **mehr ausgelöst** (Schwelle gesenkt);
+   - später / früher gestartet (Anzahl, Median in Stunden), vorher von Hand entschieden, am Stichtag noch in der Wartezeit;
+   - **Belastung je Funktion** (Funktion des Schritts 1 des gestarteten Ablaufs): Starts alt → neu;
+   - « Wirkt hier nicht » wenn das Netz bei diesem Signal nicht von selbst startet (Stufe 0 / 1, Lohn);
+   - « nicht gelesen » wenn der Verlauf oder die Schwellen fehlen — nie « in Ordnung ».
+3. **Übernehmen** — der einzige schreibende Geste: `netz_signal_schwelle_anwenden(p_entwurf, p_grund, p_stand, p_ergebnis)`,
+   **1 Aufruf**. `p_entwurf = { art: "signal_schwelle", signal, wert, quelle? }` (geschlossene Form); `p_stand` = die beim
+   Simulieren gelesene Version des Signals (0 = nie eingestellt; inzwischen geändert → **PT409**, « bitte erneut simulieren »);
+   ohne Simulation (`p_ergebnis` mit `art = signal_schwelle`, `von`, `stichtag`, ≤ 4 000 Zeichen) → **55000** (dieselbe Wache
+   wie `netz_reglage_anwenden`); Grund 3–300 Zeichen. Schreibt `netz_signal_schwellen` (gilt) und eine Version in
+   `netz_signal_schwelle_versionen` (vorher, nachher, Grund, Quelle lernen / entlastung / hand, Zusammenfassung, wer, wann).
+4. **Verwerfen** — nichts wird gesendet (der Entwurf wird geleert).
+5. **Zurücksetzen** — ein Klick auf die Version, die für ihr Signal gilt: `netz_signal_schwelle_zurueck(p_version, p_grund)`
+   stellt « vorher » wieder her, als **neue** Version (PT409, wenn sie nicht mehr gilt).
+
+## Warum eigene Tabellen (nicht `netz_reglage_versionen`)
+`netz_reglage_versionen` (Los R) hat `feld check (feld in ('frist','traeger'))`, `ablauf_id` und `nr` **NOT NULL**, und seine
+Funktionen `netz_reglage_zurueck` / `netz_reglage_versionen` lesen einen Ablaufschritt. Eine Signal-Schwelle hat weder Ablauf
+noch Schritt. Wiederverwenden hieße Los R umzudefinieren (gerade in Prüfung / Korrektur) — nicht ohne Los R zu brechen. Daher
+zwei kleine Tabellen mit denselben Regeln (RLS an, keine Policy, alles entzogen, nur `service_role`; Klasse « system »; nie
+gelöscht: Zurücksetzen fügt eine Version hinzu).
+
+## Server (20261204100000)
+- `netz_signal_schwellen` (signal pk, stunden 0–168, version, geaendert_am) — `service_role`: select, insert, update.
+- `netz_signal_schwelle_versionen` (version pk, art anwenden / zurueck, signal, alt, neu, zurueck_auf, quelle, ergebnis, grund
+  3–300, geaendert_am, geaendert_von) — `service_role`: select, insert.
+- `netz_signal_schwelle_an()`, `netz_signal_schwelle_leitung()` (55000 vor 42501), `netz_signal_schwelle_von(text)` (die
+  Pforte liest sie; `service_role`).
+- RPC (authenticated + service_role, nie anon): `netz_signal_schwellen_lesen()`, `netz_signal_schwelle_anwenden(jsonb, text,
+  int, jsonb)`, `netz_signal_schwelle_zurueck(int, text)`. Alle `security definer`, `search_path = ''`. 0 DELETE.
+- **Umdefiniert: genau eine Funktion des Motors**, `netz_motor_aktion_anlegen` — Körper **in Kraft** (20261202000400) Byte für
+  Byte, plus eine Deklaration `v_sw int` und **ein Block** gleich nach `if v_stufe = 0 then return null; end if;`:
+  ```sql
+  if p_aktion = 'starten' and p_vorschlag is not null and p_signal is not null and v_stufe >= 2 then
+    if public.netz_signal_schwelle_an() then
+      v_sw := public.netz_signal_schwelle_von(p_signal);
+      if v_sw > 0 and exists (select 1 from public.tagesbericht_netz_vorschlaege x where x.id = p_vorschlag
+                               and x.erstellt_am > public.netz_perf_jetzt() - make_interval(hours => v_sw)) then
+        return null;
+      end if;
+    end if;
+  end if;
+  ```
+  Unter AUS: dieselben Gesten, dieselbe Rückgabe (Bank: md5 des prosrc ohne den Block = Körper von gestern; ein ganzer
+  Lauf des Motors beim Volumen und `netz_vorschlaege_folgen` = Lauf der Basis, Schwellen in der Tabelle gesetzt). Die drei
+  Aufrufer (Motor ⓓ/ⓔ, `netz_vorschlaege_folgen`, Ausführen) sind **nicht** umdefiniert. Im Testmodus (`p_test`) gilt die
+  Schwelle genauso (die Simulation zeigt, was der Echtbetrieb täte).
+
+## AUS
+Die drei RPC antworten 55000 vor jedem Lesen (auch für Mitarbeiter: der Schlüssel vor dem Recht); nichts wird geschrieben.
+Die Pforte des Motors tut, was sie gestern tat. Die Karte von Los R ist Byte für Byte die von 63d1396bc (zugeklappt, offen,
+Entwurf `signal_schwelle` → « nicht verfügbar »); Cockpit und Steuerung Byte für Byte 35e5c3b641.
+
+## Zurück
+Schlüssel AUS (sofort: die Pforte prüft ihn bei jedem Start). Inverse: verweigert 55000 unter dem Schlüssel; setzt
+`netz_motor_aktion_anlegen` auf den Körper von 20261202000400 zurück (Byte für Byte), entfernt die 6 Funktionen; die beiden
+Tabellen bleiben (Verlauf « wer, wann, warum »; ohne den Block wirken sie nicht). 0 DELETE.
+
+## Bänke
+- `src/modules/tagesbericht/__tests__/netz-signal-schwelle-1204-pglite.test.js` — Volumen der Bänke netz-perf (500 Dossiers,
+  13 Abläufe, 3 Monate, 20 000 Glocken): AUS 55000 und nichts schreibt; md5 der Pforte; Lauf des Motors und
+  `netz_vorschlaege_folgen` AUS = Basis (Inverse in zurückgerollter Transaktion); AN: nur zu junge Starts fehlen, der Rest des
+  Laufs gleich; Alter erreicht → Start; Signal weg → geschlossen, nie gestartet; Stufe 1 / Schließen unberührt; folgen « bleibt »
+  dann gestartet; Rechte; Übernehmen (55000, PT409, 22023), Versionen, Zurücksetzen, « gilt »; Objekte; Inverse hin / zurück /
+  wieder hin; Zeit.
+- `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204.test.js` — das Nachspielen (rein, erfundene Daten).
+- `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-karte.test.jsx` — die Karte (AUS: 4 Wahlen von gestern,
+  « nicht verfügbar », 0 Aufrufe; AN: 1 Lesen, Simulieren 0, Übernehmen 1, Verwerfen 0, Zurücksetzen 1, 42501, PT409).
+- `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basen).
+- `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-browser.test.js` — Chromium 390 / 1280 × hell / dunkel.
+
+## Offene Frage an M3
+Der Zwilling der Steuerung (`src/lib/zwilling/reglerSimulation.js`, Los P) kennt die Schwelle nicht: unter AN kann sein
+Nachspielen eines ganzen Laufs (Steuerung, « Was wäre, wenn? ») einen Start früher zeigen als der Motor ihn macht. Der
+Gleichlauf-Bank läuft mit fehlendem Schlüssel (grün). Soll Los P `netz_signal_schwellen` in `netz_zwilling_verlauf` lesen?

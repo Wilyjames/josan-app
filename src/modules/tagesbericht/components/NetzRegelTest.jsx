@@ -20,6 +20,8 @@ import { entwurfAbonnieren, entwurfAktuell, entwurfLeeren } from "../zwillingEnt
 import { aenderungAus, rejeuVergleich, aenderungText, belegText, vergleichZeilen, lastZeilen, reglageFehler, reglageVersionZeilen,
   grundVorschlag, REJEU_TEXT as R, FRIST_MAX, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
 import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.js";
+import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwelle.js";   // lot S (M10 04.12)
+import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12)
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
@@ -178,6 +180,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const vZeilen = versionen ? reglageVersionZeilen(versionen, { modelle, funktionen }) : [];
   const beleg = belegText(form.beleg);
   const signalNurAnzeige = form.art === "signal_schwelle";
+  const schwelleAn = zwillingSignalSchwelleAn();   // lot S (M10 04.12) : AUS → la carte d'hier
 
   return (
     <div ref={wurzel} style={S.karte} data-cockpit="regel-test">
@@ -193,8 +196,8 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
           <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
         {verlauf && !gesperrt ? (
           <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
-            {signalNurAnzeige ? <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p> : <>
-              {feld("Was ändern?", wahl("art", form.art, ARTEN), "art")}
+            {signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
+              {feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
               {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
                 [...(form.art === "stufe" ? [{ id: "", text: "Ganzer Ablauf" }] : []), ...schritte.map((s) => ({ id: String(s.nr), text: titel(s.nr) }))]), "nr")}
