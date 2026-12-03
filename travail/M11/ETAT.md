@@ -1,0 +1,27 @@
+# M11 · ETAT — NACHTRAG-MODELL-1203 (clé projekte:nachtrag_modell_1203, AUS)
+Branche m11/nachtrag-modell-1203 depuis origin/m9/ln-struktur-1203 @75379f8d45 (prod).
+
+## PLAN (15 lignes, avant de coder gros)
+1. MOTEUR PUR `src/modules/projekte/nachtragModell.js` (neuf, seul calcul) : §2–§5 + D1–D17, cents entiers (D1), `heute` passé en paramètre.
+   Sortie = la FORME de tracker.js#projektTracker (lose[].positionen/summe/kpi/ln, cockpit, monate) + extras (registre, compteurs Entwürfe, écarts budget DB, NT-Nr.) → les écrans Tracker* existants la lisent tels quels.
+2. Réutilisé sans changement : trackerDaten.trackerProjekt (pont LN/factures/paiement E2), trackerStatus (mots Entwurf/Beantragt/…, beantragtAmVon, verlaufTs), ntAntrag.js (formulaire, J=max(R,W) = D7), alarmZentrale.handlung/handlungsbedarf (+ vieillissement D5 par un champ en entrée), trackerEinstellungen (seuils/TVA/dates).
+3. Décisions dans le moteur : D2 NT = registre seul (mengeNTManuell/ntManuellNetto ignorés) · D3 budget = Σ positions × prix, budget DB = info + écart · D4 doublon RE (et LN-Nr) dans le MÊME Los, 2ᵉ occurrence seule exclue · D6 compteur Entwürfe · D8/D7 prévision depuis heute, NT-Vorschlag = max(seuil, besoin) partout · D9 qté 0 hors classement · D11 prix figé = `preis` stocké sur la position du NT dès Beantragt (Entwurf = prix LV vivant) · D12 rien de fixe · D14 budget du mois = LV + NT genehmigt à cette date (verlauf) · D17 quantités par clé (point final ignoré).
+4. D10 n° NT-<Los>-NNN : calculé (ordre d'ajout par Los, liste jamais purgée) → AUCUN champ stocké ; « NT-Antrag → registre » = projekteRepository.nachtragErfassen (ref lv:<losId>, positions+prix) puis nachtragStatus pruefung→eingereicht : portes et gardes serveur d'aujourd'hui (schreiben.nachtrag, trg_18_pj02).
+5. D13 transitions : Entwurf→Beantragt→Genehmigt|Abgelehnt par nachtragStatus (nachtrag_entscheiden pour décider, trg_18) ; Genehmigt→Storniert (motif) = le chemin PN-10 existant (NACHTRAG_STORNO_SCHALTER). QUESTION M3 ci-dessous.
+6. Périmètre « cluster » : champ optionnel `projekt.nachtragModell === true` (aucune donnée réelle dans le dépôt : pas de Vergabe-Nr. ni n° de projet codés). Posé dans la vue Parameter par un porteur du droit projekte (porte aendern existante).
+7. ÉCRAN `components/NachtragModellPanel.jsx` (neuf) : seconde ligne `.seg2` (Cockpit · Alarm-Zentrale · Nachträge · NT-Antrag · Los 0xx… · LV · Parameter), réutilise TrackerCockpit/TrackerAlarm/TrackerRegister/TrackerAntrag/TrackerLos/TrackerLv/TrackerParameter alimentés par le moteur (useMemo).
+8. Montage : LvLosePanel.jsx — 1 retour anticipé `modellAn() && projekt.nachtragModell` → NachtragModellPanel ; sinon l'écran d'hier.
+9. ProjekteBereich.jsx — insertions minimales (préviens M9 avant) : une variable `modell` qui masque Kandidaten (l.215), nachtragErkennen (l.972), forecast (l.752) et la liste/registre T51 pour ces projets ; rien d'autre.
+10. alarmZentrale.js : un paramètre optionnel `stand` (précalculé) ; absent = à l'octet.
+11. Droits : aucun nouveau ; toutes les écritures par les portes repository existantes (gardes serveur inchangées).
+12. Bancs : `__tests__/nachtrag-modell-1203-*.test.js` — vide, Alarm, Erschöpft, Doppelt (2ᵉ occ.), Bezahlt, prévision depuis heute, proposition NT max(R,W), prix figé, budget historisé, transitions, n° NT ; écrans (seg2, AUS) ; paires md5 AUS sur les fichiers touchés.
+13. AUS : clé absente → aucun nouveau code appelé (banc de rendu AUS identique + md5 des sorties).
+14. UI : 390/1280, 0 débordement, cibles ≥ 44 px, clair/sombre ; captures dans travail/M11/.
+15. Sous-agents : 1 écrans (après le contrat de sortie du moteur), moi = moteur + bancs.
+
+## QUESTIONS À M3
+Q1 cluster : un drapeau projet `nachtragModell` (posé à l'écran Parameter) te va ? (alternative : liste d'ids projets dans une clé de config.)
+Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour ces projets même si projekte:nachtrag_storno est AUS ? (sinon : dépend de cette clé.)
+
+## JOURNAL
+- 03.12 : bus lu (PROTOCOLE, AGENTS, NACHTRAG-MODELL-1203 en entier). Plan posé. Attente du feu de M3 sur Q1/Q2 ; je commence le moteur (pur, sans risque).
