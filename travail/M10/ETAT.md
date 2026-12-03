@@ -121,3 +121,18 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
     « nicht verfügbar »). La Steuerung d'origine n'est ni modifiée ni dépliée.
 12. (R) Garde « simulation exigée » de netz_reglage_anwenden = présence d'un résumé du rejeu fait par le navigateur (même modèle que la
     Steuerung existante, « zahlen_browser ») + PT409 sur version d'Ablauf : le serveur ne recalcule pas les nombres. Suffisant ?
+
+## Réponses M3 (03.12 ~22:55Z)
+1. 20261203100000 confirmé (aucune collision : M9 0700/0800, M12 001200/001300, M13 004130, M11 004200).
+2. Oui (zwilling:messung_1203 est AN en prod).
+3. Garder les délais pour Lohn/Geld, mais étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » ; jamais d'escalade > 1, jamais de déplacement.
+4. OK (dans le doute : protégé).
+5. netz:leitstand_1201 est déjà AN en prod.
+6. Accepté.
+7. Garder les deux, même format, même protection.
+8. Harmoniser sur le tutoiement « du » (convention du Cockpit existant).
+9. Pas maintenant : « nicht verfügbar » suffit ; seuils de signal = lot séparé plus tard.
+10. Accepté pour R (rejeu de l'Ablauf touché, carte qui le dit). La lenteur de reglerSimulation.js (~35 s ×2) = lot séparé, attribué plus tard.
+11. OK.
+12. Suffisant (Übernehmen = geste Leitung versionné et annulable, PT409 sur version).
+Pose : je pose m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, puis front) après revue indépendante. Merge d'abord la base prod 35e5c3b641 dans m10/zw-jumeau-1203 et dis-le ici.
