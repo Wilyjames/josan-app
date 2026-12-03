@@ -57,6 +57,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { artefaktZiel } from "./_artefakt.js";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -1410,9 +1411,10 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
     const alt = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
     if (alt && sansDatum(alt) === sansDatum(neu)) return expect(alt.zeilen.length).toBe(ZEILEN.length);
-    mkdirSync(dirname(ZIEL), { recursive: true });
-    writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8");
-    const nachher = JSON.parse(readFileSync(ZIEL, "utf8"));
+    const AUS = artefaktZiel(ZIEL);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    mkdirSync(dirname(AUS), { recursive: true });
+    writeFileSync(AUS, alsJson(neu, ["zeilen"]), "utf8");
+    const nachher = JSON.parse(readFileSync(AUS, "utf8"));
     expect(nachher.zeilen.length).toBe(ZEILEN.length);
     // JOSAN-V2-010 : l'age des preuves est DANS le fichier, pas seulement
     // dans ce banc — l'ecran et le lecteur n'ont que le fichier.
@@ -1422,7 +1424,7 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
   });
 
   it("le témoin ne porte aucune moitié d'émoji : Vite refuse « \\ud83d » seul et l'app ne se charge plus", () => {
-    const roh = readFileSync(ZIEL, "utf8");
+    const roh = readFileSync(existsSync(artefaktZiel(ZIEL)) ? artefaktZiel(ZIEL) : ZIEL, "utf8");
     // Une moitié haute non suivie d'une moitié basse, écrite telle quelle ou en échappement.
     expect(/[\ud800-\udbff](?![\udc00-\udfff])/.test(roh)).toBe(false);
     expect(/\\ud[89ab][0-9a-f]{2}(?!\\ud[c-f][0-9a-f]{2})/i.test(roh)).toBe(false);

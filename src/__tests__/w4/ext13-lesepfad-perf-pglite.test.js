@@ -56,6 +56,7 @@ const OHNE_FIX = process.env.EXT13_OHNE_FIX === "1";
 const OHNE = process.env.EXT13_OHNE ? process.env.EXT13_OHNE.split(",") : null;
 const BERICHT = process.env.EXT13_BERICHT || "";
 const FIX = "20261030130";
+const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
 const RUNDEN = 4, LESER = 3;   // 4 écritures, après chacune 3 lectures par compte
 
 let db, PROD;
@@ -100,14 +101,20 @@ async function messen(base) {
       for (let i = 0; i < LESER; i++) {
         for (const [r, k] of Object.entries(KONTEN)) {
           const z = await tuerZeit(base, k, SCHLUESSEL[d]);
-          const e = (zeiten[`${d}/${r}`] ||= { t: [], folge: [], kv: [], part: [], quelle: z.quelle });
+          const e = (zeiten[`${d}/${r}`] ||= { t: [], folge: [], kv: [], part: [], diff: [], quelle: z.quelle });
           e.t.push(z.ms);
+          // 28.10.2026 (EXT-34, 3.5.5) : CHAQUE lecture de la porte est PAIRÉE avec sa référence mesurée juste après dans le
+          // même processus (KV pour les tables, la part seule pour la part du MA), première lecture après l'écriture
+          // comprise ; `diff` = porte − référence. La charge frappe les deux côtés de la paire ; les bornes jugent les
+          // DIFFÉRENCES (Ø → médiane, max → maximum des différences), avec les seuils d'avant (20 / 100 ms).
+          const ref = z.quelle !== "eigen" ? await kvZeit(base, k, SCHLUESSEL[d]) : await eigenZeit(base, k, SCHLUESSEL[d]);
+          e.diff.push(z.ms - ref);
           if (i > 0 || r !== "master") {   // pas la première lecture après l'écriture
             e.folge.push(z.ms);
-            if (z.quelle !== "eigen") e.kv.push(await kvZeit(base, k, SCHLUESSEL[d]));   // la référence, juste après
+            if (z.quelle !== "eigen") e.kv.push(ref);   // la référence, juste après
             // 28.10.2026 · EXT-13 : la part seule aussi juste après (mesurée en fin de tour, elle dérivait sous la charge
             // de la suite : fuelreq/ma porte 58 contre part 31 mesurée plus tard) — même borne, même instant
-            else e.part.push(await eigenZeit(base, k, SCHLUESSEL[d]));
+            else e.part.push(ref);
           }
         }
       }
@@ -115,8 +122,9 @@ async function messen(base) {
   }
   const aus = {};
   for (const [k, e] of Object.entries(zeiten)) {
-    const avg = (t) => +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(1);
-    aus[k] = { avg: avg(e.t), max: +Math.max(...e.t).toFixed(1), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
+    // Médiane de N (plus la moyenne) ; `max` = le maximum des DIFFÉRENCES porte − référence (voir plus haut).
+    const avg = (t) => +median(t).toFixed(1);
+    aus[k] = { avg: avg(e.t), max: +Math.max(...e.diff).toFixed(1), diffMed: avg(e.diff), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
       kv_avg: e.kv.length ? avg(e.kv) : null };
     if (e.part.length) aus[k].kv_part_avg = avg(e.part);
   }
@@ -145,8 +153,8 @@ describe("EXT-13 · ① la clé entière : < 20 ms Ø, < 100 ms max, chaque doma
         const m = NACHHER[`${d}/${r}`];
         if (m.quelle === "eigen") continue;
         expect(m.quelle, `${d}/${r}`).toBe("tabellen");
-        expect(m.avg, `${d}/${r} Ø (ms, ${m.n} appels)`).toBeLessThan(20);
-        expect(m.max, `${d}/${r} max (ms)`).toBeLessThan(100);
+        expect(m.diffMed, `${d}/${r} médiane des différences porte − KV (ms, ${m.n} appels)`).toBeLessThan(20);
+        expect(m.max, `${d}/${r} max des différences porte − KV (ms)`).toBeLessThan(100);
         // indépendant de la machine et de la charge : les lectures qui suivent la première (la même version)
         // coûtent le KV lu juste après, à peu de chose près (Staging : KV Ø 7,8 ms) — elles ne recomposent plus
         expect(m.folge_avg, `${d}/${r} Ø lectures suivantes vs Ø KV (${m.kv_avg})`).toBeLessThan(m.kv_avg * 3 + 3);

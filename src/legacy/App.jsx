@@ -1,4 +1,4 @@
-﻿/* eslint-disable react-hooks/immutability, react-hooks/static-components, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
+﻿/* eslint-disable react-hooks/immutability, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
 // ============================================================
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
@@ -7478,7 +7478,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (il manque un lit). Il en a un ; il est ailleurs. C'est un fait à voir,
   // pas une faute à sanctionner : un logement peut servir deux chantiers
   // voisins, et c'est la Verwaltung qui tranche.
-  const HAUS_FARBE={vorhanden:"#3E7A4C",andere_baustelle:"#B0893C",fehlt:"#A2332F",pruefung:"#B0893C",nicht_notwendig:"#6b7280"};
+  // 28.10.2026 : la table de couleurs HAUS_FARBE n'était lue nulle part (lint no-unused-vars) ; ligne gardée, comptage neutre.
   // UNE SEULE FOIS LA RÈGLE (inventaire 08.08). Cette fonction RÉÉCRIVAIT ici
   // ce que `maHausStatus` (unterkunft/logic.js) dit déjà — et qui, du coup,
   // n'était appelée par personne. Deux calculs pour un même objet finissent

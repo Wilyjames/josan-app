@@ -74,7 +74,7 @@ describe("state:antraege — chaque geste, chaque profil", () => {
 describe("la projection : la part tenue passe, le reste garde la base", () => {
   it("l'Einsatzleiter décide depuis un instantané qui ne connaît pas l'archive : la décision passe, l'archive reste", async () => {
     await setzen(db, "state:antraege", G.archivieren(A()));
-    ok(await aendern(db, "einsatzleiter", "state:antraege", (l) => G.entscheiden(A())), "einsatzleiter");
+    ok(await aendern(db, "einsatzleiter", "state:antraege", () => G.entscheiden(A())), "einsatzleiter");
     expect((await lesen(db, "state:antraege")).value).toEqual(G.entscheiden(G.archivieren(A())));
   });
   it("la Lohnbuchhaltung décide sur un instantané d'avant le renommage : le nom de la base reste", async () => {

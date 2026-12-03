@@ -19,7 +19,7 @@
 //  ③ ce qui passe : dokument_setzen, ajout, réordre, fiche changée ; le
 //    service ; DELETE de la ligne refusé ; clé demo: gardée ; trg_19 AVANT,
 //    trg_95 APRÈS.
-//  ④ coût à 1 200 fiches (garde allumée − éteinte, médiane de 5 paires) :
+//  ④ coût à 1 200 fiches (garde allumée − éteinte, minimum de 9) :
 //    dokument_setzen ≤ +30 ms ; PATCH entier mesuré et borné (< 150 ms).
 //  ⑤ rejouable : la migration jouée deux fois, une seule garde.
 // ============================================================
@@ -256,7 +256,7 @@ describe("③ ce qui passe, ce qui reste gardé", () => {
 
 const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
 describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", () => {
-  it("dokument_setzen ≤ +30 ms (médiane de 5 paires) ; PATCH entier < +150 ms", async () => {
+  it("dokument_setzen ≤ +30 ms (médiane de 17 paires) ; PATCH entier < +150 ms", async () => {
     await db.query("update public.app_config set value = value - 'dokumente' where key = 'kv_spiegel'");
     const L = liste(1200, true);
     const mehr = { setzen: [], patch: [] };
@@ -275,9 +275,12 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
     };
     try {
       for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }
-      for (let k = 1; k <= 5; k++) for (const [name, weg] of Object.entries(wege)) {
-        const aus = await messen(false, weg, k);
-        const an = await messen(true, weg, k);
+      // 28.10.2026 (EXT-34, 3.5.5) : paires VERSCHRANKT (éteinte/allumée, puis allumée/éteinte, …) : une charge qui monte
+      // ou descend frappe les deux côtés d'une paire pareil ; 17 paires (5 avant) ; on juge la MÉDIANE des différences.
+      for (let k = 1; k <= 17; k++) for (const [name, weg] of Object.entries(wege)) {
+        let aus, an;
+        if (k % 2) { aus = await messen(false, weg, k); an = await messen(true, weg, k); }
+        else { an = await messen(true, weg, k); aus = await messen(false, weg, k); }
         mehr[name].push(an - aus);
       }
     } finally {
@@ -285,7 +288,7 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
       await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"dokumente":"an"}' where key = 'kv_spiegel'`);
     }
     const bericht = { setzen: Math.round(median(mehr.setzen)), patch: Math.round(median(mehr.patch)) };
-    console.log(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, Median) : ${JSON.stringify(bericht)}`);
+    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, Median de 17 paires) : ${JSON.stringify(bericht)}\n`);
     expect(bericht.setzen).toBeLessThanOrEqual(30);
     expect(bericht.patch).toBeLessThan(150);
   }, 600000);

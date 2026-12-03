@@ -865,7 +865,7 @@ export async function kaskadeVorpruefung(plan) {
   const fremd = [];
   for (const [k, wert] of Object.entries(neu)) {
     if (JSON.stringify(wert) === JSON.stringify(alt[k])) continue;
-    let urteil = null;
+    let urteil;
     try {
       const weg = listenFormen(k) ? fehlendeEintraege(k, alt[k], wert) : []; const { data, error } = await supabase.rpc("app_state_probe", weg.length ? { p_key: k, p_wert: JSON.stringify(wert), p_entfernen: weg } : { p_key: k, p_wert: JSON.stringify(wert) });   // 3.5.4 (Listen-Wache) : la sonde juge avec les retraits que la cascade annoncera
       urteil = error ? null : data;

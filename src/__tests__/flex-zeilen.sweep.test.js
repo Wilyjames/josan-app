@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { artefaktZiel } from "./_artefakt.js";
 import { flexZeilen, pruefen, textArt } from "../../scripts/v10/gardes/flex-zeilen-sweep.mjs";
 
 const REGISTRE = path.resolve(process.cwd(), "src", "diagnose", "flex-zeilen.json");
@@ -174,9 +175,10 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
   });
 
   it("le registre s'écrit, pour que la prochaine fusion ait un point de comparaison", () => {
-    fs.mkdirSync(path.dirname(REGISTRE), { recursive: true });
-    fs.writeFileSync(REGISTRE, JSON.stringify(neu, null, 1));
-    const relu = JSON.parse(fs.readFileSync(REGISTRE, "utf8"));
+    const AUS = artefaktZiel(REGISTRE);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    fs.mkdirSync(path.dirname(AUS), { recursive: true });
+    fs.writeFileSync(AUS, JSON.stringify(neu, null, 1));
+    const relu = JSON.parse(fs.readFileSync(AUS, "utf8"));
     expect(relu.summe).toEqual(neu.summe);
     expect(relu.quelle).toBe("scripts/v10/gardes/flex-zeilen-sweep.mjs");
   });
