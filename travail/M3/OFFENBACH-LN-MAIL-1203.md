@@ -71,3 +71,7 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Idempotence : un envoi par (projet, période, version) ; renvoi manuel avec motif ; journal (date, nb destinataires, message-id).
 - **Module LN** : uniquement préparation auto (au plan) → Bearbeitung → signature pad bureau → Freigabe ; affiche l'état d'envoi (« geplant Mo 08:00 », « versendet », « Fehler »). Aucun envoi immédiat à la Freigabe (remplace la ligne « Déclenchement : à la Freigabe » d'OF-2).
 - Cron serveur (pg_cron, minute hors 0/1/14/15/30/45) qui appelle `ln-mail` pour les envois échus ; tout jugé au serveur ; clé AUS = rien ne part.
+
+## Complément propriétaire 03.12 (3) : plusieurs adresses d'envoi
+« Pour l'email qui send on doit mettre 3 emails, mais on doit paramétrer cela de l'écran dans l'app. »
+→ L'écran gère une LISTE d'Absender (pas de limite codée ; 3 au départ), ajout/retrait par la Leitung, « Testmail senden » par adresse, état « freigegeben / nicht freigegeben » mémorisé. Chaque projet (et chaque type d'envoi : LN, Einladung) choisit son Absender dans la liste ; défaut global choisi dans la liste. MS_SENDER_MAILBOX devient OPTIONNEL (repli seulement si la liste est vide). Côté Microsoft : les 3 boîtes doivent être autorisées pour l'application (même Access Policy / groupe).
