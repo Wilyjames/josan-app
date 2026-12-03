@@ -35,7 +35,7 @@ import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
 import {
   siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
   bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe,
-  DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT,
+  DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 
 const LEER = { name: "", tel: "", bueroFunktion: "", email: "", geburtstag: "", start: "", eintritt: "", austritt: "",
@@ -53,13 +53,13 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
   const qv = useQuery({ queryKey: [...BUERO_QK, "dispo-verzeichnis"], queryFn: () => sGet(DISPO_VERZEICHNIS_KEY, {}), enabled: sieht });
   const konfig = q.data || {};
-  const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}), [sd, qv.data]);
+  const [geloeschte, setGeloeschte] = useState(false); const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}, { mitGeloeschten: geloeschte }), [sd, qv.data, geloeschte]);
   const [offen, setOffen] = useState(null);         // null | "neu" | Zeilen-key
   const [form, setForm] = useState(LEER);
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
-  const [ehemalige, setEhemalige] = useState(false);
+  const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
 
   if (!sieht) return null;
   const anlegen = darfBueroAnlegen(drole) && !!mutiere;
@@ -74,7 +74,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const ausProfil = !!(zeile && zeile.profil);
 
   const oeffnen = (z) => {
-    setFehler("");
+    setFehler(""); setLoeschGrund(null);
     if (!z) { setForm(LEER); setStart(LEER); setOffen("neu"); return; }
     const m = z.fiche || {};
     const k = (m.id && konfig[m.id]) || {};
@@ -95,7 +95,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
       if (!geaendert(f)) continue;
       if (f === "datevPersonalnr" && !pnr) continue;
       if (f === "email" && (ausProfil || !mail)) continue;
-      if (f === "name" && ausProfil) continue;
+      // R354 (Inhaber 28.10) : der Name geht auch bei Profil-Zeilen mit — er korrigiert die Fiche, nie das Profil.
       out[f] = form[f];
     }
     return out;
@@ -143,6 +143,29 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   };
 
   const ficheGesperrt = fiche ? !(darfFicheAendern(drole, fiche) && mutiere) : !anlegen;
+  const loeschbar = !!zeile && !zeile.geloescht && darfBueroLoeschen(drole, fiche) && !!mutiere;
+
+  const loeschen = async () => {
+    setLaeuft(true); setFehler("");
+    try {
+      const r = await bueroPersonLoeschen({ sd, zeile, grund: loeschGrund, mutiere, drole, akteur: wer, id: uid() });
+      if (!r.ok) { setFehler(r.fehler); return; }
+      toast && toast(`✓ ${r.fiche.name} · ${tt("aus dem Büro-Personal gelöscht")}`);
+      try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+      setLoeschGrund(null); setOffen(null);
+    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    finally { setLaeuft(false); }
+  };
+  const wiederherstellen = async (z) => {
+    setLaeuft(true); setFehler("");
+    try {
+      const r = await bueroPersonWiederherstellen({ sd, maId: z.fiche.id, mutiere, drole });
+      if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
+      toast && toast(`✓ ${z.name} · ${tt("wiederhergestellt")}`);
+      try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    finally { setLaeuft(false); }
+  };
 
   return (
     <section className="sec" data-anker="lohn.buero-personal">
@@ -157,6 +180,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         {!konditionen && <div className="hint" role="note">🔒 {tt(KONDITION_RECHT_FEHLT)}</div>}
         {qv.isError && <div className="hint" role="alert">{tt("Die Dispositions-Konten konnten nicht gelesen werden — die Liste zeigt nur die Büro-Fiches.")}</div>}
         <label className="lbl no-print"><input type="checkbox" checked={ehemalige} onChange={(e) => setEhemalige(e.target.checked)} /> {tt("Ausgetretene zeigen")}</label>
+        <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>
         {!sichtbar.length
           ? <div className="fns" data-anker="lohn.buero-personal.leer">{tt("Noch kein Büro-Personal.")}</div>
           : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
@@ -173,7 +197,8 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               return (<tr key={z.key} data-buero-key={z.key}>
                 <td data-lbl={tt("Name")}><b>{z.name}</b>{z.profil && <span className="fns"> · {tt("Konto")}</span>}
                   {!z.fiche && <span className="fns"> · {tt("Fiche noch leer")}</span>}
-                  {z.fiche && istAusgetreten(z.fiche, heute) && <span className="fns"> · {tt("ausgetreten")}</span>}</td>
+                  {z.fiche && istAusgetreten(z.fiche, heute) && <span className="fns"> · {tt("ausgetreten")}</span>}
+                  {z.geloescht && <span className="fns" data-anker="lohn.buero-personal.geloescht"> · {tt("gelöscht")} {tag(z.fiche.geloescht.am)} · {z.fiche.geloescht.grund}</span>}</td>
                 <td data-lbl={tt("Funktion")}>{z.funktion || "—"}</td>
                 <td data-lbl={tt("Eintritt")}>{tag(m.eintritt)}</td>
                 <td data-lbl={tt("Austritt")}>{tag(m.austritt)}</td>
@@ -181,15 +206,18 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
                 <td data-lbl={tt("Konditionen")}>{kText}</td>
                 <td data-lbl={tt("Soll")}>{[s.tag && `${s.tag} h/${tt("Tag")}`, s.woche && `${s.woche} h/${tt("Woche")}`, s.monat && `${s.monat} h/${tt("Monat")}`].filter(Boolean).join(" · ") || "—"}</td>
                 <td data-lbl={tt("Urlaub/J.")}>{m.urlaubTage ?? "—"}</td>
-                <td className="no-print"><button className="btn-ghost sm" onClick={() => oeffnen(z)}>{tt("Bearbeiten")}</button></td>
+                <td className="no-print">{z.geloescht
+                  ? <button className="btn-ghost sm" disabled={laeuft || !darfBueroWiederherstellen(drole, z.fiche) || !mutiere}
+                    title={darfBueroWiederherstellen(drole, z.fiche) ? "" : tt(WIEDERHERSTELLEN_RECHT_FEHLT)} onClick={() => wiederherstellen(z)}>{tt("Wiederherstellen")}</button>
+                  : <button className="btn-ghost sm" onClick={() => oeffnen(z)}>{tt("Bearbeiten")}</button>}</td>
               </tr>);
             })}</tbody></table></div>}
 
         {offen && <div className="ln-panel no-print" style={{ marginTop: 12 }} data-anker="lohn.buero-personal.form">
           <div className="ln-panel-t">{offen === "neu" ? tt("Neuer Büro-Mitarbeiter") : `${tt("Büro-Mitarbeiter bearbeiten")} · ${form.name}`}</div>
-          {ausProfil && !fiche && <div className="hint">{tt("Name, E-Mail und Rolle kommen aus dem Konto. Die Fiche entsteht beim ersten Speichern.")}</div>}
+          {ausProfil && !fiche && <div className="hint">{tt("E-Mail und Rolle kommen aus dem Konto, der Name ist korrigierbar (nur in der Büro-Fiche). Die Fiche entsteht beim ersten Speichern.")}</div>}
           <div className="fgrid" style={{ marginTop: 8 }}>
-            <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt || ausProfil} onChange={set("name")} /></label>
+            <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt} title={tt("Pflichtfeld — eine Person entfernen heißt löschen, nicht den Namen leeren.")} onChange={set("name")} />{zeile && zeile.profil && zeile.profil.name && <span className="fns">{tt("Name im Profil:")} {zeile.profil.name}</span>}</label>
             <label>{tt("Funktion im Büro")}<input className="inp" list="bp-funktionen" value={form.bueroFunktion} disabled={ficheGesperrt} onChange={set("bueroFunktion")} /></label>
             <datalist id="bp-funktionen">{[...new Set([...(zeile && zeile.profil ? [DROLE_LABEL[zeile.profil.drole] || zeile.profil.drole] : []), ...FUNKTIONS_VORSCHLAEGE])].map((f) => <option key={f} value={f} />)}</datalist>
             <label>{tt("E-Mail")}<input className="inp" type="email" value={form.email} disabled={ficheGesperrt || ausProfil || !mail}
@@ -225,8 +253,18 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
             {fiche && !ficheGesperrt && <button className="btn-ghost" disabled={laeuft}
               title={tt("Setzt das Austrittsdatum (leer = heute). Die Fiche bleibt, der letzte Monat wird abgerechnet.")}
               onClick={austreten}>{tt("Austreten")}</button>}
+            {loeschbar && loeschGrund === null && <button className="btn-ghost" disabled={laeuft} onClick={() => setLoeschGrund("")}
+              title={tt("Weiche Löschung : die Person verschwindet aus dem Büro-Personal und ab diesem Monat aus dem Büro-Lohn ; wiederherstellbar.")}>{tt("Löschen")}</button>}
             <button className="btn-ghost" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
           </div>
+          {loeschbar && loeschGrund !== null && <div className="hint" role="group" data-anker="lohn.buero-personal.loeschen" style={{ marginTop: 8 }}>
+            <label>{tt("Grund der Löschung")} *<input className="inp" value={loeschGrund} onChange={(e) => setLoeschGrund(e.target.value)} /></label>
+            {ausProfil && <div className="fns">{tt("Nur die Büro-Fiche wird gelöscht — das Konto und das Profil bleiben unverändert.")}</div>}
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
+              <button className="btn-prim sm" disabled={laeuft || !loeschGrund.trim()} title={loeschGrund.trim() ? "" : tt(LOESCH_GRUND_FEHLT)} onClick={loeschen}>{tt("Löschen bestätigen")}</button>
+              <button className="btn-ghost sm" disabled={laeuft} onClick={() => setLoeschGrund(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
         </div>}
       </div>
     </section>

@@ -53,6 +53,14 @@ import { emptyBlock, weekEinsaetze, blockMitNeuenSids, wocheMitNeuenSids,
 // plus executer. Aucune assertion n'est affaiblie ; le monde grandit.
 import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER,
   DUPLIKATION_SCHICHT_SPEICHER } from "../../../lib/baustelleCascade.js";
+// 28.10.2026 · EXT-26 (3.5.4, Listen-Wache) — `dupB` ecrit la reindexation
+// par `duplikationSchreiben` (les cles de state:ln que le decalage retire
+// s'annoncent ; sinon trg_19_app_state_listen_wache refuse). C'est une
+// dependance de plus de la source evaluee : sans elle, `dupB` levait
+// « duplikationSchreiben is not defined » dans l'IIFE, son `catch` l'avalait
+// et le LN du voisin ne suivait plus (SAIN l.509 rouge). Aucune assertion
+// n'est affaiblie ; la vraie porte est injectee telle quelle.
+import { duplikationSchreiben } from "../../../lib/duplikationSchreiben.js";
 import { darfEingeplantWerden, sperrText } from "../logic.js";
 import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
@@ -337,6 +345,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       blockMitNeuenSids, nachDuplikationReindexieren,
       DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
       sGet, sSet, sSeriell, setDurchfuehrung,
+      duplikationSchreiben,   // 28.10.2026 · EXT-26 (voir l'import)
       setLnState: () => {},
       // 16.10.2026 · BUGS-947 (train 2) — ET LE SECOND SYNC DE L'ECRAN.
       // `setHinweise` est un prop de PlanEdit (App.jsx:6937) que le reindex

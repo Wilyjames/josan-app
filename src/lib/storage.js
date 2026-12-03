@@ -3,7 +3,7 @@
 // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
-import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
 // répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
@@ -250,7 +250,7 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 // Ce que CETTE page a lu pour chaque clé : { da, v }. L'écriture le renvoie au
 // serveur, qui refuse si la version a bougé — c'est ainsi qu'on détecte qu'un
 // AUTRE navigateur est passé entre notre lecture et notre écriture.
-const zuletztBekannt=new Map(),versionen=new (class extends Map{delete(k){if(this.parken===k){this.parken=null;const v=super.get(k);if(v&&v.da&&v.v!=null)zuletztBekannt.set(k,v);}else zuletztBekannt.delete(k);return super.delete(k);}})(),memUnsicher=new Set();   // EXT-19 (3.5.2) memUnsicher : state:dokumente servi depuis MEM hors ligne — la version garée n'est pas celle de cette valeur (EXT-18 ②) · SIM5 conf2 : la derniere version LUE survit a une lecture tombee, a part ; tout AUTRE oubli (versionVergessen, collision) l'oublie aussi ; une version null n'est jamais gardee (base sans colonne version : aucune condition possible)
+const zuletztBekannt=new Map(),versionen=new (class extends Map{delete(k){if(this.parken===k){this.parken=null;const v=super.get(k);if(v&&v.da&&v.v!=null)zuletztBekannt.set(k,v);}else zuletztBekannt.delete(k);return super.delete(k);}})(),memUnsicher=new Set(),memVersion=new Map();   // EXT-19 (3.5.2) memUnsicher : state:dokumente servi depuis MEM hors ligne — la version garée n'est pas celle de cette valeur (EXT-18 ②) · SIM5 conf2 : la derniere version LUE survit a une lecture tombee, a part ; tout AUTRE oubli (versionVergessen, collision) l'oublie aussi ; une version null n'est jamais gardee (base sans colonne version : aucune condition possible) · 3.5.4 (Listen-Wache) memVersion : la version dont la valeur de MEM est issue (écriture aboutie) — servie hors ligne sous une AUTRE version garée, MEM est « unsicher » pour TOUTE clé
 export function versionVergessen(key){versionen.delete(key);}
 /**
  *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION QU'UNE PAGE A LUE.
@@ -438,7 +438,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // mis a part — changeait le magasin en memoire sans jamais ecrire, donc
       // sans version, sans file d'attente et sans trace. Et il ne passait pas
       // non plus par `withFallback`.
-      if(MEM[key]!=null){if(SCHRUMPF_SCHLUESSEL.test(key))memUnsicher.add(key);return withFallback(repliKopie(MEM[key]),fb);}   // EXT-19 (3.5.2) : la liste de l'onglet n'est pas celle de la version garée
+      if(MEM[key]!=null){if(SCHRUMPF_SCHLUESSEL.test(key)||(zuletztBekannt.has(key)&&memVersion.get(key)!==zuletztBekannt.get(key).v))memUnsicher.add(key);return withFallback(repliKopie(MEM[key]),fb);}   // EXT-19 (3.5.2) : la liste de l'onglet n'est pas celle de la version garée
       return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
 // ============================================================
@@ -717,7 +717,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
   // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
@@ -745,7 +745,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);   // R3.
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
-    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
+    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
@@ -754,11 +754,11 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);   // R3.
     if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
-    try{const r=teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
+    try{const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
-      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);
       spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       spiegel(key,json);ausstandErledigt(key,json);}   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
@@ -1031,9 +1031,9 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
-  if(konto)o[key].konto=konto;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+  if(konto)o[key].konto=konto;if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
-}
+}function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
 // rejeu l'oppose au serveur au lieu d'ecraser sans condition. Geste separe de
 // `ausstandMerken` a dessein : l'appel ci-dessus est epingle mot pour mot par
@@ -1400,13 +1400,13 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;return SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
+      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
       // rien. Même geste que `sSet` quand l'écriture aboutit (ce chemin-ci ne
       // passe pas par lui).
-      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});if(MEM[key]!==undefined&&JSON.stringify(MEM[key])===gesendetJson)memVersion.set(key,versionen.get(key).v);
       spiegelStandMerken(key,versionen.get(key));
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
@@ -2289,7 +2289,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
     {da:!!(h.stand&&h.stand.value!=null),v:h.stand&&h.stand.version!=null?h.stand.version:null}));
   versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
   spiegelStandMerken(key,versionen.get(key));
-  nachKollision.delete(key);MEM[key]=wert;spiegel(key,json);
+  nachKollision.delete(key);MEM[key]=wert;memVersion.set(key,versionen.get(key).v);spiegel(key,json);
   sitzungWiederDa();
   ausstandErledigt(key,eintrag.json);basisVergessen(key);if(!h.durch)rejeuMelden(key,json);
   meldeSchreiben(key);

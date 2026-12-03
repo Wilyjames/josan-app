@@ -553,7 +553,7 @@ export async function demoRaumLeeren() {
     //  l autre. L effacement, lui, ne change pas d un iota : la clef est mise a
     //  `null` dans tous les cas, orpheline comprise.
     const vorhanden = (await sGet("demo:" + k, null)) != null;
-    await sSet("demo:" + k, null);
+    await ersetzenMitLoeschGeste("demo:" + k, null);   // EXT-26 3.5.4 : demo:state:* gardés (Listen-Wache) et demo:state:dokumente (Notbremse) — le vidage s'annonce
     if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);

@@ -201,42 +201,87 @@ describe("S99-KONF2 ④ — les quatre portes, re-pesées sur le build déployé
     [VON]: { st: "geprueft", quelle: "sakra", fileId: "f-99", wer: "P-MA-01 Osman" },
   });
 
-  it("repariert[0] — mois SOURCE fermé : le LN reste sur son chantier, le refus NOMME le mois", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNGEN ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3 : « auch die Rücknahmen (… neu zuordnen …) sind im
+  // geschlossenen Monat erlaubt, ohne Lohnwirkung (Lohn bleibt zu, keine
+  // Neuberechnung), sichtbarer Vermerk „nach Abschluss“ + Verlauf »). Ce qui
+  // reste exigé : la porte NOMME le mois clos (source comme cible, box
+  // comprise), le Verlauf porte « nach Abschluss », Lohn et Abschluss du mois
+  // restent bytegleich, et la ligne de Lohn verrouillée reste verrouillée.
+  // Avant : `.rejects.toThrow(new RegExp(<mois>))`, le LN restait sur son
+  // chantier, et la phrase disait « Monat wieder öffnen ».
+
+  // 28.10.2026 · R3.5.1 L-B1 — Pflicht (Koordinator #19 6474464076) : neu
+  // zuordnen in einem geschlossenen Monat lässt Lohn und Abschluss dieses
+  // Monats BYTEGLEICH ; Monatsabschluss und gesperrte Lohnzeilen bleiben
+  // gesperrt. Die gesperrte Lohnzeile hier : eine Rückforderung, die mit dem
+  // Lohn verrechnet würde (`rueckzahlungErledigen`, repariert[3] unten).
+  const lohnZeileSaeen = (monat) => sSet("state:fuelreq", {
+    anfragen: [{ id: "a-99", maId: "P-MA-01", name: "P-MA-01 Osman",
+      schichtInfo: { datum: `${monat}-14` }, createdAt: `${monat}-14T08:00:00.000Z` }],
+    rueckzahlungen: [{ id: "rz-99", anfrageId: "a-99", maId: "P-MA-01",
+      maName: "P-MA-01 Osman", betrag: 5.57, grund: "Schicht entfallen",
+      status: "offen", createdAt: `${monat}-14T09:00:00.000Z` }],
+  });
+  const lohnFoto = () => JSON.stringify(Object.keys(MEM)
+    .filter((k) => /lohn|buero|abschluss|fuelreq/i.test(k)).sort().map((k) => [k, MEM[k]]));
+  const lohnBleibtZu = async (monat, vorher) => {
+    expect(lohnFoto(), "Lohn und Abschluss des Monats bytegleich").toBe(vorher);
+    expect(await abschlussRepository.istGeschlossen(monat), "der Monat bleibt geschlossen").toBe(true);
+    const { kraftstoffRepository } = await import("../modules/kraftstoff/repository.js");
+    const f = await kraftstoffRepository
+      .rueckzahlungErledigen({ id: "rz-99", art: "mit Lohn aufgerechnet" })
+      .then(() => null, (e) => e.message);
+    expect(f, "die gesperrte Lohnzeile bleibt gesperrt").toContain(monat);
+  };
+
+  it("repariert[0] — mois SOURCE fermé : la réaffectation passe, NOMME le mois, Lohn et Abschluss bytegleich", async () => {
     await semeLn();
+    await lohnZeileSaeen(AVRIL);
     await schliesse(AVRIL);
-    const f = await lnManagementRepository.neuZuordnen({
+    const vorher = lohnFoto();
+    const r = await lnManagementRepository.neuZuordnen({
       vonKey: VON, zielKey: ZIEL, rec: { st: "geprueft" }, akteur: "Kemal",
       vonBaustelle: "P-BST-HANAU-NORD", zielBaustelle: "P-BST-KASSEL-OST",
       monat: AVRIL, zielMonat: MAI,
-    }).then(() => null, (e) => e.message);
-    expect(f, "la réaffectation devait être refusée").toBeTruthy();
-    expect(f).toContain(AVRIL);
-    expect(f, "le refus dit la sortie").toContain("Monat wieder öffnen");
+    });
+    expect(r.lohnMonatZu, "le mois clos est nommé").toBe(AVRIL);
+    expect(r.nachAbschluss).toBe(true);
     const ln = await sGet(LN_KEY, {});
-    expect(ln[VON], "le LN n'a pas bougé").toBeTruthy();
-    expect(ln[ZIEL], "et rien n'est arrivé en face").toBeUndefined();
+    expect(ln[ZIEL], "le LN est arrivé en face").toBeTruthy();
+    expect(ln[VON], "et a quitté sa place").toBeUndefined();
+    await lohnBleibtZu(AVRIL, vorher);
   });
 
-  it("repariert[0 bis] — mois CIBLE fermé : on ne pose pas une preuve que la clôture n'a pas vue", async () => {
+  it("repariert[0 bis] — mois CIBLE fermé : la cible est demandée aussi, et nommée", async () => {
     await semeLn();
+    await lohnZeileSaeen(AVRIL);
     await schliesse(AVRIL);
-    await expect(lnManagementRepository.neuZuordnen({
+    const vorher = lohnFoto();
+    const r = await lnManagementRepository.neuZuordnen({
       vonKey: VON, zielKey: ZIEL, rec: { st: "geprueft" }, akteur: "Kemal",
       monat: MAI, zielMonat: AVRIL,
-    })).rejects.toThrow(new RegExp(AVRIL));
-    expect((await sGet(LN_KEY, {}))[ZIEL]).toBeUndefined();
+    });
+    expect(r.lohnMonatZu).toBe(AVRIL);
+    expect((await sGet(LN_KEY, {}))[ZIEL]).toBeTruthy();
+    await lohnBleibtZu(AVRIL, vorher);
   });
 
-  it("repariert[1] — la BOX est demandée AVANT d'être écrite : elle reste intacte après le refus", async () => {
+  it("repariert[1] — la BOX est demandée AVANT d'être écrite : elle passe, nomme le mois, Lohn bytegleich", async () => {
     await sSet(LN_KEY, { [`${TAG}|0|box`]: { typ: "manuell", bestaetigt: true, tage: [0, 1, 2] } });
+    await lohnZeileSaeen(AVRIL);
     await schliesse(AVRIL);
-    await expect(lnManagementRepository.boxNeuZuordnen({
-      vonBoxKey: `${TAG}|0|box`, zielBoxKey: `${TAG}|1|box`, rec: { bestaetigt: true },
+    const vorher = lohnFoto();
+    const r = await lnManagementRepository.boxNeuZuordnen({
+      vonBoxKey: `${TAG}|0|box`, zielBoxKey: `${TAG}|1|box`, rec: { bestaetigt: true, tage: [0, 1, 2] },
       akteur: "Kemal", monat: AVRIL, zielMonat: AVRIL,
-    })).rejects.toThrow(new RegExp(AVRIL));
+    });
+    expect(r.lohnMonatZu).toBe(AVRIL);
     const ln = await sGet(LN_KEY, {});
-    expect(ln[`${TAG}|0|box`].bestaetigt, "la box d'origine tient").toBe(true);
-    expect(ln[`${TAG}|1|box`], "et la cible n'a rien reçu").toBeUndefined();
+    expect(ln[`${TAG}|1|box`].bestaetigt, "la cible a reçu la box").toBe(true);
+    expect(ln[`${TAG}|0|box`], "l'origine est libérée").toBeUndefined();
+    await lohnBleibtZu(AVRIL, vorher);
   });
 
   

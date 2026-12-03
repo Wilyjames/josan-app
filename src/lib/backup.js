@@ -1143,7 +1143,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
         kostenmodell: Array.isArray(s?.kostenmodell) ? s.kostenmodell : [],
         reglinks: s?.reglinks || {},
         rechnungen: [], ausgaben: [], regZeit: {} });
-    } else await sSet(k, resetDefault(k));
+    } else await ersetzenMitLoeschGeste(k, resetDefault(k));   // EXT-26 3.5.4 (Listen-Wache) : antraege / ln / sonstige_antraege — le vidage s'annonce (sans quoi le reset s'arrêtait à moitié)
     anzahl++;
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),

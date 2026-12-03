@@ -245,7 +245,7 @@ async function spiegelEintrag(key, schluessel, wert) {
     const frisch = (await sGet(key, {})) || {};
     const neu = { ...frisch };
     if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;
-    await sSet(key, neu);
+    await sSet(key, neu, wert == null && schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     return neu;
   });
 }
@@ -290,7 +290,7 @@ async function spiegelEintragWennGleich(key, schluessel, erwartet) {
       || clean(da.bis) !== clean(erwartet.bis))) return false;
     const neu = { ...frisch };
     delete neu[schluessel];
-    await sSet(key, neu);
+    await sSet(key, neu, schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache)
     return true;
   });
 }
@@ -1216,7 +1216,7 @@ const _roh = {
     await sSeriell("state:antraege", async () => {
       const frisch = await sGet("state:antraege", []);
       const alle = Array.isArray(frisch) ? frisch : [];
-      await sSet("state:antraege", alle.filter((a) => !(a && a.id === antragId)));
+      await sSet("state:antraege", alle.filter((a) => !(a && a.id === antragId)), { entfernen: [antragId], grund: grund || null });   // 3.5.4 (Listen-Wache) : le retrait dur est annoncé
       return weg;
     });
     for (const t of tageZwischen(weg.von, weg.bis || weg.von)) {

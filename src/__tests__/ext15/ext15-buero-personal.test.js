@@ -376,7 +376,8 @@ describe("⑦ 8′–10′ : jedes Dispo-Profil ist Büro-Personal (live), die F
     expect(r.ok).toBe(true);
     const f = sd.mitarbeiter.filter((m) => m.kontoId === "lohn@josan.de");
     expect(f).toHaveLength(1);
-    expect(f[0]).toMatchObject({ id: "k1", kontoId: "lohn@josan.de", name: "Lena Lohn", einsatzbereich: "buero",
+    // 28.10 R354 (Inhaber ~15:10Z « Name korrigieren muss gehen ») : ein eingegebener Name gilt für die FICHE (vorher : Profilname) ; Profil-Name ohne Eingabe → r354-buero-name
+    expect(f[0]).toMatchObject({ id: "k1", kontoId: "lohn@josan.de", name: "Falsch", einsatzbereich: "buero",
       bueroFunktion: "Lohnbuchhaltung", tel: "0171 1", datevPersonalnr: "411", geburtstag: "1990-05-01", start: "Mainz" });
     expect(f[0].email).toBeUndefined();   // das Konto wird nie geändert, die E-Mail bleibt im Profil
     const zweit = await bueroPersonAnlegen({ sd, id: "k2", drole: "lohn", mutiere, profil, felder: {} });
@@ -388,7 +389,7 @@ describe("⑦ 8′–10′ : jedes Dispo-Profil ist Büro-Personal (live), die F
     expect(z[0].fiche.id).toBe("k1");
     // Abrechnung Lohn › Büro + DATEV-Zeile mit seiner PNr.
     const lohn = bueroLohnMonat([], sd, "2026-10", await bueroRepository.konfigListe());
-    expect(bueroDatevZeilen(lohn, sd, "2026-10")).toEqual([expect.objectContaining({ personalnr: "411", name: "Lena Lohn", betrag: 2900 })]);
+    expect(bueroDatevZeilen(lohn, sd, "2026-10")).toEqual([expect.objectContaining({ personalnr: "411", name: "Falsch", betrag: 2900 })]);   // 28.10 R354 : der Fiche-Name
   });
 
   it("E-Mail einer Fiche ohne Konto : nur mit Verwaltungsrecht (3.5-Regel)", async () => {

@@ -79,7 +79,7 @@ function von(tabelle) {
 }
 // R3.5 · 28.10.2026 (perf login) : les paramètres text[]/bigint[] de la porte (kv_tabellen_lesen*) partent en tableau,
 // comme PostgREST les convertit — en texte JSON, Postgres les refusait (« malformed array literal »).
-const TEXT_ARRAYS = new Set(["p_keys", "p_versionen", "p_wurzeln", "p_ids"]);   // EXT-19 (28.10.2026) : p_ids de dokumente_entfernen
+const TEXT_ARRAYS = new Set(["p_keys", "p_versionen", "p_wurzeln", "p_ids", "p_entfernen"]);   // EXT-19 (28.10.2026) : p_ids de dokumente_entfernen · 3.5.4 : p_entfernen de app_state_setzen_mit_entfernen
 function rpc(name, args) {
   const lauf = async () => {
     const ks = Object.keys(args || {});

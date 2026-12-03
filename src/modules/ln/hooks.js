@@ -31,7 +31,7 @@ import {
   tageImZeitraum, hakenTageZurueck,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
-import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
+import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
@@ -223,7 +223,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         (e.tage || []).forEach((d) => { if (b.days[d]) b.days[d].re = reOn ? "X" : ""; });
       });
     };
-    const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`; const ohneLohn = (r) => (r && r.lohnMonatZu ? ` · ${tt(lnLohnWirkungText(r.lohnMonatZu))}` : ""); // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un LN jugé dans un Lohnmonat clos passe — et le dit
+    const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`; const ohneLohn = (r) => (r && r.lohnMonatZu ? ` · ${tt((r.nachAbschluss ? lnNachAbschlussText : lnLohnWirkungText)(r.lohnMonatZu))}` : ""); // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un LN jugé dans un Lohnmonat clos passe — et le dit
 
     // --- Notifications Sakra (cloche v2, routage strict ma:<id>) ---
     const notifySakra = async (e, ok, motiv, note) => {
@@ -344,7 +344,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(tt("Entscheidung zurückgenommen"));
+      toast && toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));
       return r;
     };
 
@@ -365,7 +365,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet"));
+      toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet") + ohneLohn(r));
       return r;
     };
 
@@ -405,7 +405,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHaken(e, "ln", false); // l'ancien Tag n'a plus le LN
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN neu zugeordnet")} → ${ziel.title}`);
+      toast && toast(`${tt("LN neu zugeordnet")} → ${ziel.title}${ohneLohn(r)}`);
     };
 
     // --- P4-Korr : Zuordnung du LN sur un Leistungszeitraum (Baustellenbox) ---
@@ -569,7 +569,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHakenTage(box.bi, [], tage);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(tt("Entscheidung zurückgenommen"));
+      toast && toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));
       return r;
     };
 
@@ -606,7 +606,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN neu zugeordnet")} → ${zielBox.title}`);
+      toast && toast(`${tt("LN neu zugeordnet")} → ${zielBox.title}${ohneLohn(r)}`);
     };
 
     // Source (c) — le LN-Manager uploade LUI-MÊME le LN d'une Baustellenbox

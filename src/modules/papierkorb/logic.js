@@ -30,6 +30,20 @@ const QUELLE = {
   papierkorb_ablegen: "abgelegt",
 };
 
+// 3.5.4 · Stufe 2 (Inhaber 14:5xZ : « Ansicht zeigt Domäne ») : les clés de la
+// Listen-Wache d'EXT-19 (20261030290000), même nom de domaine que le serveur.
+export const DOMAENE_LABEL = {
+  dokumente: "Ausgangsdokumente",
+  ln: "Leistungsnachweise",
+  zeitbefunde: "Zeiterfassung",
+  dokumentregister: "Dokumentregister",
+  dokumentregister_zeiger: "Dokumentregister (Zeiger)",
+  akten: "Akten",
+  lnanfragen: "LN-Anfragen",
+  antraege: "Anträge",
+  sonstige_antraege: "Sonstige Anträge",
+};
+
 /** « wer » : les rôles du serveur (`administrator,…`) en libellés de la maison. */
 export function werText(rolle) {
   if (!rolle || rolle === "service") return "System";
@@ -39,10 +53,14 @@ export function werText(rolle) {
 
 /** Une ligne lue → ce que la liste affiche. */
 export function papierkorbZeile(z) {
-  const was = [z.vorlage, z.akte].filter(Boolean).join(" · ") || z.eintrag_id || "—";
+  const was = (z.domaene && z.domaene !== "dokumente"
+    ? [z.titel || z.name, z.nummer || z.eintrag_id].filter(Boolean).join(" · ")
+    : [z.vorlage, z.akte].filter(Boolean).join(" · ")) || z.eintrag_id || "—";
   return {
     id: z.id,
     was,
+    domaene: DOMAENE_LABEL[z.domaene] || z.domaene || "",
+    teil: z.teil || "",
     eintragId: z.eintrag_id || "",
     wer: werText(z.rolle),
     wann: z.entfernt_am || null,

@@ -13,11 +13,11 @@ let db;
 beforeAll(async () => { db = await r32Base(); }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-async function probe(wer, key, wert) {
+async function probe(wer, key, wert, entfernen) {
   const claims = JSON.stringify({ sub: U[wer], role: "authenticated" });
   await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
   await db.exec("set role authenticated");
-  try { return (await db.query("select public.app_state_probe($1, $2) r", [key, JSON.stringify(wert)])).rows[0].r; }
+  try { return (await db.query(entfernen ? "select public.app_state_probe($1, $2, $3) r" : "select public.app_state_probe($1, $2) r", entfernen ? [key, JSON.stringify(wert), entfernen] : [key, JSON.stringify(wert)])).rows[0].r; }
   finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
 }
 
@@ -41,7 +41,11 @@ describe("app_state_probe — juger sans écrire", () => {
     await setzen(db, "state:ln", LN());
     const vor = await lesen(db, "state:ln");
     const { "KW43|0|1": _weg, ...rest } = LN();
-    expect(await probe("lnb", "state:ln", rest)).toBe("ok");
+    // 28.10.2026 (EXT-19 · 3.5.4, Listen-Wache) : sans annonce, la perte est refusée ; la cascade sonde AVEC
+    // les retraits qu'elle annoncera (app_state_probe à trois arguments, 20261030290000) → « ok ».
+    expect(await probe("lnb", "state:ln", rest)).toMatch(/^abgelehnt: schrumpfen_verboten/);
+    expect(await probe("lnb", "state:ln", rest, ["KW43|0|1"])).toBe("ok");
+    expect(await probe("einsatzleiter", "state:ln", rest, ["KW43|0|1"])).not.toBe("ok");   // l'annonce ne relâche pas la part
     expect(await lesen(db, "state:ln")).toEqual(vor);
   });
   it("une écriture que la projection réduirait : « projiziert »", async () => {
