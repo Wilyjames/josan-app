@@ -46,3 +46,28 @@ Un grand projet « Offenbach » regroupe 4 sous-projets (noms et numéros d'Eins
 - À CHAQUE envoi : le message standard (variables remplies) + le PDF du LN en pièce jointe. Le LN-Manager voit l'aperçu avant la Freigabe et peut ajuster le texte de CET envoi (sans changer le standard).
 - Stockage : table de réglages (RLS Leitung) ; historique des changements (qui, quand) ; aucun secret dans cette table.
 - Note Microsoft : l'envoi depuis une autre adresse exige que l'application Azure ait le droit d'envoyer pour cette boîte (Application Access Policy ou boîte partagée autorisée).
+
+## Données propriétaire 03.12 : les 4 chantiers (sur pièces : Angebotsabgabe + Bestellung InfraGO + Einsatztabelle)
+Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicherungsleistungen 2027 » · Vergabevorgangsnummer 26FEI88159 · Rahmenvertrag 0011/EIN/92370841 (zentral 4700005530) · Kreditor 40143164.
+| Projekt (exact) | Infrago-Nr | Bahnhof | Besetzung/Schicht | Schichten |
+|---|---|---|---|---|
+| BS FFM UPVA Mühlberg | G011513010 | Bf Frankfurt Mühlberg | SA-UV + 2 SIPO | 06:00–14:30 · 14:00–22:30 · 22:00–06:30 |
+| BS OFF UPVA Kaiserlei | G011513011 | Offenbach-Kaiserlei | SA-UV + 2 SIPO | idem |
+| BS OFF UPVA Ledermuseum | G011513012 | Offenbach-Ledermuseum | SA + 2 SIPO | idem |
+| BS OFF UPVA Marktplatz | G011513013 | Offenbach-Marktplatz | SA + 2 SIPO | idem |
+- Bestellnummer vue : 0011/PQF/42636550 sur la Bestellung Marktplatz SEULEMENT — ne pas la recopier sur les 3 autres ; champ Bestell-Nr par projet, saisi depuis les pièces.
+- Einsatztabelle : colonnes « Gemeldet als » / « Abgerechnet als » par jour → l'LN (Abgerechnet) peut différer du gemeldet ; l'LN préparé part du plan, le LN-Manager corrige.
+- Début vu : Mo 14.12.2026 (tableau marqué « SIMULATION, keine echte Schicht » → ne rien importer comme réel).
+- Ansprechpartner InfraGO, téléphones, adresse e-mail Josan et noms MA : visibles sur les pièces, NON recopiés ici (règle « aucun nom ») ; la propriétaire/Leitung les saisit dans l'app (champ Ansprechpartner du projet).
+- Saisie des 4 projets : par l'UI Projekte (Leitung) ou migration de données en staging puis prod après lot OF-1 — aucun nom de personne.
+
+## Complément propriétaire 03.12 (2) : rythme d'envoi + répartition des modules
+« Le LN sera envoyé chaque lundi pour toute la semaine précédente (lundi→dimanche), donc un envoi par semaine le lundi, mais ça doit être programmable. Tous les réglages doivent être flexibles. Le module en jeu c'est Projekte & Nachträge, où se fera l'envoi du LN par mail, le ciblage des 4 Schichten… le Bearbeitung du vorbereitet se fera dans LN. »
+→ Modifications du plan OF :
+- **Écran « LN-Versand (E-Mail) » dans Projekte & Nachträge** (plus dans Verwaltung & System) : onglet/section par projet + réglage global. Contient : ciblage (quels projets/Schichten sont « Infrago Büro », coche par projet et par Schicht 06/14/22), Absender, Empfänger To/CC/BCC, Standardnachricht, **Zeitplan**, historique des envois.
+- **Zeitplan programmable** : défaut = hebdomadaire, lundi, heure réglable (défaut 08:00 Europe/Berlin), période = semaine précédente Mo 00:00 → So 24:00. Réglable : jour, heure, rythme (hebdo / quotidien / manuel seulement), période (semaine précédente / jour précédent), par projet ou global. Pause possible.
+- **Envoi** = UN mail par projet et par période, avec en pièces jointes les PDF des LN FREIGEGEBEN de la période (ou un PDF hebdo regroupé si le modèle le prévoit — à trancher par M9 selon le gabarit Infrago, par défaut 1 PDF par LN).
+- **LN pas encore freigegeben au moment de l'envoi** : rien ne part en silence ; l'envoi attend, la cloche du LN-Manager liste ce qui manque (« 3 LN der KW 51 noch nicht freigegeben »), bouton « Jetzt senden (ohne fehlende) » ou « Warten ». Un LN freigegeben après coup = envoi de complément (réglable : auto / manuel).
+- Idempotence : un envoi par (projet, période, version) ; renvoi manuel avec motif ; journal (date, nb destinataires, message-id).
+- **Module LN** : uniquement préparation auto (au plan) → Bearbeitung → signature pad bureau → Freigabe ; affiche l'état d'envoi (« geplant Mo 08:00 », « versendet », « Fehler »). Aucun envoi immédiat à la Freigabe (remplace la ligne « Déclenchement : à la Freigabe » d'OF-2).
+- Cron serveur (pg_cron, minute hors 0/1/14/15/30/45) qui appelle `ln-mail` pour les envois échus ; tout jugé au serveur ; clé AUS = rien ne part.
