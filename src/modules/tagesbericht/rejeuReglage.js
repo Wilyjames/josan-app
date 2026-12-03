@@ -24,6 +24,9 @@ const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
 const ms = (x) => { const t = typeof x === "string" || typeof x === "number" ? Date.parse(x) : NaN; return Number.isFinite(t) ? t : null; };
 const TAG = /^\d{4}-\d{2}-\d{2}$/;
 
+// les mots de la paie et de l'argent du catalogue serveur (netz_motor_schutz, 20261202000520), sur un identifiant de fonction
+const LOHN_WORT = /(lohn|urlaub|abwesen|zeitbefund|stundenzettel|monatsabschluss|gehalts?|entgelt)/;
+const GELD_WORT = /(zahlung|ueberweis|rueckzahl|auszahl|erstatt|bezahl|kaution|tank|strafzettel|bussgeld|kosten|bestellung|einkauf)/;
 export const FRIST_MAX = 30;   // la règle du modèle (tagesbericht_ablauf_schreiben : 0–30 jours ouvrés)
 export const REJEU_MAX_SCHRITTE = 5000;
 export const GRUND_MIN = 3;
@@ -41,12 +44,14 @@ export const REJEU_TEXT = Object.freeze({
   nicht_verfuegbar_signal: "Nicht verfügbar: dieses Signal ist in den letzten vier Wochen nicht vorgekommen.",
   nicht_verfuegbar_kette: "Nicht verfügbar: eine Eskalationskette gilt für einen Schritt — bitte den Schritt angeben. Die Werktage je Stufe gelten für alle Abläufe (Steuerung des Netzes).",
   schon_so: "Schon so eingestellt — nichts zu ändern.",
+  traeger_schutz: "Lohn oder Geld: dieser Schritt wird nicht verschoben — darüber entscheidet ein Mensch.",
+  traeger_neu: "Dieser Schritt ist noch nicht eingestuft: erst einstufen, dann verschieben.",
   kette_lohn: "Lohn: das Netz bleibt bei diesem Schritt auf Stufe 0 (Aus), bis „alle Abläufe“ entschieden ist — Erinnerungen hier nur von Hand.",
   kette_schutz: "Geschützter Schritt: die Erinnerung bleibt ein Vorschlag (höchstens Stufe 1).",
   ungueltig: "Angabe ungültig.",
   unbekannt: "Dieser Schritt ist nicht (mehr) im Ablauf.",
   gleich: "Das ist schon die geltende Einstellung.",
-  simuliert: "Simuliert: vier Wochen nachgespielt — nichts gespeichert. Prüfen Sie den Unterschied, dann „Übernehmen“ oder „Verwerfen“.",
+  simuliert: "Simuliert: vier Wochen nachgespielt — nichts gespeichert. Prüf den Unterschied, dann „Übernehmen“ oder „Verwerfen“.",
   verworfen: "Verworfen — nichts gespeichert.",
   uebernommen: "Übernommen — neue Version",
   zurueck: "Zurückgesetzt — neue Version",
@@ -70,7 +75,14 @@ const ART_TEXT = Object.freeze({ frist: "Frist", traeger: "Träger", stufe: "Stu
 function kalender(feiertage) {
   const frei = new Set(Array.isArray(feiertage) ? feiertage.filter((t) => TAG.test(txt(t))) : []);
   const werktag = (tag) => { const d = new Date(`${tag}T00:00:00Z`).getUTCDay(); return d >= 1 && d <= 5 && !frei.has(tag); };
+  const memo = new Map();   // (jour, n) → jour : les étapes d'un même jour ne recalculent pas le calendrier
   const plus = (tag, n) => {
+    const key = `${tag}|${n}`;
+    if (memo.has(key)) return memo.get(key);
+    memo.set(key, plusRoh(tag, n));
+    return memo.get(key);
+  };
+  const plusRoh = (tag, n) => {
     let d = tag; let i = 0; let k = Math.max(0, n || 0);
     while (!werktag(d) && i < 30) { d = tagPlus(d, 1); i += 1; }
     while (k > 0 && i < 400) { d = tagPlus(d, 1); i += 1; if (werktag(d)) k -= 1; }
@@ -151,6 +163,13 @@ export function aenderungAus(entwurf, verlauf) {
     const f = txt(e.wert);
     if (!/^[a-z0-9_]{1,120}$/.test(f)) return { fehler: REJEU_TEXT.ungueltig };
     if (f === s.funktion_id) return { fehler: REJEU_TEXT.gleich, gleich: true };
+    // R1 (revue M3, 04.12) : une étape Lohn / Geld ne se déplace pas — ni DEPUIS (classe du serveur, verlauf.schutz), ni VERS une
+    // fonction de paie / d'argent (mots du catalogue serveur, netz_motor_schutz) ; non classée (« neu ») : dans le doute, non.
+    // Le serveur rejuge (netz_reglage_schutz, 22023).
+    const wort = (x) => LOHN_WORT.test(txt(x)) || GELD_WORT.test(txt(x));   // la fonction d'hier ET celle de demain
+    if (schutz === "paie" || schutz === "geld" || schutz === "neu" || wort(f) || wort(s.funktion_id)) {
+      return { fehler: schutz === "neu" ? REJEU_TEXT.traeger_neu : REJEU_TEXT.traeger_schutz, nichtVerfuegbar: true, schutz };
+    }
     return { ...basis, wert: f, alt: s.funktion_id, schutz, eigen: true };
   }
   if (e.art === "stufe") {
@@ -221,12 +240,24 @@ export function einstellungMit(verlauf, a) {
   return { alt: basis, neu: { werte, stufen: [...neu, zeile] }, p_werte: {}, p_stufen: [zeile] };
 }
 
-/** Retards et charge, lus dans l'HISTOIRE de la fenêtre (les étapes réelles), avant / après. */
-function historieVergleich(alt, neu, a, { stichtag, von }) {
+/** Un générateur jusqu'au bout (les bancs, le calcul d'un tenant). */
+export function laufen(gen) { let x = gen.next(); while (!x.done) x = gen.next(); return x.value; }
+/** Lignes par tranche entre deux `yield` (R2, revue M3 : l'écran rend la main au navigateur entre deux tranches). */
+export const TRANCHE = 400;
+
+/** Retards et charge, lus dans l'HISTOIRE de la fenêtre (les étapes réelles), avant / après. Générateur : `yield` toutes les
+ *  TRANCHE lignes (l'écran l'avance par tranches ; laufen() d'un tenant). */
+function* historieSchritte(alt, neu, a, { stichtag, von }) {
   const vonMs = ms(`${von}T00:00:00Z`);
-  const fenster = (l) => liste(l).filter((v) => v.ablauf_id && Number.isInteger(v.nr) && !v.signal
-    && (v.stand === "offen" || (ms(v.eroeffnet_am) ?? -Infinity) >= vonMs || (ms(v.geschlossen_am) ?? -Infinity) >= vonMs));
-  const va = fenster(alt.vorgaenge); const vn = fenster(neu.vorgaenge);
+  const imFenster = (v) => v.ablauf_id && Number.isInteger(v.nr) && !v.signal
+    && (v.stand === "offen" || (ms(v.eroeffnet_am) ?? -Infinity) >= vonMs || (ms(v.geschlossen_am) ?? -Infinity) >= vonMs);
+  const la = liste(alt.vorgaenge); const ln = liste(neu.vorgaenge);
+  const va = []; const vn = [];
+  for (let i = 0; i < Math.max(la.length, ln.length); i += 1) {
+    if (i < la.length && imFenster(la[i])) va.push(la[i]);
+    if (i < ln.length && imFenster(ln[i])) vn.push(ln[i]);
+    if (i % TRANCHE === TRANCHE - 1) yield;
+  }
   const gekappt = va.length > REJEU_MAX_SCHRITTE;
   const zu = (v) => (v.stand === "geschlossen" && ms(v.geschlossen_am) !== null ? berlinTag(ms(v.geschlossen_am)) : null);
   const spaet = (v) => { const f = txt(v.frist); if (!TAG.test(f)) return false; const e = zu(v) || stichtag; return e > f; };
@@ -234,6 +265,7 @@ function historieVergleich(alt, neu, a, { stichtag, von }) {
   const last = new Map();
   const lastZeile = (f) => { const k = f || "?"; if (!last.has(k)) last.set(k, { funktion_id: f || null, alt: { schritte: 0, offen: 0, ueberfaellig: 0 }, neu: { schritte: 0, offen: 0, ueberfaellig: 0 } }); return last.get(k); };
   for (let i = 0; i < Math.min(va.length, REJEU_MAX_SCHRITTE); i += 1) {
+    if (i % TRANCHE === TRANCHE - 1) yield;
     const x = va[i]; const y = vn[i] || x;
     const offen = x.stand === "offen";
     for (const [seite, v] of [["alt", x], ["neu", y]]) {
@@ -287,28 +319,68 @@ export function verlaufAusschnitt(verlauf, a) {
     dossiers: liste(verlauf.dossiers).filter((d) => (sig ? false : d.modell === ab)) } };
 }
 
+/** R3 (revue M3) : « avant » est RECALCULÉ PAR LE JUMEAU, comme « après » — l'échéance de chaque étape réelle de l'Ablauf
+ *  rejoué = jour d'ouverture + Frist du modèle (jours ouvrés RP, fériés du verlauf). Jamais l'échéance du serveur (posée à
+ *  l'ouverture, parfois sous une autre Frist) contre celle du client. `ablaufId` null : toutes les étapes (rejeu entier). */
+export function verlaufBasis(verlauf, ablaufId = null) {
+  if (!istObj(verlauf)) return verlauf;
+  const kal = kalender(verlauf.feiertage);
+  const fristen = new Map();
+  for (const x of liste(verlauf.ablaeufe)) {
+    if (ablaufId && x.id !== ablaufId) continue;
+    for (const s of liste(x.schritte)) if (Number.isInteger(s.frist_werktage)) fristen.set(`${x.id}#${s.nr}`, s.frist_werktage);
+  }
+  const vorgaenge = liste(verlauf.vorgaenge).map((v) => {
+    if (ablaufId && v.ablauf_id !== ablaufId) return v;
+    const n = fristen.get(`${v.ablauf_id}#${v.nr}`); const auf = ms(v.eroeffnet_am);
+    return n === undefined || auf === null ? v : { ...v, frist: kal.plus(berlinTag(auf), n) };
+  });
+  return { ...verlauf, vorgaenge };
+}
+
 /**
- * LE REJEU : l'Änderung sur les 4 semaines réelles du verlauf. → { von, stichtag, art, gesten, verspaetung, last, glocken, …,
- * ergebnis (le résumé chiffré qui part avec « Übernehmen »), steuerung ({ alt, neu, p_werte, p_stufen } pour Stufe / Eskalation) }
- * | { fehler }. Calcul au clic seulement ; aucun appel.
+ * LE PLAN du rejeu (fil principal, sans le jumeau) : les deux verlauf à rejouer (« avant » recalculé, « après » changé),
+ * le réglage de chaque côté, la clé de cache de « avant » (Ablauf + verlauf.stand + version du réglage + jour + takt).
+ * → { stichtag, von, takt, a, ein, ausschnitt, vAlt, vNeu, alt: { verlauf, einstellung }, neu: { … }, schluessel } | { fehler }
  */
-export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
+export function rejeuPlan(verlauf, a, opts) { return laufen(rejeuPlanSchritte(verlauf, a, opts)); }
+/** Le plan par tranches (`yield` entre ses passes sur les listes du verlauf). */
+export function* rejeuPlanSchritte(verlauf, a, { takt = 15 } = {}) {
   if (!istObj(verlauf) || !TAG.test(txt(verlauf.stichtag))) return { fehler: REJEU_TEXT.nicht_gelesen, nichtGelesen: true };
   if (!a || a.fehler) return { fehler: (a && a.fehler) || REJEU_TEXT.ungueltig };
   const stichtag = verlauf.stichtag;
   const von = TAG.test(txt(verlauf.von)) ? verlauf.von : tagPlus(stichtag, -28);
-  const vNeu = verlaufMit(verlauf, a);
   const ein = einstellungMit(verlauf, a);
   const cut = verlaufAusschnitt(verlauf, a);
   if (cut.zuGross) return { fehler: REJEU_TEXT.zu_gross, zuGross: true };
-  let ra; let rn;
-  try {
-    ra = rejoue(cut.verlauf, ein.alt, { stichtag, takt });
-    rn = rejoue(cut.ausschnitt ? verlaufAusschnitt(vNeu, a).verlauf : vNeu, ein.neu, { stichtag, takt });
-  } catch { return { fehler: REJEU_TEXT.nicht_gelesen, nichtGelesen: true }; }
+  yield;
+  const sig = a.art === "stufe" && a.stufeArt === "signal";
+  const vAlt = sig ? verlauf : verlaufBasis(verlauf, cut.ausschnitt ? a.ablaufId : null);
+  yield;
+  const vNeu = verlaufMit(vAlt, a);
+  yield;
+  const altV = cut.ausschnitt ? verlaufAusschnitt(vAlt, a).verlauf : vAlt;
+  yield;
+  const neuV = cut.ausschnitt ? verlaufAusschnitt(vNeu, a).verlauf : vNeu;
+  const scope = sig ? `signal:${a.signal}` : cut.ausschnitt ? `ablauf:${a.ablaufId}` : "alle";
+  const version = verlauf.einstellungen && verlauf.einstellungen.version;
+  const schluessel = typeof verlauf.stand === "string" && verlauf.stand ? `${scope}|${verlauf.stand}|${version ?? "-"}|${stichtag}|${takt}` : null;
+  return { stichtag, von, takt, a, ein, ausschnitt: cut.ausschnitt, vAlt, vNeu, schluessel,
+    alt: { verlauf: altV, einstellung: ein.alt }, neu: { verlauf: neuV, einstellung: ein.neu } };
+}
+
+/** Retards et charge du plan (Frist / Träger), par tranches ; sans objet pour Stufe / Eskalation. L'écran le calcule PENDANT
+ *  que le jumeau tourne dans son Worker. */
+export function* rejeuHistorieSchritte(plan) {
+  if (!plan.a.eigen) return { verspaetung: null, last: [], gekappt: false };
+  return yield* historieSchritte(plan.vAlt, plan.vNeu, plan.a, { stichtag: plan.stichtag, von: plan.von });
+}
+
+/** LE RÉSULTAT : le plan + les deux rejeux ({ summe, aktionen } de rejoue) [+ la part « histoire », déjà calculée par
+ *  tranches] → ce que l'écran montre et ce qui part avec « Übernehmen ». Les deux côtés viennent du MÊME calcul (R3). */
+export function rejeuErgebnis(plan, ra, rn, hv = laufen(rejeuHistorieSchritte(plan))) {
+  const { a, stichtag, von, ein } = plan;
   const gesten = gestenVergleich(ra.aktionen, rn.aktionen);
-  const hv = a.eigen ? historieVergleich(verlauf, vNeu, a, { stichtag, von })
-    : { verspaetung: null, last: [], gekappt: false };
   // la charge vue par le rejeu (cloches par fonction) et l'arriéré au jour du rejeu
   const glocken = { alt: ra.summe.glocken.gesamt, neu: rn.summe.glocken.gesamt };
   const fs = new Set([...Object.keys(ra.summe.glocken.pro_funktion || {}), ...Object.keys(rn.summe.glocken.pro_funktion || {})]);
@@ -322,7 +394,7 @@ export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
     hinweise.push(`Erinnerung nach ${a.paliers.erinnerung}, Vertretung nach ${a.paliers.vertretung}, Leitung nach ${a.paliers.leitung} Werktagen — gilt für alle Abläufe (bleibt unverändert).`);
     if (a.gewollt > a.wert) hinweise.push(REJEU_TEXT.kette_schutz);
   }
-  if (cut.ausschnitt) hinweise.push(a.art === "eskalation" && !a.kette ? REJEU_TEXT.ausschnitt_eskalation : REJEU_TEXT.ausschnitt);
+  if (plan.ausschnitt) hinweise.push(a.art === "eskalation" && !a.kette ? REJEU_TEXT.ausschnitt_eskalation : REJEU_TEXT.ausschnitt);
   const ergebnis = {
     von, stichtag, art: a.art, gesten_geaendert: gesten.geaendert,
     verspaetung_alt: hv.verspaetung ? hv.verspaetung.alt : null, verspaetung_neu: hv.verspaetung ? hv.verspaetung.neu : null,
@@ -330,9 +402,24 @@ export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
     glocken_alt: glocken.alt, glocken_neu: glocken.neu, ueberfaellig_alt: ueberfaelligEnde.alt, ueberfaellig_neu: ueberfaelligEnde.neu,
     lohn_nur_gezaehlt: rn.summe.lohn_nur_gezaehlt || 0,
   };
-  return { von, stichtag, art: a.art, aenderung: a, ausschnitt: cut.ausschnitt, gesten, verspaetung: hv.verspaetung, last: hv.last.sort((x, y) => txt(x.funktion_id).localeCompare(txt(y.funktion_id))),
+  return { von, stichtag, art: a.art, aenderung: a, ausschnitt: plan.ausschnitt, gesten, verspaetung: hv.verspaetung, last: hv.last.sort((x, y) => txt(x.funktion_id).localeCompare(txt(y.funktion_id))),
     glocken, glockenFunktion, ueberfaelligEnde, hinweise, ergebnis, lohnNurGezaehlt: rn.summe.lohn_nur_gezaehlt || 0,
     alt: ra.summe, neu: rn.summe, steuerung: a.eigen ? null : ein };
+}
+
+/**
+ * LE REJEU d'un seul tenant (bancs, outils) : plan → deux rejeux → résultat. L'écran, lui, passe par zwillingRechnen
+ * (src/modules/zwillingRechner/rejeuRechner.js : le jumeau hors du fil principal, « avant » en cache). Aucun appel.
+ */
+export function rejeuVergleich(verlauf, a, { takt = 15 } = {}) {
+  const plan = rejeuPlan(verlauf, a, { takt });
+  if (plan.fehler) return plan;
+  let ra; let rn;
+  try {
+    ra = rejoue(plan.alt.verlauf, plan.alt.einstellung, { stichtag: plan.stichtag, takt });
+    rn = rejoue(plan.neu.verlauf, plan.neu.einstellung, { stichtag: plan.stichtag, takt });
+  } catch { return { fehler: REJEU_TEXT.nicht_gelesen, nichtGelesen: true }; }
+  return rejeuErgebnis(plan, ra, rn);
 }
 
 // ---- en mots (l'écran) ----
@@ -411,7 +498,8 @@ export function reglageFehler(r) {
 }
 
 const VERSION_ART = Object.freeze({ anwenden: "Übernommen", zurueck: "Zurückgesetzt" });
-/** L'historique (netz_reglage_versionen) en mots ; « Zurücksetzen » sur chaque version encore en vigueur pour son pas. */
+/** L'historique (netz_reglage_versionen) en mots ; « Zurücksetzen » là où le serveur dit « gilt » : la DERNIÈRE version de son pas
+ *  (Frist et Träger confondus), le pas encore exactement dans son état d'après (une version « zurueck » aussi : la défaire rétablit). */
 export function reglageVersionZeilen(antwort, { modelle = [], funktionen = [] } = {}) {
   const r = istObj(antwort) ? antwort : {};
   return liste(r.liste).map((v) => {

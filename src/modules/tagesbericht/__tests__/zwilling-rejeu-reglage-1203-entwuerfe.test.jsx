@@ -47,6 +47,8 @@ const VERS = { liste: [], ablaeufe: M.map((m) => ({ id: m.id, version: m.version
 
 // ---- les brouillons, À LA LETTRE des lots L et QV-2 ----
 const L_FRIST = () => entwurfNeu({ art: "frist", ablaufId: "baustelle", nr: 1, wert: 5, quelle: "lernen", alt: 2, beleg: { median_wt: 5, n: 12, tage: 30 } });
+// R4 du lot L (@d4168d8f02) : une Frist de 0 (même jour ouvré) — borne serveur 0–30
+const L_FRIST0 = () => entwurfNeu({ art: "frist", ablaufId: "baustelle", nr: 1, wert: 0, quelle: "lernen", alt: 2, beleg: { median_wt: 0, n: 8, tage: 30 } });
 const L_ESK_VOLL = (ablaufId = "baustelle", nr = 2) => entwurfNeu({ art: "eskalation", ablaufId, nr, wert: ["erinnerung", "vertretung", "leitung"], quelle: "lernen",
   beleg: { n: 9, mit_frist: 9, im_soll: 3, anteil: 33, tage: 30 } });
 const L_ESK_SCHUTZ = (ablaufId = "lohnlauf", nr = 1) => entwurfNeu({ art: "eskalation", ablaufId, nr, wert: ["erinnerung"], quelle: "lernen",
@@ -73,7 +75,7 @@ async function empfangen(entwurf, v = verlauf()) {
   expect(entwurfOeffnen(entwurf)).toBe(true);
   await ruhe(); zeichnen(el); await ruhe(); let r = zeichnen(el);
   const lesen = p.verlaufRepo.verlauf.mock.calls.length + p.reglageRepo.versionen.mock.calls.length;
-  geste(r, "simulieren").props.onClick(); r = zeichnen(el);
+  await geste(r, "simulieren").props.onClick(); r = zeichnen(el);
   expect(p.verlaufRepo.verlauf.mock.calls.length + p.reglageRepo.versionen.mock.calls.length).toBe(lesen);   // Simulieren : 0 appel
   expect(schreib(p)).toBe(0);
   return { p, el, r };
@@ -92,6 +94,21 @@ describe("lot L — (a) Frist", () => {
     expect(schreib(p)).toBe(1);
     expect(p.reglageRepo.anwenden.mock.calls[0][0]).toMatchObject({ entwurf: { art: "frist", ablauf_id: "baustelle", nr: 1, wert: 5, quelle: "lernen" }, ablaufVersion: 5 });
     expect(entwurfAktuell()).toBe(null);
+  });
+});
+
+describe("lot L — (a') Frist 0 (R4 du lot L : borne 0–30 comme le serveur)", () => {
+  it("reçue telle quelle : champ 0–30 à 0, diff 2 → 0, rejouée ; Übernehmen = 1 appel avec wert 0", async () => {
+    const { p, el, r } = await empfangen(L_FRIST0());
+    const feld = attr(r, "data-regel-zahl", "frist")[0];
+    expect([feld.props.value, feld.props.min, feld.props.max]).toEqual(["0", 0, 30]);
+    expect(r.allesText()).toContain("Frist (Werktage, 0–30)");
+    expect(attr(r, "data-regel-ergebnis", "frist").length).toBe(1);
+    expect(r.allesText()).toContain("Frist · Schritt 1 (Baustelle): 2 → 0 Werktage");
+    expect(r.allesText()).toContain("Median gemessen: 0 Werktage · 8 Fälle · letzte 30 Tage");
+    await geste(r, "uebernehmen").props.onClick(); zeichnen(el);
+    expect(schreib(p)).toBe(1);
+    expect(p.reglageRepo.anwenden.mock.calls[0][0]).toMatchObject({ entwurf: { art: "frist", ablauf_id: "baustelle", nr: 1, wert: 0, quelle: "lernen" }, ablaufVersion: 5 });
   });
 });
 
@@ -147,6 +164,15 @@ describe("lot L — (c) Träger / QV-2 « Entlastung »", () => {
     expect(p.reglageRepo.anwenden.mock.calls).toHaveLength(1);
     expect(p.reglageRepo.anwenden.mock.calls[0][0].entwurf).toEqual({ art: "traeger", ablauf_id: "baustelle", nr: 1, wert: "sicherung", quelle: "lernen" });
     expect(schreib(p)).toBe(1);
+  });
+  it("R1 (revue M3) : Träger d'une étape Lohn ou Geld — « nicht verfügbar », ni Übernehmen ni écriture", async () => {
+    for (const [ablaufId, wert] of [["lohnlauf", "verwaltung"], ["rechnung", "sicherung"]]) {
+      zuruecksetzen(); _bancEntwurfZuruecksetzen();
+      const { p, r } = await empfangen(entwurfNeu({ art: "traeger", ablaufId, nr: 1, wert, quelle: "entlastung", alt: "x", beleg: { n: 3, median_wt: 2, tage: 30 } }));
+      expect(attr(r, "data-regel-fehler", "nicht-verfuegbar").map((k) => r.text(k))).toEqual([REJEU_TEXT.traeger_schutz]);
+      expect(geste(r, "uebernehmen")).toBeUndefined();
+      expect(schreib(p)).toBe(0);
+    }
   });
   it("QV-2 : quelle « entlastung » dite ; Verwerfen = 0 appel, brouillon vidé ; Übernehmen porte quelle « entlastung »", async () => {
     let { p, el, r } = await empfangen(QV2_TRAEGER());

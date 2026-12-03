@@ -18,6 +18,7 @@ $inv$;
 drop function if exists public.netz_reglage_versionen();
 drop function if exists public.netz_reglage_zurueck(int, text);
 drop function if exists public.netz_reglage_anwenden(jsonb, text, int, jsonb);
+drop function if exists public.netz_reglage_schutz(text, int);
 drop function if exists public.netz_reglage_schreiben(public.tagesbericht_ablaeufe, int, jsonb);
 drop function if exists public.netz_reglage_schritt(jsonb, int);
 drop function if exists public.netz_reglage_grund(text);

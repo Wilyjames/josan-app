@@ -20,9 +20,10 @@ import NetzRegelTest from "../components/NetzRegelTest.jsx";
 import NetzCockpit from "../components/NetzCockpit.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { _bancNetzClientSetzen } from "../netzVorschlaege.js";
-import { STANDARD } from "../../../lib/zwilling/reglerSimulation.js";
+import { STANDARD, rejoue } from "../../../lib/zwilling/reglerSimulation.js";
+import { zwillingRechnen, _rechnerCacheLeeren, _rechnerCacheGroesse } from "../../zwillingRechner/rejeuRechner.js";
 import { entwurfNeu, entwurfOeffnen, entwurfAktuell, _bancEntwurfZuruecksetzen } from "../zwillingEntwurf.js";
-import { aenderungAus, rejeuVergleich, vergleichZeilen, lastZeilen, REJEU_TEXT } from "../rejeuReglage.js";
+import { aenderungAus, rejeuVergleich, rejeuPlan, rejeuErgebnis, verlaufBasis, vergleichZeilen, lastZeilen, REJEU_TEXT } from "../rejeuReglage.js";
 import { REJEU_REGLAGE_SCHALTER, zwillingRejeuReglageAn, rejeuReglageDarf, _bancReglageClientSetzen } from "../rejeuReglageDienst.js";
 import { LEITUNG, VERSIONEN, ECHT, KARTE_NETZ, JETZT } from "./_netz-cockpit-daten.js";
 
@@ -54,11 +55,28 @@ describe("① le rejeu (pur, invented data)", () => {
     expect(r.gesten.geaendert).toBe(4);
     expect(r.ueberfaelligEnde).toEqual({ alt: 4, neu: 0 });
     expect(vergleichZeilen(r).map((z) => z.text)).toContain("Verspätungen vermieden: 4 · neu entstanden: 0");
-    // l'étape 1 : fermée le 10.11, ouverte le 05.11 — Frist 0 → échéance 05.11 : en retard
-    const k = vergleich({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 2 });
-    expect(k.verspaetung.betroffen).toBe(1);
+    // l'étape 1 : ouverte le jeu. 05.11, fermée le mar. 10.11 ; son échéance au serveur (12.11) n'est PAS lue (R3, revue M3) :
+    // « avant » est recalculé par le jumeau avec la Frist du modèle (0 → 05.11 : en retard), comme « après »
+    const k = vergleich({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 2 });   // 2 → lun. 09.11 : encore en retard
+    expect(k.verspaetung).toEqual({ betroffen: 1, alt: 1, neu: 1, vermieden: 0, entstanden: 0 });
+    expect(vergleich({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 5 }).verspaetung).toMatchObject({ alt: 1, neu: 0, vermieden: 1 });   // 5 → 12.11
+    // même calcul des deux côtés : une Frist égale à celle du modèle ne change rien (le serveur disait 12.11, le modèle 0)
     const k0 = rejeuVergleich(V, { ...aenderungAus({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 2 }, V), wert: 0 });
-    expect(k0.verspaetung).toMatchObject({ alt: 0, neu: 1, entstanden: 1, vermieden: 0 });
+    expect(k0.verspaetung).toMatchObject({ alt: 1, neu: 1, entstanden: 0, vermieden: 0 });
+    expect(k0.gesten.geaendert).toBe(0);
+    // plus courte : retard créé sur l'étape fermée à temps (modèle à 5)
+    const V5 = { ...V, ablaeufe: V.ablaeufe.map((x) => ({ ...x, schritte: x.schritte.map((s) => (s.nr === 1 ? { ...s, frist_werktage: 5 } : s)) })) };
+    expect(rejeuVergleich(V5, aenderungAus({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 2 }, V5)).verspaetung).toMatchObject({ alt: 0, neu: 1, entstanden: 1, vermieden: 0 });
+  });
+  it("R3 : « avant » et « après » viennent du même calcul — verlaufBasis recalcule l'échéance de chaque étape de l'Ablauf", () => {
+    const b = verlaufBasis(V, "arbeitsunfall");
+    expect(b.vorgaenge.find((x) => x.nr === 1).frist).toBe("2026-11-05");   // serveur : 12.11
+    expect(b.vorgaenge.filter((x) => x.nr === 2).map((x) => x.frist)).toEqual(Array(4).fill("2026-11-06"));
+    expect(V.vorgaenge.find((x) => x.nr === 1).frist).toBe("2026-11-12");   // l'original n'est pas touché
+    const plan = rejeuPlan(V, aenderungAus({ art: "frist", ablaufId: "arbeitsunfall", nr: 2, wert: 20 }, V));
+    expect(plan.alt.verlauf.vorgaenge.map((x) => x.frist)).toEqual(b.vorgaenge.map((x) => x.frist));
+    expect(plan.schluessel).toMatch(/^ablauf:arbeitsunfall\|/);
+    expect(rejeuPlan(V, aenderungAus({ art: "stufe", ablaufId: "arbeitsunfall", nr: null, wert: 3 }, V)).schluessel).toBe(plan.schluessel);   // UNE passe « avant » par Ablauf
   });
   it("Träger : la charge passe d'une fonction à l'autre ; l'étape devient « geändert » (≤ 1 jusqu'au classement)", () => {
     const r = vergleich({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" });
@@ -122,7 +140,7 @@ describe("② la carte", () => {
     expect(r.allesText()).toContain("Median gemessen: 5 Werktage · 4 Fälle · letzte 28 Tage");
     expect(attr(r, "data-regel-zahl", "frist")[0].props.value).toBe("20");
     const vorher = alleRufe(p);
-    geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+    await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
     expect(alleRufe(p)).toBe(vorher);   // Simulieren : rien lu, rien écrit
     expect(attr(r, "data-regel-ergebnis", "frist").length).toBe(1);
     expect(attr(r, "data-regel-zeile", "vermieden").map((k) => r.text(k))).toEqual(["Verspätungen vermieden: 4 · neu entstanden: 0"]);
@@ -144,7 +162,7 @@ describe("② la carte", () => {
     entwurfOeffnen(entwurfNeu({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung", alt: "verwaltung", quelle: "entlastung" }));
     let r = await m.neu();
     const lesen = alleRufe(p);
-    geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+    await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
     expect(r.allesText()).toContain("Träger · Schritt 2 (Arbeitsunfall): Verwaltung → Einsatzleitung");
     expect(r.allesText()).toContain(REJEU_TEXT.neu_einstufen);
     geste(r, "verwerfen").props.onClick(); r = zeichnen(m.el);
@@ -162,7 +180,7 @@ describe("② la carte", () => {
     attr(r, "data-regel-wahl", "art")[0].props.onChange({ target: { value: "stufe" } }); r = zeichnen(m.el);
     attr(r, "data-regel-wahl", "nr")[0].props.onChange({ target: { value: "" } }); r = zeichnen(m.el);
     attr(r, "data-regel-wahl", "wert")[0].props.onChange({ target: { value: "3" } }); r = zeichnen(m.el);
-    geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+    await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
     expect(schreibRufe(p)).toBe(0);
     expect(attr(r, "data-regel-ergebnis", "stufe").length).toBe(1);
     attr(r, "data-regel-grund")[0].props.onChange({ target: { value: "Test Stufe" } }); r = zeichnen(m.el);
@@ -182,7 +200,7 @@ describe("② la carte", () => {
     expect(p.reglageRepo.zurueck.mock.calls).toEqual([[{ version: 2, grund: "Zurückgesetzt (Version 2)" }]]);
     expect(schreibRufe(p)).toBe(1);
     attr(r, "data-regel-zahl", "frist")[0].props.onChange({ target: { value: "5" } }); r = zeichnen(m.el);
-    geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+    await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
     attr(r, "data-regel-grund")[0].props.onChange({ target: { value: "x" } }); r = zeichnen(m.el);
     expect(geste(r, "uebernehmen").props.disabled).toBe(true);
   });
@@ -204,7 +222,7 @@ describe("② la carte", () => {
       const m = await montiert(p);
       entwurfOeffnen(entwurfNeu({ art: "frist", ablaufId: "arbeitsunfall", nr: 2, wert: 20, quelle: "lernen", beleg: { n: 4, median_wt: 5 } }));
       let r = await m.neu();
-      geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+      await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
       await geste(r, "uebernehmen").props.onClick(); r = await m.neu();
       expect(r.allesText()).toContain(text);
       if (code === "42501") { expect(attr(r, "data-regel-gesperrt").length).toBe(1); expect(geste(r, "uebernehmen")).toBeUndefined(); }
@@ -219,7 +237,7 @@ describe("② la carte", () => {
     expect(attr(r, "data-regel-nicht-verfuegbar", "schwelle").length).toBe(1);
     entwurfOeffnen(entwurfNeu({ art: "eskalation", ablaufId: "arbeitsunfall", nr: 2, wert: ["erinnerung"], quelle: "lernen" }));
     r = await m.neu();
-    geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+    await geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
     expect(attr(r, "data-regel-fehler", "gleich").length).toBe(1);
     expect(geste(r, "uebernehmen")).toBeUndefined();
     expect(schreibRufe(p)).toBe(0);
@@ -272,5 +290,87 @@ describe("④ la clé", () => {
     }
     expect(rejeuReglageDarf("chefin")).toBe(true);
     for (const d of ["verwaltung", "lohn", "einsatzleiter", "teamleiter", "qm", null, undefined, "x"]) expect(rejeuReglageDarf(d), String(d)).toBe(false);
+  });
+});
+
+describe("⑤ R2 (revue M3) : le jumeau hors du fil principal, « avant » en cache, annulable", () => {
+  const plan = () => rejeuPlan(V, aenderungAus({ art: "frist", ablaufId: "arbeitsunfall", nr: 2, wert: 20 }, V));
+  const jobs = (pl) => [{ verlauf: pl.alt.verlauf, einstellung: pl.alt.einstellung, stichtag: pl.stichtag, takt: pl.takt, schluessel: pl.schluessel },
+    { verlauf: pl.neu.verlauf, einstellung: pl.neu.einstellung, stichtag: pl.stichtag, takt: pl.takt }];
+  // un Worker de banc : rejoue dans une tâche suivante, comme un vrai (le message est cloné)
+  const fake = () => {
+    const welt = { neu: 0, posts: 0, tot: 0 };
+    globalThis.Worker = class {
+      constructor(url, o) { welt.neu += 1; welt.url = String(url); welt.typ = o && o.type; this.tot = false; }
+      postMessage(d) {
+        welt.posts += 1; const m = structuredClone(d);
+        setTimeout(() => { if (this.tot) return; const r = rejoue(m.verlauf, m.einstellung, { stichtag: m.stichtag, takt: m.takt });
+          this.onmessage({ data: structuredClone({ id: m.id, ok: true, summe: r.summe, aktionen: r.aktionen }) }); }, 0);
+      }
+      terminate() { this.tot = true; welt.tot += 1; }
+    };
+    return welt;
+  };
+  beforeEach(() => { _rechnerCacheLeeren(); });
+  afterEach(() => { delete globalThis.Worker; _rechnerCacheLeeren(); });
+
+  it("Worker : même résultat que le calcul d'un tenant ; UNE passe « avant » par Ablauf (cache) ; le Worker meurt à la fin", async () => {
+    const welt = fake();
+    const pl = plan();
+    const schritte = [];
+    const [ra, rn] = await zwillingRechnen(jobs(pl), { fortschritt: (f, g) => schritte.push(`${f}/${g}`) }).ergebnis;
+    expect(rejeuErgebnis(pl, ra, rn)).toEqual(rejeuVergleich(V, pl.a));
+    expect(schritte).toEqual(["1/2", "2/2"]);
+    expect(welt).toMatchObject({ neu: 1, posts: 2, tot: 1, typ: "module" });
+    expect(welt.url).toMatch(/rejeuRechner\.worker\.js/);
+    // une autre Änderung du même Ablauf : « avant » vient du cache, une seule passe
+    const pl2 = rejeuPlan(V, aenderungAus({ art: "stufe", ablaufId: "arbeitsunfall", nr: null, wert: 3 }, V));
+    await zwillingRechnen(jobs(pl2)).ergebnis;
+    expect(welt.posts).toBe(3);
+    expect(_rechnerCacheGroesse()).toBe(1);
+  });
+  it("abbrechen (Verwerfen) : le Worker est tué, la promesse rejette { abgebrochen }, rien en cache", async () => {
+    const welt = fake();
+    const l = zwillingRechnen(jobs(plan()));
+    l.abbrechen();
+    await expect(l.ergebnis).rejects.toMatchObject({ abgebrochen: true });
+    expect(welt.tot).toBe(1);
+    expect(_rechnerCacheGroesse()).toBe(0);
+  });
+  it("sans Worker (Node) : le même calcul sur le fil, une passe par tâche", async () => {
+    const pl = plan();
+    const [ra, rn] = await zwillingRechnen(jobs(pl)).ergebnis;
+    expect(rejeuErgebnis(pl, ra, rn)).toEqual(rejeuVergleich(V, pl.a));
+  });
+  it("la carte : pendant le calcul, « Simuliere … » + Verwerfen ; Verwerfen annule (aucun résultat, aucun appel)", async () => {
+    const p = repos();
+    const m = await montiert(p);
+    expect(entwurfOeffnen(entwurfNeu({ art: "frist", ablaufId: "arbeitsunfall", nr: 2, wert: 20, quelle: "lernen", beleg: { n: 4, median_wt: 5 } }))).toBe(true);
+    let r = await m.neu();
+    const vorher = alleRufe(p);
+    const laeuft = geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
+    expect(geste(r, "simulieren").props.disabled).toBe(true);
+    expect(r.allesText()).toContain("Simuliere … 0/2");
+    expect(attr(r, "data-regel-laeuft").length).toBe(1);
+    geste(r, "verwerfen").props.onClick(); r = zeichnen(m.el);
+    expect(attr(r, "data-regel-laeuft").length).toBe(0);
+    await laeuft; await ruhe(); r = zeichnen(m.el);
+    expect(attr(r, "data-regel-ergebnis").length).toBe(0);
+    expect(r.allesText()).toContain(REJEU_TEXT.verworfen);
+    expect(geste(r, "simulieren").props.disabled).toBe(false);
+    expect(alleRufe(p)).toBe(vorher);
+  });
+});
+
+describe("⑥ R1 (revue M3) : Träger d'une étape Lohn / Geld — refusé dès le client (le serveur refuse aussi : 22023)", () => {
+  it("paie, geld, non classé, mot de la paie ou de l'argent dans la fonction : « nicht verfügbar » ; étape libre : jouée", () => {
+    const mit = (schutz) => ({ ...V, schutz: { ...V.schutz, "schritt:arbeitsunfall#2": schutz } });
+    for (const s of ["paie", "geld"]) expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(s)), s)
+      .toMatchObject({ nichtVerfuegbar: true, fehler: REJEU_TEXT.traeger_schutz });
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit("neu"))).toMatchObject({ nichtVerfuegbar: true, fehler: REJEU_TEXT.traeger_neu });
+    const lohnF = { ...V, ablaeufe: V.ablaeufe.map((x) => ({ ...x, schritte: x.schritte.map((s) => (s.nr === 2 ? { ...s, funktion_id: "lohnbuero" } : s)) })) };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, lohnF)).toMatchObject({ nichtVerfuegbar: true });
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "zahlungsstelle" }, V)).toMatchObject({ nichtVerfuegbar: true });
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, V)).toMatchObject({ art: "traeger", eigen: true });
   });
 });
