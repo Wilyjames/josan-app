@@ -117,3 +117,8 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 ## Complément propriétaire 03.12 (10) : QR code, uniquement LN Offenbach (variante Büro)
 « Ajoute le QR code uniquement pour LN de Offenbach. »
 → Variante Büro seulement : petit QR (≈ 18 mm) dans la marge basse, hors cadre, + le numéro en clair dessous. Contenu = identifiant technique du LN et sa version (ex. JOSAN-LN:<id>:v<n>), AUCUNE donnée personnelle, aucune URL publique. Sert au rattachement automatique du retour signé (upload/Postfach, et plus tard la lecture des mails). Standard Infrago : inchangé, md5 épinglés.
+
+## Précision M3 03.12 sur (8)/(9) après enquête M9
+- Le formulaire InfraGO n'a que 3 colonnes matériel : GSM-R, EG, Sh2 (WGH/EB → Bemerkungen, clause 238). « Colonnes 5 » de (8) était faux.
+- Report existant conservé (matériel du jour sur la ligne Sakra du jour). Pas de champ « porteur ».
+- Sous plan:sakra_gsmr_auto_1203 : chaque ligne Sakra porte GSM-R = 1 sur le LN ; au planning, une ligne mat auto GSMR par Sakra et par jour (total GSMR ≥ nombre de Sakra ; jamais de retrait d'une ligne manuelle).
