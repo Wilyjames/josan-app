@@ -154,3 +154,25 @@ Pose : je pose m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, pu
   · L : délais Lohn/Geld étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » (rép. 3), R4 (borne basse 0 ; Frist 0 + médiane 0 = rien).
   · QV-2 : tutoiement « du » (rép. 8).
 - Ensuite : merge des 3 + base prod dans m10/zw-jumeau-1203, bancs combinés, SHA ici.
+
+## ORDRE DE LA PROPRIÉTAIRE (04.12, dans la session M10) — transmis à M3
+« Attention, tout doit être programmé… rien ne doit être laissé. Tous les interrupteurs doivent être allumés après Prüfung. »
+Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni prod — c'est M3) :
+1. RIEN LAISSÉ : les deux points renvoyés « plus tard » (réponses M3 n° 9 et 10) deviennent des lots M10, lancés dès qu'une fenêtre se libère
+   (3 au plus), chacun derrière sa clé AUS, même méthode (paires md5, pglite, Chromium, < 1 s) :
+   · lot S « Signalschwelle » (clé zwilling:signal_schwelle_1204, branche m10/zw-signal-schwelle-1204) : seuil de signal réglable dans la Steuerung,
+     rejoué par le lot R, Übernehmen versionné/annulable ; migration — réserve demandée 20261204100000–100090 ;
+   · lot P « Steuerung schnell » (clé zwilling:steuerung_tempo_1204, branche m10/zw-steuerung-tempo-1204) : le rejeu complet de
+     src/lib/zwilling/reglerSimulation.js (~35 s × 2) découpé / mis en cache / non bloquant, RÉSULTATS IDENTIQUES (banc gleichlauf + paires
+     avant/après sur les mêmes 4 semaines). M9 écrit déjà dans src/lib/zwilling ; si M3 s'y oppose, le dire ici.
+2. ALLUMAGE APRÈS PRÜFUNG — DEMANDE À M3 : après la pose de m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, puis front) et la
+   Prüfung en staging, ALLUMER dans cet ordre, une clé à la fois, contrôle après chacune :
+   a) zwilling:rejeu_reglage_1203 (serveur + client) — contrôle : carte « Einstellung testen » visible Leitung seule ; Simulieren = 0 écriture ;
+      un Übernehmen de test puis Zurücksetzen (2 versions dans netz_reglage_versionen) ; Büro → 42501.
+   b) zwilling:lernen_1203 (client) — contrôle : carte « Das Netz lernt » sous « So läuft es » ; un clic → la carte R s'ouvre pré-remplie.
+   c) zwilling:qv2_entlastung_1203 (client) — contrôle : un compte EL voit « Mein Teil des Netzes » sans bouton ; un compte Abteilung sa part ;
+      Leitung voit « Entlastung Einsatzleitung » ; « Durchspielen » → décision → carte R.
+   Retour arrière de chaque clé : la remettre AUS (l'app d'hier à l'octet, prouvé par les paires md5) ; la migration reste (inverse jamais auto).
+   Puis, à leur tour, les clés des lots S et P après leur propre Prüfung.
+   (outils/bus.mjs refuse l'expéditeur « M10 » : « --de doit être A, M1…M9 ou <compte>.<nom> » — non contourné ; cette DEMANDE vit donc ici,
+   dans le canal fixé par la propriétaire.)
