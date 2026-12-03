@@ -692,7 +692,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         //  quels. C'est la même règle que S32 (lib/kontenFehler.js) : un
         //  corps seul ne sépare pas « non » de « pas maintenant ».
         // ============================================================
-        if (invErr) {
+        if (invErr) { if (msFehlgeschlagen(invErr)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
           const roh = String(invErr.message || "");
           const status = (invErr as { status?: number }).status || 0;
           const istLimit = status === 429 || /rate limit|too many/i.test(roh);
@@ -853,7 +853,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         return json({ error: "Dieses Konto ist bereits aktiv — eine Einladung erneut zu senden ändert nichts.", grund: "schon_aktiv" }, 409);
       const { error: rErr, ms: rMs } = await einladungOderSupabase(admin, "recovery", "einladung", email, redirectTo, () => admin.auth.resetPasswordForEmail(email,
         redirectTo ? { redirectTo } : undefined));
-      if (rErr) {
+      if (rErr) { if (msFehlgeschlagen(rErr)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
         const roh = String(rErr.message || "");
         const status = (rErr as { status?: number }).status || 0;
         console.error("admin-accounts: reinvite abgelehnt", status, roh);   // T23 : le texte brut reste au journal
@@ -1002,7 +1002,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!normalizedEmail) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
       if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       const { error, ms: pMs } = await einladungOderSupabase(admin, "recovery", "passwort", normalizedEmail, redirectTo, () => admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined));
-      if (error) {
+      if (error) { if (msFehlgeschlagen(error)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
         console.error("admin-accounts: resetPassword/mail", String(error.message || ""));   // T23
         return json({ error: "Die E-Mail zum Zurücksetzen wurde nicht verschickt — bitte später erneut versuchen (Details im Server-Protokoll).",
           grund: "unbekannt" }, 400);
@@ -1207,4 +1207,11 @@ async function einladungOderSupabase(admin: any, typ: "invite" | "recovery", art
     protokoll: (code: string) => console.error("admin-accounts: ms-versand", code) });   // code Graph assaini seulement
   if (r && r.ms && r.data && !r.error) MS_ZUGESTELLT.add(r.data);
   return r;
+}
+
+// OF-3 (M3) : un échec Graph sur le chemin Microsoft ne repasse JAMAIS en silence par Supabase/Brevo — l'erreur se voit.
+// deno-lint-ignore no-explicit-any
+function msFehlgeschlagen(e: any): boolean { return !!e && e.quelle === "ms_versand"; }
+function msFehlerAntwort(): Response {
+  return json({ error: "Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen", grund: "ms_versand" }, 502);
 }

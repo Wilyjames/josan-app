@@ -27,4 +27,11 @@ describe("admin-accounts sous auth:einladung_ms_1203", () => {
     expect(src).not.toMatch(/action_link/);
     expect((teil.match(/console\./g) || []).length).toBe(1);
   });
+  it("échec Graph (M3) : réponse claire 502, jamais de repli sur Supabase/Brevo, sur les trois chemins", () => {
+    expect(src).toContain('if (invErr) { if (msFehlgeschlagen(invErr)) return msFehlerAntwort();');
+    expect(src).toContain('if (rErr) { if (msFehlgeschlagen(rErr)) return msFehlerAntwort();');
+    expect(src).toContain('if (error) { if (msFehlgeschlagen(error)) return msFehlerAntwort();');
+    expect(src).toContain('return json({ error: "Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen", grund: "ms_versand" }, 502);');
+    expect(src).toContain('return !!e && e.quelle === "ms_versand";');
+  });
 });

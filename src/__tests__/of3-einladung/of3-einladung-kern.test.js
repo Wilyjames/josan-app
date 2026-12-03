@@ -91,9 +91,10 @@ describe("einladungOderHeute (le pas d'admin-accounts)", () => {
     expect(protokoll).not.toHaveBeenCalled();
   });
   it("AN, Graph refuse : erreur assainie (code seul au journal), jamais le lien", async () => {
-    const g = graphFake(403); const protokoll = vi.fn();
-    const r = await E.einladungOderHeute({ admin: adminFake(), env: ENV, typ: "recovery", art: "passwort", email: "a@example.com", heute: vi.fn(), fetchFn: g.f, protokoll });
-    expect(r).toEqual({ data: null, error: { message: "ms_versand 403:ErrorAccessDenied", status: 502 }, ms: true });
+    const g = graphFake(403); const protokoll = vi.fn(); const heuteNie = vi.fn();
+    const r = await E.einladungOderHeute({ admin: adminFake(), env: ENV, typ: "recovery", art: "passwort", email: "a@example.com", heute: heuteNie, fetchFn: g.f, protokoll });
+    expect(r).toEqual({ data: null, error: { message: "ms_versand 403:ErrorAccessDenied", status: 502, quelle: "ms_versand" }, ms: true });
+    expect(heuteNie).not.toHaveBeenCalled();   // M3 : pas de repli silencieux sur Supabase/Brevo
     expect(protokoll.mock.calls).toEqual([["403:ErrorAccessDenied"]]);
     expect(g.log.find((x) => x.url.endsWith("/sendMail")).body.message.subject).toBe("Passwort zurücksetzen — Josan Cockpit");
   });

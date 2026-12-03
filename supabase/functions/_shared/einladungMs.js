@@ -12,6 +12,7 @@ import { graphBereit, graphToken, graphSendMail } from "./graph.js";
 import { EINLADUNG_HTML, PASSWORT_HTML } from "./einladungVorlagen.gen.js";
 
 export const EINLADUNG_SCHALTER = "auth:einladung_ms_1203";
+export const MS_FEHLER_TEXT = "Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen";
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 /** Le modèle d'une sorte d'e-mail : « einladung » (invite.html) ou « passwort » (reset-password.html). */
@@ -57,6 +58,7 @@ export async function einladungMsSenden({ art, link, an, absender, env, fetchFn 
 /** Le pas complet pour admin-accounts (injecté : admin = client service, heute = l'appel Supabase d'hier).
  *  Clé ≠ "an", secrets absents, Absender pas prêt, ou toute erreur de lecture → `heute()` tel quel (+ ms:false).
  *  Sinon generateLink (invite | recovery) → modèle → Graph. Rend { data, error, ms } (forme de l'appel d'hier).
+ *  Échec Graph : JAMAIS de repli silencieux sur Supabase/Brevo — error.quelle = "ms_versand" (M3 : l'erreur doit se voir).
  *  `protokoll(code)` ne reçoit que le code Graph assaini. Le lien ne sort jamais de cette fonction. */
 export async function einladungOderHeute({ admin, env, typ, art, email, redirectTo, heute, fetchFn, protokoll = () => {} }) {
   let weg = { weg: "supabase" };
@@ -78,7 +80,7 @@ export async function einladungOderHeute({ admin, env, typ, art, email, redirect
   const r = await einladungMsSenden({ art, link: actionLink, an: email, absender: weg.absender, env, fetchFn });
   if (!r.ok) {
     protokoll(r.fehler);
-    return { data: null, error: { message: `ms_versand ${r.fehler}`, status: r.klasse === "voruebergehend" ? 503 : 502 }, ms: true };
+    return { data: null, error: { message: `ms_versand ${r.fehler}`, status: r.klasse === "voruebergehend" ? 503 : 502, quelle: "ms_versand" }, ms: true };
   }
   return { data: { user: link.user }, error: null, ms: true };
 }
