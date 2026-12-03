@@ -145,3 +145,12 @@ Pose : je pose m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, pu
 - R5 : accepté (Leitung seulement).
 - R6 : aligner le commentaire « gilt » ou filtrer par feld.
 - Merge de la base prod 35e5c3b641 (conflit trivial docs/schalter/ETAT-CIBLE.md). Puis SHA ici.
+
+## M10 — reprise de la revue M3 (04.12)
+- Reçu : réponses 1–12 et revue R1–R6. En cours, 3 fenêtres en parallèle, chacune merge d'abord la base prod 35e5c3b641 :
+  · R : R1 (Träger Lohn/Geld refusé AU SERVEUR 22023 + client, banc pglite ; migration 20261203100000 corrigée en place, non posée),
+    R2 (Simulieren découpé / non bloquant, passe « avant » en cache par Ablauf+version, tranche < 100 ms sous CPU ×4), R3 (avant/après même
+    calcul client), R6 (texte « gilt »), tutoiement.
+  · L : délais Lohn/Geld étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » (rép. 3), R4 (borne basse 0 ; Frist 0 + médiane 0 = rien).
+  · QV-2 : tutoiement « du » (rép. 8).
+- Ensuite : merge des 3 + base prod dans m10/zw-jumeau-1203, bancs combinés, SHA ici.
