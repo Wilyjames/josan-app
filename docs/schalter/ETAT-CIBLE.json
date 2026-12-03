@@ -2592,6 +2592,16 @@
    "fiche": "docs/schalter/lexoffice-schluessel-app-1202.md",
    "migration": "20261202000700_lexoffice_schluessel_app.sql",
    "bemerkung": "02.12 (M9, lot lexoffice-schluessel-app, demande de la propriétaire via M3 : saisir la clé API Lexoffice dans l'app) : AUS (clé absente) = lexoffice_schluessel_setzen / _status / _loeschen répondent 55000 avant toute lecture ; lexoffice_api_schluessel_lesen (service_role seul) rend null : la fonction de bord lexoffice-tankbeleg reste sur LEXOFFICE_API_KEY de l'Edge, sinon en mode TROCKEN (comportement d'hier). AN = GF / Administrator (sonder.vollzugriff, 42501 sinon) posent la clé au Vault (secret « lexoffice_api_schluessel », écriture seule ; rendu : gesetzt, 4 derniers caractères, date) ou la vident (la ligne du Vault reste) ; la fonction (kern 2026-12-02.5) l'utilise quand l'env est vide — l'env garde la priorité. Clé client jumelle : la même (lexofficeSchluesselAn, ETAT-CIBLE.md). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projekte:nachtrag_motiv_server_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projekte-nachtrag-motiv-server-1203.md",
+   "migration": "20261203004200_nachtrag_motiv_server.sql",
+   "bemerkung": "03.12 (M11, NACHTRAG-MODELL-1203, revue M3 point 8) : AUS (clé absente) = trg_18f ne fait rien. AN = sur state:nachtraege / demo:state:nachtraege, un Nachtrag qui DEVIENT abgelehnt ou storniert (tout chemin) exige une dernière ligne de verlauf avec notiz non vide, sinon 23514 ; statut inchangé, service, valeur illisible : non jugés. Inventaire du code (M3, 03.12) : le seul écrivain de statut (projekteRepository.nachtragStatus) pose la notiz, ses appelants l'exigent. Inverse : refuse 55000 sous la clé, retire trg_18f et ses 2 fonctions. RESTE AUS jusqu'au GO M3 (après vérification qu'aucun ancien chemin n'écrit ces statuts sans motif)."
   }
  ]
 }
