@@ -11,7 +11,7 @@ import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
 import * as K from "../../../../supabase/functions/ln-mail/kern.js";
-import { lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
+import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -147,6 +147,16 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
           </select>
         </div>
       </div>
+      {scope === "*" && einladungMsAn() && <div className="lnv-raster" style={{ marginTop: 12 }} data-anker="ln-versand.einladung-absender">
+        <div>
+          <span className="lbl">{tt("Absender für Einladungen")}</span>
+          <select className="inp" disabled={!darf || laeuft} value={aktuell.einladung_absender || ""} onChange={(e) => schreiben(() => einstellungenSpeichern("*", { einladung_absender: e.target.value || null }), "Gespeichert.")}>
+            <option value="">{tt("— Standard (Supabase) —")}</option>
+            {aktive.filter((a) => a.testmail_status === "ok").map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
+          </select>
+          <small>{tt("Einladungen, erneute Einladungen und Passwort-Links gehen von dieser Adresse über Microsoft. Ohne Auswahl oder ohne Testmail: wie bisher.")}</small>
+        </div>
+      </div>}
       <div className="hint">{tt("Automatischer Versand: von der zuständigen Adresse; ist sie abwesend oder ohne Testmail, von der Vertretung. Manueller Versand: von Ihrer Adresse, wenn sie in der Liste steht. Microsoft muss jede Adresse für die App freigeben.")}</div>
     </div>
   );

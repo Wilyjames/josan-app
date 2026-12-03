@@ -15,6 +15,16 @@ export function lnMailAn() {
   try { return schalterAn(LN_MAIL_SCHALTER) === true; } catch { return false; }
 }
 
+/** OF-3 : la clé auth:einladung_ms_1203 (invitations par Microsoft) — AUS par défaut. */
+export const EINLADUNG_MS_SCHALTER = "auth:einladung_ms_1203";
+let ERZWUNGEN_EINLADUNG;
+/** Test seulement. */
+export function einladungMsSetzen(an) { ERZWUNGEN_EINLADUNG = an == null ? undefined : !!an; }
+export function einladungMsAn() {
+  if (ERZWUNGEN_EINLADUNG !== undefined) return ERZWUNGEN_EINLADUNG;
+  try { return schalterAn(EINLADUNG_MS_SCHALTER) === true; } catch { return false; }
+}
+
 let sbLaden = null;
 async function sb() {
   if (!sbLaden) sbLaden = import("../../../supabase.js").then((m) => m.supabase, (e) => { sbLaden = null; throw e; });
