@@ -178,7 +178,7 @@ function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
   const [vorschau, setVorschau] = useState(null);
   const basisB = scope === "*" ? K.STANDARD_BETREFF : global.betreff || K.STANDARD_BETREFF;
   const basisT = scope === "*" ? K.STANDARD_TEXT : global.text || K.STANDARD_TEXT;
-  const einfuegen = (v) => { const t = `{${v}}`; if (feld === "betreff") setBetreff((b) => (b || basisB) + t); else setText((x) => (x || basisT) + t); };
+  const einfuegen = (v) => { const t = `{${v}}`; if (feld === "betreff") setBetreff((b) => ((b || basisB) + t).slice(0, 300)); else setText((x) => ((x || basisT) + t).slice(0, K.TEXT_MAX)); };
   const echteVorschau = async () => {
     if (scope === "*") return;
     setVorschau({ laedt: true });
@@ -189,9 +189,10 @@ function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
   return (
     <div>
       <span className="lbl">{tt("Betreff")}</span>
-      <input className="inp" disabled={!darf} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => setBetreff(e.target.value)} />
+      <input className="inp" disabled={!darf} maxLength={300} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => setBetreff(e.target.value)} />
       <span className="lbl">{tt("Text")}</span>
-      <textarea className="inp" rows={8} disabled={!darf} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => setText(e.target.value)} />
+      <textarea className="inp" rows={8} disabled={!darf} maxLength={K.TEXT_MAX} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => setText(e.target.value.slice(0, K.TEXT_MAX))} />
+      <small className={text.length > K.TEXT_MAX - 200 ? "lnv-fehler" : ""}>{text.length} / {K.TEXT_MAX}</small>
       {darf && <div className="lnv-vars" aria-label={tt("Variablen einfügen")}>{K.VARIABLEN.map((v) => <button key={v} className="btn-ghost sm" onClick={() => einfuegen(v)}>{`{${v}}`}</button>)}</div>}
       <div className="hint">{tt("Variablen werden beim Versand gefüllt. Keine Personennamen. Der Betreff erhält immer die LN-Nummern, z. B. [LN F-2026-0001]. Leer = Standard.")}</div>
       <span className="lbl">{tt("Vorschau")}</span>
@@ -201,7 +202,7 @@ function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
         {scope !== "*" && <button className="btn-ghost sm" onClick={echteVorschau}>{tt("Vorschau mit echtem LN")}</button>}
       </div>
       {vorschau && (vorschau.laedt ? <div className="hint">{tt("Wird geladen …")}</div>
-        : vorschau.vorschau ? <div className="lnv-vorschau"><strong>{vorschau.vorschau.betreff}</strong>{"\n\n"}{vorschau.vorschau.text}</div>
+        : vorschau.vorschau ? <div className="lnv-vorschau"><strong>{vorschau.vorschau.betreff}</strong>{"\n\n"}{vorschau.vorschau.text}{Array.isArray(vorschau.abgewiesen) && vorschau.abgewiesen.length ? `\n\n${tt("Nicht versendet (A-Nummer mehrdeutig oder andere Variante):")} ${vorschau.abgewiesen.map((x) => x.nummer || x.id).join(", ")}` : ""}</div>
         : <div className="hint">{vorschau.meldung || tt("Keine Vorschau möglich.")}</div>)}
     </div>
   );
@@ -318,7 +319,7 @@ function Ruecklauf({ e, darf, onOk, onWeg, lns }) {
   const wahl = [...new Map(lns.map((l) => [l.dok_id, l])).values()];
   return (
     <div className="lnv-zeile" data-anker="ln-versand.ruecklauf">
-      <div className="lnv-haupt"><div>{e.anhang_name}</div><small>{de(e.empfangen_am)}{e.status === "zuordnen" ? ` · ${tt("Zuordnen")}` : ""}</small></div>
+      <div className="lnv-haupt"><div>{e.anhang_name}</div><small>{de(e.empfangen_am)}{e.status === "zuordnen" ? ` · ${tt("Zuordnen")}` : ""}</small>{e.absender_unbekannt && <> <span className="lnv-chip lnv-warn">{tt("Absender unbekannt")}</span></>}</div>
       <select className="inp" style={{ width: "auto", flex: "1 1 160px" }} disabled={!darf} value={dok} onChange={(x) => setDok(x.target.value)} aria-label={tt("LN zuordnen")}>
         <option value="">{tt("— LN wählen —")}</option>
         {wahl.map((l) => <option key={l.dok_id} value={l.dok_id}>{l.nummer || l.dok_id}</option>)}

@@ -21,11 +21,20 @@ erneut und wirft 22023, sonst kein Versand. Papier-LN (`LNW-PAPIER`) nie.
   Journal/Rückläufe nur Dienst (RPC). Job pg_cron `ln-mail` Minute 3,13,23,33,43,53.
 - Edge Function `supabase/functions/ln-mail` (`index.ts` + reiner Kern `kern.js`): JWT + Recht am Server
   (`hat_recht_fuer`), Aktionen `faellig` (nur Dienst-Schlüssel, vom Tic), `vorschau`, `senden`, `erneut`, `testmail`,
-  `eingang`. Graph client credentials: Entwurf → Anhänge einzeln (< 3 MB) → send (liefert conversationId und
-  internetMessageId für die Rückläufe; `sendMail` allein liefert keine Kennung). Rückläufe: Posteingang jeder
-  Absender-Adresse mit Testmail OK, nur Antworten mit bekannter conversationId oder `[LN …]` im Betreff, nur
-  PDF-Dateianhänge → Vorschlag oder « Zuordnen »; die Übernahme in den LN (`dokumentAblage.rueckgabe`) und
-  « Unterschrift Bauüberwacher vorhanden ✓ » macht ein Mensch.
+  `eingang`. `faellig` mit Benutzer-JWT → 403. Graph client credentials, NUR `POST /users/{absender}/sendMail`
+  (Mail.Send; Entwürfe bräuchten Mail.ReadWrite, nicht erteilt). Jede Sendung trägt eine Marke `josan-ln-v<id>`
+  (erweiterte Eigenschaft `JosanLnMarke`, filterbar) und den Kopf `x-josan-ln: <LN:Version,…>`. Danach werden
+  conversationId / internetMessageId in « Gesendete Elemente » über die Marke gelesen (sofort, sonst beim nächsten Tic).
+  Keine Doppelsendung: vor JEDER Wiederholung wird die Marke (oder die bekannte internetMessageId) in « Gesendete
+  Elemente » gesucht — gefunden = « gesendet », Suche unmöglich = nichts geht raus. Eine Sendung, die > 15 min
+  « laeuft », wird « fehler » (Glocke) und nur so wiederholt. Unmittelbar vor `sendMail` prüft der Server die Freigabe
+  jedes LN erneut (`ln_mail_freigabe_pruefen`). Über 2,9 MB Base64 → mehrere Nachrichten « (Teil k/n) », je markiert.
+  Text ≤ 8000 Zeichen (Client und Server). Rückläufe: Posteingang jeder Absender-Adresse mit Testmail OK, Cursor je
+  Postfach (rückt nur bis zur letzten vollständig gelesenen Nachricht vor), Paginierung `@odata.nextLink` (≤ 20 Seiten,
+  nur graph.microsoft.com), nur Antworten mit bekannter conversationId oder `[LN …]` im Betreff, höchstens 5
+  PDF-Dateianhänge je Nachricht, je ≤ 10 MB → Vorschlag oder « Zuordnen »; « Absender unbekannt », wenn der Absender
+  keiner der ursprünglichen Empfänger ist (SHA-256 der Adressen, kein Klartext gespeichert; kein Block). Die Übernahme
+  in den LN (`dokumentAblage.rueckgabe`) und « Unterschrift Bauüberwacher vorhanden ✓ » macht ein Mensch.
 - Bildschirm `src/modules/projekte/lnVersand/LnVersandSchirm.jsx` (Bereich « LN-Versand (E-Mail) » in Projekte &
   Nachträge, nur unter AN und mit dem Recht), Badge `LnVersandBadge.jsx` (für die LN-Ansicht, Einbau durch M9).
 
@@ -43,11 +52,12 @@ erneut und wirft 22023, sonst kein Versand. Papier-LN (`LNW-PAPIER`) nie.
   `ln_mail_fehlt` (LN der Periode noch nicht freigegeben), `ln_mail_fehler` (Versand fehlgeschlagen),
   `ln_mail_erinnerung` (kein unterschriebener Rücklauf nach N Werktagen, Standard 5), `ln_mail_nachholen`.
 - Mail.Read: nur Postfächer der Absender-Liste mit Testmail OK, nur Nachrichten NACH dem ersten Versand dieses Postfachs,
-  nur Antworten mit bekannter conversationId oder `[LN …]`; nur PDF-Dateianhänge, je ≤ 10 MB, höchstens 10 je Nachricht;
+  nur Antworten mit bekannter conversationId oder `[LN …]`; nur PDF-Dateianhänge, je ≤ 10 MB, höchstens 5 je Nachricht;
   Ablehnungen gezählt im Protokoll (`abgelehnt: {typ, zu_gross, zu_viele}`). Gespeichert: PDF, LN-Nummern, Datum, Postfach,
   conversationId — kein Mailtext, keine Absenderadresse des Kunden.
-- LN ↔ Projekt: das von OF-1 auf den LN gesetzte Projekt (`lnProjekt`, Name mit M9 abzustimmen) gilt; ohne es Rückfall
-  auf die A-Nummer(n) des Projekts.
+- LN ↔ Projekt: `rec.lnProjekt` (von OF-1 bei der Büro-Vorbereitung gesetzt, Variante `infrago_buero`) gilt. Ohne es
+  Rückfall auf die A-Nummer NUR, wenn sie zu genau einem Büro-Projekt gehört; sonst ausdrücklich abgewiesen
+  (`anr_mehrdeutig`, in Vorschau und Protokoll). `rec.lnSchicht` (06/14/22) ist nur Information.
 
 ## Gesten der Koordination (staging zuerst, dann prod; Werte nie in Chat/Bus/Repo)
 1. Migration `20261203001200_ln_mail.sql` posieren. Prüfen: `select public.ln_mail_ticken();` → `aus`.

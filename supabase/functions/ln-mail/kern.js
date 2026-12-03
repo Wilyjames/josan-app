@@ -18,13 +18,20 @@
 //   · les erreurs : texte ASSAINI (statut + code court), jamais un secret, jamais une adresse, jamais un nom.
 // ============================================================
 
-export const FUNKTION_VERSION = "ln-mail 2026-12-03.1";
+export const FUNKTION_VERSION = "ln-mail 2026-12-03.3";   // revue M3 : /sendMail + marque, pas de brouillon (Mail.ReadWrite non accordé)
 export const SCHALTER = "ln:mail_ms_1203";
 export const GRAPH_BASIS = "https://graph.microsoft.com/v1.0";
 export const LOGIN_BASIS = "https://login.microsoftonline.com";
 export const ZEITZONE = "Europe/Berlin";
-/** Graph : une pièce jointe ajoutée par POST …/attachments doit rester sous 3 Mo. */
-export const ANHANG_MAX_BYTES = 3 * 1024 * 1024;
+/** Graph /sendMail : une requête JSON reste sous 4 Mo. Pièces regroupées en parties de ≤ 2,9 Mo de base64 ; un PDF
+ *  seul au-delà ne peut pas partir par /sendMail (il faudrait une session d'upload, donc Mail.ReadWrite). */
+export const TEIL_MAX_B64 = 2_900_000;
+export const ANHANG_MAX_BYTES = Math.floor(TEIL_MAX_B64 * 3 / 4);
+/** Le texte d'un envoi (standard ou ponctuel) : 8000 caractères au plus (client ET serveur). */
+export const TEXT_MAX = 8000;
+/** La propriété étendue MAPI qui porte la marque d'un envoi (filtrable dans « Gesendete Elemente »). */
+export const MARKE_PROP = "String {6f1c3b2e-9a4d-4c1b-8e2f-0a7d5c3b1e94} Name JosanLnMarke";
+export const MARKE_KOPF = "x-josan-ln";
 export const ZEITLIMIT_MS = 20_000;
 export const VARIABLEN = Object.freeze(["Baustelle", "A-Nummer", "Projekt", "Zeitraum", "KW", "Firma"]);
 export const STANDARD_BETREFF = "Leistungsnachweise {Projekt} · {Zeitraum}";
@@ -246,32 +253,97 @@ export async function graphToken(env, fetchFn) {
 
 const rcpt = (l) => (Array.isArray(l) ? l : []).map((a) => ({ emailAddress: { address: a } }));
 
-/** Un envoi : brouillon → pièces (une par une, < 3 Mo) → send. Rend { ok, message_id, internet_message_id,
- *  conversation_id } ou { ok:false, fehler, klasse, schritt }. Le brouillon n'est créé qu'une fois. */
-export async function graphSenden({ token, absender, betreff, text, empfaenger, anhaenge, fetchFn }) {
-  const basis = `${GRAPH_BASIS}/users/${encodeURIComponent(absender)}`;
-  const kopf = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
-  const d = await mitZeit(fetchFn, `${basis}/messages`, { method: "POST", headers: kopf, body: JSON.stringify({
-    subject: betreff, body: { contentType: "Text", content: text },
-    toRecipients: rcpt(empfaenger.an), ccRecipients: rcpt(empfaenger.cc), bccRecipients: rcpt(empfaenger.bcc) }) });
-  if (!d.ok || !d.body || !d.body.id) return { ok: false, schritt: "entwurf", fehler: fehlerText(d.status, graphCode(d.body)), klasse: fehlerKlasse(d.status) };
-  const id = d.body.id;
+/** Les parties d'un envoi : pièces dans l'ordre, ≤ TEIL_MAX_B64 de base64 par partie. Une pièce seule trop grande → null. */
+export function anhangTeile(anhaenge, max = TEIL_MAX_B64) {
+  const teile = []; let cur = []; let n = 0;
   for (const a of Array.isArray(anhaenge) ? anhaenge : []) {
-    const r = await mitZeit(fetchFn, `${basis}/messages/${encodeURIComponent(id)}/attachments`, { method: "POST", headers: kopf,
-      body: JSON.stringify({ "@odata.type": "#microsoft.graph.fileAttachment", name: a.name, contentType: "application/pdf", contentBytes: a.base64 }) });
-    if (!r.ok) return { ok: false, schritt: "anhang", fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status), message_id: id };
+    const l = String(a.base64 || "").length;
+    if (l > max) return null;
+    if (cur.length && n + l > max) { teile.push(cur); cur = []; n = 0; }
+    cur.push(a); n += l;
   }
-  const s = await mitZeit(fetchFn, `${basis}/messages/${encodeURIComponent(id)}/send`, { method: "POST", headers: kopf });
-  if (!s.ok) return { ok: false, schritt: "senden", fehler: fehlerText(s.status, graphCode(s.body)), klasse: fehlerKlasse(s.status), message_id: id };
-  return { ok: true, message_id: id, internet_message_id: txt(d.body.internetMessageId) || null, conversation_id: txt(d.body.conversationId) || null };
+  if (cur.length || !teile.length) teile.push(cur);
+  return teile;
+}
+/** La marque d'une partie : « josan-ln-v<id> » (une partie) ou « josan-ln-v<id>-t<k> ». */
+export function teilMarke(marke, k, n) { return n > 1 ? `${marke}-t${k}` : marke; }
+
+/** UN message par /sendMail (permission Mail.Send seule), marqué par l'en-tête x-josan-ln (LN:version …) et la propriété
+ *  étendue (la marque, filtrable). Rend { ok } ou { ok:false, fehler, klasse } ; aucun id (Graph répond 202 sans corps). */
+export async function graphSendMail({ token, absender, betreff, text, empfaenger, anhaenge, marke, kopf = "", fetchFn }) {
+  const message = { subject: betreff, body: { contentType: "Text", content: text },
+    toRecipients: rcpt(empfaenger.an), ccRecipients: rcpt(empfaenger.cc), bccRecipients: rcpt(empfaenger.bcc),
+    attachments: (Array.isArray(anhaenge) ? anhaenge : []).map((a) => ({ "@odata.type": "#microsoft.graph.fileAttachment",
+      name: a.name, contentType: "application/pdf", contentBytes: a.base64 })) };
+  if (marke) {
+    message.singleValueExtendedProperties = [{ id: MARKE_PROP, value: marke }];
+    message.internetMessageHeaders = [{ name: MARKE_KOPF, value: (kopf || marke).slice(0, 900) }];
+  }
+  const r = await mitZeit(fetchFn, `${GRAPH_BASIS}/users/${encodeURIComponent(absender)}/sendMail`, { method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ message, saveToSentItems: true }) });
+  return r.ok ? { ok: true } : { ok: false, fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status) };
 }
 
-/** Le Testmail : un message court de l'adresse à elle-même (aucune pièce). { ok } ou { ok:false, fehler, klasse }. */
+/** Cherche dans « Gesendete Elemente » le message portant la marque (ou cet internetMessageId).
+ *  { ok:true, gefunden: { message_id, internet_message_id, conversation_id } | null } ou { ok:false, fehler }. */
+export async function graphGesendetFinden({ token, absender, marke, internetMessageId = null, fetchFn }) {
+  const filter = internetMessageId
+    ? `internetMessageId eq '${String(internetMessageId).replace(/'/g, "''")}'`
+    : `singleValueExtendedProperties/Any(ep: ep/id eq '${MARKE_PROP}' and ep/value eq '${String(marke).replace(/'/g, "''")}')`;
+  const q = new URLSearchParams({ $filter: filter, $select: "id,internetMessageId,conversationId", $top: "1" });
+  const r = await mitZeit(fetchFn, `${GRAPH_BASIS}/users/${encodeURIComponent(absender)}/mailFolders/sentitems/messages?${q}`,
+    { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+  if (!r.ok || !r.body) return { ok: false, fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status) };
+  const m = Array.isArray(r.body.value) ? r.body.value[0] : null;
+  return { ok: true, gefunden: m ? { message_id: txt(m.id) || null, internet_message_id: txt(m.internetMessageId) || null, conversation_id: txt(m.conversationId) || null } : null };
+}
+
+/** UN ENVOI, de bout en bout (revue M3 n°3 et n°5) :
+ *  ① reprise (wieder) : AVANT tout, chaque partie est cherchée dans « Gesendete Elemente » (marque, ou internetMessageId
+ *    connu) — trouvée = déjà partie, jamais renvoyée ; recherche impossible = on n'envoie PAS (on réessaiera) ;
+ *  ② `pruefen()` (la règle d'or rejugée au serveur) JUSTE AVANT le premier /sendMail ; false = rien ne part ;
+ *  ③ les parties manquantes partent, marquées ; ④ les ids sont relus par la marque (3 essais), sinon plus tard.
+ *  → { ok:true, message_id?, internet_message_id?, conversation_id?, wiedergefunden? } ou { ok:false, fehler, klasse, … } */
+export async function versandAusfuehren({ token, fetchFn, absender, betreff, text, empfaenger, anhaenge, marke, kopf = "",
+  wieder = false, internetMessageId = null, pruefen = null, warten = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
+  const teile = anhangTeile(anhaenge);
+  if (!teile) return { ok: false, fehler: "anhang_zu_gross", klasse: "dauerhaft" };
+  const n = teile.length;
+  const schon = new Array(n).fill(false);
+  let ids = null;
+  if (wieder) {
+    for (let k = 0; k < n; k += 1) {
+      const f = await graphGesendetFinden({ token, absender, marke: teilMarke(marke, k + 1, n), internetMessageId: k === 0 ? internetMessageId : null, fetchFn });
+      if (!f.ok) return { ok: false, fehler: f.fehler, klasse: "voruebergehend", schritt: "suche" };
+      if (f.gefunden) { schon[k] = true; if (k === 0) ids = f.gefunden; }
+    }
+    if (schon.every(Boolean)) return { ok: true, wiedergefunden: true, ...(ids || {}) };
+  }
+  if (typeof pruefen === "function" && !(await pruefen())) return { ok: false, fehler: "nicht_mehr_freigegeben", klasse: "dauerhaft", abgebrochen: true };
+  for (let k = 0; k < n; k += 1) {
+    if (schon[k]) continue;
+    const r = await graphSendMail({ token, absender, fetchFn, empfaenger, anhaenge: teile[k], marke: teilMarke(marke, k + 1, n), kopf,
+      betreff: n > 1 ? `${betreff} (Teil ${k + 1}/${n})` : betreff, text });
+    if (!r.ok) return { ok: false, fehler: r.fehler, klasse: r.klasse, schritt: "senden", teil: k + 1, teile: n };
+  }
+  for (let i = 0; i < 3 && !ids; i += 1) {
+    const f = await graphGesendetFinden({ token, absender, marke: teilMarke(marke, 1, n), fetchFn });
+    if (f.ok && f.gefunden) ids = f.gefunden; else if (i < 2) await warten(1500);
+  }
+  return { ok: true, teile: n, ...(ids || {}) };
+}
+
+/** Le Testmail : un message court de l'adresse à elle-même par /sendMail (aucune pièce). { ok } ou { ok:false, fehler, klasse }. */
 export async function graphTestmail({ token, absender, fetchFn }) {
-  const r = await graphSenden({ token, absender, fetchFn, betreff: "Josan · Testmail LN-Versand",
+  return graphSendMail({ token, absender, fetchFn, betreff: "Josan · Testmail LN-Versand",
     text: "Diese Nachricht prüft, ob die App von dieser Adresse senden darf. Keine Antwort nötig.",
     empfaenger: { an: [absender], cc: [], bcc: [] }, anhaenge: [] });
-  return r.ok ? { ok: true } : { ok: false, fehler: r.fehler, klasse: r.klasse };
+}
+
+/** Empreinte sha-256 (hex) d'une adresse e-mail (minuscules) — Web Crypto (Deno, Node ≥ 19). */
+export async function adresseHash(a) {
+  const d = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt(a).toLowerCase()));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /** Le PDF d'un file:<id> ({ name, type, data: "data:application/pdf;base64,…" ou base64 nu }) → base64 + octets. */
@@ -308,11 +380,11 @@ export function rueckmeldungPruefen(nachricht, bekannteKonversationen, parseFn) 
   const viaKonv = !!conv && (bekannteKonversationen instanceof Set ? bekannteKonversationen.has(conv) : false);
   return { treffer: viaKonv || nummern.length > 0, via: viaKonv ? "konversation" : nummern.length ? "betreff" : null, nummern, conversation_id: conv || null };
 }
-/** Retours : PDF seulement, ≤ 10 Mo chacun, au plus 10 par message (ordre M3 03.12). */
+/** Retours : PDF seulement, ≤ 10 Mo chacun, au plus 5 par message (revue M3 03.12 n°7). */
 export const EINGANG_MAX_BYTES = 10 * 1024 * 1024;
-export const EINGANG_MAX_ANZAHL = 10;
+export const EINGANG_MAX_ANZAHL = 5;
 /** Les pièces d'un message reçu : { behalten, abgelehnt: { typ, zu_gross, zu_viele } } (refus comptés pour le journal,
- *  jamais nommés). Gardé = fileAttachment, PDF (type ou extension), contenu présent, ≤ max, dans les `anzahl` premiers. */
+ *  jamais nommés). Gardé = fileAttachment, PDF (type ou extension), contenu présent, ≤ max, dans les `anzahl` premiers (5). */
 export function pdfAnhaengeAuswahl(anhaenge, { max = EINGANG_MAX_BYTES, anzahl = EINGANG_MAX_ANZAHL } = {}) {
   const abgelehnt = { typ: 0, zu_gross: 0, zu_viele: 0 };
   const behalten = [];
@@ -340,14 +412,21 @@ export function anhangZuordnen(anhang, { nummern = [], versandLns = [] } = {}) {
   if (versandLns.length === 1) return { ln_id: versandLns[0].id, via: "versand" };
   return null;
 }
-/** Lecture d'une boîte : messages reçus depuis `seit` avec pièce. { ok, nachrichten } ou { ok:false, fehler }. */
-export async function graphPosteingang({ token, postfach, seit, fetchFn }) {
+/** Lecture d'une boîte : messages reçus depuis `seit` avec pièce, pagination @odata.nextLink (au plus `seiten` pages).
+ *  { ok, nachrichten, vollstaendig } ou { ok:false, fehler }. `from` est lu pour la marque « Absender unbekannt », jamais stocké. */
+export async function graphPosteingang({ token, postfach, seit, fetchFn, seiten = 20 }) {
   const q = new URLSearchParams({ $filter: `receivedDateTime ge ${seit} and hasAttachments eq true`,
-    $select: "id,subject,conversationId,receivedDateTime,internetMessageId", $top: "50", $orderby: "receivedDateTime asc" });
-  const r = await mitZeit(fetchFn, `${GRAPH_BASIS}/users/${encodeURIComponent(postfach)}/mailFolders/inbox/messages?${q}`,
-    { method: "GET", headers: { Authorization: `Bearer ${token}` } });
-  if (!r.ok || !r.body) return { ok: false, fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status) };
-  return { ok: true, nachrichten: Array.isArray(r.body.value) ? r.body.value : [] };
+    $select: "id,subject,conversationId,receivedDateTime,from", $top: "50", $orderby: "receivedDateTime asc" });
+  let url = `${GRAPH_BASIS}/users/${encodeURIComponent(postfach)}/mailFolders/inbox/messages?${q}`;
+  const nachrichten = [];
+  for (let i = 0; i < seiten && url; i += 1) {
+    const r = await mitZeit(fetchFn, url, { method: "GET", headers: { Authorization: `Bearer ${token}` } });
+    if (!r.ok || !r.body) return { ok: false, fehler: fehlerText(r.status, graphCode(r.body)), klasse: fehlerKlasse(r.status) };
+    if (Array.isArray(r.body.value)) nachrichten.push(...r.body.value);
+    const next = txt(r.body["@odata.nextLink"]);
+    url = next.startsWith(GRAPH_BASIS + "/") ? next : "";
+  }
+  return { ok: true, nachrichten, vollstaendig: !url };
 }
 export async function graphAnhaenge({ token, postfach, messageId, fetchFn }) {
   const r = await mitZeit(fetchFn, `${GRAPH_BASIS}/users/${encodeURIComponent(postfach)}/messages/${encodeURIComponent(messageId)}/attachments`,
@@ -384,19 +463,29 @@ export function erinnerungFaellig(gesendetAm, jetzt, tage = 5) {
   if (!gesendetAm) return false;
   return werktageZwischen(berlin(gesendetAm).datum, berlin(jetzt).datum) >= (Number(tage) || 5);
 }
-/** Un LN appartient-il au projet ? Le projet posé sur le LN par la préparation Büro (OF-1, M9) fait foi ; sans lui,
- *  repli sur l'A-Nummer du projet (anrs). */
-export function lnGehoertZuProjekt(ln, projekt) {
-  if (!ln || !projekt) return false;
-  if (txt(ln.projekt)) return txt(ln.projekt) === txt(projekt.key);
-  const anrs = (Array.isArray(projekt.anrs) ? projekt.anrs : []).map((a) => txt(a).toLowerCase()).filter(Boolean);
-  return anrs.includes(txt(ln.anr).toLowerCase());
+/** Un LN appartient-il au projet ? (revue M3 n°8, réponse M9) Le projet posé sur le LN par la préparation Büro (OF-1 :
+ *  rec.lnProjekt, variante « infrago_buero ») fait foi. Sans lui, repli sur l'A-Nummer SEULEMENT si elle n'appartient
+ *  qu'à UN projet Büro ; partagée → refus explicite « anr_mehrdeutig ».
+ *  → { ja: boolean, grund: "projekt" | "anr" | "anderes_projekt" | "variante" | "anr_mehrdeutig" | "kein_bezug" } */
+export function lnGehoertZuProjekt(ln, projekt, bueroProjekte = [projekt]) {
+  if (!ln || !projekt) return { ja: false, grund: "kein_bezug" };
+  if (txt(ln.projekt)) {
+    if (txt(ln.projekt) !== txt(projekt.key)) return { ja: false, grund: "anderes_projekt" };
+    if (txt(ln.variante) && txt(ln.variante) !== "infrago_buero") return { ja: false, grund: "variante" };
+    return { ja: true, grund: "projekt" };
+  }
+  const anr = txt(ln.anr).toLowerCase();
+  const hat = (p) => (Array.isArray(p && p.anrs) ? p.anrs : []).map((a) => txt(a).toLowerCase()).includes(anr);
+  if (!anr || !hat(projekt)) return { ja: false, grund: "kein_bezug" };
+  const n = (Array.isArray(bueroProjekte) ? bueroProjekte : []).filter(hat).length;
+  return n > 1 ? { ja: false, grund: "anr_mehrdeutig" } : { ja: true, grund: "anr" };
 }
 
 // ---------------------------------------------------------------- un envoi de projet (orchestration pure)
 /** Prépare l'envoi d'un projet pour une période. Rien de réseau ici.
  *  { ok:true, auftrag:{ absender, empfaenger, betreff, text, lns, schluessel } } ou { ok:false, grund }. */
 export function versandVorbereiten({ projekt, global, absender, lns, periode, ich = null, firma = "", nummer = {}, textOverride = null }) {
+  if (textOverride != null && String(textOverride).length > TEXT_MAX) return { ok: false, grund: "text_zu_lang", abgelehnt: [] };
   const { senden, abgelehnt } = nurFreigegeben(lns);
   if (!senden.length) return { ok: false, grund: abgelehnt.length ? "nicht_freigegeben" : "nichts", abgelehnt };
   const einst = (projekt && projekt.einstellungen) || {};

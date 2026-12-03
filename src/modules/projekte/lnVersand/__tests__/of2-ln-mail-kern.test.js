@@ -110,28 +110,32 @@ describe("Microsoft Graph (simulé)", () => {
     expect(r).toEqual({ ok: false, fehler: "nicht_eingerichtet" });
     expect(n).toBe(0);
   });
-  it("jeton, brouillon, pièces une par une, send ; ids rendus ; l'erreur est assainie", async () => {
+  it("/sendMail seul (Mail.Send) : marque en propriété étendue + en-tête x-josan-ln ; ids relus dans « Gesendete Elemente »", async () => {
     const appels = [];
     const f = async (url, init) => {
-      appels.push([init.method, url.replace(/\?.*$/, "")]);
+      appels.push({ m: init.method, u: url, body: typeof init.body === "string" && init.body.startsWith("{") ? JSON.parse(init.body) : null });
       if (url.includes("/oauth2/")) return antwort(200, { access_token: "tok" });
-      if (url.endsWith("/messages")) return antwort(201, { id: "m1", conversationId: "conv1", internetMessageId: "<x@example.com>" });
-      if (url.endsWith("/attachments")) return antwort(201, { id: "a" });
-      if (url.endsWith("/send")) return antwort(202, null);
+      if (url.endsWith("/sendMail")) return antwort(202, null);
+      if (url.includes("/mailFolders/sentitems/messages")) return antwort(200, { value: [{ id: "m1", conversationId: "conv1", internetMessageId: "<x@example.com>" }] });
       return antwort(500, null);
     };
     const t = await K.graphToken(ENV, f);
     expect(t).toEqual({ ok: true, token: "tok" });
-    const r = await K.graphSenden({ token: "tok", absender: "z1@example.com", betreff: "B", text: "T",
-      empfaenger: { an: ["bau@example.com"], cc: [], bcc: [] }, anhaenge: [{ name: "F-2026-0001.pdf", base64: "JVBERi0=" }, { name: "F-2026-0002.pdf", base64: "JVBERi0=" }], fetchFn: f });
-    expect(r).toEqual({ ok: true, message_id: "m1", internet_message_id: "<x@example.com>", conversation_id: "conv1" });
-    expect(appels.map((a) => a[1].replace("https://graph.microsoft.com/v1.0", ""))).toEqual([
-      "https://login.microsoftonline.com/t/oauth2/v2.0/token",
-      "/users/z1%40example.com/messages", "/users/z1%40example.com/messages/m1/attachments",
-      "/users/z1%40example.com/messages/m1/attachments", "/users/z1%40example.com/messages/m1/send"]);
+    const r = await K.versandAusfuehren({ token: "tok", absender: "z1@example.com", betreff: "B", text: "T", marke: "josan-ln-v7", kopf: "d1:1,d2:1",
+      empfaenger: { an: ["bau@example.com"], cc: [], bcc: [] }, anhaenge: [{ name: "F-2026-0001.pdf", base64: "JVBERi0=" }, { name: "F-2026-0002.pdf", base64: "JVBERi0=" }], fetchFn: f, warten: async () => {} });
+    expect(r).toEqual({ ok: true, teile: 1, message_id: "m1", internet_message_id: "<x@example.com>", conversation_id: "conv1" });
+    const send = appels.find((x) => x.u.endsWith("/sendMail"));
+    expect(send.u).toBe("https://graph.microsoft.com/v1.0/users/z1%40example.com/sendMail");
+    expect(send.body.saveToSentItems).toBe(true);
+    expect(send.body.message.singleValueExtendedProperties).toEqual([{ id: K.MARKE_PROP, value: "josan-ln-v7" }]);
+    expect(send.body.message.internetMessageHeaders).toEqual([{ name: "x-josan-ln", value: "d1:1,d2:1" }]);
+    expect(send.body.message.attachments.map((x) => x.name)).toEqual(["F-2026-0001.pdf", "F-2026-0002.pdf"]);
+    expect(appels.some((x) => /\/messages$|\/send$|\/attachments$/.test(x.u))).toBe(false);   // aucun brouillon (Mail.ReadWrite non accordé)
+    expect(decodeURIComponent(appels.find((x) => x.u.includes("sentitems")).u.replace(/\+/g, " "))).toContain("ep/value eq 'josan-ln-v7'");
     const refus = await K.graphTestmail({ token: "tok", absender: "z9@example.com", fetchFn: async () => antwort(403, { error: { code: "ErrorAccessDenied", message: "secret z9@example.com" } }) });
     expect(refus).toEqual({ ok: false, fehler: "403:ErrorAccessDenied", klasse: "berechtigung" });
   });
+
   it("PDF d'un file:<id> : dataURL PDF seulement", () => {
     expect(K.pdfAusDatei({ data: "data:application/pdf;base64,JVBERi0=" })).toEqual({ base64: "JVBERi0=", bytes: 5 });
     expect(K.pdfAusDatei({ data: "data:image/png;base64,iVBO" })).toBeNull();
@@ -194,12 +198,16 @@ describe("suite M3 03.12 : rattrapage, cloches, Mail.Read", () => {
     expect(K.erinnerungFaellig("2026-12-14T07:00:00Z", new Date("2026-12-21T07:00:00Z"), 5)).toBe(true);
     expect(K.erinnerungFaellig(null, new Date(), 5)).toBe(false);
   });
-  it("LN ↔ projet : le projet posé par OF-1 fait foi, sinon A-Nummer", () => {
-    const p = { key: "p1", anrs: ["G011513011"] };
-    expect(K.lnGehoertZuProjekt({ projekt: "p1", anr: "X" }, p)).toBe(true);
-    expect(K.lnGehoertZuProjekt({ projekt: "p2", anr: "G011513011" }, p)).toBe(false);
-    expect(K.lnGehoertZuProjekt({ anr: "g011513011 " }, p)).toBe(true);
+  it("LN ↔ projet (revue n°8) : lnProjekt d'OF-1 fait foi ; repli A-Nummer seulement si unique parmi les projets Büro", () => {
+    const p1 = { key: "p1", anrs: ["G011513011"] }; const p2 = { key: "p2", anrs: ["G011513011", "G2"] }; const p3 = { key: "p3", anrs: ["G3"] };
+    expect(K.lnGehoertZuProjekt({ projekt: "p1", anr: "X", variante: "infrago_buero" }, p1, [p1, p2])).toEqual({ ja: true, grund: "projekt" });
+    expect(K.lnGehoertZuProjekt({ projekt: "p2", anr: "G011513011" }, p1, [p1, p2])).toEqual({ ja: false, grund: "anderes_projekt" });
+    expect(K.lnGehoertZuProjekt({ projekt: "p1", variante: "standard" }, p1, [p1])).toEqual({ ja: false, grund: "variante" });
+    expect(K.lnGehoertZuProjekt({ anr: "g3 " }, p3, [p1, p2, p3])).toEqual({ ja: true, grund: "anr" });
+    expect(K.lnGehoertZuProjekt({ anr: "G011513011" }, p1, [p1, p2, p3])).toEqual({ ja: false, grund: "anr_mehrdeutig" });
+    expect(K.lnGehoertZuProjekt({ anr: "G9" }, p1, [p1])).toEqual({ ja: false, grund: "kein_bezug" });
   });
+
   it("clé de période → premier jour", () => {
     expect(K.periodeTagAusSchluessel("2026-W48")).toBe("2026-11-23");
     expect(K.periodeTagAusSchluessel("2026-W01")).toBe("2025-12-29");
@@ -207,11 +215,84 @@ describe("suite M3 03.12 : rattrapage, cloches, Mail.Read", () => {
     expect(K.periodeTagAusSchluessel("2026-12-13")).toBe("2026-12-13");
     expect(K.periodeTagAusSchluessel("kaputt")).toBeNull();
   });
-  it("pièces reçues : PDF ≤ 10 Mo, 10 au plus, refus comptés", () => {
+  it("pièces reçues (revue n°7) : PDF ≤ 10 Mo, 5 au plus, refus comptés", () => {
     const pdf = (i, size = 100) => ({ "@odata.type": "#microsoft.graph.fileAttachment", name: `a${i}.pdf`, contentType: "application/pdf", contentBytes: "JVBE", size });
     const r = K.pdfAnhaengeAuswahl([...Array.from({ length: 12 }, (_, i) => pdf(i)), pdf(99, 11 * 1024 * 1024),
       { "@odata.type": "#microsoft.graph.fileAttachment", name: "x.exe", contentType: "application/octet-stream", contentBytes: "TVq", size: 3 }]);
-    expect(r.behalten.length).toBe(10);
-    expect(r.abgelehnt).toEqual({ typ: 1, zu_gross: 1, zu_viele: 2 });
+    expect(r.behalten.length).toBe(5);
+    expect(r.abgelehnt).toEqual({ typ: 1, zu_gross: 1, zu_viele: 7 });
+  });
+});
+
+describe("revue de sécurité M3 (3515ecb02a) : points 1 à 8", () => {
+  const antwort = (status, body) => ({ status, text: async () => (body == null ? "" : JSON.stringify(body)) });
+  const basis = { token: "tok", absender: "z1@example.com", betreff: "B", text: "T", marke: "josan-ln-v9",
+    empfaenger: { an: ["bau@example.com"], cc: [], bcc: [] }, anhaenge: [{ name: "a.pdf", base64: "JVBE" }], warten: async () => {} };
+  const graph = (gesendet) => { const log = []; return { log, f: async (url, init) => {
+    log.push(`${init.method} ${url.split("?")[0].replace("https://graph.microsoft.com/v1.0", "")}`);
+    if (url.includes("sentitems")) return antwort(200, { value: gesendet ? [{ id: "m9", conversationId: "c9", internetMessageId: "<9@example.com>" }] : [] });
+    if (url.endsWith("/sendMail")) return antwort(202, null);
+    return antwort(500, null); } }; };
+  it("n°3 : une reprise dont le message est déjà dans « Gesendete Elemente » n'est PAS renvoyée", async () => {
+    const g = graph(true);
+    const r = await K.versandAusfuehren({ ...basis, wieder: true, fetchFn: g.f, pruefen: async () => true });
+    expect(r).toMatchObject({ ok: true, wiedergefunden: true, conversation_id: "c9" });
+    expect(g.log.filter((x) => x.endsWith("/sendMail"))).toEqual([]);
+  });
+  it("n°3 : reprise non trouvée → renvoi ; recherche impossible → rien ne part", async () => {
+    const g = graph(false);
+    expect((await K.versandAusfuehren({ ...basis, wieder: true, fetchFn: g.f, pruefen: async () => true })).ok).toBe(true);
+    expect(g.log.filter((x) => x.endsWith("/sendMail")).length).toBe(1);
+    const kaputt = []; const f = async (url) => { kaputt.push(url); return url.includes("sentitems") ? antwort(503, null) : antwort(202, null); };
+    const r = await K.versandAusfuehren({ ...basis, wieder: true, fetchFn: f, pruefen: async () => true });
+    expect(r).toMatchObject({ ok: false, klasse: "voruebergehend", schritt: "suche" });
+    expect(kaputt.some((u) => u.endsWith("/sendMail"))).toBe(false);
+  });
+  it("n°5 : la Freigabe est rejugée JUSTE avant /sendMail ; retirée entre-temps → rien ne part", async () => {
+    const g = graph(false);
+    const r = await K.versandAusfuehren({ ...basis, fetchFn: g.f, pruefen: async () => false });
+    expect(r).toMatchObject({ ok: false, fehler: "nicht_mehr_freigegeben", abgebrochen: true });
+    expect(g.log).toEqual([]);
+  });
+  it("parties : au-delà de 2,9 Mo de base64, plusieurs messages « (Teil k/n) », chacun marqué ; une partie déjà partie n'est pas renvoyée", async () => {
+    const gross = "A".repeat(2_000_000);
+    const anh = [{ name: "a.pdf", base64: gross }, { name: "b.pdf", base64: gross }, { name: "c.pdf", base64: "JVBE" }];
+    expect(K.anhangTeile(anh).map((t) => t.map((x) => x.name))).toEqual([["a.pdf"], ["b.pdf", "c.pdf"]]);
+    expect(K.anhangTeile([{ name: "x.pdf", base64: "A".repeat(3_000_000) }])).toBeNull();
+    const gesendet = []; const marken = [];
+    const f = async (url, init) => {
+      if (url.includes("sentitems")) { const m = decodeURIComponent(url.replace(/\+/g, " ")).match(/ep\/value eq '([^']+)'/); marken.push(m && m[1]);
+        return antwort(200, { value: m && m[1] === "josan-ln-v9-t1" ? [{ id: "m1", conversationId: "c1" }] : [] }); }
+      if (url.endsWith("/sendMail")) { const b = JSON.parse(init.body); gesendet.push([b.message.subject, b.message.singleValueExtendedProperties[0].value]); return antwort(202, null); }
+      return antwort(500, null);
+    };
+    const r = await K.versandAusfuehren({ ...basis, anhaenge: anh, wieder: true, fetchFn: f, pruefen: async () => true });
+    expect(r.ok).toBe(true);
+    expect(gesendet).toEqual([["B (Teil 2/2)", "josan-ln-v9-t2"]]);
+  });
+  it("n°2 : lecture paginée (@odata.nextLink), arrêt propre ; vollstaendig = false si la pagination est coupée", async () => {
+    let n = 0;
+    const f = async () => { n += 1; return antwort(200, { value: [{ id: `m${n}` }], ...(n < 3 ? { "@odata.nextLink": `https://graph.microsoft.com/v1.0/users/x/messages?page=${n + 1}` } : {}) }); };
+    const r = await K.graphPosteingang({ token: "t", postfach: "z1@example.com", seit: "2026-12-01T00:00:00Z", fetchFn: f });
+    expect(r).toMatchObject({ ok: true, vollstaendig: true });
+    expect(r.nachrichten.map((x) => x.id)).toEqual(["m1", "m2", "m3"]);
+    n = 0;
+    const kurz = await K.graphPosteingang({ token: "t", postfach: "z1@example.com", seit: "2026-12-01T00:00:00Z", fetchFn: f, seiten: 2 });
+    expect(kurz).toMatchObject({ ok: true, vollstaendig: false });
+    const fremd = await K.graphPosteingang({ token: "t", postfach: "z", seit: "x", fetchFn: async () => antwort(200, { value: [], "@odata.nextLink": "https://evil.example.com/x" }) });
+    expect(fremd).toMatchObject({ ok: true, vollstaendig: true, nachrichten: [] });
+  });
+  it("n°6 : texte ponctuel > 8000 caractères refusé", () => {
+    const projekt = { key: "p1", name: "P", einstellungen: { zustaendig: "z1@example.com", empfaenger: { an: ["b@example.com"] } } };
+    const r = K.versandVorbereiten({ projekt, absender: [{ adresse: "z1@example.com", testmail_ok: true }], periode: K.periodeFuer("2026-12-14"),
+      lns: [{ id: "d1", freigegeben: true }], textOverride: "x".repeat(8001) });
+    expect(r).toMatchObject({ ok: false, grund: "text_zu_lang" });
+    expect(K.TEXT_MAX).toBe(8000);
+  });
+  it("n°7 : empreinte d'adresse (sha-256, minuscules) pour « Absender unbekannt »", async () => {
+    const h = await K.adresseHash(" Bau@Example.com ");
+    expect(h).toMatch(/^[0-9a-f]{64}$/);
+    expect(h).toBe(await K.adresseHash("bau@example.com"));
+    expect(h).not.toBe(await K.adresseHash("andere@example.com"));
   });
 });

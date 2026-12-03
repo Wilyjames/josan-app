@@ -231,3 +231,81 @@ describe("⑤ suite M3 03.12 : cloches du LN-Management, périodes manquées", (
     });
   });
 });
+
+describe("⑥ revue de sécurité M3 (3515ecb02a)", () => {
+  it("n°3 : chaque envoi reçoit sa marque josan-ln-v<id> ; une reprise rend la boîte, la marque et l'internetMessageId du 1er essai", async () => {
+    await probe(async () => {
+      await schalter(true);
+      const h = "a".repeat(64);
+      const a = (await q(`select public.ln_mail_versand_beginnen('p1', '2026-W50', '2026-12-07', '2026-12-13', 'p1|W50|d1:1', 'termin', null,
+        'z1@example.com', 1, $1::jsonb, null, array[$2, 'pas-un-hash']) r`, [JSON.stringify([D1]), h]))[0].r;
+      expect(a).toMatchObject({ neu: true, marke: `josan-ln-v${a.id}` });
+      expect((await q("select marke, empfaenger_hash from public.ln_mail_versand where id = $1", [a.id]))[0]).toEqual({ marke: `josan-ln-v${a.id}`, empfaenger_hash: [h] });
+      await q("select public.ln_mail_versand_ergebnis($1, false, null, null, null, '0')", [a.id]);
+      const b = (await q(`select public.ln_mail_versand_beginnen('p1', '2026-W50', '2026-12-07', '2026-12-13', 'p1|W50|d1:1', 'termin', null,
+        'z2@example.com', 1, $1::jsonb) r`, [JSON.stringify([D1])]))[0].r;
+      expect(b).toMatchObject({ id: a.id, wieder: true, absender: "z1@example.com", marke: `josan-ln-v${a.id}` });
+    });
+  });
+  it("n°3 : ids relus plus tard, posés une seule fois, seulement sur un envoi « gesendet »", async () => {
+    await probe(async () => {
+      await schalter(true);
+      const a = await beginnen("p1|W50|ids", [D1]);
+      await q("select public.ln_mail_versand_ids_setzen($1, 'm', '<i@example.com>', 'c1')", [a.id]);
+      expect((await q("select conversation_id from public.ln_mail_versand where id = $1", [a.id]))[0].conversation_id).toBeNull();
+      await q("select public.ln_mail_versand_ergebnis($1, true, null, null, null, null)", [a.id]);
+      await q("select public.ln_mail_versand_ids_setzen($1, 'm', '<i@example.com>', 'c1')", [a.id]);
+      await q("select public.ln_mail_versand_ids_setzen($1, 'm2', '<j@example.com>', 'c2')", [a.id]);
+      expect((await q("select conversation_id, internet_message_id from public.ln_mail_versand where id = $1", [a.id]))[0]).toEqual({ conversation_id: "c1", internet_message_id: "<i@example.com>" });
+    });
+  });
+  it("n°4 : « laeuft » depuis plus de 15 min → « fehler / zeitueberschreitung » (ids rendus) ; récent : inchangé", async () => {
+    await probe(async () => {
+      await schalter(true);
+      const alt = await beginnen("p1|W50|alt", [D1]);
+      await q("update public.ln_mail_versand set aktualisiert_am = now() - interval '16 minutes' where id = $1", [alt.id]);
+      const r = await q("select public.ln_mail_haengende_aufraeumen() id");
+      expect(r.map((x) => Number(x.id))).toEqual([Number(alt.id)]);
+      expect((await q("select status, fehler from public.ln_mail_versand where id = $1", [alt.id]))[0]).toEqual({ status: "fehler", fehler: "zeitueberschreitung" });
+      expect(await q("select public.ln_mail_haengende_aufraeumen() id")).toEqual([]);
+    });
+  });
+  it("n°5 : re-vérification juste avant l'envoi — Freigabe retirée entre-temps → false + « fehler / nicht_mehr_freigegeben »", async () => {
+    await probe(async () => {
+      await schalter(true);
+      const a = await beginnen("p1|W50|pruef", [D1]);
+      expect((await q("select public.ln_mail_freigabe_pruefen($1) ok", [a.id]))[0].ok).toBe(true);
+      const zurueck = DOKS.map((d) => (d.id === "d1" ? { ...d, entscheidungen: [...d.entscheidungen, { art: "freigabe_zurueckgenommen", am: "2026-12-09T08:00:00Z", von: "x", version: 1 }] } : d));
+      await q("update public.app_state set value = $1 where key = 'state:dokumente'", [JSON.stringify(zurueck)]);
+      expect((await q("select public.ln_mail_freigabe_pruefen($1) ok", [a.id]))[0].ok).toBe(false);
+      expect((await q("select status, fehler from public.ln_mail_versand where id = $1", [a.id]))[0]).toEqual({ status: "fehler", fehler: "nicht_mehr_freigegeben" });
+      await schalter(false);
+      expect((await q("select public.ln_mail_freigabe_pruefen($1) ok", [a.id]))[0].ok).toBe(false);
+    });
+  });
+  it("n°2 : curseur PAR boîte, qui ne recule jamais ; service seul", async () => {
+    await probe(async () => {
+      const c = (p, t) => q("select public.ln_mail_eingang_seit($1, $2) s", [p, t]).then((r) => r[0].s);
+      expect(await c("z1@example.com", null)).toBeNull();
+      await c("Z1@example.com", "2026-12-08T10:00:00Z");
+      await c("z2@example.com", "2026-12-01T10:00:00Z");
+      await c("z1@example.com", "2026-12-05T10:00:00Z");
+      expect(new Date(await c("z1@example.com", null)).toISOString()).toBe("2026-12-08T10:00:00.000Z");
+      expect(new Date(await c("z2@example.com", null)).toISOString()).toBe("2026-12-01T10:00:00.000Z");
+      expect(await kode("master", () => q("select public.ln_mail_eingang_seit('z1@example.com', null)"))).toBe("42501");
+    });
+  });
+  it("n°7 : « Absender unbekannt » est une marque sur la proposition, sans blocage", async () => {
+    await probe(async () => {
+      await schalter(true);
+      await q("select public.ln_mail_eingang_ablegen('z1@example.com', 'g7', 'F-2026-0001.pdf', 'JVBERi0=', null, '{}', 'd1', 'dateiname', now(), true)");
+      expect((await q("select status, absender_unbekannt from public.ln_mail_eingang where graph_id = 'g7'"))[0]).toEqual({ status: "vorschlag", absender_unbekannt: true });
+    });
+  });
+  it("n°8 : ln_mail_lns rend aussi la variante figée du LN", async () => {
+    await probe(async () => {
+      await q("update public.app_state set value = $1 where key = 'state:dokumente'", [JSON.stringify([{ ...DOKS[0], lnProjekt: "p1", variante: "infrago_buero" }])]);
+      expect(await q("select projekt, variante from public.ln_mail_lns('2026-12-07', '2026-12-13')")).toEqual([{ projekt: "p1", variante: "infrago_buero" }]);
+    });
+  });
+});

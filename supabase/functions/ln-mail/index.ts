@@ -88,10 +88,14 @@ function globalSicht(g: Obj) {
 }
 
 /** Les LN d'un projet pour une période, avec leur état d'envoi. */
-async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj) {
+async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: Obj[], abgewiesen: Obj[] = []) {
   const { data, error } = await sb.rpc("ln_mail_lns", { p_von: periode.von, p_bis: periode.bis });
   if (error) throw error;
-  const rows = (data || []).filter((r: Obj) => K.lnGehoertZuProjekt({ projekt: r.projekt, anr: r.anr }, projekt));
+  const rows = (data || []).filter((r: Obj) => {
+    const z = K.lnGehoertZuProjekt({ projekt: r.projekt, anr: r.anr, variante: r.variante }, projekt, bueroSichten);
+    if (!z.ja && (z.grund === "anr_mehrdeutig" || z.grund === "variante")) abgewiesen.push({ id: r.dok_id, nummer: r.nummer, grund: z.grund });
+    return z.ja;
+  });
   const ids = rows.map((r: Obj) => r.dok_id);
   const { data: vl } = ids.length
     ? await sb.from("ln_mail_versand_ln").select("dok_id,version,erneut,versand_id,ln_mail_versand(status)").in("dok_id", ids)
@@ -103,7 +107,7 @@ async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj) {
     versand_id: reserviert.get(`${r.dok_id}:${r.version}`)?.id || null }));
 }
 
-/** Envoie un lot (règle d'or rejugée par le SQL). */
+/** Envoie un lot (règle d'or rejugée par le SQL à l'ouverture ET juste avant /sendMail ; jamais de double envoi). */
 async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs: Obj[]; periode: Obj; lns: Obj[];
   art: string; grund?: string | null; ich?: string | null; von?: string | null; text?: string | null }) {
   const v = K.versandVorbereiten({ projekt: ctx.projekt, global: ctx.global, absender: ctx.abs, lns: ctx.lns, periode: ctx.periode,
@@ -111,14 +115,18 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   if (!v.ok) return { ok: false, grund: v.grund };
   const a = v.auftrag;
   const schluessel = ctx.art === "erneut" ? `${a.schluessel}|erneut|${Date.now()}` : a.schluessel;
-  const anzahl = a.empfaenger.an.length + a.empfaenger.cc.length + a.empfaenger.bcc.length;
+  const alle = [...a.empfaenger.an, ...a.empfaenger.cc, ...a.empfaenger.bcc];
+  const hashes = await Promise.all(alle.map((x: string) => K.adresseHash(x)));
   const { data: b, error: be } = await sb.rpc("ln_mail_versand_beginnen", { p_projekt_key: ctx.projekt.key,
     p_periode_schluessel: ctx.periode.schluessel, p_von: ctx.periode.von, p_bis: ctx.periode.bis, p_inhalt: schluessel,
-    p_art: ctx.art, p_grund: ctx.grund || null, p_absender: a.absender, p_empfaenger_anzahl: anzahl,
+    p_art: ctx.art, p_grund: ctx.grund || null, p_absender: a.absender, p_empfaenger_anzahl: alle.length,
     p_lns: a.lns.map((l: Obj) => ({ dok_id: l.id, version: l.version, nummer: l.nummer || null, datei_id: l.datei_id })),
-    p_ausgeloest_von: ctx.von || null });
+    p_ausgeloest_von: ctx.von || null, p_empfaenger_hash: hashes });
   if (be) return { ok: false, grund: be.code === "22023" ? "nicht_freigegeben" : be.code === "23505" ? "schon_gesendet" : be.code === "55000" ? "aus" : "db" };
   if (!b.neu) return { ok: true, versand_id: b.id, schon: true, status: b.status };
+  const absender = b.wieder && b.absender ? b.absender : a.absender;   // une reprise part de la MÊME boîte (on y cherche l'envoi)
+  const glocke = (text: string) => sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: "LN-Versand fehlgeschlagen",
+    p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${text}`, p_daten: { versand_id: b.id, projekt: ctx.projekt.key, periode: ctx.periode.schluessel } });
   const fertig = async (ok: boolean, r: Obj) => { await sb.rpc("ln_mail_versand_ergebnis", { p_id: b.id, p_ok: ok,
     p_message_id: r.message_id || null, p_internet_message_id: r.internet_message_id || null,
     p_conversation_id: r.conversation_id || null, p_fehler: r.fehler || null }); };
@@ -127,22 +135,37 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
     const pdf = K.pdfAusDatei(await dateiLaden(sb, l.datei_id));
     if (!pdf || pdf.bytes > K.ANHANG_MAX_BYTES) {
       await fertig(false, { fehler: pdf ? "anhang_zu_gross" : "pdf_fehlt" });
-      await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: "LN-Versand fehlgeschlagen",
-        p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: PDF ${pdf ? "zu groß" : "fehlt"}.`, p_daten: { versand_id: b.id } });
+      await glocke(`PDF ${pdf ? "zu groß" : "fehlt"}.`);
       return { ok: false, grund: "pdf", versand_id: b.id };
     }
     anhaenge.push({ name: K.anhangName(l), base64: pdf.base64 });
   }
   const t = await K.graphToken(env, fetch);
   if (!t.ok) { await fertig(false, { fehler: t.fehler }); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
-  const r = await K.graphSenden({ token: t.token, absender: a.absender, betreff: a.betreff, text: a.text, empfaenger: a.empfaenger, anhaenge, fetchFn: fetch });
+  const r = await K.versandAusfuehren({ token: t.token, fetchFn: fetch, absender, betreff: a.betreff, text: a.text, empfaenger: a.empfaenger,
+    anhaenge, marke: b.marke, kopf: a.lns.map((l: Obj) => `${l.id}:${l.version}`).join(","), wieder: !!b.wieder,
+    internetMessageId: b.internet_message_id || null,
+    pruefen: async () => { const { data: ok } = await sb.rpc("ln_mail_freigabe_pruefen", { p_id: b.id }); return ok === true; } });
+  if (r.abgebrochen) {   // ln_mail_freigabe_pruefen a déjà posé « fehler / nicht_mehr_freigegeben »
+    await glocke("Ein LN ist nicht mehr freigegeben — nichts wurde gesendet.");
+    log({ ereignis: "versand", versand_id: b.id, ok: false, fehler: r.fehler });
+    return { ok: false, grund: "nicht_freigegeben", versand_id: b.id };
+  }
   await fertig(r.ok, r);
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
-  else await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(b.id), p_titel: "LN-Versand fehlgeschlagen",
-    p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`,
-    p_daten: { versand_id: b.id, projekt: ctx.projekt.key, periode: ctx.periode.schluessel } });
-  log({ ereignis: "versand", versand_id: b.id, ok: r.ok, lns: a.lns.length, empfaenger: anzahl, fehler: r.ok ? null : r.fehler });
-  return r.ok ? { ok: true, versand_id: b.id, lns: a.lns.length } : { ok: false, grund: r.klasse, fehler: r.fehler, versand_id: b.id };
+  else await glocke(`Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`);
+  log({ ereignis: "versand", versand_id: b.id, ok: r.ok, wiedergefunden: !!r.wiedergefunden, lns: a.lns.length, empfaenger: alle.length, fehler: r.ok ? null : r.fehler });
+  return r.ok ? { ok: true, versand_id: b.id, lns: a.lns.length, wiedergefunden: !!r.wiedergefunden } : { ok: false, grund: r.klasse, fehler: r.fehler, versand_id: b.id };
+}
+
+/** Les ids d'un envoi parti sans ids relus (Graph lent) : relus par la marque au passage suivant. */
+async function idsNachholen(sb: SB, token: string) {
+  const { data } = await sb.from("ln_mail_versand").select("id,absender,marke").eq("status", "gesendet").is("conversation_id", null).not("marke", "is", null).limit(20);
+  for (const v of data || []) {
+    const f = await K.graphGesendetFinden({ token, absender: v.absender, marke: v.marke, fetchFn: fetch });
+    const g = f.ok && f.gefunden ? f.gefunden : (await K.graphGesendetFinden({ token, absender: v.absender, marke: `${v.marke}-t1`, fetchFn: fetch })).gefunden;
+    if (g) await sb.rpc("ln_mail_versand_ids_setzen", { p_id: v.id, p_message_id: g.message_id, p_internet_message_id: g.internet_message_id, p_conversation_id: g.conversation_id });
+  }
 }
 
 /** Le passage du tic : chaque projet Büro actif. Période 0 (dernier Termin, manqué depuis MOINS d'une période) :
@@ -153,6 +176,13 @@ async function faellig(sb: SB, env: Obj) {
   const global = globalSicht(g);
   const jetzt = new Date();
   const out: Obj[] = [];
+  // revue M3 n°4 : un envoi resté « laeuft » > 15 min → « fehler » + cloche ; sa reprise cherche d'abord dans « Gesendete Elemente »
+  const { data: haengend } = await sb.rpc("ln_mail_haengende_aufraeumen");
+  for (const id of haengend || []) {
+    await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: String(id), p_titel: "LN-Versand unterbrochen",
+      p_text: "Ein Versand blieb über 15 Minuten ohne Ergebnis. Er wird erst nach Prüfung der « Gesendeten Elemente » wiederholt.", p_daten: { versand_id: id } });
+  }
+  const bueroSichten = buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined));
   for (const p of buero) {
     const projekt = projektSicht(p, proEinst.get(String(p.id)) as Obj | undefined);
     if (!projekt.einstellungen.aktiv) continue;
@@ -163,7 +193,9 @@ async function faellig(sb: SB, env: Obj) {
     let terminLauf = false;
     const alleLns: Obj[] = [];
     for (const [i, periode] of perioden.entries()) {
-      const lns = await lnsDerPeriode(sb, projekt, periode);
+      const abgewiesen: Obj[] = [];
+      const lns = await lnsDerPeriode(sb, projekt, periode, bueroSichten, abgewiesen);
+      if (abgewiesen.length) out.push({ projekt: projekt.key, periode: periode.schluessel, abgewiesen });
       alleLns.push(...lns);
       // reprise d'un envoi en échec : son contenu exact (même empreinte), au plus 6 essais
       for (const vid of [...new Set(lns.filter((l: Obj) => l.versand === "fehler").map((l: Obj) => l.versand_id))]) {
@@ -224,44 +256,56 @@ async function faellig(sb: SB, env: Obj) {
 async function eingangLesen(sb: SB, env: Obj) {
   const t = await K.graphToken(env, fetch);
   if (!t.ok) return { ok: false, grund: t.fehler };
-  const { data: seitRoh } = await sb.rpc("ln_mail_eingang_seit", { p_neu: null });
-  const seit = new Date(seitRoh || Date.now() - 14 * 864e5).toISOString();
   const { data: abs } = await sb.from("ln_mail_absender").select("adresse").eq("aktiv", true).eq("testmail_status", "ok");
-  const { data: konv } = await sb.from("ln_mail_versand").select("id,conversation_id,absender,gesendet_am").eq("status", "gesendet");
+  const { data: konv } = await sb.from("ln_mail_versand").select("id,conversation_id,absender,gesendet_am,empfaenger_hash").eq("status", "gesendet");
   const bekannt = new Set((konv || []).filter((k: Obj) => k.conversation_id).map((k: Obj) => k.conversation_id));
-  let neu = 0; let max = seit;
+  let neu = 0;
   const abgelehnt = { typ: 0, zu_gross: 0, zu_viele: 0 };
+  const boxen: Obj[] = [];
   for (const { adresse } of abs || []) {
-    // seulement les boîtes qui ont déjà envoyé, et seulement après leur PREMIER envoi
+    // seulement les boîtes qui ont déjà envoyé, et seulement après leur PREMIER envoi ; un curseur PAR boîte (revue M3 n°2)
     const erste = (konv || []).filter((k: Obj) => k.absender === adresse && k.gesendet_am).map((k: Obj) => k.gesendet_am).sort()[0];
     if (!erste) continue;
-    const ab = erste > seit ? erste : seit;
+    const { data: cursor } = await sb.rpc("ln_mail_eingang_seit", { p_postfach: adresse, p_neu: null });
+    const ab = cursor && cursor > erste ? cursor : erste;
     const pf = await K.graphPosteingang({ token: t.token, postfach: adresse, seit: new Date(ab).toISOString(), fetchFn: fetch });
-    if (!pf.ok) { log({ ereignis: "eingang", ok: false, fehler: pf.fehler }); continue; }
+    if (!pf.ok) { boxen.push({ ok: false, fehler: pf.fehler }); continue; }
+    let max = ab; let heil = pf.vollstaendig;
     for (const n of pf.nachrichten) {
-      if (n.receivedDateTime && n.receivedDateTime > max) max = n.receivedDateTime;
       const p = K.rueckmeldungPruefen(n, bekannt, NUMMER.parse);
-      if (!p.treffer) continue;
-      const vid = (konv || []).find((k: Obj) => k.conversation_id === p.conversation_id)?.id;
-      const { data: vlns } = vid ? await sb.from("ln_mail_versand_ln").select("dok_id,nummer").eq("versand_id", vid)
-        : p.nummern.length ? await sb.from("ln_mail_versand_ln").select("dok_id,nummer").in("nummer", p.nummern) : { data: [] };
-      const versandLns = (vlns || []).map((x: Obj) => ({ id: x.dok_id, nummer: x.nummer }));
-      const an = await K.graphAnhaenge({ token: t.token, postfach: adresse, messageId: n.id, fetchFn: fetch });
-      if (!an.ok) continue;
-      const wahl = K.pdfAnhaengeAuswahl(an.anhaenge);
-      for (const k of Object.keys(abgelehnt) as (keyof typeof abgelehnt)[]) abgelehnt[k] += wahl.abgelehnt[k];
-      for (const a of wahl.behalten) {
-        const z = K.anhangZuordnen(a, { nummern: p.nummern, versandLns });
-        const { data: id } = await sb.rpc("ln_mail_eingang_ablegen", { p_postfach: adresse, p_graph_id: n.id,
-          p_anhang_name: String(a.name).slice(0, 255), p_inhalt: a.contentBytes, p_conversation_id: p.conversation_id,
-          p_nummern: p.nummern, p_dok_id: z && z.ln_id ? z.ln_id : null, p_via: z ? z.via : p.via, p_empfangen_am: n.receivedDateTime || null });
-        if (id) neu += 1;
+      if (p.treffer) {
+        const vk = (konv || []).find((k: Obj) => k.conversation_id === p.conversation_id);
+        const { data: vlns } = vk ? await sb.from("ln_mail_versand_ln").select("dok_id,nummer,versand_id").eq("versand_id", vk.id)
+          : p.nummern.length ? await sb.from("ln_mail_versand_ln").select("dok_id,nummer,versand_id").in("nummer", p.nummern) : { data: [] };
+        const versandLns = (vlns || []).map((x: Obj) => ({ id: x.dok_id, nummer: x.nummer }));
+        // « Absender unbekannt » : l'expéditeur n'est pas parmi les destinataires de l'envoi d'origine (marque, sans blocage)
+        const urIds = new Set((vlns || []).map((x: Obj) => x.versand_id));
+        const urHashes = new Set((konv || []).filter((k: Obj) => urIds.has(k.id)).flatMap((k: Obj) => k.empfaenger_hash || []));
+        const von = n.from && n.from.emailAddress && n.from.emailAddress.address;
+        const unbekannt = !von || !urHashes.has(await K.adresseHash(von));
+        const an = await K.graphAnhaenge({ token: t.token, postfach: adresse, messageId: n.id, fetchFn: fetch });
+        if (!an.ok) { heil = false; break; }   // le curseur n'avance pas au-delà d'un message non lu
+        const wahl = K.pdfAnhaengeAuswahl(an.anhaenge);
+        for (const k of Object.keys(abgelehnt) as (keyof typeof abgelehnt)[]) abgelehnt[k] += wahl.abgelehnt[k];
+        let fehler = false;
+        for (const a of wahl.behalten) {
+          const z = K.anhangZuordnen(a, { nummern: p.nummern, versandLns });
+          const { data: id, error } = await sb.rpc("ln_mail_eingang_ablegen", { p_postfach: adresse, p_graph_id: n.id,
+            p_anhang_name: String(a.name).slice(0, 255), p_inhalt: a.contentBytes, p_conversation_id: p.conversation_id,
+            p_nummern: p.nummern, p_dok_id: z && z.ln_id ? z.ln_id : null, p_via: z ? z.via : p.via,
+            p_empfangen_am: n.receivedDateTime || null, p_absender_unbekannt: unbekannt });
+          if (error) fehler = true; else if (id) neu += 1;
+        }
+        if (fehler) { heil = false; break; }
       }
+      if (n.receivedDateTime && n.receivedDateTime > max) max = n.receivedDateTime;
     }
+    // le curseur avance jusqu'au dernier message traité ; une page manquante (pagination coupée) le laisse au dernier lu
+    if (max !== ab) await sb.rpc("ln_mail_eingang_seit", { p_postfach: adresse, p_neu: max });
+    boxen.push({ ok: heil });
   }
-  await sb.rpc("ln_mail_eingang_seit", { p_neu: max });
-  log({ ereignis: "eingang", ok: true, neu, abgelehnt });
-  return { ok: true, neu, abgelehnt };
+  log({ ereignis: "eingang", ok: boxen.every((x) => x.ok), boxen: boxen.length, neu, abgelehnt });
+  return { ok: boxen.every((x) => x.ok), neu, abgelehnt };
 }
 
 const MELDUNG: Record<string, string> = {
@@ -272,6 +316,8 @@ const MELDUNG: Record<string, string> = {
   keine_empfaenger: "Keine Empfänger eingetragen.",
   berechtigung: "Diese Adresse ist für den Versand nicht freigegeben.",
   nichts: "Keine freigegebenen Leistungsnachweise in diesem Zeitraum.",
+  text_zu_lang: "Der Text ist zu lang (höchstens 8000 Zeichen).",
+  anr_mehrdeutig: "Diese A-Nummer gehört zu mehreren Büro-Projekten — LN ohne Projektzuordnung werden nicht versendet.",
 };
 
 Deno.serve(async (req: Request) => {
@@ -299,11 +345,15 @@ Deno.serve(async (req: Request) => {
       if (r.error || r.data !== true) return antworten({ ok: false, grund: "recht" }, 403);
       uid = u.user.id; ich = String(u.user.email || "").toLowerCase() || null;
     } else if (aktion !== "faellig") return antworten({ ok: false, grund: "aktion" }, 400);
+    if (!dienst && aktion === "faellig") return antworten({ ok: false, grund: "recht" }, 403);   // revue M3 n°1 : réservé au service
+    if (b.text != null && (typeof b.text !== "string" || b.text.length > K.TEXT_MAX)) return antworten({ ok: false, grund: "text_zu_lang", meldung: MELDUNG.text_zu_lang }, 400);
     if (!(await schalterAn(sb))) return antworten({ ok: false, grund: "aus", meldung: MELDUNG.aus });
     const bereit = K.graphBereit(env);
     if (aktion === "faellig") {
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
       const versand = await faellig(sb, env);
+      const tk = await K.graphToken(env, fetch);
+      if (tk.ok) await idsNachholen(sb, tk.token);
       const eingang = await eingangLesen(sb, env);
       return antworten({ ok: true, versand, eingang });
     }
@@ -330,12 +380,13 @@ Deno.serve(async (req: Request) => {
       const plan = K.planNormal({ ...global.plan, ...projekt.plan });
       const tag = /^\d{4}-\d{2}-\d{2}$/.test(String(b.tag || "")) ? String(b.tag) : (K.letzterTermin({ ...plan, pausiert: false, rhythmus: plan.rhythmus === "manuell" ? "woechentlich" : plan.rhythmus }, new Date())?.tag || K.berlin(new Date()).datum);
       const periode = b.tag ? K.periodeVonTag(tag, plan.periode) : K.periodeFuer(tag, plan.periode);
-      const lns = await lnsDerPeriode(sb, projekt, periode);
+      const abgewiesen: Obj[] = [];
+      const lns = await lnsDerPeriode(sb, projekt, periode, buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined)), abgewiesen);
       if (aktion === "vorschau") {
         const v = K.versandVorbereiten({ projekt, global, absender: abs, lns: lns.filter((l: Obj) => !l.versand), periode, ich, firma: global.firma, nummer: NUMMER, textOverride: b.text ?? null });
         return antworten({ ok: true, periode, lns: lns.map((l: Obj) => ({ id: l.id, nummer: l.nummer, freigegeben: l.freigegeben, versand: l.versand })),
           vorschau: v.ok ? { absender: v.auftrag.absender, betreff: v.auftrag.betreff, text: v.auftrag.text, empfaenger: v.auftrag.empfaenger, anzahl: v.auftrag.lns.length } : null,
-          grund: v.ok ? null : v.grund, meldung: v.ok ? null : MELDUNG[v.grund] || null, eingerichtet: bereit });
+          grund: v.ok ? null : v.grund, meldung: v.ok ? null : MELDUNG[v.grund] || null, eingerichtet: bereit, abgewiesen });
       }
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
       if (aktion === "erneut" && String(b.grund || "").trim().length < 3) return antworten({ ok: false, grund: "grund_fehlt" }, 400);

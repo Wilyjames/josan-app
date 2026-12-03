@@ -155,6 +155,12 @@ create table if not exists public.ln_mail_versand (
   grund                text check (grund is null or char_length(grund) between 3 and 500),
   absender             text not null,
   empfaenger_anzahl    int not null default 0 check (empfaenger_anzahl >= 0),
+  -- empreintes sha-256 (hex) des adresses destinataires : pour reconnaître un retour d'un destinataire connu, sans
+  -- stocker les adresses une seconde fois
+  empfaenger_hash      text[] not null default '{}',
+  -- la marque posée sur le message envoyé (en-tête x-josan-ln + propriété étendue) : retrouver un envoi parti mais
+  -- non confirmé dans « Gesendete Elemente » avant toute reprise (jamais de double envoi)
+  marke                text check (marke is null or marke ~ '^josan-ln-v[0-9]+$'),
   status               text not null default 'laeuft' check (status in ('laeuft', 'gesendet', 'fehler')),
   versuche             int not null default 1,
   message_id           text,
@@ -195,6 +201,7 @@ create table if not exists public.ln_mail_eingang (
   dok_id         text,
   via            text check (via is null or via in ('dateiname', 'betreff', 'versand', 'konversation', 'hand')),
   status         text not null default 'zuordnen' check (status in ('vorschlag', 'zuordnen', 'bestaetigt', 'verworfen')),
+  absender_unbekannt boolean not null default false,
   empfangen_am   timestamptz,
   eingelesen_am  timestamptz not null default now(),
   erledigt_von   uuid,
@@ -211,8 +218,7 @@ create table if not exists public.ln_mail_uhr (
   edge_url         text check (edge_url is null
                      or edge_url ~ '^https://[a-z0-9]{20}\.supabase\.co/functions/v1/ln-mail$'),
   letzter_aufruf   timestamptz,
-  letzter_grund    text check (letzter_grund is null or letzter_grund ~ '^[a-z_]{1,40}$'),
-  eingang_seit     timestamptz
+  letzter_grund    text check (letzter_grund is null or letzter_grund ~ '^[a-z_]{1,40}$')
 );
 insert into public.ln_mail_uhr (id) values (1) on conflict (id) do nothing;
 
@@ -287,7 +293,7 @@ create trigger trg_ln_mail_einstellungen_protokoll before insert or update on pu
 -- dit si la règle d'or est tenue ; `datei_id` = le PDF de la Freigabe (null sinon).
 create or replace function public.ln_mail_lns(p_von date, p_bis date)
 returns table (dok_id text, wurzel text, version int, vorlage text, anr text, baustelle text, tag date,
-               nummer text, freigegeben boolean, datei_id text, zustand text, projekt text)
+               nummer text, freigegeben boolean, datei_id text, zustand text, projekt text, variante text)
 language plpgsql
 stable
 security definer
@@ -314,7 +320,7 @@ begin
            e ->> 'vorlage' as vorlage, e ->> 'anr' as anr, e ->> 'baustelle' as baustelle,
            case when coalesce(e #>> '{zeitraum,von}', '') ~ '^\d{4}-\d{2}-\d{2}' then left(e #>> '{zeitraum,von}', 10)::date end as tag,
            coalesce(nullif(e ->> 'lnNummer', ''), nullif(e #>> '{felder,lnNr,wert}', '')) as nummer,
-           e ->> 'zustand' as zustand, nullif(e ->> 'lnProjekt', '') as projekt, e
+           e ->> 'zustand' as zustand, nullif(e ->> 'lnProjekt', '') as projekt, nullif(e ->> 'variante', '') as variante, e
       from d
   ), f as (
     select k.*,
@@ -338,7 +344,7 @@ begin
            and coalesce(f.fdatei, '') ~ '^[A-Za-z0-9_-]{1,120}$'
            and not exists (select 1 from f g where g.wurzel = f.wurzel and g.version > f.version)) as freigegeben,
          case when coalesce(f.letzte, '') = 'freigabe' and coalesce(f.fdatei, '') ~ '^[A-Za-z0-9_-]{1,120}$' then f.fdatei end,
-         f.zustand, f.projekt
+         f.zustand, f.projekt, f.variante
     from f
    where f.tag is not null and f.tag between p_von and p_bis;
 end;
@@ -353,7 +359,8 @@ grant execute on function public.ln_mail_lns(date, date) to service_role;
 -- 23505 schon_gesendet (une version de LN déjà partie, hors « erneut »).
 create or replace function public.ln_mail_versand_beginnen(
   p_projekt_key text, p_periode_schluessel text, p_von date, p_bis date, p_inhalt text, p_art text, p_grund text,
-  p_absender text, p_empfaenger_anzahl int, p_lns jsonb, p_ausgeloest_von uuid default null)
+  p_absender text, p_empfaenger_anzahl int, p_lns jsonb, p_ausgeloest_von uuid default null,
+  p_empfaenger_hash text[] default '{}')
 returns jsonb
 language plpgsql
 volatile
@@ -385,19 +392,24 @@ begin
     select v.id, v.status into v_id, v_status from public.ln_mail_versand v where v.inhalt_schluessel = p_inhalt and v.art <> 'erneut';
     if found then
       if v_status = 'fehler' then
-        update public.ln_mail_versand set status = 'laeuft', versuche = versuche + 1, aktualisiert_am = now(),
-          absender = lower(p_absender), empfaenger_anzahl = greatest(0, coalesce(p_empfaenger_anzahl, 0))
+        -- la reprise garde l'expéditeur et la marque du premier essai : c'est là qu'on cherche un envoi déjà parti
+        update public.ln_mail_versand set status = 'laeuft', versuche = versuche + 1, aktualisiert_am = now()
          where id = v_id;
-        return jsonb_build_object('id', v_id, 'neu', true, 'wieder', true);
+        return jsonb_build_object('id', v_id, 'neu', true, 'wieder', true,
+          'absender', (select v.absender from public.ln_mail_versand v where v.id = v_id),
+          'marke', (select v.marke from public.ln_mail_versand v where v.id = v_id),
+          'internet_message_id', (select v.internet_message_id from public.ln_mail_versand v where v.id = v_id));
       end if;
       return jsonb_build_object('id', v_id, 'neu', false, 'status', v_status);
     end if;
   end if;
   insert into public.ln_mail_versand (projekt_key, periode_schluessel, periode_von, periode_bis, inhalt_schluessel, art, grund,
-                                      absender, empfaenger_anzahl, ausgeloest_von)
+                                      absender, empfaenger_anzahl, ausgeloest_von, empfaenger_hash)
   values (p_projekt_key, p_periode_schluessel, p_von, p_bis, p_inhalt, p_art, nullif(btrim(coalesce(p_grund, '')), ''),
-          lower(p_absender), greatest(0, coalesce(p_empfaenger_anzahl, 0)), p_ausgeloest_von)
+          lower(p_absender), greatest(0, coalesce(p_empfaenger_anzahl, 0)), p_ausgeloest_von,
+          (select coalesce(array_agg(h), '{}') from unnest(coalesce(p_empfaenger_hash, '{}')) h where h ~ '^[0-9a-f]{64}$'))
   returning id into v_id;
+  update public.ln_mail_versand set marke = 'josan-ln-v' || v_id where id = v_id;
   begin
     insert into public.ln_mail_versand_ln (versand_id, dok_id, version, nummer, datei_id, erneut)
     select v_id, l ->> 'dok_id', (l ->> 'version')::int, nullif(l ->> 'nummer', ''), l ->> 'datei_id', p_art = 'erneut'
@@ -405,11 +417,11 @@ begin
   exception when unique_violation then
     raise exception 'schon_gesendet' using errcode = '23505';
   end;
-  return jsonb_build_object('id', v_id, 'neu', true);
+  return jsonb_build_object('id', v_id, 'neu', true, 'marke', 'josan-ln-v' || v_id);
 end;
 $$;
-revoke all on function public.ln_mail_versand_beginnen(text, text, date, date, text, text, text, text, int, jsonb, uuid) from public, anon, authenticated;
-grant execute on function public.ln_mail_versand_beginnen(text, text, date, date, text, text, text, text, int, jsonb, uuid) to service_role;
+revoke all on function public.ln_mail_versand_beginnen(text, text, date, date, text, text, text, text, int, jsonb, uuid, text[]) from public, anon, authenticated;
+grant execute on function public.ln_mail_versand_beginnen(text, text, date, date, text, text, text, text, int, jsonb, uuid, text[]) to service_role;
 
 create or replace function public.ln_mail_versand_ergebnis(p_id bigint, p_ok boolean, p_message_id text,
   p_internet_message_id text, p_conversation_id text, p_fehler text)
@@ -430,6 +442,70 @@ $$;
 revoke all on function public.ln_mail_versand_ergebnis(bigint, boolean, text, text, text, text) from public, anon, authenticated;
 grant execute on function public.ln_mail_versand_ergebnis(bigint, boolean, text, text, text, text) to service_role;
 
+-- JUSTE AVANT l'envoi Graph (revue M3 n°5) : chaque LN de l'envoi tient-il TOUJOURS la règle d'or, avec le même PDF ?
+-- Non → l'envoi passe en « fehler » (nicht_mehr_freigegeben) et rend false : rien ne part.
+create or replace function public.ln_mail_freigabe_pruefen(p_id bigint)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v public.ln_mail_versand;
+  v_fehlt int;
+begin
+  select * into v from public.ln_mail_versand where id = p_id;
+  if not found or not public.ln_mail_an() then return false; end if;
+  select count(*) into v_fehlt from public.ln_mail_versand_ln x
+   where x.versand_id = p_id
+     and not exists (select 1 from public.ln_mail_lns(v.periode_von, v.periode_bis) l
+                      where l.dok_id = x.dok_id and l.version = x.version and l.freigegeben and l.datei_id = x.datei_id);
+  if v_fehlt > 0 then
+    update public.ln_mail_versand set status = 'fehler', fehler = 'nicht_mehr_freigegeben', aktualisiert_am = now()
+     where id = p_id and status = 'laeuft';
+    return false;
+  end if;
+  return true;
+end;
+$$;
+revoke all on function public.ln_mail_freigabe_pruefen(bigint) from public, anon, authenticated;
+grant execute on function public.ln_mail_freigabe_pruefen(bigint) to service_role;
+
+-- un envoi resté « laeuft » plus de 15 minutes (fonction coupée, réseau perdu) passe en « fehler » (revue M3 n°4) ;
+-- rend les ids, pour la cloche. La reprise cherchera d'abord le message marqué dans « Gesendete Elemente ».
+create or replace function public.ln_mail_haengende_aufraeumen()
+returns setof bigint
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  update public.ln_mail_versand set status = 'fehler', fehler = 'zeitueberschreitung', aktualisiert_am = now()
+   where status = 'laeuft' and aktualisiert_am < now() - interval '15 minutes'
+  returning id;
+$$;
+revoke all on function public.ln_mail_haengende_aufraeumen() from public, anon, authenticated;
+grant execute on function public.ln_mail_haengende_aufraeumen() to service_role;
+
+-- /sendMail ne rend aucun id : on les relit ensuite dans « Gesendete Elemente » (par la marque) et on les pose ici,
+-- une seule fois (conversationId = la clé des retours).
+create or replace function public.ln_mail_versand_ids_setzen(p_id bigint, p_message_id text, p_internet_message_id text, p_conversation_id text)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  update public.ln_mail_versand
+     set message_id = coalesce(message_id, left(p_message_id, 400)),
+         internet_message_id = coalesce(internet_message_id, left(p_internet_message_id, 400)),
+         conversation_id = coalesce(conversation_id, left(p_conversation_id, 400)), aktualisiert_am = now()
+   where id = p_id and status = 'gesendet';
+$$;
+revoke all on function public.ln_mail_versand_ids_setzen(bigint, text, text, text) from public, anon, authenticated;
+grant execute on function public.ln_mail_versand_ids_setzen(bigint, text, text, text) to service_role;
+
 create or replace function public.ln_mail_testmail_ergebnis(p_adresse text, p_ok boolean, p_fehler text)
 returns void
 language sql
@@ -447,7 +523,8 @@ grant execute on function public.ln_mail_testmail_ergebnis(text, boolean, text) 
 
 -- un retour lu (service) : la pièce PDF + le rattachement PROPOSÉ (jamais une écriture au LN) --------------------------
 create or replace function public.ln_mail_eingang_ablegen(p_postfach text, p_graph_id text, p_anhang_name text,
-  p_inhalt text, p_conversation_id text, p_nummern text[], p_dok_id text, p_via text, p_empfangen_am timestamptz)
+  p_inhalt text, p_conversation_id text, p_nummern text[], p_dok_id text, p_via text, p_empfangen_am timestamptz,
+  p_absender_unbekannt boolean default false)
 returns bigint
 language plpgsql
 volatile
@@ -464,10 +541,10 @@ begin
   select v.id into v_versand from public.ln_mail_versand v
    where p_conversation_id is not null and v.conversation_id = p_conversation_id order by v.id desc limit 1;
   insert into public.ln_mail_eingang (postfach, graph_id, anhang_name, bytes, conversation_id, versand_id, nummern, dok_id, via,
-                                      status, empfangen_am)
+                                      status, empfangen_am, absender_unbekannt)
   values (lower(p_postfach), p_graph_id, left(p_anhang_name, 255), greatest(1, (char_length(p_inhalt) * 3) / 4),
           p_conversation_id, v_versand, coalesce(p_nummern, '{}'), nullif(p_dok_id, ''), p_via,
-          case when nullif(p_dok_id, '') is null then 'zuordnen' else 'vorschlag' end, p_empfangen_am)
+          case when nullif(p_dok_id, '') is null then 'zuordnen' else 'vorschlag' end, p_empfangen_am, coalesce(p_absender_unbekannt, false))
   on conflict (postfach, graph_id, anhang_name) do nothing
   returning id into v_id;
   if v_id is not null then
@@ -476,8 +553,8 @@ begin
   return v_id;
 end;
 $$;
-revoke all on function public.ln_mail_eingang_ablegen(text, text, text, text, text, text[], text, text, timestamptz) from public, anon, authenticated;
-grant execute on function public.ln_mail_eingang_ablegen(text, text, text, text, text, text[], text, text, timestamptz) to service_role;
+revoke all on function public.ln_mail_eingang_ablegen(text, text, text, text, text, text[], text, text, timestamptz, boolean) from public, anon, authenticated;
+grant execute on function public.ln_mail_eingang_ablegen(text, text, text, text, text, text[], text, text, timestamptz, boolean) to service_role;
 
 -- la décision HUMAINE sur un retour : « Unterschrift Bauüberwacher vorhanden ✓ » (après dokumentAblage.rueckgabe côté
 -- app) ou « verworfen ». Droit ln_mail_senden, clé AN. Rien d'automatique au-delà.
@@ -554,8 +631,15 @@ end;
 $$;
 revoke all on function public.ln_mail_ticken() from public, anon, authenticated, service_role;
 
--- le curseur de lecture des retours (service) ---------------------------------------------------------------------------
-create or replace function public.ln_mail_eingang_seit(p_neu timestamptz default null)
+-- le curseur de lecture des retours, PAR BOÎTE (service ; revue M3 n°2) : n'avance que si la boîte a été lue en entier.
+create table if not exists public.ln_mail_postfach_stand (
+  postfach text primary key,
+  seit     timestamptz not null,
+  am       timestamptz not null default now()
+);
+alter table public.ln_mail_postfach_stand enable row level security;
+revoke all on public.ln_mail_postfach_stand from public, anon, authenticated;
+create or replace function public.ln_mail_eingang_seit(p_postfach text, p_neu timestamptz default null)
 returns timestamptz
 language plpgsql
 volatile
@@ -565,14 +649,15 @@ as $$
 declare v timestamptz;
 begin
   if p_neu is not null then
-    update public.ln_mail_uhr set eingang_seit = greatest(coalesce(eingang_seit, p_neu), p_neu) where id = 1;
+    insert into public.ln_mail_postfach_stand (postfach, seit) values (lower(p_postfach), p_neu)
+    on conflict (postfach) do update set seit = greatest(public.ln_mail_postfach_stand.seit, excluded.seit), am = now();
   end if;
-  select eingang_seit into v from public.ln_mail_uhr where id = 1;
-  return coalesce(v, now() - interval '14 days');
+  select s.seit into v from public.ln_mail_postfach_stand s where s.postfach = lower(p_postfach);
+  return v;
 end;
 $$;
-revoke all on function public.ln_mail_eingang_seit(timestamptz) from public, anon, authenticated;
-grant execute on function public.ln_mail_eingang_seit(timestamptz) to service_role;
+revoke all on function public.ln_mail_eingang_seit(text, timestamptz) from public, anon, authenticated;
+grant execute on function public.ln_mail_eingang_seit(text, timestamptz) to service_role;
 
 -- les périodes d'un projet (service) : « gelaufen » (son Termin a été traité), « verpasst » (Termin manqué de plus
 -- d'une période : rien ne part tout seul, une cloche attend une décision), « nachgeholt » (décision humaine prise).
@@ -705,7 +790,8 @@ begin
       ('ln_mail_eingang', 'betrieb', 'OF-2 (20261203001200) : retours signés lus dans les boîtes d''envoi.', null, 0),
       ('ln_mail_eingang_datei', 'betrieb', 'OF-2 (20261203001200) : PDF des retours, jusqu''à leur reprise dans le LN.', null, 0),
       ('ln_mail_termin_lauf', 'system', 'OF-2 (20261203001200) : périodes traitées / manquées / rattrapées par projet.', null, 0),
-      ('ln_mail_uhr', 'system', 'OF-2 (20261203001200) : adresse de la fonction de bord, dernier tic, curseur des retours.', null, 0)
+      ('ln_mail_postfach_stand', 'system', 'OF-2 (20261203001200) : curseur de lecture des retours par boîte.', null, 0),
+      ('ln_mail_uhr', 'system', 'OF-2 (20261203001200) : adresse de la fonction de bord et dernier tic.', null, 0)
     on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
       quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
   end if;
