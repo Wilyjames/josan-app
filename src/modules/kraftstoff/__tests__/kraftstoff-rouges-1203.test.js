@@ -17,6 +17,17 @@ describe("① lexofficeStatus : le montant par euro()", () => {
     expect(L.freigabeText({ betrag_aktuell: 1234.5, beleg_datum: "2026-01-02", datei_ids: [] })).toBe("1.234,50 € · Belegdatum 02.01.2026 · 0 Anhänge");
     expect(L.freigabeText({ betrag_aktuell: null, datei_ids: [] })).toBe("— · Belegdatum — · 0 Anhänge");
   });
+  it("revue : un montant illisible (NaN, undefined, « abc ») donne « — », jamais un faux « 0,00 € »", () => {
+    for (const v of [NaN, undefined, "abc"])
+      expect(L.freigabeText({ betrag_aktuell: v, beleg_datum: "2026-01-02", datei_ids: [] })).toBe("— · Belegdatum 02.01.2026 · 0 Anhänge");
+    const GES = { beleg_id: "b-1", status: "gesendet", betrag_gesendet: "45.00", betrag_aktuell: "45.00", datei_ids: ["d"], adoptiert_am: "2026-12-01T10:00:00Z" };
+    for (const v of ["abc", NaN]) {
+      const a = L.lexofficeAnzeige({ ...GES, betrag_lexoffice: v, name_abweichend: false });
+      expect(a.text).toBe("In Lexoffice vorgefunden (Betrag dort unbekannt) — bitte dort prüfen");
+      expect(a.text).not.toContain("0,00");
+    }
+    expect(L.lexofficeAnzeige({ ...GES, betrag_lexoffice: "50", name_abweichend: false }).text).toBe("In Lexoffice vorgefunden (Betrag dort 50,00 €) — bitte dort prüfen");
+  });
   it("aucune concaténation d'euro ne reste dans le fichier", () => {
     expect(lies("src/modules/kraftstoff/lexofficeStatus.js")).not.toMatch(/\+\s*" €"/);
   });

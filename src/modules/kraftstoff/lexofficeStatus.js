@@ -23,7 +23,8 @@ export function lexofficeAnzeige(z) {
   // N1 (005150) : un voucher TROUVÉ dans Lexoffice et adopté n'est jamais « gesendet » en vert
   let vorgefunden = null;
   if (z.adoptiert_am) {
-    const dort = z.betrag_lexoffice != null ? Number(z.betrag_lexoffice) : null;
+    // M9 (03.12) revue : un montant illisible (NaN, « abc ») est « unbekannt », jamais un faux « 0,00 € »
+    const dort = z.betrag_lexoffice != null && Number.isFinite(Number(z.betrag_lexoffice)) ? Number(z.betrag_lexoffice) : null;
     const hier = Number(z.betrag_manuell != null ? z.betrag_manuell : z.betrag_gesendet);
     const was = [dort == null ? "Betrag dort unbekannt" : dort !== hier ? "Betrag dort " + euro(dort) : null,
       z.name_abweichend ? "Name dort abweichend" : null].filter(Boolean);
@@ -104,7 +105,7 @@ export function darfFreigeben(rolle, schreibRechte = null) {
 /** Le texte de la confirmation : montant, date du Beleg, nombre de pièces — jamais un identifiant. */
 export function freigabeText(z) {
   const n = Array.isArray(z && z.datei_ids) ? z.datei_ids.length : 0;
-  const betrag = z && z.betrag_aktuell != null ? euro(Number(z.betrag_aktuell)) : "—";
+  const betrag = z && z.betrag_aktuell != null && Number.isFinite(Number(z.betrag_aktuell)) ? euro(Number(z.betrag_aktuell)) : "—";   // M9 (03.12) : illisible → « — », jamais « 0,00 € »
   const d = /^(\d{4})-(\d{2})-(\d{2})/.exec(String((z && z.beleg_datum) || ""));
   const datum = d ? `${d[3]}.${d[2]}.${d[1]}` : "—";
   return `${betrag} · Belegdatum ${datum} · ${n} ${n === 1 ? "Anhang" : "Anhänge"}`;
