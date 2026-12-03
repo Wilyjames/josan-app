@@ -20,7 +20,7 @@ import { lnProjektBueroAn } from "./projektBuero.js";
 import { LN_NUMMER_RPC } from "./lnNummerKern.js";
 
 export {
-  LN_BUCHSTABE_FELD, LN_NUMMER_FELD, LN_NUMMER_RPC, lnNummerFormat, lnNummerParse, buchstabeVorschlag, buchstabeGueltig,
+  LN_BUCHSTABE_FELD, LN_NUMMER_FELD, LN_PROJEKT_FELD, LN_SCHICHT_FELD, LN_NUMMER_RPC, lnNummerFormat, lnNummerParse, buchstabeVorschlag, buchstabeGueltig,
   lnMailBetreff, lnNummerNoetig, lnNummerUebernehmen,
 } from "./lnNummerKern.js";
 

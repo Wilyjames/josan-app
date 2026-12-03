@@ -24,7 +24,7 @@ describe("lnNummerKern.js : zéro import", () => {
 });
 
 describe("lnNummer.js réexporte le noyau : API inchangée", () => {
-  const NAMEN = ["LN_BUCHSTABE_FELD", "LN_NUMMER_FELD", "LN_NUMMER_RPC", "lnNummerFormat", "lnNummerParse", "buchstabeVorschlag",
+  const NAMEN = ["LN_BUCHSTABE_FELD", "LN_NUMMER_FELD", "LN_PROJEKT_FELD", "LN_SCHICHT_FELD", "LN_NUMMER_RPC", "lnNummerFormat", "lnNummerParse", "buchstabeVorschlag",
     "buchstabeGueltig", "lnMailBetreff", "lnNummerNoetig", "lnNummerUebernehmen"];
   it("les mêmes objets, et lnNummerZuteilen en plus", () => {
     for (const n of NAMEN) expect(LN[n], n).toBe(KERN[n]);

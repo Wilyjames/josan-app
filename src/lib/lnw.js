@@ -108,7 +108,7 @@ import { istEinsatz, zuschlaegeFuer, zuschlagPflicht, zuschlagRegelnAm, statusWi
 // ce fichier reste sans I/O, comme son en-tête le promet.
 import { karteOder } from "../modules/zeitbefund/leser.js"; /** 26.10.2026 · Proprietaire : « le ln se fait avec les heures qui sont sur le wochenplan..les istzeiten c est pour le lohn ». Le Leistungsnachweis ne lit plus l'Ist (ni `ist`, ni la carte du Zeitbefund) : ses heures sont celles du Wochenplan, à l'écran comme dans le planFolger. Les paramètres `ist`/`befund` restent acceptés et sont ignorés. */ export const LNW_LIEST_IST = false; /** 26.10.2026 — le réglage du Kunde qui relie le LN aux Istzeiten (désactivé par défaut). */ export const lnwMitIstzeiten = (kunde) => !!(kunde && kunde.lnwMitIstzeiten === true);
 import { funktionsCode } from "./funktionen.js";
-import { lnwBueroWahl, mehrereBueroRefus } from "../modules/ln/projektBuero.js"; import { lnwGabaritVariante } from "./lnwInfragoBuero.js";   // OF-1 (03.12, ln:projekt_buero_1203, AUS)
+import { lnwBueroWahl, mehrereBueroRefus, lnSchichtAus } from "../modules/ln/projektBuero.js"; import { lnwGabaritVariante } from "./lnwInfragoBuero.js"; import { LN_PROJEKT_FELD, LN_SCHICHT_FELD } from "../modules/ln/lnNummerKern.js";   // OF-1 (03.12, ln:projekt_buero_1203, AUS)
 import { lnwPauseDeklariertAn, lnwPauseEntscheid, LNW_PAUSE_TEXT } from "./lnwPauseDeklariert.js";   // n°723 (zeit:lnw_pause_deklariert_1122, AUS)
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
@@ -997,7 +997,7 @@ export function lnwVorbereiten({
     vorbereitungen.push({ periode: p, ...r });
   }
   if (buero && buero.variante) {
-    return { vorbereitungen: vorbereitungen.map((v) => ({ ...v, gabarit: lnwGabaritVariante(v.gabarit, buero.variante) })), perioden, periodizitaet, refus: null, buero };
+    const lnProjekt = String((buero.projekt && buero.projekt.id) || "").trim(); /* OF-1 : le projet (rec.lnProjekt) et l'équipe (rec.lnSchicht, M3) du LN Büro sur le LN lui-même, lus par OF-2 */ const schicht = (v) => lnSchichtAus(alle, { von: v.periode && v.periode.von, bis: v.periode && v.periode.bis, tage: v.periode && v.periode.einsatzTage }); return { vorbereitungen: vorbereitungen.map((v) => ({ ...v, gabarit: lnwGabaritVariante(v.gabarit, buero.variante), ...(lnProjekt && v.entwurf ? { entwurf: { ...v.entwurf, [LN_PROJEKT_FELD]: lnProjekt, [LN_SCHICHT_FELD]: schicht(v) } } : {}) })), perioden, periodizitaet, refus: null, buero };
   }
   return { vorbereitungen, perioden, periodizitaet, refus: null };
 }

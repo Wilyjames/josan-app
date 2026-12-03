@@ -178,3 +178,29 @@ export function bueroFreigabeRefus({ dokument = null, gabarit = null, projekt = 
   if (bueroUnterschrieben(dokument)) return null;
   return { code: FREIGABE_NACH_BUERO_CODE, text: FREIGABE_NACH_BUERO_TEXT };
 }
+
+/** OF-1 (M3) · `rec.lnSchicht` : l'heure de début du Kasten au PREMIER jour du LN → « 06 », « 14 » ou « 22 » ;
+ *  toute autre heure (ou rien de lisible) → « ». Le début du Kasten = l'heure `von` la plus fréquente ce jour-là
+ *  (égalité : la plus tôt), pour qu'une personne arrivée plus tôt ne déplace pas l'équipe. Informatif seulement. */
+export const LN_SCHICHT_STARTS = Object.freeze(["06", "14", "22"]);
+export function lnSchichtAus(einsaetze, { von = null, bis = null, tage = null } = {}) {
+  const nur = Array.isArray(tage) ? new Set(tage) : null;
+  const liste = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => {
+    const d = txt(e && e.datum);
+    return d && (!von || d >= von) && (!bis || d <= bis) && (!nur || nur.has(d));
+  });
+  if (!liste.length) return "";
+  const erster = liste.map((e) => txt(e.datum)).sort()[0];
+  const zaehl = new Map();
+  for (const e of liste) {
+    if (txt(e.datum) !== erster) continue;
+    const m = /^(\d{1,2}):(\d{2})/.exec(txt(e.von));
+    if (!m) continue;
+    const k = `${m[1].padStart(2, "0")}:${m[2]}`;
+    zaehl.set(k, (zaehl.get(k) || 0) + 1);
+  }
+  const start = [...zaehl.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  if (!start) return "";
+  const [h, min] = start[0].split(":");
+  return min === "00" && LN_SCHICHT_STARTS.includes(h) ? h : "";
+}

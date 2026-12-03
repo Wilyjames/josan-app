@@ -21,6 +21,7 @@ import { gabaritFuerDokument } from "../gabarite.js";
 import { lnQrRueckgabeWarnung, lnQrLesen, lnQrUnterschrift, lnNummerVon } from "../../../modules/ln/lnQr.js";
 import { lnNummerFuerGeburt, lnNummerJahr, lnNummerZuteilerSetzen } from "../../../modules/ln/lnNummerBruecke.js";
 import { lnProjektBueroSetzen } from "../../../modules/ln/projektBuero.js";
+import { LN_NUMMER_FELD, LN_PROJEKT_FELD, LN_SCHICHT_FELD } from "../../../modules/ln/lnNummer.js";
 
 vi.mock("../../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
@@ -35,7 +36,7 @@ const VORLAGE = new Uint8Array(readFileSync("src/assets/vorlagen/lnw-infrago.pdf
 const md5 = (b) => createHash("md5").update(b).digest("hex");
 const MD5_INFRAGO_SIGNIERT = "5a4703603bea1f6fd660a4895df4e520";
 const MD5_INFRAGO_LEER = "1d9c2c208e4815da2d3e96bc0a514402";
-const P_BUERO = { id: "p-of1", name: "P-Projekt Büro", anrs: ["A-9001"], ln_modus: "infrago_buero" };
+const P_BUERO = { id: "p-of1", name: "P-Projekt Büro", anrs: ["A-9001"], ln_modus: "infrago_buero", ln_buchstabe: "F" };
 const P_STANDARD = { id: "p-std", name: "P-Projekt Standard", anrs: ["A-9002"] };
 const KOPF = { baustelle: "P-Musterhalt", anr: "A-999001", pnr: "P-2026-77", sapIh: "5201260922", interneNr: "4711", auftraggeber: "P-Muster Bahn GmbH" };
 function lnw(extra = {}) {
@@ -56,26 +57,40 @@ beforeEach(() => { setPausenregel(PAUSE_DEF()); vi.useFakeTimers({ toFake: ["Dat
 afterEach(() => { vi.useRealTimers(); lnNummerZuteilerSetzen(null); lnProjektBueroSetzen(null); vi.unstubAllGlobals(); });
 
 describe("OF-1 numéro · ① le pont", () => {
-  it("AUS, projet non Büro, sans attributeur, sans année, réponse hors format → null ; sinon le numéro du serveur", async () => {
-    const zuteilen = vi.fn(async (key, jahr) => ({ nummer: `F-${jahr}-0001` }));
+  it("AUS, projet non Büro, sans lettre, sans année, refus ou panne du serveur → null (aucun appel sans lettre) ; sinon lnNummerFormat(lettre, année, n)", async () => {
+    const zuteilen = vi.fn(async () => ({ ok: true, n: 1 }));
     expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 }, { an: false, zuteilen })).toBeNull();
     expect(await lnNummerFuerGeburt({ projekt: P_STANDARD, jahr: 2026 }, { an: true, zuteilen })).toBeNull();
-    expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 }, { an: true, zuteilen: null })).toBeNull();
+    expect(await lnNummerFuerGeburt({ projekt: { ...P_BUERO, ln_buchstabe: null }, jahr: 2026 }, { an: true, zuteilen })).toBeNull();
+    expect(await lnNummerFuerGeburt({ projekt: { ...P_BUERO, ln_buchstabe: "ff" }, jahr: 2026 }, { an: true, zuteilen })).toBeNull();
     expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: null }, { an: true, zuteilen })).toBeNull();
     expect(zuteilen).not.toHaveBeenCalled();
     expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 }, { an: true, zuteilen })).toBe("F-2026-0001");
     expect(zuteilen).toHaveBeenCalledWith("p-of1", 2026);
-    for (const falsch of ["F-26-1", "f-2026-0001", "", null, { nummer: "XX" }])
+    for (const falsch of [{ ok: false, grund: "fehler", code: "P0002" }, { ok: false, grund: "aus" }, null, { ok: true, n: 0 }])
       expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 }, { an: true, zuteilen: async () => falsch })).toBeNull();
-    expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 }, { an: true, zuteilen: async () => "G-2026-0042" })).toBe("G-2026-0042");
-    // l'attributeur posé par le pont, l'interrupteur par la clé
-    lnNummerZuteilerSetzen(async () => "F-2026-0007");
+    expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 }, { an: true, zuteilen: async () => { throw new Error("netz"); } })).toBeNull();
+    expect(await lnNummerFuerGeburt({ projekt: { ...P_BUERO, ln_buchstabe: "G" }, jahr: 2026 }, { an: true, zuteilen: async () => ({ ok: true, n: 42 }) })).toBe("G-2026-0042");
+    // le tirage par défaut est celui du serveur : sans client supabase (banc), rien
+    lnProjektBueroSetzen(true);
+    expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 })).toBeNull();
+    // l'interrupteur par la clé
+    lnNummerZuteilerSetzen(async () => ({ ok: true, n: 7 }));
     lnProjektBueroSetzen(false);
     expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 })).toBeNull();
     lnProjektBueroSetzen(true);
     expect(await lnNummerFuerGeburt({ projekt: P_BUERO, jahr: 2026 })).toBe("F-2026-0007");
     expect(lnNummerJahr({ zeitraum: { von: "2026-06-15" } })).toBe(2026);
     expect(lnNummerJahr({})).toBeNull();
+  });
+  it("le champ est celui d'OF-2 : rec.lnNummer (LN_NUMMER_FELD), repli felder.lnNr.wert, jugé par lnNummerParse", () => {
+    expect(LN_NUMMER_FELD).toBe("lnNummer");
+    expect(lnNummerVon({ lnNummer: "F-2026-0001" })).toBe("F-2026-0001");
+    expect(lnNummerVon({ lnNummer: "F-2026-12345" })).toBe("F-2026-12345");
+    expect(lnNummerVon({ lnNummer: "F-26-1" })).toBeNull();
+    expect(lnNummerVon({ felder: { lnNr: { wert: "F-2026-0002" } } })).toBe("F-2026-0002");   // le repli d'OF-2
+    expect(lnNummerVon({ lnNummer: "F-2026-0001", felder: { lnNr: { wert: "F-2026-0002" } } })).toBe("F-2026-0001");
+    expect(lnNummerVon({ felder: { lnNr: { wert: "frei getippt" } } })).toBeNull();
   });
 });
 
@@ -153,7 +168,7 @@ describe("OF-1 numéro · ③ le planFolger", () => {
     expect(auftraege.filter((a) => a.vorlage === "LNW-INFRAGO").length).toBeGreaterThan(0);
     expect(auftraege.some((a) => "lnNummerHolen" in a)).toBe(false);
     auftraege.length = 0;
-    lnNummerZuteilerSetzen(async (key, jahr) => `F-${jahr}-0009`);
+    lnNummerZuteilerSetzen(async () => ({ ok: true, n: 9 }));
     await PF.planFolgen(DATA, { ...opts, bueroProjekte: [P_BUERO] });
     const ln = auftraege.filter((a) => a.vorlage === "LNW-INFRAGO");
     expect(ln.length).toBeGreaterThan(0);
@@ -202,4 +217,89 @@ describe("OF-1 numéro · ⑤ DokumentAnsicht › Rückgabe : avertissement seul
     expect(bloc).toContain("if (qrWarnung && toast) toast(qrWarnung); if (melde(r)) return;");
     expect(bloc).not.toMatch(/qrWarnung[^;]*return/);
   });
+});
+
+describe("OF-1 · ⑥ rec.lnProjekt et rec.lnSchicht (lus par OF-2) : posés à la préparation Büro seule", () => {
+  const P_B = { id: "p-of1-kopf", name: "P-Projekt Büro Kopf", anrs: ["A-999001"], ln_modus: "infrago_buero", ln_buchstabe: "F" };
+  const P_B2 = { id: "p-of1-kopf2", name: "P-Projekt Büro Kopf 2", anrs: ["A-999001"], ln_modus: "infrago_buero", ln_buchstabe: "K" };
+  const kunde = () => normKunde({ name: "P-Kunde", lnwTyp: LNW_INFRAGO, vorlageVersion: "erfunden", ausfallRegel: AUSFALL_NACH_STATUS });
+  function vorbereiten(starts, opts = {}) {
+    const es = [];
+    starts.forEach(([d, von, bis], i) => {
+      es.push({ id: `S-${i}`, sid: `s-s-${i}`, datum: d, name: "P-Sakra Muster", funktion: "150 SA", von, bis, status: "" });
+      es.push({ id: `A-${i}`, sid: `s-a-${i}`, datum: d, name: "P-01 Muster", funktion: "100 SI", von, bis, status: "" });
+    });
+    const ist = Object.fromEntries(es.map((e) => [e.id, { st: "ok", von: e.von, bis: e.bis }]));
+    return lnwVorbereiten({ kunde: kunde(), einsaetze: es, ist, kopf: KOPF, material: [], akte: "AKTE-2026-1203", ...opts });
+  }
+  it("06 / 14 / 22 ; une autre heure → « » ; plusieurs jours → le premier jour", () => {
+    lnProjektBueroSetzen(true);
+    const fall = [
+      [[["2026-06-15", "06:00", "14:30"]], "06"],
+      [[["2026-06-15", "14:00", "22:30"]], "14"],
+      [[["2026-06-15", "22:00", "06:30"]], "22"],
+      [[["2026-06-15", "07:30", "16:00"]], ""],
+      [[["2026-06-15", "06:15", "14:45"]], ""],
+      [[["2026-06-16", "22:00", "06:30"], ["2026-06-15", "14:00", "22:30"]], "14"],
+    ];
+    for (const [starts, soll] of fall) {
+      const r = vorbereiten(starts, { projekte: [P_B] });
+      expect(r.refus, JSON.stringify(starts)).toBeNull();
+      const e = r.vorbereitungen[0].entwurf;
+      expect(e[LN_PROJEKT_FELD]).toBe("p-of1-kopf");
+      expect(e[LN_SCHICHT_FELD], JSON.stringify(starts)).toBe(soll);
+    }
+    expect(LN_PROJEKT_FELD).toBe("lnProjekt");
+    expect(LN_SCHICHT_FELD).toBe("lnSchicht");
+  });
+  it("Mehrere : rien sans choix ; le choix du LN-Manager pose SON projet", () => {
+    lnProjektBueroSetzen(true);
+    expect(vorbereiten([["2026-06-15", "22:00", "06:30"]], { projekte: [P_B, P_B2] }).vorbereitungen).toEqual([]);
+    const r = vorbereiten([["2026-06-15", "22:00", "06:30"]], { projekte: [P_B, P_B2], bueroProjektId: "p-of1-kopf2" });
+    expect(r.vorbereitungen[0].entwurf.lnProjekt).toBe("p-of1-kopf2");
+  });
+  it("Standard (projet non Büro, sans liste) et AUS : aucun des deux champs", () => {
+    lnProjektBueroSetzen(true);
+    for (const opts of [{}, { projekte: [] }, { projekte: [{ ...P_B, ln_modus: null }] }]) {
+      const e = vorbereiten([["2026-06-15", "22:00", "06:30"]], opts).vorbereitungen[0].entwurf;
+      expect("lnProjekt" in e).toBe(false);
+      expect("lnSchicht" in e).toBe(false);
+    }
+    lnProjektBueroSetzen(false);
+    const aus = vorbereiten([["2026-06-15", "22:00", "06:30"]], { projekte: [P_B] }).vorbereitungen[0].entwurf;
+    expect("lnProjekt" in aus).toBe(false);
+    expect("lnSchicht" in aus).toBe(false);
+    expect(JSON.stringify(aus)).toBe(JSON.stringify(vorbereiten([["2026-06-15", "22:00", "06:30"]]).vorbereitungen[0].entwurf));
+  });
+  it("normDokument les garde (« » compris), une version neuve les recopie ; sans eux le JSON d'aujourd'hui", () => {
+    const { dok } = lnw({ lnNummer: "F-2026-0001", lnProjekt: "p-of1-kopf", lnSchicht: "" });
+    const n = normDokument(dok);
+    expect(n.lnProjekt).toBe("p-of1-kopf");
+    expect(n.lnSchicht).toBe("");
+    const v2 = neueVersion(dok, { id: "dok-of1-1203-v2", jetzt: "2026-06-19T06:00:00.000Z", von: "P-LN" }).dokument;
+    expect([v2.lnNummer, v2.lnProjekt, v2.lnSchicht]).toEqual(["F-2026-0001", "p-of1-kopf", ""]);
+    const v3 = neueVersion({ ...v2, lnSchicht: "22" }, { id: "dok-of1-1203-v3", jetzt: "2026-06-20T06:00:00.000Z", von: "P-LN" }).dokument;
+    expect(v3.lnSchicht).toBe("22");
+    const ohne = normDokument(lnw().dok);
+    for (const k of ["lnNummer", "lnProjekt", "lnSchicht"]) expect(k in ohne).toBe(false);
+    expect("lnSchicht" in normDokument({ ...lnw().dok, lnSchicht: "22" })).toBe(false);   // jamais sans projet Büro
+  });
+  it("la porte nachfuehren range lnProjekt / lnSchicht de la préparation Büro à la naissance", async () => {
+    const tisch = new Map();
+    vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {}, removeItem: () => {} });
+    vi.stubGlobal("window", { addEventListener: () => {}, atob: (x) => globalThis.atob(x), btoa: (x) => globalThis.btoa(x),
+      storage: {
+        async get(key) { const r = tisch.get(key); return r ? { value: r.value, version: r.version, da: true } : null; },
+        async set(key, value) { const r = tisch.get(key); const v = (r ? r.version : 0) + 1; tisch.set(key, { value, version: v }); return { version: v }; },
+        subscribe() { return () => {}; },
+      } });
+    lnProjektBueroSetzen(true);
+    const e = vorbereiten([["2026-06-15", "22:00", "06:30"]], { projekte: [P_B] }).vorbereitungen[0].entwurf;
+    vi.resetModules();
+    const { dokumentAblage } = await import("../ablage.js");
+    const r = await dokumentAblage.nachfuehren({ ...e, baustellen: ["P-Musterhalt"], von: "P-LN", grund: "Test" });
+    expect(r.refus, JSON.stringify(r.refus)).toBeUndefined();
+    const gelesen = (await dokumentAblage.liste()).find((d) => d.id === r.dokument.id);
+    expect([gelesen.lnProjekt, gelesen.lnSchicht]).toEqual(["p-of1-kopf", "22"]);
+  }, 60000);
 });

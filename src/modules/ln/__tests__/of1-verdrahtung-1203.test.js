@@ -75,7 +75,7 @@ describe("OF-1 ① lnwVorbereiten", () => {
     expect(JSON.stringify(vorbereiten({ projekte: [P_NORMAL] }))).toBe(basis());
     expect(JSON.stringify(vorbereiten({ projekte: [] }))).toBe(basis());
   });
-  it("AN, un seul projet Büro : gabarit Büro, ln_management offerte au pad, l'entwurf inchangé", () => {
+  it("AN, un seul projet Büro : gabarit Büro, ln_management offerte au pad, l'entwurf = Standard + lnProjekt/lnSchicht (OF-2)", () => {
     lnProjektBueroSetzen(true);
     const std = vorbereiten();
     const r = vorbereiten({ projekte: [P_BUERO, P_NORMAL] });
@@ -85,7 +85,10 @@ describe("OF-1 ① lnwVorbereiten", () => {
     expect(v.gabarit.variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
     expect(v.gabarit.unterschriften).toBe(INFRAGO_BUERO_UNTERSCHRIFTEN);
     expect(zonenIds(v.gabarit)).toEqual([BUERO_ZONE_ID, "auftraggeber"]);
-    expect(JSON.stringify(v.entwurf)).toBe(JSON.stringify(std.vorbereitungen[0].entwurf));
+    const { lnProjekt, lnSchicht, ...rest } = v.entwurf;
+    expect(lnProjekt).toBe("p-of1");
+    expect(typeof lnSchicht).toBe("string");
+    expect(JSON.stringify(rest)).toBe(JSON.stringify(std.vorbereitungen[0].entwurf));
     // le pad : la LN-Leitung (chefin) peut signer la zone bureau, un Mitarbeiter non
     const dok = neuesDokument({ id: "dok-p", jetzt: "2026-06-18T06:00:00.000Z", ...v.entwurf });
     const z = zonenVon(v.gabarit, dok).find((x) => x.id === BUERO_ZONE_ID);

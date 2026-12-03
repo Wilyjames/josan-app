@@ -14,6 +14,7 @@
 // ============================================================
 import QRCode from "qrcode";
 import { aktuelleVersion, normDokument } from "../../lib/dokument/objekt.js";
+import { lnNummerParse, LN_NUMMER_FELD } from "./lnNummerKern.js";
 
 export const LN_QR_PRAEFIX = "JOSAN-LN";
 export const LN_QR_TEXT = Object.freeze({
@@ -33,11 +34,15 @@ export function lnQrText(dok) {
   return `${LN_QR_PRAEFIX}:${id}:v${v}`;
 }
 
-/** Le numéro du LN Büro (`<Lettre>-<AAAA>-<NNNN>`, champ `lnNummer`), ou null. */
-export const LN_NUMMER_MUSTER = /^[A-Z]-\d{4}-\d{4}$/;
+/** Le numéro du LN Büro (`<Lettre>-<AAAA>-<NNNN>`, champ `rec.lnNummer` = LN_NUMMER_FELD, repli `felder.lnNr.wert` : ce que lit OF-2), ou null.
+ *  La forme est jugée par `lnNummerParse` (lnNummerKern.js, la moitié DB du lot). */
+export const LN_NUMMER_MUSTER = /^[A-Z]-\d{4}-\d{4,}$/;
 export function lnNummerVon(dok) {
-  const n = txt(dok && dok.lnNummer);
-  return LN_NUMMER_MUSTER.test(n) ? n : null;
+  const n = txt(dok && dok[LN_NUMMER_FELD]);
+  if (lnNummerParse(n)) return n;
+  const f = dok && dok.felder && dok.felder.lnNr;   // le même repli qu'OF-2 : felder.lnNr.wert
+  const w = txt(f && typeof f === "object" ? f.wert : f);
+  return lnNummerParse(w) ? w : null;
 }
 
 /** Le texte lisible SOUS le QR : « F-2026-0001 · v1 » quand le numéro existe, sinon « <id>:v<version> ».

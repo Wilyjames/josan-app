@@ -3,31 +3,39 @@
 //  Format `<Lettre>-<AAAA>-<NNNN>` (ex. F-2026-0001), compteur par projet et par année, attribué AU SERVEUR à la
 //  naissance du LN (jamais réutilisé) ; une version neuve le garde (`dok.lnNummer`, recopié par neueVersion).
 //
-//  LE PONT. L'attribution elle-même (RPC atomique, migration, lettre du projet) est la moitié DB du lot, livrée sur
-//  m9/offenbach-of1-db-1203 dans `src/modules/ln/lnNummer.js` (lnNummerZuteilen(supabase, projektKey, jahr)).
-//  Ce fichier ne la réécrit pas : il reçoit l'attributeur (`lnNummerZuteilerSetzen`) — tant qu'aucun n'est posé,
-//  AUCUN numéro n'est inventé (la case reste vide, comme aujourd'hui).
+//  LE PONT. Le tirage lui-même (RPC atomique ln_nummer_ziehen, migration, lettre du projet) est la moitié DB du lot
+//  (m9/offenbach-of1-db-1203) : `lnNummerZuteilen(supabase, projektKey, jahr)` → { ok, n }, mis en forme par
+//  `lnNummerFormat(projekt.ln_buchstabe, jahr, n)` et rangé dans `rec.lnNummer` (LN_NUMMER_FELD, lu par OF-2).
+//  Sans lettre, sous AUS, ou sur un refus du serveur : AUCUN numéro inventé (la case reste vide, comme aujourd'hui).
 // ============================================================
 import { lnProjektBueroAn, istBueroProjekt } from "./projektBuero.js";
+import { lnNummerZuteilen, lnNummerFormat, buchstabeGueltig, LN_BUCHSTABE_FELD } from "./lnNummer.js";
 import { LN_NUMMER_MUSTER, lnNummerVon } from "./lnQr.js";
 export { LN_NUMMER_MUSTER, lnNummerVon };
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 
-let ZUTEILER = null;
-/** Pose l'attributeur `(projektKey, jahr) => Promise<string | { nummer }>` ; null le retire. */
-export function lnNummerZuteilerSetzen(fn) { ZUTEILER = typeof fn === "function" ? fn : null; }
+/** Le tirage réel : la RPC du serveur (supabase chargé seulement à l'appel). */
+async function serverZuteilen(projektKey, jahr) {
+  const { supabase } = await import("../../supabase.js");
+  if (!supabase) return { ok: false, grund: "kein_server" };
+  return lnNummerZuteilen(supabase, projektKey, jahr);
+}
+let ZUTEILER = serverZuteilen;
+/** Remplace le tirage `(projektKey, jahr) => Promise<{ ok, n }>` (bancs) ; null rend le tirage du serveur. */
+export function lnNummerZuteilerSetzen(fn) { ZUTEILER = typeof fn === "function" ? fn : serverZuteilen; }
 
-
-/** L'attribution à la NAISSANCE d'un LN Büro : AUS, projet non Büro, sans année ou sans attributeur → null.
- *  Une réponse au mauvais format → null (rien d'inventé). */
+/** Le numéro à la NAISSANCE d'un LN Büro, « F-2026-0001 », ou null : AUS, projet non Büro, sans lettre valide,
+ *  sans année, refus ou panne du serveur (rien d'inventé, aucun appel sans lettre). */
 export async function lnNummerFuerGeburt({ projekt = null, jahr = null } = {}, { an = lnProjektBueroAn(), zuteilen = ZUTEILER } = {}) {
   if (!an || !istBueroProjekt(projekt) || typeof zuteilen !== "function") return null;
+  const buchstabe = txt(projekt[LN_BUCHSTABE_FELD]);
+  if (!buchstabe || !buchstabeGueltig(buchstabe, [], projekt.id).ok) return null;
   const j = Number(jahr);
   if (!Number.isInteger(j) || j < 2000 || j > 2999) return null;
-  const r = await zuteilen(txt(projekt.id), j);
-  const n = txt(typeof r === "string" ? r : r && (r.nummer || r.lnNummer));
-  return LN_NUMMER_MUSTER.test(n) ? n : null;
+  let r = null;
+  try { r = await zuteilen(txt(projekt.id), j); } catch { return null; }
+  return r && r.ok ? lnNummerFormat(buchstabe, j, r.n) : null;
 }
 
 /** L'année du Leistungszeitraum d'un brouillon (`zeitraum.von`), ou null. */

@@ -11,6 +11,10 @@ export const LN_MODUS_BUERO = "infrago_buero";
 export const LN_BUCHSTABE_FELD = "ln_buchstabe";
 /** Le champ du LN qui porte son numéro (chaîne « F-2026-0001 »). */
 export const LN_NUMMER_FELD = "lnNummer";
+/** Le projet (id de state:projekte) d'un LN Büro, posé à la préparation ; lu par le serveur d'OF-2. Jamais sur un LN Standard. */
+export const LN_PROJEKT_FELD = "lnProjekt";
+/** L'équipe du LN Büro d'après l'heure de début du Kasten (« 06 », « 14 », « 22 », sinon « ») ; informatif (tri du mail). */
+export const LN_SCHICHT_FELD = "lnSchicht";
 /** Le nom de la RPC du serveur. */
 export const LN_NUMMER_RPC = "ln_nummer_ziehen";
 
