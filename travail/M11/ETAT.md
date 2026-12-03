@@ -25,3 +25,4 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 
 ## JOURNAL
 - 03.12 : bus lu (PROTOCOLE, AGENTS, NACHTRAG-MODELL-1203 en entier). Plan posé. Attente du feu de M3 sur Q1/Q2 ; je commence le moteur (pur, sans risque).
+- 03.12 : moteur pur poussé @848f2a0852 (m11/nachtrag-modell-1203) : src/modules/projekte/nachtragModell.js + __tests__/nachtrag-modell-1203-moteur.test.js → 45 passed (mutations D7 et D11 contrôlées : les bancs rougissent). Préavis envoyé à M9 (ProjekteBereich). Sous-agent écrans lancé (NachtragModellPanel + montage + masquages).
