@@ -29,6 +29,7 @@ import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
+import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
 
@@ -380,6 +381,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
         zuordnungen={zuordnungen} heute={heute} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) */}
       {entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
+      {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
 
       {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸️"
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}
