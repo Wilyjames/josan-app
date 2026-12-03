@@ -4,6 +4,10 @@
 //  390 / 1280 px × clair / sombre × (carte repliée, brouillon reçu + simulé, Träger simulé, chaîne d'escalade d'une étape) : aucun défilement horizontal, rien hors de
 //  la fenêtre, chaque bouton de la carte ≥ 44 × 44 px, contraste AA ; Simulieren = AUCUN appel ; le brouillon fait défiler jusqu'à la
 //  carte. Captures PNG : $REGEL_BILDER (sinon aucune).
+//  R2 (revue M3, 04.12) : AU TÉLÉPHONE SIMULÉ (390 px, CDP Emulation.setCPUThrottlingRate 4), au VOLUME réel (?gross=1) —
+//  « Simulieren » ne bloque pas le fil principal : chaque tâche longue (PerformanceObserver longtask) < 100 ms, du clic au
+//  résultat ; le jumeau tourne dans un Worker (vu par Playwright) ; « avant » vient du cache au 2e clic du même Ablauf ;
+//  le bouton montre l'avancement ; Verwerfen annule. Mesures : MESSUNG R2 … (console).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -133,5 +137,91 @@ describe("ZWILLING · Einstellung testen — Chromium, 390/1280 × clair/sombre"
       await page.close();
     }
     expect(fehler).toEqual([]);
+  }, 600000);
+
+  it("R2 : au téléphone simulé (CPU ×4), au volume réel — chaque tranche < 100 ms, Worker, « avant » en cache, annulable", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+    await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+    const worker = [];
+    page.on("worker", (w) => worker.push(w.url()));
+    await page.addInitScript(() => {
+      window.__lang = [];
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lang.push({ t: e.startTime, d: e.duration }); }).observe({ type: "longtask", buffered: true });
+    });
+    await page.goto(`${basis}${SEITE}?gross=1`, { timeout: 120000 });
+    await page.waitForSelector("[data-cockpit='regel-test']", { timeout: 90000 });
+    await page.waitForFunction(() => document.querySelectorAll("[data-cockpit-karte='laufen']").length === 2);
+    await page.evaluate(() => window.__entwurf({ art: "frist", ablaufId: "urlaubsantrag", nr: 2, wert: 20, alt: 2, quelle: "lernen", beleg: { n: 6, median_wt: 9, tage: 28 } }));
+    await page.waitForSelector("[data-regel-geste='simulieren']:not([disabled])", { timeout: 60000 });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await page.waitForTimeout(500);
+    const messung = async (name, nachKlick = null) => {
+      const t0 = await page.evaluate(() => { window.__lang = []; window.__stufen = []; window.__t0 = performance.now(); return window.__t0; });
+      await page.evaluate(() => {   // l'avancement, tel que l'écran le montre
+        const b = document.querySelector("[data-regel-geste='simulieren']");
+        window.__beob = new MutationObserver(() => { const t = b.innerText; if (!window.__stufen.includes(t)) window.__stufen.push(t); });
+        window.__beob.observe(b, { childList: true, subtree: true, characterData: true });
+      });
+      await page.click("[data-regel-geste='simulieren']");
+      if (nachKlick) await nachKlick();
+      else await page.waitForSelector("[data-regel-ergebnis]", { timeout: 120000 });
+      const r = await page.evaluate((s) => { window.__beob.disconnect(); return { ms: performance.now() - s, lang: window.__lang.filter((x) => x.t >= s), stufen: window.__stufen }; }, t0);
+      const max = r.lang.reduce((m, x) => Math.max(m, x.d), 0);
+      return { name, gesamt: Math.round(r.ms), max: Math.round(max), n: r.lang.length, stufen: r.stufen };
+    };
+    const m1 = await messung("frist (avant + après)");
+    const text1 = await page.evaluate(() => document.querySelector("[data-cockpit='regel-test']").innerText);
+    // 2e Änderung du même Ablauf : « avant » en cache, une seule passe du jumeau
+    await page.click("[data-regel-geste='verwerfen']");
+    await page.evaluate(() => window.__entwurf({ art: "eskalation", ablaufId: "urlaubsantrag", nr: 2, wert: ["erinnerung", "vertretung", "leitung"], quelle: "lernen", beleg: { n: 9, mit_frist: 9, im_soll: 3, anteil: 33, tage: 30 } }));
+    await page.waitForSelector("[data-regel-kette]");
+    const m2 = await messung("kette (avant en cache)");
+    // Verwerfen pendant le calcul : rien ne s'affiche, le bouton revient
+    await page.click("[data-regel-geste='verwerfen']");
+    await page.evaluate(() => window.__entwurf({ art: "stufe", ablaufId: "krankmeldung", nr: null, wert: 3, quelle: "hand" }));
+    await page.waitForSelector("[data-regel-geste='simulieren']:not([disabled])");
+    const m3 = await messung("stufe krankmeldung, annulé", async () => {
+      await page.waitForSelector("[data-regel-laeuft]");
+      await page.click("[data-regel-laeuft]");
+      await page.waitForTimeout(3000);
+    });
+    const nachAbbruch = await page.evaluate(() => ({ ergebnis: document.querySelectorAll("[data-regel-ergebnis]").length,
+      knopf: document.querySelector("[data-regel-geste='simulieren']").innerText, aus: !!document.querySelector("[data-regel-geste='simulieren']").disabled }));
+    // témoins (APRÈS les mesures : celles-ci partent à froid) : l'observateur voit bien une tâche longue ; le rejeu d'hier (d'un tenant, sur le fil) en était une
+    // (en texte : vitest réécrirait l'import() d'une fonction passée à evaluate)
+    const zeuge = await page.evaluate(`(async () => {
+      window.__lang = [];
+      const t = performance.now(); while (performance.now() - t < 150) { /* tâche longue voulue */ }
+      await new Promise((r) => { setTimeout(r, 0); });
+      const m = await import("/src/modules/tagesbericht/rejeuReglage.js");
+      const a = m.aenderungAus({ art: "frist", ablaufId: "urlaubsantrag", nr: 2, wert: 20 }, window.__verlauf);
+      const t1 = performance.now(); m.rejeuVergleich(window.__verlauf, a); const sync = performance.now() - t1;
+      await new Promise((r) => { setTimeout(r, 200); });
+      return { lang: window.__lang.map((x) => Math.round(x.d)), sync: Math.round(sync) };
+    })()`);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    if (BILDER) {   // la capture de l'avancement (hors mesure)
+      await page.evaluate(() => window.__entwurf({ art: "frist", ablaufId: "urlaubsantrag", nr: 1, wert: 5, quelle: "lernen", beleg: { n: 4, median_wt: 5, tage: 28 } }));
+      await page.waitForSelector("[data-regel-geste='simulieren']:not([disabled])");
+      await page.click("[data-regel-geste='simulieren']");
+      await page.waitForSelector("[data-regel-laeuft]");
+      await (await page.$("[data-cockpit='regel-test']")).screenshot({ path: path.join(BILDER, "390px-hell-rechnet.png") });
+      await page.click("[data-regel-laeuft]");
+    }
+    console.log(`MESSUNG R2 (390 px, CPU ×4, ${await page.evaluate(() => navigator.hardwareConcurrency)} cœurs) : `
+      + [m1, m2, m3].map((m) => `${m.name} : total ${m.gesamt} ms, plus longue tâche ${m.max} ms (${m.n} ≥ 50 ms), avancement ${JSON.stringify(m.stufen)}`).join(" · ")
+      + ` · Worker : ${worker.length} · témoins : boucle 150 ms vue ${JSON.stringify(zeuge.lang)}, rejeu d'un tenant sur le fil ${zeuge.sync} ms`);
+    await page.close();
+    expect(zeuge.lang.some((d) => d >= 150)).toBe(true);
+    expect(Math.max(...zeuge.lang)).toBeGreaterThanOrEqual(100);   // hier : une tâche longue (sync ≈ zeuge.sync ms)
+    expect(text1).toContain("Verspätungen vermieden:");
+    for (const m of [m1, m2, m3]) expect(m.max, m.name).toBeLessThan(100);
+    expect(worker.length).toBeGreaterThanOrEqual(2);
+    expect(worker.every((u) => /rejeuRechner\.worker/.test(u))).toBe(true);
+    expect(m1.stufen.some((t) => /Simuliere … 1\/2/.test(t))).toBe(true);
+    expect(m2.stufen.some((t) => /Simuliere … 1\/2/.test(t))).toBe(true);   // « avant » du cache : 1/2 tout de suite
+    expect(m2.gesamt).toBeLessThan(m1.gesamt);
+    expect(nachAbbruch).toEqual({ ergebnis: 0, knopf: "▶ Simulieren", aus: false });
   }, 600000);
 });

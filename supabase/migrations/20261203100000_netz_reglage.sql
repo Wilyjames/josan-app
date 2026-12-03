@@ -24,10 +24,18 @@
 --       aufgabe_id (l'Aufgabe appartenait à l'ancienne fonction) — gardée dans la version pour le retour ;
 --     · un Träger neuf change l'empreinte du pas (20261202000480) : le pas redevient « geändert » et le réseau ne fait que le
 --       PROPOSER (≤ 1) jusqu'à une nouvelle Einstufung. Aucun niveau n'est monté ici, jamais : paie et argent restent ≤ 1.
+--     · R1 (revue M3, 04.12) : une étape Lohn / Geld NE SE DÉPLACE PAS — changement de Träger refusé ICI (22023), jugé par la
+--       classification du serveur (netz_reglage_schutz : netz_motor_schutz, comme le moteur, + netz_schutz_klasse_von sous
+--       netz:schutz_erweitert_1202) : paie, geld, non classée (« neu ») ou juge en échec (dans le doute) avant ; paie / geld après
+--       (pas VERS la paie : l'exception annule l'écriture). La Frist n'est pas concernée.
 --  ③ « Zurücksetzen » en un clic : netz_reglage_zurueck(p_version, p_grund) — rétablit l'état AVANT de cette version, si le pas
 --     est encore dans l'état APRÈS (sinon PT409) ; motif obligatoire ; une version NEUVE (art zurueck). Pas de simulation
---     exigée : on revient à un état déjà vécu (comme netz_steuerung_zurueck).
+--     exigée : on revient à un état déjà vécu (comme netz_steuerung_zurueck). Un retour de Träger déplace l'étape : même juge
+--     (R1) — paie, geld ou juge en échec, avant ou après : 22023, rien d'écrit.
 --  ④ netz_reglage_versionen() → { liste (50 dernières : ids, nombres, « von_ich », « gilt »), ablaeufe [{ id, version }] }.
+--     « gilt » (R6, revue M3) = la version est la DERNIÈRE de son pas (ablauf_id, nr — Frist et Träger confondus), le pas est
+--     ENCORE exactement dans son état APRÈS (l'instantané entier) et l'Ablauf n'est pas archivé ; vaut aussi pour une version
+--     « zurueck » (l'annuler rétablit le changement). C'est exactement là que l'écran offre « Zurücksetzen ».
 -- PAIE : aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel n'est lue ; aucun niveau touché.
 -- 0 DELETE. Inverse : supabase/rollback/20261203100000_netz_reglage_inverse.sql (JAMAIS JOUÉ D'OFFICE).
 -- Fiche : docs/schalter/zwilling-rejeu-reglage-1203.md · Banc : src/modules/tagesbericht/__tests__/netz-reglage-1203-pglite.test.js
@@ -162,6 +170,39 @@ $$;
 revoke all on function public.netz_reglage_schreiben(public.tagesbericht_ablaeufe, int, jsonb) from public, anon, authenticated;
 grant execute on function public.netz_reglage_schreiben(public.tagesbericht_ablaeufe, int, jsonb) to service_role;
 
+-- ①b R1 (revue M3, 04.12) : le JUGE du garde-fou d'une étape pour un changement de Träger — la classification du serveur, la
+-- même que le moteur : netz_motor_schutz (mots du catalogue, schutz_extra, table netz_schutz_klassen sous netz:schutz_erweitert,
+-- décision « alle Abläufe ») ET netz_schutz_klasse_von (la table seule, si elle existe). → 'paie' | 'geld' | 'neu' | 'unbekannt'
+-- (le juge a échoué : DANS LE DOUTE, refusé) | null (rien qui interdise le déplacement).
+create or replace function public.netz_reglage_schutz(p_ablauf text, p_nr int)
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v1 text;
+  v2 text;
+begin
+  begin
+    v1 := public.netz_motor_schutz(p_ablauf, p_nr, null);
+    if to_regprocedure('public.netz_schutz_klasse_von(text,integer,text)') is not null
+       and coalesce((select c.value ->> 'netz:schutz_erweitert_1202' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+      v2 := public.netz_schutz_klasse_von(p_ablauf, p_nr, null);
+    end if;
+  exception when others then
+    return 'unbekannt';
+  end;
+  if 'paie' in (v1, v2) then return 'paie'; end if;
+  if 'geld' in (v1, v2) then return 'geld'; end if;
+  if 'neu' in (v1, v2) then return 'neu'; end if;
+  return null;
+end;
+$$;
+revoke all on function public.netz_reglage_schutz(text, int) from public, anon, authenticated;
+grant execute on function public.netz_reglage_schutz(text, int) to service_role;
+
 -- ② Übernehmen ------------------------------------------------------------------------------
 create or replace function public.netz_reglage_anwenden(p_entwurf jsonb, p_grund text, p_ablauf_version int, p_ergebnis jsonb)
 returns jsonb
@@ -184,6 +225,7 @@ declare
   v_f text;
   v_nach int;
   v_version int;
+  v_schutz text;
   k text;
 begin
   if p_entwurf is null or jsonb_typeof(p_entwurf) <> 'object' then
@@ -243,9 +285,21 @@ begin
     if v_f = v_alt ->> 'funktion_id' then
       raise exception 'Keine Änderung: das ist schon der geltende Träger' using errcode = '22023';
     end if;
+    -- R1 (revue M3, 04.12) : une étape Lohn / Geld ne se déplace pas (règle dure) ; non classée ou juge en échec : refusé
+    v_schutz := public.netz_reglage_schutz(v_ablauf, v_nr);
+    if v_schutz is not null then
+      raise exception 'Schutz (%): dieser Schritt wird nicht verschoben — ein Mensch entscheidet', v_schutz using errcode = '22023';
+    end if;
     v_ziel := (v_alt - 'aufgabe_id') || jsonb_build_object('funktion_id', v_f);   -- l'ancre suivait l'ancienne fonction
   end if;
   v_nach := public.netz_reglage_schreiben(v_a, v_nr, v_ziel);
+  -- R1 : et pas VERS la paie / l'argent (le texte de l'étape porte la fonction) ; l'exception annule l'écriture du modèle
+  if v_art = 'traeger' then
+    v_schutz := public.netz_reglage_schutz(v_ablauf, v_nr);
+    if v_schutz in ('paie', 'geld', 'unbekannt') then
+      raise exception 'Schutz (%): dieser Schritt wird nicht verschoben — ein Mensch entscheidet', v_schutz using errcode = '22023';
+    end if;
+  end if;
   perform pg_advisory_xact_lock(hashtext('netz_reglage_versionen'));
   select coalesce(max(version), 0) + 1 into v_version from public.netz_reglage_versionen;
   insert into public.netz_reglage_versionen (version, art, feld, ablauf_id, nr, alt, neu, ablauf_version_vorher, ablauf_version_nachher,
@@ -274,6 +328,7 @@ declare
   v_ziel jsonb;
   v_nach int;
   v_version int;
+  v_schutz text;
 begin
   select * into v from public.netz_reglage_versionen x where x.version = p_version;
   if not found then
@@ -288,7 +343,18 @@ begin
     raise exception 'Der Schritt wurde inzwischen geändert — bitte neu laden' using errcode = 'PT409';
   end if;
   v_ziel := v.alt;
+  -- R1 (revue M3, 04.12) : revenir sur un Träger déplace aussi l'étape — une étape Lohn / Geld (aujourd'hui, ou par son retour)
+  -- ne bouge pas ; juge en échec : refusé. (« neu » permis ici : le retour rend l'empreinte d'hier.)
+  if v.feld = 'traeger' and public.netz_reglage_schutz(v.ablauf_id, v.nr) in ('paie', 'geld', 'unbekannt') then
+    raise exception 'Schutz: dieser Schritt wird nicht verschoben — ein Mensch entscheidet' using errcode = '22023';
+  end if;
   v_nach := public.netz_reglage_schreiben(v_a, v.nr, v_ziel);
+  if v.feld = 'traeger' then
+    v_schutz := public.netz_reglage_schutz(v.ablauf_id, v.nr);
+    if v_schutz in ('paie', 'geld', 'unbekannt') then
+      raise exception 'Schutz (%): dieser Schritt wird nicht verschoben — ein Mensch entscheidet', v_schutz using errcode = '22023';
+    end if;
+  end if;
   perform pg_advisory_xact_lock(hashtext('netz_reglage_versionen'));
   select coalesce(max(version), 0) + 1 into v_version from public.netz_reglage_versionen;
   insert into public.netz_reglage_versionen (version, art, feld, ablauf_id, nr, alt, neu, ablauf_version_vorher, ablauf_version_nachher,
@@ -315,7 +381,7 @@ begin
     'liste', coalesce((select jsonb_agg(jsonb_build_object('version', x.version, 'art', x.art, 'feld', x.feld, 'ablauf_id', x.ablauf_id, 'nr', x.nr,
                          'alt', x.alt, 'neu', x.neu, 'zurueck_auf', x.zurueck_auf, 'quelle', x.quelle, 'ergebnis', x.ergebnis, 'grund', x.grund,
                          'geaendert_am', x.geaendert_am, 'von_ich', x.geaendert_von is not distinct from v_wer,
-                         -- « gilt » : la dernière version de ce pas et de ce champ, et le pas est encore dans son état APRÈS
+                         -- « gilt » (R6) : la dernière version de ce pas (Frist et Träger confondus), le pas encore exactement dans son état APRÈS
                          'gilt', x.version = (select max(y.version) from public.netz_reglage_versionen y
                                                where y.ablauf_id = x.ablauf_id and y.nr = x.nr)
                                  and public.netz_reglage_schritt(a.schritte, x.nr) is not distinct from x.neu and a.archiviert_am is null)
