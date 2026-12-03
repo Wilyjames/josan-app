@@ -91,3 +91,25 @@ Commun : Auftraggeber DB InfraGO AG · Auftragnehmer Josan GmbH · LV « Sicheru
 - Le Zeitplan (lundi, semaine précédente) ne fait que regrouper et expédier les LN DÉJÀ freigegeben de la période. Retire « Jetzt senden (ohne fehlende) » comme envoi d'un non-freigegeben : il n'existe pas ; il envoie seulement les freigegeben et laisse les autres en attente.
 - LN freigegeben APRÈS le lundi : part automatiquement au prochain passage du cron (complément de la même période), réglable « sofort nach Freigabe / nächster Termin ».
 - Secrets constatés 03.12 16:26Z (noms seuls, staging + prod) : MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET. MS_SENDER_MAILBOX absent = normal (adresses gérées dans l'écran).
+
+## Complément propriétaire 03.12 (6) : le Bauüberwacher signe TOUJOURS
+« Non, le Bauüberwacher doit toujours signer. » → Variante Büro = SEULE la zone Sakra devient « Für die Richtigkeit: LN-Management ». La zone Auftraggeber/Bauüberwacher reste celle du standard Infrago (signature + Blockschrift). Signatures requises : LN-Management + Bauüberwacher. Remplace l'ancienne ligne « la zone auftraggeber est RETIRÉE ».
+
+## Complément propriétaire 03.12 (7) : l'e-mail sert à faire signer le Bauüberwacher
+« Quand on envoie par mail, c'est justement parce que le Bauüberwacher signe. »
+→ Ordre : préparation auto → Bearbeitung → signature LN-Management (pad) → Freigabe → envoi e-mail (lundi) au Bauüberwacher → il signe la zone Auftraggeber → retour signé.
+- Freigabe et envoi exigent SEULEMENT ln_management. La zone Auftraggeber part VIDE (titre standard), à signer par le destinataire.
+- Statut LN après envoi : « versendet · wartet auf Unterschrift Bauüberwacher ». Complet = retour signé enregistré (dépôt du PDF signé via le Postfach/Upload existant, rattaché au même LN) → « vollständig ».
+- Relance : si pas de retour après N jours ouvrés (réglable, défaut 5), cloche au LN-Manager + bouton « erneut senden ».
+- (Plus tard, option : lecture automatique de la boîte de l'expéditeur pour les retours — pas dans OF-1/OF-2.)
+
+## Complément propriétaire 03.12 (8) : matériel sur la ligne du LN
+« Quand on met un matériel, ça doit se mettre sur la ligne… 1 Sakra a toujours 1 GSMR. »
+→ LN préparé (variante Büro, OF-1) : le matériel planifié dans le Kasten (Material/Gerät du jour) est reporté dans les colonnes 5 du LN (GSMR, WGH, EG, EB, Sh2, PKW/km) sur la ligne de la personne qui le porte (ou la ligne du chef d'équipe si le matériel est au Kasten sans porteur).
+- Règle fixe : toute ligne de Tätigkeit C (Sakra) reçoit GSMR = 1 d'office (modifiable en Bearbeitung).
+- Rien d'inventé d'autre : un matériel sans correspondance de colonne reste en Bemerkungen.
+- Vérifier si la préparation standard (hors Büro) fait déjà ce report ; si non, le proposer sous clé séparée.
+
+## Complément propriétaire 03.12 (9) : GSMR automatique dès la planification
+« Donc quand un Sakra est programmé, il a automatiquement 1 GSMR. »
+→ Lot séparé, tous chantiers, clé plan:sakra_gsmr_auto_1203 (AUS) : quand une personne est planifiée avec la Tätigkeit Sakra (C) dans un Kasten, le matériel du jour reçoit automatiquement 1 GSMR porté par cette personne (type GSMR ; l'appareil précis reste au choix de la Dispo/Material s'il est suivi par numéro). Retirer le Sakra ou changer sa Tätigkeit retire ce GSMR auto (jamais un GSMR posé à la main). Pas de doublon si un GSMR est déjà là. Le LN (préparé ou non) le reprend via la règle (8).
