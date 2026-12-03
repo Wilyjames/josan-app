@@ -17,14 +17,23 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { steuerungRepository } from "../netzVorschlaege.js";
 import { reglageRepository } from "../rejeuReglageDienst.js";
 import { entwurfAbonnieren, entwurfAktuell, entwurfLeeren } from "../zwillingEntwurf.js";
-import { aenderungAus, rejeuVergleich, aenderungText, belegText, vergleichZeilen, lastZeilen, reglageFehler, reglageVersionZeilen,
+import { aenderungAus, rejeuPlanSchritte, rejeuHistorieSchritte, rejeuErgebnis, aenderungText, belegText, vergleichZeilen, lastZeilen, reglageFehler, reglageVersionZeilen,
   grundVorschlag, REJEU_TEXT as R, FRIST_MAX, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
 import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.js";
+import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
 const PALIER_TEXT = Object.freeze({ erinnerung: "Erinnerung", vertretung: "Vertretung", leitung: "Leitung", gf: "Geschäftsführung" });
 const STUFE_TEXT = Object.freeze({ 0: "0 · Aus", 1: "1 · Vorschlagen", 2: "2 · Automatisch mit Einspruch", 3: "3 · Automatisch" });
+const ruhe = () => new Promise((r) => { setTimeout(r, 0); });   // rend la main au navigateur entre deux tranches
+/** Un générateur de rejeuReglage.js, une tranche par tâche (R2) ; s'arrête dès que `weiter()` est faux. */
+async function stueckweise(gen, weiter) {
+  await ruhe();
+  let x = gen.next();
+  while (!x.done) { await ruhe(); if (!weiter()) return null; x = gen.next(); }
+  return x.value;
+}
 const leer = () => ({ art: "frist", ablaufId: "", nr: "", wert: "", signal: null, quelle: "hand", beleg: null, alt: null });
 const ausEntwurf = (e) => ({ art: e.art, ablaufId: e.ablaufId || "", nr: e.nr == null ? "" : String(e.nr),
   wert: Array.isArray(e.wert) ? [...e.wert] : String(e.wert), signal: e.signal || null, quelle: e.quelle || "hand", beleg: e.beleg || null, alt: e.alt ?? null });
@@ -45,6 +54,8 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const [grund, setGrund] = useState("");
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [rechnet, setRechnet] = useState(null);   // { fertig, gesamt } pendant « Simulieren » (le jumeau tourne hors du fil)
+  const lauf = useRef(null);   // la simulation en cours : { abbrechen }
 
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
   const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
@@ -63,6 +74,8 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     try { if (wurzel.current && typeof wurzel.current.scrollIntoView === "function") wurzel.current.scrollIntoView({ block: "start", behavior: "smooth" }); } catch { /* sans défilement */ }
   };
   useEffect(() => entwurfAbonnieren(() => aufnehmen(entwurfAktuell())), []);
+  // la carte disparaît : la simulation en cours s'arrête (son Worker est tué)
+  useEffect(() => () => { if (lauf.current) lauf.current.abbrechen(); lauf.current = null; }, []);
   // lecture à l'OUVERTURE seulement (jamais au rendu du Cockpit), hors du corps de l'effet
   useEffect(() => {
     if (!offen || verlauf !== undefined) return undefined;
@@ -111,13 +124,42 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     setMeldung(null);
   };
 
-  // SIMULIEREN : au clic, en mémoire — aucun appel, rien d'écrit
-  const simulieren = () => {
+  // SIMULIEREN : au clic, en mémoire — aucun appel, rien d'écrit. Le plan et le résultat se calculent ici, chacun dans sa
+  // tranche ; les deux rejeux du jumeau tournent hors du fil principal (zwillingRechnen : Worker, « avant » en cache).
+  const anhalten = () => { const l = lauf.current; lauf.current = null; if (l) l.abbrechen(); setRechnet(null); };
+  const simulieren = async () => {
     if (!verlauf) { setMeldung({ fehler: true, text: tt(R.nicht_gelesen) }); return; }
+    anhalten();
     const a = aenderungAus(roherEntwurf(), verlauf);
-    const r = a.fehler ? { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich } : rejeuVergleich(verlauf, a);
+    if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich } }); setMeldung(null); return; }
+    const ich = { abbrechen: () => {} };
+    lauf.current = ich;
+    setSim(null); setMeldung(null); setRechnet({ fertig: 0, gesamt: 2 });
+    const weiter = () => lauf.current === ich;
+    const plan = await stueckweise(rejeuPlanSchritte(verlauf, a), weiter);
+    if (!weiter()) return;
+    if (plan.fehler) { lauf.current = null; setRechnet(null); setSim({ schluessel, a, r: plan }); return; }
+    const job = (seite) => ({ verlauf: plan[seite].verlauf, einstellung: plan[seite].einstellung, stichtag: plan.stichtag, takt: plan.takt });
+    const l = zwillingRechnen([{ ...job("alt"), schluessel: plan.schluessel }, job("neu")],
+      { fortschritt: (fertig, gesamt) => { if (lauf.current === ich) setRechnet({ fertig, gesamt }); } });
+    ich.abbrechen = l.abbrechen;
+    l.ergebnis.catch(() => {});   // annulé pendant l'histoire : le refus est attendu, jamais « non traité »
+    const hv = await stueckweise(rejeuHistorieSchritte(plan), weiter);   // pendant que le jumeau tourne
+    if (!weiter()) return;
+    let ra; let rn;
+    try { [ra, rn] = await l.ergebnis; } catch (e) {
+      if (lauf.current !== ich) return;
+      lauf.current = null; setRechnet(null);
+      if (!e || !e.abgebrochen) setSim({ schluessel, a, r: { fehler: R.nicht_gelesen, nichtGelesen: true } });
+      return;
+    }
+    if (!weiter()) return;
+    await ruhe();
+    if (!weiter()) return;
+    const r = rejeuErgebnis(plan, ra, rn, hv);
+    lauf.current = null; setRechnet(null);
     setSim({ schluessel, a, r });
-    if (!r.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) }); } else setMeldung(null);
+    setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) });
   };
   const fehler = async (r) => {
     const f = reglageFehler(r);
@@ -154,7 +196,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     await fertig(`${tt(R.uebernommen)} ${res && res.version}.`);
   };
   // VERWERFEN : rien n'est envoyé
-  const verwerfen = () => { entwurfLeeren(); setSim(null); setGrund(""); setForm(leer()); setMeldung({ fehler: false, text: tt(R.verworfen) }); };
+  const verwerfen = () => { anhalten(); entwurfLeeren(); setSim(null); setGrund(""); setForm(leer()); setMeldung({ fehler: false, text: tt(R.verworfen) }); };
   const zuruecksetzen = async (v) => {
     if (laeuft) return;
     setLaeuft(true); setMeldung(null);
@@ -198,13 +240,15 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
               {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
                 [...(form.art === "stufe" ? [{ id: "", text: "Ganzer Ablauf" }] : []), ...schritte.map((s) => ({ id: String(s.nr), text: titel(s.nr) }))]), "nr")}
-              {form.art === "frist" ? feld(`Frist (Werktage, 1–${FRIST_MAX})`, zahl("frist", String(wertJetzt()), 1, FRIST_MAX, setze("wert")), "wert") : null}
+              {form.art === "frist" ? feld(`Frist (Werktage, 0–${FRIST_MAX})`, zahl("frist", String(wertJetzt()), 0, FRIST_MAX, setze("wert")), "wert") : null}
               {form.art === "traeger" ? feld("Neuer Träger", wahl("wert", String(wertJetzt()), aktiveF.map((f) => ({ id: f.id, text: f.name || f.id }))), "wert") : null}
               {form.art === "stufe" ? feld("Neue Stufe", wahl("wert", String(wertJetzt()), [0, 1, 2, 3].map((s) => ({ id: String(s), text: STUFE_TEXT[s] }))), "wert") : null}
               {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
                 {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
               {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
-              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft} onClick={simulieren}>▶ {tt("Simulieren")}</button>
+              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet}
+                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : `▶ ${tt("Simulieren")}`}</button>
+              {rechnet ? <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="verwerfen" data-regel-laeuft="" onClick={verwerfen}>✖ {tt("Verwerfen")}</button> : null}
             </>}
           </div>
         ) : null}

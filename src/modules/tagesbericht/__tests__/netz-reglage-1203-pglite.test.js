@@ -6,6 +6,8 @@
 //   ③ Übernehmen : sans simulation 55000 ; modèle changé depuis PT409 ; forme fermée (stufe, Frist 31, inchangé) 22023 ;
 //      Frist puis Träger : version du modèle + 1, version de réglage, aucune ligne de niveau touchée (paie ≤ 1 inchangée)
 //   ④ Zurücksetzen en un clic : l'état d'avant, nouvelle version ; deux fois : PT409 ; « gilt »
+//   ④b R1 (revue M3) : Träger d'une étape Lohn → 22023, Geld → 22023, VERS une fonction de paie → 22023 (écriture annulée),
+//      étape libre → écrit ; juge en échec → refusé ; retour d'un Träger devenu Lohn → 22023 ; à chaque refus RIEN n'écrit
 //   ⑤ temps : chaque RPC < 1 s au volume ; le rejeu du navigateur sur le verlauf réel de ce volume, mesuré
 // ============================================================
 import fs from "node:fs";
@@ -21,7 +23,8 @@ const CLE = "zwilling:rejeu_reglage_1203";
 const INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261203100000_netz_reglage_inverse.sql"), "utf8");
 const MIG = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261203100000_netz_reglage.sql"), "utf8");
 const FUNKTIONEN = ["netz_reglage_an()", "netz_reglage_leitung()", "netz_reglage_grund(text)", "netz_reglage_schritt(jsonb,integer)",
-  "netz_reglage_schreiben(tagesbericht_ablaeufe,integer,jsonb)", "netz_reglage_anwenden(jsonb,text,integer,jsonb)", "netz_reglage_zurueck(integer,text)", "netz_reglage_versionen()"];
+  "netz_reglage_schreiben(tagesbericht_ablaeufe,integer,jsonb)", "netz_reglage_anwenden(jsonb,text,integer,jsonb)", "netz_reglage_zurueck(integer,text)", "netz_reglage_versionen()",
+  "netz_reglage_schutz(text,integer)"];
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
@@ -175,6 +178,63 @@ describe("④ Zurücksetzen", () => {
     expect(await als("chefin", "select public.netz_reglage_zurueck(1, 'zurück auf vorher') r")).toMatch(/^PT409 /);
     h = await als("chefin", "select public.netz_reglage_versionen() r");
     expect(h.liste.find((x) => x.version === 1).gilt).toBe(false);
+  });
+});
+
+describe("④b R1 (revue M3) : une étape Lohn / Geld ne se déplace pas — jugé au serveur (netz_reglage_schutz)", () => {
+  it("Träger : Lohn 22023, Geld 22023, vers la paie 22023 (annulé), libre : écrit ; rien n'écrit à chaque refus", async () => {
+    await schalter({ [CLE]: "an" });
+    await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('lohn_buchhaltung', 'Lohnbuchhaltung', 90) on conflict do nothing`);
+    await q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ('zahlung_frei', 'Zahlung freigeben', 1, $1::jsonb) on conflict do nothing`,
+      [J([{ nr: 1, funktion_id: "f_01", titel: "Prüfen", frist_werktage: 2 }, { nr: 2, funktion_id: "f_02", titel: "Überweisung", frist_werktage: 1 }])]);
+    expect((await eins("select public.netz_reglage_schutz('lohn_monat', 1) s")).s).toBe("paie");
+    expect((await eins("select public.netz_reglage_schutz('zahlung_frei', 2) s")).s).toBe("geld");
+    const vor = await stand();
+    for (const id of ["lohn_monat", "zahlung_frei"]) {
+      const m = await modell(id);
+      for (const nr of m.schritte.map((x) => x.nr)) {
+        const ziel = m.schritte[nr - 1].funktion_id === "f_03" ? "f_04" : "f_03";
+        expect(await anwenden("chefin", { art: "traeger", ablauf_id: id, nr, wert: ziel }, { version: m.version, ergebnis: ERG("traeger") }), `${id}#${nr}`)
+          .toMatch(/^22023 Schutz \((paie|geld)\)/);
+      }
+      expect(await modell(id)).toEqual(m);
+    }
+    // une étape libre VERS une fonction de paie : écrite, rejugée, annulée
+    const B = (await eins("select id from public.tagesbericht_ablaeufe where id like 'ablauf_%' and id <> $1 order by id limit 1", [A])).id;
+    const mb = await modell(B);
+    const nameB = (await eins("select name from public.tagesbericht_ablaeufe where id = $1", [B])).name;
+    expect((await eins("select public.netz_reglage_schutz($1, 1) s", [B])).s).toBeNull();
+    expect(await anwenden("chefin", { art: "traeger", ablauf_id: B, nr: 1, wert: "lohn_buchhaltung" }, { version: mb.version })).toMatch(/^22023 Schutz \(paie\)/);
+    expect(await modell(B)).toEqual(mb);
+    expect(await stand()).toEqual(vor);
+    // le juge en échec : dans le doute, refusé
+    await db.exec("begin");
+    await db.exec(`alter function public.netz_motor_schutz(text, int, text) rename to netz_motor_schutz_weg`);
+    await db.exec(`create function public.netz_motor_schutz(text, int, text) returns text language plpgsql as $f$ begin raise exception 'kaputt'; end; $f$`);
+    expect((await eins("select public.netz_reglage_schutz($1, 1) s", [B])).s).toBe("unbekannt");
+    await db.exec("rollback");
+    // étape libre, fonction libre : écrite (une version)
+    const ziel = mb.schritte[0].funktion_id === "f_03" ? "f_04" : "f_03";
+    const r = await anwenden("chefin", { art: "traeger", ablauf_id: B, nr: 1, wert: ziel }, { version: mb.version });
+    expect(r).toMatchObject({ ablauf_id: B, ablauf_version: mb.version + 1 });
+    expect((await modell(B)).schritte[0].funktion_id).toBe(ziel);
+    // l'étape devient Lohn (renommée par l'écran Abläufe) : le retour du Träger la déplacerait → 22023, rien n'écrit
+    const m2 = await modell(B);
+    await q("update public.tagesbericht_ablaeufe set name = 'Lohnabrechnung' where id = $1", [B]);
+    const vor2 = await stand();
+    expect(await als("chefin", "select public.netz_reglage_zurueck($1, 'zurück bitte') r", [r.version])).toMatch(/^22023 Schutz/);
+    expect(await stand()).toEqual(vor2);
+    await q("update public.tagesbericht_ablaeufe set name = $2 where id = $1", [B, nameB]);
+    const z = await als("chefin", "select public.netz_reglage_zurueck($1, 'zurück bitte') r", [r.version]);
+    expect(z.version).toBe(r.version + 1);
+    expect((await modell(B)).schritte[0].funktion_id).toBe(mb.schritte[0].funktion_id);
+    expect(m2.version).toBe(mb.version + 1);
+  });
+  it("la Frist d'une étape Lohn reste réglable (R1 ne vise que le Träger) ; le juge n'est pas appelable par un compte", async () => {
+    const m = await modell("lohn_monat");
+    const r = await anwenden("chefin", { art: "frist", ablauf_id: "lohn_monat", nr: 1, wert: (m.schritte[0].frist_werktage + 1) % 30 }, { version: m.version, ergebnis: ERG("frist") });
+    expect(r).toMatchObject({ ablauf_id: "lohn_monat", ablauf_version: m.version + 1 });
+    expect(await als("chefin", "select public.netz_reglage_schutz('lohn_monat', 1) r")).toMatch(/^42501 /);
   });
 });
 
