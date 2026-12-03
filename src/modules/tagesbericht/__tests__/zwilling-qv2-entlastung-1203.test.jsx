@@ -65,6 +65,15 @@ describe("① entlastungSzenario", () => {
     expect(r.satz).toBe("Von 6 Schritten der Einsatzleitung könnten 3 an Sicherung oder Fuhrpark gehen. 1 ist geschützt und bleibt. 1 ohne passende Stelle im Ablauf. 1 noch nicht eingestuft.");
     expect(r.kandidaten.some((x) => x.ablaufId === "monatsabschluss_lohn")).toBe(false);
   });
+  it("forme alignée sur le lot L (grund) ; protection LARGE : un titre ou un nom d'Ablauf qui dit Lohn / Geld / Wochenplan / Plansperre reste à l'humain", () => {
+    const r = entlastungSzenario({ modelle: M, funktionen: F, laufend: LAUFEND, messung: MESS });
+    expect(r.kandidaten.map((k) => k.grund)).toEqual(["nachbar", "nachbar", "ablauf"]);
+    for (const [titel, name] of [["Lohn klären", "Fahrgemeinschaft fällt aus"], ["Ersatz klären", "Wochenplan ändern"], ["Geld auslegen", "X"], ["Ersatz", "Plansperre"]]) {
+      const m2 = [{ ...M[0], name, schritte: [s(1, "einsatzleitung", titel), s(2, "fuhrpark_uebergabe")] }];
+      const r2 = entlastungSzenario({ modelle: m2, funktionen: F, laufend: null, messung: null });
+      expect([r2.kandidaten.length, r2.geschuetzt], `${titel} / ${name}`).toEqual([0, 1]);
+    }
+  });
   it("mesure illisible ou non lue → « nicht gelesen » ; dossiers non lus → charge « nicht gelesen » ; jamais un faux « en ordre »", () => {
     for (const m of [null, undefined, { fehler: "x" }, { tage: 30 }, "x"]) {
       const r = entlastungSzenario({ modelle: M, funktionen: F, laufend: null, messung: m });

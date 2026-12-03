@@ -9,7 +9,8 @@
 //   ① elle est classée dans le catalogue du jumeau (src/lib/zwilling/katalog.js, instantané de la prod du 28.11) ET sa
 //     fonction y est la même (sinon : « nicht eingestuft », jamais proposée) ;
 //   ② elle ne touche AUCUN garde-fou §7 (paie, geld, person, signatur, kunde, unumkehrbar) : jamais proposée sinon
-//     (la paie et l'argent restent à un humain, niveau ≤ 1) ;
+//     (la paie et l'argent restent à un humain, niveau ≤ 1) ; LARGE, aligné sur le lot L (schrittSchutz) : un titre d'étape ou
+//     un nom d'Ablauf qui dit Lohn, Geld, Wochenplan ou Plansperre est aussi protégé ;
 //   ③ une fonction cible (Sicherung, Fuhrpark) a déjà une étape DANS LE MÊME Ablauf (preuve de métier) ; voisine directe
 //     (nr ± 1) d'abord : une Weitergabe de moins. Sans cible dans l'Ablauf : « ohne passende Stelle ».
 //  EFFET SIMULÉ : la charge (étapes ouvertes aujourd'hui, offeneJeFunktion de wasWaere.js) avant / après ; le volume et le
@@ -48,6 +49,8 @@ export const ENTLASTUNG_TEXT = Object.freeze({
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
 const ganz = (v) => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : null);
+/** Les mots qui protègent en plus du catalogue (titre d'étape, nom d'Ablauf), comme le lot L. */
+export const SCHUTZ_WOERTER = /lohn|geld|wochenplan|plansperre/i;
 const mz = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const wt = (n) => (n === 1 ? "1 Werktag" : `${n} Werktage`);
 
@@ -98,7 +101,7 @@ export function entlastungSzenario({ modelle = null, funktionen = [], laufend = 
       schritte += 1;
       const k = kat.get(s.nr);
       if (!k || k.funktion !== s.funktion_id) { uneingestuft += 1; continue; }                     // ①
-      if (!Array.isArray(k.schutz) || k.schutz.length) { geschuetzt += 1; continue; }   // ②
+      if (!Array.isArray(k.schutz) || k.schutz.length || SCHUTZ_WOERTER.test(`${txt(s.titel)} ${txt(m.name)}`)) { geschuetzt += 1; continue; }   // ②
       const nachbarn = st.filter((x) => Math.abs(x.nr - s.nr) === 1 && ziele.includes(x.funktion_id));
       const imAblauf = st.filter((x) => x.nr !== s.nr && ziele.includes(x.funktion_id));
       const wahl = (nachbarn.length ? nachbarn : imAblauf).map((x) => x.funktion_id)
@@ -125,7 +128,8 @@ export function entlastungSzenario({ modelle = null, funktionen = [], laufend = 
       const entwurf = entwurfNeu({ art: "traeger", quelle: "entlastung", ablaufId: m.id, nr: s.nr, wert: wahl, alt: quelle,
         beleg: beleg ? { n: beleg.n, median_wt: beleg.median_wt, ziel_median_wt: beleg.ziel_median_wt, tage: beleg.tage, nachbar } : { nachbar } });
       kandidaten.push({ key: `${m.id}#${s.nr}`, ablaufId: m.id, ablaufName: txt(m.name) || lesbarerName(m.id), nr: s.nr, titel: txt(s.titel),
-        von: quelle, nach: wahl, nachName: fname(wahl), nachbar, last, beleg, belegText, wirkungText, entwurf });
+        von: quelle, nach: wahl, nachName: fname(wahl), nachbar, grund: nachbar ? "nachbar" : "ablauf",   // forme alignée sur le lot L (verschiebbareSchritte)
+        last, beleg, belegText, wirkungText, entwurf });
     }
   }
   kandidaten.sort((a, b) => (b.beleg ? b.beleg.n : -1) - (a.beleg ? a.beleg.n : -1) || Number(b.nachbar) - Number(a.nachbar)
