@@ -97,6 +97,40 @@ describe("② AN : chacun sa part", () => {
   });
 });
 
+// M9 (03.12) QV-2 (20261203000200, remarques non bloquantes de la revue M3) : un « nr » écrit 1.0 dans le jsonb ne casse plus la lecture
+describe("⑤ QV-2 : nr en ::numeric ; inverse rend 000050 à l'octet", () => {
+  const Q2 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261203000200_netz_qv_2.sql"), "utf8");
+  const Q2INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261203000200_netz_qv_2_inverse.sql"), "utf8");
+  const QV1 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261203000050_netz_qv_vorschlaege.sql"), "utf8");
+  const koerper = (sql) => { const i = sql.indexOf("create or replace function public.tagesbericht_netz_vorschlaege_lesen()");
+    const a = sql.indexOf("as $$", i) + 5; return sql.slice(a, sql.indexOf("$$;", a)); };
+  const live = async () => (await q("select prosrc s from pg_proc where oid = 'public.tagesbericht_netz_vorschlaege_lesen()'::regprocedure"))[0].s;
+  it("« nr » 1.0 = étape 1 (Fuhrpark la voit) ; 1.5 : aucune étape ; la GF voit tout ; rien d'autre ne bouge", async () => {
+    expect(await live()).toBe(koerper(Q2));
+    await q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
+      ('dezimal', 'Dezimal', 1, '[{"nr": 1.0, "funktion_id": "fuhrpark_pruefen", "titel": "a", "frist_werktage": 1},
+                                 {"nr": 2.5, "funktion_id": "verwaltung_akte", "titel": "b", "frist_werktage": 1}]'::jsonb)`);
+    await q(`insert into public.tagesbericht_netz_vorschlaege (tun, ablauf_id, nr, anlass, quelle, stufe, stand, erstellt_am) values
+      ('melden', 'dezimal', 1, 'p7:x7', 'glocke:x', 1, 'offen', '2026-12-01T14:00:00Z'),
+      ('melden', 'dezimal', 2, 'p8:x8', 'glocke:x', 1, 'offen', '2026-12-01T15:00:00Z')`);
+    await schalter({ [CLE]: "an" });
+    expect(anl(await lesen("fuhrpark"))).toEqual(["p3:x3", "p7:x7"]);
+    expect(anl(await lesen("verwaltung"))).toEqual(["p1:x1", "p4:x4", "p5:x5"]);   // 2.5 ≠ 2 : p8 n'est pas à elle
+    expect(anl(await lesen("chefin"))).toEqual([...ALLE, "p7:x7", "p8:x8"]);
+    await q("update public.tagesbericht_netz_vorschlaege set stand = 'verworfen' where anlass in ('p7:x7', 'p8:x8')");
+    await ohne(CLE);
+  });
+  it("inverse QV-2 : 55000 sous la clé ; clé AUS : le corps de 000050 à l'octet ; la migration se rejoue", async () => {
+    await schalter({ [CLE]: "an" });
+    await expect(db.exec(Q2INV)).rejects.toMatchObject({ code: "55000" });
+    await ohne(CLE);
+    await db.exec(Q2INV);
+    expect(await live()).toBe(koerper(QV1));
+    await db.exec(Q2);
+    expect(await live()).toBe(koerper(Q2));
+  });
+});
+
 describe("④ objets, inverse", () => {
   it("definer, search_path '' ; droits d'hier ; la clé : service_role seul", async () => {
     const m = await q(`select p.proname n, p.prosecdef d, p.proconfig c, has_function_privilege('authenticated', p.oid, 'execute') auth,

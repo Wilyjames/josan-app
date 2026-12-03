@@ -40,7 +40,13 @@ const lesenKoerper = (sql) => {
 const LESEN_ALT = lesenKoerper(N1C);
 // M9 (03.12) netz-qv : 20261203000050 redéfinit ensuite la lecture (filtre Q-V, clé AUS = la requête de 001200 à l'identique) ;
 // le corps de 001200 se lit donc dans SON fichier, et le corps en vigueur doit être celui de la DERNIÈRE migration qui le pose
-const QV = (() => { try { return lies("migrations", "20261203000050_netz_qv_vorschlaege.sql"); } catch { return null; } })();
+// M9 (03.12) QV-2 : la DERNIÈRE migration qui pose la lecture (000050, puis 000200…), trouvée dans le dossier, plus un nom figé
+const QV = (() => {
+  const dir = path.join(process.cwd(), "supabase", "migrations");
+  const f = fs.readdirSync(dir).filter((n) => n > "20261201001200" && n.endsWith(".sql")).sort()
+    .filter((n) => fs.readFileSync(path.join(dir, n), "utf8").includes("create or replace function public.tagesbericht_netz_vorschlaege_lesen()")).pop();
+  return f ? lies("migrations", f) : null;
+})();
 
 const EL = KONTEN.einsatzleiter.sub;   // titulaire einsatzleitung (= Leitung du palier 3)
 const VW = KONTEN.teamleiter.sub;      // titulaire verwaltung
