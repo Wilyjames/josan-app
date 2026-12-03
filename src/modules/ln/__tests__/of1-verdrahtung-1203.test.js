@@ -84,7 +84,7 @@ describe("OF-1 ① lnwVorbereiten", () => {
     const v = r.vorbereitungen[0];
     expect(v.gabarit.variante).toBe(LNW_VARIANTE_INFRAGO_BUERO);
     expect(v.gabarit.unterschriften).toBe(INFRAGO_BUERO_UNTERSCHRIFTEN);
-    expect(zonenIds(v.gabarit)).toEqual([BUERO_ZONE_ID]);
+    expect(zonenIds(v.gabarit)).toEqual([BUERO_ZONE_ID, "auftraggeber"]);
     expect(JSON.stringify(v.entwurf)).toBe(JSON.stringify(std.vorbereitungen[0].entwurf));
     // le pad : la LN-Leitung (chefin) peut signer la zone bureau, un Mitarbeiter non
     const dok = neuesDokument({ id: "dok-p", jetzt: "2026-06-18T06:00:00.000Z", ...v.entwurf });
@@ -130,10 +130,10 @@ describe("OF-1 ④ lecteurs : la variante recalculée tant que le LN n'est pas s
     expect(lnwVarianteFuerDokument({ ...dok, variante: LNW_VARIANTE_INFRAGO_BUERO }, null, { an: false })).toBe(LNW_VARIANTE_INFRAGO_BUERO);
     expect(bueroVarianteLeser([P_BUERO], { an: false })).toBeNull();
     expect(bueroProjektFuerDokument(dok, [P_BUERO, P_NORMAL], { an: true }).id).toBe("p-of1");
-    expect(zonenIds(gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, [P_BUERO], { an: true }) }))).toEqual([BUERO_ZONE_ID]);
+    expect(zonenIds(gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, [P_BUERO], { an: true }) }))).toEqual([BUERO_ZONE_ID, "auftraggeber"]);
     const leser = bueroVarianteLeser([P_BUERO], { an: true });
     const voll = (r) => r.dossiers[0].nachweise.vollstaendigkeit;
-    expect(voll(postfachLesen({ dokumente: [dok], varianteFuer: leser })).offenImApp).toEqual([BUERO_ZONE_ID]);
+    expect(voll(postfachLesen({ dokumente: [dok], varianteFuer: leser })).offenImApp).toEqual([BUERO_ZONE_ID, "auftraggeber"]);
     expect(voll(postfachLesen({ dokumente: [dok] })).offenImApp).toEqual(["sakra", "auftraggeber"]);
   });
 });

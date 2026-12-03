@@ -81,17 +81,18 @@ describe("OF-1 · variante LNW_INFRAGO_BUERO", () => {
   });
   it("sakra → zone profil LN-Management (lnb, chefin, master)", () => {
     const zonen = INFRAGO_BUERO_UNTERSCHRIFTEN.filter((u) => u.art === "zone");
-    expect(zonen.map((z) => z.id)).toEqual([BUERO_ZONE_ID]);
+    expect(zonen.map((z) => z.id)).toEqual([BUERO_ZONE_ID, "auftraggeber"]);   // 03.12 (correction propriétaire) : le Bauüberwacher signe toujours
     expect(zonen[0].label).toBe(BUERO_ZONE_LABEL);
     expect(BUERO_ZONE_LABEL).toBe("Für die Richtigkeit: LN-Management");
     expect(zonen[0].recht).toEqual({ art: "profil", drolen: ["lnb", "chefin", "master"] });
     expect(BUERO_DROLEN).toEqual(["lnb", "chefin", "master"]);
   });
-  it("auftraggeber retiré avec sa Blockschrift ; Blockschrift bureau = firme + fonction", () => {
-    expect(INFRAGO_BUERO_UNTERSCHRIFTEN.some((u) => u.id === "auftraggeber")).toBe(false);
-    expect(INFRAGO_BUERO_UNTERSCHRIFTEN.some((u) => JSON.stringify(u).includes("auftraggeber"))).toBe(false);
+  it("auftraggeber GARDÉ tel quel (zone + Blockschrift, mêmes objets qu'Infrago) ; Blockschrift bureau = firme + fonction", () => {
+    const ag = INFRAGO_UNTERSCHRIFTEN.filter((u) => u.id === "auftraggeber" || (u.kennung && u.kennung.vonZone === "auftraggeber"));
+    expect(ag).toHaveLength(2);
+    for (const u of ag) expect(INFRAGO_BUERO_UNTERSCHRIFTEN).toContain(u);
     expect(INFRAGO_BUERO_UNTERSCHRIFTEN.some((u) => JSON.stringify(u).includes("sakra"))).toBe(false);
-    const k = INFRAGO_BUERO_UNTERSCHRIFTEN.filter((u) => u.art === "kennung");
+    const k = INFRAGO_BUERO_UNTERSCHRIFTEN.filter((u) => u.art === "kennung" && u.blockschrift);
     expect(k).toHaveLength(1);
     expect(k[0].blockschrift.vonZone).toBe(BUERO_ZONE_ID);
     expect(k[0].blockschrift.funktion).toBe("LN-Management");
@@ -101,7 +102,8 @@ describe("OF-1 · variante LNW_INFRAGO_BUERO", () => {
   it("même rectangle PDF que la case Sakra", () => {
     expect(INFRAGO_BUERO_FELDER[BUERO_ZONE_ID]).toEqual({ x: 546, y: 479, w: 126, h: 23 });
     expect(infragoBueroFeld(BUERO_ZONE_ID)).toBe(UNTERSCHRIFT_FELDER.infrago.sakra);
-    expect(infragoBueroFeld("auftraggeber")).toBeNull();
+    expect(infragoBueroFeld("auftraggeber")).toBe(UNTERSCHRIFT_FELDER.infrago.auftraggeber);
+    expect(infragoBueroFeld("sakra")).toBeNull();
     expect(infragoBueroFeld("sakra")).toBeNull();
   });
   it("l'Infrago d'aujourd'hui intact (AUS à l'octet)", () => {

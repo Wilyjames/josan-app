@@ -418,6 +418,20 @@ function neuPruefen(dok, kontrolle) {
     vorher: letzte.vorher, nachher: letzte.nachher };
 }
 
+/** OF-1 (03.12) — les deux états d'un LN Büro au Postfach. `null` tant que le bureau n'a pas signé.
+ *  Le Bauüberwacher est « présent » par SA signature dans l'app, ou par le chemin de retour EXISTANT : la pièce
+ *  signée déposée (`dokumentAblage.rueckgabe`) puis reconnue par le LN-Manager (zustand « unterschrieben »,
+ *  le geste « Als unterschrieben anerkennen »). */
+export const BUERO_STAND_WARTET = Object.freeze({ code: "buero_wartet_bauueberwacher", text: "versendet · wartet auf Unterschrift Bauüberwacher" });
+export const BUERO_STAND_VOLLSTAENDIG = Object.freeze({ code: "buero_vollstaendig", text: "vollständig" });
+export function bueroStandVon(dok) {
+  const us = (dok && Array.isArray(dok.unterschriften)) ? dok.unterschriften : [];
+  if (!us.some((u) => u && u.zone === "ln_management")) return null;
+  const ag = us.some((u) => u && u.zone === "auftraggeber")
+    || !!(dok.rueckgabe && txt(dok.rueckgabe.dateiId) && dok.zustand === Z_UNTERSCHRIEBEN);
+  return ag ? BUERO_STAND_VOLLSTAENDIG : BUERO_STAND_WARTET;
+}
+
 function traegerVon({ hatDigitaleUnterschrift, hatPapier }) {
   if (hatDigitaleUnterschrift && hatPapier) return TRAEGER_GEMISCHT;
   if (hatPapier) return TRAEGER_PAPIER;
@@ -520,6 +534,7 @@ function dossierAusDokument(kette, { kastenIdx, varianteFuer = null }) {
       })),
       vollstaendigkeit: voll,
     },
+    ...(txt(variante) === LNW_VARIANTE_INFRAGO_BUERO ? { bueroStand: bueroStandVon(dok) } : {}),   // OF-1 : seulement pour un LN Büro
     offenePflicht: offenePflicht(dok).map((o) => o.label),
     kontrolle,
     neuPruefen: neuPruefen(dok, kontrolle),
@@ -676,6 +691,7 @@ export function lageTeile(dossier) {
     }
     if (!v.gemessen) t.push({ code: "vollstaendigkeit_ungemessen", text: NICHT_GEMESSEN });
   }
+  if (dossier.bueroStand) t.push({ ...dossier.bueroStand });   // OF-1 : absent hors variante Büro
   if (dossier.kontrolle.stand === KONTROLLE_OFFEN && (dossier.nachweise.papier || dossier.nachweise.digital)) {
     t.push({ code: "kontrolle_offen", text: "Prüfung durch den Manager steht aus" });
   }

@@ -6,8 +6,10 @@
 //  Pour les projets `ln_modus = 'infrago_buero'` :
 //   · la zone `sakra` est REMPLACÉE par une zone PROFIL « Für die Richtigkeit: LN-Management »
 //     (lnb, chefin, master), posée dans le MÊME rectangle PDF que la case Sakra ;
-//   · la zone `auftraggeber` est RETIRÉE (« signé uniquement par le bureau »), avec la Blockschrift
-//     qui en dépendait ;
+//   · 03.12 (correction propriétaire) : la zone `auftraggeber` RESTE telle quelle — le Bauüberwacher signe
+//     TOUJOURS (titre, signature, Blockschrift, même mécanisme qu'aujourd'hui), après réception du mail ;
+//     elle sort VIDE du PDF Büro. Complétude finale = ln_management + auftraggeber ; la Freigabe et l'envoi
+//     ne demandent QUE ln_management ;
 //   · Blockschrift = la firme (Auftragnehmer du vordruck) + la fonction — aucun nom de personne
 //     ajouté hors celui que la signature porte.
 //
@@ -33,7 +35,7 @@ export const BUERO_FUNKTION = "LN-Management";
 export const BUERO_DROLEN = Object.freeze(["lnb", "chefin", "master"]);
 
 const ERSETZT = "sakra";
-const ENTFERNT = "auftraggeber";
+const BAUUEBERWACHER = "auftraggeber";
 
 const vonZoneDe = (u) => {
   const k = u && (u.kennung || u.blockschrift);
@@ -50,14 +52,13 @@ export const INFRAGO_BUERO_UNTERSCHRIFTEN = Object.freeze(INFRAGO_UNTERSCHRIFTEN
     return [Object.freeze({ art: "kennung", label: "Firma und Funktion in Blockschrift",
       blockschrift: Object.freeze({ vonZone: BUERO_ZONE_ID, firma: AUFTRAGNEHMER[LNW_INFRAGO], funktion: BUERO_FUNKTION }) })];
   }
-  if (u.art === "zone" && u.id === ENTFERNT) return [];
-  if (u.art === "kennung" && vonZoneDe(u) === ENTFERNT) return [];
   return [u];
 }));
 
 /** Les rectangles PDF de la variante : la zone bureau occupe EXACTEMENT la case Sakra d'Infrago. */
 export const INFRAGO_BUERO_FELDER = Object.freeze({
   [BUERO_ZONE_ID]: UNTERSCHRIFT_FELDER.infrago[ERSETZT],
+  [BAUUEBERWACHER]: UNTERSCHRIFT_FELDER.infrago[BAUUEBERWACHER],
 });
 
 /** Le rectangle d'une zone de la variante, ou null (zone inconnue ou retirée). */

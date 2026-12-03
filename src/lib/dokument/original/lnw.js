@@ -180,21 +180,17 @@ const INFRAGO_SPALTEN = Object.freeze([
 // touché — puis réécrits dans la même police et la même taille :
 //   · « Sachlich richtig durch SAKRA: »                → « Für die Richtigkeit: LN-Management »
 //   · « Firma und Name des SAKRA in Blockschrift: »    → « Firma und Funktion in Blockschrift: »
-//   · la case du Bauüberwacher garde son titre ; ses deux libellés intérieurs cèdent la place à un « entfällt » sobre.
+//   · 03.12 (correction propriétaire) : la case du Bauüberwacher reste INTACTE (titre, signature, Blockschrift) —
+//     il signe toujours, après réception du mail ; elle sort vide du PDF Büro.
 export const BUERO_VORDRUCK = Object.freeze({
   kopf: Object.freeze({ decke: { x: 542, y: 505.8, w: 69, h: 6.6 }, text: "Für die Richtigkeit: LN-Management", x: 542.3, y: 507.1 }),
   block: Object.freeze({ decke: { x: 542, y: 443.2, w: 103, h: 6.6 }, text: "Firma und Funktion in Blockschrift:", x: 542.3, y: 444.5 }),
-  agDatum: Object.freeze({ decke: { x: 679.1, y: 471.1, w: 46.5, h: 6.6 } }),
-  agBlock: Object.freeze({ decke: { x: 679.1, y: 443.2, w: 117, h: 6.6 } }),
-  entfaellt: Object.freeze({ text: "entfällt", x: 680, y: 485, max: 124, size: 7 }),
 });
 function bueroVordruck(s) {
   const V = BUERO_VORDRUCK;
-  for (const k of ["kopf", "block", "agDatum", "agBlock"]) s.decke(V[k].decke);
+  for (const k of ["kopf", "block"]) s.decke(V[k].decke);
   s.zelle("buero.vordruck.kopf", V.kopf.text, { x: V.kopf.x, y: V.kopf.y, max: 132, size: 5, min: 4 });
   s.zelle("buero.vordruck.block", V.block.text, { x: V.block.x, y: V.block.y, max: 132, size: 5, min: 4 });
-  s.zelle("buero.vordruck.auftraggeber", V.entfaellt.text,
-    { x: V.entfaellt.x, y: V.entfaellt.y, max: V.entfaellt.max, size: V.entfaellt.size, min: 5, ausrichtung: "center" });
 }
 
 async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
@@ -223,24 +219,24 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   });
 
   const signiert = unterschriftenNachZone(D);
-  // OF-1 (03.12) · LA VARIANTE BÜRO : la zone `ln_management` dans la case Sakra (infragoBueroFeld),
-  // et RIEN d'autre — ni Sakra, ni Bauüberwacher (« signé uniquement par le bureau »), même si une
-  // signature de ces zones traînait sur le document. Hors variante, ce bloc n'existe pas.
-  if (istInfragoBueroGabarit(G)) {
+  // OF-1 (03.12) · LA VARIANTE BÜRO : la zone `ln_management` dans la case Sakra (infragoBueroFeld), à la place
+  // de la Sakra (une signature `sakra` égarée n'est pas apposée) ; le Bauüberwacher, lui, suit EXACTEMENT le
+  // chemin d'aujourd'hui (plus bas). Hors variante, ce bloc n'existe pas.
+  const buero = istInfragoBueroGabarit(G);
+  if (buero) {
     bueroVordruck(s);
-    const buero = signiert.get(BUERO_ZONE_ID);
-    if (buero) {
-      await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, buero.bild, infragoBueroFeld(BUERO_ZONE_ID));
-      s.zelle(`unterschrift.${BUERO_ZONE_ID}.datum`, zeitBerlin(buero.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
+    const lnm = signiert.get(BUERO_ZONE_ID);
+    if (lnm) {
+      await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, lnm.bild, infragoBueroFeld(BUERO_ZONE_ID));
+      s.zelle(`unterschrift.${BUERO_ZONE_ID}.datum`, zeitBerlin(lnm.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
       // La firme est imprimée sur le vierge ; la Blockschrift porte la FONCTION, puis le nom que la
       // signature porte déjà (aucun autre nom).
       const block = bueroBlockschrift(G);
-      const text = [block && block.funktion, txt(buero.name)].filter(Boolean).join(" · ");
+      const text = [block && block.funktion, txt(lnm.name)].filter(Boolean).join(" · ");
       s.zelle(`unterschrift.${BUERO_ZONE_ID}.name`, text || null, { x: 594, y: 453, max: 82, size: 7, min: 4.5 });
     }
-    return;
   }
-  const sakra = signiert.get("sakra");
+  const sakra = buero ? null : signiert.get("sakra");
   if (sakra) {
     await s.bild("unterschrift.sakra.bild", sakra.bild, UNTERSCHRIFT_FELDER.infrago.sakra);
     s.zelle("unterschrift.sakra.datum", zeitBerlin(sakra.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
