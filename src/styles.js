@@ -1842,8 +1842,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
     les 70 premiers pixels de l ecran : un voile gris le long du bord gauche
     de chaque page, a 768 comme a 375 px (mesure). */
  .side.no-print.open{box-shadow:26px 0 64px rgba(0,0,0,.5)}
- .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
- .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
+ .side-brand{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
+ .side-close{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
  .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:hidden;overflow-y:auto;gap:0;padding:8px 10px 10px;-webkit-overflow-scrolling:touch}
  /* 12.09.2026, ordre de Proprietaire : « arrange bien l'espacement entre les
