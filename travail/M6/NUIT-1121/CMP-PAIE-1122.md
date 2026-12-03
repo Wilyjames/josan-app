@@ -1166,3 +1166,6 @@ Revues indépendantes GO (C-2, C-3, remarques à corriger avant allumage). Stagi
 
 ## 03.12 20:33Z — PROD front = m9/ln-struktur-1203 @75379f8d45 (retouches revue C-3) puis ln:struktur_1203 → "an" (staging 20:33:34Z, prod 20:33:35Z)
 Ordre propriétaire « allume dès que c'est prêt ». Pose : carte INCHANGÉE, cmp IDENTIQUE ×2, 0 erreur. Allumage : cmp paie après IDENTIQUE ; carte prod 1340 clés md5 81f14a37390a, seul diff = ln:struktur_1203 → "an" ; smoke 0/0. NOUVELLE BASE PROD = 75379f8d45. Retour : clé → "aus".
+
+## 03.12 ~22:32Z — M13 rouges : migration 20261203004130 (staging 22:20:36Z, prod 22:24:01Z) + front m13/rouges-1203 @35e5c3b641 (base 75379f8d45)
+netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select natifs → JosanWahl (+ fusion des refs) ; bancs TZ. Revue indépendante GO (régression ref corrigée). Voir sortie dg-m8 ci-dessus ; NOUVELLE BASE PROD = 35e5c3b641.
