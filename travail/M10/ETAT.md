@@ -5,7 +5,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 ## Tableau
 | lot | clé (AUS) | branche | tête | état | migrations |
 |---|---|---|---|---|---|
-| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | c873ef4e85 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
+| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | 84c5244a03 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
 | R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 584281726 | en cours (fenêtre 2) | réserve 20261203100000–100090 |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | 584281726 | en cours (fenêtre 3) | réserve 20261203110000–110090 |
 
@@ -36,6 +36,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
     netz-vorschlaege-folgen-1202-client 7/7 · npm run build 0.
   - Captures : travail/M10/L/lernen-{390,1280}-{hell,dunkel}-{mit,ohne}-R.png.
   - Partagé : docs/schalter/ETAT-CIBLE.md (+1 ligne après zwilling:messung_1203). Fiche docs/schalter/zwilling-lernen-1203.md.
+- 03.12 ~20:35Z — L r2 @84c5244a03 : texte « Median 5 Werktage » (était « Werktagen », faute relevée par M10 sur capture). Bancs rejoués : lernen 18/18, lernen-aus 9/9, lernen-browser 1/1, build 0 ; captures refaites.
 
 ## Questions à M3
 1. Numéros de migration : M10 a pris les réserves ci-dessus (préfixe du jour, après 20261203000300 de M9, uniques dans les branches
