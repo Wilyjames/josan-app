@@ -16,8 +16,19 @@ export function zeigen({ an = true, design = true } = {}) {
   const karte = { ...PROD_KARTE };
   if (an) karte[KANAELE_SCHALTER] = "an";
   schalterLeserSetzen(() => karte);
-  queryClient.setQueryDefaults(["koordination"], { staleTime: Infinity, initialData: { todos: TODOS } });
-  queryClient.setQueryDefaults(vorratSchluessel(), { staleTime: Infinity, initialData: VORRAT });
+  // la réserve et les Aufgaben du décor, posées dans le cache (la page de démo a pu lire les siennes avant : on les remplace)
+  const KO = ["koordination", "uebersicht", "master", "master", ""];   // useKoordination({ drole, akteur }) sans droits
+  queryClient.setQueryDefaults(KO, { staleTime: Infinity, refetchOnMount: false, refetchOnWindowFocus: false });
+  queryClient.setQueryDefaults(vorratSchluessel(), { staleTime: Infinity, refetchOnMount: false, refetchOnWindowFocus: false });
+  queryClient.setQueryData(KO, { todos: TODOS });
+  queryClient.setQueryData(vorratSchluessel(), VORRAT);
+  // la page de démo invalide parfois ses lectures (temps réel de démo) : la scène remet son décor, rien d'autre
+  const decor = [[JSON.stringify(KO), { todos: TODOS }], [JSON.stringify(vorratSchluessel()), VORRAT]].map(([k, v]) => [k, v, JSON.stringify(v)]);
+  queryClient.getQueryCache().subscribe((ev) => {
+    const q = ev && ev.query; if (!q || ev.type !== "updated") return;
+    const d = decor.find(([k]) => k === JSON.stringify(q.queryKey));
+    if (d && JSON.stringify(q.state.data) !== d[2]) queueMicrotask(() => queryClient.setQueryData(q.queryKey, d[1]));
+  });
   const d = document.createElement("div");
   d.setAttribute("data-anker", "buehne-vorrat");
   // le fond de la page de l'app (body, sinon html) : la scène couvre l'app, l'écran garde ses couleurs clair / sombre
