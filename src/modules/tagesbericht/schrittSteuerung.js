@@ -224,10 +224,11 @@ function stufenWechsel(vA, eA, vN, eN, a) {
 }
 
 /**
- * LE REJEU : les 4 semaines de CET Ablauf, avant / après (même calcul des deux côtés), + ce que le serveur a dit (pruefung :
- * jetzt / dann, pour Reihenfolge et Einstufung). → { von, stichtag, art, gesten, glocken, stufen, hinweise, ergebnis } | { fehler }
+ * LE PLAN du rejeu (fil principal, léger) : les deux côtés de CET Ablauf (verlauf + réglage), prêts pour le jumeau — l'écran les
+ * passe au Worker du lot R (src/modules/zwillingRechner : hors du fil principal, tué à la fin / à « Verwerfen » / au démontage).
+ * → { stichtag, von, a, vA, eA, vN, eN, jobs: [avant, après] } | { fehler }
  */
-export function schrittRejeu(verlauf, a, pruefung = null, { takt = 15 } = {}) {
+export function schrittPlan(verlauf, a, pruefung = null, { takt = 15 } = {}) {
   if (!istObj(verlauf) || !TAG.test(txt(verlauf.stichtag))) return { fehler: SCHRITT_TEXT.nicht_gelesen, nichtGelesen: true };
   if (!a || a.fehler) return { fehler: (a && a.fehler) || SCHRITT_TEXT.ungueltig };
   const stichtag = verlauf.stichtag;
@@ -238,11 +239,13 @@ export function schrittRejeu(verlauf, a, pruefung = null, { takt = 15 } = {}) {
   const eA = einstellungSeite(verlauf, a, false);
   const eN = einstellungSeite(verlauf, a, true);
   const cut = (v) => verlaufAusschnitt(v, { art: "frist", ablaufId: a.ablaufId }).verlauf;
-  let ra; let rn;
-  try {
-    ra = rejoue(cut(vA), eA, { stichtag, takt });
-    rn = rejoue(cut(vN), eN, { stichtag, takt });
-  } catch { return { fehler: SCHRITT_TEXT.nicht_gelesen, nichtGelesen: true }; }
+  return { stichtag, von, a, vA, eA, vN, eN,
+    jobs: [{ verlauf: cut(vA), einstellung: eA, stichtag, takt }, { verlauf: cut(vN), einstellung: eN, stichtag, takt }] };
+}
+
+/** LE RÉSULTAT : le plan + les deux rejeux ({ summe, aktionen }) → ce que l'écran montre et ce qui part avec « Übernehmen ». */
+export function schrittErgebnis(plan, ra, rn) {
+  const { a, von, stichtag } = plan;
   const pro = Object.fromEntries(AKTIONEN.map((k) => [k, { alt: 0, neu: 0 }]));
   const altMap = new Map(ra.aktionen.map((x) => [x.schluessel, x]));
   let geaendert = 0;
@@ -254,7 +257,7 @@ export function schrittRejeu(verlauf, a, pruefung = null, { takt = 15 } = {}) {
     altMap.delete(x.schluessel);
   }
   geaendert += altMap.size;
-  const stufen = stufenWechsel(vA, eA, vN, eN, a);
+  const stufen = stufenWechsel(plan.vA, plan.eA, plan.vN, plan.eN, a);
   const hinweise = [SCHRITT_TEXT.ausschnitt];
   if (a.art === "ende") hinweise.push(SCHRITT_TEXT.ende_nicht_nachgespielt);
   if (a.art === "ordnung") hinweise.push(SCHRITT_TEXT.ordnung_neu);
@@ -263,6 +266,16 @@ export function schrittRejeu(verlauf, a, pruefung = null, { takt = 15 } = {}) {
   const ergebnis = { von, stichtag, art: a.art, gesten_geaendert: geaendert, glocken_alt: glocken.alt, glocken_neu: glocken.neu,
     ueberfaellig_alt: ueberfaellig.alt, ueberfaellig_neu: ueberfaellig.neu, stufen_geaendert: stufen.length };
   return { von, stichtag, art: a.art, gesten: { geaendert, pro_aktion: pro }, glocken, ueberfaellig, stufen, hinweise, ergebnis };
+}
+
+/** LE REJEU d'un tenant (bancs) : plan → deux rejeux → résultat. L'écran passe par le Worker (zwillingRechnen). */
+export function schrittRejeu(verlauf, a, pruefung = null, opts = {}) {
+  const plan = schrittPlan(verlauf, a, pruefung, opts);
+  if (plan.fehler) return plan;
+  let ra; let rn;
+  try { [ra, rn] = plan.jobs.map((j) => rejoue(j.verlauf, j.einstellung, { stichtag: j.stichtag, takt: j.takt })); }
+  catch { return { fehler: SCHRITT_TEXT.nicht_gelesen, nichtGelesen: true }; }
+  return schrittErgebnis(plan, ra, rn);
 }
 
 /** Le résumé qui part avec netz_steuerung_simulation_melden (Endbedingung / Automatik) : + l'empreinte du verlauf simulé. */

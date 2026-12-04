@@ -6,12 +6,13 @@
 //  « Übernehmen » : le seul geste qui écrit (versionné) ; « Verwerfen » : rien n'est envoyé ; « Zurücksetzen » : une version neuve.
 //  Textes en allemand ; JosanWahl, jamais de liste native ; aucun nom de personne ; classes du module, aucun CSS neuf.
 // ============================================================
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js";
-import { schrittRepository, schrittAenderung, schrittRejeu, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
+import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";   // le jumeau hors du fil principal (Worker du lot R)
+import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
   SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX } from "../schrittSteuerung.js";
 
 const AKTIONEN = ["starten", "schliessen", "weitergeben", "erinnern"];
@@ -31,6 +32,8 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [gesperrt, setGesperrt] = useState(false);
+  const rechnung = useRef(null);   // le calcul en cours ({ abbrechen }) : arrêté à « Verwerfen » et au démontage
+  useEffect(() => () => { if (rechnung.current) rechnung.current.abbrechen(); }, []);
 
   const laden = useCallback(async () => {
     let r;
@@ -73,8 +76,16 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
         if (!p || p.erlaubt !== true) { setMeldung({ fehler: true, text: `${tt("Abgelehnt")}: ${(p && p.grund) || tt(SCHRITT_TEXT.ungueltig)}` }); return; }
       }
       await new Promise((ok) => { setTimeout(ok, 0); });   // le clic se dessine d'abord
-      const r = schrittRejeu(verlauf, a, p);
-      if (r.fehler) { setMeldung({ fehler: true, text: tt(r.fehler) }); return; }
+      const plan = schrittPlan(verlauf, a, p);
+      if (plan.fehler) { setMeldung({ fehler: true, text: tt(plan.fehler) }); return; }
+      const job = zwillingRechnen(plan.jobs);
+      rechnung.current = job;
+      let rr;
+      try { rr = await job.ergebnis; } catch (x) {
+        if (!(x && x.abgebrochen)) setMeldung({ fehler: true, text: tt(SCHRITT_TEXT.nicht_gelesen) });
+        return;
+      } finally { if (rechnung.current === job) rechnung.current = null; }
+      const r = schrittErgebnis(plan, rr[0], rr[1]);
       let id = null;
       if (a.steuerung) {
         let m;
@@ -104,7 +115,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
     await laden(); if (neuLaden) await neuLaden();
     setMeldung({ fehler: false, text: `${tt(SCHRITT_TEXT.uebernommen)} ${r && r.version}${sim.a.server ? "" : ` (${tt("Steuerung des Netzes")})`}.` });
   };
-  const verwerfen = () => { setSim(null); setE(leer()); setMeldung({ fehler: false, text: tt(SCHRITT_TEXT.verworfen) }); };
+  const verwerfen = () => { if (rechnung.current) rechnung.current.abbrechen(); setSim(null); setE(leer()); setMeldung({ fehler: false, text: tt(SCHRITT_TEXT.verworfen) }); };
   const zuruecksetzen = async (v) => {
     if (!grundOk) return;
     setLaeuft(true); setMeldung(null);
@@ -198,7 +209,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
                   title={!grundOk ? tt(SCHRITT_TEXT.grund_fehlt) : warten} onClick={simulieren}>{tt("Simulieren")}</button>{" "}
                 <button type="button" className="tb-knopf" data-schritt-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
                   title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>{" "}
-                <button type="button" className="tb-knopf" data-schritt-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
+                <button type="button" className="tb-knopf" data-schritt-geste="verwerfen" onClick={verwerfen}>{tt("Verwerfen")}</button>
               </div>
               {ergebnis ? (
                 <div data-anker="tagesbericht.netz.steuerung.schritt.ergebnis">
