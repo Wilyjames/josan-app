@@ -124,6 +124,80 @@ export const LN_MODUL_CSS = `
   .ln-mgmt[data-anker="ln"] .seg2.ln-reiter>button{padding:9px 10px 11px;font-size:var(--fs-sm)}
   .ln-mgmt[data-anker="ln"]>.plan-toolbar>.btn-dark{margin-left:0}
 }
+/* M13 (04.12) FORMAT LN — refonte de présentation du module LN (cahier M3 DESIGN-PROJEKTE-LN-1204 ; ordre de la propriétaire :
+   « harmonieux, premium, raffiné »). Présentation seulement : aucun calcul, aucune donnée, aucun droit, aucun texte métier.
+   Jetons seuls (--t-*, --fw-*, --sp-*, --r-*, --bd*, --st-*) ; ni fixed, ni sticky, ni z-index, ni filter, ni transform.
+   Préfixe .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] : passe devant styles.js, refonte/ln.js et refonte/szene.js sans !important.
+   Échelle : titre de section --t-kopf/--fw-stark ; titre de carte et de ligne --t-text/--fw-text ; méta --t-klein, --tx-muted, 400.
+   Dans une carte : deux graisses, 400 et --fw-text. Cible tactile 44 px gardée, mais dessinée sobre (bord transparent, fond rogné). */
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec>.sec-h>.sec-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);letter-spacing:-.005em;text-transform:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec>.sec-sub,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec>.sec-b>.sec-sub{font-size:var(--t-klein);line-height:1.5;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .plan-toolbar[data-ln-zone]>.seg2.seg2.ln-reiter{display:flex;justify-content:flex-start;gap:var(--sp-5);width:100%}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .plan-toolbar[data-ln-zone]>.seg2.seg2.ln-reiter>button{flex:0 0 auto;justify-content:flex-start;font-size:var(--t-text);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-gruppe{gap:var(--sp-2);margin:0 0 var(--sp-4)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-gruppe>.ln-struktur-gruppe-t{margin:var(--sp-1) 0 0;font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-gruppe-t>.fns{font-weight:400;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile{border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile>summary{gap:var(--sp-1) var(--sp-2);padding:var(--sp-2) var(--sp-3);font-size:var(--t-text);font-weight:400;list-style:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile>summary::before{content:"›";flex:0 0 1ch;color:var(--tx-muted);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile[open]>summary::before{content:"⌄"}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile>summary>b{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile>summary>.fns{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-klein);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile>summary>.ln-struktur-mehr-ic{display:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card{padding:var(--sp-4);gap:var(--sp-2);border-radius:var(--r-m);font-weight:400}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-card-h{gap:var(--sp-2);row-gap:var(--sp-1)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-card-tag{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-klein);font-weight:400;letter-spacing:0;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-card-t{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-text);font-weight:var(--fw-text);letter-spacing:-.005em;color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-card-g{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-card-z{gap:var(--sp-2);font-size:var(--t-klein);line-height:1.5}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-sakra,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-ap>b{display:inline-flex;align-items:center;gap:var(--sp-1);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-ap{gap:var(--sp-1) var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-contact-zu>summary{margin-block:calc((1.5em - var(--tap,44px)) / 2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .wchip{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border-radius:var(--r-voll);font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:0;text-transform:none;box-shadow:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-card-tage>.wchip.amber{background:var(--st-neutral-fl);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-panel{background:transparent;border:var(--bd-soft);border-radius:var(--r-s);padding:var(--sp-3);gap:var(--sp-2);margin-top:var(--sp-1)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-panel-t{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-panel .fns{font-size:var(--t-klein);line-height:1.5;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns{gap:var(--sp-2);align-items:center}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .btn-mini{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .btn-mini:not(.green):not(.btn-dark){background-color:var(--flaeche);color:var(--tinte);box-shadow:inset 0 0 0 1px var(--linie,rgba(0,0,0,.12))}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .linkbtn{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-klein);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-box>.ln-card:has(+.ln-struktur-tage){border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-box>.ln-struktur-tage{margin:0;padding:var(--sp-1) var(--sp-4) var(--sp-2);gap:0 var(--sp-2);border:1px solid color-mix(in srgb,var(--tinte) 8%,transparent);border-top:0;border-radius:0 0 var(--r-m) var(--r-m);background:var(--flaeche)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>.fns{font-size:var(--t-klein);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip{min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;background-color:var(--st-neutral-fl);border-radius:var(--r-l);color:var(--tinte);font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:0;text-transform:none;box-shadow:none;cursor:pointer}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip.on{background-color:var(--akzent-weich);color:var(--akzent-tx)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .btn-mini>.ln-ikon,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .linkbtn>.ln-ikon{color:currentColor}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.linkbtn{min-height:var(--tap,44px);padding:0 var(--sp-2);border:0;border-radius:var(--r-s);background:none;color:var(--akzent-tx)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .conf-pill{font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0;text-transform:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec-act>.btn-dark{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-klein);font-weight:var(--fw-text);border-radius:var(--r-s)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zeile+.ln-struktur-zeile{margin-top:var(--sp-1)}
+.ln-mgmt[data-anker="ln"] .wchip.ln-quelle{background:var(--akzent-weich);color:var(--akzent-tx)}   /* M13 (04.12) : la puce « Quelle » quitte son style en ligne (crème en sombre aussi) ; jetons, qui basculent seuls */
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec-act>.conf-pill{white-space:nowrap}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-mehr>summary,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-done>summary{gap:var(--sp-2);padding:0 var(--sp-3);font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-mini,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-dark,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-ghost{border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .sec-t{text-transform:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .drow{min-height:0;padding:var(--sp-2) 0;gap:var(--sp-3);align-items:center}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .drow+.drow{border-top:var(--bd-soft)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card{padding:var(--sp-4);gap:var(--sp-2);border-radius:var(--r-m);font-weight:400}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-h{gap:var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-t{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-g{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-vs{gap:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);font-size:var(--t-klein)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-num{font-family:inherit;font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-vs>b{font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-man{border-radius:var(--r-s);font-size:var(--t-klein);font-weight:400}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-actions{gap:var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-actions>.btn-mini,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-mini.green{min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-actions>.linkbtn{font-size:var(--t-klein);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec table th{font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec table td{font-variant-numeric:tabular-nums}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card+.rg-card{margin-top:var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card b,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card strong{font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-contact-zu{max-width:100%}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card .ln-contact-zu>a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-card *{font-style:normal}
 /* M9 (03.12) LN-STRUKTUR D — sous AN de ln:struktur_1203 seulement : ces classes et attributs (ln-struktur-*, ln-contact-zu,
    data-ln-zone) ne sont rendus que par LnStrukturKopf / LnStrukturSicht. Jetons seuls ; ni fixed, ni sticky, ni z-index, ni
    transform ; cibles ≥ 44 px ; 390 px sans débordement. */
