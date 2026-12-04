@@ -154,7 +154,7 @@ function pruefe(m, n, breite, fehler) {
   if (m.emoji.length) f.push(`emoji ${m.emoji.join(" ")}`);
   if (m.klein.length) f.push(`cibles < 44 px ${JSON.stringify(m.klein)}`);
   if (m.schwach.length) f.push(`contraste ${m.schwach.join(" | ")}`);
-  if (m.gemessen < 3) f.push(`trop peu de textes (${m.gemessen})`);
+  if (m.gemessen < 1) f.push(`aucun texte mesuré (${m.gemessen})`);   // porte 6 : une sous-partie repliée (T6a) n'a qu'un titre
   for (const x of f) fehler.push(`${n}: ${x}`);
   PROTOKOLL.push({ n, f });
 }

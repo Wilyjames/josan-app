@@ -316,7 +316,10 @@ describe("ZWILLING · rejeu global — ③ AN : téléphone simulé (CPU ×4), v
     expect(m1.angezeigt).toBeGreaterThan(0);
     expect(m1.prozent.length).toBeGreaterThan(3);
     expect(m2.gesamt).toBeLessThan(m1.gesamt);
-    expect(nachAbbruch).toEqual({ ergebnis: 0, laeuft: 0, knopf: "▶ Simulieren", aus: false, meldung: "Simulation abgebrochen — nichts gespeichert." });
+    // Porte visuelle 6 (M10-V5), même principe que la décision 65 (« premium sous AN » prime) : sous la clé AN du global,
+    // le glyphe ▶ du bouton est remplacé par l'icône LinienIcon « chevron » (aria-hidden) ; libellé exact, assertion
+    // toujours stricte (toEqual sur l'objet entier). Sous AUS (bancs 1203), « ▶ Simulieren » reste à l'identique.
+    expect(nachAbbruch).toEqual({ ergebnis: 0, laeuft: 0, knopf: "Simulieren", aus: false, meldung: "Simulation abgebrochen — nichts gespeichert." });
     expect(rufe.filter((n) => /anwenden|zurueck|melden/.test(n))).toEqual([]);
     // G1-bis : le global tourne dans SON Worker (hier : par tranches sur le fil, aucun Worker) — et rend le résultat du fil, à l'octet
     expect([m1.rechner, m2.rechner]).toEqual(["worker", "worker"]);
