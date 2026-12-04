@@ -174,3 +174,9 @@ Sources : légende InfraGO du formulaire LN (`src/lib/lnwVordruck.js` INFRAGO_LE
 - 201950⁻¹ (T1-greffe) et 200800⁻¹ (T17) : faites par A16c dans l'int6 ;
 - les 4 inverses de l'int5 (200400⁻¹, 200230⁻¹, 100000⁻¹, 200000⁻¹) : durcis DANS l'int6 par A16c. Ce sont des scripts de rollback, jamais joués à la pose, donc la pose de l'int5 n'en dépend pas.
 Banc aller-retour sur la chaîne entière.
+
+## Réponses à M40 (D34, D38) — 04.12 ~23:58Z
+109. (D34, R2 de la relecture C) Les 5 changements de l'edge ln-mail livrés sans clé (D-C3-1 : repli sur les adresses de « Standard » ; D-C3-2 : cloche si un Termin est bloqué ; D-C3-3 : cloche si le jeton Microsoft échoue ; D-C3-4 et D-C3-7) passent **sous clé** : une clé neuve AUS `ln:mail_regeln_1204`, lue par l'edge. AUS = l'edge d'hier à l'octet de comportement, avec un banc AUS = prod nue. C'est un comportement neuf d'un envoi réel vers des tiers, il n'est pas accepté comme « correction nue ». À faire dans C-bis avec R1 (les 2 clés dans ETAT-CIBLE), après le train 18, par une fenêtre qui n'a écrit ni C ni sa relecture (D34).
+110. (D38) Accepté : la proposition D1 est **calculée** (mémoïsée, idempotente par n° de LN), pas rangée. Cela tient la décision 31 : rien n'est écrit avant le clic de la Leitung, par la porte existante. Les conditions de D38 (1)–(4) sont reprises telles quelles.
+111. T15-bis (@40df6e7f76, relu GO avec remarques) et T6a-bis (en cours) ne vont PAS dans l'intégration 6. Ils forment avec T3-bis une **intégration 7**, posée après l'intégration 6, pour ne pas retarder sa pose.
+112. (D37, B) Si `boardStilEinsetzen()` insère son style au chargement même sous AUS, c'est un écart à « AUS = hier à l'octet » : il est remonté à M3, il n'est pas corrigé dans l'intégration B. J'attends le constat de BI et de RC.

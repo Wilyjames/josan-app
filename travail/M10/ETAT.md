@@ -1000,3 +1000,14 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Intégration 5** (A1b) : G2 ≤ 700 ms en cours.
 - **En cours ici** : A1b, A16c.
 - **Questions à la propriétaire** : D18 de M40 ; nuit / jours fériés du contrat et lettre K (décision 102).
+
+## 04.12 23:58Z — point horaire
+- Correction d'heure : la demande de pose de l'intégration 5 et deux messages notés « 05.12 ~00:10Z » datent en réalité de ~23:50Z le 04.12 (heure de Berlin lue par erreur). Corrigé au §5.
+- **Intégration 5** @f30288e3ac : demande de pose chez M3 (§5) ; delta final relu par M40-R2 : **code GO avec remarques**. Verrou LIBRE ; prod 24e94a47d2.
+- **Intégration C** @a7d700c21f : M3 NO-GO pour l'instant (ordre : lnb-projekte, train 18, puis C). Relecture M40-RC : **code NON** (R1 t12 : 2 clés hors ETAT-CIBLE ; R2 : 5 changements de l'edge sans clé → décision 109, sous clé) ; visuel GO. Lot C-bis après le train 18.
+- **Intégration 6** (A16c) @230e947068 : contient T6b final @1002e19c24 (porte refaite par M40-V6B, relue GO/GO), T8, T17, T14, T1-greffe, int5. Décisions 107, 108 et R2 faites. Fusionne l'int5 finale @f30288e3ac.
+- **Intégration B** (M40-BI) @eaf89b5d72 : rejeux finaux ; relecture indépendante M40-RC en cours (B/relecture-b.md).
+- **Intégration 7** (décision 111) : T3-bis @a0759699a1, T15-bis @40df6e7f76 (relu GO avec remarques), T6a-bis @c70338b821 (en cours).
+- **D1** (M40-D1) @e962097a6c : en cours ; décision 110 (proposition calculée).
+- **En cours ici** : A16c seul.
+- **Questions à la propriétaire** : nuit / jours fériés du contrat et lettre K (décision 102) ; D18 de M40.
