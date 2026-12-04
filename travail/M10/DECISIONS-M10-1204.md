@@ -109,3 +109,4 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 75. Quand la ligne montrée est retirée et qu'une cloche sœur prend sa place : PAS de nouveau son (le son ne vaut que pour une vraie arrivée). Si c'est faisable dans le périmètre du lot, A6 le corrige sous la clé ; sinon T3-bis.
 76. TodoEcke : au branchement (T3-bis), l'objet n'est accepté que s'il est un identifiant, jamais un texte libre ni un nom.
 77. Cas rare sichtbar_ab (trg_10 après trg_06) : accepté, la ligne reste au panneau ; à écrire dans la fiche.
+78. V5 (@95bcb12168) : la contre-épreuve T10 « reste du Cockpit à l'octet » retire aussi la carte Entlastung avant de comparer — accepté, la carte étant contrôlée par sa propre empreinte AN explicite (décision 65).

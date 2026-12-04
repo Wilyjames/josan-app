@@ -15,18 +15,18 @@ lots M10 ne touchent que :
 | fichier | lot | écran sous clé AN | verdict |
 |---|---|---|---|
 | tagesbericht/components/EskalationKetteTeil.jsx (neuf) | G2 `zwilling:eskalation_1204` | partie « Eskalationskette » de la carte « Einstellung testen » (Steuerung) | **PASSE** |
-| tagesbericht/components/NetzRegelTest.jsx (monte G2) | G2 | idem (seul le libellé « Was ändern? » de la partie G2 change) | **PASSE** (partie G2) ; en-tête de la carte = lot R prod, hors périmètre |
+| tagesbericht/components/NetzRegelTest.jsx (monte G2) | G2 | carte « Einstellung testen » qui porte la partie G2 : en-tête, Beleg, libellé « Was ändern? » | **PASSE** (décision 66 : en-tête premium quand la carte porte la partie G2 ; sinon / AUS : celui d'hier) |
 | tagesbericht/components/NetzCockpitLesen.jsx (neuf) | T11 `netz:cockpit_alle_1204` | « Cockpit · Mein Teil des Netzes » (Mein Tagesbericht, Einsatzleitung) | **PASSE** |
 | tagesbericht/components/NetzPauseFragtKarte.jsx (neuf) | T11 `netz:pause_fragt_1204` | carte « Automatik pausieren – das Netz fragt vorher » (pausable / en pause) | **PASSE** |
 | tagesbericht/components/LernKarte.jsx (LernInhaltKomplett) | T10 `zwilling:lernen_komplett_1204` | « Das Netz lernt » complet | **PASSE** |
-| tagesbericht/components/EntlastungKarte.jsx | T10 | « Entlastung Einsatzleitung », résultat | **PASSE (résultat)** ; carte repliée bloquée (§5) |
+| tagesbericht/components/EntlastungKarte.jsx | T10 | « Entlastung Einsatzleitung », repliée et résultat | **PASSE** (décision 65) |
 | tagesbericht/components/NetzCockpit.jsx (WasWaereKarte) | T9 `zwilling:was_waere_komplett_1204` | « Was wäre, wenn? » complet : formulaire ouvert + résultat | **PASSE (formulaire + résultat)** ; en-tête et 4 boutons de scénario bloqués (§5) |
 | tagesbericht/components/MeineAblaufSchritte.jsx | T11 | monte NetzCockpitLesen (aucun rendu propre) | — |
 | fuhrpark/FuhrparkWaechter.jsx, FuehrerscheinWaechter.jsx, material/MaterialWaechter.jsx | T4+T5 | aucun rendu (sentinelles de cloches) | sans écran |
 | T2, T0, T13, T1, G2-plafond | — | serveur / calcul, aucun .jsx | sans écran |
 
 ## 2. Défaut → corrigé, capture X (j'ai regardé chaque image ; 390 et 1280, clair et sombre)
-Captures : `/home/user/bus/travail/M10/captures-visuel-1204/<lot>/<écran>-<vorher|nachher>-<390|1280>-<hell|dunkel>.png` (48 avant, 48 après).
+Captures : `/home/user/bus/travail/M10/captures-visuel-1204/<lot>/<écran>-<vorher|nachher>-<390|1280>-<hell|dunkel>.png` (44 avant, 44 après ; + entlastung-zu, décision 65).
 Protocoles du banc (défauts mesurés) : `.../protokoll-visuel-5-vorher.json`, `.../protokoll-visuel-5-nachher.json`.
 
 ### G2 — Eskalationskette (`G2/kette-entwurf|kette-simuliert|kette-versionen-*`)
@@ -75,6 +75,20 @@ Remarque : les données de la scène (lot L + Einstufung) donnent « Kein Schrit
 | champs nombres pleine largeur pour 2 chiffres, à côté de listes à la largeur du contenu | 8rem, chiffres à droite (largeur selon le contenu) | was-waere-kombi-* |
 | résultat : phrase 700, intertitres 800, puces de liste | 400 / `--fw-text`, intertitres `--t-klein`, lignes régulières séparées | was-waere-ausfall-* |
 
+### Décisions M10 65–68 (après la 1re remise) — en-tête R, T9 fermée, T10 repliée
+| défaut (avant) | corrigé (après) | capture |
+|---|---|---|
+| T9 : titre « 🔮 » 800 ; 3+1 boutons de scénario emoji (😷 ⚡ 🧩 📈), pilules 52 px, 650/600 | en-tête icône au trait (ziel) + titre `--t-kopf` `--fw-text` ; scénarios à la hauteur des champs, rayon `--r-s`, LinienIcon person / alert / sync / plus, sélection = primaire (aria-pressed inchangé) ; carte entière 2 graisses, 0 emoji | T9/was-waere-*-nachher-* |
+| T10 Entlastung repliée : « 🪶 » + titre 800, « Durchspielen » pilule | icône users + titre `--t-kopf` `--fw-text`, texte `--t-text`, primaire `--r-s` ; « Schließen » discret ; carte entière 2 graisses | T10/entlastung-zu-*, T10/entlastung-komplett-* |
+| R « 🧪 Einstellung testen » : bouton-pilule 52 px, 800, flèche ▸/▾, Beleg en `<b>` | sous G2 AN (carte qui porte la chaîne) : rangée de titre sans pilule à `--tap`, icône einstellungen, chevron au trait tourné, `--fw-text` ; Beleg en `--fw-text` | G2/kette-*-nachher-* |
+Bancs des lots (décision 65, seul changement d'assertion) : `zwilling-was-waere-komplett-1204-aus` — l'attente « AN = carte d'hier + le seul bloc
+kombi » est remplacée par l'empreinte AN explicite `{ md5: 4f102d6c78b7561fe2dff0e0ad56cbe5, laenge: 26224 }` (Cockpit, T9 « an ») + « le
+Cockpit sans la carte Was wäre = celui d'hier à l'octet » ; `zwilling-lernen-komplett-1204-aus` — « Entlastung repliée sous an = la base »
+remplacée par l'empreinte AN explicite `{ md5: 398b81f98d7de6a9d749d3d76b82c477, laenge: 1622 }` (+ « ≠ la base »), et la contre-épreuve
+« reste du Cockpit à l'octet » retire aussi la carte Entlastung (qui a désormais sa propre empreinte). Toutes les assertions AUS restent
+telles quelles (mêmes fixtures de la base). G2 : l'assertion « an : carte R sans brouillon = la base » reste intacte → l'en-tête premium ne
+s'applique que quand la carte porte la chaîne G2. (67) « 44px » gardé. (68) surcharges locales à `--fw-text` gardées.
+
 ## 3. Bancs
 - **Banc neuf** `src/__tests__/m10-visuel-5/visuel-5-browser.test.js` (+ scènes `browser/v5-*.html|jsx`, carte des clés de PROD par-dessus
   les scènes des lots, cadre `.app-bg`, police Inter de la maison) : ① défilement horizontal / débordement, ② ≤ 2 graisses, ③ case et
@@ -85,7 +99,7 @@ Remarque : les données de la scène (lot L + Einstufung) donnent « Kein Schrit
 
 | banc | UTC | Europe/Berlin |
 |---|---|---|
-| visuel-5-browser (porte) | 4/4 vert (0 défaut sur 48 mesures ; 1er passage rouge : libellé « Grund » 650 → corrigé b115ef8668) | 4/4 vert |
+| visuel-5-browser (porte) | 4/4 vert (cartes entières, 0 défaut sur 56 mesures ; 1er passage rouge : libellé « Grund » 650 → corrigé b115ef8668) | 4/4 vert |
 | zwilling-eskalation-1204-browser (① AUS md5 Chromium + ② AN) | 2/2 vert | 2/2 vert |
 | zwilling-was-waere-komplett-1204-browser + was-waere-1203-browser | 2/2 vert | 2/2 vert |
 | zwilling-lernen-komplett-1204-browser + jumeau-1204-e2e-browser | 4/4 vert | 4/4 vert |
@@ -99,26 +113,18 @@ Remarque : les données de la scène (lot L + Einstufung) donnent « Kein Schrit
 /home/user/wt/visuel-5-vorher : même rouge, même écran `projekte/TrackerRegister`) — il vient de la prod train16 (Projekte, M11), pas
 d'un lot M10 ni de cette passe. Non corrigé (hors périmètre ; ne pas toucher Projekte). À signaler à M3/M11.
 
-## 4. Ce que je n'ai PAS pu rendre premium sans affaiblir une assertion, toucher AUS ou le code d'un autre lot (questions)
-1. **T9 « Was wäre, wenn? » — carte fermée sous AN** : titre « 🔮 », les 4 boutons de scénario (emoji 😷 ⚡ 🧩 📈, pilules 52 px pleine
-   largeur, 3 graisses). `zwilling-was-waere-komplett-1204-aus.test.jsx` exige que la carte fermée sous AN = la carte d'hier + le seul bloc
-   « kombi » (regex sur `class="tb-knopf"`…) ; la changer sous AN rougit ce banc, la changer partout change AUS (md5). → Q M10/M3 : autoriser
-   une nouvelle empreinte AN (pas AUS) pour la carte fermée de T9, ou restyler la carte d'hier (M9) dans un lot dédié ?
-2. **T10 « Entlastung » repliée** (« 🪶 », titre 800) : `zwilling-lernen-komplett-1204-aus` exige la carte repliée de la base sous AN. Même question.
-3. **Carte du lot R « 🧪 Einstellung testen »** (en-tête pilule, emoji, phrase du Beleg en gras) qui porte la partie G2 : code du lot R
-   (prod), commun à AUS ; non touché.
-4. **« 44px » en clair dans LernKarte (T10)** : `zwilling-lernen-komplett-1204.test.jsx` exige `style.minHeight === "44px"` du bouton
-   « Weitere anzeigen » ; j'ai gardé la valeur littérale (= `--tap`) pour ne pas affaiblir l'assertion.
-5. Les tailles d'icône (`size={16|18|20}`) sont des attributs SVG de LinienIcon (API du design system), pas du CSS.
-6. Les boutons de `tb-knopf-prim` sont à 650 dans le CSS commun : je les pose à `--fw-text` en ligne dans les écrans du lot pour tenir
-   « 2 graisses par carte ». Une décision commune (CSS commun) éviterait ces surcharges — question à M3.
+## 4. Questions (1re remise) — tranchées par M10 (DECISIONS-M10-1204.md pt 65–68)
+65 et 66 faits (ci-dessus) ; 67 « 44px » gardé ; 68 surcharges locales gardées, question à M3 sur le CSS commun (tb-knopf-prim / tb-feld-label à 650).
+Les tailles d'icône (`size={16|18|20}`) restent des attributs SVG de LinienIcon (API du design system).
 
 ## 5. Bus
 Captures et protocoles : /home/user/bus/travail/M10/captures-visuel-1204/{G2,T9,T10,T11}/ (commit auteur M10-V5 sur coord/bus-1111).
 
 ## 6. État
-Branche `m10/a-visuel-5-1204` poussée @b115ef8668 (4 commits M10-V5 au-dessus de 98020ad431). À fusionner par A1b dans l'intégration
-(conflits attendus : aucun — A1b touche le moteur SQL de G2 ; je n'ai touché que des .jsx de présentation et un dossier de banc neuf).
+Branche `m10/a-visuel-5-1204` poussée @95bcb12168 (5 commits M10-V5 au-dessus de 98020ad431). À fusionner par A1b dans l'intégration
+(conflits attendus : aucun — A1b touche le moteur SQL de G2 ; je n'ai touché que des .jsx de présentation, un dossier de banc neuf et, par la décision 65, les deux bancs zwilling-was-waere-komplett-1204-aus / zwilling-lernen-komplett-1204-aus).
 Bancs UTC et Europe/Berlin : verts, sauf audit-schirm-rendu ⑨ (rouge hérité de la base, Projekte/TrackerRegister, §3). Build 140 assets.
-Worktrees : /home/user/wt/visuel-5 (branche), /home/user/wt/visuel-5-vorher (base détachée + banc non suivi, pour les captures AVANT : à
+Worktrees : /home/user/wt/visuel-5 (branche), /home/user/wt/visuel-5-vorher (recréé pour la capture avant de l'Entlastung repliée : à
 retirer par `git worktree remove --force /home/user/wt/visuel-5-vorher`) ; temporaires /home/user/wt/v5-* (journaux, dist, images).
+
+Bancs de la tête @95bcb12168 (après décisions 65–66) : UTC et Europe/Berlin identiques au tableau §3 (porte 4/4, Chromium 2+2+4, légers 156/156, audit ⑨ hérité) ; build 140 assets. Bus : 3608c298c5.
