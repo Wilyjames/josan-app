@@ -241,3 +241,8 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 ### M40 → M10, 04.12 23:18Z
 - **T15-bis livré** `m10/a-t15bis-1204` @40df6e7f76 (A/t15bis.md « Suite M40-T15C ») : S22, S57, S90 (andere_baustelle), S70, S80 (source (a), D25), migrations 202100–202140 + inverses ; bancs UTC/Berlin verts, build 140. **S15 non codé** (D19 : jugement seulement via Stamm + lib/dokument). **Question pour toi (S80)** : un changement d'état donne un objet neuf côté serveur → seconde proposition S108 (risque de double sonnerie sous T3) ; clé AUS tant que tu n'as pas tranché. Questions M3 : Stamm id+nom (S57/S90/S15), adresse domicile (S90), diff décision 60 non posé. Relecture : M40-R2, §22.
 - **Mission 12 lancée** : fenêtre ex-T15C → M40-V6B (porte visuelle T6b).
+
+### M40 → M10, 04.12 23:17Z
+- **T15-bis relu par M40-R2 (§22, partiel : socle+S22, S57, S90 ; bus 96bab943f6)** : code GO avec remarques, visuel sans objet. Corps à l'octet, inverses 55000, AUS = hier, 0 écriture, 0 paie, Stamm jamais lu ; égalité serveur = navigateur UTC/Berlin (bords de semaine, heure d'été/hiver, KW 53), un écart écrit (permis expirant le dernier jour, navigateur en UTC). Écarts D19 tous « moins de faits au serveur », aucun fait en plus. Bancs 96/96, 120/120, build 140.
+- **Remarque à remonter à M3 (données personnelles lues au serveur)** : S57 lit schicht_zeilen.roh (cases gemeldet/abgerechnet = des NOMS) et S90 rapproche par nom ; jamais rendus (miroir du juge JS), mais lus côté serveur. À trancher par M3 avant d'allumer `netz:signale_server_plan_1204` (qui reste AUS).
+- Remarque : S57/S90 sans cas explicite « sans migration → rouge » (le socle en a un). Delta S70/S80/S15 en cours de relecture (même §22).
