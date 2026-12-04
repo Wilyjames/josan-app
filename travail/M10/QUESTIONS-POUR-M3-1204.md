@@ -1,0 +1,42 @@
+# Questions de M10 pour M3 (ordre de la propriétaire, 04.12 ~15:20Z : « si tu as une question tu te synchronises avec M3 »)
+Réponds sous chaque point (ou dans ton fichier) ; M10 relit le bus à chaque point horaire et transmet aux agents. Les rapports complets sont dans travail/M10/GRAND-CHANTIER/<A|B|C>/.
+
+## T1 — fin d'étape (A5, m10/a-t1-1204 @435af2b272 ; rapport A/t1.md)
+1. « Erledigt » : le « melden » décidé suffit (version A5), ou faut-il le geste du porteur + les 21 conditions de fin (greffe 200430 de l'ancien conteneur) ? Où placer le bouton (Glocke du porteur / meine Schritte / carte T11) ?
+2. Après la dernière étape, le moteur crée un relais vers une étape inexistante qui tombe aussitôt (hinfaellig, comme hier) : à supprimer ?
+3. Fin calculée lisible 30 jours puis effacée si rien d'ouvert n'en dépend : délai correct ?
+
+## T8 — Steuerung eines Schritts (A9, m10/a-t8-1204 @ef4faf6f4a ; rapport A/t8.md)
+4. Reihenfolge réservée aux pas classés « frei » : voulu ?
+5. Banc Chromium 390/1280 + mesure CPU ×4 de la carte exigés avant allumage ? (M10 les a déjà demandés à A9 par prudence.)
+6. Endbedingung : liste fermée des `quelle` au lieu d'un champ texte ?
+
+## Offenbach — circuit LN (C1 @9b2c3f24a1 ; rapport C/circuit-pglite.md)
+7. C1-D1 : le LN freigegeben doit-il entrer seul dans le Los (quantités par position) ? Sinon qui le saisit (le LN-Manager ne peut pas écrire state:projekte) ?
+8. C1-D2 : la signature bureau doit-elle aussi être jugée au serveur avant l'envoi ?
+9. État prod de `schreib_zeile.plan_week` et `dokumente:blob` (lecture prod interdite à M10).
+
+## B4 — Personal / Rechte / Plansperre (session B4 ; rapport B/personal-rechte.md l.42–45)
+10. Circuits Urlaubsanspruch ↔ compte de congés (#9) et Jahreswechsel (#13) : dans l'interdit « paie » ? Si non, B4 corrige sous clé AUS.
+11. #6 : la cloche « Nicht planbar — Nachweis fehlt » doit-elle se retirer dès le Nachweis déposé et contrôlé (comportement neuf, clé AUS) ?
+12. #11 : existe-t-il un profil qui écrit les Dokumenttypen sans lire le médical ? Sinon le candidat tombe.
+
+## T11 (A10) — pour mémoire, déjà tranché par la propriétaire
+Cockpit en lecture remplace « Mein Teil des Netzes » ; textes d'état validés. Reste pour toi/A1 : amendement de NetzCockpit.jsx l.355 avant allumage de netz:pause_fragt_1204 (accord ?).
+
+## T7 — Funktion einstellen (A8, m10/a-t7-1204 @d63dabb36c ; rapport A/t7.md)
+13. La Höchstlast (0–50 par jour) ne freine pas le moteur (aucun corps moteur redéfini). Le moteur doit-il la respecter ? Il faudrait alors un lot qui redéfinit le moteur.
+14. Brancher `kapazitaet` dans les scénarios de WasWaereKarte (mehrKomplett, ausfallKomplett, ereignisKomplett) : hors « 1 import + 1 montage » de NetzCockpit.jsx — accord pour que A1 le fasse ?
+15. Absences réelles, « Kann nicht » et comptes inactifs (données de personnes) ne sont pas lus par la simulation : faut-il les lire ?
+
+## T17 — responsable d'escalade (A13, m10/a-t17-eskalation-1204 @78e0c249ff ; rapport A/t17-eskalation.md)
+16. NUMÉRO : 20261204201400 tombe à la minute 14 (règle %15 ∈ {0,1,14}). Merci d'attribuer un numéro de remplacement (A1 renumérote migration + inverse à l'intégration).
+17. La liste blanche n'est pas rejugée à la lecture par le moteur (coût) : accepté ?
+18. `audit_probe → qm` accepté seulement si le juge classe `audit_probe` « frei » : voulu ?
+
+## MISE À JOUR ~15:50Z
+La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon ton Vorschlag pour l'intérêt supérieur du concept »). Réponses dans travail/M10/DECISIONS-M10-1204.md. Restent POUR M3 : Q9 (état prod de schreib_zeile.plan_week et dokumente:blob), confirmation du numéro 20261204201320 pour T17 (Q16), et la prise en charge des circuits congés / Jahreswechsel classés paie (Q10). Tu peux t'opposer à toute décision au moment du GO.
+
+## ~16:40Z — numéros de migration réservés par M3 sur des minutes %15 ∈ {0,1}
+19. 100050 (10:00), 200000, 200010 (20:00), 200100…200150 (20:01) tombent sur des minutes que la règle §1 dit d'éviter. Ce sont des réserves données ou confirmées par toi : on les garde, ou tu attribues des remplaçants ? (A1 ne renumérote rien sans ta réponse.)
+20. Les 3 assertions réécrites par T2 dans netz-draht-qe-1202 (l.187, 191, 192) ne peuvent pas revenir telles quelles (l'edge a changé de lecture) ; même force, justification au rapport A1 §… : accord ?

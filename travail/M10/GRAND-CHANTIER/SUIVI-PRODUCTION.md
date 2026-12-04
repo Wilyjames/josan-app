@@ -25,18 +25,18 @@ L, R, QV-2, S, P, S-2, P-2, F1…F1-quater, G3 (lus/allumés selon ETAT). Branch
 | lot | branche | migrations réservées | clés |
 |---|---|---|---|
 | A1 intégration 4 → 5 | m10/a-integration-4-1204 (livraison sous m10/zw-integration-4-1204) | 200010, 201900–201990 | — |
-| A2 G1-bis | m10/a-g1bis-1204 | — | zwilling:rejeu_global_1204 |
+| A2 G1-bis | m10/a-g1bis-1204 @0a43c1f225 LIVRÉ (Worker + greffes f20ec4792b ; banc ③ CPU×4 vert UTC+Berlin en --seul, borne 50 ms intacte ; build 140 ; clé client AUS) | — | zwilling:rejeu_global_1204 |
 | A3 T14 paie par étape | m10/a-t14-1204 | 200300–200390 | netz:paie_schritt_1204, netz:kunde_stufe3_1204, netz:stufe3_vorschlag_1204 |
 | A4 T16 Verteilung | m10/a-t16-verteilung-1204 (+ version parallèle m10/zw-verteilung-1204 @a611b3562d, à fondre) | 200500–200590 | netz:verteilung_1204, zwilling:verteilung_1204 |
 | A5 T1 fin observée | m10/a-t1-1204 (+ version parallèle m10/zw-schritt-ende-1204 @2c68807f89, à fondre) | 200400–200490 | netz:schritt_ende_1204 |
 | A6 T3 une sonnerie | m10/a-t3-1204 | 200600–200690 | netz:signal_einmal_1204 |
-| A7 T6a seuils | m10/a-t6a-1204 | 200700–200790 | — |
-| A8 T7 réglage de fonction | m10/a-t7-1204 | 200900–200990 | zwilling:funktion_regler_1204 |
-| A9 T8 Steuerung d'étape | m10/a-t8-1204 | 201000–201090 | — |
+| A7 T6a seuils | m10/a-t6a-1204 @6efe659f62 LIVRÉ (vert UTC+Berlin, build 140 ; migration 200700 + inverse ; gardiens pas encore branchés → A1) | 200700–200790 | — |
+| A8 T7 réglage de fonction | m10/a-t7-1204 @d63dabb36c LIVRÉ (vert UTC+Berlin, Chromium 1/1, build 140 ; base = prod + T9, donc porte l'ancien G1 via train13 : à retirer par A1) | 200900–200990 | zwilling:funktion_regler_1204 |
+| A9 T8 Steuerung d'étape | m10/a-t8-1204 @ef4faf6f4a LIVRÉ AVEC RÉSERVE (lot vert UTC+Berlin ; voisins/build/eslint/manifest Berlin manquants ; pas de banc Chromium 390/1280 ni CPU×4 — demandés à A9) | 201000–201090 | — |
 | A10 T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 LIVRÉ 14:3xZ (vert UTC+Berlin, build 140 ; l.355 NetzCockpit à amender par A1 avant pause_fragt ; rapport A/t11.md) | 201100–201190 | netz:cockpit_alle_1204, netz:pause_fragt_1204 |
-| A11 T12 fusion Q-F | m10/a-t12-1204 | 201200–201290 | zwilling:kette_fusion_1204 |
+| A11 T12 fusion Q-F | m10/a-t12-1204 @fc01fd03f8 LIVRÉ (vert UTC+Berlin, Chromium 2/2, build 140 ; clé client zwilling:kette_fusion_1204, sans migration) | 201200–201290 | zwilling:kette_fusion_1204 |
 | A12 T15 règles serveur | m10/a-t15-1204 | 201300–201390 | fuhrpark:fuehrerschein_d2_1204 |
-| A13 T17 escalade par Ablauf | m10/a-t17-eskalation-1204 | 201400–201490 | — |
+| A13 T17 escalade par Ablauf | m10/a-t17-eskalation-1204 @78e0c249ff LIVRÉ (vert UTC+Berlin, build 140 ; migration 201400 = minute 14 interdite → renuméroter ; 3 lignes moteur à poser par A1) | 201400–201490 | — |
 | A14 T6b canal + heures calmes | m10/a-t6b-1204 | 200800–200890 | netz:signal_kanal_1204 (+ cron netz-signal-digest pour M3) |
 | A15 relecture A + B | rapport GRAND-CHANTIER/A/relecture.md | — | — |
 Chemin : chaque lot fini → relecture A15 → intégration 5 (A1) → M3.
@@ -44,9 +44,9 @@ Chemin : chaque lot fini → relecture A15 → intégration 5 (A1) → M3.
 ## En cours — équipe C (Offenbach), agents Opus 5.5
 | lot | branche | rôle |
 |---|---|---|
-| C1 circuit PGlite | m10/c-circuit-pglite-1204 | preuve serveur, défauts → DEFAUTS.md |
+| C1 circuit PGlite | m10/c-circuit-pglite-1204 @9b2c3f24a1 LIVRÉ (bancs seuls : 9 verts + 5 rouges voulus C1-D1/2/3/4/6, UTC+Berlin ; corrections → C5) | preuve serveur, défauts → DEFAUTS.md |
 | C2 circuit Chromium | m10/c-circuit-chromium-1204 | preuve à l'écran 390/1280 |
-| C3 e-mail et Verlauf | m10/c-mail-verlauf-1204 | Graph simulé, 9 défauts D-C3-1…9 |
+| C3 e-mail et Verlauf | m10/c-mail-verlauf-1204 @7e227f4e6c LIVRÉ (bancs seuls : 31 verts + 12 rouges voulus D-C3-1 à 10, UTC+Berlin ; corrections → C5, fichiers M12) | Graph simulé, 9 défauts D-C3-1…9 |
 | C4 Tracker et Lose | m10/c-tracker-lose-1204 | Nachtrag-Tracker, LV & Lose |
 | C5 fiche + corrections + intégration | m10/c-integration-1204 | seule à corriger le code ; liste manque/casse/corrigé/reste |
 Chemin : défauts → corrections C5 (un par commit, rouge→vert) → intégration C → M3. Fiche « ce que la propriétaire doit saisir » : GRAND-CHANTIER/C/FICHE-PROPRIETAIRE.md.
@@ -57,7 +57,7 @@ Chemin : défauts → corrections C5 (un par commit, rouge→vert) → intégrat
 | B1 plan-dispo | m10/b-plan-dispo-1204 @c9e5fd6d90 | livré (5 corrigés, 3 transmis à M3) + décisions 1 et 3 faites (14:08Z) : clés neuves einsatzsteuerung:avis_eine_pro_woche_1204 et planung:fond_lesen_ohne_cas_1204, AUS, sans migration ; build 140 |
 | B2 ln-rechnung | m10/b-ln-rechnung-1204 @0778825ac8 | livré 14:07Z (10 défauts corrigés, 37/37 UTC+Berlin, merge-tree 0 conflit avec m13/ln-format, m12/projekt-format, m12/ln-mail-revoke, build 140) ; 7 transmis dans B/A-TRANSMETTRE.md (T1 → M3, T2–T5 Lexoffice → M9, T6–T7 questions propriétaire) |
 | B3 projekte-nachtrag | m10/b-projekte-nachtrag-1204 | en cours |
-| B4 personal-rechte | m10/b-personal-rechte-1204 @170b490e9d | rechte_rt fait (14:18Z) : refus du canal dit (nu) + clé AUS rechte:rt_wieder_lesen_1204 (client seul) ; 57 fichiers / 300 tests UTC+Berlin ; attente du rapport final |
+| B4 personal-rechte | m10/b-personal-rechte-1204 @e1c62be8d3 | LIVRÉ (rechte_rt + décisions 10–12 ; clés AUS rechte:rt_wieder_lesen_1204, verwaltung:nicht_planbar_rueckzug_1204 ; Berlin 239/239, UTC 238/239 : stamm-oeffnen-browser instable en passe longue, vert seul ×2 ; congés/Jahreswechsel → M3) |
 | B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | livré (2 corrigés, 2 transmis) |
 Chemin : relecture A15 → intégration B (M10) → M3. Défauts pour M3 : B/A-TRANSMETTRE.md.
 
@@ -66,3 +66,6 @@ Chemin : relecture A15 → intégration B (M10) → M3. Défauts pour M3 : B/A-T
 
 ## Questions ouvertes pour la propriétaire (groupées, M10 ne tranche pas sans délégation)
 Voir ETAT.md et les passations (GRAND-CHANTIER/A|C/passations/). Les principales : kunde plafonné à 1 (T0) ou libéré (T14) ; Mindestbestand → porteur du jour de material_logistik ; signature bureau jugée aussi au serveur avant l'envoi du LN ; LN né avant la lettre F/K/L/M : numéro après coup ? ; « still / digest » aussi pour les escalades Leitung / GF ; heures calmes et jours calmes.
+
+## Fusion avec l'ancien conteneur M10 (≈15:15Z)
+Plan : GRAND-CHANTIER/ANCIEN-CONTENEUR/FUSION.md (+ 4 rapports). Deux versions par lot, mêmes numéros de migration → une seule gardée par lot, tranché par A1 (intégrateur). Bases proposées : T14 = ancien conteneur d2f917e5c6 (+ greffes A3) ; G1-bis = A2 (+ greffes f20ec4792b) ; T1 = A5 435af2b272 (+ greffe 200430 après T2, depuis 2c68807f89) ; T16 = A4 (+ vérifications a611b3562d). Transmis à A1, A2, A3, A4.

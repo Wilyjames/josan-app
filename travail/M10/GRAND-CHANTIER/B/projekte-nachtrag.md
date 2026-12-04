@@ -45,9 +45,26 @@ useModulBandMelden (bande publiée à chaque rendu, onWahl = setters) ; offenId 
 ## Décisions de la propriétaire (04.12, session B3 : « tranche selon ton Vorschlag »)
 - Q1 → la ligne « Nachträge entscheiden » de la matrice fait foi pour la commande aussi (#13).
 - Q2 → après accord partiel, le montant ACCORDÉ fait foi ; le demandé reste affiché à part (#14). Reste pour **M11** : l'écran ProjekteBereich (carte du Nachtrag) peut afficher `betragBeantragt` à côté du montant (aucune retouche B3 dans son fichier).
-- Q3 → B3 n'avait pas fait de proposition explicite ; retenu par B3 selon la règle « dans le doute, refusé » (argent) : refus de la réouverture, pas un simple avertissement (#15).
+- Q3 → **confirmé par la propriétaire (04.12, « oui bloque »)** : la réouverture d'un Nachtrag refusé dont la cause est déjà réclamée par un autre est BLOQUÉE, pas un simple avertissement (#15, e458bb9638).
 
 ## Questions à la propriétaire (posées, tranchées ci-dessus)
 1. (T1) Le droit de trancher un Nachtrag : la ligne de la matrice « Nachträge entscheiden » (schreiben.nachtrag_entscheiden, celle de l'écran et du serveur) doit-elle aussi faire foi pour la commande, à la place de l'ancienne permission `nachtrag.entscheiden` ?
 2. (T2) Après un accord PARTIEL (Menge genehmigt < beantragt), quel montant fait foi pour l'Erlös, le PDF et la facture : le montant accordé (prix × Menge genehmigt) ? Le montant demandé reste-t-il affiché à part ?
 3. (T3) Un Nachtrag refusé puis rouvert alors que sa même cause (ex. Ausfallschicht) a été re-réclamée : bloquer, ou seulement avertir ?
+
+## Porte visuelle (04.12, règle de la propriétaire)
+Scène `src/modules/projekte/__tests__/browser-b3/porte-visuelle.*`, banc `b3-porte-visuelle-1204-browser.test.js` (8/8 UTC et Berlin : 0 erreur JS, défilement horizontal de page 0 partout). Clés de prod : ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = AN (+ projekte:nachtrag_zahlung, projekte:nachtrag_tracker). Données inventées. Captures : `travail/M10/captures-visuel-1204/B3/` (`<écran>-<390|1280>-<hell|dunkel>.png`, `pdf-*.png`, poids mesurés dans `messung.json`).
+Toutes les images ont été regardées une par une. B3 n'a rien restylé : ces écrans sont dans `src/modules/projekte/**`, en refonte visuelle chez M11/M12. Les défauts vus leur sont transmis, sans doublon de travail.
+
+| défaut (vu sur la capture) | corrigé ? | capture |
+|---|---|---|
+| #6 PDF projet sans prix : Verbraucht/Rest affichaient 0,00 € | corrigé (B3 #6) : « — » + encadré « Kein Preis hinterlegt » | pdf-projekt-1.png |
+| #6 bis : le tableau KW du même PDF affiche encore « Verbraucht 0,00 € » en ligne et en Summe, alors que les tuiles disent « — » | **transmis M11** (export.js) | pdf-projekt-1.png |
+| #14 PDF Nachtrag accord partiel : demandé invisible | corrigé (B3 #14) : tuile « Beantragt 20.000,00 € » à côté de « Betrag 4.000,00 € » | pdf-nachtrag-1.png |
+| Zahlungseingang 390 : libellés Betrag/Datum à côté du champ, désalignés (Datum sous la ligne de base), au lieu d'être au-dessus | transmis M11/M12 (NachtragZahlung.jsx) | zahlung-390-hell.png, zahlung-390-dunkel.png |
+| Emoji 💶 (Zahlung) et 📎 (Nachweis) au lieu des icônes du design-system (règle 6) | transmis M11/M12 | zahlung-390-hell.png, nachweis-390-dunkel.png |
+| Nachweis : compteur « 2 Anlage(n) » et bouton « Datei anhängen » sur une ligne non alignée ; résumé qui casse « 1 / Leistungsnachweis(e) » | transmis M11/M12 | nachweis-390-dunkel.png |
+| Nachtrags-Antrag 390 : tableau des positions non empilé, dernière colonne coupée à droite (règle 7) ; flèches ▶ noires brutes | transmis M11/M12 (TrackerAntrag.jsx) | antrag-390-hell.png |
+| Parameter 1280 : tableau des Lose coupé à droite (« BUDGET GESAMT N… », « 52.000… ») ; code Los coupé « G0115- / A » | transmis M11/M12 (TrackerParameter.jsx) | parameter-1280-dunkel.png |
+| Poids de police : 400/600/800 mesurés par carte (Checkliste 400/600/700/800), règle « ≤ 2 poids » non tenue | transmis M11/M12 (mesuré, pas corrigé) | messung.json |
+| Checkliste 390 : empilement correct, cases sur la ligne du libellé, pastilles .pa2-chip, encadré d'aide présent | rien à corriger | checkliste-390-hell.png |

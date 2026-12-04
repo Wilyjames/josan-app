@@ -1,0 +1,74 @@
+# Décisions M10 (délégation de la propriétaire, 04.12 ~15:45Z : « toutes les questions tu tranches selon ton Vorschlag pour l'intérêt supérieur du concept »)
+Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'octet, rien posé sans GO M3). Tout comportement neuf arrive sous clé AUS. M3 peut s'y opposer au GO ; les faits de prod restent à M3.
+
+## T1 fin d'étape
+1. Les deux : le « melden » décidé ferme l'étape (A5, 200400) ET greffe 200430 (geste « Erledigt » du porteur + 21 conditions de fin, catalogue = KATALOG de katalog.js), après T2. Bouton « Erledigt » dans « Meine Ablauf-Schritte » (MeineAblaufSchritte), là où sont les étapes ouvertes.
+2. Sous netz:schritt_ende_1204 AN, plus de relais vers une étape inexistante après la dernière ; AUS = hier.
+3. Fin calculée lisible 30 jours : accepté.
+## T8 Steuerung eines Schritts
+4. Reihenfolge réservée aux pas « frei » : oui (sécurité).
+5. Banc Chromium 390/1280 + mesure CPU ×4 exigés avant allumage : oui.
+6. Endbedingung : liste fermée = les 21 conditions du catalogue T1, pas de texte libre.
+## Offenbach (C1)
+7. C1-D1 : un LN freigegeben crée une ligne d'Abruf PROPOSÉE dans le Los (quantités par position, idempotent) ; la Leitung la confirme d'un clic (argent : proposition seulement). Clé AUS.
+8. C1-D2 : oui, le serveur refuse l'envoi d'un LN Büro sans signature bureau (même règle que l'écran). Clé AUS.
+9. État prod schreib_zeile.plan_week / dokumente:blob : fait de prod → M3.
+## B4 Personal / Rechte
+10. Urlaubsanspruch ↔ compte de congés et Jahreswechsel : traités comme paie (« tout ce qui va au Lohn reste au Lohn ») → non touchés par M10, transmis à M3.
+11. Cloche « Nicht planbar — Nachweis fehlt » retirée dès que le Nachweis manquant est déposé ET contrôlé : oui, clé AUS.
+12. Profil qui écrit les Dokumenttypen sans lire le médical : B4 le cherche en lecture dans roles.js ; s'il n'existe pas, le défaut tombe.
+## T7 Funktion einstellen
+13. Le moteur respectera la Höchstlast (seulement en freinant, jamais en ajoutant) : lot « T7-bis » APRÈS l'intégration 5, sur le dernier corps du moteur, clé AUS.
+14. kapazitaet branché dans mehrKomplett / ausfallKomplett / ereignisKomplett : oui, par A1 à l'intégration (AUS inchangé, md5).
+15. Absences réelles / « Kann nicht » / comptes inactifs : NON lus (données de personnes, minimisation) ; la simulation reste déclarée comme telle.
+## T17 responsable d'escalade
+16. Numéro de remplacement proposé : 20261204201320 (minute 13 ; libre sur origin ; après T15 201300). À confirmer par M3 au GO (règle : numéro attribué par M3).
+17. Liste blanche non rejugée à la lecture par le moteur : accepté, à condition qu'Übernehmen la rejuge à l'écriture (c'est le cas).
+18. audit_probe → qm seulement si audit_probe est « frei » : oui.
+## T11
+19. Amendement de NetzCockpit.jsx l.355 (`… && laufendAn && !pauseFragtAn()`) : oui, par A1, avant l'allumage de netz:pause_fragt_1204.
+## T6b canal + heures calmes (passation A14)
+20. still / digest ne valent PAS pour les escalades vers Leitung / GF : elles sonnent toujours.
+21. Sammelmeldung à 7 h (Berlin) par défaut, réglable.
+22. Heures calmes : le geste entier attend la fin de la fenêtre : accepté. Jours calmes (week-end) : réglage optionnel, éteint par défaut.
+23. Un geste silencieux ou en digest consomme sa place dans les plafonds : accepté (les plafonds restent des plafonds).
+24. Jumeau de T6b en rejeu dédié hors reglerSimulation / verlauf : écart accepté, à déclarer dans la fiche.
+## Relecture (A15) et autres
+25. kunde : libéré (T0-bis sur place dans 200000, arbitrage M3 condition 2).
+26. T2 lit state:antraege en lecture seule pour n'en rendre que la sorte : accepté pour cette pose ; miroir antraege_kv_eintraege plus tard.
+27. Mindestbestand sous AN : destinataire d'aujourd'hui gardé.
+28. stufe_setzen : refuser dès la saisie (22023) un niveau > 1 pour l'argent.
+29. T16 : la garde Lohn s'étend aux Vertretungen : oui. Classes cibles de la U-liste : celles du concept, sinon ≤ 1.
+30. T14 faux positifs (material_verlust#5, neueinstellung#1/#3) : restent à 1 (prudence paie).
+
+## C4 Tracker & Lose (m10/c-tracker-lose-1204 @ad5aaa9a33 ; rapport C/tracker-lose.md)
+31. D1 : comme pt 7 — à la Freigabe, ligne d'Abruf PROPOSÉE dans le Los, confirmée d'un clic par la Leitung. Lien lignes LN → positions : table de correspondance par projet (Tätigkeit du gabarit LN → position du LV), posée une fois par la Leitung ; sans correspondance, la proposition reste « à affecter ». Clé AUS.
+32. Structure : 4 projets à 1 Los gardés (aucune donnée restructurée) ; une vue d'ensemble « Offenbach » sur les 4 viendra plus tard, en lecture.
+33. Une ligne LN du Tracker = un LN (un poste) ; une même facture peut couvrir plusieurs LN sans passer en « ⚠ Doppelt » (seul un même LN-Nr. deux fois est un doublon). Clé AUS.
+34. Budget commandé : quand il est saisi, il devient la référence des alarmes du Los (sinon LV netto) ; AUS = hier. Règle D3a en conséquence.
+35. Factures Offenbach : par state:rechnreg, bestätigt avec date (processus existant). La case « Nachtrag-Modell » : cochée par la Leitung seule.
+36. D2–D6 sont dans les fichiers de M11 : C5 prépare des corrections minimales sur sa branche, vérifiées par git merge-tree contre M11, listées pour l'arbitrage de M3 au GO (règle POSE-DEUX-COMPTES §4).
+37. Saisie des Bestell-Nr. 010–012 et des budgets : donnée de prod → M3 / Leitung.
+
+## T12 fusion modèle ↔ chaîne (A11, m10/a-t12-1204 @fc01fd03f8 ; rapport A/t12.md §8)
+38. Cloche de départ et départ de la chaîne = un seul fait (principe « une seule sonnerie »).
+39. serverKetten passé à fusionBauen quand T2 est AN : oui, par A1 à l'intégration.
+40. Lot « T12-bis » APRÈS l'intégration 5, clé AUS : état d'une étape de chaîne = fait serveur (schritt_ende pour les 11 étapes fusionnées) ; l'étape du dossier se ferme quand l'étape de chaîne se termine ; geste Leitung « als erledigt eintragen », versionné et annulable.
+41. Libellés décidés et lisibles pour les chaînes (ex. « TÜV-Erneuerung »), liste dans la fiche : dans T12-bis.
+42. Chaîne abwesenheit partie d'une Glocke affichée « läuft ohne Kette » : acceptable pour cette pose.
+
+## G1-bis (A2, m10/a-g1bis-1204 @0a43c1f225 ; rapport A/g1bis.md)
+43. Banc ③ (mesure, CPU ×4) : la norme est le passage SEUL sur la machine (banc.sh --seul) — le ralenti CPU ×4 simule l'appareil lent de l'utilisateur, la contention d'autres bancs n'est pas une situation réelle. Vert en --seul UTC+Berlin = exigence remplie (condition 6 de M3), borne 50 ms intacte. M3 peut exiger plus au GO.
+44. Greffe historie/summieren/vorbereitenFeinSchritte (reglerSimulation*.js, exclusivité A13) : faite par A1 à l'intégration en un commit si le merge-tree est propre, sinon lot ultérieur ; source f20ec4792b conservée sur origin.
+
+## T6a seuils de signal (A7, m10/a-t6a-1204 @6efe659f62 ; rapport A/t6a.md)
+45. Branchement des gardiens TÜV / Führerschein sur netz_signal_regler_tage / _prio : par A1 dans l'intégration 5, sur les DERNIERS corps (ceux de T4+T5), lignes « -- lot T6a », lus seulement sous zwilling:signal_regler_1204 AN (AUS = hier à l'octet), banc gleichlauf ⑦ rejoué.
+46. Beleg : reste verrouillé (argent, module Kraftstoff de M9/M13).
+47. Retour de matériel : lecture serveur de state:material dans un lot ultérieur (T6a-bis), pas maintenant.
+48. Führerschein lu par le juge existant _fz_fs_karte, nombres de jours seulement : accepté.
+
+## Intégration (A1, m10/a-integration-5-1204 @98020ad431, pas encore verte ; rapport A/integration-4.md §9–10)
+49. Pose en deux étapes : (a) intégration 5 = son contenu ACTUEL (G2, T2, T4+T5, T9, T10, T0+200010, T13, 201900, T11, T1) rendue verte UTC+Berlin → demande de pose à M3 ; (b) intégration 6 ensuite, sur la nouvelle prod, avec G1-bis, T7, T8, T12, T17, T6a, T14, T16 et les décisions 1–2, 14, 28, 39, 44, 45.
+50. G2 pire cas ≤ 700 ms (709 Berlin, 908 UTC) : JUGER UNE FOIS PAR ABLAUF (optimisation sans changement de comportement, banc d'égalité avant/après), pas de plafond à 2 ; aucune borne relevée ; mesure en banc.sh --seul.
+51. Nom de la branche de pose : m10/a-integration-5-1204 (M3 peut en exiger un autre au GO).
+52. Mindestbestand : décision 27 = destinataire d'aujourd'hui → la clé material:bestand_niedrig_server_1204 est allumable avec le destinataire d'aujourd'hui (si le passage reste < 1 s). kunde : décision 25 (libéré par T0-bis, intégration 6). Lecture du magasin des demandes par T2 : décision 26 (acceptée).
