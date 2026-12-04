@@ -150,7 +150,7 @@ begin
   return p || jsonb_build_object('an', true, 'version', v_version,
     'stand', md5(coalesce(v_version, 0)::text || '|' || (p -> 'stufen')::text),
     'grundeinstellung', jsonb_build_object('stufe_max', w -> 'stufe_max', 'stufen_standard', w -> 'stufen_standard', 'testmodus', w -> 'testmodus'),
-    'schalter', jsonb_build_object('paie_schritt', public.netz_paie_schritt_an(), 'geld_stufe1', public.netz_geld_stufe1_an(), 'kunde_stufe3', public.netz_kunde_stufe3_an()),
+    'schalter', jsonb_build_object('paie_schritt', public.netz_paie_schritt_an() and public.netz_geld_stufe1_an(), 'geld_stufe1', public.netz_geld_stufe1_an(), 'kunde_stufe3', public.netz_kunde_stufe3_an()),
     'letzte', (select jsonb_build_object('version', v.version, 'vorher', v.version - 1, 'am', v.geaendert_am, 'gilt', v.version = v_version)
                  from public.netz_steuerung_versionen v
                 where v.art = 'anwenden' and v.grund like 'Stufe-3-Vorschlag: %' order by v.version desc limit 1));

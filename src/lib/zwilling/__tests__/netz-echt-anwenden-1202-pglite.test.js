@@ -112,7 +112,7 @@ let db; let base; let H; let B; let vorher; let antwort;
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG, MIG2, MIG3, "20261202000530_netz_echt_alles_woerter.sql", "20261204200000_netz_geld_stufe1.sql"] });   // M9 (02.12) 000530 : elle dépend de 000520, la base est aussi sans elle (hier : —)   // M10 (04.12) lot T0 : 20261204200000 repose netz_motor_stufe (corps de 000520 + lignes « -- lot T0 ») — elle dépend de 000520, la base est aussi sans elle (hier : —)
+  base = await weltAufbauen({ ohne: [MIG, MIG2, MIG3, "20261202000530_netz_echt_alles_woerter.sql", "20261204200000_netz_geld_stufe1.sql", "20261204200300_netz_paie_schritt.sql", "20261204200310_netz_kunde_stufe3.sql", "20261204200320_netz_stufe3_vorschlag.sql"] });   // M10-A3 (04.12) lot T14 : elles dépendent de 000520 (hier : sans)   // M9 (02.12) 000530 : elle dépend de 000520, la base est aussi sans elle (hier : —)   // M10 (04.12) lot T0 : 20261204200000 repose netz_motor_stufe (corps de 000520 + lignes « -- lot T0 ») — elle dépend de 000520, la base est aussi sans elle (hier : —)
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   vorher = (await H.eins("select public.netz_motor_werte() r")).r;

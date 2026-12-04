@@ -1,7 +1,8 @@
 -- =============================================================================
 -- 20261204200300 · NETZ — LA PAIE CLASSÉE PAR ÉTAPE (M10-A3, 04.12, lot T14 ; clé serveur netz:paie_schritt_1204).
 -- BROUILLON M10 — POSÉ PAR M3 SEULEMENT (staging puis prod), après sa revue. Plage 20261204200300–200390 (lot T14).
--- Prérequis : 20261202000520 (netz_motor_schutz en vigueur), 20261202000480 (netz_schutz_cache, netz_schutz_wortliste).
+-- Prérequis : 20261202000520 (netz_motor_schutz en vigueur), 20261202000480 (netz_schutz_cache, netz_schutz_wortliste),
+-- 20261204200000 (lot T0 : netz_geld_stufe1_an — la clé T14 ne joue que sous la clé T0 AN).
 --
 -- LA DÉCISION (la propriétaire, 04.12) : « Paie classée PAR ÉTAPE. Seules les étapes Lohn restent au niveau 1 ; le reste des
 --   14 Abläufe « paie » peut passer à 3. » Depuis 20261202000520 (relecture M3 F1/F2), un mot de paie N'IMPORTE OÙ dans un
@@ -11,7 +12,9 @@
 -- UNE CLÉ read_from NEUVE, AUS (absente) : netz:paie_schritt_1204. AUS = le juge d'hier À L'OCTET : netz_motor_schutz garde
 --   son corps en vigueur (20261202000520) plus des lignes « -- lot T14 » sans effet tant que la clé n'est pas « an ».
 --
--- SOUS LA CLÉ AN (et seulement sous la décision « tous les Abläufe » en vigueur, netz:schutz_erweitert_1202 AN) :
+-- SOUS LA CLÉ AN, ET SEULEMENT SI LA CLÉ DU LOT T0 netz:geld_stufe1_1204 EST AN (sinon une étape d'argent libérée de la paie
+--   monterait à 3 : sans T0 la clé T14 n'a AUCUN effet ; ordre d'allumage : T0 d'abord), et sous la décision « tous les
+--   Abläufe » en vigueur (netz:schutz_erweitert_1202 AN) :
 --   · le geste d'UNE ÉTAPE (nr non nul, modèle lu, étape présente une seule fois) est « paie » si ET SEULEMENT SI l'étape
 --     elle-même est une étape Lohn : sa ligne de l'Einstufung est paie (empreinte vivante, OU classe gardée d'empreinte
 --     périmée, OU même empreinte fonction|titre déjà classée paie — F2 reste vrai par étape), ou sa fonction / son titre
@@ -71,6 +74,10 @@ begin
     return split_part(v_c, '#', 2) = 't';
   end if;
   r := coalesce(public.netz_paie_schritt_an(), false);
+  if r then   -- l'argent ≤ 1 d'abord : sans la clé du lot T0 (netz:geld_stufe1_1204 AN), une étape d'argent libérée de la paie monterait à 3 — la clé T14 reste alors sans effet
+    r := to_regprocedure('public.netz_geld_stufe1_an()') is not null;   -- (T0 retiré par son inverse : sans effet, jamais d'erreur dans le juge)
+    if r then r := coalesce(public.netz_geld_stufe1_an(), false); end if;
+  end if;
   perform set_config('josan.netz_paie_schritt_lesungen', (coalesce(nullif(current_setting('josan.netz_paie_schritt_lesungen', true), ''), '0')::int + 1)::text, true);
   perform set_config('josan.netz_paie_schritt', v_stempel || '#' || case when r then 't' else 'f' end, true);
   return r;
@@ -286,7 +293,7 @@ begin
   end if;
   v_wer := public.netz_motor_leitung();   -- 42501 : pas la Leitung, ou le moteur éteint
   return jsonb_build_object('an', true,
-    'in_kraft', left(public.netz_schutz_cache(false), 1) = 't' and public.netz_echt_alles_tx(),
+    'in_kraft', left(public.netz_schutz_cache(false), 1) = 't' and public.netz_echt_alles_tx() and public.netz_paie_schritt_tx(),   -- false : la clé T0 est AUS ou la décision du 02.12 ne vaut pas — les classes rendues sont alors celles d'hier
     'ablaeufe', coalesce((
       select jsonb_agg(jsonb_build_object('ablauf', a.id, 'klasse', coalesce(public.netz_motor_schutz(a.id, null, null), 'frei'),
                'schritte', coalesce((

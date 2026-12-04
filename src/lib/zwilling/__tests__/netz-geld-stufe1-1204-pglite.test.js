@@ -211,7 +211,7 @@ describe("① AUS : le moteur d'hier à l'octet", () => {
   });
   it("prosrc : le corps d'aujourd'hui sans les lignes « -- lot T0 » = le corps d'hier (md5) ; chaque fonction n'a que ces lignes de plus", async () => {
     for (const f of Object.keys(HIER)) {
-      const jetzt = (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s;
+      const jetzt = (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s.split("\n").filter((l) => !l.includes("-- lot T14")).join("\n");   // M10-A3 (04.12) lot T14 : 20261204200310 repose netz_motor_stufe + une ligne « -- lot T14 » (jugée par netz-paie-schritt-1204-pglite) ; sans elle, celui-ci (hier : le corps posé tel quel)
       expect(jetzt, f).toBe(korpus(MIG, f));
       expect(md5(ohneT0(jetzt)), f).toBe(md5(HIER[f]));
       const plus = jetzt.split("\n").filter((l) => l.includes("-- lot T0"));
