@@ -217,8 +217,9 @@ describe("NETZ · T11 A — netz_cockpit_teil : le cockpit en lecture, filtré a
   it("A⑨ aucun nom, titre, Anlass, uuid, clé de dossier ; STABLE + definer + search_path ; rien d'écrit ; l'inverse", async () => {
     for (const k of ["chefin", "einsatzleiter", "fuhrpark", "verwaltung"]) {
       const roh = J(await teil(k));
-      expect(roh, k).not.toMatch(/Gisela|Otto|Musterfrau|Beispiel|Geheim|Klartext|profil-geheim|t-andere|funktion_folge:|dossier|anlass|x:1|x:4|glocke|quelle|draht/);
+      expect(roh, k).not.toMatch(/Gisela|Otto|Musterfrau|Beispiel|Geheim|Klartext|profil-geheim|t-andere|funktion_folge:|"dossier"|anlass|x:1|x:4|glocke|quelle|draht/);
       expect(roh, k).not.toMatch(UUID);
+      expect(Object.keys(JSON.parse(roh).gelesen || {}).sort(), k).toEqual(["aufgaben", "dossiers"]);   // la seule occurrence admise du mot : le drapeau « gelesen.dossiers » (un booléen)
     }
     const f = await q(`select p.oid::regprocedure::text s, p.prosecdef d, p.proconfig c, p.provolatile v, has_function_privilege('anon', p.oid, 'execute') anon,
         has_function_privilege('authenticated', p.oid, 'execute') auth, has_function_privilege('service_role', p.oid, 'execute') svc
@@ -458,12 +459,15 @@ describe("NETZ · T11 B — la vraie pause « fragt vorher »", () => {
         values ('pruefung_folge', 1, $1, 'motor', 'verwaltung', $2, '2026-10-01', '2026-10-01 08:00+00')`, [`r${i}`, VW]);
     }
     const vor = new Set((await gesten()).map((g) => g.id));
+    const paesse = [];
     for (let d = 1; d <= 8; d += 1) {
       await q("select set_config('tb.heute', $1, false)", [(await eins("select ($1::date + $2::int)::text t", [heute, d])).t]);
-      for (let k = 0; k < 2; k += 1) expect((await eins("select public.netz_motor_ticken() r")).r.lauf).toBe("echt");
+      for (let k = 0; k < 2; k += 1) { const t = (await eins("select public.netz_motor_ticken() r")).r; paesse.push(t); expect(t.lauf).toBe("echt"); }
     }
     const allein = (await gesten()).filter((g) => !vor.has(g.id) && g.zustand === "ausgefuehrt" && g.erledigt_von === null && g.stufe === 3);
-    expect(allein.length).toBeGreaterThan(0);
+    // diagnostic (04.12, reprise) : si rien n'agit seul, dire pourquoi — les gestes nés depuis la reprise et les compteurs des passages
+    const diag = () => J({ neu: [], paesse: paesse.slice(-4) });
+    expect(allein.length, `${diag()} ${J((await gesten()).filter((g) => !vor.has(g.id)))} ${J(await q("select id::text, ablauf_id, nr, anlass, stand, frist from public.netz_motor_vorgaenge where stand = 'offen' order by anlass"))}`).toBeGreaterThan(0);
     expect((await gesten()).filter((g) => g.ablauf_id === "lohn_monat" || g.ablauf_id === "lohn_abrechnung")).toEqual([]);   // la paie : rien, jamais
   });
 
@@ -496,12 +500,15 @@ describe("NETZ · T11 B — la vraie pause « fragt vorher »", () => {
   });
 
   it("B⑧ plafond remonté par ailleurs pendant la pause (⏸ / ▶ d'hier) : « extern », aucun réglage écrit", async () => {
-    await schalter({ "netz:echt_fortsetzen_1202": "an" });
     expect(await als("chefin", SETZEN)).toMatchObject({ pausiert: true, schon: false });
-    // l'ancien ⏸ (Testbetrieb) puis l'ancien ▶ (la décision remise, plafond 3)
-    expect(await als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r")).toMatchObject({ zurueck_auf: 1 });
-    expect(await als("chefin", STATUS)).toMatchObject({ aktiv: true, testmodus: true, pausierbar: false });   // plafond encore ≤ 1 : la pause tient
-    expect(await als("chefin", "select public.netz_echt_fortsetzen() r")).toMatchObject({ schon_aktiv: false });
+    // l'ancien ⏸ du Cockpit (retour vers une version de test) pendant la pause : il remonterait le plafond → refusé sans simulation
+    // (conséquence produit, cf. rapport : sous la clé AN le vieux bouton reste visible tant que NetzCockpit.jsx l.355 n'est pas amendée)
+    const z0 = await zustand();
+    expect(await als("chefin", "select public.netz_steuerung_zurueck(1, 'Im Cockpit pausiert', null) r")).toMatch(/^55000 .*nur mit Simulation/);
+    expect(await zustand()).toEqual(z0);
+    // le plafond remonté par la Steuerung pendant la pause (le geste simulé et versionné d'hier, rejoué ici sur la table : ce banc
+    // ne teste pas la Steuerung) : la pause est finie par ce geste-là
+    await q("update public.netz_motor_einstellungen set werte = werte || '{\"stufe_max\": 3}' where id = 1");
     expect((await werte()).stufe_max).toBe(3);
     expect(await als("chefin", STATUS)).toMatchObject({ aktiv: false, pausierbar: true, grund: null });
     const z = await zustand();
