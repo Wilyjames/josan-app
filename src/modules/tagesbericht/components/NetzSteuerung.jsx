@@ -17,6 +17,8 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucun
 import { steuerungRepository as SREPO, netzSchutzListeAn } from "../netzVorschlaege.js";   // M9 (02.12) netz-schutz-erweitert : + netzSchutzListeAn (hier : SREPO seul)
 import NetzSchutzListe from "./NetzSchutzListe.jsx";   // M9 (02.12) netz-schutz-erweitert : « Automatisch ohne Schutz » (hier : sans)
 import NetzSchutzEinstufung from "./NetzSchutzEinstufung.jsx";   // M9 (02.12) netz-schutz-erweitert : « Einstufung » (import statique : aucun chunk neuf) (hier : sans)
+import NetzStufe3Teil from "./NetzStufe3Teil.jsx";   // M10 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé client netz:stufe3_vorschlag_1204 ; hier : sans)
+import { netzStufe3An } from "../netzStufe3.js";   // M10 (04.12) lot T14 (hier : sans)
 import { simuliereEinstellung, simuliereEchtbetrieb } from "../../../lib/zwilling/reglerSimulation.js";   // M9 (01.12) netz-simulationsbericht (echt) : + simuliereEchtbetrieb (hier : simuliereEinstellung seul)
 import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js";   // M10 (04.12) lot P « Steuerung schnell » : le jumeau rapide, par tranches — sous la clé zwilling:steuerung_tempo_1204 seulement (hier : sans)
 import { steuerungTempoAn, TEMPO_TEXT, prozent } from "../steuerungTempo.js";   // M10 (04.12) lot P (hier : sans)
@@ -320,6 +322,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                 </div>
               ))}
               {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <><NetzSchutzEinstufung modelle={modelle} repo={einstufungRepo} startOffen={einstufungOffen === true} oeffnen={einstufungOeffnen} /><NetzSchutzListe modelle={modelle} repo={schutzRepo} /></> : null}{/* M9 (02.12) netz-schutz-erweitert : blocs repliés « Einstufung » et « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
+              {netzStufe3An() ? <NetzStufe3Teil verlauf={verlauf} modelle={modelle} steuerungRepo={repo} onGeaendert={laden} /> : null}{/* M10 (04.12) lot T14 : bloc replié « Alles auf Stufe 3 außer Lohn und Geld » — clé AUS : rien (hier : rien) */}
               <label className="tb-feld">
                 <span>{tt("Grund der Änderung (Pflicht)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-steuerung-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />

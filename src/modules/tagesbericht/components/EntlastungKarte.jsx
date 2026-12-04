@@ -14,6 +14,8 @@ import { istFehler } from "../repository.js";
 import { messungRepository } from "../netzVorschlaege.js";
 import { entlastungSzenario, ENTLASTUNG_TEXT as ET, ENTLASTUNG_LISTE } from "../entlastung.js";
 import { entwurfOeffnen } from "../zwillingEntwurf.js";
+import { netzStufe3An, stufe3Repository } from "../netzStufe3.js";   // M10 (04.12) lot T14 (hier : sans)
+import { schrittKlassenVon } from "../../../lib/zwilling/paieSchritt.js";   // M10 (04.12) lot T14 (hier : sans)
 
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
@@ -34,7 +36,7 @@ const S = Object.freeze({
 
 /** @param {{ modelle?, funktionen?, laufend?: Array | null, messung?: object | null | undefined, messungRepo?: object, oeffnen?: Function }} props
  *  `messung` : celle du Cockpit (undefined = pas lue) ; `oeffnen` : bancs (sinon entwurfOeffnen). */
-export default function EntlastungKarte({ modelle = [], funktionen = [], laufend = null, messung, messungRepo = messungRepository, oeffnen = entwurfOeffnen } = {}) {
+export default function EntlastungKarte({ modelle = [], funktionen = [], laufend = null, messung, messungRepo = messungRepository, oeffnen = entwurfOeffnen, klassenRepo = stufe3Repository } = {}) {   // M10 (04.12) lot T14 : + klassenRepo (hier : sans)
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [antwort, setAntwort] = useState({});   // key → texte après le clic
@@ -46,7 +48,10 @@ export default function EntlastungKarte({ modelle = [], funktionen = [], laufend
       m = await Promise.resolve().then(() => messungRepo.lesen(30)).catch(() => ({ fehler: "x", code: null }));
       if (istFehler(m)) m = null;
     }
-    setErgebnis(entlastungSzenario({ modelle, funktionen, laufend, messung: m }));
+    // M10 (04.12) lot T14 : sous la clé netz:stufe3_vorschlag_1204, au clic, la classe par étape du serveur ({ aus } / erreur : null,
+    // le calcul d'hier) ; clé AUS : aucune lecture (hier : sans)
+    const klassen = netzStufe3An() ? await Promise.resolve().then(() => klassenRepo.klassen()).then(schrittKlassenVon, () => null) : null;
+    setErgebnis(entlastungSzenario({ modelle, funktionen, laufend, messung: m, klassen }));
     setAntwort({});
     setLaeuft(false);
   };

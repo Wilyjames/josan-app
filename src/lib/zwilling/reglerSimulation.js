@@ -151,6 +151,22 @@ export function geldGeste(geld, schutz, ablauf, nr, signal) {
     || (ablauf != null && nr != null && geld.has(`schritt:${ablauf}#${nr}`)) || (signal != null && geld.has(`signal:${signal}`));
 }
 
+/** M10 (04.12) lot T14 : la clé serveur netz:paie_schritt_1204 — verlauf.paie_schritt { an: true, stufe3: ["Ablauf#nr", …],
+ *  stufe1: [...] }, que netz_zwilling_verlauf ne rend que sous la clé AN (20261204200300 ⑪) : la décision « Alles auf Stufe 3 außer
+ *  Lohn und Geld » en vigueur (étapes qui montent, étapes ramenées à ≤ 1 ; vides : aucune). → { drei: Set, eins: Set }, ou null :
+ *  ABSENT = le jumeau d'hier, à l'octet. Mémorisé par verlauf. La classe par étape elle-même arrive sans code neuf :
+ *  verlauf.schutz est rendu par le juge du serveur (netz_motor_schutz_element). */
+const STUFE3_MEMO = new WeakMap();
+export function stufe3Von(verlauf) {
+  if (!verlauf || typeof verlauf !== "object") return null;
+  if (STUFE3_MEMO.has(verlauf)) return STUFE3_MEMO.get(verlauf);
+  const g = verlauf.paie_schritt;
+  const menge = (l) => new Set((Array.isArray(l) ? l : []).filter((x) => typeof x === "string"));
+  const r = istObj(g) && g.an === true ? { drei: menge(g.stufe3), eins: menge(g.stufe1) } : null;
+  STUFE3_MEMO.set(verlauf, r);
+  return r;
+}
+
 /** M10 (04.12) lot S-2 : les Schwellen en vigueur, { signal: heures } — verlauf.schwellen, que netz_zwilling_verlauf ne rend que
  *  sous la clé zwilling:signal_schwelle_1204 AN (20261204100000 ⑦ ; signal pseudonymisé comme vorschlaege.quelle). → Map
  *  signal → heures (entiers > 0) ; ABSENT : null — le jumeau d'hier, à l'octet. */
@@ -241,6 +257,9 @@ export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, sign
     const deckel = d !== null && Math.round(d) > 1 && !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.standard_frei === true) ? 3 : 1;   // M9 (02.12) netz-echt-anwenden : le défaut global monte à 3 seulement sous la décision écrite appliquée (schalter.standard_frei, comme netz_echt_standard_frei) (hier : 1 toujours)
     st = d === null ? 1 : Math.max(0, Math.min(deckel, Math.round(d)));   // R5 : le défaut global ne dépasse jamais 1 — sauf la décision du 02.12 (deckel)
   }
+  const s3 = nr != null && !zeilen.some((z) => z.stufe === 0) ? stufe3Von(verlauf) : null;   // M10 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » en vigueur (verlauf.paie_schritt, netz_motor_stufe de 20261204200300) ; un 0 garde la main (hier : —)
+  if (s3 && s3.drei.has(`${ablauf}#${nr}`) && !zeilen.some((z) => z.art === "signal")) st = 3;   // lot T14 : l'étape monte ; une ligne de signal garde la main ; tous les plafonds ci-dessous s'appliquent
+  else if (s3 && s3.eins.has(`${ablauf}#${nr}`)) st = Math.min(st, 1);   // lot T14 : Unterschrift, nicht umkehrbar, extra : ≤ 1
   const gewollt = st;
   const max = zahl(w.stufe_max);
   st = Math.min(st, max === null ? 1 : Math.max(0, Math.min(3, Math.round(max))));

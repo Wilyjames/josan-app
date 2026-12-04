@@ -15,6 +15,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { katalogSchritte } from "../../lib/zwilling/katalog.js";
 import { PALIER_NAMEN } from "../../lib/zwilling/reglerSimulation.js";
+import { schutzAusKlasse } from "../../lib/zwilling/paieSchritt.js";   // M10 (04.12) lot T14 (hier : —)
 import { FRIST_WERKTAGE_MAX } from "./ablauf.js";
 import { tagesberichtNetzAn, wasWaereDarf } from "./schalter.js";
 import { entwurfNeu } from "./zwillingEntwurf.js";
@@ -61,7 +62,9 @@ const fnAktiv = (funktionen, id) => liste(funktionen).some((f) => f.id === id &&
 
 /** Les garde-fous d'une étape (tableau, sans doublon) : ceux du catalogue (paie, geld, person, signatur, kunde, unumkehrbar),
  *  la fonction Lohn (`personal_lohn`, ou un id qui contient « lohn »), et les mots du libellé (Ablauf, étape, fonction). */
-export function schrittSchutz({ ablaufId, nr, modell = null, schritt = null, funktionen = [] } = {}) {
+export function schrittSchutz({ ablaufId, nr, modell = null, schritt = null, funktionen = [], klassen = null } = {}) {
+  const vomServer = schutzAusKlasse(klassen, ablaufId, nr);   // M10 (04.12) lot T14 : la classe du juge du serveur (netz_paie_schritt_klassen, clé AN) ; null : la règle d'hier ci-dessous (hier : —)
+  if (vomServer) return [...vomServer].sort();
   const set = new Set();
   const kat = katalogSchritte(ablaufId).find((s) => s.seite === "modell" && s.nr === nr);
   for (const k of (kat && Array.isArray(kat.schutz) ? kat.schutz : [])) set.add(k);
@@ -100,7 +103,7 @@ const nachN = (a, b) => (b.beleg.n || 0) - (a.beleg.n || 0) || a.ablaufId.locale
  *  Étape Lohn / Geld : proposée quand même (un délai ne monte aucun niveau), marquée `lohnGeld` (« nur Vorschlag, Leitung
  *  entscheidet » — réponse M3 n° 3). → { gelesen, liste, weitere } ; liste : { ablaufId, nr, ablaufName, titel, funktionId, alt,
  *  neu, lohnGeld, beleg, entwurf }. Mesure illisible : { gelesen: false, liste: [] }. */
-export function fristVorschlaege({ messung, modelle = [], funktionen = [], min = LERN_MIN_FAELLE, max = LERN_MAX } = {}) {
+export function fristVorschlaege({ messung, modelle = [], funktionen = [], min = LERN_MIN_FAELLE, max = LERN_MAX, klassen = null } = {}) {
   if (!messungLesbar(messung)) return { gelesen: false, liste: [], weitere: 0 };
   const alle = [];
   for (const { x, m, s } of gemessen(messung, modelle)) {
@@ -109,7 +112,7 @@ export function fristVorschlaege({ messung, modelle = [], funktionen = [], min =
     const neu = Math.min(Math.max(med, 0), FRIST_WERKTAGE_MAX);   // R4 (M3) : borne basse 0 comme le serveur (hier : 1)
     if (neu === alt) continue;
     const b = beleg(x, messung.tage);
-    const lohnGeldHier = lohnGeld(schrittSchutz({ ablaufId: m.id, nr: x.nr, modell: m, schritt: s, funktionen }));
+    const lohnGeldHier = lohnGeld(schrittSchutz({ ablaufId: m.id, nr: x.nr, modell: m, schritt: s, funktionen, klassen }));
     alle.push({ ablaufId: m.id, nr: x.nr, ablaufName: txt(m.name), titel: txt(s.titel), funktionId: txt(s.funktion_id) || null, alt, neu, lohnGeld: lohnGeldHier, beleg: b,
       entwurf: entwurfNeu({ art: "frist", ablaufId: m.id, nr: x.nr, wert: neu, quelle: "lernen", alt, beleg: { median_wt: b.median_wt, n: b.n, tage: b.tage } }) });
   }
@@ -120,7 +123,7 @@ export function fristVorschlaege({ messung, modelle = [], funktionen = [], min =
 /** (b) Brouillons d'escalade : étape à ≥ `min` cas AVEC délai, dont moins de `anteilMax` % ont fini dans le délai. Paliers
  *  proposés : Erinnerung → Vertretung → Leitung ; étape Lohn / Geld : Erinnerung seulement (jamais au-delà du 1er palier).
  *  → { gelesen, liste, weitere } ; liste : { ablaufId, nr, ablaufName, titel, anteil, paliers, schutz, beleg, entwurf }. */
-export function eskalationVorschlaege({ messung, modelle = [], funktionen = [], min = LERN_MIN_FAELLE, anteilMax = LERN_ANTEIL_MAX, max = LERN_MAX } = {}) {
+export function eskalationVorschlaege({ messung, modelle = [], funktionen = [], min = LERN_MIN_FAELLE, anteilMax = LERN_ANTEIL_MAX, max = LERN_MAX, klassen = null } = {}) {
   if (!messungLesbar(messung)) return { gelesen: false, liste: [], weitere: 0 };
   const alle = [];
   for (const { x, m, s } of gemessen(messung, modelle)) {
@@ -128,7 +131,7 @@ export function eskalationVorschlaege({ messung, modelle = [], funktionen = [], 
     if (mf === null || im === null || mf < min || im > mf) continue;
     const anteil = Math.round((im / mf) * 100);
     if (anteil >= anteilMax) continue;
-    const schutz = schrittSchutz({ ablaufId: m.id, nr: x.nr, modell: m, schritt: s, funktionen });
+    const schutz = schrittSchutz({ ablaufId: m.id, nr: x.nr, modell: m, schritt: s, funktionen, klassen });
     const paliers = lohnGeld(schutz) ? [...ESKALATION_SCHUTZ] : [...ESKALATION_VOLL];
     const b = beleg(x, messung.tage);
     alle.push({ ablaufId: m.id, nr: x.nr, ablaufName: txt(m.name), titel: txt(s.titel), anteil, paliers, schutz, beleg: b,
@@ -152,7 +155,7 @@ export function eskalationVorschlaege({ messung, modelle = [], funktionen = [], 
  *  mesurés décroissants : { ablaufId, nr, ablaufName, titel, von, nach, nachName, grund, beleg: { n, median_wt, mit_frist,
  *  im_soll, tage, von_offen, von_ueberfaellig, von_median_wt, nach_offen, nach_ueberfaellig, nach_median_wt }, entwurf }. */
 export function verschiebbareSchritte({ modelle = [], funktionen = [], messung = null, von = VON_FUNKTION, nach = ZIEL_FUNKTIONEN,
-  minFaelle = LERN_MIN_FAELLE, max = LERN_MAX } = {}) {
+  minFaelle = LERN_MIN_FAELLE, max = LERN_MAX, klassen = null } = {}) {
   const gelesen = messungLesbar(messung);
   if (minFaelle > 0 && !gelesen) return { gelesen: false, liste: [], weitere: 0 };
   const ziele = (Array.isArray(nach) ? nach : []).filter((z) => fnAktiv(funktionen, z));
@@ -165,7 +168,7 @@ export function verschiebbareSchritte({ modelle = [], funktionen = [], messung =
     for (const s of schritte) {
       if (txt(s.funktion_id) !== von || !Number.isInteger(Number(s.nr))) continue;
       const nr = Number(s.nr);
-      if (schrittSchutz({ ablaufId: m.id, nr, modell: m, schritt: s, funktionen }).length) continue;
+      if (schrittSchutz({ ablaufId: m.id, nr, modell: m, schritt: s, funktionen, klassen }).length) continue;
       const worte = klein(s.titel);
       let ziel = ziele.find((z) => ZIEL_WORT[z] && ZIEL_WORT[z].test(worte)) || null; let grund = ziel ? "wort" : null;
       if (!ziel) {
@@ -190,11 +193,12 @@ export function verschiebbareSchritte({ modelle = [], funktionen = [], messung =
   return { gelesen, liste: alle.slice(0, max), weitere: Math.max(0, alle.length - max) };
 }
 
-/** Les trois listes d'un coup (l'écran les mémoïse). */
-export function lernSicht({ messung, modelle = [], funktionen = [] } = {}) {
+/** Les trois listes d'un coup (l'écran les mémoïse). M10 (04.12) lot T14 : `klassen` (Map de paieSchritt.schrittKlassenVon, clé
+ *  serveur netz:paie_schritt_1204 AN) — les garde-fous de chaque étape viennent du juge du serveur ; absent : le calcul d'hier. */
+export function lernSicht({ messung, modelle = [], funktionen = [], klassen = null } = {}) {
   if (!messungLesbar(messung)) return null;
-  return { tage: messung.tage, fristen: fristVorschlaege({ messung, modelle, funktionen }), eskalation: eskalationVorschlaege({ messung, modelle, funktionen }),
-    wandern: verschiebbareSchritte({ modelle, funktionen, messung }) };
+  return { tage: messung.tage, fristen: fristVorschlaege({ messung, modelle, funktionen, klassen }), eskalation: eskalationVorschlaege({ messung, modelle, funktionen, klassen }),
+    wandern: verschiebbareSchritte({ modelle, funktionen, messung, klassen }) };
 }
 
 // ---- les mots de l'écran (aucun id, aucun « Stufe », aucun nom de personne) ----

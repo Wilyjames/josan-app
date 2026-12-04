@@ -20,6 +20,7 @@
 //  PLAFONDS : 200 Abläufe, 8 étapes chacun (le modèle en a 1 à 8) : calcul en O(étapes), au clic seulement.
 // ============================================================
 import { katalogSchritte } from "../../lib/zwilling/katalog.js";
+import { schutzAusKlasse } from "../../lib/zwilling/paieSchritt.js";   // M10 (04.12) lot T14 (hier : —)
 import { offeneJeFunktion } from "./wasWaere.js";
 import { entwurfNeu } from "./zwillingEntwurf.js";
 import { lesbarerName } from "./netzCockpit.js";
@@ -85,7 +86,7 @@ function offenAnSchritt(laufend) {
  *  kandidat : { key, ablaufId, ablaufName, nr, titel, von, nach, nachName, nachbar, schutzFrei, last: { quelle: [vorher, nachher],
  *               ziel: [vorher, nachher], hier }, beleg: { n, median_wt, ziel_median_wt, tage } | null, belegText, wirkungText, entwurf }
  */
-export function entlastungSzenario({ modelle = null, funktionen = [], laufend = null, messung, quelle = ENTLASTUNG_QUELLE, ziele = ENTLASTUNG_ZIELE } = {}) {
+export function entlastungSzenario({ modelle = null, funktionen = [], laufend = null, messung, quelle = ENTLASTUNG_QUELLE, ziele = ENTLASTUNG_ZIELE, klassen = null } = {}) {   // M10 (04.12) lot T14 : + klassen (Map de paieSchritt.schrittKlassenVon ; absent : hier)
   const ms = liste(modelle).filter((m) => m.id && !m.archiviert && !m.archiviert_am).slice(0, ENTLASTUNG_MAX_ABLAEUFE);
   const fname = (id) => txt((liste(funktionen).find((f) => f.id === id) || {}).name) || lesbarerName(id);
   const mi = messung === undefined ? undefined : messungIndex(messung);
@@ -101,7 +102,8 @@ export function entlastungSzenario({ modelle = null, funktionen = [], laufend = 
       schritte += 1;
       const k = kat.get(s.nr);
       if (!k || k.funktion !== s.funktion_id) { uneingestuft += 1; continue; }                     // ①
-      if (!Array.isArray(k.schutz) || k.schutz.length || SCHUTZ_WOERTER.test(`${txt(s.titel)} ${txt(m.name)}`)) { geschuetzt += 1; continue; }   // ②
+      const vomServer = schutzAusKlasse(klassen, m.id, s.nr);   // M10 (04.12) lot T14 : sous la clé serveur AN, la classe du juge du serveur décide ② (hier : —)
+      if (vomServer ? vomServer.length > 0 : (!Array.isArray(k.schutz) || k.schutz.length || SCHUTZ_WOERTER.test(`${txt(s.titel)} ${txt(m.name)}`))) { geschuetzt += 1; continue; }   // ②
       const nachbarn = st.filter((x) => Math.abs(x.nr - s.nr) === 1 && ziele.includes(x.funktion_id));
       const imAblauf = st.filter((x) => x.nr !== s.nr && ziele.includes(x.funktion_id));
       const wahl = (nachbarn.length ? nachbarn : imAblauf).map((x) => x.funktion_id)

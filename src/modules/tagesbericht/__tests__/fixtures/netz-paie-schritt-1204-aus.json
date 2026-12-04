@@ -1,0 +1,40 @@
+{
+ "_zweck": "Empreintes md5 prises sur la BASE 87cb4ad10 (T0 + train14, avant le lot T14) avec src/modules/tagesbericht/__tests__/_paie-schritt-aus-szenen.js : le Cockpit (cartes « Das Netz lernt » et « Entlastung » allumées, mesure lue / illisible), l'onglet Abläufe, et les calculs purs touchés par le lot (stufeVon sur le catalogue, lernSicht, schrittSchutz, entlastungSzenario). DONNÉES INVENTÉES.",
+ "basis": "87cb4ad10",
+ "szenen": {
+  "cockpit": {
+   "md5": "81c99880a894a8edde402d98fcaaf521",
+   "laenge": 26594
+  },
+  "cockpitNichtGelesen": {
+   "md5": "b9763325140ad9713bc4868cf2dbec69",
+   "laenge": 20328
+  },
+  "tab": {
+   "md5": "aa197ce1ef34281f97c6d5f5f89f31f9",
+   "laenge": 26655
+  }
+ },
+ "rechnungen": {
+  "stufeVon": {
+   "md5": "e72889f1637ae6b683f2224cb1c2dced",
+   "laenge": 34505
+  },
+  "lernSicht": {
+   "md5": "308c51ad6d364ab191620e9a62e65bd6",
+   "laenge": 3772
+  },
+  "lernKatalog": {
+   "md5": "e99ed22774e4ef16f390249fc7e7fdca",
+   "laenge": 3782
+  },
+  "schrittSchutz": {
+   "md5": "d737cb4341b35eee4b94610617bd521b",
+   "laenge": 1769
+  },
+  "entlastung": {
+   "md5": "b75c4926e96c424f3f52a41778a3484e",
+   "laenge": 9972
+  }
+ }
+}

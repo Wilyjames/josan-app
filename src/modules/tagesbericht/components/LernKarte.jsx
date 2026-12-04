@@ -7,10 +7,12 @@
 //  l'écoute (lot R éteint) : « Simulieren ist nicht verfügbar », rien d'autre. Aucune écriture, aucun appel, aucun stockage.
 //  Styles : jetons du thème en ligne (les mêmes que la carte « So läuft es ») + classes existantes (tb-knopf, tb-hinweis).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";   // M10 (04.12) lot T14 : + useEffect (hier : sans)
 import { tt } from "../../../i18n.js";
 import { lernSicht, lernenSichtbar, fristZeile, eskalationZeile, wandernZeile, weitereText, LERN_TEXT as L, LERN_MIN_FAELLE } from "../zwillingLernen.js";
 import { entwurfOeffnen, entwurfSchluesselVon } from "../zwillingEntwurf.js";
+import { netzStufe3An, stufe3Repository } from "../netzStufe3.js";   // M10 (04.12) lot T14 (hier : sans)
+import { schrittKlassenVon } from "../../../lib/zwilling/paieSchritt.js";   // M10 (04.12) lot T14 (hier : sans)
 
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
@@ -58,8 +60,17 @@ export default function LernKarte({ ich = null, messung, modelle = [], funktione
   return lernenSichtbar(ich) ? <LernInhalt messung={messung} modelle={modelle} funktionen={funktionen} /> : null;
 }
 
-function LernInhalt({ messung, modelle, funktionen }) {
-  const sicht = useMemo(() => lernSicht({ messung, modelle, funktionen }), [messung, modelle, funktionen]);
+function LernInhalt({ messung, modelle, funktionen, klassenRepo = stufe3Repository }) {
+  // M10 (04.12) lot T14 : sous la clé netz:stufe3_vorschlag_1204, la classe par étape du juge du serveur (netz_paie_schritt_klassen ;
+  // { aus } / erreur → null : le calcul d'hier). Clé AUS : aucune lecture, klassen null — la carte d'hier à l'octet (hier : sans)
+  const [klassen, setKlassen] = useState(null);
+  useEffect(() => {
+    if (!netzStufe3An()) return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => klassenRepo.klassen()).then((r) => { if (lebt) setKlassen(schrittKlassenVon(r)); }, () => {});
+    return () => { lebt = false; };
+  }, [klassenRepo]);
+  const sicht = useMemo(() => lernSicht({ messung, modelle, funktionen, klassen }), [messung, modelle, funktionen, klassen]);
   const [meldung, setMeldung] = useState(null);   // { k, ok } : le dernier bouton cliqué
   const oeffnen = (z, k) => setMeldung({ k, ok: entwurfOeffnen(z.entwurf) === true });
   const leer = sicht && !sicht.fristen.liste.length && !sicht.eskalation.liste.length && !sicht.wandern.liste.length;
