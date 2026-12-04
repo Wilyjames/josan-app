@@ -104,3 +104,10 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - Berlin 3 : vert entier.
 - train12 354690de8c fusionné (avance rapide) ; design.schrift-einheitlich vert 9/9 UTC et Berlin.
 - Berlin 4 en cours sur 354690de8c.
+
+## 04.12 — Berlin 4, train13
+- train13 05c911c117 fusionné (avance rapide).
+- eventlog-direkt-garde : mon commentaire g6 (8212372be8) nommait le cron g6-event-log-pflege → lu « eventlog » ; reformulé 18ca429998 (16/16, g6-fenster 5/5, UTC et Berlin).
+- leser-anker-poser ⑬ : régénéré 71c9edb1c4 (21/21 UTC et Berlin).
+- garde-p015 : garde (lanceur-sur.sh).
+- Berlin 5 en cours sur 05c911c117 (les deux correctifs ci-dessus ne touchent pas la tranche).
