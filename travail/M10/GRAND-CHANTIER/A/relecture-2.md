@@ -528,7 +528,12 @@ Seuls `SignalKanalKarte.jsx` (styles, icône) et 4 bancs ont changé : **aucune 
 - Au passage (int6 @1cea164c8e) : **R1 (§15) corrigée** (6ae682c523 : l'inverse de 201320 ne réécrit ketten que si le corps porte encore `netz_verantwortung_marken`).
   **R2 (§16) pas encore** : l'inverse de 201950 ne refuse toujours que sous la clé T17 ; il ne vérifie pas les lignes « -- lot T1-greffe » de ticken, alors que 201990 est
   maintenant dans l'int6.
-- Décision 97 (la Ruhezeit s'applique aussi aux escalades) : prise par M10 ; rien à relire dans ce delta (pas de SQL changé).
+- **Décision 97 (la Ruhezeit s'applique aussi aux escalades) — vérifiée** dans 200800 (corps de `netz_motor_ausfuehren`, inchangé depuis e52bfed0d3, et le même dans l'int6) :
+  pour `erinnern` au palier ≥ 3, le canal est forcé à `glocke` (jamais still, jamais digest) ; ensuite, toute `glocke` passe par `netz_signal_kanal_ruhe_bis`.
+  Pendant la fenêtre, l'action prend `faellig_ab` = fin du calme et le moteur rend `wartet` : elle repart au premier passage d'après, plafonds compris.
+  Le jumeau fait pareil (`signalKanal.js:134-139` `kanalGeste` : escalade → glocke → `ruheBis`), et la fiche `netz-signal-kanal-1204.md:38` le dit
+  (« die Ruhezeit gilt für sie wie für… »). Nit : à l'écran, le texte de la simulation dit « Erinnerungen an die Leitung oder die Geschäftsführung läuten
+  immer (nie gesammelt, nie still) ». La Leitung peut y lire « tout de suite ». Il faudrait ajouter « nach der Ruhezeit », comme dans la fiche.
 
 **Verdict code : GO avec remarques** (celles du §12, sauf la condition 201950, désormais remplie).
 
