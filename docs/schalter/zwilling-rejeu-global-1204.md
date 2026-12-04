@@ -32,6 +32,15 @@ Zwilling** von Los P (`src/lib/zwilling/reglerSimulationSchnell.js`, Byte für B
   Scheibe). Ergebnis Worker = Faden, Byte für Byte (Bänke `-rechner` und `-browser` ③). Die reine Rechnung steht in
   `src/modules/tagesbericht/rejeuGlobalKern.js` (aus `rejeuGlobal.js` verschoben, dort weiter exportiert). Neuer Einstieg im
   schnellen Zwilling (G1): `rejoueZerlegt` — **keine** Ausgabe geändert.
+- **Gepfropft aus `m10/zw-rejeu-global-2-1204` @f20ec4792b** (zweite G1-bis-Fassung, Auftrag M10 04.12; diese Fassung = Basis):
+  zweite Ursache dort gefunden — das **synchrone React-Zeichnen** der Karte (Klick und Ergebnis 18–30 ms unter CPU × 4). Unter dem
+  Schlüssel: jede Zustandsänderung des globalen Laufs (Simulieren, Ergebnis, Abbrechen, Verwerfen, « Alle anzeigen ») läuft über
+  `startTransition`; der Klick zeichnet nichts synchron (die Änderung wird in der nächsten Aufgabe gelesen); der Bericht besteht aus
+  drei gemerkten Teilen (`GlobalKopf`, `GlobalAblaeufe`, `GlobalGrenzen`), gleiche Elemente, gleiche Reihenfolge. Für den Rückfall
+  auf den Faden: Scheiben von 4 ms, Übergabe per `MessageChannel`, Leiste höchstens alle 100 ms; feinere Schritte im Kern
+  (`verlaufMitSchritte` = `verlaufMit` Byte für Byte, 200 Zeilen, 250 Gesten, Last und Grenzen eigener Schritt).
+  **Nicht gepfropft** (Dateien von Los T17 / A13, `reglerSimulation*.js`): `historie` / `summieren` als Generatoren und
+  `vorbereitenFeinSchritte` — sie liegen weiter auf f20ec4792b; nur für den Rückfall ohne Worker von Nutzen.
 - Fortschritt (`<progress>`, « Simulation läuft (ganzes Netz): N % », `role="status"`, eine eigene kleine Komponente: nur die Leiste
   wird neu gezeichnet) und **« Abbrechen »** (nichts gespeichert, nichts angezeigt, nichts gesendet).
   **Abweichung von der Prod (gewollt, Relecture M3):** unter AN steht während der Rechnung « Abbrechen » an der Stelle, wo Los R
