@@ -36,3 +36,4 @@ src/modules/abwesenheit/components/UrlaubAenderungen.jsx | B4
 src/modules/abwesenheit/__tests__/b4-*.test.* | B4
 src/modules/ln/anfrageRepository.js | B2
 src/modules/ln/anfrageGlocke.js | B2
+src/modules/verwaltung/hooks.js | B4
