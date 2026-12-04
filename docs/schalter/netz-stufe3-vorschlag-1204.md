@@ -33,11 +33,16 @@ montiert: das Cockpit von gestern Byte für Byte (md5 der 8 Ansichten von `_qv2-
   « Stufe-3-Vorschlag: » || Grund, Version, Simulation)`: angekündigte Simulation derselben Person, desselben Entwurfs,
   auf dem aktuellen Stand (55000 sonst), Garde von `netz_motor_stufe_setzen` und Auslöser (Lohn ≤ 1, « neu » ≤ 1),
   **eine** Version in `netz_steuerung_versionen`.
-- « Zurücksetzen »: der bestehende Weg `netz_steuerung_zurueck(letzte.vorher, Grund)` — eine neue Version mit den Zeilen
-  von davor (eine Senkung: ohne Simulation).
+- « Zurücksetzen »: `netz_stufe3_vorschlag_zuruecksetzen(p_grund, p_version)` — nur die Zeilen, die der letzte übernommene
+  Vorschlag auf 3 gehoben hat und die noch auf 3 stehen, gehen auf ihre Stufe aus der Momentaufnahme davor zurück; eine
+  Version « zurueck »; ohne Simulation (eine Senkung). **Nicht** `netz_steuerung_zurueck`: unter der Entscheidung vom 02.12
+  setzt dieser Weg Lohn-Zeilen auf 0 und den Standard auf 1 (R5), wenn die Ziel-Version nicht die vor der Entscheidung ist
+  (Banc ⑤, in einer verworfenen Transaktion festgestellt).
 - Karte (Cockpit, Leitung): liest **nichts** vor « Vorschlag laden » (1 Aufruf); « Simulieren » = 1 Lesen des Verlaufs +
   der schnelle Zwilling (Los P, 4 Wochen, im Browser, 0 Schreiben) + Ankündigung der Simulation (bestehender Weg);
-  « Übernehmen » = 1 Aufruf; « Abbrechen » und Abbau stoppen die Rechnung (AbortController, kein Timer bleibt offen).
+  « Übernehmen » = 1 Aufruf; « Zurücksetzen » = 1 Aufruf; « Abbrechen » und Abbau stoppen die Rechnung (AbortController,
+  kein Timer bleibt offen). Darstellung: Klassen des Planungsassistenten (pa2), zwei Schriftstärken, kein Emoji (Banc Chromium
+  390/1280, hell/dunkel, Schlüssel-Karte der Prod).
 
 ## Kontrolle nach dem Einschalten
 ```sql
@@ -47,7 +52,7 @@ select version, art, grund from public.netz_steuerung_versionen where grund like
 ```
 
 ## Rückweg
-In der App: « Zurücksetzen » (neue Version). Schlüssel AUS: Karte weg, RPC 55000; die übernommenen Zeilen bleiben (sie
+In der App: « Zurücksetzen » (neue Version, exakte Senkung). Schlüssel AUS: Karte weg, RPC 55000; die übernommenen Zeilen bleiben (sie
 sind eine Version der Steuerung, zurücknehmbar dort). Ganz zurück: Inverse (55000 unter dem Schlüssel), **vor** den
 Inversen von 200310 und 200300.
 
@@ -56,7 +61,8 @@ Inversen von 200310 und 200300.
   55000 vor der Entscheidung; ③ Liste, Gründe (lohn, geld, neu, aus, kennung ohne uuid), Zählung, Lohn je Schritt
   befreit `abwesenheit_ersatz#2`, nie #1; ④ Übernehmen: 22023 / PT409 / 55000 ohne Simulation, dann **eine** Version, die
   Zeilen auf 3, Lohn / Geld / 0 / Grundeinstellung unverändert, Entscheidung vom 02.12 weiter in Kraft; ⑤ Zurücksetzen:
-  neue Version, Zeilen von davor, Entscheidung und Grundeinstellung unverändert; ⑥ Rechte; ⑦ Inverse.
+  der allgemeine Weg wäre falsch (festgestellt, verworfen); die eigene Senkung: 42501 / 22023 / PT409, dann eine Version,
+  Zeilen exakt von davor, Entscheidung und Grundeinstellung unverändert; ⑥ Rechte; ⑦ Inverse.
 - `src/modules/tagesbericht/__tests__/netz-stufe3-vorschlag-1204.test.jsx` (Schlüssel, Garden, Ansicht, Karte: 0 Aufruf
   vor dem Klick, Reihenfolge der Aufrufe, Abbrechen) und `-aus.test.jsx` (AUS = md5 der Basis).
 
