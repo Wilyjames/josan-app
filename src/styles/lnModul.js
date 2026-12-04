@@ -168,8 +168,8 @@ export const LN_MODUL_CSS = `
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>.fns{font-size:var(--t-klein);color:var(--tx-muted)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip{min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;background-color:var(--st-neutral-fl);border-radius:var(--r-l);color:var(--tinte);font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0;text-transform:none;box-shadow:none;cursor:pointer}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip.on{background-color:var(--akzent-weich);color:var(--akzent-tx)}
-.ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;margin-inline-end:.3em;color:currentColor}
-.wchip>.ln-ikon{margin-inline-end:0}   /* la puce espace déjà ses enfants */   /* M13 tour 2 : base hors portée LN (LnPostfach dans Dateien › Baustellen-Postfach) — la couleur du texte, un petit écart après l'icône */
+:is(.ln-mgmt,.lnp) .ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;margin-inline-end:.3em;color:currentColor}
+:is(.ln-mgmt,.lnp) .wchip>.ln-ikon{margin-inline-end:0}   /* la puce espace déjà ses enfants */   /* M13 tour 2 : base hors portée LN (LnPostfach dans Dateien › Baustellen-Postfach) — la couleur du texte, un petit écart après l'icône */
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;margin:0;color:var(--tx-muted)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .btn-mini>.ln-ikon,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .linkbtn>.ln-ikon{color:currentColor}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.linkbtn{min-height:var(--tap,44px);padding:0 var(--sp-2);border:0;border-radius:var(--r-s);background:none;color:var(--akzent-tx)}
@@ -233,10 +233,10 @@ export const LN_MODUL_CSS = `
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere>.lnp-weitere-k{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile :is(.lnp-akt,.lnp-weitere-k,.lnp-aufgabe)>.btn-ghost,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere>summary.btn-ghost{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;border-radius:var(--r-s);background-color:var(--flaeche);color:var(--tinte);box-shadow:inset 0 0 0 1px var(--linie);font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0}
 /* M13 (04.12) tour 2 : « … » de la carte du Postfach, base hors module LN aussi (Dateien › Baustellen-Postfach monte LnPostfach). */
-.lnp-zeile .lnp-akt>.lnp-weitere>summary{list-style:none;cursor:pointer}
-.lnp-zeile .lnp-akt>.lnp-weitere>summary::-webkit-details-marker{display:none}
-.lnp-zeile .lnp-akt>.lnp-weitere[open]{flex:1 1 100%}
-.lnp-zeile .lnp-weitere-k{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.lnp .lnp-zeile .lnp-akt>.lnp-weitere>summary{list-style:none;cursor:pointer}
+.lnp .lnp-zeile .lnp-akt>.lnp-weitere>summary::-webkit-details-marker{display:none}
+.lnp .lnp-zeile .lnp-akt>.lnp-weitere[open]{flex:1 1 100%}
+.lnp .lnp-zeile .lnp-weitere-k{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
 /* M13 HOTFIX (04.12, « où est le zuordnung des LN ? ») : les gestes de Zuordnung de Fehlend ne sont plus repliés — une ligne
    « Zuordnen: » sous anfordern / hochladen, « Manuell zuordnen » en action principale (btn-dark). Présentation seule. */
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-weiter>.ln-struktur-zuordnen{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-1)}
