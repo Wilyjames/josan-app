@@ -14,7 +14,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // M13 (04.12) format LN tour 2 : la tuile de titre en icône au trait
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
@@ -80,7 +80,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
 
   return (
     <section className="sec" data-anker="erloes-schirm">
-      <div className="sec-h"><span className="sec-n">€</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span><span className="sec-t">{tt("Erlös je Schicht — Rechnungsausgang → Schicht, Geldeingang → Baustelle")}</span></div>
       <div className="sec-sub">{tt("Die Nummer kommt immer aus dem Rechnungsausgang. Der Geldeingang der Rechnung geht an die Baustelle der Schicht.")}</div>
       <div className="sec-b">
         {!weekProp && weeks.length > 1 &&

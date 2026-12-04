@@ -17,6 +17,14 @@
 //   ⑦ (M3 13:17Z, refus de la propriétaire) sous la carte des clés de PROD, aucun écran LN (7 écrans, 390 et 1280) ne rend un
 //      bloc-titre : ni header.mod-kopf, ni .ln-kopf-titel, ni la barre .mod-bereich ; les zones LN sont dans la bande du Ressort.
 //  ①–④ et ⑥ tournent sous la carte de PROD ; ⑤ hors bande (sa barre n'existe que là).
+//   ⑧ (tour 2) Archiv › Postfach, 1280, carte de PROD : TÉMOIN — par carte, les MÊMES boutons (ancre, libellé, désactivé, title)
+//      que sur 06114eb323 (fixtures/postfach-06114eb323.json, relevée par ce même code : M13_ZEUGE_SCHREIBEN=<fichier>) ;
+//      la rangée d'actions montre le premier bouton ACTIF de l'ordre d'hier puis la Zuordnung (hotfix : jamais derrière « … »),
+//      les autres suivent dans leur ordre ; une rangée
+//      de puces essentielles (≤ 3) ; aucun emoji de source (🦺 👷 🗂 ✍) ; pas de carte dans la carte (.lnp sans cadre).
+//   ⑨ (tour 2) Zu prüfen, Fehlend, RE setzen, Rechnungen, Archiv, 1280 sombre : chaque tuile de titre (.sec-n) est une icône au
+//      trait (svg, aucun nombre ni texte) ; aucun titre de section (.sec-t) en MAJUSCULES ; les compteurs des sous-onglets
+//      ne sont pas rouges (aucun ne dit un retard).
 //  DONNÉES INVENTÉES (monde komm).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -24,6 +32,8 @@ import { createServer } from "vite";
 import { chromium } from "playwright";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync } from "node:fs";
+import process from "node:process";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 let server, browser, basis;
@@ -215,7 +225,8 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
       await ctx.close();
       expect(r.boxen, "des boxes Fehlend").toBeGreaterThan(0);
       expect(r.chips.length).toBeGreaterThan(0);
-      for (const [t, fs] of r.chips) expect(fs, `puce « ${t} »`).toBe(r.kleinPx);
+      // tour 2 (M3 14:12Z) : 13 px dans les deux largeurs (--t-klein au téléphone, --fs-md au-delà de 640 px)
+      for (const [t, fs] of r.chips) expect(fs, `puce « ${t} »`).toBe("13px");
       expect(r.zweiListen, "box avec puces jour ET pied « Tage ohne LN »").toBe(0);
       expect(r.akz.length).toBeGreaterThan(0);
       for (const l of r.akz) expect(l, "Akzeptieren : fond clair plein en sombre").toBeLessThan(0.5);
@@ -250,6 +261,84 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
       }
     }, 300000);
   }
+
+  it("⑧ Archiv › Postfach, 1280 : mêmes boutons qu'hier, visibles la première action active et la Zuordnung, puces essentielles, sans cadre double", async () => {
+    const { ctx, page } = await ln(1280, false, ["^Archiv"]);
+    await page.waitForSelector(".lnp-zeile", { timeout: 60000 });
+    // la liste arrive par morceaux : on lit quand le nombre de cartes n'a plus bougé depuis 2 s (sous charge, la 8e venait après)
+    await page.waitForFunction(() => { const n = document.querySelectorAll(".lnp-zeile").length, w = window;
+      if (w.__m13n !== n) { w.__m13n = n; w.__m13t = Date.now(); return false; } return Date.now() - w.__m13t > 2000; }, null, { timeout: 60000, polling: 250 });
+    const r = await page.evaluate(() => {
+      const BILD = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{FE0F}]/gu;
+      const lab = (b) => b.textContent.replace(BILD, "").replace(/\s+/g, " ").trim();
+      const knopf = (b) => `${b.getAttribute("data-anker") || ""} | ${lab(b)} | ${b.disabled ? "aus" : "an"} | ${b.getAttribute("title") || ""}`;
+      const lnp = document.querySelector(".lnp"), ls = getComputedStyle(lnp);
+      return {
+        rahmen: [ls.borderTopWidth, ls.backgroundColor],
+        karten: [...document.querySelectorAll(".lnp-zeile")].map((z) => {
+          const akt = z.querySelector(".lnp-akt");
+          const kern = z.querySelector(".lnp-kern");
+          return {
+            titel: lab(z.querySelector(".lnp-titel")),
+            akt: [...akt.querySelectorAll("button")].map(knopf),
+            sonst: [...z.querySelectorAll("button")].filter((b) => !akt.contains(b)).map(knopf),
+            sichtbar: [...akt.querySelectorAll("button")].filter((b) => b.checkVisibility()).map(knopf),   // checkVisibility : le contenu d'un <details> fermé n'est pas visible
+            kern: kern ? [...kern.querySelectorAll(".wchip")].filter((c) => c.getClientRects().length).length : -1,
+            emoji: /[🦺👷🗂✍]/u.test(z.textContent),
+            prio: [...z.querySelectorAll("[data-anker='ln-postfach.prio']")].map((b) => b.checkVisibility()),   // revue train 17 : la tâche ouverte reste visible, hors de « Details »
+          };
+        }),
+      };
+    });
+    await ctx.close();
+    expect(r.karten.some((k) => k.prio.length), "le monde komm a une carte avec une tâche ouverte").toBe(true);
+    if (process.env.M13_ZEUGE_SCHREIBEN) { writeFileSync(process.env.M13_ZEUGE_SCHREIBEN, JSON.stringify(r.karten.map(({ titel, akt, sonst }) => ({ titel, akt, sonst })), null, 1)); return; }
+    const basis = JSON.parse(readFileSync(path.join(WURZEL, "src/__tests__/m13-ln-format-1204/fixtures/postfach-06114eb323.json"), "utf8"));
+    expect(r.karten.map((k) => k.titel), "mêmes cartes, même ordre").toEqual(basis.map((k) => k.titel));
+    expect(r.rahmen[0], "pas de carte dans la carte : .lnp sans bordure").toBe("0px");
+    r.karten.forEach((k, i) => {
+      const b = basis[i], erst = b.akt.find((x) => / \| an \| /.test(x));
+      // HOTFIX Zuordnung (M3 16:48Z) : la Zuordnung n'est jamais derrière « … » — visible juste après la première action active
+      const zu = b.akt.filter((x) => x !== erst && x.startsWith("ln-postfach.zuordnen |"));
+      const soll = [...(erst ? [erst] : []), ...zu, ...b.akt.filter((x) => x !== erst && !zu.includes(x))];
+      expect(k.akt, `${k.titel} : la première action active d'abord, puis la Zuordnung, les autres dans leur ordre`).toEqual(soll);
+      expect(k.sonst, `${k.titel} : les autres boutons de la carte`).toEqual(b.sonst);
+      expect(k.sichtbar, `${k.titel} : visibles = la première action active et la Zuordnung`).toEqual([...(erst ? [erst] : []), ...zu]);
+      expect(k.kern, `${k.titel} : une rangée de puces essentielles`).toBeGreaterThan(0);
+      expect(k.kern).toBeLessThanOrEqual(3);
+      expect(k.emoji, `${k.titel} : emoji de source`).toBe(false);
+      expect(k.prio.every(Boolean), `${k.titel} : « Priorität ändern » visible sans déplier « Details »`).toBe(true);
+    });
+  }, 300000);
+
+  it("⑨ titres, tuiles et compteurs, 1280 sombre : icônes au trait, casse normale, compteurs neutres", async () => {
+    const SCHIRME = [["^Zu prüfen"], ["^Fehlend"], ["^Abrechnung", "^RE setzen"], ["^Abrechnung", "^Rechnungen"], ["^Archiv"]];
+    const { ctx, page } = await ln(1280, true, []);
+    await page.waitForSelector(".ln-mgmt", { timeout: 60000 });
+    const funde = [];
+    for (const wege of SCHIRME) {
+      for (const re of wege) {
+        await page.waitForFunction((q) => [...document.querySelectorAll("button,[role=tab]")].some((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())), re, { timeout: 60000 });
+        await page.evaluate((q) => [...document.querySelectorAll("button,[role=tab]")].find((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())).click(), re);
+        await page.waitForTimeout(1200);
+      }
+      funde.push([wege.join(" › "), await page.evaluate(() => {
+        const m = document.querySelector(".ln-mgmt"), sicht = (e) => e.getClientRects().length > 0;
+        const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+        return {
+          kacheln: [...m.querySelectorAll(".sec-n")].filter(sicht).filter((n) => !n.querySelector("svg") || n.textContent.trim()).map((n) => n.textContent.trim() || "(vide)"),
+          gross: [...m.querySelectorAll(".sec-t")].filter(sicht).map((t) => t.textContent.trim()).filter((t) => /[A-ZÄÖÜ]{2}/.test(t) && t === t.toUpperCase()),
+          rot: [...m.querySelectorAll(".seg2 .seg-badge")].filter(sicht).filter((b) => { const [r, g, bl] = rgb(getComputedStyle(b).backgroundColor); return r > 110 && r > g * 1.6 && r > bl * 1.6; }).map((b) => b.textContent.trim()),
+        };
+      })]);
+    }
+    await ctx.close();
+    for (const [w, r] of funde) {
+      expect(r.kacheln, `${w} : tuile de titre en nombre ou en texte`).toEqual([]);
+      expect(r.gross, `${w} : titre en MAJUSCULES`).toEqual([]);
+      expect(r.rot, `${w} : compteur rouge`).toEqual([]);
+    }
+  }, 300000);
 
   it("aucune requête hors de 127.0.0.1", () => { expect(fremd).toEqual([]); });
 });

@@ -11659,7 +11659,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
 .lnwb-zeile-leer{background:${C.lineSoft}}
 .lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
- color:${C.slate};font-size:var(--fs-xs)}
+ color:var(--tx-muted);font-size:var(--fs-xs)}
 .lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .lnwb-akt>button{min-height:44px}
 .lnwb-zu{gap:var(--sp-2)}
@@ -11696,7 +11696,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    cellule de la grille et sa cible au doigt tombe sous le minimum. */
 .lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .lnp-nur input{width:18px;height:18px;flex:none}
-.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}/* M13 04.12 format LN tour 2 : rangée essentielle (.lnp-kern), reste replié (.lnp-details) ; ajouté sur cette ligne, styles.js est zeilenneutral (ext08) */.lnp .lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}.lnp .lnp-details{min-width:0}.lnp .lnp-details-s{display:inline-flex;gap:var(--sp-1);align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}.lnp .lnp-details-s::before{content:"›"}.lnp .lnp-details[open]>.lnp-details-s::before{content:"⌄"}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
 .lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
