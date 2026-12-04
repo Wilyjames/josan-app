@@ -73,3 +73,32 @@ Données des captures : toutes INVENTÉES (jeu T51, clients « (erfunden) », pe
 ## Gardé tel quel (signalé)
 - L'intro de la liste Projekte (« Jedes Projekt … ») reste un `.hint`, un seul encadré. Le banc agenten-format exige `class="hint"`.
 - Les puces « ➕ A-Nr … » : tu les as jugées correctes, je n'y ai pas touché.
+
+---
+
+# Partie 2 — le moteur Nachtrag (carte « Nachtrag-Modell » d'un projet du modèle et ses onglets)
+
+Paires `vorher-nm-<onglet>-<largeur>-<hell|dunkel>.png` / `nachher-nm-…`. Onglets : cockpit, alarm, nachtraege, antrag, los-los_011, lv, parameter. Chaque onglet en 390 et 1280, clair et sombre : 28 paires.
+
+Données : scène `src/modules/projekte/__tests__/browser/nachtrag-modell.jsx`, INVENTÉE à la forme d'un projet Offenbach (4 Lose × 17 positions, LN, factures, registre ; Kunde, Vergabe-Nr. et Maßnahme « (erfunden) »). Je n'ai pas lu de donnée de prod : la règle M11 l'interdit. Les vrais noms n'apparaissent donc nulle part.
+
+| Défaut (1280) | État |
+|---|---|
+| Ligne de contexte collée en haut à gauche, sans hiérarchie | corrigé : ligne de méta sous le titre. Le Kunde en tête (graisse 600), puis Vergabe-Nr. et Maßnahme en discret, séparés par des points. À 390, une ligne par élément. Capture `nachher-nm-cockpit-1280-hell`. |
+| Onglets en pilules à bordure, actif beige, « LV » tronqué | corrigé : onglets soulignés de la maison, texte entier, 44 px, l'actif à l'accent. À 390, une bande qui défile dans son cadre. Captures `nachher-nm-*-1280-*`. |
+| 6 tuiles KPI de hauteurs inégales, libellés sur 2 lignes, puce « OK » collée | corrigé : 3 × 2 tuiles de même hauteur, libellé discret sur une ligne, valeur forte en chiffres tabulaires, puce espacée. À 390 : 2 par rangée. Capture `nachher-nm-cockpit-1280-hell`. |
+| Carte Los : puce sous le titre, barre épaisse, gros bouton blanc dessous | corrigé : titre et statut à droite sur une ligne, barre de 4 px, méta et bouton secondaire à droite sur la même ligne. Capture `nachher-nm-cockpit-1280-hell`. |
+| Graphique : légende sur 2 lignes, « 100 % » ~22 px, étiquette de fin géante, traits épais | corrigé : le dessin suit la largeur de son cadre, donc le texte reste à 12 px ; légende en ligne ; axes discrets ; traits de 1,5 px (2 px pour Gesamt) ; étiquettes de fin écartées sans chevauchement. Mois espacés selon la place, plus de chevauchement à 390. Même chose pour les graphiques de chaque Los. Captures `nachher-nm-cockpit-1280-*`, `nachher-nm-cockpit-390-*`. |
+| (en plus) titres de ligne plus gros que le titre de carte (Handlungsbedarf ~20 px) | corrigé : `--fs-sm`, graisse 600. Capture `nachher-nm-cockpit-1280-hell`. |
+| (en plus) « Lose im Vergleich » défilait à 390 | corrigé : cartes étiquetées. Capture `nachher-nm-cockpit-390-*`. |
+| (en plus) Alarm-Zentrale : pastilles « 0,0 % » cassées sur 2 lignes, lignes très hautes | corrigé : pastilles sur une ligne, en-têtes repliés, Position et Kurztext épinglés pendant le défilement. Captures `nachher-nm-alarm-*`. |
+| (en plus) Los : tableau de 21 colonnes | amélioré, PAS mis en cartes. C'est le tableur lui-même : 17 cartes de 21 champs seraient illisibles. Tableau compact, en-têtes repliés, Position et Kurztext épinglés ; il défile DANS son cadre, la page ne déborde pas. Captures `nachher-nm-los-los_011-*`. À trancher par toi si tu veux autre chose. |
+| (en plus) NT-Antrag : champs Los / Nr. de hauteurs différentes | corrigé : 44 px, alignés en bas. Capture `nachher-nm-antrag-1280-hell`. |
+| Reste vu, non corrigé | Parameter : les deux dates portent une aide en dessous (« AUS DEM PROJEKT »), ce qui décale de quelques pixels la rangée Auftraggeber / Vergabe-Nr. Mineur ; je le laisse plutôt que de toucher le balisage de TrackerParameter. |
+
+Bancs, partie 2 :
+- **Chromium** `nachtrag-modell-format-1204-browser.test.js`, 28 cas. Cockpit : onglets entiers sur une ligne à 44 px, 6 tuiles de même hauteur, libellés sur une ligne, ≤ 2 graisses, Lose titre/statut sur une ligne, barre ≤ 6 px, bouton à droite, texte des axes ≤ 13 px, légende sur une ligne, traits ≤ 2 px, Kunde en tête. Chaque onglet en 390/1280 : aucun débordement, onglets entiers.
+  - Sur 5a569445de : les 4 cas Cockpit sont ROUGES. Les 24 cas « aucun débordement » étaient déjà verts : la page ne débordait pas, les tableaux défilaient dans leur cadre.
+- **md5 AUS** : 4 empreintes de plus regelées, Tracker allumé seulement (« cockpit » et « antrag » : étiquettes écartées, data-lbl). Tracker éteint : à l'octet. Note dans le fichier.
+- **nachtrag-modell-1203-ecrans** : l'assertion « seg2 » devient « nm-reiter » (les onglets de la maison), avec une note.
+- **Code partagé touché** : les dessins de TrackerKurve et TrackerLoseVergleich (largeur mesurée ; premier rendu et rendu serveur à 640 comme avant) et tracker.css (légende, axes, traits). Ces corrections profitent aussi au Tracker hors modèle.
