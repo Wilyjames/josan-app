@@ -29,7 +29,10 @@ import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.
 import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
-export const PROJEKTE_QK = ["projekte"];
+// M10-B3 (04.12) : l'écran Projekte range ici un OBJET { projekte, nachtraege, kataloge } ; la clé nue ["projekte"] porte le
+// TABLEAU de liste() (Akte, PhaseC, LN-Management, Audit). Une seule clé pour deux formes : le premier écran visité imposait la
+// sienne à l'autre (liste Projekte vide, Checkliste qui cesse de vérifier). Sous la racine "projekte" : chaque invalidation la touche.
+export const PROJEKTE_QK = ["projekte", "bereich"];
 
 // ---------------------------------------------------------------------------
 //  29.09.2026 · F1 — LA PORTE DU REGISTRE DES AKTE. `state:akten` ne porte que
