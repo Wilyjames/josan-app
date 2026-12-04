@@ -49,7 +49,7 @@ const s = document.createElement("style");
 s.textContent = css;
 document.head.appendChild(s);
 createRoot(document.getElementById("root")).render(
-  <main className="content">
+  <main className="content app-bg">
     <div className="tb-modul" data-anker="tagesbericht.team">
       <VerteilungKarte modelle={M} funktionen={F} />
     </div>
