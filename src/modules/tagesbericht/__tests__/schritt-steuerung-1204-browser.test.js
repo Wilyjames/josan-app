@@ -7,6 +7,7 @@
 //      clé absente : aucune carte
 //   ② CPU ×4 (CDP Emulation.setCPUThrottlingRate 4) : le clic « Simulieren » — aucune tâche de la page ≥ 100 ms (longtask), la
 //      même exigence que le lot R ; la durée du clic au résultat (mesure, rapportée)
+//   ① vérifie aussi (relecture A15) : les puces « Was ändern? » sont plus petites que le titre de la carte
 //   ③ porte visuelle (04.12) : sous la carte des clés de PROD, 390 / 1280 × clair / sombre, la carte (fermée, simulée, Einstufung
 //      « frei ») a AU PLUS 2 graisses, la case à cocher est sur la ligne de son libellé, aucun débordement en 390
 //  Mesures : console et, avec SCHRITT_BILDER=<dossier>, captures PNG + schritt-messung.txt. DONNÉES INVENTÉES.
@@ -112,6 +113,12 @@ describe("NETZ · Schritt steuern — Chromium, volume réel", () => {
       if (erg.scroll > 0 || erg.klein.length) probleme.push(`${name} résultat : ${J(erg)}`);
       const gw = await graisses(page);
       if (gw.length > 2) probleme.push(`${name} graisses : ${J(gw)}`);
+      const groesse = await page.evaluate(() => {   // relecture A15 : les puces ne dépassent pas le titre de la carte
+        const px = (el) => parseFloat(getComputedStyle(el).fontSize);
+        const k = document.querySelector("[data-anker='tagesbericht.netz.steuerung.schritt']");
+        return { titel: px(k.querySelector(".tb-schritt-auf")), puces: [...k.querySelectorAll("[data-schritt-art]")].map(px) };
+      });
+      if (!groesse.puces.length || groesse.puces.some((g) => g >= groesse.titel)) probleme.push(`${name} puces ≥ titre : ${J(groesse)}`);
       await karte(page, `karte-${breite}-${dark ? "dunkel" : "hell"}-ergebnis.png`);
       const rufe = await page.evaluate(() => window.__rufe.map((r) => r[0]));
       expect(rufe.filter((r) => r !== "netz_schritt_steuerung_lesen"), name).toEqual(["netz_schritt_steuerung_pruefen"]);
