@@ -52,3 +52,5 @@ src/modules/ln/erloesSchicht.js | B2
 src/modules/projekte/kontrolleEntwurf.js | B3
 src/modules/kraftstoff/belegStellvertretend.js | B2
 src/modules/kraftstoff/__tests__/b2-*.test.* | B2
+src/data/repositories/planFondCas.js | B1
+docs/schalter/planung-fond-lesen-ohne-cas-1204.md | B1
