@@ -83,3 +83,9 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - 04.12 179a9146a1 : rouges de base LnVersandSchirm — 459 (9 JosanWahl), VT10F (« Jetzt versenden »), perf-0511 lecteurs ② (règles pures → src/modules/projekte/lnVersand/lnMailRegeln.js, kern ré-exporte). Restent hors M12 : 459 ProjektLnModus (M9), entete-modell-1123 (préexistant train5).
 - 04.12 m12/badge-schrift-1204 @354690de8c (train11 16c6b87d81) : badge fontSize → var(--fs-sm), design.schrift-einheitlich vert UTC+Berlin.
 - 04.12 m12/ln-mail-revoke-1204 @5a569445de (train13b 82a1cf9214) : 20261204300000 revoke anon sur ln_mail_adressen_ok (+ inverse, banc). c15-38-10 ④ + s-secu37 ② verts UTC/Berlin.
+
+## 04.12 — hotfix format Projekte / LN-Versand
+- Branche m12/projekt-format-1204 @ad6f399ddb (base m3/train14-1204 ; merge m3/hotfix-pjband-1204 ; banc renommé projekt-detail-lnversand pour éviter la collision avec la scène de M11).
+- Captures avant/après (48) + TABLEAU.md : travail/M12/captures-format-1204/.
+- Banc ciblé 12/12, eslint propre ; banc complet UTC/Berlin en cours.
+- Recouvrement M11 : ProjekteBereich.jsx l.36 (M11) / l.37 (M12), garder les deux.
