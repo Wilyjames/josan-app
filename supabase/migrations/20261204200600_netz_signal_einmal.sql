@@ -110,8 +110,12 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_sig text;
-  v_aus text;
+  v_sig  text;
+  v_aus  text;
+  v_obj  text;
+  v_pres text[];
+  v_gl   text[];   -- candidats exacts : <préfixe><objet>
+  v_wie  text[];   -- candidats LIKE   : <préfixe><objet>:%   (objet échappé)
 begin
   -- hors de la liste fermée : rien n'est lu, pas même la clé
   if new.typ is null or new.typ not in ('fz_tuev', 'fahrzeug_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
@@ -129,6 +133,24 @@ begin
   v_sig := public.netz_signal_einmal_von(new.typ, new.quelle_id);
   if v_sig is null then return new; end if;   -- objet illisible : dans le doute, ça sonne
   v_aus := public.netz_signal_einmal_ausgabe(new.quelle_id);
+  -- le PRÉ-FILTRE (perf) : une cloche du même fait commence par un préfixe de ce signal suivi de l'objet, puis rien ou
+  -- « : » ; il ne fait que réduire les lignes que le juge exact (netz_signal_einmal_von) regarde ensuite
+  v_obj := substr(v_sig, strpos(v_sig, ':') + 1);
+  v_pres := case split_part(v_sig, ':', 1)
+    when 'fahrzeug_tuev_laeuft_ab'         then array['fz-tuev:', 'fz-tuev-anfrage:']
+    when 'fuehrerschein_laeuft_ab'         then array['fz-fs:']
+    when 'fahrzeug_bedarf'                 then array['fz-bedarf:']
+    when 'material_rueckgabe_ueberfaellig' then array['material-rg-faellig:']
+    when 'bestand_niedrig'                 then array['material-bestand:']
+    when 'material_nicht_bereit'           then array['mat-nicht-erhalten:']
+    when 'kraftstoff_offen'                then array['ks-anfrage:']
+    when 'beleg_fehlt'                     then array['ks-beleg-mahnung:']
+  end;
+  if v_pres is null then return new; end if;
+  select array_agg(p || v_obj),
+         array_agg(p || replace(replace(replace(v_obj, '\', '\\'), '%', '\%'), '_', '\_') || ':%')
+    into v_gl, v_wie
+    from unnest(v_pres) p;
   if exists (
     select 1 from public.notifications x
      where x.empfaenger_id = new.empfaenger_id
@@ -136,6 +158,7 @@ begin
        and x.typ in ('fz_tuev', 'fahrzeug_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
                      'material_bestand_niedrig', 'material_nicht_erhalten', 'kraftstoff_anfrage', 'tankbeleg_mahnung')
        and x.quelle_id is not null
+       and (x.quelle_id = any(v_gl) or x.quelle_id like any(v_wie))
        and x.gelesen_am is null and x.zurueckgezogen_am is null and x.abgelehnt_am is null
        and (x.sichtbar_ab is null or x.sichtbar_ab <= now())     -- une cloche planifiée n'a pas encore sonné
        and x.prioritaet >= new.prioritaet                        -- info < wichtig < kritisch : une plus urgente sonne
@@ -148,6 +171,7 @@ begin
                      and y.id <> new.id
                      and y.typ = new.typ
                      and y.quelle_id is not null
+                     and (y.quelle_id = any(v_gl) or y.quelle_id like any(v_wie))
                      and public.netz_signal_einmal_von(y.typ, y.quelle_id) = v_sig
                      and public.netz_signal_einmal_ausgabe(y.quelle_id) <> v_aus)))
   ) then

@@ -167,6 +167,25 @@ describe("③ AN : la cloche d'un fait déjà sonné chez cette personne naît s
   });
 });
 
+describe("③-bis le pré-filtre ne perd ni n'invente rien", () => {
+  it("objet avec « _ » (Bedarf) : même émission par deux adresses → muette ; un objet voisin (« _ » lu comme joker) → sonne", async () => {
+    await imTx(async () => {
+      await schalter({ [CLE]: "an" });
+      const k = "fz-bedarf:2026-12-07:ma-t3-1:2026-12-08_2026-12-10";
+      await glocke(U(), "fz_bedarf", k + ":dispo:fuhrpark");
+      await glocke(U(), "fz_bedarf", k + ":dispo:einsatzleiter", "wichtig", { adresse: "dispo:einsatzleiter" });
+      expect((await zeile(k + ":dispo:einsatzleiter")).stumm).toBe(true);
+      const nachbar = "fz-bedarf:2026-12-07:ma-t3-1:2026-12-08x2026-12-10";
+      await glocke(U(), "fz_bedarf", nachbar + ":dispo:einsatzleiter", "wichtig", { adresse: "dispo:einsatzleiter" });
+      expect((await zeile(nachbar + ":dispo:einsatzleiter")).stumm).toBe(false);
+      // TÜV : l'objet « fz-t3-1 » n'est pas le préfixe de « fz-t3-10 »
+      await glocke(U(), "fz_tuev", "fz-tuev:fz-t3-10:2027-01-31:30:dispo:fuhrpark");
+      await glocke(U(), "fahrzeug_tuev", "fz-tuev-anfrage:fz-t3-1");
+      expect((await zeile("fz-tuev-anfrage:fz-t3-1")).stumm).toBe(false);
+    });
+  });
+});
+
 describe("④ jumelle client ⇔ serveur", () => {
   it("netz_signal_einmal_von = glockeSignal().id, cas par cas", async () => {
     const faelle = [
