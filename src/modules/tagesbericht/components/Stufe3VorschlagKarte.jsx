@@ -97,7 +97,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
       catch { r = { fehler: T.nicht_gespeichert, code: null }; }
       if (!s.lebt) return;
       if (istFehler(r) || !r || !r.simulation_id) { setMeldung({ fehler: true, text: T.sim_nicht }); return; }
-      setSim({ stand: antwort.stand, id: r.simulation_id, zeilen: ergebnisZeilen(z.ergebnis) });
+      setSim({ stand: antwort.stand, id: r.simulation_id, zeilen: ergebnisZeilen(z.ergebnis).filter((x) => x.alt !== x.neu && x.alt !== undefined && x.neu !== undefined) });   // seules les lignes qui changent
       setMeldung({ fehler: false, text: T.simuliert });
     } finally { if (s.lebt) { setLaeuft(false); setRechnet(false); } }
   };

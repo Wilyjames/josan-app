@@ -20,7 +20,7 @@ const P = { an: true, version: 12, stand: "a".repeat(32), stufen: AEND.map(({ ar
   grundeinstellung: { stufe_max: 3, stufen_standard: { starten: 3, schliessen: 3, weitergeben: 3, erinnern: 3 }, testmodus: false },
   schalter: { paie_schritt: true, geld_stufe1: true, kunde_stufe3: false }, letzte: null };
 const teil = (n) => ({ ausgefuehrt: n, vorgeschlagen: 3, mit_einspruch: 0, sofort: n, simuliert: 0, wuerde_vorgeschlagen: 0, gelaeutet: 2, wuerde_laeuten: 0,
-  glocken: { gesamt: 2, pro_palier: { 1: 2 }, pro_funktion: {} }, schritte: { auto_geschlossen: n, offen_am_ende: 1, ueberfaellig_am_ende: 0 },
+  glocken: { gesamt: 2, pro_palier: { 1: 2, 2: 0, 3: 0, 4: 0 }, pro_funktion: {} }, schritte: { auto_geschlossen: n, offen_am_ende: 1, ueberfaellig_am_ende: 0 },
   blockiert: { aus: 0, schutz: 3, einspruch: 0, kein_empfaenger: 0, gekappt: 0, pro_empfaenger: 0 }, dauer: { mittel_stunden: 9.5, pro_funktion: {} } });
 const SIM = { von: "2026-11-06", stichtag: "2026-12-04", alt: teil(10), neu: teil(17), stufen: { hoch: [1, 2, 3, 4], runter: [], geschuetzt: [] }, geaendert: [1, 2, 3, 4] };
 const VERLAUF = { einstellungen: { version: 12, werte: {} }, stufen: AEND.map(({ art, element, aktion, von }) => ({ art, element, aktion, stufe: von })),

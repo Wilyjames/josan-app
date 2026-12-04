@@ -201,7 +201,7 @@ describe("② AN : la paie PAR ÉTAPE", () => {
       if (st[i].r.stufe !== t0[i].r.stufe) expect(aus.find((x) => name(x) === name(st[i])).c, name(st[i])).toBe("paie");
     }
     const zaehl = (l) => l.filter((x) => x.n != null && x.k === "weitergeben" && x.r.stufe >= 3).length;
-    notiere(`[paie-schritt] ② étapes au niveau 3 (weitergeben) : AUS ${zaehl(A.nach.aus.stufen)} → AN ${zaehl(st)} ; lectures de la clé par instruction : ${lese}`);
+    notiere(`[paie-schritt] ② étapes au niveau 3 (weitergeben) : AUS ${zaehl(A.nach.aus.stufen)} · clé T0 seule ${zaehl(t0)} → T0 + paie par étape ${zaehl(st)} ; lectures de la clé par instruction : ${lese}`);
   }, 600_000);
   it("étape ajoutée = « neu » ; nr en double = le juge d'hier ; le jumeau (verlauf.schutz) suit le juge", async () => {
     await schalter({ [CLE]: "an", [GCLE]: "an" });

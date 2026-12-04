@@ -141,6 +141,8 @@ describe("③ la carte", () => {
     expect(rufe[2][1]).toEqual({ alt: 2, neu: [3, 3] });
     expect(rufe[3][1]).toMatchObject({ werte: {}, stufen: P.stufen, version: 7, ergebnis: { verlauf_stand: "b".repeat(32), verlauf_tage: 28 } });
     expect(r.allesText()).toContain(STUFE3_TEXT.simuliert);
+    expect(r.finde((k) => k.props["data-stufe3"] === "simulation")[0].kinder.filter((k) => k.tag === "li").map((k) => r.text(k)))
+      .toEqual(["Ausgeführte Gesten: 1 → 4", "Sofort automatisch: 1 → 4", "Schritte automatisch geschlossen: 1 → 4"]);   // seules les lignes qui changent
     expect(knopf(r, "uebernehmen").props.disabled).toBe(false);
     await knopf(r, "uebernehmen").props.onClick(); await ruhe(); r = zeichnen(el);
     expect(rufe[4]).toEqual(["uebernehmen", { stand: P.stand, grund: "Entscheidung 04.12", version: 7, simulation: "s-1" }]);
