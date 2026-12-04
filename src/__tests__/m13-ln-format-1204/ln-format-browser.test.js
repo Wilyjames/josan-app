@@ -14,6 +14,9 @@
 //      barre de M9, hors format LN, signalé à M3 — pas mesuré ici.)
 //   ⑥ (relecture M3 13:20Z) Fehlend, 390 et 1280, sombre : puces à --t-klein ; une seule liste de jours visible par box ;
 //      Akzeptieren n'est pas un bouton clair plein ; l'encart Vorschlag n'a pas de bord moutarde ; la phrase d'aide n'est pas coupée.
+//   ⑦ (M3 13:17Z, refus de la propriétaire) sous la carte des clés de PROD, aucun écran LN (7 écrans, 390 et 1280) ne rend un
+//      bloc-titre : ni header.mod-kopf, ni .ln-kopf-titel, ni la barre .mod-bereich ; les zones LN sont dans la bande du Ressort.
+//  ①–④ et ⑥ tournent sous la carte de PROD ; ⑤ hors bande (sa barre n'existe que là).
 //  DONNÉES INVENTÉES (monde komm).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -35,7 +38,11 @@ beforeAll(async () => {
 }, 240000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-async function ln(breite, dunkel, wege) {
+// M3 (13:17Z) : la carte des clés de PROD — ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = an —
+// posée par-dessus la carte de la scène (même procédé que travail/M3/revue-int15-1204). Tous les bancs la prennent, sauf ⑤
+// (la barre ModulBereiche n'existe que hors bande).
+const PROD_KARTE = ["ui:entete_alle_1123", "ui:entete_modell_1123", "ln:struktur_1203", "ui:zentrale_kopf"];
+async function ln(breite, dunkel, wege, prod = true) {
   const mobil = breite < 600;
   const ctx = await browser.newContext({ viewport: { width: breite, height: mobil ? 844 : 900 }, ...(mobil ? { hasTouch: true, isMobile: true } : {}),
     reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
@@ -50,6 +57,11 @@ async function ln(breite, dunkel, wege) {
   }
   await page.waitForSelector(".side [data-view=ln]", { state: "attached", timeout: 10000 });
   await page.evaluate('import("/src/modules/ln/lnStruktur.js").then((m) => m.lnStrukturSetzen(true))');   // en chaîne : vitest réécrirait un import() écrit en fonction
+  if (prod) {
+    const karte = await page.evaluate(`import("/src/data/backendFlag.js").then((m) => { const k = ${JSON.stringify(PROD_KARTE)};
+      m._readFromFuerBank({ ...(m.konfigZuletzt() || {}), ...Object.fromEntries(k.map((x) => [x, "an"])) }); return k.filter((x) => m.schalterAn(x) !== true); })`);
+    expect(karte, "clés de prod non posées").toEqual([]);
+  }
   await page.waitForTimeout(800);
   await page.evaluate(() => document.querySelector(".side [data-view=ln]").click());
   for (const re of wege) {
@@ -154,7 +166,7 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
   //    le format ne la touche pas. Chaque onglet, actif ou non, se lit (AA ≥ 4,5:1), en clair et en sombre.
   for (const dunkel of [false, true]) {
     it(`⑤ barre d'onglets LN, 1280 ${dunkel ? "sombre" : "clair"} : chaque onglet ≥ 4,5:1`, async () => {
-      const { ctx, page } = await ln(1280, dunkel, ["^Fehlend"]);
+      const { ctx, page } = await ln(1280, dunkel, ["^Fehlend"], false);
       await page.waitForSelector(".mod-bereich", { timeout: 60000 });
       const r = await page.evaluate(() => {
         const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -209,6 +221,33 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
       for (const l of r.akz) expect(l, "Akzeptieren : fond clair plein en sombre").toBeLessThan(0.5);
       for (const c of r.rand) expect(c, "bord moutarde de l'encart Vorschlag").not.toBe("rgb(201, 164, 76)");
       expect(r.gekappt, "phrase d'aide coupée par une ellipse").toBe(0);
+    }, 300000);
+  }
+
+  for (const breite of [390, 1280]) {
+    it(`⑦ carte de PROD, ${breite} : aucun bloc-titre dans LN (mod-kopf, ln-kopf-titel, mod-bereich) sur les 7 écrans`, async () => {
+      const SCHIRME = [["^Zu prüfen"], ["^Fehlend"], ["^Abrechnung", "^RE setzen"], ["^Abrechnung", "^Rechnungen"], ["^Abrechnung", "^Tankbelege"], ["^Archiv"], ["^Woche"]];   // Woche en dernier : le planificateur ouvert, la barre ne revient pas sans retour
+      const { ctx, page } = await ln(breite, false, []);
+      await page.waitForSelector(".ln-mgmt", { timeout: 60000 });
+      const funde = [];
+      for (const wege of SCHIRME) {
+        for (const re of wege) {
+          await page.waitForFunction((q) => [...document.querySelectorAll("button,[role=tab]")].some((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())), re, { timeout: 60000 })
+            .catch((e) => { throw new Error(`${wege.join(" › ")} : « ${re} » introuvable — ${e.message.slice(0, 80)}`); });
+          await page.evaluate((q) => [...document.querySelectorAll("button,[role=tab]")].find((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())).click(), re);
+          await page.waitForTimeout(1200);
+        }
+        const r = await page.evaluate(() => ({
+          kopf: [...document.querySelectorAll("header.mod-kopf, .ln-kopf-titel, .mod-bereich")].filter((e) => e.getClientRects().length).map((e) => e.className),
+          lnDa: !!document.querySelector(".ln-mgmt"),
+        }));
+        funde.push([wege.join(" › "), r]);
+      }
+      await ctx.close();
+      for (const [w, r] of funde) {
+        if (w !== "^Woche") expect(r.lnDa, `${w} : la vue LN`).toBe(true);   // « Woche » ouvre le Wochenplan (Disposition) : hors LN, sans bloc-titre non plus
+        expect(r.kopf, `${w} : bloc-titre rendu sous la carte de prod`).toEqual([]);
+      }
     }, 300000);
   }
 
