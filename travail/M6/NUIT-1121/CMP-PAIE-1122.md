@@ -1317,3 +1317,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Staging 11:35:34Z : 4 créés ; 2e essai à blanc : « existe déjà » ×4 (idempotent). Prod 11:35:51Z : 4 créés, relus (titre, pnr, ln_modus). Retour : --wiederherstellen=2026-12-04T11-35-51-962Z.
 - cmp paie prod IDENTIQUE.
 - Fusion InfraGo → Infrago : outil prêt, essais à blanc faits (prod : 41 Schichten sur 6 semaines, dont 30.11–06.12, plus 1 Stammdaten et 3 Akten). Elle n'est PAS jouée : elle touche des Schichten déjà envoyées, et la KW49 est « NE PAS envoyer ». Question posée à la propriétaire.
+
+## Hotfix barre du Ressort Projekte — m3/hotfix-pjband-1204 @ecb654f141 (base 5a569445de) — M3
+- Bug signalé par la propriétaire : une fois un projet ouvert, on peut défiler, mais un clic sur la barre horizontale ne fait plus rien.
+- Cause : ProjekteBereich.jsx:431 publiait la bande à null quand un projet était ouvert, et enteteModell.js:51 ignore null. La bande gardait donc un onWahl périmé (setPjSeg seul, que le détail n'écoute pas).
+- Correctif : la bande est publiée aussi quand un projet est ouvert, et onWahl ferme le projet (setOffenId(null), setAufgeklappt(null), setPjSeg). Reproduit puis corrigé dans Chromium à 1366, 1536 et 1920. Bancs projekte + gemeinsam : 163 fichiers / 1239 tests verts en UTC et en Berlin.
+- Staging 12:07–12:10Z : cmp IDENTIQUE, smoke 0/0. Prod 12:10–12:17Z : carte 1205 INCHANGÉE, cmp IDENTIQUE, 0 erreur.
+- Base prod : ecb654f141.
+- Piège restant, à traiter plus tard : enteteModell.js:51, publier null laisse la bande précédente en place.
