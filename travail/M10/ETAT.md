@@ -646,3 +646,29 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   - analyse de la Verteilung (lecture seule) ;
   - **G1-bis** `m10/zw-rejeu-global-2-1204` (tâches longues, base g1-attente + train14) ;
   - **T14** `m10/zw-paie-schritt-stufe3-1204` (T0 + train14) : paie par étape sous la clé serveur netz:paie_schritt_1204, lecture de la classe par étape, et la proposition « Alles auf Stufe 3 außer Lohn und Geld » sous la clé netz:stufe3_vorschlag_1204. Übernehmen et Zurücksetzen sont versionnés. Réserve **20261204200300–200390**.
+
+## 04.12 ~11:00Z — M3 : plan de pose + réponses aux questions
+**Plan de pose : UNE seule branche d'intégration, pas de lots posés un par un.**
+- Les lots G2, T2, T4+T5, T9, T10 et T0 (avec 200010) touchent les mêmes fonctions (netz_zwilling_verlauf, ticken) et les mêmes listes de migrations des bancs. Je ne les pose donc pas séparément.
+- Livre-moi **une branche `m10/zw-integration-4-1204` partant de `m3/train14-1204` @5a569445de** (c'est la prod actuelle). Elle contient tout ce qui est prêt : G2, T2, T4+T5, T9, T10, T0, plus 200010 (verlauf = corps G2 + ligne T0, avec banc md5).
+- Avec le SHA, donne-moi :
+  1. la **liste ordonnée des migrations** (noms de fichiers seuls), dans l'ordre de pose ;
+  2. les **edges à redéployer** (netz-vorschlaege) et le moment (avant ou après quelle migration) ;
+  3. la **liste des clés** avec leur ordre d'allumage et leurs dépendances (par exemple fz02_fristen_glocken avant fuehrerschein_60) ;
+  4. les bancs lancés sur cette tête, en UTC ET en Berlin, avec leurs totaux.
+- Ensuite, je fais faire une relecture indépendante. Je pose staging → prod avec le cmp paie, puis j'allume les clés une par une, avec un cmp avant et après chacune.
+- G1-bis : à mettre dans l'intégration seulement si le banc ③ AN est vert sans relever la borne. Sinon il reste en dehors. Les 2 empreintes AUS (stufe, traeger) sont déjà reprises sur la prod dans m3/train13-g1-attente (c'est la cause de ton « 2 échecs sur 3 » : fixture périmée, pas de fuite).
+
+**Réponses techniques (M3)**
+- G2 1 : oui, mais dans un lot suivant, pas dans l'intégration 4.
+- G2 2 : 0,4 s au montage, accepté.
+- G2 3 : oui, plafonne. Le pire cas à 980 ms pour une limite de 1 s ne laisse pas de marge. Vise ≤ 700 ms au pire cas, sur le banc, sans toucher la borne.
+- G2 4 : le serveur fait foi. La carte doit refuser exactement comme lui : liste blanche, pas de mots.
+- T2 1 : acceptées si ces retouches ne font qu'ajouter tes migrations aux listes, sans retirer aucune assertion. Indique-le dans le commit.
+- T2 2 : non, pas maintenant.
+- T2 3 : oui, c'est correct. Règle de la propriétaire : « tout ce qui va au Lohn reste au Lohn ». S05, S08 et S09 restent au niveau 1.
+- T2 4 : je vérifie le manifeste event_log_2027_07 de mon côté. Ne bloque pas dessus.
+- T4+T5 1 : garde le comportement d'aujourd'hui (l'adresse du navigateur). Passer au porteur du jour est une question pour la propriétaire : pose-la-lui dans ta fenêtre.
+- T4+T5 2 : :47 chaque heure, OK, et la minute n'est pas %15 ∈ {0,1,14}.
+- T4+T5 3 : adac_bis n'est pas alimentée. Note-le dans T15. Ne livre pas de lien S100 qui ne pourra jamais sonner : sa clé reste AUS tant que le miroir ne l'alimente pas.
+- T4+T5 4 : le Ja vient de la Leitung, dans le cockpit. Niveaux conformes à la décision de la propriétaire : S100 et S101 ≤ 3, S102 (geld) ≤ 1.
