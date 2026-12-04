@@ -219,11 +219,11 @@ function rtKanalAuf(supabase, geaendert) {
   try {
     KANAL = supabase.channel("rechte_rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
-      .subscribe();
+      .subscribe(rtStatus(geaendert));   // M10-B4 (04.12) : le refus du canal se dit (n°342) — fin de fichier
   } catch (e) { console.warn("[rechte] temps réel", e); }
 }
 function rtKanalZu(supabase) {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
-  const k = KANAL; if (!k) return; KANAL = null;
+  const k = KANAL; if (!k) return; KANAL = null; kanalAbsichtlichSchliessen("rechte_rt");   // M10-B4 (04.12) : fermeture voulue, le CLOSED qui suit ne dit rien
   try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
 }
 
@@ -319,3 +319,18 @@ export async function jeKontoBeenden(supabase, { konto, recht }) {
   if (error) throw Object.assign(new Error(error.message || "Recht nicht beendet"), { code: error.code });
   return data;
 }
+
+// ============================================================
+//  M10-B4 · 04.12.2026 — LE CANAL « rechte_rt » DIT SON REFUS (transmis par B5,
+//  B/echtzeit-nav.md ligne 3 ; décision de la propriétaire relayée par M10).
+//  `.subscribe()` était appelé NU : un refus (CHANNEL_ERROR / TIMED_OUT) ne
+//  s'inscrivait ni au registre `kanalZustand` ni à la console — famille n°342,
+//  que les trois autres chemins temps réel lisent déjà. Le statut passe ici par
+//  `kanalStatusLeser("rechte_rt")` (lib/kanalstatus.js, sans import, sans effet
+//  hors registre et console). Aucun droit, aucune lecture ne change.
+//  Banc : src/lib/__tests__/b4-rechte-rt-kanalstatus.test.js.
+// ============================================================
+function rtStatus() {
+  return kanalStatusLeser("rechte_rt");
+}
+import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";   // M10-B4 : import en bas — les lignes du haut sont citées par numéro
