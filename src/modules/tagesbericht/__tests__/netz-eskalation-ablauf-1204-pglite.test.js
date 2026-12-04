@@ -54,24 +54,18 @@ const tabelle = (liste) => q(`insert into public.netz_eskalation_ketten (ablauf_
   select x.a, x.n, x.k, (900 + row_number() over ())::int from jsonb_to_recordset($1::jsonb) x(a text, n int, k jsonb)
   on conflict (ablauf_id, nr) do update set kette = excluded.kette`, [J(liste.map(([a, n, k]) => ({ a, n, k })))]);
 async function imTx(fn) { await db.exec("begin"); try { return await fn(); } finally { await db.exec("rollback"); } }
-/** le juge, compté : renommé et enveloppé DANS la transaction (annulée) ; même verdict */
-async function juge_zaehlen() {
-  await db.exec(`alter function public.netz_reglage_schutz(text, int) rename to netz_reglage_schutz_a1b_banc;
-    create function public.netz_reglage_schutz(p_ablauf text, p_nr int) returns text language plpgsql volatile security definer set search_path = '' as $j$
-    begin
-      perform set_config('a1b.juge', (coalesce(nullif(current_setting('a1b.juge', true), ''), '0')::int + 1)::text, true);
-      return public.netz_reglage_schutz_a1b_banc(p_ablauf, p_nr);
-    end $j$;`);
-}
+/** le juge, compté SANS le toucher (son empreinte md5 est gardée par 201910) : statistiques de fonctions de la transaction */
+const JUGE = "'public.netz_reglage_schutz(text,integer)'::regprocedure";
+const juge_zaehler = async () => Number((await eins(`select coalesce(pg_stat_get_xact_function_calls(${JUGE}), 0)::int n`)).n);
 /** la lecture d'un monde : AVANT (201900) et APRÈS (201910), chacun dans sa transaction annulée ; + appels du juge */
 async function beide(aufbau) {
   const lesen = async (vor) => imTx(async () => {
     if (vor) await db.exec(VOR);
     await aufbau();
-    await juge_zaehlen();
-    await q("select set_config('a1b.juge', '0', true)");
+    await q("set local track_functions = 'pl'");
+    const v0 = await juge_zaehler();
     const r = (await eins("select public.netz_eskalation_ketten()::text r")).r;
-    return { r, juge: Number((await eins("select current_setting('a1b.juge', true) n")).n) };
+    return { r, juge: (await juge_zaehler()) - v0 };
   });
   return { vor: await lesen(true), nach: await lesen(false) };
 }
@@ -92,6 +86,22 @@ const WELTEN = {
   },
   ablauf_umbenannt: async () => { await q("update public.tagesbericht_ablaeufe set name = name || ' (A1b)' where id = $1", [FREI[1]]); await tabelle(FREI.slice(0, 3).map((id) => [id, 0, VOLL])); },
   schutz_erweitert_an: async () => { await schalter({ "netz:schutz_erweitert_1202": "an" }); await nichtFrei(FREI[0]); await tabelle(ALLE.map((id) => [id, 0, VOLL])); },
+  woerter: async () => {   // décision 82 : des mots protégés dans les pas d'Abläufe « frei » (réclassés « frei » sur leurs nouveaux titres)
+    const W = ["Lohn prüfen", "Rechnung an den Kunden", "Steuerung prüfen", "Ferienwohnung buchen", "HU - AU Termin", "Geh@lt melden", "R€chnung", "Urlaub eintragen",
+      "Kaution zurück", "Stundenzettel", "Payroll", "Massenbilanz", "Steuer zahlen", "Wochenplan senden", "Kalibrierung", "Material bestellen", "Werkzeug prüfen", "1ohn", "Vertragen"];
+    let i = 0;
+    for (const id of FREI.slice(0, 3)) {
+      const a = await eins("select schritte from public.tagesbericht_ablaeufe where id = $1", [id]);
+      const neu = a.schritte.map((x) => ({ ...x, titel: W[i++ % W.length] }));
+      await q("update public.tagesbericht_ablaeufe set schritte = $2::jsonb where id = $1", [id, J(neu)]);
+      await frei(id);
+    }
+    await tabelle(FREI.slice(0, 3).map((id) => [id, 0, VOLL]));
+  },
+  schutz_extra: async () => {
+    await q(`update public.netz_motor_einstellungen set werte = werte || jsonb_build_object('schutz_extra', jsonb_build_array($1::text, $2::text)) where id = 1`, [`${FREI[0]}#1`, FREI[1]]);
+    await tabelle(FREI.slice(0, 3).map((id) => [id, 0, VOLL]));
+  },
   ohne_klasse_von: async () => { await db.exec("drop function public.netz_schutz_klasse_von(text, int, text)"); await tabelle(FREI.slice(0, 3).map((id) => [id, 0, VOLL])); },
 };
 
@@ -110,7 +120,14 @@ describe("① le fichier", () => {
     expect(md5(ohneA1b(korpus(MIG, "netz_eskalation_ketten")))).toBe(md5(korpus(VOR, "netz_eskalation_ketten")));
     expect(korpus(MIG, "netz_eskalation_ketten").split("\n").length).toBeGreaterThan(korpus(VOR, "netz_eskalation_ketten").split("\n").length);
     expect(MIG.match(/create or replace function/g)).toHaveLength(1);
-    expect(MIG.replace(/--.*$/gm, "")).not.toMatch(/netz_reglage_schutz\s*\(\s*text|create or replace function public\.netz_reglage_schutz/);   // le juge : lu, jamais redéfini
+    expect(MIG.replace(/--.*$/gm, "")).not.toMatch(/create\s+(or\s+replace\s+)?function\s+public\.netz_reglage_schutz|alter\s+function\s+public\.netz_reglage_schutz/i);   // le juge : lu, jamais redéfini
+    // décision 82 : les empreintes gardées par la lecture = celles des corps du juge (100040) et de la liste de mots (000480) en vigueur
+    const J100040 = korpus(lies("supabase/migrations/20261204100040_netz_reglage_schutz_5.sql"), "netz_reglage_schutz");
+    const W000480 = korpus(lies("supabase/migrations/20261202000480_netz_schutz_erweitert.sql"), "netz_schutz_wortliste");
+    expect(korpus(MIG, "netz_eskalation_ketten")).toContain(`'${md5(J100040)}'`);
+    expect(korpus(MIG, "netz_eskalation_ketten")).toContain(`'${md5(W000480)}'`);
+    expect((await eins("select md5(prosrc) m from pg_proc where oid = 'public.netz_reglage_schutz(text,integer)'::regprocedure")).m).toBe(md5(J100040));
+    expect((await eins("select md5(prosrc) m from pg_proc where oid = 'public.netz_schutz_wortliste(text)'::regprocedure")).m).toBe(md5(W000480));
     const body = async (f) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [f])).s;
     expect(await body("public.netz_eskalation_ketten()")).toBe(korpus(MIG, "netz_eskalation_ketten"));
     expect(await body("public.netz_eskalation_garde(text,integer,jsonb)")).toBe(korpus(VOR, "netz_eskalation_garde"));   // la garde : celle du plafond, inchangée
@@ -151,10 +168,10 @@ describe("② égalité avant / après (md5)", () => {
 });
 
 describe("③ le juge, une fois par Ablauf", () => {
-  it("Abläufe « frei » (pire cas) : autant d'appels qu'avant (chaque étape garde son verdict) ; un Ablauf compté non « frei » : plus aucun appel pour ses étapes", async () => {
+  it("Abläufe « frei » (pire cas) : moins d'appels qu'avant (décision 82 : le « null » prouvé sans le juge, chaque étape garde son verdict) ; un Ablauf compté non « frei » : plus aucun appel pour ses étapes", async () => {
     const frei3 = await beide(WELTEN.pire_frei);
     expect(frei3.vor.juge).toBeGreaterThan(0);
-    expect(frei3.nach.juge).toBe(frei3.vor.juge);
+    expect(frei3.nach.juge).toBeLessThan(frei3.vor.juge);   // décision 82 : le « null » prouvé sans appeler le juge (une lecture de la liste de mots par pas)
     const nk = await beide(WELTEN.nicht_klassiert);
     expect(nk.nach.juge).toBeLessThan(nk.vor.juge);
     const misch = await beide(WELTEN.mischung);
