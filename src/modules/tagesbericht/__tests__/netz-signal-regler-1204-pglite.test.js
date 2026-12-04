@@ -350,10 +350,13 @@ describe("⑦ GLEICHLAUF : le jumeau (signalRegler.js) = le serveur", () => {
     // les gardiens ne lisent pas le réglage (fiche, « Wirkung ») : « alt » = le standard du catalogue, comme eux
     const antwort = { ...(await ANTWORT()), regler: [] };
     const lage = await als("chefin", "select public.netz_signal_regler_lage() r");
-    for (const [signal, soll] of [
+    await ohne(CLE);   // M10-A16 (04.12) intégration 6, décision 45 : les gardiens lisent le réglage SOUS LA CLÉ (201960) — les standards sont leur règle clé AUS ; sous AN, le réglage enregistré plus haut (③④) vaudrait (prouvé par a16-signal-regler-waechter-1204-pglite) (hier : sous AN)
+    const SOLL = [
       [TUEV, await q("select * from public._fz_tuev_soll($1::jsonb, now(), false)", [J(fp)])],
       [FS, await q("select * from public._fz_fs_soll($1::jsonb, $2::jsonb, now())", [J(fp), J(vw)])],
-    ]) {
+    ];   // M10-A16 (04.12) décision 45 (hier : dans le for)
+    await schalter({ [CLE]: "an" });   // M10-A16 (04.12) décision 45
+    for (const [signal, soll] of SOLL) {
       const a = reglerAenderung(E(signal, [90, 30, 7]), antwort);   // « alt » = le standard en vigueur, rejoué par le jumeau
       expect(a.alt, signal).toEqual({ tage: [60, 30, 7], prioritaet: "normal" });
       const r = reglerVergleich(lage, a);

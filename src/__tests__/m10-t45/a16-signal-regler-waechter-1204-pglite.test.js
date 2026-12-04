@@ -22,7 +22,7 @@ const QUELLE = { _fz_tuev_soll: "20261130020000_fuhrpark_tuev_server_tick.sql", 
   _fz_fs_soll: "20261130160100_fuhrpark_fuehrerschein_server_tick.sql", _fz_fs60_soll: "20261204200110_fuhrpark_fuehrerschein_60_server.sql" };
 const SIG = { _fz_tuev_soll: "public._fz_tuev_soll(jsonb,timestamptz,boolean)", _fz_tuev60_soll: "public._fz_tuev60_soll(jsonb,timestamptz)",
   _fz_fs_soll: "public._fz_fs_soll(jsonb,jsonb,timestamptz)", _fz_fs60_soll: "public._fz_fs60_soll(jsonb,jsonb,timestamptz)" };
-const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("\nas $$\n", i) + 7; return s.slice(a, s.indexOf("$$;", a)); };
+const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("\nas $$\n", i) + 6; return s.slice(a, s.indexOf("$$;", a)); };   // le prosrc commence au saut de ligne qui suit « as $$ »
 const CLE = "zwilling:signal_regler_1204";
 const J = "2026-12-04T05:00:00.000Z";
 const TAGE = Array.from({ length: 203 }, (_, i) => i - 2);   // j−2 … j+200
