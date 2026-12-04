@@ -43,6 +43,8 @@ import "../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orak
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { zuschlaegeFuer, netMinutes, ZUSCHLAG_DEF } from "../lohn.js";
+// Le banc veut TZ=Europe/Berlin (sa garde le dit) : les minutes vécues du changement d'heure n'existent qu'à Berlin. Aucun calcul touché. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const SD = { zuschlaege: ZUSCHLAG_DEF };
 const TAUX = 20;
