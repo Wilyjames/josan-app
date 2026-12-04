@@ -1201,3 +1201,14 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Prod : carte INCHANGÉE (1340, 81f14a37390a) ; cmp 9686091ea6 et eee7b72f3d → 131d3536d5 IDENTIQUE ; 0 erreur à +5 min.
 - NOUVELLE BASE PROD : 131d3536d5. Clés ln:projekt_buero_1203, projekte:nachtrag_modell_1203, ln:mail_ms_1203, auth:einladung_ms_1203, projekte:nachtrag_motiv_server_1203 : AUS.
 - Hotfix iOS en cours : 952ebb36ae (lookbehind de NetzSchutzListe, relevé par M13).
+
+## 04.12 04:41–04:57Z — HOTFIX iOS (m3/train-of1-1204 @952ebb36ae)
+- NetzSchutzListe umbrechbar : lookbehind (erreur de syntaxe iOS Safari < 16.4, depuis aace382469 le 02.12, relevé par M13) remplacé par un match équivalent (10 cas).
+- Staging cmp IDENTIQUE, smoke 0/0. Prod 04:56Z : carte INCHANGÉE, cmp 9686091ea6 et 131d3536d5 → 952ebb36ae IDENTIQUE, 0 erreur.
+
+## 04.12 04:57–05:12Z — POSE train2 (m3/train2-1204 @c5cebfb7cc = 952ebb36ae + M9 of1-nummer 1130a33717 + GSMR e28a0cc14d + datumfeld 3985bc5823 + ladewache7 6b5853cf92 + M12 6ba96969d4 + M13 124b157fdf)
+- Revue indépendante : GO avec clés AUS (corrections avant AN dans train3 : zuordnen fire-and-forget, GSMR poste local seul).
+- Fusion M3 : lnw.js (import GSMR + OF-1), banc vertretung (+001200).
+- Migrations 20261204000100_ln_nummer_journal et 20261204001200_ln_mail_dienst : staging 04:57Z, prod 05:02Z.
+- Staging cmp IDENTIQUE, smoke 0/0. Prod : carte INCHANGÉE, cmp 9686091ea6 et 952ebb36ae → c5cebfb7cc IDENTIQUE, 0 erreur à +5 min.
+- NOUVELLE BASE PROD : c5cebfb7cc.
