@@ -101,7 +101,7 @@ describe("② le rejeu (le jumeau, au clic)", () => {
 
 async function offen(repo, sRepo = sRepoMit()) {
   const el = createElement(SchrittSteuerung, { verlauf: VERLAUF, modelle: M, repo, steuerungRepo: sRepo, startOffen: true });
-  let r = zeichnen(el); await ruhe(); r = zeichnen(el);
+  zeichnen(el); await ruhe(); const r = zeichnen(el);
   return { el, r, sRepo };
 }
 
@@ -112,7 +112,7 @@ describe("③ la carte", () => {
     let r = zeichnen(el); await ruhe();
     expect(repo.lesen).not.toHaveBeenCalled();
     knopf(r, "Schritt steuern").props.onClick();
-    r = zeichnen(el); await ruhe(); r = zeichnen(el);
+    zeichnen(el); await ruhe(); r = zeichnen(el);
     expect(repo.lesen).toHaveBeenCalledTimes(1);
     expect(r.allesText()).toMatch(/Version 2 · Reihenfolge · Übernommen · gilt/);
     expect(geste(r, "zuruecksetzen")).not.toBeNull();
@@ -131,7 +131,7 @@ describe("③ la carte", () => {
     expect(repo.pruefen).toHaveBeenCalledWith({ entwurf: { art: "ordnung", ablauf_id: "arbeitsunfall", nr: 1, wert: 2 } });
     expect(repo.anwenden).not.toHaveBeenCalled();
     expect(r.allesText()).toMatch(/Gesten des Netzes, die sich ändern/);
-    await geste(r, "uebernehmen").props.onClick(); r = zeichnen(el); await ruhe(); r = zeichnen(el);
+    await geste(r, "uebernehmen").props.onClick(); zeichnen(el); await ruhe(); r = zeichnen(el);
     expect(repo.anwenden).toHaveBeenCalledTimes(1);
     const arg = repo.anwenden.mock.calls[0][0];
     expect(arg).toMatchObject({ entwurf: { art: "ordnung", ablauf_id: "arbeitsunfall", nr: 1, wert: 2 }, grund: "Reihenfolge testen", stand: 1 });
@@ -168,7 +168,7 @@ describe("③ la carte", () => {
     const m = sRepo.simulationMelden.mock.calls[0][0];
     expect(m).toMatchObject({ werte: { schritt_ende: { "arbeitsunfall#2": { quelle: "glocke:unfall_gemeldet", wenn: "da" } } }, stufen: [], version: 4 });
     expect(m.ergebnis).toMatchObject({ verlauf_stand: VERLAUF.stand, verlauf_tage: 28, art: "ende" });
-    await geste(r, "uebernehmen").props.onClick(); r = zeichnen(el); await ruhe();
+    await geste(r, "uebernehmen").props.onClick(); zeichnen(el); await ruhe();
     expect(sRepo.anwenden).toHaveBeenCalledTimes(1);
     expect(sRepo.anwenden.mock.calls[0][0]).toMatchObject({ simulation: "sim-9", grund: "Ende beobachten", version: 4 });
     expect(repo.anwenden).not.toHaveBeenCalled();
