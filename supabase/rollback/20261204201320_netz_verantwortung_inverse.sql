@@ -5,6 +5,7 @@
 --    trois lignes « -- lot T17 » du moteur) : retirer d'abord ces lignes (l'inverse de la migration qui les a posées), sinon le
 --    moteur appellerait une fonction tombée.
 -- ① netz_eskalation_ketten() reprend le corps de 20261204100050 (lot G2) À L'OCTET (copie exacte ci-dessous, sans la ligne du lot T17) ;
+--    SEULEMENT si le corps en place est encore celui de 201320 (il appelle netz_verantwortung_marken) ; sinon gardé (R1, M10-A16c) ;
 -- ② les fonctions neuves tombent ; les TABLES RESTENT (état et historique « qui, quand, pourquoi » gardés) et se relisent au
 --    re-aller (create table if not exists). Sans les fonctions, aucune ligne de netz_eskalation_verantwortung n'a plus d'effet.
 --    0 DELETE.
@@ -23,6 +24,15 @@ end
 $inv$;
 
 -- ① les chaînes en vigueur, telles que 20261204100050 les pose (le corps d'hier, à l'octet)
+-- M10-A16c (04.12, intégration 6, relecture M40-R2 §15 R1) : réécrit SEULEMENT si le corps en place appelle encore
+-- netz_verantwortung_marken (= le corps de 201320, la ligne du lot T17). Si 20261204201900 / 201910 ont reposé ketten après 201320
+-- et que l'inverse de 201950 l'a rendu à leur corps (sans la ligne T17), ce corps est GARDÉ tel quel (hier : réécrit sans
+-- condition au corps de 100050, ce qui effaçait le plafond 201900 et le jugement par Ablauf 201910 au retrait de T17 seul).
+do $ketten$
+begin
+  if strpos(coalesce((select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.netz_eskalation_ketten()')), ''),
+            'netz_verantwortung_marken(') > 0 then
+    execute $ddl$
 create or replace function public.netz_eskalation_ketten()
 returns jsonb
 language plpgsql
@@ -60,8 +70,12 @@ begin
   return v;
 end;
 $$;
-revoke all on function public.netz_eskalation_ketten() from public, anon, authenticated;
-grant execute on function public.netz_eskalation_ketten() to service_role;
+$ddl$;
+    revoke all on function public.netz_eskalation_ketten() from public, anon, authenticated;
+    grant execute on function public.netz_eskalation_ketten() to service_role;
+  end if;
+end
+$ketten$;
 
 -- ② les fonctions neuves tombent (les tables restent)
 drop function if exists public.netz_verantwortung_zurueck(int, text);

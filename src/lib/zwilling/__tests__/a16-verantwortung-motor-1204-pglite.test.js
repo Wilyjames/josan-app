@@ -97,6 +97,7 @@ describe("③ inverse", () => {
       for (const s of Object.values(SIG)) expect((await eins("select has_function_privilege('authenticated', $1::regprocedure, 'execute') a, has_function_privilege('service_role', $1::regprocedure, 'execute') s", [s])), s).toEqual({ a: false, s: true });
       await db.exec("savepoint s17");
       await db.exec(INV17);   // l'inverse de T17 passe une fois les lignes du moteur retirées
+      expect(await body("netz_eskalation_ketten"), "R1 (M40-R2 §15) : retrait de T17 seul").toBe(VORHER.netz_eskalation_ketten);   // M10-A16c (04.12) : 201950⁻¹ puis 201320⁻¹ → ketten = le corps de 201910 À L'OCTET (201900 / 201910 gardées) (hier : non vérifié)
       await db.exec("rollback to savepoint s17");
       await db.exec(INV);   // rejouable
       await db.exec(MIG);   // re-aller
