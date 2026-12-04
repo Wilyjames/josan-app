@@ -139,6 +139,7 @@ describe("③ la carte (AN, Leitung)", () => {
     expect(JSON.stringify(arg.ergebnis).length).toBeLessThan(4000);
     expect(r.allesText()).toContain(`${REJEU_TEXT.uebernommen} 4.`);
     await geste(r, "zuruecksetzen").props.onClick(); r = await m.neu();
+    expect(r.allesText()).toContain(`${REJEU_TEXT.zurueck} 5.`);
     expect(p.repo.zurueck).toHaveBeenCalledTimes(1);
     expect(p.repo.zurueck.mock.calls[0][0]).toEqual({ version: 3, grund: "Zurückgesetzt (Version 3)" });
   });

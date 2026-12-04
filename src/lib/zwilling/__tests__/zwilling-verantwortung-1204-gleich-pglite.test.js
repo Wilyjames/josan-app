@@ -160,7 +160,7 @@ describe("① clés AN, moteur réel : le palier Leitung va à la fonction respo
     const z = linieEcht(S);
     console.log(`[verantwortung] moteur AN : ${J(z)}`);
     const g = S.gf.length;
-    expect(g).toBeGreaterThan(1);
+    expect(g).toBeGreaterThan(0);   // le monde du banc a une seule personne GF
     expect(werEcht(S)).toEqual({
       "va_fremd#1": [QM],   // la fonction responsable (qm) ≠ la fonction porteuse : son Träger
       "va_selbst#1": [...S.gf].sort(),   // l'étape est portée par la fonction responsable elle-même : la Geschäftsführung
