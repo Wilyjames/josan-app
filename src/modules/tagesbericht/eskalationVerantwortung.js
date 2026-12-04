@@ -127,7 +127,7 @@ export function verantwortungErgebnis(plan, ra, rn) {
   const la = leitungGlocken(ra.aktionen, plan.a.ablaufId); const ln = leitungGlocken(rn.aktionen, plan.a.ablaufId);
   const summe = (m) => Object.values(m).reduce((s, n) => s + n, 0);
   const hinweise = [VERANTWORTUNG_TEXT.nur_erinnern];
-  if (plan.a.schutz !== null) hinweise.push(VERANTWORTUNG_TEXT.schutz_hinweis);
+  // le garde-fou est déjà écrit au-dessus du résultat (« Geschützter Ablauf … ») : pas deux fois (règle 8 du style)
   hinweise.push(VERANTWORTUNG_TEXT.ausschnitt);
   const ergebnis = { ...r.ergebnis, art: VERANTWORTUNG_ART, ablauf_id: plan.a.ablaufId, funktion_alt: plan.a.alt, funktion_neu: plan.a.funktionId,
     leitung_alt: summe(la), leitung_neu: summe(ln) };
