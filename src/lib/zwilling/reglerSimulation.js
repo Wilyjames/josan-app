@@ -134,6 +134,27 @@ export function schwellenVon(verlauf) {
   for (const [k, v] of Object.entries(s)) if (Number.isInteger(v) && v > 0) m.set(k, v);
   return m;
 }
+/** M10 (04.12) lot G2 : les chaînes d'escalade en vigueur, { "ablauf#nr": [{ palier, nach_werktagen }, …] } — verlauf.eskalation,
+ *  que netz_zwilling_verlauf ne rend que sous la clé zwilling:eskalation_1204 AN (20261204100050 ⑧ = netz_eskalation_ketten :
+ *  chaîne de l'étape, sinon de l'Ablauf, garde-fous appliqués). → Map "ablauf#nr" → [{ p: 1–4, wt }] dans l'ordre de la chaîne
+ *  (un palier inconnu est ignoré, comme array_position du moteur rend null) ; ABSENT : null — le jumeau d'hier, à l'octet. */
+export function kettenVon(verlauf) {
+  const s = verlauf ? verlauf.eskalation : undefined;
+  if (!istObj(s)) return null;
+  const m = new Map();
+  for (const [k, v] of Object.entries(s)) {
+    if (!Array.isArray(v)) continue;
+    m.set(k, v.map((e) => ({ p: istObj(e) ? PALIER_NAMEN.indexOf(e.palier) + 1 : 0, wt: istObj(e) && Number.isInteger(e.nach_werktagen) ? e.nach_werktagen : null }))
+      .filter((e) => e.p > 0));
+  }
+  return m;
+}
+/** M10 (04.12) lot G2 : le palier suivant d'une étape selon sa chaîne (ⓕ de netz_motor_ticken, lignes « -- lot G2 ») — le premier
+ *  palier de la chaîne au moins égal à `palier` ; → { p, wt } ou null (chaîne épuisée : plus rien). */
+export function naechsteStufe(kette, palier) {
+  for (const e of kette) if (e.p >= palier) return e;
+  return null;
+}
 /** des chiffres non nuls sous la milliseconde (horodatage PostgreSQL en microsecondes) ? */
 const unterMs = (x) => { const m = typeof x === "string" ? /:\d{2}\.(\d+)/.exec(x) : null; return !!m && /[1-9]/.test(m[1].slice(3)); };
 /** M10 (04.12) lot S-2 : la porte du moteur (20261204100000 ⑥, netz_motor_aktion_anlegen) — le départ automatique (niveau ≥ 2)
@@ -338,6 +359,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const schritt = (a, n) => hist.schritte.get(`${a}#${n}`) || null;
   const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter: stufenSchalter || test });   // M9 (01.12) gleichlauf motor-3 H : en mode test le niveau ne lit pas la clé stufen (netz_motor_stufe p_simulation) (hier : { stufenSchalter })
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
+  const ket = kettenVon(verlauf);   // M10 (04.12) lot G2 : null sans verlauf.eskalation (clé AUS) — hier
 
   // ---- l'état du rejeu
   const steps = new Map();      // clé (ablauf|anlass|nr) → étape
@@ -598,11 +620,15 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       const er = aktionen.filter((a) => a.aktion === "erinnern" && a.vorgangKey === st.key);
       if (er.some((a) => ["vorgeschlagen", "wartet", "eingespruch", "abgelehnt"].includes(a.zustand) || (a.zustand === "simuliert" && a.stufe < 2))) continue;   // R3b/R3d : en attente bloque, Einspruch arrête ; M9 (01.12) gleichlauf motor-3 H : un « würde vorgeschlagen » simulé (niveau 1) bloque (hier : sans)
       const fait = er.filter((a) => ["ausgefuehrt", "kein_empfaenger"].includes(a.zustand) || (a.zustand === "simuliert" && a.stufe >= 2));   // R3b : kein_empfaenger = personne, on monte ; M9 (01.12) gleichlauf motor-3 H : seul un simulé de niveau ≥ 2 est fait (hier : tout simulé)
-      const palier = fait.reduce((m, a) => Math.max(m, a.palier), 0) + 1;
+      let palier = fait.reduce((m, a) => Math.max(m, a.palier), 0) + 1;   // M10 (04.12) lot G2 : let (hier : const)
+      const kette = ket ? ket.get(`${st.ablauf}#${st.nr}`) : undefined;   // M10 (04.12) lot G2 : la chaîne de l'étape (hier : —)
+      const naechste = kette ? naechsteStufe(kette, palier) : null;   // M10 (04.12) lot G2
+      if (kette && !naechste) continue;   // M10 (04.12) lot G2 : chaîne épuisée
+      if (naechste) palier = naechste.p;   // M10 (04.12) lot G2 : un palier absent de la chaîne est sauté
       if (palier > 4) continue;
       const letzt = fait.reduce((m, a) => Math.max(m, a.erledigt ?? a.erstellt), -Infinity);
       if (letzt > -Infinity && berlinTag(letzt) >= heute) continue;
-      const schwelle = zahl(w.paliers && w.paliers[PALIER_NAMEN[palier - 1]]);
+      const schwelle = naechste ? naechste.wt : zahl(w.paliers && w.paliers[PALIER_NAMEN[palier - 1]]);   // M10 (04.12) lot G2 : les jours de la chaîne (hier : w.paliers seul)
       if (schwelle === null || schwelle < 1) continue;
       if (kal.seit(ab, heute) < schwelle) continue;
       if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute)
