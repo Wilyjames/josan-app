@@ -93,7 +93,7 @@ declare
   roh text; nk text; k text; i int; j int; m float8; dehors float8; eff float8;
   soldiert boolean; roh_bestand float8; ausgebucht float8; bestand float8; draussen float8; defekt float8; im_lager float8;
   v_mindest float8; v_name text;
-  v_bew_je jsonb; v_vb_je jsonb; v_zeilen jsonb; abew jsonb;
+  v_bew_je jsonb; v_vb_je jsonb; v_zeilen jsonb; abew jsonb; v_t text; v_mg float8; v_bs jsonb; v_mm jsonb;
 begin
   -- UNE lecture des mouvements, rangés par article (clé = l'artikelId JSON tel quel : 7 ≠ "7", comme !== en JS) :
   -- chaque article ne parcourt que les siens (O(articles + mouvements), jamais articles × mouvements)
@@ -102,6 +102,15 @@ begin
             from jsonb_array_elements(bew) with ordinality z(x, o)
            where jsonb_typeof(x) = 'object' and x ? 'artikelId'
            group by 1) g;
+  -- chaque Baustelle et chaque quantité DISTINCTES lues une fois (clean / normName / mengeZahl) : les mouvements
+  -- répètent les mêmes textes, la règle ne refait pas le même calcul dix mille fois
+  select coalesce(jsonb_object_agg(d.k, jsonb_build_array(d.roh, lower(public._uk_js_clean(d.roh)))), '{}'::jsonb) into v_bs
+    from (select u.k, coalesce(nullif(public._uk_js_clean(public._mat_js_s(u.v)), ''), '—') roh
+            from (select distinct on (k) case when x ? 'baustelle' then (x -> 'baustelle')::text else '~' end k, x -> 'baustelle' v
+                    from jsonb_array_elements(bew) z(x) where jsonb_typeof(x) = 'object' order by 1) u) d;
+  select coalesce(jsonb_object_agg(u.k, to_jsonb(coalesce(public._mat_menge(u.v), 0))), '{}'::jsonb) into v_mm
+    from (select distinct on (k) case when x ? 'menge' then (x -> 'menge')::text else '~' end k, x -> 'menge' v
+            from jsonb_array_elements(bew) z(x) where jsonb_typeof(x) = 'object' order by 1) u;
   -- les lignes Verbrauch (égarées dans bewegungen si l'une existe, sinon le tiroir verbrauch), rangées de même
   select coalesce(jsonb_agg(x order by o), '[]'::jsonb) into egare from jsonb_array_elements(bew) with ordinality z(x, o)
    where jsonb_typeof(x) = 'object' and jsonb_typeof(x -> 'typ') = 'string' and x ->> 'typ' = 'verbrauch';
@@ -117,16 +126,24 @@ begin
     continue when not public._uk_js_wahr(a -> 'id');                                     -- sans id : aucun id stable
     roh_bestand := coalesce(nullif(public._mat_menge(a -> 'bestand'), 'NaN'::float8), 0);
     abew := coalesce(v_bew_je -> ((a -> 'id')::text), '[]'::jsonb);
-    -- les sorties et retours par Baustelle (clé normName, premier texte vu)
+    -- UN passage sur les mouvements de l'article (dans leur ordre) : sorties et retours par Baustelle (clé normName,
+    -- premier texte vu) ET le defekt (le ZUSTAND, hors jambe de départ d'un transfert ; defekt_erledigt le fait sortir)
     je_k := '{}'; je_n := '{}'; je_v := '{}';
+    defekt := 0;
     for b in select x from jsonb_array_elements(abew) with ordinality z(x, o) order by o loop
-      continue when jsonb_typeof(b -> 'typ') = 'string' and b ->> 'typ' in ('verbrauch', 'defekt_erledigt');
-      roh := coalesce(nullif(public._uk_js_clean(public._mat_js_s(b -> 'baustelle')), ''), '—');
-      nk := lower(public._uk_js_clean(roh));
+      v_t := case when jsonb_typeof(b -> 'typ') = 'string' then b ->> 'typ' end;
+      continue when v_t = 'verbrauch';
+      v_mg := (v_mm ->> (case when b ? 'menge' then (b -> 'menge')::text else '~' end))::float8;
+      if v_t = 'defekt_erledigt' then defekt := defekt - v_mg; continue; end if;
+      if v_t in ('rueckgabe', 'schaden') and coalesce(b -> 'zustand' = '"defekt"'::jsonb, false)
+         and not (v_t = 'rueckgabe' and coalesce(b -> 'quelle' = '"transfer"'::jsonb, false)) then
+        defekt := defekt + v_mg;
+      end if;
+      roh := v_bs -> (case when b ? 'baustelle' then (b -> 'baustelle')::text else '~' end) ->> 0;
+      nk := v_bs -> (case when b ? 'baustelle' then (b -> 'baustelle')::text else '~' end) ->> 1;
       i := array_position(je_n, nk);
       if i is null then je_k := je_k || roh; je_n := je_n || nk; je_v := je_v || 0::float8; i := cardinality(je_k); end if;
-      je_v[i] := je_v[i] + (case when jsonb_typeof(b -> 'typ') = 'string' and b ->> 'typ' in ('rueckgabe', 'verlust', 'schaden') then -1 else 1 end)
-                          * coalesce(public._mat_menge(b -> 'menge'), 0);
+      je_v[i] := je_v[i] + (case when v_t in ('rueckgabe', 'verlust', 'schaden') then -1 else 1 end) * v_mg;
     end loop;
     -- le solde Verbrauch d'un consommable renseigné (comme _mat_rg_soll, 20261130194100) ; ce qui sort du compté
     ausgebucht := 0;
@@ -160,18 +177,6 @@ begin
       if public._mat_r2(greatest(0, je_v[j])) > 0 then draussen := draussen + public._mat_r2(greatest(0, je_v[j])); end if;
     end loop;
     draussen := public._mat_r2(draussen);
-    -- defekt : le ZUSTAND, hors jambe de départ d'un transfert ; defekt_erledigt le fait sortir
-    defekt := 0;
-    for b in select x from jsonb_array_elements(abew) with ordinality z(x, o) order by o loop
-      -- coalesce : une clé absente (NULL en SQL) ne doit pas éteindre la condition entière
-      if coalesce(jsonb_typeof(b -> 'typ') = 'string' and b ->> 'typ' in ('rueckgabe', 'schaden'), false)
-         and coalesce(b -> 'zustand' = '"defekt"'::jsonb, false)
-         and not coalesce(b ->> 'typ' = 'rueckgabe' and b -> 'quelle' = '"transfer"'::jsonb, false) then
-        defekt := defekt + coalesce(public._mat_menge(b -> 'menge'), 0);
-      elsif b -> 'typ' = '"defekt_erledigt"'::jsonb then
-        defekt := defekt - coalesce(public._mat_menge(b -> 'menge'), 0);
-      end if;
-    end loop;
     defekt := public._mat_r2(least(greatest(0, defekt), bestand));
     im_lager := public._mat_r2(greatest(0, bestand - draussen - defekt));
     -- Number(verfuegbar) < Number(a.mindest)
