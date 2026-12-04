@@ -45,7 +45,8 @@ describe("T51 W3 · TrackerRegister", () => {
     expect(html).not.toContain('data-wort="storniert"');
     expect(html).toContain('<span class="kf-chip blau">Los 010</span>');
     expect(html).toContain('<span class="kf-chip grau">ohne Los</span>');
-    expect(html).toMatch(/<td class="rot" data-menge-fehlt="1">fehlt<\/td>/);
+    // M11 · PROJEKT-FORMAT-1204 (04.12) : chaque cellule porte son étiquette (data-lbl) pour la forme carte — même contenu
+    expect(html).toMatch(/<td data-lbl="Menge genehmigt" class="rot" data-menge-fehlt="1">fehlt<\/td>/);
     expect(html).toContain(P1);
     expect(html).toContain('title="In Prüfung"'.replace("In Prüfung", "Eingereicht"));
     const src = readFileSync(new URL("../components/TrackerRegister.jsx", import.meta.url), "utf8");   // Wortlaut 459 : JosanWahl, la liste de la maison, ne rend ses options qu'ouverte
@@ -60,6 +61,6 @@ describe("T51 W3 · TrackerRegister", () => {
     const html = renderToStaticMarkup(<TrackerRegister projekt={PROJEKT} an
       nachtraege={[{ id: "h1", nr: "N-020", projektId: PROJEKT.id, status: "erfasst", betreff: "Mehrstunden", betrag: 120, menge: 3 }]} />);
     expect(zeilen(html)).toBe(1);
-    expect(html).toMatch(/<td>—<\/td><td>Mehrstunden<\/td>/);
+    expect(html).toMatch(/<td data-lbl="Position">—<\/td><td data-lbl="Kurztext">Mehrstunden<\/td>/);   // M11 PROJEKT-FORMAT-1204 : data-lbl
   });
 });

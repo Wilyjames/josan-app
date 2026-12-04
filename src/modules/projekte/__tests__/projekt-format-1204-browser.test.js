@@ -7,7 +7,8 @@
 //      en filigrane ; la ligne de champs (Budget … bis) a une seule hauteur ; à 390, une carte par fonction.
 //   ② NACHTRÄGE : le registre n'a aucun défilement horizontal, aucun en-tête coupé, les chiffres à droite ; les filtres
 //      sont au-dessus du détail ; un projet sans Nachtrag montre UN seul état vide, sans en-têtes nus.
-//   ③ aucun débordement horizontal de la page.
+//   ③ LISTE : Baustellen-Register (lignes compactes, chevron, recherche pleine largeur, 2 graisses) ; Preiskatalog
+//      (titre et champ alignés, colonnes centrées) ; partout : aucun débordement horizontal de la page.
 //  Captures : M11_CAPTURES=<dossier> (sinon aucune image écrite).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -34,7 +35,13 @@ afterAll(async () => { if (browser) await browser.close(); if (server) await ser
 
 const TITEL = { "p-t51": "Maßnahme T51 (erfunden)", "p-leer": "Projekt ohne Nachträge (erfunden)" };
 
-async function szene(p, breite, dunkel, messen) {
+const projektOeffnen = async (page, p) => {
+  await page.locator(".kf-item-t, .kf-item b, .kf-liste b", { hasText: TITEL[p] }).filter({ visible: true }).first().click();
+  await page.waitForSelector('[data-anker="projekte.soll"]', { timeout: 30000 });
+};
+const reiter = async (page, label) => { await page.locator("[data-pj-zentrale] button", { hasText: label }).filter({ visible: true }).first().click(); await page.waitForTimeout(250); };
+
+async function szene(p, breite, dunkel, messen, schritte = projektOeffnen) {
   const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e)));
@@ -42,11 +49,10 @@ async function szene(p, breite, dunkel, messen) {
   await page.clock.setFixedTime(JETZT);
   await page.goto(`${basis}${SEITE}?p=${p}&dark=${dunkel ? 1 : 0}`);
   await page.waitForSelector("[data-pj-zentrale]", { timeout: 90000 });
-  await page.getByText(TITEL[p], { exact: false }).first().click();
-  await page.waitForSelector('[data-anker="projekte.soll"]', { timeout: 30000 });
+  await schritte(page, p);
   await page.waitForTimeout(300);
   const m = await page.evaluate(messen);
-  if (BILDER) {
+  if (BILDER && schritte === projektOeffnen) {
     const name = `m11-format-${p}-${breite}-${dunkel ? "dunkel" : "hell"}`;
     for (const [teil, anker] of [["soll", "projekte.soll"], ["nachtraege", "projekte.nachtraege"]])
       await page.locator(`[data-anker="${anker}"]`).locator("xpath=ancestor::section[1]").screenshot({ path: path.join(BILDER, `${name}-${teil}.png`) });
@@ -94,6 +100,8 @@ const ntMessen = () => {
     seite: document.documentElement.scrollWidth - document.documentElement.clientWidth, ueberlauf: breit(sec) };
   if (!reg) return res;
   res.wraps = Math.max(...[...reg.querySelectorAll(".tbl-wrap")].map(breit));
+  res.gewichte = [...new Set([...reg.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().height > 0
+    && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => getComputedStyle(e).fontWeight))];
   const sichtbarTh = [...reg.querySelectorAll("thead th")].filter((t) => t.getBoundingClientRect().width > 0);
   res.gekappt = sichtbarTh.filter((t) => t.scrollWidth > t.clientWidth + 1).map((t) => t.textContent);
   const ue = reg.querySelector("[data-tracker=uebersicht]");
@@ -106,8 +114,77 @@ const ntMessen = () => {
   const filter = reg.querySelector(".pj-reg-filter").getBoundingClientRect(), detail = zt.getBoundingClientRect(), ueb = ue.getBoundingClientRect();
   res.filterOrt = filter.top > ueb.bottom && filter.bottom <= detail.top + 1;
   res.filterHoehen = [...new Set([...reg.querySelectorAll(".pj-reg-filter .inp")].map((e) => Math.round(e.getBoundingClientRect().height)))];
+  const cb = reg.querySelector(".pj-reg-check input").getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(reg.querySelector(".pj-reg-check")); const tx = [...rg.getClientRects()].filter((x) => x.width > 20)[0];
+  res.checkZeile = !!tx && Math.abs((cb.top + cb.bottom) / 2 - (tx.top + tx.bottom) / 2) <= 4;
   return res;
 };
+
+// les graisses VISIBLES d'une carte (texte direct de chaque élément)
+const GRAISSES = `(karte) => [...new Set([...karte.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().height > 0
+  && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => getComputedStyle(e).fontWeight))]`;
+const listeMessen = new Function(`
+  const graisses = ${GRAISSES};
+  const rg = document.querySelector(".pj-rg"), kat = document.querySelector(".pj-kat");
+  const res = { seite: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  if (rg && rg.getBoundingClientRect().height > 0) {
+    const koepfe = [...rg.querySelectorAll(".pj-rg-kopf")];
+    const chev = rg.querySelector(".pj-rg-chev").getBoundingClientRect();
+    const suche = rg.querySelector(".pj-rg-suche .inp").getBoundingClientRect(), liste = rg.querySelector(".pj-rg-liste").getBoundingClientRect();
+    const zu = koepfe.filter((k) => k.getAttribute("aria-expanded") === "false").map((k) => k.closest(".pj-rg-gruppe").getBoundingClientRect().height);
+    res.rg = { gruppen: koepfe.length, hoeheMax: Math.max(...zu), chev: Math.round(chev.width), suche: Math.round(suche.width), liste: Math.round(liste.width),
+      gewichte: graisses(rg), zahlFarbe: getComputedStyle(rg.querySelector(".pj-rg-zahl")).color, nameFarbe: getComputedStyle(rg.querySelector(".pj-rg-name")).color,
+      ueberlauf: Math.max(0, ...[...rg.querySelectorAll(".table-scroll")].map((e) => e.scrollWidth - e.clientWidth)) };
+  }
+  if (kat && kat.getBoundingClientRect().height > 0) {
+    const titel = kat.querySelector(".kf-item-h").getBoundingClientRect(), feld = kat.querySelector(".pj-kat-kunde").getBoundingClientRect();
+    const spalten = [...kat.querySelectorAll(".pj-sm-spalte[data-fn]")];
+    const abw = spalten.map((sp) => { const k = sp.querySelector(".pj-sm-kopf").getBoundingClientRect(), i = sp.querySelector("input").getBoundingClientRect(); return Math.abs((k.left + k.right) / 2 - (i.left + i.right) / 2); });
+    res.kat = { linksAbw: Math.abs(titel.left - feld.left), feldUnterTitel: feld.top >= titel.bottom - 1, spalten: spalten.length,
+      legende: getComputedStyle(kat.querySelector(".pj-sm-legende")).display !== "none", kopfMitte: Math.max(0, ...abw),
+      hoehen: [...new Set(spalten.map((sp) => Math.round(sp.querySelector("input").getBoundingClientRect().height)))], gewichte: graisses(kat),
+      ueberlauf: kat.scrollWidth - kat.clientWidth };
+  }
+  return res;`);
+const registerZeigen = async (page) => {
+  await reiter(page, "Baustellen-Register");
+  await page.locator('.pj-rg-kopf', { hasText: "Kunde FW (erfunden)" }).first().click();
+};
+const katalogZeigen = async (page) => {
+  await reiter(page, "Preiskatalog");
+  await page.locator(".pj-kat-kunde input").fill("Kunde X (erfunden)");
+};
+
+for (const dunkel of [false, true]) {
+  const th = dunkel ? "sombre" : "clair";
+  describe(`③ LISTE (${th})`, () => {
+    for (const breite of [1280, 390]) {
+      it(`${breite} : Baustellen-Register compact — lignes ≤ 52 px, chevron lisible, recherche pleine largeur, 2 graisses, compteurs discrets`, async () => {
+        const m = await szene("p-t51", breite, dunkel, listeMessen, registerZeigen);
+        expect(m.fehler).toEqual([]);
+        expect(m.rg.gruppen).toBeGreaterThanOrEqual(5);
+        expect(m.rg.hoeheMax, "une ligne de groupe repliée : hauteur normale (avant : ~60-75 px)").toBeLessThanOrEqual(breite === 390 ? 64 : 52);
+        expect(m.rg.chev, "le chevron a une taille normale").toBeGreaterThanOrEqual(7);
+        expect(m.rg.suche, "la recherche en pleine largeur").toBe(m.rg.liste);
+        expect(m.rg.gewichte.length, `au plus 2 graisses : ${m.rg.gewichte}`).toBeLessThanOrEqual(2);
+        expect(m.rg.zahlFarbe, "les compteurs en couleur discrète, pas celle du nom").not.toBe(m.rg.nameFarbe);
+        expect(m.rg.ueberlauf, "le détail d'un Kunde ne défile pas").toBeLessThanOrEqual(0);
+        expect(m.seite).toBeLessThanOrEqual(0);
+      }, 120000);
+      it(`${breite} : Preiskatalog — titre et champ alignés, colonnes centrées, 44 px, 2 graisses`, async () => {
+        const m = await szene("p-t51", breite, dunkel, listeMessen, katalogZeigen);
+        expect(m.fehler).toEqual([]);
+        expect(m.kat.linksAbw, "le champ Kunde aligné sur le titre").toBeLessThanOrEqual(1);
+        expect(m.kat.feldUnterTitel).toBe(true);
+        expect(m.kat.spalten).toBeGreaterThanOrEqual(10);
+        if (breite === 1280) { expect(m.kat.legende).toBe(true); expect(m.kat.kopfMitte, "en-tête centré au-dessus de sa case").toBeLessThanOrEqual(1); }
+        expect(m.kat.hoehen).toEqual([44]);
+        expect(m.kat.gewichte.length, `au plus 2 graisses : ${m.kat.gewichte}`).toBeLessThanOrEqual(2);
+        expect(m.kat.ueberlauf).toBeLessThanOrEqual(0);
+        expect(m.seite).toBeLessThanOrEqual(0);
+      }, 120000);
+    }
+  });
+}
 
 for (const dunkel of [false, true]) {
   const th = dunkel ? "sombre" : "clair";
@@ -154,6 +231,8 @@ for (const dunkel of [false, true]) {
         else expect(m.karteEtikett, "détail en cartes : chaque valeur porte son étiquette").toBe('"NT-Nr."');
         expect(m.filterOrt, "les filtres entre la synthèse et le détail, collés au détail").toBe(true);
         expect(m.filterHoehen).toEqual([44]);
+        expect(m.checkZeile, "la case « stornierte zeigen » sur la ligne de son libellé").toBe(true);
+        expect(m.gewichte.length, `registre : au plus 2 graisses (${m.gewichte})`).toBeLessThanOrEqual(2);
         expect(m.ueberlauf).toBeLessThanOrEqual(0);
         expect(m.seite).toBeLessThanOrEqual(0);
       }, 120000);

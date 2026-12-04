@@ -15,7 +15,8 @@ export const PROJEKT_FORMAT_CSS = `
 .sec .fgrid.pj-soll-felder{align-items:end}
 .sec .fgrid.pj-soll-felder .inp,.sec .fgrid.pj-soll-felder .datum-feld{height:44px;min-height:44px;box-sizing:border-box}
 .sec .fgrid.pj-soll-felder .datum-feld>input{height:100%}
-@media(min-width:1100px){.sec .fgrid.pj-soll-felder{grid-template-columns:repeat(6,minmax(0,1fr))}.sec .fgrid.pj-soll-felder>.f2{grid-column:span 2}}
+.sec .fgrid.pj-soll-felder .datum-feld{width:100%;max-width:none}
+@media(min-width:900px){.sec .fgrid.pj-soll-felder{grid-template-columns:repeat(4,minmax(0,1fr))}.sec .fgrid.pj-soll-felder>.f2{grid-column:span 2}}
 
 /* ① SOLL : la grille par fonction */
 .pj-sm{container-type:inline-size;margin-top:var(--sp-3)}
@@ -40,6 +41,7 @@ export const PROJEKT_FORMAT_CSS = `
 
 /* ② Nachträge — Register */
 .kf-item.pj-reg{container-type:inline-size}
+.kf-lt .kf-item.pj-reg>b.kf-item-t,.sec .kf-item.pj-reg>b.kf-item-t{font-weight:600}
 .pj-reg-teil{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3);min-width:0}
 .pj-reg-u{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 .pj-reg-filter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2) var(--sp-3)}
@@ -65,7 +67,7 @@ export const PROJEKT_FORMAT_CSS = `
  .kf-item.pj-reg [data-tracker=zeilen] td,.kf-item.pj-reg [data-tracker=zeilen] td:nth-child(n){display:flex;flex-direction:column;gap:2px;min-width:0;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
  .pj-reg [data-tracker=zeilen] td::before{content:attr(data-lbl);font-size:var(--fs-xs);color:var(--tx-muted)}
  .pj-reg [data-tracker=zeilen] td:empty{display:none}
- .kf-item.pj-reg [data-tracker=zeilen] tr td{background:none}
+ :root .kf-item.pj-reg [data-tracker=zeilen] tbody tr:nth-child(n) td{background:transparent}
  .pj-reg [data-tracker=zeilen] td:first-child{grid-column:1/-1}
  .pj-reg [data-tracker=zeilen] td:first-child::before{content:none}
  .pj-reg [data-tracker=zeilen] td:first-child .kf-chip{align-self:flex-start}
@@ -82,7 +84,45 @@ export const PROJEKT_FORMAT_CSS = `
  .pj-reg [data-tracker=uebersicht] td::before{content:attr(data-lbl);text-align:left;font-size:var(--fs-xs);color:var(--tx-muted)}
  .pj-reg [data-tracker=uebersicht] td:first-child{display:block;text-align:left;font-weight:600}
  .pj-reg [data-tracker=uebersicht] td:first-child::before{content:none}
- .kf-item.pj-reg [data-tracker=uebersicht] tr td{background:none}
+ :root .kf-item.pj-reg [data-tracker=uebersicht] tbody tr:nth-child(n) td{background:transparent}
  .pj-reg-filter>.lbl{flex:1 1 140px}
+}
+
+/* ③ LISTE (04.12, cahier M3) : la note au-dessus des puces, sans encadré */
+.pj-notiz{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
+.pj-notiz>svg{flex:0 0 auto}
+.kf-lt-akt.pj-vorschlaege{margin-top:var(--sp-2)}
+/* ③ Baustellen-Register : recherche pleine largeur, lignes repliables compactes */
+.kf-item.pj-rg{gap:0}
+.pj-rg-suche{display:block;margin-top:var(--sp-3)}
+.pj-rg-suche .inp{display:block;width:100%;max-width:none;min-height:44px;box-sizing:border-box}
+.pj-rg-liste{display:flex;flex-direction:column;margin-top:var(--sp-3);border-top:1px solid var(--linie)}
+.pj-rg-gruppe{border-bottom:1px solid var(--linie)}
+.pj-rg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);width:100%;min-height:44px;margin:0;padding:var(--sp-2) var(--sp-2);box-sizing:border-box;background:none;border:0;border-radius:8px;cursor:pointer;text-align:left;font:inherit;color:var(--tx-body)}
+.pj-rg-kopf:hover{background:var(--grund)}
+.pj-rg-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px}
+.pj-rg-chev{flex:0 0 auto;width:7px;height:7px;margin:0 var(--sp-1) 0 2px;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(-45deg);transition:transform var(--tr)}
+.pj-rg-kopf[aria-expanded=true] .pj-rg-chev{transform:rotate(45deg)}
+.pj-rg-name{min-width:0;font-size:var(--fs-md);font-weight:600;color:var(--tx-body);overflow-wrap:anywhere}
+.pj-rg-zahl{margin-left:auto;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pj-rg-tabelle{margin:0 0 var(--sp-3)}
+/* ③ Preiskatalog : titre, puis le champ Kunde aligné dessous, puis une colonne par fonction (la grille SOLL) */
+.pj-kat-kunde{display:flex;flex-direction:column;gap:var(--sp-1);max-width:320px;margin-top:var(--sp-3)}
+.pj-kat-kunde>.lbl{margin:0;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted)}
+.pj-kat-kunde .inp{display:block;width:100%;max-width:none;min-height:44px;box-sizing:border-box}
+.pj-kat-raster .pj-sm-spalte{grid-template-rows:28px 44px}
+.kf-item.pj-kat{gap:0}
+/* ③ en-tête des deux cartes : icône et titre sur une ligne ; au plus deux graisses par carte (600 / 400) */
+.kf-item.pj-rg>.kf-item-h,.kf-item.pj-kat>.kf-item-h{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--sp-2)}
+.kf-item.pj-rg>.kf-item-h>svg,.kf-item.pj-kat>.kf-item-h>svg{flex:0 0 auto;color:var(--tx-muted)}
+.kf-lt .kf-item.pj-rg>.kf-item-h>b.kf-item-t,.kf-lt .kf-item.pj-kat>.kf-item-h>b.kf-item-t{min-width:0;font-weight:600}
+.kf-lt .kf-item.pj-rg .pj-rg-tabelle .tbl.tbl-karten td.b,.kf-lt .kf-item.pj-rg .pj-rg-tabelle .tbl.tbl-karten td.b:first-child{font-weight:600}
+.pj-rg-suche .inp::placeholder{font-size:var(--fs-sm)}
+@container (max-width:819px){
+ .pj-kat-raster .pj-sm-raster{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}
+ .pj-kat-raster .pj-sm-spalte{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3)}
+ .pj-kat-raster .pj-sm-kopf{padding:0;border:0}
+ .pj-kat-raster .pj-sm-zelle{display:block;flex:0 0 72px}
+ .pj-kat-raster .pj-sm-mlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
 `;

@@ -24,6 +24,10 @@ for (const tracker of [false, true]) for (const flagge of [false, true]) {
   FAELLE.push([`lv t=${tracker} f=${flagge} antrag`, tracker, () => lv(projekt(), { antragStart: "los_011" })]);
   FAELLE.push([`register t=${tracker} f=${flagge}`, tracker, () => renderToStaticMarkup(<TrackerRegister projekt={projekt()} nachtraege={register()} />)]);
 }
+// 04.12.2026 · PROJEKT-FORMAT-1204 (hotfix de MISE EN FORME demandé par M3, propriétaire) : le registre du Tracker
+// (TrackerRegister) change de forme — étiquettes data-lbl, sous-titres, barre de filtres — sans un chiffre de plus ni de
+// moins (t51-w3-register vert) ; ses 4 empreintes « register » sont regelées sur la branche m11/projekt-format-1204. Les
+// 32 rendus de LvLosePanel (clé du modèle ÉTEINTE) restent ceux de la prod @75379f8d45, à l'octet.
 const BASE = {
   "lv t=false f=false cockpit": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=false alarm": "3336b1577a95f4429ebd7da50b4d5894",
@@ -33,7 +37,7 @@ const BASE = {
   "lv t=false f=false los:los_010": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=false los:los_013": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=false antrag": "3336b1577a95f4429ebd7da50b4d5894",
-  "register t=false f=false": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "register t=false f=false": "d88bc08330167afad22b977925a36045",
   "lv t=false f=true cockpit": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=true alarm": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=true lose": "3336b1577a95f4429ebd7da50b4d5894",
@@ -42,7 +46,7 @@ const BASE = {
   "lv t=false f=true los:los_010": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=true los:los_013": "3336b1577a95f4429ebd7da50b4d5894",
   "lv t=false f=true antrag": "3336b1577a95f4429ebd7da50b4d5894",
-  "register t=false f=true": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "register t=false f=true": "d88bc08330167afad22b977925a36045",
   "lv t=true f=false cockpit": "e3648ae9378dfbbb1e790f10d408681f",
   "lv t=true f=false alarm": "16bf2887770633329c3bdd0b000e711a",
   "lv t=true f=false lose": "29b7af331df90a9dc4dd9b8ad6775a6b",
@@ -51,7 +55,7 @@ const BASE = {
   "lv t=true f=false los:los_010": "caa6070eedb3110440416989c15ac965",
   "lv t=true f=false los:los_013": "777668d1427796254404efcaf6afb867",
   "lv t=true f=false antrag": "9773830e49f56c2fbce240306983dbd1",
-  "register t=true f=false": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "register t=true f=false": "d88bc08330167afad22b977925a36045",
   "lv t=true f=true cockpit": "e3648ae9378dfbbb1e790f10d408681f",
   "lv t=true f=true alarm": "16bf2887770633329c3bdd0b000e711a",
   "lv t=true f=true lose": "29b7af331df90a9dc4dd9b8ad6775a6b",
@@ -60,7 +64,7 @@ const BASE = {
   "lv t=true f=true los:los_010": "caa6070eedb3110440416989c15ac965",
   "lv t=true f=true los:los_013": "777668d1427796254404efcaf6afb867",
   "lv t=true f=true antrag": "9773830e49f56c2fbce240306983dbd1",
-  "register t=true f=true": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "register t=true f=true": "d88bc08330167afad22b977925a36045",
 };
 // Horloge figée au jour où BASE fut gelé (03.12.2026) : le rendu « antrag » porte la date du jour — sans elle, le banc
 // rougit chaque nouveau jour sans qu'aucun octet de code ne change (constaté le 04.12 : prod @e379d421f4 et branche identiques 36/36).

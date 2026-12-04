@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */
 import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */;
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -525,7 +525,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && setOffenId(p.id)}>
                 <div className="kf-item-h">
-                  <span aria-hidden="true">📁</span>
+                  <LinienIcon name="baustelle" size={18} />
                   <b className="kf-item-t">{p.titel || p.pnr || "—"}</b>
                   {p.kunde && <span className="kf-chip blau">{p.kunde}</span>}
                   {p.pnr && <span className="kf-chip grau">📋 {p.pnr}</span>}
@@ -562,99 +562,99 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               son refus est pire qu'un bouton absent (décision du 09.08). Les
               Vorschläge du même Kunde, plus bas (l.744), se cachaient déjà
               ainsi : la même porte prend la même forme. */}
+          {/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (hotfix, cahier M3 DESIGN-PROJEKTE-LN-1204) — la LISTE : les puces « + A-Nr … »
+              sous une note discrète (plus d'encadré en pointillés) ; le Baustellen-Register en lignes repliables compactes
+              (chevron, nom en une graisse, compteurs discrets), la recherche en pleine largeur au-dessus, le détail d'un Kunde
+              en tableau qui devient des cartes étiquetées (data-lbl) sous 620 px ; le Preiskatalog en carte propre (titre,
+              champ Kunde aligné dessous, une colonne par fonction comme la grille SOLL). Icônes du design system, plus
+              d'emoji. Mise en forme SEULE : mêmes données, mêmes gestes, mêmes écritures. Feuille : styles/projektFormat.js.
+              (17.09.2026 : les vignettes ne se rendent qu'avec le droit — un bouton qui ne dit pas son refus est pire
+              qu'un bouton absent ; `.kf-lt-akt` = la rangée de boutons de la maison, 44 px sous 640.) */}
           {darfProjekt && vorschlaege.length > 0 && <>
-            <div className="hint pj-abstand" data-pj-teil="register">💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
-            {/* `.kf-lt-akt` EST la rangée de boutons de la maison — même
-                gouttière, même retour à la ligne, et la loi du pouce (44 px)
-                en dessous de 640 (styles.js:2930). */}
-            <div className="kf-lt-akt pj-abstand" data-pj-teil="register">
+            <div className="pj-notiz pj-abstand" data-pj-teil="register"><LinienIcon name="link" size={16} /><span>{tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</span></div>
+            <div className="kf-lt-akt pj-vorschlaege" data-pj-teil="register">
               {vorschlaege.slice(0, 8).map((v, i) => (
                 <button key={i} className="btn-ghost sm" onClick={() => anlegen(v)}>
                   ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
             </div>
           </>}
-          {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan,
-              classées Kunde → Projekt-Nr → A-Nummer (+ Share-ID/SAP).
-              Compact : un Kunde se déplie, la recherche traverse tout. */}
-          <div className="kf-item pj-abstand" data-pj-teil="register">
+          {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan, classées Kunde → Projekt-Nr → A-Nummer
+              (+ Share-ID/SAP). Compact : un Kunde se déplie, la recherche traverse tout. */}
+          <div className="kf-item pj-abstand pj-rg" data-pj-teil="register">
             <div className="kf-item-h">
-              <span aria-hidden="true">🗂</span>
+              <LinienIcon name="liste" size={18} />
               <b className="kf-item-t">{tt("Baustellen-Register — nach Kunde, Projekt-Nr, A-Nummer, SAP")}</b>
-              <span className="grow" />
-              <input className="inp w-kurz no-print" value={registerSuche}
-                placeholder={tt("Suchen: Kunde, Baustelle, Nummer …")}
-                onChange={(e) => setRegisterSuche(e.target.value)} />
             </div>
+            <label className="pj-rg-suche no-print"><span className="pj-sm-mlbl">{tt("Suchen")}</span>
+              <input className="inp" type="search" value={registerSuche}
+                placeholder={tt("Suchen: Kunde, Baustelle, Nummer …")}
+                onChange={(e) => setRegisterSuche(e.target.value)} /></label>
             {!registerGefiltert.length &&
               <div className="hint">{tt("Nichts gefunden — das Register füllt sich aus dem Wochenplan (Kunde + Nummern im Kasten).")}</div>}
-            {registerGefiltert.map((g) => {
+            {!!registerGefiltert.length && <div className="pj-rg-liste">{registerGefiltert.map((g) => {
               const offen = registerKunde === g.kunde || !!registerSuche.trim();
               return (
-                <div key={g.kunde} className="kf-liste pj-abstand">
-                  <button className="linkbtn" onClick={() => setRegisterKunde(offen ? null : g.kunde)}>
-                    {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {zw(g.eintraege.length, "Baustelle", "Baustellen")} · {zw(g.eintraege.reduce((s, e) => s + e.schichten, 0), "Schicht", "Schichten")}
+                <div key={g.kunde} className="pj-rg-gruppe" data-offen={offen ? "1" : undefined}>
+                  <button type="button" className="pj-rg-kopf" aria-expanded={offen} onClick={() => setRegisterKunde(offen ? null : g.kunde)}>
+                    <span className="pj-rg-chev" aria-hidden="true" /><span className="pj-rg-name">{g.kunde}</span>
+                    <span className="pj-rg-zahl">{zw(g.eintraege.length, "Baustelle", "Baustellen")} · {zw(g.eintraege.reduce((s, e) => s + e.schichten, 0), "Schicht", "Schichten")}</span>
                   </button>
-                  {offen && <div className="table-scroll pj-abstand">
-                    <table className="tbl"><thead><tr>
+                  {offen && <div className="table-scroll tbl-karten pj-rg-tabelle">
+                    <table className="tbl tbl-karten"><thead><tr>
                       <th>{tt("Baustelle")}</th><th>{tt("Projekt-Nr.")}</th><th>{tt("A-Nr.")}</th>
                       <th className="abw-md">{tt("Share-ID")}</th><th className="abw-md">{tt("SAP")}</th>
                       <th className="r">{tt("Schichten")}</th><th>{tt("Wochen")}</th>
                     </tr></thead><tbody>
                       {g.eintraege.map((e, i) => (
                         <tr key={i}>
-                          {/* n°111 : UNE ligne par chantier réel — le nom le plus
-                              fréquent porte la ligne, les variantes en infobulle. */}
-                          <td className="b" title={(e.namen || []).length > 1 ? (e.namen || []).join(" · ") : undefined}>
+                          {/* n°111 : UNE ligne par chantier réel — le nom le plus fréquent porte la ligne, les variantes en infobulle. */}
+                          <td className="b" data-lbl={tt("Baustelle")} title={(e.namen || []).length > 1 ? (e.namen || []).join(" · ") : undefined}>
                             {e.baustelle}{(e.namen || []).length > 1 ? <span className="fns"> +{e.namen.length - 1}</span> : null}</td>
-                          <td>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">📋 {p}</span>) : "—"}</td>
-                          <td className="tnum">{(e.anrs || []).join(", ") || "—"}</td>
-                          <td className="abw-md">{(e.shareIds || []).join(", ") || "—"}</td>
-                          <td className="abw-md">{(e.saps || []).join(", ") || "—"}</td>
-                          <td className="r tnum">{e.schichten}</td>
-                          <td className="fns">{e.wochen.length <= 2 ? e.wochen.join(", ") : `${e.wochen[0]} → ${e.wochen[e.wochen.length - 1]} (${e.wochen.length})`}</td>
+                          <td data-lbl={tt("Projekt-Nr.")}>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">📋 {p}</span>) : "—"}</td>
+                          <td className="tnum" data-lbl={tt("A-Nr.")}>{(e.anrs || []).join(", ") || "—"}</td>
+                          <td className="abw-md" data-lbl={tt("Share-ID")}>{(e.shareIds || []).join(", ") || "—"}</td>
+                          <td className="abw-md" data-lbl={tt("SAP")}>{(e.saps || []).join(", ") || "—"}</td>
+                          <td className="r tnum" data-lbl={tt("Schichten")}>{e.schichten}</td>
+                          <td className="fns" data-lbl={tt("Wochen")}>{e.wochen.length <= 2 ? e.wochen.join(", ") : `${e.wochen[0]} → ${e.wochen[e.wochen.length - 1]} (${e.wochen.length})`}</td>
                         </tr>))}
                     </tbody></table>
                   </div>}
                 </div>);
-            })}
+            })}</div>}
           </div>
 
           {/* Le catalogue de prix PAR KUNDE — le défaut de chaque projet. */}
-          {/* 14.10.2026, ANC3 — `pm-projekt-bearbeiten` (12 cit.) : le bandeau de
-              correction d'un projet, avec son champ « Kunde wählen/tippen … ».
-              Le catalogue de prix qu'il coiffe EST ancré (`projekte.preiskatalog.`,
-              une ancre construite par poste) ; le bandeau, lui, ne l'était pas. */}
-          <div className="kf-item no-print pj-abstand" data-pj-teil="katalog" data-anker="pm-projekt-bearbeiten">
+          {/* 14.10.2026, ANC3 — `pm-projekt-bearbeiten` (12 cit.) : le bandeau de correction d'un projet, avec son champ
+              « Kunde wählen/tippen … ». Le catalogue de prix qu'il coiffe EST ancré (`projekte.preiskatalog.`, une ancre
+              construite par poste) ; le bandeau, lui, ne l'était pas. */}
+          <div className="kf-item no-print pj-abstand pj-kat" data-pj-teil="katalog" data-anker="pm-projekt-bearbeiten">
             <div className="kf-item-h">
-              <span aria-hidden="true">💶</span>
+              <LinienIcon name="euro" size={18} />
               <b className="kf-item-t">{tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
-              <span className="grow" />
-              <input className="inp w-kurz" list="pj-kunden" placeholder={tt("Kunde wählen/tippen …")}
-                value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} />
             </div>
-            {katalogKunde && <div className="table-scroll tarif-matrix pj-abstand">
-              <table className="tbl"><thead><tr>{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
+            <label className="pj-kat-kunde"><span className="lbl">{tt("Kunde")}</span>
+              <input className="inp w-kurz" list="pj-kunden" placeholder={tt("Kunde wählen/tippen …")}
+                value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} /></label>
+            {katalogKunde && <div className="pj-sm pj-kat-raster"><div className="pj-sm-raster" role="group" aria-label={tt("Preiskatalog je Kunde (€/h Verkauf)")}>
                 {/* ============================================================
                     17.09.2026 — LE CATALOGUE S'ÉCRIVAIT À CHAQUE FRAPPE.
-                    Le champ était contrôlé et appelait `katalogSetzen` sur
-                    `onChange` : taper « 48.5 » posait QUATRE prix de vente
+                    Le champ était contrôlé et appelait `katalogSetzen` sur `onChange` : taper « 48.5 » posait QUATRE prix de vente
                     successifs — « 4 », « 48 », « 48. », « 48.5 » — et quatre
                     lignes `katalog_preis` au Verlauf. Trois de ces prix sont
-                    faux, et ce catalogue est le DÉFAUT de tout projet du
-                    Kunde : entre deux frappes, un candidat Nachtrag pouvait
+                    faux, et ce catalogue est le DÉFAUT de tout projet du Kunde : entre deux frappes, un candidat Nachtrag pouvait
                     se chiffrer à 4 €/h. Les voisins de cet écran (Budget,
-                    Soll, Preis, Ist) écrivent au `blur` depuis toujours ;
-                    la même saisie prend la même forme. La clef porte le Kunde :
+                    Soll, Preis, Ist) écrivent au `blur` depuis toujours ; la même saisie prend la même forme. La clef porte le Kunde :
                     changer de client doit remonter des champs neufs, sinon
                     un champ non contrôlé garderait le prix du précédent.
                    ============================================================ */}
-                <tbody><tr>{CODES.map((c) => (
-                  <td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><TarifFeld className="inp cell w-betrag"
-                    defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfProjekt}
+                <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Preis €/h")}</span></div>
+                {CODES.map((c) => (
+                  <div key={katalogKunde.trim() + "|" + c} className="pj-sm-spalte" data-fn={c} data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><span className="pj-sm-kopf">{c}</span>
+                    <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/h")}</span><TarifFeld className="inp cell w-betrag" aria-label={`${c} · ${tt("Preis €/h")}`}
+                    defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} disabled={!darfProjekt}
                     onBlur={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
-                      .catch((err) => toast && toast(err.message, "err"))} /></td>))}
-                </tr></tbody></table>
-            </div>}
+                      .catch((err) => toast && toast(err.message, "err"))} /></label></div>))}
+            </div></div>}
           </div>
         </div>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{/* M12 (03.12) OF-2 */}
       </section>
