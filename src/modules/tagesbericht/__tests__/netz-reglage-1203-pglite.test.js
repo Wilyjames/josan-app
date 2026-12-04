@@ -61,6 +61,14 @@ beforeAll(async () => {
   await q(`insert into public.tagesbericht_themen (id, funktion_id, titel, position, gueltig_ab) values ($1, $2, 'Aufgabe', 1, '2026-01-01')`, [AUFGABE, m.schritte[1].funktion_id]);
   const s = m.schritte.map((x) => (x.nr === 2 ? { ...x, aufgabe_id: AUFGABE } : x));
   await q("update public.tagesbericht_ablaeufe set schritte = $2::jsonb where id = $1", [A, J(s)]);
+  // M14 (04.12) F1-ter (20261204100030, LISTE BLANCHE) : seul un pas classé « frei » (Ablauf ET pas) se déplace — les Abläufe
+  // neutres du volume sont classés « frei » ici, comme la Leitung le fait (netz_schutz_einstufen) ; Lohn / Geld restent refusés
+  await q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck)
+    select 'ablauf', a.id, 'frei', 'Banc 1203', md5(a.name) from public.tagesbericht_ablaeufe a where a.id ~ '^ablauf_[0-9]+$'
+    union all
+    select 'schritt', a.id || '#' || (x ->> 'nr'), 'frei', 'Banc 1203', md5((x ->> 'funktion_id') || '|' || (x ->> 'titel'))
+      from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) x where a.id ~ '^ablauf_[0-9]+$'
+    on conflict (art, element) do update set kategorie = 'frei', fingerabdruck = excluded.fingerabdruck`);
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });
 

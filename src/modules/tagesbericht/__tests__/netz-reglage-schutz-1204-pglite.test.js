@@ -78,9 +78,9 @@ const zeit = async (k, sql, p) => { const t = performance.now(); const r = await
 const fp = (s) => `md5('${s.replace(/'/g, "''")}')`;
 
 beforeAll(async () => {
-  // M14 (04.12) : le monde SANS 20261204100020 (F1-bis redéfinit netz_reglage_schutz) — ce banc juge 100010 telle quelle ;
+  // M14 (04.12) : le monde SANS 20261204100020 / 100030 (F1-bis / F1-ter redéfinissent netz_reglage_schutz) — ce banc juge 100010 telle quelle ;
   // 100020 a son banc : netz-reglage-schutz-3-1204-pglite.test.js
-  db = await weltAufbauen({ ohne: ["20261204100020_netz_reglage_schutz_3.sql"] });
+  db = await weltAufbauen({ ohne: ["20261204100020_netz_reglage_schutz_3.sql", "20261204100030_netz_reglage_schutz_4.sql"] });
   await netzVolumen(db, { ablaeufe: 48, tage: 28, dossiers: 300, erledigt: 900, notifications: 2000 });
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('lohn_buchhaltung', 'Lohnbuchhaltung', 90),
     ('rechnungswesen', 'Rechnungswesen', 91) on conflict do nothing`);
