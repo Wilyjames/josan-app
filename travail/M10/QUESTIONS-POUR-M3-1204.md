@@ -53,3 +53,4 @@ La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon 
 
 ## T16 (A4, rapport A/t16-verteilung.md)
 27. En prod : netz_qe_saisie_1202() a-t-elle été exécutée ? Classes réelles des 18 étapes déplacées (dont fahrzeug_schaden#2, material_verlust#2/#5) ? Titres des Aufgaben exacts (sinon « nicht_gefunden ») ?
+28. T3 : les lecteurs de push_ergebnis (System-Health, statistiques de push) doivent-ils compter 'einmal' à part ? Pose de 200600 : le create index verrouille les écritures sur notifications pendant sa construction (compter d'abord les lignes des 10 types, en lecture seule).

@@ -29,7 +29,7 @@ L, R, QV-2, S, P, S-2, P-2, F1…F1-quater, G3 (lus/allumés selon ETAT). Branch
 | A3 T14 paie par étape | m10/a-t14-1204 | 200300–200390 | netz:paie_schritt_1204, netz:kunde_stufe3_1204, netz:stufe3_vorschlag_1204 |
 | A4 T16 Verteilung | m10/a-t16-verteilung-1204 @d3f78dd6e8 LIVRÉ (vert UTC+Berlin, Chromium 1/1, build 140, porte visuelle : 24 captures ; migration 200500 + inverse ; clés netz:verteilung_1204, zwilling:verteilung_1204 AUS) | 200500–200590 | netz:verteilung_1204, zwilling:verteilung_1204 |
 | A5 T1 fin observée | m10/a-t1-1204 (+ version parallèle m10/zw-schritt-ende-1204 @2c68807f89, à fondre) | 200400–200490 | netz:schritt_ende_1204 |
-| A6 T3 une sonnerie | m10/a-t3-1204 | 200600–200690 | netz:signal_einmal_1204 |
+| A6 T3 une sonnerie | m10/a-t3-1204 @7bfd91365e LIVRÉ AVEC RÉSERVE (759/759 + PGlite 10/10 + Chromium 5/5 UTC+Berlin, porte visuelle faite ; manifeste et 4 voisins Berlin à rejouer après l'index ; migration 200600 + inverse ; clé netz:signal_einmal_1204 AUS) | 200600–200690 | netz:signal_einmal_1204 |
 | A7 T6a seuils | m10/a-t6a-1204 @6efe659f62 LIVRÉ (vert UTC+Berlin, build 140 ; migration 200700 + inverse ; gardiens pas encore branchés → A1) | 200700–200790 | — |
 | A8 T7 réglage de fonction | m10/a-t7-1204 @d63dabb36c LIVRÉ (vert UTC+Berlin, Chromium 1/1, build 140 ; base = prod + T9, donc porte l'ancien G1 via train13 : à retirer par A1) | 200900–200990 | zwilling:funktion_regler_1204 |
 | A9 T8 Steuerung d'étape | m10/a-t8-1204 @ef4faf6f4a LIVRÉ AVEC RÉSERVE (lot vert UTC+Berlin ; voisins/build/eslint/manifest Berlin manquants ; pas de banc Chromium 390/1280 ni CPU×4 — demandés à A9) | 201000–201090 | — |

@@ -102,3 +102,10 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 70. Exceptions quatre yeux par étape (sicherungsplan#2, eingangsrechnung#3 → GF) : mécanisme par étape dans un lot ultérieur (T16-bis), clé AUS.
 71. Prudence paie : les 3 étapes situées dans des Abläufe classés « paie » (fahrzeug_schaden#2, material_verlust#2 et #5) NE sont PAS transportées par la Verteilung tant que M3 n'a pas confirmé leurs classes réelles en prod ; elles gardent leur porteur d'aujourd'hui. À corriger par l'intégrateur sous la clé, banc à l'appui.
 72. Les 5 Aufgaben « à vérifier » restent hors de la liste jusqu'à vérification ; le doublon Steuerberater reste marqué pruefen.
+
+## T3 une seule sonnerie (A6, m10/a-t3-1204 @7bfd91365e ; rapport A/t3.md)
+73. fahrzeug_tuev (« Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen ») n'est PAS un doublon du signal TÜV : c'est un refus adressé au demandeur, un fait distinct ; il sonne séparément.
+74. Pour cette pose, la Glocke seule suffit. Accroches dans file/Kompass, Tagesbericht, TodoEcke, Postfach, Radar, Material : lot T3-bis, une ligne par canal, avec l'arbitrage de M3 pour les modules des autres postes.
+75. Quand la ligne montrée est retirée et qu'une cloche sœur prend sa place : PAS de nouveau son (le son ne vaut que pour une vraie arrivée). Si c'est faisable dans le périmètre du lot, A6 le corrige sous la clé ; sinon T3-bis.
+76. TodoEcke : au branchement (T3-bis), l'objet n'est accepté que s'il est un identifiant, jamais un texte libre ni un nom.
+77. Cas rare sichtbar_ab (trg_10 après trg_06) : accepté, la ligne reste au panneau ; à écrire dans la fiche.
