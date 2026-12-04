@@ -59,3 +59,6 @@ src/modules/ln/rechnungBezahlt.js | B2
 src/lib/befehle.metier.js | B3
 src/__tests__/beiseite/rollenlisten-auf-rechte.test.js | B3
 src/modules/projekte/nachtrag.js | B3
+src/modules/verwaltung/repository.js | B4
+src/modules/verwaltung/nichtPlanbarRueckzug.js | B4
+docs/schalter/verwaltung-nicht-planbar-rueckzug-1204.md | B4

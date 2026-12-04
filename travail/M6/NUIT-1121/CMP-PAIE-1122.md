@@ -1325,3 +1325,21 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Staging 12:07–12:10Z : cmp IDENTIQUE, smoke 0/0. Prod 12:10–12:17Z : carte 1205 INCHANGÉE, cmp IDENTIQUE, 0 erreur.
 - Base prod : ecb654f141.
 - Piège restant, à traiter plus tard : enteteModell.js:51, publier null laisse la bande précédente en place.
+
+## 04.12 — train15b posé (M9 hotfix-schrift + M13 format LN) — m3/train15b-1204 @3e526ed356, base ecb654f141
+- Contenu : M9 71b006fc36 (note PA, puces Unterkunft, date « Mo., 30.11. », bande LN actif discret/AA/une ligne, carte Plan geändert sous le Postfach) ; M13 06114eb323 (format LN, LnIkon, Fehlend, contraste des onglets). Présentation seule.
+- Revue : visuelle M3 (captures des postes + rendu fusionné réel sous la carte des clés de prod, aucun bloc-titre) ; relecture indépendante GO avec réserves (cadenas, .ln-ikon hors LN → M13 tour 2). Bancs croisés fusionnés 81/81 UTC+Berlin ; M9 1273 fichiers (rouges expliqués, rejoués seuls verts) ; M13 252 fichiers UTC+Berlin.
+- Staging 15:00–15:03Z : cmp IDENTIQUE avant/après, smoke 0 erreur. Prod 15:04–15:12Z : carte 1353 INCHANGÉE, cmp IDENTIQUE (REF et base), +5 0 notification, 0 erreur.
+- Base prod : 3e526ed356.
+
+## 04.12 — train16 posé (M11 + M12 format Projekte) — m3/train16-1204 @b0470d0c47, base 3e526ed356
+- Contenu : M12 47c11e5213 + ff4a5b736b (en-tête projet icônes, PjMehr, Machbarkeit, LN-Modus, LN-Versand ; R2/R3) ; M11 cbca15ec74 + 4b0dad7fb4 cherry-pické en 313da52c75 (liste, Register, Preiskatalog, LV & Lose, SOLL, Verlauf, Kandidaten, Nachträge, Nachtrag-Modell, fil/titre App.jsx vue projekte ; fuite CSS .sec bornée). Présentation seule.
+- Revue : relecture indépendante GO avec réserves (R1 fuite CSS corrigée avant pose ; R2/R3 corrigées) ; revue visuelle app réelle sous clés de prod : 21/25 défauts int15 corrigés, 0 régression, 0 bloc-titre, 0 erreur console. Bancs projekte+gemeinsam+M9+M13 : 167 fichiers / 1339 tests UTC et Berlin ; M11 949 bancs App.jsx verts.
+- Staging 15:42–15:48Z : cmp IDENTIQUE, smoke 0. Prod 15:49–15:57Z : carte 1353 INCHANGÉE, cmp IDENTIQUE (REF et base), +5 0 notification, 0 erreur.
+- Base prod : b0470d0c47.
+
+## 04.12 16:33Z — KW50 (07.12–13.12) remplacée en prod (ordre de la propriétaire, classeur modifié)
+- Outil scripts/dispo/woche-ersetzen-tabellen.mjs, essai à blanc puis écriture ; copie du classeur : 1 nom inconnu rattaché à sa fiche existante (aucune fiche créée).
+- Avant : 12 Kästen, 35 Schichten, 20 affectations, 7 matériels → après (relu au serveur) : 13 Kästen, 42 Schichten, 64 affectations, 12 matériels. Fiches Mitarbeiter : 95 inchangé. Aucune cloche envoyée.
+- Staging non écrit (Plansperre serveur, fiches différentes — même cas que ce matin).
+- Retour : --wiederherstellen=2026-12-04T16-33-48-261Z --anwenden

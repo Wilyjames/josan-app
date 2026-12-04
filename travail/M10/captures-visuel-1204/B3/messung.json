@@ -1,0 +1,142 @@
+[
+ {
+  "s": "zahlung",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "zahlung",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "zahlung",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "zahlung",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "nachweis",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "nachweis",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "nachweis",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "nachweis",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "antrag",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "antrag",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "antrag",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "antrag",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "parameter",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "parameter",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "parameter",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "parameter",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/800"
+ },
+ {
+  "s": "checkliste",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/700/800"
+ },
+ {
+  "s": "checkliste",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/700/800"
+ },
+ {
+  "s": "checkliste",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": "400/600/700/800"
+ },
+ {
+  "s": "checkliste",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": "400/600/700/800"
+ }
+]

@@ -46,6 +46,12 @@ posables telles quelles ; c'est le travail de l'intégration 4 (A1). Les verdict
 | T10 Apprendre | m10/zw-lernen-komplett-1204 @0074f262d4 | **NON en l'état (GO dès correction d'1 ligne)** | zwillingLernenKomplett.js:84 rend `hf-ios/garde-statique` ① rouge ; §7 |
 | T13 catalogue | m10/zw-katalog-qe-1204 @79caa9e894 | **GO avec remarques** | n'allumer qu'après export prod M3 + `--pruefen` ; §8 |
 | T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 | **GO avec remarques** | ▶ écrase un réglage fait pendant la pause ; deux boutons pause ; §15 |
+| T1 fil schritt_ende | m10/a-t1-1204 @435af2b272 | **GO avec remarques** | après G2 ; §12 |
+| T8 Steuerung d'étape | m10/a-t8-1204 @ef4faf6f4a | **GO avec remarques** | kunde ≤ 1 ; rejeu non mesuré ; §16 |
+| T7 réglages de fonction | m10/a-t7-1204 @d63dabb36c | **GO avec remarques** | ancien G1 via T9 ; Höchstlast non lue par le moteur ; §17 |
+| T17 fonction responsable | m10/a-t17-eskalation-1204 @78e0c249ff | **GO avec remarques** | 3 lignes moteur à poser par A1 ; ancien G1 ; §18 |
+| T12 Q-F fusion | m10/a-t12-1204 @fc01fd03f8 | **GO** | ancien G1 via T13 ; §19 |
+| G1-bis rejeu global | m10/a-g1bis-1204 @0a43c1f225 | **GO avec remarques** | assertion « aucun Worker » remplacée ; §20 |
 | B1 plan-dispo | m10/b-plan-dispo-1204 @bf8470f531 | **GO avec remarques** | §Équipe B |
 | B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | **GO avec remarques** | §Équipe B |
 
@@ -236,15 +242,20 @@ Branches vues sur le dépôt distant (13:09–13:20Z, premier A15) : a-integrati
 
 ## 9-bis. Bancs PGlite rejoués par le second A15 (T2, T4+T5, T10, T13)
 Un fichier à la fois sous `flock /tmp/m10-banc.lock`, `--maxWorkers=1`, extraits neufs `git archive` de chaque branche (journal /dev/shm/a15/bancs-2.log). Résultats ci-dessous au fil de l'eau.
+- T2 `netz-t2-starter-1204-pglite` : **19/19 UTC, 19/19 Berlin** ; `netz-t2-starter-1204` 18/18 UTC, 18/18 Berlin.
 
-## 12. T1 — `m10/a-t1-1204` @3a5da5caa8 (A5, clé serveur `netz:schritt_ende_1204`, migration 20261204200400) — PRÉ-RELECTURE
+## 12. T1 — `m10/a-t1-1204` @3a5da5caa8 → @435af2b272 (A5, clé serveur `netz:schritt_ende_1204`, migration 20261204200400) — PRÉ-RELECTURE
 Base du lot : prod ecb654f141 + G2 @70b43c430d (merge 04c76907ee). Delta propre : 8 fichiers, 2 commits `M10-A5 <m10@bus>`, 0 attribution.
 - **Corps redéfinis, vérifiés à l'octet par A15** : `netz_motor_ticken` = corps G2 (20261204100050, md5 `4f1f9138…`) + 11 lignes « -- lot T1 » ; `netz_motor_dossiers` = prod 20261201001000 + 3 lignes ; `tagesbericht_netz_lage` = prod 20261129900100 + 3 lignes. Droits identiques à la prod (service_role seul). Inverse : refuse 55000 sous clé AN (l. 13), rend les 3 corps à l'octet (vérifié md5), ne fait que `drop function` des 5 fonctions neuves ; 0 DELETE, 0 table.
 - **AUS** : `v_se` faux (clé lue une fois par passage, gardée dans `netz_perf_lauf.zust` seulement sous AN) ; dossiers et lage n'ajoutent rien. Coût AUS : une lecture d'`app_config` de plus par appel.
 - **Écriture / paie** : la fermeture d'une étape née du moteur passe par la porte existante `netz_motor_aktion_anlegen` (niveau jugé par `netz_motor_stufe` : paie/argent ≤ 1) ; les dossiers « finis » sont calculés, jamais écrits dans `state:ketten`. Aucune table de paie lue. Aucun client touché.
 - Minute de migration 04 (OK). Banc existant touché : `vertretung-pglite` (liste de migrations, 1 ligne réécrite pour l'ajout trié).
 - **Remarque d'intégration** : le corps de `netz_motor_ticken` de T1 part de G2 @70b43c430d. Si A1 change le corps G2 de `ticken` pour le pire cas ≤ 700 ms, T1 doit être rebâti sur ce corps-là (sinon la migration posée en dernier efface l'autre).
-- Verdict : en attente de la déclaration de fin d'A5 et du banc PGlite rejoué (§9-bis).
+- **LIVRÉ @435af2b272 (relu)** : depuis la pré-relecture, la migration et l'inverse n'ont PAS changé ; 3 commits de bancs seulement. Bancs existants : `netz-motor-2` (N34 : 200400 en tête), `netz-motor-3` (`posiert` : un corps T1 de plus), `vertretung-pglite` (liste) — ajouts ; `netz-eskalation-1204-pglite` : la comparaison du `prosrc` de ticken retire désormais les lignes « -- lot T1 » avant de comparer (assertion MODIFIÉE, pas retirée ; l'égalité à l'octet du reste est prouvée par `netz-schritt-ende-1204-pglite`) → à signaler à M3 comme pour T2.
+- **Rejoué par A15** (banc.sh) : `netz-schritt-ende-1204-pglite` **15/15 UTC, 15/15 Berlin** ; `netz-zwilling-gleichlauf-1201-pglite` (gleichlauf obligatoire) **23/23 UTC, 23/23 Berlin**.
+- Rouge connu, hors lot : `t12-etat-cible-pglite` — `ETAT-CIBLE.json` n'a pas de ligne pour `zwilling:eskalation_1204` (G2 ne l'a jamais ajoutée) → à A1.
+- **Verdict : GO avec remarques** (poser après 100050 ; rebâtir ticken si A1 change le corps G2 ; assertion d'`eskalation-pglite` modifiée à signaler).
+
 
 ## 13. T16 Verteilung — `m10/a-t16-verteilung-1204` @115fd29e07 (A4, clés `netz:verteilung_1204` + `zwilling:verteilung_1204`, migration 20261204200500) — PRÉ-RELECTURE
 Base prod ecb654f141. Delta : 16 fichiers, 16 commits `M10-A4 <m10@bus>`, 0 attribution ; 0 fonction existante redéfinie ; banc existant touché : aucun ; NetzCockpit +1 import +1 montage.
@@ -281,3 +292,53 @@ Base prod ecb654f141. 15 fichiers hors bancs, 9 commits `M10-A10 <m10@bus>`, 0 a
 - **Rejoué par A15** : `netz-t11-1204-aus` + `netz-t11-1204` 13/13 UTC, 13/13 Berlin. Empreintes AUS prises sur la base AVANT tout changement (commit 08bad5b762). PGlite `netz-t11-1204-pglite` (banc.sh) : **19/19 UTC, 19/19 Berlin**.
 - **Remarques** : (1) si la Leitung change `stufe_max` par la Steuerung PENDANT une pause (p. ex. à 2), ▶ l'écrase par la valeur d'avant la pause (p. ex. 3) : « jamais plus qu'avant la pause », mais plus que le dernier réglage voulu → la carte devrait le dire, ou ▶ refuser (PT409) si `stufe_max` n'est plus 1. (2) Deux boutons « pausieren » sous AN (l'ancien ⏸ Testbetrieb, `NetzCockpit.jsx` l. 355) : question n° 1 de l'agent, à A1/M3 avant d'allumer `netz:pause_fragt_1204`. (3) Clé éteinte pendant une pause : le plafond reste à 1 (sûr), retour par la Steuerung seulement — écrit dans la fiche.
 - **Verdict : GO avec remarques.**
+
+## 16. T8 — `m10/a-t8-1204` @ef4faf6f4a (A9, clé `zwilling:schritt_steuerung_1204` serveur + client, migration 20261204201000) — LIVRÉ (Berlin voisins + Chromium encore en cours chez A9)
+Base prod ecb654f141. 9 fichiers hors bancs, 6 commits `M10-A9 <m10@bus>`, 0 attribution. **Aucune fonction existante redéfinie** ; 0 DELETE, 0 lookbehind (garde `hf-ios` verte), aucun banc existant modifié, aucun fichier interdit ; `NetzSteuerung.jsx` (exclusivité A9) : 2 imports + 1 montage. Minute 10.
+- **Écritures** : seulement par « Übernehmen » / « Zurücksetzen » de la Leitung (55000 clé AUS puis 42501), simulation exigée (55000), PT409, versions dans `netz_schritt_steuerung_versionen`. Reihenfolge → `tagesbericht_ablauf_schreiben` (porte d'hier, version + 1), refus si une place est protégée (`netz_reglage_schutz` ≠ frei), a une Stufe propre, une Endbedingung, un lien `schritt:` ou un Vorgang en cours ; les pas échangés perdent leur empreinte (≤ 1). Endbedingung/Automatik → chemin EXISTANT de la Steuerung. Einstufung → `netz_schutz_einstufen` ; Lohn/Geld/Kunde jamais descendus, jamais > 1 par cette route.
+- **Simulation serveur `netz_schritt_steuerung_pruefen`** : joue le cœur puis lève `JT801` dans un sous-bloc → tout est annulé (vérifié à la lecture : seuls JT801 et 22023 sont attrapés, toute autre erreur remonte). Rien n'est écrit.
+- `netz_schritt_steuerung_zurueck` écrit `netz_schutz_klassen` par `update` direct (pas par `netz_schutz_einstufen`) : les déclencheurs de 20261202000480 portent version + 1 et la trace `netz_schutz_klassen_verlauf` — acceptable ; garde « le rang ne baisse jamais » (22023) et PT409 vérifiés à la lecture.
+- **Rejoué par A15** : `schritt-steuerung-1204` + `-aus` + garde hf-ios 20/20 UTC, 20/20 Berlin. PGlite : ci-dessous.
+- **Remarques** : (1) `kunde` traité comme `geld` (rang 2, ≤ 1 par cette route : `schrittSteuerung.js:307`, migration l. 780) — même question que §10 n° 1 (décision M10 n° 5 « kunde non plafonné ») ; à aligner sur la réponse de la propriétaire. (2) Rejeu dans le fil principal, sans Worker ni mesure CPU ×4 (écart dit par l'agent) : à mesurer avant d'allumer. (3) Bancs voisins Berlin, build et Chromium : chiffres d'A9 en cours.
+- PGlite `netz-schritt-steuerung-1204-pglite` (banc.sh) : **12/12 UTC, 12/12 Berlin**.
+- **Verdict : GO avec remarques** (kunde ≤ 1 à aligner ; rejeu à mesurer).
+
+## 17. T7 — `m10/a-t7-1204` @d63dabb36c (code a9f18fdb51 ; A8, clé `zwilling:funktion_regler_1204`, migration 20261204200900) — LIVRÉ
+Base prod ecb654f141 + T9 @88189d7445 (merge 0f97a0f99a) → **porte l'ANCIEN G1 via train13** (comme toutes les `zw-*` sauf T0) : à retirer dans l'intégration (A1). Delta propre (contre l'empreinte 89b4a86c3c) : 12 fichiers, 6 commits `M10-A8 <m10@bus>`, 0 attribution, 0 DELETE, 0 lookbehind, aucune fonction existante redéfinie, `wasWaere.js` NON modifié. NetzCockpit +1 import +1 montage. Minute 09.
+- **Le jumeau n'écrit pas** : titulaire/remplaçant SIMULÉS (jamais écrits, jamais nommés) ; lecture de D1 par `traegerAm.js` côté client. Absences réelles et « Kann nicht » NON lues (question de l'agent n° 2). Seul « Übernehmen » écrit la Höchstlast (0–50) dans `netz_funktion_last` (55000 / 42501 / simulation exigée / PT409 / versions ; Zurücksetzen en un clic, `update` de la seule ligne).
+- Banc AUS du lot modifié par l'agent repreneur (`zwilling-funktion-regler-1204-aus.test.jsx`, +9/−3) : la fin de la carte est trouvée par la profondeur des `<div>` au lieu d'une marque HTML — même md5 exigé, même force (c'est le banc du lot, pas un banc existant de la prod).
+- **Rejoué par A15** : `zwilling-funktion-regler-1204` (aus + pur/carte) + garde hf-ios 18/18 UTC, 18/18 Berlin. PGlite `netz-funktion-last-1204-pglite` : **12/12 UTC, 12/12 Berlin**.
+- **Verdict : GO avec remarques** (ancien G1 à retirer ; Höchstlast sans effet moteur à dire à la propriétaire).
+- **Remarque** : la Höchstlast écrite n'est lue par AUCUNE fonction du moteur (aucune redéfinition) : c'est un réglage que seul le jumeau utilise. Si le concept veut que le moteur respecte la charge max/jour, c'est un lot à part → question à M10/propriétaire.
+
+## 18. T17 — `m10/a-t17-eskalation-1204` @78e0c249ff (A13, clé `zwilling:eskalation_verantwortung_1204`, migration 20261204201400) — LIVRÉ
+Base 4138fecc75 = prod + G2 @70b43c430d (donc **porte l'ancien G1 via train13** — à retirer par A1). Delta propre : 12 fichiers hors bancs, 4 commits `M10-A13 <m10@bus>`, 0 attribution, 0 DELETE, 0 lookbehind (garde hf-ios verte), aucun banc existant modifié. Fichiers partagés : `reglerSimulation.js` / `reglerSimulationSchnell.js` (exclusivité A13) — toutes les lignes ajoutées sont marquées « lot T17 » et ne jouent que si `verlauf.eskalation["@verantwortung"]` existe (`vt` null sinon : jumeau d'hier). NetzCockpit +1/+1.
+- **Le moteur n'est PAS modifié** : les 3 lignes « -- lot T17 » du moteur sont livrées en TEXTE (`_verantwortung-motor.js`, fiche §Motor) pour A1/A5/A14. Tant qu'elles manquent : `netz_verantwortung_motor()` faux → Übernehmen/Zurücksetzen 55000, le jumeau ne reçoit rien : pas de divergence moteur/jumeau. Conséquence : **la clé ne sert à rien tant qu'A1 n'a pas reposé `netz_motor_ticken` avec ces lignes** — et ce corps est aussi celui de G2 + T1 (§12) : une seule migration d'intégration doit porter G2 + T1 + T17 sur ticken.
+- **Écriture** : Übernehmen de la Leitung seulement (55000/42501, liste blanche serveur, PT409, versions, Zurücksetzen). Le niveau reste celui de `netz_motor_stufe` (paie/argent ≤ 1) ; seul le destinataire du palier 3 change.
+- **Numéro 20261204201400 (« minute 14 »)** : d'après ETAT (M3, 09:15Z et 11:00Z), la règle des minutes %15 vise l'HEURE de pose et les minutes de cron, pas le nom du fichier (M3 a accepté 20261204200000 en disant « je la poserai en évitant les minutes ») ; la renumérotation n'est donc probablement pas nécessaire — à confirmer par M3. Aucun `cron.schedule` dans ce lot.
+- **Rejoué par A15** : `zwilling-verantwortung-1204-aus` + `-karte` + garde hf-ios 17/17 UTC, 17/17 Berlin ; bancs existants du jumeau sur la branche (`netz-regler-simulation`, `netz-steuerung-tempo-1204` ×3) 21/21 UTC. PGlite : `zwilling-verantwortung-1204-gleich-pglite` **9/9 UTC, 9/9 Berlin** ; `netz-verantwortung-1204-pglite` **12/12 UTC, 12/12 Berlin**.
+- **Remarques** : (1) la liste blanche n'est pas rejugée à la lecture : une fonction responsable réglée reste après un changement de classe de l'Ablauf (dit par l'agent, n° 1) → à l'Übernehmen seulement. (2) Palier 3 rendu à la GF compte `cardinality` dans le plafond ⓖ, moteur et jumeau pareils. (3) Pas de mesure au volume réel (G2 déjà près de 1 s) : à mesurer dans l'intégration avec `--seul`.
+- **Verdict : GO avec remarques** (inerte tant que les 3 lignes moteur ne sont pas posées par A1 ; ancien G1 à retirer).
+
+## 19. T12 — `m10/a-t12-1204` @fc01fd03f8 (A11, clé client `zwilling:kette_fusion_1204`, 0 migration) — LIVRÉ
+Base prod ecb654f141 + T13 @79caa9e894 (merge b65216a37e) → **porte T13 et, par lui, l'ancien G1 via train13** (à retirer par A1). Delta propre (contre b65216a37e) : 7 fichiers hors bancs, 5 commits `M10-A11 <m10@bus>`, 0 attribution, 0 migration, 0 écriture, 0 timer, 0 lookbehind (garde hf-ios verte), aucun banc existant modifié ; NetzCockpit +1/+1.
+- **Conflit `katalog.js` (T13 × T12) : CONFIRMÉ sans effet** — le delta de T12 sur `katalog.js` est de 4 lignes ajoutées, toutes des commentaires d'en-tête ; 0 ligne de code (vérifié par A15).
+- **Lecture** : la carte, repliée, ne lit rien ; au clic UNE lecture existante (`kettenRepository.liste()`, la même que l'écran Abläufe) ; illisible → « nicht gelesen ». Les deux lignes de paie (`monatsabschluss_lohn`, `urlaub_antrag`) sont des « boîtes noires » : seuls nom et départs, jamais d'étape ni d'appariement (`fusionLage` ne traite que `art === "kette"`).
+- **Rejoué par A15** : `zwilling-kette-fusion-1204-aus` (41 cas, md5 contre la base) + `-1204` (pur) + carte + garde hf-ios : 60/60 UTC, 60/60 Berlin. Empreinte AUS prise sur la base avant le lot (927149777f, rouge prouvé). Chromium : chiffre de l'agent.
+- Remarques : les 8 questions de l'agent (§ « Questions » de t12.md) relèvent du moteur (T1/A1) et de la propriétaire ; aucune ne bloque la pose clé AUS.
+- **Verdict : GO** (retirer l'ancien G1 dans l'intégration).
+
+## 20. G1-bis — `m10/a-g1bis-1204` @0a43c1f225 (A2, clé client `zwilling:rejeu_global_1204`, 0 migration) — LIVRÉ
+Base `m3/train13-g1-attente` + prod (merge 51589e0973). Delta propre (contre 51589e0973) : 7 fichiers, 12 commits `M10-A2 <m10@bus>`, 0 attribution, 0 migration, 0 écriture, 0 lookbehind (garde hf-ios verte), aucun fichier interdit. Fichiers exclusifs A2 : `rejeuGlobal*.js`, `NetzRegelTest.jsx`.
+- **Cause et correction** : le calcul du rejeu global part dans un Web Worker dédié (`rejeuGlobalRechner.worker.js`, `?worker&inline` comme le Worker du lot R → 0 fichier de plus dans assets, MAX_ASSETS 140) ; repli sur le fil si pas de Worker/refus/panne. Le Worker est `terminate()` à la fin / à l'abandon ; la cession par `MessageChannel` ferme son port à chaque tranche (`rejeuGlobalRechner.js:27-29`). Aucun abonnement laissé ouvert.
+- **Banc existant modifié** : `zwilling-rejeu-global-1204-browser.test.js` (+37/−9) — la borne de 50 ms et « 0 tâche ≥ 50 ms » sont INCHANGÉES ; l'assertion `expect(worker).toEqual([])` (« aucun Worker ») est REMPLACÉE par « calculé dans le Worker » + « Worker = fil à l'octet » (>1 000 caractères comparés) : changement de conception, pas de borne relevée, mais c'est une assertion retirée d'un banc qui n'est pas encore en prod → à dire à M3.
+- **Rejoué par A15** : `-aus`, `-gleich`, `-rechner`, carte + garde hf-ios : 38/38 UTC, 38/38 Berlin. **Banc ③ Chromium seul sur la machine (`banc.sh --seul`)** : 3/3 UTC (urlaubsantrag#2 : total 1 081 ms, plus longue tâche 0 ms, 0 ≥ 50 ms) et 3/3 Berlin (1 084 ms, 0 ≥ 50 ms). « 0 ms » est cohérent avec un calcul hors du fil (le témoin « boucle 150 ms » du banc prouve que l'observateur voit bien les tâches longues).
+- **Remarque** : la branche porte toute la base train13-g1-attente (G3, M13…) : A1 doit la fusionner sur la prod de l'intégration, pas la poser seule.
+- **Verdict : GO avec remarques**.
+
+## 21. T6a — `m10/a-t6a-1204` @6efe659f62 (A7, clé `zwilling:signal_regler_1204` serveur + client, migration 20261204200700) — LIVRÉ
+Base prod ecb654f141. 10 fichiers hors bancs, 10 commits `M10-A7 <m10@bus>`, 0 attribution. **Aucune fonction existante redéfinie**, 0 DELETE, 0 lookbehind (garde hf-ios verte), aucun banc existant modifié. `SignalSchwelleTeil.jsx` (exclusivité A7) : 2 imports + 1 montage sous la clé.
+- **Écriture** : seulement « Übernehmen »/« Zurücksetzen » de la Leitung (55000 clé AUS, 42501, simulation exigée, liste fermée des signaux réglables, seuils ordonnés et bornés, priorité ∈ {niedrig, normal, hoch}, versions). Le jumeau n'écrit rien.
+- **Lecture** : `netz_signal_regler_lage` (Leitung d'abord, STABLE) lit `state:fuhrpark` (dates TÜV) et, de `state:verwaltung`, SEULE la branche `maDokumente` par le juge existant `_fz_fs_karte` ; ne rend que des nombres de jours, ni nom ni plaque. Pas de paie ; Kraftstoff non lu (« Beleg » verrouillé).
+- **Rejoué par A15** : `zwilling-signal-regler-1204` (aus md5, pur, carte) + garde hf-ios 26/26 UTC, 26/26 Berlin. PGlite `netz-signal-regler-1204-pglite` : ci-dessous.
+- **Remarques** : (1) comme T7, le réglage écrit n'a **aucun effet réel** tant que les gardiens ne le lisent pas (l'écran le dit) — question n° 1 de l'agent à M3/A1. (2) Lecture de `maDokumente` (dates de permis, données de personnes) : même juge que T4+T5, nombres seulement — question n° 4 de l'agent, à confirmer par M3.

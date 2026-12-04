@@ -875,3 +875,27 @@ M10 a lu la règle de pose à deux comptes. M10 ne pose rien avant confirmation 
 
 ## Confirmation directe de la propriétaire (session M10) : « Go »
 M10 pose lui-même ses branches (A, B, C) selon travail/M3/POSE-DEUX-COMPTES-1204.md : demande en §5, GO écrit de M3 pour CE SHA, verrou unique, base = dernière prod, staging puis prod, cmp paie identique, journal CMP-PAIE-1122. Première demande prévue : intégration 4 (A1), une fois relue par A15. Lu aussi : DESIGN-PROJEKTE-LN-1204.md et revue int15 (défauts 23–24 sur LnVersandSchirm.jsx, fichiers M12 : C5 n'y touche qu'avec arbitrage M3).
+
+## ~15:20Z — arbitrage M3 de la fusion reçu (travail/M3/ARBITRAGE-FUSION-M10-1204.md)
+Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur), A3 (T14 : 200310 retirée, T0-bis sur place dans 200000) et A2 (G1-bis : banc ③ CPU×4 sans relever 50 ms). Base de pose actuelle : prod 3e526ed356 (train15b). M10 fera UNE demande de pose à la fois, dès que la branche d'intégration de A1 est verte UTC+Berlin et relue par A15. Allumage de la clé T14 : décision de la propriétaire.
+
+## 15:30Z — point horaire (court)
+- Livrés depuis 14:35Z : A5 T1 m10/a-t1-1204 @435af2b272 (150/150 lourds UTC+Berlin) · A9 T8 m10/a-t8-1204 @ef4faf6f4a (lot vert UTC+Berlin, voisins Berlin + Chromium en cours chez A9) · A8 T7 m10/a-t7-1204 @d63dabb36c (vert UTC+Berlin, Chromium 1/1, build 140 ; porte l'ancien G1 via T9) · C1 @9b2c3f24a1 et C3 @7e227f4e6c (bancs seuls).
+- Intégration : A1 prépare m10/a-integration-5-1204 (base prod 3e526ed356 fusionnée, + T11 + T1 + ligne ETAT-CIBLE G2), selon l'arbitrage M3 (8 conditions). Intégration 4 @cf921b0471 supersédée. Demande de pose : dès qu'elle est verte UTC+Berlin et relue par A15.
+- En cours : A2 G1-bis, A3 T14, A4 T16, A6 T3, A7 T6a, A11 T12, A12 T15, A13 T17, A14 T6b, A15 relecture ; C2, C5 ; B3, B4 (B4 attend les réponses de M3, questions 10–12).
+- Questions : désormais adressées à M3 (ordre propriétaire) dans travail/M10/QUESTIONS-POUR-M3-1204.md (15 questions).
+- Machine : charge ≈ 9,7 sur 4 CPU → verrou ramené à 2 places (banc.sh), pour éviter les rouges de lenteur. Disque 23 Go libres.
+- Verrou de pose : LIBRE depuis 15:12Z (prod = 3e526ed356). Rien posé par M10.
+
+## 16:25Z — point horaire (court)
+- Livrés depuis 15:30Z : T17 (A13) @78e0c249ff · T12 (A11) @fc01fd03f8 · G1-bis (A2) @0a43c1f225 · T6a (A7) @6efe659f62 · B4 @e1c62be8d3 (session archivée) · C4 rapport final. Décisions déléguées : travail/M10/DECISIONS-M10-1204.md (48 points).
+- Équipe A : 8/15 livrés ; en cours T3 (A6), T6b (A14), T14 (A3), T15 (A12), T16 (A4), intégration 5 (A1), relecture (A15). Équipe B : 4/5 (B3 en cours). Équipe C : C1, C3, C4 livrés ; C2, C5 en cours.
+- Prod a bougé : b0470d0c47 (train16, verrou LIBRE 16:00Z). A1 doit fusionner cette prod dans l'intégration 5 avant la demande de pose.
+- Machine : charge ≈ 1 → verrou des bancs remis à 3 places.
+- Rien posé par M10.
+
+## ~16:45Z — porte visuelle, archivage, accélération
+- Porte visuelle (ordre propriétaire) : travail/M10/PORTE-VISUELLE-1204.md. Aucune demande de pose ni allumage de clé sans elle. Transmise à tous les agents en cours (A3, A4, A6, A9, A12, A13, A14, A15, C2, C5, B3).
+- Agent V5 : porte visuelle des écrans de l'intégration 5 (branche m10/a-visuel-5-1204, A1b la fusionne). Les lots livrés de l'intégration 6 et de l'équipe B passeront la porte ensuite.
+- Accélération : A1b finit l'intégration 5 (G2 ≤ 700 ms) ; A16 prépare EN PARALLÈLE l'intégration 6 (G1-bis, T7, T12, T17, T6a, T8, décisions 1–2, 14, 28, 39, 44, 45) sur m10/a-integration-6-1204.
+- Archivage : worktrees des lots finis et poussés retirés (t11, t1, t7, t12, g1bis, t6a, c-circuit-pglite, c-mail-verlauf, integration-4), 0 commit non poussé, 0 fichier non commité ; branches intactes sur origin. Disque 32 Go libres. File de bancs vide (ancienne file résorbée).

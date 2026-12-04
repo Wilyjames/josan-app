@@ -1,6 +1,6 @@
 # C4 tracker-lose — rapport (M10-C4, grand chantier 04.12, équipe C Offenbach)
 
-État : LIVRÉ (bancs seuls, aucun code applicatif). PGlite Berlin : voir § Bancs (dernière ligne mise à jour à la fin).
+État : LIVRÉ (bancs seuls, aucun code applicatif). Tous les bancs sont verts en UTC et en Berlin ; les 9 rouges sont voulus.
 
 ## Branche
 `m10/c-tracker-lose-1204` @ **ad5aaa9a33** (poussée), base prod `ecb654f141` (m3/hotfix-pjband-1204). Commits signés M10-C4 <m10@bus>, sans attribution.
@@ -44,7 +44,7 @@ Ce qui manque ou casse : 9 défauts, un banc rouge chacun, détaillés dans `/ho
 | offenbach-tracker-1204-moteur.test.js | 49/49 | 49/49 |
 | offenbach-tracker-1204-kreis.test.js | 19/19 | 19/19 |
 | offenbach-tracker-1204-ecrans.test.jsx | 22/22 | 22/22 |
-| offenbach-tracker-1204-pglite.test.js (sous flock) | 11/11 | en file derrière le verrou (1er essai coupé à 30 min d attente, relancé) |
+| offenbach-tracker-1204-pglite.test.js (sous flock) | 11/11 | 11/11 |
 | offenbach-tracker-1204-defauts.test.jsx (rouges voulus) | 8 rouges / 5 constats verts | idem |
 | offenbach-tracker-1204-defauts-kreis.test.js (rouge voulu) | 1 rouge / 1 constat vert | idem |
 Total vert : 101 + 6 constats ; rouges voulus : 9 = 9 défauts. eslint sur les 7 fichiers : 0. Aucun banc existant relancé (aucun code applicatif touché). Pas de build (aucun asset touché).
