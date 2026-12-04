@@ -2622,6 +2622,16 @@
    "fiche": "docs/schalter/ln-projekt-buero-1203.md",
    "migration": "20261203004300_ln_nummer.sql",
    "bemerkung": "03.12 (M9, lot OF-1 « Offenbach », tranche DB : le numéro de LN par lettre de projet) : AUS (clé absente) = public.ln_nummer_ziehen(text, integer) répond 55000 avant toute lecture et n'écrit rien ; le client (src/modules/ln/lnNummer.js, lnNummerZuteilen) n'appelle rien. AN = un compte avec schreiben.ln tire le numéro suivant d'un projet Büro à lettre (ln_modus = 'infrago_buero', ln_buchstabe A–Z dans state:projekte) pour une année : public.ln_nummer_zaehler (projekt_key, jahr) → 1, 2, … (insert … on conflict do update set n = n + 1 returning n : sans doublon, jamais réutilisé) ; le client compose « F-2026-0001 » et le garde sur le LN (lnNummer). La garde de la lettre trg_18e_ln_buchstabe (Leitung seule, A–Z, unique parmi les projets Büro) ne lit PAS la clé (protège aussi sous AUS). Clé client jumelle : la même (projektBuero.js, lnProjektBueroAn). Inverse : refuse 55000 sous la clé, retire garde et fonctions, le compteur RESTE. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projekte:nachtrag_motiv_server_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projekte-nachtrag-motiv-server-1203.md",
+   "migration": "20261203004200_nachtrag_motiv_server.sql",
+   "bemerkung": "03.12 (M11, NACHTRAG-MODELL-1203, revue M3 point 8) : AUS (clé absente) = trg_18f ne fait rien. AN = sur state:nachtraege / demo:state:nachtraege, un Nachtrag qui DEVIENT abgelehnt ou storniert (tout chemin) exige une dernière ligne de verlauf avec notiz non vide, sinon 23514 ; statut inchangé, service, valeur illisible : non jugés. Inventaire du code (M3, 03.12) : le seul écrivain de statut (projekteRepository.nachtragStatus) pose la notiz, ses appelants l'exigent. Inverse : refuse 55000 sous la clé, retire trg_18f et ses 2 fonctions. RESTE AUS jusqu'au GO M3 (après vérification qu'aucun ancien chemin n'écrit ces statuts sans motif)."
   }
  ]
 }

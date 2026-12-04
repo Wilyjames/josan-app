@@ -677,7 +677,7 @@ const _projekteRepositoryRoh = {
    *  sortie n'était prévue). Une seule table, celle du concept. */
   //  `istGf` par DEFAUT a false : un garde-fou qui s'ouvre quand l'appelant
   //  oublie de se nommer ne garde rien.
-  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "", mengenGenehmigt = null } = {}) {   // T51 W3 : `mengenGenehmigt` = { [Position]: Menge } au pas « genehmigt » (absent = la Menge demandée, E4)
+  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "", mengenGenehmigt = null, preiseFix = null } = {}) {   // M11 (NACHTRAG-MODELL-1203, D11) : `preiseFix` = { [Position]: Preis } au pas « eingereicht » — le prix se FIGE avec le pas ; absent = aujourd'hui   // T51 W3 : `mengenGenehmigt` = { [Position]: Menge } au pas « genehmigt » (absent = la Menge demandée, E4)
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
     let n = null; let gleich = false; const autorStempel = status === "eingereicht" ? await nachtragAutorStempel() : {};   // L3 (C18) : AUS → {}
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -690,6 +690,8 @@ const _projekteRepositoryRoh = {
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
       // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
       if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
+      const fixPos = status === "eingereicht" && preiseFix && typeof preiseFix === "object" && Array.isArray(alle[i].positionen) ? alle[i].positionen.map((p) => (p && Object.prototype.hasOwnProperty.call(preiseFix, clean(p.nr)) && Number.isFinite(+preiseFix[clean(p.nr)]) && +preiseFix[clean(p.nr)] >= 0 ? { ...p, preis: +preiseFix[clean(p.nr)] } : p)) : null;   // M11 · D11
+      if (fixPos) alle[i] = { ...alle[i], positionen: fixPos, betrag: Math.round(fixPos.reduce((s, p) => s + (+(p && p.preis) || 0) * (+(p && p.menge) || 0) * 100, 0) + 1e-7) / 100 };
       n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...autorStempel, ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString(), ...(mgPos ? { mengen: Object.fromEntries(mgPos.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) }] };
       alle[i] = n;

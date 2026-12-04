@@ -21,6 +21,7 @@ import { laufenderLosNachtragFrisch } from "../lvNachtragTuer.js";
 import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import TrackerAntrag from "./TrackerAntrag.jsx"; import { trackerStand, trackerParam } from "../trackerDaten.js"; import { alarmZentrale } from "../alarmZentrale.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
+import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx";   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -46,7 +47,7 @@ function Balken({ label, wert, soll, stufe, testid, an = false }) {
   );
 }
 
-function LnErfassen({ los, onSpeichern }) {
+export function LnErfassen({ los, onSpeichern }) {   // M11 : réutilisé tel quel par l'onglet Los du Nachtrag-Modell
   const [ln, setLn] = useState(""), [nr, setNr] = useState(""), [datum, setDatum] = useState("");
   const [mengen, setMengen] = useState({});
   const gelesen = lnMengenAusEingabe(mengen), summe = Object.keys(gelesen.mengen).length; const [laeuft, setLaeuft] = useState(false);   // audit 11.11 : « 5,5 » est une quantité (`+"5,5"` valait NaN : bouton gris)
@@ -81,8 +82,27 @@ function LnErfassen({ los, onSpeichern }) {
   );
 }
 
+/** La Rechnungs-Nr. d'un LN qui n'en a pas (ligne `i` des abrufe du Los). M11 : sorti de LosBlock, même balisage, réutilisé par l'onglet Los du modèle. */
+export function LnRechnungNrFeld({ a, i, onLos }) {
+  return (
+    <input className="inp w-kurz" aria-label={`${tt("Rechnungs-Nr.")} ${a.ln || i + 1}`} placeholder={tt("Rechnungs-Nr.")}
+      onBlur={(e) => clean(e.target.value) && onLos((l) => ({ ...l, abrufe: l.abrufe.map((x, j) => (j === i ? { ...x, rechnungNr: clean(e.target.value) } : x)) }))} />
+  );
+}
+
+/** Le Rechnungsschlüssel du Los. M11 : sorti de LosBlock, même balisage, réutilisé par l'onglet Los du modèle. */
+export function RechnungsSchluesselFeld({ losId, schluessel = [], onLos }) {
+  const [schl, setSchl] = useState((schluessel || []).join(", "));
+  return (
+    <div className="fgrid no-print pj-abstand">
+      <label className="f2"><span className="lbl">{tt("Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.)")}</span>
+        <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)} onFocus={fokusMerken("lv.schluessel:" + losId)}
+          onBlur={(e) => feldGeaendert("lv.schluessel:" + losId, e) && onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
+    </div>
+  );
+}
+
 function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t = null, gesperrt = "" }) {
-  const [schl, setSchl] = useState((los.rechnungsSchluessel || []).join(", "));
   // T51 F1 (audit ba-13) : sous AN, les chiffres sont ceux du Tracker (tracker.js via trackerDaten : au PAIEMENT, E2 ; % Rest, E14).
   // Même position = même Rest partout. AUS : losStand, à l'identique.
   const T = an && t ? t : null; const tPos = (nr) => (T ? T.positionen.find((x) => x.nr === clean(nr).replace(/\.+$/, "")) : null);
@@ -140,21 +160,12 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
               <span className="fns">{a.rechnungNr ? `${tt("Rechnung")} ${a.rechnungNr}` : tt("ohne Rechnung")}</span>
 {T && T.ln[i] ? <span className={"kf-chip " + (T.ln[i].status === "Bezahlt" ? "grau" : "orange")} data-testid="lv-ln-status">{tt(T.ln[i].status || "–")}</span>
                 : <span className={"kf-chip " + (a.gezaehlt ? "grau" : "orange")}>{a.gezaehlt ? tt("abgezogen") : `${tt("offen")} · ${tt(GRUND[a.grund])}`}</span>}
-              {darf && !a.rechnungNr && (
-                <input className="inp w-kurz" aria-label={`${tt("Rechnungs-Nr.")} ${a.ln || i + 1}`} placeholder={tt("Rechnungs-Nr.")}
-                  onBlur={(e) => clean(e.target.value) && onLos((l) => ({ ...l, abrufe: l.abrufe.map((x, j) => (j === i ? { ...x, rechnungNr: clean(e.target.value) } : x)) }))} />
-              )}
+              {darf && !a.rechnungNr && <LnRechnungNrFeld a={a} i={i} onLos={onLos} />}
             </li>
           ))}
         </ul>
       )}
-      {darf && (
-        <div className="fgrid no-print pj-abstand">
-          <label className="f2"><span className="lbl">{tt("Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.)")}</span>
-            <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)} onFocus={fokusMerken("lv.schluessel:" + s.id)}
-              onBlur={(e) => feldGeaendert("lv.schluessel:" + s.id, e) && onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
-        </div>
-      )}
+      {darf && <RechnungsSchluesselFeld losId={s.id} schluessel={los.rechnungsSchluessel} onLos={onLos} />}
       {darf && <LnErfassen los={s} onSpeichern={(abruf) => onLos((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />}
       {darfNachtrag && losAlarm && (
         <button type="button" className="btn-ghost sm" data-testid="lv-nachtrag-beantragen" style={{ minHeight: 44 }} disabled={an && !!gesperrt}
@@ -166,7 +177,14 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
   );
 }
 
-export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit", antragStart = null }) {
+/** M11 (NACHTRAG-MODELL-1203) : l'enveloppe. Clé AN + projet du modèle → les vues du modèle SEULES ; sinon l'écran d'hier,
+ *  inchangé. Le test vit ici, avant tout hook de l'écran d'hier (règle des hooks). */
+export default function LvLosePanel(props) {
+  if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(props && props.projekt)) return <NachtragModellPanel {...props} />;
+  return <LvLosePanelHeute {...props} />;
+}
+
+function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit", antragStart = null, darfLeitung = false }) {
   const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
     // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge — la Menge-NT accordée compte dans le Soll et l'alarme.
     const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
@@ -242,13 +260,8 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
           lose={(projekt.lose || []).filter(Boolean).map((los) => ({ los, losT: (tStand.lose || []).find((x) => x.losId === los.id) })).filter((x) => x.losT)}
           nachtraege={(q.data && q.data.nachtraege) || []} akteur={akteur} darf={darfNachtrag} toast={toast}
           onSchliessen={() => setAntragLos(null)} onGeaendert={() => q.refetch && q.refetch()} />}{/* T51 W5 (ba-01) : AN seulement */}
-        {darf && (
-          <label className="btn-ghost sm no-print" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
-            {tt("Mengenermittlung importieren (xlsx)")}
-            <input type="file" accept=".xlsx,.xls" style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
-              onChange={(e) => { importieren(e.target.files && e.target.files[0]); e.target.value = ""; }} />
-          </label>
-        )}
+        {darf && <LvImportFeld onDatei={importieren} />}
+        {schalterAn(NACHTRAG_MODELL_SCHALTER) && (darf || darfLeitung) && (projekt.lose || []).some(Boolean) && <ModellSchalter projekt={projekt} darfLeitung={darfLeitung} onSpeichern={speichern} />}{/* M11 : clé AN seulement — allumer le modèle la première fois (Leitung) */}
       </div>
     </section>
   );

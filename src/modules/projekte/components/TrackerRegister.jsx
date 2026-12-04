@@ -15,6 +15,7 @@ import {
   TRACKER_WOERTER, TRACKER_HILFE, appStatusWort,
   registerZeilen, uebersichtJeLos, registerFiltern,
 } from "../trackerStatus.js";
+import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   // M11 : le registre du modèle remplace celui-ci
 
 const eur = (x) => (x == null ? "—" : (+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €");
 const zahl = (x) => (x == null ? "" : (+x).toLocaleString("de-DE", { maximumFractionDigits: 3 }));
@@ -27,6 +28,7 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
   const [filter, setFilter] = useState({ losId: "", wort: "", position: "", stornierteZeigen: false });
   const zeilen = useMemo(() => registerZeilen(nachtraege, lose, { mwstSatz }), [nachtraege, lose, mwstSatz]);
   if (!ein) return null;
+  if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(projekt)) return null;   // M11 (NACHTRAG-MODELL-1203) : projet du modèle → le registre vit dans la vue « Nachträge » du modèle
   const uebersicht = uebersichtJeLos(zeilen, lose, { mwstSatz });
   const sichtbar = registerFiltern(zeilen, filter);
   const positionen = [...new Set(zeilen.map((z) => z.position))].sort();
