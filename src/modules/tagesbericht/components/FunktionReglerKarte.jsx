@@ -16,27 +16,42 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : les icônes au trait
 import { istFehler } from "../repository.js";
 import { funktionLastRepository } from "../zwillingFunktionRegler.js";
 import { funktionSimulation, lageHeute, versionZeile, FREGLER_TEXT as T, FREGLER_MAX_LAST, BESETZUNG_WIE, BESETZUNG_KEINE, BESETZUNG_VON } from "../funktionRegler.js";
 import { WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR, WAS_WAERE_LISTE, WAS_WAERE_TEXT as WW } from "../wasWaere.js";
 
+// M10-V5 (04.12) porte visuelle 6 : la coque des cartes du Cockpit, DEUX graisses (400 / --fw-text, libellés et boutons compris),
+// l'échelle --t-*, les jetons --sp-* / --bd / --r-* / --tap (jamais de px en dur), boutons à la hauteur des champs, icônes au trait,
+// champs nombres à la largeur du contenu, résultat en lignes régulières.
+const KNOPF = { flex: "0 0 auto", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
+  fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" };
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+    border: "var(--bd)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
-  h4: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  form: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end", minWidth: 0 },
+  h: { margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  text: { margin: 0, paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)", fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  label: { fontWeight: "var(--fw-text)" },
+  form: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))", alignItems: "end", minWidth: 0,
+    padding: "var(--sp-4)", background: "var(--flaeche-hoch)", border: "var(--bd-soft)", borderRadius: "var(--r-m)" },
+  zahl: { width: "8rem", maxWidth: "100%", textAlign: "right" },
   block: { display: "grid", gap: "var(--sp-2)", minWidth: 0 },
-  knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
-  klein: { minHeight: "var(--tap)", flex: "0 0 auto" },
-  ul: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" },
-  version: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", minWidth: 0 },
-  muted: { color: "var(--tx-muted)" },
+  knoepfe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  gross: KNOPF,
+  rechnen: { ...KNOPF, justifySelf: "start" },
+  klein: { ...KNOPF, paddingInline: "var(--sp-3)" },
+  leise: { ...KNOPF, paddingInline: "var(--sp-3)", background: "transparent", borderColor: "transparent", boxShadow: "none", color: "var(--tinte)" },
+  ul: { margin: 0, padding: 0, listStyle: "none", display: "grid", minWidth: 0, borderTop: "var(--bd-soft)" },
+  version: { display: "flex", flexWrap: "wrap", gap: "var(--sp-1) var(--sp-3)", alignItems: "center", justifyContent: "space-between", minWidth: 0,
+    paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)" },
+  versionText: { flex: "1 1 14rem", minWidth: 0, margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  muted: { color: "var(--tx-muted)", fontWeight: 400 },
 });
 const GRUND_MIN = 3;
 const GRUND_MAX = 300;
@@ -114,8 +129,8 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
     setLaeuft(false);
   };
 
-  const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
-  const zahlFeld = (k, min, max, extra = {}) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-fregler-feld={k} {...extra} />;
+  const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={S.label}>{tt(label)}</span>{kind}</label>;
+  const zahlFeld = (k, min, max, extra = {}) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-fregler-feld={k} style={S.zahl} {...extra} />;
   const besetzung = (k) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-fregler-feld={k}>
       <option value={BESETZUNG_WIE}>{tt(T.wie)}</option>
@@ -129,8 +144,8 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
   return (
     <div style={S.karte} data-cockpit="funktion-regler">
       <div style={S.kopf}>
-        <h3 style={S.h}>{T.ic} {tt(T.titel)}</h3>
-        <button type="button" className="tb-knopf" style={S.klein} aria-expanded={offen} data-fregler-geste="oeffnen" onClick={umschalten}>{offen ? tt("Schließen") : tt("Öffnen")}</button>
+        <h3 style={S.h}><span style={S.ic} aria-hidden="true"><LinienIcon name="users" size={20} /></span>{tt(T.titel)}</h3>
+        <button type="button" className="tb-knopf" style={S.leise} aria-expanded={offen} data-fregler-geste="oeffnen" onClick={umschalten}>{offen ? tt("Schließen") : tt("Öffnen")}</button>
       </div>
       <p className="tb-hinweis" style={S.muted}>{tt(T.unter)}</p>
       {offen ? (
@@ -157,7 +172,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
                   {aktiveM.map((m) => <option key={m.id} value={m.id}>{m.name || m.id}</option>)}
                 </JosanWahl>))}
               {ein.ablauf ? feld("Wie viele mehr?", zahlFeld("anzahl", 1, WAS_WAERE_MAX_MEHR)) : null}
-              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-fregler-geste="rechnen" disabled={laeuft || liest} onClick={rechnen}>▶ {tt("Durchspielen")}</button>
+              <button type="button" className="tb-knopf-prim" style={S.rechnen} data-fregler-geste="rechnen" disabled={laeuft || liest} onClick={rechnen}><LinienIcon name="chevron" size={18} />{tt("Durchspielen")}</button>
             </div>
           )}
           {lage && aktiveF.length ? <p className="tb-hinweis" style={S.muted} data-fregler-lage="">{f}: {lage.text}</p> : null}
@@ -181,12 +196,12 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
                     <h4 style={S.h4}>{tt("Höchstlast von")} {f}: {grenze(ergebnis.zahlen.alt)} → {grenze(entwurf.wert)}</h4>
                     <p className="tb-hinweis" style={S.muted}>{tt(T.nur_last)}</p>
                     <p className="tb-hinweis" style={S.muted}>{tt(T.motor_nicht)}</p>
-                    <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+                    <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={S.label}>{tt("Grund")}</span>
                       <input className="tb-feld-text" type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX} onChange={(e) => setGrund(e.target.value)} data-fregler-grund="" /></label>
                     {!grundOk ? <p className="tb-hinweis" style={S.muted}>{tt("Bitte einen Grund angeben (3–300 Zeichen).")}</p> : null}
                     <div style={S.knoepfe}>
-                      <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} onClick={uebernehmen}>{tt("Übernehmen")}</button>
-                      <button type="button" className="tb-knopf" style={S.gross} data-fregler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
+                      <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>
+                      <button type="button" className="tb-knopf" style={S.gross} data-fregler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
                     </div>
                   </div>
                 ) : <p className="tb-hinweis" style={S.muted} data-fregler-keine-uebernahme="">{ergebnis.stand === null ? `${tt("Gespeicherte Höchstlast")}: ${tt(WW.nicht_gelesen)} — ${tt("Übernehmen ist nicht möglich.")}` : tt(T.unveraendert)}</p>}
@@ -198,8 +213,8 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
               <h4 style={S.h4}>{tt("Letzte Änderungen der Höchstlast")}</h4>
               {versionen.map((v) => (
                 <div key={v.version} style={S.version} data-fregler-version={v.version}>
-                  <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}>{versionZeile(v, funktionen)}</span>
-                  {v.gilt === true ? <button type="button" className="tb-knopf" style={S.klein} data-fregler-geste="zurueck" disabled={laeuft} onClick={() => zurueck(v.version)}>{tt("Zurücksetzen")}</button> : null}
+                  <span style={S.versionText}>{versionZeile(v, funktionen)}</span>
+                  {v.gilt === true ? <button type="button" className="tb-knopf" style={S.leise} data-fregler-geste="zurueck" disabled={laeuft} onClick={() => zurueck(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
                 </div>
               ))}
             </div>

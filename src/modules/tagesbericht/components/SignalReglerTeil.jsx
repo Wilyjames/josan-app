@@ -13,6 +13,7 @@ import { useId, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : les icônes au trait du design system
 import { reglerRepository } from "../zwillingSignalRegler.js";
 import { reglerKatalog, geltenderRegler, reglerAenderung, reglerVergleich, reglerText, reglerZeilen, reglerFehler, reglerVersionZeilen,
   reglerName, reglerStandText, REGLER_TEXT as T, REGLER_PRIO, REGLER_GESPERRT } from "../signalRegler.js";
@@ -106,14 +107,15 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
     setMeldung({ fehler: false, text: `${tt(T.zurueck)} ${res && res.version}.` });
   };
 
-  const feld = (label, kind, key) => <label key={key} className="tb-feld" style={{ minWidth: 0 }} data-regler-feld={key}><span className="tb-feld-label">{label}</span>{kind}</label>;
+  const feld = (label, kind, key) => <label key={key} className="tb-feld" style={{ minWidth: 0 }} data-regler-feld={key}><span className="tb-feld-label" style={S.label}>{label}</span>{kind}</label>;
   const r = sim ? sim.r : null;
   const zeilen = r && !r.fehler ? reglerZeilen(r) : [];
   const vZeilen = antwort ? reglerVersionZeilen(antwort) : [];
 
   return (
     <div style={S.teil} data-regler="teil">
-      <button type="button" className="tb-knopf" style={S.kopf} aria-expanded={auf} data-regler-geste="oeffnen" onClick={oeffnen}>{auf ? "▾" : "▸"} {tt(T.titel)}</button>
+      <button type="button" className="tb-knopf" style={S.kopf} aria-expanded={auf} data-regler-geste="oeffnen" onClick={oeffnen}>
+        <span aria-hidden="true" style={{ display: "inline-flex", transform: auf ? "rotate(90deg)" : "none" }}><LinienIcon name="chevron" size={18} /></span>{tt(T.titel)}</button>
       {auf ? (
         <div style={S.inhalt} data-regler-inhalt="">
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.was)}</p>
@@ -128,16 +130,16 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
                   {offene.map((x) => <option key={x.signal} value={x.signal}>{tt(reglerName(x.signal))}</option>)}
                 </JosanWahl>), "signal")}
               {tageJetzt.map((t, i) => feld(`${tt("Stufe")} ${i + 1} (${tt(k.richtung === "vor" ? "Tage vorher" : "Tage danach")}, ${k.min}–${k.max})`, (
-                <input className="tb-feld-text" style={S.eingabe} type="number" inputMode="numeric" min={k.min} max={k.max} name={`${basis}-tage-${i + 1}`} value={t}
+                <input className="tb-feld-text" style={S.zahl} type="number" inputMode="numeric" min={k.min} max={k.max} name={`${basis}-tage-${i + 1}`} value={t}
                   onChange={(e) => { const n = [...tageJetzt]; n[i] = e.target.value; setTage(n); setMeldung(null); }} data-regler-zahl={i + 1} />), `stufe-${i + 1}`))}
               {feld(tt("Priorität"), (
                 <JosanWahl className="tb-feld-text" name={`${basis}-prio`} value={prioJetzt} onChange={(e) => { setPrio(e.target.value); setMeldung(null); }} data-regler-wahl="prio">
                   {REGLER_PRIO.map((p) => <option key={p} value={p}>{tt(p)}</option>)}
                 </JosanWahl>), "prio")}
-              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regler-geste="simulieren" disabled={laeuft} onClick={simulieren}>▶ {tt("Simulieren")}</button>
+              <button type="button" className="tb-knopf-prim" style={S.simulieren} data-regler-geste="simulieren" disabled={laeuft} onClick={simulieren}><LinienIcon name="chevron" size={18} />{tt("Simulieren")}</button>
             </div>
           ) : null}
-          {k ? <p style={S.text} data-regler-gilt={gilt.version}>{tt("Gilt jetzt")}: <b>{reglerStandText(k, gilt)}</b>{gilt.standard ? ` (${tt("Standard")})` : ""}</p> : null}
+          {k ? <p style={S.text} data-regler-gilt={gilt.version}>{tt("Gilt jetzt")}: <span style={S.stark}>{reglerStandText(k, gilt)}</span>{gilt.standard ? ` (${tt("Standard")})` : ""}</p> : null}
           {zu.length ? (
             <ul style={S.liste} data-regler-gesperrt-liste="">
               {zu.map((x) => <li key={x.signal} style={{ ...S.text, color: "var(--tx-muted)" }} data-regler-zu={x.signal}>{tt(reglerName(x.signal))} · {x.tage.join(" / ")} {tt("Tage")} — {tt("noch nicht einstellbar")}: {tt(REGLER_GESPERRT[x.gesperrt_grund] || x.gesperrt_grund)}</li>)}
@@ -153,25 +155,25 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
               <ul style={S.liste} data-regler-zeilen="">{zeilen.map((z) => <li key={z.key} style={S.text} data-regler-zeile={z.key}>{tt(z.text)}</li>)}</ul>
               {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regler-hinweis="">{tt(h)}</p>)}
               <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.annahme)}</p>
-              <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+              <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={S.label}>{tt("Grund")}</span>
                 <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
                   onChange={(e) => setGrund(e.target.value)} data-regler-grund="" /></label>
               {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
               <div style={S.knoepfe}>
-                {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regler-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
-                <button type="button" className="tb-knopf" style={S.gross} data-regler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+                {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regler-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
+                <button type="button" className="tb-knopf" style={S.gross} data-regler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
               </div>
             </div>
           ) : null}
           {vZeilen.length ? (
             <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-regler-versionen="">
-              <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen der Schwellen in Tagen")}</p>
+              <p style={S.h4}>{tt("Versionen der Schwellen in Tagen")}</p>
               <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
                 {vZeilen.slice(0, 10).map((v) => (
                   <li key={v.version} style={S.versionZeile} data-regler-version={v.version}>
-                    <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                    {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-regler-geste="zuruecksetzen"
-                      disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+                    <span style={S.versionText}><span style={S.stark}>{v.version}</span> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                    {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={S.leise} data-regler-geste="zuruecksetzen"
+                      disabled={laeuft} onClick={() => zuruecksetzen(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
                   </li>
                 ))}
               </ul>
@@ -183,19 +185,34 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
   );
 }
 
-// styles INLINE, les jetons du Cockpit (les mêmes que la partie du lot S)
+// styles INLINE, les jetons du Cockpit (les mêmes que la partie du lot S).
+// M10-V5 (04.12) porte visuelle 6 : DEUX graisses (400 / --fw-text, libellés et boutons compris), l'échelle --t-*, les jetons
+// --sp-* / --bd / --r-* / --tap (jamais de px en dur), boutons à la hauteur des champs (primaire, secondaire, discret), icônes au trait.
+// `teil` commence toujours par grid-column (le banc AUS/AN du lot T6a repère la sous-partie par ce début).
+const KNOPF = { flex: "0 0 auto", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
+  fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" };
 const S = Object.freeze({
-  teil: { gridColumn: "1 / -1", display: "grid", gap: "var(--sp-3)", minWidth: 0, overflowWrap: "anywhere", paddingBlockStart: "var(--sp-3)", borderTop: "1px solid var(--linie)" },
-  kopf: { minHeight: "52px", fontSize: "var(--fs-md)", textAlign: "start", width: "100%" },
+  teil: { gridColumn: "1 / -1", display: "grid", gap: "var(--sp-3)", minWidth: 0, overflowWrap: "anywhere", paddingBlockStart: "var(--sp-3)", borderTop: "var(--bd)" },
+  kopf: { display: "flex", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "var(--tap)", padding: "0 var(--sp-1)", textAlign: "start",
+    background: "transparent", borderColor: "transparent", boxShadow: "none", borderRadius: "var(--r-s)", color: "var(--tinte)",
+    fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", justifyContent: "flex-start" },
   inhalt: { display: "grid", gap: "var(--sp-3)", minWidth: 0 },
-  raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
-  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
+  raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 11rem), 1fr))", alignItems: "end" },
+  label: { fontWeight: "var(--fw-text)" },
+  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
+    border: "var(--bd-soft)", borderRadius: "var(--r-m)" },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
+  text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  stark: { fontWeight: "var(--fw-text)", fontVariantNumeric: "tabular-nums" },
   liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
-  knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
-  eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
-  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
+  knoepfe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  gross: KNOPF,
+  simulieren: { ...KNOPF, justifySelf: "start" },
+  leise: { ...KNOPF, background: "transparent", borderColor: "transparent", boxShadow: "none", color: "var(--tinte)" },
+  eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box" },
+  zahl: { minHeight: "var(--tap)", width: "8rem", maxWidth: "100%", boxSizing: "border-box", textAlign: "right" },
+  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-1) var(--sp-3)", minWidth: 0,
+    paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)" },
+  versionText: { flex: "1 1 14rem", minWidth: 0, margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
 });

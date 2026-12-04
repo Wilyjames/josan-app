@@ -29,6 +29,7 @@ import EskalationKetteTeil from "./EskalationKetteTeil.jsx";   // lot G2 (M10 04
 import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
 import { globalRechnenNetz, globalRechnerSchliessen, globalRunde } from "../../zwillingRechner/rejeuGlobalRechner.js";   // G1-bis : dans son Worker (hier : globalRechnen, sur le fil)
 import { prozent } from "../steuerungTempo.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (décision 66) : en-tête premium sous G2 AN
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
@@ -273,12 +274,13 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     await fertig(`${tt(R.zurueck)} ${res && res.version}.`);
   };
 
-  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const glob = zwillingRejeuGlobalAn();   // M10-V5 (04.12) porte visuelle 6 : la carte premium sous la clé du rejeu global (AUS : faux, la carte d'hier)
+  const feld = (label, kind, k, stil = glob ? SG.label : undefined) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label" style={stil}>{tt(label)}</span>{kind}</label>;   // M10-V5 (04.12) : `stil` seulement pour la partie G2 (clé AN) ; AUS : undefined, aucun attribut — le rendu d'hier
   const wahl = (k, value, optionen, onChange = setze(k)) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-wahl={k}>
       {optionen.map((o) => <option key={o.id} value={o.id}>{tt(o.text)}</option>)}
     </JosanWahl>);
-  const zahl = (k, value, min, max, onChange) => <input className="tb-feld-text" style={S.eingabe} type="number" inputMode="numeric" min={min} max={max}
+  const zahl = (k, value, min, max, onChange) => <input className="tb-feld-text" style={glob ? SG.zahl : S.eingabe} type="number" inputMode="numeric" min={min} max={max}
     name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-zahl={k} />;
   const r = sim ? sim.r : null;
   const zeilen = r && !r.fehler && !r.global ? vergleichZeilen(r) : [];   // M10 (04.12) lot G1 : le global a ses lignes (hier : sans !r.global)
@@ -293,58 +295,64 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   // M10 (04.12) lot G1 « rejeu global » : la différence de TOUT le réseau (sous la clé seulement ; hier : sans)
   // Greffe de f20ec4792b : le rapport est fait de composants mémorisés (GlobalKopf, GlobalAblaeufe, GlobalGrenzen) — mêmes éléments,
   // même ordre ; React ne les redessine pas quand on tape le Grund (hier : un seul bloc dans le rendu de la carte).
+  const P = glob ? SG : S;   // M10-V5 (04.12) porte visuelle 6 : la carte sous la clé du rejeu global (G1-bis) ; AUS / sans la clé : S, à l'octet
   const globalErgebnis = () => {
     const anzahl = verlauf && Array.isArray(verlauf.ablaeufe) ? verlauf.ablaeufe.length : null;
     return (
-      <div style={{ ...S.bereich }} data-regel-ergebnis={r.art} data-regel-global="">
-        <p style={S.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
+      <div style={{ ...P.bereich }} data-regel-ergebnis={r.art} data-regel-global="">
+        <p style={P.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
         <GlobalKopf r={r} ms={sim.ms} worker={!!sim.worker} anzahl={anzahl} />
         <GlobalAblaeufe r={r} modelle={modelle} alleNeben={alleNeben} alleZeigen={alleZeigen} />
         <GlobalGrenzen r={r} funktionen={funktionen} />
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.annahme)}</p>
-        <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
-          <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
+        <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={glob ? SG.label : undefined}>{tt("Grund")}</span>
+          <input className="tb-feld-text" style={P.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
             onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
         {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
-        <div style={S.knoepfe}>
-          {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
-          <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+        <div style={P.knoepfe}>
+          {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
+          <button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : "✖ "}{tt("Verwerfen")}</button>
         </div>
       </div>
     );
   };
 
   return (
-    <div ref={wurzel} style={S.karte} data-cockpit="regel-test">
-      <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
+    <div ref={wurzel} style={P.karte} data-cockpit="regel-test">
+      {ketteTeil || glob ? <button type="button" className="tb-knopf" style={V5_KOPF.knopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
+        <span style={V5_KOPF.titel}><span style={V5_KOPF.ic} aria-hidden="true"><LinienIcon name="einstellungen" size={20} /></span>{tt(R.titel)}</span>
+        <span aria-hidden="true" style={{ display: "inline-flex", transform: offen ? "rotate(90deg)" : "none" }}><LinienIcon name="chevron" size={18} /></span>
+      </button> : <button type="button" className="tb-knopf" style={P.kopfKnopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
         <span>🧪 {tt(R.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
-      </button>
+      </button>}{/* M10-V5 (décision 66) : en-tête premium quand la carte porte la partie G2 (clé zwilling:eskalation_1204 AN) ou sous la clé du rejeu global (porte visuelle 6) ; sinon celui d'hier, à l'octet */}
       {offen ? <>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.was)}</p>
         {gesperrt ? <p className="tb-fehler" data-regel-gesperrt="">{tt(gesperrt)}</p> : null}
         {verlauf === undefined ? <p className="tb-hinweis" data-regel-laedt="">{tt("Bitte warten …")}</p> : null}
         {verlauf === null ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-nicht-gelesen="verlauf">{tt(R.nicht_gelesen)}</p> : null}
-        {form.quelle !== "hand" ? <p style={S.text} data-regel-quelle={form.quelle}>
-          <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
+        {form.quelle !== "hand" ? <p style={P.text} data-regel-quelle={form.quelle}>
+          {ketteTeil || glob ? <span style={V5_KOPF.stark}>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</span>
+            : <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>}{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
         {verlauf && !gesperrt ? (
-          <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
+          <div style={{ ...P.bereich, gridTemplateColumns: glob ? "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))" : "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
             {ketteTeil ? <EskalationKetteTeil key={JSON.stringify([form.ablaufId, form.nr, form.wert])} verlauf={verlauf} modelle={modelle} funktionen={funktionen}
-              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
+              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art", { fontWeight: "var(--fw-text)" })}
               entwurf={{ ablaufId: form.ablaufId || ablaufId, nr: form.nr === "" ? null : Number(form.nr), wert: form.wert, quelle: form.quelle, beleg: form.beleg }} onVerwerfen={verwerfen} onGeschrieben={laden} /> : signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
               {feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
-              {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
+              {form.signal && form.art === "stufe" ? <p style={P.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
               {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
                 [...(form.art === "stufe" ? [{ id: "", text: "Ganzer Ablauf" }] : []), ...schritte.map((s) => ({ id: String(s.nr), text: titel(s.nr) }))]), "nr")}
               {form.art === "frist" ? feld(`Frist (Werktage, 0–${FRIST_MAX})`, zahl("frist", String(wertJetzt()), 0, FRIST_MAX, setze("wert")), "wert") : null}
               {form.art === "traeger" ? feld("Neuer Träger", wahl("wert", String(wertJetzt()), aktiveF.map((f) => ({ id: f.id, text: f.name || f.id }))), "wert") : null}
               {form.art === "stufe" ? feld("Neue Stufe", wahl("wert", String(wertJetzt()), [0, 1, 2, 3].map((s) => ({ id: String(s), text: STUFE_TEXT[s] }))), "wert") : null}
-              {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
+              {kette ? <p style={{ ...P.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: {glob ? <span style={V5_KOPF.stark}>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</span> : <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>}
                 {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
               {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
-              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet} title={rechnet ? tt("Die Simulation läuft noch …") : undefined}
-                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? (rechnet.global ? `⏳ ${tt("Simuliere …")}` : `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}`) : `▶ ${tt("Simulieren")}`}</button>
+              <button type="button" className="tb-knopf-prim" style={glob ? SG.simulieren : { ...P.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet} title={rechnet ? tt("Die Simulation läuft noch …") : undefined}
+                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{glob ? (rechnet ? <><LinienIcon name="clock" size={18} />{rechnet.global ? tt("Simuliere …") : `${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}`}</> : <><LinienIcon name="chevron" size={18} />{tt("Simulieren")}</>)
+                  : rechnet ? (rechnet.global ? `⏳ ${tt("Simuliere …")}` : `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}`) : `▶ ${tt("Simulieren")}`}</button>
               {rechnet ? (rechnet.global ? <GlobalFortschritt anmelden={anmelden} abbrechen={abbrechenGlobal} />
-                : <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="verwerfen" data-regel-laeuft="" onClick={verwerfen}>✖ {tt("Verwerfen")}</button>) : null}
+                : <button type="button" className="tb-knopf" style={{ ...P.gross, width: "100%" }} data-regel-geste="verwerfen" data-regel-laeuft="" onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : "✖ "}{tt("Verwerfen")}</button>) : null}
             </>}
           </div>
         ) : null}
@@ -354,36 +362,36 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
         </div>
         {r && !r.fehler && r.global ? globalErgebnis() : null}
         {r && !r.fehler && !r.global ? (
-          <div style={{ ...S.bereich }} data-regel-ergebnis={r.art}>
-            <p style={S.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
-            <ul style={S.liste} data-regel-zeilen="">{zeilen.map((z) => <li key={z.key} style={S.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
+          <div style={{ ...P.bereich }} data-regel-ergebnis={r.art}>
+            <p style={P.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
+            <ul style={P.liste} data-regel-zeilen="">{zeilen.map((z) => <li key={z.key} style={P.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
             {last.length ? <>
-              <p style={{ ...S.text, fontWeight: 700 }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
-              <ul style={S.liste} data-regel-last="">{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+              <p style={glob ? SG.h4 : { ...P.text, fontWeight: 700 }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
+              <ul style={P.liste} data-regel-last="">{last.map((z) => <li key={z.key} style={P.text}>{z.text}</li>)}</ul>
             </> : null}
             {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-hinweis="">{tt(h)}</p>)}
             <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.annahme)}</p>
-            <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
-              <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
+            <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={glob ? SG.label : undefined}>{tt("Grund")}</span>
+              <input className="tb-feld-text" style={P.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
                 onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
-            <div style={S.knoepfe}>
-              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
-              <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+            <div style={P.knoepfe}>
+              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
+              <button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : "✖ "}{tt("Verwerfen")}</button>
             </div>
           </div>
         ) : null}
-        {r && r.fehler && entwurfDa ? <div style={S.knoepfe}><button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" onClick={verwerfen}>✖ {tt("Verwerfen")}</button></div> : null}
+        {r && r.fehler && entwurfDa ? <div style={P.knoepfe}><button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : "✖ "}{tt("Verwerfen")}</button></div> : null}
         {versionen === null && !gesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-nicht-gelesen="versionen">{tt("Versionen: nicht gelesen.")}</p> : null}
         {vZeilen.length ? (
           <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-regel-versionen="">
-            <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen")}</p>
-            <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
+            <p style={glob ? SG.h4 : { ...P.text, fontWeight: 700 }}>{tt("Versionen")}</p>
+            <ul style={{ ...P.liste, listStyle: "none", paddingInlineStart: 0 }}>
               {vZeilen.slice(0, 10).map((v) => (
-                <li key={v.version} style={S.versionZeile} data-regel-version={v.version}>
-                  <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                  {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-regel-geste="zuruecksetzen"
-                    disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+                <li key={v.version} style={P.versionZeile} data-regel-version={v.version}>
+                  <span style={{ ...P.text, flex: glob ? "1 1 14rem" : "1 1 220px", minWidth: 0 }}>{glob ? <span style={V5_KOPF.stark}>{v.version}</span> : <b>{v.version}</b>} · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                  {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={glob ? SG.leise : { ...P.gross, flex: "0 1 auto" }} data-regel-geste="zuruecksetzen"
+                    disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>{glob ? <LinienIcon name="zurueck" size={18} /> : "↩ "}{tt("Zurücksetzen")}</button> : null}
                 </li>
               ))}
             </ul>
@@ -396,21 +404,20 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
 
 // M10 (04.12) lot G1 « rejeu global » — greffe de f20ec4792b : le rapport en trois composants mémorisés (mêmes éléments, même ordre).
 const NEBEN_ZEIGEN = 8;
-const FETT = { fontWeight: 700 };   // S est défini plus bas : le style complet se fait au rendu
 /** La durée (et où le calcul a tourné) et les lignes de tête. */
 const GlobalKopf = memo(function GlobalKopf({ r, ms, worker, anzahl }) {
   const sek = !Number.isFinite(ms) ? null : ms < 100 ? "< 0,1" : (ms / 1000).toFixed(1).replace(".", ",");
   return (
     <>
-      <p style={S.text} data-regel-dauer={ms} data-regel-rechner={worker ? "worker" : "faden"}>{tt("Ganzes Netz nachgespielt")}: {anzahl === null ? tt(GLOBAL_TEXT.nicht_gelesen) : `${anzahl} ${tt("Abläufe")}`}, {tt("vier Wochen")}{sek ? ` · ${tt("gerechnet in")} ${sek} s` : ""}</p>
-      <ul style={S.liste} data-regel-zeilen="">{globalZeilen(r).map((z) => <li key={z.key} style={S.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
+      <p style={SG.text} data-regel-dauer={ms} data-regel-rechner={worker ? "worker" : "faden"}>{tt("Ganzes Netz nachgespielt")}: {anzahl === null ? tt(GLOBAL_TEXT.nicht_gelesen) : `${anzahl} ${tt("Abläufe")}`}, {tt("vier Wochen")}{sek ? ` · ${tt("gerechnet in")} ${sek} s` : ""}</p>
+      <ul style={SG.liste} data-regel-zeilen="">{globalZeilen(r).map((z) => <li key={z.key} style={SG.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
     </>
   );
 });
 /** Les Abläufe directs, puis les autres (repliés au-delà de NEBEN_ZEIGEN). G1-bis (relecture M3) : les deux listes viennent du calcul
  *  (`direkte`, `andere`) — la même règle que l'en-tête « Nebenwirkungen … in N Abläufen » ; paliers globaux : tous les Abläufe. */
 const GlobalAblaeufe = memo(function GlobalAblaeufe({ r, modelle, alleNeben, alleZeigen }) {
-  const fett = { ...S.text, ...FETT };
+  const fett = SG.h4;
   const alleDirekt = r.aenderung && r.aenderung.art === "eskalation" && !r.aenderung.kette;
   const signalStufe = r.aenderung && r.aenderung.art === "stufe" && r.aenderung.stufeArt === "signal";
   const eigene = r.direkte;
@@ -420,33 +427,33 @@ const GlobalAblaeufe = memo(function GlobalAblaeufe({ r, modelle, alleNeben, all
     <>
       {eigene.length ? <>
         <p style={fett}>{tt(signalStufe ? "Abläufe dieses Signals" : "Dieser Ablauf")}{signalStufe ? ` (${eigene.length})` : ""}</p>
-        <ul style={S.liste} data-regel-eigen="">{eigene.map((x) => <li key={x.ablauf_id || "-"} style={S.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
+        <ul style={SG.liste} data-regel-eigen="">{eigene.map((x) => <li key={x.ablauf_id || "-"} style={SG.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
       </> : null}
       {andere.length ? <>
         <p style={fett}>{tt(alleDirekt ? "Änderungen je Ablauf" : "Nebenwirkungen in anderen Abläufen")} ({andere.length})</p>
-        <ul style={S.liste} data-regel-neben="">{sichtbar.map((x) => <li key={x.ablauf_id || "-"} style={S.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
-        {andere.length > sichtbar.length ? <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="alle-ablaeufe" onClick={alleZeigen}>
+        <ul style={SG.liste} data-regel-neben="">{sichtbar.map((x) => <li key={x.ablauf_id || "-"} style={SG.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
+        {andere.length > sichtbar.length ? <button type="button" className="tb-knopf" style={SG.leise} data-regel-geste="alle-ablaeufe" onClick={alleZeigen}>
           {tt("Alle anzeigen")} ({andere.length})</button> : null}
-      </> : <p style={S.text} data-regel-neben="0">{tt(alleDirekt ? "Keine Änderung in den Abläufen." : "Keine Nebenwirkungen in anderen Abläufen.")}</p>}
+      </> : <p style={SG.text} data-regel-neben="0">{tt(alleDirekt ? "Keine Änderung in den Abläufen." : "Keine Nebenwirkungen in anderen Abläufen.")}</p>}
     </>
   );
 });
 /** Les plafonds recalculés, la charge par fonction et par destinataire, les remarques. */
 const GlobalGrenzen = memo(function GlobalGrenzen({ r, funktionen }) {
-  const fett = { ...S.text, ...FETT };
+  const fett = SG.h4;
   const last = lastZeilen(r, { funktionen });
   const rollen = rollenZeilen(r, { funktionen });
   return (
     <>
       <p style={fett}>{tt("Obergrenzen aller Abläufe (neu gerechnet)")}</p>
-      <ul style={S.liste} data-regel-grenzen="">{grenzenZeilen(r).map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+      <ul style={SG.liste} data-regel-grenzen="">{grenzenZeilen(r).map((z) => <li key={z.key} style={SG.text}>{z.text}</li>)}</ul>
       {last.length ? <>
         <p style={fett}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
-        <ul style={S.liste} data-regel-last="">{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+        <ul style={SG.liste} data-regel-last="">{last.map((z) => <li key={z.key} style={SG.text}>{z.text}</li>)}</ul>
       </> : null}
       {rollen.length ? <>
         <p style={fett}>{tt("Glocken je Empfänger (vorher → nachher)")}</p>
-        <ul style={S.liste} data-regel-rollen="">{rollen.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+        <ul style={SG.liste} data-regel-rollen="">{rollen.map((z) => <li key={z.key} style={SG.text}>{z.text}</li>)}</ul>
       </> : null}
       {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-hinweis="">{tt(h)}</p>)}
     </>
@@ -462,7 +469,7 @@ function GlobalFortschritt({ anmelden, abbrechen }) {
     <div role="status" style={{ display: "grid", gap: "var(--sp-2)", gridColumn: "1 / -1", minWidth: 0 }} data-regel-fortschritt={p}>
       <progress className="tb-anhang-fortschritt" style={{ width: "100%" }} max={100} value={p} aria-label={tt(GLOBAL_TEXT.fortschritt)} />
       <p className="tb-hinweis" style={{ margin: 0 }}>{tt(GLOBAL_TEXT.laeuft)}: {p} %</p>
-      <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="abbrechen" data-regel-laeuft="" onClick={abbrechen}>✖ {tt(GLOBAL_TEXT.abbrechen)}</button>
+      <button type="button" className="tb-knopf" style={SG.simulieren} data-regel-geste="abbrechen" data-regel-laeuft="" onClick={abbrechen}><LinienIcon name="kreuz" size={18} />{tt(GLOBAL_TEXT.abbrechen)}</button>
     </div>
   );
 }
@@ -482,4 +489,41 @@ const S = Object.freeze({
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
   eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
   versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
+});
+
+// M10-V5 (04.12, décision M10 66) : l'en-tête de la carte quand elle porte la partie G2 (clé zwilling:eskalation_1204 AN) — icône au
+// trait, --t-kopf en --fw-text, rangée de titre sans pilule, à la hauteur --tap ; le Beleg en --fw-text. AUS / sans chaîne : S, à l'octet.
+const V5_KOPF = Object.freeze({
+  knopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "var(--tap)",
+    padding: "0 var(--sp-1)", background: "transparent", borderColor: "transparent", boxShadow: "none", borderRadius: "var(--r-s)",
+    fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", textAlign: "start", color: "var(--tinte)" },
+  titel: { display: "inline-flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  stark: { fontWeight: "var(--fw-text)" },
+});
+
+// M10-V5 (04.12) porte visuelle 6 — la carte sous la clé zwilling:rejeu_global_1204 (G1-bis) : mêmes clés que S, DEUX graisses (400 /
+// --fw-text), l'échelle --t-*, les jetons --sp-* / --bd / --r-* / --tap (jamais de px en dur), boutons à la hauteur des champs,
+// icônes au trait ; le rapport global en lignes régulières. AUS ou sans la clé : S, la carte d'hier à l'octet.
+const SG_KNOPF = { flex: "0 0 auto", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
+  fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" };
+const SG = Object.freeze({
+  ...S,
+  karte: { ...S.karte, border: "var(--bd)" },
+  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
+    border: "var(--bd-soft)", borderRadius: "var(--r-m)" },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
+  text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  label: { fontWeight: "var(--fw-text)" },
+  liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
+  knoepfe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  gross: SG_KNOPF,
+  simulieren: { ...SG_KNOPF, justifySelf: "start" },
+  leise: { ...SG_KNOPF, background: "transparent", borderColor: "transparent", boxShadow: "none", color: "var(--tinte)" },
+  eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box" },
+  zahl: { minHeight: "var(--tap)", width: "8rem", maxWidth: "100%", boxSizing: "border-box", textAlign: "right" },
+  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-1) var(--sp-3)", minWidth: 0,
+    paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)" },
 });

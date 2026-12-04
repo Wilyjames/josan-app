@@ -14,23 +14,34 @@ import { tt } from "../../../i18n.js";
 import { istFehler, tagesberichtRepository } from "../repository.js";
 import { cockpitAlleRepository, cockpitTeilSicht, COCKPIT_ALLE_TEXT as T } from "../cockpitAlle.js";
 
+// M10-V5 (04.12) porte visuelle : DEUX graisses (400 / --fw-text), l'échelle --t-*, les jetons --sp-* / --bd / --r-*, jamais de px
+// en dur ; les trois nombres en colonnes égales et alignées (chiffres tabulaires) ; l'état en pastille de sa teinte.
 const RAND = Object.freeze({
   gruen: { borderInlineStartColor: "var(--st-ok)" },
   orange: { borderInlineStartColor: "var(--st-warn)" },
   rot: { borderInlineStartColor: "var(--st-gefahr)" },
 });
-const FARBE = Object.freeze({ ok: "var(--st-ok)", warn: "var(--st-warn)", neutral: "var(--linie)" });
+const FARBE = Object.freeze({ ok: "var(--st-ok)", warn: "var(--st-warn)", neutral: "var(--st-neutral)" });
+const FLAECHE = Object.freeze({ ok: "var(--st-ok-fl)", warn: "var(--st-warn-fl)", neutral: "var(--st-neutral-fl)" });
 const S = Object.freeze({
-  banner: { display: "grid", gap: "var(--sp-2)", minWidth: 0, padding: "var(--sp-3) var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", overflowWrap: "anywhere" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  zahlen: { display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 },
-  zahl: { display: "grid", gap: "2px", justifyItems: "start", minWidth: 0 },
-  wert: { fontSize: "var(--t-titel)", fontWeight: "var(--fw-zahl)", lineHeight: 1.05, color: "var(--tinte)" },
-  klein: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45, fontWeight: 600 },
-  zeile: { display: "grid", gap: "var(--sp-1)", minWidth: 0, overflowWrap: "anywhere" },
-  balken: { display: "block", height: "6px", minWidth: 0, background: "var(--linie)", borderRadius: "var(--r2)", overflow: "hidden" },
-  voll: { display: "block", height: "100%", background: "var(--st-ok)" },
+  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
+  nurLesen: { margin: 0, fontSize: "var(--t-klein)", fontWeight: 400, color: "var(--tx-muted)", lineHeight: 1.45 },
+  banner: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", color: "var(--tinte)",
+    border: "var(--bd)", borderRadius: "var(--r-m)", overflowWrap: "anywhere" },
+  satz: { margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.35 },
+  punkt: { flex: "0 0 auto", width: "var(--sp-3)", height: "var(--sp-3)", borderRadius: "var(--r-voll)" },
+  zahlen: { display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", minWidth: 0, margin: 0 },
+  zahl: { display: "grid", gap: "var(--sp-1)", alignContent: "start", justifyItems: "start", minWidth: 0, padding: "var(--sp-2) var(--sp-3)",
+    borderRadius: "var(--r-s)", background: "var(--flaeche)", border: "var(--bd-soft)" },
+  wert: { fontSize: "var(--t-titel)", fontWeight: "var(--fw-text)", lineHeight: 1.05, color: "var(--tinte)", fontVariantNumeric: "tabular-nums" },
+  klein: { margin: 0, fontSize: "var(--t-klein)", fontWeight: 400, color: "var(--tx-body)", lineHeight: 1.35 },
+  gruppe: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.45 },
+  liste: { gap: "var(--sp-2)" },
+  zeile: { display: "grid", gap: "var(--sp-1)", minWidth: 0, padding: "var(--sp-2) var(--sp-3)", overflowWrap: "anywhere", fontSize: "var(--t-text)", fontWeight: 400 },
+  balken: { display: "block", height: "var(--sp-1)", minWidth: 0, background: "var(--linie-stark)", borderRadius: "var(--r-voll)", overflow: "hidden" },
+  voll: { display: "block", height: "100%", background: "var(--akzent-tx)", borderRadius: "var(--r-voll)" },
+  mehr: { margin: 0, fontSize: "var(--t-klein)", fontWeight: 400, color: "var(--tx-muted)", listStyle: "none" },
+  fuss: { margin: 0, fontSize: "var(--t-klein)", fontWeight: 400, color: "var(--tx-muted)" },
 });
 
 /** @param {{ meineOffen?: number|null, repo?: object, stamm?: object, start?: { teil?, funktionen? } | null }} props — `start` : bancs. */
@@ -60,41 +71,41 @@ export default function NetzCockpitLesen({ meineOffen = null, repo = cockpitAlle
   }
   const zahl = (wert, text, daten) => <div style={S.zahl} data-cockpit-alle-zahl={daten}><span style={S.wert}>{wert}</span><span style={S.klein}>{tt(text)}</span></div>;
   const zeilen = (xs, mehr) => (
-    <ul className="tb-ablauf-schritte">
+    <ul className="tb-ablauf-schritte" style={S.liste}>
       {xs.map((x) => (
         <li key={x.key} className="tb-ablauf-schritt" style={{ ...S.zeile, ...RAND[x.farbe] }} data-farbe={x.farbe}>
           <span>{x.text}</span>
-          {x.gesamt ? <span style={S.klein} data-cockpit-alle-fortschritt="">{tt(x.fortschritt)}</span> : null}
+          {x.gesamt ? <span style={{ ...S.klein, color: "var(--tx-muted)" }} data-cockpit-alle-fortschritt="">{tt(x.fortschritt)}</span> : null}
           {x.gesamt ? <span style={S.balken} aria-hidden="true"><span style={{ ...S.voll, width: `${x.anteil}%` }} /></span> : null}
         </li>))}
-      {mehr ? <li className="tb-ablauf-name">{tt(T.weitere)}: {mehr}</li> : null}
+      {mehr ? <li style={S.mehr}>{tt(T.weitere)}: {mehr}</li> : null}
     </ul>);
   const wartet = sicht.zahlen.wartet === null ? "–" : sicht.zahlen.wartet;
   return (
     <section className="tb-ablauf" aria-label={tt(T.titel)} data-anker="tagesbericht.netz.cockpit_alle">
-      <div className="tb-ablauf-kopf"><h3>{tt(T.titel)}</h3></div>
-      <p className="tb-hinweis">{tt(sicht.profil)} {tt(T.nur_lesen)}</p>
+      <div className="tb-ablauf-kopf"><h3 style={S.h}>{tt(T.titel)}</h3></div>
+      <p className="tb-hinweis" style={S.nurLesen}>{tt(sicht.profil)} {tt(T.nur_lesen)}</p>
       {!sicht.gelesen ? <p className="tb-fehler" role="alert">{tt(T.unvollstaendig)}</p> : null}
-      <div style={{ ...S.banner, borderInlineStart: `8px solid ${FARBE[sicht.farbe]}` }} role="status" data-cockpit-alle="status" data-status={sicht.status}>
-        <p style={S.satz} data-cockpit-alle-satz="">{tt(sicht.satz)}</p>
+      <div style={{ ...S.banner, background: FLAECHE[sicht.farbe], borderInlineStart: `var(--sp-1) solid ${FARBE[sicht.farbe]}` }} role="status" data-cockpit-alle="status" data-status={sicht.status}>
+        <p style={S.satz} data-cockpit-alle-satz=""><span style={{ ...S.punkt, background: FARBE[sicht.farbe] }} aria-hidden="true" />{tt(sicht.satz)}</p>
         <div style={S.zahlen}>
           {zahl(sicht.zahlen.erledigt, T.heute_erledigt, "erledigt")}
           {zahl(wartet, T.wartet, "wartet")}
           {zahl(sicht.zahlen.probleme, T.probleme, "probleme")}
         </div>
-        {sicht.zahlen.wartet === null ? <p style={S.klein}>{tt(T.wartet)}: {tt(T.wartet_unbekannt)}</p> : null}
+        {sicht.zahlen.wartet === null ? <p style={{ ...S.klein, color: "var(--tx-muted)" }}>{tt(T.wartet)}: {tt(T.wartet_unbekannt)}</p> : null}
       </div>
-      {sicht.probleme.length ? <><div className="tb-ablauf-name">{tt(T.probleme)} ({sicht.probleme.length + sicht.mehrProbleme})</div>
+      {sicht.probleme.length ? <><div className="tb-ablauf-name" style={S.gruppe}>{tt(T.probleme)} ({sicht.probleme.length + sicht.mehrProbleme})</div>
         {zeilen(sicht.probleme, sicht.mehrProbleme)}</> : null}
-      {sicht.laufen.length ? <><div className="tb-ablauf-name">{tt(T.laufen)} ({sicht.laufen.length + sicht.mehrLaufen})</div>
+      {sicht.laufen.length ? <><div className="tb-ablauf-name" style={S.gruppe}>{tt(T.laufen)} ({sicht.laufen.length + sicht.mehrLaufen})</div>
         {zeilen(sicht.laufen, sicht.mehrLaufen)}</> : null}
-      {sicht.vorschlaege === null ? <p className="tb-hinweis" data-cockpit-alle-vorschlaege="nicht">{tt(T.vorschlaege_nicht)}</p>
-        : sicht.vorschlaege.anzahl ? <><div className="tb-ablauf-name" data-cockpit-alle-vorschlaege="">{tt(T.vorschlaege)} ({sicht.vorschlaege.anzahl})</div>
-          <ul className="tb-ablauf-schritte">
-            {sicht.vorschlaege.zeilen.map((v) => <li key={v.key} className="tb-ablauf-schritt">{v.text}</li>)}
-            {sicht.vorschlaege.mehr ? <li className="tb-ablauf-name">{tt(T.weitere)}: {sicht.vorschlaege.mehr}</li> : null}
+      {sicht.vorschlaege === null ? <p className="tb-hinweis" style={S.fuss} data-cockpit-alle-vorschlaege="nicht">{tt(T.vorschlaege_nicht)}</p>
+        : sicht.vorschlaege.anzahl ? <><div className="tb-ablauf-name" style={S.gruppe} data-cockpit-alle-vorschlaege="">{tt(T.vorschlaege)} ({sicht.vorschlaege.anzahl})</div>
+          <ul className="tb-ablauf-schritte" style={S.liste}>
+            {sicht.vorschlaege.zeilen.map((v) => <li key={v.key} className="tb-ablauf-schritt" style={S.zeile}>{v.text}</li>)}
+            {sicht.vorschlaege.mehr ? <li style={S.mehr}>{tt(T.weitere)}: {sicht.vorschlaege.mehr}</li> : null}
           </ul></> : null}
-      {sicht.imSoll ? <p className="tb-hinweis" data-cockpit-alle-imsoll="">{tt(sicht.imSoll)}</p> : null}
+      {sicht.imSoll ? <p className="tb-hinweis" style={S.fuss} data-cockpit-alle-imsoll="">{tt(sicht.imSoll)}</p> : null}
     </section>
   );
 }
