@@ -620,6 +620,16 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // 10.11.2026 · KOMM-12 hotfix (7) 4b21ef05ea : la grille d émojis de la saisie MA (WaEmoji). Posé SEULEMENT
       // grille ouverte (effet gardé par `auf`), retiré à la fermeture ; `dehors` LIT `e.target` et ne fait que fermer.
       "modules/chat/components/WaEmoji.jsx": ["pointerdown"],
+      // 04.12.2026 · M9 : MOBIL-B (M3) + lot g-2 (M9 01.12). <Hinweis> pose, SEULEMENT bulle ouverte (effet gardé par
+      // `z.offen`), un `pointerdown` en capture (`aussen` : un toucher dehors ferme) ; et au pointerdown SUR la puce, un
+      // `pointerup`/`pointercancel` qui se retire lui-même au premier passage (`los` : oublie le pointerType au tour
+      // suivant). Ni l un ni l autre n arrête quoi que ce soit — relu ci-dessous.
+      "components/Hinweis.jsx": ["pointerdown", "pointerup"],
+      // 04.12.2026 · M9 : MOBIL-B (M3), HinweisTippHost, monté une fois. `runter` (pointerdown) LIT pointerType et la
+      // cible et n arrête rien. `klick` (click, capture) n arrête QUE le tap doigt/stylet sur une icône du plan à
+      // `title` (TIPP_HINWEIS_WAHL, hors bouton/lien/champ) : le tap est pour l information (bancs mobil-b). La souris
+      // et tout autre clic passent. Le pointerdown de la sentinelle n est jamais touché — relu ci-dessous.
+      "components/HinweisTippHost.jsx": ["click", "pointerdown"],
     });
     for (const rel of [["modules", "dispoteam", "komm", "BlasenMenue.jsx"], ["modules", "chat", "components", "WaEmoji.jsx"]]) {
       const t = readFileSync(join(SRC, ...rel), "utf8");
@@ -633,6 +643,25 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     expect(weg).toContain('closest(".rk-leiste")');
     expect(weg).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
     expect(rk.slice(rk.indexOf("if (!offen) return undefined;"))).toMatch(/removeEventListener\("pointerdown", weg, true\)/);
+    const hw = readFileSync(join(SRC, "components", "Hinweis.jsx"), "utf8");
+    const aussen = hw.slice(hw.indexOf("const aussen = "), hw.indexOf("const taste = "));
+    expect(aussen.length).toBeGreaterThan(20);
+    expect(aussen).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    expect(hw).toMatch(/if \(!z\.offen[^\n]*return undefined;/);
+    expect(hw).toMatch(/removeEventListener\("pointerdown", aussen, true\)/);
+    const los = hw.slice(hw.indexOf("const los = "), hw.indexOf("document.addEventListener(\"pointerup\", los"));
+    expect(los).toMatch(/removeEventListener\("pointerup", los, true\)/);
+    expect(los).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    const th = readFileSync(join(SRC, "components", "HinweisTippHost.jsx"), "utf8");
+    const runter = th.slice(th.indexOf("const runter = "), th.indexOf("const fokus = "));
+    expect(runter.length).toBeGreaterThan(20);
+    expect(runter).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    const klick = th.slice(th.indexOf("const klick = "), th.indexOf("const taste = "));
+    //  l arrêt n arrive qu après la garde du doigt/stylet ET d une icône à title
+    expect(klick).toMatch(/^const klick = \(e\) => \{\s*if \(!tippen \|\|/);
+    expect(klick.indexOf("if (!el || !text) return;")).toBeGreaterThan(0);
+    expect(klick.indexOf("e.stopPropagation()")).toBeGreaterThan(klick.indexOf("if (!el || !text) return;"));
+    expect(th).toMatch(/removeEventListener\("click", klick, true\)/);
     const pad = readFileSync(join(SRC, "components", "padInSicht.js"), "utf8");
     const garde = pad.slice(pad.indexOf("export function padImBlick("));
     expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);
