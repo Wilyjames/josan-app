@@ -450,14 +450,15 @@ export function belegText(beleg) {
   return t.join(" · ");
 }
 
-/** Les lignes de la différence : [{ key, text }]. */
+/** Les lignes de la différence : [{ key, text }]. M10 (04.12) lot P-2 : une sous-ligne par geste sans changement (même nombre avant /
+ *  après, aucun geste changé — « · Erinnern: 7 → 7 (geändert: 0) ») n'est plus montrée (hier : toute action présente). */
 export function vergleichZeilen(r) {
   if (!r || r.fehler) return [];
   const z = [];
   z.push({ key: "gesten", text: `Gesten des Netzes, die sich ändern würden: ${r.gesten.geaendert}` });
   for (const k of AKTIONEN) {
     const p = r.gesten.pro_aktion[k];
-    if (p && (p.alt || p.neu || p.geaendert)) z.push({ key: `gesten-${k}`, text: `· ${{ starten: "Starten", schliessen: "Schließen", weitergeben: "Weitergeben", erinnern: "Erinnern" }[k]}: ${p.alt} → ${p.neu} (geändert: ${p.geaendert})` });
+    if (p && (p.alt !== p.neu || p.geaendert)) z.push({ key: `gesten-${k}`, text: `· ${{ starten: "Starten", schliessen: "Schließen", weitergeben: "Weitergeben", erinnern: "Erinnern" }[k]}: ${p.alt} → ${p.neu} (geändert: ${p.geaendert})` });
   }
   if (r.verspaetung) {
     const v = r.verspaetung;

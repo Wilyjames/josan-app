@@ -21,7 +21,8 @@ vi.mock("../../../lib/zwilling/reglerSimulation.js", async (orig) => {   // ② 
 });
 import { createElement } from "react";
 import { zeichnen, zuruecksetzen, abbauen, ruhe } from "../../einsatzsteuerung/__tests__/mod-1111-mini.js";
-import NetzSteuerung, { DRUCK_STIL_ID } from "../components/NetzSteuerung.jsx";
+import NetzSteuerung from "../components/NetzSteuerung.jsx";
+import { DRUCK_STIL_ID } from "../netzBerichtDruck.js";   // M10 (04.12) lot P-2 (q4) : le style d impression vit dans son module
 import { BERICHT_ECHT_TEXT } from "../netzSteuerung.js";
 import { STANDARD } from "../../../lib/zwilling/reglerSimulation.js";
 
@@ -51,7 +52,7 @@ const reiter = (r) => r.finde((k) => k.tag === "button" && k.props["data-steueru
 const ansicht = (r) => r.finde((k) => k.props["data-steuerung-bericht-ansicht"])[0].props["data-steuerung-bericht-ansicht"];
 const satz = (r, k) => { const x = r.finde((n) => n.props["data-steuerung-bericht"] === k)[0]; return x ? r.text(x) : null; };
 const zeile = (r, tag) => { const z = r.finde((k) => k.tag === "tr" && k.props["data-steuerung-bericht-tag"] === tag)[0]; return z ? z.kinder.filter((k) => k && (k.tag === "td" || k.tag === "th")).map((k) => r.text(k)) : null; };
-const kopf = (r) => r.finde((k) => k.tag === "thead")[0].kinder.find((k) => k && k.tag === "tr").kinder.filter((k) => k && k.tag === "th").map((k) => r.text(k));
+const kopf = (r) => r.finde((k) => k.tag === "thead")[0].kinder.find((k) => k && k.tag === "tr").kinder.filter((k) => k && k.tag === "th").map((k) => r.text(k));   // eslint-disable-line no-unused-vars -- M10 P-2 : aide gardée (antérieure, inutilisée)
 
 let el;
 async function simuliert() {
