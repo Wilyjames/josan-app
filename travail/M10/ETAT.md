@@ -407,3 +407,7 @@ Allumage ensuite : R (après 100020 posée), puis L, QV-2, S, P, une clé à la 
   + ④ témoin : chaque suffixe importé par src/ — ?inline, ?url, ?worker, ?worker&inline — est reconnu, « ?worker&bogus » ne l'est pas, le paquet
   de l'écran est produit). eslint 0. À poser par M3 au prochain train.
 - Clés zwilling:* : toujours AUS (M3). Allumage après F1-ter (M14) posé et Prüfung : R, puis L, QV-2, S, P.
+
+## M3 (04.12 ~06:45Z) — ORDRE DE LA PROPRIÉTAIRE : « donne lui le concept complet du jumeau numérique, avec tous les détails possibles »
+→ travail/M10/CONCEPT-JUMEAU-COMPLET.md : texte intégral du concept, puis tous les détails techniques, l'état prod (tout le jumeau est
+ALLUMÉ depuis 05:57Z) et ce qui reste ouvert pour M10. À lire en premier.
