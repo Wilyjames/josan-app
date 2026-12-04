@@ -32,6 +32,7 @@ import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé 
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
+import KetteFusionKarte from "./KetteFusionKarte.jsx"; import { ketteFusionHier } from "../zwillingKetteFusion.js";   // M10 (04.12) lot T12 zwilling-kette-fusion (clé zwilling:kette_fusion_1204 AUS : jamais monté)
 
 export const WAS_SPEICHER = "josan:netz-cockpit-1202:was";   // « offen » | « zu » (navigateur seul ; une commodité)
 function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } catch { return null; } }
@@ -382,6 +383,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         zuordnungen={zuordnungen} heute={heute} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) */}
       {entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
+      {ketteFusionHier(an, ich && ich.drole) ? <KetteFusionKarte modelle={modelle} laufend={laufendFehler ? null : laufend} /> : null}{/* M10 (04.12) lot T12 : clé zwilling:kette_fusion_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
 
       {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸️"
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}

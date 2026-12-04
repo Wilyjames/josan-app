@@ -26,14 +26,17 @@ if (SCHREIBEN) {
   fs.writeFileSync(DATEI, `${JSON.stringify({ basis: process.env.FUSION_FIXTURE_BASIS || "", szenen }, null, 1)}\n`);
 }
 const BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8"));
-/** Les scènes où la carte du lot se monte sous « an » : le Cockpit de la Leitung (rendu QV-2 « leitung_cockpit »). */
-const MIT_KARTE = Object.keys(SZENEN).filter((n) => n.endsWith("_rendu_qv2_leitung_cockpit"));
+/** Les scènes où la carte du lot se monte sous « an » : les 5 rendus du Cockpit de la Leitung (lots L et QV-2), sous les deux catalogues.
+ *  Partout ailleurs (onglet sans Cockpit, Einsatzleitung, Abteilung, Büro, sorties pures) : rien. */
+const COCKPIT = ["lernen_cockpit", "lernen_cockpitNichtGelesen", "lernen_cockpitOhneMessungKey", "lernen_tab", "qv2_leitung_cockpit"];
+const MIT_KARTE = ["k2811", "k1204"].flatMap((st) => COCKPIT.map((n) => `${st}_rendu_${n}`));
 
 describe("zwilling:kette_fusion_1204 — AUS = la base b65216a37e à l'octet", () => {
   it("la clé, et l'empreinte prise sur la base", async () => {
     expect(BASIS.basis).toBe("b65216a37e");
     expect(Object.keys(BASIS.szenen)).toEqual(Object.keys(SZENEN));
-    expect(MIT_KARTE).toHaveLength(2);
+    expect(MIT_KARTE).toHaveLength(10);
+    for (const n of MIT_KARTE) expect(Object.keys(SZENEN), n).toContain(n);
     const { FUSION_SCHALTER } = await import("../katalogFusion.js");
     expect(FUSION_SCHALTER).toBe(FUSION_SCHALTER_NAME);
   });
