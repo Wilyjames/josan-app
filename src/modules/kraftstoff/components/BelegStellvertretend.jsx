@@ -114,7 +114,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
         </>}
         <div className="btn-row" style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 12 }}>
           <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
-          <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy || !!betragFehler} data-knopf="bestaetigen">
+          <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy || !!betragFehler} title={betragFehler ? tt("Betrag prüfen — siehe Hinweis am Feld") : ""} data-knopf="bestaetigen">
             {busy ? tt("Wird gespeichert …") : tt(ersetzen ? "Ersetzen und protokollieren" : "Hochladen und protokollieren")}</button>
         </div>
         </div>
