@@ -2605,6 +2605,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:paie_schritt_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-paie-schritt-1204.md",
+   "migration": "20261204200300_netz_paie_schritt.sql",
+   "bemerkung": "04.12 (M10, lot T14, décision de la propriétaire « tout au niveau 3 sauf la paie » ; paie classée PAR ÉTAPE) : AUS (clé absente) = netz_motor_schutz / netz_motor_stufe / netz_zwilling_verlauf rendent ce qu'ils rendaient hier (corps à l'octet + lignes « -- lot T14 » qui ne s'ouvrent que sous la clé ; banc md5 des corps et des niveaux, passage du moteur identique, 0 écriture) ; netz_paie_schritt_klassen rend {aus:true}. AN = la paie est jugée par étape : un Ablauf mixte n'a que ses étapes Lohn ≤ 1 (classe « paie »), les autres prennent la classe du juge pour l'étape ; un Ablauf paie par nature (abwesenheit_ersatz, urlaub_antrag, monatsabschluss_lohn, vorschuss, ou classé paie par la Leitung) reste paie en entier. Lecture netz_paie_schritt_klassen (STABLE, Leitung seule, 42501 sinon ; ni nom ni montant). L'Einstufung de la Leitung n'est pas touchée. Paie et argent ≤ 1. Inverse : rend les corps d'hier, retire les fonctions ; refuse 55000 sous la clé. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:stufe3_vorschlag_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-paie-schritt-1204.md",
+   "migration": "20261204200300_netz_paie_schritt.sql",
+   "bemerkung": "04.12 (M10, lot T14, « Alles auf Stufe 3 außer Lohn und Geld ») : exige netz:paie_schritt_1204 AN. AUS (clé absente) = netz_stufe3_vorschlag / netz_stufe3_uebernehmen / netz_stufe3_zurueck répondent 55000 avant toute lecture, rien n'écrit ; la carte ne monte pas (client : netzStufe3.js, netzStufe3An, par schalterAn, en plus de tagesbericht:netz). AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) voit la proposition calculée par le serveur : chaque étape à 3, sauf ≤ 1 pour Lohn (par étape), Geld, Unterschrift, nicht umkehrbar, extra (la raison est affichée) ; « neu » reste ≤ 1 ; un 0 de la Leitung garde la main. « Übernehmen » (netz_stufe3_uebernehmen(grund, version, simulation)) : simulation de CE changement exigée (netz_steuerung_simulation_pruefen, 55000 / PT409), version lue (PT409), grund 3–300, paie/geld ≤ 1 contrôlés au serveur ; versionné dans netz_stufe3_versionen ; « Zurücksetzen » rend l'état d'avant à l'octet. Le jumeau n'écrit jamais. Inverse : refuse 55000 sous la clé ; la table reste. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "netz:geld_stufe1_1204",
    "prod": null,
    "staging": null,
