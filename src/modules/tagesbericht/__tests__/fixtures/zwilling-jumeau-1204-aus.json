@@ -1,0 +1,27 @@
+{
+ "_quelle": "empreinte de la scène zwilling-jumeau-aus (3 clés M10 absentes) prise le 04.12 sur un worktree jetable à la base prod 35e5c3b641 (fichiers de banc copiés non suivis), 1280 px clair ; md5 = outerHTML de <main>, rufe = noms des appels triés",
+ "leitung": {
+  "md5": "5b8141087471204edbf7d312005aa40e",
+  "laenge": 20695,
+  "rufe": [
+   "netz_echt_status",
+   "netz_leitung_lesen",
+   "netz_messung",
+   "netz_schutz_einstufung",
+   "netz_steuerung_versionen",
+   "tagesbericht_netz_vorschlaege_lesen"
+  ]
+ },
+ "el": {
+  "md5": "889258d96dc4c4719d40cbb8d5a001d8",
+  "laenge": 19389,
+  "rufe": [
+   "netz_echt_status",
+   "netz_leitung_lesen",
+   "netz_messung",
+   "netz_schutz_einstufung",
+   "netz_steuerung_versionen",
+   "tagesbericht_netz_vorschlaege_lesen"
+  ]
+ }
+}
