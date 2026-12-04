@@ -51,6 +51,18 @@ const klickText = (page, text, { tags = "button,[role=button],[role=tab],a,summa
   const alle = [...w.querySelectorAll(tags)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
   const el = alle.find((e) => (genau ? t(e) === text : t(e).includes(text)));
   if (el) { el.scrollIntoView({ block: "center" }); el.click(); return t(el).slice(0, 80); } return null; }, { text, tags, genau, wurzel });
+const meldungen = (page) => page.evaluate(() => [...document.querySelectorAll(".toast,[role=status],[role=alert]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 6));
+/** « Zur Unterschrift freigeben » ouvre une boîte de confirmation : « Jetzt freigeben ». */
+async function freigebenMitBestaetigung(page) {
+  await klick(page, '[data-anker="dokument.freigeben"]'); await warten(1200);
+  const dialog = await page.evaluate(() => { const d = [...document.querySelectorAll("[role=dialog],[role=alertdialog]")].find((e) => (e.innerText || "").includes("Jetzt freigeben")); return d ? (d.innerText || "").replace(/\s+/g, " ").slice(0, 300) : null; });
+  if (dialog) { await klickText(page, "Jetzt freigeben", { genau: true }); await warten(3500); }
+  const rest = await page.evaluate(() => [...document.querySelectorAll("[role=dialog],[role=alertdialog]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").slice(0, 300)));
+  return { dialog, rest };
+}
+async function dialogeSchliessen(page) {
+  for (let i = 0; i < 3; i++) { const t = await klickText(page, "Abbrechen", { genau: true, wurzel: "[role=dialog],[role=alertdialog]" }) || await klickText(page, "Schließen", { genau: true, wurzel: "[role=dialog],[role=alertdialog]" }) || await klickText(page, "OK", { genau: true, wurzel: "[role=dialog],[role=alertdialog]" }); if (!t) break; await warten(600); }
+}
 const text = (page, sel = "body") => page.evaluate((s) => { const e = document.querySelector(s); return e ? (e.innerText || "").replace(/\s+/g, " ").trim() : null; }, sel);
 /** JosanWahl (liste maison) : ouvrir le bouton dont l'aria-label est donné, choisir l'option de valeur `wert`. */
 async function wahl(page, label, wert) {
@@ -99,6 +111,9 @@ const zielTag = wochenTagVon(new Date(periode.von + "T12:00:00")).tag;
 E.periode = periode; E.zielTag = zielTag;
 const post = postausgang();
 const w = await weltStarten({ dist: DIST, edge: lnMailEdge({ post }), log: (s) => log("[welt]", s) });
+/** Connexion par rôle ; un onglet Chromium qui tombe (« Target crashed ») est relancé UNE fois, et c'est noté. */
+const anmelden0 = w.anmelden;
+w.anmelden = async (drole, o) => { try { return await anmelden0(drole, o); } catch (e) { E.neustart = (E.neustart || []).concat(`${drole}: ${String(e && e.message || e).slice(0, 120)}`); return anmelden0(drole, o); } };
 log("welt prête", w.tag, "cible", zielTag);
 const P = Object.fromEntries(PROJEKTE.map((p) => [p.buchstabe, p]));
 const alleDoks = async () => { const d = (await w.kvLesen("state:dokumente")) || []; return Array.isArray(d) ? d : []; };
@@ -224,27 +239,23 @@ s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
 for (let i = 0; i < 40 && !(await s.page.$('[data-anker="menue-eintrag-ln"]')); i++) await warten(500);
 E.lnbMenue = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker^="menue-eintrag-"]')].map((e) => e.getAttribute("data-anker").slice(14)));
 const lnF0 = await lnVon("F");
+/** Le LN-Manager ouvre le LN préparé du projet F : LN › Woche › LNW-Vorbereitung › semaine cible › Baustelle › « Öffnen ». */
 async function lnFOeffnen(page) {
   await menue(page, "ln"); await warten(1500);
-  await zurZielwoche(page);
-  if (!(await sichtbar(page, '[data-anker="ln-postfach"]'))) {
-    for (let i = 0; i < 10 && !(await page.$('[data-anker="ln.bereich-archiv"]')); i++) await warten(500);
-    await klick(page, '[data-anker="ln.bereich-archiv"]'); await warten(2500);
-    if (!(await sichtbar(page, '[data-anker="ln-postfach"]'))) { await klickText(page, "Postfach", { tags: "button,[role=tab]", wurzel: '[data-anker="ln"]' }); await warten(3000); }
-  }
-  if (!(await page.$('[data-anker="ln-postfach"]'))) { await dump(page, "ln-ohne-postfach"); throw new Error("Postfach du module LN introuvable"); }
-  const nr = (await lnVon("F") || {}).lnNummer || "";
-  const gefunden = await page.evaluate(({ nr, titel }) => {
-    const z = [...document.querySelectorAll('[data-anker="ln-postfach.zeile"]')];
-    const t = (e) => (e.innerText || "").replace(/\s+/g, " ");
-    const hit = z.find((e) => nr && t(e).includes(nr)) || z.find((e) => t(e).includes("Musterstadt 1")) || z.find((e) => t(e).includes(titel));
-    if (!hit) return { zeilen: z.length, beispiele: z.slice(0, 5).map((e) => t(e).slice(0, 120)) };
-    const b = hit.querySelector('[data-anker="ln-postfach.oeffnen"]'); hit.scrollIntoView({ block: "center" });
-    const zeile = t(hit).slice(0, 300); if (b && !b.disabled) b.click(); return { zeile, geoeffnet: !!(b && !b.disabled) };
-  }, { nr, titel: P.F.titel });
-  await warten(3500);
-  if (!gefunden.geoeffnet || !(await page.$('[data-anker="dokument.schirm"]'))) { await dump(page, "ln-postfach"); throw new Error("LN F non ouvert : " + JSON.stringify(gefunden).slice(0, 400)); }
-  return gefunden;
+  for (let i = 0; i < 10 && !(await page.$('[data-anker="ln.bereich-woche"]')); i++) await warten(500);
+  await klick(page, '[data-anker="ln.bereich-woche"]'); await warten(2000);
+  await klickText(page, "LNW-Vorbereitung", { tags: "button,[role=tab]" }); await warten(2500);
+  const woche = await zurZielwoche(page);
+  for (let i = 0; i < 10 && !(await page.$('[data-anker="lnw.baustelle-waehlen"]')); i++) await warten(500);
+  const knopf = await page.evaluate(() => { const e = document.querySelector('[data-anker="lnw.baustelle-waehlen"]'); const k = e && (e.classList.contains("jw-knopf") ? e : e.querySelector(".jw-knopf")); if (!k) return false; k.scrollIntoView({ block: "center" }); k.click(); return true; });
+  await warten(600);
+  const option = await page.evaluate((titel) => { const o = [...document.querySelectorAll("[role=option]")]; const t = (e) => (e.innerText || "").replace(/\s+/g, " ").trim(); const h = o.find((x) => t(x).includes(titel)); if (!h) return { optionen: o.map(t).slice(0, 8) }; h.click(); return { gewaehlt: t(h) }; }, P.F.titel);
+  await warten(3000);
+  const oeffnen = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-testid^="lnwv-oeffnen-"]')]; if (!b.length) return 0; b[0].scrollIntoView({ block: "center" }); b[0].click(); return b.length; });
+  await warten(4000);
+  const g = { woche, knopf, option, oeffnen };
+  if (!(await page.$('[data-anker="dokument.schirm"]'))) { await dump(page, "lnw-vorbereitung"); throw new Error("LN F non ouvert : " + JSON.stringify(g).slice(0, 500)); }
+  return g;
 }
 await schritt("3-ln-oeffnen", async () => {
   const g = await lnFOeffnen(s.page);
@@ -257,7 +268,7 @@ await schritt("3-ln-oeffnen", async () => {
 await schritt("3-korrektur", async () => {
   if (!(await klick(s.page, '[data-anker="dokument.bearbeiten"]'))) throw new Error("bouton Bearbeiten absent");
   await warten(1500);
-  await klick(s.page, '[data-anker="lnw-bearbeiten.tabelle-oeffnen"]'); await warten(800);
+  await s.page.evaluate(() => { const su = document.querySelector('[data-anker="lnw-bearbeiten.tabelle-oeffnen"]'); const d = su && su.closest("details"); if (d) d.open = true; }); await warten(800);
   const ziel = await s.page.evaluate(() => {
     const z = [...document.querySelectorAll('[data-anker="lnw-bearbeiten.zelle"]')];
     const e = z.find((x) => /Bemerk/i.test(x.getAttribute("aria-label") || "")) || z[0];
@@ -276,14 +287,15 @@ await schritt("3-korrektur", async () => {
 await schritt("3-freigabe-vor-unterschrift", async () => {
   const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
   let nachKlick = null;
-  if (b.da && !b.disabled) { await klick(s.page, '[data-anker="dokument.freigeben"]'); await warten(2500); nachKlick = { refus: await text(s.page, '[data-anker="dokument.refus"]'), ln: kurz(await lnVon("F")) }; }
+  if (b.da && !b.disabled) { const f = await freigebenMitBestaetigung(s.page); nachKlick = { ...f, refus: await text(s.page, '[data-anker="dokument.refus"]'), meldungen: await meldungen(s.page), ln: kurz(await lnVon("F")) }; await bild(s.page, "06a-freigabe-vor-unterschrift"); await dialogeSchliessen(s.page); }
   return { knopf: b, nachKlick };
 });
 await schritt("3-unterschrift-pad", async () => {
   const zone = '[data-anker="dokument.unterschrift-zone"][data-zone="ln_management"]';
   if (!(await s.page.$(zone))) throw new Error("zone ln_management absente");
   if (!(await klick(s.page, `${zone} [data-anker="dokument.unterschrift-oeffnen"]`))) throw new Error("« In der App unterschreiben » absent : " + (await text(s.page, zone)));
-  await warten(1500);
+  await warten(2000);
+  if (!(await s.page.$('[data-anker="dokument.unterschrift-pad"] canvas'))) { await dump(s.page, "ohne-pad"); throw new Error("pad absent après « In der App unterschreiben » : " + JSON.stringify({ zone: await text(s.page, zone), meldungen: await meldungen(s.page), refus: await text(s.page, '[data-anker="dokument.refus"]') }).slice(0, 500)); }
   const canvas = s.page.locator('[data-anker="dokument.unterschrift-pad"] canvas').first();
   await canvas.scrollIntoViewIfNeeded(); await warten(300);
   const bb = await canvas.boundingBox(); if (!bb) throw new Error("pad sans canvas");
@@ -301,14 +313,14 @@ await schritt("3-freigabe", async () => {
   const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { disabled: e.disabled, title: e.getAttribute("title") } : null; });
   if (!b) throw new Error("bouton Freigabe absent");
   if (b.disabled) throw new Error("Freigabe grisée après signature : " + b.title);
-  await klick(s.page, '[data-anker="dokument.freigeben"]'); await warten(4000);
+  const f = await freigebenMitBestaetigung(s.page);
   const refus = await text(s.page, '[data-anker="dokument.refus"]');
   const ln = await lnVon("F");
   const ents = (ln && ln.entscheidungen) || [];
   const letzte = ents[ents.length - 1] || null;
   const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
   await bild(s.page, "07-freigabe");
-  return { refus, ln: kurz(ln), letzte: letzte ? { art: letzte.art || letzte.typ, dateiId: letzte.nachher && letzte.nachher.dateiId } : null, badge };
+  return { ...f, refus, meldungen: await meldungen(s.page), ln: kurz(ln), letzte: letzte ? { art: letzte.art || letzte.typ, dateiId: letzte.nachher && letzte.nachher.dateiId } : null, badge };
 });
 await schritt("3-nummer-pdf", async () => {
   const ln = await lnVon("F");

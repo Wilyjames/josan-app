@@ -146,7 +146,7 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
   };
   if (plan && plan.length) await planSchreiben(plan, tag);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
-  const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+  const browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
   const rufe = [];      // tous les appels RPC / edge, dans l'ordre : { wer, art, name, body }
   const fremdAlle = []; // tout ce qui a voulu quitter 127.0.0.1 (abandonné)
 
