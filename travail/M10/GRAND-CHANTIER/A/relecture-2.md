@@ -273,4 +273,42 @@ redéfinie : `netz_motor_ausfuehren(uuid,text)`**. Aucun fichier intouchable, 0 
 - **T8** `m10/a-t8-1204` : tête d'origin 5b7e3c8de2 (était 921d3ba3d0) ; ETAT.md : code livré @ef4faf6f4a, porte visuelle d'A9 en WIP ; contre-épreuve AN de
   `schritt-steuerung-1204-aus` rouge connue (décision 81). → en attente de la livraison d'A9.
 - **T17** `m10/a-t17-eskalation-1204` : tête 857ccafce2 « WIP … porte visuelle » (code relu par A15 @78e0c249ff, §18 de relecture.md). → en attente.
-- **T14** `m10/a-t14-1204` : tête aad2f945c4, « en cours » dans ETAT.md (A3). → en attente.
+- **T14** : livré à 20:15Z (ETAT.md : « T14 A3 @aad2f945c4 (fusion avec l'ancien conteneur → M40-T14F) ») → relu au §14.
+- (20:31Z) T8 tête 3925dc7f30, T17 tête 2d8f4f00ef : toujours « en cours » dans ETAT.md (A9, A13) → en attente.
+
+## 14. T14 — `m10/a-t14-1204` @aad2f945c4 (clés `netz:paie_schritt_1204`, `netz:kunde_stufe3_1204`, `netz:stufe3_vorschlag_1204` ; migrations 20261204200300, 200310, 200320) — **code GO avec remarques, NON posable tel quel (fusion M40-T14F obligatoire) ; porte visuelle NON**
+Base f83366bb95 = prod ecb654f141 + T0 @2266dff1fe. Delta propre (f83366bb95 → tête) : 11 commits `M10-A3`, 0 attribution. Aucun fichier intouchable,
+0 lookbehind, 0 DELETE/DROP TABLE, 0 secret, 0 cron, 0 table neuve. Minutes 03 (200300/310/320) : hors {0,1,14}. Lot sous contrôle renforcé (condition 5 de M3).
+- **Corps à l'octet (vérifiés, md5 du corps sans les lignes « -- lot T14 » = corps de départ)** :
+  `netz_motor_schutz` (200300) = 20261202000520 (dernier corps de la prod) + 7 lignes (`d62174de…`) ;
+  `netz_motor_stufe` (200310) = 20261204200000 (T0) + 1 ligne (`e64e5cc9…`) ; `netz_geld_stufe1_verlauf` (200310) = 20261204200000 + 5 lignes (`175432f9…`).
+  Inverses : 55000 sous leur clé, ordre 200320 → 200310 → 200300 → T0.
+- **Paie** : aucune table de paie lue ni écrite, aucun calcul de paie changé ; ce qui change est le CLASSEMENT des étapes (paie par Ablauf → paie par étape) pour le
+  NIVEAU du moteur. Sans la clé T0 AN, 200300 n'a aucun effet (garde ajoutée par A3). Étapes Lohn gardées ≤ 1 : les 31 de l'analyse Verteilung + `material_verlust#5` ;
+  **décision 30 respectée** (`neueinstellung#1/#3` et `material_verlust#5` restent paie : `netz-paie-schritt-1204-pglite.test.js:52-55, 180-183`). Le « Zurücksetzen »
+  ne passe plus par `netz_steuerung_zurueck` (qui remettrait Lohn à 0 et le défaut global à 1) : bonne correction, banc ⑤ à garder.
+- **Paire AUS rejouée** : `netz-stufe3-vorschlag-1204-aus` vert sur la branche ; copié sur la prod nue ecb654f141 (avec le module de clé `stufe3Vorschlag.js`) :
+  les 8 rendus AUS × 4 formes d'AUS et « an sans tagesbericht:netz » **verts** (md5 de la prod), la contre-épreuve AN **rouge** (carte absente). Remarque : tout tient
+  dans UN seul `it` (AUS et contre-épreuve mêlés), et la dernière assertion compare seulement une LONGUEUR après retrait de la carte
+  (`netz-stufe3-vorschlag-1204-aus.test.jsx:27`), pas un md5 : à durcir (md5) — même force que les autres lots.
+- **Bancs rejoués** : légers (carte, aus, netz-p4/p6/paie-7/l5b, gardes hf-ios ; 8 fichiers) **105/105 UTC, 105/105 Berlin** ; `netz-paie-schritt-1204-pglite` **11/11, 11/11** ;
+  `netz-stufe3-vorschlag-1204-pglite` **9/9, 9/9** ; `netz-stufe3-vorschlag-1204-browser` **1/1, 1/1** ; **les 13 voisins que l'agent n'avait PAS joués en UTC, rejoués ici en UTC
+  ET Berlin, tous verts** : netz-geld-stufe1 17, netz-echt-alles 38, -anwenden 21, -fortsetzen 13, netz-motor-1201 10, -2 11, -3 9, netz-reglage-schutz 11,
+  netz-schutz-erweitert 14, netz-steuerung-1201 7, -4 10, netz-zwilling-gleichlauf-1201 23, zwilling-signal-schwelle-gleich 10 ; vertretung-pglite 24/24 (liste avec 300000) ;
+  t12-etat-cible 6/6 ; `db-manifest vergleich` **0 écart** (2 587 acceptés). La réserve « voisins UTC non joués » du rapport t14.md est levée.
+- **Remarques bloquantes pour la POSE (pas pour le code)** :
+  1. **Collision 200300** : `zw-paie-schritt-stufe3-1204` porte un AUTRE `20261204200300_netz_paie_schritt.sql` (blob d499a90086 ≠ 5a40e27c28 ici). Condition 1 de l'arbitrage
+     M3 (« un numéro = un fichier ») : la branche du lot ne part jamais en pose ; seule la fusion M40-T14F part.
+  2. **200310 contredit l'arbitrage et la décision 25** : M3 (condition 2) et M10 (décision 25) libèrent `kunde` par T0-bis SUR PLACE dans 200000 et RETIRENT 200310 ;
+     le lot la porte encore (kunde à part, clé `netz:kunde_stufe3_1204`). Et 200320 appelle `netz_kunde_stufe3_tx/_geld` (dans `netz_stufe3_grund`) : greffé sans 200310,
+     il lève 42883 à l'appel. Scénario : M40-T14F retire 200310 mais oublie ces deux lignes → « Vorschlag laden » tombe en erreur dès la clé AN. A3 le dit lui-même
+     (t14.md § Fusion) : à vérifier sur la branche fusionnée.
+  3. **T0-bis absent partout** : 200000 a le même blob (f4b9034200) sur T0, T14, intégration 5 et intégration 6 → T0-bis n'est pas encore fait ; si 200000 est modifiée sur
+     place après coup, le corps de `netz_motor_stufe` de 200310 (s'il survivait) effacerait T0-bis (même mécanisme que G2/T0).
+  4. Question n° 2 de l'agent (jumeau plus strict que le moteur pour `kunde` : `reglerSimulation.js` plafonne encore kunde) : à faire avec T0-bis, sinon divergence
+     jumeau/moteur quand kunde est libéré.
+- **Porte visuelle — NON** (8 captures `t14/`, bus db04112ae1 ; regardée : `apres-stufe3-vorschlag-390-hell`) : (a) **police à empattements** (Times) : la scène n'est pas
+  sous `.app-bg`, les captures ne montrent pas l'écran réel (même défaut que T6b) ; (b) **ids techniques bruts à l'écran** : « problem_baustelle · alle Gesten »,
+  « abwesenheit_ersatz · Schritt 2 », « fahrzeug_schaden », « mietmaterial », « vorschuss », « Signal glocke:fz_protokoll_sehr_lang_damit_der_umbruch_geprueft_wird »
+  (id de test) — pire que les translittérations de T12/T16. Scénario : la Leitung lit « abwesenheit_ersatz · Schritt 2 : Stufe 1 → 3 » sans savoir de quelle étape il
+  s'agit, sur un écran qui décide des niveaux de 4 lignes d'un coup. → noms lisibles (nom de l'Ablauf, titre de l'étape) puis recapture.
