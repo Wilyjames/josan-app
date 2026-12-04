@@ -2612,6 +2612,16 @@
    "fiche": "docs/schalter/lexoffice-schluessel-app-1202.md",
    "migration": "20261202000700_lexoffice_schluessel_app.sql",
    "bemerkung": "02.12 (M9, lot lexoffice-schluessel-app, demande de la propriétaire via M3 : saisir la clé API Lexoffice dans l'app) : AUS (clé absente) = lexoffice_schluessel_setzen / _status / _loeschen répondent 55000 avant toute lecture ; lexoffice_api_schluessel_lesen (service_role seul) rend null : la fonction de bord lexoffice-tankbeleg reste sur LEXOFFICE_API_KEY de l'Edge, sinon en mode TROCKEN (comportement d'hier). AN = GF / Administrator (sonder.vollzugriff, 42501 sinon) posent la clé au Vault (secret « lexoffice_api_schluessel », écriture seule ; rendu : gesetzt, 4 derniers caractères, date) ou la vident (la ligne du Vault reste) ; la fonction (kern 2026-12-02.5) l'utilise quand l'env est vide — l'env garde la priorité. Clé client jumelle : la même (lexofficeSchluesselAn, ETAT-CIBLE.md). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:projekt_buero_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-projekt-buero-1203.md",
+   "migration": "20261203004300_ln_nummer.sql",
+   "bemerkung": "03.12 (M9, lot OF-1 « Offenbach », tranche DB : le numéro de LN par lettre de projet) : AUS (clé absente) = public.ln_nummer_ziehen(text, integer) répond 55000 avant toute lecture et n'écrit rien ; le client (src/modules/ln/lnNummer.js, lnNummerZuteilen) n'appelle rien. AN = un compte avec schreiben.ln tire le numéro suivant d'un projet Büro à lettre (ln_modus = 'infrago_buero', ln_buchstabe A–Z dans state:projekte) pour une année : public.ln_nummer_zaehler (projekt_key, jahr) → 1, 2, … (insert … on conflict do update set n = n + 1 returning n : sans doublon, jamais réutilisé) ; le client compose « F-2026-0001 » et le garde sur le LN (lnNummer). La garde de la lettre trg_18e_ln_buchstabe (Leitung seule, A–Z, unique parmi les projets Büro) ne lit PAS la clé (protège aussi sous AUS). Clé client jumelle : la même (projektBuero.js, lnProjektBueroAn). Inverse : refuse 55000 sous la clé, retire garde et fonctions, le compteur RESTE. RESTE AUS jusqu'au GO M3."
   }
  ]
 }

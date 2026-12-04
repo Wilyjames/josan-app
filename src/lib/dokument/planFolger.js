@@ -80,7 +80,7 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 // routine que l'écran (LnwTab) appelle aussi : une seule fassung, plus deux
 // chemins qui se remplaçaient l'un l'autre à chaque passage. Les helpers qui
 // vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
-import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
+import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
 export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
 import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
@@ -148,7 +148,7 @@ export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
   for (const u of fassung.uebersprungen) if (u !== "kein_kasten") out.uebersprungen.push(u);
-  if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
+  if (bueroErzwingtVorbereitung(fassung.buero)) { out.buero = true; out.bueroProjekt = fassung.buero.projekt; for (const v of fassung.vorbereitungen) out.ln.push(v); } else /* OF-1 (ln:projekt_buero_1203, AUS : jamais) : un LN Büro naît du plan, LN-Art forcée « Vorbereitet » */ if (lnPapierGilt(weeks, gruppe, data && data.lnArtKarte)) out.uebersprungen.push("ln_papier"); else for (const v of fassung.vorbereitungen) out.ln.push(v);   // HOTFIX LN-PAPIER 12.11 (propriétaire, sous AN de ln:vorbereitet_nur_auf_wunsch) : sans « LN vorbereitet » commandé au Kasten, le papier fait foi — aucun LN préparé ni rangé ; la Checkliste reste (fin de fichier)
   const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
   // ---- HOTFIX LN-ZEITRAUM 11.11 : un LN-Zeitraum réglé sur la Baustelle
   //      (jour, semaine, 2 semaines, mois, 2 mois, libre) fait UNE Checkliste
@@ -206,7 +206,7 @@ export async function planFolgerAufKommando({ schalter = null } = {}) {
   try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO); }
   catch { return false; }
 }
-async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null, freigabe = null, nurGruppe = null, nachKommando = null } = {}) {
+async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null, freigabe = null, nurGruppe = null, nachKommando = null, bueroProjekte = undefined } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
@@ -216,7 +216,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const nurAufKommando = await planFolgerAufKommando({ schalter: aufKommando }); const geste = freigabe instanceof Set && freigabe.size > 0; const haltNachKommando = !geste && (typeof nachKommando === "boolean" ? nachKommando : nachfuehrenAufKommandoAn()); let gruppeJetzt = "";   // 17.11 · dokument:nachfuehren_auf_kommando : AN, une pièce existante n'est plus réécrite par le passage, elle attend le clic (geste = la liste des chaînes libérées par ce clic)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
-  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen();   // HOTFIX LN-PAPIER (AN) : une lecture par passage
+  if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true }; const lnArtKarte = await lnArtKarteLesen(); const bp = bueroProjekte !== undefined ? bueroProjekte : await bueroProjekteLesen(); if (Array.isArray(bp) && bp.length) data = { ...data, bueroProjekte: bp };   // OF-1 : AUS = rien lu, `data` inchangé   // HOTFIX LN-PAPIER (AN) : une lecture par passage
   const zaehle = (ziel, r, was) => {
     if (!r || r.refus) { ziel.refus.push({ was, code: r && r.refus ? r.refus.code || "refus" : "keine_antwort" }); return; }
     if (r.art === "unveraendert") { ziel.unveraendert += 1; if (r.gehalten) bilanz.gehalten += 1; }
@@ -303,7 +303,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...(lnVorbereitetNurAufWunsch() && lnBestellungGebiert() ? { bestellt: true } : {}) }, planStaende); }   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...((lnVorbereitetNurAufWunsch() && lnBestellungGebiert()) || ab.buero ? { bestellt: true } : {}), ...(ab.buero ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: ab.bueroProjekt, jahr: lnNummerJahr(v.entwurf) }) } : {}) }, planStaende); }   /* OF-1 : un LN Büro est « commandé » d'office (naît même sous ln:auf_kommando) */   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
@@ -566,7 +566,7 @@ const geburtOffen = { n: 0 };
 import { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER, lnArtWirksam, lnArtKarteAus, LN_ART, lnBestellungGebiert } from "../lnPapier.js"; import { sGet as lnArtSGet } from "../storage.js";
 export { lnVorbereitetNurAufWunsch, lnVorbereitetNurAufWunschSetzen, LN_VORBEREITET_SCHALTER };
 /** VRAI : sous AN, aucun Kasten de la grappe n'a commandé le LN vorbereitet — le papier fait foi. */
-export function lnPapierGilt(weeks, gruppe, karte = null) {
+/** OF-1 (03.12) · les projets du passage, lus UNE fois et seulement sous ln:projekt_buero_1203 (AUS : null, rien lu). */ async function bueroProjekteLesen() { if (!lnProjektBueroAn()) return null; try { const { projekteRepository } = await import("../../modules/projekte/repository.js"); const l = await projekteRepository.liste(); return Array.isArray(l) ? l : null; } catch { return null; } } export function lnPapierGilt(weeks, gruppe, karte = null) {
   if (!lnVorbereitetNurAufWunsch()) return false;
   for (const { kasten, week: w } of gruppenKaesten(weeks || [], gruppe)) {
     const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;

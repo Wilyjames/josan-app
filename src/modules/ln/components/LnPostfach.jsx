@@ -64,7 +64,7 @@
 //  `.lnp-`), jetons de P0, aucune couleur en dur, une colonne sous 390 px,
 //  cibles de 44 px, focus visible. Chaque texte passe par `tt()`.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn } from "../projektBuero.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
@@ -186,7 +186,7 @@ export default function LnPostfach({
   const [achse, setAchse] = useState(
     ACHSEN.includes(achseAnfang) ? achseAnfang : ACHSE_WOCHE);
   const [suche, setSuche] = useState(""); const [suchFeld, suchPh, suchTitel] = usePasstPlatzhalter(tt("Baustelle, A-Nr., Kunde oder LN-Nummer"), tt("Suchen …")); // r363.6 (O1)
-  const [fModell, setFModell] = useState("");
+  const [fModell, setFModell] = useState(""); const [qrBestaetigen, setQrBestaetigen] = useState(""); const [qrHinweis, setQrHinweis] = useState("");   // OF-1 (AUS : jamais posés)
   const [fTraeger, setFTraeger] = useState("");
   const [fKontrolle, setFKontrolle] = useState("");
   // 01.10.2026 . décision 21-57 n°29 . LA FILE DES NON ATTRIBUÉS EXISTAIT SANS
@@ -225,14 +225,14 @@ export default function LnPostfach({
   // LA LECTURE COMPLÈTE, CALCULÉE PAR LA MÊME COMPOSITION QUE LA FILE DU
   // COCKPIT (`postfachLage.js#postfachRechnen`). `undefined` = la requête n'a
   // pas répondu : la source reste non mesurée, jamais vide.
-  const rechnung = useMemo(() => postfachRechnen({
+  const bueroProjekte = useBueroProjekte(); /* OF-1 (ln:projekt_buero_1203) : AUS = null, rien lu */ const rechnung = useMemo(() => postfachRechnen({
     dokumente: dokQ.data === undefined ? null : (dokQ.data || []),
     lnState,
     weeks: data && Array.isArray(data.weeks) ? data.weeks : null,
     stand: standQ.data === undefined ? null : standQ.data,
     zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
-    schichten,
-  }), [dokQ.data, lnState, data, standQ.data, zeigerQ.data, schichten]);
+    schichten, varianteFuer: bueroVarianteLeser(bueroProjekte),   // OF-1 : AUS = null
+  }), [dokQ.data, lnState, data, standQ.data, zeigerQ.data, schichten, bueroProjekte]);
   const kaesten = rechnung.kaesten;
   const lesungAlle = rechnung.lesung;
   const stand = rechnung.stand;
@@ -427,7 +427,7 @@ export default function LnPostfach({
     return k && clean(k.kunde) ? clean(k.kunde) : null;
   };
 
-  const papierAnlegen = async (datei) => {
+  const papierAnlegen = async (datei) => { if (lnProjektBueroAn()) { const q = await lnQrRueckgabeVersuchen({ datei, dokumente: dokQ.data || [], ablage: dokumentAblage, von: wer }); setQrHinweis(q.art === "version_abweichend" ? q.text : ""); if (q.art === "treffer") { if (melde(q.r, LN_QR_TEXT.angehaengt)) { setQrBestaetigen(q.dokument.id); setNeuOffen(false); } return; } }   /* OF-1 : un QR « JOSAN-LN » lu rattache le retour à SON LN (porte existante) ; sinon, ou version abweichende, la Zuordnung manuelle d'aujourd'hui */
     const ok = await mitPorte(() => dokumentAblage.papierLnAnlegen({
       datei, herkunft: clean(neuHerkunft), empfangAm: new Date().toISOString(),
       // AUCUN MODÈLE DEVINÉ, AUCUNE PÉRIODE DEVINÉE : le scan entre « nicht
@@ -673,7 +673,7 @@ export default function LnPostfach({
                 : d.freigabe ? tt("Diese Fassung ist bereits zur Unterschrift freigegeben.")
                   : tt("Die Fassung ist geprüft und darf zur Unterschrift hinausgehen.")}
             onClick={() => d.dokumentId && mitPorte(
-              async () => { const r = await dokumentAblage.freigeben(d.dokumentId, { von: wer }); await zurUnterschriftMelden(r, { data }); return r; }, "Bereit zur Unterschrift")}>   {/* AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung */}
+              async () => { const bp = bueroProjektFuerDokument(d, bueroProjekte); const r = await dokumentAblage.freigeben(d.dokumentId, bp ? { von: wer, bueroProjekt: bp } : { von: wer }); await zurUnterschriftMelden(r, { data }); return r; }, "Bereit zur Unterschrift")}>   {/* AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung */}
             {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>✅ {tt("Bereit zur Unterschrift")}</>}   {/* LN-ORDRE W5 : sous AN, un seul verbe pour la libération */}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.annehmen"
@@ -902,7 +902,7 @@ export default function LnPostfach({
           data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} /> <MaEingangFilter dossiers={lesung.dossiers} wert={maFilter} setWert={setMaFilter} eingebettet={!!clean(baustelleKey)} />
       </div>)}
 
-      {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}
+      {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}{qrHinweis && <div className="lnp-refus" role="status" data-testid="ln-qr-hinweis">{qrHinweis}</div>}{qrBestaetigen && <div className="lnp-akt" data-testid="ln-qr-bestaetigen"><button type="button" className="btn-prim" disabled={laeuft} onClick={async () => { if (await mitPorte(() => dokumentAblage.zustand(qrBestaetigen, "unterschrieben", { von: wer, grund: LN_QR_TEXT.grund }), LN_QR_TEXT.bestaetigt)) setQrBestaetigen(""); }}>{LN_QR_TEXT.bestaetigen}</button></div>}
 
       {/* Le dépôt d'un scan qui n'a pas encore de document. */}
       <div className="lnp-akt" data-anker="ln-postfach.neu">

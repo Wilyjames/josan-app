@@ -48,6 +48,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
   Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
+import { INFRAGO_BUERO_UNTERSCHRIFTEN, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
 import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js"; import { klassischPlanWoche, ohneZuordnungGemessen } from "./kompassWoche.js"; import { lnPostfachTafelAn, lnPapierPruefenAn } from "../../lib/dokument/lnL2Schalter.js"; // P3 P77, P76 (T41)
 import { ausKlassisch, klassischLesung, TAFEL_AKZEPTIERT } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
@@ -250,9 +251,17 @@ export function ueberlappt(zeitraum, von, bis) {
 //  et la porte de signature lisent. Un modèle inconnu ne rend pas « zéro
 //  zone » : il rend `null`, et le Postfach écrit « nicht gemessen ».
 // ------------------------------------------------------------
-export function vollstaendigkeit(dokument, modell) {
-  const zonenListe = modell && Object.prototype.hasOwnProperty.call(LNW_UNTERSCHRIFTEN, modell)
-    ? LNW_UNTERSCHRIFTEN[modell] : null;
+/** OF-1 (03.12) — la liste de zones du modèle ; pour un InfraGO de la variante « Infrago Büro »
+ *  (figée sur le document, ou recalculée et passée par l'appelant), la seule zone `ln_management`.
+ *  Sans variante : la table d'aujourd'hui. */
+function zonenListeFuer(modell, variante) {
+  if (!modell || !Object.prototype.hasOwnProperty.call(LNW_UNTERSCHRIFTEN, modell)) return null;
+  if (modell === LNW_INFRAGO && txt(variante) === LNW_VARIANTE_INFRAGO_BUERO) return INFRAGO_BUERO_UNTERSCHRIFTEN;
+  return LNW_UNTERSCHRIFTEN[modell];
+}
+
+export function vollstaendigkeit(dokument, modell, { variante = null } = {}) {
+  const zonenListe = zonenListeFuer(modell, txt(dokument && dokument.variante) || variante);
   if (!zonenListe) {
     return { gemessen: false, zonen: null, imApp: null, unterschrieben: null,
       offenImApp: null, papierZonen: null, vollstaendigImApp: null };
@@ -409,6 +418,20 @@ function neuPruefen(dok, kontrolle) {
     vorher: letzte.vorher, nachher: letzte.nachher };
 }
 
+/** OF-1 (03.12) — les deux états d'un LN Büro au Postfach. `null` tant que le bureau n'a pas signé.
+ *  Le Bauüberwacher est « présent » par SA signature dans l'app, ou par le chemin de retour EXISTANT : la pièce
+ *  signée déposée (`dokumentAblage.rueckgabe`) puis reconnue par le LN-Manager (zustand « unterschrieben »,
+ *  le geste « Als unterschrieben anerkennen »). */
+export const BUERO_STAND_WARTET = Object.freeze({ code: "buero_wartet_bauueberwacher", text: "versendet · wartet auf Unterschrift Bauüberwacher" });
+export const BUERO_STAND_VOLLSTAENDIG = Object.freeze({ code: "buero_vollstaendig", text: "vollständig" });
+export function bueroStandVon(dok) {
+  const us = (dok && Array.isArray(dok.unterschriften)) ? dok.unterschriften : [];
+  if (!us.some((u) => u && u.zone === "ln_management")) return null;
+  const ag = us.some((u) => u && u.zone === "auftraggeber")
+    || !!(dok.rueckgabe && txt(dok.rueckgabe.dateiId) && dok.zustand === Z_UNTERSCHRIEBEN);
+  return ag ? BUERO_STAND_VOLLSTAENDIG : BUERO_STAND_WARTET;
+}
+
 function traegerVon({ hatDigitaleUnterschrift, hatPapier }) {
   if (hatDigitaleUnterschrift && hatPapier) return TRAEGER_GEMISCHT;
   if (hatPapier) return TRAEGER_PAPIER;
@@ -422,15 +445,14 @@ function kastenDaten(idx, key) {
 }
 
 /** Le libellé d'une zone de signature dans la table du modèle, ou `null`. */
-function zonenLabel(modell, zone) {
-  const liste = modell && Object.prototype.hasOwnProperty.call(LNW_UNTERSCHRIFTEN, modell)
-    ? LNW_UNTERSCHRIFTEN[modell] : [];
+function zonenLabel(modell, zone, variante = null) {
+  const liste = zonenListeFuer(modell, variante) || [];
   const z = (liste || []).find((x) => x && txt(x.id) === txt(zone));
   return z ? txt(z.label) || null : null;
 }
 
 /** Le dossier d'une chaîne de documents. */
-function dossierAusDokument(kette, { kastenIdx }) {
+function dossierAusDokument(kette, { kastenIdx, varianteFuer = null }) {
   const aktuell = aktuelleVersion(kette, kette[0].wurzel || kette[0].id);
   const dok = normDokument(aktuell);
   const modell = modellVonVorlage(dok.vorlage);
@@ -440,7 +462,9 @@ function dossierAusDokument(kette, { kastenIdx }) {
     ? { von: txt(dok.zeitraum.von), bis: txt(dok.zeitraum.bis) } : null;
   const tage = zeitraum ? tageZwischen(zeitraum.von, zeitraum.bis) : null;
 
-  const voll = vollstaendigkeit(dok, modell);
+  // OF-1 : la variante figée sur le document, sinon celle que l'appelant recalcule (aucune par défaut).
+  const variante = txt(dok.variante) || (typeof varianteFuer === "function" ? txt(varianteFuer(dok)) || null : null);
+  const voll = vollstaendigkeit(dok, modell, { variante });
   const hatPapier = !!(dok.rueckgabe && txt(dok.rueckgabe.dateiId));
   const hatDigital = dok.unterschriften.length > 0;
   const kontrolle = kontrolleVon(dok);
@@ -506,10 +530,11 @@ function dossierAusDokument(kette, { kastenIdx }) {
       // la table ne connaît pas garde son identifiant, rien n'est deviné.
       unterschriften: dok.unterschriften.map((u) => ({
         zone: u.zone, name: u.name, zeit: u.zeit, geraet: u.geraet || null,
-        label: zonenLabel(modell, u.zone),
+        label: zonenLabel(modell, u.zone, variante),
       })),
       vollstaendigkeit: voll,
     },
+    ...(txt(variante) === LNW_VARIANTE_INFRAGO_BUERO ? { bueroStand: bueroStandVon(dok) } : {}),   // OF-1 : seulement pour un LN Büro
     offenePflicht: offenePflicht(dok).map((o) => o.label),
     kontrolle,
     neuPruefen: neuPruefen(dok, kontrolle),
@@ -666,6 +691,7 @@ export function lageTeile(dossier) {
     }
     if (!v.gemessen) t.push({ code: "vollstaendigkeit_ungemessen", text: NICHT_GEMESSEN });
   }
+  if (dossier.bueroStand) t.push({ ...dossier.bueroStand });   // OF-1 : absent hors variante Büro
   if (dossier.kontrolle.stand === KONTROLLE_OFFEN && (dossier.nachweise.papier || dossier.nachweise.digital)) {
     t.push({ code: "kontrolle_offen", text: "Prüfung durch den Manager steht aus" });
   }
@@ -738,7 +764,7 @@ export function naechsteAktion(dossier) {
  *
  *  Rend `{ dossiers, quellen, gemessen, zaehler }`.
  */
-export function postfachLesen({ dokumente = null, klassisch = null, kaesten = null, weeks = null } = {}) {   // R35 PF1 : `weeks` → le statut de la tafel (lnTafelStand.js)
+export function postfachLesen({ dokumente = null, klassisch = null, kaesten = null, weeks = null, varianteFuer = null } = {}) {   // OF-1 : `varianteFuer(dok)` (optionnel) recalcule la variante d'un LN non signé   // R35 PF1 : `weeks` → le statut de la tafel (lnTafelStand.js)
   const idx = Array.isArray(kaesten)
     ? new Map(kaesten.filter((k) => k && txt(k.key)).map((k) => [txt(k.key), k]))
     : null;
@@ -758,7 +784,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
     for (const w of wurzeln) {
       const kette = versionsKette(lnwe, w);
       if (!kette.length) continue;
-      dossiers.push(dossierAusDokument(kette, { kastenIdx: idx }));
+      dossiers.push(dossierAusDokument(kette, { kastenIdx: idx, varianteFuer }));
     }
   }
 

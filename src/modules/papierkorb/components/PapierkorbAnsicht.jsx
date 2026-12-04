@@ -11,7 +11,7 @@ import { useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { berlinZeit } from "../../../lib/dates.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
-import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, papierkorbZielQk, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
+import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, papierkorbZielQk, PAPIERKORB_GRUND as GRUND, papierkorbBueroGesperrt, papierkorbBueroVerweigert, PAPIERKORB_BUERO_PROJEKT_SATZ } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { papierkorbGanzZurueck } from "../ganz.js";
 import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigNachziehenWennNoetig, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
 
@@ -37,7 +37,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
   if (!darfLesen) return null;
 
   async function zurueck(z) {
-    if (!sperren(z.id)) return;
+    if (papierkorbBueroGesperrt((q.data || []).find((x) => x.id === z.id), drole)) { toast(tt(PAPIERKORB_BUERO_PROJEKT_SATZ), "err"); return; } if (!sperren(z.id)) return;   // M9 (03.12) OF-1 : un Büro-Projekt revient par la Leitung seule (garde trg_18d), refusé avant l'appel
     try {
       const r = await wiederherstellen(z.id);
       if (r && r.ok) {
@@ -49,7 +49,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
       if (r && r.ok) [DOKUMENTE_QK, ...papierkorbZielQk(((q.data || []).find((x) => x.id === z.id) || {}).domaene)].forEach((k) => qc.invalidateQueries({ queryKey: k }));   // la fiche revenue dans la liste des Ausgangsdokumente — REVUE R3 : et dans la liste de SON domaine (Projekte, LN, Akten …)
     } catch (e) {
-      toast(String((e && e.message) || e), "err");
+      toast(papierkorbBueroVerweigert(e) ? tt(PAPIERKORB_BUERO_PROJEKT_SATZ) : String((e && e.message) || e), "err");   // M9 (03.12) OF-1 : le refus de la garde trg_18d en clair ; tout autre refus tel quel
     } finally { frei(z.id); }
   }
 

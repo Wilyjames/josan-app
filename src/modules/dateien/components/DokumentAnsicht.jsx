@@ -112,7 +112,7 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 // 08.10.2026 · Wortlaut 475 : la feuille en entier, en grand, avant de signer.
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
-import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
+import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js"; import { lnQrAusDatei, lnQrLesen, lnQrRueckgabeWarnung } from "../../ln/lnQr.js"; import { lnProjektBueroAn } from "../../ln/projektBuero.js";   /* OF-1 (03.12, AUS) : l'avertissement QR du retour */
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
@@ -911,11 +911,11 @@ export default function DokumentAnsicht({
     if (ev && ev.target) ev.target.value = "";
     if (!f) return;
     await mitLauf(async () => {
-      const datei = await prepFile(f);
+      const datei = await prepFile(f); const qrWarnung = lnProjektBueroAn() ? lnQrRueckgabeWarnung(lnQrLesen(await lnQrAusDatei(datei)), d) : null;   /* OF-1 (M3) : un QR d'un autre LN / d'une autre version → avertissement seul, rien de bloqué */
       const r = onRueckgabe && await onRueckgabe(d.id, {
         datei, woche: clean(d.zeitraum && d.zeitraum.woche), version: d.version, von: akteur,
       });
-      if (melde(r)) return;
+      if (qrWarnung && toast) toast(qrWarnung); if (melde(r)) return;
       toast && toast(tt("Rückgabe hinterlegt — dem Dokument, der Woche und der Version zugeordnet."));
     });
   };
