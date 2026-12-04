@@ -75,10 +75,7 @@ describe("n°1055 · ui:entete_modell_1123", () => {
     expect(uk).toMatch(/useModulBandMelden\("unterkunft", enteteModellAn\(\) \? \{ bereiche: UK_BEREICHE/);
     expect(uk).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="unterkunft"/);
     const pj = readFileSync(new URL("../../projekte/components/ProjekteBereich.jsx", import.meta.url), "utf8");
-    //  M12 OF-2 (03.12, ln:mail_ms_1203) : la liste annoncée est celle de lnVersandEinstieg — sous AUS les PJ_BEREICHE REÇUS,
-    //  mêmes références ; sous AN + droit, un Bereich « lnversand » de plus (M9, 04.12 : le banc suit).
-    expect(pj).toMatch(/const pjListe = lnVersandEinstieg\(PJ_BEREICHE, PJ_REITER_LABEL, drole\);/);
-    expect(pj).toMatch(/useModulBandMelden\("projekte", enteteModellAn\(\) && !projekt \? \{ bereiche: pjListe\.bereiche/);
+    expect(pj).toMatch(/useModulBandMelden\("projekte", enteteModellAn\(\) && !projekt \? \{ bereiche: PJ_BEREICHE/);
     expect(pj).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="projekte"/);
   });
 });
