@@ -35,12 +35,23 @@
 //  Fiche : docs/schalter/plan-sakra-gsmr-auto-1203.md.
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
-import { istSakra as istSakraFunktion } from "./funktionen.js";
+import { funktionsCode } from "./funktionen.js";
 import { artikelAusName } from "./nachweis.js";
 import { zahlSchreiben } from "./lnwMaterial.js";
 
 export const SAKRA_GSMR_AUTO = "plan:sakra_gsmr_auto_1203";
 export const GSMR_AUTO_NAME = "GSM-R";
+
+/** Décision M3 (04.12, « 1 Sakra a toujours 1 GSMR », à la lettre) : seul le SAKRA — la lettre « C » du Vordruck
+ *  InfraGO — déclenche le GSMR. Le SAS (300, « O ») et le Sakra Weiche (175, sans lettre InfraGO) ne le font PAS
+ *  (question posée à la propriétaire). `istSakra` (funktionen.js) n'est pas touché : il sert ailleurs.
+ *  `buchstabe` : la lettre réellement portée (surcharge `perDay.lnwBuchstabe`, ou la Tätigkeit de la ligne LN,
+ *  « C » ou « C/… ») ; elle prime. Sans lettre : la fonction 150 (Sakra), celle qui donne « C » sur InfraGO. */
+export function gsmrPflichtig(funktion, buchstabe = "") {
+  const b = String(buchstabe == null ? "" : buchstabe).trim().toUpperCase();
+  if (b) return b.split("/").map((x) => x.trim()).includes("C");
+  return funktionsCode(funktion) === "150";
+}
 
 /** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */
 export function sakraGsmrAutoAn() {
@@ -87,11 +98,11 @@ function sakraSchluessel(pd) {
 }
 
 /** Les Sakra d'un jour d'un Kasten, dans l'ordre des lignes, sans doublon. */
-export function sakrenAmTag(block, tag, { istSakra = istSakraFunktion } = {}) {
+export function sakrenAmTag(block, tag, { istSakra = gsmrPflichtig } = {}) {
   const aus = [];
   for (const p of (block && Array.isArray(block.pers) ? block.pers : [])) {
     const pd = p && Array.isArray(p.perDay) ? p.perDay[tag] : null;
-    if (!pd || !istSakra(pd.funktion)) continue;
+    if (!pd || !istSakra(pd.funktion, pd.lnwBuchstabe)) continue;
     const k = sakraSchluessel(pd);
     if (k && !aus.includes(k)) aus.push(k);
   }
@@ -102,7 +113,7 @@ export function sakrenAmTag(block, tag, { istSakra = istSakraFunktion } = {}) {
  *  ① LA LISTE `mat` DU KASTEN APRÈS LE RAPPROCHEMENT D'UN JOUR.
  *  Rend `block.mat` LUI-MÊME (même référence) quand rien ne change.
  */
-export function gsmrAutoAbgleich(block, tag, { artikel = [], istSakra = istSakraFunktion } = {}) {
+export function gsmrAutoAbgleich(block, tag, { artikel = [], istSakra = gsmrPflichtig } = {}) {
   const mat = block && Array.isArray(block.mat) ? block.mat : [];
   const d = Number(tag);
   const sakren = sakrenAmTag(block, d, { istSakra });
@@ -176,7 +187,7 @@ export function sakraBild(woche, opt = {}) {
 export function gsmrJeSakraZeile(z, zeile, an = sakraGsmrAutoAn()) {
   if (an !== true || !z || z.leer || !zeile || typeof zeile !== "object") return zeile;
   if (!("gsmr" in zeile)) return zeile;
-  if (z.ausfall || !istSakraFunktion(z.funktionJosan)) return zeile;
+  if (z.ausfall || !gsmrPflichtig(z.funktionJosan, z.taetigkeit)) return zeile;
   const frei = Array.isArray(zeile.frei) ? zeile.frei.filter((id) => id !== "gsmr") : zeile.frei;
   return { ...zeile, gsmr: zahlSchreiben(1), frei };
 }

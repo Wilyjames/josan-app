@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
 import {
   SAKRA_GSMR_AUTO, sakraGsmrAutoAn, gsmrAutoAbgleich, sakraBild,
-  gsmrJeSakraZeile, istGsmrZeile, gsmrArtikelId, GSMR_AUTO_NAME,
+  gsmrJeSakraZeile, istGsmrZeile, gsmrArtikelId, GSMR_AUTO_NAME, gsmrPflichtig,
 } from "../sakraGsmr.js";
 import { geaenderteTage, zuSchreiben } from "../../hooks/useSakraGsmrAbgleich.js";
 import { wocheAendern } from "../wocheEntwurf.js";
@@ -62,13 +62,23 @@ describe("① le plan — gsmrAutoAbgleich", () => {
     expect(m[0].artikelId).toBe("");
   });
 
-  it("2 Sakra le même jour → 2 GSM-R (175 et 300 comptent aussi)", () => {
-    const b = kasten([zelle("m1", "150 SA"), zelle("m2", "300 SAS"), zelle("m3", "100 SI")]);
+  it("2 Sakra le même jour → 2 GSM-R ; le SAS (300) et le Sakra Weiche (175) n'en déclenchent pas (décision M3 04.12)", () => {
+    const b = kasten([zelle("m1", "150 SA"), zelle("m2", "150 SA"), zelle("m4", "300 SAS"), zelle("m3", "100 SI")]);
     const m = gsmrAutoAbgleich(b, 0, { artikel: INVENTAR });
     expect(auto(m).map((x) => x.auto)).toEqual(["m1", "m2"]);
     expect(gsmrSumme(m)).toBe(2);
-    const b3 = kasten([zelle("m1", "175")]);
-    expect(auto(gsmrAutoAbgleich(b3, 0, { artikel: INVENTAR }))).toHaveLength(1);
+    expect(auto(gsmrAutoAbgleich(kasten([zelle("m1", "175")]), 0, { artikel: INVENTAR }))).toHaveLength(0);
+    expect(auto(gsmrAutoAbgleich(kasten([zelle("m1", "300 SAS")]), 0, { artikel: INVENTAR }))).toHaveLength(0);
+  });
+
+  it("gsmrPflichtig : la lettre « C » seule (Sakra 150) ; la lettre portée prime sur la fonction", () => {
+    expect(gsmrPflichtig("150 SA")).toBe(true);
+    expect(gsmrPflichtig("150")).toBe(true);
+    for (const f of ["175", "300 SAS", "100 SI", "", null]) expect(gsmrPflichtig(f), String(f)).toBe(false);
+    expect(gsmrPflichtig("300 SAS", "C")).toBe(true);        // surcharge perDay.lnwBuchstabe
+    expect(gsmrPflichtig("150 SA", "O")).toBe(false);
+    expect(gsmrPflichtig("100 SI", "c/a")).toBe(true);
+    expect(gsmrPflichtig("150", "A/H")).toBe(false);
   });
 
   it("une manuelle GSM-R menge 1 avec 2 Sakra → +1 auto seulement ; la manuelle reste intacte", () => {
@@ -199,7 +209,7 @@ const zeilenTag = (v) => {
 };
 
 describe("② le LN — clé AN : GSM-R 1 sur CHAQUE ligne Sakra", () => {
-  it("chaque Sakra porte GSM-R 1 ; EG, Sh2 et la remarque seulement sur la Sakra du jour", () => {
+  it("chaque Sakra (lettre C) porte GSM-R 1, le SAS non ; EG, Sh2 et la remarque seulement sur la Sakra du jour", () => {
     AN();
     expect(sakraGsmrAutoAn()).toBe(true);
     const v = bauen();
@@ -208,8 +218,8 @@ describe("② le LN — clé AN : GSM-R 1 sur CHAQUE ligne Sakra", () => {
     expect(s1.name).toBe("P-Sakra Eins");
     expect(s2.name).toBe("P-Sakra Zwei");
     expect(s1.gsmr).toBe("1");
-    expect(s2.gsmr).toBe("1");
-    expect(s2.frei).not.toContain("gsmr");
+    expect(s2.gsmr).toBeNull();                       // SAS (300, « O ») : pas de GSM-R auto (décision M3 04.12)
+    expect(s2.frei).toContain("gsmr");
     expect(s1.eg).toBe("2");
     expect(s1.sh2).toBe("4");
     expect(s2.eg).toBeNull();

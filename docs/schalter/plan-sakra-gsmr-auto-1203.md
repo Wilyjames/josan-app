@@ -9,7 +9,7 @@ Code : `src/lib/sakraGsmr.js` (`SAKRA_GSMR_AUTO`, `sakraGsmrAutoAn`, `gsmrAutoAb
 ## Was der Schalter tut
 - AUS (Standard, kein Eintrag, jeder andere Wert als `"an"`, Lesefehler) : nichts, Plan und LN wie bisher.
 - EIN (`"an"`) :
-  - **Plan** : für jede Sakra (Funktion 150/175/300, `istSakra`) eines Tages im Kasten (besetzte Zelle : `maId`, sonst Name ; eine Zelle nur mit Funktion, ohne Person, zählt nicht) eine automatische Materialzeile `{ tag, artikelId, name: "GSM-R", menge: 1, auto: <maId> }` — nur der Typ, keine Gerätenummer (die Dispo wählt das Gerät). `artikelId` ist der einzige GSM-R-Artikel des Inventars, sonst leer.
+  - **Plan** : für jede Sakra (Buchstabe « C » : Funktion 150, oder `perDay.lnwBuchstabe` = C ; `gsmrPflichtig` — Entscheidung M3 04.12 : SAS 300 und Sakra Weiche 175 NICHT, Frage an die Eigentümerin offen) eines Tages im Kasten (besetzte Zelle : `maId`, sonst Name ; eine Zelle nur mit Funktion, ohne Person, zählt nicht) eine automatische Materialzeile `{ tag, artikelId, name: "GSM-R", menge: 1, auto: <maId> }` — nur der Typ, keine Gerätenummer (die Dispo wählt das Gerät). `artikelId` ist der einzige GSM-R-Artikel des Inventars, sonst leer.
     - Verlässt die Sakra den Tag (entfernt, oder Funktion ohne Sakra), geht IHRE Auto-Zeile.
     - Eine manuelle Zeile (ohne `auto`) wird nie entfernt oder verringert.
     - Keine Doppelung : die GSM-R-Menge des Tages (manuell + auto, erkannt über die Namensregel des Katalogs) muss die Zahl der Sakra decken ; es wird nur das Fehlende ergänzt (2 Sakra + 1 manuelles GSM-R → +1 Auto-Zeile).
