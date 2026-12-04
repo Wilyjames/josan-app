@@ -13,3 +13,4 @@ src/modules/projekte/export.js | B3
 src/modules/projekte/__tests__/browser-b3/* | B3
 src/modules/maB3/rueckTaste.js | B5
 src/modules/maB3/__tests__/b5-*.test.* | B5
+src/modules/projekte/components/LvLosePanel.jsx | B3
