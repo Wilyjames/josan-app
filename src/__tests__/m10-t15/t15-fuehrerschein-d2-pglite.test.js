@@ -182,7 +182,7 @@ describe("T15 permis D2 · ⑦ droits", () => {
 });
 
 describe("T15 permis D2 · ⑧ volume", () => {
-  it("3 000 permis dans la fenêtre : < 1 s, 3 000 faits", async () => {
+  it("3 000 permis dans la fenêtre : < 1 s, 3 001 faits (les 3 000 pièces + mfp du repli state:fuhrpark)", async () => {
     await schalter("tagesbericht:netz", "an"); await schalter(SCHLUESSEL, "an");
     await setzen("state:verwaltung", { maDokumente: Array.from({ length: 3000 }, (_, i) => DOK(`v${i}`, "2026-12-08")) });
     await d2();
@@ -190,7 +190,7 @@ describe("T15 permis D2 · ⑧ volume", () => {
     const r = await d2();
     const ms = performance.now() - t0;
     if (process.env.T15_ZEIGEN) process.stdout.write(`T15 VOLUMEN ${Math.round(ms)} ms\n`);
-    expect(r.length).toBe(3000);
+    expect(r.length).toBe(3001);   // + mfp (fuehrerscheine, 2026-12-15) : le repli reste lu
     expect(ms).toBeLessThan(1000);
     await setzen("state:verwaltung", V);
     await schalter(SCHLUESSEL, null); await schalter("tagesbericht:netz", null);

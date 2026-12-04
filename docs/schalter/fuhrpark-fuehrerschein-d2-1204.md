@@ -40,6 +40,8 @@ rend une liste `{typ, objekt}` ; au passage suivant du Netz, des lignes S103 en 
 Mesuré par `src/__tests__/m10-t15/t15-adac-bis-spiegel-pglite.test.js` : le miroir SERVEUR (`kvs_fuhrpark_fahrzeuge`,
 corps 20261105010100) écrit bien `adac`, `adac_nummer`, `adac_bis` à chaque écriture de `state:fuhrpark` **quand
 `app_config.kv_spiegel.fuhrpark` = "an"** ; les lignes d'avant l'allumage viennent par le rattrapage existant
-`kv_spiegel_angleichen('fuhrpark', true)` (une écriture : décision de M3). Le constat « jamais alimentée » vient du
+`kv_spiegel_angleichen('fuhrpark', true)` (une écriture : décision de M3). CONSTAT : ce rattrapage ne corrige PAS un
+écart de colonne sur une ligne déjà présente quand le KV n'a pas changé (`kvs_fuhrpark_fahrzeuge` n'écrit que si
+`daten` diffère) ; seule une écriture du KV qui change ce véhicule le referme. Le constat « jamais alimentée » vient du
 second écrivain du navigateur (`tSpeichern`), qui n'envoie aucun champ ADAC. Le lien S100 ne dépend PAS de la
 colonne (il lit `state:fuhrpark`). Sonde en lecture seule pour M3 : `docs/schalter/sonde-adac-bis-spiegel-1204.sql`.

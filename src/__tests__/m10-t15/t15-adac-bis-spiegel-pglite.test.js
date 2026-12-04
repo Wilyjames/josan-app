@@ -9,7 +9,7 @@
 //      (kv_spiegel_angleichen) ; date changée, retirée, horodatage : la colonne suit ;
 //   ④ les deux écarts de lecture entre la colonne et le gardien (adac « vrai au sens JS », jour d'un horodatage) ;
 //   ⑤ la sonde en lecture seule pour M3 (docs/schalter/sonde-adac-bis-spiegel-1204.sql) : 0 écart sur un miroir
-//      sain, trouve l'écart volontaire, ne change rien ;
+//      sain, trouve l'écart volontaire, ne change rien ; le rattrapage de la maison ne referme pas un écart à KV égal ;
 //   ⑥ le double écrivain du NAVIGATEUR (tSpeichern) n'envoie aucun champ ADAC : c'est lui que le constat du lot
 //      T4+T5 décrivait — il ne recouvre donc pas non plus ce que le miroir a posé.
 // ============================================================
@@ -130,7 +130,12 @@ describe("T15 adac_bis · ⑤ la sonde", () => {
     await db.exec("set session_replication_role = replica; update public.fahrzeuge set adac_bis = null where source_key = 't15-fz1'; set session_replication_role = origin;");   // banc seulement
     const s1 = await sonde();
     expect([s1.fehlt_in_tabelle, s1.adac_bis_abweichend, s1.adac_abweichend]).toEqual([0, 1, 0]);
-    await q("select public.kv_spiegel_angleichen('fuhrpark', true)");   // le rattrapage de la maison referme l'écart
+    // CONSTAT (banc du 04.12) : le rattrapage de la maison NE referme PAS un écart de colonne quand le KV n'a pas changé —
+    // kvs_fuhrpark_fahrzeuge n'écrit que si `daten` diffère (« and t.daten is distinct from excluded.daten ») ; seule
+    // une écriture du KV qui change CE véhicule le referme. La sonde reste le seul témoin : question à M3 dans le rapport.
+    await q("select public.kv_spiegel_angleichen('fuhrpark', true)");
+    expect((await sonde()).adac_bis_abweichend).toBe(1);
+    await db.exec("set session_replication_role = replica; update public.fahrzeuge set adac_bis = '2026-12-20' where source_key = 't15-fz1'; set session_replication_role = origin;");   // banc seulement : état rendu
     expect((await sonde()).adac_bis_abweichend).toBe(0);
   });
 });
