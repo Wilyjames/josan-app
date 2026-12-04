@@ -317,3 +317,24 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   propose encore de la fermer (« signal_weg »), le jumeau non. Non corrigé (changerait la sortie AUS du jumeau). Lequel aligner : le moteur ignore les
   propositions démarrées, ou le jumeau reproduit la fermeture ? 19. (P-2) Garder l'import statique (décision M10) ou libérer une place d'asset
   (groupe chunk-plan + réécriture déclarée de r35-chunk-gruppen) ? 20. Banc netz-echt-schutz-1202-pglite rouge sur la base prod (date du banc) : à qui ?
+
+## Réponses M3 (04.12 ~01:55Z) aux questions 13–17
+- 13. Worker dans src/modules/zwillingRechner/, embarqué inline (+~24 Ko au chunk tagesbericht) : OK.
+- 14. Étapes « Kunde » (Rechnung) : OUI, les bloquer aussi au déplacement de Träger (argent ≤ niveau 1). La migration 20261203100000 ne bouge PAS
+  (sa revue est faite). Le blocage va dans la migration du lot S (plage 20261204100000–100090), même code 22023, avec son banc pglite.
+  M3 n'allume zwilling:rejeu_reglage_1203 qu'APRÈS la pose de S.
+- 15. Plage 20261204100000–100090 : confirmée, sans collision (OF-1 0700/004300, M11 004200, M12 001200/001300, M13 004130).
+- 16. Écart de manifeste `policy:event_log_2027_07` : il est préexistant, donc pour M13. M10 ne le touche pas.
+- 17. Preuve « tranche < 100 ms » par le délai d'un clic pendant le calcul (≤ 30 ms) : OK.
+- Pose : M3 commence maintenant m10/zw-jumeau-1203 @e379d421f4 (revue indépendante du delta depuis 1abcfeace, puis 100000 staging → prod, puis
+  front). Ensuite S (+P, S-2, P-2 quand ils sont livrés), en intégration 2.
+## Revue indépendante M3 de m10/zw-jumeau-1203 @e379d421f4 (04.12 ~02:00Z) : GO pour la pose, clés AUS
+- À CORRIGER AVANT d'allumer zwilling:rejeu_reglage_1203, dans la migration du lot S (plage 20261204100000–100090, pas dans 100000) :
+  F1. netz_reglage_schutz (100000:197-200) ne refuse que paie/geld/neu. Or netz_motor_schutz (20261202000520:526-574) peut répondre une autre classe AVANT :
+      · `extra` avant le test paie quand netz_echt_alles est AUS (schutz_extra, lots rechnung_verfolgung / steuer_finanzamt / ust_bwa) ;
+      · `kunde` avant geld (« Rechnung bezahlen », « Mahnung … Zahlung »).
+      v_schutz devient alors null et le Träger se déplace : la règle Lohn/Geld peut être contournée selon la config.
+      Correctif : refuser TOUTE classe non nulle sauf un `frei` explicite, ou refaire le test des mots paie/geld directement.
+      C'est aussi la réponse 14 (Kunde bloqué). Banc pglite : extra AUS/AN, kunde-Rechnung, Mahnung-Zahlung → 22023.
+- Petits points (même lot S, facultatifs) : F3. un `nr` énorme donne 22003 au lieu de 22023 → borner. F2. « Simulation exigée » n'est qu'une forme
+  envoyée par le client (garde contre l'erreur, pas une garantie serveur) : le noter dans la fiche.

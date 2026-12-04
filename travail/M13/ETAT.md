@@ -34,3 +34,7 @@ POINT D'ARRÊT : 8 bancs sur 8 verts. Tête c9f177d165 (option a), à poser au t
 | agenten-r21 A12 ×2 (UTC) | jour de l'appareil (n°252), banc sans TZ | TZ épinglé | 2ef36a7860 |
 Laissés : plan-als-bild (App.jsx, M9) ; wortlaut-477 ③ (décision M3/M9, cloches kraftstoff sans clé) ; register-v5 (ln, M9) ; vertretung-pglite (M9).
 POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 2ef36a7860.
+
+## 04.12 — db-manifest fenêtre g6
+- m13/rouges-1203 @ 8212372be8 : scripts/db-manifest.mjs reconnaît la fenêtre g6 (mois de Berlin + 7, policies identiques à event_log_2027_06) ; banc 3 cas src/__tests__/m13-g6-fenster/ vert UTC + Berlin. Lecture prod et --schreiben : M3/A.
+- Suite par tranches : en cours.
