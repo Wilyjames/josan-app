@@ -56,9 +56,18 @@ export async function absenderAnlegen(adresse) {
 export async function absenderAendern(id, felder) {
   const s = await sb(); return pruefen(await s.from("ln_mail_absender").update(felder).eq("id", id).select("id"));
 }
+/** Le réglage d'un projet ('*' = défaut). PAS d'upsert : PostgREST écrirait projekt_key dans le DO UPDATE SET, colonne que
+ *  `authenticated` ne peut pas mettre à jour (grant update sans projekt_key, 20261203001200) → 42501 (M10-C2 D-C2-4).
+ *  D'abord la mise à jour des seuls champs ; si aucune ligne, l'insertion ; si une autre session vient de la créer (23505),
+ *  encore la mise à jour. Aucun droit élargi. */
 export async function einstellungenSpeichern(projektKey, felder) {
   const s = await sb();
-  return pruefen(await s.from("ln_mail_einstellungen").upsert({ projekt_key: projektKey, ...felder }, { onConflict: "projekt_key" }).select("projekt_key"));
+  const aendern = async () => pruefen(await s.from("ln_mail_einstellungen").update(felder).eq("projekt_key", projektKey).select("projekt_key"));
+  const geaendert = await aendern();
+  if (Array.isArray(geaendert) && geaendert.length) return geaendert;
+  const neu = await s.from("ln_mail_einstellungen").insert({ projekt_key: projektKey, ...felder }).select("projekt_key");
+  if (neu.error && neu.error.code === "23505") return aendern();
+  return pruefen(neu);
 }
 /** La fonction de bord. Rend toujours un objet { ok, grund?, meldung?, … } (jamais une exception réseau). */
 let AUFRUF_ERSATZ = null;   // banc navigateur seulement (scène projekt-detail-lnversand) : null en production
