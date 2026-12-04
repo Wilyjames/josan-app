@@ -1,0 +1,158 @@
+[
+ {
+  "s": "plansperre",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/700"
+  ],
+  "knoepfe": "600/700",
+  "toasts": [
+   {
+    "text": "✓ Plansperre gespeichert",
+    "typ": "ok",
+    "drin": true
+   }
+  ]
+ },
+ {
+  "s": "plansperre",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/700"
+  ],
+  "knoepfe": "600/700",
+  "toasts": [
+   {
+    "text": "✓ Plansperre gespeichert",
+    "typ": "ok",
+    "drin": true
+   }
+  ]
+ },
+ {
+  "s": "plansperre",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/800"
+  ],
+  "knoepfe": "600/700",
+  "toasts": [
+   {
+    "text": "✓ Plansperre gespeichert",
+    "typ": "ok",
+    "drin": true
+   }
+  ]
+ },
+ {
+  "s": "plansperre",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/800"
+  ],
+  "knoepfe": "600/700",
+  "toasts": [
+   {
+    "text": "✓ Plansperre gespeichert",
+    "typ": "ok",
+    "drin": true
+   }
+  ]
+ },
+ {
+  "s": "dokumente",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": [
+   "400/600"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "dokumente",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": [
+   "400/600"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "dokumente",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": [
+   "400/600"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "dokumente",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": [
+   "400/600"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "urlaub",
+  "breite": 390,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/800"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "urlaub",
+  "breite": 390,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/800"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "urlaub",
+  "breite": 1280,
+  "dark": false,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/800"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ },
+ {
+  "s": "urlaub",
+  "breite": 1280,
+  "dark": true,
+  "scroll": 0,
+  "gewichte": [
+   "400/600/800"
+  ],
+  "knoepfe": "600/800",
+  "toasts": []
+ }
+]

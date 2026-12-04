@@ -54,3 +54,28 @@ Tête : `m10/b-personal-rechte-1204` @170b490e9d — commits B4 : 1a2f585e82, 1a
 - Décision 11 @e1c62be8d3 : passage verwaltung + notifications + stammdaten + Plansperre + gardes de registre (gs1-rejeu, hotfix-kaskade, m2-t12, audit-schirm-rendu) : **Berlin 239/239 fichiers, 3067 tests** ; **UTC 238/239** — un échec ponctuel du banc Chromium `stammdaten/__tests__/perf-stamm-1111/stamm-oeffnen-browser.test.js` dans la passe longue, **vert 9/9 rejoué seul deux fois** (instabilité de charge, aucun lien avec le diff : ce banc n'appelle pas dokumentPruefen).
 
 Tête finale : `m10/b-personal-rechte-1204` @e1c62be8d3.
+
+## Porte visuelle (04.12, M40-BV2, règle de la propriétaire)
+Scène `src/modules/verwaltung/__tests__/browser-b4/porte-visuelle.{html,jsx}`, banc `b4-porte-visuelle-1204-browser.test.js` (Chromium, vraie feuille de l'app + police Inter, carte des clés de PROD ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = AN, + clés du lot rechte:rt_wieder_lesen_1204 et verwaltung:nicht_planbar_rueckzug_1204 AN, + plansperre.je_funktion, abwesenheit:aenderung_nach_genehmigung ; données inventées ; réseau bloqué). Bornes : 0 erreur JS, 0 débordement horizontal, case à cocher sur la ligne de son libellé, ≤ 2 graisses de TEXTE par carte, toast dans la fenêtre, plus le comportement du lot (toast ⚠ hors ligne, formulaire fermé au changement de personne). **Rouge sur la base ecb654f141, vert 4/4 après, UTC et Berlin.**
+Captures : `travail/M10/captures-visuel-1204/B4/{vorher,nachher}/<écran>-<390|1280>-<hell|dunkel>.png` + `messung.json`. Toutes les images ont été regardées une par une.
+Écrans : les deux clés AN du lot **n'ont pas d'écran** (relecture des droits ; retrait d'une cloche). Écrans touchés par les corrections nues : Plansperre je Funktion (#2, #3), Personalakte → Dokumente (#1), Urlaub — Änderung beantragt (#4).
+Commit : `m10/b-personal-rechte-1204` @d9ca3c15cc (PlansperreJeFunktion.jsx, UrlaubAenderungen.jsx : styles du composant seulement ; aucun calcul, donnée, droit ni texte métier ; CSS commun, roles.js, AuthGate.jsx intouchés).
+
+| défaut (vu sur la capture) | corrigé ? | capture |
+|---|---|---|
+| Plansperre : toast « ✓ Plansperre gespeichert » alors que le poste est hors ligne | corrigé par le lot (#2) : toast ⚠ « Noch nicht gesendet — … », dans la fenêtre en 390 et 1280 | vorher/plansperre-390-hell.png → nachher/plansperre-390-hell.png |
+| Plansperre : Funktion active en bouton 700 à bordure double noire (gros bouton-pilule, 3e graisse) | corrigé : puces de filtre `.fp-typ` / `.fp-typ-on` (bordure et fond or pâle), graisse 600 | vorher/plansperre-390-hell.png → nachher/plansperre-390-hell.png |
+| Plansperre : titre de ligne (Dokumenttyp) en --fs-lg/800, plus gros et plus gras que le titre de carte (règle 1) ; graisses 400/600/700/800 | corrigé : --fs-md / --fw-text ; graisses de texte 400/600 | vorher/plansperre-1280-dunkel.png → nachher/plansperre-1280-dunkel.png |
+| Plansperre : emoji isolés 🔒 ⚠ (compteurs) et 📄 (lignes) | corrigé : icônes LinienIcon schloss / alert / doc, alignées sur le texte | nachher/plansperre-390-hell.png, nachher/plansperre-1280-dunkel.png |
+| Plansperre 1280 : liste de choix pleine largeur de colonne pour 4 options (règle 3) | corrigé : 22rem au plus | nachher/plansperre-1280-hell.png |
+| Plansperre : marges en px bruts (6/8) | corrigé : --sp-1 / --sp-2 | — |
+| Dokumente : le formulaire ✎ de la 1re personne reste ouvert chez la 3e | corrigé par le lot (#1) | vorher/dokumente-390-hell.png → nachher/dokumente-390-hell.png |
+| Dokumente : emoji 🧩 🔒 ⛓ 🛡 📄 📅 ⏳ 📨 ✎ 🗑 ; « ✎ bearbeiten » rejeté seul sur une 2e ligne ; ✎ / 🗑 flottants sans libellé ; cartes « Nachweis » collées | **non touché, transmis M3** : préexistant (aucun lien avec le lot) ; VerwaltungBereich.jsx est épinglé 1:1 par 4 bancs de la maison (sim5-schulung, t45, t6p), une passe dédiée doit les rééquilibrer | nachher/dokumente-390-dunkel.png, nachher/dokumente-1280-hell.png |
+| Urlaub : nom de la personne en 800, plus gros que le titre de carte (règle 1) | corrigé : --fs-md / --fw-text ; graisses de texte 400/600 | vorher/urlaub-390-hell.png → nachher/urlaub-390-hell.png |
+| Urlaub : deux demandes collées l'une à l'autre | corrigé : écart --sp-2 | nachher/urlaub-390-hell.png |
+| Urlaub : « Annehmen » (.btn, 800) et « Ablehnen » (.btn-ghost, 600) — en sombre « Annehmen » paraît moins mis en avant que « Ablehnen » | **transmis M3** : graisses et teintes des 3 variantes = CSS commun (intouchable). Le banc borne les graisses du texte et mesure à part celles des boutons (`knoepfe` dans messung.json : 600/800) | nachher/urlaub-1280-dunkel.png |
+| 390 : aucun débordement horizontal ; clair et sombre lisibles | rien à corriger | toutes |
+
+Bancs (après d9ca3c15cc) : porte-visuelle 4/4 + schrift-einheitlich + klassen-existieren + px-brut-profil + bancs du lot (plansperre-ehrlich, plansperre-lage-medizin, ba06, hotfix-plansperre-1111, personwechsel, urlaub-doppelklick, ba02-t06, t40, audit-schirm-rendu, audit-plan-1111) : **19 fichiers / 635 tests, UTC = Berlin** (+1 .rouge. déjà sauté sur la base, av-08). eslint 0 sur les fichiers touchés, sauf l'erreur préexistante `UrlaubAenderungen.jsx:20`. Passage complet src/modules/{verwaltung,abwesenheit,stammdaten} + audit-schirm-rendu : **206/206 fichiers, 2727/2727 tests, TZ=UTC et TZ=Europe/Berlin**. Build `npx vite build` : **140 assets** (MAX_ASSETS 140 inchangé).
+
+Tête après la porte visuelle : `m10/b-personal-rechte-1204` @d9ca3c15cc (à fusionner par M40-BI).

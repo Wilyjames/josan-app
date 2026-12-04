@@ -35,3 +35,10 @@ Tête livrée : voir la dernière ligne de ce rapport. Aucun fichier interdit to
 3. (stockage, hors lot) Deux onglets ouverts au retour du réseau : chacun vide la file partagée (`ausstandSenden` n'est protégé que DANS un onglet). La relecture juste avant l'écriture limite le doublon au temps d'un aller-retour ; dans cette fenêtre le second onglet peut tomber en « kollision » sur la propre saisie de la personne. Non prouvé ici : à faire instruire par le poste du stockage avant toute correction (verrou `navigator.locks` ?).
 
 Tête livrée : `m10/b-echtzeit-nav-1204` @de51775d0f (poussée). Commits : 8c1a71d36b (défaut 1), b27a8ea946 (défaut 2), de51775d0f (lint de la scène du banc 2).
+
+## Porte visuelle (04.12, M40-BV2, règle de la propriétaire)
+**Aucun écran changé par ce lot.** Le diff de `m10/b-echtzeit-nav-1204` @de51775d0f par rapport à la base ecb654f141 ne touche que `src/data/broadcast.js` (abonnement aux canaux), `src/modules/maB3/rueckTaste.js` (entrées d'historique du geste Retour) et trois fichiers de banc. Aucun JSX rendu, aucune classe, aucun style, aucun texte affiché ne change ; aucune clé neuve. Les feuilles (cloche, Material) et les compteurs d'Aushänge s'affichent comme hier : seuls le geste Retour et la réception du temps réel changent de comportement. Pas de capture ni de commit de présentation : rien à corriger.
+
+| défaut (vu sur la capture) | corrigé ? | capture |
+|---|---|---|
+| — (aucun écran changé) | — | — |
