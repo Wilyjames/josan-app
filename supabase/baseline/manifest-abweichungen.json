@@ -2502,6 +2502,11 @@
       "spalte:netz_signal_schwellen.version",
       "tabelle:netz_signal_schwelle_versionen",
       "tabelle:netz_signal_schwellen"
+    ],
+    "20261204100010": [
+      "koerper:netz_reglage_anwenden(p_entwurf jsonb, p_grund text, p_ablauf_version integer, p_ergebnis jsonb)",
+      "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)",
+      "koerper:netz_reglage_zurueck(p_version integer, p_grund text)"
     ]
   },
   "jamais": {

@@ -381,4 +381,30 @@ describe("⑥ R1 (revue M3) : Träger d'une étape Lohn / Geld — refusé dès 
     expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "zahlungsstelle" }, V)).toMatchObject({ nichtVerfuegbar: true });
     expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, V)).toMatchObject({ art: "traeger", eigen: true });
   });
+  it("M10 (04.12) F1 (revue M3) : TOUTE classe du serveur refuse — kunde, extra, plan, person … ; mot d'un client dans la fonction : « Abgelehnt »", () => {
+    const mit = (schutz) => ({ ...V, schutz: { ...V.schutz, "schritt:arbeitsunfall#2": schutz } });
+    for (const s of ["kunde", "plan", "person", "signatur", "irreversibel", "unumkehrbar", "irgendwas"]) {
+      const a = aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(s));
+      expect(a, s).toMatchObject({ nichtVerfuegbar: true, abgelehnt: true, fehler: REJEU_TEXT.traeger_geschuetzt, schutz: s });
+      expect(a.fehler, s).toMatch(/^Abgelehnt/);
+    }
+    // schutz_extra du réglage (le serveur : « extra » rendu AVANT la paie quand netz:echt_alles est AUS)
+    const extra = { ...V, einstellungen: { ...V.einstellungen, werte: { ...V.einstellungen.werte, schutz_extra: ["arbeitsunfall"] } } };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, extra)).toMatchObject({ abgelehnt: true, schutz: "extra", fehler: REJEU_TEXT.traeger_geschuetzt });
+    const extraSchritt = { ...V, einstellungen: { ...V.einstellungen, werte: { ...V.einstellungen.werte, schutz_extra: ["arbeitsunfall#2"] } } };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, extraSchritt)).toMatchObject({ abgelehnt: true, schutz: "extra" });
+    // Lohn / Geld gardent leur texte
+    for (const s of ["paie", "geld"]) expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(s))).toMatchObject({ abgelehnt: true, fehler: REJEU_TEXT.traeger_schutz });
+    // VERS / DEPUIS une fonction d'un client (Rechnung, Mahnung, Angebot …)
+    for (const w of ["rechnungswesen", "mahnwesen", "kunden_service", "angebote"]) {
+      expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: w }, V), w).toMatchObject({ abgelehnt: true, fehler: REJEU_TEXT.traeger_geschuetzt });
+    }
+    const kundeF = { ...V, ablaeufe: V.ablaeufe.map((x) => ({ ...x, schritte: x.schritte.map((s) => (s.nr === 2 ? { ...s, funktion_id: "rechnung_eingang" } : s)) })) };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, kundeF)).toMatchObject({ abgelehnt: true });
+    // « frei » explicite, ou rien : joué
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit("frei"))).toMatchObject({ art: "traeger", eigen: true });
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(null))).toMatchObject({ art: "traeger", eigen: true });
+    // la Frist d'un pas protégé reste jouée
+    expect(aenderungAus({ art: "frist", ablaufId: "arbeitsunfall", nr: 2, wert: 5 }, mit("kunde"))).toMatchObject({ art: "frist", eigen: true, schutz: "kunde" });
+  });
 });

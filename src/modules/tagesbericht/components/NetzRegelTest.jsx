@@ -133,7 +133,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     if (!verlauf) { setMeldung({ fehler: true, text: tt(R.nicht_gelesen) }); return; }
     anhalten();
     const a = aenderungAus(roherEntwurf(), verlauf);
-    if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich } }); setMeldung(null); return; }
+    if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich, abgelehnt: !!a.abgelehnt } }); setMeldung(null); return; }
     const ich = { abbrechen: () => {} };
     lauf.current = ich;
     setSim(null); setMeldung(null); setRechnet({ fertig: 0, gesamt: 2 });
@@ -257,7 +257,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
         ) : null}
         <div aria-live="polite" aria-atomic="true">
           {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-regel-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
-          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"}>{tt(r.fehler)}</p> : null}
+          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"} data-regel-abgelehnt={r.abgelehnt ? "" : undefined}>{tt(r.fehler)}</p> : null}
         </div>
         {r && !r.fehler ? (
           <div style={{ ...S.bereich }} data-regel-ergebnis={r.art}>
