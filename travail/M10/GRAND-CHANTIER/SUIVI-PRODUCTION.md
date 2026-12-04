@@ -54,8 +54,8 @@ Chemin : défauts → corrections C5 (un par commit, rouge→vert) → intégrat
 ## Équipe B (erreurs de circuit), sessions séparées Opus 5.5
 | lot | branche @tête | état |
 |---|---|---|
-| B1 plan-dispo | m10/b-plan-dispo-1204 @bf8470f531 | livré (5 corrigés, 3 transmis à M3) ; reprend décisions 1 et 3 |
-| B2 ln-rechnung | m10/b-ln-rechnung-1204 | en cours |
+| B1 plan-dispo | m10/b-plan-dispo-1204 @c9e5fd6d90 | livré (5 corrigés, 3 transmis à M3) + décisions 1 et 3 faites (14:08Z) : clés neuves einsatzsteuerung:avis_eine_pro_woche_1204 et planung:fond_lesen_ohne_cas_1204, AUS, sans migration ; build 140 |
+| B2 ln-rechnung | m10/b-ln-rechnung-1204 @0778825ac8 | livré 14:07Z (10 défauts corrigés, 37/37 UTC+Berlin, merge-tree 0 conflit avec m13/ln-format, m12/projekt-format, m12/ln-mail-revoke, build 140) ; 7 transmis dans B/A-TRANSMETTRE.md (T1 → M3, T2–T5 Lexoffice → M9, T6–T7 questions propriétaire) |
 | B3 projekte-nachtrag | m10/b-projekte-nachtrag-1204 | en cours |
 | B4 personal-rechte | m10/b-personal-rechte-1204 | en cours (rechte_rt, décision 4) |
 | B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | livré (2 corrigés, 2 transmis) |
