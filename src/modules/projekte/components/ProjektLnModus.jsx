@@ -46,7 +46,7 @@ export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
         <input className="inp" value={entwurf} maxLength={1} disabled={!darf} aria-label={tt("LN-Buchstabe")}
           style={{ width: "3.5em", textAlign: "center" }}
           onChange={(e) => { setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} /></label>
-      {darf && <>{" "}<button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}
+      {darf && <>{" "}<button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} title={(entwurf || "") === gespeichert ? tt("Keine Änderung zu speichern") : undefined} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}
       {!gespeichert && vorschlag && <p className="fns">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
       {fehler && <p className="fns" role="alert">{fehler}</p>}
     </div>

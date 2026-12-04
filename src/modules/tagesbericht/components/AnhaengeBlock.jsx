@@ -106,7 +106,7 @@ export default function AnhaengeBlock({ datum, profilId = null, nurLesen = false
         {liste.length ? <span className="tb-anhaenge-zahl">{nurLesen ? String(liste.length) : liste.length + " / " + ANHANG_MAX_TAG}</span> : null}
         {nurLesen ? null : (<>
           <button type="button" className="tb-knopf tb-anhaenge-knopf" data-anker="tagesbericht.anhaenge.anhaengen"
-            aria-describedby={hinweisId} disabled={!gespeichert || voll || laedt}
+            aria-describedby={hinweisId} disabled={!gespeichert || voll || laedt} title={!gespeichert ? tt("Bitte den Tag zuerst speichern, dann Dateien anhängen.") : voll ? tt("Höchstens 10 Anhänge pro Tag") : undefined}
             onClick={() => { if (eingabe.current) eingabe.current.click(); }}>
             <span className="tb-anhaenge-plus" aria-hidden="true">+</span>{tt("Datei anhängen")}
           </button>

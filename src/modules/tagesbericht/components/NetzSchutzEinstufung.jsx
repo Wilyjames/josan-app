@@ -138,7 +138,7 @@ export default function NetzSchutzEinstufung({ modelle = [], repo = einstufungRe
                       </div>
                     ) : (
                       <div className="tb-ablauf-aktion">
-                        <button type="button" className="tb-knopf" disabled={!gewaehlt || laeuft === k} data-einstufung-speichern={k}
+                        <button type="button" className="tb-knopf" disabled={!gewaehlt || laeuft === k} title={!gewaehlt ? tt("Bitte zuerst eine Einstufung wählen") : undefined} data-einstufung-speichern={k}
                           onClick={() => (gewaehlt === "frei" ? setFrage(k) : schreiben(z, gewaehlt, false))}>{tt(EINSTUFUNG_TEXT.speichern)}</button>
                       </div>
                     )}
