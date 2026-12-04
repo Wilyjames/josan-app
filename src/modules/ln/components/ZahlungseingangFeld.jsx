@@ -1,7 +1,7 @@
 // NUIT 30.11 · L3 vague 2 (C12) — le Zahlungseingang d'une Rechnung confirmée, dans RechnungAbgleich,
 // sous rechnung:bezahlt_1130 (AUS : rien). Une seule vérité : la Zuordnung (rechnungBezahlt.js) ; le LV-Tracker la lit.
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { rechnungRepository } from "../rechnungRepository.js";
 import { rechnungBezahltAn, bezahltTag } from "../rechnungBezahlt.js";
@@ -28,7 +28,7 @@ export default function ZahlungseingangFeld({ e, toast, darfSchreiben = true }) 
     {darfSchreiben && <button type="button" className="linkbtn no-print" data-a="bezahltZurueck" disabled={laeuft} onClick={() => setzen("")}>↩</button>}</span>;
   if (!darfSchreiben) return <span className="wchip amber" data-anker="rechnung-offen">{tt("nicht bezahlt")}</span>;
   return <span className="no-print" data-anker="rechnung-zahlungseingang" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
-    <input type="date" className="inp" aria-label={tt("Zahlungseingang")} value={datum} onChange={(ev) => setDatum(ev.target.value)} />
+    <DatumFeld className="inp" aria-label={tt("Zahlungseingang")} value={datum} onChange={(ev) => setDatum(ev.target.value)} />
     <button type="button" className="btn-mini green" data-a="bezahltSetzen" disabled={laeuft || !bezahltTag(datum)} onClick={() => setzen(datum)}>💶 {tt("Zahlungseingang")}</button>
   </span>;
 }
