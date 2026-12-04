@@ -67,16 +67,19 @@ const messen = (sel = "[data-cockpit='signal-kanal']") => {
     if (k < soll && !(btn && btn.disabled)) schwach.push(`${e.textContent.trim().slice(0, 40)} ${k.toFixed(2)}<${soll}`);
   }
   const mitText = alle.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
-  const knopf = (e) => !!e.closest("button, [role='listbox'], [role='option']");
-  // ≤ 2 graisses pour le texte de la carte ; les boutons comptés à part (≤ 2 eux aussi)
+  // un champ de choix (JosanWahl .jw) est un CHAMP : sa valeur compte avec le texte ; les boutons d'action comptés à part
+  const knopf = (e) => !!e.closest("button") && !e.closest(".jw");
+  // ≤ 2 graisses pour le texte de la carte (champs compris) ; les boutons comptés à part (≤ 2 eux aussi)
   const graisses = [...new Set(mitText.filter((e) => !knopf(e)).map((e) => getComputedStyle(e).fontWeight))];
   const knopfGraisses = [...new Set(mitText.filter(knopf).map((e) => getComputedStyle(e).fontWeight))];
+  const beispiel = (liste) => Object.fromEntries([...new Set(liste.map((e) => getComputedStyle(e).fontWeight))].map((w) => [w, liste.filter((e) => getComputedStyle(e).fontWeight === w).slice(0, 2).map((e) => `${e.tagName.toLowerCase()}.${e.className}:${e.textContent.trim().slice(0, 18)}`)]));
+  const wo = { text: beispiel(mitText.filter((e) => !knopf(e))), knopf: beispiel(mitText.filter(knopf)) };
   // la police de la maison (var(--jf)) partout dans la carte, jamais la police par défaut du navigateur
   const probe = document.createElement("span"); probe.style.fontFamily = "var(--jf)"; document.body.appendChild(probe);
   const jf = getComputedStyle(probe).fontFamily; probe.remove();
   const fremd = [...new Set(mitText.map((e) => getComputedStyle(e).fontFamily).filter((x) => x !== jf))];
   const emoji = alle.some((e) => [...e.childNodes].some((n) => n.nodeType === 3 && /\p{Extended_Pictographic}/u.test(n.textContent)));
-  return { graisses, knopfGraisses, jf, fremd, emoji, scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
+  return { graisses, knopfGraisses, wo, jf, fremd, emoji, scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
 };
 
 describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre", () => {
@@ -98,11 +101,19 @@ describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre
         if (m.rechts > breite + 0.5 || m.links < -0.5) fehler.push(`${n}: déborde (${m.links}…${m.rechts})`);
         if (m.klein.length) fehler.push(`${n}: cibles < 44 px ${JSON.stringify(m.klein)}`);
         if (m.schwach.length) fehler.push(`${n}: contraste ${m.schwach.join(" | ")}`);
-        if (m.graisses.length > 2) fehler.push(`${n}: ${m.graisses.length} graisses ${m.graisses.join(",")}`);
-        if (m.knopfGraisses.length > 2) fehler.push(`${n}: boutons en ${m.knopfGraisses.length} graisses ${m.knopfGraisses.join(",")}`);
+        if (m.graisses.length > 2) fehler.push(`${n}: ${m.graisses.length} graisses ${JSON.stringify(m.wo.text)}`);
+        if (m.knopfGraisses.length > 2) fehler.push(`${n}: boutons en ${m.knopfGraisses.length} graisses ${JSON.stringify(m.wo.knopf)}`);
         if (!m.jf || /^\s*"?(serif|Times)/i.test(m.jf) || m.fremd.length) fehler.push(`${n}: police hors maison ${JSON.stringify(m.fremd)} (jf=${m.jf})`);
         if (m.emoji) fehler.push(`${n}: emoji dans la carte`);
-        if (BILDER) { const el = await page.$("[data-cockpit='signal-kanal']"); await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: path.join(BILDER, `${name}-${schritt}.png`) }); }
+        if (BILDER) {
+          // fenêtre assez haute pour la carte entière (une capture plus haute que la fenêtre laisse des zones non peintes)
+          const el = await page.$("[data-cockpit='signal-kanal']");
+          const h = await el.evaluate((x) => Math.ceil(x.getBoundingClientRect().height));
+          await page.setViewportSize({ width: breite, height: Math.max(900, h + 120) });
+          await el.scrollIntoViewIfNeeded();
+          await el.screenshot({ path: path.join(BILDER, `${name}-${schritt}.png`) });
+          await page.setViewportSize({ width: breite, height: 900 });
+        }
         return m;
       };
       let m = await pruefen("zu");
