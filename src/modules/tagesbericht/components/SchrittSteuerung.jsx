@@ -4,7 +4,10 @@
 //  Ne lit rien avant d'être ouverte (netz_schritt_steuerung_lesen) ; « Simulieren » : le serveur dit ce que le garde-fou et
 //  les niveaux deviendraient (pruefen, rien n'est écrit) et le jumeau rejoue les 4 semaines de cet Ablauf dans le navigateur ;
 //  « Übernehmen » : le seul geste qui écrit (versionné) ; « Verwerfen » : rien n'est envoyé ; « Zurücksetzen » : une version neuve.
-//  Textes en allemand ; JosanWahl, jamais de liste native ; aucun nom de personne ; classes du module, aucun CSS neuf.
+//  Textes en allemand ; JosanWahl, jamais de liste native ; aucun nom de personne.
+//  Porte visuelle (04.12) : styles DU COMPOSANT seulement (CSS ci-dessous, préfixe .tb-schritt, jetons --sp-*/--fs-*/--r-*), rendus
+//  avec la carte, donc sous la clé ; la feuille commune n'est pas touchée. Deux graisses (400, 600), .pa2-chip pour « Was ändern? »,
+//  trois variantes de bouton (tb-knopf-prim, tb-knopf, tb-knopf--leise), case à cocher sur la ligne de son libellé.
 // ============================================================
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -17,6 +20,43 @@ import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steu
 
 const AKTIONEN = ["starten", "schliessen", "weitergeben", "erinnern"];
 const KAT_TEXT = { ...SCHUTZ_TEXT, frei: "frei (automatisch)", unumkehrbar: "nicht umkehrbar" };
+const CSS = `
+.tb-schritt{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte);font-weight:400}
+.tb-schritt>.tb-ablauf-aktion{display:flex;margin:0}
+.tb-schritt .tb-schritt-auf.tb-knopf{flex:1 1 auto;justify-content:space-between;padding:0 var(--sp-1);border:0;border-radius:var(--r-s);background:transparent;box-shadow:none;color:var(--tinte);font-size:var(--fs-md);font-weight:600;text-align:left;opacity:1}
+.tb-schritt .tb-schritt-auf.tb-knopf:hover{background:var(--flaeche-tief)}
+.tb-schritt .tb-schritt-auf.tb-knopf::after{content:"";flex:0 0 auto;width:.5em;height:.5em;margin:0 var(--sp-2);border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:translateY(-25%) rotate(45deg);transition:transform var(--tr-fix)}
+.tb-schritt .tb-schritt-auf.tb-knopf[aria-expanded=true]::after{transform:translateY(25%) rotate(-135deg)}
+.tb-schritt-inhalt{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0;padding-top:var(--sp-4);border-top:1px solid var(--linie-weich)}
+.tb-schritt p{margin:0}
+.tb-schritt-felder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--sp-3);align-items:end;min-width:0}
+.tb-schritt .tb-feld>span{font-size:var(--fs-sm);font-weight:600;color:var(--tx-body)}
+.tb-schritt .jw.tb-feld-text{width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.tb-schritt .jw-knopf{width:100%}
+.tb-schritt .tb-schritt-grund{max-width:40rem}
+.tb-schritt-arten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.tb-schritt-arten>.pa2-chip{font-weight:600}
+.tb-schritt-check{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);cursor:pointer}
+.tb-schritt-check>input{flex:0 0 auto;width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
+.tb-schritt-gesten{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.tb-schritt-gesten>.tb-knopf,.tb-schritt-gesten>.tb-knopf-prim,.tb-schritt-version .tb-knopf{font-weight:600}
+.tb-schritt .tb-knopf.tb-knopf--leise{border-color:transparent;background:transparent;box-shadow:none;color:var(--tx-body)}
+.tb-schritt .tb-knopf.tb-knopf--leise:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.tb-schritt-ergebnis,.tb-schritt-versionen{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.tb-schritt-titel{font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}
+.tb-schritt-zahlen{display:flex;flex-direction:column;max-width:36rem}
+.tb-schritt-zahl{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--linie);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.tb-schritt-zahl:last-child{border-bottom:0}
+.tb-schritt-zahl>span:first-child{min-width:0;color:var(--tx-body)}
+.tb-schritt-zahl>span:last-child{flex:0 0 auto;text-align:right;font-weight:600}
+.tb-schritt-version{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--linie)}
+.tb-schritt-version>div{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere}
+.tb-schritt-version .tb-schritt-titel{display:block}
+.tb-schritt .tb-fehler{margin:0}
+section.tb-schritt[data-schritt-steuerung] *{font-weight:400}
+section.tb-schritt[data-schritt-steuerung] .tb-schritt-auf.tb-knopf{color:var(--tinte)}
+section.tb-schritt[data-schritt-steuerung] :is(.tb-knopf,.tb-knopf-prim,.pa2-chip,.tb-schritt-titel,.tb-feld>span,.tb-schritt-zahl>span:last-child){font-weight:600}
+`;
 const leer = () => ({ art: "ordnung", nr: null, wert: null, quelle: "", stufen: {}, elementArt: "schritt", kategorie: "", bestaetigt: false });
 
 /** @param {{ verlauf?: object|null, modelle?: object[], steuerungRepo?: object, repo?: object, neuLaden?: Function, startOffen?: boolean, startVersionen?: object|null }} props */
@@ -133,7 +173,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
   const listeId = `${basisId}-schritt`;
   const vz = schrittVersionZeilen(versionen);
   const wahl = (name, label, value, onChange, optionen) => (
-    <label className="tb-feld">
+    <label className="tb-feld" key={name}>
       <span>{tt(label)}</span>
       <JosanWahl className="tb-feld-text" name={name} aria-label={tt(label)} value={value} onChange={(ev) => onChange(ev.target.value)}>
         {optionen.map((o) => <option key={o.wert || "leer"} value={o.wert}>{tt(o.text)}</option>)}
@@ -145,88 +185,94 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
   const ergebnis = sim && sim.r;
 
   return (
-    <div data-anker="tagesbericht.netz.steuerung.schritt" data-schritt-steuerung="">
+    <section className="tb-schritt" data-anker="tagesbericht.netz.steuerung.schritt" data-schritt-steuerung="">
+      <style>{CSS}</style>
       <div className="tb-ablauf-aktion">
-        <button type="button" className="tb-knopf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt(SCHRITT_TEXT.titel)}</button>
+        <button type="button" className="tb-knopf tb-schritt-auf" aria-expanded={offen} aria-controls={listeId} onClick={() => setOffen((o) => !o)}>{tt(SCHRITT_TEXT.titel)}</button>
       </div>
       {offen ? (
-        <div id={listeId}>
+        <div id={listeId} className="tb-schritt-inhalt">
           <p className="tb-hinweis">{tt(SCHRITT_TEXT.was)}</p>
           <div aria-live="polite" aria-atomic="true">
             {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-schritt-meldung="">{meldung.text}</p> : null}
           </div>
           {!gesperrt ? (
             <>
-              {wahl("schritt-ablauf", "Ablauf", ablaufId, (v) => { setAblaufId(v); setE(leer()); setSim(null); },
-                [{ wert: "", text: "— Ablauf —" }, ...aktiv.map((m) => ({ wert: m.id, text: m.name || m.id }))])}
+              <div className="tb-schritt-felder">
+                {wahl("schritt-ablauf", "Ablauf", ablaufId, (v) => { setAblaufId(v); setE(leer()); setSim(null); },
+                  [{ wert: "", text: "— Ablauf —" }, ...aktiv.map((m) => ({ wert: m.id, text: m.name || m.id }))])}
+              </div>
               {ablaufId ? (
-                <div className="tb-ablauf-aktion" role="group" aria-label={tt("Was ändern?")}>
+                <div className="tb-ablauf-aktion tb-schritt-arten" role="group" aria-label={tt("Was ändern?")}>
                   {ARTEN.map((k) => (
-                    <button key={k} type="button" className="tb-knopf" aria-pressed={e.art === k} data-schritt-art={k}
-                      style={e.art === k ? { fontWeight: 700, textDecoration: "underline" } : undefined}
+                    <button key={k} type="button" className={e.art === k ? "pa2-chip pa2-chip-an" : "pa2-chip"} aria-pressed={e.art === k} data-schritt-art={k}
                       onClick={() => { setzen({ art: k }); setSim(null); }}>{tt(SCHRITT_TEXT.art[k])}</button>
                   ))}
                 </div>
               ) : null}
-              {ablaufId && e.art === "einstufung"
-                ? wahl("schritt-element", "Element", e.elementArt, (v) => setzen({ elementArt: v }), [{ wert: "schritt", text: "Schritt" }, { wert: "ablauf", text: "ganzer Ablauf" }]) : null}
-              {ablaufId && !(e.art === "einstufung" && e.elementArt === "ablauf")
-                ? wahl("schritt-nr", "Schritt", e.nr === null ? "" : String(e.nr), (v) => setzen({ nr: zahl(v) }), schrittOptionen) : null}
-              {ablaufId && e.art === "ordnung"
-                ? wahl("schritt-platz", "Tauschen mit Platz", e.wert === null ? "" : String(e.wert), (v) => setzen({ wert: zahl(v) }), schrittOptionen) : null}
-              {ablaufId && e.art === "ende" && e.nr ? (ENDE_KATALOG[`${ablaufId}#${e.nr}`]
-                ? wahl("schritt-ende", "Endbedingung (Katalog)", e.quelle, (v) => setzen({ quelle: v }),
-                  [{ wert: "", text: "keine" }, { wert: ENDE_KATALOG[`${ablaufId}#${e.nr}`], text: `${ENDE_KATALOG[`${ablaufId}#${e.nr}`]} — da` }])
-                : <p className="tb-hinweis" data-schritt-ende="kein-katalog">{tt(SCHRITT_TEXT.ende_kein_katalog)}</p>) : null}
-              {ablaufId && e.art === "automatik" && e.nr ? AKTIONEN.map((k) => (
-                <div key={k}>{wahl(`schritt-stufe-${k}`, `Automatik · ${AKTION_TEXT[k]}`, e.stufen[k] === undefined ? "" : String(e.stufen[k]),
-                  (v) => setzen({ stufen: { ...e.stufen, [k]: v === "" ? undefined : Number(v) } }),
-                  [{ wert: "", text: "unverändert" }, ...[0, 1, 2, 3].map((s) => ({ wert: String(s), text: STUFE_TEXT[s] }))])}</div>
-              )) : null}
-              {ablaufId && e.art === "einstufung" ? (
-                <>
-                  {wahl("schritt-kategorie", "Einstufung", e.kategorie, (v) => setzen({ kategorie: v, bestaetigt: false }),
-                    [{ wert: "", text: "— Kategorie —" }, ...KATEGORIEN.map((k) => ({ wert: k, text: KAT_TEXT[k] || k }))])}
-                  {e.kategorie === "frei" ? (
-                    <label className="tb-feld">
-                      <span>{tt(SCHRITT_TEXT.frei_bestaetigen)}</span>
-                      <input type="checkbox" checked={e.bestaetigt === true} data-schritt-feld="bestaetigt" onChange={(ev) => setzen({ bestaetigt: ev.target.checked })} />
-                    </label>
-                  ) : null}
-                </>
+              {ablaufId ? (
+                <div className="tb-schritt-felder">
+                  {e.art === "einstufung"
+                    ? wahl("schritt-element", "Element", e.elementArt, (v) => setzen({ elementArt: v }), [{ wert: "schritt", text: "Schritt" }, { wert: "ablauf", text: "ganzer Ablauf" }]) : null}
+                  {!(e.art === "einstufung" && e.elementArt === "ablauf")
+                    ? wahl("schritt-nr", "Schritt", e.nr === null ? "" : String(e.nr), (v) => setzen({ nr: zahl(v) }), schrittOptionen) : null}
+                  {e.art === "ordnung"
+                    ? wahl("schritt-platz", "Tauschen mit Platz", e.wert === null ? "" : String(e.wert), (v) => setzen({ wert: zahl(v) }), schrittOptionen) : null}
+                  {e.art === "ende" && e.nr && ENDE_KATALOG[`${ablaufId}#${e.nr}`]
+                    ? wahl("schritt-ende", "Endbedingung (Katalog)", e.quelle, (v) => setzen({ quelle: v }),
+                      [{ wert: "", text: "keine" }, { wert: ENDE_KATALOG[`${ablaufId}#${e.nr}`], text: `${ENDE_KATALOG[`${ablaufId}#${e.nr}`]} — da` }]) : null}
+                  {e.art === "automatik" && e.nr ? AKTIONEN.map((k) => wahl(`schritt-stufe-${k}`, `Automatik · ${AKTION_TEXT[k]}`, e.stufen[k] === undefined ? "" : String(e.stufen[k]),
+                    (v) => setzen({ stufen: { ...e.stufen, [k]: v === "" ? undefined : Number(v) } }),
+                    [{ wert: "", text: "unverändert" }, ...[0, 1, 2, 3].map((s) => ({ wert: String(s), text: STUFE_TEXT[s] }))])) : null}
+                  {e.art === "einstufung"
+                    ? wahl("schritt-kategorie", "Einstufung", e.kategorie, (v) => setzen({ kategorie: v, bestaetigt: false }),
+                      [{ wert: "", text: "— Kategorie —" }, ...KATEGORIEN.map((k) => ({ wert: k, text: KAT_TEXT[k] || k }))]) : null}
+                </div>
+              ) : null}
+              {ablaufId && e.art === "ende" && e.nr && !ENDE_KATALOG[`${ablaufId}#${e.nr}`]
+                ? <p className="tb-hinweis" data-schritt-ende="kein-katalog">{tt(SCHRITT_TEXT.ende_kein_katalog)}</p> : null}
+              {ablaufId && e.art === "einstufung" && e.kategorie === "frei" ? (
+                <label className="tb-schritt-check">
+                  <input type="checkbox" checked={e.bestaetigt === true} data-schritt-feld="bestaetigt" onChange={(ev) => setzen({ bestaetigt: ev.target.checked })} />
+                  <span>{tt(SCHRITT_TEXT.frei_bestaetigen)}</span>
+                </label>
               ) : null}
               {a && !a.fehler ? <p className="tb-hinweis" data-schritt-aenderung="">{aenderungText(a, { modelle })}</p> : null}
-              {a && a.fehler && !a.gleich && (a.abgelehnt || a.bestaetigen) ? <p className="tb-fehler" data-schritt-abgelehnt="">{tt(a.fehler)}</p> : null}
-              <label className="tb-feld">
+              {a && a.fehler && !a.gleich && (a.abgelehnt || (a.bestaetigen && e.kategorie !== "frei")) ? <p className="tb-fehler" data-schritt-abgelehnt="">{tt(a.fehler)}</p> : null}
+              <label className="tb-feld tb-schritt-grund">
                 <span>{tt("Grund der Änderung (Pflicht)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-schritt-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />
               </label>
-              <div className="tb-ablauf-aktion">
+              <div className="tb-ablauf-aktion tb-schritt-gesten">
                 <button type="button" className="tb-knopf" data-schritt-geste="simulieren" disabled={laeuft || !a || !!a.fehler || !grundOk}
                   title={!grundOk ? tt(SCHRITT_TEXT.grund_fehlt) : warten} onClick={simulieren}>{tt("Simulieren")}</button>{" "}
-                <button type="button" className="tb-knopf" data-schritt-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
+                <button type="button" className="tb-knopf-prim" data-schritt-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
                   title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>{" "}
-                <button type="button" className="tb-knopf" data-schritt-geste="verwerfen" onClick={verwerfen}>{tt("Verwerfen")}</button>
+                <button type="button" className="tb-knopf tb-knopf--leise" data-schritt-geste="verwerfen" onClick={verwerfen}>{tt("Verwerfen")}</button>
               </div>
               {ergebnis ? (
-                <div data-anker="tagesbericht.netz.steuerung.schritt.ergebnis">
-                  <p className="tb-hinweis">{tt("Nachgespielt")}: {ergebnis.von} – {ergebnis.stichtag} · {tt("bisher → neu")}</p>
+                <div className="tb-schritt-ergebnis" data-anker="tagesbericht.netz.steuerung.schritt.ergebnis">
+                  <p className="tb-schritt-titel">{tt("Nachgespielt")}: {ergebnis.von} – {ergebnis.stichtag} · {tt("bisher → neu")}</p>
                   <p className="tb-hinweis">{tt(SCHRITT_TEXT.zahlen_browser)}</p>
-                  <div className="tb-ablauf-name" data-schritt-zeile="gesten">{tt("Gesten des Netzes, die sich ändern")}: {ergebnis.gesten.geaendert}</div>
-                  <div className="tb-ablauf-name" data-schritt-zeile="glocken">{tt("Glocken")}: {ergebnis.glocken.alt} → {ergebnis.glocken.neu}</div>
-                  <div className="tb-ablauf-name" data-schritt-zeile="ueberfaellig">{tt("Überfällig am Ende")}: {ergebnis.ueberfaellig.alt} → {ergebnis.ueberfaellig.neu}</div>
+                  <div className="tb-schritt-zahlen">
+                    <div className="tb-schritt-zahl" data-schritt-zeile="gesten"><span>{tt("Gesten des Netzes, die sich ändern")}:</span>{" "}<span>{ergebnis.gesten.geaendert}</span></div>
+                    <div className="tb-schritt-zahl" data-schritt-zeile="glocken"><span>{tt("Glocken")}:</span>{" "}<span>{ergebnis.glocken.alt} → {ergebnis.glocken.neu}</span></div>
+                    <div className="tb-schritt-zahl" data-schritt-zeile="ueberfaellig"><span>{tt("Überfällig am Ende")}:</span>{" "}<span>{ergebnis.ueberfaellig.alt} → {ergebnis.ueberfaellig.neu}</span></div>
+                  </div>
                   {ergebnis.stufen.length ? <p className="tb-hinweis" data-schritt-zeile="stufen">{tt("Stufen")}: {ergebnis.stufen.map((x) => `${x.nr}. ${AKTION_TEXT[x.aktion]} ${x.alt}→${x.neu}`).join("; ")}</p>
                     : <p className="tb-hinweis" data-schritt-zeile="stufen">{tt("Keine Stufe ändert sich.")}</p>}
                   {ergebnis.hinweise.map((h) => <p key={h} className="tb-hinweis">{tt(h)}</p>)}
                 </div>
               ) : null}
-              <div data-anker="tagesbericht.netz.steuerung.schritt.versionen">
-                <p className="tb-hinweis"><strong>{tt("Versionen (Reihenfolge und Einstufung)")}</strong> · {tt("Endbedingung und Automatik: Versionen der Steuerung des Netzes.")}</p>
+              <div className="tb-schritt-versionen" data-anker="tagesbericht.netz.steuerung.schritt.versionen">
+                <p className="tb-hinweis"><span className="tb-schritt-titel">{tt("Versionen (Reihenfolge und Einstufung)")}</span> · {tt("Endbedingung und Automatik: Versionen der Steuerung des Netzes.")}</p>
                 {versionen && !vz.length ? <p className="tb-hinweis">{tt("Noch keine Version.")}</p> : null}
                 {vz.map((v) => (
-                  <div key={v.version} className="tb-ablauf-schritt" data-schritt-version={v.version}>
-                    <div className="tb-ablauf-titel">{tt("Version")} {v.version} · {tt(v.feld)} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.kannZurueck ? ` · ${tt("gilt")}` : ""}</div>
-                    <div className="tb-ablauf-name">{v.element} · {v.am.slice(0, 16).replace("T", " ")} · {tt("von")} {tt(v.von)}{v.grund ? ` · ${tt("Grund")}: ${v.grund}` : ""}</div>
+                  <div key={v.version} className="tb-schritt-version" data-schritt-version={v.version}>
+                    <div>
+                      <span className="tb-schritt-titel">{tt("Version")} {v.version} · {tt(v.feld)} · {tt(v.art)}{v.zurueckAuf ? ` ${tt("auf")} ${v.zurueckAuf}` : ""}{v.kannZurueck ? ` · ${tt("gilt")}` : ""}</span>
+                      <p className="tb-hinweis">{v.element} · {v.am.slice(0, 16).replace("T", " ")} · {tt("von")} {tt(v.von)}{v.grund ? ` · ${tt("Grund")}: ${v.grund}` : ""}</p>
+                    </div>
                     {v.kannZurueck ? (
                       <button type="button" className="tb-knopf" data-schritt-geste="zuruecksetzen" disabled={laeuft || !grundOk}
                         title={!grundOk ? tt(SCHRITT_TEXT.grund_fehlt) : warten} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button>
@@ -238,6 +284,6 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
           ) : null}
         </div>
       ) : null}
-    </div>
+    </section>
   );
 }
