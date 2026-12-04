@@ -105,3 +105,26 @@ describe("pt 33 — une facture pour plusieurs LN (projekte:rechnung_mehrere_ln_
   });
 });
 
+describe("pt 34 — budget commandé = référence du Los (projekte:budget_bestellt_referenz_1204)", () => {
+  const halb = { ln: "X-2027-0010", datum: "2027-02-01", rechnungNr: "RE-E-010", rechnungBrutto: 18445, bezahltAm: "2027-02-20", mengen: { "01.01.0010": 500 } };
+  const kpi = async (budget) => {
+    const x = bueroProjekt("010", { nachtragModell: true }); x.lose[0].abrufe = [halb]; if (budget != null) x.lose[0].budgetNetto = budget;
+    return (await modellStand(x, { reg: [], zuordnung: {}, nachtraege: [] }, { heute: HEUTE })).lose[0].kpi;
+  };
+  it("AUS : le budget du Los = LV netto (le budget commandé n'est qu'une information)", async () => {
+    const k = await kpi(16000);
+    expect(k.budgetCt).toBe(LV_NETTO_CT);
+    expect(k.budgetDbAbweichungCt).toBe(1600000 - LV_NETTO_CT);
+  });
+  it("AN, budget saisi : 16.000,00 € = la référence (reste et alarmes) ; l'écart d'information reste calculé contre le LV", async () => {
+    SCHALTER["projekte:budget_bestellt_referenz_1204"] = "an";
+    const k = await kpi(16000);
+    expect(k.budgetCt).toBe(1600000);
+    expect(k.restCt).toBe(1600000 - k.bezahltCt);
+    expect(k.budgetDbAbweichungCt).toBe(1600000 - LV_NETTO_CT);
+  });
+  it("AN, budget NON saisi : LV netto comme hier", async () => {
+    SCHALTER["projekte:budget_bestellt_referenz_1204"] = "an";
+    expect((await kpi(null)).budgetCt).toBe(LV_NETTO_CT);
+  });
+});

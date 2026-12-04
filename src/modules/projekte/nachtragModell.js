@@ -29,7 +29,7 @@
 import { STATUS, LN_STATUS, MOIS, statusVon, tagNr, isoVonTag, edate, kachelText, balken } from "./tracker.js";
 import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js";
 import { HANDLUNG, handlungsbedarf } from "./alarmZentrale.js";
-import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 (AUS)
+import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn, budgetBestelltAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 / pt 34 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
 
 export const NACHTRAG_MODELL_SCHALTER = "projekte:nachtrag_modell_1203";
@@ -245,7 +245,9 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   const sum = (f) => positionen.reduce((s, p) => s + f(p), 0);
   // D3 : le budget = Σ positions × prix. Revue M3 (M1) : PAYÉ, RESTE et OFFEN suivent le classeur (G8, I5) = factures brutes ÷ (1 + MwSt) ;
   // la valeur LN (quantités × prix) des LN payés est une INFORMATION (écart affiché, jamais compté).
-  const budgetCt = sum((p) => p.betragGesamtCt);
+  const budgetPosCt = sum((p) => p.betragGesamtCt);
+  // M10-C5 pt 34 (clé projekte:budget_bestellt_referenz_1204, AUS = hier) : budget commandé saisi = la référence, à la place du LV netto
+  const budgetCt = budgetBestelltAn() && istZahl(L.budgetNetto) ? ct(L.budgetNetto) + budgetPosCt - sum((p) => p.lvBetragCt) : budgetPosCt;
   const bezahltCt = nettoAusBrutto(bezahlt.reduce((s, x) => s + x.rechnungBruttoCt, 0), P.mwst), restCt = budgetCt - bezahltCt;
   const restAnteil = budgetCt === 0 ? 0 : restCt / budgetCt;
   const reOffenCt = nettoAusBrutto(offen.reduce((s, x) => s + x.rechnungBruttoCt, 0), P.mwst);
@@ -261,7 +263,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     ntVorschlagCt: sum((p) => p.ntVorschlagCt), ntVorschlagEur: eur(sum((p) => p.ntVorschlagCt)),
     letzterBezahlterLN: letzterTag === null ? null : isoVonTag(letzterTag), monateAbStart,
     // D3 : informations comparées
-    budgetDbCt, budgetDbAbweichungCt: budgetDbCt === null ? null : budgetDbCt - budgetCt,
+    budgetDbCt, budgetDbAbweichungCt: budgetDbCt === null ? null : budgetDbCt - budgetPosCt,
     lnWertBezahltCt, lnWertOffenCt, lnWertAbweichungCt: lnWertBezahltCt - bezahltCt,   // revue M3 (M1) : LN × prix − facture nette, information
     bezahltZukunft: bezahlt.filter((x) => x.bezahltZukunft).length,                       // revue M3 (5) : ⚠ « Zahlungsdatum in der Zukunft »
     // §2.9 / D6 : le registre du Los
