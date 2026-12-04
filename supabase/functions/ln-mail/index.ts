@@ -202,6 +202,11 @@ async function faellig(sb: SB, env: Obj) {
       for (const vid of [...new Set(lns.filter((l: Obj) => l.versand === "fehler").map((l: Obj) => l.versand_id))]) {
         const { data: vk } = await sb.from("ln_mail_versand").select("art,versuche").eq("id", vid).maybeSingle();
         if (!vk || vk.versuche >= 6) continue;
+        // M10-C5 D-C3-4 : un « Erneut senden » RÉUSSI de chaque LN de cet envoi l'a remplacé — pas de reprise (sinon le LN part deux fois)
+        const teil = lns.filter((l: Obj) => l.versand_id === vid);
+        const { data: ern } = await sb.from("ln_mail_versand_ln").select("dok_id,version,ln_mail_versand(status)").eq("erneut", true).in("dok_id", teil.map((l: Obj) => l.id));
+        const ersetzt = new Set((ern || []).filter((x: Obj) => x.ln_mail_versand?.status === "gesendet").map((x: Obj) => `${x.dok_id}:${x.version}`));
+        if (teil.length && teil.every((l: Obj) => ersetzt.has(`${l.id}:${l.version}`))) { await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(vid) }); continue; }
         out.push({ projekt: projekt.key, periode: periode.schluessel, reprise: vid,
           ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art })) });
       }
