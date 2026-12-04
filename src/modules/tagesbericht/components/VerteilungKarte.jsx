@@ -13,38 +13,61 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-V16 (04.12) porte visuelle T16 : les icônes au trait
 import { istFehler } from "../repository.js";
 import { verteilungRepository } from "../verteilungDienst.js";
 import { VERTEILUNG_TEXT as T, VERTEILUNG_TEILE, verteilungElemente, verteilungAnwendbar, verteilungSimulation, verteilungZeile,
   verteilungGrundText } from "../zwillingVerteilung.js";
 
+// M40-V16 (04.12) PORTE VISUELLE T16 (style cible M3, règles 1–10 ; référence : le Planungsassistant, comme T7/T12) :
+// DEUX graisses (400 / --fw-text, libellés, puces et boutons compris), l'échelle --t-*, les jetons --sp-* / --bd / --r-* / --tap (aucun px en dur),
+// les 3 variantes de bouton (tb-knopf-prim, tb-knopf, discret) à la hauteur des champs (--tap, --r-s : plus de pilule), icônes au trait du
+// design system (LinienIcon, aria-hidden), une seule puce (.pa2-chip), lignes de liste régulières séparées par --bd-soft (plus de cartes en
+// croissant), en-têtes de parties repliables avec chevron et compteur en puce, la raison d'un élément refusé en tb-hinweis sous la ligne.
+const KNOPF = { flex: "0 0 auto", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
+  fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" };
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
-  kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
-  h4: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.3 },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.35 },
-  fett: { fontWeight: "var(--fw-text)" },
+    border: "var(--bd)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+  kopf: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
+  h: { margin: 0, display: "flex", flex: "1 1 auto", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  h4: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.3 },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
   chips: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
-  chip: { display: "inline-flex", alignItems: "center", fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", cursor: "default", maxWidth: "100%" },
-  teil: { display: "grid", gap: "var(--sp-2)", minWidth: 0 },
-  summary: { display: "flex", alignItems: "center", minHeight: "var(--tap)", cursor: "pointer", listStyle: "revert" },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  gruppe: { display: "grid", gap: "var(--sp-2)", minWidth: 0 },
-  liste: { display: "grid", gap: "var(--sp-2)", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
-  zeile: { display: "grid", gap: "var(--sp-1)", minWidth: 0, padding: "var(--sp-2) var(--sp-3)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderInlineStart: "6px solid var(--akzent-tx)", borderRadius: "var(--r2)" },
-  zeileZu: { borderInlineStart: "6px solid var(--linie)" },
-  wahl: { display: "flex", alignItems: "flex-start", gap: "var(--sp-2)", minHeight: "var(--tap)", minWidth: 0, cursor: "pointer" },
-  haken: { flex: "0 0 auto", inlineSize: "22px", blockSize: "22px", margin: "var(--sp-1) 0 0", accentColor: "var(--akzent-tx)" },
-  gesten: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  knopf: { minHeight: "var(--tap)", fontWeight: "var(--fw-text)" },
-  feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)" },
-  eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box", padding: "var(--sp-2) var(--sp-3)", font: "inherit", color: "var(--tinte)",
-    background: "var(--flaeche)", border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
+  chip: { display: "inline-flex", alignItems: "center", fontWeight: "var(--fw-text)", cursor: "default", maxWidth: "100%" },
+  zahlChip: { display: "inline-flex", alignItems: "center", fontWeight: "var(--fw-text)", cursor: "inherit", fontVariantNumeric: "tabular-nums", marginInlineStart: "auto" },
+  teil: { minWidth: 0, border: "var(--bd-soft)", borderRadius: "var(--r-m)", background: "var(--flaeche-hoch)", overflow: "clip" },
+  summary: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minHeight: "var(--tap)", padding: "var(--sp-2) var(--sp-3)", cursor: "pointer", listStyle: "none" },
+  chevron: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", color: "var(--tx-muted)", transition: "transform var(--tr-fix)" },
+  liste: { display: "grid", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
+  zeile: { display: "grid", gap: "var(--sp-1)", minWidth: 0, padding: "var(--sp-3)", borderTop: "var(--bd-soft)", background: "var(--flaeche)" },
+  wahl: { display: "flex", alignItems: "flex-start", gap: "var(--sp-3)", minWidth: 0, cursor: "pointer" },
+  fest: { display: "flex", alignItems: "flex-start", gap: "var(--sp-3)", minWidth: 0 },
+  haken: { flex: "0 0 auto", inlineSize: "1.25rem", blockSize: "1.25rem", margin: "0.1em 0 0", accentColor: "var(--akzent-tx)", cursor: "pointer" },
+  schloss: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", inlineSize: "1.25rem", blockSize: "1.25rem", marginTop: "0.1em", color: "var(--tx-muted)" },
+  zeileText: { display: "grid", gap: "var(--sp-1)", minWidth: 0 },
+  zeileKopf: { fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.4 },
+  zeileMeta: { fontSize: "var(--t-klein)", fontWeight: 400, color: "var(--tx-muted)", lineHeight: 1.45 },
+  gruppe: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", border: "var(--bd-soft)", borderRadius: "var(--r-m)" },
+  gesten: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  knopf: KNOPF,
+  leise: { ...KNOPF, paddingInline: "var(--sp-3)", background: "transparent", borderColor: "transparent", boxShadow: "none", color: "var(--tinte)" },
+  feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, maxWidth: "36rem", fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tinte)" },
+  eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box", padding: "0 var(--sp-3)", font: "inherit", fontSize: "var(--t-text)", fontWeight: 400,
+    color: "var(--tinte)", background: "var(--flaeche)", border: "var(--bd)", borderRadius: "var(--r-s)" },
+  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2) var(--sp-3)", minWidth: 0,
+    padding: "var(--sp-3)", borderTop: "var(--bd-soft)", background: "var(--flaeche)" },
+  versionText: { display: "grid", gap: "var(--sp-1)", flex: "1 1 14rem", minWidth: 0 },
   muted: { color: "var(--tx-muted)" },
 });
+// Le chevron du design system (LinienIcon « chevron », même tracé « m9 6 6 6-6 6 », grille 24, trait 1,8) : il n'est pas encore dans
+// LinienIcon sur la base prod ecb654f141 (il y arrive par l'intégration 6) ; dessiné ici à l'identique pour ne pas toucher le composant commun.
+const Chevron = ({ size = 18 }) => (
+  <svg className="linien-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>);
 const TEIL_TITEL = Object.freeze({ schritte: "Schritte", aufgaben: "Aufgaben", vertretungen: "Vertretungen", abteilungen: "Abteilungen" });
 const grundOk = (g) => typeof g === "string" && g.trim().length >= 3 && g.trim().length <= 300;
 
@@ -57,6 +80,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
   const [grund, setGrund] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState(null);    // { text, fehler? }
+  const [auf, setAuf] = useState(() => new Set(["schritte"]));   // M40-V16 : les parties ouvertes (chevron tourné) ; Schritte ouverte, comme avant
 
   const laden = async (text = null) => {
     setLaeuft(true);
@@ -94,17 +118,20 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
   const gelesen = offen && !istFehler(lesung) && lesung.an === true;
   const alle = gelesen ? verteilungElemente(lesung) : [];
   const versionen = gelesen && Array.isArray(lesung.versionen) ? lesung.versionen : [];
+  const kopfKnopf = (geste, icon, text, onClick, prim = false, extra = {}) => (
+    <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.knopf, ...extra }} disabled={laeuft || extra.disabled === true}
+      data-verteilung-geste={geste} onClick={onClick}><LinienIcon name={icon} size={18} />{tt(text)}</button>);
   return (
     <div style={S.karte} data-cockpit="verteilung">
       <div style={S.kopf}>
-        <h3 style={S.h}>{tt(T.titel)}</h3>
-        {offen ? <button type="button" className="tb-knopf" style={S.knopf} data-verteilung-geste="zu" disabled={laeuft}
-          onClick={() => { setLesung(null); setSim(null); setMeldung(null); setGrund(""); }}>{tt(T.zu)}</button> : null}
+        <h3 style={S.h}><span style={S.ic}><LinienIcon name="users" size={20} /></span>{tt(T.titel)}</h3>
+        {offen ? <button type="button" className="tb-knopf" style={S.leise} data-verteilung-geste="zu" disabled={laeuft}
+          onClick={() => { setLesung(null); setSim(null); setMeldung(null); setGrund(""); }}><LinienIcon name="kreuz" size={18} />{tt(T.zu)}</button> : null}
       </div>
-      <p style={S.text}>{tt(T.was)}</p>
+      <p style={{ ...S.text, color: "var(--tx-body)" }}>{tt(T.was)}</p>
       {!offen ? (
         <button type="button" className="tb-knopf-prim" style={{ ...S.knopf, justifySelf: "start" }} disabled={laeuft}
-          data-verteilung-geste="lesen" onClick={() => laden()}>{tt(T.lesen)}</button>
+          data-verteilung-geste="lesen" onClick={() => laden()}><LinienIcon name="liste" size={18} />{tt(T.lesen)}</button>
       ) : null}
       {offen && !gelesen ? (
         <p className="tb-fehler" role="alert" data-verteilung-nicht-gelesen="">{tt(T.titel)}: {tt(T.nicht_gelesen)}{lesung.fehler && lesung.fehler !== "x" ? ` — ${tt(lesung.fehler)}` : ""}</p>
@@ -115,24 +142,31 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
           {VERTEILUNG_TEILE.map((t) => {
             const el = alle.filter((e) => e.teil === t);
             if (!el.length) return null;
+            const istAuf = auf.has(t);
             return (
-              <details key={t} style={S.teil} data-verteilung-teil={t} open={t === "schritte"}>
-                <summary style={S.summary}><h4 style={S.h4}>{tt(TEIL_TITEL[t])} · {el.filter((e) => wahl.includes(e.id) && e.zustand === "anwendbar").length} / {el.length}</h4></summary>
+              <details key={t} style={S.teil} data-verteilung-teil={t} open={istAuf}
+                onToggle={(ev) => { const o = ev.currentTarget.open; setAuf((x) => { const n = new Set(x); if (o) n.add(t); else n.delete(t); return n; }); }}>
+                <summary style={S.summary}>
+                  <span style={{ ...S.chevron, transform: istAuf ? "rotate(90deg)" : "none" }}><Chevron size={18} /></span>
+                  <h4 style={S.h4}>{tt(TEIL_TITEL[t])}</h4>
+                  <span className="pa2-chip" style={S.zahlChip}>{el.filter((e) => wahl.includes(e.id) && e.zustand === "anwendbar").length} / {el.length}</span>
+                </summary>
                 <ul style={S.liste}>
                   {el.map((e) => {
-                    const z = verteilungZeile(e, funktionen); const an = e.zustand === "anwendbar";
+                    const z = verteilungZeile(e, funktionen, modelle); const an = e.zustand === "anwendbar";
                     return (
-                      <li key={e.id} style={an ? S.zeile : { ...S.zeile, ...S.zeileZu }} data-verteilung-zeile={e.id} data-zustand={e.zustand} data-grund={e.grund || ""}>
+                      <li key={e.id} style={S.zeile} data-verteilung-zeile={e.id} data-zustand={e.zustand} data-grund={e.grund || ""}>
                         {an ? (
                           <label style={S.wahl}>
                             <input type="checkbox" style={S.haken} checked={wahl.includes(e.id)} disabled={laeuft} onChange={() => umschalten(e.id)} />
-                            <span style={S.text}><strong style={S.fett}>{z.kopf}</strong><br />{z.wirkung}</span>
+                            <span style={S.zeileText}><span style={S.zeileKopf}>{z.kopf}</span><span style={S.zeileMeta}>{z.wirkung}</span></span>
                           </label>
                         ) : (
-                          <>
-                            <p style={S.text}><strong style={S.fett}>{z.kopf}</strong><br />{z.wirkung}</p>
-                            <p className="tb-hinweis" style={S.muted} data-verteilung-bleibt="">{tt(verteilungGrundText(e))}</p>
-                          </>
+                          <div style={S.fest}>
+                            <span style={S.schloss}><LinienIcon name={e.zustand === "schon" ? "check" : "schloss"} size={18} /></span>
+                            <span style={S.zeileText}><span style={S.zeileKopf}>{z.kopf}</span><span style={S.zeileMeta}>{z.wirkung}</span>
+                              <span className="tb-hinweis" style={S.muted} data-verteilung-bleibt="">{tt(verteilungGrundText(e))}</span></span>
+                          </div>
                         )}
                       </li>
                     );
@@ -142,8 +176,8 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
             );
           })}
           <div style={S.gesten}>
-            <button type="button" className="tb-knopf-prim" style={S.knopf} disabled={laeuft || !wahl.length} data-verteilung-geste="durchspielen" onClick={durchspielen}>{tt(T.durchspielen)}</button>
-            <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft} data-verteilung-geste="verwerfen" onClick={verwerfen}>{tt(T.verwerfen)}</button>
+            {kopfKnopf("durchspielen", "verlauf", T.durchspielen, durchspielen, true, { disabled: !wahl.length })}
+            <button type="button" className="tb-knopf" style={S.leise} disabled={laeuft} data-verteilung-geste="verwerfen" onClick={verwerfen}><LinienIcon name="zurueck" size={18} />{tt(T.verwerfen)}</button>
           </div>
           {sim ? (
             <div style={S.gruppe} data-verteilung="ergebnis">
@@ -164,7 +198,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
               {sim.frei.length ? (
                 <label style={S.wahl} data-verteilung-frei="">
                   <input type="checkbox" style={S.haken} checked={frei} disabled={laeuft} onChange={() => setFrei((x) => !x)} />
-                  <span style={S.text}>{sim.frei.length} · {tt(T.frei)} <span style={S.muted}>{tt(T.frei_sonst)}</span></span>
+                  <span style={S.zeileText}><span style={S.text}>{sim.frei.length} · {tt(T.frei)}</span><span style={S.zeileMeta}>{tt(T.frei_sonst)}</span></span>
                 </label>
               ) : null}
             </div>
@@ -176,17 +210,18 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
           ) : null}
           {sim ? (
             <div style={S.gesten}>
-              <button type="button" className="tb-knopf-prim" style={S.knopf} disabled={laeuft || !sim.anzahl} data-verteilung-geste="uebernehmen" onClick={uebernehmen}>{tt(T.uebernehmen)}</button>
+              {kopfKnopf("uebernehmen", "check", T.uebernehmen, uebernehmen, true, { disabled: !sim.anzahl })}
             </div>
           ) : null}
           {versionen.length ? (
-            <section style={S.gruppe} data-verteilung="versionen">
-              <h4 style={S.h4}>{tt(T.versionen)}</h4>
+            <section style={{ ...S.teil, display: "grid" }} data-verteilung="versionen">
+              <h4 style={{ ...S.h4, padding: "var(--sp-3)" }}>{tt(T.versionen)}</h4>
               <ul style={S.liste}>
                 {versionen.map((v) => (
-                  <li key={v.version} style={{ ...S.zeile, ...S.zeileZu }} data-verteilung-version={v.version} data-gilt={v.gilt === true ? "ja" : "nein"}>
-                    <p style={S.text}><strong style={S.fett}>{tt("Version")} {v.version}</strong> · {v.art === "zurueck" ? `${tt("zurückgesetzt")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Elemente")}`} · {String(v.geaendert_am || "").slice(0, 10)}<br />{v.grund}</p>
-                    {v.gilt === true ? <button type="button" className="tb-knopf" style={{ ...S.knopf, justifySelf: "start" }} disabled={laeuft} data-verteilung-geste="zurueck" onClick={() => zurueck(v.version)}>{tt(T.zurueck)}</button> : null}
+                  <li key={v.version} style={S.versionZeile} data-verteilung-version={v.version} data-gilt={v.gilt === true ? "ja" : "nein"}>
+                    <p style={{ ...S.versionText, margin: 0 }}><span style={S.zeileKopf}>{tt("Version")} {v.version}</span>
+                      <span style={S.zeileMeta}>{v.art === "zurueck" ? `${tt("zurückgesetzt")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Elemente")}`} · {String(v.geaendert_am || "").slice(0, 10)} · {v.grund}</span></p>
+                    {v.gilt === true ? <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft} data-verteilung-geste="zurueck" onClick={() => zurueck(v.version)}><LinienIcon name="zurueck" size={18} />{tt(T.zurueck)}</button> : null}
                   </li>
                 ))}
               </ul>
