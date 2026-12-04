@@ -878,3 +878,11 @@ M10 pose lui-même ses branches (A, B, C) selon travail/M3/POSE-DEUX-COMPTES-120
 
 ## ~15:20Z — arbitrage M3 de la fusion reçu (travail/M3/ARBITRAGE-FUSION-M10-1204.md)
 Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur), A3 (T14 : 200310 retirée, T0-bis sur place dans 200000) et A2 (G1-bis : banc ③ CPU×4 sans relever 50 ms). Base de pose actuelle : prod 3e526ed356 (train15b). M10 fera UNE demande de pose à la fois, dès que la branche d'intégration de A1 est verte UTC+Berlin et relue par A15. Allumage de la clé T14 : décision de la propriétaire.
+
+## 15:30Z — point horaire (court)
+- Livrés depuis 14:35Z : A5 T1 m10/a-t1-1204 @435af2b272 (150/150 lourds UTC+Berlin) · A9 T8 m10/a-t8-1204 @ef4faf6f4a (lot vert UTC+Berlin, voisins Berlin + Chromium en cours chez A9) · A8 T7 m10/a-t7-1204 @d63dabb36c (vert UTC+Berlin, Chromium 1/1, build 140 ; porte l'ancien G1 via T9) · C1 @9b2c3f24a1 et C3 @7e227f4e6c (bancs seuls).
+- Intégration : A1 prépare m10/a-integration-5-1204 (base prod 3e526ed356 fusionnée, + T11 + T1 + ligne ETAT-CIBLE G2), selon l'arbitrage M3 (8 conditions). Intégration 4 @cf921b0471 supersédée. Demande de pose : dès qu'elle est verte UTC+Berlin et relue par A15.
+- En cours : A2 G1-bis, A3 T14, A4 T16, A6 T3, A7 T6a, A11 T12, A12 T15, A13 T17, A14 T6b, A15 relecture ; C2, C5 ; B3, B4 (B4 attend les réponses de M3, questions 10–12).
+- Questions : désormais adressées à M3 (ordre propriétaire) dans travail/M10/QUESTIONS-POUR-M3-1204.md (15 questions).
+- Machine : charge ≈ 9,7 sur 4 CPU → verrou ramené à 2 places (banc.sh), pour éviter les rouges de lenteur. Disque 23 Go libres.
+- Verrou de pose : LIBRE depuis 15:12Z (prod = 3e526ed356). Rien posé par M10.

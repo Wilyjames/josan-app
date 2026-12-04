@@ -46,6 +46,7 @@ posables telles quelles ; c'est le travail de l'intégration 4 (A1). Les verdict
 | T10 Apprendre | m10/zw-lernen-komplett-1204 @0074f262d4 | **NON en l'état (GO dès correction d'1 ligne)** | zwillingLernenKomplett.js:84 rend `hf-ios/garde-statique` ① rouge ; §7 |
 | T13 catalogue | m10/zw-katalog-qe-1204 @79caa9e894 | **GO avec remarques** | n'allumer qu'après export prod M3 + `--pruefen` ; §8 |
 | T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 | **GO avec remarques** | ▶ écrase un réglage fait pendant la pause ; deux boutons pause ; §15 |
+| T1 fil schritt_ende | m10/a-t1-1204 @435af2b272 | **GO avec remarques** | après G2 ; §12 |
 | B1 plan-dispo | m10/b-plan-dispo-1204 @bf8470f531 | **GO avec remarques** | §Équipe B |
 | B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | **GO avec remarques** | §Équipe B |
 
@@ -236,15 +237,20 @@ Branches vues sur le dépôt distant (13:09–13:20Z, premier A15) : a-integrati
 
 ## 9-bis. Bancs PGlite rejoués par le second A15 (T2, T4+T5, T10, T13)
 Un fichier à la fois sous `flock /tmp/m10-banc.lock`, `--maxWorkers=1`, extraits neufs `git archive` de chaque branche (journal /dev/shm/a15/bancs-2.log). Résultats ci-dessous au fil de l'eau.
+- T2 `netz-t2-starter-1204-pglite` : **19/19 UTC** ; Berlin en file.
 
-## 12. T1 — `m10/a-t1-1204` @3a5da5caa8 (A5, clé serveur `netz:schritt_ende_1204`, migration 20261204200400) — PRÉ-RELECTURE
+## 12. T1 — `m10/a-t1-1204` @3a5da5caa8 → @435af2b272 (A5, clé serveur `netz:schritt_ende_1204`, migration 20261204200400) — PRÉ-RELECTURE
 Base du lot : prod ecb654f141 + G2 @70b43c430d (merge 04c76907ee). Delta propre : 8 fichiers, 2 commits `M10-A5 <m10@bus>`, 0 attribution.
 - **Corps redéfinis, vérifiés à l'octet par A15** : `netz_motor_ticken` = corps G2 (20261204100050, md5 `4f1f9138…`) + 11 lignes « -- lot T1 » ; `netz_motor_dossiers` = prod 20261201001000 + 3 lignes ; `tagesbericht_netz_lage` = prod 20261129900100 + 3 lignes. Droits identiques à la prod (service_role seul). Inverse : refuse 55000 sous clé AN (l. 13), rend les 3 corps à l'octet (vérifié md5), ne fait que `drop function` des 5 fonctions neuves ; 0 DELETE, 0 table.
 - **AUS** : `v_se` faux (clé lue une fois par passage, gardée dans `netz_perf_lauf.zust` seulement sous AN) ; dossiers et lage n'ajoutent rien. Coût AUS : une lecture d'`app_config` de plus par appel.
 - **Écriture / paie** : la fermeture d'une étape née du moteur passe par la porte existante `netz_motor_aktion_anlegen` (niveau jugé par `netz_motor_stufe` : paie/argent ≤ 1) ; les dossiers « finis » sont calculés, jamais écrits dans `state:ketten`. Aucune table de paie lue. Aucun client touché.
 - Minute de migration 04 (OK). Banc existant touché : `vertretung-pglite` (liste de migrations, 1 ligne réécrite pour l'ajout trié).
 - **Remarque d'intégration** : le corps de `netz_motor_ticken` de T1 part de G2 @70b43c430d. Si A1 change le corps G2 de `ticken` pour le pire cas ≤ 700 ms, T1 doit être rebâti sur ce corps-là (sinon la migration posée en dernier efface l'autre).
-- Verdict : en attente de la déclaration de fin d'A5 et du banc PGlite rejoué (§9-bis).
+- **LIVRÉ @435af2b272 (relu)** : depuis la pré-relecture, la migration et l'inverse n'ont PAS changé ; 3 commits de bancs seulement. Bancs existants : `netz-motor-2` (N34 : 200400 en tête), `netz-motor-3` (`posiert` : un corps T1 de plus), `vertretung-pglite` (liste) — ajouts ; `netz-eskalation-1204-pglite` : la comparaison du `prosrc` de ticken retire désormais les lignes « -- lot T1 » avant de comparer (assertion MODIFIÉE, pas retirée ; l'égalité à l'octet du reste est prouvée par `netz-schritt-ende-1204-pglite`) → à signaler à M3 comme pour T2.
+- **Rejoué par A15** (banc.sh) : `netz-schritt-ende-1204-pglite` **15/15 UTC, 15/15 Berlin** ; `netz-zwilling-gleichlauf-1201-pglite` (gleichlauf obligatoire) **23/23 UTC, 23/23 Berlin**.
+- Rouge connu, hors lot : `t12-etat-cible-pglite` — `ETAT-CIBLE.json` n'a pas de ligne pour `zwilling:eskalation_1204` (G2 ne l'a jamais ajoutée) → à A1.
+- **Verdict : GO avec remarques** (poser après 100050 ; rebâtir ticken si A1 change le corps G2 ; assertion d'`eskalation-pglite` modifiée à signaler).
+
 
 ## 13. T16 Verteilung — `m10/a-t16-verteilung-1204` @115fd29e07 (A4, clés `netz:verteilung_1204` + `zwilling:verteilung_1204`, migration 20261204200500) — PRÉ-RELECTURE
 Base prod ecb654f141. Delta : 16 fichiers, 16 commits `M10-A4 <m10@bus>`, 0 attribution ; 0 fonction existante redéfinie ; banc existant touché : aucun ; NetzCockpit +1 import +1 montage.
