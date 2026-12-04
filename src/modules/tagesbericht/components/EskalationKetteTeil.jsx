@@ -13,6 +13,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : les icônes au trait du design system
 import { ketteRepository } from "../zwillingEskalation.js";
 import { entwurfLeeren } from "../zwillingEntwurf.js";
 import { lastZeilen, belegText, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
@@ -161,7 +162,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
     setZeilen((zs) => zs.map((z, j) => (j === i ? { ...z, [k]: v } : z))); setMeldung(null);
   };
 
-  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-kette-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-kette-feld={k}><span className="tb-feld-label" style={S.label}>{tt(label)}</span>{kind}</label>;
   const r = sim ? sim.r : null;
   const diff = r && !r.fehler ? ketteZeilen(r) : [];
   const last = r && !r.fehler ? lastZeilen(r, { funktionen }) : [];
@@ -183,17 +184,17 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
       {gesperrt ? <p className="tb-fehler" data-kette-gesperrt="">{tt(gesperrt)}</p> : null}
       {antwort === undefined && !gesperrt ? <p className="tb-hinweis" data-kette-laedt="">{tt("Bitte warten …")}</p> : null}
       {antwort === null && !gesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kette-nicht-gelesen="">{tt(T.ketten_nicht_gelesen)}</p> : null}
-      {antwort ? <p style={S.text} data-kette-gilt={gilt.version}>{tt("Gilt jetzt")}: <b>{tt(ketteWorte(gilt.kette))}</b></p> : null}
-      {antwort && geschuetzt ? <p className="tb-hinweis" data-kette-schutz="">🔒 {tt(T.schutz_hinweis)}</p> : null}
+      {antwort ? <p style={S.gilt} data-kette-gilt={gilt.version}>{tt("Gilt jetzt")}: <span style={S.stark}>{tt(ketteWorte(gilt.kette))}</span></p> : null}
+      {antwort && geschuetzt ? <p className="tb-hinweis" style={S.schutz} data-kette-schutz=""><LinienIcon name="schloss" size={16} />{tt(T.schutz_hinweis)}</p> : null}
       <fieldset style={S.feldsatz} data-kette-stufen="" disabled={ohneKette}>
-        <legend className="tb-feld-label" style={S.legende}>{tt("Stufen (Werktage nach der Frist)")}</legend>
+        <legend className="tb-feld-label" style={{ ...S.label, ...S.legende }}>{tt("Stufen (Werktage nach der Frist)")}</legend>
         {zeilen.map((z, i) => {
           const gesperrtP = geschuetzt && !KETTE_SCHUTZ_ERLAUBT.includes(z.p);
           return (
             <div key={z.p} style={S.stufe} data-kette-stufe={z.p}>
               <label style={S.haken}>
                 <input type="checkbox" style={S.box} checked={z.an} onChange={zeileSetzen(i, "an")} name={`${basis}-an-${z.p}`} data-kette-an={z.p} aria-describedby={gesperrtP ? `${basis}-schutz-${z.p}` : undefined} />
-                <span style={S.text}>{tt(KETTE_PALIER_TEXT[z.p])}</span>
+                <span style={S.palier}>{tt(KETTE_PALIER_TEXT[z.p])}</span>
               </label>
               <label style={S.tage}>
                 <span style={S.text}>{tt("nach")}</span>
@@ -201,7 +202,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
                   value={z.tage} onChange={zeileSetzen(i, "tage")} disabled={!z.an} data-kette-tage={z.p} aria-label={`${tt(KETTE_PALIER_TEXT[z.p])}: ${tt("Werktage")}`} />
                 <span style={S.text}>{tt("Werktagen")}</span>
               </label>
-              {gesperrtP && z.an ? <p id={`${basis}-schutz-${z.p}`} className="tb-hinweis" style={{ ...S.text, flexBasis: "100%" }} data-kette-gesperrt-stufe={z.p}>{tt("Hier nicht erlaubt")}</p> : null}
+              {gesperrtP && z.an ? <p id={`${basis}-schutz-${z.p}`} className="tb-hinweis" style={S.stufeHinweis} data-kette-gesperrt-stufe={z.p}>{tt("Hier nicht erlaubt")}</p> : null}
             </div>
           );
         })}
@@ -212,8 +213,8 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
       </label>
       <div style={S.knoepfe}>
         <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="simulieren" data-kette-geste="simulieren" disabled={laeuft || !!rechnet}
-          aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : `▶ ${tt("Simulieren")}`}</button>
-        {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" onClick={verwerfen}>✖ {tt("Verwerfen")}</button> : null}
+          aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? <><LinienIcon name="clock" size={18} />{`${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}`}</> : <><LinienIcon name="chevron" size={18} />{tt("Simulieren")}</>}</button>
+        {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button> : null}
       </div>
       <div aria-live="polite" aria-atomic="true">
         {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-kette-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
@@ -225,7 +226,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
           <p style={S.satz} data-kette-aenderung="">{tt(ketteText(sim.a, { modelle }))}</p>
           <ul style={S.liste} data-kette-zeilen="">{diff.map((z) => <li key={z.key} style={S.text} data-kette-zeile={z.key}>{tt(z.text)}</li>)}</ul>
           {last.length ? <>
-            <p style={{ ...S.text, fontWeight: 700 }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
+            <p style={S.h4}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
             <ul style={S.liste} data-kette-last="">{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
           </> : null}
           {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kette-hinweis="">{tt(h)}</p>)}
@@ -235,20 +236,20 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
               onChange={(e) => setGrund(e.target.value)} data-kette-grund="" /></label>
           {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
           <div style={S.knoepfe}>
-            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
-            <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
+            <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
           </div>
         </div>
       ) : null}
       {vZeilen.length ? (
         <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-kette-versionen="">
-          <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen der Eskalationsketten")}</p>
+          <p style={S.h4}>{tt("Versionen der Eskalationsketten")}</p>
           <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
             {vZeilen.slice(0, 10).map((v) => (
               <li key={v.version} style={S.versionZeile} data-kette-version={v.version}>
-                <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
-                {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-kette-geste="zuruecksetzen"
-                  disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+                <span style={S.versionText}><span style={S.stark}>{v.version}</span> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={S.leise} data-kette-geste="zuruecksetzen"
+                  disabled={laeuft} onClick={() => zuruecksetzen(v.version)}><LinienIcon name="zurueck" size={18} />{tt("Zurücksetzen")}</button> : null}
               </li>
             ))}
           </ul>
@@ -258,24 +259,40 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
   );
 }
 
-// styles INLINE, les jetons du Cockpit (les mêmes que la carte du lot R)
+// styles INLINE, les jetons du Cockpit (les mêmes que la carte du lot R).
+// M10-V5 (04.12) porte visuelle : DEUX graisses (400 / --fw-text, libellés et boutons compris), l'échelle --t-*, les jetons
+// --sp-* / --bd / --r-* / --tap (jamais de px en dur), boutons à la hauteur des champs (primaire, secondaire, discret), les
+// paliers en grille (cases et champs « nach » alignés en colonnes), la case DANS son libellé, sur la même ligne.
+const KNOPF = { flex: "0 0 auto", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
+  fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" };
 const S = Object.freeze({
-  teil: { gridColumn: "1 / -1", display: "grid", gap: "var(--sp-3)", minWidth: 0, overflowWrap: "anywhere" },
-  raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
-  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
-  feldsatz: { display: "grid", gap: "var(--sp-2)", minWidth: 0, margin: 0, padding: "var(--sp-3)", border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
+  teil: { gridColumn: "1 / -1", display: "grid", gap: "var(--sp-4)", minWidth: 0, overflowWrap: "anywhere" },
+  raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))", alignItems: "end" },
+  label: { fontWeight: "var(--fw-text)" },
+  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
+    border: "var(--bd-soft)", borderRadius: "var(--r-m)" },
+  feldsatz: { display: "grid", gap: "0", minWidth: 0, margin: 0, padding: "var(--sp-2) var(--sp-4) var(--sp-3)", border: "var(--bd)", borderRadius: "var(--r-m)" },
   legende: { paddingInline: "var(--sp-1)" },
-  stufe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
-  haken: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minHeight: "44px", minWidth: 0, flex: "1 1 160px", cursor: "pointer" },
-  box: { width: "24px", height: "24px", margin: "10px", flex: "0 0 auto" },
-  tage: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, flex: "1 1 200px" },
-  zahl: { minHeight: "44px", width: "6em", maxWidth: "100%", boxSizing: "border-box" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
+  stufe: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))", alignItems: "center", gap: "0 var(--sp-3)", minWidth: 0,
+    paddingBlock: "var(--sp-1)", borderBottom: "var(--bd-soft)" },
+  haken: { display: "flex", alignItems: "center", gap: "var(--sp-3)", minHeight: "var(--tap)", minWidth: 0, cursor: "pointer" },
+  box: { width: "var(--sp-5)", height: "var(--sp-5)", margin: 0, flex: "0 0 auto", accentColor: "var(--akzent)", cursor: "pointer" },
+  palier: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.35 },
+  tage: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, minHeight: "var(--tap)" },
+  zahl: { minHeight: "var(--tap)", width: "6em", maxWidth: "100%", boxSizing: "border-box", textAlign: "right" },
+  stufeHinweis: { gridColumn: "1 / -1", margin: 0, paddingBlockEnd: "var(--sp-1)" },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
+  text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  gilt: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  stark: { fontWeight: "var(--fw-text)", fontVariantNumeric: "tabular-nums" },
+  schutz: { display: "flex", alignItems: "center", gap: "var(--sp-2)", margin: 0, fontWeight: 400 },
   liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
-  knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
-  eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
-  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
+  knoepfe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  gross: KNOPF,
+  leise: { ...KNOPF, background: "transparent", borderColor: "transparent", boxShadow: "none", color: "var(--tinte)" },
+  eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box" },
+  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-1) var(--sp-3)", minWidth: 0,
+    paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)" },
+  versionText: { flex: "1 1 14rem", minWidth: 0, margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
 });

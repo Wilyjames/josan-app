@@ -211,7 +211,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     await fertig(`${tt(R.zurueck)} ${res && res.version}.`);
   };
 
-  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const feld = (label, kind, k, stil) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label" style={stil}>{tt(label)}</span>{kind}</label>;   // M10-V5 (04.12) : `stil` seulement pour la partie G2 (clé AN) ; AUS : undefined, aucun attribut — le rendu d'hier
   const wahl = (k, value, optionen, onChange = setze(k)) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-wahl={k}>
       {optionen.map((o) => <option key={o.id} value={o.id}>{tt(o.text)}</option>)}
@@ -244,7 +244,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
         {verlauf && !gesperrt ? (
           <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
             {ketteTeil ? <EskalationKetteTeil key={JSON.stringify([form.ablaufId, form.nr, form.wert])} verlauf={verlauf} modelle={modelle} funktionen={funktionen}
-              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
+              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art", { fontWeight: "var(--fw-text)" })}
               entwurf={{ ablaufId: form.ablaufId || ablaufId, nr: form.nr === "" ? null : Number(form.nr), wert: form.wert, quelle: form.quelle, beleg: form.beleg }} onVerwerfen={verwerfen} onGeschrieben={laden} /> : signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
               {feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}

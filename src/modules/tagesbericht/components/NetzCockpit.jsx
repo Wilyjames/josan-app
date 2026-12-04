@@ -27,6 +27,7 @@ import { leitungFehler } from "../netzLeitung.js"; import { knopfGrundAn } from 
 import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait de « Durchspielen » (T9 AN seulement)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
@@ -34,6 +35,24 @@ import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
 import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragtAn } from "../pauseFragt.js";   // M10-A10 (04.12) T11 : la vraie pause « fragt vorher » (clé netz:pause_fragt_1204 AUS : jamais monté)
+
+// M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : le formulaire ouvert et le résultat
+// seulement (la carte fermée reste celle d'hier + le bloc « kombi », exigé par zwilling-was-waere-komplett-1204-aus) ; DEUX graisses
+// (400 / --fw-text), l'échelle --t-*, les jetons --sp-* / --bd / --r-* / --tap, le bouton primaire à la hauteur des champs, le
+// résultat en lignes régulières sur la surface du formulaire.
+const V9 = Object.freeze({
+  label: { fontWeight: "var(--fw-text)" },
+  form: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
+    border: "var(--bd-soft)", borderRadius: "var(--r-m)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))", alignItems: "end" },
+  knopf: { justifySelf: "start", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
+    fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" },
+  ergebnis: { display: "grid", gap: "var(--sp-3)", minWidth: 0, paddingBlockStart: "var(--sp-2)" },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  teil: { display: "grid", gap: "var(--sp-1)", minWidth: 0 },
+  h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
+  liste: { margin: 0, padding: 0, listStyle: "none", display: "grid", minWidth: 0, borderTop: "var(--bd-soft)" },
+  zeile: { margin: 0, paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)", fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+});
 
 export const WAS_SPEICHER = "josan:netz-cockpit-1202:was";   // « offen » | « zu » (navigateur seul ; une commodité)
 function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } catch { return null; } }
@@ -479,7 +498,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
     else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse, ketteStart }));
     else if (art === "mehr") setErgebnis(mehrSzenario({ modelle, funktionen, laufend, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
   };
-  const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={voll ? V9.label : undefined}>{tt(label)}</span>{kind}</label>;   // M10-V5 : libellé en --fw-text sous T9 AN (AUS : aucun attribut, le rendu d'hier)
   const zahlFeld = (k, min, max) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-wasw-feld={k}
     {...(k === "ab" ? { placeholder: tt("heute") } : {})} />;   // W-2 : « ab » vide = 0 = heute (accepté par M3), dit dans le champ
   const wahl = (k, optionen) => (
@@ -507,7 +526,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
         ))}
       </div>
       {art ? (
-        <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-wasw-form={art}>
+        <div style={voll ? V9.form : { ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-wasw-form={art}>
           {art === "ausfall" ? <>{feld("Welche Funktion fehlt?", wahl("funktion", aktiveF))}{feld("Ab in … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}{feld("Wie viele Tage?", zahlFeld("tage", 1, WAS_WAERE_MAX_TAGE))}</> : null}
           {art === "ereignis" && ereignisse.length ? <>{feld("Was passiert?", wahl("ereignis", ereignisse))}{feld("In … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}</> : null}
           {art === "ereignis" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
@@ -516,20 +535,21 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
             {feld("Welche Funktion fehlt?", wahl("funktion", aktiveF))}{feld("Fehlt ab in … Tagen", zahlFeld("ausAb", 0, WAS_WAERE_MAX_TAGE))}{feld("Wie viele Tage?", zahlFeld("tage", 1, WAS_WAERE_MAX_TAGE))}</> : null}
           {voll && art === "kombi" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
           {voll && !ohneEreignis ? dauerFeld() : null}
-          <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={ohneEreignis || (voll && liest)} title={knopfGrundAn() && ohneEreignis ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>{/* T9 : ohneEreignis = hier (art ereignis, liste vide) ; + kombi et la lecture en cours sous la clé AN */}
+          {voll ? <button type="button" className="tb-knopf-prim" style={V9.knopf} data-wasw-geste="rechnen" disabled={ohneEreignis || liest} title={knopfGrundAn() && ohneEreignis ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}><LinienIcon name="chevron" size={18} />{tt(WW.rechnen)}</button>
+            : <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={ohneEreignis || (voll && liest)} title={knopfGrundAn() && ohneEreignis ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>}{/* M10-V5 : sous T9 AN, le bouton primaire à la hauteur des champs, l'icône au trait ; AUS : le bouton d'hier */}{/* T9 : ohneEreignis = hier (art ereignis, liste vide) ; + kombi et la lecture en cours sous la clé AN */}
         </div>
       ) : null}
       <div aria-live="polite" aria-atomic="true">
         {ergebnis && !ergebnis.gueltig ? <p className="tb-fehler" data-wasw-fehler="">{tt("Bitte die Angaben prüfen.")}</p> : null}
         {voll && liest ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-liest="">{tt(KT.laedt)}</p> : null}
         {voll && ergebnis && ergebnis.gueltig ? (
-          <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-wasw-ergebnis={art}>
-            <p style={S.satz} data-wasw-satz="">{ergebnis.satz}</p>
+          <div style={V9.ergebnis} data-wasw-ergebnis={art}>
+            <p style={V9.satz} data-wasw-satz="">{ergebnis.satz}</p>
             {(ergebnis.listen || []).filter((l) => l.zeilen.length).map((l) => (
-              <div key={l.art} style={{ display: "grid", gap: "var(--sp-1)", minWidth: 0 }} data-wasw-teil={l.art}>
-                <h4 style={{ ...S.h, fontSize: "var(--fs-sm)" }}>{tt(l.titel)}</h4>
-                <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" }} data-wasw-liste="">
-                  {l.zeilen.slice(0, WAS_WAERE_LISTE).map((z, i) => <li key={i} style={S.text}>{z.text}</li>)}
+              <div key={l.art} style={V9.teil} data-wasw-teil={l.art}>
+                <h4 style={V9.h4}>{tt(l.titel)}</h4>
+                <ul style={V9.liste} data-wasw-liste="">
+                  {l.zeilen.slice(0, WAS_WAERE_LISTE).map((z, i) => <li key={i} style={V9.zeile}>{z.text}</li>)}
                 </ul>
                 {l.zeilen.length > WAS_WAERE_LISTE ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-weitere="">… {tt(WW.weitere)} ({l.zeilen.length - WAS_WAERE_LISTE})</p> : null}
               </div>

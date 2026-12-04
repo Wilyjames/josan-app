@@ -9,6 +9,9 @@
 //   ④ colonnes alignées (les champs / nombres d'une même colonne ont le même bord gauche, ou le même haut pour une rangée) ;
 //   ⑤ aucun emoji dans la carte (les icônes du design system, LinienIcon, au trait) ;
 //   ⑥ cibles ≥ 44 × 44 px, contraste AA de chaque texte.
+//  G2 : on juge la partie du lot ([data-kette='teil']) et on capture la carte entière du lot R qui la porte. T9 / T10 Entlastung :
+//  on juge ce que le lot a le droit de changer sous AN (formulaire ouvert et résultat ; résultat) — la carte fermée doit rester
+//  celle d'hier (bancs AUS/AN des lots) — et on capture la carte entière.
 //  Captures : $VISUEL_BILDER/<lot>/<écran>-<$VISUEL_PHASE>-<largeur>-<hell|dunkel>.png (sinon aucune). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -113,6 +116,7 @@ function messen({ sel, spalten = [], reihen = [] }) {
 
 const ruhig = async (page) => {
   await page.mouse.move(0, 0);
+  await page.evaluate(() => document.fonts.ready.then(() => true));
   await page.waitForFunction(() => document.getAnimations().every((x) => x.playState !== "running"));
   await page.waitForTimeout(150);
 };
@@ -130,11 +134,23 @@ async function oeffnen(seite, breite, dark, extra = "") {
 
 const PROTOKOLL = [];
 /** Une vue : mesurer, consigner les défauts, capturer. */
-async function aufnehmen(page, { lot, name, sel, spalten = [], reihen = [], breite, dark, fehler }) {
+async function aufnehmen(page, { lot, name, sel, bild = sel, pruefen = [sel], spalten = [], reihen = [], breite, dark, fehler }) {
   await ruhig(page);
-  const m = await page.evaluate(messen, { sel, spalten, reihen });
   const n = `${lot} ${name} ${breite}px ${dark === "1" ? "dunkel" : "hell"}`;
-  if (m.fehlt) { fehler.push(`${n}: carte ${sel} absente`); return m; }
+  let m = null;
+  for (const p of pruefen) {
+    m = await page.evaluate(messen, { sel: p, spalten, reihen });
+    if (m.fehlt) { fehler.push(`${n}: ${p} absent`); continue; }
+    pruefe(m, `${n} ${p === sel ? "" : p}`.trim(), breite, fehler);
+  }
+  if (BILDER && await page.$(bild)) {
+    const ziel = path.join(BILDER, lot);
+    fs.mkdirSync(ziel, { recursive: true });
+    await (await page.$(bild)).screenshot({ path: path.join(ziel, `${name}-${PHASE}-${breite}-${dark === "1" ? "dunkel" : "hell"}.png`) });
+  }
+  return m;
+}
+function pruefe(m, n, breite, fehler) {
   const f = [];
   if (m.scroll > 0) f.push(`défilement horizontal ${m.scroll}`);
   if (m.rechts > breite + 0.5 || m.links < -0.5) f.push(`déborde (${Math.round(m.links)}…${Math.round(m.rechts)})`);
@@ -148,12 +164,6 @@ async function aufnehmen(page, { lot, name, sel, spalten = [], reihen = [], brei
   if (m.gemessen < 3) f.push(`trop peu de textes (${m.gemessen})`);
   for (const x of f) fehler.push(`${n}: ${x}`);
   PROTOKOLL.push({ n, f });
-  if (BILDER) {
-    const ziel = path.join(BILDER, lot);
-    fs.mkdirSync(ziel, { recursive: true });
-    await (await page.$(sel)).screenshot({ path: path.join(ziel, `${name}-${PHASE}-${breite}-${dark === "1" ? "dunkel" : "hell"}.png`) });
-  }
-  return m;
 }
 const MASSE = [[390, "0"], [390, "1"], [1280, "0"], [1280, "1"]];
 const urteil = (fehler) => {
@@ -174,8 +184,8 @@ describe("porte visuelle M10-V5 — clé AN, clés de PROD, 390/1280 × clair/so
       const z = page.locator("[data-lern-zeile='eskalation']", { hasText: "Baustelle vorbereiten" });
       await z.locator("[data-lern-geste='eskalation']").click();
       await page.waitForSelector(`${R} [data-kette-gilt]`, { timeout: 30000 });
-      const a = { lot: "G2", breite, dark, fehler, spalten: ["[data-kette-tage]"] };
-      await aufnehmen(page, { ...a, name: "kette-entwurf", sel: K });
+      const a = { lot: "G2", breite, dark, fehler, bild: R, spalten: ["[data-kette-tage]", "[data-kette-an]"] };
+      await aufnehmen(page, { ...a, name: "kette-entwurf", sel: K });   // jugée : la partie G2 ; capturée : la carte du lot R entière (bild)
       await page.click(`${R} [data-kette-geste='simulieren']`);
       await page.waitForSelector(`${R} [data-kette-ergebnis]`, { timeout: 90000 });
       await aufnehmen(page, { ...a, name: "kette-simuliert", sel: K });
@@ -200,7 +210,7 @@ describe("porte visuelle M10-V5 — clé AN, clés de PROD, 390/1280 × clair/so
         await page.click(`[data-wasw-szenario='${art}']`);
         await page.click("[data-wasw-geste='rechnen']");
         await page.waitForSelector(`[data-wasw-ergebnis='${art}']`, { timeout: 30000 });
-        await aufnehmen(page, { ...a, name: `was-waere-${art}`, sel: W });
+        await aufnehmen(page, { ...a, name: `was-waere-${art}`, sel: W, pruefen: ["[data-wasw-form]", "[data-wasw-ergebnis]"] });
       }
       if (page.__fehler) fehler.push(`T9 ${breite}: ${page.__fehler.join(" | ")}`);
       await page.close();
@@ -221,7 +231,7 @@ describe("porte visuelle M10-V5 — clé AN, clés de PROD, 390/1280 × clair/so
       if (await page.$("[data-cockpit='entlastung']")) {
         await page.click("[data-entlastung-geste='rechnen']");
         await page.waitForSelector("[data-entlastung='ergebnis']", { timeout: 30000 });
-        await aufnehmen(page, { ...a, name: "entlastung-komplett", sel: "[data-cockpit='entlastung']", spalten: ["[data-entlastung-zeile] dt"] });
+        await aufnehmen(page, { ...a, name: "entlastung-komplett", sel: "[data-cockpit='entlastung']", pruefen: ["[data-entlastung='ergebnis']"] });
       } else fehler.push(`T10 ${breite}: carte Entlastung absente`);
       if (page.__fehler) fehler.push(`T10 ${breite}: ${page.__fehler.join(" | ")}`);
       await page.close();
