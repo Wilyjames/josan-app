@@ -2792,6 +2792,16 @@
    "fiche": "docs/schalter/fuhrpark-fuehrerschein-d2-1204.md",
    "migration": "20261204201300_netz_d2_fuehrerschein.sql",
    "bemerkung": "04.12 (M10, lot T15) : AUS (clé absente) = tagesbericht_netz_ereignisse_fuehrerschein rend [] avant toute lecture, la fonction edge n'appelle pas le groupe, le lien S103 est absent du catalogue. AN (avec les accroches d'une ligne dans netz-vorschlaege et netzVerbindungen, demandées à l'intégration) = fait Netz fuehrerschein:laeuft_ab (maId.AAAAMMJJ, J-30..J+30, carte _fz_fs_karte) → S103 → Ablauf fuehrerschein_kontrolle (niveau 1, après le « Ja » de la Leitung). Jumeau serveur de S54, qui reste au navigateur."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:verteilung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-verteilung-1204.md",
+   "migration": "20261204200500_netz_verteilung.sql",
+   "bemerkung": "04.12 (M10-A4, lot T16 « Verteilung », décharge de l'Einsatzleitung relancée par la propriétaire) : AUS (clé absente) = netz_verteilung_lesen / _uebernehmen / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; aucune fonction existante redéfinie. AN = la Leitung (sinon 42501) applique par « Übernehmen » un choix dans la LISTE FERMÉE (18 étapes, 9 Aufgaben, 17 Vertretungen, 2 Abteilungen), simulation exigée (55000), PT409, refus serveur de toute étape / Aufgabe / Vertretung Lohn (22023) et des Vertretungen à exception quatre yeux ; écrit par les portes existantes, trace versionnée ; « Zurücksetzen » rend l'état d'avant (comparé par le serveur, 0 DELETE). Clé client jumelle zwilling:verteilung_1204. Inverse : refuse 55000 sous la clé ou tant qu'une version vaut. RESTE AUS jusqu'au GO M3."
   }
  ]
 }
