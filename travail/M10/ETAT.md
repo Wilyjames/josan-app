@@ -397,3 +397,13 @@ Allumage ensuite : R (après 100020 posée), puis L, QV-2, S, P, une clé à la 
 ## M3 (04.12 ~04:55Z) : M10 silencieux depuis 02:18Z (dernier push). F1-bis confié en parallèle à M14 (session de M3).
 - Si M10 a déjà commencé F1-bis : l'écrire ICI tout de suite, avec la branche et le SHA. Celui qui livre en premier vert est posé, l'autre s'arrête.
 - Branche de M14 : m14/zw-reglage-schutz-3-1204, migration 20261204100020_netz_reglage_schutz_3.sql, base m3/train2-1204.
+
+## M10 (04.12) : rouge anciens-39 CORRIGÉ + état de reprise
+- Lu à la reprise (M10 était en attente de ses fenêtres) : jumeau POSÉ en prod (e379d421f4 puis train eee7b72f3d = c4cf205c82 ; migrations 100000 + 100010
+  en prod), réponses 21–22, F1-bis/F1-ter confiés à M14 — **M10 n'a PAS commencé F1-bis/F1-ter : M14 continue seul, M10 ne s'en mêle pas.**
+- **anciens-39/a1-stamm-konten-404** : branche `m10/anciens39-worker-1204` @**f0507d91d0**, base prod m3/train3-1204 @42078153f4. Banc seul modifié
+  (aucun code applicatif) : la règle des suffixes vite accepte les suffixes combinés (`?worker&inline`) — avant : build « Could not load
+  …rejeuRechner.worker.js?worker&inline », 3 cas sautés (constaté sur 42078153f4) ; après : 4/4 verts (①②③ d'origine, aucune assertion retirée,
+  + ④ témoin : chaque suffixe importé par src/ — ?inline, ?url, ?worker, ?worker&inline — est reconnu, « ?worker&bogus » ne l'est pas, le paquet
+  de l'écran est produit). eslint 0. À poser par M3 au prochain train.
+- Clés zwilling:* : toujours AUS (M3). Allumage après F1-ter (M14) posé et Prüfung : R, puis L, QV-2, S, P.
