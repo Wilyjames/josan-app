@@ -31,6 +31,14 @@ export const LAUF_VERSION = "netz-vorschlaege 2026-11-30.2";   // M9 (30.11) : �
  */
 // G2 (M3 t25p) : pas de groupe « antrag » — une fonction qui lirait les demandes toucherait Urlaub / Abwesenheit (paie).
 export const NETZ_EREIGNIS_GRUPPEN = Object.freeze(["fuhrpark", "rechnung", "verwaltung", "projektierung", "plan"]);
+/** M10 lots T4b + T5b (04.12) : le groupe « material » (tagesbericht_netz_ereignisse_material, 20261204200150 :
+ *  Miete-Ende, Mindestbestand) n'est appelé que si l'une de ses deux clés serveur est AN (l'appelant la lit) ; il vient
+ *  APRÈS les groupes d'hier. AUS : NETZ_EREIGNIS_GRUPPEN, le même objet (même ordre d'appels qu'hier). */
+export const NETZ_EREIGNIS_GRUPPE_MATERIAL = "material";
+const GRUPPEN_MIT_MATERIAL = Object.freeze([...NETZ_EREIGNIS_GRUPPEN, NETZ_EREIGNIS_GRUPPE_MATERIAL]);
+export function netzEreignisGruppen(materialAn = false) {
+  return materialAn === true ? GRUPPEN_MIT_MATERIAL : NETZ_EREIGNIS_GRUPPEN;
+}
 const EREIGNIS_TYP_RE = /^[a-z][a-z0-9_]{0,30}:[a-z][a-z0-9_]{0,40}$/;
 
 // ------------------------------------------------------------
@@ -70,11 +78,12 @@ const OBJEKT_RE = /^[A-Za-z0-9_.-]{1,80}$/;
  * Une réponse en erreur, éteinte ({ aus }) ou mal formée ne compte pas ; un fait illisible est écarté ;
  * un type doit appartenir à son groupe (« fuhrpark:… » pour le groupe fuhrpark).
  */
-export function ereignisseSammeln(antworten) {
+export function ereignisseSammeln(antworten, gruppen = NETZ_EREIGNIS_GRUPPEN) {   // M10 (04.12) : `gruppen` = netzEreignisGruppen(…) (hier : NETZ_EREIGNIS_GRUPPEN seul)
   const ereignisse = []; const gesehen = new Set(); const zaehler = { gruppen: 0, aus: 0, fehlt: 0, verworfen: 0 };
+  const erlaubt = Array.isArray(gruppen) ? gruppen : NETZ_EREIGNIS_GRUPPEN;
   for (const a of liste(antworten)) {
     const g = text(a.gruppe);
-    if (!NETZ_EREIGNIS_GRUPPEN.includes(g)) continue;
+    if (!erlaubt.includes(g)) continue;
     if (a.error || !Array.isArray(a.data)) { if (a.data && a.data.aus) zaehler.aus += 1; else zaehler.fehlt += 1; continue; }
     zaehler.gruppen += 1;
     for (const e of a.data) {

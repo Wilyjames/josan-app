@@ -2841,6 +2841,43 @@
     "20261204001200": [
       "funktion:ln_mail_dienst_ok(p_schluessel text)",
       "koerper:ln_mail_dienst_ok(p_schluessel text)"
+    ],
+    "20261204200100": [
+      "funktion:_fz_tuev60_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "funktion:fuhrpark_tuev60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_fz_tuev60_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_tuev60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)"
+    ],
+    "20261204200110": [
+      "funktion:_fz_fs60_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamp with time zone)",
+      "funktion:fuhrpark_fs60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_fz_fs60_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_fs60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)"
+    ],
+    "20261204200120": [
+      "funktion:_fz_adac_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "funktion:fuhrpark_adac_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_fz_adac_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_adac_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
+    ],
+    "20261204200130": [
+      "funktion:_mat_miete_soll(p_m jsonb, p_jetzt timestamp with time zone)",
+      "funktion:material_miete_ende_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_mat_miete_soll(p_m jsonb, p_jetzt timestamp with time zone)",
+      "koerper:material_miete_ende_ticken(p_jetzt timestamp with time zone, p_morgens boolean)"
+    ],
+    "20261204200140": [
+      "funktion:_mat_bestand_soll(p_m jsonb)",
+      "funktion:_mat_js_zahl(p jsonb)",
+      "funktion:material_bestand_ticken(p_jetzt timestamp with time zone)",
+      "koerper:_mat_bestand_soll(p_m jsonb)",
+      "koerper:_mat_js_zahl(p jsonb)",
+      "koerper:material_bestand_ticken(p_jetzt timestamp with time zone)"
+    ],
+    "20261204200150": [
+      "funktion:tagesbericht_netz_ereignisse_material()",
+      "koerper:tagesbericht_netz_ereignisse_material()"
     ]
   },
   "jamais": {
