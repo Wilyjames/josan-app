@@ -103,3 +103,41 @@ describe("NETZ · T3-bis — ① AUS : le Tagesbericht et l'arrivée de la Glock
     expect(md5(await lauf({ ...PROD_KARTE, [KANAELE_SCHALTER]: "an" }))).not.toBe(soll.md5);
   });
 });
+
+describe("NETZ · T3-bis — ② AN : le Tagesbericht reconnaît l'Aufgabe de la TodoEcke du même fait (rendu réel)", () => {
+  const fallHtml = (html, id) => {
+    const i = html.indexOf(`data-fall="${id}"`);
+    expect(i, id).toBeGreaterThan(-1);
+    return html.slice(i, html.indexOf("</li>", i));
+  };
+  async function rendern(karte, todos) {
+    schalterLeserSetzen(() => karte);
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: WochenVorrat } = await import("../components/WochenVorrat.jsx");
+    D.vorratQ = { vorrat: VORRAT, laedt: false, fehler: null, neuLaden: () => {} };
+    D.ko = todos === null ? { gelesen: false, todos: [] } : { gelesen: true, todos, todoSpeichern: async () => ({}) };
+    return renderToStaticMarkup(<WochenVorrat bericht={BERICHT} heute={HEUTE} datum={HEUTE} welt={WELT} drole="master" />);
+  }
+
+  it("même fait repris dans la TodoEcke → « Aufgabe läuft · <statut> », plus de « Als Aufgabe » (AUS : le bouton d'hier)", async () => {
+    const an = await rendern({ ...PROD_KARTE, [KANAELE_SCHALTER]: "an" }, TODOS);
+    const aus = await rendern({ ...PROD_KARTE }, TODOS);
+    for (const [id, status] of [["beleg_fehlt:anf-t3b-0001", "in_arbeit"], ["kraftstoff_offen:anf-t3b-0002", "zugewiesen"]]) {
+      expect(fallHtml(an, id)).toContain(`Aufgabe läuft · ${status}`);
+      expect(fallHtml(an, id)).not.toContain("data-geste=\"aufgabe\"");
+      expect(fallHtml(aus, id)).toContain("data-geste=\"aufgabe\"");
+      expect(fallHtml(aus, id)).not.toContain("Aufgabe läuft");
+    }
+  });
+
+  it("la voie d'hier reste ; un nom ou un autre refId n'est JAMAIS rapproché (décision 76) ; un autre fait garde son bouton", async () => {
+    const an = await rendern({ ...PROD_KARTE, [KANAELE_SCHALTER]: "an" }, TODOS);
+    expect(fallHtml(an, "beleg_fehlt:anf-t3b-0003")).toContain("Aufgabe läuft · offen");
+    expect(fallHtml(an, "beleg_fehlt:anf-t3b-0004")).toContain("data-geste=\"aufgabe\"");
+    expect(fallHtml(an, "kraftstoff_offen:anf-t3b-0005")).toContain("data-geste=\"aufgabe\"");
+  });
+
+  it("Aufgaben non lues (useKoordination pas encore lu) : rien n'est conclu, l'écran d'hier", async () => {
+    expect(await rendern({ ...PROD_KARTE, [KANAELE_SCHALTER]: "an" }, null)).toBe(await rendern({ ...PROD_KARTE }, null));
+  });
+});
