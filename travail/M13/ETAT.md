@@ -52,3 +52,8 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 
 ## 04.12 — tranche UTC 5/12
 - @7191ce6664 : a2-ma-06-07 (treeshake:false), arbzg-nacht/c3/mod-1111-ratio (TZ), pr-dispo-c-14 (waMaIdEinzeln), praefixliste (2 clés NETZ). Signalé : hint-fehler-paie-chromium (App.jsx/paie).
+
+## 04.12 — tranche UTC 6/12
+- @124b157fdf : p077-1 (waMaIdEinzeln) ; TZ : sim5-opt-01, wortlaut-541, r29a-p041, tag-mit-personen-sichtbar.
+- Signalé (zone protégée) : lookbehind dans tagesbericht/components/NetzSchutzListe.jsx:18 (iOS < 16.4), banc hf-ios/garde-statique.
+- Suite : relancée tranche par tranche (limite 2 h atteinte), worktree à la tête.
