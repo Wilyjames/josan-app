@@ -11659,7 +11659,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
 .lnwb-zeile-leer{background:${C.lineSoft}}
 .lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
- color:var(--tx-muted);font-size:var(--fs-xs)}
+ color:${C.slate};font-size:var(--fs-xs)}
 .lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .lnwb-akt>button{min-height:44px}
 .lnwb-zu{gap:var(--sp-2)}
