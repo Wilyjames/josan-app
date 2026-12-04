@@ -290,9 +290,9 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
         <input className="inp lnv-haupt" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} />
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
+      {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
       {scope !== "*" && darfSenden && textAn && <label className="lnv-zeile" data-anker="ln-versand.text-dieser-versand"><span className="lbl">{tt("Text für diesen Versand (leer = Standardnachricht)")}</span>
         <textarea className="inp lnv-haupt" rows={4} maxLength={K.TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} /></label>}
-      {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
       {verpasst.length > 0 && <>
         <span className="lbl">{tt("Verpasste Termine — Versand nachholen?")}</span>
         {verpasst.map((v) => (
