@@ -34,7 +34,8 @@ Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse 
 
 ## Écarts et limites
 - **Semaine lue** : le serveur n'a pas de « semaine ouverte ». Il lit la semaine du jour du Tagesbericht (lundi de Berlin). Toutes les semaines de ce lundi sont lues, et une semaine absente ne donne rien.
-  - Décision provisoire de M40 (D14), que M10 confirmera.
+  - Confirmé par M10 (décision 105) : la semaine ISO du jour de Berlin (`tagesbericht_heute`), même source que le Tagesbericht.
+  - **Écart écrit** (banc dédié `t15bis-s22-offene-woche-pglite`, décision 105) : quand la semaine ouverte au navigateur est la précédente ou la suivante, l'écran montre les Schichten « Problem » de cette semaine-là, et le serveur celles de la semaine du jour. Les deux listes n'ont alors aucune Schicht en commun.
   - L'égalité avec le navigateur vaut quand la semaine ouverte est la semaine du jour.
   - Une autre semaine ouverte dans le navigateur reste un affichage du navigateur seulement : le serveur ne la lit pas.
 - **S57** (écarts écrits, prouvés par le banc) :
