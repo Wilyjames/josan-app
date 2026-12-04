@@ -2924,6 +2924,31 @@
     "20261204200230": [
       "koerper:netz_motor_ereignisse()",
       "koerper:netz_motor_fakt_da(p_quelle text, p_anlass text, p_lage jsonb)"
+    ],
+    "20261204200400": [
+      "funktion:netz_schritt_ende_an()",
+      "koerper:netz_schritt_ende_an()",
+      "funktion:netz_schritt_ende_katalog()",
+      "koerper:netz_schritt_ende_katalog()",
+      "funktion:netz_schritt_ende_ketten()",
+      "koerper:netz_schritt_ende_ketten()",
+      "funktion:netz_schritt_ende_bedingung(p_typ text, p_objekt text, p_lage jsonb)",
+      "koerper:netz_schritt_ende_bedingung(p_typ text, p_objekt text, p_lage jsonb)",
+      "funktion:netz_schritt_ende_fertig(p_modell text)",
+      "koerper:netz_schritt_ende_fertig(p_modell text)",
+      "funktion:netz_schritt_ende_fertig_da(p_modell text, p_kennung text)",
+      "koerper:netz_schritt_ende_fertig_da(p_modell text, p_kennung text)",
+      "funktion:netz_schritt_ende_lesen()",
+      "koerper:netz_schritt_ende_lesen()",
+      "funktion:netz_schritt_erledigt(p_vorgang uuid)",
+      "koerper:netz_schritt_erledigt(p_vorgang uuid)"
+    ],
+    "20261204200410": [
+      "koerper:netz_motor_fakt_da(p_quelle text, p_anlass text, p_lage jsonb)",
+      "koerper:netz_motor_ticken()"
+    ],
+    "20261204200420": [
+      "koerper:tagesbericht_netz_lage(p_bis timestamp with time zone)"
     ]
   },
   "jamais": {

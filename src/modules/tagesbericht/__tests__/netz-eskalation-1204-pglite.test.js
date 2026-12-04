@@ -147,7 +147,8 @@ describe("① AUS : hier à l'octet", () => {
     expect(await stand()).toEqual(vor);
   });
   it("le moteur : prosrc = le corps de 20261202000400 + les SEULES lignes « -- lot G2 » (md5 sans elles = hier) ; elles ne lisent rien hors clé", async () => {
-    const jetzt = (await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s;
+    const jetzt = (await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s
+      .split("\n").filter((z) => !/-- lot T1/.test(z)).join("\n");   // M10 (04.12) lot T1 : 20261204200410 repose ticken = ce corps + des lignes « -- lot T1 » (prouvé à l'octet par netz-schritt-ende-1204-pglite) (hier : le prosrc tel quel)
     expect(jetzt).toBe(korpus(MIG, "netz_motor_ticken"));
     const zeilen = jetzt.split("\n");
     const g2 = zeilen.filter((z) => /-- lot G2/.test(z));

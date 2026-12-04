@@ -388,7 +388,8 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     return erg;
   };
 
-  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
+  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...hist.erledigte.map((h) => ({ erledigt: h.vorgang, schluessel: h.schluessel, t: h.t, vor: 0 })),   // M10 (04.12) lot T1 : + le geste « Erledigt » (vide sans la clé) (hier : —)
+    ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
     .sort((a, b) => a.t - b.t || a.vor - b.vor);
   const ja = annahme(jaAnnahme);
   const plusVon = new Map();
@@ -415,6 +416,18 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
         if (st && st.offen) {
           st.offen = false; st.geschlossenAm = e.t; st.geschlossenVon = "mensch"; st.halt = true; z.mensch_geschlossen += 1; zuMachen(st);
           if (!test) for (const a of alleVon.get(st.key) || []) if (a.zustand === "vorgeschlagen" || a.zustand === "wartet") { a.erledigt = e.t; a.durch = "mensch"; setZ(a, "hinfaellig"); }
+        }
+        continue;
+      }
+      if (e.erledigt) {   // M10 (04.12) lot T1 : netz_schritt_erledigt, comme le modèle (hier : —)
+        const st = test ? null : stepVonId.get(e.erledigt);
+        if (st && st.offen) {
+          const a = { schluessel: e.schluessel, aktion: "schliessen", ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, vorgangKey: st.key, vorschlagId: null,
+            grund: "erledigt", stufe: 1, gewollt: null, schutz: null, angelegtStufe: 1, erstellt: e.t, erledigt: null, zustand: "vorgeschlagen", faellig: null, empfaenger: false, gekappt: 0, vonMensch: true };
+          aktionen.push(a); proKey.set(a.schluessel, a); vorgeschlagen.add(a);
+          anhaengen(alleVon, a.vorgangKey, a); anhaengen(schlVon, a.vorgangKey, a); bump(a.vorgangKey);
+          ausfuehren(a, e.t, "mensch");
+          st.geschlossenVon = "mensch"; z.mensch_geschlossen += 1;
         }
         continue;
       }

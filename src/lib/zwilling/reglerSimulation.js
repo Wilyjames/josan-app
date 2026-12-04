@@ -179,6 +179,11 @@ export function schwelleHaelt(schwellen, p, T) {
  *  la proposition ne change pas) : ⓓ de netz_motor_ticken la revoit à chaque passage et, son signal parti, propose de la fermer
  *  (« schliessen:vorschlag:<id> », grund signal_weg), au même passage que le moteur. Marque absente : false — le jumeau d'hier. */
 export const signalWegNachStart = (verlauf) => !!verlauf && verlauf.gleichlauf_signal_weg === true;
+/** M10 (04.12) lot T1 : les conditions de fin EFFECTIVES par étape (netz_schritt_ende_lesen, 20261204200400 ⑥), que l'écran pose
+ *  sous la clé zwilling:schritt_ende_1204 dans verlauf.schritt_ende_1204 ({ schritt_ende: { "ablauf#nr": { quelle, wenn, herkunft,
+ *  gilt_fuer, lesbar } } }). ABSENT : null — le jumeau d'hier, à l'octet. Présent : le geste « Erledigt » (erledigt:vorgang:…) est
+ *  rejoué comme un geste humain ; les fermetures sur la condition de fin sont celles de l'historique (fin()), comme toute fermeture. */
+export const schrittEndeVon = (verlauf) => (verlauf && istObj(verlauf.schritt_ende_1204) ? verlauf.schritt_ende_1204 : null);
 
 /** La catégorie de garde-fou d'un geste (ablauf, nr, signal) : celle du serveur (verlauf.schutz) + schutz_extra. */
 export function schutzVon(verlauf, werte, ablauf, nr, signal) {
@@ -321,11 +326,13 @@ function historie(verlauf) {
   };
   const halt = (a) => String(a.schluessel || "").startsWith("halt:");   // M9 (01.12) gleichlauf motor-3 A : la ligne de journal de nicht_mehr_verfolgen n'est pas une fermeture observée (hier : comptée comme la première fermeture)
   const vorschlagWeg = fruehste(aktionen, "vorschlag_id", (a) => a.aktion === "schliessen");
-  const schliessenListe = beobachtungen(aktionen, (a) => a.aktion === "schliessen" && !halt(a));   // M9 (01.12) gleichlauf motor-3 A : chaque fermeture calculée = une observation du fait (la reproposition sur fait nouveau), sans la ligne d'arrêt (hier : schliessenVorgang = fruehste(…), la première fermeture, arrêt compris)
+  const erledigtZeile = schrittEndeVon(v) ? (a) => String(a.schluessel || "").startsWith("erledigt:") : () => false;   // M10 (04.12) lot T1 : le geste « Erledigt » (netz_schritt_erledigt) n'est pas une fermeture observée — rejoué à part (erledigte) (hier : —)
+  const schliessenListe = beobachtungen(aktionen, (a) => a.aktion === "schliessen" && !halt(a) && !erledigtZeile(a));   // M9 (01.12) gleichlauf motor-3 A : chaque fermeture calculée = une observation du fait (la reproposition sur fait nouveau), sans la ligne d'arrêt (hier : schliessenVorgang = fruehste(…), la première fermeture, arrêt compris)
   const halts = aktionen.filter((a) => halt(a) && a.vorgang_id && ms(a.erledigt_am) !== null).map((a) => ({ vorgang: a.vorgang_id, t: ms(a.erledigt_am) }));   // M9 (01.12) gleichlauf motor-3 A (hier : sans)
+  const erledigte = aktionen.filter((a) => erledigtZeile(a) && a.vorgang_id && ms(a.erledigt_am) !== null).map((a) => ({ vorgang: a.vorgang_id, t: ms(a.erledigt_am), schluessel: String(a.schluessel) }));   // M10 (04.12) lot T1 (hier : —)
   const entscheid = new Map();   // clé logique → { t, ja }
   for (const a of aktionen) {
-    if (!a.durch_mensch || !a.schluessel || halt(a)) continue;   // M9 (01.12) gleichlauf motor-3 A : l'arrêt est rejoué à part (halts) (hier : « ja » sur une clé inconnue)
+    if (!a.durch_mensch || !a.schluessel || halt(a) || erledigtZeile(a)) continue;   // M9 (01.12) gleichlauf motor-3 A : l'arrêt est rejoué à part (halts) (hier : « ja » sur une clé inconnue)
     const t = ms(a.erledigt_am); if (t === null) continue;
     const k = String(a.schluessel).replace(/^sim:/, "").replace(/^(erinnern:[^:]+:\d)(:\d+)$/, "$1");   // R3a : la clé du rappel porte l'échelle ; le rejeu n'en a qu'une
     const ja = a.zustand === "ausgefuehrt" || a.zustand === "kein_empfaenger" || a.zustand === "hinfaellig";
@@ -344,7 +351,7 @@ function historie(verlauf) {
     funktionen.set(f.id, { ohneTraeger: new Set(f.ohne_traeger || []), ohneVertretung: new Set(f.ohne_vertretung || []) });
   }
   const gfAnzahl = Number.isInteger(v.gf_anzahl) ? Math.max(0, v.gf_anzahl) : (v.gf_da === false ? 0 : 1);
-  return { vorgaenge, aktionen, vorschlaege, schliessenListe, halts, vorschlagWeg, entscheid, schritte, dossier, funktionen, gfAnzahl };   // M9 (01.12) gleichlauf motor-3 A (hier : schliessenVorgang, sans halts)
+  return { vorgaenge, aktionen, vorschlaege, schliessenListe, halts, erledigte, vorschlagWeg, entscheid, schritte, dossier, funktionen, gfAnzahl };   // M10 (04.12) lot T1 : + erledigte   // M9 (01.12) gleichlauf motor-3 A (hier : schliessenVorgang, sans halts)
 }
 
 const leer = () => ({ starten: 0, schliessen: 0, weitergeben: 0, erinnern: 0 });
@@ -536,7 +543,8 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     return erg;
   };
 
-  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
+  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...hist.erledigte.map((h) => ({ erledigt: h.vorgang, schluessel: h.schluessel, t: h.t, vor: 0 })),   // M10 (04.12) lot T1 : + le geste « Erledigt » (vide sans la clé) (hier : —)
+    ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
     .sort((a, b) => a.t - b.t || a.vor - b.vor);   // M9 (01.12) gleichlauf motor-3 A : l'arrêt (nicht_mehr_verfolgen) d'abord, ses gestes tombés ensuite (hier : les décisions seules)
   let ei = 0; let bi = 0;
   const schrittMs = Math.max(1, takt) * 60_000;
@@ -551,6 +559,17 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
         if (st && st.offen) {
           st.offen = false; st.geschlossenAm = e.t; st.geschlossenVon = "mensch"; st.halt = true; z.mensch_geschlossen += 1;
           if (!test) for (const a of aktionen) if (a.vorgangKey === st.key && ["vorgeschlagen", "wartet"].includes(a.zustand)) { a.zustand = "hinfaellig"; a.erledigt = e.t; a.durch = "mensch"; }
+        }
+        continue;
+      }
+      if (e.erledigt) {   // M10 (04.12) lot T1 : netz_schritt_erledigt — le porteur ferme l'étape par netz_motor_ausfuehren (relais au niveau du moteur) ; 55000 en mode test (hier : —)
+        const st = test ? null : [...steps.values()].find((x) => x.id === e.erledigt);
+        if (st && st.offen) {
+          const a = { schluessel: e.schluessel, aktion: "schliessen", ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, vorgangKey: st.key, vorschlagId: null,
+            grund: "erledigt", stufe: 1, gewollt: null, schutz: null, angelegtStufe: 1, erstellt: e.t, erledigt: null, zustand: "vorgeschlagen", faellig: null, empfaenger: false, gekappt: 0, vonMensch: true };
+          aktionen.push(a); proKey.set(a.schluessel, a);
+          ausfuehren(a, e.t, "mensch");
+          st.geschlossenVon = "mensch"; z.mensch_geschlossen += 1;
         }
         continue;
       }

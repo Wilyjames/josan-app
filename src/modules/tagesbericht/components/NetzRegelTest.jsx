@@ -25,6 +25,7 @@ import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwell
 import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12)
 import { zwillingEskalationAn } from "../zwillingEskalation.js";   // lot G2 (M10 04.12)
 import EskalationKetteTeil from "./EskalationKetteTeil.jsx";   // lot G2 (M10 04.12)
+import { endbedingungZeile } from "../zwillingSchrittEnde.js";   // lot T1 (M10 04.12)
 // M10 (04.12) lot G1 « rejeu global » (clé zwilling:rejeu_global_1204) : tout le réseau, jumeau rapide, par tranches (hier : sans)
 import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
 import { globalRechnen } from "../../zwillingRechner/rejeuGlobalRechner.js";
@@ -110,6 +111,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     if (form.art === "stufe") return form.wert === "" ? "1" : form.wert;
     return form.wert;
   };
+  const endeZeile = form.signal ? null : endbedingungZeile(verlauf, ablaufId, nr);   // M10 (04.12) lot T1 : la condition de fin de l'étape choisie (AUS : null)
   // une chaîne par étape (lot L : noms seuls) — réglée comme le geste « erinnern » de l'étape (rejeuReglage.js, ketteAus)
   const kette = form.art === "eskalation" && Array.isArray(form.wert) && form.wert.length > 0 && form.wert.every((x) => !String(x).includes(":"));
   const eskalationWert = () => {
@@ -334,6 +336,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
               {form.art === "frist" ? feld(`Frist (Werktage, 0–${FRIST_MAX})`, zahl("frist", String(wertJetzt()), 0, FRIST_MAX, setze("wert")), "wert") : null}
               {form.art === "traeger" ? feld("Neuer Träger", wahl("wert", String(wertJetzt()), aktiveF.map((f) => ({ id: f.id, text: f.name || f.id }))), "wert") : null}
               {form.art === "stufe" ? feld("Neue Stufe", wahl("wert", String(wertJetzt()), [0, 1, 2, 3].map((s) => ({ id: String(s), text: STUFE_TEXT[s] }))), "wert") : null}
+              {endeZeile ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-ende={endeZeile.art}>{tt(endeZeile.text)}</p> : null}{/* M10 (04.12) lot T1 : clé zwilling:schritt_ende_1204 (AUS : rien) */}
               {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
                 {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
               {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}

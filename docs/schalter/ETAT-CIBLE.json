@@ -2642,6 +2642,16 @@
    "fiche": "docs/schalter/ln-mail-ms-1203.md",
    "migration": "20261203001200_ln_mail.sql",
    "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:schritt_ende_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-schritt-ende-1204.md",
+   "migration": "20261204200400_netz_schritt_ende.sql",
+   "bemerkung": "04.12 (M10, lot T1 « le fil est coupé ») : AUS (clé absente) = netz_schritt_erledigt / netz_schritt_ende_lesen répondent 55000 avant toute lecture ; netz_motor_ticken, netz_motor_fakt_da, tagesbericht_netz_lage (200410 / 200420 : corps en vigueur à l'octet + lignes « -- lot T1 » sous la clé ; banc md5 + même scénario sans les migrations) font ce qu'ils faisaient hier. AN = une étape démarrée par le Netz (herkunft motor) se ferme sur la condition de fin du catalogue (12 Glocken, 9 conditions de chaîne) ou sur un « melden » reçu (fakt_da, au niveau du moteur : argent ≤ 1, paie jamais suivie) ; « Erledigt » du porteur ou de la Leitung par la porte netz_motor_ausfuehren (relais) ; la dernière étape fermée sur un fait rend l'Ablauf fini dans la lage (fait ENDE, `ende:<ablauf>`). Clé client jumelle : zwilling:schritt_ende_1204 (zwillingSchrittEnde.js, client seul). Inverses : 55000 sous la clé ; rendent les corps d'hier, retirent les 8 fonctions. RESTE AUS jusqu'au GO M3."
   }
  ]
 }
