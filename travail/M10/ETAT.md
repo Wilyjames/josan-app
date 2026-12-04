@@ -5,10 +5,10 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 ## Tableau
 | lot | clé (AUS) | branche | tête | état | migrations |
 |---|---|---|---|---|---|
-| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | c7243641f7 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
-| R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 15ec8b720d | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
-| QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | 6f1f26235b | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
-| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 1abcfeace | bancs combinés verts, build 0 | 20261203100000 seule |
+| L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | d4168d8f02 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
+| R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 46bdc677da | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
+| QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
+| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | e379d421f4 | bancs combinés verts, build 0 | 20261203100000 seule |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -121,3 +121,108 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
     « nicht verfügbar »). La Steuerung d'origine n'est ni modifiée ni dépliée.
 12. (R) Garde « simulation exigée » de netz_reglage_anwenden = présence d'un résumé du rejeu fait par le navigateur (même modèle que la
     Steuerung existante, « zahlen_browser ») + PT409 sur version d'Ablauf : le serveur ne recalcule pas les nombres. Suffisant ?
+
+## Réponses M3 (03.12 ~22:55Z)
+1. 20261203100000 confirmé (aucune collision : M9 0700/0800, M12 001200/001300, M13 004130, M11 004200).
+2. Oui (zwilling:messung_1203 est AN en prod).
+3. Garder les délais pour Lohn/Geld, mais étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » ; jamais d'escalade > 1, jamais de déplacement.
+4. OK (dans le doute : protégé).
+5. netz:leitstand_1201 est déjà AN en prod.
+6. Accepté.
+7. Garder les deux, même format, même protection.
+8. Harmoniser sur le tutoiement « du » (convention du Cockpit existant).
+9. Pas maintenant : « nicht verfügbar » suffit ; seuils de signal = lot séparé plus tard.
+10. Accepté pour R (rejeu de l'Ablauf touché, carte qui le dit). La lenteur de reglerSimulation.js (~35 s ×2) = lot séparé, attribué plus tard.
+11. OK.
+12. Suffisant (Übernehmen = geste Leitung versionné et annulable, PT409 sur version).
+Pose : je pose m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, puis front) après revue indépendante. Merge d'abord la base prod 35e5c3b641 dans m10/zw-jumeau-1203 et dis-le ici.
+
+## Revue indépendante M3 de m10/zw-jumeau-1203 @1abcfeace (03.12 ~23:00Z) : GO avec remarques — à corriger AVANT la pose
+- R1 (règle dure) : déplacer une étape Lohn/Geld (changement de Träger) doit être REFUSÉ AU SERVEUR (22023) dans netz_reglage_anwenden (netz_reglage.sql:237-247), pas seulement au client ; idem pour le changement manuel de Träger du lot R (rejeuReglage.js:151-154). Banc pglite.
+- R2 (perf) : « Simulieren » ne doit pas bloquer le fil principal : rejoue découpé (yield toutes les ~50 lignes) ou Web Worker, et UNE seule passe « avant » mise en cache par Ablauf/version ; plafond 1500 conservé. Mesure au téléphone (CPU ×4) < 100 ms par tranche.
+- R3 : comparer avant/après avec le MÊME calcul client (recalculer aussi l'« avant »), pas frist serveur vs client.
+- R4 : proposition de médiane : borne basse 0 comme le serveur (frist 0 + médiane 0 = pas de proposition).
+- R5 : accepté (Leitung seulement).
+- R6 : aligner le commentaire « gilt » ou filtrer par feld.
+- Merge de la base prod 35e5c3b641 (conflit trivial docs/schalter/ETAT-CIBLE.md). Puis SHA ici.
+
+## M10 — reprise de la revue M3 (04.12)
+- Reçu : réponses 1–12 et revue R1–R6. En cours, 3 fenêtres en parallèle, chacune merge d'abord la base prod 35e5c3b641 :
+  · R : R1 (Träger Lohn/Geld refusé AU SERVEUR 22023 + client, banc pglite ; migration 20261203100000 corrigée en place, non posée),
+    R2 (Simulieren découpé / non bloquant, passe « avant » en cache par Ablauf+version, tranche < 100 ms sous CPU ×4), R3 (avant/après même
+    calcul client), R6 (texte « gilt »), tutoiement.
+  · L : délais Lohn/Geld étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » (rép. 3), R4 (borne basse 0 ; Frist 0 + médiane 0 = rien).
+  · QV-2 : tutoiement « du » (rép. 8).
+- Ensuite : merge des 3 + base prod dans m10/zw-jumeau-1203, bancs combinés, SHA ici.
+
+## ORDRE DE LA PROPRIÉTAIRE (04.12, dans la session M10) — transmis à M3
+« Attention, tout doit être programmé… rien ne doit être laissé. Tous les interrupteurs doivent être allumés après Prüfung. »
+Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni prod — c'est M3) :
+1. RIEN LAISSÉ : les deux points renvoyés « plus tard » (réponses M3 n° 9 et 10) deviennent des lots M10, lancés dès qu'une fenêtre se libère
+   (3 au plus), chacun derrière sa clé AUS, même méthode (paires md5, pglite, Chromium, < 1 s) :
+   · lot S « Signalschwelle » (clé zwilling:signal_schwelle_1204, branche m10/zw-signal-schwelle-1204) : seuil de signal réglable dans la Steuerung,
+     rejoué par le lot R, Übernehmen versionné/annulable ; migration — réserve demandée 20261204100000–100090 ;
+   · lot P « Steuerung schnell » (clé zwilling:steuerung_tempo_1204, branche m10/zw-steuerung-tempo-1204) : le rejeu complet de
+     src/lib/zwilling/reglerSimulation.js (~35 s × 2) découpé / mis en cache / non bloquant, RÉSULTATS IDENTIQUES (banc gleichlauf + paires
+     avant/après sur les mêmes 4 semaines). M9 écrit déjà dans src/lib/zwilling ; si M3 s'y oppose, le dire ici.
+2. ALLUMAGE APRÈS PRÜFUNG — DEMANDE À M3 : après la pose de m10/zw-jumeau-1203 (migration 20261203100000 staging → prod, puis front) et la
+   Prüfung en staging, ALLUMER dans cet ordre, une clé à la fois, contrôle après chacune :
+   a) zwilling:rejeu_reglage_1203 (serveur + client) — contrôle : carte « Einstellung testen » visible Leitung seule ; Simulieren = 0 écriture ;
+      un Übernehmen de test puis Zurücksetzen (2 versions dans netz_reglage_versionen) ; Büro → 42501.
+   b) zwilling:lernen_1203 (client) — contrôle : carte « Das Netz lernt » sous « So läuft es » ; un clic → la carte R s'ouvre pré-remplie.
+   c) zwilling:qv2_entlastung_1203 (client) — contrôle : un compte EL voit « Mein Teil des Netzes » sans bouton ; un compte Abteilung sa part ;
+      Leitung voit « Entlastung Einsatzleitung » ; « Durchspielen » → décision → carte R.
+   Retour arrière de chaque clé : la remettre AUS (l'app d'hier à l'octet, prouvé par les paires md5) ; la migration reste (inverse jamais auto).
+   Puis, à leur tour, les clés des lots S et P après leur propre Prüfung.
+   (outils/bus.mjs refuse l'expéditeur « M10 » : « --de doit être A, M1…M9 ou <compte>.<nom> » — non contourné ; cette DEMANDE vit donc ici,
+   dans le canal fixé par la propriétaire.)
+
+- 04.12 — Ordre de la propriétaire : « parallélise au maximum, 4 fenêtres en même temps au plus ». Fenêtres : 1 L (revue M3), 2 R (revue M3),
+  3 QV-2 (revue M3), 4 **lot P ouvert** — m10/zw-steuerung-tempo-1204 depuis la base prod 35e5c3b641, clé client zwilling:steuerung_tempo_1204,
+  0 migration, résultats identiques à l'octet exigés. Lot S : ouvert dès que la fenêtre R a fini (il s'appuie sur son code).
+- 04.12 — **QV-2 r2 @ef0d66cf24** : base prod 35e5c3b641 fusionnée (6dbe54435 ; conflit ETAT-CIBLE.md gardé des deux côtés ; rendu SSR inchangé,
+  fixture AUS d'origine toujours valable) ; tutoiement « du » (rép. 8 ; textes de profil propres QV_PROFIL_TEXT, le texte vouvoyé d'hier de
+  netzLeitstand.js inchangé). Bancs : qv2 15/15 · -aus 2/2 · -pglite 2/2 · -browser 2/2 · audit-schirm-rendu 564/564 · build 0. Captures refaites.
+- 04.12 — **Lot S ouvert** (fenêtre libérée par QV-2) : m10/zw-signal-schwelle-1204 = 35e5c3b641 + R @15ec8b720d (63d1396bc), clé
+  zwilling:signal_schwelle_1204, réserve 20261204100000–100090 (à confirmer par M3). Fenêtres actives : L, R (revue), P, S.
+- 04.12 — **L r4 @d4168d8f02** : base prod 35e5c3b641 fusionnée (5a014ca88 ; empreinte AUS rejouée sur 35e5c3b641 : 4 md5 identiques) ;
+  rép. 3 : délais Lohn/Geld gardés, étiquetés « Lohn/Geld – nur Vorschlag, Leitung entscheidet » ; R4 : borne basse 0 (Frist 0 + médiane 0 =
+  rien) ; tutoiement vérifié. Bancs : lernen 19/19 · -aus 9/9 · -browser 1/1 · audit-schirm-rendu 563/563 · eslint 0 · build 0. Captures refaites.
+  Conséquence transmise à la fenêtre R : accepter une Frist 0–30 (était 1–30).
+- 04.12 — **R r3 @46bdc677da (revue M3)** : base 35e5c3b641 fusionnée ; empreintes AUS rejouées sur 35e5c3b641 = identiques.
+  · R1 : `netz_reglage_schutz(text,int)` (service_role seul ; même classement que le moteur : netz_motor_schutz + netz_schutz_klasse_von sous
+    netz:schutz_erweitert_1202 ; rend paie / geld / neu / unbekannt — dans le doute refusé). `netz_reglage_anwenden` (Träger) : 22023 AVANT écriture
+    si l'étape est protégée, et APRÈS si l'étape devient paie/geld/unbekannt (déplacement VERS une fonction de paie ; l'exception annule l'écriture).
+    Même juge dans `netz_reglage_zurueck` (initiative R : un retour de Träger déplace aussi). Client : même refus. Migration 20261203100000
+    CORRIGÉE EN PLACE (non posée) ; inverse : 9 fonctions. Banc pglite R1 : Lohn 22023, Geld 22023, vers lohn_buchhaltung 22023 (modèle intact),
+    juge en échec = unbekannt, libre écrit, retour sur étape devenue Lohn 22023, rien écrit sur refus, Frist d'une étape Lohn réglable, juge non appelable (42501).
+  · R2 : calcul dans un Worker (src/modules/zwillingRechner/, `?worker&inline` : le banc schnell-ansicht cas 13 interdit « new Worker( » dans
+    tagesbericht, non modifié ; inline car un fichier de plus dépassait MAX_ASSETS 140) ; né au clic, arrêté à la réponse / Verwerfen / démontage ;
+    vérifié sous la CSP de prod (worker-src 'self' blob:). Passe « avant » en cache par Ablauf+version ; plan/comparaison en tranches de 400 lignes.
+    Mesure Chromium 390 px, CPU ×4, volume réel (48 Abläufe, 3 742 étapes, 5 000 gestes ; Ablauf de 167 étapes) : plus longue tâche 0–67 ms
+    (Frist), 0–56 ms (chaîne, avant en cache), 0–50 ms (Verwerfen en cours) ; total ≈ 1,8–1,9 s / ≈ 0,95 s ; témoin : l'ancien calcul = UNE tâche de 2,7–3,6 s.
+  · R3 : « avant » recalculé par le jumeau pour tout l'Ablauf testé (même calcul que « après »). R6 : « gilt » défini et vrai. Frist 0–30.
+  · Bancs : netz-reglage-pglite 9/9 · rejeu-reglage 21/21 · -entwuerfe 9/9 (dont Frist 0 de L, Träger Lohn/Geld refusé) · -aus 3/3 ·
+    -browser 2/2 · schnell-ansicht 43/43 · netz-cockpit-1202 aus 3 / 11 · netz-steuerung aus 3 / 7 · was-wäre 23 · eslint 0 · build 0 (140 assets = borne).
+    Serveur : versionen 3 ms · anwenden 4 ms · zurueck 3 ms. Captures travail/M10/R/ (17, dont « rechnet »).
+- 04.12 — **INTÉGRATION r2 `m10/zw-jumeau-1203` @8b86c329b** = 1abcfeace + base prod 35e5c3b641 + L @d4168d8f02 + QV-2 @ef0d66cf24 + R @46bdc677da
+  (merges ; seuls conflits : ETAT-CIBLE.md, union sans doublon ; JSON valides). Diff contre 35e5c3b641 : 49 fichiers, +5 074 / −2.
+  Bancs combinés (un fichier à la fois) : AUS md5 lernen 9/9 · qv2 2/2 · rejeu 3/3 ; lernen 19 · qv2 15 · rejeu 21 · entwuerfe 9 · netz-reglage-pglite 9 ·
+  qv2-pglite 2 · netz-cockpit-1202 aus 3 / 11 / r2 14 / r3 13 · messung 8 · was-wäre 23 · netz-steuerung aus 3 / 7 · netz-qv-vorschlaege-pglite 11 ·
+  audit-schirm-rendu 566/566 · schnell-ansicht 43/43 · Chromium lernen 1 · qv2 2 · rejeu 2 · netz-cockpit 4 · was-wäre 1 · build 0 ·
+  db-manifest vergleich : 1 écart, PRÉEXISTANT (policy event_log_2027_07), hors M10.
+  → **PRÊT POUR LA POSE PAR M3** (migration 20261203100000 staging → prod, puis front), puis allumage après Prüfung (ordre ci-dessus : R, L, QV-2).
+  Banc de bout en bout Chromium (3 clés AN, parcours L → R, Entlastung → R, EL lecture seule, AUS à l'octet) en cours : branche m10/zw-e2e-1204.
+- Questions M3 nouvelles : 13. (R) Worker dans src/modules/zwillingRechner/ (hors tagesbericht à cause du banc schnell-ansicht cas 13) et embarqué
+  inline (+~24 Ko au chunk tagesbericht) : OK ? 14. (R) Les étapes « Kunde » (Rechnung) ne sont PAS bloquées au déplacement de Träger (seulement
+  paie/geld/neu/unbekannt) : les bloquer aussi ?
+- 04.12 — **BANC DE BOUT EN BOUT VERT** `zwilling-jumeau-1204-e2e-browser.test.js` (3/3, Chromium, 3 clés AN + dépendances, Leitung et EL, réseau bloqué
+  hors 127.0.0.1, RPC simulées), écrit sur m10/zw-e2e-1204 @e379d421f4 puis AVANCÉ (fast-forward, tests seuls) dans **m10/zw-jumeau-1203 @e379d421f4**.
+  ① L délai → carte R pré-remplie (Frist = médiane 5, preuve 9 cas, quelle lernen) → Simulieren (Worker, 0 appel) → Verwerfen 0 écriture → Übernehmen =
+  EXACTEMENT 1 appel netz_reglage_anwenden {art frist, ablauf_id, nr 1, wert 5, quelle lernen}, p_ablauf_version 1 · ② L escalade → carte R en chaîne,
+  jamais « nicht verfügbar », 0 écriture · ③ Entlastung → 17 candidats, 6 protégées, aucune Lohn/Geld → carte R Träger (quelle entlastung, Fuhrpark),
+  charge Einsatzleitung 16 → 9, Fuhrpark 0 → 7, 0 appel · ④ EL : « Mein Teil des Netzes » 0 élément d'action, ni L, ni R, ni Entlastung ·
+  ⑤ 3 clés AUS : md5 du DOM <main> = base 35e5c3b641 (Leitung et EL), 0 appel neuf ; témoin AN ≠ · ⑥ 390/1280 × clair/sombre : 0 débordement,
+  cibles ≥ 44 px, 0 erreur JS. Captures travail/M10/E2E/ (16).
+  Remarques cosmétiques (non bloquantes, notées) : diff Träger affiche une puce « · Erinnern: 7 → 7 » (sous-ligne sans changement) — NetzRegelTest.jsx.
+  → **SHA À POSER : m10/zw-jumeau-1203 @e379d421f4** (= 8b86c329b + bancs de bout en bout, aucun code applicatif en plus).

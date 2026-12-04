@@ -1,0 +1,71 @@
+# M12 — OF-2 envoi e-mail Graph (clé ln:mail_ms_1203, AUS)
+Branche m12/of2-mail-1203 @ 1d1c5609f0 (rendu 1 : 3515ecb02a ; suite : a72d36e5ca) (base prod 75379f8d45 + merge M9 m9/offenbach-of1-db-1203 @ afdd16e3b4 pour lnNummer/lnNummerKern).
+Spec : travail/M3/OFFENBACH-LN-MAIL-1203.md. Fiche : docs/schalter/ln-mail-ms-1203.md (gestes de pose staging → prod).
+
+## Livré (rien déployé, rien allumé, aucune écriture staging/prod)
+- Migration 20261203001200_ln_mail.sql (+ inverse supabase/rollback, jamais joué d'office) — numéro à confirmer par M3.
+  Droit neuf sonder.ln_mail_senden (lnb/chefin/master). Tables absender, einstellungen (+ '*' global), einstellungen_verlauf,
+  versand, versand_ln, eingang, eingang_datei, termin_lauf, uhr. RLS : lecture ln_mail_senden|vollzugriff ; réglages écrits
+  par vollzugriff ET clé AN ; journal/retours par le service (RPC). Règle d'or au serveur : ln_mail_lns + ln_mail_versand_beginnen
+  (22023 si un LN n'est pas freigegeben ou si le PDF n'est pas celui de la Freigabe). Idempotence : inhalt (projet|période|LN:version)
+  unique, (LN, version) unique, « erneut » seulement avec motif. Cron pg_cron « ln-mail » minutes 3,13,23,33,43,53.
+- Edge supabase/functions/ln-mail (index.ts + kern.js pur) : JWT + hat_recht_fuer au serveur ; actions faellig (service seul),
+  vorschau, senden, erneut, testmail, eingang ; sans secrets → « E-Mail-Versand nicht eingerichtet » ; AUS → « aus ».
+  Graph : brouillon → pièces une à une → send (au lieu de /sendMail seul : il faut conversationId + internetMessageId pour les retours).
+  Objet = modèle + « [LN F-2026-0001] » (lnMailBetreff de M9, lnNummerKern.js, non recopié).
+- Retours (Mail.Read) : conversationId connue ou [LN …] valide, pièces PDF fileAttachment seules → proposition (nom de fichier,
+  numéro unique de l'objet, LN unique de l'envoi) sinon « Zuordnen ». Reprise HUMAINE : bouton « Unterschrift Bauüberwacher
+  vorhanden ✓ » = dokumentAblage.rueckgabe (même chemin que l'upload) puis ln_mail_eingang_erledigen.
+- Écran « LN-Versand (E-Mail) » : Bereich de Projekte & Nachträge (sous AN + droit), .plan-toolbar .seg2 :
+  Absender (+Testmail, abwesend, Zuständig/Vertretung) · Empfänger (To/CC/BCC, global + projet) · Standardnachricht
+  (variables, aperçu, aperçu LN réel) · Zeitplan · Verlauf (envois, retours, historique, Jetzt senden / Erneut senden).
+- Badge LnVersandBadge.jsx (composant neuf, AUS = rien) — insertion dans la vue LN : à M9.
+- Fichiers communs touchés (insertions minimales, prévenus) : ProjekteBereich.jsx (M11, 4 lignes modifiées, 0 ajoutée),
+  src/lib/rechteKatalog.js (1 ligne, SONDERRECHTE_HINTER_SCHALTER), docs/schalter/ETAT-CIBLE.json (1 entrée). App.jsx intouché.
+
+## Bancs (vitest ciblé)
+- src/modules/projekte/lnVersand/__tests__/of2-ln-mail-pglite.test.js 11/11 (règle d'or, 42501/55000/22023/23505/23514, RLS 16 rôles, historique, retours)
+- of2-ln-mail-kern.test.js 17/17 (variables, KW, Zeitplan Berlin hiver/été, Absender, Graph simulé, retours)
+- of2-ln-mail-aus.test.js 4/4 (AUS = mêmes listes/références, catalogue d'hier ; badge)
+- src/modules/projekte (119 fichiers, 807) + rechteKatalog (36 fichiers) + 29 bancs qui parcourent toutes les migrations + ETAT-CIBLE : verts.
+- UI : 390/1280 × clair/sombre × 5 onglets : 0 débordement, 0 cible < 44 px, 0 erreur console (captures/).
+
+## Suite M3 03.12 (commit a72d36e5ca)
+- Cloches LN-Management (canal notifications existant, dispo:lnb = lnb + master, un type par cas, quelle_id ln-mail:<art>:<clé>,
+  dédupliquées, retirées quand réglé) : ln_mail_fehlt (LN pas freigegeben après le Termin), ln_mail_fehler (échec ; « Erneut senden »),
+  ln_mail_erinnerung (pas de retour signé après N jours ouvrés, défaut 5), ln_mail_nachholen (« Versand nachholen? »).
+- Rattrapage : période du dernier Termin (manqué depuis < 1 période) rattrapée toute seule ; au-delà → « verpasst » + cloche,
+  rien ne part ; « Jetzt senden » (Verlauf) → « nachgeholt ».
+- Mail.Read : boîtes de la liste Absender (Testmail OK), messages APRÈS le 1er envoi de la boîte, [LN …] / conversationId connu,
+  PDF ≤ 10 Mo, ≤ 10 par message, refus comptés au journal. Stocké : PDF, n° LN, date, boîte (+ ids Graph pour dédoublonner).
+- LN↔projet : projet posé sur le LN par OF-1 (champ « lnProjekt » proposé à M9, en attente du nom), repli A-Nummer.
+- Fiche : gestes exacts Vault (vault.create_secret … 'ln_mail_schluessel') et edge_url.
+- Bancs : pglite 14/14, kern 25/25, aus 4/4.
+
+## Revue de sécurité M3 — 8 points (commit 1d1c5609f0)
+1 faellig → 403 pour un utilisateur. 2 curseur par boîte (ln_mail_postfach_stand), n'avance que jusqu'au dernier message lu
+entièrement ; pagination @odata.nextLink (≤ 20 pages, graph.microsoft.com seul). 3 /sendMail SEUL (Mail.Send ; le brouillon
+exigeait Mail.ReadWrite, non accordé) ; marque josan-ln-v<id> (propriété étendue filtrable) + en-tête x-josan-ln (LN:version) ;
+toute reprise cherche d'abord dans Gesendete Elemente (trouvé = gesendet ; recherche impossible = rien ne part), même boîte ;
+ids relus ensuite (ln_mail_versand_ids_setzen). Au-delà de 2,9 Mo base64 : parties « (Teil k/n) » marquées une à une.
+4 laeuft > 15 min → fehler/zeitueberschreitung + cloche (ln_mail_haengende_aufraeumen). 5 ln_mail_freigabe_pruefen juste avant
+/sendMail. 6 texte ≤ 8000 (client maxLength + 400 serveur + CHECK). 7 retours ≤ 5 PDF ≤ 10 Mo ; « Absender unbekannt »
+(sha-256 des destinataires d'origine, aucun texte clair). 8 LN↔projet par rec.lnProjekt (variante infrago_buero) ; repli
+A-Nummer seulement si unique parmi les projets Büro, sinon refus explicite anr_mehrdeutig.
+Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte + 29 bancs migrations + ETAT-CIBLE : 160 fichiers / 1312 verts.
+
+## Points ouverts (à trancher M3)
+1. (fait) cloches. 2. Ciblage Schicht 06/14/22 : côté OF-1 (M9). 3. Nom du champ projet sur le LN : attendu de M9.
+4. (fait) rattrapage.
+5. Pose : deploy --no-verify-jwt, edge_url dans ln_mail_uhr, Vault « ln_mail_schluessel » (fiche).
+
+## OF-3 — invitations par Microsoft (03.12) — LIVRÉ
+- Branche m12/of3-einladung-1203 @ 8b05163dfc (fast-forward de m12/of2-mail-1203 @ 7c3c547bfe → OF-3 suppose OF-2).
+- Noyau Graph partagé : supabase/functions/_shared/graph.js (ln-mail/kern.js le réexporte). Pas de copie.
+- admin-accounts : invite, reinvite, reset → einladungOderSupabase. Clé ≠ an (ou lecture impossible) → l'appel d'hier, module MS non chargé (import() à la demande). Clé an mais secrets/Absender pas prêts → appel d'hier aussi.
+- Migration 20261203001300_einladung_ms.sql (colonne einladung_absender sur '*') + rollback. Numéro à confirmer par M3.
+- Écran LN-Versand > Absender : « Absender für Einladungen » (actifs, Testmail OK) ou « Standard (Supabase) ».
+- Bancs : of3-einladung (kern, porte, modèles, pglite) + lnVersand + 34 bancs admin-accounts existants (541/541) + scanners migration : tout vert.
+- Jamais journalisé : lien, jeton, adresse (seul le code Graph assaini).
+- 19cf6dcb22 (précision M3) : échec Graph sur le chemin MS → 502 « Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen » (grund ms_versand), jamais de repli silencieux sur Brevo. Bancs 59 fichiers / 879 tests verts. Migration 20261203001300 confirmée par M3.
+- fe96cbdd1a : kit staging OF-2/OF-3 (scripts/of2-of3-staging + docs/schalter/staging-pruefung-of2-of3.md), lecture/essai seulement, sortie masquée. Retour simulé hors ligne 3/3.

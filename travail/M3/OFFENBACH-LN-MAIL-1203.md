@@ -132,3 +132,6 @@ App Entra : Mail.Read + Mail.Send en type **Anwendung**, consentement admin acco
 
 ## Complément propriétaire 03.12 (12) : noms sans « UPVA »
 « Enlève UPVA. » → Noms des projets à saisir dans l'app : BS FFM Mühlberg (G011513010), BS OFF Kaiserlei (G011513011), BS OFF Ledermuseum (G011513012), BS OFF Marktplatz (G011513013). Lettres F/K/L/M inchangées. Partout où un nom de projet apparaît (LN, mail, écrans), c'est ce nom.
+
+## Précision M3 03.12 22:15Z — « ciblage des 4 Schichten »
+= rattachement des Kästen/équipes aux 4 chantiers Büro (par PROJET, gehoertZuBueroProjekt). Pas de destinataires par équipe. rec.lnProjekt = source serveur ; rec.lnSchicht ("06"/"14"/"22", info) sert au tri/regroupement dans le mail et l'aperçu.
