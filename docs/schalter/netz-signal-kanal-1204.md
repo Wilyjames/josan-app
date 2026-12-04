@@ -34,6 +34,14 @@ der Motor führt nichts selbst aus, der Kanal wirkt dort nie. Testmodus: nichts.
   ersten Lauf danach geht sie durch den **ganzen** Motor von gestern (Fakt noch da? Stufe? Grenzen?). Ein Typ kann « * » folgen,
   eine eigene Fenster haben oder **keine** (läutet auch nachts — z. B. ein Unfall).
 - Ein Typ ohne Zeile (oder « wie alle Signale ») folgt « * »; ohne Zeile « * »: glocke, keine Ruhezeit.
+- **Entscheidungen M10 (04.12, DECISIONS-M10-1204 Punkte 20–24):** (20) still / Sammelmeldung gelten **nicht** für Eskalationen an
+  Leitung / Geschäftsführung (erinnern, Stufe der Eskalation ≥ 3): sie läuten immer (Kanal glocke; die Ruhezeit gilt für sie wie für
+  jede Glocke). (21) Uhrzeit der Sammelmeldung: 7 Uhr (Berlin) Standard, **einstellbar** auf « * » (`digest_stunde` 0–23).
+  (22) Ruhezeit: die ganze Geste wartet (angenommen); **ruhige Tage** « Wochenende » (Samstag und Sonntag in Berlin, ganzer Tag →
+  Montag 0 Uhr), einstellbar auf « * », **standardmäßig aus**; ein Typ, der der Ruhezeit von « * » folgt, folgt auch dem
+  Wochenende, ein Typ « keine » oder mit eigener Fenster nicht. (23) Eine stille / gesammelte Geste belegt ihren Platz in den
+  Grenzen (angenommen). (24) Zwilling als eigenes Nachspielen außerhalb von reglerSimulation / verlauf: **Abweichung vom Konzept,
+  angenommen** (siehe unten).
 
 **Die Grenzen bewegen sich nicht.** `netz_motor_ticken` wird **nicht** umdefiniert; `max_glocken_pro_empfaenger_tag` (3) und
 `max_glocken_pro_lauf` (10) werden dort VOR `netz_motor_ausfuehren` gezählt, über `empfaenger` / `glocken_tag` — die dieses Los
@@ -52,7 +60,7 @@ Los R, `rejeuReglageDarf`; montiert nur unter AN): Lesen (Einstellungen + 4 Woch
    Einstellung: Glocken sofort, Glocken nach der Ruhezeit (Median der Wartezeit, Schritte später geöffnet), in der
    Sammelmeldung, still. Annahme: der Zeitpunkt der Ausführung ist der Zeitpunkt, zu dem die Geste bereit war.
 3. **Übernehmen** — der einzige schreibende Geste: `netz_signal_kanal_anwenden(p_entwurf, p_grund, p_stand, p_ergebnis)`, 1 Aufruf;
-   `p_entwurf = { art: "signal_kanal", signal, kanal, ruhe, ruhe_von, ruhe_bis }` (geschlossene Form, 22023); `p_stand` = gelesene
+   `p_entwurf = { art: "signal_kanal", signal, kanal, ruhe, ruhe_von, ruhe_bis, digest_stunde?, wochenende? }` (die beiden letzten nur für « * ») (geschlossene Form, 22023); `p_stand` = gelesene
    Version (PT409); ohne Simulation 55000; Grund 3–300 Zeichen. Schreibt `netz_signal_kanaele` und eine Version in
    `netz_signal_kanal_versionen` (vorher, nachher, Grund, Zusammenfassung, wer, wann).
 4. **Verwerfen** — nichts wird gesendet. 5. **Zurücksetzen** — ein Klick auf die geltende Version: `netz_signal_kanal_zurueck`,
@@ -62,7 +70,7 @@ Los R, `rejeuReglageDarf`; montiert nur unter AN): Lesen (Einstellungen + 4 Woch
 - Tabellen (RLS an, keine Policy, alles entzogen, `service_role` allein; Klasse « system »; nie gelöscht):
   `netz_signal_kanaele` (gilt), `netz_signal_kanal_versionen` (Verlauf), `netz_signal_kanal_zustellung` (nur uuid, kein Text),
   `netz_signal_kanal_uhr` (eine Zeile: Takt).
-- Intern (`service_role`): `_an`, `_leitung` (55000 vor 42501), `_zeile`, `_digest_bereit`, `_ruhe_ende`, `_von`, `_ablegen`,
+- Intern (`service_role`): `_an`, `_leitung` (55000 vor 42501), `_zeile`, `_digest_bereit`, `_ruhe_ende`, `_ruhe_bis`, `_von`, `_ablegen`,
   `_zustellen`, `_form`; `_ticken()` (pg_cron) und `_nachliefern()` (von Hand: stellt ALLES zu, Schlüssel an oder aus).
 - RPC (authenticated + service_role, nie anon): `netz_signal_kanal_lesen()`, `_anwenden(jsonb, text, int, jsonb)`,
   `_zurueck(int, text)`. Alle `security definer`, `search_path = ''`. 0 DELETE.
@@ -71,17 +79,20 @@ Los R, `rejeuReglageDarf`; montiert nur unter AN): Lesen (Einstellungen + 4 Woch
 ## Zwilling (Gleichlauf)
 `signalKanal.js` ist die Regel des Servers im Browser (`ruheEnde`, `kanalVon`, `kanalGeste`, `kanalForm`). Bank
 `src/lib/zwilling/__tests__/zwilling-signal-kanal-1204-gleich-pglite.test.js`: `netz_signal_kanal_ruhe_ende` = `ruheEnde` auf
-die Millisekunde (90 Fenster × halbe Stunden über 10 Tage, beide Zeitumstellungen 2026); `netz_signal_kanal_von` = `kanalVon`
+die Millisekunde (90 Fenster × halbe Stunden über 10 Tage, beide Zeitumstellungen 2026); `netz_signal_kanal_ruhe_bis` = `ruheBis`
+(Wochenende, 3 Einstellungen × 15 Tage); `netz_signal_kanal_von` = `kanalVon`
 (« * » × Typ × Takt); ein Lauf des Motors beim Volumen unter AN: für **jede** läutende Geste sagt der Zwilling das Schicksal
-genau voraus (sofort / warten bis faellig_ab / Sammelmeldung / still). Die Modelle `reglerSimulation*.js` (Los A13) kennen den
-Kanal **nicht**: dort ändert er nichts an Gesten und Grenzen (Digest/still belegen ihren Platz wie eine Glocke) — nur die
-Ruhezeit verschiebt einen Schritt. Offene Frage unten.
+genau voraus (sofort / warten bis faellig_ab / Sammelmeldung / still). **Erklärte Abweichung vom Konzept (Entscheidung M10 Punkt 24):** der Zwilling dieses Loses
+ist ein eigenes Nachspielen (`signalKanal.js`), nicht `reglerSimulation*.js` (Exklusivität Los A13) und nicht
+`netz_zwilling_verlauf` (Exklusivität A1). Die Modelle `reglerSimulation*.js` kennen den Kanal daher nicht: dort ändert er nichts an
+Gesten und Grenzen (Digest/still belegen ihren Platz wie eine Glocke) — nur die Ruhezeit (und das Wochenende) verschiebt einen
+Schritt; das zeigt allein die Karte dieses Loses.
 
 ## Zurück
 Schlüssel AUS (sofort: der Motor prüft ihn bei jeder Geste; Digest-Zeilen bleiben stehen — dann
 `select public.netz_signal_kanal_nachliefern();`). Inverse: verweigert 55000 unter dem Schlüssel, solange ein Hinweis wartet
 oder ein Cron-Job `netz_signal_kanal_ticken` aufruft (`cron.unschedule('netz-signal-digest')` zuerst); setzt
-`netz_motor_ausfuehren` auf 20261202000400 Byte für Byte, entfernt 14 Funktionen; die 4 Tabellen bleiben. 0 DELETE.
+`netz_motor_ausfuehren` auf 20261202000400 Byte für Byte, entfernt 15 Funktionen; die 4 Tabellen bleiben. 0 DELETE.
 
 ## Kontrolle nach dem Einschalten (M3)
 1. pg_cron `netz-signal-digest` → `select public.netz_signal_kanal_ticken()`; `netz_signal_kanal_lesen().digest.bereit` = true.
