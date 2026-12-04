@@ -6,7 +6,7 @@
 //  ROUGE sur ecb654f141, VERT après. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { miniReact, rendern, finden, text, zuruecksetzen } from "../../anforderungen/__tests__/miniHooks.js";
+import { miniReact, rendern, finden, zuruecksetzen } from "../../anforderungen/__tests__/miniHooks.js";
 
 vi.mock("react", async (orig) => miniReact(await orig()));
 const erfassen = vi.fn(async (args) => ({ id: "nt_neu", nr: "N-010", status: "erfasst", ...args }));
@@ -31,8 +31,6 @@ const LOSE = [
 const PROJEKT = { id: "p1", pnr: "P-1", vertrag: { auftraggeber: "AG Beispiel" } };
 let NT = [];
 const el = (extra = {}) => <TrackerAntrag projekt={PROJEKT} lose={LOSE} losId="los_A" param={{ mwst: 0.19 }} nachtraege={NT} akteur="GF (erfunden)" darf toast={() => {}} {...extra} />;
-const zeilen = (b) => finden(b, "data-testid", "nt-antrag-zeile");
-const eingabe = (b, i) => finden(b, "data-testid", "nt-antrag-eingabe")[i];
 
 beforeEach(() => { zuruecksetzen(); erfassen.mockClear(); pdfBauen.mockClear(); gedruckt.mockClear(); NT = []; });
 
