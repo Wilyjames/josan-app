@@ -467,3 +467,16 @@ Priorité pour toi : la section « ÉCARTS AU CONCEPT » ci-dessus.
 - **T4+T5 ouvert** `m10/zw-waechter-signale-1204` : gardiens TÜV/permis 60 j et règles de file (sans paie) au serveur ; ADAC (adac_bis) et fin de
   location en signaux serveur ; clés *_1204 AUS ; **réserve 20261204200100–200190** (T0 : 200000–200010).
 - Fenêtres : G2, G3, T0, T4+T5. File : T1 (après G2/G3), T2, T12, T3, T6, T7, T8, T9, T10, T11.
+- 04.12 — **G3 LIVRÉ** `m10/zw-gleichlauf-signal-weg-1204` @867086d56b (sur 3ae450df14) : clé client zwilling:gleichlauf_signal_weg_1204 (réponse à la
+  question 18 : le JUMEAU s'aligne, le moteur fait foi, prod réelle inchangée). Écart prouvé avant code (sonde PGlite : moteur ferme 4 propositions
+  démarrées dont le signal part, jumeau 0). Correctif : 3 lignes marquées « lot G3 » (reglerSimulation.js + Schnell : la proposition démarrée reste
+  ouverte sous la marque). AUS md5 = code de 3ae450df14 ; AN moteur = ancien = rapide ; shim AN 23/23. Bancs : neuf pglite 12 · schalter 3 ·
+  gleichlauf 23 · schwelle-gleich 10 · tempo-gleich 10 · regler 15 · simulationsbericht 6/5/6/1/1/3 · steuerung 7/3/3 · tempo 4/1/1 · motor 10/11/9 ·
+  audit-schirm 569 · schnell 43 · schalter 83 · build · eslint 0. 0 migration. À relire / poser par M3.
+- 04.12 — G1 : banc R -aus rejoué par M10 sur la branche G1 : 3/3.
+- 04.12 — **T2 ouvert** `m10/zw-starter-server-1204` : sorte de demande (jamais le contenu) dans la lage d'antrag_neu → S05/S08/S09 et départs
+  urlaub/vorschuss/gespraech visibles du serveur (niveau ≤ 1) ; B05 (clé urlaub-storno) ; départs kette: en faits D2 ; regel: de schicht_tausch /
+  nachweis au serveur. LN et Tank NON touchés (modules interdits) : plan écrit pour un lot futur avec M3. **Réserve 20261204200200–200290.**
+- Dossier intégral lu (merci M3). Points pour la propriétaire relayés dans sa session : P1–P5 de SAISIE-QE-QR §8 (date de fin du grand projet,
+  Abteilung des 2 fonctions Q-E, Aufgabe 9 EL, remplaçant EL, double Frist KSt/GewSt). **Question M3 : la décision PAIE-LIENS-VORSCHLAG.json
+  (« oui les 7 » du 30.11, S47/R38 à 1) a-t-elle été écrite en base par tagesbericht_draht_entscheiden, après redéploiement de netz-vorschlaege ?**
