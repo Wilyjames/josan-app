@@ -249,7 +249,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
               {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
                 {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
               {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
-              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet}
+              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet} title={rechnet ? tt("Die Simulation läuft noch …") : undefined}
                 aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : `▶ ${tt("Simulieren")}`}</button>
               {rechnet ? <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="verwerfen" data-regel-laeuft="" onClick={verwerfen}>✖ {tt("Verwerfen")}</button> : null}
             </>}
@@ -274,7 +274,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
                 onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
             <div style={S.knoepfe}>
-              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
               <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
             </div>
           </div>

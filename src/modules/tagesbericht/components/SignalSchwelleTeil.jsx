@@ -148,7 +148,7 @@ export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = 
               onChange={(e) => setGrund(e.target.value)} data-schwelle-grund="" /></label>
           {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
           <div style={S.knoepfe}>
-            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-schwelle-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-schwelle-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Schwelle passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
             <button type="button" className="tb-knopf" style={S.gross} data-schwelle-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
           </div>
         </div>

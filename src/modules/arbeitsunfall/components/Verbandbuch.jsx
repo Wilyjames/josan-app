@@ -51,16 +51,16 @@ export default function Verbandbuch({ toast = null }) {
 function StandZelle({ r, busy, bgAm, setBgAm, geste }) {
   const st = unfallStand(r);
   const id = r && r.id;
-  const zu = !!busy;
+  const zuBusy = !!busy;   // audit S38 : le nom dit « écriture en vol » (motif passager)
   return (
     <td data-anker="verbandbuch.stand" data-stand={st.key}>
       <div className="hint">{st.key === "erledigt" ? tt(st.text) : <b>{tt(st.text)}</b>}</div>
       <div className="no-print">
-        {!(r && r.bearbeitet_am) && <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bearbeitet" onClick={() => geste(r, null)}>{tt("Als bearbeitet markieren")}</button>}
+        {!(r && r.bearbeitet_am) && <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bearbeitet" onClick={() => geste(r, null)}>{tt("Als bearbeitet markieren")}</button>}
         {r && r.arbeitsunfaehig === true && !r.bg_anzeige && <>
           <label className="hint">{tt("Unfallanzeige am")} <DatumFeld value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>
-          <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bg-erstattet" onClick={() => geste(r, "erstattet")}>{tt("BG-Unfallanzeige erstattet")}</button>
-          <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bg-nicht-noetig" onClick={() => geste(r, "nicht_noetig")}>{tt("Keine BG-Anzeige nötig (AU ≤ 3 Tage)")}</button>
+          <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bg-erstattet" onClick={() => geste(r, "erstattet")}>{tt("BG-Unfallanzeige erstattet")}</button>
+          <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bg-nicht-noetig" onClick={() => geste(r, "nicht_noetig")}>{tt("Keine BG-Anzeige nötig (AU ≤ 3 Tage)")}</button>
         </>}
       </div>
     </td>

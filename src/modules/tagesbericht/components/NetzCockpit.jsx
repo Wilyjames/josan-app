@@ -228,7 +228,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     <div style={S.zahl}><span style={S.zahlWert}>{laedt ? "…" : wert}</span><span style={{ ...S.text, fontWeight: 600 }}>{tt(text)}</span></div>);
   const steuerKnopf = (k, onClick, { prim = false, gesperrt = false, daten: d, grund = "" } = {}) => (
     <div style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
-      <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} disabled={laeuft || gesperrt}
+      <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} disabled={laeuft || gesperrt} title={gesperrt ? tt(grund || "Gerade nicht möglich") : undefined}
         data-cockpit-steuer={d} onClick={onClick}>{k.ic} {tt(k.text)}</button>
       <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.unter)}</p>
       {gesperrt && grund ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-gesperrt={d}>{tt(grund)}</p> : null}{/* r2 (L3) : la raison d'un bouton gris */}
@@ -291,9 +291,9 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
                   {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
                   {nach ? <p className="tb-hinweis" style={{ ...S.text, fontWeight: 700 }} data-cockpit-nachtragen="">{tt(NACHTRAGEN_TEXT)}</p> : null}
                   <div style={{ ...S.knoepfe, ...S.unten }}>
-                    <button type="button" className="tb-knopf-prim" style={nach ? { ...S.jaNein, whiteSpace: "normal", hyphens: "none" } : S.jaNein} disabled={laeuft || k.jaGesperrt} data-cockpit-geste="ja"
+                    <button type="button" className="tb-knopf-prim" style={nach ? { ...S.jaNein, whiteSpace: "normal", hyphens: "none" } : S.jaNein} disabled={laeuft || k.jaGesperrt} title={k.jaGesperrt ? tt(k.gesperrtText || "Gerade nicht möglich") : undefined} data-cockpit-geste="ja"
                       onClick={() => ja(k)}>✅ {tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
-                    <button type="button" className="tb-knopf" style={S.jaNein} disabled={laeuft || nach} data-cockpit-geste="nein"
+                    <button type="button" className="tb-knopf" style={S.jaNein} disabled={laeuft || nach} title={nach ? tt("Schon gestartet — hier nur die Entscheidung nachtragen") : undefined} data-cockpit-geste="nein"
                       onClick={() => nein(k)}>✋ {tt(T.nein)}</button>
                   </div>
                 </li>
@@ -479,7 +479,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
           {art === "ereignis" && ereignisse.length ? <>{feld("Was passiert?", wahl("ereignis", ereignisse))}{feld("In … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}</> : null}
           {art === "ereignis" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
           {art === "mehr" ? <>{feld("Welcher Ablauf?", wahl("ablauf", aktiveM))}{feld("Wie viele mehr?", zahlFeld("anzahl", 1, WAS_WAERE_MAX_MEHR))}</> : null}
-          <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={art === "ereignis" && !ereignisse.length} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>
+          <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={art === "ereignis" && !ereignisse.length} title={art === "ereignis" && !ereignisse.length ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>
         </div>
       ) : null}
       <div aria-live="polite" aria-atomic="true">
