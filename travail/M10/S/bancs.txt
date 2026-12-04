@@ -1,0 +1,1 @@
+src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204.test.js ::       Tests  10 passed (10)

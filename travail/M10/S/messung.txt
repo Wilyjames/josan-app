@@ -1,0 +1,1 @@
+[schwelle] rejeu pire cas : 17.3 ms ; CPU ×4 : 51 ms (5000 propositions, départs {"alt":5000,"neu":3333})

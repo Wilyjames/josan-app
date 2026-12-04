@@ -9,6 +9,8 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 | R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 46bdc677da | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
 | **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | e379d421f4 | bancs combinés verts, build 0 | 20261203100000 seule |
+| S « Signalschwelle » | zwilling:signal_schwelle_1204 | m10/zw-signal-schwelle-1204 | e702b1f6ad | LIVRÉ, à relire par M3 | **20261204100000_netz_signal_schwelle** (+ inverse) — numéro à confirmer |
+| P « Steuerung schnell » | zwilling:steuerung_tempo_1204 | m10/zw-steuerung-tempo-1204 | (en cours) | en cours (fenêtre 4) | aucune |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -226,3 +228,25 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   cibles ≥ 44 px, 0 erreur JS. Captures travail/M10/E2E/ (16).
   Remarques cosmétiques (non bloquantes, notées) : diff Träger affiche une puce « · Erinnern: 7 → 7 » (sous-ligne sans changement) — NetzRegelTest.jsx.
   → **SHA À POSER : m10/zw-jumeau-1203 @e379d421f4** (= 8b86c329b + bancs de bout en bout, aucun code applicatif en plus).
+- 04.12 — **LOT S LIVRÉ** `m10/zw-signal-schwelle-1204` @e702b1f6ad (= 35e5c3b641 + R @46bdc677da + S). Ordre de la propriétaire « rien laissé » (rép. M3 n° 9).
+  · Définition retenue (écrite dans la fiche) : un seuil = une ATTENTE par type de signal, en heures (0–168, 0 = aucune), pour `glocke:*` et `ereignis:*`
+    seulement (autres types et pseudonymes : 22023). Une proposition de niveau ≥ 2 ne démarre seule qu'une fois âgée de N heures ET si son signal est
+    toujours là ; si le signal disparaît avant, le moteur ferme la proposition, rien ne démarre. But : éviter les faux départs. Ne monte AUCUN niveau ;
+    ne touche ni le niveau 1, ni un « Ja » manuel, ni fermetures, rappels, paie.
+  · Migration 20261204100000 (À CONFIRMER PAR M3) : tables netz_signal_schwellen + netz_signal_schwelle_versionen (RLS, 0 DELETE, classe system) ;
+    fonctions _an, _leitung, _von, _anwenden, _zurueck, netz_signal_schwellen_lesen (search_path '' ; 55000 clé AUS rien écrit ; 42501 hors Leitung ;
+    simulation exigée 55000 ; PT409 sur version). Redéfinit SEULEMENT netz_motor_aktion_anlegen : VÉRIFIÉ PAR M10 = corps de 20261202000400 (la dernière
+    définition dans 35e5c3b641) + un bloc (10 lignes) qui ne joue que pour « starten » + proposition + signal + niveau ≥ 2 ET clé AN (proposition trop
+    jeune → null, réessai au passage suivant). Inverse : refuse sous clé AN, rend le corps 000400 à l'octet, retire 6 fonctions.
+  · Jumeau : rejeu du seuil au clic (pire cas 5 000 propositions + 5 000 actions : 17 ms, 51 ms sous CPU ×4 → sans Worker) ; branché dans la carte R
+    (NetzRegelTest.jsx l. 24-25, 225, 241-242 : le seuil remplace « nicht verfügbar »).
+  · Bancs : signal-schwelle pur 10 · carte 5 · aus 3 (REJOUÉ M10 3/3) · pglite 15 (REJOUÉ M10 15/15) · Chromium 2 · gleichlauf-1201 23 (REJOUÉ M10 23/23) ·
+    netz-motor-1201 10 · -2 11 (liste des corps en vigueur complétée de 20261204100000) · -3 9 · folgen 23/3/7 · netz-perf 11 · regler-simulation 15 ·
+    zwilling-verlauf 5 · echt-alles 38 · echt-anwenden 21 · schutz-erweitert 14 · steuerung-1201 7 · R rejeu 21/3/9, -browser 2 (seul) ·
+    netz-reglage-pglite 9 · schnell-ansicht 43 · build 0 · eslint 0. Passage moteur (5 545 dossiers, 15 266 actions, meilleur de 2) : base 660 ms,
+    clé AUS 733 ms, clé AN 652 ms (bruit ±10 %) — < 1 s. RPC 0,5–2,3 ms. Captures travail/M10/S/ (16 + messung.txt).
+  · Pose : APRÈS m10/zw-jumeau-1203 (S contient R). Allumage après Prüfung, après R.
+  · Suite décidée par M10 (rien laissé) : le jumeau de la Steuerung (reglerSimulation, lot P) ne connaît pas encore le seuil → sous la clé S AN, son
+    rejeu pourrait montrer un départ plus tôt que le moteur. Petit lot S-2 dès que P a rendu : netz_zwilling_verlauf rend netz_signal_schwellen (clé S AN
+    seulement) et le jumeau (ancien et rapide) applique l'attente ; AUS = octet d'hier.
+- Questions M3 nouvelles : 15. (S) Numéros 20261204100000–100090 : confirmer. 16. Écart de manifeste préexistant `policy:event_log_2027_07` : à qui ?
