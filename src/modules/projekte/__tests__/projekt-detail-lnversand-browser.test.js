@@ -66,7 +66,7 @@ async function messen(width, theme, budget) {
     const bildzeichen = [...kopf.querySelectorAll(".sec-h button, .uk-fakten > span")].map((e) => e.textContent).filter((t) => /\p{Extended_Pictographic}/u.test(t));
     const bInp = document.querySelector(".pj-ln-buchst input"), bBtn = document.querySelector(".pj-ln-buchst button");
     const bLbl = document.querySelector(".pj-ln-buchst > .pj-ln-feld > .lbl");
-    const hilfe = document.querySelector(".pj-hilfe"), vorHilfe = hilfe && hilfe.previousElementSibling;
+    const hilfe = document.querySelector(".pj-prognose"), vorHilfe = hilfe && hilfe.previousElementSibling;
     const zuKlein = [...document.querySelectorAll(".sec-act:has([data-anker='projekte.zurueck']) button, .mbk button, .pj-ln-buchst button, .pj-check")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44 - 0.5).map((e) => e.textContent.trim().slice(0, 30));
     const kz = document.querySelector("[data-anker='projekte.kennzahlen']"), balken = kz.parentElement.querySelector(":scope > .kf-liste.pj-abstand");
     const balkenIn = !balken || (r(balken).l >= r(kz).l - 1 && r(balken).r <= r(kz).r + 1);
@@ -77,7 +77,7 @@ async function messen(width, theme, budget) {
     const mbkGraisse = [...new Set(mbkTexte.map((e) => Math.round(Number(getComputedStyle(e).fontWeight) / 100) * 100))].sort();
     const mbkRahmen = getComputedStyle(document.querySelector(".mbk-anfrage")).borderTopWidth;
     const marge = document.querySelector("[data-anker='projekte.marge.nicht-messbar']");
-    const hilfeFormen = [...document.querySelectorAll(".pj-hilfe > :not(.kf-chip:not(.grau))")].map((e) => e.className);
+    const hilfeFormen = [...document.querySelectorAll(".pj-prognose > :not(.kf-chip:not(.grau))")].map((e) => e.className);
     const lblGroesse = getComputedStyle(document.querySelector(".pj-kennzahlen .lbl")).fontSize;
     const lnZahl = document.querySelectorAll(".pj-ln-feld").length;
     const lnLabels = [...document.querySelectorAll(".pj-ln-feld > .lbl")].map((e) => getComputedStyle(e).fontSize);
