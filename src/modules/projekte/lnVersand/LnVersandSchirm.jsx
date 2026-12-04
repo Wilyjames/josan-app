@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
-import * as K from "../../../../supabase/functions/ln-mail/kern.js";
+import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
 import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
@@ -79,10 +79,10 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
       <style>{CSS}</style>
       <div className="lnv-kopf">
         <strong>{tt("LN-Versand (E-Mail)")}</strong>
-        <select className="inp" aria-label={tt("Geltungsbereich")} value={scope} onChange={(e) => setScope(e.target.value)} style={{ width: "auto", flex: "1 1 220px" }}>
+        <JosanWahl className="inp" aria-label={tt("Geltungsbereich")} value={scope} onChange={(e) => setScope(e.target.value)} style={{ width: "auto", flex: "1 1 220px" }}>
           <option value="*">{tt("Standard (alle Projekte)")}</option>
           {buero.map((p) => <option key={p.id} value={String(p.id)}>{p.titel || p.id}</option>)}
-        </select>
+        </JosanWahl>
       </div>
       <div className="plan-toolbar">
         <div className="seg2" role="tablist">
@@ -134,26 +134,26 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
       <div className="lnv-raster" style={{ marginTop: 12 }}>
         <div>
           <span className="lbl">{tt(scope === "*" ? "Zuständig (Standard)" : "Zuständig für den Versand")}</span>
-          <select className="inp" disabled={!darf || laeuft} value={aktuell.zustaendig || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { zustaendig: e.target.value || null }), "Gespeichert.")}>
+          <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.zustaendig || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { zustaendig: e.target.value || null }), "Gespeichert.")}>
             <option value="">{tt("— keine —")}</option>
             {aktive.map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
-          </select>
+          </JosanWahl>
         </div>
         <div>
           <span className="lbl">{tt("Vertretung")}</span>
-          <select className="inp" disabled={!darf || laeuft} value={aktuell.vertretung || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { vertretung: e.target.value || null }), "Gespeichert.")}>
+          <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.vertretung || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { vertretung: e.target.value || null }), "Gespeichert.")}>
             <option value="">{tt("— keine —")}</option>
             {aktive.map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
-          </select>
+          </JosanWahl>
         </div>
       </div>
       {scope === "*" && einladungMsAn() && <div className="lnv-raster" style={{ marginTop: 12 }} data-anker="ln-versand.einladung-absender">
         <div>
           <span className="lbl">{tt("Absender für Einladungen")}</span>
-          <select className="inp" disabled={!darf || laeuft} value={aktuell.einladung_absender || ""} onChange={(e) => schreiben(() => einstellungenSpeichern("*", { einladung_absender: e.target.value || null }), "Gespeichert.")}>
+          <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.einladung_absender || ""} onChange={(e) => schreiben(() => einstellungenSpeichern("*", { einladung_absender: e.target.value || null }), "Gespeichert.")}>
             <option value="">{tt("— Standard (Supabase) —")}</option>
             {aktive.filter((a) => a.testmail_status === "ok").map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
-          </select>
+          </JosanWahl>
           <small>{tt("Einladungen, erneute Einladungen und Passwort-Links gehen von dieser Adresse über Microsoft. Ohne Auswahl oder ohne Testmail: wie bisher.")}</small>
         </div>
       </div>}
@@ -229,23 +229,23 @@ function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
       {scope !== "*" && <label className="lnv-check"><input type="checkbox" disabled={!darf} checked={aktiv} onChange={(e) => setAktiv(e.target.checked)} />{tt("Versand für dieses Projekt aktiv")}</label>}
       <div className="lnv-raster">
         <div><span className="lbl">{tt("Rhythmus")}</span>
-          <select className="inp" disabled={!darf} value={p.rhythmus} onChange={(e) => setze("rhythmus", e.target.value)}>
+          <JosanWahl className="inp" disabled={!darf} value={p.rhythmus} onChange={(e) => setze("rhythmus", e.target.value)}>
             <option value="woechentlich">{tt("Wöchentlich")}</option><option value="taeglich">{tt("Täglich")}</option><option value="manuell">{tt("Nur manuell")}</option>
-          </select></div>
+          </JosanWahl></div>
         {p.rhythmus === "woechentlich" && <div><span className="lbl">{tt("Wochentag")}</span>
-          <select className="inp" disabled={!darf} value={p.wochentag} onChange={(e) => setze("wochentag", Number(e.target.value))}>
+          <JosanWahl className="inp" disabled={!darf} value={p.wochentag} onChange={(e) => setze("wochentag", Number(e.target.value))}>
             {TAGE.map((t, i) => <option key={t} value={i + 1}>{tt(t)}</option>)}
-          </select></div>}
+          </JosanWahl></div>}
         <div><span className="lbl">{tt("Uhrzeit (Europe/Berlin)")}</span>
           <input className="inp" type="time" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></div>
         <div><span className="lbl">{tt("Zeitraum")}</span>
-          <select className="inp" disabled={!darf} value={p.periode} onChange={(e) => setze("periode", e.target.value)}>
+          <JosanWahl className="inp" disabled={!darf} value={p.periode} onChange={(e) => setze("periode", e.target.value)}>
             <option value="vorwoche">{tt("Vorwoche (Mo–So)")}</option><option value="vortag">{tt("Vortag")}</option>
-          </select></div>
+          </JosanWahl></div>
         <div><span className="lbl">{tt("Später freigegebene LN")}</span>
-          <select className="inp" disabled={!darf} value={p.nachtrag} onChange={(e) => setze("nachtrag", e.target.value)}>
+          <JosanWahl className="inp" disabled={!darf} value={p.nachtrag} onChange={(e) => setze("nachtrag", e.target.value)}>
             <option value="naechster_termin">{tt("Nächster Termin")}</option><option value="sofort">{tt("Sofort nach Freigabe")}</option>
-          </select></div>
+          </JosanWahl></div>
         <div><span className="lbl">{tt("Erinnerung ohne Rücklauf nach (Werktagen)")}</span>
           <input className="inp" type="number" min={1} max={30} disabled={!darf} value={p.erinnerung_tage} onChange={(e) => setze("erinnerung_tage", Number(e.target.value))} /></div>
       </div>
@@ -284,7 +284,7 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   return (
     <div>
       {scope !== "*" && darfSenden && <div className="lnv-zeile">
-        <button className="btn-dark" onClick={() => senden("senden")}>{tt("Jetzt senden (nur freigegebene)")}</button>
+        <button className="btn-dark" onClick={() => senden("senden")}>{tt("Jetzt versenden (nur freigegebene)")}</button>
         <input className="inp lnv-haupt" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} />
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
@@ -294,7 +294,7 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
         {verpasst.map((v) => (
           <div className="lnv-zeile" key={`${v.projekt_key}|${v.periode_schluessel}`} data-anker="ln-versand.nachholen">
             <div className="lnv-haupt"><div>{name(v.projekt_key)} · {v.periode_schluessel.replace("-W", " · KW ")}</div><small>{tt("Nichts geht ohne Entscheidung raus.")}</small></div>
-            {darfSenden && <button className="btn-dark" onClick={() => senden("senden", { projekt_key: v.projekt_key, tag: K.periodeTagAusSchluessel(v.periode_schluessel) })}>{tt("Jetzt senden")}</button>}
+            {darfSenden && <button className="btn-dark" onClick={() => senden("senden", { projekt_key: v.projekt_key, tag: K.periodeTagAusSchluessel(v.periode_schluessel) })}>{tt("Jetzt versenden")}</button>}
           </div>))}
       </>}
       {eingang.length > 0 && <>
@@ -330,10 +330,10 @@ function Ruecklauf({ e, darf, onOk, onWeg, lns }) {
   return (
     <div className="lnv-zeile" data-anker="ln-versand.ruecklauf">
       <div className="lnv-haupt"><div>{e.anhang_name}</div><small>{de(e.empfangen_am)}{e.status === "zuordnen" ? ` · ${tt("Zuordnen")}` : ""}</small>{e.absender_unbekannt && <> <span className="lnv-chip lnv-warn">{tt("Absender unbekannt")}</span></>}</div>
-      <select className="inp" style={{ width: "auto", flex: "1 1 160px" }} disabled={!darf} value={dok} onChange={(x) => setDok(x.target.value)} aria-label={tt("LN zuordnen")}>
+      <JosanWahl className="inp" style={{ width: "auto", flex: "1 1 160px" }} disabled={!darf} value={dok} onChange={(x) => setDok(x.target.value)} aria-label={tt("LN zuordnen")}>
         <option value="">{tt("— LN wählen —")}</option>
         {wahl.map((l) => <option key={l.dok_id} value={l.dok_id}>{l.nummer || l.dok_id}</option>)}
-      </select>
+      </JosanWahl>
       <button className="btn-dark" disabled={!darf || !dok} title={!darf ? tt("Dafür fehlt das Recht.") : !dok ? tt("Bitte zuerst einen LN wählen.") : undefined} onClick={() => onOk(e, dok)}>{tt("Unterschrift Bauüberwacher vorhanden ✓")}</button>
       <button className="btn-ghost sm" disabled={!darf} title={!darf ? tt("Dafür fehlt das Recht.") : undefined} onClick={onWeg}>{tt("Verwerfen")}</button>
     </div>
