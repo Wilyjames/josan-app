@@ -144,3 +144,111 @@ Une limite vaut pour toutes : `T15_NICHT_PORTIERT` dit que « le réseau appelle
 3. **M3** : décision 60. Faut-il l'écrire comme diff sur `netzVorschlaege.js` et le chemin d'écriture des propositions, fichiers de l'intégration ? Et qui la pose, A16c ou T15-bis ?
 4. **M10** : la semaine lue au serveur est tranchée à titre provisoire par M40 (D14) : semaine ISO du jour de Berlin. À confirmer.
 5. **M40** : les 7 règles restantes dans une ou plusieurs fenêtres neuves, dans l'ordre S57, S90, S70, S80, S15 ?
+
+## Suite M40-T15C (04.12 → 05.12, fenêtre M40-T15C, missions MISSION-T15C + D19 + D25)
+
+**Branche** `m10/a-t15bis-1204` @40df6e7f76 (base @c6b6d1235d ; fusion de la tête de l'intégration 6 @d79c49f6e2 = @6939feefd0, par merge, sans rebase). Tous les commits sont signés `M40-T15C <m40@bus>`, sans attribution. Pas de PR, pas de force-push, rien sur main, ni staging ni prod.
+
+### Règles livrées (un commit poussé par règle, même clé `netz:signale_server_plan_1204`, AUS = hier)
+
+| Règle | Commit | Migration | Inverse (55000 sous AN) | Fait / objet | Lien |
+|---|---|---|---|---|---|
+| S57 fahrzeug_bedarf (sans Stamm, D19) | @3d66a642a3 | `20261204202110_netz_signale_server_plan_s57.sql` | `supabase/rollback/20261204202110_…_s57_inverse.sql` | `plan:fahrzeug_bedarf`, `<maId>.<AAAAMMJJ du lundi>` | S105 → fahrzeug_nehmen |
+| S22 · semaine ouverte ≠ semaine du jour (D19-2) | @b1e0f1b9b9 | — (banc seul) | — | — | — |
+| S90 unterkunft_fehlt (repli sans Stamm) | @18c434b6e1 | `20261204202120_netz_signale_server_plan_s90.sql` | `…202120_…_s90_inverse.sql` | `plan:unterkunft_fehlt`, `<maId>.<AAAAMMJJ>` | S106 → unterkunft |
+| S70 fahrt_nach_planaenderung | @9556b84b99 | `20261204202130_netz_signale_server_plan_s70.sql` | `…202130_…_s70_inverse.sql` | `plan:fahrt_nach_planaenderung`, id du covoiturage | S107 → fahrgemeinschaft_ausfall |
+| S80 material_nicht_bereit, part « nicht erhalten » (D25) | @40df6e7f76 | `20261204202140_netz_signale_server_plan_s80.sql` | `…202140_…_s80_inverse.sql` | `plan:material_nicht_bereit`, `<état>.<id du signalement>` | S108 → material_verlust |
+| S15 pflicht_vor_einsatz | **reste** (voir plus bas) | — | — | — | — |
+
+Chaque migration redéfinit `netz_plan_server_fakten` : c'est le corps en vigueur à l'octet, plus UNE ligne `-- lot T15-bis (Sxx, …)`. Le banc ⓪ de chaque règle le vérifie. Chaque inverse rend le corps de la migration d'avant, à l'octet, puis retire les objets neufs. Les inverses se jouent à rebours (`_t15bis.js#rundgang`). Rien pour S16 ni S26. Aucune edge touchée, aucun écran touché, aucun fichier intouchable touché. Lecture seule. Aucune donnée de paie lue. Le Stamm n'est lu par aucune règle (D19).
+
+### Bancs par règle (UTC / Europe/Berlin)
+
+| Règle | Banc d'égalité de la règle | t15bis (dossier entier) | Voisins A* | Module voisin | vergleich |
+|---|---|---|---|---|---|
+| S57 | s57 11/11 · 11/11 (400 mondes) | vert · vert | 175 (1 sauté) · 176 | fuhrpark 979 · 979 | 0 écart |
+| S90 | s90 8/8 · 8/8 (1000 semaines) | 41 · 41 | 188 · 188 | unterkunft 1657 · 1657 | 0 écart |
+| S70 | s70 7/7 · 7/7 (1000 semaines) | vert · vert (dans A) | 196 · 196 | fahrgemeinschaft 499 · 499 | 0 écart |
+| S80 | s80 10/10 · 10/10 (1000 magasins) | vert · vert (dans A) | 206 · 208 (Berlin avec ②b + draht S108·D25) | material 2089 · 2089 | 0 écart (3100 acceptés) |
+
+\* A = `src/__tests__/m10-t15bis`, `m10-t15` (T15 et a16b-t15-accroches), `t12-etat-cible-pglite`, `netz-d2-gruppen-pglite`, `netz-draht-qe-1202` (lib et écran), `netz-vorschlaege`, `netz-vorschlaege-folgen-1202` (client, pglite, 57), `netz-vorschlaege-rechte-pglite`, `vertretung-pglite`. La liste NACH de vertretung reçoit 202110, 202120, 202130 et 202140, triés.
+
+Dans le dossier t15bis, pour chaque règle :
+- ⓪ corps ;
+- ① AUS ;
+- ② chemin réel aux bords : dimanche/lundi, heure d'hiver, heure d'été, KW 53 ;
+- ③ tirage au sort à graine fixe ;
+- ④ lecture seule : md5 de app_state et app_config inchangés ;
+- ⑤ droits : 42501 pour chefin et le rôle métier, service_role seul ;
+- ⑥ inverse : 55000 sous AN, aller-retour, rejouable.
+
+Banc socle `t15bis-plan-pglite` : AUS md5, monde SANS = toutes les migrations du lot. Banc `t15bis-draht` : 13 tests (liens S104–S108).
+
+Hors bancs : `npx vite build` = 140 (UTC et Berlin, sur l'état final) assets ; eslint 0 ; aucun lookbehind dans src ; `--maxWorkers=1`, lourds sous `flock /tmp/banc.lock`.
+
+### Écarts écrits (prouvés par banc, détaillés dans `docs/schalter/netz-signale-server-plan-1204.md`)
+
+- **S57, sans Stamm (D19)** : quatre écarts, E1 à E4 (banc ③b). Il y a égalité stricte quand chaque maId des cases est au Stamm et qu'aucune case « Auto » occupée n'est sans maId.
+  - E1 : une case « Auto » sans maId, dont le nom est au Stamm.
+  - E2 : un maId absent du Stamm (le navigateur dit « unbekannt », le serveur juge).
+  - E3 : des jours réunis par le nom.
+  - E4 : le permis d'un inconnu.
+  - Navigateur UTC : `bis T23:59:59` lu le lendemain à Berlin. Le serveur juge à Berlin.
+- **S90, sans Stamm** : seul le verdict « andere_baustelle » est jugé au serveur. « Kein Bett » mesure depuis l'adresse du domicile, qui est au Stamm : il reste au navigateur (banc ③b).
+- **S22 (D19-2)** : banc dédié `t15bis-s22-offene-woche-pglite`. Si la semaine ouverte au navigateur est la précédente ou la suivante, le serveur rend la semaine du jour et aucune Schicht n'est commune avec l'écran. C'est un écart écrit. Il y a égalité quand semaine ouverte = semaine du jour.
+- **S70** : un covoiturage sans id (clé « chantier|jour ») n'a pas d'objet. Il n'est pas rendu.
+- **S80 (D25)** :
+  - (b) `materialEngpass` (plan × stock, material/logic.js:3011) n'est pas lu au serveur. Il reste au navigateur (banc ③b : le plan ne change rien aux faits).
+  - **Changement d'état** (banc ②b et `t15bis-draht`) : quand l'état de propriété change (ex. eigentum_ungemessen → fremd), le navigateur garde la même clé et change de texte. Le serveur, lui, rend un objet neuf, que le dossier ouvert ne reconnaît pas (`netzLauf.js#laeuft`) : **seconde proposition S108, risque de double sonnerie sous T3 → M10**.
+  - Un signalement sans id n'a pas d'objet lisible : sa clé `sid#article` contient « # ».
+  - Le tri des remises (localeCompare / octets) est le même pour des `ts` ISO de même forme.
+
+### S15 — reste (pas de code)
+
+Le juge du navigateur (`datencenter/deckungLage.js#personenDeckungsLage`, appelé par `pflichtVorEinsatzFuerSchale`) dépend de trois choses :
+- (1) **le Stamm** pour trouver la personne de chaque vacation (`personVon`, deckungLage.js:110) : sans `mitarbeiter`, la lage n'est pas mesurée (l.165) ;
+- (2) les fonctions par défaut de la personne (`funktionenVon(ma, …)`, l.142) et le régime documentaire `dokumentRegel(stammdaten)` (l.170) ;
+- (3) le moteur `lib/dokument/*` (~18 000 lignes : `leseDatencenter`, `deckungAusLesung`, `katalogAusHaus`).
+
+Sous D19 (aucune lecture du Stamm, même id + nom), le serveur ne jugerait aucune vacation : un port serait vide. Je ne l'ai pas écrit. Il faut d'abord la réponse de M3 à la question 1 ci-dessous, étendue à `mitarbeiter[].funktionen` et `dokumentRegel`. Ensuite, un lot dédié au moteur `lib/dokument`.
+
+### Questions
+
+1. **M3** (D19) : lecture de `app:stammdaten` limitée à `mitarbeiter[].id` et `mitarbeiter[].name` pour S57, S90 et S15 : accordée ?
+   - Juges : S57 `src/modules/fuhrpark/planBedarf.js:132` ; S15 `src/modules/datencenter/deckungLage.js:110` (personVon).
+   - S15 demande en plus `mitarbeiter[].funktionen` (l.142) et `dokumentRegel` (l.170).
+2. **M3** : lecture de `stammdaten.mitarbeiter[].start` (adresse du domicile) pour le verdict S90 « fehlt » (`src/legacy/App.jsx:4442` → `src/modules/unterkunft/logic.js:1407` maBedarfStufe) : accordée, ou ce verdict reste au navigateur ?
+3. **M10** (D25) : S80, changement d'état → objet neuf → seconde proposition (risque de double sonnerie sous T3). Deux voies :
+   - garder `<état>.<id>` et accepter l'écart ;
+   - ou faire reconnaître le dossier par l'id seul. `netzLauf.js#laeuft` comparerait alors la partie après le premier point pour `plan:material_nicht_bereit`. Diff de quelques lignes, fichier de l'intégration.
+4. **M10/M3** : S16 et S26 restent comme écrit au §7 (rien de neuf).
+
+### Décision 60 — diff proposé (pas de code ; pose par A16c ou M3, D16)
+
+Constat :
+- S54 (navigateur) ouvre son dossier `fuehrerschein_kontrolle` avec l'objet `fs|<maId>` (`lib/vorschau/fuhrpark.js:85`), dont la clé est `fs_<maId>`.
+- S103 (serveur) ouvre le sien avec l'objet `<maId>.<AAAAMMJJ>`, dont la clé est `<maId>_<AAAAMMJJ>`.
+- `laeuft` ne les rapproche pas : on obtient deux dossiers pour un même permis.
+
+Proposition : une seule clé de permis, `fs|<maId>`, sous la clé `fuhrpark:fuehrerschein_d2_1204` (AUS = hier).
+```diff
+--- src/modules/tagesbericht/netzVorschlaege.js (l.129, startAnlass)
+ export function startAnlass(v) {
+   const a = txt(v && v.anlass);
++  // décision 60 : le permis S103 ouvre son dossier sous la clé de S54 (« fs|<maId> »), clé AN seulement
++  if (faktTyp(v) === T15_FAKT && t15Draht("S103", netzT15Schalter())) {
++    const m = /^([A-Za-z0-9_.-]{1,71})\.\d{8}$/.exec(objektVon(v)); if (m) return `fs|${m[1]}`;
++  }
+   return kennungAus(a).length < KENNUNG_MAX ? a : objektVon(v);
+ }
+--- src/lib/zwilling/netzLauf.js (l.274, laeuft ; l.286 appel)
+-      if (p.tun === "starten" && laeuft(p.ablauf, p.anlass, f.objekt)) continue;
++      const ob60 = permisAn && f.typ === "fuehrerschein:laeuft_ab" ? permisSchluessel(f.objekt) : f.objekt;   // décision 60 : « <maId>.<AAAAMMJJ> » → « fs|<maId> »
++      if (p.tun === "starten" && (laeuft(p.ablauf, p.anlass, f.objekt) || laeuft(p.ablauf, "", ob60))) continue;
+```
+- `permisSchluessel(o)` renvoie `fs|<maId>` pour la forme `<maId>.<AAAAMMJJ>`, sinon `o`.
+- `permisAn` est la même clé lue par l'appelant (edge et app).
+- Le second « Ja », de S54 ou de S103, retrouve alors le dossier ouvert, qui a la clé `fs_<maId>`.
+- Banc à poser avec : S103 puis S54 sur le même maId → un seul « starten » ; clé AUS → les deux comme hier.
+- Fichiers de l'intégration (`netzVorschlaege.js`, `netzLauf.js`) : **pas posé ici**.
+- Le type du fait S103 est `T15_FAKT` = `fuehrerschein:laeuft_ab` (drahtT15.js:31).
