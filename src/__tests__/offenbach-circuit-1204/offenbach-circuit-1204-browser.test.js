@@ -97,17 +97,23 @@ for (const b of BREITEN) {
       expect(s.zellWert, "cellule corrigée enregistrée").toBe(true);
       expect(s.nach.lnNummer, "numéro gardé").toBe(s.vor.lnNummer);
     });
-    it("③ Freigabe (« Zur Unterschrift freigeben », confirmée) : décision sur la version, PDF figé, LN libéré pour l'envoi", () => {
+    it("③ règle d'or (OF-1, bueroFreigabeRefus) : la Freigabe d'un LN Büro est refusée tant que le bureau n'a pas signé", () => {
+      const s = st(b, "3-freigabe-vor-unterschrift");
+      expect(s.ok, JSON.stringify(s)).toBe(true);
+      expect(s.unterschriftenVor || (s.ln && s.ln.unterschriften) || [], "pas encore signé").not.toContain("ln_management");
+      const libere = !!(s.lnMail && s.lnMail.freigegeben) || (s.entscheidungen || []).some((e) => e.art === "freigabe");
+      expect(libere, `Freigabe acceptée sans signature : ${JSON.stringify({ ln: s.ln, entscheidungen: s.entscheidungen, lnMail: s.lnMail, refus: s.refus, meldungen: s.meldungen })}`).toBe(false);
+    });
+    it("③ signature bureau sur le pad (zone LN-Management)", () => {
+      const s = st(b, "3-unterschrift-pad");
+      expect(s.ok, JSON.stringify(s)).toBe(true);
+      expect(s.signiert, JSON.stringify(s)).toBe(true);
+    });
+    it("③ Freigabe après la signature : décision freigabe sur la version, PDF figé, LN libéré pour l'envoi", () => {
       const s = st(b, "3-freigabe");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.letzte && s.letzte.art, JSON.stringify(s.entscheidungen)).toBe("freigabe");
       expect(s.letzte && s.letzte.dateiId, "PDF figé de la Freigabe").toBeTruthy();
-      expect(s.lnMail && s.lnMail.freigegeben, JSON.stringify(s.lnMail)).toBe(true);
-    });
-    it("③ signature bureau sur le pad (zone LN-Management), le LN reste libéré", () => {
-      const s = st(b, "3-unterschrift-pad");
-      expect(s.ok, JSON.stringify(s)).toBe(true);
-      expect(s.signiert, JSON.stringify(s)).toBe(true);
       expect(s.lnMail && s.lnMail.freigegeben, JSON.stringify(s.lnMail)).toBe(true);
     });
     it("③ numéro F-AAAA-NNNN à l'écran et dans le PDF libéré", () => {
@@ -163,7 +169,7 @@ for (const b of BREITEN) {
       expect(a.ok, JSON.stringify(a)).toBe(true);
       expect(!!(a.erwaehnt || d.verlaufErwaehnt), JSON.stringify({ app: a.auszug, ln: d.verlauf })).toBe(true);
     });
-    it("⑥ Nachtrag-Tracker et LV & Lose : case Nachtrag-Modell, vues du modèle, 17 positions", () => {
+    it("⑥ Nachtrag-Tracker et LV & Lose : case Nachtrag-Modell, vues du modèle, 3 positions témoins du LV", () => {
       const s = st(b, "5-lv-lose");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.gespeichert, "case enregistrée").toBe(true);

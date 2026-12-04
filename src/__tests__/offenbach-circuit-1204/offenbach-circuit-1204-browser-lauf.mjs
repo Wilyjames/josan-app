@@ -121,7 +121,7 @@ const alleDoks = async () => { const d = (await w.kvLesen("state:dokumente")) ||
 const bueroLns = async () => (await alleDoks()).filter((x) => x && String(x.vorlage || "").startsWith("LNW") && PROJEKTE.some((p) => x.lnProjekt === projektId(p.pnr)));
 /** La DERNIÈRE version (tête de chaîne) du LN d'un projet. */
 const lnVon = async (b) => { const l = (await bueroLns()).filter((x) => x.lnProjekt === projektId(P[b].pnr)); const k = new Set(l.map((x) => x.vorgaenger).filter(Boolean)); return l.filter((x) => !k.has(x.id)).sort((a, c) => (c.version || 0) - (a.version || 0))[0] || null; };
-const kurz = (x) => (x ? { id: x.id, version: x.version, vorlage: x.vorlage, lnNummer: x.lnNummer || null, zeitraum: x.zeitraum && x.zeitraum.label, unterschriften: (x.unterschriften || []).map((u) => u.zone), freigabe: (x.entscheidungen || []).filter((e) => /freigabe/.test(e.art || e.typ || "")).map((e) => e.art || e.typ) } : null);
+const kurz = (x) => (x ? { id: x.id, version: x.version, vorlage: x.vorlage, lnNummer: x.lnNummer || null, variante: x.variante || null, lnProjekt: x.lnProjekt || null, zeitraum: x.zeitraum && x.zeitraum.label, unterschriften: (x.unterschriften || []).map((u) => u.zone), freigabe: (x.entscheidungen || []).filter((e) => /freigabe/.test(e.art || e.typ || "")).map((e) => e.art || e.typ) } : null);
 
 /** Le menu se dessine après la connexion : attendre l'entrée voulue (20 s au plus), puis cliquer. */
 async function menue(page, id) {
@@ -302,21 +302,25 @@ await schritt("3-korrektur", async () => {
   return { zelle: ziel, vor, nach: kurz(nach), zellWert, refus };
 });
 const entsch = (ln) => ((ln && ln.entscheidungen) || []).map((e) => ({ art: e.art || e.typ || null, version: e.version ?? null, dateiId: (e.nachher && e.nachher.dateiId) || null }));
-// L'app : « Zur Unterschrift freigeben » (confirmé par « Jetzt freigeben ») vient AVANT les signatures ; il fige le PDF.
-await schritt("3-freigabe", async () => {
+// La règle d'or (OF-1, projektBuero.js#bueroFreigabeRefus, clé ln:projekt_buero_1203 AN) : un LN Büro ne se libère
+// qu'APRÈS la signature du bureau. On ESSAIE la Freigabe avant de signer (« Zur Unterschrift freigeben » → « Jetzt
+// freigeben ») et on relève ce que l'app en fait ; puis signature au pad ; puis la Freigabe (si elle n'est pas déjà là).
+async function freigabeVersuch(name) {
   const knopf = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
-  if (!knopf.da) throw new Error("bouton « Zur Unterschrift freigeben » absent");
-  if (knopf.disabled) throw new Error("Freigabe grisée : " + knopf.title);
+  const vor = await lnVon("F");
+  if (!knopf.da || knopf.disabled) return { knopf, ln: kurz(vor), entscheidungen: entsch(vor) };
   const f = await freigebenMitBestaetigung(s.page);
   const refus = await text(s.page, '[data-anker="dokument.refus"]');
   const ln = await lnVon("F");
   const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
-  await bild(s.page, "06-freigabe");
+  await bild(s.page, name);
+  const meld = await meldungen(s.page);
   await dialogeSchliessen(s.page);
   const e = entsch(ln); const letzte = e[e.length - 1] || null;
   const sql = await w.sqlLesen("select dok_id, version, nummer, freigegeben, datei_id from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
-  return { knopf, ...f, refus, meldungen: await meldungen(s.page), ln: kurz(ln), entscheidungen: e, letzte, badge, lnMail: sql[0] || null };
-});
+  return { knopf, ...f, refus, meldungen: meld, ln: kurz(ln), unterschriftenVor: kurz(vor).unterschriften, entscheidungen: e, letzte, badge, lnMail: sql[0] || null };
+}
+await schritt("3-freigabe-vor-unterschrift", () => freigabeVersuch("06-freigabe-vor-unterschrift"));
 await schritt("3-unterschrift-pad", async () => {
   const zone = '[data-anker="dokument.unterschrift-zone"][data-zone="ln_management"]';
   if (!(await s.page.$(zone))) throw new Error("zone ln_management absente");
@@ -339,6 +343,12 @@ await schritt("3-unterschrift-pad", async () => {
   return { fehler, zoneText: (zoneText || "").slice(0, 200), ln: kurz(ln), entscheidungen: entsch(ln), badge, lnMail: sql[0] || null,
     signiert: !!(ln && (ln.unterschriften || []).some((u) => u.zone === "ln_management")) };
 });
+await schritt("3-freigabe", async () => {
+  const ln = await lnVon("F");
+  const sql = await w.sqlLesen("select freigegeben from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
+  if (sql[0] && sql[0].freigegeben) { const e = entsch(ln); return { schon: true, ln: kurz(ln), entscheidungen: e, letzte: e[e.length - 1] || null, lnMail: sql[0] }; }
+  return { schon: false, ...(await freigabeVersuch("08-freigabe")) };
+});
 await schritt("3-nummer-pdf", async () => {
   const ln = await lnVon("F");
   const nr = ln && ln.lnNummer;
@@ -357,7 +367,7 @@ await schritt("3-nummer-pdf", async () => {
         korrektur: flach.includes("Korrektur Banc C2") }; }
   }
   let ansicht = null;
-  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
+  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08b-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
   const imSchirm = nr ? ((await text(s.page, '[data-anker="dokument.schirm"]')) || "").includes(nr) : false;
   return { nummer: nr || null, format: !!(nr && /^[FKLM]-\d{4}-\d{4}$/.test(nr)), jahr: nr ? nr.slice(2, 6) : null, imSchirm, dateiId, pdf, ansicht };
 });
