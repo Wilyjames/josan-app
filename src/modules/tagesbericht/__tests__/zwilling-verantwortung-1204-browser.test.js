@@ -27,9 +27,12 @@ beforeAll(async () => {
     server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
   await server.listen();
   basis = "http://127.0.0.1:" + server.httpServer.address().port;
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: ["--no-sandbox", "--disable-dev-shm-usage"] });   // comme les bancs Chromium de la maison
   if (BILDER) fs.mkdirSync(BILDER, { recursive: true });
 }, 120000);
+// mise en route : la première page paie la transformation à froid de vite (sous une file chargée, le 1er test cassait à 390) ;
+// on l'ouvre une fois, sans rien mesurer, avant les quatre tests
+beforeAll(async () => { const p = await oeffnen(390, "0"); await p.close(); }, 240000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
 const rufe = (page) => page.evaluate(() => window.__rufe.map((x) => (Array.isArray(x) ? x[0] : x)));
