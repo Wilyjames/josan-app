@@ -56,3 +56,7 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 40. Lot « T12-bis » APRÈS l'intégration 5, clé AUS : état d'une étape de chaîne = fait serveur (schritt_ende pour les 11 étapes fusionnées) ; l'étape du dossier se ferme quand l'étape de chaîne se termine ; geste Leitung « als erledigt eintragen », versionné et annulable.
 41. Libellés décidés et lisibles pour les chaînes (ex. « TÜV-Erneuerung »), liste dans la fiche : dans T12-bis.
 42. Chaîne abwesenheit partie d'une Glocke affichée « läuft ohne Kette » : acceptable pour cette pose.
+
+## G1-bis (A2, m10/a-g1bis-1204 @0a43c1f225 ; rapport A/g1bis.md)
+43. Banc ③ (mesure, CPU ×4) : la norme est le passage SEUL sur la machine (banc.sh --seul) — le ralenti CPU ×4 simule l'appareil lent de l'utilisateur, la contention d'autres bancs n'est pas une situation réelle. Vert en --seul UTC+Berlin = exigence remplie (condition 6 de M3), borne 50 ms intacte. M3 peut exiger plus au GO.
+44. Greffe historie/summieren/vorbereitenFeinSchritte (reglerSimulation*.js, exclusivité A13) : faite par A1 à l'intégration en un commit si le merge-tree est propre, sinon lot ultérieur ; source f20ec4792b conservée sur origin.
