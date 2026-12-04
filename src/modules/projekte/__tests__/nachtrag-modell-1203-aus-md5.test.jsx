@@ -2,7 +2,7 @@
 // projekte:nachtrag_modell_1203 ÉTEINTE ; Tracker éteint puis allumé ; projet avec et sans le drapeau ; chaque onglet,
 // le NT-Antrag ouvert, le registre T51) a été joué sur la PROD @75379f8d45 : son empreinte y est gelée (BASE).
 // Données inventées (fixtures/t51-vier-lose.js). Pour regénérer BASE : M11_MD5_AUSGABE=1, sur la prod.
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createHash } from "node:crypto";
 let TRACKER = false;
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => (k === "projekte:nachtrag_tracker" ? TRACKER : false) }));
@@ -62,7 +62,10 @@ const BASE = {
   "lv t=true f=true antrag": "9773830e49f56c2fbce240306983dbd1",
   "register t=true f=true": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
 };
-beforeEach(() => queryClient.clear());
+// Horloge figée au jour où BASE fut gelé (03.12.2026) : le rendu « antrag » porte la date du jour — sans elle, le banc
+// rougit chaque nouveau jour sans qu'aucun octet de code ne change (constaté le 04.12 : prod @e379d421f4 et branche identiques 36/36).
+beforeEach(() => { queryClient.clear(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-03T12:00:00+01:00")); });
+afterEach(() => vi.useRealTimers());
 describe("AUS : paires md5 prod ↔ branche", () => {
   it(`${FAELLE.length} rendus`, async () => {
     const ist = {};
