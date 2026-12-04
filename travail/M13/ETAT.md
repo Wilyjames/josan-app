@@ -134,3 +134,8 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - Périmètre M13 (cahier) : module LN, onglets Zu prüfen, Fehlend, Abrechnung, Woche, Archiv ; écran RE setzen / Rechnungen / Tankbelege. La barre d'onglets sombre reste à M9.
 - Ceci lève, pour ce périmètre seulement et sur ordre de M3, l'interdit initial « ne touche pas src/modules/ln/* ». Présentation seulement : aucun calcul, donnée, droit ni texte métier (sauf règle 8).
 - Branche m13/ln-format-1204 depuis origin/m3/train14-1204 @5a569445de.
+
+## 04.12 — format LN livré (en attente du rejeu complet des bancs LN)
+- Branche m13/ln-format-1204 @8e4b20ddad (depuis origin/m3/train14-1204 @5a569445de), 4 commits : JSX (icônes, règle 8, puce Quelle) + aide des bancs M9 ; CSS ; bancs ; générateurs.
+- Décision M3 (a) appliquée sans reprendre d'empreinte : _ln-format-m13.js défait le format par paires exactes avant les reconstructions de M9.
+- Captures et tableau : travail/M13/captures-format-1204/ (vorher/ 28, nachher/ 28, TABLEAU.md).
