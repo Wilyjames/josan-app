@@ -95,6 +95,10 @@ describe("② la simulation (pure)", () => {
     // la fonction Lohn ne bouge jamais
     expect(s.funktionen.map((f) => f.id)).not.toContain("personal_lohn");
     expect(s.funktionen.find((f) => f.id === "einsatzleitung")).toMatchObject({ vorher: 38, nachher: 27 });
+    // le réseau (repris de a611b3562d, mêmes nombres que l'analyse et que l'ancien conteneur) : 72 signaux, 839 étapes planifiées
+    expect(s.netz.vorher).toMatchObject({ signale: 72, geplant: 839, el_last: 141, el_ausfall_blockiert: 63, el_2wochen_wartend: 58 });
+    expect(s.netz.nachher).toMatchObject({ signale: 72, geplant: 839, el_last: 84, el_ausfall_blockiert: 44, el_2wochen_wartend: 37 });
+    expect(s.ergebnis).toMatchObject({ el_last: [141, 84], el_ausfall_blockiert: [63, 44], el_2wochen_wartend: [58, 37] });
     // rien choisi / modèles absents
     expect(verteilungSimulation({ lesung: l, auswahl: [], modelle: MODELLE }).satz).toBe(T.nichts);
     const ohne = verteilungSimulation({ lesung: l, auswahl: alle, modelle: [] });
@@ -130,6 +134,7 @@ describe("③ la carte", () => {
     geste(r, "durchspielen").props.onClick(); r = zeichnen(m.el);
     expect(rufe(p)).toBe(vor);
     expect(r.text(attr(r, "data-verteilung-satz")[0])).toContain("Einsatzleitung: 38 → 27 Schritte.");
+    expect(r.text(attr(r, "data-verteilung-netz")[0])).toContain("141 → 84");
     // décocher une ligne : la simulation tombe, il faut rejouer
     const box = (id) => attr(r, "data-verteilung-zeile", id)[0].kinder.find((k) => k.tag === "label").kinder.find((k) => k.tag === "input");
     box("vertretung:qm").props.onChange(); r = zeichnen(m.el);
