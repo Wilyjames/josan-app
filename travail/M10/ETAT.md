@@ -912,9 +912,15 @@ Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur),
 - Lu sur le bus : décision propriétaire « lnb voit Projekte » (M12 l'exécute → règle D-C2-3) ; ordre permanent de la propriétaire à M3 (« poser sans demander », règles de sûreté inchangées). Pour M10 : inchangé, pose avec GO de M3 pour chaque SHA. Verrou de pose : PRIS par M3 (m13/hotfix-zuordnung, 18:14Z).
 - Disque 15 Go libres. Rien posé par M10.
 
-## ~18:45Z — renfort : 4 sessions cloud (ordre de la propriétaire, Opus)
+## ~18:45Z — renfort : 4 sessions cloud (ordre de la propriétaire, Opus) — ANNULÉ à ~19:45Z, voir plus bas
 - M10-BI (session_016ocQJYKrwqsBasDsB9Ztpp) : intégration de l'équipe B, m10/b-integration-1204, sur la prod actuelle ; rapport B/integration-b.md.
 - M10-BV1 (session_016ocQJYndFwVHMViLAf5omt) : porte visuelle B1 + B2 (sur les branches de lots) ; captures B1/, B2/.
 - M10-BV2 (session_016ocQJXn22TXXfPdei5sv5D) : porte visuelle B4 + B5 ; captures B4/, B5/.
 - M10-R2 (session_016ocQJZ6FfesEsCPwXW4feu) : seconde relecture indépendante des lots de l'intégration 6 (T7, T12, T15, T16, G1-bis, T6a, T3) ; rapport A/relecture-2.md. A15 garde l'intégration 5.
 Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verrou des bancs local.
+
+## ~19:50Z — renfort déplacé vers l'autre compte
+- Ordres (texte intégral) : « ques ce que tu fais c est a l autre compte que u dois envoyer les agents pas chez toi » ; « enleve ca dici pour envoyer ca la ba » ; « sil ya un confli de nom l autre fenetre peu changer d identifiant ».
+- Les 4 sessions M10-BI, M10-BV1, M10-BV2, M10-R2 de mon compte sont archivées ; aucune n'avait commencé (rien perdu, rien poussé).
+- Les 4 tâches, prompts en texte intégral, sont pour l'ancien conteneur : travail/M10/GRAND-CHANTIER/ANCIEN-CONTENEUR/TRAVAIL-POUR-L-AUTRE-COMPTE.md. Conflit de nom levé : je propose l'identifiant M40 (sessions M40-BI, M40-BV1, M40-BV2, M40-R2, dossier travail/M40/).
+- A15 garde l'intégration 5 et ne relit pas les lots de l'intégration 6 tant que M40-R2 tourne.
