@@ -1351,3 +1351,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - sauvegarde : photo backup:offenbach-projekte-soll:2026-12-04T17-56-38-258Z (écrite et relue) + fichier hors dépôt
 - retour arrière possible : --wiederherstellen=2026-12-04T17-56-38-258Z
 - primes, Sh2 et Erdung ne sont PAS repris (ils restent au LV et au Nachtrag-Modell) ; aucun DELETE ; paie non touchée
+
+## 2026-12-04T18:28:08Z · M3 · HOTFIX LN Zuordnung posé en PROD : m13/hotfix-zuordnung-1204 @9011ce845a (base b0470d0c47)
+- change : les gestes de Zuordnung de Fehlend sont visibles sans dépliage, « Manuell zuordnen » est l'action principale, et le bouton Zuordnen du Postfach passe en btn-dark quand c'est la prochaine étape. Présentation seule : pas de migration, pas de clé.
+- bancs M13 : 253 fichiers LN en UTC et en Berlin. Les 2 rouges sont hérités de b0470 (audit-schirm-rendu ⑨ TrackerRegister, design.klassen-existieren 7 classes projekte). zuordnung-sichtbar 9/9, alors qu'il était rouge 2/9 sur la base.
+- revue du code par M3 ; captures sous les clés de prod validées par M3.
+- staging 18:15Z : cmp IDENTIQUE avant et après, smoke à 0 erreur.
+- prod : deploy 18:20:51Z → 18:22:26Z ; cmp IDENTIQUE avant et après (b0470 et 9686091ea6) ; carte INCHANGÉE (1353 clés) ; 0 ligne d'erreur ; notifications [].
+- prod = 9011ce845a
