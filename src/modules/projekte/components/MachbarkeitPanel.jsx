@@ -167,7 +167,7 @@ export default function MachbarkeitPanel({
               onChange={(e) => set({ preisProNachtEuro: e.target.value })} /></label>
           <div className="fakt mbk-tat">
             <button className={lauf ? "btn-ghost mbk-pruefen" : "btn-prim mbk-pruefen"} data-anker="machbarkeit.pruefen" onClick={pruefen}>
-              🧭 {lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
+              {secIkone("🧭")}{lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
           </div>
         </div>
 

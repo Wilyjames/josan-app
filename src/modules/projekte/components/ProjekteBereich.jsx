@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -675,7 +675,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               `.kf-lt-akt` : une seule gouttière, un seul retour à la ligne,
               plus trois marges en pixels qui ne s'accordaient pas (10 / 6 / 6). */}
           <div className="sec-act no-print"><div className="kf-lt-akt">
-          <button className="btn-ghost sm" onClick={projektPdf}>📄 {tt("PDF")}</button>
+          <button className="btn-ghost sm" onClick={projektPdf}><PjLinie name="doc" size={16} className="pj-ik" />{tt("PDF")}</button>
           {/* ============================================================
               13.08 · DÉFAUT n°123 — UN PROJET NE POUVAIT PAS ÊTRE SUPPRIMÉ.
 
@@ -691,21 +691,21 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               ============================================================ */}
           {darfProjekt && (!schalterAn("projekte:loeschen-nur-mit-nachtrag") || darfSchreiben) /* pd-05 (décision du propriétaire 12.11) : sous AN, supprimer demande aussi darf("nachtrag") — sinon demi-suppression (pj02) ; AUS = avant */ && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
-              onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
-          )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}>{projekt.archiviert ? "↩ " + tt("Aus dem Archiv holen") : "🗄 " + tt("Archivieren")}</button>}
+              onClick={projektLoeschen}><PjLinie name="kreuz" size={16} className="pj-ik" />{tt("Löschen")}</button>
+          )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}><PjLinie name={projekt.archiviert ? "zurueck" : "box"} size={16} className="pj-ik" />{projekt.archiviert ? tt("Aus dem Archiv holen") : tt("Archivieren")}</button>}
           <button className="btn-ghost sm" data-anker="projekte.zurueck" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
           </div></div>
         </div>
         <div className="sec-b">
           <div className="uk-fakten">
-            {projekt.kunde && <span>💼 {projekt.kunde}</span>}
-            {projekt.pnr && <span>📋 {tt("Projekt")}: {projekt.pnr}</span>}
-            {projekt.shareId && <span>{tt("🔗 Share-ID:")} {projekt.shareId}</span>}
-            {projekt.sap && <span>{tt("🗂 SAP:")} {projekt.sap}</span>}
+            {projekt.kunde && <span><PjLinie name="haus" size={14} className="pj-ik" />{projekt.kunde}</span>}
+            {projekt.pnr && <span><PjLinie name="liste" size={14} className="pj-ik" />{tt("Projekt")}: {projekt.pnr}</span>}
+            {projekt.shareId && <span><PjLinie name="link" size={14} className="pj-ik" />{tt("Share-ID:")} {projekt.shareId}</span>}
+            {projekt.sap && <span><PjLinie name="beleg" size={14} className="pj-ik" />{tt("SAP:")} {projekt.sap}</span>}
             {(projekt.anrs || []).length > 0 && <span>{tt("A-Nr:")} {projekt.anrs.join(", ")}</span>}
             {(projekt.zeitraum && (projekt.zeitraum.von || projekt.zeitraum.bis)) &&
               /* AUD-D14-009 (04.11.2026) : TT.MM.JJJJ, pas l'ISO du magasin. */
-              <span>📆 {projekt.zeitraum.von ? berlinDatum(projekt.zeitraum.von) : "…"} → {projekt.zeitraum.bis ? berlinDatum(projekt.zeitraum.bis) : "…"}</span>}
+              <span><PjLinie name="plan" size={14} className="pj-ik" />{projekt.zeitraum.von ? berlinDatum(projekt.zeitraum.von) : "…"} → {projekt.zeitraum.bis ? berlinDatum(projekt.zeitraum.bis) : "…"}</span>}
           </div>
           {/* Le budget en toutes lettres AVANT sa jauge : quatre cases —
               Budget · Soll · Ist · Abweichung — étiquette en petites

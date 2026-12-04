@@ -62,7 +62,14 @@ async function messen(width, theme, budget) {
     const reihe = document.querySelector(".mbk-funktionen > .mbk-funktion:last-of-type .kf-lt-akt");
     const felder = [...reihe.children].map(r);
     const plus = r(document.querySelector(".mbk-plus > button"));
-    return { box: r(box), txt: r(txt), feld: r(feld), tiles, hinweis: hinweis ? { r: r(hinweis), tile: r(budgetTile), text: hinweis.textContent } : null,
+    const kopf = document.querySelector("[data-anker='pm-projekt-archivieren']").closest("section");
+    const bildzeichen = [...kopf.querySelectorAll(".sec-h button, .uk-fakten > span")].map((e) => e.textContent).filter((t) => /\p{Extended_Pictographic}/u.test(t));
+    const bInp = document.querySelector(".pj-ln-buchst input"), bBtn = document.querySelector(".pj-ln-buchst button");
+    const bLbl = document.querySelector(".pj-ln-buchst > .pj-ln-feld");
+    const hilfe = document.querySelector(".pj-hilfe"), vorHilfe = hilfe && hilfe.previousElementSibling;
+    return { bildzeichen, buchst: { inp: r(bInp), btn: r(bBtn), lblUpper: getComputedStyle(bLbl).textTransform, vorschlag: !!document.querySelector(".pj-ln-buchst p.tb-hinweis") },
+      abstand: hilfe && vorHilfe ? r(hilfe).t - r(vorHilfe).b : null,
+      box: r(box), txt: r(txt), feld: r(feld), tiles, hinweis: hinweis ? { r: r(hinweis), tile: r(budgetTile), text: hinweis.textContent } : null,
       felder, plus, scroll: document.documentElement.scrollWidth, vw: window.innerWidth };
   });
   // le libellé est cliquable : un clic sur le texte arrive à la case (la valeur, elle, vient du magasin)
@@ -98,6 +105,15 @@ describe("HOTFIX 04.12 · le détail d'un projet est aligné (390 / 1280, clair 
       // Machbarkeit : même hauteur ; au bureau, le bouton sur la ligne des champs
       for (const f of m.felder) expect(Math.abs(f.h - m.plus.h), "même hauteur champ / bouton").toBeLessThanOrEqual(2);
       if (width >= 1024) for (const f of m.felder) expect(Math.abs(f.b - m.plus.b), "bouton sur la ligne des champs").toBeLessThanOrEqual(2);
+      // en-tête : icônes au trait, aucun emoji (règle 10)
+      expect(m.bildzeichen, "emoji dans l'en-tête").toEqual([]);
+      // LN-Buchstabe : libellé en capitales, champ 44 px, bouton sur la ligne de base, « Vorschlag » en aide
+      expect(m.buchst.lblUpper).toBe("uppercase");
+      expect(m.buchst.inp.h, "champ LN-Buchstabe 44 px").toBeGreaterThanOrEqual(44);
+      expect(Math.abs(m.buchst.inp.b - m.buchst.btn.b), "bouton sur la ligne de base du champ").toBeLessThanOrEqual(2);
+      expect(m.buchst.vorschlag, "Vorschlag en tb-hinweis").toBe(true);
+      // la ligne de marge est détachée de ce qui la précède
+      expect(m.abstand, "espace avant la ligne de marge").toBeGreaterThanOrEqual(8);
       // aucun débordement
       expect(m.scroll, "débordement horizontal").toBeLessThanOrEqual(m.vw);
       expect(fremd).toEqual([]);

@@ -25,7 +25,7 @@ _readFromFuerBank({ "ln:mail_ms_1203": "an", "ln:projekt_buero_1203": "an", "aut
 const q = new URLSearchParams(location.search);
 document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";
 const ohneBudget = q.get("budget") === "0";
-const P = { id: "p-muster", titel: "Projekt Muster", kunde: "Musterkunde", pnr: "P-0001", anrs: ["A-1001", "A-1002"], ln_modus: "infrago_buero",
+const P = { id: "p-muster", titel: "Projekt Muster", kunde: "Musterkunde", pnr: "P-0001", anrs: ["A-1001", "A-1002"], ln_modus: "infrago_buero", ort: "Kaiserlei",
   budget: ohneBudget ? {} : { gesamt: 25000 }, baustellen: [], zeitraum: { von: "2026-12-01", bis: "2027-03-31" } };
 queryClient.setQueryDefaults(PROJEKTE_QK, { staleTime: Infinity });
 queryClient.setQueryData(PROJEKTE_QK, { projekte: [P], nachtraege: [], kataloge: {} });
