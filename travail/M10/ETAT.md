@@ -852,3 +852,14 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 
 ## Archivage (ordre de la propriétaire)
 Sessions cloud archivées, toutes « unpushed_work: false », branche et rapport sur origin/bus : B1 (m10/b-plan-dispo-1204 @c9e5fd6d90, B/plan-dispo.md), B2 (m10/b-ln-rechnung-1204 @0778825ac8, B/ln-rechnung.md), B5 (m10/b-echtzeit-nav-1204 @de51775d0f, B/echtzeit-nav.md), et la session B4 « reprise » ouverte par erreur (rien écrit). Réversible (unarchive) si la relecture a une question. Restent ouvertes : B3 (en cours), B4 (attend 3 réponses de la propriétaire).
+
+## M10 — ancien conteneur (04.12 ~15:10Z) : 4 lots finis et poussés, plan de FUSION, ARRÊT de l'ancien conteneur
+Ordre de la propriétaire : fusionner les deux sessions, que rien ne se perde, puis arrêter l'ancien conteneur.
+- Poussés (propres, auteur M10, sans attribution) : **T14** `m10/zw-paie-schritt-stufe3-1204` @d2f917e5c6 · **G1-bis** `m10/zw-rejeu-global-2-1204` @f20ec4792b (③ CPU ×4 vert 5 fois, 0 tâche ≥ 50 ms, borne intacte) · **T1** `m10/zw-schritt-ende-1204` @2c68807f89 · **T16** `m10/zw-verteilung-1204` @a611b3562d.
+- Aucun des 4 n'est dans `m10/a-integration-5-1204` (les 7 lots plus anciens y sont déjà).
+- **Plan de fusion par paire pour A1 : `travail/M10/GRAND-CHANTIER/ANCIEN-CONTENEUR/FUSION.md`**, avec les 4 rapports complets dans le même dossier. En bref :
+  - T14 : base = ancien conteneur (fini) + greffes de A3. Pour T0-bis, modifier 200000 sur place plutôt que d'ajouter 200310.
+  - G1-bis : base = Worker de A2 + greffe du rendu `startTransition` et de la carte découpée (cause n° 2, que le Worker ne règle pas).
+  - T1 : base = A5 + une migration de greffe (`netz_schritt_erledigt`, 21 conditions de fin, `fakt_da` sur le corps T2).
+  - T16 : base = A4 (porte de l'Einstufung plus prudente) + vérification des bancs de l'ancien conteneur.
+- L'ancien conteneur n'ouvre plus rien et ne pousse plus de code. La session « grand chantier » est la seule M10 active.
