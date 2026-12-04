@@ -285,10 +285,11 @@ export function kanalFehler(r) {
   return { text: f || KANAL_TEXT.nicht_gespeichert, gesperrt: false, neuLaden: false };
 }
 const VERSION_ART = Object.freeze({ anwenden: "Übernommen", zurueck: "Zurückgesetzt" });
-/** L'historique (netz_signal_kanal_lesen().liste) en mots ; « Zurücksetzen » sur chaque version encore en vigueur. */
-export function kanalVersionZeilen(antwort) {
+/** L'historique (netz_signal_kanal_lesen().liste) en mots ; « Zurücksetzen » sur chaque version encore en vigueur.
+ *  `wort` (porte visuelle t6b) : le libellé du signal à l'écran ; défaut = hier. */
+export function kanalVersionZeilen(antwort, wort = signalWort) {
   const r = istObj(antwort) ? antwort : {};
   return liste(r.liste).map((v) => ({ version: v.version, art: VERSION_ART[v.art] || txt(v.art), zurueckAuf: v.zurueck_auf ?? null,
-    text: `${signalWort(txt(v.signal))}: ${kanalWorte(v.alt)} → ${kanalWorte(v.neu)}`, grund: txt(v.grund), am: txt(v.geaendert_am),
+    text: `${wort(txt(v.signal))}: ${kanalWorte(v.alt)} → ${kanalWorte(v.neu)}`, grund: txt(v.grund), am: txt(v.geaendert_am),
     von: v.von_ich ? "ich" : "Leitung", kannZurueck: v.gilt === true }));
 }

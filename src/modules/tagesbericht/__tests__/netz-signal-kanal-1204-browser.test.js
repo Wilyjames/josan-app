@@ -79,7 +79,13 @@ const messen = (sel = "[data-cockpit='signal-kanal']") => {
   const jf = getComputedStyle(probe).fontFamily; probe.remove();
   const fremd = [...new Set(mitText.map((e) => getComputedStyle(e).fontFamily).filter((x) => x !== jf))];
   const emoji = alle.some((e) => [...e.childNodes].some((n) => n.nodeType === 3 && /\p{Extended_Pictographic}/u.test(n.textContent)));
-  return { graisses, knopfGraisses, wo, jf, fremd, emoji, scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
+  // porte visuelle t6b (R2 §19 b, c) : l'indice d'ouverture = le chevron au trait de LinienIcon (son tracé, pas le repli « cockpit ») ;
+  // dans le récapitulatif simulé, la flèche seule sur sa ligne (sous l'avant, au-dessus de l'après)
+  const chev = c ? c.querySelector("[data-kanal-chevron] svg path") : null;
+  const chevron = chev ? { d: chev.getAttribute("d"), dreh: getComputedStyle(chev.closest("[data-kanal-chevron]")).transform } : null;
+  const satz = c ? c.querySelector("[data-kanal-aenderung]") : null;
+  const teile = satz ? [...satz.children].map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), oben: r.top, unten: r.bottom }; }) : [];
+  return { chevron, teile, graisses, knopfGraisses, wo, jf, fremd, emoji, scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
 };
 
 describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre", () => {
@@ -105,6 +111,9 @@ describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre
         if (m.knopfGraisses.length > 2) fehler.push(`${n}: boutons en ${m.knopfGraisses.length} graisses ${JSON.stringify(m.wo.knopf)}`);
         if (!m.jf || /^\s*"?(serif|Times)/i.test(m.jf) || m.fremd.length) fehler.push(`${n}: police hors maison ${JSON.stringify(m.fremd)} (jf=${m.jf})`);
         if (m.emoji) fehler.push(`${n}: emoji dans la carte`);
+        // R2 §19 a (M3 r3) : aucun id technique de signal en clair dans la carte (« glocke:… », « ereignis:… », « frist:… »)
+        if (/\b[a-z]+:[a-z][A-Za-z0-9_]/.test(m.text)) fehler.push(`${n}: id brut à l'écran ${JSON.stringify(m.text.match(/\b[a-z]+:[a-z][A-Za-z0-9_]*/g))}`);
+        if (!m.chevron || m.chevron.d !== "m9 6 6 6-6 6") fehler.push(`${n}: pas de chevron LinienIcon ${JSON.stringify(m.chevron)}`);
         if (BILDER) {
           // fenêtre assez haute pour la carte entière (une capture plus haute que la fenêtre laisse des zones non peintes)
           const el = await page.$("[data-cockpit='signal-kanal']");
@@ -121,6 +130,12 @@ describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre
       await page.click("[data-kanal-geste='oeffnen']");
       await page.waitForSelector("[data-kanal-form]", { timeout: 30000 });
       m = await pruefen("offen");
+      if (!m.chevron || m.chevron.dreh === "none") fehler.push(`${name}: chevron non tourné à l'ouverture`);
+      // la liste « Signal » : les libellés de la maison (GLOCKE_TEXT, puis lesbarerName), jamais l'id
+      await page.click("[data-kanal-wahl='signal']");
+      const liste = await page.$eval("[role='listbox']", (e) => e.innerText);
+      if (/\b[a-z]+:[a-z]/.test(liste) || !liste.includes("AU-Bescheinigung eingegangen") || !liste.includes("Beleg Eingang")) fehler.push(`${name}: liste Signal ${JSON.stringify(liste)}`);
+      await page.click("[role='listbox'] [data-wert='*']");
       const vor = m.rufe.length;
       expect(m.rufe.filter((r) => /netz_signal_kanal_lesen|netz_zwilling_verlauf/.test(r)).length, name).toBe(2);
       const waehle = async (feld, wert) => { await page.click(`[data-kanal-wahl='${feld}']`); await page.click(`[role='listbox'] [data-wert='${wert}']`); };
@@ -132,6 +147,8 @@ describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre
       m = await pruefen("simuliert");
       if (m.rufe.length !== vor) fehler.push(`${name}: Simulieren a appelé ${m.rufe.slice(vor).join(",")}`);
       expect(m.text, name).toContain("Ruhezeit 22:00–06:00");
+      const [vorher, pfeil, nachher] = m.teile;
+      if (!(m.teile.length === 3 && pfeil.t === "→" && pfeil.oben >= vorher.unten - 1 && nachher.oben >= pfeil.unten - 1)) fehler.push(`${name}: flèche du récapitulatif pas sur sa ligne ${JSON.stringify(m.teile)}`);
       await page.close();
     }
     expect(fehler).toEqual([]);

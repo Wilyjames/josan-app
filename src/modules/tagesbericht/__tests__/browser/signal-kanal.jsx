@@ -26,7 +26,7 @@ const KARTE_PROD = { ...KARTE_NETZ, "netz:cockpit_1202": "an", "zwilling:messung
 schalterLeserSetzen(() => ({ ...KARTE_PROD, "ui:entete_alle_1123": "an", "ui:entete_modell_1123": "an", "ln:struktur_1203": "an", "ui:zentrale_kopf": "an",
   "netz:signal_kanal_1204": "an" }));
 const pt = (n) => `pt_${String(n).padStart(12, "0")}`;
-const SIGS = ["glocke:krank_gemeldet", "frist:tuev_faellig", "ereignis:beleg_eingang"];
+const SIGS = ["glocke:au_eingegangen", "frist:tuev_faellig", "ereignis:beleg_eingang"];
 const AKT = ["starten", "weitergeben", "erinnern"];
 const t0 = Date.parse("2026-11-05T05:00:00Z");
 const VERLAUF = {

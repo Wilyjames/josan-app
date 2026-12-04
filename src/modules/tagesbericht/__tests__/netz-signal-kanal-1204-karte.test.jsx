@@ -172,3 +172,30 @@ describe("lot t6b · porte visuelle — la source de la carte", () => {
     expect(src).toContain('fontFamily: "var(--jf)"');
   });
 });
+
+describe("lot t6b · porte visuelle — libellés des signaux (R2 §19 a, M3 r3, D9) et indice d'ouverture (§19 b)", () => {
+  it("choix « Signal » et versions : GLOCKE_TEXT, puis lesbarerName ; aucune source → l'id tel quel, marqué ; la valeur reste l'id", async () => {
+    const verlauf = { ...VERLAUF, aktionen: [g("a1", "starten", "glocke:ma_absage", "2026-12-01T22:30:00Z"), g("a2", "erinnern", "frist:tuev_faellig", "2026-12-02T09:00:00Z"),
+      g("a3", "erinnern", "glocke:12", "2026-12-02T10:00:00Z")] };
+    const lesen = { ...LESEN, liste: [...LESEN.liste, { version: 2, art: "anwenden", signal: "glocke:ma_absage", alt: { kanal: "standard", ruhe: "standard" },
+      neu: { kanal: "digest", ruhe: "standard" }, zurueck_auf: null, grund: "zweite", von_ich: true, gilt: true }] };
+    const p = repos({ verlauf, lesen });
+    const { r } = await offen(p);
+    const opt = wahl(r, "signal").kinder.filter((k) => k.tag === "option");
+    expect(opt.map((k) => k.props.value)).toEqual(["*", "frist:tuev_faellig", "glocke:12", "glocke:ma_absage"]);
+    expect(opt.map((k) => r.text(k))).toEqual(["Alle Signale", "Tuev Faellig", "glocke:12", "Absage zu einer Schicht"]);
+    expect(opt.map((k) => k.props["data-kanal-roh"] !== undefined)).toEqual([false, false, true, false]);
+    const v = attr(r, "data-kanal-version", 2).map((k) => r.text(k)).join(" ");
+    expect(v).toContain("Absage zu einer Schicht: wie alle Signale");
+    expect(v).not.toContain("glocke:ma_absage");
+    expect(attr(r, "data-kanal-chevron").length).toBe(1);
+  });
+  it("la source : le chevron au trait de LinienIcon dans le titre, tourné à l'ouverture", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync(new URL("../components/SignalKanalKarte.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/<LinienIcon name="chevron"/);
+    expect(src).toMatch(/rotate\(90deg\)/);
+    const ic = fs.readFileSync(new URL("../../gemeinsam/LinienIcon.jsx", import.meta.url), "utf8");
+    expect(ic).toMatch(/^ {2}chevron: /m);
+  });
+});

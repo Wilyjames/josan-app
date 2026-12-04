@@ -13,15 +13,28 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { steuerungRepository } from "../netzVorschlaege.js";
+import { steuerungRepository, GLOCKE_TEXT } from "../netzVorschlaege.js";
+import { lesbarerName, EIN_ABLAUF } from "../netzCockpit.js";
 import { kanalRepository } from "../zwillingSignalKanal.js";
-import { kanalSignale, kanalZeile, kanalAenderung, kanalVergleich, kanalText, kanalZeilen, kanalFehler, kanalVersionZeilen, kanalWorte,
+import { kanalSignale, kanalZeile, kanalAenderung, kanalVergleich, kanalZeilen, kanalFehler, kanalVersionZeilen, kanalWorte,
   KANAL_TEXT as T, KANAL_WORT, KANAL_ALLE } from "../signalKanal.js";
 
 const GRUND_MIN = 3;
 const GRUND_MAX = 300;
 const STUNDEN = Array.from({ length: 24 }, (_, i) => i);
 const h2 = (n) => `${String(n).padStart(2, "0")}:00`;
+// porte visuelle t6b (M3 r3 ; D9) : un signal à l'écran par son libellé — GLOCKE_TEXT[typ] (« glocke:* »), sinon lesbarerName ;
+// aucune source lisible → l'id tel quel (rien d'inventé), marqué data-kanal-roh. La valeur envoyée reste l'id (option value).
+function signalName(s) {
+  if (s === KANAL_ALLE) return "alle Signale";
+  const i = s.indexOf(":");
+  const sorte = i < 0 ? "" : s.slice(0, i); const typ = i < 0 ? s : s.slice(i + 1);
+  const gl = sorte === "glocke" ? GLOCKE_TEXT[typ] : null;
+  if (gl) return gl.ereignis;
+  const n = lesbarerName(typ.split(":").join(" "));
+  return n === EIN_ABLAUF ? s : n;
+}
+const signalRoh = (s) => s !== KANAL_ALLE && signalName(s) === s;
 
 /** @param {{ verlaufRepo?, repo?, start? }} props — `start` (bancs) : { verlauf, kanaele } déjà lus, carte ouverte, aucune lecture. */
 export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, repo = kanalRepository, start = null } = {}) {
@@ -118,11 +131,11 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-kanal-feld={k}><span className="tb-feld-label" style={S.feldLabel}>{tt(label)}</span>{kind}</label>;
   const wahl = (k, value, optionen, onChange) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={value} onChange={onChange} data-kanal-wahl={k}>
-      {optionen.map((o) => <option key={o.id} value={o.id}>{tt(o.text)}</option>)}
+      {optionen.map((o) => <option key={o.id} value={o.id} data-kanal-roh={o.roh ? "" : undefined}>{tt(o.text)}</option>)}
     </JosanWahl>);
   const r = sim ? sim.r : null;
   const zeilen = r && !r.fehler ? kanalZeilen(r) : [];
-  const vZeilen = antwort ? kanalVersionZeilen(antwort) : [];
+  const vZeilen = antwort ? kanalVersionZeilen(antwort, signalName) : [];
   const g = antwort && antwort.grenzen ? antwort.grenzen : {};
   const grenzText = T.grenzen.replace("{e}", String(g.max_glocken_pro_empfaenger_tag ?? 3)).replace("{l}", String(g.max_glocken_pro_lauf ?? 10));
   const kanalOpt = [...(sig === KANAL_ALLE ? [] : [{ id: "standard", text: KANAL_WORT.standard }]),
@@ -134,7 +147,8 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   return (
     <div style={S.karte} data-cockpit="signal-kanal">
       <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-kanal-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
-        <span style={S.ikone} aria-hidden="true"><LinienIcon name="glocke" /></span><span style={{ minWidth: 0 }}>{tt(T.titel)}</span>
+        <span style={S.ikone} aria-hidden="true"><LinienIcon name="glocke" /></span><span style={{ minWidth: 0, flex: "1 1 auto" }}>{tt(T.titel)}</span>
+        <span style={{ ...S.ikone, transform: offen ? "rotate(90deg)" : "none" }} aria-hidden="true" data-kanal-chevron=""><LinienIcon name="chevron" size={18} /></span>
       </button>
       {offen ? <>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.was)}</p>
@@ -146,7 +160,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
         {antwort && !bereit ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kanal-digest="nicht-bereit">{tt(T.digest_nicht_bereit)}</p> : null}
         {antwort && verlauf && !gesperrt ? (
           <div style={S.raster} data-kanal-form="">
-            {feld("Signal", wahl("signal", sig, signale.map((s) => ({ id: s, text: s === KANAL_ALLE ? "Alle Signale" : s })), (e) => { setForm({ signal: e.target.value, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" }); setMeldung(null); }), "signal")}
+            {feld("Signal", wahl("signal", sig, signale.map((s) => ({ id: s, text: s === KANAL_ALLE ? "Alle Signale" : signalName(s), roh: signalRoh(s) })), (e) => { setForm({ signal: e.target.value, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" }); setMeldung(null); }), "signal")}
             {feld("Kanal", wahl("kanal", kanal, kanalOpt, (e) => setze("kanal", e.target.value)), "kanal")}
             {feld("Ruhezeit", wahl("ruhe", ruhe, ruheOpt, (e) => setze("ruhe", e.target.value)), "ruhe")}
             {ruhe === "fenster" ? feld("von", wahl("von", String(von), stdOpt, (e) => setze("von", e.target.value)), "von") : null}
@@ -162,7 +176,8 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
         </div>
         {r && !r.fehler ? (
           <div style={S.bereich} data-kanal-ergebnis="">
-            <p style={S.satz} data-kanal-aenderung="">{kanalText(sim.a)}</p>
+            <p style={S.satz} data-kanal-aenderung="">
+              <span>{`${signalName(sim.a.signal)}: ${kanalWorte(sim.a.alt)} `}</span><span>→</span><span>{` ${kanalWorte(sim.a.neu)}`}</span></p>
             <ul style={S.liste} data-kanal-zeilen="">{zeilen.map((z) => <li key={z.key} style={S.text} data-kanal-zeile={z.key}>{tt(z.text)}</li>)}</ul>
             {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kanal-hinweis="">{tt(h)}</p>)}
             <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.annahme)}</p>
@@ -206,7 +221,7 @@ const S = Object.freeze({
   raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: "var(--lh-eng)" },
+  satz: { display: "grid", gap: "var(--sp-1)", minWidth: 0, margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: "var(--lh-eng)" },
   stark: { fontWeight: "var(--fw-stark)" },
   feldLabel: { fontWeight: "inherit" },
   meldung: { fontWeight: "inherit" },
