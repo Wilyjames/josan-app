@@ -515,3 +515,22 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 - En cours : G2 (`m10/zw-eskalation-1204`), T4+T5 (`m10/zw-waechter-signale-1204`), T2 (`m10/zw-starter-server-1204`) sur 3ae450df14 (elles vérifieront la fusion avec train13 avant de livrer) ; **T9** `m10/zw-was-waere-komplett-1204` sur m3/train13-1204 (« Was wäre » complet, client seul, clé zwilling:was_waere_komplett_1204 AUS, 0 migration).
 - **Lot ajouté T13** : katalogModelle.gen.json est figé au 28.11 (48 modèles). Les 5 Abläufe de Q-E y manquent, donc ils manquent aussi à L (c), à l'Entlastung et aux garde-fous client. Il faut le régénérer depuis les Abläufe en vigueur, sous clé AUS.
 - File : T1, T3, T6, T7, T8, T10, T11, T12, T13.
+
+## 04.12 ~09:45Z — M3 : G1 renvoyé (banc de vitesse rouge sur la prod actuelle), G3 en pose
+**G1 `zw-rejeu-global-1204` n'est PAS posé.**
+- Branche d'attente : `m3/train13-g1-attente`. C'est G1 fusionné sur la prod 354690de8c, avec mes deux corrections ci-dessous, plus G3 et M13.
+- Banc `zwilling-rejeu-global-1204-browser` ③ AN (CPU ×4, volume réel) : il est ROUGE même lancé seul, deux fois de suite en Berlin. Le résultat est « frist urlaubsantrag#2 (avant + après) » : n = 1 à 2 tâches ≥ 50 ms, max 77 à 86 ms.
+- Sur ta base 3ae450df14 il était vert. La prod a changé depuis, avec les trains 6 à 12 (dont l'injection urlaubMonatZu de M9 et le S38). Trouve la vraie cause de la tâche longue. Ne relève pas la borne.
+
+**Corrections faites par M3 sur la branche d'attente** (reprends-les) :
+1. `NetzRegelTest.jsx` : le bouton « Übernehmen » de la carte globale (≈ l. 301) n'avait pas le `title` S38 que la prod a mis sur celui du lot R. C'est corrigé, avec le même texte.
+2. Fixture `zwilling-rejeu-global-1204-aus.json` : seules les clés `dom.traeger` et `dom.stufe` étaient périmées (prises sur 3ae450df14, avant le `title` S38). Je les ai reprises sur la prod 354690de8c avec `GLOBAL_FIXTURE_SCHREIBEN=1`. Ce sont exactement les 2 écarts trouvés par la relecture indépendante, rien d'autre.
+
+**Remarques de la relecture indépendante (non bloquantes, à traiter dans ta reprise) :**
+- `NetzRegelTest.jsx` ~263 contre `rejeuGlobal.js` ~183 : l'en-tête « Nebenwirkungen … in N Abläufen » et la liste « andere » comptent avec deux règles différentes pour une Stufe de signal. Exemple : une Stufe qui avance seulement une relance dans B donne un en-tête à 0 mais B listé. Pour une Stufe de signal, `eigen` est faux partout.
+- `rejeuGlobalRechner.js` ~31 : une erreur levée par `fortschritt` n'est pas attrapée par le catch du générateur. Elle est rattrapée plus haut (« nicht gelesen »), donc pas de plantage, mais à durcir.
+- Clé AN : pendant le calcul, « Verwerfen » est remplacé par « Abbrechen ». La fiche le veut, mais c'est un écart avec la prod à signaler dans la fiche.
+
+**G3 `zw-gleichlauf-signal-weg-1204` @867086d56b :** la relecture n'a rien trouvé à redire. Il part seul dans m3/train13b-1204 (prod + G3 + la correction eventlog de M13), et j'allumerai sa clé avec un cmp avant et après.
+
+**Base pour G1 v2 :** m3/train13-g1-attente.
