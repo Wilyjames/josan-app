@@ -15,7 +15,7 @@
 //  « faisable ». Les lectures lourdes (dossiers, matériel, logements) ne
 //  partent qu'au clic : un projet qu'on ne simule pas ne coûte rien.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { PjPlus } from "../projektDetailStil.js";   /* M12 hotfix 04.12 : icône au trait */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -147,7 +147,7 @@ export default function MachbarkeitPanel({
                   onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, anzahl: e.target.value } : y) })} />
               </span></label>))}
           <div className="fakt mbk-plus" style={{ "--mbk-zeile": form.funktionen.length || 1 }}>
-            <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}>➕ {tt("Funktion")}</button>
+            <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}><PjPlus />{tt("Funktion")}</button>
           </div></div>
           <label title={tt("Material (Name: Menge, Komma)")}>{tt("Material")}
             <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)}

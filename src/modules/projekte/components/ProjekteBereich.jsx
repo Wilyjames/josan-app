@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -689,11 +689,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le garde-fou est celui des Baustellen — le mot LÖSCHEN — plus
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
-          {darfProjekt && (!schalterAn("projekte:loeschen-nur-mit-nachtrag") || darfSchreiben) /* pd-05 (décision du propriétaire 12.11) : sous AN, supprimer demande aussi darf("nachtrag") — sinon demi-suppression (pj02) ; AUS = avant */ && (
+          <PjMehr>{darfProjekt && (!schalterAn("projekte:loeschen-nur-mit-nachtrag") || darfSchreiben) /* pd-05 (décision du propriétaire 12.11) : sous AN, supprimer demande aussi darf("nachtrag") — sinon demi-suppression (pj02) ; AUS = avant */ && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}><PjLinie name="kreuz" size={16} className="pj-ik" />{tt("Löschen")}</button>
-          )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}><PjLinie name={projekt.archiviert ? "zurueck" : "box"} size={16} className="pj-ik" />{projekt.archiviert ? tt("Aus dem Archiv holen") : tt("Archivieren")}</button>}
-          <button className="btn-ghost sm" data-anker="projekte.zurueck" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
+          )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}><PjLinie name={projekt.archiviert ? "zurueck" : "box"} size={16} className="pj-ik" />{projekt.archiviert ? tt("Aus dem Archiv holen") : tt("Archivieren")}</button>}</PjMehr>
+          <button className="btn-ghost sm" data-anker="projekte.zurueck" onClick={() => { setOffenId(null); setAufgeklappt(null); }}><PjLinie name="zurueck" size={16} className="pj-ik" />{tt("Alle Projekte")}</button>
           </div></div>
         </div>
         <div className="sec-b">
@@ -756,7 +756,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <div className="kf-item-z pj-abstand pj-hilfe">
                 {f.erloesFehlt
                   /* AUD-D14-003 (04.11.2026) : sans Erlös, une marge négative n'est pas un fait. */
-                  ? <span className="kf-chip grau" data-anker="projekte.marge.nicht-messbar">
+                  ? <span className="pa2-hinweis" data-anker="projekte.marge.nicht-messbar">
                     {tt("Marge nicht messbar — kein Erlös erfasst")}</span>
                   : <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
                     {tt("Restbudget")}: {euro(f.margeSicherCt / 100)}</span>}
@@ -765,7 +765,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
                 {f.ueberBudget && <span className="kf-chip rot">
                   {tt("Budget überschritten")}: {euro((f.kostenGesamtCt - f.rahmenCt) / 100)}</span>}
-                {f.hinweis && <span className="fns">{tt(f.hinweis)}</span>}
+                {f.hinweis && <span className="pa2-hinweis">{tt(f.hinweis)}</span>}
               </div>
             );
           })()}

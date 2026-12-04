@@ -65,9 +65,24 @@ async function messen(width, theme, budget) {
     const kopf = document.querySelector("[data-anker='pm-projekt-archivieren']").closest("section");
     const bildzeichen = [...kopf.querySelectorAll(".sec-h button, .uk-fakten > span")].map((e) => e.textContent).filter((t) => /\p{Extended_Pictographic}/u.test(t));
     const bInp = document.querySelector(".pj-ln-buchst input"), bBtn = document.querySelector(".pj-ln-buchst button");
-    const bLbl = document.querySelector(".pj-ln-buchst > .pj-ln-feld");
+    const bLbl = document.querySelector(".pj-ln-buchst > .pj-ln-feld > .lbl");
     const hilfe = document.querySelector(".pj-hilfe"), vorHilfe = hilfe && hilfe.previousElementSibling;
-    return { bildzeichen, buchst: { inp: r(bInp), btn: r(bBtn), lblUpper: getComputedStyle(bLbl).textTransform, vorschlag: !!document.querySelector(".pj-ln-buchst p.tb-hinweis") },
+    const zuKlein = [...document.querySelectorAll(".sec-act:has([data-anker='projekte.zurueck']) button, .mbk button, .pj-ln-buchst button, .pj-check")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44 - 0.5).map((e) => e.textContent.trim().slice(0, 30));
+    const kz = document.querySelector("[data-anker='projekte.kennzahlen']"), balken = kz.parentElement.querySelector(":scope > .kf-liste.pj-abstand");
+    const balkenIn = !balken || (r(balken).l >= r(kz).l - 1 && r(balken).r <= r(kz).r + 1);
+    const akt = [...document.querySelectorAll(".sec-act:has([data-anker='projekte.zurueck']) button")].filter((e) => e.offsetParent).map((e) => ({ t: e.textContent.trim(), top: Math.round(e.getBoundingClientRect().top) }));
+    const mbkB = document.querySelector("section.mbk .sec-b");
+    const mbkFelder = [...mbkB.querySelectorAll(".mbk-anfrage input.inp, .mbk-anfrage .jw.inp, .mbk-anfrage .datum-feld.inp")].filter((e) => e.offsetParent).map((e) => Math.round(e.getBoundingClientRect().height));
+    const mbkTexte = [...mbkB.querySelectorAll("*")].filter((e) => e.offsetParent && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+    const mbkGraisse = [...new Set(mbkTexte.map((e) => Math.round(Number(getComputedStyle(e).fontWeight) / 100) * 100))].sort();
+    const mbkRahmen = getComputedStyle(document.querySelector(".mbk-anfrage")).borderTopWidth;
+    const marge = document.querySelector("[data-anker='projekte.marge.nicht-messbar']");
+    const hilfeFormen = [...document.querySelectorAll(".pj-hilfe > :not(.kf-chip:not(.grau))")].map((e) => e.className);
+    const lblGroesse = getComputedStyle(document.querySelector(".pj-kennzahlen .lbl")).fontSize;
+    const lnZahl = document.querySelectorAll(".pj-ln-feld").length;
+    const lnLabels = [...document.querySelectorAll(".pj-ln-feld > .lbl")].map((e) => getComputedStyle(e).fontSize);
+    const lnHinweise = [...document.querySelectorAll(".pj-ln-form ~ p, .pj-ln-buchst p")].map((e) => e.className);
+    return { balkenIn, lnZahl, akt, mbkFelder, mbkGraisse, mbkRahmen, marge: marge ? marge.className : null, hilfeFormen, lblGroesse, lnLabels, lnHinweise, zuKlein, bildzeichen, buchst: { inp: r(bInp), btn: r(bBtn), lblUpper: getComputedStyle(bLbl).textTransform, vorschlag: !!document.querySelector(".pj-ln-buchst p.pa2-hinweis") },
       abstand: hilfe && vorHilfe ? r(hilfe).t - r(vorHilfe).b : null,
       box: r(box), txt: r(txt), feld: r(feld), tiles, hinweis: hinweis ? { r: r(hinweis), tile: r(budgetTile), text: hinweis.textContent } : null,
       felder, plus, scroll: document.documentElement.scrollWidth, vw: window.innerWidth };
@@ -76,6 +91,10 @@ async function messen(width, theme, budget) {
   await page.evaluate(() => { window.__klick = 0; document.querySelector(".pj-check > input").addEventListener("click", () => { window.__klick += 1; }); });
   await page.locator(".pj-check > span").click();
   m.geklickt = (await page.evaluate(() => window.__klick)) === 1;
+  if (width < 560) {
+    await page.locator(".pj-mehr-knopf").click();
+    m.mehr = await page.evaluate(() => [...document.querySelectorAll(".pj-mehr-inhalt > button")].filter((e) => e.offsetParent).map((e) => e.textContent.trim()));
+  }
   await page.close();
   return m;
 }
@@ -107,11 +126,29 @@ describe("HOTFIX 04.12 · le détail d'un projet est aligné (390 / 1280, clair 
       if (width >= 1024) for (const f of m.felder) expect(Math.abs(f.b - m.plus.b), "bouton sur la ligne des champs").toBeLessThanOrEqual(2);
       // en-tête : icônes au trait, aucun emoji (règle 10)
       expect(m.bildzeichen, "emoji dans l'en-tête").toEqual([]);
+      expect(m.zuKlein, "cibles < 44 px (en-tête, Machbarkeit, LN-Modus)").toEqual([]);
       // LN-Buchstabe : libellé en capitales, champ 44 px, bouton sur la ligne de base, « Vorschlag » en aide
       expect(m.buchst.lblUpper).toBe("uppercase");
       expect(m.buchst.inp.h, "champ LN-Buchstabe 44 px").toBeGreaterThanOrEqual(44);
       expect(Math.abs(m.buchst.inp.b - m.buchst.btn.b), "bouton sur la ligne de base du champ").toBeLessThanOrEqual(2);
-      expect(m.buchst.vorschlag, "Vorschlag en tb-hinweis").toBe(true);
+      expect(m.buchst.vorschlag, "Vorschlag en pa2-hinweis").toBe(true);
+      // en-tête (#4/#5) : les actions tiennent sur UNE ligne ; en 390 les secondaires passent dans « … »
+      expect(new Set(m.akt.map((a) => a.top)).size, `actions sur une ligne : ${JSON.stringify(m.akt)}`).toBe(1);
+      if (width < 560) {
+        expect(m.akt.map((a) => a.t)).toEqual(["PDF", "…", "Alle Projekte"]);
+        expect(m.mehr, "« … » ouvre Löschen et Archivieren").toEqual(["Löschen", "Archivieren"]);
+      } else expect(m.akt.map((a) => a.t)).toEqual(["PDF", "Löschen", "Archivieren", "Alle Projekte"]);
+      // Machbarkeit (#7/#8/#9) : champs à 44 px, 2 graisses au plus, pas de carte dans la carte
+      for (const hh of m.mbkFelder) expect(hh, `champ Machbarkeit ${m.mbkFelder.join(",")}`).toBe(44);
+      expect(m.mbkGraisse.length, `Machbarkeit : graisses ${m.mbkGraisse.join(",")}`).toBeLessThanOrEqual(2);
+      expect(m.mbkRahmen, "Machbarkeit : pas de cadre intérieur").toBe("0px");
+      // aide (#6, #13) : une seule forme (pa2-hinweis) ; libellés LN = .lbl de la maison
+      if (m.marge) expect(m.marge).toBe("pa2-hinweis");
+      for (const k of m.hilfeFormen) expect(["pa2-hinweis"], `forme d'aide : ${k}`).toContain(k);
+      expect(m.lnLabels.length, "chaque libellé LN porte .lbl").toBe(m.lnZahl);
+      for (const g of m.lnLabels) expect(g, "libellé LN = taille .lbl").toBe(m.lblGroesse);
+      for (const k of m.lnHinweise) expect(k, "aide LN-Modus").toBe("pa2-hinweis");
+      expect(m.balkenIn, "barre du budget dans la carte (bornes des tuiles)").toBe(true);
       // la ligne de marge est détachée de ce qui la précède
       expect(m.abstand, "espace avant la ligne de marge").toBeGreaterThanOrEqual(8);
       // aucun débordement
@@ -127,7 +164,7 @@ describe("HOTFIX 04.12 · LN-Versand (E-Mail) : une carte de la maison, 5 onglet
     it(`${width} px · ${theme}`, async () => {
       const page = await seite(width);
       await page.goto(`${basis}${SEITE}?theme=${theme}`);
-      await page.getByText("LN-Versand (E-Mail)").first().click({ timeout: 90000 });
+      await page.locator("section.zentrale .zentrale-glied").filter({ hasText: "LN-Versand" }).first().click({ timeout: 90000 });   // clés de prod : par la bande du Ressort
       await page.waitForSelector(".lnv .lnv-liste", { timeout: 60000 });
       for (const reiter of REITER) {
         await page.locator(".lnv .pa2-reit").filter({ hasText: reiter }).first().click();
@@ -138,7 +175,11 @@ describe("HOTFIX 04.12 · LN-Versand (E-Mail) : une carte de la maison, 5 onglet
           const karte = document.querySelector("section.sec.lnv"), koerper = karte.querySelector(".sec-b");
           const k = r(karte);
           const sichtbar = [...koerper.querySelectorAll("*")].filter((e) => e.offsetParent && r(e).width > 0 && e.tagName !== "STYLE");
-          const rand = sichtbar.filter((e) => e.matches("input,select,textarea,button,label,p,span,div.lnv-haupt"))
+          const nav = karte.querySelector("nav.lnv-reiter"), nb = r(nav);
+          const reiterTops = [...nav.children].map((e) => Math.round(r(e).top));
+          const an = r(nav.querySelector(".pa2-reit-an"));
+          const aktivSichtbar = an.left >= nb.left - 0.5 && an.right <= nb.right + 0.5;
+          const rand = sichtbar.filter((e) => !nav.contains(e) && e.matches("input,select,textarea,button,label,p,span,div.lnv-haupt"))
             .map((e) => r(e)).filter((b) => b.left < k.left + 12 - 0.5 || b.right > k.right - 12 + 0.5).length;
           const texte = sichtbar.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
           const graisse = [...new Set(texte.map((e) => Math.round(Number(getComputedStyle(e).fontWeight) / 100) * 100))].sort();
@@ -146,11 +187,17 @@ describe("HOTFIX 04.12 · LN-Versand (E-Mail) : une carte de la maison, 5 onglet
             const i = r(l.querySelector("input")); const t = document.createRange(); t.selectNodeContents(l); const tr = t.getBoundingClientRect();
             return Math.abs((i.top + i.height / 2) - (tr.top + tr.height / 2)); });
           return { reiterDs: !!karte.querySelector("nav.pa2-reiter .pa2-reit.pa2-reit-an"), feld: r(karte.querySelector(".lnv-b > .lnv-feld")).width,
+            klein: [...karte.querySelectorAll("button, label.lnv-check")].filter((e) => e.offsetParent && r(e).height < 44 - 0.5).map((e) => e.textContent.trim().slice(0, 30)),
+            reiterTops, aktivSichtbar, navRand: nb.left < k.left + 12 - 0.5 || nb.right > k.right - 12 + 0.5,
             rand, graisse, cases, scroll: document.documentElement.scrollWidth, vw: window.innerWidth };
         });
         expect(m.reiterDs, `${reiter} : onglets du design system`).toBe(true);
         expect(m.feld, `${reiter} : Geltungsbereich de largeur normale`).toBeLessThanOrEqual(width < 560 ? width : 340);
         expect(m.rand, `${reiter} : éléments qui touchent le bord de la carte`).toBe(0);
+        expect(new Set(m.reiterTops).size, `${reiter} : onglets sur UNE ligne`).toBe(1);
+        expect(m.aktivSichtbar, `${reiter} : onglet actif visible`).toBe(true);
+        expect(m.navRand, `${reiter} : barre d'onglets dans la carte`).toBe(false);
+        expect(m.klein, `${reiter} : cibles < 44 px`).toEqual([]);
         expect(m.graisse.length, `${reiter} : graisses ${m.graisse.join(",")}`).toBeLessThanOrEqual(2);
         for (const c of m.cases) expect(c, `${reiter} : case et libellé sur une ligne`).toBeLessThanOrEqual(4);
         expect(m.scroll, `${reiter} : débordement horizontal`).toBeLessThanOrEqual(m.vw);
@@ -158,5 +205,57 @@ describe("HOTFIX 04.12 · LN-Versand (E-Mail) : une carte de la maison, 5 onglet
       await page.close();
       expect(fremd).toEqual([]);
     }, 240000);
+  }
+});
+
+// Règle M3 (04.12, 13:17Z) : la scène tourne sous la CARTE DES CLÉS DE PROD (ui:entete_modell_1123, ui:entete_alle_1123,
+// ln:struktur_1203, ui:zentrale_kopf = an). Projekte n'a alors NI header.mod-kopf, NI anneau, NI tuiles de Bereiche :
+// la bande du Ressort (ZentraleBand) porte les Bereiche. Vérifié sur la liste, le détail ouvert et LN-Versand.
+describe("Clés de PROD : aucun entête de module ni anneau dans Projekte (390 / 1280)", () => {
+  const verboten = "header.mod-kopf, .mod-kopf, .mod-kopf-ring, nav.mod-bereiche, .mod-bereiche";
+  for (const width of [390, 1280]) {
+    it(`${width} px · liste, détail, LN-Versand`, async () => {
+      const page = await seite(width);
+      await page.goto(`${basis}${SEITE}?theme=light`);
+      await page.waitForSelector("section.zentrale", { timeout: 90000 });
+      const zaehle = () => page.evaluate((sel) => ({ verboten: document.querySelectorAll(sel).length, band: document.querySelectorAll("section.zentrale .zentrale-glied").length }), verboten);
+      const liste = await zaehle();
+      await page.getByText("Projekt Muster").first().click({ timeout: 90000 });
+      await page.waitForSelector("[data-anker='projekte.kennzahlen']", { timeout: 90000 });
+      const detail = await zaehle();
+      await page.locator("section.zentrale .zentrale-glied").filter({ hasText: "LN-Versand" }).first().click({ timeout: 90000 });
+      await page.waitForSelector(".lnv .lnv-liste", { timeout: 60000 });
+      const lnv = await zaehle();
+      await page.close();
+      for (const [wo, m] of [["liste", liste], ["détail", detail], ["LN-Versand", lnv]]) {
+        expect(m.verboten, `${wo} : header.mod-kopf / anneau / tuiles`).toBe(0);
+        expect(m.band, `${wo} : la bande du Ressort porte les Bereiche`).toBeGreaterThanOrEqual(2);
+      }
+      expect(fremd).toEqual([]);
+    }, 180000);
+  }
+});
+
+// Revue M3 int15 #23 : une erreur de chargement = boîte d'aide de la maison, texte métier, code technique en title seulement.
+describe("LN-Versand : erreur de chargement (390 / 1280, clair / sombre)", () => {
+  for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
+    it(`${width} px · ${theme}`, async () => {
+      const page = await seite(width);
+      await page.goto(`${basis}${SEITE}?theme=${theme}&fehler=1`);
+      await page.waitForSelector("section.zentrale", { timeout: 90000 });
+      await page.locator("section.zentrale .zentrale-glied").filter({ hasText: "LN-Versand" }).first().click({ timeout: 90000 });
+      await page.waitForSelector(".lnv .lnv-meldung", { timeout: 60000 });
+      if (process.env.CAPTURES) await page.screenshot({ path: path.join(process.env.CAPTURES, `ln-versand-fehler-${width}-${theme}.png`), fullPage: true });
+      const m = await page.evaluate(() => {
+        const b = document.querySelector(".lnv .lnv-meldung");
+        return { text: b.textContent, title: b.getAttribute("title") || "", rot: getComputedStyle(b).color, rahmen: getComputedStyle(b).borderTopWidth };
+      });
+      await page.close();
+      expect(m.text).toContain("Einstellungen konnten nicht geladen werden.");
+      expect(m.text).not.toMatch(/PGRST|\(\w+\d+\)/);
+      expect(m.title).toContain("PGRST301");
+      expect(m.rahmen, "une boîte, pas du texte nu").toBe("1px");
+      expect(fremd).toEqual([]);
+    }, 180000);
   }
 });
