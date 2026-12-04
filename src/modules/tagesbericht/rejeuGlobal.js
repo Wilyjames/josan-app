@@ -20,9 +20,9 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { zwillingRejeuReglageAn } from "./rejeuReglageDienst.js";
-import { REJEU_TEXT, einstellungMit, verlaufMit, rejeuHistorieSchritte, reglageKalender, TRANCHE } from "./rejeuReglage.js";
+import { REJEU_TEXT, einstellungMit, rejeuHistorieSchritte, reglageKalender } from "./rejeuReglage.js";
 import { berlinTag, tagPlus, AKTIONEN } from "../../lib/zwilling/reglerSimulation.js";
-import { rejoueZerlegt, passagen } from "../../lib/zwilling/reglerSimulationSchnell.js";
+import { rejoueZerlegt, passagen, FEIN } from "../../lib/zwilling/reglerSimulationSchnell.js";
 
 export const REJEU_GLOBAL_SCHALTER = "zwilling:rejeu_global_1204";
 /** Vrai seulement si le lot R est allumé ET `zwilling:rejeu_global_1204` dit « an » ; toute erreur = AUS. */
@@ -36,8 +36,8 @@ const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
 const ms = (x) => { const t = typeof x === "string" || typeof x === "number" ? Date.parse(x) : NaN; return Number.isFinite(t) ? t : null; };
 const TAG = /^\d{4}-\d{2}-\d{2}$/;
 const cmpTxt = (x, y) => (x === y ? 0 : x < y ? -1 : 1);
-/** Gestes lus par tranche dans la comparaison. */
-export const GESTEN_TRANCHE = 1000;
+/** Gestes lus par tranche dans la comparaison (M10 04.12 lot G1-bis : 250 — un téléphone, CPU ×4, reste sous quelques ms ; hier : 1000). */
+export const GESTEN_TRANCHE = 250;
 
 export const GLOBAL_TEXT = Object.freeze({
   laeuft: "Simulation läuft (ganzes Netz)",
@@ -49,7 +49,8 @@ export const GLOBAL_TEXT = Object.freeze({
 });
 
 // ---- « avant » : le verlauf recalculé (R3 du lot R), par tranches ----
-/** = verlaufBasis(verlauf, null) de rejeuReglage.js (toutes les étapes), à l'identique ; `yield 0` toutes les TRANCHE lignes. */
+/** = verlaufBasis(verlauf, null) de rejeuReglage.js (toutes les étapes), à l'identique ; `yield 0` toutes les FEIN lignes (lot G1-bis ;
+ *  hier : TRANCHE = 400). */
 export function* verlaufBasisAlleSchritte(verlauf) {
   if (!istObj(verlauf)) return verlauf;
   const kal = reglageKalender(verlauf.feiertage);
@@ -63,9 +64,30 @@ export function* verlaufBasisAlleSchritte(verlauf) {
     const v = roh[i];
     const n = fristen.get(`${v.ablauf_id}#${v.nr}`); const auf = ms(v.eroeffnet_am);
     vorgaenge[i] = n === undefined || auf === null ? v : { ...v, frist: kal.plus(berlinTag(auf), n) };
-    if (i % TRANCHE === TRANCHE - 1) yield 0;
+    if (i % FEIN === FEIN - 1) yield 0;
   }
   return { ...verlauf, vorgaenge };
+}
+
+/** = verlaufMit(verlauf, a) de rejeuReglage.js (Frist / Träger d'une étape), à l'identique ; `yield 0` toutes les FEIN lignes
+ *  (M10 04.12 lot G1-bis ; hier : verlaufMit d'un bloc). */
+export function* verlaufMitSchritte(verlauf, a) {
+  if (!istObj(verlauf) || !a || !a.eigen) return verlauf;
+  const kal = reglageKalender(verlauf.feiertage);
+  const ablaeufe = liste(verlauf.ablaeufe).map((x) => (x.id !== a.ablaufId ? x : {
+    ...x, schritte: liste(x.schritte).map((s) => (s.nr !== a.nr ? s : a.art === "frist" ? { ...s, frist_werktage: a.wert } : { ...s, funktion_id: a.wert })),
+  }));
+  yield 0;
+  const roh = liste(verlauf.vorgaenge);
+  const vorgaenge = new Array(roh.length);
+  for (let i = 0; i < roh.length; i += 1) {
+    const v = roh[i];
+    if (v.ablauf_id !== a.ablaufId || v.nr !== a.nr) vorgaenge[i] = v;
+    else if (a.art === "traeger") vorgaenge[i] = { ...v, funktion_id: a.wert };
+    else { const auf = ms(v.eroeffnet_am); vorgaenge[i] = auf === null ? v : { ...v, frist: kal.plus(berlinTag(auf), a.wert) }; }
+    if (i % FEIN === FEIN - 1) yield 0;
+  }
+  return { ...verlauf, ablaeufe, vorgaenge };
 }
 
 // ---- la mémoire de « avant » (même objet verlauf, même jour, même takt) ----
@@ -97,7 +119,7 @@ export function* rejeuGlobalSchritte(verlauf, a, { takt = 15, rejeu = rejoueZerl
   yield 0;
   const vAlt = alt ? alt.vAlt : yield* verlaufBasisAlleSchritte(verlauf);
   yield 0;
-  const vNeu = a.eigen ? verlaufMit(vAlt, a) : vAlt;
+  const vNeu = a.eigen ? yield* verlaufMitSchritte(vAlt, a) : vAlt;   // M10 (04.12) lot G1-bis : par tranches (hier : verlaufMit)
   yield 0;
   const opts = { stichtag, takt };
   let ra;
@@ -177,6 +199,7 @@ export function* rejeuGlobalErgebnisSchritte(plan, ra, rn, hv) {
   const andere = !direkt ? [] : ablaufListe.filter((x) => !x.eigen
     && (x.neben > 0 || (seite(txt(x.ablauf_id)) === "neben" && (x.verspaetet.vermieden > 0 || x.verspaetet.entstanden > 0))));
   const nebenwirkung = { ablaeufe: andere.length, gesten: ablaufListe.reduce((n, x) => n + x.neben, 0) };
+  yield 0;   // M10 (04.12) lot G1-bis : la charge et les plafonds, une tranche à part (hier : d'un bloc avec le tri)
   // la charge vue par le rejeu : cloches par fonction, par destinataire-rôle ; l'arriéré au jour du rejeu
   const sa = istObj(ra.summe) ? ra.summe : null; const sn = istObj(rn.summe) ? rn.summe : null;
   const gl = (s) => (s && istObj(s.glocken) ? s.glocken : null);

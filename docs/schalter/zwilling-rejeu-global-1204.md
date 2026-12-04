@@ -50,12 +50,36 @@ Entwicklungs-Server): **keine Aufgabe ≥ 50 ms** vom Klick bis zum gezeichneten
 gesamt ≈ 1,5 s (angezeigt ≈ 1,2–1,4 s), mit « vorher » aus dem Speicher ≈ 1,0 s; « Abbrechen » → Meldung ≈ 0,15–0,2 s.
 Zeuge: derselbe globale Nachspiel am Stück auf dem Faden = eine Aufgabe von ≈ 0,5 s.
 
+### G1-bis (04.12, Rücksendung durch M3: ③ rot, 1–2 Aufgaben ≥ 50 ms, max 77–86 ms)
+Ursachen (CPU-Profil und Chromium-Trace, CPU × 4): (1) einzelne Schritte des Generators zu grob — `historie` des Modells
+(≈ 25–36 ms), die Einrichtung von `rejoueSchritte` vor dem ersten Lauf (≈ 24–39 ms und ≈ 14–24 ms), die Sortierung der
+beobachtbaren Schritte, `summieren` (≈ 10–15 ms), `verlaufMit` — und eine Scheibe von 12 ms + ein solcher Schritt + eine
+Speicherbereinigung lag über 50 ms; (2) der Klick und das Ergebnis wurden von React **synchron** gezeichnet (die ganze Karte in
+einer Aufgabe, ≈ 18–30 ms bei × 4, dazu Stil/Layout).
+Korrektur: `historie` und `summieren` als Generator (dieselben Zeilen; `historie()` / `summieren()` laufen ihn am Stück durch);
+neuer Einstieg `vorbereitenFeinSchritte` nur für `rejoueZerlegt` (Filter je 200 Zeilen, jede Sortierung für sich) und die Marke
+`fein`, mit der `rejoueSchritte` auch Einrichtung und Ausgabe je 200 Zeilen abgibt (ohne Marke: die Folge von gestern);
+`verlaufMitSchritte` (= `verlaufMit`, in Scheiben), Fristen neu je 200 Zeilen, Vergleich je 250 Gesten; Scheibe 4 ms, Abgabe per
+`MessageChannel` (kein 4-ms-Boden verschachtelter `setTimeout`), Fortschritt höchstens alle 100 ms; jeder Zustandswechsel des
+globalen Wegs ist eine `startTransition` (React zeichnet in 5-ms-Stücken), der Klick zeichnet nichts synchron und liest die Änderung
+erst in der nächsten Aufgabe; der Bericht besteht aus drei gemerkten Komponenten (`GlobalKopf`, `GlobalAblaeufe`, `GlobalGrenzen`,
+dieselben Elemente in derselben Reihenfolge). Ergebnis Byte für Byte unverändert (`-gleich`, tempo-gleich grün).
+Gemessen (③, CPU × 4, echtes Volumen, 5 Läufe nacheinander): **0 Aufgaben ≥ 50 ms** in allen Messungen (vorher, gleiche Maschine:
+max 58 ms, 1–2 Aufgaben ≥ 50 ms); Frist ≈ 1,1–1,6 s angezeigt, Stufe mit « vorher » im Speicher ≈ 0,6–0,9 s, Abbrechen → Meldung
+≈ 0,12–0,19 s. Zusätzlich (Probe, nicht im Banc) CPU × 6 und × 8: ebenfalls 0 Aufgaben ≥ 50 ms. Was bleibt, ist die
+Speicherbereinigung von V8 (Scavenge 10–40 ms bei × 4, je nach Last der Maschine), die in eine Scheibe fallen kann — darum 4 ms.
+
 ## AUS
 Schlüssel fehlt, « aus », « AN » (nur « an » schaltet; Los R aus: nichts): Los R von gestern **Byte für Byte** — md5 des
 Server-Renderings (Cockpit Leitung / Büro, Steuerung, Karte offen mit 6 Entwürfen) und des DOM in Chromium (Karte zu, nach
 « Simulieren » von Frist, Träger, Kette, Werktagen, Stufe, verworfen, Frist am echten Volumen), auf `3ae450df14` **vor** jeder
 Änderung genommen (`src/modules/tagesbericht/__tests__/fixtures/zwilling-rejeu-global-1204-aus.json`, eigener Commit).
-`reglerSimulation.js` unverändert.
+`reglerSimulation.js`: nur `historie` und `summieren` als Generator geschrieben (G1-bis, unten) — dieselben Zeilen, dasselbe Ergebnis,
+`historie()` / `summieren()` laufen ihn am Stück durch.
+Nachtrag M3 (train13, `50bfd8518`): die Abdrücke `traeger` und `stufe` stammen von der Prod `354690de8c` — dort trägt der deaktivierte
+« Übernehmen » seit S38 (`70da93a8d`, nach `3ae450df14` in die Prod gekommen) ein `title` (« Erst simulieren … » / « Bitte einen Grund
+angeben »). G1-bis hat das an der heutigen Prod `5a569445d` (m3/train14-1204, ohne G1) nachgeprüft: ① AUS dort grün mit genau diesen
+8 Abdrücken — die Karte unter AUS ist die der Prod, Byte für Byte; kein Abdruck neu genommen.
 
 ## Zurück
 Schlüssel AUS (sofort). Nichts am Server.
