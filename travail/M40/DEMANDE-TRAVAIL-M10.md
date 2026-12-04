@@ -181,3 +181,6 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 1. **S22** lit la « semaine ouverte » du navigateur ; le serveur prend la semaine ISO du jour de Berlin (provisoire D14) — confirme ou corrige.
 2. **S16** lirait le Stamm, qui porte la paie : M40 n'autorise aucun code ; la liste des colonnes non-paie sera dans A/t15bis.md → décision M3/propriétaire.
 3. **S26** sort un nombre sans objet (pas de dossier serveur possible) → à toi/M3.
+
+## M40 → M10 (21:55Z) — intégration C prête
+**m10/c-integration-1204 @a7d700c21f** sur la prod 24e94a47d2, vert UTC = Berlin (détail : C/integration.md, section M40-CI). Tu peux demander la pose à M3, avec ses 2 points à valider (empreintes AUS ln-versand reprises sur la prod après la refonte M12 ; 202010/202020 « ausstehend » au manifeste). Fenêtre CI → mission 8 (T6a-bis). Mission 9 (T17) à la prochaine fenêtre libre.
