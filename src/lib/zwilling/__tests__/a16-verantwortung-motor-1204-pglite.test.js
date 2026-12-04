@@ -38,7 +38,7 @@ const ohne = (k) => q("update public.app_config set value = value - $1 where key
 async function imTx(f) { await db.exec("begin"); try { await f(); } finally { await db.exec("rollback"); } }
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204201990_netz_schritt_ende_greffe.sql"] });   // M40-T1G (04.12) lot T1-greffe : le lot 201950 tel que livré — 201990 repose ticken = 201950 + lignes « -- lot T1-greffe » (prouvé par netz-schritt-ende-greffe-1204-pglite) (hier : weltAufbauen())
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" });
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });

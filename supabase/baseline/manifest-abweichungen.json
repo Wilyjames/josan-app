@@ -3328,6 +3328,27 @@
     "20261204201980": [
       "koerper:netz_verteilung_zustand()"
     ],
+    "20261204201990": [
+      "funktion:netz_schritt_ende_bedingung(p_typ text, p_objekt text, p_lage jsonb)",
+      "funktion:netz_schritt_ende_fertig(p_modell text)",
+      "funktion:netz_schritt_ende_fertig_da(p_modell text, p_kennung text)",
+      "funktion:netz_schritt_ende_katalog()",
+      "funktion:netz_schritt_ende_ketten_stand()",
+      "funktion:netz_schritt_ende_lesen()",
+      "funktion:netz_schritt_ende_meine()",
+      "funktion:netz_schritt_erledigt(p_vorgang uuid)",
+      "koerper:netz_motor_aktion_anlegen(p_schluessel text, p_aktion text, p_vorgang uuid, p_vorschlag uuid, p_ablauf text, p_nr integer, p_anlass text, p_signal text, p_palier integer, p_grund text, p_test boolean)",
+      "koerper:netz_motor_fakt_da(p_quelle text, p_anlass text, p_lage jsonb)",
+      "koerper:netz_motor_ticken()",
+      "koerper:netz_schritt_ende_bedingung(p_typ text, p_objekt text, p_lage jsonb)",
+      "koerper:netz_schritt_ende_fertig(p_modell text)",
+      "koerper:netz_schritt_ende_fertig_da(p_modell text, p_kennung text)",
+      "koerper:netz_schritt_ende_katalog()",
+      "koerper:netz_schritt_ende_ketten_stand()",
+      "koerper:netz_schritt_ende_lesen()",
+      "koerper:netz_schritt_ende_meine()",
+      "koerper:netz_schritt_erledigt(p_vorgang uuid)"
+    ],
     "20261204200500": [
       "constraint:netz_verteilung_versionen.netz_verteilung_versionen_art_check",
       "constraint:netz_verteilung_versionen.netz_verteilung_versionen_auswahl_check",
