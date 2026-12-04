@@ -219,8 +219,17 @@ async function faellig(sb: SB, env: Obj) {
           p_daten: { projekt: projekt.key, periode: periode.schluessel, von: periode.von } });
         continue;
       }
-      if (e.senden) out.push({ projekt: projekt.key, periode: periode.schluessel,
-        ...(await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art })) });
+      if (e.senden) {
+        const r = await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art });
+        out.push({ projekt: projekt.key, periode: periode.schluessel, ...r });
+        // M10-C5 D-C3-2 : un réglage manquant ne fait plus échouer le Termin en silence — cloche au LN-Management, retirée au prochain envoi réussi
+        const einstSchluessel = `einst|${glSchluessel}`.slice(0, 200);
+        if (!r.ok && (r.grund === "kein_absender" || r.grund === "keine_empfaenger"))
+          await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: einstSchluessel, p_titel: "LN-Versand nicht möglich",
+            p_text: `${projekt.name} · ${periode.zeitraum}: ${MELDUNG[r.grund]} ${offen.length} freigegebene LN warten. Einstellungen im LN-Versand prüfen, dann « Jetzt versenden ».`,
+            p_daten: { projekt: projekt.key, periode: periode.schluessel, grund: r.grund } });
+        else if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: einstSchluessel });
+      }
       // LN pas encore freigegeben d'une période dont le Termin a eu lieu : cloche « fehlt » (mise à jour), retirée quand plus rien ne manque
       const m = marke.get(periode.schluessel) || e.markieren;
       if (m === "gelaufen" || m === "nachgeholt") {
