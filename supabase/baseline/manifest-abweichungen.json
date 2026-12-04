@@ -3378,6 +3378,12 @@
       "koerper:netz_plan_s90_fakten(p_heute date)",
       "koerper:netz_plan_unterkunft_fehlt(p_woche jsonb, p_montag text, p_uk jsonb)"
     ],
+    "20261204202130": [
+      "funktion:netz_plan_fahrt_planaenderung(p_woche jsonb, p_montag text, p_fgs jsonb)",
+      "funktion:netz_plan_s70_fakten(p_heute date)",
+      "koerper:netz_plan_fahrt_planaenderung(p_woche jsonb, p_montag text, p_fgs jsonb)",
+      "koerper:netz_plan_s70_fakten(p_heute date)"
+    ],
     "20261204202110": [
       "funktion:netz_plan_berlin_tag(p jsonb)",
       "funktion:netz_plan_dtag(p jsonb)",

@@ -90,6 +90,22 @@ describe("T15-bis · ② AN", () => {
     expect(z[0].stufe <= 1 && zeileFehler(z[0]) === null).toBe(true);
     expect(netzLauf({ lage: lage({ ereignisse: F, entscheidungen: [] }), register: KERN.register, vorschlaege: k }).zeilen.filter((x) => x.draht_id === "S106")).toEqual([]);
   });
+  it("S107 (M40-T15C) : jumeau de S70, même Ablauf, fait plan:fahrt_nach_planaenderung (objet = l'id du covoiturage)", () => {
+    const s107 = DRAHT_T15BIS_1204.find((d) => d.id === "S107");
+    const s70 = DRAHT_VORSCHLAEGE.find((d) => d.id === "S70");
+    expect(s70.von).toBe("regel:fahrt_nach_planaenderung");
+    expect(s107).toMatchObject({ von: "ereignis:plan:fahrt_nach_planaenderung", nach: s70.nach, wirkung: "startet", zwilling: "S70" });
+    const mig = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261204202130_netz_signale_server_plan_s70.sql"), "utf8");
+    expect(mig).toContain(`'typ', '${T15BIS_FAKTEN.S70}'`);
+    const k = drahtKatalogT15bis(drahtKatalog(false), true);
+    const F = [{ typ: T15BIS_FAKTEN.S70, objekt: "fg-t15c-1" }];
+    const z = netzLauf({ lage: lage({ ereignisse: F, entscheidungen: [{ draht_id: "S107", entscheidung: "ja", stufe: 1 }] }), register: KERN.register, vorschlaege: k })
+      .zeilen.filter((x) => x.draht_id === "S107");
+    expect(z.length).toBe(1);
+    expect(z[0]).toMatchObject({ tun: "starten", ablauf_id: "fahrgemeinschaft_ausfall" });
+    expect(z[0].stufe <= 1 && zeileFehler(z[0]) === null).toBe(true);
+    expect(netzLauf({ lage: lage({ ereignisse: F, entscheidungen: [] }), register: KERN.register, vorschlaege: k }).zeilen.filter((x) => x.draht_id === "S107")).toEqual([]);
+  });
   it("le noyau (verdrahten) accepte S104 ; l'Ablauf visé existe en prod", () => {
     expect(MODELLE.modelle.some((m) => m.id === "problem_baustelle" && !m.archiviert)).toBe(true);
     const l = lage();
