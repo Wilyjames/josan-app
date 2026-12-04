@@ -2595,6 +2595,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:signal_schwelle_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-signal-schwelle-1204.md",
+   "migration": "20261204100000_netz_signal_schwelle.sql",
+   "bemerkung": "04.12 (M10, lot S « Schwelle eines Signals », ordre de la propriétaire « tout doit être programmé, rien ne doit être laissé » ; réponse M3 n° 9 avait reporté les seuils) : AUS (clé absente) = netz_signal_schwellen_lesen / netz_signal_schwelle_anwenden / netz_signal_schwelle_zurueck répondent 55000 avant toute lecture, rien n'écrit ; la porte du moteur netz_motor_aktion_anlegen (redéfinie : corps de 20261202000400 à l'octet + un bloc qui ne s'ouvre que sous la clé ; banc md5 du prosrc + passage du moteur au volume identique à la base) fait ce qu'elle faisait hier ; la carte du lot R est celle d'hier (md5). AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) règle la « Wartezeit » d'un type de signal glocke:* / ereignis:* (0–168 h) : le réseau ne démarre un Ablauf automatiquement (niveau ≥ 2, moteur ⓔ ; niveau 3, netz_vorschlaege_folgen ⓓ) depuis la proposition de ce signal qu'une fois âgée de N heures, le signal toujours là (sinon fermée signal_weg, comme hier). Ne monte jamais un niveau ; paie ≤ 1. Rejeu au clic sur 4 semaines (signalSchwelle.js, 0 appel) ; « Übernehmen » versionné (simulation exigée 55000, version lue PT409) dans netz_signal_schwelle_versionen ; « Zurücksetzen » en un clic. Exige zwilling:rejeu_reglage_1203 AN (la partie vit dans sa carte). Clé client jumelle : la même (zwillingSignalSchwelle.js, zwillingSignalSchwelleAn). Inverse : refuse 55000 sous la clé ; rend la porte d'hier, retire les 6 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,
@@ -2602,6 +2612,36 @@
    "fiche": "docs/schalter/lexoffice-schluessel-app-1202.md",
    "migration": "20261202000700_lexoffice_schluessel_app.sql",
    "bemerkung": "02.12 (M9, lot lexoffice-schluessel-app, demande de la propriétaire via M3 : saisir la clé API Lexoffice dans l'app) : AUS (clé absente) = lexoffice_schluessel_setzen / _status / _loeschen répondent 55000 avant toute lecture ; lexoffice_api_schluessel_lesen (service_role seul) rend null : la fonction de bord lexoffice-tankbeleg reste sur LEXOFFICE_API_KEY de l'Edge, sinon en mode TROCKEN (comportement d'hier). AN = GF / Administrator (sonder.vollzugriff, 42501 sinon) posent la clé au Vault (secret « lexoffice_api_schluessel », écriture seule ; rendu : gesetzt, 4 derniers caractères, date) ou la vident (la ligne du Vault reste) ; la fonction (kern 2026-12-02.5) l'utilise quand l'env est vide — l'env garde la priorité. Clé client jumelle : la même (lexofficeSchluesselAn, ETAT-CIBLE.md). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:projekt_buero_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-projekt-buero-1203.md",
+   "migration": "20261203004300_ln_nummer.sql",
+   "bemerkung": "03.12 (M9, lot OF-1 « Offenbach », tranche DB : le numéro de LN par lettre de projet) : AUS (clé absente) = public.ln_nummer_ziehen(text, integer) répond 55000 avant toute lecture et n'écrit rien ; le client (src/modules/ln/lnNummer.js, lnNummerZuteilen) n'appelle rien. AN = un compte avec schreiben.ln tire le numéro suivant d'un projet Büro à lettre (ln_modus = 'infrago_buero', ln_buchstabe A–Z dans state:projekte) pour une année : public.ln_nummer_zaehler (projekt_key, jahr) → 1, 2, … (insert … on conflict do update set n = n + 1 returning n : sans doublon, jamais réutilisé) ; le client compose « F-2026-0001 » et le garde sur le LN (lnNummer). La garde de la lettre trg_18e_ln_buchstabe (Leitung seule, A–Z, unique parmi les projets Büro) ne lit PAS la clé (protège aussi sous AUS). Clé client jumelle : la même (projektBuero.js, lnProjektBueroAn). Inverse : refuse 55000 sous la clé, retire garde et fonctions, le compteur RESTE. 04.12 (M9, lot of1-nummer, trous acceptés, décision M3) : 20261204000100_ln_nummer_journal.sql lit la même clé — chaque tirage est journalisé dans public.ln_nummer_journal (projet, année, n, qui, quand, ln_id) ; ln_nummer_zuordnen(text, integer, integer, text) inscrit le LN reçu (AUS = 55000) ; ln_id null = perdu, lu par la Leitung (ln_nummer_verloren, AUS = 55000) ; son inverse refuse 55000 sous la clé, retire ces deux fonctions, rend le tirage de 20261203004300, le journal RESTE. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projekte:nachtrag_motiv_server_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projekte-nachtrag-motiv-server-1203.md",
+   "migration": "20261203004200_nachtrag_motiv_server.sql",
+   "bemerkung": "03.12 (M11, NACHTRAG-MODELL-1203, revue M3 point 8) : AUS (clé absente) = trg_18f ne fait rien. AN = sur state:nachtraege / demo:state:nachtraege, un Nachtrag qui DEVIENT abgelehnt ou storniert (tout chemin) exige une dernière ligne de verlauf avec notiz non vide, sinon 23514 ; statut inchangé, service, valeur illisible : non jugés. Inventaire du code (M3, 03.12) : le seul écrivain de statut (projekteRepository.nachtragStatus) pose la notiz, ses appelants l'exigent. Inverse : refuse 55000 sous la clé, retire trg_18f et ses 2 fonctions. RESTE AUS jusqu'au GO M3 (après vérification qu'aucun ancien chemin n'écrit ces statuts sans motif)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:mail_ms_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-mail-ms-1203.md",
+   "migration": "20261203001200_ln_mail.sql",
+   "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
   }
  ]
 }

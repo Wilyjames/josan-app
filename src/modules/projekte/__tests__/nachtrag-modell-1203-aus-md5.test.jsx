@@ -1,0 +1,76 @@
+// NACHTRAG-MODELL-1203 (M11) — AUS = l'app d'hier À L'OCTET : paires md5. Chaque rendu ci-dessous (clé
+// projekte:nachtrag_modell_1203 ÉTEINTE ; Tracker éteint puis allumé ; projet avec et sans le drapeau ; chaque onglet,
+// le NT-Antrag ouvert, le registre T51) a été joué sur la PROD @75379f8d45 : son empreinte y est gelée (BASE).
+// Données inventées (fixtures/t51-vier-lose.js). Pour regénérer BASE : M11_MD5_AUSGABE=1, sur la prod.
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { createHash } from "node:crypto";
+let TRACKER = false;
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => (k === "projekte:nachtrag_tracker" ? TRACKER : false) }));
+import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import LvLosePanel from "../components/LvLosePanel.jsx";
+import TrackerRegister from "../components/TrackerRegister.jsx";
+import { vierLose, register } from "./fixtures/t51-vier-lose.js";
+
+const md5 = (s) => createHash("md5").update(s).digest("hex");
+const daten = () => ({ reg: [], zuordnung: {}, nachtraege: register() });
+const neu = { darfEntscheiden: true, drole: "master", darfLeitung: true };   // props neuves : la prod les ignore
+const lv = (projekt, extra) => { queryClient.setQueryData(["projekte", "lv-rechnungen"], daten()); return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={projekt} darf darfNachtrag {...neu} {...extra} /></QueryClientProvider>); };
+const FAELLE = [];
+for (const tracker of [false, true]) for (const flagge of [false, true]) {
+  const projekt = () => ({ ...vierLose(), ...(flagge ? { nachtragModell: true } : {}) });
+  for (const r of ["cockpit", "alarm", "lose", "parameter", "lv", "los:los_010", "los:los_013"]) FAELLE.push([`lv t=${tracker} f=${flagge} ${r}`, tracker, () => lv(projekt(), { reiterStart: r })]);
+  FAELLE.push([`lv t=${tracker} f=${flagge} antrag`, tracker, () => lv(projekt(), { antragStart: "los_011" })]);
+  FAELLE.push([`register t=${tracker} f=${flagge}`, tracker, () => renderToStaticMarkup(<TrackerRegister projekt={projekt()} nachtraege={register()} />)]);
+}
+const BASE = {
+  "lv t=false f=false cockpit": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false alarm": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false lose": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false parameter": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false lv": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false los:los_010": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false los:los_013": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=false antrag": "3336b1577a95f4429ebd7da50b4d5894",
+  "register t=false f=false": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "lv t=false f=true cockpit": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true alarm": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true lose": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true parameter": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true lv": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true los:los_010": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true los:los_013": "3336b1577a95f4429ebd7da50b4d5894",
+  "lv t=false f=true antrag": "3336b1577a95f4429ebd7da50b4d5894",
+  "register t=false f=true": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "lv t=true f=false cockpit": "e3648ae9378dfbbb1e790f10d408681f",
+  "lv t=true f=false alarm": "16bf2887770633329c3bdd0b000e711a",
+  "lv t=true f=false lose": "29b7af331df90a9dc4dd9b8ad6775a6b",
+  "lv t=true f=false parameter": "b47fc785188535482947b780dd00eeaf",
+  "lv t=true f=false lv": "1f1fe3c1d5c3caf23b2c7c59952288e1",
+  "lv t=true f=false los:los_010": "caa6070eedb3110440416989c15ac965",
+  "lv t=true f=false los:los_013": "777668d1427796254404efcaf6afb867",
+  "lv t=true f=false antrag": "9773830e49f56c2fbce240306983dbd1",
+  "register t=true f=false": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+  "lv t=true f=true cockpit": "e3648ae9378dfbbb1e790f10d408681f",
+  "lv t=true f=true alarm": "16bf2887770633329c3bdd0b000e711a",
+  "lv t=true f=true lose": "29b7af331df90a9dc4dd9b8ad6775a6b",
+  "lv t=true f=true parameter": "b47fc785188535482947b780dd00eeaf",
+  "lv t=true f=true lv": "1f1fe3c1d5c3caf23b2c7c59952288e1",
+  "lv t=true f=true los:los_010": "caa6070eedb3110440416989c15ac965",
+  "lv t=true f=true los:los_013": "777668d1427796254404efcaf6afb867",
+  "lv t=true f=true antrag": "9773830e49f56c2fbce240306983dbd1",
+  "register t=true f=true": "77b4b74a2664bb2cf28cb31cbc0fd2e6",
+};
+// Horloge figée au jour où BASE fut gelé (03.12.2026) : le rendu « antrag » porte la date du jour — sans elle, le banc
+// rougit chaque nouveau jour sans qu'aucun octet de code ne change (constaté le 04.12 : prod @e379d421f4 et branche identiques 36/36).
+beforeEach(() => { queryClient.clear(); vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-03T12:00:00+01:00")); });
+afterEach(() => vi.useRealTimers());
+describe("AUS : paires md5 prod ↔ branche", () => {
+  it(`${FAELLE.length} rendus`, async () => {
+    const ist = {};
+    for (const [name, t, f] of FAELLE) { TRACKER = t; queryClient.clear(); ist[name] = md5(f()); }
+    if (process.env.M11_MD5_AUSGABE) { (await import("node:fs")).writeFileSync(process.env.M11_MD5_AUSGABE, JSON.stringify(ist, null, 1)); return; }
+    expect(ist).toEqual(BASE);
+  });
+});

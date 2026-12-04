@@ -128,9 +128,9 @@ export const LN_MODUL_CSS = `
    data-ln-zone) ne sont rendus que par LnStrukturKopf / LnStrukturSicht. Jetons seuls ; ni fixed, ni sticky, ni z-index, ni
    transform ; cibles ≥ 44 px ; 390 px sans débordement. */
 .ln-mgmt[data-anker="ln"] .ln-struktur-gruppe{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
-.ln-mgmt[data-anker="ln"] .ln-struktur-gruppe-t{margin:4px 0 0;font-size:var(--fs-md);font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ln-mgmt[data-anker="ln"] .ln-struktur-gruppe-t{margin:4px 0 0;font-size:var(--fs-md);font-weight:650;letter-spacing:-.01em;overflow-wrap:break-word}
 .ln-mgmt[data-anker="ln"] .ln-struktur-zeile{border:1px solid color-mix(in srgb,var(--tinte) 10%,transparent);border-radius:12px;background:var(--flaeche);min-width:0}
-.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:var(--tap,44px);padding:8px 12px;cursor:pointer;overflow-wrap:anywhere}
+.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:var(--tap,44px);padding:8px 12px;cursor:pointer;overflow-wrap:break-word}.ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary>*{min-width:0}
 .ln-mgmt[data-anker="ln"] .ln-struktur-zeile>summary:focus-visible,.ln-mgmt[data-anker="ln"] .ln-struktur-mehr>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
 .ln-mgmt[data-anker="ln"] .ln-struktur-zeile[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--tinte) 8%,transparent)}
 .ln-mgmt[data-anker="ln"] .ln-struktur-zeile>.ln-card{margin:8px}

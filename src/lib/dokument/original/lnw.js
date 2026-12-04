@@ -50,6 +50,9 @@ import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 // 02.10.2026 — où se pose chaque trait : la MÊME table que l'écran du mode
 // client lit, dans un fichier sans dépendance (voir son en-tête).
 import { UNTERSCHRIFT_FELDER, zeilenFeld } from "./unterschriftFelder.js";
+// OF-1 (03.12) : la variante « Infrago Büro », lue sur le GABARIT seulement (une entrée pure).
+import { istInfragoBueroGabarit, infragoBueroFeld, bueroBlockschrift, BUERO_ZONE_ID } from "../../lnwInfragoBuero.js";
+import { lnQrText, lnQrMatrix, lnQrUnterschrift, lnNummerVon } from "../../../modules/ln/lnQr.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
@@ -173,7 +176,47 @@ const INFRAGO_SPALTEN = Object.freeze([
   { feld: "bemerkungen", x: 685, max: 120, zeilenMax: 2, size: 6.5, min: 4.5 },
 ]);
 
-async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite) {
+// OF-1 (03.12) · LE VIERGE DE LA VARIANTE BÜRO, et d'elle seule. Les libellés imprimés du vierge (Helvetica 5 pt,
+// mesurés au pdf.js sur lnw-infrago.pdf) sont recouverts d'un blanc AU RAS du texte — aucun trait du cadre n'est
+// touché — puis réécrits dans la même police et la même taille :
+//   · « Sachlich richtig durch SAKRA: »                → « Für die Richtigkeit: LN-Management »
+//   · « Firma und Name des SAKRA in Blockschrift: »    → « Firma und Funktion in Blockschrift: »
+//   · 03.12 (correction propriétaire) : la case du Bauüberwacher reste INTACTE (titre, signature, Blockschrift) —
+//     il signe toujours, après réception du mail ; elle sort vide du PDF Büro.
+export const BUERO_VORDRUCK = Object.freeze({
+  kopf: Object.freeze({ decke: { x: 542, y: 505.8, w: 69, h: 6.6 }, text: "Für die Richtigkeit: LN-Management", x: 542.3, y: 507.1 }),
+  block: Object.freeze({ decke: { x: 542, y: 443.2, w: 103, h: 6.6 }, text: "Firma und Funktion in Blockschrift:", x: 542.3, y: 444.5 }),
+});
+// OF-1 (03.12) · LE QR DU RETOUR, variante Büro seule : ≈ 18 mm (51 pt, zone calme comprise), dans la marge
+// blanche SOUS le cadre (entre la légende des jours et la ligne SUMME), l'identifiant en clair dessous.
+// Contenu `JOSAN-LN:<id>:v<version>` (modules/ln/lnQr.js) — aucune donnée de personne, aucune URL.
+export const BUERO_QR = Object.freeze({ x: 180, y: 72, seite: 51, ruhe: 4, textY: 63 });
+function bueroQr(s, D) {
+  const text = lnQrText(D);
+  if (!text) return;
+  const Q = BUERO_QR;
+  const m = lnQrMatrix(text);
+  const modul = Q.seite / (m.groesse + 2 * Q.ruhe);
+  s.decke({ x: Q.x, y: Q.y, w: Q.seite, h: Q.seite });
+  for (let r = 0; r < m.groesse; r += 1) {
+    for (let c = 0; c < m.groesse; c += 1) {
+      if (!m.dunkel(r, c)) continue;
+      let l = 1;
+      while (c + l < m.groesse && m.dunkel(r, c + l)) l += 1;
+      s.decke({ x: Q.x + (Q.ruhe + c) * modul, y: Q.y + Q.seite - (Q.ruhe + r + 1) * modul, w: l * modul, h: modul, ton: [0, 0, 0] });
+      c += l - 1;
+    }
+  }
+  s.zelle("buero.qr.text", lnQrUnterschrift(D), { x: Q.x - 40, y: Q.textY, max: Q.seite + 80, size: 6, min: 4, ausrichtung: "center" });
+}
+function bueroVordruck(s) {
+  const V = BUERO_VORDRUCK;
+  for (const k of ["kopf", "block"]) s.decke(V[k].decke);
+  s.zelle("buero.vordruck.kopf", V.kopf.text, { x: V.kopf.x, y: V.kopf.y, max: 132, size: 5, min: 4 });
+  s.zelle("buero.vordruck.block", V.block.text, { x: V.block.x, y: V.block.y, max: 132, size: 5, min: 4 });
+}
+
+async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite, G) {
   const s = stift(pdf, page, fonts, protokoll, seite);
   const p = (k) => wert(D, `b${n}_${k}`);
   s.zelle("monat", p("monat"), { x: 294, y: 494, max: 34, size: 9, min: 5.5, ausrichtung: "center", fett: true });
@@ -199,7 +242,28 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite) {
   });
 
   const signiert = unterschriftenNachZone(D);
-  const sakra = signiert.get("sakra");
+  // OF-1 (03.12) · LA VARIANTE BÜRO : la zone `ln_management` dans la case Sakra (infragoBueroFeld), à la place
+  // de la Sakra (une signature `sakra` égarée n'est pas apposée) ; le Bauüberwacher, lui, suit EXACTEMENT le
+  // chemin d'aujourd'hui (plus bas). Hors variante, ce bloc n'existe pas.
+  const buero = istInfragoBueroGabarit(G);
+  if (buero) {
+    bueroVordruck(s);
+    bueroQr(s, D);
+    // Le numéro du LN Büro dans la case « Leistungsnachweis - Nr. » (le vierge l'imprime en 12 pt gras, x 34,6 → 177 ;
+    // le trait court jusqu'à ≈ 250 pt). Sans numéro : la case reste vide, comme aujourd'hui.
+    s.zelle("buero.lnNummer", lnNummerVon(D), { x: 182, y: 496.7, max: 66, size: 12, min: 8, fett: true });
+    const lnm = signiert.get(BUERO_ZONE_ID);
+    if (lnm) {
+      await s.bild(`unterschrift.${BUERO_ZONE_ID}.bild`, lnm.bild, infragoBueroFeld(BUERO_ZONE_ID));
+      s.zelle(`unterschrift.${BUERO_ZONE_ID}.datum`, zeitBerlin(lnm.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
+      // La firme est imprimée sur le vierge ; la Blockschrift porte la FONCTION, puis le nom que la
+      // signature porte déjà (aucun autre nom).
+      const block = bueroBlockschrift(G);
+      const text = [block && block.funktion, txt(lnm.name)].filter(Boolean).join(" · ");
+      s.zelle(`unterschrift.${BUERO_ZONE_ID}.name`, text || null, { x: 594, y: 453, max: 82, size: 7, min: 4.5 });
+    }
+  }
+  const sakra = buero ? null : signiert.get("sakra");
   if (sakra) {
     await s.bild("unterschrift.sakra.bild", sakra.bild, UNTERSCHRIFT_FELDER.infrago.sakra);
     s.zelle("unterschrift.sakra.datum", zeitBerlin(sakra.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
@@ -230,7 +294,7 @@ export async function lnwFuellen({ pdf, leer, fonts, G, D, protokoll }, art) {
       const [kopie] = await pdf.copyPages(await leer(), [0]);
       pdf.addPage(kopie);
     }
-    await blatt(pdf, pdf.getPage(i), fonts, { ...D, tabellen: D.tabellen || {} }, liste[i], protokoll, i + 1);
+    await blatt(pdf, pdf.getPage(i), fonts, { ...D, tabellen: D.tabellen || {} }, liste[i], protokoll, i + 1, G);
   }
   // La feuille annexe : ce que le gabarit de la maison porte et que le
   // formulaire n'imprime pas (la commande de matériel, un jour qui déborde).

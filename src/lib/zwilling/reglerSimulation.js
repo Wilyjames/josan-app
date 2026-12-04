@@ -24,7 +24,8 @@
 //     ferme l'étape À BLANC ; le relais est simulé (destinataires calculés, l'étape suivante n'est PAS ouverte : le
 //     dossier l'est, par l'observation) ; l'escalade simulée monte ; aucune exécution, aucune cloche réelle ;
 //   · ⓑ observer les dossiers (une étape n'est suivie que si la précédente est fermée et qu'aucun relais n'attend) ;
-//     ⓒ fermeture observée ; ⓓ proposition dont le fait a disparu ; ⓔ démarrage (niveau ≥ 2 seulement) ;
+//     ⓒ fermeture observée ; ⓓ proposition dont le fait a disparu ; ⓔ démarrage (niveau ≥ 2 seulement ; M10 (04.12) lot S-2 :
+//     retenu tant que la proposition est plus jeune que la Schwelle de son signal — verlauf.schwellen, clé AN seulement) ;
 //     ⓕ escalade par paliers (jours ouvrés RP après max(échéance, début de l'échelle), un palier par étape et par jour ;
 //     le palier suivant compté sur les rappels FAITS — ausgefuehrt, kein_empfaenger (personne à ce palier : on monte),
 //     simuliert de niveau ≥ 2 — ; un rappel proposé ou en attente bloque la montée ; un Einspruch ou un refus l'arrête ; pas de
@@ -122,6 +123,32 @@ export function werteVon(roh) {
 /** M9 (02.12) netz-echt-alles : la décision « tous les Abläufe » est-elle en vigueur ? (verlauf.schalter.alles, 20261202000520 :
  *  netz_echt_alles_frei) — alors le niveau 3 pour tout élément, la paie ≤ 1 (hier : —) */
 export const allesFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.alles === true);
+
+/** M10 (04.12) lot S-2 : les Schwellen en vigueur, { signal: heures } — verlauf.schwellen, que netz_zwilling_verlauf ne rend que
+ *  sous la clé zwilling:signal_schwelle_1204 AN (20261204100000 ⑦ ; signal pseudonymisé comme vorschlaege.quelle). → Map
+ *  signal → heures (entiers > 0) ; ABSENT : null — le jumeau d'hier, à l'octet. */
+export function schwellenVon(verlauf) {
+  const s = verlauf ? verlauf.schwellen : undefined;
+  if (!istObj(s)) return null;
+  const m = new Map();
+  for (const [k, v] of Object.entries(s)) if (Number.isInteger(v) && v > 0) m.set(k, v);
+  return m;
+}
+/** des chiffres non nuls sous la milliseconde (horodatage PostgreSQL en microsecondes) ? */
+const unterMs = (x) => { const m = typeof x === "string" ? /:\d{2}\.(\d+)/.exec(x) : null; return !!m && /[1-9]/.test(m[1].slice(3)); };
+/** M10 (04.12) lot S-2 : la porte du moteur (20261204100000 ⑥, netz_motor_aktion_anlegen) — le départ automatique (niveau ≥ 2)
+ *  depuis la proposition p est RETENU au passage T si la Schwelle N de son signal (p.quelle, le p_signal du moteur) est > 0 et
+ *  p.erstellt_am > T − N h (strict, à la microseconde : `x.erstellt_am > netz_perf_jetzt() - make_interval(hours => v_sw)`) ;
+ *  le moteur réessaie au passage suivant. Sans Schwellen (null) : jamais. */
+export function schwelleHaelt(schwellen, p, T) {
+  if (!schwellen || !p || p.quelle == null) return false;
+  const n = schwellen.get(String(p.quelle));
+  if (!n) return false;
+  const t = ms(p.erstellt_am);
+  if (t === null) return false;
+  const grenze = T - n * H;
+  return t > grenze || (t === grenze && unterMs(p.erstellt_am));
+}
 
 /** La catégorie de garde-fou d'un geste (ablauf, nr, signal) : celle du serveur (verlauf.schutz) + schutz_extra. */
 export function schutzVon(verlauf, werte, ablauf, nr, signal) {
@@ -310,6 +337,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const einspruchH = zahl(w.einspruch_stunden) === null ? 24 : Math.max(1, Math.min(168, Math.round(w.einspruch_stunden)));
   const schritt = (a, n) => hist.schritte.get(`${a}#${n}`) || null;
   const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter: stufenSchalter || test });   // M9 (01.12) gleichlauf motor-3 H : en mode test le niveau ne lit pas la clé stufen (netz_motor_stufe p_simulation) (hier : { stufenSchalter })
+  const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
 
   // ---- l'état du rejeu
   const steps = new Map();      // clé (ablauf|anlass|nr) → étape
@@ -552,6 +580,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       } else if (p.tun === "starten" && stufe("starten", p.ablauf_id, 1, p.quelle).stufe >= 2
         && !steps.has(skey(p.ablauf_id, p.anlass, 1)) && !proKey.has(`starten:vorschlag:${p.id}`)) {
         if (nNeu >= maxA) { z.gekappt += 1; continue; }
+        if (schwelleHaelt(schw, p, T)) continue;   // M10 (04.12) lot S-2 : trop jeune pour sa Schwelle — netz_motor_aktion_anlegen rend null, rien n'est compté ; réessayé au passage suivant (hier : —)
         if (anlegen(`starten:vorschlag:${p.id}`, "starten", { ablauf: p.ablauf_id, nr: 1, anlass: p.anlass, signal: p.quelle, vorschlagId: p.id }, T)) nNeu += 1;
       }
     }
@@ -918,3 +947,7 @@ export function simuliereEchtbetrieb(verlauf, aktuelleEinstellung, neueEinstellu
   return { stichtag, von: String(v.von || tagPlus(stichtag, -28)), annahmen: { testmodus: "aus", stufenSchalter, takt },
     keine: szenario("keine"), alle: szenario("alle") };
 }
+
+/** M10 (04.12) lot P « Steuerung schnell » (clé zwilling:steuerung_tempo_1204) : les pièces internes, RELUES telles quelles par
+ *  reglerSimulationSchnell.js (même historique, même calendrier, mêmes sommes et rapports : un seul code pour ces parties) (hier : sans). */
+export const _intern = Object.freeze({ historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme });

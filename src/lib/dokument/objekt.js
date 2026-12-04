@@ -600,6 +600,9 @@ export function normDokument(d) {
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
     vorlageVersion: txt(d.vorlageVersion),
+    // OF-1 (03.12) · la variante de gabarit FIGÉE à la signature bureau (« infrago_buero ») ; nommée
+    // SEULEMENT quand elle est posée (absente = l'objet d'aujourd'hui, clé ln:projekt_buero_1203 AUS à l'octet).
+    ...(txt(d.variante) ? { variante: txt(d.variante) } : {}), ...(txt(d.lnNummer) ? { lnNummer: txt(d.lnNummer) } : {}), ...(txt(d.lnProjekt) ? { lnProjekt: txt(d.lnProjekt) } : {}), ...(d.lnProjekt && typeof d.lnSchicht === "string" ? { lnSchicht: txt(d.lnSchicht) } : {}),   // OF-1 : le numéro du LN Büro (attribué à la naissance, gardé par les versions) ; absent = aujourd'hui
     akte: txt(d.akte) || null,
     // 29.09.2026 · Wortlaut 246 — L'A-NUMMER D'UNE CHECKLISTE. Une Checkliste
     // appartient à UNE A-Nummer, et deux A-Nummern d'une même AKTE font deux
@@ -1151,7 +1154,9 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
   // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
   // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
   const frei = letzteFreigabe(d);
-  if (freigabeMitnehmen && frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
+  // OF-1 (03.12) : un LN Büro (variante figée) repart SANS signature (plus haut) et donc sans Freigabe : la
+  // Freigabe d'un LN Büro suit la signature bureau, jamais une reprise. Sans variante : la règle d'hier.
+  if (freigabeMitnehmen && frei && !d.variante && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
     const text = `Freigabe übernommen aus v${d.version}`;
     neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
     neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];

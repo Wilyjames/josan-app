@@ -55,6 +55,14 @@ describe("① le rejeu (pur, invented data)", () => {
     expect(r.gesten.geaendert).toBe(4);
     expect(r.ueberfaelligEnde).toEqual({ alt: 4, neu: 0 });
     expect(vergleichZeilen(r).map((z) => z.text)).toContain("Verspätungen vermieden: 4 · neu entstanden: 0");
+    // M10 (04.12) lot P-2 : seules les sous-lignes qui changent (hier : aussi « · Erinnern: n → n (geändert: 0) »)
+    const sub = vergleichZeilen(r).filter((z) => z.key.startsWith("gesten-"));
+    for (const z of sub) { const p = r.gesten.pro_aktion[z.key.slice(7)]; expect(p.alt !== p.neu || p.geaendert > 0).toBe(true); }
+    expect(sub.length).toBeGreaterThan(0);
+    const still = { ...r, gesten: { ...r.gesten, pro_aktion: { ...r.gesten.pro_aktion, erinnern: { alt: 7, neu: 7, geaendert: 0 }, starten: { alt: 3, neu: 3, geaendert: 1 } } } };
+    const st = vergleichZeilen(still).map((z) => z.text);
+    expect(st.some((x) => x.startsWith("· Erinnern:"))).toBe(false);
+    expect(st).toContain("· Starten: 3 → 3 (geändert: 1)");
     // l'étape 1 : ouverte le jeu. 05.11, fermée le mar. 10.11 ; son échéance au serveur (12.11) n'est PAS lue (R3, revue M3) :
     // « avant » est recalculé par le jumeau avec la Frist du modèle (0 → 05.11 : en retard), comme « après »
     const k = vergleich({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 2 });   // 2 → lun. 09.11 : encore en retard
@@ -372,5 +380,31 @@ describe("⑥ R1 (revue M3) : Träger d'une étape Lohn / Geld — refusé dès 
     expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, lohnF)).toMatchObject({ nichtVerfuegbar: true });
     expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "zahlungsstelle" }, V)).toMatchObject({ nichtVerfuegbar: true });
     expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, V)).toMatchObject({ art: "traeger", eigen: true });
+  });
+  it("M10 (04.12) F1 (revue M3) : TOUTE classe du serveur refuse — kunde, extra, plan, person … ; mot d'un client dans la fonction : « Abgelehnt »", () => {
+    const mit = (schutz) => ({ ...V, schutz: { ...V.schutz, "schritt:arbeitsunfall#2": schutz } });
+    for (const s of ["kunde", "plan", "person", "signatur", "irreversibel", "unumkehrbar", "irgendwas"]) {
+      const a = aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(s));
+      expect(a, s).toMatchObject({ nichtVerfuegbar: true, abgelehnt: true, fehler: REJEU_TEXT.traeger_geschuetzt, schutz: s });
+      expect(a.fehler, s).toMatch(/^Abgelehnt/);
+    }
+    // schutz_extra du réglage (le serveur : « extra » rendu AVANT la paie quand netz:echt_alles est AUS)
+    const extra = { ...V, einstellungen: { ...V.einstellungen, werte: { ...V.einstellungen.werte, schutz_extra: ["arbeitsunfall"] } } };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, extra)).toMatchObject({ abgelehnt: true, schutz: "extra", fehler: REJEU_TEXT.traeger_geschuetzt });
+    const extraSchritt = { ...V, einstellungen: { ...V.einstellungen, werte: { ...V.einstellungen.werte, schutz_extra: ["arbeitsunfall#2"] } } };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, extraSchritt)).toMatchObject({ abgelehnt: true, schutz: "extra" });
+    // Lohn / Geld gardent leur texte
+    for (const s of ["paie", "geld"]) expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(s))).toMatchObject({ abgelehnt: true, fehler: REJEU_TEXT.traeger_schutz });
+    // VERS / DEPUIS une fonction d'un client (Rechnung, Mahnung, Angebot …)
+    for (const w of ["rechnungswesen", "mahnwesen", "kunden_service", "angebote"]) {
+      expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: w }, V), w).toMatchObject({ abgelehnt: true, fehler: REJEU_TEXT.traeger_geschuetzt });
+    }
+    const kundeF = { ...V, ablaeufe: V.ablaeufe.map((x) => ({ ...x, schritte: x.schritte.map((s) => (s.nr === 2 ? { ...s, funktion_id: "rechnung_eingang" } : s)) })) };
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, kundeF)).toMatchObject({ abgelehnt: true });
+    // « frei » explicite, ou rien : joué
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit("frei"))).toMatchObject({ art: "traeger", eigen: true });
+    expect(aenderungAus({ art: "traeger", ablaufId: "arbeitsunfall", nr: 2, wert: "einsatzleitung" }, mit(null))).toMatchObject({ art: "traeger", eigen: true });
+    // la Frist d'un pas protégé reste jouée
+    expect(aenderungAus({ art: "frist", ablaufId: "arbeitsunfall", nr: 2, wert: 5 }, mit("kunde"))).toMatchObject({ art: "frist", eigen: true, schutz: "kunde" });
   });
 });

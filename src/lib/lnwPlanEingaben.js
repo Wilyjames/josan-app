@@ -332,12 +332,13 @@ export function lnwPlanFassung(data, gruppe) {
   const g = lnwPlanGrundlage(data, gruppe);
   if (!g) return { grundlage: null, vorbereitungen: [], uebersprungen: ["kein_kasten"] };
   if (lnwMitIstzeiten(g.kp.kunde)) return { grundlage: g, vorbereitungen: [], uebersprungen: ["lnw_mit_istzeiten"] };
-  const r = lnwVorbereiten(lnwPlanVorbereitenArgs(g, g.kp.kunde));
+  const bp = data && Array.isArray(data.bueroProjekte) ? data.bueroProjekte : null;   // OF-1 (ln:projekt_buero_1203) : posée par le planFolger sous AN seulement
+  const r = lnwVorbereiten(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
   const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
   const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
     .filter((v) => v && v.entwurf)
     .map((v) => ({ periode: v.periode || null, entwurf: lnwPlanErgaenzt(v.entwurf, g.offen), zeilen: Array.isArray(v.zeilen) ? v.zeilen : [] })); // R35 : les zeilen, pour le comparatif de la signature (fassungStand.js)
-  return { grundlage: g, vorbereitungen, uebersprungen };
+  return r && r.buero ? { grundlage: g, vorbereitungen, uebersprungen, buero: r.buero } : { grundlage: g, vorbereitungen, uebersprungen };
 }
 
 // ------------------------------------------------------------

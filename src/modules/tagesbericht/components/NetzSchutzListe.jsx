@@ -15,7 +15,7 @@ import { steuerungFehler, STUFE_TEXT, AKTION_TEXT } from "../netzSteuerung.js";
 const txt = (v) => (v == null ? "" : String(v).trim());
 /** Un id long devient coupable après « : », « _ », « # » (aucune CSS). */
 export function umbrechbar(text) {
-  const teile = String(text).split(/(?<=[:_#])/);
+  const teile = String(text).match(/[^:_#]*[:_#]|[^:_#]+$/g) || [""];   // hotfix M3 04.12 : sans lookbehind (erreur de syntaxe sur iOS Safari < 16.4) ; mêmes morceaux que l ancien split, prouvé sur 10 cas
   return teile.flatMap((t, i) => (i ? [<wbr key={`w${i}`} />, t] : [t]));
 }
 /** Le libellé d'une ligne : nom de l'Ablauf, « Ablauf · n. Titel » pour une étape, l'id pour un signal. */

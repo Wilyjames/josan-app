@@ -27,6 +27,9 @@ const TAG = /^\d{4}-\d{2}-\d{2}$/;
 // les mots de la paie et de l'argent du catalogue serveur (netz_motor_schutz, 20261202000520), sur un identifiant de fonction
 const LOHN_WORT = /(lohn|urlaub|abwesen|zeitbefund|stundenzettel|monatsabschluss|gehalts?|entgelt)/;
 const GELD_WORT = /(zahlung|ueberweis|rueckzahl|auszahl|erstatt|bezahl|kaution|tank|strafzettel|bussgeld|kosten|bestellung|einkauf)/;
+// M10 (04.12) F1 (revue M3) : les mots du client du même catalogue (« kunde » y est jugé AVANT « geld » : Rechnung bezahlen, Mahnung …
+// Zahlung) — un Träger qui les porte ne se déplace pas non plus (hier : —)
+const KUNDE_WORT = /(kunde|auftraggeber|angebot|rechnung|nachtrag|ausschreib|mahn|lieferschein|gutschrift|inkasso|reklamation|aufmass)/;
 export const FRIST_MAX = 30;   // la règle du modèle (tagesbericht_ablauf_schreiben : 0–30 jours ouvrés)
 export const REJEU_MAX_SCHRITTE = 5000;
 export const GRUND_MIN = 3;
@@ -46,6 +49,10 @@ export const REJEU_TEXT = Object.freeze({
   schon_so: "Schon so eingestellt — nichts zu ändern.",
   traeger_schutz: "Lohn oder Geld: dieser Schritt wird nicht verschoben — darüber entscheidet ein Mensch.",
   traeger_neu: "Dieser Schritt ist noch nicht eingestuft: erst einstufen, dann verschieben.",
+  // M14 (04.12) F1-quater (e) : la liste blanche du serveur (20261204100030) — un pas sans « frei » explicite (hier : —)
+  traeger_nicht_freigegeben: "Nicht freigegeben: Schritt erst unter Einstufung als frei markieren",
+  // M10 (04.12) F1 (revue M3) : toute autre classe du serveur (Kunde, extra, Plan, Person, Unterschrift, Unumkehrbares) (hier : —)
+  traeger_geschuetzt: "Abgelehnt: geschützter Schritt (z. B. Kunde, Rechnung, Mahnung, besonders geschützt) — er wird nicht verschoben, darüber entscheidet ein Mensch.",
   kette_lohn: "Lohn: das Netz bleibt bei diesem Schritt auf Stufe 0 (Aus), bis „alle Abläufe“ entschieden ist — Erinnerungen hier nur von Hand.",
   kette_schutz: "Geschützter Schritt: die Erinnerung bleibt ein Vorschlag (höchstens Stufe 1).",
   ungueltig: "Angabe ungültig.",
@@ -167,8 +174,15 @@ export function aenderungAus(entwurf, verlauf) {
     // fonction de paie / d'argent (mots du catalogue serveur, netz_motor_schutz) ; non classée (« neu ») : dans le doute, non.
     // Le serveur rejuge (netz_reglage_schutz, 22023).
     const wort = (x) => LOHN_WORT.test(txt(x)) || GELD_WORT.test(txt(x));   // la fonction d'hier ET celle de demain
-    if (schutz === "paie" || schutz === "geld" || schutz === "neu" || wort(f) || wort(s.funktion_id)) {
-      return { fehler: schutz === "neu" ? REJEU_TEXT.traeger_neu : REJEU_TEXT.traeger_schutz, nichtVerfuegbar: true, schutz };
+    // M10 (04.12) F1 (revue M3) : TOUTE classe du serveur refuse (kunde, extra, plan, person, signatur, irreversibel …) — seul « frei »,
+    // ou rien, laisse passer ; et les mots du client sur la fonction d'hier / de demain (hier : paie, geld, neu et les mots Lohn / Geld)
+    const kunde = (x) => KUNDE_WORT.test(txt(x).toLowerCase());
+    // M14 (04.12) F1-bis nit 4 (revue M3) : le titre du pas aussi (indice d'affichage seulement ; le serveur juge, 20261204100020)
+    if ((schutz != null && schutz !== "frei") || wort(f) || wort(s.funktion_id) || kunde(f) || kunde(s.funktion_id) || kunde(s.titel)) {
+      const lohnGeld = schutz === "paie" || schutz === "geld" || wort(f) || wort(s.funktion_id);
+      return { fehler: schutz === "neu" ? REJEU_TEXT.traeger_neu : schutz === "ohne_freigabe" ? REJEU_TEXT.traeger_nicht_freigegeben   // F1-quater (e)
+        : lohnGeld ? REJEU_TEXT.traeger_schutz : REJEU_TEXT.traeger_geschuetzt,
+        nichtVerfuegbar: true, abgelehnt: true, schutz };
     }
     return { ...basis, wert: f, alt: s.funktion_id, schutz, eigen: true };
   }
@@ -450,14 +464,15 @@ export function belegText(beleg) {
   return t.join(" · ");
 }
 
-/** Les lignes de la différence : [{ key, text }]. */
+/** Les lignes de la différence : [{ key, text }]. M10 (04.12) lot P-2 : une sous-ligne par geste sans changement (même nombre avant /
+ *  après, aucun geste changé — « · Erinnern: 7 → 7 (geändert: 0) ») n'est plus montrée (hier : toute action présente). */
 export function vergleichZeilen(r) {
   if (!r || r.fehler) return [];
   const z = [];
   z.push({ key: "gesten", text: `Gesten des Netzes, die sich ändern würden: ${r.gesten.geaendert}` });
   for (const k of AKTIONEN) {
     const p = r.gesten.pro_aktion[k];
-    if (p && (p.alt || p.neu || p.geaendert)) z.push({ key: `gesten-${k}`, text: `· ${{ starten: "Starten", schliessen: "Schließen", weitergeben: "Weitergeben", erinnern: "Erinnern" }[k]}: ${p.alt} → ${p.neu} (geändert: ${p.geaendert})` });
+    if (p && (p.alt !== p.neu || p.geaendert)) z.push({ key: `gesten-${k}`, text: `· ${{ starten: "Starten", schliessen: "Schließen", weitergeben: "Weitergeben", erinnern: "Erinnern" }[k]}: ${p.alt} → ${p.neu} (geändert: ${p.geaendert})` });
   }
   if (r.verspaetung) {
     const v = r.verspaetung;
@@ -493,6 +508,7 @@ export function reglageFehler(r) {
   if (code === "PT409" || code === "40001") return { text: REJEU_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation|Probelauf/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: REJEU_TEXT.aus, gesperrt: true, neuLaden: false };
+  if (code === "22023" && f.includes("Schutz (ohne_freigabe)")) return { text: REJEU_TEXT.traeger_nicht_freigegeben, gesperrt: false, neuLaden: false };   // M14 F1-quater (e)
   if (code === "22023") return { text: f || REJEU_TEXT.ungueltig, gesperrt: false, neuLaden: false };
   return { text: f || REJEU_TEXT.nicht_gespeichert, gesperrt: false, neuLaden: false };
 }

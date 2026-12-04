@@ -26,7 +26,7 @@
 //  avec son motif, quand le Kunde n'est pas réglé ou qu'un code de rôle n'a
 //  pas de correspondance.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../lnNummerBruecke.js"; import { LNW_VARIANTE_INFRAGO_BUERO } from "../../../lib/lnwInfragoBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -106,7 +106,7 @@ export default function LnwTab({
   // d'écriture de la maison, qui descendent maintenant jusqu'ici.
   akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, mutiereStammdaten = null, /* HOTFIX LN-ZEITRAUM 11.11 : la porte des Stammdaten de l'hôte */ // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
 }) {
-  // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
+  const bueroProjekte = useBueroProjekte(); /* OF-1 (ln:projekt_buero_1203) : AUS = null, rien lu */ // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
   // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
   // masque l'autre en silence.
   const kannSenden = darfBereich("dokument-senden", drole, schreibRechte);
@@ -330,7 +330,7 @@ export default function LnwTab({
     () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
     [weeks, gruppe]); /* K3-SCHALTER-D2 (#20 6500331232) : sous tables la liste porte des TÊTES ; la Vorbereitung lit le contenu (tabellen, Fassung) et la quittance range la fiche ENTIÈRE — les pièces de la grappe se rechargent complètes par dokument_lesen (listenLeser.js). Sous kv : la liste telle quelle ; `dokListe` garde une référence stable (le rechargement ne boucle pas). */ const derGruppe = useMemo(() => { const keys = new Set([gewaehlt && gewaehlt.key, grundlage && grundlage.baustelleKey, ...((grundlage && grundlage.baustellen) || []), ...kaestenDerGruppe].filter(Boolean)); return (d) => keys.has(d.baustelle) || (Array.isArray(d.baustellen) && d.baustellen.some((k) => keys.has(k))); }, [gewaehlt, grundlage, kaestenDerGruppe]); const dokListe = useMemo(() => (dokQ.data === undefined ? null : (dokQ.data || [])), [dokQ.data]); const dokumenteVoll = useVolleDokumente(dokListe, derGruppe);
   const anlegenLaeuft = useRef(false); const quittierenGeste = async (dok, auftrag, { zurueck = false } = {}) => { try { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }, { zurueck }); frisch(); return r; } catch (e) { return { refus: { text: schreibFehlerText(e) } }; } }; // W2 · 26.10.2026 : la quittance du LN-Manager, sous le droit « dateien » de la porte `speichern`
-  const entwurfAnlegen = async (entwurf) => {
+  const entwurfAnlegen = async (entwurf, gab = null) => {
     if (anlegenLaeuft.current || !entwurf) return null;
     anlegenLaeuft.current = true;
     try {
@@ -338,7 +338,7 @@ export default function LnwTab({
         ...entwurf,
         akte: entwurf.akte || (akte && akte.nummer) || null,
         baustellen: kaestenDerGruppe, von: akteur,
-        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt",
+        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
       });
       frisch();
       return r;
@@ -359,7 +359,7 @@ export default function LnwTab({
   // destinataires.
   const sendenGeste = async (id, { ziele = [], von = "" } = {}) => {
     const dok = await vollesDokument(id, dokQ.data);   // K3-SCHALTER-D2 (PRÜFER-20 ROT 1) : le gabarit lit le contenu — sous tables la fiche complète (dokument_lesen), jamais la tête
-    const gab = dok ? gabaritFuerDokument(dok) : null;
+    const gab = dok ? gabaritFuerDokument(dok, { variante: lnwVarianteFuerDokument(dok, bueroProjekte) }) : null;   // OF-1 : AUS = la variante nulle, le gabarit d'aujourd'hui
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
     // W5 (b) : sous `ln:ordre_unterschrift`, libérer puis envoyer en un geste ; AUS : versenden seul, comme hier
@@ -479,7 +479,7 @@ export default function LnwTab({
 
       {gewaehlt && gruppe && (
         <LnwVorbereitung
-          lnZeitraum={grundlage ? grundlage.lnZeitraum : null}
+          lnZeitraum={grundlage ? grundlage.lnZeitraum : null} bueroProjekte={bueroProjekte}
           stammdaten={sd}
           kundeName={(grundlage && grundlage.kundeName) || clean(gewaehlt.kunde)}
           einsaetze={einsaetze}

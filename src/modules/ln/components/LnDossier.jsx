@@ -46,7 +46,7 @@
 //  est un `GeduldigesFeld` — elle ne refuse pas lettre par lettre.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { lnInKorrekturGlockeAn, einreicherVon } from "../inKorrekturGlocke.js";   // L3 v2 (C10) : ln:in_korrektur_glocke_1130 (AUS)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnInKorrekturGlockeAn, einreicherVon } from "../inKorrekturGlocke.js";   // L3 v2 (C10) : ln:in_korrektur_glocke_1130 (AUS)
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -517,7 +517,7 @@ export default function LnDossier({
                     ))}
                   </JosanWahl>
                 </label>
-                {lnInKorrekturGlockeAn() && phaseWahl === "in_korrektur" && <label className="lnd-feld"><span className="lbl">{tt("Korrekturfrist")}</span><input type="date" className="inp" data-anker="lnd-korrekturfrist" value={frist} onChange={(ev) => setFrist(ev.target.value)} /></label>}<label className="lnd-feld lnd-feld-weit">
+                {lnInKorrekturGlockeAn() && phaseWahl === "in_korrektur" && <label className="lnd-feld"><span className="lbl">{tt("Korrekturfrist")}</span><DatumFeld className="inp" data-anker="lnd-korrekturfrist" value={frist} onChange={(ev) => setFrist(ev.target.value)} /></label>}<label className="lnd-feld lnd-feld-weit">
                   <span className="lbl">{tt("Grund")}</span>
                   {/* Clause 249 : jugé à la sortie du champ, pas à chaque lettre.
                       L'ancre passe par `ankerName` et NON par un attribut de

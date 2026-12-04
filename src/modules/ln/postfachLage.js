@@ -65,10 +65,10 @@ export function standAus(roh) {
  */
 export function postfachRechnen({
   dokumente = null, lnState = null, weeks = null, stand = null, zeiger = null,
-  schichten = undefined, einsaetzeVon = weekEinsaetze,
+  schichten = undefined, einsaetzeVon = weekEinsaetze, varianteFuer = null,   // OF-1 (03.12) : le lecteur de la variante Büro (projektBuero.js#bueroVarianteLeser) ; null = aujourd'hui
 } = {}) {
   const kaesten = kaestenAusWochen(weeks);
-  const lesung = postfachLesen({ dokumente, klassisch: lnState, kaesten, weeks });   // R35 PF1 : le statut de la tafel, par sa fonction
+  const lesung = postfachLesen(varianteFuer ? { dokumente, klassisch: lnState, kaesten, weeks, varianteFuer } : { dokumente, klassisch: lnState, kaesten, weeks });   // R35 PF1 : le statut de la tafel, par sa fonction
   const zeilen = schichten !== undefined ? schichten : schichtenAusWochen(weeks, { einsaetzeVon });
   const st = standAus(stand);
   // Les décisions du manager NON LUES rendent le radar non mesuré : sans

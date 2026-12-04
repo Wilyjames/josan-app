@@ -49,13 +49,14 @@ Steuerung (`zwilling:steuerung_1201`) an sind.
      Geld, nicht eingestuft (« neu ») oder Urteil gescheitert (im Zweifel nein) → **22023**, nichts geschrieben; auch nicht
      **zu** einer Lohn- / Geld-Funktion (nach dem Schreiben erneut geurteilt, die Ausnahme macht es rückgängig). Die Karte sagt
      es vorher (« Lohn oder Geld: dieser Schritt wird nicht verschoben — darüber entscheidet ein Mensch. », kein Übernehmen).
-     Die Frist eines Lohn-Schritts bleibt einstellbar. « Kunde » (z. B. Rechnung) wird nicht gesperrt.
+     Die Frist eines Lohn-Schritts bleibt einstellbar. **Seit 20261204100010 (F1, siehe unten): jede Schutzklasse sperrt den
+     Träger** — auch « Kunde » (Rechnung, Mahnung …) und « extra »; nur « frei » (oder keine Klasse) lässt verschieben.
    - Stufe / Eskalation: der Weg der Steuerung des Netzes, unverändert (`netz_steuerung_simulation_melden` mit dem
      Fingerabdruck des Verlaufs, dann `netz_steuerung_anwenden`) — 2 Aufrufe, Versionen in der Steuerung.
 4. **Verwerfen** — nichts wird gesendet.
 5. **Zurücksetzen** — ein Klick je geltender Version: `netz_reglage_zurueck(p_version, p_grund)` stellt « vorher » wieder her,
    als **neue** Version (PT409, wenn der Schritt inzwischen anders ist). Ein Träger-Zurück verschiebt den Schritt auch:
-   Lohn / Geld / Urteil gescheitert → 22023.
+   Lohn / Geld / Urteil gescheitert → 22023 (seit 20261204100010: jede Schutzklasse außer « neu », siehe F1).
    « gilt » (R6) = die Version ist die **letzte ihres Schritts** (Frist und Träger zusammen), der Schritt steht **noch genau** in
    ihrem « nachher », der Ablauf ist nicht archiviert — genau dort bietet die Karte « Zurücksetzen » an.
 
@@ -86,6 +87,44 @@ Beleg (« Median gemessen: … ») und schlägt den Grund vor. Nach Übernehmen 
 - `eskalation` mit `name:WT` (z. B. `["erinnerung:2","vertretung:3","leitung:5"]`): Einstellung der **globalen** Werktage je
   Stufe (Steuerung), wie bisher.
 
+## Revue M3 (04.12) — F1, F2, F3 (Migration `20261204100010_netz_reglage_schutz_2.sql`)
+Inverse `supabase/rollback/20261204100010_netz_reglage_schutz_2_inverse.sql` (nie automatisch; 55000 unter dem Schlüssel;
+stellt die drei Körper von `20261203100000` Byte für Byte wieder her). `20261203100000` selbst wird **nicht** umgeschrieben.
+
+- **F1 — ein geschützter Schritt wird nicht verschoben, welche Klasse auch immer.** Befund (nachgeprüft, auch am Körper von
+  gestern ausgeführt): `netz_reglage_schutz` sperrte nur paie / geld / neu; `netz_motor_schutz` (20261202000520) gibt aber eine
+  **andere** Klasse vorher zurück — « extra » vor dem Lohn-Test, wenn `netz:echt_alles` AUS ist (`schutz_extra` der Einstellung,
+  unter `netz:schutz_erweitert` auch die Lose `rechnung_verfolgung` / `steuer_finanzamt` / `ust_bwa` …), « kunde » vor « geld »
+  (« Rechnung bezahlen », « Mahnung … Zahlung »), auch plan / person / signatur / irreversibel. Ergebnis gestern: `null`, der
+  Träger wurde verschoben (gemessen: zwei « Kunde »-Schritte verschoben, Version 1 und 2). Korrektur, beides:
+  1. `netz_reglage_schutz` gibt **jede** Klasse ungleich null zurück; nur ein ausdrückliches « frei » (oder nichts) lässt durch.
+     Reihenfolge: paie, geld, jede andere Klasse, « neu » zuletzt (eine Klasse versteckt sich nicht hinter dem neuen
+     Fingerabdruck eines verschobenen Schritts).
+  2. Zusätzlich der **direkte Wort-Test** am Schritt selbst (Ablauf-Id + Name, Funktion-Id + Name, Titel):
+     `netz_echt_alles_lohnwort` (Lohn), dann `netz_schutz_wortliste` (volle Liste von 000480), dazu `schutz_extra` und die
+     Lose — ohne Schlüssel und ohne die Reihenfolge des Motors. Warum: der Motor hängt an drei Schlüsseln; unter der
+     Entscheidung « alle Abläufe » gibt er « neu » vor allem anderen zurück, sobald ein Schritt verschoben oder ein Ablauf
+     umbenannt ist — die Prüfung **nach** dem Schreiben und beim Zurücksetzen sähe dann weder « Kunde » noch « Geld ».
+     Folge (gewollt, « im Zweifel nein »): ein Schritt mit « Skonto », « Prämie », « Arbeitszeit » … ist nicht verschiebbar,
+     auch wenn der Motor von gestern ihn frei ließ.
+  - Übernehmen: **vor** dem Schreiben jede Klasse → 22023; **nach** dem Schreiben jede Klasse außer « neu » (der neue
+    Fingerabdruck des verschobenen Schritts) → 22023, die Ausnahme macht das Schreiben rückgängig (z. B. **zu** einer Lohn- oder
+    Rechnungs-Funktion). Zurücksetzen: vor und nach dem Schreiben jede Klasse außer « neu » → 22023, nichts geschrieben.
+  - **Die Frist bleibt auf einem geschützten Schritt einstellbar** (wie gestern): sie verschiebt nichts, hebt keine Stufe,
+    die Leitung entscheidet mit Grund und Simulation.
+  - Client (`rejeuReglage.js`, `aenderungAus`): jede Klasse aus `verlauf.schutz` (auch « extra » aus `schutz_extra`) und
+    Kunden-Wörter in der alten / neuen Funktion (Rechnung, Mahnung, Angebot, Kunde …) → nicht verfügbar; die Karte sagt
+    « Abgelehnt: geschützter Schritt … — er wird nicht verschoben, darüber entscheidet ein Mensch. » (`data-regel-abgelehnt`),
+    kein Übernehmen, 0 Aufrufe. Lohn / Geld behalten ihren Text. Unter AUS: nichts geändert (keine Karte).
+- **F3** — ein riesiges `nr` (99999999999) ergab 22003 (Cast nach int); jetzt **vor** dem Cast auf 1–8 begrenzt (die Tabelle:
+  `check (nr between 1 and 8)`) → 22023.
+- **F2 — « Simulation verlangt » ist ein Schutz gegen Versehen, keine Garantie des Servers.** `p_ergebnis` (die Zusammenfassung
+  des Nachspielens) wird **vom Client geschickt**; der Server prüft nur seine Form (Objekt ≤ 4 000 Zeichen, `art` = die des
+  Entwurfs, `von` / `stichtag` als Datum) und die Version des Ablaufs (PT409). Er spielt **nicht** selbst nach und kann nicht
+  beweisen, dass eine Simulation stattfand oder dass ihre Zahlen stimmen: ein Konto der Leitung, das die RPC direkt ruft,
+  kann eine erfundene Zusammenfassung senden. Was der Server **garantiert**: Leitung allein (42501), Grund 3–300 Zeichen, Form
+  des Entwurfs, Schutz (F1), Version (PT409), jede Änderung versioniert und mit einem Klick zurücksetzbar.
+
 ## AUS
 Keine Karte, keine Lesung, kein Hörer; das Cockpit und die Steuerung sind Byte für Byte die von gestern (md5-Bänke).
 Server: die drei RPC antworten 55000 vor jedem Lesen; nichts wird geschrieben.
@@ -95,6 +134,15 @@ Schlüssel AUS (sofort). Inverse: verweigert 55000 unter dem Schlüssel oder sol
 « Zurücksetzen »); entfernt die 9 Funktionen; die (leere) Tabelle bleibt. 0 DELETE.
 
 ## Bänke
+- `src/modules/tagesbericht/__tests__/netz-reglage-schutz-1204-pglite.test.js` (F1 / F3, 20261204100010) — Schlüssel AUS:
+  55000 zuerst (auch mit riesigem `nr`, auch Mitarbeiter), nichts geschrieben; « Rechnung bezahlen », « Mahnung … Zahlung »,
+  Lohn, Geld, `schutz_extra` (neutraler und Lohn-Ablauf) → 22023, nichts geschrieben, und der Körper von gestern (Inverse in
+  einer zurückgerollten Transaktion) gab `null`; « Skonto » / « Prämie » (Motor von gestern frei) → 22023; **zu** Lohn / Rechnung
+  → 22023 (rückgängig); frei → geschrieben; Zurück eines Kunde gewordenen Schritts → 22023; Frist eines geschützten Schritts
+  → geschrieben; unter `netz:echt_alles` + `netz:schutz_erweitert` AN: extra eines « frei » eingestuften Schritts, Lohn als
+  « frei » eingestuft, nicht eingestuft → 22023, « frei » → geschrieben und zurück; `nr` 0, 9, −1, 1.5, 99999999999, 1e30
+  → 22023; Körper = 100000 + nur Zeilen « -- F1 » / « -- F3 », gleiche Rechte, Inverse Byte für Byte, Migration erneut gespielt
+  = ihr Körper; Zeit (48 Abläufe): anwenden Träger ≈ 20–50 ms, < 1 s.
 - `src/modules/tagesbericht/__tests__/netz-reglage-1203-pglite.test.js` — AUS 55000 und nichts schreibt; Inverse hin / zurück /
   wieder hin; Rechte (Leitung ja; Büro, Abteilungen, Lohn, Mitarbeiter, ohne Profil 42501); Übernehmen (55000 ohne Simulation,
   PT409, 22023); Zurücksetzen; R1 (Träger Lohn / Geld / zu Lohn → 22023, nichts geschrieben; frei → geschrieben; Urteil

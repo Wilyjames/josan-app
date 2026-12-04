@@ -10,7 +10,7 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useEffect, useMemo, useState } from "react"; import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */ import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
+import { Fragment, Suspense, useEffect, useMemo, useState } from "react"; import { lnVersandEinstieg, LnVersandSchirm } from "../lnVersand/lnVersandEinstieg.js";   /* M12 (03.12) OF-2, clé ln:mail_ms_1203 */ import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */ import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
@@ -33,8 +33,8 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */;
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -188,7 +188,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // n°112 : rattacher une Baustelle à la main.
   const [bstNeu, setBstNeu] = useState("");   const [, setLadeTick] = useState(0); useEffect(() => { const ab = aufPlanLadestand(() => setLadeTick((n) => n + 1)); return () => { ab(); }; }, []); const planLaedt = planLaedtNoch(null, berlinTag(new Date()));   // BA-04 · G23 : une semaine passée encore en chargement → l'Ist peut être trop petit, et l'écran le dit
 
-  const projekt = projekte.find((p) => p.id === offenId) || null;
+  const projekt = projekte.find((p) => p.id === offenId) || null; const modell = schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(projekt);   /* M11 : projet du modèle → ni Kandidaten, ni forecast, ni nachtragErkennen, ni registre T51 (aucune donnée supprimée) */
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
   const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog, heute: berlinTag(new Date()) }) : null,
     [weeks, projekt, katalog]);
@@ -211,9 +211,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     const v = Object.values((projekt && projekt.sollStunden) || {}).filter((x) => x != null && x !== "");
     return v.length ? v.reduce((s, x) => s + (+x || 0), 0) : null;
   }, [projekt]);
-  const kandidaten = useMemo(() => projekt
+  const kandidaten = useMemo(() => projekt && !modell
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
-    [projekt, ist, katalog, nachtraege]);
+    [projekt, ist, katalog, nachtraege, modell]);
   // n°116 : le budget se PILOTE, il ne se facture pas. L'alerte vit à côté de
   // la barre — là où on lit déjà le budget — et non dans une liste dont chaque
   // ligne porte un bouton « Als Nachtrag erfassen ».
@@ -428,8 +428,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   };
 
   // ============ ÉTAGE 1 — les cartes projets ============
-  useModulBandMelden("projekte", enteteModellAn() && !projekt ? { bereiche: PJ_BEREICHE, aktiv: bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"), onWahl: (x) => setPjSeg(x) } : null);   /* n°1055 : sous AN, les Bereiche passent dans la bande du Ressort */ if (!projekt) { const pjGruppe = bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"); const archivIds = new Set(projekte.filter((p) => p.archiviert).map((p) => p.id)); const offenAlle = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)); const nOffen = offenAlle.filter((n) => !archivIds.has(n.projektId)).length; const nOffenArchiv = offenAlle.length - nOffen;   /* revue 11.11 (P-18, TRANCHÉ) : le Kopf compte les Nachträge des projets de la LISTE ; ceux des projets archivés restent dits (« … im Archiv »), jamais tus */ const nOhne = darfProjekt ? vorschlaege.length : 0; return (
-    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}>{enteteModellAn() ? null : <><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}${nOffenArchiv ? ` (+${nOffenArchiv} ${tt("im Archiv")})` : ""}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} /></>}{suchKopf}
+  const pjListe = lnVersandEinstieg(PJ_BEREICHE, PJ_REITER_LABEL, drole); /* M12 (03.12) OF-2 (AUS = mêmes listes) */ useModulBandMelden("projekte", enteteModellAn() && !projekt ? { bereiche: pjListe.bereiche, aktiv: bereichVonSeg(pjListe.bereiche, pjSeg, "projekte"), onWahl: (x) => setPjSeg(x) } : null);   /* n°1055 : sous AN, les Bereiche passent dans la bande du Ressort */ if (!projekt) { const pjGruppe = bereichVonSeg(pjListe.bereiche, pjSeg, "projekte"); const archivIds = new Set(projekte.filter((p) => p.archiviert).map((p) => p.id)); const offenAlle = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)); const nOffen = offenAlle.filter((n) => !archivIds.has(n.projektId)).length; const nOffenArchiv = offenAlle.length - nOffen;   /* revue 11.11 (P-18, TRANCHÉ) : le Kopf compte les Nachträge des projets de la LISTE ; ceux des projets archivés restent dits (« … im Archiv »), jamais tus */ const nOhne = darfProjekt ? vorschlaege.length : 0; return (
+    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}>{enteteModellAn() ? null : <><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}${nOffenArchiv ? ` (+${nOffenArchiv} ${tt("im Archiv")})` : ""}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={pjListe.bereiche} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={pjListe.reiter} /></>}{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</span>{projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}>🗄 {tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
@@ -656,7 +656,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 </tr></tbody></table>
             </div>}
           </div>
-        </div>
+        </div>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{/* M12 (03.12) OF-2 */}
       </section>
     </div>
   ); }
@@ -742,7 +742,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* §9.4 FORECAST — la marge ACQUISE et la marge possible ne se
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}
-          {(() => {
+          {!modell && (() => {
             // audit 11.11 — LE CADRE COMPTAIT LES AVENANTS DEUX FOIS : on passait
             // `stand.gesamt` (commande + Nachträge genehmigt) à `forecast`, qui
             // rajoute les Nachträge genehmigt. Budget 600 €, 1 450 € accordés,
@@ -783,7 +783,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           sd={data && data.stammdaten ? data.stammdaten : null}
           verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
           drole={drole} akteur={akteur} toast={toast} />
-      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} />
+      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} modellExtras={modell ? (n) => <><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>{darfSchreiben && nachtragNaechste(n.status).includes("abgerechnet") && <button className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert="abgerechnet" onClick={() => statusSetzen(n, "abgerechnet")}>→ {tt(AKTION_LABEL.abgerechnet)}</button>}{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}</> : undefined} />
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
@@ -915,7 +915,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) }); }} /></label>
           </div>
         </div>
-      </section>
+      </section>{lnProjektBueroAn() && <ProjektLnModus projekt={projekt} darf={istAdmin(drole)} setzen={sollSetzen} />}{/* M9 (03.12) OF-1 : AUS = rien */}
 
       {/* ---- ÉTAGE 2/3 : le tableau par période, dépliable ---- */}
       <section className="sec">
@@ -961,7 +961,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       </section>
 
       {/* ---- Les CANDIDATS de la machine ---- */}
-      <section className="sec">
+      {!modell && <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
           <span className="sec-t" data-anker="projekte.nachtrag-kandidaten">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
         {/* §9.3 — les détections que la comparaison au Soll ne peut PAS voir :
@@ -1020,7 +1020,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ---- Les Nachträge erfasst : le circuit + le PDF ---- */}
       <section className="sec">
@@ -1070,7 +1070,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Le liseré de la carte porte la couleur du statut : on voit d'un
               coup d'œil ce qui dort en « erfasst » et ce qui est acquis. */}
           {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerRegister projekt={projekt} nachtraege={projektNachtraege} />}{/* T51 W3 : le registre du Tracker, read_from projekte:nachtrag_tracker (AUS : pas monté, la liste reste telle quelle) ; les gestes restent sur les cartes */}<div className="kf-liste">
-          {projektNachtraege.map((n) => {
+          {!modell && projektNachtraege.map((n) => {
             // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
             // source, pour que l'écran et le repository ne divergent pas.
             const naechste = nachtragNaechste(n.status)   // PN-10 : genehmigt → storniert sous projekte:nachtrag_storno

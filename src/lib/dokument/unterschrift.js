@@ -45,6 +45,7 @@ import {
   Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 import { istLnwVorlage } from "../lnwVordruck.js";
+import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../lnwInfragoBuero.js";   // OF-1 (03.12) : la variante se fige à la signature bureau
 import { istStorniert } from "../istStorniert.js"; import { dokUnterschriftNachFreigabeAn } from "./lnL2Schalter.js";   /* P76 · QCM K10.6b */   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -370,7 +371,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // (`LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN`), à trancher par le propriétaire.
   // Allumée, un Leistungsnachweis ne se signe que libéré (`letzteFreigabe`) ou
   // parti (`gesendet`, `zurück erhalten`) ; Checkliste et Kontrolle jamais.
-  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {
+  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && zone.id !== BUERO_ZONE_ID && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {   // OF-1 : le bureau signe AVANT la Freigabe (préparer → corriger → signer → Freigabe) ; zone absente hors variante
     return refus("nicht_freigegeben", { zustand: d.zustand });
   }
   const name = txt(person && person.name);
@@ -622,7 +623,10 @@ export function unterschreiben(dokument, zonen, {
     // `modus` passé à la main ne vaut rien sans la session que la porte a jugée.
     modus: kunde && kundenModus ? UNTERSCHRIFT_MODUS_KUNDE : null,
   };
-  const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
+  // OF-1 (03.12) : la signature de la zone bureau FIGE la variante sur le document — un LN signé ne change
+  // plus d'aspect si le réglage du projet change ensuite. Toute autre zone : rien de plus (AUS à l'octet).
+  const fige = z.id === BUERO_ZONE_ID ? { variante: LNW_VARIANTE_INFRAGO_BUERO } : {};
+  const neu = normDokument({ ...d, ...fige, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
   const stand = unterschriftenStand(neu, zonen, { papier });
   if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false, stand };
   // ------------------------------------------------------------
