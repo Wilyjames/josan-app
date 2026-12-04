@@ -56,6 +56,7 @@ const CSS = `
 .lnv-meldung{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:1px solid var(--linie-weich);border-left:3px solid #b3261e;border-radius:var(--r-m);background:var(--flaeche)}
 .lnv-meldung-t{font-weight:var(--fw-text);color:var(--tinte)}
 :root[data-theme="dark"] .lnv-meldung{border-left-color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lnv-ok{color:#6fd08c}:root:not([data-theme="light"]) .lnv-warn{color:#f2b65a}:root:not([data-theme="light"]) .lnv-err{color:#ff8a80}:root:not([data-theme="light"]) .lnv-fehler{color:#ff8a80}:root:not([data-theme="light"]) .lnv-meldung{border-left-color:#ff8a80}}   /* sombre automatique du système (revue train16 R3) */
 .lnv-fuss{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 @media (max-width:560px){.lnv-feld,.lnv-feldzeile>.lnv-feld{max-width:none;flex-basis:100%}.lnv .lnv-feldzeile>button,.lnv .lnv-fuss>button{width:100%}.lnv-raster{grid-template-columns:minmax(0,1fr)}.lnv .lnv-reiter{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.lnv .lnv-reiter::-webkit-scrollbar{display:none}.lnv .lnv-reiter>.pa2-reit{flex:0 0 auto}}
 :root[data-theme="dark"] .lnv-ok{color:#6fd08c}:root[data-theme="dark"] .lnv-warn{color:#f2b65a}:root[data-theme="dark"] .lnv-err{color:#ff8a80}:root[data-theme="dark"] .lnv-fehler{color:#ff8a80}
