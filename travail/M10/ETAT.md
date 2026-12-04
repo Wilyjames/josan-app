@@ -863,3 +863,6 @@ Ordre de la propriétaire : fusionner les deux sessions, que rien ne se perde, p
   - T1 : base = A5 + une migration de greffe (`netz_schritt_erledigt`, 21 conditions de fin, `fakt_da` sur le corps T2).
   - T16 : base = A4 (porte de l'Einstufung plus prudente) + vérification des bancs de l'ancien conteneur.
 - L'ancien conteneur n'ouvre plus rien et ne pousse plus de code. La session « grand chantier » est la seule M10 active.
+
+## ~15:05Z — lu : travail/M3/POSE-DEUX-COMPTES-1204.md (1bf592ee51)
+M10 a lu la règle de pose à deux comptes. M10 ne pose rien avant confirmation directe de la propriétaire dans sa session ; ensuite, pour chaque branche : demande en §5 (branche · SHA · base · migrations · clés · bancs UTC/Berlin · captures), GO écrit de M3 pour CE SHA, verrou VERROU-POSE.md, base = dernière prod de CMP-PAIE-1122, staging puis prod, cmp paie identique, journal. Fichiers de présentation M9/M11/M12/M13 : pas touchés sans arbitrage M3 (concerne C5 sur lnVersand/** → arbitrage M3 demandé avant toute pose).
