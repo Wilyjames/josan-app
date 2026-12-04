@@ -24,7 +24,7 @@
 // `admin.auth.getUser(jwt)` interroge le service Auth (signature, expiration,
 // session) avant tout geste ; sans jeton valide, 401. Vérifié le 04.11.2026.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";   // M12 (03.12) OF-3 : invitations par Microsoft sous auth:einladung_ms_1203 — module chargé à la demande (fin du fichier)
 
 // ---- s2:cors — LOT S2 (03.11.2026) : CORS nur für die Ursprünge der App.
 //  Vorher « * » : jede Seite im Netz durfte diese Funktion aus dem Browser
@@ -669,7 +669,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         inv = { user: { id: link.user.id } };
       } else {
         // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
-        const { data: gesendet, error: invErr } = await admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined);
+        const { data: gesendet, error: invErr } = await einladungOderSupabase(admin, "invite", "einladung", email, redirectTo, () => admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined));   // OF-3 : AUS = l'appel d'hier
         // ============================================================
         //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI
         //  INVITÉ PLUSIEURS MITARBEITER À LA FOIS. »
@@ -692,7 +692,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         //  quels. C'est la même règle que S32 (lib/kontenFehler.js) : un
         //  corps seul ne sépare pas « non » de « pas maintenant ».
         // ============================================================
-        if (invErr) {
+        if (invErr) { if (msFehlgeschlagen(invErr)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
           const roh = String(invErr.message || "");
           const status = (invErr as { status?: number }).status || 0;
           const istLimit = status === 429 || /rate limit|too many/i.test(roh);
@@ -789,7 +789,7 @@ const behandeln = async (req: Request): Promise<Response> => {
         email,
         recipientDomain,
         invitedAt: new Date().toISOString(),
-        delivery: ohneMail ? "nicht_gesendet_testadresse" : "smtp_accepted",
+        delivery: ohneMail ? "nicht_gesendet_testadresse" : (inv && MS_ZUGESTELLT.has(inv) ? "ms_graph" : "smtp_accepted"),
         ersetzt,
       });
     }
@@ -851,9 +851,9 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (!vorhanden) return json({ error: "Kein Konto zu dieser E-Mail — bitte normal einladen.", grund: "kein_konto" }, 404);
       if (vorhanden.email_confirmed_at)
         return json({ error: "Dieses Konto ist bereits aktiv — eine Einladung erneut zu senden ändert nichts.", grund: "schon_aktiv" }, 409);
-      const { error: rErr } = await admin.auth.resetPasswordForEmail(email,
-        redirectTo ? { redirectTo } : undefined);
-      if (rErr) {
+      const { error: rErr, ms: rMs } = await einladungOderSupabase(admin, "recovery", "einladung", email, redirectTo, () => admin.auth.resetPasswordForEmail(email,
+        redirectTo ? { redirectTo } : undefined));
+      if (rErr) { if (msFehlgeschlagen(rErr)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
         const roh = String(rErr.message || "");
         const status = (rErr as { status?: number }).status || 0;
         console.error("admin-accounts: reinvite abgelehnt", status, roh);   // T23 : le texte brut reste au journal
@@ -865,7 +865,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       }
       console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
       const gespurt = await spur("reinvite", String(vorhanden.id), null, null, { email, ...(body.sammel === true ? { sammel: true } : {}) });
-      return json({ ok: true, spur: gespurt, userId: vorhanden.id, email, delivery: "smtp_accepted", art: "passwort_link" });
+      return json({ ok: true, spur: gespurt, userId: vorhanden.id, email, delivery: rMs ? "ms_graph" : "smtp_accepted", art: "passwort_link" });
     }
 
     // --- ATTRIBUER / CHANGER LE RÔLE (drole) D'UN COMPTE DISPOSITION ---
@@ -1001,14 +1001,14 @@ const behandeln = async (req: Request): Promise<Response> => {
       const normalizedEmail = normalizeEmail(email);
       if (!normalizedEmail) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
       if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
-      const { error } = await admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined);
-      if (error) {
+      const { error, ms: pMs } = await einladungOderSupabase(admin, "recovery", "passwort", normalizedEmail, redirectTo, () => admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined));
+      if (error) { if (msFehlgeschlagen(error)) return msFehlerAntwort();   // OF-3 : échec Graph visible, pas de repli
         console.error("admin-accounts: resetPassword/mail", String(error.message || ""));   // T23
         return json({ error: "Die E-Mail zum Zurücksetzen wurde nicht verschickt — bitte später erneut versuchen (Details im Server-Protokoll).",
           grund: "unbekannt" }, 400);
       }
       const gespurt = await spur("resetPassword", "", null, null, { art: "passwort_link", email: normalizedEmail });
-      return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted", spur: gespurt });
+      return json({ ok: true, email: normalizedEmail, delivery: pMs ? "ms_graph" : "smtp_accepted", spur: gespurt });
     }
 
     // --- ACTIVER / DÉSACTIVER ---
@@ -1173,3 +1173,47 @@ const behandeln = async (req: Request): Promise<Response> => {
 };
 
 Deno.serve((req) => mitCors(req, behandeln));
+
+
+// ============================================================
+//  M12 (03.12) OF-3 — LE CHEMIN MICROSOFT DES INVITATIONS ET LIENS DE MOT DE PASSE (clé auth:einladung_ms_1203, AUS).
+//  einladungOderSupabase : clé ≠ "an", secrets MS absents, pas d'« Absender für Einladungen » prêt (liste ln_mail_absender,
+//  Testmail OK, ni inactif ni abwesend), ou la moindre erreur de lecture → `heute()` : l'appel Supabase d'hier, tel quel.
+//  Sinon : auth.admin.generateLink (type invite | recovery) crée le lien SANS l'envoyer, puis le modèle (invite.html /
+//  reset-password.html) part par Graph /sendMail depuis l'Absender. Rend { data, error, ms } comme l'appel d'hier
+//  ({ data, error }) : les réponses et motifs qui suivent ne changent pas. Le lien n'est JAMAIS journalisé ni rendu ;
+//  le journal ne reçoit que le code Graph assaini.
+//  recovery sur une adresse sans compte : comme resetPasswordForEmail (aucun refus visible), rien ne part.
+//  invite dont l'envoi Graph échoue après la naissance du compte : erreur « unbekannt » d'hier ; « Einladung erneut
+//  senden » relance l'envoi (même chemin).
+// ============================================================
+const MS_ZUGESTELLT = new WeakSet<object>();
+function msEnv() {
+  return { MS_TENANT_ID: Deno.env.get("MS_TENANT_ID") || "", MS_CLIENT_ID: Deno.env.get("MS_CLIENT_ID") || "",
+    MS_CLIENT_SECRET: Deno.env.get("MS_CLIENT_SECRET") || "" };
+}
+// deno-lint-ignore no-explicit-any
+async function einladungOderSupabase(admin: any, typ: "invite" | "recovery", art: "einladung" | "passwort", email: string,
+  redirectTo: string | undefined, heute: () => Promise<any>): Promise<any> {
+  // AUS (clé absente ou ≠ "an") ou lecture impossible : l'appel d'hier, sans charger le module Microsoft
+  let an = false;
+  try {
+    const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+    an = (cfg?.value as Record<string, unknown> | null)?.["auth:einladung_ms_1203"] === "an";
+  } catch { an = false; }
+  if (!an) return await heute();
+  const { einladungOderHeute } = await import("../_shared/einladungMs.js");
+  const r = await einladungOderHeute({ admin, env: msEnv(), typ, art, email, redirectTo, heute, fetchFn: fetch,
+    protokoll: (code: string) => console.error("admin-accounts: ms-versand", code),   // code Graph assaini seulement
+    // revue M3 F1 : le compte existait-il avant generateLink(invite) ? (sinon, échec Graph → retiré, aucun orphelin)
+    kontoVorhanden: async (e: string) => (await alleAuthKonten(admin)).some((u) => normalizeEmail(u.email) === e) });
+  if (r && r.ms && r.data && !r.error) MS_ZUGESTELLT.add(r.data);
+  return r;
+}
+
+// OF-3 (M3) : un échec Graph sur le chemin Microsoft ne repasse JAMAIS en silence par Supabase/Brevo — l'erreur se voit.
+// deno-lint-ignore no-explicit-any
+function msFehlgeschlagen(e: any): boolean { return !!e && e.quelle === "ms_versand"; }
+function msFehlerAntwort(): Response {
+  return json({ error: "Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen", grund: "ms_versand" }, 502);
+}
