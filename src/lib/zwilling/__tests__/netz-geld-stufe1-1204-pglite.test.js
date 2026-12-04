@@ -35,6 +35,7 @@ const INV = lies("supabase/rollback/20261204200000_netz_geld_stufe1_inverse.sql"
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
 const ohneT0 = (s) => s.split("\n").filter((l) => !l.includes("-- lot T0")).join("\n");
+const ohneT14 = (s) => s.split("\n").filter((l) => !l.includes("-- lot T14")).join("\n");   // M10 (04.12) lot T14 : 20261204200300 repose netz_motor_stufe et netz_zwilling_verlauf en dernier (corps de T0 + lignes « -- lot T14 », jugées par netz-paie-schritt-1204-pglite)
 const HIER = {
   netz_motor_stufe: korpus(lies("supabase/migrations/20261202000520_netz_echt_alles.sql"), "netz_motor_stufe"),
   netz_zwilling_verlauf: korpus(lies("supabase/migrations/20261204100000_netz_signal_schwelle.sql"), "netz_zwilling_verlauf"),
@@ -212,7 +213,7 @@ describe("① AUS : le moteur d'hier à l'octet", () => {
   });
   it("prosrc : le corps d'aujourd'hui sans les lignes « -- lot T0 » = le corps d'hier (md5) ; chaque fonction n'a que ces lignes de plus", async () => {
     for (const f of Object.keys(HIER)) {
-      const jetzt = (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s;
+      const jetzt = ohneT14((await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s);   // lot T14 : sans ses lignes
       expect(jetzt, f).toBe(korpus(MIG, f));
       expect(md5(ohneT0(jetzt)), f).toBe(md5(HIER[f]));
       const plus = jetzt.split("\n").filter((l) => l.includes("-- lot T0"));
