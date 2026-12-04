@@ -37,6 +37,7 @@ export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16
         { label: tt("Nachtrag"), wert: n.nr || "—" },
         { label: tt("Menge"), wert: `${mengeDe(n.menge)} ${n.einheit || ""}`.trim() },
         { label: tt("Betrag"), wert: exEuro(n.betrag || 0) },
+        ...(n.betragBeantragt != null && +n.betragBeantragt !== +(n.betrag || 0) ? [{ label: tt("Beantragt"), wert: exEuro(n.betragBeantragt) }] : []),   // M10-B3 (04.12) : accord partiel — le montant demandé, à part
       ]),
       tabelleBlock({
         titel: tt("POSITION"),

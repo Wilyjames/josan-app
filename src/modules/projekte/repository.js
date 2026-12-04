@@ -695,14 +695,15 @@ const _projekteRepositoryRoh = {
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       const alt = alle[i].status; if (alt === status) { n = alle[i]; gleich = true; return; }   // audit 11.11 — LE SECOND CLIC REJOUAIT LE PAS : l'écran propose le pas d'après SON rendu ; le double tap sur « einreichen » arrivait ici avec von === nach, que la table laisse passer — seconde ligne au verlauf, second événement, secondes cloches (et « abgerechnet » rejoué sans numéro EFFAÇAIT la Rechnungs-Nr.). Le pas est fait : rien ne s'écrit.
-      const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
+      const mgFrueh = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null; const betragGen = mgFrueh ? Math.round(mgFrueh.reduce((s, p) => s + (+(p && p.preis) || 0) * (+(p && p.mengeGenehmigt) || 0) * 100, 0) + 1e-7) / 100 : null;   // M10-B3 (04.12, décision de la propriétaire) : accord partiel — le montant ACCORDÉ fait foi
+      const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: betragGen != null ? betragGen : alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif (M10-B3 : sur le montant accordé)
       if (fehler) throw new Error(fehler);
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
       // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
-      if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
+      if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = mgFrueh;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
       const fixPos = status === "eingereicht" && preiseFix && typeof preiseFix === "object" && Array.isArray(alle[i].positionen) ? alle[i].positionen.map((p) => (p && Object.prototype.hasOwnProperty.call(preiseFix, clean(p.nr)) && Number.isFinite(+preiseFix[clean(p.nr)]) && +preiseFix[clean(p.nr)] >= 0 ? { ...p, preis: +preiseFix[clean(p.nr)] } : p)) : null;   // M11 · D11
       if (fixPos) alle[i] = { ...alle[i], positionen: fixPos, betrag: Math.round(fixPos.reduce((s, p) => s + (+(p && p.preis) || 0) * (+(p && p.menge) || 0) * 100, 0) + 1e-7) / 100 };
-      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...autorStempel, ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}),
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...autorStempel, ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}), ...(mgPos && betragGen !== (+alle[i].betrag || 0) ? { betrag: betragGen, betragBeantragt: alle[i].betrag } : {}),   // M10-B3 : l'Erlös, le budget, la Statistik, le PDF et la facture suivent l'accord ; le demandé reste à part
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString(), ...(mgPos ? { mengen: Object.fromEntries(mgPos.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
