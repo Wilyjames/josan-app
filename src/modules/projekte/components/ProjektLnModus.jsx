@@ -59,17 +59,17 @@ export default function ProjektLnModus({ projekt, projekte, darf, setzen }) {
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🧾")}</span><span className="sec-t">{tt("LEISTUNGSNACHWEIS — LN-MODUS")}</span></div>
       <div className="sec-b">
-        <div className="fgrid no-print">
-          <label>{tt("LN-Modus")}
+        <div className="pj-ln-form no-print">{/* M12 hotfix 04.12 : champ de largeur normale ; case SUR la ligne de son libellé */}
+          <label className="pj-ln-feld">{tt("LN-Modus")}
             <JosanWahl className="inp" value={modus} disabled={!darf}
               onChange={(e) => setzen({ ln_modus: e.target.value === LN_MODUS_INFRAGO_BUERO ? LN_MODUS_INFRAGO_BUERO : null })}>
               <option value="">{tt("Standard")}</option>
               <option value={LN_MODUS_INFRAGO_BUERO}>{tt("Infrago Büro (Offenbach)")}</option>
             </JosanWahl></label>
-          <label className="f2">
+          <label className="pj-check">
             <input type="checkbox" checked={unterschriftVorFreigabe(projekt)} disabled={!darf}
-              onChange={(e) => setzen({ unterschrift_vor_freigabe: e.target.checked ? null : false })} />{" "}
-            {tt("Unterschrift vor Freigabe erforderlich")}</label>
+              onChange={(e) => setzen({ unterschrift_vor_freigabe: e.target.checked ? null : false })} />
+            <span>{tt("Unterschrift vor Freigabe erforderlich")}</span></label>
         </div>
         {modus === LN_MODUS_INFRAGO_BUERO && <ProjektLnBuchstabe key={projekt.id} projekt={projekt} projekte={projekte} darf={darf} setzen={setzen} />}
         {!darf && <p className="fns">{tt("Nur die Leitung stellt den LN-Modus ein.")}</p>}

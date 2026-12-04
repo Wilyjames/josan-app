@@ -1,0 +1,155 @@
+{
+ "ln_mail_absender": [
+  {
+   "id": 1,
+   "adresse": "leitung.a@example.com",
+   "testmail_status": "ok",
+   "abwesend": false,
+   "aktiv": true
+  },
+  {
+   "id": 2,
+   "adresse": "leitung.b@example.com",
+   "testmail_status": "abgelehnt",
+   "testmail_fehler": "403:ErrorAccessDenied",
+   "abwesend": false,
+   "aktiv": true
+  },
+  {
+   "id": 3,
+   "adresse": "leitung.c@example.com",
+   "testmail_status": "ungeprueft",
+   "abwesend": true,
+   "aktiv": true
+  }
+ ],
+ "ln_mail_einstellungen": [
+  {
+   "projekt_key": "*",
+   "aktiv": true,
+   "zustaendig": "leitung.a@example.com",
+   "vertretung": "leitung.c@example.com",
+   "an": [
+    "bauueberwachung@example.com"
+   ],
+   "cc": [
+    "buero@example.com"
+   ],
+   "bcc": [],
+   "betreff": null,
+   "text": null,
+   "plan": {}
+  },
+  {
+   "projekt_key": "p-muster",
+   "aktiv": true,
+   "zustaendig": "leitung.a@example.com",
+   "vertretung": null,
+   "an": [],
+   "cc": [],
+   "bcc": [],
+   "plan": {
+    "uhrzeit": "08:00"
+   }
+  }
+ ],
+ "ln_mail_versand": [
+  {
+   "id": 12,
+   "projekt_key": "p-muster",
+   "periode_schluessel": "2026-W48",
+   "periode_von": "2026-11-23",
+   "periode_bis": "2026-11-29",
+   "art": "termin",
+   "absender": "leitung.a@example.com",
+   "empfaenger_anzahl": 2,
+   "status": "gesendet",
+   "angelegt_am": "2026-11-30T07:00:10Z",
+   "gesendet_am": "2026-11-30T07:00:14Z",
+   "versuche": 1
+  },
+  {
+   "id": 13,
+   "projekt_key": "p-muster",
+   "periode_schluessel": "2026-W48",
+   "periode_von": "2026-11-23",
+   "periode_bis": "2026-11-29",
+   "art": "nachtrag",
+   "absender": "leitung.a@example.com",
+   "empfaenger_anzahl": 2,
+   "status": "fehler",
+   "fehler": "503:ServiceUnavailable",
+   "angelegt_am": "2026-12-01T09:13:00Z",
+   "versuche": 2
+  }
+ ],
+ "ln_mail_versand_ln": [
+  {
+   "versand_id": 12,
+   "dok_id": "dok-1",
+   "version": 1,
+   "nummer": "K-2026-0001"
+  },
+  {
+   "versand_id": 12,
+   "dok_id": "dok-2",
+   "version": 1,
+   "nummer": "K-2026-0002"
+  },
+  {
+   "versand_id": 13,
+   "dok_id": "dok-3",
+   "version": 1,
+   "nummer": "K-2026-0003"
+  }
+ ],
+ "ln_mail_eingang": [
+  {
+   "id": 5,
+   "postfach": "leitung.a@example.com",
+   "anhang_name": "K-2026-0001.pdf",
+   "dok_id": "dok-1",
+   "nummern": [
+    "K-2026-0001"
+   ],
+   "via": "dateiname",
+   "status": "vorschlag",
+   "empfangen_am": "2026-12-02T10:41:00Z",
+   "versand_id": 12
+  },
+  {
+   "id": 6,
+   "postfach": "leitung.a@example.com",
+   "anhang_name": "Scan_0042.pdf",
+   "dok_id": null,
+   "nummern": [],
+   "via": "konversation",
+   "status": "zuordnen",
+   "empfangen_am": "2026-12-02T11:02:00Z",
+   "versand_id": 12,
+   "absender_unbekannt": true
+  }
+ ],
+ "ln_mail_einstellungen_verlauf": [
+  {
+   "id": 3,
+   "tabelle": "einstellungen",
+   "schluessel": "p-muster",
+   "am": "2026-12-01T08:00:00Z"
+  },
+  {
+   "id": 2,
+   "tabelle": "absender",
+   "schluessel": "leitung.c@example.com",
+   "am": "2026-11-28T15:20:00Z"
+  }
+ ],
+ "ln_mail_termin_lauf": [
+  {
+   "projekt_key": "p-muster",
+   "periode_schluessel": "2026-W47",
+   "art": "verpasst",
+   "am": "2026-12-01T07:03:00Z"
+  }
+ ]
+}
