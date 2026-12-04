@@ -99,6 +99,8 @@ function kalender(feiertage) {
 }
 /** Le jour ouvré RP `n` jours après `tag` (exporté pour les bancs). */
 export function werktagePlus(tag, n, feiertage = []) { return kalender(feiertage).plus(tag, n); }
+/** M10 (04.12) lot G1 : le même calendrier (mémorisé), relu par rejeuGlobal.js pour recalculer « avant » par tranches (hier : privé). */
+export { kalender as reglageKalender };
 
 /** Le pas d'un Ablauf dans le verlauf. → { funktion_id, frist_werktage } | null */
 function schrittVon(verlauf, ablaufId, nr) {
@@ -378,7 +380,11 @@ export function* rejeuPlanSchritte(verlauf, a, { takt = 15 } = {}) {
   const neuV = cut.ausschnitt ? verlaufAusschnitt(vNeu, a).verlauf : vNeu;
   const scope = sig ? `signal:${a.signal}` : cut.ausschnitt ? `ablauf:${a.ablaufId}` : "alle";
   const version = verlauf.einstellungen && verlauf.einstellungen.version;
-  const schluessel = typeof verlauf.stand === "string" && verlauf.stand ? `${scope}|${verlauf.stand}|${version ?? "-"}|${stichtag}|${takt}` : null;
+  // M10 (04.12) lot G2 : sous la clé zwilling:eskalation_1204, « avant » dépend aussi des chaînes en vigueur (verlauf.eskalation, absent
+  // clé AUS : la clé d'hier) — une chaîne changée ne rend jamais un « avant » d'avant (hier : —)
+  const esk = istObj(verlauf.eskalation) ? `|esk:${JSON.stringify(Object.keys(verlauf.eskalation).sort()
+    .filter((k) => !cut.ausschnitt || sig || k.startsWith(`${a.ablaufId}#`)).map((k) => [k, verlauf.eskalation[k]]))}` : "";
+  const schluessel = typeof verlauf.stand === "string" && verlauf.stand ? `${scope}|${verlauf.stand}|${version ?? "-"}|${stichtag}|${takt}${esk}` : null;   // M10 (04.12) lot G2 : + esk (hier : sans)
   return { stichtag, von, takt, a, ein, ausschnitt: cut.ausschnitt, vAlt, vNeu, schluessel,
     alt: { verlauf: altV, einstellung: ein.alt }, neu: { verlauf: neuV, einstellung: ein.neu } };
 }

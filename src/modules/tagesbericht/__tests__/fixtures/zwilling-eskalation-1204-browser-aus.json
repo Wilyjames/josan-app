@@ -1,0 +1,62 @@
+{
+ "_quelle": "scène zwilling-eskalation-aus (lots L + R + QV-2 AN, clé G2 absente) prise le 04.12 sur la base prod 3ae450df14 (m3/train5-1204), avant tout changement du lot G2, 1280 px clair, Leitung ; md5 = outerHTML de <main> ; rufe = noms des appels triés",
+ "basis": "3ae450df14",
+ "zustaende": {
+  "geladen": {
+   "md5": "475b56b9af91ba4803f1c88157de1dc4",
+   "laenge": 30523,
+   "rufe": [
+    "netz_echt_status",
+    "netz_leitung_lesen",
+    "netz_messung",
+    "netz_schutz_einstufung",
+    "netz_steuerung_versionen",
+    "tagesbericht_netz_vorschlaege_lesen"
+   ]
+  },
+  "entwurf": {
+   "md5": "bc2a3ec8786baa937e58cc0a58823961",
+   "laenge": 33163,
+   "rufe": [
+    "netz_echt_status",
+    "netz_leitung_lesen",
+    "netz_messung",
+    "netz_reglage_versionen",
+    "netz_schutz_einstufung",
+    "netz_steuerung_versionen",
+    "netz_zwilling_verlauf",
+    "tagesbericht_netz_vorschlaege_lesen"
+   ]
+  },
+  "simuliert": {
+   "md5": "7345af7db5b79ea394fce7fc96f6c9a9",
+   "laenge": 35893,
+   "rufe": [
+    "netz_echt_status",
+    "netz_leitung_lesen",
+    "netz_messung",
+    "netz_reglage_versionen",
+    "netz_schutz_einstufung",
+    "netz_steuerung_versionen",
+    "netz_zwilling_verlauf",
+    "tagesbericht_netz_vorschlaege_lesen"
+   ]
+  },
+  "verworfen": {
+   "md5": "533c8ee0bbdde612c19f8c5e16cd0fab",
+   "laenge": 33121,
+   "rufe": [
+    "netz_echt_status",
+    "netz_leitung_lesen",
+    "netz_messung",
+    "netz_reglage_versionen",
+    "netz_schutz_einstufung",
+    "netz_steuerung_versionen",
+    "netz_zwilling_verlauf",
+    "tagesbericht_netz_vorschlaege_lesen"
+   ]
+  },
+  "schreiben": 0,
+  "fehler": []
+ }
+}
