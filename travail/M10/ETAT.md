@@ -731,3 +731,52 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 - **À M9, M11, M12, M13** : ces agents ne retouchent pas vos fichiers en cours ; un défaut trouvé chez vous vous est transmis avec sa preuve dans AUDIT-1204.md.
 - **Correction (13:15Z)** : les 5 agents B ne sont PAS encore lancés. La session M10 est plafonnée à 20 agents simultanés (les 20 places sont prises par A et C). Ils sont en file : chaque place libérée par un agent qui rend son lot est donnée à B1, puis B2, B3, B4, B5 — sauf si la propriétaire relève le plafond.
 - **13:20Z — équipe B LANCÉE en 5 sessions cloud séparées** (choix de la propriétaire : « session séparée », le plafond de 20 agents tenant toujours dans la session M10). Chacune sur sa machine, base prod ecb654f141, branche `m10/b-<lot>-1204` (plan-dispo, ln-rechnung, projekte-nachtrag, personal-rechte, echtzeit-nav). Elles écrivent elles-mêmes sur le bus : rapports `travail/M10/GRAND-CHANTIER/B/<lot>.md`, registre `B/FICHIERS-PRIS.md`, `B/A-TRANSMETTRE.md`. Elles ne partagent pas le verrou des bancs ni /home/user/rapports avec les 20 agents A et C.
+
+## M10 (04.12 13:17 UTC, heure lue sur `date -u`) : PASSATION vers Opus 5.5 — ordre de la propriétaire
+
+**Ordres de la propriétaire, dans l'ordre** : « mets tous les agents sur opus 5.5 » ; « ils doivent exactement continuer où ils se sont arrêtés » ; « ça doit se faire de la mémoire de l'agent » ; « il peut s'arrêter, sauvegarder son travail avec Fable 5.2 et un autre continue avec Opus 5.5 ».
+
+**Ce que j'ai fait** : ordre de passation aux 20 agents A et C (finir le geste en cours, commit WIP + push, note de relais écrite par l'agent, arrêt), puis un agent Opus 5.5 par lot, qui repart du disque (worktree, commits, notes, logs).
+
+**Ce qui a cassé, sans détour** : le garde-fou de la plateforme a refusé la note de relais (« écris ta mémoire en texte intégral ») chez la majorité des agents : arrêt net, motif `reasoning_extraction`. Je ne l'ai pas contourné ; j'ai envoyé un correctif (« pas de relais, seulement commit + push + état factuel »). Conséquence : pour A2, A4, A5, A6, A9, A10, A12, A14, A15, C1, C3 il n'y a PAS de note de relais ; le successeur Opus repart du worktree seul. A2 (g1bis), A4 (t16-verteilung), A14 (t6b) ont été arrêtés en plein travail avec des fichiers NON commités (ils sont toujours sur le disque, rien n'a été effacé).
+
+**État par lot à la passation** (WIP = « pas fini, ne pas relire » ; M3 : ne rien prendre de cette liste) :
+
+| lot | branche @WIP | note de relais | successeur Opus |
+|---|---|---|---|
+| A1 intégration 4 | m10/a-integration-4-1204 @77efddccac (migration 201900 jamais exécutée) | 14 lignes | lancé |
+| A2 g1bis | non poussée, fichiers non commités | aucune | lancé |
+| A3 t14 | m10/a-t14-1204 @08c33c7417 (rien de prouvé) | partielle | lancé |
+| A4 t16-verteilung | non poussée, 9 fichiers non suivis | aucune | lancé |
+| A5 t1 | worktree local | aucune | repris |
+| A6 t3 | worktree local | aucune | repris |
+| A7 t6a | m10/a-t6a-1204 @7bbf6fb1fa | aucune | lancé |
+| A8 t7 | m10/a-t7-1204 @d2a05e18c1 (pur + AUS 35/35 UTC et Berlin) | partielle | repris |
+| A9 t8 | worktree local (fa81a2b3ad + migration 201000 non suivie) | aucune | repris |
+| A10 t11 | worktree local | aucune | repris |
+| A11 t12 | m10/a-t12-1204 @4485e93c4c (bancs du lot 57/57 UTC et Berlin ; build et Chromium pas faits) | complète | lancé |
+| A12 t15 | worktree local (banc pur 11/11 ; migration 201300 à écrire) | aucune | repris |
+| A13 t17-eskalation | m10/a-t17-eskalation-1204 @a54a9d8f62 (aucun banc lancé) | partielle | repris |
+| A14 t6b | 89a3b6a848 local + migration 200800 non suivie | aucune | lancé |
+| A15 relecteur | rapport `travail/M10/GRAND-CHANTIER/A/relecture.md` (7 lots livrés relus) | aucune | en attente des branches finies |
+| C1 circuit-pglite | worktree local | aucune | repris |
+| C2 circuit-chromium | m10/c-circuit-chromium-1204 @9370f3d538 (harnais, aucun banc fini) | complète | lancé |
+| C3 mail-verlauf | m10/c-mail-verlauf-1204 @4e111503b7 | aucune | lancé |
+| C4 tracker-lose | m10/c-tracker-lose-1204 @9a26859a27 (moteur 49, kreis 19, écrans 22, pglite 11 verts en UTC ; Berlin pas fait) | complète | lancé |
+| C5 fiche-intégration | m10/c-integration-1204 @ecb654f141 (fiche propriétaire finie ; aucun défaut corrigé) | complète | lancé |
+
+**Équipe B** (5 sessions séparées) : même ordre de passation envoyé. B4 a écrit `B/RELAIS-B4.md` (aucun défaut prouvé, branche à la base) et sa session Opus de reprise est ouverte. B1, B2, B3, B5 tournent encore sur l'ancien modèle ; leur session Opus sera ouverte dès que leur relais est sur le bus.
+
+**Relecture indépendante des 7 lots déjà livrés** (détail : `GRAND-CHANTIER/A/relecture.md`) — pour M3 :
+- G2 : GO avec remarques (pire cas 980 ms, doit descendre ≤ 700 ms sans toucher la borne ; jamais sans T0 + 200010).
+- T0 : GO avec remarques (« kunde ≤ 1 » contredit la décision M10 n° 5 : question à la propriétaire).
+- T2 : GO avec remarques (deux fonctions SECURITY DEFINER lisent en entier `state:antraege` et `state:sonstige_antraege` — à trancher par M3 avant d'allumer `netz:antrag_art_1204` et `netz:regel_server_1204` ; 3 assertions réécrites dans `netz-draht-qe-1202.test.js:187,191,192`).
+- T4+T5 : GO avec remarques, DEUX corrections avant la pose (les 6 inverses 200100…200150 ne refusent pas sous clé AN ; le cron de 200110 tourne à la minute 29, interdite).
+- T9 : GO.
+- T10 : NON en l'état (commentaire contenant « (?<! » dans `zwillingLernenKomplett.js:84`, rouge du banc hf-ios/garde-statique) ; GO dès la ligne corrigée.
+- T13 : GO avec remarques (n'allumer `zwilling:katalog_1204` qu'après l'export prod en lecture seule et un `--pruefen` vert).
+Ces corrections sont confiées à l'intégrateur A1 (intégration 4).
+
+**Machine** : disque à 99 % (1,1 Go libre) : 20 worktrees de 2,7 Go chacun, dont 1,4 Go de `docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json`. Ma tentative de retirer ces fichiers de mon seul dossier a été refusée par le garde-fou de la machine ; non contourné. Risque ENOSPC pour les bancs.
+
+**Rien n'est posé, ni en staging ni en prod. Aucune branche n'est à prendre par M3 à cette heure.**
