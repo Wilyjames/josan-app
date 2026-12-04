@@ -77,3 +77,12 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - train6 (701a6532d5) fusionné en avance rapide ; 15 bancs touchés rejoués seuls : tous verts UTC et Berlin (t40 ×2, p099 ×7, a2-ma-06-07, hf2b, schirm-schalter-recht, pastille, ln-drehen-buehne, audit-knopf).
 - Repli treeshake:false de _buehne.js retiré (inutile sans le cycle) : 1e33487e2c, ln-drehen-buehne 4/4 UTC et Berlin.
 - En cours : tranche UTC 11.
+
+## 04.12 — tranche UTC 11/12
+- 7 rouges en tranche ; rejoués seuls sur 1e33487e2c :
+  - kontrollen ① : ancres déplacées → fichiers de jour régénérés, baeb02ef06 (10/10 UTC et Berlin).
+  - schicht-kacheln-390 : monde palette, horloge fixée, f5e60b1cfa (3/3 UTC et Berlin).
+  - lot2-09-lohn-ohne-bank : paie, rouge en UTC seul, vert à Berlin → À M9 via M3, non touché.
+  - lot-d4-kosten-pglite (465 ms > 300 en tranche) et c8-kaskade : verts seuls, charge seulement ; borne non touchée.
+  - banc-last, banc-befunde : gardes TZ=Berlin (verts à Berlin).
+- Tranche UTC 12 en cours.

@@ -22,6 +22,7 @@ Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df1
 | ~~audit-knopf-ohne-grund (S38)~~ | **FERMÉ** : M9 m9/audit-knopf-s38-1204 @eb6738c0b0 (14 + les 5 de M13) + M12 @0794501959 (7 LnVersandSchirm), train6 | ln/ZahlungseingangFeld:32 ; tagesbericht/AnhaengeBlock:108, NetzCockpit:231/294/296/482, NetzRegelTest:249/274, NetzSchutzEinstufung:141, NetzVorschlaege:121/124, QeAnlegen:42 (M13 a fait les 5 hors zone : f1d41073c9) |
 | ~~t40/t40-regel-graph-rein~~ | **FERMÉ** : M9 m9/urlaub-injektion-1204 @fcdd720a77 (injection), train6 — les 9 contournements IIFE de M13 y sont RETIRÉS (cycle disparu), ne pas réappliquer | 1e415d5a45 : src/modules/verwaltung/urlaubMonatZu.js → import() abschluss/repository, sperrLesung, queryClient |
 | ~~wortlaut-459 (part M9)~~ | **FERMÉ** : M9 m9/rouges-base-1204 @d870ec83ea, train7 ; restent 9 selects de LnVersandSchirm chez M12 | — |
+| audit-1111/lot2-09-lohn-ohne-bank (« le changement d'heure : 540 (octobre), 420 (mars) ») | **ROUGE en UTC seul** (480 reçu, 540 attendu), vert 16/16 à Berlin ; paie (n°6) : M13 n'a rien lu ni touché | src/lib/__tests__/audit-1111/lot2-09-lohn-ohne-bank.test.js — probablement épinglage du fuseau, à décider par M9 |
 
 ## Gardes d'environnement (pas des défauts)
 parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · profils verw-c-sondes (dist avant vitest) · lauf4/banc-spielen (TZ=Berlin exigé, 165/165 à Berlin) · lauf4/banc-doublon (charge).
@@ -29,6 +30,9 @@ parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · pro
 ## CORRIGÉS PAR M13 (banc ← commit, du plus récent au plus ancien)
 | SHA | commit |
 |---|---|
+| f5e60b1cfa | schicht-kacheln-390 : horloge du navigateur fixée au 20.11.2026 (monde palette) |
+| baeb02ef06 | lauf4 kontrollen ① : fichiers de jour régénérés par node scripts/v10/lauf4/kontrollen.mjs |
+| 1e33487e2c | _buehne.js : repli treeshake:false retiré après train6 |
 | f4faaf20f7 | rollen-inventar : les 5 places de la base prod entrent au Bestand (2e décision M3 du 04.12, aucun droit changé) |
 | 1379d22798 | mod1111-1-abrechnung-am-tag-der-zeitumstellung : fuseau de Berlin épinglé au chargement |
 | 2e0f166e84 | rev-lib-teil-c : fuseau de Berlin épinglé au chargement |
