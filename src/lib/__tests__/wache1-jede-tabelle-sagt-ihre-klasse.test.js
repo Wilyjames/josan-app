@@ -90,6 +90,9 @@ const SPAETER_KLASSIERT = Object.freeze({
   // · 29.11 (M3 ek9d) : créées par 20261127140000 et 20261128180000, posées ; classées par une migration NEUVE
   kraftstoff_beleg_stellvertretend: "20261129901600_kraftstoff_beleg_klassen.sql",
   kraftstoff_beleg_ablehnung: "20261129901600_kraftstoff_beleg_klassen.sql",
+  // · 03.12 (M13) : créées par 20261202000480 (posée, sans classe → werksreset_tabellen 23514) ; classées par une migration NEUVE
+  netz_schutz_klassen: "20261203004130_netz_schutz_klassen_klasse.sql",
+  netz_schutz_klassen_verlauf: "20261203004130_netz_schutz_klassen_klasse.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne
