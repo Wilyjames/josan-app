@@ -30,6 +30,7 @@
 // ============================================================
 import { PALIER_NAMEN, einstellungVon, stufeVon, schutzVon, allesFrei, berlinTag, berlinMitternacht, tagPlus,
   stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, kettenVon, naechsteStufe, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)   // M10 (04.12) lot G2 : + kettenVon, naechsteStufe (hier : sans)
+import { verantwortungVon, leitungZiel } from "./reglerSimulation.js";   // M10 (04.12) lot T17 : la fonction responsable par Ablauf, un seul code (hier : sans)
 import { signalWegNachStart } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
 
 const { historie, historieSchritte, kalender, summieren, summierenSchritte, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
@@ -203,6 +204,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   };
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
   const ket = kettenVon(verlauf);   // M10 (04.12) lot G2 : null sans verlauf.eskalation (clé AUS) — hier
+  const vt = verantwortungVon(verlauf);   // M10 (04.12) lot T17 : null sans la marque (clé AUS, ou rien de réglé) — hier
   const swg = signalWegNachStart(verlauf);   // M10 (04.12) lot G3 : false sans la marque (clé AUS) — hier
   const alles = allesFrei(verlauf);
   const paieCache = new Map();
@@ -317,26 +319,29 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   for (const p of vorschlaege) if (!vorschlagMitId.has(p.id)) vorschlagMitId.set(p.id, p);
   if (fein) yield 0;
 
-  const empfaengerDa = (palier, funktion, tag) => {
+  const empfaengerDa = (palier, funktion, tag, ablauf) => {   // M10 (04.12) lot T17 : + ablauf (hier : sans)
     const f = hist.funktionen.get(funktion);
     if (palier === 1) return !!f && !f.ohneTraeger.has(tag);
     if (palier === 2) return !!f && !f.ohneVertretung.has(tag);
+    if (palier === 3 && vt) { const zl = leitungZiel(vt, ablauf, funktion); if (zl === "gf") return hist.gfAnzahl > 0; if (zl) { const l = hist.funktionen.get(zl); return !!l && !l.ohneTraeger.has(tag); } }   // M10 (04.12) lot T17 (hier : —)
     if (palier === 3) { const l = hist.funktionen.get(w.leitung_funktion); return !!l && !l.ohneTraeger.has(tag); }
     return hist.gfAnzahl > 0;
   };
-  const rolleVon = (p, f) => (p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`);
+  const rolleVon = (p, f, ablauf) => { const zl = p === 3 && vt ? leitungZiel(vt, ablauf, f) : null; if (zl) return zl === "gf" ? "gf" : `traeger:${zl}`;   // M10 (04.12) lot T17 (hier : —)
+    return p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`; };
   const empfaengerKey = (a) => {
     const p = a.aktion === "erinnern" ? a.palier : 1;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    return rolleVon(p, f);
+    return rolleVon(p, f, a.ablauf);   // M10 (04.12) lot T17 : + a.ablauf
   };
   const empfaengerZahl = (a, tag) => {
     const p = a.aktion === "erinnern" ? a.palier : 1;
     if (p === 4) return hist.gfAnzahl;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    return empfaengerDa(p, f, tag) ? 1 : 0;
+    if (p === 3 && vt && leitungZiel(vt, a.ablauf, f) === "gf") return hist.gfAnzahl;   // M10 (04.12) lot T17 (hier : —)
+    return empfaengerDa(p, f, tag, a.ablauf) ? 1 : 0;   // M10 (04.12) lot T17 : + a.ablauf
   };
   const anlegen = (schluessel, aktion, o, T) => {
     if (proKey.has(schluessel)) return null;
@@ -427,7 +432,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
       if (!st || !st.offen) erg = "hinfaellig"; else { funktion = st.funktion; palier = a.palier; }
     }
     if (erg === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
-      const n = palier === 4 ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag) ? 1 : 0;
+      const n = palier === 4 || (palier === 3 && vt && leitungZiel(vt, a.ablauf, funktion) === "gf") ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag, a.ablauf) ? 1 : 0;   // M10 (04.12) lot T17 (hier : palier === 4 seul, sans a.ablauf)
       if (n === 0) erg = "kein_empfaenger";
       else {
         a.empfaenger = true; a.empfaengerZahl = n; a.glockeFunktion = (st && st.funktion) || funktion || "?"; a.rolle = empfaengerKey(a);
@@ -597,8 +602,8 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
         const schwelle = naechste ? naechste.wt : schwellen[palier - 1];   // M10 (04.12) lot G2 : les jours de la chaîne (hier : w.paliers seul)
         if (schwelle === null || schwelle < 1) return true;
         if (kal.seit(ab, heute) < schwelle) return true;
-        if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute)
-          && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; return false; }
+        if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute, st.ablauf)   // M10 (04.12) lot T17 : + st.ablauf (ici et à la ligne suivante)
+          && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion, st.ablauf)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; return false; }
         const k = `erinnern:${st.id}:${palier}`;
         if (proKey.has(k)) return false;
         if (nNeu >= maxA) { z.gekappt += 1; return false; }

@@ -2595,6 +2595,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:eskalation_verantwortung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-eskalation-verantwortung-1204.md",
+   "migration": "20261204201320_netz_verantwortung.sql",
+   "bemerkung": "04.12 (M10-A13, lot T17) : AUS (clé absente) = netz_verantwortung_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; netz_eskalation_ketten() (corps de 20261204100050 + UNE ligne « -- lot T17 ») rend la réponse d'hier ; netz_verantwortung_empfaenger rend les destinataires d'hier. AN (avec zwilling:eskalation_1204 AN et les trois lignes « -- lot T17 » posées dans netz_motor_ticken / netz_motor_ausfuehren) = la Leitung règle une fonction responsable par Ablauf pour le palier 3 de l'escalade (liste blanche du serveur : Ablauf frei → toute fonction ; protégé → son cercle ; 22023 sinon), simulation exigée (55000), PT409, versionné, Zurücksetzen. Paie / argent : le geste reste « erinnern », niveau inchangé. Inverse : refuse 55000 sous la clé et tant que le moteur appelle netz_verantwortung_empfaenger. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:signal_schwelle_1204",
    "prod": null,
    "staging": null,

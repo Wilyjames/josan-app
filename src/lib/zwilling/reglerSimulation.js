@@ -182,6 +182,25 @@ export function naechsteStufe(kette, palier) {
   for (const e of kette) if (e.p >= palier) return e;
   return null;
 }
+/** M10 (04.12) lot T17 : la fonction responsable PAR ABLAUF (palier « Leitung » de l'escalade) — verlauf.eskalation["@verantwortung"]
+ *  = { ablauf: funktion }, que netz_eskalation_ketten() (20261204201320 ⑤ = netz_verantwortung_marken) n'ajoute que sous la clé
+ *  zwilling:eskalation_verantwortung_1204 AN, le moteur ayant ses trois lignes. → Map ablauf → funktion ; ABSENT (ou vide) : null —
+ *  le jumeau d'hier, à l'octet. */
+export function verantwortungVon(verlauf) {
+  const s = verlauf && istObj(verlauf.eskalation) ? verlauf.eskalation["@verantwortung"] : undefined;
+  if (!istObj(s)) return null;
+  const m = new Map();
+  for (const [k, v] of Object.entries(s)) if (typeof v === "string" && v) m.set(k, v);
+  return m.size ? m : null;
+}
+/** M10 (04.12) lot T17 : QUI sonne au palier 3 d'une étape (netz_verantwortung_empfaenger, 20261204201320 ③) — null : comme hier (la
+ *  leitung_funktion globale) ; "gf" : la Geschäftsführung (l'étape est portée par la fonction responsable elle-même) ; sinon
+ *  l'id de la fonction responsable (son Träger du jour). */
+export function leitungZiel(vt, ablauf, funktion) {
+  const r = vt ? vt.get(ablauf) : undefined;
+  if (!r) return null;
+  return r === funktion ? "gf" : r;
+}
 /** des chiffres non nuls sous la milliseconde (horodatage PostgreSQL en microsecondes) ? */
 const unterMs = (x) => { const m = typeof x === "string" ? /:\d{2}\.(\d+)/.exec(x) : null; return !!m && /[1-9]/.test(m[1].slice(3)); };
 /** M10 (04.12) lot S-2 : la porte du moteur (20261204100000 ⑥, netz_motor_aktion_anlegen) — le départ automatique (niveau ≥ 2)
@@ -408,6 +427,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter: stufenSchalter || test });   // M9 (01.12) gleichlauf motor-3 H : en mode test le niveau ne lit pas la clé stufen (netz_motor_stufe p_simulation) (hier : { stufenSchalter })
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
   const ket = kettenVon(verlauf);   // M10 (04.12) lot G2 : null sans verlauf.eskalation (clé AUS) — hier
+  const vt = verantwortungVon(verlauf);   // M10 (04.12) lot T17 : null sans la marque (clé AUS, ou rien de réglé) — hier
   const swg = signalWegNachStart(verlauf);   // M10 (04.12) lot G3 : false sans la marque (clé AUS) — hier
 
   // ---- l'état du rejeu
@@ -457,10 +477,11 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const vorschlaege = hist.vorschlaege.filter((p) => ms(p.erstellt_am) !== null && ms(p.erstellt_am) >= startMs)
     .sort((a, b) => ms(a.erstellt_am) - ms(b.erstellt_am) || ohneUuid(a, b, "ablauf_id", "nr", "anlass", "quelle") || String(a.id).localeCompare(String(b.id)));   // M9 (01.12) netz-steuerung-6 (3) : comme ⓓ de netz_motor_ticken 004000 (hier : l'id seul à égalité)
 
-  const empfaengerDa = (palier, funktion, tag) => {
+  const empfaengerDa = (palier, funktion, tag, ablauf) => {   // M10 (04.12) lot T17 : + ablauf (hier : sans)
     const f = hist.funktionen.get(funktion);
     if (palier === 1) return !!f && !f.ohneTraeger.has(tag);
     if (palier === 2) return !!f && !f.ohneVertretung.has(tag);
+    if (palier === 3 && vt) { const zl = leitungZiel(vt, ablauf, funktion); if (zl === "gf") return hist.gfAnzahl > 0; if (zl) { const l = hist.funktionen.get(zl); return !!l && !l.ohneTraeger.has(tag); } }   // M10 (04.12) lot T17 : la fonction responsable de l'Ablauf, ou la GF (hier : —)
     if (palier === 3) { const l = hist.funktionen.get(w.leitung_funktion); return !!l && !l.ohneTraeger.has(tag); }
     return hist.gfAnzahl > 0;
   };
@@ -469,7 +490,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     const p = a.aktion === "erinnern" ? a.palier : 1;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    return rolleVon(p, f);   // M9 (01.12) gleichlauf motor-3 C : la même clé que le plafond simulé (hier : la règle écrite ici)
+    return rolleVon(p, f, a.ablauf);   // M9 (01.12) gleichlauf motor-3 C : la même clé que le plafond simulé (hier : la règle écrite ici)   // M10 (04.12) lot T17 : + a.ablauf
   };
   /** le nombre de destinataires d'un geste qui sonne (netz_motor_empfaenger, compté AVANT de sonner : R3e) */
   const empfaengerZahl = (a, tag) => {
@@ -477,10 +498,12 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
     if (p === 4) return hist.gfAnzahl;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    return empfaengerDa(p, f, tag) ? 1 : 0;
+    if (p === 3 && vt && leitungZiel(vt, a.ablauf, f) === "gf") return hist.gfAnzahl;   // M10 (04.12) lot T17 : le palier 3 rendu à la GF compte ses destinataires (cardinality, comme le moteur) (hier : —)
+    return empfaengerDa(p, f, tag, a.ablauf) ? 1 : 0;   // M10 (04.12) lot T17 : + a.ablauf
   };
   /** le rôle qui sonne pour un palier (sans identité de personne) — la clé du plafond par destinataire et par jour */
-  const rolleVon = (p, f) => (p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`);   // M9 (01.12) gleichlauf motor-3 C (hier : dans empfaengerKey)
+  const rolleVon = (p, f, ablauf) => { const zl = p === 3 && vt ? leitungZiel(vt, ablauf, f) : null; if (zl) return zl === "gf" ? "gf" : `traeger:${zl}`;   // M10 (04.12) lot T17 : le rôle de la fonction responsable de l'Ablauf, ou la GF (hier : —)
+    return p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`; };   // M9 (01.12) gleichlauf motor-3 C (hier : dans empfaengerKey)
   const anlegen = (schluessel, aktion, o, T) => {
     if (proKey.has(schluessel)) return null;
     const st = stufe(aktion, o.ablauf, o.nr, o.signal);
@@ -564,7 +587,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       if (!st || !st.offen) erg = "hinfaellig"; else { funktion = st.funktion; palier = a.palier; }
     }
     if (erg === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
-      const n = palier === 4 ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag) ? 1 : 0;
+      const n = palier === 4 || (palier === 3 && vt && leitungZiel(vt, a.ablauf, funktion) === "gf") ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag, a.ablauf) ? 1 : 0;   // M10 (04.12) lot T17 : le palier 3 rendu à la GF, + a.ablauf (hier : palier === 4 seul)
       if (n === 0) erg = "kein_empfaenger";
       else {
         a.empfaenger = true; a.empfaengerZahl = n; a.glockeFunktion = (st && st.funktion) || funktion || "?"; a.rolle = empfaengerKey(a);
@@ -680,8 +703,8 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       const schwelle = naechste ? naechste.wt : zahl(w.paliers && w.paliers[PALIER_NAMEN[palier - 1]]);   // M10 (04.12) lot G2 : les jours de la chaîne (hier : w.paliers seul)
       if (schwelle === null || schwelle < 1) continue;
       if (kal.seit(ab, heute) < schwelle) continue;
-      if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute)
-        && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; continue; }   // M9 (01.12) gleichlauf motor-3 C : la simulation applique le plafond par destinataire et par jour (hier : sans)
+      if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute, st.ablauf)   // M10 (04.12) lot T17 : + st.ablauf (ici et à la ligne suivante)
+        && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion, st.ablauf)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; continue; }   // M9 (01.12) gleichlauf motor-3 C : la simulation applique le plafond par destinataire et par jour (hier : sans)
       const k = `erinnern:${st.id}:${palier}`;
       if (proKey.has(k)) continue;
       if (nNeu >= maxA) { z.gekappt += 1; continue; }
@@ -738,7 +761,7 @@ function* summierenSchritte({ aktionen, steps, nullStufe, z, kal, stichtag, maxE
   for (const a of aktionen) {
     if (++i % HIST_TRANCHE === 0) yield 0;
     if (a.angelegtStufe === 1 && !a.vonMensch) vorgeschlagenLauf += 1;
-    if (a.aktion === "erinnern" && a.palier === 4) {
+    if (a.aktion === "erinnern" && (a.palier === 4 || (a.palier === 3 && a.rolle === "gf"))) {   // M10 (04.12) lot T17 : un palier 3 rendu à la GF est une cloche de la GF (rôle « gf », jamais sans la marque) (hier : palier 4 seul)
       const t = a.zustand === "ausgefuehrt" && a.empfaenger ? a.erledigt : a.zustand === "simuliert" && a.angelegtStufe >= 2 && (a.wuerde || 0) > 0 ? a.erstellt : null;
       if (t != null) { const d = berlinTag(t); gfTag.set(d, (gfTag.get(d) || 0) + 1); }
     }

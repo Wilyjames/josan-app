@@ -37,6 +37,7 @@ import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragt
 import { funktionLastRepository } from "../zwillingFunktionRegler.js"; import { lastKarte } from "../funktionRegler.js";   // M10-A16 (04.12) intégration 6, décision M10 14 : la Höchstlast de T7 dans « Was wäre » komplett (hier : sans)
 import FunktionReglerKarte from "./FunktionReglerKarte.jsx"; import { funktionReglerHier } from "../zwillingFunktionRegler.js";   // M10-A8 (04.12) lot T7 « Funktion einstellen » (clé zwilling:funktion_regler_1204 AUS : jamais monté)
 import KetteFusionKarte from "./KetteFusionKarte.jsx"; import { ketteFusionHier } from "../zwillingKetteFusion.js";   // M10 (04.12) lot T12 zwilling-kette-fusion (clé zwilling:kette_fusion_1204 AUS : jamais monté)
+import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; import { zwillingVerantwortungAn } from "../zwillingEskalationVerantwortung.js";   // M10-A13 (04.12) lot T17 (clé zwilling:eskalation_verantwortung_1204 AUS : jamais monté)
 
 export const WAS_SPEICHER = "josan:netz-cockpit-1202:was";   // « offen » | « zu » (navigateur seul ; une commodité)
 function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } catch { return null; } }
@@ -389,6 +390,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
       {ketteFusionHier(an, ich && ich.drole) ? <KetteFusionKarte modelle={modelle} laufend={laufendFehler ? null : laufend} /> : null}{/* M10 (04.12) lot T12 : clé zwilling:kette_fusion_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
+      {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() && zwillingVerantwortungAn() ? <EskalationVerantwortungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A13 (04.12) lot T17 : clés zwilling:eskalation_1204 + zwilling:eskalation_verantwortung_1204, Leitung seule (AUS : rien) */}
 
       {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸️"
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}
