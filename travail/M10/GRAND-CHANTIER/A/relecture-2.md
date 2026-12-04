@@ -649,3 +649,58 @@ Relu le 05.12, 23:05–23:25Z, par M40-R2 (D26). Je n'ai pas écrit ce lot : la 
 
 **Porte visuelle : sans objet.** Aucun écran neuf ni modifié. Seul le texte du palier 1 d'une cloche change sous AN quand le 1er seuil ≠ 60 (« in weniger als N Tagen »,
 le texte du serveur, décision 62), et il est épinglé par le banc.
+
+## 22. T15-bis — PARTIELLE (socle, S22, S57, S90) — `m10/a-t15bis-1204` (M40-T15B puis M40-T15C ; clé `netz:signale_server_plan_1204`) — **code GO avec remarques (partie relue) ; porte visuelle sans objet pour l'instant**
+
+Relu le 05.12, 23:10–23:30Z, par M40-R2 (D29). **SHA relus : socle + S22 @c6b6d1235d, S57 @3d66a642a3, S90 @18c434b6e1** (worktree sur 18c434b6e1, qui contient aussi
+b1e0f1b9b9, le banc S22 « semaine ouverte ≠ semaine du jour »). La tête 9556b84b99 n'ajoute que S70 (202130) : **pas relu ici**, ce sera le prochain delta avec S80 et
+S15. Base : int6 @defc9fe5ae, puis fusion de @d79c49f6e2 (6939feefd0) ; diff relu contre d79c49f6e2. 9 commits (M40-T15B ×5, M40-T15C ×4), sans ligne
+d'attribution. `A/t15bis.md` n'est pas à jour pour S57/S90 (date de T15B) : ces deux parties sont relues sur la fiche `docs/schalter/netz-signale-server-plan-1204.md`,
+les en-têtes de migration et les bancs.
+
+- **Balayage (17 fichiers, +2 468 / −1)** : rien d'interdit ; 0 lookbehind ; 0 DELETE ni TRUNCATE (les `drop function` ne sont que dans les inverses) ; 0 secret ; pas
+  de cron ; aucune écriture client ; **aucun écran, aucune edge touchée** ; 1 banc existant modifié, en liste seulement (`vertretung` : + 202100/202110/202120).
+  `drahtT15bis.js` (S104/S105/S106) est un module pur **importé par aucun fichier de l'app** : les accroches restent à poser. eslint 0, build **140**.
+- **Migrations** : 202100, 202110, 202120, une par numéro, dans la plage 202100–202190 ; minute 21, %15 = 6 (permis) ; **un seul blob par numéro** sur origin.
+  Chaque inverse refuse en **55000 tant que la clé est AN**, puis rend le corps d'avant et retire les fonctions neuves de son numéro.
+- **Corps redéfinis à l'octet (vérifiés ici)** :
+  - `tagesbericht_netz_ereignisse_plan()` (le groupe « plan » EXISTANT que l'edge appelle) : sans ses 3 lignes « -- lot T15-bis » = **corps de 20261128900800**, son
+    seul et dernier corps (e937e60b…). L'inverse 202100 le rend à l'octet. L'edge n'est pas touchée.
+  - `netz_plan_server_fakten(date)` : 202110 = corps de 202100 + **1 ligne** (S57), 202120 = corps de 202110 + **1 ligne** (S90). Diff relu : seules ces lignes,
+    marquées « lot T15-bis ». Les inverses 202110 et 202120 rendent respectivement 202100 (98979658…) et 202110 (b04ff1bb…) à l'octet.
+- **Clé AUS = hier à l'octet** : clé absente, « aus » ou « AN », le groupe rend la réponse d'hier **avant toute lecture du plan** (banc ①, même quand `plan_wochen` est
+  retirée). Le banc ⓪ du socle compare le md5 de toutes les fonctions, `app_state` et `app_config`, avec et sans la migration. Le groupe garde droits, volatilité et
+  `search_path`.
+- **Lecture seule** : banc ④ (S22/S57/S90), un passage clé AN ne change ni `app_state`, ni `app_config`, ni le plan. Tables lues : `plan_wochen`, `plan_bloecke`,
+  `schichten`, `baustellen` (S22/D2) ; S57 ajoute `schicht_zeilen.roh` et `state:fuhrpark`/`state:verwaltung` (permis) ; S90 ajoute `state:unterkunft`.
+  **Aucun champ de paie lu** (ni loyer, ni caution, ni Lohn). **Le Stamm n'est pas lu** (vérifié par grep sur les trois migrations : aucun `stammdaten`).
+  - **Remarque** : le socle disait « aucune ligne de personne (`schicht_zeilen`) ». S57 lit `schicht_zeilen.roh`, c'est-à-dire les cases gemeldet / abgerechnet
+    (**des NOMS de personnes**, pas des montants), Auto, maId, abMaId. S90 compare aussi des noms en minuscules (`belegungen[].name`, case du plan) pour rapprocher une
+    personne sans maId. Ces noms ne sont **jamais rendus**, et les objets des faits sont `<maId>.<AAAAMMJJ>`. C'est le miroir exact du juge JS, donc pas un défaut,
+    mais une lecture de données personnelles au serveur que M3 doit connaître (la liste de lecture de la fiche le dit, l. 27–29).
+- **Égalité serveur = navigateur, UTC et Berlin, bord de semaine et passage été/hiver** : S22 (socle ②) sur des semaines écrites par `plan_woche_schreiben` et relues
+  par le vrai chemin, aux jours dimanche/lundi, 25.10.2026, 28.03.2027, KW 53 (31.12, 03.01, 04.01), plus 400 semaines tirées au sort (③). S57 ② et S90 ② : le
+  vrai chemin chaque jour de la même liste `TAGE` (mêmes bords) ; S57 ③ 400 mondes et S90 ③ 1 000 semaines tirées au sort. **Un seul écart, écrit et montré** : un
+  navigateur réglé en UTC lit la fin du besoin S57 « bis T23:59:59 » à l'heure UTC et juge un permis qui expire le dernier jour. Le serveur juge à Berlin, et à Berlin
+  l'égalité est stricte. S22 « semaine ouverte ≠ semaine du jour » : banc dédié b1e0f1b9b9 (décision 105).
+- **D19 (sans Stamm) — repli et écarts prouvés** : S57 ③b, un cas par écart (E1 case Auto sans maId ; E2 maId absent du Stamm ; E3 même personne avec ou sans maId ;
+  E4 permis d'un maId absent du Stamm), égalité stricte sur le domaine « chaque maId au Stamm ». S90 ③b : « Kein Bett » (distance depuis l'adresse du domicile, au
+  Stamm) n'est **jamais** jugé au serveur ; égalité stricte sans adresse de domicile. **Sens des écarts** : E1, E2 et E3 donnent MOINS de faits au serveur. E4 donne le
+  même besoin (même objet) avec un autre motif. S90 donne moins de cas. **Aucun cas où le serveur crée un fait que le navigateur n'a pas** : pas de risque de double
+  sonnerie sous T3 (le point que D25 demande de surveiller pour S80). Questions à M3, écrites dans la fiche : `mitarbeiter[].id/name` pour S57, `mitarbeiter[].start` pour S90.
+- **D9** : aucun texte ni écran dans cette partie. Les liens S104/S105/S106 ne nomment que des Abläufe existants. Les libellés seront jugés avec les accroches
+  (catalogue edge, `netzVerbindungen.js`, `netzVorschlaege.js`), à poser **avec une porte visuelle**, et la clé reste AUS jusque-là (fiche §2).
+- **Bancs (grille D29)** : 42501 pour tout compte connecté sur chaque fonction neuve (⑤ dans les trois bancs) ; aller-retour de l'inverse avec mêmes définitions au
+  rejeu (⑥) ; rouge AVANT prouvé pour le socle (⓪ : 42883 et aucun fait sans la migration). **Remarque** : S57 et S90 n'ont pas de cas « monde sans la migration →
+  rouge » explicite. Leur ⓪ vérifie la redéfinition à l'octet, et ② échouerait sans la migration (fonction absente), mais un `it` dédié, comme au socle, rendrait la
+  preuve lisible.
+- **Rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : légers (10 fichiers : t15bis-draht, a16b-t15-accroches, t15-draht, g2-netz-vorschlaege-lesbar, netz-draht-qe
+  ×2, netz-vorschlaege + folgen-client, gardes hf-ios) **96/96 ×2** ; PGlite (12 fichiers : plan, s22-offene-woche, s57, s90, t15-adac-bis-spiegel,
+  t15-fuehrerschein-d2, netz-d2-gruppen, vorschlaege-folgen + folgen-57, vorschlaege-rechte, vertretung, t12-etat-cible) **120/120 ×2**. Build **140**, eslint 0.
+
+**Verdict code (partie relue) : GO avec remarques.** La clé reste AUS tant que les accroches et leur porte visuelle manquent (fiche §2), et que M3 n'a répondu ni sur
+le Stamm (S57, S90) ni sur la lecture des noms du plan.
+
+**Porte visuelle : sans objet pour cette partie** (aucun écran). Elle viendra avec les accroches de S104 à S106.
+
+À suivre : S70 (@9556b84b99, déjà poussé), S80 (D25) et S15 (D19), relus en delta depuis 18c434b6e1.
