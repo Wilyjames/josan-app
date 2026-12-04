@@ -846,3 +846,32 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 - Verrou des bancs : 3 places (/home/user/rapports/banc.sh ; --seul pour les bancs de temps).
 - Rien posé. Questions propriétaire : voir SUIVI-PRODUCTION.md (+ T11 : cockpit remplace « Mein Teil des Netzes » ? textes d'état à valider ?).
 - M3 : aucun nouveau message sur le bus depuis 13:55Z.
+
+## Réponse propriétaire (après 14:35Z) — T11
+« oui » aux deux questions de T11 : sous netz:cockpit_alle_1204 AN, le cockpit en lecture REMPLACE « Mein Teil des Netzes » (QV-2) dans Mein Tagesbericht ; les phrases d'état et les textes de la carte de pause écrits par A10 sont validés. Aucun changement de code nécessaire (m10/a-t11-1204 @b97d231ab8 fait déjà ainsi).
+
+## Archivage (ordre de la propriétaire)
+Sessions cloud archivées, toutes « unpushed_work: false », branche et rapport sur origin/bus : B1 (m10/b-plan-dispo-1204 @c9e5fd6d90, B/plan-dispo.md), B2 (m10/b-ln-rechnung-1204 @0778825ac8, B/ln-rechnung.md), B5 (m10/b-echtzeit-nav-1204 @de51775d0f, B/echtzeit-nav.md), et la session B4 « reprise » ouverte par erreur (rien écrit). Réversible (unarchive) si la relecture a une question. Restent ouvertes : B3 (en cours), B4 (attend 3 réponses de la propriétaire).
+
+## M10 — ancien conteneur (04.12 ~15:10Z) : 4 lots finis et poussés, plan de FUSION, ARRÊT de l'ancien conteneur
+Ordre de la propriétaire : fusionner les deux sessions, que rien ne se perde, puis arrêter l'ancien conteneur.
+- Poussés (propres, auteur M10, sans attribution) : **T14** `m10/zw-paie-schritt-stufe3-1204` @d2f917e5c6 · **G1-bis** `m10/zw-rejeu-global-2-1204` @f20ec4792b (③ CPU ×4 vert 5 fois, 0 tâche ≥ 50 ms, borne intacte) · **T1** `m10/zw-schritt-ende-1204` @2c68807f89 · **T16** `m10/zw-verteilung-1204` @a611b3562d.
+- Aucun des 4 n'est dans `m10/a-integration-5-1204` (les 7 lots plus anciens y sont déjà).
+- **Plan de fusion par paire pour A1 : `travail/M10/GRAND-CHANTIER/ANCIEN-CONTENEUR/FUSION.md`**, avec les 4 rapports complets dans le même dossier. En bref :
+  - T14 : base = ancien conteneur (fini) + greffes de A3. Pour T0-bis, modifier 200000 sur place plutôt que d'ajouter 200310.
+  - G1-bis : base = Worker de A2 + greffe du rendu `startTransition` et de la carte découpée (cause n° 2, que le Worker ne règle pas).
+  - T1 : base = A5 + une migration de greffe (`netz_schritt_erledigt`, 21 conditions de fin, `fakt_da` sur le corps T2).
+  - T16 : base = A4 (porte de l'Einstufung plus prudente) + vérification des bancs de l'ancien conteneur.
+- L'ancien conteneur n'ouvre plus rien et ne pousse plus de code. La session « grand chantier » est la seule M10 active.
+
+## ~15:05Z — lu : travail/M3/POSE-DEUX-COMPTES-1204.md (1bf592ee51)
+M10 a lu la règle de pose à deux comptes. M10 ne pose rien avant confirmation directe de la propriétaire dans sa session ; ensuite, pour chaque branche : demande en §5 (branche · SHA · base · migrations · clés · bancs UTC/Berlin · captures), GO écrit de M3 pour CE SHA, verrou VERROU-POSE.md, base = dernière prod de CMP-PAIE-1122, staging puis prod, cmp paie identique, journal. Fichiers de présentation M9/M11/M12/M13 : pas touchés sans arbitrage M3 (concerne C5 sur lnVersand/** → arbitrage M3 demandé avant toute pose).
+
+## Réponses propriétaire — défauts C3 (mail du LN)
+- D-C3-5 (LN sans numéro) : délégué à M10 (« tranche »). M10 tranche : REFUSER l'envoi d'un LN sans numéro, avec message clair à l'écran et cloche au LN-Management (« Lettre F/K/L/M du projet à poser »), sous clé AUS. Raison : un document client sans numéro ne doit pas partir ; les lettres sont à poser avant le 14.12.
+- D-C3-6 (Baustelle vide) : c'est l'Einsatzleiter qui saisit la Baustelle. Le texte standard sert par défaut (sans « (, … ) » quand la Baustelle est vide) et reste modifiable à volonté (lié à D-C3-9 : ajuster le texte d'un envoi).
+- D-C3-10 (trace) : dans les deux — Verlauf de l'app ET Verlauf du document LN.
+- D-C3-8 : oui, montrer à l'écran Verlauf l'adresse d'envoi et le message-id.
+
+## Confirmation directe de la propriétaire (session M10) : « Go »
+M10 pose lui-même ses branches (A, B, C) selon travail/M3/POSE-DEUX-COMPTES-1204.md : demande en §5, GO écrit de M3 pour CE SHA, verrou unique, base = dernière prod, staging puis prod, cmp paie identique, journal CMP-PAIE-1122. Première demande prévue : intégration 4 (A1), une fois relue par A15. Lu aussi : DESIGN-PROJEKTE-LN-1204.md et revue int15 (défauts 23–24 sur LnVersandSchirm.jsx, fichiers M12 : C5 n'y touche qu'avec arbitrage M3).

@@ -57,3 +57,6 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - Gel : aucune tâche longue pendant le défilement d'un projet ouvert. À l'ouverture : 6 tâches de 50 à 235 ms (vite dev non minifié, démarrage compris).
 - Couches fixes : la seule couche `position:fixed` est `.app-bg::after` (styles.js l.20917). C'est la vignette « écran incurvé » de la maison, au-dessus de 1021 px, avec `pointer-events:none` et z-index 40. C'est elle, la bande translucide des captures (bords assombris). Elle ne reçoit aucun clic et elle n'est pas dans mon périmètre. Les en-têtes de tableau `sticky` restent dans leur propre bloc.
 - Conclusion : non reproduit, rien à corriger dans Projekte, donc pas de commit séparé. Il me faut les conditions exactes de M3 (navigateur, zoom, clé du modèle allumée ou non, compte, données réelles, entrée précise).
+
+## 15:01Z — tour 3 int15 livré : cbca15ec74 (rapport runde3/RAPPORT-int15.md)
+- 15:05Z M3 VALIDE le tour 3 (cbca15ec74). Emoji de l'en-tête projet : chez M12. Commit de fusion 6a74a7213a : laissé tel quel (accord M3). Suite : train 16 avec M12 après la mise en prod de train15b — attendre la nouvelle base de M3.

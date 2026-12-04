@@ -56,3 +56,6 @@ src/data/repositories/planFondCas.js | B1
 docs/schalter/planung-fond-lesen-ohne-cas-1204.md | B1
 src/modules/ln/rechnungRepository.js | B2
 src/modules/ln/rechnungBezahlt.js | B2
+src/lib/befehle.metier.js | B3
+src/__tests__/beiseite/rollenlisten-auf-rechte.test.js | B3
+src/modules/projekte/nachtrag.js | B3
