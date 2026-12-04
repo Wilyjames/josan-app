@@ -245,7 +245,7 @@ const STIL = "[data-cockpit=eskalation-verantwortung] :is(.tb-feld-label,.tb-kno
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", overflowWrap: "anywhere" },
-  kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", minHeight: "var(--tap)", width: "100%", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", textAlign: "start", flexDirection: "row", borderRadius: "var(--r2)", paddingInline: "var(--sp-3)" },
+  kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", minHeight: "var(--tap)", width: "100%", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", textAlign: "start", flexDirection: "row", border: "none", background: "transparent", boxShadow: "none", color: "var(--tinte)", paddingInline: 0 },
   teil: { display: "grid", gap: "var(--sp-3)", minWidth: 0 },
   raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",

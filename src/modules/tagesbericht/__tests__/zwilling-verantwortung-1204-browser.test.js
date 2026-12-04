@@ -42,7 +42,11 @@ const oeffnen = async (breite, dark) => {
   return page;
 };
 /** mesures de la porte visuelle sur la carte */
-const messen = (page) => page.$eval(K, (k) => {
+/** au repos : souris hors de la carte, transitions et animations finies (sinon on mesure une couleur en transition) */
+const ruhig = async (page) => { await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
+  await page.waitForFunction(() => document.getAnimations().every((x) => x.playState !== "running")); await page.waitForTimeout(250); };
+const messen = async (page) => { await ruhig(page); return messenJetzt(page); };
+const messenJetzt = (page) => page.$eval(K, (k) => {
   const lum = (c) => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b] = m.slice(0, 3).map((x) => { const v = Number(x) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const grund = (e) => { for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor; const a = c.match(/[\d.]+/g); if (a && (a.length < 4 || Number(a[3]) > 0.5)) return c; } return "rgb(255,255,255)"; };
   const gewichte = new Set(); const kontrast = []; const klein = []; const emoji = [];
@@ -71,7 +75,11 @@ const pruefen = (m, wo) => {
   expect(m.emoji, `${wo} emoji`).toEqual([]);
   for (const d of m.haken) expect(d, `${wo} case/libellé`).toBeLessThan(8);
 };
-const bild = async (page, name) => { if (BILDER) await page.locator(K).screenshot({ path: path.join(BILDER, `${name}.png`) }); };
+/** la liste de la maison (JosanWahl, clause 459) : ouvrir, lire les valeurs, choisir */
+const offen = (page, k) => page.click(`${K} [data-verantwortung-wahl='${k}']`).then(() => page.waitForSelector("[role=listbox] [role=option]"));
+const werte = async (page, k) => { await offen(page, k); const w = await page.$$eval("[role=listbox] [role=option]", (o) => o.map((x) => x.dataset.wert)); await page.keyboard.press("Escape"); return w; };
+const waehlen = async (page, k, wert) => { await offen(page, k); await page.click(`[role=listbox] [role=option][data-wert='${wert}']`); };
+const bild = async (page, name) => { if (BILDER) await ruhig(page); if (BILDER) await page.locator(K).screenshot({ path: path.join(BILDER, `${name}.png`) }); };
 
 describe("lot T17 — porte visuelle et parcours (clés AN)", () => {
   for (const breite of [390, 1280]) for (const dark of ["0", "1"]) {
@@ -85,12 +93,12 @@ describe("lot T17 — porte visuelle et parcours (clés AN)", () => {
       await page.click(`${K} [data-verantwortung-geste='oeffnen']`);
       await page.waitForSelector(`${K} [data-verantwortung-wahl='funktion']`, { timeout: 60000 });
       expect((await rufe(page)).filter((n) => n === "netz_verantwortung_lesen").length).toBe(1);
-      await page.selectOption(`${K} [data-verantwortung-wahl='ablauf']`, "monatsabschluss_lohn");
-      const optionen = await page.$$eval(`${K} [data-verantwortung-wahl='funktion'] option`, (o) => o.map((x) => x.value));
+      await waehlen(page, "ablauf", "monatsabschluss_lohn");
+      const optionen = await werte(page, "funktion");
       expect(optionen).toEqual(["", "einsatzleitung", "personal_lohn"]);   // liste blanche du serveur : le cercle de l'Ablauf protégé
       pruefen(await messen(page), `${tag} ouverte`);
       await bild(page, `${tag}-2-offen`);
-      await page.selectOption(`${K} [data-verantwortung-wahl='funktion']`, "personal_lohn");
+      await waehlen(page, "funktion", "personal_lohn");
       const vorher = (await rufe(page)).length;
       await page.click(`${K} [data-verantwortung-geste='simulieren']`);
       await page.waitForSelector(`${K} [data-verantwortung-ergebnis], ${K} [data-verantwortung-fehler]`, { timeout: 90000 });
@@ -106,7 +114,7 @@ describe("lot T17 — porte visuelle et parcours (clés AN)", () => {
       await bild(page, `${tag}-4-uebernommen`);
       await page.click(`${K} [data-verantwortung-geste='zuruecksetzen']`);
       await page.waitForFunction(() => window.__rufe.some((x) => x[0] === "netz_verantwortung_zurueck"));
-      await page.selectOption(`${K} [data-verantwortung-wahl='art']`, "kette");
+      await waehlen(page, "art", "kette");
       await page.waitForSelector(`${K} [data-kette='teil']`, { timeout: 60000 });
       await page.waitForTimeout(300);
       pruefen(await messen(page), `${tag} Eskalationskette`);
