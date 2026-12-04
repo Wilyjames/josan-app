@@ -34,7 +34,12 @@ T16 @d3f78dd6e8, G1-bis @0a43c1f225, T6a @6efe659f62, **T3 @710b83d430** (tête 
 | T6a | 6efe659f62 | **GO avec remarques** | **NON : aucune capture** (V5 en cours) | sans effet réel avant la décision 45 (§8) |
 | T3 | 710b83d430 | **GO avec remarques** | **NON : captures périmées** (prises avant la décision 73, contredisent la tête) | index non `concurrently` : poser hors pointe (§9) |
 
-**Synthèse** : tous les bancs rejoués sont VERTS en UTC et en Berlin, toutes les paires AUS tiennent (vertes sur la base nue, contre-épreuve
+**MISE À JOUR (deuxième passe, §10–13)** — porte visuelle : **T7 GO, G1-bis GO, T6a GO (avec 201960), T3 GO** ; **T12 NON** (ids translittérés, comme T16) ;
+**T16 NON** (inchangé) ; T15 sans objet. Ces GO de porte valent pour une pose par l'intégration 6 qui contient visuel-6 (T3 : sa propre branche).
+Lot ajouté : **T6b @e52bfed0d3 — code GO avec remarques, porte NON** ; condition d'intégration : 201950 (T17) à régénérer sur le corps de 200800, sinon les
+18 lignes t6b du moteur sont effacées (§12). **En attente** (pas livrés) : T8, T17, T14 (§13).
+
+**Synthèse (première passe)** : tous les bancs rejoués sont VERTS en UTC et en Berlin, toutes les paires AUS tiennent (vertes sur la base nue, contre-épreuve
 rouge là où le banc en a une). **Aucun NON de code.** Les NON sont tous ceux de la porte visuelle (règle de la propriétaire) : 4 lots
 sans capture (T7, T12, G1-bis, T6a — V5 y travaille sur `m10/a-visuel-6-1204`), T16 (défaut d'écran), T3 (captures périmées).
 
@@ -179,3 +184,93 @@ insert or update on `notifications`) ; aucune fonction existante redéfinie. Seu
   plus (banc navigateur : 5 lignes). Les captures ne montrent donc pas l'écran qui serait posé → à refaire sur 710b83d430 (390/1280, clair/
   sombre) et à relire. Pour le reste, sur ces captures : panneau aligné, bord coloré, bouton primaire unique, sombre lisible ; « · Auch
   gemeldet: … » collé au texte du corps (choix déclaré par l'agent, `NotificationCenter.jsx` hors périmètre) : acceptable.
+
+---
+# Deuxième passe (mission M40 du 04.12 ~19:44Z) — portes visuelles mises à jour, T6b, lots en attente
+
+## 10. Porte visuelle 6 — `m10/a-visuel-6-1204` @83a565627b (V5 : T7, T12, G1-bis, T6a ; rapport `A/visuel-6.md` ; décisions 79–81)
+La porte est faite sur la branche visuelle (base intégration 6 @60d434c469 + visuel-5), PAS sur les branches des lots : **les verdicts GO ci-dessous
+ne valent que pour une pose par l'intégration 6 qui contient visuel-6** (fusionnée par A16b : 10706ec03a). Les branches de lot seules gardent l'écran d'avant.
+- **Balayage du delta 60d434c469 → 83a565627b** (35 fichiers, +1 130/−247) : présentation seulement — 10 composants du jumeau, aucun fichier
+  intouchable (CSS commun, App.jsx, styles.js, roles.js, AuthGate.jsx), 0 migration, 0 écriture, 0 timer, 0 lookbehind.
+- **Bancs existants modifiés** (4) : `zwilling-funktion-regler-1204-aus` (décision 80 : empreintes AN `cockpit_t9` 4f102d6c…, `cockpit_alles` 08a660b2… —
+  formes où les clés d'AUTRES lots sont AN, T7 éteint ; les formes AUS `cockpit`, `cockpit_steuerung`, `tab`, `rein` restent la fixture à l'octet, fixture
+  non touchée) ; `zwilling-rejeu-global-1204-browser` ③ (décision 79 : « Simulieren » sans ▶ sous AN ; `toEqual` strict ; AUS 1203 intact) ;
+  `zwilling-lernen-komplett-1204-aus` et `zwilling-was-waere-komplett-1204-aus` (porte 5, décision 65, déjà relus par A15). Lus ligne à ligne : aucune
+  assertion AUS affaiblie, aucune borne relevée.
+- **Rejoué sur 83a565627b** : bancs AUS/carte de T7, T12, G1-bis, T6a + gardes hf-ios (10 fichiers) **113/113 UTC, 113/113 Berlin** ;
+  `visuel-6-browser` **4/4, 4/4** ; `zwilling-rejeu-global-1204-browser` ③ **3/3, 3/3** (0 tâche ≥ 50 ms ; frist 452/937 ms) ; `zwilling-rejeu-reglage-1203-browser`
+  (AUS : « ▶ Simulieren » intact) **2/2, 2/2** ; `funktion-regler-1204-browser` **1/1, 1/1** ; `kette-fusion-1204-browser` **2/2, 2/2**.
+- **Captures regardées** (16 par lot, « nachher ») :
+  - **T7** `funktion-ergebnis-nachher-390-hell`, `-1280-dunkel` : en-tête icône au trait dans une pastille, formulaire aligné (champs nombres à droite), un seul
+    bouton primaire, 2 graisses, filets entre lignes, sombre lisible, aucun débordement. **Conforme → porte GO.** Mineur : la phrase de résumé (« Laufende
+    Abläufe: … ») est entièrement en gras sur 4–5 lignes en 390 (même remarque qu'A15 pour T9).
+  - **G1-bis** `global-ergebnis-nachher-390-hell` : en-tête premium (icône, chevron), boutons à icônes au trait, listes lisibles. **Conforme → porte GO.**
+    Mineur : le champ « Grund » prérempli est rendu dans une taille plus grande que le reste de la carte (texte coupé « …Messung: Media ») ; une puce
+    commence par « · Erinnern ».
+  - **T6a** `regler-simuliert-nachher-390-dunkel` : en-tête repliable, champs 8rem, boutons --tap avec icônes, 2 graisses, sombre AA. **Conforme → porte
+    GO**, à une condition : le texte « Die Server-Wächter für TÜV und Führerschein warnen mit dieser Einstellung » n'est VRAI qu'avec
+    `20261204201960_fuhrpark_signal_regler_waechter.sql` de l'intégration 6 (vérifié : lignes « -- lot T6a » l. 57, 151, 224, 285) → ne jamais poser
+    SignalReglerTeil premium sans 201960.
+  - **T12** `fusion-ergebnis-nachher-390-dunkel`, `-1280-hell` : mise en page conforme (cartes de lignes, filet d'accent, 2 graisses, grille 4 colonnes en 1280).
+    **Défaut — porte NON** : les noms affichés sont des ids translittérés, exactement le défaut qui tient T16 en NON : « Erneuerung Tuev », « Erneuerung
+    Fuehrerschein », « Fuehrerschein Kontrolle », « Fahrzeug Rueckgabe », « Ln Anforderung », « Material Qr », « Nichtkonformitaet », « Tank Beleg Fehlt ».
+    Scénario : la Leitung ouvre la carte et lit « Tuev »/« Qr » au lieu de « TÜV »/« QR ». Le protocole V5 (0 défaut) ne mesure pas les libellés. La décision 41
+    renvoie les libellés des CHAÎNES à T12-bis, mais les noms d'Abläufe (« Fuehrerschein Kontrolle ») sont aussi touchés : à M10 de trancher, et de
+    trancher pareil pour T12 et T16 (accepter jusqu'à T12-bis/T16-bis, ou corriger `lesbarerName` / prendre les noms du Stamm).
+  - Remarque d'outil (T7 1280 sombre, T12 1280 clair) : le fond change net vers y ≈ 820–880 px (hauteur de la fenêtre de capture) — vraisemblablement le fond
+    fixe de la scène hors fenêtre, pas un défaut de la carte ; à confirmer par V5 (capture `fullPage` d'un élément plus haut que la fenêtre).
+- `SignalReglerTeil.jsx:50` : erreur eslint `no-useless-assignment` (variable `l`) signalée par V5 comme « préexistante sur la base int-6 » — elle vient en
+  fait du lot T6a lui-même (fichier neuf du lot ; eslint rejoué sur la tête du lot @6efe659f62 : 1 erreur, l. 50) : à corriger dans l'intégration (sans effet
+  de comportement).
+
+## 11. Portes visuelles mises à jour : T3 et T16
+- **T3 @710b83d430 — porte GO.** Captures refaites (bus 39d8eb3555) : `an-390-hell`, `an-1280-dunkel` regardées : « Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen »
+  est désormais SEUL (plus de « Auch gemeldet: TÜV-Termin planen ») et « TÜV-Termin planen » a sa propre ligne : conforme à la décision 73 et au banc
+  navigateur (7 → 5 lignes) ; Tankbeleg 7 + 3 jours regroupés ; alignement, bouton primaire unique, sombre lisible. Le §9 est levé pour la porte.
+- **T16 @d3f78dd6e8 — porte toujours NON.** Aucun commit depuis 18:02 +0100 sur la branche, aucune capture neuve sur le bus (dernières : 14471234c9) :
+  les ids translittérés restent. Décision 71 : corrigée côté serveur dans l'intégration 6 (20261204201980), mais aucune capture ne montre les 3 étapes
+  grisées « bleibt beim Lohn » → à recapturer sur l'intégration 6.
+
+## 12. T6b — `m10/a-t6b-1204` @e52bfed0d3 (clé `netz:signal_kanal_1204` serveur + client, migration 20261204200800) — **code GO avec remarques (1 condition d'intégration) ; porte visuelle NON**
+Delta propre (ecb654f141 → tête) : 37 commits `M10-A14`, 0 attribution. 4 tables neuves (RLS, service_role seul), 15 fonctions neuves ; **une fonction existante
+redéfinie : `netz_motor_ausfuehren(uuid,text)`**. Aucun fichier intouchable, 0 lookbehind, 0 DELETE/DROP TABLE, 0 secret, 0 `cron.schedule` dans la migration
+(le job `netz-signal-digest` est à poser par M3 : minutes 7, 22, 37, 52 → %15 = 7, hors {0,1,14}). Numéro 200800 : minute 08, unique sur toutes les branches.
+- **Corps à l'octet (vérifié)** : `netz_motor_ausfuehren` de 200800 sans ses 18 lignes « -- lot t6b » = corps de `20261202000400_netz_perf_lauf.sql` (dernier corps
+  de la prod ecb654f141) : md5 `a0155bda…` identiques. L'inverse remet ce même corps (md5 `a0155bda…`), refuse 55000 sous la clé AN, s'il reste des Hinweis
+  de Sammelmeldung non livrés, ou si un job pg_cron appelle encore `netz_signal_kanal_ticken` ; il ne fait que des `drop function`.
+- **Lignes du moteur** (l. 21-23, 41-51, 112, 124-126 du corps) : lues seulement si `p_wer = 'motor'`, geste qui sonne, clé AN ; AUS : rien de plus n'est lu ;
+  heures calmes = `faellig_ab` reporté (le geste repasse par tout le moteur, plafonds compris) ; digest/still = `netz_signal_kanal_ablegen` au lieu de la cloche.
+- **Paire AUS rejouée** : `netz-signal-kanal-1204-aus` vert sur la branche ; copié sur la base nue ecb654f141 (avec le seul module de clé `zwillingSignalKanal.js`) :
+  **6 cas AUS verts**, contre-épreuve AN **rouge** (carte absente sans le lot).
+- **Bancs rejoués** : légers (pur, carte, aus, gardes hf-ios) **41/41 UTC, 41/41 Berlin** ; `netz-signal-kanal-1204-pglite` **19/19, 19/19** ;
+  `zwilling-signal-kanal-1204-gleich-pglite` **4/4, 4/4** ; voisins `netz-motor-2-1201-pglite` **11/11, 11/11**, `netz-motor-3-1201-pglite` **9/9, 9/9** ;
+  `netz-signal-kanal-1204-browser` **1/1, 1/1** ; `db-manifest vergleich` **0 écart** (2 662 acceptés). `vertretung-pglite` **ROUGE UTC et Berlin** (206 ≠ 205) —
+  voir remarque 3.
+- **Remarques** :
+  1. **CONDITION D'INTÉGRATION (bloquante pour l'intégration 6, pas pour le lot)** : l'intégration 6 porte `20261204201950_netz_verantwortung_motor.sql` (T17), qui
+     redéfinit AUSSI `netz_motor_ausfuehren` = corps 000400 + 1 ligne « -- lot T17 » (vérifié : md5 sans la ligne = `a0155bda…`, 0 ligne t6b). Scénario : T6b
+     fusionné tel quel → 200800 posé, puis 201950 posé APRÈS (numéro plus grand) → les 18 lignes t6b sont effacées ; la clé AN ne fait plus rien côté moteur
+     (heures calmes et Sammelmeldung muettes) alors que la carte dit le contraire. Et l'inverse de 200800, joué après 201950, effacerait à son tour la ligne T17.
+     → A16b doit régénérer 201950 sur le corps de 200800 (000400 + 18 lignes t6b + 1 ligne T17, banc qui grep les deux marqueurs dans la définition lue en
+     base après la chaîne entière, comme la condition 4 de M3 pour le verlauf), et l'inverse de 201950 doit rendre le corps de 200800.
+  2. **Décision 20** (« les escalades vers Leitung/GF sonnent toujours ») : le canal est bien forcé à `glocke` (l. 43), mais l'escalade ATTEND quand même la fin
+     des heures calmes (l. 44-49). Scénario : Ruhezeit 22:00–06:00, escalade palier 3 vers la GF à 23:00 → la cloche part à 06:00. L'agent pose la question
+     (n° 1) ; la décision 22 (« le geste entier attend ») peut se lire dans les deux sens → à M10 de trancher avant d'allumer.
+  3. **`vertretung-pglite` rouge** : la liste NACH reçoit 200800 mais PAS `20261204300000_ln_mail_adressen_ok_revoke.sql`. Le rapport t6b.md dit ce fichier « absent du
+     dépôt » : c'est faux, il est dans la prod ecb654f141 (`supabase/migrations/20261204300000_ln_mail_adressen_ok_revoke.sql`) ; T7 et T16 l'ajoutent. Rouge
+     préexistant de la prod, à régler une fois dans l'intégration (condition 7 de M3).
+  4. Le compteur `glocken` du passage compte aussi les Sammelmeldungen et Hinweis still (écart déclaré, décision 23).
+- **Porte visuelle — NON** (12 captures `t6b/`, regardées : `390px-hell-simuliert`, `1280px-dunkel-offen`) :
+  (a) **police à empattements** (Times) sur toutes les captures : la scène `__tests__/browser/signal-kanal.jsx` n'est pas sous `.app-bg` (T16 a dû faire la même
+  correction, 080a152112) → les captures ne montrent pas l'écran réel ; (b) en-tête repliable en pilule avec le glyphe texte « ▾/▸ »
+  (`SignalKanalKarte.jsx:136`) au lieu de l'icône chevron du design system ; (c) boutons-pilules hauts (« Simulieren » pleine largeur, « Zurücksetzen »), le
+  défaut même que V5 a corrigé dans T6a, la carte voisine du même Cockpit → incohérence visible ; (d) paragraphes entiers et lignes de versions en gras
+  (graisse « stark » partout : 2 graisses respectées mais aucune hiérarchie). Scénario : en 390, T6a (premium) et T6b se suivent dans le Cockpit avec deux
+  styles de boutons et d'en-tête différents. → à refaire (scène sous `.app-bg`, puis alignement sur la norme de visuel-6) et à recapturer.
+
+## 13. En attente (non marqués « livrés » dans `travail/M10/ETAT.md` au moment de la relecture)
+- **T8** `m10/a-t8-1204` : tête d'origin 5b7e3c8de2 (était 921d3ba3d0) ; ETAT.md : code livré @ef4faf6f4a, porte visuelle d'A9 en WIP ; contre-épreuve AN de
+  `schritt-steuerung-1204-aus` rouge connue (décision 81). → en attente de la livraison d'A9.
+- **T17** `m10/a-t17-eskalation-1204` : tête 857ccafce2 « WIP … porte visuelle » (code relu par A15 @78e0c249ff, §18 de relecture.md). → en attente.
+- **T14** `m10/a-t14-1204` : tête aad2f945c4, « en cours » dans ETAT.md (A3). → en attente.
