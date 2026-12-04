@@ -47,5 +47,6 @@ I looked at every image myself. « Capture X » below names the AFTER file that 
   - ② Fehlend and RE setzen at 390, light and dark: no horizontal overflow, nothing sticks out of its card.
   - ③ Fehlend: ≤ 2 weights per card, no italics.
   - ④ Archiv: every checkbox inside its `<label>`, on the same line as its text.
+  - ⑤ LN tab bar, 1280, light and dark: every tab label ≥ 4.5:1 (red on 8e4b20ddad: « Zu prüfen » 1.24, « Fehlend » (active, dark) 1.95).
 - **Behaviour witness** (`ln-format-zeuge.test.jsx`, condition 4): cards, anchors and buttons (label, disabled, title) in order. AUS, then ON on Fehlend / Zu prüfen (card open) / RE setzen (card open), roles lnb and einsatzleiter. Identical to the reference taken by the same code on 5a569445de. 9/9, UTC and Berlin.
 - **M9 fingerprints** (ln-struktur-a l.18, ln-struktur-c l.93 and l.100): unchanged. `_ln-format-m13.js` undoes the M13 format, exact pair by exact pair, before their reconstruction. The list of pairs is the list of changes.
