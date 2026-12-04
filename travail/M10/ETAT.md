@@ -893,3 +893,9 @@ Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur),
 - Prod a bougé : b0470d0c47 (train16, verrou LIBRE 16:00Z). A1 doit fusionner cette prod dans l'intégration 5 avant la demande de pose.
 - Machine : charge ≈ 1 → verrou des bancs remis à 3 places.
 - Rien posé par M10.
+
+## ~16:45Z — porte visuelle, archivage, accélération
+- Porte visuelle (ordre propriétaire) : travail/M10/PORTE-VISUELLE-1204.md. Aucune demande de pose ni allumage de clé sans elle. Transmise à tous les agents en cours (A3, A4, A6, A9, A12, A13, A14, A15, C2, C5, B3).
+- Agent V5 : porte visuelle des écrans de l'intégration 5 (branche m10/a-visuel-5-1204, A1b la fusionne). Les lots livrés de l'intégration 6 et de l'équipe B passeront la porte ensuite.
+- Accélération : A1b finit l'intégration 5 (G2 ≤ 700 ms) ; A16 prépare EN PARALLÈLE l'intégration 6 (G1-bis, T7, T12, T17, T6a, T8, décisions 1–2, 14, 28, 39, 44, 45) sur m10/a-integration-6-1204.
+- Archivage : worktrees des lots finis et poussés retirés (t11, t1, t7, t12, g1bis, t6a, c-circuit-pglite, c-mail-verlauf, integration-4), 0 commit non poussé, 0 fichier non commité ; branches intactes sur origin. Disque 32 Go libres. File de bancs vide (ancienne file résorbée).
