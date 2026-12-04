@@ -1195,3 +1195,8 @@ function NachtragBearbeiten({ n, akteur, toast }) {
       </div>
     </div>);
 }
+// ------------------------------------------------------------
+//  PROJEKT-FORMAT-1204 (M11, 04.12) : la mise en forme du module vit dans src/styles/projektFormat.js ;
+//  ici seulement des classes et l'ordre des blocs (une carte par Bereich, étiquettes au-dessus des champs,
+//  aide en ligne au lieu des boîtes pointillées). Aucun chiffre, aucun droit, aucun geste n'a changé.
+// ------------------------------------------------------------
