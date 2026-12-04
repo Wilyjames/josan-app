@@ -212,7 +212,7 @@ export const PROJEKT_FORMAT_CSS = `
 .sec.nm .tbl td{font-size:var(--fs-sm);vertical-align:middle}
 .sec.nm .tbl td:is(.r,.tnum){white-space:nowrap}
 .sec.nm .tbl td :is(.kf-chip,.trk-st,span){white-space:nowrap}
-:is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle],[data-testid=nt-antrag-tabelle]) td:nth-child(2),[data-testid=nm-register] td:nth-child(4){white-space:normal;min-width:14ch;max-width:26ch}
+:is(.rf-qm-projekte,.sec.nm,[data-testid=lv-lose]) :is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle],[data-testid=nt-antrag-tabelle]) td:nth-child(2),:is(.rf-qm-projekte,.sec.nm,[data-testid=lv-lose]) [data-testid=nm-register] td:nth-child(4){white-space:normal;min-width:14ch;max-width:26ch}
 .sec.nm .tbl td:first-child{white-space:nowrap}
 .sec.nm [data-testid=nt-antrag-tabelle] td:nth-child(3){white-space:nowrap}
 .sec.nm .inp{min-height:44px;box-sizing:border-box}
@@ -325,7 +325,7 @@ export const PROJEKT_FORMAT_CSS = `
 .trk-hb.trk-hb-ok{border-left-width:2px}
 .trk-hb.trk-hb-ok .trk-st{font-size:var(--fs-xxs);font-weight:500}
 .trk-fuss{margin-top:var(--sp-3);font-size:var(--fs-xs)}
-:is(.sec.nm,.sec) label.btn-ghost:has(>input[type=file]){width:auto;max-width:max-content;font-size:var(--fs-sm);font-weight:500;padding:0 var(--sp-3)}
+:is(.sec.nm,.rf-qm-projekte .sec,[data-testid=lv-lose]) label.btn-ghost:has(>input[type=file]){width:auto;max-width:max-content;font-size:var(--fs-sm);font-weight:500;padding:0 var(--sp-3)}
 .nm-schalter-l{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;font-size:var(--fs-sm);font-weight:500}
 .nm-schalter-l.klickbar{cursor:pointer}
 .nm-schalter-l>input[type=checkbox]{width:18px;height:18px;margin:0}

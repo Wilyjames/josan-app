@@ -101,7 +101,7 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
               <td data-lbl={tt("genehmigt am")} className="pj-reg-mehr">{tag(z.genehmigtAm)}</td><td data-lbl={tt("Betrag genehmigt netto")}>{eur(z.betragGenehmigt)}</td>{mitBrutto && <td data-lbl={tt("Budget-Wirkung brutto")} className="pj-reg-mehr">{eur(z.brutto)}</td>}<td data-lbl={tt("Bemerkung")} className="pj-reg-mehr">{z.bemerkung}</td>
               <td className="pj-reg-auf"><button type="button" className="btn-ghost sm pj-reg-knopf" aria-expanded={offen.has(z.schluessel)} aria-label={tt("Details")} title={tt("Details")} onClick={() => umschalten(z.schluessel)}><span className="pj-reg-chev" aria-hidden="true" /></button></td>
             </tr>,
-            offen.has(z.schluessel) && <tr key={z.schluessel + ":d"} className="pj-reg-detail" data-detail={z.schluessel}><td colSpan={15 + (mitBrutto ? 1 : 0)}>
+            offen.has(z.schluessel) && <tr key={z.schluessel + ":d"} className="pj-reg-detail" data-detail={z.schluessel}><td colSpan={14 + (mitBrutto ? 1 : 0)}>
               <dl className="pj-reg-dl">
                 <div><dt>{tt("Preis €")}</dt><dd className="tnum">{z.preis == null ? "—" : eur(z.preis)}</dd></div>
                 <div><dt>{tt("beantragt am")}</dt><dd className="tnum">{tag(z.beantragtAm) || "—"}</dd></div>
