@@ -38,6 +38,7 @@ import FuehrerscheinWaechter from "../components/FuehrerscheinWaechter.jsx";
 import { tuevGlockeStufen } from "../tuevGlocke.js";
 import { tuevMeldungStufen } from "../logic.js";
 import { fuehrerscheinStufe, fuehrerscheinMeldungen } from "../fuehrerscheinWaechter.js";
+import { _bancSeuilsSetzen } from "../reglerSeuils.js";
 
 const FIXTURE = path.join(process.cwd(), "src/modules/fuhrpark/__tests__/fixtures/t6abis-aus.json");
 const md5 = (x) => createHash("md5").update(JSON.stringify(x)).digest("hex");
@@ -83,7 +84,7 @@ async function abdruck() {
 }
 
 beforeEach(() => { _readFromFuerBank(PROD); });
-afterEach(() => { _readFromFuerBank(null); });
+afterEach(() => { _readFromFuerBank(null); _bancSeuilsSetzen(null); });
 
 describe("T6a-bis ① AUS : le gardien du navigateur d'hier (md5 de la base d79c49f6e2)", () => {
   it("clé absente, « aus », « AN », true, \"\" : l'empreinte de la base, aucun appel", async () => {
@@ -105,5 +106,27 @@ describe("T6a-bis ① AUS : le gardien du navigateur d'hier (md5 de la base d79c
     const p = (await fuehrerschein()).senden.flat().map((n) => n.id.split(":")[3]);
     for (const s of ["60", "30", "7", "0", "abgelaufen"]) expect(f, s).toContain(s);
     for (const s of ["60", "30", "7", "abgelaufen"]) expect(p, s).toContain(s);
+  });
+});
+
+describe("T6a-bis ② AN : seuils et priorité standard = le gardien d'hier ; un réglage change les cloches", () => {
+  const STD = { tage: [60, 30, 7], prio: ["info", "wichtig", "kritisch"] };
+  it("AN + standards (lus) : l'empreinte de la base, à l'octet", async () => {
+    const soll = JSON.parse(fs.readFileSync(FIXTURE, "utf8"));
+    _readFromFuerBank({ ...PROD, [CLE]: "an" });
+    _bancSeuilsSetzen({ fahrzeug_tuev_laeuft_ab: STD, fuehrerschein_laeuft_ab: STD });
+    const a = await abdruck();
+    expect({ fuhrpark: a.fuhrpark, fuehrerschein: a.fuehrerschein, rein: a.rein }).toEqual({ fuhrpark: soll.fuhrpark, fuehrerschein: soll.fuehrerschein, rein: soll.rein });
+  });
+  it("AN + réglage (45/20/5 hoch, 90/40/10 niedrig) : les deux gardiens changent ; clé retirée → hier", async () => {
+    const soll = JSON.parse(fs.readFileSync(FIXTURE, "utf8"));
+    _readFromFuerBank({ ...PROD, [CLE]: "an" });
+    _bancSeuilsSetzen({ fahrzeug_tuev_laeuft_ab: { tage: [45, 20, 5], prio: ["wichtig", "kritisch", "kritisch"] },
+      fuehrerschein_laeuft_ab: { tage: [90, 40, 10], prio: ["info", "info", "wichtig"] } });
+    const a = await abdruck();
+    expect(a.fuhrpark).not.toBe(soll.fuhrpark); expect(a.fuehrerschein).not.toBe(soll.fuehrerschein);
+    _readFromFuerBank(PROD);   // l'état lu reste, la clé est éteinte : hier
+    const b = await abdruck();
+    expect({ fuhrpark: b.fuhrpark, fuehrerschein: b.fuehrerschein, rein: b.rein, rpc: b.rpc }).toEqual({ fuhrpark: soll.fuhrpark, fuehrerschein: soll.fuehrerschein, rein: soll.rein, rpc: [] });
   });
 });
