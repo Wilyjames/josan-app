@@ -131,10 +131,11 @@ async function welt({ mitT1, schalter = {} }) {
 }
 
 const linie = (x) => `${x.aktion}|${x.ablauf_id}|${x.nr ?? "-"}|${x.palier ?? "-"}|${x.zustand}|${x.grund ?? "-"}|${x.tag}|${x.etag ?? "-"}|${x.n}`;
-const zwLinie = (a) => linie({ aktion: a.aktion, ablauf_id: a.ablauf, nr: a.aktion === "starten" || a.aktion === "erinnern" ? null : a.nr,
-  palier: a.palier, zustand: a.zustand, grund: a.aktion === "schliessen" ? a.grund : null, tag: berlinTag(Date.parse(a.erstellt_am)),
+// le jumeau ne rend pas la raison d'un geste (reglerSimulation, sortie) : la raison est vérifiée côté moteur (③)
+const zwLinie = (a) => linie({ aktion: a.aktion, ablauf_id: a.ablauf_id, nr: a.aktion === "starten" || a.aktion === "erinnern" ? null : a.nr,
+  palier: a.palier, zustand: a.zustand, grund: null, tag: berlinTag(Date.parse(a.erstellt_am)),
   etag: a.zustand === "simuliert" || !a.erledigt_am ? null : berlinTag(Date.parse(a.erledigt_am)), n: a.empfaenger });
-const echtZw = (x) => linie({ ...x, nr: x.aktion === "starten" || x.aktion === "erinnern" ? null : x.nr, grund: x.aktion === "schliessen" ? x.grund : null });
+const echtZw = (x) => linie({ ...x, nr: x.aktion === "starten" || x.aktion === "erinnern" ? null : x.nr, grund: null });
 const fingerabdruck = (W) => ({
   echt: md5(ohneId(W.echt.map((x) => ({ ...x, schluessel: x.schluessel })))),
   vorgaenge: md5(W.vorgaenge), zaehler: md5(W.zaehler), dossiers: md5(W.dossiers),
@@ -152,7 +153,7 @@ afterAll(async () => { await BASE?.db.close(); await AUS?.db.close(); await AN?.
 describe("T1 · ① le réseau d'hier (BASE) : un « melden » décidé ne ferme rien", () => {
   it("le moteur a démarré les quatre Abläufe (étape 1, herkunft motor, sans dossier)", () => {
     expect(BASE.vorgaenge.filter((v) => v.nr === 1).map((v) => `${v.ablauf_id}:${v.herkunft}:${v.auf}`))
-      .toEqual(["kette_nein:motor:2026-11-02", "kette_offen:motor:2026-11-02", "kette_t1:motor:2026-11-02", "kette_vor:motor:2026-11-02"]);
+      .toEqual(["kette_nein:motor:2026-11-02", "kette_offen:motor:2026-11-02", "kette_t1:motor:2026-11-02", "kette_vor:motor:2026-11-03"]);   // la 4e cloche du jour à la Verwaltung attend le lendemain (max_glocken_pro_empfaenger_tag = 3, règle d'hier)
     expect(BASE.ketten).toBe("[]");
   });
   it("ROUGE D'HIER : aucune fermeture, aucun relais, aucune étape 2, aucune fin", () => {
@@ -188,7 +189,7 @@ describe("T1 · ③ clé AN : « melden » ferme vraiment, la fin observée lanc
     expect(t1).toEqual(["1:motor:geschlossen:fakt_da:motor:2026-11-02>2026-11-03", "2:motor:geschlossen:fakt_da:motor:2026-11-03>2026-11-04"]);
     const g = AN.echt.filter((x) => x.ablauf_id === "kette_t1" && x.aktion !== "erinnern").map((x) => `${x.aktion}:${x.nr ?? "-"}:${x.zustand}:${x.grund ?? "-"}:${x.etag}`);
     expect(g).toEqual(["starten:1:ausgefuehrt:-:2026-11-02", "schliessen:1:ausgefuehrt:fakt_da:2026-11-03", "weitergeben:2:ausgefuehrt:-:2026-11-03",
-      "schliessen:2:ausgefuehrt:fakt_da:2026-11-04"]);
+      "schliessen:2:ausgefuehrt:fakt_da:2026-11-04", "weitergeben:3:hinfaellig:-:2026-11-04"]);   // le relais après la DERNIÈRE étape tombe (hinfaellig, aucune étape 3 au modèle) : comportement d'hier de netz_motor_ausfuehren, même chose au jumeau
   });
   it("la fin est un fait : netz_motor_dossiers, tagesbericht_netz_lage et netz_motor_fakt_da voient « ende:kette_t1 »", async () => {
     expect(AN.dossiers).toEqual([{ modell: "kette_t1", anlass: "2026_11", abgebrochen: false, schritte: [{ nr: 1, stand: "erledigt" }, { nr: 2, stand: "erledigt" }] }]);
