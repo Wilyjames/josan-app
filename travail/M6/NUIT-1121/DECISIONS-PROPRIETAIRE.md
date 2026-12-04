@@ -95,3 +95,5 @@ Réponse : « Oui »
   - numéros 360000, 370000 et 380000 réservés ;
   - 2 rouges rechte de la base confiés à M3 avant le train.
 - **25.11 ~13:46Z, ordres directs à M8 :** « la machine doit être nettoyée, je n'accepte aucun retard » et « si la machine est lente, toute la session va sur le cloud ». M8 nettoie sa machine (5 worktrees périmés retirés, données du classeur effacées, 44 Go libres). Il joue la suite complète de l'étape 1 sur le cloud : t5–6 chez M8, t1–4 dans 4 sessions cloud neuves. Les tranches de M3 et TB.2 sont arrêtées.
+
+- 04.12 16:43Z (fenêtre M3) : Tankbelege dans LN → Abrechnung : « garde ». L'onglet reste dans LN (rattachement du Tankbeleg au Baustellenkasten pour la facturation) ; aucun retrait.
