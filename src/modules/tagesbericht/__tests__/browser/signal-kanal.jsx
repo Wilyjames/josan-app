@@ -2,7 +2,7 @@
 //  M10-A14 (04.12) lot t6b · SCÈNE DU BANC NAVIGATEUR « Kanal und Ruhezeiten » (netz-signal-kanal-1204-browser.test.js).
 //  Le VRAI onglet « Abläufe » (AblaufVerwaltung, Cockpit) sous la VRAIE feuille et la carte des clés de PROD (+ porte visuelle :
 //  ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf « an »), clé netz:signal_kanal_1204 « an »,
-//  Leitung. Client Supabase simulé (aucun réseau) : 4 semaines INVENTÉES de gestes du Netz qui ont sonné ; appels comptés
+//  Leitung, sous .app-bg comme dans l'app (police var(--jf)). Client Supabase simulé (aucun réseau) : 4 semaines INVENTÉES de gestes du Netz qui ont sonné ; appels comptés
 //  (window.__rufe). ?dark=1 → html[data-theme=dark]. DONNÉES INVENTÉES, aucun nom.
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -65,9 +65,11 @@ const repo = { lesen: async () => M };
 const stamm = { stammLesen: async () => ({ funktionen: F }) };
 const gesten = { liste: async () => ({ ketten: LAUFEND }) };
 createRoot(document.getElementById("root")).render(
-  <main className="content">
-    <div className="tb-modul" data-anker="tagesbericht.team">
-      <AblaufVerwaltung repo={repo} stamm={stamm} gesten={gesten} ich={{ name: "Leitung", drole: "chefin" }} jetzt={JETZT} />
-    </div>
-  </main>
+  <div className="app-bg">
+    <main className="content">
+      <div className="tb-modul" data-anker="tagesbericht.team">
+        <AblaufVerwaltung repo={repo} stamm={stamm} gesten={gesten} ich={{ name: "Leitung", drole: "chefin" }} jetzt={JETZT} />
+      </div>
+    </main>
+  </div>
 );
