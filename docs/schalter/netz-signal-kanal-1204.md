@@ -50,7 +50,7 @@ eine Glocke: nie mehr Meldungen je Person und Tag als gestern, oft weniger Glock
 weiterhin Meldungen, nicht nur Glocken.) Eine in der Ruhezeit zurückgehaltene Geste zählt als ausgeführte Geste des Laufs
 (`max_aktionen_pro_lauf`), nicht als Glocke.
 
-**Die Karte** « 🔔 Kanal und Ruhezeiten » (zugeklappt im Cockpit, unter « Einstellung testen »; Leitung = derselbe Richter wie
+**Die Karte** « Kanal und Ruhezeiten » (zugeklappt im Cockpit, unter « Einstellung testen »; Leitung = derselbe Richter wie
 Los R, `rejeuReglageDarf`; montiert nur unter AN): Lesen (Einstellungen + 4 Wochen `netz_zwilling_verlauf(28)`) **erst beim
 Öffnen**, nie beim Rendern des Cockpits; « nicht gelesen », nie « in Ordnung ».
 1. **Signal** (« Alle Signale » oder ein Typ, der in 4 Wochen geläutet hat / schon eingestellt ist), **Kanal**, **Ruhezeit** (keine /
@@ -107,3 +107,5 @@ oder ein Cron-Job `netz_signal_kanal_ticken` aufruft (`cron.unschedule('netz-sig
 - `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204.test.js` — Regel und Nachspielen (rein).
 - `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-karte.test.jsx` — Karte, Dépôt, Schlüssel.
 - `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basis).
+- `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-browser.test.js` — Porte visuelle in Chromium (390 / 1280 px, hell / dunkel,
+  zu / offen / simuliert; Prod-Schlüssel): kein Querscrollen, Ziele ≥ 44 px, Kontrast AA, ≤ 2 Schriftstärken (600 / 800), kein Emoji.
