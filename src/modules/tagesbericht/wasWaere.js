@@ -170,7 +170,7 @@ export function ereignisListe(modelle, draehte = DRAHT_VORSCHLAEGE) {
 
 /** Le réseau de simulation : un fait choisi démarre SON Ablauf seulement (« draht:<id> ») ; la fin d'un Ablauf démarre la suite
  *  du câblage (« ende:<ablauf> ») ; aucun lien de paie. Fristen bornées (R5). Exporté pour le banc (W-2 B1). */
-export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE) {
+export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE, { unter = false } = {}) {   // M10 (04.12) T9 : `unter` (clé zwilling:was_waere_komplett_1204 seule) — les sous-Abläufe « schritt:<ablauf>#<nr> » (hier : ignorés)
   const v = [];
   const gemeldet = new Set();   // W-2 B1 (M3) : UNE arête « meldet » par ende:X — hier une par fil, d'où une cascade comptée 2 ou 3 fois
   for (const d of liste(draehte)) {
@@ -180,7 +180,7 @@ export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE) {
     else if (von.startsWith("ende:")) {
       if (!gemeldet.has(von)) { gemeldet.add(von); v.push({ art: "meldet", von: von.slice(5), nach: von }); }
       v.push({ art: "startet", von, nach: d.nach });
-    }
+    } else if (unter === true && /^schritt:[a-z0-9_]+#\d+$/.test(von)) v.push({ art: "startet", von, nach: d.nach });
   }
   return netzBauen({ ablaeufe: modelleBegrenzt(modelle), verknuepfungen: v });
 }
