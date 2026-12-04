@@ -81,7 +81,7 @@ export function normText(t) {
 
 // ------------------------------------------------------------
 //  LA LISTE DE MOTS DU SERVEUR (netz_schutz_wortliste, 20261202000480), même ordre : paie > plan > person > signatur > kunde >
-//  geld > irreversibel. Les regards en arrière du serveur ((?<!…), exceptions) sont RETIRÉS ici : le client protège plus large.
+//  geld > irreversibel. Les regards en arrière du serveur (assertions négatives en arrière, exceptions) sont RETIRÉS ici : le client protège plus large.
 // ------------------------------------------------------------
 const W = Object.freeze([
   ["paie", [/(lohn|loehn|urlaub|abwesen|zeitbefund|stundenzettel|monatsabschluss|gehalts?|gehaelt|entgelt)/,
