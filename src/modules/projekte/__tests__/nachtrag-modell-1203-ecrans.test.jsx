@@ -177,7 +177,7 @@ describe("④ ProjekteBereich : les anciens calculs absents pour un projet du mo
     queryClient.setQueryData(PROJEKTE_QK, { projekte: [{ ...projekt, budget: { gesamt: 20000 }, baustellen: [], anrs: [] }], nachtraege: register(), kataloge: {} });
     const baum = flach(ProjekteBereich, { data: { weeks: [] }, drole: "chefin", toast: () => {} }, { zustand: { 1: projekt.id }, kontexte: new Map([[QueryClientContext, queryClient]]) });
     const anker = (a) => alle(baum, (n) => n.props && n.props["data-anker"] === a).length;
-    const chips = JSON.stringify(alle(baum, (n) => n.props && /kf-chip/.test(String(n.props.className || ""))).map((n) => n.props.children));
+    const chips = JSON.stringify(alle(baum, (n) => n.props && /kf-chip|pa2-hinweis/.test(String(n.props.className || ""))).map((n) => n.props.children));   // M12 04.12 : « Marge nicht messbar » est une aide (pa2-hinweis), plus une puce
     const lv = alle(baum, (n) => n.type && n.type.name === "LvLosePanel");
     // TrackerRegister reste monté (ligne de ProjekteBereich gelée par t51-w3-register) : c'est LUI qui se tait pour un projet du modèle
     const reg = alle(baum, (n) => n.type && n.type.name === "TrackerRegister").map((n) => flach(n.type, n.props)).filter(Boolean).length;

@@ -41,14 +41,14 @@ export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
     setzen({ [LN_BUCHSTABE_FELD]: b || null });
   };
   return (
-    <div className="no-print">
-      <label>{tt("LN-Buchstabe (Nummer z. B. F-2026-0001)")}{" "}
-        <input className="inp" value={entwurf} maxLength={1} disabled={!darf} aria-label={tt("LN-Buchstabe")}
+    <div className="no-print pj-ln-buchst">{/* M12 hotfix 04.12 : libellé .lbl au-dessus, champ 44 px, bouton sur la ligne de base */}
+      <label className="pj-ln-feld" htmlFor={"pj-ln-buchstabe-" + projekt.id}><span className="lbl">{tt("LN-Buchstabe (Nummer z. B. F-2026-0001)")}</span></label>
+      <div className="pj-ln-zeile"><input id={"pj-ln-buchstabe-" + projekt.id} className="inp" value={entwurf} maxLength={1} disabled={!darf} aria-label={tt("LN-Buchstabe")}
           style={{ width: "3.5em", textAlign: "center" }}
-          onChange={(e) => { setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} /></label>
-      {darf && <>{" "}<button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} title={(entwurf || "") === gespeichert ? tt("Keine Änderung zu speichern") : undefined} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}
-      {!gespeichert && vorschlag && <p className="fns">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
-      {fehler && <p className="fns" role="alert">{fehler}</p>}
+          onChange={(e) => { setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} />
+      {darf && <><button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} title={(entwurf || "") === gespeichert ? tt("Keine Änderung zu speichern") : undefined} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}</div>
+      {!gespeichert && vorschlag && <p className="pa2-hinweis">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
+      {fehler && <p className="pa2-hinweis" role="alert">{fehler}</p>}
     </div>
   );
 }
@@ -59,20 +59,20 @@ export default function ProjektLnModus({ projekt, projekte, darf, setzen }) {
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🧾")}</span><span className="sec-t">{tt("LEISTUNGSNACHWEIS — LN-MODUS")}</span></div>
       <div className="sec-b">
-        <div className="fgrid no-print">
-          <label>{tt("LN-Modus")}
+        <div className="pj-ln-form no-print">{/* M12 hotfix 04.12 : champ de largeur normale ; case SUR la ligne de son libellé */}
+          <label className="pj-ln-feld"><span className="lbl">{tt("LN-Modus")}</span>
             <JosanWahl className="inp" value={modus} disabled={!darf}
               onChange={(e) => setzen({ ln_modus: e.target.value === LN_MODUS_INFRAGO_BUERO ? LN_MODUS_INFRAGO_BUERO : null })}>
               <option value="">{tt("Standard")}</option>
               <option value={LN_MODUS_INFRAGO_BUERO}>{tt("Infrago Büro (Offenbach)")}</option>
             </JosanWahl></label>
-          <label className="f2">
+          <label className="pj-check">
             <input type="checkbox" checked={unterschriftVorFreigabe(projekt)} disabled={!darf}
-              onChange={(e) => setzen({ unterschrift_vor_freigabe: e.target.checked ? null : false })} />{" "}
-            {tt("Unterschrift vor Freigabe erforderlich")}</label>
+              onChange={(e) => setzen({ unterschrift_vor_freigabe: e.target.checked ? null : false })} />
+            <span>{tt("Unterschrift vor Freigabe erforderlich")}</span></label>
         </div>
         {modus === LN_MODUS_INFRAGO_BUERO && <ProjektLnBuchstabe key={projekt.id} projekt={projekt} projekte={projekte} darf={darf} setzen={setzen} />}
-        {!darf && <p className="fns">{tt("Nur die Leitung stellt den LN-Modus ein.")}</p>}
+        {!darf && <p className="pa2-hinweis">{tt("Nur die Leitung stellt den LN-Modus ein.")}</p>}
       </div>
     </section>
   );
