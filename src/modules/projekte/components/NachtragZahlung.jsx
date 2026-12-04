@@ -12,6 +12,7 @@ import { berlinTag } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // C12 · AUD-D10-301 (15.11.2026) : le champ decimal de la maison (la virgule du clavier allemand ne tombe plus) ; pose sur une ligne existante
 import { projekteRepository } from "../repository.js";
 import { nachtragZahlungSummeCt } from "../nachtrag.js";
+import { doppelklick } from "../../../lib/doppelklick.js";   // M10-B3 (04.12) : un double clic enregistrait deux encaissements
 
 export default function NachtragZahlung({ n, akteur, toast, darfSchreiben = false }) {
   const [offen, setOffen] = useState(false);
@@ -20,8 +21,9 @@ export default function NachtragZahlung({ n, akteur, toast, darfSchreiben = fals
   const bezahltCt = nachtragZahlungSummeCt(n);
   const offenCt = Math.round((+n.betrag || 0) * 100) - bezahltCt;
   const speichern = async () => {
+    const sperre = "nachtrag-zahlung:" + n.id; if (!doppelklick.frei(sperre)) return;   /* M10-B3 : un geste = un encaissement (deux acomptes voulus restent possibles) */
     try {
-      await projekteRepository.nachtragZahlung({ id: n.id, betrag: form.betrag, datum: form.datum, hinweis: form.hinweis }, akteur);
+      await doppelklick.halten(sperre, projekteRepository.nachtragZahlung({ id: n.id, betrag: form.betrag, datum: form.datum, hinweis: form.hinweis }, akteur));
       setOffen(false); setForm({ betrag: "", datum: "", hinweis: "" });
       toast && toast(tt("Zahlungseingang erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
