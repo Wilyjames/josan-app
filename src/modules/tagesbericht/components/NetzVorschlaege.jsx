@@ -118,10 +118,10 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
         {nach ? <div className="tb-hinweis" data-netz-nachtragen="">{tt(NACHTRAGEN_TEXT)}</div> : null}
         {darfEntscheiden ? (
           <div className="tb-ablauf-aktion">
-            <button type="button" className="tb-knopf" data-geste="annehmen" disabled={laeuft || t.vorlageFehlt}
+            <button type="button" className="tb-knopf" data-geste="annehmen" disabled={laeuft || t.vorlageFehlt} title={t.vorlageFehlt ? tt("Die Vorlage dieses Ablaufs fehlt oder ist archiviert.") : undefined}
               onClick={() => geste(() => annehmen({ vorschlag: v, modelle, funktionen, ich, gesten, repo }),
                 t.art === "starten" ? "Ablauf gestartet, Vorschlag angenommen." : "Vorschlag angenommen.")}>{tt(nach ? NACHTRAGEN_KNOPF : "Annehmen")}</button>{" "}
-            <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft || nach}
+            <button type="button" className="tb-knopf" data-geste="verwerfen" disabled={laeuft || nach} title={nach ? tt("Schon gestartet — hier nur die Entscheidung nachtragen") : undefined}
               onClick={() => geste(() => verwerfen({ vorschlag: v, repo }), "Vorschlag verworfen.")}>{tt("Verwerfen")}</button>
           </div>
         ) : null}

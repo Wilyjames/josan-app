@@ -62,23 +62,37 @@ describe("① le plan — gsmrAutoAbgleich", () => {
     expect(m[0].artikelId).toBe("");
   });
 
-  it("2 Sakra le même jour → 2 GSM-R ; le SAS (300) et le Sakra Weiche (175) n'en déclenchent pas (décision M3 04.12)", () => {
+  it("2 Sakra + 1 SAS le même jour → 3 GSM-R (SAS : oui, propriétaire 04.12) ; le Sakra Weiche (175) n'en déclenche pas", () => {
     const b = kasten([zelle("m1", "150 SA"), zelle("m2", "150 SA"), zelle("m4", "300 SAS"), zelle("m3", "100 SI")]);
     const m = gsmrAutoAbgleich(b, 0, { artikel: INVENTAR });
-    expect(auto(m).map((x) => x.auto)).toEqual(["m1", "m2"]);
-    expect(gsmrSumme(m)).toBe(2);
+    expect(auto(m).map((x) => x.auto)).toEqual(["m1", "m2", "m4"]);
+    expect(gsmrSumme(m)).toBe(3);
     expect(auto(gsmrAutoAbgleich(kasten([zelle("m1", "175")]), 0, { artikel: INVENTAR }))).toHaveLength(0);
-    expect(auto(gsmrAutoAbgleich(kasten([zelle("m1", "300 SAS")]), 0, { artikel: INVENTAR }))).toHaveLength(0);
+    expect(auto(gsmrAutoAbgleich(kasten([zelle("m1", "300 SAS")]), 0, { artikel: INVENTAR })).map((x) => x.auto)).toEqual(["m1"]);
   });
 
-  it("gsmrPflichtig : la lettre « C » seule (Sakra 150) ; la lettre portée prime sur la fonction", () => {
+  it("SAS (propriétaire 04.12) : 300 seul, « 302 SAS/BE », « SAS/BE », « 300 SAS / 250 BE » → oui ; « BE/SAS » selon sa 1ʳᵉ fonction → non ; 175 → non", () => {
+    for (const f of ["300", "300 SAS", "SAS", "302 SAS/BE", "302", "SAS/BE", "300 SAS / 250 BE"]) expect(gsmrPflichtig(f), f).toBe(true);
+    for (const f of ["BE/SAS", "250 BE / 300 SAS", "175", "175 SAKRA W", "250 BE"]) expect(gsmrPflichtig(f), f).toBe(false);
+    //  sur le plan : une ligne auto par SAS, et une manuelle qui couvre n'est jamais doublée
+    const manuell = { tag: 0, artikelId: "", name: "GSM-R", menge: 1 };
+    const m = gsmrAutoAbgleich(kasten([zelle("m1", "302 SAS/BE"), zelle("m2", "BE/SAS")], [manuell]), 0, { artikel: INVENTAR });
+    expect(m).toEqual([manuell]);
+    expect(gsmrSumme(m)).toBe(1);
+  });
+
+  it("gsmrPflichtig : les lettres « C » (Sakra) et « O » (SAS) ; la lettre portée prime sur la fonction", () => {
     expect(gsmrPflichtig("150 SA")).toBe(true);
     expect(gsmrPflichtig("150")).toBe(true);
-    for (const f of ["175", "300 SAS", "100 SI", "", null]) expect(gsmrPflichtig(f), String(f)).toBe(false);
+    for (const f of ["175", "100 SI", "", null]) expect(gsmrPflichtig(f), String(f)).toBe(false);
     expect(gsmrPflichtig("300 SAS", "C")).toBe(true);        // surcharge perDay.lnwBuchstabe
-    expect(gsmrPflichtig("150 SA", "O")).toBe(false);
+    expect(gsmrPflichtig("150 SA", "O")).toBe(true);         // « O » = SAS : oui depuis le 04.12
+    expect(gsmrPflichtig("100 SI", "o")).toBe(true);
+    expect(gsmrPflichtig("100 SI", "C/O")).toBe(true);
+    expect(gsmrPflichtig("100 SI", "O/A")).toBe(true);
     expect(gsmrPflichtig("100 SI", "c/a")).toBe(true);
-    expect(gsmrPflichtig("150", "A/H")).toBe(false);
+    expect(gsmrPflichtig("150", "A/H")).toBe(false);         // une lettre portée sans C ni O : non, même pour un 150
+    expect(gsmrPflichtig("300 SAS", "BO")).toBe(false);      // une part ENTIÈRE, pas une lettre contenue dans un sigle
   });
 
   it("une manuelle GSM-R menge 1 avec 2 Sakra → +1 auto seulement ; la manuelle reste intacte", () => {
@@ -209,7 +223,7 @@ const zeilenTag = (v) => {
 };
 
 describe("② le LN — clé AN : GSM-R 1 sur CHAQUE ligne Sakra", () => {
-  it("chaque Sakra (lettre C) porte GSM-R 1, le SAS non ; EG, Sh2 et la remarque seulement sur la Sakra du jour", () => {
+  it("chaque Sakra (lettre C) ET chaque SAS (lettre O, propriétaire 04.12) porte GSM-R 1 ; EG, Sh2 et la remarque seulement sur la Sakra du jour", () => {
     AN();
     expect(sakraGsmrAutoAn()).toBe(true);
     const v = bauen();
@@ -218,8 +232,8 @@ describe("② le LN — clé AN : GSM-R 1 sur CHAQUE ligne Sakra", () => {
     expect(s1.name).toBe("P-Sakra Eins");
     expect(s2.name).toBe("P-Sakra Zwei");
     expect(s1.gsmr).toBe("1");
-    expect(s2.gsmr).toBeNull();                       // SAS (300, « O ») : pas de GSM-R auto (décision M3 04.12)
-    expect(s2.frei).toContain("gsmr");
+    expect(s2.gsmr).toBe("1");                        // SAS (300, « O ») : GSM-R 1 (propriétaire 04.12)
+    expect(s2.frei || []).not.toContain("gsmr");
     expect(s1.eg).toBe("2");
     expect(s1.sh2).toBe("4");
     expect(s2.eg).toBeNull();
@@ -256,6 +270,13 @@ describe("② le LN — clé AN : GSM-R 1 sur CHAQUE ligne Sakra", () => {
     expect(gsmrJeSakraZeile({ leer: true }, zeile, true)).toBe(zeile);
     expect(gsmrJeSakraZeile({ funktionJosan: "100 SI" }, zeile, true)).toBe(zeile);
     expect(gsmrJeSakraZeile({ funktionJosan: "150 / 400" }, zeile, true)).toEqual({ gsmr: "1", frei: [] });
+    //  SAS (propriétaire 04.12) : une ligne SAS reçoit 1 ; une Ausfall SAS rien ; « BE/SAS » rien ; le 175 rien
+    expect(gsmrJeSakraZeile({ funktionJosan: "300 SAS" }, zeile, true)).toEqual({ gsmr: "1", frei: [] });
+    expect(gsmrJeSakraZeile({ funktionJosan: "302 SAS/BE", taetigkeit: "O" }, zeile, true)).toEqual({ gsmr: "1", frei: [] });
+    expect(gsmrJeSakraZeile({ funktionJosan: "300 SAS", ausfall: "krank" }, zeile, true)).toBe(zeile);
+    expect(gsmrJeSakraZeile({ funktionJosan: "BE/SAS" }, zeile, true)).toBe(zeile);
+    expect(gsmrJeSakraZeile({ funktionJosan: "175" }, zeile, true)).toBe(zeile);
+    expect(gsmrJeSakraZeile({ funktionJosan: "300 SAS" }, zeile, false)).toBe(zeile);   // clé AUS : rien
   });
 });
 

@@ -11789,7 +11789,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -11867,7 +11867,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -11968,7 +11968,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -12135,7 +12135,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:203 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -12212,7 +12212,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:203 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -12317,7 +12317,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:203 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -13206,7 +13206,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -13283,7 +13283,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -13388,7 +13388,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -16504,7 +16504,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -16589,7 +16589,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -16702,7 +16702,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -43086,7 +43086,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -43165,7 +43165,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -43272,7 +43272,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -43352,7 +43352,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43516,7 +43516,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43598,7 +43598,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43705,7 +43705,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -44729,7 +44729,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -44874,7 +44874,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -44958,7 +44958,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -45065,7 +45065,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -45727,7 +45727,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -45896,7 +45896,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -45985,7 +45985,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -46099,7 +46099,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -46193,7 +46193,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -46366,7 +46366,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -46462,7 +46462,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -46578,7 +46578,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -56141,7 +56141,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:585 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -56311,7 +56311,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:615 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -58396,7 +58396,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:348 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -58625,7 +58625,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:399 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -58795,7 +58795,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -58892,7 +58892,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -59548,7 +59548,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"

@@ -46,7 +46,7 @@ erneut und wirft 22023, sonst kein Versand. Papier-LN (`LNW-PAPIER`) nie.
 ## Regeln (Ergänzung M3 03.12)
 - Termin der letzten Periode (verpasst seit WENIGER als einer Periode, z. B. nach einer Panne oder beim Einschalten):
   wird beim nächsten Tic automatisch nachgeholt. Ältere Perioden ohne gelaufenen Termin mit freigegebenen, nicht
-  versendeten LN → `verpasst`, Glocke « LN-Versand nachholen? », NICHTS geht von allein; « Jetzt senden » im Verlauf
+  versendeten LN → `verpasst`, Glocke « LN-Versand nachholen? », NICHTS geht von allein; « Jetzt versenden » im Verlauf
   (→ `nachgeholt`). Nachträge einer gelaufenen Periode: zum nächsten Termin oder « sofort » (Einstellung). 8 Perioden.
 - Glocken (Typ je Fall, quelle_id `ln-mail:<art>:<schlüssel>`, dedupliziert, zurückgezogen wenn erledigt):
   `ln_mail_fehlt` (LN der Periode noch nicht freigegeben), `ln_mail_fehler` (Versand fehlgeschlagen),
@@ -76,7 +76,7 @@ erneut und wirft 22023, sonst kein Versand. Papier-LN (`LNW-PAPIER`) nie.
    `schluessel_fehlt` / `aufgerufen`; `select * from public.ln_mail_uhr;`.
 7. In der App (Leitung): Absender anlegen → « Testmail senden » je Adresse (Status OK / « nicht freigegeben ») →
    Empfänger (Standard und/oder Projekt) → Zeitplan → pro Projekt « Versand für dieses Projekt aktiv ».
-8. Erster echter Test: Testmail (6/7), dann « Jetzt senden » für ein Projekt mit einem freigegebenen LN an eine Test-Adresse.
+8. Erster echter Test: Testmail (6/7), dann « Jetzt versenden » für ein Projekt mit einem freigegebenen LN an eine Test-Adresse.
    Job: `select jobname, schedule from cron.job where jobname = 'ln-mail';` → `3,13,23,33,43,53 * * * *`.
 
 ## Rückweg

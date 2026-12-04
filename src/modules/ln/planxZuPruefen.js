@@ -15,7 +15,7 @@
 //  prüfen) ; une box toute cochée sans aucun rec accepté aussi. `mapStatus`
 //  reste intact pour tous ses autres lecteurs (écran du Sakra, paie, …).
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // 04.12 (M9, t40) : le lecteur pur de la carte (posé par backendFlag dans l app) — la règle pure ne tire plus backendFlag (hier : ../../data/backendFlag.js)
 import { mapStatus } from "./logic.js";
 
 export const LN_PLANX_ZU_PRUEFEN_SCHALTER = "ln:planx_zu_pruefen_1130";

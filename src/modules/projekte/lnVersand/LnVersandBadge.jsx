@@ -10,7 +10,7 @@ import { lnMailAn } from "./lnVersandDaten.js";
 import { lnVersandStatus, istVersandLn } from "./lnVersandStatus.js";
 
 const KLASSE = { geplant: "lnv-neutral", versendet: "lnv-warn", vollstaendig: "lnv-ok", fehler: "lnv-err", offen: "lnv-neutral" };
-const STIL = { display: "inline-flex", alignItems: "center", minHeight: 28, padding: "2px 10px", borderRadius: 999, border: "1px solid currentColor", fontSize: 12, fontWeight: 700 };
+const STIL = { display: "inline-flex", alignItems: "center", minHeight: 28, padding: "2px 10px", borderRadius: 999, border: "1px solid currentColor", fontSize: "var(--fs-sm)", fontWeight: 700 };
 
 export default function LnVersandBadge({ dok, freigegeben = false }) {
   const an = lnMailAn() && istVersandLn(dok);

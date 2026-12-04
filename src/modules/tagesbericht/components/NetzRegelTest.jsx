@@ -10,7 +10,7 @@
 //  montre (défilement), se remplit, garde la preuve mesurée (beleg). Monté seulement sous la clé ET pour la Leitung : AUS, rien.
 //  Lecture à l'OUVERTURE seulement (jamais au rendu du Cockpit) ; « nicht gelesen » quand le verlauf manque, jamais « in Ordnung ».
 // ============================================================
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -23,6 +23,10 @@ import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.j
 import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
 import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwelle.js";   // lot S (M10 04.12)
 import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12)
+// M10 (04.12) lot G1 « rejeu global » (clé zwilling:rejeu_global_1204) : tout le réseau, jumeau rapide, par tranches (hier : sans)
+import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
+import { globalRechnen } from "../../zwillingRechner/rejeuGlobalRechner.js";
+import { prozent } from "../steuerungTempo.js";
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
@@ -58,6 +62,10 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const [laeuft, setLaeuft] = useState(false);
   const [rechnet, setRechnet] = useState(null);   // { fertig, gesamt } pendant « Simulieren » (le jumeau tourne hors du fil)
   const lauf = useRef(null);   // la simulation en cours : { abbrechen }
+  // M10 (04.12) lot G1 : la barre du rejeu global s'inscrit ici (seule elle se redessine) ; « alle anzeigen » des effets de bord (hier : sans)
+  const fortschritt = useRef(null);
+  const anmelden = useCallback((f) => { fortschritt.current = f; return () => { if (fortschritt.current === f) fortschritt.current = null; }; }, []);
+  const [alleNeben, setAlleNeben] = useState(false);
 
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
   const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
@@ -134,6 +142,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     anhalten();
     const a = aenderungAus(roherEntwurf(), verlauf);
     if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich, abgelehnt: !!a.abgelehnt } }); setMeldung(null); return; }
+    if (zwillingRejeuGlobalAn()) { await simulierenGlobal(a); return; }   // M10 (04.12) lot G1 (hier : l'Ablauf seul, ci-dessous)
     const ich = { abbrechen: () => {} };
     lauf.current = ich;
     setSim(null); setMeldung(null); setRechnet({ fertig: 0, gesamt: 2 });
@@ -163,6 +172,29 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     setSim({ schluessel, a, r });
     setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) });
   };
+  // M10 (04.12) lot G1 « rejeu global » : TOUT le réseau rejoué avec le réglage (jumeau rapide, rejeuGlobal.js), avancé par tranches
+  // sur le fil (globalRechnen : ≈ 12 ms, puis la main au navigateur) ; la barre seule se redessine ; « Abbrechen » : rien n'est gardé.
+  // Aucun appel, rien d'écrit (hier : sans).
+  const simulierenGlobal = async (a) => {
+    const ich = { abbrechen: () => {} };
+    lauf.current = ich;
+    setSim(null); setMeldung(null); setAlleNeben(false); setRechnet({ fertig: 0, gesamt: 1, global: true });
+    const l = globalRechnen(rejeuGlobalSchritte(verlauf, a), { gesamt: globalEinheiten(verlauf),
+      fortschritt: (f, g) => { if (lauf.current === ich && fortschritt.current) fortschritt.current(f, g); } });
+    ich.abbrechen = l.abbrechen;
+    let x;
+    try { x = await l.ergebnis; } catch (e) {
+      if (lauf.current !== ich) return;
+      lauf.current = null; setRechnet(null);
+      if (!e || !e.abgebrochen) setSim({ schluessel, a, r: { fehler: R.nicht_gelesen, nichtGelesen: true } });
+      return;
+    }
+    if (lauf.current !== ich) return;
+    lauf.current = null; setRechnet(null);
+    setSim({ schluessel, a, r: x.wert, ms: x.ms });
+    if (x.wert && !x.wert.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) }); }
+  };
+  const abbrechenGlobal = () => { anhalten(); setMeldung({ fehler: false, text: tt(GLOBAL_TEXT.abgebrochen) }); };
   const fehler = async (r) => {
     const f = reglageFehler(r);
     if (f.gesperrt) setGesperrt(f.text);
@@ -217,12 +249,61 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const zahl = (k, value, min, max, onChange) => <input className="tb-feld-text" style={S.eingabe} type="number" inputMode="numeric" min={min} max={max}
     name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-zahl={k} />;
   const r = sim ? sim.r : null;
-  const zeilen = r && !r.fehler ? vergleichZeilen(r) : [];
+  const zeilen = r && !r.fehler && !r.global ? vergleichZeilen(r) : [];   // M10 (04.12) lot G1 : le global a ses lignes (hier : sans !r.global)
   const last = r && !r.fehler ? lastZeilen(r, { funktionen }) : [];
   const vZeilen = versionen ? reglageVersionZeilen(versionen, { modelle, funktionen }) : [];
   const beleg = belegText(form.beleg);
   const signalNurAnzeige = form.art === "signal_schwelle";
   const schwelleAn = zwillingSignalSchwelleAn();   // lot S (M10 04.12) : AUS → la carte d'hier
+  // M10 (04.12) lot G1 « rejeu global » : la différence de TOUT le réseau (sous la clé seulement ; hier : sans)
+  const NEBEN_ZEIGEN = 8;
+  const globalErgebnis = () => {
+    const eigene = r.ablaeufe.filter((x) => x.eigen);
+    const alleDirekt = r.aenderung && r.aenderung.art === "eskalation" && !r.aenderung.kette;
+    const andere = r.ablaeufe.filter((x) => !x.eigen && (alleDirekt || x.neben > 0 || x.verspaetet.vermieden > 0 || x.verspaetet.entstanden > 0));
+    const sichtbar = alleNeben ? andere : andere.slice(0, NEBEN_ZEIGEN);
+    const rollen = rollenZeilen(r, { funktionen });
+    const sek = !Number.isFinite(sim.ms) ? null : sim.ms < 100 ? "< 0,1" : (sim.ms / 1000).toFixed(1).replace(".", ",");
+    const anzahl = verlauf && Array.isArray(verlauf.ablaeufe) ? verlauf.ablaeufe.length : null;
+    const fett = { ...S.text, fontWeight: 700 };
+    return (
+      <div style={{ ...S.bereich }} data-regel-ergebnis={r.art} data-regel-global="">
+        <p style={S.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
+        <p style={S.text} data-regel-dauer={sim.ms}>{tt("Ganzes Netz nachgespielt")}: {anzahl === null ? tt(GLOBAL_TEXT.nicht_gelesen) : `${anzahl} ${tt("Abläufe")}`}, {tt("vier Wochen")}{sek ? ` · ${tt("gerechnet in")} ${sek} s` : ""}</p>
+        <ul style={S.liste} data-regel-zeilen="">{globalZeilen(r).map((z) => <li key={z.key} style={S.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
+        {eigene.length ? <>
+          <p style={fett}>{tt("Dieser Ablauf")}</p>
+          <ul style={S.liste} data-regel-eigen="">{eigene.map((x) => <li key={x.ablauf_id || "-"} style={S.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
+        </> : null}
+        {andere.length ? <>
+          <p style={fett}>{tt(alleDirekt ? "Änderungen je Ablauf" : "Nebenwirkungen in anderen Abläufen")} ({andere.length})</p>
+          <ul style={S.liste} data-regel-neben="">{sichtbar.map((x) => <li key={x.ablauf_id || "-"} style={S.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
+          {andere.length > sichtbar.length ? <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="alle-ablaeufe" onClick={() => setAlleNeben(true)}>
+            {tt("Alle anzeigen")} ({andere.length})</button> : null}
+        </> : <p style={S.text} data-regel-neben="0">{tt(alleDirekt ? "Keine Änderung in den Abläufen." : "Keine Nebenwirkungen in anderen Abläufen.")}</p>}
+        <p style={fett}>{tt("Obergrenzen aller Abläufe (neu gerechnet)")}</p>
+        <ul style={S.liste} data-regel-grenzen="">{grenzenZeilen(r).map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+        {last.length ? <>
+          <p style={fett}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
+          <ul style={S.liste} data-regel-last="">{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+        </> : null}
+        {rollen.length ? <>
+          <p style={fett}>{tt("Glocken je Empfänger (vorher → nachher)")}</p>
+          <ul style={S.liste} data-regel-rollen="">{rollen.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+        </> : null}
+        {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-hinweis="">{tt(h)}</p>)}
+        <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.annahme)}</p>
+        <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+          <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
+            onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
+        {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
+        <div style={S.knoepfe}>
+          {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+          <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div ref={wurzel} style={S.karte} data-cockpit="regel-test">
@@ -249,9 +330,10 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
               {kette ? <p style={{ ...S.text, gridColumn: "1 / -1" }} data-regel-kette="">{tt("Erinnern dieses Schritts")}: <b>{form.wert.map((n) => tt(PALIER_TEXT[n] || n)).join(" → ")}</b>
                 {` — ${tt("Erinnerung nach")} ${werte.paliers.erinnerung}, ${tt("Vertretung nach")} ${werte.paliers.vertretung}, ${tt("Leitung nach")} ${werte.paliers.leitung} ${tt("Werktagen (gilt für alle Abläufe)")}`}</p> : null}
               {form.art === "eskalation" && !kette ? PALIER_NAMEN.map((p) => <span key={p} style={{ display: "contents" }}>{feld(`${PALIER_TEXT[p] || p} nach … Werktagen`, zahl(`palier-${p}`, palierZahl(p), 1, 60, palierSetzen(p)), `palier-${p}`)}</span>) : null}
-              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet}
-                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : `▶ ${tt("Simulieren")}`}</button>
-              {rechnet ? <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="verwerfen" data-regel-laeuft="" onClick={verwerfen}>✖ {tt("Verwerfen")}</button> : null}
+              <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-regel-geste="simulieren" disabled={laeuft || !!rechnet} title={rechnet ? tt("Die Simulation läuft noch …") : undefined}
+                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? (rechnet.global ? `⏳ ${tt("Simuliere …")}` : `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}`) : `▶ ${tt("Simulieren")}`}</button>
+              {rechnet ? (rechnet.global ? <GlobalFortschritt anmelden={anmelden} abbrechen={abbrechenGlobal} />
+                : <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="verwerfen" data-regel-laeuft="" onClick={verwerfen}>✖ {tt("Verwerfen")}</button>) : null}
             </>}
           </div>
         ) : null}
@@ -259,7 +341,8 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
           {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-regel-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
           {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"} data-regel-abgelehnt={r.abgelehnt ? "" : undefined}>{tt(r.fehler)}</p> : null}
         </div>
-        {r && !r.fehler ? (
+        {r && !r.fehler && r.global ? globalErgebnis() : null}
+        {r && !r.fehler && !r.global ? (
           <div style={{ ...S.bereich }} data-regel-ergebnis={r.art}>
             <p style={S.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
             <ul style={S.liste} data-regel-zeilen="">{zeilen.map((z) => <li key={z.key} style={S.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
@@ -274,7 +357,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
                 onChange={(e) => setGrund(e.target.value)} data-regel-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
             <div style={S.knoepfe}>
-              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
               <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
             </div>
           </div>
@@ -296,6 +379,20 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
           </div>
         ) : null}
       </> : null}
+    </div>
+  );
+}
+
+/** M10 (04.12) lot G1 « rejeu global » : la progression et « Abbrechen ». Son propre état : une tranche finie ne redessine qu'elle (un
+ *  rendu par point de %), jamais la carte. `anmelden(f)` : f(fertig, gesamt) reçoit la progression ; → la désinscription. */
+function GlobalFortschritt({ anmelden, abbrechen }) {
+  const [p, setP] = useState(0);
+  useEffect(() => anmelden((fertig, gesamt) => setP(prozent(fertig, gesamt))), [anmelden]);
+  return (
+    <div role="status" style={{ display: "grid", gap: "var(--sp-2)", gridColumn: "1 / -1", minWidth: 0 }} data-regel-fortschritt={p}>
+      <progress className="tb-anhang-fortschritt" style={{ width: "100%" }} max={100} value={p} aria-label={tt(GLOBAL_TEXT.fortschritt)} />
+      <p className="tb-hinweis" style={{ margin: 0 }}>{tt(GLOBAL_TEXT.laeuft)}: {p} %</p>
+      <button type="button" className="tb-knopf" style={{ ...S.gross, width: "100%" }} data-regel-geste="abbrechen" data-regel-laeuft="" onClick={abbrechen}>✖ {tt(GLOBAL_TEXT.abbrechen)}</button>
     </div>
   );
 }

@@ -17,6 +17,7 @@ import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, 
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
 import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, DRAHT_T45_1204, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul)
+import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";   // M10 (04.12) lot G3 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
@@ -407,7 +408,10 @@ const STEUERUNG_NICHT = "Die Steuerung konnte nicht geladen werden.";
 const STEUERUNG_GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";
 export const steuerungRepository = Object.freeze({
   /** Le verlauf des `tage` derniers jours (ids, dates, nombres), pour le jumeau. */
-  verlauf(tage = 28) { return aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_zwilling_verlauf", { p_tage: tage })); },
+  verlauf(tage = 28) {
+    const r = aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_zwilling_verlauf", { p_tage: tage }));
+    return gleichlaufSignalWegAn() ? r.then(mitGleichlaufSignalWeg) : r;   // M10 (04.12) lot G3 : clé zwilling:gleichlauf_signal_weg_1204 AN — le verlauf marqué pour le jumeau ; AUS : la même promesse qu'hier (hier : return aufruf(…))
+  },
   /** L'historique des versions. → { version, liste } */
   versionen() { return aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_steuerung_versionen", {})); },
   /** Annonce une simulation faite (le résumé chiffré). → { simulation_id, gueltig_bis } */
