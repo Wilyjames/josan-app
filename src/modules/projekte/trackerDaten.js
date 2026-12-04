@@ -19,7 +19,7 @@ import { clean } from "../../lib/format.js";
 import { projektTracker } from "./tracker.js";
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
 import { bestaetigteRechnungsNr } from "./lvLose.js"; import { rechnungBezahltAn, bezahltNachNr } from "../ln/rechnungBezahlt.js";   // L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
-import { trackerStatus, mengeGenehmigtVon } from "./trackerStatus.js";
+import { trackerStatus, mengeGenehmigtVon } from "./trackerStatus.js"; import { lnZeileKorrigierenAn } from "./trackerSchalter1204.js";   // M10-C5 C4-D6a (AUS)
 
 const nrKey = (x) => clean(x).replace(/\.+$/, "");
 const gesetzt = (x) => x != null && x !== "" && Number.isFinite(+x);
@@ -82,13 +82,21 @@ export function trackerStand(projekt, daten = {}, { heute = "" } = {}) {
 
 const LN_FELDER = { bemerkung: "text", bezahltAm: "datum", rechnungBrutto: "zahl" };
 /** Patch d'un champ d'un LN (ligne `index` des abrufe du Los). Vide = champ retiré. */
+// M10-C5 C4-D6a (clé projekte:ln_zeile_korrigieren_1204) : les champs de la saisie se corrigent aussi (Mengen : décimaux ≥ 0 par position).
+const LN_FELDER_KORREKTUR = { ln: "text", datum: "datum", rechnungNr: "text", mengen: "mengen" };
 export function lnFeldPatch(losId, index, feld, wert) {
-  const art = LN_FELDER[feld];
+  const art = LN_FELDER[feld] || (lnZeileKorrigierenAn() ? LN_FELDER_KORREKTUR[feld] : undefined);
   if (!art) throw new Error(`Unbekanntes LN-Feld: ${feld}`);
   let v = wert;
   if (art === "text") v = clean(wert);
   if (art === "datum") { v = clean(wert); if (v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error("Bitte ein gültiges Datum (TT.MM.JJJJ)."); if (v && v < "2000-01-02") throw new Error("Bitte ein gültiges Datum (TT.MM.JJJJ)."); }
   if (art === "zahl") { if (wert === "" || wert == null) v = ""; else { v = +wert; if (!Number.isFinite(v) || v < 0) throw new Error("Nur Zahlen ≥ 0."); } }
+  if (art === "mengen") {
+    if (!wert || typeof wert !== "object" || Array.isArray(wert)) throw new Error("Mengen: Positionen und Zahlen ≥ 0.");
+    v = {};
+    for (const [nr, m] of Object.entries(wert)) { const z = +m; if (!clean(nr) || !Number.isFinite(z) || z < 0) throw new Error("Mengen: Positionen und Zahlen ≥ 0."); if (z) v[clean(nr)] = z; }
+    if (!Object.keys(v).length) v = "";
+  }
   return (p) => ({ lose: (p.lose || []).map((l) => {
     if (!l || l.id !== losId) return l;
     return { ...l, abrufe: (l.abrufe || []).map((a, i) => {
@@ -98,6 +106,12 @@ export function lnFeldPatch(losId, index, feld, wert) {
       return n;
     }) };
   }) });
+}
+
+/** M10-C5 C4-D6a (clé projekte:ln_zeile_korrigieren_1204) : retirer la ligne LN `index` du Los (porte aendern → Verlauf). AUS : refus. */
+export function lnZeileEntfernenPatch(losId, index) {
+  if (!lnZeileKorrigierenAn()) throw new Error("Unbekannte LN-Aktion: entfernen");
+  return (p) => ({ lose: (p.lose || []).map((l) => (!l || l.id !== losId ? l : { ...l, abrufe: (l.abrufe || []).filter((_, i) => i !== index) })) });
 }
 
 // ---------- aides d'affichage (pures ; les écrans W2b les importent) ----------

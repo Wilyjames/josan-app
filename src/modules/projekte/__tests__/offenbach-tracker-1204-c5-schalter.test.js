@@ -128,3 +128,23 @@ describe("pt 34 — budget commandé = référence du Los (projekte:budget_beste
     expect((await kpi(null)).budgetCt).toBe(LV_NETTO_CT);
   });
 });
+
+const { lnFeldPatch, lnZeileEntfernenPatch } = await import("../trackerDaten.js");
+describe("C4-D6a — corriger / retirer une ligne LN (projekte:ln_zeile_korrigieren_1204), couche données", () => {
+  const p = () => { const x = bueroProjekt("010"); x.lose[0].abrufe = [{ ln: "X-2027-0001", datum: "2027-02-01", mengen: { "01.01.0010": 180 } }, { ln: "X-2027-0002" }]; return x; };
+  const losId = () => p().lose[0].id;
+  it("AUS : comme hier — « Unbekanntes LN-Feld: mengen », retirer refusé", () => {
+    expect(() => lnFeldPatch(losId(), 0, "mengen", { "01.01.0010": 190 })).toThrow("Unbekanntes LN-Feld: mengen");
+    expect(() => lnZeileEntfernenPatch(losId(), 0)).toThrow();
+  });
+  it("AN : Mengen, LN-Nr., Datum, Rechnungs-Nr. se corrigent ; négatif refusé ; la ligne se retire", () => {
+    SCHALTER["projekte:ln_zeile_korrigieren_1204"] = "an";
+    const x = p();
+    const a = lnFeldPatch(x.lose[0].id, 0, "mengen", { "01.01.0010": "190", "01.01.0020": 0 })(x).lose[0].abrufe[0];
+    expect(a.mengen).toEqual({ "01.01.0010": 190 });
+    expect(lnFeldPatch(x.lose[0].id, 0, "ln", " X-2027-0009 ")(x).lose[0].abrufe[0].ln).toBe("X-2027-0009");
+    expect(lnFeldPatch(x.lose[0].id, 0, "datum", "2027-02-03")(x).lose[0].abrufe[0].datum).toBe("2027-02-03");
+    expect(() => lnFeldPatch(x.lose[0].id, 0, "mengen", { "01.01.0010": -1 })).toThrow();
+    expect(lnZeileEntfernenPatch(x.lose[0].id, 0)(x).lose[0].abrufe.map((z) => z.ln)).toEqual(["X-2027-0002"]);
+  });
+});
