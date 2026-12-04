@@ -18,7 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { KATALOG } from "../katalog.js";
-import { welt, szenario, ticken, J, CLE, GREFFE, OBJ_K, VW } from "./_schritt-ende-greffe-welt.js";
+import { welt, szenario, ticken, CLE, GREFFE, OBJ_K, VW } from "./_schritt-ende-greffe-welt.js";
 
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const MIG = lies(`supabase/migrations/${GREFFE}`);
