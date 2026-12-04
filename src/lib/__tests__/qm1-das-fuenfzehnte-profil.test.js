@@ -112,7 +112,7 @@ const AUTRES = {
   einsatzleiter: [33, "cockpit"], unterkunft: [14, "unterkunft"],  // 33 et non 32 depuis le §0 bis l.278 (23 h 25) : « le einsatzleiter doit pouvoir voir les stammdaten » — un GAIN, pas une perte.
   fahrgemeinschaft: [16, "fahrgemeinschaft"], statistiker: [17, "rentab"],
   kraftstoff: [23, "fuel"], fuhrpark: [23, "fzliste"], verwaltung: [24, "dokumente"],
-  lohn: [20, "lohnauto"], material: [13, "material"], lnb: [13, "ln"],
+  lohn: [20, "lohnauto"], material: [13, "material"], lnb: [14, "ln"],   // lnb 13 → 14 : + projekte (04.12.2026, PROPRIÉTAIRE « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; VOIR seulement, migration 20261204400000) ; son accueil de métier reste « ln »
   projektmanager: [13, "projekte"],
 };
 

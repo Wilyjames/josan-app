@@ -163,7 +163,7 @@ const ERWARTET = {
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M ––·",
   // r35 Nachzug (20261029180700) : le Mitarbeiter ne lit plus les propositions (part vide).
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M e–·",
-  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
+  "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–M LSM L–M ––·",   // 04.12.2026 · lnb L–– → L–M : le LN-Management VOIT Projekte (PROPRIÉTAIRE « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; migration 20261204400000) — lecture et menu, jamais l écriture
   // S1 (03.11.2026, 20261103180290 EIN) : le MA ne lit plus statistik (lesematrix S1, hors liste blanche).
   "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM ––·",
   "Finanzen (Erlöse)": "LSM LSM L–M LS– L–– L–– L–M L–– L–– L–– L–– L–– L–– L–– L–M ––·",
