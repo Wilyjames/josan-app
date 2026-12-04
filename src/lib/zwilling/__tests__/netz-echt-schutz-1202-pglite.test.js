@@ -233,7 +233,14 @@ describe("NETZ · décision du 02.12 (000500/000510) × classement explicite (00
       await q(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, funktion_id, traeger, frist, eroeffnet_am)
         values ($1, 1, $2, 'motor', 'verwaltung', $3, '2026-11-20', '2026-11-20 08:00+00')`, [i % 2 ? "banc_fotodoku" : "banc_kunde", `c${i}`, KONTEN.teamleiter.sub]);
     }
-    await q("select set_config('tb.heute', '2026-12-04', false)");
+    // M13, 04.12 : l'origine lissée du moteur part du jour de son premier passage RÉEL (echt_seit = now()),
+    // pas de tb.heute. Écrit le 02.12, le banc posait tb.heute = 04.12, soit deux jours ouvrés après now() ce
+    // jour-là. Depuis le 03.12, l'écart tombait à 0 ou 1 : plus aucun geste jugé, rouge à coup sûr. Le jour du
+    // passage est désormais « aujourd'hui (Berlin) + 2 jours ouvrés », compté par la fonction du moteur.
+    const { h: passTag } = await eins(`select min(d)::date::text h from generate_series((now() at time zone 'Europe/Berlin')::date + 1,
+      (now() at time zone 'Europe/Berlin')::date + 14, interval '1 day') d
+      where public.netz_motor_werktage_seit((now() at time zone 'Europe/Berlin')::date, d::date) >= 2`);
+    await q("select set_config('tb.heute', $1, false)", [passTag]);
     const a0 = (await eins("select count(*)::int n from public.netz_motor_aktionen")).n;
     const lauf = await zaehlen("select public.netz_motor_ticken() r");
     await q("select set_config('tb.heute', '2026-12-02', false)");
