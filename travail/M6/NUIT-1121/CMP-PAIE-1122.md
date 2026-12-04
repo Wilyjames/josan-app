@@ -1325,3 +1325,9 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Staging 12:07–12:10Z : cmp IDENTIQUE, smoke 0/0. Prod 12:10–12:17Z : carte 1205 INCHANGÉE, cmp IDENTIQUE, 0 erreur.
 - Base prod : ecb654f141.
 - Piège restant, à traiter plus tard : enteteModell.js:51, publier null laisse la bande précédente en place.
+
+## 04.12 — train15b posé (M9 hotfix-schrift + M13 format LN) — m3/train15b-1204 @3e526ed356, base ecb654f141
+- Contenu : M9 71b006fc36 (note PA, puces Unterkunft, date « Mo., 30.11. », bande LN actif discret/AA/une ligne, carte Plan geändert sous le Postfach) ; M13 06114eb323 (format LN, LnIkon, Fehlend, contraste des onglets). Présentation seule.
+- Revue : visuelle M3 (captures des postes + rendu fusionné réel sous la carte des clés de prod, aucun bloc-titre) ; relecture indépendante GO avec réserves (cadenas, .ln-ikon hors LN → M13 tour 2). Bancs croisés fusionnés 81/81 UTC+Berlin ; M9 1273 fichiers (rouges expliqués, rejoués seuls verts) ; M13 252 fichiers UTC+Berlin.
+- Staging 15:00–15:03Z : cmp IDENTIQUE avant/après, smoke 0 erreur. Prod 15:04–15:12Z : carte 1353 INCHANGÉE, cmp IDENTIQUE (REF et base), +5 0 notification, 0 erreur.
+- Base prod : 3e526ed356.
