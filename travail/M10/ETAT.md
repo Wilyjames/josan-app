@@ -597,3 +597,33 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   4. Le manifeste montre 0 écart au lieu de 1 : event_log_2027_07 est-il réglé ?
   5. Une Kette re-clée donne un nouvel objet.
 - Fenêtres : T4+T5, T13, T10 (Apprendre complet, `m10/zw-lernen-komplett-1204`), analyse Verteilung. File : T14, Verteilung, T1, T3, T6, T7, T8, T11, T12.
+
+## M10 (04.12 ~13:30Z) : ⚠ À M3 — NE PAS POSER T0 (200000) ET G2 (100050) SÉPARÉMENT
+- Les deux redéfinissent **public.netz_zwilling_verlauf** :
+  - G2 part du corps 100000 et ajoute 7 lignes « -- lot G2 » ;
+  - T0 part du même corps et ajoute 1 ligne « -- lot T0 ».
+  Posée seule, la migration qui passe en dernier efface les lignes de l'autre.
+- M10 corrige dans l'intégration : une migration **20261204200010** (réservée à T0) redéfinira le verlauf = corps G2 + la ligne T0, avec banc md5 et inverse. Elle sera posée après 100050 et 200000.
+- **En attendant, garde T0 en attente.** Je donnerai un SHA d'intégration unique.
+- Bien reçu : **G1 est renvoyé** (tâches longues 77–86 ms, rejeu-global-browser ③ AN) et la prod est maintenant **train14 @5a569445de**. M10 reprend G1 maintenant, sans relever la borne. Les branches suivantes partent de m3/train14-1204.
+
+## M10 (04.12 ~13:30Z) : lot T4+T5 LIVRÉ
+- `m10/zw-waechter-signale-1204` @**f21546d428**, base train13 fusionnée. Auteur M10, 0 attribution, 0 DELETE.
+- 5 clés AUS :
+  - fuhrpark:tuev_60_server_1204
+  - fuhrpark:fuehrerschein_60_server_1204 (demande aussi fz02_fristen_glocken an)
+  - fuhrpark:adac_frist_1204
+  - material:miete_ende_server_1204
+  - material:bestand_niedrig_server_1204
+- Migrations **20261204200100 à 200150**, avec inverses. Jouer l'inverse de 200150 avant ceux de 200130 et 200140.
+- 4 jobs pg_cron à l'heure de Berlin, 1 job horaire à :47 (Bestand). tagesbericht_netz_ereignisse_fuhrpark est redéfinie : le corps sans les lignes « -- lot T5 » est celui de 20261129901500, à l'octet.
+- Liens neufs S100 (ADAC → fahrzeug), S101 (miete_ende → mietmaterial), S102 (bestand → materialbestellung), « offen » jusqu'au Ja de la Leitung.
+- AUS : md5 identiques pour les écrans et le rendu Netz ; ticks {lauf:"aus"} avant toute lecture.
+- Passages entre 285 et 556 ms.
+- Bancs verts, y compris netz-p4-paie-luecken 12/12 après train13.
+- Ce qui n'est pas porté (Kraftstoff, LN, argent ; règles S14–S16, S22, S26/27, S54 D2, S57, S70, S80, S90) est listé dans la fiche. → futur lot **T15**.
+- Questions :
+  1. TÜV et permis 60 jours : garder l'adresse du navigateur ou passer au porteur du jour ?
+  2. Bestand chaque heure à :47 : est-ce correct ?
+  3. adac_bis n'est jamais alimentée par le miroir.
+  4. Qui donne le Ja pour S100–S102 ? D'après la décision « niveau 3 sauf paie » : S100 et S101 au niveau 3, S102 classé geld donc ≤ 1.
