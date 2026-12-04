@@ -25,3 +25,12 @@ Notes :
 - Crochet de banc `lnMailLadenErsetzen` (lnVersandDaten.js) : null en production, utilisé seulement par la scène navigateur (la garde ohneSitzungWache bloque REST sans JWT).
 - ProjektLnModus.jsx était un fichier de M9 ; M3 me l'a confié pour ce hotfix.
 - styles.js intact (21 440 lignes) ; CSS dans src/modules/projekte/projektDetailStil.js et dans LnVersandSchirm ; aucune ligne de ProjekteBereich décalée ; pas de !important ni de lookbehind.
+
+## Relecture M3 (13:10Z) — commit 986c33caa8 ; captures `nachher2-*` (1280/390 × light/dark × avec/sans budget)
+| # | Point M3 | Corrigé | Capture |
+|---|---|---|---|
+| R1 | emoji dans l'en-tête (📄 🗑 🗄 💼 📋 📆, 🔗 🗂) | icônes au trait de la maison (LinienIcon ré-exporté par projektDetailStil.js sous `PjLinie` : pas de double import avec la l.36 de M11) ; aussi 🧭 de « Machbarkeit prüfen » (secIkone). Banc : aucun pictogramme dans .sec-h / .uk-fakten | nachher2-1280-light, nachher2-390-dark |
+| R2 | LN-Buchstabe en texte courant | libellé .lbl en capitales (label htmlFor), champ 44 px, bouton sur sa ligne de base, « Vorschlag » et motifs en tb-hinweis. Banc : uppercase, h ≥ 44, |Δbas| ≤ 2 | nachher2-1280-light (bas), nachher2-390-dark |
+| R3 | barre « 0 % · Rest » et ligne de marge collées | --sp-3 entre tuiles, barre et ligne de marge. Banc : écart ≥ 8 px | nachher2-1280-light |
+| R4 | placeholder « 22:00-06:00 » | voulu et antérieur (exemple de format, comme « ATWS: 1 » et « aus dem Angebot ») : texte métier, non touché | — |
+Note : le banc AUD-D14-009 épinglait « 📆 {projekt.zeitraum.von ? berlinDatum… » ; regex ramenée au format seul (la garde TT.MM.JJJJ reste).
