@@ -660,7 +660,7 @@ export default function LnPostfach({
               schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: d.dokumentId })}>
             <LnIkon name="dokument" />{tt("Öffnen")}
           </button>
-          <button type="button" className="btn-ghost" data-anker="ln-postfach.zuordnen"
+          <button type="button" className={d.aktion && d.aktion.code === AKTION.ZUORDNEN ? "btn-dark" : "btn-ghost"} data-anker="ln-postfach.zuordnen"
             disabled={!rechte.zuordnen.darf || laeuft}
             title={rechte.zuordnen.darf ? tt("Baustelle und Leistungszeitraum bestätigen") : rechtGrund("zuordnen")}
             onClick={() => (offen ? setZuordnenFuer("") : zuordnenOeffnen(d))}>

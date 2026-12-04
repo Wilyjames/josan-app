@@ -7,7 +7,8 @@
 //     l'import de LnIkon à la place de celui de lesbarAufHell (même ligne) ; dans la section Tankbelege, les emoji
 //     (⛽ 🛠 🗓 🔑 👁 🗑 ⏳ 📝) deviennent les icônes du module ou s'effacent des puces et des <option>.
 //   · EintragKarte.jsx / BoxKarte.jsx : les emoji deviennent <LnIkon> ; la puce de statut sans son emoji ; la ligne des jours
-//     porte la classe ln-card-tage (sa mise en ligne flex passe en CSS) ; l'encart Vorschlag de Fehlend (C-2) perd sa bordure moutarde en ligne (filet discret en CSS) ; la ligne « horaire · Kunde · A-Nr » ne répète plus le Kunde quand il est la Baustelle (règle 8).
+//     porte la classe ln-card-tage (sa mise en ligne flex passe en CSS) ; HOTFIX 04.12 « où est le zuordnung » : le repli
+//     « Zuordnen … » (details) devient un bloc visible « Zuordnen: », « Manuell zuordnen » en action principale (btn-dark) ; l'encart Vorschlag de Fehlend (C-2) perd sa bordure moutarde en ligne (filet discret en CSS) ; la ligne « horaire · Kunde · A-Nr » ne répète plus le Kunde quand il est la Baustelle (règle 8).
 //  Aucune condition, aucun handler, aucun texte métier, aucun data-anker ne change.
 //  vorM13(s) défait EXACTEMENT ces changements, paire par paire, AVANT les reconstructions de M9 : leurs empreintes restent
 //  celles de M9, inchangées. Une paire est une ligne changée avec, si besoin, ses voisines inchangées (pour être unique dans
@@ -162,6 +163,14 @@ export const PAARE_M13 = Object.freeze({
  ],
  "BoxKarte.jsx": [
   [
+   "              <div className=\"ln-struktur-zuordnen\" data-anker=\"ln.struktur.zuordnen\">{/* M13 HOTFIX (04.12, « où est le zuordnung des LN ? ») : plus de repli — les gestes de Zuordnung sont visibles dans la carte */}\n                <span className=\"ln-struktur-zu-t\">{tt(\"Zuordnen\")}:</span>",
+   "              <details className=\"ln-struktur-zuordnen\" data-anker=\"ln.struktur.zuordnen\">\n                <summary className=\"btn-mini\">{tt(\"Zuordnen …\")}</summary>"
+  ],
+  [
+   "                </div>\n              </div>\n              <details className=\"ln-struktur-info-zu\"",
+   "                </div>\n              </details>\n              <details className=\"ln-struktur-info-zu\""
+  ],
+  [
    "          <div className=\"ln-panel ln-struktur-vorschlag\" data-anker=\"ln.struktur.vorschlag\" data-id={box.key}>",
    "          <div className=\"ln-panel ln-struktur-vorschlag\" style={{ borderColor: C.prim }} data-anker=\"ln.struktur.vorschlag\" data-id={box.key}>"
   ],
@@ -226,7 +235,7 @@ export const PAARE_M13 = Object.freeze({
    "                📨 {offeneAnfrage(box) ? tt(\"Erneut erinnern\") : tt(\"LN anfordern\")}</button>\n              {zeigDateien && <button className=\"linkbtn\" onClick={() => lnUploadStart(box)}>🗂 {tt(\"LN selbst hochladen\")}</button>}"
   ],
   [
-   "                  {zeigDateien && <button className=\"btn-mini\" data-anker=\"lnb-box-manuell\" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name=\"kalender\" />{tt(\"Manuell zuordnen\")}</button>}\n                  {zeigLn && <button className=\"btn-mini\" data-anker=\"lnb-zeitraum-multi\" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name=\"kalender\" />{tt(\"Zeitraum auf alle Baustellen\")}</button>}\n                  {zeigLn && <button className=\"btn-mini\" onClick={() => anrStart(box)}><LnIkon name=\"schluessel\" />{tt(\"Nach A-Nummer\")}</button>}",
+   "                  {zeigDateien && <button className=\"btn-mini btn-dark\" data-anker=\"lnb-box-manuell\" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name=\"kalender\" />{tt(\"Manuell zuordnen\")}</button>}\n                  {zeigLn && <button className=\"btn-mini\" data-anker=\"lnb-zeitraum-multi\" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name=\"kalender\" />{tt(\"Zeitraum auf alle Baustellen\")}</button>}\n                  {zeigLn && <button className=\"btn-mini\" onClick={() => anrStart(box)}><LnIkon name=\"schluessel\" />{tt(\"Nach A-Nummer\")}</button>}",
    "                  {zeigDateien && <button className=\"btn-mini\" data-anker=\"lnb-box-manuell\" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt(\"Manuell zuordnen\")}</button>}\n                  {zeigLn && <button className=\"btn-mini\" data-anker=\"lnb-zeitraum-multi\" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt(\"Zeitraum auf alle Baustellen\")}</button>}\n                  {zeigLn && <button className=\"btn-mini\" onClick={() => anrStart(box)}>🔑 {tt(\"Nach A-Nummer\")}</button>}"
   ],
   [

@@ -146,16 +146,16 @@ export function boxKarte(box, ctx) {
               <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
                 <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
               {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
-              <details className="ln-struktur-zuordnen" data-anker="ln.struktur.zuordnen">
-                <summary className="btn-mini">{tt("Zuordnen …")}</summary>
+              <div className="ln-struktur-zuordnen" data-anker="ln.struktur.zuordnen">{/* M13 HOTFIX (04.12, « où est le zuordnung des LN ? ») : plus de repli — les gestes de Zuordnung sont visibles dans la carte */}
+                <span className="ln-struktur-zu-t">{tt("Zuordnen")}:</span>
                 <div className="rowbtns">
-                  {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name="kalender" />{tt("Manuell zuordnen")}</button>}
+                  {zeigDateien && <button className="btn-mini btn-dark" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name="kalender" />{tt("Manuell zuordnen")}</button>}
                   {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name="kalender" />{tt("Zeitraum auf alle Baustellen")}</button>}
                   {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}><LnIkon name="schluessel" />{tt("Nach A-Nummer")}</button>}
                   <button className="btn-mini" onClick={() => setDcBox(box)}>
                     <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>
                 </div>
-              </details>
+              </div>
               <details className="ln-struktur-info-zu" data-anker="ln.struktur.vorschlag-info">
                 <summary aria-label={tt("Erklärung und Einreichungen")} title={tt("Erklärung und Einreichungen")}>ⓘ</summary>
                 <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
