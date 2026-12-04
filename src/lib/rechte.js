@@ -330,7 +330,21 @@ export async function jeKontoBeenden(supabase, { konto, recht }) {
 //  hors registre et console). Aucun droit, aucune lecture ne change.
 //  Banc : src/lib/__tests__/b4-rechte-rt-kanalstatus.test.js.
 // ============================================================
-function rtStatus() {
-  return kanalStatusLeser("rechte_rt");
+// Clé `rechte:rt_wieder_lesen_1204` (AUS, lib/rechteRtWiederLesen.js) : sous « an », le RETOUR du canal après un
+// trou (CHANNEL_ERROR / TIMED_OUT / CLOSED) relit la table par le chemin de l'événement temps réel (`geaendert` :
+// débounce puis lecture) — un droit changé pendant le trou arrive sans rechargement. Le premier abonnement n'est pas
+// un retour. Chaque canal garde son propre trou. AUS : le lecteur seul, aucune lecture de plus.
+// Banc : src/lib/__tests__/b4-rechte-rt-wieder-lesen.test.js ; fiche docs/schalter/rechte-rt-wieder-lesen-1204.md.
+function rtStatus(geaendert) {
+  const lesen = kanalStatusLeser("rechte_rt");
+  let loch = false;
+  return function rechteRtStatus(status, fehler) {
+    const z = lesen(status, fehler);
+    const st = String(status || "");
+    if (st === "SUBSCRIBED") { const zurueck = loch; loch = false; if (zurueck && rechteRtWiederLesenAn() && typeof geaendert === "function") geaendert(); }
+    else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") loch = true;
+    return z;
+  };
 }
+import { rechteRtWiederLesenAn } from "./rechteRtWiederLesen.js";   // M10-B4 : clé (b), AUS
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";   // M10-B4 : import en bas — les lignes du haut sont citées par numéro
