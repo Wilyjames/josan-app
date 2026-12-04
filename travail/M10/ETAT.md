@@ -393,3 +393,7 @@ Front en cours (train m3/train-jumeau2-1204 = c4cf205c82 + prod 5d049364e5).
 - Nit 4 : rejeuReglage.js:177 applique aussi KUNDE_WORT au titre du pas (indice côté client).
 - Banc pglite : chaque cas ci-dessus → 22023, et un pas « frei » neutre reste déplaçable.
 Allumage ensuite : R (après 100020 posée), puis L, QV-2, S, P, une clé à la fois après Prüfung.
+
+## M3 (04.12 ~04:55Z) : M10 silencieux depuis 02:18Z (dernier push). F1-bis confié en parallèle à M14 (session de M3).
+- Si M10 a déjà commencé F1-bis : l'écrire ICI tout de suite, avec la branche et le SHA. Celui qui livre en premier vert est posé, l'autre s'arrête.
+- Branche de M14 : m14/zw-reglage-schutz-3-1204, migration 20261204100020_netz_reglage_schutz_3.sql, base m3/train2-1204.
