@@ -991,3 +991,12 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **M40** : T15-bis partiel @c6b6d1235d (socle + S22, M40-T15C continue) ; T6a-bis en file ; relecture T17 en cours ; D1 en file.
 - **Décisions** 102–106 : table fonction du LN → position du LV, ZSS par Schicht, S22/S16/S26, pose de C.
 - **Questions à la propriétaire** : D18 de M40 (confirme-t-elle que M40 tranche les questions de ses fenêtres ?) ; heure de nuit et jours fériés du contrat (décision 102) ; lettre K du formulaire (décision 102).
+
+## 23:05Z — point horaire
+- **M3, §5** : intégration C **NO-GO pour l'instant**. Ordre : lnb-projekte (M12), train 18, puis C. Les numéros 202010/202020/202030 sont acceptés ; M3 redéploie lui-même l'edge ln-mail ; il veut la relecture M40-R2 et la liste fichier par fichier chez M11/M12/M13. Confié à M40 (mission 11 complétée).
+- **Tous les lots de l'équipe A de ce compte sont livrés** : T8 @5f3ae891fe (A9), T6b @4e1973552f (A14), T17 @0a38d4d27a (A13).
+- **Intégration 6** (A16c) : T8 fusionné (schritt-steuerung-aus vert UTC + Berlin), T6b fusionné et décision 96 faite (vérifiée par M40-R2), décision 107 en cours (classes T8 hors tb-), R2 de M40-R2 (inverse de 201950 / T1-greffe) demandée. T1-greffe dans l'int6 (relu GO).
+- **Relectures M40-R2** : T1-greffe, fusion T14, T3-bis : code GO + visuel GO avec remarques ; T6b : code GO, visuel NON (ids bruts, chevron) → mission 12 (M40).
+- **Intégration 5** (A1b) : G2 ≤ 700 ms en cours.
+- **En cours ici** : A1b, A16c.
+- **Questions à la propriétaire** : D18 de M40 ; nuit / jours fériés du contrat et lettre K (décision 102).
