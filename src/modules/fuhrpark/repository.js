@@ -21,6 +21,7 @@
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
+import { mitSeuils } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
@@ -1717,7 +1718,7 @@ async function tEinstellungen(e) {
 //  Façade
 // ============================================================
 const _fuhrparkRepositoryRoh = {
-  async uebersicht() { return kv.uebersicht(); },
+  async uebersicht() { return mitSeuils(kv.uebersicht()); },   // M40-T6AB (04.12) lot T6a-bis : clé zwilling:signal_regler_1204 AN → la lecture attend aussi les seuils réglés (le gardien ne sonne jamais avant de les connaître) ; AUS : la promesse d'hier telle quelle (hier : kv.uebersicht())
   async liste() { return kv.liste(); },
   async einstellungen() { return kv.einstellungen(); },
 
