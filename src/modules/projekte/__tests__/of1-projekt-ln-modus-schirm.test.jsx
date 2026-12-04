@@ -7,7 +7,7 @@
 //  par projekteRepository.aendern (porte existante). Monde inventé.
 // ============================================================
 import { readFileSync } from "node:fs";
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClientContext, QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
@@ -19,11 +19,22 @@ import { lnProjektBueroSetzen, LN_PROJEKT_BUERO_SCHALTER } from "../../ln/projek
 import ProjekteBereich from "../components/ProjekteBereich.jsx";
 import ProjektLnModus from "../components/ProjektLnModus.jsx";
 import { flach, alle } from "./rev-projekte-1111-flach.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+
+// Wortlaut 459 (M9, 04.12) : la liste « LN-Modus » passe par JosanWahl, qui ne rend ses lignes qu'à l'ouverture. Le VRAI
+// composant est rendu ; ses props sont gardées pour relire ses <option> exactement comme le natif les rendait (méthode M13).
+const W = vi.hoisted(() => ({ wahlen: [] }));
+vi.mock("../../gemeinsam/JosanWahl.jsx", async (orig) => {
+  const Echt = (await orig()).default;
+  const { createElement: ce } = await import("react");
+  return { default: (p) => { W.wahlen.push(p); return ce(Echt, p); } };
+});
+const optionen = () => W.wahlen.map((p) => renderToStaticMarkup(<select value={p.value} onChange={() => {}}>{p.children}</select>)).join("");
 
 const NEU = ["LN-Modus", "LN-MODUS", "Infrago Büro", "Unterschrift vor Freigabe", "Nur die Leitung stellt", "infrago_buero"];
 const P = { id: "p-of1", titel: "OF1-Strecke (erfunden)", kunde: "OF1-Kunde", budget: { gesamt: 1000 }, baustellen: [], anrs: [] };
 
-beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); queryClient.clear(); lnProjektBueroSetzen(null); _readFromFuerBank({}); });
+beforeEach(() => { W.wahlen.length = 0; for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); queryClient.clear(); lnProjektBueroSetzen(null); _readFromFuerBank({}); });
 afterEach(() => { setDemo(false); _readFromFuerBank(null); lnProjektBueroSetzen(null); });
 
 /** Le HTML du projet OUVERT (useState n°1 = offenId), pour `drole`. */
@@ -78,11 +89,14 @@ describe("AN : le réglage", () => {
   it("Leitung : select actif (Standard / Infrago Büro (Offenbach)), case cochée par défaut (null = ja)", () => {
     const h = detail("master");
     expect(h).toContain("LN-Modus");
-    expect(h).toContain(">Standard</option>");
-    expect(h).toContain(">Infrago Büro (Offenbach)</option>");
+    expect(h).not.toContain("<select");   // Wortlaut 459
+    expect(optionen()).toContain(">Standard</option>");
+    expect(optionen()).toContain(">Infrago Büro (Offenbach)</option>");
+    W.wahlen.length = 0;
     expect(h).toContain("Unterschrift vor Freigabe erforderlich");
     const s = sektion(P, true);
     expect(s).not.toContain("disabled");
+    expect(W.wahlen.at(-1).disabled).toBe(false);
     expect(s).toMatch(/type="checkbox" checked=""/);
     expect(s).not.toContain("Nur die Leitung");
   });
@@ -95,13 +109,14 @@ describe("AN : le réglage", () => {
   });
   it("projet réglé : « Infrago Büro » choisi, case décochée", () => {
     const s = sektion({ ...P, ln_modus: "infrago_buero", unterschrift_vor_freigabe: false }, true);
-    expect(s).toMatch(/<option value="infrago_buero" selected="">/);
+    expect(s).not.toContain("<select");
+    expect(optionen()).toMatch(/<option value="infrago_buero" selected="">/);
     expect(s).not.toMatch(/checked=""/);
   });
   it("les gestes : Infrago → 'infrago_buero', Standard → null ; décocher → false, cocher → null", () => {
     const gesetzt = [];
     const baum = ProjektLnModus({ projekt: P, darf: true, setzen: (p) => gesetzt.push(p) });
-    const sel = alle(baum, (n) => n.type === "select")[0];
+    const sel = alle(baum, (n) => n.type === JosanWahl)[0];
     const box = alle(baum, (n) => n.type === "input" && n.props.type === "checkbox")[0];
     sel.props.onChange({ target: { value: "infrago_buero" } });
     sel.props.onChange({ target: { value: "" } });
