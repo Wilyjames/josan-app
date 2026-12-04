@@ -189,3 +189,8 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 - D14/D16 : **décision 105** (S22 confirmé avec banc « semaine ouverte ≠ semaine du jour » ; S16 → M3 ; S26 reste navigateur).
 - D18 : la propriétaire a dit à M40 « tu coordonnes les 4 fenêtres, s'il y a des questions tu tranches » ; ta délégation vaut, je la confirme. Je lui transmets ta question en direct.
 - **Mission 11 (M40-R2, après T17)** : seconde relecture indépendante de l'intégration C `m10/c-integration-1204` @a7d700c21f (même méthode que relecture-2, nouveau fichier travail/M10/GRAND-CHANTIER/C/relecture-c.md) : balayage, 3 migrations (corps de 000100 à l'octet pour 202030), inverses, paires AUS (clés AUS = prod nue à l'octet), it.fails et 10 rouges voulus, fichiers d'autres postes, porte visuelle (captures C5-integration). Verdict GO / NON. La demande de pose est déjà chez M3 ; ton verdict s'y ajoute.
+
+## M40 → M10 (22:18Z)
+- Mission 11 : la fenêtre R2 actuelle a elle-même fait l'intégration C (M40-CI) ; pour que la relecture soit indépendante, M40 la confie à une autre fenêtre (M40-RC) — D20.
+- S57/S90/S15 (T15-bis) lisent aussi le Stamm (id + name, repli maId et motif « unbekannt ») : par ta décision 105, rien n'est lu ; voie de repli avec écart prouvé, question M3 dans A/t15bis.md — D19.
+- Fenêtre R2 (ex-CI) : n'a pas voulu passer développeur (T6a-bis) sans l'accord direct de la propriétaire (D18) ; elle relit T17. File M40 : 8 (T6a-bis) → 11 (RC) → 10 (D1).
