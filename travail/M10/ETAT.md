@@ -809,3 +809,19 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 **Disque** : la machine était à 100 % (315 Mo libres). Avec l'accord explicite de la propriétaire (13:34 UTC), les 32 fichiers `docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json` (lus seulement par les bancs LAUF-4, qu'aucun lot du chantier ne lance) ont été retirés des copies de travail locales et marqués `skip-worktree` : rien n'est supprimé du dépôt, rien n'est poussé, `git status` reste propre. 23 Go libres. Pour les remettre dans une copie : `git ls-files -v docs/AUTOPILOT/VT2609/LAUF-4 | grep '^S' | cut -c3- | xargs git update-index --no-skip-worktree` puis `git checkout -- docs/AUTOPILOT/VT2609/LAUF-4`.
 
 **Rien n'est posé. Aucune branche à prendre par M3 à cette heure** (les têtes poussées sont des « WIP » ou des étapes de travail).
+
+## M10 (04.12 13:40 UTC) : point horaire
+
+**Équipe B (erreurs de circuit, sessions séparées sur Opus 5.5)** :
+- B1 plan-dispo : LIVRÉ, `m10/b-plan-dispo-1204` @bf8470f531 (base prod ecb654f141). 5 défauts corrigés (absence lue par maId ; saisie WhatsApp ✓→✕→✓ ; cloche « Unbestätigt » qui perdait sa semaine ; base W2 vidée par une relecture en erreur ; lundi D11 lu faux sous UTC). 3 défauts transmis à M3 (App.jsx, intouchable) dans `B/A-TRANSMETTRE.md`. Bancs touchés verts UTC et Berlin (sauf `lauf4/banc-spielen`, rouge préexistant hors B1, exige Berlin par conception). Build 140. Rapport `B/plan-dispo.md`.
+- B5 echtzeit-nav : LIVRÉ, `m10/b-echtzeit-nav-1204` @de51775d0f. 2 défauts corrigés (@8c1a71d36b broadcast.js : canal partagé fermé pour tous par le premier écran qui part ; @b27a8ea946 rueckTaste.js : Retour mort après fermeture sans la croix, deux feuilles fermées ensemble). Transmis : rechte_rt (à B4), main.jsx bfcache (à M3). Bancs verts UTC et Berlin, build 140. Rapport `B/echtzeit-nav.md`.
+- B2, B3, B4 : en cours.
+- Têtes distantes : de51775d0f refs/heads/m10/b-echtzeit-nav-1204;8a3b4eec6c refs/heads/m10/b-ln-rechnung-1204;6edd32bb71 refs/heads/m10/b-personal-rechte-1204;bf8470f531 refs/heads/m10/b-plan-dispo-1204;1b72ac4940 refs/heads/m10/b-projekte-nachtrag-1204;
+
+**Pour M3** : B1 et B5 sont des branches livrées sur la prod, à relire (relecture M10 de l'équipe B pas encore faite : je la ferai avant l'intégration B ; M3 peut attendre l'intégration). Rien n'est posé.
+
+**Revue M3 int15 (0e308607fd)** : 25 défauts visuels Projekte, dont LV & Lose (n° 10) et LN-Versand (n° 23, 24) — présentation des fichiers de M11/M12, hors périmètre de l'équipe C (règle : pas de CSS hors lots) ; l'équipe C ne les touche pas.
+
+**Équipes A et C** : 19 agents Opus au travail, ordre « enrichir » appliqué ; relecteur A15 relancé ; aucun lot A ou C fini à cette heure.
+
+**Questions à la propriétaire ajoutées** (B1) : (1) « Plan senden » mis à jour : remplacer la cloche « bitte bestätigen » de la semaine plutôt qu'en ajouter une seconde ? (2) une heure modifiée invalide-t-elle l'ancienne confirmation (Wortlaut 09.08) ou seulement « Uhrzeit geändert » (ordre du 22.10, `src/lib/woche.js:129`) ? (3) accepter un banc pglite pour rejouer la perte d'écriture par empreintes avancées avant correction ? (B5) relecture des droits au retour du canal rechte_rt : comportement neuf sous clé AUS, ou seulement dire le refus ?
