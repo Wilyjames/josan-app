@@ -22,6 +22,9 @@
 - Mots de priorité : le serveur écrit info / wichtig / kritisch, le navigateur garde normal / hoch / kritisch (même classe,
   `prioKlasse`). Sous les seuils et la priorité standard, le lot AN = le lot d'hier.
 - Lecture tombée sous AN : les standards d'hier (une cloche du TÜV ne se perd jamais) — écart possible pendant cette session.
+  **Condition M40 (D24, 04.12)** : sur une lecture tombée, aucun écran ne dit jamais « en ordre » (ni « gleich wie der Server »,
+  ni un équivalent) ; le gardien est invisible et n'affiche rien, et tout écran futur qui montrerait l'état des seuils au
+  navigateur devra dire « nicht gelesen ».
 - Un réglage changé par la Leitung arrive au navigateur à la prochaine relecture du parc qui change la flotte, au jour
   suivant (`tag`) ou au rechargement — le serveur, lui, l'applique à son prochain passage.
 
