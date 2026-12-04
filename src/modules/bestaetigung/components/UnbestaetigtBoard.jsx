@@ -35,7 +35,7 @@ import { relanceStufe, stundenBisNaechste, BESTAETIGUNG_QUELLEN, QUELLE_WORT } f
 import { rechteDienst } from "../../../lib/dienste.js";
 import { sKey, wKey, schichtEnde, farbeFuer, standProPerson } from "../logic.js";
 import { useMinutenTakt } from "../hooks.js";
-import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import { rufSchluesselFuer } from "../sendeSchluessel.js"; import { erinnernGlockeAn, erinnerungenAblegenMitGlocke } from "../erinnernGlocke.js";
+import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js"; import { rufSchluesselFuer, rufGegenSchluesselFuer } from "../sendeSchluessel.js"; import { erinnernGlockeAn, erinnerungenAblegenMitGlocke } from "../erinnernGlocke.js";
 // 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
 // le MAGASIN porte, pas sur la copie que ce rendu-ci a reçue en props.
 import { sGet } from "../../../lib/storage.js";
@@ -380,7 +380,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const erfasse = async (name, umfang, antwort, schichtKey) => {
     if (busy) return;
     const rufSchluessel = rufSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort });   // revue 11.11 (D1, sendeSchluessel.js) : la réponse fait partie de l'envoi — ✓ refusé puis ✕ n'écrit plus « bestätigt »
-    if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());
+    OFFENE_RUFE.delete(rufGegenSchluesselFuer({ tag: week.tag, name, umfang, schichtKey, antwort })); if (!OFFENE_RUFE.has(rufSchluessel)) OFFENE_RUFE.set(rufSchluessel, "r-" + uid() + uid());   // M10-B1 (04.12) : ✓ échoué → ✕ → ✓ reprenait le PREMIER retour (sauté, Schicht rouge) ; la réponse opposée perd sa clef (même ligne : les bancs citent les lignes du board)
     setBusy(true);
     try {
       const rueckmeldung = {
