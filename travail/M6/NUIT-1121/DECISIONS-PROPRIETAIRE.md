@@ -99,3 +99,5 @@ Réponse : « Oui »
 - 04.12 16:43Z (fenêtre M3) : Tankbelege dans LN → Abrechnung : « garde ». L'onglet reste dans LN (rattachement du Tankbeleg au Baustellenkasten pour la facturation) ; aucun retrait.
 
 - 2026-12-04T17:56:24Z · Droits : le rôle LN-Management (lnb) VOIT l'écran « Projekte » (« oui c est neccessaire »), pour atteindre LN-Versand. Droit de VOIR seulement : écriture inchangée (rechteDienst), « ln » reste l'écran d'atterrissage. Exécution : M12, banc dédié.
+
+- 2026-12-04T17:57:13Z · STANDING ORDER: « ne me pose plus de question..je t ai dit que si quelque chose doit aller en prod u envoie en prod sans me deranger..travail de facon responsable ». M3 decides and poses on its own. The safety rules are unchanged: staging before prod, cmp paie, review, prod keys, no DELETE, permission guards never bypassed.
