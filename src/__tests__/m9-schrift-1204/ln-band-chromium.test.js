@@ -44,9 +44,12 @@ const LN = band("leistungsnachweise", "Leistungsnachweise", [
 ]);
 const ZEUGE = band("personal", "Personal", [glied("personal", "stamm", "Stammdaten", "Mitarbeiter und Qualifikationen.", { an: true, zahl: 2 }), glied("personal", "urlaub", "Urlaub", "Anträge und Konten.")]);
 const KOPF = renderToStaticMarkup(createElement(LnStrukturKopf, { wocheTag: "30.11–06.12.26", zahlen: { pruefen: 18, fehlend: 5, abrechnung: 20 }, seg: "fehlend", onWahl: () => {} }));
-const szene = (telefon) => `<div class="app-bg"><div class="shell">${telefon ? "" : '<aside class="side no-print"></aside>'}<main class="main"><div class="content">${LN}<div style="height:16px"></div>${ZEUGE}`
-  + `<div style="height:16px"></div><div class="ln-mgmt rf-ln" data-anker="ln">${KOPF}<div class="card">…</div></div>`
-  + `<span id="mikro" style="font-size:var(--t-mikro)">0</span></div></main></div></div>`;
+// Carte des clés de PROD (règle M3 13:17Z) : ui:entete_alle_1123 / ui:entete_modell_1123 / ln:struktur_1203 /
+// ui:zentrale_kopf = an → les zones LN vivent dans la BANDE (scène « band », la seule capturée). Le mode sans bande
+// (ModulKopf + ModulBereiche, inexistant en prod) n'est que MESURÉ, dans une page à part, jamais photographié.
+const szene = (telefon, teil) => `<div class="app-bg"><div class="shell">${telefon ? "" : '<aside class="side no-print"></aside>'}<main class="main"><div class="content">`
+  + (teil === "band" ? `${LN}<div style="height:16px"></div>${ZEUGE}` : `<div class="ln-mgmt rf-ln" data-anker="ln">${KOPF}<div class="card">…</div></div>`)
+  + `<span id="mikro" style="font-size:var(--t-mikro)"></span></div></main></div></div>`;
 const KONTEXTE = [[390, false], [390, true], [1280, false], [1280, true]];
 let c = null;
 const M = {};
@@ -58,20 +61,23 @@ beforeAll(async () => {
     await ctx.route(/^https?:\/\//, (x) => x.abort());
     await ctx.route((u) => u.href.startsWith(HOST + "/fonts/"), (x) => x.fulfill({ contentType: "font/woff2", body: fs.readFileSync("public" + new URL(x.request().url()).pathname) }));   // posée APRÈS : la dernière route gagne
     const p = await ctx.newPage();
-    await p.setContent(`<!doctype html><html data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${INTER}\n${css}\nhtml,body{margin:0;font-family:var(--jf)}</style></head><body>${szene(breite < 640)}</body></html>`);
+    const laden = async (teil) => {
+    await p.setContent(`<!doctype html><html data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${INTER}\n${css}\nhtml,body{margin:0;font-family:var(--jf)}</style></head><body>${szene(breite < 640, teil)}</body></html>`);
     await p.evaluate(async () => { await document.fonts.load("600 16px Inter"); await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
     await p.waitForTimeout(400);
-    M[`${breite}-${dunkel ? "dunkel" : "hell"}`] = await p.evaluate(() => {
+    return p.evaluate(() => {
       const gold = getComputedStyle(document.documentElement).getPropertyValue("--nacht-gold").trim();
       const probe = document.createElement("span"); probe.style.color = gold; document.body.appendChild(probe);
       const goldRgb = getComputedStyle(probe).color; probe.remove();
       const lesen = (sel) => [...document.querySelectorAll(sel)].map((b) => {
         const r = b.getBoundingClientRect(), s = getComputedStyle(b), badge = b.querySelector(".seg-badge"), text = b.querySelector(".zentrale-glied-text");
+        let e = b, hinten = "rgba(0, 0, 0, 0)";
+        while (e && /rgba\(0, 0, 0, 0\)|transparent/.test(hinten)) { hinten = getComputedStyle(e).backgroundColor; e = e.parentElement; }
         const br = badge && badge.getBoundingClientRect(), bs = badge && getComputedStyle(badge), tr = text.getBoundingClientRect();
-        return { an: b.classList.contains("an"), fond: s.backgroundColor, oben: r.top, unten: r.bottom, links: r.left, rechts: r.right,
+        return { an: b.classList.contains("an"), fond: s.backgroundColor, hinten, tfarbe: getComputedStyle(b.querySelector(".zentrale-glied-t")).color, oben: r.top, unten: r.bottom, links: r.left, rechts: r.right,
           badge: badge ? { gr: bs.fontSize, gw: bs.fontWeight, h: br.height, links: br.left, rechts: br.right, mitte: (br.top + br.bottom) / 2, textRechts: tr.right, gliedMitte: (r.top + r.bottom) / 2 } : null };
       });
-      return { goldRgb, mikro: getComputedStyle(document.getElementById("mikro")).fontSize,
+      return { goldRgb, mikro: getComputedStyle(document.getElementById("mikro") || document.body).fontSize,
         ln: lesen('[data-anker="zentrale.leistungsnachweise"] .zentrale-glied'), zeuge: lesen('[data-anker="zentrale.personal"] .zentrale-glied'),
         breite: document.documentElement.scrollWidth, fenster: window.innerWidth,
         mb: [...document.querySelectorAll('.ln-mgmt[data-anker="ln"] .mod-bereich')].map((b) => {
@@ -82,6 +88,10 @@ beforeAll(async () => {
           return { an: b.classList.contains("an"), text: getComputedStyle(t).color, fond, oben: Math.round(r.top), zahl: z ? { gr: getComputedStyle(z).fontSize, h: z.getBoundingClientRect().height } : null };
         }) };
     });
+    };
+    const k = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+    const kopf = await laden("kopf");
+    M[k] = { ...(await laden("band")), mb: kopf.mb };
     if (BILDER) { fs.mkdirSync(BILDER, { recursive: true }); await p.screenshot({ path: path.join(BILDER, `ln-band-${breite}-${dunkel ? "dunkel" : "hell"}.png`), fullPage: true }); }
     await ctx.close();
   }
@@ -136,6 +146,14 @@ describe("bande sombre LN (04.12) — onglets du design, compteur en petit badge
         expect(new Set(mb.map((g) => g.oben)).size, "les cinq onglets sur une ligne").toBe(1);
         expect(mb.find((g) => g.an).fond, "plus la pilule moutarde pleine").not.toBe("rgb(201, 164, 76)");
       }
+    });
+  }
+  for (const [breite, dunkel] of KONTEXTE) {
+    const k = `${breite}-${dunkel ? "dunkel" : "hell"}`;
+    it(`${k} ⑥ bande LN (prod) : titres AA sur leur fond${breite >= 1280 ? ", cinq onglets sur une ligne" : ""}`, () => {
+      const ln = M[k].ln;
+      for (const g of ln) expect(kontrast(g.tfarbe, g.hinten), `contraste ${g.tfarbe} / ${g.hinten}`).toBeGreaterThanOrEqual(4.5);
+      if (breite >= 1280) expect(new Set(ln.map((g) => Math.round(g.oben))).size).toBe(1);
     });
   }
   it("④ ZentraleBand.jsx rend ce balisage", () => {
