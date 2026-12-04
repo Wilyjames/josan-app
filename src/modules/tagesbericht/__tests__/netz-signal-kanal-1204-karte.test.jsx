@@ -190,6 +190,19 @@ describe("lot t6b · porte visuelle — libellés des signaux (R2 §19 a, M3 r3,
     expect(v).not.toContain("glocke:ma_absage");
     expect(attr(r, "data-kanal-chevron").length).toBe(1);
   });
+  it("D33 : « ereignis:<groupe>:<fait> » par EREIGNIS_TEXT (après GLOCKE_TEXT, avant lesbarerName) — « HU/TÜV fällig », plus « Tuev Faellig »", async () => {
+    const verlauf = { ...VERLAUF, aktionen: [g("a1", "erinnern", "ereignis:fuhrpark:tuev_faellig", "2026-12-01T22:30:00Z"), g("a2", "erinnern", "ereignis:rechnung:storno", "2026-12-02T09:00:00Z"),
+      g("a3", "erinnern", "ereignis:rechnung:eingang", "2026-12-02T10:00:00Z")] };
+    const lesen = { ...LESEN, liste: [...LESEN.liste, { version: 2, art: "anwenden", signal: "ereignis:fuhrpark:tuev_faellig", alt: { kanal: "standard", ruhe: "standard" },
+      neu: { kanal: "digest", ruhe: "standard" }, zurueck_auf: null, grund: "zweite", von_ich: true, gilt: true }] };
+    const { r } = await offen(repos({ verlauf, lesen }));
+    const opt = wahl(r, "signal").kinder.filter((k) => k.tag === "option");
+    expect(opt.map((k) => r.text(k))).toEqual(["Alle Signale", "HU/TÜV fällig", "Rechnung Eingang", "Rechnung storniert"]);
+    const v = attr(r, "data-kanal-version", 2).map((k) => r.text(k)).join(" ");
+    expect(v).toContain("HU/TÜV fällig: wie alle Signale");
+    expect(r.allesText()).not.toContain("Tuev Faellig");
+    expect(r.allesText()).not.toMatch(/ereignis:/);
+  });
   it("la source : le chevron au trait de LinienIcon dans le titre, tourné à l'ouverture", async () => {
     const fs = await import("node:fs");
     const src = fs.readFileSync(new URL("../components/SignalKanalKarte.jsx", import.meta.url), "utf8");

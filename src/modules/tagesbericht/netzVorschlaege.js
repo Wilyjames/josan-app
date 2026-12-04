@@ -104,7 +104,7 @@ const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
  *  « <groupe>:<fait> ». Écrit par groupe et non en chaînes « plan:… » : le relevé scripts/echtzeit-karte.mjs prend toute
  *  chaîne « plan:… », « state:… » d'un fichier lecteur pour une clé app_state (w2-datenschicht) — le groupe « plan »
  *  des faits D2 n'en est pas une. */
-const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
+export const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
   fuhrpark: { wartung_faellig: "Wartung fällig", versicherung_faellig: "Versicherung läuft ab", bussgeld: "Bußgeld", tuev_faellig: "HU/TÜV fällig", rueckgabe_mangel: "Rückgabe mit Mangel" },
   rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt" },
   verwaltung: { austritt: "Austritt" },
