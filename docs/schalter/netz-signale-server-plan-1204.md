@@ -5,6 +5,14 @@
 **Migration** `supabase/migrations/20261204202100_netz_signale_server_plan.sql`.
 **Inverse** `supabase/rollback/20261204202100_netz_signale_server_plan_inverse.sql`. Il n'est jamais joué d'office et refuse (55000) tant que la clé est AN.
 
+**Une migration par règle** (M40-T15C, découpage D14), sous la MÊME clé, chacune avec son inverse (55000 sous AN) :
+| Règle | Migration | Inverse |
+|---|---|---|
+| socle + S22 | `20261204202100_netz_signale_server_plan.sql` | `…202100_netz_signale_server_plan_inverse.sql` |
+| S57 « Fahrzeug benötigt » | `20261204202110_netz_signale_server_plan_s57.sql` | `…202110_netz_signale_server_plan_s57_inverse.sql` |
+
+Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse d'une règle rend à `netz_plan_server_fakten` le corps de la migration d'avant.
+
 ## Ce que fait la clé
 - **AUS (clé absente)** : le groupe « plan » du Netz, `tagesbericht_netz_ereignisse_plan()`, exécute son corps d'hier à l'octet.
   - Ce groupe vient de 20261128900800 et l'edge l'appelle déjà à chaque passage.
@@ -12,13 +20,16 @@
   - Banc : corps sans ces lignes = corps d'hier ; md5 des autres fonctions, de `app_state` et de `app_config` = monde sans la migration.
 - **AN** : la réponse D2 d'hier (« Baustelle abgeschlossen », même logique, banc), plus les faits du plan lus au serveur sur la semaine du jour du Tagesbericht (Berlin) :
   - `plan:schicht_problem`, objet = le sid de la Schicht : jumeau serveur de S22 (`regel:schicht_problem`). Même résultat que `problemSchichten(unpackWeek(semaine))` du navigateur, prouvé par le banc d'égalité.
-- **Lecture seule** : `plan_wochen`, `plan_bloecke`, `schichten.roh`. Aucune ligne de personne, aucune donnée de paie, aucun nom.
+  - `plan:fahrzeug_bedarf` (M40-T15C, 20261204202110), objet = `<maId>.<AAAAMMJJ du lundi>` : jumeau serveur de S57 (`regel:fahrzeug_bedarf`), lien S105 → Ablauf `fahrzeug_nehmen`. Les besoins OUVERTS de `fuhrpark/planBedarf.js#fahrzeugBedarf` sur la semaine du jour de Berlin et la suivante (`bedarfWochen`), motif par motif (kein_fahrzeug, fahrzeug_gesperrt, tuev, fuehrerschein, plaetze, unbekannt). Banc d'égalité : `t15bis-s57-pglite`.
+- **Lecture seule** : `plan_wochen`, `plan_bloecke`, `schichten.roh`. Aucune donnée de paie, aucun nom rendu.
+  - S57 lit en plus (lecture seule) : les cases de personne `schicht_zeilen.roh` (index 1 à 5 : gemeldet, abgerechnet, Auto, maId, abMaId ; le nom dit seulement si la case est occupée, il n'est jamais rendu) ; `state:fuhrpark` (fahrzeuge, zuordnungen, fuehrerscheine) ; `state:verwaltung` (maDokumente du type permis).
+  - **Le Stamm (`app:stammdaten`) n'est PAS lu** (décision M40 D19, décision M10 105 : aucune lecture du Stamm sans la liste de colonnes non-paie de M3). La personne d'un besoin est le maId de sa case.
 - **L'edge n'est pas modifiée.**
 
 ## Ordre d'allumage
-1. Poser 20261204202100. Elle est sans effet tant que la clé est absente.
+1. Poser 20261204202100, puis 20261204202110 (S57). Elles sont sans effet tant que la clé est absente.
 2. `tagesbericht:netz` AN.
-3. Lien du catalogue `ereignis:plan:schicht_problem` → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
+3. Liens du catalogue (`ereignis:plan:schicht_problem` → S104, `ereignis:plan:fahrzeug_bedarf` → S105) → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
 4. `netz:signale_server_plan_1204` AN, après le GO M3.
 
 ## Écarts et limites
@@ -26,7 +37,20 @@
   - Décision provisoire de M40 (D14), que M10 confirmera.
   - L'égalité avec le navigateur vaut quand la semaine ouverte est la semaine du jour.
   - Une autre semaine ouverte dans le navigateur reste un affichage du navigateur seulement : le serveur ne la lit pas.
+- **S57** (écarts écrits, prouvés par le banc) :
+  - **sans le Stamm** (D19), le navigateur juge et le serveur non (banc ③b, un cas chacun) :
+    - E1 : une case « Auto » SANS maId dont le nom est au Stamm : le navigateur retrouve la personne et peut ouvrir un besoin ; le serveur n'en fait aucun ;
+    - E2 : un maId ABSENT du Stamm : le navigateur ouvre le besoin (« unbekannt ») ; le serveur juge véhicule et permis, et peut le dire couvert ;
+    - E3 : la même personne un jour avec maId, un autre jour sans : le navigateur réunit les jours par le nom (von/bis, motifs) ; le serveur ne voit que les jours au maId ;
+    - E4 : le permis d'un maId absent du Stamm : le navigateur ne le juge pas (« unbekannt » seul) ; le serveur le juge (« fuehrerschein ») ;
+    - égalité stricte (banc ③, 400 mondes) quand chaque maId des cases est au Stamm et qu'aucune case « Auto » occupée n'est sans maId ;
+    - question à M3 : lecture de `app:stammdaten` limitée à `mitarbeiter[].id` et `mitarbeiter[].name` (juge navigateur `src/modules/fuhrpark/planBedarf.js:132`) : accordée ?
+  - le navigateur UTC lit la fin du besoin « bis T23:59:59 » à l'heure UTC, c'est-à-dire le lendemain à Berlin : il juge un permis qui expire le dernier jour. Le serveur juge à Berlin (le navigateur de la maison) ; en Berlin, égalité stricte ;
+  - dates : les formes ISO de V8 (jour reporté « 2026-02-30 » = 2 mars, 24:00, fuseau) ; une autre forme que V8 accepterait n'est pas lue ; une heure murale sans fuseau est lue à Berlin ;
+  - tri des véhicules (`localeCompare` « de », numeric) refait pour les plaques `[A-Za-z0-9 -]` (mises en majuscules avant le tri) : espace, tiret, chiffres (par valeur), lettres ; un autre alphabet (umlauts, ß) peut trier autrement ;
+  - un nom NON textuel au Stamm fait lever le navigateur (`name.localeCompare`, planBedarf.js l.172) : sans effet au serveur, qui ne lit pas le Stamm ;
+  - le serveur lit tout (`state:verwaltung` compris) : l'égalité vaut pour un navigateur qui voit les permis (droit plein du Fuhrpark).
 - **Clé du fait** : le navigateur nomme le fait par le titre du Kasten (`schicht_problem:<titre normalisé>`). Le serveur le nomme par le sid de la Schicht, plus précis. Un sid illisible pour le Netz (hors `^[A-Za-z0-9_.-]{1,71}$`) n'est pas rendu.
 
 ## Bancs
-`src/__tests__/m10-t15bis/t15bis-plan-pglite.test.js`.
+`src/__tests__/m10-t15bis/t15bis-plan-pglite.test.js` (socle, S22 ; monde SANS = toutes les migrations du lot), `t15bis-s57-pglite.test.js` (S57), `t15bis-draht.test.js` (liens S104, S105). La liste du lot : `src/__tests__/m10-t15bis/_t15bis.js`.

@@ -3368,6 +3368,30 @@
     "20261204201980": [
       "koerper:netz_verteilung_zustand()"
     ],
+    "20261204202110": [
+      "funktion:netz_plan_berlin_tag(p jsonb)",
+      "funktion:netz_plan_dtag(p jsonb)",
+      "funktion:netz_plan_fahrzeug_bedarf(p_wochen jsonb, p_montage text[], p_fp jsonb, p_v jsonb)",
+      "funktion:netz_plan_js_cleanj(p jsonb)",
+      "funktion:netz_plan_js_gleich(a jsonb, b jsonb)",
+      "funktion:netz_plan_js_index(p jsonb, i integer)",
+      "funktion:netz_plan_js_len(p jsonb)",
+      "funktion:netz_plan_js_zahl(p jsonb)",
+      "funktion:netz_plan_kz_schluessel(p text)",
+      "funktion:netz_plan_s57_fakten(p_heute date)",
+      "funktion:netz_plan_wochen_lesen(p_montage date[])",
+      "koerper:netz_plan_berlin_tag(p jsonb)",
+      "koerper:netz_plan_dtag(p jsonb)",
+      "koerper:netz_plan_fahrzeug_bedarf(p_wochen jsonb, p_montage text[], p_fp jsonb, p_v jsonb)",
+      "koerper:netz_plan_js_cleanj(p jsonb)",
+      "koerper:netz_plan_js_gleich(a jsonb, b jsonb)",
+      "koerper:netz_plan_js_index(p jsonb, i integer)",
+      "koerper:netz_plan_js_len(p jsonb)",
+      "koerper:netz_plan_js_zahl(p jsonb)",
+      "koerper:netz_plan_kz_schluessel(p text)",
+      "koerper:netz_plan_s57_fakten(p_heute date)",
+      "koerper:netz_plan_wochen_lesen(p_montage date[])"
+    ],
     "20261204202100": [
       "funktion:netz_plan_d2_baustelle(p_rf jsonb, p_heute date)",
       "funktion:netz_plan_fnv1a(p text)",

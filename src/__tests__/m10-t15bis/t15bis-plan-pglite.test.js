@@ -21,6 +21,7 @@ import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
 import { unpackWeek, problemSchichten } from "../../lib/woche.js";
+import { T15BIS_LOT, T15BIS_MIGRATIONEN, T15BIS_NEU } from "./_t15bis.js";   // M40-T15C : le lot a plusieurs migrations (une par règle) — le monde SANS les retire toutes, l'inverse se joue à rebours
 
 const SCHLUESSEL = "netz:signale_server_plan_1204";
 const MIGRATION = "20261204202100_netz_signale_server_plan.sql";
@@ -75,7 +76,7 @@ const server = async (woche) => (await q("select public.netz_plan_schicht_proble
 const ID = /^[A-Za-z0-9_.-]{1,71}$/;
 const proc = async () => (await q(`select md5(string_agg(p.oid::regprocedure::text || coalesce(p.prosrc, '') || coalesce(array_to_string(p.proconfig, ','), '')
   || coalesce(p.proacl::text, '') || p.provolatile::text || p.prosecdef::text, '|' order by p.oid::regprocedure::text)) m
-  from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...NEU, GRUPPE, "tagesbericht_heute"]]))[0].m;   // tagesbericht_heute : réécrite par ce banc (jour fixé)
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...T15BIS_NEU, GRUPPE, "tagesbericht_heute"]]))[0].m;   // tagesbericht_heute : réécrite par ce banc (jour fixé)
 const stand = async () => J((await q(`select (select md5(string_agg(key || coalesce(value::text, ''), '|' order by key)) from public.app_state) s,
   (select md5(string_agg(key || value::text, '|' order by key)) from public.app_config) c,
   (select md5(string_agg(s.id::text || coalesce(s.roh::text, ''), '|' order by s.id)) from public.schichten s) p,
@@ -98,14 +99,14 @@ describe("T15-bis ⓪ rouge avant · AUS = hier à l'octet", () => {
     expect(da).toBe(true);
     const m = async (d, extra = []) => (await d.query(`select md5(string_agg(p.oid::regprocedure::text || coalesce(p.prosrc, '') || coalesce(array_to_string(p.proconfig, ','), '')
       || coalesce(p.proacl::text, '') || p.provolatile::text || p.prosecdef::text, '|' order by p.oid::regprocedure::text)) m
-      from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...NEU, GRUPPE, ...extra]])).rows[0].m;
+      from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...T15BIS_NEU, GRUPPE, ...extra]])).rows[0].m;
     // state:eventlog_stand.stand = l'heure où le monde a été construit (seule valeur horodatée ; les deux mondes ne naissent pas à la même seconde)
     const s2 = async (d) => J((await d.query(`select (select md5(string_agg(key || coalesce(case when key = 'state:eventlog_stand' and jsonb_typeof(value::jsonb) = 'object'
       then (value::jsonb - 'stand')::text else value::text end, ''), '|' order by key)) from public.app_state) s,
       (select md5(string_agg(key || value::text, '|' order by key)) from public.app_config) c`)).rows[0]);
     const g = async (d) => (await d.query(`select p.prosrc s, coalesce(p.proacl::text, '') a, array_to_string(p.proconfig, ',') c, p.provolatile v, p.prosecdef d, pg_get_functiondef(p.oid) f
       from pg_proc p where p.oid = 'public.tagesbericht_netz_ereignisse_plan()'::regprocedure`)).rows[0];
-    const ohne = await basisAufbauen({ ohne: [MIGRATION] });
+    const ohne = await basisAufbauen({ ohne: T15BIS_MIGRATIONEN });
     try {
       HIER = { m: await m(ohne), g: await g(ohne), mh: await m(ohne, ["tagesbericht_heute"]), s: await s2(ohne) };   // AVANT l'essai clé AN ci-dessous
       expect(await code(ohne.query("select public.netz_plan_schicht_problem('{}'::jsonb)"))).toBe("42883");
@@ -260,10 +261,11 @@ describe("T15-bis ⑤ droits", () => {
 
 describe("T15-bis ⑥ inverse", () => {
   it("55000 sous clé AN ; éteinte : retire les objets neufs ; rejouer la migration rend les mêmes définitions (aller-retour)", async () => {
-    const inv = fs.readFileSync(path.join(process.cwd(), "supabase/rollback", INVERSE), "utf8");
-    const mig = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", MIGRATION), "utf8");
+    const inv = [...T15BIS_LOT].reverse().map((x) => fs.readFileSync(path.join(process.cwd(), "supabase/rollback", x.inverse), "utf8")).join("\n");   // à rebours : la dernière règle d'abord
+    const mig = T15BIS_LOT.map((x) => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", x.migration), "utf8")).join("\n");
+    expect(T15BIS_LOT[0].migration).toBe(MIGRATION); expect(T15BIS_LOT[0].inverse).toBe(INVERSE);
     const def = async () => (await q(`select md5(string_agg(pg_get_functiondef(p.oid) || coalesce(p.proacl::text, ''), '|' order by p.oid::regprocedure::text)) m
-      from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = any ($1)`, [NEU]))[0].m;
+      from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = any ($1)`, [T15BIS_NEU]))[0].m;
     const vorher = await def(); const gdef = async () => (await q("select pg_get_functiondef('public.tagesbericht_netz_ereignisse_plan()'::regprocedure) f"))[0].f;
     const gvorher = await gdef();
     await schalter(SCHLUESSEL, "an");
@@ -271,7 +273,7 @@ describe("T15-bis ⑥ inverse", () => {
     expect(await def()).toBe(vorher);
     await schalter(SCHLUESSEL, null);
     await db.exec(inv);
-    expect((await q("select count(*)::int n from pg_proc where pronamespace = 'public'::regnamespace and proname = any ($1)", [NEU]))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc where pronamespace = 'public'::regnamespace and proname = any ($1)", [T15BIS_NEU]))[0].n).toBe(0);
     expect(await proc()).toBe(HIER.mh);   // toutes les autres fonctions : celles du monde SANS la migration
     expect(await gdef()).toBe(HIER.g.f);   // le groupe « plan » : le corps d'hier à l'octet
     expect((await q("select coalesce(proacl::text, '') a from pg_proc where oid = 'public.tagesbericht_netz_ereignisse_plan()'::regprocedure"))[0].a).toBe(HIER.g.a);
