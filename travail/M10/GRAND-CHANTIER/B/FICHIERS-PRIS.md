@@ -18,3 +18,7 @@ src/modules/einsatzsteuerung/logic.js | B1
 src/lib/dates.js | B2
 src/lib/__tests__/b2-*.test.* | B2
 src/modules/ln/__tests__/b2-*.test.* | B2
+src/modules/bestaetigung/sendeSchluessel.js | B1
+src/modules/bestaetigung/components/UnbestaetigtBoard.jsx | B1
+src/__tests__/b1-*.test.* | B1
+src/modules/einsatzsteuerung/__tests__/b1-*.test.* | B1
