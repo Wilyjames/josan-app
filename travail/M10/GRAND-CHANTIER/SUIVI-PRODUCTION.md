@@ -48,7 +48,7 @@ Chemin : chaque lot fini → relecture A15 → intégration 5 (A1) → M3.
 | C2 circuit Chromium | m10/c-circuit-chromium-1204 @93f88b1588 LIVRÉ (bancs seuls ; 28 verts + 14 rouges voulus = 7 défauts × 2 largeurs, UTC+Berlin ; 6 défauts visuels V-C2 chez M9/M11/M12/M13) | preuve à l'écran 390/1280 |
 | C3 e-mail et Verlauf | m10/c-mail-verlauf-1204 @7e227f4e6c LIVRÉ (bancs seuls : 31 verts + 12 rouges voulus D-C3-1 à 10, UTC+Berlin ; corrections → C5, fichiers M12) | Graph simulé, 9 défauts D-C3-1…9 |
 | C4 Tracker et Lose | m10/c-tracker-lose-1204 | Nachtrag-Tracker, LV & Lose |
-| C5 fiche + corrections + intégration | m10/c-integration-1204 | seule à corriger le code ; liste manque/casse/corrigé/reste |
+| C5 fiche + corrections + intégration | m10/c-integration-1204 @873c8ae212 LIVRÉ 21:05Z (C1–C4 fusionnés ; base ecb654f141 → à mettre sur la prod 9011ce845a ; projekte 1296 verts + 10 rouges voulus sous AUS, mail/OF/C1/C5 PGlite 255 verts, lib/dokument 587/587, UTC+Berlin ; build 140 ; Chromium C2 non rejoué ; 3 migrations 202010/202020/202030 + inverses ; edge ln-mail à redéployer ; fichiers de M11/M12/M13 touchés → arbitrage M3) | seule à corriger le code ; liste manque/casse/corrigé/reste |
 Chemin : défauts → corrections C5 (un par commit, rouge→vert) → intégration C → M3. Fiche « ce que la propriétaire doit saisir » : GRAND-CHANTIER/C/FICHE-PROPRIETAIRE.md.
 
 ## Équipe B (erreurs de circuit), sessions séparées Opus 5.5

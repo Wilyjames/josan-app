@@ -1,6 +1,6 @@
-# C5 fiche-integration — rapport (M10-C5, 04.12)
+# C5 fiche-integration — rapport FINAL (M10-C5, 04.12 ~20:10Z)
 
-Branche **`m10/c-integration-1204` @4321485b4d** (poussée, sans force), base prod `ecb654f141`, worktree `/home/user/wt/c-integration`.
+Branche **`m10/c-integration-1204` @873c8ae212** (poussée, sans force), base prod `ecb654f141`, worktree `/home/user/wt/c-integration`.
 Commits signés M10-C5 / m10@bus, sans attribution. Rien posé (ni staging ni prod), ni PR, ni main.
 
 ## 1. Fusions de l'équipe
@@ -59,7 +59,7 @@ C4-D2, D3a/b, D4 : sous la clé existante `projekte:nachtrag_modell_1203` + case
   kern.js directement (pas l'edge index.ts où vivent D-C3-10 et C1-D2), C2 joue l'app construite sans mes clés. Les passer en `it` les
   rendrait rouges ; la preuve AN est dans les bancs C5 (chemin réel de l'edge, PGlite).
 **Retiré, avec raison** : D-C2-4 @c37b5dec89, retiré par @3148f34736 (décision M10 pt 57 : choix de M3 entre client et grant ciblé) ;
-la preuve SQL (42501 de l'upsert, update/insert permis) reste dans le banc PGlite C5.
+la preuve SQL n'est pas reproductible dans le décor PGlite (il accorde l'UPDATE de table) : elle reste celle de C2 (son rapport).
 **Transmis** :
 - C4-D6a, le geste à l'écran « korrigieren / entfernen » (TrackerLos.jsx, présentation) → M11.
 - D-C2-4 (upsert LN-Versand 42501) → M3 (pt 57). Défauts visuels V-C2-1…6 → M3 (pt 58).
@@ -86,7 +86,8 @@ la preuve SQL (42501 de l'upsert, update/insert permis) reste dans le banc PGlit
 Écrans de mon lot touchés : UN seul écran à nouveaux éléments, l'onglet « Verlauf » du LN-Versand (M12 en refonte) :
 champ « Text für diesen Versand » (ln:versand_text_1204) et ligne « von … · Message-ID … » (ln:versand_spur_1204). Les autres corrections
 n'ajoutent rien à l'écran : D2b (3 montants dans l'élément existant « Alle Lose », même présentation), refus ohne_nummer / ohne_signatur
-(texte dans le message d'erreur existant), D-C2-4 (aucun visuel), le reste est serveur / données.
+(texte dans le message d'erreur existant), D-C2-5 (refus dans la boîte de Freigabe existante), pt 53 (le numéro dans le champ d'en-tête
+existant), le reste est serveur / données.
 Pour ne pas dupliquer M12 : mes deux éléments prennent SON vocabulaire (`lnv-feld lnv-feld-breit`, `lnv-meta`, aucune règle CSS ajoutée),
 et la porte est jugée sur la fusion tête C5 + m12/projekt-format-1204 @47c11e5213 (arbre temporaire, jamais poussé), clés de PROD
 (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf, ln:mail_ms_1203) + mes deux clés AN, données inventées.
@@ -100,8 +101,19 @@ et 400 ; contraste muted ≈ 5,9:1 clair, ≈ 7:1 sombre (AA). La carte entière
 M12 (titre), pas de mon lot → signalé à M12. Condition : n'allumer ln:versand_text_1204 / ln:versand_spur_1204 qu'APRÈS la pose de la refonte
 M12 (sans elle, les deux éléments n'ont pas leur style). AUS = hier à l'octet (bancs md5 verts).
 
-## 7. Bancs (tête finale) — voir §8
+## 7. Bancs (tête finale @873c8ae212, sous /home/user/rapports/banc.sh, UTC ET Europe/Berlin)
+- `src/modules/projekte` entier (161 fichiers, PGlite compris) + les 28 légers Offenbach : 1296 verts, 12 rouges dans les deux fuseaux.
+  10 rouges VOULUS (clé AUS) : C4 D1, D2b, D5, D6a, D6b ; C3 D-C3-5, -6, -8 ×2, -10. 2 rouges = mes deux cas PGlite D-C2-1 (AUS) et
+  preuve D-C2-4, faux dans le décor (droits du banc) : D-C2-1 corrigé, preuve D-C2-4 retirée, @873c8ae212 ; rejoué vert au lot suivant.
+- Mail / OF-1 / OF-2 / OF-3 / C1 circuit / bancs C5 (24 fichiers, PGlite) : 255 verts, 5 rouges VOULUS (C3 sous AUS : D-C3-5, -6, -8 ×2, -10),
+  5 « expected fail » (it.fails de C1 : D1, D2, D3, D4, D6), identiques en UTC et Berlin. Mes bancs : offenbach-mail-1204-c5-antworten-pglite
+  (AUS ×3 projets, D-C3-5/6/10, C1-D2, D-C2-1), ln-versand-spur/text-1204-aus (md5), offenbach-tracker-1204-c5-schalter / -c5-kopf,
+  ln-freigabe-buero-lnprojekt-1204, ln-nummer-kopf-1204 (+ suite lib/dokument 72 fichiers 587/587), offenbach-integration-1204-c5 : verts.
+- Build : 140 assets (MAX_ASSETS 140, borne non relevée). eslint des fichiers touchés : propre. Aucun lookbehind, aucun secret, aucun nom
+  de personne, aucune donnée de paie dans le diff ; commits signés M10-C1…C5 sans attribution.
+- Le banc Chromium de C2 (app construite) n'a pas été rejoué par moi.
+- Incident : deux bancs lancés en tâche de fond ont été coupés à 2 h d'attente du verrou (file de ~60) ; relancés détachés, ils ont tourné.
 
-## 9. Questions ouvertes
+## 8. Questions ouvertes
 Fiche `/home/user/rapports/C/FICHE-PROPRIETAIRE.md`, questions 1–17 (nouvelles : 14 NT sur budget commandé, 15 table Tätigkeit → position,
 16 part de facture par LN, 17 LN nés sans numéro).
