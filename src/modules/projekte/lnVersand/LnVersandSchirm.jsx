@@ -291,8 +291,8 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
       {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
-      {scope !== "*" && darfSenden && textAn && <label className="lnv-zeile" data-anker="ln-versand.text-dieser-versand"><span className="lbl">{tt("Text für diesen Versand (leer = Standardnachricht)")}</span>
-        <textarea className="inp lnv-haupt" rows={4} maxLength={K.TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} /></label>}
+      {scope !== "*" && darfSenden && textAn && <label className="lnv-feld lnv-feld-breit" data-anker="ln-versand.text-dieser-versand">{tt("Text für diesen Versand (leer = Standardnachricht)")}
+        <textarea className="inp" rows={4} maxLength={K.TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} /></label>}
       {verpasst.length > 0 && <>
         <span className="lbl">{tt("Verpasste Termine — Versand nachholen?")}</span>
         {verpasst.map((v) => (
@@ -315,7 +315,7 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
             <div className="lnv-haupt">
               <div>{name(v.projekt_key)} · {v.periode_von?.split("-").reverse().join(".")} – {v.periode_bis?.split("-").reverse().join(".")}</div>
               <small>{de(v.gesendet_am || v.angelegt_am)} · {tt(ART_TEXT[v.art] || v.art)} · {lns.length} LN · {v.empfaenger_anzahl} {tt("Empfänger")}{v.grund ? ` · ${v.grund}` : ""}{lns.some((l) => l.nummer) ? ` · ${lns.map((l) => l.nummer).filter(Boolean).join(", ")}` : ""}</small>
-              {spurAn && versandSpur(v) && <small className="lnv-spur" data-anker="ln-versand.spur">{versandSpur(v)}</small>}
+              {spurAn && versandSpur(v) && <small className="lnv-meta" data-anker="ln-versand.spur">{versandSpur(v)}</small>}
             </div>
             <span className={`lnv-chip ${kl}`}>{tt(st)}{v.status === "fehler" && v.fehler ? ` ${v.fehler}` : ""}</span>
           </div>
