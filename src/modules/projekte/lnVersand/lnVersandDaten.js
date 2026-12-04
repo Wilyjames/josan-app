@@ -61,7 +61,10 @@ export async function einstellungenSpeichern(projektKey, felder) {
   return pruefen(await s.from("ln_mail_einstellungen").upsert({ projekt_key: projektKey, ...felder }, { onConflict: "projekt_key" }).select("projekt_key"));
 }
 /** La fonction de bord. Rend toujours un objet { ok, grund?, meldung?, … } (jamais une exception réseau). */
+let AUFRUF_ERSATZ = null;   // banc navigateur seulement (scène projekt-detail-lnversand) : null en production
+export function lnMailAufrufErsetzen(fn) { AUFRUF_ERSATZ = typeof fn === "function" ? fn : null; }
 export async function lnMailAufruf(aktion, werte = {}) {
+  if (AUFRUF_ERSATZ) return AUFRUF_ERSATZ(aktion, werte);
   try {
     const s = await sb();
     const { data, error } = await s.functions.invoke("ln-mail", { body: { aktion, ...werte } });
