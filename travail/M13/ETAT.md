@@ -124,3 +124,7 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - Berlin 6 : c15-38-10 ④ et anon-public-42501 ② rouges UTC et Berlin — anon exécute ln_mail_adressen_ok(text[]) (migration ln_mail M12, sans revoke). À M3/M12, non touché.
 - Berlin 7 en cours sur 82a1cf9214.
 - train13b et train14 POSÉS (M3). m13/rouges-1204b avancée sur train14 @5a569445de. c15-38-10 6/6, anon-public-42501 6/6, of2-ln-mail-adressen-revoke 3/3, UTC et Berlin.
+
+## 04.12 — Berlin 7
+- liens ⑦ rouge (registre en retard après les trains) : régénéré 74dc210bcb sur m13/rouges-1204b ; liens 11/11 UTC et Berlin, liens-format 10/10.
+- Berlin 8 en cours sur 5a569445de.
