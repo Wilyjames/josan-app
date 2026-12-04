@@ -260,7 +260,7 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   · Égalité : dumps du volume complet IDENTIQUES à l'octet (einstellung, echt, einstellungAus) ; shim qui substitue la version rapide dans les bancs
     existants et compare chaque appel : 98 appels, 0 écart (regler-simulation 15, simulationsbericht 6, -echt 5, netz-steuerung 7, steuerung-echt 3,
     gleichlauf 23 ; passe antérieure : verlauf 5, steuerung-4 10, -6 7, echt-1201 6, echt-alles 38, -woerter 12, echt-anwenden 21).
-  · Bancs : tempo-aus 1/1 · -aus-klick 1/1 · tempo 4/4 (REJOUÉS M10 : 1/1, 1/1, 4/4) · gleich-pglite 10/10 · Chromium 3/3 · netz-steuerung 7 · -aus 3 ·
+  · Bancs : tempo-aus 1/1 · -aus-klick 1/1 · tempo 4/4 (REJOUÉS M10 : 1/1, 1/1, 4/4) · gleich-pglite 10/10 (REJOUÉ M10 seul : 10/10) · Chromium 3/3 · netz-steuerung 7 · -aus 3 ·
     -echt-1202 3 · simulationsbericht 1/1/3 · audit-gesten 6 · audit-schirm-rendu 562 · wortlaut-459 1 · -249 30 · k4-chunk-plan 4 · r35-chunk 2 ·
     schalter 83 · build 0 · eslint : 1 erreur PRÉEXISTANTE sur la base (react-refresh dans NetzSteuerung.jsx). Captures travail/M10/P/.
   · Incident : le conteneur M10 a été tué (mémoire, code 137) pendant la ré-exécution du banc gleich-pglite par M10 en parallèle d'autres bancs ;
