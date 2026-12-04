@@ -20,6 +20,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { weltStarten, PROJEKTE, kasten, projektId, wochenTagVon } from "./offenbach-circuit-1204-browser-welt.mjs";
 import { lnMailEdge, postausgang, K } from "./offenbach-circuit-1204-browser-edge.mjs";
 
@@ -195,10 +196,26 @@ await schritt("1-versand-einstellungen", async () => {
   const box = await s.page.evaluate(() => { const l = [...document.querySelectorAll('[data-anker="ln-versand"] label.lnv-check')].find((x) => (x.innerText || "").includes("Versand für dieses Projekt aktiv")); if (!l) return false; const i = l.querySelector("input"); if (!i.checked) i.click(); return true; });
   await warten(300);
   await klickText(s.page, "Speichern", { wurzel: '[data-anker="ln-versand"]', genau: true }); await warten(1800);
+  const meldung = await meldungen(s.page);
   await bild(s.page, "02-versand-einstellungen"); await mass(s.page, "ln-versand-zeitplan");
   const einst = await w.sqlLesen("select projekt_key, zustaendig, an, cc, aktiv from public.ln_mail_einstellungen order by projekt_key");
   const abs = await w.sqlLesen("select adresse, testmail_status from public.ln_mail_absender");
-  return { okScope, zust, zustOk, box, absenderText, nachrichtVorschau: (nachrichtVorschau || "").slice(0, 400), einst, abs };
+  const fehlerRufe = w.rufe.filter((r) => r.wer === "chefin" && /ln_mail_einstellungen/.test(r.name || "") && r.fehler).map((r) => r.fehler.slice(0, 200));
+  return { okScope, zust, zustOk, box, meldung, fehlerRufe, absenderText, nachrichtVorschau: (nachrichtVorschau || "").slice(0, 400), einst, abs };
+});
+// La cause du refus, prouvée en SQL sous l'identité de la Leitung (RLS et droits de colonne actifs) :
+//  (a) l'upsert tel que PostgREST le forme (toutes les colonnes envoyées, projekt_key compris, dans DO UPDATE SET) ;
+//  (b) le même sans projekt_key dans le SET. Puis CONTOURNEMENT DU BANC (pas de l'app) : (b) pose la ligne du projet,
+//  pour que la suite du circuit (Vorschau, envoi, Verlauf) soit jugée. Le ① reste rouge sur ce que l'écran a fait.
+await schritt("1-versand-einstellungen-ursache", async () => {
+  const pk = projektId(P.F.pnr);
+  const wie = (set) => `insert into public.ln_mail_einstellungen (projekt_key, aktiv, zustaendig, an, cc) values ($1, true, $2, $3::text[], $4::text[])
+    on conflict (projekt_key) do update set ${set} returning projekt_key`;
+  const werte = [pk, ADR.absender, [ADR.an], [ADR.cc]];
+  const a = await w.sqlAls("chefin", wie("projekt_key = excluded.projekt_key, aktiv = excluded.aktiv, zustaendig = excluded.zustaendig, an = excluded.an, cc = excluded.cc"), werte);
+  const bb = await w.sqlAls("chefin", wie("aktiv = excluded.aktiv, zustaendig = excluded.zustaendig, an = excluded.an, cc = excluded.cc"), werte);
+  const einst = await w.sqlLesen("select projekt_key, zustaendig, an, cc, aktiv from public.ln_mail_einstellungen order by projekt_key");
+  return { wiePostgrest: a, ohneSchluessel: bb, umgangen: true, einst };
 });
 E.chefinKonsole1 = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
 E.planFolgerChefin = s.konsole.filter((x) => x.startsWith("[planFolger]"));
@@ -284,11 +301,21 @@ await schritt("3-korrektur", async () => {
   const zellWert = JSON.stringify(nach && nach.tabellen || "").includes("Korrektur Banc C2");
   return { zelle: ziel, vor, nach: kurz(nach), zellWert, refus };
 });
-await schritt("3-freigabe-vor-unterschrift", async () => {
-  const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
-  let nachKlick = null;
-  if (b.da && !b.disabled) { const f = await freigebenMitBestaetigung(s.page); nachKlick = { ...f, refus: await text(s.page, '[data-anker="dokument.refus"]'), meldungen: await meldungen(s.page), ln: kurz(await lnVon("F")) }; await bild(s.page, "06a-freigabe-vor-unterschrift"); await dialogeSchliessen(s.page); }
-  return { knopf: b, nachKlick };
+const entsch = (ln) => ((ln && ln.entscheidungen) || []).map((e) => ({ art: e.art || e.typ || null, version: e.version ?? null, dateiId: (e.nachher && e.nachher.dateiId) || null }));
+// L'app : « Zur Unterschrift freigeben » (confirmé par « Jetzt freigeben ») vient AVANT les signatures ; il fige le PDF.
+await schritt("3-freigabe", async () => {
+  const knopf = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
+  if (!knopf.da) throw new Error("bouton « Zur Unterschrift freigeben » absent");
+  if (knopf.disabled) throw new Error("Freigabe grisée : " + knopf.title);
+  const f = await freigebenMitBestaetigung(s.page);
+  const refus = await text(s.page, '[data-anker="dokument.refus"]');
+  const ln = await lnVon("F");
+  const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
+  await bild(s.page, "06-freigabe");
+  await dialogeSchliessen(s.page);
+  const e = entsch(ln); const letzte = e[e.length - 1] || null;
+  const sql = await w.sqlLesen("select dok_id, version, nummer, freigegeben, datei_id from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
+  return { knopf, ...f, refus, meldungen: await meldungen(s.page), ln: kurz(ln), entscheidungen: e, letzte, badge, lnMail: sql[0] || null };
 });
 await schritt("3-unterschrift-pad", async () => {
   const zone = '[data-anker="dokument.unterschrift-zone"][data-zone="ln_management"]';
@@ -302,25 +329,15 @@ await schritt("3-unterschrift-pad", async () => {
   await s.page.mouse.move(bb.x + bb.width * 0.15, bb.y + bb.height * 0.6); await s.page.mouse.down();
   for (let i = 1; i <= 12; i++) await s.page.mouse.move(bb.x + bb.width * (0.15 + i * 0.05), bb.y + bb.height * (0.6 - 0.25 * Math.sin(i / 2)), { steps: 3 });
   await s.page.mouse.up(); await warten(400);
-  await bild(s.page, "06-pad");
+  await bild(s.page, "07-pad");
   await klick(s.page, '[data-anker="dokument.unterschrift-speichern"]'); await warten(3500);
   const fehler = await text(s.page, '[data-anker="dokument.unterschrift-fehler"]');
   const zoneText = await text(s.page, zone);
   const ln = await lnVon("F");
-  return { fehler, zoneText: (zoneText || "").slice(0, 200), ln: kurz(ln), signiert: !!(ln && (ln.unterschriften || []).some((u) => u.zone === "ln_management")) };
-});
-await schritt("3-freigabe", async () => {
-  const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { disabled: e.disabled, title: e.getAttribute("title") } : null; });
-  if (!b) throw new Error("bouton Freigabe absent");
-  if (b.disabled) throw new Error("Freigabe grisée après signature : " + b.title);
-  const f = await freigebenMitBestaetigung(s.page);
-  const refus = await text(s.page, '[data-anker="dokument.refus"]');
-  const ln = await lnVon("F");
-  const ents = (ln && ln.entscheidungen) || [];
-  const letzte = ents[ents.length - 1] || null;
   const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
-  await bild(s.page, "07-freigabe");
-  return { ...f, refus, meldungen: await meldungen(s.page), ln: kurz(ln), letzte: letzte ? { art: letzte.art || letzte.typ, dateiId: letzte.nachher && letzte.nachher.dateiId } : null, badge };
+  const sql = await w.sqlLesen("select dok_id, version, nummer, freigegeben, datei_id from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
+  return { fehler, zoneText: (zoneText || "").slice(0, 200), ln: kurz(ln), entscheidungen: entsch(ln), badge, lnMail: sql[0] || null,
+    signiert: !!(ln && (ln.unterschriften || []).some((u) => u.zone === "ln_management")) };
 });
 await schritt("3-nummer-pdf", async () => {
   const ln = await lnVon("F");
@@ -332,7 +349,12 @@ await schritt("3-nummer-pdf", async () => {
     const o = await w.kvLesen("file:" + dateiId);
     const b64 = o && typeof o.data === "string" ? o.data.replace(/^data:[^,]*,/, "") : null;
     if (b64) { const buf = Buffer.from(b64, "base64"); const roh = buf.toString("latin1"); const hex = nr ? Buffer.from(nr, "latin1").toString("hex").toUpperCase() : "";
-      pdf = { kopf: roh.slice(0, 5), bytes: buf.length, nummerKlar: !!(nr && roh.includes(nr)), nummerHex: !!(hex && roh.toUpperCase().includes(hex)) }; }
+      // les flux du PDF sont comprimés (Flate) : les déplier avant de chercher le numéro et la correction
+      let flach = roh; let stroeme = 0;
+      for (const m of roh.matchAll(/stream\r?\n/g)) { const a = m.index + m[0].length; const z = roh.indexOf("endstream", a); if (z < 0) continue;
+        try { flach += "\n" + zlib.inflateSync(Buffer.from(roh.slice(a, z), "latin1")).toString("latin1"); stroeme++; } catch { /* flux non Flate */ } }
+      pdf = { kopf: roh.slice(0, 5), bytes: buf.length, stroeme, nummerKlar: !!(nr && flach.includes(nr)), nummerHex: !!(hex && flach.toUpperCase().includes(hex)),
+        korrektur: flach.includes("Korrektur Banc C2") }; }
   }
   let ansicht = null;
   if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }

@@ -113,6 +113,16 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
   const kette = (fn) => { const k = db.__kette || Promise.resolve(); const p = k.then(fn, fn); db.__kette = p.catch(() => {}); return p; };   // une seule connexion : la file de la base
   const kvLesen = async (key) => { const r = (await kette(() => db.query("select value from public.app_state where key = $1", [key]))).rows[0]; if (!r) return null; return typeof r.value === "string" ? JSON.parse(r.value) : r.value; };
   const sqlLesen = async (text, params = []) => (await kette(() => db.query(text, params))).rows;
+  /** SQL sous l'identité d'un compte (rôle authenticated, RLS et droits de colonne actifs) : { ok, rows } ou { ok: false, code, message }. */
+  const sqlAls = (drole, text, params = []) => kette(async () => {
+    const konto = KONTEN.find((k) => k.drole === drole);
+    try {
+      await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: konto.id, role: "authenticated" })]);
+      await db.exec("set role authenticated");
+      return { ok: true, rows: (await db.query(text, params)).rows };
+    } catch (e) { return { ok: false, code: e.code || null, message: String(e.message || e).slice(0, 300) }; }
+    finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+  });
   if (schluessel) await db.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(schluessel)]);
   // les projets : à la fin de la liste du monde (vide dans demoData), sans rien d'autre
   const liste = (await kvLesen("state:projekte")) || [];
@@ -210,5 +220,5 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
     return { ctx, page, fremd, konsole, konto, rest, drole, breite };
   }
   const schliessen = async () => { await browser.close().catch(() => {}); await new Promise((r) => server.close(r)); await db.close().catch(() => {}); };
-  return { db, APP, browser, anmelden, schliessen, rufe, fremdAlle, kvLesen, sqlLesen, kv, tag, planSchreiben };
+  return { db, APP, browser, anmelden, schliessen, rufe, fremdAlle, kvLesen, sqlLesen, sqlAls, kv, tag, planSchreiben };
 }
