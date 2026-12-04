@@ -259,3 +259,24 @@ describe("LN-Versand : erreur de chargement (390 / 1280, clair / sombre)", () =>
     }, 180000);
   }
 });
+
+// Revue train16 R3 : le sombre AUTOMATIQUE du système (prefers-color-scheme, sans data-theme) colore les puces comme data-theme=dark.
+describe("LN-Versand : puces en sombre automatique du système", () => {
+  it("1280 px · prefers-color-scheme: dark, sans data-theme", async () => {
+    const farben = async (theme) => {
+      const page = await seite(1280);
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto(`${basis}${SEITE}?theme=${theme}`);
+      await page.waitForSelector("section.zentrale", { timeout: 90000 });
+      await page.locator("section.zentrale .zentrale-glied").filter({ hasText: "LN-Versand" }).first().click({ timeout: 90000 });
+      await page.waitForSelector(".lnv .lnv-liste .lnv-ok", { timeout: 60000 });
+      const f = await page.evaluate(() => ({ ohneThema: !document.documentElement.hasAttribute("data-theme"), ok: getComputedStyle(document.querySelector(".lnv .lnv-ok")).color }));
+      await page.close();
+      return f;
+    };
+    const system = await farben("system"), dunkel = await farben("dark");
+    expect(system.ohneThema).toBe(true);
+    expect(system.ok, "puce « OK » en sombre système = en data-theme=dark").toBe(dunkel.ok);
+    expect(fremd).toEqual([]);
+  }, 180000);
+});

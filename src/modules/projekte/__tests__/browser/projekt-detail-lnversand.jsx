@@ -31,7 +31,8 @@ lnMailLadenErsetzen(new URLSearchParams(location.search).get("fehler") === "1"
 _readFromFuerBank({ "ln:mail_ms_1203": "an", "ln:projekt_buero_1203": "an", "auth:einladung_ms_1203": "an",
   "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an", "ln:struktur_1203": "an", "ui:zentrale_kopf": "an" });
 const q = new URLSearchParams(location.search);
-document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";
+if (q.get("theme") === "system") delete document.documentElement.dataset.theme;   // ?theme=system : le thème suit prefers-color-scheme (revue train16 R3)
+else document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";
 document.documentElement.dataset.fs = "norm"; schriftAnwenden(document.documentElement, {});
 const ohneBudget = q.get("budget") === "0";
 const P = { id: "p-muster", titel: "Projekt Muster", kunde: "Musterkunde", pnr: "P-0001", anrs: ["A-1001", "A-1002"], ln_modus: "infrago_buero", ort: "Kaiserlei",

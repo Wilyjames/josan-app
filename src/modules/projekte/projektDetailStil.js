@@ -16,11 +16,11 @@ export const PROJEKT_DETAIL_CSS = `
 .pj-kennzahlen .pj-mz>.lbl{margin:0}
 .pj-kennzahlen .pj-mz>b{font-size:var(--fs-lg);overflow:hidden;text-overflow:ellipsis}
 .pj-mz-hinweis{font-size:var(--fs-xs);font-weight:var(--fw-text);color:var(--tx-muted);line-height:1.3;white-space:normal;overflow-wrap:break-word}
-.pj-hilfe{align-items:center;gap:var(--sp-2)}
-.pj-kennzahlen~.kf-liste.pj-abstand,.pj-kennzahlen~.pj-hilfe{margin-top:var(--sp-3)}
+.rf-qm-projekte .pj-hilfe{align-items:center;gap:var(--sp-2)}
+.rf-qm-projekte .pj-kennzahlen~.kf-liste.pj-abstand,.rf-qm-projekte .pj-kennzahlen~.pj-hilfe{margin-top:var(--sp-3)}
 .pj-kennzahlen~.kf-liste.pj-abstand,.shell .rf-qm-projekte .sec-b>.pj-kennzahlen~.kf-liste.pj-abstand{margin-left:0;margin-right:0;padding-right:0}   /* la barre reste dans la carte (la liste, elle, va bord à bord) */
 .pj-ik{flex:0 0 auto;vertical-align:-3px;margin-right:var(--sp-1)}
-.uk-fakten>span:has(>.pj-ik){display:inline-flex;align-items:center}
+.rf-qm-projekte .uk-fakten>span:has(>.pj-ik){display:inline-flex;align-items:center}
 @media(max-width:1020px){.pj-kennzahlen{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.pj-kennzahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pj-ln-form{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-3)}
@@ -33,7 +33,7 @@ export const PROJEKT_DETAIL_CSS = `
 .pj-ln-zeile>button{flex:0 0 auto;min-height:var(--tap)}
 .pj-ln-buchst>.pj-ln-feld{max-width:none}
 .pj-ln-buchst{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-3)}
-.pj-ln-buchst .pa2-hinweis,.pj-ln-form~.pa2-hinweis,.pj-hilfe>.pa2-hinweis{max-width:72ch}
+.pj-ln-buchst .pa2-hinweis,.pj-ln-form~.pa2-hinweis,.rf-qm-projekte .pj-hilfe>.pa2-hinweis{max-width:72ch}
 .pj-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer;font-size:var(--fs-md);font-weight:var(--fw-text);color:var(--tx-body)}
 .pj-check>input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:${C.prim}}
 .pj-check:has(input:disabled){cursor:default;opacity:.75}
