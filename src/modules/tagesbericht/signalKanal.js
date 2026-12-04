@@ -13,6 +13,8 @@
 //      où il a été exécuté : sous le réglage en vigueur (alt) et sous le proposé (neu) — Glocken tout de suite, Glocken
 //      retenues jusqu'à la fin des heures calmes (étapes ouvertes plus tard), Hinweise de la Sammelmeldung, Hinweise muets.
 //      RIEN N'EST ÉCRIT, RIEN N'EST APPELÉ. Seul « Übernehmen » écrit (versionné, annulable).
+//  DÉCISIONS M10 (04.12, pts 20–23) : une escalade vers la Leitung / la GF (erinnern, palier ≥ 3) sonne toujours (glocke) ;
+//  l'heure de la Sammelmeldung (« * », 7 h par défaut) et les jours calmes (« * », samedi / dimanche, éteints par défaut) se règlent.
 //  LES PLAFONDS NE BOUGENT PAS (3 Glocken par personne et par jour, 10 par passage) : un Hinweis en digest ou muet prend sa
 //  place comme une Glocke — jamais plus de signalements qu'hier.
 // ============================================================
@@ -54,7 +56,7 @@ export const KANAL_TEXT = Object.freeze({
   aus: "Kanal und Ruhezeiten sind ausgeschaltet.",
   konflikt: "Kanal oder Ruhezeit wurden inzwischen geändert — neu geladen. Bitte erneut simulieren.",
   nicht_gespeichert: "Nicht gespeichert — bitte erneut versuchen.",
-  annahme: "Nachgespielt mit den echten Zeitpunkten, zu denen das Netz gemeldet hat. Nur was das Netz selbst tut: das „Ja“ der Leitung läutet immer sofort. Lohn und Geld: das Netz schlägt nur vor (höchstens Stufe 1) — dort wirkt der Kanal nie.",
+  annahme: "Nachgespielt mit den echten Zeitpunkten, zu denen das Netz gemeldet hat. Nur was das Netz selbst tut: das „Ja“ der Leitung läutet immer sofort; Erinnerungen an die Leitung oder die Geschäftsführung läuten immer (nie gesammelt, nie still). Lohn und Geld: das Netz schlägt nur vor (höchstens Stufe 1) — dort wirkt der Kanal nie.",
   grenzen: "Grenzen unverändert: höchstens {e} Glocken je Person und Tag, {l} je Lauf — eine Sammelmeldung oder ein stiller Hinweis zählt wie eine Glocke.",
   gekappt: "Mehr Meldungen als gezählt — die Zahlen sind eine Untergrenze.",
 });
@@ -66,7 +68,8 @@ export function kanalWorte(z) {
   if (!istObj(z)) return "";
   const k = KANAL_WORT[z.kanal] || txt(z.kanal);
   const r = z.ruhe === "fenster" ? `Ruhezeit ${h2(z.ruhe_von)}–${h2(z.ruhe_bis)}` : z.ruhe === "keine" ? "keine Ruhezeit" : "Ruhezeit wie alle Signale";
-  return `${k} · ${r}`;
+  const extra = Number.isInteger(z.digest_stunde) ? ` · Sammelmeldung ${h2(z.digest_stunde)}${z.wochenende === true ? " · Wochenende ruhig" : ""}` : "";
+  return `${k} · ${r}${extra}`;
 }
 
 // ---- ① la règle (miroir du serveur) -------------------------------------------------------------
@@ -75,7 +78,9 @@ function berlin(t) {   // { tag, stunde, off } — heure de Berlin d'un instant 
   fmt = fmt || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const p = {}; for (const x of fmt.formatToParts(new Date(t))) p[x.type] = x.value;
   const lokal = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day), Number(p.hour) % 24, Number(p.minute));
-  return { tag: `${p.year}-${p.month}-${p.day}`, stunde: Number(p.hour) % 24, off: Math.round((lokal - Math.floor(t / 60_000) * 60_000) / H) };
+  const tag = `${p.year}-${p.month}-${p.day}`;
+  const wt = new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day))).getUTCDay();   // 0 = dimanche
+  return { tag, stunde: Number(p.hour) % 24, isodow: wt === 0 ? 7 : wt, off: Math.round((lokal - Math.floor(t / 60_000) * 60_000) / H) };
 }
 /** L'instant de « tag, heure pleine » à Berlin, comme PostgreSQL (`timestamp at time zone 'Europe/Berlin'`) : heure qui n'existe
  *  pas (passage à l'heure d'été) ou qui existe deux fois (retour) → le décalage de l'heure d'hiver (+1). */
@@ -98,30 +103,40 @@ export function ruheEnde(von, bis, jetzt) {
   if (ende === null || ende <= jetzt) return null;   // jamais une fin dans le passé (changement d'heure) : alors, sonner
   return ende;
 }
+/** netz_signal_kanal_ruhe_bis : samedi / dimanche de Berlin si « wochenende » (→ lundi 0 h), sinon la fenêtre ; null hors du calme. */
+export function ruheBis(v, jetzt) {
+  if (!istObj(v) || !Number.isFinite(jetzt)) return null;
+  if (v.wochenende === true) { const b = berlin(jetzt); if (b.isodow >= 6) return berlinStunde(tagPlus(b.tag, 8 - b.isodow), 0); }
+  return ruheEnde(v.ruhe_von, v.ruhe_bis, jetzt);
+}
 /** netz_signal_kanal_zeile : la ligne telle qu'écrite (réponse de lecture : `kanaele`), ou son défaut. */
 export function kanalZeile(kanaele, signal) {
   const z = liste(kanaele).find((x) => x.signal === signal);
-  if (z) return { kanal: z.kanal, ruhe: z.ruhe, ruhe_von: z.ruhe_von ?? null, ruhe_bis: z.ruhe_bis ?? null, version: Number.isInteger(z.version) ? z.version : 0 };
-  return signal === KANAL_ALLE ? { kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null, version: 0 }
-    : { kanal: "standard", ruhe: "standard", ruhe_von: null, ruhe_bis: null, version: 0 };
+  if (z) return { kanal: z.kanal, ruhe: z.ruhe, ruhe_von: z.ruhe_von ?? null, ruhe_bis: z.ruhe_bis ?? null, digest_stunde: z.digest_stunde ?? null,
+    wochenende: z.wochenende ?? null, version: Number.isInteger(z.version) ? z.version : 0 };
+  return signal === KANAL_ALLE ? { kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null, digest_stunde: 7, wochenende: false, version: 0 }
+    : { kanal: "standard", ruhe: "standard", ruhe_von: null, ruhe_bis: null, digest_stunde: null, wochenende: null, version: 0 };
 }
-/** netz_signal_kanal_von : ce qui VAUT pour un geste de ce signal — { kanal (jamais standard), ruhe_von, ruhe_bis }. */
+/** netz_signal_kanal_von : ce qui VAUT pour un geste de ce signal — { kanal (jamais standard), ruhe_von, ruhe_bis, wochenende }. */
 export function kanalVon(kanaele, signal, { digestBereit = false } = {}) {
   const s = kanalZeile(kanaele, KANAL_ALLE);
   const z = signal == null || signal === KANAL_ALLE ? null : kanalZeile(kanaele, signal);
   let kanal = (z && z.kanal !== "standard" ? z.kanal : null) || s.kanal || "glocke";
-  let von = null; let bis = null;
+  let von = null; let bis = null; let we = false;
   if (z && z.ruhe === "fenster") { von = z.ruhe_von; bis = z.ruhe_bis; }
   else if (z && z.ruhe === "keine") { /* aucune fenêtre */ }
-  else if (s.ruhe === "fenster") { von = s.ruhe_von; bis = s.ruhe_bis; }
+  else { if (s.ruhe === "fenster") { von = s.ruhe_von; bis = s.ruhe_bis; } we = s.wochenende === true; }
   if (kanal === "digest" && !digestBereit) kanal = "glocke";   // dans le doute, sonner
-  return { kanal, ruhe_von: von, ruhe_bis: bis };
+  return { kanal, ruhe_von: von, ruhe_bis: bis, wochenende: we };
 }
-/** Le sort d'UN geste qui sonne, exécuté par le Netz seul à `jetzt` : { kanal, bis } (bis = fin des heures calmes, sinon null). */
-export function kanalGeste(kanaele, signal, jetzt, { digestBereit = false } = {}) {
+/** Le sort d'UN geste qui sonne, exécuté par le Netz seul à `jetzt` : { kanal, bis } (bis = fin du calme, sinon null).
+ *  `geste` = { aktion, palier } : une escalade vers la Leitung / la GF (erinnern, palier ≥ 3) sonne toujours. */
+export function kanalGeste(kanaele, signal, jetzt, { digestBereit = false, geste = null } = {}) {
   const v = kanalVon(kanaele, signal, { digestBereit });
-  if (v.kanal !== "glocke") return { kanal: v.kanal, bis: null };
-  return { kanal: "glocke", bis: ruheEnde(v.ruhe_von, v.ruhe_bis, jetzt) };
+  const eskalation = istObj(geste) && geste.aktion === "erinnern" && (Number.isInteger(geste.palier) ? geste.palier : 1) >= 3;
+  const kanal = eskalation ? "glocke" : v.kanal;
+  if (kanal !== "glocke") return { kanal, bis: null };
+  return { kanal: "glocke", bis: ruheBis(v, jetzt) };
 }
 /** netz_signal_kanal_form : la forme FERMÉE { kanal, ruhe, ruhe_von, ruhe_bis } ou { fehler }. */
 export function kanalForm(signal, e) {
@@ -132,10 +147,17 @@ export function kanalForm(signal, e) {
   if (e.ruhe === "fenster") {
     const ok = (x) => Number.isInteger(x) && x >= 0 && x <= 23;
     if (!ok(e.ruhe_von) || !ok(e.ruhe_bis) || e.ruhe_von === e.ruhe_bis) return { fehler: KANAL_TEXT.ungueltig };
-    return { kanal: e.kanal, ruhe: "fenster", ruhe_von: e.ruhe_von, ruhe_bis: e.ruhe_bis };
+  } else if (e.ruhe_von != null || e.ruhe_bis != null) return { fehler: KANAL_TEXT.ungueltig };
+  const fenster = e.ruhe === "fenster" ? { ruhe_von: e.ruhe_von, ruhe_bis: e.ruhe_bis } : { ruhe_von: null, ruhe_bis: null };
+  if (signal === KANAL_ALLE) {
+    const ds = e.digest_stunde == null ? 7 : e.digest_stunde;
+    if (!Number.isInteger(ds) || ds < 0 || ds > 23) return { fehler: KANAL_TEXT.ungueltig };
+    const we = e.wochenende == null ? false : e.wochenende;
+    if (typeof we !== "boolean") return { fehler: KANAL_TEXT.ungueltig };
+    return { kanal: e.kanal, ruhe: e.ruhe, ...fenster, digest_stunde: ds, wochenende: we };
   }
-  if (e.ruhe_von != null || e.ruhe_bis != null) return { fehler: KANAL_TEXT.ungueltig };
-  return { kanal: e.kanal, ruhe: e.ruhe, ruhe_von: null, ruhe_bis: null };
+  if (e.digest_stunde != null || e.wochenende != null) return { fehler: KANAL_TEXT.ungueltig };
+  return { kanal: e.kanal, ruhe: e.ruhe, ...fenster, digest_stunde: null, wochenende: null };
 }
 const signalOk = (s) => s === KANAL_ALLE || (KANAL_SIGNAL.test(s) && !PSEUDO.test(s));
 
@@ -164,8 +186,8 @@ export function kanalAenderung(entwurf, antwort) {
   const neu = kanalForm(signal, e);
   if (neu.fehler) return neu;
   const z = kanalZeile(antwort.kanaele, signal);
-  const alt = { kanal: z.kanal, ruhe: z.ruhe, ruhe_von: z.ruhe_von, ruhe_bis: z.ruhe_bis };
-  if (alt.kanal === neu.kanal && alt.ruhe === neu.ruhe && alt.ruhe_von === neu.ruhe_von && alt.ruhe_bis === neu.ruhe_bis) return { fehler: KANAL_TEXT.gleich, gleich: true };
+  const alt = { kanal: z.kanal, ruhe: z.ruhe, ruhe_von: z.ruhe_von, ruhe_bis: z.ruhe_bis, digest_stunde: z.digest_stunde, wochenende: z.wochenende };
+  if (Object.keys(alt).every((k) => alt[k] === neu[k])) return { fehler: KANAL_TEXT.gleich, gleich: true };
   const bereit = istObj(antwort.digest) && antwort.digest.bereit === true;
   const wird = neu.kanal !== "standard" ? neu.kanal : kanalZeile(antwort.kanaele, KANAL_ALLE).kanal;
   if (wird === "digest" && !bereit) return { fehler: KANAL_TEXT.digest_nicht_bereit, nichtBereit: true };
@@ -206,7 +228,8 @@ export function kanalVergleich(verlauf, a, antwort) {
   let geaendert = 0;
   for (const g of gs) {
     const t = ms(g.erledigt_am); const n = Number(g.empfaenger_n); const sig = txt(g.signal) || null;
-    const r = { alt: kanalGeste(kAlt, sig, t, { digestBereit: bereit }), neu: kanalGeste(kNeu, sig, t, { digestBereit: bereit }) };
+    const geste = { aktion: g.aktion, palier: g.palier };
+    const r = { alt: kanalGeste(kAlt, sig, t, { digestBereit: bereit, geste }), neu: kanalGeste(kNeu, sig, t, { digestBereit: bereit, geste }) };
     if (r.alt.kanal !== r.neu.kanal || r.alt.bis !== r.neu.bis) geaendert += 1;
     for (const k of ["alt", "neu"]) {
       const x = r[k]; const s = seite[k];
