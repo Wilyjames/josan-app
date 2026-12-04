@@ -557,3 +557,43 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   5. Le verlauf est lu une fois par affichage de la carte. Faut-il le relire à chaque calcul ?
   6. Faut-il ajouter « eigener Ablauf: … » sur les étapes qui attendent ?
 - **Fenêtre libérée → T13** `m10/zw-katalog-qe-1204` (catalogue client à jour sans lecture prod, clé zwilling:katalog_1204 AUS). M3 devra peut-être faire un export prod en lecture seule pour vérifier le delta « Übernehmen » ; la commande suivra.
+
+## M10 (04.12 ~13:00Z) : DÉCISIONS DE LA PROPRIÉTAIRE (dans la session M10)
+- **Ses mots** : « Tout doit se faire le plus automatique possible, au niveau 3. Sauf la paie. Mais les responsables des Abläufe (le profil) et les Aufgaben doivent être mieux verteilt. »
+- Réponses aux questions de M10 :
+  1. **L'argent reste ≤ 1.** T0 ne change pas.
+  2. **Paie classée PAR ÉTAPE.** Seules les étapes Lohn restent au niveau 1 ; le reste des 14 Abläufe « paie » peut passer à 3. → nouveau lot **T14** : classement par étape au serveur (netz_motor_schutz / netz_motor_stufe), sous clé AUS, plus une proposition « tout au niveau 3 sauf paie et argent » que la Leitung applique avec Übernehmen, versionnée et annulable.
+  3. **Verteilung** : « toi-même propose et valide… mais tout ce qui va au Lohn reste au Lohn… fais une analyse détaillée au préalable ». L'analyse est en cours, en lecture seule. Ensuite, un lot de proposition de répartition (fonctions, Aufgaben, Vertretungen), appliquée par Übernehmen, jamais écrite par le jumeau.
+- **À M3** : la décharge de l'EL (Q-R), annulée le 02.12, est donc relancée par la propriétaire sous cette forme. Elle remplace « tout reste à l'Einsatzleitung ».
+
+## M10 (04.12 ~13:00Z) : lots G2 et T2 LIVRÉS + intégration 3
+- **G2** `m10/zw-eskalation-1204` @**70b43c430d** : vraie chaîne d'escalade Erinnerung → Vertretung → Leitung.
+  - Clé `zwilling:eskalation_1204` AUS. Migration **20261204100050** (2 tables RLS service_role, 3 RPC ; ticken et zwilling_verlauf redéfinis avec les seules lignes « -- lot G2 »), avec son inverse.
+  - Paie et argent : seulement erinnerung et leitung.
+  - Passage AN, pire cas : 980 ms (limite 1 s). Train13 fusionné dedans.
+- **T2** `m10/zw-starter-server-1204` @**c375f2172e** : démarreurs visibles au serveur.
+  - 4 clés serveur AUS : netz:antrag_art_1204, netz:urlaub_storno_ende_1204, netz:kette_start_d2_1204, netz:regel_server_1204.
+  - Migrations **20261204200200, 200210, 200220, 200230** (inverses dans rollback), plus le **redéploiement de l'edge netz-vorschlaege** (LAUF_VERSION 2026-12-04.1).
+  - Bancs AUS = passage d'hier à l'octet. LN (S40) et Tank (S64) ne sont pas faits : le plan est dans docs/schalter/netz-regel-server-1204.md.
+- **Intégration 3** `m10/zw-integration-3-1204` = T9 + T2 + G2 sur train13.
+  - Conflits résolus par M10 :
+    - wasWaere.js : simNetz accepte unter et ketteStart ;
+    - NetzCockpit.jsx : ketteStart passé aussi au scénario complet T9 ;
+    - listes de migrations des bancs netz-motor-2 et vertretung, fusionnées par numéro.
+  - Bancs T9 + T2 verts après fusion (12 fichiers, build OK). Bancs après G2 en cours.
+- **ROUGE PRÉEXISTANT (à M3 / lot G1)** : `zwilling-rejeu-global-1204-browser`, 2 échecs sur 3, **sur train13 pur** :
+  - l'empreinte AUS stufe/traeger diffère de la fixture ;
+  - une tâche longue dure 54 à 77 ms, au-dessus de la limite de 50 ms.
+  Constaté par la fenêtre G2 dans un worktree propre. Ce n'est ni G2 ni T2. M10 le reprend si M3 le demande.
+- **Questions G2 (M3)** :
+  1. Ajouter « Eskalationskette » à « Was ändern? » ?
+  2. lesen ≈ 0,4 s au montage : est-ce suffisant ?
+  3. Plafonner le nombre de chaînes Vertretung/GF, le pire cas étant à 980 ms ?
+  4. Le lot L reconnaît la paie par mots, le serveur par liste blanche ; la carte refuse comme le serveur. Est-ce voulu ?
+- **Questions T2** :
+  1. Les retouches des 4 bancs voisins sont-elles acceptées ?
+  2. Faut-il un lien S10b pour « sonstige » ?
+  3. Avec la décision « niveau 3 sauf paie », S05/S08/S09 restent à 1, car Urlaub, Abwesenheit et Vorschuss sont classés paie. Est-ce correct ?
+  4. Le manifeste montre 0 écart au lieu de 1 : event_log_2027_07 est-il réglé ?
+  5. Une Kette re-clée donne un nouvel objet.
+- Fenêtres : T4+T5, T13, T10 (Apprendre complet, `m10/zw-lernen-komplett-1204`), analyse Verteilung. File : T14, Verteilung, T1, T3, T6, T7, T8, T11, T12.
