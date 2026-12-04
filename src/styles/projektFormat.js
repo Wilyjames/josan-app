@@ -7,9 +7,11 @@
 //   ② « Nachträge — Register » (.pj-reg, TrackerRegister.jsx) : chiffres à droite en tabulaires, en-têtes qui se
 //      replient au lieu d'être coupés, filtres en barre d'outils au-dessus du détail, cartes étiquetées (data-lbl)
 //      quand la place manque — jamais un défilement horizontal géant.
-//  Mise en forme SEULE. Jetons de la maison (var(--…)), échelle --fs-* / --sp-*, aucune couleur en dur, aucune pile
+//  Mise en forme SEULE. Jetons de la maison (var(--…)), échelle --fs-* / --sp-*, aucune couleur en dur (une exception : C.prim de tokens.js, l’or plein du bouton principal en sombre, train 17), aucune pile
 //  de polices (banc design.schrift-einheitlich), aucun !important. Le sombre suit par les jetons.
 // ============================================================
+import { C } from "./tokens.js";   // train 17 #17 : l'or PLEIN de la maison (C.prim) — le sombre n'a pas de jeton qui le porte
+
 export const PROJEKT_FORMAT_CSS = `
 /* ① SOLL : la ligne de champs — toutes les cases à 44 px, alignées sur leur bas */
 .sec .fgrid.pj-soll-felder{align-items:end}
@@ -423,7 +425,7 @@ export const PROJEKT_FORMAT_CSS = `
 .rf-qm-projekte .kf-lt-akt.pj-vorschlaege{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .rf-qm-projekte .kf-lt-akt.pj-vorschlaege>button{flex:0 0 auto;width:auto;min-height:36px;font-size:var(--fs-sm);font-weight:500}
 @media(pointer:coarse),(max-width:640px){.rf-qm-projekte .kf-lt-akt.pj-vorschlaege>button{min-height:44px}}
-.rf-qm-projekte[data-pj-gruppe=register]>.msuche{display:none}
+/* train 17 E (M3) : la recherche globale reste sur le Register comme sur les autres écrans ; le champ du Register filtre son tableau */
 .rf-qm-projekte .pj-rg-suche .inp{min-height:44px;box-sizing:border-box}
 /* #21 tableau du registre : A-Nr à gauche comme son en-tête, jamais coupée dans un numéro ; Wochen sur une ligne */
 .rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr{text-align:left}
@@ -453,7 +455,7 @@ export const PROJEKT_FORMAT_CSS = `
 .rf-qm-projekte .sec .fgrid{align-items:end}
 .rf-qm-projekte .sec .fgrid>.fakt{align-self:end;display:flex;align-items:flex-end;gap:var(--sp-2)}
 .rf-qm-projekte .sec .fgrid>.fakt>button{min-height:44px}
-.shell .rf-qm-projekte .sec .fgrid .inp:not(.jw),.shell .rf-qm-projekte .pj-kat-kunde .inp:not(.jw),.shell .rf-qm-projekte .pj-rg-suche .inp:not(.jw),.shell .rf-qm-projekte .kf-item label.lbl>.inp:not(.jw){min-height:44px;box-sizing:border-box}
+.shell .rf-qm-projekte .sec .fgrid .inp:not(.jw),.shell .rf-qm-projekte .pj-kat-kunde input.inp:not(.jw),.shell .rf-qm-projekte .pj-rg-suche input.inp:not(.jw),.shell .rf-qm-projekte .kf-item label.lbl>.inp:not(.jw){min-height:44px;box-sizing:border-box}
 .rf-qm-projekte .sec .fgrid.pj-bst-hand{grid-template-columns:minmax(0,1fr) auto}
 .rf-qm-projekte .sec .fgrid.pj-bst-hand>.f2{grid-column:auto}
 /* textes d'explication : une ligne de texte, pas une boîte pointillée (#11 #12 #15 #16) */
@@ -481,7 +483,11 @@ export const PROJEKT_FORMAT_CSS = `
 .shell .rf-qm-projekte .pj-nt-akt>:is(.btn-dark,.btn-ghost),.shell .rf-qm-projekte .pj-nt-akt>.pj-nt-sek>:is(.btn-ghost,.btn-dark),.shell .rf-qm-projekte [data-anker=chefin-nachtrag]>.kf-lt-akt>button{min-height:44px;box-sizing:border-box}
 [data-anker=chefin-nachtrag]>.kf-item-z>.fns{display:inline}
 /* #17 sombre : le bouton principal reste PLEIN (or de la maison, texte foncé), jamais beige pâle */
-[data-theme=dark] .rf-qm-projekte .btn-dark:not(:disabled),[data-theme=dark] .sec.nm .btn-dark:not(:disabled){background:var(--akzent);border-color:var(--akzent);color:var(--grund);opacity:1;font-weight:600}
+/* train 17 (M3) : --akzent sombre = primSoft, un beige qui se lit « désactivé ». Le bouton principal prend l'or PLEIN de la
+   palette (C.prim, celui du clair), texte --akzent-tinte : contraste ≈ 7:1 (AA), aspect actif. Porté par un jeton local. */
+[data-theme=dark] :is(.rf-qm-projekte,.sec.nm,[data-testid=lv-lose]){--pj-prim:${C.prim}}
+[data-theme=dark] :is(.rf-qm-projekte,.sec.nm,[data-testid=lv-lose]) :is(.btn-dark,.btn-prim):not(:disabled){background:var(--pj-prim);border-color:var(--pj-prim);color:var(--akzent-tinte);opacity:1;font-weight:600;box-shadow:none}
+[data-theme=dark] :is(.rf-qm-projekte,.sec.nm,[data-testid=lv-lose]) :is(.btn-dark,.btn-prim):not(:disabled):hover{filter:brightness(1.08)}
 [data-theme=dark] .rf-qm-projekte .kf-liste>.kf-item.orange .fakt>.btn-dark{background:var(--flaeche);color:var(--tinte);border-color:var(--linie)}
 /* #25 sombre : les indications de champ lisibles (AA) */
 [data-theme=dark] .rf-qm-projekte .inp::placeholder,[data-theme=dark] .sec.nm .inp::placeholder{color:var(--tx-muted);opacity:1}
@@ -514,4 +520,21 @@ export const PROJEKT_FORMAT_CSS = `
  .rf-qm-projekte .sec .kf-lt-akt>button.btn-ghost{justify-content:flex-start;text-align:left}
 }
 .rf-qm-projekte .pj-sm-zelle>.pj-sm-mlbl{white-space:nowrap}
+/* ===== train 17 (M3, 15:45Z) ===== */
+/* #11 « zuordnen » sur la ligne de son champ : la maison met .fakt en pleine ligne (.fgrid .fakt{grid-column:1/-1}) */
+.rf-qm-projekte .sec .fgrid.pj-bst-hand>.fakt{grid-column:auto}
+/* #11 #16 les boutons d'une carte à 44 px : propositions de Baustellen, « Nachtrag frei erfassen », « + Funktion » */
+.shell .rf-qm-projekte .sec-b>.kf-lt-akt>.btn-ghost.sm,.shell .rf-qm-projekte .sec-b>.pj-abstand>.btn-ghost.sm,.shell .rf-qm-projekte .sec-b>.fgrid>.fakt>.btn-ghost.sm{min-height:44px;box-sizing:border-box}
+/* A la liste des Nachtrag-Kandidaten (et des Nachträge) se lit dans la page : la borne de la maison sur .kf-liste
+   (min(60vh,560px), défilement interne sans indice) est levée dans les cartes du projet, comme pour .pj-zeilen */
+.shell .rf-qm-projekte .sec-b>.kf-liste,.rf-qm-projekte .sec-b>.kf-liste{max-height:none;overflow:visible}
+.shell .rf-qm-projekte .sec-b:has(>.kf-liste),.rf-qm-projekte .sec-b:has(>.kf-liste){max-height:none;overflow:visible}
+/* C les champs date comme les autres champs : même bord (--rf-qm-feld), même rayon, indication droite et discrète ;
+   dans SOLL, la ligne d'aide ne touche plus les dates */
+.shell .rf-qm-projekte .inp.datum-feld:not(.jw){border:1px solid var(--rf-qm-feld);border-radius:10px;background:var(--flaeche)}
+.rf-qm-projekte .datum-feld.leer .datum-anzeige,[data-theme=dark] .rf-qm-projekte .datum-feld.leer .datum-anzeige{font-style:normal;color:var(--tx-muted)}
+.rf-qm-projekte .fgrid+.fns.pj-erkl{margin-top:var(--sp-2)}
+/* D 390 : en carte, la cellule A-Nr est un flex « space-between » — les numéros restent ensemble, à droite de leur étiquette */
+.rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr{justify-content:flex-start;flex-wrap:wrap;column-gap:.3em}
+.rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr>.pj-nw:first-of-type{margin-left:auto}
 `;
