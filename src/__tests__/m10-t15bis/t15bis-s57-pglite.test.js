@@ -26,7 +26,7 @@ import { fahrzeugeSortiert } from "../../modules/fuhrpark/logic.js";
 import { norm } from "../../modules/fuhrpark/fuhrparkRein.js";
 import { fuehrerscheineSicht } from "../../lib/befaehigungen.js";
 import { fahrzeugBedarfQuelle } from "../../lib/c2Quellen.js";
-import { T15BIS_LOT, koerperAus } from "./_t15bis.js";
+import { T15BIS_LOT, koerperAus, rundgang } from "./_t15bis.js";
 
 const SCHLUESSEL = "netz:signale_server_plan_1204";
 const S57 = T15BIS_LOT.find((x) => x.regel === "S57");
@@ -110,11 +110,12 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("T15-bis S57 ⓪ la redéfinition part du corps en vigueur", () => {
-  it("netz_plan_server_fakten sans ses lignes « lot T15-bis » = le corps de 20261204202100 à l'octet ; une seule ligne ajoutée", async () => {
+  it("netz_plan_server_fakten sans ses lignes « lot T15-bis » = le corps de 20261204202100 à l'octet ; une ligne par règle posée après le socle", async () => {
     const hier = koerperAus(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", SOCLE.migration), "utf8"), "netz_plan_server_fakten");
     const jetzt = (await q("select prosrc s from pg_proc where oid = 'public.netz_plan_server_fakten(date)'::regprocedure"))[0].s;
     const zeilen = jetzt.split("\n");
-    expect(zeilen.filter((l) => l.includes("lot T15-bis")).length).toBe(1);
+    expect(zeilen.filter((l) => l.includes("lot T15-bis")).length).toBe(T15BIS_LOT.length - 1);
+    expect(zeilen.filter((l) => l.includes("lot T15-bis (S57,")).length).toBe(1);
     expect(zeilen.filter((l) => !l.includes("lot T15-bis")).join("\n")).toBe(hier);
   });
 });
@@ -352,12 +353,12 @@ describe("T15-bis S57 ⑤ droits", () => {
 });
 
 describe("T15-bis S57 ⑥ inverse", () => {
-  it("55000 sous clé AN ; éteinte : netz_plan_server_fakten = le corps de 202100, objets neufs retirés ; rejouer la migration : mêmes définitions", async () => {
-    const inv = fs.readFileSync(path.join(process.cwd(), "supabase/rollback", S57.inverse), "utf8");
-    const mig = fs.readFileSync(path.join(process.cwd(), "supabase/migrations", S57.migration), "utf8");
-    const hier = koerperAus(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", SOCLE.migration), "utf8"), "netz_plan_server_fakten");
+  it("55000 sous clé AN ; éteinte (inverses à rebours jusqu'à S57) : netz_plan_server_fakten = le corps de 202100, objets neufs retirés ; rejouer : mêmes définitions", async () => {
+    const rg = rundgang("S57", (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
+    const inv = rg.inverse.join("\n"), mig = rg.migration.join("\n"), hier = rg.fakten_davor;
+    expect(hier).toBe(koerperAus(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", SOCLE.migration), "utf8"), "netz_plan_server_fakten"));
     const def = async () => (await q(`select md5(string_agg(pg_get_functiondef(p.oid) || coalesce(p.proacl::text, ''), '|' order by p.oid::regprocedure::text)) m
-      from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = any ($1)`, [[...S57.neu, "netz_plan_server_fakten"]]))[0].m;
+      from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = any ($1)`, [[...rg.neu, "netz_plan_server_fakten"]]))[0].m;
     const fakten = async () => (await q("select prosrc s, coalesce(proacl::text, '') a from pg_proc where oid = 'public.netz_plan_server_fakten(date)'::regprocedure"))[0];
     const vorher = await def(); const aclVorher = (await fakten()).a;
     await schalter(SCHLUESSEL, "an");
@@ -365,7 +366,7 @@ describe("T15-bis S57 ⑥ inverse", () => {
     expect(await def()).toBe(vorher);
     await schalter(SCHLUESSEL, null);
     await db.exec(inv);
-    expect((await q("select count(*)::int n from pg_proc where pronamespace = 'public'::regnamespace and proname = any ($1)", [S57.neu]))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from pg_proc where pronamespace = 'public'::regnamespace and proname = any ($1)", [rg.neu]))[0].n).toBe(0);
     expect((await fakten()).s).toBe(hier);
     expect((await fakten()).a).toBe(aclVorher);
     await db.exec(inv);   // rejouable

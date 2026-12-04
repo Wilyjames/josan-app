@@ -13,6 +13,9 @@ export const T15BIS_LOT = Object.freeze([
     neu: ["netz_plan_js_index", "netz_plan_js_len", "netz_plan_js_cleanj", "netz_plan_js_gleich", "netz_plan_js_zahl", "netz_plan_berlin_tag",
       "netz_plan_dtag", "netz_plan_kz_schluessel", "netz_plan_fahrzeug_bedarf", "netz_plan_wochen_lesen", "netz_plan_s57_fakten"],
     stabil: ["netz_plan_wochen_lesen", "netz_plan_s57_fakten"], definer: ["netz_plan_wochen_lesen", "netz_plan_s57_fakten"] }),
+  Object.freeze({ regel: "S90", migration: "20261204202120_netz_signale_server_plan_s90.sql", inverse: "20261204202120_netz_signale_server_plan_s90_inverse.sql",
+    neu: ["netz_plan_einsaetze", "netz_plan_deckt", "netz_plan_unterkunft_fehlt", "netz_plan_s90_fakten"],
+    stabil: ["netz_plan_s90_fakten"], definer: ["netz_plan_s90_fakten"] }),
 ]);
 export const T15BIS_MIGRATIONEN = T15BIS_LOT.map((x) => x.migration);
 export const T15BIS_NEU = T15BIS_LOT.flatMap((x) => x.neu);
@@ -24,4 +27,18 @@ export function koerperAus(sql, name) {
   if (a < 0) return null;
   const b = sql.indexOf("as $$", a) + "as $$".length;
   return sql.slice(b, sql.indexOf("$$;", b));
+}
+
+/** L'aller-retour de l'inverse d'une règle : les inverses du lot À REBOURS jusqu'à elle (la dernière règle d'abord), puis
+ *  ses migrations et celles d'après, dans l'ordre. `lesen(f)` lit un fichier du dépôt. Rend le corps de netz_plan_server_fakten
+ *  attendu après les inverses (celui de la migration d'avant). */
+export function rundgang(regel, lesen) {
+  const i = T15BIS_LOT.findIndex((x) => x.regel === regel);
+  const ab = T15BIS_LOT.slice(i);
+  return {
+    inverse: [...ab].reverse().map((x) => lesen(`supabase/rollback/${x.inverse}`)),
+    migration: ab.map((x) => lesen(`supabase/migrations/${x.migration}`)),
+    neu: ab.flatMap((x) => x.neu),
+    fakten_davor: koerperAus(lesen(`supabase/migrations/${T15BIS_LOT[i - 1].migration}`), "netz_plan_server_fakten"),
+  };
 }

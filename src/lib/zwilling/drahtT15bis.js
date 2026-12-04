@@ -12,6 +12,8 @@
 //     (banc d'égalité serveur = navigateur, src/__tests__/m10-t15bis/). Clé AUS : le lien n'existe pas.
 //   · M40-T15C (04.12) : S105, jumeau serveur de S57 (« Fahrzeug benötigt ») — fait `plan:fahrzeug_bedarf`, objet
 //     `<maId>.<AAAAMMJJ du lundi>` (migration 20261204202110, même groupe « plan », même clé) → Ablauf « fahrzeug_nehmen ».
+//   · M40-T15C (04.12) : S106, jumeau serveur de S90 (« Unterkunft fehlt »), sans le Stamm : le lit sur un AUTRE chantier
+//     seulement — fait `plan:unterkunft_fehlt`, objet `<maId>.<AAAAMMJJ>` (20261204202120) → Ablauf « unterkunft ».
 //   · les accroches PURES que l'appelant compose (edge : la carte read_from ; app : `schalterAn`) :
 //     `t15bisSchalter`, `drahtKatalogT15bis`, `t15bisDraht`. Tout AUS : elles rendent LE MÊME OBJET qu'hier.
 //     Aucun groupe à ajouter : le groupe « plan » est déjà appelé à chaque passage.
@@ -26,7 +28,7 @@
 /** La clé serveur du lot (read_from). Seul « an » allume. */
 export const T15BIS_SCHALTER = "netz:signale_server_plan_1204";
 /** Les faits du plan que le serveur rend sous la clé (groupe « plan », 20261204202100). */
-export const T15BIS_FAKTEN = Object.freeze({ S22: "plan:schicht_problem", S57: "plan:fahrzeug_bedarf" });   // S57 : M40-T15C (20261204202110)
+export const T15BIS_FAKTEN = Object.freeze({ S22: "plan:schicht_problem", S57: "plan:fahrzeug_bedarf", S90: "plan:unterkunft_fehlt" });   // S57, S90 : M40-T15C (20261204202110, 202120)
 
 /** Les liens neufs : le jumeau serveur de chaque règle portée. « offen » tant que la Leitung n'a pas dit « Ja ». */
 export const DRAHT_T15BIS_1204 = Object.freeze([
@@ -36,6 +38,10 @@ export const DRAHT_T15BIS_1204 = Object.freeze([
   //  `<maId>.<AAAAMMJJ du lundi>` (20261204202110 ; juge = fuhrpark/planBedarf.js#fahrzeugBedarf, banc t15bis-s57-pglite)
   Object.freeze({ id: "S105", von: `ereignis:${T15BIS_FAKTEN.S57}`, nach: "fahrzeug_nehmen", wirkung: "startet", zwilling: "S57",
     wenn: "Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
+  // M40-T15C (04.12) : jumeau serveur de S90, EN REPLI SANS LE STAMM (D19) — seulement « Bett auf einer anderen Baustelle » ;
+  //  « Kein Bett » mesure depuis l'adresse du domicile (Stamm) et reste au navigateur (20261204202120, banc t15bis-s90-pglite)
+  Object.freeze({ id: "S106", von: `ereignis:${T15BIS_FAKTEN.S90}`, nach: "unterkunft", wirkung: "startet", zwilling: "S90",
+    wenn: "Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
 ]);
 
 /** true | false. `lesen` : la carte read_from (edge : un objet, seul "an" allume) OU un lecteur (app :

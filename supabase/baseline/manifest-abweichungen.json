@@ -3368,6 +3368,16 @@
     "20261204201980": [
       "koerper:netz_verteilung_zustand()"
     ],
+    "20261204202120": [
+      "funktion:netz_plan_deckt(p_b jsonb, p_datum text)",
+      "funktion:netz_plan_einsaetze(p_wochen jsonb, p_montage text[])",
+      "funktion:netz_plan_s90_fakten(p_heute date)",
+      "funktion:netz_plan_unterkunft_fehlt(p_woche jsonb, p_montag text, p_uk jsonb)",
+      "koerper:netz_plan_deckt(p_b jsonb, p_datum text)",
+      "koerper:netz_plan_einsaetze(p_wochen jsonb, p_montage text[])",
+      "koerper:netz_plan_s90_fakten(p_heute date)",
+      "koerper:netz_plan_unterkunft_fehlt(p_woche jsonb, p_montag text, p_uk jsonb)"
+    ],
     "20261204202110": [
       "funktion:netz_plan_berlin_tag(p jsonb)",
       "funktion:netz_plan_dtag(p jsonb)",

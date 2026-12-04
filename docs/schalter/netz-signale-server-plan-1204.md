@@ -10,6 +10,7 @@
 |---|---|---|
 | socle + S22 | `20261204202100_netz_signale_server_plan.sql` | `…202100_netz_signale_server_plan_inverse.sql` |
 | S57 « Fahrzeug benötigt » | `20261204202110_netz_signale_server_plan_s57.sql` | `…202110_netz_signale_server_plan_s57_inverse.sql` |
+| S90 « Unterkunft fehlt » (repli sans Stamm) | `20261204202120_netz_signale_server_plan_s90.sql` | `…202120_netz_signale_server_plan_s90_inverse.sql` |
 
 Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse d'une règle rend à `netz_plan_server_fakten` le corps de la migration d'avant.
 
@@ -21,15 +22,17 @@ Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse 
 - **AN** : la réponse D2 d'hier (« Baustelle abgeschlossen », même logique, banc), plus les faits du plan lus au serveur sur la semaine du jour du Tagesbericht (Berlin) :
   - `plan:schicht_problem`, objet = le sid de la Schicht : jumeau serveur de S22 (`regel:schicht_problem`). Même résultat que `problemSchichten(unpackWeek(semaine))` du navigateur, prouvé par le banc d'égalité.
   - `plan:fahrzeug_bedarf` (M40-T15C, 20261204202110), objet = `<maId>.<AAAAMMJJ du lundi>` : jumeau serveur de S57 (`regel:fahrzeug_bedarf`), lien S105 → Ablauf `fahrzeug_nehmen`. Les besoins OUVERTS de `fuhrpark/planBedarf.js#fahrzeugBedarf` sur la semaine du jour de Berlin et la suivante (`bedarfWochen`), motif par motif (kein_fahrzeug, fahrzeug_gesperrt, tuev, fuehrerschein, plaetze, unbekannt). Banc d'égalité : `t15bis-s57-pglite`.
+  - `plan:unterkunft_fehlt` (M40-T15C, 20261204202120), objet = `<maId>.<AAAAMMJJ du premier jour du cas>` : jumeau serveur de S90 (`regel:unterkunft_fehlt`), lien S106 → Ablauf `unterkunft`. **Repli sans le Stamm (D19)** : seulement le verdict « andere_baustelle » de `unterkunft/menue.js#unterkunftFehltListe` (un lit ce jour-là, mais sur un AUTRE chantier), semaine du jour de Berlin. Banc d'égalité : `t15bis-s90-pglite`.
 - **Lecture seule** : `plan_wochen`, `plan_bloecke`, `schichten.roh`. Aucune donnée de paie, aucun nom rendu.
   - S57 lit en plus (lecture seule) : les cases de personne `schicht_zeilen.roh` (index 1 à 5 : gemeldet, abgerechnet, Auto, maId, abMaId ; le nom dit seulement si la case est occupée, il n'est jamais rendu) ; `state:fuhrpark` (fahrzeuge, zuordnungen, fuehrerscheine) ; `state:verwaltung` (maDokumente du type permis).
   - **Le Stamm (`app:stammdaten`) n'est PAS lu** (décision M40 D19, décision M10 105 : aucune lecture du Stamm sans la liste de colonnes non-paie de M3). La personne d'un besoin est le maId de sa case.
+  - S90 lit en plus (lecture seule) : `state:unterkunft` (unterkuenfte : baustelle ; belegungen : maId, name, von, bis). Ni loyer, ni caution, ni paiement.
 - **L'edge n'est pas modifiée.**
 
 ## Ordre d'allumage
-1. Poser 20261204202100, puis 20261204202110 (S57). Elles sont sans effet tant que la clé est absente.
+1. Poser 20261204202100, puis 20261204202110 (S57), puis 20261204202120 (S90). Elles sont sans effet tant que la clé est absente.
 2. `tagesbericht:netz` AN.
-3. Liens du catalogue (`ereignis:plan:schicht_problem` → S104, `ereignis:plan:fahrzeug_bedarf` → S105) → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
+3. Liens du catalogue (`ereignis:plan:schicht_problem` → S104, `ereignis:plan:fahrzeug_bedarf` → S105, `ereignis:plan:unterkunft_fehlt` → S106) → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
 4. `netz:signale_server_plan_1204` AN, après le GO M3.
 
 ## Écarts et limites
@@ -51,7 +54,13 @@ Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse 
   - tri des véhicules (`localeCompare` « de », numeric) refait pour les plaques `[A-Za-z0-9 -]` (mises en majuscules avant le tri) : espace, tiret, chiffres (par valeur), lettres ; un autre alphabet (umlauts, ß) peut trier autrement ;
   - un nom NON textuel au Stamm fait lever le navigateur (`name.localeCompare`, planBedarf.js l.172) : sans effet au serveur, qui ne lit pas le Stamm ;
   - le serveur lit tout (`state:verwaltung` compris) : l'égalité vaut pour un navigateur qui voit les permis (droit plein du Fuhrpark).
+- **S90** (écarts écrits, prouvés par le banc) :
+  - **« Kein Bett für diese Baustelle » n'est PAS jugé au serveur** : le verdict « fehlt » mesure la distance depuis l'ADRESSE DU DOMICILE, lue au Stamm (`src/legacy/App.jsx:4442`, `startVonMenue` → `stammdaten.mitarbeiter[].start` ; juge `src/modules/unterkunft/logic.js:1407` `maBedarfStufe`). Sans le Stamm (D19), une personne sans lit reste « on ne sait pas » (comme le navigateur sans adresse : « pruefung »). Banc ③b : adresse connue et loin → le navigateur dit « Kein Bett », le serveur rien ;
+  - égalité stricte (banc ③, 1000 semaines) sur le domaine sans adresse de domicile ;
+  - un cas sans maId (personne retrouvée par le nom) n'a pas d'objet : il n'est pas rendu ;
+  - semaine ouverte ≠ semaine du jour : même écart que S22 (le serveur lit la semaine du jour).
+  - question à M3 : lecture de `stammdaten.mitarbeiter[].start` (adresse du domicile, donnée personnelle) pour « fehlt » : accordée, ou S90 reste au navigateur pour ce verdict ?
 - **Clé du fait** : le navigateur nomme le fait par le titre du Kasten (`schicht_problem:<titre normalisé>`). Le serveur le nomme par le sid de la Schicht, plus précis. Un sid illisible pour le Netz (hors `^[A-Za-z0-9_.-]{1,71}$`) n'est pas rendu.
 
 ## Bancs
-`src/__tests__/m10-t15bis/t15bis-plan-pglite.test.js` (socle, S22 ; monde SANS = toutes les migrations du lot), `t15bis-s57-pglite.test.js` (S57), `t15bis-draht.test.js` (liens S104, S105). La liste du lot : `src/__tests__/m10-t15bis/_t15bis.js`.
+`src/__tests__/m10-t15bis/t15bis-plan-pglite.test.js` (socle, S22 ; monde SANS = toutes les migrations du lot), `t15bis-s57-pglite.test.js` (S57), `t15bis-s90-pglite.test.js` (S90), `t15bis-s22-offene-woche-pglite.test.js` (S22, semaine ouverte ≠ semaine du jour), `t15bis-draht.test.js` (liens S104, S105, S106). La liste du lot : `src/__tests__/m10-t15bis/_t15bis.js`.
