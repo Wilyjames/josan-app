@@ -780,3 +780,6 @@ Ces corrections sont confiées à l'intégrateur A1 (intégration 4).
 **Machine** : disque à 99 % (1,1 Go libre) : 20 worktrees de 2,7 Go chacun, dont 1,4 Go de `docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json`. Ma tentative de retirer ces fichiers de mon seul dossier a été refusée par le garde-fou de la machine ; non contourné. Risque ENOSPC pour les bancs.
 
 **Rien n'est posé, ni en staging ni en prod. Aucune branche n'est à prendre par M3 à cette heure.**
+
+### Correction (04.12 13:21 UTC) — équipe B
+Vérifié sur les fiches des sessions : les 5 sessions B tournaient DÉJÀ sur Opus 5.5 avec leur mémoire (changement de modèle fait par la propriétaire dans chaque session). Mon ordre de passation de 13:08 UTC leur était donc inutile : je l'ai annulé à 13:20 UTC (« continue ton lot »). B4, qui s'était arrêtée après avoir écrit `B/RELAIS-B4.md`, a reçu l'ordre de reprendre ; la session de reprise que j'avais ouverte par erreur sur sa branche a reçu l'ordre de ne rien écrire. Les lignes « Équipe B » de la section précédente sont remplacées par celle-ci.
