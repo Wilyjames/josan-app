@@ -54,24 +54,18 @@ const tabelle = (liste) => q(`insert into public.netz_eskalation_ketten (ablauf_
   select x.a, x.n, x.k, (900 + row_number() over ())::int from jsonb_to_recordset($1::jsonb) x(a text, n int, k jsonb)
   on conflict (ablauf_id, nr) do update set kette = excluded.kette`, [J(liste.map(([a, n, k]) => ({ a, n, k })))]);
 async function imTx(fn) { await db.exec("begin"); try { return await fn(); } finally { await db.exec("rollback"); } }
-/** le juge, compté : renommé et enveloppé DANS la transaction (annulée) ; même verdict */
-async function juge_zaehlen() {
-  await db.exec(`alter function public.netz_reglage_schutz(text, int) rename to netz_reglage_schutz_a1b_banc;
-    create function public.netz_reglage_schutz(p_ablauf text, p_nr int) returns text language plpgsql volatile security definer set search_path = '' as $j$
-    begin
-      perform set_config('a1b.juge', (coalesce(nullif(current_setting('a1b.juge', true), ''), '0')::int + 1)::text, true);
-      return public.netz_reglage_schutz_a1b_banc(p_ablauf, p_nr);
-    end $j$;`);
-}
+/** le juge, compté SANS le toucher (son empreinte md5 est gardée par 201910) : statistiques de fonctions de la transaction */
+const JUGE = "'public.netz_reglage_schutz(text,integer)'::regprocedure";
+const juge_zaehler = async () => Number((await eins(`select coalesce(pg_stat_get_xact_function_calls(${JUGE}), 0)::int n`)).n);
 /** la lecture d'un monde : AVANT (201900) et APRÈS (201910), chacun dans sa transaction annulée ; + appels du juge */
 async function beide(aufbau) {
   const lesen = async (vor) => imTx(async () => {
     if (vor) await db.exec(VOR);
     await aufbau();
-    await juge_zaehlen();
-    await q("select set_config('a1b.juge', '0', true)");
+    await q("set local track_functions = 'pl'");
+    const v0 = await juge_zaehler();
     const r = (await eins("select public.netz_eskalation_ketten()::text r")).r;
-    return { r, juge: Number((await eins("select current_setting('a1b.juge', true) n")).n) };
+    return { r, juge: (await juge_zaehler()) - v0 };
   });
   return { vor: await lesen(true), nach: await lesen(false) };
 }
