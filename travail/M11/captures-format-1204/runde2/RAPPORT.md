@@ -1,5 +1,11 @@
 # PROJEKT-FORMAT-1204 · tour 2 (réponse au « PAS POSABLE » de M3) — M11, 04.12
 
+**SHA FINAL : 428ae9eeea**. C'est f855c957b7 fusionné avec m3/hotfix-pjband-1204 @ecb654f141 (le correctif de la barre Ressort, prod). La fusion s'est faite sans conflit : la ligne 431 de ProjekteBereich est celle de M3, telle quelle, le fichier fait toujours 1197 lignes et LvLosePanel est toujours ligne 786.
+
+Les captures `nachher/` ont été **refaites sur 428ae9eeea** : 54 images, 0 débordement, 0 erreur. Elles couvrent la liste, le registre, les Nachträge avec le bloc de décision, Los 011, LV & Lose et les autres vues du modèle, en 390/1280, clair et sombre. J'ai relu la liste, Los 011 et LV.
+
+Bancs liés après fusion (dossier projekte + entete-modell-1123 de M3 + design.schrift-einheitlich + ext08) : **960/960 en UTC, 960/960 en Europe/Berlin**.
+
 Branche `m11/projekt-format-1204`, tête **f855c957b7**. La base est m3/train14-1204 @5a569445de. Trois commits depuis 9e1c2988e6/f22a460bcf :
 
 - **bb0816939a** : liste et emoji ;
@@ -18,7 +24,7 @@ J'ai regardé chaque image citée ci-dessous.
 
 ## Barre de menu / bande translucide (priorité)
 
-Non reproduit (bus da6e5f7579). J'ai vérifié avec `elementFromPoint` au centre de chaque entrée, à 1536 et 1920, dans la liste et dans un projet, avant et après défilement :
+Diagnostic CLOS par M3 : la cause était l'onWahl périmé de la bande (ProjekteBereich l.431), corrigé par ecb654f141, désormais fusionné. Ma sonde ne testait que le recouvrement, pas l'effet du clic sur la bande : elle ne pouvait pas le voir. Ce que j'avais mesuré (bus da6e5f7579) : J'ai vérifié avec `elementFromPoint` au centre de chaque entrée, à 1536 et 1920, dans la liste et dans un projet, avant et après défilement :
 
 - **0 entrée recouverte**, sur la branche comme sur la base ;
 - les clics réels naviguent ;
