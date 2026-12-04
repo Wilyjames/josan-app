@@ -1,6 +1,6 @@
 # Rapport A14 — lot t6b « Kanal und Ruhezeiten » (trou T6)
 
-Branche `m10/a-t6b-1204` (base prod ecb654f141), poussée @e52bfed0d3. Clé AUS neuve : `netz:signal_kanal_1204` (serveur ET client).
+Branche `m10/a-t6b-1204` (base prod ecb654f141), **tête finale poussée @4e1973552f**. Clé AUS neuve : `netz:signal_kanal_1204` (serveur ET client).
 Fiche : `docs/schalter/netz-signal-kanal-1204.md`.
 
 ## Livré
@@ -19,30 +19,35 @@ Fiche : `docs/schalter/netz-signal-kanal-1204.md`.
 - 24 : jumeau en rejeu dédié (hors reglerSimulation / netz_zwilling_verlauf) — écart déclaré dans la fiche.
 
 ## Bancs (UTC ET Europe/Berlin)
-- Légers, HEAD final : netz-signal-kanal-1204 (10), -karte (5), -aus (7, md5 contre l'empreinte de la base 89a3b6a848) : 22/22 UTC, 22/22 Berlin.
-- PGlite du lot (netz-signal-kanal-1204-pglite + gleichlauf zwilling-signal-kanal-1204-gleich-pglite : ruhe_ende ms-exact, ruhe_bis Wochenende, kanal_von, six réglages prédit = réel) : 23/23 UTC, 23/23 Berlin.
-- Chromium porte visuelle (netz-signal-kanal-1204-browser) : UTC vert ; Berlin vert (1/1, 12 situations chacun). eslint de la carte : propre.
-- Voisins PGlite (9 fichiers : netz-motor-2/3, netz-perf, gleichlauf 1201, signal-schwelle ×2, signal-weg, echt-alles, vertretung) : UTC 8/9 fichiers, 129 tests verts, 24 skipped ; Berlin : relancé (nb3-Berlin), en file sur banc.sh — résultat ajouté ici dès qu il tombe. Seul rouge : vertretung-pglite, **préexistant** (voir plus bas).
+- Légers, sur 4e1973552f : netz-signal-kanal-1204 (10), -karte (6, dont la garde de source de la porte visuelle), -aus (7, md5 contre l'empreinte de la base 89a3b6a848 : AUS à l'octet) : 23/23 UTC, 23/23 Berlin.
+- PGlite du lot (netz-signal-kanal-1204-pglite + gleichlauf zwilling-signal-kanal-1204-gleich-pglite : ruhe_ende ms-exact, ruhe_bis Wochenende, kanal_von, six réglages prédit = réel) : 23/23 UTC, 23/23 Berlin (code serveur et jumeau inchangés depuis ; la passe visuelle ne touche que la carte, la scène et les bancs navigateur/carte).
+- Chromium porte visuelle (netz-signal-kanal-1204-browser), sur 4e1973552f : UTC vert, Berlin vert (1/1, 12 situations chacun). eslint : propre. **Note** : lancé hors banc.sh (≈ 20 s, 1 worker, charge machine 2,7/4) après 2 h sans place sur banc.sh (deux attentes tuées en file, aucune exécution).
+- Voisins PGlite (9 fichiers : netz-motor-2/3, netz-perf, gleichlauf 1201, signal-schwelle ×2, signal-weg, echt-alles, vertretung) : UTC 8/9 fichiers, 129 tests verts, 24 skipped ; Berlin : idem (8/9, 129 verts, 24 skipped). Seul rouge : vertretung-pglite, **préexistant** (voir plus bas).
 - Build : 140 assets (MAX_ASSETS inchangé). db-manifest vergleich : « 0 écart(s) » (2662 acceptés).
 
-## Porte visuelle (clé AN sous la carte des clés PROD + ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf)
-Captures : `/home/user/bus/travail/M10/captures-visuel-1204/t6b/` — `{390px,1280px}-{hell,dunkel}-{zu,offen,simuliert}.png` (12).
+## Porte visuelle (clé AN sous la carte des clés PROD + ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = an, netz:signal_kanal_1204 = an)
+Captures refaites après la relecture A15 / M40-R2 : `/home/user/bus/travail/M10/captures-visuel-1204/t6b/` — `{390px,1280px}-{hell,dunkel}-{zu,offen,simuliert}.png` (12, remplacent les précédentes). Je les ai regardées une à une.
 
-| Défaut | Corrigé | Capture |
+| Défaut (relecture ou mesure) | Corrigé | Capture |
 |---|---|---|
-| Emoji isolé « 🔔 » dans le titre de la carte (et la fiche) | retiré (carte d4e46056ad, fiche e52bfed0d3) | 390px-hell-zu.png, 390px-dunkel-zu.png |
-| Graisses codées en dur dans la carte | jetons `--fw-text` / `--fw-stark` (d4e46056ad) | 1280px-hell-offen.png |
-| 4 graisses mesurées dans Chromium (800, 400 hérité, 600, 650 de `.tb-feld-label`/`.tb-knopf-prim`) | 2 graisses 600/800 : `--fw-text` en style inline sur la carte, les libellés, les gros boutons ; CSS commun intouché (commit « carte à 2 graisses ») | 390px-hell-simuliert.png, 1280px-dunkel-offen.png |
-| Débordement 390, cibles < 44 px, contraste AA | aucun défaut mesuré | toutes |
+| Police à empattements (la scène n'avait pas `.app-bg`, la carte n'imposait pas la police) | carte en `font-family: var(--jf)` ; scène sous `.app-bg` comme l'app ; le banc exige var(--jf) sur tout texte de la carte | toutes, p. ex. 390px-hell-offen.png |
+| Texte presque tout en gras (tout en `--fw-text` 600, titres 800) | texte courant en graisse normale héritée ; `--fw-stark` seulement pour titre, phrase du résultat, « Gilt jetzt » (valeur), titre des versions, numéro de version | 390px-hell-simuliert.png, 1280px-dunkel-simuliert.png |
+| 3–4 graisses (650 de `.tb-feld-label` / `.tb-knopf-prim`, 600 de `.tb-fehler`) | libellés et messages en graisse héritée, boutons en `--fw-text` ; texte (champs compris) = 400 / 800, boutons = 600 / 800 (titre) ; CSS commun intouché (styles inline du composant) | 1280px-hell-offen.png |
+| Flèches « ▾ / ▸ » et emoji « 🔔 » au titre (fiche comprise) | icône `LinienIcon name="glocke"` du design system, alignée sur le titre ; aucun emoji (banc + garde de source) | 390px-hell-zu.png, 390px-dunkel-zu.png |
+| Bouton-titre en pilule pleine largeur 52 px | titre-bouton sans cadre ni fond, hauteur `--tap` | 1280px-hell-zu.png |
+| « Simulieren » en pilule géante pleine largeur ; boutons 52 px | 3 variantes de la maison (`tb-knopf-prim`, `tb-knopf`), hauteur des champs `--tap`, largeur du contenu ; « Simulieren » aligné sur la ligne des champs | 1280px-hell-simuliert.png, 390px-dunkel-offen.png |
+| Hauteurs / interlignes en dur (44px, 52px, 1.35/1.45) | `--tap`, `--lh-text`, `--lh-eng` ; garde de source : aucune taille/graisse/hauteur en dur, pas de ModulKopf | — (banc karte) |
+| Capture 1280 « simuliert » coupée en bas (zone non peinte hors fenêtre) | le banc agrandit la fenêtre à la hauteur de la carte avant la capture | 1280px-dunkel-simuliert.png |
+| Défilement horizontal 390, cibles < 44 px, contraste AA (clair et sombre) | aucun défaut mesuré | toutes |
 
-Banc d'alignement Chromium : `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-browser.test.js` (+ scène `__tests__/browser/signal-kanal.{html,jsx}`) : 390/1280 × clair/sombre × repliée/ouverte/simulée ; aucun scroll horizontal, rien hors fenêtre, boutons ≥ 44 px, AA, ≤ 2 graisses, aucun emoji, aucune lecture repliée, 2 lectures à l'ouverture, Simulieren = 0 appel.
+Banc d'alignement Chromium : `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-browser.test.js` (+ scène `__tests__/browser/signal-kanal.{html,jsx}`) : 390/1280 × clair/sombre × repliée/ouverte/simulée ; aucun scroll horizontal, rien hors fenêtre, boutons ≥ 44 px, AA, ≤ 2 graisses texte et ≤ 2 boutons (comptés à part ; la valeur d'un champ de choix compte avec le texte), police var(--jf), aucun emoji, aucune lecture repliée, 2 lectures à l'ouverture, Simulieren = 0 appel. Garde de source dans `netz-signal-kanal-1204-karte.test.jsx`.
 
 ## Ordre d'allumage (M3)
 migration 20261204200800 → clé `netz:signal_kanal_1204` AN → pg_cron `netz-signal-digest` (minutes 7,22,37,52 : `select public.netz_signal_kanal_ticken()`) → premier battement (`netz_signal_kanal_lesen().digest.bereit = true`) → canal digest sélectionnable. Retour : clé AUS (immédiat), `netz_signal_kanal_nachliefern()` si des Hinweis attendent, `cron.unschedule('netz-signal-digest')`, puis inverse.
 
 ## Repris / corrigé / retiré
 - Repris : 89a3b6a848 (empreinte AUS de la base, désormais poussé) ; migration + inverse du prédécesseur (gardés, étendus par les décisions : `_ruhe_bis`, `digest_stunde`, `wochenende`, escalade).
-- Corrigé : bancs PGlite (niveau 3, premier passage validé, plafonds larges dans le monde du banc, `p_wer` = uuid de la Leitung, `geschlossen_von='motor'`, mesure sur un signal neuf, seuil ≥ 3 gestes) ; carte (emoji, graisses).
+- Corrigé : bancs PGlite (niveau 3, premier passage validé, plafonds larges dans le monde du banc, `p_wer` = uuid de la Leitung, `geschlossen_von='motor'`, mesure sur un signal neuf, seuil ≥ 3 gestes) ; carte (emoji, graisses, police, boutons, icône — passe visuelle après relecture).
 - Retiré (temporaires désignés) : sonde tmp-sonde-t6b.test.js ; scratchpad mig/ (bau.py, inv.py non relancés), fixture-gen, fix-*.json.
 
 ## Écarts
