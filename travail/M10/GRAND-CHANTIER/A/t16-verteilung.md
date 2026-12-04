@@ -111,3 +111,27 @@ Retour : la clé AUS rend l'app d'hier à l'octet. Les versions déjà appliqué
 4. Le doublon « Steuerberater — Rechnungen » de `rechnung_unterkunft` est dans la liste, marqué `pruefen`. Les 5 Aufgaben « à vérifier » n'y sont pas.
 5. M3 : `netz_qe_saisie_1202()` a-t-elle été exécutée en prod ? Quelles sont les classes réelles des 18 étapes en prod (une seule ligne « paie » bloque l'étape) ? Les titres d'Aufgaben en prod sont-ils exacts (sinon « nicht_gefunden ») ?
 6. M3 : le rouge préexistant de vertretung-pglite (20261204300000 absente de NACH) est corrigé ici par simple ajout, à reprendre au train.
+
+## Porte visuelle T16 — M40-V16 (04.12, ordre de la propriétaire : écran premium sous clé AN)
+
+Branche du lot `m10/a-t16-verteilung-1204` @**e1e8c9b2ca** (4 commits `M40-V16 <m40@bus>` sur d3f78dd6e8 ; présentation seulement : aucun calcul, aucune donnée, aucun droit, aucun texte métier changé ; migration, serveur et AUS intouchés).
+Captures : `travail/M10/captures-visuel-1204/T16/` — `<écran>-{vorher,nachher}-{390,1280}-{hell,dunkel}.png`, écrans `zu`, `liste`, `liste-offen`, `durchgespielt`, `uebernommen` (40 images) ; protocoles `protokoll-t16-vorher.txt` (172 écarts mesurés) et `protokoll-t16-nachher.txt` (0).
+Scène : la vraie carte sous la vraie feuille, carte des clés de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = an) + `netz:verteilung_1204` et `zwilling:verteilung_1204` AN, `?int6=1` = le serveur de l'intégration 6 (20261204201980, décision 71) ; données inventées, aucun nom de personne. Banc : `zwilling-verteilung-1204-visuel.test.js`.
+
+| défaut (relevé ou vu sur l'AVANT) | corrigé | capture |
+|---|---|---|
+| (a) noms translittérés depuis les ids : « Fuhrpark Uebergabe », « Fuehrerschein Kontrolle », « Fahrzeug Rueckgabe », « Material Verlust », « Ln Ausgang », « Tank Ln », « Qm »… | le nom du Stamm (`funktionen[].name`), puis le nom de l'Ablauf (serveur `a.name`, sinon modèles lus), repli commun `lesbarerName` (comme entlastung.js / qvLesen.js). Scène : noms de la lecture staging lecture seule (fixture E1) ; 2 fonctions plus récentes : export prod lecture seule du 28.11. Aucun texte inventé | liste-nachher-1280-hell, liste-offen-nachher-390-hell |
+| (a') « Abteilung projektmanager », « Abteilung qm » ; « Ausnahme sicherungsplan#2 » | `DROLE_LABEL` (« Projektmanager », « Qualitätsmanagement ») ; « Ausnahme Sicherungsplan: … · Schritt 2 » | liste-offen-nachher-1280-dunkel |
+| (b) décision 71 : fahrzeug_schaden#2, material_verlust#2 et #5 cochées « transportables » | rien côté client : le serveur de l'intégration 6 (201980) les envoie « gesperrt » / lohn ; la carte les montre sans case, icône cadenas, texte existant du lot « Bleibt, wo es ist: Was zum Lohn geht, bleibt beim Lohn. » (aucune ligne neuve). 39 cases au lieu de 42 ; « Kein Lohn-Schritt wird berührt (5 bleiben gesperrt). » | liste-nachher-390-dunkel, liste-nachher-1280-hell, durchgespielt-nachher-390-hell |
+| lignes en cartes à bordure gauche de 6 px arrondie (« croissant »), 18 boîtes empilées, page de ~5 900 px en 390 | lignes régulières séparées par `--bd-soft` dans une partie à fond `--flaeche-hoch`, `overflow: clip` | liste-nachher-390-hell |
+| boutons et champ en pilule (rayon 999), « Schließen » pilule (protocole AVANT : 40 relevés) | 3 variantes : primaire (`tb-knopf-prim`), secondaire (`tb-knopf`), discret (transparent) ; `--r-s`, hauteur `--tap` = hauteur du champ (le banc le vérifie) | zu-nachher-390-hell, uebernommen-nachher-1280-dunkel |
+| aucune icône ; boutons texte seul | icônes au trait du design system (`LinienIcon` users, liste, verlauf, zurueck, check, kreuz, schloss), aria-hidden ; chevron au tracé de LinienIcon « chevron » (dessiné dans la carte : absent de LinienIcon sur la base prod) | zu-nachher-1280-hell |
+| en-têtes de parties « Schritte · 18 / 18 » en texte, sans indice de repli | chevron tourné à l'ouverture, titre, compteur en `.pa2-chip` (graisse `--fw-text`, chiffres tabulaires) | liste-nachher-1280-dunkel |
+| puces de résultat en graisse 700 de `.pa2-chip` | `.pa2-chip` en `--fw-text` (2 graisses par carte : 400 / `--fw-text`) | durchgespielt-nachher-1280-hell |
+| résultat de simulation posé à plat entre les boutons | groupe `--flaeche-hoch` / `--bd-soft` / `--r-m`, case « frei » sur la ligne de son libellé | durchgespielt-nachher-390-dunkel |
+| champ « Grund » pleine largeur en 1280 | largeur max 36rem, libellé au-dessus en `--t-klein` | uebernommen-nachher-1280-hell |
+| versions en cartes à croissant, « Zurücksetzen » sous le texte | lignes séparées, texte + méta `--t-klein`, bouton secondaire aligné à droite (sous le texte en 390) | uebernommen-nachher-390-dunkel |
+| 390 : « Schließen » renvoyé sous le titre | en-tête sur une ligne, le titre passe à la ligne à côté de son icône | uebernommen-nachher-390-dunkel |
+
+Images regardées moi-même : AVANT 1280 clair (liste), 390 sombre (durchgespielt), 1280 sombre (Aufgaben/Vertretungen), 1280 clair (übernommen), 390 clair (durchgespielt) ; APRÈS 1280 clair (liste, liste ouverte), 390 sombre (liste, übernommen), 390 clair (zu, durchgespielt), 1280 sombre (übernommen).
+Mesures APRÈS (banc, 4 vues × 5 écrans) : 0 défilement horizontal, 0 élément hors de la carte, contraste AA partout, 2 graisses hors boutons, boutons en une graisse, cases sur la ligne du libellé, cibles ≥ 44 px, 0 emoji, 0 pilule, boutons = champ, 0 nom translittéré.
