@@ -118,8 +118,8 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
   const gelesen = offen && !istFehler(lesung) && lesung.an === true;
   const alle = gelesen ? verteilungElemente(lesung) : [];
   const versionen = gelesen && Array.isArray(lesung.versionen) ? lesung.versionen : [];
-  const kopfKnopf = (geste, icon, text, onClick, prim = false, extra = {}) => (
-    <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.knopf, ...extra }} disabled={laeuft || extra.disabled === true}
+  const kopfKnopf = (geste, icon, text, onClick, prim = false, extra = {}, motiv) => (   // M10-A16c (décision M10 101) : motiv = le motif du refus, seulement quand le bouton refuse (S38) (hier : sans)
+    <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.knopf, ...extra }} disabled={laeuft || extra.disabled === true} title={motiv}
       data-verteilung-geste={geste} onClick={onClick}><LinienIcon name={icon} size={18} />{tt(text)}</button>);
   return (
     <div style={S.karte} data-cockpit="verteilung">
@@ -176,7 +176,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
             );
           })}
           <div style={S.gesten}>
-            {kopfKnopf("durchspielen", "verlauf", T.durchspielen, durchspielen, true, { disabled: !wahl.length })}
+            {kopfKnopf("durchspielen", "verlauf", T.durchspielen, durchspielen, true, { disabled: !wahl.length }, !wahl.length ? tt(T.nichts) : undefined)}
             <button type="button" className="tb-knopf" style={S.leise} disabled={laeuft} data-verteilung-geste="verwerfen" onClick={verwerfen}><LinienIcon name="zurueck" size={18} />{tt(T.verwerfen)}</button>
           </div>
           {sim ? (
@@ -210,7 +210,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
           ) : null}
           {sim ? (
             <div style={S.gesten}>
-              {kopfKnopf("uebernehmen", "check", T.uebernehmen, uebernehmen, true, { disabled: !sim.anzahl })}
+              {kopfKnopf("uebernehmen", "check", T.uebernehmen, uebernehmen, true, { disabled: !sim.anzahl }, !sim.anzahl ? tt(T.erst) : undefined)}
             </div>
           ) : null}
           {versionen.length ? (

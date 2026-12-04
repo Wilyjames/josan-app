@@ -172,7 +172,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
                   {aktiveM.map((m) => <option key={m.id} value={m.id}>{m.name || m.id}</option>)}
                 </JosanWahl>))}
               {ein.ablauf ? feld("Wie viele mehr?", zahlFeld("anzahl", 1, WAS_WAERE_MAX_MEHR)) : null}
-              <button type="button" className="tb-knopf-prim" style={S.rechnen} data-fregler-geste="rechnen" disabled={laeuft || liest} onClick={rechnen}><LinienIcon name="chevron" size={18} />{tt("Durchspielen")}</button>
+              <button type="button" className="tb-knopf-prim" style={S.rechnen} data-fregler-geste="rechnen" disabled={laeuft || liest} title={liest ? tt("Wird gelesen …") : undefined} onClick={rechnen}><LinienIcon name="chevron" size={18} />{tt("Durchspielen")}</button>
             </div>
           )}
           {lage && aktiveF.length ? <p className="tb-hinweis" style={S.muted} data-fregler-lage="">{f}: {lage.text}</p> : null}
@@ -200,7 +200,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
                       <input className="tb-feld-text" type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX} onChange={(e) => setGrund(e.target.value)} data-fregler-grund="" /></label>
                     {!grundOk ? <p className="tb-hinweis" style={S.muted}>{tt("Bitte einen Grund angeben (3–300 Zeichen).")}</p> : null}
                     <div style={S.knoepfe}>
-                      <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>
+                      <button type="button" className="tb-knopf-prim" style={S.gross} data-fregler-geste="uebernehmen" disabled={!grundOk || laeuft} title={!grundOk ? tt("Bitte einen Grund angeben (3–300 Zeichen).") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>
                       <button type="button" className="tb-knopf" style={S.gross} data-fregler-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
                     </div>
                   </div>
