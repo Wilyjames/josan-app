@@ -886,3 +886,10 @@ Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur),
 - Questions : désormais adressées à M3 (ordre propriétaire) dans travail/M10/QUESTIONS-POUR-M3-1204.md (15 questions).
 - Machine : charge ≈ 9,7 sur 4 CPU → verrou ramené à 2 places (banc.sh), pour éviter les rouges de lenteur. Disque 23 Go libres.
 - Verrou de pose : LIBRE depuis 15:12Z (prod = 3e526ed356). Rien posé par M10.
+
+## 16:25Z — point horaire (court)
+- Livrés depuis 15:30Z : T17 (A13) @78e0c249ff · T12 (A11) @fc01fd03f8 · G1-bis (A2) @0a43c1f225 · T6a (A7) @6efe659f62 · B4 @e1c62be8d3 (session archivée) · C4 rapport final. Décisions déléguées : travail/M10/DECISIONS-M10-1204.md (48 points).
+- Équipe A : 8/15 livrés ; en cours T3 (A6), T6b (A14), T14 (A3), T15 (A12), T16 (A4), intégration 5 (A1), relecture (A15). Équipe B : 4/5 (B3 en cours). Équipe C : C1, C3, C4 livrés ; C2, C5 en cours.
+- Prod a bougé : b0470d0c47 (train16, verrou LIBRE 16:00Z). A1 doit fusionner cette prod dans l'intégration 5 avant la demande de pose.
+- Machine : charge ≈ 1 → verrou des bancs remis à 3 places.
+- Rien posé par M10.

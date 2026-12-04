@@ -1,16 +1,17 @@
 # Rapport A13 — t17-eskalation (LIVRÉ)
 
-**Branche** `m10/a-t17-eskalation-1204` @**78e0c249ff**, poussée. Rien n'est posé : c'est M3 qui pose.
+**Branche** `m10/a-t17-eskalation-1204` @**94a38ecda4**, poussée. Rien n'est posé : c'est M3 qui pose.
 **Base** : 4138fecc75 = prod ecb654f141 + merge de origin/m10/zw-eskalation-1204 @70b43c430d (lot G2 ; contient l'ancien G1 via train13).
 **Commits** : signés M10-A13, sans attribution.
 - a54a9d8f62 : WIP de l'agent précédent.
 - a6bac4a35c : côté client, fiche, ETAT-CIBLE et bancs.
 - 9b69f41abb : banc gleich corrigé.
 - 78e0c249ff : entrée du manifeste.
+- 94a38ecda4 : migration renumérotée en 20261204201320.
 
 ## Ce que j'ai repris
 - **Repris de l'agent précédent**, via son commit WIP a54a9d8f62 et sa note RELAIS-t17-eskalation.md. Je l'ai gardé entier et jugé juste :
-  - migration 20261204201400 et son inverse ;
+  - migration 20261204201320 et son inverse ;
   - lignes « lot T17 » dans reglerSimulation.js et reglerSimulationSchnell.js ;
   - _verantwortung-motor.js, l'aide qui insère les trois lignes du moteur ;
   - banc gleich.
@@ -23,7 +24,7 @@
   - Elle ne vaut qu'avec `zwilling:eskalation_1204` (G2) et `tagesbericht:netz`.
   - Fiche : `docs/schalter/zwilling-eskalation-verantwortung-1204.md`.
   - Une ligne ajoutée dans ETAT-CIBLE.md et une dans ETAT-CIBLE.json.
-- **Migration** : `20261204201400_netz_verantwortung.sql`. Inverse : `supabase/rollback/20261204201400_netz_verantwortung_inverse.sql`.
+- **Migration** : `20261204201320_netz_verantwortung.sql`. Inverse : `supabase/rollback/20261204201320_netz_verantwortung_inverse.sql`.
   - L'inverse refuse (55000) tant que la clé est AN, et tant que le moteur appelle encore `netz_verantwortung_empfaenger`.
   - Sinon, il rend `netz_eskalation_ketten()` au corps de 100050 à l'octet. Les tables restent. 0 DELETE.
 - **Ordre de pose** : après 20261204100050 (G2).
@@ -31,7 +32,7 @@
 - **Redéfinie** : `netz_eskalation_ketten()`.
   - Corps de départ : **20261204100050** (G2), à l'octet, plus UNE ligne « -- lot T17 ». Banc md5 vert.
   - Je ne redéfinis ni `netz_motor_ticken`, ni `netz_motor_ausfuehren`, ni `netz_zwilling_verlauf`.
-- **Manifeste** : bloc `ausstehend` 20261204201400, qui contient les 61 objets mesurés. `db-manifest vergleich` donne ensuite **0 écart**.
+- **Manifeste** : bloc `ausstehend` 20261204201320, qui contient les 61 objets mesurés. `db-manifest vergleich` donne ensuite **0 écart**.
 
 ## Contenu du lot
 1. **Fonction responsable PAR ABLAUF**, pour le palier « Leitung » (3) de l'escalade (analyse Verteilung §10). Pour une étape portée par la fonction F :
@@ -74,7 +75,7 @@
 - **Temps** : le passage du moteur dans le petit monde du banc reste sous 1 s (assertion). Je n'ai pas fait de mesure au volume réel.
 
 ## Dépendances d'allumage (dans l'ordre)
-1. Poser 20261204100050 (G2), puis 20261204201400.
+1. Poser 20261204100050 (G2), puis 20261204201320.
 2. **Les trois lignes « -- lot T17 » du moteur, À POSER PAR A5 / A14 / L'INTÉGRATEUR A1.** Leur texte exact est dans `src/lib/zwilling/__tests__/_verantwortung-motor.js` (`MOTOR_ZEILEN`) et dans la fiche §Motor.
    - `netz_motor_ticken` : 2 lignes, une APRÈS l'appel `netz_motor_empfaenger` de ⓕ, une AVANT la ligne `v_einheit` de ⓖ.
    - `netz_motor_ausfuehren` : 1 ligne, APRÈS l'appel `v_empf := public.netz_motor_empfaenger(...)`.
@@ -91,7 +92,8 @@
 1. À la LECTURE (moteur et jumeau), la liste blanche n'est pas rejugée, pour ne pas ajouter environ 0,4 s par tranche (G2 est déjà près de 1 s). Si la classe d'un Ablauf change après l'Übernehmen, la fonction reste réglée jusqu'au prochain geste de la Leitung. Elle ne fait que sonner.
 2. Un palier 3 rendu à la GF compte `cardinality` unités dans le plafond ⓖ (le moteur ne traite que le palier 4 comme une unité). Le jumeau fait pareil.
 3. Proposition Verteilung `audit_probe → qm` : qm n'y porte aucune étape. Elle n'est acceptée que si le juge classe `audit_probe` « frei ».
-4. Numéro de migration : la plage 201400–201490 imposée par le brief tombe sur la « minute 14 ». Le §1 dit « éviter les minutes %15 ∈ {0,1,14} ». Faut-il renuméroter ? Je n'ai pas renuméroté : la plage est celle du brief.
+4. Numéro de migration : TRANCHÉ par M10 (DECISIONS-M10-1204 pt 16). La migration est renumérotée 20261204201400 → **20261204201320**, avec son inverse, la fiche, ETAT-CIBLE, le manifeste et les bancs (commit 94a38ecda4). M3 doit confirmer ce numéro au GO.
+5. Liste blanche non rejugée à la lecture : ACCEPTÉ par M10 (pt 17 ; Übernehmen la rejuge à l'écriture). `audit_probe → qm` seulement si « frei » : OUI (pt 18).
 
 ## Incidents (à dire)
 - J'ai lancé une fois `pkill -f` sur MON propre banc en file, devenu inutile. C'est une commande interdite par le §1, je n'aurais pas dû. Je ne l'ai pas refait.
