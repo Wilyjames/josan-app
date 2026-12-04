@@ -63,3 +63,48 @@ migration 20261204200800 → clé `netz:signal_kanal_1204` AN → pg_cron `netz-
 
 ## Limites de lecture
 CONCEPT (5436 lignes) et ANFORDERUNGEN non lus en entier, seulement les sections ciblées (T6, motor, plafonds, Kanal).
+
+---
+
+## Porte visuelle, passe R2 §19 — M40-V6B (05.12, 23:30Z)
+
+**Branche `m10/a-t6b-1204` @5c42bad210** (base 4e1973552f, inchangée à mon arrivée ; un commit, auteur M40-V6B, merge jamais rebase). Présentation seulement, sous la clé AN `netz:signal_kanal_1204` ; aucune migration, aucun SQL, aucun calcul, aucune donnée, aucun texte métier changé.
+Essai à blanc `git merge-tree` dans l'int6 @`origin/m10/a-integration-6-1204` : **sans conflit**.
+
+### Ce qui change
+- `SignalKanalKarte.jsx` :
+  - (a) **libellés des signaux** (choix « Signal », phrase du récapitulatif, lignes de versions) : `GLOCKE_TEXT[typ].ereignis` pour `glocke:*` (netzVorschlaege.js:155), sinon `lesbarerName(typ)` (netzCockpit.js:130). **Voie D9** seulement si `lesbarerName` ne trouve rien de lisible (il rendrait « ein Ablauf ») : l'id reste tel quel, rien d'inventé, et l'option porte `data-kanal-roh`. La valeur envoyée au serveur reste l'id (`option value`).
+  - (b) **chevron** `LinienIcon name="chevron"` au bout du titre, tourné de 90° quand la carte est ouverte (même motif que NetzRegelTest / SignalReglerTeil dans l'int6).
+  - (c) **récapitulatif simulé** sur trois lignes (avant / → / après), à 390 comme à 1280 (une grille ; plus simple et plus lisible qu'un basculement selon la largeur, et le texte reste le même à l'octet).
+- `signalKanal.js` : `kanalVersionZeilen(antwort, wort = signalWort)`. Paramètre optionnel, et le défaut = hier (bancs purs inchangés).
+- `LinienIcon.jsx` (fichier partagé, pas du CSS commun) : ma base n'avait pas d'icône `chevron` (sans elle, `P[name] || P.cockpit` aurait dessiné l'icône cockpit). J'ai repris **à l'octet** le hunk de bb0816939a (M11, PROJEKT-FORMAT : `info`, `chevron`, `plus`), déjà présent dans l'int5 et l'int6. Le changement est donc identique des deux côtés : la refusion ne donne aucun conflit (vérifié). `info` et `plus` ne sont pas utilisés par ma carte.
+- Scène Chromium : le signal inventé `glocke:krank_gemeldet` (absent du catalogue) devient `glocke:au_eingegangen` (type réel du catalogue). La capture montre ainsi la source principale.
+- **Bancs durcis, aucune assertion affaiblie, aucune borne relevée** :
+  - Chromium : à chaque état, aucun id `sorte:typ` en clair dans la carte ; chevron LinienIcon présent (tracé `m9 6 6 6-6 6`, pas le repli cockpit) et tourné à l'ouverture ; liste « Signal » ouverte sans id brut, avec « AU-Bescheinigung eingegangen » et « Beleg Eingang » ; dans le récapitulatif, la flèche seule sur sa ligne.
+  - Carte : +2 tests (libellés GLOCKE_TEXT / lesbarerName / id brut marqué, versions sans id, chevron dans la source et dans LinienIcon).
+  - **Contre-épreuve** : le banc Chromium durci, lancé sur la carte de la base 4e1973552f, est **rouge** (id brut, pas de chevron, flèche, liste Signal). Sur la tête, il est vert.
+
+### Bancs (tête 5c42bad210, `--maxWorkers=1`, flock)
+| banc | UTC | Berlin |
+|---|---|---|
+| AUS md5 `-aus` **sur la base 4e1973552f AVANT tout changement** | 7/7 | 7/7 |
+| aus + karte + pur `netz-signal-kanal-1204` + `audit-knopf-ohne-grund` | 28/28 | 28/28 |
+| Chromium `-browser` (390/1280 × clair/sombre × zu/offen/simuliert, captures) | 1/1 | 1/1 |
+| voisins LinienIcon : fahrgemeinschaft-bereiche, projekte-bereiche | 9/9 | 9/9 |
+- AUS md5 sur la tête : vert, contre les empreintes de la base (le banc compare à la fixture BASIS, inchangée).
+- eslint des 6 fichiers touchés : 0. Build : 140 assets (MAX_ASSETS non touché). Aucun lookbehind, aucun nom, aucune paie.
+
+### Porte visuelle : avant / après
+Captures refaites : `travail/M10/captures-visuel-1204/t6b/{390px,1280px}-{hell,dunkel}-{zu,offen,simuliert}.png` (12). Elles remplacent celles de A14 ; les captures d'avant restent dans l'historique du bus (f91c3aebe4). Scène sous `.app-bg`, carte des clés de PROD + clé AN. Je les ai regardées : 390-hell-zu, 390-hell-simuliert, 390-dunkel-zu, 390-dunkel-offen, 1280-hell-zu, 1280-dunkel-simuliert.
+
+| Défaut (R2 §19) | Avant | Après | Capture |
+|---|---|---|---|
+| (a) ids techniques bruts | choix « Signal » en `ereignis:…`/`glocke:…` ; version « 1 · Übernommen · ereignis:beleg_eingang: … » | « AU-Bescheinigung eingegangen » (GLOCKE_TEXT), « Beleg Eingang », « Tuev Faellig » (lesbarerName) ; version « 1 · Übernommen · Beleg Eingang: wie alle Signale … » | 390px-dunkel-offen, 1280px-dunkel-simuliert (liste : banc Chromium) |
+| (b) aucun indice d'ouverture sur la carte repliée | cloche + titre seuls | chevron au trait à droite (›), tourné vers le bas une fois ouverte | 390px-hell-zu, 390px-dunkel-zu, 1280px-hell-zu, 390px-hell-simuliert |
+| (c) récapitulatif en un bloc gras de 4 lignes à 390 | « alle Signale: … 07:00 → Glocke sofort … » d'un seul tenant | avant / → / après, chacun sur sa ligne | 390px-hell-simuliert, 1280px-dunkel-simuliert |
+| débordement 390, cibles < 44 px, AA, ≤ 2 graisses, var(--jf), emoji | aucun défaut mesuré | toujours aucun (banc Chromium vert) | toutes |
+
+### Questions (à M40)
+1. **Signaux sans source de libellé** : `frist:*` et `ereignis:*`. Par `lesbarerName`, cela donne « Tuev Faellig » ou « Beleg Eingang » (sans umlaut, majuscule à chaque mot). `netzVorschlaege.js` a une table `EREIGNIS_TEXT` (faits D2), non exportée et hors de ma mission. Faut-il l'exporter et la prendre en second, avant `lesbarerName` ?
+2. **Libellés en double** : deux signaux de sortes différentes avec le même type (`frist:x` et `ereignis:x`) auraient le même libellé dans la liste. Le cas n'est pas rencontré. Je n'ai rien inventé pour les distinguer (préfixe de sorte ?).
+3. **Nit de R2 §19, hors passe** : la phrase « Erinnerungen an die Leitung … läuten immer » (texte métier, `KANAL_TEXT.annahme`) n'est pas touchée : un texte métier ne change pas dans cette passe. Il faudrait ajouter « nach der Ruhezeit ». À trancher par M10/M3. Même remarque pour `KANAL_TEXT.typ`, qui cite un id en exemple (message d'erreur rare).
