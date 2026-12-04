@@ -48,13 +48,13 @@ export function sollMaterialText(liste) {
 /** Les Mengen d'un Leistungsnachweis telles qu'on les tape (« 5,5 », « 1.150,5 »)
  *  → { mengen: { nr: nombre ≠ 0 }, ungueltig: [nr] }. Un champ vide ou « 0 »
  *  n'entre pas ; un champ rempli qui n'est pas un nombre se NOMME (il était
- *  jeté sans un mot). */
+ *  jeté sans un mot) ; un nombre négatif aussi (décimal ≥ 0). */
 export function lnMengenAusEingabe(eingabe) {
   const mengen = {}, ungueltig = [];
   for (const [nr, v] of Object.entries(eingabe || {})) {
     if (clean(v) === "") continue;
     const z = zahlAusDe(v);
-    if (z == null) ungueltig.push(nr);
+    if (z == null || z < 0) ungueltig.push(nr);   // M10-C5 D6b : une quantité LN est un décimal ≥ 0 (spec Erfassung K…AA)
     else if (z) mengen[nr] = z;
   }
   return { mengen, ungueltig };
