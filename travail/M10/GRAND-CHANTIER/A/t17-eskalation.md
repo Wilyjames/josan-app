@@ -1,6 +1,6 @@
 # Rapport A13 — t17-eskalation (LIVRÉ)
 
-**Branche** `m10/a-t17-eskalation-1204` @**2d8f4f00ef**, poussée. Rien n'est posé : c'est M3 qui pose.
+**Branche** `m10/a-t17-eskalation-1204` @**0a38d4d27a**, poussée. Rien n'est posé : c'est M3 qui pose.
 **Base** : 4138fecc75 = prod ecb654f141 + merge de origin/m10/zw-eskalation-1204 @70b43c430d (lot G2 ; contient l'ancien G1 via train13).
 **Commits** : signés M10-A13, sans attribution.
 - a54a9d8f62 : WIP de l'agent précédent.
@@ -11,6 +11,9 @@
 - ac8fac9fa1, 0c2c6debfb, 8ba32e1809, 857ccafce2 : porte visuelle (présentation de la carte, scène et banc Chromium).
 - 2d8f4f00ef : `netz_verantwortung_schalter()` lit les deux clés read_from par deux sous-requêtes séparées, combinées par `and`. C'est le rouge t12-etat-cible signalé par A16b : avec une seule expression, l'inventaire ne voyait qu'une clé. Même sémantique ; le banc t12 n'est pas touché.
   - Après la correction, sur ma branche seule, t12-etat-cible donne 26/27 en UTC et en Berlin. Le seul écart : `read_from|zwilling:eskalation_1204`, la clé de G2. Ma base n'a pas son entrée ETAT-CIBLE.json, mais a1b-g2-ablauf et integration-5/6 l'ont. Sur l'ordre de M10, je ne l'ajoute pas : la condition 7 de M3 veut un seul ajout, et il est déjà fait. Ce rouge est hérité, et attendu sur ma branche seule. A16c (intégration 6) fusionne ma tête et vérifie que t12 est vert. netz-verantwortung (12) et gleich (9) restent verts.
+- edf67546fb : S38 (décision 101, rouge audit-knopf-ohne-grund trouvé par A16c). Simulieren et Übernehmen portent un `title` de motif, seulement quand ils refusent. Les phrases sont déjà dans la carte : « Simuliere … », liste ou verlauf non lus, « Bitte warten … », T.motor, « Bitte erneut simulieren. », T.grund_fehlt. AUSNAHMEN reste vide. Le banc carte vérifie le motif (moteur sans lignes ; liste illisible). Il n'y a pas d'empreinte md5 AN de la carte ouverte : les empreintes AUS ne changent pas, car la carte n'est pas montée sous AUS.
+  - S38 en UTC et en Berlin : 16/17 (audit, carte et AUS md5). Ma carte n'a plus aucun bouton qui refuse sans motif. Les 3 refus restants sont hérités de la base, hors de mes fichiers : EskalationKetteTeil.jsx:214 et :238 (G2), NetzRegelTest.jsx:306 (lot R). **Hérités, hors lot** ; sur l'ordre de M10, je ne les corrige pas. G2 est confié à A1b (intégration 5). NetzRegelTest est vérifié par A16c (intégration 6, où V5 l'a retouché).
+- 0a38d4d27a : banc Chromium. Il fait une mise en route à froid avant les quatre tests et lance Chromium comme les bancs de la maison (--no-sandbox, --disable-dev-shm-usage). Le passage 5 avait cassé à 390 : « Page crashed » et délai à froid, sous une file chargée. Aucune borne relevée.
 
 ## Ce que j'ai repris
 - **Repris de l'agent précédent**, via son commit WIP a54a9d8f62 et sa note RELAIS-t17-eskalation.md. Je l'ai gardé entier et jugé juste :
@@ -56,7 +59,7 @@
    - Fichiers neufs : `zwillingEskalationVerantwortung.js`, `eskalationVerantwortung.js` (pur), `components/EskalationVerantwortungKarte.jsx`.
 4. **Jumeaux**, ancien et rapide, avec un seul code (`verantwortungVon`, `leitungZiel`) : destinataires, rôle, nombre, plafond par destinataire, cloches GF. Sans la marque `verlauf.eskalation["@verantwortung"]`, le jumeau est celui d'hier.
 
-## Bancs (tête 78e0c249ff, le code n'a pas changé depuis a6bac4a35c / 9b69f41abb)
+## Bancs (lignes 1 à 6 : tête 78e0c249ff ; les lignes suivantes sur les têtes indiquées)
 
 | banc | UTC | Berlin |
 |---|---|---|
@@ -67,6 +70,12 @@
 | voisins : netz-zwilling-gleichlauf-1201-pglite (OBLIGATOIRE), zwilling-eskalation-1204-gleich-pglite, netz-eskalation-1204-pglite, netz-regler-simulation | 62/62 | 62/62 |
 | légers : audit-schirm-rendu, netz-cockpit-1202-aus, schnell-ansicht, G2 aus et karte, schalter, + T17 carte et aus | 725/725 | 725/725 |
 
+| après 2d8f4f00ef : t12-etat-cible + netz-verantwortung + gleich | 26/27 | 26/27 |
+| après edf67546fb : audit-knopf-ohne-grund + carte + AUS md5 | 16/17 | 16/17 |
+| Chromium, porte visuelle et parcours, passage 6 sur 0a38d4d27a (390/1280 × clair/sombre) | 4/4 | 4/4 |
+
+- t12 : l'unique rouge est la clé G2 `zwilling:eskalation_1204`, **héritée, hors lot**. Son entrée est déjà ajoutée dans les intégrations 5 et 6.
+- S38 : les 3 rouges sont **hérités, hors lot** (G2 ×2, NetzRegelTest ×1).
 - **Build** : vert, 140 assets ; MAX_ASSETS non touché.
 - **db-manifest vergleich** : 0 écart.
 - **eslint** des fichiers du lot : 0 erreur.
@@ -79,7 +88,7 @@
 
 ## Porte visuelle (règle de la propriétaire, 04.12)
 Écran neuf : la carte « Eskalation: Kette und verantwortliche Funktion » du Cockpit. Clés AN, sous la carte des clés d'en-tête de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf), données inventées.
-- **Captures** (390 et 1280, clair et sombre ; états : repliée, ouverte, simulée, übernommen, Eskalationskette) : `/home/user/rapports/A/captures-visuel-1204/t17-eskalation/`. Je ne les ai pas écrites sur le bus : le brief interdit d'y travailler. À porter par M10 dans `travail/M10/captures-visuel-1204/t17-eskalation/`.
+- **Captures**, 20 PNG du passage 6 (390 et 1280, clair et sombre ; états : repliée, ouverte, simulée, übernommen, Eskalationskette) : `/home/user/rapports/A/captures-visuel-1204/t17-eskalation/`. Je ne les ai pas écrites sur le bus : le brief interdit d'y travailler. À porter par M10 dans `travail/M10/captures-visuel-1204/t17-eskalation/`.
 - **Banc Chromium** `src/modules/tagesbericht/__tests__/zwilling-verantwortung-1204-browser.test.js`, scène `__tests__/browser/zwilling-verantwortung.{html,jsx}`. À chaque état, il vérifie :
   - aucun débordement horizontal, ni de la page ni de la carte ;
   - au plus 2 graisses dans la carte ;
