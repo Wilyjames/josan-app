@@ -175,3 +175,18 @@ describe("D-C2-4 (C2) : PREUVE SQL seulement (aucune correction : choix de M3, d
     expect(insert).toEqual([{ projekt_key: PL.id }]);
   });
 });
+
+describe("D-C2-1 (décision M10 pt 56, ln:nummer_geburt_rolle_1204) : le numéro tiré au serveur à la naissance chez l'Einsatzleitung", () => {
+  const ziehen = (wer) => w.alsKonto(wer, () => w.q("select public.ln_nummer_ziehen($1, 2026) n", [PF.id]));
+  it("AUS : comme hier — l'Einsatzleitung reçoit 42501, la Leitung tire", async () => {
+    expect(await ziehen("einsatzleiter")).toBe("42501");
+    expect((await ziehen("chefin"))[0].n).toBeGreaterThan(0);
+  });
+  it("AN : l'Einsatzleitung (qui écrit les documents) tire le numéro suivant et l'inscrit au journal ; la règle du projet (lettre) reste", async () => {
+    await schalten({ "ln:nummer_geburt_rolle_1204": "an" });
+    const a = await ziehen("einsatzleiter");
+    expect(Array.isArray(a) && a[0].n > 0).toBe(true);
+    expect(await w.alsKonto("einsatzleiter", () => w.q("select public.ln_nummer_zuordnen($1, 2026, $2, 'dok-erf-el-1') ok", [PF.id, a[0].n]))).toEqual([{ ok: true }]);
+    expect(await w.alsKonto("einsatzleiter", () => w.q("select public.ln_nummer_ziehen($1, 2026) n", [PM.id]))).toBe("P0002");   // sans lettre : non
+  });
+});
