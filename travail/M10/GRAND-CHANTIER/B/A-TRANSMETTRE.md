@@ -1,0 +1,3 @@
+# Défauts à transmettre (une ligne par défaut)
+- B5 → B4 (Rechte) : src/lib/rechte.js:218-223 rtKanalAuf — « rechte_rt » .subscribe() sans lecteur de statut (refus muet, famille n°342) et aucune relecture au retour du canal : un droit changé pendant le trou n est appliqué qu au rechargement. Patch proposé et détail : B/echtzeit-nav.md ligne 3.
+- B5 → M3 : src/main.jsx:137-140 — pagehide (once) coupe reg.update() aussi à l entrée au bfcache ; PWA restaurée = plus de vérification du worker (rattrapé par la Versionswache). Non prouvé dynamiquement, non corrigé. Détail : B/echtzeit-nav.md ligne 4.
