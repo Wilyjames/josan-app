@@ -19,7 +19,8 @@
 //  ①–④ et ⑥ tournent sous la carte de PROD ; ⑤ hors bande (sa barre n'existe que là).
 //   ⑧ (tour 2) Archiv › Postfach, 1280, carte de PROD : TÉMOIN — par carte, les MÊMES boutons (ancre, libellé, désactivé, title)
 //      que sur 06114eb323 (fixtures/postfach-06114eb323.json, relevée par ce même code : M13_ZEUGE_SCHREIBEN=<fichier>) ;
-//      la rangée d'actions montre le premier bouton ACTIF de l'ordre d'hier, les autres suivent dans leur ordre ; une rangée
+//      la rangée d'actions montre le premier bouton ACTIF de l'ordre d'hier puis la Zuordnung (hotfix : jamais derrière « … »),
+//      les autres suivent dans leur ordre ; une rangée
 //      de puces essentielles (≤ 3) ; aucun emoji de source (🦺 👷 🗂 ✍) ; pas de carte dans la carte (.lnp sans cadre).
 //   ⑨ (tour 2) Zu prüfen, Fehlend, RE setzen, Rechnungen, Archiv, 1280 sombre : chaque tuile de titre (.sec-n) est une icône au
 //      trait (svg, aucun nombre ni texte) ; aucun titre de section (.sec-t) en MAJUSCULES ; les compteurs des sous-onglets
@@ -261,7 +262,7 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
     }, 300000);
   }
 
-  it("⑧ Archiv › Postfach, 1280 : mêmes boutons qu'hier, une action visible (la première active), puces essentielles, sans cadre double", async () => {
+  it("⑧ Archiv › Postfach, 1280 : mêmes boutons qu'hier, visibles la première action active et la Zuordnung, puces essentielles, sans cadre double", async () => {
     const { ctx, page } = await ln(1280, false, ["^Archiv"]);
     await page.waitForSelector(".lnp-zeile", { timeout: 60000 });
     // la liste arrive par morceaux : on lit quand le nombre de cartes n'a plus bougé depuis 2 s (sous charge, la 8e venait après)
@@ -295,10 +296,12 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
     expect(r.rahmen[0], "pas de carte dans la carte : .lnp sans bordure").toBe("0px");
     r.karten.forEach((k, i) => {
       const b = basis[i], erst = b.akt.find((x) => / \| an \| /.test(x));
-      const soll = erst ? [erst, ...b.akt.filter((x) => x !== erst)] : b.akt;
-      expect(k.akt, `${k.titel} : la première action active d'abord, les autres dans leur ordre`).toEqual(soll);
+      // HOTFIX Zuordnung (M3 16:48Z) : la Zuordnung n'est jamais derrière « … » — visible juste après la première action active
+      const zu = b.akt.filter((x) => x !== erst && x.startsWith("ln-postfach.zuordnen |"));
+      const soll = [...(erst ? [erst] : []), ...zu, ...b.akt.filter((x) => x !== erst && !zu.includes(x))];
+      expect(k.akt, `${k.titel} : la première action active d'abord, puis la Zuordnung, les autres dans leur ordre`).toEqual(soll);
       expect(k.sonst, `${k.titel} : les autres boutons de la carte`).toEqual(b.sonst);
-      expect(k.sichtbar, `${k.titel} : une seule action visible`).toEqual(erst ? [erst] : []);
+      expect(k.sichtbar, `${k.titel} : visibles = la première action active et la Zuordnung`).toEqual([...(erst ? [erst] : []), ...zu]);
       expect(k.kern, `${k.titel} : une rangée de puces essentielles`).toBeGreaterThan(0);
       expect(k.kern).toBeLessThanOrEqual(3);
       expect(k.emoji, `${k.titel} : emoji de source`).toBe(false);

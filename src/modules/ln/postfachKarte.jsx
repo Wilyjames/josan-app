@@ -28,10 +28,13 @@ export function aktZeile(fragment) {
   const knoepfe = kinder.filter((k) => k && k.type === "button");
   const sonst = kinder.filter((k) => !(k && k.type === "button"));
   const erst = knoepfe.find((k) => !k.props.disabled) || null;
-  const weitere = knoepfe.filter((k) => k !== erst);
+  // HOTFIX Zuordnung (M3 16:48Z) : un geste de Zuordnung n'est jamais replié — il reste visible à côté de la première action.
+  const zu = knoepfe.filter((k) => k !== erst && k.props["data-anker"] === "ln-postfach.zuordnen");
+  const weitere = knoepfe.filter((k) => k !== erst && !zu.includes(k));
   return (<>
     <div className="lnp-akt">
       {erst}
+      {zu}
       {weitere.length > 0 &&
         <details className="lnp-weitere">
           <summary className="btn-ghost lnp-weitere-s" aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")}>…</summary>
