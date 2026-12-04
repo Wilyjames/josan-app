@@ -16,7 +16,7 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import { useVorratRuhe, ruheMeldungen } from "../../tagesbericht/vorratRuhe.js";
-import { waechterUhrLesen } from "../../notifications/waechterUhr.js"; import { materialRueckgabeServerSchalterAn, materialRueckgabeServerFuehrt } from "../rueckgabeServer.js";   // vague 3 F2 (30.11, C14) : la passation au serveur
+import { waechterUhrLesen } from "../../notifications/waechterUhr.js"; import { materialRueckgabeServerSchalterAn, materialRueckgabeServerFuehrt } from "../rueckgabeServer.js"; import { materialBestandServerSchalterAn, materialBestandServerFuehrt } from "../bestandServer.js";   // M10 T4b (04.12) : le Mindestbestand au serveur sous sa clé (AUS : hier)   // vague 3 F2 (30.11, C14) : la passation au serveur
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   const mat = useMaterial(); const ruhe = useVorratRuhe();   /* C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : RUHE_LEER, mêmes objets) */
@@ -141,8 +141,8 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // celle-ci : on ne pose jamais un radar sur un magasin pas encore lu.
       // Vague 3 F2 (C14) : quand le serveur mène « Rückgabe fällig », la sentinelle n'émet ni ne retire CETTE
       // famille (ni les cloches :ma ni :dispo) ; les trois autres restent ici. Clé AUS : la question n'est pas posée.
-      const server = materialRueckgabeServerSchalterAn() && materialRueckgabeServerFuehrt(await waechterUhrLesen());
-      const lot = [...notifs, ...bestandNotifs].slice(server ? notifs.length : 0);
+      const server = materialRueckgabeServerSchalterAn() && materialRueckgabeServerFuehrt(await waechterUhrLesen()); const bestandServer = materialBestandServerSchalterAn() && materialBestandServerFuehrt(await waechterUhrLesen());   // M10 T4b : clé AUS → faux, aucune lecture
+      const lot = [...notifs, ...bestandNotifs].slice(server ? notifs.length : 0); if (bestandServer) lot.splice(lot.length - bestandNotifs.length, bestandNotifs.length);   // M10 T4b : le serveur mène → ni émission (AUS : la ligne d'hier, rien de retiré)
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa
@@ -164,7 +164,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       const posee = await notificationsRepository.meldungenVomTyp(["material_ausgegeben"]);
       const weg = hinfaelligeUebernommenIds(posee, uebernommenSoll, traegerMitBestand);
       if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
-      await notificationsRepository.raeumeAuf({ praefix: BESTAND_NIEDRIG_PRAEFIX,
+      if (!bestandServer) await notificationsRepository.raeumeAuf({ praefix: BESTAND_NIEDRIG_PRAEFIX,   // M10 T4b : … ni retrait (le serveur retire)
         typen: ["material_bestand_niedrig"], sollIds: bestandSoll });
       // n°269 — 3ᵉ occurrence du même motif, celle que le balayage du n°268
       // avait laissée : « Material geplant — bitte Status & Bestand pflegen »

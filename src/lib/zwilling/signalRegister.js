@@ -35,8 +35,28 @@ export const REGEL_FAMILIE = Object.freeze({ FILE: "file", SCHALTER: "schalter",
  */
 export const ROUTING_STAND = Object.freeze(["zugeordnet", "ohne_aufgabe", "ohne_funktion", "paie"]);
 
-/** Le registre : un signal par type, dans l'ordre de la file. */
-export function signalRegister() {
+// ------------------------------------------------------------
+//  M10 lot T5 (04.12) · LES SIGNAUX NÉS AU SERVEUR (hier : aucun). La fin du Schutz ADAC et la fin d'une location
+//  n'ont AUCUNE règle dans la file : ils naissent d'un tick serveur (20261204200120, 20261204200130), chacun sous SA clé.
+//  Ils entrent au registre APRÈS ceux de la file, et seulement clé AN (`signalRegister({ server })`, { <clé>: true }) :
+//  sans argument, le registre d'hier, octet pour octet (netzKern.gen.json inchangé). Routés vers la fonction qui porte
+//  déjà la tâche (VORRAT_STANDARD) ; le Mindestbestand (T4b) y est déjà : bestand_niedrig → material_logistik.
+// ------------------------------------------------------------
+export const SERVER_FAMILIE = "server";
+export const SERVER_SIGNALE_1204 = Object.freeze([
+  Object.freeze({ typ: "adac_laeuft_ab", schalter: "fuhrpark:adac_frist_1204", funktion_id: "lager_fuhrpark",
+    aufgabe: "Fuhrpark — Anmeldung, TÜV, Wartung", besitzer: "fuhrpark", schwere: "orange", ziel: "fzadac",
+    quellen: Object.freeze(["fuhrpark_adac_ticken", "tagesbericht_netz_ereignisse_fuhrpark"]) }),
+  Object.freeze({ typ: "miete_ende", schalter: "material:miete_ende_server_1204", funktion_id: "material_logistik",
+    aufgabe: "Ausgabe & Rücknahme Baustellen", besitzer: "material", schwere: "orange", ziel: "material",
+    quellen: Object.freeze(["material_miete_ende_ticken", "tagesbericht_netz_ereignisse_material"]) }),
+]);
+/** Les canaux de ces signaux (propositions Q-S, comme KANAL_VORSCHLAEGE) : la Glocke du tick serveur. */
+export const KANAL_SERVER_1204 = Object.freeze({ "glocke:fz_adac": "adac_laeuft_ab", "glocke:mat_miete_ende": "miete_ende" });
+
+/** Le registre : un signal par type, dans l'ordre de la file. M10 (04.12) : `server` = { <clé>: true } ajoute à la fin
+ *  les signaux serveur dont la clé est AN (hier : la file seule). */
+export function signalRegister({ server = null } = {}) {
   const regeln = [
     ...ENTSCHEIDUNG_REGELN.map((r) => [r, REGEL_FAMILIE.FILE]),
     ...SCHALTER_REGELN.map((r) => [r, REGEL_FAMILIE.SCHALTER]),
@@ -62,6 +82,15 @@ export function signalRegister() {
       quellen: Object.freeze([...(Array.isArray(r.quellen) ? r.quellen : [])]),
     }));
   }
+  if (server && typeof server === "object") {
+    for (const z of SERVER_SIGNALE_1204) {
+      if (server[z.schalter] !== true || gesehen.has(z.typ)) continue;
+      gesehen.add(z.typ);
+      out.push(Object.freeze({ typ: z.typ, familie: SERVER_FAMILIE, stand: z.aufgabe ? "zugeordnet" : "ohne_aufgabe",
+        funktion_id: z.funktion_id, aufgabe: z.aufgabe || null, besitzerRolle: z.besitzer, schwere: z.schwere, ziel: z.ziel,
+        quellen: z.quellen }));
+    }
+  }
   return Object.freeze(out);
 }
 
@@ -74,8 +103,8 @@ export function signalVon(typ) {
  * Les règles pour le réseau (`netzBauen({ signalRegeln })`) : seuls les signaux ROUTÉS, jamais la paie.
  * C'est la même forme que `SIGNAL_VORSCHLAEGE` (typ, funktion_id, aufgabe), dérivée du registre.
  */
-export function netzSignalRegeln() {
-  return signalRegister().filter((s) => s.funktion_id).map((s) => ({ typ: s.typ, funktion_id: s.funktion_id, aufgabe: s.aufgabe, quelle: s.familie }));
+export function netzSignalRegeln({ server = null } = {}) {   // M10 (04.12) : `server` comme signalRegister (hier : sans argument)
+  return signalRegister({ server }).filter((s) => s.funktion_id).map((s) => ({ typ: s.typ, funktion_id: s.funktion_id, aufgabe: s.aufgabe, quelle: s.familie }));
 }
 
 /**
