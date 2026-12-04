@@ -19,7 +19,7 @@ import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js"; import { trackerAn, vertragZusammenfuehren } from "../trackerEinstellungen.js"; import TrackerParameter from "./TrackerParameter.jsx"; import TrackerLv from "./TrackerLv.jsx";   // T51 W6
 import { laufenderLosNachtragFrisch } from "../lvNachtragTuer.js";
 import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import TrackerAntrag from "./TrackerAntrag.jsx"; import { trackerStand, trackerParam } from "../trackerDaten.js"; import { alarmZentrale } from "../alarmZentrale.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
-import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
+import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js"; import { lvSummeKopf } from "../trackerSchalter1204.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx";   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
@@ -230,6 +230,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
     } catch (e) { melde(String((e && e.message) || e), "err"); }
   };
   const v = projekt.vertrag || {};
+  const kopf = an ? lvSummeKopf(tStand) : null;   // M10-C5 C4-D2b (clé projekte:lv_summe_tracker_1204, AUS = hier)
   return (
     <section className="sec" data-testid="lv-lose">
       <div className="sec-h"><span className="sec-t">{tt("LV & Lose")}</span>
@@ -237,7 +238,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
       </div>
       <div className="sec-b">
         {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
-        {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(stand.nachAbrechnung)} / {euro(stand.soll)} · {tt("Rest")} {euro(stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
+        {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(kopf ? kopf.nach : stand.nachAbrechnung)} / {euro(kopf ? kopf.soll : stand.soll)} · {tt("Rest")} {euro(kopf ? kopf.rest : stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
         {an && stand && (
           <div className="trk-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Tracker")} data-testid="trk-reiter">
