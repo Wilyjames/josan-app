@@ -88,7 +88,7 @@ const zustaende = (l, teil) => Object.fromEntries(l.liste[teil].map((x) => [x.id
 const anwendbar = (l) => ["schritte", "aufgaben", "vertretungen", "abteilungen"].flatMap((t) => l.liste[t].filter((x) => x.zustand === "anwendbar").map((x) => x.id));
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204201980_netz_verteilung_paie_vorsicht.sql"] });   // M10-A16b (04.12) intégration 6 : le lot tel que livré, sans la prudence paie de la décision M10 71 (jugée par a16b-verteilung-paie-vorsicht-1204-pglite) (hier : weltAufbauen())
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:auftrag": "an", "tagesbericht:netz": "an",
     "netz:motor_1201": "an", "netz:steuerung_1201": "an", "netz:schutz_erweitert_1202": "an" });
   const fids = [...new Set(Object.values(FX.modelle).flat().map((s) => s.funktion_id).concat(FX.liste.vertretungen.map((v) => v.funktion_id)))];

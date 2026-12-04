@@ -3310,6 +3310,9 @@
     "20261204201970": [
       "koerper:netz_motor_stufe_setzen(p_art text, p_element text, p_aktion text, p_stufe integer, p_grund text)"
     ],
+    "20261204201980": [
+      "koerper:netz_verteilung_zustand()"
+    ],
     "20261204200500": [
       "constraint:netz_verteilung_versionen.netz_verteilung_versionen_art_check",
       "constraint:netz_verteilung_versionen.netz_verteilung_versionen_auswahl_check",
