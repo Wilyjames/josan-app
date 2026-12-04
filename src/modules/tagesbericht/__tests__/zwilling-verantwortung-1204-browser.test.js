@@ -59,7 +59,9 @@ const messenJetzt = (page) => page.$eval(K, (k) => {
       if (a !== null && b !== null) { const r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); if (r < 4.5) kontrast.push(`${e.tagName}:${r.toFixed(2)}:${e.textContent.trim().slice(0, 30)}`); }
       if (!e.closest("[data-kette]") && /\p{Extended_Pictographic}/u.test([...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(""))) emoji.push(e.textContent.trim().slice(0, 30));
     }
-    if ((e.tagName === "BUTTON" || e.tagName === "SELECT" || e.tagName === "INPUT") && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 44) klein.push(e.tagName);
+    // une case à cocher se touche par son libellé (le label entier est la cible) : on mesure le label
+    const ziel = e.tagName === "INPUT" && (e.type === "checkbox" || e.type === "radio") && e.closest("label") ? e.closest("label") : e;
+    if ((e.tagName === "BUTTON" || e.tagName === "SELECT" || e.tagName === "INPUT") && ziel.getBoundingClientRect().height > 0 && ziel.getBoundingClientRect().height < 44) klein.push(e.tagName);
   }
   const r = k.getBoundingClientRect();
   return { gewichte: [...gewichte].sort(), kontrast, klein, emoji, ueberKarte: k.scrollWidth - k.clientWidth, rechts: r.right,
