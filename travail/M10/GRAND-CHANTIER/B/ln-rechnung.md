@@ -25,7 +25,7 @@ Trois relectures du code (une par circuit), puis chaque candidat rejoué par moi
 
 ## Bancs (tête @0778825ac8)
 - 10 bancs neufs `b2-*` + `lauf4/kontrollen` : **UTC 37/37 · Berlin 37/37**.
-- Bancs voisins rejoués après chaque correctif (UTC et Berlin) : LN haken 53 fichiers / 829 · Tankbeleg-Datei 17 / 303 · réclamation 24 / 596 · jour de facture 48 / 733 · erloesSchicht 6 / 88 · belegStellvertretend 21 / 837 · Rechnungen 63 / 1 099.
+- Bancs voisins rejoués après chaque correctif (UTC et Berlin) : LN haken 48 puis 53 fichiers · Tankbeleg-Datei 17 / 303 · réclamation 24 fichiers · jour de facture 48 / 733 · erloesSchicht 6 / 88 · belegStellvertretend 21 / 837 · Rechnungen 62–63 fichiers / ≈1 099.
 - Grand banc dates/argent/Rechnung (1 275 fichiers, 17 098 tests, pendant les correctifs) : UTC 16 875 verts / Berlin 17 050 verts. Seuls rouges, tous expliqués : `lauf4/kontrollen` ①⑦ (lignes décalées, corrigé @4ada363874, revérifié vert) ; `lauf4/banc-befunde` et `banc-spielen` sous UTC (ils exigent TZ=Europe/Berlin, rouges aussi sur la prod nue) ; `parcours-015/tl-antraege-schirm` (exige son lanceur, rouge sur la prod nue) ; `p057`, `harmonie-sombre` (verts seuls : charge).
 - PRÉEXISTANTS sur la prod nue (Berlin), hors B2 : `lauf4/liens` ⑦, `lauf4/register-spalten` ⑦, `lauf4/waechter-bank-parameter-an-toren` ①.
 
