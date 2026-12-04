@@ -129,7 +129,7 @@ const lesen = async ({ basis = false } = {}) => ({
 });
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204200310_netz_kunde_stufe3.sql", "20261204200320_netz_stufe3_vorschlag.sql"] });   // M10-A16c (04.12, décision M10 108) : le monde du lot — 200310 (T14) repose netz_motor_stufe après 200000, et 200320 l'appelle ; l'inverse de ce lot refuse désormais 55000 tant que ces lignes de l'intégration 6 sont là (prouvé par a16c-inverse-gardes-1204-pglite) (hier : toutes les migrations)
   vol = await netzVolumen(db);
   await schalter(KEYS);
   const funktionen = [...new Set(PROD.flatMap((a) => PSCHRITTE(a).map((x) => x.funktion_id)))];
