@@ -2585,6 +2585,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:rejeu_reglage_1203",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-rejeu-reglage-1203.md",
+   "migration": "20261203100000_netz_reglage.sql",
+   "bemerkung": "03.12 (M10, lot R « Tester un réglage avant de l'appliquer ») : AUS (clé absente) = netz_reglage_versionen / netz_reglage_anwenden / netz_reglage_zurueck répondent 55000 avant toute lecture, rien n'écrit ; le Cockpit ne monte pas la carte, personne n'écoute les brouillons (zwillingEntwurf.js : entwurfOeffnen rend false). AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) : la carte « Einstellung testen » rejoue au clic les 4 dernières semaines (netz_zwilling_verlauf, lecture seule, 0 appel) ; « Übernehmen » d'une Frist / d'un Träger écrit le modèle par tagesbericht_ablauf_schreiben (version + 1, PT409) et une version dans netz_reglage_versionen (simulation exigée : 55000) ; « Zurücksetzen » en un clic = nouvelle version ; Stufe / Eskalation passent par la Steuerung (règles d'hier). Paie ≤ 1. Clé client jumelle : la même (rejeuReglageDienst.js, zwillingRejeuReglageAn). Inverse : refuse 55000 sous la clé ou s'il reste des versions ; retire les 8 fonctions, la table reste. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,
