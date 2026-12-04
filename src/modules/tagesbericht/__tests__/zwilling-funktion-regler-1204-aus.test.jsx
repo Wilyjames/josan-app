@@ -1,0 +1,63 @@
+// ============================================================
+//  ZWILLING · « Funktion einstellen » (lot T7, M10-A8 04.12) — AUS À L'OCTET (rendu serveur, calculs purs d'hier).
+//  Les empreintes md5 ont été prises sur la base 0f97a0f99a (prod ecb654f141 + lot T9 @88189d7445), AVANT tout changement du lot,
+//  avec le MÊME fichier _funktion-regler-aus.js (fixtures/zwilling-funktion-regler-1204-aus.json ; FUNKTION_REGLER_FIXTURE_SCHREIBEN=1
+//  la réécrit — sur la base seulement) :
+//   · l'onglet Abläufe de la Leitung : Cockpit seul, + Steuerung (carte « Was wäre » montée), + T9, + toutes les clés du jumeau ; sans Cockpit ;
+//   · « rein » : tout ce que rendent les calculs d'hier (wasWaere.js, simuliereSignal) sur les 48 Abläufe de la prod.
+//  Sous la clé zwilling:funktion_regler_1204 absente, « aus », « AN », « true », « » ; « an » sans tagesbericht:netz ; « an » sans
+//  le droit de la Steuerung. AN : le seul ajout est la carte du lot, FERMÉE (rien n'est lu ni calculé). DONNÉES INVENTÉES.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect } from "vitest";
+import { FAELLE, md5, REGLER_SCHLUESSEL } from "./_funktion-regler-aus.js";
+
+const DATEI = path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-funktion-regler-1204-aus.json");
+const NAMEN = ["cockpit", "cockpit_steuerung", "cockpit_t9", "cockpit_alles", "tab", "rein"];
+if (process.env.FUNKTION_REGLER_FIXTURE_SCHREIBEN === "1") {
+  const m = {}; const l = {};
+  for (const n of NAMEN) { const t = FAELLE[n]({}); m[n] = md5(t); l[n] = t.length; }
+  fs.writeFileSync(DATEI, JSON.stringify({ basis: "0f97a0f99a", schluessel: REGLER_SCHLUESSEL, md5: m, laenge: l }, null, 1) + "\n");
+}
+const BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8"));
+const AUS = [undefined, "aus", "AN", "true", ""];
+const mit = (w) => (w === undefined ? {} : { [REGLER_SCHLUESSEL]: w });
+const SSR = NAMEN.filter((n) => n !== "rein");
+
+describe("lot T7 — AUS à l'octet (rendu serveur, calculs purs)", () => {
+  it("la base et les cas", () => {
+    expect(BASIS.basis).toBe("0f97a0f99a");
+    expect(BASIS.schluessel).toBe(REGLER_SCHLUESSEL);
+    expect(Object.keys(BASIS.md5)).toEqual(NAMEN);
+  });
+  it("onglet Leitung (5 formes du Cockpit) : les md5 de la base sous toutes les formes d'AUS", () => {
+    for (const w of AUS) for (const n of SSR) expect(md5(FAELLE[n](mit(w))), `${n} ${w}`).toBe(BASIS.md5[n]);
+  });
+  it("« an » sans tagesbericht:netz, sans le droit de la Steuerung, sans « Was wäre » : rien ne change", () => {
+    for (const n of SSR) expect(FAELLE[n]({ [REGLER_SCHLUESSEL]: "an", "tagesbericht:netz": "aus" }), n).toBe(FAELLE[n]({ "tagesbericht:netz": "aus" }));
+    const ohneSteuerung = { "zwilling:steuerung_1201": "aus" };
+    for (const n of ["cockpit", "cockpit_t9", "cockpit_alles"]) expect(FAELLE[n]({ ...ohneSteuerung, [REGLER_SCHLUESSEL]: "an" }), `${n} sans Steuerung`).toBe(FAELLE[n](ohneSteuerung));
+    const ohneWasWaere = { "zwilling:was_waere_1203": "aus" };
+    for (const n of ["cockpit", "cockpit_t9", "cockpit_alles"]) expect(FAELLE[n]({ ...ohneWasWaere, [REGLER_SCHLUESSEL]: "an" }), `${n} sans Was wäre`).toBe(FAELLE[n](ohneWasWaere));
+    expect(md5(FAELLE.tab({ [REGLER_SCHLUESSEL]: "an" })), "sans Cockpit").toBe(BASIS.md5.tab);
+  });
+  it("les calculs d'hier (wasWaere.js, simuliereSignal) : le md5 de la base", () => {
+    const t = FAELLE.rein();
+    expect(t.length).toBe(BASIS.laenge.rein);
+    expect(md5(t)).toBe(BASIS.md5.rein);
+  });
+  it("AN (avec la Steuerung) : le seul ajout est la carte du lot, fermée — rien n'est lu ni calculé", () => {
+    for (const n of ["cockpit_steuerung", "cockpit_t9", "cockpit_alles"]) {
+      const h = FAELLE[n]({ [REGLER_SCHLUESSEL]: "an" });
+      expect(md5(h), n).not.toBe(BASIS.md5[n]);
+      expect(h).toContain('data-cockpit="funktion-regler"');
+      expect(h).not.toMatch(/data-fregler-ergebnis|data-fregler-form|data-fregler-liest/);
+      const a = h.lastIndexOf("<div", h.indexOf('data-cockpit="funktion-regler"'));
+      const ende = h.indexOf("<!--/fregler-->", a);
+      expect(ende, `${n} : la marque de fin de la carte`).toBeGreaterThan(a);
+      expect(md5(h.slice(0, a) + h.slice(ende + "<!--/fregler-->".length)), `${n} sans la carte`).toBe(BASIS.md5[n]);
+    }
+  });
+});
