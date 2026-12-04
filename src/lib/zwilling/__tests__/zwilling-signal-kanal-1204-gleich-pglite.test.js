@@ -86,46 +86,53 @@ describe("gleichlauf Kanal und Ruhezeiten : jumeau = moteur", () => {
     expect(n).toBe(2 * 4 * 6 * 3);
   }, 600_000);
 
-  it("③ un passage du moteur au volume, clé AN : pour chaque geste qui sonne tenté, le sort prédit par le jumeau = le sort réel", async () => {
-    await imTx(async () => {
-      await schalter({ [CLE]: "an" });
-      const h = (await eins("select extract(hour from (now() at time zone 'Europe/Berlin'))::int h")).h;
-      const typen = (await q(`select quelle s, count(*)::int n from public.tagesbericht_netz_vorschlaege where stand = 'offen' and tun = 'starten'
-        and quelle like 'glocke:glocke_typ_%' group by 1 order by 2 desc, 1 limit 3`)).map((x) => x.s);
-      await setze([{ signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: h, ruhe_bis: (h + 2) % 24 },
-        ...(typen[0] ? [{ signal: typen[0], kanal: "digest", ruhe: "standard", ruhe_von: null, ruhe_bis: null }] : []),
-        ...(typen[1] ? [{ signal: typen[1], kanal: "still", ruhe: "standard", ruhe_von: null, ruhe_bis: null }] : []),
-        ...(typen[2] ? [{ signal: typen[2], kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null }] : []),
-        { signal: "glocke:typ_vor", kanal: "standard", ruhe: "keine", ruhe_von: null, ruhe_bis: null }]);
-      await q("update public.netz_signal_kanal_uhr set letzter_lauf = now() where id = 1");
-      const k = await kanaele();
-      const vor = new Map((await q("select id, zustand, faellig_ab from public.netz_motor_aktionen")).map((a) => [a.id, a]));
-      await q("select public.netz_motor_ticken()");
-      const T = Date.parse((await eins("select to_jsonb(now()) t")).t);
-      const nach = await q(`select a.id, a.aktion, a.signal, a.zustand, a.faellig_ab, a.erledigt_am = now() jetzt, a.erledigt_von,
-        (select z.kanal from public.netz_signal_kanal_zustellung z where z.aktion_id = a.id limit 1) zk,
-        (select count(*)::int from public.notifications n where n.quelle_id = 'netz:motor:' || a.id::text) gl
-        from public.netz_motor_aktionen a where a.aktion in ('starten', 'weitergeben', 'erinnern')`);
-      const sorte = { glocke: 0, warten: 0, digest: 0, still: 0 };
-      for (const a of nach) {
-        const v = vor.get(a.id);
-        const gewartet = a.zustand === "wartet" && a.faellig_ab && Date.parse(a.faellig_ab) > T && Date.parse(a.faellig_ab) - T <= 3 * 3_600_000
-          && (!v || !v.faellig_ab || Date.parse(v.faellig_ab) <= T);   // reporté par ce passage (fenêtre ≤ 2 h ; jamais l'Einspruch de 24 h)
-        const geklingelt = a.jetzt && a.erledigt_von === "motor" && a.zustand === "ausgefuehrt";
-        if (!gewartet && !geklingelt) continue;
-        const p = kanalGeste(k, a.signal, T, { digestBereit: true });
-        if (gewartet) {
-          expect({ id: a.id, kanal: p.kanal, bis: p.bis }).toEqual({ id: a.id, kanal: "glocke", bis: Date.parse(a.faellig_ab) });
-          sorte.warten += 1;
-        } else {
-          const real = a.zk ? a.zk : a.gl > 0 ? "glocke" : "?";
-          expect({ id: a.id, kanal: p.kanal, bis: p.bis }).toEqual({ id: a.id, kanal: real, bis: null });
-          sorte[real] += 1;
+  it("③ des passages du moteur au volume, clé AN : pour chaque geste qui sonne tenté, le sort prédit par le jumeau = le sort réel", async () => {
+    const h = (await eins("select extract(hour from (now() at time zone 'Europe/Berlin'))::int h")).h;
+    const typen = (await q(`select distinct signal s from public.netz_motor_aktionen where zustand = 'wartet' and faellig_ab <= now()
+      and aktion in ('starten', 'weitergeben', 'erinnern') and signal is not null and signal !~ '[0-9a-f]{8}-' order by 1`)).map((x) => x.s);
+    const typ = (k, extra = {}) => typen.map((s) => ({ signal: s, kanal: k, ruhe: "standard", ruhe_von: null, ruhe_bis: null, ...extra }));
+    const STERN = (o) => ({ signal: "*", ruhe_von: null, ruhe_bis: null, ...o });
+    const lagen = {
+      ruhe: [STERN({ kanal: "glocke", ruhe: "fenster", ruhe_von: h, ruhe_bis: (h + 2) % 24 })],
+      draussen: [STERN({ kanal: "glocke", ruhe: "fenster", ruhe_von: (h + 2) % 24, ruhe_bis: (h + 4) % 24 })],
+      still: [STERN({ kanal: "still", ruhe: "keine" })],
+      digest: [STERN({ kanal: "digest", ruhe: "fenster", ruhe_von: h, ruhe_bis: (h + 2) % 24 })],   // digest : jamais retenu par la fenêtre
+      typ_keine: [STERN({ kanal: "glocke", ruhe: "fenster", ruhe_von: h, ruhe_bis: (h + 2) % 24 }), ...typ("standard", { ruhe: "keine" })],
+      typ_still: [STERN({ kanal: "digest", ruhe: "keine" }), ...typ("still")],
+    };
+    const sorte = { glocke: 0, warten: 0, digest: 0, still: 0 };
+    for (const [name, zeilen] of Object.entries(lagen)) {
+      await imTx(async () => {
+        await schalter({ [CLE]: "an" });
+        await setze(zeilen);
+        await q("update public.netz_signal_kanal_uhr set letzter_lauf = now() where id = 1");
+        const k = await kanaele();
+        const vor = new Map((await q("select id, zustand, faellig_ab from public.netz_motor_aktionen")).map((a) => [a.id, a]));
+        await q("select public.netz_motor_ticken()");
+        const T = Date.parse((await eins("select to_jsonb(now()) t")).t);
+        const nach = await q(`select a.id, a.aktion, a.signal, a.zustand, a.faellig_ab, a.erledigt_am = now() jetzt, a.erledigt_von,
+          (select z.kanal from public.netz_signal_kanal_zustellung z where z.aktion_id = a.id limit 1) zk,
+          (select count(*)::int from public.notifications n where n.quelle_id = 'netz:motor:' || a.id::text) gl
+          from public.netz_motor_aktionen a where a.aktion in ('starten', 'weitergeben', 'erinnern')`);
+        for (const a of nach) {
+          const v = vor.get(a.id);
+          const gewartet = a.zustand === "wartet" && a.faellig_ab && Date.parse(a.faellig_ab) > T && Date.parse(a.faellig_ab) - T <= 3 * 3_600_000
+            && (!v || !v.faellig_ab || Date.parse(v.faellig_ab) <= T);   // reporté par ce passage (fenêtre ≤ 2 h ; jamais l'Einspruch de 24 h)
+          const geklingelt = a.jetzt && a.erledigt_von === "motor" && a.zustand === "ausgefuehrt";
+          if (!gewartet && !geklingelt) continue;
+          const p = kanalGeste(k, a.signal, T, { digestBereit: true });
+          if (gewartet) {
+            expect({ lage: name, id: a.id, kanal: p.kanal, bis: p.bis }).toEqual({ lage: name, id: a.id, kanal: "glocke", bis: Date.parse(a.faellig_ab) });
+            sorte.warten += 1;
+          } else {
+            const real = a.zk ? a.zk : a.gl > 0 ? "glocke" : "?";
+            expect({ lage: name, id: a.id, kanal: p.kanal, bis: p.bis }).toEqual({ lage: name, id: a.id, kanal: real, bis: null });
+            sorte[real] += 1;
+          }
         }
-      }
-      console.log(`[kanal-gleich] passage : ${J(sorte)} (types ${J(typen)})`);
-      expect(sorte.warten).toBeGreaterThan(0);
-      expect(sorte.glocke + sorte.digest + sorte.still).toBeGreaterThan(0);
-    });
+      });
+    }
+    console.log(`[kanal-gleich] passages : ${J(sorte)} (types ${J(typen)})`);
+    for (const x of ["glocke", "warten", "digest", "still"]) expect(sorte[x], x).toBeGreaterThan(0);
   }, 1_800_000);
 });
