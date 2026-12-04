@@ -237,6 +237,12 @@ export const LN_MODUL_CSS = `
 .lnp-zeile .lnp-akt>.lnp-weitere>summary::-webkit-details-marker{display:none}
 .lnp-zeile .lnp-akt>.lnp-weitere[open]{flex:1 1 100%}
 .lnp-zeile .lnp-weitere-k{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+/* M13 HOTFIX (04.12, « où est le zuordnung des LN ? ») : les gestes de Zuordnung de Fehlend ne sont plus repliés — une ligne
+   « Zuordnen: » sous anfordern / hochladen, « Manuell zuordnen » en action principale (btn-dark). Présentation seule. */
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-weiter>.ln-struktur-zuordnen{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-1)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-weiter>.ln-struktur-zuordnen>.rowbtns{display:contents}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-zuordnen>.ln-struktur-zu-t{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-struktur-zuordnen .btn-mini.btn-dark{background-color:var(--tinte);color:var(--flaeche);box-shadow:none}
 /* M9 (03.12) LN-STRUKTUR D — sous AN de ln:struktur_1203 seulement : ces classes et attributs (ln-struktur-*, ln-contact-zu,
    data-ln-zone) ne sont rendus que par LnStrukturKopf / LnStrukturSicht. Jetons seuls ; ni fixed, ni sticky, ni z-index, ni
    transform ; cibles ≥ 44 px ; 390 px sans débordement. */
