@@ -245,7 +245,7 @@ describe("① clé AN : le jumeau (ancien ET rapide) retient les départs comme 
     it("le corps : 20261202000310 + les SEULES lignes « lot S-2 » ; definer, search_path vide, droits d'hier ; rien n'est écrit", async () => {
       const gesetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;   // M10 (04.12) lot G2 (hier : jetzt)
       expect(gesetzt).toBe((G2 && korpus(G2, "netz_zwilling_verlauf")) || korpus(MIG, "netz_zwilling_verlauf"));   // M10 (04.12) lot G2 : 20261204100050 le repose en dernier (hier : korpus(MIG))
-      const jetzt = gesetzt.split("\n").filter((z) => !/-- lot G2/.test(z)).join("\n");   // M10 (04.12) lot G2 : sans ses lignes, le corps S-2 (prouvé à l'octet par netz-eskalation-1204-pglite) (hier : —)
+      const jetzt = gesetzt.split("\n").filter((z) => !/-- lot G2/.test(z) && !z.includes("-- lot T0")).join("\n");   // M10 (04.12) lot G2 : sans ses lignes, le corps S-2 (prouvé à l'octet par netz-eskalation-1204-pglite) ; lot T0 : 20261204200000 repose ce corps + une ligne « -- lot T0 » (jugée par netz-geld-stufe1-1204-pglite) (hier : le corps posé tel quel)
       expect(jetzt).toBe(korpus(MIG, "netz_zwilling_verlauf"));
       const hier = korpus(M310, "netz_zwilling_verlauf").split("\n");
       const neu = jetzt.split("\n");

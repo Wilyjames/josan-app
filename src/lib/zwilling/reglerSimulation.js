@@ -18,6 +18,9 @@
 //     M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (verlauf.schalter.alles, 20261202000520) la paie est
 //     suivie au niveau 1 (proposée) et AUCUN autre garde-fou ne plafonne ;
 //     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
+//     M10 (04.12) lot T0 : sous la clé serveur netz:geld_stufe1_1204 (verlauf.geld_stufe1, recopié de netz_zwilling_verlauf,
+//     20261204200000), l'ARGENT ≤ 1 — garde-fou « geld » / « kunde », ou un sujet (Ablauf, étape, signal) classé geld / kunde par
+//     l'Einstufung (verlauf.geld_stufe1.geld) —, que la décision « tous les Abläufe » soit en vigueur ou non ; absent : le jumeau d'hier ;
 //   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
 //     3 = exécuté au passage ; « nein » d'un humain sur une FERMETURE : l'étape reste ouverte (motor-3, ci-dessous) ;
 //   · testmodus (R2) : tout geste naît « simuliert » (même au niveau 1 : il compte comme fait) ; une fermeture simulée
@@ -126,6 +129,27 @@ export function werteVon(roh) {
 /** M9 (02.12) netz-echt-alles : la décision « tous les Abläufe » est-elle en vigueur ? (verlauf.schalter.alles, 20261202000520 :
  *  netz_echt_alles_frei) — alors le niveau 3 pour tout élément, la paie ≤ 1 (hier : —) */
 export const allesFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.alles === true);
+
+/** M10 (04.12) lot T0 : la clé serveur netz:geld_stufe1_1204 — verlauf.geld_stufe1 { an: true, geld: ["ablauf:…", "schritt:…#n",
+ *  "signal:…"] }, que netz_zwilling_verlauf ne rend que sous la clé AN (20261204200000 ⑥). → Set des sujets classés geld / kunde
+ *  par l'Einstufung (vide possible), ou null : ABSENT = le jumeau d'hier, à l'octet. Mémorisé par verlauf (stufeVon est appelé
+ *  à chaque geste). */
+const GELD_MEMO = new WeakMap();
+export function geldStufe1Von(verlauf) {
+  if (!verlauf || typeof verlauf !== "object") return null;
+  if (GELD_MEMO.has(verlauf)) return GELD_MEMO.get(verlauf);
+  const g = verlauf.geld_stufe1;
+  const r = istObj(g) && g.an === true ? new Set((Array.isArray(g.geld) ? g.geld : []).filter((x) => typeof x === "string")) : null;
+  GELD_MEMO.set(verlauf, r);
+  return r;
+}
+/** M10 (04.12) lot T0 : le geste touche-t-il l'argent ? (netz_motor_stufe de 20261204200000 : le juge rend geld / kunde, OU un
+ *  sujet est classé geld / kunde par l'Einstufung) — la paie garde sa règle. */
+export function geldGeste(geld, schutz, ablauf, nr, signal) {
+  if (!geld || schutz === "paie") return false;
+  return schutz === "geld" || schutz === "kunde" || (ablauf != null && geld.has(`ablauf:${ablauf}`))
+    || (ablauf != null && nr != null && geld.has(`schritt:${ablauf}#${nr}`)) || (signal != null && geld.has(`signal:${signal}`));
+}
 
 /** M10 (04.12) lot S-2 : les Schwellen en vigueur, { signal: heures } — verlauf.schwellen, que netz_zwilling_verlauf ne rend que
  *  sous la clé zwilling:signal_schwelle_1204 AN (20261204100000 ⑦ ; signal pseudonymisé comme vorschlaege.quelle). → Map
@@ -244,6 +268,7 @@ export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, sign
   if (!stufenSchalter) st = Math.min(st, 1);
   const schutz = schutzVon(verlauf, w, ablauf, nr, signal);
   if (schutz) st = Math.min(st, schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : (allesFrei(verlauf) && schutz !== "neu" ? 3 : 1));   // relecture M3 n° 6 (A) : « neu » ≤ 1 aussi sous la décision   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1 — M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (schalter.alles), la paie ≤ 1, les autres sans plafond (hier : 0 / 1 toujours)
+  if (geldGeste(geldStufe1Von(verlauf), schutz, ablauf, nr, signal)) st = Math.min(st, 1);   // M10 (04.12) lot T0 : l'argent ≤ 1 sous netz:geld_stufe1_1204 (verlauf.geld_stufe1), echt_alles ou non (hier : —)
   return { stufe: st, gewollt, schutz };
 }
 
