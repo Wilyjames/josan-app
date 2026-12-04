@@ -139,7 +139,7 @@ const netzAus = () => {
 // Les empreintes d'HIER (base 3ae450df14, avant toute ligne du lot ; prises par ce banc sur le code d'origine)
 const HIER = {
   fuhrpark: "8a2f2449c842a8f98cdb37083a68f76c", fuehrerschein: "b109a9019039549f33417749ae83dc6b", material: "2f2b7545d1c12b51eaf0ffa1a60c2a87",
-  netz: "16471feaa59e37a69b0d1d59d2641874",
+  netz: "c5206b053003ffe9a48ea1a019c26c4a",   // M10-A1 intégration 4 : la base contient T2, dont le passage porte LAUF_VERSION « 2026-12-04.1 » (témoin du redéploiement) — seul écart du passage, prouvé par diff du JSON ; catalogue, registre, règles, canaux, groupes, vue et faits manquants : md5 inchangés (hier sur 3ae450df14 : 16471feaa59e37a69b0d1d59d2641874)
 };
 
 beforeEach(() => { Z.uhr = { aktiv: false, uebernommen: [] }; karte(); });
