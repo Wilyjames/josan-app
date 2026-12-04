@@ -175,7 +175,8 @@ export function aenderungAus(entwurf, verlauf) {
     // M10 (04.12) F1 (revue M3) : TOUTE classe du serveur refuse (kunde, extra, plan, person, signatur, irreversibel …) — seul « frei »,
     // ou rien, laisse passer ; et les mots du client sur la fonction d'hier / de demain (hier : paie, geld, neu et les mots Lohn / Geld)
     const kunde = (x) => KUNDE_WORT.test(txt(x).toLowerCase());
-    if ((schutz != null && schutz !== "frei") || wort(f) || wort(s.funktion_id) || kunde(f) || kunde(s.funktion_id)) {
+    // M14 (04.12) F1-bis nit 4 (revue M3) : le titre du pas aussi (indice d'affichage seulement ; le serveur juge, 20261204100020)
+    if ((schutz != null && schutz !== "frei") || wort(f) || wort(s.funktion_id) || kunde(f) || kunde(s.funktion_id) || kunde(s.titel)) {
       const lohnGeld = schutz === "paie" || schutz === "geld" || wort(f) || wort(s.funktion_id);
       return { fehler: schutz === "neu" ? REJEU_TEXT.traeger_neu : lohnGeld ? REJEU_TEXT.traeger_schutz : REJEU_TEXT.traeger_geschuetzt,
         nichtVerfuegbar: true, abgelehnt: true, schutz };

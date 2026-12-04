@@ -2538,6 +2538,9 @@
       "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)",
       "koerper:netz_reglage_zurueck(p_version integer, p_grund text)"
     ],
+    "20261204100020": [
+      "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)"
+    ],
     "20261203004200": [
       "funktion:app_state_nachtrag_motiv_server()",
       "funktion:nachtrag_motiv_server_an()",
