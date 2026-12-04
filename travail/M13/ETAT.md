@@ -86,3 +86,10 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
   - lot-d4-kosten-pglite (465 ms > 300 en tranche) et c8-kaskade : verts seuls, charge seulement ; borne non touchée.
   - banc-last, banc-befunde : gardes TZ=Berlin (verts à Berlin).
 - Tranche UTC 12 en cours.
+
+## 04.12 — train7 + tranche UTC 12/12 (fin des tranches UTC)
+- train7 8c3f05175b fusionné : cd16ac9ce6. Générateurs relancés là où leur banc rougissait : v10.loi 218294f170, liens 210f5fd8a2 (11/11 UTC et Berlin).
+- Tranche 12, rejoués seuls : mx-nums afd2956cc4 (6/6), p071 ×2 a55a18f8e5 b5c9cfce53, mod1111-2 27407b2a4b (verts UTC et Berlin).
+- p72-d1-20 : garde TZ=Berlin (vert à Berlin).
+- zwilling-lernen-1203-aus : rouge UTC et Berlin, cause 70da93a8d6 (M9 S38, NetzCockpit), zone protégée → M3/M9, non touché.
+- Tête m13/rouges-1203 : 27407b2a4b. Suite : tranches Europe/Berlin 1–12.

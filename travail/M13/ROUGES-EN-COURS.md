@@ -23,6 +23,7 @@ Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df1
 | ~~t40/t40-regel-graph-rein~~ | **FERMÉ** : M9 m9/urlaub-injektion-1204 @fcdd720a77 (injection), train6 — les 9 contournements IIFE de M13 y sont RETIRÉS (cycle disparu), ne pas réappliquer | 1e415d5a45 : src/modules/verwaltung/urlaubMonatZu.js → import() abschluss/repository, sperrLesung, queryClient |
 | ~~wortlaut-459 (part M9)~~ | **FERMÉ** : M9 m9/rouges-base-1204 @d870ec83ea, train7 ; restent 9 selects de LnVersandSchirm chez M12 | — |
 | audit-1111/lot2-09-lohn-ohne-bank (« le changement d'heure : 540 (octobre), 420 (mars) ») | **ROUGE en UTC seul** (480 reçu, 540 attendu), vert 16/16 à Berlin ; paie (n°6) : M13 n'a rien lu ni touché | src/lib/__tests__/audit-1111/lot2-09-lohn-ohne-bank.test.js — probablement épinglage du fuseau, à décider par M9 |
+| tagesbericht/zwilling-lernen-1203-aus (AUS = base fc3f77f57a à l'octet) | **ROUGE UTC et Berlin**, 8/9 : cockpit +79 car., tab aussi | bisect : premier mauvais 70da93a8d6 (M9 S38) — les title conditionnels de NetzCockpit.jsx s'affichent dans les scènes où le bouton EST refusé (jaGesperrt, nach, gesperrt) ; fixture fixtures/zwilling-lernen-1203-aus.json à reprendre ou titles à revoir : décision M9/M10, M13 n'a rien touché |
 
 ## Gardes d'environnement (pas des défauts)
 parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · profils verw-c-sondes (dist avant vitest) · lauf4/banc-spielen (TZ=Berlin exigé, 165/165 à Berlin) · lauf4/banc-doublon (charge).
@@ -30,6 +31,13 @@ parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · pro
 ## CORRIGÉS PAR M13 (banc ← commit, du plus récent au plus ancien)
 | SHA | commit |
 |---|---|
+| 27407b2a4b | mod1111-2-ist-am-gelebten-tag : fuseau de Berlin épinglé au chargement |
+| b5c9cfce53 | rev-smart-1111/p071-lage-heute-nachtschicht : fuseau de Berlin épinglé |
+| a55a18f8e5 | preuves-1111/p071-lage-heute-nachtschicht : fuseau de Berlin épinglé |
+| afd2956cc4 | mx-nums-1280-375 : horloge du navigateur fixée au 20.11.2026 (monde palette) |
+| 210f5fd8a2 | lauf4 liens ⑦⑧ : registre et plan régénérés après train7 |
+| 218294f170 | v10.loi ③c : WORTLAUT-ABDECKUNG.md recalculé après train7 |
+| cd16ac9ce6 | fusion de train7 (8c3f05175b) |
 | f5e60b1cfa | schicht-kacheln-390 : horloge du navigateur fixée au 20.11.2026 (monde palette) |
 | baeb02ef06 | lauf4 kontrollen ① : fichiers de jour régénérés par node scripts/v10/lauf4/kontrollen.mjs |
 | 1e33487e2c | _buehne.js : repli treeshake:false retiré après train6 |
