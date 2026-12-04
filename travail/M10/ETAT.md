@@ -13,7 +13,8 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 | P « Steuerung schnell » | zwilling:steuerung_tempo_1204 | m10/zw-steuerung-tempo-1204 | 014b1fc155 | LIVRÉ, à relire par M3 | aucune |
 | S-2 « jumeau + seuil » | zwilling:signal_schwelle_1204 (celle de S) | m10/zw-schwelle-zwilling-1204 | a3f326a35f | LIVRÉ, à relire par M3 | 20261204100000 CORRIGÉE EN PLACE (non posée) |
 | P-2 « finitions Steuerung » | zwilling:steuerung_tempo_1204 (celle de P) | m10/zw-steuerung-feinschliff-1204 | f6b1d4778 | LIVRÉ, à relire par M3 | aucune |
-| **INTÉGRATION 2 (tout)** | les 5 clés, chacune AUS | **m10/zw-jumeau-2-1204** | **880c53dcd3** | 99 bancs : 98 verts + 1 rouge PRÉEXISTANT (base prod), build 0 | 20261203100000 + 20261204100000 |
+| F1 « garde Träger » (revue M3) | zwilling:rejeu_reglage_1203 (celle de R) | m10/zw-reglage-schutz-1204 | c4cf205c82 | LIVRÉ, à relire par M3 | **20261204100010_netz_reglage_schutz_2** (+ inverse) |
+| **INTÉGRATION 2 (tout)** | les 5 clés, chacune AUS | **m10/zw-jumeau-2-1204** | **c4cf205c82** | 99 bancs (880c53dcd) + bancs F1 verts ; 1 rouge PRÉEXISTANT (base prod) ; build 0 | 20261203100000 + 20261204100000 + 20261204100010 |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -349,3 +350,25 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   Cause : le plugin du banc ne reconnaît que /\?(url|inline|raw|worker)$/, et « ?worker&inline » n'y entre pas.
   Correctif : faire reconnaître ce suffixe par le plugin du banc (sans retirer d'assertion), avec un témoin qui prouve que le banc revoit le build.
 - La base de S, S-2, P et P-2 doit contenir e379d421f4.
+- 04.12 — **LOT F1 LIVRÉ** `m10/zw-reglage-schutz-1204` @c4cf205c82 (sur 880c53dcd3) ; `m10/zw-jumeau-2-1204` AVANCÉE (fast-forward) à **c4cf205c82**.
+  · Analyse M3 VÉRIFIÉE en exécutant les corps d'hier (transaction annulée) : juge = null pour « Rechnung bezahlen », « Mahnung … Zahlung », Ablauf
+    dans schutz_extra, lohn_monat dans schutz_extra (moteur : extra) ; sous la décision, frei + schutz_extra → null ; netz_reglage_anwenden a bien
+    DÉPLACÉ deux pas Kunde ; F3 : nr 99999999999 → 22003.
+  · Correctif (migration NEUVE 20261204100010 ; 20261203100000 intacte ; corps = 100000 + lignes « -- F1 » / « -- F3 » seulement, prouvé par banc) :
+    netz_reglage_schutz rend TOUTE classe non nulle (seuls `frei` explicite ou rien laissent passer ; ordre paie, geld, autres, neu en dernier) ET juge
+    directement les mots du pas (Ablauf id+nom, fonction id+nom, titre : netz_echt_alles_lohnwort, netz_schutz_wortliste, schutz_extra + lots), sans
+    dépendre des clés ni de l'ordre du moteur (sous la décision le moteur rend « neu » d'abord). anwenden : toute classe → 22023 avant écriture ; après,
+    toute classe sauf neu → 22023 (l'exception annule). zurueck : idem avant/après. Frist toujours réglable (ne déplace rien, ne monte aucun niveau).
+    F3 : nr borné 1–8 avant le cast → 22023. Mêmes droits, search_path '', 0 DELETE ; clé AUS : 55000 d'abord, rien écrit. Inverse = corps 100000 à
+    l'octet, refuse 55000 tant que la clé est AN (il rouvrirait F1). Carte : « Abgelehnt: geschützter Schritt … darüber entscheidet ein Mensch », ni
+    bouton ni appel ; mots client (Rechnung, Mahnung, Angebot, Kunde…) refusés aussi côté client. F2 écrit dans la fiche (simulation exigée = garde
+    contre l'erreur, envoyée par le client, pas une garantie serveur).
+  · Bancs (fenêtre) : reglage-schutz-1204-pglite 11 · reglage-1203-pglite 9 · rejeu 35 (normal/aus/entwuerfe) · rejeu-browser 2 · e2e jumeau 3 ·
+    signal-schwelle-pglite 15 · schutz-erweitert 14 · motor 10/11/9 · audit-schirm-rendu 567 · schnell-ansicht 43 · versions-eindeutig + p4/p6 28 ·
+    db-manifest 1 écart préexistant · build 0 · eslint 0. REJOUÉS PAR M10 : reglage-schutz-1204-pglite 11/11 · rejeu-aus 3/3 · entwuerfe 10/10.
+    Durées serveur au volume : anwenden (Träger, écrit) 23 ms · zurueck 11 ms · refus Kunde 4 ms.
+  → **SHA À POSER (TOUT LE JUMEAU, F1 COMPRIS) : m10/zw-jumeau-2-1204 @c4cf205c82** — migrations 20261203100000 → 20261204100000 → 20261204100010
+    (staging → prod), puis front. zwilling:rejeu_reglage_1203 seulement APRÈS la pose de 20261204100010. Puis L, QV-2, S, P, une clé à la fois après Prüfung.
+- Questions M3 nouvelles : 21. (F1) Le test direct des mots rend NON déplaçables des pas à faux positifs déjà acceptés (« Arbeitszeit », « Feiertag »,
+  « Zulage », « Skonto », « Prämie »…) — voulu (« dans le doute, refusé ») ; trop large ? 22. (F1) L'inverse 20261204100010 refuse (55000) tant que
+  la clé R est AN (sinon il rouvre F1) : validé ?
