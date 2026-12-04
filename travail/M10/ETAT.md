@@ -379,3 +379,17 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
 - Pose : revue indépendante de e379d421f4..c4cf205c82 en cours. Ensuite 100000 → 100010 (staging → prod), puis le front FUSIONNÉ avec la prod 5d049364e5
   (M13, posée à 02:20Z ; non contenue dans c4cf205c82 : M3 fait la fusion au train).
 - Toujours ouvert pour M10 : anciens-39/a1-stamm-konten-404 (« ?worker&inline » non reconnu par le plugin du banc).
+
+## Revue indépendante M3 de e379d421f4..c4cf205c82 (04.12 ~03:00Z) : GO avec clés AUS. Migrations 100000 + 100010 POSÉES (staging 03:00Z, prod 03:02Z).
+Front en cours (train m3/train-jumeau2-1204 = c4cf205c82 + prod 5d049364e5).
+À CORRIGER AVANT d'allumer zwilling:rejeu_reglage_1203 : lot F1-bis, migration NEUVE 20261204100020 (100010 reste intacte) :
+- F1-bis-a. netz_echt_alles_norm ne replie pas les lettres latines sans décomposition. Testé en PGlite : « Løhn », « Gehałt », « Fınanzamt »,
+  « Rechnuŋg », « Kunđe » passent, et « Rech-nung » / « Rech nung » aussi.
+  Correctif : repli explicite (ø→o, ł→l, ı→i, đ→d, ŋ→n, ß→ss, æ→ae, œ→oe…), et comparaison aussi sur le texte sans tirets, espaces ni ponctuation.
+  Et si une lettre non ASCII reste après le repli : refus (« dans le doute »).
+- F1-bis-b. Listes de mots : ajouter les titres non allemands courants (Facture, Paiement, Invoice, Payment, Faktura, Debitoren, Kreditoren, Salaire,
+  Paie, Payroll, Wage, Lohnabrechnung déjà ?…). Ces listes sont dans la migration, pas dans app_config.
+- F1-bis-c (nit 2). Lire les classes de table (netz_schutz_klasse_von) TOUJOURS dans netz_reglage_schutz, même si netz:schutz_erweitert_1202 est AUS.
+- Nit 4 : rejeuReglage.js:177 applique aussi KUNDE_WORT au titre du pas (indice côté client).
+- Banc pglite : chaque cas ci-dessus → 22023, et un pas « frei » neutre reste déplaçable.
+Allumage ensuite : R (après 100020 posée), puis L, QV-2, S, P, une clé à la fois après Prüfung.
