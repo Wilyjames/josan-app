@@ -27034,7 +27034,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:783 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -27126,7 +27126,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:679 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -27207,7 +27207,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:639 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:110 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -27468,7 +27468,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:629 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -27569,7 +27569,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:661 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -27745,7 +27745,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:644 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -27838,7 +27838,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -27943,7 +27943,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:631 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/EintragKarte.jsx:102 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -28033,7 +28033,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1099 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:311 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -28720,7 +28720,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:966 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -28988,7 +28988,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:195 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -29078,7 +29078,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:195 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -29164,7 +29164,7 @@
     "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:195 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:196 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -32471,7 +32471,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -32555,7 +32555,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -32647,7 +32647,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -41785,7 +41785,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -41926,7 +41926,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -42010,7 +42010,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -42117,7 +42117,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -45406,7 +45406,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
