@@ -627,3 +627,22 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   2. Bestand chaque heure à :47 : est-ce correct ?
   3. adac_bis n'est jamais alimentée par le miroir.
   4. Qui donne le Ja pour S100–S102 ? D'après la décision « niveau 3 sauf paie » : S100 et S101 au niveau 3, S102 classé geld donc ≤ 1.
+
+## M10 (04.12 ~14:00Z) : lot T10 LIVRÉ + fenêtres
+- **T10 « Apprendre » complet** `m10/zw-lernen-komplett-1204` @**0074f262d4** (base train13, merge-tree propre).
+  - Clé client `zwilling:lernen_komplett_1204` AUS. 0 migration, aucune écriture : les brouillons partent vers le lot R.
+  - Un réglage par goulot, dans l'ordre : Frist, puis autre porteur, puis Vertretung.
+  - Toutes les fonctions sont couvertes. Le juge client est aligné sur netz_reglage_schutz et l'Einstufung est lue une fois.
+  - Lohn et Geld ne sont jamais déplacés. Les délais mesurés sont paginés.
+  - Bancs :
+    - aus 26/26 (rejoué par M10) ;
+    - unitaire 20/20 ;
+    - pglite 10/10 : 0 proposition refusée par le serveur ; hier 10 sur 11 étaient refusées ;
+    - navigateur 1/1, build vert.
+  - Temps de calcul : 29 ms au plus.
+  - Limite : le client ne voit que « non classé » et « frei ». Tout le reste est traité comme protégé, donc « Nur Erinnerung ». La lecture de la classe par étape est confiée à T14.
+- **Fenêtres en cours** :
+  - T13 (catalogue) ;
+  - analyse de la Verteilung (lecture seule) ;
+  - **G1-bis** `m10/zw-rejeu-global-2-1204` (tâches longues, base g1-attente + train14) ;
+  - **T14** `m10/zw-paie-schritt-stufe3-1204` (T0 + train14) : paie par étape sous la clé serveur netz:paie_schritt_1204, lecture de la classe par étape, et la proposition « Alles auf Stufe 3 außer Lohn und Geld » sous la clé netz:stufe3_vorschlag_1204. Übernehmen et Zurücksetzen sont versionnés. Réserve **20261204200300–200390**.
