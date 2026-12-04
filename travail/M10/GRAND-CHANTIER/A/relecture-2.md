@@ -549,3 +549,56 @@ var(--jf) sous `.app-bg`, 2 graisses, LinienIcon « glocke », boutons à `--tap
   lecteurs d'écran). À l'œil, on ne voit pas que c'est un bouton. À comparer avec les autres cartes repliées du Cockpit (T17 garde ►/▼).
 - (c) Détail : le grand récapitulatif simulé (« alle Signale: Glocke sofort · keine Ruhezeit · … → … ») est un long bloc gras de 4 lignes à 390. Il passerait mieux avec
   la flèche sur sa propre ligne. Non bloquant.
+
+## 20. T8 @5f3ae891fe — `m10/a-t8-1204` (A9 ; clé `zwilling:schritt_steuerung_1204` serveur + client ; migration 20261204201000) — **code GO avec remarques ; porte visuelle GO avec remarques**
+
+**SHA relu : 5f3ae891fe** (la tête qu'M10 appelle « finale », fusionnée dans l'int6 en 1cea164c8e ; base de relecture fixée par M40, D23). Si une autre tête est livrée
+plus tard, seul le delta depuis 5f3ae891fe sera relu. Relu le 04.12–05.12, 23:00–23:20Z, par M40-R2. Seconde relecture indépendante : A15 avait relu @ef4faf6f4a
+(relecture.md §16). Base prod ecb654f141 (ancêtre). 15 commits, tous signés M10-A9, sans ligne d'attribution. Rapport `A/t8.md` lu en entier.
+
+- **Balayage (16 fichiers, +2 381 / −0)** : rien d'interdit ; 0 lookbehind ; 0 DELETE, 0 DROP dans la migration (les `drop function` ne sont que dans l'inverse) ; 0 secret ;
+  pas de cron ; **aucun banc existant modifié** ; existant touché : `NetzSteuerung.jsx` (2 imports + 1 montage). Écritures client : 5 RPC du lot seulement. Le
+  `altMap.delete` relevé par le balayage est une Map JS, pas une écriture. Écouteur `click` : seulement dans la scène de banc.
+- **Migration 201000** : minute 10 (%15 = 10, permis) ; **un seul blob** (6f7a28c50e) sur les 5 branches qui la portent. **Aucune fonction existante redéfinie** :
+  les 16 fonctions sont neuves, SECURITY DEFINER, `search_path ''`. Seules lesen/pruefen/anwenden/zurueck/ende sont ouvertes à `authenticated`, et chacune commence
+  par `netz_schritt_steuerung_leitung()` (55000 clé AUS, puis 42501). Une ligne `tabellen_klassen` (registre, `on conflict do update`) : c'est l'enregistrement de la
+  table neuve, pas une donnée métier.
+- **`pruefen`** : le cœur joue dans un sous-bloc qui lève `JT801`, donc tout est annulé. Seuls JT801 et 22023 sont attrapés, toute autre erreur (PT409, 55000) remonte.
+  Vérifié à la lecture, comme A15. Les écritures passent par les portes d'hier (`tagesbericht_ablauf_schreiben`, `netz_schutz_einstufen`, `netz_steuerung_anwenden`) ;
+  `zurueck` fait un `update` direct de `netz_schutz_klassen` (version et trace par les déclencheurs de 000480), avec les gardes « le rang ne baisse jamais » (22023),
+  « aucun niveau ne monte » (22023 `hebt_an`) et PT409.
+- **Inverse** : 55000 sous la clé, et aussi **tant qu'il existe une version**. Comme il n'y a aucun DELETE, l'inverse est **définitivement bloqué dès le premier
+  Übernehmen** (il faut d'abord tout « Zurücksetzen », et même alors les versions restent). C'est voulu (l'historique ne se perd pas), mais **M3 doit le savoir avant
+  la pose** : après le premier usage, le retour se fait par la clé AUS, jamais par l'inverse.
+- **Remarque entre lots (nouvelle) — T8 × greffe (a′) de T14 (§17)** : `netz_schutz_einstufen` (Übernehmen) et `zurueck` (`geaendert_von = v_wer`) posent
+  `geaendert_von`. Or `netz_paie_schritt_leitung` (greffe a′) lit justement `geaendert_von is not null` comme « la Leitung a classé cet Ablauf paie ». Scénario : un
+  Ablauf classé « paie » par l'Einstufung de départ (000480, `geaendert_von` null) est réglé puis « zurückgesetzt » par T8. Il revient à « paie », mais signé par la
+  Leitung. Sous `netz:paie_schritt_1204` AN, il passe alors de « paie par étape » à « paie en entier ». C'est le **sens sûr** (plus de protection), mais un Zurücksetzen
+  ne rend donc pas exactement l'état d'avant. À trancher par M10 : soit `zurueck` remet `geaendert_von` à sa valeur d'avant quand il rétablit une ligne, soit on écrit
+  dans la fiche que T8 compte comme un classement de la Leitung.
+- **kunde (remarque A15 n° 1, toujours vraie)** : `netz_schritt_steuerung_rang` donne Geld et Kunde au rang 2. Par cette route, kunde ne dépasse jamais 1 et ne descend
+  jamais. Depuis la décision 87 (T14 libère kunde sous `netz:kunde_stufe3_1204`), T8 reste plus strict : c'est le sens sûr, à aligner quand la clé kunde s'allumera.
+- **Endbedingung, chemin direct** (écart dit par A9) : `netz_steuerung_anwenden` d'hier accepte toujours un `schritt_ende` libre. Seule la carte et la RPC neuve tiennent
+  la liste fermée. → M3.
+- **Décision 107** (vérifiée dans l'int6 @4b225a8b98) : **seulement un renommage** `tb-schritt*` → `sst-schritt*` dans SchrittSteuerung.jsx (diff relu), l'ancre de la
+  contre-épreuve AN suit, les md5 d'AUS sont inchangés, la garde styles.test n'est pas touchée. Sur la branche, `styles.test.js` ① est **rouge (14 classes tb-schritt*)** :
+  c'est connu (décision 107, Q4 de T1-greffe) et corrigé dans l'int6.
+- **R2 (§16)** : corrigée dans l'int6 @65a20b9e20. L'inverse de 201950 refuse (55000) tant que ticken porte « -- lot T1-greffe » ; le diff est relu et conforme.
+- **Paire AUS (rejouée)** : `schritt-steuerung-1204-aus` vert sur la branche. Copiée sur la **prod nue ecb654f141** (aide `_netz-steuerung-tempo-daten.js` identique,
+  `cmp`) : md5 sous toutes les formes d'AUS et « tagesbericht:netz éteint » **verts**, contre-épreuve AN **rouge**, en UTC et en Berlin.
+- **Bancs rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : légers (18 fichiers : schritt-steuerung + aus, netz-steuerung + aus + echt-1202 + tempo-1204 ×3,
+  schutz-einstufung-1202 ×2, schalter, audit-schirm-rendu, design.schrift-einheitlich, design.kein-backtick, gardes hf-ios, audit-knopf, styles.test) **909/910 ×2** (le
+  rouge est styles.test ①, voir ci-dessus) ; PGlite `netz-schritt-steuerung-1204-pglite` + t12 **19/19 ×2** ; Chromium `schritt-steuerung-1204-browser` **3/3 ×2**.
+  audit-knopf est **vert** sur la branche (aucun bouton de la carte ne refuse sans motif).
+
+**Verdict code : GO avec remarques.** Pose : par l'int6 (décision 107 comprise). Avant la pose : M3 informé que l'inverse se bloque après le premier usage. À trancher
+par M10 : `geaendert_von` au Zurücksetzen (interaction avec T14 a′). À M3 : le chemin direct `schritt_ende`.
+
+**Porte visuelle : GO avec remarques** (24 captures `karte-*` et `avant-puces-*` ; regardées : karte-390-hell-ergebnis, karte-1280-dunkel-einstufung). La carte a son
+cadre, une police et 2 graisses, les puces sont plus petites que le titre, il y a 3 variantes de bouton, et le résultat est encadré avec ses chiffres alignés. Aucun id
+technique, noms inventés lisibles, sombre lisible, pas de débordement à 390. Les défauts du NON d'A15 sont corrigés.
+- (a) **« von ich »** dans la ligne de version (« 2026-12-02 09:14 · von ich · Grund: … ») : c'est une faute d'allemand à l'écran, qui vient de
+  `schrittSteuerung.js:313` (`von: v.von_ich ? "ich" : "Leitung"`) dans « von {von} ». → « von mir », ou « von dir » selon le ton de l'app.
+- (b) À 390, la phrase « Simuliert: vier Wochen nachgespielt. Prüf den Unterschied, dann „Übernehmen“ » s'affiche sous l'introduction, **au-dessus du choix de
+  l'Ablauf**, loin du résultat qu'elle commente. Elle serait mieux juste au-dessus de l'encadré « Nachgespielt ».
+- (c) Le cadre parent « Steuerung des Netzes » n'a pas de style (dit par A9, hors lot pour ne pas toucher l'AUS d'hier) → passe dédiée.
