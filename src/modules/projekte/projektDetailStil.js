@@ -47,6 +47,7 @@ export const PROJEKT_DETAIL_CSS = `
 section.mbk .fgrid.mbk-anfrage{border:0;background:none;box-shadow:none;padding:0;border-radius:0}
 .shell .rf-qm-projekte .mbk .mbk-anfrage input.inp:not(.jw),.mbk .mbk-anfrage input.inp{min-height:var(--tap);height:var(--tap);box-sizing:border-box}
 .shell .rf-qm-projekte section.mbk .sec-b label{font-weight:var(--fw-text)}
+.shell .rf-qm-projekte section.mbk .sec-h .mbk-info,.rf-qm-projekte section.mbk .sec-h .mbk-info{font-weight:var(--fw-text)}
 .shell .rf-qm-projekte section.mbk .sec-b :is(.btn-prim,.btn-ghost,.btn-dark){font-weight:var(--fw-text)}
 /* Menu « … » de l'en-tête (#5) */
 .pj-mehr,.pj-mehr-inhalt{display:contents}

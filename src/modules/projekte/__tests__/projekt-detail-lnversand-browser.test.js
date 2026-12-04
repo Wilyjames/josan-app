@@ -348,3 +348,41 @@ describe("LN-Versand pour un projet : aperçu unique, envoi, contraste (390 / 12
     }, 240000);
   }
 });
+
+// M10-C2 V-C2-6 (mesuré par M11 au train 17 : en-tête 650/700, Machbarkeit 700) — les cartes de M12 :
+// en-tête du projet, Machbarkeit (avant et après « prüfen »), LN-Modus. Au plus 2 graisses dans le corps ;
+// le titre .sec-t reste à 700 et ne compte pas (décision M3).
+const GRAISSES = () => {
+  const karten = [...document.querySelectorAll("section.sec")].filter((s) => s.getBoundingClientRect().height > 0
+    && (s.querySelector("[data-anker='projekte.kennzahlen']") || s.matches(".mbk") || s.querySelector(".pj-ln-feld")));
+  return karten.map((k) => {
+    const g = new Set();
+    for (const e of k.querySelectorAll("*")) {
+      if (e.closest(".sec-t") || ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
+      g.add(getComputedStyle(e).fontWeight);
+    }
+    return { titel: ((k.querySelector(".sec-t") || {}).textContent || "").trim(), graisses: [...g].sort() };
+  });
+};
+describe("V-C2-6 · au plus 2 graisses par carte de M12 (390 / 1280, clair / sombre)", () => {
+  for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
+    it(`${width} px · ${theme}`, async () => {
+      const page = await seite(width);
+      const fehler = []; page.on("pageerror", (e) => fehler.push(String(e)));
+      await page.goto(`${basis}${SEITE}?theme=${theme}`);
+      await page.getByText("Projekt Muster").first().click({ timeout: 90000 });
+      await page.waitForSelector("[data-anker='projekte.kennzahlen']", { timeout: 90000 });
+      const vorher = await page.evaluate(GRAISSES);
+      await page.locator("section.mbk button", { hasText: "prüfen" }).first().click();
+      await page.waitForTimeout(1500);
+      const nachher = await page.evaluate(GRAISSES);
+      await page.close();
+      expect(fehler).toEqual([]);
+      expect(vorher.length, "en-tête, Machbarkeit et LN-Modus mesurés").toBe(3);
+      const zuviel = [...vorher, ...nachher].filter((k) => k.graisses.length > 2).map((k) => k.titel + " : " + k.graisses.join("/"));
+      expect(zuviel, "cartes à plus de 2 graisses").toEqual([]);
+      expect(fremd).toEqual([]);
+    }, 240000);
+  }
+});
