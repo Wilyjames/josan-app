@@ -30,9 +30,10 @@ const schalter = (o) => q(`insert into public.app_config (key, value) values ('r
 const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
 async function imTx(f) { await db.exec("begin"); try { await f(); } finally { await db.exec("rollback"); } }
 /** stufe_setzen en Leitung, dans une transaction annulée : le résultat ou « code message » */
-const setzen = async (el, stufe) => {
+const setzen = async (el, stufe, { hier = false } = {}) => {
   await db.exec("begin");
   try {
+    if (hier) await db.exec(INV);   // « hier » : le corps de 20261202000520, même transaction annulée
     await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
     await db.exec("set local role authenticated");
     const r = (await q("select public.netz_motor_stufe_setzen('ablauf', $1, 'alle', $2, 'Banc A16') r", [el, stufe]))[0].r;
@@ -78,11 +79,12 @@ describe("② la saisie", () => {
       if (k === "frei") expect([null, "frei"], el).toContain(ist); else expect(ist, el).toBe(k);
     }
   });
-  it("clé AUS (absente / aus / AN) : l'argent accepté à 3 (hier) ; AN : 22023 au-dessus de 1, 0/1 acceptés ; frei et kunde inchangés", async () => {
+  it("clé AUS (absente / aus / AN) : la réponse d'hier (corps 000520) pour chaque élément et niveau ; AN : 22023 au-dessus de 1, 0/1 acceptés ; frei et kunde inchangés", async () => {
     for (const w of [undefined, "aus", "AN"]) {
       if (w === undefined) await ohne(CLE); else await schalter({ [CLE]: w });
-      expect(await setzen("a16_geld", 3), String(w)).toBe(3);
-      expect(await setzen("a16_geld", 2), String(w)).toBe(2);
+      for (const el of ["a16_geld", "a16_frei", "a16_kunde"]) for (const st of [0, 1, 2, 3]) {
+        expect(await setzen(el, st), `${w} ${el} ${st}`).toBe(await setzen(el, st, { hier: true }));   // AUS = hier, à l'octet
+      }
     }
     await schalter({ [CLE]: "an" });
     for (const s of [2, 3]) expect(await setzen("a16_geld", s)).toMatch(/^22023 Schutz \(geld\): dieses Element bleibt höchstens auf Stufe 1/);
