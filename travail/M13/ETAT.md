@@ -93,3 +93,9 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - p72-d1-20 : garde TZ=Berlin (vert à Berlin).
 - zwilling-lernen-1203-aus : rouge UTC et Berlin, cause 70da93a8d6 (M9 S38, NetzCockpit), zone protégée → M3/M9, non touché.
 - Tête m13/rouges-1203 : 27407b2a4b. Suite : tranches Europe/Berlin 1–12.
+
+## 04.12 — tranches Europe/Berlin 1 et 2, train11
+- Berlin 1 : design.schrift-einheitlich rouge (LnVersandBadge.jsx fontSize 12, zone projekte, M12) → M3, non touché.
+- Berlin 2 : gardes p015 seulement.
+- train11 16c6b87d81 fusionné (avance rapide, contient m13 @27407b2a4b) ; zwilling-lernen vert 9/9 UTC et Berlin (M9 ba0fccd098).
+- Berlin 3 en cours sur 16c6b87d81.
