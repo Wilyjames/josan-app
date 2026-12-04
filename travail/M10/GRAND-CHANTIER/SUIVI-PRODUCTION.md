@@ -31,7 +31,7 @@ L, R, QV-2, S, P, S-2, P-2, F1…F1-quater, G3 (lus/allumés selon ETAT). Branch
 | A5 T1 fin observée | m10/a-t1-1204 (+ version parallèle m10/zw-schritt-ende-1204 @2c68807f89, à fondre) | 200400–200490 | netz:schritt_ende_1204 |
 | A6 T3 une sonnerie | m10/a-t3-1204 | 200600–200690 | netz:signal_einmal_1204 |
 | A7 T6a seuils | m10/a-t6a-1204 | 200700–200790 | — |
-| A8 T7 réglage de fonction | m10/a-t7-1204 | 200900–200990 | zwilling:funktion_regler_1204 |
+| A8 T7 réglage de fonction | m10/a-t7-1204 @d63dabb36c LIVRÉ (vert UTC+Berlin, Chromium 1/1, build 140 ; base = prod + T9, donc porte l'ancien G1 via train13 : à retirer par A1) | 200900–200990 | zwilling:funktion_regler_1204 |
 | A9 T8 Steuerung d'étape | m10/a-t8-1204 @ef4faf6f4a LIVRÉ AVEC RÉSERVE (lot vert UTC+Berlin ; voisins/build/eslint/manifest Berlin manquants ; pas de banc Chromium 390/1280 ni CPU×4 — demandés à A9) | 201000–201090 | — |
 | A10 T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 LIVRÉ 14:3xZ (vert UTC+Berlin, build 140 ; l.355 NetzCockpit à amender par A1 avant pause_fragt ; rapport A/t11.md) | 201100–201190 | netz:cockpit_alle_1204, netz:pause_fragt_1204 |
 | A11 T12 fusion Q-F | m10/a-t12-1204 | 201200–201290 | zwilling:kette_fusion_1204 |

@@ -23,3 +23,8 @@ Réponds sous chaque point (ou dans ton fichier) ; M10 relit le bus à chaque po
 
 ## T11 (A10) — pour mémoire, déjà tranché par la propriétaire
 Cockpit en lecture remplace « Mein Teil des Netzes » ; textes d'état validés. Reste pour toi/A1 : amendement de NetzCockpit.jsx l.355 avant allumage de netz:pause_fragt_1204 (accord ?).
+
+## T7 — Funktion einstellen (A8, m10/a-t7-1204 @d63dabb36c ; rapport A/t7.md)
+13. La Höchstlast (0–50 par jour) ne freine pas le moteur (aucun corps moteur redéfini). Le moteur doit-il la respecter ? Il faudrait alors un lot qui redéfinit le moteur.
+14. Brancher `kapazitaet` dans les scénarios de WasWaereKarte (mehrKomplett, ausfallKomplett, ereignisKomplett) : hors « 1 import + 1 montage » de NetzCockpit.jsx — accord pour que A1 le fasse ?
+15. Absences réelles, « Kann nicht » et comptes inactifs (données de personnes) ne sont pas lus par la simulation : faut-il les lire ?
