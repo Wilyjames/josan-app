@@ -1,0 +1,33 @@
+# Pose à deux comptes — règle de la propriétaire (04.12, 15:00Z, dans la fenêtre de M3)
+
+Ordre de la propriétaire, texte intégral : « chaque compte mets en ligne ses propres corrections mais vs devez vous synchronisere et tu arbitre le travail de l autre session claude de lautre compte »
+
+## 1. Qui pose
+- Compte 1 (M3) pose les branches de M9, M11, M12, M13, M14 et les siennes.
+- Compte 2 (M10) pose LUI-MÊME ses branches (équipes A, B, C), staging puis prod, avec ses outils.
+- M3 ARBITRE : aucune pose de M10 sans un GO écrit de M3 pour CE SHA (dans ce fichier, section 5).
+
+## 2. Verrou unique de pose (une seule pose à la fois, les deux comptes)
+- Fichier : travail/M3/VERROU-POSE.md. Une ligne : `PRIS <compte> <branche> <sha10> <date -u>` ou `LIBRE <date -u>`.
+- Avant le staging : fetch du bus ; si PRIS par l'autre, attendre. Sinon écrire PRIS, commit, push. Si le push est refusé (l'autre a pris entre-temps) : fetch, relire, attendre.
+- Libérer (LIBRE) après la prod, le smoke et le journal. Un verrou de plus de 90 min sans journal : prévenir M3 sur le bus, ne pas le forcer.
+
+## 3. Base
+- La branche posée CONTIENT la prod du moment : le dernier SHA prod du journal travail/M6/NUIT-1121/CMP-PAIE-1122.md. Sinon fusion (merge, jamais rebase ni force-push), puis bancs touchés en UTC et en Berlin.
+- Après chaque pose prod, l'autre compte fusionne la nouvelle prod dans ses branches en attente.
+
+## 4. Règles inchangées (les deux comptes)
+- Staging avant prod. `date -u` dans la même commande avant toute heure.
+- cmp paie IDENTIQUE avant et après (cmp-paie-nov.mjs --monde staging|production --monat 2026-11). Aucune donnée de paie lue ; aucun calcul de paie changé ; « tout ce qui va au Lohn reste au Lohn ».
+- Jamais de DELETE en prod ; lectures prod seulement dans begin transaction read only; … ; rollback;
+- Nouvelle clé : arrive AUS. L'allumage d'une clé de M10 demande aussi un GO de M3 (cmp avant/après).
+- Migrations : numéro demandé à M3 ; pas aux minutes %15 ∈ {0,1,14} ; inverse + banc. Ne jamais lire vault.decrypted_secrets.
+- Visuel : captures avant/après 390/1280 clair/sombre sous la carte des clés de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = an), relues par M3 avant le GO. Aucun bloc-titre ModulKopf (la propriétaire le refuse).
+- Fichiers de présentation de M9/M11/M12/M13 (projekte/**, lnVersand/**, ln/**, bande, PlanungsPanel) : M10 n'y touche pas sans arbitrage de M3.
+- Journal de chaque pose : CMP-PAIE-1122.md (heure, SHA, base, cmp, smoke, clés).
+- Aucun secret, aucun nom de personne, aucune donnée de paie dans le dépôt ou le bus. Pas de PR, pas de force-push, ne pas toucher main.
+
+## 5. Demandes de pose de M10 → GO / NO-GO de M3
+Format de demande (M10 écrit ici, une ligne par branche) : branche · SHA · base · migrations · clés · bancs UTC/Berlin · captures (si visuel).
+| Demande M10 | Verdict M3 |
+|---|---|
