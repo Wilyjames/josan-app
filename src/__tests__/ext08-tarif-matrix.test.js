@@ -87,14 +87,20 @@ describe("EXT-08 · die drei Matrizen tragen das Feld und die Klasse", () => {
   });
   it("Preiskatalog je Kunde : TarifFeld in .tarif-matrix, Schreiben weiter erst beim Verlassen", () => {
     expect(KATALOG).not.toMatch(/type="number"/);
-    expect(KATALOG).toMatch(/className="table-scroll tarif-matrix pj-abstand"/);
+    // M11 · PROJEKT-FORMAT-1204 (04.12, hotfix demandé par M3) : le Preiskatalog prend la grammaire de la grille SOLL —
+    // une colonne par fonction (.pj-sm.pj-kat-raster, mesurée dans Chromium) au lieu d'un <table> à défilement ; le
+    // TarifFeld et son écriture à la sortie du champ (onBlur → katalogSetzen) restent à l'identique.
+    expect(KATALOG).toMatch(/className="pj-sm pj-kat-raster"/);
     expect(KATALOG).toMatch(/<TarifFeld className="inp cell w-betrag"[\s\S]*?onBlur=\{\(e\) => projekteRepository\.katalogSetzen\(katalogKunde\.trim\(\), c, e\.target\.value, akteur\)/);
   });
   it("Projekt Soll/Preis/Ist : TarifFeld in .tarif-matrix, der Katalog-Platzhalter mit Komma", () => {
     expect(SOLLPREIS).not.toMatch(/type="number"/);
-    expect(SOLLPREIS).toMatch(/<div className="table-scroll tarif-matrix">/);
+    // M11 · PROJEKT-FORMAT-1204 (04.12, hotfix demandé par M3) : la grille SOLL n'est plus un <table> à défilement mais
+    // une colonne par fonction (.pj-sm, mesurée dans Chromium : projekt-format-1204-browser.test.js) ; sans prix du
+    // Katalog, plus de « — » en filigrane. Le reste tient : TarifFeld (3), le Katalog-Platzhalter avec Komma.
+    expect(SOLLPREIS).toMatch(/<div className=\{"pj-sm" \+ \(sollAlle \? " alle" : ""\)\} data-pj-soll="matrix">/);   // 04.12 (M11, int15 #12) : au téléphone la classe `alle` montre aussi les fonctions vides
     expect((SOLLPREIS.match(/<TarifFeld/g) || []).length).toBe(3);
-    expect(SOLLPREIS).toMatch(/placeholder=\{katalog\[c\] != null \? kommaText\(katalog\[c\]\) : "—"\}/);
+    expect(SOLLPREIS).toMatch(/placeholder=\{katalog\[c\] != null \? kommaText\(katalog\[c\]\) : ""\}/);
   });
 });
 

@@ -45,6 +45,12 @@ export function useModulBand(view) {
   const s = useSyncExternalStore(abo, lies, lies);
   return enteteVueAn(view) ? (s[view] || null) : null;   // n°1058 : même règle pour les vues de ui:entete_alle_1123
 }
+/** M11 int15 #2 : un SÉLECTEUR sur la bande d'une vue, pour un abonné haut placé (App) — `waehle(mb | null)` doit rendre une
+ *  valeur primitive (texte, null) : l'abonné ne se re-rend que quand elle change, jamais à chaque annonce de l'écran. */
+export function useModulBandWahl(view, waehle) {
+  const lese = () => waehle(enteteVueAn(view) ? (stand[view] || null) : null);
+  return useSyncExternalStore(abo, lese, lese);
+}
 /** Appelé par l'écran à chaque rendu (`daten` = null sous AUS : rien n'est annoncé). */
 export function useModulBandMelden(view, daten) {
   useEffect(() => { if (daten) modulBandMelden(view, daten); });

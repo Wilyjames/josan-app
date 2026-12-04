@@ -66,7 +66,7 @@
 // ============================================================
 import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn } from "../projektBuero.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
 import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
@@ -658,13 +658,13 @@ export default function LnPostfach({
               : tt("Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.")}
             onClick={() => d.dokumentId && phaseCOeffnen({
               schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: d.dokumentId })}>
-            📄 {tt("Öffnen")}
+            <LnIkon name="dokument" />{tt("Öffnen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.zuordnen"
             disabled={!rechte.zuordnen.darf || laeuft}
             title={rechte.zuordnen.darf ? tt("Baustelle und Leistungszeitraum bestätigen") : rechtGrund("zuordnen")}
             onClick={() => (offen ? setZuordnenFuer("") : zuordnenOeffnen(d))}>
-            🗂 {tt("Zuordnen")}
+            <LnIkon name="eingang" />{tt("Zuordnen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.freigeben"
             disabled={!rechte.freigeben.darf || laeuft || !!d.freigabe || d.herkunft === "klassisch" || d.vorlage === LNW_PAPIER_VORLAGE}
@@ -674,7 +674,7 @@ export default function LnPostfach({
                   : tt("Die Fassung ist geprüft und darf zur Unterschrift hinausgehen.")}
             onClick={() => d.dokumentId && mitPorte(
               async () => { const bp = bueroProjektFuerDokument(d, bueroProjekte); const r = await dokumentAblage.freigeben(d.dokumentId, bp ? { von: wer, bueroProjekt: bp } : { von: wer }); await zurUnterschriftMelden(r, { data }); return r; }, "Bereit zur Unterschrift")}>   {/* AUD E6 ③ (05.11.2026) : la libération sonne chez les destinataires de la Fassung */}
-            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>✅ {tt("Bereit zur Unterschrift")}</>}   {/* LN-ORDRE W5 : sous AN, un seul verbe pour la libération */}
+            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <><LnIkon name="stift" />{tt("Bereit zur Unterschrift")}</>}   {/* LN-ORDRE W5 : sous AN, un seul verbe pour la libération */}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.annehmen"
             disabled={!rechte.annehmen.darf || laeuft || !d.dokumentId
@@ -708,7 +708,7 @@ export default function LnPostfach({
                 : archiv.vorgeschlagen === null ? tt(NICHT_GEMESSEN)
                   : tt("Abgeschlossen und bearbeitet — Archivierung vorgeschlagen, nichts wird gelöscht.")}
             onClick={() => (archiv.ohneZuordnung === true ? archivierenMitGrund(d) : archivieren(d))}>
-            🗄 {tt("Archivieren")}
+            <LnIkon name="archiv" />{tt("Archivieren")}
           </button>
         </div>
 
@@ -1139,7 +1139,7 @@ export default function LnPostfach({
                       : !clean(erwGrund) ? tt("Ohne genannten Grund wird die Woche nicht wieder geöffnet.")
                         : tt("Die Woche mit Grund wieder öffnen — der Abschluss bleibt im Verlauf lesbar.")}
                     onClick={kwOeffnen}>
-                    🔓 {tt("Woche wieder öffnen")}
+                    <LnIkon name="schloss" />{tt("Woche wieder öffnen")}
                   </button>)}
                 <button type="button" className="btn-dark" data-anker="ln-postfach.kw-schliessen"
                   disabled={!rechte.abschluss.darf || laeuft || !schliessbar.moeglich || !kwDerAnsicht() || !!kwStand}
@@ -1159,7 +1159,7 @@ export default function LnPostfach({
                           + " " + tt("Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.")
                           : tt("Die Woche dokumentarisch abschließen — das ist weder eine Freigabe zur Rechnung noch ein Monatsabschluss.")}
                   onClick={kwSchliessen}>
-                  🔒 {tt("Woche dokumentarisch abschließen")}
+                  <LnIkon name="schloss" />{tt("Woche dokumentarisch abschließen")}
                   {kwDerAnsicht() ? ` · ${kwDerAnsicht()}` : ""}
                 </button>
               </div>

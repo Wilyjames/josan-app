@@ -20,8 +20,10 @@ const KPI = [
   ["reOffenNetto", "RE offen netto", (k) => euro(k.reOffenNetto)], ["restNachOffenenRE", "Rest n. off. RE", (k) => euro(k.restNachOffenenRE)],
   ["posAlarm", "Pos. Alarm", (k) => String(k.posAlarm)], ["posAchtung", "Pos. Achtung", (k) => String(k.posAchtung)],
   ["ntVorschlagEur", "NT-Vorschlag", (k) => euro(k.ntVorschlagEur)], ["letzterBezahlterLN", "Letzter bez. LN", (k) => (k.letzterBezahlterLN ? tagDe(k.letzterBezahlterLN) : "0")],
-  ["monateAbStart", "Monate ab Start", (k) => mengeDe(k.monateAbStart, 4)], ["reOffenAnzahl", "RE offen (Anz.)", (k) => String(k.reOffenAnzahl)],
+  ["monateAbStart", "Monate ab Start", (k) => mengeDe(k.monateAbStart, 1)], ["reOffenAnzahl", "RE offen (Anz.)", (k) => String(k.reOffenAnzahl)],
 ];
+// 04.12 (M11, M3 tour 2, point 9) : six tuiles clés en tête ; le reste en une ligne de méta discrète (mêmes chiffres)
+const KPI_KERN = ["budget", "bezahltNetto", "restNetto", "restAnteil", "reOffenNetto", "ntVorschlagEur"];
 
 function LnFeld({ wert, darf, typ = "text", label, testid, onWert }) {
   if (!darf) return <span>{typ === "date" ? (wert ? tagDe(wert) : "") : wert}</span>;
@@ -44,8 +46,9 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
     <div data-testid={`tracker-los-${los.projektNr}`} style={{ borderLeft: `4px solid ${losFarbe(los, rang)}`, paddingLeft: 8 }}>
       <div className="fns"><b>{los.kurz || los.projektNr}</b> · {t.titel} · <span data-testid="trl-c8">{k.text}</span></div>
       <div className="trk-kacheln" data-testid="trl-kpi">
-        {KPI.map(([id, label, f]) => <div key={id} className="trk-kachel" data-testid={`trl-kpi-${id}`}><div className="trk-k-label">{tt(label)}</div><div className="trk-k-wert">{f(k)}</div></div>)}
+        {KPI.filter(([id]) => KPI_KERN.includes(id)).map(([id, label, f]) => <div key={id} className="trk-kachel" data-testid={`trl-kpi-${id}`}><div className="trk-k-label">{tt(label)}</div><div className="trk-k-wert">{f(k)}</div>{id === "restAnteil" && <div className="trk-k-unter" data-testid="trl-kpi-status"><St s={k.status} /></div>}</div>)}
       </div>
+      <div className="fns trl-meta" data-testid="trl-kpi-meta">{KPI.filter(([id]) => !KPI_KERN.includes(id) && id !== "status").map(([id, label, f]) => <span key={id} data-testid={`trl-kpi-${id}`}>{tt(label)} <b className="tnum">{f(k)}</b></span>)}</div>
 
       <div className="table-scroll">
         <table className="tbl trk-tbl" data-testid="trl-positionen">

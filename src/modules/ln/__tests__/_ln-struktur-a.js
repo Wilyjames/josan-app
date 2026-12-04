@@ -10,7 +10,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
-import { lmvVorC, boxVorC } from "./_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR C : la vue d'avant C d'abord (les gardes strukturAn retirées, à l'octet)
+import { lmvVorC, boxVorC } from "./_ln-struktur-c.js"; import { vorM13 } from "./_ln-format-m13.js";   // M9 (03.12) LN-STRUKTUR C : la vue d'avant C d'abord (les gardes strukturAn retirées, à l'octet)
 
 const K = (f) => readFileSync(join(process.cwd(), "src/modules/ln/components", f), "utf8");
 export const lmvDateien = () => ({ vue: K("LnManagementView.jsx"), eintrag: K("EintragKarte.jsx"), box: K("BoxKarte.jsx") });
@@ -55,7 +55,7 @@ const IMPORTE = [
 ];
 const koerper = (karte) => { const i = karte.indexOf("} = ctx;") + "} = ctx;".length; return karte.slice(i, karte.lastIndexOf("}\n")); };
 /** La vue d'avant A, à l'octet. */
-export function lmvVorA(vue = lmvVorC(lmvDateien().vue), eintrag = lmvDateien().eintrag, box = boxVorC(lmvDateien().box)) {
+export function lmvVorA(vue = lmvVorC(lmvDateien().vue), eintrag = vorM13(lmvDateien().eintrag), box = boxVorC(lmvDateien().box)) {   // M13 format LN 04.12, décision M3 : EintragKarte sans le format de M13 (paires exactes)
   let s = vue.replace(IMPORT_A, "");
   for (const [jetzt, vorher] of IMPORTE) s = s.replace(jetzt, vorher);
   s = s.replace(/\(e\) => eintragKarte\(e, \{[^}]*\}\)/, () => `(e) => {${koerper(eintrag)}}`);
