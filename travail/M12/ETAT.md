@@ -89,3 +89,9 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Captures avant/après (48) + TABLEAU.md : travail/M12/captures-format-1204/.
 - Banc ciblé 12/12, eslint propre ; banc complet UTC/Berlin en cours.
 - Recouvrement M11 : ProjekteBereich.jsx l.36 (M11) / l.37 (M12), garder les deux.
+
+## 04.12 lnb-projekte — BLOQUÉ (garde-fous), décision M3
+- m12/lnb-projekte-1204 @5ac090e959, en local, pas poussée.
+- Le menu suit role_permissions (ansicht.projekte, déjà semé, sans ln_manager), donc DISPO_ALLOW seul n'a aucun effet en prod.
+- 5 garde-fous d'autres lots en échec à cause du changement (sim5, qm1, lauf4/profile, w4-rechte-einheit, a2-outils-06). UTC et Berlin identiques.
+- Options envoyées à M3 : (A) la propriétaire coche le droit dans Rechte (recommandé), ou (B) migration de saat + mise à jour des garde-fous.
