@@ -206,7 +206,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
                     data-stufe3-geste="zurueck" onClick={() => setFrage(true)}>{tt(T.zuruecksetzen)} ({tt("Version")} {sicht.zurueck.von} → {sicht.zurueck.version})</button>
                 : <>
                     <span style={S.text} role="status">{tt(T.zurueck_frage)}</span>
-                    <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !grundOk} data-stufe3-geste="zurueck-ja" onClick={zurueck}>{tt("Ja, zurücksetzen")}</button>
+                    <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined} data-stufe3-geste="zurueck-ja" onClick={zurueck}>{tt("Ja, zurücksetzen")}</button>
                     <button type="button" className="pa2-btn" disabled={laeuft} data-stufe3-geste="zurueck-nein" onClick={() => setFrage(false)}>{tt("Nein")}</button>
                   </>}
             </div>
