@@ -108,10 +108,10 @@ beforeAll(async () => {
     const st = ss.map((s) => ({ nr: s.nr, funktion_id: s.funktion_id, titel: s.titel, frist_werktage: s.frist_werktage,
       ...(id === "fahrzeug" && s.nr === 3 ? { aufgabe_id: ANKER } : {}) }));
     await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb)", [id, `Ablauf ${id}`, J(st)]);
-    await q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values ('ablauf', $1, $2, 'Banc A4', md5($3))`,
+    await q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values ('ablauf', $1, $2, 'Banc A4', md5($3)) on conflict (art, element) do update set kategorie = excluded.kategorie, grund = excluded.grund, fingerabdruck = excluded.fingerabdruck`,
       [id, FX.klassen_ablauf[id], `Ablauf ${id}`]);
     for (const s of ss) {
-      await q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values ('schritt', $1, $2, 'Banc A4', md5($3))`,
+      await q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values ('schritt', $1, $2, 'Banc A4', md5($3)) on conflict (art, element) do update set kategorie = excluded.kategorie, grund = excluded.grund, fingerabdruck = excluded.fingerabdruck`,
         [`${id}#${s.nr}`, s.klasse, `${s.funktion_id}|${s.titel}`]);
     }
   }
@@ -215,7 +215,7 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
     expect(zustaende(l, "schritte")["schritt:fahrzeug#3"]).toBe("gesperrt/lohn");
     expect(await ueb(["schritt:fahrzeug#2", "schritt:fahrzeug#3"], l.stand)).toMatch(/^22023 Abgelehnt: schritt:fahrzeug#3 — was zum Lohn geht, bleibt beim Lohn/);
     expect(await roh()).toBe(vor);
-    await q("update public.netz_schutz_klassen set kategorie = 'plan', version = 1 where art = 'schritt' and element = 'fahrzeug#3'");
+    await q("update public.netz_schutz_klassen set kategorie = 'plan' where art = 'schritt' and element = 'fahrzeug#3'");
     // (b) la fonction d'arrivée devient une fonction Lohn (son nom le dit)
     await q("update public.tagesbericht_funktionen set name = 'Lager & Lohnbüro' where id = 'lager_fuhrpark'");
     vor = await roh();
@@ -242,6 +242,8 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
     const zeilen = await eins("select (select count(*) from public.tagesbericht_themen)::int t, (select count(*) from public.tagesbericht_zuordnungen)::int z");
     const l = await lesen();
     wahl = anwendbar(l);
+    const kVor = Object.fromEntries((await q("select element, version from public.netz_schutz_klassen where art = 'schritt'")).map((x) => [x.element, x.version]));
+    const paieVor = (await eins("select count(*)::int n from public.netz_schutz_klassen where kategorie = 'paie'")).n;
     const t0 = Date.now();
     const r = await ueb(wahl, l.stand);
     expect(Date.now() - t0).toBeLessThan(5000);
@@ -270,11 +272,10 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
       const klasse = FX.modelle[s.ablauf_id].find((x) => x.nr === s.nr).klasse;
       expect(s.zustand, s.id).toBe("schon");
       expect(k.kategorie, el).toBe(klasse);
-      if (FREI.includes(el)) { expect(k.version, el).toBe(1); expect(k.fingerabdruck).not.toBe(k.soll); expect(s.klasse).toBe("neu"); }
-      else { expect(k.version, el).toBe(2); expect(k.fingerabdruck).toBe(k.soll); expect(s.klasse).toBe(klasse); }
+      if (FREI.includes(el)) { expect(k.version, el).toBe(kVor[el]); expect(k.fingerabdruck).not.toBe(k.soll); expect(s.klasse).toBe("neu"); }
+      else { expect(k.version, el).toBe(kVor[el] + 1); expect(k.fingerabdruck).toBe(k.soll); expect(s.klasse).toBe(klasse); }
     }
-    expect((await eins("select count(*)::int n from public.netz_schutz_klassen where kategorie = 'paie'")).n)
-      .toBe(Object.values(FX.modelle).flat().filter((s) => s.klasse === "paie").length + Object.values(FX.klassen_ablauf).filter((k) => k === "paie").length);
+    expect((await eins("select count(*)::int n from public.netz_schutz_klassen where kategorie = 'paie'")).n).toBe(paieVor);
     // Aufgaben : « Entfällt ab » = fin la veille ; les 2 déplacées renaissent chez la cible ; les 5 « à vérifier » intactes
     for (const a of FX.liste.aufgaben) {
       const alt = await eins("select gueltig_bis = public.tagesbericht_heute() - 1 ok, archiviert_am from public.tagesbericht_themen where funktion_id = $1 and titel = $2 and gueltig_ab = '2026-01-01'", [a.funktion_id, a.titel]);
