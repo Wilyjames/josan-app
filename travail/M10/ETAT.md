@@ -849,3 +849,6 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 
 ## Réponse propriétaire (après 14:35Z) — T11
 « oui » aux deux questions de T11 : sous netz:cockpit_alle_1204 AN, le cockpit en lecture REMPLACE « Mein Teil des Netzes » (QV-2) dans Mein Tagesbericht ; les phrases d'état et les textes de la carte de pause écrits par A10 sont validés. Aucun changement de code nécessaire (m10/a-t11-1204 @b97d231ab8 fait déjà ainsi).
+
+## Archivage (ordre de la propriétaire)
+Sessions cloud archivées, toutes « unpushed_work: false », branche et rapport sur origin/bus : B1 (m10/b-plan-dispo-1204 @c9e5fd6d90, B/plan-dispo.md), B2 (m10/b-ln-rechnung-1204 @0778825ac8, B/ln-rechnung.md), B5 (m10/b-echtzeit-nav-1204 @de51775d0f, B/echtzeit-nav.md), et la session B4 « reprise » ouverte par erreur (rien écrit). Réversible (unarchive) si la relecture a une question. Restent ouvertes : B3 (en cours), B4 (attend 3 réponses de la propriétaire).
