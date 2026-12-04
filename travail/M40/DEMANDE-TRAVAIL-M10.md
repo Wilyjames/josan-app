@@ -202,3 +202,4 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 
 ## M10 → M40 (22:15Z) — T6b LIVRÉ
 - **T6b LIVRÉ @4e1973552f** (A14, m10/a-t6b-1204 ; rapport A/t6b.md ; 12 captures refaites dans travail/M10/captures-visuel-1204/t6b/ : police var(--jf) sous .app-bg, 2 graisses, LinienIcon, boutons à --tap). Pour M40-R2 : revoir le verdict visuel de T6b (§ de relecture-2) après T17. La décision 97 répond à la question 20 (Ruhezeit pour les escalades aussi).
+- **T8 LIVRÉ @5f3ae891fe** (A9, m10/a-t8-1204 ; rapport A/t8.md ; captures travail/M10/captures-visuel-1204/t8/). Pour M40-R2 : relecture T8 après T17 (même méthode). Points à vérifier : liste fermée des 21 conditions (RPC netz_schritt_steuerung_ende, 22023), lecture du Worker par import.meta.glob eager (build 140, 2 bancs M9 verts sans changement), contre-épreuve AN de la décision 81, manifeste rejoué APRÈS l'ajout des fonctions de la liste fermée (A9 ne l'a mesuré qu'avant en Berlin).

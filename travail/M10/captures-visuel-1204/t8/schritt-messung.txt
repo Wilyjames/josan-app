@@ -1,1 +1,4 @@
 [schritt] CPU×4, 390 px : Simulieren (Reihenfolge, Ablauf le plus chargé) — tâches longues 0, max 0 ms (aucune) ; ≈ 1192 ms du clic au résultat (borne haute, attente comprise)
+[schritt] CPU×4, 390 px : Simulieren (Reihenfolge, Ablauf le plus chargé) — tâches longues 0, max 0 ms (aucune) ; ≈ 1209 ms du clic au résultat (borne haute, attente comprise)
+[schritt] CPU×4, 390 px : Simulieren (Reihenfolge, Ablauf le plus chargé) — tâches longues 0, max 0 ms (aucune) ; ≈ 1188 ms du clic au résultat (borne haute, attente comprise)
+[schritt] CPU×4, 390 px : Simulieren (Reihenfolge, Ablauf le plus chargé) — tâches longues 0, max 0 ms (aucune) ; ≈ 1199 ms du clic au résultat (borne haute, attente comprise)
