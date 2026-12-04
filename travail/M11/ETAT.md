@@ -66,3 +66,5 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - V-C2-6 est fait sur les cartes de M11 : 2 graisses (400/600). Dans la vraie app, seules l'en-tête du projet et Machbarkeit (M12) dépassent encore.
 - V-C2-2 n'est pas reproduit chez M11. La cause probable est chez M12 (LnVersandSchirm.jsx:59) ; j'attends la capture de M10.
 - Rapport : captures-format-1204/runde5-graisses/RAPPORT-V-C2.md
+
+- 18:33Z M3 : 295e25ca43 reçu, il ira dans le train 18. V-C2-2 est clos pour M11 (M12 l a réglé). M3 transmet à M12 l en-tête du projet et Machbarkeit.
