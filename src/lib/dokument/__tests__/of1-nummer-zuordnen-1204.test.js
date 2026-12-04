@@ -125,6 +125,21 @@ describe("③ la porte nachfuehren", () => {
     expect(r.refus, JSON.stringify(r.refus)).toBeUndefined();
     expect([r.art, r.dokument.lnNummer]).toEqual(["angelegt", "F-2026-0006"]);
   }, 60000);
+  //  Revue M3 train2 (04.12) : l inscription n est PAS attendue — un RPC qui ne répond jamais ne retient pas la naissance.
+  it("un inscripteur qui ne répond JAMAIS : la naissance rend quand même, le LN est rangé", async () => {
+    const entwurf = entwurfBauen();
+    const { ablage } = await frisch();
+    let appele = 0;
+    const r = await Promise.race([
+      ablage.nachfuehren({ ...entwurf, baustellen: ["P-Musterhalt"], von: "P-LN", grund: "Test",
+        lnNummerHolen: async () => "F-2026-0007", lnNummerZuordnen: () => { appele += 1; return new Promise(() => {}); } }),
+      new Promise((res) => setTimeout(() => res("BLOQUÉ"), 20000)),
+    ]);
+    expect(r).not.toBe("BLOQUÉ");
+    expect([r.art, r.dokument.lnNummer]).toEqual(["angelegt", "F-2026-0007"]);
+    await new Promise((res) => setTimeout(res, 0));
+    expect(appele).toBe(1);
+  }, 60000);
 });
 
 describe("④ les appelants", () => {

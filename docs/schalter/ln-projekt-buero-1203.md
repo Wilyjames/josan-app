@@ -111,6 +111,10 @@ journalisé (projet, année, n, qui, quand, LN reçu ou perdu).
 - Bänke: `src/modules/ln/__tests__/of1-ln-nummer-journal-pglite.test.js`,
   `src/lib/dokument/__tests__/of1-nummer-zuordnen-1204.test.js`.
 
+**Revue M3 train2 (04.12), zur Kenntnis genommen:**
+- `ln_nummer_zuordnen` prüft nur `schreiben.ln`. Jeder Inhaber dieses Rechts kann eine FREIE Nummer (`ln_id` null) an eine beliebige `ln_id` hängen. Eine schon zugeordnete Nummer bleibt fest (23505). Das ist so angenommen: Das Journal ist eine Spur, keine Berechtigungsgrenze, und die Nummer auf dem Dokument selbst ändert sich dadurch nicht.
+- Die Zuordnung nach der Geburt wird nicht mehr abgewartet (`void`, `ablage.js`). Ein langsamer RPC verzögert weder Schnappschuss, Invalidierung noch Spur. Antwortet er nie, bleibt die Nummer « verloren ».
+
 ## Offen (spätere Scheiben)
 Vorbereitung im planFolger, Gabarit-Wahl beim PDF-Füllen, Freigabe-Garde im LN-Manager.
 

@@ -29,3 +29,8 @@ update public.app_config set value = value || '{"plan:sakra_gsmr_auto_1203": "an
 
 ## Rücksprung
 Eintrag entfernen. Schon geschriebene Auto-Zeilen bleiben als normale Materialzeilen im Plan stehen (sie tragen nur das Feld `auto`) ; der LN zeigt wieder nur die Sakra-Zeile des Tages.
+
+## Revue M3 train2 (04.12)
+- Nur der Posten, der die Sakra geändert hat, schreibt. Ein in Echtzeit EMPFANGENER Wechsel schreibt nichts: Ohne diese Regel hätte jeder offene PlanEdit mit Material-Recht dieselbe Woche N-mal geschrieben. Das Zeichen der lokalen Geste: Die Woche wartet oder fliegt in der Schreib-Warteschlange des Plans (`plan:schreiben:<tag>` im Eingabe-Register, `eingabeLaeuftFuer`). App.jsx ist unverändert.
+- `tageVon` ist auf die Tage 0–6 begrenzt, die `matTagMonat` kennt.
+- Banc: `sakra-gsmr-1203-crochet` (drei Posten, Empfang während einer lokalen Eingabe, Tag 8).

@@ -163,10 +163,10 @@ export function gsmrAutoAbgleich(block, tag, { artikel = [], istSakra = gsmrPfli
   return [...mat.filter((_, i) => !raus.has(i)), ...neu];
 }
 
-/** Les jours d'un Kasten : ceux des cellules et ceux des lignes de matériel. */
-function tageVon(block) {
-  const n = Math.max(7, ...((block && block.pers) || []).map((p) => (p && Array.isArray(p.perDay) ? p.perDay.length : 0)));
-  return Array.from({ length: n }, (_, i) => i);
+/** Les jours d'un Kasten : les sept jours de la semaine, 0–6 — ceux que `matTagMonat` connaît
+ *  (revue M3 train2 : un `perDay` plus long ne fait plus naître de jour 7+). */
+function tageVon() {
+  return [0, 1, 2, 3, 4, 5, 6];
 }
 
 /** Les Sakra de chaque jour de chaque Kasten : `{ "bi:d": "k1|k2" }`. */

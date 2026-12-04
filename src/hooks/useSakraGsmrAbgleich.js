@@ -14,6 +14,11 @@
 //    main reste retirée tant que les Sakra du jour ne bougent pas).
 //  · Un jour d'un mois clos (`gesperrt`) n'est pas écrit.
 //  · Idempotent : si un autre poste a déjà posé la ligne, rien ne s'écrit.
+//  · SEUL le poste qui a fait le changement écrit (revue M3 train2, 04.12) : un
+//    changement de Sakra REÇU en temps réel n'écrit rien ici. Le signe du geste
+//    local : la semaine attend ou vole dans la file d'écriture du plan
+//    (`plan:schreiben:<tag>`, inscrit par `schreibFile` au registre des saisies).
+//    Sinon N PlanEdit ouverts écriraient N fois la même semaine.
 //
 //  Pourquoi un crochet et pas une enveloppe de `mut` : la ligne `mut` de
 //  PlanEdit est épinglée telle quelle par cinq bancs (sim5-o1, sim5-x04,
@@ -21,6 +26,12 @@
 // ============================================================
 import { useEffect, useRef } from "react";
 import { sakraGsmrAutoAn, sakraBild, gsmrAutoAbgleich } from "../lib/sakraGsmr.js";
+import { eingabeLaeuftFuer } from "../modules/pwa/neue-version.js";
+
+/** Vrai si la semaine `tag` a une écriture LOCALE en attente ou en vol (le geste vient de ce poste). */
+export function lokalGeschrieben(tag, laeuft = eingabeLaeuftFuer) {
+  return tag != null && tag !== "" && !!laeuft("plan:schreiben:" + tag);
+}
 
 /** Les jours (Kasten, jour) dont les Sakra diffèrent entre deux images. */
 export function geaenderteTage(alt, neu) {
@@ -44,7 +55,7 @@ export function zuSchreiben(woche, tage, { artikel = [], gesperrt = null } = {})
   });
 }
 
-export function useSakraGsmrAbgleich({ week, artikel, darf, schreiben, gesperrt }) {
+export function useSakraGsmrAbgleich({ week, artikel, darf, schreiben, gesperrt, lokal = lokalGeschrieben }) {
   const vorher = useRef(null);
   useEffect(() => {
     if (!darf || !week || !Array.isArray(week.blocks) || !sakraGsmrAutoAn()) { vorher.current = null; return; }
@@ -52,6 +63,7 @@ export function useSakraGsmrAbgleich({ week, artikel, darf, schreiben, gesperrt 
     const alt = vorher.current;
     vorher.current = { tag: week.tag, bild };
     if (!alt || alt.tag !== week.tag) return;
+    if (!lokal(week.tag)) return;   // reçu en temps réel : le poste d'origine écrit, pas celui-ci
     const tage = zuSchreiben(week, geaenderteTage(alt.bild, bild), { artikel, gesperrt });
     if (!tage.length || typeof schreiben !== "function") return;
     schreiben((w) => {
