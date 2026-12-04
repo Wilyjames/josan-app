@@ -33,7 +33,7 @@ const S = Object.freeze({
   grund: { flex: "1 1 100%", color: "var(--tx-muted)", fontSize: "var(--t-klein)" },
   reihe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", minWidth: 0 },
   feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, maxWidth: "40rem", fontSize: "var(--t-klein)", fontWeight: "var(--fw-stark)", color: "var(--tinte)" },
-  eingabe: { minHeight: "var(--tap)", width: "100%", minWidth: 0, boxSizing: "border-box", font: "inherit", fontSize: "var(--t-text)",
+  eingabe: { minHeight: "var(--tap)", width: "100%", minWidth: 0, boxSizing: "border-box", font: "inherit", fontSize: "var(--t-text)", fontWeight: "normal",
     padding: "0 var(--sp-3)", color: "var(--tinte)", background: "var(--flaeche)", border: "var(--bd)", borderRadius: "var(--r-s)" },
 });
 const mitStand = (kurz, verlauf) => (verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz);
