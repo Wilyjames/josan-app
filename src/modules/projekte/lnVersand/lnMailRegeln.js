@@ -43,10 +43,8 @@ export function adressenLesen(roh) {
 /** Remplit {Variable} ; une variable inconnue reste telle quelle ; `einzeilig` retire les retours (objet). */
 export function variablenFuellen(vorlage, werte, { einzeilig = false } = {}) {
   const w = werte && typeof werte === "object" ? werte : {};
-  const LEER = "\u0000";   // M10-C5 D-C3-6 : une variable VIDE emporte son séparateur dans la parenthèse (« (, G0115…) » → « (G0115…) »)
   const s = String(vorlage == null ? "" : vorlage).replace(/\{([A-Za-z-]+)\}/g, (m, k) =>
-    VARIABLEN.includes(k) ? (txt(w[k]) || LEER) : m)
-    .replace(/\(\s*\u0000\s*,\s*/g, "(").replace(/\s*,\s*\u0000\s*\)/g, ")").replace(/\s*\(\s*\u0000\s*\)/g, "").split(LEER).join("");
+    VARIABLEN.includes(k) ? txt(w[k]) : m);
   return einzeilig ? s.replace(/[\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim() : s;
 }
 
