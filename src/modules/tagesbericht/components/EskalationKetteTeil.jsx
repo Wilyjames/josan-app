@@ -213,6 +213,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
       </label>
       <div style={S.knoepfe}>
         <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="simulieren" data-kette-geste="simulieren" disabled={laeuft || !!rechnet}
+          title={rechnet ? tt("Simuliere …") : laeuft ? tt("Bitte warten …") : undefined}
           aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? <><LinienIcon name="clock" size={18} />{`${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}`}</> : <><LinienIcon name="chevron" size={18} />{tt("Simulieren")}</>}</button>
         {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button> : null}
       </div>
@@ -236,7 +237,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
               onChange={(e) => setGrund(e.target.value)} data-kette-grund="" /></label>
           {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
           <div style={S.knoepfe}>
-            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
+            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Bitte erneut simulieren.") : !grundOk ? tt(T.grund_fehlt) : laeuft ? tt("Bitte warten …") : undefined} onClick={uebernehmen}><LinienIcon name="check" size={18} />{tt("Übernehmen")}</button>}
             <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" disabled={laeuft} onClick={verwerfen}><LinienIcon name="kreuz" size={18} />{tt("Verwerfen")}</button>
           </div>
         </div>
