@@ -99,8 +99,6 @@ function kalender(feiertage) {
 }
 /** Le jour ouvré RP `n` jours après `tag` (exporté pour les bancs). */
 export function werktagePlus(tag, n, feiertage = []) { return kalender(feiertage).plus(tag, n); }
-/** M10 (04.12) lot G1 : le même calendrier (mémorisé), relu par rejeuGlobal.js pour recalculer « avant » par tranches (hier : privé). */
-export { kalender as reglageKalender };
 
 /** Le pas d'un Ablauf dans le verlauf. → { funktion_id, frist_werktage } | null */
 function schrittVon(verlauf, ablaufId, nr) {

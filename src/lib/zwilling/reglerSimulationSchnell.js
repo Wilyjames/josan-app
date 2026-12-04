@@ -747,13 +747,3 @@ export async function simulierenZerlegt({ verlauf, alt, neu, stichtag, budgetMs 
   if (typeof fortschritt === "function") fortschritt(gesamt, gesamt);
   return { ergebnis: e.wert, echt, abgebrochen: false };
 }
-
-// ------------------------------------------------------------ M10 (04.12) lot G1 « rejeu global » (clé zwilling:rejeu_global_1204)
-/** UN rejeu rapide, préparation comprise, en générateur (hier : la préparation d'un rejeu seul — vorbereiten — tenait en un bloc,
- *  seul simulierenZerlegt la découpait) : « yield 0 » entre les morceaux de la préparation, « yield 1 » après chaque passage ; la
- *  valeur de retour = rejoue(verlauf, einstellungRoh, opts) du modèle, à l'octet. Aucun autre code de ce fichier ne change. */
-export function* rejoueZerlegt(verlauf, einstellungRoh, opts = {}) {
-  const vb = yield* vorbereitenSchritte(verlauf, opts.stichtag);
-  yield 0;
-  return yield* rejoueSchritte(verlauf, einstellungRoh, opts, vb);
-}
