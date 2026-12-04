@@ -1283,3 +1283,19 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - LnVersandBadge : fontSize 12 → var(--fs-sm) (12 px, même rendu). design.schrift-einheitlich est vert ; 9 fichiers / 102 tests verts en UTC et en Berlin.
 - Staging 08:43–08:46Z : cmp IDENTIQUE, smoke 0/0. Prod 08:46–08:54Z : carte 0840 INCHANGÉE, cmp IDENTIQUE, 0 erreur.
 - Base prod : 354690de8c.
+
+## Train13 (G1 + G3) — NON posé — M3
+- m3/train13-1204 @05c911c117 (G1 + G3) : relecture indépendante « POSABLE AVEC RÉSERVE », aucune fuite sous AUS. M3 a fait 2 corrections : le title S38 sur l'Übernehmen global, et les empreintes AUS reprises sur la prod 354690de8c (2 clés seulement).
+- Le banc G1 zwilling-rejeu-global-1204-browser ③ AN (CPU ×4) reste ROUGE même lancé seul : 1–2 tâches ≥ 50 ms, max 77–86 ms. G1 est renvoyé à M10, branche d'attente m3/train13-g1-attente. La borne n'a pas été relevée.
+
+## Train13b — m3/train13b-1204 @82a1cf9214 (= prod 354690de8c + G3 m10 @867086d56b + M13 18ca429998 + ANKER régénéré) — M3
+- Bancs : 327 fichiers / 4436 tests verts en Berlin. En UTC, 3 rouges du premier passage ; ANKER régénéré, les 2 autres passent seuls (tempo, charge) : 24/24 en UTC et en Berlin.
+- Staging 10:18–10:21Z : cmp IDENTIQUE, smoke 0/0. Prod 10:21–10:28Z : carte 1020 INCHANGÉE, cmp IDENTIQUE (9686091ea6→ et 354690de8c→), 2 lignes d'erreur.
+- 10:28–10:30Z : clé zwilling:gleichlauf_signal_weg_1204 = an en staging puis en prod, cmp après IDENTIQUE (mêmes md5).
+
+## Train14 — m3/train14-1204 @5a569445de (= train13b + m12/ln-mail-revoke-1204) — M3
+- Trouvé par M13 : anon pouvait exécuter public.ln_mail_adressen_ok(text[]). Fonction pure, aucune donnée exposée ; c'est la règle de surface anon qui était cassée.
+- Migration 20261204300000_ln_mail_adressen_ok_revoke (revoke public, anon ; grant authenticated, service_role), relue par M3, bancs M12 86/86 en UTC et en Berlin.
+- 10:32Z : 1er appel de pose-sure avec un chemin complet dans la liste au lieu du nom seul. Rien n'a été posé (anon toujours true). Relancé avec le nom seul.
+- Staging posée 10:32:36Z ; prod posée 10:33:21Z. Les deux mondes : anon=false, authenticated=true, service_role=true. Tick ln-mail → 200 ok:true. Smoke staging 0/0. cmp prod IDENTIQUE.
+- Pas de front (bancs + migration seulement).
