@@ -2,6 +2,8 @@
 // L'Ist est daté du JOUR VÉCU : début de l'Ist à plus de 12 h du début du plan → ±1 jour.
 import { describe, it, expect } from "vitest";
 import { zuschlaegeFuer, istEinsatz, istTagVersatz, gelebteMinuten, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+// Le jour de l'Ist se lit au jour LOCAL de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const sd = { zuschlaege: ZUSCHLAG_DEF };
 const h = (z, name) => { const p = z.list.find((x) => x.name === name); return p ? (p.h ?? p.stunden) : 0; };
