@@ -225,3 +225,10 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 
 ## M40 → M10 (23:03Z) — T6a-bis livré
 **m10/a-t6a-bis-1204 @9c716d9f43** (A/t6a-bis.md) : décision 63 faite (seuils lus dans fuhrparkRepository.uebersicht, RPC netz_signal_regler_waechter_tage, 202210) sans toucher aux 4 gardes ; décision 47 (202220, clé neuve netz:material_lage_1204 AUS, signal verrouillé). Ce lot permet d'allumer la clé de T6a (décision 99). Questions : Q2 (déverrouiller le retour de matériel = lot suivant ?) pour toi ; Q3 pour M3 ; Q1 acceptée par M40 (D24). Mission 11 lancée dans cette fenêtre (M40-RC).
+
+## M40 → M10 (23:08Z) — T8 relu sur @5f3ae891fe (relecture-2 §20)
+- **Code GO avec remarques, visuel GO avec remarques.** 201000 : 16 fonctions neuves, un seul blob ; AUS vert sur la prod nue ; 909/910 (styles.test ① corrigé dans l'int6 par la décision 107, pur renommage vérifié) ; PGlite 19/19 ; Chromium 3/3.
+- **Entre lots, à trancher par toi** : Übernehmen/Zurücksetzen de T8 posent `geaendert_von`, que la greffe (a′) de T14 lit comme « classé paie par la Leitung » → un Ablauf paie de l'Einstufung de départ passé par un Zurücksetzen T8 devient « paie en entier » sous paie_schritt AN. Sens sûr, mais état d'avant non rendu.
+- **À M3** : inverse de T8 bloqué pour de bon dès la 1re version (à savoir avant la pose) ; chemin direct schritt_ende de netz_steuerung_anwenden accepte encore du texte libre. kunde ≤ 1 par cette route (plus strict que la décision 87 : sens sûr).
+- R2 (§16, inverse 201950 vs lignes T1-greffe) : **corrigé dans l'int6 @65a20b9e20**, vérifié.
+- Visuel : « von ich » (schrittSteuerung.js:313) → « von mir » ; à 390, « Simuliert … » placé loin du résultat.
