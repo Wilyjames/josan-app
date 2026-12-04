@@ -422,3 +422,53 @@ n'est jamais présenté comme « rien à faire ».
 - (b) Deux boutons voisins : « Erledigt melden » (contour, étapes de « Meine Ablauf-Schritte ») et « Erledigt » (or plein, étapes du Netz). Leurs sens sont proches et
   leurs styles différents. Ce n'est pas bloquant, mais la Leitung devrait trancher : même mot et même poids, ou une phrase qui dit la différence.
 - (c) « Nicht gelesen. » seul : il manque un « bitte später erneut » ou un bouton « Erneut lesen » (le composant ne relit qu'au montage).
+
+## 17. Fusion T14 @9505d2bcdb — `m10/a-t14-fusion-1204` (M40-T14F ; base A3 @aad2f945c4, relue au §14 ; migrations 200300 modifiée, 200310, 200320) — **code GO avec remarques ; porte visuelle GO avec remarques**
+
+Relu le 04.12, 22:40–23:00Z, par M40-R2 (mission D22 n° 2). Delta relu depuis aad2f945c4 (le reste a déjà été relu au §14). 13 commits, tous signés M40-T14F, sans
+ligne d'attribution. La tête est contenue dans l'int6 actuelle. Rapport `A/t14-fusion.md` lu en entier.
+
+- **Balayage du delta (11 fichiers, +388 / −13)** : rien d'interdit ; 0 lookbehind ; 0 DELETE ; 0 secret ; pas de cron ; aucune écriture client neuve. 4 bancs existants
+  modifiés, et chacun en sort renforcé : la liste NEU gagne `netz_paie_schritt_leitung` ; l'AUS gagne le md5 du Cockpit sans la carte et « une seule carte » ;
+  Chromium gagne `not.toMatch(/undefined|null|NaN/)` ; la scène passe sous `.app-bg`. L'ancienne assertion de longueur reste, et s'ajoute au md5.
+- **Greffe (a′) `netz_paie_schritt_leitung(text)` — elle ne change AUCUN calcul de paie (vérifié ligne à ligne)** :
+  - elle ne lit que `netz_schutz_klassen` (art `ablauf`, kategorie `paie`, `geaendert_von` non nul) et `tagesbericht_ablaeufe.name` ; aucune table Lohn, Urlaub, Zeitbefund
+    ou Stundenzettel ; aucune écriture ; `stable` ; service_role seulement ; jamais null ;
+  - son seul appel est dans `netz_motor_schutz`, ligne T14 : `if v_pe is false and not netz_paie_schritt_leitung(p_ablauf) then null; else <jugement d'hier>`. Sous la clé
+    `netz:paie_schritt_1204` AUS, `v_pe` reste null : la branche `else` d'hier joue, à l'identique. Sous AN, la greffe ne fait que **remettre le jugement d'hier**
+    (paie si l'Ablauf parent est classé paie) pour les étapes d'un Ablauf que la Leitung a classé paie. Elle ne peut que **garder plus d'étapes en « paie »** (≤ 1 ou
+    0), jamais en libérer une. C'est le sens sûr, et cela suit le classement explicite de la Leitung ;
+  - ce qui change, c'est le NIVEAU du moteur (classe de protection), pas une somme, un taux ou une heure. La condition 5 est tenue.
+  - Nit : le rapprochement par nom normalisé (« modèle recréé sous le même nom ») fait correspondre `coalesce(nom, '')` = `''`. Si un Ablauf classé paie par la Leitung
+    avait un nom vide, tout Ablauf inconnu ou sans nom deviendrait paie. Effet du côté sûr uniquement ; à fermer par `nullif(…, '')` lors d'une prochaine retouche.
+- **Décision 87** (`geldGeste`, paramètre `kundeFrei`) : la valeur par défaut false redonne le jumeau d'hier ; `kunde_frei` n'est lu que s'il est `=== true`. Banc ⑦ :
+  0 écart sous AUS ; sous AN, le jumeau n'est jamais plus strict que le moteur. L'`it.fails` documente l'égalité complète (40 gestes) et dit quand elle doit passer au
+  vert (rapport §6.5) : conforme à D13. La clé kunde reste AUS, jamais avant la propriétaire.
+- **D10 / D12** : 200000 n'est pas touchée (blob f4b9034200, le même dans int5, int6, A3 et la fusion) ; 200310 est gardée (ccfdf66f48, identique à A3) ; 200320 est
+  inchangée (24ae8435ca). Le repli « sur place » est seulement écrit (§3), aucune branche « surplace » n'existe. ⑥b : les quatre clés AN, 200320 → 200310 sans erreur.
+- **Condition 4** : tenue par la fonction auxiliaire `netz_geld_stufe1_verlauf` (corps T0 + ligne T14), pas par un corps T14 de `netz_zwilling_verlauf`. Banc ① vert,
+  et rejeu à blanc sur l'int6 selon le rapport. C'est un écart à la lettre de la condition, que le rapport assume ; il reste à M3 de l'accepter (D13-3, question 3).
+- **Collision 200300 (rappel §14, toujours vraie)** : 3 blobs sur origin, 5a40e27c28 (A3), d499a90086 (ancien conteneur) et **d8b835a12a (fusion = int6)**. Seule
+  l'int6 part en pose ; les branches `a-t14-1204` et `zw-paie-schritt-stufe3-1204` ne partent jamais.
+- **Limite ⑥ (D13-4)** : le passage qui suit la proposition n'exécute aucune action, donc la garde « aucune action Lohn » est vraie sans avoir été exercée. Il faut un
+  monde avec une action Lohn candidate avant d'allumer `netz:stufe3_vorschlag_1204` (question 4 à M10).
+- **Paire AUS (rejouée)** : `netz-stufe3-vorschlag-1204-aus` vert sur la branche. Copiée sur la **prod nue ecb654f141** (avec `stufe3Vorschlag.js`) : les 8 rendus md5
+  × 4 formes d'AUS et « an sans tagesbericht:netz » passent, puis le test tombe sur la contre-épreuve AN (carte absente) : **AN rouge**, en UTC et en Berlin. Rappel :
+  tout est dans un seul `it`, donc l'ordre des assertions fait la preuve. Il serait plus net de séparer l'AUS et la contre-épreuve en deux `it`.
+- **Bancs rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : légers (14 fichiers : aus, carte, l5b, p4, p6, paie-7, regler-simulation, 2 simulationsbericht,
+  3 netz-cockpit-1202, gardes hf-ios) **169/169 ×2** ; PGlite (8 fichiers : paie-schritt, stufe3-vorschlag, greffen, geld-stufe1, gleichlauf-1201, motor-1201,
+  vertretung, t12) **110/110 + 1 échec attendu (`it.fails` ⑦) ×2** ; Chromium `netz-stufe3-vorschlag-1204-browser` **1/1 ×2**. Build et manifeste : non rejoués
+  ici (rapport : 140 et 0 écart). La fusion est contenue dans l'int6, dont le build et le manifeste sont rejoués par l'intégrateur.
+
+**Verdict code : GO avec remarques.** Pose : seulement par l'int6 (collision 200300). Avant l'allumage de `netz:stufe3_vorschlag_1204` : un monde ⑥ avec une action Lohn
+candidate. Avant `netz:kunde_stufe3_1204` : les 40 gestes réglés, et la propriétaire.
+
+**Porte visuelle : GO avec remarques** (8 captures avant/après ; regardées : 390-hell-nachher, 1280-dunkel-nachher). Les trois défauts du NON du §14 sont corrigés :
+police de l'app (`.app-bg`), Ablauf et étape nommés par leur modèle et leur titre, Glocke par son texte (« Signal „Fahrgemeinschaft: Problem mit dem Fahrzeug“ »).
+Aucun id brut, aucun undefined. 390 : pas de débordement, coupures propres.
+- (a) En clair, le bouton principal « Übernehmen » est **noir plein**, alors que les autres cartes de la soirée (T17, T1-greffe) et le sombre de cette même carte ont
+  l'or. Les boutons sont des rectangles arrondis à côté des pilules des autres cartes. À aligner sur la classe de bouton principal de la maison.
+- (b) En 1280 sombre, la partie « Was sich in vier Wochen geändert hätte » a un fond plus clair qui déborde jusqu'au bord gauche de la carte (la bordure disparaît à
+  partir de cette ligne). Un conteneur sans marge ? À regarder.
+- (c) Ligne « Signal · alle Gesten: Stufe 1 — Zeile mit Kennung — nur in der Steuerung » : un signal sans nom, montré comme tel. Le motif est dit, c'est acceptable
+  (D9), mais la Leitung ne sait pas de quel signal il s'agit.
