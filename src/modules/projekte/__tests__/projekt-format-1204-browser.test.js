@@ -91,7 +91,7 @@ const sollMessen = () => {
   };
 };
 
-const ntMessen = () => {
+const ntMessen = async () => {
   const sec = document.querySelector('[data-anker="projekte.nachtraege"]').closest("section");
   const reg = sec.querySelector("[data-tracker=register]");
   const breit = (e) => e.scrollWidth - e.clientWidth;
@@ -99,6 +99,14 @@ const ntMessen = () => {
     nackteKoepfe: [...sec.querySelectorAll("table")].filter((t) => t.querySelector("thead") && !t.querySelector("tbody tr")).length,
     seite: document.documentElement.scrollWidth - document.documentElement.clientWidth, ueberlauf: breit(sec) };
   if (!reg) return res;
+  // 04.12 (M3 point 6) : au téléphone le détail est replié derrière un bouton — on mesure la hauteur repliée, puis on l'ouvre
+  res.hoeheZu = Math.round(sec.getBoundingClientRect().height);
+  const zeigen = reg.querySelector(".pj-reg-zeigen");
+  res.zeigenSichtbar = !!zeigen && zeigen.getBoundingClientRect().height > 0;
+  if (res.zeigenSichtbar) { zeigen.click(); await new Promise((r) => setTimeout(r, 150)); }
+  // 04.12 (M3 point 3) : au bureau une ligne se déplie (Preis, Daten, Bemerkung) sous elle
+  const auf = reg.querySelector(".pj-reg-knopf");
+  if (auf && auf.getBoundingClientRect().height > 0) { auf.click(); await new Promise((r) => setTimeout(r, 150)); res.detailZeile = !!reg.querySelector("tr.pj-reg-detail dl"); auf.click(); await new Promise((r) => setTimeout(r, 100)); }
   res.wraps = Math.max(...[...reg.querySelectorAll(".tbl-wrap")].map(breit));
   res.gewichte = [...new Set([...reg.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().height > 0
     && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => getComputedStyle(e).fontWeight))];
@@ -109,7 +117,7 @@ const ntMessen = () => {
   res.ueRechts = ueTabelle ? [...ue.querySelectorAll("tbody td:not(:first-child)")].every((td) => getComputedStyle(td).textAlign === "right") : null;
   const zt = reg.querySelector("[data-tracker=zeilen]");
   res.zeilenTabelle = getComputedStyle(zt.querySelector("thead")).display !== "none";
-  res.zeilenRechts = res.zeilenTabelle ? [5, 6, 7, 10, 12].every((n) => [...zt.querySelectorAll(`tbody td:nth-child(${n})`)].every((td) => getComputedStyle(td).textAlign === "right")) : null;
+  res.zeilenRechts = res.zeilenTabelle ? [6, 7, 10, 12].every((n) => [...zt.querySelectorAll(`tbody tr:not(.pj-reg-detail) td:nth-child(${n})`)].every((td) => getComputedStyle(td).textAlign === "right")) : null;   // 04.12 : Preis (5) passe dans le détail déplié
   res.karteEtikett = !res.zeilenTabelle ? getComputedStyle(zt.querySelector("tbody td:nth-child(2)"), "::before").content : null;
   const filter = reg.querySelector(".pj-reg-filter").getBoundingClientRect(), detail = zt.getBoundingClientRect(), ueb = ue.getBoundingClientRect();
   res.filterOrt = filter.top > ueb.bottom && filter.bottom <= detail.top + 1;
@@ -186,6 +194,68 @@ for (const dunkel of [false, true]) {
   });
 }
 
+// ⑤ 04.12 (M3 « PAS POSABLE », point c) — la LISTE des projets : une ligne par projet, aucun cadre qui défile dans la
+// page, l'aide repliée, tri + filtre Kunde, aucun emoji ; ⑥ (point 4) le bloc de décision d'un Nachtrag.
+const EMOJI = /[\u{1F300}-\u{1FAFF}⚖✎⏳➕]/u;
+const projektListeMessen = () => {
+  const EMOJI = /[\u{1F300}-\u{1FAFF}\u2696\u270E\u23F3\u2795]/u;   // dans la page : evaluate ne voit pas la portée du banc
+  const liste = document.querySelector(".kf-liste.pj-zeilen"), sec = liste.closest("section");
+  const zeilen = [...liste.querySelectorAll(":scope>.pj-zeile")];
+  const rollend = [];
+  for (let e = liste; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (/(auto|scroll)/.test(s.overflowY) && s.maxHeight !== "none") rollend.push(e.className); }
+  const hilfe = sec.querySelector("details.pj-hilfe");
+  const z0 = zeilen[0], r = (e) => e.getBoundingClientRect();
+  const kopf = z0.querySelector(".pj-zeile-kopf"), chev = z0.querySelector(".pj-zeile-chevron"), ist = z0.querySelectorAll(".pj-mz")[1];
+  return { n: zeilen.length, hoehen: zeilen.map((z) => Math.round(r(z).height)), rollend, hilfeZu: !!hilfe && !hilfe.open && !hilfe.querySelector(".hint").checkVisibility(),
+    werkzeug: [...sec.querySelectorAll(".pj-liste-werkzeug .inp")].map((e) => Math.round(r(e).height)),
+    emoji: (sec.textContent.match(EMOJI) || []).join(""), chev: r(chev).width > 0,
+    eineZeile: Math.abs(r(kopf).top - r(ist).top) < 24, istRechts: r(ist).left > r(kopf).right,
+    seite: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+};
+const entscheidMessen = () => {
+  const EMOJI = /[\u{1F300}-\u{1FAFF}\u2696\u270E\u23F3\u2795]/u;
+  const r = (e) => e.getBoundingClientRect();
+  return { karten: [...document.querySelectorAll('[data-anker="chefin-nachtrag"]')].filter((k) => k.querySelector(".pj-nt-primaer")).map((k) => {
+    const akt = k.querySelector(".pj-nt-akt"), prim = akt.querySelector(".pj-nt-primaer"), mehr = akt.querySelector(".pj-nt-mehr");
+    const sek = [...akt.querySelectorAll(".pj-nt-sek>button")].filter((b) => r(b).height > 0);
+    const chip = k.querySelector(".kf-item-h>.kf-chip"), zahl = k.querySelector(".kf-item-h>.pj-zahl");
+    return { eineZeile: sek.every((b) => Math.abs(r(b).top + r(b).height / 2 - (r(prim).top + r(prim).height / 2)) < 4), sek: sek.length,
+      mehr: r(mehr).height > 0 ? Math.round(Math.min(r(mehr).width, r(mehr).height)) : 0, prim: Math.round(r(prim).height),
+      betragImKopf: Math.abs(r(zahl).top - r(chip).top) < 14, emoji: (k.textContent.match(EMOJI) || []).join("") + (akt.textContent.includes("→") ? "→" : "") };
+  }) };
+};
+for (const dunkel of [false, true]) {
+  const th = dunkel ? "sombre" : "clair";
+  describe(`⑤ PROJEKTLISTE + ⑥ ENTSCHEIDUNG (${th})`, () => {
+    for (const breite of [1280, 390]) {
+      it(`${breite} : une ligne par projet, pas de cadre défilant, aide repliée, outils 44 px, aucun emoji`, async () => {
+        const m = await szene("p-t51", breite, dunkel, projektListeMessen, async () => {});
+        expect(m.fehler).toEqual([]);
+        expect(m.n).toBeGreaterThanOrEqual(2);
+        expect(m.rollend, "aucun cadre borné qui défile autour de la liste").toEqual([]);
+        expect(m.hilfeZu, "« So funktioniert's » replié").toBe(true);
+        expect(m.werkzeug, "tri + filtre Kunde, 44 px").toEqual([44, 44]);
+        expect(m.emoji, "aucun emoji").toBe("");
+        expect(m.chev).toBe(true);
+        if (breite === 1280) { expect(Math.max(...m.hoehen), "1280 : une rangée, pas une carte").toBeLessThanOrEqual(84); expect(m.eineZeile && m.istRechts, "Soll/Ist à droite du titre, même ligne").toBe(true); }
+        expect(m.seite).toBeLessThanOrEqual(0);
+      }, 120000);
+      it(`${breite} : décision — action principale + secondaires sur UNE ligne (1280), menu « … » (390), montant dans l'en-tête`, async () => {
+        const m = await szene("p-t51", breite, dunkel, entscheidMessen);
+        expect(m.fehler).toEqual([]);
+        expect(m.karten.length).toBeGreaterThanOrEqual(3);
+        for (const k of m.karten) {
+          expect(k.emoji, "aucun emoji ni flèche").toBe("");
+          expect(k.prim).toBeGreaterThanOrEqual(44);
+          expect(k.betragImKopf, "le montant reste dans l'en-tête").toBe(true);
+          if (breite === 1280) { expect(k.eineZeile, "une ligne d'actions").toBe(true); expect(k.sek).toBeGreaterThanOrEqual(1); expect(k.mehr).toBe(0); }
+          else { expect(k.sek, "390 : secondaires derrière « … »").toBe(0); expect(k.mehr, "« … » 44 px").toBeGreaterThanOrEqual(44); }
+        }
+      }, 120000);
+    }
+  });
+}
+
 for (const dunkel of [false, true]) {
   const th = dunkel ? "sombre" : "clair";
   describe(`① SOLL (${th})`, () => {
@@ -230,6 +300,10 @@ for (const dunkel of [false, true]) {
         if (m.zeilenTabelle) expect(m.zeilenRechts, "détail : chiffres à droite").toBe(true);
         else expect(m.karteEtikett, "détail en cartes : chaque valeur porte son étiquette").toBe('"NT-Nr."');
         expect(m.filterOrt, "les filtres entre la synthèse et le détail, collés au détail").toBe(true);
+        // 04.12 (M3 « PAS POSABLE ») : au bureau, le détail est un tableau dont la ligne se déplie ; au téléphone, la
+        // section reste courte (5 446 px avant) tant que « Einzelne Positionen » est replié
+        if (breite === 1280) { expect(m.zeilenTabelle, "1280 : le détail est un TABLEAU").toBe(true); expect(m.detailZeile, "1280 : la ligne se déplie").toBe(true); expect(m.zeigenSichtbar).toBe(false); }
+        if (breite === 390) { expect(m.zeigenSichtbar, "390 : le détail est replié derrière un bouton").toBe(true); expect(m.hoeheZu, "390 : Nachträge court").toBeLessThan(3000); }
         expect(m.filterHoehen).toEqual([44]);
         expect(m.checkZeile, "la case « stornierte zeigen » sur la ligne de son libellé").toBe(true);
         expect(m.gewichte.length, `registre : au plus 2 graisses (${m.gewichte})`).toBeLessThanOrEqual(2);

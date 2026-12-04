@@ -50,25 +50,41 @@ export const PROJEKT_FORMAT_CSS = `
 .pj-reg-filter>.lbl.pj-reg-check{flex-direction:row;align-items:center;gap:var(--sp-2);min-width:0;min-height:44px;font-size:var(--fs-sm);color:var(--tx-body)}
 .pj-reg .tbl-wrap{overflow-x:auto}
 .pj-reg .tbl{width:100%}
-.kf-item.pj-reg .tbl thead th{white-space:normal;vertical-align:bottom;line-height:1.3}
+.kf-item.pj-reg .tbl thead th{white-space:nowrap;vertical-align:bottom;line-height:1.3;text-transform:none;letter-spacing:0;font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted)}
+.kf-item.pj-reg .tbl thead th[title]{cursor:help}
 .kf-item.pj-reg .tbl thead th,.kf-item.pj-reg .tbl td{padding:var(--sp-2) 6px}
 .pj-reg [data-tracker=uebersicht] :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pj-reg [data-tracker=uebersicht] td:first-child{white-space:nowrap}
-.pj-reg [data-tracker=zeilen] :is(th,td):is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(10),:nth-child(12)),.pj-reg [data-tracker=zeilen] :is(th,td):nth-child(13):not(:last-child){text-align:right;font-variant-numeric:tabular-nums}
-.pj-reg [data-tracker=zeilen] td:is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(10),:nth-child(11),:nth-child(12),:nth-child(13)){white-space:nowrap}
-.pj-reg [data-tracker=zeilen] td:first-child .kf-chip{white-space:nowrap}
-.pj-reg [data-tracker=zeilen] td:nth-child(4){min-width:12ch}
-/* le détail a 13-14 colonnes : en tableau seulement s'il a sa place, sinon une carte COMPACTE par ligne (les paires
-   étiquette / valeur en grille, plusieurs par rangée) — jamais un défilement horizontal */
-@container (max-width:1099px){
+/* 04.12 (M3 point 3) : au bureau « Einzelne Positionen » est un TABLEAU compact (Los · NT · Pos. · Kurztext · Menge ·
+   Betrag · Status · Menge gen. · Betrag gen. · ⌄) ; Preis, Daten, brutto et Bemerkung se déplient sous la ligne.
+   Au téléphone (≤ 620 px de conteneur) : une carte par ligne qui montre TOUT, sans bouton. */
+.pj-reg [data-tracker=zeilen] .pj-reg-mehr{display:none}
+.pj-reg [data-tracker=zeilen] :is(th,td):is(:nth-child(6),:nth-child(7),:nth-child(10),:nth-child(12)){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pj-reg [data-tracker=zeilen] td:is(:nth-child(2),:nth-child(3),:nth-child(9)){white-space:nowrap}
+.pj-reg [data-tracker=zeilen] td:first-child .kf-chip{white-space:normal;display:inline-block;max-width:14ch;line-height:1.35;text-align:left}
+.pj-reg [data-tracker=zeilen] td:nth-child(4){min-width:10ch;max-width:32ch}
+.kf-item.pj-reg [data-tracker=zeilen] :is(th,td){padding-left:5px;padding-right:5px}
+.pj-reg [data-tracker=zeilen] .pj-reg-auf{width:44px;padding:0 0 0 var(--sp-1);text-align:right}
+.pj-reg .pj-reg-knopf{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0}
+.pj-reg-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform var(--tr,.15s)}
+.pj-reg .pj-reg-knopf[aria-expanded=true] .pj-reg-chev{transform:translateY(2px) rotate(-135deg)}
+.pj-reg tr.pj-reg-offen>td{border-bottom-color:transparent}
+:root .kf-item.pj-reg tr.pj-reg-detail>td,:root .kf-item.pj-reg tbody tr.pj-reg-detail:nth-child(n)>td{background:var(--flaeche-tief);padding:var(--sp-2) var(--sp-3)}
+.pj-reg-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-2) var(--sp-4);margin:0}
+.pj-reg-dl>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pj-reg-dl>.pj-reg-dl-breit{grid-column:1/-1}
+.pj-reg-dl dt{font-size:var(--fs-xs);color:var(--tx-muted)}
+.pj-reg-dl dd{margin:0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:anywhere}
+@container (max-width:620px){
  .pj-reg [data-tracker=zeilen],.pj-reg [data-tracker=zeilen] tbody{display:block;width:auto}
- .pj-reg [data-tracker=zeilen] thead{display:none}
- .pj-reg [data-tracker=zeilen] tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2);padding:var(--sp-3);border:1px solid var(--linie);border-radius:10px;background:var(--flaeche)}
- .kf-item.pj-reg [data-tracker=zeilen] td,.kf-item.pj-reg [data-tracker=zeilen] td:nth-child(n){display:flex;flex-direction:column;gap:2px;min-width:0;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ .pj-reg [data-tracker=zeilen] thead,.pj-reg [data-tracker=zeilen] .pj-reg-auf,.pj-reg [data-tracker=zeilen] tr.pj-reg-detail{display:none}
+ .pj-reg [data-tracker=zeilen] tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2);padding:var(--sp-3);border:1px solid var(--linie);border-radius:10px;background:var(--flaeche)}
+ .kf-item.pj-reg [data-tracker=zeilen] td,.kf-item.pj-reg [data-tracker=zeilen] td:nth-child(n){display:flex;flex-direction:column;gap:2px;min-width:0;max-width:none;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ .kf-item.pj-reg [data-tracker=zeilen] td.pj-reg-auf{display:none}
  .pj-reg [data-tracker=zeilen] td::before{content:attr(data-lbl);font-size:var(--fs-xs);color:var(--tx-muted)}
  .pj-reg [data-tracker=zeilen] td:empty{display:none}
  :root .kf-item.pj-reg [data-tracker=zeilen] tbody tr:nth-child(n) td{background:transparent}
- .pj-reg [data-tracker=zeilen] td:first-child{grid-column:1/-1}
+ .pj-reg [data-tracker=zeilen] td:first-child,.pj-reg [data-tracker=zeilen] td:nth-child(4){grid-column:1/-1}
  .pj-reg [data-tracker=zeilen] td:first-child::before{content:none}
  .pj-reg [data-tracker=zeilen] td:first-child .kf-chip{align-self:flex-start}
 }
@@ -76,16 +92,37 @@ export const PROJEKT_FORMAT_CSS = `
 .kf-item[data-tracker=menge-genehmigt] .tbl thead th{white-space:normal;vertical-align:bottom}
 .kf-item[data-tracker=menge-genehmigt] .tbl :is(th,td):nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
 .kf-item[data-tracker=menge-genehmigt] .tbl td .inp{display:block;width:10ch;max-width:100%;min-height:44px;margin-left:auto;box-sizing:border-box;text-align:right;font-variant-numeric:tabular-nums}
-@container (max-width:619px){
- .pj-reg [data-tracker=uebersicht],.pj-reg [data-tracker=uebersicht] tbody,.pj-reg [data-tracker=uebersicht] tr{display:block;width:auto}
+/* 04.12 (M3 point 6) : au téléphone l'Übersicht est UNE LIGNE PAR LOS (le nom, les comptes, le genehmigt netto) et
+   « Einzelne Positionen » est replié derrière un bouton ; les cellules vides ne montrent plus leur étiquette seule. */
+.pj-reg-zeigen{display:none}
+@container (max-width:620px){
+ .kf-item.pj-reg [data-tracker=zeilen] td:nth-child(n):empty{display:none}
+ .pj-reg [data-tracker=uebersicht],.pj-reg [data-tracker=uebersicht] tbody{display:block;width:auto}
  .pj-reg [data-tracker=uebersicht] thead{display:none}
- .pj-reg [data-tracker=uebersicht] tr{margin-bottom:var(--sp-2);padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-radius:10px;background:var(--flaeche)}
- .pj-reg [data-tracker=uebersicht] td,.pj-reg [data-tracker=uebersicht] td:not(:first-child){display:grid;grid-template-columns:minmax(0,55%) minmax(0,1fr);gap:var(--sp-2);min-width:0;padding:3px 0;border:0;text-align:right;white-space:normal}
- .pj-reg [data-tracker=uebersicht] td::before{content:attr(data-lbl);text-align:left;font-size:var(--fs-xs);color:var(--tx-muted)}
- .pj-reg [data-tracker=uebersicht] td:first-child{display:block;text-align:left;font-weight:600}
- .pj-reg [data-tracker=uebersicht] td:first-child::before{content:none}
- :root .kf-item.pj-reg [data-tracker=uebersicht] tbody tr:nth-child(n) td{background:transparent}
- .pj-reg-filter>.lbl{flex:1 1 140px}
+ .pj-reg [data-tracker=uebersicht] tr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--sp-2);row-gap:2px;padding:var(--sp-2) 0;border-bottom:1px solid var(--linie)}
+ .kf-item.pj-reg [data-tracker=uebersicht] td,.kf-item.pj-reg [data-tracker=uebersicht] td:nth-child(n){display:inline;padding:0;border:0;text-align:left;white-space:nowrap;font-size:var(--fs-xs);color:var(--tx-muted);font-variant-numeric:tabular-nums;background:transparent}
+ .kf-item.pj-reg [data-tracker=uebersicht] td:first-child{flex:1 1 100%;font-size:var(--fs-sm);font-weight:600;color:var(--tinte);white-space:normal}
+ .pj-reg [data-tracker=uebersicht] td:is(:nth-child(2),:nth-child(3),:nth-child(4))::after{content:" " attr(data-k)}
+ .pj-reg [data-tracker=uebersicht] td:is(:nth-child(5),:nth-child(6))::before{content:attr(data-k) " "}
+ .kf-item.pj-reg [data-tracker=uebersicht] td:nth-child(n):is([data-k=brutto],:last-child,:nth-child(5)){display:none}
+ .kf-item.pj-reg [data-tracker=uebersicht] td:nth-child(6){margin-left:auto;color:var(--tinte);font-weight:600}
+ .pj-reg-zeigen{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%}
+ .pj-reg-einzeln:not(.auf)>:not(.pj-reg-u):not(.pj-reg-zeigen){display:none}
+ .pj-reg-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+ .kf-item[data-tracker=menge-genehmigt] .tbl-wrap{overflow:visible}
+ .kf-item[data-tracker=menge-genehmigt] .tbl,.kf-item[data-tracker=menge-genehmigt] .tbl tbody{display:block;width:auto;min-width:0}
+ .kf-item[data-tracker=menge-genehmigt] .tbl thead{display:none}
+ .kf-item[data-tracker=menge-genehmigt] .tbl tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);padding:var(--sp-2) 0;border-bottom:1px solid var(--linie)}
+ .kf-item[data-tracker=menge-genehmigt] .tbl td,.kf-item[data-tracker=menge-genehmigt] .tbl td:nth-child(n){display:flex;flex-direction:column;gap:2px;padding:0;border:0;text-align:left;background:transparent}
+ .kf-item[data-tracker=menge-genehmigt] .tbl td::before{content:attr(data-lbl);font-size:var(--fs-xs);color:var(--tx-muted)}
+ .kf-item[data-tracker=menge-genehmigt] .tbl td .inp{margin:0;width:100%}
+}
+/* les filtres du détail : libellé court, champ 44 px (la maison grossissait le libellé) */
+.rf-qm-projekte .pj-reg-filter>label.lbl{font-size:var(--fs-xs);font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx-muted)}
+.rf-qm-projekte .pj-reg-filter>label.lbl.pj-reg-check{font-size:var(--fs-sm);color:var(--tx-body)}
+.rf-qm-projekte .kf-item.pj-reg .tbl thead th,.shell .rf-qm-projekte .kf-item.pj-reg .tbl thead th,.shell .rf-qm-projekte .kf-item[data-tracker=menge-genehmigt] .tbl thead th{text-transform:none;letter-spacing:0;font-size:var(--fs-xs);font-weight:600}
+.pj-reg .tbl{min-width:0;table-layout:auto}
+.sec-b>.kf-lt-akt+.kf-item.pj-reg,.kf-lt-akt+.kf-item.pj-reg{margin-top:var(--sp-3)}
 }
 
 /* ③ LISTE (04.12, cahier M3) : la note au-dessus des puces, sans encadré */
@@ -201,8 +238,8 @@ export const PROJEKT_FORMAT_CSS = `
 .pj-liste-werkzeug{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:center;margin:0 0 var(--sp-3)}
 .rf-qm-projekte label.pj-lw-feld{display:flex;flex-direction:row;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);flex:0 1 auto;min-width:0}
 .rf-qm-projekte label.pj-lw-feld>.lbl{font-size:var(--fs-sm);font-weight:500;letter-spacing:0;text-transform:none;color:var(--tx-muted);white-space:nowrap}
-.rf-qm-projekte label.pj-lw-feld>select.inp{min-height:44px;height:44px;box-sizing:border-box;width:auto;min-width:12rem;max-width:100%}
-@media(max-width:620px){.pj-liste-werkzeug{display:grid;grid-template-columns:1fr}.rf-qm-projekte label.pj-lw-feld{display:grid;grid-template-columns:5.5rem minmax(0,1fr)}.rf-qm-projekte label.pj-lw-feld>select.inp{min-width:0;width:100%}}
+.rf-qm-projekte label.pj-lw-feld .inp{min-height:44px;height:44px;box-sizing:border-box;width:auto;min-width:12rem;max-width:100%}
+@media(max-width:620px){.pj-liste-werkzeug{display:grid;grid-template-columns:1fr}.rf-qm-projekte label.pj-lw-feld{display:grid;grid-template-columns:5.5rem minmax(0,1fr)}.rf-qm-projekte label.pj-lw-feld .inp{min-width:0;width:100%}}
 .kf-liste.pj-zeilen>.kf-item.pj-zeile{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(170px,210px) repeat(3,minmax(64px,auto)) 20px;grid-template-areas:"ic kopf budget soll ist abw ch";align-items:center;column-gap:var(--sp-4);padding:var(--sp-3) var(--sp-4);min-height:64px;border:0;border-left:3px solid var(--st-neutral,var(--linie));border-radius:0;box-shadow:none;background:transparent}
 .kf-liste.pj-zeilen>.kf-item.pj-zeile+.kf-item.pj-zeile{border-top:1px solid var(--linie)}
 .kf-liste.pj-zeilen>.kf-item.pj-zeile.gruen{border-left-color:var(--st-ok)}
@@ -212,10 +249,12 @@ export const PROJEKT_FORMAT_CSS = `
 .kf-liste.pj-zeilen>.kf-item.pj-zeile:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px}
 .pj-zeile>.kf-item-h,.pj-zeile>.kf-item-z{display:contents}
 .pj-zeile>.kf-item-h>svg{grid-area:ic;color:var(--tx-muted)}
-.pj-zeile-kopf{grid-area:kopf;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pj-zeile-kopf{grid-area:kopf;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-areas:"t s" "m m";align-items:center;column-gap:var(--sp-2);row-gap:2px;min-width:0}
+.pj-zeile-kopf>.kf-item-t{grid-area:t}.pj-zeile-kopf>.pj-zeile-meta{grid-area:m}.pj-zeile-kopf>.pj-zeile-status{grid-area:s}
 .kf-liste.pj-zeilen .pj-zeile-kopf>b.kf-item-t{font-size:var(--fs-md);font-weight:600;color:var(--tinte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-zeile-meta{color:var(--tx-muted);font-size:var(--fs-xs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pj-zeile-status{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pj-zeile-status{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.pj-zeile-hinweis{color:var(--tx-muted)}
 .pj-zeile-status>.kf-chip{font-size:var(--fs-xxs,11px);font-weight:500;padding:1px 8px;min-height:0;line-height:1.6}
 .pj-zeile-budget{grid-area:budget;display:flex;flex-direction:column;gap:4px;min-width:0}
 .shell .rf-qm-projekte .pj-zeile-budget>.pj-zahl,.pj-zeile-budget>.pj-zahl{margin:0;align-items:flex-start;text-align:left;min-width:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:6px}
@@ -235,6 +274,8 @@ export const PROJEKT_FORMAT_CSS = `
  .kf-liste.pj-zeilen>.kf-item.pj-zeile{grid-template-columns:20px repeat(3,minmax(0,1fr)) 20px;grid-template-areas:"ic kopf kopf kopf ch" "budget budget budget budget budget" "soll soll ist abw abw";row-gap:var(--sp-2);column-gap:var(--sp-3);align-items:start}
  .pj-zeile>.kf-item-z>.pj-mz{text-align:left;align-items:flex-start}
  .pj-zeile-meta{white-space:normal}
+ .pj-zeile-kopf{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "s"}
+ .pj-zeile-status{flex-wrap:wrap}
  .kf-liste.pj-zeilen .pj-zeile-kopf>b.kf-item-t{white-space:normal}
 }
 .pj-zeile-budget .pj-balken,[data-theme=dark] .pj-zeile-budget .pj-balken{background:var(--linie)}
@@ -243,4 +284,37 @@ export const PROJEKT_FORMAT_CSS = `
 .rf-qm-projekte .fns>.linien-icon{vertical-align:-2px;margin-right:4px;color:var(--tx-muted)}
 .rf-qm-projekte .pj-sm-mlbl{white-space:nowrap}
 .rf-qm-projekte .pj-sm-mlbl>.linien-icon{vertical-align:-1px;margin-left:2px;color:var(--tx-muted)}
+/* ⑥ la carte d'un Nachtrag — le bloc de DÉCISION (04.12, M3 point 4) : un en-tête propre (Nr · Status · Betreff à
+   gauche, le montant à droite, jamais « flottant » sur sa propre ligne), le motif en champ compact, UNE action
+   principale (btn-dark) et les secondaires sur la même ligne ; au téléphone les secondaires et « Bearbeiten » passent
+   derrière « … ». */
+[data-anker=chefin-nachtrag].kf-item{flex-direction:row;flex-wrap:wrap;column-gap:var(--sp-2);row-gap:var(--sp-2);container-type:inline-size}
+[data-anker=chefin-nachtrag].kf-item>*{flex:1 1 100%;min-width:0}
+[data-anker=chefin-nachtrag].kf-item>.kf-lt-akt{flex:0 1 auto;margin:0}
+[data-anker=chefin-nachtrag]>.kf-item-h{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"nr st t z";align-items:center;column-gap:var(--sp-2)}
+[data-anker=chefin-nachtrag]>.kf-item-h>.kf-chip:first-child{grid-area:nr}
+[data-anker=chefin-nachtrag]>.kf-item-h>.kf-chip:nth-child(2){grid-area:st}
+[data-anker=chefin-nachtrag]>.kf-item-h>.kf-item-t{grid-area:t;min-width:0;font-weight:600}
+.shell .rf-qm-projekte [data-anker=chefin-nachtrag]>.kf-item-h>.pj-zahl,[data-anker=chefin-nachtrag]>.kf-item-h>.pj-zahl{grid-area:z;margin:0;align-items:flex-end;text-align:right;min-width:0}
+[data-anker=chefin-nachtrag]>.kf-item-z{column-gap:var(--sp-3);row-gap:2px}
+[data-anker=chefin-nachtrag]>.kf-item-z .linien-icon{vertical-align:-2px;margin-right:4px}
+.rf-qm-projekte [data-anker=chefin-nachtrag]>label.lbl{display:flex;flex-direction:column;gap:4px;max-width:560px;font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted);text-transform:none;letter-spacing:0}
+.rf-qm-projekte [data-anker=chefin-nachtrag]>label.lbl>.inp{min-height:44px;box-sizing:border-box;width:100%}
+.pj-nt-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.pj-nt-sek{display:contents}
+.pj-nt-akt>.pj-nt-mehr{display:none}
+.rf-qm-projekte .pj-nt-akt :is(.btn-ghost,.btn-dark).sm{min-height:44px}
+@container (max-width:620px){
+ [data-anker=chefin-nachtrag]>.kf-item-h{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"nr st z" "t t t";row-gap:var(--sp-1)}
+ [data-anker=chefin-nachtrag]>.kf-item-h>.kf-chip:nth-child(2){justify-self:start}
+ .rf-qm-projekte [data-anker=chefin-nachtrag]>label.lbl{max-width:none}
+ .pj-nt-akt{width:100%}
+ .pj-nt-akt>.pj-nt-primaer{flex:1 1 auto;justify-content:center}
+ .pj-nt-akt>.pj-nt-mehr{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;padding:0;font-size:var(--fs-lg);line-height:1}
+ .pj-nt-akt:not(.mehr-offen)>.pj-nt-sek{display:none}
+ .pj-nt-akt.mehr-offen>.pj-nt-sek{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2);flex:1 1 100%;order:3}
+ .pj-nt-akt.mehr-offen>.pj-nt-sek>button{justify-content:flex-start}
+ .pj-nt-akt:not(.mehr-offen)~.kf-lt-akt:has([data-anker="projekte.nachtrag-aendern"]){display:none}
+ [data-anker=chefin-nachtrag].kf-item>.kf-lt-akt:has([data-anker="projekte.nachtrag-aendern"]){flex:1 1 100%}
+}
 `;

@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
 import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */;
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -41,7 +41,7 @@ const CODES = FUNKTIONEN.map(fnCode);
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
 const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   const PJ_WERT = (x) => (x == null ? -1e15 : x); const PJ_SORT = { titel: (a, b) => String(a.p.titel || a.p.pnr || "").localeCompare(String(b.p.titel || b.p.pnr || ""), "de"), quote: (a, b) => PJ_WERT(b.pStand.gesamt ? b.pStand.quote : null) - PJ_WERT(a.pStand.gesamt ? a.pStand.quote : null), abw: (a, b) => PJ_WERT(b.abwH) - PJ_WERT(a.abwH), offen: (a, b) => b.offenN - a.offenN };   /* R3.4 P1 (ohne_preis) ; 04.12 (M11) : le tri de la liste, sur les chiffres déjà calculés — aucun recalcul */
 const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
-const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };   // AUD-D14-005 (04.11.2026)
+const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };   const AKTION_ICON = { eingereicht: "send", genehmigt: "check", abgelehnt: "kreuz", abgerechnet: "euro", erfasst: "zurueck", pruefung: "doc", storniert: "kreuz" }; const NT_PRIMAER = ["genehmigt", "eingereicht", "pruefung", "abgerechnet"];   // AUD-D14-005 (04.11.2026) ; 04.12 (M11) : l'icône de chaque geste (plus de « → ») et l'ordre de l'action principale
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
 // ============================================================
@@ -171,7 +171,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
 
   const [offenId, setOffenId] = useState(null); const [zeigeArchiv, setZeigeArchiv] = useState(false);   // audit 10.11 (ln m1) : les projets archivés, cachés par défaut
-  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte"); const [pjSort, setPjSort] = useState("standard"); const [pjKunde, setPjKunde] = useState("");   // 03.11 · Ressort Projekte : der Bereich des Etage 1
+  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte"); const [pjSort, setPjSort] = useState("standard"); const [pjKunde, setPjKunde] = useState(""); const [ntMehr, setNtMehr] = useState({});   // 03.11 · Ressort Projekte : der Bereich des Etage 1
   const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
   const [neuOffen, setNeuOffen] = useState(false);
   const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
@@ -502,11 +502,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               ============================================================ */}
           {projekte.length > 1 && <div className="kf-lt-akt pj-liste-werkzeug no-print" data-pj-teil="projekte" data-testid="pj-liste-werkzeug">
             <label className="pj-lw-feld"><span className="lbl">{tt("Sortieren")}</span>
-              <select className="inp" value={pjSort} onChange={(e) => setPjSort(e.target.value)} data-testid="pj-sortieren">
-                <option value="standard">{tt("Standard")}</option><option value="titel">{tt("Name")}</option><option value="quote">{tt("Budgetverbrauch")}</option><option value="abw">{tt("Abweichung")}</option><option value="offen">{tt("Offene Nachträge")}</option></select></label>
+              <JosanWahl className="inp" lesen value={pjSort} onChange={(e) => setPjSort(e.target.value)} data-testid="pj-sortieren">
+                <option value="standard">{tt("Standard")}</option><option value="titel">{tt("Name")}</option><option value="quote">{tt("Budgetverbrauch")}</option><option value="abw">{tt("Abweichung")}</option><option value="offen">{tt("Offene Nachträge")}</option></JosanWahl></label>
             <label className="pj-lw-feld"><span className="lbl">{tt("Kunde")}</span>
-              <select className="inp" value={pjKunde} onChange={(e) => setPjKunde(e.target.value)} data-testid="pj-kunde-filter">
-                <option value="">{tt("Alle Kunden")}</option>{[...new Set(projekte.map((p) => p.kunde).filter(Boolean))].sort().map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
+              <JosanWahl className="inp" lesen value={pjKunde} onChange={(e) => setPjKunde(e.target.value)} data-testid="pj-kunde-filter">
+                <option value="">{tt("Alle Kunden")}</option>{[...new Set(projekte.map((p) => p.kunde).filter(Boolean))].sort().map((k) => <option key={k} value={k}>{k}</option>)}</JosanWahl></label>
           </div>}
           <div className="kf-liste pj-abstand pj-zeilen" data-pj-teil="projekte">
           {projekte.filter((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)).map((p) => {
@@ -532,11 +532,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <div className="kf-item-h">
                   <LinienIcon name="baustelle" size={18} />
                   <span className="pj-zeile-kopf"><b className="kf-item-t">{p.titel || p.pnr || "—"}</b>
-                    <span className="pj-zeile-meta fns">{[p.kunde, p.pnr && `${tt("Projekt-Nr.")} ${p.pnr}`, zw(pIst.schichten, "Schicht", "Schichten")].filter(Boolean).join(" · ")}</span>
-                    {(offenN > 0 || genehmigtEur > 0 || pIst.korrigiert || planLaedt) && <span className="pj-zeile-status">
+                    <span className="pj-zeile-meta fns">{[p.kunde, p.pnr && `${tt("Projekt-Nr.")} ${p.pnr}`, zw(pIst.schichten, "Schicht", "Schichten")].filter(Boolean).join(" · ")}{pIst.korrigiert && <span className="pj-zeile-hinweis"> · {tt("von Hand korrigiert")}</span>}{planLaedt && <span className="pj-zeile-hinweis" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}> · {tt("Plan wird noch geladen")}</span>}</span>
+                    {(offenN > 0 || genehmigtEur > 0) && <span className="pj-zeile-status">
                       {offenN > 0 && <span className="kf-chip orange">{zw(offenN, "Nachtrag offen", "Nachträge offen")}</span>}
                       {genehmigtEur > 0 && <span className="kf-chip gruen">{euro(genehmigtEur)} {tt("genehmigt")}</span>}
-                      {pIst.korrigiert && <span className="kf-chip grau">{tt("von Hand korrigiert")}</span>}{planLaedt && <span className="kf-chip orange" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}>{tt("Plan wird noch geladen")}</span>}
+                      {/* von Hand korrigiert · Plan wird noch geladen : dans la ligne méta, ci-dessus (04.12) */}
                     </span>}</span>
                   {/* le budget : la barre fine de la maison (BudgetBalken, sa largeur en %), le montant consommé
                       au-dessus — AUD-D14-002 : sans prix et sans rien de mesuré, « — », pas « 0,00 € ». */}
@@ -1118,10 +1118,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       onChange={(e) => setEntscheidGrund((g) => ({ ...g, [n.id]: e.target.value }))} />
                   </label>
                 )}
-                <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>
-                  {darfSchreiben && naechste.map((s) => (
-                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
+                <div className={"kf-lt-akt no-print pj-nt-akt" + (ntMehr[n.id] ? " mehr-offen" : "")}>{darfSchreiben && naechste.filter((s) => s === naechste.find((x) => NT_PRIMAER.includes(x))).map((s) => <button key={s} className="btn-dark sm pj-nt-primaer" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}><LinienIcon name={AKTION_ICON[s] || "check"} size={16} />{tt(AKTION_LABEL[s] || s)}</button>)}
+                  <span className="pj-nt-sek"><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>
+                  {darfSchreiben && naechste.filter((s) => s !== naechste.find((x) => NT_PRIMAER.includes(x))).map((s) => (
+                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}><LinienIcon name={AKTION_ICON[s] || "punkt"} size={16} />{tt(AKTION_LABEL[s] || s)}</button>))}</span><button type="button" className="btn-ghost sm pj-nt-mehr" aria-expanded={!!ntMehr[n.id]} aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")} onClick={() => setNtMehr((m) => ({ ...m, [n.id]: !m[n.id] }))}>…</button>
                 </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-07 (K21.17 b) : Zahlungseingang, AUS = rien */}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-08 (K21.13) : Nachweis, AUS = rien */}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}

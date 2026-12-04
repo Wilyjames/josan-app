@@ -39,7 +39,9 @@ describe("T51 W3 · TrackerRegister", () => {
   it("② AN : colonnes, lignes, pastilles, K « fehlt », filtre, aide", () => {
     const html = renderToStaticMarkup(<TrackerRegister projekt={PROJEKT} nachtraege={NACHTRAEGE} an />);
     for (const k of ["Los", "NT-Nr.", "Position", "Kurztext", "Preis €", "Menge beantragt", "Betrag beantragt netto", "beantragt am", "Status",
-      "Menge genehmigt", "genehmigt am", "Betrag genehmigt netto", "Bemerkung"]) expect(html, k).toContain(`<th>${k}</th>`);
+      "Menge genehmigt", "genehmigt am", "Betrag genehmigt netto", "Bemerkung"]) expect(html, k).toMatch(new RegExp(`<th(?: class="pj-reg-mehr")? title="${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+    // 04.12 (M11, PROJEKT-FORMAT-1204, M3 points 2-3) : les 13 colonnes B–O restent, chacune avec son libellé ENTIER du
+    // tableur en infobulle (title) et en étiquette de carte (data-lbl) ; l'en-tête visible est court (« Menge gen. »).
     expect(html, "sans taux de MwSt : pas de brutto").not.toContain("brutto");
     expect(zeilen(html), "7 lignes (storniert masqué)").toBe(7);
     expect(html).not.toContain('data-wort="storniert"');
@@ -54,7 +56,7 @@ describe("T51 W3 · TrackerRegister", () => {
     expect(src, "aucune liste native").not.toMatch(/<select\b/);
     expect(html).toContain(TRACKER_HILFE.replace(/„/g, "„"));
     const mit = renderToStaticMarkup(<TrackerRegister projekt={{ ...PROJEKT, mwstSatz: 0.19 }} nachtraege={NACHTRAEGE} an />);
-    expect(mit).toContain("<th>Genehmigt brutto</th>");
+    expect(mit).toContain('title="Genehmigt brutto"');   // 04.12 (M11) : en-tête court + infobulle
     expect(mit).toContain("19.040,00 €");
   });
   it("② un Nachtrag sans positions : une ligne, position « — »", () => {

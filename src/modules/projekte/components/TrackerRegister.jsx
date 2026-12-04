@@ -26,6 +26,7 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
   const lose = useMemo(() => (projekt && projekt.lose) || [], [projekt]);
   const mwstSatz = projekt && projekt.mwstSatz != null ? projekt.mwstSatz : null;   // W6 (Parameter) ; sans taux : pas de brutto
   const [filter, setFilter] = useState({ losId: "", wort: "", position: "", stornierteZeigen: false });
+  const [offen, setOffen] = useState(() => new Set()); const [alleZeigen, setAlleZeigen] = useState(false);   // 04.12 (M3 point 6) : au téléphone, le détail est replié   // 04.12 (M11, M3 point 3) : les lignes dépliées du détail (bureau)
   const zeilen = useMemo(() => registerZeilen(nachtraege, lose, { mwstSatz }), [nachtraege, lose, mwstSatz]);
   if (!ein) return null;
   if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(projekt)) return null;   // M11 (NACHTRAG-MODELL-1203) : projet du modèle → le registre vit dans la vue « Nachträge » du modèle
@@ -39,24 +40,31 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
   // (chiffres à droite, en-têtes qui se replient au lieu d'être coupés, filtres en barre d'outils AU-DESSUS du détail,
   // cartes étiquetées (data-lbl) quand la place manque — conteneur, pas l'écran).
   if (!zeilen.length) return null;
+  // 04.12 (M11, M3 « PAS POSABLE », points 2 et 3) : des en-têtes COURTS, sur une ligne, en casse normale — le libellé
+  // complet du tableur reste en infobulle (title) et dans l'étiquette des cartes (data-lbl). Au bureau, « Einzelne
+  // Positionen » est un tableau compact de neuf colonnes ; le reste de la ligne (Preis, Daten, brutto, Bemerkung) se
+  // déplie au clic. Au téléphone (≤ 620 px de conteneur), chaque ligne est une carte qui montre tout.
+  const kopf = (kurz, lang) => <th title={tt(lang)} data-lang={tt(lang)}>{tt(kurz)}</th>;
+  const umschalten = (k) => setOffen((o) => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   return (
     <div className="kf-item pj-reg" data-tracker="register">
       <b className="kf-item-t">{tt("Nachträge — Register")}</b>
       <div className="pj-reg-teil"><div className="pj-reg-u">{tt("Übersicht je Los")}</div>
       <div className="tbl-wrap">
         <table className="tbl" data-tracker="uebersicht"><thead><tr>
-          <th>{tt("Los")}</th><th>{tt("beantragt offen (Anz.)")}</th><th>{tt("genehmigt (Anz.)")}</th><th>{tt("abgelehnt (Anz.)")}</th>
-          <th>{tt("Beantragt offen netto")}</th><th>{tt("Genehmigt netto")}</th>{mitBrutto && <th>{tt("Genehmigt brutto")}</th>}<th>{tt("Nachträge · Positionen")}</th>
+          {kopf("Los", "Los")}{kopf("Offen", "beantragt offen (Anz.)")}{kopf("Genehmigt", "genehmigt (Anz.)")}{kopf("Abgelehnt", "abgelehnt (Anz.)")}
+          {kopf("Offen netto", "Beantragt offen netto")}{kopf("Genehmigt netto", "Genehmigt netto")}{mitBrutto && kopf("Genehmigt brutto", "Genehmigt brutto")}{kopf("NT · Pos.", "Nachträge · Positionen")}
         </tr></thead><tbody>
           {uebersicht.map((g) => (
             <tr key={g.losId || "__ohne"} data-los={g.losId || "__ohne"}>
-              <td data-lbl={tt("Los")}>{g.los}</td><td data-lbl={tt("beantragt offen (Anz.)")}>{g.beantragtOffen}</td><td data-lbl={tt("genehmigt (Anz.)")}>{g.genehmigt}</td><td data-lbl={tt("abgelehnt (Anz.)")}>{g.abgelehnt}</td>
-              <td data-lbl={tt("Beantragt offen netto")}>{eur(g.beantragtOffenNetto)}</td><td data-lbl={tt("Genehmigt netto")}>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td data-lbl={tt("Genehmigt brutto")}>{eur(g.genehmigtBrutto)}</td>}
-              <td data-lbl={tt("Nachträge · Positionen")}>{g.nachtraege} · {g.positionen}</td>
+              <td data-lbl={tt("Los")}>{g.los}</td><td data-lbl={tt("beantragt offen (Anz.)")} data-k={tt("offen")}>{g.beantragtOffen}</td><td data-lbl={tt("genehmigt (Anz.)")} data-k={tt("gen.")}>{g.genehmigt}</td><td data-lbl={tt("abgelehnt (Anz.)")} data-k={tt("abgel.")}>{g.abgelehnt}</td>
+              <td data-lbl={tt("Beantragt offen netto")} data-k={tt("offen")}>{eur(g.beantragtOffenNetto)}</td><td data-lbl={tt("Genehmigt netto")} data-k={tt("genehmigt")}>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td data-lbl={tt("Genehmigt brutto")} data-k={tt("brutto")}>{eur(g.genehmigtBrutto)}</td>}
+              <td data-lbl={tt("Nachträge · Positionen")} data-k={tt("NT · Pos.")}>{g.nachtraege} · {g.positionen}</td>
             </tr>))}
         </tbody></table>
       </div></div>
-      <div className="pj-reg-teil"><div className="pj-reg-u">{tt("Einzelne Positionen")}</div>
+      <div className={"pj-reg-teil pj-reg-einzeln" + (alleZeigen ? " auf" : "")}><div className="pj-reg-u">{tt("Einzelne Positionen")}</div>
+      <button type="button" className="btn-ghost sm pj-reg-zeigen no-print" aria-expanded={alleZeigen} onClick={() => setAlleZeigen((x) => !x)}>{tt(alleZeigen ? "Einzelne Positionen ausblenden" : "Einzelne Positionen anzeigen")} ({sichtbar.length})</button>
       <div className="pj-reg-filter no-print" role="group" aria-label={tt("Filter")}>
         <label className="lbl">{tt("Los")}
           <JosanWahl className="inp" value={filter.losId} onChange={(e) => setF({ losId: e.target.value })}>
@@ -78,19 +86,30 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
       </div>
       <div className="tbl-wrap">
         <table className="tbl" data-tracker="zeilen"><thead><tr>
-          <th>{tt("Los")}</th><th>{tt("NT-Nr.")}</th><th>{tt("Position")}</th><th>{tt("Kurztext")}</th><th>{tt("Preis €")}</th>
-          <th>{tt("Menge beantragt")}</th><th>{tt("Betrag beantragt netto")}</th><th>{tt("beantragt am")}</th><th>{tt("Status")}</th>
-          <th>{tt("Menge genehmigt")}</th><th>{tt("genehmigt am")}</th><th>{tt("Betrag genehmigt netto")}</th>{mitBrutto && <th>{tt("Budget-Wirkung brutto")}</th>}<th>{tt("Bemerkung")}</th>
+          {kopf("Los", "Los")}{kopf("NT-Nr.", "NT-Nr.")}{kopf("Pos.", "Position")}{kopf("Kurztext", "Kurztext")}<th className="pj-reg-mehr" title={tt("Preis €")}>{tt("Preis €")}</th>
+          {kopf("Menge", "Menge beantragt")}{kopf("Betrag", "Betrag beantragt netto")}<th className="pj-reg-mehr" title={tt("beantragt am")}>{tt("beantragt am")}</th>{kopf("Status", "Status")}
+          {kopf("Menge gen.", "Menge genehmigt")}<th className="pj-reg-mehr" title={tt("genehmigt am")}>{tt("genehmigt am")}</th>{kopf("Betrag gen.", "Betrag genehmigt netto")}{mitBrutto && <th className="pj-reg-mehr" title={tt("Budget-Wirkung brutto")}>{tt("Budget-Wirkung brutto")}</th>}<th className="pj-reg-mehr" title={tt("Bemerkung")}>{tt("Bemerkung")}</th>
+          <th className="pj-reg-auf" aria-label={tt("Details")} />
         </tr></thead><tbody>
-          {sichtbar.map((z) => (
-            <tr key={z.schluessel} data-zeile={z.schluessel} data-wort={z.wort || "storniert"}>
+          {sichtbar.map((z) => [
+            <tr key={z.schluessel} data-zeile={z.schluessel} data-wort={z.wort || "storniert"} className={offen.has(z.schluessel) ? "pj-reg-offen" : undefined}>
               <td data-lbl={tt("Los")}><span className={"kf-chip " + z.farbe}>{z.los}</span></td>
-              <td data-lbl={tt("NT-Nr.")}>{z.nr}{z.nrKunde ? ` · ${z.nrKunde}` : ""}</td><td data-lbl={tt("Position")}>{z.position}</td><td data-lbl={tt("Kurztext")}>{z.kurztext}</td><td data-lbl={tt("Preis €")}>{z.preis == null ? "—" : eur(z.preis)}</td>
-              <td data-lbl={tt("Menge beantragt")}>{zahl(z.mengeBeantragt)}</td><td data-lbl={tt("Betrag beantragt netto")}>{eur(z.betragBeantragt)}</td><td data-lbl={tt("beantragt am")}>{tag(z.beantragtAm)}</td>
+              <td data-lbl={tt("NT-Nr.")}>{z.nr}{z.nrKunde ? ` · ${z.nrKunde}` : ""}</td><td data-lbl={tt("Position")}>{z.position}</td><td data-lbl={tt("Kurztext")}>{z.kurztext}</td><td data-lbl={tt("Preis €")} className="pj-reg-mehr">{z.preis == null ? "—" : eur(z.preis)}</td>
+              <td data-lbl={tt("Menge beantragt")}>{zahl(z.mengeBeantragt)}</td><td data-lbl={tt("Betrag beantragt netto")}>{eur(z.betragBeantragt)}</td><td data-lbl={tt("beantragt am")} className="pj-reg-mehr">{tag(z.beantragtAm)}</td>
               <td data-lbl={tt("Status")} title={appStatusWort(z.status)}>{z.wort ? tt(z.wort) : ""}{z.unter ? <span className="fns"> ({tt(z.unter)})</span> : null}</td>
               <td data-lbl={tt("Menge genehmigt")} className={z.mengeFehlt ? "rot" : undefined} data-menge-fehlt={z.mengeFehlt ? "1" : undefined}>{z.wirkung === "genehmigt" ? (z.mengeFehlt ? tt("fehlt") : zahl(z.mengeGenehmigt)) : ""}</td>
-              <td data-lbl={tt("genehmigt am")}>{tag(z.genehmigtAm)}</td><td data-lbl={tt("Betrag genehmigt netto")}>{eur(z.betragGenehmigt)}</td>{mitBrutto && <td data-lbl={tt("Budget-Wirkung brutto")}>{eur(z.brutto)}</td>}<td data-lbl={tt("Bemerkung")}>{z.bemerkung}</td>
-            </tr>))}
+              <td data-lbl={tt("genehmigt am")} className="pj-reg-mehr">{tag(z.genehmigtAm)}</td><td data-lbl={tt("Betrag genehmigt netto")}>{eur(z.betragGenehmigt)}</td>{mitBrutto && <td data-lbl={tt("Budget-Wirkung brutto")} className="pj-reg-mehr">{eur(z.brutto)}</td>}<td data-lbl={tt("Bemerkung")} className="pj-reg-mehr">{z.bemerkung}</td>
+              <td className="pj-reg-auf"><button type="button" className="btn-ghost sm pj-reg-knopf" aria-expanded={offen.has(z.schluessel)} aria-label={tt("Details")} title={tt("Details")} onClick={() => umschalten(z.schluessel)}><span className="pj-reg-chev" aria-hidden="true" /></button></td>
+            </tr>,
+            offen.has(z.schluessel) && <tr key={z.schluessel + ":d"} className="pj-reg-detail" data-detail={z.schluessel}><td colSpan={15 + (mitBrutto ? 1 : 0)}>
+              <dl className="pj-reg-dl">
+                <div><dt>{tt("Preis €")}</dt><dd className="tnum">{z.preis == null ? "—" : eur(z.preis)}</dd></div>
+                <div><dt>{tt("beantragt am")}</dt><dd className="tnum">{tag(z.beantragtAm) || "—"}</dd></div>
+                <div><dt>{tt("genehmigt am")}</dt><dd className="tnum">{tag(z.genehmigtAm) || "—"}</dd></div>
+                {mitBrutto && <div><dt>{tt("Budget-Wirkung brutto")}</dt><dd className="tnum">{eur(z.brutto)}</dd></div>}
+                <div className="pj-reg-dl-breit"><dt>{tt("Bemerkung")}</dt><dd>{z.bemerkung || "—"}</dd></div>
+              </dl></td></tr>,
+          ])}
         </tbody></table>
       </div></div>
       <div className="hint">{tt(TRACKER_HILFE)}</div>
