@@ -18,7 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
+import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { netzVolumen } from "../../../lib/zwilling/__tests__/_netz-volumen.js";
 
 const J = (x) => JSON.stringify(x);
@@ -141,7 +141,10 @@ describe("② égalité avant / après (md5)", () => {
       await WELTEN.nicht_klassiert();
       await schalter({ [CLE]: "an" });
       const ketten = (await eins("select public.netz_eskalation_ketten() r")).r;
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+      await q("set local role authenticated");
       const v = (await eins("select public.netz_zwilling_verlauf(28) r")).r;
+      await q("reset role");
       expect(v.eskalation).toEqual(ketten);
     });
   }, 600_000);
@@ -162,12 +165,13 @@ describe("③ le juge, une fois par Ablauf", () => {
 
 describe("④ temps (mesuré, noté — aucune borne neuve ; la borne < 1 s du lot G2 reste au banc du plafond)", () => {
   it("lecture et passage du moteur, avant / après", async () => {
-    // l'appel SEUL est chronométré (le rejeu de 201900 et le décor du monde, hors chrono), meilleur de n
+    // l'appel SEUL est chronométré (le décor du monde, hors chrono), meilleur de n ; AVANT rejoue 201900, APRÈS rejoue 201910 dans la
+    // même transaction (le même coût de recompilation des deux côtés) ; la mesure SANS rejeu est celle du banc du plafond (⑤)
     async function zeit(vor, aufbau, sql, n, an = false) {
       let b = Infinity;
       for (let i = 0; i < n; i++) {
         await imTx(async () => {
-          if (vor) await db.exec(VOR);
+          await db.exec(vor ? VOR : MIG);
           await aufbau();
           if (an) await schalter({ [CLE]: "an" });
           const t = performance.now(); await q(sql); b = Math.min(b, performance.now() - t);
