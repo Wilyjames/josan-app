@@ -60,3 +60,4 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 
 ## 15:01Z — tour 3 int15 livré : cbca15ec74 (rapport runde3/RAPPORT-int15.md)
 - 15:05Z M3 VALIDE le tour 3 (cbca15ec74). Emoji de l'en-tête projet : chez M12. Commit de fusion 6a74a7213a : laissé tel quel (accord M3). Suite : train 16 avec M12 après la mise en prod de train15b — attendre la nouvelle base de M3.
+- 17:33Z M3 VALIDE le train 17 (787f36a719) : branche gelée. M3 garde l'empreinte entete e5ffabfc (58 l.), M9 retire la sienne. Attente de la prochaine base.
