@@ -28,6 +28,7 @@
 // ============================================================
 import { PALIER_NAMEN, einstellungVon, stufeVon, schutzVon, allesFrei, berlinTag, berlinMitternacht, tagPlus,
   stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)
+import { signalWegNachStart } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
 
 const { historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
 const GLOCKE = new Set(["starten", "weitergeben", "erinnern"]);
@@ -155,6 +156,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     return r;
   };
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
+  const swg = signalWegNachStart(verlauf);   // M10 (04.12) lot G3 : false sans la marque (clé AUS) — hier
   const alles = allesFrei(verlauf);
   const paieCache = new Map();
   const istPaie = (ablauf, nr, signal) => {
@@ -359,7 +361,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
       else {
         const neu = oeffnen({ ablauf: a.ablauf, anlass: a.anlass, nr: 1, signal: a.signal, funktion: s1.funktion,
           frist: kal.plus(tag, s1.frist), eroeffnet: T, herkunft: "motor", vorschlagId: p.id, vorStart: false });
-        if (!neu) erg = "hinfaellig"; else { vorschlagZu.add(p.id); funktion = neu.funktion; }
+        if (!neu) erg = "hinfaellig"; else { if (!swg) vorschlagZu.add(p.id); funktion = neu.funktion; }   // M10 (04.12) lot G3 : comme le modèle — sous la marque, la proposition démarrée reste ouverte ; en ⓓ elle dort jusqu'au départ de son signal (vInfo.weg), puis est fermée (hier : vorschlagZu.add toujours)
       }
     } else if (a.aktion === "weitergeben") {
       const s = schritt(a.ablauf, a.nr);
