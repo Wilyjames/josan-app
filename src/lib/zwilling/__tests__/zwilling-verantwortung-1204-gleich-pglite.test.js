@@ -39,7 +39,7 @@ const ABLAEUFE = [
 const ERG = { art: "eskalation_verantwortung", von: "2026-10-01", stichtag: "2026-11-01", leitung_alt: 1, leitung_neu: 1 };
 
 async function szenario({ an, test = false }) {
-  const db = await weltAufbauen();
+  const db = await weltAufbauen({ ohne: ["20261204201950_netz_verantwortung_motor.sql"] });   // M10-A16 (04.12) intégration 6 : le monde du lot T17 SANS 201950 (les 3 lignes du moteur y sont posées par le banc, sur le corps en vigueur ; 201950 = ces mêmes lignes, prouvé à l'octet par a16-verantwortung-motor-1204-pglite) (hier : weltAufbauen())
   const Q = async (sql, p) => (await db.query(sql, p)).rows;
   const E1 = async (sql, p) => (await Q(sql, p))[0];
   const ALS = async (k, sql, p) => {

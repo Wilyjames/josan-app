@@ -56,7 +56,7 @@ const zaehlen = async () => eins(`select (select count(*)::int from public.netz_
 let vorher = null;   // les corps du moteur sans les lignes
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204201950_netz_verantwortung_motor.sql"] });   // M10-A16 (04.12) intégration 6 : le monde du lot T17 SANS 201950 (les 3 lignes du moteur y sont posées par le banc, sur le corps en vigueur ; 201950 = ces mêmes lignes, prouvé à l'octet par a16-verantwortung-motor-1204-pglite) (hier : weltAufbauen())
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", [G2]: "an" });
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('verwaltung', 'Verwaltung', 1), ('einsatzleitung', 'Einsatzleitung', 2),
     ('qm', 'QM', 3), ('lager', 'Lager', 4) on conflict do nothing`);

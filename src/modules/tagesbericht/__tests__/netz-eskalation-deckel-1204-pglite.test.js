@@ -29,6 +29,7 @@ const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const G2 = lies("supabase/migrations/20261204100050_netz_eskalation.sql");
 const MIG = lies("supabase/migrations/20261204201900_netz_eskalation_deckel.sql");
 const INV = lies("supabase/rollback/20261204201900_netz_eskalation_deckel_inverse.sql");
+const T17M = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261204201950_netz_verantwortung_motor.sql")) ? lies("supabase/migrations/20261204201950_netz_verantwortung_motor.sql") : null;   // M10-A16 (04.12) intégration 6 : ketten reposée en dernier (+ ligne « -- lot T17 ») (hier : absent)
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
 const ohneA1 = (s) => s.split("\n").filter((z) => !z.includes("-- lot A1")).join("\n");
@@ -106,7 +107,7 @@ describe("① le fichier", () => {
     }
     const body = async (f) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [f])).s;
     expect(await body("public.netz_eskalation_garde(text,integer,jsonb)")).toBe(korpus(MIG, "netz_eskalation_garde"));
-    expect(await body("public.netz_eskalation_ketten()")).toBe(korpus(MIG, "netz_eskalation_ketten"));
+    expect(await body("public.netz_eskalation_ketten()")).toBe(korpus(T17M || MIG, "netz_eskalation_ketten"));   // M10-A16 (04.12) intégration 6 : 201950 repose ketten EN DERNIER = ce corps + la ligne « -- lot T17 » (prouvé à l'octet par a16-verantwortung-motor-1204-pglite) (hier : korpus(MIG, …))
     expect(Number.isInteger(N) && N >= 1 && N <= FREI.length - 1).toBe(true);   // le banc a besoin d'un Ablauf « frei » au-delà du plafond
   });
   it("droits : service_role seul ; definer ; search_path '' ; la migration n'écrit aucune donnée", async () => {
