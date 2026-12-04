@@ -9,7 +9,7 @@
 //    toast dit les jours rendus — jamais avant de savoir.
 //  · « Ablehnen » : le motif est obligatoire ; le congé reste tel quel.
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
@@ -25,12 +25,20 @@ export function offeneAenderungen(antraege) {
 export default function UrlaubAenderungen({ antraege, data = null, akteur = null, toast = null, schalter = null, nurLesen = false }) {
   const [erledigt, setErledigt] = useState({});
   const [laeuft, setLaeuft] = useState(false);
+  // M10-B4 (04.12.2026) : la garde du geste est un ref, synchrone — deux clics dans le même tour lisaient
+  // tous deux `laeuft === false` et envoyaient deux décisions (n°420, VerwaltungBereich.jsx). L'état ne sert
+  // qu'au rendu des boutons. Banc : b4-urlaub-aenderung-doppelklick-browser.
+  const imGang = useRef(false);
   if (!aenderungAn(schalter)) return null;
   const liste = offeneAenderungen(antraege).filter((a) => !erledigt[a.id]);
   if (!liste.length) return null;
   const meld = (t, a) => { if (toast) toast(t, a); };
   const tun = async (a, annehmen) => {
-    if (laeuft || nurLesen) return;
+    if (imGang.current || laeuft || nurLesen) return;
+    imGang.current = true;
+    try { await tunEinmal(a, annehmen); } finally { imGang.current = false; }
+  };
+  const tunEinmal = async (a, annehmen) => {
     let grund = "";
     if (!annehmen) {
       const z = await frage({ titel: tt("Änderung ablehnen?"), gefahr: true,
