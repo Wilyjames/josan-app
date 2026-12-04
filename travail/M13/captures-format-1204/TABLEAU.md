@@ -33,15 +33,16 @@ I looked at every image myself. « Capture X » below names the AFTER file that 
 | 19 | Archiv › Postfach: buttons with emoji 📄 🗂 ✅ 🗄 🔒 | icons | `nachher-7-archiv-1280-hell.png` |
 | 20 | Up to 3–4 weights per card (400/600/800/900) | two per card: 400 and `--fw-text` (`b`, chips, buttons included) | Chromium bench ③ |
 | 21 | Sections: tiny / uppercase titles, help text at various sizes | `--t-kopf` / `--fw-stark`, no uppercase transform; help `--t-klein` | all `nachher-*` |
+| 22 | **Regression of the format (found by M9, 12:52Z)**: dark text on navy on the inactive tabs of the LN bar; the `.ln-card .ln-card-t` rule hit the ModulBereiche tabs (`ln-card mod-bereich`) | all 14 `.ln-card` rules of the M13 block → `.ln-card:not(.mod-bereich)`; tab labels back to cream, 10.58:1 (active 6.51:1) | `nachher-1-zu-pruefen-1280-hell.png`, all `nachher-*` (captures retaken on 637820b5e1) |
 
 ## Not done, and why
 - **Woche**: this tab shows the week planner itself (the Planungsassistant, the cahier's reference; PlanungsPanel is M9's). Not touched. Its captures are there for comparison.
 - **Rechnungen**: the uppercase section titles (« RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM ») are literal business text, so not changed. The red « Vorschläge in ANDEREN Wochen » box still contains two nested boxes.
 - **Archiv › Postfach**: the filter fields keep the existing grid (full width, `minmax(180px,1fr)`).
-- **Dark LN tab bar**: M9's.
+- **Dark LN tab bar**: M9's. Measured: the grey subtitle `.mod-bereich-unter` of the inactive tabs is 2.28:1 in light mode, ALREADY on the base 5a569445de (same value). That is not the format; it is left to M9 / M3.
 
 ## Proof
-- **Chromium alignment benches** (`src/__tests__/m13-ln-format-1204/ln-format-browser.test.js`): 8/8, UTC and Berlin.
+- **Chromium alignment benches** (`src/__tests__/m13-ln-format-1204/ln-format-browser.test.js`): 10/10, UTC and Berlin, on 637820b5e1.
   - ① RE setzen: row smaller and lighter than the section title; one left edge and one right edge for every row; sub-tabs < ¼ of the bar.
   - ② Fehlend and RE setzen at 390, light and dark: no horizontal overflow, nothing sticks out of its card.
   - ③ Fehlend: ≤ 2 weights per card, no italics.

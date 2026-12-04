@@ -139,3 +139,5 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - Branche m13/ln-format-1204 @8e4b20ddad (depuis origin/m3/train14-1204 @5a569445de), 4 commits : JSX (icônes, règle 8, puce Quelle) + aide des bancs M9 ; CSS ; bancs ; générateurs.
 - Décision M3 (a) appliquée sans reprendre d'empreinte : _ln-format-m13.js défait le format par paires exactes avant les reconstructions de M9.
 - Captures et tableau : travail/M13/captures-format-1204/ (vorher/ 28, nachher/ 28, TABLEAU.md).
+
+- 13:07Z — format LN : régression barre d'onglets corrigée (.ln-card:not(.mod-bereich)), banc ⑤ AA, captures nachher refaites ; branche m13/ln-format-1204 @637820b5e1. Sous-titres .mod-bereich-unter 2,28:1 en clair déjà sur la base (M9).
