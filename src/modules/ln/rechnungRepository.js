@@ -205,7 +205,7 @@ const _rechnungRepositoryRoh = {
     // les deux chemins répondent désormais la même chose.
     const altBest = (z || {})[key];
     if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
-      && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
+      && String(altBest.betrag) === String(betrag) && (!(zrVon || zrBis) || (String(altBest.zr_von ?? "") === String(zrVon || "") && String(altBest.zr_bis ?? "") === String(zrBis || "")))) return { zuordnung: z, rec: altBest };   // M10-B2 (04.12) : une période passée et corrigée EST un changement (comme zeitraumZuordnen, MOD-LN 1111 · 14) ; sans période passée : comme hier
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
     await rechnungLnPflichtPruefen([key], async () => (await import("./repository.js")).lnRepository.list());   // T38 · R9 : interrupteur AUS = rien ne change
