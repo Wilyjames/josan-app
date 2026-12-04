@@ -85,3 +85,8 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 59. Voie serveur qui lit le plan et le Stamm pour S15, S16, S22, S26, S57, S70, S80, S90 : oui, lot ultérieur « T15-bis » après l'intégration 6, clé AUS.
 60. S54 (navigateur) et S103 (serveur) sur le même permis : UN seul dossier par permis (clé d'objet du permis) ; si un dossier est ouvert, le second « Ja » s'y rattache au lieu d'en ouvrir un autre. Référence : S103.
 61. Accroches S103 (netz-vorschlaege/index.ts, netzVerbindungen.js, netzVorschlaege.js) : posées par A16 dans l'intégration 6 ; edge netz-vorschlaege redéployée à la pose (M10 sous GO M3).
+
+## Intégration 6 (A16 → A16b ; m10/a-integration-6-1204 @0abd56de84 ; rapport A/integration-6.md)
+62. Texte du palier « weniger als 2 Monaten » sous zwilling:signal_regler_1204 AN : texte calculé à partir du seuil réglé (« in weniger als N Tagen »), AUS = texte d'hier à l'octet. Pas de borne artificielle à 60.
+63. Gardien du navigateur : sous la même clé AN, il lit les MÊMES seuils réglés que le serveur (une seule vérité) ; AUS = standards d'hier.
+64. Disque : au plus 2 instantanés de banc à la fois par intégrateur, chacun retiré dès la fin de ses bancs (le disque est descendu à 5 Go libres).

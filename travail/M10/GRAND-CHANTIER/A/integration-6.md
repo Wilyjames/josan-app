@@ -13,6 +13,7 @@ Commits auteur `M10-A16 <m10@bus>`, sans attribution. Merge seulement (jamais re
 | 5 | T6a | m10/a-t6a-1204 @6efe659f62 | 7c5146f00e (merge) · eb4280060e (décision 45 : 201960) | légers verts ; lourds en file |
 | 6 | T8 | m10/a-t8-1204 @2b76899da4 (tête actuelle, WIP A9) | c5db765989 (merge) | légers verts ; lourds en file |
 | 6b | T8 (nouvelle tête) | m10/a-t8-1204 @4f459b83b2 (WIP porte visuelle) | bf19725550 (merge, sans conflit) | **schritt-steuerung-1204-aus ROUGE 1/3 — rouge AUSSI sur la tête de T8 seule** (contre-épreuve AN : la carte repliée a changé, WIP d'A9) → à refusionner quand A9 livre |
+| 8 | T15 (demande M10) | m10/a-t15-1204 @59dd2d6297 | e2948ab7c8 (merge ; 201300, objets neufs) | **accroches S103 NON posées** (clé AUS) |
 | 7a | décision 28 | — | a1965aefd3 (201970) | lourds en file |
 | 7b | décisions 1–2 (greffe T1 200430) | m10/zw-schritt-ende-1204 @2c68807f89 | **NON FAITE** (§7) | — |
 
@@ -52,7 +53,30 @@ jugent CE lot pendant que la branche avance ; légers lancés sur la branche ava
 - Lot 6 (c5db765989) légers : T8 ×2 + netz-steuerung* : 37/37 ×2.
 - EN FILE (verrou saturé : --seul d'autres agents) : l1-lourd (tempo-gleich, gleichlauf-1201, was-waere-tempo, anciens-39 ×3), l1-seul (③ G1 CPU×4 et R browser, --seul), l2-lourd (funktion-last, vertretung, t12-etat-cible, audit-schirm-rendu) + Chromium T7, l3-chromium T12, l4-manifest (db-manifest vergleich : entrée 201950 à ajouter selon sa sortie), l4-a/b/c (a16-verantwortung-motor, T17 ×2, vertretung, motor-1/2/3, schritt-ende, gleichlauf, eskalation, deckel, eskalation-gleich, steuerung-4, perf, echt-alles), l5-a (a16-signal-regler-waechter, netz-signal-regler ⑦, t45 tuev60/fs60, tuev-server-tick, l6-protokoll, a1-t45-inverse-garde), l6-a (a16-geld-stufe-setzen, schritt-steuerung-pglite, vertretung, motor-2, geld-stufe1, steuerung-1201) + Chromium T8.
 
+### Résultats lourds tombés (≈17:30Z)
+- l2 (6df0ed3893) : funktion-last + vertretung + t12-etat-cible + audit : 615/616 UTC et 615/616 Berlin — **rouge audit-schirm-rendu ⑨**
+  (« un écran s'est éteint » : 184 écrans vides contre 183 déclarés ; un composant d'un lot peint vide hors ligne). Rejeu filtré lancé
+  (tâche b6cwnoprr, worktree i6-l2) pour nommer l'écran ; correctif attendu : une entrée VIDE_PAR_DESSEIN avec sa raison (ajout de
+  liste) — NON FAIT. Chromium T7 1/1 UTC.
+- l3 Chromium T12 : 2/2 UTC et Berlin.
+- l4-a UTC (c0debada36) : a16-verantwortung-motor et vertretung VERTS ; netz-verantwortung ① ③ et zwilling-verantwortung-gleich ① ②
+  ROUGES (201900 retire la ligne T17 de ketten dans leur monde) → corrigé 6bb75dcde0 (monde sans 201900 ni 201950), rejeu l4b en file.
+- l5-a UTC (eb4280060e) : 57/60 — gleichlauf ⑦ T6a (effet voulu de la décision 45 : réglage lu sous AN) et helper de mon banc →
+  corrigés 07ec6082c4, rejeu l5b en file. Mon banc ② (AUS = hier, j−2…j+200) et ③ (AN = jumeau) VERTS.
+- l6-a UTC (a1965aefd3) : 74/76 — banc décision 28 (attente fausse : sans décision echt_alles écrite, hier refuse déjà) → corrigé
+  0abd56de84 (AUS comparé à hier), rejeu l6b en file sur /home/user/wt/integration-6 ; **netz-steuerung-1201 ① rouge préexistant**
+  (3 lignes de 20261202000520 non filtrées — rouge aussi sans 201970 ; la ligne 201970 s'y ajoute) : à traiter par le propriétaire du banc.
+- En file encore : l1 (tempo-gleich, gleichlauf-1201, ③ G1 --seul), l4-manifest, l4-b/c, l5-a Berlin, l6 Berlin + Chromium T8.
+- **Disque** : à 97 % pendant la session (7 instantanés × 2,7 Go) ; i6-l3 retiré ; à retirer dès leurs bancs finis : i6-l1, i6-l2,
+  i6-l4, i6-l4b, i6-l5, i6-l5b, i6-l6 (`git worktree remove --force`).
+
 ## 7. Reste à faire / questions
+### T15 (demande M10 du 04.12) — accroches S103 NON posées
+Fusionné (e2948ab7c8). À faire : poser les accroches de docs/schalter/fuhrpark-fuehrerschein-d2-1204.md (edge
+supabase/functions/netz-vorschlaege/index.ts l.64–71, src/modules/tagesbericht/netzVerbindungen.js l.131 et 190,
+netzVorschlaege.js l.514–521) après vérification que l'id S103 et le groupe « fuehrerschein » sont libres ; décision 60 (un seul
+dossier par permis : S54 et S103 se rattachent au même) ; bancs du lot + netz-draht-qe-1202 / t45-client-aus-an (empreintes edge).
+**L'edge netz-vorschlaege est à redéployer à la pose** (après les migrations, avant d'allumer fuhrpark:fuehrerschein_d2_1204).
 ### Décisions 1–2 : greffe T1 en 20261204200430 — NON FAITE (place de contexte ; plan exact pour le successeur)
 Source m10/zw-schritt-ende-1204 @2c68807f89 : son 200400 crée netz_schritt_ende_an / _bedingung / _fertig / _fertig_da / _katalog /
 _ketten / _lesen et netz_schritt_erledigt ; son 200410 redéfinit netz_motor_fakt_da (31 lignes « -- lot T1 » avec ticken) ;
