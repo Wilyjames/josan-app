@@ -34,7 +34,11 @@ describe("D-C3-2 · le Termin du lundi échoue EN SILENCE quand un réglage manq
     await w.q("update public.ln_mail_absender set testmail_status = 'abgelehnt' where adresse in ('z1@example.com', 'z2@example.com')");
     await w.dienst();
     expect(w.graph.postfach).toEqual([]);                                    // rien ne part : correct
-    const spur = (await w.glocken()).length + (await w.versand()).length;
+    // M10-C3 (reprise) : la cloche « fehlt » de lnf3 (LN non freigegeben, sans rapport avec l'échec) rendait ce cas vert à tort.
+    // Seule compte une trace de l'ÉCHEC d'envoi : une cloche autre que « fehlt », ou une ligne au journal des envois.
+    const g = await w.glocken();
+    expect(g.filter((x) => x.typ === "ln_mail_fehlt").map((x) => x.text)[0]).toContain("versendet wurden nur die freigegebenen");   // et elle dit le faux : rien n'est parti
+    const spur = g.filter((x) => x.typ !== "ln_mail_fehlt").length + (await w.versand()).length;
     expect(spur).toBeGreaterThan(0);                                         // aujourd'hui : 0 — et la période est marquée « gelaufen »
   });
   it("aucun destinataire : même silence", async () => {
