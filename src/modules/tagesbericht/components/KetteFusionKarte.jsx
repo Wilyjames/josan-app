@@ -14,22 +14,31 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { fusionKatalog, fusionPruefen, fusionLage, FUSION_TEXT as FT, FUSION_BEFUND } from "../../../lib/zwilling/katalogFusion.js";
 import { lesbarerName } from "../netzCockpit.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : l'icône au trait
 
+// M10-V5 (04.12) porte visuelle 6 : la coque des cartes du Cockpit, DEUX graisses (400 / --fw-text), l'échelle --t-*, les jetons
+// --sp-* / --bd / --r-* / --tap (jamais de px en dur), en-tête icône au trait, lignes sur la surface --flaeche-hoch.
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+    border: "var(--bd)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
-  h4: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.3 },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  raster: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
-  zeile: { display: "grid", gap: "var(--sp-2)", alignContent: "start", minWidth: 0, padding: "var(--sp-3)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderInlineStart: "6px solid var(--akzent-tx)", borderRadius: "var(--r2)" },
+  h: { margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.4 },
+  text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  was: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tx-body)", lineHeight: 1.5 },
+  raster: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 18rem), 1fr))", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
+  zeile: { display: "grid", gap: "var(--sp-2)", alignContent: "start", minWidth: 0, padding: "var(--sp-3) var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
+    border: "var(--bd-soft)", borderInlineStart: "var(--sp-1) solid var(--akzent-tx)", borderRadius: "var(--r-m)" },
   feld: { margin: 0, display: "grid", gap: "var(--sp-1)", minWidth: 0 },
-  dt: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: 700, color: "var(--tinte)" },
-  dd: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  muted: { color: "var(--tx-muted)" },
+  dt: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)" },
+  dd: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  befund: { margin: 0, paddingBlock: "var(--sp-2)", borderBottom: "var(--bd-soft)", fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
+  prim: { minHeight: "var(--tap)", justifySelf: "start", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" },
+  zu: { minHeight: "var(--tap)", paddingInline: "var(--sp-3)", borderRadius: "var(--r-s)", fontWeight: "var(--fw-text)", background: "transparent", borderColor: "transparent", boxShadow: "none" },
+  muted: { color: "var(--tx-muted)", fontWeight: 400 },
 });
 
 /** Le magasin des chaînes, par la même porte paresseuse que l'écran Abläufe (aucun paquet neuf). */
@@ -64,12 +73,12 @@ export default function KetteFusionKarte({ modelle = [], laufend = null, kettenL
   return (
     <div style={S.karte} data-cockpit="kette-fusion">
       <div style={S.kopf}>
-        <h3 style={S.h}>🔗 {tt(FT.titel)}</h3>
-        {sicht ? <button type="button" className="tb-knopf" style={{ minHeight: "var(--tap)" }} data-fusion-geste="zu" onClick={() => setSicht(null)}>{tt(FT.zu)}</button> : null}
+        <h3 style={S.h}><span style={S.ic} aria-hidden="true"><LinienIcon name="link" size={20} /></span>{tt(FT.titel)}</h3>
+        {sicht ? <button type="button" className="tb-knopf" style={S.zu} data-fusion-geste="zu" onClick={() => setSicht(null)}>{tt(FT.zu)}</button> : null}
       </div>
-      <p style={S.text}>{tt(FT.was)}</p>
+      <p style={S.was}>{tt(FT.was)}</p>
       {!sicht ? (
-        <button type="button" className="tb-knopf-prim" style={{ minHeight: "var(--tap)", justifySelf: "start" }} disabled={laeuft}
+        <button type="button" className="tb-knopf-prim" style={S.prim} disabled={laeuft}
           data-fusion-geste="zeigen" onClick={zeigen}>{tt(FT.zeigen)}</button>
       ) : (
         <div style={{ display: "grid", gap: "var(--sp-3)", minWidth: 0 }} data-fusion="ergebnis" data-fusion-ok={sicht.pruefen.ok ? "ja" : "nein"}>
@@ -91,11 +100,11 @@ export default function KetteFusionKarte({ modelle = [], laufend = null, kettenL
           <p className="tb-hinweis" style={S.muted} data-fusion="lohn">{tt(FT.blackbox)} {lohn.map((z) => name(z.id)).join(", ")}</p>
           <h4 style={S.h4}>{tt(FT.laufend)}</h4>
           {!lage.gelesen ? <p className="tb-hinweis" style={S.muted} data-fusion-nicht-gelesen="">{tt(FT.laufend)}: {tt(FT.nicht_gelesen)}</p> : (
-            <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-fusion="laufend" data-fusion-paare={lage.zahlen.paare}>
+            <div style={{ display: "grid", gap: 0, minWidth: 0, borderTop: "var(--bd-soft)" }} data-fusion="laufend" data-fusion-paare={lage.zahlen.paare}>
               {auffaellig.map((s, i) => (
-                <p key={`${s.modell}#${s.nr}#${i}`} style={S.text} data-fusion-befund={s.befund}>{name(s.modell)} · {tt(FT.schritt)} {s.nr}: {tt(BEFUND_TEXT[s.befund])}</p>
+                <p key={`${s.modell}#${s.nr}#${i}`} style={S.befund} data-fusion-befund={s.befund}>{name(s.modell)} · {tt(FT.schritt)} {s.nr}: {tt(BEFUND_TEXT[s.befund])}</p>
               ))}
-              {lage.doppelStart.map((d, i) => <p key={`d${i}`} style={S.text} data-fusion-befund="doppelstart">{name(d.modell)}: {tt(FT.doppelstart_laeuft)}</p>)}
+              {lage.doppelStart.map((d, i) => <p key={`d${i}`} style={S.befund} data-fusion-befund="doppelstart">{name(d.modell)}: {tt(FT.doppelstart_laeuft)}</p>)}
               {lage.ohneKette.map((id) => <p key={`o${id}`} className="tb-hinweis" style={S.muted} data-fusion-befund="ohne_kette">{name(id)}: {tt(FT.ohne_kette)}</p>)}
               {!auffaellig.length && !lage.doppelStart.length ? <p className="tb-hinweis" style={S.muted} data-fusion-befund="ruhig">{tt(lage.zahlen.paare ? FT.alles_gleich : FT.nichts_laeuft)}</p> : null}
             </div>
