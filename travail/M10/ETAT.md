@@ -534,3 +534,26 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 **G3 `zw-gleichlauf-signal-weg-1204` @867086d56b :** la relecture n'a rien trouvé à redire. Il part seul dans m3/train13b-1204 (prod + G3 + la correction eventlog de M13), et j'allumerai sa clé avec un cmp avant et après.
 
 **Base pour G1 v2 :** m3/train13-g1-attente.
+
+## M10 (04.12 ~11:20Z) : lot T9 LIVRÉ — « Was wäre » complet
+- **Branche** `m10/zw-was-waere-komplett-1204` @**88189d7445** (base m3/train13-1204 @05c911c11, merge-tree propre). 4 commits M10, 0 attribution. **0 migration**, client seul. Fichiers légaux : pas de legacy/App, ln, Projekte, Kraftstoff, supabase.
+- **Clé client** `zwilling:was_waere_komplett_1204`, livrée AUS. Elle n'agit qu'avec zwilling:was_waere_1203 AN et le droit de la Leitung. Sous AUS : md5 identique à 05c911c11 (rendu serveur Leitung/Cockpit, onglet, sorties pures sur la fixture prod, 19 scènes de clic).
+- **Sous AN** :
+  - « Mehr Arbeit » déroule la cascade complète (schritt: et ende:), avec date de fin, étapes bloquées et « planbar bis ».
+  - Scénario combiné événement + absence.
+  - drahtKatalog (liens QE) remplace DRAHT_VORSCHLAEGE.
+  - L'absence s'étend aux étapes du moteur, lues avec netz_zwilling_verlauf(28), une lecture qui existait déjà ; en cas d'échec : « nicht gelesen ».
+  - Option « gemessen » : médiane à partir de 5 cas, sinon Frist.
+  - Paramètre `kapazitaet` sans UI, en attente de T7.
+- **Bancs** :
+  - Rejoués par M10 sous verrou : komplett-1204 29/29, aus 4/4, aus-klick 3/3.
+  - Chez l'agent : navigateur 1/1 (390/1280, clair/sombre, 0 débordement, ≥ 44 px, AA ; un seul appel réseau, en lecture) et build vert. ~35 bancs existants verts, aucune borne relevée.
+- **Temps** : médiane 0,7–11 ms par clic ; max 45 ms (Mehr ×50 avec kapazitaet). Rien n'est calculé au rendu.
+- **Questions pour la propriétaire / M3** :
+  1. Filtrer les Drähte selon les décisions ja/nein ? Aujourd'hui chaque proposition est supposée acceptée, et l'écran le dit.
+  2. Seuil de 5 cas pour « gemessen » : convient-il ?
+  3. Exclure de l'absence les étapes moteur d'origine « dossier », pour éviter un double compte ?
+  4. Blocage temporaire : seule l'étape est décalée ; la liste « wartet » n'apparaît qu'en cas de blocage permanent. Est-ce la bonne règle ?
+  5. Le verlauf est lu une fois par affichage de la carte. Faut-il le relire à chaque calcul ?
+  6. Faut-il ajouter « eigener Ablauf: … » sur les étapes qui attendent ?
+- **Fenêtre libérée → T13** `m10/zw-katalog-qe-1204` (catalogue client à jour sans lecture prod, clé zwilling:katalog_1204 AUS). M3 devra peut-être faire un export prod en lecture seule pour vérifier le delta « Übernehmen » ; la commande suivra.
