@@ -1169,3 +1169,11 @@ Ordre propriétaire « allume dès que c'est prêt ». Pose : carte INCHANGÉE, 
 
 ## 03.12 ~22:32Z — M13 rouges : migration 20261203004130 (staging 22:20:36Z, prod 22:24:01Z) + front m13/rouges-1203 @35e5c3b641 (base 75379f8d45)
 netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select natifs → JosanWahl (+ fusion des refs) ; bancs TZ. Revue indépendante GO (régression ref corrigée). Voir sortie dg-m8 ci-dessus ; NOUVELLE BASE PROD = 35e5c3b641.
+
+## 04.12 01:51–02:03Z — POSE jumeau M10 (m10/zw-jumeau-1203 @e379d421f4, base 35e5c3b641)
+- Revue indépendante M3 : GO avec clés AUS. F1 (netz_reglage_schutz laisse passer extra/kunde) à corriger dans la migration S AVANT d'allumer zwilling:rejeu_reglage_1203.
+- Migration 20261203100000_netz_reglage : staging 01:51:31Z, prod 01:51:45Z (pose-sure).
+- Front staging 01:52:58Z (cmp IDENTIQUE avant/après, smoke iPhone 12 / Pixel 5 : 0 erreur, 0 débordement).
+- Front prod 01:57:32Z → 01:58:27Z. Carte read_from INCHANGÉE (1340 clés, md5 81f14a37390a).
+- cmp paie prod 9686091ea6→e379d421f4 IDENTIQUE, 35e5c3b641→e379d421f4 IDENTIQUE. 0 ligne d'erreur à +5 min.
+- NOUVELLE BASE PROD : e379d421f4. Clés zwilling:* toujours AUS.
