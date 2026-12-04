@@ -74,6 +74,8 @@ async function wahl(page, label, wert) {
   return page.evaluate((w) => { const o = [...document.querySelectorAll('[role=option]')].find((x) => x.getAttribute("data-wert") === w); if (!o) return false; o.click(); return true; }, wert);
 }
 async function bild(page, name) {
+  // thème sombre DE L'APP : html[data-theme=dark] (bouton lune de la coquille ; même geste que les outils maTeamB1)
+  if (DUNKEL) { try { await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")); await warten(400); } catch { /* page fermée */ } }
   // porte visuelle : chaque écran capturé est aussi mesuré (E.visuell, relevé ; le banc ne juge que le débordement)
   try { const g = E.geometrie.length; await mass(page, name); E.visuell = (E.visuell || []).concat(E.geometrie.splice(g)); } catch { /* mesure facultative */ }
   if (!BILDER) return;
