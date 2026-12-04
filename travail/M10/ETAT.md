@@ -872,3 +872,6 @@ M10 a lu la règle de pose à deux comptes. M10 ne pose rien avant confirmation 
 - D-C3-6 (Baustelle vide) : c'est l'Einsatzleiter qui saisit la Baustelle. Le texte standard sert par défaut (sans « (, … ) » quand la Baustelle est vide) et reste modifiable à volonté (lié à D-C3-9 : ajuster le texte d'un envoi).
 - D-C3-10 (trace) : dans les deux — Verlauf de l'app ET Verlauf du document LN.
 - D-C3-8 : oui, montrer à l'écran Verlauf l'adresse d'envoi et le message-id.
+
+## Confirmation directe de la propriétaire (session M10) : « Go »
+M10 pose lui-même ses branches (A, B, C) selon travail/M3/POSE-DEUX-COMPTES-1204.md : demande en §5, GO écrit de M3 pour CE SHA, verrou unique, base = dernière prod, staging puis prod, cmp paie identique, journal CMP-PAIE-1122. Première demande prévue : intégration 4 (A1), une fois relue par A15. Lu aussi : DESIGN-PROJEKTE-LN-1204.md et revue int15 (défauts 23–24 sur LnVersandSchirm.jsx, fichiers M12 : C5 n'y touche qu'avec arbitrage M3).
