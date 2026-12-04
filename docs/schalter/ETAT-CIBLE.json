@@ -2605,6 +2605,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:verteilung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-verteilung-1204.md",
+   "migration": "20261204200500_netz_verteilung.sql",
+   "bemerkung": "04.12 (M10, lot T16 « Verteilung übernehmen », décision M10 sur VERTEILUNG-ANALYSE-1204, validation déléguée par la propriétaire) : AUS (clé absente) = netz_verteilung_lesen / netz_verteilung_uebernehmen / netz_verteilung_zurueck répondent 55000 avant toute lecture, rien n'écrit ; le Cockpit ne monte pas la carte. AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) applique EN UN GESTE la liste fermée du serveur (18 étapes changent de fonction, Einstufung reportée sur la nouvelle empreinte, U-liste reclassée, 2 Aufgaben déplacées, 7 « Entfällt ab », 17 Vertretungen par fonction, 2 Abteilungen) par les portes existantes (tagesbericht_stamm_schreiben, tagesbericht_ablauf_schreiben, tagesbericht_auftrag_abteilung_setzen) ; simulation exigée (55000), stand périmé PT409, Lohn / hors liste 22023 ; une version dans netz_verteilung_versionen (avant / après) ; « Zurücksetzen » rend le contenu d'avant à l'octet (PT409 si changé depuis). Exige tagesbericht:auftrag AN (Abteilungen). Clé client distincte : zwilling:verteilung_1204 (ETAT-CIBLE.md). Inverse : refuse 55000 sous la clé ou s'il reste des versions ; retire les 10 fonctions, la table reste. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,
