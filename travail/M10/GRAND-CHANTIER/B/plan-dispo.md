@@ -44,3 +44,24 @@ Méthode : 3 audits en lecture seule (écriture du plan ; Plan senden → Bestä
 - Homonymes réunis dans `personenKanon` : limite déclarée (« Tour 8 »).
 - gruppeSpeicher.gruppeLaden (course après déconnexion) : atteignabilité non prouvée.
 - PlanungsPanel / PlanVeraltetLeiste (M9) : non audités en profondeur, aucun défaut à transmettre.
+
+## Porte visuelle (04.12, M40-BV1, règle de la propriétaire)
+Branche `m10/b-plan-dispo-1204` @**0a7c6d1a3f** (un commit M40-BV1 sur c9e5fd6d90). Scène `src/__tests__/b1/browser-b1/porte-visuelle.*` (vraie feuille de l'app dans la coque `.app-bg .shell main .content`), banc `src/__tests__/b1/b1-porte-visuelle-1204-browser.test.js`. Carte des clés de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = an) + les deux clés du lot AN pour APRÈS ; AVANT = ecb654f141 (prod) avec les clés du lot AUS. Données inventées (noms « (erfunden) »).
+Captures : `travail/M10/captures-visuel-1204/B1/` — `{avant,apres}-{unbest,glocke}-{390,1280}-{hell,dunkel}.png`, `vergleich-glocke-panel-v2-*` (même cloche, clé `glocke:panel_v2` AN, pour comparaison), mesures `messung.json`. J'ai regardé chaque image.
+Écrans : board « Unbestätigt » (correction nue #2), panneau de la cloche « bitte bestätigen » (clé avis_eine_pro_woche + #3). Sans écran : `planung:fond_lesen_ohne_cas_1204` (#8, lecture de données), #1 (porte d'absence : message dans App.jsx, intouchable), #4/#5 (données, relevé).
+Correctif : `src/modules/bestaetigung/boardStil.js`, feuille du board SEUL (`.ub.rf-komm-best`), jetons --fw-*/--sp-*/--fs-*, posée dans `<head>` (pas de .css : 140 assets), importée sur la ligne 15 du board (aucune ligne citée ne bouge). Présentation seulement ; aucun texte, calcul, droit.
+
+| défaut (vu sur la capture) | corrigé ? | capture |
+|---|---|---|
+| Board : « Stufe 1 » ovale de 44 px, texte collé en haut, à côté de puces de 20 px (role=button de `<Hinweis>` + règle commune des cibles 44 px) | corrigé : même pastille que ses voisines ; zone tactile 44 px gardée en `::after` au doigt (pointer:coarse) | avant/apres-unbest-390-hell.png |
+| Board : 5–6 graisses dans la 1re carte (400/600/650/800/900) | corrigé : 2 par carte (400 + --fw-text), borné par le banc | messung.json, apres-unbest-1280-hell.png |
+| Board 390 : la case d'icône d'en-tête seule sur sa ligne, titre dessous | corrigé : icône + titre sur une ligne, « Alle erinnern » dessous à droite | apres-unbest-390-hell.png |
+| Board : trois encadrés en pointillés empilés pour dire « rien » (règle 7) | corrigé : note pleine discrète | apres-unbest-390-dunkel.png |
+| Board : halo vert sous le bouton WhatsApp, seul bouton à halo | corrigé : sans halo | apres-unbest-1280-dunkel.png |
+| Board : emoji 📤 ⏳ 💬 ⏰ 🔍 dans le texte (règle 9) | **transmis M3** (texte JSX du board, lignes citées par les bancs ; pas de texte changé dans cette passe) | apres-unbest-390-hell.png |
+| Board : « ✓ Bestätigt: 0 » et « ✕ Abgelehnt: 0 » empilés au lieu d'une rangée | transmis M3 (mineur) | apres-unbest-1280-hell.png |
+| Cloche (clé avis AN) : une seule cloche « 3 Schichten » au lieu de deux (« 2× Neue Schicht zugewiesen ») | effet du lot, vu | avant-glocke-390-hell.png → apres-glocke-390-hell.png |
+| Cloche, panneau de prod : « Erinnerung » et « 24 h » désalignés (24 h seul sur sa ligne en 1280), « × » en pilule étroite de 44 px, emoji ⏰, 4 graisses | **non corrigé** (NotificationCenter commun, hors lot, lignes citées par les bancs). La clé EXISTANTE `glocke:panel_v2` (M6) règle tout : icônes, « Erinnerung | 24 h » groupés, boutons de même hauteur → **à allumer avec avis_eine_pro_woche** (question M3) | apres-glocke-1280-hell.png vs vergleich-glocke-panel-v2-390-hell.png |
+
+Bancs : `b1-porte-visuelle-1204-browser` (0 erreur, 0 débordement en 390, cases sur leur ligne, ≤ 2 graisses par carte, pastille Stufe ≤ voisine + 4 px, texte des cartes ≥ 4,5:1) **rouge sur ecb654f141, vert après**. Voisins : 65 bancs qui citent le board + `src/modules/bestaetigung` + `src/__tests__/b1` + `design.schrift-einheitlich` + `design.kein-backtick-in-styles` : **107 fichiers / 1 286 tests verts UTC et Berlin**. eslint 0. Build : **140 assets**. `git merge-tree` contre m11/m12/m13 : 0 conflit.
+Question : la feuille du board est sans clé (correction nue de présentation). M3 la veut-elle sous clé ?

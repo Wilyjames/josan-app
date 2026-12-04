@@ -44,3 +44,25 @@ Trois relectures du code (une par circuit), puis chaque candidat rejoué par moi
 1. (T6) Quand un LN en phase « In Korrektur » est redéposé puis accepté, la phase doit-elle tomber d'elle-même (et sa cloche « In Korrektur » avec) — au re-dépôt, ou à l'acceptation ?
 2. (T7) Un Tankbeleg à plusieurs pièces : faut-il pouvoir retirer chaque pièce séparément (une corbeille par pièce) ? Aujourd'hui une seule pièce par Beleg peut aller à la corbeille.
 3. (#5/#6) Les dates du Rechnungsausgang se lisent désormais au jour de Berlin quel que soit l'appareil. Les factures déjà importées n'ont pas été réécrites (aucune donnée touchée) : elles se relisent juste. Faut-il en plus que l'import range désormais « AAAA-MM-JJ » (forme sans heure) ? Ce serait un changement du format stocké, donc hors correctif.
+
+## Porte visuelle (04.12, M40-BV1, règle de la propriétaire)
+Branche `m10/b-ln-rechnung-1204` @**ac390b15b9** (un commit M40-BV1 sur 0778825ac8). B2 n'a aucune clé neuve : les écrans sont ceux des corrections nues. Carte des clés de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf = an). AVANT = ecb654f141 (prod), APRÈS = tête du lot. Données inventées.
+Deux sources de captures (`travail/M10/captures-visuel-1204/B2/`, toutes regardées) :
+- l'app réelle, monde démo `?dev=dispo&welt=komm`, profil Administrator, nouvelle structure LN (même procédé que le banc de M13) : `{avant,apres}-{1-zu-pruefen,3-re-setzen,4-rechnungen,5-tankbelege}-{390,1280}-{hell,dunkel}.png` ;
+- scène `src/modules/kraftstoff/__tests__/browser-b2/porte-visuelle.*` pour la marque « im Auftrag » (appareil en UTC) : `{avant,apres}-marke-*.png`.
+Périmètre : Zu prüfen, RE setzen, Rechnungen (+ « Erlös je Schicht », G1), Tankbelege sont `src/modules/ln/components/**`, en refonte chez **M13** (m13/ln-format2-1204) → défauts relevés, NON retouchés (aucun doublon). La marque Kraftstoff (`BelegStellvertretend.jsx`) est hors M11/M12/M13 → corrigée ici. `git merge-tree` contre m11/m12/m13 : 0 conflit.
+Comparaison pixel AVANT/APRÈS (même monde démo) : Zu prüfen et RE setzen 1280 identiques ; Rechnungen diffère par les chiffres corrigés (B2 #7 : Geldeingang Kaiserslautern 3.200,01 € → 3.200,00 €, `vergleich-geldeingang-cent-390-hell.png`) ; le reste des écarts = compteurs du bandeau.
+
+| défaut (vu sur la capture) | corrigé ? | capture |
+|---|---|---|
+| Marque « im Auftrag » : jour faux sur un appareil en UTC (« am 30.11.2026 » pour un dépôt le 01.12 à 00:30 de Berlin) | corrigé par B2 #8, vu à l'écran | avant-marke-390-hell.png → apres-marke-390-hell.png |
+| Marque : fond crème codé en dur (`--warn-bg` inexistant → #fff4d6) qui crie dans le thème sombre | corrigé : jetons `--st-warn-fl` / `--tinte` (clair et sombre), texte ≥ 4,5:1 | avant-marke-390-dunkel.png → apres-marke-390-dunkel.png |
+| Marque : emoji 🛈 isolé, majuscules de `.kf-chip`, coins de pilule | corrigé : icône du design system (LinienIcon « beleg »), `--t-klein`, `--fw-text`, `--r-s`, `--sp-*` | apres-marke-1280-hell.png |
+| Zu prüfen / RE setzen : titre de ligne « Di 01.12.26 · InfraGo · A-2291 » ~20 px gras, plus gros que le titre de carte ; 📎 minuscule ; « … » isolé à droite | **M13** (son tableau #8, #10, #11) | apres-1-zu-pruefen-1280-hell.png, apres-3-re-setzen-390-hell.png |
+| Rechnungen : boutons-pilules noirs, emoji 🏗 🔑 🗓, méta en italique, « Nr. » en monospace | **M13** (#15) | apres-4-rechnungen-1280-hell.png |
+| Erlös je Schicht (G1) : dates au format ISO « Mo 2026-11-30 » à côté de « Mo 30.11.26 » partout ailleurs ; en 390, libellés en MAJUSCULES grasses (« SCHICHTEN MIT NUMMER ») sur deux lignes | **transmis M13** (ErloesSchirm.jsx, dans son périmètre ; pas dans son tableau) ; l'empilement 390 lui-même est correct | apres-4-rechnungen-1280-hell.png, apres-4-rechnungen-390-hell.png |
+| Tankbelege : ⛽ 🛠 👁 🗑 ; tuiles de chiffres en capitales dorées espacées | **M13** (#18) | apres-5-tankbelege-390-dunkel.png |
+| 390 : aucun défilement horizontal de page sur les 5 écrans (mesuré) | rien à corriger | messung.json |
+
+Bancs : `src/modules/kraftstoff/__tests__/b2-porte-visuelle-1204-browser.test.js` (appareil en UTC ET en Berlin, 390/1280, clair/sombre : jour de Berlin, pas d'emoji, icône, contraste ≥ 4,5:1, ≤ 2 graisses, pas de crème en sombre, 0 débordement) **rouge sur ecb654f141, vert après**. Voisins : 202 bancs qui citent la marque / belegStellvertretend / LinienIcon + `src/modules/kraftstoff/__tests__` (hors PGlite) + les 10 bancs `b2-*` + `lauf4/kontrollen` + `design.schrift-einheitlich` + 2 bancs Chromium Kraftstoff (stellvertretend-datei-breite, kommentar-label) : **206 fichiers / 2 427 tests verts UTC et Berlin**. eslint 0. Build : **140 assets**.
+Question : la marque est corrigée sans clé (correction nue de présentation, AUS n'existe pas pour elle). M3 la veut-elle sous clé ? Défauts « M13 » ci-dessus : à vérifier sur leurs captures après pose de m13/ln-format2-1204 sur ce lot.

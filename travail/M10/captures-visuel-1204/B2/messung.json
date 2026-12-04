@@ -1,0 +1,242 @@
+[
+ {
+  "name": "avant-marke-390-hell.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "avant-marke-390-dunkel.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "avant-marke-1280-hell.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "avant-marke-1280-dunkel.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "apres-marke-390-hell.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "apres-marke-390-dunkel.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "apres-marke-1280-hell.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "name": "apres-marke-1280-dunkel.png",
+  "scroll": 0,
+  "gew": [
+   "600",
+   "700"
+  ],
+  "ueber": [],
+  "fehler": []
+ },
+ {
+  "datei": "avant-1-zu-pruefen-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-1-zu-pruefen-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-1-zu-pruefen-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-1-zu-pruefen-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-3-re-setzen-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-3-re-setzen-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-3-re-setzen-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-3-re-setzen-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-4-rechnungen-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-4-rechnungen-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-4-rechnungen-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-4-rechnungen-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-5-tankbelege-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-5-tankbelege-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-5-tankbelege-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "avant-5-tankbelege-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-1-zu-pruefen-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-1-zu-pruefen-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-1-zu-pruefen-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-1-zu-pruefen-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-3-re-setzen-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-3-re-setzen-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-3-re-setzen-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-3-re-setzen-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-4-rechnungen-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-4-rechnungen-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-4-rechnungen-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-4-rechnungen-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-5-tankbelege-390-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-5-tankbelege-390-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-5-tankbelege-1280-hell.png",
+  "scroll": 0,
+  "fehler": []
+ },
+ {
+  "datei": "apres-5-tankbelege-1280-dunkel.png",
+  "scroll": 0,
+  "fehler": []
+ }
+]
