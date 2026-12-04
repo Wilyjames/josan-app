@@ -12,6 +12,7 @@
 | S57 « Fahrzeug benötigt » | `20261204202110_netz_signale_server_plan_s57.sql` | `…202110_netz_signale_server_plan_s57_inverse.sql` |
 | S90 « Unterkunft fehlt » (repli sans Stamm) | `20261204202120_netz_signale_server_plan_s90.sql` | `…202120_netz_signale_server_plan_s90_inverse.sql` |
 | S70 « Fahrt nach Planänderung » | `20261204202130_netz_signale_server_plan_s70.sql` | `…202130_netz_signale_server_plan_s70_inverse.sql` |
+| S80 « Material nicht bereit » (part « nicht erhalten ») | `20261204202140_netz_signale_server_plan_s80.sql` | `…202140_netz_signale_server_plan_s80_inverse.sql` |
 
 Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse d'une règle rend à `netz_plan_server_fakten` le corps de la migration d'avant.
 
@@ -25,17 +26,19 @@ Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse 
   - `plan:fahrzeug_bedarf` (M40-T15C, 20261204202110), objet = `<maId>.<AAAAMMJJ du lundi>` : jumeau serveur de S57 (`regel:fahrzeug_bedarf`), lien S105 → Ablauf `fahrzeug_nehmen`. Les besoins OUVERTS de `fuhrpark/planBedarf.js#fahrzeugBedarf` sur la semaine du jour de Berlin et la suivante (`bedarfWochen`), motif par motif (kein_fahrzeug, fahrzeug_gesperrt, tuev, fuehrerschein, plaetze, unbekannt). Banc d'égalité : `t15bis-s57-pglite`.
   - `plan:unterkunft_fehlt` (M40-T15C, 20261204202120), objet = `<maId>.<AAAAMMJJ du premier jour du cas>` : jumeau serveur de S90 (`regel:unterkunft_fehlt`), lien S106 → Ablauf `unterkunft`. **Repli sans le Stamm (D19)** : seulement le verdict « andere_baustelle » de `unterkunft/menue.js#unterkunftFehltListe` (un lit ce jour-là, mais sur un AUTRE chantier), semaine du jour de Berlin. Banc d'égalité : `t15bis-s90-pglite`.
   - `plan:fahrt_nach_planaenderung` (M40-T15C, 20261204202130), objet = l'id du covoiturage : jumeau serveur de S70 (`regel:fahrt_nach_planaenderung`), lien S107 → Ablauf `fahrgemeinschaft_ausfall`. Les cas de `fahrgemeinschaft/menue.js#fahrtNachPlanaenderungListe` (« fahrer_weg » et « platz_frei ») sur la semaine du jour de Berlin. Le Stamm n'est pas lu : la règle du navigateur ne le lit pas non plus. Banc d'égalité : `t15bis-s70-pglite`.
+  - `plan:material_nicht_bereit` (M40-T15C, 20261204202140), objet = `<état>.<id du signalement>` : jumeau serveur de S80 (`regel:material_nicht_bereit`), lien S108 → Ablauf `material_verlust`. Les signalements « nicht erhalten » encore OUVERTS de `material/nichterhalten.js#materialNichtErhaltenQuelle` (ni retirés, ni couverts par une remise après le signalement ; une remise planifiée compte à son jour de Berlin). L'état (`josan`, `fremd`, `unbekannt`, `eigentum_ungemessen`) est celui qui choisit l'un des 3 textes de la règle (`textJeStand`, entscheidungen.js:389) ou le texte de base. Banc d'égalité : `t15bis-s80-pglite`.
 - **Lecture seule** : `plan_wochen`, `plan_bloecke`, `schichten.roh`. Aucune donnée de paie, aucun nom rendu.
   - S57 lit en plus (lecture seule) : les cases de personne `schicht_zeilen.roh` (index 1 à 5 : gemeldet, abgerechnet, Auto, maId, abMaId ; le nom dit seulement si la case est occupée, il n'est jamais rendu) ; `state:fuhrpark` (fahrzeuge, zuordnungen, fuehrerscheine) ; `state:verwaltung` (maDokumente du type permis).
   - **Le Stamm (`app:stammdaten`) n'est PAS lu** (décision M40 D19, décision M10 105 : aucune lecture du Stamm sans la liste de colonnes non-paie de M3). La personne d'un besoin est le maId de sa case.
   - S90 lit en plus (lecture seule) : `state:unterkunft` (unterkuenfte : baustelle ; belegungen : maId, name, von, bis). Ni loyer, ni caution, ni paiement.
   - S70 lit en plus (lecture seule) : `state:fahrgemeinschaften` (id, status, datum, baustelle, plaetze, fahrer et mitfahrer : name, maId). Les noms servent à la comparaison avec le plan ; ils ne sont jamais rendus.
+  - S80 lit en plus (lecture seule) : `state:material` (nichtErhalten ; bewegungen : typ, storniert, fehlgeschlagen, geplantFuer, empfaenger, baustelle, artikelId, name, artikel, ts, menge ; inventar : id, name ; geloeschteStammdaten = le catalogue de MATÉRIEL supprimé, pas le Stamm des personnes). Le catalogue de base du matériel (`MATERIAL_STAMMDATEN`, 23 articles, id et nom) est copié dans la migration ; le banc vérifie la copie. Ni prix, ni paie. Le plan n'est pas lu.
 - **L'edge n'est pas modifiée.**
 
 ## Ordre d'allumage
-1. Poser 20261204202100, puis 20261204202110 (S57), puis 20261204202120 (S90), puis 20261204202130 (S70). Elles sont sans effet tant que la clé est absente.
+1. Poser 20261204202100, puis 20261204202110 (S57), puis 20261204202120 (S90), puis 20261204202130 (S70), puis 20261204202140 (S80). Elles sont sans effet tant que la clé est absente.
 2. `tagesbericht:netz` AN.
-3. Liens du catalogue (`ereignis:plan:schicht_problem` → S104, `ereignis:plan:fahrzeug_bedarf` → S105, `ereignis:plan:unterkunft_fehlt` → S106, `ereignis:plan:fahrt_nach_planaenderung` → S107) → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
+3. Liens du catalogue (`ereignis:plan:schicht_problem` → S104, `ereignis:plan:fahrzeug_bedarf` → S105, `ereignis:plan:unterkunft_fehlt` → S106, `ereignis:plan:fahrt_nach_planaenderung` → S107, `ereignis:plan:material_nicht_bereit` → S108) → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
 4. `netz:signale_server_plan_1204` AN, après le GO M3.
 
 ## Écarts et limites
@@ -68,7 +71,15 @@ Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse 
   - un covoiturage SANS id : le navigateur nomme le cas « chantier|jour » ; le serveur le calcule aussi, mais n'a pas d'objet à rendre : il n'est pas rendu (de même pour un id hors `^[A-Za-z0-9_.-]{1,71}$`) ;
   - le « wenn » de S70 (« Fahrer betroffen ») est montré, pas jugé : comme S70, S107 démarre l'Ablauf pour chaque cas ;
   - semaine ouverte ≠ semaine du jour : même écart que S22.
+- **S80** (écarts écrits) :
+  - **la part « Engpass » n'est PAS lue au serveur** : `materialNichtBereitQuelle` (material/nichterhalten.js:398) ajoute au navigateur le manque tiré du plan × stock (`materialEngpass`, material/logic.js:3011 : toute la chaîne du stock). Elle reste au navigateur. Banc ③b : le plan ne change rien aux faits S80 ;
+  - égalité stricte (banc ③, 1000 magasins tirés au sort : clé du signalement, état ; « pas de file » des deux côtés quand un tiroir n'est pas une liste ou quand le navigateur lève) ; chemin réel aux bords (dimanche / lundi, heure d'hiver et d'été, KW 53, remise planifiée) ;
+  - **changement d'état (D25, banc ②b et `t15bis-draht`)** : quand l'état de propriété d'un signalement change (ex. « eigentum_ungemessen » → « fremd »), le navigateur garde la MÊME clé et change seulement de texte ; le serveur rend un objet NEUF (`fremd.<id>`). Le dossier ouvert sous l'ancien objet n'est pas reconnu (`netzLauf.js#laeuft`) : S108 propose un second départ. Risque de double sonnerie sous T3 : **remonté à M10** ;
+  - un signalement sans id rend sa clé au navigateur (`sid#article`, avec `#`) : il n'a pas d'objet lisible pour le Netz et n'est pas rendu ;
+  - l'ordre des remises : le navigateur trie par `ts` avec `localeCompare`, le serveur par octets (`collate "C"`). C'est le même ordre pour des `ts` ISO de même forme (ceux que l'app écrit). Il ne compte que pour un cumul de quantités où une remise négative suit une remise qui ferme déjà ;
+  - `toLowerCase` et `lower` diffèrent sur quelques lettres hors de l'allemand (ex. « İ ») ; un nombre écrit en notation exponentielle ou plus grand que 1e21 est relu autrement par `mengeZahl`. Les deux cas sont hors du domaine de l'app ;
+  - semaine ouverte ≠ semaine du jour : sans objet (le plan n'est pas lu) ; le jour compte pour une remise planifiée.
 - **Clé du fait** : le navigateur nomme le fait par le titre du Kasten (`schicht_problem:<titre normalisé>`). Le serveur le nomme par le sid de la Schicht, plus précis. Un sid illisible pour le Netz (hors `^[A-Za-z0-9_.-]{1,71}$`) n'est pas rendu.
 
 ## Bancs
-`src/__tests__/m10-t15bis/t15bis-plan-pglite.test.js` (socle, S22 ; monde SANS = toutes les migrations du lot), `t15bis-s57-pglite.test.js` (S57), `t15bis-s90-pglite.test.js` (S90), `t15bis-s70-pglite.test.js` (S70), `t15bis-s22-offene-woche-pglite.test.js` (S22, semaine ouverte ≠ semaine du jour), `t15bis-draht.test.js` (liens S104, S105, S106, S107). La liste du lot : `src/__tests__/m10-t15bis/_t15bis.js`.
+`src/__tests__/m10-t15bis/t15bis-plan-pglite.test.js` (socle, S22 ; monde SANS = toutes les migrations du lot), `t15bis-s57-pglite.test.js` (S57), `t15bis-s90-pglite.test.js` (S90), `t15bis-s70-pglite.test.js` (S70), `t15bis-s80-pglite.test.js` (S80), `t15bis-s22-offene-woche-pglite.test.js` (S22, semaine ouverte ≠ semaine du jour), `t15bis-draht.test.js` (liens S104, S105, S106, S107, S108). La liste du lot : `src/__tests__/m10-t15bis/_t15bis.js`.

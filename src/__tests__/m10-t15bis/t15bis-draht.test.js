@@ -106,6 +106,33 @@ describe("T15-bis · ② AN", () => {
     expect(z[0].stufe <= 1 && zeileFehler(z[0]) === null).toBe(true);
     expect(netzLauf({ lage: lage({ ereignisse: F, entscheidungen: [] }), register: KERN.register, vorschlaege: k }).zeilen.filter((x) => x.draht_id === "S107")).toEqual([]);
   });
+  it("S108 (M40-T15C) : jumeau de S80, même Ablauf, fait plan:material_nicht_bereit (objet = état.id du signalement)", () => {
+    const s108 = DRAHT_T15BIS_1204.find((d) => d.id === "S108");
+    const s80 = DRAHT_VORSCHLAEGE.find((d) => d.id === "S80");
+    expect(s80.von).toBe("regel:material_nicht_bereit");
+    expect(s108).toMatchObject({ von: "ereignis:plan:material_nicht_bereit", nach: s80.nach, wirkung: "startet", zwilling: "S80" });
+    const mig = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261204202140_netz_signale_server_plan_s80.sql"), "utf8");
+    expect(mig).toContain(`'typ', '${T15BIS_FAKTEN.S80}'`);
+    const k = drahtKatalogT15bis(drahtKatalog(false), true);
+    for (const objekt of ["fremd.ne-t15c-1", "unbekannt.ne-t15c-2", "eigentum_ungemessen.ne-t15c-3", "josan.ne-t15c-4"]) {
+      const F = [{ typ: T15BIS_FAKTEN.S80, objekt }];
+      const z = netzLauf({ lage: lage({ ereignisse: F, entscheidungen: [{ draht_id: "S108", entscheidung: "ja", stufe: 1 }] }), register: KERN.register, vorschlaege: k })
+        .zeilen.filter((x) => x.draht_id === "S108");
+      expect(z.length, objekt).toBe(1);
+      expect(z[0], objekt).toMatchObject({ tun: "starten", ablauf_id: "material_verlust" });
+      expect(z[0].stufe <= 1 && zeileFehler(z[0]) === null, objekt).toBe(true);
+      expect(netzLauf({ lage: lage({ ereignisse: F, entscheidungen: [] }), register: KERN.register, vorschlaege: k }).zeilen.filter((x) => x.draht_id === "S108")).toEqual([]);
+    }
+  });
+  it("S108 · D25 ÉCART ÉCRIT : l'état change (eigentum_ungemessen → fremd) → objet NEUF → seconde proposition alors qu'un dossier tourne", () => {
+    const k = drahtKatalogT15bis(drahtKatalog(false), true);
+    const alt = "eigentum_ungemessen.ne-t15c-1", neu = "fremd.ne-t15c-1";
+    const dossiers = [{ id: "d-t15c-1", modell: "material_verlust", anlass: alt, schritte: [{ nr: 1, stand: "offen" }] }];
+    const lauf = (objekt) => netzLauf({ lage: lage({ ereignisse: [{ typ: T15BIS_FAKTEN.S80, objekt }], dossiers,
+      entscheidungen: [{ draht_id: "S108", entscheidung: "ja", stufe: 1 }] }), register: KERN.register, vorschlaege: k }).zeilen.filter((x) => x.draht_id === "S108");
+    expect(lauf(alt)).toEqual([]);                                   // même objet : le dossier ouvert est reconnu
+    expect(lauf(neu).map((z) => z.tun)).toEqual(["starten"]);        // objet neuf : une seconde proposition (le navigateur garde sa clé)
+  });
   it("le noyau (verdrahten) accepte S104 ; l'Ablauf visé existe en prod", () => {
     expect(MODELLE.modelle.some((m) => m.id === "problem_baustelle" && !m.archiviert)).toBe(true);
     const l = lage();

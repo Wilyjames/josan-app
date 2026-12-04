@@ -3384,6 +3384,18 @@
       "koerper:netz_plan_fahrt_planaenderung(p_woche jsonb, p_montag text, p_fgs jsonb)",
       "koerper:netz_plan_s70_fakten(p_heute date)"
     ],
+    "20261204202140": [
+      "funktion:netz_plan_js_txt(p jsonb)",
+      "funktion:netz_plan_material_offen(p_meldungen jsonb, p_bewegungen jsonb, p_inventar jsonb, p_geloescht jsonb, p_heute text)",
+      "funktion:netz_plan_menge(p jsonb)",
+      "funktion:netz_plan_norm_name(p jsonb)",
+      "funktion:netz_plan_s80_fakten(p_heute date)",
+      "koerper:netz_plan_js_txt(p jsonb)",
+      "koerper:netz_plan_material_offen(p_meldungen jsonb, p_bewegungen jsonb, p_inventar jsonb, p_geloescht jsonb, p_heute text)",
+      "koerper:netz_plan_menge(p jsonb)",
+      "koerper:netz_plan_norm_name(p jsonb)",
+      "koerper:netz_plan_s80_fakten(p_heute date)"
+    ],
     "20261204202110": [
       "funktion:netz_plan_berlin_tag(p jsonb)",
       "funktion:netz_plan_dtag(p jsonb)",

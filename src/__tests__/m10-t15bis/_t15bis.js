@@ -18,6 +18,9 @@ export const T15BIS_LOT = Object.freeze([
     stabil: ["netz_plan_s90_fakten"], definer: ["netz_plan_s90_fakten"] }),
   Object.freeze({ regel: "S70", migration: "20261204202130_netz_signale_server_plan_s70.sql", inverse: "20261204202130_netz_signale_server_plan_s70_inverse.sql",
     neu: ["netz_plan_fahrt_planaenderung", "netz_plan_s70_fakten"], stabil: ["netz_plan_s70_fakten"], definer: ["netz_plan_s70_fakten"] }),
+  Object.freeze({ regel: "S80", migration: "20261204202140_netz_signale_server_plan_s80.sql", inverse: "20261204202140_netz_signale_server_plan_s80_inverse.sql",
+    neu: ["netz_plan_js_txt", "netz_plan_norm_name", "netz_plan_menge", "netz_plan_material_offen", "netz_plan_s80_fakten"],
+    stabil: ["netz_plan_s80_fakten"], definer: ["netz_plan_s80_fakten"] }),
 ]);
 export const T15BIS_MIGRATIONEN = T15BIS_LOT.map((x) => x.migration);
 export const T15BIS_NEU = T15BIS_LOT.flatMap((x) => x.neu);
