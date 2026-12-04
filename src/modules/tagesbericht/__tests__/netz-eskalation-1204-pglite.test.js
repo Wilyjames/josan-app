@@ -50,10 +50,16 @@ const als = async (k, sql, p) => {
     return r;
   } catch (e) { await db.exec("rollback"); return `${e.code} ${e.message}`; }
 };
+/** dans une transaction ouverte (imTx) : un point de sauvegarde, pour qu'un refus attendu n'annule pas la transaction du banc */
 async function alsIn(k, sql, p) {
+  await q("savepoint als_in");
   await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN[k].sub, role: "authenticated" })]);
   await q("set local role authenticated");
-  try { return (await q(sql, p))[0].r; } catch (e) { return `${e.code} ${e.message}`; } finally { await q("reset role"); }
+  try {
+    const r = (await q(sql, p))[0].r;
+    await q("reset role"); await q("release savepoint als_in");
+    return r;
+  } catch (e) { await q("rollback to savepoint als_in"); await q("reset role"); return `${e.code} ${e.message}`; }
 }
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
@@ -73,7 +79,7 @@ async function zeit(fn, n = 2) {
 /** l'état du moteur sans uuid tiré pendant le passage ni horodatage absolu (comme netz-perf-1202 et le lot S) */
 async function zustand() {
   const r = async (sql) => (await q(sql)).map((x) => x.j);
-  const passe = [(await eins("select to_jsonb(letzter_lauf) t from public.netz_motor_uhr")).t, (await eins("select to_jsonb(now()) t")).t];
+  const passe = [(await eins("select to_jsonb(letzter_lauf) t from public.netz_motor_uhr")).t, (await eins("select to_jsonb(now()) t")).t];   // P0 : l'heure du passage (ses gestes neufs) ; P1 : le début de la transaction
   const vg = await r("select to_jsonb(x) j from public.netz_motor_vorgaenge x");
   const ak = await r("select to_jsonb(x) j from public.netz_motor_aktionen x");
   const gl = await r("select jsonb_build_object('an', empfaenger_id, 'q', quelle_id, 'zu', zurueckgezogen_am is not null) j from public.notifications where typ = 'netz_motor'");
@@ -169,7 +175,7 @@ describe("① AUS : hier à l'octet", () => {
         expect(neu.ende, String(w)).toEqual(alt.ende);
         expect(neu.z, String(w)).toEqual(alt.z);
       }
-      const er = alt.z.ak.map((x) => JSON.parse(x)).filter((a) => a.aktion === "erinnern" && a.erstellt_am === "P1");
+      const er = alt.z.ak.map((x) => JSON.parse(x)).filter((a) => a.aktion === "erinnern" && a.erstellt_am === "P0");
       notiere(`[eskalation] passage AUS = base : ${J(alt.ende)} ; rappels neufs ${er.length}`);
       expect(er.length).toBeGreaterThan(5);   // la paire porte : des rappels ont bien eu lieu
     } finally { await q("delete from public.netz_eskalation_ketten"); }   // banc : la table de ce lot remise à vide (hors migration)
@@ -181,9 +187,9 @@ describe("② AN : seules les étapes à chaîne changent ; paie et argent : rap
     const lauf = async (an) => imTx(async () => { await tabelle(); if (an) await schalter({ [CLE]: "an" }); return passage(); });
     const aus = await lauf(false);
     const an = await lauf(true);
-    const er = (z) => z.ak.map((x) => JSON.parse(x)).filter((a) => a.aktion === "erinnern" && a.erstellt_am === "P1");
+    const er = (z) => z.ak.map((x) => JSON.parse(x)).filter((a) => a.aktion === "erinnern" && a.erstellt_am === "P0");
     const MIT = new Set(TABELLE.map(([a]) => a));
-    const ohneKette = (z) => z.ak.filter((x) => { const a = JSON.parse(x); return !(a.erstellt_am === "P1" && MIT.has(a.ablauf_id)); });
+    const ohneKette = (z) => z.ak.filter((x) => { const a = JSON.parse(x); return !(a.erstellt_am === "P0" && MIT.has(a.ablauf_id)); });
     expect(ohneKette(an.z)).toEqual(ohneKette(aus.z));   // toute autre étape : le même passage
     expect(an.z.vg).toEqual(aus.z.vg);
     const neuAn = er(an.z); const neuAus = er(aus.z);
@@ -206,7 +212,7 @@ describe("② AN : seules les étapes à chaîne changent ; paie et argent : rap
     expect(ketten["ablauf_02#2"]).toBeUndefined();   // la chaîne de l'étape 1 seulement
     expect(Object.keys(ketten).filter((k) => k.startsWith("ablauf_01#")).length).toBe((await eins("select jsonb_array_length(schritte) n from public.tagesbericht_ablaeufe where id = 'ablauf_01'")).n);
     // jamais un autre geste : les gestes neufs autres qu'erinnern sont ceux d'hier
-    const autres = (z) => z.ak.filter((x) => { const a = JSON.parse(x); return a.erstellt_am === "P1" && a.aktion !== "erinnern"; });
+    const autres = (z) => z.ak.filter((x) => { const a = JSON.parse(x); return a.erstellt_am === "P0" && a.aktion !== "erinnern"; });
     expect(autres(an.z)).toEqual(autres(aus.z));
   }, 1_800_000);
   it("passage en tranches (netz:perf_1202, budget 50 ms) : la clé lue au DÉBUT du passage vaut pour toutes ses tranches ; même résultat qu'en un passage", async () => {
@@ -220,7 +226,7 @@ describe("② AN : seules les étapes à chaîne changent ; paie et argent : rap
     });
     notiere(`[eskalation] passage en ${tranchen.n} tranches (clé éteinte après la 2e) : ${J(tranchen.r)}`);
     expect(tranchen.n).toBeGreaterThan(2);
-    const er = (z) => z.ak.map((x) => JSON.parse(x)).filter((a) => a.aktion === "erinnern" && a.erstellt_am === "P1").map((a) => `${a.schluessel}|${a.palier}`).sort();
+    const er = (z) => z.ak.map((x) => JSON.parse(x)).filter((a) => a.aktion === "erinnern" && a.erstellt_am === "P0").map((a) => `${a.schluessel}|${a.palier}`).sort();
     expect(er(tranchen.z)).toEqual(er(einmal.z));
   }, 1_800_000);
   it("paie : aucune table de Lohn lue ; aucune ligne de niveau lue ni écrite par les fonctions du lot ; 0 DELETE", async () => {
