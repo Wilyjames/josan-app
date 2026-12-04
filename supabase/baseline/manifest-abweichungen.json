@@ -3328,6 +3328,27 @@
     "20261204201980": [
       "koerper:netz_verteilung_zustand()"
     ],
+    "20261204202100": [
+      "funktion:netz_plan_d2_baustelle(p_rf jsonb, p_heute date)",
+      "funktion:netz_plan_fnv1a(p text)",
+      "funktion:netz_plan_js_clean(p text)",
+      "funktion:netz_plan_js_text(p jsonb)",
+      "funktion:netz_plan_js_trim(p text)",
+      "funktion:netz_plan_js_wahr(p jsonb)",
+      "funktion:netz_plan_schicht_problem(p_woche jsonb)",
+      "funktion:netz_plan_server_fakten(p_heute date)",
+      "funktion:netz_plan_sid(p_gespeichert jsonb, p_tag text, p_bi integer, p_d integer)",
+      "koerper:netz_plan_d2_baustelle(p_rf jsonb, p_heute date)",
+      "koerper:netz_plan_fnv1a(p text)",
+      "koerper:netz_plan_js_clean(p text)",
+      "koerper:netz_plan_js_text(p jsonb)",
+      "koerper:netz_plan_js_trim(p text)",
+      "koerper:netz_plan_js_wahr(p jsonb)",
+      "koerper:netz_plan_schicht_problem(p_woche jsonb)",
+      "koerper:netz_plan_server_fakten(p_heute date)",
+      "koerper:netz_plan_sid(p_gespeichert jsonb, p_tag text, p_bi integer, p_d integer)",
+      "koerper:tagesbericht_netz_ereignisse_plan()"
+    ],
     "20261204200500": [
       "constraint:netz_verteilung_versionen.netz_verteilung_versionen_art_check",
       "constraint:netz_verteilung_versionen.netz_verteilung_versionen_auswahl_check",
