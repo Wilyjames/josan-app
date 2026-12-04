@@ -5,3 +5,9 @@ src/data/broadcast.js | B5
 src/data/__tests__/b5-*.test.* | B5
 src/modules/ln/hooks.js | B2
 src/modules/ln/management.js | B2
+src/modules/projekte/components/NachtragZahlung.jsx | B3
+src/modules/statistik/nachtragPeriode.js | B3
+src/modules/projekte/lvImport.js | B3
+src/modules/projekte/components/TrackerAntrag.jsx | B3
+src/modules/projekte/export.js | B3
+src/modules/projekte/__tests__/browser-b3/* | B3
