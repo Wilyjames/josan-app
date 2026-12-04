@@ -17,6 +17,7 @@ import { entwurfOeffnen } from "../zwillingEntwurf.js";
 // M10 (04.12) lot T10 (clé zwilling:lernen_komplett_1204) : sous AN, le même juge que le serveur (Einstufung « frei », mots) (hier : sans)
 import { einstufungRepository } from "../netzVorschlaege.js";
 import { komplettSchalterAn, entlastungKomplett } from "../zwillingLernenKomplett.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (décision 65) : l'icône au trait sous T10 AN
 
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
@@ -35,8 +36,8 @@ const S = Object.freeze({
   muted: { color: "var(--tx-muted)" },
 });
 
-// M10-V5 (04.12) porte visuelle — le RÉSULTAT seulement, sous zwilling:lernen_komplett_1204 AN (la carte repliée sous AN est celle
-// d'hier, exigé par zwilling-lernen-komplett-1204-aus) : DEUX graisses (400 / --fw-text), jetons --sp-* / --bd / --r-*, jamais de px.
+// M10-V5 (04.12) porte visuelle — la carte sous zwilling:lernen_komplett_1204 AN, repliée comprise (décision M10 65 : nouvelle empreinte AN
+// explicite dans zwilling-lernen-komplett-1204-aus ; AUS à l'octet) : DEUX graisses (400 / --fw-text), jetons --sp-* / --bd / --r-*, jamais de px.
 const SE = Object.freeze({
   ...S,
   satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.4 },
@@ -46,6 +47,12 @@ const SE = Object.freeze({
   dt: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)" },
   dd: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },
   knopf: { minHeight: "var(--tap)", width: "100%", marginTop: "auto", borderRadius: "var(--r-s)", fontWeight: "var(--fw-text)" },
+  h: { margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tx-body)", lineHeight: 1.5 },
+  rechnen: { minHeight: "var(--tap)", justifySelf: "start", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" },
+  zu: { minHeight: "var(--tap)", paddingInline: "var(--sp-3)", borderRadius: "var(--r-s)", fontWeight: "var(--fw-text)", background: "transparent", borderColor: "transparent", boxShadow: "none" },
 });
 
 /** @param {{ modelle?, funktionen?, laufend?: Array | null, messung?: object | null | undefined, messungRepo?: object, oeffnen?: Function }} props
@@ -79,16 +86,17 @@ export default function EntlastungKarte({ modelle = [], funktionen = [], laufend
   };
 
   const liste = ergebnis ? ergebnis.kandidaten.slice(0, ENTLASTUNG_LISTE) : [];
-  const E = ergebnis && komplettSchalterAn() ? SE : S;   // M10-V5 (04.12) : le résultat sous T10 AN (la carte repliée reste celle d'hier) ; AUS : S, à l'octet
+  const voll = komplettSchalterAn();
+  const E = voll ? SE : S;   // M10-V5 (04.12, décision 65) : la carte entière sous T10 AN (repliée comprise) ; AUS : S, à l'octet
   return (
-    <div style={S.karte} data-cockpit="entlastung">
-      <div style={S.kopf}>
-        <h3 style={S.h}>🪶 {tt(ET.titel)}</h3>
-        {ergebnis ? <button type="button" className="tb-knopf" style={{ minHeight: "var(--tap)" }} data-entlastung-geste="zu" onClick={() => setErgebnis(null)}>{tt(ET.zu)}</button> : null}
+    <div style={E.karte} data-cockpit="entlastung">
+      <div style={E.kopf}>
+        {voll ? <h3 style={SE.h}><span style={SE.ic} aria-hidden="true"><LinienIcon name="users" size={20} /></span>{tt(ET.titel)}</h3> : <h3 style={S.h}>🪶 {tt(ET.titel)}</h3>}
+        {ergebnis ? <button type="button" className="tb-knopf" style={voll ? SE.zu : { minHeight: "var(--tap)" }} data-entlastung-geste="zu" onClick={() => setErgebnis(null)}>{tt(ET.zu)}</button> : null}
       </div>
-      <p style={S.text}>{tt(ET.was)}</p>
+      <p style={E.text}>{tt(ET.was)}</p>
       {!ergebnis ? (
-        <button type="button" className="tb-knopf-prim" style={{ minHeight: "var(--tap)", justifySelf: "start" }} disabled={laeuft}
+        <button type="button" className="tb-knopf-prim" style={voll ? SE.rechnen : { minHeight: "var(--tap)", justifySelf: "start" }} disabled={laeuft}
           data-entlastung-geste="rechnen" onClick={rechnen}>{tt(ET.rechnen)}</button>
       ) : (
         <div style={{ display: "grid", gap: "var(--sp-3)", minWidth: 0 }} data-entlastung="ergebnis">

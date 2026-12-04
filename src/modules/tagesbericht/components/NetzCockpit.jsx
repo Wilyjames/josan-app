@@ -36,11 +36,20 @@ import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueTex
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
 import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragtAn } from "../pauseFragt.js";   // M10-A10 (04.12) T11 : la vraie pause « fragt vorher » (clé netz:pause_fragt_1204 AUS : jamais monté)
 
-// M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : le formulaire ouvert et le résultat
-// seulement (la carte fermée reste celle d'hier + le bloc « kombi », exigé par zwilling-was-waere-komplett-1204-aus) ; DEUX graisses
+// M10-V5 (04.12) porte visuelle — « Was wäre » COMPLET (clé zwilling:was_waere_komplett_1204 AN) : en-tête, boutons de scénario
+// (décision M10 65 : nouvelle empreinte AN explicite dans zwilling-was-waere-komplett-1204-aus ; AUS à l'octet), formulaire et résultat ; DEUX graisses
 // (400 / --fw-text), l'échelle --t-*, les jetons --sp-* / --bd / --r-* / --tap, le bouton primaire à la hauteur des champs, le
 // résultat en lignes régulières sur la surface du formulaire.
+const V9_ICON = Object.freeze({ ausfall: "person", ereignis: "alert", kombi: "sync", mehr: "plus" });
 const V9 = Object.freeze({
+  kopf: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25, minWidth: 0 },
+  hinweis: { color: "var(--tx-muted)", fontWeight: 400 },
+  szenarien: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))", minWidth: 0 },
+  szenario: { width: "100%", minHeight: "var(--tap)", justifyContent: "flex-start", gap: "var(--sp-2)", paddingInline: "var(--sp-3)", borderRadius: "var(--r-s)",
+    fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", textAlign: "start" },
   label: { fontWeight: "var(--fw-text)" },
   zahl: { width: "8rem", maxWidth: "100%", textAlign: "right" },
   form: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
@@ -515,14 +524,17 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
     </JosanWahl>));
   return (
     <div style={S.karte} data-cockpit="was-waere">
-      <h3 style={S.h}>🔮 {tt(WW.titel)}</h3>
-      <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW.was)}</p>
-      <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
+      {voll ? <div style={V9.kopf}><span style={V9.ic} aria-hidden="true"><LinienIcon name="ziel" size={20} /></span><h3 style={V9.h}>{tt(WW.titel)}</h3></div>
+        : <h3 style={S.h}>🔮 {tt(WW.titel)}</h3>}{/* M10-V5 (décision 65) : en-tête premium sous T9 AN ; AUS : celui d'hier */}
+      <p className="tb-hinweis" style={voll ? V9.hinweis : { color: "var(--tx-muted)" }}>{tt(WW.was)}</p>
+      <div style={voll ? V9.szenarien : { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
         {(voll ? ["ausfall", "ereignis", "kombi", "mehr"] : ["ausfall", "ereignis", "mehr"]).map((a) => (
           <div key={a} style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
-            <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} aria-pressed={art === a}
-              data-wasw-szenario={a} onClick={() => waehle(a)}>{TX[a].ic} {tt(TX[a].text)}</button>
-            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(TX[a].unter)}</p>
+            {voll ? <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={V9.szenario} aria-pressed={art === a}
+              data-wasw-szenario={a} onClick={() => waehle(a)}><LinienIcon name={V9_ICON[a]} size={18} />{tt(TX[a].text)}</button>
+              : <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} aria-pressed={art === a}
+                data-wasw-szenario={a} onClick={() => waehle(a)}>{TX[a].ic} {tt(TX[a].text)}</button>}{/* M10-V5 (décision 65) : sous T9 AN, bouton à la hauteur des champs, icône au trait ; AUS : celui d'hier */}
+            <p className="tb-hinweis" style={voll ? V9.hinweis : { color: "var(--tx-muted)" }}>{tt(TX[a].unter)}</p>
           </div>
         ))}
       </div>

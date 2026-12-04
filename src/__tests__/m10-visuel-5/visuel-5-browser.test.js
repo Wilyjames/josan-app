@@ -9,9 +9,8 @@
 //   ④ colonnes alignées (les champs / nombres d'une même colonne ont le même bord gauche, ou le même haut pour une rangée) ;
 //   ⑤ aucun emoji dans la carte (les icônes du design system, LinienIcon, au trait) ;
 //   ⑥ cibles ≥ 44 × 44 px, contraste AA de chaque texte.
-//  G2 : on juge la partie du lot ([data-kette='teil']) et on capture la carte entière du lot R qui la porte. T9 / T10 Entlastung :
-//  on juge ce que le lot a le droit de changer sous AN (formulaire ouvert et résultat ; résultat) — la carte fermée doit rester
-//  celle d'hier (bancs AUS/AN des lots) — et on capture la carte entière.
+//  G2 : on juge la partie du lot ET la carte du lot R qui la porte (en-tête premium sous G2 AN, décision M10 66) ; T9 et T10
+//  Entlastung : la carte entière (décision M10 65 : premium sous AN, carte fermée / repliée comprise). Captures : la carte entière.
 //  Captures : $VISUEL_BILDER/<lot>/<écran>-<$VISUEL_PHASE>-<largeur>-<hell|dunkel>.png (sinon aucune). DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -185,13 +184,13 @@ describe("porte visuelle M10-V5 — clé AN, clés de PROD, 390/1280 × clair/so
       await z.locator("[data-lern-geste='eskalation']").click();
       await page.waitForSelector(`${R} [data-kette-gilt]`, { timeout: 30000 });
       const a = { lot: "G2", breite, dark, fehler, bild: R, spalten: ["[data-kette-tage]", "[data-kette-an]"] };
-      await aufnehmen(page, { ...a, name: "kette-entwurf", sel: K });   // jugée : la partie G2 ; capturée : la carte du lot R entière (bild)
+      await aufnehmen(page, { ...a, name: "kette-entwurf", sel: K, pruefen: [K, R] });   // jugée : la partie G2 ; capturée : la carte du lot R entière (bild)
       await page.click(`${R} [data-kette-geste='simulieren']`);
       await page.waitForSelector(`${R} [data-kette-ergebnis]`, { timeout: 90000 });
-      await aufnehmen(page, { ...a, name: "kette-simuliert", sel: K });
+      await aufnehmen(page, { ...a, name: "kette-simuliert", sel: K, pruefen: [K, R] });
       await page.click(`${R} [data-kette-geste='uebernehmen']`);
       await page.waitForSelector(`${R} [data-kette-version]`);
-      await aufnehmen(page, { ...a, name: "kette-versionen", sel: K });
+      await aufnehmen(page, { ...a, name: "kette-versionen", sel: K, pruefen: [K, R] });
       if (page.__fehler) fehler.push(`G2 ${breite}: ${page.__fehler.join(" | ")}`);
       await page.close();
     }
@@ -210,7 +209,7 @@ describe("porte visuelle M10-V5 — clé AN, clés de PROD, 390/1280 × clair/so
         await page.click(`[data-wasw-szenario='${art}']`);
         await page.click("[data-wasw-geste='rechnen']");
         await page.waitForSelector(`[data-wasw-ergebnis='${art}']`, { timeout: 30000 });
-        await aufnehmen(page, { ...a, name: `was-waere-${art}`, sel: W, pruefen: ["[data-wasw-form]", "[data-wasw-ergebnis]"] });
+        await aufnehmen(page, { ...a, name: `was-waere-${art}`, sel: W, pruefen: [W] });
       }
       if (page.__fehler) fehler.push(`T9 ${breite}: ${page.__fehler.join(" | ")}`);
       await page.close();
@@ -229,9 +228,10 @@ describe("porte visuelle M10-V5 — clé AN, clés de PROD, 390/1280 × clair/so
       await page.waitForSelector("[data-lern-meldung]");
       await aufnehmen(page, { ...a, name: "lernen-komplett", sel: "[data-cockpit='lernen']" });
       if (await page.$("[data-cockpit='entlastung']")) {
+        await aufnehmen(page, { ...a, name: "entlastung-zu", sel: "[data-cockpit='entlastung']" });   // repliée (décision M10 65)
         await page.click("[data-entlastung-geste='rechnen']");
         await page.waitForSelector("[data-entlastung='ergebnis']", { timeout: 30000 });
-        await aufnehmen(page, { ...a, name: "entlastung-komplett", sel: "[data-cockpit='entlastung']", pruefen: ["[data-entlastung='ergebnis']"] });
+        await aufnehmen(page, { ...a, name: "entlastung-komplett", sel: "[data-cockpit='entlastung']", pruefen: ["[data-cockpit='entlastung']"] });
       } else fehler.push(`T10 ${breite}: carte Entlastung absente`);
       if (page.__fehler) fehler.push(`T10 ${breite}: ${page.__fehler.join(" | ")}`);
       await page.close();

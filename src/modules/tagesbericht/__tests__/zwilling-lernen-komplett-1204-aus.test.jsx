@@ -17,6 +17,8 @@ import { LERNEN_KOMPLETT_SCHALTER } from "../zwillingLernenKomplett.js";
 const BASIS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/zwilling-lernen-komplett-1204-aus.json"), "utf8"));
 const AUS = [{}, { [LERNEN_KOMPLETT_SCHALTER]: "aus" }, { [LERNEN_KOMPLETT_SCHALTER]: "AN" }, { [LERNEN_KOMPLETT_SCHALTER]: "an " }, { [LERNEN_KOMPLETT_SCHALTER]: true }];
 const hash = (h) => ({ md5: md5(h), laenge: h.length });
+/** Décision M10 65 : l'empreinte de la carte Entlastung repliée sous T10 « an », rendu premium de la porte visuelle M10-V5. */
+const ENTLASTUNG_AN_PREMIUM_1204 = Object.freeze({ md5: "398b81f98d7de6a9d749d3d76b82c477", laenge: 1622 });
 
 describe("zwilling:lernen_komplett_1204 — AUS = la base 05c911c11 à l'octet", () => {
   it("empreinte prise sur la base ; mêmes scènes", () => {
@@ -39,8 +41,12 @@ describe("zwilling:lernen_komplett_1204 — AUS = la base 05c911c11 à l'octet",
   it("clé « an » HORS Leitung (Einsatzleitung) : rien, comme la base", () => {
     expect(hash(RENDU.lernKarteEL({ [LERNEN_KOMPLETT_SCHALTER]: "an" }))).toEqual(BASIS.rendu.lernKarteEL);
   });
-  it("clé « an » : l'Entlastung repliée et les sorties pures ne changent pas (le juge n'agit qu'au clic)", () => {
-    expect(hash(RENDU.entlastungKarte({ [LERNEN_KOMPLETT_SCHALTER]: "an" }))).toEqual(BASIS.rendu.entlastungKarte);
+  it("clé « an » : l'Entlastung repliée = l'empreinte AN premium (décision 65) et les sorties pures ne changent pas (le juge n'agit qu'au clic)", () => {
+    // DÉCISION M10 65 (04.12, bus travail/M10/DECISIONS-M10-1204.md) : « premium sous AN » — l'attente « Entlastung repliée sous AN = la
+    // base » est remplacée par l'EMPREINTE AN EXPLICITE du rendu premium de la porte visuelle M10-V5, prise après correction ; l'empreinte
+    // AUS (test « rendu · entlastungKarte » ci-dessus) reste celle de la base, à l'octet.
+    expect(hash(RENDU.entlastungKarte({ [LERNEN_KOMPLETT_SCHALTER]: "an" }))).toEqual(ENTLASTUNG_AN_PREMIUM_1204);
+    expect(hash(RENDU.entlastungKarte({ [LERNEN_KOMPLETT_SCHALTER]: "an" }))).not.toEqual(BASIS.rendu.entlastungKarte);
     for (const [name, f] of Object.entries(PUR)) expect(hash(f()), name).toEqual(BASIS.pur[name]);
   });
   it("contre-épreuve AN (Leitung) : la carte complète est là, le reste du Cockpit à l'octet autour", () => {
@@ -52,7 +58,9 @@ describe("zwilling:lernen_komplett_1204 — AUS = la base 05c911c11 à l'octet",
       const c = RENDU[n](an);
       expect(md5(c), n).not.toBe(BASIS.rendu[n].md5);
       const basisHtml = RENDU[n]({});
-      const schnitt = (x) => x.replace(/<div[^>]*data-cockpit="lernen"[\s\S]*?(?=<div[^>]*data-cockpit="was-waere")/, "");
+      // décision 65 : la carte Entlastung a sa propre empreinte AN (ci-dessus) ; le reste du Cockpit reste à l'octet autour
+      const schnitt = (x) => x.replace(/<div[^>]*data-cockpit="lernen"[\s\S]*?(?=<div[^>]*data-cockpit="was-waere")/, "")
+        .replace(/<div[^>]*data-cockpit="entlastung"[\s\S]*?(?=<div[^>]*data-cockpit=|<\/section>)/, "");
       expect(schnitt(c), n).toBe(schnitt(basisHtml));
       expect(hash(basisHtml), n).toEqual(BASIS.rendu[n]);
     }
