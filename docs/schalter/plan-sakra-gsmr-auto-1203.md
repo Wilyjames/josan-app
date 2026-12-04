@@ -34,3 +34,21 @@ Eintrag entfernen. Schon geschriebene Auto-Zeilen bleiben als normale Materialze
 - Nur der Posten, der die Sakra geändert hat, schreibt. Ein in Echtzeit EMPFANGENER Wechsel schreibt nichts: Ohne diese Regel hätte jeder offene PlanEdit mit Material-Recht dieselbe Woche N-mal geschrieben. Das Zeichen der lokalen Geste: Die Woche wartet oder fliegt in der Schreib-Warteschlange des Plans (`plan:schreiben:<tag>` im Eingabe-Register, `eingabeLaeuftFuer`). App.jsx ist unverändert.
 - `tageVon` ist auf die Tage 0–6 begrenzt, die `matTagMonat` kennt.
 - Banc: `sakra-gsmr-1203-crochet` (drei Posten, Empfang während einer lokalen Eingabe, Tag 8).
+
+## SAS : ja, Eigentümerin 04.12
+Wortlaut: « si dans son travail il en a besoin alors oui ». Lesart M3: Der SAS (300 Schaltantragsteller) beantragt die Abschaltung der Oberleitung und spricht vor Ort mit der Zentralschaltstelle und dem Fdl, also braucht er ein GSM-R.
+
+Regel in `gsmrPflichtig` (`src/lib/sakraGsmr.js`):
+- Mit getragenem Buchstaben: GSM-R, wenn ein ganzer Teil `C` (Sakra) oder `O` (SAS) ist (`C`, `O`, `C/…`, `O/…`).
+- Ohne Buchstaben: Es zählt die abgerechnete Funktion (`abrechnungsCode`). Bei einem Paar oder einer Kombination ist das die ERSTE Funktion.
+  - `150` oder `300` → GSM-R: `302 SAS/BE`, `SAS/BE`, `300 SAS / 250 BE`.
+  - `BE/SAS` richtet sich nach BE → nein.
+- Der `175` Sakra Weiche bleibt OHNE GSM-R, weil die Eigentümerin das nicht entschieden hat.
+
+Plan (eine Auto-Zeile je SAS, nie doppelt zu manuellen Zeilen) und LN InfraGO (GSM-R = 1 auf jeder SAS-Zeile, nichts auf einer Ausfall-Zeile) folgen von selbst.
+
+Der Schalter ist derselbe, `plan:sakra_gsmr_auto_1203`, in Prod schon AN: Die Änderung ist ab dem Einspielen sichtbar.
+
+Kein Lohn-Leser liest die GSM-R-Spalte. Geprüft: kein Treffer für `gsmr` in lohn, abschluss oder Abrechnung.
+
+Bänke: `src/lib/__tests__/sakra-gsmr-1203.test.js` mit C, O, C/O, 300 allein, 302 SAS/BE, BE/SAS, 175, Ausfall und Idempotenz.
