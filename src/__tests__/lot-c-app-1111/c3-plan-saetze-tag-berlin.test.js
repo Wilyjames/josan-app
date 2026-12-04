@@ -3,6 +3,8 @@
 import { describe, it, expect, afterAll, vi } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
 import { isoDay } from "../../lib/dates.js";
+// isoDay rend le jour LOCAL de l'appareil : l'appareil est à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 afterAll(() => { vi.useRealTimers(); });
 
