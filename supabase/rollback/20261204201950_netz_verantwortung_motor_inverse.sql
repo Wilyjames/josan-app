@@ -1,7 +1,7 @@
 -- =============================================================================
 -- INVERSE de 20261204201950_netz_verantwortung_motor.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que read_from["zwilling:eskalation_verantwortung_1204"] = "an".
--- Rend À L'OCTET les corps d'avant : netz_eskalation_ketten() = 20261204201910, netz_motor_ausfuehren = 20261202000400,
+-- Rend À L'OCTET les corps d'avant : netz_eskalation_ketten() = 20261204201910, netz_motor_ausfuehren = 20261204200800 (T6b, décision M10 96),
 -- netz_motor_ticken = 20261204200400. À jouer AVANT l'inverse de 20261204201320 (qui l'exige). 0 DELETE.
 -- =============================================================================
 do $inv$
@@ -80,7 +80,7 @@ begin
 end;
 $$;
 
--- netz_motor_ausfuehren : rendu au corps de 20261202000400 À L'OCTET
+-- netz_motor_ausfuehren : rendu au corps de 20261204200800 À L'OCTET
 create or replace function public.netz_motor_ausfuehren(p_id uuid, p_wer text)
 returns text
 language plpgsql
@@ -101,6 +101,9 @@ declare
   v_lage jsonb;
   v_stufe int;
   v_n int;   -- M9 (01.12) mineure : le nombre de cloches réellement posées (hier : ignoré)
+  v_sk jsonb;   -- lot t6b : ce qui vaut pour ce signal (canal, heures calmes) — lu seulement clé AN, moteur seul
+  v_kanal text := 'glocke';   -- lot t6b : glocke = hier
+  v_ruhe timestamptz;   -- lot t6b : la fin de la fenêtre d'heures calmes, si l'on est dedans
 begin
   select * into a from public.netz_motor_aktionen x where x.id = p_id for update;
   if a.id is null then return 'unbekannt'; end if;
@@ -118,6 +121,17 @@ begin
       return case when v_stufe = 0 then 'hinfaellig' else 'vorgeschlagen' end;
     end if;
   end if;
+  if p_wer = 'motor' and a.aktion in ('starten', 'weitergeben', 'erinnern') and public.netz_signal_kanal_an() then   -- lot t6b : le Netz SEUL, un geste qui sonne, clé AN (AUS : rien de plus n'est lu)
+    v_sk := public.netz_signal_kanal_von(a.signal);   -- lot t6b
+    v_kanal := case when a.aktion = 'erinnern' and coalesce(a.palier, 1) >= 3 then 'glocke' else coalesce(v_sk ->> 'kanal', 'glocke') end;   -- lot t6b : une escalade vers la Leitung / la GF sonne toujours (décision M10 pt 20)
+    if v_kanal = 'glocke' then   -- lot t6b : heures calmes — un geste qui SONNERAIT attend la fin de la fenêtre ; rien d'autre n'est écrit
+      v_ruhe := public.netz_signal_kanal_ruhe_bis(v_sk, public.netz_perf_jetzt());   -- lot t6b : heures calmes, ou samedi / dimanche si « wochenende »
+      if v_ruhe is not null then   -- lot t6b
+        update public.netz_motor_aktionen x set faellig_ab = v_ruhe where x.id = a.id;   -- lot t6b
+        return 'wartet';   -- lot t6b : il repasse par tout le moteur au premier passage après la fenêtre (plafonds compris)
+      end if;   -- lot t6b
+    end if;   -- lot t6b
+  end if;   -- lot t6b
   select coalesce(x.name, a.ablauf_id) into v_name from public.tagesbericht_ablaeufe x where x.id = a.ablauf_id;
   v_name := coalesce(v_name, a.ablauf_id);
   if a.vorgang_id is not null then
@@ -178,6 +192,7 @@ begin
     if cardinality(v_empf) = 0 then
       v_ergebnis := 'kein_empfaenger';
     else
+      if v_kanal = 'glocke' then   -- lot t6b : la cloche d'hier (clé AUS, Ja de la Leitung, canal glocke)
       v_n := public.netz_motor_glocke(v_empf, a.id,   -- M9 (01.12) mineure : le nombre est lu (hier : perform)
         'Ablauf „' || v_name || '“ · Schritt ' || coalesce(a.nr, 1)::text,
         case a.aktion
@@ -189,6 +204,9 @@ begin
             when 3 then 'Dieser Schritt ist überfällig — zur Kenntnis der Leitung.'
             else 'Dieser Schritt ist überfällig — zur Kenntnis der Geschäftsführung.' end
         end);
+      else   -- lot t6b : digest / still — le geste est fait, la cloche immédiate ne part pas ; destinataires et jour écrits comme hier (plafonds inchangés)
+        v_n := public.netz_signal_kanal_ablegen(v_empf, a.id, v_kanal);   -- lot t6b
+      end if;   -- lot t6b
       if v_n = 0 then v_ergebnis := 'kein_empfaenger'; end if;   -- M9 (01.12) mineure : aucune cloche posée (porte absente) = pas faite, tracée grund ohne_glocke (hier : ausgefuehrt)
     end if;
   end if;

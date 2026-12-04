@@ -17,6 +17,7 @@ import { mitMotorZeilen, MOTOR_ZEILEN } from "./_verantwortung-motor.js";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const T1 = lies("supabase/migrations/20261204200400_netz_schritt_ende.sql");
 const P400 = lies("supabase/migrations/20261202000400_netz_perf_lauf.sql");
+const AUSF = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261204200800_netz_signal_kanal.sql")) ? lies("supabase/migrations/20261204200800_netz_signal_kanal.sql") : P400;   // M10-A16c (04.12, décision M10 96) : le DERNIER corps de netz_motor_ausfuehren avant 201950 = 200800 (T6b : 000400 + 18 lignes « -- lot t6b ») s'il est là (hier : 000400)
 const DECKEL = lies(fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql")) ? "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql" : "supabase/migrations/20261204201900_netz_eskalation_deckel.sql");   // M10-A16b (04.12) : le DERNIER corps de ketten avant 201950 = 201910 (A1b) s'il est là (hier : 201900)
 const T17 = lies("supabase/migrations/20261204201320_netz_verantwortung.sql");
 const MIG = lies("supabase/migrations/20261204201950_netz_verantwortung_motor.sql");
@@ -27,7 +28,7 @@ const korpus = (s, name) => { const i = s.indexOf(`create or replace function pu
 const KETTEN_ZEILE = T17.split("\n").find((z) => z.includes("public.netz_verantwortung_marken();") && z.includes("-- lot T17"));
 const mitKettenZeile = (src) => { const a = "\n  end loop;\n  return v;\nend;\n"; expect(src.split(a).length).toBe(2); return src.replace(a, `\n  end loop;\n${KETTEN_ZEILE}\n  return v;\nend;\n`); };
 const SIG = { netz_motor_ticken: "public.netz_motor_ticken()", netz_motor_ausfuehren: "public.netz_motor_ausfuehren(uuid,text)", netz_eskalation_ketten: "public.netz_eskalation_ketten()" };
-const VORHER = { netz_motor_ticken: korpus(T1, "netz_motor_ticken"), netz_motor_ausfuehren: korpus(P400, "netz_motor_ausfuehren"), netz_eskalation_ketten: korpus(DECKEL, "netz_eskalation_ketten") };
+const VORHER = { netz_motor_ticken: korpus(T1, "netz_motor_ticken"), netz_motor_ausfuehren: korpus(AUSF, "netz_motor_ausfuehren"), netz_eskalation_ketten: korpus(DECKEL, "netz_eskalation_ketten") };
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;

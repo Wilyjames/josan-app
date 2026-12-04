@@ -5,13 +5,15 @@
 -- fiche docs/schalter/zwilling-eskalation-verantwortung-1204.md §Motor), que le lot T17 (20261204201320) laisse à l'intégrateur,
 -- posées sur les DERNIERS corps en vigueur dans l'ordre de pose, À L'OCTET :
 --   · netz_motor_ticken()            = corps de 20261204200400 (T1 : G2 + lignes « -- lot T1 ») + 2 lignes « -- lot T17 » (ⓕ, ⓖ) ;
---   · netz_motor_ausfuehren(uuid,text) = corps de 20261202000400 + 1 ligne « -- lot T17 » ;
+--   · netz_motor_ausfuehren(uuid,text) = corps de 20261204200800 (lot T6b : 20261202000400 + 18 lignes « -- lot t6b ») + 1 ligne
+--     « -- lot T17 » — RÉGÉNÉRÉ par M10-A16c (04.12, décision M10 96 : le dernier corps posé porte les lignes t6b ET T17 ;
+--     avant : sur 20261202000400, qui aurait retiré les 18 lignes t6b) ;
 --   · netz_eskalation_ketten()       = corps de 20261204201910 (A1b, G2 « juger une fois par Ablauf », sur 201900, posé APRÈS
 --     201320 : la chaîne 100050 → 201900 → 201910 retirait la ligne T17) + la ligne « -- lot T17 » de 201320
 --     (verantwortung_marken), au même endroit (après la boucle). RÉGÉNÉRÉ par M10-A16b (04.12) sur 201910 (hier : sur 201900).
 -- Rien d'autre ne change (vérifié par le générateur : toute ligne neuve porte « -- lot T17 »). Mêmes signatures, mêmes droits
 -- (create or replace garde les grant/revoke). Aucune table, aucune donnée, 0 DELETE.
--- Ordre de pose : APRÈS 20261204201320 (fonctions netz_verantwortung_*), 20261204201900 et 20261204201910. AUS (clé absente) : netz_verantwortung_empfaenger rend le destinataire d'hier,
+-- Ordre de pose : APRÈS 20261204200800 (T6b), 20261204201320 (fonctions netz_verantwortung_*), 20261204201900 et 20261204201910. AUS (clé absente) : netz_verantwortung_empfaenger rend le destinataire d'hier,
 -- netz_verantwortung_marken rend '{}' — le moteur et le verlauf d'hier, à l'octet (bancs T17 gleich/serveur).
 -- Inverse : supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql (refuse 55000 sous la clé AN ; rend les trois
 -- corps à l'octet) — à jouer AVANT l'inverse de 20261204201320.
@@ -566,7 +568,7 @@ begin
 end;
 $$;
 
--- netz_motor_ausfuehren : corps EN VIGUEUR (20261202000400) À L'OCTET + lignes « -- lot T17 »
+-- netz_motor_ausfuehren : corps EN VIGUEUR (20261204200800) À L'OCTET + lignes « -- lot T17 »
 create or replace function public.netz_motor_ausfuehren(p_id uuid, p_wer text)
 returns text
 language plpgsql
@@ -587,6 +589,9 @@ declare
   v_lage jsonb;
   v_stufe int;
   v_n int;   -- M9 (01.12) mineure : le nombre de cloches réellement posées (hier : ignoré)
+  v_sk jsonb;   -- lot t6b : ce qui vaut pour ce signal (canal, heures calmes) — lu seulement clé AN, moteur seul
+  v_kanal text := 'glocke';   -- lot t6b : glocke = hier
+  v_ruhe timestamptz;   -- lot t6b : la fin de la fenêtre d'heures calmes, si l'on est dedans
 begin
   select * into a from public.netz_motor_aktionen x where x.id = p_id for update;
   if a.id is null then return 'unbekannt'; end if;
@@ -604,6 +609,17 @@ begin
       return case when v_stufe = 0 then 'hinfaellig' else 'vorgeschlagen' end;
     end if;
   end if;
+  if p_wer = 'motor' and a.aktion in ('starten', 'weitergeben', 'erinnern') and public.netz_signal_kanal_an() then   -- lot t6b : le Netz SEUL, un geste qui sonne, clé AN (AUS : rien de plus n'est lu)
+    v_sk := public.netz_signal_kanal_von(a.signal);   -- lot t6b
+    v_kanal := case when a.aktion = 'erinnern' and coalesce(a.palier, 1) >= 3 then 'glocke' else coalesce(v_sk ->> 'kanal', 'glocke') end;   -- lot t6b : une escalade vers la Leitung / la GF sonne toujours (décision M10 pt 20)
+    if v_kanal = 'glocke' then   -- lot t6b : heures calmes — un geste qui SONNERAIT attend la fin de la fenêtre ; rien d'autre n'est écrit
+      v_ruhe := public.netz_signal_kanal_ruhe_bis(v_sk, public.netz_perf_jetzt());   -- lot t6b : heures calmes, ou samedi / dimanche si « wochenende »
+      if v_ruhe is not null then   -- lot t6b
+        update public.netz_motor_aktionen x set faellig_ab = v_ruhe where x.id = a.id;   -- lot t6b
+        return 'wartet';   -- lot t6b : il repasse par tout le moteur au premier passage après la fenêtre (plafonds compris)
+      end if;   -- lot t6b
+    end if;   -- lot t6b
+  end if;   -- lot t6b
   select coalesce(x.name, a.ablauf_id) into v_name from public.tagesbericht_ablaeufe x where x.id = a.ablauf_id;
   v_name := coalesce(v_name, a.ablauf_id);
   if a.vorgang_id is not null then
@@ -665,6 +681,7 @@ begin
     if cardinality(v_empf) = 0 then
       v_ergebnis := 'kein_empfaenger';
     else
+      if v_kanal = 'glocke' then   -- lot t6b : la cloche d'hier (clé AUS, Ja de la Leitung, canal glocke)
       v_n := public.netz_motor_glocke(v_empf, a.id,   -- M9 (01.12) mineure : le nombre est lu (hier : perform)
         'Ablauf „' || v_name || '“ · Schritt ' || coalesce(a.nr, 1)::text,
         case a.aktion
@@ -676,6 +693,9 @@ begin
             when 3 then 'Dieser Schritt ist überfällig — zur Kenntnis der Leitung.'
             else 'Dieser Schritt ist überfällig — zur Kenntnis der Geschäftsführung.' end
         end);
+      else   -- lot t6b : digest / still — le geste est fait, la cloche immédiate ne part pas ; destinataires et jour écrits comme hier (plafonds inchangés)
+        v_n := public.netz_signal_kanal_ablegen(v_empf, a.id, v_kanal);   -- lot t6b
+      end if;   -- lot t6b
       if v_n = 0 then v_ergebnis := 'kein_empfaenger'; end if;   -- M9 (01.12) mineure : aucune cloche posée (porte absente) = pas faite, tracée grund ohne_glocke (hier : ausgefuehrt)
     end if;
   end if;
