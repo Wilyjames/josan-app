@@ -512,3 +512,35 @@ couleur ou débordement ajoutés par la clé (mesures de l'agent, cohérentes av
 - (c) Préexistants, que le lot n'aggrave pas : trois lignes « Tankbeleg fehlt » qu'on ne peut pas distinguer (ni date ni objet), 3–4 graisses dans la variante design,
   « Als Aufgabe » pâle dans la variante sans design → M3.
 - (d) Les captures `*-block` à 390 montrent l'app sous le bloc (artefact de capture, dit par l'agent) ; les pleines pages sont propres.
+
+## 19. T6b @4e1973552f (tête finale) — `m10/a-t6b-1204` (A14 ; clé `netz:signal_kanal_1204`) — mise à jour du §12 : **code GO avec remarques (la condition du §12 est remplie dans l'int6) ; porte visuelle NON**
+
+Relu le 04.12, 23:00–23:15Z, par M40-R2 (D22, ordre de M40 du 22:42Z). Delta depuis e52bfed0d3 (relu au §12) : 6 commits, tous signés M10-A14, sans ligne d'attribution.
+Seuls `SignalKanalKarte.jsx` (styles, icône) et 4 bancs ont changé : **aucune migration, aucune ligne SQL, aucune écriture client neuve**. eslint 0.
+- **Bancs existants modifiés, sans aucun affaiblissement** : `-aus` (seul le repère de la carte change, car le style porte `font-family` au lieu de `font-weight` ; mêmes
+  assertions, md5 et longueur de la page sans la carte = base, `aria-expanded="false"`) ; `-karte` (+ garde de source : jetons, LinienIcon, pas de ModulKopf, pas
+  d'emoji) ; Chromium (graisses du texte et des boutons comptées à part, ≤ 2 chacune ; **police var(--jf) exigée**, refus de serif/Times ; fenêtre haute pour la capture).
+  Le comptage séparé des boutons est un assouplissement apparent, mais il ajoute une borne sur les boutons qui n'existait pas : accepté.
+- **Rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : aus + karte + Chromium + audit-knopf + garde hf-ios **20/20 ×2**.
+- **Décision 96 — vérifiée dans l'int6 @1cea164c8e** (fusion de T6b @4e1973552f en 5a372f6d49, régénération en 8bfd9d37a7) : dans 201950,
+  `netz_motor_ausfuehren` sans ses lignes « -- lot T17 » = **corps de 200800 à l'octet** (5ca270ae…), avec **18 lignes « -- lot t6b » + 1 ligne « -- lot T17 »**. ticken =
+  200400 + 2 (inchangé) et ketten = 201910 + 1 (inchangé). L'inverse de 201950 rend les trois corps (200800 / 200400 / 201910) à l'octet. **La condition du §12 est levée.**
+- Au passage (int6 @1cea164c8e) : **R1 (§15) corrigée** (6ae682c523 : l'inverse de 201320 ne réécrit ketten que si le corps porte encore `netz_verantwortung_marken`).
+  **R2 (§16) pas encore** : l'inverse de 201950 ne refuse toujours que sous la clé T17 ; il ne vérifie pas les lignes « -- lot T1-greffe » de ticken, alors que 201990 est
+  maintenant dans l'int6.
+- Décision 97 (la Ruhezeit s'applique aussi aux escalades) : prise par M10 ; rien à relire dans ce delta (pas de SQL changé).
+
+**Verdict code : GO avec remarques** (celles du §12, sauf la condition 201950, désormais remplie).
+
+**Porte visuelle : NON** (12 captures refaites ; regardées : 390px-hell-simuliert, 1280px-dunkel-offen, 390px-dunkel-zu). Les défauts de police du §12 sont corrigés :
+var(--jf) sous `.app-bg`, 2 graisses, LinienIcon « glocke », boutons à `--tap`. Sombre lisible, pas de débordement à 390.
+- (a) **Ids techniques bruts à l'écran** : le choix « Signal » montre chaque signal par son id (`wahl("signal", …, { text: s })`, `SignalKanalKarte.jsx:149`), et les
+  versions affichent « 1 · Übernommen · **ereignis:beleg_eingang**: wie alle Signale … ». Or la maison a des sources de libellé : `GLOCKE_TEXT` (`netzVorschlaege.js:158`,
+  déjà utilisé par la fusion T14 pour « Signal „Fahrgemeinschaft: …“ ») et `lesbarerName` (`netzCockpit.js:130`, règle M3 r3 « jamais l'id brut »). La voie D9
+  (« aucune source → id brut ») ne s'applique donc pas. C'est le même motif que le NON de T12/T16/T14 au §14. Scénario : la Leitung choisit dans une liste de
+  `ereignis:…`/`glocke:…` le canal d'un signal qu'elle ne reconnaît pas, puis lit l'historique en ids. → libellé par `GLOCKE_TEXT[typ]` puis `lesbarerName`, recapture
+  de « offen » et « simuliert ».
+- (b) Repliée, la carte ne montre plus d'indice d'ouverture : le chevron ▸/▾ a été retiré, il ne reste que l'icône cloche et le titre (`aria-expanded` est bien là pour les
+  lecteurs d'écran). À l'œil, on ne voit pas que c'est un bouton. À comparer avec les autres cartes repliées du Cockpit (T17 garde ►/▼).
+- (c) Détail : le grand récapitulatif simulé (« alle Signale: Glocke sofort · keine Ruhezeit · … → … ») est un long bloc gras de 4 lignes à 390. Il passerait mieux avec
+  la flèche sur sa propre ligne. Non bloquant.
