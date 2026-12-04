@@ -45,7 +45,8 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
   const gespeichert = (Array.isArray(nachtraege) ? nachtraege : []).find((n) => n && n.id === gespeichertId) || null;
   const heute = heuteIso();
   const eingang = eintrag ? ntAntragEingang(eintrag.los, eintrag.losT, param || {}) : { stand: {}, tracker: {} };
-  const a = ntAntrag({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute });
+  const nachtragNr = (nrVorschau && nrVorschau(los.id, gespeichert)) || "";   // M10-C5 D4 : le PDF porte le n° de l'écran (NT-<Los>-NNN sous le modèle)
+  const a = ntAntrag({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute, nachtragNr });
   const melde = (t, art) => { if (toast) toast(t, art); };
 
   const uebernehmen = async () => {
@@ -67,7 +68,7 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
     try {
       const { ntAntragPdf } = await import("../export.js");
       const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
-      await erzeugePremiumPdf(await ntAntragPdf({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute }, { akteur }));
+      await erzeugePremiumPdf(await ntAntragPdf({ projekt, los, ...eingang, eingaben, nachtrag: gespeichert, nrKunde, heute, nachtragNr }, { akteur }));
       if (gespeichert && !gespeichert.antragDatum && onGeaendert) onGeaendert(gespeichert);   // la date vient d'être figée (E11)
     } catch (e) { melde(String((e && e.message) || e), "err"); }
     setLaeuft(false);

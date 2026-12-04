@@ -55,8 +55,9 @@ export function ntAntragDatum(nachtrag, heute) {
  * @param eingaben  { [nr]: saisie K brute }
  * @param nachtrag  le Nachtrag enregistré s'il existe (nr, nrKunde, status, antragDatum)
  * @param heute     "YYYY-MM-DD", fourni par l'appelant (jamais lu ici)
+ * @param nachtragNr le n° affiché par l'écran (Nachtrag-Modell : NT-<Los>-NNN, D10) ; vide = n° de l'app (M10-C5 D4)
  */
-export function ntAntrag({ projekt = {}, los = {}, stand = {}, tracker = {}, eingaben = {}, nachtrag = null, nrKunde = "", heute = "" } = {}) {
+export function ntAntrag({ projekt = {}, los = {}, stand = {}, tracker = {}, eingaben = {}, nachtrag = null, nrKunde = "", heute = "", nachtragNr = "" } = {}) {
   const v = (projekt && projekt.vertrag) || {};
   const tp = (tracker && tracker.positionen) || {};
   const mwstSatz = tracker && tracker.mwst != null && Number.isFinite(+tracker.mwst) ? +tracker.mwst : NT_ANTRAG_MWST_STANDARD;
@@ -92,7 +93,7 @@ export function ntAntrag({ projekt = {}, los = {}, stand = {}, tracker = {}, ein
       auftraggeber: oder(v.auftraggeber), vergabeNr: oder(v.vergabeNr), massnahme: oder(v.massnahme),
       projektNr: oder(los.projektNr), projekt: oder(los.titel), bestellNr: oder(los.bestellNr),
       zeitraum: { von: clean(zr.von), bis: clean(zr.bis) },                         // C12 : le Zeitraum DU LOS
-      nachtragNr: clean(nachtrag && nachtrag.nr) || null,
+      nachtragNr: clean(nachtragNr) || clean(nachtrag && nachtrag.ntNr) || clean(nachtrag && nachtrag.nr) || null,   // M10-C5 D4 : le n° du modèle d'abord
       nrKunde: clean(nrKunde) || clean(nachtrag && nachtrag.nrKunde) || null,       // E10
       datum: d.datum, datumVorlaeufig: d.vorlaeufig,                                  // E11 (propriétaire) : figée au 1er PDF
     },
