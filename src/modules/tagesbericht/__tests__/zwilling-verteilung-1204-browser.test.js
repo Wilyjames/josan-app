@@ -86,6 +86,7 @@ describe("ZWILLING · Verteilung übernehmen — Chromium, 390/1280 × clair/som
       await page.waitForSelector("[data-cockpit='verteilung']", { timeout: 90000 });
       const pruefen = async (schritt) => {
         await page.mouse.move(0, 0);
+        await page.waitForFunction(() => document.getAnimations().every((x) => x.playState !== "running"));   // comme a611b3562d : la transition du survol finie
         const m = await page.evaluate(messen);
         const n = `${name} ${schritt}`;
         if (m.scroll > 0) fehler.push(`${n}: défilement horizontal ${m.scroll}`);
