@@ -31,6 +31,7 @@
 import { schalterAn } from "../schalterKarte.js";
 import { katalogAktuell, katalogGemeinsamAktuell, niveauMax } from "./katalog.js";
 import { DRAHT_VORSCHLAEGE } from "./drahtVorschlaege.js";
+import { T2_SCHALTER, T2_KETTEN } from "./drahtVorschlaege.js";   // M10-A16 (04.12) intégration 6, décision M10 39 : départs de chaîne vus du serveur sous T2 (hier : sans)
 import { NETZ_EREIGNIS_GRUPPEN, anlassKennung } from "./netzLauf.js";
 
 export const FUSION_SCHALTER = "zwilling:kette_fusion_1204";
@@ -123,8 +124,13 @@ let gebaut = null;   // la fusion du catalogue lu, construite à la première le
 export function fusionKatalog() {
   if (!ketteFusionAn()) return null;
   const k = katalogAktuell();
-  if (!gebaut || gebaut.katalog !== k) gebaut = { katalog: k, zeilen: fusionBauen({ katalog: k }) };
+  const t2 = t2KetteStartAn();   // M10-A16 (04.12) décision M10 39 : sous netz:kette_start_d2_1204 AN, les départs des chaînes T2 sont des faits serveur (hier : aucun)
+  if (!gebaut || gebaut.katalog !== k || gebaut.t2 !== t2) gebaut = { katalog: k, t2, zeilen: fusionBauen({ katalog: k, ...(t2 ? { serverKetten: [...T2_KETTEN] } : {}) }) };   // M10-A16 décision 39 : + t2, serverKetten (hier : fusionBauen({ katalog: k }))
   return gebaut.zeilen;
+}
+/** M10-A16 (04.12) décision M10 39 : la clé T2 du départ des chaînes (seul « an » ; toute erreur = AUS, la fusion d'hier). */
+function t2KetteStartAn() {   // M10-A16 décision 39
+  try { return schalterAn(T2_SCHALTER.ketteStart) === true; } catch { return false; }   // M10-A16 décision 39
 }
 /** La ligne fusionnée d'un Ablauf (null : clé AUS, Ablauf inconnu ou hors du tableau du §5). */
 export function fusionZeile(id) {
