@@ -18,6 +18,7 @@ import { PALIER_NAMEN } from "../../lib/zwilling/reglerSimulation.js";
 import { FRIST_WERKTAGE_MAX } from "./ablauf.js";
 import { tagesberichtNetzAn, wasWaereDarf } from "./schalter.js";
 import { entwurfNeu } from "./zwillingEntwurf.js";
+import { zwillingEskalationAn } from "./zwillingEskalation.js";   // lot G2 (M10 04.12)
 
 export const LERNEN_SCHALTER = "zwilling:lernen_1203";
 /** La clé (seul « an » allume ; absente, « aus », « AN », carte illisible : faux), en plus de `tagesbericht:netz`. */
@@ -35,6 +36,17 @@ export const LERN_MAX = 5;                 // lignes montrées par liste ; le re
 export const LERN_MAX_MESSUNG = 50;        // la mesure rend au plus 50 étapes ; au-delà, ignoré
 export const ESKALATION_VOLL = Object.freeze(PALIER_NAMEN.slice(0, 3));   // erinnerung → vertretung → leitung
 export const ESKALATION_SCHUTZ = Object.freeze(PALIER_NAMEN.slice(0, 1)); // Lohn / Geld : le 1er palier seulement
+/** lot G2 (M10 04.12), clé zwilling:eskalation_1204 AN : la chaîne RÉELLE proposée depuis le retard mesuré (jours ouvrés après
+ *  l'échéance). verzug = max(1, médiane − délai) ; Erinnerung après 1 ; Vertretung après max(2, verzug) ; Leitung après
+ *  max(Vertretung + 1, 2 · verzug) ; plafond 60 (le serveur). Lohn / Geld : Erinnerung après 1, rien d'autre. AUS : null. */
+export const KETTE_MAX_WT = 60;
+export function ketteAusMessung({ median_wt = null, frist_werktage = null, lohnGeld: lg = false } = {}) {
+  if (lg) return [{ palier: "erinnerung", nach_werktagen: 1 }];
+  const verzug = Number.isInteger(median_wt) && Number.isInteger(frist_werktage) ? Math.max(1, median_wt - frist_werktage) : 1;
+  const vertretung = Math.min(Math.max(2, verzug), KETTE_MAX_WT - 1);
+  const leitung = Math.min(Math.max(vertretung + 1, 2 * verzug), KETTE_MAX_WT);
+  return [{ palier: "erinnerung", nach_werktagen: 1 }, { palier: "vertretung", nach_werktagen: vertretung }, { palier: "leitung", nach_werktagen: leitung }];
+}
 export const VON_FUNKTION = "einsatzleitung";
 export const ZIEL_FUNKTIONEN = Object.freeze(["sicherung", "fuhrpark_uebergabe"]);
 
@@ -123,6 +135,7 @@ export function fristVorschlaege({ messung, modelle = [], funktionen = [], min =
 export function eskalationVorschlaege({ messung, modelle = [], funktionen = [], min = LERN_MIN_FAELLE, anteilMax = LERN_ANTEIL_MAX, max = LERN_MAX } = {}) {
   if (!messungLesbar(messung)) return { gelesen: false, liste: [], weitere: 0 };
   const alle = [];
+  const echt = zwillingEskalationAn();   // lot G2 : une seule lecture de la clé par appel
   for (const { x, m, s } of gemessen(messung, modelle)) {
     const mf = ganz(x.mit_frist); const im = ganz(x.im_soll);
     if (mf === null || im === null || mf < min || im > mf) continue;
@@ -131,8 +144,9 @@ export function eskalationVorschlaege({ messung, modelle = [], funktionen = [], 
     const schutz = schrittSchutz({ ablaufId: m.id, nr: x.nr, modell: m, schritt: s, funktionen });
     const paliers = lohnGeld(schutz) ? [...ESKALATION_SCHUTZ] : [...ESKALATION_VOLL];
     const b = beleg(x, messung.tage);
-    alle.push({ ablaufId: m.id, nr: x.nr, ablaufName: txt(m.name), titel: txt(s.titel), anteil, paliers, schutz, beleg: b,
-      entwurf: entwurfNeu({ art: "eskalation", ablaufId: m.id, nr: x.nr, wert: paliers, quelle: "lernen", beleg: { n: b.n, mit_frist: mf, im_soll: im, anteil, tage: b.tage } }) });
+    const kette = echt ? ketteAusMessung({ median_wt: b.median_wt, frist_werktage: ganz(s.frist_werktage), lohnGeld: lohnGeld(schutz) }) : null;   // lot G2
+    alle.push({ ablaufId: m.id, nr: x.nr, ablaufName: txt(m.name), titel: txt(s.titel), anteil, paliers, schutz, beleg: b, ...(kette ? { kette } : {}),   // lot G2
+      entwurf: entwurfNeu({ art: "eskalation", ablaufId: m.id, nr: x.nr, wert: kette || paliers, quelle: "lernen", beleg: { n: b.n, mit_frist: mf, im_soll: im, anteil, tage: b.tage, ...(kette && b.median_wt !== null ? { median_wt: b.median_wt } : {}) } }) });   // lot G2 : kette ||
   }
   alle.sort((a, b) => a.anteil - b.anteil || nachN(a, b));
   return { gelesen: true, liste: alle.slice(0, max), weitere: Math.max(0, alle.length - max) };
@@ -225,6 +239,9 @@ export function fristZeile(z) {
   return `${wo(z)}: Frist ${wt(z.alt)} → ${wt(z.neu)} (Median ${wt(z.beleg.median_wt)} aus ${faelle(z.beleg.n)}, letzte ${z.beleg.tage} Tage)`;
 }
 export function eskalationZeile(z) {
+  if (Array.isArray(z.kette)) {   // lot G2 (clé AN) : la chaîne réelle, avec ses jours ouvrés après l'échéance
+    return `${wo(z)}: nur ${z.anteil} % in der Frist (${z.beleg.mit_frist} mit Frist, letzte ${z.beleg.tage} Tage) → Entwurf (Werktage nach der Frist): ${z.kette.map((k) => `${PALIER_WORT[k.palier] || k.palier} ${k.nach_werktagen}`).join(" → ")}`;
+  }
   return `${wo(z)}: nur ${z.anteil} % in der Frist (${z.beleg.mit_frist} mit Frist, letzte ${z.beleg.tage} Tage) → Entwurf: ${z.paliers.map((p) => PALIER_WORT[p] || p).join(" → ")}`;
 }
 export function wandernZeile(z, funktionen = []) {
