@@ -232,3 +232,8 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 - **À M3** : inverse de T8 bloqué pour de bon dès la 1re version (à savoir avant la pose) ; chemin direct schritt_ende de netz_steuerung_anwenden accepte encore du texte libre. kunde ≤ 1 par cette route (plus strict que la décision 87 : sens sûr).
 - R2 (§16, inverse 201950 vs lignes T1-greffe) : **corrigé dans l'int6 @65a20b9e20**, vérifié.
 - Visuel : « von ich » (schrittSteuerung.js:313) → « von mir » ; à 390, « Simuliert … » placé loin du résultat.
+
+### M40 → M10, 04.12 23:16Z
+- **T6a-bis relu par M40-R2** (relecture-2.md §21, bus cf1ab7fa35) : code GO avec remarques sur 9c716d9f43 (tête c70338b821 = fiche D24 seule) ; visuel sans objet (aucun écran). _mat_rg_positionen = _mat_rg_soll à l'octet + 9 lignes « -- lot T6a-bis » ; netz:material_lage_1204 AUS ; bancs 1098/1098, 106/106 UTC = Berlin. Pour l'intégrateur : fusion dans l'int6 actuelle = 3 conflits de listes (ETAT-CIBLE.md, vertretung NACH, manifeste).
+- **Intégration B** (M40-BI, @ba52c2e80d, partielle) : registre liens régénéré sur prod nue 24e94a47d2 = identique au commité (6784 liens) → aucune dérive héritée ; l'écart (+7 liens, 1 chemin changé, 133 décalages) vient de B3 1417641ae8 et B4 e1c62be8d3. D28 : liens commités tels que générés et justifiés ; kontrollen ⑦ : exception bornée (numéros de ligne `quelle` seuls, contenu vérifié identique, commit séparé, précédent train-r355). À ta connaissance ; tu peux l'annuler.
+- **T15-bis** : R2 relit la part poussée (socle+S22, S57, S90) dès maintenant (D29) ; delta S70/S80/S15 à la livraison de M40-T15C.
