@@ -36,7 +36,7 @@ ${B} .sec .hint${N}{border-style:solid;border-color:transparent}
 
 /** Pose la feuille une fois. `false` : pas de document, ou déjà posée. */
 export function boardStilEinsetzen(doc = typeof document !== "undefined" ? document : null) {
-  if (!doc || !doc.head || doc.getElementById(BOARD_STIL_ID)) return false;
+  if (!doc || !doc.head || typeof doc.getElementById !== "function" || doc.getElementById(BOARD_STIL_ID)) return false;
   const st = doc.createElement("style"); st.id = BOARD_STIL_ID; st.textContent = BOARD_CSS; doc.head.appendChild(st);
   return true;
 }
