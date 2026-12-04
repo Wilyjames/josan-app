@@ -10,7 +10,8 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import * as W from "./offenbach-circuit-1204-pglite-welt.js";
 import { unpackWeek } from "../../lib/woche.js";
-import { gehoertZuBueroProjekt, bueroFreigabeRefus } from "../../modules/ln/projektBuero.js";
+import { gehoertZuBueroProjekt, bueroFreigabeRefus, lnwVarianteFuerDokument } from "../../modules/ln/projektBuero.js";
+import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
 import { korrekturPruefen } from "../../lib/dokument/korrektur.js";
 import * as K from "../../../supabase/functions/ln-mail/kern.js";
 import { lnMailBetreff, lnNummerParse } from "../../modules/ln/lnNummerKern.js";
@@ -65,7 +66,6 @@ describe("Offenbach · circuit serveur entier (PGlite, données inventées)", ()
     expect(ab.bueroProjekt.id).toBe(W.PROJEKT_ID);
     expect(ab.ln).toHaveLength(1);
     const v = ab.ln[0];
-    expect(v.gabarit.variante).toBe(W.LNW_VARIANTE_INFRAGO_BUERO);
     expect(v.entwurf).toMatchObject({ vorlage: "LNW-INFRAGO", lnProjekt: W.PROJEKT_ID, lnSchicht: "06", zeitraum: { von: "2026-12-14", bis: "2026-12-16" } });
     const g = await W.lnGebaeren(db, { id: LN_ID, entwurf: v.entwurf });
     expect(g.ok).toBe(true);
@@ -75,12 +75,15 @@ describe("Offenbach · circuit serveur entier (PGlite, données inventées)", ()
     expect(j).toEqual([{ projekt_key: W.PROJEKT_ID, jahr: 2026, n: 1, ln_id: LN_ID }]);
     const d = await W.dokLesen(db, LN_ID);
     expect(d).toMatchObject({ lnNummer: "F-2026-0001", lnProjekt: W.PROJEKT_ID, lnSchicht: "06", vorlage: "LNW-INFRAGO" });
+    // le gabarit, comme l'écran LN le calcule pour une fiche (LnwTab.jsx:362) : variante Büro
+    const gab = gabaritFuerDokument(d, { variante: lnwVarianteFuerDokument(d, [p]) });
+    expect(gab.variante).toBe(W.LNW_VARIANTE_INFRAGO_BUERO);
     const lns = await q("select dok_id, nummer, freigegeben, projekt from public.ln_mail_lns('2026-12-14','2026-12-20')");
     expect(lns).toEqual([{ dok_id: LN_ID, nummer: "F-2026-0001", freigegeben: false, projekt: W.PROJEKT_ID }]);
     // le compteur ne revient jamais en arrière : le tirage suivant est 2
     const n2 = await W.alsProfil(db, "lnb", async (x) => (await x("select public.ln_nummer_ziehen($1, 2026) n", [W.PROJEKT_ID]))[0].n);
     expect(n2).toMatchObject({ ok: true, r: 2 });
-    S.gab = v.gabarit; S.dok = d;
+    S.gab = gab; S.dok = d;
   });
 
   it("④ correction du LN-Manager (couche befund) rangée au serveur", async () => {
