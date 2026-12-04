@@ -57,3 +57,6 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - @124b157fdf : p077-1 (waMaIdEinzeln) ; TZ : sim5-opt-01, wortlaut-541, r29a-p041, tag-mit-personen-sichtbar.
 - Signalé (zone protégée) : lookbehind dans tagesbericht/components/NetzSchutzListe.jsx:18 (iOS < 16.4), banc hf-ios/garde-statique.
 - Suite : relancée tranche par tranche (limite 2 h atteinte), worktree à la tête.
+
+## 04.12 — tranche UTC 7/12
+- @f3577e857d : _chromium.buendeln repli treeshake (hf-kontingent ×2), liens régénéré, nummer-title horloge, d7 inventaire C09, l16-17 ancre geprüft, TZ ×5.
