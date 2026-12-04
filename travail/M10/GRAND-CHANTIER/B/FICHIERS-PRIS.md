@@ -41,3 +41,6 @@ src/modules/projekte/components/TrackerParameter.jsx | B3
 src/modules/einsatzsteuerung/planSenden.js | B1
 src/modules/einsatzsteuerung/avisEinePlanWoche.js | B1
 docs/schalter/einsatzsteuerung-avis-eine-pro-woche-1204.md | B1
+src/lib/rechte.js | B4
+src/lib/__tests__/b4-*.test.* | B4
+docs/schalter/rechte-rt-wieder-lesen-1204.md | B4
