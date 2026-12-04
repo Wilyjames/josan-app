@@ -2712,6 +2712,16 @@
    "fiche": "docs/schalter/netz-pause-fragt-1204.md",
    "migration": "20261204201110_netz_pause_fragt.sql",
    "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_pause_fragt_status/_setzen/_fortsetzen 55000 avant toute lecture, rien écrit, Cockpit d'hier à l'octet. AN = Leitung : ⏸ plafond stufe_max à 1 (fragt vorher, réseau en réel, un Ja est exécuté), ▶ plafond d'avant la pause à l'identique ; versions de la Steuerung. Inverse : refuse 55000 sous la clé ou pause en cours, retire les 5 fonctions, garde le journal."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:eskalation_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-eskalation-1204.md",
+   "migration": "20261204100050_netz_eskalation.sql",
+   "bemerkung": "04.12 (M10, lot G2 « paliers d'escalade », ligne ajoutée par M10-A1 à l'intégration 5 — omise par le lot, rouge t12-etat-cible) : clé serveur ET client. AUS (clé absente) = netz_eskalation_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture ; le moteur ne lit pas les chaînes ; le verlauf ne rend pas « eskalation » ; la carte R d'hier. AN = chaîne Erinnerung → Vertretung → Leitung par étape, Übernehmen / Zurücksetzen versionnés (Leitung), plafond 20261204201900 (3 Abläufe avec vertretung / gf)."
   }
  ]
 }
