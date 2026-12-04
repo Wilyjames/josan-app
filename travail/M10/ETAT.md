@@ -338,3 +338,8 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
       C'est aussi la réponse 14 (Kunde bloqué). Banc pglite : extra AUS/AN, kunde-Rechnung, Mahnung-Zahlung → 22023.
 - Petits points (même lot S, facultatifs) : F3. un `nr` énorme donne 22003 au lieu de 22023 → borner. F2. « Simulation exigée » n'est qu'une forme
   envoyée par le client (garde contre l'erreur, pas une garantie serveur) : le noter dans la fiche.
+- 04.12 — Reçu : réponses M3 13–17 et revue de e379d421f4 (GO pose, clés AUS). **Lot F1 ouvert** `m10/zw-reglage-schutz-1204` (sur 880c53dcd3) :
+  migration NEUVE 20261204100010_netz_reglage_schutz_2 (100000 et 20261203100000 non réécrites) — refus Träger (22023) pour TOUTE classe non nulle
+  sauf `frei` explicite (kunde, extra, paie, geld, neu, unbekannt), avant/après écriture et dans zurueck ; F3 : nr borné → 22023 ; F2 noté dans la fiche ;
+  même refus côté carte. Banc pglite : extra AUS/AN, Rechnung bezahlen, Mahnung … Zahlung, Lohn, Geld → 22023, rien écrit ; clé AUS 55000 d'abord.
+  Rappel M3 : zwilling:rejeu_reglage_1203 n'est allumée qu'APRÈS la pose de S ET de ce correctif. SHA final (intégration 3) inscrit ici dès qu'il est vert.
