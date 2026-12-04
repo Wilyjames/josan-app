@@ -66,7 +66,7 @@ async function messen(width, theme, budget) {
     const bildzeichen = [...kopf.querySelectorAll(".sec-h button, .uk-fakten > span")].map((e) => e.textContent).filter((t) => /\p{Extended_Pictographic}/u.test(t));
     const bInp = document.querySelector(".pj-ln-buchst input"), bBtn = document.querySelector(".pj-ln-buchst button");
     const bLbl = document.querySelector(".pj-ln-buchst > .pj-ln-feld > .lbl");
-    const hilfe = document.querySelector(".pj-hilfe"), vorHilfe = hilfe && hilfe.previousElementSibling;
+    const hilfe = document.querySelector(".pj-prognose"), vorHilfe = hilfe && hilfe.previousElementSibling;
     const zuKlein = [...document.querySelectorAll(".sec-act:has([data-anker='projekte.zurueck']) button, .mbk button, .pj-ln-buchst button, .pj-check")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44 - 0.5).map((e) => e.textContent.trim().slice(0, 30));
     const kz = document.querySelector("[data-anker='projekte.kennzahlen']"), balken = kz.parentElement.querySelector(":scope > .kf-liste.pj-abstand");
     const balkenIn = !balken || (r(balken).l >= r(kz).l - 1 && r(balken).r <= r(kz).r + 1);
@@ -77,7 +77,7 @@ async function messen(width, theme, budget) {
     const mbkGraisse = [...new Set(mbkTexte.map((e) => Math.round(Number(getComputedStyle(e).fontWeight) / 100) * 100))].sort();
     const mbkRahmen = getComputedStyle(document.querySelector(".mbk-anfrage")).borderTopWidth;
     const marge = document.querySelector("[data-anker='projekte.marge.nicht-messbar']");
-    const hilfeFormen = [...document.querySelectorAll(".pj-hilfe > :not(.kf-chip:not(.grau))")].map((e) => e.className);
+    const hilfeFormen = [...document.querySelectorAll(".pj-prognose > :not(.kf-chip:not(.grau))")].map((e) => e.className);
     const lblGroesse = getComputedStyle(document.querySelector(".pj-kennzahlen .lbl")).fontSize;
     const lnZahl = document.querySelectorAll(".pj-ln-feld").length;
     const lnLabels = [...document.querySelectorAll(".pj-ln-feld > .lbl")].map((e) => getComputedStyle(e).fontSize);
@@ -186,12 +186,15 @@ describe("HOTFIX 04.12 · LN-Versand (E-Mail) : une carte de la maison, 5 onglet
           const cases = [...koerper.querySelectorAll("label.lnv-check")].filter((l) => l.offsetParent).map((l) => {
             const i = r(l.querySelector("input")); const t = document.createRange(); t.selectNodeContents(l); const tr = t.getBoundingClientRect();
             return Math.abs((i.top + i.height / 2) - (tr.top + tr.height / 2)); });
-          return { reiterDs: !!karte.querySelector("nav.pa2-reiter .pa2-reit.pa2-reit-an"), feld: r(karte.querySelector(".lnv-b > .lnv-feld")).width,
+          const titel = karte.querySelector(".sec-h .sec-t");
+          const titelGleich = getComputedStyle(titel).textTransform === "uppercase" || titel.textContent === titel.textContent.toUpperCase();
+          return { titelGleich, reiterDs: !!karte.querySelector("nav.pa2-reiter .pa2-reit.pa2-reit-an"), feld: r(karte.querySelector(".lnv-b > .lnv-feld")).width,
             klein: [...karte.querySelectorAll("button, label.lnv-check")].filter((e) => e.offsetParent && r(e).height < 44 - 0.5).map((e) => e.textContent.trim().slice(0, 30)),
             reiterTops, aktivSichtbar, navRand: nb.left < k.left + 12 - 0.5 || nb.right > k.right - 12 + 0.5,
             rand, graisse, cases, scroll: document.documentElement.scrollWidth, vw: window.innerWidth };
         });
         expect(m.reiterDs, `${reiter} : onglets du design system`).toBe(true);
+        expect(m.titelGleich, `${reiter} : titre de carte en capitales`).toBe(true);
         expect(m.feld, `${reiter} : Geltungsbereich de largeur normale`).toBeLessThanOrEqual(width < 560 ? width : 340);
         expect(m.rand, `${reiter} : éléments qui touchent le bord de la carte`).toBe(0);
         expect(new Set(m.reiterTops).size, `${reiter} : onglets sur UNE ligne`).toBe(1);

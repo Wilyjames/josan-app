@@ -7,7 +7,7 @@
 //   ① l'onglet ouvert de la bande LN est encore la pilule pleine (fond = --nacht-gold) ;
 //   ② un compteur n'est pas un petit badge : taille --t-mikro, même hauteur et même taille partout (ouvert ou non),
 //      dans SA colonne (à droite du texte, centré verticalement dans l'onglet) ;
-//   ③ la page déborde en largeur, ou la bande d'un AUTRE module change (témoin : son onglet ouvert reste la pilule pleine, opaque) ;
+//   ③ la page déborde en largeur, ou la bande d'un AUTRE module n'a pas la même forme (D, M3 14:12Z : une seule forme partout) ;
 //   ④ ZentraleBand.jsx ne rend plus ce balisage (classes et data-anker).
 //   ⑤ (mode SANS bande : LnStrukturKopf RÉEL, ModulKopf + ModulBereiche dans .ln-mgmt.rf-ln[data-anker=ln]) un titre
 //      d'onglet inactif sous le contraste AA (4,5:1) contre le fond de SON onglet, en clair ET en sombre ; les cinq
@@ -68,7 +68,7 @@ beforeAll(async () => {
     return p.evaluate(() => {
       const gold = getComputedStyle(document.documentElement).getPropertyValue("--nacht-gold").trim();
       const probe = document.createElement("span"); probe.style.color = gold; document.body.appendChild(probe);
-      const goldRgb = getComputedStyle(probe).color; probe.remove();
+      const goldRgb = getComputedStyle(probe).color; probe.style.color = "var(--rf-gold)"; const rfGold = getComputedStyle(probe).color; probe.remove();
       const lesen = (sel) => [...document.querySelectorAll(sel)].map((b) => {
         const r = b.getBoundingClientRect(), s = getComputedStyle(b), badge = b.querySelector(".seg-badge"), text = b.querySelector(".zentrale-glied-text");
         let e = b, hinten = "rgba(0, 0, 0, 0)";
@@ -77,7 +77,7 @@ beforeAll(async () => {
         return { an: b.classList.contains("an"), fond: s.backgroundColor, hinten, tfarbe: getComputedStyle(b.querySelector(".zentrale-glied-t")).color, oben: r.top, unten: r.bottom, links: r.left, rechts: r.right,
           badge: badge ? { gr: bs.fontSize, gw: bs.fontWeight, h: br.height, links: br.left, rechts: br.right, mitte: (br.top + br.bottom) / 2, textRechts: tr.right, gliedMitte: (r.top + r.bottom) / 2 } : null };
       });
-      return { goldRgb, mikro: getComputedStyle(document.getElementById("mikro") || document.body).fontSize,
+      return { goldRgb, rfGold, mikro: getComputedStyle(document.getElementById("mikro") || document.body).fontSize,
         ln: lesen('[data-anker="zentrale.leistungsnachweise"] .zentrale-glied'), zeuge: lesen('[data-anker="zentrale.personal"] .zentrale-glied'),
         breite: document.documentElement.scrollWidth, fenster: window.innerWidth,
         mb: [...document.querySelectorAll('.ln-mgmt[data-anker="ln"] .mod-bereich')].map((b) => {
@@ -98,15 +98,14 @@ beforeAll(async () => {
 }, 180000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
-describe("bande sombre LN (04.12) — onglets du design, compteur en petit badge", () => {
+describe("bande sombre du Ressort (04.12) — onglets du design, compteur en petit badge", () => {
   it("Chromium disponible", () => { expect(c && c.browser, c && c.grund).toBeTruthy(); });
   for (const [breite, dunkel] of KONTEXTE) {
     const k = `${breite}-${dunkel ? "dunkel" : "hell"}`;
     it(`${k} ① l'onglet ouvert n'est plus la pilule pleine`, () => {
       const m = M[k];
       const an = m.ln.find((g) => g.an);
-      expect(an.fond).not.toBe(m.goldRgb);
-      expect(an.fond, "pas la pilule pleine des autres bandes").not.toBe(m.zeuge.find((g) => g.an).fond);
+      expect(an.fond).not.toBe(m.goldRgb); expect(an.fond).not.toBe(m.rfGold);
       expect(an.fond, "l'onglet ouvert reste distinct (marqué)").not.toBe(m.ln.find((g) => !g.an).fond);
     });
     it(`${k} ② trois compteurs, même badge partout, dans leur colonne, centrés`, () => {
@@ -124,9 +123,10 @@ describe("bande sombre LN (04.12) — onglets du design, compteur en petit badge
     it(`${k} ③ pas de débordement de page ; la bande Personal (témoin) garde son onglet plein`, () => {
       const m = M[k];
       expect(m.breite).toBeLessThanOrEqual(m.fenster);
+      // (D, M3 14:12Z) une seule forme dans toute l'app : la bande Personal a AUSSI l'actif discret.
       const z = m.zeuge.find((g) => g.an).fond;
-      expect(z, "pilule pleine, opaque").toMatch(/^rgb\(/);
-      expect(z).not.toBe(m.zeuge.find((g) => !g.an).fond);
+      expect(z, "plus de pilule moutarde pleine").not.toBe(m.goldRgb); expect(z).not.toBe(m.rfGold);
+      expect(z).toBe(m.ln.find((g) => g.an).fond);
     });
   }
   const rgb = (c) => { const m = String(c).match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
