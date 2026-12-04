@@ -8,6 +8,8 @@ import { arbzgMap } from "../../lib/planungsAssistent.js";
 import { namensSchluessel } from "../../lib/format.js";
 import * as A from "../../lib/arbzg.js";
 import { arbzgSchreibPruefung } from "../../lib/arbzgSchreiben.js";
+// Les semaines du banc sont des minuits LOCAUX (Berlin) et les nuits du changement d'heure n'existent qu'à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const NAME = "P-NACHT Muster";
 const mkWoche = (monday, stunden) => {
