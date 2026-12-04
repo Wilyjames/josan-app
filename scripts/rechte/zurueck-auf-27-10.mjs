@@ -180,6 +180,10 @@ export const ENTSCHEIDE = Object.freeze([
   // (qui écrit le plan) coche « mit Auto » — après le Stichtag ; elles restent. administrator l'a déjà au Stichtag dans ce monde.
   ...["einsatzleiter", "geschaeftsfuehrung"].map((rolle) => ({ id: "HF-AUTO", rolle, permission: "sonder.plan_mit_auto", soll: true, schonSo: true,
     grund: "HOTFIX-FLOTTE (ordre du propriétaire 11.11 12:05Z, §C, 20261111400500) : wer den Plan schreibt, setzt « mit Auto » — die Zeile bleibt" })),
+  // LNB-PROJEKTE (Proprietaire 04.12.2026, « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; 20261204400000) : le LN-Management VOIT Projekte
+  // (pour atteindre LN-Versand) — après le Stichtag ; elle reste. projekte.select (son couplage) existait déjà au Stichtag (20260912220000).
+  { id: "LNB-PJ", rolle: "ln_manager", permission: "ansicht.projekte", soll: true, schonSo: true,
+    grund: "LNB-PROJEKTE (Proprietaire 04.12.2026, 20261204400000) : das LN-Management sieht Projekte (für LN-Versand), nur lesend — die Zeile bleibt" },
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;
