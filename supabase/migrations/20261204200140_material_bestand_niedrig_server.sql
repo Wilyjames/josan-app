@@ -19,8 +19,8 @@
 --    · read_from["material:bestand_niedrig_server_1204"] ≠ "an" → {lauf:"aus"} AVANT toute autre lecture ;
 --    · waechter_uhr.aktiv = false → {lauf:"uhr_aus"} ; state:material absent → {lauf:"ohne_material"} ;
 --      illisible → {lauf:"nicht_gelesen"} ; inventaire vide → {lauf:"leer"} : ni émission ni retrait (n°266) ;
---    · DESTINATAIRE : dispo:material, l'adresse du navigateur (M10-A1 intégration 4, décision M3 : le porteur du jour de
---      material_logistik est une question pour la propriétaire, non livré) ;
+--    · DESTINATAIRE : le PORTEUR DU JOUR de material_logistik (netz_motor_traeger), konto:<uuid> ; sans porteur :
+--      dispo:material (l'adresse du navigateur) ;
 --    · UN FAIT = UNE SONNERIE : un article qui a déjà une cloche non retirée (posée par le navigateur, par le geste
 --      « melden » ou par ce tick, quel qu'en soit le destinataire) ne sonne pas une seconde fois ; son chiffre est
 --      mis à jour EN PLACE (titre, texte, priorité), comme le remplacement du navigateur ;
@@ -246,10 +246,14 @@ begin
   end if;
   v_1064 := coalesce((select c.value ->> 'glocke:keine_auferstehung_1064' = 'an' from public.app_config c where c.key = 'read_from'), false);
 
-  -- M10-A1 intégration 4 (décision M3, plan de pose) : le destinataire d'AUJOURD'HUI, l'adresse du navigateur (dispo:material) ;
-  -- le porteur du jour de material_logistik est une question pour la propriétaire (lot suivant) — v_tr reste null.
-  v_tr := null;
-  v_an := 'dispo:material';
+  -- le porteur du jour de material_logistik (sans porteur : dispo:material)
+  begin
+    if to_regprocedure('public.netz_motor_traeger(text, date)') is not null then
+      v_tr := nullif(public.netz_motor_traeger('material_logistik', (p_jetzt at time zone 'Europe/Berlin')::date) ->> 'traeger', '')::uuid;
+    end if;
+  exception when others then v_tr := null;
+  end;
+  v_an := case when v_tr is null then 'dispo:material' else 'konto:' || v_tr::text end;
 
   -- UNE lecture de ce qui sonne déjà (cloche non retirée de cette famille, tout type, tout destinataire) et UNE
   -- résolution des destinataires : le passage reste sous la seconde à volume

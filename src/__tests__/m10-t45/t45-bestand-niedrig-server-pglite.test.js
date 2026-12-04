@@ -157,17 +157,15 @@ describe("T4b Bestand · ④ un fait = une sonnerie ; le chiffre suit en place ;
     expect((await zeilen()).length).toBe(n);
     await schalter(SCHLUESSEL, null);
   });
-  it("porteur du jour de material_logistik présent : le fait va quand même à dispo:material, l'adresse d'aujourd'hui (M10-A1, décision M3 ; hier du lot : au porteur seul)", async () => {
+  it("porteur du jour de material_logistik : un fait nouveau va au porteur SEUL", async () => {
     await db.exec(`insert into public.tagesbericht_funktionen (id, name, position) values ('material_logistik', 'Material & Logistik', 8) on conflict (id) do nothing;
       insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab)
         values ('00000000-0000-4000-8000-0000000c4521', '${KONTEN.lnb.sub}', 'material_logistik', 'haupt', '2026-01-01');`);
     await schalter(SCHLUESSEL, "an");
     await setzen("state:material", { ...MAT, inventar: [...MAT.inventar, { id: "a-neu", name: "Test Neu", bestand: 1, mindest: 2 }] });
     const r = await ticken();
-    expect([r.an, r.neu, r.schon]).toEqual(["dispo:material", 1, 6]);   // M10-A1 (décision M3) (lot : "traeger")
-    const dm = (await db.query("select array(select public.glocke_empfaenger('dispo:material')) e")).rows[0].e.map(String).sort();   // M10-A1 (décision M3) : les destinataires de dispo:material (lot : le porteur seul)
-    expect(dm).not.toContain(KONTEN.lnb.sub);
-    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-neu").map((x) => [x.an, String(x.empfaenger_id)]).sort()).toEqual(dm.map((e) => ["dispo:material", e]));
+    expect([r.an, r.neu, r.schon]).toEqual(["traeger", 1, 6]);
+    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-neu").map((x) => [x.an, x.empfaenger_id])).toEqual([[`konto:${KONTEN.lnb.sub}`, KONTEN.lnb.sub]]);
     await schalter(SCHLUESSEL, null);
   });
 });
@@ -186,10 +184,9 @@ describe("T4b Bestand · ⑤ la sortie : retirer, jamais effacer ; le retour du 
     await setzen("state:material", { ...MAT, inventar: [...MAT.inventar, { id: "a-neu", name: "Test Neu", bestand: 1, mindest: 2 }] });
     const r2 = await ticken();
     expect(r2.neu).toBe(1);
-    const dm2 = (await db.query("select array(select public.glocke_empfaenger('dispo:material')) e")).rows[0].e;   // M10-A1 (décision M3)
-    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-knapp").map((x) => x.an)).toEqual(dm2.map(() => "dispo:material"));   // M10-A1 (lot : [konto:<porteur>])
+    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-knapp").map((x) => x.an)).toEqual([`konto:${KONTEN.lnb.sub}`]);
     const n1 = await alle();
-    expect(n1).toBe(n0 + dm2.length);          // M10-A1 : une cloche par destinataire de dispo:material (lot : n0 + 1, le porteur) ; les deux retirées restent là
+    expect(n1).toBe(n0 + 1);                   // la nouvelle cloche du porteur ; les deux retirées restent là
     // n°1064 : une cloche retirée ne ressuscite pas
     await setzen("state:material", auf); await ticken();
     await schalter("glocke:keine_auferstehung_1064", "an");
