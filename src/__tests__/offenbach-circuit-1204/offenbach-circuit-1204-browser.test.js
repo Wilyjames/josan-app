@@ -7,7 +7,7 @@
 //  bloqué hors 127.0.0.1, edge ln-mail simulée sans aucun envoi). Ce fichier JUGE ce que le passage a relevé.
 //  Un « it » par étape : une étape qui manque ou casse donne SON rouge (et une entrée dans rapports/C/DEFAUTS.md).
 //  DONNÉES INVENTÉES SEULEMENT. Lancer sous le verrou des bancs lourds :
-//    flock /tmp/m10-banc.lock npx vitest run src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js --maxWorkers=1
+//    /home/user/rapports/banc.sh env TZ=UTC npx vitest run src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser.test.js --maxWorkers=1
 //  Variables : OFFENBACH_DIST (app construite, sinon construite ici), OFFENBACH_BILDER (dossier des captures).
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
@@ -38,6 +38,10 @@ beforeAll(() => {
   }
 }, 3600000);
 
+// Un défaut prouvé = un cas `defaut` (it.fails) : la suite reste verte et chaque défaut garde son assertion rouge ;
+// C2_ROUGE=1 les joue en `it` → ROUGES (preuve). Quand C5 corrige un défaut, son cas devient rouge : le passer en `it`.
+// (Même convention que C1, offenbach-circuit-1204-pglite.test.js.)
+const defaut = process.env.C2_ROUGE ? it : it.fails;
 const st = (b, n) => ((R[b] && R[b].schritte) || {})[n] || { ok: false, fehler: "étape non relevée" };
 const NR = /^[FKLM]-\d{4}-\d{4}$/;
 
@@ -51,7 +55,7 @@ for (const b of BREITEN) {
         expect(s.gespeichert, `lettre ${x} en base`).toBe(x);
       }
     });
-    it("① la Leitung règle le LN-Versand du projet (Absender + Testmail, zuständig, An/CC, Versand aktiv)", () => {
+    defaut("DEFAUT D-C2-4 · ① la Leitung règle le LN-Versand du projet (Absender + Testmail, zuständig, An/CC, Versand aktiv)", () => {
       const s = st(b, "1-versand-einstellungen");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       const u = st(b, "1-versand-einstellungen-ursache");   // la cause, prouvée en SQL sous la Leitung (voir DEFAUTS.md D-C2-4)
@@ -77,12 +81,12 @@ for (const b of BREITEN) {
         expect(ln.lnNummer, `numéro ${x}`).toMatch(new RegExp(`^${x}-\\d{4}-0001$`));
       }
     });
-    it("② le LN préparé sur l'appareil de l'Einsatzleitung (celle qui planifie) reçoit son numéro K-AAAA-0001", () => {
+    defaut("DEFAUT D-C2-1 · ② le LN préparé sur l'appareil de l'Einsatzleitung (celle qui planifie) reçoit son numéro K-AAAA-0001", () => {
       const e = st(b, "2-plan-el");
       expect(e.ok, JSON.stringify(e)).toBe(true);
       expect(e.ln, "LN K préparé").toBeTruthy();
       expect(e.ln.vorlage).toBe("LNW-INFRAGO");
-      expect(e.ln.lnNummer, `ln_nummer_ziehen : ${JSON.stringify(e.nummerRufe)}`).toMatch(/^K-\d{4}-0001$/);
+      expect(String(e.ln.lnNummer), `ln_nummer_ziehen : ${JSON.stringify(e.nummerRufe)}`).toMatch(/^K-\d{4}-0001$/);
     });
     it("③ le LN-Manager ouvre le LN F préparé : zones « LN-Management » (bureau) et Auftraggeber (Bauüberwacher)", () => {
       const s = st(b, "3-ln-oeffnen");
@@ -97,7 +101,7 @@ for (const b of BREITEN) {
       expect(s.zellWert, "cellule corrigée enregistrée").toBe(true);
       expect(s.nach.lnNummer, "numéro gardé").toBe(s.vor.lnNummer);
     });
-    it("③ règle d'or (OF-1, bueroFreigabeRefus) : la Freigabe d'un LN Büro est refusée tant que le bureau n'a pas signé", () => {
+    defaut("DEFAUT D-C2-5 · ③ règle d'or (OF-1, bueroFreigabeRefus) : la Freigabe d'un LN Büro est refusée tant que le bureau n'a pas signé", () => {
       const s = st(b, "3-freigabe-vor-unterschrift");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.unterschriftenVor || (s.ln && s.ln.unterschriften) || [], "pas encore signé").not.toContain("ln_management");
@@ -127,7 +131,7 @@ for (const b of BREITEN) {
       expect((v.verlauf || []).some((z) => z.includes(s.nummer)), `écran LN-Versand : ${JSON.stringify(v.verlauf)}`).toBe(true);
       expect(v.mail && v.mail.anhaenge && v.mail.anhaenge[0] && v.mail.anhaenge[0].name, "pièce").toBe(`${s.nummer}.pdf`);
     });
-    it("④ le LN-Manager atteint l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden »)", () => {
+    defaut("DEFAUT D-C2-3 · ④ le LN-Manager atteint l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden »)", () => {
       const s = st(b, "4-lnb-erreicht-versand");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.erreicht, `menu lnb : ${JSON.stringify(R[b].lnbMenue)}`).toBe(true);
@@ -166,7 +170,7 @@ for (const b of BREITEN) {
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.badge, "badge").toContain("versendet");
     });
-    it("⑤ Verlauf : l'envoi est tracé (« LN per E-Mail versendet ») au Verlauf de l'app ou du LN", () => {
+    defaut("DEFAUT D-C2-6 (= C3 D-C3-10, C1-D6) · ⑤ Verlauf : l'envoi est tracé (« LN per E-Mail versendet ») au Verlauf de l'app ou du LN", () => {
       const a = st(b, "4-verlauf-app"); const d = st(b, "4-badge-nach-versand");
       expect(a.ok, JSON.stringify(a)).toBe(true);
       expect(!!(a.erwaehnt || d.verlaufErwaehnt), JSON.stringify({ app: a.auszug, ln: d.verlauf })).toBe(true);
@@ -179,17 +183,17 @@ for (const b of BREITEN) {
       expect(s.losKnopf, "vue Los").toBeTruthy();
       expect(s.positionen, "positions du LV").toBe(3);
     });
-    it("⑥ le LN Büro libéré et envoyé arrive dans le Los du Tracker (DEFAUTS.md D1, constaté à l'écran)", () => {
+    defaut("DEFAUT D-C2-7 (= C4 D1, C1-D1) · ⑥ le LN Büro libéré et envoyé arrive dans le Los du Tracker (DEFAUTS.md D1, constaté à l'écran)", () => {
       const s = st(b, "5-lv-lose");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.lnImLos, `Los : ${s.losAuszug}`).toBe(true);
     });
-    it("scénario B : la lettre posée APRÈS la préparation — le LN M reçoit son numéro", () => {
+    defaut("DEFAUT D-C2-2 (= C1-D3) · scénario B : la lettre posée APRÈS la préparation — le LN M reçoit son numéro", () => {
       const a = st(b, "6-buchstabe-M-spaet"); const s = st(b, "6-nummer-nachgeholt");
       expect(a.ok && a.gespeichert === "M", JSON.stringify(a)).toBe(true);
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.ln, "LN M préparé").toBeTruthy();
-      expect(s.ln.lnNummer, JSON.stringify(s.ln)).toMatch(/^M-\d{4}-\d{4}$/);
+      expect(String(s.ln.lnNummer), JSON.stringify(s.ln)).toMatch(/^M-\d{4}-\d{4}$/);
     });
     it("géométrie : aucun débordement horizontal sur les écrans du circuit", () => {
       const g = (R[b] && R[b].geometrie) || [];

@@ -367,7 +367,7 @@ await schritt("3-nummer-pdf", async () => {
         korrektur: flach.includes("Korrektur Banc C2") }; }
   }
   let ansicht = null;
-  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08b-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
+  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
   const imSchirm = nr ? ((await text(s.page, '[data-anker="dokument.schirm"]')) || "").includes(nr) : false;
   return { nummer: nr || null, format: !!(nr && /^[FKLM]-\d{4}-\d{4}$/.test(nr)), jahr: nr ? nr.slice(2, 6) : null, imSchirm, dateiId, pdf, ansicht };
 });
