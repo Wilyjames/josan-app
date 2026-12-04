@@ -49,3 +49,6 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 ## 04.12 — tranche UTC 4/12
 - @47812a5edd : zuschlaege rouge TZ, treffpunkt-ellipse horloge 20.11, netz-echt-schutz (C) jour relatif, agenten-datumfeld (5 sites ; 2 restent en zone ln M9), ANKER-APP-A-POSER régénéré. p2-bureau-telefon témoin de banc (63b0c8a7f5, décision M3).
 - Non corrigé : garde-p015 (lanceur-sur.sh).
+
+## 04.12 — tranche UTC 5/12
+- @7191ce6664 : a2-ma-06-07 (treeshake:false), arbzg-nacht/c3/mod-1111-ratio (TZ), pr-dispo-c-14 (waMaIdEinzeln), praefixliste (2 clés NETZ). Signalé : hint-fehler-paie-chromium (App.jsx/paie).
