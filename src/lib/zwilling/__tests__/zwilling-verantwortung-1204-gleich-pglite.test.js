@@ -1,6 +1,6 @@
 // ============================================================
 //  M10-A13 (04.12) — LOT T17 « LA FONCTION RESPONSABLE PAR ABLAUF » : GLEICHLAUF (clé zwilling:eskalation_verantwortung_1204 ;
-//  migration 20261204201400). Le MÊME scénario joué par le moteur réel (PGlite : netz_motor_ticken, un passage toutes les 6 h,
+//  migration 20261204201320). Le MÊME scénario joué par le moteur réel (PGlite : netz_motor_ticken, un passage toutes les 6 h,
 //  douze jours) et par les DEUX jumeaux (reglerSimulation.rejoue ; reglerSimulationSchnell.rejoueSchnell) depuis
 //  netz_zwilling_verlauf. Le moteur porte les TROIS lignes « -- lot T17 » (_verantwortung-motor.js : posées ici sur le corps en
 //  vigueur, ancres trouvées une fois) :

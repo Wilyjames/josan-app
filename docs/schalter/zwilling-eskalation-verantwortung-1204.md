@@ -1,8 +1,8 @@
 # Schalter `zwilling:eskalation_verantwortung_1204` — Verantwortliche Funktion je Ablauf (Stufe « Leitung » der Eskalation), Los T17
 
 04.12.2026, M10-A13 (Los T17, Branche `m10/a-t17-eskalation-1204`, Basis prod `ecb654f141` + Los G2 `m10/zw-eskalation-1204` @`70b43c430d`).
-Migration `20261204201400_netz_verantwortung.sql` (Bereich 20261204201400–20261204201490), Inverse
-`supabase/rollback/20261204201400_netz_verantwortung_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).
+Migration `20261204201320_netz_verantwortung.sql` (Nummer 20261204201320, Ersatz für 20261204201400 — Entscheidung M10 Nr. 16, von M3 beim GO zu bestätigen), Inverse
+`supabase/rollback/20261204201320_netz_verantwortung_inverse.sql` (nie automatisch). Standard AUS (Schlüssel fehlt).
 Schlüssel **Server und Client** (`read_from`); nur der Wert « an » schaltet ein, und nur zusammen mit `zwilling:eskalation_1204`
 (Los G2; der Zwilling bekommt die Verteilung nur über `verlauf.eskalation`) und `tagesbericht:netz`.
 
@@ -71,7 +71,7 @@ verantwortliche Funktion hat. **Solange die Zeilen fehlen** (`netz_verantwortung
 `lesen().motor` = false (die Karte sagt « Der Motor liest die verantwortliche Funktion noch nicht »), der Zwilling bekommt nichts —
 Zwilling und Motor weichen nie voneinander ab.
 
-## Server (20261204201400)
+## Server (20261204201320)
 - Tabellen `netz_eskalation_verantwortung` (ablauf_id, funktion_id | null, version, geaendert_am) und
   `netz_eskalation_verantwortung_versionen` (version, art anwenden | zurueck, ablauf_id, alt, neu, zurueck_auf, ergebnis, grund
   3–300, geaendert_am, geaendert_von) — RLS an, keine Policy, nur `service_role`; Klasse « system ».

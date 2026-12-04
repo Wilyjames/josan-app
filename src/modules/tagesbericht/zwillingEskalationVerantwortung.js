@@ -3,7 +3,7 @@
 //  Clé CLIENT ET SERVEUR `zwilling:eskalation_verantwortung_1204` (read_from) ; elle ne vaut qu'AVEC `zwilling:eskalation_1204`
 //  (lot G2) et `tagesbericht:netz`. Seule la valeur exacte « an » allume ; toute erreur = AUS.
 //  AUS : la carte n'est pas montée, rien n'est lu, rien n'est appelé — le Cockpit d'hier à l'octet.
-//  Le dépôt : 3 RPC (20261204201400) — netz_verantwortung_lesen, netz_verantwortung_anwenden (Übernehmen, versionné),
+//  Le dépôt : 3 RPC (20261204201320) — netz_verantwortung_lesen, netz_verantwortung_anwenden (Übernehmen, versionné),
 //  netz_verantwortung_zurueck (Zurücksetzen, nouvelle version). Le serveur est la garde (55000 / 42501 / 22023 / PT409).
 //  Fiche : docs/schalter/zwilling-eskalation-verantwortung-1204.md
 // ============================================================

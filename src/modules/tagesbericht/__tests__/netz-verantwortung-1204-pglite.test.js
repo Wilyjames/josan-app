@@ -1,5 +1,5 @@
 // ============================================================
-//  M10-A13 (04.12) — LOT T17 « LA FONCTION RESPONSABLE PAR ABLAUF » : LE SERVEUR (migration 20261204201400 ; clé
+//  M10-A13 (04.12) — LOT T17 « LA FONCTION RESPONSABLE PAR ABLAUF » : LE SERVEUR (migration 20261204201320 ; clé
 //  zwilling:eskalation_verantwortung_1204, avec zwilling:eskalation_1204). PGlite, toutes les migrations de l'arbre.
 //   ① AUS : 55000 d'abord (rien lu, rien écrit) ; netz_eskalation_ketten() = la réponse d'hier ; son prosrc sans la ligne
 //      « -- lot T17 » = le corps de 20261204100050 (md5)
@@ -21,8 +21,8 @@ const J = (x) => JSON.stringify(x);
 const G2 = "zwilling:eskalation_1204";
 const CLE = "zwilling:eskalation_verantwortung_1204";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
-const MIG = lies("supabase/migrations/20261204201400_netz_verantwortung.sql");
-const INV = lies("supabase/rollback/20261204201400_netz_verantwortung_inverse.sql");
+const MIG = lies("supabase/migrations/20261204201320_netz_verantwortung.sql");
+const INV = lies("supabase/rollback/20261204201320_netz_verantwortung_inverse.sql");
 const M50 = lies("supabase/migrations/20261204100050_netz_eskalation.sql");
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };

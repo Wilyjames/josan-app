@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261204201400_netz_verantwortung.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
+-- INVERSE de 20261204201320_netz_verantwortung.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que read_from["zwilling:eskalation_verantwortung_1204"] = "an".
 -- REFUSE (55000) aussi tant que netz_motor_ticken ou netz_motor_ausfuehren appellent encore netz_verantwortung_empfaenger (les
 --    trois lignes « -- lot T17 » du moteur) : retirer d'abord ces lignes (l'inverse de la migration qui les a posées), sinon le
@@ -12,12 +12,12 @@
 do $inv$
 begin
   if coalesce((select c.value ->> 'zwilling:eskalation_verantwortung_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
-    raise exception 'Inverse 20261204201400 refusé : zwilling:eskalation_verantwortung_1204 est an' using errcode = '55000';
+    raise exception 'Inverse 20261204201320 refusé : zwilling:eskalation_verantwortung_1204 est an' using errcode = '55000';
   end if;
   if exists (select 1 from pg_catalog.pg_proc p
               where p.oid in (to_regprocedure('public.netz_motor_ticken()'), to_regprocedure('public.netz_motor_ausfuehren(uuid,text)'))
                 and strpos(p.prosrc, 'netz_verantwortung_empfaenger(') > 0) then
-    raise exception 'Inverse 20261204201400 refusé : le moteur appelle encore netz_verantwortung_empfaenger (retirer d''abord ses lignes « lot T17 »)' using errcode = '55000';
+    raise exception 'Inverse 20261204201320 refusé : le moteur appelle encore netz_verantwortung_empfaenger (retirer d''abord ses lignes « lot T17 »)' using errcode = '55000';
   end if;
 end
 $inv$;

@@ -159,7 +159,7 @@ export function naechsteStufe(kette, palier) {
   return null;
 }
 /** M10 (04.12) lot T17 : la fonction responsable PAR ABLAUF (palier « Leitung » de l'escalade) — verlauf.eskalation["@verantwortung"]
- *  = { ablauf: funktion }, que netz_eskalation_ketten() (20261204201400 ⑤ = netz_verantwortung_marken) n'ajoute que sous la clé
+ *  = { ablauf: funktion }, que netz_eskalation_ketten() (20261204201320 ⑤ = netz_verantwortung_marken) n'ajoute que sous la clé
  *  zwilling:eskalation_verantwortung_1204 AN, le moteur ayant ses trois lignes. → Map ablauf → funktion ; ABSENT (ou vide) : null —
  *  le jumeau d'hier, à l'octet. */
 export function verantwortungVon(verlauf) {
@@ -169,7 +169,7 @@ export function verantwortungVon(verlauf) {
   for (const [k, v] of Object.entries(s)) if (typeof v === "string" && v) m.set(k, v);
   return m.size ? m : null;
 }
-/** M10 (04.12) lot T17 : QUI sonne au palier 3 d'une étape (netz_verantwortung_empfaenger, 20261204201400 ③) — null : comme hier (la
+/** M10 (04.12) lot T17 : QUI sonne au palier 3 d'une étape (netz_verantwortung_empfaenger, 20261204201320 ③) — null : comme hier (la
  *  leitung_funktion globale) ; "gf" : la Geschäftsführung (l'étape est portée par la fonction responsable elle-même) ; sinon
  *  l'id de la fonction responsable (son Träger du jour). */
 export function leitungZiel(vt, ablauf, funktion) {

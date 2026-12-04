@@ -1,7 +1,7 @@
 -- =============================================================================
--- 20261204201400 · ZWILLING — LA FONCTION RESPONSABLE PAR ABLAUF (palier « Leitung » de l'escalade)
+-- 20261204201320 · ZWILLING — LA FONCTION RESPONSABLE PAR ABLAUF (palier « Leitung » de l'escalade)
 -- (M10-A13, 04.12, lot T17 ; clé zwilling:eskalation_verantwortung_1204). BROUILLON — POSÉ PAR M3 SEULEMENT, après sa revue.
--- Plage 20261204201400–20261204201490. Prérequis : 20261204100050 (lot G2 : netz_eskalation_ketten(), netz_eskalation_schutz,
+-- Numéro 20261204201320 (remplace 20261204201400, minute 14 : décision M10 n° 16, à confirmer par M3 au GO). Prérequis : 20261204100050 (lot G2 : netz_eskalation_ketten(), netz_eskalation_schutz,
 -- netz_eskalation_an — LUS ; netz_eskalation_ketten() reçoit UNE ligne « -- lot T17 »), 20261201001100 (netz_motor_empfaenger,
 -- LU, jamais touché), 20261124210000 (tagesbericht_funktionen), 20261125270000 (tagesbericht_ablaeufe).
 --
@@ -40,7 +40,7 @@
 --  ⑥ RPC netz_verantwortung_lesen() / netz_verantwortung_anwenden(p_entwurf, p_grund, p_stand, p_ergebnis) /
 --     netz_verantwortung_zurueck(p_version, p_grund) : 55000 (clé AUS) d'abord, 42501 (pas la Leitung), Grund 3–300, PAS
 --     D'APPLICATION SANS SIMULATION (55000), forme FERMÉE, liste blanche (22023), PT409 (changé depuis), inchangé 22023.
--- 0 DELETE. SECURITY DEFINER, search_path ''. Inverse : supabase/rollback/20261204201400_netz_verantwortung_inverse.sql
+-- 0 DELETE. SECURITY DEFINER, search_path ''. Inverse : supabase/rollback/20261204201320_netz_verantwortung_inverse.sql
 -- (JAMAIS JOUÉ D'OFFICE). Bancs : src/modules/tagesbericht/__tests__/netz-verantwortung-1204-pglite.test.js,
 -- src/lib/zwilling/__tests__/zwilling-verantwortung-1204-gleich-pglite.test.js
 -- =============================================================================
