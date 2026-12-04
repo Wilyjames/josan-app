@@ -37,7 +37,7 @@ export async function lnMailLaden() {
   const [absender, einstellungen, versand, versandLn, eingang, verlauf, perioden] = await Promise.all([
     s.from("ln_mail_absender").select("id,adresse,testmail_status,testmail_am,testmail_fehler,abwesend,aktiv").order("adresse"),
     s.from("ln_mail_einstellungen").select("*"),
-    s.from("ln_mail_versand").select("id,projekt_key,periode_schluessel,periode_von,periode_bis,art,grund,absender,empfaenger_anzahl,status,fehler,angelegt_am,gesendet_am,versuche").order("id", { ascending: false }).limit(100),
+    s.from("ln_mail_versand").select("id,projekt_key,periode_schluessel,periode_von,periode_bis,art,grund,absender,empfaenger_anzahl,status,fehler,angelegt_am,gesendet_am,versuche,internet_message_id").order("id", { ascending: false }).limit(100),
     s.from("ln_mail_versand_ln").select("versand_id,dok_id,version,nummer").order("versand_id", { ascending: false }).limit(500),
     s.from("ln_mail_eingang").select("id,postfach,anhang_name,dok_id,nummern,via,status,empfangen_am,versand_id,absender_unbekannt").order("id", { ascending: false }).limit(100),
     s.from("ln_mail_einstellungen_verlauf").select("id,tabelle,schluessel,am").order("id", { ascending: false }).limit(30),

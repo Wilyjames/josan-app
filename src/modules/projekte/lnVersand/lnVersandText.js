@@ -18,3 +18,11 @@ export function versandTextFeld(text, an = versandTextAn()) {
   const t = String(text == null ? "" : text).trim();
   return an && t ? String(text) : undefined;
 }
+
+// M10-C5 D-C3-8 (réponse de la propriétaire) : l'onglet Verlauf montre l'adresse d'envoi et le message-id de chaque envoi.
+// Clé CLIENT `ln:versand_spur_1204`, AUS par défaut = l'écran d'hier à l'octet. Fiche : docs/schalter/ln-versand-spur-1204.md.
+export { versandSpur } from "./lnMailRegeln1204.js";
+export const VERSAND_SPUR_SCHALTER = "ln:versand_spur_1204";
+export function versandSpurAn() {
+  try { return schalterAn(VERSAND_SPUR_SCHALTER) === true; } catch { return false; }
+}

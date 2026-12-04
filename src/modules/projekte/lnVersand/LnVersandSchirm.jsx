@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
-import { versandTextAn, versandTextFeld } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
+import { versandTextAn, versandTextFeld, versandSpurAn, versandSpur } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
 import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
 import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
@@ -260,7 +260,7 @@ function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
 function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   const [grund, setGrund] = useState("");
   const [antwort, setAntwort] = useState(null);
-  const [text, setText] = useState(""); const textAn = versandTextAn();   // M10-C5 D-C3-9 : texte de CET envoi (AUS : jamais rendu, jamais transmis)
+  const [text, setText] = useState(""); const textAn = versandTextAn(); const spurAn = versandSpurAn();   // + D-C3-8 : adresse d'envoi et message-id (clé ln:versand_spur_1204, AUS)   // M10-C5 D-C3-9 : texte de CET envoi (AUS : jamais rendu, jamais transmis)
   const name = (k) => (buero.find((p) => String(p.id) === String(k)) || {}).titel || k;
   const lnsVon = (vid) => d.versandLn.filter((l) => l.versand_id === vid);
   const versand = d.versand.filter((v) => scope === "*" || v.projekt_key === scope);
@@ -315,6 +315,7 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
             <div className="lnv-haupt">
               <div>{name(v.projekt_key)} · {v.periode_von?.split("-").reverse().join(".")} – {v.periode_bis?.split("-").reverse().join(".")}</div>
               <small>{de(v.gesendet_am || v.angelegt_am)} · {tt(ART_TEXT[v.art] || v.art)} · {lns.length} LN · {v.empfaenger_anzahl} {tt("Empfänger")}{v.grund ? ` · ${v.grund}` : ""}{lns.some((l) => l.nummer) ? ` · ${lns.map((l) => l.nummer).filter(Boolean).join(", ")}` : ""}</small>
+              {spurAn && versandSpur(v) && <small className="lnv-spur" data-anker="ln-versand.spur">{versandSpur(v)}</small>}
             </div>
             <span className={`lnv-chip ${kl}`}>{tt(st)}{v.status === "fehler" && v.fehler ? ` ${v.fehler}` : ""}</span>
           </div>
