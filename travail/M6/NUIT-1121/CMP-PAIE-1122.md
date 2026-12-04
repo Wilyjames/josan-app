@@ -1177,3 +1177,9 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Front prod 01:57:32Z → 01:58:27Z. Carte read_from INCHANGÉE (1340 clés, md5 81f14a37390a).
 - cmp paie prod 9686091ea6→e379d421f4 IDENTIQUE, 35e5c3b641→e379d421f4 IDENTIQUE. 0 ligne d'erreur à +5 min.
 - NOUVELLE BASE PROD : e379d421f4. Clés zwilling:* toujours AUS.
+
+## 04.12 02:12–02:24Z — POSE M13 suite (m13/rouges-1203 @5d049364e5, base e379d421f4), front seul
+- Contenu : t44-i1 (BelegStellvertretend → klartextBreit), wortlaut-477 (clé stable des cloches tankbeleg-konto), 2 !important morts retirés, db-manifest fenêtre g6, bancs (fuseau, registre ⑤ +1 trg_13_fuelreq_beleg_teile).
+- Relu par M3 (diff src : 3 fichiers, +17/−10). Staging : cmp IDENTIQUE, smoke 0 erreur / 0 débordement.
+- Prod : carte INCHANGÉE (1340 clés, md5 81f14a37390a). cmp 9686091ea6→5d049364e5 et e379d421f4→5d049364e5 IDENTIQUE. 0 erreur à +5 min.
+- NOUVELLE BASE PROD : 5d049364e5.
