@@ -5,10 +5,10 @@
 //   · AUS   = avec 20261204200400, clé absente ;
 //   · AN    = avec 20261204200400, clé « an ».
 //  Scénario (un passage par jour, horloge des écritures recalée au minuit de Berlin du jour joué, comme le banc gleichlauf) :
-//   jour 0 : trois propositions « starten » (kalender:monatlich) au niveau 3 → le moteur démarre kette_t1, kette_vor, kette_offen
+//   jour 0 : quatre propositions « starten » (kalender:monatlich) au niveau 3 → le moteur démarre kette_t1, kette_vor, kette_offen, kette_nein
 //            (étape 1 suivie, herkunft « motor », aucun dossier dans state:ketten) ;
 //   après le jour 0 : « Schritt 1 erledigt melden » DÉCIDÉ (angenommen) pour kette_t1 et kette_vor ; pour kette_offen, un
-//            « melden » resté « offen » et un « verworfen » ;
+//            « melden » resté « offen » ; pour kette_nein, un « melden » « verworfen » ;
 //   après le jour 1 : « Schritt 2 erledigt melden » décidé pour kette_t1.
 //  Attendu :
 //   ① BASE (rouge d'hier) : aucun « melden » ne ferme rien — les étapes restent ouvertes, aucun relais, aucune fin ;
@@ -38,10 +38,12 @@ const ABLAEUFE = [
   ["kette_t1", "Kette T1", [{ nr: 1, funktion_id: "verwaltung", titel: "Vorbereiten", frist_werktage: 5 }, { nr: 2, funktion_id: "einsatzleitung", titel: "Abschliessen", frist_werktage: 5 }]],
   ["kette_vor", "Kette vorgeschlagen", [{ nr: 1, funktion_id: "verwaltung", titel: "Pruefen", frist_werktage: 5 }, { nr: 2, funktion_id: "verwaltung", titel: "Ablegen", frist_werktage: 5 }]],
   ["kette_offen", "Kette offen", [{ nr: 1, funktion_id: "verwaltung", titel: "Sichten", frist_werktage: 5 }, { nr: 2, funktion_id: "verwaltung", titel: "Ablegen", frist_werktage: 5 }]],
+  ["kette_nein", "Kette verworfen", [{ nr: 1, funktion_id: "verwaltung", titel: "Sichten", frist_werktage: 5 }, { nr: 2, funktion_id: "verwaltung", titel: "Ablegen", frist_werktage: 5 }]],
 ];
 const STUFEN = [["kette_t1", "starten", 3], ["kette_t1", "schliessen", 3], ["kette_t1", "weitergeben", 3],
   ["kette_vor", "starten", 3], ["kette_vor", "schliessen", 1], ["kette_vor", "weitergeben", 3],
-  ["kette_offen", "starten", 3], ["kette_offen", "schliessen", 3], ["kette_offen", "weitergeben", 3]];
+  ["kette_offen", "starten", 3], ["kette_offen", "schliessen", 3], ["kette_offen", "weitergeben", 3],
+  ["kette_nein", "starten", 3], ["kette_nein", "schliessen", 3], ["kette_nein", "weitergeben", 3]];
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
 const md5 = (x) => crypto.createHash("md5").update(JSON.stringify(x)).digest("hex");
 const ohneId = (x) => JSON.parse(JSON.stringify(x).replace(UUID, "<id>"));
@@ -111,7 +113,7 @@ async function welt({ mitT1, schalter = {} }) {
       await vorschlag("melden", "kette_t1", 1, "angenommen", M);
       await vorschlag("melden", "kette_vor", 1, "angenommen", M);
       await vorschlag("melden", "kette_offen", 1, "offen", M);
-      await vorschlag("melden", "kette_offen", 1, "verworfen", M);
+      await vorschlag("melden", "kette_nein", 1, "verworfen", M);   // une proposition par (tun, Ablauf, étape, Anlass) : index tagesbericht_netz_vorschlaege_einmal
     }
     if (i === 1) await vorschlag("melden", "kette_t1", 2, "angenommen", M);
   }
@@ -148,9 +150,9 @@ beforeAll(async () => {
 afterAll(async () => { await BASE?.db.close(); await AUS?.db.close(); await AN?.db.close(); });
 
 describe("T1 · ① le réseau d'hier (BASE) : un « melden » décidé ne ferme rien", () => {
-  it("le moteur a démarré les trois Abläufe (étape 1, herkunft motor, sans dossier)", () => {
+  it("le moteur a démarré les quatre Abläufe (étape 1, herkunft motor, sans dossier)", () => {
     expect(BASE.vorgaenge.filter((v) => v.nr === 1).map((v) => `${v.ablauf_id}:${v.herkunft}:${v.auf}`))
-      .toEqual(["kette_offen:motor:2026-11-02", "kette_t1:motor:2026-11-02", "kette_vor:motor:2026-11-02"]);
+      .toEqual(["kette_nein:motor:2026-11-02", "kette_offen:motor:2026-11-02", "kette_t1:motor:2026-11-02", "kette_vor:motor:2026-11-02"]);
     expect(BASE.ketten).toBe("[]");
   });
   it("ROUGE D'HIER : aucune fermeture, aucun relais, aucune étape 2, aucune fin", () => {
@@ -203,9 +205,9 @@ describe("T1 · ③ clé AN : « melden » ferme vraiment, la fin observée lanc
       .toEqual(["schliessen:1:vorgeschlagen:1:fakt_da"]);
     expect(AN.vorgaenge.filter((v) => v.ablauf_id === "kette_vor").map((v) => `${v.nr}:${v.stand}`)).toEqual(["1:offen"]);
   });
-  it("kette_offen : un « melden » offen ou verworfen ne ferme rien", () => {
-    expect(AN.echt.filter((x) => x.ablauf_id === "kette_offen" && ["schliessen", "weitergeben"].includes(x.aktion))).toEqual([]);
-    expect(AN.vorgaenge.filter((v) => v.ablauf_id === "kette_offen").map((v) => `${v.nr}:${v.stand}`)).toEqual(["1:offen"]);
+  it("kette_offen / kette_nein : un « melden » offen ou verworfen ne ferme rien", () => {
+    expect(AN.echt.filter((x) => ["kette_offen", "kette_nein"].includes(x.ablauf_id) && ["schliessen", "weitergeben"].includes(x.aktion))).toEqual([]);
+    expect(AN.vorgaenge.filter((v) => ["kette_offen", "kette_nein"].includes(v.ablauf_id)).map((v) => `${v.ablauf_id}:${v.nr}:${v.stand}`)).toEqual(["kette_nein:1:offen", "kette_offen:1:offen"]);
   });
   it("netz_schritt_ende_meldungen ne rend que les « melden » DÉCIDÉS d'étapes ouvertes nées du moteur", async () => {
     const m = (await AN.E1("select public.netz_schritt_ende_meldungen() r")).r;
