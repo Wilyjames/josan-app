@@ -2878,6 +2878,10 @@
     "20261204200150": [
       "funktion:tagesbericht_netz_ereignisse_material()",
       "koerper:tagesbericht_netz_ereignisse_material()"
+    ],
+    "20261204201300": [
+      "funktion:tagesbericht_netz_ereignisse_fuehrerschein()",
+      "koerper:tagesbericht_netz_ereignisse_fuehrerschein()"
     ]
   },
   "jamais": {

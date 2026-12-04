@@ -2692,6 +2692,16 @@
    "fiche": "docs/schalter/material-bestand-niedrig-server-1204.md",
    "migration": "20261204200140_material_bestand_niedrig_server.sql",
    "bemerkung": "04.12 (M10, lot T4b) : AUS = material_bestand_ticken {lauf: aus} ; MaterialWaechter émet et retire « Mindestbestand unterschritten » comme hier. AN (et waechter_uhr.aktiv) = le job horaire material-bestand mène cette famille (mêmes ids que le navigateur, porteur du jour de material_logistik sinon dispo:material, retrait sans DELETE, garde 1064) et MaterialWaechter ne l'émet ni ne la retire plus ; fait Netz material:bestand_niedrig (20261204200150) → S102 → Ablauf materialbestellung (niveau 1)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fuehrerschein_d2_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fuehrerschein-d2-1204.md",
+   "migration": "20261204201300_netz_d2_fuehrerschein.sql",
+   "bemerkung": "04.12 (M10, lot T15) : AUS (clé absente) = tagesbericht_netz_ereignisse_fuehrerschein rend [] avant toute lecture, la fonction edge n'appelle pas le groupe, le lien S103 est absent du catalogue. AN (avec les accroches d'une ligne dans netz-vorschlaege et netzVerbindungen, demandées à l'intégration) = fait Netz fuehrerschein:laeuft_ab (maId.AAAAMMJJ, J-30..J+30, carte _fz_fs_karte) → S103 → Ablauf fuehrerschein_kontrolle (niveau 1, après le « Ja » de la Leitung). Jumeau serveur de S54, qui reste au navigateur."
   }
  ]
 }
