@@ -27,7 +27,7 @@
 //   · Rien ne s'écrit : `geplantZeile` rend une LIGNE de texte que l'écran propose ; Erledigt n'est jamais touché.
 // ============================================================
 import { kwVon } from "./logic.js";
-import { aufgabeZurEntscheidung as aufgabeGestern } from "../../lib/entscheidungen.js"; import { einmalAufgabeZu } from "../../lib/zwilling/signalEinmal.js"; import { schalterAn as einmalKarteAn } from "../../lib/schalterKarte.js"; const aufgabeZurEntscheidung = einmalAufgabeZu(aufgabeGestern, einmalKarteAn);   // lot T3-bis (M40-T3B, 04.12) : sous netz:signal_einmal_kanaele_1204, la règle (3) reconnaît aussi l'Aufgabe de la TodoEcke qui dit le MÊME fait (id commun, objet identifiant seulement : décision M10 n° 76) ; AUS = la fonction d'hier, même réponse — même ligne, aucune ligne décalée
+import { aufgabeZurEntscheidung } from "../../lib/entscheidungen.js";
 
 /** LISTE FERMÉE (P3) — les codes de règle de la paie (src/lib/entscheidungen.js). Jumelle de
  *  public.tagesbericht_vorrat_lohn_regeln() (20261125210000). Même ordre, mêmes caractères. */

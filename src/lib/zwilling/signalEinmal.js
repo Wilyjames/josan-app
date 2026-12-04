@@ -329,7 +329,7 @@ export function signalEinmalAnbringen(repo, an) {
 //     `x.key || x.baustelle` y mettent un nom quand l'id manque : refusé) ;
 //   · `kanalStand` : ce que chaque canal accroché sait de l'état, pour `gemeinsamerStand` (un canal non lu → null :
 //     jamais « erledigt » conclu sans lui) ;
-//   · `einmalAufgabeZu` : l'accroche du Tagesbericht (une ligne dans tagesbericht/vorrat.js) — la réserve de la KW
+//   · `einmalVorratZu` : l'accroche du Tagesbericht (une ligne dans tagesbericht/components/WochenVorrat.jsx) — la réserve de la KW
 //     reconnaît l'Aufgabe de la TodoEcke qui dit LE MÊME fait, au lieu de proposer une seconde tâche ;
 //   · `einmalKanalMarkieren` : l'accroche générique proposée aux modules des autres postes (arbitrage M3) — une
 //     liste d'un canal, chaque entrée portant `signalEinmal` (id commun), les doublons du même fait repliés.
@@ -402,7 +402,7 @@ export function einmalAufgabe(todos, id) {
 }
 
 /**
- * L'ACCROCHE DU TAGESBERICHT (une ligne dans tagesbericht/vorrat.js, qui y rebaptise `aufgabeZurEntscheidung`).
+ * La règle (3) du Tagesbericht, étendue (utilisée par `einmalVorratZu`, l'accroche posée ; vorrat.js n'est pas touché).
  * `alt` = aufgabeZurEntscheidung (lib/entscheidungen.js : refTabelle « entscheidungen », refId = id du fait), `an` = le
  * lecteur de la carte. Rend une fonction de MÊME contrat `(todos, id) → tâche | null` :
  *   · d'abord la réponse d'hier ; si elle trouve une tâche, c'est elle, telle quelle ;
@@ -422,6 +422,41 @@ export function einmalAufgabeZu(alt, an) {
     const regel = sid.split(":")[0];
     const kennung = kanalKennung("tagesbericht", { regel, id: sid });
     return (kennung && einmalAufgabe(todos, kennung)) || gestern;
+  };
+}
+
+/**
+ * L'ACCROCHE DU TAGESBERICHT, posée (une ligne, sur la ligne d'import de tagesbericht/components/WochenVorrat.jsx, qui y
+ * rebaptise `wochenvorrat` ; vorrat.js reste PUR et garde ses deux imports, banc vorrat ⑧). `alt` = wochenvorrat (vorrat.js),
+ * `an` = le lecteur de la carte. Rend une fonction de MÊME contrat :
+ *   · clé AUS (ou lecteur absent / en erreur), Aufgaben non lues (`todos` pas un tableau) : la réserve d'hier, MÊME objet ;
+ *   · clé AN : chaque fait SANS Aufgabe par la voie d'hier (règle (3) : refTabelle « entscheidungen », refId = id du fait)
+ *     reçoit l'Aufgabe de la TodoEcke qui dit le MÊME fait (`einmalAufgabeZu`, objet identifiant seulement), sous la forme
+ *     courte de vorrat.js ({ id, status, besitzerRolle }) → la ligne dit « Aufgabe läuft » et n'offre plus « Als Aufgabe ».
+ *     Copie : rien n'est modifié en place ; aucun fait ajouté ni retiré, aucun compte changé.
+ */
+export function einmalVorratZu(alt, an) {
+  if (typeof alt !== "function") return alt;
+  const finden = einmalAufgabeZu(() => null, an);
+  return function wochenvorrat(p) {
+    const r = alt(p);
+    const todos = p && typeof p === "object" ? p.todos : null;
+    if (!kanaeleAn(an) || !Array.isArray(todos) || !r || !Array.isArray(r.funktionen)) return r;
+    let neu = false;
+    const funktionen = r.funktionen.map((f) => {
+      const themen = (f.themen || []).map((th) => {
+        const faelle = (th.faelle || []).map((fall) => {
+          if (!fall || fall.aufgabe || fall.nichtGemessen) return fall;
+          const t = finden(todos, fall.id);
+          if (!t) return fall;
+          neu = true;
+          return { ...fall, aufgabe: { id: t.id || null, status: text(t.status) || null, besitzerRolle: text(t.besitzerRolle) || null } };
+        });
+        return { ...th, faelle };
+      });
+      return { ...f, themen };
+    });
+    return neu ? { ...r, funktionen } : r;
   };
 }
 

@@ -3,8 +3,8 @@
 //  Ce que le lot touche, rejoué en entier sous chaque forme d'AUS, et son empreinte md5 comparée à celle prise sur la
 //  base m10/a-t3-1204 @710b83d430 AVANT tout changement (fixtures/signal-einmal-kanaele-1204-aus.json ; `git diff`
 //  vide au moment de la prise) :
-//   · le canal Tagesbericht : la réserve de la KW (vorrat.js `wochenvorrat`, pur) ET le rendu réel du bloc
-//     « Wochenvorrat » (WochenVorrat.jsx, react-dom/server), avec des Aufgaben de la TodoEcke qui disent le même fait
+//   · le canal Tagesbericht : la réserve de la KW (vorrat.js `wochenvorrat`, pur, inchangé) ET le rendu réel du bloc
+//     « Wochenvorrat » (WochenVorrat.jsx, react-dom/server ; c'est lui qui porte l'accroche), avec des Aufgaben de la TodoEcke qui disent le même fait
 //     (vorschlagKey auto:beleg|anfrage|re) — c'est elles que la clé AN rapproche ;
 //   · la détection d'arrivée de la Glocke (notifications/ankunft.js `neueAnkuenfte`) sur une suite de listes, clé T3
 //     éteinte (la liste d'hier, sans `signalEinmal`).

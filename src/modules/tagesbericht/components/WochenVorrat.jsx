@@ -27,7 +27,7 @@ import { useKoordination } from "../../koordination/hooks.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de liste native
 import { useVorrat } from "../hooks.js";
 import { demoAktiv } from "../repository.js";
-import { wochenvorrat, geplantZeile, uebernahmeTage } from "../vorrat.js";
+import { wochenvorrat as vorratGestern, geplantZeile, uebernahmeTage } from "../vorrat.js"; import { einmalVorratZu } from "../../../lib/zwilling/signalEinmal.js"; import { schalterAn as einmalKarteAn } from "../../../lib/schalterKarte.js"; const wochenvorrat = einmalVorratZu(vorratGestern, einmalKarteAn);   // lot T3-bis (M40-T3B, 04.12) : sous netz:signal_einmal_kanaele_1204, un fait déjà repris dans la TodoEcke (id commun, objet identifiant seulement : décision M10 n° 76) dit « Aufgabe läuft » au lieu d'offrir une seconde tâche ; AUS = la réserve d'hier, même objet — même ligne, aucune ligne décalée
 import { themenAmTag } from "../logic.js";
 import { demoVorratWelt, DEMO_VORRAT_PROFIL } from "../vorratDemo.js";
 

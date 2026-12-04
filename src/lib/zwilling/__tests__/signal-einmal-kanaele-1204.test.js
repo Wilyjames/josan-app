@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import {
   SIGNAL_EINMAL_KANAELE_SCHALTER, SIGNAL_EINMAL_SCHALTER, einmalFalten, todoKennung, kanalKennung, kanalStand, gemeinsamerStand,
-  einmalAufgabe, einmalAufgabeZu, einmalKanalMarkieren, einmalOhneAufgabe,
+  einmalAufgabe, einmalAufgabeZu, einmalKanalMarkieren, einmalOhneAufgabe, einmalVorratZu,
 } from "../signalEinmal.js";
 import { neueAnkuenfte } from "../../../modules/notifications/ankunft.js";
 import { aufgabeZurEntscheidung } from "../../entscheidungen.js";
@@ -193,5 +193,31 @@ describe("NETZ · T3-bis ⑥ les accroches proposées (arbitrage M3) : Postfach 
     expect(einmalOhneAufgabe(v, [{ vorschlagKey: "auto:anfrage:anf-2", refId: "anf-2" }], AN)).toEqual([v[0], v[2], v[3]]);
     expect(einmalOhneAufgabe(v, [], AN)).toBe(v);
     expect(einmalOhneAufgabe(v, null, AN)).toBe(v);
+  });
+});
+
+describe("NETZ · T3-bis ⑦ l'accroche posée du Tagesbericht (einmalVorratZu, WochenVorrat.jsx)", () => {
+  const fall = (id, extra = {}) => ({ id, regel: id.split(":")[0], text: "x", anzahl: 1, nichtGemessen: false, aufgabe: null, ...extra });
+  const R = { zustand: "ok", anzahl: 4, funktionen: [{ funktion_id: "tank", themen: [{ thema_id: "t", faelle: [
+    fall("beleg_fehlt:anf-t3b-0001"), fall("beleg_fehlt:anf-t3b-0004"), fall("beleg_fehlt:anf-t3b-0003", { aufgabe: { id: "alt", status: "offen", besitzerRolle: null } }),
+    fall("beleg_fehlt:gesamt", { nichtGemessen: true, anzahl: null })] }] }] };
+  const alt = () => R;
+  it("AUS (toutes formes) ou Aufgaben non lues : la réserve d'hier, même objet", () => {
+    for (const an of AUS_LESER) expect(einmalVorratZu(alt, an)({ todos: TODOS })).toBe(R);
+    expect(einmalVorratZu(alt, AN)({ todos: null })).toBe(R);
+    expect(einmalVorratZu(alt, AN)({ todos: [] })).toBe(R);
+    expect(einmalVorratZu(null, AN)).toBeNull();
+  });
+  it("AN : le fait repris reçoit l'Aufgabe de la TodoEcke (forme courte) ; la voie d'hier, le nom, nicht gemessen : intacts ; rien en place", () => {
+    const vorher = JSON.stringify(R);
+    const r = einmalVorratZu(alt, AN)({ todos: TODOS });
+    expect(r).not.toBe(R);
+    const f = r.funktionen[0].themen[0].faelle;
+    expect(f[0].aufgabe).toEqual({ id: "todo-t3b-1", status: "in_arbeit", besitzerRolle: "kraftstoff" });
+    expect(f[1]).toBe(R.funktionen[0].themen[0].faelle[1]);
+    expect(f[2]).toBe(R.funktionen[0].themen[0].faelle[2]);
+    expect(f[3]).toBe(R.funktionen[0].themen[0].faelle[3]);
+    expect(r.anzahl).toBe(R.anzahl);
+    expect(JSON.stringify(R)).toBe(vorher);
   });
 });
