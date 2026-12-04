@@ -195,7 +195,10 @@ function backend({ zeilen, maxRows = 1000 }) {
   const S = { PRAEFIX_MAX: 20000 };
   S.getPraefix = new Function("supabase", "mitStatus", "SUPABASE_SPEICHER", "return async function getPraefix(praefix) {" + methode + "\n};")(supabase, (e) => e, S);
   S.getBereich = async () => ({ zeilen: [], abgeschnitten: false, gelesen: 0, letzter: null });
-  new Function("supabase", "mitStatus", "SUPABASE_SPEICHER", block)(supabase, (e) => e, S);
+  // M13 (03.12) : la fin du fichier porte aussi le branchement du compteur anonyme des refus (016386a208,
+  // `fehlerZaehlerSenderSetzen(...)`, une liaison IMPORTÉE par supabase.js) : le bac à sable la reçoit comme les trois
+  // autres, sinon le bloc jette ReferenceError avant d'avoir posé getPraefixAlle. Le branchement n'est pas l'objet du banc.
+  new Function("supabase", "mitStatus", "SUPABASE_SPEICHER", "fehlerZaehlerSenderSetzen", block)(supabase, (e) => e, S, () => {});
   return { S, anfragen };
 }
 
