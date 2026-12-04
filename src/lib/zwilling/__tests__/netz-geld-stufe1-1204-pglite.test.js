@@ -4,7 +4,8 @@
 //  maximum. Le Netz propose, un humain décide. »).
 //  Monde : toutes les migrations + _netz-volumen.js (500 dossiers suivis, 13 Abläufe, 3 mois, mode réel) + le modèle prod
 //  (fixture du 28.11, 275 éléments) ; les modèles du volume classés dans l'Einstufung (ablauf_10 « geld », rechnung_pruefen
-//  « kunde », les autres « frei »). DONNÉES INVENTÉES, aucune personne, aucune donnée de paie.
+//  « kunde » — T0-bis (04.12) : kunde n'est PAS plafonné, il prouve que « kunde » suit la règle d'hier —, les autres « frei »).
+//  DONNÉES INVENTÉES, aucune personne, aucune donnée de paie.
 //  La BASE (hier) = l'inverse joué dans une transaction annulée.
 //   ① AUS : niveaux du catalogue (275 éléments + signaux de l'Einstufung, × 4 actions) et un passage du moteur au volume =
 //      la base, AVANT et APRÈS les décisions du 02.12 (md5) ; « aus », « AN », « true » = AUS ; prosrc sans « -- lot T0 » = hier
@@ -41,7 +42,7 @@ const HIER = {
 const SIG = { netz_motor_stufe: "public.netz_motor_stufe(text,text,integer,text,boolean)", netz_zwilling_verlauf: "public.netz_zwilling_verlauf(integer)" };
 const NEU = ["netz_geld_stufe1_an()", "netz_geld_stufe1_tx()", "netz_geld_stufe1_klasse(text,integer,text)", "netz_geld_stufe1_verlauf(text)"];
 const AKT = ["starten", "schliessen", "weitergeben", "erinnern"];
-const GELD = ["geld", "kunde"];
+const GELD = ["geld"];   // T0-bis (décision M10 du 04.12) : « kunde » hors plafond — seules la paie (par étape, T14) et l'argent restent ≤ 1
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
 const PSCHRITTE = (a) => a.schritte.map((s, i) => ({ nr: s.nr ?? i + 1, funktion_id: s.funktion_id ?? s[0], titel: s.titel ?? s[1], frist_werktage: 1 }));
 /** le catalogue : chaque Ablauf du modèle prod et chacune de ses étapes (275) */
@@ -49,7 +50,7 @@ const ELEMENTE = PROD.flatMap((a) => [{ a: a.id, n: null, s: null }, ...PSCHRITT
 const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
   "netz:stufen_1201": "an", "netz:zwilling_verlauf_1201": "an", "netz:echtbetrieb_freigabe": "an", "netz:steuerung_1201": "an",
   "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" };
-const VOL_GELD = ["ablauf_10", "rechnung_pruefen"];
+const VOL_GELD = ["ablauf_10"];   // T0-bis : rechnung_pruefen (« kunde ») n'est plus de l'argent
 const notiere = (z) => { console.log(z); if (process.env.NETZ_PERF_MESSUNG) fs.appendFileSync(process.env.NETZ_PERF_MESSUNG, z + "\n"); };
 
 let db; let vol;
@@ -259,18 +260,21 @@ describe("② AN : l'argent ≤ 1, le reste à l'identique", () => {
     expect(freiAn.length).toBeGreaterThan(0);
     expect(J(freiAn)).toBe(J(freiAus));
     expect(freiAn.filter((x) => x.a != null).every((x) => x.r.stufe === 3 && x.r.darf_3 === true)).toBe(true);   // le catalogue frei : 3 (un signal frei du volume porte une ligne de niveau 2 : inchangée, ci-dessus)
-    for (const k of ["neu", "plan", "person", "signatur", "irreversibel", "extra"]) {
+    for (const k of ["neu", "plan", "person", "signatur", "irreversibel", "extra", "kunde"]) {
       const [g1, g0] = gruppe((x) => x.r.schutz === k && !geldVon(x));
       expect(J(g1), k).toBe(J(g0));
     }
     expect(an.some((x) => x.r.schutz === "plan" && x.r.stufe === 3)).toBe(true);   // plan n'est pas de l'argent : reste à 3
+    // T0-bis : « kunde » sans sujet geld reste à 3 sous AN (rechnung_pruefen du volume, classé kunde, et le catalogue prod)
+    expect(an.some((x) => x.r.schutz === "kunde" && !geldVon(x) && x.r.stufe === 3)).toBe(true);
+    expect(an.filter((x) => x.a === "rechnung_pruefen").every((x, i, l) => l.length > 0 && x.r.stufe === 3)).toBe(true);
   });
   it("sans la décision « tous les Abläufe » (echt_alles AUS) : l'argent ≤ 1 aussi ; AN = AUS à l'octet (il l'était déjà)", () => {
     expect(md5(J(anOhneAlles))).toBe(md5(J(ausOhneAlles)));
     expect(anOhneAlles.filter((x) => geldVon(x)).every((x) => x.r.stufe <= 1 && x.r.darf_3 !== true)).toBe(true);
     expect(anOhneAlles.filter((x) => x.r.schutz === "paie").every((x) => x.r.stufe === 0)).toBe(true);   // la paie : 0 hors décision (règle d'hier)
   });
-  it("la liste du catalogue qui passe de 3 à 1 (Abläufe et étapes, signaux) ; fahrzeug#6, mietmaterial#2–6 en sont", () => {
+  it("la liste du catalogue qui passe de 3 à 1 (Abläufe et étapes, signaux) ; fahrzeug#6, mietmaterial#2–6 en sont (mietmaterial#5 : le juge dit kunde, l'Einstufung dit geld), nachtrag (kunde seul) non", () => {
     const aus = A.nach.aus.stufen;
     const runter = new Map();
     for (const [i, x] of an.entries()) {
@@ -281,12 +285,18 @@ describe("② AN : l'argent ≤ 1, le reste à l'identique", () => {
       }
     }
     const liste = [...runter.values()];
-    for (const e of ["fahrzeug#6", "mietmaterial#2", "mietmaterial#3", "mietmaterial#4", "mietmaterial#5", "mietmaterial#6"]) expect(runter.has(e), e).toBe(true);
+    if (process.env.NETZ_GELD_LISTE) fs.writeFileSync(process.env.NETZ_GELD_LISTE, J(liste.map(({ el, schutz, quelle }) => ({ el, schutz, quelle }))));
+    for (const e of ["fahrzeug#6", "mietmaterial#2", "mietmaterial#3", "mietmaterial#4", "mietmaterial#6"]) expect(runter.has(e), e).toBe(true);
+    // T0-bis : mietmaterial#5 « Mietrechnung in Lexoffice zuordnen » — le juge dit kunde (hors plafond), mais l'Einstufung
+    // (000480, relecture M3) la classe geld : elle reste ≤ 1, par l'Einstufung. nachtrag : kunde partout (juge, Ablauf,
+    // étapes, Einstufung) et aucun sujet geld — sort de la liste.
+    expect(runter.get("mietmaterial#5")).toMatchObject({ schutz: "kunde", quelle: "Einstufung" });
+    for (const e of ["Ablauf nachtrag", ...Array.from({ length: 7 }, (_, i) => `nachtrag#${i + 1}`), "signal ende:nachtrag"]) expect(runter.has(e), e).toBe(false);
+    expect(liste.some((x) => x.schutz === "kunde" && x.quelle === "juge")).toBe(false);
     expect(liste.every((x) => x.aktionen.length === 4)).toBe(true);   // les 4 actions, partout
     const abl = liste.filter((x) => x.el.startsWith("Ablauf ")); const sch = liste.filter((x) => /#\d+$/.test(x.el)); const sig = liste.filter((x) => x.el.startsWith("signal "));
     notiere(`[geld-stufe1] ② 3 → 1 : ${liste.length} éléments (${abl.length} Abläufe, ${sch.length} étapes, ${sig.length} signaux)`);
     notiere(`[geld-stufe1] ② LISTE ${J(liste.map(({ el, schutz, quelle }) => ({ el, schutz, quelle })))}`);
-    if (process.env.NETZ_GELD_LISTE) fs.writeFileSync(process.env.NETZ_GELD_LISTE, J(liste.map(({ el, schutz, quelle }) => ({ el, schutz, quelle }))));
     // pour la fiche (question) : les étapes d'un Ablauf d'argent qui ne sont pas de l'argent elles-mêmes, restées à 3 sous AN
     const geldAbl = new Set(abl.map((x) => x.el.slice(7)));
     const bleiben = [...new Set(an.filter((x) => x.s == null && x.n != null && geldAbl.has(x.a) && x.r.stufe === 3).map((x) => `${name(x)} ${x.r.schutz || "frei"}`))];
@@ -394,7 +404,8 @@ describe("⑤ le jumeau suit (verlauf.geld_stufe1, l'état de la clé recopié d
     expect(typeof v, String(v).slice(0, 200)).toBe("object");
     expect(v.geld_stufe1.an).toBe(true);
     expect(new Set(v.geld_stufe1.geld)).toEqual(GELD_SUBJ);
-    expect(v.geld_stufe1.geld).toEqual(expect.arrayContaining(["schritt:fahrzeug#2", "ablauf:mietmaterial", "ablauf:ablauf_10", "ablauf:rechnung_pruefen"]));
+    expect(v.geld_stufe1.geld).toEqual(expect.arrayContaining(["schritt:fahrzeug#2", "schritt:mietmaterial#2", "ablauf:ablauf_10"]));
+    expect(v.geld_stufe1.geld).not.toContain("ablauf:rechnung_pruefen");   // T0-bis : kunde hors plafond
     expect(v0).not.toHaveProperty("geld_stufe1");
     expect(v.stand).toBe(v0.stand);
     expect(Object.keys(v0).sort()).toEqual(Object.keys(v).filter((k) => k !== "geld_stufe1").sort());

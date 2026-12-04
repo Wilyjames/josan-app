@@ -19,8 +19,8 @@
 //     suivie au niveau 1 (proposée) et AUCUN autre garde-fou ne plafonne ;
 //     « plan » (Wochenplan, Plansperre, KW) et les autres garde-fous : 1 au plus ;
 //     M10 (04.12) lot T0 : sous la clé serveur netz:geld_stufe1_1204 (verlauf.geld_stufe1, recopié de netz_zwilling_verlauf,
-//     20261204200000), l'ARGENT ≤ 1 — garde-fou « geld » / « kunde », ou un sujet (Ablauf, étape, signal) classé geld / kunde par
-//     l'Einstufung (verlauf.geld_stufe1.geld) —, que la décision « tous les Abläufe » soit en vigueur ou non ; absent : le jumeau d'hier ;
+//     20261204200000), l'ARGENT ≤ 1 — garde-fou « geld », ou un sujet (Ablauf, étape, signal) classé geld par
+//     l'Einstufung (verlauf.geld_stufe1.geld) — « kunde » hors plafond (T0-bis) —, que la décision « tous les Abläufe » soit en vigueur ou non ; absent : le jumeau d'hier ;
 //   · 0 = rien ; 1 = vorgeschlagen (un humain confirme) ; 2 = wartet (Einspruch possible pendant einspruch_stunden) ;
 //     3 = exécuté au passage ; « nein » d'un humain sur une FERMETURE : l'étape reste ouverte (motor-3, ci-dessous) ;
 //   · testmodus (R2) : tout geste naît « simuliert » (même au niveau 1 : il compte comme fait) ; une fermeture simulée
@@ -131,7 +131,7 @@ export function werteVon(roh) {
 export const allesFrei = (verlauf) => !!(verlauf && istObj(verlauf.schalter) && verlauf.schalter.alles === true);
 
 /** M10 (04.12) lot T0 : la clé serveur netz:geld_stufe1_1204 — verlauf.geld_stufe1 { an: true, geld: ["ablauf:…", "schritt:…#n",
- *  "signal:…"] }, que netz_zwilling_verlauf ne rend que sous la clé AN (20261204200000 ⑥). → Set des sujets classés geld / kunde
+ *  "signal:…"] }, que netz_zwilling_verlauf ne rend que sous la clé AN (20261204200000 ⑥). → Set des sujets classés geld
  *  par l'Einstufung (vide possible), ou null : ABSENT = le jumeau d'hier, à l'octet. Mémorisé par verlauf (stufeVon est appelé
  *  à chaque geste). */
 const GELD_MEMO = new WeakMap();
@@ -143,11 +143,11 @@ export function geldStufe1Von(verlauf) {
   GELD_MEMO.set(verlauf, r);
   return r;
 }
-/** M10 (04.12) lot T0 : le geste touche-t-il l'argent ? (netz_motor_stufe de 20261204200000 : le juge rend geld / kunde, OU un
- *  sujet est classé geld / kunde par l'Einstufung) — la paie garde sa règle. */
+/** M10 (04.12) lot T0 : le geste touche-t-il l'argent ? (netz_motor_stufe de 20261204200000 : le juge rend geld, OU un
+ *  sujet est classé geld par l'Einstufung ; « kunde » hors plafond, T0-bis 04.12) — la paie garde sa règle. */
 export function geldGeste(geld, schutz, ablauf, nr, signal) {
   if (!geld || schutz === "paie") return false;
-  return schutz === "geld" || schutz === "kunde" || (ablauf != null && geld.has(`ablauf:${ablauf}`))
+  return schutz === "geld" || (ablauf != null && geld.has(`ablauf:${ablauf}`))
     || (ablauf != null && nr != null && geld.has(`schritt:${ablauf}#${nr}`)) || (signal != null && geld.has(`signal:${signal}`));
 }
 

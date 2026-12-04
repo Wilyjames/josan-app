@@ -16,10 +16,11 @@
 --   catalogue et d'un passage du moteur au volume = la base).
 --
 -- L'ARGENT (sous la clé AN) : un geste (Ablauf, étape, signal) dont
---   · le juge (netz_motor_schutz) rend « geld » ou « kunde » — Rechnung, Mahnung, Angebot, Zahlung d'un client sont de
---     l'argent pour la propriétaire (la garde du lot R, netz_reglage_schutz, traite déjà « kunde » ainsi) ; OU
+--   · le juge (netz_motor_schutz) rend « geld » ; OU
 --   · l'Einstufung (netz_schutz_klassen, empreinte vivante : le cache de 000480, clé netz:schutz_erweitert_1202 AN) classe
---     l'Ablauf, l'étape ou le signal « geld » ou « kunde ». Pourquoi : netz_schutz_klasse_von rend le plus strict des
+--     l'Ablauf, l'étape ou le signal « geld ».
+--   « kunde » N'EST PAS plafonné (T0-bis, décision M10 du 04.12, déléguée par la propriétaire : seules la paie — par étape,
+--     lot T14 — et l'argent « geld » restent ≤ 1 ; un sujet « kunde » suit la règle d'hier). Pourquoi l'Einstufung : netz_schutz_klasse_von rend le plus strict des
 --     sujets dans l'ordre paie > plan > person > signatur > kunde > geld ; tant que tous plafonnaient à 1, l'ordre ne
 --     comptait pas ; depuis 000520 il compte : une étape classée « geld » dans un Ablauf « plan » (fahrzeug#2
 --     « Autoversicherung prüfen ») était rendue « plan » et montait à 3. Sous la clé, un sujet d'argent suffit.
@@ -34,7 +35,7 @@
 --     < 2 → « vorgeschlagen ») ; une proposition ouverte reste ouverte (netz_vorschlaege_folgen lit netz_motor_stufe :
 --     < 3 → « bleibt ») ; le départ ⓔ du moteur exige ≥ 2. Aucune de ces fonctions n'est redéfinie : elles suivent le juge.
 --   ⑥ netz_zwilling_verlauf (corps de 20261204100000 + une ligne « -- lot T0 ») : sous la clé AN seulement, la réponse
---     porte geld_stufe1 = { an: true, geld: [« art:élément » classés geld / kunde par l'Einstufung] } (un signal porteur
+--     porte geld_stufe1 = { an: true, geld: [« art:élément » classés geld par l'Einstufung] } (un signal porteur
 --     d'uuid pseudonymisé comme vorschlaege.quelle) ; le jumeau (reglerSimulation.stufeVon) applique le même plafond.
 --     AUS : la réponse d'hier (aucune clé ajoutée) ; « stand » inchangé dans les deux cas.
 --   NEUVES : netz_geld_stufe1_an(), netz_geld_stufe1_tx() (la clé lue une fois par instruction, cache local comme
@@ -90,7 +91,7 @@ $$;
 revoke all on function public.netz_geld_stufe1_tx() from public, anon, authenticated;
 grant execute on function public.netz_geld_stufe1_tx() to service_role;
 
--- ③ un sujet du geste (Ablauf, étape, signal) classé geld / kunde par l'Einstufung, empreinte vivante (le cache de
+-- ③ un sujet du geste (Ablauf, étape, signal) classé geld par l'Einstufung (kunde : non, T0-bis), empreinte vivante (le cache de
 --    l'instruction de 000480 : une clé périmée y est vide, donc jamais de l'argent — elle est « neu », ≤ 1) -------------------
 create or replace function public.netz_geld_stufe1_klasse(p_ablauf text, p_nr int, p_signal text)
 returns boolean
@@ -101,10 +102,10 @@ set search_path = ''
 as $$
 begin
   perform public.netz_schutz_cache(true);   -- déjà chargé par le juge dans l'instruction : aucune lecture de plus
-  return (p_ablauf is not null and coalesce(current_setting('josan.nsk_' || md5('ablauf:' || p_ablauf), true), '') in ('geld', 'kunde'))
+  return (p_ablauf is not null and coalesce(current_setting('josan.nsk_' || md5('ablauf:' || p_ablauf), true), '') = 'geld')
       or (p_ablauf is not null and p_nr is not null
-          and coalesce(current_setting('josan.nsk_' || md5('schritt:' || p_ablauf || '#' || p_nr::text), true), '') in ('geld', 'kunde'))
-      or (p_signal is not null and coalesce(current_setting('josan.nsk_' || md5('signal:' || p_signal), true), '') in ('geld', 'kunde'));
+          and coalesce(current_setting('josan.nsk_' || md5('schritt:' || p_ablauf || '#' || p_nr::text), true), '') = 'geld')
+      or (p_signal is not null and coalesce(current_setting('josan.nsk_' || md5('signal:' || p_signal), true), '') = 'geld');
 end;
 $$;
 revoke all on function public.netz_geld_stufe1_klasse(text, int, text) from public, anon, authenticated;
@@ -131,7 +132,7 @@ begin
     select jsonb_agg(k.art || ':' || case when k.art = 'signal' and k.element ~ '[0-9A-Fa-f]{8}' then public.netz_zwilling_pseudo(k.element, p_salz) else k.element end
                      order by k.art, k.element)
       from public.netz_schutz_klassen k
-     where coalesce(current_setting('josan.nsk_' || md5(k.art || ':' || k.element), true), '') in ('geld', 'kunde')), '[]'::jsonb)));
+     where coalesce(current_setting('josan.nsk_' || md5(k.art || ':' || k.element), true), '') = 'geld'), '[]'::jsonb)));
 end;
 $$;
 revoke all on function public.netz_geld_stufe1_verlauf(text) from public, anon, authenticated;
@@ -155,7 +156,7 @@ declare
   v_standard boolean := false;   -- M9 (02.12) netz-echt-anwenden (F2) : niveau tiré du défaut global (hier : —)
   v_cache text := public.netz_schutz_cache(false);   -- M9 (02.12) netz-schutz-erweitert : read_from lu une fois par instruction (hier : —)
   v_alles boolean;   -- M9 (02.12) netz-echt-alles : la décision « tous les Abläufe » en vigueur, lue (cache de la transaction) pour un geste sous garde-fou seulement (hier : —)
-  v_geld boolean;   -- lot T0 (04.12) netz:geld_stufe1_1204 : le geste touche l'argent (geld / kunde) — calculé sous la clé AN seulement (hier : —)
+  v_geld boolean;   -- lot T0 (04.12) netz:geld_stufe1_1204 : le geste touche l'argent (geld) — calculé sous la clé AN seulement (hier : —)
 begin
   select bool_or(s.stufe = 0) into v_null from public.netz_motor_stufen s
    where s.aktion in (p_aktion, 'alle')
@@ -193,7 +194,7 @@ begin
     v_st := least(v_st, 1);
   end if;
   if v_schutz is distinct from 'paie' and public.netz_geld_stufe1_tx() then   -- lot T0 (04.12) : décision de la propriétaire « Argent ≤ niveau 1 », clé netz:geld_stufe1_1204 AN seulement ; la paie garde sa règle ci-dessus (hier : —)
-    v_geld := coalesce(v_schutz in ('geld', 'kunde'), false) or (left(v_cache, 1) = 't' and public.netz_geld_stufe1_klasse(p_ablauf, p_nr, p_signal));   -- lot T0 : le juge rend geld / kunde, OU l'Einstufung (empreinte vivante) classe l'Ablauf, l'étape ou le signal geld / kunde
+    v_geld := coalesce(v_schutz = 'geld', false) or (left(v_cache, 1) = 't' and public.netz_geld_stufe1_klasse(p_ablauf, p_nr, p_signal));   -- lot T0 : le juge rend geld, OU l'Einstufung (empreinte vivante) classe l'Ablauf, l'étape ou le signal geld (kunde hors plafond, T0-bis)
     if v_geld then v_st := least(v_st, 1); end if;   -- lot T0 : ≤ 1, que netz:echt_alles_1202 soit en vigueur ou non
   end if;   -- lot T0
   if v_standard and v_st > 1 and not (left(v_cache, 1) = 't' and v_schutz is null) and not coalesce(v_alles, false) then   -- M9 (02.12) netz-echt-anwenden (F2, décision M3) : le défaut 3 de la décision ne vaut QUE pour un geste darf_3 (clé netz:schutz_erweitert_1202 AN, classé « frei », aucun mot §7) ; tout autre — non classé (« neu »), clé AUS — reste à 1, la paie à 0 (hier : —)

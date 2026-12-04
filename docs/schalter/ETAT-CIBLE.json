@@ -2605,6 +2605,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:geld_stufe1_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-geld-stufe1-1204.md",
+   "migration": "20261204200000_netz_geld_stufe1.sql",
+   "bemerkung": "04.12 (M10, lot T0, décision de la propriétaire « Argent ≤ niveau 1 ») : AUS (clé absente) = netz_motor_stufe / netz_zwilling_verlauf rendent ce qu'ils rendaient hier (corps à l'octet + lignes « -- lot T0 » qui ne s'ouvrent que sous la clé) ; sous netz:echt_alles_1202 la classe « geld » monte à 3 comme hier. AN = une geste (Ablauf, étape, signal) que le juge (netz_motor_schutz) ou l'Einstufung (netz_schutz_klassen, empreinte valide) dit « geld » est plafonnée à 1 : le moteur propose, la Leitung décide. T0-bis (décision M10 04.12, déléguée par la propriétaire) : « kunde » n'est PAS plafonné. Lohn garde sa règle ; « neu » ≤ 1. Inverse : rend les corps d'hier. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,
