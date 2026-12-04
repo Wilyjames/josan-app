@@ -7,6 +7,8 @@
 //      clé absente : aucune carte
 //   ② CPU ×4 (CDP Emulation.setCPUThrottlingRate 4) : le clic « Simulieren » — aucune tâche de la page ≥ 100 ms (longtask), la
 //      même exigence que le lot R ; la durée du clic au résultat (mesure, rapportée)
+//   ③ porte visuelle (04.12) : sous la carte des clés de PROD, 390 / 1280 × clair / sombre, la carte (fermée, simulée, Einstufung
+//      « frei ») a AU PLUS 2 graisses, la case à cocher est sur la ligne de son libellé, aucun débordement en 390
 //  Mesures : console et, avec SCHRITT_BILDER=<dossier>, captures PNG + schritt-messung.txt. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -80,6 +82,17 @@ const messen = (page) => page.evaluate(() => {
   return { scroll: d.scrollWidth - d.clientWidth, klein };
 });
 
+/** Les graisses CALCULÉES des éléments de la carte qui portent du texte (porte visuelle : au plus 2). */
+const graisses = (page) => page.evaluate(() => {
+  const g = new Set();
+  for (const el of document.querySelectorAll("[data-anker='tagesbericht.netz.steuerung.schritt'], [data-anker='tagesbericht.netz.steuerung.schritt'] *")) {
+    if (!el.getClientRects().length) continue;
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) g.add(getComputedStyle(el).fontWeight);
+  }
+  return [...g].sort();
+});
+const karte = (page, datei) => (BILDER ? page.locator("[data-anker='tagesbericht.netz.steuerung.schritt']").screenshot({ path: path.join(BILDER, datei) }) : null);
+
 describe("NETZ · Schritt steuern — Chromium, volume réel", () => {
   it("① 390 / 1280 × clair / sombre : fermée, ouverte, simulée — sans débordement, cibles ≥ 44 px, 0 écriture ; AUS : pas de carte", async () => {
     const probleme = [];
@@ -88,6 +101,7 @@ describe("NETZ · Schritt steuern — Chromium, volume réel", () => {
       const { page, fehler } = await seite({ breite, dark });
       const zu = await messen(page);
       if (zu.scroll > 0 || zu.klein.length) probleme.push(`${name} fermée : ${J(zu)}`);
+      await karte(page, `karte-${breite}-${dark ? "dunkel" : "hell"}-zu.png`);
       if (BILDER) await page.screenshot({ path: path.join(BILDER, `schritt-${breite}-${dark ? "dunkel" : "hell"}-zu.png`), fullPage: true });
       await entwurf(page);
       const auf = await messen(page);
@@ -96,6 +110,9 @@ describe("NETZ · Schritt steuern — Chromium, volume réel", () => {
       await page.waitForSelector("[data-anker='tagesbericht.netz.steuerung.schritt.ergebnis']", { timeout: 300000 });
       const erg = await messen(page);
       if (erg.scroll > 0 || erg.klein.length) probleme.push(`${name} résultat : ${J(erg)}`);
+      const gw = await graisses(page);
+      if (gw.length > 2) probleme.push(`${name} graisses : ${J(gw)}`);
+      await karte(page, `karte-${breite}-${dark ? "dunkel" : "hell"}-ergebnis.png`);
       const rufe = await page.evaluate(() => window.__rufe.map((r) => r[0]));
       expect(rufe.filter((r) => r !== "netz_schritt_steuerung_lesen"), name).toEqual(["netz_schritt_steuerung_pruefen"]);
       expect(await page.isEnabled("[data-schritt-geste='uebernehmen']"), name).toBe(true);
@@ -123,6 +140,38 @@ describe("NETZ · Schritt steuern — Chromium, volume réel", () => {
       + `(${m.lang.map((e) => e.dauer.toFixed(0)).join(", ") || "aucune"}) ; ≈ ${dauer - Math.round(m.klick)} ms du clic au résultat (borne haute, attente comprise)`);
     expect(maxLang).toBeLessThan(100);
     await page.close();
+  }, 900000);
+});
+
+describe("NETZ · Schritt steuern — porte visuelle (clés de prod)", () => {
+  it("③ Einstufung « frei » : case et libellé sur une ligne, ≤ 2 graisses, aucun débordement en 390", async () => {
+    const probleme = [];
+    for (const breite of [390, 1280]) for (const dark of [false, true]) {
+      const name = `${breite}px ${dark ? "dunkel" : "hell"}`;
+      const { page, fehler } = await seite({ breite, dark });
+      await page.click("[data-anker='tagesbericht.netz.steuerung.schritt'] > .tb-ablauf-aktion button");
+      await page.waitForSelector("[data-schritt-feld='grund']");
+      await waehle(page, "schritt-ablauf", await page.evaluate(() => window.__ablauf));
+      await page.click("[data-schritt-art='einstufung']");
+      await waehle(page, "schritt-nr", "1");
+      await waehle(page, "schritt-kategorie", "frei");
+      await page.waitForSelector("[data-schritt-feld='bestaetigt']");
+      const linie = await page.evaluate(() => {
+        const c = document.querySelector("[data-schritt-feld='bestaetigt']").getBoundingClientRect();
+        const t = document.querySelector("[data-schritt-feld='bestaetigt']").closest("label").querySelector("span").getBoundingClientRect();
+        const m = c.top + c.height / 2;
+        return { gleich: m >= t.top && m <= t.bottom, links: c.right <= t.left };
+      });
+      if (!linie.gleich || !linie.links) probleme.push(`${name} case : ${J(linie)}`);
+      const m = await messen(page);
+      if (m.scroll > 0) probleme.push(`${name} débordement : ${m.scroll}`);
+      const gw = await graisses(page);
+      if (gw.length > 2) probleme.push(`${name} graisses : ${J(gw)}`);
+      await karte(page, `karte-${breite}-${dark ? "dunkel" : "hell"}-einstufung.png`);
+      expect(fehler, name).toEqual([]);
+      await page.close();
+    }
+    expect(probleme).toEqual([]);
   }, 900000);
 });
 const J = (x) => JSON.stringify(x);
