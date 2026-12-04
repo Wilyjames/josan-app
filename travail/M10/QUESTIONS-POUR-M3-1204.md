@@ -28,3 +28,8 @@ Cockpit en lecture remplace « Mein Teil des Netzes » ; textes d'état validés
 13. La Höchstlast (0–50 par jour) ne freine pas le moteur (aucun corps moteur redéfini). Le moteur doit-il la respecter ? Il faudrait alors un lot qui redéfinit le moteur.
 14. Brancher `kapazitaet` dans les scénarios de WasWaereKarte (mehrKomplett, ausfallKomplett, ereignisKomplett) : hors « 1 import + 1 montage » de NetzCockpit.jsx — accord pour que A1 le fasse ?
 15. Absences réelles, « Kann nicht » et comptes inactifs (données de personnes) ne sont pas lus par la simulation : faut-il les lire ?
+
+## T17 — responsable d'escalade (A13, m10/a-t17-eskalation-1204 @78e0c249ff ; rapport A/t17-eskalation.md)
+16. NUMÉRO : 20261204201400 tombe à la minute 14 (règle %15 ∈ {0,1,14}). Merci d'attribuer un numéro de remplacement (A1 renumérote migration + inverse à l'intégration).
+17. La liste blanche n'est pas rejugée à la lecture par le moteur (coût) : accepté ?
+18. `audit_probe → qm` accepté seulement si le juge classe `audit_probe` « frei » : voulu ?

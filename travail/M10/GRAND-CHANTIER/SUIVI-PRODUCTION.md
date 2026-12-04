@@ -36,7 +36,7 @@ L, R, QV-2, S, P, S-2, P-2, F1…F1-quater, G3 (lus/allumés selon ETAT). Branch
 | A10 T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 LIVRÉ 14:3xZ (vert UTC+Berlin, build 140 ; l.355 NetzCockpit à amender par A1 avant pause_fragt ; rapport A/t11.md) | 201100–201190 | netz:cockpit_alle_1204, netz:pause_fragt_1204 |
 | A11 T12 fusion Q-F | m10/a-t12-1204 | 201200–201290 | zwilling:kette_fusion_1204 |
 | A12 T15 règles serveur | m10/a-t15-1204 | 201300–201390 | fuhrpark:fuehrerschein_d2_1204 |
-| A13 T17 escalade par Ablauf | m10/a-t17-eskalation-1204 | 201400–201490 | — |
+| A13 T17 escalade par Ablauf | m10/a-t17-eskalation-1204 @78e0c249ff LIVRÉ (vert UTC+Berlin, build 140 ; migration 201400 = minute 14 interdite → renuméroter ; 3 lignes moteur à poser par A1) | 201400–201490 | — |
 | A14 T6b canal + heures calmes | m10/a-t6b-1204 | 200800–200890 | netz:signal_kanal_1204 (+ cron netz-signal-digest pour M3) |
 | A15 relecture A + B | rapport GRAND-CHANTIER/A/relecture.md | — | — |
 Chemin : chaque lot fini → relecture A15 → intégration 5 (A1) → M3.
