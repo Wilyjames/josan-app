@@ -83,6 +83,9 @@ existieren (erst « Zurücksetzen »); entfernt die 16 Funktionen; die Tabelle b
 - `src/modules/tagesbericht/__tests__/schritt-steuerung-1204.test.jsx` — Entwurf, Rejeu, Karte (0 Lesung zugeklappt,
   Simulieren schreibt nicht, Übernehmen 1 Aufruf, Verwerfen 0, Ablehnung in Worten).
 - `src/modules/tagesbericht/__tests__/schritt-steuerung-1204-browser.test.js` — Chromium 390 / 1280 × hell / dunkel (zu, offen,
-  simuliert: kein Überlauf, Ziele ≥ 44 px, nur `pruefen` gerufen), AUS: keine Karte; CPU × 4: keine Aufgabe ≥ 100 ms beim « Simulieren ».
+  simuliert: kein Überlauf, Ziele ≥ 44 px, nur `pruefen` gerufen), AUS: keine Karte; CPU × 4: keine Aufgabe ≥ 100 ms beim « Simulieren » ;
+  Sichtprüfung (04.12) unter den Prod-Schaltern (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf):
+  höchstens 2 Schriftstärken in der Karte, Kontrollkästchen auf der Zeile seiner Beschriftung, kein Überlauf in 390.
+  Stile nur in der Komponente (`.tb-schritt`, mit der Karte gerendert, also nur unter dem Schalter); gemeinsames CSS unberührt.
 - `src/modules/tagesbericht/__tests__/schritt-steuerung-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basis ecb654f141), AN: die
   Karte nach den Blöcken von gestern, ohne sie das Bild von gestern.
