@@ -610,7 +610,7 @@ export default function LnPostfach({
         {d.ausgabeAusserKategorie &&
           <p className="lnp-hinweis" data-anker="ln-postfach.ausser-kategorie">
             {tt("Eine vom System erzeugte Fassung gehört nicht zu den Leistungsnachweisen. Es gilt nur die Vorlage im Original.")}</p>}
-        {a && (
+        </details>{/* M13 (revue train 17) : la tâche ouverte et « Priorität ändern » restent VISIBLES, hors de « Details » */}{a && (
           <div className="lnp-aufgabe" data-anker="ln-postfach.aufgabe">
             <span className={"wchip " + (a.prioritaet.stufe === "hoch" ? "red" : a.prioritaet.stufe === "normal" ? "amber" : "slate")}>
               {tt(PRIO_WORT[a.prioritaet.stufe])}
@@ -651,7 +651,7 @@ export default function LnPostfach({
                 </div>
               </div>)}
           </div>)}
-        </details>{aktZeile(<>
+        {aktZeile(<>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.oeffnen"
             disabled={!d.dokumentId}
             title={d.dokumentId ? tt("Den Leistungsnachweis öffnen")

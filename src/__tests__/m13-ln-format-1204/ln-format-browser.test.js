@@ -285,11 +285,13 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
             sichtbar: [...akt.querySelectorAll("button")].filter((b) => b.checkVisibility()).map(knopf),   // checkVisibility : le contenu d'un <details> fermé n'est pas visible
             kern: kern ? [...kern.querySelectorAll(".wchip")].filter((c) => c.getClientRects().length).length : -1,
             emoji: /[🦺👷🗂✍]/u.test(z.textContent),
+            prio: [...z.querySelectorAll("[data-anker='ln-postfach.prio']")].map((b) => b.checkVisibility()),   // revue train 17 : la tâche ouverte reste visible, hors de « Details »
           };
         }),
       };
     });
     await ctx.close();
+    expect(r.karten.some((k) => k.prio.length), "le monde komm a une carte avec une tâche ouverte").toBe(true);
     if (process.env.M13_ZEUGE_SCHREIBEN) { writeFileSync(process.env.M13_ZEUGE_SCHREIBEN, JSON.stringify(r.karten.map(({ titel, akt, sonst }) => ({ titel, akt, sonst })), null, 1)); return; }
     const basis = JSON.parse(readFileSync(path.join(WURZEL, "src/__tests__/m13-ln-format-1204/fixtures/postfach-06114eb323.json"), "utf8"));
     expect(r.karten.map((k) => k.titel), "mêmes cartes, même ordre").toEqual(basis.map((k) => k.titel));
@@ -305,6 +307,7 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
       expect(k.kern, `${k.titel} : une rangée de puces essentielles`).toBeGreaterThan(0);
       expect(k.kern).toBeLessThanOrEqual(3);
       expect(k.emoji, `${k.titel} : emoji de source`).toBe(false);
+      expect(k.prio.every(Boolean), `${k.titel} : « Priorität ändern » visible sans déplier « Details »`).toBe(true);
     });
   }, 300000);
 
