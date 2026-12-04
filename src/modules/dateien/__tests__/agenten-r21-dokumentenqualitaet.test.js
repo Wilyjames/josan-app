@@ -32,6 +32,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { dubletten, qualitaet, vollstaendigkeit, DUBLETTE_WAHRSCHEINLICH } from "../qualitaet.js";
 
+// A12 juge le jour de BERLIN tel que l'appareil le lit (isoDay, lib/dates.js n°252 : le jour LOCAL, jamais UTC) ; l'appareil
+// réel est à Berlin. Le fuseau est épinglé au chargement, comme les autres bancs datés (M13, 03.12 : rouge en UTC).
+process.env.TZ = "Europe/Berlin";
+
 const QUAL_SRC = readFileSync(new URL("../qualitaet.js", import.meta.url), "utf8");
 const DATES_SRC = readFileSync(new URL("../../../lib/dates.js", import.meta.url), "utf8");
 

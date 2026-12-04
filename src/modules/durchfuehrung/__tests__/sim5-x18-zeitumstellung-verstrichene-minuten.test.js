@@ -33,6 +33,9 @@ import { minutenZahl, abrechnungFehler, vorschlagVon, MINUTEN_MAX,
   ABRECHNUNG_MINUTEN_UNGUELTIG } from "../../zeitbefund/abrechnung.js";
 import { minutenSeitBasis } from "../../../lib/dates.js";
 
+// Ce banc se dit lui-même « joué TZ=Europe/Berlin » (en-tête) : les nuits du changement d'heure n'existent qu'à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
+
 // La nuit d'octobre dure 25 h (03:00 → 02:00), celle de mars 23 h.
 const NUIT_LONGUE = "2026-10-24";   // le service commence le 24, finit le 25
 const JOUR_LONG = "2026-10-25";     // 1500 minutes

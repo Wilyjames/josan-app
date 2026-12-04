@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js";   // HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -201,7 +201,7 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
   const [zeilen, setZeilen] = useState(vorgegeben || []);
   const [fehler, setFehler] = useState(null);
   const [fl, setFl] = useState({ akteur: "", von: "", bis: "", mitarbeiter: "", abweichung: "" });
-  useEffect(() => { if (vorgegeben) return; protokollLesen().then(setZeilen).catch((e) => setFehler(String(e.message || e))); }, [vorgegeben]);
+  useEffect(() => { if (vorgegeben) return; protokollLesen().then(setZeilen).catch((e) => setFehler(klartextBreit(String(e.message || e)))); }, [vorgegeben]);   // t44-i1 (M13, 04.12) : jamais le message brut ; AUS = le texte d'hier, comme KraftstoffAnfrage.jsx:670
   const set = (k) => (e) => setFl((x) => ({ ...x, [k]: e.target.value }));
   const liste = kontrolleFiltern(zeilen, fl);
   const akteure = [...new Set(zeilen.map((z) => z.akteur))];

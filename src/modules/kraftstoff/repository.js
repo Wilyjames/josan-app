@@ -3578,7 +3578,7 @@ export async function ersetzenMitBetrag({ transaktionId, dateiId, sha256, marke,
     return out;
   });
   if (r.delta !== 0 && r.maId)
-    await melde({ an: "ma:" + r.maId, typ: "tankbeleg_korrektur", prioritaet: "info", titel: "Tankbeleg-Konto angepasst",
+    await melde({ id: kontoGlockeId(r.beleg.id, r.beleg.belegBetrag), an: "ma:" + r.maId, typ: "tankbeleg_korrektur", prioritaet: "info", titel: "Tankbeleg-Konto angepasst",
       text: `Tankbeleg im Auftrag ersetzt: ${euro(r.beleg.belegBetrag)} — Konto um ${euro(r.delta)} angepasst.`, ziel: { tab: "antr" } });
   return r;
 }
@@ -4019,9 +4019,16 @@ async function teileSchreiben(S, b, teile, ctx, { bearbeiter, rolle, schreibRech
   return { beleg: g.beleg, delta: g.delta, abschluss: null };
 }
 
-async function kontoGlocke(maId, delta, summe) {
+/** Wortlaut 477 ③ (M13, 04.12, décision M3) : la clé STABLE des cloches « Tankbeleg-Konto angepasst » — le Beleg et le
+ *  montant annoncé, en cents. Même Beleg, même montant = la même cloche (une réémission la remplace, notifications/
+ *  repository.js#sende) ; un autre montant = une cloche nouvelle. Sans Beleg : pas de clé inventée (l'id aléatoire reste). */
+export function kontoGlockeId(belegId, betrag) {
+  const ct = Math.round(Number(betrag) * 100);
+  return belegId && Number.isFinite(ct) ? `tankbeleg-konto:${belegId}:${ct}` : undefined;
+}
+async function kontoGlocke(maId, delta, summe, belegId) {
   if (delta !== 0 && maId)
-    await melde({ an: "ma:" + maId, typ: "tankbeleg_korrektur", prioritaet: "info", titel: "Tankbeleg-Konto angepasst",
+    await melde({ id: kontoGlockeId(belegId, summe), an: "ma:" + maId, typ: "tankbeleg_korrektur", prioritaet: "info", titel: "Tankbeleg-Konto angepasst",
       text: `Tankbelege jetzt ${euro(summe)} — Konto um ${euro(delta)} angepasst.`, ziel: { tab: "antr" } });
 }
 
@@ -4125,7 +4132,7 @@ Object.assign(kv, {
       titel: "Weiterer Tankbeleg eingereicht — bitte prüfen",
       text: `Teilbeleg ${euro(teil.betrag)} (freigegeben ${euro(freigegebenVon(alt))})` + (teil.ueberzogen ? ` — ${UEBERZOGEN_TEXT}` : "") + ".",
       ziel: { view: "fuel" } });
-    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag);
+    await kontoGlocke(maId, g.delta, g.beleg.belegBetrag, g.beleg.id);
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_eingereicht", akteur: akteur || "Mitarbeiter", ref: alt.id,
       dateien: teil.dateien, details: { mitarbeiter: maId || null, teil: g.beleg.teile.length, betrag: euro(teil.betrag),
         ocrVorschlag: teil.ocrBetrag == null ? null : euro(teil.ocrBetrag), ueberzogen: teil.ueberzogen || null, kontoKorrektur: g.delta ? euro(g.delta) : null } });
@@ -4154,7 +4161,7 @@ Object.assign(kv, {
     const r = await teileSchreiben(S, b, teile, { tx, maId, jetzt }, { bearbeiter, rolle, schreibRechte, notiz: `Teilbeleg geprüft: Belege ${euro(summeGezaehlt({ ...b, teile }))}` });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_geprueft", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
       vorher: t.status, nachher: "geprueft", details: { teil: teilId, betrag: euro(final), eingabe: euro(t.betrag), ocrUebernommen: !!ocrUebernommen, kontoKorrektur: r.delta ? euro(r.delta) : null } });
-    if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag);
+    if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag, r.beleg.id);
     return { belegId, teilId, betragGeprueft: final, summeGeprueft: summeGeprueft(r.beleg), korrektur: r.delta, abschluss: r.abschluss };
   },
 
@@ -4179,7 +4186,7 @@ Object.assign(kv, {
         titel: "Teilbeleg abgelehnt", text: ablehnungMeldungText(grund), ziel: { tab: "antr", bereich: "kraftstoff" } });
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_teil_abgelehnt", akteur: bearbeiter || "Kraftstoff", rolle: rolle || null, ref: belegId,
       vorher: t.status, nachher: "abgelehnt", grund: grund + " — " + String(kommentar).trim(), dateien: t.dateien, details: { teil: teilId, betrag: euro(t.betrag), kontoKorrektur: r.delta ? euro(r.delta) : null } });
-    if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag);
+    if (!r.abschluss) await kontoGlocke(maId, r.delta, r.beleg.belegBetrag, r.beleg.id);
     return { belegId, teilId, korrektur: r.delta, abschluss: r.abschluss };
   },
 

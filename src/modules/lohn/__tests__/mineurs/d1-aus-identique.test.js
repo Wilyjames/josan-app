@@ -10,6 +10,9 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { lohnMineureAlleSetzen, lohnMineurAn, LOHN_MINEURS } from "../../../../lib/lohnMineurs.js";
 import { d1AusEmpreinte } from "./_d1-aus-empreinte.js";
 
+// Les empreintes de référence de la base ont été prises en heure de Berlin (horloge figée au 26.10.2026, lendemain du changement d'heure). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin ; aucun calcul de paie touché).
+process.env.TZ = "Europe/Berlin";
+
 // Empreintes de la BASE (même fichier _d1-aus-empreinte.js, même horloge).
 const BASE = {
   teile: { chantier: "6750ce91056e6527cd8f18bb3325c26970b1b747170cd7d0d37821983b529e96", buero: "80a695eaf953025c1070098b72ceea373ec9099db5605f39832507ada86f10f6", absences: "09bce7bc136295220205e760dc12969bf968705d4bb8978fcb1e6c41d181361f", geld: "1a4d8f0fc855eb105fe6feb947cfeb57dc0ae42ba3c71090eaa2b2c6c5389cb9" },

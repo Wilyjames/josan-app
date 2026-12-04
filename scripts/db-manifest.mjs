@@ -158,8 +158,71 @@ export async function manifestLive(ref) {
   return { quelle: `live ${ref}`, migrationen: reg.map((x) => x.version), schema: ordnen(zeilen) };
 }
 
-// Écarts entre deux manifestes, moins les écarts acceptés (clé "section:k").
-export function vergleichen(a, b, akzeptiert = {}) {
+// ---------------------------------------------------------------------------
+// Fenêtre glissante g6 (cron g6-event-log-pflege, 20261104030600) : la prod
+// crée chaque jour les partitions event_log_YYYY_MM jusqu'au mois de Berlin
+// + 7. Les migrations n'en posent que jusqu'à 2027_06 (20260717000003). Une
+// partition au-delà de 2027_06, dans la fenêtre, présente d'un seul côté,
+// n'est PAS un écart si ses policies sont IDENTIQUES (mêmes noms, mêmes
+// valeurs) à celles de event_log_2027_06 du même manifeste. Policy différente,
+// policy manquante, ou mois hors fenêtre → écart, comme avant.
+// ---------------------------------------------------------------------------
+export const G6_LETZTE_MIGRIERTE = "2027_06";
+export const G6_VORLAUF_MONATE = 7;
+const G6_PARTITION = /^event_log_(\d{4})_(\d{2})$/;
+
+function berlinMonat(jetzt) {
+  const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit" }).formatToParts(jetzt);
+  const w = (typ) => Number(t.find((x) => x.type === typ).value);
+  return w("year") * 12 + (w("month") - 1);
+}
+
+// Vrai si event_log_<jjjj_mm> est dans la fenêtre g6 : après 2027_06 et au
+// plus tard au mois de Berlin (à l'instant « jetzt ») + 7.
+export function g6ImFenster(partition, jetzt = new Date()) {
+  const m = G6_PARTITION.exec(partition);
+  if (!m) return false;
+  const n = Number(m[1]) * 12 + (Number(m[2]) - 1);
+  const [ja, mo] = G6_LETZTE_MIGRIERTE.split("_").map(Number);
+  return n > ja * 12 + (mo - 1) && n <= berlinMonat(jetzt) + G6_VORLAUF_MONATE;
+}
+
+// Policies d'une partition : { nomDePolicy: valeur } dans un manifeste.
+function partitionPolicies(manifest, partition) {
+  const pol = manifest.schema.policy || {};
+  const aus = {};
+  for (const [k, v] of Object.entries(pol)) if (k.startsWith(`${partition}.`)) aus[k.slice(partition.length + 1)] = v;
+  return aus;
+}
+
+// Écarts de policy expliqués par la fenêtre g6 : rend l'ensemble des clés
+// « policy:event_log_AAAA_MM.nom » à ne pas compter, et les écarts à ajouter
+// (policy manquante par rapport à 2027_06).
+function g6Fenster(a, b, jetzt) {
+  const erklaert = new Set();
+  const fehlend = [];
+  const vorlage = `event_log_${G6_LETZTE_MIGRIERTE}`;
+  for (const [hier, dort] of [[a, b], [b, a]]) {
+    const partitionen = new Set(Object.keys(hier.schema.policy || {}).map((k) => k.split(".")[0]));
+    const muster = partitionPolicies(hier, vorlage);
+    if (!Object.keys(muster).length) continue;
+    for (const p of partitionen) {
+      if (!g6ImFenster(p, jetzt) || Object.keys(partitionPolicies(dort, p)).length) continue;
+      const eigene = partitionPolicies(hier, p);
+      for (const [name, v] of Object.entries(eigene)) if (muster[name] === v) erklaert.add(`policy:${p}.${name}`);
+      for (const name of Object.keys(muster)) {
+        if (name in eigene) continue;
+        fehlend.push({ id: `policy:${p}.${name}`, [hier.quelle]: null, [dort.quelle]: null, g6: `policy de ${vorlage} absente de ${p}` });
+      }
+    }
+  }
+  return { erklaert, fehlend };
+}
+
+// Écarts entre deux manifestes, moins les écarts acceptés (clé "section:k")
+// et moins les partitions de la fenêtre g6 conformes à 2027_06.
+export function vergleichen(a, b, akzeptiert = {}, { jetzt = new Date() } = {}) {
+  const { erklaert, fehlend } = g6Fenster(a, b, jetzt);
   const diff = [];
   const sektionen = new Set([...Object.keys(a.schema), ...Object.keys(b.schema)]);
   for (const s of [...sektionen].sort()) {
@@ -168,10 +231,11 @@ export function vergleichen(a, b, akzeptiert = {}) {
     for (const k of [...new Set([...Object.keys(x), ...Object.keys(y)])].sort()) {
       if (x[k] === y[k]) continue;
       const id = `${s}:${k}`;
-      if (akzeptiert[id]) continue;
+      if (akzeptiert[id] || erklaert.has(id)) continue;
       diff.push({ id, [a.quelle]: x[k] ?? null, [b.quelle]: y[k] ?? null });
     }
   }
+  for (const f of fehlend) if (!akzeptiert[f.id]) diff.push(f);
   const nurA = a.migrationen.filter((v) => !b.migrationen.includes(v));
   const nurB = b.migrationen.filter((v) => !a.migrationen.includes(v));
   return { diff, migrationenNurIn: { [a.quelle]: nurA, [b.quelle]: nurB } };

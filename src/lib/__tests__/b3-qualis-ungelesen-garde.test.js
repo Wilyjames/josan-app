@@ -74,6 +74,10 @@ const ERLAUBT = {
   // `[...qualis, neu]` APRÈS `Array.isArray(qualis)` : c'est la porte elle-même.
   "lib/qualisStand.js": ["ecrivain-sans-lecture"],
   "modules/einsatzsteuerung/saat.js": ["ecrivain-sans-lecture"],
+  // M9 L5-v2 C40 (`nachreichenZiel`, 9a4bccc773) : `[...qualis, neu]` n'est atteint que si `q` a été trouvé DANS
+  // `qualis`, et `q` n'est cherché que si `Array.isArray(qualis)` ; une liste non lue (null) prend le chemin d'hier
+  // (`qualisDateiNachgereicht`, qui rend null) — « pas lu » ne devient jamais « lu ». (M13, 03.12)
+  "modules/ma-profil/nachweisStand.js": ["ecrivain-sans-lecture"],
   // `sammleDokumente` est un AGRÉGAT : chaque source est optionnelle, et une
   // source illisible est NOMMÉE par `_stand.fehlendeQuellen` (K0). Un `[]` y
   // veut dire « rien à lister », pas « registre lu et vide » — c'est la
