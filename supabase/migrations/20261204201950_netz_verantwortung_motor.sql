@@ -6,12 +6,12 @@
 -- posées sur les DERNIERS corps en vigueur dans l'ordre de pose, À L'OCTET :
 --   · netz_motor_ticken()            = corps de 20261204200400 (T1 : G2 + lignes « -- lot T1 ») + 2 lignes « -- lot T17 » (ⓕ, ⓖ) ;
 --   · netz_motor_ausfuehren(uuid,text) = corps de 20261202000400 + 1 ligne « -- lot T17 » ;
---   · netz_eskalation_ketten()       = corps de 20261204201900 (plafond G2, posé APRÈS 201320 : il partait de 100050 et retirait
---     la ligne T17) + la ligne « -- lot T17 » de 201320 (verantwortung_marken), au même endroit (après la boucle).
+--   · netz_eskalation_ketten()       = corps de 20261204201910 (A1b, G2 « juger une fois par Ablauf », sur 201900, posé APRÈS
+--     201320 : la chaîne 100050 → 201900 → 201910 retirait la ligne T17) + la ligne « -- lot T17 » de 201320
+--     (verantwortung_marken), au même endroit (après la boucle). RÉGÉNÉRÉ par M10-A16b (04.12) sur 201910 (hier : sur 201900).
 -- Rien d'autre ne change (vérifié par le générateur : toute ligne neuve porte « -- lot T17 »). Mêmes signatures, mêmes droits
 -- (create or replace garde les grant/revoke). Aucune table, aucune donnée, 0 DELETE.
--- Ordre de pose : APRÈS 20261204201320 (fonctions netz_verantwortung_*) et 20261204201900 (et 201910 s'il entre : ce fichier
--- doit alors être régénéré sur le corps de 201910). AUS (clé absente) : netz_verantwortung_empfaenger rend le destinataire d'hier,
+-- Ordre de pose : APRÈS 20261204201320 (fonctions netz_verantwortung_*), 20261204201900 et 20261204201910. AUS (clé absente) : netz_verantwortung_empfaenger rend le destinataire d'hier,
 -- netz_verantwortung_marken rend '{}' — le moteur et le verlauf d'hier, à l'octet (bancs T17 gleich/serveur).
 -- Inverse : supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql (refuse 55000 sous la clé AN ; rend les trois
 -- corps à l'octet) — à jouer AVANT l'inverse de 20261204201320.
@@ -689,7 +689,7 @@ begin
 end;
 $$;
 
--- netz_eskalation_ketten : corps EN VIGUEUR (20261204201900) À L'OCTET + lignes « -- lot T17 »
+-- netz_eskalation_ketten : corps EN VIGUEUR (20261204201910) À L'OCTET + lignes « -- lot T17 »
 create or replace function public.netz_eskalation_ketten()
 returns jsonb
 language plpgsql
@@ -702,6 +702,8 @@ declare
   v jsonb := '{}'::jsonb;
   v_k jsonb;
   v_ab text[] := '{}';   -- lot A1 : les Abläufe dont une chaîne avec vertretung / gf est jugée dans cette lecture (au plus netz_eskalation_deckel())
+  v_pa text;   -- lot A1b : l'Ablauf du dernier pré-test
+  v_pk text;   -- lot A1b : sa classe d'Ablauf (netz_schutz_klasse_von(Ablauf, null, null)) ; null = pas de pré-test, le juge par étape
 begin
   for r in
     select a.id ablauf_id, (s ->> 'nr')::int nr, coalesce(ks.kette, ka.kette) kette
@@ -725,6 +727,23 @@ begin
         continue when v_k is null;   -- lot A1
       end if;   -- lot A1
     end if;   -- lot A1
+    if exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then   -- lot A1b : JUGER UNE FOIS PAR ABLAUF (décision M10 n° 50) — la partie « Ablauf » du juge, une fois par Ablauf
+      if r.ablauf_id is distinct from v_pa then   -- lot A1b : premier pas de cet Ablauf dans la lecture (lignes triées par Ablauf)
+        v_pa := r.ablauf_id;   -- lot A1b
+        v_pk := null;   -- lot A1b
+        if to_regprocedure('public.netz_schutz_klasse_von(text,integer,text)') is not null then   -- lot A1b : la même condition que le juge pour lire la classe
+          begin   -- lot A1b
+            v_pk := public.netz_schutz_klasse_von(r.ablauf_id, null, null);   -- lot A1b : la classe de l'Ablauf SEUL (sans étape)
+          exception when others then v_pk := null;   -- lot A1b : pas de réponse → le juge par étape, comme avant
+          end;   -- lot A1b
+        end if;   -- lot A1b
+      end if;   -- lot A1b
+      if v_pk is not null and v_pk <> 'frei' then   -- lot A1b : Ablauf non « frei » explicite → le juge refuse CHAQUE étape (son seul « null » exige la classe « frei » de l'étape, qui exige l'Ablauf « frei ») : le même retrait, sans l'appeler
+        v_k := (select jsonb_agg(x.e order by x.o) from jsonb_array_elements(v_k) with ordinality x(e, o)   -- lot A1b
+                 where x.e ->> 'palier' in ('erinnerung', 'leitung'));   -- lot A1b
+        continue when v_k is null;   -- lot A1b
+      end if;   -- lot A1b
+    end if;   -- lot A1b
     if exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then
       if public.netz_reglage_schutz(r.ablauf_id, r.nr) is not null then
         v_k := (select jsonb_agg(x.e order by x.o) from jsonb_array_elements(v_k) with ordinality x(e, o)

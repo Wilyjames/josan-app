@@ -1,7 +1,7 @@
 -- =============================================================================
 -- INVERSE de 20261204201950_netz_verantwortung_motor.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que read_from["zwilling:eskalation_verantwortung_1204"] = "an".
--- Rend À L'OCTET les corps d'avant : netz_eskalation_ketten() = 20261204201900, netz_motor_ausfuehren = 20261202000400,
+-- Rend À L'OCTET les corps d'avant : netz_eskalation_ketten() = 20261204201910, netz_motor_ausfuehren = 20261202000400,
 -- netz_motor_ticken = 20261204200400. À jouer AVANT l'inverse de 20261204201320 (qui l'exige). 0 DELETE.
 -- =============================================================================
 do $inv$
@@ -12,7 +12,7 @@ begin
 end
 $inv$;
 
--- netz_eskalation_ketten : rendu au corps de 20261204201900 À L'OCTET
+-- netz_eskalation_ketten : rendu au corps de 20261204201910 À L'OCTET
 create or replace function public.netz_eskalation_ketten()
 returns jsonb
 language plpgsql
@@ -25,6 +25,8 @@ declare
   v jsonb := '{}'::jsonb;
   v_k jsonb;
   v_ab text[] := '{}';   -- lot A1 : les Abläufe dont une chaîne avec vertretung / gf est jugée dans cette lecture (au plus netz_eskalation_deckel())
+  v_pa text;   -- lot A1b : l'Ablauf du dernier pré-test
+  v_pk text;   -- lot A1b : sa classe d'Ablauf (netz_schutz_klasse_von(Ablauf, null, null)) ; null = pas de pré-test, le juge par étape
 begin
   for r in
     select a.id ablauf_id, (s ->> 'nr')::int nr, coalesce(ks.kette, ka.kette) kette
@@ -48,6 +50,23 @@ begin
         continue when v_k is null;   -- lot A1
       end if;   -- lot A1
     end if;   -- lot A1
+    if exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then   -- lot A1b : JUGER UNE FOIS PAR ABLAUF (décision M10 n° 50) — la partie « Ablauf » du juge, une fois par Ablauf
+      if r.ablauf_id is distinct from v_pa then   -- lot A1b : premier pas de cet Ablauf dans la lecture (lignes triées par Ablauf)
+        v_pa := r.ablauf_id;   -- lot A1b
+        v_pk := null;   -- lot A1b
+        if to_regprocedure('public.netz_schutz_klasse_von(text,integer,text)') is not null then   -- lot A1b : la même condition que le juge pour lire la classe
+          begin   -- lot A1b
+            v_pk := public.netz_schutz_klasse_von(r.ablauf_id, null, null);   -- lot A1b : la classe de l'Ablauf SEUL (sans étape)
+          exception when others then v_pk := null;   -- lot A1b : pas de réponse → le juge par étape, comme avant
+          end;   -- lot A1b
+        end if;   -- lot A1b
+      end if;   -- lot A1b
+      if v_pk is not null and v_pk <> 'frei' then   -- lot A1b : Ablauf non « frei » explicite → le juge refuse CHAQUE étape (son seul « null » exige la classe « frei » de l'étape, qui exige l'Ablauf « frei ») : le même retrait, sans l'appeler
+        v_k := (select jsonb_agg(x.e order by x.o) from jsonb_array_elements(v_k) with ordinality x(e, o)   -- lot A1b
+                 where x.e ->> 'palier' in ('erinnerung', 'leitung'));   -- lot A1b
+        continue when v_k is null;   -- lot A1b
+      end if;   -- lot A1b
+    end if;   -- lot A1b
     if exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then
       if public.netz_reglage_schutz(r.ablauf_id, r.nr) is not null then
         v_k := (select jsonb_agg(x.e order by x.o) from jsonb_array_elements(v_k) with ordinality x(e, o)

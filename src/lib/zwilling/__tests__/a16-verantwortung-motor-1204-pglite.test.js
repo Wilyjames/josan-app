@@ -17,7 +17,7 @@ import { mitMotorZeilen, MOTOR_ZEILEN } from "./_verantwortung-motor.js";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const T1 = lies("supabase/migrations/20261204200400_netz_schritt_ende.sql");
 const P400 = lies("supabase/migrations/20261202000400_netz_perf_lauf.sql");
-const DECKEL = lies("supabase/migrations/20261204201900_netz_eskalation_deckel.sql");
+const DECKEL = lies(fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql")) ? "supabase/migrations/20261204201910_netz_eskalation_ablauf.sql" : "supabase/migrations/20261204201900_netz_eskalation_deckel.sql");   // M10-A16b (04.12) : le DERNIER corps de ketten avant 201950 = 201910 (A1b) s'il est là (hier : 201900)
 const T17 = lies("supabase/migrations/20261204201320_netz_verantwortung.sql");
 const MIG = lies("supabase/migrations/20261204201950_netz_verantwortung_motor.sql");
 const INV = lies("supabase/rollback/20261204201950_netz_verantwortung_motor_inverse.sql");
