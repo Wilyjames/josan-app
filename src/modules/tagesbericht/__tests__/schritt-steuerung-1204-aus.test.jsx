@@ -63,4 +63,16 @@ describe("NETZ · Steuerung eines Schritts — AUS : l'écran d'hier à l'octet 
     const ohneNetz = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "zwilling:steuerung_1201": "an", [SCHALTER]: "an" };
     for (const [k, p] of Object.entries(FAELLE)) expect(md5(ssr(ohneNetz, p)), k).toBe(soll[k]);
   });
+  it("AN (contre-épreuve) : la carte repliée apparaît APRÈS les blocs d'hier ; sans elle, l'écran d'hier à l'octet", () => {
+    const soll = JSON.parse(fs.readFileSync(path.join(process.cwd(), FIXTURE), "utf8")).ssr;
+    const KARTE_RE = /<div data-anker="tagesbericht\.netz\.steuerung\.schritt" data-schritt-steuerung="">[^]*?Schritt steuern<\/button><\/div><\/div>/;
+    for (const [k, p] of Object.entries(FAELLE)) {
+      const h = ssr({ ...KARTE, [SCHALTER]: "an" }, p);
+      if (k === "zu" || k === "offenLeer") { expect(md5(h), k).toBe(soll[k]); continue; }
+      expect(h, k).toMatch(KARTE_RE);
+      expect(h.indexOf("Schritt steuern"), k).toBeLessThan(h.indexOf("Grund der Änderung"));
+      if (k === "offenSchutz") expect(h.indexOf("data-schritt-steuerung"), k).toBeGreaterThan(h.lastIndexOf("Einstufung"));
+      expect(md5(h.replace(KARTE_RE, "")), k).toBe(soll[k]);
+    }
+  });
 });

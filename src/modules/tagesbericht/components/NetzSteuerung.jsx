@@ -21,6 +21,8 @@ import { simuliereEinstellung, simuliereEchtbetrieb } from "../../../lib/zwillin
 import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js";   // M10 (04.12) lot P « Steuerung schnell » : le jumeau rapide, par tranches — sous la clé zwilling:steuerung_tempo_1204 seulement (hier : sans)
 import { steuerungTempoAn, TEMPO_TEXT, prozent } from "../steuerungTempo.js";   // M10 (04.12) lot P (hier : sans)
 import { drucken } from "../netzBerichtDruck.js";   // M10 (04.12) lot P-2 (q4) : « Drucken » sorti dans un module (eslint react-refresh) — mêmes octets (hier : ici)
+import SchrittSteuerung from "./SchrittSteuerung.jsx";   // M10-A9 (04.12) lot t8 : « Schritt steuern » (clé zwilling:schritt_steuerung_1204) (hier : sans)
+import { schrittSteuerungAn } from "../schrittSteuerung.js";   // M10-A9 (04.12) lot t8 (hier : sans)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
   STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
@@ -320,6 +322,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                 </div>
               ))}
               {(schutzListe === undefined ? netzSchutzListeAn() : schutzListe === true) ? <><NetzSchutzEinstufung modelle={modelle} repo={einstufungRepo} startOffen={einstufungOffen === true} oeffnen={einstufungOeffnen} /><NetzSchutzListe modelle={modelle} repo={schutzRepo} /></> : null}{/* M9 (02.12) netz-schutz-erweitert : blocs repliés « Einstufung » et « Automatisch ohne Schutz » (clé client netz:schutz_liste_1202 ; hier : rien) */}
+              {schrittSteuerungAn() ? <SchrittSteuerung verlauf={verlauf} modelle={modelle} steuerungRepo={repo} neuLaden={laden} /> : null}{/* M10-A9 (04.12) lot t8 : carte repliée « Schritt steuern », après les blocs d'hier (hier : rien) */}
               <label className="tb-feld">
                 <span>{tt("Grund der Änderung (Pflicht)")}</span>
                 <input className="tb-feld-text" type="text" maxLength={GRUND_MAX} value={grund} data-steuerung-feld="grund" onChange={(ev) => setGrund(ev.target.value)} />

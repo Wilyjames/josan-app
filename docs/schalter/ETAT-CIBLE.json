@@ -2605,6 +2605,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:schritt_steuerung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-schritt-steuerung-1204.md",
+   "migration": "20261204201000_netz_schritt_steuerung.sql",
+   "bemerkung": "04.12 (M10-A9, lot t8, trou T8 du concept : Steuerung « Ablauf et étape » et « Einstufung ») : AUS (clé absente) = netz_schritt_steuerung_pruefen / _anwenden / _zurueck / _lesen répondent 55000 avant toute lecture, rien n'écrit ; aucune fonction existante redéfinie ; la Steuerung est celle d'hier (md5). AN = la Leitung (42501 sinon) change l'ordre de deux pas (liste blanche : pas « frei » seulement, places libres), la classe d'un Ablauf / pas (par netz_schutz_einstufen ; Lohn reste Lohn, Geld / Kunde ne descendent pas, ≤ 1), et, par la Steuerung existante, la condition de fin (schritt_ende) et le niveau de chaque geste du pas ; simulé (pruefen sans écriture + jumeau), versionné (netz_schritt_steuerung_versionen), Zurücksetzen en un clic, 0 DELETE. Inverse : refuse 55000 sous la clé ou tant qu'une version existe ; retire 14 fonctions, la table reste. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,
