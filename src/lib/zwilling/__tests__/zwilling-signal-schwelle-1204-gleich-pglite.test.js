@@ -242,7 +242,8 @@ describe("① clé AN : le jumeau (ancien ET rapide) retient les départs comme 
       });
     });
     it("le corps : 20261202000310 + les SEULES lignes « lot S-2 » ; definer, search_path vide, droits d'hier ; rien n'est écrit", async () => {
-      const jetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;
+      const jetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s
+        .split("\n").filter((z) => !z.includes("-- lot T0")).join("\n");   // M10 (04.12) lot T0 : 20261204200000 repose ce corps + une ligne « -- lot T0 » (jugée par netz-geld-stufe1-1204-pglite) ; sans elle, celui-ci (hier : le corps posé tel quel)
       expect(jetzt).toBe(korpus(MIG, "netz_zwilling_verlauf"));
       const hier = korpus(M310, "netz_zwilling_verlauf").split("\n");
       const neu = jetzt.split("\n");

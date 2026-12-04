@@ -18,6 +18,8 @@
 //   · ⓒ / ⓕ : un verdict « rien à faire » est gardé tant que ses entrées n'ont pas changé (version des gestes de l'étape, jour,
 //     début de l'échelle ; instant de l'observation) — seuls les verdicts qui ne dépendent QUE de ces entrées ;
 //   · niveau et garde-fou mémorisés par geste (fonctions pures du réglage) ; dates lues une fois ; calendrier mémorisé.
+//     M10 (04.12) lot T0 : le plafond de l'argent (clé serveur netz:geld_stufe1_1204, verlauf.geld_stufe1) vit dans stufeVon du
+//     modèle — le même code ici, sans copie (hier : —).
 //  L'historique, le calendrier, les sommes, les rapports viennent du modèle lui-même (`_intern`) : un seul code pour ces parties.
 //
 //  SANS FIGER : chaque rejeu est un générateur qui rend la main après chaque passage (« yield 1 », compté dans la progression) et

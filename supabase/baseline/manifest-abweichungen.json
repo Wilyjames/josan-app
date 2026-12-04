@@ -2547,6 +2547,18 @@
     "20261204100040": [
       "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)"
     ],
+    "20261204200000": [
+      "funktion:netz_geld_stufe1_an()",
+      "funktion:netz_geld_stufe1_klasse(p_ablauf text, p_nr integer, p_signal text)",
+      "funktion:netz_geld_stufe1_tx()",
+      "funktion:netz_geld_stufe1_verlauf(p_salz text)",
+      "koerper:netz_geld_stufe1_an()",
+      "koerper:netz_geld_stufe1_klasse(p_ablauf text, p_nr integer, p_signal text)",
+      "koerper:netz_geld_stufe1_tx()",
+      "koerper:netz_geld_stufe1_verlauf(p_salz text)",
+      "koerper:netz_motor_stufe(p_aktion text, p_ablauf text, p_nr integer, p_signal text, p_simulation boolean)",
+      "koerper:netz_zwilling_verlauf(p_tage integer)"
+    ],
     "20261203004200": [
       "funktion:app_state_nachtrag_motiv_server()",
       "funktion:nachtrag_motiv_server_an()",
