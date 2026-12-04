@@ -1,7 +1,9 @@
 // ============================================================
 //  M10-C5 (04.12.2026) — clé ln:versand_text_1204 (D-C3-9). AUS (absente, « aus », autre valeur) = l'écran LN-Versand
-//  d'hier À L'OCTET : md5 des rendus serveur (Verlauf d'un projet et Standard, chefin et lnb) contre la base prod
-//  ecb654f141 (empreinte dans fixtures/ln-versand-text-1204-aus.json, prise sur la base avec C5_FIXTURE_SCHREIBEN=1).
+//  d'hier À L'OCTET : md5 des rendus serveur (Verlauf d'un projet et Standard, chefin et lnb) contre la prod
+//  24e94a47d2 (empreinte dans fixtures/ln-versand-text-1204-aus.json). M40-CI (04.12) : reprise sur la prod 24e94a47d2 (train17 a
+//  posé la refonte M12 de LnVersandSchirm.jsx) ; preuve : rendu AUS de la tête = rendu de la prod nue, octet pour octet (sonde).
+//  Hier (base ecb654f141, C5_FIXTURE_SCHREIBEN=1) : « …|chefin » 1f00a50d…. Assertions inchangées.
 //  AN : le champ « Text für diesen Versand » apparaît, et l'appel senden porte le texte. Données inventées.
 // ============================================================
 import fs from "node:fs";

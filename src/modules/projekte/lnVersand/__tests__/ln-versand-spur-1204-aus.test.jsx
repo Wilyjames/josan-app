@@ -1,8 +1,10 @@
 // ============================================================
 //  M10-C5 (04.12.2026) — clé CLIENT ln:versand_spur_1204 (D-C3-8, réponse de la propriétaire : « montrer à l'écran
 //  Verlauf l'adresse d'envoi et le message-id »). AUS (absente, « aus », autre valeur) = l'onglet Verlauf d'hier À L'OCTET :
-//  md5 des rendus serveur (3 envois, chefin et lnb, un projet et Standard) contre la base prod ecb654f141
-//  (fixtures/ln-versand-spur-1204-aus.json, pris avec le LnVersandSchirm.jsx de la base). AN : adresse + message-id.
+//  md5 des rendus serveur (3 envois, chefin et lnb, un projet et Standard) contre la prod 24e94a47d2
+//  (fixtures/ln-versand-spur-1204-aus.json). M40-CI (04.12) : empreinte reprise sur la prod 24e94a47d2 (train17 a posé la
+//  refonte M12 de LnVersandSchirm.jsx) ; preuve : rendu AUS de la tête = rendu de la prod nue, octet pour octet (sonde, 3 cas).
+//  Hier (base ecb654f141) : « …|chefin » fe4f3bb9…. Assertions inchangées. AN : adresse + message-id.
 //  Données inventées (@example.com).
 // ============================================================
 import fs from "node:fs";
