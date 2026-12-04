@@ -472,3 +472,43 @@ Aucun id brut, aucun undefined. 390 : pas de débordement, coupures propres.
   partir de cette ligne). Un conteneur sans marge ? À regarder.
 - (c) Ligne « Signal · alle Gesten: Stufe 1 — Zeile mit Kennung — nur in der Steuerung » : un signal sans nom, montré comme tel. Le motif est dit, c'est acceptable
   (D9), mais la Leitung ne sait pas de quel signal il s'agit.
+
+## 18. T3-bis @a0759699a1 — `m10/a-t3bis-1204` (M40-T3B ; clé client `netz:signal_einmal_kanaele_1204` ; 0 migration) — **code GO avec remarques ; porte visuelle GO avec remarques (pas d'allumage avant M3)**
+
+Relu le 04.12, 22:50–23:05Z, par M40-R2 (mission D22 n° 3). Base T3 @710b83d430 (relu au §9), qui est contenue dans l'int6. 8 commits, tous signés M40-T3B, sans
+ligne d'attribution. `git merge-tree` dans l'int6 actuelle : **sans conflit**. Rapport `A/t3bis.md` lu en entier.
+
+- **Balayage (11 fichiers, +857 / −2)** : rien d'interdit ; 0 lookbehind ; 0 migration ; 0 secret ; aucune écriture client ; aucun banc existant modifié ;
+  `vorrat.js` est revenu à la base à l'octet après le rouge ⑧ de pureté (l'assertion n'a pas été touchée, l'accroche est passée dans le composant : bon choix).
+  Abonnement `getQueryCache().subscribe` : seulement dans la scène de banc. eslint 0, build **140**.
+- **Existants touchés (2 lignes)** :
+  - `WochenVorrat.jsx:30` : `wochenvorrat = einmalVorratZu(vorratGestern, schalterAn)`. La clé est lue **à chaque appel** (pas au chargement du module) ; sous AUS,
+    ou sans `todos`, la fonction rend **le même objet** que la fonction d'hier.
+  - `notifications/ankunft.js:35` (décision 75) : la ligne ne joue que si une notification porte `signalEinmal.schluessel`, ce que seule **la clé de T3** pose. **Remarque** :
+    ce n'est donc pas la clé de T3-bis qui la commande, mais celle de T3. Clés T3 et T3-bis AUS : identique à hier. T3 AN et T3-bis AUS : la correction de la décision 75
+    s'applique déjà. C'est cohérent avec la décision 75 (corriger T3), mais à écrire dans la fiche de la clé (« vaut sous T3 »).
+- **Décision 76** (`todoKennung`/`kanalKennung`) : refus du repli `x.id || x.mitarbeiter` (un NOM) et de `x.key || x.baustelle`. Seuls le `refId` exact et la clé de bloc
+  `<semaine>|<n>` sont acceptés. Banc ② vert. **Aucun nom de personne ne sert de clé de rapprochement** : bon.
+- **Accroches des 5 autres canaux** : NON posées, seulement proposées (§2 du rapport, une ligne chacune, à donner aux propriétaires des modules via M3). C'est la bonne
+  limite. Attention, signalée par l'agent : `offeneRueckgaben` est lue aussi par GfCockpit et MaterialWaechter.
+- **Trouvaille du registre** (`postfach:tankgeld|beleg` ≠ forme réelle `anfrage|beleg_fehlt`) : lecture double gardée, à M3 (D11-2).
+- **Paire AUS (rejouée)** : `signal-einmal-kanaele-1204-aus` vert sur la branche. Copiée sur la **base nue 710b83d430** : ① AUS (décor + md5 de la base sous toutes les
+  formes) **vert**, contre-épreuve « an » **rouge**, ② AN « Aufgabe läuft » **rouge** (UTC et Berlin). Le rouge AVANT est prouvé.
+- **Bancs rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : 94 fichiers (lot ①–⑦, AUS, T3 `signal-einmal-1204` + `-aus`, `signal-register`, `vorrat`,
+  `wochen-vorrat*`, `vorrat-ruhe`, `m9-vorrat-ruhe-sichtbar`, tout `notifications/__tests__`, gardes hf-ios, audit-knopf) **915/915 ×2** ; Chromium
+  `signal-einmal-kanaele-1204-browser` **8/8 ×2**. Les rouges hors lot du rapport (vertretung-pglite sur la base T3, 206 ≠ 204 ; lenteur d'un banc R2) ne sont pas dans ce
+  périmètre : déjà connus (D11-4).
+- **Écart aux règles déclaré** : un `pkill -P <pid>` (enfants de sa propre commande) pendant la porte visuelle. C'est interdit, l'agent l'a dit lui-même, et aucun autre
+  processus n'a été touché selon lui. Noté. C'est le deuxième `pkill` déclaré de la soirée (après A13 sur T17) : à rappeler dans les briefs.
+
+**Verdict code : GO avec remarques.** Pose : APRÈS T3 (par l'int6). Fiche de clé : préciser que la décision 75 suit la clé de T3.
+
+**Porte visuelle : GO avec remarques — la clé ne s'allume pas avant M3** (32 captures + `messungen.json` ; regardées : an-390-hell-block, an-1280-dunkel-block).
+Sous AN, le fait déjà repris dans la TodoEcke n'offre plus de 2e « Als Aufgabe » mais « Aufgabe läuft · … ». C'est le but du lot, et l'écran le montre. Aucune graisse,
+couleur ou débordement ajoutés par la clé (mesures de l'agent, cohérentes avec les captures).
+- (a) **Statut brut à l'écran** : « Aufgabe läuft · in_arbeit », « · zugewiesen ». C'est permis par D11-1 (pas de source de libellé : laissé brut et signalé), donc pas
+  de NON. Mais c'est un id technique devant l'utilisateur : la clé reste AUS tant que M3 n'a pas donné de source de libellé (question 1 du rapport).
+- (b) « Aufgabe läuft · offen » : « läuft » avec un statut « offen » se contredit à la lecture. À reprendre avec le libellé du point (a).
+- (c) Préexistants, que le lot n'aggrave pas : trois lignes « Tankbeleg fehlt » qu'on ne peut pas distinguer (ni date ni objet), 3–4 graisses dans la variante design,
+  « Als Aufgabe » pâle dans la variante sans design → M3.
+- (d) Les captures `*-block` à 390 montrent l'app sous le bloc (artefact de capture, dit par l'agent) ; les pleines pages sont propres.
