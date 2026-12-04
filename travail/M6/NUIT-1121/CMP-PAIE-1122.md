@@ -1183,3 +1183,12 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Relu par M3 (diff src : 3 fichiers, +17/−10). Staging : cmp IDENTIQUE, smoke 0 erreur / 0 débordement.
 - Prod : carte INCHANGÉE (1340 clés, md5 81f14a37390a). cmp 9686091ea6→5d049364e5 et e379d421f4→5d049364e5 IDENTIQUE. 0 erreur à +5 min.
 - NOUVELLE BASE PROD : 5d049364e5.
+
+## 04.12 03:00–03:13Z — POSE jumeau-2 M10 (train m3/train-jumeau2-1204 @eee7b72f3d = m10/zw-jumeau-2-1204 @c4cf205c82 + prod 5d049364e5)
+- Revue indépendante M3 : GO avec clés AUS. F1-bis (repli des lettres, mots coupés, listes non allemandes, classes de table toujours lues) à corriger
+  dans 20261204100020 AVANT d'allumer zwilling:rejeu_reglage_1203.
+- Migrations 20261204100000_netz_signal_schwelle et 20261204100010_netz_reglage_schutz_2 : staging 03:00:01Z / 03:00:09Z (lancées à 02:59:54Z :
+  la minute 00 n'a pas été évitée, la pose a réussi), prod 03:02:13Z / 03:02:22Z.
+- Front staging : cmp IDENTIQUE, smoke 0/0. Front prod : carte INCHANGÉE (1340, 81f14a37390a). cmp 9686091ea6 et 5d049364e5 → eee7b72f3d IDENTIQUE.
+  0 erreur à +5 min.
+- NOUVELLE BASE PROD : eee7b72f3d. Clés zwilling:* toujours AUS.
