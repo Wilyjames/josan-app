@@ -231,7 +231,7 @@ export const PROJEKT_FORMAT_CSS = `
 .shell .rf-qm-projekte .sec-b:has(>.pj-zeilen),.rf-qm-projekte .sec-b:has(>.pj-zeilen){max-height:none;overflow:visible}
 .kf-liste.pj-zeilen{max-height:none;overflow:visible;padding-right:0;gap:0;container-type:inline-size;border-top:1px solid var(--linie)}
 .pj-hilfe{margin:0 0 var(--sp-2)}
-.pj-hilfe>summary{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;cursor:pointer;list-style:none;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:500}
+.pj-hilfe>summary,summary.pj-hilfe-k{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;cursor:pointer;list-style:none;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:500}
 .pj-hilfe>summary::-webkit-details-marker{display:none}
 .pj-hilfe>summary:hover,.pj-hilfe[open]>summary{color:var(--tinte)}
 .pj-hilfe>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:var(--r-s,6px)}
