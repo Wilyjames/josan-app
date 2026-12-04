@@ -348,12 +348,15 @@ describe("⑤ objets et inverse", () => {
     try { await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000" }); } finally { await db.exec("rollback"); }
     await ohne(CLE);
     const body = async () => (await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_aktion_anlegen(text,text,uuid,uuid,text,integer,text,text,integer,text,boolean)'::regprocedure")).s;
+    const verlaufBody = async () => (await eins("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;   // M10 (04.12) lot S-2 (hier : —)
     await imTx(async () => {
       expect(await body()).toBe(korpus(lies("supabase/migrations/20261202000400_netz_perf_lauf.sql"), "netz_motor_aktion_anlegen"));
+      expect(await verlaufBody()).toBe(korpus(lies("supabase/migrations/20261202000310_netz_perf_lesen.sql"), "netz_zwilling_verlauf"));   // M10 (04.12) lot S-2 : le verlauf d'hier (hier : —)
       for (const f of FUNKTIONEN) expect((await eins("select to_regprocedure($1) r", [`public.${f}`])).r, f).toBe(null);
       expect((await eins("select to_regclass('public.netz_signal_schwellen') a, to_regclass('public.netz_signal_schwelle_versionen') b"))).toEqual({ a: "netz_signal_schwellen", b: "netz_signal_schwelle_versionen" });
       await db.exec(MIG);   // re-aller (rejouable)
       expect(await body()).toBe(korpus(MIG, "netz_motor_aktion_anlegen"));
+      expect(await verlaufBody()).toBe(korpus(MIG, "netz_zwilling_verlauf"));   // M10 (04.12) lot S-2 (hier : —)
       for (const f of FUNKTIONEN) expect((await eins("select to_regprocedure($1) r", [`public.${f}`])).r, f).not.toBe(null);
     }, { basis: true });
     expect(INV.replace(/^--.*$/gm, "")).not.toMatch(/\bdelete\b|\btruncate\b|drop table/i);

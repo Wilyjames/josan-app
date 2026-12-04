@@ -38,6 +38,10 @@
 --  ⑤ netz_signal_schwellen_lesen() → { schwellen [{ signal, stunden, version }], liste (50 dernières versions, « von_ich »,
 --     « gilt »), max_stunden }.
 --  ⑥ netz_motor_aktion_anlegen : le corps EN VIGUEUR (20261202000400) + le bloc « M10 (04.12) lot S » (clé AN seulement).
+--  ⑦ M10 (04.12) lot S-2 — LE JUMEAU CONNAÎT LA SCHWELLE : netz_zwilling_verlauf = le corps EN VIGUEUR (20261202000310) + la clé
+--     `schwellen` { signal: heures } (lignes > 0 ; signal pseudonymisé par la même règle et le MÊME sel que vorschlaege.quelle,
+--     le p_signal de la porte ⑥), ajoutée SEULEMENT sous la clé AN ; AUS : la réponse d'hier à l'octet (le sel, tiré une fois
+--     comme hier, est seulement nommé). `stand` (empreinte de roh) inchangé. Rien n'est écrit ; droits inchangés.
 -- PAIE : aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel n'est lue ; aucun niveau touché.
 -- 0 DELETE. Inverse : supabase/rollback/20261204100000_netz_signal_schwelle_inverse.sql (JAMAIS JOUÉ D'OFFICE).
 -- Fiche : docs/schalter/zwilling-signal-schwelle-1204.md · Banc : src/modules/tagesbericht/__tests__/netz-signal-schwelle-1204-pglite.test.js
@@ -313,3 +317,37 @@ end;
 $$;
 revoke all on function public.netz_motor_aktion_anlegen(text, text, uuid, uuid, text, int, text, text, int, text, boolean) from public, anon, authenticated;
 grant execute on function public.netz_motor_aktion_anlegen(text, text, uuid, uuid, text, int, text, text, int, text, boolean) to service_role;
+
+-- ⑦ M10 (04.12) lot S-2 : le verlauf du jumeau porte les Schwellen en vigueur, clé AN seulement — corps de 20261202000310 À L'OCTET
+--    + les lignes marquées « lot S-2 » (banc : src/lib/zwilling/__tests__/zwilling-signal-schwelle-1204-gleich-pglite.test.js) ----
+create or replace function public.netz_zwilling_verlauf(p_tage int default 28)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_wer uuid := public.netz_motor_leitung();
+  v_roh jsonb;   -- M9 (02.12) netz-perf
+  v_salz text;   -- M10 (04.12) lot S-2 (hier : —)
+begin
+  if not coalesce((select c.value ->> 'netz:zwilling_verlauf_1201' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'Der Verlauf für den Zwilling ist ausgeschaltet' using errcode = '55000';
+  end if;
+  if p_tage is null or p_tage not between 1 and 56 then
+    raise exception 'Zeitraum ungültig (1–56 Tage)' using errcode = '22023';
+  end if;
+  -- M9 (01.12) netz-steuerung-4 (1)/(2) : pseudonymes (un sel par lecture) et empreinte de l'état d'entrée (hier : le corps de lecture ici, uuid tels quels, sans empreinte)
+  -- M9 (02.12) netz-perf : roh lu UNE fois (sans sel) ; la réponse pseudonymisée en est tirée par netz_perf_salzen (les mêmes champs, le même
+  -- jeton) ; l'empreinte est celle du même document (hier : roh(p_tage, sel) || { stand: md5(roh(p_tage, null)) } — deux lectures)
+  v_roh := public.netz_zwilling_verlauf_roh(p_tage, null);
+  v_salz := gen_random_uuid()::text;   -- M10 (04.12) lot S-2 : le sel, tiré UNE fois comme hier, nommé pour les clés de schwellen (hier : en ligne)
+  return public.netz_perf_salzen(v_roh, v_salz) || jsonb_build_object('stand', md5(v_roh::text))
+    || case when public.netz_signal_schwelle_an() then jsonb_build_object('schwellen', coalesce((select jsonb_object_agg(   -- M10 (04.12) lot S-2 : clé AN seulement (hier : —)
+         case when s.signal ~ '[0-9A-Fa-f]{8}' then public.netz_zwilling_pseudo(s.signal, v_salz) else s.signal end, s.stunden)   -- la règle de vorschlaege.quelle (netz_perf_salzen)
+         from public.netz_signal_schwellen s where s.stunden > 0), '{}'::jsonb)) else '{}'::jsonb end;   -- M10 (04.12) lot S-2 (fin)
+end;
+$$;
+revoke all on function public.netz_zwilling_verlauf(int) from public, anon;
+grant execute on function public.netz_zwilling_verlauf(int) to authenticated, service_role;

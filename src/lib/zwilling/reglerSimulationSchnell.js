@@ -27,7 +27,7 @@
 //  PUR (hors `simulierenZerlegt`, qui ne fait que céder la main) : ni React, ni I/O, ni horloge. Ids, dates, nombres.
 // ============================================================
 import { PALIER_NAMEN, einstellungVon, stufeVon, schutzVon, allesFrei, berlinTag, berlinMitternacht, tagPlus,
-  stufenWechsel, differenz, ohneKennung, _intern } from "./reglerSimulation.js";
+  stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)
 
 const { historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
 const GLOCKE = new Set(["starten", "weitergeben", "erinnern"]);
@@ -154,6 +154,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     if (r === undefined) { r = stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter: stufenSchalter || test }); m.set(signal, r); }
     return r;
   };
+  const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
   const alles = allesFrei(verlauf);
   const paieCache = new Map();
   const istPaie = (ablauf, nr, signal) => {
@@ -502,6 +503,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
           && !steps.has(skey(p.ablauf_id, p.anlass, 1)) && !proKey.has(`starten:vorschlag:${p.id}`)) {
           bleibt.push(i);
           if (nNeu >= maxA) { z.gekappt += 1; continue; }
+          if (schwelleHaelt(schw, p, T)) continue;   // M10 (04.12) lot S-2 : comme le modèle — retenue, elle reste éveillée (bleibt) et revient au passage suivant (hier : —)
           if (anlegen(`starten:vorschlag:${p.id}`, "starten", { ablauf: p.ablauf_id, nr: 1, anlass: p.anlass, signal: p.quelle, vorschlagId: p.id }, T)) nNeu += 1;
         } else {
           const weg = vInfo.get(p).weg;

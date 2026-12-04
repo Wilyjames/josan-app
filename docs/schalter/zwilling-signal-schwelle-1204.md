@@ -116,7 +116,40 @@ Tabellen bleiben (Verlauf « wer, wann, warum »; ohne den Block wirken sie nich
 - `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basen).
 - `src/modules/tagesbericht/__tests__/zwilling-signal-schwelle-1204-browser.test.js` — Chromium 390 / 1280 × hell / dunkel; Nachspielen im schlimmsten Fall unter CPU ×4 < 100 ms (CDP `Emulation.setCPUThrottlingRate`).
 
-## Offene Frage an M3
-Der Zwilling der Steuerung (`src/lib/zwilling/reglerSimulation.js`, Los P) kennt die Schwelle nicht: unter AN kann sein
-Nachspielen eines ganzen Laufs (Steuerung, « Was wäre, wenn? ») einen Start früher zeigen als der Motor ihn macht. Der
-Gleichlauf-Bank läuft mit fehlendem Schlüssel (grün). Soll Los P `netz_signal_schwellen` in `netz_zwilling_verlauf` lesen?
+## S-2 — Der Zwilling kennt die Schwelle (M10, 04.12)
+Die offene Frage von Los S (der Zwilling der Steuerung kannte die Schwelle nicht) ist geschlossen — **im selben Schlüssel**,
+in derselben (noch nicht gesetzten) Migration 20261204100000, an Ort und Stelle ergänzt (⑦).
+
+**Server (⑦).** `netz_zwilling_verlauf` = der geltende Körper von 20261202000310 + die mit « lot S-2 » markierten Zeilen:
+unter `zwilling:signal_schwelle_1204` = an kommt ein Schlüssel `schwellen` { Signal: Stunden } dazu (nur Zeilen > 0; das Signal
+nach derselben Regel und mit **demselben Salz** pseudonymisiert wie `vorschlaege.quelle` — dem `p_signal` der Pforte ⑥ —, sonst
+fände der Zwilling seine Schwelle nicht). AUS: die Antwort von gestern **Byte für Byte** (das Salz wird wie gestern einmal
+gezogen, nur benannt). `stand` (Fingerabdruck von roh) unverändert. `search_path ''`, SECURITY DEFINER, Rechte unverändert
+(authenticated + service_role, nie anon; Mitarbeiter 42501 wie gestern); nichts wird geschrieben. Die Inverse setzt den Körper
+von 20261202000310 Byte für Byte zurück (vor dem Entfernen von `netz_signal_schwelle_an`).
+
+**Zwilling.** `reglerSimulation.js` (Modell) und `reglerSimulationSchnell.js` (Los P) wenden dieselbe Pforte an, **ein** Code:
+`schwellenVon(verlauf)` / `schwelleHaelt(schwellen, p, T)` im Modell, vom schnellen importiert. Im Schritt ⓔ (Start, Stufe ≥ 2),
+nach der Kappung (`max_aktionen_pro_lauf`, wie im Motor vor `netz_motor_aktion_anlegen`): ein Start wird zurückgehalten, wenn die
+Schwelle N des Signals (`p.quelle`) > 0 ist und `erstellt_am > T − N h` (streng, auf die Mikrosekunde genau — PostgreSQL-
+Zeitstempel; T = die Uhr des Passes, `netz_perf_jetzt()`); nichts wird gezählt, der nächste Pass versucht es wieder. **Ohne
+`verlauf.schwellen`** (Schlüssel AUS, jede Antwort von gestern, alle Fixtures): `schwellenVon` → null, kein Code-Pfad ändert sich —
+die Ausgaben von gestern Byte für Byte (Bänke von Los P und der Gleichheits-Shim grün). `{}` = keine Schwelle.
+
+**Bank** `src/lib/zwilling/__tests__/zwilling-signal-schwelle-1204-gleich-pglite.test.js` (PGlite, alle Migrationen; ein Pass pro
+Stunde, drei Tage; die Uhr des Passes = die gespielte Stunde, wie der Zwilling):
+- AN: Motor = alter Zwilling = schneller Zwilling — dieselben Starts zu denselben Stunden (Schwelle 3 h / 2 h; eine halbe
+  Millisekunde nach dem Pass geboren → eine Stunde später; zwischen zwei Pässen geboren; ohne Zeile / Zeile 0 → sofort; zu jung bis
+  zum Ende → nie); Glocke während des Wartens weg → Schließen (signal_weg) vorgeschlagen, nie gestartet; alle Gesten gleich;
+  alt = schnell Byte für Byte (Takt 60 und 15, Testmodus einstellung / aus); ohne `schwellen` startet der Zwilling sofort.
+- Server: Schlüssel fehlt / « aus » / « AN »: md5(Antwort) = md5(Antwort des Körpers von gestern) auf demselben Satz (Zufallssalz
+  auf beiden Seiten neutralisiert, in einer zurückgerollten Transaktion), kein `schwellen`, obwohl Schwellen in der Tabelle
+  stehen; AN: Antwort ohne `schwellen` = gestern; Körper = 000310 + nur die « lot S-2 »-Zeilen; Rechte; nichts geschrieben.
+- Schlüssel fehlt, derselbe Ablauf: sofortige Starts auf beiden Seiten; alt = schnell.
+- `netz-signal-schwelle-1204-pglite`: die Inverse setzt auch den Verlauf auf 000310 zurück; der Wiederhinweg setzt ⑦.
+
+**Offene Frage an M3 (älter als S-2, nicht geändert).** Unter AUS: ein Vorschlag wird gestartet, danach verschwindet sein Signal —
+der Motor (ⓓ) schlägt dann noch « Vorschlag schließen (signal_weg) » vor (der Vorschlag bleibt `offen`), der Zwilling nicht (für
+ihn ist der Vorschlag mit dem Start erledigt). Das ist ein Unterschied von gestern; ihn im Zwilling nachzubauen hieße, die
+Ausgaben ohne Schwelle zu ändern (gegen « AUS = gestern »). Die Bank spielt diesen Fall deshalb nur unter AN (dort wird nicht
+gestartet). Soll der Motor gestartete Vorschläge in ⓓ überspringen, oder der Zwilling den Vorschlag nachbilden?

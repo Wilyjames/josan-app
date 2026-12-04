@@ -2,6 +2,7 @@
 -- INVERSE de 20261204100000_netz_signal_schwelle.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que read_from["zwilling:signal_schwelle_1204"] = "an".
 -- ① netz_motor_aktion_anlegen reprend le corps de 20261202000400 À L'OCTET (copie exacte ci-dessous, sans le bloc du lot S) ;
+--    netz_zwilling_verlauf celui de 20261202000310 À L'OCTET (lot S-2 : sans la clé schwellen) ;
 -- ② les fonctions neuves tombent ; les TABLES RESTENT (état et historique « qui, quand, pourquoi » gardés) et se relisent au
 --    re-aller (create table if not exists). Sans le bloc, aucune ligne de netz_signal_schwellen n'a plus d'effet. 0 DELETE.
 -- =============================================================================
@@ -45,6 +46,35 @@ end;
 $$;
 revoke all on function public.netz_motor_aktion_anlegen(text, text, uuid, uuid, text, int, text, text, int, text, boolean) from public, anon, authenticated;
 grant execute on function public.netz_motor_aktion_anlegen(text, text, uuid, uuid, text, int, text, text, int, text, boolean) to service_role;
+
+-- ①bis M10 (04.12) lot S-2 : le verlauf du jumeau, tel que 20261202000310 le pose (sans la clé schwellen) — AVANT que
+--      netz_signal_schwelle_an ne tombe
+create or replace function public.netz_zwilling_verlauf(p_tage int default 28)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_wer uuid := public.netz_motor_leitung();
+  v_roh jsonb;   -- M9 (02.12) netz-perf
+begin
+  if not coalesce((select c.value ->> 'netz:zwilling_verlauf_1201' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'Der Verlauf für den Zwilling ist ausgeschaltet' using errcode = '55000';
+  end if;
+  if p_tage is null or p_tage not between 1 and 56 then
+    raise exception 'Zeitraum ungültig (1–56 Tage)' using errcode = '22023';
+  end if;
+  -- M9 (01.12) netz-steuerung-4 (1)/(2) : pseudonymes (un sel par lecture) et empreinte de l'état d'entrée (hier : le corps de lecture ici, uuid tels quels, sans empreinte)
+  -- M9 (02.12) netz-perf : roh lu UNE fois (sans sel) ; la réponse pseudonymisée en est tirée par netz_perf_salzen (les mêmes champs, le même
+  -- jeton) ; l'empreinte est celle du même document (hier : roh(p_tage, sel) || { stand: md5(roh(p_tage, null)) } — deux lectures)
+  v_roh := public.netz_zwilling_verlauf_roh(p_tage, null);
+  return public.netz_perf_salzen(v_roh, gen_random_uuid()::text) || jsonb_build_object('stand', md5(v_roh::text));
+end;
+$$;
+revoke all on function public.netz_zwilling_verlauf(int) from public, anon;
+grant execute on function public.netz_zwilling_verlauf(int) to authenticated, service_role;
 
 -- ② les fonctions neuves
 drop function if exists public.netz_signal_schwellen_lesen();
