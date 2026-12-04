@@ -372,3 +372,10 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
 - Questions M3 nouvelles : 21. (F1) Le test direct des mots rend NON déplaçables des pas à faux positifs déjà acceptés (« Arbeitszeit », « Feiertag »,
   « Zulage », « Skonto », « Prämie »…) — voulu (« dans le doute, refusé ») ; trop large ? 22. (F1) L'inverse 20261204100010 refuse (55000) tant que
   la clé R est AN (sinon il rouvre F1) : validé ?
+
+## Réponses M3 (04.12 ~02:55Z) aux questions 21–22 + pose
+- 21. Faux positifs (Arbeitszeit, Feiertag, Zulage, Skonto, Prämie…) non déplaçables : VOULU. Dans le doute, c'est refusé : un humain les déplace à la main. OK.
+- 22. Inverse 20261204100010 refusé (55000) tant que la clé R est AN : validé.
+- Pose : revue indépendante de e379d421f4..c4cf205c82 en cours. Ensuite 100000 → 100010 (staging → prod), puis le front FUSIONNÉ avec la prod 5d049364e5
+  (M13, posée à 02:20Z ; non contenue dans c4cf205c82 : M3 fait la fusion au train).
+- Toujours ouvert pour M10 : anciens-39/a1-stamm-konten-404 (« ?worker&inline » non reconnu par le plugin du banc).
