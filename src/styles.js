@@ -11791,6 +11791,12 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .lnp-nur input{width:16px;height:16px}
 }
 
+/* M13 (04.12) format LN tour 2 : la carte du Postfach — UNE rangée de puces essentielles (.lnp-kern), le reste replié
+   (.lnp-mehr, son résumé .lnp-mehr-s). Base partout où le Postfach se monte ; le module LN la précise (lnModul.js). */
+.lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
+.lnp-mehr{min-width:0}
+.lnp-mehr-s{display:inline-flex;align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}
+
 /* La cellule que le vordruck laisse blanche par regle : elle n est pas un
    manque, donc elle ne porte ni le mot ni la couleur du manque. */
 .dka-frei{background:${C.lineSoft}}

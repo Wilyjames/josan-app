@@ -66,7 +66,7 @@
 // ============================================================
 import { useBueroProjekte } from "../useBueroProjekte.js"; import { bueroVarianteLeser, bueroProjektFuerDokument, lnProjektBueroAn } from "../projektBuero.js"; import { lnQrRueckgabeVersuchen, LN_QR_TEXT } from "../lnQr.js"; /* OF-1 (03.12, AUS) : le QR du retour Büro */ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx"; import { LnDrehKnopf } from "./LnDrehAnsicht.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
+import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "./lnPostfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
 import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
@@ -124,9 +124,8 @@ function gruppenLabel(achse, schluessel) {
 /** La pastille d'une situation. Le statut vit DANS sa pastille, jamais dans
  *  la couleur d'un bouton voisin (le faux vert du pictogramme, 12.09). */
 function LageChip({ teil }) {
-  const rot = ["nicht_zugeordnet", "anr_abweichung", "neu_pruefen", "abgelehnt"];
-  const amber = ["zeitraum_unklar", "zeitraum_aus_plan", "modell_unbekannt", "pflicht_offen",
-    "zone_offen", "kontrolle_offen", "korrektur_angefordert"];
+  const rot = LAGE_ROT;
+  const amber = LAGE_AMBER;
   const gruen = ["angenommen", "digital_unterschrieben", "papier_erhalten", "zurueckgemeldet"];
   const cls = rot.includes(teil.code) ? "red"
     : amber.includes(teil.code) ? "amber"
@@ -566,20 +565,31 @@ export default function LnPostfach({
             {d.version ? ` · v${d.version}` : ""}
           </span>
         </div>
-        <div className="lnp-meta">
+        <div className="lnp-meta lnp-kern">
           <span className="wchip slate">
             {d.zeitraum
               ? `${dateLabel(revDate(d.zeitraum.von))} – ${dateLabel(revDate(d.zeitraum.bis))}`
               : tt("Leistungszeitraum ungeklärt")}
           </span>
-          <span className="wchip slate">{d.modellBekannt ? d.modell : tt("Vorlage unbekannt")}</span>
-          <span className="wchip slate" title={lnDigitalHinweisAn() && !d.herkunftText && d.traeger === "digital" ? tt(DIGITAL_HINWEIS) : undefined}>{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
+          <span className="wchip slate" title={lnDigitalHinweisAn() && !d.herkunftText && d.traeger === "digital" ? tt(DIGITAL_HINWEIS) : undefined}>{d.herkunftText ? mitQuelleIkon(tt(d.herkunftText)) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
+          {kernLage(d.lageTeile) ? <LageChip teil={kernLage(d.lageTeile)} /> : null}</div>
+        <div className="lnp-naechste">
+          <span className="fns">{tt("Nächste Handlung")}: {d.aktion.text ? tt(d.aktion.text) : tt("nichts offen")}</span>
+          <span className="fns">
+            {/* Un PROFIL responsable, pas une personne : son libellé, puis le
+                manque nommé (§8). Jamais le code brut « lnb ». */}
+            {tt("Zuständig")}: {d.verantwortlich
+              ? `${tt(DROLE_LABEL[d.verantwortlich] || d.verantwortlich)} — ${tt(KEINE_PERSON)}`
+              : tt("nicht benannt")}
+          </span>
+        </div><details className="lnp-mehr"><summary className="lnp-mehr-s">{tt("Details")}</summary>
+        <div className="lnp-meta"><span className="wchip slate">{d.modellBekannt ? d.modell : tt("Vorlage unbekannt")}</span>
           <span className="wchip slate">{tt(d.herkunft === "klassisch" ? "Klassischer Ablauf" : "Dokument")}</span>{dossierHerkunft(d) ? <span className="wchip slate" data-anker="ln-postfach.herkunft">{tt("Herkunft")}: {dossierHerkunft(d)}</span> : null}{/* AUD-D08-405 (04.11.2026) : ce qui est saisi se relit */}
           {marke && marke.marke ? <span className="wchip amber">{tt(marke.marke)}</span> : null}
           {marke && marke.bis ? <span className="wchip slate">{tt("bis")} {/^\d{4}-\d{2}-\d{2}$/.test(String(marke.bis)) ? dateLabel(revDate(marke.bis)) : marke.bis}</span> : null}
         </div>
         <div className="lnp-lage" data-anker="ln-postfach.lage">
-          {d.lageTeile.map((t, i) => <LageChip key={d.id + "-l" + i} teil={t} />)}
+          {d.lageTeile.map((t, i) => (t === kernLage(d.lageTeile) ? null : <LageChip key={d.id + "-l" + i} teil={t} />))}
         </div>
         {/* 08.10.2026 · Wortlaut 448 : qui a signé quelle zone, et quand, sur
             CETTE version. Rien n'est montré pour une zone que personne n'a
@@ -600,16 +610,6 @@ export default function LnPostfach({
         {d.ausgabeAusserKategorie &&
           <p className="lnp-hinweis" data-anker="ln-postfach.ausser-kategorie">
             {tt("Eine vom System erzeugte Fassung gehört nicht zu den Leistungsnachweisen. Es gilt nur die Vorlage im Original.")}</p>}
-        <div className="lnp-naechste">
-          <span className="fns">{tt("Nächste Handlung")}: {d.aktion.text ? tt(d.aktion.text) : tt("nichts offen")}</span>
-          <span className="fns">
-            {/* Un PROFIL responsable, pas une personne : son libellé, puis le
-                manque nommé (§8). Jamais le code brut « lnb ». */}
-            {tt("Zuständig")}: {d.verantwortlich
-              ? `${tt(DROLE_LABEL[d.verantwortlich] || d.verantwortlich)} — ${tt(KEINE_PERSON)}`
-              : tt("nicht benannt")}
-          </span>
-        </div>
         {a && (
           <div className="lnp-aufgabe" data-anker="ln-postfach.aufgabe">
             <span className={"wchip " + (a.prioritaet.stufe === "hoch" ? "red" : a.prioritaet.stufe === "normal" ? "amber" : "slate")}>
@@ -651,7 +651,7 @@ export default function LnPostfach({
                 </div>
               </div>)}
           </div>)}
-        <div className="lnp-akt">
+        </details>{aktZeile(<>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.oeffnen"
             disabled={!d.dokumentId}
             title={d.dokumentId ? tt("Den Leistungsnachweis öffnen")
@@ -710,7 +710,7 @@ export default function LnPostfach({
             onClick={() => (archiv.ohneZuordnung === true ? archivierenMitGrund(d) : archivieren(d))}>
             <LnIkon name="archiv" />{tt("Archivieren")}
           </button>
-        </div>
+        </>)}
 
         {offen && (
           <div className="lnp-form" data-anker="ln-postfach.zuordnen-form">

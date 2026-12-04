@@ -207,6 +207,34 @@ export const LN_MODUL_CSS = `
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-panel.ln-struktur-vorschlag{border:1px solid var(--linie,rgba(0,0,0,.12));background:color-mix(in srgb,var(--tinte) 4%,transparent)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .ln-struktur-vorschlag .btn-mini.green{background-color:var(--flaeche);color:var(--tinte);box-shadow:inset 0 0 0 1px var(--linie,rgba(0,0,0,.12))}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .sec-sub.ln-struktur-sub>.ln-struktur-sub-kurz{white-space:normal;overflow:visible;text-overflow:clip}
+/* M13 (04.12, FORMAT LN tour 2 — relecture M3 14:12Z, ordre propriétaire « tout en premium »). Présentation seule, jetons seuls.
+   · Puces : 13 px dans les deux largeurs — --t-klein vaut 13 au téléphone (ui-schrift TELEFON_FS) mais 12 au bureau (FS_SKALA) ;
+     au-delà de 640 px (le seuil TELEFON_MEDIA de la maison) elles prennent --fs-md (13 au bureau). Le cran du lecteur s'applique.
+   · Compteurs des sous-onglets : neutres, comme ceux de la bande (aucun de ces nombres ne dit un retard : « à confirmer »,
+     « sans Zuordnung »).
+   · Postfach : plus de carte dans la carte (le cadre de .lnp s'efface dans la section) ; une carte = une rangée de puces
+     essentielles, « Details » replié, une action visible et les autres derrière « … ». */
+@media (min-width:641px){.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .wchip,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip{font-size:var(--fs-md)}}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .seg2 .seg-badge{background:var(--st-neutral-fl);color:var(--tinte);font-weight:var(--fw-text)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp:not(.lnp-klein){padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-mehr>summary{list-style:none;display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap,44px);margin-block:calc((1.5em - var(--tap,44px)) / 2);cursor:pointer;font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-mehr>summary::-webkit-details-marker{display:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-mehr>summary::before{content:"›";display:inline-block;width:1ch;color:var(--tx-muted)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-mehr[open]>summary::before{content:"⌄"}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-mehr[open]{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-1)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>:is(.btn-ghost,.lnp-weitere:not([open])){flex:0 0 auto;width:auto;max-width:100%}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere>summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap,44px);min-height:var(--tap,44px);cursor:pointer;font-weight:var(--fw-text);letter-spacing:.1em}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere>summary::-webkit-details-marker{display:none}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere[open]{flex:1 1 100%}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere>.lnp-weitere-k{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile :is(.lnp-akt,.lnp-weitere-k,.lnp-aufgabe)>.btn-ghost,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .lnp-zeile>.lnp-akt>.lnp-weitere>summary.btn-ghost{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;border-radius:var(--r-s);background-color:var(--flaeche);color:var(--tinte);box-shadow:inset 0 0 0 1px var(--linie,rgba(0,0,0,.12));font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0}
+/* M13 (04.12) tour 2 : « … » de la carte du Postfach, base hors module LN aussi (Dateien › Baustellen-Postfach monte LnPostfach). */
+.lnp-zeile .lnp-akt>.lnp-weitere>summary{list-style:none;cursor:pointer}
+.lnp-zeile .lnp-akt>.lnp-weitere>summary::-webkit-details-marker{display:none}
+.lnp-zeile .lnp-akt>.lnp-weitere[open]{flex:1 1 100%}
+.lnp-zeile .lnp-weitere-k{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
 /* M9 (03.12) LN-STRUKTUR D — sous AN de ln:struktur_1203 seulement : ces classes et attributs (ln-struktur-*, ln-contact-zu,
    data-ln-zone) ne sont rendus que par LnStrukturKopf / LnStrukturSicht. Jetons seuls ; ni fixed, ni sticky, ni z-index, ni
    transform ; cibles ≥ 44 px ; 390 px sans débordement. */

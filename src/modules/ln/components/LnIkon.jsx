@@ -36,3 +36,14 @@ export default function LnIkon({ name }) {
     <svg className="ln-ikon" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>);
 }
+
+// M13 (04.12, format LN tour 2 — relecture M3 14:12Z) : les textes « Quelle: 🦺 Sakra » viennent de la logique
+// (lnTafelStand.quelleText, inchangé). À l'AFFICHAGE seulement, l'emoji de la source devient l'icône du module.
+const QUELLE_IKON = { "🦺": "person", "👷": "team", "🗂": "archiv", "✍": "stift" };
+/** Le texte d'une source, l'emoji remplacé par l'icône du module (rien d'autre ne change). */
+export function mitQuelleIkon(text) {
+  const s = String(text == null ? "" : text);
+  const m = s.match(/^(.*?)(🦺|👷|🗂|✍)️?\s*(.*)$/u);
+  if (!m) return s;
+  return <>{m[1]}<LnIkon name={QUELLE_IKON[m[2]]} />{m[3]}</>;
+}
