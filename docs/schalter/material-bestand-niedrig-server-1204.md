@@ -11,7 +11,7 @@ client Netz : S102.
 | Émission « Mindestbestand unterschritten » / « Material nicht verfügbar » | MaterialWaechter, navigateur ouvert (hier) | le tick serveur, chaque heure ; MaterialWaechter ne l'émet plus |
 | Retrait des `material-bestand:*` qui ne sont plus dues | MaterialWaechter (`raeumeAuf`) | le tick (`zurueckgezogen_am`, jamais DELETE) ; MaterialWaechter ne retire plus |
 | Les trois autres familles de MaterialWaechter | navigateur | navigateur (inchangé) |
-| Destinataire d'une cloche nouvelle | `dispo:material` | porteur du jour de `material_logistik`, sinon `dispo:material` |
+| Destinataire d'une cloche nouvelle | `dispo:material` | `dispo:material` (inchangé — M10-A1 intégration 4, décision M3 : le porteur du jour de `material_logistik` est une question pour la propriétaire, non livré) |
 | Netz | rien | fait `material:bestand_niedrig` (objet = id d'article) → S102 → Ablauf `materialbestellung` (schutz geld, niveau 1 au plus) |
 
 Même règle que le navigateur (parité au banc, jeu nommé et 400 articles tirés au sort) : `artikelStand(...).imLager`
