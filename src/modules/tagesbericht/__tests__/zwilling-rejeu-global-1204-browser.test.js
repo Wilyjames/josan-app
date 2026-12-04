@@ -11,6 +11,10 @@
 //     5 000 gestes) : du clic au résultat, AUCUNE tâche du fil principal ≥ 50 ms (PerformanceObserver longtask) ; la barre avance ;
 //     le total est affiché ; « avant » vient de la mémoire au 2e clic ; « Abbrechen » arrête (rien d'affiché, le bouton revient).
 //     Témoins : une boucle de 150 ms est vue ; le même rejeu global d'un tenant sur le fil = une tâche longue.
+//     G1-bis (M10-A2, 04.12) : la borne de 50 ms est INCHANGÉE. Le calcul tourne dans le Web Worker du rejeu global (le verlauf y part
+//     par morceaux) : l'assertion « aucun Worker » d'hier devient « calculé dans le Worker » (data-regel-rechner) ; témoin en plus :
+//     le résultat du Worker = celui du fil, à l'octet, dans ce navigateur. « Abbrechen » est cliqué DANS la page dès que la barre
+//     montre ≥ 10 % (hier : un clic Playwright après coup, juste seulement parce que le calcul sur le fil durait > 1 s).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -231,8 +235,9 @@ describe("ZWILLING · rejeu global — ③ AN : téléphone simulé (CPU ×4), v
       await page.waitForTimeout(300);   // la tâche qui dessine le résultat est comptée
       const r = await page.evaluate((s) => { window.__beob.disconnect(); return { ms: performance.now() - s, lang: window.__lang.filter((x) => x.t >= s), prozent: window.__prozent }; }, t0);
       const dauer = await page.evaluate(() => { const e = document.querySelector("[data-regel-dauer]"); return e ? Number(e.getAttribute("data-regel-dauer")) : null; });
+      const rechner = await page.evaluate(() => { const e = document.querySelector("[data-regel-rechner]"); return e ? e.getAttribute("data-regel-rechner") : null; });
       const max = r.lang.reduce((m, x) => Math.max(m, x.d), 0);
-      return { name, gesamt: Math.round(r.ms - 300), angezeigt: dauer, max: Math.round(max), n: r.lang.length, prozent: r.prozent };
+      return { name, gesamt: Math.round(r.ms - 300), angezeigt: dauer, max: Math.round(max), n: r.lang.length, prozent: r.prozent, rechner };
     };
     const m1 = await messung("frist urlaubsantrag#2 (avant + après)");
     const text1 = await page.evaluate(() => document.querySelector("[data-cockpit='regel-test']").innerText);
@@ -245,12 +250,25 @@ describe("ZWILLING · rejeu global — ③ AN : téléphone simulé (CPU ×4), v
     await page.evaluate((e) => window.__entwurf(e), PALIERS);
     await page.waitForSelector("[data-regel-geste='simulieren']:not([disabled])");
     let abbruchMs = null;
+    // G1-bis : un Worker neuf pour ce calcul (envoi + « avant » + « après »), et le clic « Abbrechen » part dans la page, à la tâche
+    // même où la barre montre ≥ 10 % — sans course avec la fin du calcul
+    await page.evaluate(`(async () => {
+      (await import("/src/modules/zwillingRechner/rejeuGlobalRechner.js")).globalRechnerSchliessen();
+      window.__abbruch = new Promise((fertig) => {
+        const o = new MutationObserver(() => {
+          const b = document.querySelector("[data-regel-fortschritt]");
+          if (!b || Number(b.getAttribute("data-regel-fortschritt")) < 10) return;
+          o.disconnect(); const t = performance.now();
+          document.querySelector("[data-regel-geste='abbrechen']").click();
+          const m = new MutationObserver(() => { if (document.querySelector("[data-regel-meldung='ok']")) { m.disconnect(); fertig(Math.round(performance.now() - t)); } });
+          m.observe(document.querySelector("[data-cockpit='regel-test']"), { childList: true, subtree: true, attributes: true });
+        });
+        o.observe(document.querySelector("[data-cockpit='regel-test']"), { childList: true, subtree: true, attributes: true });
+      });
+    })()`);
     const m3 = await messung("paliers, Abbrechen", async () => {
-      await page.waitForFunction(() => { const b = document.querySelector("[data-regel-fortschritt]"); return b && Number(b.getAttribute("data-regel-fortschritt")) >= 10; }, null, { timeout: 120000 });
-      const t = Date.now();
-      await page.click("[data-regel-geste='abbrechen']");
+      abbruchMs = await page.evaluate(() => window.__abbruch);
       await page.waitForSelector("[data-regel-meldung='ok']");
-      abbruchMs = Date.now() - t;
       await page.waitForTimeout(2000);
     });
     const nachAbbruch = await page.evaluate(() => ({ ergebnis: document.querySelectorAll("[data-regel-ergebnis]").length, laeuft: document.querySelectorAll("[data-regel-laeuft]").length,
@@ -266,9 +284,15 @@ describe("ZWILLING · rejeu global — ③ AN : téléphone simulé (CPU ×4), v
       const G = await import("/src/modules/tagesbericht/rejeuGlobal.js");
       G._bancGlobalSpeicherLeeren();
       const a = R.aenderungAus({ art: "frist", ablaufId: "urlaubsantrag", nr: 2, wert: 20 }, window.__verlauf);
-      const t1 = performance.now(); G.rejeuGlobal(window.__verlauf, a); const sync = performance.now() - t1;
+      const t1 = performance.now(); const soll = JSON.stringify(G.rejeuGlobal(window.__verlauf, a)); const sync = performance.now() - t1;
       await new Promise((r) => { setTimeout(r, 200); });
-      return { lang: window.__lang.map((x) => Math.round(x.d)), sync: Math.round(sync) };
+      const lang = window.__lang.map((x) => Math.round(x.d));
+      // G1-bis : le résultat du Worker (verlauf envoyé par morceaux, recollé) = celui du fil, à l'octet
+      const N = await import("/src/modules/zwillingRechner/rejeuGlobalRechner.js");
+      N.globalRechnerSchliessen();
+      const x = await N.globalRechnenNetz(window.__verlauf, a, { gesamt: G.globalEinheiten(window.__verlauf), faden: () => G.rejeuGlobalSchritte(window.__verlauf, a) }).ergebnis;
+      N.globalRechnerSchliessen();
+      return { lang, sync: Math.round(sync), imWorker: x.worker, gleich: JSON.stringify(x.wert) === soll, zeichen: soll.length };
     })()`);
     if (BILDER) {   // la capture de l'avancement (hors mesure, encore sous CPU ×4 : la mémoire de « avant » vient d'être vidée)
       await page.click("[data-regel-geste='simulieren']");
@@ -279,7 +303,7 @@ describe("ZWILLING · rejeu global — ③ AN : téléphone simulé (CPU ×4), v
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
     const zeile = `MESSUNG G1 (390 px, CPU ×4, volume réel, ${await page.evaluate(() => navigator.hardwareConcurrency)} cœurs) : `
       + [m1, m2, m3].map((m) => `${m.name} : total ${m.gesamt} ms (affiché ${m.angezeigt} ms), plus longue tâche ${m.max} ms (${m.n} ≥ 50 ms), barre ${m.prozent.length} pas`).join(" · ")
-      + ` · Abbrechen → message ${abbruchMs} ms · Worker : ${worker.length} · témoins : boucle 150 ms vue ${JSON.stringify(zeuge.lang)}, rejeu global d'un tenant sur le fil ${zeuge.sync} ms`;
+      + ` · Abbrechen → message ${abbruchMs} ms · Worker : ${worker.length} (calcul : ${[m1, m2].map((m) => m.rechner).join(", ")}) · Worker = fil à l'octet : ${zeuge.gleich} (${zeuge.zeichen} caractères) · témoins : boucle 150 ms vue ${JSON.stringify(zeuge.lang)}, rejeu global d'un tenant sur le fil ${zeuge.sync} ms`;
     process.stderr.write(`${zeile}\n`);
     if (BILDER) fs.writeFileSync(path.join(BILDER, "messung-g1.txt"), `${zeile}\n`);
     await page.close();
@@ -294,6 +318,10 @@ describe("ZWILLING · rejeu global — ③ AN : téléphone simulé (CPU ×4), v
     expect(m2.gesamt).toBeLessThan(m1.gesamt);
     expect(nachAbbruch).toEqual({ ergebnis: 0, laeuft: 0, knopf: "▶ Simulieren", aus: false, meldung: "Simulation abgebrochen — nichts gespeichert." });
     expect(rufe.filter((n) => /anwenden|zurueck|melden/.test(n))).toEqual([]);
-    expect(worker).toEqual([]);   // le global tourne par tranches sur le fil (aucun Worker)
+    // G1-bis : le global tourne dans SON Worker (hier : par tranches sur le fil, aucun Worker) — et rend le résultat du fil, à l'octet
+    expect([m1.rechner, m2.rechner]).toEqual(["worker", "worker"]);
+    expect(worker.length).toBeGreaterThanOrEqual(1);
+    expect([zeuge.imWorker, zeuge.gleich]).toEqual([true, true]);
+    expect(zeuge.zeichen).toBeGreaterThan(1000);
   }, 900000);
 });
