@@ -43,3 +43,8 @@ Rechte : en dehors de #14 (transmis par B5), circuit parcouru (`src/modules/rech
 1. Le circuit « Urlaubsanspruch » fiche ↔ compte de congés (#9) et le Jahreswechsel (#13) relèvent-ils de l'interdit « paie » ? Si non, B4 (ou un autre poste) les corrige sous une clé AUS.
 2. #6 : la cloche « Nicht planbar — Nachweis fehlt » doit-elle se retirer dès que le Nachweis manquant est déposé et contrôlé (comportement neuf, sous clé AUS) ?
 3. #11 : existe-t-il un profil qui écrit les Dokumenttypen sans lire le médical ? Sinon le candidat tombe.
+
+## Contrôle final à la tête
+- Passage complet src/modules/{verwaltung,abwesenheit,rechte,stammdaten} + bancs B4 rechte_rt + m2-rechte-rt + gardes d'assets + audit-schirm-rendu + m2-t12 : **213/213 fichiers, 2760/2760 tests, TZ=UTC et TZ=Europe/Berlin**. src/lib entier (859 fichiers) : vert UTC et Berlin sauf le cas AN de (b) avant 170b490e9d (vert depuis). Build `npx vite build` : **140 assets** (MAX_ASSETS 140).
+
+Tête : `m10/b-personal-rechte-1204` @170b490e9d — commits B4 : 1a2f585e82, 1ad277fcab, 0d0f610a8f, d9658d18d9, 6edd32bb71, a13370e386, b1053fcfdb, 170b490e9d.
