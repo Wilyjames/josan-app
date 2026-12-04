@@ -21,6 +21,12 @@ import { tagesberichtNetzAn } from "./schalter.js";
 import { fehlerAus } from "./repository.js";
 import { rejoue, werteVon, elementSchutz, stufeVon, AKTIONEN, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
 import { verlaufAusschnitt, verlaufBasis } from "./rejeuReglage.js";
+import { KATALOG } from "../../lib/zwilling/katalog.js";
+
+/** La LISTE FERMÉE des conditions de fin (décision du 04.12) : les 21 du catalogue, chacune à son pas — { "ablauf#nr": quelle }.
+ *  Le serveur en garde la copie (netz_schritt_steuerung_ende_katalog, 20261204201000 ; banc : égalité clé par clé). */
+export const ENDE_KATALOG = Object.freeze(Object.fromEntries(KATALOG.flatMap((m) => (m.schritte || []).filter((s) => s && s.ende)
+  .map((s) => [`${m.id}#${s.nr}`, s.ende])).sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0))));
 
 export const SCHRITT_STEUERUNG_SCHALTER = "zwilling:schritt_steuerung_1204";
 /** Vrai seulement si `tagesbericht:netz` ET `zwilling:schritt_steuerung_1204` disent « an » ; toute erreur = AUS. */
@@ -37,7 +43,6 @@ export const GRUND_MAX = 300;
 export const ARTEN = Object.freeze(["ordnung", "ende", "automatik", "einstufung"]);
 export const KATEGORIEN = Object.freeze(["frei", "plan", "person", "signatur", "kunde", "geld", "unumkehrbar", "paie"]);
 const RANG = (k) => (k === "paie" ? 3 : k === "geld" || k === "kunde" ? 2 : 0);
-const QUELLE = /^[a-z]+:[A-Za-z0-9_:#./-]{1,120}$/;
 
 export const SCHRITT_TEXT = Object.freeze({
   titel: "Schritt steuern",
@@ -51,6 +56,7 @@ export const SCHRITT_TEXT = Object.freeze({
   frei_bestaetigen: "„frei“ heißt: dieses Element läuft danach automatisch (Stufe 3), ohne Vorschlag und ohne Rückfrage. Bitte bestätigen.",
   automatik_schutz: "Geschützter Schritt: höchstens Stufe 1 (Lohn: 0).",
   nicht_gelesen: "Die letzten vier Wochen konnten nicht gelesen werden — keine Simulation möglich.",
+  ende_kein_katalog: "Für diesen Schritt kennt der Katalog keine Endbedingung (nur die Bedingungen des Katalogs sind wählbar).",
   ende_nicht_nachgespielt: "Eine neue Endbedingung wird nicht nachgespielt (es gibt keine Geschichte dieser Fakten) — die Simulation zeigt nur, was sonst gleich bleibt.",
   ordnung_neu: "Die getauschten Schritte gelten danach als „geändert“: das Netz schlägt sie nur noch vor (höchstens Stufe 1), bis sie neu eingestuft sind.",
   ausschnitt: "Nachgespielt wird nur dieser Ablauf; Obergrenzen, die alle Abläufe teilen, werden hier nicht gerechnet.",
@@ -110,6 +116,11 @@ export const schrittRepository = Object.freeze({
     return aufruf(SCHRITT_TEXT.nicht_gespeichert, (s) => s.rpc("netz_schritt_steuerung_anwenden",
       { p_entwurf: entwurf || {}, p_grund: grund || null, p_stand: stand ?? null, p_ergebnis: ergebnis || null }));
   },
+  /** Übernehmen d'une Endbedingung (liste fermée, au serveur) : écrit par la Steuerung existante avec la simulation annoncée. */
+  ende({ ende, grund, version, simulation } = {}) {
+    return aufruf(SCHRITT_TEXT.nicht_gespeichert, (s) => s.rpc("netz_schritt_steuerung_ende", { ...(ende || {}), p_grund: grund || null,
+      p_version: version ?? null, p_simulation: simulation || null }));
+  },
   zurueck({ version, grund } = {}) {
     return aufruf(SCHRITT_TEXT.nicht_gespeichert, (s) => s.rpc("netz_schritt_steuerung_zurueck", { p_version: version ?? null, p_grund: grund || null }));
   },
@@ -123,7 +134,7 @@ const schrittVon = (m, nr) => (m && Array.isArray(m.schritte) ? m.schritte.find(
  * Le brouillon de l'écran → un changement jugé (comme le serveur le jugera ; le serveur reste la garde) :
  * { art, ablaufId, nr, …, server: le brouillon des RPC neuves | steuerung: { p_werte, p_stufen } } | { fehler }
  *  · ordnung   { ablaufId, nr, wert }            : les pas nr et wert échangent leur place
- *  · ende      { ablaufId, nr, quelle, wenn }    : quelle "" = plus de condition de fin
+ *  · ende      { ablaufId, nr, quelle }          : la condition du catalogue de ce pas (ENDE_KATALOG) ou "" = aucune
  *  · automatik { ablaufId, nr, stufen: {aktion: 0–3 | ""} } : le niveau de chaque geste de ce pas (une ligne par geste)
  *  · einstufung { elementArt: ablauf|schritt, ablaufId, nr?, kategorie, bestaetigt }
  */
@@ -155,14 +166,15 @@ export function schrittAenderung(e, { verlauf = null, modelle = [] } = {}) {
     return { art: "ordnung", ablaufId: m.id, nr, wert: w, server: { art: "ordnung", ablauf_id: m.id, nr, wert: w } };
   }
   if (e.art === "ende") {
-    const quelle = txt(e.quelle); const wenn = e.wenn === "weg" ? "weg" : "da";
-    if (quelle && !QUELLE.test(quelle)) return { fehler: SCHRITT_TEXT.ungueltig };
+    const quelle = txt(e.quelle); const wenn = "da";   // liste fermée : la condition du catalogue de CE pas (« da »), ou aucune
+    if (quelle && quelle !== ENDE_KATALOG[element]) return { fehler: SCHRITT_TEXT.ende_kein_katalog, abgelehnt: true };
     const alt = istObj(werte.schritt_ende) ? werte.schritt_ende : {};
     const vorher = istObj(alt[element]) ? alt[element] : null;
     if ((!quelle && !vorher) || (vorher && quelle === txt(vorher.quelle) && wenn === (vorher.wenn === "weg" ? "weg" : "da"))) return { fehler: SCHRITT_TEXT.gleich, gleich: true };
     const neu = { ...alt };
     if (quelle) neu[element] = { quelle, wenn }; else delete neu[element];
-    return { art: "ende", ablaufId: m.id, nr, element, alt: vorher, wert: quelle ? { quelle, wenn } : null, steuerung: { p_werte: { schritt_ende: neu }, p_stufen: [] } };
+    return { art: "ende", ablaufId: m.id, nr, element, alt: vorher, wert: quelle ? { quelle, wenn } : null, steuerung: { p_werte: { schritt_ende: neu }, p_stufen: [] },
+      ende: { p_ablauf: m.id, p_nr: nr, p_quelle: quelle || null } };
   }
   // automatik : une ligne de niveau par geste changé (art schritt, l'élément « ablauf#nr »)
   const schutz = verlauf ? elementSchutz(verlauf, werte, "schritt", element) : null;

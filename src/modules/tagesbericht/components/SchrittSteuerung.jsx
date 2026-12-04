@@ -13,11 +13,11 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js";
 import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";   // le jumeau hors du fil principal (Worker du lot R)
 import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
-  SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX } from "../schrittSteuerung.js";
+  SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX, ENDE_KATALOG } from "../schrittSteuerung.js";
 
 const AKTIONEN = ["starten", "schliessen", "weitergeben", "erinnern"];
 const KAT_TEXT = { ...SCHUTZ_TEXT, frei: "frei (automatisch)", unumkehrbar: "nicht umkehrbar" };
-const leer = () => ({ art: "ordnung", nr: null, wert: null, quelle: "", wenn: "da", stufen: {}, elementArt: "schritt", kategorie: "", bestaetigt: false });
+const leer = () => ({ art: "ordnung", nr: null, wert: null, quelle: "", stufen: {}, elementArt: "schritt", kategorie: "", bestaetigt: false });
 
 /** @param {{ verlauf?: object|null, modelle?: object[], steuerungRepo?: object, repo?: object, neuLaden?: Function, startOffen?: boolean, startVersionen?: object|null }} props */
 export default function SchrittSteuerung({ verlauf = null, modelle = [], steuerungRepo = null, repo = schrittRepository, neuLaden = null,
@@ -106,8 +106,10 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
     try {
       r = sim.a.server
         ? await repo.anwenden({ entwurf: sim.a.server, grund: grund.trim(), stand: sim.p.stand, ergebnis: sim.r.ergebnis })
-        : await steuerungRepo.anwenden({ werte: sim.a.steuerung.p_werte, stufen: sim.a.steuerung.p_stufen, grund: grund.trim(),
-          version: verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null, simulation: sim.id });
+        : sim.a.ende
+          ? await repo.ende({ ende: sim.a.ende, grund: grund.trim(), version: verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null, simulation: sim.id })
+          : await steuerungRepo.anwenden({ werte: sim.a.steuerung.p_werte, stufen: sim.a.steuerung.p_stufen, grund: grund.trim(),
+            version: verlauf && verlauf.einstellungen ? verlauf.einstellungen.version : null, simulation: sim.id });
     } catch { r = { fehler: SCHRITT_TEXT.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(r)) { await fehler(r); return; }
@@ -172,15 +174,10 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
                 ? wahl("schritt-nr", "Schritt", e.nr === null ? "" : String(e.nr), (v) => setzen({ nr: zahl(v) }), schrittOptionen) : null}
               {ablaufId && e.art === "ordnung"
                 ? wahl("schritt-platz", "Tauschen mit Platz", e.wert === null ? "" : String(e.wert), (v) => setzen({ wert: zahl(v) }), schrittOptionen) : null}
-              {ablaufId && e.art === "ende" ? (
-                <>
-                  <label className="tb-feld">
-                    <span>{tt("Endbedingung: Fakt (z. B. glocke:…, ereignis:… ; leer = keine)")}</span>
-                    <input className="tb-feld-text" type="text" maxLength={130} value={e.quelle} data-schritt-feld="quelle" onChange={(ev) => setzen({ quelle: ev.target.value })} />
-                  </label>
-                  {wahl("schritt-wenn", "Schritt endet, wenn der Fakt …", e.wenn, (v) => setzen({ wenn: v }), [{ wert: "da", text: "da ist" }, { wert: "weg", text: "weg ist" }])}
-                </>
-              ) : null}
+              {ablaufId && e.art === "ende" && e.nr ? (ENDE_KATALOG[`${ablaufId}#${e.nr}`]
+                ? wahl("schritt-ende", "Endbedingung (Katalog)", e.quelle, (v) => setzen({ quelle: v }),
+                  [{ wert: "", text: "keine" }, { wert: ENDE_KATALOG[`${ablaufId}#${e.nr}`], text: `${ENDE_KATALOG[`${ablaufId}#${e.nr}`]} — da` }])
+                : <p className="tb-hinweis" data-schritt-ende="kein-katalog">{tt(SCHRITT_TEXT.ende_kein_katalog)}</p>) : null}
               {ablaufId && e.art === "automatik" && e.nr ? AKTIONEN.map((k) => (
                 <div key={k}>{wahl(`schritt-stufe-${k}`, `Automatik · ${AKTION_TEXT[k]}`, e.stufen[k] === undefined ? "" : String(e.stufen[k]),
                   (v) => setzen({ stufen: { ...e.stufen, [k]: v === "" ? undefined : Number(v) } }),

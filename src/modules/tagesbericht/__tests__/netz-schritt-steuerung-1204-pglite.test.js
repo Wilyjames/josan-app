@@ -11,6 +11,8 @@
 //      anwenden + Zurücksetzen (sans ligne d'avant : empreinte morte, l'élément redevient non classé) ; jamais de montée
 //   ⑤ inverse refusé sous la clé et tant qu'une version existe ; fichier : 0 DELETE, chaque fonction definer + search_path ''
 //   ⑥ temps : chaque RPC < 1 s au volume
+//   ⑦ Endbedingung, LISTE FERMÉE (décision du 04.12) : hors catalogue ou pas étranger → 22023 ; la condition du catalogue de CE pas
+//      → écrite par la Steuerung existante (simulation annoncée), une version de la Steuerung ; sans simulation → refusé
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -101,7 +103,7 @@ describe("① clé AUS : 55000 en premier, rien n'écrit", () => {
       expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_schritt_steuerung%'")).n).toBe(0);
       expect((await eins("select to_regclass('public.netz_schritt_steuerung_versionen') t")).t).not.toBeNull();
       await db.exec(MIG);
-      expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_schritt_steuerung%'")).n).toBe(14);
+      expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_schritt_steuerung%'")).n).toBe(16);
     } finally { await db.exec("rollback"); }
   });
 });
@@ -230,7 +232,7 @@ describe("⑤ inverse et fichier", () => {
     await ohne(CLE);
     await db.exec("begin");
     try { await db.exec(INV); expect.unreachable(); } catch (e) { expect(`${e.code} ${e.message}`).toMatch(/^55000 .*Versionen/); } finally { await db.exec("rollback"); }
-    expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_schritt_steuerung%'")).n).toBe(14);
+    expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_schritt_steuerung%'")).n).toBe(16);
     await schalter({ [CLE]: "an" });
   });
   it("0 DELETE ; chaque fonction SECURITY DEFINER + search_path '' ; rien pour anon ; table fermée", async () => {
@@ -239,14 +241,14 @@ describe("⑤ inverse et fichier", () => {
     expect(MIG).not.toMatch(/\bdrop\s+(table|function|column)\b/i);
     expect(INV).not.toMatch(/\bdrop\s+(table|column)\b/i);
     const f = await q(`select proname, prosecdef, proconfig, coalesce(proacl::text, '') acl from pg_proc where proname like 'netz_schritt_steuerung%'`);
-    expect(f.length).toBe(14);
+    expect(f.length).toBe(16);
     for (const x of f) {
       expect(x.prosecdef, x.proname).toBe(true);
       expect(x.proconfig, x.proname).toEqual(['search_path=""']);
       expect(x.acl, x.proname).not.toMatch(/anon=X/);
     }
     const offen = f.filter((x) => /authenticated=X/.test(x.acl)).map((x) => x.proname).sort();
-    expect(offen).toEqual(["netz_schritt_steuerung_anwenden", "netz_schritt_steuerung_lesen", "netz_schritt_steuerung_pruefen", "netz_schritt_steuerung_zurueck"]);
+    expect(offen).toEqual(["netz_schritt_steuerung_anwenden", "netz_schritt_steuerung_ende", "netz_schritt_steuerung_lesen", "netz_schritt_steuerung_pruefen", "netz_schritt_steuerung_zurueck"]);
     expect(await als("chefin", "select count(*)::int r from public.netz_schritt_steuerung_versionen")).toMatch(/^42501 /);
   });
 });
@@ -261,5 +263,30 @@ describe("⑥ temps au volume", () => {
     const t4 = await zeit(() => lesen("chefin"));
     for (const t of [t1, t2, t3, t4]) expect(t.ms).toBeLessThan(1000);
     console.log(`t8 temps (ms) : pruefen ${t1.ms.toFixed(1)} · anwenden ${t2.ms.toFixed(1)} · zurueck ${t3.ms.toFixed(1)} · lesen ${t4.ms.toFixed(1)}`);
+  });
+});
+
+describe("⑦ Endbedingung — liste fermée (les 21 conditions du catalogue)", () => {
+  it("hors catalogue / pas étranger : 22023 ; hors Leitung : 42501 ; sans simulation : refusé ; condition du catalogue : écrite par la Steuerung", async () => {
+    const alt = (await eins("select coalesce(public.netz_motor_werte() -> 'schritt_ende', '{}'::jsonb) e")).e;
+    const version = (await eins("select version from public.netz_motor_einstellungen where id = 1")).version;
+    const vor = await stand();
+    const ende = (ab, nr, quelle, sim = null, k = "chefin") => als(k, "select public.netz_schritt_steuerung_ende($1, $2, $3, 'Ende testen', $4, $5::uuid) r", [ab, nr, quelle, version, sim]);
+    expect(await ende("nachtrag", 4, "glocke:frei_erfunden")).toMatch(/^22023 Endbedingung nicht im Katalog/);
+    expect(await ende("nachtrag", 5, "glocke:nachtrag_eingereicht")).toMatch(/^22023 Endbedingung nicht im Katalog/);
+    expect(await ende("ord_frei", 1, "glocke:nachtrag_eingereicht")).toMatch(/^22023 Endbedingung nicht im Katalog/);
+    expect(await ende("nachtrag", 4, "glocke:nachtrag_eingereicht", null, "ma")).toMatch(/^42501 /);
+    expect(await ende("nachtrag", 4, "glocke:nachtrag_eingereicht")).toMatch(/^(55000|22023) /);   // sans simulation : la Steuerung refuse
+    expect(await stand()).toEqual(vor);
+    const werte = { schritt_ende: { ...alt, "nachtrag#4": { quelle: "glocke:nachtrag_eingereicht", wenn: "da" } } };
+    const vs = (await eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) s")).s;
+    const sim = await als("chefin", "select public.netz_steuerung_simulation_melden($1::jsonb, '[]'::jsonb, $2, $3::jsonb) r",
+      [J(werte), version, J({ ...ERG("ende"), verlauf_stand: vs, verlauf_tage: 28 })]);
+    expect(sim, J(sim)).toHaveProperty("simulation_id");
+    const r = await ende("nachtrag", 4, "glocke:nachtrag_eingereicht", sim.simulation_id);
+    expect(typeof r, J(r)).toBe("object");
+    expect((await eins("select public.netz_motor_werte() -> 'schritt_ende' -> 'nachtrag#4' e")).e).toEqual({ quelle: "glocke:nachtrag_eingereicht", wenn: "da" });
+    expect((await eins("select version from public.netz_motor_einstellungen where id = 1")).version).toBe(version + 1);
+    expect(await ende("nachtrag", 4, "glocke:nachtrag_eingereicht")).toMatch(/^22023 Keine Änderung/);
   });
 });

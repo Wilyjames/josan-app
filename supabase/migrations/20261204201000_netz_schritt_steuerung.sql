@@ -44,6 +44,9 @@
 --     empreinte est MORTE (l'élément redevient « nicht eingestuft », ≤ 1) ; 0 DELETE. UN RETOUR D'EINSTUFUNG NE MONTE JAMAIS :
 --     si un seul niveau effectif (netz_motor_stufe) monterait, ou si une classe Lohn / Geld / Kunde descendrait : 22023,
 --     rien d'écrit — monter passe par une Einstufung simulée.
+--  ⑥ ENDBEDINGUNG, LISTE FERMÉE (décision du 04.12) : netz_schritt_steuerung_ende_katalog() = les 21 conditions du catalogue
+--     (katalog.js), chacune à son pas ; netz_schritt_steuerung_ende(…) n'accepte que la condition du catalogue de CE pas (ou
+--     aucune) et écrit par la Steuerung EXISTANTE (netz_steuerung_anwenden : simulation, version, retour) — 16 fonctions en tout.
 --  ⑤ netz_schritt_steuerung_lesen() → { liste (50 dernières ; « von_ich », « gilt »), ablaeufe [{ id, version }],
 --     klassen [{ art, element, kategorie, version, lebendig }] } — ids et nombres, aucun nom, aucun uuid.
 -- PAIE : aucune table ni fonction de Lohn, Urlaub, Abwesenheit, Zeitbefund ou Stundenzettel n'est lue ; aucun niveau touché.
@@ -656,3 +659,51 @@ end;
 $$;
 revoke all on function public.netz_schritt_steuerung_lesen() from public, anon;
 grant execute on function public.netz_schritt_steuerung_lesen() to authenticated, service_role;
+
+-- ⑥ ENDBEDINGUNG : LISTE FERMÉE (décision M10/propriétaire 04.12, pt 6) — les 21 conditions de fin du catalogue (katalog.js,
+--    KATALOG[].schritte[].ende : 12 Glocken, 9 conditions de chaîne), chacune À SON PAS ; pas de texte libre. Copie du code : le banc
+--    schritt-steuerung-1204 prouve l'égalité clé par clé. Le pas reçoit SA condition du catalogue (wenn = da) ou aucune.
+create or replace function public.netz_schritt_steuerung_ende_katalog()
+returns jsonb
+language sql
+immutable
+security definer
+set search_path = ''
+as $$
+  select '{"abwesenheit_ersatz#1":"glocke:au_eingegangen","abwesenheit_ersatz#3":"bedingung:abwesenheit.kunde_entschieden","einsatz_zur_rechnung#7":"glocke:rechnung_zugeordnet","fahrzeug#1":"bedingung:erneuerung_tuev.erneuert","fahrzeug#3":"bedingung:erneuerung_tuev.einsaetze_gesichert","fahrzeug_nehmen#2":"glocke:fz_protokoll","fahrzeug_rueckgabe#1":"glocke:fz_protokoll","fuehrerschein_kontrolle#1":"bedingung:erneuerung_fuehrerschein.erneuert","fuehrerschein_kontrolle#3":"bedingung:erneuerung_fuehrerschein.einsaetze_gesichert","ln_anforderung#1":"glocke:ln_angefordert","nachtrag#4":"glocke:nachtrag_eingereicht","nachtrag#5":"glocke:nachtrag_entschieden","nachweis_ablauf#1":"glocke:dokument_angefordert","nachweis_ablauf#2":"bedingung:erneuerung_nachweis.einsaetze_gesichert","nachweis_ablauf#3":"glocke:dokument_freigegeben","neue_baustelle#1":"bedingung:neuer_auftrag.machbarkeit_entschieden","neue_baustelle#4":"bedingung:neuer_auftrag.unterkunft_geprueft","neueinstellung#2":"bedingung:aufnahme.stammdaten_angelegt","tank_beleg_fehlt#3":"glocke:kraftstoff_rueckzahlung","unterkunft#5":"glocke:unterkunft_zugewiesen","unterweisung_schulung#2":"glocke:schulung_angekuendigt"}'::jsonb;
+$$;
+revoke all on function public.netz_schritt_steuerung_ende_katalog() from public, anon, authenticated;
+grant execute on function public.netz_schritt_steuerung_ende_katalog() to service_role;
+
+-- « Übernehmen » d'une Endbedingung : la Leitung, sous la clé ; la condition DOIT être celle du catalogue pour ce pas (ou aucune) ;
+-- l'écriture passe par la Steuerung EXISTANTE (netz_steuerung_anwenden : sa simulation exigée, sa version, son PT409, son retour).
+create or replace function public.netz_schritt_steuerung_ende(p_ablauf text, p_nr int, p_quelle text, p_grund text, p_version int, p_simulation uuid)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_wer uuid := public.netz_schritt_steuerung_leitung();   -- 55000 (clé AUS) puis 42501
+  v_key text;
+  v_alt jsonb;
+  v_neu jsonb;
+begin
+  if coalesce(p_ablauf, '') !~ '^[a-z0-9_]{2,40}$' or p_nr is null or p_nr not between 1 and 8 then
+    raise exception 'Entwurf ungültig: Schritt' using errcode = '22023', detail = 'ungueltig';
+  end if;
+  v_key := p_ablauf || '#' || p_nr::text;
+  if p_quelle is not null and p_quelle is distinct from (public.netz_schritt_steuerung_ende_katalog() ->> v_key) then
+    raise exception 'Endbedingung nicht im Katalog für diesen Schritt — nur die Bedingungen des Katalogs' using errcode = '22023', detail = 'nicht_im_katalog';
+  end if;
+  v_alt := coalesce(case when jsonb_typeof(public.netz_motor_werte() -> 'schritt_ende') = 'object' then public.netz_motor_werte() -> 'schritt_ende' end, '{}'::jsonb);
+  v_neu := case when p_quelle is null then v_alt - v_key else v_alt || jsonb_build_object(v_key, jsonb_build_object('quelle', p_quelle, 'wenn', 'da')) end;
+  if v_neu = v_alt then
+    raise exception 'Keine Änderung: so ist die Endbedingung schon' using errcode = '22023', detail = 'gleich';
+  end if;
+  return public.netz_steuerung_anwenden(jsonb_build_object('schritt_ende', v_neu), '[]'::jsonb, p_grund, p_version, p_simulation);
+end;
+$$;
+revoke all on function public.netz_schritt_steuerung_ende(text, int, text, text, int, uuid) from public, anon;
+grant execute on function public.netz_schritt_steuerung_ende(text, int, text, text, int, uuid) to authenticated, service_role;

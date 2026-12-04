@@ -15,6 +15,8 @@ begin
   end if;
 end
 $inv$;
+drop function if exists public.netz_schritt_steuerung_ende(text, int, text, text, int, uuid);
+drop function if exists public.netz_schritt_steuerung_ende_katalog();
 drop function if exists public.netz_schritt_steuerung_lesen();
 drop function if exists public.netz_schritt_steuerung_zurueck(int, text);
 drop function if exists public.netz_schritt_steuerung_anwenden(jsonb, text, int, jsonb);
