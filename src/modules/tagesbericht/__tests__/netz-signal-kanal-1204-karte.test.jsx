@@ -22,7 +22,7 @@ import { KARTE_NETZ } from "./_netz-cockpit-daten.js";
 
 const g = (id, aktion, signal, iso, n = 1) => ({ id, aktion, signal, erledigt_am: iso, erstellt_am: iso, durch_motor: true, zustand: "ausgefuehrt", empfaenger_n: n });
 const VERLAUF = { stichtag: "2026-12-04", von: "2026-11-06", aktionen: [g("a1", "starten", "glocke:krank", "2026-12-01T22:30:00Z", 2), g("a2", "erinnern", "frist:tuev", "2026-12-02T09:00:00Z")] };
-const LESEN = { kanaele: [{ signal: "*", kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null, version: 3 }],
+const LESEN = { kanaele: [{ signal: "*", kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null, digest_stunde: 7, wochenende: false, version: 3 }],
   liste: [{ version: 3, art: "anwenden", signal: "*", alt: { kanal: "glocke", ruhe: "keine" }, neu: { kanal: "glocke", ruhe: "keine" }, zurueck_auf: null, grund: "erste", von_ich: true, gilt: true }],
   digest: { stunde: 7, bereit: true, offen: 0 }, grenzen: { max_glocken_pro_empfaenger_tag: 3, max_glocken_pro_lauf: 10 } };
 const repos = (o = {}) => ({
@@ -64,14 +64,14 @@ describe("① la carte", () => {
     geste(r, "simulieren").props.onClick(); r = zeichnen(m.el);
     expect(rufe(p)).toBe(vor);
     expect(attr(r, "data-kanal-ergebnis").length).toBe(1);
-    expect(r.allesText()).toContain("alle Signale: Glocke sofort · keine Ruhezeit → Glocke sofort · Ruhezeit 22:00–06:00");
+    expect(r.allesText()).toContain("alle Signale: Glocke sofort · keine Ruhezeit · Sammelmeldung 07:00 → Glocke sofort · Ruhezeit 22:00–06:00 · Sammelmeldung 07:00");
     expect(attr(r, "data-kanal-zeile", "verschoben").length).toBe(1);
     expect(geste(r, "uebernehmen").props.disabled).toBe(true);   // sans motif : gris
     attr(r, "data-kanal-grund")[0].props.onChange({ target: { value: "Nachts Ruhe" } }); r = zeichnen(m.el);
     await geste(r, "uebernehmen").props.onClick(); r = await m.neu();
     expect(p.repo.anwenden).toHaveBeenCalledTimes(1);
     const arg = p.repo.anwenden.mock.calls[0][0];
-    expect(arg.entwurf).toEqual({ art: "signal_kanal", signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 });
+    expect(arg.entwurf).toEqual({ art: "signal_kanal", signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, digest_stunde: 7, wochenende: false });
     expect(arg.stand).toBe(3);
     expect(arg.grund).toBe("Nachts Ruhe");
     expect(arg.ergebnis).toMatchObject({ art: "signal_kanal", von: "2026-11-06", stichtag: "2026-12-04", gesten: 2, verschoben_neu: 2 });

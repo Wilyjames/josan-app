@@ -34,7 +34,7 @@ const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
 const ohneLos = (s) => s.split("\n").filter((l) => !l.includes("-- lot t6b")).join("\n");
 const FUNKTIONEN = ["netz_signal_kanal_an()", "netz_signal_kanal_leitung()", "netz_signal_kanal_zeile(text)", "netz_signal_kanal_digest_bereit()",
-  "netz_signal_kanal_ruhe_ende(integer,integer,timestamp with time zone)", "netz_signal_kanal_von(text)", "netz_signal_kanal_ablegen(uuid[],uuid,text)",
+  "netz_signal_kanal_ruhe_ende(integer,integer,timestamp with time zone)", "netz_signal_kanal_ruhe_bis(jsonb,timestamp with time zone)", "netz_signal_kanal_von(text)", "netz_signal_kanal_ablegen(uuid[],uuid,text)",
   "netz_signal_kanal_zustellen(boolean)", "netz_signal_kanal_ticken()", "netz_signal_kanal_nachliefern()", "netz_signal_kanal_form(text,jsonb)",
   "netz_signal_kanal_anwenden(jsonb,text,integer,jsonb)", "netz_signal_kanal_zurueck(integer,text)", "netz_signal_kanal_lesen()"];
 const TABELLEN = ["netz_signal_kanaele", "netz_signal_kanal_versionen", "netz_signal_kanal_zustellung", "netz_signal_kanal_uhr"];
@@ -108,9 +108,12 @@ const stand = async () => eins(`select (select count(*) from public.netz_signal_
   (select count(*) from public.netz_signal_kanal_zustellung)::int z, (select to_jsonb(u) from public.netz_signal_kanal_uhr u) u,
   (select md5(coalesce(string_agg(art || element || aktion || stufe, '|' order by art, element, aktion), '')) from public.netz_motor_stufen) st,
   (select count(*) from public.netz_motor_aktionen)::int a, (select count(*) from public.notifications)::int n`);
-const setze = (zeilen) => q(`insert into public.netz_signal_kanaele (signal, kanal, ruhe, ruhe_von, ruhe_bis, version)
-  select x.signal, x.kanal, x.ruhe, x.ruhe_von, x.ruhe_bis, 1 from jsonb_to_recordset($1::jsonb) x(signal text, kanal text, ruhe text, ruhe_von int, ruhe_bis int)
-  on conflict (signal) do update set kanal = excluded.kanal, ruhe = excluded.ruhe, ruhe_von = excluded.ruhe_von, ruhe_bis = excluded.ruhe_bis`, [J(zeilen)]);
+const setze = (zeilen) => q(`insert into public.netz_signal_kanaele (signal, kanal, ruhe, ruhe_von, ruhe_bis, digest_stunde, wochenende, version)
+  select x.signal, x.kanal, x.ruhe, x.ruhe_von, x.ruhe_bis, case when x.signal = '*' then coalesce(x.digest_stunde, 7) end,
+         case when x.signal = '*' then coalesce(x.wochenende, false) end, 1
+    from jsonb_to_recordset($1::jsonb) x(signal text, kanal text, ruhe text, ruhe_von int, ruhe_bis int, digest_stunde int, wochenende boolean)
+  on conflict (signal) do update set kanal = excluded.kanal, ruhe = excluded.ruhe, ruhe_von = excluded.ruhe_von, ruhe_bis = excluded.ruhe_bis,
+    digest_stunde = excluded.digest_stunde, wochenende = excluded.wochenende`, [J(zeilen)]);
 const takt = () => q("update public.netz_signal_kanal_uhr set letzter_lauf = now() where id = 1");   // le battement du passage de délivrance
 /** une fenêtre d'heures calmes qui contient MAINTENANT (heure de Berlin) / qui ne le contient pas */
 const fenster = async () => { const h = (await eins("select extract(hour from (now() at time zone 'Europe/Berlin'))::int h")).h; return { drin: [h, (h + 2) % 24], draussen: [(h + 2) % 24, (h + 4) % 24] }; };
@@ -287,6 +290,29 @@ describe("② AN : le canal et les heures calmes — rien d'autre", () => {
       expect(geklingelt).toBeGreaterThan(0);
     });
   }, 600_000);
+  it("décision M10 pt 20 : une escalade vers la Leitung / la GF (erinnern, palier ≥ 3) sonne toujours, même sous still / digest « * »", async () => {
+    await imTx(async () => {
+      await schalter({ [CLE]: "an" });
+      await setze([{ signal: "*", kanal: "still", ruhe: "keine" }]);
+      const kand = await q(`select a.id, a.palier from public.netz_motor_aktionen a join public.netz_motor_vorgaenge v on v.id = a.vorgang_id
+        where a.aktion = 'erinnern' and a.zustand in ('wartet', 'vorgeschlagen') and v.stand = 'offen' order by a.id limit 6`);
+      expect(kand.length).toBeGreaterThan(1);
+      // palier forcé dans la transaction annulée : 3 (Leitung) pour la moitié, 1 pour l'autre
+      let n3 = 0; let n1 = 0;
+      for (const [i, k] of kand.entries()) {
+        const p = i % 2 === 0 ? 3 : 1;
+        await q("update public.netz_motor_aktionen set palier = $2, stufe = 3 where id = $1", [k.id, p]);
+        await q("insert into public.netz_motor_stufen (art, element, aktion, stufe) select 'ablauf', ablauf_id, 'erinnern', 3 from public.netz_motor_aktionen where id = $1 on conflict do nothing", [k.id]);
+        const r = (await eins("select public.netz_motor_ausfuehren($1, 'motor') r", [k.id])).r;
+        if (r !== "ausgefuehrt") continue;
+        const gl = (await eins("select count(*)::int n from public.notifications where quelle_id = 'netz:motor:' || $1::text", [k.id])).n;
+        const zs = (await eins("select count(*)::int n from public.netz_signal_kanal_zustellung where aktion_id = $1", [k.id])).n;
+        if (p === 3) { expect([gl > 0, zs], k.id).toEqual([true, 0]); n3 += 1; } else { expect([gl, zs > 0], k.id).toEqual([0, true]); n1 += 1; }
+      }
+      expect(n3).toBeGreaterThan(0);
+      expect(n1).toBeGreaterThan(0);
+    });
+  }, 600_000);
   it("paie : aucun niveau lu ni écrit par les fonctions du lot ; aucune table de paie ; 0 DELETE", async () => {
     const src = (await q(`select p.prosrc s from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname like 'netz_signal_kanal%'`)).map((x) => x.s).join("\n");
@@ -344,6 +370,9 @@ describe("④ Übernehmen, versions, Zurücksetzen (clé AN, Leitung)", () => {
     }
     expect(await anwenden("chefin", { ...g, signal: "*", ruhe: "keine", ruhe_von: 22 })).toMatch(/^22023 /);
     expect(await anwenden("chefin", { ...g, signal: "*", ablauf_id: "x" })).toMatch(/^22023 /);
+    for (const x of [{ digest_stunde: 24 }, { digest_stunde: 6.5 }, { digest_stunde: "6" }, { wochenende: "ja" }]) expect(await anwenden("chefin", { ...g, signal: "*", ...x }), J(x)).toMatch(/^22023 /);
+    expect(await anwenden("chefin", { ...g, signal: "glocke:typ_vor", wochenende: true })).toMatch(/^22023 /);
+    expect(await anwenden("chefin", { ...g, signal: "glocke:typ_vor", digest_stunde: 6 })).toMatch(/^22023 /);
     expect(await anwenden("chefin", { ...g, art: "signal_schwelle", signal: "*" })).toMatch(/^22023 /);
     expect(await anwenden("chefin", { ...g, signal: "*", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 }, { grund: "x" })).toMatch(/^22023 /);
     expect(await anwenden("chefin", { ...g, signal: "*" })).toMatch(/^22023 Keine Änderung/);   // « * » : glocke, keine = déjà en vigueur
@@ -361,18 +390,18 @@ describe("④ Übernehmen, versions, Zurücksetzen (clé AN, Leitung)", () => {
   it("Übernehmen : version 1, l'état en vigueur ; version lue périmée : PT409 ; Zurücksetzen : version neuve, l'avant revient ; deux fois : PT409 ; « gilt »", async () => {
     const st0 = await stand();
     const e = { art: "signal_kanal", signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 };
-    expect(await anwenden("chefin", e, { stand: 0 })).toEqual({ version: 1, signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 });
+    expect(await anwenden("chefin", e, { stand: 0 })).toEqual({ version: 1, signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, digest_stunde: 7, wochenende: false });
     expect(await anwenden("chefin", { ...e, kanal: "still" }, { stand: 0 })).toMatch(/^PT409 /);
     expect(await anwenden("chefin", { ...e, kanal: "still" }, { stand: 1 })).toMatchObject({ version: 2, kanal: "still" });
     const typ = { art: "signal_kanal", signal: "glocke:typ_vor", kanal: "glocke", ruhe: "keine" };
-    expect(await anwenden("chefin", typ, { stand: 0 })).toMatchObject({ version: 3, signal: "glocke:typ_vor" });
+    expect(await anwenden("chefin", typ, { stand: 0 })).toMatchObject({ version: 3, signal: "glocke:typ_vor", digest_stunde: null, wochenende: null });
     let l = await als("chefin", "select public.netz_signal_kanal_lesen() r");
     expect(l.kanaele.map((k) => [k.signal, k.kanal, k.ruhe, k.ruhe_von, k.ruhe_bis, k.version])).toEqual([["*", "still", "fenster", 22, 6, 2], ["glocke:typ_vor", "glocke", "keine", null, null, 3]]);
     expect(l.liste.map((v) => [v.version, v.art, v.signal, v.alt.kanal, v.neu.kanal, v.von_ich, v.gilt])).toEqual([
       [3, "anwenden", "glocke:typ_vor", "standard", "glocke", true, true], [2, "anwenden", "*", "glocke", "still", true, true], [1, "anwenden", "*", "glocke", "glocke", true, false]]);
     expect(l.liste[2].ergebnis).toEqual(ERG);
     expect(await als("chefin", "select public.netz_signal_kanal_zurueck(1, 'zurück') r")).toMatch(/^PT409 /);
-    expect(await als("chefin", "select public.netz_signal_kanal_zurueck(2, 'doch läuten') r")).toEqual({ version: 4, signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 });
+    expect(await als("chefin", "select public.netz_signal_kanal_zurueck(2, 'doch läuten') r")).toEqual({ version: 4, signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, digest_stunde: 7, wochenende: false });
     expect(await als("chefin", "select public.netz_signal_kanal_zurueck(2, 'doch läuten') r")).toMatch(/^PT409 /);
     expect(await als("chefin", "select public.netz_signal_kanal_zurueck(4, 'x') r")).toMatch(/^22023 /);
     expect(await als("chefin", "select public.netz_signal_kanal_zurueck(99, 'nicht da') r")).toMatch(/^22023 /);

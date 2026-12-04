@@ -2,7 +2,7 @@
 //  M10-A14 (04.12) lot t6b — signalKanal.js (PUR) : la règle (miroir du serveur) et le rejeu de 4 semaines. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { ruheEnde, berlinStunde, kanalZeile, kanalVon, kanalGeste, kanalForm, kanalAenderung, kanalVergleich, kanalSignale, kanalZeilen,
+import { ruheEnde, ruheBis, berlinStunde, kanalZeile, kanalVon, kanalGeste, kanalForm, kanalAenderung, kanalVergleich, kanalSignale, kanalZeilen,
   kanalText, kanalFehler, kanalVersionZeilen, kanalWorte, KANAL_TEXT } from "../signalKanal.js";
 
 const Z = (iso) => Date.parse(iso);
@@ -22,22 +22,36 @@ describe("la règle", () => {
     for (const [v, b] of [[5, 5], [-1, 3], [3, 24], [1.5, 3], [null, 3]]) expect(ruheEnde(v, b, Z("2026-12-04T03:00:00Z"))).toBe(null);
   });
   it("kanalZeile / kanalVon : défauts (« * » glocke, keine ; un type suit « * ») ; un type a sa fenêtre ou « keine » ; digest sans battement = glocke", () => {
-    expect(kanalZeile([], "*")).toEqual({ kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null, version: 0 });
+    expect(kanalZeile([], "*")).toEqual({ kanal: "glocke", ruhe: "keine", ruhe_von: null, ruhe_bis: null, digest_stunde: 7, wochenende: false, version: 0 });
     expect(kanalZeile([], "glocke:x")).toMatchObject({ kanal: "standard", ruhe: "standard" });
-    const k = [{ signal: "*", kanal: "digest", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, version: 2 },
+    const k = [{ signal: "*", kanal: "digest", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, digest_stunde: 7, wochenende: false, version: 2 },
       { signal: "glocke:unfall", kanal: "glocke", ruhe: "keine", version: 3 }, { signal: "glocke:leise", kanal: "still", ruhe: "standard", version: 4 }];
-    expect(kanalVon(k, "glocke:x", { digestBereit: true })).toEqual({ kanal: "digest", ruhe_von: 22, ruhe_bis: 6 });
-    expect(kanalVon(k, "glocke:x", { digestBereit: false })).toEqual({ kanal: "glocke", ruhe_von: 22, ruhe_bis: 6 });
-    expect(kanalVon(k, null, { digestBereit: true })).toEqual({ kanal: "digest", ruhe_von: 22, ruhe_bis: 6 });
-    expect(kanalVon(k, "glocke:unfall")).toEqual({ kanal: "glocke", ruhe_von: null, ruhe_bis: null });
-    expect(kanalVon(k, "glocke:leise")).toEqual({ kanal: "still", ruhe_von: 22, ruhe_bis: 6 });
+    expect(kanalVon(k, "glocke:x", { digestBereit: true })).toEqual({ kanal: "digest", ruhe_von: 22, ruhe_bis: 6, wochenende: false });
+    expect(kanalVon(k, "glocke:x", { digestBereit: false })).toEqual({ kanal: "glocke", ruhe_von: 22, ruhe_bis: 6, wochenende: false });
+    expect(kanalVon(k, null, { digestBereit: true })).toEqual({ kanal: "digest", ruhe_von: 22, ruhe_bis: 6, wochenende: false });
+    expect(kanalVon(k, "glocke:unfall")).toEqual({ kanal: "glocke", ruhe_von: null, ruhe_bis: null, wochenende: false });
+    expect(kanalVon(k, "glocke:leise")).toEqual({ kanal: "still", ruhe_von: 22, ruhe_bis: 6, wochenende: false });
     expect(kanalGeste(k, "glocke:x", Z("2026-12-04T23:00:00Z"))).toEqual({ kanal: "glocke", bis: Z("2026-12-05T05:00:00Z") });
     expect(kanalGeste(k, "glocke:unfall", Z("2026-12-04T23:00:00Z"))).toEqual({ kanal: "glocke", bis: null });
     expect(kanalGeste(k, "glocke:leise", Z("2026-12-04T23:00:00Z"))).toEqual({ kanal: "still", bis: null });
   });
+  it("décisions M10 : escalade Leitung / GF toujours en Glocke ; samedi / dimanche calmes si « wochenende » (→ lundi 0 h)", () => {
+    const k = [{ signal: "*", kanal: "still", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, digest_stunde: 7, wochenende: true, version: 1 },
+      { signal: "glocke:unfall", kanal: "glocke", ruhe: "keine", version: 2 }];
+    const sa = Z("2026-12-05T11:00:00Z");   // samedi 12:00 Berlin
+    expect(kanalGeste(k, "glocke:x", sa, { geste: { aktion: "erinnern", palier: 3 } })).toEqual({ kanal: "glocke", bis: Z("2026-12-06T23:00:00Z") });
+    expect(kanalGeste(k, "glocke:x", sa, { geste: { aktion: "erinnern", palier: 2 } })).toEqual({ kanal: "still", bis: null });
+    expect(kanalGeste(k, "glocke:unfall", sa)).toEqual({ kanal: "glocke", bis: null });   // « keine » : ni fenêtre ni week-end
+    expect(ruheBis({ wochenende: true, ruhe_von: null, ruhe_bis: null }, Z("2026-12-06T22:30:00Z"))).toBe(Z("2026-12-06T23:00:00Z"));   // dimanche 23:30
+    expect(ruheBis({ wochenende: true, ruhe_von: null, ruhe_bis: null }, Z("2026-12-04T11:00:00Z"))).toBe(null);   // vendredi
+    expect(ruheBis({ wochenende: true, ruhe_von: null, ruhe_bis: null }, Z("2026-03-28T11:00:00Z"))).toBe(Z("2026-03-29T22:00:00Z"));   // lundi 30.03 0 h, heure d'été
+  });
   it("kanalForm : la forme fermée du serveur", () => {
-    expect(kanalForm("*", { kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 })).toEqual({ kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 });
-    expect(kanalForm("glocke:x", { kanal: "standard", ruhe: "standard" })).toEqual({ kanal: "standard", ruhe: "standard", ruhe_von: null, ruhe_bis: null });
+    expect(kanalForm("*", { kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 })).toEqual({ kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, digest_stunde: 7, wochenende: false });
+    expect(kanalForm("*", { kanal: "digest", ruhe: "keine", digest_stunde: 6, wochenende: true })).toMatchObject({ digest_stunde: 6, wochenende: true });
+    for (const e of [{ digest_stunde: 24 }, { digest_stunde: 6.5 }, { wochenende: "ja" }]) expect(kanalForm("*", { kanal: "glocke", ruhe: "keine", ...e }).fehler, J(e)).toBeTruthy();
+    expect(kanalForm("glocke:x", { kanal: "glocke", ruhe: "keine", wochenende: true }).fehler).toBeTruthy();
+    expect(kanalForm("glocke:x", { kanal: "standard", ruhe: "standard" })).toEqual({ kanal: "standard", ruhe: "standard", ruhe_von: null, ruhe_bis: null, digest_stunde: null, wochenende: null });
     for (const e of [{ kanal: "standard", ruhe: "keine" }, { kanal: "glocke", ruhe: "standard" }, { kanal: "laut", ruhe: "keine" }, { kanal: "glocke", ruhe: "fenster", ruhe_von: 3, ruhe_bis: 3 },
       { kanal: "glocke", ruhe: "fenster", ruhe_von: "3", ruhe_bis: 4 }, { kanal: "glocke", ruhe: "keine", ruhe_von: 3 }]) expect(kanalForm("*", e).fehler, J(e)).toBeTruthy();
   });
@@ -65,8 +79,8 @@ describe("le changement et le rejeu", () => {
     expect(kanalAenderung({ art: "signal_kanal", signal: "*", kanal: "digest", ruhe: "keine" }, { ...ANTWORT, digest: { bereit: false } })).toMatchObject({ nichtBereit: true });
     expect(kanalAenderung({ art: "signal_kanal", signal: "*", kanal: "glocke", ruhe: "keine" }, null)).toMatchObject({ nichtGelesen: true });
     const a = kanalAenderung({ art: "signal_kanal", signal: "glocke:krank", kanal: "still", ruhe: "standard" }, { ...ANTWORT, kanaele: [{ signal: "glocke:krank", kanal: "digest", ruhe: "standard", version: 7 }] });
-    expect(a).toEqual({ art: "signal_kanal", signal: "glocke:krank", neu: { kanal: "still", ruhe: "standard", ruhe_von: null, ruhe_bis: null },
-      alt: { kanal: "digest", ruhe: "standard", ruhe_von: null, ruhe_bis: null }, stand: 7 });
+    expect(a).toEqual({ art: "signal_kanal", signal: "glocke:krank", neu: { kanal: "still", ruhe: "standard", ruhe_von: null, ruhe_bis: null, digest_stunde: null, wochenende: null },
+      alt: { kanal: "digest", ruhe: "standard", ruhe_von: null, ruhe_bis: null, digest_stunde: null, wochenende: null }, stand: 7 });
   });
   it("le rejeu : heures calmes 22–6 pour « * » — les gestes du Netz seul, qui ont sonné, dans la fenêtre ; rien d'autre", () => {
     const a = kanalAenderung({ art: "signal_kanal", signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 }, ANTWORT);
@@ -76,7 +90,7 @@ describe("le changement et le rejeu", () => {
     expect(r.neu).toEqual({ sofort: 1, verschoben: 3, digest: 0, still: 0, schritte_spaeter: 2, verschoben_median_h: 3.8 });   // 6,5 h et 1 h : médiane 3,75 h, arrondie au dixième
     expect(r.ergebnis).toMatchObject({ art: "signal_kanal", von: "2026-11-06", stichtag: "2026-12-04", gesten: 3, geaendert: 2 });
     expect(kanalZeilen(r).map((z) => z.key)).toEqual(["gesten", "sofort", "verschoben", "spaeter", "digest", "still"]);
-    expect(kanalText(a)).toBe("alle Signale: Glocke sofort · keine Ruhezeit → Glocke sofort · Ruhezeit 22:00–06:00");
+    expect(kanalText(a)).toBe("alle Signale: Glocke sofort · keine Ruhezeit · Sammelmeldung 07:00 → Glocke sofort · Ruhezeit 22:00–06:00 · Sammelmeldung 07:00");
   });
   it("le rejeu d'un type : seulement ce type ; still → aucune Glocke ; digest ; un signal sans geste → « nicht verfügbar »", () => {
     const a = kanalAenderung({ art: "signal_kanal", signal: "glocke:krank", kanal: "still", ruhe: "standard" }, ANTWORT);

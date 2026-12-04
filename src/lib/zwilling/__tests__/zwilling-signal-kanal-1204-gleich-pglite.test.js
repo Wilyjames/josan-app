@@ -11,7 +11,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
 import { netzVolumen } from "./_netz-volumen.js";
-import { ruheEnde, kanalVon, kanalGeste } from "../../../modules/tagesbericht/signalKanal.js";
+import { ruheEnde, ruheBis, kanalVon, kanalGeste } from "../../../modules/tagesbericht/signalKanal.js";
 
 const J = (x) => JSON.stringify(x);
 const CLE = "netz:signal_kanal_1204";
@@ -20,10 +20,13 @@ const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
-const setze = (zeilen) => q(`insert into public.netz_signal_kanaele (signal, kanal, ruhe, ruhe_von, ruhe_bis, version)
-  select x.signal, x.kanal, x.ruhe, x.ruhe_von, x.ruhe_bis, 1 from jsonb_to_recordset($1::jsonb) x(signal text, kanal text, ruhe text, ruhe_von int, ruhe_bis int)
-  on conflict (signal) do update set kanal = excluded.kanal, ruhe = excluded.ruhe, ruhe_von = excluded.ruhe_von, ruhe_bis = excluded.ruhe_bis`, [J(zeilen)]);
-const kanaele = async () => q("select signal, kanal, ruhe, ruhe_von, ruhe_bis, version from public.netz_signal_kanaele order by signal");
+const setze = (zeilen) => q(`insert into public.netz_signal_kanaele (signal, kanal, ruhe, ruhe_von, ruhe_bis, digest_stunde, wochenende, version)
+  select x.signal, x.kanal, x.ruhe, x.ruhe_von, x.ruhe_bis, case when x.signal = '*' then coalesce(x.digest_stunde, 7) end,
+         case when x.signal = '*' then coalesce(x.wochenende, false) end, 1
+    from jsonb_to_recordset($1::jsonb) x(signal text, kanal text, ruhe text, ruhe_von int, ruhe_bis int, digest_stunde int, wochenende boolean)
+  on conflict (signal) do update set kanal = excluded.kanal, ruhe = excluded.ruhe, ruhe_von = excluded.ruhe_von, ruhe_bis = excluded.ruhe_bis,
+    digest_stunde = excluded.digest_stunde, wochenende = excluded.wochenende`, [J(zeilen)]);
+const kanaele = async () => q("select signal, kanal, ruhe, ruhe_von, ruhe_bis, digest_stunde, wochenende, version from public.netz_signal_kanaele order by signal");
 async function imTx(fn) { await db.exec("begin"); try { return await fn(); } finally { await db.exec("rollback"); } }
 
 beforeAll(async () => {
@@ -62,8 +65,24 @@ describe("gleichlauf Kanal und Ruhezeiten : jumeau = moteur", () => {
     expect(drin).toBeGreaterThan(n / 10);
   }, 600_000);
 
+  it("①b jours calmes : netz_signal_kanal_ruhe_bis = ruheBis (semaine / week-end, deux changements d'heure), à la milliseconde", async () => {
+    const sk = [{ wochenende: true, ruhe_von: 22, ruhe_bis: 6 }, { wochenende: true, ruhe_von: null, ruhe_bis: null }, { wochenende: false, ruhe_von: 8, ruhe_bis: 12 }];
+    let n = 0;
+    for (const ab of ["2026-03-26T00:00:00Z", "2026-10-22T00:00:00Z", "2026-12-03T00:00:00Z"]) {
+      const rows = await q(`select x.i, (extract(epoch from t) * 1000)::bigint::text t, (extract(epoch from public.netz_signal_kanal_ruhe_bis(x.sk, t)) * 1000)::bigint::text e
+        from generate_series($1::timestamptz, $1::timestamptz + interval '5 days' - interval '1 minute', interval '30 minutes') t,
+             jsonb_array_elements($2::jsonb) with ordinality x(sk, i)`, [ab, J(sk)]);
+      for (const r of rows) {
+        const js = ruheBis(sk[Number(r.i) - 1], Number(r.t));
+        expect({ i: r.i, t: new Date(Number(r.t)).toISOString(), v: js }).toEqual({ i: r.i, t: new Date(Number(r.t)).toISOString(), v: r.e === null ? null : Number(r.e) });
+        n += 1;
+      }
+    }
+    expect(n).toBe(3 * 3 * 240);
+  }, 600_000);
+
   it("② ce qui vaut : netz_signal_kanal_von = kanalVon (« * » × un type × battement)", async () => {
-    const stern = [{ kanal: "glocke", ruhe: "keine" }, { kanal: "digest", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6 }, { kanal: "still", ruhe: "fenster", ruhe_von: 8, ruhe_bis: 12 }, null];
+    const stern = [{ kanal: "glocke", ruhe: "keine" }, { kanal: "digest", ruhe: "fenster", ruhe_von: 22, ruhe_bis: 6, wochenende: true }, { kanal: "still", ruhe: "fenster", ruhe_von: 8, ruhe_bis: 12 }, null];
     const typ = [{ kanal: "standard", ruhe: "standard" }, { kanal: "glocke", ruhe: "keine" }, { kanal: "digest", ruhe: "standard" }, { kanal: "still", ruhe: "fenster", ruhe_von: 1, ruhe_bis: 4 },
       { kanal: "standard", ruhe: "fenster", ruhe_von: 23, ruhe_bis: 5 }, null];
     let n = 0;
@@ -110,7 +129,7 @@ describe("gleichlauf Kanal und Ruhezeiten : jumeau = moteur", () => {
         const vor = new Map((await q("select id, zustand, faellig_ab from public.netz_motor_aktionen")).map((a) => [a.id, a]));
         await q("select public.netz_motor_ticken()");
         const T = Date.parse((await eins("select to_jsonb(now()) t")).t);
-        const nach = await q(`select a.id, a.aktion, a.signal, a.zustand, a.faellig_ab, a.erledigt_am = now() jetzt, a.erledigt_von,
+        const nach = await q(`select a.id, a.aktion, a.palier, a.signal, a.zustand, a.faellig_ab, a.erledigt_am = now() jetzt, a.erledigt_von,
           (select z.kanal from public.netz_signal_kanal_zustellung z where z.aktion_id = a.id limit 1) zk,
           (select count(*)::int from public.notifications n where n.quelle_id = 'netz:motor:' || a.id::text) gl
           from public.netz_motor_aktionen a where a.aktion in ('starten', 'weitergeben', 'erinnern')`);
@@ -120,7 +139,7 @@ describe("gleichlauf Kanal und Ruhezeiten : jumeau = moteur", () => {
             && (!v || !v.faellig_ab || Date.parse(v.faellig_ab) <= T);   // reporté par ce passage (fenêtre ≤ 2 h ; jamais l'Einspruch de 24 h)
           const geklingelt = a.jetzt && a.erledigt_von === "motor" && a.zustand === "ausgefuehrt";
           if (!gewartet && !geklingelt) continue;
-          const p = kanalGeste(k, a.signal, T, { digestBereit: true });
+          const p = kanalGeste(k, a.signal, T, { digestBereit: true, geste: { aktion: a.aktion, palier: a.palier } });
           if (gewartet) {
             expect({ lage: name, id: a.id, kanal: p.kanal, bis: p.bis }).toEqual({ lage: name, id: a.id, kanal: "glocke", bis: Date.parse(a.faellig_ab) });
             sorte.warten += 1;
