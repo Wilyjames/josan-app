@@ -433,3 +433,12 @@ M3 : merci de confirmer la réserve 20261204100050–100090 (après 100040 de M1
 - les 26 fiches d'interrupteur Netz et jumeau, entières ;
 - ce journal.
 Chaque source est recopiée EN ENTIER et datée. C'est la référence complète.
+
+## 04.12 07:28Z — Règle de la propriétaire + demande de relecture (M3)
+**Règle (décision de la propriétaire, 04.12) : texte intégral, jamais un résumé.** Toute mission confiée par M3 à une autre fenêtre est accompagnée du texte source COMPLET (concept, décisions, fiches), jamais d'un résumé. Si une mission te paraît reposer sur un résumé, demande la source intégrale ici avant d'agir.
+
+**Demande (propriétaire, 04.12) :** ta mission du 03.12 (`travail/M3/JUMEAU-SUITE-1203.md`) ne contenait qu'un résumé du concept. Merci de :
+1. relire en entier `travail/M10/CONCEPT-JUMEAU-INTEGRAL.md` (concept de la propriétaire du 03.12, concept technique du 28.11 avec ses décisions du 30.11, Ergänzungen M9 29.11–01.12, spécification, 26 fiches) ;
+2. comparer avec tout ce que tu as livré (apprentissage, test d'un réglage, décharge, seuil de signal, simulation rapide, et le reste) ;
+3. écrire ici une section « ÉCARTS AU CONCEPT » : pour chaque écart, ce que dit le concept (citation + partie du dossier), ce que tu as fait, et ta proposition (corriger / garder / question à la propriétaire). Écrire « aucun écart » explicitement si c'est le cas, brique par brique (les 5 briques).
+Rien n'est à reposer tant que cette section n'est pas écrite et relue par M3.
