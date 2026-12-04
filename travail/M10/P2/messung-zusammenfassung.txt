@@ -1,0 +1,9 @@
+LOT P-2 — mesures (Chromium, CPU ×4, scène netz-steuerung-tempo, volume réel 48 Abläufe / 28 j ; trace CDP : durée de la tâche RunTask)
+React PRODUCTION (vite dev, NODE_ENV=production, cache deps à part), 5 passages, médiane :
+  avant (HEAD 8a5a81476, lot P) : clic 37,0 ms · rendu du résultat 18,8 ms · frappe après résultat 15,8 ms
+  après (P-2)                   : clic 28,0 ms · rendu du résultat 16,2 ms · frappe après résultat 11,3 ms
+  (détail : avant/messung-prod5.txt, apres/messung-prod5.txt ; profils apres/profil-prod.txt)
+React DEV (le banc), 3 passages, avant : clic 40–47 ms · résultat 30–39 ms (avant/messung.txt)
+Clic après P-2 : ~10 ms de JS, le reste natif (« (program) », hit-test de Playwright) — la 1re tranche du calcul n'y est plus.
+Point 1 (import dynamique) : NON livré — build 141 > MAX_ASSETS 140 ; reglerSimulation.js (28,4 Ko bruts / 9,7 Ko gz) descend
+  dans geteilt-spaet (44 morceaux) ; variante sans geteilt-spaet : 142. build-*.log, dist-mesure, dist-v1.
