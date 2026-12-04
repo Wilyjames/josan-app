@@ -4,7 +4,7 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 25,
+  "admin_fest": 30,
   "empfaenger": 66,
   "kein_recht": 37,
   "standardliste": 33,
@@ -2786,6 +2786,64 @@
    "einordnung": "admin_fest",
    "recht": "—",
    "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Netz-Leitstand : la Leitung est l'Einsatzleitung (einsatzleiter). Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "src/lib/lnwInfragoBuero.js#konstante#BUERO_DROLEN = [\"lnb\", \"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/lnwInfragoBuero.js:35",
+   "rollen": [
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — LNW Infrago : le bureau (lnb, chefin, master) traite la pièce. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:tagesbericht_netz_vorschlaege_lesen#v_el := 'einsatzleiter' = any (v_rollen);#1",
+   "art": "sql",
+   "ort": "sql:funktion:tagesbericht_netz_vorschlaege_lesen():21",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Netz-Vorschläge : la Leitung est l'Einsatzleitung (einsatzleiter), même motif que netz_leitstand. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:tagesbericht_netz_vorschlaege_lesen#select coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),#1",
+   "art": "sql",
+   "ort": "sql:funktion:tagesbericht_netz_vorschlaege_lesen():22",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Netz-Vorschläge : la Leitung est l'Einsatzleitung (einsatzleiter), même motif que netz_leitstand. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:tagesbericht_schreibt#select not coalesce((select p.rolle::text = 'geschaeftsfuehrung'#1",
+   "art": "sql",
+   "ort": "sql:funktion:tagesbericht_schreibt(p_profil uuid):2",
+   "rollen": [
+    "geschaeftsfuehrung"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Tagesbericht : la Geschäftsführung n'écrit pas de Tagesbericht, sauf si elle est aussi administrator. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:tagesbericht_schreibt#or ('geschaeftsfuehrung' = any (x.r) and not ('administrator' = any (x.r)))#1",
+   "art": "sql",
+   "ort": "sql:funktion:tagesbericht_schreibt(p_profil uuid):3",
+   "rollen": [
+    "geschaeftsfuehrung",
+    "administrator"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Tagesbericht : la Geschäftsführung n'écrit pas de Tagesbericht, sauf si elle est aussi administrator. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
   }
  ],
  "nachtraege": [
@@ -2920,6 +2978,12 @@
    "basis": "m13/rouges-1203 (base prod m3/train5-1204 3ae450df14)",
    "stellen": 8,
    "grund": "Décision M3 du 04.12 : les places nées du 30.11 au 03.12 (C17 zahlungKlaerung, Lohnsicht maLohnSicht ×2, Teamansicht TagesberichteTeam, SQL _au_fehlt_soll, aufgabe_eskalation_soll, netz_leitstand ×2) entrent au Bestand comme Entscheider laut Eigentümerin ; aucun droit changé, aucun passage à role_permissions cette nuit ; admin_fest +8 (M13 pour M3)"
+  },
+  {
+   "am": "2026-12-04",
+   "basis": "m13/rouges-1203 (base prod m3/train5-1204 3ae450df14)",
+   "stellen": 5,
+   "grund": "Décision M3 du 04.12 (2e message) : les 5 places venues de la base prod (lnwInfragoBuero.BUERO_DROLEN, SQL tagesbericht_netz_vorschlaege_lesen ×2, tagesbericht_schreibt ×2) suivent le même traitement ; aucun droit changé ; admin_fest +5 (M13 pour M3)"
   }
  ]
 }
