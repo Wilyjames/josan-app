@@ -82,3 +82,4 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - 04.12 audit S38 : 7 boutons LnVersandSchirm avec title (avance rapide m3/train5-1204 @3ae450df14).
 - 04.12 179a9146a1 : rouges de base LnVersandSchirm — 459 (9 JosanWahl), VT10F (« Jetzt versenden »), perf-0511 lecteurs ② (règles pures → src/modules/projekte/lnVersand/lnMailRegeln.js, kern ré-exporte). Restent hors M12 : 459 ProjektLnModus (M9), entete-modell-1123 (préexistant train5).
 - 04.12 m12/badge-schrift-1204 @354690de8c (train11 16c6b87d81) : badge fontSize → var(--fs-sm), design.schrift-einheitlich vert UTC+Berlin.
+- 04.12 m12/ln-mail-revoke-1204 @5a569445de (train13b 82a1cf9214) : 20261204300000 revoke anon sur ln_mail_adressen_ok (+ inverse, banc). c15-38-10 ④ + s-secu37 ② verts UTC/Berlin.
