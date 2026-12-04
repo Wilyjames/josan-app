@@ -133,7 +133,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   return (
     <div style={S.karte} data-cockpit="signal-kanal">
       <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-kanal-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
-        <span>🔔 {tt(T.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
+        <span>{tt(T.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
       </button>
       {offen ? <>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.was)}</p>
@@ -152,9 +152,9 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
             {ruhe === "fenster" ? feld("bis", wahl("bis", String(bis), stdOpt, (e) => setze("bis", e.target.value)), "bis") : null}
             {alle ? feld("Sammelmeldung um", wahl("ds", String(ds), stdOpt, (e) => setze("ds", e.target.value)), "ds") : null}
             {alle ? feld("Wochenende ruhig", wahl("we", we ? "ja" : "nein", [{ id: "nein", text: "nein" }, { id: "ja", text: "ja (Samstag und Sonntag)" }], (e) => setze("we", e.target.value)), "we") : null}
-            <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-kanal-geste="simulieren" disabled={laeuft} onClick={simulieren}>▶ {tt("Simulieren")}</button>
+            <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-kanal-geste="simulieren" disabled={laeuft} onClick={simulieren}>{tt("Simulieren")}</button>
           </div>) : null}
-        {antwort && gilt ? <p style={S.text} data-kanal-gilt={gilt.kanal}>{tt("Gilt jetzt")}: <b>{tt(kanalWorte(gilt))}</b></p> : null}
+        {antwort && gilt ? <p style={S.text} data-kanal-gilt={gilt.kanal}>{tt("Gilt jetzt")}: <span style={S.stark}>{tt(kanalWorte(gilt))}</span></p> : null}
         <div aria-live="polite" aria-atomic="true">
           {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-kanal-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
           {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-kanal-fehler={r.gleich ? "gleich" : r.nichtGelesen ? "nicht-gelesen" : r.nichtVerfuegbar ? "nicht-verfuegbar" : "fehler"}>{tt(r.fehler)}</p> : null}
@@ -170,20 +170,20 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
                 onChange={(e) => setGrund(e.target.value)} data-kanal-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
             <div style={S.knoepfe}>
-              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-kanal-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
-              <button type="button" className="tb-knopf" style={S.gross} data-kanal-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+              {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-kanal-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Einstellung passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
+              <button type="button" className="tb-knopf" style={S.gross} data-kanal-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
             </div>
           </div>
         ) : null}
         {vZeilen.length ? (
           <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-kanal-versionen="">
-            <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen von Kanal und Ruhezeiten")}</p>
+            <p style={{ ...S.text, ...S.stark }}>{tt("Versionen von Kanal und Ruhezeiten")}</p>
             <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
               {vZeilen.slice(0, 10).map((v) => (
                 <li key={v.version} style={S.versionZeile} data-kanal-version={v.version}>
-                  <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                  <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><span style={S.stark}>{v.version}</span> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
                   {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-kanal-geste="zuruecksetzen"
-                    disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+                    disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button> : null}
                 </li>
               ))}
             </ul>
@@ -199,12 +199,13 @@ const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
   kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "52px",
-    fontSize: "var(--t-kopf)", fontWeight: 800, textAlign: "start" },
+    fontSize: "var(--t-kopf)", fontWeight: "var(--fw-stark)", textAlign: "start" },
   raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: 1.35 },
+  stark: { fontWeight: "var(--fw-stark)" },
+  text: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
   liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
