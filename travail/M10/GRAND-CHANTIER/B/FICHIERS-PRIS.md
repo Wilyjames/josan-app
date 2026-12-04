@@ -30,3 +30,5 @@ src/modules/notifications/navZiel.js | B1
 src/data/repositories/planung.js | B1
 src/data/repositories/__tests__/b1-*.test.* | B1
 src/modules/verwaltung/components/PlansperreJeFunktion.jsx | B4
+src/lib/planung/notizenWochenwechsel.js | B1
+src/lib/planung/__tests__/b1-*.test.* | B1
