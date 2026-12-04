@@ -23,3 +23,5 @@ src/modules/bestaetigung/components/UnbestaetigtBoard.jsx | B1
 src/__tests__/b1-*.test.* | B1
 src/modules/einsatzsteuerung/__tests__/b1-*.test.* | B1
 src/modules/ln/managementRepository.js | B2
+src/modules/verwaltung/components/VerwaltungBereich.jsx | B4
+src/modules/verwaltung/__tests__/b4-*.test.* | B4
