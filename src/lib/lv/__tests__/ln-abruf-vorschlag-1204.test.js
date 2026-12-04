@@ -1,0 +1,221 @@
+// ============================================================
+//  M40-D1 (05.12, lot D1, clé projekte:ln_abruf_vorschlag_1204) — LE MODULE PUR lnAbrufTabelle.js, exhaustif.
+//  Décisions M10 102 (table lettre → position, Zulagen ajoutées à 0010, nuit / jour férié / K / D-H-P-Q-U-V-W « zuzuordnen »),
+//  103 (1 ZSS par personne et par jour d'Einsatz), 7/31 (proposition, rien n'est écrit ; idempotent par LN-Nr.). DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, afterEach } from "vitest";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { INFRAGO_LEGENDE } from "../../lnwVordruck.js";
+import { D_FREIGABE_ZURUECK } from "../../dokument/objekt.js";
+import { abrufVorschlag, abrufVorschlaegeFuerProjekt, abrufAusVorschlag, lnZeilenAusDokument, lnAbrufVorschlagAn, ABRUF_TABELLE,
+  BUCHSTABE_ZU_KLAEREN, BUCHSTABE_OHNE_POSITION, GRUND_TEXT, LN_ABRUF_VORSCHLAG_SCHALTER, posNr } from "../lnAbrufTabelle.js";
+
+const LV = ["01.01.0010", "01.01.0020", "01.01.0030", "01.01.0040", "01.01.0050", "01.02.0010", "01.02.0020", "01.02.0030", "01.02.0040", "01.02.0050",
+  "03.01.0010", "03.01.0020", "03.01.0030", "03.01.0040", "03.02.0010", "03.02.0020", "03.02.0030"].map((nr) => ({ nr }));
+const Z = (o = {}) => ({ name: "Person A (erfunden)", tag: "MI", datum: "16.", von: "07:00", bis: "16:00", taetigkeit: "C", svs: "8,5", nz: null, fz: null, ...o });
+const sicher = (r) => r.filter((x) => x.position).map((x) => [x.position, x.menge, x.quelle]);
+const offen = (r) => r.filter((x) => !x.position).map((x) => [x.grund, x.quelle, x.menge, x.kandidat, x.buchstaben.join("")]);
+
+afterEach(() => _readFromFuerBank(null));
+
+describe("① la table 102 en données, contre la légende de l'app", () => {
+  it("chaque lettre de la légende InfraGO est classée une fois : position, « K à vérifier » ou « sans position »", () => {
+    const buchstaben = INFRAGO_LEGENDE.map((s) => s.split(" ")[0]);
+    expect(buchstaben).toEqual(["A", "C", "D", "F", "H", "K", "L", "M", "O", "P", "Q", "U", "V", "W"]);
+    for (const b of buchstaben) {
+      const n = [b in ABRUF_TABELLE, BUCHSTABE_ZU_KLAEREN.includes(b), BUCHSTABE_OHNE_POSITION.includes(b)].filter(Boolean).length;
+      expect(n, b).toBe(1);
+    }
+    expect(ABRUF_TABELLE.C).toEqual({ stunden: "01.01.0010", zss: "01.01.0020", nacht: "01.01.0030", sonntag: "01.01.0040", feiertag: "01.01.0050" });
+    expect(ABRUF_TABELLE.O).toEqual(ABRUF_TABELLE.C);
+    for (const b of ["A", "F", "L"]) expect(ABRUF_TABELLE[b]).toEqual({ stunden: "01.02.0010", zss: "01.02.0020", nacht: "01.02.0030", sonntag: "01.02.0040", feiertag: "01.02.0050" });
+    expect(ABRUF_TABELLE.M).toEqual({ stunden: null, zss: "03.02.0010", nacht: null, sonntag: null, feiertag: null });
+    // toute position de la table existe dans le LV (§5 de NACHTRAG-MODELL-1203)
+    const lv = new Set(LV.map((p) => p.nr));
+    for (const t of Object.values(ABRUF_TABELLE)) for (const p of Object.values(t)) if (p) expect(lv.has(p), p).toBe(true);
+    expect(posNr("01.01.0010.")).toBe("01.01.0010");
+  });
+});
+
+describe("② une ligne par lettre (jour de semaine, sans nuit ni jour férié)", () => {
+  for (const [b, h, z] of [["C", "01.01.0010", "01.01.0020"], ["O", "01.01.0010", "01.01.0020"], ["A", "01.02.0010", "01.02.0020"], ["F", "01.02.0010", "01.02.0020"], ["L", "01.02.0010", "01.02.0020"]]) {
+    it(`${b} → ${h} (heures) + ${z} (1 ZSS)`, () => {
+      const r = abrufVorschlag([Z({ taetigkeit: b })], LV);
+      expect(sicher(r)).toEqual([[h, 8.5, "stunden"], [z, 1, "zss"]]);
+      expect(offen(r)).toEqual([]);
+    });
+  }
+  it("M (Bahnerder) → la Zulage 03.02.0010 seule, aucune heure (« — » de la table 102)", () => {
+    const r = abrufVorschlag([Z({ taetigkeit: "M", tag: "SO", nz: "2", fz: "8,5" })], LV);
+    expect(sicher(r)).toEqual([["03.02.0010", 1, "zss"]]);
+    expect(offen(r)).toEqual([]);
+  });
+  it("K → toute la ligne « zuzuordnen » (pt 102 b), aucune position", () => {
+    const r = abrufVorschlag([Z({ taetigkeit: "K" })], LV);
+    expect(sicher(r)).toEqual([]);
+    expect(offen(r)).toEqual([["buchstabe_k", "stunden", 8.5, null, "K"]]);
+  });
+  for (const b of ["D", "H", "P", "Q", "U", "V", "W"]) {
+    it(`${b} → « zuzuordnen » (aucune position dans ce LV)`, () => {
+      const r = abrufVorschlag([Z({ taetigkeit: b })], LV);
+      expect(sicher(r)).toEqual([]);
+      expect(offen(r)).toEqual([["ohne_position", "stunden", 8.5, null, b]]);
+    });
+  }
+  for (const b of ["", "X", "c/a", "1"]) {
+    it(`lettre « ${b} » (absente ou inconnue) → « zuzuordnen »`, () => {
+      const r = abrufVorschlag([Z({ taetigkeit: b })], LV);
+      expect(sicher(r)).toEqual([]);
+      expect(offen(r)).toEqual([["buchstabe_fehlt", "stunden", 8.5, null, b.toUpperCase()]]);
+    });
+  }
+  it("lettre en minuscule ou entourée d'espaces : la même lettre", () => {
+    expect(sicher(abrufVorschlag([Z({ taetigkeit: " a " })], LV))).toEqual([["01.02.0010", 8.5, "stunden"], ["01.02.0020", 1, "zss"]]);
+  });
+});
+
+describe("③ les Zulagen s'AJOUTENT à 0010 ; nuit et jour férié « zuzuordnen » ; dimanche", () => {
+  it("dimanche (jour du LN « SO ») : 0010 ET 0040, mêmes heures", () => {
+    expect(sicher(abrufVorschlag([Z({ tag: "SO" })], LV))).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.01.0040", 8.5, "sonntag"]]);
+    expect(sicher(abrufVorschlag([Z({ tag: "So", taetigkeit: "A" })], LV))).toContainEqual(["01.02.0040", 8.5, "sonntag"]);
+  });
+  it("samedi ou dimanche qui passe minuit : la part du dimanche « zuzuordnen » (0010 reste sûr) ; vendredi → samedi : rien", () => {
+    const r = abrufVorschlag([Z({ tag: "SA", von: "22:00", bis: "06:00", svs: "7,5" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 7.5, "stunden"], ["01.01.0020", 1, "zss"]]);
+    expect(offen(r)).toEqual([["sonntag_mitternacht", "sonntag", 7.5, "01.01.0040", "C"]]);
+    expect(offen(abrufVorschlag([Z({ tag: "SO", von: "20:00", bis: "04:00", svs: "7,5" })], LV))).toEqual([["sonntag_mitternacht", "sonntag", 7.5, "01.01.0040", "C"]]);
+    expect(offen(abrufVorschlag([Z({ tag: "FR", von: "22:00", bis: "06:00", svs: "7,5" })], LV))).toEqual([]);
+  });
+  it("nuit (NZ du LN) : 0010 sûr + 0030 « zuzuordnen » avec les heures NZ (fenêtre du contrat absente, pt 102 a)", () => {
+    const r = abrufVorschlag([Z({ von: "20:00", bis: "05:00", svs: "8,5", nz: "6" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"]]);
+    expect(offen(r)).toEqual([["nacht", "nacht", 6, "01.01.0030", "C"]]);
+  });
+  it("jour férié (FZ du LN) : 0010 sûr + 0050 « zuzuordnen » (calendrier du contrat absent)", () => {
+    const r = abrufVorschlag([Z({ taetigkeit: "A", fz: "8,5" })], LV);
+    expect(sicher(r)).toEqual([["01.02.0010", 8.5, "stunden"], ["01.02.0020", 1, "zss"]]);
+    expect(offen(r)).toEqual([["feiertag", "feiertag", 8.5, "01.02.0050", "A"]]);
+  });
+  it("dimanche férié de nuit : les trois Zulagen à côté de 0010, aucune ne remplace l'autre", () => {
+    const r = abrufVorschlag([Z({ tag: "SO", von: "01:00", bis: "09:00", svs: "7,5", nz: "5", fz: "7,5" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 7.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.01.0040", 7.5, "sonntag"]]);
+    expect(offen(r)).toEqual([["nacht", "nacht", 5, "01.01.0030", "C"], ["feiertag", "feiertag", 7.5, "01.01.0050", "C"]]);
+  });
+});
+
+describe("④ ZSS : 1 par personne et par jour d'Einsatz (pt 103)", () => {
+  it("deux lignes de la même personne le même jour → 1 ZSS ; deux jours → 2 ; deux personnes → 2", () => {
+    const r = abrufVorschlag([Z({ von: "06:00", bis: "10:00", svs: "4" }), Z({ von: "12:00", bis: "16:00", svs: "4" }), Z({ datum: "17.", tag: "DO" }), Z({ name: "Person B (erfunden)" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 25, "stunden"], ["01.01.0020", 3, "zss"]]);
+  });
+  it("la même personne en C puis en A le même jour : une ZSS par groupe de positions", () => {
+    expect(sicher(abrufVorschlag([Z(), Z({ taetigkeit: "A" })], LV))).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 8.5, "stunden"], ["01.02.0020", 1, "zss"]]);
+  });
+  it("nom ou jour absent : la ZSS de la ligne « zuzuordnen » (non comptable), les heures restent sûres", () => {
+    const r = abrufVorschlag([Z({ name: "" }), Z({ datum: "" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 17, "stunden"]]);
+    expect(offen(r)).toEqual([["name_fehlt", "zss", 2, "01.01.0020", "C"]]);
+  });
+});
+
+describe("⑤ données qui manquent, quantités, LN vide", () => {
+  it("LN vide, null, lignes vides du vordruck, Ausfall sans heures → aucune ligne", () => {
+    expect(abrufVorschlag([], LV)).toEqual([]);
+    expect(abrufVorschlag(null, LV)).toEqual([]);
+    expect(abrufVorschlag([{ leer: true }, null, 7, Z({ von: "", bis: "", svs: null })], LV)).toEqual([]);
+  });
+  it("heures absentes alors que la ligne a ses heures de début et de fin → « zuzuordnen » (stunden_fehlen), jamais recalculées", () => {
+    const r = abrufVorschlag([Z({ svs: null })], LV);
+    expect(sicher(r)).toEqual([]);
+    expect(offen(r)).toEqual([["stunden_fehlen", "stunden", 0, null, "C"]]);
+  });
+  it("jour de semaine absent : 0010 sûr, la part dimanche « zuzuordnen »", () => {
+    const r = abrufVorschlag([Z({ tag: "" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"]]);
+    expect(offen(r)).toEqual([["tag_fehlt", "sonntag", 8.5, "01.01.0040", "C"]]);
+  });
+  it("décimales allemandes et nombres : « 10,25 », « 1.234,5 », 7.75 ; somme au centième", () => {
+    expect(sicher(abrufVorschlag([Z({ svs: "10,25" }), Z({ svs: 7.75, datum: "17." }), Z({ svs: "0,01", datum: "18." })], LV))[0]).toEqual(["01.01.0010", 18.01, "stunden"]);
+    expect(sicher(abrufVorschlag([Z({ svs: "1.234,5" })], LV))[0]).toEqual(["01.01.0010", 1234.5, "stunden"]);
+  });
+  it("aucune quantité négative : SVS négatif = heures absentes ; NZ / FZ négatifs ignorés", () => {
+    const r = abrufVorschlag([Z({ svs: "-8" }), Z({ svs: -3 }), Z({ datum: "17.", nz: "-2", fz: -1 })], LV);
+    for (const x of r) expect(x.menge >= 0, JSON.stringify(x)).toBe(true);
+    expect(sicher(r)).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"]]);
+    expect(offen(r)).toEqual([["stunden_fehlen", "stunden", 0, null, "C"]]);
+    expect(offen(r).find((x) => x[0] === "stunden_fehlen")).toBeTruthy();
+  });
+  it("position absente du LV du Los → « zuzuordnen » (nicht_im_lv) ; sans LV fourni, la table seule", () => {
+    const r = abrufVorschlag([Z({ tag: "SO" })], LV.filter((p) => p.nr !== "01.01.0040"));
+    expect(offen(r)).toEqual([["nicht_im_lv", "sonntag", 8.5, "01.01.0040", "C"]]);
+    expect(sicher(abrufVorschlag([Z()]))).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"]]);
+  });
+  it("chaque motif a son texte ; aucune ligne sans position n'a de position", () => {
+    for (const g of ["nacht", "feiertag", "buchstabe_k", "ohne_position", "buchstabe_fehlt", "tag_fehlt", "stunden_fehlen", "name_fehlt", "sonntag_mitternacht", "nicht_im_lv"])
+      expect(GRUND_TEXT[g], g).toBeTruthy();
+  });
+  it("une semaine mêlée : ordre du LV, puis les motifs", () => {
+    const r = abrufVorschlag([Z(), Z({ taetigkeit: "A", tag: "SO", datum: "20." }), Z({ taetigkeit: "M" }), Z({ taetigkeit: "K" }), Z({ nz: "3", datum: "17." })], LV);
+    expect(r.map((x) => x.position || x.grund)).toEqual(["01.01.0010", "01.01.0020", "01.02.0010", "01.02.0020", "01.02.0040", "03.02.0010", "nacht", "buchstabe_k"]);
+  });
+});
+
+// ---- un LN Büro tel que le document le porte (tables blattN du gabarit InfraGO) ----
+const zeileDok = (o) => ({ nr: "1", name: "Person A (erfunden)", datumLang: "16.", tag: "MI", von: "07:00", bis: "16:00", pause: "30", taetigkeit: "C", svs: "8,5", nz: null, fz: null, ...o });
+const FREIGABE = { art: "freigabe", am: "2026-12-17T09:30:00.000Z", von: "P-LN-Manager (erfunden)", version: 1 };
+const dok = (o = {}) => ({ id: "dok-d1-1", wurzel: "dok-d1-1", version: 1, vorlage: "LNW-INFRAGO", zustand: "freigegeben", lnProjekt: "erfunden-p1", lnNummer: "F-2026-0001",
+  tabellen: { blatt1: [zeileDok(), { leer: true }, zeileDok({ name: "Person B (erfunden)", taetigkeit: "A", svs: "9" })], blatt2: [zeileDok({ datumLang: "20.", tag: "SO" })] },
+  entscheidungen: [FREIGABE], ...o });
+const projekt = (abrufe = [], lose = null) => ({ id: "erfunden-p1", lose: lose || [{ id: "los-010", positionen: LV, abrufe }] });
+
+describe("⑥ les lignes d'un LN, le projet, la confirmation", () => {
+  it("lnZeilenAusDokument : les tables blattN dans l'ordre, sans la ligne vide", () => {
+    expect(lnZeilenAusDokument(dok()).map((z) => [z.name, z.datum, z.taetigkeit, z.svs])).toEqual([
+      ["Person A (erfunden)", "16.", "C", "8,5"], ["Person B (erfunden)", "16.", "A", "9"], ["Person A (erfunden)", "20.", "C", "8,5"]]);
+    expect(lnZeilenAusDokument(null)).toEqual([]);
+    expect(lnZeilenAusDokument({ tabellen: { material_bestellt: [{ name: "x" }] } })).toEqual([]);
+  });
+  it("le projet : un LN freigegeben → une proposition à côté du Los ; rien n'est écrit dans le projet", () => {
+    const p = projekt(); const avant = JSON.stringify(p);
+    const v = abrufVorschlaegeFuerProjekt(p, [dok()]);
+    expect(v).toHaveLength(1);
+    expect(v[0]).toMatchObject({ losId: "los-010", ln: "F-2026-0001", dokId: "dok-d1-1", version: 1 });
+    expect(sicher(v[0].zeilen)).toEqual([["01.01.0010", 17, "stunden"], ["01.01.0020", 2, "zss"], ["01.01.0040", 8.5, "sonntag"], ["01.02.0010", 9, "stunden"], ["01.02.0020", 1, "zss"]]);
+    expect(JSON.stringify(p)).toBe(avant);
+  });
+  it("idempotent : un LN déjà Abruf (même LN-Nr.) n'est plus proposé ; non freigegeben, Freigabe retirée, autre projet, sans numéro : rien", () => {
+    expect(abrufVorschlaegeFuerProjekt(projekt([{ ln: "F-2026-0001", mengen: {} }]), [dok()])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(projekt(), [dok({ entscheidungen: [] })])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(projekt(), [dok({ entscheidungen: [FREIGABE, { ...FREIGABE, art: D_FREIGABE_ZURUECK, am: "2026-12-17T10:00:00.000Z" }] })])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(projekt(), [dok({ lnProjekt: "anderes" })])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(projekt(), [dok({ lnNummer: "" })])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(null, [dok()])).toEqual([]);
+  });
+  it("la version en vigueur fait foi : v2 non libérée après v1 libérée → pas de proposition (la Freigabe n'est pas celle de v2)", () => {
+    const v2 = dok({ id: "dok-d1-2", version: 2, vorgaenger: "dok-d1-1", entscheidungen: [FREIGABE] });
+    expect(abrufVorschlaegeFuerProjekt(projekt(), [dok(), v2])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(projekt(), [dok(), { ...v2, entscheidungen: [{ ...FREIGABE, version: 2 }] }])[0]).toMatchObject({ dokId: "dok-d1-2", version: 2 });
+  });
+  it("plusieurs Lose : losId null (la Leitung choisit le Los), LV non jugé", () => {
+    const v = abrufVorschlaegeFuerProjekt(projekt([], [{ id: "a", positionen: LV, abrufe: [] }, { id: "b", positionen: LV, abrufe: [] }]), [dok()]);
+    expect(v[0].losId).toBe(null);
+  });
+  it("abrufAusVorschlag : l'Abruf de la porte existante ({ ln, rechnungNr, datum, mengen }) — seules les lignes avec position partent", () => {
+    const v = abrufVorschlaegeFuerProjekt(projekt(), [dok({ tabellen: { blatt1: [zeileDok({ nz: "3" })] } })])[0];
+    expect(abrufAusVorschlag(v, { datum: "2026-12-16" })).toEqual({ ln: "F-2026-0001", rechnungNr: "", datum: "2026-12-16", mengen: { "01.01.0010": 8.5, "01.01.0020": 1 } });
+    // la Leitung donne 0030 à la ligne « nuit » et retire la ZSS
+    const i = v.zeilen.findIndex((z) => z.grund === "nacht"); const j = v.zeilen.findIndex((z) => z.position === "01.01.0020");
+    expect(abrufAusVorschlag(v, { wahl: { [i]: "01.01.0030.", [j]: "" } })).toEqual({ ln: "F-2026-0001", rechnungNr: "", datum: null, mengen: { "01.01.0010": 8.5, "01.01.0030": 3 } });
+    expect(abrufAusVorschlag({ ln: "X", zeilen: [{ position: null, menge: 3 }] })).toBe(null);
+    expect(abrufAusVorschlag(null)).toBe(null);
+  });
+});
+
+describe("⑦ la clé", () => {
+  it("absente ou autre valeur que « an » : AUS ; « an » : AN", () => {
+    expect(LN_ABRUF_VORSCHLAG_SCHALTER).toBe("projekte:ln_abruf_vorschlag_1204");
+    _readFromFuerBank({}); expect(lnAbrufVorschlagAn()).toBe(false);
+    _readFromFuerBank({ [LN_ABRUF_VORSCHLAG_SCHALTER]: "ja" }); expect(lnAbrufVorschlagAn()).toBe(false);
+    _readFromFuerBank({ [LN_ABRUF_VORSCHLAG_SCHALTER]: "an" }); expect(lnAbrufVorschlagAn()).toBe(true);
+  });
+});
