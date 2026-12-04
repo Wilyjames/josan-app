@@ -45,3 +45,7 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 ## 04.12 — tranche UTC 3/12
 - Corrigés (@a04682300a) : 7 bancs p099 IIFE→ES (cause 1e415d5a45, rolldown garde une 2e chunk) ; demo-welt-netz (016386a208 fehlerZaehlerFetch) ; nuit1121 ④ (29bb76fe23 cloches en fond).
 - Signalé à M3 : mobil-a/p2-bureau-telefon material (témoin sans tableau large, cause non établie).
+
+## 04.12 — tranche UTC 4/12
+- @47812a5edd : zuschlaege rouge TZ, treffpunkt-ellipse horloge 20.11, netz-echt-schutz (C) jour relatif, agenten-datumfeld (5 sites ; 2 restent en zone ln M9), ANKER-APP-A-POSER régénéré. p2-bureau-telefon témoin de banc (63b0c8a7f5, décision M3).
+- Non corrigé : garde-p015 (lanceur-sur.sh).
