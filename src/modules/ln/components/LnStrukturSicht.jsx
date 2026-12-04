@@ -21,7 +21,7 @@ import { LnSec } from "./LnSec.jsx";
 import { nachBaustelle, ausDateien, erledigtWerWann, gleicheMenge, entscheidungFehlt } from "../lnStruktur.js";
 import { lnRecAkzeptiert } from "../logic.js";
 import { ErledigtHuelle } from "./LnErledigt.jsx";
-import { DAYS_S, dateLabel } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel } from "../../../lib/dates.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN
 
 /** Le jour d'une entrée, comme la carte le dit (« Mo 09.11.26 »). */
 const tagWort = (e) => `${e && e.d != null && DAYS_S[e.d] ? tt(DAYS_S[e.d]) : ""} ${e && e.dd instanceof Date ? dateLabel(e.dd) : ""}`.trim();
@@ -48,7 +48,7 @@ function TagZeile({ e, karte, start = false, zusatz = null }) {
     <details className="ln-struktur-zeile" data-anker="ln.struktur.zeile" data-key={e.key} open={auf} onToggle={(ev) => setAuf(!!(ev.currentTarget && ev.currentTarget.open))}>
       <summary>
         <b>{was}</b>
-        {e.fname ? <span className="fns"> · 📎 {e.fname}</span> : null}
+        {e.fname ? <span className="fns ln-struktur-datei"><LnIkon name="anhang" />{e.fname}</span> : null}
         {zusatz ? <span className="fns ln-struktur-erledigt-was"> · {zusatz}</span> : null}
         <span className="ln-struktur-mehr-ic" aria-hidden="true"> …</span>
       </summary>
@@ -145,7 +145,7 @@ export default function LnStrukturSicht({
     return (<>
       <LnSec n="🔎" t={`Fehlend · ${wocheTag}`} anker="ln.struktur.fehlend"
         actions={<>{typeof onAnmahnen === "function" &&
-          <button type="button" className="btn-dark no-print" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}>⏰ {tt("Fehlende anmahnen")}</button>}
+          <button type="button" className="btn-dark no-print" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}><LnIkon name="uhr" />{tt("Fehlende anmahnen")}</button>}
           <span className="conf-pill">{boxBilanz.komplett || 0}/{boxBilanz.gesamt || 0} {tt("Boxen komplett")}</span></>}
         sub="Je Baustelle der Leistungszeitraum ohne Leistungsnachweis. Anfordern, erinnern oder einen erhaltenen Nachweis zuordnen. Die Tage ohne LN öffnen ihre Karte.">
         {ohneLn.length

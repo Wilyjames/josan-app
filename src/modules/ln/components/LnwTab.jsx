@@ -406,7 +406,7 @@ export default function LnwTab({
           <option value="">{tt("— Baustelle wählen —")}</option>
           {baustellen.map((b) => (
             <option key={b.key} value={b.key}>
-              {clean(b.title)}{b.kunde ? ` · ${clean(b.kunde)}` : ""}
+              {clean(b.title)}{b.kunde && clean(b.kunde) !== clean(b.title) ? ` · ${clean(b.kunde)}` : ""}
               {b.von ? ` · ${dateLabel(revDate(b.von))}` : ""}
             </option>
           ))}
