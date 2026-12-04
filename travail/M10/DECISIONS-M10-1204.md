@@ -40,3 +40,12 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 28. stufe_setzen : refuser dès la saisie (22023) un niveau > 1 pour l'argent.
 29. T16 : la garde Lohn s'étend aux Vertretungen : oui. Classes cibles de la U-liste : celles du concept, sinon ≤ 1.
 30. T14 faux positifs (material_verlust#5, neueinstellung#1/#3) : restent à 1 (prudence paie).
+
+## C4 Tracker & Lose (m10/c-tracker-lose-1204 @ad5aaa9a33 ; rapport C/tracker-lose.md)
+31. D1 : comme pt 7 — à la Freigabe, ligne d'Abruf PROPOSÉE dans le Los, confirmée d'un clic par la Leitung. Lien lignes LN → positions : table de correspondance par projet (Tätigkeit du gabarit LN → position du LV), posée une fois par la Leitung ; sans correspondance, la proposition reste « à affecter ». Clé AUS.
+32. Structure : 4 projets à 1 Los gardés (aucune donnée restructurée) ; une vue d'ensemble « Offenbach » sur les 4 viendra plus tard, en lecture.
+33. Une ligne LN du Tracker = un LN (un poste) ; une même facture peut couvrir plusieurs LN sans passer en « ⚠ Doppelt » (seul un même LN-Nr. deux fois est un doublon). Clé AUS.
+34. Budget commandé : quand il est saisi, il devient la référence des alarmes du Los (sinon LV netto) ; AUS = hier. Règle D3a en conséquence.
+35. Factures Offenbach : par state:rechnreg, bestätigt avec date (processus existant). La case « Nachtrag-Modell » : cochée par la Leitung seule.
+36. D2–D6 sont dans les fichiers de M11 : C5 prépare des corrections minimales sur sa branche, vérifiées par git merge-tree contre M11, listées pour l'arbitrage de M3 au GO (règle POSE-DEUX-COMPTES §4).
+37. Saisie des Bestell-Nr. 010–012 et des budgets : donnée de prod → M3 / Leitung.
