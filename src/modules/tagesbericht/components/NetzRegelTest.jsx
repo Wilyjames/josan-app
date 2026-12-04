@@ -29,6 +29,7 @@ import EskalationKetteTeil from "./EskalationKetteTeil.jsx";   // lot G2 (M10 04
 import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
 import { globalRechnenNetz, globalRechnerSchliessen, globalRunde } from "../../zwillingRechner/rejeuGlobalRechner.js";   // G1-bis : dans son Worker (hier : globalRechnen, sur le fil)
 import { prozent } from "../steuerungTempo.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (décision 66) : en-tête premium sous G2 AN
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
@@ -273,7 +274,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     await fertig(`${tt(R.zurueck)} ${res && res.version}.`);
   };
 
-  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const feld = (label, kind, k, stil) => <label className="tb-feld" style={{ minWidth: 0 }} data-regel-feld={k}><span className="tb-feld-label" style={stil}>{tt(label)}</span>{kind}</label>;   // M10-V5 (04.12) : `stil` seulement pour la partie G2 (clé AN) ; AUS : undefined, aucun attribut — le rendu d'hier
   const wahl = (k, value, optionen, onChange = setze(k)) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={value} onChange={onChange} data-regel-wahl={k}>
       {optionen.map((o) => <option key={o.id} value={o.id}>{tt(o.text)}</option>)}
@@ -316,20 +317,24 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
 
   return (
     <div ref={wurzel} style={S.karte} data-cockpit="regel-test">
-      <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
+      {ketteTeil ? <button type="button" className="tb-knopf" style={V5_KOPF.knopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
+        <span style={V5_KOPF.titel}><span style={V5_KOPF.ic} aria-hidden="true"><LinienIcon name="einstellungen" size={20} /></span>{tt(R.titel)}</span>
+        <span aria-hidden="true" style={{ display: "inline-flex", transform: offen ? "rotate(90deg)" : "none" }}><LinienIcon name="chevron" size={18} /></span>
+      </button> : <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-regel-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
         <span>🧪 {tt(R.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
-      </button>
+      </button>}{/* M10-V5 (décision 66) : en-tête premium quand la carte porte la partie G2 (clé zwilling:eskalation_1204 AN) ; sinon celui d'hier, à l'octet */}
       {offen ? <>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.was)}</p>
         {gesperrt ? <p className="tb-fehler" data-regel-gesperrt="">{tt(gesperrt)}</p> : null}
         {verlauf === undefined ? <p className="tb-hinweis" data-regel-laedt="">{tt("Bitte warten …")}</p> : null}
         {verlauf === null ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-regel-nicht-gelesen="verlauf">{tt(R.nicht_gelesen)}</p> : null}
         {form.quelle !== "hand" ? <p style={S.text} data-regel-quelle={form.quelle}>
-          <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
+          {ketteTeil ? <span style={V5_KOPF.stark}>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</span>
+            : <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>}{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
         {verlauf && !gesperrt ? (
           <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
             {ketteTeil ? <EskalationKetteTeil key={JSON.stringify([form.ablaufId, form.nr, form.wert])} verlauf={verlauf} modelle={modelle} funktionen={funktionen}
-              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
+              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art", { fontWeight: "var(--fw-text)" })}
               entwurf={{ ablaufId: form.ablaufId || ablaufId, nr: form.nr === "" ? null : Number(form.nr), wert: form.wert, quelle: form.quelle, beleg: form.beleg }} onVerwerfen={verwerfen} onGeschrieben={laden} /> : signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
               {feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
@@ -482,4 +487,16 @@ const S = Object.freeze({
   gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
   eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
   versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
+});
+
+// M10-V5 (04.12, décision M10 66) : l'en-tête de la carte quand elle porte la partie G2 (clé zwilling:eskalation_1204 AN) — icône au
+// trait, --t-kopf en --fw-text, rangée de titre sans pilule, à la hauteur --tap ; le Beleg en --fw-text. AUS / sans chaîne : S, à l'octet.
+const V5_KOPF = Object.freeze({
+  knopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "var(--tap)",
+    padding: "0 var(--sp-1)", background: "transparent", borderColor: "transparent", boxShadow: "none", borderRadius: "var(--r-s)",
+    fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", textAlign: "start", color: "var(--tinte)" },
+  titel: { display: "inline-flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  ic: { display: "inline-grid", placeItems: "center", flex: "0 0 auto", width: "var(--tap)", height: "var(--tap)", borderRadius: "var(--r-s)",
+    background: "var(--st-neutral-fl)", color: "var(--tinte)" },
+  stark: { fontWeight: "var(--fw-text)" },
 });
