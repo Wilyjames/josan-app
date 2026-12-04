@@ -340,5 +340,37 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
     }
   }, 300000);
 
+  // ⑩ (M10 C, V-C2-6) : « au plus deux graisses par carte », mesuré carte par carte sur les 6 écrans LN, 1280 clair, clés de PROD.
+  //    Carte = le bloc le plus extérieur parmi les sélecteurs ci-dessous ; graisse = font-weight calculé de chaque élément visible
+  //    qui porte du texte en propre. Rouge sur 6e93260ea5 : Rechnungen, les 8 lignes « Ohne Rechnung im Register » (.drow : 400 · 600 · 800).
+  it("⑩ six écrans LN, 1280 : au plus deux graisses par carte", async () => {
+    const SCHIRME = [["^Zu prüfen"], ["^Fehlend"], ["^Abrechnung", "^RE setzen"], ["^Abrechnung", "^Rechnungen"], ["^Abrechnung", "^Tankbelege"], ["^Archiv"]];
+    const { ctx, page } = await ln(1280, false, []);
+    await page.waitForSelector(".ln-mgmt", { timeout: 60000 });
+    const funde = [];
+    for (const wege of SCHIRME) {
+      for (const re of wege) {
+        await page.waitForFunction((q) => [...document.querySelectorAll("button,[role=tab]")].some((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())), re, { timeout: 60000 });
+        await page.evaluate((q) => [...document.querySelectorAll("button,[role=tab]")].find((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())).click(), re);
+        await page.waitForTimeout(1200);
+      }
+      funde.push([wege.join(" › "), await page.evaluate(() => {
+        const KARTE = ".ln-card:not(.mod-bereich),.ln-struktur-box,.ln-struktur-zeile,.lnp-zeile,.kf-item,.ln-done,.ln-panel,.rg-g,.okrow,.drow";
+        const m = document.querySelector(".ln-mgmt");
+        const karten = [...m.querySelectorAll(KARTE)].filter((k) => k.checkVisibility() && !k.parentElement.closest(KARTE));
+        return { n: karten.length, zuviel: karten.map((k) => {
+          const g = new Set([k, ...k.querySelectorAll("*")].filter((e) => e.checkVisibility()
+            && [...e.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim())).map((e) => getComputedStyle(e).fontWeight));
+          return g.size > 2 ? `${k.textContent.replace(/\s+/g, " ").trim().slice(0, 30)} : ${[...g].sort().join(" · ")}` : "";
+        }).filter(Boolean) };
+      })]);
+    }
+    await ctx.close();
+    for (const [w, r] of funde) {
+      expect(r.n, `${w} : des cartes mesurées`).toBeGreaterThan(0);
+      expect(r.zuviel, `${w} : plus de deux graisses dans une carte`).toEqual([]);
+    }
+  }, 300000);
+
   it("aucune requête hors de 127.0.0.1", () => { expect(fremd).toEqual([]); });
 });
