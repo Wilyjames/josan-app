@@ -66,3 +66,6 @@ Chemin : relecture A15 → intégration B (M10) → M3. Défauts pour M3 : B/A-T
 
 ## Questions ouvertes pour la propriétaire (groupées, M10 ne tranche pas sans délégation)
 Voir ETAT.md et les passations (GRAND-CHANTIER/A|C/passations/). Les principales : kunde plafonné à 1 (T0) ou libéré (T14) ; Mindestbestand → porteur du jour de material_logistik ; signature bureau jugée aussi au serveur avant l'envoi du LN ; LN né avant la lettre F/K/L/M : numéro après coup ? ; « still / digest » aussi pour les escalades Leitung / GF ; heures calmes et jours calmes.
+
+## Fusion avec l'ancien conteneur M10 (≈15:15Z)
+Plan : GRAND-CHANTIER/ANCIEN-CONTENEUR/FUSION.md (+ 4 rapports). Deux versions par lot, mêmes numéros de migration → une seule gardée par lot, tranché par A1 (intégrateur). Bases proposées : T14 = ancien conteneur d2f917e5c6 (+ greffes A3) ; G1-bis = A2 (+ greffes f20ec4792b) ; T1 = A5 435af2b272 (+ greffe 200430 après T2, depuis 2c68807f89) ; T16 = A4 (+ vérifications a611b3562d). Transmis à A1, A2, A3, A4.
