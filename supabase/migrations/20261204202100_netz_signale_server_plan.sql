@@ -244,7 +244,7 @@ begin
   end if;
   v_rf := coalesce((select c.value from public.app_config c where c.key = 'read_from'), '{}'::jsonb);
   if jsonb_typeof(v_rf) is distinct from 'object' then v_rf := '{}'::jsonb; end if;
-  if coalesce(v_rf ->> 'netz:signale_server_plan_1204', '') = 'an' then   -- lot T15-bis (04.12, décision M10 59) : clé AN seulement ; clé absente = le corps d'hier à l'octet
+  if coalesce((select c.value ->> 'netz:signale_server_plan_1204' from public.app_config c where c.key = 'read_from'), '') = 'an' then   -- lot T15-bis (04.12, décision M10 59) : clé AN seulement ; clé absente = le corps d'hier à l'octet
     return public.netz_plan_d2_baustelle(v_rf, v_heute) || public.netz_plan_server_fakten(v_heute);   -- lot T15-bis : la réponse D2 d'hier (même logique, banc) + les faits du plan lus au serveur
   end if;   -- lot T15-bis
   if coalesce(v_rf ->> 'tagesbericht:netz_baustelle_abgeschlossen', '') <> 'an' then
