@@ -9,7 +9,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffec
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { nkNachBearbeitung } from "../nkAuto.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
-import { verbandbuchPdf } from "../verbandbuchPdf.js";
+import { verbandbuchPdf } from "../verbandbuchPdf.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
 
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
@@ -58,7 +58,7 @@ function StandZelle({ r, busy, bgAm, setBgAm, geste }) {
       <div className="no-print">
         {!(r && r.bearbeitet_am) && <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bearbeitet" onClick={() => geste(r, null)}>{tt("Als bearbeitet markieren")}</button>}
         {r && r.arbeitsunfaehig === true && !r.bg_anzeige && <>
-          <label className="hint">{tt("Unfallanzeige am")} <input type="date" value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>
+          <label className="hint">{tt("Unfallanzeige am")} <DatumFeld value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>
           <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bg-erstattet" onClick={() => geste(r, "erstattet")}>{tt("BG-Unfallanzeige erstattet")}</button>
           <button type="button" className="btn-ghost sm" disabled={zu} data-anker="verbandbuch.bg-nicht-noetig" onClick={() => geste(r, "nicht_noetig")}>{tt("Keine BG-Anzeige nötig (AU ≤ 3 Tage)")}</button>
         </>}
