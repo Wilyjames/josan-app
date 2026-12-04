@@ -34,3 +34,5 @@ src/lib/planung/notizenWochenwechsel.js | B1
 src/lib/planung/__tests__/b1-*.test.* | B1
 src/modules/abwesenheit/components/UrlaubAenderungen.jsx | B4
 src/modules/abwesenheit/__tests__/b4-*.test.* | B4
+src/modules/ln/anfrageRepository.js | B2
+src/modules/ln/anfrageGlocke.js | B2
