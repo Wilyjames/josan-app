@@ -15,3 +15,6 @@ src/modules/maB3/rueckTaste.js | B5
 src/modules/maB3/__tests__/b5-*.test.* | B5
 src/modules/projekte/components/LvLosePanel.jsx | B3
 src/modules/einsatzsteuerung/logic.js | B1
+src/lib/dates.js | B2
+src/lib/__tests__/b2-*.test.* | B2
+src/modules/ln/__tests__/b2-*.test.* | B2
