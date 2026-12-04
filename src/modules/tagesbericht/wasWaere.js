@@ -20,7 +20,7 @@
 import { werktagePlus } from "./ablauf.js";
 import { berlinTagPlus } from "../../lib/dates.js";
 import { netzBauen, simuliereSignal, ausfallWirkung } from "../../lib/zwilling/ablaufNetz.js";
-import { DRAHT_VORSCHLAEGE } from "../../lib/zwilling/drahtVorschlaege.js";
+import { DRAHT_VORSCHLAEGE, T2_STARTER } from "../../lib/zwilling/drahtVorschlaege.js";   // M10 (04.12) lot T2 : + T2_STARTER (hier : sans)
 
 export const WAS_WAERE_MAX_TAGE = 60;
 export const WAS_WAERE_MAX_SCHRITTE = 500;
@@ -154,14 +154,18 @@ export function ausfallSzenario({ modelle = null, funktionen = null, laufend = n
 // ------------------------------------------------------------
 
 const QUELLEN_EREIGNIS = ["glocke", "ereignis", "regel", "frist"];
+// M10 (04.12) lot T2 : le départ d'une Kette du code devenu fait serveur (netz:kette_start_d2_1204) — SEULEMENT les `kette:` du
+// registre T2 (aufnahme, erneuerung_nachweis), SEULEMENT si l'appelant le demande (ketteStart === true ; hier : jamais)
+const T2_KETTE_VON = new Set(T2_STARTER.filter((s) => s.quelle.startsWith("kette:")).map((s) => s.quelle));
+const istEreignis = (von, ketteStart) => QUELLEN_EREIGNIS.includes(von.split(":")[0]) || (ketteStart === true && T2_KETTE_VON.has(von));
 
 /** Les faits proposables : une ligne « startet » du câblage, d'un fait réel (pas un calendrier, une fin, une étape), vers un
  *  Ablauf existant et actif ; jamais un lien de paie ; un Ablauf une fois (même cascade). → [{ id, text }] trié par texte. */
-export function ereignisListe(modelle, draehte = DRAHT_VORSCHLAEGE) {
+export function ereignisListe(modelle, draehte = DRAHT_VORSCHLAEGE, { ketteStart = false } = {}) {   // M10 (04.12) lot T2 : + ketteStart (hier : sans)
   if (!Array.isArray(modelle)) return null;
   const aktiv = new Map(modelle.filter((m) => m && m.id && !m.archiviert && !m.archiviert_am).map((m) => [m.id, m]));
   return liste(draehte)
-    .filter((d) => d.wirkung === "startet" && QUELLEN_EREIGNIS.includes(text(d.von).split(":")[0]) && aktiv.has(d.nach)
+    .filter((d) => d.wirkung === "startet" && istEreignis(text(d.von), ketteStart) && aktiv.has(d.nach)
       && !liste(d.schutz).includes("paie"))
     .filter((d, i, alle) => alle.findIndex((x) => x.nach === d.nach) === i)   // un Ablauf = une entrée (même cascade)
     .map((d) => ({ id: d.id, text: aktiv.get(d.nach).name }))
@@ -170,13 +174,13 @@ export function ereignisListe(modelle, draehte = DRAHT_VORSCHLAEGE) {
 
 /** Le réseau de simulation : un fait choisi démarre SON Ablauf seulement (« draht:<id> ») ; la fin d'un Ablauf démarre la suite
  *  du câblage (« ende:<ablauf> ») ; aucun lien de paie. Fristen bornées (R5). Exporté pour le banc (W-2 B1). */
-export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE) {
+export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE, { ketteStart = false } = {}) {   // M10 (04.12) lot T2 : + ketteStart (hier : sans)
   const v = [];
   const gemeldet = new Set();   // W-2 B1 (M3) : UNE arête « meldet » par ende:X — hier une par fil, d'où une cascade comptée 2 ou 3 fois
   for (const d of liste(draehte)) {
     if (d.wirkung !== "startet" || liste(d.schutz).includes("paie")) continue;
     const von = text(d.von);
-    if (QUELLEN_EREIGNIS.includes(von.split(":")[0])) v.push({ art: "startet", von: `draht:${d.id}`, nach: d.nach });
+    if (istEreignis(von, ketteStart)) v.push({ art: "startet", von: `draht:${d.id}`, nach: d.nach });
     else if (von.startsWith("ende:")) {
       if (!gemeldet.has(von)) { gemeldet.add(von); v.push({ art: "meldet", von: von.slice(5), nach: von }); }
       v.push({ art: "startet", von, nach: d.nach });
@@ -185,17 +189,17 @@ export function simNetz(modelle, draehte = DRAHT_VORSCHLAEGE) {
   return netzBauen({ ablaeufe: modelleBegrenzt(modelle), verknuepfungen: v });
 }
 
-export function ereignisSzenario({ modelle = null, funktionen = null, draehte = DRAHT_VORSCHLAEGE, ereignisId, abTag = 0, heute, ereignisse = null } = {}) {
+export function ereignisSzenario({ modelle = null, funktionen = null, draehte = DRAHT_VORSCHLAEGE, ereignisId, abTag = 0, heute, ereignisse = null, ketteStart = false } = {}) {   // M10 (04.12) lot T2 : + ketteStart
   const ab = zahl(abTag, 0, WAS_WAERE_MAX_TAGE);
   if (!TAG.test(text(heute)) || ab === null || !text(ereignisId)) return { gueltig: false, grund: "eingabe" };
   if (!Array.isArray(modelle) || !modelle.length) {
     return { gueltig: true, satz: `Die Abläufe sind ${WAS_WAERE_TEXT.nicht_gelesen}.`, zeilen: [], nichtGelesen: ["Abläufe"] };
   }
-  const wahl = (Array.isArray(ereignisse) ? ereignisse : ereignisListe(modelle, draehte) || []).find((e) => e.id === text(ereignisId));   // W-2 R6 : la liste déjà faite à l'ouverture
+  const wahl = (Array.isArray(ereignisse) ? ereignisse : ereignisListe(modelle, draehte, { ketteStart }) || []).find((e) => e.id === text(ereignisId));   // W-2 R6 : la liste déjà faite à l'ouverture
   if (!wahl) return { gueltig: false, grund: "eingabe" };
   const am = werktagePlus(berlinTagPlus(heute, ab), 0);
   // W-2 R4 (M3) : le plafond est DANS le calcul (maxZeilen : la cascade s'arrête à 500) ; charge et fin se lisent sur ces 500
-  const r = simuliereSignal(simNetz(modelle, draehte), { signal: `draht:${wahl.id}`, am, maxZeilen: WAS_WAERE_MAX_SCHRITTE });
+  const r = simuliereSignal(simNetz(modelle, draehte, { ketteStart }), { signal: `draht:${wahl.id}`, am, maxZeilen: WAS_WAERE_MAX_SCHRITTE });
   if (!r.gueltig) return { gueltig: false, grund: r.grund };
   const schritte = r.zeitlinie.slice(0, WAS_WAERE_MAX_SCHRITTE);
   const ablaeufe = new Set(schritte.map((z) => z.ablauf)).size;

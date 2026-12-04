@@ -2841,6 +2841,22 @@
     "20261204001200": [
       "funktion:ln_mail_dienst_ok(p_schluessel text)",
       "koerper:ln_mail_dienst_ok(p_schluessel text)"
+    ],
+    "20261204200200": [
+      "funktion:tagesbericht_netz_antrag_arten(p_ids text[])",
+      "koerper:tagesbericht_netz_antrag_arten(p_ids text[])"
+    ],
+    "20261204200210": [
+      "funktion:tagesbericht_netz_ereignisse_kette()",
+      "koerper:tagesbericht_netz_ereignisse_kette()"
+    ],
+    "20261204200220": [
+      "funktion:tagesbericht_netz_ereignisse_regel()",
+      "koerper:tagesbericht_netz_ereignisse_regel()"
+    ],
+    "20261204200230": [
+      "koerper:netz_motor_ereignisse()",
+      "koerper:netz_motor_fakt_da(p_quelle text, p_anlass text, p_lage jsonb)"
     ]
   },
   "jamais": {

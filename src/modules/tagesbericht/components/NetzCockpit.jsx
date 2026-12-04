@@ -22,7 +22,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
-import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, messungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
+import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, messungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF, netzKetteStartAn } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js"; import { knopfGrundAn } from "../../../lib/knopfGrund.js";   // M9 (04.12) S38 : le motif des boutons refusés, sous ui:knopf_grund_1204 (AUS = le Cockpit d hier à l octet)
 import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
@@ -444,12 +444,13 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
   const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
   // W-2 R6 : la liste des faits se calcule à l'OUVERTURE du scénario ② seulement (pas à chaque rendu du Cockpit), et le clic la réutilise
-  const ereignisse = useMemo(() => (art === "ereignis" ? ereignisListe(modelle) || [] : []), [art, modelle]);
+  const ketteStart = useMemo(() => art === "ereignis" && netzKetteStartAn(), [art]);   // M10 (04.12) lot T2 : clé netz:kette_start_d2_1204 (hier : false)
+  const ereignisse = useMemo(() => (art === "ereignis" ? ereignisListe(modelle, undefined, { ketteStart }) || [] : []), [art, modelle, ketteStart]);
   const setze = (k) => (e) => { setEin((x) => ({ ...x, [k]: e.target.value })); setErgebnis(null); };
   const waehle = (a) => { setArt(a); setErgebnis(null); };
   const rechnen = () => {
     if (art === "ausfall") setErgebnis(ausfallSzenario({ modelle, funktionen, laufend, zuordnungen, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage, heute }));
-    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse }));
+    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse, ketteStart }));
     else if (art === "mehr") setErgebnis(mehrSzenario({ modelle, funktionen, laufend, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
   };
   const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
