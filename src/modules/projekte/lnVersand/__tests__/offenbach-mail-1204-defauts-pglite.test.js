@@ -1,0 +1,99 @@
+// ============================================================
+//  M10-C3 (04.12.2026) — OFFENBACH · e-mail du LN : CE QUI MANQUE OU CASSE. BANCS ROUGES ATTENDUS.
+//  Chaque `it` = UN défaut, décrit dans /home/user/rapports/C/DEFAUTS.md (D-C3-n) ; il dit ce que la spec demande
+//  (bus travail/M3/OFFENBACH-LN-MAIL-1203.md) et devient VERT quand C5 a corrigé. C3 ne corrige pas le code applicatif.
+//  Même décor que le banc vert (offenbach-mail-1204-welt.js) : fonction de bord livrée, PGlite, Graph SIMULÉ.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
+import { weltAufbauen, PF, PK, PM, W51 } from "./offenbach-mail-1204-welt.js";
+
+let w;
+beforeAll(async () => { w = await weltAufbauen(); }, 240000);
+afterAll(async () => { if (w) await w.db.close(); });
+beforeEach(async () => { await w.beginn(); });
+afterEach(async () => { vi.useRealTimers(); await w.ende(); });
+
+const montag = (iso = "2026-12-21T07:05:00Z") => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(iso)); };
+const nur = (p) => w.q("update public.ln_mail_einstellungen set aktiv = false where projekt_key <> $1 and projekt_key <> '*'", [p.id]);
+/** Les messages Graph réellement partis qui portent ce fichier. */
+const mitDatei = (name) => w.graph.postfach.filter((x) => x.message.attachments.some((a) => a.name === name));
+
+describe("D-C3-1 · Absender « Zuständig (Standard) » (portée « Standard (alle Projekte) ») jamais utilisé", () => {
+  it("spec compl. 3 « défaut global choisi dans la liste » : un projet sans zuständige propre part de la zuständige du Standard", async () => {
+    await w.q("update public.ln_mail_einstellungen set zustaendig = 'z1@example.com', vertretung = 'z2@example.com' where projekt_key = '*'");
+    await w.q("update public.ln_mail_einstellungen set zustaendig = null, vertretung = null where projekt_key = $1", [PF.id]);
+    const r = await w.ruf("senden", { projekt_key: PF.id, tag: W51 });
+    expect(r).toMatchObject({ ok: true });                                   // aujourd'hui : { ok:false, grund:"kein_absender" }
+    expect(w.graph.postfach.map((x) => x.absender)).toEqual(["z1@example.com"]);
+  });
+});
+
+describe("D-C3-2 · le Termin du lundi échoue EN SILENCE quand un réglage manque", () => {
+  it("aucun Absender prêt : le tic ne dit rien à personne (ni cloche, ni ligne au Verlauf) alors que 2 LN freigegeben attendent", async () => {
+    montag(); await nur(PF);
+    await w.q("update public.ln_mail_absender set testmail_status = 'abgelehnt' where adresse in ('z1@example.com', 'z2@example.com')");
+    await w.dienst();
+    expect(w.graph.postfach).toEqual([]);                                    // rien ne part : correct
+    const spur = (await w.glocken()).length + (await w.versand()).length;
+    expect(spur).toBeGreaterThan(0);                                         // aujourd'hui : 0 — et la période est marquée « gelaufen »
+  });
+  it("aucun destinataire : même silence", async () => {
+    montag(); await nur(PK);
+    await w.q("update public.ln_mail_einstellungen set an = '{}' where projekt_key = '*'");
+    await w.dienst();
+    expect(w.graph.postfach).toEqual([]);
+    expect((await w.glocken()).length + (await w.versand()).length).toBeGreaterThan(0);
+  });
+});
+
+describe("D-C3-3 · échec du jeton Microsoft (secret expiré, 401) pendant l'envoi : aucune cloche", () => {
+  it("spec OF-2 « échec = cloche au LN-Manager » : l'envoi passe « fehler » ET le LN-Management est sonné", async () => {
+    montag(); await nur(PF);
+    w.graph.token = 401;
+    await w.dienst();
+    expect((await w.versand())[0]).toMatchObject({ status: "fehler" });      // la ligne « fehler » existe bien
+    expect((await w.glocken("fehler")).map((x) => x.drole)).toEqual(["lnb", "master"]);   // aujourd'hui : []
+  });
+});
+
+describe("D-C3-4 · « Erneut senden » après un échec + reprise automatique = le même LN part DEUX fois", () => {
+  it("la cloche d'échec dit « Im LN-Versand Erneut senden » ; après ce renvoi réussi, le tic ne doit plus renvoyer l'envoi d'origine", async () => {
+    montag(); await nur(PF);
+    w.graph.senden["z1@example.com"] = [503];
+    await w.dienst();                                                         // envoi du Termin : échec 503, cloche « Erneut senden »
+    expect((await w.glocken("fehler"))[0].text).toContain("Erneut senden");
+    expect(await w.ruf("erneut", { projekt_key: PF.id, grund: "Versand fehlgeschlagen, erneut" })).toMatchObject({ ok: true });
+    expect(mitDatei("F-2026-0001.pdf").length).toBe(1);
+    vi.setSystemTime(new Date("2026-12-21T07:15:00Z"));
+    await w.dienst();                                                         // le tic suivant reprend l'envoi d'origine
+    expect(mitDatei("F-2026-0001.pdf").length).toBe(1);                       // aujourd'hui : 2 — le Bauüberwacher reçoit le LN deux fois
+  });
+});
+
+describe("D-C3-5 · un LN Büro SANS numéro part quand même, sans « [LN …] » et sous le nom « LN-<id>.pdf »", () => {
+  it("spec compl. 11 : le numéro F/K/L/M-AAAA-NNNN est dans l'objet ET le fichier de tout LN envoyé (sinon : refus dit, rien ne part)", async () => {
+    const r = await w.ruf("senden", { projekt_key: PM.id, tag: W51 });       // projet tel que créé en prod : sans lettre → LN sans numéro
+    const partis = w.graph.postfach;
+    const ok = partis.length === 0 ? r.ok === false && !!r.meldung
+      : partis.every((x) => /\[LN [A-Z]-\d{4}-\d{4,}\]/.test(x.message.subject) && x.message.attachments.every((a) => /^[A-Z]-\d{4}-\d{4,}\.pdf$/.test(a.name)));
+    expect({ ok, objet: partis[0]?.message.subject, fichiers: partis[0]?.message.attachments.map((a) => a.name) }).toMatchObject({ ok: true });
+  });
+});
+
+describe("D-C3-6 · Standardnachricht : {Baustelle} vide pour les projets tels que créés en prod → « (, G011513011) »", () => {
+  it("le message standard d'un projet sans « baustellen » ne montre aucun trou de variable", async () => {
+    await w.ruf("senden", { projekt_key: PK.id, tag: W51 });
+    const text = w.graph.postfach[0].message.body.content;
+    expect(text).toContain("BS OFF Kaiserlei");
+    expect(text).not.toMatch(/\(\s*,|,\s*\)|\(\s*\)/);                       // aujourd'hui : « … für BS OFF Kaiserlei (, G011513011) für den Zeitraum … »
+  });
+});
+
+describe("D-C3-7 · Testmail : une panne PASSAGÈRE de Microsoft (503) rétrograde une adresse « ok » en « Nicht freigegeben »", () => {
+  it("après un 503, l'adresse déjà validée reste utilisable (l'état « abgelehnt » est réservé au refus de Microsoft)", async () => {
+    w.graph.senden["z1@example.com"] = [503];
+    const r = await w.ruf("testmail", { adresse: "z1@example.com" }, "chefin");
+    expect(r).toMatchObject({ ok: false, grund: "voruebergehend" });         // le message est honnête : « Fehler 503:ServiceUnavailable »
+    expect((await w.q("select testmail_status s from public.ln_mail_absender where adresse = 'z1@example.com'"))[0].s).toBe("ok");   // aujourd'hui : « abgelehnt »
+  });
+});
