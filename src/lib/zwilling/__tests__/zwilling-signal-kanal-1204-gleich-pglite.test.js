@@ -30,7 +30,7 @@ beforeAll(async () => {
   db = await weltAufbauen();
   await netzVolumen(db);
   await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe)
-    select 'signal', 'glocke:glocke_typ_' || g, 'starten', 2 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 2 on conflict do nothing`);
+    select 'signal', 'glocke:glocke_typ_' || g, 'starten', 3 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 3 on conflict do nothing`);   // niveau 3 : le départ est exécuté dans le même passage
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "stufe_max": 3}'::jsonb where id = 1`);
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });
@@ -87,8 +87,8 @@ describe("gleichlauf Kanal und Ruhezeiten : jumeau = moteur", () => {
     await imTx(async () => {
       await schalter({ [CLE]: "an" });
       const h = (await eins("select extract(hour from (now() at time zone 'Europe/Berlin'))::int h")).h;
-      const typen = (await q(`select signal s, count(*)::int n from public.netz_motor_aktionen where zustand = 'wartet' and aktion in ('starten', 'weitergeben', 'erinnern')
-        and signal is not null and signal !~ '[0-9a-f]{8}-' group by 1 order by 2 desc, 1 limit 3`)).map((x) => x.s);
+      const typen = (await q(`select quelle s, count(*)::int n from public.tagesbericht_netz_vorschlaege where stand = 'offen' and tun = 'starten'
+        and quelle like 'glocke:glocke_typ_%' group by 1 order by 2 desc, 1 limit 3`)).map((x) => x.s);
       await setze([{ signal: "*", kanal: "glocke", ruhe: "fenster", ruhe_von: h, ruhe_bis: (h + 2) % 24 },
         ...(typen[0] ? [{ signal: typen[0], kanal: "digest", ruhe: "standard", ruhe_von: null, ruhe_bis: null }] : []),
         ...(typen[1] ? [{ signal: typen[1], kanal: "still", ruhe: "standard", ruhe_von: null, ruhe_bis: null }] : []),
@@ -106,7 +106,8 @@ describe("gleichlauf Kanal und Ruhezeiten : jumeau = moteur", () => {
       const sorte = { glocke: 0, warten: 0, digest: 0, still: 0 };
       for (const a of nach) {
         const v = vor.get(a.id);
-        const gewartet = v && a.zustand === "wartet" && a.faellig_ab && Date.parse(a.faellig_ab) > T && (!v.faellig_ab || Date.parse(v.faellig_ab) <= T);
+        const gewartet = a.zustand === "wartet" && a.faellig_ab && Date.parse(a.faellig_ab) > T && Date.parse(a.faellig_ab) - T <= 3 * 3_600_000
+          && (!v || !v.faellig_ab || Date.parse(v.faellig_ab) <= T);   // reporté par ce passage (fenêtre ≤ 2 h ; jamais l'Einspruch de 24 h)
         const geklingelt = a.jetzt && a.erledigt_von === "motor" && a.zustand === "ausgefuehrt";
         if (!gewartet && !geklingelt) continue;
         const p = kanalGeste(k, a.signal, T, { digestBereit: true });

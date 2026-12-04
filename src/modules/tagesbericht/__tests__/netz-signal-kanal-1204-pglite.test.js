@@ -120,7 +120,7 @@ beforeAll(async () => {
   vol = await netzVolumen(db);
   // des départs depuis les Glocken : niveau 2 (automatique) — le moteur exécute SEUL des gestes qui sonnent ; plafond de gestes large
   await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe)
-    select 'signal', 'glocke:glocke_typ_' || g, 'starten', 2 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 2 on conflict do nothing`);
+    select 'signal', 'glocke:glocke_typ_' || g, 'starten', 3 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 3 on conflict do nothing`);   // niveau 3 : le départ est exécuté dans le même passage
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "stufe_max": 3}'::jsonb where id = 1`);
   notiere(`[kanal] volume ${J(vol)}`);
 }, 1_800_000);
