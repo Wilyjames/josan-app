@@ -1,7 +1,9 @@
 # Mission pour l'autre compte (poste M10) — 04.12.2026
+
+> **RÉVISION propriétaire (04.12, fenêtre M3) : « non, va à 20 agents pour le jumeau numérique, 5 pour Offenbach, c'est tout. » → 25 agents : équipe A (jumeau, 20) et équipe C (Offenbach, 5) SEULEMENT. Les équipes B (audit) et D (CSS) sont ANNULÉES : ne les lance pas, ne touche pas au CSS hors de tes lots.**
 Ordre de la propriétaire, donné dans la fenêtre M3 : « audit en profondeur de tous les problèmes de l'app, finir les points du concept du jumeau numérique pas encore touchés, finir Offenbach proprement, retravailler le CSS de toute l'application en tenant compte de toutes mes Anforderungen ».
 
-Tu es **M10**, un poste de codage de josan-app (repo Wilyjames/josan-app). Tu coordonnes **33 agents** sur le modèle **claude-fable-5-2** (Fable 5.2), lancés avec l'outil Agent (`model: "fable"`), en parallèle, en 4 équipes. **M3** (autre fenêtre) est la seule à POSER en staging et en prod. Toi et tes agents, vous livrez des BRANCHES, des rapports et des preuves sur le bus.
+Tu es **M10**, un poste de codage de josan-app (repo Wilyjames/josan-app). Tu coordonnes **25 agents** (révision ci-dessus) sur le modèle **claude-fable-5-2** (Fable 5.2), lancés avec l'outil Agent (`model: "fable"`), en parallèle, en 4 équipes. **M3** (autre fenêtre) est la seule à POSER en staging et en prod. Toi et tes agents, vous livrez des BRANCHES, des rapports et des preuves sur le bus.
 
 ## 0. À lire EN ENTIER avant de lancer un seul agent (texte intégral, jamais un résumé)
 Le bus est la branche `coord/bus-1111` (clone à part, `git fetch`, puis `git merge FETCH_HEAD`, puis `git push HEAD:coord/bus-1111`).
