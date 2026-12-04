@@ -106,7 +106,7 @@ describe("① le fichier", () => {
     }
     const body = async (f) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [f])).s;
     expect(await body("public.netz_eskalation_garde(text,integer,jsonb)")).toBe(korpus(MIG, "netz_eskalation_garde"));
-    expect(await body("public.netz_eskalation_ketten()")).toBe(korpus(MIG, "netz_eskalation_ketten"));
+    expect((await body("public.netz_eskalation_ketten()")).split("\n").filter((z) => !z.includes("-- lot A1b")).join("\n")).toBe(korpus(MIG, "netz_eskalation_ketten"));   // M10-A1b (04.12) : 20261204201910 repose la lecture = ce corps + des lignes « -- lot A1b » (prouvé à l'octet par netz-eskalation-ablauf-1204-pglite)
     expect(Number.isInteger(N) && N >= 1 && N <= FREI.length - 1).toBe(true);   // le banc a besoin d'un Ablauf « frei » au-delà du plafond
   });
   it("droits : service_role seul ; definer ; search_path '' ; la migration n'écrit aucune donnée", async () => {
