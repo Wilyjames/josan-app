@@ -66,6 +66,9 @@ import { herkunftFuerRechnung } from "../lib/herkunft.js";
 import { dayDate, revDate, tagStart, tagEnde } from "../lib/dates.js";
 import { rechnungRepository } from "../modules/ln/rechnungRepository.js";
 
+// ⑫ : le jour d'Einsatz et sa période se lisent en jour de l'appareil (lib/dates.js n°252), l'appareil réel est à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
+
 const TAG = "17.08-23.08.26";
 const BAUSTELLE = "P-TEST17-STORNO";
 const KASTEN = `${TAG}|0`;
