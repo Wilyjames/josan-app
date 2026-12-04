@@ -12,6 +12,8 @@
 //   ⑤ la barre d'onglets LN (« ln-card mod-bereich », de M9) : le libellé de chaque onglet (.ln-card-t) ≥ 4,5:1, clair et sombre.
 //      (Le sous-titre gris .mod-bereich-unter des onglets inactifs mesure 2,28:1 en clair DÉJÀ sur la base 5a569445de :
 //      barre de M9, hors format LN, signalé à M3 — pas mesuré ici.)
+//   ⑥ (relecture M3 13:20Z) Fehlend, 390 et 1280, sombre : puces à --t-klein ; une seule liste de jours visible par box ;
+//      Akzeptieren n'est pas un bouton clair plein ; l'encart Vorschlag n'a pas de bord moutarde ; la phrase d'aide n'est pas coupée.
 //  DONNÉES INVENTÉES (monde komm).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -173,6 +175,40 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
       expect(r.out.length, "les onglets Zu prüfen, Fehlend, Abrechnung, Woche, Archiv").toBeGreaterThanOrEqual(5);
       expect(r.out.filter((o) => !o.an).length, "des onglets inactifs").toBeGreaterThan(0);
       for (const o of r.out) expect(o.ratio, `« ${o.text} »${o.an ? " (actif)" : ""}`).toBeGreaterThanOrEqual(4.5);
+    }, 300000);
+  }
+
+  for (const breite of [390, 1280]) {
+    it(`⑥ Fehlend, ${breite} sombre : puces --t-klein, une liste de jours, Akzeptieren et Vorschlag sobres, aide non coupée`, async () => {
+      const { ctx, page } = await ln(breite, true, ["^Fehlend"]);
+      await page.waitForSelector(".ln-struktur-box", { timeout: 60000 });
+      const r = await page.evaluate(() => {
+        const sicht = (e) => !!e && e.getClientRects().length > 0;
+        const klein = getComputedStyle(document.querySelector(".ln-mgmt")).getPropertyValue("--t-klein").trim();
+        const probe = document.createElement("span"); probe.style.fontSize = klein; document.querySelector(".ln-mgmt").appendChild(probe);
+        const kleinPx = getComputedStyle(probe).fontSize; probe.remove();
+        const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
+        const boxen = [...document.querySelectorAll(".ln-struktur-box")];
+        return {
+          kleinPx,
+          chips: [...document.querySelectorAll(".ln-struktur-box .wchip")].filter(sicht).map((e) => [e.textContent.trim().slice(0, 15), getComputedStyle(e).fontSize]),
+          zweiListen: boxen.filter((b) => sicht(b.querySelector(".ln-struktur-tage")) && sicht(b.querySelector(".ln-card-tage"))).length,
+          akz: [...document.querySelectorAll('[data-anker="lnb-box-akzeptieren"]')].map((a) => lum(getComputedStyle(a).backgroundColor)),
+          rand: [...document.querySelectorAll(".ln-struktur-vorschlag")].map((v) => getComputedStyle(v).borderTopColor),
+          gold: getComputedStyle(document.documentElement).getPropertyValue("--akzent").trim(),
+          gekappt: [...document.querySelectorAll(".ln-mgmt .ln-struktur-sub-kurz")].filter((e) => e.scrollWidth > e.clientWidth + 1).length,
+          boxen: boxen.length,
+        };
+      });
+      await ctx.close();
+      expect(r.boxen, "des boxes Fehlend").toBeGreaterThan(0);
+      expect(r.chips.length).toBeGreaterThan(0);
+      for (const [t, fs] of r.chips) expect(fs, `puce « ${t} »`).toBe(r.kleinPx);
+      expect(r.zweiListen, "box avec puces jour ET pied « Tage ohne LN »").toBe(0);
+      expect(r.akz.length).toBeGreaterThan(0);
+      for (const l of r.akz) expect(l, "Akzeptieren : fond clair plein en sombre").toBeLessThan(0.5);
+      for (const c of r.rand) expect(c, "bord moutarde de l'encart Vorschlag").not.toBe("rgb(201, 164, 76)");
+      expect(r.gekappt, "phrase d'aide coupée par une ellipse").toBe(0);
     }, 300000);
   }
 

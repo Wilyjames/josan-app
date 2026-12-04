@@ -6,7 +6,7 @@
 //     l'import de LnIkon à la place de celui de lesbarAufHell (même ligne) ; dans la section Tankbelege, les emoji
 //     (⛽ 🛠 🗓 🔑 👁 🗑 ⏳ 📝) deviennent les icônes du module ou s'effacent des puces et des <option>.
 //   · EintragKarte.jsx / BoxKarte.jsx : les emoji deviennent <LnIkon> ; la puce de statut sans son emoji ; la ligne des jours
-//     porte la classe ln-card-tage ; la ligne « horaire · Kunde · A-Nr » ne répète plus le Kunde quand il est la Baustelle (règle 8).
+//     porte la classe ln-card-tage (sa mise en ligne flex passe en CSS) ; l'encart Vorschlag de Fehlend (C-2) perd sa bordure moutarde en ligne (filet discret en CSS) ; la ligne « horaire · Kunde · A-Nr » ne répète plus le Kunde quand il est la Baustelle (règle 8).
 //  Aucune condition, aucun handler, aucun texte métier, aucun data-anker ne change.
 //  vorM13(s) défait EXACTEMENT ces changements, paire par paire, AVANT les reconstructions de M9 : leurs empreintes restent
 //  celles de M9, inchangées. Une paire est une ligne changée avec, si besoin, ses voisines inchangées (pour être unique dans
@@ -157,6 +157,10 @@ export const PAARE_M13 = Object.freeze({
  ],
  "BoxKarte.jsx": [
   [
+   "          <div className=\"ln-panel ln-struktur-vorschlag\" data-anker=\"ln.struktur.vorschlag\" data-id={box.key}>",
+   "          <div className=\"ln-panel ln-struktur-vorschlag\" style={{ borderColor: C.prim }} data-anker=\"ln.struktur.vorschlag\" data-id={box.key}>"
+  ],
+  [
    "import { lnVorbereitetNurAufWunsch } from \"../../../lib/lnPapier.js\";\nimport { tt } from \"../../../i18n.js\"; import LnIkon from \"./LnIkon.jsx\";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)",
    "import { lnVorbereitetNurAufWunsch } from \"../../../lib/lnPapier.js\";\nimport { tt } from \"../../../i18n.js\";"
   ],
@@ -177,7 +181,7 @@ export const PAARE_M13 = Object.freeze({
    "            👤 {tt(\"Ansprechpartner\")}: <b>{box.ap.name || \"—\"}</b>"
   ],
   [
-   "        <div className=\"ln-card-z ln-card-tage\" style={{ display: \"flex\", flexWrap: \"wrap\", gap: 6 }}>",
+   "        <div className=\"ln-card-z ln-card-tage\">",
    "        <div className=\"ln-card-z\" style={{ display: \"flex\", flexWrap: \"wrap\", gap: 6 }}>"
   ],
   [

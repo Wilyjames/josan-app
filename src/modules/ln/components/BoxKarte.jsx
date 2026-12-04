@@ -76,7 +76,7 @@ export function boxKarte(box, ctx) {
           </div>}
 
         {/* Statut par jour du Zeitraum */}
-        <div className="ln-card-z ln-card-tage" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <div className="ln-card-z ln-card-tage">
           {tageOpts.map((d) => {
             const t = (box.tage || []).find((x) => x.d === d) || {};
             return <span key={d} className={"wchip " + ((t.planX || (lnVorbereitetNurAufWunsch() && t.lnStatus === "akzeptiert")) ? "green" : "amber")}>
@@ -134,7 +134,7 @@ export function boxKarte(box, ctx) {
             (manuell, auf alle Baustellen, nach A-Nummer, aus dem Datencenter) dans « Zuordnen … », dans leur ordre ; l'explication
             et l'historique des remises dans « ⓘ ». Mêmes conditions, mêmes gestes, mêmes ancres que l'encart d'hier, juste dessous. */}
         {box.needsLn && boxHatUpload(box) && kompakt &&
-          <div className="ln-panel ln-struktur-vorschlag" style={{ borderColor: C.prim }} data-anker="ln.struktur.vorschlag" data-id={box.key}>
+          <div className="ln-panel ln-struktur-vorschlag" data-anker="ln.struktur.vorschlag" data-id={box.key}>
             <div className="ln-struktur-vorschlag-z">
               <span className="ln-panel-t"><LnIkon name="kalender" />{tt("Vorschlag")}: <b>{zr}</b>{!einTag ? ` (${box.anzahlTage} ${tt("Tage")})` : ""}</span>
               {zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
