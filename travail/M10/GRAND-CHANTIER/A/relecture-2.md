@@ -650,7 +650,7 @@ Relu le 05.12, 23:05–23:25Z, par M40-R2 (D26). Je n'ai pas écrit ce lot : la 
 **Porte visuelle : sans objet.** Aucun écran neuf ni modifié. Seul le texte du palier 1 d'une cloche change sous AN quand le 1er seuil ≠ 60 (« in weniger als N Tagen »,
 le texte du serveur, décision 62), et il est épinglé par le banc.
 
-## 22. T15-bis — PARTIELLE (socle, S22, S57, S90) — `m10/a-t15bis-1204` (M40-T15B puis M40-T15C ; clé `netz:signale_server_plan_1204`) — **code GO avec remarques (partie relue) ; porte visuelle sans objet pour l'instant**
+## 22. T15-bis — COMPLÈTE @40df6e7f76 (socle, S22, S57, S90, puis S70, S80 ; S15 non codé) — `m10/a-t15bis-1204` (M40-T15B puis M40-T15C ; clé `netz:signale_server_plan_1204`) — **code GO avec remarques ; porte visuelle sans objet (aucun écran) — voir §22.2 pour la tête finale**
 
 Relu le 05.12, 23:10–23:30Z, par M40-R2 (D29). **SHA relus : socle + S22 @c6b6d1235d, S57 @3d66a642a3, S90 @18c434b6e1** (worktree sur 18c434b6e1, qui contient aussi
 b1e0f1b9b9, le banc S22 « semaine ouverte ≠ semaine du jour »). La tête 9556b84b99 n'ajoute que S70 (202130) : **pas relu ici**, ce sera le prochain delta avec S80 et
@@ -704,3 +704,50 @@ le Stamm (S57, S90) ni sur la lecture des noms du plan.
 **Porte visuelle : sans objet pour cette partie** (aucun écran). Elle viendra avec les accroches de S104 à S106.
 
 À suivre : S70 (@9556b84b99, déjà poussé), S80 (D25) et S15 (D19), relus en delta depuis 18c434b6e1.
+
+### 22.2 T15-bis — delta jusqu'à la tête livrée @40df6e7f76 (S70 @9556b84b99, S80 @40df6e7f76 ; S15 non codé) — D30
+
+Relu le 05.12, 23:15–23:30Z. Delta 18c434b6e1..40df6e7f76 : 2 commits M40-T15C, sans ligne d'attribution. Rapport `A/t15bis.md`, section « Suite M40-T15C », lu.
+- **Balayage (13 fichiers, +1 161 / −6)** : rien d'interdit ; 0 lookbehind ; 0 DELETE ; 0 secret ; aucune écriture client ; aucun écran, aucune edge touchée. Les
+  bancs « modifiés » sont ceux du lot (`_t15bis.js`, `t15bis-draht` : ajouts seulement, aucune ligne retirée) et `vertretung` (liste NACH + 202130, 202140).
+- **Migrations 202100–202140** : cinq numéros dans la plage, minute 21 (%15 = 6) ; **un seul blob par numéro** sur origin (202130 0e8c6df6fd, 202140 fc0d07d5f5).
+  `netz_plan_server_fakten` : 202130 = corps de 202120 + 1 ligne (S70), 202140 = corps de 202130 + 1 ligne (S80), diff relu. Les inverses 202130 et 202140 refusent en
+  55000 sous AN et rendent 202120 (7c9aa9b6…) et 202130 (a109ffac…) **à l'octet** (vérifié ici). Le jeu à rebours est couvert par `_t15bis.js#rundgang` (⑥ de chaque
+  banc : aller-retour, mêmes définitions au rejeu).
+- **S70** : `plan:fahrt_nach_planaenderung`, objet = id du covoiturage ; lit le plan et `state:fahrgemeinschaft`, ni Stamm ni paie. ② chemin réel sur la liste de jours
+  aux bords (dimanche/lundi, hiver, été, KW 53) ; **③ 1 000 semaines × covoiturages tirées au sort = `fahrtNachPlanaenderungListe`**. Écart écrit : un covoiturage
+  sans id (clé « chantier|jour ») n'a pas d'objet, il n'est pas rendu (moins de faits au serveur).
+- **S80 (D25)** : **source (a) seule** (signalements « nicht erhalten » ouverts de `state:material`). La fonction S80 ne lit que `state:material` : les tables du plan
+  qu'on voit dans 202140 appartiennent au corps de `netz_plan_server_fakten` (partie S22). « Stammdaten » y désigne le **catalogue de matériel** (23 articles, id et
+  nom), pas le Stamm du personnel. Ni prix, ni paie. Objet `<état>.<id du signalement>` (« josan » pour « »), lien **S108 → material_verlust**. ③ 1 000 magasins tirés
+  au sort = `materialNichtErhaltenQuelle`.
+  - **Écart (b) `materialEngpass` prouvé** : ③b, le plan change sans que les faits S80 changent, et aucun objet « engpass ».
+  - **Changement d'état prouvé, avec le risque de double S108** : ②b (PGlite) montre que l'état passe de `eigentum_ungemessen` à `fremd` → **le navigateur garde
+    la même clé** (`s1-ne-t15c-unge#art-weste`), **le serveur rend un objet neuf** (`fremd.ne-t15c-unge`), puis revient à l'ancien au rollback. Ensuite, `t15bis-draht`
+    « S108 · D25 » montre, avec un dossier `material_verlust` ouvert sur l'ancien objet, que l'ancien objet ne donne rien et que **le nouvel objet donne un second
+    « starten »**. **C'est le seul endroit du lot où le serveur crée un fait que le navigateur n'a pas en double.** Sous T3 (une seule sonnerie), c'est un risque
+    réel de double proposition S108 au premier changement d'état. → **M10 (question 3 du rapport)** : soit accepter l'écart, soit faire reconnaître le dossier
+    par l'id seul dans `netzLauf.js#laeuft` (fichier de l'intégration). **Tant que M10 n'a pas tranché, la clé ne doit pas passer AN avec S108 accroché.**
+- **S90** : inchangé depuis 18c434b6e1. **Seul « andere_baustelle » est jugé au serveur** ; « Kein Bett » (distance depuis le domicile, au Stamm) reste au navigateur
+  (③b), comme au §22.
+- **S15 non codé — justification D19 vérifiée** dans `src/modules/datencenter/deckungLage.js` : `personVon(e, mitarbeiter)` (l. 110) cherche la personne de chaque
+  vacation dans l'effectif du Stamm ; `funktionenVon(ma, maFunktionen)` (l. 142) en lit les fonctions ; l. 165, `fehlendeQuellen.push("app:stammdaten")` sans
+  `mitarbeiter`, et l. 168, la lage rend `faelle: null`, c'est-à-dire **rien n'est jugé** ; l. 170, `dokumentRegel(stammdaten)` lit le régime des pièces au Stamm.
+  Sous D19, un portage serveur ne jugerait aucune vacation. Le refus de coder est juste, et la question à M3 (`id`, `name`, `funktionen`, `dokumentRegel`) est la bonne.
+- **Fusion de l'int6 (6939feefd0)** : c'est bien un **merge** (parents c6b6d1235d et d79c49f6e2), sans rebase. Hors `travail/`, ses changements par rapport à
+  d79c49f6e2 sont **exactement** ceux du lot (defc9fe5ae → c6b6d1235d), ligne pour ligne, sauf `vertretung-pglite` : seul conflit, une liste résolue en gardant les
+  deux (+ 202100 à côté de 300000 de l'int6).
+- **Décision 60 (diff proposé, pas posé)** : relu. Le principe tient (une clé de permis `fs|<maId>` sous `fuhrpark:fuehrerschein_d2_1204`, AUS = hier), mais
+  il touche `netzVorschlaege.js` et `netzLauf.js`, des fichiers de l'intégration : à poser par A16c/M3 **avec son banc** (S103 puis S54 sur le même maId → un seul
+  « starten »). Rien à juger dans ce lot.
+- **Rejoués sur 40df6e7f76 (UTC et Berlin, `--maxWorkers=1`, flock)** : PGlite (15 fichiers : **tout `m10-t15bis`** = plan, draht, s22-offene-woche, s57, s70, s80,
+  s90 ; t15-adac-bis-spiegel, t15-fuehrerschein-d2, netz-d2-gruppen, vorschlaege-folgen + 57, vorschlaege-rechte, vertretung, t12-etat-cible) **150/150 ×2** ;
+  légers (9 fichiers : a16b-t15-accroches, t15-draht, g2-netz-vorschlaege-lesbar, netz-draht-qe ×2, netz-vorschlaege + folgen-client, gardes hf-ios) **86/86 ×2** ;
+  build **140** ; eslint 0. Les modules voisins (fahrgemeinschaft, material) ne sont pas rejoués : le lot n'y change aucun fichier (`src` ne change que dans
+  `drahtT15bis.js`).
+
+**Verdict code (lot complet) : GO avec remarques.** Toutes les migrations du lot (202100–202140) sont conformes à la grille. La clé `netz:signale_server_plan_1204`
+reste **AUS** tant que : ① les accroches de S104 à S108 et leur porte visuelle manquent (fiche §2) ; ② M10 n'a pas tranché le double S108 (D25) ; ③ M3 n'a pas répondu
+sur la lecture des noms du plan (S57/S90) ni sur le Stamm (S57/S90/S15).
+
+**Porte visuelle : sans objet** (aucun écran dans le lot). Elle viendra avec les accroches.
