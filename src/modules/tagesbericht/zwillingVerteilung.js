@@ -13,6 +13,8 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { tagesberichtNetzAn, wasWaereDarf } from "./schalter.js";
 import { verteilungNetzWirkung } from "./zwillingVerteilungNetz.js";   // repris de a611b3562d : cascades et absence (au clic)
+import { lesbarerName } from "./netzCockpit.js";   // M40-V16 (04.12) porte visuelle : le même repli lisible que les autres écrans du jumeau
+import { DROLE_LABEL } from "../../lib/roles.js";   // M40-V16 : le libellé d'Abteilung déjà affiché par l'app (jamais l'id brut)
 
 export const VERTEILUNG_SCHALTER = "zwilling:verteilung_1204";
 export const VERTEILUNG_TEILE = Object.freeze(["schritte", "aufgaben", "vertretungen", "abteilungen"]);
@@ -88,17 +90,30 @@ export function verteilungAnwendbar(lesung) {
   return verteilungElemente(lesung).filter((e) => e.zustand === "anwendbar").map((e) => e.id);
 }
 
+// M40-V16 (04.12) porte visuelle, défaut (a) : jamais un id translittéré à l'écran. Le nom du Stamm (funktionen[].name), sinon le repli
+// lisible commun du jumeau (lesbarerName, comme entlastung.js / qvLesen.js) ; l'Ablauf : le nom envoyé par le serveur (a.name), sinon celui
+// des modèles déjà lus par le Cockpit, sinon lesbarerName.
 const nameVon = (funktionen) => {
   const m = new Map();
-  for (const f of Array.isArray(funktionen) ? funktionen : []) if (f && typeof f.id === "string") m.set(f.id, typeof f.name === "string" && f.name ? f.name : f.id);
-  return (id) => m.get(id) || id || "—";
+  for (const f of Array.isArray(funktionen) ? funktionen : []) if (f && typeof f.id === "string" && typeof f.name === "string" && f.name.trim()) m.set(f.id, f.name.trim());
+  return (id) => m.get(id) || (id ? lesbarerName(id) : "—");
+};
+const ablaufVon = (e, modelle) => {
+  if (typeof e.ablauf_name === "string" && e.ablauf_name.trim()) return e.ablauf_name.trim();
+  const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === e.ablauf_id);
+  return m && typeof m.name === "string" && m.name.trim() ? m.name.trim() : lesbarerName(e.ablauf_id);
+};
+// « sicherungsplan#2 » → « <nom de l'Ablauf> · Schritt 2 » (M40-V16 : jamais l'id brut à l'écran)
+const schrittVon = (x, modelle) => {
+  const m = /^([a-z0-9_]+)#(\d+)$/.exec(String(x || ""));
+  return m ? `${ablaufVon({ ablauf_id: m[1] }, modelle)} · Schritt ${m[2]}` : String(x || "");
 };
 /** Le libellé d'un élément (ids et titres seulement : aucune personne). */
-export function verteilungZeile(e, funktionen) {
+export function verteilungZeile(e, funktionen, modelle) {
   const n = nameVon(funktionen);
   if (!e || typeof e !== "object") return { kopf: "—", wirkung: "" };
   if (e.teil === "schritte") {
-    return { kopf: `${e.ablauf_name || e.ablauf_id} · Schritt ${e.nr}: ${e.titel_alt}`,
+    return { kopf: `${ablaufVon(e, modelle)} · Schritt ${e.nr}: ${e.titel_alt}`,
       wirkung: `von ${n(e.von)} an ${n(e.nach)}` + (e.titel_neu && e.titel_neu !== e.titel_alt ? ` · neuer Titel: ${e.titel_neu}` : "") };
   }
   if (e.teil === "aufgaben") {
@@ -107,9 +122,9 @@ export function verteilungZeile(e, funktionen) {
   }
   if (e.teil === "vertretungen") {
     return { kopf: `Vertretung für ${n(e.funktion_id)}`,
-      wirkung: `wer ${n(e.traeger_von)} hauptverantwortlich führt` + (e.ausnahme ? ` · Ausnahme ${e.ausnahme}: nie dieselbe Person` : "") };
+      wirkung: `wer ${n(e.traeger_von)} hauptverantwortlich führt` + (e.ausnahme ? ` · Ausnahme ${schrittVon(e.ausnahme, modelle)}: nie dieselbe Person` : "") };
   }
-  return { kopf: `Abteilung für ${n(e.funktion_id)}`, wirkung: `Abteilung ${e.rolle}` };
+  return { kopf: `Abteilung für ${n(e.funktion_id)}`, wirkung: `Abteilung ${DROLE_LABEL[e.rolle] || e.rolle}` };
 }
 
 const zahl = (x) => (Number.isFinite(x) ? x : 0);
