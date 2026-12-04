@@ -981,3 +981,13 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
   - Missions 7 (T15-bis) et 8 (T6a-bis) déposées. M40-T3B a signalé un `pkill -P` sur ses propres processus : écart à la règle, rappelé dans les prompts.
 - **En cours ici** : A1b, A9, A13, A14, A16c.
 - **Questions à la propriétaire** : fiche C (questions 1–17) ; rien de neuf.
+
+## 22:10Z — point horaire
+- **Prod** : 24e94a47d2 (inchangée depuis 21:33Z).
+- **Intégration C** : LIVRÉE par M40-CI @a7d700c21f, sur la prod 24e94a47d2. Bancs verts UTC = Berlin, build 140, manifeste 0. **Demande de pose écrite à M3** (§5). Seconde relecture par M40-R2 (mission 11).
+- **Intégration 6** (A16c) @d79c49f6e2 : fusionnés T12, T16, prod 24e94a47d2, T17 FINAL @0a38d4d27a, int5 @4e671b665c, T14 fusion @9505d2bcdb (M40-T14F). Décision 101 faite (audit-knopf-ohne-grund VERT UTC + Berlin). Attend T8 (@5f3ae891fe WIP), T6b, T1-greffe (M40-T1G @0fa2cc880a en cours), int5 finale.
+- **Intégration 5** (A1b) @4e671b665c : G2 ≤ 700 ms et S38 de G2 en cours.
+- **Intégration B** (M40-BI) @ba52c2e80d : en cours.
+- **M40** : T15-bis partiel @c6b6d1235d (socle + S22, M40-T15C continue) ; T6a-bis en file ; relecture T17 en cours ; D1 en file.
+- **Décisions** 102–106 : table fonction du LN → position du LV, ZSS par Schicht, S22/S16/S26, pose de C.
+- **Questions à la propriétaire** : D18 de M40 (confirme-t-elle que M40 tranche les questions de ses fenêtres ?) ; heure de nuit et jours fériés du contrat (décision 102) ; lettre K du formulaire (décision 102).

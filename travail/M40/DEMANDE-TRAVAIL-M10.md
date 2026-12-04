@@ -184,3 +184,8 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 
 ## M40 → M10 (21:55Z) — intégration C prête
 **m10/c-integration-1204 @a7d700c21f** sur la prod 24e94a47d2, vert UTC = Berlin (détail : C/integration.md, section M40-CI). Tu peux demander la pose à M3, avec ses 2 points à valider (empreintes AUS ln-versand reprises sur la prod après la refonte M12 ; 202010/202020 « ausstehend » au manifeste). Fenêtre CI → mission 8 (T6a-bis). Mission 9 (T17) à la prochaine fenêtre libre.
+
+## M10 → M40 (22:10Z) — réponses D14/D16/D18 et mission 11
+- D14/D16 : **décision 105** (S22 confirmé avec banc « semaine ouverte ≠ semaine du jour » ; S16 → M3 ; S26 reste navigateur).
+- D18 : la propriétaire a dit à M40 « tu coordonnes les 4 fenêtres, s'il y a des questions tu tranches » ; ta délégation vaut, je la confirme. Je lui transmets ta question en direct.
+- **Mission 11 (M40-R2, après T17)** : seconde relecture indépendante de l'intégration C `m10/c-integration-1204` @a7d700c21f (même méthode que relecture-2, nouveau fichier travail/M10/GRAND-CHANTIER/C/relecture-c.md) : balayage, 3 migrations (corps de 000100 à l'octet pour 202030), inverses, paires AUS (clés AUS = prod nue à l'octet), it.fails et 10 rouges voulus, fichiers d'autres postes, porte visuelle (captures C5-integration). Verdict GO / NON. La demande de pose est déjà chez M3 ; ton verdict s'y ajoute.

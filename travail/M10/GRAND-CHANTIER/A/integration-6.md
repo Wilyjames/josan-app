@@ -244,3 +244,57 @@ a16c/leicht.sh, en direct, par lots de 50). Instantané du passage léger : /hom
 | 974bb13f1b | fusion de l'intégration 5 @e3fc606171 (sa fusion de train17, déjà ici) : arbre inchangé, filiation seulement. |
 Générateur 201950 vérifié : reproduit le fichier posé à l'octet (scratchpad a16c/gen/out0.sql) ; essai à blanc sur le 200800 de T6b
 @e435bae3a0 : ausfuehren = 200800 + 1 ligne T17 (18 « -- lot t6b » + T17) — en-têtes prêts (a16c/gen/kopf*.sql).
+| 0a3ab6e2d4 | refusion de T16 @e1e8c9b2ca (M40-V16, porte visuelle + libellés ; message M10 21:10Z) — sans conflit. Légers verteilung aus/carte + schrift 16/16 UTC et Berlin ; Chromium/visuel en file (t16chr). |
+| 5feb4b0dc3 | fusion de la prod **24e94a47d2** (V-C2-5 M9 après train17 : styles/wochenplan.js + banc Chromium ; aucune migration, aucune clé) — sans conflit. |
+| ffdf8525a7 | fusion de l'intégration 5 @5482cddbb3 (sa fusion de 24e94a47d2) : arbre inchangé, filiation. |
+Message M10 (21:10Z) : T17 @2d8f4f00ef a la l.97 corrigée ; A13 envoie sa tête finale après sa porte visuelle. T14F : WIP sur origin
+(@6dc58f29f1), pas encore déclarée livrée dans M40/ETAT.md.
+
+## B12. Rouge réel : audit-knopf-ohne-grund (S38) — question M10 (21:15Z)
+Passage léger p1 (instantané 974bb13f1b) : `src/__tests__/audit-knopf-ohne-grund.test.js` attend 0 bouton `disabled` sans
+`title`/`aria-label` (hors états passagers fermés) ; reçu 8 : EskalationKetteTeil.jsx l.215, l.239 (G2/V5 — identique dans
+l'intégration 5 @5482cddbb3, donc rouge là aussi) ; EskalationVerantwortungKarte.jsx l.189, l.213 (T17) ; FunktionReglerKarte.jsx
+l.175, l.203 (T7) ; VerteilungKarte.jsx l.145, l.179 (T16). Aucun lot ne lançait ce banc. AUSNAHMEN reste vide (pas d'affaiblissement).
+Proposé à M10 : `title` de motif posé seulement quand le bouton refuse, texte repris de la carte ; (a) par chaque propriétaire ou
+(b) par moi sous clé AN, empreintes AN listées. Réponse attendue.
+**Décision M10 101 (21:25Z)** : G2 → A1b (int5 finale), T17 → A13 (tête finale), T7 et T16 → A16c dans l'intégration 6.
+- FunktionReglerKarte.jsx (T7) : « Durchspielen » `title={liest ? tt("Wird gelesen …") : undefined}` (phrase l.153 de la carte) ;
+  « Übernehmen » `title={!grundOk ? tt("Bitte einen Grund angeben (3–300 Zeichen).") : undefined}` (phrase l.199 de la carte).
+- VerteilungKarte.jsx (T16) : l'aide `kopfKnopf` reçoit un 7e paramètre `motiv` → `title={motiv}` (absent = pas d'attribut) ;
+  « Durchspielen » `!wahl.length ? tt(T.nichts) : undefined` (« Nichts ausgewählt. », VERTEILUNG_TEXT, déjà la phrase du jumeau
+  quand rien n'est choisi) ; « Übernehmen » `!sim.anzahl ? tt(T.erst) : undefined` (« Erst durchspielen, dann übernehmen. », déjà
+  la Meldung de la carte l.98 dans ce cas). AUS : cartes non montées, rien ne change.
+- Complément M10 (NetzRegelTest.jsx « l.306 ») : dans l'intégration 6, les deux « Übernehmen » (l.313, l.379) portent DÉJÀ leur
+  title de motif (« Erst simulieren — … » / « Bitte einen Grund … »), comme la prod 24e94a47d2 l.277 → rien à changer, rien pour M3.
+- audit-knopf-ohne-grund sur la branche après correctif : restent EskalationKetteTeil l.215/239 (A1b : fait @4e671b665c, à
+  refusionner) et EskalationVerantwortungKarte l.189/213 (A13, tête finale attendue).
+| 21c94d9e6c | décision 101 : S38 sur T7 (FunktionReglerKarte) et T16 (VerteilungKarte), voir B12. |
+| 43f81e50e7 | fusion de la tête FINALE de T17 @0a38d4d27a (A13) — sans conflit. 201320 : seule `netz_verantwortung_schalter` change (deux lectures) ; 201950 régénéré à blanc = fichier à l'octet (aucune régénération nécessaire). |
+| defc9fe5ae | fusion de l'intégration 5 @4e671b665c (A1b, S38 sur EskalationKetteTeil) — sans conflit. |
+Sur defc9fe5ae : **audit-knopf-ohne-grund VERT** UTC et Berlin ; avec les AUS/carte de T7, T16, T17 : 7 fichiers 39/39 ×2.
+Passage Tagesbericht+zwilling légers (198 fichiers, UTC, sur 21c94d9e6c) : 3039/3045 ; rouges = T8 WIP (schritt-steuerung-1204-aus AN,
+styles.test ① tb-schritt*) et 3 mesures de temps sous charge (funktion-regler ≤ 250 ms — vert seul juste avant —, was-waere-komplett-tempo,
+styles TB-3 MonatsMatrix 25 s) → rejeu --seul au passage final. Empreintes AN légères de T7/T16 inchangées (title absent hors refus).
+Lourds en file sur l'instantané /home/user/wt/i6c-s1 (= defc9fe5ae) : t17pg (netz-verantwortung, verantwortung-gleich,
+a16-verantwortung-motor, t12-etat-cible) et chr101 (Chromium T17, T7, T16 browser + visuel).
+
+## B13. T14 fusionné, décision 101 étendue à T14 (accord M10 22:10Z)
+| SHA | objet |
+|---|---|
+| 729fcb3b9e | fusion de T14 m10/a-t14-fusion-1204 @9505d2bcdb (M40-T14F, livrée 21:37Z dans M40/ETAT.md) : 200300 / 200310 / 200320 + inverses (200310 gardée, décision 90 / D12). 9 conflits hors migrations, tous d'union : ETAT-CIBLE.json (+ paie_schritt, kunde_stufe3, stufe3_vorschlag ; `netz:geld_stufe1_1204` déjà là, texte identique, gardée UNE fois ; 313 entrées, doublons = les 3 préexistants scharf/lohnsaetze/dokumente) ; manifeste (+ 200300/310/320) ; NetzCockpit.jsx (import + montage Stufe3VorschlagKarte après T16) ; echt-alles / echt-anwenden (+ 3 migrations T14 dans `ohne`) ; vertretung NACH (union triée 170, 300000 une fois) ; geld-stufe1 (filtre « -- lot T14 » puis « -- lot G2 » pour verlauf) ; motor-2 / motor-3 (dernier corps par numéro décroissant 201970 → 201950 → 200400 → 200310/200300 → 200000 → 100050). Aucune assertion touchée. **Vérifié : aucune migration postérieure à 2003xx ne redéfinit une de leurs fonctions** (netz_motor_schutz : dernier corps avant = 000520 ; netz_motor_stufe et netz_geld_stufe1_verlauf : 200000). Condition 4 de M3 : `netz_zwilling_verlauf` (dernier corps 200010) porte « -- lot T0 » et appelle `netz_geld_stufe1_verlauf`, qui porte « -- lot T14 » (200310) — banc netz-t14-fusion-greffen ① ; forme « fonction auxiliaire » à confirmer par M3 (question 3 de T14F). |
+| d79c49f6e2 | S38 (décision 101, accord M10) : Stufe3VorschlagKarte « Ja, zurücksetzen » `title={!grundOk ? tt(T.grund_fehlt) : undefined}` (forme et phrase du bouton voisin de la même carte). |
+Légers sur d79c49f6e2 : T14 aus/carte + tous les *-aus.test.jsx du Tagesbericht + netz-cockpit* + audit S38 + schrift : 27 fichiers, UTC et Berlin
+verts sauf schritt-steuerung-1204-aus AN (T8 WIP). audit-knopf-ohne-grund VERT UTC et Berlin.
+**Empreintes AN après décision 101 (liste exigée par M10)** : aucune empreinte ne fixe l'état « bouton refusé » de ces cartes ; les
+empreintes existantes restent à l'octet (bancs verts sans retouche) : T7 `zwilling-funktion-regler-1204-aus` (5 formes AUS + cockpit_t9
+4f102d6c78b7561fe2dff0e0ad56cbe5 + cockpit_alles 08a660b2…) ; T16 `zwilling-verteilung-1204-aus` (md5 de la base) ; T14
+`netz-stufe3-vorschlag-1204-aus` (8 rendus md5 + « carte retirée = base à l'octet ») ; T17 `zwilling-verantwortung-1204-aus`. Les bancs
+Chromium/visuel (T7, T16, T17, T14) ne portent pas de md5 ; rejoués sous banc (chr101, t14).
+Lourds en file : t14 (12 fichiers, instantané /home/user/wt/i6c-s2 = d79c49f6e2, UTC et Berlin).
+
+## B14. Passage léger p1 (instantané 974bb13f1b, 655 fichiers sans PGlite ni Chromium déclarés, en direct, lots de 50)
+UTC : 6627 verts / 9 rouges ; Berlin : 6633 verts / 3 rouges (28 lots, tous avec résultat). Rouges :
+- audit-knopf-ohne-grund (UTC + Berlin) → décision 101, **vert depuis d79c49f6e2** ;
+- schritt-steuerung-1204-aus AN et styles.test ① tb-schritt* (UTC + Berlin) → T8 WIP (décision 81), à la tête finale d'A9 ;
+- UTC seulement, charge (load 15–23, 1 Go libre) : design.kontrast-kopfzeile et design.scroll-ueberall (« Target crashed », Chromium
+  caché dans un banc « léger »), zwilling-was-waere-komplett-1204-tempo (mesure) — verts en Berlin ; rejeu --seul au passage final.
