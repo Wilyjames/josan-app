@@ -2645,6 +2645,36 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:paie_schritt_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-paie-schritt-1204.md",
+   "migration": "20261204200300_netz_paie_schritt.sql",
+   "bemerkung": "04.12 (M10-A3, lot T14, décision de la propriétaire « paie classée PAR ÉTAPE, seules les étapes Lohn restent au niveau 1 ») : AUS (clé absente) = netz_motor_schutz d'hier à l'octet (corps de 20261202000520 + lignes « -- lot T14 » sans effet ; banc md5 classes et niveaux du catalogue, prosrc). AN, ET SEULEMENT SI netz:geld_stufe1_1204 (lot T0) EST AN (sinon sans effet : une étape d'argent libérée de la paie monterait à 3) : le geste d'une étape n'est « paie » que si l'étape elle-même est Lohn (sa classe d'Einstufung, un mot de paie dans sa fonction ou son titre, ou le signal) ; les autres étapes des Abläufe paie gardent leur propre classe (neu, plan, geld ≤ 1 par T0 …). Le geste d'Ablauf (départ, fermeture) reste paie. RPC de lecture netz_paie_schritt_klassen (Leitung, 55000 sous AUS). Inverse : refuse 55000 sous la clé et tant que 20261204200320 est posée. RESTE AUS jusqu'au GO M3 ; ordre : T0 d'abord."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:kunde_stufe3_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-kunde-stufe3-1204.md",
+   "migration": "20261204200310_netz_kunde_stufe3.sql",
+   "bemerkung": "04.12 (M10-A3, lot T14, décision M10 n° 5 de l'analyse Verteilung — QUESTION À LA PROPRIÉTAIRE) : AUS (clé absente) = netz_motor_stufe et netz_geld_stufe1_verlauf du lot T0 à l'octet. AN (avec netz:geld_stufe1_1204 AN) : « kunde » sans argent n'est plus plafonné à 1 ; l'argent (juge geld, sujet classé geld, mot d'argent) reste ≤ 1. NE PAS ALLUMER avant la décision de la propriétaire ET la ligne du jumeau (reglerSimulation.js geldGeste, autre lot) : sinon le jumeau est plus strict que le moteur. Inverse : refuse 55000 sous la clé."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:stufe3_vorschlag_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-stufe3-vorschlag-1204.md",
+   "migration": "20261204200320_netz_stufe3_vorschlag.sql",
+   "bemerkung": "04.12 (M10-A3, lot T14, décision de la propriétaire « tout au niveau 3 sauf Lohn et Geld », Übernehmen versionné) : clé serveur ET client (src/modules/tagesbericht/stufe3Vorschlag.js, stufe3VorschlagAn, en plus de tagesbericht:netz ; Leitung seule). AUS (clé absente) = netz_stufe3_vorschlag / netz_stufe3_vorschlag_uebernehmen répondent 55000 avant toute lecture ; aucune fonction existante redéfinie ; le Cockpit d'hier à l'octet (md5). AN : la Leitung lit la liste blanche du serveur (lignes de netz_motor_stufen à 1 ou 2 ni Lohn, ni Geld, ni neu → 3 ; le reste avec son motif) ; « Übernehmen » après simulation annoncée : la liste RECALCULÉE au serveur, écrite par netz_steuerung_anwenden (une version) ; « Zurücksetzen » = netz_stufe3_vorschlag_zuruecksetzen (la descente exacte de sa version ; netz_steuerung_zurueck défairait plus — R5, Lohn à 0). Ne touche jamais stufen_standard, stufe_max, testmodus, ni une ligne à 0. Inverse : refuse 55000 sous la clé. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,

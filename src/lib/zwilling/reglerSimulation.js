@@ -145,9 +145,9 @@ export function geldStufe1Von(verlauf) {
 }
 /** M10 (04.12) lot T0 : le geste touche-t-il l'argent ? (netz_motor_stufe de 20261204200000 : le juge rend geld / kunde, OU un
  *  sujet est classé geld / kunde par l'Einstufung) — la paie garde sa règle. */
-export function geldGeste(geld, schutz, ablauf, nr, signal) {
+export function geldGeste(geld, schutz, ablauf, nr, signal, kundeFrei = false) {   // M40-T14F (04.12) décision M10 87 : kundeFrei = verlauf.geld_stufe1.kunde_frei === true (clé serveur netz:kunde_stufe3_1204, 20261204200310) (hier : —)
   if (!geld || schutz === "paie") return false;
-  return schutz === "geld" || schutz === "kunde" || (ablauf != null && geld.has(`ablauf:${ablauf}`))
+  return schutz === "geld" || (schutz === "kunde" && !kundeFrei) || (ablauf != null && geld.has(`ablauf:${ablauf}`))
     || (ablauf != null && nr != null && geld.has(`schritt:${ablauf}#${nr}`)) || (signal != null && geld.has(`signal:${signal}`));
 }
 
@@ -287,7 +287,7 @@ export function stufeVon(verlauf, einstellung, { aktion, ablauf, nr = null, sign
   if (!stufenSchalter) st = Math.min(st, 1);
   const schutz = schutzVon(verlauf, w, ablauf, nr, signal);
   if (schutz) st = Math.min(st, schutz === "paie" ? (allesFrei(verlauf) ? 1 : 0) : (allesFrei(verlauf) && schutz !== "neu" ? 3 : 1));   // relecture M3 n° 6 (A) : « neu » ≤ 1 aussi sous la décision   // paie : niveau 0, ni proposé ; les autres garde-fous ≤ 1 — M9 (02.12) netz-echt-alles : sous la décision « tous les Abläufe » (schalter.alles), la paie ≤ 1, les autres sans plafond (hier : 0 / 1 toujours)
-  if (geldGeste(geldStufe1Von(verlauf), schutz, ablauf, nr, signal)) st = Math.min(st, 1);   // M10 (04.12) lot T0 : l'argent ≤ 1 sous netz:geld_stufe1_1204 (verlauf.geld_stufe1), echt_alles ou non (hier : —)
+  if (geldGeste(geldStufe1Von(verlauf), schutz, ablauf, nr, signal, !!(verlauf && istObj(verlauf.geld_stufe1) && verlauf.geld_stufe1.kunde_frei === true))) st = Math.min(st, 1);   // M10 (04.12) lot T0 : l'argent ≤ 1 sous netz:geld_stufe1_1204 (verlauf.geld_stufe1), echt_alles ou non (hier : —)
   return { stufe: st, gewollt, schutz };
 }
 
