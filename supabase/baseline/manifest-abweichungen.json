@@ -2841,6 +2841,14 @@
     "20261204001200": [
       "funktion:ln_mail_dienst_ok(p_schluessel text)",
       "koerper:ln_mail_dienst_ok(p_schluessel text)"
+    ],
+    "20261204202010": [
+      "funktion:ln_mail_verlauf_eintragen(p_versand_id bigint)",
+      "koerper:ln_mail_verlauf_eintragen(p_versand_id bigint)"
+    ],
+    "20261204202020": [
+      "funktion:ln_mail_buero_signiert(p_dok_ids text[])",
+      "koerper:ln_mail_buero_signiert(p_dok_ids text[])"
     ]
   },
   "jamais": {
