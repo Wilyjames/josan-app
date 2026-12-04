@@ -29,3 +29,4 @@ src/modules/notifications/components/NotificationBell.jsx | B1
 src/modules/notifications/navZiel.js | B1
 src/data/repositories/planung.js | B1
 src/data/repositories/__tests__/b1-*.test.* | B1
+src/modules/verwaltung/components/PlansperreJeFunktion.jsx | B4
