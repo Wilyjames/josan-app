@@ -4,7 +4,8 @@
 //  deux ou trois. Ce banc monte le VRAI NotificationCenter (scène signal-einmal-buehne.jsx, liste passée par einmalFalten
 //  comme `list(who)`), clés d'en-tête de la prod + glocke:panel_v2, et mesure à 390 et 1280, clair et sombre :
 //   ① aucun débordement horizontal (page et panneau), le panneau tient dans l'écran ;
-//   ② une ligne par fait : 7 cloches brutes → 4 lignes ; la ligne repliée garde titre, texte, « Auch gemeldet » ;
+//   ② une ligne par fait : 7 cloches brutes → 5 lignes (le refus de Tankanfrage reste à part, décision M10 n° 73) ;
+//     la ligne repliée garde titre, texte, « Auch gemeldet » ;
 //   ③ au plus 2 graisses par carte ; toutes les cartes ont la même marge intérieure ;
 //   ④ contraste du texte ≥ 4,5:1 (AA) sur le fond de la carte ;
 //   ⑤ aucun émoji ajouté par le lot (le texte replié n'en porte pas).
@@ -77,7 +78,7 @@ async function capture(page, name) {
 }
 
 describe("TÉMOIN — clé AUS : la Glocke d'hier, une ligne par cloche", () => {
-  it("390 clair : 7 lignes pour 4 faits", async () => {
+  it("390 clair : 7 lignes pour 5 faits", async () => {
     const { ctx, page } = await seite(390, 844, "hell");
     try {
       expect(await buehne(page, false)).toBe(7);
@@ -95,7 +96,7 @@ describe("clé AN — une ligne par fait, présentation de la Glocke intacte", (
   it.each(FAELLE)("%i×%i %s", async (w, h, theme) => {
     const { ctx, page, fehler } = await seite(w, h, theme);
     try {
-      expect(await buehne(page, true)).toBe(4);
+      expect(await buehne(page, true)).toBe(5);
       await page.waitForSelector('[data-anker="buehne-panel"] .nc-item', { timeout: 30000 });
       await page.waitForTimeout(400);
       const m = await page.evaluate(messen);
@@ -105,12 +106,13 @@ describe("clé AN — une ligne par fait, présentation de la Glocke intacte", (
       expect(m.rechts).toBeLessThanOrEqual(m.vw);
       for (const k of m.karten) expect(k.rechts, "carte dans le panneau").toBeLessThanOrEqual(m.rechts + 0.5);
       // ②
-      expect(m.karten.length).toBe(4);
-      const tuev = m.karten.filter((k) => /T3-AB 100/.test(k.text));
-      expect(tuev.length, "TÜV du véhicule 1 : une seule ligne").toBe(1);
-      expect(tuev[0].text).toMatch(/Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen/);
-      expect(tuev[0].text).toMatch(/Auch gemeldet: TÜV-Termin planen/);
-      expect(m.karten.filter((k) => /Tankbeleg fehlt/.test(k.text)).length, "Beleg : une seule ligne").toBe(1);
+      expect(m.karten.length).toBe(5);
+      const tuev = m.karten.filter((k) => /TÜV-Termin planen/.test(k.text) && /T3-AB 100/.test(k.text));
+      expect(tuev.length, "TÜV du véhicule 1 (deux adresses) : une seule ligne").toBe(1);
+      expect(m.karten.filter((k) => /Kraftstoff-Anfrage abgelehnt/.test(k.text)).length, "le refus : sa propre ligne (décision 73)").toBe(1);
+      const beleg = m.karten.filter((k) => /Tankbeleg fehlt/.test(k.text));
+      expect(beleg.length, "Beleg : une seule ligne").toBe(1);
+      expect(beleg[0].text).toMatch(/Auch gemeldet: Tankbeleg fehlt seit 3 Tagen/);
       // ③
       for (const k of m.karten) {
         expect(k.graisses.length, "graisses : " + k.graisses.join(",")).toBeLessThanOrEqual(2);

@@ -9,7 +9,8 @@ import { schalterLeserSetzen } from "../../schalterKarte.js";
 import { einmalFalten, SIGNAL_EINMAL_SCHALTER } from "../signalEinmal.js";
 
 const vor = (stunden) => new Date(Date.now() - stunden * 36e5).toISOString();
-/** La boîte du Fuhrpark, brute : le même fait arrive par deux types et deux adresses (c'est ce que le lot replie). */
+/** La boîte du Fuhrpark, brute : le même fait arrive par deux adresses et deux paliers (c'est ce que le lot replie) ;
+ *  le refus de Tankanfrage pour TÜV reste un fait à part (décision M10 n° 73). */
 export const ROH = [
   { id: "fz-tuev-anfrage:fz-t3-1", typ: "fahrzeug_tuev", prioritaet: "kritisch", an: "dispo:fuhrpark", created_at: vor(2),
     titel: "Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen", text: "T3-AB 100 — bitte TÜV-Termin vereinbaren.", ziel: { view: "fuhrpark" } },
