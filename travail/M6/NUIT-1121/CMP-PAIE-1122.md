@@ -1359,3 +1359,23 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - staging 18:15Z : cmp IDENTIQUE avant et après, smoke à 0 erreur.
 - prod : deploy 18:20:51Z → 18:22:26Z ; cmp IDENTIQUE avant et après (b0470 et 9686091ea6) ; carte INCHANGÉE (1353 clés) ; 0 ligne d'erreur ; notifications [].
 - prod = 9011ce845a
+
+## 2026-12-04T19:47:09Z · M3 · TRAIN 17 posé en PROD : m3/train17-1204 @6e93260ea5 (base 9011ce845a)
+- contenu :
+  - M9 band-aktiv d41477656c ;
+  - M13 ln-format3 e9d089023b (contient ln-format2 8f790206f0 et le hotfix ; Zuordnung et Priorität toujours visibles ; .ln-ikon et .lnp-* bornés) ;
+  - M12 b3da33ebc1 ;
+  - M11 787f36a719 ;
+  - régénération lauf4.
+  Présentation seule : aucune migration, aucune clé.
+- bancs :
+  - 741 fichiers en UTC et en Berlin, joués EN PARALLÈLE : 735 verts. Les 6 rouges (délais dépassés, navigateur planté) sont verts un par un, dans les 2 fuseaux.
+  - puis 109 fichiers liés au dernier delta LN : 1949/1949 en UTC et en Berlin, avec klassen-existieren, ein-wort, wortlaut-444 et audit-schirm-rendu VERTS.
+- revue indépendante du code : rien de bloquant. Ses 2 remarques (Priorität repliée, .ln-ikon sans borne) sont corrigées dans e9d089023b.
+- staging : cmp IDENTIQUE avant et après ; smoke à 0 erreur.
+- prod :
+  - deploy 19:41:48Z → 19:42:58Z ;
+  - cmp IDENTIQUE avant et après (9686091ea6 et 9011ce845a) ;
+  - carte INCHANGÉE (1353 clés) ;
+  - 2 lignes info « Hook ran successfully » ; notifications [].
+- prod = 6e93260ea5
