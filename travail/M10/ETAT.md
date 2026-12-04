@@ -498,7 +498,7 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 - **Branche** `m10/zw-geld-stufe1-1204` @**2266dff1fe** (base 3ae450df14 ; fusion avec m3/train13-1204 @05c911c117 : **propre**, vérifié par merge-tree).
 - **Clé SERVEUR** `netz:geld_stufe1_1204`, livrée AUS. **Migration** `20261204200000_netz_geld_stufe1.sql` (14 lignes « -- lot T0 », 0 DELETE ; inverse dans supabase/rollback/ ; entrée manifest-abweichungen ; db-manifest vergleich : 0 écart).
 - **Effet sous clé AN** : les classes geld et kunde sont plafonnées à 1 (y compris les classes Einstufung). 185 éléments du catalogue passent du niveau 3 au niveau 1. Sous AUS : corps = celui d'hier à l'octet (banc).
-- **Bancs** : netz-geld-stufe1-1204-pglite vert (rejoué par M10 sous verrou) ; bancs netz/zwilling ciblés verts, sauf **netz-p4-paie-luecken 11/12, rouge préexistant sur la prod** : le mot « gehalt » apparaît dans 20261204100020 (M14). Ce n'est pas T0. À regarder par M14 ou M3.
+- **Bancs** : netz-geld-stufe1-1204-pglite vert chez l’agent (rejeu M10 sous verrou en cours, résultat à suivre) ; bancs netz/zwilling ciblés verts, sauf **netz-p4-paie-luecken 11/12, rouge préexistant sur la prod** : le mot « gehalt » apparaît dans 20261204100020 (M14). Ce n'est pas T0. À regarder par M14 ou M3.
 - Auteur M10 <m10@bus>, 0 ligne d'attribution.
 - **Questions de T0 pour la propriétaire / M3** :
   1. Les Abläufe de classe « extra » : plafonnés à 1 eux aussi, ou laissés tels quels ?
