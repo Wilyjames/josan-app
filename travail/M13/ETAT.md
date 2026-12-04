@@ -141,3 +141,4 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - Captures et tableau : travail/M13/captures-format-1204/ (vorher/ 28, nachher/ 28, TABLEAU.md).
 
 - 13:07Z — format LN : régression barre d'onglets corrigée (.ln-card:not(.mod-bereich)), banc ⑤ AA, captures nachher refaites ; branche m13/ln-format-1204 @637820b5e1. Sous-titres .mod-bereich-unter 2,28:1 en clair déjà sur la base (M9).
+- 13:23Z — format LN, relecture M3 (Fehlend, 4 points) : m13/ln-format-1204 @3b8ab0ca78 (après fusion ecb654f141 @d8a8c171df) ; banc ⑥ ; captures nachher refaites. 192 fichiers UTC puis Berlin en cours.
