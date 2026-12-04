@@ -16,7 +16,7 @@
 import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
-import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul)
+import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul)
 import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";   // M10 (04.12) lot G3 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
@@ -504,4 +504,11 @@ const DRAHT_QE = new Map(DRAHT_QE_1202.map((d) => [d.id, d]));
 /** Vrai seulement si la carte dit « an » pour `netz:draht_qe_1202` ; toute erreur = AUS. */
 export function netzDrahtQeAn() {
   try { return schalterAn(DRAHT_QE_SCHALTER) === true; } catch { return false; }
+}
+
+// M10 (04.12) lot T2 — la clé `netz:kette_start_d2_1204` (absente = AUS), la même que celle du serveur (20261204200210) :
+// AN, « Was wäre » propose aussi le départ d'une Kette aufnahme / erneuerung_nachweis (S12, S17). AUS : la liste d'hier.
+/** Vrai seulement si la carte dit « an » pour `netz:kette_start_d2_1204` ; toute erreur = AUS. */
+export function netzKetteStartAn() {
+  try { return schalterAn(T2_SCHALTER.ketteStart) === true; } catch { return false; }
 }

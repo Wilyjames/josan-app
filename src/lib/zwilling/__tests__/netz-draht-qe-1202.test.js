@@ -184,11 +184,11 @@ describe("③ un Ablauf pas encore saisi : le lien reste inerte", () => {
 describe("④ l'edge netz-vorschlaege lit la clé", () => {
   it("la carte read_from, seul « an » allume, toute erreur = AUS ; le catalogue passé est drahtKatalog(qeAn)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "supabase/functions/netz-vorschlaege/index.ts"), "utf8");
-    expect(src).toMatch(/const r = netzLauf\([^\n]*vorschlaege: drahtKatalog\(qeAn\) \}\);/);
+    expect(src).toMatch(/const r = netzLauf\([^\n]*vorschlaege: drahtKatalog\(qeAn, t2\), t2 \}\);/);   // M10 (04.12) lot T2 : + t2 (drahtKatalog(qeAn, t2) = drahtKatalog(qeAn) clés T2 AUS, banc netz-t2-starter-1204) (hier : drahtKatalog(qeAn))
     expect(src).not.toMatch(/^\s*const r = netzLauf\([^\n]*DRAHT_VORSCHLAEGE/m);
     expect(src).toMatch(/from\("app_config"\)\.select\("value"\)\.eq\("key", "read_from"\)/);
     expect(src).toMatch(/karte\[DRAHT_QE_SCHALTER\] === "an"/);
-    expect(src).toMatch(/catch \{ return false; \}/);
-    expect(src.indexOf("qeSchalterLesen(sb)")).toBeGreaterThan(src.indexOf("return new Response(\"Unauthorized\", { status: 401 })"));
+    expect(src).toMatch(/catch \{ return \{\}; \}/);   // M10 (04.12) lot T2 : karteLesen rend la carte, {} = tout AUS (hier : qeSchalterLesen, catch → false)
+    expect(src.indexOf("karteLesen(sb)")).toBeGreaterThan(src.indexOf("return new Response(\"Unauthorized\", { status: 401 })"));   // M10 (04.12) lot T2 (hier : qeSchalterLesen(sb))
   });
 });

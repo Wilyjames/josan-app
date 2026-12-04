@@ -1,0 +1,281 @@
+// ============================================================
+//  ZWILLING · « ESKALATIONSKETTE » (lot G2, M10 04.12 ; clé zwilling:eskalation_1204, Leitung seule).
+//  Une partie de la carte « 🧪 Einstellung testen » du lot R : NetzRegelTest.jsx la monte, sous la clé AN seulement, quand le
+//  brouillon est une CHAÎNE d'étape (lot L : noms, ou paliers avec jours mesurés). Choisir l'étape (ou le ganzer Ablauf), les
+//  paliers et leurs jours ouvrés après l'échéance, « Simulieren » (eskalationKette.js + le jumeau hors du fil, AUCUN appel) →
+//  la différence (gestes, rappels par Stufe, cloches, retards au jour du rejeu), puis :
+//   · « Übernehmen » — netz_eskalation_anwenden (1 appel ; versionné, annulable ; Leitung, garde-fous jugés AU SERVEUR) ;
+//   · « Verwerfen » — rien n'est envoyé ; « Zurücksetzen » — un clic, une version neuve, la chaîne d'avant revient.
+//  Lecture des chaînes (et du juge par étape) au MONTAGE de la partie — jamais au rendu du Cockpit ; « nicht gelesen » quand
+//  elles manquent, jamais « in Ordnung ».
+// ============================================================
+import { useEffect, useId, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { istFehler } from "../repository.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { ketteRepository } from "../zwillingEskalation.js";
+import { entwurfLeeren } from "../zwillingEntwurf.js";
+import { lastZeilen, belegText, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
+import { ketteNormal, ketteAenderung, kettePlanSchritte, ketteErgebnis, ketteText, ketteZeilen, ketteFehlerText, ketteVersionZeilen,
+  geltendeKette, ketteWorte, KETTE_TEXT as T, KETTE_PALIER_TEXT, KETTE_SCHUTZ_ERLAUBT, KETTE_MAX_WERKTAGE } from "../eskalationKette.js";
+import { PALIER_NAMEN, werteVon } from "../../../lib/zwilling/reglerSimulation.js";
+import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
+
+const ruhe = () => new Promise((r) => { setTimeout(r, 0); });
+async function stueckweise(gen, weiter) {
+  await ruhe();
+  let x = gen.next();
+  while (!x.done) { await ruhe(); if (!weiter()) return null; x = gen.next(); }
+  return x.value;
+}
+/** Les lignes éditables : une par palier { an, tage } (texte, pour l'entrée), depuis une chaîne ou l'échelle d'hier. */
+function zeilenAus(kette, paliers) {
+  const k = Array.isArray(kette) ? kette : null;
+  return PALIER_NAMEN.map((p) => {
+    const e = k ? k.find((x) => x.palier === p) : null;
+    return { p, an: k ? !!e : false, tage: String(e ? e.nach_werktagen : paliers[p] ?? "") };
+  });
+}
+
+/** @param {{ verlauf, entwurf?, modelle?, funktionen?, artWahl?, repo?, start?, onVerwerfen? }} props
+ *  `entwurf` : le brouillon (ablaufId, nr, wert, quelle, beleg) ; `start` (bancs) : la réponse de lecture — aucune lecture ;
+ *  `onGeschrieben` : après Übernehmen / Zurücksetzen, la carte relit son verlauf (les chaînes y ont changé). */
+export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle = [], funktionen = [], artWahl = null, repo = ketteRepository, start = null, onVerwerfen = null, onGeschrieben = null } = {}) {
+  const basis = useId();
+  const werte = werteVon(verlauf && verlauf.einstellungen && verlauf.einstellungen.werte);
+  const [antwort, setAntwort] = useState(() => (start ? start : undefined));   // undefined : pas lu ; null : nicht gelesen
+  const [gesperrt, setGesperrt] = useState(null);
+  const ablaeufe = (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am);
+  const [ablaufId, setAblaufId] = useState(() => (entwurf && entwurf.ablaufId) || (ablaeufe[0] || {}).id || "");
+  const [nr, setNr] = useState(() => String(entwurf && Number.isInteger(entwurf.nr) ? entwurf.nr : 0));
+  const [zeilen, setZeilen] = useState(() => zeilenAus(entwurf ? ketteNormal(entwurf.wert, werte) : null, werte.paliers));
+  const [ohneKette, setOhneKette] = useState(false);
+  const [sim, setSim] = useState(null);   // { schluessel, a, r }
+  const [rechnet, setRechnet] = useState(null);
+  const [grund, setGrund] = useState("");
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const lauf = useRef(null);
+  const quelle = (entwurf && entwurf.quelle) || "hand";
+  const beleg = entwurf && entwurf.beleg ? entwurf.beleg : null;
+
+  const laden = async () => {
+    let s;
+    try { s = await repo.lesen(); } catch { s = null; }
+    if (s && istFehler(s)) { const f = ketteFehlerText(s); if (f.gesperrt) setGesperrt(f.text); setAntwort(null); return; }
+    setAntwort(s && typeof s === "object" && Array.isArray(s.ketten) ? s : null);
+  };
+  useEffect(() => {
+    if (antwort !== undefined) return undefined;
+    let ab = false;
+    Promise.resolve().then(() => { if (!ab) laden(); });
+    return () => { ab = true; };
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { if (lauf.current) lauf.current.abbrechen(); lauf.current = null; }, []);
+
+  const modell = ablaeufe.find((m) => m.id === ablaufId) || null;
+  const schritte = modell && Array.isArray(modell.schritte) ? modell.schritte.filter((s) => Number.isInteger(Number(s.nr))) : [];
+  const nrZahl = Number(nr);
+  const gilt = antwort ? geltendeKette(antwort, ablaufId, nrZahl) : null;
+  const geschuetzt = antwort && antwort.schutz && typeof antwort.schutz === "object"
+    ? (nrZahl > 0 ? antwort.schutz[`${ablaufId}#${nrZahl}`] !== null : schritte.some((s) => antwort.schutz[`${ablaufId}#${Number(s.nr)}`] !== null)) : true;
+  const wert = ohneKette ? null : zeilen.filter((z) => z.an).map((z) => ({ palier: z.p, nach_werktagen: z.tage === "" ? NaN : Number(z.tage) }));
+  const roh = { art: "eskalation", ablaufId, nr: nrZahl, wert, quelle, beleg };
+  const schluessel = JSON.stringify([ablaufId, nrZahl, wert, gilt ? gilt.version : null]);
+  const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
+  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+
+  const anhalten = () => { const l = lauf.current; lauf.current = null; if (l) l.abbrechen(); setRechnet(null); };
+  const simulieren = async () => {
+    if (!verlauf) { setMeldung({ fehler: true, text: tt(T.nicht_gelesen) }); return; }
+    if (!antwort) { setMeldung({ fehler: true, text: tt(T.ketten_nicht_gelesen) }); return; }
+    anhalten();
+    const a = ketteAenderung(roh, verlauf, antwort);
+    if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, gleich: !!a.gleich, nichtVerfuegbar: !!a.nichtVerfuegbar, abgelehnt: !!a.abgelehnt, nichtGelesen: !!a.nichtGelesen } }); setMeldung(null); return; }
+    const ich = { abbrechen: () => {} };
+    lauf.current = ich;
+    setSim(null); setMeldung(null); setRechnet({ fertig: 0, gesamt: 2 });
+    const weiter = () => lauf.current === ich;
+    const plan = await stueckweise(kettePlanSchritte(verlauf, a, antwort), weiter);
+    if (!weiter()) return;
+    if (plan.fehler) { lauf.current = null; setRechnet(null); setSim({ schluessel, a, r: plan }); return; }
+    const job = (seite) => ({ verlauf: plan[seite].verlauf, einstellung: plan[seite].einstellung, stichtag: plan.stichtag, takt: plan.takt });
+    const l = zwillingRechnen([{ ...job("alt"), schluessel: plan.schluessel }, job("neu")],
+      { fortschritt: (fertig, gesamt) => { if (lauf.current === ich) setRechnet({ fertig, gesamt }); } });
+    ich.abbrechen = l.abbrechen;
+    l.ergebnis.catch(() => {});
+    let ra; let rn;
+    try { [ra, rn] = await l.ergebnis; } catch (e) {
+      if (lauf.current !== ich) return;
+      lauf.current = null; setRechnet(null);
+      if (!e || !e.abgebrochen) setSim({ schluessel, a, r: { fehler: T.nicht_gelesen, nichtGelesen: true } });
+      return;
+    }
+    if (!weiter()) return;
+    const r = ketteErgebnis(plan, ra, rn);
+    lauf.current = null; setRechnet(null);
+    setSim({ schluessel, a, r });
+    setGrund((g) => g || [quelle === "lernen" ? "Vorschlag aus der Messung" : "", belegText(beleg)].filter(Boolean).join(": ").slice(0, GRUND_MAX));
+    setMeldung({ fehler: false, text: tt(T.simuliert) });
+  };
+  const fehler = async (res) => {
+    const f = ketteFehlerText(res);
+    if (f.gesperrt) setGesperrt(f.text);
+    if (f.neuLaden) { setSim(null); await laden(); }
+    setMeldung({ fehler: true, text: tt(f.text) });
+  };
+  const fertig = async (text) => {
+    entwurfLeeren(); setSim(null); setGrund("");
+    await laden();
+    if (typeof onGeschrieben === "function") { try { await onGeschrieben(); } catch { /* la carte relit son verlauf ; un échec y montre « nicht gelesen » */ } }
+    setMeldung({ fehler: false, text });
+  };
+  // ÜBERNEHMEN : le seul geste qui écrit
+  const uebernehmen = async () => {
+    if (!simAktuell || !grundOk || laeuft) return;
+    const { a, r } = sim;
+    setLaeuft(true); setMeldung(null);
+    let res;
+    try {
+      res = await repo.anwenden({ entwurf: { art: "eskalation", ablauf_id: a.ablaufId, nr: a.nr, wert: a.wert, quelle: a.quelle }, grund: grund.trim(), stand: a.stand, ergebnis: r.ergebnis });
+    } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
+    setLaeuft(false);
+    if (istFehler(res)) { await fehler(res); return; }
+    await fertig(`${tt(T.uebernommen)} ${res && res.version}.`);
+  };
+  const verwerfen = () => {
+    anhalten(); setSim(null); setGrund(""); setMeldung({ fehler: false, text: tt(T.verworfen) });
+    if (typeof onVerwerfen === "function") onVerwerfen();
+  };
+  const zuruecksetzen = async (v) => {
+    if (laeuft) return;
+    setLaeuft(true); setMeldung(null);
+    let res;
+    try { res = await repo.zurueck({ version: v, grund: `Zurückgesetzt (Version ${v})` }); } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
+    setLaeuft(false);
+    if (istFehler(res)) { await fehler(res); return; }
+    await fertig(`${tt(T.zurueck)} ${res && res.version}.`);
+  };
+  const zeileSetzen = (i, k) => (e) => {
+    const v = k === "an" ? e.target.checked : e.target.value;
+    setZeilen((zs) => zs.map((z, j) => (j === i ? { ...z, [k]: v } : z))); setMeldung(null);
+  };
+
+  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-kette-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const r = sim ? sim.r : null;
+  const diff = r && !r.fehler ? ketteZeilen(r) : [];
+  const last = r && !r.fehler ? lastZeilen(r, { funktionen }) : [];
+  const vZeilen = antwort ? ketteVersionZeilen(antwort, { modelle }) : [];
+
+  return (
+    <div style={S.teil} data-kette="teil">
+      <div style={S.raster}>
+        {artWahl}
+        {feld("Ablauf", <JosanWahl className="tb-feld-text" name={`${basis}-ablauf`} value={ablaufId} data-kette-wahl="ablauf"
+          onChange={(e) => { setAblaufId(e.target.value); setNr("0"); setMeldung(null); }}>
+          {ablaeufe.map((m) => <option key={m.id} value={m.id}>{m.name || m.id}</option>)}</JosanWahl>, "ablauf")}
+        {feld("Schritt", <JosanWahl className="tb-feld-text" name={`${basis}-nr`} value={nr} data-kette-wahl="nr"
+          onChange={(e) => { setNr(e.target.value); setMeldung(null); }}>
+          {[{ id: "0", text: tt("Ganzer Ablauf") }, ...schritte.map((s) => ({ id: String(Number(s.nr)), text: s.titel ? `${Number(s.nr)} · ${s.titel}` : `${tt("Schritt")} ${Number(s.nr)}` }))]
+            .map((o) => <option key={o.id} value={o.id}>{o.text}</option>)}</JosanWahl>, "nr")}
+      </div>
+      <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.was)}</p>
+      {gesperrt ? <p className="tb-fehler" data-kette-gesperrt="">{tt(gesperrt)}</p> : null}
+      {antwort === undefined && !gesperrt ? <p className="tb-hinweis" data-kette-laedt="">{tt("Bitte warten …")}</p> : null}
+      {antwort === null && !gesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kette-nicht-gelesen="">{tt(T.ketten_nicht_gelesen)}</p> : null}
+      {antwort ? <p style={S.text} data-kette-gilt={gilt.version}>{tt("Gilt jetzt")}: <b>{tt(ketteWorte(gilt.kette))}</b></p> : null}
+      {antwort && geschuetzt ? <p className="tb-hinweis" data-kette-schutz="">🔒 {tt(T.schutz_hinweis)}</p> : null}
+      <fieldset style={S.feldsatz} data-kette-stufen="" disabled={ohneKette}>
+        <legend className="tb-feld-label" style={S.legende}>{tt("Stufen (Werktage nach der Frist)")}</legend>
+        {zeilen.map((z, i) => {
+          const gesperrtP = geschuetzt && !KETTE_SCHUTZ_ERLAUBT.includes(z.p);
+          return (
+            <div key={z.p} style={S.stufe} data-kette-stufe={z.p}>
+              <label style={S.haken}>
+                <input type="checkbox" style={S.box} checked={z.an} onChange={zeileSetzen(i, "an")} name={`${basis}-an-${z.p}`} data-kette-an={z.p} aria-describedby={gesperrtP ? `${basis}-schutz-${z.p}` : undefined} />
+                <span style={S.text}>{tt(KETTE_PALIER_TEXT[z.p])}</span>
+              </label>
+              <label style={S.tage}>
+                <span style={S.text}>{tt("nach")}</span>
+                <input className="tb-feld-text" style={S.zahl} type="number" inputMode="numeric" min={1} max={KETTE_MAX_WERKTAGE} name={`${basis}-tage-${z.p}`}
+                  value={z.tage} onChange={zeileSetzen(i, "tage")} disabled={!z.an} data-kette-tage={z.p} aria-label={`${tt(KETTE_PALIER_TEXT[z.p])}: ${tt("Werktage")}`} />
+                <span style={S.text}>{tt("Werktagen")}</span>
+              </label>
+              {gesperrtP && z.an ? <p id={`${basis}-schutz-${z.p}`} className="tb-hinweis" style={{ ...S.text, flexBasis: "100%" }} data-kette-gesperrt-stufe={z.p}>{tt("Hier nicht erlaubt")}</p> : null}
+            </div>
+          );
+        })}
+      </fieldset>
+      <label style={S.haken}>
+        <input type="checkbox" style={S.box} checked={ohneKette} onChange={(e) => { setOhneKette(e.target.checked); setMeldung(null); }} name={`${basis}-ohne`} data-kette-ohne="" />
+        <span style={S.text}>{tt(T.standard)}</span>
+      </label>
+      <div style={S.knoepfe}>
+        <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="simulieren" data-kette-geste="simulieren" disabled={laeuft || !!rechnet}
+          aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : `▶ ${tt("Simulieren")}`}</button>
+        {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" onClick={verwerfen}>✖ {tt("Verwerfen")}</button> : null}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-kette-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
+        {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtGelesen ? "nicht-gelesen" : r.nichtVerfuegbar ? "nicht-verfuegbar" : "fehler"}
+          data-kette-fehler={r.abgelehnt ? "abgelehnt" : r.gleich ? "gleich" : r.nichtGelesen ? "nicht-gelesen" : "fehler"}>{tt(r.fehler)}</p> : null}
+      </div>
+      {r && !r.fehler ? (
+        <div style={S.bereich} data-regel-ergebnis="eskalation" data-kette-ergebnis="">
+          <p style={S.satz} data-kette-aenderung="">{tt(ketteText(sim.a, { modelle }))}</p>
+          <ul style={S.liste} data-kette-zeilen="">{diff.map((z) => <li key={z.key} style={S.text} data-kette-zeile={z.key}>{tt(z.text)}</li>)}</ul>
+          {last.length ? <>
+            <p style={{ ...S.text, fontWeight: 700 }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
+            <ul style={S.liste} data-kette-last="">{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
+          </> : null}
+          {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kette-hinweis="">{tt(h)}</p>)}
+          <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.annahme)}</p>
+          <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+            <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
+              onChange={(e) => setGrund(e.target.value)} data-kette-grund="" /></label>
+          {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
+          <div style={S.knoepfe}>
+            {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-regel-geste="uebernehmen" data-kette-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
+            <button type="button" className="tb-knopf" style={S.gross} data-regel-geste="verwerfen" data-kette-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+          </div>
+        </div>
+      ) : null}
+      {vZeilen.length ? (
+        <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-kette-versionen="">
+          <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen der Eskalationsketten")}</p>
+          <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
+            {vZeilen.slice(0, 10).map((v) => (
+              <li key={v.version} style={S.versionZeile} data-kette-version={v.version}>
+                <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                {v.kannZurueck && !gesperrt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-kette-geste="zuruecksetzen"
+                  disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// styles INLINE, les jetons du Cockpit (les mêmes que la carte du lot R)
+const S = Object.freeze({
+  teil: { gridColumn: "1 / -1", display: "grid", gap: "var(--sp-3)", minWidth: 0, overflowWrap: "anywhere" },
+  raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
+  bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
+    border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
+  feldsatz: { display: "grid", gap: "var(--sp-2)", minWidth: 0, margin: 0, padding: "var(--sp-3)", border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
+  legende: { paddingInline: "var(--sp-1)" },
+  stufe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0 },
+  haken: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minHeight: "44px", minWidth: 0, flex: "1 1 160px", cursor: "pointer" },
+  box: { width: "24px", height: "24px", margin: "10px", flex: "0 0 auto" },
+  tage: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, flex: "1 1 200px" },
+  zahl: { minHeight: "44px", width: "6em", maxWidth: "100%", boxSizing: "border-box" },
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
+  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
+  liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
+  knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
+  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
+  eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
+  versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
+});

@@ -20,6 +20,7 @@
 // ============================================================
 import { ENTSCHEIDUNG_REGELN, SCHALTER_REGELN, C2_REGELN, ENTSCHEIDUNG_REF_TABELLE } from "../entscheidungen.js";
 import { VORRAT_STANDARD, istLohnRegel } from "../../modules/tagesbericht/vorrat.js";
+import { T2_STARTER } from "./drahtVorschlaege.js";   // M10 (04.12) lot T2 : les démarreurs vus du serveur (hier : —)
 
 const text = (v) => (v == null ? "" : String(v).trim());
 
@@ -63,6 +64,18 @@ export function signalRegister() {
     }));
   }
   return Object.freeze(out);
+}
+
+/**
+ * M10 (04.12) · LOT T2 — LES DÉMARREURS VUS DU SERVEUR (hier : aucun ; le registre ne portait que les règles de la file).
+ * Chaque départ qu'un passage serveur voit désormais, derrière sa clé AUS : la source (`quelle`, et la sorte `art` d'une
+ * demande), le lien D1 qui le relie à son Ablauf (`draht`, décidé « ja »), l'Ablauf, l'effet, la clé, la migration qui le
+ * fournit (null : aucune, la correspondance est dans le noyau) et le garde-fou (paie / geld / person : niveau ≤ 1 au serveur).
+ * Une seule source : drahtVorschlaege.js (T2_STARTER) ; copié dans netzKern.gen.json (`starter`) pour l'edge ; banc de
+ * concordance : netz-t2-starter-1204.test.js. Une règle du registre ci-dessus (tausch_offen) garde sa ligne telle quelle.
+ */
+export function serverStarter() {
+  return T2_STARTER;
 }
 
 /** Le signal du registre pour un type, ou null. */
