@@ -19,8 +19,8 @@
 --    celle d'hier), rien n'est marqué lu, rien n'est retiré. Si la première cloche disparaît, celle-ci est au panneau ;
 --  · une cloche PLUS URGENTE que toutes celles déjà ouvertes sonne (une escalade est une nouvelle) ;
 --  · le MÊME type pour une AUTRE émission (un autre palier : 30 jours, puis 7 ; 3, 7, 14 jours de Beleg) sonne : c'est
---    la relance de son propre émetteur, pas un doublon. Ne se tait que : un AUTRE type du même fait, ou la MÊME
---    émission par une autre adresse ;
+--    la relance de son propre émetteur, pas un doublon — même si un autre type du même fait est ouvert. Ne se tait que :
+--    la MÊME émission par une autre adresse, ou la PREMIÈRE émission d'un AUTRE type du même fait ;
 --  · une cloche dont l'objet ne se lit pas dans son id sonne (dans le doute, ça sonne) ; tous les autres types de
 --    cloche : la fonction rend la ligne à sa première instruction, SANS lire la clé ni aucune table.
 --
@@ -140,7 +140,16 @@ begin
        and (x.sichtbar_ab is null or x.sichtbar_ab <= now())     -- une cloche planifiée n'a pas encore sonné
        and x.prioritaet >= new.prioritaet                        -- info < wichtig < kritisch : une plus urgente sonne
        and public.netz_signal_einmal_von(x.typ, x.quelle_id) = v_sig
-       and (x.typ <> new.typ or public.netz_signal_einmal_ausgabe(x.quelle_id) = v_aus)
+       and (public.netz_signal_einmal_ausgabe(x.quelle_id) = v_aus          -- la même émission, par une autre adresse
+            or (x.typ <> new.typ                                            -- un autre type du même fait…
+                and not exists (                                            -- …sauf si ce type a déjà émis pour cet objet : alors
+                  select 1 from public.notifications y                      --    c'est la relance de son propre émetteur (autre palier)
+                   where y.empfaenger_id = new.empfaenger_id
+                     and y.id <> new.id
+                     and y.typ = new.typ
+                     and y.quelle_id is not null
+                     and public.netz_signal_einmal_von(y.typ, y.quelle_id) = v_sig
+                     and public.netz_signal_einmal_ausgabe(y.quelle_id) <> v_aus)))
   ) then
     -- la ligne reste, non lue, à son heure (même réponse à l'émetteur) ; seul le push ne part pas
     new.push_gesendet_am := now();
