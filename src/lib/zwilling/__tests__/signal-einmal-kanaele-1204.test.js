@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import {
   SIGNAL_EINMAL_KANAELE_SCHALTER, SIGNAL_EINMAL_SCHALTER, einmalFalten, todoKennung, kanalKennung, kanalStand, gemeinsamerStand,
-  einmalAufgabe, einmalAufgabeZu, einmalKanalMarkieren,
+  einmalAufgabe, einmalAufgabeZu, einmalKanalMarkieren, einmalOhneAufgabe,
 } from "../signalEinmal.js";
 import { neueAnkuenfte } from "../../../modules/notifications/ankunft.js";
 import { aufgabeZurEntscheidung } from "../../entscheidungen.js";
@@ -170,5 +170,28 @@ describe("NETZ · T3-bis ⑤ l'accroche générique d'un canal", () => {
     expect(JSON.stringify(liste)).toBe(vorher);
     const radar = einmalKanalMarkieren("radar", [{ artikelId: "art-1", baustelle: "Nord", seit: "2026-11-20", key: "k1" }], AN);
     expect(radar[0].signalEinmal.id).toBe("material_rueckgabe_ueberfaellig:art-1:nord:2026-11-20");
+  });
+});
+
+describe("NETZ · T3-bis ⑥ les accroches proposées (arbitrage M3) : Postfach réel, TodoEcke miroir", () => {
+  it("Postfach Kraftstoff, forme RÉELLE (anf:/feh:) → l'id commun de la demande ; autres arts : null", () => {
+    expect(kanalKennung("postfach", { art: "anfrage", id: "anf:anf-1" })).toBe("kraftstoff_offen:anf-1");
+    expect(kanalKennung("postfach", { art: "beleg_fehlt", id: "feh:anf-1" })).toBe("beleg_fehlt:anf-1");
+    expect(kanalKennung("postfach", { art: "beleg_pruefen", id: "bel:anf-1" })).toBeNull();
+    expect(kanalKennung("postfach", { art: "anfrage", id: "x:anf-1" })).toBeNull();
+    expect(kanalKennung("postfach", { art: "anfrage", id: "anf:mit blank" })).toBeNull();
+    expect(kanalKennung("postfach", { art: "tankgeld", anfrageId: "anf-1" })).toBe("kraftstoff_offen:anf-1");   // forme du registre, gardée
+  });
+  it("TodoEcke : AUS = la même liste ; AN = sans le Vorschlag dont le fait a déjà une Aufgabe (file ou TodoEcke)", () => {
+    const v = [
+      { vorschlagKey: "auto:beleg:anf-1", refId: "anf-1" }, { vorschlagKey: "auto:anfrage:anf-2", refId: "anf-2" },
+      { vorschlagKey: "auto:beleg:Beispiel", refId: null }, { vorschlagKey: "auto:ln:x", refId: "x" },
+    ];
+    const todos = [{ refTabelle: "entscheidungen", refId: "beleg_fehlt:anf-1", status: "offen" }, { refTabelle: "entscheidungen", refId: "beleg_fehlt:Beispiel" }];
+    for (const an of AUS_LESER) expect(einmalOhneAufgabe(v, todos, an)).toBe(v);
+    expect(einmalOhneAufgabe(v, todos, AN)).toEqual([v[1], v[2], v[3]]);
+    expect(einmalOhneAufgabe(v, [{ vorschlagKey: "auto:anfrage:anf-2", refId: "anf-2" }], AN)).toEqual([v[0], v[2], v[3]]);
+    expect(einmalOhneAufgabe(v, [], AN)).toBe(v);
+    expect(einmalOhneAufgabe(v, null, AN)).toBe(v);
   });
 });

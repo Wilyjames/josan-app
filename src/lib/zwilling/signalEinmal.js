@@ -359,8 +359,14 @@ export function todoKennung(e) {
 
 /** L'id commun d'une entrée de canal, objet IDENTIFIANT seulement (n° 76 pour la TodoEcke) ; null sinon. Les autres
  *  canaux : l'id de `kanalSignal`, sauf l'objet d'ensemble « gesamt » de la file (un compte, pas un objet). */
+// Le Postfach Kraftstoff RÉEL (kraftstoff/kraftstoffPostfach.js l.47, l.51) : `{ art: "anfrage", id: "anf:<demande>" }` et
+// `{ art: "beleg_fehlt", id: "feh:<demande>" }` — pas la forme `{ art: tankgeld|beleg }` de la table du registre (que
+// `kanalSignal` garde, ligne pour ligne, pour le banc ①). L'objet est l'id de la demande, comme la Glocke et la TodoEcke.
+const POSTFACH_ECHT = Object.freeze({ anfrage: ["kraftstoff_offen", "anf:"], beleg_fehlt: ["beleg_fehlt", "feh:"] });
 export function kanalKennung(kanal, eintrag) {
   const k = text(kanal);
+  const echt = k === "postfach" && eintrag && typeof eintrag === "object" ? POSTFACH_ECHT[text(eintrag.art)] : null;
+  if (echt) { const id = text(eintrag.id); const s = id.startsWith(echt[1]) ? sig(echt[0], id.slice(echt[1].length), k) : null; return s && s.id ? s.id : null; }
   const s = kanalSignal(k, eintrag);
   if (!s || !s.id) return null;
   if (k === "todo") return todoKennung(eintrag) ? s.id : null;
@@ -442,4 +448,26 @@ export function einmalKanalMarkieren(kanal, liste, an, idVon = (e) => (e && (e.i
   }
   for (const i of platz.values()) { Object.freeze(aus[i].signalEinmal.ids); Object.freeze(aus[i].signalEinmal); }
   return aus;
+}
+
+/**
+ * L'accroche proposée à la TodoEcke (le miroir de celle du Tagesbericht) : `vorschlaege` (Vorschläge auto) → clé AUS :
+ * la MÊME liste. Clé AN : sans les Vorschläge dont le fait a DÉJÀ une Aufgabe dans `todos` — prise par la voie de la
+ * file (« Als Aufgabe » du Tagesbericht / de l'Entscheidungsfeld : refTabelle « entscheidungen », refId = id du fait)
+ * ou par un autre Vorschlag repris (id commun, objet identifiant). Un Vorschlag sans identifiant (n° 76) reste.
+ */
+export function einmalOhneAufgabe(vorschlaege, todos, an) {
+  let ein = false;
+  try { ein = typeof an === "function" && an(SIGNAL_EINMAL_KANAELE_SCHALTER) === true; } catch { ein = false; }
+  if (!ein || !Array.isArray(vorschlaege) || !Array.isArray(todos)) return vorschlaege;
+  const belegt = new Set();
+  for (const t of todos) {
+    if (!t || typeof t !== "object") continue;
+    const ueberFile = text(t.refTabelle) === "entscheidungen" ? kanalKennung("file", { regel: text(t.refId).split(":")[0], id: text(t.refId) }) : null;
+    const id = ueberFile || kanalKennung("todo", t);
+    if (id) belegt.add(id);
+  }
+  if (!belegt.size) return vorschlaege;
+  const aus = vorschlaege.filter((v) => { const id = v && typeof v === "object" ? kanalKennung("todo", v) : null; return !id || !belegt.has(id); });
+  return aus.length === vorschlaege.length ? vorschlaege : aus;
 }
