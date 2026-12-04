@@ -173,7 +173,8 @@ describe("NETZ 1c · 20261128900300 — le moteur de propositions", () => {
     const defs = await q(`select p.proname n, p.prosecdef d, p.proconfig c from pg_proc p join pg_namespace s on s.oid = p.pronamespace
       where s.nspname = 'public' and p.proname like 'tagesbericht_netz_%' and p.proname not like 'tagesbericht_netz_ereignisse_%'
         and p.proname <> 'tagesbericht_netz_stand'`);   // Netz-Stand (20261129900700) : son banc est netz-stand-pglite
-    expect(defs).toHaveLength(6);
+    expect(defs).toHaveLength(7);   // M10-A1 intégration 4 : + tagesbericht_netz_antrag_arten (lot T2, 20261204200200 ; definer + search_path '' jugés ci-dessous comme les autres) (hier : 6)
+    expect(defs.map((x) => x.n)).toContain("tagesbericht_netz_antrag_arten");   // M10-A1
     for (const x of defs) expect(x, x.n).toMatchObject({ d: true, c: ["search_path=\"\""] });
     const G5 = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261129900100_netz_lage_ohne_titel.sql"), "utf8");
     const G5INV = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261129900100_netz_lage_ohne_titel_inverse.sql"), "utf8");
