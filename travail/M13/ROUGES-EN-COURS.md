@@ -25,6 +25,7 @@ Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df1
 | audit-1111/lot2-09-lohn-ohne-bank (« le changement d'heure : 540 (octobre), 420 (mars) ») | **ROUGE en UTC seul** (480 reçu, 540 attendu), vert 16/16 à Berlin ; paie (n°6) : M13 n'a rien lu ni touché | src/lib/__tests__/audit-1111/lot2-09-lohn-ohne-bank.test.js — probablement épinglage du fuseau, à décider par M9 |
 | ~~tagesbericht/zwilling-lernen-1203-aus~~ | **VERT 9/9** UTC et Berlin (M9 ba0fccd098, train11) | ~~70da93a8d6 NetzCockpit titles~~ |
 | ~~design.schrift-einheitlich~~ | **VERT 9/9** UTC et Berlin (354690de8c, train12) | ~~LnVersandBadge.jsx:13 fontSize 12~~ |
+| rechte/c15/c15-38-10-tankbeleg-sha-anon-pglite ④ + s-secu37-anon/anon-public-42501-pglite ② | **ROUGE UTC et Berlin** | anon peut exécuter public.ln_mail_adressen_ok(text[]) : supabase/migrations/20261203001200_ln_mail.sql:119 (M12) n'a pas de revoke, contrairement à ln_mail_an / ln_mail_leser (l.71, l.83). Fonction pure (immutable, sql, pas security definer). Correctif probable : NOUVELLE migration revoke all … from public, anon ; grant execute … to authenticated, service_role (le check ln_mail_einstellungen_adressen l'appelle). Schéma vers la prod : à M3/M12, M13 n'a rien écrit |
 
 ## Gardes d'environnement (pas des défauts)
 parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · profils verw-c-sondes (dist avant vitest) · lauf4/banc-spielen (TZ=Berlin exigé, 165/165 à Berlin) · lauf4/banc-doublon (charge).

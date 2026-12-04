@@ -118,3 +118,8 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - 71c9edb1c4 (ANKER régénéré avec G1) non repris ; à refaire sur train13b au signal de M3.
 - Plus d'avance rapide sur un train non annoncé posé.
 - Berlin 6 arrêtée (tournait avec G1), relancée sur 6434a2f38a. Berlin 5 avait tourné avec G1 : verte.
+
+## 04.12 — Berlin 6 (base train13b 82a1cf9214)
+- m13/rouges-1204b avancée sur m3/train13b-1204 @82a1cf9214 (ANKER par M3) ; leser-anker-poser 21/21 UTC et Berlin.
+- Berlin 6 : c15-38-10 ④ et anon-public-42501 ② rouges UTC et Berlin — anon exécute ln_mail_adressen_ok(text[]) (migration ln_mail M12, sans revoke). À M3/M12, non touché.
+- Berlin 7 en cours sur 82a1cf9214.
