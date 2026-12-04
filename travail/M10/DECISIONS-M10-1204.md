@@ -1,0 +1,42 @@
+# Décisions M10 (délégation de la propriétaire, 04.12 ~15:45Z : « toutes les questions tu tranches selon ton Vorschlag pour l'intérêt supérieur du concept »)
+Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'octet, rien posé sans GO M3). Tout comportement neuf arrive sous clé AUS. M3 peut s'y opposer au GO ; les faits de prod restent à M3.
+
+## T1 fin d'étape
+1. Les deux : le « melden » décidé ferme l'étape (A5, 200400) ET greffe 200430 (geste « Erledigt » du porteur + 21 conditions de fin, catalogue = KATALOG de katalog.js), après T2. Bouton « Erledigt » dans « Meine Ablauf-Schritte » (MeineAblaufSchritte), là où sont les étapes ouvertes.
+2. Sous netz:schritt_ende_1204 AN, plus de relais vers une étape inexistante après la dernière ; AUS = hier.
+3. Fin calculée lisible 30 jours : accepté.
+## T8 Steuerung eines Schritts
+4. Reihenfolge réservée aux pas « frei » : oui (sécurité).
+5. Banc Chromium 390/1280 + mesure CPU ×4 exigés avant allumage : oui.
+6. Endbedingung : liste fermée = les 21 conditions du catalogue T1, pas de texte libre.
+## Offenbach (C1)
+7. C1-D1 : un LN freigegeben crée une ligne d'Abruf PROPOSÉE dans le Los (quantités par position, idempotent) ; la Leitung la confirme d'un clic (argent : proposition seulement). Clé AUS.
+8. C1-D2 : oui, le serveur refuse l'envoi d'un LN Büro sans signature bureau (même règle que l'écran). Clé AUS.
+9. État prod schreib_zeile.plan_week / dokumente:blob : fait de prod → M3.
+## B4 Personal / Rechte
+10. Urlaubsanspruch ↔ compte de congés et Jahreswechsel : traités comme paie (« tout ce qui va au Lohn reste au Lohn ») → non touchés par M10, transmis à M3.
+11. Cloche « Nicht planbar — Nachweis fehlt » retirée dès que le Nachweis manquant est déposé ET contrôlé : oui, clé AUS.
+12. Profil qui écrit les Dokumenttypen sans lire le médical : B4 le cherche en lecture dans roles.js ; s'il n'existe pas, le défaut tombe.
+## T7 Funktion einstellen
+13. Le moteur respectera la Höchstlast (seulement en freinant, jamais en ajoutant) : lot « T7-bis » APRÈS l'intégration 5, sur le dernier corps du moteur, clé AUS.
+14. kapazitaet branché dans mehrKomplett / ausfallKomplett / ereignisKomplett : oui, par A1 à l'intégration (AUS inchangé, md5).
+15. Absences réelles / « Kann nicht » / comptes inactifs : NON lus (données de personnes, minimisation) ; la simulation reste déclarée comme telle.
+## T17 responsable d'escalade
+16. Numéro de remplacement proposé : 20261204201320 (minute 13 ; libre sur origin ; après T15 201300). À confirmer par M3 au GO (règle : numéro attribué par M3).
+17. Liste blanche non rejugée à la lecture par le moteur : accepté, à condition qu'Übernehmen la rejuge à l'écriture (c'est le cas).
+18. audit_probe → qm seulement si audit_probe est « frei » : oui.
+## T11
+19. Amendement de NetzCockpit.jsx l.355 (`… && laufendAn && !pauseFragtAn()`) : oui, par A1, avant l'allumage de netz:pause_fragt_1204.
+## T6b canal + heures calmes (passation A14)
+20. still / digest ne valent PAS pour les escalades vers Leitung / GF : elles sonnent toujours.
+21. Sammelmeldung à 7 h (Berlin) par défaut, réglable.
+22. Heures calmes : le geste entier attend la fin de la fenêtre : accepté. Jours calmes (week-end) : réglage optionnel, éteint par défaut.
+23. Un geste silencieux ou en digest consomme sa place dans les plafonds : accepté (les plafonds restent des plafonds).
+24. Jumeau de T6b en rejeu dédié hors reglerSimulation / verlauf : écart accepté, à déclarer dans la fiche.
+## Relecture (A15) et autres
+25. kunde : libéré (T0-bis sur place dans 200000, arbitrage M3 condition 2).
+26. T2 lit state:antraege en lecture seule pour n'en rendre que la sorte : accepté pour cette pose ; miroir antraege_kv_eintraege plus tard.
+27. Mindestbestand sous AN : destinataire d'aujourd'hui gardé.
+28. stufe_setzen : refuser dès la saisie (22023) un niveau > 1 pour l'argent.
+29. T16 : la garde Lohn s'étend aux Vertretungen : oui. Classes cibles de la U-liste : celles du concept, sinon ≤ 1.
+30. T14 faux positifs (material_verlust#5, neueinstellung#1/#3) : restent à 1 (prudence paie).
