@@ -23,7 +23,7 @@ import { projekteRepository } from "../repository.js";
 import { schreibGeste } from "../eingabe.js";
 import { nachtragNaechste } from "../nachtrag.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
-import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer } from "../nachtragModell.js";
+import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer, modellStatus } from "../nachtragModell.js";
 import { LnErfassen, LnRechnungNrFeld, RechnungsSchluesselFeld } from "./LvLosePanel.jsx";   // revue M3 (M2) : les saisies de LosBlock, réutilisées
 import { lvRechnungenLesen, lvImportieren, fuerSchirm, modellNachtraege } from "../nachtragModellSchirm.js";
 import TrackerCockpit from "./TrackerCockpit.jsx";
@@ -163,6 +163,16 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const lose = ok ? stand.lose : [];
   const kurz = (t) => `Los ${t.code}`;
   const losVon = (n) => (projekt.lose || []).find((l) => l && `lv:${l.id}` === clean(n && n.ref)) || null;   // D11 : le Los dont le LV fige le prix
+  // revue M3 13:38 (a)(b) : la carte de décision lit Kurztext et prix au LV du Los, comme le registre du dessus
+  // (Entwurf → prix du LV ; dès Beantragt → le prix figé de la position, sinon celui du LV). Vue seulement, rien n'est écrit.
+  const kartenSicht = (n) => {
+    const los = losVon(n); const nk = (x) => clean(x).replace(/\.+$/, "");
+    const lv = new Map(((los && los.positionen) || []).filter(Boolean).map((p) => [nk(p.nr), p]));
+    const entwurf = modellStatus(n && n.status) === MODELL_STATUS.ENTWURF;
+    return { ...n, positionen: ((n && n.positionen) || []).map((p) => { const q = p && lv.get(nk(p.nr)); if (!q) return p;
+      const zahl = p.preis !== "" && p.preis != null && Number.isFinite(+p.preis);
+      return { ...p, kurztext: clean(q.kurztext) || p.kurztext, preis: entwurf || !zahl ? q.preis : p.preis }; }) };
+  };
   const onLos = (id) => (fn) => speichern((p) => ({ lose: (p.lose || []).map((l) => (l && l.id === id ? fn(l) : l)) }));
   // revue M3 (9) : un NT encore en cours (Entwurf ou Beantragt) pour ce Los → avertissement, SANS blocage.
   const laufendFuer = (losId) => (losId ? alle.filter((x) => x && clean(x.ref) === `lv:${losId}` && ["erfasst", "pruefung", "eingereicht"].includes(x.status)) : []);
@@ -183,7 +193,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
       const wirkung = g.nach === MODELL_STATUS.GENEHMIGT ? tt("Menge und Budget des Loses steigen um die genehmigte Menge.")
         : g.nach === MODELL_STATUS.ABGELEHNT ? tt("Der Nachtrag zählt nur noch als abgelehnt.") : tt("Der genehmigte Nachtrag wird storniert: Menge und Budget des Loses sinken wieder.");
       const sicher = await frage({ titel: tt("Bist du sicher?"), text: `${ntNr} · ${clean(n.betreff)} — ${betragModell(n)}`,
-        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(n, mengenGenehmigt))}\n\n` : "") + wirkung + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}` : ""),
+        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(kartenSicht(n), mengenGenehmigt))}\n\n` : "") + wirkung + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}` : ""),
         gefahr: g.nach !== MODELL_STATUS.GENEHMIGT, okLabel: tt(GESTE_WORT[g.nach] || g.nach) });
       if (!sicher) return;
     }
@@ -286,7 +296,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
                     <span className="nm-karte-t">{clean(n.betreff)}</span><b className="nm-karte-betrag tnum" data-testid="nm-betrag">{betragModell(n)}</b>
                   </div>
                   {(mitMenge || mitGrund) && <div className="nm-karte-felder">
-                    {mitMenge && <TrackerMengeGenehmigt n={n} value={mengen[n.id]} onChange={(m) => setMengen((x) => ({ ...x, [n.id]: m }))} />}
+                    {mitMenge && <TrackerMengeGenehmigt n={kartenSicht(n)} value={mengen[n.id]} onChange={(m) => setMengen((x) => ({ ...x, [n.id]: m }))} />}
                     {mitGrund && <label className="nm-grund-l"><span className="lbl">{tt("Grund der Entscheidung")}</span>
                       <input type="text" className="inp" data-testid="nm-grund" value={grund[n.id] || ""} onChange={(ev) => setGrund((x) => ({ ...x, [n.id]: ev.target.value }))} />
                       <span className="fns">{tt("Pflicht bei Ablehnung und Storno")}</span></label>}

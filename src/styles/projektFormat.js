@@ -500,4 +500,8 @@ export const PROJEKT_FORMAT_CSS = `
 @media(max-width:640px){.shell .rf-qm-projekte .kf-lt-akt.pj-vorschlaege>button{padding:0 var(--sp-2);gap:4px;font-size:var(--fs-xs)}}
 /* #22 « Kunde » du Preiskatalog : la même étiquette que les autres champs */
 .shell .rf-qm-projekte .pj-kat-kunde>.lbl{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+/* revue M3 13:38 (c) : « Menge genehmigt » et « Grund der Entscheidung » des cartes de décision en étiquette de champ */
+.shell :is(.rf-qm-projekte,.sec.nm) [data-tracker=menge-genehmigt]>.kf-item-t,.shell .sec.nm .nm-grund-l>.lbl{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+/* int15 #10 : un pas entre « Noch kein LV » et le bouton d'import */
+[data-testid=lv-lose]>.sec-b>.hint+label.btn-ghost{margin-top:var(--sp-3)}
 `;

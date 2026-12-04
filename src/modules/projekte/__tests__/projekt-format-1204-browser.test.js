@@ -63,7 +63,7 @@ async function szene(p, breite, dunkel, messen, schritte = projektOeffnen) {
 
 const sollMessen = () => {
   const r = (e) => e.getBoundingClientRect();
-  const spalten = [...document.querySelectorAll(".pj-sm .pj-sm-spalte[data-fn]")];
+  const spalten = [...document.querySelectorAll(".pj-sm .pj-sm-spalte[data-fn]")].filter((s) => s.getBoundingClientRect().height > 0);   // int15 #12 (M3) : à 390 les fonctions vides sont repliées derrière « + Funktion »
   const zeilen = ["soll", "preis", "ist"];
   const abw = [];
   const hoehen = [];
@@ -144,7 +144,7 @@ const listeMessen = new Function(`
       ueberlauf: Math.max(0, ...[...rg.querySelectorAll(".table-scroll")].map((e) => e.scrollWidth - e.clientWidth)) };
   }
   if (kat && kat.getBoundingClientRect().height > 0) {
-    const titel = kat.querySelector(".kf-item-h").getBoundingClientRect(), feld = kat.querySelector(".pj-kat-kunde").getBoundingClientRect();
+    const titel = [kat.querySelector(".kf-item-h"), kat.querySelector(".pj-kat-kunde>.lbl")].find((e) => e && e.getBoundingClientRect().height > 0).getBoundingClientRect(),   /* int15 #1 (M3) : une seule carte — l'en-tête intérieur est replié, le repère est l'étiquette « Kunde » au-dessus du champ */ feld = (kat.querySelector(".pj-kat-kunde input") || kat.querySelector(".pj-kat-kunde")).getBoundingClientRect();
     const spalten = [...kat.querySelectorAll(".pj-sm-spalte[data-fn]")];
     const abw = spalten.map((sp) => { const k = sp.querySelector(".pj-sm-kopf").getBoundingClientRect(), i = sp.querySelector("input").getBoundingClientRect(); return Math.abs((k.left + k.right) / 2 - (i.left + i.right) / 2); });
     res.kat = { linksAbw: Math.abs(titel.left - feld.left), feldUnterTitel: feld.top >= titel.bottom - 1, spalten: spalten.length,

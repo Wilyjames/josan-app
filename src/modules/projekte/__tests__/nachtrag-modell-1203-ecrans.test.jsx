@@ -20,7 +20,7 @@ import { euro } from "../../../lib/format.js";
 import { vierLose, register } from "./fixtures/t51-vier-lose.js";
 import { flach, alle } from "./rev-projekte-1111-flach.js";
 
-const PROD = readFileSync(new URL("./fixtures/t51-w2-aus-prod.html", import.meta.url), "utf8").trimEnd();
+const PROD = readFileSync(new URL("./fixtures/t51-w2-aus-prod.html", import.meta.url), "utf8").trimEnd();   // 04.12 (tour 3) · int15 #10, accord M3 13:42Z : dans ce rendu figé, seul l’en-tête « LV & Lose » change (tuile d’icône + capitales) — exprès, aucune borne relevée
 const nachtraegeProd = () => register().map((n) => ({ ...n, positionen: n.positionen.map(({ mengeGenehmigt, ...p }) => p) }));   // eslint-disable-line no-unused-vars
 const daten = (nt = register()) => ({ reg: [], zuordnung: {}, nachtraege: nt });
 const modellProjekt = () => ({ ...vierLose(), nachtragModell: true });
