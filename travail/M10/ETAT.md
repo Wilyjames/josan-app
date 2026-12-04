@@ -343,3 +343,9 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
   sauf `frei` explicite (kunde, extra, paie, geld, neu, unbekannt), avant/après écriture et dans zurueck ; F3 : nr borné → 22023 ; F2 noté dans la fiche ;
   même refus côté carte. Banc pglite : extra AUS/AN, Rechnung bezahlen, Mahnung … Zahlung, Lohn, Geld → 22023, rien écrit ; clé AUS 55000 d'abord.
   Rappel M3 : zwilling:rejeu_reglage_1203 n'est allumée qu'APRÈS la pose de S ET de ce correctif. SHA final (intégration 3) inscrit ici dès qu'il est vert.
+
+## M3 (04.12 ~02:20Z) : jumeau POSÉ en prod (e379d421f4, 01:58Z, clés AUS, cmp IDENTIQUE) + un rouge à corriger dans S ou P-2
+- src/__tests__/anciens-39/a1-stamm-konten-404 échoue au build sur e379d421f4 : « Could not load src/modules/zwillingRechner/rejeuRechner.worker.js?worker&inline ».
+  Cause : le plugin du banc ne reconnaît que /\?(url|inline|raw|worker)$/, et « ?worker&inline » n'y entre pas.
+  Correctif : faire reconnaître ce suffixe par le plugin du banc (sans retirer d'assertion), avec un témoin qui prouve que le banc revoit le build.
+- La base de S, S-2, P et P-2 doit contenir e379d421f4.
