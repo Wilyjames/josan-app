@@ -69,7 +69,16 @@ const messen = (sel = "[data-cockpit='verteilung']") => {
     const btn = e.closest("button");
     if (k < soll && !(btn && btn.disabled)) schwach.push(`${e.textContent.trim().slice(0, 40)} ${k.toFixed(2)}<${soll}`);
   }
-  return { scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
+  // porte visuelle (04.12) : au plus 2 graisses dans la carte ; chaque case à cocher sur la ligne de son libellé
+  const gewichte = [...new Set(alle.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length)
+    .map((e) => getComputedStyle(e).fontWeight))].sort();
+  const haken = [...(c ? c.querySelectorAll("input[type=checkbox]") : [])].filter((i) => i.getClientRects().length).map((i) => {
+    const t = i.closest("label") && i.closest("label").querySelector("span"); if (!t) return 999;
+    const a = i.getBoundingClientRect();
+    const r = document.createRange(); const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT); const n = w.nextNode();
+    if (!n) return 999; r.setStart(n, 0); r.setEnd(n, 1); const z = r.getBoundingClientRect();   // le premier caractère du libellé
+    return Math.abs((a.top + a.bottom) / 2 - (z.top + z.bottom) / 2); }).filter((x) => x > 12);
+  return { scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, gewichte, haken, text: c ? c.innerText : "", rufe: [...window.__rufe] };
 };
 
 describe("ZWILLING · Verteilung übernehmen — Chromium, 390/1280 × clair/sombre", () => {
@@ -94,6 +103,8 @@ describe("ZWILLING · Verteilung übernehmen — Chromium, 390/1280 × clair/som
         if (m.klein.length) fehler.push(`${n}: cibles < 44 px ${JSON.stringify(m.klein)}`);
         if (m.schwach.length) fehler.push(`${n}: contraste ${m.schwach.join(" | ")}`);
         if (m.gemessen < 3) fehler.push(`${n}: rien mesuré`);
+        if (m.gewichte.length > 2) fehler.push(`${n}: ${m.gewichte.length} graisses ${m.gewichte.join("/")}`);
+        if (m.haken.length) fehler.push(`${n}: case à cocher hors de la ligne de son libellé ${JSON.stringify(m.haken)}`);
         if (BILDER) await (await page.$("[data-cockpit='verteilung']")).screenshot({ path: path.join(BILDER, `${name}-${schritt}.png`) });
         return m;
       };
@@ -107,7 +118,9 @@ describe("ZWILLING · Verteilung übernehmen — Chromium, 390/1280 × clair/som
       if (m.rufe.length) fehler.push(`${name}: appel avant « Vorschlag lesen » ${JSON.stringify(m.rufe)}`);
       // ② lire : UNE lecture ; 46 lignes, 42 cochables, 4 avec leur raison
       const tLesen = await zeit("[data-verteilung-geste='lesen']", "[data-verteilung='liste']");
-      m = await pruefen("liste");
+      m = await pruefen("liste");   // Schritte ouverte, les trois autres parties repliées
+      await page.evaluate(() => document.querySelectorAll("[data-cockpit='verteilung'] details").forEach((x) => { x.open = true; }));
+      await pruefen("liste-offen");
       if (JSON.stringify(m.rufe) !== JSON.stringify(["netz_verteilung_lesen"])) fehler.push(`${name}: lecture ${JSON.stringify(m.rufe)}`);
       expect(await page.locator("[data-verteilung-zeile]").count()).toBe(46);
       expect(await page.locator("[data-verteilung-zeile] input[type=checkbox]").count()).toBe(42);
