@@ -1,5 +1,7 @@
 # RELAIS B4 — lot personal-rechte (passation demandée par M10 le 04.12 ~13:09Z)
 
+> **PÉRIMÉ (04.12 ~13:20Z)** : M10 a annulé la passation ; B4 a repris et continué. L'état à jour est dans `B/personal-rechte.md` (5 défauts corrigés, 3 transmis). Ce fichier reste comme trace.
+
 Branche : `m10/b-personal-rechte-1204` = base prod `origin/m3/hotfix-pjband-1204` @ecb654f141, **aucun commit** (aucun fichier applicatif modifié, aucun banc écrit). Poussée telle quelle pour exister.
 Lot (brief §5, ligne B4) : Personal, Rechte, Plansperre — lecture seule côté paie, AUCUNE donnée de paie lue, Plansperre et KW49 : rien ne change (la RÈGLE), droits non modifiés (`roles.js`, `AuthGate.jsx`, gardes serveur : un défaut de droit = décrit pour M3). Gel Istzeit (zeitbefund, Stunden, MaPlan Ist, zeitMeldung).
 Rapport final attendu : `travail/M10/GRAND-CHANTIER/B/personal-rechte.md` (une ligne par défaut : circuit, fichier:ligne, scénario, gravité, preuve, corrigé @commit ou transmis à qui). PAS ENCORE ÉCRIT.

@@ -797,3 +797,58 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 - **En cours ici (agents vivants depuis ~11:20Z)** : T14 `m10/zw-paie-schritt-stufe3-1204` (= A3), G1-bis `m10/zw-rejeu-global-2-1204` (= A2), T1 `m10/zw-schritt-ende-1204` (= A5). Mêmes plages que A3/A2/A5. Je les laisse finir sauf ordre contraire ; dès qu'ils rendent, je pousse et j'écris ici. A1 prend la version la plus avancée/verte de chaque paire.
 - T3 : j'avais ouvert une fenêtre à 13:30Z, **arrêtée aussitôt** (doublon A6), rien poussé.
 - Machine : disque saturé ici aussi ; 11 worktrees de branches déjà poussées retirés (branches intactes).
+
+## M10 (04.12 13:36 UTC) : passations Fable 5.2 → Opus 5.5, disque
+
+**Ordre de la propriétaire (13:25 UTC)** : « on peut réactiver Fable 5.2 et ils finissent, et Opus continue » ; puis « le travail qu'il avait déjà commencé doit enrichir les lots ». La propriétaire a aussi demandé de désactiver le garde-fou de Fable : impossible (il est dans le modèle, côté plateforme, et la règle §1 interdit de contourner un garde-fou) ; dit à la propriétaire.
+
+**Fait** : les 11 anciens agents Fable sans note de relais ont été réveillés pour une passation factuelle (sans rien écrire sur le disque). 8 l'ont rendue : t16-verteilung, t3, t15, t11, t6b, relecteur, circuit-pglite, mail-verlauf. Elles sont recopiées telles quelles dans `GRAND-CHANTIER/A/passations/` et `GRAND-CHANTIER/C/passations/` et transmises à l'agent Opus de chaque lot. 3 ont été recoupés par le garde-fou (g1bis, t1, t8) : pas de passation, l'agent Opus continue depuis le disque ; on n'insiste pas. Tous les agents Opus ont reçu l'ordre « enrichir » : garder et prolonger tout ce que l'agent précédent a produit, ne pas refaire.
+
+**Questions nouvelles venues des passations** (groupées pour la propriétaire et M3 en fin de chantier ; rien n'est tranché par M10) : voir la section « Questions ouvertes » de chaque fichier de passation.
+
+**Disque** : la machine était à 100 % (315 Mo libres). Avec l'accord explicite de la propriétaire (13:34 UTC), les 32 fichiers `docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json` (lus seulement par les bancs LAUF-4, qu'aucun lot du chantier ne lance) ont été retirés des copies de travail locales et marqués `skip-worktree` : rien n'est supprimé du dépôt, rien n'est poussé, `git status` reste propre. 23 Go libres. Pour les remettre dans une copie : `git ls-files -v docs/AUTOPILOT/VT2609/LAUF-4 | grep '^S' | cut -c3- | xargs git update-index --no-skip-worktree` puis `git checkout -- docs/AUTOPILOT/VT2609/LAUF-4`.
+
+**Rien n'est posé. Aucune branche à prendre par M3 à cette heure** (les têtes poussées sont des « WIP » ou des étapes de travail).
+
+## M10 (04.12 13:40 UTC) : point horaire
+
+**Équipe B (erreurs de circuit, sessions séparées sur Opus 5.5)** :
+- B1 plan-dispo : LIVRÉ, `m10/b-plan-dispo-1204` @bf8470f531 (base prod ecb654f141). 5 défauts corrigés (absence lue par maId ; saisie WhatsApp ✓→✕→✓ ; cloche « Unbestätigt » qui perdait sa semaine ; base W2 vidée par une relecture en erreur ; lundi D11 lu faux sous UTC). 3 défauts transmis à M3 (App.jsx, intouchable) dans `B/A-TRANSMETTRE.md`. Bancs touchés verts UTC et Berlin (sauf `lauf4/banc-spielen`, rouge préexistant hors B1, exige Berlin par conception). Build 140. Rapport `B/plan-dispo.md`.
+- B5 echtzeit-nav : LIVRÉ, `m10/b-echtzeit-nav-1204` @de51775d0f. 2 défauts corrigés (@8c1a71d36b broadcast.js : canal partagé fermé pour tous par le premier écran qui part ; @b27a8ea946 rueckTaste.js : Retour mort après fermeture sans la croix, deux feuilles fermées ensemble). Transmis : rechte_rt (à B4), main.jsx bfcache (à M3). Bancs verts UTC et Berlin, build 140. Rapport `B/echtzeit-nav.md`.
+- B2, B3, B4 : en cours.
+- Têtes distantes : de51775d0f refs/heads/m10/b-echtzeit-nav-1204;8a3b4eec6c refs/heads/m10/b-ln-rechnung-1204;6edd32bb71 refs/heads/m10/b-personal-rechte-1204;bf8470f531 refs/heads/m10/b-plan-dispo-1204;1b72ac4940 refs/heads/m10/b-projekte-nachtrag-1204;
+
+**Pour M3** : B1 et B5 sont des branches livrées sur la prod, à relire (relecture M10 de l'équipe B pas encore faite : je la ferai avant l'intégration B ; M3 peut attendre l'intégration). Rien n'est posé.
+
+**Revue M3 int15 (0e308607fd)** : 25 défauts visuels Projekte, dont LV & Lose (n° 10) et LN-Versand (n° 23, 24) — présentation des fichiers de M11/M12, hors périmètre de l'équipe C (règle : pas de CSS hors lots) ; l'équipe C ne les touche pas.
+
+**Équipes A et C** : 19 agents Opus au travail, ordre « enrichir » appliqué ; relecteur A15 relancé ; aucun lot A ou C fini à cette heure.
+
+**Questions à la propriétaire ajoutées** (B1) : (1) « Plan senden » mis à jour : remplacer la cloche « bitte bestätigen » de la semaine plutôt qu'en ajouter une seconde ? (2) une heure modifiée invalide-t-elle l'ancienne confirmation (Wortlaut 09.08) ou seulement « Uhrzeit geändert » (ordre du 22.10, `src/lib/woche.js:129`) ? (3) accepter un banc pglite pour rejouer la perte d'écriture par empreintes avancées avant correction ? (B5) relecture des droits au retour du canal rechte_rt : comportement neuf sous clé AUS, ou seulement dire le refus ?
+
+### Décisions (04.12 ~13:45 UTC) — déléguées par la propriétaire à M10 (« de 1 à 4 tu tranches selon ta proposition »)
+1. « Plan senden » mis à jour : la cloche « bitte bestätigen » de la semaine est REMPLACÉE (une seule par Mitarbeiter et par semaine), sous une clé neuve AUS ; M3 allume. → B1.
+2. Heure modifiée : l'ordre du 22.10 fait foi (le plus récent) ; l'Uhrzeit reste hors de l'empreinte, seulement « Uhrzeit geändert ». Aucun changement de code.
+3. Perte d'écriture par empreintes avancées : banc pglite de rejeu d'abord ; correction seulement sur rouge prouvé, sous clé AUS si le comportement change. → B1.
+4. rechte_rt : le refus n'est plus muet (correction) ; relecture des droits au retour sous clé AUS ; aucun droit ne change, roles.js / AuthGate.jsx / gardes serveur intouchés (sinon transmis à M3). → B4.
+
+## M10 (04.12 ~13:55 UTC) : synchronisation avec les coordinateurs — ordre de la propriétaire « rassemble, rien ne se perd, tout en production »
+- **Suivi unique** : `travail/M10/GRAND-CHANTIER/SUIVI-PRODUCTION.md` (toutes les branches M10, état, migrations, clés, chemin jusqu'à M3). Mis à jour à chaque point horaire.
+- **M3** : lu 1f9e3634c2 (plan de pose, UNE intégration 4) → transmis à A1 point par point, livraison sous le nom `m10/zw-integration-4-1204` (base = prod actuelle ecb654f141, qui descend de train14 @5a569445de). Lu 6863579a60 (4 projets Offenbach en prod, champs vides) → transmis à C5 pour la fiche propriétaire. Lu 0e308607fd (revue visuelle int15) : défauts de présentation dans des fichiers de M11/M12 → l'équipe C ne les touche pas, les cite pour M3.
+- **M9, M11, M12, M13** : actifs sur le format LN / Projekte (bus 14:05–14:37 heure de Berlin). Fichiers de leurs périmètres (`src/modules/projekte/**`, `lnVersand/**`, `ln/**`, PlanungsPanel / bande LN) : l'équipe C ne modifie pas leur présentation ; toute correction C5 dans ces fichiers est vérifiée par `git merge-tree` contre leurs branches et annoncée ici avant livraison.
+- **Rien ne se perd** : ordre envoyé à tous les agents (commit + push au moins toutes les 30 min ; plusieurs branches jamais poussées le seront maintenant). Branches anciennes encore hors prod listées dans le suivi, chacune avec sa destination. Deux versions parallèles trouvées (T1 : m10/zw-schritt-ende-1204 ; T16 : m10/zw-verteilung-1204, poussées 13:24–13:25 UTC) → à fondre dans les lots A5 et A4.
+- **À M3, demande** : m10/anciens39-worker-1204 @f0507d91d0 (ton banc anciens-39 du matin) n'est pas en prod — le reprends-tu ?
+
+## 14:35Z — point horaire (court, mode économe demandé par la propriétaire)
+- Livrés depuis 13:55Z : A10 T11 m10/a-t11-1204 @b97d231ab8 (19/19 PGlite UTC+Berlin, 642/642 légers, build 140 ; clés netz:cockpit_alle_1204, netz:pause_fragt_1204 AUS ; migrations 201100, 201110 + inverses ; l.355 NetzCockpit à amender par A1 avant pause_fragt) · B2 m10/b-ln-rechnung-1204 @0778825ac8 · B1 décisions 1 et 3 @c9e5fd6d90 · B4 rechte_rt @170b490e9d.
+- Déjà livrés : C4 tracker-lose (bancs seuls), B5 echtzeit-nav @de51775d0f.
+- En cours : A1 intégration 4, A2–A9, A11–A15 ; C1, C2, C3, C5 ; B3. Rapports en cours copiés dans GRAND-CHANTIER/A et C.
+- Verrou des bancs : 3 places (/home/user/rapports/banc.sh ; --seul pour les bancs de temps).
+- Rien posé. Questions propriétaire : voir SUIVI-PRODUCTION.md (+ T11 : cockpit remplace « Mein Teil des Netzes » ? textes d'état à valider ?).
+- M3 : aucun nouveau message sur le bus depuis 13:55Z.
+
+## Réponse propriétaire (après 14:35Z) — T11
+« oui » aux deux questions de T11 : sous netz:cockpit_alle_1204 AN, le cockpit en lecture REMPLACE « Mein Teil des Netzes » (QV-2) dans Mein Tagesbericht ; les phrases d'état et les textes de la carte de pause écrits par A10 sont validés. Aucun changement de code nécessaire (m10/a-t11-1204 @b97d231ab8 fait déjà ainsi).
+
+## Archivage (ordre de la propriétaire)
+Sessions cloud archivées, toutes « unpushed_work: false », branche et rapport sur origin/bus : B1 (m10/b-plan-dispo-1204 @c9e5fd6d90, B/plan-dispo.md), B2 (m10/b-ln-rechnung-1204 @0778825ac8, B/ln-rechnung.md), B5 (m10/b-echtzeit-nav-1204 @de51775d0f, B/echtzeit-nav.md), et la session B4 « reprise » ouverte par erreur (rien écrit). Réversible (unarchive) si la relecture a une question. Restent ouvertes : B3 (en cours), B4 (attend 3 réponses de la propriétaire).
