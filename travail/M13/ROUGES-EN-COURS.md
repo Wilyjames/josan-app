@@ -7,15 +7,19 @@ Branche : `m13/rouges-1203` (pas de PR, pas de force-push). Chaque rouge est rej
 - Suite par tranches : UTC 10/12 en cours ; puis UTC 11-12, puis les 12 tranches Europe/Berlin.
 
 ## À M9 (zone protégée) — relevés par M13, NON touchés
-| banc | ce qui reste rouge | fichier(s) |
+Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df14), UTC ET Europe/Berlin, 04.12 :
+
+| banc | état | fichier(s) / correctif |
 |---|---|---|
-| agenten-datumfeld ③ | 2 `<input type="date">` nus | src/modules/ln/components/LnDossier.jsx:520, ZahlungseingangFeld.jsx:31 |
-| audit-knopf-ohne-grund (S38) | 12 boutons refusés sans motif | ln/ZahlungseingangFeld:32 ; tagesbericht/AnhaengeBlock:108, NetzCockpit:231/294/296/482, NetzRegelTest:249/274, NetzSchutzEinstufung:141, NetzVorschlaege:121/124, QeAnlegen:42 |
-| hf-ios/garde-statique ① | lookbehind (iOS < 16.4) | src/modules/tagesbericht/components/NetzSchutzListe.jsx:18 |
-| styles/refonte/hint-fehler-paie-chromium (4/104) | lignes d'App.jsx citées déplacées (17626 = ZahlFeld) | src/legacy/App.jsx, WirtschaftCockpit |
-| v10.ein-wort-bricht-nicht-in-der-mitte | règles LN-STRUKTUR en overflow-wrap:anywhere | src/styles/lnModul.js |
-| tagesbericht/vertretung-pglite | (M9, déjà su) | — |
-| t40/t40-regel-graph-rein | ARRÊT paie n°6 (M13) : 1e415d5a45 urlaubMonatZu → import() abschluss/repository, sperrLesung, queryClient — décision M3 (coupe déclarée ou injection) | src/modules/verwaltung/urlaubMonatZu.js |
+| ~~agenten-datumfeld ③~~ | **VERT 12/12** (M9 3985bc5823, train2) | ~~LnDossier.jsx:520, ZahlungseingangFeld.jsx:31~~ |
+| ~~hf-ios/garde-statique ①~~ | **VERT 3/3** (hotfix iOS 952ebb36ae) | ~~NetzSchutzListe.jsx:18 lookbehind~~ |
+| ~~styles/refonte/hint-fehler-paie-chromium~~ | **VERT 116/116** (M9 3985bc5823, train2) | ~~App.jsx lignes citées~~ |
+| ~~v10.ein-wort-bricht-nicht-in-der-mitte~~ | **VERT 5/5** (break-word + min-width:0, train OF-1) | ~~src/styles/lnModul.js~~ |
+| ~~tagesbericht/vertretung-pglite~~ | **VERT 24/24** (liste des migrations, M3, OF-1 et 2) | — |
+| ~~v10.ladewache-echter-geste ⑦~~ | **VERT 21/21** (M9 6b5853cf92, train2) | ~~Hinweis.jsx, HinweisTippHost.jsx~~ |
+| audit-knopf-ohne-grund (S38) | OUVERT chez M9 (en cours) : 12 boutons | ln/ZahlungseingangFeld:32 ; tagesbericht/AnhaengeBlock:108, NetzCockpit:231/294/296/482, NetzRegelTest:249/274, NetzSchutzEinstufung:141, NetzVorschlaege:121/124, QeAnlegen:42 (M13 a fait les 5 hors zone : f1d41073c9) |
+| t40/t40-regel-graph-rein | OUVERT chez M9 (injection, priorité) — ARRÊT paie n°6 côté M13 | 1e415d5a45 : src/modules/verwaltung/urlaubMonatZu.js → import() abschluss/repository, sperrLesung, queryClient |
+| wortlaut-459 | OUVERT chez M9 | — |
 
 ## Gardes d'environnement (pas des défauts)
 parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · profils verw-c-sondes (dist avant vitest) · lauf4/banc-spielen (TZ=Berlin exigé, 165/165 à Berlin) · lauf4/banc-doublon (charge).
