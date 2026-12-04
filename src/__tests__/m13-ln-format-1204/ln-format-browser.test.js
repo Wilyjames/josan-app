@@ -1,0 +1,149 @@
+// ============================================================
+//  M13 · 04.12.2026 · FORMAT LN — bancs d'alignement du cahier M3 (travail/M3/DESIGN-PROJEKTE-LN-1204.md, « Preuve exigée »).
+//  Vrai navigateur : vite + Chromium, monde ?dev=dispo&welt=komm, profil Administrator, réseau bloqué hors 127.0.0.1,
+//  nouvelle structure LN forcée par sa porte de banc (lnStrukturSetzen(true), le module même que l'app charge).
+//  Ce qui est mesuré :
+//   ① RE setzen (1280) : une ligne n'est jamais plus grosse ni plus grasse que le titre de sa section ; toutes les lignes
+//     commencent et finissent au même x (bornes de colonne égales) ; les sous-onglets ne sont pas étalés sur toute la largeur.
+//   ② Fehlend et RE setzen (390, clair et sombre) : aucun débordement horizontal ; les puces « Tage ohne LN » restent dans
+//     leur carte.
+//   ③ Fehlend (1280) : au plus deux graisses par carte (.ln-card), et pas d'italique.
+//   ④ Archiv › Postfach (1280) : chaque case à cocher est sur la même ligne que son libellé, et le libellé est cliquable.
+//  DONNÉES INVENTÉES (monde komm).
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+let server, browser, basis;
+const fremd = [];
+
+beforeAll(async () => {
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
+    server: { port: 0, host: "127.0.0.1", hmr: false } });
+  await server.listen();
+  basis = "http://127.0.0.1:" + server.httpServer.address().port;
+  browser = await chromium.launch();
+}, 240000);
+afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
+
+async function ln(breite, dunkel, wege) {
+  const mobil = breite < 600;
+  const ctx = await browser.newContext({ viewport: { width: breite, height: mobil ? 844 : 900 }, ...(mobil ? { hasTouch: true, isMobile: true } : {}),
+    reducedMotion: "reduce", locale: "de-DE", timezoneId: "Europe/Berlin", serviceWorkers: "block" });
+  await ctx.addInitScript((d) => { try { if (d) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ } }, dunkel);
+  const page = await ctx.newPage();
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
+  await page.goto(basis + "/?dev=dispo&welt=komm");
+  for (let n = 0; n < 480 && !(await page.locator(".side [data-view=ln]").count()); n++) {
+    const p = page.getByText("Administrator", { exact: true }).first();
+    if (await p.count()) await p.click({ timeout: 2000 }).catch(() => {});
+    await page.waitForTimeout(250);
+  }
+  await page.waitForSelector(".side [data-view=ln]", { state: "attached", timeout: 10000 });
+  await page.evaluate('import("/src/modules/ln/lnStruktur.js").then((m) => m.lnStrukturSetzen(true))');   // en chaîne : vitest réécrirait un import() écrit en fonction
+  await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelector(".side [data-view=ln]").click());
+  for (const re of wege) {
+    await page.waitForFunction((q) => [...document.querySelectorAll("button")].some((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())), re, { timeout: 60000 });
+    await page.evaluate((q) => [...document.querySelectorAll("button")].find((e) => e.offsetParent && new RegExp(q).test(e.textContent.trim())).click(), re);
+    await page.waitForTimeout(1200);
+  }
+  return { ctx, page };
+}
+
+describe("M13 · format LN — alignement mesuré au navigateur", () => {
+  it("① RE setzen, 1280 : ligne ≤ titre de section, bornes de colonne égales, sous-onglets non étalés", async () => {
+    const { ctx, page } = await ln(1280, false, ["^Abrechnung", "^RE setzen"]);
+    await page.waitForSelector("[data-anker='ln.struktur.re'] .ln-struktur-zeile", { timeout: 60000 });
+    const m = await page.evaluate(() => {
+      const px = (e, p) => parseFloat(getComputedStyle(e)[p]);
+      const t = document.querySelector("[data-anker='ln.struktur.re'] .sec-t");
+      const zeilen = [...document.querySelectorAll("[data-anker='ln.struktur.re'] .ln-struktur-zeile")];
+      const titel = zeilen.map((z) => z.querySelector("summary>b"));
+      const leiste = [...document.querySelectorAll("button")].find((b) => /^RE setzen/.test(b.textContent.trim())).parentElement;
+      return {
+        secFs: px(t, "fontSize"), secFw: px(t, "fontWeight"),
+        zeileFs: Math.max(...titel.map((b) => px(b, "fontSize"))), zeileFw: Math.max(...titel.map((b) => px(b, "fontWeight"))),
+        links: [...new Set(zeilen.map((z) => Math.round(z.getBoundingClientRect().left)))],
+        rechts: [...new Set(zeilen.map((z) => Math.round(z.getBoundingClientRect().right)))],
+        n: zeilen.length,
+        reiter: [...leiste.children].filter((b) => b.tagName === "BUTTON").map((b) => b.getBoundingClientRect().width), leisteB: leiste.getBoundingClientRect().width,
+      };
+    });
+    await ctx.close();
+    expect(m.n, "le monde komm a des jours sans RE").toBeGreaterThan(3);
+    expect(m.zeileFs, "titre de ligne vs titre de section (px)").toBeLessThan(m.secFs);
+    expect(m.zeileFw, "graisse de ligne vs titre de section").toBeLessThan(m.secFw);
+    expect(m.links, "bord gauche des lignes").toHaveLength(1);
+    expect(m.rechts, "bord droit des lignes").toHaveLength(1);
+    for (const w of m.reiter) expect(w, "un sous-onglet ne prend pas un tiers de la barre").toBeLessThan(m.leisteB / 4);
+  }, 300000);
+
+  for (const dunkel of [false, true]) {
+    for (const [name, wege, karte] of [["Fehlend", ["^Fehlend"], ".ln-struktur-box"], ["RE setzen", ["^Abrechnung", "^RE setzen"], ".ln-struktur-zeile"]]) {
+      it(`② ${name}, 390 ${dunkel ? "sombre" : "clair"} : aucun débordement horizontal, les puces restent dans leur carte`, async () => {
+        const { ctx, page } = await ln(390, dunkel, wege);
+        await page.waitForSelector(karte, { timeout: 60000 });
+        const m = await page.evaluate((sel) => {
+          const raus = [];
+          for (const k of document.querySelectorAll(sel)) {
+            const r = k.getBoundingClientRect();
+            for (const c of k.querySelectorAll(".wchip,button,.btn-mini,.linkbtn")) {
+              const q = c.getBoundingClientRect();
+              if (q.width && (q.left < r.left - 1 || q.right > r.right + 1)) raus.push(c.textContent.trim().slice(0, 30));
+            }
+          }
+          return { sw: document.documentElement.scrollWidth, iw: window.innerWidth, raus, n: document.querySelectorAll(sel).length };
+        }, karte);
+        await ctx.close();
+        expect(m.n).toBeGreaterThan(0);
+        expect(m.sw, "largeur du document à 390 px").toBeLessThanOrEqual(m.iw);
+        expect(m.raus, "éléments qui sortent de leur carte").toEqual([]);
+      }, 300000);
+    }
+  }
+
+  it("③ Fehlend, 1280 : au plus deux graisses par carte, aucune italique", async () => {
+    const { ctx, page } = await ln(1280, false, ["^Fehlend"]);
+    await page.waitForSelector(".ln-struktur-box .ln-card", { timeout: 60000 });
+    const karten = await page.evaluate(() => [...document.querySelectorAll(".ln-struktur-box .ln-card")].map((k) => {
+      const gewichte = new Set(); const kursiv = [];
+      const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (!n.textContent.trim()) continue;
+        const e = n.parentElement; if (!e.offsetParent && getComputedStyle(e).position !== "fixed") continue;
+        const s = getComputedStyle(e); gewichte.add(s.fontWeight); if (s.fontStyle === "italic") kursiv.push(n.textContent.trim().slice(0, 30));
+      }
+      return { gewichte: [...gewichte], kursiv };
+    }));
+    await ctx.close();
+    expect(karten.length).toBeGreaterThan(0);
+    for (const k of karten) {
+      expect(k.gewichte.length, `graisses ${k.gewichte.join("/")}`).toBeLessThanOrEqual(2);
+      expect(k.kursiv).toEqual([]);
+    }
+  }, 300000);
+
+  it("④ Archiv › Postfach, 1280 : case à cocher et libellé sur la même ligne, libellé cliquable", async () => {
+    const { ctx, page } = await ln(1280, false, ["^Archiv"]);
+    await page.waitForSelector(".lnp-nur input[type=checkbox]", { timeout: 60000 });
+    const paare = await page.evaluate(() => [...document.querySelectorAll("input[type=checkbox]")].filter((i) => i.offsetParent && i.closest(".ln-mgmt")).map((i) => {
+      const l = i.closest("label"); const r = i.getBoundingClientRect();
+      const t = l ? [...l.childNodes].find((n) => n !== i && n.textContent.trim()) : null;
+      const tr = t ? (t.nodeType === 3 ? (() => { const g = document.createRange(); g.selectNodeContents(t); return g.getClientRects()[0]; })() : t.getBoundingClientRect()) : null;
+      return { label: !!l, text: t ? t.textContent.trim().slice(0, 30) : "", dy: tr ? Math.abs((r.top + r.bottom) / 2 - (tr.top + tr.top + Math.min(tr.height, 24)) / 2) : null };
+    }));
+    await ctx.close();
+    expect(paare.length).toBeGreaterThan(0);
+    for (const p of paare) {
+      expect(p.label, `« ${p.text} » : la case est dans son <label>`).toBe(true);
+      expect(p.dy, `« ${p.text} » : écart vertical case / première ligne du libellé (px)`).toBeLessThanOrEqual(6);
+    }
+  }, 300000);
+
+  it("aucune requête hors de 127.0.0.1", () => { expect(fremd).toEqual([]); });
+});
