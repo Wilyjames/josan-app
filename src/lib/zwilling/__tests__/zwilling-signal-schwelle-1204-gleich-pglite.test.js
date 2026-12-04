@@ -244,7 +244,8 @@ describe("① clé AN : le jumeau (ancien ET rapide) retient les départs comme 
     });
     it("le corps : 20261202000310 + les SEULES lignes « lot S-2 » ; definer, search_path vide, droits d'hier ; rien n'est écrit", async () => {
       const gesetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;   // M10 (04.12) lot G2 (hier : jetzt)
-      expect(gesetzt).toBe((G2 && korpus(G2, "netz_zwilling_verlauf")) || korpus(MIG, "netz_zwilling_verlauf"));   // M10 (04.12) lot G2 : 20261204100050 le repose en dernier (hier : korpus(MIG))
+      expect(gesetzt.split("\n").filter((z) => !z.includes("-- lot T0")).join("\n")).toBe((G2 && korpus(G2, "netz_zwilling_verlauf")) || korpus(MIG, "netz_zwilling_verlauf"));   // M10 (04.12) lot G2 : 20261204100050 le repose (hier : korpus(MIG)) ; M10-A1 (04.12) intégration 4 : 20261204200010 le repose en dernier = corps G2 + lignes « -- lot T0 » — sans elles, le corps G2 à l'octet (hier : gesetzt tel quel)
+      expect(gesetzt).toBe(korpus(lies("supabase/migrations/20261204200010_netz_zwilling_verlauf_g2_t0.sql"), "netz_zwilling_verlauf"));   // M10-A1 (04.12) : le corps posé = celui de la dernière migration qui le repose (assertion ajoutée)
       const jetzt = gesetzt.split("\n").filter((z) => !/-- lot G2/.test(z) && !z.includes("-- lot T0")).join("\n");   // M10 (04.12) lot G2 : sans ses lignes, le corps S-2 (prouvé à l'octet par netz-eskalation-1204-pglite) ; lot T0 : 20261204200000 repose ce corps + une ligne « -- lot T0 » (jugée par netz-geld-stufe1-1204-pglite) (hier : le corps posé tel quel)
       expect(jetzt).toBe(korpus(MIG, "netz_zwilling_verlauf"));
       const hier = korpus(M310, "netz_zwilling_verlauf").split("\n");

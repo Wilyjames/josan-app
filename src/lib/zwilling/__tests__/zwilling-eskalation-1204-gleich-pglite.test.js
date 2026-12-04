@@ -249,7 +249,9 @@ describe("① clé AN : le moteur sonne la chaîne ; les jumeaux (ancien ET rapi
       });
     });
     it("le corps : lot S-2 + les SEULES lignes « -- lot G2 » ; definer, search_path vide, droits d'hier ; rien n'est écrit", async () => {
-      const jetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;
+      const gesetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;
+      // M10-A1 (04.12) intégration 4 : 20261204200010 repose ce corps en dernier (corps G2 + lignes « -- lot T0 ») ; sans ces lignes, le corps de 20261204100050 À L'OCTET — les assertions d'hier jugent ce corps-là (hier : jetzt = prosrc tel quel)
+      const jetzt = gesetzt.split("\n").filter((z) => !z.includes("-- lot T0")).join("\n");
       expect(jetzt).toBe(korpus(MIG, "netz_zwilling_verlauf"));
       const ohneG2 = jetzt.split("\n").filter((z) => !/-- lot G2/.test(z)).join("\n");
       expect(md5(ohneG2)).toBe(md5(korpus(MS, "netz_zwilling_verlauf")));

@@ -162,7 +162,8 @@ describe("① AUS : hier à l'octet", () => {
     expect(g2.join("\n")).toContain("v_kette := case when v_esk then v_ketten -> (r.ablauf_id || '#' || r.nr::text) end;");
     // le verlauf : lot S-2 + les seules lignes G2
     const v = (await eins("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;
-    expect(md5(v.split("\n").filter((z) => !/-- lot G2/.test(z)).join("\n"))).toBe(md5(korpus(MS, "netz_zwilling_verlauf")));
+    expect(md5(v.split("\n").filter((z) => !/-- lot G2/.test(z) && !z.includes("-- lot T0")).join("\n"))).toBe(md5(korpus(MS, "netz_zwilling_verlauf")));   // M10-A1 (04.12) intégration 4 : 20261204200010 repose ce corps en dernier (corps G2 + lignes « -- lot T0 ») ; sans les lignes des deux lots, le corps S-2 (hier : sans « -- lot G2 » seulement)
+    expect(v.split("\n").filter((z) => !z.includes("-- lot T0")).join("\n")).toBe(korpus(MIG, "netz_zwilling_verlauf"));   // M10-A1 (04.12) : sans les lignes « -- lot T0 », le corps de 20261204100050 À L'OCTET (assertion ajoutée)
     // une seule fonction du moteur redéfinie, et le verlauf
     expect(MIG.match(/create or replace function public\.netz_(motor|zwilling)_\w+/g)).toEqual(["create or replace function public.netz_motor_ticken", "create or replace function public.netz_zwilling_verlauf"]);
   });

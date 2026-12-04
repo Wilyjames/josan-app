@@ -2626,6 +2626,9 @@
       "koerper:netz_motor_stufe(p_aktion text, p_ablauf text, p_nr integer, p_signal text, p_simulation boolean)",
       "koerper:netz_zwilling_verlauf(p_tage integer)"
     ],
+    "20261204200010": [
+      "koerper:netz_zwilling_verlauf(p_tage integer)"
+    ],
     "20261203004200": [
       "funktion:app_state_nachtrag_motiv_server()",
       "funktion:nachtrag_motiv_server_an()",
