@@ -24,7 +24,7 @@ Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df1
 | ~~wortlaut-459 (part M9)~~ | **FERMÉ** : M9 m9/rouges-base-1204 @d870ec83ea, train7 ; restent 9 selects de LnVersandSchirm chez M12 | — |
 | audit-1111/lot2-09-lohn-ohne-bank (« le changement d'heure : 540 (octobre), 420 (mars) ») | **ROUGE en UTC seul** (480 reçu, 540 attendu), vert 16/16 à Berlin ; paie (n°6) : M13 n'a rien lu ni touché | src/lib/__tests__/audit-1111/lot2-09-lohn-ohne-bank.test.js — probablement épinglage du fuseau, à décider par M9 |
 | ~~tagesbericht/zwilling-lernen-1203-aus~~ | **VERT 9/9** UTC et Berlin (M9 ba0fccd098, train11) | ~~70da93a8d6 NetzCockpit titles~~ |
-| design.schrift-einheitlich (« aucun écran ne pose une taille hors de l'échelle ») | **ROUGE UTC et Berlin** | src/modules/projekte/lnVersand/LnVersandBadge.jsx:13 `fontSize: 12` hors échelle (M12, f4b6bf5589 / 7f20c80857) — zone projekte, M13 n'a rien touché |
+| ~~design.schrift-einheitlich~~ | **VERT 9/9** UTC et Berlin (354690de8c, train12) | ~~LnVersandBadge.jsx:13 fontSize 12~~ |
 
 ## Gardes d'environnement (pas des défauts)
 parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · profils verw-c-sondes (dist avant vitest) · lauf4/banc-spielen (TZ=Berlin exigé, 165/165 à Berlin) · lauf4/banc-doublon (charge).

@@ -99,3 +99,8 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - Berlin 2 : gardes p015 seulement.
 - train11 16c6b87d81 fusionné (avance rapide, contient m13 @27407b2a4b) ; zwilling-lernen vert 9/9 UTC et Berlin (M9 ba0fccd098).
 - Berlin 3 en cours sur 16c6b87d81.
+
+## 04.12 — Berlin 3, train12
+- Berlin 3 : vert entier.
+- train12 354690de8c fusionné (avance rapide) ; design.schrift-einheitlich vert 9/9 UTC et Berlin.
+- Berlin 4 en cours sur 354690de8c.
