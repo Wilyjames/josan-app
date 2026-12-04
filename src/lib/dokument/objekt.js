@@ -75,6 +75,8 @@
 //  `DOKUMENT_REFUS` et le `text` est de l'allemand d'écran.
 // ============================================================
 
+import { lnNummerFuerKopf } from "./lnNummerKopf1204.js";   // M10-C5 pt 53 (clé ln:nummer_kopf_1204, AUS)
+
 /** Version du MODÈLE (pas du gabarit) : elle change quand la forme de l'objet
  *  change, pour qu'un document écrit par une version ancienne se reconnaisse. */
 export const DOKUMENT_MODELL_VERSION = 1;
@@ -733,18 +735,20 @@ export function dokumentFeld(dok, name) {
   const inconnu = { bekannt: false, wert: null, schicht: null, herkunft: null };
   const n = txt(name);
   if (!n || !dok || typeof dok !== "object") return inconnu;
+  // M10-C5 pt 53 (clé ln:nummer_kopf_1204, AUS = hier) : un en-tête « lnNr » vide se lit comme le numéro F/K/L/M du LN
+  const nrKopf = lnNummerFuerKopf(dok, n); const nrFeld = { bekannt: true, wert: nrKopf, schicht: null, herkunft: "lnNummer" };
   const F = dok.felder;
-  if (!F || typeof F !== "object") return inconnu;
+  if (!F || typeof F !== "object") return nrKopf ? nrFeld : inconnu;
   const f = F[n];
-  if (f == null) return inconnu;
+  if (f == null) return nrKopf ? nrFeld : inconnu;
   // Une valeur nue (le module a écrit `felder.akte = "AKTE-2026-0001"`) est
   // acceptée, mais SANS couche : elle ne vaut pas preuve, et `schicht` le dit.
   if (typeof f !== "object") {
     const v = typeof f === "string" ? f.trim() : f;
-    return v === "" || v == null ? inconnu : { bekannt: true, wert: v, schicht: null, herkunft: null };
+    return v === "" || v == null ? (nrKopf ? nrFeld : inconnu) : { bekannt: true, wert: v, schicht: null, herkunft: null };
   }
   const v = typeof f.wert === "string" ? f.wert.trim() : f.wert;
-  if (v == null || v === "") return inconnu;
+  if (v == null || v === "") return nrKopf ? nrFeld : inconnu;
   return {
     bekannt: true, wert: v,
     schicht: F2_SCHICHTEN.includes(f.schicht) ? f.schicht : null,
