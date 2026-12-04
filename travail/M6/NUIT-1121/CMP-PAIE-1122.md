@@ -1238,3 +1238,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   prod 06:11Z, --yes sur son accord) ; edge_url posée ; Vault ln_mail_schluessel = aléa né en base (aucune valeur vue) ; staging puis prod :
   ln:mail_ms_1203 et auth:einladung_ms_1203 → "an" à 06:15Z ; tic → « aufgerufen », HTTP 200 ; cmp paie IDENTIQUE avant et après.
   Invitations : tant qu'aucun einladung_absender n'est réglé, le chemin reste celui d'hier (kein_absender → supabase).
+
+## 04.12 06:38–06:48Z — POSE train6 (m3/train6-1204 @701a6532d5 = 3ae450df14 + M9 t40 injection fcdd720a77 + M9 S38 eb6738c0b0 + M12 0794501959 + M13 f48b803ef2)
+- t40 : urlaubMonatZu.js devient une feuille ; l'app pose le lecteur (main.jsx → urlaubMonatZuApp.js). Relu par M3 : même lecture
+  qu'hier, une seule entrée (index.html). Les 9 contournements IIFE de M13 sont retirés.
+- Fusion M3 : _chromium.buendeln garde les suffixes d'actifs de M13, sans le repli treeshake. Bancs : 25/35 fichiers, verts en UTC et à Berlin.
+- Staging : cmp IDENTIQUE, smoke 0/0. Prod 06:47Z : carte INCHANGÉE ; cmp 9686091ea6 et 3ae450df14 → 701a6532d5 IDENTIQUE.
+  2 lignes « info Hook ran successfully » : ce ne sont pas des erreurs.
+- BASE PROD : 701a6532d5. Concept intégral du jumeau transmis à M10 (CONCEPT-JUMEAU-COMPLET.md + CONCEPT-JUMEAU-INTEGRAL.md).
