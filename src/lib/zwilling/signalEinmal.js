@@ -338,6 +338,8 @@ export function signalEinmalAnbringen(repo, an) {
 // ============================================================
 /** La clé du lot T3-bis (client seulement). Seul « an » allume. */
 export const SIGNAL_EINMAL_KANAELE_SCHALTER = "netz:signal_einmal_kanaele_1204";
+/** Le lecteur de la carte, appelé à chaque usage : absent, en erreur, autre valeur que « an » → AUS. */
+const kanaeleAn = (an) => { try { return typeof an === "function" && an(SIGNAL_EINMAL_KANAELE_SCHALTER) === true; } catch { return false; } };
 
 // TodoEcke « Rechnung fehlt » : la clé de rechnungOffenListe (todo/logic.js) = `<semaine>|<n° de bloc>` — un identifiant ;
 // le repli `x.baustelle` (un nom de chantier) n'a pas de « | » suivi d'un numéro : refusé.
@@ -415,9 +417,7 @@ export function einmalAufgabeZu(alt, an) {
   return function aufgabeZurEntscheidung(todos, id) {
     const gestern = alt(todos, id);
     if (gestern) return gestern;
-    let ein = false;
-    try { ein = typeof an === "function" && an(SIGNAL_EINMAL_KANAELE_SCHALTER) === true; } catch { ein = false; }
-    if (!ein) return gestern;
+    if (!kanaeleAn(an)) return gestern;
     const sid = text(id);
     const regel = sid.split(":")[0];
     const kennung = kanalKennung("tagesbericht", { regel, id: sid });
@@ -433,9 +433,7 @@ export function einmalAufgabeZu(alt, an) {
  * passent telles quelles. `idVon(e)` : l'identifiant de l'entrée dans son module (défaut : e.id, sinon e.key).
  */
 export function einmalKanalMarkieren(kanal, liste, an, idVon = (e) => (e && (e.id ?? e.key ?? e.vorschlagKey)) ?? null) {
-  let ein = false;
-  try { ein = typeof an === "function" && an(SIGNAL_EINMAL_KANAELE_SCHALTER) === true; } catch { ein = false; }
-  if (!ein || !Array.isArray(liste)) return liste;
+  if (!kanaeleAn(an) || !Array.isArray(liste)) return liste;
   const platz = new Map();
   const aus = [];
   for (const e of liste) {
@@ -457,9 +455,7 @@ export function einmalKanalMarkieren(kanal, liste, an, idVon = (e) => (e && (e.i
  * ou par un autre Vorschlag repris (id commun, objet identifiant). Un Vorschlag sans identifiant (n° 76) reste.
  */
 export function einmalOhneAufgabe(vorschlaege, todos, an) {
-  let ein = false;
-  try { ein = typeof an === "function" && an(SIGNAL_EINMAL_KANAELE_SCHALTER) === true; } catch { ein = false; }
-  if (!ein || !Array.isArray(vorschlaege) || !Array.isArray(todos)) return vorschlaege;
+  if (!kanaeleAn(an) || !Array.isArray(vorschlaege) || !Array.isArray(todos)) return vorschlaege;
   const belegt = new Set();
   for (const t of todos) {
     if (!t || typeof t !== "object") continue;
