@@ -65,8 +65,12 @@ erneut und wirft 22023, sonst kein Versand. Papier-LN (`LNW-PAPIER`) nie.
    (importiert `src/modules/ln/lnNummerKern.js` von M9 — auf der Branche vorhanden).
 3. Adresse der Funktion: `update public.ln_mail_uhr set edge_url = 'https://<ref>.supabase.co/functions/v1/ln-mail' where id = 1;`
    (CHECK verlangt genau diese Form).
-4. Vault (SQL-Editor, Dienst): `select vault.create_secret('<SUPABASE_SERVICE_ROLE_KEY dieses Projekts>', 'ln_mail_schluessel');`
-   — bei Wechsel `vault.update_secret(<id>, '<neu>')`. Der Tic sendet ihn als Bearer; die Funktion vergleicht in konstanter Zeit.
+4. Vault: ein Zufallswert, der IN DER DATENBANK entsteht. **Nie** den service_role-Schlüssel eintragen. Vorher
+   `20261204001200_ln_mail_dienst.sql` posieren:
+   `select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'ln_mail_schluessel', 'OF-2 Tic (Zufall aus der DB)');`
+   — bei Wechsel `select vault.update_secret((select id from vault.secrets where name = 'ln_mail_schluessel'), encode(extensions.gen_random_bytes(32), 'hex'));`.
+   Der Tic sendet ihn als Bearer; die Edge-Funktion prüft ihn durch die Datenbank (`ln_mail_dienst_ok`, nur ja/nein).
+   Niemand liest den Wert (nie `vault.decrypted_secrets` abfragen). Vollständige Reihenfolge: `ln-mail-einrichtung-1204.md`.
 5. Edge-Secrets (schon da, nur Namen prüfen): MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET.
 6. Schalter AN: `read_from["ln:mail_ms_1203"] = "an"`. Prüfen: `select public.ln_mail_ticken();` → `url_fehlt` /
    `schluessel_fehlt` / `aufgerufen`; `select * from public.ln_mail_uhr;`.
