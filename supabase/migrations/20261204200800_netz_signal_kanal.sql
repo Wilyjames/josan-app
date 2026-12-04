@@ -34,6 +34,11 @@
 --     max_glocken_pro_lauf (10) sont comptés par elle AVANT netz_motor_ausfuehren, sur empfaenger / glocken_tag — que ce
 --     fichier écrit exactement comme hier QUEL QUE SOIT le canal. Un geste en digest ou silencieux consomme donc sa place
 --     comme une cloche : jamais plus de signalements par personne et par jour qu'hier, souvent moins de cloches.
+--   · DÉCISIONS M10 (04.12, DECISIONS-M10-1204 pts 20–23) : still / digest ne valent PAS pour les escalades vers la Leitung
+--     ou la GF (erinnern, palier ≥ 3) : elles sonnent toujours (canal glocke ; les heures calmes valent pour elles comme pour
+--     toute Glocke). L'heure de la Sammelmeldung : 7 h (Berlin) par défaut, réglable sur « * » (digest_stunde 0–23). Jours
+--     calmes : « Wochenende » (samedi et dimanche de Berlin, tout le jour), réglable sur « * », ÉTEINT par défaut ; un type qui
+--     suit les heures calmes de « * » les suit aussi, un type « keine » ou à fenêtre propre non.
 --   · Ne monte AUCUN niveau, ne déplace aucune étape, ne lit aucun classement : paie et argent restent ≤ 1 — à ce niveau le
 --     moteur n'exécute rien seul (corps d'hier : « v_stufe < 2 → vorgeschlagen »), le canal ne s'y applique donc jamais.
 --   · Mode test : rien (corps d'hier : « testmodus » rendu avant tout).
@@ -46,7 +51,7 @@
 --     des uuid de gestes et de profils, aucun nom, aucun texte. Jamais effacée (zugestellt_am / entfallen).
 --  ④ netz_signal_kanal_uhr — une ligne : le battement du passage de délivrance.
 --     Les quatre : RLS activée, aucune policy, tout révoqué (service_role seul) ; classe « system ».
---  ⑤ netz_signal_kanal_an / _leitung / _zeile / _von / _ruhe_ende / _digest_bereit / _ablegen / _zustellen / _form — internes
+--  ⑤ netz_signal_kanal_an / _leitung / _zeile / _von / _ruhe_ende / _ruhe_bis / _digest_bereit / _ablegen / _zustellen / _form — internes
 --     (service_role).
 --  ⑥ « Übernehmen » : netz_signal_kanal_anwenden(p_entwurf, p_grund, p_stand, p_ergebnis) — Leitung seule (42501), PAS
 --     D'APPLICATION SANS SIMULATION (55000, même garde que netz_reglage_anwenden / netz_signal_schwelle_anwenden : une garde
@@ -69,12 +74,16 @@ create table if not exists public.netz_signal_kanaele (
   ruhe          text not null check (ruhe in ('standard', 'keine', 'fenster')),
   ruhe_von      int check (ruhe_von between 0 and 23),
   ruhe_bis      int check (ruhe_bis between 0 and 23),
+  digest_stunde int check (digest_stunde between 0 and 23),   -- « * » seulement : l'heure de la Sammelmeldung (défaut 7)
+  wochenende    boolean,                                       -- « * » seulement : samedi et dimanche calmes (défaut non)
   version       int not null check (version >= 1),
   geaendert_am  timestamptz not null default now(),
   check ((ruhe = 'fenster') = (ruhe_von is not null and ruhe_bis is not null)),
   check ((ruhe_von is null) = (ruhe_bis is null)),
   check (ruhe_von is null or ruhe_von <> ruhe_bis),
-  check (signal <> '*' or (kanal <> 'standard' and ruhe <> 'standard'))
+  check (signal <> '*' or (kanal <> 'standard' and ruhe <> 'standard')),
+  check ((signal = '*') = (digest_stunde is not null and wochenende is not null)),
+  check (signal = '*' or (digest_stunde is null and wochenende is null))
 );
 alter table public.netz_signal_kanaele enable row level security;
 revoke all on public.netz_signal_kanaele from public, anon, authenticated, service_role;
@@ -177,7 +186,7 @@ $$;
 revoke all on function public.netz_signal_kanal_leitung() from public, anon, authenticated;
 grant execute on function public.netz_signal_kanal_leitung() to service_role;
 
--- la ligne d'un signal telle qu'écrite, ou son défaut (« * » : glocke, keine ; un type : standard, standard) ; version 0 = jamais réglé
+-- la ligne d'un signal telle qu'écrite, ou son défaut (« * » : glocke, keine, 7 h, semaine ; un type : standard, standard) ; version 0 = jamais réglé
 create or replace function public.netz_signal_kanal_zeile(p_signal text)
 returns jsonb
 language sql
@@ -186,10 +195,11 @@ security definer
 set search_path = ''
 as $$
   select coalesce(
-    (select jsonb_build_object('kanal', k.kanal, 'ruhe', k.ruhe, 'ruhe_von', k.ruhe_von, 'ruhe_bis', k.ruhe_bis, 'version', k.version)
+    (select jsonb_build_object('kanal', k.kanal, 'ruhe', k.ruhe, 'ruhe_von', k.ruhe_von, 'ruhe_bis', k.ruhe_bis, 'digest_stunde', k.digest_stunde,
+                               'wochenende', k.wochenende, 'version', k.version)
        from public.netz_signal_kanaele k where k.signal = p_signal),
-    case when p_signal = '*' then jsonb_build_object('kanal', 'glocke', 'ruhe', 'keine', 'ruhe_von', null, 'ruhe_bis', null, 'version', 0)
-         else jsonb_build_object('kanal', 'standard', 'ruhe', 'standard', 'ruhe_von', null, 'ruhe_bis', null, 'version', 0) end);
+    case when p_signal = '*' then jsonb_build_object('kanal', 'glocke', 'ruhe', 'keine', 'ruhe_von', null, 'ruhe_bis', null, 'digest_stunde', 7, 'wochenende', false, 'version', 0)
+         else jsonb_build_object('kanal', 'standard', 'ruhe', 'standard', 'ruhe_von', null, 'ruhe_bis', null, 'digest_stunde', null, 'wochenende', null, 'version', 0) end);
 $$;
 revoke all on function public.netz_signal_kanal_zeile(text) from public, anon, authenticated;
 grant execute on function public.netz_signal_kanal_zeile(text) to service_role;
@@ -236,6 +246,28 @@ $$;
 revoke all on function public.netz_signal_kanal_ruhe_ende(int, int, timestamptz) from public, anon, authenticated;
 grant execute on function public.netz_signal_kanal_ruhe_ende(int, int, timestamptz) to service_role;
 
+-- la fin du calme qui vaut pour un geste (ce que rend netz_signal_kanal_von) : samedi / dimanche de Berlin si « wochenende »
+-- (→ lundi 0 h), sinon la fenêtre ; null hors du calme
+create or replace function public.netz_signal_kanal_ruhe_bis(p_sk jsonb, p_jetzt timestamptz)
+returns timestamptz
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_lokal timestamp := p_jetzt at time zone 'Europe/Berlin';
+  v_dow int := extract(isodow from (p_jetzt at time zone 'Europe/Berlin'))::int;
+begin
+  if coalesce((p_sk ->> 'wochenende')::boolean, false) and v_dow >= 6 then
+    return (date_trunc('day', v_lokal) + make_interval(days => 8 - v_dow)) at time zone 'Europe/Berlin';
+  end if;
+  return public.netz_signal_kanal_ruhe_ende((p_sk ->> 'ruhe_von')::int, (p_sk ->> 'ruhe_bis')::int, p_jetzt);
+end;
+$$;
+revoke all on function public.netz_signal_kanal_ruhe_bis(jsonb, timestamptz) from public, anon, authenticated;
+grant execute on function public.netz_signal_kanal_ruhe_bis(jsonb, timestamptz) to service_role;
+
 -- ce qui VAUT pour un geste de ce signal : le canal (jamais « standard ») et la fenêtre (ou null, null). Lu par le moteur, clé AN seulement.
 create or replace function public.netz_signal_kanal_von(p_signal text)
 returns jsonb
@@ -250,17 +282,19 @@ declare
   v_kanal text;
   v_von int;
   v_bis int;
+  v_we boolean := false;
 begin
   v_kanal := coalesce(nullif(z ->> 'kanal', 'standard'), s ->> 'kanal', 'glocke');
   if z ->> 'ruhe' = 'fenster' then
     v_von := (z ->> 'ruhe_von')::int; v_bis := (z ->> 'ruhe_bis')::int;
   elsif z ->> 'ruhe' = 'keine' then
     null;
-  elsif s ->> 'ruhe' = 'fenster' then
-    v_von := (s ->> 'ruhe_von')::int; v_bis := (s ->> 'ruhe_bis')::int;
+  else   -- suit les heures calmes de « * » : sa fenêtre et ses jours calmes
+    if s ->> 'ruhe' = 'fenster' then v_von := (s ->> 'ruhe_von')::int; v_bis := (s ->> 'ruhe_bis')::int; end if;
+    v_we := coalesce((s ->> 'wochenende')::boolean, false);
   end if;
   if v_kanal = 'digest' and not public.netz_signal_kanal_digest_bereit() then v_kanal := 'glocke'; end if;   -- dans le doute, sonner
-  return jsonb_build_object('kanal', v_kanal, 'ruhe_von', v_von, 'ruhe_bis', v_bis);
+  return jsonb_build_object('kanal', v_kanal, 'ruhe_von', v_von, 'ruhe_bis', v_bis, 'wochenende', v_we);
 end;
 $$;
 revoke all on function public.netz_signal_kanal_von(text) from public, anon, authenticated;
@@ -374,11 +408,11 @@ begin
   end if;
   update public.netz_signal_kanal_uhr set letzter_lauf = v_jetzt where id = 1;   -- le battement : digest ne vaut que s'il est frais
   s := public.netz_signal_kanal_zeile('*');
-  if s ->> 'ruhe' = 'fenster' and public.netz_signal_kanal_ruhe_ende((s ->> 'ruhe_von')::int, (s ->> 'ruhe_bis')::int, v_jetzt) is not null then
-    return jsonb_build_object('lauf', 'ruhe');   -- heures calmes de « * » : personne n'est sonné
+  if public.netz_signal_kanal_ruhe_bis(s, v_jetzt) is not null then
+    return jsonb_build_object('lauf', 'ruhe');   -- heures (ou jours) calmes de « * » : personne n'est sonné
   end if;
-  -- à partir de 7 h (Berlin) ; ou plus tôt si une ligne attend depuis plus de 24 h (fenêtre de calme qui couvre 7 h → minuit)
-  if v_h < 7 and not exists (select 1 from public.netz_signal_kanal_zustellung z
+  -- à partir de l'heure de la Sammelmeldung (« * », 7 h par défaut, Berlin) ; ou plus tôt si une ligne attend depuis plus de 24 h
+  if v_h < coalesce((s ->> 'digest_stunde')::int, 7) and not exists (select 1 from public.netz_signal_kanal_zustellung z
                               where z.kanal = 'digest' and z.zugestellt_am is null and z.erstellt_am < v_jetzt - interval '24 hours') then
     return jsonb_build_object('lauf', 'zu_frueh');
   end if;
@@ -416,6 +450,8 @@ declare
   v_ruhe text := p_e ->> 'ruhe';
   v_von int;
   v_bis int;
+  v_ds int;
+  v_we boolean;
 begin
   if jsonb_typeof(p_e -> 'kanal') is distinct from 'string' or v_kanal not in ('standard', 'glocke', 'digest', 'still')
      or (p_signal = '*' and v_kanal = 'standard') then
@@ -436,7 +472,21 @@ begin
   elsif coalesce(jsonb_typeof(p_e -> 'ruhe_von'), 'null') <> 'null' or coalesce(jsonb_typeof(p_e -> 'ruhe_bis'), 'null') <> 'null' then
     raise exception 'Entwurf ungültig: von–bis nur mit einer Ruhezeit' using errcode = '22023';
   end if;
-  return jsonb_build_object('kanal', v_kanal, 'ruhe', v_ruhe, 'ruhe_von', v_von, 'ruhe_bis', v_bis);
+  -- « * » seulement : l'heure de la Sammelmeldung (absente = 7) et les jours calmes (absents = non) ; un type : ni l'un ni l'autre
+  if p_signal = '*' then
+    if coalesce(jsonb_typeof(p_e -> 'digest_stunde'), 'null') = 'null' then v_ds := 7;
+    elsif jsonb_typeof(p_e -> 'digest_stunde') <> 'number' or (p_e ->> 'digest_stunde')::numeric <> trunc((p_e ->> 'digest_stunde')::numeric)
+          or (p_e ->> 'digest_stunde')::numeric not between 0 and 23 then
+      raise exception 'Entwurf ungültig: Uhrzeit der Sammelmeldung in vollen Stunden (0–23)' using errcode = '22023';
+    else v_ds := (p_e ->> 'digest_stunde')::numeric::int; end if;
+    if coalesce(jsonb_typeof(p_e -> 'wochenende'), 'null') = 'null' then v_we := false;
+    elsif jsonb_typeof(p_e -> 'wochenende') <> 'boolean' then
+      raise exception 'Entwurf ungültig: Wochenende ja oder nein' using errcode = '22023';
+    else v_we := (p_e ->> 'wochenende')::boolean; end if;
+  elsif coalesce(jsonb_typeof(p_e -> 'digest_stunde'), 'null') <> 'null' or coalesce(jsonb_typeof(p_e -> 'wochenende'), 'null') <> 'null' then
+    raise exception 'Entwurf ungültig: Uhrzeit der Sammelmeldung und Wochenende nur für „alle Signale“' using errcode = '22023';
+  end if;
+  return jsonb_build_object('kanal', v_kanal, 'ruhe', v_ruhe, 'ruhe_von', v_von, 'ruhe_bis', v_bis, 'digest_stunde', v_ds, 'wochenende', v_we);
 end;
 $$;
 revoke all on function public.netz_signal_kanal_form(text, jsonb) from public, anon, authenticated;
@@ -467,7 +517,7 @@ begin
     raise exception 'Entwurf ungültig' using errcode = '22023';
   end if;
   for k in select jsonb_object_keys(p_entwurf) loop
-    if k not in ('art', 'signal', 'kanal', 'ruhe', 'ruhe_von', 'ruhe_bis') then
+    if k not in ('art', 'signal', 'kanal', 'ruhe', 'ruhe_von', 'ruhe_bis', 'digest_stunde', 'wochenende') then
       raise exception 'Entwurf ungültig: unbekanntes Feld „%“', k using errcode = '22023';
     end if;
   end loop;
@@ -504,10 +554,11 @@ begin
   select coalesce(max(version), 0) + 1 into v_version from public.netz_signal_kanal_versionen;
   insert into public.netz_signal_kanal_versionen (version, art, signal, alt, neu, ergebnis, grund, geaendert_von)
   values (v_version, 'anwenden', v_signal, v_alt, v_neu, p_ergebnis, v_grund, v_wer);
-  insert into public.netz_signal_kanaele (signal, kanal, ruhe, ruhe_von, ruhe_bis, version, geaendert_am)
-  values (v_signal, v_neu ->> 'kanal', v_neu ->> 'ruhe', (v_neu ->> 'ruhe_von')::int, (v_neu ->> 'ruhe_bis')::int, v_version, now())
+  insert into public.netz_signal_kanaele (signal, kanal, ruhe, ruhe_von, ruhe_bis, digest_stunde, wochenende, version, geaendert_am)
+  values (v_signal, v_neu ->> 'kanal', v_neu ->> 'ruhe', (v_neu ->> 'ruhe_von')::int, (v_neu ->> 'ruhe_bis')::int, (v_neu ->> 'digest_stunde')::int,
+          (v_neu ->> 'wochenende')::boolean, v_version, now())
   on conflict (signal) do update set kanal = excluded.kanal, ruhe = excluded.ruhe, ruhe_von = excluded.ruhe_von, ruhe_bis = excluded.ruhe_bis,
-    version = excluded.version, geaendert_am = excluded.geaendert_am;
+    digest_stunde = excluded.digest_stunde, wochenende = excluded.wochenende, version = excluded.version, geaendert_am = excluded.geaendert_am;
   return jsonb_build_object('version', v_version, 'signal', v_signal) || v_neu;
 end;
 $$;
@@ -554,7 +605,7 @@ begin
   values (v_version, 'zurueck', v.signal, v_jetzt - 'version', v_ziel, v.version, null, v_grund, v_wer);
   update public.netz_signal_kanaele s
      set kanal = v_ziel ->> 'kanal', ruhe = v_ziel ->> 'ruhe', ruhe_von = (v_ziel ->> 'ruhe_von')::int, ruhe_bis = (v_ziel ->> 'ruhe_bis')::int,
-         version = v_version, geaendert_am = now()
+         digest_stunde = (v_ziel ->> 'digest_stunde')::int, wochenende = (v_ziel ->> 'wochenende')::boolean, version = v_version, geaendert_am = now()
    where s.signal = v.signal;
   return jsonb_build_object('version', v_version, 'signal', v.signal) || v_ziel;
 end;
@@ -576,7 +627,7 @@ declare
 begin
   return jsonb_build_object(
     'kanaele', coalesce((select jsonb_agg(jsonb_build_object('signal', k.signal, 'kanal', k.kanal, 'ruhe', k.ruhe, 'ruhe_von', k.ruhe_von,
-                          'ruhe_bis', k.ruhe_bis, 'version', k.version) order by k.signal)
+                          'ruhe_bis', k.ruhe_bis, 'digest_stunde', k.digest_stunde, 'wochenende', k.wochenende, 'version', k.version) order by k.signal)
                  from public.netz_signal_kanaele k), '[]'::jsonb),
     'liste', coalesce((select jsonb_agg(jsonb_build_object('version', x.version, 'art', x.art, 'signal', x.signal, 'alt', x.alt, 'neu', x.neu,
                          'zurueck_auf', x.zurueck_auf, 'ergebnis', x.ergebnis, 'grund', x.grund,
@@ -585,7 +636,7 @@ begin
                          order by x.version desc)
                  from (select * from public.netz_signal_kanal_versionen order by version desc limit 50) x
                  left join public.netz_signal_kanaele k on k.signal = x.signal), '[]'::jsonb),
-    'digest', jsonb_build_object('stunde', 7, 'bereit', public.netz_signal_kanal_digest_bereit(),
+    'digest', jsonb_build_object('stunde', coalesce((public.netz_signal_kanal_zeile('*') ->> 'digest_stunde')::int, 7), 'bereit', public.netz_signal_kanal_digest_bereit(),
                 'offen', (select count(*)::int from public.netz_signal_kanal_zustellung z where z.kanal = 'digest' and z.zugestellt_am is null)),
     'grenzen', jsonb_build_object(
       'max_glocken_pro_empfaenger_tag', case when jsonb_typeof(w -> 'max_glocken_pro_empfaenger_tag') = 'number' then greatest(1, least(50, (w ->> 'max_glocken_pro_empfaenger_tag')::numeric::int)) else 3 end,
@@ -638,9 +689,9 @@ begin
   end if;
   if p_wer = 'motor' and a.aktion in ('starten', 'weitergeben', 'erinnern') and public.netz_signal_kanal_an() then   -- lot t6b : le Netz SEUL, un geste qui sonne, clé AN (AUS : rien de plus n'est lu)
     v_sk := public.netz_signal_kanal_von(a.signal);   -- lot t6b
-    v_kanal := coalesce(v_sk ->> 'kanal', 'glocke');   -- lot t6b
+    v_kanal := case when a.aktion = 'erinnern' and coalesce(a.palier, 1) >= 3 then 'glocke' else coalesce(v_sk ->> 'kanal', 'glocke') end;   -- lot t6b : une escalade vers la Leitung / la GF sonne toujours (décision M10 pt 20)
     if v_kanal = 'glocke' then   -- lot t6b : heures calmes — un geste qui SONNERAIT attend la fin de la fenêtre ; rien d'autre n'est écrit
-      v_ruhe := public.netz_signal_kanal_ruhe_ende((v_sk ->> 'ruhe_von')::int, (v_sk ->> 'ruhe_bis')::int, public.netz_perf_jetzt());   -- lot t6b
+      v_ruhe := public.netz_signal_kanal_ruhe_bis(v_sk, public.netz_perf_jetzt());   -- lot t6b : heures calmes, ou samedi / dimanche si « wochenende »
       if v_ruhe is not null then   -- lot t6b
         update public.netz_motor_aktionen x set faellig_ab = v_ruhe where x.id = a.id;   -- lot t6b
         return 'wartet';   -- lot t6b : il repasse par tout le moteur au premier passage après la fenêtre (plafonds compris)
