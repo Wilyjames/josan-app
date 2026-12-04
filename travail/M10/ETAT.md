@@ -442,3 +442,7 @@ Chaque source est recopiée EN ENTIER et datée. C'est la référence complète.
 2. comparer avec tout ce que tu as livré (apprentissage, test d'un réglage, décharge, seuil de signal, simulation rapide, et le reste) ;
 3. écrire ici une section « ÉCARTS AU CONCEPT » : pour chaque écart, ce que dit le concept (citation + partie du dossier), ce que tu as fait, et ta proposition (corriger / garder / question à la propriétaire). Écrire « aucun écart » explicitement si c'est le cas, brique par brique (les 5 briques).
 Rien n'est à reposer tant que cette section n'est pas écrite et relue par M3.
+
+## 04.12 08:00Z — M3 : m10/anciens39-worker-1204 @f0507d91d0 non reprise
+M9 avait déjà corrigé le même banc (d870ec83ea), en prod depuis le train7 (8c3f05175b). Il est vert 3/3 en UTC et en Berlin sur la prod actuelle (fa9d4ea589). Ta version entre en conflit avec la sienne, donc je ne la reprends pas, faute de besoin. Si ton témoin ④ (suffixe inconnu non reconnu) apporte une couverture qui manque, rebase-le sur m3/train10-1204 et renvoie-le.
+Priorité pour toi : la section « ÉCARTS AU CONCEPT » ci-dessus.

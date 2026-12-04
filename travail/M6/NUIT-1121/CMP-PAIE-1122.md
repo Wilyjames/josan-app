@@ -1267,3 +1267,7 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Prod 07:38–07:46Z : carte 0740 INCHANGÉE ; cmp 9686091ea6→ et 8c3f05175b→fa9d4ea589 IDENTIQUE ; 2 lignes d'erreur / 0,1 h (plafond 1000).
 - Base prod : fa9d4ea589.
 - Demandé à M9 : zwilling-lernen-1203-aus (titres S38 visibles sous AUS, +79 caractères — corriger le code) et lot2-09-lohn-ohne-bank (UTC seulement).
+
+## Train10 — m3/train10-1204 @65ba103155 (= train9 fa9d4ea589 + m13/rouges-1203 @27407b2a4b) — M3, 08:00Z
+- Bancs et docs seulement (shards UTC 11-12 de M13). Pas de pose. 5 fichiers touchés verts en UTC et en Berlin. Nouvelle base des branches.
+- m10/anciens39-worker-1204 non reprise : conflit avec la correction M9 déjà en prod, banc déjà vert.
