@@ -75,7 +75,7 @@ describe("① repliée / ouverte", () => {
     expect(attr(r, "data-fregler-geste", "zurueck").length).toBe(1);   // seule la version qui vaut
     // fermer puis rouvrir : pas de seconde lecture
     geste(r, "oeffnen").props.onClick(); r = await m.neu();
-    geste(r, "oeffnen").props.onClick(); r = await m.neu();
+    geste(r, "oeffnen").props.onClick(); await m.neu();
     expect(p.lesen).toHaveBeenCalledTimes(1);
     expect(schreiben(p)).toBe(0);
   });
@@ -125,7 +125,7 @@ describe("② Durchspielen, Übernehmen, Verwerfen, Zurücksetzen", () => {
     expect(rufe(p)).toBe(vor);
     expect(attr(r, "data-fregler-ergebnis").length).toBe(0);
     expect(feld(r, "last").props.value).toBe("");
-    await geste(r, "zurueck").props.onClick(); r = await m.neu();
+    await geste(r, "zurueck").props.onClick(); await m.neu();
     expect(p.zurueck).toHaveBeenCalledTimes(1);
     expect(p.zurueck.mock.calls[0][0]).toEqual({ version: 2, grund: "Zurückgesetzt (Version 2)" });
     expect(p.anwenden).not.toHaveBeenCalled();
@@ -158,7 +158,7 @@ describe("③ illisible, PT409, 42501", () => {
       expect(attr(r, "data-fregler-geste", "uebernehmen").length).toBe(0);
       expect(r.allesText()).toContain("Übernehmen ist nicht möglich.");
       expect(r.text(attr(r, "data-fregler-nicht-gelesen", "ergebnis")[0])).toContain("vom Netz verfolgte Schritte");
-      await geste(r, "rechnen").props.onClick(); r = await m.neu();
+      await geste(r, "rechnen").props.onClick(); await m.neu();
       expect(m.steuerungRepo.verlauf).toHaveBeenCalledTimes(2);   // non lu : relu au clic suivant
       expect(schreiben(p)).toBe(0);
       abbauen();
