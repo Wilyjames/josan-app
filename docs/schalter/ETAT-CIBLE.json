@@ -2782,6 +2782,16 @@
    "fiche": "docs/schalter/netz-geld-stufe1-1204.md",
    "migration": "20261204200000_netz_geld_stufe1.sql",
    "bemerkung": "04.12 (M10, lot T0 ; ligne écrite par M10-A3 dans le lot T14, qui part de T0 : le banc t12 l'exige — absente de la branche T0) : décision de la propriétaire « Argent ≤ niveau 1 ». AUS (clé absente) = netz_motor_stufe et netz_zwilling_verlauf d'hier à l'octet. AN = toute geste d'argent (juge geld / kunde, ou un sujet classé geld / kunde) ≤ 1, darf_3 faux ; le jumeau suit (verlauf.geld_stufe1). Inverse : refuse 55000 sous la clé ; jouer d'abord les inverses du lot T14. RESTE AUS jusqu'au GO M3 ; à allumer AVANT netz:paie_schritt_1204."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fuehrerschein_d2_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fuehrerschein-d2-1204.md",
+   "migration": "20261204201300_netz_d2_fuehrerschein.sql",
+   "bemerkung": "04.12 (M10, lot T15) : AUS (clé absente) = tagesbericht_netz_ereignisse_fuehrerschein rend [] avant toute lecture, la fonction edge n'appelle pas le groupe, le lien S103 est absent du catalogue. AN (avec les accroches d'une ligne dans netz-vorschlaege et netzVerbindungen, demandées à l'intégration) = fait Netz fuehrerschein:laeuft_ab (maId.AAAAMMJJ, J-30..J+30, carte _fz_fs_karte) → S103 → Ablauf fuehrerschein_kontrolle (niveau 1, après le « Ja » de la Leitung). Jumeau serveur de S54, qui reste au navigateur."
   }
  ]
 }

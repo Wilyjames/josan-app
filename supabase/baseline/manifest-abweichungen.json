@@ -3291,6 +3291,10 @@
       "spalte:netz_schritt_steuerung_versionen.vorher",
       "spalte:netz_schritt_steuerung_versionen.zurueck_auf",
       "tabelle:netz_schritt_steuerung_versionen"
+    ],
+    "20261204201300": [
+      "funktion:tagesbericht_netz_ereignisse_fuehrerschein()",
+      "koerper:tagesbericht_netz_ereignisse_fuehrerschein()"
     ]
   },
   "jamais": {
