@@ -231,7 +231,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
           </> : null}
           {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kette-hinweis="">{tt(h)}</p>)}
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.annahme)}</p>
-          <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+          <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={S.label}>{tt("Grund")}</span>
             <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
               onChange={(e) => setGrund(e.target.value)} data-kette-grund="" /></label>
           {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
@@ -262,7 +262,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
 // styles INLINE, les jetons du Cockpit (les mêmes que la carte du lot R).
 // M10-V5 (04.12) porte visuelle : DEUX graisses (400 / --fw-text, libellés et boutons compris), l'échelle --t-*, les jetons
 // --sp-* / --bd / --r-* / --tap (jamais de px en dur), boutons à la hauteur des champs (primaire, secondaire, discret), les
-// paliers en grille (cases et champs « nach » alignés en colonnes), la case DANS son libellé, sur la même ligne.
+// paliers en rangées à colonne fixe (cases et champs « nach » alignés en colonnes), la case DANS son libellé, sur la même ligne.
 const KNOPF = { flex: "0 0 auto", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
   fontSize: "var(--t-text)", fontWeight: "var(--fw-text)" };
 const S = Object.freeze({
@@ -273,14 +273,13 @@ const S = Object.freeze({
     border: "var(--bd-soft)", borderRadius: "var(--r-m)" },
   feldsatz: { display: "grid", gap: "0", minWidth: 0, margin: 0, padding: "var(--sp-2) var(--sp-4) var(--sp-3)", border: "var(--bd)", borderRadius: "var(--r-m)" },
   legende: { paddingInline: "var(--sp-1)" },
-  stufe: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))", alignItems: "center", gap: "0 var(--sp-3)", minWidth: 0,
-    paddingBlock: "var(--sp-1)", borderBottom: "var(--bd-soft)" },
-  haken: { display: "flex", alignItems: "center", gap: "var(--sp-3)", minHeight: "var(--tap)", minWidth: 0, cursor: "pointer" },
+  stufe: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0 var(--sp-5)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "var(--bd-soft)" },
+  haken: { display: "flex", alignItems: "center", gap: "var(--sp-3)", flex: "0 0 13rem", maxWidth: "100%", minHeight: "var(--tap)", minWidth: 0, cursor: "pointer" },
   box: { width: "var(--sp-5)", height: "var(--sp-5)", margin: 0, flex: "0 0 auto", accentColor: "var(--akzent)", cursor: "pointer" },
   palier: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.35 },
   tage: { display: "flex", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, minHeight: "var(--tap)" },
   zahl: { minHeight: "var(--tap)", width: "6em", maxWidth: "100%", boxSizing: "border-box", textAlign: "right" },
-  stufeHinweis: { gridColumn: "1 / -1", margin: 0, paddingBlockEnd: "var(--sp-1)" },
+  stufeHinweis: { flexBasis: "100%", margin: 0, paddingBlockEnd: "var(--sp-1)" },
   satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
   h4: { margin: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", color: "var(--tx-body)", lineHeight: 1.4 },
   text: { margin: 0, fontSize: "var(--t-text)", fontWeight: 400, color: "var(--tinte)", lineHeight: 1.45 },

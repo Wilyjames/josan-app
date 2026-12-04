@@ -42,6 +42,7 @@ import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragt
 // résultat en lignes régulières sur la surface du formulaire.
 const V9 = Object.freeze({
   label: { fontWeight: "var(--fw-text)" },
+  zahl: { width: "8rem", maxWidth: "100%", textAlign: "right" },
   form: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche-hoch)", color: "var(--tinte)",
     border: "var(--bd-soft)", borderRadius: "var(--r-m)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 12rem), 1fr))", alignItems: "end" },
   knopf: { justifySelf: "start", minHeight: "var(--tap)", maxWidth: "100%", gap: "var(--sp-2)", paddingInline: "var(--sp-4)", borderRadius: "var(--r-s)",
@@ -500,7 +501,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
   };
   const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={voll ? V9.label : undefined}>{tt(label)}</span>{kind}</label>;   // M10-V5 : libellé en --fw-text sous T9 AN (AUS : aucun attribut, le rendu d'hier)
   const zahlFeld = (k, min, max) => <input className="tb-feld-text" type="number" inputMode="numeric" min={min} max={max} name={`${basis}-${k}`} value={ein[k]} onChange={setze(k)} data-wasw-feld={k}
-    {...(k === "ab" ? { placeholder: tt("heute") } : {})} />;   // W-2 : « ab » vide = 0 = heute (accepté par M3), dit dans le champ
+    {...(k === "ab" ? { placeholder: tt("heute") } : {})} {...(voll ? { style: V9.zahl } : {})} />;   // M10-V5 : sous T9 AN, largeur selon le contenu (AUS : aucun attribut)   // W-2 : « ab » vide = 0 = heute (accepté par M3), dit dans le champ
   const wahl = (k, optionen) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={ein[k] || (optionen[0] || {}).id || ""} onChange={setze(k)} data-wasw-feld={k}>
       {optionen.map((o) => <option key={o.id} value={o.id}>{o.name || o.text}</option>)}
