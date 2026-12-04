@@ -1169,3 +1169,26 @@ Ordre propriétaire « allume dès que c'est prêt ». Pose : carte INCHANGÉE, 
 
 ## 03.12 ~22:32Z — M13 rouges : migration 20261203004130 (staging 22:20:36Z, prod 22:24:01Z) + front m13/rouges-1203 @35e5c3b641 (base 75379f8d45)
 netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select natifs → JosanWahl (+ fusion des refs) ; bancs TZ. Revue indépendante GO (régression ref corrigée). Voir sortie dg-m8 ci-dessus ; NOUVELLE BASE PROD = 35e5c3b641.
+
+## 04.12 01:51–02:03Z — POSE jumeau M10 (m10/zw-jumeau-1203 @e379d421f4, base 35e5c3b641)
+- Revue indépendante M3 : GO avec clés AUS. F1 (netz_reglage_schutz laisse passer extra/kunde) à corriger dans la migration S AVANT d'allumer zwilling:rejeu_reglage_1203.
+- Migration 20261203100000_netz_reglage : staging 01:51:31Z, prod 01:51:45Z (pose-sure).
+- Front staging 01:52:58Z (cmp IDENTIQUE avant/après, smoke iPhone 12 / Pixel 5 : 0 erreur, 0 débordement).
+- Front prod 01:57:32Z → 01:58:27Z. Carte read_from INCHANGÉE (1340 clés, md5 81f14a37390a).
+- cmp paie prod 9686091ea6→e379d421f4 IDENTIQUE, 35e5c3b641→e379d421f4 IDENTIQUE. 0 ligne d'erreur à +5 min.
+- NOUVELLE BASE PROD : e379d421f4. Clés zwilling:* toujours AUS.
+
+## 04.12 02:12–02:24Z — POSE M13 suite (m13/rouges-1203 @5d049364e5, base e379d421f4), front seul
+- Contenu : t44-i1 (BelegStellvertretend → klartextBreit), wortlaut-477 (clé stable des cloches tankbeleg-konto), 2 !important morts retirés, db-manifest fenêtre g6, bancs (fuseau, registre ⑤ +1 trg_13_fuelreq_beleg_teile).
+- Relu par M3 (diff src : 3 fichiers, +17/−10). Staging : cmp IDENTIQUE, smoke 0 erreur / 0 débordement.
+- Prod : carte INCHANGÉE (1340 clés, md5 81f14a37390a). cmp 9686091ea6→5d049364e5 et e379d421f4→5d049364e5 IDENTIQUE. 0 erreur à +5 min.
+- NOUVELLE BASE PROD : 5d049364e5.
+
+## 04.12 03:00–03:13Z — POSE jumeau-2 M10 (train m3/train-jumeau2-1204 @eee7b72f3d = m10/zw-jumeau-2-1204 @c4cf205c82 + prod 5d049364e5)
+- Revue indépendante M3 : GO avec clés AUS. F1-bis (repli des lettres, mots coupés, listes non allemandes, classes de table toujours lues) à corriger
+  dans 20261204100020 AVANT d'allumer zwilling:rejeu_reglage_1203.
+- Migrations 20261204100000_netz_signal_schwelle et 20261204100010_netz_reglage_schutz_2 : staging 03:00:01Z / 03:00:09Z (lancées à 02:59:54Z :
+  la minute 00 n'a pas été évitée, la pose a réussi), prod 03:02:13Z / 03:02:22Z.
+- Front staging : cmp IDENTIQUE, smoke 0/0. Front prod : carte INCHANGÉE (1340, 81f14a37390a). cmp 9686091ea6 et 5d049364e5 → eee7b72f3d IDENTIQUE.
+  0 erreur à +5 min.
+- NOUVELLE BASE PROD : eee7b72f3d. Clés zwilling:* toujours AUS.

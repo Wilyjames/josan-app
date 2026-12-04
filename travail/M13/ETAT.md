@@ -22,3 +22,33 @@ Les deux `!important` sont NÉCESSAIRES (preuve : retirés, mobil-a/p2-bureau-te
 
 Revue M3 : régression ref JosanWahl (React 19) corrigée → 35e5c3b641 (banc josanwahl-ref-1203-chromium), EN PROD 22:32Z avec la migration 20261203004130.
 POINT D'ARRÊT : 8 bancs sur 8 verts. Tête c9f177d165 (option a), à poser au train suivant. Hors liste, rouge déjà sur la base : wortlaut-474-portrait ⑥.
+
+## 04.12 — liste M9 (via M3), tête 2ef36a7860
+| banc | cause | correctif | commit |
+|---|---|---|---|
+| wortlaut-474-portrait ⑥ | garde de l'ordre des blocs ignorait le 3ᵉ appendice MOBIL-A (f0c191eabd) | fin exacte reconnue, témoins refusés | 58fec59d59 |
+| wache1-jede-tabelle | 004130 classe après la création (0480 posée) | SPAETER_KLASSIERT | 4862e1082c |
+| b3-qualis-ungelesen-garde | nachreichenZiel (C40) : spread après Array.isArray | exception écrite | c3bf86b38b |
+| n339 ⑮bis | 016386a208 : 28ᵉ porte avec statut | compte 27→28 | dd7824c020 |
+| w2-p16 ④ ×4 | bac à sable sans fehlerZaehlerSenderSetzen (016386a208) | liaison fournie | 2f2905d193 |
+| agenten-r21 A12 ×2 (UTC) | jour de l'appareil (n°252), banc sans TZ | TZ épinglé | 2ef36a7860 |
+Laissés : plan-als-bild (App.jsx, M9) ; wortlaut-477 ③ (décision M3/M9, cloches kraftstoff sans clé) ; register-v5 (ln, M9) ; vertretung-pglite (M9).
+POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 2ef36a7860.
+
+## 04.12 — db-manifest fenêtre g6
+- m13/rouges-1203 @ 8212372be8 : scripts/db-manifest.mjs reconnaît la fenêtre g6 (mois de Berlin + 7, policies identiques à event_log_2027_06) ; banc 3 cas src/__tests__/m13-g6-fenster/ vert UTC + Berlin. Lecture prod et --schreiben : M3/A.
+- Suite par tranches : en cours.
+
+## 04.12 — base prod e379d421f4
+- Fusionnée : m13/rouges-1203 @ 5d049364e5. 25 bancs M13 + m02-manifest-rekonstruktion verts UTC + Berlin. register-v5 rendu-browser seul 104/104.
+
+## 04.12 — tranche UTC 3/12
+- Corrigés (@a04682300a) : 7 bancs p099 IIFE→ES (cause 1e415d5a45, rolldown garde une 2e chunk) ; demo-welt-netz (016386a208 fehlerZaehlerFetch) ; nuit1121 ④ (29bb76fe23 cloches en fond).
+- Signalé à M3 : mobil-a/p2-bureau-telefon material (témoin sans tableau large, cause non établie).
+
+## 04.12 — tranche UTC 4/12
+- @47812a5edd : zuschlaege rouge TZ, treffpunkt-ellipse horloge 20.11, netz-echt-schutz (C) jour relatif, agenten-datumfeld (5 sites ; 2 restent en zone ln M9), ANKER-APP-A-POSER régénéré. p2-bureau-telefon témoin de banc (63b0c8a7f5, décision M3).
+- Non corrigé : garde-p015 (lanceur-sur.sh).
+
+## 04.12 — tranche UTC 5/12
+- @7191ce6664 : a2-ma-06-07 (treeshake:false), arbzg-nacht/c3/mod-1111-ratio (TZ), pr-dispo-c-14 (waMaIdEinzeln), praefixliste (2 clés NETZ). Signalé : hint-fehler-paie-chromium (App.jsx/paie).

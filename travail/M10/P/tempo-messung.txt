@@ -1,0 +1,6 @@
+[tempo] CPU×4 : Simulieren 3140 ms (du clic à l'annonce) ; tâches longues 0 (max 0 ms : aucune) ; gestes pendant le calcul 5 (délai max 17 ms) ; battement 10 ms (indicatif : les minuteries passent après les tranches) : max 91 ms (écarts > 45 ms : clic 86, calcul 59, calcul 49, calcul 55, résultat 91) ; progression vue 3 %
+[tempo] sans ralenti : Simulieren 740 ms (du clic à l'annonce) ; second (alt gardé) 307 ms
+[tempo] 390px hell : défilement horizontal 0 / 0 px ; cibles < 44 px 0 / 0 (pendant / résultat) ; après « Abbrechen » : 0 appel
+[tempo] 390px dunkel : défilement horizontal 0 / 0 px ; cibles < 44 px 0 / 0 (pendant / résultat) ; après « Abbrechen » : 0 appel
+[tempo] 1280px hell : défilement horizontal 0 / 0 px ; cibles < 44 px 0 / 0 (pendant / résultat) ; après « Abbrechen » : 0 appel
+[tempo] 1280px dunkel : défilement horizontal 0 / 0 px ; cibles < 44 px 0 / 0 (pendant / résultat) ; après « Abbrechen » : 0 appel
