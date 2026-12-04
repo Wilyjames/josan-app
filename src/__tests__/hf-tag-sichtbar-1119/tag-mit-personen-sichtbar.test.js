@@ -22,6 +22,8 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { schichtLuecken } from "../../lib/schichtVollstaendig.js";
 import { dispoHeute } from "../../lib/smart/startTag.js";
 import { doppelteAmTag } from "../../modules/einsatzsteuerung/logic.js";
+// « Heute » est le jour LOCAL de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const KEY = "planung:tag_mit_personen_sichtbar_1119";
 const MONTAG = "2026-11-08T23:00:00.000Z";   // lundi 09.11.2026, Berlin

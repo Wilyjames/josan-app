@@ -82,6 +82,24 @@ describe("MOBIL-A · P2-4 · tableaux très larges : la première colonne reste 
     it(`and360 · ${v} : après un défilement en travers, la première cellule est toujours là`, async () => {
       await groesse(p, TELEFONE.and360);
       await sicht(p, v);
+      // M13, 04.12 (décision M3) — MATERIAL n'a plus de tableau large à 360 px : sa seule enveloppe
+      // (.table-scroll.tbl-karten, MaterialVerfolgung) se replie en cartes sous 620 px, voulu depuis
+      // 04.09 (ronde responsive) / 29.09 (styles.js, écart 5 du sweep). Le témoin ne disparaît pas et
+      // aucune borne ne baisse : un tableau de BANC, nommé (data-banc="p2-4-zeuge"), plus large que
+      // l'écran, est posé dans une .table-scroll de la vraie page (la vraie feuille s'y applique) ;
+      // la sonde doit le voir, et il est retiré après. « 0 débordement de page » se mesure AVANT, sur
+      // la vue réelle.
+      if (v === "material") {
+        const ueber = await p.evaluate(() => document.scrollingElement.scrollWidth - innerWidth);
+        expect(ueber, "material (vue réelle) : la page ne déborde pas en travers").toBeLessThanOrEqual(0);
+        await p.evaluate(() => {
+          const ziel = document.querySelector("main .content") || document.querySelector("main") || document.body;
+          const box = document.createElement("div"); box.className = "table-scroll"; box.dataset.banc = "p2-4-zeuge";
+          const zeilen = [1, 2, 3].map((i) => `<tr>${Array.from({ length: 12 }, (_, k) => `<td style="min-width:110px">Z${i}·S${k + 1}</td>`).join("")}</tr>`).join("");
+          box.innerHTML = `<table class="tbl banc-zeuge-p2-4"><thead><tr>${Array.from({ length: 12 }, (_, k) => `<th>S${k + 1}</th>`).join("")}</tr></thead><tbody>${zeilen}</tbody></table>`;
+          ziel.prepend(box);
+        });
+      }
       const m = await p.evaluate(async () => {
         const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         const R = [];
@@ -102,6 +120,10 @@ describe("MOBIL-A · P2-4 · tableaux très larges : la première colonne reste 
         }
         return R;
       });
+      if (v === "material") {
+        await p.evaluate(() => document.querySelectorAll('[data-banc="p2-4-zeuge"]').forEach((e) => e.remove()));
+        expect(m.some((t) => /banc-zeuge-p2-4/.test(t.klasse)), "material : la sonde voit le tableau témoin du banc").toBe(true);
+      }
       expect(m.length, "témoin : un tableau plus large que l'écran").toBeGreaterThan(0);
       for (const t of m) {
         expect(Math.abs(t.nach - t.vorher), `${t.klasse} (${t.breite} px) : la première cellule a filé à gauche`).toBeLessThanOrEqual(2);

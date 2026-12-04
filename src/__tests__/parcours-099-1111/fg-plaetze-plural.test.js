@@ -5,8 +5,12 @@
 // Attendu : « 4 Plätze frei », « 1 Platz frei » (la maison accorde déjà ses nombres ailleurs).
 // Banc de comportement dans un vrai navigateur : l'écran empaqueté par rolldown, rendu par react-dom,
 // magasin en mémoire avec deux Fahrten du jour (4 places libres ; 1 place libre).
+// M13, 04.12 : depuis 1e415d5a45 (abschluss/repository → verwaltung/urlaubMonatZu), le graphe de
+// l'écran contient un cycle atteint par import() ; rolldown 1.1 garde alors une 2e chunk même avec
+// inlineDynamicImports / codeSplitting:false, et le format IIFE (un seul fichier) est refusé.
+// Le banc empaquette donc en ES (chunks, comme le vrai build) et les sert sous http://banc.local/.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
 import path from "node:path";
@@ -28,14 +32,15 @@ window.__start = () => { setDemo(true); const d = heuteIso(); const F = (id, pla
       define: { "process.env.NODE_ENV": JSON.stringify("production"), "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": JSON.stringify("production"), "import.meta.env.VITE_SUPABASE_URL": "undefined", "import.meta.env.VITE_SUPABASE_KEY": "undefined" },
       moduleTypes: { ".js": "jsx" },
       plugins: [{ name: "vite-suffixe", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null), resolveId: (id) => (/\?(worker|url|raw|inline)$|\.css$/.test(id) ? "\0leer:" + id.replace(/\.css$/, "_css") : null), load: (id) => (id.startsWith("\0leer:") ? "export default function Leer() {}" : null) }],
-      output: { file: path.join(dir, "b.js"), format: "iife", inlineDynamicImports: true } });
+      output: { dir: path.join(dir, "o"), format: "es", entryFileNames: "b.js" } });
+    const HTML = `<!doctype html><html><body><div id="w"></div><script type="module" src="/b.js"></script></body></html>`;
     const { chromium } = await import("playwright");
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
     await ctx.route(/^https?:\/\//, (r) => r.abort());
+    await ctx.route(/^http:\/\/banc\.local\//, (r) => { const p = new URL(r.request().url()).pathname; return p === "/" ? r.fulfill({ contentType: "text/html", body: HTML }) : r.fulfill({ path: path.join(dir, "o", p), contentType: "text/javascript" }); });
     page = await ctx.newPage(); const fe = []; page.on("pageerror", (e) => fe.push(String(e).slice(0, 200)));
-    await page.setContent(`<!doctype html><html><body><div id="w"></div></body></html>`);
-    await page.addScriptTag({ content: readFileSync(path.join(dir, "b.js"), "utf8") });
+    await page.goto("http://banc.local/"); await page.waitForFunction(() => typeof window.__start === "function", null, { timeout: 20000 });
     await page.waitForTimeout(300); if (fe.length) throw new Error("Bündel: " + fe.join(" | "));
     await page.evaluate(() => window.__start());
     await page.waitForFunction(() => document.body.innerText.includes("Fahrer b"), null, { timeout: 20000 });

@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js";   // HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -92,8 +92,8 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <textarea className="inp" rows={2} value={f.begruendung} onChange={set("begruendung")} data-feld="begruendung" /></label>
         <FeldFehler x={fehlerVon("begruendung")} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Erhalten am")}<input className="inp" type="date" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
-          <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Belegdatum")}<input className="inp" type="date" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
+          <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Erhalten am")}<DatumFeld className="inp" value={f.eingangAm} onChange={set("eingangAm")} data-feld="eingangAm" /></label>
+          <label className="lbl" style={{ flex: "1 1 140px" }}>{tt("Belegdatum")}<DatumFeld className="inp" value={f.belegDatum} onChange={set("belegDatum")} data-feld="belegDatum" /></label>
           <label className="lbl" style={{ flex: "1 1 100px" }}>{tt("Betrag €")} *<input className="inp" inputMode="decimal" value={f.belegBetrag} onChange={set("belegBetrag")} data-feld="belegBetrag" required aria-required="true" /></label>
           <label className="lbl" style={{ flex: "1 1 80px" }}>{tt("Liter")}<input className="inp" inputMode="decimal" value={f.liter} onChange={set("liter")} data-feld="liter" /></label>
         </div>
@@ -222,8 +222,8 @@ export function StellvertretendKontrolle({ zeilen: vorgegeben = null, namen = {}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Manager")}<JosanWahl className="inp" value={fl.akteur} onChange={set("akteur")} data-filter="akteur"><option value="">{tt("alle")}</option>{akteure.map((x) => <option key={x} value={x} title={x}>{kontoName(x) || tt("unbekanntes Konto") + " " + kurzId(x)}</option>)}</JosanWahl></label>
           <label className="lbl" style={{ flex: "1 1 150px" }}>{tt("Mitarbeiter")}<JosanWahl className="inp" value={fl.mitarbeiter} onChange={set("mitarbeiter")} data-filter="mitarbeiter"><option value="">{tt("alle")}</option>{mas.map((x) => <option key={x} value={x} title={x}>{maName(x) || tt("unbekannt") + " " + kurzId(x)}</option>)}</JosanWahl></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("von")}<input className="inp" type="date" value={fl.von} onChange={set("von")} data-filter="von" /></label>
-          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("bis")}<input className="inp" type="date" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
+          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("von")}<DatumFeld className="inp" value={fl.von} onChange={set("von")} data-filter="von" /></label>
+          <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("bis")}<DatumFeld className="inp" value={fl.bis} onChange={set("bis")} data-filter="bis" /></label>
           <label className="lbl" style={{ flex: "1 1 120px" }}>{tt("Abweichung")}<JosanWahl className="inp" value={fl.abweichung} onChange={set("abweichung")} data-filter="abweichung"><option value="">{tt("alle")}</option><option value="true">{tt("ja")}</option><option value="false">{tt("nein")}</option></JosanWahl></label>
         </div>
         {fehler && <div className="hint rot">{fehler}</div>}

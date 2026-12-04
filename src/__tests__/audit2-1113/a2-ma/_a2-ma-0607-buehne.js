@@ -52,7 +52,7 @@ export async function buendelnMitStubs(quelle) {
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"',
         ...Object.fromEntries(["URL", "URL_PRODUKTION", "URL_STAGING"].map((k) => ["import.meta.env.VITE_SUPABASE_" + k, JSON.stringify(FAUX_URL)])),   // adresse morte du garde banc-ohne-prod
         ...Object.fromEntries(["KEY", "ANON_KEY", "KEY_PRODUKTION", "KEY_STAGING"].map((k) => ["import.meta.env.VITE_SUPABASE_" + k, JSON.stringify(FAUX_KEY)])) } },
-      plugins: [{ name: "a2-ma-stubs", resolveId(src) { return /\?(url|raw|worker)$/.test(src) ? "\0leer:" + src : null; }, load(id) {
+      plugins: [{ name: "a2-ma-stubs", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null), resolveId(src) { return /\?(url|raw|worker)$/.test(src) ? "\0leer:" + src : null; }, load(id) {
         if (id.startsWith("\0leer:")) return { code: "export default ''", moduleType: "js" };
         const n = id.split("\\").join("/").split("?")[0];
         if (/\.css$/.test(n)) return { code: "export default ''", moduleType: "js" };
@@ -64,6 +64,13 @@ export async function buendelnMitStubs(quelle) {
         return null;
       } }],
       logLevel: "silent",
+      // M13, 04.12 : depuis 1e415d5a45 (abschluss/repository → verwaltung/urlaubMonatZu), le graphe contient un
+      // cycle atteint par import() ; avec le tree-shaking, rolldown 1.1.5 garde une 2e chunk malgré
+      // codeSplitting:false et refuse l'IIFE (mesuré : ablage.js, puis stammdatenRueckleser.js). Sans
+      // tree-shaking, tout tient en un fichier ; le code à effets est gardé dans les deux cas : même comportement.
+      // L'await de haut niveau de ma-design/seedPalette.js (monde palette, DEV seulement) devient alors visible : il est
+      // neutralisé comme dans les bancs p099 (« vite-suffixe »).
+      treeshake: false,
     });
     const { output } = await b.generate({ format: "iife", codeSplitting: false });
     return output[0].code;
