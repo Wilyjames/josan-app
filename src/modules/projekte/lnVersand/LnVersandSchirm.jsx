@@ -11,6 +11,7 @@ import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
 import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
+import { versandTextAn, versandTextFeld } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
 import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
@@ -259,6 +260,7 @@ function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
 function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   const [grund, setGrund] = useState("");
   const [antwort, setAntwort] = useState(null);
+  const [text, setText] = useState(""); const textAn = versandTextAn();   // M10-C5 D-C3-9 : texte de CET envoi (AUS : jamais rendu, jamais transmis)
   const name = (k) => (buero.find((p) => String(p.id) === String(k)) || {}).titel || k;
   const lnsVon = (vid) => d.versandLn.filter((l) => l.versand_id === vid);
   const versand = d.versand.filter((v) => scope === "*" || v.projekt_key === scope);
@@ -266,8 +268,8 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
   const verpasst = (d.verpasst || []).filter((v) => scope === "*" || v.projekt_key === scope);
   const senden = async (aktion, ziel = null) => {
     setAntwort({ laedt: true });
-    const r = await lnMailAufruf(aktion, ziel || { projekt_key: scope, grund: aktion === "erneut" ? grund : undefined });
-    setAntwort(r); if (r.ok) { setGrund(""); sag(tt("Versand ausgelöst.")); } await laden();
+    const r = await lnMailAufruf(aktion, ziel || { projekt_key: scope, grund: aktion === "erneut" ? grund : undefined, text: versandTextFeld(text, textAn) });
+    setAntwort(r); if (r.ok) { setGrund(""); if (textAn) setText(""); sag(tt("Versand ausgelöst.")); } await laden();
   };
   const bestaetigen = async (e, dokId) => {
     try {
@@ -288,6 +290,8 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
         <input className="inp lnv-haupt" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} />
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
+      {scope !== "*" && darfSenden && textAn && <label className="lnv-zeile" data-anker="ln-versand.text-dieser-versand"><span className="lbl">{tt("Text für diesen Versand (leer = Standardnachricht)")}</span>
+        <textarea className="inp lnv-haupt" rows={4} maxLength={K.TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} /></label>}
       {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
       {verpasst.length > 0 && <>
         <span className="lbl">{tt("Verpasste Termine — Versand nachholen?")}</span>
