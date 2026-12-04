@@ -71,7 +71,8 @@ describe("③ clé AN + drapeau : les vues du modèle", () => {
   const vue = (ansicht, props = {}) => rendre(modellProjekt(), { ansichtStart: ansicht, darfEntscheiden: true, drole: "chefin", ...props }, daten());
   it("seg2 standard, les vues dans l'ordre, libellés « Los <code> » ; aucun bloc de l'écran d'hier", () => {
     const html = vue(undefined);
-    expect(html).toContain('class="seg2 wide no-print"');
+    // 04.12 · PROJEKT-FORMAT-1204 (cahier M3) : les onglets de la maison (soulignés) remplacent la bande seg2 — mêmes vues, même ordre
+    expect(html).toContain('class="nm-reiter no-print" role="tablist"');
     const ids = [...html.matchAll(/data-testid="nm-ansicht-([^"]+)"/g)].map((m) => m[1]);
     expect(ids).toEqual(ORDNUNG);
     const woerter = [...html.matchAll(/data-testid="nm-ansicht-[^"]+">([^<]+)</g)].map((m) => m[1]);
