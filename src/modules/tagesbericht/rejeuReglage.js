@@ -49,6 +49,8 @@ export const REJEU_TEXT = Object.freeze({
   schon_so: "Schon so eingestellt — nichts zu ändern.",
   traeger_schutz: "Lohn oder Geld: dieser Schritt wird nicht verschoben — darüber entscheidet ein Mensch.",
   traeger_neu: "Dieser Schritt ist noch nicht eingestuft: erst einstufen, dann verschieben.",
+  // M14 (04.12) F1-quater (e) : la liste blanche du serveur (20261204100030) — un pas sans « frei » explicite (hier : —)
+  traeger_nicht_freigegeben: "Nicht freigegeben: Schritt erst unter Einstufung als frei markieren",
   // M10 (04.12) F1 (revue M3) : toute autre classe du serveur (Kunde, extra, Plan, Person, Unterschrift, Unumkehrbares) (hier : —)
   traeger_geschuetzt: "Abgelehnt: geschützter Schritt (z. B. Kunde, Rechnung, Mahnung, besonders geschützt) — er wird nicht verschoben, darüber entscheidet ein Mensch.",
   kette_lohn: "Lohn: das Netz bleibt bei diesem Schritt auf Stufe 0 (Aus), bis „alle Abläufe“ entschieden ist — Erinnerungen hier nur von Hand.",
@@ -178,7 +180,8 @@ export function aenderungAus(entwurf, verlauf) {
     // M14 (04.12) F1-bis nit 4 (revue M3) : le titre du pas aussi (indice d'affichage seulement ; le serveur juge, 20261204100020)
     if ((schutz != null && schutz !== "frei") || wort(f) || wort(s.funktion_id) || kunde(f) || kunde(s.funktion_id) || kunde(s.titel)) {
       const lohnGeld = schutz === "paie" || schutz === "geld" || wort(f) || wort(s.funktion_id);
-      return { fehler: schutz === "neu" ? REJEU_TEXT.traeger_neu : lohnGeld ? REJEU_TEXT.traeger_schutz : REJEU_TEXT.traeger_geschuetzt,
+      return { fehler: schutz === "neu" ? REJEU_TEXT.traeger_neu : schutz === "ohne_freigabe" ? REJEU_TEXT.traeger_nicht_freigegeben   // F1-quater (e)
+        : lohnGeld ? REJEU_TEXT.traeger_schutz : REJEU_TEXT.traeger_geschuetzt,
         nichtVerfuegbar: true, abgelehnt: true, schutz };
     }
     return { ...basis, wert: f, alt: s.funktion_id, schutz, eigen: true };
@@ -505,6 +508,7 @@ export function reglageFehler(r) {
   if (code === "PT409" || code === "40001") return { text: REJEU_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation|Probelauf/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: REJEU_TEXT.aus, gesperrt: true, neuLaden: false };
+  if (code === "22023" && f.includes("Schutz (ohne_freigabe)")) return { text: REJEU_TEXT.traeger_nicht_freigegeben, gesperrt: false, neuLaden: false };   // M14 F1-quater (e)
   if (code === "22023") return { text: f || REJEU_TEXT.ungueltig, gesperrt: false, neuLaden: false };
   return { text: f || REJEU_TEXT.nicht_gespeichert, gesperrt: false, neuLaden: false };
 }

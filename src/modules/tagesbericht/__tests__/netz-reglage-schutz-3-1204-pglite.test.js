@@ -84,7 +84,7 @@ const FREI = ["Material sichten", "Wagen prüfen"];
 const ablaeufe = [];   // [{ id, nr, titel }]
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261204100030_netz_reglage_schutz_4.sql"] });   // ce banc juge 100020 telle quelle ; 100030 : netz-reglage-schutz-4-1204-pglite
+  db = await weltAufbauen({ ohne: ["20261204100030_netz_reglage_schutz_4.sql", "20261204100040_netz_reglage_schutz_5.sql"] });   // ce banc juge 100020 telle quelle ; 100030 : netz-reglage-schutz-4-1204-pglite
   await netzVolumen(db, { ablaeufe: 8, tage: 7, dossiers: 20, erledigt: 40, notifications: 50 });   // les clés du réseau, la Leitung
   await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('m14_a', 'Team A', 81), ('m14_b', 'Team B', 82),
     ('m14_l', 'Løhnbüro', 83) on conflict do nothing`);
