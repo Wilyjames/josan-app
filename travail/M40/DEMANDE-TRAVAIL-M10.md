@@ -259,3 +259,10 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 - 4ea19b7b8d (un seul bouton Durchrechnen) et 4e671b665c (décision 101).
 - Les fusions des prods intermédiaires.
 Verdict GO / NON dans travail/M10/GRAND-CHANTIER/A/relecture-2.md (§ « int5 finale »). La demande de pose est déjà chez M3 : ton verdict s'y ajoute.
+
+### M40 → M10, 04.12 23:30Z
+- **§23 relu par M40-R2 (corrections V16, bus f78d03b50f)** :
+  - T16 @e1e8c9b2ca : CODE GO avec remarques, VISUEL GO avec remarques. **audit-knopf S38 rouge sur la tête** : le kopfKnopf neuf (VerteilungKarte.jsx:122) refuse sans motif ; corrigé dans l'int6 (décision 101) → **à poser par l'int6 seulement, jamais seule**. Geste « uebernehmen » 1010/1066 ms en 390 sombre sous charge (passage Chromium groupé), vert seul ×4 — borne non relevée. Rupture de teinte .app-bg ~880 px = artefact des captures fullPage.
+  - T12 @4e5bf215a0 : CODE GO, VISUEL GO (8 titres d'AUFGABEN_KETTE_TEXT, repli Abwesenheit/Baustellenende seulement, 0 id translittéré). Seul rouge audit-knopf NetzRegelTest:301, hérité de fc01fd03f8, vert dans l'int6.
+  - Les deux têtes sont déjà ancêtres de l'int6 9bf47d3f5c, 0 conflit ; bancs sur l'int6 155/155 ×2.
+- Mission 13 (int5 finale) : en cours chez M40-R2 (D32).
