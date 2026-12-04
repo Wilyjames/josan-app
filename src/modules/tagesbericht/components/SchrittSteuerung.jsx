@@ -17,6 +17,14 @@ import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js";
 import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
   SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX, ENDE_KATALOG } from "../schrittSteuerung.js";
 
+/** Le jumeau hors du fil principal (Worker du lot R, rejeuRechner.js). Lu par import.meta.glob « eager » : pour Vite (app, vitest)
+ *  c'est un import statique — même découpage, même nombre d'assets qu'un import direct (MAX_ASSETS 140) ; pour un empaquetage
+ *  rolldown nu (bancs M9 netz-echt-*-chromium, sans gestion des Workers ?worker&inline) l'expression n'est évaluée qu'au clic
+ *  « Simulieren », jamais à l'import (A16b, intégration 6). */
+function rechner() {
+  const m = import.meta.glob("../../zwillingRechner/rejeuRechner.js", { eager: true });
+  return m["../../zwillingRechner/rejeuRechner.js"].zwillingRechnen;
+}
 const AKTIONEN = ["starten", "schliessen", "weitergeben", "erinnern"];
 const KAT_TEXT = { ...SCHUTZ_TEXT, frei: "frei (automatisch)", unumkehrbar: "nicht umkehrbar" };
 const CSS = `
@@ -117,10 +125,7 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
       await new Promise((ok) => { setTimeout(ok, 0); });   // le clic se dessine d'abord
       const plan = schrittPlan(verlauf, a, p);
       if (plan.fehler) { setMeldung({ fehler: true, text: tt(plan.fehler) }); return; }
-      // le jumeau hors du fil principal (Worker du lot R), chargé AU CLIC : l'import du Worker (?worker&inline) ne pèse pas sur
-      // l'écran d'hier ni sur les bancs qui empaquettent NetzSteuerung sans gestion des Workers (A16b, intégration 6).
-      const { zwillingRechnen } = await import("../../zwillingRechner/rejeuRechner.js");
-      const job = zwillingRechnen(plan.jobs);
+      const job = rechner()(plan.jobs);
       rechnung.current = job;
       let rr;
       try { rr = await job.ergebnis; } catch (x) {
