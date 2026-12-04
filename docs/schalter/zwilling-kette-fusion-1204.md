@@ -78,4 +78,7 @@ der Datenbank, keine Inverse nötig.
 ## Bänke (UTC und Europe/Berlin)
 `src/lib/zwilling/__tests__/zwilling-kette-fusion-1204-aus.test.js` (41: md5-Paare, Gegenprobe AN),
 `zwilling-kette-fusion-1204.test.js` (10: Zeilen, einmal zählen, eine Glocke, ein Start, Prüfung, Lohn-Blackbox, Katalog 04.12,
-Richter), `src/modules/tagesbericht/__tests__/zwilling-kette-fusion-1204.test.jsx` (6: Garde, Karte, « nicht gelesen », kein Schreiben).
+Richter), `src/modules/tagesbericht/__tests__/zwilling-kette-fusion-1204.test.jsx` (6: Garde, Karte, « nicht gelesen », kein Schreiben),
+`src/modules/tagesbericht/__tests__/zwilling-kette-fusion-1204-browser.test.js` (2, Chromium, unter dem Bank-Schloss: 390/1280 ×
+hell/dunkel, zu und offen — kein Überlauf, Ziele ≥ 44 px, Kontrast AA, EINE Lesung beim Klick, keine Anfrage außer 127.0.0.1,
+keine technischen Kennungen; Kettenspeicher unlesbar → « nicht gelesen »).
