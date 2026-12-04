@@ -14,6 +14,9 @@ import { istFehler } from "../repository.js";
 import { messungRepository } from "../netzVorschlaege.js";
 import { entlastungSzenario, ENTLASTUNG_TEXT as ET, ENTLASTUNG_LISTE } from "../entlastung.js";
 import { entwurfOeffnen } from "../zwillingEntwurf.js";
+// M10 (04.12) lot T10 (clé zwilling:lernen_komplett_1204) : sous AN, le même juge que le serveur (Einstufung « frei », mots) (hier : sans)
+import { einstufungRepository } from "../netzVorschlaege.js";
+import { komplettSchalterAn, entlastungKomplett } from "../zwillingLernenKomplett.js";
 
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
@@ -34,7 +37,8 @@ const S = Object.freeze({
 
 /** @param {{ modelle?, funktionen?, laufend?: Array | null, messung?: object | null | undefined, messungRepo?: object, oeffnen?: Function }} props
  *  `messung` : celle du Cockpit (undefined = pas lue) ; `oeffnen` : bancs (sinon entwurfOeffnen). */
-export default function EntlastungKarte({ modelle = [], funktionen = [], laufend = null, messung, messungRepo = messungRepository, oeffnen = entwurfOeffnen } = {}) {
+export default function EntlastungKarte({ modelle = [], funktionen = [], laufend = null, messung, messungRepo = messungRepository, oeffnen = entwurfOeffnen,
+  einstufungRepo = einstufungRepository } = {}) {
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [antwort, setAntwort] = useState({});   // key → texte après le clic
@@ -46,7 +50,12 @@ export default function EntlastungKarte({ modelle = [], funktionen = [], laufend
       m = await Promise.resolve().then(() => messungRepo.lesen(30)).catch(() => ({ fehler: "x", code: null }));
       if (istFehler(m)) m = null;
     }
-    setErgebnis(entlastungSzenario({ modelle, funktionen, laufend, messung: m }));
+    const sz = entlastungSzenario({ modelle, funktionen, laufend, messung: m });
+    if (komplettSchalterAn()) {   // T10 : l'Einstufung lue AU CLIC (lecture seule) ; illisible → « nicht gelesen », aucun candidat (hier : sans)
+      let e = await Promise.resolve().then(() => einstufungRepo.lesen()).catch(() => null);
+      if (!e || typeof e !== "object" || istFehler(e)) e = null;
+      setErgebnis(entlastungKomplett(sz, { modelle, funktionen, einstufung: e }));
+    } else setErgebnis(sz);
     setAntwort({});
     setLaeuft(false);
   };
@@ -73,6 +82,7 @@ export default function EntlastungKarte({ modelle = [], funktionen = [], laufend
           <p className="tb-hinweis" style={S.muted}>{tt(ET.schutz)}</p>
           {!ergebnis.lastGelesen ? <p className="tb-hinweis" style={S.muted} data-entlastung-nicht-gelesen="last">{tt("Laufende Abläufe")}: {tt(ET.nicht_gelesen)}</p> : null}
           {!ergebnis.messungGelesen ? <p className="tb-hinweis" style={S.muted} data-entlastung-nicht-gelesen="messung">{tt("Messung")}: {tt(ET.nicht_gelesen)}</p> : null}
+          {ergebnis.einstufungGelesen === false ? <p className="tb-hinweis" style={S.muted} data-entlastung-nicht-gelesen="einstufung">{tt("Einstufung")}: {tt(ET.nicht_gelesen)}</p> : null}
           {liste.length ? (
             <ul style={S.raster} data-entlastung="liste">
               {liste.map((k) => (
