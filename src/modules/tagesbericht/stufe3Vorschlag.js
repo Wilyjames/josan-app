@@ -16,6 +16,8 @@ import { istProfil, istAdmin } from "../../lib/roles.js";
 import { DEMO } from "../../lib/storage.js";
 import { tagesberichtNetzAn } from "./schalter.js";
 import { fehlerAus } from "./repository.js";
+import { GLOCKE_TEXT } from "./netzVorschlaege.js";   // M40-T14F (fusion, porte visuelle) : le nom lisible d'une Glocke, déjà montré par l'écran des propositions
+import { lesbarerName } from "./netzCockpit.js";        // M40-T14F : le repli lisible commun du jumeau (jamais l'id brut)
 
 export const STUFE3_VORSCHLAG_SCHALTER = "netz:stufe3_vorschlag_1204";
 export const PAIE_SCHRITT_SCHALTER = "netz:paie_schritt_1204";
@@ -142,11 +144,19 @@ export function vorschlagLesbar(a) {
 /** Le nom lisible d'un élément (id seulement s'il n'y a pas de modèle). */
 export function elementText(art, element, modelle = []) {
   if (element == null) return ART[art] || "";
-  if (art === "signal") return `${ART.signal} ${element}`;
+  // M40-T14F (fusion T14, relecture-2 §14 : ids bruts à l'écran) : la Glocke par son nom (GLOCKE_TEXT) ; l'Ablauf par le nom de son
+  // modèle (sinon lesbarerName) ; l'étape avec son TITRE lu dans le modèle quand il y est. Un signal sans nom connu : tel quel.
+  if (art === "signal") {
+    const typ = String(element).startsWith("glocke:") ? String(element).slice(7) : null;
+    return typ && GLOCKE_TEXT[typ] ? `${ART.signal} „${GLOCKE_TEXT[typ].ereignis}“` : `${ART.signal} ${element}`;
+  }
   const [aid, nr] = String(element).split("#");
   const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === aid);
-  const name = m && typeof m.name === "string" && m.name ? m.name : aid;
-  return art === "schritt" ? `${name} · ${ART.schritt} ${nr}` : name;
+  const name = m && typeof m.name === "string" && m.name ? m.name : lesbarerName(aid);
+  if (art !== "schritt") return name;
+  const st = m && Array.isArray(m.schritte) ? m.schritte.find((x) => x && String(x.nr) === String(nr)) : null;
+  const titel = st && typeof st.titel === "string" && st.titel.trim() ? st.titel.trim() : "";
+  return `${name} · ${ART.schritt} ${nr}${titel ? `: ${titel}` : ""}`;
 }
 
 /** Le brouillon de la Steuerung qui correspond à la liste du serveur : { werte: {}, stufen: { "art|element|aktion": 3 } }. */
