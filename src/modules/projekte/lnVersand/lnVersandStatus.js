@@ -9,3 +9,6 @@ export function lnVersandStatus({ version = 1, freigegeben = false, versand = []
   if (st.includes("laeuft")) return { art: "geplant", text: "wird versendet" };
   return freigegeben ? { art: "geplant", text: "Versand geplant (nächster Termin)" } : { art: "offen", text: "Versand nach Freigabe" };
 }
+
+// Même règle que le serveur (ln_mail_lns) : un LN = vorlage « LNW-… », sauf le papier. Tout autre document : pas de badge.
+export const istVersandLn = (dok) => !!dok && /^LNW-/.test(String(dok.vorlage || "")) && dok.vorlage !== "LNW-PAPIER";

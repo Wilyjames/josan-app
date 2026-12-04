@@ -2828,6 +2828,10 @@
       "spalte:ln_nummer_journal.n",
       "spalte:ln_nummer_journal.projekt_key",
       "tabelle:ln_nummer_journal"
+    ],
+    "20261204001200": [
+      "funktion:ln_mail_dienst_ok(p_schluessel text)",
+      "koerper:ln_mail_dienst_ok(p_schluessel text)"
     ]
   },
   "jamais": {

@@ -25,7 +25,8 @@ describe("admin-accounts sous auth:einladung_ms_1203", () => {
     const teil = src.slice(src.indexOf("const MS_ZUGESTELLT"));
     expect(teil).toContain('protokoll: (code: string) => console.error("admin-accounts: ms-versand", code)');
     expect(src).not.toMatch(/action_link/);
-    expect((teil.match(/console\./g) || []).length).toBe(1);
+    expect((teil.match(/console\./g) || []).length).toBe(2);
+    expect(teil).toContain('catch { console.error("admin-accounts: ms-versand", "modul_fehlt"); return await heute(); }');
   });
   it("échec Graph (M3) : réponse claire 502, jamais de repli sur Supabase/Brevo, sur les trois chemins", () => {
     expect(src).toContain('if (invErr) { if (msFehlgeschlagen(invErr)) return msFehlerAntwort();');

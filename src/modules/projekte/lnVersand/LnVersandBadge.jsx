@@ -1,19 +1,19 @@
 // ============================================================
 //  OF-2 (M12, 03.12) — LE BADGE D'ÉTAT D'ENVOI d'un LN (composant neuf, clé ln:mail_ms_1203 ; AUS = rien rendu).
 //  « nach Freigabe » · « geplant » · « versendet · wartet auf Unterschrift Bauüberwacher » · « vollständig » · « Fehler ».
-//  Lecture seule (RLS : sonder.ln_mail_senden). À poser dans la vue du LN par son propriétaire (M9) :
+//  Lecture seule (RLS : sonder.ln_mail_senden). Posé dans DokumentAnsicht (accord M9 04.12), LN seuls (istVersandLn) :
 //    <LnVersandBadge dok={dok} freigegeben={istFreigegeben(dok)} />
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lnMailAn } from "./lnVersandDaten.js";
-import { lnVersandStatus } from "./lnVersandStatus.js";
+import { lnVersandStatus, istVersandLn } from "./lnVersandStatus.js";
 
 const KLASSE = { geplant: "lnv-neutral", versendet: "lnv-warn", vollstaendig: "lnv-ok", fehler: "lnv-err", offen: "lnv-neutral" };
 const STIL = { display: "inline-flex", alignItems: "center", minHeight: 28, padding: "2px 10px", borderRadius: 999, border: "1px solid currentColor", fontSize: 12, fontWeight: 700 };
 
 export default function LnVersandBadge({ dok, freigegeben = false }) {
-  const an = lnMailAn();
+  const an = lnMailAn() && istVersandLn(dok);
   const [zeilen, setZeilen] = useState(null);
   const id = dok && dok.id;
   useEffect(() => {
