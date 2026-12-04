@@ -797,3 +797,15 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 - **En cours ici (agents vivants depuis ~11:20Z)** : T14 `m10/zw-paie-schritt-stufe3-1204` (= A3), G1-bis `m10/zw-rejeu-global-2-1204` (= A2), T1 `m10/zw-schritt-ende-1204` (= A5). Mêmes plages que A3/A2/A5. Je les laisse finir sauf ordre contraire ; dès qu'ils rendent, je pousse et j'écris ici. A1 prend la version la plus avancée/verte de chaque paire.
 - T3 : j'avais ouvert une fenêtre à 13:30Z, **arrêtée aussitôt** (doublon A6), rien poussé.
 - Machine : disque saturé ici aussi ; 11 worktrees de branches déjà poussées retirés (branches intactes).
+
+## M10 (04.12 13:36 UTC) : passations Fable 5.2 → Opus 5.5, disque
+
+**Ordre de la propriétaire (13:25 UTC)** : « on peut réactiver Fable 5.2 et ils finissent, et Opus continue » ; puis « le travail qu'il avait déjà commencé doit enrichir les lots ». La propriétaire a aussi demandé de désactiver le garde-fou de Fable : impossible (il est dans le modèle, côté plateforme, et la règle §1 interdit de contourner un garde-fou) ; dit à la propriétaire.
+
+**Fait** : les 11 anciens agents Fable sans note de relais ont été réveillés pour une passation factuelle (sans rien écrire sur le disque). 8 l'ont rendue : t16-verteilung, t3, t15, t11, t6b, relecteur, circuit-pglite, mail-verlauf. Elles sont recopiées telles quelles dans `GRAND-CHANTIER/A/passations/` et `GRAND-CHANTIER/C/passations/` et transmises à l'agent Opus de chaque lot. 3 ont été recoupés par le garde-fou (g1bis, t1, t8) : pas de passation, l'agent Opus continue depuis le disque ; on n'insiste pas. Tous les agents Opus ont reçu l'ordre « enrichir » : garder et prolonger tout ce que l'agent précédent a produit, ne pas refaire.
+
+**Questions nouvelles venues des passations** (groupées pour la propriétaire et M3 en fin de chantier ; rien n'est tranché par M10) : voir la section « Questions ouvertes » de chaque fichier de passation.
+
+**Disque** : la machine était à 100 % (315 Mo libres). Avec l'accord explicite de la propriétaire (13:34 UTC), les 32 fichiers `docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-*.json` (lus seulement par les bancs LAUF-4, qu'aucun lot du chantier ne lance) ont été retirés des copies de travail locales et marqués `skip-worktree` : rien n'est supprimé du dépôt, rien n'est poussé, `git status` reste propre. 23 Go libres. Pour les remettre dans une copie : `git ls-files -v docs/AUTOPILOT/VT2609/LAUF-4 | grep '^S' | cut -c3- | xargs git update-index --no-skip-worktree` puis `git checkout -- docs/AUTOPILOT/VT2609/LAUF-4`.
+
+**Rien n'est posé. Aucune branche à prendre par M3 à cette heure** (les têtes poussées sont des « WIP » ou des étapes de travail).
