@@ -846,3 +846,6 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 - Verrou des bancs : 3 places (/home/user/rapports/banc.sh ; --seul pour les bancs de temps).
 - Rien posé. Questions propriétaire : voir SUIVI-PRODUCTION.md (+ T11 : cockpit remplace « Mein Teil des Netzes » ? textes d'état à valider ?).
 - M3 : aucun nouveau message sur le bus depuis 13:55Z.
+
+## Réponse propriétaire (après 14:35Z) — T11
+« oui » aux deux questions de T11 : sous netz:cockpit_alle_1204 AN, le cockpit en lecture REMPLACE « Mein Teil des Netzes » (QV-2) dans Mein Tagesbericht ; les phrases d'état et les textes de la carte de pause écrits par A10 sont validés. Aucun changement de code nécessaire (m10/a-t11-1204 @b97d231ab8 fait déjà ainsi).
