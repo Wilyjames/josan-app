@@ -158,16 +158,18 @@ export function* kettePlanSchritte(verlauf, a, antwort, { takt = 15 } = {}) {
   const von = TAG.test(txt(verlauf.von)) ? verlauf.von : tagPlus(stichtag, -28);
   const basis = { werte: werteVon(verlauf.einstellungen && verlauf.einstellungen.werte), stufen: liste(verlauf.stufen).map((z) => ({ ...z })) };
   yield;
-  const vAlt = verlaufBasis(verlauf, a.ablaufId);
+  const vBasis = verlaufBasis(verlauf, a.ablaufId);
   yield;
-  const vNeu = verlaufMitKette(vAlt, antwort, a);
+  // « avant » : les chaînes LUES (antwort), pas celles du verlauf — après un Übernehmen, le verlauf de la carte peut dater d'avant
+  const vAlt = verlaufMitKette(vBasis, antwort, { ...a, wert: a.alt });
+  const vNeu = verlaufMitKette(vBasis, antwort, a);
   yield;
   const altV = verlaufAusschnitt(vAlt, a).verlauf;
   yield;
   const neuV = verlaufAusschnitt(vNeu, a).verlauf;
   const version = verlauf.einstellungen && verlauf.einstellungen.version;
   const schluessel = typeof verlauf.stand === "string" && verlauf.stand
-    ? `ablauf:${a.ablaufId}|${verlauf.stand}|${version ?? "-"}|${stichtag}|${takt}${kettenSchluessel(verlauf, a.ablaufId)}` : null;
+    ? `ablauf:${a.ablaufId}|${verlauf.stand}|${version ?? "-"}|${stichtag}|${takt}${kettenSchluessel(vAlt, a.ablaufId)}` : null;
   return { stichtag, von, takt, a, ein: { alt: basis, neu: basis, p_werte: {}, p_stufen: [] }, ausschnitt: true, vAlt, vNeu, schluessel,
     alt: { verlauf: altV, einstellung: basis }, neu: { verlauf: neuV, einstellung: basis } };
 }

@@ -23,7 +23,7 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { STANDARD } from "../../../lib/zwilling/reglerSimulation.js";
 import { entwurfNeu, entwurfOeffnen, entwurfAktuell, _bancEntwurfZuruecksetzen } from "../zwillingEntwurf.js";
 import { ESKALATION_SCHALTER, zwillingEskalationAn, _bancKetteClientSetzen } from "../zwillingEskalation.js";
-import { ketteNormal, ketteFehler, ketteAenderung, kettenFuer, ketteWorte, KETTE_TEXT } from "../eskalationKette.js";
+import { ketteNormal, ketteFehler, ketteAenderung, kettenFuer, ketteWorte, kettePlanSchritte, KETTE_TEXT } from "../eskalationKette.js";
 import { eskalationVorschlaege, eskalationZeile, ketteAusMessung } from "../zwillingLernen.js";
 import { REJEU_TEXT } from "../rejeuReglage.js";
 import { KARTE_LR, KETTE_ENTWURF } from "./_eskalation-aus-render.js";
@@ -125,6 +125,7 @@ describe("② AN (Leitung)", () => {
     expect(entwurfAktuell()).toBe(null);
     expect(r.allesText()).toContain(`${REJEU_TEXT.uebernommen} 5.`);
     expect(p.kette.lesen).toHaveBeenCalledTimes(2);   // relue après l'écriture
+    expect(p.verlaufRepo.verlauf).toHaveBeenCalledTimes(2);   // la carte relit son verlauf (les chaînes y ont changé)
     await kGeste(r, "zuruecksetzen").props.onClick(); r = await m.neu();
     expect(p.kette.zurueck).toHaveBeenCalledTimes(1);
     expect(p.kette.zurueck.mock.calls[0][0]).toEqual({ p_version: 4, p_grund: "Zurückgesetzt (Version 4)" });
@@ -225,6 +226,16 @@ describe("④ règles pures", () => {
     expect(k(AN)).toBe(true);
     for (const w of [undefined, "aus", "AN", "true", ""]) expect(k(w === undefined ? KARTE_LR : { ...KARTE_LR, [ESKALATION_SCHALTER]: w }), String(w)).toBe(false);
     expect(k({ ...AN, "tagesbericht:netz": "aus" })).toBe(false);
+  });
+  it("« avant » = les chaînes LUES (antwort), même si le verlauf de la carte date d'avant un Übernehmen ; la clé de cache les suit", () => {
+    const alt = { ...VERLAUF, eskalation: { "baustelle_vorbereiten#1": [{ palier: "erinnerung", nach_werktagen: 9 }] } };   // périmé
+    const lesen = { ...LESEN, ketten: [{ ablauf_id: "baustelle_vorbereiten", nr: 1, kette: MESS_KETTE, version: 7 }] };
+    const a = ketteAenderung({ art: "eskalation", ablaufId: "baustelle_vorbereiten", nr: 1, wert: [{ palier: "erinnerung", nach_werktagen: 2 }] }, alt, lesen);
+    expect(a).toMatchObject({ alt: MESS_KETTE, stand: 7 });
+    const g = kettePlanSchritte(alt, a, lesen); let x = g.next(); while (!x.done) x = g.next();
+    expect(x.value.alt.verlauf.eskalation["baustelle_vorbereiten#1"]).toEqual(MESS_KETTE);
+    expect(x.value.neu.verlauf.eskalation["baustelle_vorbereiten#1"]).toEqual([{ palier: "erinnerung", nach_werktagen: 2 }]);
+    expect(x.value.schluessel).toContain(JSON.stringify(MESS_KETTE));
   });
   it("lot L sous AN : les jours depuis le retard mesuré ; Lohn / Geld : Erinnerung seule ; la ligne dit les jours", () => {
     expect(ketteAusMessung({ median_wt: 5, frist_werktage: 3 })).toEqual(MESS_KETTE);

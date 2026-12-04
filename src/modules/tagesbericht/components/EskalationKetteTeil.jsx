@@ -38,8 +38,9 @@ function zeilenAus(kette, paliers) {
 }
 
 /** @param {{ verlauf, entwurf?, modelle?, funktionen?, artWahl?, repo?, start?, onVerwerfen? }} props
- *  `entwurf` : le brouillon (ablaufId, nr, wert, quelle, beleg) ; `start` (bancs) : la réponse de lecture — aucune lecture. */
-export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle = [], funktionen = [], artWahl = null, repo = ketteRepository, start = null, onVerwerfen = null } = {}) {
+ *  `entwurf` : le brouillon (ablaufId, nr, wert, quelle, beleg) ; `start` (bancs) : la réponse de lecture — aucune lecture ;
+ *  `onGeschrieben` : après Übernehmen / Zurücksetzen, la carte relit son verlauf (les chaînes y ont changé). */
+export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle = [], funktionen = [], artWahl = null, repo = ketteRepository, start = null, onVerwerfen = null, onGeschrieben = null } = {}) {
   const basis = useId();
   const werte = werteVon(verlauf && verlauf.einstellungen && verlauf.einstellungen.werte);
   const [antwort, setAntwort] = useState(() => (start ? start : undefined));   // undefined : pas lu ; null : nicht gelesen
@@ -126,6 +127,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
   const fertig = async (text) => {
     entwurfLeeren(); setSim(null); setGrund("");
     await laden();
+    if (typeof onGeschrieben === "function") { try { await onGeschrieben(); } catch { /* la carte relit son verlauf ; un échec y montre « nicht gelesen » */ } }
     setMeldung({ fehler: false, text });
   };
   // ÜBERNEHMEN : le seul geste qui écrit
