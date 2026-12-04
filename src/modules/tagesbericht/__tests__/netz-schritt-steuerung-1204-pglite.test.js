@@ -127,7 +127,7 @@ describe("③ Reihenfolge", () => {
     const r = await pruefen("chefin", ORD);
     expect(r.erlaubt, J(r)).toBe(true);
     expect(r.stand).toBe(1);
-    expect(Object.keys(r.jetzt).sort()).toEqual(["schritt:ord_frei#1", "schritt:ord_frei#2", "schritt:ord_frei#3"]);
+    expect(Object.keys(r.jetzt).sort()).toEqual(["ablauf:ord_frei", "schritt:ord_frei#1", "schritt:ord_frei#2", "schritt:ord_frei#3"]);
     expect(r.dann["schritt:ord_frei#1"].schutz).not.toBeNull();   // échangé : empreinte périmée, plus « frei »
     expect(await stand()).toEqual(vor);
   });
@@ -145,7 +145,7 @@ describe("③ Reihenfolge", () => {
     expect(await anwenden("chefin", { art: "ordnung", ablauf_id: "eingang_post", nr: 1, wert: 3 }, 1)).toMatch(/^22023 Schutz \(/);
     const lohn = await eins("select id, version from public.tagesbericht_ablaeufe where id like 'lohn%' and jsonb_array_length(schritte) >= 2 order by id limit 1");
     if (lohn) expect(await anwenden("chefin", { art: "ordnung", ablauf_id: lohn.id, nr: 1, wert: 2 }, lohn.version)).toMatch(/^22023 /);
-    await q("insert into public.netz_motor_stufen (art, element, aktion, stufe, grund) values ('schritt', 'ord_zwei#2', 'erinnern', 1, 'Banc t8')");
+    await q("insert into public.netz_motor_stufen (art, element, aktion, stufe, grund) values ('schritt', 'ord_zwei#3', 'erinnern', 1, 'Banc t8')");
     expect(await anwenden("chefin", { art: "ordnung", ablauf_id: "ord_zwei", nr: 1, wert: 3 }, 1)).toMatch(/^22023 Ein Schritt dieser Plätze hat eine eigene Stufe/);
     await q(`update public.netz_motor_einstellungen set werte = werte || '{"schritt_ende": {"ord_zwei#1": {"quelle": "glocke:muster", "wenn": "da"}}}'::jsonb where id = 1`);
     expect(await anwenden("chefin", { art: "ordnung", ablauf_id: "ord_zwei", nr: 1, wert: 2 }, 1)).toMatch(/^22023 Ein Schritt dieser Plätze hat eine Endbedingung/);
@@ -242,7 +242,7 @@ describe("⑤ inverse et fichier", () => {
     expect(f.length).toBe(14);
     for (const x of f) {
       expect(x.prosecdef, x.proname).toBe(true);
-      expect(J(x.proconfig), x.proname).toMatch(/search_path=""/);
+      expect(x.proconfig, x.proname).toEqual(['search_path=""']);
       expect(x.acl, x.proname).not.toMatch(/anon=X/);
     }
     const offen = f.filter((x) => /authenticated=X/.test(x.acl)).map((x) => x.proname).sort();
