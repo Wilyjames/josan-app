@@ -32,7 +32,10 @@ async function sb() {
 }
 const pruefen = ({ data, error }) => { if (error) throw error; return data; };
 
+let LADEN_ERSATZ = null;   // banc navigateur seulement (scène projekt-format) : null en production
+export function lnMailLadenErsetzen(fn) { LADEN_ERSATZ = typeof fn === "function" ? fn : null; }
 export async function lnMailLaden() {
+  if (LADEN_ERSATZ) return LADEN_ERSATZ();
   const s = await sb();
   const [absender, einstellungen, versand, versandLn, eingang, verlauf, perioden] = await Promise.all([
     s.from("ln_mail_absender").select("id,adresse,testmail_status,testmail_am,testmail_fehler,abwesend,aktiv").order("adresse"),

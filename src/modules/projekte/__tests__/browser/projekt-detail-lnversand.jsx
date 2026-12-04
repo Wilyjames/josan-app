@@ -1,0 +1,51 @@
+/* eslint-disable react-refresh/only-export-components -- scène de banc, jamais servie en HMR */
+// ============================================================
+//  M12 (04.12) HOTFIX PROJEKT-FORMAT · scène du banc navigateur : le détail d'un projet (en-tête chiffré, « Machbarkeit
+//  prüfen », « LN-Modus »), dans le cadre de App (.shell, bande du Ressort), feuilles RÉELLES (styles.js), mode démo (aucun réseau).
+//  DONNÉES INVENTÉES (« Projekt Muster », aucun client réel). ?theme=dark · ?budget=0 (Kein Budget gesetzt).
+//  CARTE DES CLÉS DE PROD (règle M3, 04.12 13:17Z) : ui:entete_modell_1123, ui:entete_alle_1123, ln:struktur_1203, ui:zentrale_kopf à « an »
+//  — Projekte passe par la bande du Ressort (ZentraleBand, montée comme App) : aucun header.mod-kopf ni anneau.
+//  LN-Versand : clés forcées AN ici ; les tables ln_mail_* viennent de lnVersandFixtur.json (lnMailLadenErsetzen), aucun réseau.
+// ============================================================
+import { createRoot } from "react-dom/client";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { css } from "../../../../styles.js";
+import { setDemo } from "../../../../lib/storage.js";
+import { queryClient } from "../../../../data/queryClient.js";
+import { PROJEKTE_QK } from "../../repository.js";
+import { lnProjektBueroSetzen } from "../../../ln/projektBuero.js";
+import { lnMailSetzen, lnMailLadenErsetzen } from "../../lnVersand/lnVersandDaten.js";
+import FIX from "./lnVersandFixtur.json";
+import { _readFromFuerBank } from "../../../../data/backendFlag.js";
+import ProjekteBereich from "../../components/ProjekteBereich.jsx";
+import ZentraleBand from "../../../gemeinsam/ZentraleBand.jsx";
+import { schriftAnwenden } from "../../../../lib/ui-schrift.js";   // comme applyUi de App : jetons --fs-* au réglage standard (100 %, marche Telefon en 390)
+const NAV = [["PROJEKTMANAGEMENT", [["projekte", "Projekte & Nachträge", null]]]];   // l'entrée de App (NAVG) pour la vue
+
+setDemo(true);
+lnProjektBueroSetzen(true); lnMailSetzen(true);
+lnMailLadenErsetzen(new URLSearchParams(location.search).get("fehler") === "1"
+  ? async () => { throw Object.assign(new Error("JWT expired"), { code: "PGRST301" }); }   // ?fehler=1 : le chargement échoue (boîte d'erreur, revue M3 #23)
+  : async () => ({ absender: FIX.ln_mail_absender, einstellungen: FIX.ln_mail_einstellungen, versand: FIX.ln_mail_versand,
+  versandLn: FIX.ln_mail_versand_ln, eingang: FIX.ln_mail_eingang, verlauf: FIX.ln_mail_einstellungen_verlauf, verpasst: FIX.ln_mail_termin_lauf }));
+_readFromFuerBank({ "ln:mail_ms_1203": "an", "ln:projekt_buero_1203": "an", "auth:einladung_ms_1203": "an",
+  "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an", "ln:struktur_1203": "an", "ui:zentrale_kopf": "an" });
+const q = new URLSearchParams(location.search);
+if (q.get("theme") === "system") delete document.documentElement.dataset.theme;   // ?theme=system : le thème suit prefers-color-scheme (revue train16 R3)
+else document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";
+document.documentElement.dataset.fs = "norm"; schriftAnwenden(document.documentElement, {});
+const ohneBudget = q.get("budget") === "0";
+const P = { id: "p-muster", titel: "Projekt Muster", kunde: "Musterkunde", pnr: "P-0001", anrs: ["A-1001", "A-1002"], ln_modus: "infrago_buero", ort: "Kaiserlei",
+  budget: ohneBudget ? {} : { gesamt: 25000 }, baustellen: [], zeitraum: { von: "2026-12-01", bis: "2027-03-31" } };
+queryClient.setQueryDefaults(PROJEKTE_QK, { staleTime: Infinity });
+queryClient.setQueryData(PROJEKTE_QK, { projekte: [P], nachtraege: [], kataloge: {} });
+
+function Buehne() {
+  return (
+    <div className="shell"><aside className="side no-print" aria-hidden="true" /><main className="main"><div className="content">{/* le cadre de App : .shell > aside.side > main.main > .content */}
+      <QueryClientProvider client={queryClient}><ZentraleBand view="projekte" nav={NAV} go={() => {}} /><ProjekteBereich data={{ weeks: [] }} drole="master" akteur="" toast={() => {}} /></QueryClientProvider>
+    </div></main></div>
+  );
+}
+const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+createRoot(document.getElementById("root")).render(<Buehne />);
