@@ -32,6 +32,9 @@ beforeAll(async () => {
   await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe)
     select 'signal', 'glocke:glocke_typ_' || g, 'starten', 3 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 3 on conflict do nothing`);   // niveau 3 : le départ est exécuté dans le même passage
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "stufe_max": 3}'::jsonb where id = 1`);
+  // un premier passage, VALIDÉ : il crée les départs (niveau 3) et les rappels ; ils sont rendus échus — le passage du banc les exécute
+  await q("select public.netz_motor_ticken()");
+  await q("update public.netz_motor_aktionen set faellig_ab = now() - interval '1 minute' where zustand = 'wartet' and aktion in ('starten', 'weitergeben', 'erinnern')");
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });
 

@@ -122,6 +122,9 @@ beforeAll(async () => {
   await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe)
     select 'signal', 'glocke:glocke_typ_' || g, 'starten', 3 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 3 on conflict do nothing`);   // niveau 3 : le départ est exécuté dans le même passage
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "stufe_max": 3}'::jsonb where id = 1`);
+  // un premier passage, VALIDÉ : il crée les départs (niveau 3) et les rappels ; ils sont rendus échus — le passage du banc les exécute
+  await q("select public.netz_motor_ticken()");
+  await q("update public.netz_motor_aktionen set faellig_ab = now() - interval '1 minute' where zustand = 'wartet' and aktion in ('starten', 'weitergeben', 'erinnern')");
   notiere(`[kanal] volume ${J(vol)}`);
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });
@@ -267,7 +270,7 @@ describe("② AN : le canal et les heures calmes — rien d'autre", () => {
     const mitSignal = (z) => z.sonnt.length;
     expect(mitSignal(keine.z)).toBeGreaterThan(0);
   }, 1_800_000);
-  it("le Ja de la Leitung (p_wer ≠ motor) sonne toujours, même sous still « * » et en heures calmes", async () => {
+  it("le Ja de la Leitung (p_wer = son uuid, ≠ motor) sonne toujours, même sous still « * » et en heures calmes", async () => {
     await imTx(async () => {
       await schalter({ [CLE]: "an" });
       const f = await fenster();
@@ -277,7 +280,7 @@ describe("② AN : le canal et les heures calmes — rien d'autre", () => {
       expect(kand.length).toBeGreaterThan(0);
       let geklingelt = 0;
       for (const k of kand) {
-        const r = (await eins("select public.netz_motor_ausfuehren($1, 'leitung') r", [k.id])).r;
+        const r = (await eins("select public.netz_motor_ausfuehren($1, $2) r", [k.id, KONTEN.chefin.sub])).r;   // le Ja : p_wer = l'uuid de la Leitung
         if (r === "ausgefuehrt") geklingelt += (await eins("select count(*)::int n from public.notifications where quelle_id = 'netz:motor:' || $1::text", [k.id])).n;
         expect((await eins("select count(*)::int n from public.netz_signal_kanal_zustellung where aktion_id = $1", [k.id])).n).toBe(0);
       }
