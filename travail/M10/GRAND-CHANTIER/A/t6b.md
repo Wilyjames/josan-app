@@ -108,3 +108,31 @@ Captures refaites : `travail/M10/captures-visuel-1204/t6b/{390px,1280px}-{hell,d
 1. **Signaux sans source de libellé** : `frist:*` et `ereignis:*`. Par `lesbarerName`, cela donne « Tuev Faellig » ou « Beleg Eingang » (sans umlaut, majuscule à chaque mot). `netzVorschlaege.js` a une table `EREIGNIS_TEXT` (faits D2), non exportée et hors de ma mission. Faut-il l'exporter et la prendre en second, avant `lesbarerName` ?
 2. **Libellés en double** : deux signaux de sortes différentes avec le même type (`frist:x` et `ereignis:x`) auraient le même libellé dans la liste. Le cas n'est pas rencontré. Je n'ai rien inventé pour les distinguer (préfixe de sorte ?).
 3. **Nit de R2 §19, hors passe** : la phrase « Erinnerungen an die Leitung … läuten immer » (texte métier, `KANAL_TEXT.annahme`) n'est pas touchée : un texte métier ne change pas dans cette passe. Il faudrait ajouter « nach der Ruhezeit ». À trancher par M10/M3. Même remarque pour `KANAL_TEXT.typ`, qui cite un id en exemple (message d'erreur rare).
+
+### Suite D33 (M40, 05.12) : EREIGNIS_TEXT en 2e source (M40-V6B, 23:55Z)
+**Tête finale `m10/a-t6b-1204` @1002e19c24** (après 5c42bad210 : ba275ea8e9, 53787c88ea, 1002e19c24 ; les commits sont séparés). Refusion dans l'int6, essai `merge-tree` : **sans conflit**.
+- Conditions de D33 tenues :
+  - `netzVorschlaege.js` est un fichier de l'équipe A (Cockpit/jumeau ; aucune exclusivité d'un autre poste ; dernier commit M10 G3) ;
+  - changement limité à **une ligne `export { EREIGNIS_TEXT };`** ; la déclaration et la table sont à l'octet de la base ;
+  - aucun comportement AUS changé.
+  Premier essai (ba275ea8e9 : `export const` sur la ligne même) : **conflit** dans l'int6, qui modifie la ligne voisine (adac/material). Je l'ai remplacé en 53787c88ea par un `export { … }` placé loin de toute ligne touchée par l'int6.
+- Ordre des libellés : `GLOCKE_TEXT` → `EREIGNIS_TEXT` (sorte `ereignis`, clé `<groupe>:<fait>` comme `vorschlagText`) → `lesbarerName` → D9.
+- **Note** : `frist:` n'est pas une sorte du catalogue (`drahtVorschlaege.js` : glocke, ereignis, kalender, schritt, ende). Le signal `frist:tuev_faellig` de la scène était inventé. Le vrai signal est `ereignis:fuhrpark:tuev_faellig` (scène corrigée) : il donne « HU/TÜV fällig ».
+- Bancs :
+  - carte : +1 test (« HU/TÜV fällig », « Rechnung storniert », repli « Rechnung Eingang », jamais « Tuev Faellig » ni `ereignis:`) ;
+  - Chromium : la liste « Signal » doit contenir « HU/TÜV fällig » et jamais « Tuev Faellig » ;
+  - nouvelle capture de la liste ouverte.
+- Scène : `html,body{font-family:var(--jf)}` comme `index.html`. La feuille de JosanWahl se pose dans `body` (portail) ; sans cette règle, la scène seule la montrait avec une police à empattements, ce qui n'arrive pas dans l'app.
+- Q2 notée dans la fiche `docs/schalter/netz-signal-kanal-1204.md` (§ Signalnamen). Q3 non touchée (texte métier, transmis à M10/M3).
+
+| banc (tête 1002e19c24 ; sources identiques à 53787c88ea hors fiche) | UTC | Berlin |
+|---|---|---|
+| 27 fichiers qui importent netzVorschlaege + audit-knopf + pur + **AUS md5** | 264/264 | 264/264 |
+| karte | 9/9 | 9/9 |
+| Chromium (+ capture de la liste) | 1/1 | 1/1 |
+eslint 0, build 140. AUS md5 identique (empreintes de la base).
+
+| Vue touchée | Avant | Après | Capture |
+|---|---|---|---|
+| liste « Signal » ouverte (seule vue dont le texte change) | `ereignis:fuhrpark:tuev_faellig` (D9 au mieux : « Fuhrpark Tuev Faellig ») | « HU/TÜV fällig » ; à côté « AU-Bescheinigung eingegangen » (GLOCKE_TEXT), « Beleg Eingang » (lesbarerName, sans source) | 390px-{hell,dunkel}-signal-liste, 1280px-{hell,dunkel}-signal-liste (neuves) |
+Les 12 autres captures ne changent pas (aucun texte de signal visible hors de la liste et des versions ; l'écart de quelques pixels des captures « simuliert » relevé par `cmp` vient du rendu, rien de visible). Elles ne sont pas remplacées.
