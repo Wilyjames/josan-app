@@ -751,3 +751,60 @@ reste **AUS** tant que : ① les accroches de S104 à S108 et leur porte visuell
 sur la lecture des noms du plan (S57/S90) ni sur le Stamm (S57/S90/S15).
 
 **Porte visuelle : sans objet** (aucun écran dans le lot). Elle viendra avec les accroches.
+
+## §23 — Corrections M40-V16 : T16 porte visuelle @e1e8c9b2ca et T12 libellés (décision 95) @4e5bf215a0 (D31)
+
+### Grille commune
+- **Deltas** : T16 d3f78dd6e8..e1e8c9b2ca (4 commits `M40-V16`), T12 fc01fd03f8..4e5bf215a0 (3 commits `M40-V16`). **0 attribution**, 0 migration, 0 inverse,
+  0 écriture client, 0 intouchable, 0 lookbehind, aucun secret ni nom de personne (balayage `scan.sh`). Présentation et libellés seulement.
+- **AUS à l'octet** : aucun fichier AUS touché (fixtures `zwilling-verteilung-1204-aus.json`, `zwilling-kette-fusion-1204-aus.json`, `_verteilung-aus-faelle.js` et
+  les deux bancs AUS ont le **même blob** avant et après chaque delta). Les md5 viennent de la base prod ecb654f141 ; le banc AUS de T16 contient déjà sa
+  contre-épreuve AN (≠ sous AN, = une fois la carte retirée). Bancs AUS verts sur les deux têtes, UTC et Berlin.
+- **Fusion dans l'int6 actuelle (9bf47d3f5c)** : les deux têtes y sont **déjà ancêtres** (refusions eff9abe0ff pour T12 et 0a3ab6e2d4 pour T16) ; `merge-tree`
+  propre, **0 conflit**. Fichiers du delta identiques dans l'int6, sauf : `VerteilungKarte.jsx` (+4/−4, **décision 101** : `title` de motif sur `kopfKnopf`) et
+  `KetteFusionKarte.jsx` (carte premium de V5 ; `ketteName` conservé, l. 15 et 92).
+
+### (a) T16 — porte visuelle
+- **Sources des libellés (D9)** : `zwillingVerteilung.js` : nom du Stamm (`funktionen[].name`, vide ignoré), puis `ablauf_name` du serveur, puis `modelle[].name`
+  déjà lus, et seulement en dernier `lesbarerName` (le repli commun du jumeau) ; Abteilung par `DROLE_LABEL` de `roles.js` (**import en lecture**, fichier non
+  modifié) ; « Ausnahme sicherungsplan#2 » → « <nom de l'Ablauf> · Schritt 2 » par regex sans lookbehind. **Aucun texte métier inventé** ; les textes du lot
+  (« Bleibt, wo es ist: … ») inchangés. Décision 71 rendue par le serveur de l'int6 (201980), simulée dans la scène `?int6=1` : rien côté client.
+- **Carte** : icônes `LinienIcon` aria-hidden, 3 variantes de bouton, lignes au lieu de cartes à croissant, `.pa2-chip` en `--fw-text`, aucun calcul ni droit touché.
+- **Remarque T16-1 (régression du delta, corrigée dans l'int6)** : sur la tête e1e8c9b2ca, `audit-knopf-ohne-grund` (S38) est **rouge** sur
+  `VerteilungKarte.jsx:122` : le `kopfKnopf` neuf de V16 refuse (`!wahl.length`, `!sim.anzahl`) sans motif. Vert sur d3f78dd6e8 → introduit par V16 ;
+  **corrigé dans l'int6 par la décision 101** (21c94d9e6c). Ne pas reposer la tête de lot seule.
+- **Remarque T16-2 (mesure)** : `zwilling-verteilung-1204-browser` (« gestes < 1 s ») a rougi sur l'int6 dans un passage groupé de 4 fichiers Chromium :
+  « 390px-dunkel: uebernehmen 1010 ms » (UTC) / 1066 ms (Berlin). Rejoué seul : **4/4 vert** (2 × UTC + 2 × Berlin) sur l'int6, vert sur la tête. Charge, pas
+  le code ; marge mince — **aucune borne à relever**, à signaler à A16c.
+- **Remarque T16-3** : le repli `lesbarerName` reste une translitération possible (« Fuehrerschein … ») pour un id absent du Stamm et des modèles. La scène
+  couvre 100 % (le banc visuel vérifie « 0 nom translittéré ») ; en prod, cela dépend de la complétude du Stamm, comme pour entlastung.js / qvLesen.js.
+- **Captures regardées** (`captures-visuel-1204/T16/`, 40 PNG + protocoles 172 → 0) : liste-offen APRÈS 1280 sombre, liste APRÈS 390 clair. Réelles sous `.app-bg`,
+  libellés lisibles (« Fahrzeug: Anmeldung, TÜV, Wartung, Versicherung », « Abteilung Projektmanager », « Ausnahme Sicherungsplan: … · Schritt 2 »), cadenas sur
+  les 3 étapes de paie et les 2 Vier-Augen, 0 débordement en 390. Seul défaut vu : une **rupture de teinte du fond** à environ une hauteur d'écran (≈ 880 px)
+  dans la capture pleine page sombre 1280 — effet du fond fixe de `.app-bg` en capture `fullPage`, pas de la carte (le même trait existe sur T12 ci-dessous).
+- **Bancs** (UTC et Berlin, `--maxWorkers=1`, flock) : tête e1e8c9b2ca — aus + karte + 5 gardes (hf-ios ×2, audit-knopf, design.klassen-existieren,
+  kein-backtick) **84/85 ×2** (le rouge = T16-1) ; Chromium (browser + visuel) **2/2 ×2**. Build **140**, eslint 0 (4 fichiers).
+
+**Verdict T16 : code GO avec remarques** (T16-1 corrigée dans l'int6 ; poser par l'int6 seulement) — **visuel GO avec remarques** (T16-2, T16-3).
+
+### (b) T12 — libellés de la décision 95
+- `ketteName(code)` (zwillingKetteFusion.js) : le titre que l'app montre déjà (`AUFGABEN_KETTE_TEXT[code].titel`), repli `lesbarerName`. Les 8 titres existent
+  dans le catalogue (« TÜV-Erneuerung », « Führerschein-Erneuerung », « Ersatz für die betroffenen Schichten », « Audit-Probe als Kette », « Neue Baustelle aus
+  dem Auftrag », « Aufnahme einer Person », « Erneuerung eines Nachweises », « Material zurück oder Ersatz ») ; **rien d'inventé**. Repli seulement pour
+  `abwesenheit` et `baustellenende` → « Abwesenheit », « Baustellenende » (mots allemands justes, pas de translitération).
+- Scène : noms E1 (fixture staging lecture seule) au lieu des ids ; repli `m.id`. Attentes AN : « Neuer Auftrag » → « Neue Baustelle aus dem Auftrag », même
+  `toContain` (principe 65/79) ; garde Chromium ajoutée `not.toContain` « Tuev », « Fuehrerschein », « Material Qr », « Rueckgabe », « Ersatz Schichten »,
+  « Audit Probe ». **Aucun id translittéré restant** dans la capture APRÈS.
+- **Captures regardées** : `T12/ids-fusion-ergebnis-nachher-1280-dunkel.png` (prise sur la fusion int6 + T12 : carte de V5 + libellés) — « Kette führt aus :
+  TÜV-Erneuerung, Ersatz für die betroffenen Schichten », « Führerschein-Erneuerung, … », « Neue Baustelle aus dem Auftrag », « Aufnahme einer Person » ;
+  même rupture de teinte de fond vers 880 px (voir T16).
+- **Remarque T12-1 (héritée)** : `audit-knopf-ohne-grund` rouge sur la tête 4e5bf215a0 : `NetzRegelTest.jsx:301`, **identique sur la base fc01fd03f8**, non touché
+  par le delta ; vert dans l'int6 (le bouton y a son `title`).
+- **Bancs** (UTC et Berlin, flock) : tête 4e5bf215a0 — aus + pur + carte + 5 gardes **134/135 ×2** (le rouge = T12-1) ; Chromium de la carte **2/2 ×2**.
+  Build **140**, eslint 0 (3 fichiers).
+
+**Verdict T12 : code GO** (rouge hérité seulement) — **visuel GO**.
+
+### Sur l'int6 9bf47d3f5c (état réellement posé)
+Bancs AUS + lot T12 + lot T16 + `netz-verteilung-1204-pglite` + 5 gardes : **155/155 ×2** (audit-knopf vert). Chromium (kette-fusion, verteilung browser + visuel,
+`visuel-6-browser`) : **7/8 ×2** en passage groupé, le rouge = T16-2 ; rejoué seul vert ×4.
