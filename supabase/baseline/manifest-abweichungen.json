@@ -3036,6 +3036,9 @@
       "koerper:netz_eskalation_garde(p_ablauf text, p_nr integer, p_kette jsonb)",
       "koerper:netz_eskalation_ketten()"
     ],
+    "20261204201910": [
+      "koerper:netz_eskalation_ketten()"
+    ],
     "20261204201100": [
       "funktion:netz_cockpit_alle_an()",
       "funktion:netz_cockpit_teil()",

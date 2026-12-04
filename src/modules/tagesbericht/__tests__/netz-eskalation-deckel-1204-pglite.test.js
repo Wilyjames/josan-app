@@ -108,6 +108,7 @@ describe("① le fichier", () => {
     const body = async (f) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [f])).s;
     expect(await body("public.netz_eskalation_garde(text,integer,jsonb)")).toBe(korpus(MIG, "netz_eskalation_garde"));
     expect(await body("public.netz_eskalation_ketten()")).toBe(korpus(T17M || MIG, "netz_eskalation_ketten"));   // M10-A16 (04.12) intégration 6 : 201950 repose ketten EN DERNIER = ce corps + la ligne « -- lot T17 » (prouvé à l'octet par a16-verantwortung-motor-1204-pglite) (hier : korpus(MIG, …))
+    expect(korpus(T17M || MIG, "netz_eskalation_ketten").split("\n").filter((z) => !z.includes("-- lot A1b") && !z.includes("-- lot T17")).join("\n")).toBe(korpus(MIG, "netz_eskalation_ketten"));   // M10-A16b (04.12) intégration 6 × intégration 5 : le corps posé en dernier (201950) = ce corps + les lignes « -- lot A1b » de 201910 + la ligne « -- lot T17 » (hier, côté A1b : body sans « -- lot A1b » = ce corps)
     expect(Number.isInteger(N) && N >= 1 && N <= FREI.length - 1).toBe(true);   // le banc a besoin d'un Ablauf « frei » au-delà du plafond
   });
   it("droits : service_role seul ; definer ; search_path '' ; la migration n'écrit aucune donnée", async () => {
