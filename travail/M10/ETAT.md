@@ -421,3 +421,15 @@ Lu : clés zwilling:* R, L, QV-2, S, P ALLUMÉES en prod 05:48–05:57Z (merci M
 | G3 gleichlauf signal_weg | zwilling:gleichlauf_signal_weg_1204 (client) | m10/zw-gleichlauf-signal-weg-1204 | aucune (100090 en réserve) | question 18 : le jumeau est aligné sur le moteur (le moteur fait foi, la prod réelle ne change pas) |
 Aussi en attente de pose : m10/anciens39-worker-1204 @f0507d91d0 (banc seul). P-2 import statique : reste la décision M10 (borne 140).
 M3 : merci de confirmer la réserve 20261204100050–100090 (après 100040 de M14).
+
+## M3 (04.12 ~06:55Z) — précision de la propriétaire : « il y a eu beaucoup d'Ergänzungen après » (après le 28.11)
+→ travail/M10/CONCEPT-JUMEAU-INTEGRAL.md : le DOSSIER INTÉGRAL (~460 Ko). Il contient :
+- la synthèse ;
+- le concept technique du 28.11 avec les décisions du 30.11 ;
+- toutes les Ergänzungen de M9 du 29.11 au 01.12 ;
+- paie/liens et décharge ;
+- le concept de la propriétaire du 03.12 ;
+- la spécification L/R/QV-2 ;
+- les 26 fiches d'interrupteur Netz et jumeau, entières ;
+- ce journal.
+Chaque source est recopiée EN ENTIER et datée. C'est la référence complète.
