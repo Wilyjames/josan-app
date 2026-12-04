@@ -4,7 +4,7 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 17,
+  "admin_fest": 25,
   "empfaenger": 66,
   "kein_recht": 37,
   "standardliste": 33,
@@ -2697,6 +2697,95 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "E4 Vorschlag : verlaufZeile blendet Gruppen mit Rollen-Code außerhalb der Zulassungsliste aus ; Anzeigefilter, keine Berechtigung"
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/TagesberichteTeam.jsx#vergleich#k.drole === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/tagesbericht/components/TagesberichteTeam.jsx:310",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Teamansicht : la Geschäftsführung (chefin) voit le relevé d'équipe. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "src/modules/unterkunft/zahlungKlaerung.js#einzelkonstante#ZAHLUNG_KLAERUNG_ENTSCHEIDER = \"chefin\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/unterkunft/zahlungKlaerung.js:30",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — C17 : la Klärung du loyer est décidée par la Geschäftsführung (chefin). Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "src/modules/zeitbefund/maLohnSicht.js#vergleich#r === \"lohn\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:44",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Lohnsicht : la correction Lohn de l'Ist est montrée à Lohn et à la Geschäftsführung. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "src/modules/zeitbefund/maLohnSicht.js#vergleich#r === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/zeitbefund/maLohnSicht.js:44",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Lohnsicht : la correction Lohn de l'Ist est montrée à Lohn et à la Geschäftsführung. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:_au_fehlt_soll#foreach v_rolle in array array['verwaltung', 'lohn'] loop#1",
+   "art": "sql",
+   "ort": "sql:funktion:_au_fehlt_soll(p_antraege jsonb, p_mitarbeiter jsonb, p_jetzt timestamp with time zone):75",
+   "rollen": [
+    "verwaltung",
+    "lohn"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — AU fehlt : la tâche va à Verwaltung et à Lohn. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:aufgabe_eskalation_soll#if not ('chefin' = any (v_empf)) then v_empf := pg_catalog.array_append(v_empf, 'chefin'::text); end if;#1",
+   "art": "sql",
+   "ort": "sql:funktion:aufgabe_eskalation_soll(p_jetzt timestamp with time zone):53",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Eskalation : la Geschäftsführung (chefin) est toujours destinataire. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:netz_leitstand#v_el := 'einsatzleiter' = any (v_rollen);#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_leitstand(p_stichtag date):63",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Netz-Leitstand : la Leitung est l'Einsatzleitung (einsatzleiter). Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:netz_leitstand#select coalesce(array_agg(fa.funktion_id order by fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_leitstand(p_stichtag date):64",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Netz-Leitstand : la Leitung est l'Einsatzleitung (einsatzleiter). Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
   }
  ],
  "nachtraege": [
@@ -2825,6 +2914,12 @@
    "basis": "tb2/int3 (TB.2 Integration Stufe 2, auf tb2/e-fix 3646c8d6e3)",
    "stellen": 3,
    "grund": "Tagesbericht E4 und D4 : VORSCHLAG_ROLLEN (Zulassungsliste der Anzeige-Codes, Konstante + Verwendung) und KOORD_ROLLEN.includes in auftragFehler (Gültigkeit der Abteilung) ; Anzeige- und Wertprüfung, kein Recht geändert ; kein_recht +3 (TB.2 als Koordinator)"
+  },
+  {
+   "am": "2026-12-04",
+   "basis": "m13/rouges-1203 (base prod m3/train5-1204 3ae450df14)",
+   "stellen": 8,
+   "grund": "Décision M3 du 04.12 : les places nées du 30.11 au 03.12 (C17 zahlungKlaerung, Lohnsicht maLohnSicht ×2, Teamansicht TagesberichteTeam, SQL _au_fehlt_soll, aufgabe_eskalation_soll, netz_leitstand ×2) entrent au Bestand comme Entscheider laut Eigentümerin ; aucun droit changé, aucun passage à role_permissions cette nuit ; admin_fest +8 (M13 pour M3)"
   }
  ]
 }
