@@ -364,7 +364,6 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         {meldung && meldung.steuern ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} aria-hidden="true"
           data-cockpit-meldung-steuern="">{meldung.text}</p> : null}{/* r3c (P2) : redit près du bouton (aria-hidden : la zone vivante du haut l'annonce déjà) */}
       </div>
-      {an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}
 
       {/* Les niveaux, une fois, en petit */}
       <div style={S.karte} data-cockpit="stufen">
@@ -395,6 +394,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic="🧱"
         onOk={() => { const ref = frage.ref; setFrage(null); motor(ref, "nicht_mehr_verfolgen", tt("Der Schritt wird nicht mehr verfolgt.")); }} onAbbrechen={() => setFrage(null)} /> : null}
       {wie ? <HilfeBlatt titel={tt(T.wie_link)} okLabel={tt(FRAGE.wie_ok)} onZu={() => setWie(false)} /> : null}
+      {an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}
     </section>
   );
 }
