@@ -724,7 +724,18 @@ declare
   v_ab text[] := '{}';   -- lot A1 : les Abläufe dont une chaîne avec vertretung / gf est jugée dans cette lecture (au plus netz_eskalation_deckel())
   v_pa text;   -- lot A1b : l'Ablauf du dernier pré-test
   v_pk text;   -- lot A1b : sa classe d'Ablauf (netz_schutz_klasse_von(Ablauf, null, null)) ; null = pas de pré-test, le juge par étape
+  v_gleich boolean;   -- lot A1b (décision 82) : le juge (20261204100040) et la liste de mots (20261202000480) en vigueur sont ceux que reprennent les lignes ci-dessous
+  v_ok boolean;   -- lot A1b (décision 82) : vrai = le juge rendrait null pour ce pas (prouvé ci-dessous) → il n'est pas appelé
+  w_1 text;   -- lot A1b
+  w_2 text;   -- lot A1b
+  w_t text;   -- lot A1b
+  w_f text;   -- lot A1b
+  w_c text;   -- lot A1b
+  w_z text;   -- lot A1b
 begin
+  v_gleich := coalesce((select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('public.netz_reglage_schutz(text,integer)')) = 'b57f495a22e7572c32b0cc750017c384'   -- lot A1b (décision 82)
+              and (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('public.netz_schutz_wortliste(text)')) = 'eea2310177bde777023c46848443e43e'   -- lot A1b
+              and to_regprocedure('public.netz_schutz_klasse_von(text,integer,text)') is not null, false);   -- lot A1b : sinon, le juge par étape comme avant
   for r in
     select a.id ablauf_id, (s ->> 'nr')::int nr, coalesce(ks.kette, ka.kette) kette
       from public.tagesbericht_ablaeufe a
@@ -763,6 +774,50 @@ begin
                  where x.e ->> 'palier' in ('erinnerung', 'leitung'));   -- lot A1b
         continue when v_k is null;   -- lot A1b
       end if;   -- lot A1b
+    end if;   -- lot A1b
+    v_ok := false;   -- lot A1b (décision 82) : UNE lecture de la liste de mots par pas au lieu de 4 — le juge (100040) n'est appelé que si ce test ne PROUVE pas son « null »
+    if v_gleich and v_pk = 'frei' and exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then   -- lot A1b
+      begin   -- lot A1b : les lignes du juge, mêmes fonctions, mêmes textes ; une erreur → le juge, comme avant
+        w_1 := public.netz_motor_schutz(r.ablauf_id, r.nr, null);   -- lot A1b : v1 du juge
+        w_2 := public.netz_schutz_klasse_von(r.ablauf_id, r.nr, null);   -- lot A1b : v2 du juge
+        if (w_1 is null or w_1 = 'frei') and w_2 = 'frei' then   -- lot A1b : le juge ne rend null que si v1 ∈ (null, frei) et v2 = frei (l. 109–121)
+          select coalesce(a.id, '') || ' ' || coalesce(a.name, '') || ' ' || coalesce(s ->> 'funktion_id', '') || ' '   -- lot A1b : v_t du juge
+                 || coalesce(f.name, '') || ' ' || coalesce(s ->> 'titel', '')   -- lot A1b
+            into w_t   -- lot A1b
+            from public.tagesbericht_ablaeufe a   -- lot A1b
+            left join lateral jsonb_array_elements(case when jsonb_typeof(a.schritte) = 'array' then a.schritte else '[]'::jsonb end) s   -- lot A1b
+                   on (s ->> 'nr') = r.nr::text   -- lot A1b
+            left join public.tagesbericht_funktionen f on f.id = s ->> 'funktion_id'   -- lot A1b
+           where a.id = r.ablauf_id   -- lot A1b
+           limit 1;   -- lot A1b
+          w_f := translate(public.netz_echt_alles_norm(w_t), 'øØłŁıđĐŋŊðÐħĦŧŦĸ', 'oolliddnnddhhttk');   -- lot A1b : v_f du juge
+          w_f := translate(w_f, '„“”‟‘’‚‛', '""""' || repeat(chr(39), 4));   -- lot A1b
+          w_f := lower(replace(replace(replace(replace(replace(replace(replace(replace(replace(w_f,   -- lot A1b
+                   'ß', 'ss'), 'ẞ', 'ss'), 'æ', 'ae'), 'Æ', 'ae'), 'œ', 'oe'), 'Œ', 'oe'), 'þ', 'th'), 'Þ', 'th'), 'ĳ', 'ij'));   -- lot A1b
+          w_c := regexp_replace(w_f, '[^a-z0-9]+', '', 'g');   -- lot A1b : v_k du juge
+          w_z := translate(w_c, '0134579', 'oleastg') || ' ' || translate(w_c, '0134579', 'oieastg');   -- lot A1b : v_z du juge
+          v_ok := not public.netz_echt_alles_lohnwort(w_t)   -- lot A1b : l. 76 (paie)
+            and not public.netz_echt_alles_lohnwort(w_f) and not public.netz_echt_alles_lohnwort(w_c) and not public.netz_echt_alles_lohnwort(w_z)   -- lot A1b : l. 79
+            and not ((w_c || ' ' || w_z) ~ '(lohn|loehn|gehalt|gehaelt|salari|maas|payroll|lohnabrechnung)')   -- lot A1b : l. 80
+            and not (w_f ~ '(^|[^a-z])(paies?|payes?|wages?|salaires?)([^a-z]|$)')   -- lot A1b : l. 81
+            and public.netz_schutz_wortliste(public.netz_echt_alles_norm(w_t) || '|' || w_f || '|' || w_c || '|' || w_z) is null   -- lot A1b : l. 76 + l. 84 en UNE lecture (« | » : aucun motif ne le traverse ; un motif d'un des 4 textes reste trouvé)
+            and not ((w_c || ' ' || w_z) ~ '(zahlung|paiement|payment|kreditor|finanzamt|platn|honorar|quittung)')   -- lot A1b : l. 85
+            and not ((w_c || ' ' || w_z) ~ '(kunde|rechnung|mahnung|factur|fatura|faktur|invoic|billing|customer|client|debitor)')   -- lot A1b : l. 86
+            and not (r.ablauf_id in ('jahresabschluss', 'steuer_finanzamt', 'ust_bwa', 'rechnung_verfolgung', 'ausschreibung_angebot')   -- lot A1b : l. 88–91 (extra)
+                     or exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(public.netz_motor_werte() -> 'schutz_extra') = 'array'   -- lot A1b
+                                                                             then public.netz_motor_werte() -> 'schutz_extra' else '[]'::jsonb end) x   -- lot A1b
+                                 where x in (r.ablauf_id, r.ablauf_id || '#' || r.nr::text)))   -- lot A1b
+            and not (w_f ~ ('[^' || chr(1) || '-' || chr(191) || chr(215) || chr(247)   -- lot A1b : l. 100–103 (zweifel)
+                            || chr(10496) || '-' || chr(11263) || chr(12288) || '-' || chr(12351) || chr(65040) || '-' || chr(65135)   -- lot A1b
+                            || chr(65520) || '-' || chr(65535) || ']')   -- lot A1b
+                     or w_f ~ ('[a-z0-9][^a-z0-9 ._/' || chr(39) || '-]+[a-z]'));   -- lot A1b
+        end if;   -- lot A1b
+      exception when others then v_ok := false;   -- lot A1b
+      end;   -- lot A1b
+    end if;   -- lot A1b
+    if v_ok then   -- lot A1b : prouvé : le juge rendrait null → la chaîne reste entière, comme après son « null »
+      v := v || jsonb_build_object(r.ablauf_id || '#' || r.nr::text, v_k);   -- lot A1b
+      continue;   -- lot A1b
     end if;   -- lot A1b
     if exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then
       if public.netz_reglage_schutz(r.ablauf_id, r.nr) is not null then
