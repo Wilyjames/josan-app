@@ -899,3 +899,9 @@ Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur),
 - Agent V5 : porte visuelle des écrans de l'intégration 5 (branche m10/a-visuel-5-1204, A1b la fusionne). Les lots livrés de l'intégration 6 et de l'équipe B passeront la porte ensuite.
 - Accélération : A1b finit l'intégration 5 (G2 ≤ 700 ms) ; A16 prépare EN PARALLÈLE l'intégration 6 (G1-bis, T7, T12, T17, T6a, T8, décisions 1–2, 14, 28, 39, 44, 45) sur m10/a-integration-6-1204.
 - Archivage : worktrees des lots finis et poussés retirés (t11, t1, t7, t12, g1bis, t6a, c-circuit-pglite, c-mail-verlauf, integration-4), 0 commit non poussé, 0 fichier non commité ; branches intactes sur origin. Disque 32 Go libres. File de bancs vide (ancienne file résorbée).
+
+## 17:20Z — point horaire (court)
+- Pas de nouvelle livraison de lot depuis 16:25Z. En cours : A1b (intégration 5 @98020ad431 : G2 ≤ 700 ms, classeur-ops, passage UTC+Berlin), V5 (porte visuelle, m10/a-visuel-5-1204 @e68fb017ef), A16 (intégration 6, m10/a-integration-6-1204 @07ec6082c4), A3 T14, A4 T16, A6 T3, A12 T15, A14 T6b, A9 T8 (Berlin + Chromium + décisions 4–6), A13 T17 (renumérotation 201320), A15 relecture ; C2, C5 ; B3.
+- M3 : aucune réponse encore aux questions restantes (Q9, Q10, Q16, Q19, Q20). Verrou de pose LIBRE, prod = b0470d0c47.
+- Estimation donnée à la propriétaire : lots 18:00–19:30Z ; intégration 5 verte + porte visuelle + relecture 19:00–20:30Z puis demande de pose ; intégration 6 21:00–22:30Z ; fin vers 22:00–24:00Z.
+- Rien posé par M10.

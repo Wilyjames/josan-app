@@ -1,11 +1,11 @@
 # C5 fiche-integration — rapport (M10-C5, 04.12)
 
-Branche **`m10/c-integration-1204` @c37b5dec89** (poussée, sans force), base prod `ecb654f141`, worktree `/home/user/wt/c-integration`.
+Branche **`m10/c-integration-1204` @fd86e68ede** (poussée, sans force), base prod `ecb654f141`, worktree `/home/user/wt/c-integration`.
 Commits signés M10-C5 / m10@bus, sans attribution. Rien posé (ni staging ni prod), ni PR, ni main.
 
 ## 1. Fusions de l'équipe
 - C4 `m10/c-tracker-lose-1204` @ad5aaa9a33 (final) ; C3 `m10/c-mail-verlauf-1204` @7e227f4e6c (final) ;
-  C1 `m10/c-circuit-pglite-1204` @9b2c3f24a1 (final) ; C2 `m10/c-circuit-chromium-1204` @75e192464c (**WIP**, C2 pas fini).
+  C1 `m10/c-circuit-pglite-1204` @9b2c3f24a1 (final) ; C2 `m10/c-circuit-chromium-1204` @75e192464c (**WIP**, C2 pas fini ; D-C2-4 pris dans son rapport en cours).
 - `git merge-tree` de la tête : PROPRE contre m11/projekt-format-1204 @4b0dad7fb4, m12/projekt-format-1204 @47c11e5213,
   m13/ln-format-1204 @06114eb323, m9/hotfix-schrift-1204 @71b006fc36 (la branche M9 existe maintenant).
 
@@ -46,7 +46,7 @@ C4-D2, D3a/b, D4 : sous la clé existante `projekte:nachtrag_modell_1203` + case
 - C3 : D-C3-1 @819976d367 · D-C3-2 @e3cb9e5631 · D-C3-3 @7e4cc02ca9 · D-C3-4 @87048e4d1e · D-C3-7 @5d0345dc09 · D-C3-9 @6dae6a9fff
   (+18eaf75fa8, 4ebe312dbd : placement sans conflit M12) · D-C3-8 @0155fdfe41 · D-C3-6 @45bbd1dde9 · D-C3-5 @0a60bb2380 · D-C3-10 @319219926a.
 - C1 : C1-D2 @48f3732437 · C1-D3 = D-C3-5 · C1-D4 = D-C3-6 · C1-D6 = D-C3-10.
-- C2 : D-C2-4 @c37b5dec89.
+- C2 : D-C2-4 @c37b5dec89. Porte visuelle LN-Versand @fd86e68ede.
 - Note bancs : sous AUS, les cas rouges de C3/C4 (et les `it.fails` de C1) restent rouges/attendus : la correction n'agit que clé AN, prouvée
   par les bancs C5 qui posent la clé. Les cas C1 restent donc en `defaut` (it.fails) ; ils ne passent pas en `it` tant que la clé est AUS.
 **Transmis** :
@@ -71,8 +71,26 @@ C4-D2, D3a/b, D4 : sous la clé existante `projekte:nachtrag_modell_1203` + case
   (45bbd1dde9). D5 et D6b d'abord corrigés sans clé, repassés sous clé (décision M10 « tout sous clé AUS »).
 - Le rouge C1 « ⑧ e-mail » vu à l'intégration venait du banc C1 (URL attendue non encodée) ; C1 l'a corrigé (@9b2c3f24a1).
 
-## 6. Bancs (tête finale) — voir §7
+## 6. Porte visuelle (règle de la propriétaire, PORTE-VISUELLE-1204)
+Écrans de mon lot touchés : UN seul écran à nouveaux éléments, l'onglet « Verlauf » du LN-Versand (M12 en refonte) :
+champ « Text für diesen Versand » (ln:versand_text_1204) et ligne « von … · Message-ID … » (ln:versand_spur_1204). Les autres corrections
+n'ajoutent rien à l'écran : D2b (3 montants dans l'élément existant « Alle Lose », même présentation), refus ohne_nummer / ohne_signatur
+(texte dans le message d'erreur existant), D-C2-4 (aucun visuel), le reste est serveur / données.
+Pour ne pas dupliquer M12 : mes deux éléments prennent SON vocabulaire (`lnv-feld lnv-feld-breit`, `lnv-meta`, aucune règle CSS ajoutée),
+et la porte est jugée sur la fusion tête C5 + m12/projekt-format-1204 @47c11e5213 (arbre temporaire, jamais poussé), clés de PROD
+(ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf, ln:mail_ms_1203) + mes deux clés AN, données inventées.
+Captures (regardées une à une) : bus `travail/M10/captures-visuel-1204/C5-integration/` lnv-an-{light,dark}-{390,1280}.png, lnv-aus-light-{390,1280}.png.
+| défaut | corrigé | capture |
+|---|---|---|
+| champ texte en `lnv-zeile` + `lbl` (ancien style, pleine ligne, libellé à côté) | libellé au-dessus, majuscules légères, largeur 720 max comme les champs de M12 (@fd86e68ede) | lnv-an-light-1280, lnv-an-light-390 |
+| ligne adresse/Message-ID : classe propre sans style | `lnv-meta` (--t-klein, --tx-muted), Message-ID coupé proprement (overflow-wrap de .lnv-haupt) | lnv-an-dark-390, lnv-an-light-1280 |
+Mesures Chromium (390 et 1280, clair et sombre) : débordement horizontal 0 ; mes éléments : graisses 600 (libellé, comme les libellés de M12)
+et 400 ; contraste muted ≈ 5,9:1 clair, ≈ 7:1 sombre (AA). La carte entière montre 3 graisses (400/600/700) dès l'AUS : vient de la refonte
+M12 (titre), pas de mon lot → signalé à M12. Condition : n'allumer ln:versand_text_1204 / ln:versand_spur_1204 qu'APRÈS la pose de la refonte
+M12 (sans elle, les deux éléments n'ont pas leur style). AUS = hier à l'octet (bancs md5 verts).
 
-## 7. Questions ouvertes
+## 7. Bancs (tête finale) — voir §8
+
+## 9. Questions ouvertes
 Fiche `/home/user/rapports/C/FICHE-PROPRIETAIRE.md`, questions 1–17 (nouvelles : 14 NT sur budget commandé, 15 table Tätigkeit → position,
 16 part de facture par LN, 17 LN nés sans numéro).

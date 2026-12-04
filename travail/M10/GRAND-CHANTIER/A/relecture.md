@@ -52,8 +52,12 @@ posables telles quelles ; c'est le travail de l'intégration 4 (A1). Les verdict
 | T17 fonction responsable | m10/a-t17-eskalation-1204 @78e0c249ff | **GO avec remarques** | 3 lignes moteur à poser par A1 ; ancien G1 ; §18 |
 | T12 Q-F fusion | m10/a-t12-1204 @fc01fd03f8 | **GO** | ancien G1 via T13 ; §19 |
 | G1-bis rejeu global | m10/a-g1bis-1204 @0a43c1f225 | **GO avec remarques** | assertion « aucun Worker » remplacée ; §20 |
+| **INTÉGRATION 5** | m10/a-integration-5-1204 @98020ad431 | **NON pour la pose en l'état** | G2 pire cas 709/908 ms > 700 ; porte visuelle ; §22 |
 | B1 plan-dispo | m10/b-plan-dispo-1204 @bf8470f531 | **GO avec remarques** | §Équipe B |
 | B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | **GO avec remarques** | §Équipe B |
+
+
+**PORTE VISUELLE (règle de la propriétaire, 04.12 ~16:50Z, `travail/M10/PORTE-VISUELLE-1204.md`)** : à 16:50Z, `travail/M10/captures-visuel-1204/` est VIDE sur le bus (aucune capture AN 390/1280 clair/sombre pour aucun lot). Donc, pour TOUS les lots ci-dessous qui ont un écran ou une carte neuf/modifié (G2, T9, T10, T13 n'a pas d'écran neuf hors catalogue, T11, T7, T8, T12, T17, G1-bis, T6a, T6b, T16, T14, B1 [Board/Glocke], B5 [feuilles maB3]) : **porte visuelle NON passée → NON pour la pose**, quel que soit le verdict de code ci-dessous (qui reste le verdict « code »). Lots sans écran neuf : T0, T2 (serveur + edge ; `Was wäre` touché par `ketteStart` → écran), T4+T5 (`MaterialWaechter` touché → écran), T1 (serveur seul : porte sans objet). A15 relira les captures dès qu'elles paraissent (§23).
 
 (Sections détaillées ajoutées ci-dessous au fur et à mesure. Lots `m10/a-*` : §11 et suivants.)
 
@@ -243,6 +247,7 @@ Branches vues sur le dépôt distant (13:09–13:20Z, premier A15) : a-integrati
 ## 9-bis. Bancs PGlite rejoués par le second A15 (T2, T4+T5, T10, T13)
 Un fichier à la fois sous `flock /tmp/m10-banc.lock`, `--maxWorkers=1`, extraits neufs `git archive` de chaque branche (journal /dev/shm/a15/bancs-2.log). Résultats ci-dessous au fil de l'eau.
 - T2 `netz-t2-starter-1204-pglite` : **19/19 UTC, 19/19 Berlin** ; `netz-t2-starter-1204` 18/18 UTC, 18/18 Berlin.
+- T4+T5 `src/__tests__/m10-t45/` (7 fichiers, un à la fois) : adac 10/10, bestand 11/11, client-aus-an 15/15, permis-60 7/7, miete-ende 9/9, schirm-rendu 3/3, tüv-60 8/8 — **63/63 UTC, 63/63 Berlin** (branche d'origine f21546d428).
 
 ## 12. T1 — `m10/a-t1-1204` @3a5da5caa8 → @435af2b272 (A5, clé serveur `netz:schritt_ende_1204`, migration 20261204200400) — PRÉ-RELECTURE
 Base du lot : prod ecb654f141 + G2 @70b43c430d (merge 04c76907ee). Delta propre : 8 fichiers, 2 commits `M10-A5 <m10@bus>`, 0 attribution.
@@ -342,3 +347,25 @@ Base prod ecb654f141. 10 fichiers hors bancs, 10 commits `M10-A7 <m10@bus>`, 0 a
 - **Lecture** : `netz_signal_regler_lage` (Leitung d'abord, STABLE) lit `state:fuhrpark` (dates TÜV) et, de `state:verwaltung`, SEULE la branche `maDokumente` par le juge existant `_fz_fs_karte` ; ne rend que des nombres de jours, ni nom ni plaque. Pas de paie ; Kraftstoff non lu (« Beleg » verrouillé).
 - **Rejoué par A15** : `zwilling-signal-regler-1204` (aus md5, pur, carte) + garde hf-ios 26/26 UTC, 26/26 Berlin. PGlite `netz-signal-regler-1204-pglite` : ci-dessous.
 - **Remarques** : (1) comme T7, le réglage écrit n'a **aucun effet réel** tant que les gardiens ne le lisent pas (l'écran le dit) — question n° 1 de l'agent à M3/A1. (2) Lecture de `maDokumente` (dates de permis, données de personnes) : même juge que T4+T5, nombres seulement — question n° 4 de l'agent, à confirmer par M3.
+
+## 22. INTÉGRATION 5 — `m10/a-integration-5-1204` @98020ad431 (A1) — PRIORITÉ M10 (première branche à poser)
+Contenu annoncé : G2, T2, T4+T5, T9, T10, T0 + 200010, T13, 201900 (plafond G2), T11, T1, prod b0470d0c47 (train16) fusionnée. Rapport A1 : `integration-4.md` §9–10 (A1 écrit lui-même « ne pas demander la pose de cette tête avant ces bancs »).
+**Points du §3d, vérifiés par A15 sur 98020ad431 :**
+- ✅ **20261204200010** : `netz_zwilling_verlauf` = corps G2 (20261204100050) à l'octet + 2 lignes « lot T0 » (md5 `3b51448e…`) ; inverse présent, refuse 55000 sous `zwilling:eskalation_1204`.
+- ✅ **Ancien G1 retiré** : aucun fichier `rejeuGlobal*` / `rejeu-global*` dans l'arbre ; `NetzRegelTest.jsx` diffère de la prod b0470d0c47 par les SEULES lignes « lot G2 » (+8/−1) ; l'export `reglageKalender` de G1 dans `rejeuReglage.js` est retiré.
+- ✅ **drahtKatalog** : `supabase/functions/netz-vorschlaege/index.ts:94` appelle `drahtKatalog(qeAn, t2, t45)` (les deux cartes) ; `drahtVorschlaege.js:297` `drahtKatalog(qeAn, t2 = null, t45 = t2)`.
+- ✅ **T10 l. 84** : aucun lookbehind hors bancs dans `src` (seul `src/diagnose/gate-sweep.json`, préexistant en prod, inchangé) ; garde `hf-ios` 3/3.
+- ✅ **Inverses T4+T5** : les 6 (200100…200150) ont la garde 55000 en tête (clé du lot AN ; 200150 : l'une des deux clés material).
+- ✅ **Cron** : minutes 19, 27 (était 29), 39, 49, 47 — aucune %15 ∈ {0,1,14}.
+- ❌ **G2 pire cas ≤ 700 ms : NON ATTEINT** selon A1 lui-même (mesure `--seul`) : Berlin 709 ms, UTC 908 ms (plafond 3 Abläufe à chaînes vertretung/gf, 201900). Rejeu A15 en `--seul` : ci-dessous.
+- ✅ **Build** (`NODE_ENV=production npx vite build`, banc.sh) sur 98020ad431 : **140 assets** (A15).
+**Contrôles en plus :**
+- **201900** (`netz_eskalation_deckel`) : `netz_eskalation_garde` et `netz_eskalation_ketten` = corps G2 à l'octet + 14 / 10 lignes « -- lot A1 » (vérifié) ; ne redéfinit ni le moteur ni le verlauf ; inverse présent (à jouer AVANT celui de 100050).
+- **Fidélité des lots** (chaque fichier de chaque lot comparé à son blob dans l'intégration) : T13 identique ; les écarts des autres lots sont les fusions attendues (listes de migrations des bancs, manifest, ETAT-CIBLE, NetzCockpit, `drahtVorschlaege`/`netzLauf`/`signalRegister`/`netzVorschlaege`/edge T2×T4+T5, `wasWaere(.Komplett)` T2×T9 `ketteStart`, `reglerSimulation*` G2×T0, correctifs §5 et §7 : 200110 cron, 6 inverses, l. 84). **Une empreinte AUS changée** : `t45-client-aus-an.test.jsx` — `HIER.netz` passe de `16471fea…` à `c5206b05…` (A1 : la base contient T2 dont le passage porte `LAUF_VERSION` « 2026-12-04.1 »). Raison plausible (T2 change la version du passage) mais c'est une empreinte AUS RÉÉCRITE → à confirmer par M3 (ou par un diff du rendu, que A1 dit avoir fait).
+- **Rejoué par A15 sur 98020ad431** : 11 bancs AUS/légers (G2 aus+karte, T9 aus+aus-klick, T10 aus, T13 aus, T11 aus, T4+T5 client-aus-an, garde hf-ios, netz-draht-qe-1202, t2-starter) **119/119 UTC, 119/119 Berlin**. Lourds (banc.sh, un fichier à la fois) : `netz-eskalation-1204-pglite` en `--seul` **14/14 UTC, 14/14 Berlin** (sa borne est « < 1 s » ; il n'affirme PAS ≤ 700 ms) ; `netz-zwilling-verlauf-g2-t0-1204-pglite` **8/8, 8/8** ; `netz-eskalation-deckel-1204-pglite` **12/12, 12/12** ; `classeur-ops` **11/11, 11/11** ; `t12-etat-cible-pglite` **6/6, 6/6**.
+- **Banc existant de la prod modifié par A1** : `classeur-ops.test.js` — 20261204200120 ajoutée à la liste `ohne` de son monde (le monde n'a pas `tagesbericht_netz_ereignisse_fuhrpark`, 200120 lève 42883). Aucune assertion retirée ; le banc ne couvre simplement pas 200120 (couvert par `t45-adac-frist-pglite`). À signaler à M3.
+- **Verdict code : NON pour la pose en l'état** — (1) G2 pire cas ≤ 700 ms non atteint (709 ms Berlin / 908 ms UTC, mesures A1 `--seul`), exigence explicite de M3 ; (2) porte visuelle non passée (captures absentes) ; (3) A1 lui-même ne demande pas la pose. Tout le reste du §3d est vert et vérifié. Dès (1) et (2) levés : GO avec remarques (empreinte `HIER.netz` de T4+T5 réécrite, `classeur-ops` `ohne`, question kunde/T0, lecture du magasin des demandes par T2 avant d'allumer).
+- **Numéros de migration « minute 00/01 »** (100050, 200000, 200010, 200100…200150) : voir §18 — la règle vise l'heure de pose et le cron ; M3 a accepté ces réserves.
+
+## 23. Porte visuelle — relecture des captures par A15
+- 16:50Z : `travail/M10/captures-visuel-1204/` vide sur le bus ; branche `m10/a-visuel-5-1204` (V5) attendue. Aucune capture relue. Tous les verdicts de code restent « NON pour la pose » tant que la porte n'est pas passée.

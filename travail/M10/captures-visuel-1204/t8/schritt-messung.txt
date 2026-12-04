@@ -1,0 +1,1 @@
+[schritt] CPU×4, 390 px : Simulieren (Reihenfolge, Ablauf le plus chargé) — tâches longues 0, max 0 ms (aucune) ; ≈ 1192 ms du clic au résultat (borne haute, attente comprise)
