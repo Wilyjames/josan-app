@@ -166,6 +166,7 @@ drop function if exists public.netz_signal_kanal_ticken();
 drop function if exists public.netz_signal_kanal_zustellen(boolean);
 drop function if exists public.netz_signal_kanal_ablegen(uuid[], uuid, text);
 drop function if exists public.netz_signal_kanal_von(text);
+drop function if exists public.netz_signal_kanal_ruhe_bis(jsonb, timestamptz);
 drop function if exists public.netz_signal_kanal_ruhe_ende(int, int, timestamptz);
 drop function if exists public.netz_signal_kanal_digest_bereit();
 drop function if exists public.netz_signal_kanal_zeile(text);
