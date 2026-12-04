@@ -26,5 +26,8 @@ describe("④ AUS à l'octet", () => {
     expect(h).toContain('data-stufe3-geste="laden"');
     expect(h).not.toContain('data-stufe3="vorschlag"');
     expect(h.replace(/<div class="pa2" style="[^"]*" data-cockpit="stufe3-vorschlag">.*?Vorschlag laden<\/button><\/div><\/div>/, "")).toHaveLength(BASIS.laenge.leitung_cockpit);
+    // M40-T14F (fusion, relecture-2 §14) : durci — la carte retirée, le reste du Cockpit = la base à l'OCTET (md5), pas seulement en longueur
+    expect(h.match(/data-cockpit="stufe3-vorschlag"/g)).toHaveLength(1);
+    expect(md5(h.replace(/<div class="pa2" style="[^"]*" data-cockpit="stufe3-vorschlag">.*?Vorschlag laden<\/button><\/div><\/div>/, ""))).toBe(BASIS.md5.leitung_cockpit);
   });
 });
