@@ -84,6 +84,7 @@ function projektSicht(p: Obj, e: Obj | undefined) {
 }
 function globalSicht(g: Obj) {
   return { empfaenger: { an: g.an, cc: g.cc, bcc: g.bcc }, betreff: g.betreff, text: g.text, plan: { ...(g.plan || {}) },
+    zustaendig: g.zustaendig || null, vertretung: g.vertretung || null,   // M10-C5 D-C3-1 : « Zuständig (Standard) » / Vertretung de la portée Standard
     firma: String((g.plan && g.plan.firma) || "Josan GmbH") };
 }
 

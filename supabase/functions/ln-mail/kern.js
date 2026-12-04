@@ -286,7 +286,8 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
   const { senden, abgelehnt } = nurFreigegeben(lns);
   if (!senden.length) return { ok: false, grund: abgelehnt.length ? "nicht_freigegeben" : "nichts", abgelehnt };
   const einst = (projekt && projekt.einstellungen) || {};
-  const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig, vertretung: einst.vertretung }, ich);
+  const g = global || {};   // M10-C5 D-C3-1 : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) »
+  const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
   if (!ab.ok) return { ok: false, grund: ab.grund, abgelehnt };
   const emp = empfaengerWaehlen(einst.empfaenger, global && global.empfaenger);
   if (!emp.an.length) return { ok: false, grund: "keine_empfaenger", abgelehnt };
