@@ -38,7 +38,7 @@ describe("lot t6b — AUS à l'octet", () => {
     for (const n of ["cockpit", "cockpitNichtGelesen"]) expect(md5(SZENEN[n](mit("an"), EL)), n).toBe(BASIS.einsatzleiter[n].md5);
     for (const n of ["cockpit", "cockpitNichtGelesen"]) {
       const h = SZENEN[n](mit("an"));
-      const i = h.indexOf('<div style="display:grid;gap:var(--sp-3);min-width:0;padding:var(--sp-4);background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);border-radius:var(--r2);box-shadow:var(--sh-1);overflow-wrap:anywhere" data-cockpit="signal-kanal">');
+      const i = h.indexOf('<div style="display:grid;gap:var(--sp-3);min-width:0;padding:var(--sp-4);background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);border-radius:var(--r2);box-shadow:var(--sh-1);overflow-wrap:anywhere;font-weight:var(--fw-text)" data-cockpit="signal-kanal">');
       expect(i, n).toBeGreaterThan(0);
       const ende = h.indexOf("</div>", i) + "</div>".length;
       const karte = h.slice(i, ende);
