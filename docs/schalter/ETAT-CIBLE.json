@@ -2722,6 +2722,16 @@
    "fiche": "docs/schalter/zwilling-eskalation-1204.md",
    "migration": "20261204100050_netz_eskalation.sql",
    "bemerkung": "04.12 (M10, lot G2 « paliers d'escalade », ligne ajoutée par M10-A1 à l'intégration 5 — omise par le lot, rouge t12-etat-cible) : clé serveur ET client. AUS (clé absente) = netz_eskalation_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture ; le moteur ne lit pas les chaînes ; le verlauf ne rend pas « eskalation » ; la carte R d'hier. AN = chaîne Erinnerung → Vertretung → Leitung par étape, Übernehmen / Zurücksetzen versionnés (Leitung), plafond 20261204201900 (3 Abläufe avec vertretung / gf)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:schritt_ende_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-schritt-ende-1204.md",
+   "migration": "20261204200400_netz_schritt_ende.sql",
+   "bemerkung": "04.12 (M10, lot T1 « le fil : la fin observée d'un Ablauf démarré par le Netz lance le suivant ») : clé SERVEUR seule. AUS (clé absente ou toute valeur autre que « an ») = netz_motor_ticken (corps de 20261204100050 à l'octet + lignes « -- lot T1 »), netz_motor_dossiers (corps de 20261201001000) et tagesbericht_netz_lage (corps de 20261129900100) se comportent comme hier (banc md5 contre la base sans 200400) ; un « melden » décidé ne ferme rien. AN = pour une étape suivie née du moteur (herkunft motor, sans dossier), un « melden » DÉCIDÉ (angenommen, ou automatisch/stufe3) pour la même étape et le même objet vaut la condition de fin observée (fakt_da) : fermeture par la porte d'hier (niveau jugé par netz_motor_stufe, garde-fous et plafonds d'hier ; paie ≤ 1 = proposée), relais comme hier ; un Ablauf démarré par le Netz dont toutes les étapes sont fermées sur un fait devient un dossier calculé (jamais écrit dans state:ketten) : le fait « ende:<ablauf> » existe pour le moteur et pour la fonction de bord netz-vorschlaege (sans redéploiement). Aucune table, aucune colonne. Inverse : refuse 55000 sous la clé ; rend les trois corps à l'octet, retire les 5 fonctions neuves. RESTE AUS jusqu'au GO M3."
   }
  ]
 }
