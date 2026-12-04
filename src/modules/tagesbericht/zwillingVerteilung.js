@@ -12,6 +12,7 @@
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { tagesberichtNetzAn, wasWaereDarf } from "./schalter.js";
+import { verteilungNetzWirkung } from "./zwillingVerteilungNetz.js";   // repris de a611b3562d : cascades et absence (au clic)
 
 export const VERTEILUNG_SCHALTER = "zwilling:verteilung_1204";
 export const VERTEILUNG_TEILE = Object.freeze(["schritte", "aufgaben", "vertretungen", "abteilungen"]);
@@ -51,6 +52,7 @@ export const VERTEILUNG_TEXT = Object.freeze({
   zurueckgesetzt: "Zurückgesetzt — der Stand davor gilt wieder.",
   versionen: "Übernommene Versionen",
   keine_modelle: "Abläufe nicht gelesen — die Wirkung lässt sich nicht durchspielen.",
+  netz: "Im Netz durchgespielt (ein Anstoß je Signal, ab Montag):",
 });
 
 const GRUND_TEXT = Object.freeze({
@@ -154,8 +156,12 @@ export function verteilungSimulation({ lesung, auswahl, modelle, funktionen } = 
       + `${je.schritte} Schritte wechseln den Träger, ${je.aufgaben} Aufgaben, ${je.vertretungen} Vertretungen, ${je.abteilungen} Abteilungen.`
       + ` Kein Lohn-Schritt wird berührt` + (lohn ? ` (${lohn} bleiben gesperrt).` : ".");
   const stand = lesung && typeof lesung.stand === "string" ? lesung.stand : null;
-  return { anzahl: gewaehlt.length, je, gelesen, el, funktionen: fz, frei, neu, bleibt, satz,
+  let netz = null;
+  if (gelesen && gewaehlt.length) { try { netz = verteilungNetzWirkung(modelle, nachModelle); } catch { netz = null; } }
+  return { anzahl: gewaehlt.length, je, gelesen, el, funktionen: fz, frei, neu, bleibt, satz, netz,
     ergebnis: { art: "verteilung", stand, anzahl: gewaehlt.length, stichtag: (lesung && lesung.heute) || null,
       schritte: je.schritte, aufgaben: je.aufgaben, vertretungen: je.vertretungen, abteilungen: je.abteilungen,
-      el_vorher: el ? el.vorher : null, el_nachher: el ? el.nachher : null } };
+      el_vorher: el ? el.vorher : null, el_nachher: el ? el.nachher : null,
+      ...(netz ? { el_last: [netz.vorher.el_last, netz.nachher.el_last], el_ausfall_blockiert: [netz.vorher.el_ausfall_blockiert, netz.nachher.el_ausfall_blockiert],
+        el_2wochen_wartend: [netz.vorher.el_2wochen_wartend, netz.nachher.el_2wochen_wartend] } : {}) } };
 }
