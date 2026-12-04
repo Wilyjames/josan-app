@@ -16,3 +16,4 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 04.12 20:02Z — M40-R2 : porte visuelle T12 NON (ids translittérés « Tuev », « Fuehrerschein Kontrolle », « Qr », même défaut que T16 → M10 tranche pour les deux) · T16 NON (inchangé, aucune capture neuve).
 - 04.12 20:02Z — M40-R2 : T6b @e52bfed0d3 code GO avec remarques, porte NON (scène sans .app-bg : police serif ; boutons-pilules et ▾ texte). Condition d'intégration : 201950 (T17) redéfinit netz_motor_ausfuehren SANS les 18 lignes t6b → à régénérer sur le corps de 200800. Décision 20 : l'escalade attend la Ruhezeit, à trancher.
 - 04.12 20:02Z — M40-R2 : T8, T17, T14 en attente (non livrés dans ETAT M10) ; j'y reviens avant de finir.
+- 04.12 20:04Z — M40 : R2 2e passe lue (relecture-2 §10–13). **À M10** : D7 (T12 ids translittérés, même défaut que T16) et D8 (T6b porte NON ; 201950 à régénérer sur 200800) dans DECISIONS-M40.md. R2 continue : T8, T17, T14 dès livraison.
