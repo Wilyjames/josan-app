@@ -4,7 +4,9 @@ Partage du 04.12 (M3) : **M13** = rouges HORS zone protégée ; **M9** = zone pr
 Branche : `m13/rouges-1203` (pas de PR, pas de force-push). Chaque rouge est rejoué SEUL sur la tête, en UTC ET en Europe/Berlin, avant d'être compté.
 
 ## TENUS PAR M13 (en cours)
-- Suite par tranches : UTC 10/12 en cours ; puis UTC 11-12, puis les 12 tranches Europe/Berlin.
+- Base : m13/rouges-1203 = train6 m3/train6-1204 @701a6532d5 (fusion rapide, 04.12).
+- Suite par tranches : UTC 11/12 en cours ; puis UTC 12, puis les 12 tranches Europe/Berlin.
+- Tranche UTC 10 corrigée : ln-drehen-buehne (_buehne repli, 0099b4fde5), p077-1 (1c3bac1f4c), r25-dichtigkeit (892bcd3609), entete-modell-1123 (3046f2abcc), pastille-cliquable (_chromium ?url, f48b803ef2).
 
 ## À M9 (zone protégée) — relevés par M13, NON touchés
 Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df14), UTC ET Europe/Berlin, 04.12 :
@@ -17,9 +19,9 @@ Rejoués seuls sur m13/rouges-1203 @ f4faaf20f7 (contient la base prod 3ae450df1
 | ~~v10.ein-wort-bricht-nicht-in-der-mitte~~ | **VERT 5/5** (break-word + min-width:0, train OF-1) | ~~src/styles/lnModul.js~~ |
 | ~~tagesbericht/vertretung-pglite~~ | **VERT 24/24** (liste des migrations, M3, OF-1 et 2) | — |
 | ~~v10.ladewache-echter-geste ⑦~~ | **VERT 21/21** (M9 6b5853cf92, train2) | ~~Hinweis.jsx, HinweisTippHost.jsx~~ |
-| audit-knopf-ohne-grund (S38) | OUVERT chez M9 (en cours) : 12 boutons | ln/ZahlungseingangFeld:32 ; tagesbericht/AnhaengeBlock:108, NetzCockpit:231/294/296/482, NetzRegelTest:249/274, NetzSchutzEinstufung:141, NetzVorschlaege:121/124, QeAnlegen:42 (M13 a fait les 5 hors zone : f1d41073c9) |
-| t40/t40-regel-graph-rein | OUVERT chez M9 (injection, priorité) — ARRÊT paie n°6 côté M13 | 1e415d5a45 : src/modules/verwaltung/urlaubMonatZu.js → import() abschluss/repository, sperrLesung, queryClient |
-| wortlaut-459 | OUVERT chez M9 | — |
+| ~~audit-knopf-ohne-grund (S38)~~ | **FERMÉ** : M9 m9/audit-knopf-s38-1204 @eb6738c0b0 (14 + les 5 de M13) + M12 @0794501959 (7 LnVersandSchirm), train6 | ln/ZahlungseingangFeld:32 ; tagesbericht/AnhaengeBlock:108, NetzCockpit:231/294/296/482, NetzRegelTest:249/274, NetzSchutzEinstufung:141, NetzVorschlaege:121/124, QeAnlegen:42 (M13 a fait les 5 hors zone : f1d41073c9) |
+| ~~t40/t40-regel-graph-rein~~ | **FERMÉ** : M9 m9/urlaub-injektion-1204 @fcdd720a77 (injection), train6 — les 9 contournements IIFE de M13 y sont RETIRÉS (cycle disparu), ne pas réappliquer | 1e415d5a45 : src/modules/verwaltung/urlaubMonatZu.js → import() abschluss/repository, sperrLesung, queryClient |
+| ~~wortlaut-459 (part M9)~~ | **FERMÉ** : M9 m9/rouges-base-1204 @d870ec83ea, train7 ; restent 9 selects de LnVersandSchirm chez M12 | — |
 
 ## Gardes d'environnement (pas des défauts)
 parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · profils verw-c-sondes (dist avant vitest) · lauf4/banc-spielen (TZ=Berlin exigé, 165/165 à Berlin) · lauf4/banc-doublon (charge).
