@@ -43,7 +43,11 @@ const ZAEHLT = new Set(["genehmigt", "abgerechnet"]);
 export function nachtragStichtag(n) {
   if (!n || typeof n !== "object") return null;
   const v = Array.isArray(n.verlauf) ? n.verlauf : [];
-  for (let i = v.length - 1; i >= 0; i--) {
+  for (let i = v.length - 1; i >= 0; i--) {   // M10-B3 (04.12) : l'ACCORD d'abord — la facture (abgerechnet) ne déplace plus l'Erlös de période
+    const e = v[i];
+    if (e && String(e.nach || "") === "genehmigt" && e.ts) return e.ts;
+  }
+  for (let i = v.length - 1; i >= 0; i--) {   // accord antérieur au Verlauf : la facture, comme avant
     const e = v[i];
     if (e && ZAEHLT.has(String(e.nach || "")) && e.ts) return e.ts;
   }
