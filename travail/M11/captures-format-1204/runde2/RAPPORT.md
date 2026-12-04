@@ -1,6 +1,6 @@
 # PROJEKT-FORMAT-1204 · tour 2 (réponse au « PAS POSABLE » de M3) — M11, 04.12
 
-**SHA FINAL : 428ae9eeea**. C'est f855c957b7 fusionné avec m3/hotfix-pjband-1204 @ecb654f141 (le correctif de la barre Ressort, prod). La fusion s'est faite sans conflit : la ligne 431 de ProjekteBereich est celle de M3, telle quelle, le fichier fait toujours 1197 lignes et LvLosePanel est toujours ligne 786.
+**SHA FINAL : 99e044ecfd** (tour 2b, ci-dessous). Avant le tour 2b : 428ae9eeea. C'est f855c957b7 fusionné avec m3/hotfix-pjband-1204 @ecb654f141 (le correctif de la barre Ressort, prod). La fusion s'est faite sans conflit : la ligne 431 de ProjekteBereich est celle de M3, telle quelle, le fichier fait toujours 1197 lignes et LvLosePanel est toujours ligne 786.
 
 Les captures `nachher/` ont été **refaites sur 428ae9eeea** : 54 images, 0 débordement, 0 erreur. Elles couvrent la liste, le registre, les Nachträge avec le bloc de décision, Los 011, LV & Lose et les autres vues du modèle, en 390/1280, clair et sombre. J'ai relu la liste, Los 011 et LV.
 
@@ -84,3 +84,31 @@ Empreintes md5 :
 
 - Les 3 lignes d'information sous la vue Los (Nachträge / Bezahlt / Budget DB) sont encore hors cadre. Elles viennent d'un autre bloc du panneau ; c'est la prochaine passe avec LV & Lose.
 - À 390, le Cockpit fait encore ≈ 6 300 px (4 blocs Los dépliés). Je propose de replier chaque Los au téléphone ; j'attends ton accord.
+
+
+## Tour 2b — retours de M3 (13:14Z) sur la vue Nachträge du modèle et sur Los 011
+
+Commits f771c74510 et 99e044ecfd, sur 428ae9eeea qui contient déjà ecb654f141. Toutes les captures `nachher/` ont été **refaites sur 99e044ecfd** : 54 images, 0 débordement, 0 erreur.
+
+| # | Défaut (M3) | Corrigé | Capture |
+|---|---|---|---|
+| 1 | 1280 : la colonne « Menge genehmigt » du registre NT est coupée, la synthèse coupée après « brutto » | En-têtes courts (libellé entier en infobulle) ; Preis, beantragt am, brutto et Bemerkung passent dans le dépliant ⌄ de la ligne. Défilement mesuré dans Chromium : **0 px** pour les deux tableaux (banc) | nach-nm-nachtraege-1280-* |
+| 2 | 390 : les deux tableaux sont coupés | Synthèse : une ligne par Los (comptes + genehmigt €). Registre : une carte par NT (NT-Nr + statut en tête, Los · Position, Kurztext, montant à droite, ⌄). **0 px** de défilement | nach-nm-nachtraege-390-* |
+| 3 | Bloc de décision : « Menge genehmigt » orphelin, Grund pleine largeur, flèches-texte, boutons empilés | Une carte par NT à décider. En-tête : NT-Nr, statut, Betreff, montant à droite. Ligne de champs : Menge genehmigt (table compacte, champ 44 px) **à côté de** Grund (≤ 480 px, mention « Pflicht bei Ablehnung und Storno » en petit). Actions : principale btn-dark (genehmigt / beantragen), secondaire « abgelehnt » discrète, le reste (storno + gestes d'aujourd'hui) derrière « … ». Icônes, plus de « → » ; sur une seule ligne aussi à 390 (banc) | nach-nm-nachtraege-* |
+| 4 | Liste NT-011-001… en doublon sous le bloc | Supprimée. Les gestes d'aujourd'hui (« … », modellExtras) d'un NT sans décision en cours vivent dans le ⌄ de sa ligne du registre (une fois par NT) | idem |
+| 5 | Aide « Status Genehmigt + Menge… » permanente | Repliée dans « So funktioniert's » | idem |
+| 6 | Monate ab Start 1,3142 | 1 décimale, à l'affichage seulement (1,3) | nach-nm-los-los_011-1280-* |
+| 7 | Rechnung brutto trop étroit | Champ de 100 px, chiffres alignés à droite. Ombres de bord sur les tableaux du modèle qui restent plus larges que leur cadre (le tableur de 22 colonnes, l'Erfassung au téléphone) : le défilement se voit | idem |
+| 8 | « Leistungsnachweis erfassen » en lien perdu | Bouton standard (44 px, cadre) | idem |
+| 9 | 14 tuiles | 6 tuiles clés (Budget, Bezahlt, Rest, % Rest + statut, RE offen, NT-Vorschlag) ; le reste en une ligne de méta discrète | idem |
+| + | Cockpit au téléphone ≈ 6 300 px (accord M3) | Chaque Los est replié, avec un bouton « Los anzeigen · % Rest · Alarme » : **6 276 → 3 136 px** | nach-nm-cockpit-390-* |
+
+Bancs :
+
+- dossier projekte + entete-modell-1123 + design.schrift-einheitlich + ext08 : **966/966 en UTC, 966/966 en Europe/Berlin** ;
+- Chromium du modèle : 34/34 (+6 cas : tableaux entiers, cartes, décision, pas de doublon, aide repliée, Los 6 tuiles / Monate) ;
+- Chromium projekt-format : 26/26.
+
+Empreintes md5 regelées avec note : Tracker **allumé** seulement (los_010/013, cockpit, antrag). Tracker éteint et clé du modèle éteinte : inchangés à l'octet.
+
+Banc t51-f6 « lecture seule » : seul le bouton de repli (`trk-los-zeigen`, qui n'écrit rien) est admis, avec une note.
