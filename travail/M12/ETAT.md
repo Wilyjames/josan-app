@@ -80,3 +80,4 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - 04.12 3b5a8d06dd (m12/of3-einladung-1203, contient le train 131d3536d5) : secret du tic né dans la base (20261204001200 ln_mail_dienst_ok, edge ln-mail), fiche d'installation docs/schalter/ln-mail-einrichtung-1204.md (préparée, non exécutée), admin-accounts module absent → chemin d'hier. Bancs 1295 verts.
 - 04.12 fiche ln-mail-ms-1203 alignée (Vault aléatoire), avance rapide de m3/train2-1204 @272e84693a.
 - 04.12 audit S38 : 7 boutons LnVersandSchirm avec title (avance rapide m3/train5-1204 @3ae450df14).
+- 04.12 179a9146a1 : rouges de base LnVersandSchirm — 459 (9 JosanWahl), VT10F (« Jetzt versenden »), perf-0511 lecteurs ② (règles pures → src/modules/projekte/lnVersand/lnMailRegeln.js, kern ré-exporte). Restent hors M12 : 459 ProjektLnModus (M9), entete-modell-1123 (préexistant train5).
