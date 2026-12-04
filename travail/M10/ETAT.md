@@ -946,3 +946,20 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **En cours** : A1b (int5), A16b (int6), V5, A3 T14 (@a6119c0e06), A6 T3, A9 T8, A13 T17 (@0c2c6debfb), A14 T6b (bancs en arrière-plan), A15 (relecture int5 seulement), C5 (intégration C @4321485b4d).
 - **Rapports** portés sur le bus. Les RELAIS-* sont rangés dans GRAND-CHANTIER/{A,C}/passations/ ; les doublons des PASSATION-* sont retirés (copies identiques déjà dans passations/).
 - **Question à la propriétaire** : aucune nouvelle. Les 4 sessions M40 attendent sa validation dans l'autre compte.
+
+## 20:15Z — point horaire
+- Correction d'heure : les labels « ~20:55Z » et « ~21:10Z » de DEMANDE-TRAVAIL-M10.md (missions 3 et 4) et des décisions 86–94 valent en réalité ~19:55Z et ~20:05Z (heure de Berlin lue par erreur).
+- **Prod** : train17 6e93260ea5 (M3, 19:47Z, présentation seule). Décision 98 : toutes les intégrations la fusionnent avant la pose.
+- **Livrés depuis 19:15Z** :
+  - T3 final @710b83d430 (posable) ;
+  - porte visuelle int6 V5 @83a565627b ;
+  - T14 A3 @aad2f945c4 (fusion avec l'ancien conteneur → M40-T14F) ;
+  - intégration C C5 @873c8ae212 (mise sur la prod actuelle → M40-CI) ;
+  - relecture A15 finale (int5 GO sauf G2 ≤ 700 ms) ;
+  - relecture-2 M40-R2, deux passes.
+- **Intégration 5** @9b19dfedec : bloquée par G2 pire cas (UTC 691,8, Berlin 713,8 > 700). Décision 82 : rejeu seul, puis gain dans le code sans toucher la borne (A1b).
+- **Intégration 6** @fbca9553c0 (A16b) : visuel-6, T16 (+201980), int5 WIP et T3 fusionnés. Attend T8 (A9), T17 (A13 : rouge t12-etat-cible, l.97 de 201320), T6b (A14 : porte visuelle + 201950 sur 200800) et T14 fusionné (M40).
+- **Équipe B** (M40-BI) : m10/b-integration-1204 @35a9e359ea en cours. Portes visuelles B1 @e10ca498d1, B2 @ac390b15b9, B4 @d9ca3c15cc faites ; B5 sans écran changé.
+- **M40** : 4 fenêtres (BI, R2, V16, T3B) ; missions 3 (T14F), 4 (CI) et 5 (T12 ids) en file.
+- **En cours ici** : A1b, A16b, A9 (T8), A13 (T17), A14 (T6b). A3, A6, A15, C5 et V5 ont fini.
+- **Questions à la propriétaire** : la fiche C (FICHE-PROPRIETAIRE.md, questions 1–17 ; n° 15 = table Tätigkeit → position du LV, donnée à vous).

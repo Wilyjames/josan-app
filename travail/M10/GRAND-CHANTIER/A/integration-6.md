@@ -168,3 +168,24 @@ La porte visuelle V5 n'est PAS encore dans l'intégration 5 (à refusionner quan
 ## B6. File d'attente annoncée par M10
 - T3 (m10/a-t3-1204, 20261204200600 + inverse, clé netz:signal_einmal_1204, une ligne dans src/modules/notifications/repository.js) :
   à fusionner QUAND M10 transmet la tête finale d'A6 (décisions 73, 75, manifeste, voisins Berlin en cours). Pas encore fusionné.
+- T14 : NE PAS fusionner m10/a-t14-1204 directement. Fusionner m10/a-t14-fusion-1204 (M40, décisions 90–91 : base A3 ; 200300/200310/200320
+  gardées ; 200000 non modifiée) QUAND M40 la déclare livrée dans travail/M40/ETAT.md. Condition 4 de M3 : dernier corps de
+  netz_zwilling_verlauf avec « -- lot T0 » ET « -- lot T14 » (banc grep après rejeu pglite de toute la chaîne). Pas encore livrée.
+
+## B7. T3 et porte visuelle 6
+| SHA | objet |
+|---|---|
+| 2fbcd99cbd | merge de T3 m10/a-t3-1204 @710b83d430 (tête finale A6) : conflits d'union ETAT-CIBLE.json/.md (+ netz:signal_einmal_1204) ; vertretung NACH + 200600. Légers signal-einmal ×2 + notifications/__tests__ verts UTC. |
+| 10706ec03a | merge de m10/a-visuel-6-1204 @83a565627b (contient visuel-5 + « Durchrechnen » unique ; décisions 79, 80) — sans conflit. M10 prévenu (retrait de /home/user/wt/visuel-5 et visuel-6). |
+Légers tagesbericht (190 fichiers, UTC, sur 10706ec03a) : 2774 verts, 5 rouges + 2 fichiers Chromium non chargés hors banc :
+- schritt-steuerung-1204-aus (AN) et styles.test.js (14 classes tb-schritt* de SchrittSteuerung.jsx) : WIP T8 d'A9 (décision 81) → refusionner T8 à sa livraison ;
+- app-kopplung ① et erfassungs-stand ⑤ : App.jsx / enteteModell.js IDENTIQUES à la base intégration 5 (git diff vide) → préexistants, hors intégration 6 ;
+- zwilling-lernen-komplett ⑦ (< 50 ms) : mesure sous contention (lancée hors verrou) → à juger en banc.sh --seul ;
+- netz-echt-text-1202-chromium / netz-echt-alles-text-1202-chromium : leur build Chromium ne charge pas `rejeuRechner.worker.js?worker&inline` lancé hors banc (le fichier existe) → à rejouer sous banc Chromium.
+- fbca9553c0 : eslint 0 sur les 124 fichiers JS changés depuis la base intégration 5 (2 erreurs du lot T6a corrigées sans changer le comportement). `eslint .` sur tout le dépôt : 448 problèmes (411 erreurs) au banc — dépôt entier, hors périmètre (préexistant, non trié ; un 2e passage hors verrou a été tué par la mémoire).
+- Build (banc, fb7d6c14ff) : **140 assets** (borne 140).
+- Rouges dus à des lots WIP, transmis à M10 (non corrigés : fichiers des lots) :
+  · T17 (A13) : t12-etat-cible « couvre exactement » — 201320 l.97 lit 2 clés dans une même expression ; l'inventaire n'en voit qu'une → zwilling:eskalation_verantwortung_1204 paraît en trop dans ETAT-CIBLE.json. Correctif proposé : deux lectures séparées.
+  · T8 (A9) : NetzSteuerung → SchrittSteuerung → rejeuRechner (`?worker&inline`) en statique : les bancs Chromium M9 netz-echt-text-1202 / netz-echt-alles-text-1202 ne se construisent plus (rolldown).
+- netz-echt-alles / -anwenden : leur base « sans 000520 » exclut maintenant 200500, 201970, 201980 (a6c5d5368a, fb7d6c14ff) ; echt2 Berlin 59/59 ; UTC : worker tué (mémoire, eslint concurrent) → rejeu echt3 en file.
+- deckel ⑤ (mesure) en --seul : vert UTC et Berlin (a6c5d5368a) ; sous contention il rougissait (1171 ms > 1000) — norme décision 43.

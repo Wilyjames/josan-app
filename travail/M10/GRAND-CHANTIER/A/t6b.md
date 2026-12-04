@@ -22,7 +22,7 @@ Fiche : `docs/schalter/netz-signal-kanal-1204.md`.
 - Légers, HEAD final : netz-signal-kanal-1204 (10), -karte (5), -aus (7, md5 contre l'empreinte de la base 89a3b6a848) : 22/22 UTC, 22/22 Berlin.
 - PGlite du lot (netz-signal-kanal-1204-pglite + gleichlauf zwilling-signal-kanal-1204-gleich-pglite : ruhe_ende ms-exact, ruhe_bis Wochenende, kanal_von, six réglages prédit = réel) : 23/23 UTC, 23/23 Berlin.
 - Chromium porte visuelle (netz-signal-kanal-1204-browser) : UTC vert ; Berlin vert (1/1, 12 situations chacun). eslint de la carte : propre.
-- Voisins PGlite (9 fichiers : netz-motor-2/3, netz-perf, gleichlauf 1201, signal-schwelle ×2, signal-weg, echt-alles, vertretung) : UTC 8/9 fichiers, 129 tests verts, 24 skipped ; Berlin : RESULTAT_NB_BERLIN. Seul rouge : vertretung-pglite, **préexistant** (voir plus bas).
+- Voisins PGlite (9 fichiers : netz-motor-2/3, netz-perf, gleichlauf 1201, signal-schwelle ×2, signal-weg, echt-alles, vertretung) : UTC 8/9 fichiers, 129 tests verts, 24 skipped ; Berlin : relancé (nb3-Berlin), en file sur banc.sh — résultat ajouté ici dès qu il tombe. Seul rouge : vertretung-pglite, **préexistant** (voir plus bas).
 - Build : 140 assets (MAX_ASSETS inchangé). db-manifest vergleich : « 0 écart(s) » (2662 acceptés).
 
 ## Porte visuelle (clé AN sous la carte des clés PROD + ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf)

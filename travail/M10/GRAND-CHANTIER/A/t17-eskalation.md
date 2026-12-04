@@ -1,6 +1,6 @@
 # Rapport A13 — t17-eskalation (LIVRÉ)
 
-**Branche** `m10/a-t17-eskalation-1204` @**94a38ecda4**, poussée. Rien n'est posé : c'est M3 qui pose.
+**Branche** `m10/a-t17-eskalation-1204` @**857ccafce2**, poussée. Rien n'est posé : c'est M3 qui pose.
 **Base** : 4138fecc75 = prod ecb654f141 + merge de origin/m10/zw-eskalation-1204 @70b43c430d (lot G2 ; contient l'ancien G1 via train13).
 **Commits** : signés M10-A13, sans attribution.
 - a54a9d8f62 : WIP de l'agent précédent.
@@ -8,6 +8,7 @@
 - 9b69f41abb : banc gleich corrigé.
 - 78e0c249ff : entrée du manifeste.
 - 94a38ecda4 : migration renumérotée en 20261204201320.
+- ac8fac9fa1, 0c2c6debfb, 8ba32e1809, 857ccafce2 : porte visuelle (présentation de la carte, scène et banc Chromium).
 
 ## Ce que j'ai repris
 - **Repris de l'agent précédent**, via son commit WIP a54a9d8f62 et sa note RELAIS-t17-eskalation.md. Je l'ai gardé entier et jugé juste :
@@ -73,6 +74,31 @@
   - ① clé AN : il va à la fonction responsable ou à la GF, et les jumeaux suivent le moteur ;
   - test du même banc : sans la marque, le jumeau sonne la `leitung_funktion` partout.
 - **Temps** : le passage du moteur dans le petit monde du banc reste sous 1 s (assertion). Je n'ai pas fait de mesure au volume réel.
+
+## Porte visuelle (règle de la propriétaire, 04.12)
+Écran neuf : la carte « Eskalation: Kette und verantwortliche Funktion » du Cockpit. Clés AN, sous la carte des clés d'en-tête de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf), données inventées.
+- **Captures** (390 et 1280, clair et sombre ; états : repliée, ouverte, simulée, übernommen, Eskalationskette) : `/home/user/rapports/A/captures-visuel-1204/t17-eskalation/`. Je ne les ai pas écrites sur le bus : le brief interdit d'y travailler. À porter par M10 dans `travail/M10/captures-visuel-1204/t17-eskalation/`.
+- **Banc Chromium** `src/modules/tagesbericht/__tests__/zwilling-verantwortung-1204-browser.test.js`, scène `__tests__/browser/zwilling-verantwortung.{html,jsx}`. À chaque état, il vérifie :
+  - aucun débordement horizontal, ni de la page ni de la carte ;
+  - au plus 2 graisses dans la carte ;
+  - cibles ≥ 44 px (une case à cocher se mesure par son libellé) ;
+  - contraste AA du texte, mesuré au repos ;
+  - aucun emoji dans la carte, hors la partie du lot G2 ;
+  - case à cocher et libellé sur la même ligne.
+  Il vérifie aussi le parcours : repliée = 0 lecture, ouverte = 1 lecture, la liste blanche du serveur dans la liste, Simulieren 0 appel, Übernehmen 1, Zurücksetzen 1, « Eskalationskette ».
+
+| défaut constaté (en regardant les captures / mesures) | corrigé | capture |
+|---|---|---|
+| emoji isolés dans la carte (🧭 titre, 🔒 garde-fou, ▶ ✖ ✔ ↩ ⏳ boutons) | retirés de la carte (la partie G2 garde les siens : son fichier n'est pas à moi) | 390-hell-1-zu, 390-hell-3-simuliert |
+| 3 à 4 graisses (400, 600, 650, 700) | 2 graisses : texte et `--fw-text`, règle portée par la carte seule (aucune feuille commune) | 1280-*-2-offen |
+| tailles en `--fs-*` | jetons `--t-text` / `--t-klein` | toutes |
+| boutons-pilules géants de 52 px | boutons à la hauteur des champs (`--tap`) | 390-hell-3-simuliert |
+| en-tête : une pilule bordée DANS la carte bordée | en-tête discret, sans bordure | 390-hell-1-zu |
+| « Gilt jetzt » en gras nu | `.pa2-chip` | 1280-dunkel-2-offen |
+| le garde-fou « Geschützter Ablauf » écrit deux fois (au-dessus et dans le résultat) | une seule fois (règle 8) | 390-hell-3-simuliert |
+| contraste mesuré à 1,2 pendant la transition de survol | mesure au repos (souris hors carte, transitions finies) ; au repos, tout est AA | — |
+
+Reste, hors de mon fichier : la partie « Eskalationskette » du lot G2 (`EskalationKetteTeil.jsx`) garde ses emoji de boutons et ses boutons de 52 px. Ses graisses sont ramenées à 2 par la règle de ma carte. À traiter par le porteur de G2 ou par A1, avec les bancs md5 de G2.
 
 ## Dépendances d'allumage (dans l'ordre)
 1. Poser 20261204100050 (G2), puis 20261204201320.
