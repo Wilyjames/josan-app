@@ -42,7 +42,7 @@ const START = {
 const SIG = { netz_motor_schutz: "public.netz_motor_schutz(text,integer,text)",
   netz_motor_stufe: "public.netz_motor_stufe(text,text,integer,text,boolean)", netz_geld_stufe1_verlauf: "public.netz_geld_stufe1_verlauf(text)" };
 const NEU = ["netz_paie_schritt_an()", "netz_paie_schritt_tx()", "netz_paie_schritt_lohn(text,integer,text,jsonb)", "netz_paie_schritt_wort(integer,text,jsonb)",
-  "netz_paie_schritt_klasse(text,integer,text)", "netz_kunde_stufe3_an()", "netz_kunde_stufe3_tx()", "netz_kunde_stufe3_geldwort(text)",
+  "netz_paie_schritt_klasse(text,integer,text)", "netz_paie_schritt_leitung(text)", "netz_kunde_stufe3_an()", "netz_kunde_stufe3_tx()", "netz_kunde_stufe3_geldwort(text)",
   "netz_kunde_stufe3_geld(text,integer,text,text)"];
 const AKT = ["starten", "schliessen", "weitergeben", "erinnern"];
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;

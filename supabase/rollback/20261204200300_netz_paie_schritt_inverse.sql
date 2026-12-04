@@ -112,6 +112,7 @@ grant execute on function public.netz_motor_schutz(text, int, text) to service_r
 
 -- ② les fonctions neuves
 drop function if exists public.netz_paie_schritt_klassen();
+drop function if exists public.netz_paie_schritt_leitung(text);   -- greffe M40-T14F (fusion)
 drop function if exists public.netz_paie_schritt_klasse(text, int, text);
 drop function if exists public.netz_paie_schritt_wort(int, text, jsonb);
 drop function if exists public.netz_paie_schritt_lohn(text, int, text, jsonb);

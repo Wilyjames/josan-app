@@ -176,6 +176,27 @@ $$;
 revoke all on function public.netz_paie_schritt_klasse(text, int, text) from public, anon, authenticated;
 grant execute on function public.netz_paie_schritt_klasse(text, int, text) to service_role;
 
+-- ④-bis M40-T14F (fusion, greffe de m10/zw-paie-schritt-stufe3-1204 @d2f917e5c6, netz_paie_schritt_natur) : un Ablauf que la
+--   LEITUNG a classé « paie » dans l'Einstufung (geaendert_von renseigné — pas l'Einstufung de départ de 000480 ; aussi un modèle
+--   recréé sous le même nom) reste paie EN ENTIER : la paie par étape ne libère aucune de ses étapes. Jamais null (le défaut de
+--   l'ancien conteneur : null → la garde jouait de travers). Seule la partie « Leitung » est greffée : « le nom dit la paie »
+--   contredirait la base A3 (abwesenheit_ersatz#2 libérée) — question à M3.
+create or replace function public.netz_paie_schritt_leitung(p_ablauf text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p_ablauf is not null and to_regclass('public.netz_schutz_klassen') is not null and exists (
+    select 1 from public.netz_schutz_klassen k left join public.tagesbericht_ablaeufe b on b.id = k.element
+     where k.art = 'ablauf' and k.kategorie = 'paie' and k.geaendert_von is not null
+       and (k.element = p_ablauf or (b.name is not null and public.netz_echt_alles_norm(b.name) = public.netz_echt_alles_norm(
+             coalesce((select a.name from public.tagesbericht_ablaeufe a where a.id = p_ablauf), '')))));
+$$;
+revoke all on function public.netz_paie_schritt_leitung(text) from public, anon, authenticated;
+grant execute on function public.netz_paie_schritt_leitung(text) to service_role;
+
 -- ⑤ netz_motor_schutz : le corps EN VIGUEUR (20261202000520) + les lignes « -- lot T14 » -----------------------------------
 create or replace function public.netz_motor_schutz(p_ablauf text, p_nr int, p_signal text)
 returns text
@@ -215,7 +236,7 @@ begin
     v_klasse := public.netz_schutz_klasse_von(p_ablauf, p_nr, p_signal);
     if p_nr is not null and v_a.id is not null and public.netz_paie_schritt_tx() then v_pe := public.netz_paie_schritt_lohn(p_ablauf, p_nr, p_signal, v_a.schritte); end if;   -- lot T14 : décision de la propriétaire (04.12) « paie classée PAR ÉTAPE, seules les étapes Lohn restent au niveau 1 » — clé AN, sous la décision « tous les Abläufe », geste d'UNE étape seulement (hier : —)
     if v_pe then return 'paie'; end if;   -- lot T14 : l'étape Lohn reste paie (≤ 1), jugée AVANT « extra », « neu » et toute autre catégorie, comme hier
-    if v_pe is false then null; else   -- lot T14 : étape connue et pas Lohn → le jugement « un mot de paie n'importe où dans l'Ablauf, l'Ablauf parent classé paie » ci-dessous ne joue pas pour elle ; sinon il joue, à l'identique
+    if v_pe is false and not public.netz_paie_schritt_leitung(p_ablauf) then null; else   -- lot T14 : étape connue et pas Lohn, dans un Ablauf que la Leitung n'a pas classé paie (greffe M40-T14F) → le jugement « un mot de paie n'importe où dans l'Ablauf, l'Ablauf parent classé paie » ci-dessous ne joue pas pour elle ; sinon il joue, à l'identique
     -- relecture M3 n° 6 (M2) : les mots de la décision jugent le texte AVEC ses accents (« payé », « primé » ne sont pas paie) ; la liste
     -- de 000480, le texte normalisé (hier : les deux sur le texte normalisé)
     if public.netz_echt_alles_lohnwort(v_n) or public.netz_schutz_wortliste(public.netz_echt_alles_norm(v_n)) = 'paie'
