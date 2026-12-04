@@ -144,3 +144,4 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - 13:23Z — format LN, relecture M3 (Fehlend, 4 points) : m13/ln-format-1204 @3b8ab0ca78 (après fusion ecb654f141 @d8a8c171df) ; banc ⑥ ; captures nachher refaites. 192 fichiers UTC puis Berlin en cours.
 - 13:48Z — format LN : toutes les captures refaites sous la carte des clés de PROD (pas de ModulKopf) ; banc ⑦ ; m13/ln-format-1204 @6144fd1f02.
 - 14:38Z — format LN tour 2 (relecture M3 14:12Z) : m13/ln-format2-1204 @12c770a2d7 ; captures avant/après (clés de prod) et TABLEAU dans captures-format2-1204/ ; 261 fichiers UTC puis Berlin à suivre.
+- 15:11Z — format LN tour 2 : réserves train15b (cadenas ouvert, .ln-ikon de base hors LN, capture Baustellen-Postfach) ; m13/ln-format2-1204 @76d6135164 ; captures après refaites ; 261 fichiers UTC en cours.
