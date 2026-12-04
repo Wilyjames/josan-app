@@ -20,7 +20,7 @@ import { euro } from "../../../lib/format.js";
 import { vierLose, register } from "./fixtures/t51-vier-lose.js";
 import { flach, alle } from "./rev-projekte-1111-flach.js";
 
-const PROD = readFileSync(new URL("./fixtures/t51-w2-aus-prod.html", import.meta.url), "utf8").trimEnd();
+const PROD = readFileSync(new URL("./fixtures/t51-w2-aus-prod.html", import.meta.url), "utf8").trimEnd();   // 04.12 (tour 3) · int15 #10, accord M3 13:42Z : dans ce rendu figé, seul l’en-tête « LV & Lose » change (tuile d’icône + capitales) — exprès, aucune borne relevée
 const nachtraegeProd = () => register().map((n) => ({ ...n, positionen: n.positionen.map(({ mengeGenehmigt, ...p }) => p) }));   // eslint-disable-line no-unused-vars
 const daten = (nt = register()) => ({ reg: [], zuordnung: {}, nachtraege: nt });
 const modellProjekt = () => ({ ...vierLose(), nachtragModell: true });
@@ -71,7 +71,8 @@ describe("③ clé AN + drapeau : les vues du modèle", () => {
   const vue = (ansicht, props = {}) => rendre(modellProjekt(), { ansichtStart: ansicht, darfEntscheiden: true, drole: "chefin", ...props }, daten());
   it("seg2 standard, les vues dans l'ordre, libellés « Los <code> » ; aucun bloc de l'écran d'hier", () => {
     const html = vue(undefined);
-    expect(html).toContain('class="seg2 wide no-print"');
+    // 04.12 · PROJEKT-FORMAT-1204 (cahier M3) : les onglets de la maison (soulignés) remplacent la bande seg2 — mêmes vues, même ordre
+    expect(html).toContain('class="nm-reiter no-print" role="tablist"');
     const ids = [...html.matchAll(/data-testid="nm-ansicht-([^"]+)"/g)].map((m) => m[1]);
     expect(ids).toEqual(ORDNUNG);
     const woerter = [...html.matchAll(/data-testid="nm-ansicht-[^"]+">([^<]+)</g)].map((m) => m[1]);

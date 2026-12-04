@@ -92,7 +92,7 @@ describe("A1-13 · retirer une A-Nr / une Baustelle du Projekt se demande", () =
 
   it("elle NE promet PAS l'irréversible — on ré-attache juste en dessous", () => {
     expect(fn.replace(/Rückgängig[^"]*/g, "")).not.toMatch(UNWIDERRUFLICH);
-    expect(SRC, "le ré-attachement existe toujours").toMatch(/➕ \{tt\("zuordnen"\)\}/);
+    expect(SRC, "le ré-attachement existe toujours").toMatch(/<LinienIcon name="plus" size=\{16\} \/>\{tt\("zuordnen"\)\}/);   // 04.12 (M11, PROJEKT-FORMAT-1204, M3 : « pas d'emoji, icônes du design system ») : l'emoji devient l'icône au trait de la maison
   });
 });
 
