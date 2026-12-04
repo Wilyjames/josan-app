@@ -25,7 +25,7 @@ import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwell
 import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12)
 // M10 (04.12) lot G1 « rejeu global » (clé zwilling:rejeu_global_1204) : tout le réseau, jumeau rapide, par tranches (hier : sans)
 import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
-import { globalRechnen } from "../../zwillingRechner/rejeuGlobalRechner.js";
+import { globalRechnenNetz, globalRechnerSchliessen } from "../../zwillingRechner/rejeuGlobalRechner.js";   // G1-bis : dans son Worker (hier : globalRechnen, sur le fil)
 import { prozent } from "../steuerungTempo.js";
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
@@ -85,7 +85,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   };
   useEffect(() => entwurfAbonnieren(() => aufnehmen(entwurfAktuell())), []);
   // la carte disparaît : la simulation en cours s'arrête (son Worker est tué)
-  useEffect(() => () => { if (lauf.current) lauf.current.abbrechen(); lauf.current = null; }, []);
+  useEffect(() => () => { if (lauf.current) lauf.current.abbrechen(); lauf.current = null; globalRechnerSchliessen(); }, []);   // G1-bis : et le Worker du rejeu global, s'il y en a un (hier : sans)
   // lecture à l'OUVERTURE seulement (jamais au rendu du Cockpit), hors du corps de l'effet
   useEffect(() => {
     if (!offen || verlauf !== undefined) return undefined;
@@ -172,14 +172,14 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     setSim({ schluessel, a, r });
     setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) });
   };
-  // M10 (04.12) lot G1 « rejeu global » : TOUT le réseau rejoué avec le réglage (jumeau rapide, rejeuGlobal.js), avancé par tranches
-  // sur le fil (globalRechnen : ≈ 12 ms, puis la main au navigateur) ; la barre seule se redessine ; « Abbrechen » : rien n'est gardé.
+  // M10 (04.12) lot G1 « rejeu global » : TOUT le réseau rejoué avec le réglage (jumeau rapide, rejeuGlobal.js) — G1-bis : dans le
+  // Web Worker du rejeu global (globalRechnenNetz ; sans Worker : par tranches sur le fil) ; la barre seule se redessine ; « Abbrechen » : rien n'est gardé.
   // Aucun appel, rien d'écrit (hier : sans).
   const simulierenGlobal = async (a) => {
     const ich = { abbrechen: () => {} };
     lauf.current = ich;
     setSim(null); setMeldung(null); setAlleNeben(false); setRechnet({ fertig: 0, gesamt: 1, global: true });
-    const l = globalRechnen(rejeuGlobalSchritte(verlauf, a), { gesamt: globalEinheiten(verlauf),
+    const l = globalRechnenNetz(verlauf, a, { gesamt: globalEinheiten(verlauf), faden: () => rejeuGlobalSchritte(verlauf, a),
       fortschritt: (f, g) => { if (lauf.current === ich && fortschritt.current) fortschritt.current(f, g); } });
     ich.abbrechen = l.abbrechen;
     let x;
@@ -191,7 +191,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     }
     if (lauf.current !== ich) return;
     lauf.current = null; setRechnet(null);
-    setSim({ schluessel, a, r: x.wert, ms: x.ms });
+    setSim({ schluessel, a, r: x.wert, ms: x.ms, worker: !!x.worker });
     if (x.wert && !x.wert.fehler) { setGrund((g) => g || grundVorschlag(a)); setMeldung({ fehler: false, text: tt(R.simuliert) }); }
   };
   const abbrechenGlobal = () => { anhalten(); setMeldung({ fehler: false, text: tt(GLOBAL_TEXT.abgebrochen) }); };
@@ -258,9 +258,12 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   // M10 (04.12) lot G1 « rejeu global » : la différence de TOUT le réseau (sous la clé seulement ; hier : sans)
   const NEBEN_ZEIGEN = 8;
   const globalErgebnis = () => {
-    const eigene = r.ablaeufe.filter((x) => x.eigen);
+    // G1-bis (relecture M3) : les deux listes viennent du calcul (rejeuGlobal.js : `direkte`, `andere`) — la même règle que l'en-tête
+    // « Nebenwirkungen … in N Abläufen » ; paliers globaux (alleDirekt) : tous les Abläufe qui changent, comme « Abläufe mit Änderungen ».
     const alleDirekt = r.aenderung && r.aenderung.art === "eskalation" && !r.aenderung.kette;
-    const andere = r.ablaeufe.filter((x) => !x.eigen && (alleDirekt || x.neben > 0 || x.verspaetet.vermieden > 0 || x.verspaetet.entstanden > 0));
+    const signalStufe = r.aenderung && r.aenderung.art === "stufe" && r.aenderung.stufeArt === "signal";
+    const eigene = r.direkte;
+    const andere = alleDirekt ? r.ablaeufe : r.andere;
     const sichtbar = alleNeben ? andere : andere.slice(0, NEBEN_ZEIGEN);
     const rollen = rollenZeilen(r, { funktionen });
     const sek = !Number.isFinite(sim.ms) ? null : sim.ms < 100 ? "< 0,1" : (sim.ms / 1000).toFixed(1).replace(".", ",");
@@ -269,10 +272,10 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     return (
       <div style={{ ...S.bereich }} data-regel-ergebnis={r.art} data-regel-global="">
         <p style={S.satz} data-regel-aenderung="">{aenderungText(sim.a, { modelle, funktionen })}</p>
-        <p style={S.text} data-regel-dauer={sim.ms}>{tt("Ganzes Netz nachgespielt")}: {anzahl === null ? tt(GLOBAL_TEXT.nicht_gelesen) : `${anzahl} ${tt("Abläufe")}`}, {tt("vier Wochen")}{sek ? ` · ${tt("gerechnet in")} ${sek} s` : ""}</p>
+        <p style={S.text} data-regel-dauer={sim.ms} data-regel-rechner={sim.worker ? "worker" : "faden"}>{tt("Ganzes Netz nachgespielt")}: {anzahl === null ? tt(GLOBAL_TEXT.nicht_gelesen) : `${anzahl} ${tt("Abläufe")}`}, {tt("vier Wochen")}{sek ? ` · ${tt("gerechnet in")} ${sek} s` : ""}</p>
         <ul style={S.liste} data-regel-zeilen="">{globalZeilen(r).map((z) => <li key={z.key} style={S.text} data-regel-zeile={z.key}>{z.text}</li>)}</ul>
         {eigene.length ? <>
-          <p style={fett}>{tt("Dieser Ablauf")}</p>
+          <p style={fett}>{tt(signalStufe ? "Abläufe dieses Signals" : "Dieser Ablauf")}{signalStufe ? ` (${eigene.length})` : ""}</p>
           <ul style={S.liste} data-regel-eigen="">{eigene.map((x) => <li key={x.ablauf_id || "-"} style={S.text}>{ablaufZeile(x, { modelle })}</li>)}</ul>
         </> : null}
         {andere.length ? <>
