@@ -1271,3 +1271,15 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 ## Train10 — m3/train10-1204 @65ba103155 (= train9 fa9d4ea589 + m13/rouges-1203 @27407b2a4b) — M3, 08:00Z
 - Bancs et docs seulement (shards UTC 11-12 de M13). Pas de pose. 5 fichiers touchés verts en UTC et en Berlin. Nouvelle base des branches.
 - m10/anciens39-worker-1204 non reprise : conflit avec la correction M9 déjà en prod, banc déjà vert.
+
+## Train11 — m3/train11-1204 @16c6b87d81 (= train10 + m9/s38-aus-1204 @ba0fccd098) — M3
+- Les titres S38 du NetzCockpit sont passés sous la nouvelle clé client ui:knopf_grund_1204 (AUS = Cockpit de la base fc3f77f57a à l'octet ; zwilling-lernen-1203-aus vert). lot2-09-lohn-ohne-bank : épinglage TZ Berlin du banc seulement.
+- Bancs : 253 fichiers, 3766 tests verts en UTC. En Berlin, 252/253 : seul netz-steuerung-tempo-1204-browser a échoué, sous charge (CPU ×4) ; relancé seul : 3/3 vert.
+- Staging : 1er essai 08:17Z stoppé par CMP-E2, disque à 99 %, aucun deploy. Les worktrees wt-dg-* déjà posés ont été supprimés, disque à 54 %. 2e essai 08:21–08:24Z : cmp IDENTIQUE, smoke 0/0.
+- Prod 08:24–08:32Z : carte 0824 INCHANGÉE ; cmp IDENTIQUE (9686091ea6→ et fa9d4ea589→) ; 1 ligne d'erreur.
+- 08:32–08:35Z : clé ui:knopf_grund_1204 = an, staging puis prod. cmp après IDENTIQUE (staging md5 988ef557…, prod md5 f967c8e8…, mêmes md5 qu'à la pose).
+
+## Train12 — m3/train12-1204 @354690de8c (= train11 + m12/badge-schrift-1204) — M3
+- LnVersandBadge : fontSize 12 → var(--fs-sm) (12 px, même rendu). design.schrift-einheitlich est vert ; 9 fichiers / 102 tests verts en UTC et en Berlin.
+- Staging 08:43–08:46Z : cmp IDENTIQUE, smoke 0/0. Prod 08:46–08:54Z : carte 0840 INCHANGÉE, cmp IDENTIQUE, 0 erreur.
+- Base prod : 354690de8c.
