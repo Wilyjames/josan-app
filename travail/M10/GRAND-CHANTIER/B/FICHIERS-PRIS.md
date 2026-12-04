@@ -44,3 +44,5 @@ docs/schalter/einsatzsteuerung-avis-eine-pro-woche-1204.md | B1
 src/lib/rechte.js | B4
 src/lib/__tests__/b4-*.test.* | B4
 docs/schalter/rechte-rt-wieder-lesen-1204.md | B4
+src/modules/projekte/components/Checkliste.jsx | B3
+src/modules/projekte/components/NachtragNachweis.jsx | B3
