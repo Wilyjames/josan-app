@@ -23,6 +23,8 @@ import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.j
 import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
 import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwelle.js";   // lot S (M10 04.12)
 import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12)
+import { zwillingEskalationAn } from "../zwillingEskalation.js";   // lot G2 (M10 04.12)
+import EskalationKetteTeil from "./EskalationKetteTeil.jsx";   // lot G2 (M10 04.12)
 // M10 (04.12) lot G1 « rejeu global » (clé zwilling:rejeu_global_1204) : tout le réseau, jumeau rapide, par tranches (hier : sans)
 import { zwillingRejeuGlobalAn, rejeuGlobalSchritte, globalEinheiten, globalZeilen, grenzenZeilen, rollenZeilen, ablaufZeile, GLOBAL_TEXT } from "../rejeuGlobal.js";
 import { globalRechnen } from "../../zwillingRechner/rejeuGlobalRechner.js";
@@ -255,6 +257,9 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const beleg = belegText(form.beleg);
   const signalNurAnzeige = form.art === "signal_schwelle";
   const schwelleAn = zwillingSignalSchwelleAn();   // lot S (M10 04.12) : AUS → la carte d'hier
+  // lot G2 (M10 04.12) : clé AN → une chaîne d'étape (noms du lot L, ou paliers avec jours) va à la chaîne réelle ; AUS : la carte d'hier
+  const ketteTeil = form.art === "eskalation" && Array.isArray(form.wert) && form.wert.length > 0 && zwillingEskalationAn()
+    && (kette || form.wert.every((x) => x && typeof x === "object"));
   // M10 (04.12) lot G1 « rejeu global » : la différence de TOUT le réseau (sous la clé seulement ; hier : sans)
   const NEBEN_ZEIGEN = 8;
   const globalErgebnis = () => {
@@ -319,7 +324,9 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
           <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
         {verlauf && !gesperrt ? (
           <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
-            {signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
+            {ketteTeil ? <EskalationKetteTeil key={JSON.stringify([form.ablaufId, form.nr, form.wert])} verlauf={verlauf} modelle={modelle} funktionen={funktionen}
+              artWahl={feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
+              entwurf={{ ablaufId: form.ablaufId || ablaufId, nr: form.nr === "" ? null : Number(form.nr), wert: form.wert, quelle: form.quelle, beleg: form.beleg }} onVerwerfen={verwerfen} onGeschrieben={laden} /> : signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
               {feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
               {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),

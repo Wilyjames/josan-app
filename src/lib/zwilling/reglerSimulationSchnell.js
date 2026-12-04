@@ -27,7 +27,7 @@
 //  PUR (hors `simulierenZerlegt`, qui ne fait que céder la main) : ni React, ni I/O, ni horloge. Ids, dates, nombres.
 // ============================================================
 import { PALIER_NAMEN, einstellungVon, stufeVon, schutzVon, allesFrei, berlinTag, berlinMitternacht, tagPlus,
-  stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)
+  stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, kettenVon, naechsteStufe, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)   // M10 (04.12) lot G2 : + kettenVon, naechsteStufe (hier : sans)
 import { signalWegNachStart } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
 
 const { historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
@@ -156,6 +156,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     return r;
   };
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
+  const ket = kettenVon(verlauf);   // M10 (04.12) lot G2 : null sans verlauf.eskalation (clé AUS) — hier
   const swg = signalWegNachStart(verlauf);   // M10 (04.12) lot G3 : false sans la marque (clé AUS) — hier
   const alles = allesFrei(verlauf);
   const paieCache = new Map();
@@ -535,11 +536,15 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
         const er = erVon.get(st.key) || [];
         if (er.some((a) => ["vorgeschlagen", "wartet", "eingespruch", "abgelehnt"].includes(a.zustand) || (a.zustand === "simuliert" && a.stufe < 2))) return true;
         const fait = er.filter((a) => ["ausgefuehrt", "kein_empfaenger"].includes(a.zustand) || (a.zustand === "simuliert" && a.stufe >= 2));
-        const palier = fait.reduce((mx, a) => Math.max(mx, a.palier), 0) + 1;
+        let palier = fait.reduce((mx, a) => Math.max(mx, a.palier), 0) + 1;   // M10 (04.12) lot G2 : let (hier : const)
+        const kette = ket ? ket.get(`${st.ablauf}#${st.nr}`) : undefined;   // M10 (04.12) lot G2 : la chaîne de l'étape (hier : —)
+        const naechste = kette ? naechsteStufe(kette, palier) : null;   // M10 (04.12) lot G2
+        if (kette && !naechste) return true;   // M10 (04.12) lot G2 : chaîne épuisée (rien à faire tant que les gestes ne changent pas)
+        if (naechste) palier = naechste.p;   // M10 (04.12) lot G2 : un palier absent de la chaîne est sauté
         if (palier > 4) return true;
         const letzt = fait.reduce((mx, a) => Math.max(mx, a.erledigt ?? a.erstellt), -Infinity);
         if (letzt > -Infinity && berlinTag(letzt) >= heute) return true;
-        const schwelle = schwellen[palier - 1];
+        const schwelle = naechste ? naechste.wt : schwellen[palier - 1];   // M10 (04.12) lot G2 : les jours de la chaîne (hier : w.paliers seul)
         if (schwelle === null || schwelle < 1) return true;
         if (kal.seit(ab, heute) < schwelle) return true;
         if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute)
