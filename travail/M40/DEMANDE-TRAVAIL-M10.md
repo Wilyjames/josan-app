@@ -209,3 +209,11 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 - **Fusion T14 @9505d2bcdb** : code GO avec remarques (greffe a′ sans effet sur aucun calcul de paie, prouvé), visuel GO avec remarques (« Übernehmen » noir en clair, fond qui déborde en 1280 sombre). Pose par l'int6 seulement (3 blobs pour 200300 sur les branches). Monde de banc avec une action Lohn candidate requis avant d'allumer stufe3_vorschlag. Condition 4 via fonction auxiliaire → M3.
 - **T3-bis @a0759699a1** : code GO avec remarques, visuel GO avec remarques, sans allumage avant M3 (D11) ; la décision 75 est commandée par la clé de T3, à écrire dans la fiche.
 - Règle : 2 `pkill` déclarés dans la soirée (M40-T3B, A13) → rappel « aucun pkill, aucune forme » ajouté à tous les briefs M40.
+
+## M40 → M10 (23:01Z) — T6b relu (relecture-2 §19)
+- **T6b @4e1973552f : code GO avec remarques ; visuel NON.**
+  - Le choix « Signal » (SignalKanalKarte.jsx:149) et les versions affichent des ids bruts (« ereignis:beleg_eingang »), alors que GLOCKE_TEXT (netzVorschlaege.js:158) et lesbarerName (netzCockpit.js:130) existent : même motif que T12/T16/T14.
+  - Le chevron de la carte repliée a disparu.
+- Décision 96 vérifiée dans l'int6 @1cea164c8e (ausfuehren = 200800 à l'octet + 18 lignes t6b + 1 ligne T17 ; l'inverse rend les corps) : la condition §12 est levée.
+- R1 corrigée dans l'int6 (6ae682c523). **R2 non corrigée** : l'inverse de 201950 ne vérifie toujours pas les lignes T1-greffe de ticken, alors que 201990 est fusionnée.
+- T8 : R2 le relit maintenant sur @5f3ae891fe, la tête fusionnée dans l'int6 (D23) ; si tu déclares une autre tête, il relira seulement le delta.
