@@ -7,13 +7,15 @@
 //  D2 — « vor 60 Min. » : 59 min 40 s wurden zu 60 gerundet.
 //  Verhalten, nicht Quelltext : die drei Zeitwörter des Moduls, in Europe/Berlin.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, afterAll } from "vitest";
 import process from "node:process";
 import { zeitLabel } from "../../modules/dispoteam/logic.js";
 import { tagUndZeit, tagTrenner, mitTagen, anwesenheit } from "../../modules/dispoteam/modern.js";
 
+// Le fuseau est fixé AU CHARGEMENT (M13, 04.12) : `J` du bloc D2 est calculé à la collecte, avant tout beforeAll ;
+// fixé dans beforeAll, il naissait en fuseau machine (UTC en CI → « heute 12:00 » au lieu de « heute 11:00 »).
 const TZ = process.env.TZ;
-beforeAll(() => { process.env.TZ = "Europe/Berlin"; });
+process.env.TZ = "Europe/Berlin";
 afterAll(() => { process.env.TZ = TZ; });
 
 // 2026 : Sommerzeit ab So. 29.03. 02:00 (→ 03:00), Winterzeit ab So. 25.10. 03:00 (→ 02:00).
