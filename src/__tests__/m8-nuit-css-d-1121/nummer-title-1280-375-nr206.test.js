@@ -35,6 +35,10 @@ async function blatt(breite, mobil, dunkel) {
     ...(mobil ? { hasTouch: true, isMobile: true } : {}) });
   await ctx.addInitScript((d) => { try { if (d) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ } }, dunkel);
   const page = await ctx.newPage();
+  // M13, 04.12 (même cause que treffpunkt-ellipse-390, 8a62eb4776) : le monde palette vit la semaine du lundi
+  // 09.11.2026 (PALETTE_MONTAG). « Vorherige Woche » depuis la semaine COURANTE n'y tombait que du 16 au 22.11 :
+  // rouge à coup sûr depuis le 23.11. L'horloge du navigateur est fixée au vendredi 20.11.2026 10:00 (Berlin).
+  await page.clock.setFixedTime(new Date("2026-11-20T10:00:00+01:00"));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
   await page.goto(basis + "/?dev=ma&welt=palette&mid=ma-13");
   await page.waitForSelector("[data-anker=ma-tabbar]", { timeout: 120000 });
