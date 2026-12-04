@@ -32,8 +32,17 @@
 //  chaque passage à 2/3 est d'abord simulé par le jumeau, puis allumé par le coordinateur.
 //
 //  PUR : ni React, ni I/O, ni horloge, ni écriture. Aucun nom de personne, aucune table de paie.
+//
+//  M10 (04.12, T13) — L'INSTANTANÉ À JOUR, clé CLIENT zwilling:katalog_1204 (livrée AUS ; seul « an » allume, lue par
+//  schalterAn À CHAQUE LECTURE) : sous AN, les lectures (katalogEintrag, katalogSchritte, katalogKette, katalogVerknuepfungen,
+//  katalogPruefen, katalogAktuell) lisent katalogModelle-1204.gen.json — l'export du 28.11 rejoué dans pglite avec les
+//  migrations postérieures et le geste Q-E (5 Abläufe neufs, X1…X3), scripts/netz-katalog-generieren.mjs --rejeu-1204 ;
+//  sous AUS, l'instantané du 28.11, à l'octet (les constantes KATALOG, KATALOG_GEMEINSAM, KATALOG_FUSION_IDS restent
+//  celles du 28.11 sous les deux états). Le catalogue 1204 n'est construit qu'à la PREMIÈRE lecture sous AN, une fois.
 // ============================================================
 import MODELLE_GEN from "./katalogModelle.gen.json";
+import MODELLE_GEN_1204 from "./katalogModelle-1204.gen.json";
+import { schalterAn } from "../schalterKarte.js";
 import { DRAHT_VORSCHLAEGE } from "./drahtVorschlaege.js";
 import { ABWESENHEIT_KETTE } from "../ketten/abwesenheit.js";
 import { BAUSTELLENENDE_KETTE } from "../ketten/baustellenende.js";
@@ -174,6 +183,16 @@ const SCHUTZ_SCHRITT = {
   "ust_bwa#4": ["unumkehrbar"],
   "vorschuss#1": ["person"], "vorschuss#2": ["geld"],
   "wochenplan_bestaetigung#1": ["unumkehrbar"],
+  // M10 (04.12, T13) : les 24 étapes neuves de l'instantané 1204 (fiche Q-E : E1…E5, X1…X3), classées COMME LE SERVEUR — table
+  //  netz_schutz_klassen (Ablauf et étape, 20261202000480) et juges de mots (netz_reglage_schutz, netz_motor_schutz) ; banc
+  //  zwilling-katalog-1204-pglite ⑤. Absentes de l'instantané du 28.11 : sans effet sous AUS. qm_jahresbewertung#2 : « frei ».
+  "ausschreibung_angebot#1": ["kunde"], "ausschreibung_angebot#2": ["kunde"], "ausschreibung_angebot#3": ["kunde"],
+  "ausschreibung_angebot#4": ["kunde"], "ausschreibung_angebot#5": ["kunde"], "ausschreibung_angebot#6": ["kunde"],
+  "qm_jahresbewertung#1": ["kunde"], "qm_jahresbewertung#3": ["kunde"], "qm_jahresbewertung#4": ["signatur"],
+  "steuer_finanzamt#1": ["geld"], "steuer_finanzamt#2": ["geld"], "steuer_finanzamt#3": ["geld"], "steuer_finanzamt#4": ["geld"], "steuer_finanzamt#5": ["geld"],
+  "altfall_klaerung#1": ["geld", "unumkehrbar"], "altfall_klaerung#2": ["geld", "unumkehrbar"], "altfall_klaerung#3": ["geld", "unumkehrbar"],
+  "projekt_wochenstatus#1": ["kunde", "geld"], "projekt_wochenstatus#2": ["kunde", "geld"], "projekt_wochenstatus#3": ["kunde"],
+  "neue_baustelle#7": ["kunde"], "jahresabschluss#6": ["signatur", "geld"], "nichtkonformitaet#5": ["kunde"],
 };
 /** Garde-fous propres à une étape de chaîne (en plus de : non réversible ou « ohne Tür » ⇒ unumkehrbar ; ceux de
  *  l'étape du modèle qu'elle exécute). */
@@ -212,8 +231,7 @@ function aktionVon({ schutz, ende, startet }) {
   return "weitergeben";
 }
 
-function bauen() {
-  const modelle = liste(MODELLE_GEN.modelle);
+function bauen(modelle) {   // M10 (04.12, T13) : les modèles en argument (hier : liste(MODELLE_GEN.modelle) lu ici)
   const zeilen = modelle.map((m) => {
     const f = FUSION[m.id] || null;
     const ketten = f && Array.isArray(f.ketten) ? [...f.ketten] : null;
@@ -269,12 +287,12 @@ function bauen() {
 }
 
 /** Le catalogue : une ligne par Abläuf modèle (48), dans l'ordre des ids. */
-export const KATALOG = bauen();
+export const KATALOG = bauen(liste(MODELLE_GEN.modelle));
 // M9 (01.12, réserve M3 : « ersatz_schichten compté 4 fois ») : les étapes d'une chaîne PARTAGÉE par plusieurs lignes
 //  ne sont plus recopiées dans chacune ; elles sont décrites UNE fois ici, avec la liste des lignes qui l'utilisent.
-export const KATALOG_GEMEINSAM = Object.freeze([...GEMEINSAME_KETTEN].map((kc) => {
+const gemeinsamBauen = (katalog) => Object.freeze([...GEMEINSAME_KETTEN].map((kc) => {   // M10 (04.12, T13) : le catalogue en argument (hier : KATALOG)
   const kdef = KATALOG_KETTEN[kc];
-  const von = KATALOG.filter((z) => liste(z.kette).includes(kc)).map((z) => z.id);
+  const von = katalog.filter((z) => liste(z.kette).includes(kc)).map((z) => z.id);
   return Object.freeze({
     kette: kc, geteiltVon: Object.freeze(von),
     schritte: Object.freeze(liste(kdef && kdef.schritte).map((x, i) => {
@@ -288,14 +306,44 @@ export const KATALOG_GEMEINSAM = Object.freeze([...GEMEINSAME_KETTEN].map((kc) =
     })),
   });
 }));
+export const KATALOG_GEMEINSAM = gemeinsamBauen(KATALOG);
 const NACH_ID = new Map(KATALOG.map((z) => [z.id, z]));
+
+// ------------------------------------------------------------
+//  5bis. M10 (04.12, T13) — L'INSTANTANÉ À JOUR (clé client zwilling:katalog_1204, AUS par défaut)
+// ------------------------------------------------------------
+export const KATALOG_1204_SCHALTER = "zwilling:katalog_1204";
+/** La clé : seul « an » allume (absente, « aus », « AN », carte illisible : l'instantané du 28.11). */
+export function katalog1204An() {
+  try { return schalterAn(KATALOG_1204_SCHALTER) === true; } catch { return false; }
+}
+const STAND_2811 = Object.freeze({ quelle: "2811", katalog: KATALOG, gemeinsam: KATALOG_GEMEINSAM, nachId: NACH_ID,
+  modelle: MODELLE_GEN.modelle, funktionen: MODELLE_GEN.funktionen });
+let stand1204 = null;   // construit à la première lecture sous AN, une seule fois
+function stand1204Bauen() {
+  if (!stand1204) {
+    const katalog = bauen(liste(MODELLE_GEN_1204.modelle));
+    stand1204 = Object.freeze({ quelle: "1204", katalog, gemeinsam: gemeinsamBauen(katalog), nachId: new Map(katalog.map((z) => [z.id, z])),
+      modelle: MODELLE_GEN_1204.modelle, funktionen: MODELLE_GEN_1204.funktionen });
+  }
+  return stand1204;
+}
+const stand = () => (katalog1204An() ? stand1204Bauen() : STAND_2811);
+/** Le catalogue que lisent les lectures ci-dessous : celui du 28.11 (AUS), ou celui du 04.12 (AN). */
+export function katalogAktuell() { return stand().katalog; }
+/** Les étapes partagées du catalogue lu (KATALOG_GEMEINSAM sous AUS). */
+export function katalogGemeinsamAktuell() { return stand().gemeinsam; }
+/** D'où vient le catalogue lu : « 2811 » ou « 1204 ». */
+export function katalogQuelle() { return stand().quelle; }
+/** Vrai dès que le catalogue 1204 a été construit (banc : il ne l'est jamais sous AUS). */
+export function katalog1204Gebaut() { return stand1204 !== null; }
 
 // ------------------------------------------------------------
 //  6. LA LECTURE (pure)
 // ------------------------------------------------------------
 
 /** La ligne du catalogue d'un Ablauf modèle, ou null. */
-export function katalogEintrag(id) { return NACH_ID.get(text(id)) || null; }
+export function katalogEintrag(id) { return stand().nachId.get(text(id)) || null; }   // M10 (04.12, T13) : le catalogue lu (hier : NACH_ID du 28.11)
 
 /** Toutes les étapes d'une ligne dans la forme unique : celles du modèle, puis celles de ses chaînes. [] si inconnue. */
 export function katalogSchritte(id) {
@@ -323,16 +371,19 @@ export function katalogKette(id) {
 
 /** Les liens « ergaenzt » (Ablauf → chaîne) du catalogue, dans la forme des `verknuepfungen` de netzBauen. */
 export function katalogVerknuepfungen() {
-  return KATALOG.flatMap((z) => (z.kette || []).map((k) => ({ art: "ergaenzt", von: z.id, nach: k, notiz: "katalog" })));
+  return stand().katalog.flatMap((z) => (z.kette || []).map((k) => ({ art: "ergaenzt", von: z.id, nach: k, notiz: "katalog" })));   // M10 (04.12, T13) : le catalogue lu (hier : KATALOG)
 }
 
 /**
  * Le contrôle du catalogue. Rend { ok, fehler: [{ code, ref }], hinweise: [{ code, ref }] }.
  * Sources par défaut : l'instantané des modèles et les définitions des chaînes ; on peut en passer d'autres
  * (`modelle`, `funktionen`, `ketten`) pour juger le même catalogue contre une autre lecture.
+ * M10 (04.12, T13) : les défauts sont ceux du catalogue LU (28.11 sous AUS, 04.12 sous AN) ; un argument passé est gardé tel quel.
  */
-export function katalogPruefen({ katalog = KATALOG, modelle = MODELLE_GEN.modelle, funktionen = MODELLE_GEN.funktionen,
-  ketten = KATALOG_KETTEN } = {}) {
+export function katalogPruefen(arg = {}) {
+  const st = stand();
+  const { katalog = st.katalog, modelle = st.modelle, funktionen = st.funktionen, ketten = KATALOG_KETTEN } = arg;
+  const gemeinsam = katalog === KATALOG ? KATALOG_GEMEINSAM : (stand1204 && katalog === stand1204.katalog ? stand1204.gemeinsam : []);
   const fehler = []; const hinweise = [];
   const ids = liste(katalog).map((z) => z.id);
   const modellIds = new Set(liste(modelle).map((m) => m.id));
@@ -356,7 +407,7 @@ export function katalogPruefen({ katalog = KATALOG, modelle = MODELLE_GEN.modell
     }
   }
   // M9 (01.12) : les étapes partagées sont jugées une fois ; une chaîne rattachée à aucune ligne se dit (hinweis)
-  for (const g of liste(katalog === KATALOG ? KATALOG_GEMEINSAM : [])) for (const s of liste(g.schritte)) {
+  for (const g of liste(gemeinsam)) for (const s of liste(g.schritte)) {   // M10 (04.12, T13) : celles du catalogue jugé (hier : katalog === KATALOG ? KATALOG_GEMEINSAM : [])
     const ref = `gemeinsam:${g.kette}.${s.ketteSchritt}`;
     if (!funktionIds.has(s.funktion)) fehler.push({ code: "funktion_unbekannt", ref });
     if (!Object.prototype.hasOwnProperty.call(AKTION, s.aktion)) fehler.push({ code: "aktion_unbekannt", ref });
