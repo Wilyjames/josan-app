@@ -171,7 +171,7 @@ describe("④ les mots, les erreurs, l'historique, la pureté", () => {
     expect(reglerName("beleg_fehlt")).toBe("Tankbeleg fehlt");
     expect(reglerName("unbekannt_x")).toBe("unbekannt_x");
     const z = reglerZeilen(reglerVergleich(LAGE, a));
-    expect(z.map((x) => x.key)).toEqual(["objekte", "offen", "stufe-1", "stufe-3", "geklingelt", "kommend", "prio", "heute-kritisch", "heute-wichtig", "heute-info", "abgelaufen"]);
+    // « heute wichtig » 2 → 2 (palier 1 devenu wichtig : 2 objets ; palier 2 devenu kritisch) : inchangé → pas de ligne
     expect(z.map((x) => x.text)).toEqual([
       "Gelesen: 9 Fahrzeuge mit HU-Termin",
       "Heute in der Warnung: 6 → 7 (+1)",
@@ -181,12 +181,10 @@ describe("④ les mots, les erreurs, l'historique, la pureté", () => {
       "Warnungen in den nächsten vier Wochen: 4 → 3 (-1)",
       "Priorität der Glocke: Stufe 1 Info → wichtig · Stufe 2 wichtig → kritisch",
       "Heute kritisch: 4 → 6 (+2)",
-      "Heute wichtig: 2 → 2 (±0)".replace("2 → 2 (±0)", "2 → 2 (±0)"),
       "Heute Info: 1 → 0 (-1)",
       "Abgelaufen (bleibt kritisch, unverändert): 1",
-    ].filter((t) => !/Heute wichtig/.test(t)).concat([]).length ? z.map((x) => x.text) : []);
-    expect(z.find((x) => x.key === "heute-kritisch").text).toBe("Heute kritisch: 4 → 6 (+2)");
-    expect(z.find((x) => x.key === "abgelaufen").text).toBe("Abgelaufen (bleibt kritisch, unverändert): 1");
+    ]);
+    expect(z.map((x) => x.key)).toEqual(["objekte", "offen", "stufe-1", "stufe-3", "geklingelt", "kommend", "prio", "heute-kritisch", "heute-info", "abgelaufen"]);
     expect(reglerZeilen({ fehler: "x" })).toEqual([]);
   });
   it("les erreurs du dépôt", () => {
