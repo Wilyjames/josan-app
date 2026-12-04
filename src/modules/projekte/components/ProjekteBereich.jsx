@@ -40,7 +40,7 @@ const CODES = FUNKTIONEN.map(fnCode);
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
 const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   const PJ_WERT = (x) => (x == null ? -1e15 : x); const PJ_SORT = { titel: (a, b) => String(a.p.titel || a.p.pnr || "").localeCompare(String(b.p.titel || b.p.pnr || ""), "de"), quote: (a, b) => PJ_WERT(b.pStand.gesamt ? b.pStand.quote : null) - PJ_WERT(a.pStand.gesamt ? a.pStand.quote : null), abw: (a, b) => PJ_WERT(b.abwH) - PJ_WERT(a.abwH), offen: (a, b) => b.offenN - a.offenN };   /* R3.4 P1 (ohne_preis) ; 04.12 (M11) : le tri de la liste, sur les chiffres déjà calculés — aucun recalcul */
-const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
+const STATUS_CHIP = { erfasst: "blau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
 const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };   const AKTION_ICON = { eingereicht: "send", genehmigt: "check", abgelehnt: "kreuz", abgerechnet: "euro", erfasst: "zurueck", pruefung: "doc", storniert: "kreuz" }; const NT_PRIMAER = ["genehmigt", "eingereicht", "pruefung", "abgerechnet"];   // AUD-D14-005 (04.11.2026) ; 04.12 (M11) : l'icône de chaque geste (plus de « → ») et l'ordre de l'action principale
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
@@ -171,7 +171,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
 
   const [offenId, setOffenId] = useState(null); const [zeigeArchiv, setZeigeArchiv] = useState(false);   // audit 10.11 (ln m1) : les projets archivés, cachés par défaut
-  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte"); const [pjSort, setPjSort] = useState("standard"); const [pjKunde, setPjKunde] = useState(""); const [ntMehr, setNtMehr] = useState({});   // 03.11 · Ressort Projekte : der Bereich des Etage 1
+  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte"); const [pjSort, setPjSort] = useState("standard"); const [pjKunde, setPjKunde] = useState(""); const [ntMehr, setNtMehr] = useState({}); const [sollAlle, setSollAlle] = useState(false);   /* int15 #12 : au téléphone, les fonctions vides restent derrière « + Funktion » */   // 03.11 · Ressort Projekte : der Bereich des Etage 1
   const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
   const [neuOffen, setNeuOffen] = useState(false);
   const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
@@ -432,16 +432,16 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}>{enteteModellAn() ? null : <><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}${nOffenArchiv ? ` (+${nOffenArchiv} ${tt("im Archiv")})` : ""}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={pjListe.bereiche} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={pjListe.reiter} /></>}{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
-          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</span>{projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}><LinienIcon name="box" size={16} />{tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
+          <span className="sec-t" data-pj-karte={pjGruppe}>{pjGruppe === "projekte" ? <>{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</> : tt((pjListe.bereiche.find((b) => b.id === pjGruppe) || {}).titel || "Projekte").toUpperCase()}</span>{pjGruppe === "projekte" && projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}><LinienIcon name="box" size={16} />{tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
           {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
               de tous les en-têtes de la maison — un `style` en pixels de plus
               ne faisait que redire, moins bien, ce que la feuille sait. */}
-          {darfProjekt && <div className="sec-act no-print">
+          {darfProjekt && pjGruppe === "projekte" && <div className="sec-act no-print">
             <button className="btn-ghost sm"
-              onClick={() => setNeuOffen(!neuOffen)}><LinienIcon name="plus" size={16} />{tt("Neues Projekt")}</button></div>}
+              onClick={() => setNeuOffen(!neuOffen)} aria-label={tt("Neues Projekt")}><LinienIcon name="plus" size={16} /><span className="pj-knopf-t">{tt("Neues Projekt")}</span></button></div>}
         </div>
         <div className="sec-b">
-          <details className="pj-hilfe" data-pj-teil="projekte"><summary className="pj-hilfe-k"><LinienIcon name="info" size={16} />{tt("So funktioniert's")}</summary><div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div></details>
+          {/* 04.12 (int15 #18) : l'aide « So funktioniert's » vit dans la barre d'outils de la liste, à droite — plus seule au milieu d'un vide */}
           {/* 14.10.2026, ANC3 — `pm-projekt-anlegen` (7 cit.) nomme « le bouton
               Neues Projekt, les champs du formulaire (Kunde, Projekt-Nr.,
               A-Nummern, Share-ID, SAP-Nr., von, bis, Budget) ET son Anlegen ».
@@ -500,14 +500,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               maison ; plus de cadre qui défile dans la page (la borne
               --h-lange-liste ne s'applique plus à cette section, ⑤).
               ============================================================ */}
-          {projekte.length > 1 && <div className="kf-lt-akt pj-liste-werkzeug no-print" data-pj-teil="projekte" data-testid="pj-liste-werkzeug">
+          <div className="kf-lt-akt pj-liste-werkzeug no-print" data-pj-teil="projekte" data-testid="pj-liste-werkzeug">{projekte.length > 1 && <>
             <label className="pj-lw-feld"><span className="lbl">{tt("Sortieren")}</span>
               <JosanWahl className="inp" lesen value={pjSort} onChange={(e) => setPjSort(e.target.value)} data-testid="pj-sortieren">
                 <option value="standard">{tt("Standard")}</option><option value="titel">{tt("Name")}</option><option value="quote">{tt("Budgetverbrauch")}</option><option value="abw">{tt("Abweichung")}</option><option value="offen">{tt("Offene Nachträge")}</option></JosanWahl></label>
             <label className="pj-lw-feld"><span className="lbl">{tt("Kunde")}</span>
               <JosanWahl className="inp" lesen value={pjKunde} onChange={(e) => setPjKunde(e.target.value)} data-testid="pj-kunde-filter">
                 <option value="">{tt("Alle Kunden")}</option>{[...new Set(projekte.map((p) => p.kunde).filter(Boolean))].sort().map((k) => <option key={k} value={k}>{k}</option>)}</JosanWahl></label>
-          </div>}
+          </>}<details className="pj-hilfe"><summary className="pj-hilfe-k"><LinienIcon name="info" size={16} />{tt("So funktioniert's")}</summary><div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div></details></div>
           <div className="kf-liste pj-abstand pj-zeilen" data-pj-teil="projekte">
           {projekte.filter((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)).map((p) => {
             // AUDIT 06.08 (JOSAN-P1-031) — la liste applique `mitIstKorrektur` comme la vue ouverte (n°109(a)) ;
@@ -599,10 +599,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     <span className="pj-rg-chev" aria-hidden="true" /><span className="pj-rg-name">{g.kunde}</span>
                     <span className="pj-rg-zahl">{zw(g.eintraege.length, "Baustelle", "Baustellen")} · {zw(g.eintraege.reduce((s, e) => s + e.schichten, 0), "Schicht", "Schichten")}</span>
                   </button>
-                  {offen && <div className="table-scroll tbl-karten pj-rg-tabelle">
+                  {offen && (() => { const hat = (k) => g.eintraege.some((e) => (e[k] || []).length); const mitP = hat("pnrs"), mitS = hat("shareIds"), mitSap = hat("saps"); return <div className="table-scroll tbl-karten pj-rg-tabelle">
                     <table className="tbl tbl-karten"><thead><tr>
-                      <th>{tt("Baustelle")}</th><th>{tt("Projekt-Nr.")}</th><th>{tt("A-Nr.")}</th>
-                      <th className="abw-md">{tt("Share-ID")}</th><th className="abw-md">{tt("SAP")}</th>
+                      <th>{tt("Baustelle")}</th>{mitP && <th>{tt("Projekt-Nr.")}</th>}<th>{tt("A-Nr.")}</th>{/* int15 #21 : une colonne que des « — » ne s'affiche pas */}
+                      {mitS && <th className="abw-md">{tt("Share-ID")}</th>}{mitSap && <th className="abw-md">{tt("SAP")}</th>}
                       <th className="r">{tt("Schichten")}</th><th>{tt("Wochen")}</th>
                     </tr></thead><tbody>
                       {g.eintraege.map((e, i) => (
@@ -610,15 +610,15 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                           {/* n°111 : UNE ligne par chantier réel — le nom le plus fréquent porte la ligne, les variantes en infobulle. */}
                           <td className="b" data-lbl={tt("Baustelle")} title={(e.namen || []).length > 1 ? (e.namen || []).join(" · ") : undefined}>
                             {e.baustelle}{(e.namen || []).length > 1 ? <span className="fns"> +{e.namen.length - 1}</span> : null}</td>
-                          <td data-lbl={tt("Projekt-Nr.")}>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">{p}</span>) : "—"}</td>
-                          <td className="tnum" data-lbl={tt("A-Nr.")}>{(e.anrs || []).join(", ") || "—"}</td>
-                          <td className="abw-md" data-lbl={tt("Share-ID")}>{(e.shareIds || []).join(", ") || "—"}</td>
-                          <td className="abw-md" data-lbl={tt("SAP")}>{(e.saps || []).join(", ") || "—"}</td>
+                          {mitP && <td data-lbl={tt("Projekt-Nr.")}>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">{p}</span>) : "—"}</td>}
+                          <td className="tnum pj-rg-anr" data-lbl={tt("A-Nr.")}>{(e.anrs || []).length ? e.anrs.map((a, k) => <span key={a} className="pj-nw">{a}{k < e.anrs.length - 1 ? ", " : ""}</span>) : "—"}</td>
+                          {mitS && <td className="abw-md" data-lbl={tt("Share-ID")}>{(e.shareIds || []).join(", ") || "—"}</td>}
+                          {mitSap && <td className="abw-md" data-lbl={tt("SAP")}>{(e.saps || []).join(", ") || "—"}</td>}
                           <td className="r tnum" data-lbl={tt("Schichten")}>{e.schichten}</td>
                           <td className="fns" data-lbl={tt("Wochen")}>{e.wochen.length <= 2 ? e.wochen.join(", ") : `${e.wochen[0]} → ${e.wochen[e.wochen.length - 1]} (${e.wochen.length})`}</td>
                         </tr>))}
                     </tbody></table>
-                  </div>}
+                  </div>; })()}
                 </div>);
             })}</div>}
           </div>
@@ -634,7 +634,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>
             <label className="pj-kat-kunde"><span className="lbl">{tt("Kunde")}</span>
               <input className="inp w-kurz" list="pj-kunden" placeholder={tt("Kunde wählen/tippen …")}
-                value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} /></label>
+                value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} /></label>{!katalogKunde && <div className="hint pj-leer" data-testid="pj-kat-leer">{tt("Kunde wählen — dann erscheinen seine Verkaufspreise je Funktion.")}</div>}
             {katalogKunde && <div className="pj-sm pj-kat-raster"><div className="pj-sm-raster" role="group" aria-label={tt("Preiskatalog je Kunde (€/h Verkauf)")}>
                 {/* ============================================================
                     17.09.2026 — LE CATALOGUE S'ÉCRIVAIT À CHAQUE FRAPPE.
@@ -806,7 +806,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
           {/* Les VORSCHLÄGE : les grappes du même Kunde qui n'appartiennent pas encore. */}
           {darfProjekt && bstVorschlaege.length > 0 && <>
-            <div className="hint">{tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
+            <div className="fns pj-erkl">{tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
             <div className="kf-lt-akt pj-abstand">
               {/* 14.10.2026, ANC3 — `pm-baustellen-uebernehmen` (1 cit.) : le geste
                   qui rattache les numéros de chantier au projet. La SECTION est
@@ -818,7 +818,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
-          {darfProjekt && <div className="fgrid no-print pj-abstand">
+          {darfProjekt && <div className="fgrid no-print pj-abstand pj-bst-hand">
             <label className="f2">{tt("Baustelle von Hand zuordnen (Name)")}
               <input className="inp" list="pj-alle-baustellen" value={bstNeu}
                 onChange={(e) => setBstNeu(e.target.value)} /></label>
@@ -869,14 +869,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.bis")}
                 onBlur={(e) => { if (!feldGeaendert("soll.bis", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
-          <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
+          <div className="fns pj-erkl">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           {/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (hotfix, « tableaux très mal formatés ») — la grille SOLL n'est plus un
               <table> à défilement : une COLONNE par fonction (en-tête + Soll + Preis + Ist), toutes les cases de la même
               largeur et de la même hauteur, l'en-tête centré au-dessus, les libellés de ligne sur UNE ligne. Sous 820 px
               de place (conteneur, pas l'écran), chaque fonction devient une carte avec ses trois champs étiquetés.
               Mise en forme seule : mêmes champs, mêmes valeurs, mêmes écritures (sollSetzen), mêmes classes de largeur
               nommées (w-menge / w-betrag, que la feuille étire à la colonne). Feuille : styles/projektFormat.js. */}
-          <div className="pj-sm" data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
+          <div className={"pj-sm" + (sollAlle ? " alle" : "")} data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
             <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span></div>
             {CODES.map((c) => {
               // n°109 : le IST est ÉDITABLE — le plan propose (filigrane), la réalité corrige ; champ vidé = retour à
@@ -884,7 +884,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               const ueber = (projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c];
               const korr = (projekt.istKorrektur || {})[c];
               return (
-                <div key={c} className="pj-sm-spalte" data-fn={c}>
+                <div key={c} className="pj-sm-spalte" data-fn={c} data-leer={(projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && (korr == null || korr === "") && !planIst.stunden[c] ? "1" : undefined}>
                   <span className="pj-sm-kopf">{c}</span>
                   <label className="pj-sm-zelle" data-zeile="soll"><span className="pj-sm-mlbl">{tt("Soll (h)")}</span><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
                     aria-label={`${c} · ${tt("Soll (h)")}`} defaultValue={(projekt.sollStunden || {})[c] ?? ""}
@@ -900,7 +900,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
                 </div>);
             })}
-          </div></div>
+          </div></div>{CODES.some((c) => (projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && !planIst.stunden[c]) && <button type="button" className="btn-ghost sm pj-sm-mehr no-print" aria-expanded={sollAlle} onClick={() => setSollAlle((x) => !x)}><LinienIcon name="plus" size={16} />{tt(sollAlle ? "Nur belegte Funktionen" : "Funktion")}</button>}
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
               <input className="inp" disabled={!darfProjekt} onFocus={fokusMerken("soll.material")}
@@ -916,14 +916,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
-          <div className="sec-act no-print"><div className="pj-tabs">
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")}<span className="pj-sec-zahl"> <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span></span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
+          <div className="sec-act no-print"><div className="pj-tabs pj-seg" role="group" aria-label={tt("Zeitraum")}>
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
           </div></div>
         </div>
         <div className="sec-b">
-          {ist.korrigiert && <div className="hint">{tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
+          {ist.korrigiert && <div className="fns pj-erkl">{tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
           {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
           {!!perioden.length && <div className="table-scroll ts-karten">
             {/* 04.09.2026, ronde RESPONSIVE — les periodes d'un projet sont une
@@ -942,7 +942,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <td className="r tnum" data-lbl={tt("Verbraucht")}>{euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
-                    {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + zw(z.baustellen.length, "Baustelle", "Baustellen")}</button></td>
+                    <span className="pj-rg-chev" aria-hidden="true" />{aufgeklappt === z.key ? tt("zu") : zw(z.baustellen.length, "Baustelle", "Baustellen")}</button></td>
                 </tr>
                 {aufgeklappt === z.key && z.baustellen.map((bst) => (
                   <tr key={bst.key} className="pj-bst">
@@ -975,7 +975,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           if (!erk.funde.length) return null;
           return (
             <div className="sec-b">
-              <div className="hint">{tt("Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte.")}</div>
+              <div className="fns pj-erkl">{tt("Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte.")}</div>
               <div className="kf-liste pj-abstand">
                 {erk.funde.map((f, i) => (
                   <div key={i} className="kf-item orange">
@@ -1140,7 +1140,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               </div>);
           })}
           </div>
-          {!!projektNachtraege.length && <div className="hint">{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>}{/* M11 PROJEKT-FORMAT-1204 : sans Nachtrag, un seul état vide (« Noch keiner erfasst. ») */}
+          {!!projektNachtraege.length && <div className="fns pj-erkl">{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>}{/* M11 PROJEKT-FORMAT-1204 : sans Nachtrag, un seul état vide (« Noch keiner erfasst. ») */}
         </div>
       </section>
     </div>

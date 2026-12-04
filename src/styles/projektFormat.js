@@ -235,11 +235,12 @@ export const PROJEKT_FORMAT_CSS = `
 .pj-hilfe>summary:hover,.pj-hilfe[open]>summary{color:var(--tinte)}
 .pj-hilfe>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:var(--r-s,6px)}
 .pj-hilfe>.hint{margin:0 0 var(--sp-2)}
-.pj-liste-werkzeug{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:center;margin:0 0 var(--sp-3)}
-.rf-qm-projekte label.pj-lw-feld{display:flex;flex-direction:row;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);flex:0 1 auto;min-width:0}
-.rf-qm-projekte label.pj-lw-feld>.lbl{font-size:var(--fs-sm);font-weight:500;letter-spacing:0;text-transform:none;color:var(--tx-muted);white-space:nowrap}
-.rf-qm-projekte label.pj-lw-feld .inp{min-height:44px;height:44px;box-sizing:border-box;width:auto;min-width:12rem;max-width:100%}
-@media(max-width:620px){.pj-liste-werkzeug{display:grid;grid-template-columns:1fr}.rf-qm-projekte label.pj-lw-feld{display:grid;grid-template-columns:5.5rem minmax(0,1fr)}.rf-qm-projekte label.pj-lw-feld .inp{min-width:0;width:100%}}
+.pj-liste-werkzeug{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:flex-end;margin:0 0 var(--sp-3)}
+.rf-qm-projekte label.pj-lw-feld{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;flex:0 1 13rem;min-width:0}
+.rf-qm-projekte label.pj-lw-feld .inp{min-height:44px;height:44px;box-sizing:border-box;width:100%}
+.pj-liste-werkzeug>.pj-hilfe{margin:0 0 0 auto;align-self:flex-end}
+.pj-liste-werkzeug>.pj-hilfe[open]{flex:1 1 100%;margin-left:0}
+@media(max-width:620px){.rf-qm-projekte label.pj-lw-feld{flex:1 1 40%}.pj-liste-werkzeug>.pj-hilfe{margin-left:0}}
 .kf-liste.pj-zeilen>.kf-item.pj-zeile{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(170px,210px) repeat(3,minmax(64px,auto)) 20px;grid-template-areas:"ic kopf budget soll ist abw ch";align-items:center;column-gap:var(--sp-4);padding:var(--sp-3) var(--sp-4);min-height:64px;border:0;border-left:3px solid var(--st-neutral,var(--linie));border-radius:0;box-shadow:none;background:transparent}
 .kf-liste.pj-zeilen>.kf-item.pj-zeile+.kf-item.pj-zeile{border-top:1px solid var(--linie)}
 .kf-liste.pj-zeilen>.kf-item.pj-zeile.gruen{border-left-color:var(--st-ok)}
@@ -298,7 +299,7 @@ export const PROJEKT_FORMAT_CSS = `
 .shell .rf-qm-projekte [data-anker=chefin-nachtrag]>.kf-item-h>.pj-zahl,[data-anker=chefin-nachtrag]>.kf-item-h>.pj-zahl{grid-area:z;margin:0;align-items:flex-end;text-align:right;min-width:0}
 [data-anker=chefin-nachtrag]>.kf-item-z{column-gap:var(--sp-3);row-gap:2px}
 [data-anker=chefin-nachtrag]>.kf-item-z .linien-icon{vertical-align:-2px;margin-right:4px}
-.rf-qm-projekte [data-anker=chefin-nachtrag]>label.lbl{display:flex;flex-direction:column;gap:4px;max-width:560px;font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted);text-transform:none;letter-spacing:0}
+.rf-qm-projekte [data-anker=chefin-nachtrag]>label.lbl{display:flex;flex-direction:column;gap:4px;max-width:560px}
 .rf-qm-projekte [data-anker=chefin-nachtrag]>label.lbl>.inp{min-height:44px;box-sizing:border-box;width:100%}
 .pj-nt-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .pj-nt-sek{display:contents}
@@ -356,7 +357,6 @@ export const PROJEKT_FORMAT_CSS = `
 .nm-karte-felder>[data-tracker=menge-genehmigt]>b.kf-item-t{font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted)}
 .nm-karte-felder>[data-tracker=menge-genehmigt] .tbl :is(th,td){padding:var(--sp-1) 6px}
 .nm-grund-l{flex:1 1 260px;max-width:480px;display:flex;flex-direction:column;gap:4px;margin:0}
-.rf-qm-projekte .nm-grund-l>.lbl,.nm-grund-l>.lbl{font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted);text-transform:none;letter-spacing:0}
 .nm-grund-l>.inp{min-height:44px;box-sizing:border-box;width:100%}
 .nm-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .nm-akt :is(.btn-dark,.btn-ghost).sm{min-height:44px}
@@ -397,7 +397,6 @@ export const PROJEKT_FORMAT_CSS = `
 .sec.nm [data-testid=trl-brutto]{min-width:100px;width:100px;text-align:right;font-variant-numeric:tabular-nums}
 .sec.nm [data-testid=lv-ln-erfassen]>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-sm);font-weight:600;text-decoration:none;cursor:pointer;list-style:none;margin-top:var(--sp-3)}
 .sec.nm [data-testid=lv-ln-erfassen]>summary::-webkit-details-marker{display:none}
-.sec.nm .nm-grund-l>.lbl,.shell .sec.nm .nm-grund-l>span.lbl{font-size:var(--fs-xs);font-weight:500;color:var(--tx-muted);text-transform:none;letter-spacing:0}
 .nm-karte-kopf>.kf-chip{justify-self:start}
 @container (max-width:620px){.nm-akt>.btn-dark{flex:1 1 0;min-width:0}.nm-akt>.btn-ghost{flex:0 1 auto}}
 @container (max-width:620px){.nm-akt{flex-wrap:nowrap;gap:var(--sp-2)}.nm-akt>:is(.btn-dark,.btn-ghost){flex:1 1 0;min-width:0;white-space:nowrap;justify-content:center;gap:4px;padding-left:6px;padding-right:6px;font-size:var(--fs-sm)}.nm-akt>:is(.btn-dark,.btn-ghost)>.linien-icon{width:14px;height:14px}.nm-akt>.nm-mehr-d{flex:none}}
@@ -413,4 +412,92 @@ export const PROJEKT_FORMAT_CSS = `
  .trk-los-zeigen{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin-top:var(--sp-2)}
  .trk-losblock:not(.auf)>:not(.trk-titel):not(.trk-los-zeigen){display:none}
 }
+/* ⑩ int15 (revue de l'app réelle, clés de prod, 04.12) */
+/* #1 une seule carte par Bereich : Register / Preiskatalog posés à plat dans la carte, le titre de la carte dit le Bereich */
+.rf-qm-projekte[data-pj-gruppe=register] .sec-b>.kf-item.pj-rg,.rf-qm-projekte[data-pj-gruppe=katalog] .sec-b>.kf-item.pj-kat{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0}
+.rf-qm-projekte[data-pj-gruppe=register] .kf-item.pj-rg>.kf-item-h,.rf-qm-projekte[data-pj-gruppe=katalog] .kf-item.pj-kat>.kf-item-h{display:none}
+.rf-qm-projekte[data-pj-gruppe=lnversand]>section.sec:has(>.sec-h>.sec-t[data-pj-karte]){display:none}
+/* #20 Register : la phrase en texte courant (14 px, gris), son icône EN LIGNE ; les numéros sans projet en jetons qui
+   s'enchaînent (jamais empilés) ; une seule recherche sur l'écran — celle du registre */
+.rf-qm-projekte .pj-notiz{display:block;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.rf-qm-projekte .pj-notiz>.linien-icon{display:inline-block;vertical-align:-3px;margin-right:6px}
+.rf-qm-projekte .kf-lt-akt.pj-vorschlaege{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.rf-qm-projekte .kf-lt-akt.pj-vorschlaege>button{flex:0 0 auto;width:auto;min-height:36px;font-size:var(--fs-sm);font-weight:500}
+@media(pointer:coarse),(max-width:640px){.rf-qm-projekte .kf-lt-akt.pj-vorschlaege>button{min-height:44px}}
+.rf-qm-projekte[data-pj-gruppe=register]>.msuche{display:none}
+.rf-qm-projekte .pj-rg-suche .inp{min-height:44px;box-sizing:border-box}
+/* #21 tableau du registre : A-Nr à gauche comme son en-tête, jamais coupée dans un numéro ; Wochen sur une ligne */
+.rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr{text-align:left}
+.pj-nw{white-space:nowrap}
+.rf-qm-projekte .pj-rg-tabelle td[data-lbl]:last-child{white-space:nowrap}
+/* #22 Preiskatalog : « Kunde » en .lbl de la maison, champ 44 px, état vide */
+.rf-qm-projekte .pj-kat-kunde .inp{min-height:44px;box-sizing:border-box}
+.pj-leer{margin-top:var(--sp-2)}
+/* #18 liste : étiquettes Soll / Ist / Abweichung lisibles (12 px), titres de rangée = taille du titre de carte */
+.shell .rf-qm-projekte .pj-zeile .pj-mz .lbl,.pj-zeile .pj-mz .lbl{font-size:var(--fs-xs)}
+.kf-liste.pj-zeilen .pj-zeile-kopf>b.kf-item-t{font-size:var(--fs-sm)}
+.rf-qm-projekte .fsearch-ic{font-size:0;width:18px;height:18px;flex:none;background:var(--tx-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+/* #19 téléphone : « Neues Projekt » devient un bouton-icône 44 px dans l'en-tête ; le chevron centré sur la hauteur */
+@media(max-width:620px){
+ .rf-qm-projekte .sec>.sec-h{flex-wrap:nowrap}
+ .rf-qm-projekte .sec>.sec-h>.sec-act>button:has(.pj-knopf-t){width:44px;min-width:44px;height:44px;padding:0;justify-content:center}
+ .pj-knopf-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@container (max-width:720px){
+ .kf-liste.pj-zeilen>.kf-item.pj-zeile{grid-template-columns:20px repeat(3,minmax(0,1fr)) 20px;grid-template-areas:"ic kopf kopf kopf ch" "budget budget budget budget ch" "soll soll ist abw ch"}
+ .pj-zeile-chevron{align-self:center}
+}
+/* #11 Baustellen : numéros rattachés en jetons de la maison (pa2), « zuordnen » sur la ligne de base de son champ */
+.rf-qm-projekte .uk-fakten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.rf-qm-projekte .uk-fakten>span:not(.fns){display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 4px 0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s,6px);background:var(--flaeche);font-size:var(--fs-sm);font-weight:400;color:var(--tinte);line-height:1}
+.rf-qm-projekte .uk-fakten>span>.pj-weg{min-width:28px;min-height:28px;display:inline-flex;align-items:center;justify-content:center}
+.rf-qm-projekte .sec .fgrid{align-items:end}
+.rf-qm-projekte .sec .fgrid>.fakt{align-self:end;display:flex;align-items:flex-end;gap:var(--sp-2)}
+.rf-qm-projekte .sec .fgrid>.fakt>button{min-height:44px}
+.shell .rf-qm-projekte .sec .fgrid .inp:not(.jw),.shell .rf-qm-projekte .pj-kat-kunde .inp:not(.jw),.shell .rf-qm-projekte .pj-rg-suche .inp:not(.jw),.shell .rf-qm-projekte .kf-item label.lbl>.inp:not(.jw){min-height:44px;box-sizing:border-box}
+.rf-qm-projekte .sec .fgrid.pj-bst-hand{grid-template-columns:minmax(0,1fr) auto}
+.rf-qm-projekte .sec .fgrid.pj-bst-hand>.f2{grid-column:auto}
+/* textes d'explication : une ligne de texte, pas une boîte pointillée (#11 #12 #15 #16) */
+.rf-qm-projekte .fns.pj-erkl{display:block;font-size:var(--fs-sm);color:var(--tx-muted);margin:0 0 var(--sp-2)}
+/* #12 SOLL : au téléphone, seules les fonctions renseignées ; « + Funktion » montre le reste */
+.pj-sm-mehr{display:none}
+@container (max-width:819px){
+ .pj-sm:not(.alle) .pj-sm-spalte[data-leer]{display:none}
+ .pj-sm-mehr{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--sp-2)}
+}
+/* #14 Verlauf : titre en capitales, chiffres en casse normale à côté ; KW / Monat / Jahr en commande segmentée */
+.rf-qm-projekte .sec-t>.pj-sec-zahl{text-transform:none;letter-spacing:0;font-weight:400;color:var(--tx-muted);font-size:var(--fs-sm);margin-left:var(--sp-2)}
+.rf-qm-projekte .pj-tabs.pj-seg{display:inline-flex;gap:0;padding:2px;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche-tief)}
+.rf-qm-projekte .pj-tabs.pj-seg>button{min-height:40px;min-width:56px;padding:0 var(--sp-3);border:0;border-radius:calc(var(--r-m) - 2px);background:transparent;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:500;box-shadow:none}
+.rf-qm-projekte .pj-tabs.pj-seg>button.on{background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:var(--sh-1)}
+.rf-qm-projekte .sec-h>.fns{letter-spacing:0;text-transform:none}
+.shell .rf-qm-projekte .table-scroll .tbl thead th:nth-child(n){background:var(--grund)}
+.rf-qm-projekte .ts-karten .pj-rg-chev{display:inline-block;margin-right:6px}
+/* #15 #16 titres de rangée ≤ titre de carte ; une seule action principale par carte : « Als Nachtrag erfassen » est
+   secondaire dans la liste des candidats ; boutons d'une même rangée à la même hauteur (44 px) */
+.rf-qm-projekte .sec .kf-liste>.kf-item>.kf-item-h>.kf-item-t{font-size:var(--fs-sm);font-weight:600}
+.rf-qm-projekte .kf-liste>.kf-item.orange .fgrid{grid-template-columns:minmax(0,1fr) auto}
+.rf-qm-projekte .kf-liste>.kf-item.orange .fakt>.btn-dark{background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);box-shadow:none}
+.rf-qm-projekte .kf-liste>.kf-item.orange .fakt>.btn-dark:hover{border-color:var(--akzent)}
+.shell .rf-qm-projekte .pj-nt-akt>:is(.btn-dark,.btn-ghost),.shell .rf-qm-projekte .pj-nt-akt>.pj-nt-sek>:is(.btn-ghost,.btn-dark),.shell .rf-qm-projekte [data-anker=chefin-nachtrag]>.kf-lt-akt>button{min-height:44px;box-sizing:border-box}
+[data-anker=chefin-nachtrag]>.kf-item-z>.fns{display:inline}
+/* #17 sombre : le bouton principal reste PLEIN (or de la maison, texte foncé), jamais beige pâle */
+[data-theme=dark] .rf-qm-projekte .btn-dark:not(:disabled),[data-theme=dark] .sec.nm .btn-dark:not(:disabled){background:var(--akzent);border-color:var(--akzent);color:var(--grund);opacity:1;font-weight:600}
+[data-theme=dark] .rf-qm-projekte .kf-liste>.kf-item.orange .fakt>.btn-dark{background:var(--flaeche);color:var(--tinte);border-color:var(--linie)}
+/* #25 sombre : les indications de champ lisibles (AA) */
+[data-theme=dark] .rf-qm-projekte .inp::placeholder,[data-theme=dark] .sec.nm .inp::placeholder{color:var(--tx-muted);opacity:1}
+.shell .rf-qm-projekte label.pj-lw-feld>.lbl,.rf-qm-projekte label.pj-lw-feld>.lbl{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+/* #16 « Grund der Entscheidung » : étiquette comme les autres champs (capitales, discrète) ; la saisie garde sa casse */
+.shell .rf-qm-projekte .kf-item label.lbl{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+.shell .rf-qm-projekte .kf-item label.lbl>.inp{text-transform:none;letter-spacing:normal;font-weight:400;color:var(--tinte)}
+/* #15 pas de double trait entre l'en-tête de carte et la première rangée */
+.rf-qm-projekte .sec-b>.kf-liste:first-child>.kf-item:first-child{border-top-color:transparent}
+/* #16 la bulle du commentaire sur la ligne de son texte */
+.rf-qm-projekte .kf-item-z>.fns:has(>.linien-icon){display:inline-flex;align-items:center;gap:4px}
+.rf-qm-projekte .sec-b>.kf-liste:first-child>.kf-item:first-child{padding-top:0}
+/* #20 téléphone : les numéros proposés en jetons qui se suivent, pas un bouton par ligne */
+.shell .rf-qm-projekte .kf-lt-akt.pj-vorschlaege{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+@media(max-width:640px){.shell .rf-qm-projekte .kf-lt-akt.pj-vorschlaege>button{padding:0 var(--sp-2);gap:4px;font-size:var(--fs-xs)}}
+/* #22 « Kunde » du Preiskatalog : la même étiquette que les autres champs */
+.shell .rf-qm-projekte .pj-kat-kunde>.lbl{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
 `;
