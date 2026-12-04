@@ -4,11 +4,15 @@
 import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
 import { darfSchreiben } from "../../lib/roles.js";
+import { waMaIdEinzeln } from "../../modules/einsatzsteuerung/planSenden.js";
+// M13, 04.12 : depuis M9 B6bis-2 (30.11), gesendet() (App.jsx:13024) écrit AUSSI « <tag>#<maId> » par
+// waMaIdEinzeln(week, eins, cur, data.stammdaten, curKey, t) : la vraie fonction, une semaine sans tag (aucune clé
+// « # » : ce banc mesure le DROIT d'écrire la marque par nom).
 
 const code = zeile("const gesendet=()=>");
 function gesendet({ drole, darfConf = false, schreibrechte = null }) {
   const rufe = [];
-  ausfuehren(`${code}\ngesendet();`, { data: { stammdaten: { schreibrechte } }, darfConf, darfSchreiben, drole, waState: { alt: "x" }, curKey: "KW46|Person", setWaState: (x) => rufe.push(x), mae: false });   // D5 (39) : la ligne lit l interrupteur mae:client du composant ; AUS = la marque du 38
+  ausfuehren(`${code}\ngesendet();`, { data: { stammdaten: { schreibrechte } }, darfConf, darfSchreiben, drole, waState: { alt: "x" }, curKey: "KW46|Person", waMaIdEinzeln, week: null, eins: [], cur: "Person", setWaState: (x) => rufe.push(x), mae: false });   // D5 (39) : la ligne lit l interrupteur mae:client du composant ; AUS = la marque du 38
   return rufe;
 }
 describe("LOT C · P077-1 — la marque « gesendet » ne part qu'avec le droit de l'écrire", () => {
