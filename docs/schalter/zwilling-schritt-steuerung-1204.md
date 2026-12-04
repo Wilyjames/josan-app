@@ -19,7 +19,7 @@ Sie liest erst beim Aufklappen (`netz_schritt_steuerung_lesen`). Ablauf wählen,
 | Änderung | Was | Weg zum Server |
 |---|---|---|
 | Reihenfolge | zwei Schritte tauschen ihren Platz | **neu**: `netz_schritt_steuerung_*` (Version in `netz_schritt_steuerung_versionen`) |
-| Endbedingung | `werte.schritt_ende["<ablauf>#<nr>"] = { quelle, wenn: da/weg }` (leer = keine) | **bestehend**: `netz_steuerung_simulation_melden` + `netz_steuerung_anwenden` (Versionen der Steuerung) |
+| Endbedingung | **geschlossene Liste** (Entscheidung 04.12): die 21 Endbedingungen des Katalogs (`katalog.js`, je an ihrem Schritt), `wenn: da` — oder keine; kein freier Text | Simulation: `netz_steuerung_simulation_melden`; Übernehmen: **neu** `netz_schritt_steuerung_ende` (prüft den Katalog `netz_schritt_steuerung_ende_katalog()`, schreibt über `netz_steuerung_anwenden`: Versionen der Steuerung) |
 | Automatik | Stufe je Geste des Schritts (starten, schließen, weitergeben, erinnern), Zeile `schritt` / `<ablauf>#<nr>` / Aktion | **bestehend**: wie Endbedingung |
 | Einstufung | Klasse eines Ablaufs oder Schritts (frei, plan, person, signatur, kunde, geld, unumkehrbar, paie) | **neu**: schreibt durch die Tür von gestern `netz_schutz_einstufen` |
 
@@ -48,6 +48,9 @@ gesendet) → **« Zurücksetzen »** (neue Version).
   **tot** (das Element ist wieder « nicht eingestuft », ≤ 1) — **0 DELETE**. Ein Zurücksetzen hebt nie eine Stufe und senkt nie
   den Schutz von Lohn / Geld / Kunde (22023).
 
+- **Endbedingung**: nur die Bedingung des Katalogs für **diesen** Schritt (oder keine) → sonst 22023 (« nicht im Katalog »). Der direkte
+  Weg `netz_steuerung_anwenden` (Steuerung von gestern) bleibt unverändert (Form `typ:…`) — keine bestehende Funktion umdefiniert.
+
 ## Lohn / Geld
 Keine Lohn-, Urlaubs-, Abwesenheits-, Zeitbefund- oder Stundenzettel-Tabelle wird gelesen; kein Lohn-Rechnen geändert;
 Lohn ≤ 1, Geld ≤ 1 (der Motor bleibt der Richter); « tout ce qui va au Lohn reste au Lohn ».
@@ -55,7 +58,7 @@ Lohn ≤ 1, Geld ≤ 1 (der Motor bleibt der Richter); « tout ce qui va au Lohn
 ## Grenzen (gesagt)
 - Eine **neue Endbedingung** wird nicht nachgespielt (keine Geschichte dieser Fakten; wie `reglerSimulation.js` sagt) — die Karte sagt es.
 - Nachgespielt wird nur **dieser Ablauf**: Obergrenzen, die alle Abläufe teilen, werden nicht gerechnet — die Karte sagt es.
-- Der Zwilling rechnet im Hauptfaden (Ausschnitt eines Ablaufs, nach dem ersten Bild des Klicks), nicht im Worker von Los R.
+- Der Zwilling rechnet im Worker von Los R (`zwillingRechnen`, `src/modules/zwillingRechner/`), nicht im Hauptfaden; « Verwerfen » bricht ab.
 - « Simulation verlangt » ist ein Schutz gegen Versehen (der Server prüft Form und Stand, nicht die Zahlen) — wie F2 von Los R.
 
 ## Einschalten (M3)
@@ -70,7 +73,7 @@ ein Übernehmen (Reihenfolge eines frei eingestuften Test-Ablaufs) und sein Zur�
 
 ## Zurück
 Schlüssel AUS (sofort; Bild von gestern). Inverse (nur M3, von Hand): verweigert 55000 unter dem Schlüssel und solange Versionen
-existieren (erst « Zurücksetzen »); entfernt die 14 Funktionen; die Tabelle bleibt. 0 DELETE.
+existieren (erst « Zurücksetzen »); entfernt die 16 Funktionen; die Tabelle bleibt. 0 DELETE.
 
 ## Bänke (UTC und Europe/Berlin)
 - `src/modules/tagesbericht/__tests__/netz-schritt-steuerung-1204-pglite.test.js` — AUS 55000, Rechte, Reihenfolge (pruefen
@@ -79,5 +82,7 @@ existieren (erst « Zurücksetzen »); entfernt die 14 Funktionen; die Tabelle b
   0 DELETE, definer + search_path '', Zeit < 1 s am Volumen.
 - `src/modules/tagesbericht/__tests__/schritt-steuerung-1204.test.jsx` — Entwurf, Rejeu, Karte (0 Lesung zugeklappt,
   Simulieren schreibt nicht, Übernehmen 1 Aufruf, Verwerfen 0, Ablehnung in Worten).
+- `src/modules/tagesbericht/__tests__/schritt-steuerung-1204-browser.test.js` — Chromium 390 / 1280 × hell / dunkel (zu, offen,
+  simuliert: kein Überlauf, Ziele ≥ 44 px, nur `pruefen` gerufen), AUS: keine Karte; CPU × 4: keine Aufgabe ≥ 100 ms beim « Simulieren ».
 - `src/modules/tagesbericht/__tests__/schritt-steuerung-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basis ecb654f141), AN: die
   Karte nach den Blöcken von gestern, ohne sie das Bild von gestern.
