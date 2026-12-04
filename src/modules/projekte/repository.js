@@ -452,7 +452,7 @@ const _projekteRepositoryRoh = {
     });
     if (schonWeg) return;
     let weg = 0;
-    const entschieden = [];
+    const entschieden = []; const wegIds = [];
     //  G25 (Proprietaire 09.11.2026) : « genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ».
     //  Un avenant DÉCIDÉ reste dans state:nachtraege, marqué `archiviert` (avec quand
     //  et pourquoi) ; seuls les avenants non décidés partent (au Papierkorb, trg_93).
@@ -471,7 +471,7 @@ const _projekteRepositoryRoh = {
           neu.push(n.archiviert ? n : { ...n, archiviert: true, archiviertAm: jetzt, archivGrund: "projekt_geloescht" });
         } else if (n.id) ids.push(n.id);
       }
-      weg = ids.length;
+      weg = ids.length; wegIds.push(...ids);
       const geaendert = weg || entschieden.length;
       if (geaendert) await sSet(NACHTRAG_KEY, neu.filter((n) => !n || !ids.includes(n.id)), weg ? { entfernen: ids, grund: clean(grund) } : undefined);
     });
@@ -479,6 +479,13 @@ const _projekteRepositoryRoh = {
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
       details: { nachtraege: weg, entschieden, archiviert: entschieden.length, papierkorb: weg > 0 } });
+    // M10-B3 (04.12) : la cloche meurt avec son fait (NUIT-1121, même clé) — un Nachtrag non décidé parti au Papierkorb ne
+    // laisse plus « eingereicht » / sa décision sonner vers un Nachtrag introuvable. Les décidés, archivés (G25), restent
+    // facturables : leur « abrechenbar » reste. AUS : aucun retrait, comme avant.
+    if (wegIds.length && schalterAn(B3_GLOCKEN_SCHALTER)) {
+      const erledigt = wegIds.flatMap((nid) => [...NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + nid), "nt-ent:" + nid, "nt-ent-autor:" + nid]);
+      const lauf = Promise.all([nachtragRetrait, mitFrist(notificationsRepository.zurueckziehenAlle(erledigt)).catch(() => {})]).then(() => { if (nachtragRetrait === lauf) nachtragRetrait = null; }); nachtragRetrait = lauf;
+    }
     await invalidiere();
   },
 
@@ -924,3 +931,5 @@ _projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisS
   return n;
 };
 projekteRepository.nachtragNachweisSetzen = mitWache({ nachtragNachweisSetzen: _projekteRepositoryRoh.nachtragNachweisSetzen }, torWache("nachtrag")).nachtragNachweisSetzen;
+// M10-B3 (04.12) : la clé des cloches NUIT-1121, lue aussi par `loeschen` (déclarée ici : le témoin ⑪ lit la ligne du circuit).
+const B3_GLOCKEN_SCHALTER = "projekte:nachtrag_glocken_1121";
