@@ -46,3 +46,6 @@ src/lib/__tests__/b4-*.test.* | B4
 docs/schalter/rechte-rt-wieder-lesen-1204.md | B4
 src/modules/projekte/components/Checkliste.jsx | B3
 src/modules/projekte/components/NachtragNachweis.jsx | B3
+src/lib/geld.js | B2
+src/modules/statistik/wirtschaft.js | B2
+src/modules/ln/erloesSchicht.js | B2
