@@ -1,0 +1,98 @@
+// ============================================================
+//  M10 · LOT T15-bis (04.12.2026, décision M10 59) — LE BANC PUR du lien S104 (Schicht « Problem » lue au SERVEUR,
+//  jumeau de S22). DONNÉES INVENTÉES (sids « s1-t15b-* »). Aucun nom de personne, aucune donnée de paie.
+//   ① AUS : le catalogue d'hier, LE MÊME OBJET ; aucun lien ; la clé : seul « an » (carte) ou true (lecteur)
+//   ② AN : S104 à la FIN du catalogue, jamais deux fois ; même Ablauf que S22 ; le noyau l'accepte (aucun constat)
+//   ③ l'id S104 est LIBRE dans tous les catalogues d'hier (QE, T4+T5, T15) : une collision à l'intégration rougit ici
+//   ④ la chaîne : le groupe « plan » (déjà appelé) → ereignisseSammeln → netzLauf : « starten » problem_baustelle,
+//      niveau ≤ 1, seulement après le « Ja » ; le type de fait est celui que rend la migration
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it, expect } from "vitest";
+import { netzLauf, ereignisseSammeln, NETZ_EREIGNIS_GRUPPEN, zeileFehler } from "../../lib/zwilling/netzLauf.js";
+import { drahtKatalog, DRAHT_VORSCHLAEGE, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js";
+import { DRAHT_T15_1204 } from "../../lib/zwilling/drahtT15.js";
+import { verdrahten } from "../../lib/zwilling/verdrahtungKern.js";
+import KERN from "../../lib/zwilling/netzKern.gen.json";
+import MODELLE from "../../lib/zwilling/katalogModelle.gen.json";
+import { T15BIS_SCHALTER, T15BIS_FAKTEN, DRAHT_T15BIS_1204, t15bisSchalter, drahtKatalogT15bis, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";
+
+const T45_AN = Object.fromEntries(Object.values(DRAHT_T45_SCHALTER).map((k) => [k, true]));
+const FAKT = T15BIS_FAKTEN.S22;
+const FAKTEN = [{ typ: FAKT, objekt: "s1-t15b-a" }, { typ: FAKT, objekt: "s0-1a2b3c4d" }];
+const lage = (extra = {}) => ({ heute: "2026-12-04", feiertage: [],
+  funktionen: ["einsatzleitung", "teamleiter", "verwaltung"].map((id, i) => ({ id, name: id, position: i + 1 })),
+  aufgaben: [], ablaeufe: MODELLE.modelle, glocken: [], dossiers: [],
+  entscheidungen: [{ draht_id: "S104", entscheidung: "ja", stufe: 1 }], ereignisse: FAKTEN, ...extra });
+
+describe("T15-bis · ① AUS : hier, le même objet", () => {
+  it("la clé : seul « an » (carte) ou true (lecteur) allume ; toute erreur = AUS", () => {
+    expect(T15BIS_SCHALTER).toBe("netz:signale_server_plan_1204");
+    for (const x of [undefined, null, {}, [], "an", { [T15BIS_SCHALTER]: "AN" }, { [T15BIS_SCHALTER]: true }, { [T15BIS_SCHALTER]: "aus" }, () => "an", () => { throw new Error("x"); }])
+      expect(t15bisSchalter(x), String(x)).toBe(false);
+    expect(t15bisSchalter({ [T15BIS_SCHALTER]: "an" })).toBe(true);
+    expect(t15bisSchalter((k) => k === T15BIS_SCHALTER)).toBe(true);
+  });
+  it("clé AUS : chaque catalogue d'hier rendu tel quel (même objet) ; aucun lien", () => {
+    for (const basis of [DRAHT_VORSCHLAEGE, drahtKatalog(false), drahtKatalog(true), drahtKatalog(true, T45_AN)]) {
+      expect(drahtKatalogT15bis(basis, false)).toBe(basis);
+      expect(drahtKatalogT15bis(basis, t15bisSchalter({}))).toBe(basis);
+    }
+    expect(drahtKatalogT15bis(null, true)).toBe(null);
+    expect(t15bisDraht("S104", false)).toBeUndefined();
+  });
+});
+
+describe("T15-bis · ② AN", () => {
+  it("S104 à la fin, jamais deux fois ; même Ablauf que S22 ; jumeau de S22", () => {
+    const basis = drahtKatalog(true, T45_AN);
+    const k = drahtKatalogT15bis(basis, true);
+    expect(k.slice(0, -1)).toEqual(basis);
+    expect(k.at(-1)).toBe(DRAHT_T15BIS_1204[0]);
+    expect(Object.isFrozen(k)).toBe(true);
+    expect(drahtKatalogT15bis(k, true)).toBe(k);
+    const s22 = DRAHT_VORSCHLAEGE.find((d) => d.id === "S22");
+    expect(s22.von).toBe("regel:schicht_problem");
+    expect(DRAHT_T15BIS_1204[0]).toMatchObject({ id: "S104", von: `ereignis:${FAKT}`, nach: s22.nach, wirkung: "startet", zwilling: "S22" });
+    expect(DRAHT_T15BIS_1204[0].schutz).toBeUndefined();
+    expect(t15bisDraht("S104", true)).toBe(DRAHT_T15BIS_1204[0]);
+    expect(t15bisDraht("S22", true)).toBeUndefined();
+  });
+  it("le noyau (verdrahten) accepte S104 ; l'Ablauf visé existe en prod", () => {
+    expect(MODELLE.modelle.some((m) => m.id === "problem_baustelle" && !m.archiviert)).toBe(true);
+    const l = lage();
+    const v = verdrahten({ funktionen: l.funktionen, aufgaben: [], ablaeufe: l.ablaeufe, draehte: drahtKatalogT15bis(drahtKatalog(false), true), stichtag: l.heute, register: KERN.register });
+    expect((v.befunde || []).filter((b) => b.draht === "S104")).toEqual([]);
+  });
+});
+
+describe("T15-bis · ③ l'id est libre", () => {
+  it("S104 n'existe dans aucun catalogue d'hier (QE, T4+T5, T15) ; aucun lookbehind", () => {
+    const ids = new Set([...drahtKatalog(true, T45_AN), ...DRAHT_T15_1204].map((d) => d.id));
+    expect(ids.has("S104")).toBe(false);
+    const src = fs.readFileSync(path.join(process.cwd(), "src/lib/zwilling/drahtT15bis.js"), "utf8");
+    expect(src).not.toMatch(/\(\?<[=!]/);
+  });
+});
+
+describe("T15-bis · ④ la chaîne : un fait, une proposition, niveau ≤ 1, après le « Ja »", () => {
+  it("le type du fait est celui que rend la migration ; il passe ereignisseSammeln par le groupe « plan » (déjà appelé)", () => {
+    const mig = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261204202100_netz_signale_server_plan.sql"), "utf8");
+    expect(mig).toContain(`'typ', '${FAKT}'`);
+    expect(NETZ_EREIGNIS_GRUPPEN).toContain("plan");
+    const s = ereignisseSammeln([{ gruppe: "plan", data: [...FAKTEN, { typ: FAKT, objekt: "s1 kaputt" }], error: false }], NETZ_EREIGNIS_GRUPPEN);
+    expect(s.ereignisse).toEqual(FAKTEN);
+  });
+  it("netzLauf : S104 « starten » problem_baustelle, niveau ≤ 1 ; sans « Ja » ou « Nein » : rien ; clé AUS : rien", () => {
+    const k = drahtKatalogT15bis(drahtKatalog(false), true);
+    const r = netzLauf({ lage: lage(), register: KERN.register, vorschlaege: k });
+    const s104 = r.zeilen.filter((z) => z.draht_id === "S104");
+    expect(s104.length).toBe(2);
+    expect(s104.every((z) => z.tun === "starten" && z.ablauf_id === "problem_baustelle" && z.stufe <= 1)).toBe(true);
+    expect(s104.map(zeileFehler)).toEqual([null, null]);
+    expect(netzLauf({ lage: lage({ entscheidungen: [] }), register: KERN.register, vorschlaege: k }).zeilen.filter((z) => z.draht_id === "S104")).toEqual([]);
+    expect(netzLauf({ lage: lage({ entscheidungen: [{ draht_id: "S104", entscheidung: "nein", stufe: 1 }] }), register: KERN.register, vorschlaege: k }).zeilen.filter((z) => z.draht_id === "S104")).toEqual([]);
+    expect(netzLauf({ lage: lage(), register: KERN.register, vorschlaege: drahtKatalogT15bis(drahtKatalog(false), false) }).zeilen.filter((z) => z.draht_id === "S104")).toEqual([]);
+  });
+});

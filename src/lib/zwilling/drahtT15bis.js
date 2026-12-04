@@ -1,0 +1,56 @@
+// ============================================================
+//  ZWILLING · M10 LOT T15-bis (04.12.2026, décision M10 59) — LES SIGNAUX DU PLAN LUS AU SERVEUR.
+//
+//  Le lot T15 a laissé au navigateur les liens dont la règle lit le plan ou le Stamm (T15_NICHT_PORTIERT de
+//  drahtT15.js). La décision 59 demande une voie SERVEUR, sous UNE clé neuve AUS, au MÊME résultat que le navigateur.
+//
+//  CE QUE CE FICHIER LIVRE (fichier NEUF ; aucun fichier existant ne l'importe à la livraison) :
+//   · UN lien neuf, S104, derrière la clé serveur `netz:signale_server_plan_1204` : la Schicht au statut « Problem »
+//     de la semaine du jour (fait D2 `plan:schicht_problem`, objet = son sid ; migration 20261204202100, groupe
+//     « plan » EXISTANT, déjà appelé par la fonction edge) démarre l'Ablauf « problem_baustelle ». C'est le JUMEAU
+//     SERVEUR du lien S22 (comme S103 l'est de S54) ; son juge reproduit problemSchichten (lib/woche.js) À L'IDENTIQUE
+//     (banc d'égalité serveur = navigateur, src/__tests__/m10-t15bis/). Clé AUS : le lien n'existe pas.
+//   · les accroches PURES que l'appelant compose (edge : la carte read_from ; app : `schalterAn`) :
+//     `t15bisSchalter`, `drahtKatalogT15bis`, `t15bisDraht`. Tout AUS : elles rendent LE MÊME OBJET qu'hier.
+//     Aucun groupe à ajouter : le groupe « plan » est déjà appelé à chaque passage.
+//
+//  S104 NE PEUT SONNER QU'APRÈS : ① la migration 20261204202100 ; ② les accroches d'une ligne dans la fonction edge
+//  netz-vorschlaege (catalogue) et dans les écrans « Verbindungen » / propositions (textes) — à poser avec la porte
+//  visuelle de ces écrans ; ③ la clé AN ; ④ le « Ja » de la Leitung. Tant que ② manque, la clé RESTE AUS.
+//
+//  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Aucun nom de personne. Aucune donnée de paie.
+// ============================================================
+
+/** La clé serveur du lot (read_from). Seul « an » allume. */
+export const T15BIS_SCHALTER = "netz:signale_server_plan_1204";
+/** Les faits du plan que le serveur rend sous la clé (groupe « plan », 20261204202100). */
+export const T15BIS_FAKTEN = Object.freeze({ S22: "plan:schicht_problem" });
+
+/** Les liens neufs : le jumeau serveur de chaque règle portée. « offen » tant que la Leitung n'a pas dit « Ja ». */
+export const DRAHT_T15BIS_1204 = Object.freeze([
+  Object.freeze({ id: "S104", von: `ereignis:${T15BIS_FAKTEN.S22}`, nach: "problem_baustelle", wirkung: "startet", zwilling: "S22",
+    wenn: "Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
+]);
+
+/** true | false. `lesen` : la carte read_from (edge : un objet, seul "an" allume) OU un lecteur (app :
+ *  (k) => schalterAn(k) === true). Absent, illisible, toute erreur : AUS. */
+export function t15bisSchalter(lesen) {
+  try {
+    if (typeof lesen === "function") return lesen(T15BIS_SCHALTER) === true;
+    return !!lesen && typeof lesen === "object" && !Array.isArray(lesen) && lesen[T15BIS_SCHALTER] === "an";
+  } catch { return false; }
+}
+
+/** Le catalogue `basis` plus, À LA FIN, les liens T15-bis quand la clé est AN. AUS : `basis`, le même objet. Un id
+ *  déjà présent n'est jamais ajouté une seconde fois. */
+export function drahtKatalogT15bis(basis, an = false) {
+  if (an !== true || !Array.isArray(basis)) return basis;
+  const da = new Set(basis.map((d) => d && d.id));
+  const dazu = DRAHT_T15BIS_1204.filter((d) => !da.has(d.id));
+  return dazu.length ? Object.freeze([...basis, ...dazu]) : basis;
+}
+
+/** Le lien T15-bis d'id `id` si la clé est AN, sinon undefined (pour les textes de l'écran des propositions). */
+export function t15bisDraht(id, an = false) {
+  return an === true ? DRAHT_T15BIS_1204.find((d) => d.id === id) : undefined;
+}
