@@ -29,7 +29,8 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { rejoue, berlinTag } from "../reglerSimulation.js";
 
 const MIG = "20261204200400_netz_schritt_ende.sql";
-const T17M = "20261204201950_netz_verantwortung_motor.sql";   // M10-A16 (04.12) intégration 6 (hier : —)
+const T17M = "20261204201950_netz_verantwortung_motor.sql";
+const T1G = "20261204201990_netz_schritt_ende_greffe.sql";   // M40-T1G (04.12) lot T1-greffe : 201990 exige 201950 (sa garde) — hors du monde du lot T1 avec lui (hier : —)   // M10-A16 (04.12) intégration 6 (hier : —)
 const INVERSE = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261204200400_netz_schritt_ende_inverse.sql"), "utf8");
 const EL = KONTEN.einsatzleiter.sub;
 const VW = KONTEN.teamleiter.sub;
@@ -52,7 +53,7 @@ const KORPUSSE = ["netz_motor_ticken", "netz_motor_dossiers", "tagesbericht_netz
 
 /** Un monde, le scénario joué jour par jour. */
 async function welt({ mitT1, schalter = {} }) {
-  const db = await weltAufbauen(mitT1 ? { ohne: [T17M] } : { ohne: [MIG, T17M] });   // M10-A16 (04.12) intégration 6 : + T17M dans « ohne » (201950 repose ticken = corps 200400 + lignes « -- lot T17 » ; le monde du lot T1 s'arrête avant) (hier : {} / { ohne: [MIG] })
+  const db = await weltAufbauen(mitT1 ? { ohne: [T17M, T1G] } : { ohne: [MIG, T17M, T1G] });   // M10-A16 (04.12) intégration 6 : + T17M dans « ohne » (201950 repose ticken = corps 200400 + lignes « -- lot T17 » ; le monde du lot T1 s'arrête avant) (hier : {} / { ohne: [MIG] })
   const Q = async (sql, p) => (await db.query(sql, p)).rows;
   const E1 = async (sql, p) => (await Q(sql, p))[0];
   const ALS = async (k, sql, p) => {

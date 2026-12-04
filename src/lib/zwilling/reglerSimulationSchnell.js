@@ -31,7 +31,7 @@
 import { PALIER_NAMEN, einstellungVon, stufeVon, schutzVon, allesFrei, berlinTag, berlinMitternacht, tagPlus,
   stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, kettenVon, naechsteStufe, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)   // M10 (04.12) lot G2 : + kettenVon, naechsteStufe (hier : sans)
 import { verantwortungVon, leitungZiel } from "./reglerSimulation.js";   // M10 (04.12) lot T17 : la fonction responsable par Ablauf, un seul code (hier : sans)
-import { signalWegNachStart } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
+import { signalWegNachStart, schrittEndeVon } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
 
 const { historie, historieSchritte, kalender, summieren, summierenSchritte, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
 const GLOCKE = new Set(["starten", "weitergeben", "erinnern"]);
@@ -345,6 +345,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   };
   const anlegen = (schluessel, aktion, o, T) => {
     if (proKey.has(schluessel)) return null;
+    if (aktion === "weitergeben" && schrittEndeVon(verlauf) && !hist.schritte.has(`${o.ablauf}#${o.nr}`)) return null;   // M40-T1G (04.12) lot T1-greffe, décision M10 n° 2 : sous la marque schritt_ende_1204 (le serveur sous netz:schritt_ende_1204), comme netz_motor_aktion_anlegen (201990) : aucun relais vers une étape absente du modèle ; sans la marque : le relais d'hier
     const st = stufe(aktion, o.ablauf, o.nr, o.signal);
     if (st.stufe === 0) { nullStufe.add(`${aktion}:${schluessel}`); return null; }
     const a = { schluessel, aktion, ...o, stufe: st.stufe, gewollt: st.gewollt !== st.stufe ? st.gewollt : null, schutz: st.schutz,
@@ -443,7 +444,8 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     return erg;
   };
 
-  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
+  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...hist.erledigte.map((h) => ({ erledigt: h.vorgang, schluessel: h.schluessel, t: h.t, vor: 0 })),   // M10 (04.12) lot T1 : + le geste « Erledigt » (vide sans la clé) (hier : —)
+    ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
     .sort((a, b) => a.t - b.t || a.vor - b.vor);
   const ja = annahme(jaAnnahme);
   const plusVon = new Map();
@@ -470,6 +472,18 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
         if (st && st.offen) {
           st.offen = false; st.geschlossenAm = e.t; st.geschlossenVon = "mensch"; st.halt = true; z.mensch_geschlossen += 1; zuMachen(st);
           if (!test) for (const a of alleVon.get(st.key) || []) if (a.zustand === "vorgeschlagen" || a.zustand === "wartet") { a.erledigt = e.t; a.durch = "mensch"; setZ(a, "hinfaellig"); }
+        }
+        continue;
+      }
+      if (e.erledigt) {   // M10 (04.12) lot T1 : netz_schritt_erledigt, comme le modèle (hier : —)
+        const st = test ? null : stepVonId.get(e.erledigt);
+        if (st && st.offen) {
+          const a = { schluessel: e.schluessel, aktion: "schliessen", ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, vorgangKey: st.key, vorschlagId: null,
+            grund: "erledigt", stufe: 1, gewollt: null, schutz: null, angelegtStufe: 1, erstellt: e.t, erledigt: null, zustand: "vorgeschlagen", faellig: null, empfaenger: false, gekappt: 0, vonMensch: true };
+          aktionen.push(a); proKey.set(a.schluessel, a); vorgeschlagen.add(a);
+          anhaengen(alleVon, a.vorgangKey, a); anhaengen(schlVon, a.vorgangKey, a); bump(a.vorgangKey);
+          ausfuehren(a, e.t, "mensch");
+          st.geschlossenVon = "mensch"; z.mensch_geschlossen += 1;
         }
         continue;
       }

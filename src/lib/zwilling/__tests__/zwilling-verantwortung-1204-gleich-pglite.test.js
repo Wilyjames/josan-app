@@ -39,7 +39,7 @@ const ABLAEUFE = [
 const ERG = { art: "eskalation_verantwortung", von: "2026-10-01", stichtag: "2026-11-01", leitung_alt: 1, leitung_neu: 1 };
 
 async function szenario({ an, test = false }) {
-  const db = await weltAufbauen({ ohne: ["20261204201900_netz_eskalation_deckel.sql", "20261204201910_netz_eskalation_ablauf.sql", "20261204201950_netz_verantwortung_motor.sql"] })   /* M10-A16b : + 201910 (A1b repose ketten sur 201900) */;   // M10-A16 (04.12) intégration 6 : + 201900 (le plafond G2 repart de 100050 et retire la ligne T17 de ketten ; 201950 la remet, prouvé par a16-verantwortung-motor) ; le monde du lot T17 SANS 201950 (les 3 lignes du moteur y sont posées par le banc, sur le corps en vigueur ; 201950 = ces mêmes lignes, prouvé à l'octet par a16-verantwortung-motor-1204-pglite) (hier : weltAufbauen())
+  const db = await weltAufbauen({ ohne: ["20261204201900_netz_eskalation_deckel.sql", "20261204201910_netz_eskalation_ablauf.sql", "20261204201950_netz_verantwortung_motor.sql", "20261204201990_netz_schritt_ende_greffe.sql"] })   /* M40-T1G : + 201990 (sa garde exige 201950) */   /* M10-A16b : + 201910 (A1b repose ketten sur 201900) */;   // M10-A16 (04.12) intégration 6 : + 201900 (le plafond G2 repart de 100050 et retire la ligne T17 de ketten ; 201950 la remet, prouvé par a16-verantwortung-motor) ; le monde du lot T17 SANS 201950 (les 3 lignes du moteur y sont posées par le banc, sur le corps en vigueur ; 201950 = ces mêmes lignes, prouvé à l'octet par a16-verantwortung-motor-1204-pglite) (hier : weltAufbauen())
   const Q = async (sql, p) => (await db.query(sql, p)).rows;
   const E1 = async (sql, p) => (await Q(sql, p))[0];
   const ALS = async (k, sql, p) => {
