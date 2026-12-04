@@ -114,7 +114,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
     await fertig(`${tt(T.zurueck)} ${res && res.version}.`);
   };
 
-  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-kanal-feld={k}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;
+  const feld = (label, kind, k) => <label className="tb-feld" style={{ minWidth: 0 }} data-kanal-feld={k}><span className="tb-feld-label" style={S.feldLabel}>{tt(label)}</span>{kind}</label>;
   const wahl = (k, value, optionen, onChange) => (
     <JosanWahl className="tb-feld-text" name={`${basis}-${k}`} value={value} onChange={onChange} data-kanal-wahl={k}>
       {optionen.map((o) => <option key={o.id} value={o.id}>{tt(o.text)}</option>)}
@@ -165,7 +165,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
             <ul style={S.liste} data-kanal-zeilen="">{zeilen.map((z) => <li key={z.key} style={S.text} data-kanal-zeile={z.key}>{tt(z.text)}</li>)}</ul>
             {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kanal-hinweis="">{tt(h)}</p>)}
             <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.annahme)}</p>
-            <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt("Grund")}</span>
+            <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label" style={S.feldLabel}>{tt("Grund")}</span>
               <input className="tb-feld-text" style={S.eingabe} type="text" name={`${basis}-grund`} value={grund} maxLength={GRUND_MAX}
                 onChange={(e) => setGrund(e.target.value)} data-kanal-grund="" /></label>
             {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
@@ -197,7 +197,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
 // styles INLINE, les jetons du Cockpit (les mêmes que la carte « Einstellung testen »)
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere", fontWeight: "var(--fw-text)" },
   kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "52px",
     fontSize: "var(--t-kopf)", fontWeight: "var(--fw-stark)", textAlign: "start" },
   raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
@@ -205,10 +205,11 @@ const S = Object.freeze({
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
   satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: 1.35 },
   stark: { fontWeight: "var(--fw-stark)" },
+  feldLabel: { fontWeight: "var(--fw-text)" },
   text: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
   liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
+  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)" },
   eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
   versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
 });
