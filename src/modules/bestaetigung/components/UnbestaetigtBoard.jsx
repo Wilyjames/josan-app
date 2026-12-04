@@ -12,7 +12,7 @@
 //      planungs_fall documenté, volet 3).
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js"; import "../boardStil.js";   /* SUCHE-MODULE L5 ; M40-BV1 04.12 : porte visuelle du board (feuille du board seul, sur cette ligne : les bancs citent les lignes) */
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js"; import "../boardStil.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* SUCHE-MODULE L5 ; M40-BV1 04.12 : porte visuelle du board (feuille du board seul, sur cette ligne : les bancs citent les lignes) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
 import { frage } from "../../../lib/frage.js";
@@ -584,7 +584,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             Le compteur de la relance n'est donc pas celui de la liste. */}
         {darf && zuErinnern.length > 0 && <span className="sec-act">
           <button data-anker="einsatzleiter-unbest-erinnern" className="btn-dark" disabled={busy} onClick={alleErinnern}>
-            ⏰ <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
+            <LinienIcon name="glocke" size={14} className="ub-ic" /> <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
       </div>
       {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
           les lignes touchaient le bord de la carte pendant que les listes
@@ -627,10 +627,10 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>
             <div className="ub-meta">
               {z.gesendetAm
-                ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
-                    {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}
+                ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Deadline")}{" "}
+                    {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
-                : <i>📤 {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
+                : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
               <Hinweis className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
                 {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</Hinweis>
@@ -696,7 +696,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             <button data-anker="einsatzleiter-unbest-rueckmeldung-erfassen" className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               disabled={!darf} title={darf ? "" : tt(REFUS_BEST)}
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
-              💬 {tt("Rückmeldung erfassen")}</button>
+              <LinienIcon name="chat" size={14} className="ub-ic" /> {tt("Rückmeldung erfassen")}</button>
           </div>
           {offenPanel && (() => {
             // §3.4 — le motif n'est obligatoire QUE pour ce qui est déjà

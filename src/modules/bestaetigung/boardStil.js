@@ -12,6 +12,8 @@
 //   ④ trois encadrés en pointillés empilés pour dire « rien » (règle 7). → une note pleine, discrète.
 //   ⑤ en 390, la case d'icône de l'en-tête occupe seule sa ligne, le titre passe dessous (flex-basis 100 % - 48 px
 //     plus l'écart). → icône et titre sur une ligne ; le bouton « Alle erinnern » passe dessous, aligné à droite.
+//   ⑥ (D3 de M40) emoji ⏰ 📤 ⏳ 💬 → icônes du design system (LinienIcon, .ub-ic), alignées sur le texte, chacune collée à son texte (.ub-nw : `.ub-meta` est un flex) ; le 📤 de
+//     `ub-erst-senden` reste : deux bancs le figent (audit1011-board-widerspricht-sich-nicht:18, audit-1011-m4-…:15).
 //  UNE CHAÎNE POSÉE DANS <head>, PAS UN .css : un `import "./x.css"` dans un morceau sans feuille ajoute un fichier à
 //  dist/assets (MAX_ASSETS 140). Posée une fois, à l'import du board ; sans document (rendu serveur des bancs) : rien.
 // ============================================================
@@ -23,6 +25,9 @@ ${B} .ub-stufe[role=button]${N}{display:inline-flex;align-items:center;min-heigh
 @media (pointer:coarse){${B} .ub-stufe[role=button]${N}::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap,44px);transform:translateY(-50%)}}
 ${B} .sec :is(b,strong,.btn-dark,.btn-dark span,.btn-wa,.sec-n,.ub-stufe,.ub-chip,.kf-chip,.bst-pill,.sec-t,.linkbtn,.btn-ghost)${N}{font-weight:var(--fw-text)}
 ${B} .btn-wa${N}{box-shadow:none}
+${B} .ub-ic${N}{display:inline-block;vertical-align:-2px;flex:0 0 auto;opacity:.85}
+${B} .ub-nw${N}{white-space:nowrap}
+${B} .ub-btns .btn-ghost .ub-ic${N}{margin-right:calc(var(--sp-1) * -1)}
 ${B} .sec>.sec-h>.sec-t${N}{flex:1 1 0}
 ${B} .sec>.sec-h>.sec-act${N}{margin-left:auto}
 @media (max-width:560px){${B} .sec>.sec-h>.sec-act${N}{flex:1 0 100%;display:flex;justify-content:flex-end}}

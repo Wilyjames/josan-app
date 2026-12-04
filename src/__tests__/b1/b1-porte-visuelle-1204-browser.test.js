@@ -5,7 +5,8 @@
 //  `.app-bg .shell main.content`, carte des clés de PROD (+ les deux clés du lot), 390 et 1280, clair et sombre,
 //  DONNÉES INVENTÉES, réseau bloqué hors 127.0.0.1.
 //  Bornes : 0 erreur JS, 0 débordement horizontal, case à cocher sur la ligne de son libellé ; board : ≤ 2 graisses
-//  par carte, pastille « Stufe » de la hauteur de ses voisines, contraste AA du texte des cartes.
+//  par carte, pastille « Stufe » de la hauteur de ses voisines, contraste AA du texte des cartes, aucun emoji isolé
+//  (D3 de M40 ; sauf le 📤 de `ub-erst-senden`, figé par deux bancs).
 //  Mesuré et écrit (pas borné : NotificationCenter est commun, hors lot) : graisses du panneau de la cloche.
 //  Captures : $B1_BILDER (sinon aucune).
 // ============================================================
@@ -47,7 +48,10 @@ const messen = () => {
   const karten = [...document.querySelectorAll(".ub.rf-komm-best > .sec")].filter(sichtbar).map((k) => {
     const t = [...k.querySelectorAll("*")].filter((e) => sichtbar(e) && mitText(e));
     const schwach = t.map((e) => ({ text: e.textContent.trim().slice(0, 30), k: kontrast(e) })).filter((x) => x.k !== null && x.k < 4.5);
-    return { gewichte: [...new Set(t.map((e) => getComputedStyle(e).fontWeight))].sort(), schwach };
+    // D3 (M40) : aucun emoji isolé dans les cartes, sauf le 📤 de `ub-erst-senden` que deux bancs figent
+    const EMOJI = /[\u{1F300}-\u{1FAFF}\u{23E9}-\u{23FA}\u{2600}-\u{26FF}]/u;   // pictogrammes ; ✓ ✕ (dingbats) restent des signes de texte
+    const emoji = t.filter((e) => !e.closest("[data-testid='ub-erst-senden']") && [...e.childNodes].some((n) => n.nodeType === 3 && EMOJI.test(n.textContent))).map((e) => e.textContent.trim().slice(0, 30));
+    return { gewichte: [...new Set(t.map((e) => getComputedStyle(e).fontWeight))].sort(), schwach, emoji };
   });
   const stufen = [...document.querySelectorAll(".ub-stufe")].filter(sichtbar).map((e) => {
     const nachbar = e.parentElement.querySelector(".kf-chip,.ub-chip"); return { h: e.getBoundingClientRect().height, nachbar: nachbar ? nachbar.getBoundingClientRect().height : null };
@@ -77,6 +81,7 @@ describe("B1 · porte visuelle — écrans du lot sous la carte de prod", () => 
         for (const k of m.karten) {
           expect(k.gewichte.length, `${breite} ${dark} : graisses ${k.gewichte}`).toBeLessThanOrEqual(2);
           expect(k.schwach, `${breite} ${dark} : texte sous AA`).toEqual([]);
+          expect(k.emoji, `${breite} ${dark} : emoji isolés`).toEqual([]);
         }
         expect(m.stufen.length, "la pastille Stufe est là").toBeGreaterThan(0);
         for (const st of m.stufen) expect(st.h, `${breite} : « Stufe » ${st.h}px à côté d'une puce de ${st.nachbar}px`).toBeLessThanOrEqual((st.nachbar || 24) + 4);
