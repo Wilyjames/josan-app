@@ -41,3 +41,7 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 
 ## 04.12 — base prod e379d421f4
 - Fusionnée : m13/rouges-1203 @ 5d049364e5. 25 bancs M13 + m02-manifest-rekonstruktion verts UTC + Berlin. register-v5 rendu-browser seul 104/104.
+
+## 04.12 — tranche UTC 3/12
+- Corrigés (@a04682300a) : 7 bancs p099 IIFE→ES (cause 1e415d5a45, rolldown garde une 2e chunk) ; demo-welt-netz (016386a208 fehlerZaehlerFetch) ; nuit1121 ④ (29bb76fe23 cloches en fond).
+- Signalé à M3 : mobil-a/p2-bureau-telefon material (témoin sans tableau large, cause non établie).
