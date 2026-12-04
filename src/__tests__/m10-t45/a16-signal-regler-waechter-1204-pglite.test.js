@@ -128,6 +128,11 @@ describe("③ AN : le palier et la priorité réglés (= le jumeau)", () => {
           expect(ist.prio, `${art} j${d} ${p}`).toBe(prio);
         }
       }
+      // M10-A16b (décision M10 62) : le texte du palier 1 (« weniger als 2 Monaten ») suit le 1er seuil réglé — « in weniger als N Tagen » ; 60 : le texte d'hier
+      const p1 = (await glocken()).map((x) => JSON.parse(x)).filter((r) => r.g === "tuev60" || r.g === "fs60");
+      expect(new Set(p1.map((r) => r.g))).toEqual(new Set(["tuev60", "fs60"]));
+      for (const r of p1) expect(r.o_text, r.o_quelle).toContain(tage[0] === 60 ? "in weniger als 2 Monaten ab (" : `in weniger als ${tage[0]} Tagen ab (`);
+      for (const r of p1) if (tage[0] !== 60) expect(r.o_text, r.o_quelle).not.toMatch(/Monat/);
       if (wahl === "normal") {   // les seuils standard sous AN : les cloches d'hier, à l'octet
         const an = await glocken();
         await imTx(async () => { await ohne(CLE); await db.exec(INV); expect(await glocken()).toEqual(an); });

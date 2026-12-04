@@ -11,6 +11,8 @@
 -- Ce qui ne change pas, même sous AN : le jour J et « abgelaufen » restent kritisch ; les LIBELLÉS des paliers (« 60 », « 30 »,
 -- « 7 ») dans les clés des cloches (quelle_id : idempotence gardée), les titres et les textes ; les destinataires ; le repos C4
 -- (palier « 30 ») ; les ticks, les jobs, les droits (create or replace garde les grant/revoke) ; aucune table, 0 DELETE.
+-- DÉCISION M10 62 (A16b) : sous AN, le TEXTE du palier 1 (« weniger als 2 Monaten ») suit le 1er seuil réglé (« in weniger als N
+-- Tagen ») ; seuil 60 : le texte d'hier ; AUS : le texte d'hier à l'octet. Les textes des paliers 30 / 7 restent ceux d'hier.
 -- Seuils lus : 3 exactement (liste blanche T6a : 60/30/7, bornes 1–180, strictement décroissants), sinon la règle d'hier.
 -- Le navigateur (FuhrparkWaechter.jsx) garde ses constantes : sous la clé AN, il peut poser un palier selon le standard ; la clé
 -- de la cloche étant la même, la première posée vaut (on conflict do nothing) — dit dans la fiche T6a, question à M3.
@@ -189,6 +191,7 @@ begin
       if v_rp is not null then o_prio := v_rp; end if;   -- lot T6a : priorité réglée du palier 1 (hier : info)
       o_titel := 'TÜV-Termin planen';
       o_text := v_bez || ' — TÜV läuft in weniger als 2 Monaten ab (' || to_char(v_bis, 'DD.MM.YYYY') || ').';
+      if v_rt is not null and v_rt[1] <> 60 then o_text := v_bez || ' — TÜV läuft in weniger als ' || v_rt[1] || ' Tagen ab (' || to_char(v_bis, 'DD.MM.YYYY') || ').'; end if;   -- lot T6a (décision M10 62) : le texte du palier 1 suit le 1er seuil réglé ; 60 : le texte d'hier (hier : « 2 Monaten »)
       o_ziel := case when v_an like 'ma:%' then '{"tab": "profil"}'::jsonb else '{"view": "fzwartung"}'::jsonb end;
       return next;
     end loop;
@@ -292,6 +295,7 @@ begin
     end if;   -- lot T6a
     v_key := 'fz-fs:' || k.ma_id || ':' || k.gueltig_bis || ':60';
     v_wann := 'läuft in weniger als 2 Monaten ab (' || k.gueltig_bis || ')';
+    if v_rt is not null and v_rt[1] <> 60 then v_wann := 'läuft in weniger als ' || v_rt[1] || ' Tagen ab (' || k.gueltig_bis || ')'; end if;   -- lot T6a (décision M10 62) : le texte du palier 1 suit le 1er seuil réglé ; 60 : le texte d'hier (hier : « 2 Monaten »)
     select n.nm into v_name
       from (select z0.l, z.i,
                    coalesce(nullif(case when jsonb_typeof(x -> 'mitarbeiterId') in ('string', 'number') then x ->> 'mitarbeiterId' end, ''),
