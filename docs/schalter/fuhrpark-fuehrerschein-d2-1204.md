@@ -28,6 +28,15 @@ La clé RESTE AUS tant que ces accroches ne sont pas posées (sinon le fait exis
    et `t15FristText` pour le texte du fait (sinon la Leitung ne voit pas S103 pour dire « Ja »).
 3. Redéployer `netz-vorschlaege` après la migration.
 
+**Accroches 1 et 2 POSÉES (M10-A16b, intégration 6, 04.12, décision M10 61)** : id S103 et groupe « fuehrerschein » vérifiés
+libres sur toutes les branches origin/m10/* ; banc `src/__tests__/m10-t15/a16b-t15-accroches.test.js` (AUS : même catalogue,
+même objet, même md5 de l'écran « Verbindungen » ; AN : S103 à la fin, « neu », texte « Führerschein gültig bis … »).
+Le point 3 reste un geste de pose : **l'edge `netz-vorschlaege` doit être REDÉPLOYÉE** après les migrations, avant d'allumer.
+**Décision M10 60 (un seul dossier par permis, référence S103) : PAS ENCORE FAITE** — le serveur ne propose pas S103 si un
+dossier `fuehrerschein_kontrolle` ouvert porte la clé du permis (`<maId>.<AAAAMMJJ>`) comme Anlass (netzLauf, `laeuft`) ; mais
+S54 (navigateur) ouvre son dossier depuis la Vorschau du Fuhrpark (`fuehrerscheinQuelle`, clé Schicht × Fahrer), pas sous la
+clé du permis : le rattachement du second « Ja » demande un changement du chemin S54, à faire AVANT d'allumer la clé.
+
 **Allumer** : `update public.app_config set value = value || '{"fuhrpark:fuehrerschein_d2_1204":"an"}'::jsonb where key = 'read_from';`
 puis la Leitung répond « Ja » au lien S103 dans Tagesbericht → Verbindungen (personne ne le fait à sa place).
 **Vérifier** : `select public.tagesbericht_netz_ereignisse_fuehrerschein();` (service_role, dans `begin transaction read only; … rollback;`)

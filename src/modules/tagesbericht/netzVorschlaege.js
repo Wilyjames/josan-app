@@ -17,7 +17,8 @@ import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, 
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
 import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER, DRAHT_T45_1204, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul) ; M10 (04.12) : + T2_SCHALTER (lot T2), + DRAHT_T45_* (lots T4b + T5)
-import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";   // M10 (04.12) lot G3 (hier : sans)
+import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";
+import { t15Schalter, t15Draht, t15FristText, T15_FAKT } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 (hier : —)   // M10 (04.12) lot G3 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
@@ -232,7 +233,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   const q = txt(v && v.quelle); const sorte = q.split(":")[0];
   const typ = faktTyp(v);
   const objekt = objektVon(v);
-  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objekt) : sorte === "ereignis" ? fristText(typ, objekt) : null;   // M10 (04.12) : ADAC et Miete lisent aussi leur jour (hier : TÜV seul)
+  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objekt) : sorte === "ereignis" ? (fristText(typ, objekt) || (typ === T15_FAKT && t15Draht("S103", netzT15Schalter()) ? t15FristText(typ, objekt) : null)) : null;   // M10-A16b lot T15 : le permis lit son jour, clé AN seulement (hier : fristText seul)   // M10 (04.12) : ADAC et Miete lisent aussi leur jour (hier : TÜV seul)
   const gl = sorte === "glocke" ? GLOCKE_TEXT[typ] || null : null;
   let ereignis; let art;
   if (sorte === "kalender") { ereignis = KALENDER_TEXT[typ] || lesbar(typ); art = kalenderZeitraum(objekt) || "Zeitraum"; }
@@ -245,7 +246,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else { ereignis = lesbar(typ); art = "Vorgang"; }
   const woche = sorte === "glocke" ? wochenText(objekt) : "";
   const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
-  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id));   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
+  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id)) || t15Draht(txt(v && v.draht_id), netzT15Schalter());   // M10-A16b lot T15 : S103 seulement sous sa clé (hier : sans)   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
   return Object.freeze({ titel, anlass: woche ? `${art}, ${woche}` : art, anlassRoh: txt(v && v.anlass), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
@@ -522,6 +523,11 @@ const DRAHT_T45 = new Map(DRAHT_T45_1204.map((d) => [d.id, d]));
 /** { <clé>: true|false } pour les trois clés des liens S100–S102 ; toute erreur = AUS. */
 export function netzT45Schalter() {
   return Object.fromEntries(Object.values(DRAHT_T45_SCHALTER).map((k) => { try { return [k, schalterAn(k) === true]; } catch { return [k, false]; } }));
+}
+/** M10-A16b (04.12) intégration 6, lot T15 : { "fuhrpark:fuehrerschein_d2_1204": true|false } lu par `schalterAn` (la même carte
+ *  read_from que le serveur) ; toute erreur = AUS (hier : —). */
+export function netzT15Schalter() {
+  return t15Schalter((k) => schalterAn(k) === true);
 }
 function drahtT45(id) {
   if (!DRAHT_T45.has(id)) return undefined;
