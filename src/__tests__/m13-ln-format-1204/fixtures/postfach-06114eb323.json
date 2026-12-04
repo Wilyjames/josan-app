@@ -1,0 +1,120 @@
+[
+ {
+  "titel": "BÜ Wiesloch · A-2280",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | BÜ Wiesloch · A-2280 | an | ",
+   "ln-postfach.prio | ⇅ Priorität ändern | an | Die Priorität mit Grund ändern"
+  ]
+ },
+ {
+  "titel": "Karlsruhe Gbf · A-2270",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | an | Den Leistungsnachweis öffnen",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Diese Fassung ist bereits zur Unterschrift freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.",
+   "ln-postfach.korrektur | Korrektur anfordern | an | Den fehlenden Punkt benennen und die Korrektur anfordern.",
+   "ln-postfach.archivieren | Archivieren | aus | Nicht angenommen — es wird nicht archiviert. · Eine offene Aufgabe hängt an diesem Leistungsnachweis. · Die Woche ist dokumentarisch nicht abgeschlossen."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Karlsruhe Gbf · A-2270 | an | ",
+   "ln-postfach.prio | ⇅ Priorität ändern | an | Die Priorität mit Grund ändern"
+  ]
+ },
+ {
+  "titel": "Kaiserslautern Hbf · A-2291",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Kaiserslautern Hbf · A-2291 | an | ",
+   "ln-postfach.prio | ⇅ Priorität ändern | an | Die Priorität mit Grund ändern"
+  ]
+ },
+ {
+  "titel": "Kaiserslautern Hbf · A-2291",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Kaiserslautern Hbf · A-2291 | an | ",
+   "ln-postfach.prio | ⇅ Priorität ändern | an | Die Priorität mit Grund ändern"
+  ]
+ },
+ {
+  "titel": "Speyer Bf · A-2320",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Speyer Bf · A-2320 | an | ",
+   "ln-postfach.prio | ⇅ Priorität ändern | an | Die Priorität mit Grund ändern"
+  ]
+ },
+ {
+  "titel": "Ludwigshafen Rbf · A-2312",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Ludwigshafen Rbf · A-2312 | an | ",
+   "ln-postfach.prio | ⇅ Priorität ändern | an | Die Priorität mit Grund ändern"
+  ]
+ },
+ {
+  "titel": "Karlsruhe Gbf · A-2270",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Karlsruhe Gbf · A-2270 | an | "
+  ]
+ },
+ {
+  "titel": "Mannheim Rbf · A-2301",
+  "akt": [
+   "ln-postfach.oeffnen | Öffnen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — es gibt noch kein Dokument zu öffnen.",
+   "ln-postfach.zuordnen | Zuordnen | an | Baustelle und Leistungszeitraum bestätigen",
+   "ln-postfach.freigeben | Bereit zur Unterschrift | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.",
+   "ln-postfach.annehmen | Annehmen | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.korrektur | Korrektur anfordern | aus | Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.",
+   "ln-postfach.archivieren | Archivieren | aus | Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+  ],
+  "sonst": [
+   "ln-postfach.waehlen | Mannheim Rbf · A-2301 | an | "
+  ]
+ }
+]

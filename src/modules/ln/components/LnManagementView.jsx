@@ -710,7 +710,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}
       {seg === "postfach" &&
-        <Sec n="266" t="LEISTUNGSNACHWEIS-POSTFACH" anker="ln.postfach"
+        <Sec n="📥" t="Leistungsnachweis-Postfach" anker="ln.postfach"
           sub="Alle Leistungsnachweise an einem Ort, digital wie auf Papier: empfangen, öffnen, zuordnen und verfolgen — pro Tag, pro Woche, pro Monat oder pro Jahr. Dieselbe Ablage liest das Baustellen-Postfach: was hier zugeordnet wird, ist dort zugeordnet.">
           <LnPostfach
             data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}

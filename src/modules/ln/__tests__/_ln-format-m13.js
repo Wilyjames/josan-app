@@ -2,7 +2,8 @@
 //  M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3.
 //  Les bancs de M9 qui figent EN TEXTE la vue LN et ses deux cartes (LN-STRUKTUR A et C : md5, nombre de lignes, paires exactes)
 //  reconstruisent « le fichier d'avant ». Le format LN de M13 ne touche dans ces trois fichiers QUE la présentation :
-//   · LnManagementView.jsx : la puce « Quelle » (classe ln-quelle à la place du style en ligne, sans l'emoji de la source) ;
+//   · LnManagementView.jsx : (tour 2, 04.12) la tuile du Postfach — l'icône 📥 au lieu du nombre « 266 », le titre en casse
+//     normale (« Leistungsnachweis-Postfach ») ; la puce « Quelle » (classe ln-quelle à la place du style en ligne, sans l'emoji de la source) ;
 //     l'import de LnIkon à la place de celui de lesbarAufHell (même ligne) ; dans la section Tankbelege, les emoji
 //     (⛽ 🛠 🗓 🔑 👁 🗑 ⏳ 📝) deviennent les icônes du module ou s'effacent des puces et des <option>.
 //   · EintragKarte.jsx / BoxKarte.jsx : les emoji deviennent <LnIkon> ; la puce de statut sans son emoji ; la ligne des jours
@@ -17,6 +18,10 @@
 // ============================================================
 export const PAARE_M13 = Object.freeze({
  "LnManagementView.jsx": [
+  [
+   "        <Sec n=\"📥\" t=\"Leistungsnachweis-Postfach\" anker=\"ln.postfach\"",
+   "        <Sec n=\"266\" t=\"LEISTUNGSNACHWEIS-POSTFACH\" anker=\"ln.postfach\""
+  ],
   [
    "import LnIkon from \"./LnIkon.jsx\";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)",
    "import { lesbarAufHell } from \"../../../lib/farbeLesbar.js\";"
