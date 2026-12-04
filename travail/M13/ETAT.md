@@ -111,3 +111,10 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - leser-anker-poser ⑬ : régénéré 71c9edb1c4 (21/21 UTC et Berlin).
 - garde-p015 : garde (lanceur-sur.sh).
 - Berlin 5 en cours sur 05c911c117 (les deux correctifs ci-dessus ne touchent pas la tranche).
+
+## 04.12 — changement de base : train13 retiré
+- M3 : train13 (05c911c117, G1 de M10) ne part pas. Base = m3/train13b-1204 @6434a2f38a (prod 354690de8c + G3 + mon 18ca429998 cherry-pické).
+- m13/rouges-1203 contient G1 (avance rapide, déjà poussée) : la recaler exigerait un force-push, interdit. Nouvelle branche m13/rouges-1204b depuis origin/m3/train13b-1204 = 6434a2f38a, poussée ; m13/rouges-1203 laissée telle quelle.
+- 71c9edb1c4 (ANKER régénéré avec G1) non repris ; à refaire sur train13b au signal de M3.
+- Plus d'avance rapide sur un train non annoncé posé.
+- Berlin 6 arrêtée (tournait avec G1), relancée sur 6434a2f38a. Berlin 5 avait tourné avec G1 : verte.

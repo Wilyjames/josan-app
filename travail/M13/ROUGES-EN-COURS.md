@@ -32,7 +32,7 @@ parcours-015 tl-abwesenheiten / tl-antraege / garde-p015 (lanceur-sur.sh) · pro
 ## CORRIGÉS PAR M13 (banc ← commit, du plus récent au plus ancien)
 | SHA | commit |
 |---|---|
-| 71c9edb1c4 | leser-anker-poser ⑬ : ANKER-APP-A-POSER.md régénéré après train13 |
+| ~~71c9edb1c4~~ | leser-anker-poser ⑬ : régénéré sur train13 AVEC G1 — non retenu par M3, à refaire sur train13b quand M3 le dira |
 | 18ca429998 | eventlog-direkt-garde : commentaire g6 de db-manifest reformulé (le nom du cron se lisait « eventlog ») |
 | 27407b2a4b | mod1111-2-ist-am-gelebten-tag : fuseau de Berlin épinglé au chargement |
 | b5c9cfce53 | rev-smart-1111/p071-lage-heute-nachtschicht : fuseau de Berlin épinglé |
