@@ -45,7 +45,7 @@ useModulBandMelden (bande publiée à chaque rendu, onWahl = setters) ; offenId 
 ## Décisions de la propriétaire (04.12, session B3 : « tranche selon ton Vorschlag »)
 - Q1 → la ligne « Nachträge entscheiden » de la matrice fait foi pour la commande aussi (#13).
 - Q2 → après accord partiel, le montant ACCORDÉ fait foi ; le demandé reste affiché à part (#14). Reste pour **M11** : l'écran ProjekteBereich (carte du Nachtrag) peut afficher `betragBeantragt` à côté du montant (aucune retouche B3 dans son fichier).
-- Q3 → B3 n'avait pas fait de proposition explicite ; retenu par B3 selon la règle « dans le doute, refusé » (argent) : refus de la réouverture, pas un simple avertissement (#15).
+- Q3 → **confirmé par la propriétaire (04.12, « oui bloque »)** : la réouverture d'un Nachtrag refusé dont la cause est déjà réclamée par un autre est BLOQUÉE, pas un simple avertissement (#15, e458bb9638).
 
 ## Questions à la propriétaire (posées, tranchées ci-dessus)
 1. (T1) Le droit de trancher un Nachtrag : la ligne de la matrice « Nachträge entscheiden » (schreiben.nachtrag_entscheiden, celle de l'écran et du serveur) doit-elle aussi faire foi pour la commande, à la place de l'ancienne permission `nachtrag.entscheiden` ?
