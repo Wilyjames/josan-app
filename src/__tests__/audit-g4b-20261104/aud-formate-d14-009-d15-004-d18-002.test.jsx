@@ -23,8 +23,8 @@ afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 describe("formats du lot G4b", () => {
   it("AUD-D14-009 · la période du projet s'écrit TT.MM.JJJJ", () => {
     const src = readFileSync(new URL("../../modules/projekte/components/ProjekteBereich.jsx", import.meta.url), "utf8");
-    expect(src).not.toMatch(/📆 \{projekt\.zeitraum\.von \|\| "…"\}/);
-    expect(src).toMatch(/📆 \{projekt\.zeitraum\.von \? berlinDatum\(projekt\.zeitraum\.von\)/);
+    expect(src).not.toMatch(/\{projekt\.zeitraum\.von \|\| "…"\}/);   // M12 04.12 : l'emoji 📆 devient l'icône au trait ; le format reste gardé
+    expect(src).toMatch(/\{projekt\.zeitraum\.von \? berlinDatum\(projekt\.zeitraum\.von\)/);
   });
   it("AUD-D15-004 · registre : TT.MM.JJJJ, et le profil au lieu de l'adresse du compte", async () => {
     setVerlaufAkteur({ name: "p-rolle-einsatzleiter@josan-test.invalid", drole: "einsatzleiter" });
