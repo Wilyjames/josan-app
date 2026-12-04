@@ -205,6 +205,7 @@ describe("T5a ADAC · ⑦ droits", () => {
 describe("T5a ADAC · ⑧ inverse", () => {
   it("le tick et la règle tombent ; le corps D2 de 20261129901500 revient à l'octet ; aucune ligne effacée", async () => {
     const n0 = await alle();
+    await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
     await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261204200120_fuhrpark_adac_frist_inverse.sql"), "utf8"));
     expect((await q("select to_regprocedure('public.fuhrpark_adac_ticken(timestamptz, boolean)') a, to_regprocedure('public._fz_adac_soll(jsonb, timestamptz)') b"))[0]).toEqual({ a: null, b: null });
     expect(await prosrc()).toBe(koerper("20261129901500_netz_g11_mangel.sql"));

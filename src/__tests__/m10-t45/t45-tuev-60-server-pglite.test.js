@@ -168,6 +168,7 @@ describe("T4a TÜV 60 · ⑦ inverse", () => {
   it("les deux fonctions tombent, aucune ligne effacée, rien d'autre ne bouge", async () => {
     const n0 = await alle();
     const vorher = await q("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'");
+    await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
     await db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261204200100_fuhrpark_tuev_60_server_inverse.sql"), "utf8"));
     expect((await q("select to_regprocedure('public.fuhrpark_tuev60_ticken(timestamptz, boolean)') a, to_regprocedure('public._fz_tuev60_soll(jsonb, timestamptz)') b"))[0]).toEqual({ a: null, b: null });
     const nachher = await q("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'");

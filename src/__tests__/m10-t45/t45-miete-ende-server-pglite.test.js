@@ -211,6 +211,7 @@ describe("T5b Miete · ⑧ inverses", () => {
   it("200150 puis 200130 : les fonctions tombent, aucune ligne effacée", async () => {
     const n0 = await alle();
     const rb = (f) => db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8"));
+    await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
     await rb("20261204200150_netz_d2_material_inverse.sql");
     expect((await q("select to_regprocedure('public.tagesbericht_netz_ereignisse_material()') a"))[0].a).toBeNull();
     await rb("20261204200130_material_miete_ende_server_inverse.sql");
