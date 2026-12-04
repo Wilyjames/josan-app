@@ -121,15 +121,15 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
             <div className="lnv-haupt"><div>{a.adresse}</div>{test[a.id] && <small>{test[a.id]}</small>}</div>
             <span className={`lnv-chip ${kl}`}>{tt(st)}</span>
             {!a.aktiv && <span className="lnv-chip lnv-neutral">{tt("inaktiv")}</span>}
-            <button className="btn-ghost sm" disabled={!darf || !a.aktiv} onClick={() => testmail(a)}>{tt("Testmail senden")}</button>
+            <button className="btn-ghost sm" disabled={!darf || !a.aktiv} title={!darf ? tt("Dafür fehlt das Recht.") : !a.aktiv ? tt("Absender ist deaktiviert – erst aktivieren.") : undefined} onClick={() => testmail(a)}>{tt("Testmail senden")}</button>
             <label className="lnv-check"><input type="checkbox" disabled={!darf || laeuft} checked={!!a.abwesend} onChange={(e) => schreiben(() => absenderAendern(a.id, { abwesend: e.target.checked }))} />{tt("abwesend")}</label>
-            <button className="btn-ghost sm" disabled={!darf || laeuft} onClick={() => schreiben(() => absenderAendern(a.id, { aktiv: !a.aktiv }))}>{a.aktiv ? tt("Deaktivieren") : tt("Aktivieren")}</button>
+            <button className="btn-ghost sm" disabled={!darf || laeuft} title={!darf ? tt("Dafür fehlt das Recht.") : undefined} onClick={() => schreiben(() => absenderAendern(a.id, { aktiv: !a.aktiv }))}>{a.aktiv ? tt("Deaktivieren") : tt("Aktivieren")}</button>
           </div>
         );
       })}
       {darf && <div className="lnv-zeile">
         <input className="inp lnv-haupt" type="email" placeholder={tt("name@firma.de")} aria-label={tt("Neue Absender-Adresse")} value={neu} onChange={(e) => setNeu(e.target.value)} />
-        <button className="btn-dark" disabled={!gueltig || laeuft} onClick={() => schreiben(() => absenderAnlegen(neu), "Absender hinzugefügt.").then(() => setNeu(""))}>{tt("Hinzufügen")}</button>
+        <button className="btn-dark" disabled={!gueltig || laeuft} title={!gueltig ? tt("Bitte eine gültige E-Mail-Adresse eingeben.") : undefined} onClick={() => schreiben(() => absenderAnlegen(neu), "Absender hinzugefügt.").then(() => setNeu(""))}>{tt("Hinzufügen")}</button>
       </div>}
       <div className="lnv-raster" style={{ marginTop: 12 }}>
         <div>
@@ -176,7 +176,7 @@ function Empfaenger({ scope, aktuell, darf, laeuft, schreiben }) {
         </div>
       ))}
       <div className="hint">{tt(scope === "*" ? "Standard für alle Projekte ohne eigene Empfänger." : "Leer lassen = Standard-Empfänger. Mehrere Adressen mit Komma trennen.")}</div>
-      {darf && <div className="lnv-zeile"><button className="btn-dark" disabled={!ok || laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { an: geprueft.an.liste, cc: geprueft.cc.liste, bcc: geprueft.bcc.liste }), "Empfänger gespeichert.")}>{tt("Speichern")}</button></div>}
+      {darf && <div className="lnv-zeile"><button className="btn-dark" disabled={!ok || laeuft} title={!ok ? tt("Eine Adresse ist ungültig – bitte prüfen.") : undefined} onClick={() => schreiben(() => einstellungenSpeichern(scope, { an: geprueft.an.liste, cc: geprueft.cc.liste, bcc: geprueft.bcc.liste }), "Empfänger gespeichert.")}>{tt("Speichern")}</button></div>}
     </div>
   );
 }
@@ -286,7 +286,7 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
       {scope !== "*" && darfSenden && <div className="lnv-zeile">
         <button className="btn-dark" onClick={() => senden("senden")}>{tt("Jetzt senden (nur freigegebene)")}</button>
         <input className="inp lnv-haupt" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} />
-        <button className="btn-ghost sm" disabled={grund.trim().length < 3} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
+        <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
       {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
       {verpasst.length > 0 && <>
@@ -334,8 +334,8 @@ function Ruecklauf({ e, darf, onOk, onWeg, lns }) {
         <option value="">{tt("— LN wählen —")}</option>
         {wahl.map((l) => <option key={l.dok_id} value={l.dok_id}>{l.nummer || l.dok_id}</option>)}
       </select>
-      <button className="btn-dark" disabled={!darf || !dok} onClick={() => onOk(e, dok)}>{tt("Unterschrift Bauüberwacher vorhanden ✓")}</button>
-      <button className="btn-ghost sm" disabled={!darf} onClick={onWeg}>{tt("Verwerfen")}</button>
+      <button className="btn-dark" disabled={!darf || !dok} title={!darf ? tt("Dafür fehlt das Recht.") : !dok ? tt("Bitte zuerst einen LN wählen.") : undefined} onClick={() => onOk(e, dok)}>{tt("Unterschrift Bauüberwacher vorhanden ✓")}</button>
+      <button className="btn-ghost sm" disabled={!darf} title={!darf ? tt("Dafür fehlt das Recht.") : undefined} onClick={onWeg}>{tt("Verwerfen")}</button>
     </div>
   );
 }
