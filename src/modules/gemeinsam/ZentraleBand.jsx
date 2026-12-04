@@ -40,10 +40,21 @@ const ramenen = (el) => { let n = el && el.parentElement; if (!n || !el.isConnec
 // page est alors déjà faite et en cache, les trois lectures ne coûtent plus rien. À l'œil, le
 // même défilement, au même endroit — rien de replié, rien de réordonné.
 // Banc : __tests__/perf-rendu-1111-zentraleband-browser.test.js (un compte de frames, pas un temps).
+// M9 (04.12, revue M3 int15 #3) : au premier affichage, la police (Inter) arrive APRÈS cette mesure et élargit les
+// pastilles : l'onglet ouvert est ramené une seconde fois quand les polices sont prêtes. Et quand la fenêtre change de
+// taille (rotation, fenêtre redimensionnée), une fois par frame : rien n'est mesuré tant que rien ne bouge. Toujours hors
+// du commit, toujours dans la bande seule. React 19 : la fonction rendue par ce ref callback retire l'écoute au démontage.
 const zeigeAktiv = (el) => {
-  if (!el || !el.getBoundingClientRect) return;
-  if (typeof requestAnimationFrame !== "function") { ramenen(el); return; }
+  if (!el || !el.getBoundingClientRect) return undefined;
+  if (typeof requestAnimationFrame !== "function") { ramenen(el); return undefined; }
   requestAnimationFrame(() => setTimeout(() => ramenen(el), 0));
+  const f = typeof document !== "undefined" && document.fonts;
+  if (f && f.status !== "loaded" && f.ready && typeof f.ready.then === "function") f.ready.then(() => requestAnimationFrame(() => ramenen(el)), () => {});
+  if (typeof window === "undefined" || typeof window.addEventListener !== "function") return undefined;
+  let wartet = false;
+  const groesse = () => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false; ramenen(el); }); };
+  window.addEventListener("resize", groesse, { passive: true });
+  return () => window.removeEventListener("resize", groesse);
 };
 
 // KOMM-11 (08.11) : à 320 la bande coupait « Durch… » net. Comme la palette (.xs.ovf de team.js) : l'état de

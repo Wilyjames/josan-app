@@ -753,7 +753,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             return (
               /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
                  le `style` ne faisait que le redire, avec une marge en pixels. */
-              <div className="kf-item-z pj-abstand pj-hilfe">
+              <div className="kf-item-z pj-abstand pj-prognose">
                 {f.erloesFehlt
                   /* AUD-D14-003 (04.11.2026) : sans Erlös, une marge négative n'est pas un fait. */
                   ? <span className="pa2-hinweis" data-anker="projekte.marge.nicht-messbar">

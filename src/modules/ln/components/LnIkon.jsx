@@ -17,6 +17,7 @@ const WEGE = {
   anhang: <path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8L13.2 3.2a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6L15 6.6" />,
   stift: <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />,
   schloss: <><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>,
+  schlossOffen: <><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></>,   // M13 tour 2 : « wieder öffnen » — le cadenas OUVERT
   schluessel: <><circle cx="7.5" cy="15.5" r="4.5" /><path d="m10.7 12.3 9.8-9.8M17 6l3 3" /></>,
   archiv: <><rect x="2" y="3" width="20" height="5" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4" /></>,
   loeschen: <path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />,
@@ -35,4 +36,15 @@ export default function LnIkon({ name }) {
   return (
     <svg className="ln-ikon" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{d}</svg>);
+}
+
+// M13 (04.12, format LN tour 2 — relecture M3 14:12Z) : les textes « Quelle: 🦺 Sakra » viennent de la logique
+// (lnTafelStand.quelleText, inchangé). À l'AFFICHAGE seulement, l'emoji de la source devient l'icône du module.
+const QUELLE_IKON = { "🦺": "person", "👷": "team", "🗂": "archiv", "✍": "stift" };
+/** Le texte d'une source, l'emoji remplacé par l'icône du module (rien d'autre ne change). */
+export function mitQuelleIkon(text) {
+  const s = String(text == null ? "" : text);
+  const m = s.match(/^(.*?)(🦺|👷|🗂|✍)️?\s*(.*)$/u);
+  if (!m) return s;
+  return <>{m[1]}<LnIkon name={QUELLE_IKON[m[2]]} />{m[3]}</>;
 }
