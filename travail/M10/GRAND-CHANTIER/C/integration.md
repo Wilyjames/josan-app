@@ -1,11 +1,11 @@
 # C5 fiche-integration — rapport (M10-C5, 04.12)
 
-Branche **`m10/c-integration-1204` @fd86e68ede** (poussée, sans force), base prod `ecb654f141`, worktree `/home/user/wt/c-integration`.
+Branche **`m10/c-integration-1204` @4321485b4d** (poussée, sans force), base prod `ecb654f141`, worktree `/home/user/wt/c-integration`.
 Commits signés M10-C5 / m10@bus, sans attribution. Rien posé (ni staging ni prod), ni PR, ni main.
 
 ## 1. Fusions de l'équipe
 - C4 `m10/c-tracker-lose-1204` @ad5aaa9a33 (final) ; C3 `m10/c-mail-verlauf-1204` @7e227f4e6c (final) ;
-  C1 `m10/c-circuit-pglite-1204` @9b2c3f24a1 (final) ; C2 `m10/c-circuit-chromium-1204` @75e192464c (**WIP**, C2 pas fini ; D-C2-4 pris dans son rapport en cours).
+  C1 `m10/c-circuit-pglite-1204` @9b2c3f24a1 (final) ; C2 `m10/c-circuit-chromium-1204` @93f88b1588 (final).
 - `git merge-tree` de la tête : PROPRE contre m11/projekt-format-1204 @4b0dad7fb4, m12/projekt-format-1204 @47c11e5213,
   m13/ln-format-1204 @06114eb323, m9/hotfix-schrift-1204 @71b006fc36 (la branche M9 existe maintenant).
 
@@ -14,7 +14,9 @@ Commits signés M10-C5 / m10@bus, sans attribution. Rien posé (ni staging ni pr
 |---|---|---|
 | `ln:versand_text_1204` | client | D-C3-9 |
 | `ln:versand_spur_1204` | client | D-C3-8 |
-| `ln:versand_speichern_1204` | client | D-C2-4 |
+| `ln:freigabe_buero_lnprojekt_1204` | client | D-C2-5 (M10 pt 55) |
+| `ln:nummer_kopf_1204` | client (lecteur pur schalterKarte) | M10 pt 53 |
+| `ln:nummer_geburt_rolle_1204` | serveur (SQL) | D-C2-1 (M10 pt 56) |
 | `ln:mail_baustelle_1204` | serveur (edge ln-mail) | D-C3-6 / C1-D4 |
 | `ln:mail_nummer_pflicht_1204` | serveur (edge) | D-C3-5 / C1-D3 |
 | `ln:mail_verlauf_1204` | serveur (edge + SQL) | D-C3-10 / C1-D6 |
@@ -29,12 +31,16 @@ C4-D2, D3a/b, D4 : sous la clé existante `projekte:nachtrag_modell_1203` + case
 
 ## 3. Pour la pose (M3)
 - **Migrations** (plage équipe C) : `20261204202010_ln_mail_verlauf_1204.sql` (crée `public.ln_mail_verlauf_eintragen(bigint)`) ;
-  `20261204202020_ln_mail_signatur_1204.sql` (crée `public.ln_mail_buero_signiert(text[])`, lecture seule). SECURITY DEFINER, search_path '',
-  service_role seul. Inverses : `supabase/rollback/20261204202010_…_inverse.sql`, `…202020_…_inverse.sql`. Aucune fonction existante redéfinie.
+  `20261204202020_ln_mail_signatur_1204.sql` (crée `public.ln_mail_buero_signiert(text[])`, lecture seule) — SECURITY DEFINER, search_path '',
+  service_role seul ; `20261204202030_ln_nummer_geburt_rolle_1204.sql` (**redéfinit** `public.ln_nummer_ziehen(text,integer)` et
+  `public.ln_nummer_zuordnen(text,integer,integer,text)`, même signature, corps de 20261204000100, seule la garde de droit change sous la clé).
+  Inverses : `supabase/rollback/20261204202010_…`, `…202020_…`, `…202030_…_inverse.sql` (ce dernier rejoue les corps de 20261204000100).
 - **Edge à redéployer** : `ln-mail` (index.ts, kern.js ; partagé : src/modules/projekte/lnVersand/lnMailRegeln1204.js).
 - **Fichiers M12 touchés (arbitrage M3)** : `supabase/functions/ln-mail/index.ts`, `supabase/functions/ln-mail/kern.js`,
   `src/modules/projekte/lnVersand/LnVersandSchirm.jsx`, `lnVersandDaten.js` ; neufs dans le dossier : `lnVersandText.js`, `lnMailRegeln1204.js`
   (+ bancs). `lnMailRegeln.js` : touché puis rendu (D-C3-6 d95f7175a5 retiré par 9ffb322072), aucun écart final.
+- **Fichiers M13 touchés (arbitrage M3)** : `src/modules/ln/projektBuero.js` (une condition), `src/lib/dokument/objekt.js` (`dokumentFeld`) ;
+  neufs : `src/modules/ln/lnBuero1204.js`, `src/lib/dokument/lnNummerKopf1204.js`.
 - **Fichiers M11 touchés (arbitrage M3)** : `src/modules/projekte/eingabe.js`, `ntAntrag.js`, `components/TrackerAntrag.jsx`, `repository.js`,
   `alarmZentrale.js`, `lvCockpit.js`, `tracker.js`, `nachtragModell.js`, `trackerDaten.js`, `components/LvLosePanel.jsx` (3 montants de l'en-tête,
   même présentation) ; neuf : `trackerSchalter1204.js`. Aucune retouche de présentation chez M9/M11/M12/M13.
@@ -46,12 +52,17 @@ C4-D2, D3a/b, D4 : sous la clé existante `projekte:nachtrag_modell_1203` + case
 - C3 : D-C3-1 @819976d367 · D-C3-2 @e3cb9e5631 · D-C3-3 @7e4cc02ca9 · D-C3-4 @87048e4d1e · D-C3-7 @5d0345dc09 · D-C3-9 @6dae6a9fff
   (+18eaf75fa8, 4ebe312dbd : placement sans conflit M12) · D-C3-8 @0155fdfe41 · D-C3-6 @45bbd1dde9 · D-C3-5 @0a60bb2380 · D-C3-10 @319219926a.
 - C1 : C1-D2 @48f3732437 · C1-D3 = D-C3-5 · C1-D4 = D-C3-6 · C1-D6 = D-C3-10.
-- C2 : D-C2-4 @c37b5dec89. Porte visuelle LN-Versand @fd86e68ede.
+- C2 : D-C2-5 @dc17d942f1 · pt 53 (numéro dans l'en-tête) @4dca48221a · D-C2-1 @4321485b4d · D-C2-6 = D-C3-10 · D-C2-2 = C1-D3 (refus d'envoi
+  seulement ; le rattrapage du numéro reste). Porte visuelle LN-Versand @fd86e68ede.
 - Note bancs : sous AUS, les cas rouges de C3/C4 (et les `it.fails` de C1) restent rouges/attendus : la correction n'agit que clé AN, prouvée
-  par les bancs C5 qui posent la clé. Les cas C1 restent donc en `defaut` (it.fails) ; ils ne passent pas en `it` tant que la clé est AUS.
+  par les bancs C5 qui posent la clé. Les cas `defaut` de C1/C2 ne sont PAS passés en `it` : ils jouent la clé AUS, et le harnais de C1 appelle
+  kern.js directement (pas l'edge index.ts où vivent D-C3-10 et C1-D2), C2 joue l'app construite sans mes clés. Les passer en `it` les
+  rendrait rouges ; la preuve AN est dans les bancs C5 (chemin réel de l'edge, PGlite).
+**Retiré, avec raison** : D-C2-4 @c37b5dec89, retiré par @3148f34736 (décision M10 pt 57 : choix de M3 entre client et grant ciblé) ;
+la preuve SQL (42501 de l'upsert, update/insert permis) reste dans le banc PGlite C5.
 **Transmis** :
 - C4-D6a, le geste à l'écran « korrigieren / entfernen » (TrackerLos.jsx, présentation) → M11.
-- D-C2-1 (LN né sur l'appareil de l'Einsatzleitung : `ln_nummer_ziehen` 42501) → M3/M13 (droit au serveur, décision).
+- D-C2-4 (upsert LN-Versand 42501) → M3 (pt 57). Défauts visuels V-C2-1…6 → M3 (pt 58).
 - D-C2-3 / lnb sans vue « projekte » (roles.js interdit) → M3 / propriétaire.
 - C1-D3 / D-C2-2 rattrapage du numéro d'un LN né avant la lettre (lnNummerNoetig sans appelant) → M13 ; question 17 de la fiche.
 - C1-D5 (repli A-Nummer, anrs vides) et C1-D7 (fraîcheur dokumente:blob) : constats sans banc → M12 / M3 (fait de prod, pt 9).

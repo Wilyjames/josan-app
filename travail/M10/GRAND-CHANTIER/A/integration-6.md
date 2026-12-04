@@ -55,8 +55,8 @@ jugent CE lot pendant que la branche avance ; légers lancés sur la branche ava
 
 ### Résultats lourds tombés (≈17:30Z)
 - l2 (6df0ed3893) : funktion-last + vertretung + t12-etat-cible + audit : 615/616 UTC et 615/616 Berlin — **rouge audit-schirm-rendu ⑨**
-  (« un écran s'est éteint » : 184 écrans vides contre 183 déclarés ; un composant d'un lot peint vide hors ligne). Rejeu filtré lancé
-  (tâche b6cwnoprr, worktree i6-l2) pour nommer l'écran ; correctif attendu : une entrée VIDE_PAR_DESSEIN avec sa raison (ajout de
+  (« un écran s'est éteint » : 184 écrans vides contre 183 déclarés ; un composant d'un lot peint vide hors ligne). Rejeu filtré (tâche b6cwnoprr, worktree i6-l2) fini mais mon filtre grep n'a rien capté :
+  relancer `-t "⑨"` SANS filtre pour lire le diff et nommer l'écran ; correctif attendu : une entrée VIDE_PAR_DESSEIN avec sa raison (ajout de
   liste) — NON FAIT. Chromium T7 1/1 UTC.
 - l3 Chromium T12 : 2/2 UTC et Berlin.
 - l4-a UTC (c0debada36) : a16-verantwortung-motor et vertretung VERTS ; netz-verantwortung ① ③ et zwilling-verantwortung-gleich ① ②
@@ -66,7 +66,8 @@ jugent CE lot pendant que la branche avance ; légers lancés sur la branche ava
 - l6-a UTC (a1965aefd3) : 74/76 — banc décision 28 (attente fausse : sans décision echt_alles écrite, hier refuse déjà) → corrigé
   0abd56de84 (AUS comparé à hier), rejeu l6b en file sur /home/user/wt/integration-6 ; **netz-steuerung-1201 ① rouge préexistant**
   (3 lignes de 20261202000520 non filtrées — rouge aussi sans 201970 ; la ligne 201970 s'y ajoute) : à traiter par le propriétaire du banc.
-- En file encore : l1 (tempo-gleich, gleichlauf-1201, ③ G1 --seul), l4-manifest, l4-b/c, l5-a Berlin, l6 Berlin + Chromium T8.
+- l1-lourd UTC (e0d4ecf7b5) : 61/61 VERT (tempo-gleich, gleichlauf-1201, was-waere-tempo, anciens-39 ×3). l4b et l6b : premier lancement mort (worktree recréé sous le job / « No test files ») → relancés 17:46Z.
+- En file encore : l1 (Berlin ; tempo-gleich, gleichlauf-1201, ③ G1 --seul), l4-manifest, l4-b/c, l5-a Berlin, l6 Berlin + Chromium T8.
 - **Disque** : à 97 % pendant la session (7 instantanés × 2,7 Go) ; i6-l3 retiré ; à retirer dès leurs bancs finis : i6-l1, i6-l2,
   i6-l4, i6-l4b, i6-l5, i6-l5b, i6-l6 (`git worktree remove --force`).
 
@@ -103,3 +104,56 @@ ancien netz-schritt-ende + zwilling-schritt-ende-gleich + schalter) ; listes ver
 - Questions à M3 : numéros 201950 / 201960 / 201970 (plage de l'intégrateur) ; 201320 (décision 16) ; décision 45 : texte du palier
   60 (« weniger als 2 Monaten ») inchangé même si le 1er seuil réglé dépasse 60 jours (bornes T6a 1–180) — proposer une borne 60
   pour le 1er seuil ou un texte neutre ; le navigateur (FuhrparkWaechter) garde le standard (même clé de cloche : la première posée vaut).
+
+---
+# A16b (M10-A16b) — reprise d'A16, 04.12 dès 17:34Z — rapport tenu au fil de l'eau
+Branche `m10/a-integration-6-1204`, reprise @0abd56de84, worktree /home/user/wt/integration-6. Commits auteur `M10-A16b <m10@bus>`.
+Journaux A16b : /tmp/claude-0/s/978880248723/scratchpad/a16b/logs/ (runner a16b/r.sh : banc.sh, HEAD lu À L'ENTRÉE sous verrou).
+
+## B1. Commits A16b (dans l'ordre)
+| SHA | objet |
+|---|---|
+| f0d22e9ae1 | audit-schirm-rendu ⑨ : `projekte/TrackerRegister` déclaré vide par dessein — ligne reprise À L'OCTET de c37bf14071 (M11, origin/m11/projekt-format3-1204). Rouge de la PROD b0470d0c47 (TrackerRegister.jsx l.42 `if (!zeilen.length) return null`, train16), présent sur la base intégration 5 ; aucun lot de l'intégration 6 en cause. |
+| 49517fc0d4 | netz-steuerung-1201 ① : **PAS préexistant** (contrairement à la note d'A16). Preuve statique (même logique que le banc, script scratchpad a16b/st.mjs) : base 98020ad431 et prod b0470d0c47 → setter = corps 000520 à l'octet, ramené par `ohne39` au corps 003400 → 1 ligne en plus = la ligne attendue (vert) ; HEAD → dernier corps 201970, `ohne39` ne le reconnaît pas → 4 lignes (rouge). Correctif : le corps de 201970 ajouté à la liste `ohne39` (comme M9 pour 000510/000520), jugé par a16-geld-stufe-setzen. Aucune assertion retirée. |
+| 936c80a63b | manifeste : `ausstehend` 201950 (koerper ketten / ausfuehren / ticken), 201960 (koerper des 4 `_fz_*_soll`), 201970 (koerper netz_motor_stufe_setzen). |
+| 39e13db8fe | accroches S103 (T15, décision 61) : edge netz-vorschlaege (import drahtT15, `t15 = t15Schalter(karte)` sur la MÊME carte, `t15Gruppen(…)`, groupe fuehrerschein dans la boucle, `drahtKatalogT15(drahtKatalog(qeAn, t2, t45), t15)`) ; netzVerbindungen.js (catalogue par défaut + « neu ») ; netzVorschlaege.js (`netzT15Schalter`, texte du jour du permis sous clé, lien S103 sous clé). Id S103 et groupe « fuehrerschein » vérifiés libres sur toutes les branches origin/m10/*. Banc neuf src/__tests__/m10-t15/a16b-t15-accroches.test.js 6/6 UTC et Berlin ; 13 voisins (t15-draht, netz-draht-qe, p4, p6, netz-lauf, t2-starter, t45-client-aus-an, t45-schirm-rendu, verbindungen ×2, vorschlaege ×2, 1c-deno) 151 passés + 2 sautés (deno absent) UTC. netz-draht-qe ④ : l'expression régulière suit l'appel enveloppé (même exigence, « hier » noté). Fiche T15 mise à jour. |
+| c14f129629 | décision 62 : 201960 + 2 lignes « -- lot T6a (décision M10 62) » (tuev60 : o_text ; fs60 : v_wann) : sous AN et 1er seuil ≠ 60 → « in weniger als N Tagen » ; seuil 60 et AUS → texte d'hier à l'octet (le banc ③ « seuils standard sous AN = cloches d'hier à l'octet » reste vrai). Banc a16-signal-regler-waechter ③ : + assertions du texte. Les textes des paliers 30 (« 1 Monat ») et 7 (« 1 Woche ») ne suivent PAS le réglage (non décidé) → question M10. |
+
+## B2. Décision 63 (gardien du navigateur sur les mêmes seuils) — ESSAYÉE PUIS RETIRÉE, NON POSÉE
+Essai complet (non commité ; diff gardé : scratchpad a16b/d63/essai.diff + fichiers) : fonction serveur neuve
+`netz_signal_regler_waechter_tage()` (201980, authenticated : null clé AUS, sinon les deux listes de netz_signal_regler_tage),
+`src/modules/fuhrpark/reglerSeuils.js` (validation 3 entiers 1–180 décroissants, lecture rpc seulement clé AN), paramètre
+`seuils` dans tuevMeldungStufen / tuevGlockeStufen / fuehrerscheinStufe / fuehrerscheinMeldungen (null = 60/30/7 d'hier),
+lecture dans FuhrparkWaechter et passage à FuehrerscheinWaechter. Résultat : 1087/1091 verts, mais **4 gardes de forme**
+rougissent, et je ne les affaiblis pas : k3-fuhrpark-mittel-09 (« Zeilen unverändert » : FuhrparkWaechter.jsx = 107 lignes),
+ba05-tagestakt et vorrat-ruhe ④ (tableau de dépendances littéral `}, [fp.fahrzeuge, fp.protokolle, fp.geladen, tag]);`),
+fz02-fristen-glocken (montage littéral `return <FuehrerscheinWaechter fp={fp} />;`). Le câblage exige donc soit l'accord des
+propriétaires de ces gardes (faire évoluer la forme), soit un câblage sans toucher FuhrparkWaechter.jsx (ex. lecture des seuils
+par une source déjà dans ses dépendances). → **lot « T6a-bis » à ouvrir** (décision M10 attendue sur la voie). Rien posé.
+Reste aussi hors décision : priorité réglée (le navigateur garde kritisch/hoch/normal par libellé) ; textes des paliers 30 / 7.
+
+## B3. Décisions 1–2 (greffe T1 en 20261204200430) — NON FAITE (taille d'un lot ; contexte)
+Constats précis pour le successeur (lus sur m10/zw-schritt-ende-1204 @2c68807f89 et la branche) :
+- `netz_schritt_ende_an()` : corps IDENTIQUE à l'octet chez A5 (200400 de la branche) et dans l'ancien conteneur → 200430 NE la
+  redéfinit pas, il réutilise celle d'A5.
+- `netz_schritt_ende_ketten` : A5 = `(p_ketten jsonb)` (les « lauf » des Abläufe du Netz, forme dossier) ; ancien conteneur = `()`
+  (state:ketten réduit aux chaînes du catalogue) → MÊME NOM, AUTRE FONCTION : à RENOMMER dans 200430 (ex.
+  `netz_schritt_ende_ketten_stand()`) et dans les lignes T1 qui l'appellent.
+- Fonctions neuves à reprendre (ancien 200400) : `_katalog` (21 conditions, banc d'égalité avec KATALOG de katalog.js),
+  `_bedingung`, `_fertig`, `_fertig_da`, `_lesen`, `netz_schritt_erledigt`.
+- Ancien 200410 : 31 lignes « -- lot T1 » sur ticken (corps 100050) et fakt_da (corps 200230). Décision 1 : le « melden » qui
+  ferme l'étape est DÉJÀ chez A5 → NE PAS reprendre la puce ⓒ « melden reçu » de l'ancien 200410 ; reprendre : condition du
+  CATALOGUE pour une étape herkunft motor sans réglage, Glocken des conditions dans la lecture unique, `ende:`/`bedingung:` dans
+  fakt_da. Le dernier corps de ticken est 201950 (= A5 200400 + lignes T17) : soit 200430 redéfinit ticken (corps 200400 A5 + T1)
+  et 201950 est RÉGÉNÉRÉ dessus (gen/t17motor.py, 2e argument), soit une migration après 201950 (numéro neuf, %15 ∉ {0,1,14}).
+- Ancien 200420 (lage) : redéfinit `tagesbericht_netz_lage(p_bis)`, que A5 200400 redéfinit aussi → partir du corps A5.
+- Décision 2 (plus de relais après la dernière étape, clé netz:schritt_ende_1204 AN) : une ligne dans le DERNIER corps de ticken
+  (ou de netz_motor_aktion_anlegen selon l'endroit du relais) + jumeaux reglerSimulation*.js (marque schritt_ende_1204).
+- Client : bouton « Erledigt » dans MeineAblaufSchritte.jsx (clé zwilling:schritt_ende_1204 / netz:schritt_ende_1204), PORTE
+  VISUELLE exigée (captures Chromium 390/1280 clair/sombre, clé AN).
+
+## B4. T16 (demande M10, 04.12 ~17:50Z) et décision 71
+| SHA | objet |
+|---|---|
+| a0cd06fa8d | merge de m10/a-t16-verteilung-1204 @d3f78dd6e8 (version A4 ; l'ancienne zw-verteilung jamais prise). 5 conflits, tous d'union : ETAT-CIBLE.json/.md (+ netz:verteilung_1204), manifeste (+ 200500), NetzCockpit.jsx (import + montage VerteilungKarte après ceux de T7/T11/T12/T17), vertretung-pglite NACH (union triée : + 200500 ; 20261204300000 UNE fois, condition 7). Légers : 13 fichiers (cockpit-1202 ×4, verteilung aus/AN, T7/T11/T12/T17/T8 voisins, was-waere-komplett) 118/118 UTC et Berlin. |
+| 325d31e43b | décision 71 : **20261204201980** netz_verteilung_paie_vorsicht (+ inverse) : `netz_verteilung_zustand` = corps de 200500 À L'OCTET + 1 ligne « -- décision M10 71 » : une des 3 étapes (fahrzeug_schaden#2, material_verlust#2, #5) qui serait « anwendbar » devient « gesperrt / lohn » (texte et refus 22023 d'Übernehmen existants). Banc neuf src/modules/tagesbericht/__tests__/a16b-verteilung-paie-vorsicht-1204-pglite.test.js (corps à l'octet + 1 ligne ; 3 gesperrt, 15 autres = sans la prudence ; Übernehmen 22023 sans écriture ; AUS 55000 ; inverse). Banc du lot T16 rejoué dans SON monde (sans 201980, comme les bancs T17 d'A16). Manifeste (koerper netz_verteilung_zustand) ; vertretung NACH + 201980. Pour lever la prudence quand M3 confirme les classes : jouer l'inverse de 201980. |

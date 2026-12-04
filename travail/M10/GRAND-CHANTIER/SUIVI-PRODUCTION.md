@@ -56,7 +56,7 @@ Chemin : défauts → corrections C5 (un par commit, rouge→vert) → intégrat
 |---|---|---|
 | B1 plan-dispo | m10/b-plan-dispo-1204 @c9e5fd6d90 | livré (5 corrigés, 3 transmis à M3) + décisions 1 et 3 faites (14:08Z) : clés neuves einsatzsteuerung:avis_eine_pro_woche_1204 et planung:fond_lesen_ohne_cas_1204, AUS, sans migration ; build 140 |
 | B2 ln-rechnung | m10/b-ln-rechnung-1204 @0778825ac8 | livré 14:07Z (10 défauts corrigés, 37/37 UTC+Berlin, merge-tree 0 conflit avec m13/ln-format, m12/projekt-format, m12/ln-mail-revoke, build 140) ; 7 transmis dans B/A-TRANSMETTRE.md (T1 → M3, T2–T5 Lexoffice → M9, T6–T7 questions propriétaire) |
-| B3 projekte-nachtrag | m10/b-projekte-nachtrag-1204 | en cours |
+| B3 projekte-nachtrag | m10/b-projekte-nachtrag-1204 @084e306211 | LIVRÉ (corrections avec bancs rouge→vert UTC+Berlin, merge-tree propre avec m11/projekt-format ; porte visuelle 8/8, captures B3/) |
 | B4 personal-rechte | m10/b-personal-rechte-1204 @e1c62be8d3 | LIVRÉ (rechte_rt + décisions 10–12 ; clés AUS rechte:rt_wieder_lesen_1204, verwaltung:nicht_planbar_rueckzug_1204 ; Berlin 239/239, UTC 238/239 : stamm-oeffnen-browser instable en passe longue, vert seul ×2 ; congés/Jahreswechsel → M3) |
 | B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | livré (2 corrigés, 2 transmis) |
 Chemin : relecture A15 → intégration B (M10) → M3. Défauts pour M3 : B/A-TRANSMETTRE.md.

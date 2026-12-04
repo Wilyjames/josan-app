@@ -905,3 +905,9 @@ Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur),
 - M3 : aucune réponse encore aux questions restantes (Q9, Q10, Q16, Q19, Q20). Verrou de pose LIBRE, prod = b0470d0c47.
 - Estimation donnée à la propriétaire : lots 18:00–19:30Z ; intégration 5 verte + porte visuelle + relecture 19:00–20:30Z puis demande de pose ; intégration 6 21:00–22:30Z ; fin vers 22:00–24:00Z.
 - Rien posé par M10.
+
+## 18:15Z — point horaire (court)
+- Livrés depuis 17:20Z : C2 @93f88b1588 (bancs seuls) · T15 @59dd2d6297 · T16 @d3f78dd6e8 (porte visuelle faite) · B3 @084e306211 (porte visuelle 8/8). Équipe B : 5/5 livrés. Équipe A : 11/15 (restent T3, T6b, T14). Équipe C : C1–C4 livrés, C5 corrige.
+- Intégration 5 @cebac638c9 (A1b : G2, classeur-ops, fusion porte visuelle V5 @95bcb12168) ; intégration 6 @325d31e43b (A16b : + T16, T15 accroches, décisions). Pas encore vertes : pas de demande de pose.
+- Lu sur le bus : décision propriétaire « lnb voit Projekte » (M12 l'exécute → règle D-C2-3) ; ordre permanent de la propriétaire à M3 (« poser sans demander », règles de sûreté inchangées). Pour M10 : inchangé, pose avec GO de M3 pour chaque SHA. Verrou de pose : PRIS par M3 (m13/hotfix-zuordnung, 18:14Z).
+- Disque 15 Go libres. Rien posé par M10.
