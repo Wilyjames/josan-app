@@ -8,7 +8,7 @@
 //   · Machbarkeit : liste, nombre et « + Funktion » ont la même hauteur ; au bureau le bouton est sur la ligne des champs
 //     (même bas, ±2 px) ;
 //   · aucun débordement horizontal de la page.
-//  Scène : src/modules/projekte/__tests__/browser/projekt-format.(html|jsx) — données inventées, aucun réseau.
+//  Scène : src/modules/projekte/__tests__/browser/projekt-detail-lnversand.(html|jsx) — données inventées, aucun réseau.
 //   · LN-Versand (E-Mail), ses 5 onglets : une carte .sec dont le contenu ne touche aucun bord (marge intérieure ≥ 12 px),
 //     onglets du design system (.pa2-reit), champ « Geltungsbereich » de largeur normale (≤ 340 px), chaque case sur la
 //     ligne de son libellé, au plus 2 graisses dans le corps de la carte, aucun débordement.
@@ -22,7 +22,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
-const SEITE = "/src/modules/projekte/__tests__/browser/projekt-format.html";
+const SEITE = "/src/modules/projekte/__tests__/browser/projekt-detail-lnversand.html";
 let server, browser, basis;
 const fremd = [];
 
