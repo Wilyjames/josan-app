@@ -12,6 +12,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { steuerungRepository } from "../netzVorschlaege.js";
 import { kanalRepository } from "../zwillingSignalKanal.js";
 import { kanalSignale, kanalZeile, kanalAenderung, kanalVergleich, kanalText, kanalZeilen, kanalFehler, kanalVersionZeilen, kanalWorte,
@@ -133,11 +134,11 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   return (
     <div style={S.karte} data-cockpit="signal-kanal">
       <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-kanal-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
-        <span>{tt(T.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
+        <span style={S.ikone} aria-hidden="true"><LinienIcon name="glocke" /></span><span style={{ minWidth: 0 }}>{tt(T.titel)}</span>
       </button>
       {offen ? <>
         <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.was)}</p>
-        {gesperrt ? <p className="tb-fehler" data-kanal-gesperrt="">{tt(gesperrt)}</p> : null}
+        {gesperrt ? <p className="tb-fehler" style={S.meldung} data-kanal-gesperrt="">{tt(gesperrt)}</p> : null}
         {(verlauf === undefined || antwort === undefined) && !gesperrt ? <p className="tb-hinweis" data-kanal-laedt="">{tt("Bitte warten …")}</p> : null}
         {verlauf === null ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kanal-nicht-gelesen="verlauf">{tt(T.nicht_gelesen)}</p> : null}
         {antwort === null && !gesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kanal-nicht-gelesen="kanaele">{tt(T.kanaele_nicht_gelesen)}</p> : null}
@@ -152,12 +153,12 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
             {ruhe === "fenster" ? feld("bis", wahl("bis", String(bis), stdOpt, (e) => setze("bis", e.target.value)), "bis") : null}
             {alle ? feld("Sammelmeldung um", wahl("ds", String(ds), stdOpt, (e) => setze("ds", e.target.value)), "ds") : null}
             {alle ? feld("Wochenende ruhig", wahl("we", we ? "ja" : "nein", [{ id: "nein", text: "nein" }, { id: "ja", text: "ja (Samstag und Sonntag)" }], (e) => setze("we", e.target.value)), "we") : null}
-            <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-kanal-geste="simulieren" disabled={laeuft} onClick={simulieren}>{tt("Simulieren")}</button>
+            <button type="button" className="tb-knopf-prim" style={{ ...S.gross, justifySelf: "start" }} data-kanal-geste="simulieren" disabled={laeuft} onClick={simulieren}>{tt("Simulieren")}</button>
           </div>) : null}
         {antwort && gilt ? <p style={S.text} data-kanal-gilt={gilt.kanal}>{tt("Gilt jetzt")}: <span style={S.stark}>{tt(kanalWorte(gilt))}</span></p> : null}
         <div aria-live="polite" aria-atomic="true">
-          {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-kanal-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
-          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-kanal-fehler={r.gleich ? "gleich" : r.nichtGelesen ? "nicht-gelesen" : r.nichtVerfuegbar ? "nicht-verfuegbar" : "fehler"}>{tt(r.fehler)}</p> : null}
+          {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={S.meldung} data-kanal-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
+          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} style={S.meldung} data-kanal-fehler={r.gleich ? "gleich" : r.nichtGelesen ? "nicht-gelesen" : r.nichtVerfuegbar ? "nicht-verfuegbar" : "fehler"}>{tt(r.fehler)}</p> : null}
         </div>
         {r && !r.fehler ? (
           <div style={S.bereich} data-kanal-ergebnis="">
@@ -197,19 +198,22 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
 // styles INLINE, les jetons du Cockpit (les mêmes que la carte « Einstellung testen »)
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere", fontWeight: "var(--fw-text)" },
-  kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "52px",
+    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere", fontFamily: "var(--jf)" },
+  kopfKnopf: { display: "flex", justifyContent: "flex-start", alignItems: "center", gap: "var(--sp-2)", width: "100%", minHeight: "var(--tap)",
+    padding: "0 var(--sp-1)", border: 0, borderRadius: "var(--r-s)", background: "transparent", boxShadow: "none", color: "var(--tinte)",
     fontSize: "var(--t-kopf)", fontWeight: "var(--fw-stark)", textAlign: "start" },
+  ikone: { display: "inline-flex", flex: "0 0 auto", color: "var(--tx-muted)" },
   raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: 1.35 },
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: "var(--lh-eng)" },
   stark: { fontWeight: "var(--fw-stark)" },
-  feldLabel: { fontWeight: "var(--fw-text)" },
-  text: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.45 },
+  feldLabel: { fontWeight: "inherit" },
+  meldung: { fontWeight: "inherit" },
+  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: "var(--lh-text)" },
   liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)" },
-  eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
+  gross: { flex: "0 1 auto", minHeight: "var(--tap)", fontWeight: "var(--fw-text)" },
+  eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box" },
   versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
 });
