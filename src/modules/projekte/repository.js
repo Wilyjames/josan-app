@@ -911,15 +911,16 @@ projekteRepository.nachtragZahlung = mitWache({ nachtragZahlung: _projekteReposi
 //  et l'Erlös ne bougent pas. AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture).
 //  En fin de fichier : repository.js est cité par numéro de ligne.
 // ============================================================
-_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
+_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [], basis = null } = {}, akteur) {
   if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Nachweis am Nachtrag ist noch nicht freigeschaltet");
-  const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
+  let nw = nachtragNachweis({ dateien, einsaetze, lnIds });
   let n = null, vorher = 0;
   await sSeriell(NACHTRAG_KEY, async () => {
     const alle = await sGet(NACHTRAG_KEY, []);
     const i = (alle || []).findIndex((x) => x && x.id === id);
     if (i < 0) throw new Error("Nachtrag nicht gefunden");
     vorher = nachtragNachweis(alle[i]).anzahl;
+    if (basis) nw = nachweisDifferenz(nachtragNachweis(alle[i]), nachtragNachweis(basis), nw);   // M10-B3 (04.12) : la différence sur le Nachtrag relu — la pièce posée entre-temps par un autre reste
     n = { ...alle[i], dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds };
     const kopie = [...alle]; kopie[i] = n;
     await sSet(NACHTRAG_KEY, kopie);
@@ -933,3 +934,11 @@ _projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisS
 projekteRepository.nachtragNachweisSetzen = mitWache({ nachtragNachweisSetzen: _projekteRepositoryRoh.nachtragNachweisSetzen }, torWache("nachtrag")).nachtragNachweisSetzen;
 // M10-B3 (04.12) : la clé des cloches NUIT-1121, lue aussi par `loeschen` (déclarée ici : le témoin ⑪ lit la ligne du circuit).
 const B3_GLOCKEN_SCHALTER = "projekte:nachtrag_glocken_1121";
+/** M10-B3 (04.12) : (magasin − ce que l'écran a retiré) ∪ ce qu'il a ajouté, par liste (pièces par dateiId). Avant : les listes
+ *  d'ouverture remplaçaient tout, et la pièce posée entre-temps par un collègue disparaissait. */
+function nachweisDifferenz(jetzt, basis, neu) {
+  const k = (x) => (x && typeof x === "object" ? String(x.dateiId) : String(x));
+  const eine = (j, b, nn) => { const bK = new Set(b.map(k)), nK = new Set(nn.map(k)); const weg = new Set([...bK].filter((x) => !nK.has(x)));
+    const out = j.filter((x) => !weg.has(k(x))); const da = new Set(out.map(k)); for (const x of nn) if (!bK.has(k(x)) && !da.has(k(x))) { out.push(x); da.add(k(x)); } return out; };
+  return nachtragNachweis({ dateien: eine(jetzt.dateien, basis.dateien, neu.dateien), einsaetze: eine(jetzt.einsaetze, basis.einsaetze, neu.einsaetze), lnIds: eine(jetzt.lnIds, basis.lnIds, neu.lnIds) });
+}
