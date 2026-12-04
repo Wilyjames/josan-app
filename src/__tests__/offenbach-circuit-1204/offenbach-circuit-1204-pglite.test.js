@@ -138,7 +138,7 @@ describe("Offenbach · circuit serveur entier (PGlite, données inventées)", ()
     expect(r.inDerSchlange).toMatchObject({ status: "laeuft", absender: "versand@example.com", empfaenger_anzahl: 1 });
     expect(graph.gesendet).toHaveLength(1);
     const m = graph.gesendet[0];
-    expect(m.url).toBe("https://graph.microsoft.com/v1.0/users/versand@example.com/sendMail");
+    expect(m.url).toBe("https://graph.microsoft.com/v1.0/users/versand%40example.com/sendMail");
     expect(m.body.message.subject).toContain("[LN F-2026-0001]");
     expect(m.body.message.toRecipients.map((t) => t.emailAddress.address)).toEqual(["bauueberwachung@example.com"]);
     expect((m.body.message.attachments || []).map((a) => a.name)).toEqual(r.anhaenge);
