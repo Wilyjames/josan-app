@@ -97,5 +97,14 @@ Schlüssel AUS (sofort). Inverse: verweigert 55000 unter dem Schlüssel; entfern
 
 ## Einschalten (M3, nach GO)
 Migration 20261204200700 (Staging → Prod), dann Front; Schlüssel `zwilling:signal_regler_1204` = `an` erst nach R und S.
+
+**Integration 6 (M10-A16c, Entscheidungen M10 n° 63 und 99) : der Schlüssel `zwilling:signal_regler_1204` wird NICHT
+eingeschaltet, bevor das Los T6a-bis gesetzt ist.** Unter AN lesen die Server-Wächter (201960) die eingestellten Schwellen,
+der Browser-Wächter (`FuhrparkWaechter.jsx`) aber noch die Standardwerte 60/30/7 : zwei Wahrheiten. Der Anschluss des
+Browser-Wächters an dieselben Schwellen (Entscheidung 63) ist das Los T6a-bis, nach der Integration 6 : vier Formwächter
+fixieren `FuhrparkWaechter.jsx` (k3-fuhrpark-mittel-09, ba05-tagestakt, vorrat-ruhe ④, fz02-fristen-glocken) und werden nicht
+abgeschwächt (Versuch und Befund : Bericht A/integration-6.md §B2). Entscheidung 62 (201960, Zeilen « -- lot T6a (décision
+M10 62) ») : unter AN und 1. Schwelle ≠ 60 lautet der Text der ersten Stufe « in weniger als N Tagen » ; Schwelle 60 und AUS =
+Text von gestern, Byte für Byte. Die Texte der Stufen 30 / 7 folgen der Einstellung nicht (nicht entschieden).
 Kontrolle: Leitung öffnet die Unterteil (2 Lesungen), Simulieren (0 Aufrufe), ein Test-Übernehmen + Zurücksetzen (2 Versionen);
 Büro → 42501.
