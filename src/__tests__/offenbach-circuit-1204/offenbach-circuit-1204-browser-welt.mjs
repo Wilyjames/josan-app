@@ -110,7 +110,9 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
   const { db } = await weltBauen({ log });
   const kv = async (key, wert) => db.query(`insert into public.app_state (key, value, version) values ($1, $2, 900000)
     on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`, [key, JSON.stringify(wert)]);
-  const kvLesen = async (key) => { const r = (await db.query("select value from public.app_state where key = $1", [key])).rows[0]; if (!r) return null; return typeof r.value === "string" ? JSON.parse(r.value) : r.value; };
+  const kette = (fn) => { const k = db.__kette || Promise.resolve(); const p = k.then(fn, fn); db.__kette = p.catch(() => {}); return p; };   // une seule connexion : la file de la base
+  const kvLesen = async (key) => { const r = (await kette(() => db.query("select value from public.app_state where key = $1", [key]))).rows[0]; if (!r) return null; return typeof r.value === "string" ? JSON.parse(r.value) : r.value; };
+  const sqlLesen = async (text, params = []) => (await kette(() => db.query(text, params))).rows;
   if (schluessel) await db.query("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(schluessel)]);
   // les projets : à la fin de la liste du monde (vide dans demoData), sans rien d'autre
   const liste = (await kvLesen("state:projekte")) || [];
@@ -118,22 +120,31 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
   // le plan : les Kästen du banc ajoutés à UNE semaine du monde (`planTag`, défaut : la semaine courante), par les VRAIES
   // RPC du plan (plan_woche_lesen puis plan_woche_schreiben, comme l'app : la semaine relue fait foi) + la copie KV
   const tag = planTag || wochenTagVon(new Date()).tag;
-  if (plan && plan.length) {
+  /** Ajoute des Kästen à la semaine `t` par les VRAIES RPC du plan, sous l'identité du master : plan_woche_lesen, puis
+   *  plan_woche_schreiben avec les EMPREINTES relues (`gelesen`), puis la copie KV `plan:week:<t>` de la semaine relue. */
+  const planSchreiben = async (kaesten, t = tag) => {
     const master = KONTEN.find((k) => k.drole === "master");
-    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
-    await db.exec("set role authenticated");
-    try {
-      const g = (await db.query("select public.plan_woche_lesen($1) as r", [tag])).rows[0].r;
-      const gelesen = g && g.woche ? g.woche : g;
-      if (!gelesen || !Array.isArray(gelesen.blocks)) throw new Error("plan_woche_lesen(" + tag + "): " + JSON.stringify(g).slice(0, 200));
-      const neu = { ...gelesen, blocks: [...gelesen.blocks, ...plan] };
-      const r = (await db.query("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r", [tag, JSON.stringify(neu), JSON.stringify(gelesen)])).rows[0].r;
-      if (!(r && r.ok)) throw new Error("plan_woche_schreiben: " + JSON.stringify(r).slice(0, 300));
-      const nach = (await db.query("select public.plan_woche_lesen($1) as r", [tag])).rows[0].r;
-      await db.exec("reset role");
-      await kv("plan:week:" + tag, nach && nach.woche ? nach.woche : nach);
-    } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
-  }
+    const ausfuehren = async () => {
+      await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
+      await db.exec("set role authenticated");
+      try {
+        const g = (await db.query("select public.plan_woche_lesen($1) as r", [t])).rows[0].r;
+        const gelesen = g && g.woche ? g.woche : g;
+        if (!gelesen || !Array.isArray(gelesen.blocks)) throw new Error("plan_woche_lesen(" + t + "): " + JSON.stringify(g).slice(0, 200));
+        const neu = { ...gelesen, blocks: [...gelesen.blocks, ...kaesten] };
+        // p_gelesen = les EMPREINTES rendues par la lecture (`gelesen` : struktur + bloecke), pas la semaine (sinon struktur_geaendert)
+        const r = (await db.query("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r", [t, JSON.stringify(neu), JSON.stringify(g && g.gelesen ? g.gelesen : null)])).rows[0].r;
+        if (!(r && r.ok)) throw new Error("plan_woche_schreiben: " + JSON.stringify(r).slice(0, 300));
+        const nach = (await db.query("select public.plan_woche_lesen($1) as r", [t])).rows[0].r;
+        await db.exec("reset role");
+        await kv("plan:week:" + t, nach && nach.woche ? nach.woche : nach);
+        return nach && nach.woche ? nach.woche : nach;
+      } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+    };
+    // PGlite n'a qu'une connexion : passer par la file de la base (même mécanique que PgRest.seriell / l'edge simulée)
+    const k = db.__kette || Promise.resolve(); const p = k.then(ausfuehren, ausfuehren); db.__kette = p.catch(() => {}); return p;
+  };
+  if (plan && plan.length) await planSchreiben(plan, tag);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
   const rufe = [];      // tous les appels RPC / edge, dans l'ordre : { wer, art, name, body }
@@ -199,5 +210,5 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
     return { ctx, page, fremd, konsole, konto, rest, drole, breite };
   }
   const schliessen = async () => { await browser.close().catch(() => {}); await new Promise((r) => server.close(r)); await db.close().catch(() => {}); };
-  return { db, APP, browser, anmelden, schliessen, rufe, fremdAlle, kvLesen, kv, tag };
+  return { db, APP, browser, anmelden, schliessen, rufe, fremdAlle, kvLesen, sqlLesen, kv, tag, planSchreiben };
 }
