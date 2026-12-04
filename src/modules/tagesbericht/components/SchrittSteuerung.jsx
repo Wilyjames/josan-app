@@ -14,7 +14,6 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { AKTION_TEXT, STUFE_TEXT, SCHUTZ_TEXT } from "../netzSteuerung.js";
-import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";   // le jumeau hors du fil principal (Worker du lot R)
 import { schrittRepository, schrittAenderung, schrittPlan, schrittErgebnis, steuerungErgebnis, aenderungText, schrittVersionZeilen, schrittFehler,
   SCHRITT_TEXT, ARTEN, KATEGORIEN, GRUND_MIN, GRUND_MAX, ENDE_KATALOG } from "../schrittSteuerung.js";
 
@@ -118,6 +117,9 @@ export default function SchrittSteuerung({ verlauf = null, modelle = [], steueru
       await new Promise((ok) => { setTimeout(ok, 0); });   // le clic se dessine d'abord
       const plan = schrittPlan(verlauf, a, p);
       if (plan.fehler) { setMeldung({ fehler: true, text: tt(plan.fehler) }); return; }
+      // le jumeau hors du fil principal (Worker du lot R), chargé AU CLIC : l'import du Worker (?worker&inline) ne pèse pas sur
+      // l'écran d'hier ni sur les bancs qui empaquettent NetzSteuerung sans gestion des Workers (A16b, intégration 6).
+      const { zwillingRechnen } = await import("../../zwillingRechner/rejeuRechner.js");
       const job = zwillingRechnen(plan.jobs);
       rechnung.current = job;
       let rr;
