@@ -155,6 +155,7 @@ describe("③ la carte (AN, Leitung)", () => {
     setzen(r, "funktion", ""); r = zeichnen(m.el);
     await geste(r, "simulieren").props.onClick(); r = await m.neu();
     expect(geste(r, "uebernehmen").props.disabled).toBe(true);
+    expect(geste(r, "uebernehmen").props.title).toBe(T.motor);   // S38 : le refus dit pourquoi
     geste(r, "verwerfen").props.onClick(); r = await m.neu();
     expect(schreib(p)).toBe(0);
     expect(r.allesText()).toContain(REJEU_TEXT.verworfen);
@@ -166,6 +167,7 @@ describe("③ la carte (AN, Leitung)", () => {
     let r = await m.neu();
     expect(attr(r, "data-verantwortung-nicht-gelesen", "liste").length).toBe(1);
     expect(geste(r, "simulieren").props.disabled).toBe(true);
+    expect(geste(r, "simulieren").props.title).toBe(T.liste_nicht_gelesen);   // S38
     abbauen(); zuruecksetzen();
     p = repos({ lesen: { fehler: "nein", code: "42501" } });
     m = await montiert(p);

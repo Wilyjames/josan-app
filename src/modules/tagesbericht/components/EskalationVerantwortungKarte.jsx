@@ -155,6 +155,10 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
   const last = r && !r.fehler ? lastZeilen(r, { funktionen }) : [];
   const vZeilen = antwort ? verantwortungVersionZeilen(antwort, { modelle, funktionen, standard }) : [];
   const fName = (id) => ((Array.isArray(funktionen) ? funktionen : []).find((f) => f && f.id === id) || {}).name || id;
+  // S38 (décision 101) : un bouton qui refuse dit pourquoi — phrases déjà présentes dans la carte, seulement quand il refuse
+  const simGrund = rechnet ? tt("Simuliere …") : antwort === null ? tt(T.liste_nicht_gelesen) : verlauf === null ? tt(T.nicht_gelesen)
+    : !antwort || !verlauf ? tt("Bitte warten …") : undefined;
+  const uebGrund = motorFehlt ? tt(T.motor) : !simAktuell ? tt("Bitte erneut simulieren.") : !grundOk ? tt(T.grund_fehlt) : undefined;
 
   return (
     <div style={S.karte} data-cockpit="eskalation-verantwortung">
@@ -187,7 +191,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
             {motorFehlt ? <p className="tb-hinweis" data-verantwortung-motor="fehlt">{tt(T.motor)}</p> : null}
             <div style={S.knoepfe}>
               <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="simulieren" disabled={laeuft || !!rechnet || !antwort || !verlauf}
-                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : tt("Simulieren")}</button>
+                title={simGrund} aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : tt("Simulieren")}</button>
               {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" onClick={verwerfen}>{tt("Verwerfen")}</button> : null}
             </div>
             <div aria-live="polite" aria-atomic="true">
@@ -210,7 +214,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
                     onChange={(e) => setGrund(e.target.value)} data-verantwortung-grund="" /></label>
                 {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
                 <div style={S.knoepfe}>
-                  {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft || motorFehlt} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
+                  {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft || motorFehlt} title={uebGrund} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
                   <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
                 </div>
               </div>
