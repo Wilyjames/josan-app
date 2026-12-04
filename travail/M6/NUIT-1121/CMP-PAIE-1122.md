@@ -1343,3 +1343,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Avant : 12 Kästen, 35 Schichten, 20 affectations, 7 matériels → après (relu au serveur) : 13 Kästen, 42 Schichten, 64 affectations, 12 matériels. Fiches Mitarbeiter : 95 inchangé. Aucune cloche envoyée.
 - Staging non écrit (Plansperre serveur, fiches différentes — même cas que ce matin).
 - Retour : --wiederherstellen=2026-12-04T16-33-48-261Z --anwenden
+
+## 2026-12-04T17:56:38Z · M3 · SOLL des 4 projets Offenbach écrit en prod (« oui prod » de la propriétaire)
+- outil : scripts/daten/offenbach-projekte-anlegen.mjs --soll (m3/offenbach-daten-1204 @8f4840a5e4), via kv_zeilen_setzen, CAS, trace projekt_geaendert au Verlauf
+- 4 projets G011513010 à 013 : budget.gesamt 0 → 732600 ; sollStunden 100 (Sicherungsposten) → 8750 h, 150 (Sakra) → 13750 h ; preise 100 → 25 €/h, 150 → 26 €/h
+- relu en prod (lecture seule) : les 4 projets portent bien ces valeurs ; rien d'autre n'a changé
+- sauvegarde : photo backup:offenbach-projekte-soll:2026-12-04T17-56-38-258Z (écrite et relue) + fichier hors dépôt
+- retour arrière possible : --wiederherstellen=2026-12-04T17-56-38-258Z
+- primes, Sh2 et Erdung ne sont PAS repris (ils restent au LV et au Nachtrag-Modell) ; aucun DELETE ; paie non touchée
