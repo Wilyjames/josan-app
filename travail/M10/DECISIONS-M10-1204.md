@@ -60,3 +60,9 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 ## G1-bis (A2, m10/a-g1bis-1204 @0a43c1f225 ; rapport A/g1bis.md)
 43. Banc ③ (mesure, CPU ×4) : la norme est le passage SEUL sur la machine (banc.sh --seul) — le ralenti CPU ×4 simule l'appareil lent de l'utilisateur, la contention d'autres bancs n'est pas une situation réelle. Vert en --seul UTC+Berlin = exigence remplie (condition 6 de M3), borne 50 ms intacte. M3 peut exiger plus au GO.
 44. Greffe historie/summieren/vorbereitenFeinSchritte (reglerSimulation*.js, exclusivité A13) : faite par A1 à l'intégration en un commit si le merge-tree est propre, sinon lot ultérieur ; source f20ec4792b conservée sur origin.
+
+## T6a seuils de signal (A7, m10/a-t6a-1204 @6efe659f62 ; rapport A/t6a.md)
+45. Branchement des gardiens TÜV / Führerschein sur netz_signal_regler_tage / _prio : par A1 dans l'intégration 5, sur les DERNIERS corps (ceux de T4+T5), lignes « -- lot T6a », lus seulement sous zwilling:signal_regler_1204 AN (AUS = hier à l'octet), banc gleichlauf ⑦ rejoué.
+46. Beleg : reste verrouillé (argent, module Kraftstoff de M9/M13).
+47. Retour de matériel : lecture serveur de state:material dans un lot ultérieur (T6a-bis), pas maintenant.
+48. Führerschein lu par le juge existant _fz_fs_karte, nombres de jours seulement : accepté.
