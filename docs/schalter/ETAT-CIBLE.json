@@ -2642,6 +2642,26 @@
    "fiche": "docs/schalter/ln-mail-ms-1203.md",
    "migration": "20261203001200_ln_mail.sql",
    "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:cockpit_alle_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-cockpit-alle-1204.md",
+   "migration": "20261204201100_netz_cockpit_teil.sql",
+   "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_cockpit_teil() 55000 avant toute lecture, Mein Tagesbericht d'hier à l'octet. AN = le cockpit en lecture pour l'Einsatzleitung (partie planning) et chaque Abteilung (sa part), filtré au serveur par netz_leitstand et les juges Q-V ; aucun geste. Inverse : refuse 55000 sous la clé, retire les 2 fonctions."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:pause_fragt_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-pause-fragt-1204.md",
+   "migration": "20261204201110_netz_pause_fragt.sql",
+   "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_pause_fragt_status/_setzen/_fortsetzen 55000 avant toute lecture, rien écrit, Cockpit d'hier à l'octet. AN = Leitung : ⏸ plafond stufe_max à 1 (fragt vorher, réseau en réel, un Ja est exécuté), ▶ plafond d'avant la pause à l'identique ; versions de la Steuerung. Inverse : refuse 55000 sous la clé ou pause en cours, retire les 5 fonctions, garde le journal."
   }
  ]
 }
