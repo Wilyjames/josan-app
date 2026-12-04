@@ -1,0 +1,40 @@
+// ============================================================
+//  ZWILLING · SCÈNE DU BANC NAVIGATEUR « Das Netz lernt » (zwilling-lernen-1203-browser.test.js ; M10, 03.12, lot L).
+//  Le VRAI onglet « Abläufe » (AblaufVerwaltung) sous la VRAIE feuille de l'app, cadre de l'équipe (.tb-modul), clés du Cockpit,
+//  de la mesure et zwilling:lernen_1203 « an ». Client Supabase simulé (aucun réseau). ?dark=1 thème sombre.
+//  ?hoerer=1 : un écouteur du lot R simulé (entwurfAbonnieren) — le clic dit « geöffnet » ; sans : « nicht verfügbar ».
+//  DONNÉES INVENTÉES.
+// ============================================================
+import { createRoot } from "react-dom/client";
+import { css } from "../../../../styles.js";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { _bancNetzClientSetzen } from "../../netzVorschlaege.js";
+import { entwurfAbonnieren, entwurfAktuell } from "../../zwillingEntwurf.js";
+import AblaufVerwaltung from "../../components/AblaufVerwaltung.jsx";
+import { VORSCHLAEGE, LEITUNG, VERSIONEN, ECHT, KARTE_NETZ, JETZT } from "../_netz-cockpit-daten.js";
+import { LM, LF, LMESS } from "../_zwilling-lernen-daten.js";
+import { WAS_SPEICHER } from "../../components/NetzCockpit.jsx";
+
+const q = new URLSearchParams(location.search);
+if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
+try { localStorage.clear(); localStorage.setItem(WAS_SPEICHER, "zu"); } catch { /* */ }
+schalterLeserSetzen(() => ({ ...KARTE_NETZ, "netz:cockpit_1202": "an", "zwilling:messung_1203": "an", "zwilling:lernen_1203": "an" }));
+window.__rufe = [];
+window.__entwuerfe = [];
+if (q.get("hoerer") === "1") entwurfAbonnieren(() => { const e = entwurfAktuell(); if (e) window.__entwuerfe.push(JSON.parse(JSON.stringify(e))); });
+const DATEN = { tagesbericht_netz_vorschlaege_lesen: VORSCHLAEGE, netz_leitung_lesen: LEITUNG, netz_echt_status: ECHT, netz_steuerung_versionen: VERSIONEN,
+  netz_schutz_einstufung: { an: true, anzahl_offen: 0, anzahl_frei: 0, offen: [], klassen: {} }, netz_messung: LMESS };
+_bancNetzClientSetzen({ rpc: async (n) => { window.__rufe.push(n); return { data: n in DATEN ? DATEN[n] : null, error: null }; } });
+const s = document.createElement("style");
+s.textContent = css;
+document.head.appendChild(s);
+const repo = { lesen: async () => LM };
+const stamm = { stammLesen: async () => ({ funktionen: LF }) };
+const gesten = { liste: async () => ({ ketten: [] }) };
+createRoot(document.getElementById("root")).render(
+  <main className="content">
+    <div className="tb-modul" data-anker="tagesbericht.team">
+      <AblaufVerwaltung repo={repo} stamm={stamm} gesten={gesten} ich={{ name: "Leitung", drole: "chefin" }} jetzt={JETZT} />
+    </div>
+  </main>
+);
