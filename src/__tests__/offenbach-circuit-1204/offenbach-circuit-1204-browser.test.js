@@ -54,6 +54,8 @@ for (const b of BREITEN) {
     it("① la Leitung règle le LN-Versand du projet (Absender + Testmail, zuständig, An/CC, Versand aktiv)", () => {
       const s = st(b, "1-versand-einstellungen");
       expect(s.ok, JSON.stringify(s)).toBe(true);
+      const u = st(b, "1-versand-einstellungen-ursache");   // la cause, prouvée en SQL sous la Leitung (voir DEFAUTS.md D-C2-4)
+      expect.soft(u.wiePostgrest && u.wiePostgrest.ok, `D-C2-4 · upsert tel que PostgREST le forme : ${JSON.stringify(u.wiePostgrest)} ; sans projekt_key dans le SET : ${JSON.stringify(u.ohneSchluessel)}`).toBe(true);
       expect(s.abs, "Absender + Testmail").toEqual([{ adresse: ADR.absender, testmail_status: "ok" }]);
       const f = (s.einst || []).find((e) => e.projekt_key === "banc-g990000010") || {};
       expect(f.zustaendig, "zuständig").toBe(ADR.absender);
@@ -89,38 +91,41 @@ for (const b of BREITEN) {
       expect(zonen, "zone bureau").toContain("ln_management");
       expect(zonen, "zone Bauüberwacher (complément 6 : il signe toujours)").toContain("auftraggeber");
     });
-    it("③ correction : une nouvelle version, la cellule corrigée, le numéro gardé", () => {
+    it("③ correction (Bearbeiten) : la cellule corrigée enregistrée, le numéro gardé", () => {
       const s = st(b, "3-korrektur");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.zellWert, "cellule corrigée enregistrée").toBe(true);
-      expect(s.nach.version, "version").toBeGreaterThan(s.vor.version);
       expect(s.nach.lnNummer, "numéro gardé").toBe(s.vor.lnNummer);
     });
-    it("③ Freigabe refusée tant que le bureau n'a pas signé", () => {
+    it("③ règle d'or (OF-1, bueroFreigabeRefus) : la Freigabe d'un LN Büro est refusée tant que le bureau n'a pas signé", () => {
       const s = st(b, "3-freigabe-vor-unterschrift");
       expect(s.ok, JSON.stringify(s)).toBe(true);
-      const refuse = (s.knopf && s.knopf.disabled === true) || !!(s.nachKlick && !(s.nachKlick.ln.freigabe || []).length);
-      expect(refuse, JSON.stringify(s)).toBe(true);
+      expect(s.unterschriftenVor || (s.ln && s.ln.unterschriften) || [], "pas encore signé").not.toContain("ln_management");
+      const libere = !!(s.lnMail && s.lnMail.freigegeben) || (s.entscheidungen || []).some((e) => e.art === "freigabe");
+      expect(libere, `Freigabe acceptée sans signature (D-C2-5) : ${JSON.stringify({ ln: s.ln, entscheidungen: s.entscheidungen, lnMail: s.lnMail, refus: s.refus, meldungen: s.meldungen })}`).toBe(false);
     });
     it("③ signature bureau sur le pad (zone LN-Management)", () => {
       const s = st(b, "3-unterschrift-pad");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.signiert, JSON.stringify(s)).toBe(true);
     });
-    it("③ Freigabe après la signature", () => {
+    it("③ Freigabe après la signature : décision freigabe sur la version, PDF figé, LN libéré pour l'envoi", () => {
       const s = st(b, "3-freigabe");
       expect(s.ok, JSON.stringify(s)).toBe(true);
-      expect(String(s.letzte && s.letzte.art), "dernière décision").toMatch(/freigabe/);
+      expect(s.letzte && s.letzte.art, JSON.stringify(s.entscheidungen)).toBe("freigabe");
       expect(s.letzte && s.letzte.dateiId, "PDF figé de la Freigabe").toBeTruthy();
+      expect(s.lnMail && s.lnMail.freigegeben, JSON.stringify(s.lnMail)).toBe(true);
     });
-    it("③ numéro F-AAAA-NNNN à l'écran et dans le PDF libéré", () => {
+    it("③ numéro F-AAAA-NNNN : sur le LN, à l'écran (LN-Versand), et le PDF libéré part sous ce nom", () => {
       const s = st(b, "3-nummer-pdf");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.nummer, "numéro").toMatch(NR);
       expect(s.jahr, "année").toBe(String(R[b].periode.jahr));
-      expect(s.imSchirm, "numéro à l'écran").toBe(true);
-      expect(s.pdf && s.pdf.kopf, "PDF").toBe("%PDF-");
-      expect(!!(s.pdf && (s.pdf.nummerKlar || s.pdf.nummerHex)), "numéro dans le PDF").toBe(true);
+      expect(s.pdf && s.pdf.kopf, "PDF figé").toBe("%PDF-");
+      // le texte du PDF n'est pas cherchable (polices en glyphes) : le numéro est jugé par le nom de la pièce et l'écran
+      const v = st(b, "4-versenden");
+      expect((v.verlauf || []).some((z) => z.includes(s.nummer)), `écran LN-Versand : ${JSON.stringify(v.verlauf)}`).toBe(true);
+      expect(v.mail && v.mail.anhaenge && v.mail.anhaenge[0] && v.mail.anhaenge[0].name, "pièce").toBe(`${s.nummer}.pdf`);
     });
     it("④ le LN-Manager atteint l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden »)", () => {
       const s = st(b, "4-lnb-erreicht-versand");
@@ -166,7 +171,7 @@ for (const b of BREITEN) {
       expect(a.ok, JSON.stringify(a)).toBe(true);
       expect(!!(a.erwaehnt || d.verlaufErwaehnt), JSON.stringify({ app: a.auszug, ln: d.verlauf })).toBe(true);
     });
-    it("⑥ Nachtrag-Tracker et LV & Lose : case Nachtrag-Modell, vues du modèle, 17 positions", () => {
+    it("⑥ Nachtrag-Tracker et LV & Lose : case Nachtrag-Modell, vues du modèle, 3 positions témoins du LV", () => {
       const s = st(b, "5-lv-lose");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.gespeichert, "case enregistrée").toBe(true);

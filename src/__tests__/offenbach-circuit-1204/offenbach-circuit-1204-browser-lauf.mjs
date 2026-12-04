@@ -20,6 +20,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { weltStarten, PROJEKTE, kasten, projektId, wochenTagVon } from "./offenbach-circuit-1204-browser-welt.mjs";
 import { lnMailEdge, postausgang, K } from "./offenbach-circuit-1204-browser-edge.mjs";
 
@@ -51,6 +52,18 @@ const klickText = (page, text, { tags = "button,[role=button],[role=tab],a,summa
   const alle = [...w.querySelectorAll(tags)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
   const el = alle.find((e) => (genau ? t(e) === text : t(e).includes(text)));
   if (el) { el.scrollIntoView({ block: "center" }); el.click(); return t(el).slice(0, 80); } return null; }, { text, tags, genau, wurzel });
+const meldungen = (page) => page.evaluate(() => [...document.querySelectorAll(".toast,[role=status],[role=alert]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 6));
+/** « Zur Unterschrift freigeben » ouvre une boîte de confirmation : « Jetzt freigeben ». */
+async function freigebenMitBestaetigung(page) {
+  await klick(page, '[data-anker="dokument.freigeben"]'); await warten(1200);
+  const dialog = await page.evaluate(() => { const d = [...document.querySelectorAll("[role=dialog],[role=alertdialog]")].find((e) => (e.innerText || "").includes("Jetzt freigeben")); return d ? (d.innerText || "").replace(/\s+/g, " ").slice(0, 300) : null; });
+  if (dialog) { await klickText(page, "Jetzt freigeben", { genau: true }); await warten(3500); }
+  const rest = await page.evaluate(() => [...document.querySelectorAll("[role=dialog],[role=alertdialog]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").slice(0, 300)));
+  return { dialog, rest };
+}
+async function dialogeSchliessen(page) {
+  for (let i = 0; i < 3; i++) { const t = await klickText(page, "Abbrechen", { genau: true, wurzel: "[role=dialog],[role=alertdialog]" }) || await klickText(page, "Schließen", { genau: true, wurzel: "[role=dialog],[role=alertdialog]" }) || await klickText(page, "OK", { genau: true, wurzel: "[role=dialog],[role=alertdialog]" }); if (!t) break; await warten(600); }
+}
 const text = (page, sel = "body") => page.evaluate((s) => { const e = document.querySelector(s); return e ? (e.innerText || "").replace(/\s+/g, " ").trim() : null; }, sel);
 /** JosanWahl (liste maison) : ouvrir le bouton dont l'aria-label est donné, choisir l'option de valeur `wert`. */
 async function wahl(page, label, wert) {
@@ -99,13 +112,16 @@ const zielTag = wochenTagVon(new Date(periode.von + "T12:00:00")).tag;
 E.periode = periode; E.zielTag = zielTag;
 const post = postausgang();
 const w = await weltStarten({ dist: DIST, edge: lnMailEdge({ post }), log: (s) => log("[welt]", s) });
+/** Connexion par rôle ; un onglet Chromium qui tombe (« Target crashed ») est relancé UNE fois, et c'est noté. */
+const anmelden0 = w.anmelden;
+w.anmelden = async (drole, o) => { try { return await anmelden0(drole, o); } catch (e) { E.neustart = (E.neustart || []).concat(`${drole}: ${String(e && e.message || e).slice(0, 120)}`); return anmelden0(drole, o); } };
 log("welt prête", w.tag, "cible", zielTag);
 const P = Object.fromEntries(PROJEKTE.map((p) => [p.buchstabe, p]));
 const alleDoks = async () => { const d = (await w.kvLesen("state:dokumente")) || []; return Array.isArray(d) ? d : []; };
 const bueroLns = async () => (await alleDoks()).filter((x) => x && String(x.vorlage || "").startsWith("LNW") && PROJEKTE.some((p) => x.lnProjekt === projektId(p.pnr)));
 /** La DERNIÈRE version (tête de chaîne) du LN d'un projet. */
 const lnVon = async (b) => { const l = (await bueroLns()).filter((x) => x.lnProjekt === projektId(P[b].pnr)); const k = new Set(l.map((x) => x.vorgaenger).filter(Boolean)); return l.filter((x) => !k.has(x.id)).sort((a, c) => (c.version || 0) - (a.version || 0))[0] || null; };
-const kurz = (x) => (x ? { id: x.id, version: x.version, vorlage: x.vorlage, lnNummer: x.lnNummer || null, zeitraum: x.zeitraum && x.zeitraum.label, unterschriften: (x.unterschriften || []).map((u) => u.zone), freigabe: (x.entscheidungen || []).filter((e) => /freigabe/.test(e.art || e.typ || "")).map((e) => e.art || e.typ) } : null);
+const kurz = (x) => (x ? { id: x.id, version: x.version, vorlage: x.vorlage, lnNummer: x.lnNummer || null, variante: x.variante || null, lnProjekt: x.lnProjekt || null, zeitraum: x.zeitraum && x.zeitraum.label, unterschriften: (x.unterschriften || []).map((u) => u.zone), freigabe: (x.entscheidungen || []).filter((e) => /freigabe/.test(e.art || e.typ || "")).map((e) => e.art || e.typ) } : null);
 
 /** Le menu se dessine après la connexion : attendre l'entrée voulue (20 s au plus), puis cliquer. */
 async function menue(page, id) {
@@ -180,10 +196,26 @@ await schritt("1-versand-einstellungen", async () => {
   const box = await s.page.evaluate(() => { const l = [...document.querySelectorAll('[data-anker="ln-versand"] label.lnv-check')].find((x) => (x.innerText || "").includes("Versand für dieses Projekt aktiv")); if (!l) return false; const i = l.querySelector("input"); if (!i.checked) i.click(); return true; });
   await warten(300);
   await klickText(s.page, "Speichern", { wurzel: '[data-anker="ln-versand"]', genau: true }); await warten(1800);
+  const meldung = await meldungen(s.page);
   await bild(s.page, "02-versand-einstellungen"); await mass(s.page, "ln-versand-zeitplan");
   const einst = await w.sqlLesen("select projekt_key, zustaendig, an, cc, aktiv from public.ln_mail_einstellungen order by projekt_key");
   const abs = await w.sqlLesen("select adresse, testmail_status from public.ln_mail_absender");
-  return { okScope, zust, zustOk, box, absenderText, nachrichtVorschau: (nachrichtVorschau || "").slice(0, 400), einst, abs };
+  const fehlerRufe = w.rufe.filter((r) => r.wer === "chefin" && /ln_mail_einstellungen/.test(r.name || "") && r.fehler).map((r) => r.fehler.slice(0, 200));
+  return { okScope, zust, zustOk, box, meldung, fehlerRufe, absenderText, nachrichtVorschau: (nachrichtVorschau || "").slice(0, 400), einst, abs };
+});
+// La cause du refus, prouvée en SQL sous l'identité de la Leitung (RLS et droits de colonne actifs) :
+//  (a) l'upsert tel que PostgREST le forme (toutes les colonnes envoyées, projekt_key compris, dans DO UPDATE SET) ;
+//  (b) le même sans projekt_key dans le SET. Puis CONTOURNEMENT DU BANC (pas de l'app) : (b) pose la ligne du projet,
+//  pour que la suite du circuit (Vorschau, envoi, Verlauf) soit jugée. Le ① reste rouge sur ce que l'écran a fait.
+await schritt("1-versand-einstellungen-ursache", async () => {
+  const pk = projektId(P.F.pnr);
+  const wie = (set) => `insert into public.ln_mail_einstellungen (projekt_key, aktiv, zustaendig, an, cc) values ($1, true, $2, $3::text[], $4::text[])
+    on conflict (projekt_key) do update set ${set} returning projekt_key`;
+  const werte = [pk, ADR.absender, [ADR.an], [ADR.cc]];
+  const a = await w.sqlAls("chefin", wie("projekt_key = excluded.projekt_key, aktiv = excluded.aktiv, zustaendig = excluded.zustaendig, an = excluded.an, cc = excluded.cc"), werte);
+  const bb = await w.sqlAls("chefin", wie("aktiv = excluded.aktiv, zustaendig = excluded.zustaendig, an = excluded.an, cc = excluded.cc"), werte);
+  const einst = await w.sqlLesen("select projekt_key, zustaendig, an, cc, aktiv from public.ln_mail_einstellungen order by projekt_key");
+  return { wiePostgrest: a, ohneSchluessel: bb, umgangen: true, einst };
 });
 E.chefinKonsole1 = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
 E.planFolgerChefin = s.konsole.filter((x) => x.startsWith("[planFolger]"));
@@ -224,27 +256,23 @@ s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
 for (let i = 0; i < 40 && !(await s.page.$('[data-anker="menue-eintrag-ln"]')); i++) await warten(500);
 E.lnbMenue = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker^="menue-eintrag-"]')].map((e) => e.getAttribute("data-anker").slice(14)));
 const lnF0 = await lnVon("F");
+/** Le LN-Manager ouvre le LN préparé du projet F : LN › Woche › LNW-Vorbereitung › semaine cible › Baustelle › « Öffnen ». */
 async function lnFOeffnen(page) {
   await menue(page, "ln"); await warten(1500);
-  await zurZielwoche(page);
-  if (!(await sichtbar(page, '[data-anker="ln-postfach"]'))) {
-    for (let i = 0; i < 10 && !(await page.$('[data-anker="ln.bereich-archiv"]')); i++) await warten(500);
-    await klick(page, '[data-anker="ln.bereich-archiv"]'); await warten(2500);
-    if (!(await sichtbar(page, '[data-anker="ln-postfach"]'))) { await klickText(page, "Postfach", { tags: "button,[role=tab]", wurzel: '[data-anker="ln"]' }); await warten(3000); }
-  }
-  if (!(await page.$('[data-anker="ln-postfach"]'))) { await dump(page, "ln-ohne-postfach"); throw new Error("Postfach du module LN introuvable"); }
-  const nr = (await lnVon("F") || {}).lnNummer || "";
-  const gefunden = await page.evaluate(({ nr, titel }) => {
-    const z = [...document.querySelectorAll('[data-anker="ln-postfach.zeile"]')];
-    const t = (e) => (e.innerText || "").replace(/\s+/g, " ");
-    const hit = z.find((e) => nr && t(e).includes(nr)) || z.find((e) => t(e).includes("Musterstadt 1")) || z.find((e) => t(e).includes(titel));
-    if (!hit) return { zeilen: z.length, beispiele: z.slice(0, 5).map((e) => t(e).slice(0, 120)) };
-    const b = hit.querySelector('[data-anker="ln-postfach.oeffnen"]'); hit.scrollIntoView({ block: "center" });
-    const zeile = t(hit).slice(0, 300); if (b && !b.disabled) b.click(); return { zeile, geoeffnet: !!(b && !b.disabled) };
-  }, { nr, titel: P.F.titel });
-  await warten(3500);
-  if (!gefunden.geoeffnet || !(await page.$('[data-anker="dokument.schirm"]'))) { await dump(page, "ln-postfach"); throw new Error("LN F non ouvert : " + JSON.stringify(gefunden).slice(0, 400)); }
-  return gefunden;
+  for (let i = 0; i < 10 && !(await page.$('[data-anker="ln.bereich-woche"]')); i++) await warten(500);
+  await klick(page, '[data-anker="ln.bereich-woche"]'); await warten(2000);
+  await klickText(page, "LNW-Vorbereitung", { tags: "button,[role=tab]" }); await warten(2500);
+  const woche = await zurZielwoche(page);
+  for (let i = 0; i < 10 && !(await page.$('[data-anker="lnw.baustelle-waehlen"]')); i++) await warten(500);
+  const knopf = await page.evaluate(() => { const e = document.querySelector('[data-anker="lnw.baustelle-waehlen"]'); const k = e && (e.classList.contains("jw-knopf") ? e : e.querySelector(".jw-knopf")); if (!k) return false; k.scrollIntoView({ block: "center" }); k.click(); return true; });
+  await warten(600);
+  const option = await page.evaluate((titel) => { const o = [...document.querySelectorAll("[role=option]")]; const t = (e) => (e.innerText || "").replace(/\s+/g, " ").trim(); const h = o.find((x) => t(x).includes(titel)); if (!h) return { optionen: o.map(t).slice(0, 8) }; h.click(); return { gewaehlt: t(h) }; }, P.F.titel);
+  await warten(3000);
+  const oeffnen = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-testid^="lnwv-oeffnen-"]')]; if (!b.length) return 0; b[0].scrollIntoView({ block: "center" }); b[0].click(); return b.length; });
+  await warten(4000);
+  const g = { woche, knopf, option, oeffnen };
+  if (!(await page.$('[data-anker="dokument.schirm"]'))) { await dump(page, "lnw-vorbereitung"); throw new Error("LN F non ouvert : " + JSON.stringify(g).slice(0, 500)); }
+  return g;
 }
 await schritt("3-ln-oeffnen", async () => {
   const g = await lnFOeffnen(s.page);
@@ -257,7 +285,7 @@ await schritt("3-ln-oeffnen", async () => {
 await schritt("3-korrektur", async () => {
   if (!(await klick(s.page, '[data-anker="dokument.bearbeiten"]'))) throw new Error("bouton Bearbeiten absent");
   await warten(1500);
-  await klick(s.page, '[data-anker="lnw-bearbeiten.tabelle-oeffnen"]'); await warten(800);
+  await s.page.evaluate(() => { const su = document.querySelector('[data-anker="lnw-bearbeiten.tabelle-oeffnen"]'); const d = su && su.closest("details"); if (d) d.open = true; }); await warten(800);
   const ziel = await s.page.evaluate(() => {
     const z = [...document.querySelectorAll('[data-anker="lnw-bearbeiten.zelle"]')];
     const e = z.find((x) => /Bemerk/i.test(x.getAttribute("aria-label") || "")) || z[0];
@@ -273,42 +301,53 @@ await schritt("3-korrektur", async () => {
   const zellWert = JSON.stringify(nach && nach.tabellen || "").includes("Korrektur Banc C2");
   return { zelle: ziel, vor, nach: kurz(nach), zellWert, refus };
 });
-await schritt("3-freigabe-vor-unterschrift", async () => {
-  const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
-  let nachKlick = null;
-  if (b.da && !b.disabled) { await klick(s.page, '[data-anker="dokument.freigeben"]'); await warten(2500); nachKlick = { refus: await text(s.page, '[data-anker="dokument.refus"]'), ln: kurz(await lnVon("F")) }; }
-  return { knopf: b, nachKlick };
-});
+const entsch = (ln) => ((ln && ln.entscheidungen) || []).map((e) => ({ art: e.art || e.typ || null, version: e.version ?? null, dateiId: (e.nachher && e.nachher.dateiId) || null }));
+// La règle d'or (OF-1, projektBuero.js#bueroFreigabeRefus, clé ln:projekt_buero_1203 AN) : un LN Büro ne se libère
+// qu'APRÈS la signature du bureau. On ESSAIE la Freigabe avant de signer (« Zur Unterschrift freigeben » → « Jetzt
+// freigeben ») et on relève ce que l'app en fait ; puis signature au pad ; puis la Freigabe (si elle n'est pas déjà là).
+async function freigabeVersuch(name) {
+  const knopf = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
+  const vor = await lnVon("F");
+  if (!knopf.da || knopf.disabled) return { knopf, ln: kurz(vor), entscheidungen: entsch(vor) };
+  const f = await freigebenMitBestaetigung(s.page);
+  const refus = await text(s.page, '[data-anker="dokument.refus"]');
+  const ln = await lnVon("F");
+  const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
+  await bild(s.page, name);
+  const meld = await meldungen(s.page);
+  await dialogeSchliessen(s.page);
+  const e = entsch(ln); const letzte = e[e.length - 1] || null;
+  const sql = await w.sqlLesen("select dok_id, version, nummer, freigegeben, datei_id from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
+  return { knopf, ...f, refus, meldungen: meld, ln: kurz(ln), unterschriftenVor: kurz(vor).unterschriften, entscheidungen: e, letzte, badge, lnMail: sql[0] || null };
+}
+await schritt("3-freigabe-vor-unterschrift", () => freigabeVersuch("06-freigabe-vor-unterschrift"));
 await schritt("3-unterschrift-pad", async () => {
   const zone = '[data-anker="dokument.unterschrift-zone"][data-zone="ln_management"]';
   if (!(await s.page.$(zone))) throw new Error("zone ln_management absente");
   if (!(await klick(s.page, `${zone} [data-anker="dokument.unterschrift-oeffnen"]`))) throw new Error("« In der App unterschreiben » absent : " + (await text(s.page, zone)));
-  await warten(1500);
+  await warten(2000);
+  if (!(await s.page.$('[data-anker="dokument.unterschrift-pad"] canvas'))) { await dump(s.page, "ohne-pad"); throw new Error("pad absent après « In der App unterschreiben » : " + JSON.stringify({ zone: await text(s.page, zone), meldungen: await meldungen(s.page), refus: await text(s.page, '[data-anker="dokument.refus"]') }).slice(0, 500)); }
   const canvas = s.page.locator('[data-anker="dokument.unterschrift-pad"] canvas').first();
   await canvas.scrollIntoViewIfNeeded(); await warten(300);
   const bb = await canvas.boundingBox(); if (!bb) throw new Error("pad sans canvas");
   await s.page.mouse.move(bb.x + bb.width * 0.15, bb.y + bb.height * 0.6); await s.page.mouse.down();
   for (let i = 1; i <= 12; i++) await s.page.mouse.move(bb.x + bb.width * (0.15 + i * 0.05), bb.y + bb.height * (0.6 - 0.25 * Math.sin(i / 2)), { steps: 3 });
   await s.page.mouse.up(); await warten(400);
-  await bild(s.page, "06-pad");
+  await bild(s.page, "07-pad");
   await klick(s.page, '[data-anker="dokument.unterschrift-speichern"]'); await warten(3500);
   const fehler = await text(s.page, '[data-anker="dokument.unterschrift-fehler"]');
   const zoneText = await text(s.page, zone);
   const ln = await lnVon("F");
-  return { fehler, zoneText: (zoneText || "").slice(0, 200), ln: kurz(ln), signiert: !!(ln && (ln.unterschriften || []).some((u) => u.zone === "ln_management")) };
+  const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
+  const sql = await w.sqlLesen("select dok_id, version, nummer, freigegeben, datei_id from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
+  return { fehler, zoneText: (zoneText || "").slice(0, 200), ln: kurz(ln), entscheidungen: entsch(ln), badge, lnMail: sql[0] || null,
+    signiert: !!(ln && (ln.unterschriften || []).some((u) => u.zone === "ln_management")) };
 });
 await schritt("3-freigabe", async () => {
-  const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { disabled: e.disabled, title: e.getAttribute("title") } : null; });
-  if (!b) throw new Error("bouton Freigabe absent");
-  if (b.disabled) throw new Error("Freigabe grisée après signature : " + b.title);
-  await klick(s.page, '[data-anker="dokument.freigeben"]'); await warten(4000);
-  const refus = await text(s.page, '[data-anker="dokument.refus"]');
   const ln = await lnVon("F");
-  const ents = (ln && ln.entscheidungen) || [];
-  const letzte = ents[ents.length - 1] || null;
-  const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
-  await bild(s.page, "07-freigabe");
-  return { refus, ln: kurz(ln), letzte: letzte ? { art: letzte.art || letzte.typ, dateiId: letzte.nachher && letzte.nachher.dateiId } : null, badge };
+  const sql = await w.sqlLesen("select freigegeben from public.ln_mail_lns('2000-01-01', '2100-01-01') where dok_id = $1", [ln && ln.id]);
+  if (sql[0] && sql[0].freigegeben) { const e = entsch(ln); return { schon: true, ln: kurz(ln), entscheidungen: e, letzte: e[e.length - 1] || null, lnMail: sql[0] }; }
+  return { schon: false, ...(await freigabeVersuch("08-freigabe")) };
 });
 await schritt("3-nummer-pdf", async () => {
   const ln = await lnVon("F");
@@ -320,10 +359,15 @@ await schritt("3-nummer-pdf", async () => {
     const o = await w.kvLesen("file:" + dateiId);
     const b64 = o && typeof o.data === "string" ? o.data.replace(/^data:[^,]*,/, "") : null;
     if (b64) { const buf = Buffer.from(b64, "base64"); const roh = buf.toString("latin1"); const hex = nr ? Buffer.from(nr, "latin1").toString("hex").toUpperCase() : "";
-      pdf = { kopf: roh.slice(0, 5), bytes: buf.length, nummerKlar: !!(nr && roh.includes(nr)), nummerHex: !!(hex && roh.toUpperCase().includes(hex)) }; }
+      // les flux du PDF sont comprimés (Flate) : les déplier avant de chercher le numéro et la correction
+      let flach = roh; let stroeme = 0;
+      for (const m of roh.matchAll(/stream\r?\n/g)) { const a = m.index + m[0].length; const z = roh.indexOf("endstream", a); if (z < 0) continue;
+        try { flach += "\n" + zlib.inflateSync(Buffer.from(roh.slice(a, z), "latin1")).toString("latin1"); stroeme++; } catch { /* flux non Flate */ } }
+      pdf = { kopf: roh.slice(0, 5), bytes: buf.length, stroeme, nummerKlar: !!(nr && flach.includes(nr)), nummerHex: !!(hex && flach.toUpperCase().includes(hex)),
+        korrektur: flach.includes("Korrektur Banc C2") }; }
   }
   let ansicht = null;
-  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
+  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08b-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
   const imSchirm = nr ? ((await text(s.page, '[data-anker="dokument.schirm"]')) || "").includes(nr) : false;
   return { nummer: nr || null, format: !!(nr && /^[FKLM]-\d{4}-\d{4}$/.test(nr)), jahr: nr ? nr.slice(2, 6) : null, imSchirm, dateiId, pdf, ansicht };
 });
