@@ -402,8 +402,8 @@ export const PROJEKT_FORMAT_CSS = `
 .sec.nm [data-testid=lv-ln-erfassen]>summary{width:max-content;max-width:100%}
 .sec.nm [data-testid=trl-bemerkung]{width:110px}
 .sec.nm .trk-tbl:has([data-testid=trl-brutto]) :is(th,td){padding-left:5px;padding-right:5px}
-/* un tableau plus large que son cadre le DIT : ombres de bord (défilement visible), barre de défilement toujours là */
-.sec.nm .table-scroll{overflow-x:auto;scrollbar-width:thin;background:linear-gradient(to right,var(--flaeche) 30%,transparent) left center/40px 100% no-repeat local,linear-gradient(to left,var(--flaeche) 30%,transparent) right center/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.18),transparent) left center/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent) right center/14px 100% no-repeat scroll}
+/* un tableau plus large que son cadre le DIT : barre de défilement toujours visible (pas de dégradé : plafond de la charte, 175) */
+.sec.nm .table-scroll{overflow-x:auto;scrollbar-width:auto;scrollbar-color:var(--linie) transparent}
 /* le Cockpit au téléphone (accord M3, 04.12) : chaque Los est replié — titre + un bouton qui dit % Rest et Alarme */
 .trk-los-zeigen{display:none}
 .trk-losblock{container-type:inline-size}
