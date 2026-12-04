@@ -72,7 +72,7 @@ beforeAll(async () => { db = await weltAufbauen(); }, 600_000);
 afterAll(async () => { if (db) await db.close(); });
 
 describe("① objets", () => {
-  it("4 fonctions definer, search_path '', exécutables par service_role seul ; le déclencheur est posé ; 0 DELETE", async () => {
+  it("4 fonctions definer, search_path '', exécutables par service_role seul ; le déclencheur et l'index sont posés ; 0 DELETE", async () => {
     for (const f of FUNKTIONEN) {
       const r = await eins(`select p.prosecdef d, p.proconfig c,
           has_function_privilege('authenticated', p.oid, 'execute') a, has_function_privilege('anon', p.oid, 'execute') n
@@ -84,6 +84,7 @@ describe("① objets", () => {
       expect(r.n, f).toBe(false);
     }
     expect((await eins("select count(*)::int n from pg_trigger where tgname = 'trg_06_netz_signal_einmal' and tgrelid = 'public.notifications'::regclass")).n).toBe(1);
+    expect((await eins("select to_regclass('public.notifications_netz_signal_einmal_idx') is not null as da")).da).toBe(true);
     expect(MIG).not.toMatch(/\bdelete\s+from\b/i);
     expect(INV).not.toMatch(/\bdelete\s+from\b/i);
   });
@@ -226,6 +227,7 @@ describe("⑤ inverse", () => {
       expect(J(await q("select * from public.notifications where text = 'T3' order by id"))).toBe(vorher);
       for (const f of FUNKTIONEN) expect((await eins("select to_regprocedure('public.' || $1) r", [f])).r, f).toBeNull();
       expect((await eins("select count(*)::int n from pg_trigger where tgname = 'trg_06_netz_signal_einmal'")).n).toBe(0);
+      expect((await eins("select to_regclass('public.notifications_netz_signal_einmal_idx') is null as weg")).weg).toBe(true);
       await db.exec(MIG);
       await db.exec(MIG);   // rejouable
       expect((await eins("select count(*)::int n from pg_trigger where tgname = 'trg_06_netz_signal_einmal'")).n).toBe(1);
