@@ -5,6 +5,15 @@
 -- Les cloches déjà posées restent (même id que celles du navigateur, qui les retire quand le palier passe) ;
 -- aucun DELETE.
 -- =============================================================================
+-- M10-A1 intégration 4 (relecture A15, constat 1) : REFUSE (55000) tant qu'une clé du lot est AN (brief §1) — éteindre d'abord.
+do $inv_garde$
+begin
+  if coalesce((select c.value ->> 'fuhrpark:fuehrerschein_60_server_1204' from public.app_config c where c.key = 'read_from'), '') = 'an' then
+    raise exception 'Inverse 20261204200110 refusé : fuhrpark:fuehrerschein_60_server_1204 est an — éteindre la clé d''abord' using errcode = '55000';
+  end if;
+end
+$inv_garde$;
+
 do $$
 begin
   if exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then   -- un if imbriqué : cron.job n'est lu qu'avec pg_cron
