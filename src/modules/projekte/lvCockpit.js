@@ -8,6 +8,7 @@ import { sGet } from "../../lib/storage.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY } from "./logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../ln/rechnungRepository.js";
 import { projektLvStand } from "./lvLose.js"; import { trackerAn } from "./trackerEinstellungen.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt, modellStand } from "./nachtragModell.js";   // M10-C5 D2
 
 export const LV_COCKPIT_QK = ["projekte", "lv-cockpit"];
 
@@ -23,6 +24,18 @@ export function lvCockpitStand(d) {
   if (!mit.length) return null;
   let lose = 0, alarmLose = 0, alarmPositionen = 0, ueber = 0, knappster = null;
   mit.forEach((p) => {
+    if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(p)) {   // M10-C5 D2 : un projet du Nachtrag-Modell se lit dans le modèle (compte au paiement, budget = Σ positions), comme son écran
+      modellStand(p, { reg: d.reg, zuordnung: d.zuordnung, nachtraege: d.nachtraege }, { heute: d.heute || "" }).lose.forEach((l) => {
+        const k = l.kpi; lose += 1;
+        const alarmStatus = /alarm|erschöpft/i.test(String(k.status || ""));
+        if (k.posAlarm > 0 || alarmStatus) alarmLose += 1;
+        alarmPositionen += k.posAlarm;
+        if (k.restCt < 0 || (l.positionen || []).some((x) => x && !x.ohneMenge && x.rest < 0)) ueber += 1;
+        const rq = k.budgetCt > 0 ? k.restAnteil : null;
+        if (rq != null && (!knappster || rq < knappster.restQuote)) knappster = { projekt: p.titel, los: l.projektNr, restQuote: rq };
+      });
+      return;
+    }
     const s = projektLvStand(p, { reg: d.reg, zuordnung: d.zuordnung, nachtraege: d.nachtraege, trackerAn: trackerAn() });   // T51 W6 : AN → le seuil des Parameter du Tracker
     s.lose.forEach((l) => {
       lose += 1;
