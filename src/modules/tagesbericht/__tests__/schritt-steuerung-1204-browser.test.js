@@ -116,7 +116,7 @@ describe("NETZ · Schritt steuern — Chromium, volume réel", () => {
       const groesse = await page.evaluate(() => {   // relecture A15 : les puces ne dépassent pas le titre de la carte
         const px = (el) => parseFloat(getComputedStyle(el).fontSize);
         const k = document.querySelector("[data-anker='tagesbericht.netz.steuerung.schritt']");
-        return { titel: px(k.querySelector(".tb-schritt-auf")), puces: [...k.querySelectorAll("[data-schritt-art]")].map(px) };
+        return { titel: px(k.querySelector(".sst-schritt-auf")), puces: [...k.querySelectorAll("[data-schritt-art]")].map(px) };
       });
       if (!groesse.puces.length || groesse.puces.some((g) => g >= groesse.titel)) probleme.push(`${name} puces ≥ titre : ${J(groesse)}`);
       await karte(page, `karte-${breite}-${dark ? "dunkel" : "hell"}-ergebnis.png`);

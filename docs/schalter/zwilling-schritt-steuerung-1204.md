@@ -86,6 +86,6 @@ existieren (erst « Zurücksetzen »); entfernt die 16 Funktionen; die Tabelle b
   simuliert: kein Überlauf, Ziele ≥ 44 px, nur `pruefen` gerufen), AUS: keine Karte; CPU × 4: keine Aufgabe ≥ 100 ms beim « Simulieren » ;
   Sichtprüfung (04.12) unter den Prod-Schaltern (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203, ui:zentrale_kopf):
   höchstens 2 Schriftstärken in der Karte, Kontrollkästchen auf der Zeile seiner Beschriftung, kein Überlauf in 390.
-  Stile nur in der Komponente (`.tb-schritt`, mit der Karte gerendert, also nur unter dem Schalter); gemeinsames CSS unberührt.
+  Stile nur in der Komponente (`.sst-schritt`, mit der Karte gerendert, also nur unter dem Schalter); gemeinsames CSS unberührt.
 - `src/modules/tagesbericht/__tests__/schritt-steuerung-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basis ecb654f141), AN: die
   Karte nach den Blöcken von gestern, ohne sie das Bild von gestern.

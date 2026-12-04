@@ -65,8 +65,9 @@ describe("NETZ · Steuerung eines Schritts — AUS : l'écran d'hier à l'octet 
   });
   it("AN (contre-épreuve) : la carte repliée apparaît APRÈS les blocs d'hier ; sans elle, l'écran d'hier à l'octet", () => {
     const soll = JSON.parse(fs.readFileSync(path.join(process.cwd(), FIXTURE), "utf8")).ssr;
-    // la carte (avec ses styles de composant, porte visuelle 04.12) : <section class="tb-schritt" …><style>…</style>…</section>
-    const KARTE_RE = /<section class="tb-schritt" data-anker="tagesbericht\.netz\.steuerung\.schritt" data-schritt-steuerung=""><style>[^]*?Schritt steuern<\/button><\/div><\/section>/;
+    // la carte (avec ses styles de composant, porte visuelle 04.12) : <section class="sst-schritt" …><style>…</style>…</section>
+    // M10-A16c (04.12, décision M10 107) : préfixe des classes de la carte « tb-schritt* » → « sst-schritt* » (CSS local, hors feuille du module ; garde styles.test ①) — seule l'ancre de la carte change (hier : class="tb-schritt")
+    const KARTE_RE = /<section class="sst-schritt" data-anker="tagesbericht\.netz\.steuerung\.schritt" data-schritt-steuerung=""><style>[^]*?Schritt steuern<\/button><\/div><\/section>/;
     for (const [k, p] of Object.entries(FAELLE)) {
       const h = ssr({ ...KARTE, [SCHALTER]: "an" }, p);
       if (k === "zu" || k === "offenLeer") { expect(md5(h), k).toBe(soll[k]); continue; }
