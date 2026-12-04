@@ -138,7 +138,9 @@ describe("① condition 4 (arbitrage M3) : le dernier corps du jumeau après rej
     // le même corps que le dernier fichier qui le définit, dans l'ordre de pose
     const dernier = (fn) => fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort()
       .filter((f) => lies(`supabase/migrations/${f}`).includes(`create or replace function public.${fn}(`)).pop();
-    expect(dernier("netz_zwilling_verlauf")).toBe("20261204200000_netz_geld_stufe1.sql");
+    // sur la branche du lot : 200000 (T0) ; sur la chaîne de l'intégration 6 : 200010 (G2 × T0, intégration 5), qui garde la ligne « -- lot T0 »
+    expect(["20261204200000_netz_geld_stufe1.sql", "20261204200010_netz_zwilling_verlauf_g2_t0.sql"]).toContain(dernier("netz_zwilling_verlauf"));
+    expect(lies(`supabase/migrations/${dernier("netz_zwilling_verlauf")}`)).toContain("|| public.netz_geld_stufe1_verlauf(v_salz)   -- lot T0");
     expect(dernier("netz_geld_stufe1_verlauf")).toBe("20261204200310_netz_kunde_stufe3.sql");
   });
 });
