@@ -69,3 +69,9 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Jamais journalisé : lien, jeton, adresse (seul le code Graph assaini).
 - 19cf6dcb22 (précision M3) : échec Graph sur le chemin MS → 502 « Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen » (grund ms_versand), jamais de repli silencieux sur Brevo. Bancs 59 fichiers / 879 tests verts. Migration 20261203001300 confirmée par M3.
 - fe96cbdd1a : kit staging OF-2/OF-3 (scripts/of2-of3-staging + docs/schalter/staging-pruefung-of2-of3.md), lecture/essai seulement, sortie masquée. Retour simulé hors ligne 3/3.
+
+## 04.12 — base prod e379d421f4 fusionnée
+- OF-2 : m12/of2-mail-1203 @ cb8457e58e (fusion fb5d323293, conflits ETAT-CIBLE.md + manifest-abweichungen.json en union ; ausstehend 20261203001200 ajouté, 254 objets ln_mail — manquait).
+- OF-3 : m12/of3-einladung-1203 @ d75d95a4f7 (OF-2 fusionnée ; ausstehend 20261203001300 ; auth:einladung_ms_1203 retirée de ETAT-CIBLE.json car lue par l'edge seule → ligne ETAT-CIBLE.md).
+- Bancs : OF-3 complet 1201+ verts ; manifeste prod (m02) vert ; ETAT-CIBLE vert.
+- Préexistant sur la base e379d421f4 (pas M12) : anciens-39/a1-stamm-konten-404 échoue au build (rejeuRechner.worker.js?worker&inline non couvert par le plugin du banc, regex /\?(url|inline|raw|worker)$/).
