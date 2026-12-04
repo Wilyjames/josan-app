@@ -165,6 +165,10 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   await fertig(r.ok, r);
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
   if (r.ok && r1204.nummerPflicht) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: nrSchluessel });
+  if (r.ok && r1204.verlauf) {   // M10-C5 D-C3-10 (clé ln:mail_verlauf_1204) : Verlauf de l'app ET du document LN ; un échec de trace ne défait pas l'envoi, il se dit
+    const { data: spur, error: se } = await sb.rpc("ln_mail_verlauf_eintragen", { p_versand_id: b.id });
+    log({ ereignis: "verlauf", versand_id: b.id, ok: !se && !!spur?.ok, dokumente: spur?.dokumente ?? null, code: se?.code || null });
+  }
   if (!r.ok) await glocke(`Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`);
   log({ ereignis: "versand", versand_id: b.id, ok: r.ok, wiedergefunden: !!r.wiedergefunden, lns: a.lns.length, empfaenger: alle.length, fehler: r.ok ? null : r.fehler });
   return r.ok ? { ok: true, versand_id: b.id, lns: a.lns.length, wiedergefunden: !!r.wiedergefunden } : { ok: false, grund: r.klasse, fehler: r.fehler, versand_id: b.id };
