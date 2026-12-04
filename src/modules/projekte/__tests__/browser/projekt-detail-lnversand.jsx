@@ -38,12 +38,16 @@ const ohneBudget = q.get("budget") === "0";
 const P = { id: "p-muster", titel: "Projekt Muster", kunde: "Musterkunde", pnr: "P-0001", anrs: ["A-1001", "A-1002"], ln_modus: "infrago_buero", ort: "Kaiserlei",
   budget: ohneBudget ? {} : { gesamt: 25000 }, baustellen: [], zeitraum: { von: "2026-12-01", bis: "2027-03-31" } };
 queryClient.setQueryDefaults(PROJEKTE_QK, { staleTime: Infinity });
-queryClient.setQueryData(PROJEKTE_QK, { projekte: [P], nachtraege: [], kataloge: {} });
+const ROLLE = q.get("rolle") || "master";   // ?rolle=lnb : ce que voit le LN-Management (04.12)
+// ?nachtraege=1 : deux Nachträge inventés avec montants (voir ce qu'un profil en lit)
+const NT = q.get("nachtraege") === "1" ? [{ id: "nt-1", nr: "N-001", projektId: P.id, betreff: "Mehrstunden (erfunden)", status: "eingereicht", betrag: 1234.5 },
+  { id: "nt-2", nr: "N-002", projektId: P.id, betreff: "Zusatzschicht (erfunden)", status: "genehmigt", betrag: 678 }] : [];
+queryClient.setQueryData(PROJEKTE_QK, { projekte: [P], nachtraege: NT, kataloge: {} });
 
 function Buehne() {
   return (
     <div className="shell"><aside className="side no-print" aria-hidden="true" /><main className="main"><div className="content">{/* le cadre de App : .shell > aside.side > main.main > .content */}
-      <QueryClientProvider client={queryClient}><ZentraleBand view="projekte" nav={NAV} go={() => {}} /><ProjekteBereich data={{ weeks: [] }} drole="master" akteur="" toast={() => {}} /></QueryClientProvider>
+      <QueryClientProvider client={queryClient}><ZentraleBand view="projekte" nav={NAV} go={() => {}} /><ProjekteBereich data={{ weeks: [] }} drole={ROLLE} akteur="" toast={() => {}} /></QueryClientProvider>
     </div></main></div>
   );
 }

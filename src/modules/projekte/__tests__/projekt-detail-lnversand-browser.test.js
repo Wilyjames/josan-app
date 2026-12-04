@@ -280,3 +280,30 @@ describe("LN-Versand : puces en sombre automatique du système", () => {
     expect(fremd).toEqual([]);
   }, 180000);
 });
+
+// 04.12 (décision de la propriétaire) : le LN-Management (lnb) VOIT Projekte pour atteindre LN-Versand — lecture seule.
+describe("lnb : Projekte en lecture, LN-Versand atteint (390 / 1280)", () => {
+  for (const width of [390, 1280]) {
+    it(`${width} px`, async () => {
+      const page = await seite(width);
+      await page.goto(`${basis}${SEITE}?theme=light&rolle=lnb&nachtraege=1`);
+      await page.waitForSelector("section.zentrale", { timeout: 90000 });
+      const schreib = /Neues Projekt|Löschen|Archivieren|Nachtrag frei erfassen|Als Nachtrag erfassen|zur Prüfung|Genehmigt|Abgelehnt|Variante speichern|importieren|zuordnen|Speichern/;
+      const knoepfe = () => page.evaluate(() => [...document.querySelectorAll(".kf-lt button")].filter((e) => e.offsetParent && !e.disabled).map((e) => e.textContent.trim()));
+      const liste = await knoepfe();
+      await page.getByText("Projekt Muster").first().click({ timeout: 90000 });
+      await page.waitForSelector("[data-anker='projekte.kennzahlen']", { timeout: 90000 });
+      const detail = await knoepfe();
+      const felder = await page.evaluate(() => [...document.querySelectorAll(".kf-lt input, .kf-lt textarea, .kf-lt .jw-knopf")]
+        .filter((e) => e.offsetParent && !e.disabled && !e.readOnly && !e.closest("section.mbk") && !e.closest(".kf-suche, [role=search]") && !/durchsuchen|suchen/i.test(e.placeholder || ""))
+        .map((e) => (e.closest("label")?.textContent || e.className).trim().slice(0, 30)));
+      await page.locator("section.zentrale .zentrale-glied").filter({ hasText: "LN-Versand" }).first().click({ timeout: 90000 });
+      await page.waitForSelector("section.lnv .lnv-liste", { timeout: 60000 });
+      await page.close();
+      expect(liste.filter((t) => schreib.test(t)), "liste : aucun geste d'écriture").toEqual([]);
+      expect(detail.filter((t) => schreib.test(t)), "détail : aucun geste d'écriture").toEqual([]);
+      expect(felder, "détail : aucun champ ouvert hors de la simulation Machbarkeit").toEqual([]);
+      expect(fremd).toEqual([]);
+    }, 180000);
+  }
+});
