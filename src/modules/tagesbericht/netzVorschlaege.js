@@ -19,6 +19,7 @@ import { kennungAus } from "./ablauf.js";
 import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER, DRAHT_T45_1204, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul) ; M10 (04.12) : + T2_SCHALTER (lot T2), + DRAHT_T45_* (lots T4b + T5)
 import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";
 import { t15Schalter, t15Draht, t15FristText, T15_FAKT } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 (hier : —)   // M10 (04.12) lot G3 (hier : sans)
+import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js";   // M10 (04.12) lot T1 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
 export const NETZ_GELESEN_NICHT = "Vorschläge des Netzes konnten nicht geladen werden.";
@@ -410,7 +411,8 @@ const STEUERUNG_GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuche
 export const steuerungRepository = Object.freeze({
   /** Le verlauf des `tage` derniers jours (ids, dates, nombres), pour le jumeau. */
   verlauf(tage = 28) {
-    const r = aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_zwilling_verlauf", { p_tage: tage }));
+    const r0 = aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_zwilling_verlauf", { p_tage: tage }));
+    const r = zwillingSchrittEndeAn() ? r0.then((v) => mitSchrittEnde(v, () => aufruf(STEUERUNG_NICHT, (s) => s.rpc("netz_schritt_ende_lesen", {})))) : r0;   // M10 (04.12) lot T1 : clé zwilling:schritt_ende_1204 AN — les conditions de fin jointes au verlauf ; AUS : la même promesse (hier : const r = aufruf(…))
     return gleichlaufSignalWegAn() ? r.then(mitGleichlaufSignalWeg) : r;   // M10 (04.12) lot G3 : clé zwilling:gleichlauf_signal_weg_1204 AN — le verlauf marqué pour le jumeau ; AUS : la même promesse qu'hier (hier : return aufruf(…))
   },
   /** L'historique des versions. → { version, liste } */
