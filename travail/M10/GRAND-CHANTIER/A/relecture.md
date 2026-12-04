@@ -45,6 +45,9 @@ posables telles quelles ; c'est le travail de l'intégration 4 (A1). Les verdict
 | T9 Was wäre | m10/zw-was-waere-komplett-1204 @88189d7445 | **GO** | §6 |
 | T10 Apprendre | m10/zw-lernen-komplett-1204 @0074f262d4 | **NON en l'état (GO dès correction d'1 ligne)** | zwillingLernenKomplett.js:84 rend `hf-ios/garde-statique` ① rouge ; §7 |
 | T13 catalogue | m10/zw-katalog-qe-1204 @79caa9e894 | **GO avec remarques** | n'allumer qu'après export prod M3 + `--pruefen` ; §8 |
+| T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 | **GO avec remarques** | ▶ écrase un réglage fait pendant la pause ; deux boutons pause ; §15 |
+| B1 plan-dispo | m10/b-plan-dispo-1204 @bf8470f531 | **GO avec remarques** | §Équipe B |
+| B5 echtzeit-nav | m10/b-echtzeit-nav-1204 @de51775d0f | **GO avec remarques** | §Équipe B |
 
 (Sections détaillées ajoutées ci-dessous au fur et à mesure. Lots `m10/a-*` : §11 et suivants.)
 
@@ -222,8 +225,59 @@ Delta propre : 12 fichiers, +2 668 / −23 ; 1 commit `M10 <m10@bus>`.
 6. **T0 Q4** : `stufe_setzen` accepte encore > 1 pour l'argent (plafonné à l'exécution) — refuser à la saisie ?
 7. **Environnement** : disque `/` à 99 % (1,3 Go libres à 13:05Z) — risque ENOSPC pour tous les agents.
 
-## 9. Bancs PGlite G2 (état au moment de la remise)
-- `netz-eskalation-1204-pglite` + `zwilling-eskalation-1204-gleich-pglite` sur l'extrait G2, sous verrou : **TZ=UTC 24/24 vert** (648 s). TZ=Europe/Berlin : lancé sous verrou, **non terminé au moment de la remise** (file du verrou chargée par ~15 bancs d'autres agents) — à relire dans `/dev/shm/a15/g2-pglite.log`.
+## 9. Bancs lourds rejoués (PGlite, sous verrou, --maxWorkers=1)
+- G2 `netz-eskalation-1204-pglite` + `zwilling-eskalation-1204-gleich-pglite` : **UTC 24/24 (648 s), Berlin 24/24 (613 s)** — premier A15, journal /dev/shm/a15/g2-pglite.log.
+- T0 `netz-geld-stufe1-1204-pglite` : **UTC 17/17, Berlin 17/17** — premier A15, journal /dev/shm/a15/bancs.log.
+- T2, T4+T5, T10, T13 : voir §9-bis (rejoués par le second A15).
+- Non rejoués par A15 : bancs Chromium et `vite build` (140 assets) des lots zw-* (chiffres des agents seulement).
 
 ## 11. Lots `m10/a-*`
-Au moment de la remise, `git ls-remote origin 'refs/heads/m10/a-*'` ne rend **aucune branche** : aucun lot A n'est encore poussé (les worktrees `/home/user/wt/*` ont des commits locaux, non relus car non livrés). **Aucun verdict `m10/a-*` rendu** : il faut relancer un relecteur quand les branches paraîtront.
+Branches vues sur le dépôt distant (13:09–13:20Z, premier A15) : a-integration-4, a-t12, a-t14, a-t17-eskalation, a-t7, a-t6a (le §11 de la première remise, « aucune branche », était faux : mon `ls-remote` a rendu vide à tort). Chaque lot est relu quand son agent le déclare fini (pas les commits « WIP passation ») ; verdicts dans les sections §12 et suivantes.
+
+## 9-bis. Bancs PGlite rejoués par le second A15 (T2, T4+T5, T10, T13)
+Un fichier à la fois sous `flock /tmp/m10-banc.lock`, `--maxWorkers=1`, extraits neufs `git archive` de chaque branche (journal /dev/shm/a15/bancs-2.log). Résultats ci-dessous au fil de l'eau.
+
+## 12. T1 — `m10/a-t1-1204` @3a5da5caa8 (A5, clé serveur `netz:schritt_ende_1204`, migration 20261204200400) — PRÉ-RELECTURE
+Base du lot : prod ecb654f141 + G2 @70b43c430d (merge 04c76907ee). Delta propre : 8 fichiers, 2 commits `M10-A5 <m10@bus>`, 0 attribution.
+- **Corps redéfinis, vérifiés à l'octet par A15** : `netz_motor_ticken` = corps G2 (20261204100050, md5 `4f1f9138…`) + 11 lignes « -- lot T1 » ; `netz_motor_dossiers` = prod 20261201001000 + 3 lignes ; `tagesbericht_netz_lage` = prod 20261129900100 + 3 lignes. Droits identiques à la prod (service_role seul). Inverse : refuse 55000 sous clé AN (l. 13), rend les 3 corps à l'octet (vérifié md5), ne fait que `drop function` des 5 fonctions neuves ; 0 DELETE, 0 table.
+- **AUS** : `v_se` faux (clé lue une fois par passage, gardée dans `netz_perf_lauf.zust` seulement sous AN) ; dossiers et lage n'ajoutent rien. Coût AUS : une lecture d'`app_config` de plus par appel.
+- **Écriture / paie** : la fermeture d'une étape née du moteur passe par la porte existante `netz_motor_aktion_anlegen` (niveau jugé par `netz_motor_stufe` : paie/argent ≤ 1) ; les dossiers « finis » sont calculés, jamais écrits dans `state:ketten`. Aucune table de paie lue. Aucun client touché.
+- Minute de migration 04 (OK). Banc existant touché : `vertretung-pglite` (liste de migrations, 1 ligne réécrite pour l'ajout trié).
+- **Remarque d'intégration** : le corps de `netz_motor_ticken` de T1 part de G2 @70b43c430d. Si A1 change le corps G2 de `ticken` pour le pire cas ≤ 700 ms, T1 doit être rebâti sur ce corps-là (sinon la migration posée en dernier efface l'autre).
+- Verdict : en attente de la déclaration de fin d'A5 et du banc PGlite rejoué (§9-bis).
+
+## 13. T16 Verteilung — `m10/a-t16-verteilung-1204` @115fd29e07 (A4, clés `netz:verteilung_1204` + `zwilling:verteilung_1204`, migration 20261204200500) — PRÉ-RELECTURE
+Base prod ecb654f141. Delta : 16 fichiers, 16 commits `M10-A4 <m10@bus>`, 0 attribution ; 0 fonction existante redéfinie ; banc existant touché : aucun ; NetzCockpit +1 import +1 montage.
+- **Écriture réelle — c'est l'« Übernehmen » de la Leitung, pas le jumeau** : `netz_verteilung_uebernehmen` (55000 clé AUS AVANT toute lecture, 42501 hors Leitung, motif 3–300, liste FERMÉE inscrite dans la migration (22023 sur id inconnu), simulation exigée (55000), PT409 sur état lu périmé, verrou consultatif). Écrit par les PORTES existantes (`tagesbericht_stamm_schreiben`, `tagesbericht_auftrag_abteilung_setzen`, `tagesbericht_ablauf_schreiben`, `netz_schutz_einstufen`), trace dans `netz_verteilung_versionen` (RLS, service_role select/insert seulement). `netz_verteilung_zurueck` : rend l'image d'avant, COMPARE lui-même l'état rendu à l'état d'avant (PT409 sinon) ; les lignes créées sont archivées, 0 DELETE. Client : 3 `.rpc` (lesen/uebernehmen/zurueck) dans `verteilungDienst.js`, aucun timer.
+- **Paie** : toute étape « paie » ou portée par une fonction Lohn, toute Aufgabe ou Vertretung d'une fonction Lohn → 22023 « was zum Lohn geht, bleibt beim Lohn » ; ceinture avant chaque écriture de modèle (`netz_verteilung_lohn_schritte` avant = après, sinon 22023). L'Einstufung voyage avec la MÊME catégorie, jamais plus haute ; « frei » seulement avec confirmation, sinon « neu » (≤ 1). Aucune table de paie lue.
+- **Écart à la décision M10 P4 (à dire)** : la liste fermée porte `vertretung:personal_lohn ← verwaltung` et `vertretung:verwaltung ← personal_lohn` (migration l. 142-143), mais le serveur refuse toute Vertretung d'une fonction Lohn (l. 310) : ces deux éléments seront TOUJOURS refusés (22023). Conforme à « tout ce qui va au Lohn reste au Lohn », contraire à la décision P4 « la Vertretung de Personal & Lohn est la Verwaltung » → question à la propriétaire ; la carte doit les montrer « refusé », pas les proposer.
+- Verdict : en attente de la déclaration de fin d'A4 (son prédécesseur n'avait JAMAIS fait passer le banc PGlite ; à rejouer par A15).
+
+## Équipe B (relue sur ordre de la propriétaire transmis par M10, 04.12 ~13:40Z)
+
+### B1 plan-dispo — `m10/b-plan-dispo-1204` @bf8470f531 — **GO avec remarques**
+Base prod ecb654f141. 12 fichiers (7 bancs neufs/fichier neuf `navZiel.js`, 6 fichiers de code), 5 commits `M10-B1 <m10@bus>`, 0 attribution, 0 migration, 0 fichier interdit (App.jsx NON touché), 0 lookbehind, 0 écriture neuve, 0 timer, aucun banc existant modifié, aucune borne.
+- Corrections lues ligne à ligne : `logic.js:387,1148,1422` (`mitarbeiterId || maId`, même lecture que `deckung.js`) ; `sendeSchluessel.js` + `UnbestaetigtBoard.jsx:383` (la réponse opposée perd sa clé ; même geste rejoué garde la sienne : D-IDEM intact) ; `NotificationBell.jsx:180` + `navZiel.js` (fusion du ziel seulement vers le MÊME écran) ; `planung.js:801` (`undefined` = lecture tombée, la base ne bouge pas ; `null` inchangé) ; `notizenWochenwechsel.js:127` (`berlinTag`, existe dans `dates.js:382`).
+- Rejoué par A15 : les 5 bancs neufs 19/19 UTC, 19/19 Berlin.
+- Remarques : (1) défaut 1 touche la lecture des ABSENCES (Urlaub/krank) du Plan : ni donnée de paie lue de plus, ni calcul de paie changé (le Plan les lisait déjà ; seule la clé d'identité change) ; à signaler à M3 pour le cmp paie, car une absence peut désormais bloquer une personne qu'elle ne bloquait pas (la bonne). (2) Défauts #4b, #6, #7 (App.jsx, interdit), #8, #9 : non corrigés, décrits seulement — c'est conforme, à transmettre. (3) Bancs voisins (2 735 tests, etc.) : chiffres de l'agent, non rejoués.
+
+### B5 echtzeit-nav — `m10/b-echtzeit-nav-1204` @de51775d0f — **GO avec remarques**
+Base prod ecb654f141. 5 fichiers (2 de code : `src/data/broadcast.js`, `src/modules/maB3/rueckTaste.js`), 3 commits `M10-B5 <m10@bus>`, 0 attribution, 0 migration, 0 fichier interdit, 0 lookbehind, 0 écriture.
+- `broadcast.js` : un canal par topic, ouvert au premier abonné, retiré au départ du dernier ; chaque abonné garde ses clés et SA minuterie (fermée à son départ) ; un topic rouvert pendant son retrait attend la fin du retrait ; `removeChannel` jamais sur `null`. Timers et abonnements fermés (vérifié : `clearTimeout` au désabonnement, `themaSchliessen` sur le dernier).
+- `rueckTaste.js` : un identifiant par feuille ; au démontage, l'entrée d'historique encore au sommet (même adresse) est reprise par une feuille ouverte dans le même rendu, sinon retirée par `history.back()` au tour suivant (`setTimeout 0`, annulé à la reprise).
+- Rejoué par A15 : `b5-broadcast-geteilter-kanal-1204` 6/6 UTC, 6/6 Berlin. Banc Chromium `b5-rueck-taste-1204-browser` : non rejoué (verrou saturé) — chiffre de l'agent.
+- Remarques : (1) le `history.back()` différé du démontage déclenche un `popstate` que les AUTRES écouteurs de l'app reçoivent (routeur, `teamZurueckGeste`) ; le garde `eigen()` (même id ET même adresse) limite le cas, mais un écran qui démonte une feuille ET pousse sa propre entrée dans le même tour ne l'empêche que si l'adresse change — à couvrir par un cas Chromium « feuille fermée par une action qui navigue ». (2) Changement de comportement visible (Retour qui ferme maintenant la bonne feuille) livré nu comme correctif : conforme au §5 du brief (défaut prouvé).
+
+## 14. Pré-relectures statiques des lots A encore « EN COURS » (13:47Z ; verdict final quand l'agent déclare son lot fini)
+Les 12 rapports `/home/user/rapports/A/*.md` des agents disent tous « EN COURS » à 13:47Z. Ce qui est vérifié dès maintenant sur la tête poussée (ne sera refait que si le fichier change) :
+- **T6b** `m10/a-t6b-1204` @96209ba0e9 (A14, clé `netz:signal_kanal_1204`, 20261204200800) : `netz_motor_ausfuehren` = corps prod 20261202000400 (md5 `7b7852ee…`) + 18 lignes « -- lot t6b » ; l'inverse rend ce corps à l'octet et porte 4 refus 55000. 18 commits `M10-A14`, 0 attribution, 0 DELETE, 0 lookbehind, 0 timer client ; 3 RPC client (lesen/anwenden/zurueck). Bancs existants : `netz-motor-2` (+2/−2, N34 : liste élargie), `netz-motor-3` (+2/−1, `posiert` : un corps de plus), `vertretung-pglite` (liste) — ajouts seulement, à confirmer à la lecture finale. Question : un canal « still » ou « Digest » peut s'appliquer à un signal de paie (rappel Lohn) — le niveau ne change pas, mais la cloche peut être retenue ; voulu ?
+- **T14** `m10/a-t14-1204` @48ef971927 (A3, WIP) : `netz_motor_schutz` = corps prod 20261202000520 (md5 `af400dcf…`) + 7 lignes « -- lot T14 » ; `netz_motor_stufe` = corps T0 20261204200000 (md5 `7c09534e…`) + 1 ligne « -- lot T14 ». **20261204200310 « kunde non plafonné »** sous une clé À PART `netz:kunde_stufe3_1204`, AUS, qui ne joue que si T0 est AN ; l'en-tête dit lui-même « NE PAS ALLUMER avant la décision de la propriétaire ET la ligne du jumeau » (sinon le jumeau est plus strict que le moteur). C'est la bonne forme pour la question du §10 n° 1. T14 redéfinit aussi `netz_geld_stufe1_verlauf` (corps T0) : ordre de pose 200000 → 200010 (A1) → 200300 → 200310 → 200320.
+- **T1** (§12) et **T16** (§13) : pré-relus.
+
+## 15. T11 — `m10/a-t11-1204` @b97d231ab8 (A10, clés `netz:cockpit_alle_1204` + `netz:pause_fragt_1204`, migrations 20261204201100, 201110) — LIVRÉ, relu
+Base prod ecb654f141. 15 fichiers hors bancs, 9 commits `M10-A10 <m10@bus>`, 0 attribution. **Aucune fonction existante redéfinie**, 0 DELETE, 0 lookbehind (garde `hf-ios` 3/3), 0 timer, 0 fichier interdit. Minutes 11 (OK). Bancs existants : `audit-schirm-rendu` +1 ligne, `vertretung-pglite` (liste, + 20261204300000 d'OF-2 qui y manquait — rouge préexistant sur la base, dit dans le rapport).
+- **Cockpit pour tous** : une lecture (`netz_cockpit_teil`, STABLE, filtre Q-V au serveur par `netz_leitstand` ; 55000/42501 transmis), aucun bouton ; sous AN il REMPLACE « Mein Teil des Netzes » (question de l'agent n° 2, à la propriétaire).
+- **Pause « fragt vorher »** : écriture RÉELLE mais par la Leitung (`netz_steuerung_leitung` : 55000 clé/Steuerung AUS, 42501 hors Leitung), versionnée (`netz_motor_einstellungen_verlauf`, `netz_steuerung_versionen`, journal `netz_pause_fragt_verlauf`), ⏸ ne fait que BAISSER `stufe_max` à 1 ; ▶ rend la valeur d'avant la pause, jamais plus. Paie/argent jugés par `netz_motor_stufe` inchangée. Le jumeau n'écrit rien.
+- **Rejoué par A15** : `netz-t11-1204-aus` + `netz-t11-1204` 13/13 UTC, 13/13 Berlin. Empreintes AUS prises sur la base AVANT tout changement (commit 08bad5b762). PGlite `netz-t11-1204-pglite` (banc.sh) : **19/19 UTC, 19/19 Berlin**.
+- **Remarques** : (1) si la Leitung change `stufe_max` par la Steuerung PENDANT une pause (p. ex. à 2), ▶ l'écrase par la valeur d'avant la pause (p. ex. 3) : « jamais plus qu'avant la pause », mais plus que le dernier réglage voulu → la carte devrait le dire, ou ▶ refuser (PT409) si `stufe_max` n'est plus 1. (2) Deux boutons « pausieren » sous AN (l'ancien ⏸ Testbetrieb, `NetzCockpit.jsx` l. 355) : question n° 1 de l'agent, à A1/M3 avant d'allumer `netz:pause_fragt_1204`. (3) Clé éteinte pendant une pause : le plafond reste à 1 (sûr), retour par la Steuerung seulement — écrit dans la fiche.
+- **Verdict : GO avec remarques.**

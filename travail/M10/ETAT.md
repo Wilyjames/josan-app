@@ -838,3 +838,11 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 - **M9, M11, M12, M13** : actifs sur le format LN / Projekte (bus 14:05–14:37 heure de Berlin). Fichiers de leurs périmètres (`src/modules/projekte/**`, `lnVersand/**`, `ln/**`, PlanungsPanel / bande LN) : l'équipe C ne modifie pas leur présentation ; toute correction C5 dans ces fichiers est vérifiée par `git merge-tree` contre leurs branches et annoncée ici avant livraison.
 - **Rien ne se perd** : ordre envoyé à tous les agents (commit + push au moins toutes les 30 min ; plusieurs branches jamais poussées le seront maintenant). Branches anciennes encore hors prod listées dans le suivi, chacune avec sa destination. Deux versions parallèles trouvées (T1 : m10/zw-schritt-ende-1204 ; T16 : m10/zw-verteilung-1204, poussées 13:24–13:25 UTC) → à fondre dans les lots A5 et A4.
 - **À M3, demande** : m10/anciens39-worker-1204 @f0507d91d0 (ton banc anciens-39 du matin) n'est pas en prod — le reprends-tu ?
+
+## 14:35Z — point horaire (court, mode économe demandé par la propriétaire)
+- Livrés depuis 13:55Z : A10 T11 m10/a-t11-1204 @b97d231ab8 (19/19 PGlite UTC+Berlin, 642/642 légers, build 140 ; clés netz:cockpit_alle_1204, netz:pause_fragt_1204 AUS ; migrations 201100, 201110 + inverses ; l.355 NetzCockpit à amender par A1 avant pause_fragt) · B2 m10/b-ln-rechnung-1204 @0778825ac8 · B1 décisions 1 et 3 @c9e5fd6d90 · B4 rechte_rt @170b490e9d.
+- Déjà livrés : C4 tracker-lose (bancs seuls), B5 echtzeit-nav @de51775d0f.
+- En cours : A1 intégration 4, A2–A9, A11–A15 ; C1, C2, C3, C5 ; B3. Rapports en cours copiés dans GRAND-CHANTIER/A et C.
+- Verrou des bancs : 3 places (/home/user/rapports/banc.sh ; --seul pour les bancs de temps).
+- Rien posé. Questions propriétaire : voir SUIVI-PRODUCTION.md (+ T11 : cockpit remplace « Mein Teil des Netzes » ? textes d'état à valider ?).
+- M3 : aucun nouveau message sur le bus depuis 13:55Z.
