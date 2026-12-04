@@ -14,7 +14,7 @@ describe("W:1577 · la Baustelle d'une KW dépliée mène au Postfach", () => {
     const i = SRC.indexOf('className="pj-bst"');
     expect(i).toBeGreaterThan(0);
     const zeile = SRC.slice(i, SRC.indexOf("</tr>", i));
-    const m = zeile.match(/data-anker="projekte\.kw-postfach"[^>]*onClick=\{(\(\) => .*?\))\}>📥/);
+    const m = zeile.match(/data-anker="projekte\.kw-postfach"[^>]*onClick=\{(\(\) => .*?\))\}><LinienIcon name="inbox"/);   // 04.12 (M11, PROJEKT-FORMAT-1204, M3 : « pas d'emoji, icônes du design system ») : l'emoji devient l'icône au trait de la maison
     expect(m, "bouton « Postfach » absent de la ligne de Baustelle").toBeTruthy();
     const gerufen = [];
     new Function("zuSchirm", "bst", `return (${m[1]});`)((v, k, o) => { gerufen.push([v, k, o]); }, { key: "09.11-15.11.26|3" })();

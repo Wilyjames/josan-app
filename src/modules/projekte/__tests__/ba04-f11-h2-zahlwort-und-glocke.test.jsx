@@ -24,8 +24,9 @@ const rendre = (nachtraege) => {
 describe("F11 · le nombre accorde le mot", () => {
   it("2 Nachträge ouverts sur une carte → « 2 Nachträge offen », jamais « 2 Nachtrag offen »", () => {
     const html = rendre([{ id: "n1", projektId: "a", status: "eingereicht", betrag: 10 }, { id: "n2", projektId: "a", status: "pruefung", betrag: 20 }]);
-    expect(html).not.toMatch(/⚖ 2 Nachtrag offen/);
-    expect(html).toMatch(/⚖ 2 Nachträge offen/);
+    // 04.12 (M11, PROJEKT-FORMAT-1204, M3 : pas d'emoji) : le jeton perd son ⚖, l'accord du mot reste la loi
+    expect(html).not.toMatch(/>2 Nachtrag offen</);
+    expect(html).toMatch(/<span class="kf-chip orange">2 Nachträge offen<\/span>/);
   });
   it("0 Schicht → « 0 Schichten » ; la source n'écrit plus « {n} Schichten » ni « Baustelle(n) » en dur", () => {
     const src = readFileSync(new URL("../components/ProjekteBereich.jsx", import.meta.url), "utf8");

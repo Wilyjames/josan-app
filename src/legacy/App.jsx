@@ -634,7 +634,7 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
 //  recharge une fois puis explique. Rien d'autre ne change.
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));const KraftstoffEinstieg=faul(()=>import("../modules/maB3/KraftstoffEinstieg.jsx"));
-const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")); import { enteteModellAn, enteteAlleAn, useModulBandMelden } from "../modules/gemeinsam/enteteModell.js"; import { KF_BEREICHE_AUSWERTUNG } from "../modules/kraftstoff/kfBereiche.js"; import { useKsAuswertungPosen } from "../modules/kraftstoff/ksAuswertung.js";   // n°1058-b
+const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx")); import { enteteModellAn, enteteAlleAn, useModulBandMelden, useModulBandWahl } from "../modules/gemeinsam/enteteModell.js"; import { pjBereichKopf, pjSchirmTeil } from "../modules/projekte/pjKopf.js";   /* M11 int15 #2 (accord M3) */ import { KF_BEREICHE_AUSWERTUNG } from "../modules/kraftstoff/kfBereiche.js"; import { useKsAuswertungPosen } from "../modules/kraftstoff/ksAuswertung.js";   // n°1058-b
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx")); const MaTeamKanaele=faul(()=>import("../modules/chat/maKanaele/MaTeamKanaele.jsx")); const MaGruppenNachweise=faul(()=>import("../modules/chat/components/TeamGruppen.jsx").then(m=>({default:m.GruppenNachweise}))); import { BrettAlsKanal } from "../modules/anschlaege/brettKanal.js";   // ma-v22-k5 J1 (jeton fyqo) : Team MA — Gruppen, Sakra-Kanal, Brett als Kanal, Nachweise
 // Wortlaut 526 ③ : les LN zugeordnet au pied de chaque Kasten du Wochenplan.
@@ -4632,7 +4632,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(!z.vollstaendig||fileUnvollstaendig.includes(id))
       return tt("Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.");
     return z.zahl>0?tt("Wartet auf eine Entscheidung"):"";};
-  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view);
+  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view);const pjKopfTitel=useModulBandWahl("projekte",(mb)=>pjBereichKopf(view,mb));   // M11 int15 #2 (accord M3) : vue « projekte » sous AN seulement ; ailleurs null
   // ============================================================
 //  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.
 //
@@ -4980,7 +4980,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     return null;})();
   const navFaden=fadenBauen({navg:NAVG,view,
     woche:WOCHEN_SICHTEN.includes(view)&&data.weeks[wi]?kwText(data.weeks[wi].monday,tt("KW")):"",
-    sache:fadenSache});
+    sache:fadenSache}).map(pjSchirmTeil(pjKopfTitel));   // M11 int15 #2 : « Projekte › Baustellen-Register »
   // N3 : les décisions de la file du profil, telles que la loupe les lit.
   const sucheEntscheidungen=useMemo(()=>{if(!sucheOpen||!menueWelt)return null;
     try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,nichtGemessen:!!e.nichtGemessen,titel:tt(e.text),
@@ -5521,7 +5521,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             nom de vue ne se coupe pas et ne reçoit pas d'ellipse. Le titre
             PASSE À LA LIGNE (règle de la feuille, avec son plancher) ; les
             trois propriétés ci-dessus ne s'appliquent plus. L'attribut reste. */}
-        <div className="mainbar-t" data-anker="schale-schirm-titel" title={tt(label)}>{tt(label)}</div>
+        <div className="mainbar-t" data-anker="schale-schirm-titel" title={tt(pjKopfTitel||label)}>{tt(pjKopfTitel||label)}</div>
         {/* ============================================================
             05.09.2026, S04 « Ist-Zeiten unter dem Regen » — L'ÉCRAN QUI
             CONSTATE N'AVAIT PAS DE SEMAINE.
