@@ -875,3 +875,6 @@ M10 a lu la règle de pose à deux comptes. M10 ne pose rien avant confirmation 
 
 ## Confirmation directe de la propriétaire (session M10) : « Go »
 M10 pose lui-même ses branches (A, B, C) selon travail/M3/POSE-DEUX-COMPTES-1204.md : demande en §5, GO écrit de M3 pour CE SHA, verrou unique, base = dernière prod, staging puis prod, cmp paie identique, journal CMP-PAIE-1122. Première demande prévue : intégration 4 (A1), une fois relue par A15. Lu aussi : DESIGN-PROJEKTE-LN-1204.md et revue int15 (défauts 23–24 sur LnVersandSchirm.jsx, fichiers M12 : C5 n'y touche qu'avec arbitrage M3).
+
+## ~15:20Z — arbitrage M3 de la fusion reçu (travail/M3/ARBITRAGE-FUSION-M10-1204.md)
+Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur), A3 (T14 : 200310 retirée, T0-bis sur place dans 200000) et A2 (G1-bis : banc ③ CPU×4 sans relever 50 ms). Base de pose actuelle : prod 3e526ed356 (train15b). M10 fera UNE demande de pose à la fois, dès que la branche d'intégration de A1 est verte UTC+Berlin et relue par A15. Allumage de la clé T14 : décision de la propriétaire.
