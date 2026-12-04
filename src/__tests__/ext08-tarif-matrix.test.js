@@ -92,9 +92,12 @@ describe("EXT-08 · die drei Matrizen tragen das Feld und die Klasse", () => {
   });
   it("Projekt Soll/Preis/Ist : TarifFeld in .tarif-matrix, der Katalog-Platzhalter mit Komma", () => {
     expect(SOLLPREIS).not.toMatch(/type="number"/);
-    expect(SOLLPREIS).toMatch(/<div className="table-scroll tarif-matrix">/);
+    // M11 · PROJEKT-FORMAT-1204 (04.12, hotfix demandé par M3) : la grille SOLL n'est plus un <table> à défilement mais
+    // une colonne par fonction (.pj-sm, mesurée dans Chromium : projekt-format-1204-browser.test.js) ; sans prix du
+    // Katalog, plus de « — » en filigrane. Le reste tient : TarifFeld (3), le Katalog-Platzhalter avec Komma.
+    expect(SOLLPREIS).toMatch(/<div className="pj-sm" data-pj-soll="matrix">/);
     expect((SOLLPREIS.match(/<TarifFeld/g) || []).length).toBe(3);
-    expect(SOLLPREIS).toMatch(/placeholder=\{katalog\[c\] != null \? kommaText\(katalog\[c\]\) : "—"\}/);
+    expect(SOLLPREIS).toMatch(/placeholder=\{katalog\[c\] != null \? kommaText\(katalog\[c\]\) : ""\}/);
   });
 });
 

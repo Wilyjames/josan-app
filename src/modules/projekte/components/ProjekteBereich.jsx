@@ -838,7 +838,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec" key={"soll:" + projekt.id}>
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span><span className="sec-t" data-anker="projekte.soll">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
         <div className="sec-b">
-          <div className="fgrid no-print">
+          <div className="fgrid no-print pj-soll-felder">
             <label>{tt("Budget (€, vom Kunden)")}
               <ZahlFeld className="inp" geld min={0} defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.budget")}
                 onBlur={(e) => { if (!feldGeaendert("soll.budget", e)) return; const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
@@ -870,42 +870,37 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 onBlur={(e) => { if (!feldGeaendert("soll.bis", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
-          <div className="table-scroll tarif-matrix">
-            <table className="tbl"><thead><tr><th />{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
-              <tbody>
-                {/* 04.09.2026 : les largeurs NOMMÉES de la maison (R8) au lieu
-                    de trois « 68 px » recopiés — `w-menge` pour des heures,
-                    `w-betrag` pour un montant, en `ch` : le champ suit la
-                    taille du texte, il ne la contredit plus. */}
-                <tr><td className="b">{tt("Soll (h)")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
-                    defaultValue={(projekt.sollStunden || {})[c] ?? ""} placeholder="—"
-                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></td>))}</tr>
-                <tr><td className="b">{tt("Preis €/h")}</td>{CODES.map((c) => (
-                  <td key={c} className="r"><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
-                    defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : "—"}
-                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></td>))}</tr>
-                {/* n°109 : le IST est ÉDITABLE — le plan propose (filigrane),
-                    la réalité corrige ; champ vidé = retour à l'automatique. */}
-                <tr><td className="b" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} ✎</td>{CODES.map((c) => {
-                  const ueber = (projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c];
-                  const korr = (projekt.istKorrektur || {})[c];
-                  // 04.09.2026 : le rouge du dépassement et le fond doré d'une
-                  // valeur corrigée à la main étaient écrits en dur ICI — deux
-                  // couleurs que le mode sombre ne pouvait pas suivre. Elles
-                  // passent en classes (`.inp.ueber`, `.inp.korr`) ; le sens
-                  // reste exactement le même.
-                  return (
-                  <td key={c} className="r"><TarifFeld
-                    className={"inp cell w-menge" + (ueber ? " ueber" : "")
-                      + (korr != null && korr !== "" ? " korr" : "")}
-                    disabled={!darfProjekt}
-                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : "·"}
+          {/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (hotfix, « tableaux très mal formatés ») — la grille SOLL n'est plus un
+              <table> à défilement : une COLONNE par fonction (en-tête + Soll + Preis + Ist), toutes les cases de la même
+              largeur et de la même hauteur, l'en-tête centré au-dessus, les libellés de ligne sur UNE ligne. Sous 820 px
+              de place (conteneur, pas l'écran), chaque fonction devient une carte avec ses trois champs étiquetés.
+              Mise en forme seule : mêmes champs, mêmes valeurs, mêmes écritures (sollSetzen), mêmes classes de largeur
+              nommées (w-menge / w-betrag, que la feuille étire à la colonne). Feuille : styles/projektFormat.js. */}
+          <div className="pj-sm" data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
+            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} ✎</span></div>
+            {CODES.map((c) => {
+              // n°109 : le IST est ÉDITABLE — le plan propose (filigrane), la réalité corrige ; champ vidé = retour à
+              // l'automatique. Le rouge du dépassement et le fond d'une valeur corrigée : classes `.inp.ueber` / `.inp.korr`.
+              const ueber = (projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c];
+              const korr = (projekt.istKorrektur || {})[c];
+              return (
+                <div key={c} className="pj-sm-spalte" data-fn={c}>
+                  <span className="pj-sm-kopf">{c}</span>
+                  <label className="pj-sm-zelle" data-zeile="soll"><span className="pj-sm-mlbl">{tt("Soll (h)")}</span><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
+                    aria-label={`${c} · ${tt("Soll (h)")}`} defaultValue={(projekt.sollStunden || {})[c] ?? ""}
+                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></label>
+                  <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/h")}</span><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
+                    aria-label={`${c} · ${tt("Preis €/h")}`} defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : ""}
+                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></label>
+                  <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (h)")} ✎</span><TarifFeld
+                    className={"inp cell w-menge" + (ueber ? " ueber" : "") + (korr != null && korr !== "" ? " korr" : "")}
+                    disabled={!darfProjekt} aria-label={`${c} · ${tt("Ist (h)")}`}
+                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : ""}
                     title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")}
-                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></td>);
-                })}</tr>
-              </tbody></table>
-          </div>
+                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
+                </div>);
+            })}
+          </div></div>
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
               <input className="inp" disabled={!darfProjekt} onFocus={fokusMerken("soll.material")}
@@ -1145,7 +1140,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               </div>);
           })}
           </div>
-          <div className="hint">{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>
+          {!!projektNachtraege.length && <div className="hint">{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>}{/* M11 PROJEKT-FORMAT-1204 : sans Nachtrag, un seul état vide (« Noch keiner erfasst. ») */}
         </div>
       </section>
     </div>

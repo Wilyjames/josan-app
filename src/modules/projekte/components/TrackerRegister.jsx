@@ -34,9 +34,15 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
   const positionen = [...new Set(zeilen.map((z) => z.position))].sort();
   const mitBrutto = mwstSatz != null;
   const setF = (p) => setFilter((f) => ({ ...f, ...p }));
+  // M11 · PROJEKT-FORMAT-1204 (04.12, hotfix) : un registre VIDE ne montre plus deux en-têtes nus ni des filtres sans
+  // objet — l'écran garde son seul état vide (« Noch keiner erfasst. »). Mise en forme seule : styles/projektFormat.js
+  // (chiffres à droite, en-têtes qui se replient au lieu d'être coupés, filtres en barre d'outils AU-DESSUS du détail,
+  // cartes étiquetées (data-lbl) quand la place manque — conteneur, pas l'écran).
+  if (!zeilen.length) return null;
   return (
-    <div className="kf-item" data-tracker="register">
+    <div className="kf-item pj-reg" data-tracker="register">
       <b className="kf-item-t">{tt("Nachträge — Register")}</b>
+      <div className="pj-reg-teil"><div className="pj-reg-u">{tt("Übersicht je Los")}</div>
       <div className="tbl-wrap">
         <table className="tbl" data-tracker="uebersicht"><thead><tr>
           <th>{tt("Los")}</th><th>{tt("beantragt offen (Anz.)")}</th><th>{tt("genehmigt (Anz.)")}</th><th>{tt("abgelehnt (Anz.)")}</th>
@@ -44,13 +50,14 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
         </tr></thead><tbody>
           {uebersicht.map((g) => (
             <tr key={g.losId || "__ohne"} data-los={g.losId || "__ohne"}>
-              <td>{g.los}</td><td>{g.beantragtOffen}</td><td>{g.genehmigt}</td><td>{g.abgelehnt}</td>
-              <td>{eur(g.beantragtOffenNetto)}</td><td>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td>{eur(g.genehmigtBrutto)}</td>}
-              <td>{g.nachtraege} · {g.positionen}</td>
+              <td data-lbl={tt("Los")}>{g.los}</td><td data-lbl={tt("beantragt offen (Anz.)")}>{g.beantragtOffen}</td><td data-lbl={tt("genehmigt (Anz.)")}>{g.genehmigt}</td><td data-lbl={tt("abgelehnt (Anz.)")}>{g.abgelehnt}</td>
+              <td data-lbl={tt("Beantragt offen netto")}>{eur(g.beantragtOffenNetto)}</td><td data-lbl={tt("Genehmigt netto")}>{eur(g.genehmigtNetto)}</td>{mitBrutto && <td data-lbl={tt("Genehmigt brutto")}>{eur(g.genehmigtBrutto)}</td>}
+              <td data-lbl={tt("Nachträge · Positionen")}>{g.nachtraege} · {g.positionen}</td>
             </tr>))}
         </tbody></table>
-      </div>
-      <div className="kf-item-z no-print">
+      </div></div>
+      <div className="pj-reg-teil"><div className="pj-reg-u">{tt("Einzelne Positionen")}</div>
+      <div className="pj-reg-filter no-print" role="group" aria-label={tt("Filter")}>
         <label className="lbl">{tt("Los")}
           <JosanWahl className="inp" value={filter.losId} onChange={(e) => setF({ losId: e.target.value })}>
             <option value="">{tt("alle")}</option>
@@ -67,7 +74,7 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
             <option value="">{tt("alle")}</option>
             {positionen.map((p) => <option key={p} value={p}>{p}</option>)}
           </JosanWahl></label>
-        <label className="lbl"><input type="checkbox" checked={filter.stornierteZeigen} onChange={(e) => setF({ stornierteZeigen: e.target.checked })} /> {tt("stornierte zeigen")}</label>
+        <label className="lbl pj-reg-check"><input type="checkbox" checked={filter.stornierteZeigen} onChange={(e) => setF({ stornierteZeigen: e.target.checked })} /> {tt("stornierte zeigen")}</label>
       </div>
       <div className="tbl-wrap">
         <table className="tbl" data-tracker="zeilen"><thead><tr>
@@ -77,15 +84,15 @@ export default function TrackerRegister({ projekt, nachtraege = [], an = true })
         </tr></thead><tbody>
           {sichtbar.map((z) => (
             <tr key={z.schluessel} data-zeile={z.schluessel} data-wort={z.wort || "storniert"}>
-              <td><span className={"kf-chip " + z.farbe}>{z.los}</span></td>
-              <td>{z.nr}{z.nrKunde ? ` · ${z.nrKunde}` : ""}</td><td>{z.position}</td><td>{z.kurztext}</td><td>{z.preis == null ? "—" : eur(z.preis)}</td>
-              <td>{zahl(z.mengeBeantragt)}</td><td>{eur(z.betragBeantragt)}</td><td>{tag(z.beantragtAm)}</td>
-              <td title={appStatusWort(z.status)}>{z.wort ? tt(z.wort) : ""}{z.unter ? <span className="fns"> ({tt(z.unter)})</span> : null}</td>
-              <td className={z.mengeFehlt ? "rot" : undefined} data-menge-fehlt={z.mengeFehlt ? "1" : undefined}>{z.wirkung === "genehmigt" ? (z.mengeFehlt ? tt("fehlt") : zahl(z.mengeGenehmigt)) : ""}</td>
-              <td>{tag(z.genehmigtAm)}</td><td>{eur(z.betragGenehmigt)}</td>{mitBrutto && <td>{eur(z.brutto)}</td>}<td>{z.bemerkung}</td>
+              <td data-lbl={tt("Los")}><span className={"kf-chip " + z.farbe}>{z.los}</span></td>
+              <td data-lbl={tt("NT-Nr.")}>{z.nr}{z.nrKunde ? ` · ${z.nrKunde}` : ""}</td><td data-lbl={tt("Position")}>{z.position}</td><td data-lbl={tt("Kurztext")}>{z.kurztext}</td><td data-lbl={tt("Preis €")}>{z.preis == null ? "—" : eur(z.preis)}</td>
+              <td data-lbl={tt("Menge beantragt")}>{zahl(z.mengeBeantragt)}</td><td data-lbl={tt("Betrag beantragt netto")}>{eur(z.betragBeantragt)}</td><td data-lbl={tt("beantragt am")}>{tag(z.beantragtAm)}</td>
+              <td data-lbl={tt("Status")} title={appStatusWort(z.status)}>{z.wort ? tt(z.wort) : ""}{z.unter ? <span className="fns"> ({tt(z.unter)})</span> : null}</td>
+              <td data-lbl={tt("Menge genehmigt")} className={z.mengeFehlt ? "rot" : undefined} data-menge-fehlt={z.mengeFehlt ? "1" : undefined}>{z.wirkung === "genehmigt" ? (z.mengeFehlt ? tt("fehlt") : zahl(z.mengeGenehmigt)) : ""}</td>
+              <td data-lbl={tt("genehmigt am")}>{tag(z.genehmigtAm)}</td><td data-lbl={tt("Betrag genehmigt netto")}>{eur(z.betragGenehmigt)}</td>{mitBrutto && <td data-lbl={tt("Budget-Wirkung brutto")}>{eur(z.brutto)}</td>}<td data-lbl={tt("Bemerkung")}>{z.bemerkung}</td>
             </tr>))}
         </tbody></table>
-      </div>
+      </div></div>
       <div className="hint">{tt(TRACKER_HILFE)}</div>
     </div>
   );

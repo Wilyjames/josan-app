@@ -1,0 +1,169 @@
+// ============================================================
+//  M11 · PROJEKT-FORMAT-1204 (hotfix 04.12, « tableaux très très mal formatés ») — MESURÉ dans Chromium : le VRAI
+//  écran Projekte › détail d'un projet, sous la VRAIE feuille, données INVENTÉES (scène browser/projekt-format.jsx,
+//  jeu T51), aucun réseau. 390 et 1280 px, clair ET sombre.
+//   ① SOLL : les cases d'une même fonction ont les MÊMES bornes (gauche/droite) sur Soll, Preis et Ist ; l'en-tête est
+//      centré au-dessus ; toutes les cases à 44 px ; les libellés de ligne tiennent sur UNE ligne ; aucun « — » ni « · »
+//      en filigrane ; la ligne de champs (Budget … bis) a une seule hauteur ; à 390, une carte par fonction.
+//   ② NACHTRÄGE : le registre n'a aucun défilement horizontal, aucun en-tête coupé, les chiffres à droite ; les filtres
+//      sont au-dessus du détail ; un projet sans Nachtrag montre UN seul état vide, sans en-têtes nus.
+//   ③ aucun débordement horizontal de la page.
+//  Captures : M11_CAPTURES=<dossier> (sinon aucune image écrite).
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+
+const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
+const SEITE = "/src/modules/projekte/__tests__/browser/projekt-format.html";
+const JETZT = new Date("2026-12-04T11:00:00+01:00");
+const BILDER = process.env.M11_CAPTURES || "";
+let server, browser, basis;
+
+beforeAll(async () => {
+  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
+    server: { port: 0, host: "127.0.0.1", hmr: false } });
+  await server.listen();
+  basis = "http://127.0.0.1:" + server.httpServer.address().port;
+  browser = await chromium.launch();
+}, 120000);
+afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
+
+const TITEL = { "p-t51": "Maßnahme T51 (erfunden)", "p-leer": "Projekt ohne Nachträge (erfunden)" };
+
+async function szene(p, breite, dunkel, messen) {
+  const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
+  const fehler = [];
+  page.on("pageerror", (e) => fehler.push(String(e)));
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
+  await page.clock.setFixedTime(JETZT);
+  await page.goto(`${basis}${SEITE}?p=${p}&dark=${dunkel ? 1 : 0}`);
+  await page.waitForSelector("[data-pj-zentrale]", { timeout: 90000 });
+  await page.getByText(TITEL[p], { exact: false }).first().click();
+  await page.waitForSelector('[data-anker="projekte.soll"]', { timeout: 30000 });
+  await page.waitForTimeout(300);
+  const m = await page.evaluate(messen);
+  if (BILDER) {
+    const name = `m11-format-${p}-${breite}-${dunkel ? "dunkel" : "hell"}`;
+    for (const [teil, anker] of [["soll", "projekte.soll"], ["nachtraege", "projekte.nachtraege"]])
+      await page.locator(`[data-anker="${anker}"]`).locator("xpath=ancestor::section[1]").screenshot({ path: path.join(BILDER, `${name}-${teil}.png`) });
+  }
+  await page.close();
+  return { ...m, fehler };
+}
+
+const sollMessen = () => {
+  const r = (e) => e.getBoundingClientRect();
+  const spalten = [...document.querySelectorAll(".pj-sm .pj-sm-spalte[data-fn]")];
+  const zeilen = ["soll", "preis", "ist"];
+  const abw = [];
+  const hoehen = [];
+  let kopfMitte = 0;
+  for (const s of spalten) {
+    const boxen = zeilen.map((z) => r(s.querySelector(`[data-zeile=${z}] input`)));
+    for (const b of boxen) { abw.push(Math.abs(b.left - boxen[0].left), Math.abs(b.right - boxen[0].right)); hoehen.push(Math.round(b.height)); }
+    const k = r(s.querySelector(".pj-sm-kopf"));
+    kopfMitte = Math.max(kopfMitte, Math.abs((k.left + k.right) / 2 - (boxen[0].left + boxen[0].right) / 2));
+  }
+  const legende = document.querySelector(".pj-sm-legende");
+  const sichtbar = legende && getComputedStyle(legende).display !== "none";
+  const lblZeilen = sichtbar ? [...legende.querySelectorAll(".pj-sm-lbl")].map((l) => { const rg = document.createRange(); rg.selectNodeContents(l); return new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size; }) : [];
+  // la ligne d'une fonction (desktop) : les trois cases d'une RANGÉE ont le même haut d'une fonction à l'autre
+  const rangHaut = zeilen.map((z) => new Set(spalten.map((s) => Math.round(r(s.querySelector(`[data-zeile=${z}] input`)).top))).size);
+  const platzhalter = [...document.querySelectorAll(".pj-sm input")].map((i) => i.placeholder).filter((x) => x === "—" || x === "·");
+  const felder = [...document.querySelectorAll(".pj-soll-felder .inp, .pj-soll-felder .datum-feld")].filter((e) => !e.closest(".datum-feld") || e.classList.contains("datum-feld")).map((e) => Math.round(r(e).height));
+  const pjsm = document.querySelector(".pj-sm");
+  const sec = document.querySelector('[data-anker="projekte.soll"]').closest("section");
+  return {
+    spalten: spalten.length, abw: Math.max(0, ...abw), hoehen: [...new Set(hoehen)], kopfMitte, lblZeilen, rangHaut, platzhalter,
+    felder: [...new Set(felder)], legende: sichtbar,
+    ueberlauf: Math.max(pjsm.scrollWidth - pjsm.clientWidth, sec.scrollWidth - sec.clientWidth),
+    seite: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  };
+};
+
+const ntMessen = () => {
+  const sec = document.querySelector('[data-anker="projekte.nachtraege"]').closest("section");
+  const reg = sec.querySelector("[data-tracker=register]");
+  const breit = (e) => e.scrollWidth - e.clientWidth;
+  const res = { reg: !!reg, hints: [...sec.querySelectorAll(".hint")].map((h) => h.textContent.trim().slice(0, 40)),
+    nackteKoepfe: [...sec.querySelectorAll("table")].filter((t) => t.querySelector("thead") && !t.querySelector("tbody tr")).length,
+    seite: document.documentElement.scrollWidth - document.documentElement.clientWidth, ueberlauf: breit(sec) };
+  if (!reg) return res;
+  res.wraps = Math.max(...[...reg.querySelectorAll(".tbl-wrap")].map(breit));
+  const sichtbarTh = [...reg.querySelectorAll("thead th")].filter((t) => t.getBoundingClientRect().width > 0);
+  res.gekappt = sichtbarTh.filter((t) => t.scrollWidth > t.clientWidth + 1).map((t) => t.textContent);
+  const ue = reg.querySelector("[data-tracker=uebersicht]");
+  const ueTabelle = getComputedStyle(ue.querySelector("thead")).display !== "none";
+  res.ueRechts = ueTabelle ? [...ue.querySelectorAll("tbody td:not(:first-child)")].every((td) => getComputedStyle(td).textAlign === "right") : null;
+  const zt = reg.querySelector("[data-tracker=zeilen]");
+  res.zeilenTabelle = getComputedStyle(zt.querySelector("thead")).display !== "none";
+  res.zeilenRechts = res.zeilenTabelle ? [5, 6, 7, 10, 12].every((n) => [...zt.querySelectorAll(`tbody td:nth-child(${n})`)].every((td) => getComputedStyle(td).textAlign === "right")) : null;
+  res.karteEtikett = !res.zeilenTabelle ? getComputedStyle(zt.querySelector("tbody td:nth-child(2)"), "::before").content : null;
+  const filter = reg.querySelector(".pj-reg-filter").getBoundingClientRect(), detail = zt.getBoundingClientRect(), ueb = ue.getBoundingClientRect();
+  res.filterOrt = filter.top > ueb.bottom && filter.bottom <= detail.top + 1;
+  res.filterHoehen = [...new Set([...reg.querySelectorAll(".pj-reg-filter .inp")].map((e) => Math.round(e.getBoundingClientRect().height)))];
+  return res;
+};
+
+for (const dunkel of [false, true]) {
+  const th = dunkel ? "sombre" : "clair";
+  describe(`① SOLL (${th})`, () => {
+    it("1280 : colonnes alignées entre Soll / Preis / Ist, en-tête centré, 44 px, libellés sur une ligne, pas de défilement", async () => {
+      const m = await szene("p-t51", 1280, dunkel, sollMessen);
+      expect(m.fehler).toEqual([]);
+      expect(m.spalten).toBeGreaterThanOrEqual(10);
+      expect(m.legende, "1280 : la grille en colonnes, avec sa légende").toBe(true);
+      expect(m.abw, "bornes gauche/droite des cases d'une fonction identiques sur les 3 lignes").toBeLessThanOrEqual(0.5);
+      expect(m.rangHaut, "chaque ligne (Soll, Preis, Ist) au même haut d'une fonction à l'autre").toEqual([1, 1, 1]);
+      expect(m.kopfMitte, "en-tête centré au-dessus de sa colonne").toBeLessThanOrEqual(1);
+      expect(m.hoehen).toEqual([44]);
+      expect(m.lblZeilen, "« Soll (h) », « Preis €/h », « Ist (h) ✎ » sur une ligne").toEqual([1, 1, 1]);
+      expect(m.platzhalter, "aucun « — » ni « · » en filigrane").toEqual([]);
+      expect(m.felder, "Budget, Personal, Anforderungen, von, bis : une seule hauteur").toEqual([44]);
+      expect(m.ueberlauf, "aucun défilement horizontal dans le bloc").toBeLessThanOrEqual(0);
+      expect(m.seite).toBeLessThanOrEqual(0);
+    }, 120000);
+    it("390 : une carte par fonction, ses trois cases alignées, aucun débordement", async () => {
+      const m = await szene("p-t51", 390, dunkel, sollMessen);
+      expect(m.fehler).toEqual([]);
+      expect(m.legende, "390 : la légende cède la place aux étiquettes des cartes").toBe(false);
+      expect(m.abw).toBeLessThanOrEqual(0.5);
+      expect(m.hoehen).toEqual([44]);
+      expect(m.platzhalter).toEqual([]);
+      expect(m.felder).toEqual([44]);
+      expect(m.ueberlauf).toBeLessThanOrEqual(0);
+      expect(m.seite).toBeLessThanOrEqual(0);
+    }, 120000);
+  });
+
+  describe(`② NACHTRÄGE (${th})`, () => {
+    for (const breite of [1280, 390]) {
+      it(`${breite} : registre sans défilement horizontal ni en-tête coupé, chiffres à droite, filtres au-dessus du détail`, async () => {
+        const m = await szene("p-t51", breite, dunkel, ntMessen);
+        expect(m.fehler).toEqual([]);
+        expect(m.reg).toBe(true);
+        expect(m.wraps, "aucun défilement horizontal dans le registre").toBeLessThanOrEqual(0);
+        expect(m.gekappt, "aucun en-tête coupé").toEqual([]);
+        expect(m.nackteKoepfe, "aucune table réduite à son en-tête").toBe(0);
+        if (breite === 1280) expect(m.ueRechts, "Übersicht je Los : chiffres à droite").toBe(true);
+        if (m.zeilenTabelle) expect(m.zeilenRechts, "détail : chiffres à droite").toBe(true);
+        else expect(m.karteEtikett, "détail en cartes : chaque valeur porte son étiquette").toBe('"NT-Nr."');
+        expect(m.filterOrt, "les filtres entre la synthèse et le détail, collés au détail").toBe(true);
+        expect(m.filterHoehen).toEqual([44]);
+        expect(m.ueberlauf).toBeLessThanOrEqual(0);
+        expect(m.seite).toBeLessThanOrEqual(0);
+      }, 120000);
+    }
+    it("projet sans Nachtrag : UN seul état vide, pas de registre, pas d'en-têtes nus", async () => {
+      const m = await szene("p-leer", 1280, dunkel, ntMessen);
+      expect(m.fehler).toEqual([]);
+      expect(m.reg).toBe(false);
+      expect(m.nackteKoepfe).toBe(0);
+      expect(m.hints).toEqual(["Noch keiner erfasst."]);
+    }, 120000);
+  });
+}
