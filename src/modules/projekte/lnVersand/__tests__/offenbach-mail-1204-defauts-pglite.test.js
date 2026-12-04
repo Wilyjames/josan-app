@@ -89,6 +89,19 @@ describe("D-C3-6 · Standardnachricht : {Baustelle} vide pour les projets tels q
   });
 });
 
+describe("D-C3-10 · aucun envoi n'entre au Verlauf de l'app (journal event_log / state:eventlog)", () => {
+  it("spec OF-2 « Trace : Verlauf « LN per E-Mail versendet » (date, destinataires comptés, message-id) » : un envoi réussi laisse une entrée au Verlauf", async () => {
+    const zaehlen = async () => ({
+      tabelle: (await w.q("select count(*)::int n from public.event_log where tabelle like 'ln_mail%' or typ ilike '%mail%'"))[0].n,
+      kv: (await w.q("select count(*)::int n from public.app_state where key like 'state:eventlog%' and value::text ilike '%E-Mail%'"))[0].n });
+    const vorher = await zaehlen();
+    expect(await w.ruf("senden", { projekt_key: PF.id, tag: W51 })).toMatchObject({ ok: true });
+    expect((await w.versand())[0]).toMatchObject({ status: "gesendet" });   // le journal propre à ln-mail existe (onglet Verlauf du LN-Versand)
+    const nachher = await zaehlen();
+    expect(nachher.tabelle + nachher.kv).toBeGreaterThan(vorher.tabelle + vorher.kv);   // aujourd'hui : rien — ln-mail n'écrit jamais au Verlauf de l'app
+  });
+});
+
 describe("D-C3-7 · Testmail : une panne PASSAGÈRE de Microsoft (503) rétrograde une adresse « ok » en « Nicht freigegeben »", () => {
   it("après un 503, l'adresse déjà validée reste utilisable (l'état « abgelehnt » est réservé au refus de Microsoft)", async () => {
     w.graph.senden["z1@example.com"] = [503];
