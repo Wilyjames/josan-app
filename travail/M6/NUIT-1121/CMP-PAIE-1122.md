@@ -1254,3 +1254,8 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Prod 07:02–07:10Z : carte 0702 (1351 clés, md5 3f0386d402a6) INCHANGÉE ; cmp 9686091ea6→ et 701a6532d5→8c3f05175b IDENTIQUE ; 0 ligne d'erreur.
 - Edge ln-mail redéployée 07:10Z staging puis prod (kern.js importe lnMailRegeln.js) ; tick 07:11Z → ok:true dans les deux mondes.
 - Base prod actuelle : 8c3f05175b.
+
+## Train8 — m3/train8-1204 @3198250acc (= 8c3f05175b + m9/rouges-base-1204 @082ae4ae8c + m13/rouges-1203 @cd16ac9ce6) — M3
+- Uniquement des bancs et fixtures (netz-p4-paie-luecken, schicht-kacheln-390, drehbuch *.kontrolle.json). Aucun fichier de src exécuté en prod, aucune migration → pas de pose front ni de cmp nécessaires ; branche = nouvelle base des trains.
+- Bancs touchés : 7/7 fichiers verts en Berlin ; en UTC, seul p72-d1-20 refuse de tourner (exige TZ=Europe/Berlin par construction, pas un rouge).
+- Interrupteurs : revue des 33 clés éteintes/absentes en prod (3 relecteurs, lecture seule) → aucune à allumer sans décision de la propriétaire ; tableau remis à la propriétaire 07:20Z. Rien changé.
