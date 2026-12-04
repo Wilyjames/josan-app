@@ -604,19 +604,6 @@ export function hakenTageZurueck(week, bi, key, zeitraum, lnState) {
   return [...tage].filter((d) => !gedeckt.has(d)).sort((a, b) => a - b);
 }
 
-/** M10-B2 (04.12) — LES JOURS QU'UNE ACCEPTATION COCHE (akzeptieren, alsErhalten) :
- *  chaque jour zählend du Zeitraum ET le jour de la clé, comme `hakenTageZurueck`
- *  les retire. Un Zeitraum qui ne touche aucun jour du Kasten rend [] (l'appelant
- *  retombe alors sur le seul jour de la carte, comme hier). */
-export function hakenTageAkzeptanz(week, bi, key, zeitraum) {
-  if (!zeitraum || !zeitraum.von || !zeitraum.bis) return [];
-  const tage = new Set(tageImZeitraum(week, bi, zeitraum.von, zeitraum.bis));
-  if (!tage.size) return [];
-  const eigen = Number(String(key || "").split("|")[2]);
-  if (Number.isInteger(eigen) && eigen >= 0 && eigen < 7) tage.add(eigen);
-  return [...tage].sort((a, b) => a - b);
-}
-
 export function tageImZeitraum(week, bi, vonIso, bisIso) {
   if (!week || !week.blocks || !week.blocks[bi] || !vonIso || !bisIso) return [];
   const lo = vonIso <= bisIso ? vonIso : bisIso;
@@ -1139,4 +1126,17 @@ function neuesteZuerst(recs) {
   return (Array.isArray(recs) ? recs : []).map((r, i) => [r, i])
     .sort(([a, i], [b, j]) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")) || i - j)
     .map(([r]) => r);
+}
+
+/** M10-B2 (04.12) — LES JOURS QU'UNE ACCEPTATION COCHE (akzeptieren, alsErhalten) :
+ *  chaque jour zählend du Zeitraum ET le jour de la clé, comme `hakenTageZurueck`
+ *  les retire. Un Zeitraum qui ne touche aucun jour du Kasten rend [] (l'appelant
+ *  retombe alors sur le seul jour de la carte, comme hier). */
+export function hakenTageAkzeptanz(week, bi, key, zeitraum) {
+  if (!zeitraum || !zeitraum.von || !zeitraum.bis) return [];
+  const tage = new Set(tageImZeitraum(week, bi, zeitraum.von, zeitraum.bis));
+  if (!tage.size) return [];
+  const eigen = Number(String(key || "").split("|")[2]);
+  if (Number.isInteger(eigen) && eigen >= 0 && eigen < 7) tage.add(eigen);
+  return [...tage].sort((a, b) => a - b);
 }

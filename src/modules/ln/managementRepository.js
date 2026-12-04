@@ -41,15 +41,6 @@ export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → 
 // (`tankbelegDateiLoeschen`, le seed de démo). Il ne lui appartient pas : toute
 // écriture passe par la file de CETTE clé, jamais par celle du LN (voir plus bas).
 const FUELREQ_KEY_LN = "state:fuelreq";
-// M10-B2 (04.12) — le retour d'une pièce de Tankbeleg (tankbelegDateiWiederherstellen) : dateiId, et les listes qu'elle
-// avait quittées (`dateien` en tête, ses Teile notés au billet) ; un Beleg ancien sans `dateien` reste sans `dateien`.
-function zurueckHaengen(b, korb) {
-  const f = korb.fileId;
-  const teile = Array.isArray(korb.teile) ? korb.teile : [];
-  return { ...b, dateiId: f, dateiGeloescht: false, dateiPapierkorb: null,
-    ...(Array.isArray(b.dateien) ? { dateien: [f, ...b.dateien.filter((x) => x !== f)] } : {}),
-    ...(teile.length && Array.isArray(b.teile) ? { teile: b.teile.map((t, i) => (t && teile.includes(i) && Array.isArray(t.dateien) && !t.dateien.includes(f) ? { ...t, dateien: [f, ...t.dateien] } : t)) } : {}) };
-}
 export const TANKBELEG_ZUORDNUNG_QK = ["ln", "tankbelegzuordnung"];
 export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
 const EVENTLOG_MAX = 500;                           // borne de rétention KV
@@ -1082,13 +1073,7 @@ const _lnManagementRepositoryRoh = {
     const entnehmen = (b) => {
       const fileId = dateiId || b.dateiId || null;
       const schon = b.dateiPapierkorb && b.dateiPapierkorb.fileId ? b.dateiPapierkorb : null;
-      // M10-B2 (04.12) : la pièce quitte aussi `dateien` et `teile[].dateien` (lus par le Leitstand et la file Lexoffice) ;
-      // le billet de corbeille note ses Teile pour le retour.
-      const ohne = (l) => (Array.isArray(l) ? l.filter((x) => x !== fileId) : l);
-      const inTeilen = fileId && Array.isArray(b.teile) ? b.teile.map((t, i) => (t && Array.isArray(t.dateien) && t.dateien.includes(fileId) ? i : -1)).filter((i) => i >= 0) : [];
-      return { ...b, dateiId: null, dateiGeloescht: true,
-        ...(fileId && Array.isArray(b.dateien) ? { dateien: ohne(b.dateien) } : {}),
-        ...(inTeilen.length ? { teile: b.teile.map((t) => (t && Array.isArray(t.dateien) ? { ...t, dateien: ohne(t.dateien) } : t)) } : {}),
+      const ohne = (l) => (Array.isArray(l) ? l.filter((x) => x !== fileId) : l), inTeilen = fileId && Array.isArray(b.teile) ? b.teile.map((t, i) => (t && Array.isArray(t.dateien) && t.dateien.includes(fileId) ? i : -1)).filter((i) => i >= 0) : []; return { ...b, dateiId: null, dateiGeloescht: true, ...(fileId && Array.isArray(b.dateien) ? { dateien: ohne(b.dateien) } : {}), ...(inTeilen.length ? { teile: b.teile.map((t) => (t && Array.isArray(t.dateien) ? { ...t, dateien: ohne(t.dateien) } : t)) } : {}),   // M10-B2 (04.12) : la pièce quitte aussi dateien et teile[].dateien (Leitstand, file Lexoffice) ; le billet note ses Teile
         ...(schon || !fileId ? {} : { dateiPapierkorb: { fileId, fname: b.dateiName || b.fname || "",
           von: akteur || "LN-Management", ts: jetzt, grund: sauber(grund) || null, ...(inTeilen.length ? { teile: inTeilen } : {}) } }) };
     };
@@ -1701,4 +1686,14 @@ export async function lnArtSetzen({ tag, bi, art, akteur = "", rolle = null }) {
   await sSet(LN_KEY, { ...ln0, [key]: rec });
   await logEreignis({ aktion: "ln_art_gewaehlt", akteur, ref: key, details: { art, vorher: (alt && alt.art) || null } });
   return { ln: { ...ln0, [key]: rec }, rec };
+}
+
+// M10-B2 (04.12) — le retour d'une pièce de Tankbeleg (tankbelegDateiWiederherstellen) : dateiId, et les listes qu'elle
+// avait quittées (`dateien` en tête, ses Teile notés au billet) ; un Beleg ancien sans `dateien` reste sans `dateien`.
+function zurueckHaengen(b, korb) {
+  const f = korb.fileId;
+  const teile = Array.isArray(korb.teile) ? korb.teile : [];
+  return { ...b, dateiId: f, dateiGeloescht: false, dateiPapierkorb: null,
+    ...(Array.isArray(b.dateien) ? { dateien: [f, ...b.dateien.filter((x) => x !== f)] } : {}),
+    ...(teile.length && Array.isArray(b.teile) ? { teile: b.teile.map((t, i) => (t && teile.includes(i) && Array.isArray(t.dateien) && !t.dateien.includes(f) ? { ...t, dateien: [f, ...t.dateien] } : t)) } : {}) };
 }
