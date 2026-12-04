@@ -71,3 +71,9 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 ## 04.12 — tranche UTC 9/12
 - @1379d22798 : sim5-verlauf ligne 214, p90 ④ forme B6bis-2, WORTLAUT-ABDECKUNG recalculé, TZ ×5.
 - ARRÊT paie (n°6) signalé à M3 : t40-regel-graph-rein, cause 1e415d5a45 (urlaubMonatZu → import() abschluss/repository, sperrLesung, queryClient), non touché.
+
+## 04.12 — tranche UTC 10/12 + train6
+- Corrigés : ln-drehen-buehne 0099b4fde5, p077-1 1c3bac1f4c, r25-dichtigkeit 892bcd3609, entete-modell-1123 3046f2abcc, pastille-cliquable f48b803ef2.
+- train6 (701a6532d5) fusionné en avance rapide ; 15 bancs touchés rejoués seuls : tous verts UTC et Berlin (t40 ×2, p099 ×7, a2-ma-06-07, hf2b, schirm-schalter-recht, pastille, ln-drehen-buehne, audit-knopf).
+- Repli treeshake:false de _buehne.js retiré (inutile sans le cycle) : 1e33487e2c, ln-drehen-buehne 4/4 UTC et Berlin.
+- En cours : tranche UTC 11.
