@@ -25,6 +25,6 @@ describe("④ AUS à l'octet", () => {
     expect(h).toContain('data-cockpit="stufe3-vorschlag"');
     expect(h).toContain('data-stufe3-geste="laden"');
     expect(h).not.toContain('data-stufe3="vorschlag"');
-    expect(h.replace(/<div style="[^"]*" data-cockpit="stufe3-vorschlag">.*?Vorschlag laden<\/button><\/div>/, "")).toHaveLength(BASIS.laenge.leitung_cockpit);
+    expect(h.replace(/<div class="pa2" style="[^"]*" data-cockpit="stufe3-vorschlag">.*?Vorschlag laden<\/button><\/div><\/div>/, "")).toHaveLength(BASIS.laenge.leitung_cockpit);
   });
 });

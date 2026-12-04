@@ -17,22 +17,24 @@ import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimu
 import { stufe3Repository, stufe3Fehler, vorschlagSicht, vorschlagLesbar, vorschlagEntwurf, gleicheListe, grundGueltig, weitere,
   STUFE3_TEXT as T, VORSCHLAG_GRUND_MAX } from "../stufe3Vorschlag.js";
 
+// Présentation (porte visuelle 04.12) : les classes du Planungsassistant (pa2, pa2-btn, pa2-block, pa2-liste, pa2-zeile,
+// pa2-hinweis), deux graisses par carte (--fw-text, --fw-stark), jetons --t-* / --sp-*, aucune icône isolée.
 const S = Object.freeze({
-  karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
-    border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
+  karte: { margin: 0, fontWeight: "var(--fw-text)", fontSize: "var(--t-text)", overflowWrap: "anywhere" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
-  h4: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: 800, color: "var(--tinte)" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
-  liste: { margin: 0, padding: 0, listStyle: "none", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
-  li: { fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45, minWidth: 0 },
+  h: { margin: 0, flex: "1 1 220px", fontSize: "var(--t-kopf)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: 1.3 },
+  h4: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-stark)", color: "var(--tinte)" },
+  satz: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: 1.35 },
+  text: { margin: 0, fontSize: "var(--t-text)", color: "var(--tinte)", lineHeight: 1.5 },
+  liste: { margin: 0, padding: 0, listStyle: "none" },
+  zeile: { justifyContent: "space-between", fontSize: "var(--t-text)", color: "var(--tinte)" },
+  was: { flex: "1 1 16ch", minWidth: 0, lineHeight: 1.45 },
+  wert: { flex: "0 0 auto", color: "var(--tx-muted)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
+  grund: { flex: "1 1 100%", color: "var(--tx-muted)", fontSize: "var(--t-klein)" },
   reihe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", minWidth: 0 },
-  feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, fontSize: "var(--fs-sm)", fontWeight: 700, color: "var(--tinte)" },
-  eingabe: { minHeight: "var(--tap)", width: "100%", minWidth: 0, boxSizing: "border-box", font: "inherit", fontWeight: 400, padding: "var(--sp-2)",
-    color: "var(--tinte)", background: "var(--flaeche)", border: "1px solid var(--linie)", borderRadius: "var(--r1)" },
-  knopf: { minHeight: "var(--tap)" },
-  muted: { color: "var(--tx-muted)" },
+  feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, maxWidth: "40rem", fontSize: "var(--t-klein)", fontWeight: "var(--fw-stark)", color: "var(--tinte)" },
+  eingabe: { minHeight: "var(--tap)", width: "100%", minWidth: 0, boxSizing: "border-box", font: "inherit", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)",
+    padding: "0 var(--sp-3)", color: "var(--tinte)", background: "var(--flaeche)", border: "var(--bd)", borderRadius: "var(--r-s)" },
 });
 const mitStand = (kurz, verlauf) => (verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz);
 
@@ -126,82 +128,93 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
     if (steuer.current.lebt) setMeldung({ fehler: false, text: `${tt(T.zurueck_ok)} ${r && r.version != null ? r.version : ""}.` });
   };
 
+  const zeilen = (liste, art) => liste.map((z, n) => (
+    <li key={`${z.key}|${n}`} className="pa2-zeile" style={S.zeile} data-stufe3-zeile={art} data-grund={art === "bleibt" ? z.art : undefined}>
+      <span style={S.was}>{z.text}: </span>
+      <span style={S.wert}>{tt("Stufe")} {art === "hoch" ? `${z.von} → 3` : z.stufe}</span>
+      {art === "bleibt" ? <span style={S.grund}> — {tt(z.grund)}</span> : null}
+    </li>));
   return (
-    <div style={S.karte} data-cockpit="stufe3-vorschlag">
+    <div className="pa2" style={S.karte} data-cockpit="stufe3-vorschlag">
       <div style={S.kopf}>
-        <h3 style={S.h}>⏫ {tt(T.titel)}</h3>
-        {antwort ? <button type="button" className="tb-knopf" style={S.knopf} data-stufe3-geste="zu" onClick={zu}>{tt(T.zu)}</button> : null}
+        <h3 style={S.h}>{tt(T.titel)}</h3>
+        {antwort ? <button type="button" className="pa2-btn" data-stufe3-geste="zu" onClick={zu}>{tt(T.zu)}</button> : null}
       </div>
-      <p style={S.text}>{tt(T.was)}</p>
+      <p className="pa2-hinweis" style={S.text}>{tt(T.was)}</p>
       {!antwort ? (
-        <button type="button" className="tb-knopf-prim" style={{ ...S.knopf, justifySelf: "start" }} disabled={laeuft} data-stufe3-geste="laden" onClick={laden}>{tt(T.laden)}</button>
+        <div style={S.reihe}>
+          <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft} data-stufe3-geste="laden" onClick={laden}>{tt(T.laden)}</button>
+        </div>
       ) : !lesbar ? (
         <>
-          <p className="tb-hinweis" role="status" data-stufe3-nicht-gelesen="">{tt(T.titel)}: {tt(T.nicht_gelesen)} — {tt(antwort.fehler || T.gelesen_nicht)}</p>
-          <button type="button" className="tb-knopf" style={{ ...S.knopf, justifySelf: "start" }} disabled={laeuft} data-stufe3-geste="laden" onClick={laden}>{tt(T.neu_laden)}</button>
+          <p className="pa2-hinweis" role="status" data-stufe3-nicht-gelesen="">{tt(T.titel)}: {tt(T.nicht_gelesen)} — {tt(antwort.fehler || T.gelesen_nicht)}</p>
+          <div style={S.reihe}>
+            <button type="button" className="pa2-btn" disabled={laeuft} data-stufe3-geste="laden" onClick={laden}>{tt(T.neu_laden)}</button>
+          </div>
         </>
       ) : (
-        <div style={{ display: "grid", gap: "var(--sp-3)", minWidth: 0 }} data-stufe3="vorschlag">
+        <div className="pa2-block" data-stufe3="vorschlag">
           <p style={S.satz} data-stufe3-satz="">{tt(sicht.satz)}</p>
-          <p className="tb-hinweis" style={S.muted} data-stufe3-zaehlung="">{sicht.zaehlung}</p>
-          {!sicht.paieJeSchritt ? <p className="tb-hinweis" style={S.muted} data-stufe3-hinweis="paie">{tt(T.paie_aus)}</p> : null}
-          {sicht.grundUnter3 ? <p className="tb-hinweis" style={S.muted} data-stufe3-hinweis="grund">{tt(T.grundeinstellung)}</p> : null}
+          <p className="pa2-hinweis" data-stufe3-zaehlung="">{sicht.zaehlung}</p>
+          {!sicht.paieJeSchritt ? <p className="pa2-hinweis" data-stufe3-hinweis="paie">{tt(T.paie_aus)}</p> : null}
+          {sicht.grundUnter3 ? <p className="pa2-hinweis" data-stufe3-hinweis="grund">{tt(T.grundeinstellung)}</p> : null}
           {sicht.hoch.length ? (
-            <div style={{ display: "grid", gap: "var(--sp-1)", minWidth: 0 }}>
+            <div className="pa2-block">
               <h4 style={S.h4}>{tt("Steigt auf Stufe 3")}</h4>
-              <ul style={S.liste} data-stufe3="hoch">
-                {sicht.hoch.map((z) => <li key={z.key} style={S.li} data-stufe3-zeile="hoch">{z.text}: {tt("Stufe")} {z.von} → 3</li>)}
-              </ul>
-              {sicht.hochWeitere ? <p className="tb-hinweis" style={S.muted}>{tt(weitere(sicht.hochWeitere))}</p> : null}
+              <ul className="pa2-liste" style={S.liste} data-stufe3="hoch">{zeilen(sicht.hoch, "hoch")}</ul>
+              {sicht.hochWeitere ? <p className="pa2-hinweis">{tt(weitere(sicht.hochWeitere))}</p> : null}
             </div>
           ) : null}
           {sicht.bleibt.length ? (
-            <div style={{ display: "grid", gap: "var(--sp-1)", minWidth: 0 }}>
+            <div className="pa2-block">
               <h4 style={S.h4}>{tt("Bleibt, wie es ist")}</h4>
-              <ul style={S.liste} data-stufe3="bleibt">
-                {sicht.bleibt.map((z, i) => <li key={`${z.key}|${i}`} style={S.li} data-stufe3-zeile="bleibt" data-grund={z.art}>{z.text}: {tt("Stufe")} {z.stufe} — {tt(z.grund)}</li>)}
-              </ul>
-              {sicht.bleibtWeitere ? <p className="tb-hinweis" style={S.muted}>{tt(weitere(sicht.bleibtWeitere))}</p> : null}
+              <ul className="pa2-liste" style={S.liste} data-stufe3="bleibt">{zeilen(sicht.bleibt, "bleibt")}</ul>
+              {sicht.bleibtWeitere ? <p className="pa2-hinweis">{tt(weitere(sicht.bleibtWeitere))}</p> : null}
             </div>
           ) : null}
           {sicht.anzahl || sicht.zurueck ? (
-            <label style={S.feld}>{tt(T.grund)}
-              <input type="text" style={S.eingabe} value={grund} maxLength={VORSCHLAG_GRUND_MAX} disabled={laeuft} data-stufe3="grund"
-                onChange={(e) => setGrund(e.target.value)} />
-            </label>
+            <div className="pa2-block">
+              <label style={S.feld}>{tt(T.grund)}
+                <input type="text" style={S.eingabe} value={grund} maxLength={VORSCHLAG_GRUND_MAX} disabled={laeuft} data-stufe3="grund"
+                  onChange={(e) => setGrund(e.target.value)} />
+              </label>
+            </div>
           ) : null}
           {sicht.anzahl ? (
             <div style={S.reihe}>
               {rechnet
-                ? <button type="button" className="tb-knopf" style={S.knopf} data-stufe3-geste="abbrechen" onClick={abbrechen}>{tt(T.abbrechen)}</button>
-                : <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined}
+                ? <button type="button" className="pa2-btn" data-stufe3-geste="abbrechen" onClick={abbrechen}>{tt(T.abbrechen)}</button>
+                : <button type="button" className="pa2-btn" disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined}
                     data-stufe3-geste="simulieren" onClick={simulierenKlick}>{tt(T.simulieren)}</button>}
-              <button type="button" className="tb-knopf-prim" style={S.knopf} disabled={laeuft || !simAktuell || !grundOk}
+              <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !simAktuell || !grundOk}
                 title={!simAktuell ? tt(T.erst_simulieren) : !grundOk ? tt(T.grund_fehlt) : undefined} data-stufe3-geste="uebernehmen" onClick={uebernehmen}>{tt(T.uebernehmen)}</button>
             </div>
           ) : null}
-          {rechnet ? <p className="tb-hinweis" role="status" data-stufe3-rechnet="">{tt(T.rechnet)}</p> : null}
+          {rechnet ? <p className="pa2-hinweis" role="status" data-stufe3-rechnet="">{tt(T.rechnet)}</p> : null}
           {sim && simAktuell ? (
-            <ul style={S.liste} data-stufe3="simulation">
-              {sim.zeilen.map((z) => <li key={z.text} style={S.li}>{tt(z.text)}: {String(z.alt)} → {String(z.neu)}</li>)}
-            </ul>
+            <div className="pa2-block">
+              <h4 style={S.h4}>{tt(T.simuliert_titel)}</h4>
+              <ul className="pa2-liste" style={S.liste} data-stufe3="simulation">
+                {sim.zeilen.map((z) => <li key={z.text} className="pa2-zeile" style={S.zeile}><span style={S.was}>{tt(z.text)}: </span><span style={S.wert}>{String(z.alt)} → {String(z.neu)}</span></li>)}
+              </ul>
+            </div>
           ) : null}
           {sicht.zurueck ? (
             <div style={S.reihe}>
               {!frage
-                ? <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined}
+                ? <button type="button" className="pa2-btn" disabled={laeuft || !grundOk} title={!grundOk ? tt(T.grund_fehlt) : undefined}
                     data-stufe3-geste="zurueck" onClick={() => setFrage(true)}>{tt(T.zuruecksetzen)} ({tt("Version")} {sicht.zurueck.von} → {sicht.zurueck.version})</button>
                 : <>
                     <span style={S.text} role="status">{tt(T.zurueck_frage)}</span>
-                    <button type="button" className="tb-knopf-prim" style={S.knopf} disabled={laeuft || !grundOk} data-stufe3-geste="zurueck-ja" onClick={zurueck}>{tt("Ja, zurücksetzen")}</button>
-                    <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft} data-stufe3-geste="zurueck-nein" onClick={() => setFrage(false)}>{tt("Nein")}</button>
+                    <button type="button" className="pa2-btn pa2-btn-stark" disabled={laeuft || !grundOk} data-stufe3-geste="zurueck-ja" onClick={zurueck}>{tt("Ja, zurücksetzen")}</button>
+                    <button type="button" className="pa2-btn" disabled={laeuft} data-stufe3-geste="zurueck-nein" onClick={() => setFrage(false)}>{tt("Nein")}</button>
                   </>}
             </div>
           ) : null}
-          <p className="tb-hinweis" style={S.muted}>{tt(T.jumeau)}</p>
+          <p className="pa2-hinweis">{tt(T.jumeau)}</p>
         </div>
       )}
-      {meldung ? <p className="tb-hinweis" role="status" data-stufe3-meldung={meldung.fehler ? "fehler" : "ok"}>{tt(meldung.text)}</p> : null}
+      {meldung ? <p className="pa2-hinweis" role="status" data-stufe3-meldung={meldung.fehler ? "fehler" : "ok"}>{tt(meldung.text)}</p> : null}
     </div>
   );
 }

@@ -50,6 +50,7 @@ export const STUFE3_TEXT = Object.freeze({
   rechnet: "Die letzten vier Wochen werden nachgespielt …",
   abgebrochen: "Abgebrochen — nichts wurde geändert.",
   simuliert: "Simuliert: vier Wochen nachgespielt. Prüfe den Unterschied, dann „Übernehmen“.",
+  simuliert_titel: "Was sich in vier Wochen geändert hätte",
   sim_nicht: "Die Simulation konnte nicht gelesen werden — ohne Simulation keine Übernahme.",
   uebernehmen: "Übernehmen",
   erst_simulieren: "Erst simulieren.",

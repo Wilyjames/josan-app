@@ -87,6 +87,10 @@ const knipsen = async (page, datei, sel) => {
 };
 
 const K = "[data-cockpit='stufe3-vorschlag']";
+/** porte visuelle : les graisses des textes de la carte (au plus 2) */
+const graisses = (sel) => [...new Set([...document.querySelector(sel).querySelectorAll("*")]
+  .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1))
+  .map((e) => getComputedStyle(e).fontWeight))].sort();
 describe("NETZ · Stufe-3-Vorschlag — Chromium, 390/1280 × clair/sombre", () => {
   it("repliée, chargée, simulée : aucun débordement, cibles ≥ 44 px, contraste AA ; appels dans l'ordre, rien avant le clic", async () => {
     const fehler = [];
@@ -112,6 +116,8 @@ describe("NETZ · Stufe-3-Vorschlag — Chromium, 390/1280 × clair/sombre", () 
       await ruhig(page);
       m = await page.evaluate(messen, K);
       pruefen(fehler, `${name} simulée`, m, breite);
+      const g = await page.evaluate(graisses, K);
+      if (g.length > 2) fehler.push(`${name}: ${g.length} graisses ${g.join(",")}`);
       expect(m.rufe).toEqual(["netz_stufe3_vorschlag", "netz_zwilling_verlauf", "netz_steuerung_simulation_melden"]);
       expect(await page.$eval(`${K} [data-stufe3-geste='uebernehmen']`, (b) => b.disabled)).toBe(false);
       await knipsen(page, `stufe3-vorschlag-${breite}-${dark === "1" ? "dunkel" : "hell"}.png`, K);

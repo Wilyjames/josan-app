@@ -7,9 +7,13 @@ import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
 import Stufe3VorschlagKarte from "../../components/Stufe3VorschlagKarte.jsx";
 import G from "../../../../lib/zwilling/katalogModelle.gen.json";
+import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 
 const q = new URLSearchParams(location.search);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
+// la carte des clés de PROD (porte visuelle 04.12) + la clé du lot
+schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:netz": "an", "ui:entete_alle_1123": "an", "ui:entete_modell_1123": "an", "ln:struktur_1203": "an",
+  "ui:zentrale_kopf": "an", "netz:stufe3_vorschlag_1204": "an" }));
 const z = (art, element, aktion, von) => ({ art, element, aktion, von, auf: 3 });
 const AEND = [z("ablauf", "problem_baustelle", "alle", 2), z("schritt", "abwesenheit_ersatz#2", "alle", 1), z("schritt", "fahrzeug_schaden#2", "weitergeben", 1),
   z("signal", "glocke:fz_protokoll_sehr_lang_damit_der_umbruch_geprueft_wird", "erinnern", 2)];
