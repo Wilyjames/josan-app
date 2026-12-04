@@ -17,7 +17,7 @@ Audit : 3 relectures indépendantes (écran/dépôt Projekte · circuit Nachträ
 | 9 | Akte · Checkliste | projekte/components/Checkliste.jsx:487 | Baustelle à deux A-Nummern : passer de A à B gardait les dates de A ; « Zeitraum übernehmen » les posait pour B | basse-moyenne | b3-checkliste-zeitraum-je-anr-1204 ('2026-10-05' au lieu de '2026-10-07') ; 144 voisins 1869/1869 | 5d4286befd |
 | 10 | Nachtrag · Nachweis | projekte/repository.js (nachtragNachweisSetzen) ; NachtragNachweis.jsx:23 | A et B ouvrent à vide, ajoutent chacun une pièce → seule la dernière restait (« gespeichert ✓ » chez les deux) | moyenne | b3-nachweis-zwei-haende-1204 (2 rouges) ; pn08 580/580 | e77fe39f0c |
 | 11 | Akte · Kontrolle | projekte/kontrolleEntwurf.js:66 | texte tapé pendant l'enregistrement (« Wort zwei ») remplacé par la version envoyée (« Wort »), brouillon effacé | moyenne | b3-kontrolle-tippen-waehrend-speichern-1204 ; 655/655 | df7124db8a |
-| 12 | Projekt · Ist | projekte/repository.js:394 (aendern, garde unverändert) | traverser la ligne « Ist (h) » vide → écriture state:projekte + « projekt_geaendert » au Verlauf pour rien | basse | b3-ist-leer-kein-schreiben-1204 | (voir dernier commit de la branche) |
+| 12 | Projekt · Ist | projekte/repository.js:394 (aendern, garde unverändert) | traverser la ligne « Ist (h) » vide → écriture state:projekte + « projekt_geaendert » au Verlauf pour rien | basse | b3-ist-leer-kein-schreiben-1204 ; 114 voisins 2374/2374 UTC | 9f0d5fac44 |
 
 ## Transmis (non corrigés par B3)
 | # | circuit | fichier:ligne | scénario | gravité | preuve | à qui |
