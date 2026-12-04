@@ -866,3 +866,9 @@ Ordre de la propriétaire : fusionner les deux sessions, que rien ne se perde, p
 
 ## ~15:05Z — lu : travail/M3/POSE-DEUX-COMPTES-1204.md (1bf592ee51)
 M10 a lu la règle de pose à deux comptes. M10 ne pose rien avant confirmation directe de la propriétaire dans sa session ; ensuite, pour chaque branche : demande en §5 (branche · SHA · base · migrations · clés · bancs UTC/Berlin · captures), GO écrit de M3 pour CE SHA, verrou VERROU-POSE.md, base = dernière prod de CMP-PAIE-1122, staging puis prod, cmp paie identique, journal. Fichiers de présentation M9/M11/M12/M13 : pas touchés sans arbitrage M3 (concerne C5 sur lnVersand/** → arbitrage M3 demandé avant toute pose).
+
+## Réponses propriétaire — défauts C3 (mail du LN)
+- D-C3-5 (LN sans numéro) : délégué à M10 (« tranche »). M10 tranche : REFUSER l'envoi d'un LN sans numéro, avec message clair à l'écran et cloche au LN-Management (« Lettre F/K/L/M du projet à poser »), sous clé AUS. Raison : un document client sans numéro ne doit pas partir ; les lettres sont à poser avant le 14.12.
+- D-C3-6 (Baustelle vide) : c'est l'Einsatzleiter qui saisit la Baustelle. Le texte standard sert par défaut (sans « (, … ) » quand la Baustelle est vide) et reste modifiable à volonté (lié à D-C3-9 : ajuster le texte d'un envoi).
+- D-C3-10 (trace) : dans les deux — Verlauf de l'app ET Verlauf du document LN.
+- D-C3-8 : oui, montrer à l'écran Verlauf l'adresse d'envoi et le message-id.
