@@ -159,7 +159,7 @@ export async function manifestLive(ref) {
 }
 
 // ---------------------------------------------------------------------------
-// Fenêtre glissante g6 (cron g6-event-log-pflege, 20261104030600) : la prod
+// Fenêtre glissante g6 (cron g6 de pflege des partitions event_log, migration 20261104030600) : la prod
 // crée chaque jour les partitions event_log_YYYY_MM jusqu'au mois de Berlin
 // + 7. Les migrations n'en posent que jusqu'à 2027_06 (20260717000003). Une
 // partition au-delà de 2027_06, dans la fenêtre, présente d'un seul côté,
