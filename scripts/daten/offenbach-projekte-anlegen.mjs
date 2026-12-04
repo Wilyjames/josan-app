@@ -38,13 +38,29 @@
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=staging
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --akteur=<uuid> --anwenden
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
+//    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --soll [--akteur=<uuid> --anwenden]
+//    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --soll --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
+//
+//  --soll (04.12.2026) : REMPLIT LE BLOC SOLL des 4 projets EXISTANTS depuis le
+//  LV ci-dessous, sous la forme exacte qu'écrit l'écran (ProjekteBereich.jsx :
+//  budget.gesamt = nombre en €, sollStunden[code] et preise[code] = nombres) :
+//    budget.gesamt = Σ LV net (732 600) ; « Einsatz Sicherungsaufsicht » →
+//    code 150 (Sakra), « Einsatz Sicherungspersonal » → code 100
+//    (Sicherungsposten), Menge LV en heures, prix LV en €/h.
+//  Un champ n'est écrit que VIDE (absent, "", 0) ; une valeur différente déjà
+//  saisie ARRÊTE ce projet (jamais d'écrasement de la saisie de la Leitung).
+//  Rien d'autre ne change (titre, Los, positions, autres codes, `geaendert`).
+//  Les autres positions (Zulagen, Sh2, Erdung) ne sont pas des heures de
+//  fonction : elles restent au LV / Nachtrag-Modell (l'outil les liste).
+//  Même patron : photo `backup:offenbach-projekte-soll:<ts>`, CAS (version KV
+//  + alt par ligne + Wächter), trace Verlauf, retour --soll --wiederherstellen.
 //  Codes : 0 plan imprimé / écrit / rien à faire ; 1 le monde a bougé ou une
 //  écriture a échoué ; 2 arguments, accès ou données en cause, rien n'est touché.
 // ============================================================
 import { pathToFileURL } from "node:url";
 import { bereich } from "../../src/lib/umzug/zeileA.js";
 import { eingangPruefen, porteOeffnen, akteurPruefen, kvLesen, sicherungSchreiben, photoSchreiben, photoLesen,
-  tuerAufruf, doBlock, doAusfuehren, spurBauen, spurProbe, spurSchreiben, laufen, refus, zeitstempel } from "./_daten.mjs";
+  tuerAufruf, doBlock, doAusfuehren, spurBauen, spurProbe, spurSchreiben, laufen, refus, zeitstempel, lit } from "./_daten.mjs";
 
 export const WERKZEUG = "offenbach-projekte-anlegen";
 export const PHOTO_PREFIX = `backup:${WERKZEUG}:`;
@@ -140,6 +156,170 @@ export function projektePlan(liste, { jetzt, mitUpva = false }) {
   return { neu, schon, stop };
 }
 
+// ============================================================
+//  --soll : LE BLOC SOLL DES 4 PROJETS EXISTANTS, DEPUIS LE LV.
+// ============================================================
+export const WERKZEUG_SOLL = "offenbach-projekte-soll";
+export const PHOTO_PREFIX_SOLL = `backup:${WERKZEUG_SOLL}:`;
+/** LV → code de fonction (src/lib/funktionen.js : 150 = Sakra, 100 = Sicherungsposten). */
+export const SOLL_ZUORDNUNG = Object.freeze([
+  Object.freeze({ nr: "01.01.0010", code: "150", funktion: "Sakra (LV « Sicherungsaufsicht »)" }),
+  Object.freeze({ nr: "01.02.0010", code: "100", funktion: "Sicherungsposten (LV « Sicherungspersonal »)" }),
+]);
+
+/** PUR : le SOLL voulu, tiré du LV. Nombres, comme l'écran (`+e.target.value`). */
+export function sollAusLv(lv = LV) {
+  const sollStunden = {}, preise = {};
+  for (const z of SOLL_ZUORDNUNG) {
+    const pos = lv.find((x) => x.nr === z.nr);
+    if (!pos || pos.einheit !== "h") throw new Error(`LV : position ${z.nr} absente ou pas en heures`);
+    sollStunden[z.code] = Number(pos.mengeLV);
+    preise[z.code] = Number(pos.preis);
+  }
+  const gesamt = lv.reduce((s, p) => s + Math.round(p.preis * 100) * p.mengeLV, 0) / 100;
+  const nichtZugeordnet = lv.filter((p) => !SOLL_ZUORDNUNG.some((z) => z.nr === p.nr)).map((p) => ({ nr: p.nr, kurztext: p.kurztext }));
+  return { gesamt, sollStunden, preise, nichtZugeordnet };
+}
+
+const istLeer = (v) => v === undefined || v === null || v === "" || (typeof v !== "object" && Number(v) === 0);
+const gleichWert = (v, soll) => typeof v !== "object" && v !== "" && Number(v) === soll;
+const istObj = (o) => o !== null && typeof o === "object" && !Array.isArray(o);
+
+/** PUR : le plan SOLL contre la liste du monde.
+ *  { aendern: [{pnr, id, alt, neu, felder:[{feld, vorher, nachher}]}], schon: [{pnr, id}], stop: [text] } */
+export function sollPlan(liste, soll = sollAusLv()) {
+  const alle = (Array.isArray(liste) ? liste : []).filter((x) => x && typeof x === "object");
+  const aendern = [], schon = [], stop = [];
+  for (const p of PROJEKTE) {
+    const treffer = alle.filter((x) => norm(x.pnr) === norm(p.pnr));
+    if (treffer.length !== 1) { stop.push(`${p.pnr} : ${treffer.length ? `${treffer.length} projets portent ce numéro` : "projet absent"} — non touché`); continue; }
+    const ist = treffer[0];
+    const felder = [], konflikt = [];
+    for (const [teil, ziel] of [["sollStunden", soll.sollStunden], ["preise", soll.preise]]) {
+      if (ist[teil] != null && !istObj(ist[teil])) { konflikt.push(`${teil} n'est pas un objet (${JSON.stringify(ist[teil])})`); continue; }
+      for (const [code, wert] of Object.entries(ziel)) {
+        const v = (ist[teil] || {})[code];
+        if (istLeer(v)) felder.push({ feld: `${teil}.${code}`, teil, code, vorher: v === undefined ? null : v, nachher: wert });
+        else if (!gleichWert(v, wert)) konflikt.push(`${teil}.${code} = ${JSON.stringify(v)} (saisi) ≠ ${wert} (LV)`);
+      }
+    }
+    if (ist.budget != null && !istObj(ist.budget)) konflikt.push(`budget n'est pas un objet (${JSON.stringify(ist.budget)})`);
+    else {
+      const v = (ist.budget || {}).gesamt;
+      if (istLeer(v)) felder.push({ feld: "budget.gesamt", teil: "budget", code: "gesamt", vorher: v === undefined ? null : v, nachher: soll.gesamt });
+      else if (!gleichWert(v, soll.gesamt)) konflikt.push(`budget.gesamt = ${JSON.stringify(v)} (saisi) ≠ ${soll.gesamt} (Σ LV)`);
+    }
+    if (konflikt.length) { stop.push(`${p.pnr} (${ist.id}) : valeur déjà saisie et différente — ${konflikt.join(" ; ")} — projet NON touché`); continue; }
+    if (!felder.length) { schon.push({ pnr: p.pnr, id: ist.id }); continue; }
+    const neu = { ...ist };
+    for (const f of felder) neu[f.teil] = { ...(istObj(neu[f.teil]) ? neu[f.teil] : {}), [f.code]: f.nachher };
+    aendern.push({ pnr: p.pnr, id: ist.id, alt: ist, neu, felder: felder.map(({ feld, vorher, nachher }) => ({ feld, vorher, nachher })) });
+  }
+  return { aendern, schon, stop };
+}
+
+const sollText = (x) => {
+  const b = istObj(x.budget) ? x.budget.gesamt : undefined;
+  const f = (o) => JSON.stringify(Object.fromEntries(SOLL_ZUORDNUNG.map((z) => [z.code, istObj(o) ? (o[z.code] ?? null) : null])));
+  return `budget.gesamt ${JSON.stringify(b ?? null)} · sollStunden ${f(x.sollStunden)} · preise ${f(x.preise)}`;
+};
+const kvCas = (version) => `if (select version from public.app_state where key = ${lit(KEY)}) is distinct from ${Number(version)} then
+    raise exception 'OFFB_REFUS % : la version KV a bougé depuis la lecture', ${lit(KEY)};
+  end if;`;
+const waechterVon = (eintraege) => [...new Set(eintraege.flatMap((n) => bereich("p", n.titel, n.pnr, n.kunde)))].map((w) => ({ teil: "*waechter", id: w }));
+
+async function sollWiederherstellen(p, e) {
+  const photoKey = `${PHOTO_PREFIX_SOLL}${e.zurueck}`;
+  const photo = await photoLesen(p, photoKey);
+  if (photo.werkzeug !== WERKZEUG_SOLL || !Array.isArray(photo.vorher) || !Array.isArray(photo.nachher)) refus(`REFUS : ${photoKey} n'est pas une photo de ${WERKZEUG_SOLL}.`);
+  const kv = await kvLesen(p, KEY);
+  const liste = (kv && Array.isArray(kv.value)) ? kv.value : [];
+  const zurueck = [], geaendert = [];
+  for (const v of photo.vorher) {
+    const n = photo.nachher.find((x) => x.id === v.id);
+    const ist = liste.find((x) => x && x.id === v.id);
+    if (!ist || !n) { geaendert.push(`${v.id} (absent)`); continue; }
+    if (JSON.stringify(ist) === JSON.stringify(v)) continue;
+    if (JSON.stringify(ist) !== JSON.stringify(n)) { geaendert.push(v.id); continue; }
+    zurueck.push({ ist, vorher: v });
+  }
+  console.log(`\nRETOUR SOLL depuis ${photoKey} (monde « ${e.weltKurz} ») :`);
+  for (const z of zurueck) console.log(`  ↶ ${z.ist.pnr} : ${sollText(z.ist)}  →  ${sollText(z.vorher)}`);
+  for (const id of geaendert) console.log(`  ! ${id} a changé depuis l'écriture : l'outil ne le remet pas`);
+  if (geaendert.length) refus("REFUS : un projet a été modifié depuis (Leitung ?) ; le retour écraserait ce travail. Rien n'est écrit.");
+  if (!zurueck.length) refus("Rien à remettre : le monde est déjà à la photo.", 0);
+  if (!e.anwenden) refus("\nRien n'a été écrit. Ajouter --akteur=<uuid> --anwenden pour appliquer le retour.", 0);
+  const akteur = await akteurPruefen(p, e.akteur);
+  const spur = spurBauen({ werkzeug: WERKZEUG_SOLL, domaene: "projekte", aktion: "projekt_geaendert",
+    ref: { photo: photoKey, ids: zurueck.map((z) => z.ist.id), felder: ["budget", "sollStunden", "preise"] },
+    details: `Retour de ${WERKZEUG_SOLL} : SOLL de ${zurueck.length} projet(s) Offenbach remis à la photo`, grund: "Retour à la photo (--soll --wiederherstellen)" });
+  await spurProbe(p, akteur, spur);
+  const aend = [...zurueck.map((z) => ({ teil: "", id: z.ist.id, alt: z.ist, neu: JSON.stringify(z.vorher) })), ...waechterVon(zurueck.map((z) => z.ist))];
+  for (const a of aend) a.basis_v = kv.version;
+  await doAusfuehren(p, doBlock(akteur, [kvCas(kv.version), tuerAufruf("kv_zeilen_setzen", KEY, aend, null, KEY)]));
+  const nach = await kvLesen(p, KEY);
+  const falsch = zurueck.filter((z) => JSON.stringify(((nach && nach.value) || []).find((x) => x && x.id === z.ist.id)) !== JSON.stringify(z.vorher));
+  if (falsch.length) refus(`ÉCHEC : ${falsch.length} projet(s) pas à la photo après le retour.`, 1);
+  console.log(`  · SOLL de ${zurueck.length} projet(s) remis par kv_zeilen_setzen (relu)`);
+  const f = await spurSchreiben(p, akteur, spur, { weltKurz: e.weltKurz, ts: e.zurueck, werkzeug: WERKZEUG_SOLL, photoKey });
+  if (f) refus(`ÉCHEC : le retour EST fait, mais sa trace au Verlauf manque (${f}).`, 1);
+  console.log("Retour fait.");
+}
+
+async function sollFuellen(p, e, { jetzt }) {
+  if (e.zurueck) return sollWiederherstellen(p, e);
+  const ts = zeitstempel();
+  const jetztIso = jetzt().toISOString();
+  const soll = sollAusLv();
+  const kv = await kvLesen(p, KEY);
+  if (!kv) refus(`REFUS : ${KEY} absent de ce monde — les projets n'existent pas. Rien n'est touché.`);
+  if (!Array.isArray(kv.value)) refus(`REFUS : ${KEY} n'est pas une liste. Rien n'est touché.`);
+  const plan = sollPlan(kv.value, soll);
+
+  console.log(`\nMONDE « ${e.weltKurz} » : ${KEY} version ${kv.version}, ${kv.value.length} projet(s) — mode --soll`);
+  console.log(`  SOLL tiré du LV « Sicherungsleistungen 2027 » (identique pour les 4 Lose) :`);
+  console.log(`    budget.gesamt = ${soll.gesamt} (nombre, € — Σ LV net ; l'écran écrit +valeur)`);
+  for (const z of SOLL_ZUORDNUNG) console.log(`    ${z.nr} → code ${z.code} ${z.funktion} : sollStunden ${soll.sollStunden[z.code]} h · preise ${soll.preise[z.code]} €/h`);
+  console.log("  NON mappé (pas des heures de fonction — reste au LV / Nachtrag-Modell) :");
+  for (const x of soll.nichtZugeordnet) console.log(`    · ${x.nr} ${x.kurztext}`);
+  for (const a of plan.aendern) {
+    console.log(`  ~ ${a.pnr} (${a.id})`);
+    console.log(`      avant : ${sollText(a.alt)}`);
+    console.log(`      après : ${sollText(a.neu)}`);
+    for (const f of a.felder) console.log(`      ${f.feld} : ${JSON.stringify(f.vorher)} → ${JSON.stringify(f.nachher)}`);
+  }
+  for (const s of plan.schon) console.log(`  = ${s.pnr} (${s.id}) : SOLL déjà rempli à l'identique, rien à faire`);
+  for (const s of plan.stop) console.log(`  ! STOP ${s}`);
+  console.log("  Rien d'autre ne change (titre, Kunde, Los, positions, autres codes, autres champs).");
+  if (!plan.aendern.length) refus(plan.stop.length ? "\nREFUS : rien d'écrivable (projets arrêtés ci-dessus). Aucune écriture." : "\nRien à faire : le SOLL des 4 projets est déjà rempli. Aucune écriture.", plan.stop.length ? 2 : 0);
+  if (!e.anwenden) refus(`\nRien n'a été écrit (${plan.aendern.length} projet(s) à remplir${plan.stop.length ? `, ${plan.stop.length} arrêté(s)` : ""}). Ajouter --akteur=<uuid> --anwenden pour appliquer.`, 0);
+
+  const akteur = await akteurPruefen(p, e.akteur);
+  const photoKey = `${PHOTO_PREFIX_SOLL}${ts}`;
+  const spur = spurBauen({ werkzeug: WERKZEUG_SOLL, domaene: "projekte", aktion: "projekt_geaendert",
+    ref: { photo: photoKey, ids: plan.aendern.map((a) => a.id), pnr: plan.aendern.map((a) => a.pnr), felder: ["budget", "sollStunden", "preise"] },
+    details: `SOLL de ${plan.aendern.length} projet(s) Offenbach rempli depuis le LV (budget ${soll.gesamt} € ; 150 : ${soll.sollStunden["150"]} h à ${soll.preise["150"]} € ; 100 : ${soll.sollStunden["100"]} h à ${soll.preise["100"]} €) ; photo ${photoKey}`,
+    grund: "SOLL des 4 chantiers Offenbach depuis le LV « Sicherungsleistungen 2027 »" });
+  await spurProbe(p, akteur, spur);
+  const datei = sicherungSchreiben(`OFFENBACH-SOLL-SAUVEGARDE-${e.weltKurz}-${ts}.json`, { am: jetztIso, welt: e.weltKurz, key: KEY, kv });
+  console.log(`  sauvegarde fichier : ${datei}`);
+  await photoSchreiben(p, photoKey, { am: jetztIso, welt: e.weltKurz, werkzeug: WERKZEUG_SOLL, key: KEY, version: kv.version,
+    vorher: plan.aendern.map((a) => a.alt), nachher: plan.aendern.map((a) => a.neu) });
+  const aend = [...plan.aendern.map((a) => ({ teil: "", id: a.id, alt: a.alt, neu: JSON.stringify(a.neu) })), ...waechterVon(plan.aendern.map((a) => a.alt))];
+  for (const a of aend) a.basis_v = kv.version;
+  await doAusfuehren(p, doBlock(akteur, [kvCas(kv.version), tuerAufruf("kv_zeilen_setzen", KEY, aend, null, KEY)]));
+
+  const nach = await kvLesen(p, KEY);
+  const wert = (o, feld) => feld.split(".").reduce((x, k) => (x && typeof x === "object" ? x[k] : undefined), o);
+  const falsch = plan.aendern.filter((a) => { const x = ((nach && nach.value) || []).find((y) => y && y.id === a.id); return !x || a.felder.some((f) => wert(x, f.feld) !== f.nachher); });
+  if (falsch.length) refus(`ÉCHEC : ${falsch.length} projet(s) n'ont pas le SOLL attendu à la relecture.`, 1);
+  console.log(`  · SOLL de ${plan.aendern.length} projet(s) écrit par kv_zeilen_setzen (KV relu)`);
+  const f = await spurSchreiben(p, akteur, spur, { weltKurz: e.weltKurz, ts, werkzeug: WERKZEUG_SOLL, photoKey });
+  console.log(`\nFait. Retour possible : node scripts/daten/${WERKZEUG}.mjs --welt=${e.weltKurz} --soll --wiederherstellen=${ts} --akteur=${akteur} --anwenden`);
+  if (f) refus(`ÉCHEC : le SOLL EST écrit, mais la trace au Verlauf manque (${f}).`, 1);
+  if (plan.stop.length) refus(`ATTENTION : ${plan.stop.length} projet(s) arrêté(s) (valeur déjà saisie), voir plus haut.`, 0);
+}
+
 const UNTERSCHIED = (e) => ({ teil: "", id: e.id, alt: null, neu: JSON.stringify(e) });
 
 async function wiederherstellen(p, e) {
@@ -178,6 +358,7 @@ async function wiederherstellen(p, e) {
 export async function main(argv, { sql = null, jetzt = () => new Date() } = {}) {
   const e = eingangPruefen(argv);
   const p = porteOeffnen(e.welt, sql);
+  if (e.hatFlag("soll")) return sollFuellen(p, e, { jetzt });
   if (e.zurueck) return wiederherstellen(p, e);
   const mitUpva = e.hatFlag("mit-upva");
   const ts = zeitstempel();
