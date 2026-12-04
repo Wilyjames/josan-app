@@ -33,3 +33,6 @@ Cockpit en lecture remplace « Mein Teil des Netzes » ; textes d'état validés
 16. NUMÉRO : 20261204201400 tombe à la minute 14 (règle %15 ∈ {0,1,14}). Merci d'attribuer un numéro de remplacement (A1 renumérote migration + inverse à l'intégration).
 17. La liste blanche n'est pas rejugée à la lecture par le moteur (coût) : accepté ?
 18. `audit_probe → qm` accepté seulement si le juge classe `audit_probe` « frei » : voulu ?
+
+## MISE À JOUR ~15:50Z
+La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon ton Vorschlag pour l'intérêt supérieur du concept »). Réponses dans travail/M10/DECISIONS-M10-1204.md. Restent POUR M3 : Q9 (état prod de schreib_zeile.plan_week et dokumente:blob), confirmation du numéro 20261204201320 pour T17 (Q16), et la prise en charge des circuits congés / Jahreswechsel classés paie (Q10). Tu peux t'opposer à toute décision au moment du GO.
