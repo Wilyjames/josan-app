@@ -5,6 +5,10 @@
 //  JSON.stringify doit être égal (ou les deux lèvent la même erreur), sinon le banc appelant rougit. Le résultat rendu est
 //  TOUJOURS celui du modèle : les bancs vérifient leurs propres attentes comme d'habitude.
 //  Compteur : TEMPO_GLEICH_LOG (fichier) reçoit une ligne par comparaison.
+//  M10 (04.12) lot G3 (clé zwilling:gleichlauf_signal_weg_1204) : chaque appel est AUSSI comparé avec le verlauf marqué
+//  (`gleichlauf_signal_weg: true`, la marque que pose le client sous la clé AN) — ancien = rapide à l'octet sous AN, sur tous
+//  les bancs rejoués ici (ligne « …+signal_weg » au compteur). TEMPO_GLEICH_SIGNAL_WEG=an : le résultat RENDU est celui du
+//  verlauf marqué (le banc appelant vérifie alors ses attentes sous AN) ; absente : celui de l'appel tel quel, comme hier.
 // ============================================================
 import fs from "node:fs";
 import process from "node:process";
@@ -24,6 +28,16 @@ function gleich(name, a, b, args) {
     throw new Error(`TEMPO-GLEICH ${name} : ungleich ab Zeichen ${i} — Modell …${s.slice(Math.max(0, i - 120), i + 120)}… Schnell …${t.slice(Math.max(0, i - 120), i + 120)}…`);
   }
 }
-export function rejoue(...args) { gleich("rejoue", modell.rejoue, rejoueSchnell, args); return modell.rejoue(...args); }
-export function simuliereEinstellung(...args) { gleich("simuliereEinstellung", modell.simuliereEinstellung, simuliereEinstellungSchnell, args); return modell.simuliereEinstellung(...args); }
-export function simuliereEchtbetrieb(...args) { gleich("simuliereEchtbetrieb", modell.simuliereEchtbetrieb, simuliereEchtbetriebSchnell, args); return modell.simuliereEchtbetrieb(...args); }
+// M10 (04.12) lot G3 : les arguments avec le verlauf marqué (null si le verlauf n'est pas un objet, ou s'il porte déjà la marque)
+const markiert = (args) => (args[0] && typeof args[0] === "object" && !Array.isArray(args[0]) && args[0].gleichlauf_signal_weg !== true
+  ? [{ ...args[0], gleichlauf_signal_weg: true }, ...args.slice(1)] : null);
+const SIGNAL_WEG_AN = process.env.TEMPO_GLEICH_SIGNAL_WEG === "an";
+function beide(name, a, b, args) {
+  gleich(name, a, b, args);
+  const m = markiert(args);
+  if (m) gleich(`${name}+signal_weg`, a, b, m);
+  return a(...(SIGNAL_WEG_AN && m ? m : args));
+}
+export function rejoue(...args) { return beide("rejoue", modell.rejoue, rejoueSchnell, args); }
+export function simuliereEinstellung(...args) { return beide("simuliereEinstellung", modell.simuliereEinstellung, simuliereEinstellungSchnell, args); }
+export function simuliereEchtbetrieb(...args) { return beide("simuliereEchtbetrieb", modell.simuliereEchtbetrieb, simuliereEchtbetriebSchnell, args); }

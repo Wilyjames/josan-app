@@ -1,6 +1,10 @@
 // AUDIT-1111 Lohn · lot 2 ⑨ (lohn.md:115) — `lib/lohn.js` : gelebteMinuten, zuschlagBasisAm, pauseMinFor et l'état global
 // des pauses (setPausenregelAb / setSchichtmodellPausen), jusqu'ici sans banc. Bancs de COMPORTEMENT. DONNÉES INVENTÉES.
 import { describe, it, expect, afterEach } from "vitest";
+// La nuit du changement d'heure (540 / 420 minutes vécues) n'existe qu'en heure de Berlin, que le banc annonce (⑨ gelebteMinuten
+// « sous Europe/Berlin »). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M9, 04.12 : rouge en UTC, vert à
+// Berlin ; aucun calcul de paie touché).
+process.env.TZ = "Europe/Berlin";
 import { normSd, pauseMinFor, zuschlagBasisAm, gelebteMinuten, mitPausenregelAb, pausenregelAb, schichtmodellZustand,
   setSchichtmodellPausen, pauseSchichtmodellAb } from "../../lohn.js";
 import { LN_OPT_AB } from "../../lnAbgleich.js";

@@ -26,6 +26,9 @@
 //   · ⓑ observer les dossiers (une étape n'est suivie que si la précédente est fermée et qu'aucun relais n'attend) ;
 //     ⓒ fermeture observée ; ⓓ proposition dont le fait a disparu ; ⓔ démarrage (niveau ≥ 2 seulement ; M10 (04.12) lot S-2 :
 //     retenu tant que la proposition est plus jeune que la Schwelle de son signal — verlauf.schwellen, clé AN seulement) ;
+//     M10 (04.12) lot G3 : sous verlauf.gleichlauf_signal_weg (clé client zwilling:gleichlauf_signal_weg_1204 AN), une proposition
+//     DÉMARRÉE reste ouverte comme au moteur (netz_motor_ausfuehren ne touche pas son stand) : son signal parti, ⓓ propose encore de
+//     la fermer (signal_weg) — sans la marque, le jumeau d'hier (le départ la tenait pour close) ;
 //     ⓕ escalade par paliers (jours ouvrés RP après max(échéance, début de l'échelle), un palier par étape et par jour ;
 //     le palier suivant compté sur les rappels FAITS — ausgefuehrt, kein_empfaenger (personne à ce palier : on monte),
 //     simuliert de niveau ≥ 2 — ; un rappel proposé ou en attente bloque la montée ; un Einspruch ou un refus l'arrête ; pas de
@@ -170,6 +173,12 @@ export function schwelleHaelt(schwellen, p, T) {
   const grenze = T - n * H;
   return t > grenze || (t === grenze && unterMs(p.erstellt_am));
 }
+/** M10 (04.12) lot G3 : la marque posée sur le verlauf par le client sous la clé zwilling:gleichlauf_signal_weg_1204 AN
+ *  (src/modules/tagesbericht/zwillingGleichlaufSignalWeg.js) — VRAIE seulement pour `true`. Alors une proposition démarrée par
+ *  le rejeu reste ouverte, comme au moteur (netz_motor_ausfuehren 20261202000400 : « starten » ouvre l'étape 1, le stand de
+ *  la proposition ne change pas) : ⓓ de netz_motor_ticken la revoit à chaque passage et, son signal parti, propose de la fermer
+ *  (« schliessen:vorschlag:<id> », grund signal_weg), au même passage que le moteur. Marque absente : false — le jumeau d'hier. */
+export const signalWegNachStart = (verlauf) => !!verlauf && verlauf.gleichlauf_signal_weg === true;
 
 /** La catégorie de garde-fou d'un geste (ablauf, nr, signal) : celle du serveur (verlauf.schutz) + schutz_extra. */
 export function schutzVon(verlauf, werte, ablauf, nr, signal) {
@@ -360,6 +369,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
   const stufe = (aktion, ablauf, nr, signal) => stufeVon(verlauf, ein, { aktion, ablauf, nr, signal }, { stufenSchalter: stufenSchalter || test });   // M9 (01.12) gleichlauf motor-3 H : en mode test le niveau ne lit pas la clé stufen (netz_motor_stufe p_simulation) (hier : { stufenSchalter })
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
   const ket = kettenVon(verlauf);   // M10 (04.12) lot G2 : null sans verlauf.eskalation (clé AUS) — hier
+  const swg = signalWegNachStart(verlauf);   // M10 (04.12) lot G3 : false sans la marque (clé AUS) — hier
 
   // ---- l'état du rejeu
   const steps = new Map();      // clé (ablauf|anlass|nr) → étape
@@ -500,7 +510,7 @@ export function rejoue(verlauf, einstellungRoh, { stichtag, stufenSchalter = tru
       else {
         const neu = oeffnen({ ablauf: a.ablauf, anlass: a.anlass, nr: 1, signal: a.signal, funktion: s1.funktion,
           frist: kal.plus(tag, s1.frist), eroeffnet: T, herkunft: "motor", vorschlagId: p.id, vorStart: false });
-        if (!neu) erg = "hinfaellig"; else { vorschlagZu.add(p.id); funktion = neu.funktion; }
+        if (!neu) erg = "hinfaellig"; else { if (!swg) vorschlagZu.add(p.id); funktion = neu.funktion; }   // M10 (04.12) lot G3 : sous la marque, la proposition démarrée reste ouverte (stand inchangé au moteur) — ⓓ la ferme si son signal part (hier : vorschlagZu.add toujours)
       }
     } else if (a.aktion === "weitergeben") {
       const s = schritt(a.ablauf, a.nr);

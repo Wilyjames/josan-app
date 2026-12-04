@@ -9,8 +9,8 @@
 //
 //  Deux règles, PURES, ici seulement :
 //
-//  ① LE PLAN (`gsmrAutoAbgleich`) — pour chaque Sakra (code 150/175/300,
-//     `istSakra`) planifiée un jour dans un Kasten, une ligne de matériel
+//  ① LE PLAN (`gsmrAutoAbgleich`) — pour chaque porteur de GSM-R (`gsmrPflichtig` :
+//     Sakra 150 « C », et SAS 300 « O » depuis la décision du 04.12) planifié un jour dans un Kasten, une ligne de matériel
 //     automatique `{ tag, artikelId, name: "GSM-R", menge: 1, auto: <maId> }`.
 //     Seulement le TYPE : aucun numéro d'appareil, la Dispo choisit l'appareil.
 //     · la ligne auto part quand SA Sakra quitte le jour (retirée, ou passée à
@@ -35,22 +35,29 @@
 //  Fiche : docs/schalter/plan-sakra-gsmr-auto-1203.md.
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
-import { funktionsCode } from "./funktionen.js";
+import { abrechnungsCode } from "./funktionen.js";
 import { artikelAusName } from "./nachweis.js";
 import { zahlSchreiben } from "./lnwMaterial.js";
 
 export const SAKRA_GSMR_AUTO = "plan:sakra_gsmr_auto_1203";
 export const GSMR_AUTO_NAME = "GSM-R";
 
-/** Décision M3 (04.12, « 1 Sakra a toujours 1 GSMR », à la lettre) : seul le SAKRA — la lettre « C » du Vordruck
- *  InfraGO — déclenche le GSMR. Le SAS (300, « O ») et le Sakra Weiche (175, sans lettre InfraGO) ne le font PAS
- *  (question posée à la propriétaire). `istSakra` (funktionen.js) n'est pas touché : il sert ailleurs.
+/** Qui porte un GSM-R.
+ *  · Décision M3 (04.12, « 1 Sakra a toujours 1 GSMR », à la lettre) : le SAKRA — la lettre « C » du Vordruck InfraGO.
+ *  · SAS : oui, propriétaire 04.12 (« si dans son travail il en a besoin alors oui ») — le SAS (300, lettre « O »)
+ *    demande l'Abschaltung de l'Oberleitung et communique sur place avec la Zentralschaltstelle et le Fdl.
+ *  · Sakra Weiche (175, sans lettre InfraGO) : NON — pas tranché par la propriétaire, on ne l'ajoute pas.
+ *  `istSakra` (funktionen.js) n'est pas touché : il sert ailleurs.
  *  `buchstabe` : la lettre réellement portée (surcharge `perDay.lnwBuchstabe`, ou la Tätigkeit de la ligne LN,
- *  « C » ou « C/… ») ; elle prime. Sans lettre : la fonction 150 (Sakra), celle qui donne « C » sur InfraGO. */
+ *  « C », « O », « C/… », « O/… ») ; elle prime : GSMR si une de ses parts est « C » ou « O ».
+ *  Sans lettre : la fonction qui COMPTE (`abrechnungsCode` : une paire « 300 SAS / 250 BE », « SAS/BE » ou un code de
+ *  combinaison « 302 SAS/BE » comptent sous leur PREMIÈRE fonction ; « BE/SAS » sous BE) est 150 (Sakra) ou 300 (SAS). */
+export const GSMR_BUCHSTABEN = Object.freeze(["C", "O"]);
+export const GSMR_CODES = Object.freeze(["150", "300"]);
 export function gsmrPflichtig(funktion, buchstabe = "") {
   const b = String(buchstabe == null ? "" : buchstabe).trim().toUpperCase();
-  if (b) return b.split("/").map((x) => x.trim()).includes("C");
-  return funktionsCode(funktion) === "150";
+  if (b) return b.split("/").map((x) => x.trim()).some((x) => GSMR_BUCHSTABEN.includes(x));
+  return GSMR_CODES.includes(abrechnungsCode(funktion));
 }
 
 /** Le seul lecteur de la clé ; toute erreur de lecture = AUS. */

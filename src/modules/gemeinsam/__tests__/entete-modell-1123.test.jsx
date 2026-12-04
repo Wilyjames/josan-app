@@ -75,7 +75,11 @@ describe("n°1055 · ui:entete_modell_1123", () => {
     expect(uk).toMatch(/useModulBandMelden\("unterkunft", enteteModellAn\(\) \? \{ bereiche: UK_BEREICHE/);
     expect(uk).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="unterkunft"/);
     const pj = readFileSync(new URL("../../projekte/components/ProjekteBereich.jsx", import.meta.url), "utf8");
-    expect(pj).toMatch(/useModulBandMelden\("projekte", enteteModellAn\(\) && !projekt \? \{ bereiche: PJ_BEREICHE/);
+    // M13, 04.12 : M12 (03.12, OF-2) fait passer les Bereiche par lnVersandEinstieg(PJ_BEREICHE, …) — sous AUS
+    // (ln:mail_ms_1203) il rend PJ_BEREICHE lui-même (lnVersand/lnVersandEinstieg.js:18). Admis : l'ancienne forme, ou
+    // la nouvelle À CONDITION que pjListe naisse de PJ_BEREICHE.
+    expect(pj).toMatch(/useModulBandMelden\("projekte", enteteModellAn\(\) && !projekt \? \{ bereiche: (PJ_BEREICHE|pjListe\.bereiche)/);
+    if (/bereiche: pjListe\.bereiche/.test(pj)) expect(pj).toMatch(/const pjListe = lnVersandEinstieg\(PJ_BEREICHE, PJ_REITER_LABEL, drole\);/);
     expect(pj).toMatch(/\{enteteModellAn\(\) \? null : <><ModulKopf anker="projekte"/);
   });
 });

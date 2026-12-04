@@ -39,6 +39,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fmtCountdown, tsLabel, fmtH, parseHM } from "../format.js";
 import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
+// L'heure affichée est l'heure LOCALE de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const FORMAT_SRC = readFileSync(new URL("../format.js", import.meta.url), "utf8");
 const WOCHE_SRC = readFileSync(new URL("../woche.js", import.meta.url), "utf8");

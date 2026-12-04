@@ -52,14 +52,22 @@ export function _urlaubMonateZuVergessen() { ZU = null; LAEDT = false; LETZTER =
 
 /** Une nouvelle lecture d'un verrou inconnu : au plus une par minute. */
 export const URLAUB_MONAT_ZU_NEUVERSUCH_MS = 60000;
-let LADER = null, LAEDT = false, LETZTER = -Infinity;
+let LADER = null, NACH_MERKEN = null, LAEDT = false, LETZTER = -Infinity;
 /** Bancs : la lecture du verrou — rend la carte, ou null quand elle n'est pas sûre. */
 export function _urlaubMonateZuLaderSetzen(fn) { LADER = typeof fn === "function" ? fn : null; }
+/** 04.12 (M9, t40) : INJECTION. Ce module est une FEUILLE : il n'importe RIEN de l'app (ni storage, ni supabase,
+ *  ni queryClient) — la règle pure (lib/lohn.js, lib/woche.js, kraftstoff, l'edge ks-schaetz-waechter) le traverse
+ *  sans tirer le graphe de l'app. L'APP pose au démarrage (main.jsx → urlaubMonatZuApp.js) la lecture du verrou
+ *  (`lesen`, comme `_urlaubMonateZuLaderSetzen`) et ce qui suit un registre posé (`nachMerken` : l'invalidation
+ *  du cache « verwaltung »). Sans rien de posé (edge, bancs purs) : le registre reste inconnu → false, l'affichage
+ *  d'aujourd'hui — jamais une exception. */
+export function urlaubMonatZuAnbinden({ lesen = null, nachMerken = null } = {}) {
+  LADER = typeof lesen === "function" ? lesen : null;
+  NACH_MERKEN = typeof nachMerken === "function" ? nachMerken : null;
+}
 async function verrouLesen() {
   if (LADER) return LADER();
-  const [{ sperrLesen }, { ABSCHLUSS_KEY }] = await Promise.all([import("../../lib/sperrLesung.js"), import("../abschluss/repository.js")]);
-  const { wert, sicher } = await sperrLesen(ABSCHLUSS_KEY, {});
-  return sicher ? (wert || {}) : null;
+  return null;   // rien de posé : inconnu (hier : import() littéral de lib/sperrLesung.js et abschluss/repository.js)
 }
 function nachladen() {
   const jetzt = Date.now();
@@ -70,7 +78,7 @@ function nachladen() {
     .then(async (alle) => {
       if (alle == null) return;   // pas sûr : reste inconnu, nouvel essai dans une minute
       urlaubMonateZuMerken(alle);
-      try { (await import("../../data/queryClient.js")).queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+      try { if (NACH_MERKEN) await NACH_MERKEN(); } catch { /* hors React */ }   // 04.12 : posé par l'app (hier : import() littéral de data/queryClient.js)
     })
     .catch(() => { /* inconnu : nouvel essai dans une minute */ })
     .finally(() => { LAEDT = false; });
