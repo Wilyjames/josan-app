@@ -1,0 +1,233 @@
+// ============================================================
+//  M40-T14F (04.12) — FUSION T14 : les cas des bancs de l'ancien conteneur (m10/zw-paie-schritt-stufe3-1204 @d2f917e5c6,
+//  netz-paie-schritt-1204-pglite.test.js) ABSENTS des bancs A3, adaptés à l'API de la base A3 (@aad2f945c4) sans affaiblir
+//  une assertion ; et la CONDITION 4 de l'arbitrage M3 (dernier corps du jumeau après rejeu de TOUTE la chaîne).
+//  Monde : toutes les migrations dans l'ordre de pose (weltAufbauen) + le modèle prod (fixture du 28.11, 48 Abläufe ; ids,
+//  noms, titres — aucune personne, aucune donnée de paie) + le volume du netz (_netz-volumen.js, inventé) ; décisions du
+//  02.12 appliquées ; netz:geld_stufe1_1204 (T0) AN.
+//   ① condition 4 : netz_zwilling_verlauf lu en base porte « -- lot T0 » et appelle netz_geld_stufe1_verlauf, qui porte
+//      « -- lot T0 » ET « -- lot T14 » (la part T14 du jumeau, kunde_frei)
+//   ② greffe (a) : la garde Lohn d'une étape connue rend true / false, JAMAIS null (défaut de l'ancien conteneur : null →
+//      la première étape d'un Ablauf mixte jugée paie) ; la première étape de chaque Ablauf mixte : paie seulement si Lohn
+//   ③ (ancien ② « rien ne bouge ») : sous la clé, seules des étapes d'Abläufe jadis paie changent ; gestes d'Ablauf,
+//      autres Abläufe et signaux identiques ; le geste d'Ablauf d'un Ablauf avec une étape Lohn reste paie ≤ 1 (décision 86)
+//   ④ (ancien ② 22023) : un niveau 3 sur une étape Lohn est refusé par le garde-fou du setter ; une étape non-Lohn d'un
+//      Ablauf mixte l'accepte sous la clé, pas sans elle
+//   ⑤ (ancien ② Einstufung) : la Leitung garde la main — étape classée paie reste paie, Ablauf classé paie devient paie entier
+//   ⑥ (ancien ④ passage) : la proposition reprise, un passage du moteur au volume n'exécute aucune étape Lohn ni ≤ 1
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { netzVolumen } from "./_netz-volumen.js";
+
+const J = (x) => JSON.stringify(x);
+const CLE = "netz:paie_schritt_1204";
+const CLE3 = "netz:stufe3_vorschlag_1204";
+const GCLE = "netz:geld_stufe1_1204";
+const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
+const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
+const PSCHRITTE = (a) => a.schritte.map((s, i) => ({ nr: s.nr ?? i + 1, funktion_id: s.funktion_id ?? s[0], titel: s.titel ?? s[1], frist_werktage: 1 }));
+const ELEMENTE = PROD.flatMap((a) => [{ a: a.id, n: null, s: null }, ...PSCHRITTE(a).map((s) => ({ a: a.id, n: s.nr, s: null }))]);
+const AKT = ["starten", "schliessen", "weitergeben", "erinnern"];
+// ancien banc : les 10 Abläufe mixtes et les 4 « paie par nature » (règle d'hier : tout l'Ablauf paie)
+const MIXT = ["fahrzeug_schaden", "strafzettel", "material_verlust", "unterkunft_problem", "tank_beleg_fehlt", "arbeitsunfall", "auslagen",
+  "projekt_controlling", "austritt", "neueinstellung"];
+const NATUR = ["abwesenheit_ersatz", "urlaub_antrag", "monatsabschluss_lohn", "vorschuss"];
+// base A3 (décision 91) : la paie jugée PAR ÉTAPE — abwesenheit_ersatz est un Ablauf mixte (#1, #4 Lohn ; #2, #3 libérées :
+// netz-stufe3-vorschlag-1204-pglite ③). Écart au plan de l'ancien conteneur, signalé à M3 (rapport t14-fusion.md).
+const MIXT_A3 = [...MIXT, "abwesenheit_ersatz"];
+const NATUR_A3 = NATUR.filter((a) => !MIXT_A3.includes(a));
+// les 31 étapes Lohn de l'analyse Verteilung + material_verlust#5 (décision 89) — la liste du banc A3
+const LOHN = new Set(["abwesenheit_ersatz#1", "abwesenheit_ersatz#4", "arbeitsunfall#5", "auslagen#3", "austritt#1", "austritt#7", "austritt#8",
+  "fahrzeug_schaden#5", "material_verlust#4", "monatsabschluss_lohn#1", "monatsabschluss_lohn#2", "monatsabschluss_lohn#3", "monatsabschluss_lohn#4",
+  "monatsabschluss_lohn#5", "monatsabschluss_lohn#6", "monatsabschluss_lohn#7", "neueinstellung#1", "neueinstellung#2", "neueinstellung#3",
+  "projekt_controlling#2", "strafzettel#5", "tank_beleg_fehlt#3", "tank_beleg_fehlt#4", "unterkunft_problem#5", "urlaub_antrag#1", "urlaub_antrag#2",
+  "urlaub_antrag#3", "urlaub_antrag#4", "vorschuss#1", "vorschuss#2", "vorschuss#3", "material_verlust#5"]);
+const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
+  "netz:stufen_1201": "an", "netz:zwilling_verlauf_1201": "an", "netz:echtbetrieb_freigabe": "an", "netz:steuerung_1201": "an",
+  "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" };
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const eins = async (sql, p) => (await q(sql, p))[0];
+const alsIn = async (k, sql, p) => {
+  await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN[k].sub, role: "authenticated" })]);
+  await q("savepoint als");
+  await q("set local role authenticated");
+  try { const r = (await q(sql, p))[0].r; await q("reset role"); await q("release savepoint als"); return r; }
+  catch (e) { await q("rollback to savepoint als"); await q("reset role"); return `${e.code} ${e.message}`; }
+};
+const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
+const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
+async function imTx(fn) { await db.exec("begin"); try { return await fn(); } finally { await db.exec("rollback"); } }
+const stufen = async (el) => (await eins(`select coalesce(jsonb_agg(jsonb_build_object('a', e.a, 'n', e.n, 's', e.s, 'k', k.k,
+    'r', public.netz_motor_stufe(k.k, e.a, e.n, e.s, false)) order by e.o, k.o), '[]'::jsonb) r
+  from jsonb_to_recordset($1::jsonb) e(a text, n int, s text, o int) cross join unnest($2::text[]) with ordinality k(k, o)`,
+[J(el.map((x, i) => ({ ...x, o: i }))), AKT])).r;
+const name = (x) => (x.s ? `signal ${x.s}` : x.n == null ? `Ablauf ${x.a}` : `${x.a}#${x.n}`);
+let KATALOG = [];
+const A = {};
+
+beforeAll(async () => {
+  db = await weltAufbauen();
+  await netzVolumen(db);
+  await schalter(KEYS);
+  for (const a of PROD) {
+    await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, J(PSCHRITTE(a))]);
+  }
+  A.echt = (await eins("select public.netz_echt_anwenden() r")).r;
+  await schalter({ "netz:echt_alles_1202": "an", [GCLE]: "an" });
+  A.alles = (await eins("select public.netz_echt_alles_anwenden() r")).r;
+  const signale = (await q("select element from public.netz_schutz_klassen where art = 'signal' and element !~ '[0-9A-Fa-f]{8}' order by element")).map((x) => x.element);
+  KATALOG = [...ELEMENTE, ...signale.map((s) => ({ a: null, n: null, s }))];
+  A.aus = await imTx(() => stufen(KATALOG));
+  await schalter({ [CLE]: "an" });
+  A.an = await imTx(() => stufen(KATALOG));
+  await ohne(CLE);
+}, 1_800_000);
+afterAll(async () => { await db?.close(); });
+
+describe("① condition 4 (arbitrage M3) : le dernier corps du jumeau après rejeu de toute la chaîne", () => {
+  it("netz_zwilling_verlauf porte « -- lot T0 » et appelle netz_geld_stufe1_verlauf, qui porte « -- lot T0 » ET « -- lot T14 » (kunde_frei)", async () => {
+    const def = async (sig) => (await eins("select pg_get_functiondef($1::regprocedure) d", [sig])).d;
+    const v = await def("public.netz_zwilling_verlauf(integer)");
+    const g = await def("public.netz_geld_stufe1_verlauf(text)");
+    expect(v).toContain("-- lot T0");
+    expect(v).toContain("public.netz_geld_stufe1_verlauf(");
+    expect(g).toContain("-- lot T14");
+    expect(g).toContain("'kunde_frei', true");
+    // netz_geld_stufe1_verlauf est une fonction NEUVE de T0 (sans marque par ligne) : le corps en base, lignes T14 retirées, = le corps de T0 à l'octet
+    const korpus = (t, fn) => { const i = t.indexOf(`create or replace function public.${fn}(`); const a = t.indexOf("as $$", i) + 5; return t.slice(a, t.indexOf("$$;", a)); };
+    const ohneT14 = (t) => t.split("\n").filter((l) => !l.includes("-- lot T14")).join("\n");
+    const prosrc = (await eins("select prosrc p from pg_proc where oid = 'public.netz_geld_stufe1_verlauf(text)'::regprocedure")).p;
+    expect(ohneT14(prosrc)).toBe(korpus(lies("supabase/migrations/20261204200000_netz_geld_stufe1.sql"), "netz_geld_stufe1_verlauf"));
+    // le même corps que le dernier fichier qui le définit, dans l'ordre de pose
+    const dernier = (fn) => fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort()
+      .filter((f) => lies(`supabase/migrations/${f}`).includes(`create or replace function public.${fn}(`)).pop();
+    expect(dernier("netz_zwilling_verlauf")).toBe("20261204200000_netz_geld_stufe1.sql");
+    expect(dernier("netz_geld_stufe1_verlauf")).toBe("20261204200310_netz_kunde_stufe3.sql");
+  });
+});
+
+describe("② greffe (a) : la garde Lohn par étape ne rend jamais null", () => {
+  it("chaque étape du modèle prod : true / false (jamais null) ; true exactement pour les étapes Lohn connues ou dites paie par leur texte", async () => {
+    const r = await q(`select a.id a, (s ->> 'nr')::int n, public.netz_paie_schritt_lohn(a.id, (s ->> 'nr')::int, null, a.schritte) l
+      from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s where a.id = any ($1) order by 1, 2`, [PROD.map((x) => x.id)]);
+    expect(r.length).toBe(ELEMENTE.filter((x) => x.n != null).length);
+    expect(r.filter((x) => x.l === null).map((x) => `${x.a}#${x.n}`)).toEqual([]);
+    for (const k of LOHN) expect(r.find((x) => `${x.a}#${x.n}` === k)?.l, k).toBe(true);
+  });
+  it("la première étape de chaque Ablauf mixte : paie seulement si c'est une étape Lohn (défaut null de l'ancien conteneur : toujours paie)", () => {
+    for (const a of MIXT_A3) {
+      const x = A.an.filter((e) => e.a === a && e.n === 1);
+      expect(x.length, a).toBe(AKT.length);
+      if (LOHN.has(`${a}#1`)) expect(x.every((e) => e.r.schutz === "paie" && e.r.stufe <= 1), a).toBe(true);
+      else expect(x.every((e) => e.r.schutz !== "paie"), `${a}#1 ${J(x[0].r)}`).toBe(true);
+    }
+  });
+});
+
+describe("③ sous la clé, rien ne bouge hors des étapes des Abläufe jadis paie", () => {
+  it("gestes d'Ablauf, autres Abläufe et signaux identiques ; geste d'Ablauf d'un Ablauf avec étape Lohn : paie ≤ 1 (décision 86) ; Lohn ≤ 1", () => {
+    expect(A.an.length).toBe(A.aus.length);
+    const falsch = A.an.map((x, i) => [x, A.aus[i]]).filter(([x]) => !(x.n != null && MIXT_A3.includes(x.a)))
+      .filter(([x, y]) => J(x.r) !== J(y.r)).map(([x, y]) => `${name(x)} ${x.k} ${J(y.r)} → ${J(x.r)}`);
+    expect(falsch).toEqual([]);
+    for (const a of [...MIXT, ...NATUR]) expect(A.an.filter((x) => x.a === a && x.n == null).every((x) => x.r.schutz === "paie" && x.r.stufe <= 1), a).toBe(true);
+    for (const a of NATUR_A3) expect(A.an.filter((x) => x.a === a).every((x) => x.r.schutz === "paie" && x.r.stufe <= 1), a).toBe(true);
+    const lohn = A.an.filter((x) => x.n != null && LOHN.has(`${x.a}#${x.n}`));
+    expect(lohn.length).toBe(LOHN.size * AKT.length);
+    expect(lohn.filter((x) => x.r.stufe > 1).map((x) => `${name(x)} ${x.k}`)).toEqual([]);
+    // hier : toutes les étapes des Abläufe mixtes paie ≤ 1 ; sous la clé, des étapes non-Lohn montent
+    for (const a of MIXT_A3) expect(A.aus.filter((x) => x.a === a && x.n != null).every((x) => x.r.schutz === "paie" && x.r.stufe <= 1), a).toBe(true);
+    expect(A.an.filter((x) => x.n != null && MIXT_A3.includes(x.a) && x.r.stufe === 3).length).toBeGreaterThan(10);
+  });
+});
+
+describe("④ le garde-fou du setter (chemin de la Steuerung)", () => {
+  it("22023 sur un niveau 3 d'une étape Lohn ; une étape non-Lohn d'un Ablauf mixte l'accepte sous la clé — pas sans elle", async () => {
+    const setzen = async (el) => {
+      await q("savepoint s");
+      try { await q("select public.netz_steuerung_freigabe_geben('stufe')"); const x = (await eins("select public.netz_motor_stufe_setzen('schritt', $1, 'alle', 3, 'Banc T14F') r", [el])).r; await q("release savepoint s"); return x; }
+      catch (e) { await q("rollback to savepoint s"); return `${e.code} ${e.message}`; }
+    };
+    const an = await imTx(async () => {
+      await schalter({ [CLE]: "an" });
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+      return { lohn: await setzen("fahrzeug_schaden#5"), natur: await setzen("urlaub_antrag#2"), frei: await setzen("fahrzeug_schaden#1"),
+        stufe: (await eins("select public.netz_motor_stufe('erinnern', 'fahrzeug_schaden', 1, null, false) r")).r };
+    });
+    expect(an.lohn).toMatch(/^22023 Schutz \(paie\)/);
+    expect(an.natur).toMatch(/^22023 Schutz \(paie\)/);
+    expect(typeof an.frei, String(an.frei)).toBe("object");
+    expect(an.stufe).toMatchObject({ stufe: 3 });
+    expect(an.stufe.schutz).not.toBe("paie");
+    const aus = await imTx(async () => {
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+      return setzen("fahrzeug_schaden#1");
+    });
+    expect(aus).toMatch(/^22023 Schutz \(paie\)/);   // AUS : la règle d'hier (tout l'Ablauf paie)
+  }, 300_000);
+});
+
+describe("⑤ l'Einstufung de la Leitung garde la main", () => {
+  it("une étape qu'elle classe paie reste paie ; un Ablauf qu'elle classe paie devient paie en entier", async () => {
+    const r = await imTx(async () => {
+      await schalter({ [CLE]: "an" });
+      const kv = async (art, el) => (await eins("select coalesce(version, 0) v from public.netz_schutz_klassen where art = $1 and element = $2", [art, el]))?.v ?? 0;
+      const e1 = await alsIn("chefin", "select public.netz_schutz_einstufen('schritt', 'fahrzeug_schaden#1', 'paie', $1, false, 'Banc T14F Leitung') r", [await kv("schritt", "fahrzeug_schaden#1")]);
+      const s1 = (await eins("select public.netz_motor_schutz('fahrzeug_schaden', 1, null) r")).r;
+      const s2 = (await eins("select public.netz_motor_schutz('fahrzeug_schaden', 2, null) r")).r;
+      const e2 = await alsIn("chefin", "select public.netz_schutz_einstufen('ablauf', 'unterkunft_problem', 'paie', $1, false, 'Banc T14F Leitung') r", [await kv("ablauf", "unterkunft_problem")]);
+      const u = (await q("select public.netz_motor_schutz('unterkunft_problem', n, null) r from generate_series(1, 5) n")).map((x) => x.r);
+      return { e1, s1, s2, e2, u };
+    });
+    expect(typeof r.e1, J(r.e1)).toBe("object");
+    expect(r.s1).toBe("paie");
+    expect(r.s2).not.toBe("paie");
+    expect(typeof r.e2, J(r.e2)).toBe("object");
+    expect(r.u).toEqual(["paie", "paie", "paie", "paie", "paie"]);
+  }, 300_000);
+});
+
+describe("⑥ la proposition reprise : un passage du moteur au volume", () => {
+  it("aucune étape Lohn, aucune étape gardée ≤ 1 n'est exécutée par le moteur", async () => {
+    await schalter({ [CLE]: "an", [CLE3]: "an" });
+    const r = await imTx(async () => {
+      // lignes de départ par le chemin RÉEL de la Steuerung (comme netz-stufe3-vorschlag-1204-pglite) : une étape non-Lohn d'un Ablauf
+      // mixte et une étape Lohn à 1 — la proposition lève la première, jamais la seconde
+      const z0 = [["schritt", "fahrzeug_schaden#1", "alle", 1], ["schritt", "abwesenheit_ersatz#1", "alle", 1]].map(([art, element, aktion, stufe]) => ({ art, element, aktion, stufe }));
+      const v0 = (await eins("select version from public.netz_motor_einstellungen where id = 1")).version;
+      const st0 = (await eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) s")).s;
+      const m0 = await alsIn("chefin", "select public.netz_steuerung_simulation_melden('{}'::jsonb, $1::jsonb, $2, $3::jsonb) r", [J(z0), v0, J({ verlauf_stand: st0, verlauf_tage: 28, banc: "T14F" })]);
+      const a0 = await alsIn("chefin", "select public.netz_steuerung_anwenden('{}'::jsonb, $1::jsonb, 'Banc T14F Ausgangslage', $2, $3) r", [J(z0), v0, m0 && m0.simulation_id]);
+      expect(typeof a0, `${a0} / ${J(m0)}`).toBe("object");
+      const p = await alsIn("chefin", "select public.netz_stufe3_vorschlag() r");
+      expect(typeof p, String(p)).toBe("object");
+      const stand = (await eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) s")).s;
+      const m = await alsIn("chefin", "select public.netz_steuerung_simulation_melden('{}'::jsonb, $1::jsonb, $2, $3::jsonb) r",
+        [J(p.stufen), p.version, J({ verlauf_stand: stand, verlauf_tage: 28, banc: "T14F" })]);
+      expect(typeof m, String(m)).toBe("object");
+      const u = await alsIn("chefin", "select public.netz_stufe3_vorschlag_uebernehmen($1, 'Banc T14F', $2, $3) r", [p.stand, p.version, m.simulation_id]);
+      expect(typeof u, String(u)).toBe("object");
+      // seules les actions exécutées par CE passage (le volume inventé porte déjà des actions « ausgefuehrt » : instantané avant / après)
+      await q("create temp table t14f_vor on commit drop as select id from public.netz_motor_aktionen where zustand = 'ausgefuehrt'");
+      const t = performance.now();
+      const z = (await eins("select public.netz_motor_ticken() r")).r;
+      const ms = performance.now() - t;
+      const lohn = (await eins(`select count(*)::int n from public.netz_motor_aktionen a where not a.simuliert and a.zustand = 'ausgefuehrt' and a.erledigt_von = 'motor'
+        and not exists (select 1 from t14f_vor v where v.id = a.id) and a.nr is not null and (public.netz_motor_schutz(a.ablauf_id, a.nr, a.signal) = 'paie' or public.netz_motor_stufe(a.aktion, a.ablauf_id, a.nr, a.signal, false) ->> 'stufe' <> '3')`)).n;
+      const zeilen = (await q("select element, stufe from public.netz_motor_stufen where art = 'schritt' and element in ('fahrzeug_schaden#1', 'abwesenheit_ersatz#1') and aktion = 'alle' order by 1")).map((x) => `${x.element}|${x.stufe}`);
+      const neu = (await eins("select count(*)::int n from public.netz_motor_aktionen a where a.zustand = 'ausgefuehrt' and not exists (select 1 from t14f_vor v where v.id = a.id)")).n;
+      return { z, ms, lohn, u, zeilen, neu };
+    });
+    console.log(`[t14-fusion] ⑥ passage sous la proposition : ${Math.round(r.ms)} ms ; reprise ${J(r.u).slice(0, 120)} ; exécutées par ce passage ${r.neu} ; ${J(r.z).slice(0, 160)}`);
+    expect(r.zeilen).toEqual(["abwesenheit_ersatz#1|1", "fahrzeug_schaden#1|3"]);
+    expect(r.lohn).toBe(0);
+    await ohne(CLE); await ohne(CLE3);
+  }, 600_000);
+});
