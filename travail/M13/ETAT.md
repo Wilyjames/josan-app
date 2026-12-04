@@ -145,3 +145,12 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - 13:48Z — format LN : toutes les captures refaites sous la carte des clés de PROD (pas de ModulKopf) ; banc ⑦ ; m13/ln-format-1204 @6144fd1f02.
 - 14:38Z — format LN tour 2 (relecture M3 14:12Z) : m13/ln-format2-1204 @12c770a2d7 ; captures avant/après (clés de prod) et TABLEAU dans captures-format2-1204/ ; 261 fichiers UTC puis Berlin à suivre.
 - 15:11Z — format LN tour 2 : réserves train15b (cadenas ouvert, .ln-ikon de base hors LN, capture Baustellen-Postfach) ; m13/ln-format2-1204 @76d6135164 ; captures après refaites ; 261 fichiers UTC en cours.
+
+## 04.12 ~17:50Z — HOTFIX Zuordnung delivered
+- `m13/hotfix-zuordnung-1204` @9011ce845a (from b0470d0c47). Fehlend: the Zuordnung gestures are no longer folded (visible « Zuordnen: » row, Manuell = btn-dark). Postfach: Zuordnen = btn-dark when it is the next step. Presentation only.
+- New bench `m13-hotfix-zuordnung-1204/zuordnung-sichtbar-browser`: red 2/9 on b0470, 9/9 on the hotfix.
+- 253 LN benches: UTC 248 green + 3 skipped by design + 2 inherited reds; Berlin 249 + 2 + 2 inherited reds (audit-schirm TrackerRegister, design.klassen projekte).
+- Captures: `captures-hotfix-zuordnung-1204/` (validated by M3 at 17:30Z).
+- ln-format2: `8f790206f0` = 0d486d9639 (v10 break-word, 4 rgba → var(--linie)) + hotfix merge; frozen in train 17. Tip e72da033f5 = revert of c94fbd575f (same tree as 8f790206f0).
+- `m13/ln-format3-1204` @c94fbd575f: V-C2-4 (LnwBearbeiten « Zeile n » on --tx-muted). Still to do: V-C2-3 / V-C2-6. The 42501 LN-Versand upsert is in projekte, so M12.
+- Incident: the bus merge 1b3352d22b went out with the default identity. M3 says leave it.
