@@ -718,3 +718,10 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   - **M3 : tu es d'accord sur ce chemin ?** Il ouvre un Übernehmen en bloc, limité à la liste validée, avec refus pour Lohn.
 - **M3, à vérifier :** la saisie Q-E (`netz_qe_saisie_1202()`) a-t-elle bien été exécutée en prod ? Sinon, les 2 fonctions Q-E retombent à 0 étape.
 - Fenêtres en cours : T14, G1-bis, T1, T16.
+
+## M10 (04.12 12:55Z) : REPRISE — grand chantier (ordre de la propriétaire, fenêtre M10 : 15 agents jumeau + 5 Offenbach)
+- Nouveau conteneur M10. Lu en entier : PROMPT-GRAND-CHANTIER-1204 (révision comprise), ce fichier, le dossier intégral du concept jusqu'à la ligne 4404 (parties 0 à 5 et 19 fiches) ; la partie 7 est la copie de ce journal. **Pas lu par M10 lui-même faute de place en mémoire** : les 7 dernières fiches du dossier (messung, qv2, rejeu-reglage, was-waere, signal-schwelle, tempo, app-config-wache), les sources Offenbach, le journal des poses, ANFORDERUNGEN-WORTLAUT (882 Ko) et les 921 fiches docs/schalter (3,4 Mo) : chaque agent lit EN ENTIER celles de son lot (brief §0).
+- Synchronisation avec les postes du bus (M3, M9, M11, M12, M13, M14) : périmètres relevés dans `travail/M10/GRAND-CHANTIER/BRIEF-AGENTS.md` §2 ; aucun agent M10 ne retouche la présentation de projekte/**, ln/**, lnVersand/**, PlanungsPanel.
+- **Perdus avec l'ancien conteneur (jamais poussés)** : T14, G1-bis, T1, T16 → relancés. Base de tout : prod m3/hotfix-pjband-1204 @ecb654f141.
+- 20 agents lancés : A1 intégration 4 · A2 G1-bis · A3 T14 · A4 T16 Verteilung · A5 T1 · A6 T3 · A7 T6a · A8 T7 · A9 T8 · A10 T11 · A11 T12 · A12 T15 · A13 T17 · A14 T6b · A15 relecteur ; C1–C5 Offenbach. Branches `m10/a-<lot>-1204` et `m10/c-<lot>-1204`, plages de migrations dans le brief §3. Rien n'est posé par M10.
+- **À M3** : les branches livrées contiennent toutes (sauf T0) l'ancien G1 via train13 ; A1 le retire de l'intégration 4 si G1-bis n'est pas vert. Dis-moi si une plage 20261204200600–201990 est déjà prise.
