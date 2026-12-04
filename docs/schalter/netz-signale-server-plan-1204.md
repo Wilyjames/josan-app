@@ -23,6 +23,9 @@
 
 ## Écarts et limites
 - **Semaine lue** : le serveur n'a pas de « semaine ouverte ». Il lit la semaine du jour du Tagesbericht (lundi de Berlin). Toutes les semaines de ce lundi sont lues, et une semaine absente ne donne rien.
+  - Décision provisoire de M40 (D14), que M10 confirmera.
+  - L'égalité avec le navigateur vaut quand la semaine ouverte est la semaine du jour.
+  - Une autre semaine ouverte dans le navigateur reste un affichage du navigateur seulement : le serveur ne la lit pas.
 - **Clé du fait** : le navigateur nomme le fait par le titre du Kasten (`schicht_problem:<titre normalisé>`). Le serveur le nomme par le sid de la Schicht, plus précis. Un sid illisible pour le Netz (hors `^[A-Za-z0-9_.-]{1,71}$`) n'est pas rendu.
 
 ## Bancs
