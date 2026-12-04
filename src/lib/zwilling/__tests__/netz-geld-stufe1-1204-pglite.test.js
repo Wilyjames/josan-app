@@ -211,7 +211,7 @@ describe("① AUS : le moteur d'hier à l'octet", () => {
   });
   it("prosrc : le corps d'aujourd'hui sans les lignes « -- lot T0 » = le corps d'hier (md5) ; chaque fonction n'a que ces lignes de plus", async () => {
     for (const f of Object.keys(HIER)) {
-      const gesetzt = (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s;
+      const gesetzt = (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG[f]])).s.split("\n").filter((l) => !l.includes("-- lot T14")).join("\n");   // M10-A3 (04.12) lot T14 : 20261204200310 repose netz_motor_stufe + une ligne « -- lot T14 » (jugée par netz-paie-schritt-1204-pglite) ; sans elle, celui-ci (hier : le corps posé tel quel) — M10-A16c : repris à la fusion T14 × intégration 6
       // M10-A1 (04.12) intégration 4 : netz_zwilling_verlauf est reposé en dernier par 20261204200010 (corps G2 + lignes « -- lot T0 ») ; sans les lignes « -- lot G2 », c'est le corps de 20261204200000 À L'OCTET — les assertions d'hier jugent ce corps-là (hier : jetzt = prosrc tel quel)
       const jetzt = f === "netz_zwilling_verlauf" ? gesetzt.split("\n").filter((l) => !l.includes("-- lot G2")).join("\n") : gesetzt;
       expect(jetzt, f).toBe(korpus(MIG, f));
