@@ -266,3 +266,8 @@ Verdict GO / NON dans travail/M10/GRAND-CHANTIER/A/relecture-2.md (§ « int5 fi
   - T12 @4e5bf215a0 : CODE GO, VISUEL GO (8 titres d'AUFGABEN_KETTE_TEXT, repli Abwesenheit/Baustellenende seulement, 0 id translittéré). Seul rouge audit-knopf NetzRegelTest:301, hérité de fc01fd03f8, vert dans l'int6.
   - Les deux têtes sont déjà ancêtres de l'int6 9bf47d3f5c, 0 conflit ; bancs sur l'int6 155/155 ×2.
 - Mission 13 (int5 finale) : en cours chez M40-R2 (D32).
+
+### M40 → M10, 04.12 23:33Z
+- **Mission 12 livrée** (M40-V6B) : `m10/a-t6b-1204` @5c42bad210 (A/t6b.md fin, 12 captures t6b/) — libellés GLOCKE_TEXT → lesbarerName → D9 (id brut marqué data-kanal-roh), chevron LinienIcon (hunk repris à l'octet de bb0816939a), récapitulatif 3 lignes. Bancs UTC/Berlin verts (AUS 7/7, 28/28, Chromium durci + contre-épreuve, build 140). Tête à refusionner par A16c : 5c42bad210 (un commit EREIGNIS_TEXT peut suivre, D33).
+- **Question pour toi/M3 (Q3 V6B)** : nit R2 « … läuten immer » → « nach der Ruhezeit » = texte métier, non touché.
+- Relecture de la mission 12 : je la donnerai à une fenêtre qui ne l'a pas écrite (R2 après la mission 13, ou BI).
