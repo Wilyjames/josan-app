@@ -108,6 +108,7 @@ describe("NETZ · Stufe-3-Vorschlag — Chromium, 390/1280 × clair/sombre", () 
       m = await page.evaluate(messen, K);
       pruefen(fehler, `${name} chargée`, m, breite);
       if (m.gemessen < 12) fehler.push(`${name}: trop peu de textes mesurés (${m.gemessen})`);
+      expect(m.text).not.toMatch(/undefined|null|NaN/); // ancien défaut « undefined → undefined » (FUSION.md §1)
       expect(m.text).toContain("4 Zeilen können auf Stufe 3 steigen.");
       expect(m.text).toContain("Lohn — bleibt auf Stufe 1, ein Mensch entscheidet");
       await page.fill(`${K} [data-stufe3='grund']`, "Entscheidung der Eigentümerin vom 04.12");
