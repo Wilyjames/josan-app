@@ -164,8 +164,8 @@ describe("C1-D2 AN (ln:mail_signatur_pflicht_1204) : sans signature bureau, le s
   });
 });
 
-describe("D-C2-4 (C2) : la preuve SQL — sous la Leitung, l'upsert PostgREST (projekt_key dans le SET) est refusé, l'update sans projekt_key passe", () => {
-  it("upsert = 42501 (ce que fait l'écran sous AUS) ; update / insert = permis (ce que fait l'écran sous ln:versand_speichern_1204)", async () => {
+describe("D-C2-4 (C2) : PREUVE SQL seulement (aucune correction : choix de M3, décision M10 pt 57) — sous la Leitung, l'upsert PostgREST est refusé", () => {
+  it("upsert (projekt_key dans le SET, forme de l'écran) = 42501 ; update sans projekt_key / insert = permis", async () => {
     const upsert = await w.alsKonto("chefin", () => w.q(`insert into public.ln_mail_einstellungen (projekt_key, zustaendig) values ($1, 'z2@example.com')
       on conflict (projekt_key) do update set projekt_key = excluded.projekt_key, zustaendig = excluded.zustaendig returning projekt_key`, [PF.id]));
     expect(upsert).toBe("42501");

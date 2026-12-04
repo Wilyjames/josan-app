@@ -4,7 +4,6 @@
 //  fonction de bord ln-mail (vorschau / senden / erneut / testmail / eingang). Aucune adresse dans le code.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-import { versandSpeichernAn } from "./lnVersandText.js";   // M10-C5 D-C2-4 (clé ln:versand_speichern_1204, AUS)
 
 export const LN_MAIL_SCHALTER = "ln:mail_ms_1203";
 let ERZWUNGEN;
@@ -56,15 +55,6 @@ export async function absenderAendern(id, felder) {
 }
 export async function einstellungenSpeichern(projektKey, felder) {
   const s = await sb();
-  if (versandSpeichernAn()) {   // M10-C5 D-C2-4 (clé ln:versand_speichern_1204) : jamais projekt_key dans un UPDATE
-    const { projekt_key: _weg, ...werte } = felder || {};   // eslint-disable-line no-unused-vars
-    const t = () => s.from("ln_mail_einstellungen");
-    const da = pruefen(await t().update(werte).eq("projekt_key", projektKey).select("projekt_key"));
-    if (Array.isArray(da) && da.length) return da;
-    const neu = await t().insert({ projekt_key: projektKey, ...werte }).select("projekt_key");
-    if (neu.error && neu.error.code === "23505") return pruefen(await t().update(werte).eq("projekt_key", projektKey).select("projekt_key"));   // posée entre-temps
-    return pruefen(neu);
-  }
   return pruefen(await s.from("ln_mail_einstellungen").upsert({ projekt_key: projektKey, ...felder }, { onConflict: "projekt_key" }).select("projekt_key"));
 }
 /** La fonction de bord. Rend toujours un objet { ok, grund?, meldung?, … } (jamais une exception réseau). */

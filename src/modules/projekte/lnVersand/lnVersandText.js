@@ -26,12 +26,3 @@ export const VERSAND_SPUR_SCHALTER = "ln:versand_spur_1204";
 export function versandSpurAn() {
   try { return schalterAn(VERSAND_SPUR_SCHALTER) === true; } catch { return false; }
 }
-
-// M10-C5 D-C2-4 (C2, prouvé en SQL) : la Leitung ne peut enregistrer aucun réglage d'un projet (« Keine Berechtigung ») — l'upsert
-// PostgREST met projekt_key dans « ON CONFLICT … DO UPDATE SET », colonne sans droit UPDATE (20261203001200) → 42501.
-// Clé CLIENT `ln:versand_speichern_1204`, AUS = l'upsert d'hier. AN : update de la ligne (sans projekt_key), insert si elle n'existe pas.
-// Fiche : docs/schalter/ln-versand-speichern-1204.md.
-export const VERSAND_SPEICHERN_SCHALTER = "ln:versand_speichern_1204";
-export function versandSpeichernAn() {
-  try { return schalterAn(VERSAND_SPEICHERN_SCHALTER) === true; } catch { return false; }
-}
