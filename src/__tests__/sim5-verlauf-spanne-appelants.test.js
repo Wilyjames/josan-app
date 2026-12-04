@@ -4,7 +4,7 @@
 //
 //  LE PAS M'EST ÉCRIT (24.10) : « Corrige LES TROIS appelants nommés —
 //  lohn/buero.js l.810, abschluss/repository.js l.267,
-//  verlauf/repository.js l.199. Pour chacun : vérifie dans la source que la
+//  verlauf/repository.js l.214 (l.199 avant 4dc514575c). Pour chacun : vérifie dans la source que la
 //  fenêtre est réellement connue au site, puis fais passer la spanne en
 //  REMPLACEMENT 1:1. Si la fenêtre n'est PAS sûrement connue pour l'un : NE le
 //  change pas, dis-le avec preuve. »
@@ -34,7 +34,7 @@
 //     septembre perd donc exactement les lignes qui comptent, et la cloche
 //     annonce un nombre plus petit que la vérité.
 //
-//  ③ `verlauf/repository.js:199`. Aucune fenêtre n'est connue là, même pas
+//  ③ `verlauf/repository.js:214`. Aucune fenêtre n'est connue là, même pas
 //     approximativement : la garde cherche la correction d'un clic ANTÉRIEUR
 //     (« le clic qui revient PLUS TARD », l.98), qui peut dater de n'importe
 //     quand. Et deux faits de la maison la rendent imbornable pour de bon :
@@ -161,15 +161,17 @@ describe("SIM5 · T10 — la spanne et les trois appelants nommés", () => {
   // ----------------------------------------------------------
   //  ③ LA GARDE DU DOUBLE CLIC — aucune fenêtre, même pas large.
   // ----------------------------------------------------------
-  describe("③ verlauf/repository.js:199 — la garde cherche un geste de n'importe quand", () => {
+  describe("③ verlauf/repository.js:214 — la garde cherche un geste de n'importe quand", () => {
     it("le site ne tient AUCUNE date : la relecture est nue, et c'est sa fonction", () => {
       const src = lies("../modules/verlauf/repository.js");
       // AUD-X-002 (04.11.2026) : la relecture reste SANS DATE (aucune spanne,
       // même fenêtre que verlaufListe) ; elle est seulement CIBLÉE sur l'aktion
       // que la garde cherche (verlaufListeGezielt → verlauf_gezielt).
-      expect(ligne(src, 199), "la ligne 199 relit le journal sans aucune date")
+      // M13, 04.12 : la ligne est passée de 199 à 214 (4dc514575c, M3 30.11, L8 C49/C53/C54 : cibles de cloche
+      // ajoutées plus haut) ; son texte est inchangé, mot pour mot.
+      expect(ligne(src, 214), "la ligne 214 relit le journal sans aucune date")
         .toMatch(/const log = await (verlaufListe\(\)|verlaufListeGezielt\(\{ aktionen: \["eintrag_richtiggestellt"\] \}\));/);
-      expect(ligne(src, 199)).not.toMatch(/spanne|von:|bis:/);
+      expect(ligne(src, 214)).not.toMatch(/spanne|von:|bis:/);
       // La garde se cherche elle-même dans le passé : le commentaire de la
       // porte le dit mot pour mot, et c'est la raison pour laquelle aucune
       // borne ne lui convient.
