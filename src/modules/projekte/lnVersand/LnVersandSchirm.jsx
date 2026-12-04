@@ -53,6 +53,7 @@ const CSS = `
 .lnv-abschnitt{margin:var(--sp-2) 0 0;font-size:var(--fs-xxs);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
 .lnv-fehler{color:#b3261e;font-size:var(--fs-sm)}
 .lnv .pa2-hinweis{max-width:72ch}
+.lnv>.sec-h .sec-t{text-transform:uppercase}   /* titre de carte en capitales, comme les autres cartes de Projekte (train17 B) ; le texte reste « LN-Versand (E-Mail) » */
 .lnv-meldung{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:1px solid var(--linie-weich);border-left:3px solid #b3261e;border-radius:var(--r-m);background:var(--flaeche)}
 .lnv-meldung-t{font-weight:var(--fw-text);color:var(--tinte)}
 :root[data-theme="dark"] .lnv-meldung{border-left-color:#ff8a80}
