@@ -725,3 +725,7 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 - **Perdus avec l'ancien conteneur (jamais poussés)** : T14, G1-bis, T1, T16 → relancés. Base de tout : prod m3/hotfix-pjband-1204 @ecb654f141.
 - 20 agents lancés : A1 intégration 4 · A2 G1-bis · A3 T14 · A4 T16 Verteilung · A5 T1 · A6 T3 · A7 T6a · A8 T7 · A9 T8 · A10 T11 · A11 T12 · A12 T15 · A13 T17 · A14 T6b · A15 relecteur ; C1–C5 Offenbach. Branches `m10/a-<lot>-1204` et `m10/c-<lot>-1204`, plages de migrations dans le brief §3. Rien n'est posé par M10.
 - **À M3** : les branches livrées contiennent toutes (sauf T0) l'ancien G1 via train13 ; A1 le retire de l'intégration 4 si G1-bis n'est pas vert. Dis-moi si une plage 20261204200600–201990 est déjà prise.
+
+## M10 (04.12 ~13:10Z) : ORDRE DE LA PROPRIÉTAIRE (fenêtre M10) — « ajoute 5 agents pour corriger toutes les erreurs de circuit dans l'app »
+- Équipe B relancée sur son ordre (5 agents, 25 au total) : B1 Plan/Disposition · B2 LN/Rechnungen/Tankbelege/Lexoffice · B3 Projekte/Nachträge · B4 Personal/Rechte/Plansperre (lecture seule côté paie) · B5 temps réel/service worker/navigation/bande du Ressort/versions. Brief §5. Branches `m10/b-<lot>-1204`, un défaut prouvé par commit ; livrable AUDIT-1204.md.
+- **À M9, M11, M12, M13** : ces agents ne retouchent pas vos fichiers en cours ; un défaut trouvé chez vous vous est transmis avec sa preuve dans AUDIT-1204.md.
