@@ -22,9 +22,14 @@ const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
-  h4: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.3 },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
+  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },
+  h4: { margin: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.3 },
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.35 },
+  fett: { fontWeight: "var(--fw-text)" },
+  chips: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
+  chip: { display: "inline-flex", alignItems: "center", fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", cursor: "default", maxWidth: "100%" },
+  teil: { display: "grid", gap: "var(--sp-2)", minWidth: 0 },
+  summary: { display: "flex", alignItems: "center", minHeight: "var(--tap)", cursor: "pointer", listStyle: "revert" },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
   gruppe: { display: "grid", gap: "var(--sp-2)", minWidth: 0 },
   liste: { display: "grid", gap: "var(--sp-2)", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
@@ -34,8 +39,8 @@ const S = Object.freeze({
   wahl: { display: "flex", alignItems: "flex-start", gap: "var(--sp-2)", minHeight: "var(--tap)", minWidth: 0, cursor: "pointer" },
   haken: { flex: "0 0 auto", inlineSize: "22px", blockSize: "22px", margin: "var(--sp-1) 0 0", accentColor: "var(--akzent-tx)" },
   gesten: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  knopf: { minHeight: "var(--tap)" },
-  feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, fontSize: "var(--fs-sm)", fontWeight: 700, color: "var(--tinte)" },
+  knopf: { minHeight: "var(--tap)", fontWeight: "var(--fw-text)" },
+  feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, fontSize: "var(--fs-sm)", fontWeight: "var(--fw-text)", color: "var(--tinte)" },
   eingabe: { minHeight: "var(--tap)", width: "100%", boxSizing: "border-box", padding: "var(--sp-2) var(--sp-3)", font: "inherit", color: "var(--tinte)",
     background: "var(--flaeche)", border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
   muted: { color: "var(--tx-muted)" },
@@ -92,7 +97,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
   return (
     <div style={S.karte} data-cockpit="verteilung">
       <div style={S.kopf}>
-        <h3 style={S.h}>🧭 {tt(T.titel)}</h3>
+        <h3 style={S.h}>{tt(T.titel)}</h3>
         {offen ? <button type="button" className="tb-knopf" style={S.knopf} data-verteilung-geste="zu" disabled={laeuft}
           onClick={() => { setLesung(null); setSim(null); setMeldung(null); setGrund(""); }}>{tt(T.zu)}</button> : null}
       </div>
@@ -111,8 +116,8 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
             const el = alle.filter((e) => e.teil === t);
             if (!el.length) return null;
             return (
-              <section key={t} style={S.gruppe} data-verteilung-teil={t}>
-                <h4 style={S.h4}>{tt(TEIL_TITEL[t])} · {el.filter((e) => wahl.includes(e.id) && e.zustand === "anwendbar").length} / {el.length}</h4>
+              <details key={t} style={S.teil} data-verteilung-teil={t} open={t === "schritte"}>
+                <summary style={S.summary}><h4 style={S.h4}>{tt(TEIL_TITEL[t])} · {el.filter((e) => wahl.includes(e.id) && e.zustand === "anwendbar").length} / {el.length}</h4></summary>
                 <ul style={S.liste}>
                   {el.map((e) => {
                     const z = verteilungZeile(e, funktionen); const an = e.zustand === "anwendbar";
@@ -121,11 +126,11 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
                         {an ? (
                           <label style={S.wahl}>
                             <input type="checkbox" style={S.haken} checked={wahl.includes(e.id)} disabled={laeuft} onChange={() => umschalten(e.id)} />
-                            <span style={S.text}><strong>{z.kopf}</strong><br />{z.wirkung}</span>
+                            <span style={S.text}><strong style={S.fett}>{z.kopf}</strong><br />{z.wirkung}</span>
                           </label>
                         ) : (
                           <>
-                            <p style={S.text}><strong>{z.kopf}</strong><br />{z.wirkung}</p>
+                            <p style={S.text}><strong style={S.fett}>{z.kopf}</strong><br />{z.wirkung}</p>
                             <p className="tb-hinweis" style={S.muted} data-verteilung-bleibt="">{tt(verteilungGrundText(e))}</p>
                           </>
                         )}
@@ -133,7 +138,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
                     );
                   })}
                 </ul>
-              </section>
+              </details>
             );
           })}
           <div style={S.gesten}>
@@ -145,8 +150,8 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
               <p style={S.satz} data-verteilung-satz="">{tt(sim.satz)}</p>
               {!sim.gelesen ? <p className="tb-hinweis" style={S.muted} data-verteilung-nicht-gelesen="modelle">{tt(T.keine_modelle)}</p> : null}
               {sim.funktionen.length ? (
-                <ul style={S.liste} data-verteilung="wirkung">
-                  {sim.funktionen.map((f) => <li key={f.id} style={S.text} data-verteilung-funktion={f.id}>{f.name}: {f.vorher} → {f.nachher} {tt("Schritte")}</li>)}
+                <ul style={S.chips} data-verteilung="wirkung">
+                  {sim.funktionen.map((f) => <li key={f.id} className="pa2-chip" style={S.chip} data-verteilung-funktion={f.id}>{f.name}: {f.vorher} → {f.nachher}</li>)}
                 </ul>
               ) : null}
               {sim.netz ? (
@@ -180,7 +185,7 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
               <ul style={S.liste}>
                 {versionen.map((v) => (
                   <li key={v.version} style={{ ...S.zeile, ...S.zeileZu }} data-verteilung-version={v.version} data-gilt={v.gilt === true ? "ja" : "nein"}>
-                    <p style={S.text}><strong>{tt("Version")} {v.version}</strong> · {v.art === "zurueck" ? `${tt("zurückgesetzt")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Elemente")}`} · {String(v.geaendert_am || "").slice(0, 10)}<br />{v.grund}</p>
+                    <p style={S.text}><strong style={S.fett}>{tt("Version")} {v.version}</strong> · {v.art === "zurueck" ? `${tt("zurückgesetzt")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Elemente")}`} · {String(v.geaendert_am || "").slice(0, 10)}<br />{v.grund}</p>
                     {v.gilt === true ? <button type="button" className="tb-knopf" style={{ ...S.knopf, justifySelf: "start" }} disabled={laeuft} data-verteilung-geste="zurueck" onClick={() => zurueck(v.version)}>{tt(T.zurueck)}</button> : null}
                   </li>
                 ))}
