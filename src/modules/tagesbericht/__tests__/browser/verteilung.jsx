@@ -10,14 +10,33 @@ import { css } from "../../../../styles.js";
 import { _bancVerteilungClientSetzen } from "../../verteilungDienst.js";
 import VerteilungKarte from "../../components/VerteilungKarte.jsx";
 import FX from "../fixtures/verteilung-vorschlag-1204.json";
+import E1 from "../fixtures/e1-ablaufvorlagen-staging.json";   // M40-V16 : les noms lisibles (voir plus bas)
+import { readFromKarte, schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+
+// M40-V16 (04.12) porte visuelle T16 : la carte des clés de PROD (ui:entete_alle_1123, ui:entete_modell_1123, ln:struktur_1203,
+// ui:zentrale_kopf = an) + les clés du lot AN, comme dans le Cockpit qui monte la carte. DONNÉES INVENTÉES.
+const KARTE = Object.freeze({ ...readFromKarte(), "ui:entete_alle_1123": "an", "ui:entete_modell_1123": "an", "ln:struktur_1203": "an",
+  "ui:zentrale_kopf": "an", "tagesbericht:netz": "an", "netz:cockpit_1202": "an", "netz:verteilung_1204": "an", "zwilling:verteilung_1204": "an" });
+schalterLeserSetzen(() => KARTE);
+window.__karte = KARTE;
 
 const q = new URLSearchParams(location.search);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
-const name = (id) => id.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+// M40-V16 (04.12) porte visuelle, défaut (a) : plus de noms translittérés depuis les ids (« Fuhrpark Uebergabe »). Les noms viennent de la
+// source existante : la lecture seule staging du 28.11 (fixture E1 : tagesbericht_funktionen.name et tagesbericht_ablaeufe.name, aucun nom
+// de personne), comme le Cockpit les passe à la carte (Stamm › funktionen, modèles lus). Deux fonctions plus récentes que cette lecture :
+// leur nom dans l'export prod lecture seule du 28.11 (travail/M8/ablaeufe/ablaeufe-prod-20261128.json).
+const NAME_F = Object.fromEntries([...E1.funktionen.map((f) => [f.id, f.name]),
+  ["projekt_altlasten_steuer", "Projektmanagement, Altlasten & Steuern"], ["ausschreibung_qm", "Ausschreibungen & Qualitätsmanagement"]]);
+const NAME_A = Object.fromEntries(E1.modelle.map((m) => [m.id, m.name]));
+const name = (id) => NAME_A[id] || NAME_F[id] || id;
 const M = Object.entries(FX.modelle).map(([id, ss]) => ({ id, name: name(id), version: 1,
   schritte: ss.map((s) => ({ nr: s.nr, funktion_id: s.funktion_id, titel: s.titel, frist_werktage: s.frist_werktage })) }));
 const F = [...new Set(M.flatMap((m) => m.schritte.map((s) => s.funktion_id)))].map((id) => ({ id, name: name(id) }));
 const SPERRE = { "vertretung:einsatzleitung": "vier_augen", "vertretung:buchhaltung": "vier_augen", "vertretung:personal_lohn": "lohn", "vertretung:verwaltung": "lohn" };
+// ?int6=1 : le serveur de l'INTÉGRATION 6 (20261204201980, décision M10 71) — les 3 étapes des Abläufe classés « paie » arrivent
+// « gesperrt » / grund « lohn » (elles gardent leur porteur d'aujourd'hui). Le client ne juge rien : il affiche ce que le serveur dit.
+if (q.get("int6") === "1") for (const id of ["schritt:fahrzeug_schaden#2", "schritt:material_verlust#2", "schritt:material_verlust#5"]) SPERRE[id] = "lohn";
 const zustand = { version: 0, versionen: [], stand: "0123456789abcdef0123456789abcdef", angewendet: new Set() };
 const lesen = () => ({ an: true, heute: "2026-12-04", stand: zustand.stand,
   liste: Object.fromEntries(["schritte", "aufgaben", "vertretungen", "abteilungen"].map((t) => [t, FX.liste[t].map((e) => ({ ...e,
