@@ -2642,6 +2642,56 @@
    "fiche": "docs/schalter/ln-mail-ms-1203.md",
    "migration": "20261203001200_ln_mail.sql",
    "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:tuev_60_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-tuev-60-server-1204.md",
+   "migration": "20261204200100_fuhrpark_tuev_60_server.sql",
+   "bemerkung": "04.12 (M10, lot T4a) : AUS (clé absente) = fuhrpark_tuev60_ticken rend {lauf: aus} sans rien lire ; FuhrparkWaechter pose le palier 60 du TÜV comme hier. AN (et waechter_uhr.aktiv) = le job fuhrpark-tuev-60 (06:19 Berlin) pose le palier 60 (mêmes ids, destinataires, textes que le navigateur) et le navigateur ne l'envoie plus (il ne le retire pas non plus : raeumeAuf inchangé)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fuehrerschein_60_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fuehrerschein-60-server-1204.md",
+   "migration": "20261204200110_fuhrpark_fuehrerschein_60_server.sql",
+   "bemerkung": "04.12 (M10, lot T4a) : AUS = fuhrpark_fs60_ticken {lauf: aus} ; FuehrerscheinWaechter pose le palier 60 comme hier. AN (avec fuhrpark:fz02_fristen_glocken = an et waechter_uhr.aktiv) = le job fuhrpark-fs-60 (06:29 Berlin) pose le palier 60 du permis, mêmes ids que le navigateur, qui ne l'envoie plus."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:adac_frist_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-adac-frist-1204.md",
+   "migration": "20261204200120_fuhrpark_adac_frist.sql",
+   "bemerkung": "04.12 (M10, lot T5a) : AUS = fuhrpark_adac_ticken {lauf: aus}, tagesbericht_netz_ereignisse_fuhrpark identique à 20261129901500 (aucun fait adac_faellig), lien S100 absent du catalogue. AN = fin du Schutz ADAC (J-30 / J-7 / J0 / abgelaufen) sonne au porteur du jour de lager_fuhrpark (sinon dispo:fuhrpark), job fuhrpark-adac 06:39 ; fait Netz fuhrpark:adac_faellig → S100 → Ablauf fahrzeug (niveau 1, après le « Ja » de la Leitung)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:miete_ende_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-miete-ende-server-1204.md",
+   "migration": "20261204200130_material_miete_ende_server.sql",
+   "bemerkung": "04.12 (M10, lot T5b) : AUS = material_miete_ende_ticken {lauf: aus}, groupe D2 material non appelé, lien S101 absent. AN = fin de location (J-3..J-1 / J0 / überfällig) sonne au porteur du jour de material_logistik (sinon dispo:material), job material-miete-ende 06:49, sans aucun montant ; fait Netz material:miete_ende (20261204200150) → S101 → Ablauf mietmaterial (argent : niveau 1, avertit seulement)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:bestand_niedrig_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-bestand-niedrig-server-1204.md",
+   "migration": "20261204200140_material_bestand_niedrig_server.sql",
+   "bemerkung": "04.12 (M10, lot T4b) : AUS = material_bestand_ticken {lauf: aus} ; MaterialWaechter émet et retire « Mindestbestand unterschritten » comme hier. AN (et waechter_uhr.aktiv) = le job horaire material-bestand mène cette famille (mêmes ids que le navigateur, porteur du jour de material_logistik sinon dispo:material, retrait sans DELETE, garde 1064) et MaterialWaechter ne l'émet ni ne la retire plus ; fait Netz material:bestand_niedrig (20261204200150) → S102 → Ablauf materialbestellung (niveau 1)."
   }
  ]
 }

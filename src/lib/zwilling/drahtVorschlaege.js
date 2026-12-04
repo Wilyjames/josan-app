@@ -267,11 +267,38 @@ export const DRAHT_QE_1202 = Object.freeze([
   s("F24", "ende:altfall_klaerung", "prozess_verbesserung", { wenn: "Ursache liegt in einem Ablauf (QE6 ; Schalter netz:draht_qe_1202)" }),
 ]);
 
+// ------------------------------------------------------------
+//  M10 lots T4b + T5 (04.12) · TROIS FAITS DU SERVEUR, TROIS LIENS (hier : aucun). Chacun derrière SA clé SERVEUR, lue
+//  aussi côté app (`schalterAn`) et côté edge (la carte read_from) : clé AUS, le lien n'existe pas — catalogue, écran
+//  « Verbindungen » et passage du Netz d'hier, octet pour octet. AN, il s'ajoute à la FIN et reste « offen » tant que la
+//  Leitung n'a pas dit « Ja » (tagesbericht_draht_entscheiden) : un humain valide le lien, puis chaque proposition.
+//  Les trois touchent de l'argent (ADAC à renouveler, Mietmaterial, commande) : schutz « geld » → niveau 1 au plus,
+//  proposer seulement. Ids : la forme du serveur (^[A-Z][0-9]{2,3}$). Fiches : docs/schalter/*-1204.md.
+// ------------------------------------------------------------
+export const DRAHT_T45_SCHALTER = Object.freeze({
+  S100: "fuhrpark:adac_frist_1204",
+  S101: "material:miete_ende_server_1204",
+  S102: "material:bestand_niedrig_server_1204",
+});
+export const DRAHT_T45_1204 = Object.freeze([
+  s("S100", "ereignis:fuhrpark:adac_faellig", "fahrzeug", { schutz: ["geld"], wenn: "ADAC-Schutz des Fahrzeugs endet in den nächsten 30 Tagen (oder ist seit höchstens 30 Tagen abgelaufen), Fahrzeug nicht stillgelegt (M10 T5a 04.12 ; Schalter fuhrpark:adac_frist_1204)" }),
+  s("S101", "ereignis:material:miete_ende", "mietmaterial", { schutz: ["geld"], wenn: "Rückgabe von Mietmaterial an den Vermieter in den nächsten 3 Tagen fällig (oder seit höchstens 30 Tagen überfällig) (M10 T5b 04.12 ; Schalter material:miete_ende_server_1204)" }),
+  s("S102", "ereignis:material:bestand_niedrig", "materialbestellung", { schutz: ["geld"], wenn: "Lagerbestand eines Artikels unter dem Mindestbestand (M10 T4b 04.12 ; Schalter material:bestand_niedrig_server_1204)" }),
+]);
+
 /** M9 (02.12) : le catalogue selon la clé `netz:draht_qe_1202` (lue par l'appelant : `schalterAn` côté app, la carte
- *  read_from côté edge). Seul `true` ajoute les liens QE ; sinon DRAHT_VORSCHLAEGE, le même objet (hier : DRAHT_VORSCHLAEGE seul). */
-export function drahtKatalog(qeAn = false, t2 = null) {   // M10 (04.12) lot T2 : + t2 (t2Schalter) ; seul t2.antragArt === true change le catalogue (hier : qeAn seul)
+ *  read_from côté edge). Seul `true` ajoute les liens QE ; sinon DRAHT_VORSCHLAEGE, le même objet (hier : DRAHT_VORSCHLAEGE seul).
+ *  M10 (04.12) : `t45` = { <clé>: true } (DRAHT_T45_SCHALTER) ajoute à la fin les liens dont la clé est AN ; absent, vide ou
+ *  tout AUS : le MÊME objet qu'hier.
+ *  M10-A1 (04.12) intégration 4 — T2 et T4+T5 avaient pris chacun le 2e paramètre : `t2` (t2Schalter : seul t2.antragArt === true
+ *  change le catalogue) reste le 2e, `t45` devient le 3e et vaut par défaut le 2e (les deux cartes n'ont aucune clé commune :
+ *  t2 = noms « antragArt »…, t45 = clés read_from « fuhrpark:… », « material:… ») — donc drahtKatalog(qeAn, t2) et
+ *  drahtKatalog(qeAn, t45) rendent chacun ce que leur lot rendait ; l'edge passe les deux : drahtKatalog(qeAn, t2, t45). */
+export function drahtKatalog(qeAn = false, t2 = null, t45 = t2) {   // M10 (04.12) lot T2 : + t2 ; lots T4b + T5 : + t45 ; M10-A1 : les deux (hier : qeAn seul)
   const basis = qeAn === true ? DRAHT_MIT_QE : DRAHT_VORSCHLAEGE;
-  return t2 && t2.antragArt === true ? antragArtKatalog(basis) : basis;   // M10 (04.12) lot T2 (hier : return basis)
+  const mitArt = t2 && t2.antragArt === true ? antragArtKatalog(basis) : basis;   // M10 (04.12) lot T2 (hier : basis)
+  const an = t45 && typeof t45 === "object" ? DRAHT_T45_1204.filter((d) => t45[DRAHT_T45_SCHALTER[d.id]] === true) : [];   // M10 (04.12) lots T4b + T5
+  return an.length ? Object.freeze([...mitArt, ...an]) : mitArt;
 }
 const DRAHT_MIT_QE = Object.freeze([...DRAHT_VORSCHLAEGE, ...DRAHT_QE_1202]);
 
