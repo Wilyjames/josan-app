@@ -252,7 +252,7 @@ export function ueberlappt(zeitraum, von, bis) {
 //  zone » : il rend `null`, et le Postfach écrit « nicht gemessen ».
 // ------------------------------------------------------------
 /** OF-1 (03.12) — la liste de zones du modèle ; pour un InfraGO de la variante « Infrago Büro »
- *  (figée sur le document, ou recalculée et passée par l'appelant), la seule zone `ln_management`.
+ *  (figée sur le document, ou recalculée et passée par l'appelant), les zones `ln_management` ET `auftraggeber`.
  *  Sans variante : la table d'aujourd'hui. */
 function zonenListeFuer(modell, variante) {
   if (!modell || !Object.prototype.hasOwnProperty.call(LNW_UNTERSCHRIFTEN, modell)) return null;

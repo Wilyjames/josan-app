@@ -81,6 +81,36 @@ gezogen, nie wiederverwendet, ohne Doppel bei Gleichzeitigkeit; neues Jahr → w
 - Bänke: `src/modules/ln/__tests__/of1-ln-nummer-format.test.js`, `of1-ln-nummer-zaehler-pglite.test.js`,
   `of1-ln-buchstabe-garde-pglite.test.js`, `of1-ln-buchstabe-schirm.test.jsx`.
 
+## Scheibe Nummern-Journal (Branche `m9/of1-nummer-1204`, Los « of1-nummer », M3 vor dem Einschalten)
+Trous acceptés (décision M3 04.12) : le numéro identifie le LN, ce n'est pas une facture ; chaque tirage est
+journalisé (projet, année, n, qui, quand, LN reçu ou perdu).
+- Migration `supabase/migrations/20261204000100_ln_nummer_journal.sql` (20261203004300 unverändert):
+  - Tabelle `public.ln_nummer_journal (projekt_key text, jahr int, n int, gezogen_von uuid, gezogen_am timestamptz
+    default now(), ln_id text null)`, PK `(projekt_key, jahr, n)`; RLS an, keine Policy; `revoke all`
+    public/anon/authenticated, `grant select` service_role; Klasse `betrieb` (Muster `ln_nummer_zaehler`).
+  - `ln_nummer_ziehen(text, integer)` neu definiert: Körper von 20261203004300 IDENTISCH + ein Insert ins Journal
+    (`ln_id` null, `gezogen_von = auth.uid()`) in derselben Transaktion wie der Zähler. Auch ein direkter Aufruf
+    (lnb/chefin/master) steht also im Journal.
+  - `ln_nummer_zuordnen(p_projekt_key text, p_jahr integer, p_n integer, p_ln_id text) returns boolean` —
+    SECURITY DEFINER, `search_path = ''`; AUS → 55000; ohne Sitzung / ohne `schreiben.ln` → 42501; Form → 22023;
+    nie gezogen → P0002; setzt `ln_id` nur wenn null; gleiche `ln_id` → true (idempotent); andere → 23505.
+    EXECUTE wie `ln_nummer_ziehen` (authenticated, service_role).
+  - « Verloren » = Journalzeile mit `ln_id` null. Lesefunktion für die Leitung:
+    `ln_nummer_verloren(p_projekt_key text default null, p_jahr integer default null)` → (projekt_key, jahr, n,
+    gezogen_von, gezogen_am); SECURITY DEFINER, nur lesend; ohne `sonder.vollzugriff` → 42501; AUS → 55000.
+    Eine sehr junge Zeile (Sekunden) kann eine laufende Geburt sein. Dieselbe Abfrage für den Betrieb (service_role):
+    `select projekt_key, jahr, n, gezogen_von, gezogen_am from public.ln_nummer_journal where ln_id is null order by 1, 2, 3;`
+  - Inverse `supabase/rollback/20261204000100_ln_nummer_journal_inverse.sql` (nie automatisch; 55000 solange der
+    Schlüssel `an` ist; entfernt `ln_nummer_zuordnen` / `ln_nummer_verloren`, setzt den Körper von
+    `ln_nummer_ziehen` aus 20261203004300 zurück; das JOURNAL bleibt). Vor dem Inverse von 20261203004300 spielen.
+- Client: nach einer ERFOLGREICHEN Geburt mit Nummer ruft `dokumentAblage.nachfuehren` (ablage.js, gleiche Zeile
+  wie das Speichern) `lnNummerZuordnen(dok)` des Aufrufers; planFolger und LnwTab geben `lnNummerNachGeburt`
+  (lnNummerBruecke.js) mit, das die gezogene Nummer kennt und `lnNummerZuordnen(supabase, projekt, jahr, n, dok.id)`
+  (lnNummer.js, AUS: kein Aufruf, wirft nie) aufruft. Scheitert die Geburt oder die Zuordnung, bleibt die Nummer
+  « verloren » im Journal — kein Neuversuch, keine Wiederverwendung.
+- Bänke: `src/modules/ln/__tests__/of1-ln-nummer-journal-pglite.test.js`,
+  `src/lib/dokument/__tests__/of1-nummer-zuordnen-1204.test.js`.
+
 ## Offen (spätere Scheiben)
 Vorbereitung im planFolger, Gabarit-Wahl beim PDF-Füllen, Freigabe-Garde im LN-Manager.
 
