@@ -38,3 +38,6 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 ## 04.12 — db-manifest fenêtre g6
 - m13/rouges-1203 @ 8212372be8 : scripts/db-manifest.mjs reconnaît la fenêtre g6 (mois de Berlin + 7, policies identiques à event_log_2027_06) ; banc 3 cas src/__tests__/m13-g6-fenster/ vert UTC + Berlin. Lecture prod et --schreiben : M3/A.
 - Suite par tranches : en cours.
+
+## 04.12 — base prod e379d421f4
+- Fusionnée : m13/rouges-1203 @ 5d049364e5. 25 bancs M13 + m02-manifest-rekonstruktion verts UTC + Berlin. register-v5 rendu-browser seul 104/104.
