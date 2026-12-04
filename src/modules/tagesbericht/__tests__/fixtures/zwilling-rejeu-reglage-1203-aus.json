@@ -1,0 +1,24 @@
+{
+ "basis": "fc3f77f57a",
+ "basis_rejouee": "35e5c3b641 (04.12, base prod de la revue M3) : les trois empreintes rejouées sur cet arbre, identiques — fixture inchangée",
+ "karte": {
+  "tagesbericht:modul": "an",
+  "tagesbericht:ablauf": "an",
+  "tagesbericht:netz": "an",
+  "netz:leitung_bildschirm_1201": "an",
+  "zwilling:steuerung_1201": "an",
+  "netz:echt_anwenden_1202": "an",
+  "netz:schutz_liste_1202": "an",
+  "zwilling:leitstand_1201": "an",
+  "netz:cockpit_1202": "an",
+  "zwilling:was_waere_1203": "an"
+ },
+ "cockpit_leitung": "921f1e90246f3ca8bbcf0d1e589e837e",
+ "cockpit_verwaltung": "59ad71f8e2851c73683f9146329144c0",
+ "steuerung": "8cf8097a2febe519f484768c6620a0f0",
+ "laengen": {
+  "cockpit_leitung": 22714,
+  "cockpit_verwaltung": 20919,
+  "steuerung": 2459
+ }
+}

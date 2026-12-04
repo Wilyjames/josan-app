@@ -16,6 +16,7 @@ import { kontoAktuell } from "../../../lib/storage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { ablaufGesten as GESTEN } from "../ablaufRepository.js";
 import { weitergebenText, ERLEDIGT_LABEL } from "../ablauf.js";
+import NetzQvLesen from "./NetzQvLesen.jsx"; import { qvLesenHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung : « Mein Teil des Netzes » (clé AUS : jamais monté)
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
 
@@ -32,6 +33,7 @@ function ichVon(ich) {
 export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN, ich: ichProp = null, start = null } = {}) {
   const heute = heuteProp || heuteIso();
   const [ich] = useState(() => ichVon(ichProp));
+  const [qv] = useState(() => qvLesenHier(ich.drole));   // M10 (03.12) : clé zwilling:qv2_entlastung_1203 ET profil Büro hors Leitung (le serveur filtre)
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : null));
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -59,8 +61,8 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
     await laden();
   };
 
-  if (!schritte || (!schritte.length && !meldung)) return null;
-  return (
+  const leer = !schritte || (!schritte.length && !meldung);   // M10 (03.12) : la condition d'hier, nommée (hier : return null en ligne)
+  const meine = leer ? null : (
     <section className="tb-ablauf" data-anker="tagesbericht.ablauf.meine" aria-label={tt("Meine Ablauf-Schritte")}>
       <div className="tb-ablauf-kopf"><h3>{tt("Meine Ablauf-Schritte")}</h3></div>
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
@@ -85,4 +87,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
       </ul>
     </section>
   );
+  // M10 (03.12) zwilling-qv2-entlastung : clé AUS → `meine` (null ou la section d'hier, à l'octet) ; AN → « Mein Teil des Netzes »
+  // à une place FIXE (2e enfant) : il ne se remonte pas quand les étapes arrivent (une seule lecture)
+  return qv ? <>{meine}<NetzQvLesen /></> : meine;
 }

@@ -1,0 +1,23 @@
+{
+  "basis": "fc3f77f57a",
+  "md5": {
+    "leitung_tab": "ce30fd8c889fbac96ba44f64c3fa0aae",
+    "leitung_cockpit": "2c899c8e48170371d752e4926eb78906",
+    "el_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+    "el_leer": "d41d8cd98f00b204e9800998ecf8427e",
+    "abteilung_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+    "abteilung_leer": "d41d8cd98f00b204e9800998ecf8427e",
+    "buero_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+    "buero_leer": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "laenge": {
+    "leitung_tab": 11697,
+    "leitung_cockpit": 23386,
+    "el_schritte": 587,
+    "el_leer": 0,
+    "abteilung_schritte": 587,
+    "abteilung_leer": 0,
+    "buero_schritte": 587,
+    "buero_leer": 0
+  }
+}
