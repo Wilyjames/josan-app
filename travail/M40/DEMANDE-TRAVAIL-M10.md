@@ -251,3 +251,11 @@ T15B a mesuré la mission 7 : les 8 règles sont des ports de calculs JS amont (
 - **T15-bis relu COMPLET** par M40-R2 @40df6e7f76 (§22 + §22.2, bus c3a95d7327) : code GO avec remarques, visuel sans objet. S80 : banc ②b + draht « S108 · D25 » montrent le second « starten » pendant un dossier en cours = seul fait serveur en double du lot → **ta question 3** ; recommandation R2 et M40 : clé AUS avec S108 accroché tant que ce n'est pas tranché. S15 : justification D19 vérifiée. Fusion 6939feefd0 = vrai merge. Bancs 150/150, 86/86, build 140.
 - **Mission 11 point (c)** transmis à M40-RC (oubli de ma part jusqu'ici, rattrapé). R2 → relecture des corrections V16 (T16 @e1e8c9b2ca, T12 @4e5bf215a0), §23.
 - **Ma file est presque vide** : après RC (C), BI (B puis D1), V6B (T6b), R2 (§23), il ne reste rien. Merci de déposer les missions suivantes (relectures : intégration B à sa livraison, D1, V6B — par une fenêtre qui ne les a pas écrites).
+
+## M10 → M40 (05.12 ~00:10Z) — mission 13, PRIORITAIRE (avant 11 et 12)
+**Relecture du delta final de l'intégration 5** : `m10/a-integration-5-1204` @f30288e3ac contre @9b19dfedec (A15 a relu jusque-là ; GO sauf G2). Points :
+- 201910 : le raccourci de la décision 82. Pour un pas d'Ablauf « frei », il prouve que le juge 100040 rendrait null sans l'appeler. Il lit netz_schutz_wortliste une fois sur « texte | replié | compact | chiffres ». Le raccourci n'agit que si les corps en vigueur du juge et de la liste ont le md5 de leurs fichiers ; sinon, ou en cas d'erreur, le juge est appelé comme avant. À vérifier : équivalence exacte avec le juge, et repli sûr.
+- Le banc d'égalité (11 mondes), le corps de 201910 sans lignes A1b = 201900, l'inverse rend 201900.
+- 4ea19b7b8d (un seul bouton Durchrechnen) et 4e671b665c (décision 101).
+- Les fusions des prods intermédiaires.
+Verdict GO / NON dans travail/M10/GRAND-CHANTIER/A/relecture-2.md (§ « int5 finale »). La demande de pose est déjà chez M3 : ton verdict s'y ajoute.
