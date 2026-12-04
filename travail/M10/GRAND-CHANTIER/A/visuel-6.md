@@ -1,7 +1,7 @@
 # Porte visuelle de l'intégration 6 — M10-V5 (T7, T12, G1-bis, T6a)
 
 Branche `m10/a-visuel-6-1204` (worktree /home/user/wt/visuel-6), partie de origin/m10/a-integration-6-1204 @60d434c469.
-Tête poussée : voir « État » en bas (mis à jour à la fin).
+Tête poussée : **@83a565627b** (origin/m10/a-visuel-6-1204).
 
 Ordre de la propriétaire : tous les interrupteurs allumés, écran premium ; une fonctionnalité n'arrive en prod que si son écran est premium.
 Règles tenues : présentation seulement (aucun calcul, donnée, droit, texte métier changé) ; sous AUS rien ne change (bancs *-aus à l'octet verts) ;
@@ -38,7 +38,11 @@ case + libellé, colonnes, emoji, cibles ≥ 44 px, contraste AA).
 AUS : les helpers partagés reçoivent un style optionnel `undefined` sous AUS (aucun attribut posé) ; NetzRegelTest garde `S` à l'octet hors clé globale
 (`const P = glob ? SG : S`). Les bancs *-aus des lots (md5) restent verts sans modification.
 
-## 3. Assertion d'un autre lot touchée (une seule) — QUESTION
+## 3. Assertions AN remplacées (principe de la décision 65) — QUESTION à M10
+
+Aucune assertion AUS touchée ; aucune borne relevée. Trois attentes « AN = rendu d'hier » remplacées par l'attente AN exacte du rendu premium :
+
+### 3a. G1-bis : libellé du bouton
 
 `zwilling-rejeu-global-1204-browser.test.js` ③ (AN, global) attendait `knopf: "▶ Simulieren"` (innerText du bouton après Abbrechen).
 Sous la clé globale, le glyphe ▶ est devenu l'icône chevron (aria-hidden) → innerText `"Simulieren"`. J'ai remplacé l'attente par `"Simulieren"`
@@ -46,19 +50,63 @@ Sous la clé globale, le glyphe ▶ est devenu l'icône chevron (aria-hidden) �
 Sous AUS (bancs 1203 : `zwilling-rejeu-reglage-1203-browser`), « ▶ Simulieren » reste à l'identique et son assertion n'est pas touchée.
 Si M10 préfère ne pas toucher ce banc : revenir au glyphe ▶ pour ce seul bouton (une ligne dans NetzRegelTest.jsx), au prix d'un emoji à l'écran.
 
-## 4. Bancs
+### 3b. T7 `zwilling-funktion-regler-1204-aus.test.jsx` : formes cockpit_t9 et cockpit_alles
 
-(voir section État)
+Le banc AUS de T7 rend le Cockpit sous 5 formes ; deux d'entre elles allument des clés AN d'AUTRES lots (T7 éteint) :
+cockpit_t9 (clé T9) et cockpit_alles (toutes les clés du jumeau sauf T7 : T9, T10, G1-bis …). La fixture (base 0f97a0f99a) contient donc le rendu
+d'hier de ces lots sous AN — rendu que les portes 5 et 6 ont rendu premium.
+- cockpit_t9 → `4f102d6c78b7561fe2dff0e0ad56cbe5` = exactement la nouvelle empreinte AN de T9 de la décision 65 (même md5 que le banc de T9).
+- cockpit_alles → `08a660b28851f5e1e55438bffb7a3001` ; vérifié contre la base int-6 (rendu serveur des deux) : même texte ligne à ligne
+  (112 lignes, hors glyphes remplacés par des icônes) et mêmes 53 boutons/champs avec les mêmes attributs data-/aria-/disabled/title/type/value.
+Mise en œuvre : `const ERWARTET = { ...BASIS.md5, cockpit_t9: …, cockpit_alles: … }` (commentaire → décision 65), utilisé aux 3 endroits où
+`BASIS.md5[n]` était attendu ; la fixture JSON n'est pas touchée ; les formes cockpit, cockpit_steuerung, tab et rein restent la base à l'octet,
+sous les 5 formes d'AUS. Même force d'assertion (md5 exact).
+
+### 3c. Régression de la porte 5 corrigée (knopf-grund-1204, M9)
+
+`knopf-grund-1204.test.js` compte dans NetzCockpit.jsx les 4 `title={…}` des boutons refusés : la porte 5 avait dédoublé le bouton
+« Durchrechnen » de T9 (AN premium / AUS d'hier) → 5. Corrigé dans NetzCockpit.jsx (un seul bouton, style et icône selon la clé ; AUS : même
+DOM qu'hier, `"▶ "` puis le libellé, mêmes deux nœuds texte). Le banc de M9 n'est pas touché ; il passe.
+
+## 4. Bancs (tout via `banc.sh --seul`, TZ=UTC et TZ=Europe/Berlin)
+
+| Groupe | UTC | Berlin |
+|---|---|---|
+| Porte visuelle 6 + 5 (Chromium, 390/1280 × clair/sombre, captures) | 8/8 | 8/8 |
+| funktion-regler-1204-browser + kette-fusion-1204-browser | 3/3 | 3/3 |
+| rejeu-global-1204-browser + rejeu-reglage-1203-browser (AUS : « ▶ Simulieren » intact) | 5/5 | 5/5 |
+| eskalation / was-waere-komplett / lernen-komplett 1204-browser | 4/4 | 4/4 |
+| 49 fichiers légers (tous les *-1204-aus/karte/test des lots T6a/T6b/T7/T9/T10/T11/T12/T16/T17/G1/G2, kette-fusion lib, knopf-grund, 1203-aus, netz-cockpit 1202, netz-leitstand, t45, design.schrift-einheitlich) | 469/470 (*) | 469/470 (*) |
+| pglite (signal-regler, funktion-last, t11, vertretung, a16 wächter) | 76/76 | 76/76 |
+| audit-schirm-rendu | 579/579 | 579/579 |
+| build | 140 assets (MAX_ASSETS 140), EXIT 0 | — |
+
+(*) le seul rouge : `schritt-steuerung-1204-aus` « AN (contre-épreuve) » — **rouge aussi sur la base int-6 @60d434c469** (vérifié, worktree de base) :
+le lot T8 a remplacé son `<div data-anker=…schritt>` par `<section class="tb-schritt">` (sa propre porte visuelle, WIP) sans mettre à jour
+son banc. T8 = A9, hors de mon périmètre : non touché. À transmettre à A9.
+UTC : la ligne des légers a été relancée après le dernier commit (T7-aus + knopf-grund + was-waere-komplett-aus : 11/11) ; Berlin a tourné sur la tête finale.
 
 ## 5. Hors périmètre / hérité
 
 - SignalReglerTeil.jsx : erreur eslint préexistante (no-useless-assignment `l`, ~l. 51) déjà sur la base int-6 : logique, non touchée.
-- audit-schirm-rendu ⑨ (projekte/TrackerRegister) rouge déjà sur la base : hérité, pas de la porte.
+- schritt-steuerung-1204-aus (T8) rouge sur la base : voir § 4.
+- audit-schirm-rendu : vert cette fois (579/579).
 
 ## 6. Captures
 
-/home/user/bus/travail/M10/captures-visuel-1204/{T7,T12,G1bis,T6a}/ : `<écran>-{vorher,nachher}-{390,1280}-{hell,dunkel}.png` + protocoles json.
+/home/user/bus/travail/M10/captures-visuel-1204/{T7,T12,G1bis,T6a}/ (16 images chacun) : `<écran>-{vorher,nachher}-{390,1280}-{hell,dunkel}.png` ;
+protocoles `protokoll-visuel-6-vorher.json` (52 défauts) et `protokoll-visuel-6-nachher.json` (0 défaut). Bus @2f9c5fee92 (coord/bus-1111).
+Écrans : T7 funktion-zu / funktion-ergebnis ; T12 fusion-zu / fusion-ergebnis ; G1bis global-entwurf / global-ergebnis ; T6a regler-zu / regler-simuliert.
 
 ## État
 
-En cours : chaîne de bancs UTC/Berlin/build.
+Terminé. Branche poussée @83a565627b (contient visuel-5 @95bcb12168). Bus @2f9c5fee92.
+Commits de la porte 6 : 29e34522cb (fusion visuel-5), e4733eb970 (restyle), 0da75571a1 (banc + scènes), 4ce447ffd6, 5b96b335b7, 83a565627b.
+Nettoyage : instantanés retirés (visuel-6-vorher, int6-basis, v6-bilder, v6-dist). Restent les worktrees /home/user/wt/visuel-5 et /home/user/wt/visuel-6
+(sources seulement, node_modules en lien) — à retirer après la fusion par A16b.
+
+## Questions à M10
+
+1. § 3a : accepter « Simulieren » (sans ▶) dans le banc AN du global (G1-bis), ou revenir au glyphe ?
+2. § 3b : accepter les empreintes AN cockpit_t9 / cockpit_alles dans le banc AUS de T7 (principe de la décision 65) ?
+3. § 4 : schritt-steuerung-1204-aus (T8/A9) rouge dès la base int-6 — à transmettre à A9.

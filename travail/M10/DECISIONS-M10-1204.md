@@ -110,3 +110,8 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 76. TodoEcke : au branchement (T3-bis), l'objet n'est accepté que s'il est un identifiant, jamais un texte libre ni un nom.
 77. Cas rare sichtbar_ab (trg_10 après trg_06) : accepté, la ligne reste au panneau ; à écrire dans la fiche.
 78. V5 (@95bcb12168) : la contre-épreuve T10 « reste du Cockpit à l'octet » retire aussi la carte Entlastung avant de comparer — accepté, la carte étant contrôlée par sa propre empreinte AN explicite (décision 65).
+
+## Porte visuelle de l'intégration 6 (V5, m10/a-visuel-6-1204 @83a565627b ; rapport A/visuel-6.md)
+79. G1-bis, banc AN global `zwilling-rejeu-global-1204-browser.test.js` ③ : l'attente `knopf: "Simulieren"` (le ▶ est devenu une icône du design system) est acceptée. Le `toEqual` reste strict et « ▶ Simulieren » reste intact sous AUS (banc 1203). Pas de retour à l'emoji : la règle 7 du style cible interdit les emojis isolés.
+80. T7, banc AUS `zwilling-funktion-regler-1204-aus.test.jsx` : les empreintes AN des formes cockpit_t9 (4f102d6c…, celle de la décision 65) et cockpit_alles (08a660b2…) sont acceptées. Ce sont des formes où les clés AN d'AUTRES lots sont allumées, T7 restant éteint. V5 a vérifié même texte (112 lignes) et mêmes 53 commandes avec leurs attributs. La fixture et les 5 formes AUS restent à l'octet. Même principe que la décision 65.
+81. `schritt-steuerung-1204-aus` (T8), contre-épreuve AN rouge dès la base int-6 : la cause est un WIP d'A9 (`<section class="tb-schritt">`). A9 met à jour l'empreinte AN de SA contre-épreuve dans sa porte visuelle, sans toucher la partie AUS ni affaiblir l'assertion. A16b refusionne T8 quand A9 livre.
