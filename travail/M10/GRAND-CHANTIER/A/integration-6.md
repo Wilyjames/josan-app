@@ -157,3 +157,14 @@ Constats précis pour le successeur (lus sur m10/zw-schritt-ende-1204 @2c68807f8
 |---|---|
 | a0cd06fa8d | merge de m10/a-t16-verteilung-1204 @d3f78dd6e8 (version A4 ; l'ancienne zw-verteilung jamais prise). 5 conflits, tous d'union : ETAT-CIBLE.json/.md (+ netz:verteilung_1204), manifeste (+ 200500), NetzCockpit.jsx (import + montage VerteilungKarte après ceux de T7/T11/T12/T17), vertretung-pglite NACH (union triée : + 200500 ; 20261204300000 UNE fois, condition 7). Légers : 13 fichiers (cockpit-1202 ×4, verteilung aus/AN, T7/T11/T12/T17/T8 voisins, was-waere-komplett) 118/118 UTC et Berlin. |
 | 325d31e43b | décision 71 : **20261204201980** netz_verteilung_paie_vorsicht (+ inverse) : `netz_verteilung_zustand` = corps de 200500 À L'OCTET + 1 ligne « -- décision M10 71 » : une des 3 étapes (fahrzeug_schaden#2, material_verlust#2, #5) qui serait « anwendbar » devient « gesperrt / lohn » (texte et refus 22023 d'Übernehmen existants). Banc neuf src/modules/tagesbericht/__tests__/a16b-verteilung-paie-vorsicht-1204-pglite.test.js (corps à l'octet + 1 ligne ; 3 gesperrt, 15 autres = sans la prudence ; Übernehmen 22023 sans écriture ; AUS 55000 ; inverse). Banc du lot T16 rejoué dans SON monde (sans 201980, comme les bancs T17 d'A16). Manifeste (koerper netz_verteilung_zustand) ; vertretung NACH + 201980. Pour lever la prudence quand M3 confirme les classes : jouer l'inverse de 201980. |
+
+## B5. Intégration 5 (A1b WIP @cebac638c9 : 201910) — fusionnée ; 201950 régénéré
+| SHA | objet |
+|---|---|
+| 95bded1c59 | merge de m10/a-integration-5-1204 @cebac638c9 (WIP A1b : 20261204201910 G2 « juger une fois par Ablauf »). Conflits : vertretung NACH (+ 201910) ; deckel ① (ketten posé = 201950 à l'octet ET 201950 sans lignes A1b/T17 = 201900). Banc A1b netz-eskalation-ablauf dans son monde (sans 201950). |
+| 60d434c469 | 201950 RÉGÉNÉRÉ (t17motor.py, en-têtes dans scratchpad a16b/gen/) : ketten = corps 201910 à l'octet + ligne T17 ; inverse rend 201910 ; a16-verantwortung-motor lit 201910 ; bancs T17 : monde sans 201900/201910/201950. |
+La porte visuelle V5 n'est PAS encore dans l'intégration 5 (à refusionner quand A1b la fusionne et livre la tête finale).
+
+## B6. File d'attente annoncée par M10
+- T3 (m10/a-t3-1204, 20261204200600 + inverse, clé netz:signal_einmal_1204, une ligne dans src/modules/notifications/repository.js) :
+  à fusionner QUAND M10 transmet la tête finale d'A6 (décisions 73, 75, manifeste, voisins Berlin en cours). Pas encore fusionné.

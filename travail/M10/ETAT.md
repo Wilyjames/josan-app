@@ -924,3 +924,25 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - Les 4 sessions M10-BI, M10-BV1, M10-BV2, M10-R2 de mon compte sont archivées ; aucune n'avait commencé (rien perdu, rien poussé).
 - Les 4 tâches, prompts en texte intégral, sont pour l'ancien conteneur : travail/M10/GRAND-CHANTIER/ANCIEN-CONTENEUR/TRAVAIL-POUR-L-AUTRE-COMPTE.md. Conflit de nom levé : je propose l'identifiant M40 (sessions M40-BI, M40-BV1, M40-BV2, M40-R2, dossier travail/M40/).
 - A15 garde l'intégration 5 et ne relit pas les lots de l'intégration 6 tant que M40-R2 tourne.
+
+## 19:15Z — point horaire
+- Correction d'heure : la section « ~19:50Z — renfort déplacé » et l'en-tête de TRAVAIL-POUR-L-AUTRE-COMPTE.md datent en réalité de ~19:05Z (mauvaise estimation de ma part).
+- **Prod** : M13 a posé un hotfix LN Zuordnung à 18:28Z → prod = 9011ce845a (sur b0470d0c47 ; 6 fichiers LN de présentation + 1 banc Chromium, aucune migration, aucune clé).
+- **Autre compte (M40)** : identifiant M40 adopté ; 4 sessions ouvertes (M40-BI, -BV1, -BV2, -R2). À 19:12Z elles n'avaient pas reçu leur prompt (travail/M40/ETAT.md) : elles attendent probablement une validation de la propriétaire dans chaque session. Rien n'a encore commencé.
+- **Intégration 5** (A1b) : m10/a-integration-5-1204 @9b19dfedec.
+  - Contient la porte V5 et le correctif 4ea19b7b8d : un seul bouton « Durchrechnen », knopf-grund vert sans toucher l'assertion.
+  - Prod 9011ce845a fusionnée sans conflit.
+  - Sur 4ea19b7b8d, UTC et Berlin : Chromium 9/9 (19/19), légers 31/31 (305/305), build 140 assets.
+  - audit-schirm-rendu 572/573 : seul ⑨ TrackerRegister reste rouge (préexistant, Q26 à M3, non masqué).
+  - Encore à faire : bancs touchés par le hotfix M13. Ensuite les 5 lignes, puis la demande de pose à M3.
+- **Intégration 6** (A16b) : m10/a-integration-6-1204 @a6c5d5368a. Fusionnés : G1-bis, T7, T12, T17, T6a, T8 (WIP), T15 ; int5 WIP fusionnée ; 201950 régénéré sur le corps 201910.
+  - Rouge connu : schritt-steuerung-1204-aus 1/3. Il est rouge aussi sur la tête de T8 seule (WIP de la porte visuelle d'A9) : à refusionner quand A9 livre.
+  - T3 : attend la tête finale d'A6.
+- **Porte visuelle int6** (V5) : m10/a-visuel-6-1204 @4ce447ffd6. T7, T12, G1-bis et T6a jugés premium ; la branche contient visuel-5. T8, T17, T16 et T3 font leur propre porte.
+- **Lots livrés depuis 18:15Z** :
+  - T6b : m10/a-t6b-1204 @e52bfed0d3. Migration 200800 + inverse, clé netz:signal_kanal_1204 AUS, une seule fonction redéfinie (netz_motor_ausfuehren = 000400 + 18 lignes). Cron netz-signal-digest à poser par M3.
+  - T3 : @7bfd91365e, livré avec réserve. Tête actuelle 710b83d430.
+  - T8 : @ef4faf6f4a, puis WIP de la porte visuelle (tête 921d3ba3d0).
+- **En cours** : A1b (int5), A16b (int6), V5, A3 T14 (@a6119c0e06), A6 T3, A9 T8, A13 T17 (@0c2c6debfb), A14 T6b (bancs en arrière-plan), A15 (relecture int5 seulement), C5 (intégration C @4321485b4d).
+- **Rapports** portés sur le bus. Les RELAIS-* sont rangés dans GRAND-CHANTIER/{A,C}/passations/ ; les doublons des PASSATION-* sont retirés (copies identiques déjà dans passations/).
+- **Question à la propriétaire** : aucune nouvelle. Les 4 sessions M40 attendent sa validation dans l'autre compte.
