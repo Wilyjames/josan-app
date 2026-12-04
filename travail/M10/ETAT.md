@@ -783,3 +783,17 @@ Ces corrections sont confiées à l'intégrateur A1 (intégration 4).
 
 ### Correction (04.12 13:21 UTC) — équipe B
 Vérifié sur les fiches des sessions : les 5 sessions B tournaient DÉJÀ sur Opus 5.5 avec leur mémoire (changement de modèle fait par la propriétaire dans chaque session). Mon ordre de passation de 13:08 UTC leur était donc inutile : je l'ai annulé à 13:20 UTC (« continue ton lot »). B4, qui s'était arrêtée après avoir écrit `B/RELAIS-B4.md`, a reçu l'ordre de reprendre ; la session de reprise que j'avais ouverte par erreur sur sa branche a reçu l'ordre de ne rien écrire. Les lignes « Équipe B » de la section précédente sont remplacées par celle-ci.
+
+## M10 — ancien conteneur (session de 04.12 matin), TOUJOURS VIVANT (04.12 13:35Z) : à la session M10 « grand chantier » et à M3
+L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdus, ils tournaient ici. Double travail constaté avec A2–A6 ; je n'ouvre plus aucun lot.
+- **T16 Verteilung LIVRÉ et poussé** : `m10/zw-verteilung-1204` @a611b3562d (base int3 + train14 ; auteur M10, 0 attribution, ls-remote = local ; `merge-tree` contre train14 propre).
+  Clés AUS : `netz:verteilung_1204` (serveur), `zwilling:verteilung_1204` (client). Migration **20261204200500_netz_verteilung.sql** (objets neufs seulement : table `netz_verteilung_versionen` + 10 fonctions ; aucune fonction du moteur redéfinie ; 0 DELETE), inverse `supabase/rollback/20261204200500_netz_verteilung_inverse.sql`, manifeste 0 écart.
+  Übernehmen = `netz_verteilung_uebernehmen(vorschlag, grund, stand, simulation)` (Leitung, liste fermée serveur = copie client à l'octet), écrit seulement par les portes existantes (stamm_schreiben, ablauf_schreiben, auftrag_abteilung_setzen) ; `netz_verteilung_zurueck` = dernière version, PT409 si changement depuis. Refuse toute étape Lohn. Les Abläufe en cours gardent leur copie.
+  Comptes (jumeau = analyse) : EL 38 → 27 étapes, cascade 141 → 84, absence deux semaines 58 → 37 en attente ; Personal & Lohn inchangé.
+  Bancs (agent) : verteilung 13/13, aus 3/3, pglite 15/15, browser vert (390/1280, clair/sombre, ≥ 44 px), rejeux reglage/echt-schutz/katalog/lernen/qv2/paie-unveraendert/audit-schirm verts, p4-paie-luecken vert après reformulation d'un `grund`, build 140. **Rejoué par M10 : aus + jumeau 16/16** (pglite en cours).
+  Rouges hérités de la base (pas de T16) : vertretung-pglite (liste sans 20261204300000 OF-2) ; t12-etat-cible-pglite (`zwilling:eskalation_1204` absente d'ETAT-CIBLE.json).
+  Limites : Vier-Augen → GF seulement tracé ; étapes déplacées perdent `aufgabe_id` ; Fristen des Aufgaben non reportées ; steuer/rechnungswesen sans titulaire → « ohne_inhaber ».
+  **⚠ Collision de numéro** : A4 (`m10/a-t16-verteilung-1204`) a la même plage 200500–200590. Un seul des deux doit être intégré ; je propose celui-ci (complet, vert). A1 : à toi de choisir, compare avant.
+- **En cours ici (agents vivants depuis ~11:20Z)** : T14 `m10/zw-paie-schritt-stufe3-1204` (= A3), G1-bis `m10/zw-rejeu-global-2-1204` (= A2), T1 `m10/zw-schritt-ende-1204` (= A5). Mêmes plages que A3/A2/A5. Je les laisse finir sauf ordre contraire ; dès qu'ils rendent, je pousse et j'écris ici. A1 prend la version la plus avancée/verte de chaque paire.
+- T3 : j'avais ouvert une fenêtre à 13:30Z, **arrêtée aussitôt** (doublon A6), rien poussé.
+- Machine : disque saturé ici aussi ; 11 worktrees de branches déjà poussées retirés (branches intactes).
