@@ -11,7 +11,7 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { gehoertZuProjekt } from "../projekte/logic.js";
 import { einsatzAusKasten } from "../projekte/einsatzProjekt.js";
-import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js";
+import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js"; import { bueroDurchLnProjekt } from "./lnBuero1204.js";   // M10-C5 D-C2-5 (clé ln:freigabe_buero_lnprojekt_1204, AUS)
 
 export const LN_PROJEKT_BUERO_SCHALTER = "ln:projekt_buero_1203";
 let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
@@ -172,7 +172,8 @@ export function bueroFreigabeRefus({ dokument = null, gabarit = null, projekt = 
   if (!an) return null;
   const buero = (istObjekt(gabarit) && txt(gabarit.variante) === LNW_VARIANTE_INFRAGO_BUERO)
     || (istObjekt(dokument) && txt(dokument.variante) === LNW_VARIANTE_INFRAGO_BUERO)
-    || istBueroProjekt(projekt);
+    || istBueroProjekt(projekt)
+    || bueroDurchLnProjekt(dokument);   // M10-C5 D-C2-5 : un LN né du plan (lnProjekt, sans variante) est un LN Büro — clé AUS = hier
   if (!buero) return null;
   if (projekt && !unterschriftVorFreigabe(projekt)) return null;
   if (bueroUnterschrieben(dokument)) return null;
