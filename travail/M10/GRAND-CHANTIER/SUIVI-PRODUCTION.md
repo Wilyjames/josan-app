@@ -46,7 +46,7 @@ Chemin : chaque lot fini → relecture A15 → intégration 5 (A1) → M3.
 |---|---|---|
 | C1 circuit PGlite | m10/c-circuit-pglite-1204 | preuve serveur, défauts → DEFAUTS.md |
 | C2 circuit Chromium | m10/c-circuit-chromium-1204 | preuve à l'écran 390/1280 |
-| C3 e-mail et Verlauf | m10/c-mail-verlauf-1204 | Graph simulé, 9 défauts D-C3-1…9 |
+| C3 e-mail et Verlauf | m10/c-mail-verlauf-1204 @7e227f4e6c LIVRÉ (bancs seuls : 31 verts + 12 rouges voulus D-C3-1 à 10, UTC+Berlin ; corrections → C5, fichiers M12) | Graph simulé, 9 défauts D-C3-1…9 |
 | C4 Tracker et Lose | m10/c-tracker-lose-1204 | Nachtrag-Tracker, LV & Lose |
 | C5 fiche + corrections + intégration | m10/c-integration-1204 | seule à corriger le code ; liste manque/casse/corrigé/reste |
 Chemin : défauts → corrections C5 (un par commit, rouge→vert) → intégration C → M3. Fiche « ce que la propriétaire doit saisir » : GRAND-CHANTIER/C/FICHE-PROPRIETAIRE.md.
