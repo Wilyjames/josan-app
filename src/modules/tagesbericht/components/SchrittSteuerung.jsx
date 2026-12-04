@@ -23,7 +23,7 @@ const KAT_TEXT = { ...SCHUTZ_TEXT, frei: "frei (automatisch)", unumkehrbar: "nic
 const CSS = `
 .tb-schritt{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0;margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte);font-weight:400}
 .tb-schritt>.tb-ablauf-aktion{display:flex;margin:0}
-.tb-schritt .tb-schritt-auf.tb-knopf{flex:1 1 auto;justify-content:space-between;padding:0 var(--sp-1);border:0;border-radius:var(--r-s);background:transparent;box-shadow:none;color:var(--tinte);font-size:var(--fs-md);font-weight:600;text-align:left;opacity:1}
+.tb-schritt .tb-schritt-auf.tb-knopf{flex:1 1 auto;justify-content:space-between;padding:0 var(--sp-1);border:0;border-radius:var(--r-s);background:transparent;box-shadow:none;color:var(--tinte);font-size:var(--t-text);font-weight:600;text-align:left;opacity:1}
 .tb-schritt .tb-schritt-auf.tb-knopf:hover{background:var(--flaeche-tief)}
 .tb-schritt .tb-schritt-auf.tb-knopf::after{content:"";flex:0 0 auto;width:.5em;height:.5em;margin:0 var(--sp-2);border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:translateY(-25%) rotate(45deg);transition:transform var(--tr-fix)}
 .tb-schritt .tb-schritt-auf.tb-knopf[aria-expanded=true]::after{transform:translateY(25%) rotate(-135deg)}
@@ -35,7 +35,7 @@ const CSS = `
 .tb-schritt .jw-knopf{width:100%}
 .tb-schritt .tb-schritt-grund{max-width:40rem}
 .tb-schritt-arten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.tb-schritt-arten>.pa2-chip{font-weight:600}
+.tb-schritt .tb-schritt-arten>.pa2-chip{font-size:var(--fs-sm);font-weight:600}
 .tb-schritt-check{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);font-size:var(--fs-sm);cursor:pointer}
 .tb-schritt-check>input{flex:0 0 auto;width:1.25rem;height:1.25rem;margin:0;accent-color:var(--akzent)}
 .tb-schritt-gesten{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
