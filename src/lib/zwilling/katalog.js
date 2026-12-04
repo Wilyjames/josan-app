@@ -39,6 +39,10 @@
 //  migrations postérieures et le geste Q-E (5 Abläufe neufs, X1…X3), scripts/netz-katalog-generieren.mjs --rejeu-1204 ;
 //  sous AUS, l'instantané du 28.11, à l'octet (les constantes KATALOG, KATALOG_GEMEINSAM, KATALOG_FUSION_IDS restent
 //  celles du 28.11 sous les deux états). Le catalogue 1204 n'est construit qu'à la PREMIÈRE lecture sous AN, une fois.
+//
+//  M10 (04.12, T12) — Q-F EXÉCUTÉE : la ligne FUSIONNÉE (une ligne, deux faces, un départ, une cloche par étape ; la paie en
+//  boîte noire) et le juge de l'état réel sont dans katalogFusion.js, clé CLIENT zwilling:kette_fusion_1204 (livrée AUS). Ils sont
+//  DÉRIVÉS de ce catalogue (aucune table recopiée) ; ce fichier-ci ne change pas : ses sorties sont celles d'hier, à l'octet.
 // ============================================================
 import MODELLE_GEN from "./katalogModelle.gen.json";
 import MODELLE_GEN_1204 from "./katalogModelle-1204.gen.json";
