@@ -24,8 +24,10 @@ if (process.env.FUNKTION_REGLER_FIXTURE_SCHREIBEN === "1") {
 const BASIS = JSON.parse(fs.readFileSync(DATEI, "utf8"));
 // Décision M10 65 (porte visuelle 5, M10-V5) : sous la clé AN de T9, la carte « Was wäre » fermée est rendue premium ; sa nouvelle
 // empreinte AN explicite est celle du banc de T9 (zwilling-was-waere-komplett-1204-aus : md5 4f102d6c…, 26224 octets). La forme
-// cockpit_t9 (T9 AN, T7 AUS) la reprend à l'octet ; les autres formes restent la base à l'octet (fixture inchangée).
-const ERWARTET = { ...BASIS.md5, cockpit_t9: "4f102d6c78b7561fe2dff0e0ad56cbe5" };
+// cockpit_t9 (T9 AN, T7 AUS) la reprend à l'octet. Même principe pour cockpit_alles (toutes les clés AN du jumeau sauf T7) : rendu premium
+// des portes visuelles 5 et 6 (T9, T10, G1-bis …) ; vérifié contre la base : même texte (hors glyphes remplacés par des icônes) et
+// mêmes boutons/champs avec les mêmes attributs data-/aria-/disabled/title. Les formes sans clé AN restent la base à l'octet (fixture inchangée).
+const ERWARTET = { ...BASIS.md5, cockpit_t9: "4f102d6c78b7561fe2dff0e0ad56cbe5", cockpit_alles: "08a660b28851f5e1e55438bffb7a3001" };
 const AUS = [undefined, "aus", "AN", "true", ""];
 const mit = (w) => (w === undefined ? {} : { [REGLER_SCHLUESSEL]: w });
 const SSR = NAMEN.filter((n) => n !== "rein");
