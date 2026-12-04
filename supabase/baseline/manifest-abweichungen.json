@@ -2591,6 +2591,18 @@
       "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)",
       "koerper:netz_reglage_zurueck(p_version integer, p_grund text)"
     ],
+    "20261204200600": [
+      "funktion:netz_signal_einmal_an()",
+      "funktion:netz_signal_einmal_ausgabe(p_quelle text)",
+      "funktion:netz_signal_einmal_glocke()",
+      "funktion:netz_signal_einmal_von(p_typ text, p_quelle text)",
+      "index:notifications_netz_signal_einmal_idx",
+      "koerper:netz_signal_einmal_an()",
+      "koerper:netz_signal_einmal_ausgabe(p_quelle text)",
+      "koerper:netz_signal_einmal_glocke()",
+      "koerper:netz_signal_einmal_von(p_typ text, p_quelle text)",
+      "trigger:notifications.trg_06_netz_signal_einmal"
+    ],
     "20261204100020": [
       "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)"
     ],
