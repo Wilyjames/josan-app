@@ -24,7 +24,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { rechnungLnPflichtPruefen } from "./rechnungLnPflicht.js";   // T38 · R9 (12.11.2026) : derrière read_from["db:pflichten"], AUS
-import { schalterAn } from "../../data/backendFlag.js"; import { rechnungBezahltAn, bezahltAnwenden, BEZAHLT_AUS } from "./rechnungBezahlt.js";   // P3 P40 (T41) : ln:rechnung_rueckweg · L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
+import { schalterAn } from "../../data/backendFlag.js"; import { rechnungBezahltAn, bezahltAnwenden, BEZAHLT_AUS, bezahltUebernehmen } from "./rechnungBezahlt.js";   // P3 P40 (T41) : ln:rechnung_rueckweg · L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -212,7 +212,7 @@ const _rechnungRepositoryRoh = {
     const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
-      bestaetigt: true, manuell: !!manuell,
+      bestaetigt: true, manuell: !!manuell, ...bezahltUebernehmen((z || {})[key], nr),   // M10-B2 (04.12) : la même facture garde son Zahlungseingang
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     if (zrVon || zrBis) { rec.zeitraum = true; rec.zr_von = zrVon || null; rec.zr_bis = zrBis || null; }
@@ -266,7 +266,7 @@ const _rechnungRepositoryRoh = {
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
     for (const key of keys) {
-      neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
+      neu[key] = { ...bezahltUebernehmen((z || {})[key], nr), nr, betrag: betrag == null ? null : betrag, bestaetigt: true,   // M10-B2 (04.12) : la même facture garde son Zahlungseingang
         manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
         ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}), von: akteur || "LN-Management", ts,
         ...(zuZeitraum.length ? { nach_abschluss: zuZeitraum } : {}) };

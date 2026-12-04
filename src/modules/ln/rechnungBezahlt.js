@@ -67,3 +67,10 @@ export function bezahltAnwenden(zuordnung, { nr, datum, akteur = "", jetzt = new
   if (!k || !n) throw new Error(BEZAHLT_OHNE_ZUORDNUNG);
   return { zuordnung: neu, anzahl: n, datum: t };
 }
+
+/** M10-B2 (04.12) — une Zuordnung RÉÉCRITE de la même facture (lot étendu, Betrag corrigé) garde son Zahlungseingang ;
+ *  une autre facture sur le Kasten ne reprend pas celui de l'ancienne. Rend les champs à recopier, ou {}. */
+export function bezahltUebernehmen(alt, nr) {
+  if (!alt || !bezahltTag(alt.bezahltAm) || !nrSchluessel(nr) || nrSchluessel(alt.nr) !== nrSchluessel(nr)) return {};
+  return { bezahltAm: alt.bezahltAm, ...(alt.bezahltVon ? { bezahltVon: alt.bezahltVon } : {}), ...(alt.bezahltTs ? { bezahltTs: alt.bezahltTs } : {}) };
+}
