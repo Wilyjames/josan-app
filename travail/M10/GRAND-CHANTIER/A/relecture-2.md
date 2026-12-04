@@ -808,3 +808,40 @@ sur la lecture des noms du plan (S57/S90) ni sur le Stamm (S57/S90/S15).
 ### Sur l'int6 9bf47d3f5c (état réellement posé)
 Bancs AUS + lot T12 + lot T16 + `netz-verteilung-1204-pglite` + 5 gardes : **155/155 ×2** (audit-knopf vert). Chromium (kette-fusion, verteilung browser + visuel,
 `visuel-6-browser`) : **7/8 ×2** en passage groupé, le rouge = T16-2 ; rejoué seul vert ×4.
+
+## §24 — Porte visuelle T6b par M40-V6B : `m10/a-t6b-1204` @5c42bad210 → **tête finale @1002e19c24** (D33 compris) — relecture M40-RC (D34) — **code GO ; porte visuelle GO, avec remarques**
+
+Relecteur : **M40-RC**, qui n'a jamais touché T6b. Lecture et bancs seulement.
+- Delta relu : 4e1973552f → 1002e19c24, soit 4 commits, tous signés M40-V6B, sans aucune ligne d'attribution. Il comprend 5c42bad210 (passe R2 §19) et le delta D33 : ba275ea8e9, 53787c88ea et 1002e19c24 (fiche).
+- 9 fichiers, +115 / −14. Aucune migration, aucun SQL, aucun calcul, aucune donnée.
+
+### 24.1 Grille de D34
+| point | constat | verdict |
+|---|---|---|
+| Présentation seule, sous la clé AN | La carte n'est montée que sous `netz:signal_kanal_1204` (`NetzCockpit.jsx:386`, avec la Steuerung et le droit de réglage). Le changement porte sur les libellés, le chevron et la mise en ligne du récapitulatif. `kanalVersionZeilen(antwort, wort = signalWort)` garde le défaut d'hier. Le seul changement hors de la carte est `export { EREIGNIS_TEXT };`, une ligne : la table et la déclaration restent à l'octet de la base (diff vide hors cette ligne). | OK |
+| AUS à l'octet | `netz-signal-kanal-1204-aus` (md5 contre l'empreinte de la base) passe à 7/7 **sur la base 4e1973552f** et à 7/7 sur la tête, en UTC et à Berlin. | OK |
+| Ordre des libellés | `signalName` : GLOCKE_TEXT[typ].ereignis (`glocke:*`), puis EREIGNIS_TEXT[typ] (`ereignis:<groupe>:<fait>`), puis `lesbarerName`. Si `lesbarerName` rend EIN_ABLAUF, l'id s'affiche tel quel et porte `data-kanal-roh` (D9). La valeur envoyée reste l'id (`option value`). Aucun texte métier inventé. | OK |
+| Plus d'id brut là où une source existe (NON de R2 §19, `SignalKanalKarte.jsx:149`) | Le choix « Signal », la phrase du récapitulatif et les lignes de versions passent tous par `signalName`. Chromium vérifie qu'aucune chaîne `sorte:typ` n'apparaît en clair dans la carte, à chaque état et dans la liste ouverte. | OK |
+| Chevron LinienIcon | Diff du hunk contre bb0816939a (M11) : **identique à l'octet**. Mieux, le fichier `LinienIcon.jsx` entier a le même md5 que dans bb0816939a (df4958617f…), donc la fusion avec M11 est sans conflit. Le tracé `m9 6 6 6-6 6` est mesuré dans Chromium, ainsi que la rotation de 90° à l'ouverture. | OK |
+| Récapitulatif simulé sur 3 lignes à 390 | La grille `satz` montre avant / → / après. Chromium mesure que la flèche est seule sur sa ligne : `pfeil.oben ≥ vorher.unten` et `nachher.oben ≥ pfeil.unten`. Vu sur 390px-hell-simuliert. | OK |
+| Les 12 captures | Elles sont réelles (PNG du banc Chromium) et la scène est sous `.app-bg` (`signal-kanal.jsx:68`). Elles couvrent 390/1280 × hell/dunkel × zu/offen/simuliert, plus 4 captures de la liste « Signal » ouverte (D33). Vues à l'œil : chevron à droite, puis tourné ; « AU-Bescheinigung eingegangen », « HU/TÜV fällig », « Beleg Eingang » ; aucun id ; police de la maison, 2 graisses, pas de défilement horizontal. | OK |
+| merge-tree dans l'int6 actuelle | L'int6 `origin/m10/a-integration-6-1204` @230e947068 **contient déjà** la tête 1002e19c24 (refusion M10-A16c), et `merge-tree` est trivial. 8 des 9 fichiers sont identiques à l'octet entre T6b et l'int6. `netzVorschlaege.js` diffère seulement par les lignes de l'int6 dans la table (`adac_faellig`, groupe `material`), et l'export de V6B y est présent une seule fois. | OK |
+| Intouchables, lookbehind, lint | Aucun intouchable (LinienIcon.jsx est un fichier partagé, pas du CSS commun). 0 lookbehind. eslint des fichiers JS/JSX touchés : 0. Build : 140 assets. | OK |
+
+### 24.2 Bancs (M40-RC, `--maxWorkers=1`, sous `flock`)
+| banc | UTC | Berlin |
+|---|---|---|
+| aus + karte + pur `netz-signal-kanal-1204` + `audit-knopf-ohne-grund` (tête) | 29/29 | 29/29 |
+| AUS md5 sur la **base** 4e1973552f | 7/7 | 7/7 |
+| 24 fichiers de banc qui importent `netzVorschlaege` (tête) | 244/244 | 244/244 |
+| Chromium `-browser` (12 situations + liste) sur la tête | 1/1 vert | 1/1 vert |
+| **Contre-épreuve** : banc Chromium et scène de la tête, sur la carte de la base | **rouge** (32 fautes : ids bruts `ereignis:…`, pas de chevron, chevron non tourné, liste « Signal » en ids, flèche) | **rouge**, idem |
+| Build (adresses factices) | 140 assets | — |
+
+### 24.3 Remarques (aucune bloquante)
+1. Le hunk LinienIcon repris de M11 apporte aussi `info` et `plus`, que T6b n'utilise pas. Ils sont à l'octet de bb0816939a, donc il n'y a pas de doublon à la fusion M11. C'était le prix d'un hunk identique.
+2. Un signal sans source passe par `lesbarerName`, sans umlaut et avec une majuscule à chaque mot (« Beleg Eingang » pour `ereignis:beleg_eingang`, qui n'a pas de groupe dans EREIGNIS_TEXT). La grille l'admet. Le repli « Tuev Faellig » ne sert plus qu'à la sorte inventée `frist:` du banc karte, qui n'est pas une sorte du catalogue.
+3. Les libellés en double (Q2 de V6B) ne sont pas distingués. Le cas n'est pas rencontré, et la limite est écrite dans la fiche.
+4. Les captures « simuliert » n'ont pas été refaites après D33. C'est justifié : aucun libellé `ereignis:<groupe>:…` n'y apparaît, et les versions montrent « Beleg Eingang », qui ne change pas avec D33.
+5. Le nit de R2 §19 (« … läuten immer », sans « nach der Ruhezeit », `KANAL_TEXT.annahme`) n'est pas touché, parce que c'est un texte métier. Il reste à M10 ou M3.
+6. La scène Chromium pose `html,body{font-family:var(--jf)}` comme `index.html`. Cela ne touche que la scène de banc, pas l'app.
