@@ -67,3 +67,7 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 
 ## 04.12 — base prod 3ae450df14
 - Fusionnée (f33400fc49), carte echtzeit régénérée (43eee27839), rollen-inventar +8 admin_fest selon décision M3 (a16d313fcd). 5 places de la base prod soumises à M3.
+
+## 04.12 — tranche UTC 9/12
+- @1379d22798 : sim5-verlauf ligne 214, p90 ④ forme B6bis-2, WORTLAUT-ABDECKUNG recalculé, TZ ×5.
+- ARRÊT paie (n°6) signalé à M3 : t40-regel-graph-rein, cause 1e415d5a45 (urlaubMonatZu → import() abschluss/repository, sperrLesung, queryClient), non touché.
