@@ -28,6 +28,8 @@ for (const tracker of [false, true]) for (const flagge of [false, true]) {
 // title + data-lbl), bouton de détail par ligne, résumé au téléphone — les 4 empreintes « register » regelées (d88bc083… → 47cc2e86…).
 // 04.12.2026 (soir) · M3 point a (vue Los) : titre sans « ■ » ni majuscules, axe en « T€ », Tabelle en bouton — sous le Tracker
 // ALLUMÉ seulement, « cockpit » et « antrag » regelés (24267052… → ade6d4c5…, 5fe50807… → 3f628143…). Tracker éteint : à l'octet.
+// 04.12.2026 (tour 2b) · M3 point 9 : TrackerLos montre 6 tuiles clés + une ligne de méta (Monate ab Start à 1 décimale) —
+// Tracker ALLUMÉ seulement, « los:los_010 » et « los:los_013 » regelés (caa6070e… → 4a619638…, 777668d1… → 894a3bb1…).
 // 04.12.2026 · PROJEKT-FORMAT-1204 (hotfix de MISE EN FORME demandé par M3, propriétaire) : le registre du Tracker
 // (TrackerRegister) change de forme — étiquettes data-lbl, sous-titres, barre de filtres — sans un chiffre de plus ni de
 // moins (t51-w3-register vert) ; ses 4 empreintes « register » sont regelées sur la branche m11/projekt-format-1204. Les
@@ -58,8 +60,8 @@ const BASE = {
   "lv t=true f=false lose": "29b7af331df90a9dc4dd9b8ad6775a6b",
   "lv t=true f=false parameter": "b47fc785188535482947b780dd00eeaf",
   "lv t=true f=false lv": "1f1fe3c1d5c3caf23b2c7c59952288e1",
-  "lv t=true f=false los:los_010": "caa6070eedb3110440416989c15ac965",
-  "lv t=true f=false los:los_013": "777668d1427796254404efcaf6afb867",
+  "lv t=true f=false los:los_010": "4a6196387d4c0bf09f2456547c2743f7",
+  "lv t=true f=false los:los_013": "894a3bb193adecef78e032b1be2b9884",
   "lv t=true f=false antrag": "3f62814316b250bf1e21cd8b297f9ab9",
   "register t=true f=false": "47cc2e8636541e13b28e2c21d595a196",
   "lv t=true f=true cockpit": "ade6d4c5432b23719dd17431d345c50c",
@@ -67,8 +69,8 @@ const BASE = {
   "lv t=true f=true lose": "29b7af331df90a9dc4dd9b8ad6775a6b",
   "lv t=true f=true parameter": "b47fc785188535482947b780dd00eeaf",
   "lv t=true f=true lv": "1f1fe3c1d5c3caf23b2c7c59952288e1",
-  "lv t=true f=true los:los_010": "caa6070eedb3110440416989c15ac965",
-  "lv t=true f=true los:los_013": "777668d1427796254404efcaf6afb867",
+  "lv t=true f=true los:los_010": "4a6196387d4c0bf09f2456547c2743f7",
+  "lv t=true f=true los:los_013": "894a3bb193adecef78e032b1be2b9884",
   "lv t=true f=true antrag": "3f62814316b250bf1e21cd8b297f9ab9",
   "register t=true f=true": "47cc2e8636541e13b28e2c21d595a196",
 };

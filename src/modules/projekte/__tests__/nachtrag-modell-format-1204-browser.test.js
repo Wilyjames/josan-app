@@ -108,3 +108,49 @@ for (const dunkel of [false, true]) {
     }
   });
 }
+
+// 04.12 (M3 « PAS POSABLE » tour 2) — la vue « Nachträge » du modèle : rien n'est caché (aucun défilement horizontal des
+// tableaux à 1280 ni à 390), cartes au téléphone, l'aide repliée, une carte par NT à décider (montant dans l'en-tête,
+// Menge + Grund sur une ligne au bureau, action principale + secondaire sur une ligne, sans flèche-texte), pas de liste en
+// doublon ; la vue Los : 6 tuiles + méta, « Monate ab Start » à 1 décimale.
+const ntMessen = () => {
+  const r = (e) => e.getBoundingClientRect();
+  const v = document.querySelector('[data-testid="nm-nachtraege"]');
+  const karten = [...v.querySelectorAll(".nm-karte")].map((k) => {
+    const knoepfe = [...k.querySelectorAll(".nm-akt>button")]; const kopf = r(k.querySelector(".nm-karte-kopf .kf-chip")), betrag = r(k.querySelector(".nm-karte-betrag"));
+    const mg = k.querySelector("[data-tracker=menge-genehmigt]"), gr = k.querySelector(".nm-grund-l");
+    return { pfeil: knoepfe.some((b) => b.textContent.includes("→")), eineZeile: knoepfe.every((b) => Math.abs(r(b).top - r(knoepfe[0]).top) < 4), prim: knoepfe.filter((b) => b.classList.contains("btn-dark")).length,
+      betragImKopf: Math.abs(betrag.top - kopf.top) < 14, mengeNebenGrund: mg && gr ? Math.abs(r(mg).top - r(gr).top) < 30 : null };
+  });
+  return { ueberlauf: [...v.querySelectorAll(".nm-tbl-wrap")].map((e) => e.scrollWidth - e.clientWidth), karten,
+    hilfeZu: !v.querySelector("details.pj-hilfe").open && !v.querySelector("details.pj-hilfe .hint").checkVisibility(),
+    registerKarten: getComputedStyle(v.querySelector('[data-testid="nm-register"] thead')).display === "none",
+    doppelt: v.querySelectorAll('li.kf-item-z[data-testid^="nm-nt-"]').length, seite: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+};
+const losMessen = () => ({ kacheln: document.querySelectorAll('[data-testid="trl-kpi"]>.trk-kachel').length, monate: document.querySelector('[data-testid="trl-kpi-monateAbStart"] b').textContent });
+for (const dunkel of [false, true]) {
+  describe(`Nachträge + Los du modèle, tour 2 (${dunkel ? "sombre" : "clair"})`, () => {
+    for (const breite of [1280, 390]) {
+      it(`${breite} : tableaux entiers, cartes de décision propres, aide repliée, pas de doublon`, async () => {
+        const m = await szene("nachtraege", breite, dunkel, ntMessen);
+        expect(m.fehler).toEqual([]);
+        expect(Math.max(...m.ueberlauf), "aucune colonne cachée").toBeLessThanOrEqual(0);
+        expect(m.hilfeZu).toBe(true);
+        expect(m.doppelt, "plus de liste NT en doublon").toBe(0);
+        expect(m.registerKarten, "cartes seulement au téléphone").toBe(breite === 390);
+        expect(m.karten.length).toBeGreaterThanOrEqual(2);
+        for (const k of m.karten) {
+          expect(k.pfeil).toBe(false); expect(k.prim).toBe(1); expect(k.eineZeile).toBe(true); expect(k.betragImKopf).toBe(true);
+          if (breite === 1280 && k.mengeNebenGrund !== null) expect(k.mengeNebenGrund, "Menge genehmigt et Grund sur une ligne").toBe(true);
+        }
+        expect(m.seite).toBeLessThanOrEqual(0);
+      }, 120000);
+    }
+    it("Los 011 : 6 tuiles clés, le reste en méta, Monate ab Start à 1 décimale", async () => {
+      const m = await szene("los:los_011", 1280, dunkel, losMessen);
+      expect(m.fehler).toEqual([]);
+      expect(m.kacheln).toBe(6);
+      expect(m.monate).toMatch(/^\d+,\d$/);
+    }, 120000);
+  });
+}
