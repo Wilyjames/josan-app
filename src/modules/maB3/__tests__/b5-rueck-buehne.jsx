@@ -2,7 +2,8 @@
 // Trois montages réels de useRueckTaste : la cloche (fermée par clic extérieur, comme
 // NotificationBell l.116), deux feuilles empilées, et une feuille qui se ferme par sa propre
 // action en ouvrant la suivante dans le même rendu (MaterialMa : onArt → setBlatt(null) + setAlt).
-import React, { useState } from "react";
+/* eslint-disable react-refresh/only-export-components -- scène de banc construite une fois par vite, jamais rechargée à chaud */
+import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useRueckTaste } from "../rueckTaste.js";
 
