@@ -20,6 +20,7 @@ import { frage } from "../../../lib/frage.js";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { dokumentRegel } from "../logic.js";
 import { lageFuerFunktion } from "../plansperreLage.js";
+import { medizinStand } from "../medizinUrteil.js";   // M10-B4 (04.12) : la Lage suit la réponse du serveur médical
 import { useSchreibWache } from "./schreibWache.js";
 import {
   STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER, zelleAufStandAn,
@@ -50,8 +51,11 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
       hinweis: st.filter((s) => s === STUFE.HINWEIS).length }];
   })), [typen]);
 
-  const lage = useMemo(() => lageFuerFunktion({ code, mitarbeiter, maDokumente: vw.maDokumente,
-    dokumentTypen: typen, maFunktionen: vw.maFunktionen, einstellungen }), [code, mitarbeiter, vw.maDokumente, typen, vw.maFunktionen, einstellungen]);
+  // M10-B4 (04.12) : la réponse du serveur médical (planbar_medizinisch) refait le compte, comme medTakt
+  // dans VerwaltungBereich.jsx (B2) — sinon « N gesperrt » d'avant la réponse restait affiché (banc b4-plansperre-lage-medizin-browser).
+  const medTakt = medizinStand();
+  const lage = useMemo(() => { void medTakt; return lageFuerFunktion({ code, mitarbeiter, maDokumente: vw.maDokumente,
+    dokumentTypen: typen, maFunktionen: vw.maFunktionen, einstellungen }); }, [code, mitarbeiter, vw.maDokumente, typen, vw.maFunktionen, einstellungen, medTakt]);
 
   const f = FUNKTIONS_KATALOG.find((x) => x.code === code) || { code, kuerzel: "" };
 
