@@ -10,6 +10,8 @@
 //      clic (version neuve, l'avant revient), deux fois : PT409 ; les lecteurs suivent sous AN, retombent au standard sous AUS
 //   ⑤ la lage : des entiers triés, RIEN d'autre (ni id, ni Kennzeichen, ni date, ni autre branche de state:verwaltung) ;
 //      source absente / illisible : gelesen false ; Beleg et Material : jamais lus
+//   ⑦ GLEICHLAUF : le jumeau rejoue les standards sur la lage = les cloches des gardiens serveur (TÜV, Führerschein) ;
+//      la priorité et les paliers lus par le serveur = ceux du jumeau
 //   ⑥ objets (definer, search_path '', droits, RLS, tabellen_klassen) ; inverse : refus sous la clé, aller → retour → re-aller ;
 //      0 DELETE ; aucun niveau du moteur touché
 // ============================================================
@@ -18,6 +20,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { reglerKatalog, geltenderRegler, reglerAenderung, reglerVergleich, reglerStufePrio } from "../signalRegler.js";
 
 const J = (x) => JSON.stringify(x);
 const CLE = "zwilling:signal_regler_1204";
@@ -301,6 +304,81 @@ describe("⑤ la lage : des entiers, rien d'autre (clé AN)", () => {
     const r = await lage();
     expect(r.signale[TUEV]).toEqual({ gelesen: true, tage: [12], ausserhalb: 0 });
     expect(r.signale[FS]).toEqual({ gelesen: false });
+  });
+});
+
+describe("⑦ GLEICHLAUF : le jumeau (signalRegler.js) = le serveur", () => {
+  beforeAll(async () => { await schalter({ [CLE]: "an" }); });
+  afterAll(async () => { await ohne(CLE); });
+  const ANTWORT = async () => als("chefin", "select public.netz_signal_regler_lesen() r");
+  // les gardiens d'aujourd'hui (_fz_tuev_soll 20261130020000, _fz_fs_soll 20261130160100) : un objet = un palier
+  // (« fz-tuev:<id>:<roh>:<30|7|0|abgelaufen>:<an> ») ; le palier 60 n'existe que dans le navigateur
+  const proObjekt = (rows) => {
+    const m = new Map();
+    for (const r of rows) {
+      const teile = r.o_quelle.split(":");
+      const stufe = r.o_quelle.startsWith("fz-tuev:") ? teile[teile.length - 3] : teile[3];
+      const key = r.o_quelle.startsWith("fz-tuev:") ? teile.slice(0, teile.length - 2).join(":") : teile.slice(0, 4).join(":");
+      if (m.has(key)) expect(m.get(key), key).toEqual({ stufe, prio: r.o_prio }); else m.set(key, { stufe, prio: r.o_prio });
+    }
+    const z = { s30: 0, s7: 0, ab: 0, wichtig: 0, kritisch: 0 };
+    for (const v of m.values()) {
+      if (v.stufe === "abgelaufen") z.ab += 1; else if (v.stufe === "30") z.s30 += 1; else z.s7 += 1;
+      z[v.prio] += 1;
+    }
+    return z;
+  };
+  it("les standards (60/30/7, normal) rejoués sur la lage = les cloches que les gardiens serveur poseraient à l'instant (TÜV ET Führerschein)", async () => {
+    const tage = [-40, -5, -1, 0, 1, 6, 7, 8, 29, 30, 31, 45, 59, 60, 61, 120, 399, 401];
+    await zustand("state:fuhrpark", {
+      fahrzeuge: [
+        ...tage.map((d, i) => ({ id: `g-${i}`, kennzeichen: `X-GG ${i}`, tuevBis: tag(d) })),
+        { id: "g-ts", kennzeichen: "X-GG ts", tuevBis: `${tag(7)}T23:30:00Z` },   // horodatage : le jour de Berlin (lendemain l'hiver)
+        { id: "g-ts2", kennzeichen: "X-GG ts2", tuevBis: `${tag(30)}T22:59:00+00:00` },
+        { id: "g-st", kennzeichen: "X-GG st", tuevBis: tag(3), status: "stillgelegt" },
+        { id: "g-kaputt", kennzeichen: "X-GG k", tuevBis: "31.12.2026" },
+      ],
+      fuehrerscheine: Object.fromEntries(tage.map((d, i) => [`fs-${i}`, { gueltigBis: tag(d) }])),
+      protokolle: [],
+    });
+    await zustand("state:verwaltung", { maDokumente: [
+      { id: "d-1", typId: "typ-fuehrerschein", mitarbeiterId: "fs-0", ablaufAm: tag(25) },   // la pièce gagne sur le repli
+      { id: "d-2", typId: "typ-fuehrerschein", mitarbeiterId: "fs-neu", ablaufAm: tag(2) },
+    ] });
+    const fp = (await eins("select value::jsonb v from public.app_state where key = 'state:fuhrpark'")).v;
+    const vw = (await eins("select value::jsonb v from public.app_state where key = 'state:verwaltung'")).v;
+    // les gardiens ne lisent pas le réglage (fiche, « Wirkung ») : « alt » = le standard du catalogue, comme eux
+    const antwort = { ...(await ANTWORT()), regler: [] };
+    const lage = await als("chefin", "select public.netz_signal_regler_lage() r");
+    for (const [signal, soll] of [
+      [TUEV, await q("select * from public._fz_tuev_soll($1::jsonb, now(), false)", [J(fp)])],
+      [FS, await q("select * from public._fz_fs_soll($1::jsonb, $2::jsonb, now())", [J(fp), J(vw)])],
+    ]) {
+      const a = reglerAenderung(E(signal, [90, 30, 7]), antwort);   // « alt » = le standard en vigueur, rejoué par le jumeau
+      expect(a.alt, signal).toEqual({ tage: [60, 30, 7], prioritaet: "normal" });
+      const r = reglerVergleich(lage, a);
+      expect(r.fehler, signal).toBeUndefined();
+      const s = proObjekt(soll);
+      expect(s.s30 + s.s7 + s.ab, signal).toBeGreaterThan(5);
+      // palier 30 (wichtig) / paliers 7 et J (kritisch) / dépassé (kritisch) : mêmes objets, même priorité
+      expect({ s30: r.alt.heute[1], s7: r.alt.heute[2], ab: r.alt.abgelaufen }, signal).toEqual({ s30: s.s30, s7: s.s7, ab: s.ab });
+      expect({ wichtig: r.alt.prio.wichtig, kritisch: r.alt.prio.kritisch }, signal).toEqual({ wichtig: s.wichtig, kritisch: s.kritisch });
+      expect(r.alt.prio.info, signal).toBe(r.alt.heute[0]);   // le palier 60 : le seul que le serveur ne pose pas (navigateur)
+    }
+  });
+  it("la priorité : netz_signal_regler_prio (serveur) = reglerStufePrio (jumeau) pour chaque choix et chaque palier ; les paliers lus = geltenderRegler", async () => {
+    const k = reglerKatalog(await ANTWORT()).find((x) => x.signal === TUEV);
+    for (const wahl of ["niedrig", "normal", "hoch"]) {
+      await db.exec("begin");
+      try {
+        await q("insert into public.netz_signal_regler (signal, tage, prioritaet, version) values ($1, '{100,40,9}', $2, 77) on conflict (signal) do update set tage = excluded.tage, prioritaet = excluded.prioritaet, version = excluded.version", [TUEV, wahl]);
+        const l = await leser(TUEV);
+        expect([l.p1, l.p2, l.p3], wahl).toEqual([0, 1, 2].map((i) => reglerStufePrio(k, i, wahl)));
+        expect(l.t).toEqual([100, 40, 9]);
+        const g = geltenderRegler({ katalog: [k], regler: [{ signal: TUEV, tage: [100, 40, 9], prioritaet: wahl, version: 77 }] }, TUEV);
+        expect(g.tage).toEqual(l.t);
+      } finally { await db.exec("rollback"); }
+    }
   });
 });
 
