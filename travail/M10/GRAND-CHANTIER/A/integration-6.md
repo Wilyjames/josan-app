@@ -189,3 +189,32 @@ Légers tagesbericht (190 fichiers, UTC, sur 10706ec03a) : 2774 verts, 5 rouges 
   · T8 (A9) : NetzSteuerung → SchrittSteuerung → rejeuRechner (`?worker&inline`) en statique : les bancs Chromium M9 netz-echt-text-1202 / netz-echt-alles-text-1202 ne se construisent plus (rolldown).
 - netz-echt-alles / -anwenden : leur base « sans 000520 » exclut maintenant 200500, 201970, 201980 (a6c5d5368a, fb7d6c14ff) ; echt2 Berlin 59/59 ; UTC : worker tué (mémoire, eslint concurrent) → rejeu echt3 en file.
 - deckel ⑤ (mesure) en --seul : vert UTC et Berlin (a6c5d5368a) ; sous contention il rougissait (1171 ms > 1000) — norme décision 43.
+- Prod train17 6e93260ea5 (présentation seule, décision 98) : à recevoir par l'intégration 5 finale, sinon à fusionner moi-même AVANT le passage complet.
+- Décision 96 (M40-R2) : à la fusion de T6b (A14, tête finale à venir), RÉGÉNÉRER 201950 avec ausfuehren = corps de 20261204200800 (18 lignes « -- lot t6b ») au lieu de 20261202000400 (t17motor.py, 3e argument) ; inverse rend 200800 ; banc : grep des deux marques (t6b, T17) dans la définition lue en base après rejeu PGlite de toute la chaîne.
+- Décision 95 : refusionner m10/a-t12-1204 quand M40-V16 donne sa tête (identifiants translittérés).
+
+## B8. Intégration 5 @9b19dfedec et prod train17
+| SHA | objet |
+|---|---|
+| 21d3a674f5 | merge intégration 5 @9b19dfedec (V5, bouton « Durchrechnen » unique d'A1b, hotfix prod 9011ce845a). Un conflit NetzCockpit.jsx l.567 : CODE IDENTIQUE des deux côtés, commentaire d'A1b gardé. Légers cockpit/knopf-grund/was-waere/T9/T10/lern 16 fichiers 210/210 UTC. |
+| (suivant) | merge prod train17 6e93260ea5 (décision 98 ; absente de l'intégration 5 à 20:10Z) — sans conflit (34 fichiers, présentation : styles.js, ln, projekte…). |
+
+## B9. ÉTAT EXACT à l'arrêt d'A16b (≈20:50Z) — tête 926485b8d1 (poussée)
+Bancs A16b (journaux /tmp/claude-0/s/978880248723/scratchpad/a16b/logs/) :
+- lourd UTC (60d434c469) : audit ⑨, netz-steuerung-1201, a16-geld-stufe-setzen, a16-signal-regler-waechter (décision 62), netz-signal-regler, t15-fuehrerschein-d2 : 622 verts ; netz-echt-alles cassé au montage → corrigé (a6c5d5368a, fb7d6c14ff) → echt2 Berlin 59/59, echt3 UTC 38/38. **lourd Berlin : EN FILE** (jamais parti).
+- esk (60d434c469, 201950 régénéré + 201910) : 52/53 UTC et Berlin ; le seul rouge = deckel ⑤ mesure sous contention → --seul vert UTC et Berlin.
+- t3 (10706ec03a) : netz-signal-einmal + vertretung-pglite (avec 200500, 200600, 201910, 201980) + t12-etat-cible : 39/40 UTC et Berlin ; le rouge = t12 « couvre exactement » (T17, transmis).
+- manifeste : 0 écart à c14f129629 puis à 10706ec03a (3003 acceptés).
+- build : 140 assets à fb7d6c14ff et à 926485b8d1.
+- lernen-komplett ⑦ en --seul : 20/20 UTC et Berlin (926485b8d1).
+- t16 (926485b8d1) : a16b-verteilung-paie-vorsicht (décision 71) + netz-verteilung + vertretung + t12 : 45/46 UTC ET Berlin ; seul rouge = t12 « couvre exactement » (T17, transmis).
+- EN FILE, pas encore partis : audit (audit-schirm-rendu + styles après train17), lourd Berlin, chromium (les 2 bancs M9 : rouges de T8, voir B7).
+- Instantanés d'A16 : retirés i6-l1, l2, l4b, l5, l5b (script a16b/menage.sh, tourne encore) ; restent i6-l4, i6-l6 (bancs d'A16 encore en file dedans ; le script les retirera à leur fin). Disque ≈ 15 Go libres.
+RESTE À FAIRE (dans l'ordre) :
+1. Lire t16 / audit / lourd Berlin à leur sortie ; corriger les vrais rouges.
+2. T8 (A9) et T17 (A13) têtes finales → merge (décision 81 ; rouges transmis : schritt-steuerung-aus, styles tb-schritt*, Chromium M9 / t12 T17).
+3. T6b (A14) tête finale → merge + RÉGÉNÉRER 201950 avec ausfuehren = 200800 (décision 96) + banc des deux marques.
+4. T14 : m10/a-t14-fusion-1204 quand M40 la déclare livrée (condition 4 M3). T12 : refusionner après M40-V16 (décision 95).
+5. Intégration 5 finale (A1b) → merge (train17 déjà fusionnée ici).
+6. Décision 63 (lot T6a-bis, B2) et décisions 1–2 (greffe T1, B3) : non faites. Décision 60 (T15) : non faite (fiche T15).
+7. Passage complet UTC + Berlin sur la tête finale, build 140, eslint (fichiers changés : 0), manifeste.
