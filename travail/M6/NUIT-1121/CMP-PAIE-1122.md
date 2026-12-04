@@ -1225,4 +1225,4 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   05:38Z projekte:nachtrag_motiv_server_1203 → voir ligne suivante.
 - Restent AUS : ln:mail_ms_1203 (le déploiement edge demande la confirmation d'une personne : la CLI Supabase refuse en mode agent, non contourné),
   auth:einladung_ms_1203 (ApplicationAccessPolicy Exchange recommandée d'abord), clés zwilling:* (F1-ter en revue).
-  cmp après motiv_server : [exited with code 0]
+  cmp après motiv_server (rejoué 05:42Z) : VERDICT : IDENTIQUE
