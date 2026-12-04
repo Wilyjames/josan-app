@@ -158,8 +158,9 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
 
   return (
     <div style={S.karte} data-cockpit="eskalation-verantwortung">
+      <style>{STIL}</style>
       <button type="button" className="tb-knopf" style={S.kopfKnopf} aria-expanded={offen} data-verantwortung-geste="oeffnen" onClick={() => setOffen((o) => !o)}>
-        <span>🧭 {tt(T.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
+        <span>{tt(T.titel)}</span><span aria-hidden="true">{offen ? "▾" : "▸"}</span>
       </button>
       {offen ? (
         <div style={S.teil}>
@@ -181,13 +182,13 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
             {(antwort === undefined || verlauf === undefined) && !gesperrt ? <p className="tb-hinweis" data-verantwortung-laedt="">{tt("Bitte warten …")}</p> : null}
             {antwort === null && !gesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-verantwortung-nicht-gelesen="liste">{tt(T.liste_nicht_gelesen)}</p> : null}
             {verlauf === null ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-verantwortung-nicht-gelesen="verlauf">{tt(T.nicht_gelesen)}</p> : null}
-            {antwort && zeile ? <p style={S.text} data-verantwortung-gilt={zeile.version}>{tt("Gilt jetzt")}: <b>{tt(verantwortungWort(gilt, { funktionen, standard }))}</b></p> : null}
-            {antwort && zeile && zeile.schutz != null ? <p className="tb-hinweis" data-verantwortung-schutz="">🔒 {tt(T.schutz_hinweis)}</p> : null}
+            {antwort && zeile ? <p style={S.text} data-verantwortung-gilt={zeile.version}>{tt("Gilt jetzt")}: <span className="pa2-chip" style={S.chip}>{tt(verantwortungWort(gilt, { funktionen, standard }))}</span></p> : null}
+            {antwort && zeile && zeile.schutz != null ? <p className="tb-hinweis" data-verantwortung-schutz="">{tt(T.schutz_hinweis)}</p> : null}
             {motorFehlt ? <p className="tb-hinweis" data-verantwortung-motor="fehlt">{tt(T.motor)}</p> : null}
             <div style={S.knoepfe}>
               <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="simulieren" disabled={laeuft || !!rechnet || !antwort || !verlauf}
-                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `⏳ ${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : `▶ ${tt("Simulieren")}`}</button>
-              {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" onClick={verwerfen}>✖ {tt("Verwerfen")}</button> : null}
+                aria-busy={rechnet ? "true" : undefined} onClick={simulieren}>{rechnet ? `${tt("Simuliere …")} ${rechnet.fertig}/${rechnet.gesamt}` : tt("Simulieren")}</button>
+              {rechnet || (r && r.fehler) ? <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" onClick={verwerfen}>{tt("Verwerfen")}</button> : null}
             </div>
             <div aria-live="polite" aria-atomic="true">
               {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-verantwortung-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
@@ -199,7 +200,7 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
                 <p style={S.satz} data-verantwortung-aenderung="">{tt(verantwortungText(sim.a, { modelle, funktionen, standard }))}</p>
                 <ul style={S.liste} data-verantwortung-zeilen="">{diff.map((z) => <li key={z.key} style={S.text} data-verantwortung-zeile={z.key}>{tt(z.text)}</li>)}</ul>
                 {last.length ? <>
-                  <p style={{ ...S.text, fontWeight: 700 }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
+                  <p style={{ ...S.text, fontWeight: "var(--fw-text)" }}>{tt("Belastung je Funktion (vorher → nachher)")}</p>
                   <ul style={S.liste}>{last.map((z) => <li key={z.key} style={S.text}>{z.text}</li>)}</ul>
                 </> : null}
                 {r.hinweise.map((h) => <p key={h} className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-verantwortung-hinweis="">{tt(h)}</p>)}
@@ -209,20 +210,20 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
                     onChange={(e) => setGrund(e.target.value)} data-verantwortung-grund="" /></label>
                 {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(T.grund_fehlt)}</p> : null}
                 <div style={S.knoepfe}>
-                  {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft || motorFehlt} onClick={uebernehmen}>✔ {tt("Übernehmen")}</button>}
-                  <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>✖ {tt("Verwerfen")}</button>
+                  {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={S.gross} data-verantwortung-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft || motorFehlt} onClick={uebernehmen}>{tt("Übernehmen")}</button>}
+                  <button type="button" className="tb-knopf" style={S.gross} data-verantwortung-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{tt("Verwerfen")}</button>
                 </div>
               </div>
             ) : null}
             {vZeilen.length ? (
               <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-verantwortung-versionen="">
-                <p style={{ ...S.text, fontWeight: 700 }}>{tt("Versionen der verantwortlichen Funktionen")}</p>
+                <p style={{ ...S.text, fontWeight: "var(--fw-text)" }}>{tt("Versionen der verantwortlichen Funktionen")}</p>
                 <ul style={{ ...S.liste, listStyle: "none", paddingInlineStart: 0 }}>
                   {vZeilen.slice(0, 10).map((v) => (
                     <li key={v.version} style={S.versionZeile} data-verantwortung-version={v.version}>
-                      <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}><b>{v.version}</b> · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
+                      <span style={{ ...S.text, flex: "1 1 220px", minWidth: 0 }}>{v.version} · {tt(v.art)} · {v.text}{v.grund ? ` — ${v.grund}` : ""}</span>
                       {v.kannZurueck && !gesperrt && !motorFehlt ? <button type="button" className="tb-knopf" style={{ ...S.gross, flex: "0 1 auto" }} data-verantwortung-geste="zuruecksetzen"
-                        disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>↩ {tt("Zurücksetzen")}</button> : null}
+                        disabled={laeuft} onClick={() => zuruecksetzen(v.version)}>{tt("Zurücksetzen")}</button> : null}
                     </li>
                   ))}
                 </ul>
@@ -235,20 +236,26 @@ export default function EskalationVerantwortungKarte({ modelle = [], funktionen 
   );
 }
 
+// la carte n'a que DEUX graisses (texte, --fw-text) : libellés, boutons et la partie « Eskalationskette » du lot G2 y compris —
+// règle portée par la carte seule (aucune feuille commune touchée), sous la clé AN seulement (la carte n'existe pas sous AUS)
+const STIL = "[data-cockpit=eskalation-verantwortung] :is(.tb-feld-label,.tb-knopf,.tb-knopf-prim,b,strong,legend){font-weight:var(--fw-text)}"
+  + "[data-cockpit=eskalation-verantwortung] .tb-feld-label{font-size:var(--t-klein)}";
+
 // styles INLINE, les jetons du Cockpit (les mêmes que la partie du lot G2)
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", overflowWrap: "anywhere" },
-  kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", minHeight: "52px", width: "100%", fontSize: "var(--fs-md)", fontWeight: 700, textAlign: "start" },
+  kopfKnopf: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-2)", minHeight: "var(--tap)", width: "100%", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", textAlign: "start", flexDirection: "row", borderRadius: "var(--r2)", paddingInline: "var(--sp-3)" },
   teil: { display: "grid", gap: "var(--sp-3)", minWidth: 0 },
   raster: { display: "grid", gap: "var(--sp-3)", minWidth: 0, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
-  text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
+  satz: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.35 },
+  text: { margin: 0, fontSize: "var(--t-klein)", color: "var(--tinte)", lineHeight: 1.45 },
   liste: { margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)", minWidth: 0 },
   knoepfe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", minWidth: 0 },
-  gross: { flex: "1 1 140px", minHeight: "52px", fontSize: "var(--fs-md)" },
+  gross: { flex: "0 1 auto", minHeight: "var(--tap)", fontSize: "var(--t-klein)" },
+  chip: { display: "inline-flex", alignItems: "center", minHeight: "auto", paddingBlock: "2px", cursor: "default" },
   eingabe: { minHeight: "44px", width: "100%", boxSizing: "border-box" },
   versionZeile: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-1)", borderBottom: "1px solid var(--linie)" },
 });
