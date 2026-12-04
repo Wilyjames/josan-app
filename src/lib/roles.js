@@ -353,7 +353,7 @@ export const DISPO_ALLOW={
  // nommé — « vue ET bearbeitet ».
  lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom","urlaubverw"],   // QCM B7 (Inhaber b, 30.10.2026) : « la paie voit les jours des congés »
  material:[...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
- lnb:[...STATS_BASE,"ln","projekte","speicher","msgs","todos","konto","showroom"],   // 04.12 (Proprietaire : « oui c est neccessaire ») : VOIR Projekte pour atteindre LN-Versand ; « ln » reste l'atterrissage (startAnsicht) ; aucun droit d'écrire (rechteDienst inchangé)
+ lnb:[...STATS_BASE,"ln","projekte","speicher","msgs","todos","konto","showroom"],   // 04.12 (Proprietaire : « oui c est neccessaire ») : VOIR Projekte pour atteindre LN-Versand ; l arrivée reste la Lage (startAnsicht), « ln » reste son écran de métier ; aucun droit d'écrire (rechteDienst inchangé)
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
  // « projekte » en TÊTE : c'est sa vue d'atterrissage (allow[0]).
  projektmanager:["projekte",...STATS_BASE,"rentab","msgs","todos","konto","showroom"],
