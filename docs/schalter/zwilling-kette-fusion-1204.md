@@ -48,6 +48,8 @@ Zeile mit zwei Seiten** ab — keine Tabelle von Hand kopiert:
 Leitungs-Zone), nur für die **Leitung** (`wasWaereDarf`) mit dem Recht der Steuerung (`ketteFusionHier`). Zugeklappt: Titel, ein
 Satz, « Zeilen zeigen » — nichts gerechnet, nichts gelesen. Beim Klick: die Zeilen (im Speicher) und **eine** Lesung des
 Ketten-Speichers (dieselbe Tür wie der Bildschirm Abläufe). Knöpfe: nur « Zeilen zeigen » und « Schließen ». **Kein Schreiben.**
+Regel des Cockpits: am Bildschirm stehen nur lesbare Namen (Name des Ablaufs, « Neuer Auftrag » für die Kette) — keine technische
+Kennung (Ketten-Code, Ablauf-Id, Verbindungs-Id, « kette: », « Stufe »), keine Ketten-Id, kein Anlass, kein Name einer Person.
 
 ## AUS
 Schlüssel fehlt, « aus », « AN », jedes andere Wort, Karte unlesbar: die App von gestern, **Byte für Byte** — 38 md5-Paare gegen

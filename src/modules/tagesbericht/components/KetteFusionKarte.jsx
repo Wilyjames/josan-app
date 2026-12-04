@@ -6,12 +6,14 @@
 //  (le même que l'écran Abläufe ; illisible → « nicht gelesen », jamais « en ordre »). La carte dit, par ligne : ce que le modèle
 //  décrit, la chaîne qui exécute, le départ unique, les étapes où seule la chaîne sonne ; et, pour ce qui tourne : ce que la
 //  chaîne a déjà exécuté et que l'Ablauf attend encore, les doubles cloches, les doubles départs.
-//  Ce composant n'écrit RIEN, n'appelle aucune écriture et ne montre ni l'id d'une chaîne ni l'Anlass d'un dossier.
+//  Ce composant n'écrit RIEN, n'appelle aucune écriture et ne montre ni l'id d'une chaîne ni l'Anlass d'un dossier, ni aucun
+//  identifiant technique (code de chaîne, id d'Ablauf, id de lien, « Stufe ») : des noms lisibles seulement (règle du Cockpit).
 //  Styles : jetons du thème et classes existantes du Cockpit (tb-knopf, tb-knopf-prim, tb-hinweis) ; cibles ≥ 44 px.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { fusionKatalog, fusionPruefen, fusionLage, FUSION_TEXT as FT, FUSION_BEFUND } from "../../../lib/zwilling/katalogFusion.js";
+import { lesbarerName } from "../netzCockpit.js";
 
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
@@ -43,7 +45,8 @@ const BEFUND_TEXT = Object.freeze({ [FUSION_BEFUND.kette_fertig]: FT.kette_ferti
 export default function KetteFusionKarte({ modelle = [], laufend = null, kettenLesen = kettenLesenStandard } = {}) {
   const [sicht, setSicht] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const name = (id) => { const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === id); return (m && m.name) || id; };
+  // le nom de l'Ablauf (celui du modèle), sinon un nom lisible — jamais l'id brut ni un code technique à l'écran (règle du Cockpit)
+  const name = (id) => { const m = (Array.isArray(modelle) ? modelle : []).find((x) => x && x.id === id); return (m && typeof m.name === "string" && m.name.trim()) || lesbarerName(id); };
 
   const zeigen = async () => {
     setLaeuft(true);
@@ -76,9 +79,9 @@ export default function KetteFusionKarte({ modelle = [], laufend = null, kettenL
                 <p style={S.satz}>{name(z.id)}</p>
                 <dl style={{ margin: 0, display: "grid", gap: "var(--sp-2)", minWidth: 0 }}>
                   <div style={S.feld}><dt style={S.dt}>{tt(FT.beschreibt)}</dt><dd style={S.dd}>{tt(FT.einmal)}: {z.einmal}</dd></div>
-                  <div style={S.feld}><dt style={S.dt}>{tt(FT.fuehrtAus)}</dt><dd style={S.dd}>{[...z.fuehrtAus.ketten].join(", ")}</dd></div>
+                  <div style={S.feld}><dt style={S.dt}>{tt(FT.fuehrtAus)}</dt><dd style={S.dd}>{z.fuehrtAus.ketten.map((k) => lesbarerName(k)).join(", ")}</dd></div>
                   <div style={S.feld}><dt style={S.dt}>{tt(FT.ein_start)}</dt>
-                    <dd style={S.dd} data-fusion-doppelstart={z.doppelStart.length ? "ja" : "nein"}>{z.start.kette.map((s) => s.von).join(", ")}{z.doppelStart.length ? ` — ${tt(FT.doppelstart)}` : ""}</dd></div>
+                    <dd style={S.dd} data-fusion-doppelstart={z.doppelStart.length ? "ja" : "nein"}>{tt(FT.start_kette)}{z.doppelStart.length ? ` ${tt(FT.doppelstart)}` : ""}</dd></div>
                   {z.doppelGlocke.length ? <div style={S.feld}><dt style={S.dt}>{tt(FT.schritt)} {z.doppelGlocke.join(", ")}</dt><dd style={S.dd}>{tt(FT.doppelglocke)}</dd></div> : null}
                 </dl>
               </li>

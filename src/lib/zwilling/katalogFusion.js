@@ -255,6 +255,7 @@ export const FUSION_TEXT = Object.freeze({
   fluss: "Ablauf der App ohne Ketten-Code",
   blackbox: "Lohn: nur der Name. Das Netz liest und führt hier nichts aus.",
   ein_start: "Ein Start",
+  start_kette: "Die Zeile startet mit ihrer Kette.",
   doppelstart: "Zwei Auslöser für dieselbe Zeile: die Kette und ein Signal. Am Server zählt nur einer.",
   doppelglocke: "Diesen Schritt führt die Kette aus: es läutet nur die Kette.",
   laufend: "Was gerade läuft",

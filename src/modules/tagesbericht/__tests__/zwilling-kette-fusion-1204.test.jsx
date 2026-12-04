@@ -72,16 +72,16 @@ describe("zwilling:kette_fusion_1204 — la carte du Cockpit", () => {
     expect(zeilen.map((z) => z.props["data-fusion-zeile"])).toEqual(["abwesenheit_ersatz", "audit_probe", "baustellenende", "fahrzeug", "fuehrerschein_kontrolle", "nachweis_ablauf", "neue_baustelle", "neueinstellung"]);
     const nb = r.text(zeilen[6]);
     expect(nb).toContain("Neue Baustelle");
-    expect(nb).toContain(FT.beschreibt); expect(nb).toContain(FT.fuehrtAus); expect(nb).toContain("neuer_auftrag");
-    expect(nb).toContain("kette:neuer_auftrag"); expect(nb).toContain(FT.doppelstart);
+    expect(nb).toContain(FT.beschreibt); expect(nb).toContain(FT.fuehrtAus); expect(nb).toContain("Neuer Auftrag");
+    expect(nb).toContain(FT.start_kette); expect(nb).toContain(FT.doppelstart);
     expect(nb).toContain(`${FT.schritt} 1, 4`); expect(nb).toContain(FT.doppelglocke);
     const ne = r.text(zeilen[7]);
-    expect(ne).toContain("kette:aufnahme"); expect(ne).not.toContain(FT.doppelstart);
+    expect(ne).toContain("Aufnahme"); expect(ne).toContain(FT.start_kette); expect(ne).not.toContain(FT.doppelstart);
     expect(mit(r, "data-fusion-doppelstart", "ja")).toHaveLength(6);
     expect(mit(r, "data-fusion-doppelstart", "nein")).toHaveLength(2);
     expect(r.text(mit(r, "data-fusion", "fluss")[0])).toContain(`${FT.fluss}: 19`);
     const lohn = r.text(mit(r, "data-fusion", "lohn")[0]);
-    expect(lohn).toContain(FT.blackbox); expect(lohn).toContain("Monatsabschluss"); expect(lohn).toContain("urlaub_antrag");
+    expect(lohn).toContain(FT.blackbox); expect(lohn).toContain("Monatsabschluss"); expect(lohn).toContain("Urlaub Antrag");
     expect(mit(r, "data-fusion-zeile", "monatsabschluss_lohn")).toHaveLength(0);
     expect(r.text(mit(r, "data-fusion-befund", "ruhig")[0])).toBe(FT.nichts_laeuft);
   });
@@ -126,6 +126,8 @@ describe("zwilling:kette_fusion_1204 — la carte du Cockpit", () => {
     await knopf(r, "zeigen").props.onClick(); r = zeichnen(el);
     const alles = r.allesText();
     for (const wort of ["A-2026-17", "a_2026_17", "funktion_folge:"]) expect(alles).not.toContain(wort);
+    // règle du Cockpit : aucun identifiant technique à l'écran (code de chaîne, id d'Ablauf, id de lien, source « kette: », « Stufe »)
+    expect(alles).not.toMatch(/[a-z]_[a-z]|kette:|glocke:|\bS\d{2}\b|Stufe|undefined|\[object/);
   });
 
   it("⑥ les seuls boutons : « Zeilen zeigen », puis « Schließen » — aucun geste d'écriture", async () => {
