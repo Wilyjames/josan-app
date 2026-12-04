@@ -121,7 +121,7 @@ beforeAll(async () => {
   // des départs depuis les Glocken : niveau 2 (automatique) — le moteur exécute SEUL des gestes qui sonnent ; plafond de gestes large
   await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe)
     select 'signal', 'glocke:glocke_typ_' || g, 'starten', 3 from generate_series(0, 6) g union all select 'signal', 'glocke:typ_vor', 'starten', 3 on conflict do nothing`);   // niveau 3 : le départ est exécuté dans le même passage
-  await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "stufe_max": 3}'::jsonb where id = 1`);
+  await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "stufe_max": 3, "max_glocken_pro_lauf": 200, "max_glocken_pro_empfaenger_tag": 50}'::jsonb where id = 1`);   // banc : des plafonds larges dans le MONDE du banc (le lot ne les touche pas ; ③ compare AUS / AN à plafonds égaux)
   // un premier passage, VALIDÉ : il crée les départs (niveau 3) et les rappels ; ils sont rendus échus — le passage du banc les exécute
   await q("select public.netz_motor_ticken()");
   await q("update public.netz_motor_aktionen set faellig_ab = now() - interval '1 minute' where zustand = 'wartet' and aktion in ('starten', 'weitergeben', 'erinnern')");
@@ -300,7 +300,7 @@ describe("③ droits (clé AN)", () => {
   afterAll(async () => { await ohne(CLE); });
   it("Leitung oui ; Büro, Abteilungen, Lohn, Mitarbeiter, compte sans profil, inactif : 42501 — rien n'écrit ; anon : pas d'accès", async () => {
     expect(await als("chefin", "select public.netz_signal_kanal_lesen() r")).toMatchObject({ kanaele: [], liste: [], digest: { stunde: 7, bereit: false, offen: 0 },
-      grenzen: { max_glocken_pro_empfaenger_tag: 3 } });
+      grenzen: { max_glocken_pro_empfaenger_tag: 50, max_glocken_pro_lauf: 200 } });   // lus du réglage du monde du banc, jamais écrits
     const vor = await stand();
     for (const k of ["verwaltung", "einsatzleiter", "lohn", "teamleiter", "ma", "ohne", "inaktiv"]) {
       expect(await anwenden(k, { art: "signal_kanal", signal: "*", kanal: "still", ruhe: "keine" }), k).toMatch(/^42501 /);
