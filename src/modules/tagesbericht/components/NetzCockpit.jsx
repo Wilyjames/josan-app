@@ -468,7 +468,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
     const gemeinsam = { modelle, funktionen, zuordnungen, heute, messung, dauerModus: ein.dauer === "gemessen" ? "gemessen" : "frist" };
     if (lastRepo && typeof lastRepo.lesen === "function") {   // M10-A16 (04.12) décision M10 14 : kapazitaet = la Höchstlast enregistrée (T7) dans mehr/ausfall/ereignisKomplett ; illisible : aucune file (hier : sans)
       let kap = lastRef.current;
-      if (kap === undefined) { let antwort = null; try { antwort = await lastRepo.lesen(); } catch { antwort = null; } kap = lastKarte(antwort); if (kap) lastRef.current = kap; }   // M10-A16 décision 14
+      if (kap === undefined) { let antwort; try { antwort = await lastRepo.lesen(); } catch { antwort = null; } kap = lastKarte(antwort); if (kap) lastRef.current = kap; }   // M10-A16 décision 14
       if (kap && Object.keys(kap).length) gemeinsam.kapazitaet = kap;   // M10-A16 décision 14
     }
     const ereignisId = ein.ereignis || (ereignisse[0] || {}).id;

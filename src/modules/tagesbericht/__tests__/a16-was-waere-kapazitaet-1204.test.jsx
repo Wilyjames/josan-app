@@ -63,7 +63,7 @@ async function mehrText(karte, mal = 1) {
   knopf(r, "data-wasw-szenario", "mehr").props.onClick(); r = zeichnen(e);
   let text = null;
   for (let i = 0; i < mal; i += 1) {
-    knopf(r, "data-wasw-geste", "rechnen").props.onClick(); r = zeichnen(e); await ruhe(); await ruhe(); r = zeichnen(e);
+    knopf(r, "data-wasw-geste", "rechnen").props.onClick(); zeichnen(e); await ruhe(); await ruhe(); r = zeichnen(e);
     const x = ergebnis(r); expect(x.length).toBe(1);
     text = r.text(x[0]);   // le résultat seul (la carte T7, montée sous sa clé, n'y entre pas)
   }
