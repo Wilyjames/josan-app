@@ -19,9 +19,22 @@
 // aucun fichier de plus dans assets/ : MAX_ASSETS (public/sw.js) reste tenue
 import GlobalWorker from "./rejeuGlobalRechner.worker.js?worker&inline";
 
-const naechsteRunde = () => new Promise((r) => { setTimeout(r, 0); });
+// Greffe de m10/zw-rejeu-global-2-1204 @f20ec4792b (ancien conteneur, ordre M10 04.12) pour le repli sur le fil : la main est rendue
+// par un message (MessageChannel, comme le planificateur de React : ni le plancher de 4 ms des setTimeout imbriqués, ni de priorité sur
+// les rendus en attente), setTimeout à défaut (hier : setTimeout) ; tranches de 4 ms (hier : 12) ; barre au plus toutes les 100 ms.
+const naechsteRunde = () => new Promise((r) => {
+  if (typeof MessageChannel !== "function") { setTimeout(r, 0); return; }
+  const k = new MessageChannel();
+  k.port1.onmessage = () => { k.port1.close(); r(); };
+  k.port2.postMessage(0);
+});
+/** Rend la main au navigateur une fois (le même moyen que les tranches). */
+export const globalRunde = () => naechsteRunde();
 const jetzt = () => (typeof performance !== "undefined" && performance && typeof performance.now === "function" ? performance.now() : Date.now());
-export const BUDGET_MS = 12;
+export const BUDGET_MS = 4;
+/** La progression du fil part au plus toutes les FORTSCHRITT_MS (avec des tranches de 4 ms, redessiner la barre à chaque tranche
+ *  coûterait plus que le calcul) ; 0 et 100 % partent toujours. */
+export const FORTSCHRITT_MS = 100;
 
 /**
  * @param {Generator} gen  — `yield n` : n unités de progression faites (0 : un morceau sans unité) ; valeur de retour = le résultat
@@ -36,6 +49,7 @@ export function globalRechnen(gen, { gesamt = 1, fortschritt = () => {}, budgetM
   const melden = (f, g) => { try { fortschritt(f, g); } catch { /* la barre seule manque */ } };
   const ergebnis = (async () => {
     let fertig = 0;
+    let gemeldet = -Infinity;
     await ruhe();   // le clic se dessine d'abord (bouton occupé, barre à 0 %) ; le calcul commence à la tâche suivante
     for (;;) {
       if (ab) throw { abgebrochen: true };
@@ -52,7 +66,7 @@ export function globalRechnen(gen, { gesamt = 1, fortschritt = () => {}, budgetM
         }
       } catch { throw { fehler: true }; }
       if (r.done) { melden(gesamt, gesamt); return { wert: r.value, ms: Math.round(jetzt() - t0) }; }
-      melden(Math.min(fertig, gesamt), gesamt);
+      if (jetzt() - gemeldet >= FORTSCHRITT_MS) { gemeldet = jetzt(); melden(Math.min(fertig, gesamt), gesamt); }
       await ruhe();
     }
   })();
