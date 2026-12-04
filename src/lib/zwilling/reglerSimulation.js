@@ -331,13 +331,23 @@ function kalender(feiertage) {
 }
 
 // ------------------------------------------------------------ l'historique, mis à plat
-function historie(verlauf) {
+// M10 (04.12) lot G1-bis (clé zwilling:rejeu_global_1204) : l'historique en générateur, « yield 0 » toutes les HIST_TRANCHE lignes
+// (le jumeau rapide le découpe sous la clé, rejoueZerlegt) ; historie() le déroule d'un tenant — MÊME CODE, MÊME RÉSULTAT (hier : une
+// fonction d'un bloc).
+const HIST_TRANCHE = 250;
+/** Un générateur jusqu'au bout. */
+const bisZumEnde = (gen) => { for (;;) { const r = gen.next(); if (r.done) return r.value; } };
+function historie(verlauf) { return bisZumEnde(historieSchritte(verlauf)); }
+function* historieSchritte(verlauf) {
   const v = istObj(verlauf) ? verlauf : {};
   const liste = (x) => (Array.isArray(x) ? x.filter(istObj) : []);
   const vorgaenge = liste(v.vorgaenge); const aktionen = liste(v.aktionen); const vorschlaege = liste(v.vorschlaege);
-  const fruehste = (arr, key, pred) => {
+  yield 0;
+  const fruehste = function* (arr, key, pred) {
     const m = new Map();
+    let i = 0;
     for (const a of arr) {
+      if (++i % HIST_TRANCHE === 0) yield 0;
       if (!pred(a) || a[key] == null) continue;
       const t = ms(a.erstellt_am); if (t === null) continue;
       const alt = m.get(a[key]); if (!alt || t < alt.t) m.set(a[key], { t, grund: a.grund || null });
@@ -345,11 +355,14 @@ function historie(verlauf) {
     return m;
   };
   const halt = (a) => String(a.schluessel || "").startsWith("halt:");   // M9 (01.12) gleichlauf motor-3 A : la ligne de journal de nicht_mehr_verfolgen n'est pas une fermeture observée (hier : comptée comme la première fermeture)
-  const vorschlagWeg = fruehste(aktionen, "vorschlag_id", (a) => a.aktion === "schliessen");
-  const schliessenListe = beobachtungen(aktionen, (a) => a.aktion === "schliessen" && !halt(a));   // M9 (01.12) gleichlauf motor-3 A : chaque fermeture calculée = une observation du fait (la reproposition sur fait nouveau), sans la ligne d'arrêt (hier : schliessenVorgang = fruehste(…), la première fermeture, arrêt compris)
+  const vorschlagWeg = yield* fruehste(aktionen, "vorschlag_id", (a) => a.aktion === "schliessen");
+  const schliessenListe = yield* beobachtungen(aktionen, (a) => a.aktion === "schliessen" && !halt(a));   // M9 (01.12) gleichlauf motor-3 A : chaque fermeture calculée = une observation du fait (la reproposition sur fait nouveau), sans la ligne d'arrêt (hier : schliessenVorgang = fruehste(…), la première fermeture, arrêt compris)
   const halts = aktionen.filter((a) => halt(a) && a.vorgang_id && ms(a.erledigt_am) !== null).map((a) => ({ vorgang: a.vorgang_id, t: ms(a.erledigt_am) }));   // M9 (01.12) gleichlauf motor-3 A (hier : sans)
+  yield 0;
   const entscheid = new Map();   // clé logique → { t, ja }
+  let i = 0;
   for (const a of aktionen) {
+    if (++i % HIST_TRANCHE === 0) yield 0;
     if (!a.durch_mensch || !a.schluessel || halt(a)) continue;   // M9 (01.12) gleichlauf motor-3 A : l'arrêt est rejoué à part (halts) (hier : « ja » sur une clé inconnue)
     const t = ms(a.erledigt_am); if (t === null) continue;
     const k = String(a.schluessel).replace(/^sim:/, "").replace(/^(erinnern:[^:]+:\d)(:\d+)$/, "$1");   // R3a : la clé du rappel porte l'échelle ; le rejeu n'en a qu'une
@@ -362,8 +375,9 @@ function historie(verlauf) {
       if (istObj(s) && Number.isInteger(s.nr)) schritte.set(`${a.id}#${s.nr}`, { funktion: s.funktion_id || null, frist: zahl(s.frist_werktage) ?? 0 });
     }
   }
+  yield 0;
   const dossier = new Map();
-  for (const d of liste(v.dossiers)) dossier.set(`${d.modell}|${d.anlass}`, d);
+  for (const d of liste(v.dossiers)) { dossier.set(`${d.modell}|${d.anlass}`, d); if (++i % HIST_TRANCHE === 0) yield 0; }
   const funktionen = new Map();
   for (const f of liste(v.funktionen)) {
     funktionen.set(f.id, { ohneTraeger: new Set(f.ohne_traeger || []), ohneVertretung: new Set(f.ohne_vertretung || []) });
@@ -708,7 +722,10 @@ function aktionAus(a) {
     erstellt_am: new Date(a.erstellt).toISOString(), erledigt_am: a.erledigt == null ? null : new Date(a.erledigt).toISOString() };
 }
 
-function summieren({ aktionen, steps, nullStufe, z, kal, stichtag, maxE = 3, lohn = 0 }) {   // M9 (01.12) netz-steuerung-4 (9)/(1) (hier : sans maxE, lohn)
+// M10 (04.12) lot G1-bis : les sommes en générateur (« yield 0 » toutes les HIST_TRANCHE lignes) ; summieren() les déroule d'un tenant —
+// même code, même résultat (hier : une fonction d'un bloc).
+function summieren(x) { return bisZumEnde(summierenSchritte(x)); }
+function* summierenSchritte({ aktionen, steps, nullStufe, z, kal, stichtag, maxE = 3, lohn = 0 }) {   // M9 (01.12) netz-steuerung-4 (9)/(1) (hier : sans maxE, lohn)
   const zustand = Object.fromEntries(ZUSTAENDE.map((k) => [k, 0]));
   const proAktion = Object.fromEntries(AKTIONEN.map((k) => [k, Object.fromEntries(ZUSTAENDE.map((x) => [x, 0]))]));
   const angelegt = { 1: 0, 2: 0, 3: 0 };
@@ -717,7 +734,9 @@ function summieren({ aktionen, steps, nullStufe, z, kal, stichtag, maxE = 3, loh
   let wuerdeLaeuten = 0;   // M9 (01.12) gleichlauf motor-3 H (hier : sans)
   let vorgeschlagenLauf = 0;   // M9 (01.12) netz-steuerung-4 (8a) : niveau 1 créé par un passage (hier : angelegt[1], « ja » humain compris)
   const gfTag = new Map();   // M9 (01.12) netz-steuerung-4 (9) : jour de Berlin → cloches de la GF (palier 4) ce jour, réelles ou qui sonneraient
+  let i = 0;
   for (const a of aktionen) {
+    if (++i % HIST_TRANCHE === 0) yield 0;
     if (a.angelegtStufe === 1 && !a.vonMensch) vorgeschlagenLauf += 1;
     if (a.aktion === "erinnern" && a.palier === 4) {
       const t = a.zustand === "ausgefuehrt" && a.empfaenger ? a.erledigt : a.zustand === "simuliert" && a.angelegtStufe >= 2 && (a.wuerde || 0) > 0 ? a.erstellt : null;
@@ -735,10 +754,11 @@ function summieren({ aktionen, steps, nullStufe, z, kal, stichtag, maxE = 3, loh
     }
   }
   const nullProAktion = leer();
-  for (const k of nullStufe) nullProAktion[k.split(":")[0]] += 1;
+  for (const k of nullStufe) { nullProAktion[k.split(":")[0]] += 1; if (++i % HIST_TRANCHE === 0) yield 0; }
   const sch = { geoeffnet: 0, auto_geschlossen: 0, mensch_geschlossen: z.mensch_geschlossen, offen_am_ende: 0, ueberfaellig_am_ende: 0, ende_unbekannt: 0 };
   const dauer = { n: 0, summe: 0, pro_funktion: {} };
   for (const s of steps.values()) {
+    if (++i % HIST_TRANCHE === 0) yield 0;
     if (!s.vorStart) sch.geoeffnet += 1;
     if (s.ende && s.ende.unbekannt && s.offen) { sch.ende_unbekannt += 1; continue; }
     if (s.offen) { sch.offen_am_ende += 1; if (s.frist && kal.seit(s.frist, stichtag) > 0) sch.ueberfaellig_am_ende += 1; continue; }
@@ -845,15 +865,17 @@ export function simuliereEinstellung(verlauf, aktuelleEinstellung, neueEinstellu
 
 /** M9 (01.12) gleichlauf motor-3 A : par clé (vorgang_id), les observations { t, grund } triées — chaque fermeture calculée par
  *  le moteur est une observation du fait. */
-function beobachtungen(aktionen, pred) {
+function* beobachtungen(aktionen, pred) {   // M10 (04.12) lot G1-bis : générateur (« yield 0 » toutes les HIST_TRANCHE lignes ; hier : une fonction)
   const m = new Map();
+  let i = 0;
   for (const a of aktionen) {
+    if (++i % HIST_TRANCHE === 0) yield 0;
     if (!pred(a) || a.vorgang_id == null) continue;
     const t = ms(a.erstellt_am); if (t === null) continue;
     if (!m.has(a.vorgang_id)) m.set(a.vorgang_id, []);
     m.get(a.vorgang_id).push({ t, grund: a.grund || "erledigt" });
   }
-  for (const l of m.values()) l.sort((x, y) => x.t - y.t);
+  for (const l of m.values()) { l.sort((x, y) => x.t - y.t); if (++i % HIST_TRANCHE === 0) yield 0; }
   return m;
 }
 
@@ -1011,4 +1033,4 @@ export function simuliereEchtbetrieb(verlauf, aktuelleEinstellung, neueEinstellu
 
 /** M10 (04.12) lot P « Steuerung schnell » (clé zwilling:steuerung_tempo_1204) : les pièces internes, RELUES telles quelles par
  *  reglerSimulationSchnell.js (même historique, même calendrier, mêmes sommes et rapports : un seul code pour ces parties) (hier : sans). */
-export const _intern = Object.freeze({ historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme });
+export const _intern = Object.freeze({ historie, historieSchritte, kalender, summieren, summierenSchritte, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme });
