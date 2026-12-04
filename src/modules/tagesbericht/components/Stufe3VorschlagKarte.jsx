@@ -18,9 +18,9 @@ import { stufe3Repository, stufe3Fehler, vorschlagSicht, vorschlagLesbar, vorsch
   STUFE3_TEXT as T, VORSCHLAG_GRUND_MAX } from "../stufe3Vorschlag.js";
 
 // Présentation (porte visuelle 04.12) : les classes du Planungsassistant (pa2, pa2-btn, pa2-block, pa2-liste, pa2-zeile,
-// pa2-hinweis), deux graisses par carte (--fw-text, --fw-stark), jetons --t-* / --sp-*, aucune icône isolée.
+// pa2-hinweis), deux graisses par carte (le texte courant, --fw-stark), jetons --t-* / --sp-*, aucune icône isolée.
 const S = Object.freeze({
-  karte: { margin: 0, fontWeight: "var(--fw-text)", fontSize: "var(--t-text)", overflowWrap: "anywhere" },
+  karte: { margin: 0, fontSize: "var(--t-text)", overflowWrap: "anywhere" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
   h: { margin: 0, flex: "1 1 220px", fontSize: "var(--t-kopf)", fontWeight: "var(--fw-stark)", color: "var(--tinte)", lineHeight: 1.3 },
   h4: { margin: 0, fontSize: "var(--t-text)", fontWeight: "var(--fw-stark)", color: "var(--tinte)" },
@@ -28,12 +28,12 @@ const S = Object.freeze({
   text: { margin: 0, fontSize: "var(--t-text)", color: "var(--tinte)", lineHeight: 1.5 },
   liste: { margin: 0, padding: 0, listStyle: "none" },
   zeile: { justifyContent: "space-between", fontSize: "var(--t-text)", color: "var(--tinte)" },
-  was: { flex: "1 1 16ch", minWidth: 0, lineHeight: 1.45 },
+  was: { flex: "1 1 auto", minWidth: 0, lineHeight: 1.45 },
   wert: { flex: "0 0 auto", color: "var(--tx-muted)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
   grund: { flex: "1 1 100%", color: "var(--tx-muted)", fontSize: "var(--t-klein)" },
   reihe: { display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", minWidth: 0 },
   feld: { display: "grid", gap: "var(--sp-1)", minWidth: 0, maxWidth: "40rem", fontSize: "var(--t-klein)", fontWeight: "var(--fw-stark)", color: "var(--tinte)" },
-  eingabe: { minHeight: "var(--tap)", width: "100%", minWidth: 0, boxSizing: "border-box", font: "inherit", fontSize: "var(--t-text)", fontWeight: "var(--fw-text)",
+  eingabe: { minHeight: "var(--tap)", width: "100%", minWidth: 0, boxSizing: "border-box", font: "inherit", fontSize: "var(--t-text)",
     padding: "0 var(--sp-3)", color: "var(--tinte)", background: "var(--flaeche)", border: "var(--bd)", borderRadius: "var(--r-s)" },
 });
 const mitStand = (kurz, verlauf) => (verlauf && typeof verlauf.stand === "string" ? { ...kurz, verlauf_stand: verlauf.stand, verlauf_tage: verlauf.tage ?? 28 } : kurz);
@@ -132,7 +132,7 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
     <li key={`${z.key}|${n}`} className="pa2-zeile" style={S.zeile} data-stufe3-zeile={art} data-grund={art === "bleibt" ? z.art : undefined}>
       <span style={S.was}>{z.text}: </span>
       <span style={S.wert}>{tt("Stufe")} {art === "hoch" ? `${z.von} → 3` : z.stufe}</span>
-      {art === "bleibt" ? <span style={S.grund}> — {tt(z.grund)}</span> : null}
+      {art === "bleibt" ? <span style={S.grund}>{tt(z.grund)}</span> : null}
     </li>));
   return (
     <div className="pa2" style={S.karte} data-cockpit="stufe3-vorschlag">
