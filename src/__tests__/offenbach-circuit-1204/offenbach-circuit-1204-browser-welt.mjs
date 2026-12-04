@@ -108,6 +108,8 @@ export async function weltStarten({ dist, schluessel = SCHLUESSEL_PROD, projekte
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://${HOST}:${server.address().port}/`;
   const { db } = await weltBauen({ log });
+  // PostgREST rend une colonne `date` telle quelle (« 2026-11-23 ») ; PGlite en ferait un Date JS (→ « 2026-11-23T00:00:00.000Z »).
+  db.parsers = { ...db.parsers, 1082: (x) => x };
   const kv = async (key, wert) => db.query(`insert into public.app_state (key, value, version) values ($1, $2, 900000)
     on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`, [key, JSON.stringify(wert)]);
   const kette = (fn) => { const k = db.__kette || Promise.resolve(); const p = k.then(fn, fn); db.__kette = p.catch(() => {}); return p; };   // une seule connexion : la file de la base

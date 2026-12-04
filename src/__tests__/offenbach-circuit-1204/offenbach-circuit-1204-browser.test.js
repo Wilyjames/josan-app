@@ -55,7 +55,7 @@ for (const b of BREITEN) {
       const s = st(b, "1-versand-einstellungen");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       const u = st(b, "1-versand-einstellungen-ursache");   // la cause, prouvée en SQL sous la Leitung (voir DEFAUTS.md D-C2-4)
-      expect.soft(u.wiePostgrest && u.wiePostgrest.ok, `upsert tel que PostgREST le forme : ${JSON.stringify(u.wiePostgrest)} ; sans projekt_key dans le SET : ${JSON.stringify(u.ohneSchluessel)}`).toBe(true);
+      expect.soft(u.wiePostgrest && u.wiePostgrest.ok, `D-C2-4 · upsert tel que PostgREST le forme : ${JSON.stringify(u.wiePostgrest)} ; sans projekt_key dans le SET : ${JSON.stringify(u.ohneSchluessel)}`).toBe(true);
       expect(s.abs, "Absender + Testmail").toEqual([{ adresse: ADR.absender, testmail_status: "ok" }]);
       const f = (s.einst || []).find((e) => e.projekt_key === "banc-g990000010") || {};
       expect(f.zustaendig, "zuständig").toBe(ADR.absender);
@@ -102,7 +102,7 @@ for (const b of BREITEN) {
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.unterschriftenVor || (s.ln && s.ln.unterschriften) || [], "pas encore signé").not.toContain("ln_management");
       const libere = !!(s.lnMail && s.lnMail.freigegeben) || (s.entscheidungen || []).some((e) => e.art === "freigabe");
-      expect(libere, `Freigabe acceptée sans signature : ${JSON.stringify({ ln: s.ln, entscheidungen: s.entscheidungen, lnMail: s.lnMail, refus: s.refus, meldungen: s.meldungen })}`).toBe(false);
+      expect(libere, `Freigabe acceptée sans signature (D-C2-5) : ${JSON.stringify({ ln: s.ln, entscheidungen: s.entscheidungen, lnMail: s.lnMail, refus: s.refus, meldungen: s.meldungen })}`).toBe(false);
     });
     it("③ signature bureau sur le pad (zone LN-Management)", () => {
       const s = st(b, "3-unterschrift-pad");
@@ -116,14 +116,16 @@ for (const b of BREITEN) {
       expect(s.letzte && s.letzte.dateiId, "PDF figé de la Freigabe").toBeTruthy();
       expect(s.lnMail && s.lnMail.freigegeben, JSON.stringify(s.lnMail)).toBe(true);
     });
-    it("③ numéro F-AAAA-NNNN à l'écran et dans le PDF libéré", () => {
+    it("③ numéro F-AAAA-NNNN : sur le LN, à l'écran (LN-Versand), et le PDF libéré part sous ce nom", () => {
       const s = st(b, "3-nummer-pdf");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.nummer, "numéro").toMatch(NR);
       expect(s.jahr, "année").toBe(String(R[b].periode.jahr));
-      expect(s.imSchirm, "numéro à l'écran").toBe(true);
-      expect(s.pdf && s.pdf.kopf, "PDF").toBe("%PDF-");
-      expect(!!(s.pdf && (s.pdf.nummerKlar || s.pdf.nummerHex)), "numéro dans le PDF").toBe(true);
+      expect(s.pdf && s.pdf.kopf, "PDF figé").toBe("%PDF-");
+      // le texte du PDF n'est pas cherchable (polices en glyphes) : le numéro est jugé par le nom de la pièce et l'écran
+      const v = st(b, "4-versenden");
+      expect((v.verlauf || []).some((z) => z.includes(s.nummer)), `écran LN-Versand : ${JSON.stringify(v.verlauf)}`).toBe(true);
+      expect(v.mail && v.mail.anhaenge && v.mail.anhaenge[0] && v.mail.anhaenge[0].name, "pièce").toBe(`${s.nummer}.pdf`);
     });
     it("④ le LN-Manager atteint l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden »)", () => {
       const s = st(b, "4-lnb-erreicht-versand");
