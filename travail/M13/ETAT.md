@@ -60,3 +60,7 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 
 ## 04.12 — tranche UTC 7/12
 - @f3577e857d : _chromium.buendeln repli treeshake (hf-kontingent ×2), liens régénéré, nummer-title horloge, d7 inventaire C09, l16-17 ancre geprüft, TZ ×5.
+
+## 04.12 — tranche UTC 8/12
+- @f1d41073c9 : side-nav 100dvh, TZ ×6, S38 5 boutons (12 restent en ln/tagesbericht).
+- À décider M3 : ladewache ⑦ (écouteurs Hinweis/HinweisTippHost), rollen-inventar-wache (8 nouvelles places).
