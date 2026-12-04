@@ -49,3 +49,4 @@ src/modules/projekte/components/NachtragNachweis.jsx | B3
 src/lib/geld.js | B2
 src/modules/statistik/wirtschaft.js | B2
 src/modules/ln/erloesSchicht.js | B2
+src/modules/projekte/kontrolleEntwurf.js | B3
