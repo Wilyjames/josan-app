@@ -95,3 +95,13 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Le menu suit role_permissions (ansicht.projekte, déjà semé, sans ln_manager), donc DISPO_ALLOW seul n'a aucun effet en prod.
 - 5 garde-fous d'autres lots en échec à cause du changement (sim5, qm1, lauf4/profile, w4-rechte-einheit, a2-outils-06). UTC et Berlin identiques.
 - Options envoyées à M3 : (A) la propriétaire coche le droit dans Rechte (recommandé), ou (B) migration de saat + mise à jour des garde-fous.
+
+## 04.12 lnb-projekte — option (B) décidée par M3 — POUSSÉE @7bbba1a7ee (base b0470)
+- Migration 20261204400000_lnb_ansicht_projekte.sql, additive et idempotente : ansicht.projekte + projekte.select pour ln_manager, standard += lnb.
+- roles.js : lnb voit « projekte ». STANDARD_NACH_W4 mis à jour.
+- Garde-fous mis à jour pour lnb seulement : sim5, qm1, a2-outils-06, lauf4/profile (+ geste 15.12), rollen-16.
+- LIENS-PLAN, JOUBAR, PROFIL-TAGE régénérés (+1 geste).
+- 920 fichiers, UTC et Berlin : aucun rouge propre au lot ; les rouges restants sont identiques sur prod.
+## 04.12 projekt-format3 (train 18)
+- V-C2-6 bfa75a419c : Machbarkeit à 2 graisses + banc des cartes.
+- V-C2-3 9319d64a3b : DokumentAnsicht passe aux icônes au trait, un seul geste plein ; lignes inchangées ; banc navigateur.
