@@ -1226,3 +1226,15 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Restent AUS : ln:mail_ms_1203 (le déploiement edge demande la confirmation d'une personne : la CLI Supabase refuse en mode agent, non contourné),
   auth:einladung_ms_1203 (ApplicationAccessPolicy Exchange recommandée d'abord), clés zwilling:* (F1-ter en revue).
   cmp après motiv_server (rejoué 05:42Z) : VERDICT : IDENTIQUE
+
+## 04.12 05:47–06:15Z — jumeau R/L/QV-2/S/P allumé, train4/train5, Microsoft allumé
+- train4 (F1-ter liste blanche, M14 3bdb73db8e, revue GO + GO allumage R) : migration 20261204100030 staging/prod 05:47Z (pas de front).
+- Allumage prod, cmp après chacune IDENTIQUE : 05:48Z zwilling:rejeu_reglage_1203 · 05:50Z zwilling:lernen_1203 · 05:52Z zwilling:qv2_entlastung_1203 ·
+  05:54Z zwilling:signal_schwelle_1204 · 05:57Z zwilling:steuerung_tempo_1204 (staging d'abord, smoke 0/0).
+- train5 (m3/train5-1204 @3ae450df14 = M14 F1-quater 6d50c25e45 + M13 f3577e857d) : migration 20261204100040 staging/prod 06:02Z ; front staging
+  cmp IDENTIQUE, smoke 0/0 ; prod 06:12Z, carte INCHANGÉE (nouvelle carte de référence après les allumages : carte-apres-allumages-0604.json, 1349 clés) ;
+  cmp IDENTIQUE ; 0 erreur. BASE PROD : 3ae450df14.
+- MICROSOFT (ordre de la propriétaire dans la fenêtre M3 : « Oui deploie et allume ») : edge ln-mail + admin-accounts déployées (staging 06:10Z,
+  prod 06:11Z, --yes sur son accord) ; edge_url posée ; Vault ln_mail_schluessel = aléa né en base (aucune valeur vue) ; staging puis prod :
+  ln:mail_ms_1203 et auth:einladung_ms_1203 → "an" à 06:15Z ; tic → « aufgerufen », HTTP 200 ; cmp paie IDENTIQUE avant et après.
+  Invitations : tant qu'aucun einladung_absender n'est réglé, le chemin reste celui d'hier (kein_absender → supabase).
