@@ -59,10 +59,12 @@ const stand = async () => eins(`select (select count(*) from public.netz_funktio
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  // deux fonctions vivantes de l'arbre (aucune n'est inventée ici) ; une archivée créée pour le banc
-  const f = await q("select id from public.tagesbericht_funktionen where archiviert_am is null order by id limit 2");
-  [FA, FB] = f.map((x) => x.id);
-  await q(`insert into public.tagesbericht_funktionen (id, name, archiviert_am) values ('banc_archiviert', 'Banc archiviert', now()) on conflict (id) do nothing`);
+  // le module et les Abläufe allumés (sinon tagesbericht_ablauf_konto() répond 42501 « ausgeschaltet » pour tous) ;
+  // deux fonctions INVENTÉES vivantes et une archivée
+  await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an" });
+  await q(`insert into public.tagesbericht_funktionen (id, name, position, archiviert_am) values ('banc_einsatz', 'Banc Einsatz', 90, null),
+    ('banc_fuhrpark', 'Banc Fuhrpark', 91, null), ('banc_archiviert', 'Banc archiviert', 92, now()) on conflict (id) do nothing`);
+  [FA, FB] = ["banc_einsatz", "banc_fuhrpark"];
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });
 
