@@ -17,7 +17,7 @@
 //  À jouer par M2.nav37 / M2.nav37b (navigateur), jamais par la fenêtre qui écrit le correctif.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js";
@@ -25,6 +25,10 @@ import { chromiumOeffnen } from "../mod-gemeinsam-1111/_chromium.js";
 // 14.11 (M2.nav37, ordre M4) : les 7 define VITE_* ci-dessous (valeurs FACTICES) sont lus par src/supabase.js l.42-53 ; sans eux import.meta.env est undefined dans le paquet IIFE et window.__start n'existe jamais. NE PAS définir import.meta.env en objet (DEV n'est plus replié : seedPalette.js l.95 échoue).
 // L'assembleur de _chromium.js (buendeln) ne sait pas les imports à suffixe de vite (?url, ?inline, ?raw) qu'App.jsx
 // tire (pdf.js, CSS en ligne) : ici ils rendent une chaîne vide — l'écran Stammdaten n'en lit aucun au montage.
+// 04.12 (M10, demande M3) : vite accepte des suffixes COMBINÉS (« ?worker&inline », src/modules/zwillingRechner/rejeuRechner.js) ;
+// l'ancienne règle /\?(url|inline|raw|worker)$/ ne les reconnaissait pas → « Could not load …?worker&inline », les 3 cas sautés.
+// Ici : un ou plusieurs suffixes connus reliés par « & ». Le témoin ④ vérifie que CHAQUE suffixe importé par src/ est reconnu.
+const VITE_SUFFIX = /\?(?:url|inline|raw|worker)(?:&(?:url|inline|raw|worker))*$/;
 async function buendelnApp(quelle) {
   const { rolldown } = await import("rolldown");
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".anciens-39-a1-"));
@@ -35,7 +39,7 @@ async function buendelnApp(quelle) {
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"', "import.meta.env.VITE_SUPABASE_URL_PRODUKTION": '"http://127.0.0.1:9"', "import.meta.env.VITE_SUPABASE_KEY_PRODUKTION": '"bank-fake"', "import.meta.env.VITE_SUPABASE_URL": '""', "import.meta.env.VITE_SUPABASE_KEY": '""', "import.meta.env.VITE_SUPABASE_URL_STAGING": '""', "import.meta.env.VITE_SUPABASE_KEY_STAGING": '""', "import.meta.env.VITE_UMGEBUNG": "undefined" } },
       plugins: [{ name: "vite-suffixe-leer",
-        resolveId(q) { return /\?(url|inline|raw|worker)$/.test(q) ? { id: "\0leer:" + q } : null; },
+        resolveId(q) { return VITE_SUFFIX.test(q) ? { id: "\0leer:" + q } : null; },
         load(id) { return id.startsWith("\0leer:") || /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     });
@@ -115,4 +119,16 @@ describe("A1 · Stammdaten (master) : la liste des comptes illisible ne couvre p
     expect(toasts.filter(([t]) => /HTTP|konnte nicht geladen/.test(t))).toEqual([]);
     expect(await page.evaluate(() => document.body.innerText)).toMatch(/Alle einladbaren einladen \(1\)/);
   }, 60000);
+  it("④ témoin du banc (04.12) : chaque suffixe vite importé par src/ est reconnu (dont « ?worker&inline ») et l'écran a bien été assemblé", () => {
+    const suffixe = new Set();
+    const lauf = (d) => { for (const n of readdirSync(d)) { const f = path.join(d, n); if (statSync(f).isDirectory()) { if (n !== "__tests__") lauf(f); continue; }
+      if (!/\.(jsx?|mjs)$/.test(n)) continue;
+      for (const m of readFileSync(f, "utf8").matchAll(/(?:\bfrom\s+|\bimport\s*\(\s*)["']([^"'\s]+\?[^"'\s]+)["']/g)) suffixe.add(m[1].slice(m[1].indexOf("?"))); } };
+    lauf(path.join(process.cwd(), "src"));
+    expect([...suffixe], "au moins le Worker embarqué du jumeau").toContain("?worker&inline");
+    expect([...suffixe].filter((s) => !VITE_SUFFIX.test("x.js" + s)), "suffixe vite inconnu de ce banc").toEqual([]);
+    expect(VITE_SUFFIX.test("x.js?worker&bogus"), "un suffixe inconnu n'est pas avalé").toBe(false);
+    expect(c.browser, c.grund).toBeTruthy();
+    expect(typeof skript === "string" && skript.includes("admin-accounts"), "le paquet de l'écran a été produit").toBe(true);
+  });
 });
