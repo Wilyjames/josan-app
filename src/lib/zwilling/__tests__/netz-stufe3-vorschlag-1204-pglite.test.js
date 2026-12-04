@@ -10,7 +10,8 @@
 //      la paie par étape (clé 200300) qui libère une étape non Lohn d'un Ablauf paie
 //   ④ Übernehmen : 22023 motif, PT409 version / proposition, 55000 sans simulation ; avec simulation : UNE version,
 //      les lignes à 3, la Lohn, l'argent, le 0 et la grundeinstellung intacts, la décision du 02.12 toujours en vigueur
-//   ⑤ Zurücksetzen (chemin existant) : une version neuve, les lignes d'avant, sans simulation (descente), décision intacte
+//   ⑤ Zurücksetzen : netz_stufe3_vorschlag_zuruecksetzen — la descente exacte (une version, sans simulation) ; le chemin
+//      général netz_steuerung_zurueck défairait plus (R5, Lohn à 0) : constaté dans une transaction annulée
 //   ⑥ objets et droits ; ⑦ inverse
 // ============================================================
 import fs from "node:fs";
@@ -81,10 +82,15 @@ beforeAll(async () => {
   const g = await eins(`select a.id || '#' || (s ->> 'nr') e from public.tagesbericht_ablaeufe a, jsonb_array_elements(a.schritte) s
     where a.archiviert_am is null and public.netz_motor_schutz_element('schritt', a.id || '#' || (s ->> 'nr')) = 'geld' order by 1 limit 1`);
   GELD = g ? g.e : null;
-  await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe) values
-    ('schritt', 'abwesenheit_ersatz#2', 'alle', 1), ('schritt', 'abwesenheit_ersatz#1', 'alle', 1), ('ablauf', 'problem_baustelle', 'alle', 2),
-    ('ablauf', 'vorschuss', 'erinnern', 0), ('signal', $1, 'alle', 1), ('ablauf', 'banc_t14_neu', 'alle', 1)
-    ${GELD ? ", ('schritt', $2, 'weitergeben', 1)" : ""}`, GELD ? [KENNUNG, GELD] : [KENNUNG]);
+  // les lignes de départ posées par le chemin RÉEL de la Steuerung (simulation annoncée, une version, son instantané) —
+  // comme en prod, où le setter direct est fermé tant que netz:steuerung_1201 est AN
+  const z0 = [["schritt", "abwesenheit_ersatz#2", "alle", 1], ["schritt", "abwesenheit_ersatz#1", "alle", 1], ["ablauf", "problem_baustelle", "alle", 2],
+    ["ablauf", "problem_baustelle", "erinnern", 0], ["ablauf", "vorschuss", "erinnern", 0], ["signal", KENNUNG, "alle", 1], ["ablauf", "banc_t14_neu", "alle", 1],
+    ...(GELD ? [["schritt", GELD, "weitergeben", 1]] : [])].map(([art, element, aktion, stufe]) => ({ art, element, aktion, stufe }));
+  const v0 = (await eins("select version from public.netz_motor_einstellungen where id = 1")).version;
+  const m0 = await melden({ stufen: z0, version: v0 });
+  S.start = await als("chefin", "select public.netz_steuerung_anwenden('{}'::jsonb, $1::jsonb, 'Banc T14 Ausgangslage', $2, $3) r", [J(z0), v0, m0 && m0.simulation_id]);
+  if (typeof S.start !== "object") throw new Error(`Ausgangslage : ${S.start} / ${J(m0)}`);
   S.zeilen0 = await zeilen();
   S.grund0 = await grund();
   notiere(`[stufe3-vorschlag] étape d'argent du banc : ${GELD} ; lignes : ${S.zeilen0.join(" ; ")}`);
@@ -100,7 +106,8 @@ describe("① AUS", () => {
   });
   it("aucune fonction existante n'est redéfinie par 20261204200320", async () => {
     const namen = [...MIG.matchAll(/create or replace function public\.([a-z0-9_]+)\(/g)].map((m) => m[1]);
-    expect(namen.sort()).toEqual(["netz_stufe3_grund", "netz_stufe3_vorschlag", "netz_stufe3_vorschlag_an", "netz_stufe3_vorschlag_plan", "netz_stufe3_vorschlag_uebernehmen"]);
+    expect(namen.sort()).toEqual(["netz_stufe3_grund", "netz_stufe3_vorschlag", "netz_stufe3_vorschlag_an", "netz_stufe3_vorschlag_plan", "netz_stufe3_vorschlag_uebernehmen",
+      "netz_stufe3_vorschlag_zuruecksetzen"]);
     const base = fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => f < "20261204200320" && f.endsWith(".sql"))
       .map((f) => lies(`supabase/migrations/${f}`)).join("\n");
     for (const n of namen) expect(base.includes(`function public.${n}(`), n).toBe(false);
@@ -135,9 +142,10 @@ describe("③ la lecture", () => {
     expect(grundVon(aus, "schritt|abwesenheit_ersatz#2|alle")).toBe("lohn");
     expect(grundVon(an, "schritt|abwesenheit_ersatz#1|alle")).toBe("lohn");
     expect(an.stufen.map(key).sort()).toEqual(["ablauf|problem_baustelle|alle", "schritt|abwesenheit_ersatz#2|alle"]);
-    expect(grundVon(an, "ablauf|vorschuss|erinnern")).toBe("aus");
+    expect(grundVon(an, "ablauf|vorschuss|erinnern")).toBe("lohn");   // une ligne Lohn à 0 : son motif d'abord
+    expect(grundVon(an, "ablauf|problem_baustelle|erinnern")).toBe("aus");
     expect(grundVon(an, "ablauf|banc_t14_neu|alle")).toBe("neu");
-    expect(an.bleibt.find((z) => z.grund === "kennung")).toMatchObject({ art: "signal", element: null, stufe: 1 });
+    expect(an.bleibt.find((z) => z.art === "signal")).toMatchObject({ element: null, stufe: 1, grund: "neu" });   // la ligne à kennung : jamais l'uuid ; son motif (non classée)
     if (GELD) expect(grundVon(an, `schritt|${GELD}|weitergeben`)).toBe("geld");
     expect(J(an).includes(KENNUNG)).toBe(false);
     expect(an.stand).toMatch(/^[0-9a-f]{32}$/);
@@ -175,6 +183,7 @@ describe("④ Übernehmen", () => {
     expect(z).toContain("schritt|abwesenheit_ersatz#2|alle|3");
     expect(z).toContain("schritt|abwesenheit_ersatz#1|alle|1");
     expect(z).toContain("ablauf|vorschuss|erinnern|0");
+    expect(z).toContain("ablauf|problem_baustelle|erinnern|0");
     expect(z).toContain(`signal|${KENNUNG}|alle|1`);
     expect(z).toContain("ablauf|banc_t14_neu|alle|1");
     if (GELD) expect(z).toContain(`schritt|${GELD}|weitergeben|1`);
@@ -189,17 +198,38 @@ describe("④ Übernehmen", () => {
   }, 300_000);
 });
 
-describe("⑤ Zurücksetzen : le chemin existant de la Steuerung", () => {
-  it("une version neuve, les lignes d'avant, sans simulation ; décision du 02.12 et grundeinstellung intactes", async () => {
+describe("⑤ Zurücksetzen : la descente exacte, en un clic", () => {
+  it("le chemin général de la Steuerung défairait plus (R5, Lohn à 0) : il n'est PAS utilisé — constaté ici, annulé", async () => {
     await schalter({ [CLE]: "an", [PCLE]: "an", [GCLE]: "an" });
-    const r = await als("chefin", "select public.netz_steuerung_zurueck($1, 'Stufe-3-Vorschlag: Zurücksetzen — Banc T14', null) r", [S.r.vorher]);
+    const r = await (async () => {
+      await db.exec("begin");
+      try {
+        await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+        await q("select public.netz_steuerung_zurueck($1, 'Banc T14', null)", [S.r.vorher]);
+        return { z: await zeilen(), g: await grund() };
+      } finally { await db.exec("rollback"); }
+    })();
+    notiere(`[stufe3-vorschlag] ⑤ netz_steuerung_zurueck (annulé) : Lohn abwesenheit_ersatz#1 → ${r.z.find((x) => x.startsWith("schritt|abwesenheit_ersatz#1|"))} ; défaut ${J(r.g.w)}`);
+    expect(r.z).not.toEqual(S.zeilen0);
+    await ohne(PCLE); await ohne(GCLE); await ohne(CLE);
+  }, 300_000);
+  it("netz_stufe3_vorschlag_zuruecksetzen : 22023 / PT409 ; puis une version « zurueck », les lignes d'avant, sans simulation ; décision et grundeinstellung intactes", async () => {
+    await schalter({ [CLE]: "an", [PCLE]: "an", [GCLE]: "an" });
+    const zs = (g, v) => als("chefin", "select public.netz_stufe3_vorschlag_zuruecksetzen($1, $2) r", [g, v]);
+    expect(await als("ma", "select public.netz_stufe3_vorschlag_zuruecksetzen('Banc T14', 1) r")).toMatch(/^42501 /);
+    expect(await zs("x", S.r.version)).toMatch(/^22023 Grund/);
+    expect(await zs("Banc T14", S.r.version - 1)).toMatch(/^PT409 /);
+    const r = await zs("Banc T14", S.r.version);
     expect(typeof r, String(r)).toBe("object");
-    expect(r).toMatchObject({ version: S.r.version + 1, zurueck_auf: S.r.vorher, mit_simulation: false });
+    expect(r).toMatchObject({ version: S.r.version + 1, zurueck_auf: S.r.vorher, gesenkt: 2 });
     expect(await zeilen()).toEqual(S.zeilen0);
     expect(await grund()).toEqual(S.grund0);
+    const v = await eins("select art, grund, zurueck_auf, simulation_id from public.netz_steuerung_versionen where version = $1", [r.version]);
+    expect(v).toMatchObject({ art: "zurueck", grund: "Stufe-3-Vorschlag: Zurücksetzen — Banc T14", zurueck_auf: S.r.vorher, simulation_id: null });
     const p = await lesen();
     expect(p.letzte).toMatchObject({ version: S.r.version, gilt: false });
     expect(p.stufen.length).toBe(2);
+    expect(await zs("Banc T14", p.version)).toMatch(/^22023 Nichts zurückzusetzen/);
     await ohne(PCLE); await ohne(GCLE); await ohne(CLE);
   }, 300_000);
 });
@@ -208,7 +238,7 @@ describe("⑥ objets et droits", () => {
   it("SECURITY DEFINER, search_path '' ; les deux RPC : authenticated ; les trois aides : service_role seul ; 0 DELETE", async () => {
     const d = async (f) => eins(`select p.prosecdef d, p.proconfig c, has_function_privilege('authenticated', p.oid, 'execute') au,
       has_function_privilege('anon', p.oid, 'execute') an, has_function_privilege('service_role', p.oid, 'execute') sr from pg_proc p where p.oid = $1::regprocedure`, [`public.${f}`]);
-    for (const f of ["netz_stufe3_vorschlag()", "netz_stufe3_vorschlag_uebernehmen(text,text,integer,uuid)"]) expect(await d(f), f).toEqual({ d: true, c: ['search_path=""'], au: true, an: false, sr: true });
+    for (const f of ["netz_stufe3_vorschlag()", "netz_stufe3_vorschlag_uebernehmen(text,text,integer,uuid)", "netz_stufe3_vorschlag_zuruecksetzen(text,integer)"]) expect(await d(f), f).toEqual({ d: true, c: ['search_path=""'], au: true, an: false, sr: true });
     for (const f of ["netz_stufe3_vorschlag_an()", "netz_stufe3_grund(text,text)", "netz_stufe3_vorschlag_plan()"]) expect(await d(f), f).toEqual({ d: true, c: ['search_path=""'], au: false, an: false, sr: true });
     for (const t of [MIG, INV]) {
       expect(t).not.toMatch(/\bdelete\s+from\b/i);
@@ -219,7 +249,7 @@ describe("⑥ objets et droits", () => {
 });
 
 describe("⑦ l'inverse", () => {
-  it("55000 sous la clé ; AUS : les 5 fonctions tombent ; re-aller", async () => {
+  it("55000 sous la clé ; AUS : les 6 fonctions tombent ; re-aller", async () => {
     await schalter({ [CLE]: "an" });
     let refus;
     await db.exec("begin");
@@ -231,7 +261,7 @@ describe("⑦ l'inverse", () => {
       await db.exec(INV);
       expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_stufe3%'")).n).toBe(0);
       await db.exec(MIG);
-      expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_stufe3%'")).n).toBe(5);
+      expect((await eins("select count(*)::int n from pg_proc where proname like 'netz_stufe3%'")).n).toBe(6);
     } finally { await db.exec("rollback"); }
   });
 });

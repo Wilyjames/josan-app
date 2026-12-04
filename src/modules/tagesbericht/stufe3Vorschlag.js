@@ -7,7 +7,7 @@
 //  AUS : rien n'est monté, rien n'est lu. AN : la carte ne lit RIEN avant le clic « Vorschlag laden ».
 //  Le serveur fait foi (20261204200320) : la LISTE vient de netz_stufe3_vorschlag() ; « Übernehmen » la fait RECALCULER
 //  par le serveur (le client n'envoie aucune ligne) et l'écrit par le chemin existant de la Steuerung (une version) ;
-//  « Zurücksetzen » = netz_steuerung_zurueck existant. Le jumeau (rejeu des 4 dernières semaines) n'écrit jamais.
+//  « Zurücksetzen » = netz_stufe3_vorschlag_zuruecksetzen (la descente exacte des lignes reprises, une version). Le jumeau (rejeu des 4 dernières semaines) n'écrit jamais.
 //  Aucune donnée de paie : ids d'Ablauf / d'étape / de signal, niveaux et motifs seulement.
 //  Fiche : docs/schalter/netz-stufe3-vorschlag-1204.md
 // ============================================================
@@ -57,7 +57,7 @@ export const STUFE3_TEXT = Object.freeze({
   zuruecksetzen: "Zurücksetzen",
   zurueck_ok: "Zurückgesetzt — neue Version",
   zurueck_frage: "Die Zeilen des Vorschlags auf den Stand davor zurücksetzen?",
-  zurueck_steuerung: "Dieses Zurücksetzen hebt etwas an: bitte in der Steuerung „Zurücksetzen simulieren“.",
+  zurueck_nichts: "Nichts zurückzusetzen: seit der Übernahme wurde die Steuerung schon geändert.",
   kein_recht: "Nur die Leitung kann den Vorschlag sehen und übernehmen.",
   aus: "Der Vorschlag ist ausgeschaltet — nichts wurde geändert.",
   entscheidung_fehlt: "Erst muss die Entscheidung „Stufe 3 für alle Abläufe“ gelten — nichts wurde geändert.",
@@ -104,6 +104,10 @@ export const stufe3Repository = Object.freeze({
     return aufruf(STUFE3_TEXT.nicht_gespeichert, (s) => s.rpc("netz_stufe3_vorschlag_uebernehmen",
       { p_stand: stand ?? null, p_grund: grund || null, p_version: version ?? null, p_simulation: simulation }));
   },
+  /** « Zurücksetzen » : la descente exacte de la dernière proposition reprise (une version ; sans simulation, c'est une descente). */
+  zuruecksetzen({ grund, version } = {}) {
+    return aufruf(STUFE3_TEXT.nicht_gespeichert, (s) => s.rpc("netz_stufe3_vorschlag_zuruecksetzen", { p_grund: grund || null, p_version: version ?? null }));
+  },
   /** LECTURE de la classe du juge par Ablauf et par étape (clé netz:paie_schritt_1204 ; ids, numéros, classes). */
   klassen() { return aufruf(STUFE3_TEXT.gelesen_nicht, (s) => s.rpc("netz_paie_schritt_klassen", {})); },
 });
@@ -118,6 +122,7 @@ export function stufe3Fehler(r) {
   if (sql === "55000") return { text: STUFE3_TEXT.aus, neuLaden: false, gesperrt: true };
   if (sql === "22023" && /Grund/.test(roh)) return { text: STUFE3_TEXT.grund_fehlt, neuLaden: false, gesperrt: false };
   if (sql === "22023" && /Keine Änderung/.test(roh)) return { text: STUFE3_TEXT.nichts, neuLaden: true, gesperrt: false };
+  if (sql === "22023" && /Nichts zurückzusetzen/.test(roh)) return { text: STUFE3_TEXT.zurueck_nichts, neuLaden: true, gesperrt: false };
   return { text: (r && typeof r.fehler === "string" && r.fehler) || STUFE3_TEXT.nicht_gespeichert, neuLaden: false, gesperrt: false };
 }
 

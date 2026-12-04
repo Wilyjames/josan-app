@@ -5,7 +5,7 @@
 //  · « Simulieren » : le jumeau rapide (lot P) rejoue les 4 dernières semaines avec la liste du serveur — 1 lecture du
 //    verlauf, 0 écriture ; puis la simulation est ANNONCÉE (netz_steuerung_simulation_melden, le chemin de la Steuerung) ;
 //  · « Übernehmen » : 1 appel netz_stufe3_vorschlag_uebernehmen (le serveur recalcule la liste, écrit UNE version) ;
-//  · « Zurücksetzen » : netz_steuerung_zurueck existant, sur la version d'avant (une version neuve).
+//  · « Zurücksetzen » : netz_stufe3_vorschlag_zuruecksetzen — la descente exacte des lignes reprises (une version neuve).
 //  Le calcul s'arrête au démontage et sur « Abbrechen » (AbortController) ; aucun minuteur ne reste ouvert.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +15,7 @@ import { steuerungRepository } from "../netzVorschlaege.js";
 import { entwurfAuswerten, ergebnisKurz, ergebnisZeilen } from "../netzSteuerung.js";
 import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js";
 import { stufe3Repository, stufe3Fehler, vorschlagSicht, vorschlagLesbar, vorschlagEntwurf, gleicheListe, grundGueltig, weitere,
-  STUFE3_TEXT as T, GRUND_PRAEFIX, VORSCHLAG_GRUND_MAX } from "../stufe3Vorschlag.js";
+  STUFE3_TEXT as T, VORSCHLAG_GRUND_MAX } from "../stufe3Vorschlag.js";
 
 const S = Object.freeze({
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
@@ -117,10 +117,10 @@ export default function Stufe3VorschlagKarte({ modelle = [], repo = stufe3Reposi
     if (!sicht || !sicht.zurueck || !grundOk) return;
     setLaeuft(true); setMeldung(null); setFrage(false);
     let r;
-    try { r = await steuerungRepo.zurueck({ version: sicht.zurueck.version, grund: `${GRUND_PRAEFIX}${T.zuruecksetzen} — ${grund.trim()}`.slice(0, 300) }); }
+    try { r = await repo.zuruecksetzen({ grund: grund.trim(), version: antwort.version }); }
     catch { r = { fehler: T.nicht_gespeichert, code: null }; }
     if (!steuer.current.lebt) return;
-    if (istFehler(r)) { setLaeuft(false); setMeldung({ fehler: true, text: String(r.code) === "55000" ? T.zurueck_steuerung : T.nicht_gespeichert }); return; }
+    if (istFehler(r)) { setLaeuft(false); await fehler(r); return; }
     setGrund("");
     await laden();
     if (steuer.current.lebt) setMeldung({ fehler: false, text: `${tt(T.zurueck_ok)} ${r && r.version != null ? r.version : ""}.` });

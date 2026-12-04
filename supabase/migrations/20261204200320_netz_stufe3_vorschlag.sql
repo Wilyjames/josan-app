@@ -21,12 +21,15 @@
 --     netz_steuerung_anwenden('{}', liste, « Stufe-3-Vorschlag: » || motif, version, simulation) — simulation annoncée de
 --     la même personne, du même réglage, sur l'état actuel (55000 sinon), déclencheur et garde de netz_motor_stufe_setzen
 --     (paie ≤ 1, « neu » ≤ 1), UNE version dans netz_steuerung_versionen.
---   · « Zurücksetzen » : le chemin EXISTANT netz_steuerung_zurueck(letzte.vorher, motif) — une version neuve qui rend les
---     lignes d'avant ; aucune fonction neuve.
+--   · netz_stufe3_vorschlag_zuruecksetzen(p_grund, p_version) — « Zurücksetzen » en un clic : la DESCENTE exacte de la
+--     dernière proposition reprise (seules ses lignes encore à 3 reviennent au niveau de l'instantané d'avant ; une version
+--     « zurueck »). PAS netz_steuerung_zurueck : sous la décision du 02.12 il plafonnerait le défaut à 1 (R5) et poserait
+--     une ligne Lohn à 0 (voir ⑥).
 --   Les niveaux par défaut (stufen_standard, stufe_max, testmodus) ne sont JAMAIS touchés par la proposition : une pause
 --   voulue (« Automatik pausieren ») n'est pas levée par elle. Une ligne au niveau 0 (« Aus », voulu à la main) non plus.
 -- NEUVES : netz_stufe3_vorschlag_an(), netz_stufe3_grund(text,text), netz_stufe3_vorschlag_plan() — service_role seul ;
---   netz_stufe3_vorschlag(), netz_stufe3_vorschlag_uebernehmen(text,text,int,uuid) — authenticated.
+--   netz_stufe3_vorschlag(), netz_stufe3_vorschlag_uebernehmen(text,text,int,uuid), netz_stufe3_vorschlag_zuruecksetzen(text,int)
+--   — authenticated.
 -- PAIE : rien lu, rien changé ; une ligne Lohn n'est jamais proposée, et le déclencheur la plafonnerait de toute façon.
 -- Aucune table. 0 DELETE. search_path '', SECURITY DEFINER.
 -- Inverse : supabase/rollback/20261204200320_netz_stufe3_vorschlag_inverse.sql (JAMAIS JOUÉ D'OFFICE ; 55000 sous la clé).
@@ -201,3 +204,78 @@ end;
 $$;
 revoke all on function public.netz_stufe3_vorschlag_uebernehmen(text, text, int, uuid) from public, anon;
 grant execute on function public.netz_stufe3_vorschlag_uebernehmen(text, text, int, uuid) to authenticated, service_role;
+
+-- ⑥ « Zurücksetzen » : la DESCENTE exacte de la dernière proposition reprise, en un clic ------------------------------------
+--    Pourquoi pas netz_steuerung_zurueck : sous la décision du 02.12 il plafonne le défaut global à 1 (R5) quand la version
+--    visée n'est pas celle d'avant la décision, et il pose une ligne Lohn à 0 (banc : abwesenheit_ersatz#1 1 → 0) — il
+--    défairait plus que la proposition. Ici : seules les lignes que la proposition a montées à 3 ET qui y sont encore
+--    redescendent à leur niveau de l'instantané d'avant (netz_steuerung_versionen, version − 1) ; rien d'autre ne bouge
+--    (défaut, plafond, testmodus, Lohn, argent, lignes à 0). Une descente : sans simulation (la règle de la Steuerung).
+--    Écriture par le chemin existant : jeton de la Steuerung, netz_motor_stufe_setzen (gardes, déclencheur), puis
+--    netz_motor_einstellungen_setzen('{}') (une version neuve) et UNE ligne « zurueck » dans netz_steuerung_versionen.
+create or replace function public.netz_stufe3_vorschlag_zuruecksetzen(p_grund text, p_version int)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_wer uuid;
+  v_grund text := btrim(coalesce(p_grund, ''));
+  e public.netz_motor_einstellungen;
+  l public.netz_steuerung_versionen;
+  t public.netz_steuerung_versionen;
+  x jsonb;
+  v_von int;
+  v_ist int;
+  v_plan jsonb := '[]'::jsonb;
+  v_neu int;
+begin
+  if not public.netz_stufe3_vorschlag_an() then
+    raise exception 'Der Vorschlag „Alles auf Stufe 3 außer Lohn und Geld“ ist ausgeschaltet (netz:stufe3_vorschlag_1204)' using errcode = '55000';
+  end if;
+  v_wer := public.netz_steuerung_leitung();
+  if length(v_grund) not between 3 and 280 then
+    raise exception 'Grund fehlt (3–280 Zeichen)' using errcode = '22023';
+  end if;
+  v_grund := left('Stufe-3-Vorschlag: Zurücksetzen — ' || v_grund, 300);
+  select * into e from public.netz_motor_einstellungen where id = 1 for update;
+  if p_version is distinct from e.version then
+    raise exception 'Einstellungen inzwischen geändert (Version %)', e.version using errcode = 'PT409';
+  end if;
+  select * into l from public.netz_steuerung_versionen v
+   where v.version = e.version and v.art = 'anwenden' and v.grund like 'Stufe-3-Vorschlag: %';
+  if l.version is null then
+    raise exception 'Nichts zurückzusetzen: die geltende Version ist kein übernommener Vorschlag' using errcode = '22023';
+  end if;
+  select * into t from public.netz_steuerung_versionen v where v.version = l.version - 1;
+  if t.version is null or jsonb_typeof(t.stufen) is distinct from 'array' then
+    raise exception 'Version % hat keine Momentaufnahme der Steuerung', l.version - 1 using errcode = '22023';
+  end if;
+  for x in select y from jsonb_array_elements(case when jsonb_typeof(l.simuliert_stufen) = 'array' then l.simuliert_stufen else '[]'::jsonb end) y loop
+    v_von := (select (z ->> 'stufe')::int from jsonb_array_elements(t.stufen) z
+               where z ->> 'art' = x ->> 'art' and z ->> 'element' = x ->> 'element' and z ->> 'aktion' = x ->> 'aktion' limit 1);
+    v_ist := (select ms.stufe from public.netz_motor_stufen ms
+               where ms.art = x ->> 'art' and ms.element = x ->> 'element' and ms.aktion = x ->> 'aktion');
+    if v_von is not null and v_ist is not null and v_von < v_ist then
+      v_plan := v_plan || jsonb_build_object('art', x ->> 'art', 'element', x ->> 'element', 'aktion', x ->> 'aktion', 'stufe', v_von);
+    end if;
+  end loop;
+  if jsonb_array_length(v_plan) = 0 then
+    raise exception 'Keine Änderung: keine Zeile des Vorschlags steht noch höher als vorher' using errcode = '22023';
+  end if;
+  perform public.netz_steuerung_ausgangslage();
+  for x in select y from jsonb_array_elements(v_plan) y loop
+    perform public.netz_steuerung_freigabe_geben('stufe');
+    perform public.netz_motor_stufe_setzen(x ->> 'art', x ->> 'element', x ->> 'aktion', (x ->> 'stufe')::int, v_grund);
+  end loop;
+  perform public.netz_steuerung_freigabe_geben('einstellungen');
+  v_neu := (public.netz_motor_einstellungen_setzen('{}'::jsonb, v_grund, e.version) ->> 'version')::int;
+  insert into public.netz_steuerung_versionen (version, art, werte, stufen, zurueck_auf, grund, geaendert_von)
+  values (v_neu, 'zurueck', public.netz_motor_werte(), public.netz_steuerung_stufen_jetzt(), t.version, v_grund, v_wer);
+  return jsonb_build_object('version', v_neu, 'zurueck_auf', t.version, 'gesenkt', jsonb_array_length(v_plan));
+end;
+$$;
+revoke all on function public.netz_stufe3_vorschlag_zuruecksetzen(text, int) from public, anon;
+grant execute on function public.netz_stufe3_vorschlag_zuruecksetzen(text, int) to authenticated, service_role;

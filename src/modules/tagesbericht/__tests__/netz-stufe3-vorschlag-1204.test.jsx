@@ -3,7 +3,7 @@
 //  Mini-rendu sans DOM (mod-1111) ; DONNÉES INVENTÉES (ids d'Abläufe du catalogue, aucun nom de personne, aucune paie).
 //   ① clé et gardes ; ② vue pure (lisible, phrases, motifs, erreurs) ; ③ la carte : 0 lecture avant le clic, UNE lecture,
 //      Simulieren = 1 lecture du verlauf + le jumeau + l'annonce (0 écriture), Übernehmen = 1 appel (aucune ligne envoyée),
-//      Zurücksetzen = le chemin existant ; Abbrechen et démontage arrêtent le calcul ; ④ AUS à l'octet (md5 de la base)
+//      Zurücksetzen = netz_stufe3_vorschlag_zuruecksetzen (la descente exacte) ; Abbrechen et démontage arrêtent le calcul ; ④ AUS à l'octet (md5 de la base)
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
@@ -42,6 +42,7 @@ function aufbau({ lesen = [P], melden = { simulation_id: "s-1", version: 7 }, ue
     lesen: async () => { rufe.push(["lesen"]); return folge.length > 1 ? folge.shift() : folge[0]; },
     uebernehmen: async (a) => { rufe.push(["uebernehmen", a]); return ueber; },
     klassen: async () => { rufe.push(["klassen"]); return {}; },
+    zuruecksetzen: async (a) => { rufe.push(["zuruecksetzen", a]); return zurueck; },
   };
   const steuerungRepo = {
     verlauf: async (t) => { rufe.push(["verlauf", t]); return VERLAUF; },
@@ -77,8 +78,9 @@ describe("① clé et gardes", () => {
     await stufe3Repository.lesen();
     await stufe3Repository.uebernehmen({ stand: P.stand, grund: "Banc", version: 7, simulation: "s-1" });
     await stufe3Repository.klassen();
+    await stufe3Repository.zuruecksetzen({ grund: "Banc", version: 8 });
     expect(rufe).toEqual([["netz_stufe3_vorschlag", {}], ["netz_stufe3_vorschlag_uebernehmen", { p_stand: P.stand, p_grund: "Banc", p_version: 7, p_simulation: "s-1" }],
-      ["netz_paie_schritt_klassen", {}]]);
+      ["netz_paie_schritt_klassen", {}], ["netz_stufe3_vorschlag_zuruecksetzen", { p_grund: "Banc", p_version: 8 }]]);
     _bancStufe3ClientSetzen({ rpc: async () => ({ data: null, error: { code: "42501", message: "Keine Berechtigung" } }) });
     const f = await stufe3Repository.lesen();
     expect(stufe3Fehler(f)).toMatchObject({ text: STUFE3_TEXT.kein_recht, gesperrt: true });
@@ -116,6 +118,7 @@ describe("② vue pure", () => {
     expect(stufe3Fehler({ sql: "55000", roh: "ausgeschaltet" })).toMatchObject({ text: STUFE3_TEXT.aus, gesperrt: true });
     expect(stufe3Fehler({ sql: "22023", roh: "Grund fehlt" })).toMatchObject({ text: STUFE3_TEXT.grund_fehlt });
     expect(stufe3Fehler({ sql: "22023", roh: "Keine Änderung" })).toMatchObject({ text: STUFE3_TEXT.nichts, neuLaden: true });
+    expect(stufe3Fehler({ sql: "22023", roh: "Nichts zurückzusetzen" })).toMatchObject({ text: STUFE3_TEXT.zurueck_nichts, neuLaden: true });
   });
 });
 
@@ -144,11 +147,11 @@ describe("③ la carte", () => {
     expect(rufe[5]).toEqual(["lesen"]);
     expect(r.allesText()).toContain("Übernommen — neue Version 8.");
     expect(r.allesText()).toContain(STUFE3_TEXT.nichts);
-    // Zurücksetzen : le chemin existant, sur la version d'avant
+    // Zurücksetzen : la descente exacte des lignes reprises (netz_stufe3_vorschlag_zuruecksetzen)
     r.finde((k) => k.tag === "input" && k.props["data-stufe3"] === "grund")[0].props.onChange({ target: { value: "doch nicht" } }); r = zeichnen(el);
     knopf(r, "zurueck").props.onClick(); r = zeichnen(el);
     await knopf(r, "zurueck-ja").props.onClick(); await ruhe(); r = zeichnen(el);
-    expect(rufe[6]).toEqual(["zurueck", { version: 7, grund: "Stufe-3-Vorschlag: Zurücksetzen — doch nicht" }]);
+    expect(rufe[6]).toEqual(["zuruecksetzen", { grund: "doch nicht", version: 8 }]);
     expect(r.allesText()).toContain("Zurückgesetzt — neue Version 9.");
   });
   it("le verlauf a changé de version → konflikt, relu, rien annoncé ; illisible → « nicht gelesen » ; Abbrechen", async () => {
