@@ -15,6 +15,8 @@
 //      Ablauf mixte l'accepte sous la clé, pas sans elle
 //   ⑤ (ancien ② Einstufung) : la Leitung garde la main — étape classée paie reste paie, Ablauf classé paie devient paie entier
 //   ⑥ (ancien ④ passage) : la proposition reprise, un passage du moteur au volume n'exécute aucune étape Lohn ni ≤ 1
+//   ⑦ décision M10 87 : sous netz:kunde_stufe3_1204 (T0 AN), le jumeau (stufeVon sur netz_zwilling_verlauf) = netz_motor_stufe sur
+//      tout le catalogue prod × 4 actions — « kunde » sans argent monte aussi dans le jumeau ; clé kunde AUS : idem (T0 seul)
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -22,11 +24,13 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { netzVolumen } from "./_netz-volumen.js";
+import { stufeVon, einstellungVon } from "../reglerSimulation.js";
 
 const J = (x) => JSON.stringify(x);
 const CLE = "netz:paie_schritt_1204";
 const CLE3 = "netz:stufe3_vorschlag_1204";
 const GCLE = "netz:geld_stufe1_1204";
+const KCLE = "netz:kunde_stufe3_1204";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
 const PSCHRITTE = (a) => a.schritte.map((s, i) => ({ nr: s.nr ?? i + 1, funktion_id: s.funktion_id ?? s[0], titel: s.titel ?? s[1], frist_werktage: 1 }));
@@ -229,5 +233,33 @@ describe("⑥ la proposition reprise : un passage du moteur au volume", () => {
     expect(r.zeilen).toEqual(["abwesenheit_ersatz#1|1", "fahrzeug_schaden#1|3"]);
     expect(r.lohn).toBe(0);
     await ohne(CLE); await ohne(CLE3);
+  }, 600_000);
+});
+
+describe("⑦ décision 87 : le jumeau aussi strict que le moteur, sans plus (kunde)", () => {
+  const vergleich = async (keys) => imTx(async () => {
+    await schalter(keys);
+    await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN.chefin.sub, role: "authenticated" })]);
+    await q("savepoint v"); await q("set local role authenticated");
+    const vl = (await eins("select public.netz_zwilling_verlauf(28) r")).r;
+    await q("reset role"); await q("release savepoint v");
+    const s = await stufen(ELEMENTE);
+    const ein = einstellungVon(vl, { werte: vl.einstellungen.werte, stufen: vl.stufen });
+    const ab = s.filter((x) => stufeVon(vl, ein, { aktion: x.k, ablauf: x.a, nr: x.n, signal: x.s }, { stufenSchalter: vl.schalter.stufen_an }).stufe !== x.r.stufe)
+      .map((x) => `${name(x)} ${x.k} moteur ${x.r.stufe} (${x.r.schutz})`);
+    const kunde3 = s.filter((x) => x.r.schutz === "kunde" && x.r.stufe === 3).length;
+    return { ab, kunde3, kf: vl.geld_stufe1 ? vl.geld_stufe1.kunde_frei : undefined, n: s.length };
+  });
+  it("clé kunde AN : stufeVon = netz_motor_stufe partout (des gestes « kunde » à 3 des deux côtés) ; clé kunde AUS : idem, kunde ≤ 1", async () => {
+    const an = await vergleich({ [KCLE]: "an" });
+    const aus = await vergleich({ [KCLE]: "aus" });
+    await ohne(KCLE);
+    console.log(`[t14-fusion] ⑦ kunde AN : ${an.n} gestes, kunde à 3 : ${an.kunde3}, écarts jumeau/moteur ${an.ab.length} ; kunde AUS : kunde à 3 : ${aus.kunde3}, écarts ${aus.ab.length}`);
+    expect(an.kf).toBe(true);
+    expect(an.kunde3).toBeGreaterThan(0);
+    expect(an.ab).toEqual([]);
+    expect(aus.kf).toBeUndefined();
+    expect(aus.kunde3).toBe(0);
+    expect(aus.ab).toEqual([]);
   }, 600_000);
 });
