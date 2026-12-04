@@ -43,7 +43,7 @@ const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
 
 /** Les trois fichiers : chemin, titre de leurs blocs dans les docs, lignes (awk NR) et sha256 de la base d'hier. */
 export const DATEIEN = Object.freeze({
-  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "72f22d97599e3bf8ca789ce81f46d8882b44e6a5f782079970a998c3a0d55a1c" },
+  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "1d21f5dccdc633230d059040f48b13c3027ba7e19799c267df7e2f26224addc7" },
   entete: { pfad: "src/modules/gemeinsam/enteteModell.js", titel: "enteteModell.js · ligne", nr: 58, basisSha256: "3d740630810a1208e40336bd41ba70ca31715740654881a7491c88d2fd44ac8b" },
   gate: { pfad: "src/AuthGate.jsx", titel: "AuthGate.jsx · ligne", nr: 1247, basisSha256: "9ddc93c229dff56030392405f6467e224f0232321396a512826e59b85a934fa3" },
 });

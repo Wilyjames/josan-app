@@ -69,7 +69,7 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
   wocheNeuVerankern, bootVorab, bootZustandLesen, flaggeUndIndex } from "../lib/ladeplan.js"; import { imLeerlauf } from "../lib/imLeerlauf.js"; import { kraftstoffLeitstandVorladen } from "../lib/kraftstoffVorladen.js"; import { archivPlanen, archivAbrufen } from "../lib/archivAbruf.js";   // R3.5.5 EXT-27 H7
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import "../modules/ma-design/ma-stil.js";import { maAppMarke } from "../modules/ma-design/maAppMarke.js";import { useWurzelMarke } from "../modules/gemeinsam/wurzelMarke.js";import MaHeuteTor from "../modules/ma-design/MaHeuteTor.jsx";import { grussVorname } from "../modules/ma-design/kopfLogik.js";import { meinMaterialNetto } from "../modules/maB3/meinNetto.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen, karteUmhaengen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
-import { kopieDurchDieTuer } from "../lib/kopieTuer.js"; import { useSakraGsmrAbgleich } from "../hooks/useSakraGsmrAbgleich.js";   // M9 lot (9) 03.12 : plan:sakra_gsmr_auto_1203 (AUS)
+import { kopieDurchDieTuer } from "../lib/kopieTuer.js"; import { useSakraGsmrAbgleich } from "../hooks/useSakraGsmrAbgleich.js"; import { tagKurz } from "../lib/tagKurz.js";   // M9 lot (9) 03.12 : plan:sakra_gsmr_auto_1203 (AUS) ; M9 04.12 hotfix Schrift : le jour court du Planungsassistent
 import { gemerkt, wochenFuerMonate, wochenUm } from "../lib/planSelektoren.js"; import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, euroTausend, fmtH, stunden, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js"; import { uhrzeitAnzeige } from "../lib/uhrzeitAnzeige.js"; import { meineFiche } from "../modules/einsatzsteuerung/meineSchicht.js"; import NichtGesendetMarke from "../modules/einsatzsteuerung/components/NichtGesendetMarke.jsx"; import ZuvorBestaetigtMarke from "../modules/bestaetigung/components/ZuvorBestaetigtMarke.jsx"; import { maeClientAn } from "../modules/bestaetigung/maeClient.js";   /* R35 Cockpit : l heure se lit d une seule graphie */ import { msgsErinnerungErneuern } from "../lib/msgsErneuern.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden, weltFuerMa, schichtFreigegeben, nichtGesendeteSchichten, planAusschluss, waGesendet, waMaIdEinzeln, waPersonGesendet, zellNamenImText, personenKanon, waOhneUmhaengen } from "../modules/einsatzsteuerung/planSenden.js"; export { WochenboardGrid }; import PlanSendenZeile, { PlanNichtGesendetHinweis } from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; import { nichtGesendetHinweisAn } from "../modules/einsatzsteuerung/nichtGesendetSchalter.js"; import { useErinnerungenWoche } from "../modules/bestaetigung/erinnerungenWoche.js"; import { useWaOhne } from "../modules/einsatzsteuerung/useWaOhne.js"; import WaZeileHinweis from "../modules/einsatzsteuerung/components/WaZeileHinweis.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */   // 24.10 : l'envoi du plan a UN fabricant, et sa ligne vit au Planungsassistent apres Zwilling (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
@@ -5932,9 +5932,9 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
         {view==="speicher"&&<SpeicherView {...props}/>}
         {/* P6 : Baustellen-Postfach — dossier complet du chantier (LN, RE, Tankbelege,
             conso carburant, matériel, photos, Ereignisse, communication) en LECTURE. */}
-        {view==="postfach"&&<PlanVeraltetLeiste data={data} drole={drole} toast={props.toast}/>}{view==="postfach"&&<BaustellenPostfach data={data} lnState={props.lnState}
+        {view==="postfach"&&<BaustellenPostfach data={data} lnState={props.lnState}
           rechnreg={props.rechnreg} toast={props.toast} drole={drole}
-          updateWeek={props.updateWeek} setLnState={props.setLnState}/>}
+          updateWeek={props.updateWeek} setLnState={props.setLnState}/>}{view==="postfach"&&<PlanVeraltetLeiste data={data} drole={drole} toast={props.toast}/>}{/* 04.12 : en bas */}
         {/* CORRECTION 3 : Cockpit « System-Health / Diagnose » — nur Administrator
             (garde double : la vue n'est routée que si le rôle a « diagnose »,
             exclusif au master via DISPO_ALLOW).
@@ -11677,7 +11677,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       if(!vorschlaege.length&&!unklar.size)return null;
       const spaet=vorschlaege.filter(v=>v.ueberfaellig).length;
       const nom=(id)=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);return m?m.name:id;};
-      return(<DispoFalte k="unterkunft" telefon={telefon} titel={tt("Unterkunft-Fälle")} zahl={vorschlaege.length}><div className="geld-banner no-print reihe">
+      return(<DispoFalte k="unterkunft" telefon={telefon} titel={tt("Unterkunft-Fälle")} zahl={vorschlaege.length}><div className="geld-banner no-print reihe" data-uk-faelle="">
         <b>{tt("Unterkunft-Fälle")}</b>
         <span className="fns" style={{color:kvFarbe(C.slate)}}>{vorschlaege.length}</span>
         {spaet>0&&<span className="wchip red">{`${spaet}× ${tt("überfällig")}`}</span>}
@@ -11688,7 +11688,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             title={[`${(v.betroffene||[]).map(nom).join(", ")} — ${tt("Frist")}: ${v.frist}`,
               ...((f.antwort||[]).map(a=>`${a.am} ${a.wer}${a.bereich?` (${a.bereich})`:""}: ${a.text}${a.zurueckgezogen?` — ${tt("zurückgezogen")}: ${a.zurueckgezogen.grund||""}`:""}`))]
               .join(String.fromCharCode(10))}>
-            {`${f.baustelle||""} · ${f.datum||""} (${(v.betroffene||[]).length})`}
+            {`${f.baustelle||""} · ${tagKurz(f.datum)} (${(v.betroffene||[]).length})`}
             {/* U3.4 · REPONDRE N EST PAS FERMER. `fallBeantworten` laisse le
                 statut intact : c'est U3.2 qui ferme, sur un FAIT. D'ou la
                 couleur ambre quand quelqu'un a repondu ET que le probleme est
