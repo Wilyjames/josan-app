@@ -958,7 +958,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       {/* ---- Les CANDIDATS de la machine ---- */}
       {!modell && <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("💡")}</span>
-          <span className="sec-t" data-anker="projekte.nachtrag-kandidaten">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
+          <span className="sec-t" data-anker="projekte.nachtrag-kandidaten">{tt("NACHTRAG-KANDIDATEN")} ({kandidaten.length})<span className="pj-sec-zahl"> {tt("Die Maschine erkennt, der Mensch entscheidet.")}</span></span></div>
         {/* §9.3 — les détections que la comparaison au Soll ne peut PAS voir :
             du monde en plus, une prolongation, un changement demandé par le
             client, un véhicule ou un hébergement de plus. Elles complètent

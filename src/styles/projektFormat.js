@@ -123,7 +123,6 @@ export const PROJEKT_FORMAT_CSS = `
 .rf-qm-projekte .kf-item.pj-reg .tbl thead th,.shell .rf-qm-projekte .kf-item.pj-reg .tbl thead th,.shell .rf-qm-projekte .kf-item[data-tracker=menge-genehmigt] .tbl thead th{text-transform:none;letter-spacing:0;font-size:var(--fs-xs);font-weight:600}
 .pj-reg .tbl{min-width:0;table-layout:auto}
 .sec-b>.kf-lt-akt+.kf-item.pj-reg,.kf-lt-akt+.kf-item.pj-reg{margin-top:var(--sp-3)}
-}
 
 /* ③ LISTE (04.12, cahier M3) : la note au-dessus des puces, sans encadré */
 .pj-notiz{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
@@ -138,7 +137,7 @@ export const PROJEKT_FORMAT_CSS = `
 .pj-rg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);width:100%;min-height:44px;margin:0;padding:var(--sp-2) var(--sp-2);box-sizing:border-box;background:none;border:0;border-radius:8px;cursor:pointer;text-align:left;font:inherit;color:var(--tx-body)}
 .pj-rg-kopf:hover{background:var(--grund)}
 .pj-rg-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px}
-.pj-rg-chev{flex:0 0 auto;width:7px;height:7px;margin:0 var(--sp-1) 0 2px;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(-45deg);transition:transform var(--tr)}
+.pj-rg-chev{flex:0 0 auto;width:7px;height:7px;margin:0 var(--sp-1) 0 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--tr);color:var(--tx-muted)}
 .pj-rg-kopf[aria-expanded=true] .pj-rg-chev{transform:rotate(45deg)}
 .pj-rg-name{min-width:0;font-size:var(--fs-md);font-weight:600;color:var(--tx-body);overflow-wrap:anywhere}
 .pj-rg-zahl{margin-left:auto;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -436,10 +435,10 @@ export const PROJEKT_FORMAT_CSS = `
 /* #18 liste : étiquettes Soll / Ist / Abweichung lisibles (12 px), titres de rangée = taille du titre de carte */
 .shell .rf-qm-projekte .pj-zeile .pj-mz .lbl,.pj-zeile .pj-mz .lbl{font-size:var(--fs-xs)}
 .kf-liste.pj-zeilen .pj-zeile-kopf>b.kf-item-t{font-size:var(--fs-sm)}
-.rf-qm-projekte .fsearch-ic{font-size:0;width:18px;height:18px;flex:none;background:var(--tx-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+.rf-qm-projekte .fsearch-ic{font-size:0;width:18px;height:18px;flex:none;color:var(--tx-muted);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
 /* #19 téléphone : « Neues Projekt » devient un bouton-icône 44 px dans l'en-tête ; le chevron centré sur la hauteur */
 @media(max-width:620px){
- .rf-qm-projekte .sec>.sec-h{flex-wrap:nowrap}
+ .rf-qm-projekte .sec>.sec-h:has(.pj-knopf-t){flex-wrap:nowrap}
  .rf-qm-projekte .sec>.sec-h>.sec-act>button:has(.pj-knopf-t){width:44px;min-width:44px;height:44px;padding:0;justify-content:center}
  .pj-knopf-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
@@ -504,4 +503,15 @@ export const PROJEKT_FORMAT_CSS = `
 .shell :is(.rf-qm-projekte,.sec.nm) [data-tracker=menge-genehmigt]>.kf-item-t,.shell .sec.nm .nm-grund-l>.lbl{font-size:var(--fs-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
 /* int15 #10 : un pas entre « Noch kein LV » et le bouton d'import */
 [data-testid=lv-lose]>.sec-b>.hint+label.btn-ghost{margin-top:var(--sp-3)}
+/* 390 : le sous-titre passe sous le titre ; KW / Monat / Jahr sur sa ligne, pleine largeur, segments égaux ;
+   les Baustellen proposées lisent leur texte à gauche */
+@media(max-width:620px){
+ .rf-qm-projekte .sec-t>.pj-sec-zahl{display:block;margin:2px 0 0}
+ .rf-qm-projekte .sec>.sec-h:has(.pj-seg){flex-wrap:wrap}
+ .rf-qm-projekte .sec>.sec-h>.sec-act:has(>.pj-seg){flex:1 0 100%;margin:0;padding:0 var(--sp-3) var(--sp-3)}
+ .rf-qm-projekte .pj-tabs.pj-seg{display:flex;width:100%}
+ .rf-qm-projekte .pj-tabs.pj-seg>button{flex:1 1 0}
+ .rf-qm-projekte .sec .kf-lt-akt>button.btn-ghost{justify-content:flex-start;text-align:left}
+}
+.rf-qm-projekte .pj-sm-zelle>.pj-sm-mlbl{white-space:nowrap}
 `;
