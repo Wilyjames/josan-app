@@ -187,4 +187,60 @@ export const PROJEKT_FORMAT_CSS = `
  .sec.nm :is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle]) thead :is(th):is(:first-child,:nth-child(2)){z-index:3}
 }
 @media(max-width:620px){.sec.nm>.sec-h{flex-wrap:wrap;row-gap:2px}.sec.nm>.sec-h>.fns{flex-basis:100%;padding-left:var(--sp-2);box-sizing:border-box}}
+/* ⑤ la LISTE des projets (04.12, M3 « PAS POSABLE », point c) : une ligne par projet, plus de cadre qui défile dans
+   la page (la borne de la maison sur .kf-liste et sur .sec-b:has(>.kf-item) est levée ICI, pour cette section
+   seulement), l'aide repliée, le tri et le filtre Kunde au-dessus. Au-dessous de 720 px de liste : une carte. */
+.shell .rf-qm-projekte .sec-b:has(>.pj-zeilen),.rf-qm-projekte .sec-b:has(>.pj-zeilen){max-height:none;overflow:visible}
+.kf-liste.pj-zeilen{max-height:none;overflow:visible;padding-right:0;gap:0;container-type:inline-size;border-top:1px solid var(--linie)}
+.pj-hilfe{margin:0 0 var(--sp-2)}
+.pj-hilfe>summary{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;cursor:pointer;list-style:none;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:500}
+.pj-hilfe>summary::-webkit-details-marker{display:none}
+.pj-hilfe>summary:hover,.pj-hilfe[open]>summary{color:var(--tinte)}
+.pj-hilfe>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:var(--r-s,6px)}
+.pj-hilfe>.hint{margin:0 0 var(--sp-2)}
+.pj-liste-werkzeug{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:center;margin:0 0 var(--sp-3)}
+.rf-qm-projekte label.pj-lw-feld{display:flex;flex-direction:row;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);flex:0 1 auto;min-width:0}
+.rf-qm-projekte label.pj-lw-feld>.lbl{font-size:var(--fs-sm);font-weight:500;letter-spacing:0;text-transform:none;color:var(--tx-muted);white-space:nowrap}
+.rf-qm-projekte label.pj-lw-feld>select.inp{min-height:44px;height:44px;box-sizing:border-box;width:auto;min-width:12rem;max-width:100%}
+@media(max-width:620px){.pj-liste-werkzeug{display:grid;grid-template-columns:1fr}.rf-qm-projekte label.pj-lw-feld{display:grid;grid-template-columns:5.5rem minmax(0,1fr)}.rf-qm-projekte label.pj-lw-feld>select.inp{min-width:0;width:100%}}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(170px,210px) repeat(3,minmax(64px,auto)) 20px;grid-template-areas:"ic kopf budget soll ist abw ch";align-items:center;column-gap:var(--sp-4);padding:var(--sp-3) var(--sp-4);min-height:64px;border:0;border-left:3px solid var(--st-neutral,var(--linie));border-radius:0;box-shadow:none;background:transparent}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile+.kf-item.pj-zeile{border-top:1px solid var(--linie)}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile.gruen{border-left-color:var(--st-ok)}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile.orange{border-left-color:var(--st-warn)}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile.rot{border-left-color:var(--st-gefahr)}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile:hover{background:var(--flaeche-tief,var(--grund));transform:none;box-shadow:none}
+.kf-liste.pj-zeilen>.kf-item.pj-zeile:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px}
+.pj-zeile>.kf-item-h,.pj-zeile>.kf-item-z{display:contents}
+.pj-zeile>.kf-item-h>svg{grid-area:ic;color:var(--tx-muted)}
+.pj-zeile-kopf{grid-area:kopf;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kf-liste.pj-zeilen .pj-zeile-kopf>b.kf-item-t{font-size:var(--fs-md);font-weight:600;color:var(--tinte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-zeile-meta{color:var(--tx-muted);font-size:var(--fs-xs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-zeile-status{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pj-zeile-status>.kf-chip{font-size:var(--fs-xxs,11px);font-weight:500;padding:1px 8px;min-height:0;line-height:1.6}
+.pj-zeile-budget{grid-area:budget;display:flex;flex-direction:column;gap:4px;min-width:0}
+.shell .rf-qm-projekte .pj-zeile-budget>.pj-zahl,.pj-zeile-budget>.pj-zahl{margin:0;align-items:flex-start;text-align:left;min-width:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+.shell .rf-qm-projekte .pj-zeile-budget>.pj-zahl>b,.pj-zeile-budget>.pj-zahl>b{font-size:var(--fs-sm);font-weight:600}
+.pj-zeile-budget>.pj-zahl>.fns{font-size:var(--fs-xs);color:var(--tx-muted)}
+.pj-zeile-budget .pj-balken{height:6px;min-width:0;margin:0;border-radius:999px}
+.pj-zeile-budget .pj-balken-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pj-zeile-budget .pj-balken~.fns,.pj-zeile-budget>.fns{font-size:var(--fs-xs)}
+.pj-zeile-budget .pj-balken~.fns{display:none}
+.pj-zeile-budget>.kf-chip{align-self:flex-start;font-size:var(--fs-xxs,11px);font-weight:500;padding:1px 8px;min-height:0;line-height:1.6}
+.pj-zeile>.kf-item-z>.pj-mz{min-width:0;text-align:right;align-items:flex-end}
+.pj-zeile>.kf-item-z>.pj-mz:nth-child(1){grid-area:soll}.pj-zeile>.kf-item-z>.pj-mz:nth-child(2){grid-area:ist}.pj-zeile>.kf-item-z>.pj-mz:nth-child(3){grid-area:abw}
+.shell .rf-qm-projekte .pj-zeile .pj-mz .lbl,.pj-zeile .pj-mz .lbl{font-size:var(--fs-xxs,11px);font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--tx-muted)}
+.shell .rf-qm-projekte .pj-zeile .pj-mz>b,.pj-zeile .pj-mz>b{font-size:var(--fs-sm);font-weight:600}
+.pj-zeile-chevron{grid-area:ch;display:flex;color:var(--tx-muted)}
+@container (max-width:720px){
+ .kf-liste.pj-zeilen>.kf-item.pj-zeile{grid-template-columns:20px repeat(3,minmax(0,1fr)) 20px;grid-template-areas:"ic kopf kopf kopf ch" "budget budget budget budget budget" "soll soll ist abw abw";row-gap:var(--sp-2);column-gap:var(--sp-3);align-items:start}
+ .pj-zeile>.kf-item-z>.pj-mz{text-align:left;align-items:flex-start}
+ .pj-zeile-meta{white-space:normal}
+ .kf-liste.pj-zeilen .pj-zeile-kopf>b.kf-item-t{white-space:normal}
+}
+.pj-zeile-budget .pj-balken,[data-theme=dark] .pj-zeile-budget .pj-balken{background:var(--linie)}
+.rf-qm-projekte :is(button,a.btn,.btn-ghost,.btn-dark):has(>.linien-icon){display:inline-flex;align-items:center;gap:6px}
+.rf-qm-projekte :is(button,a.btn,.btn-ghost,.btn-dark)>.linien-icon,.rf-qm-projekte .fns>.linien-icon{flex:none}
+.rf-qm-projekte .fns>.linien-icon{vertical-align:-2px;margin-right:4px;color:var(--tx-muted)}
+.rf-qm-projekte .pj-sm-mlbl{white-space:nowrap}
+.rf-qm-projekte .pj-sm-mlbl>.linien-icon{vertical-align:-1px;margin-left:2px;color:var(--tx-muted)}
 `;

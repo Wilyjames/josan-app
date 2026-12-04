@@ -76,7 +76,7 @@ const sollMessen = () => {
   }
   const legende = document.querySelector(".pj-sm-legende");
   const sichtbar = legende && getComputedStyle(legende).display !== "none";
-  const lblZeilen = sichtbar ? [...legende.querySelectorAll(".pj-sm-lbl")].map((l) => { const rg = document.createRange(); rg.selectNodeContents(l); return new Set([...rg.getClientRects()].map((x) => Math.round(x.top))).size; }) : [];
+  const lblZeilen = sichtbar ? [...legende.querySelectorAll(".pj-sm-lbl")].map((l) => { const tops = []; const tw = document.createTreeWalker(l, NodeFilter.SHOW_TEXT); for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const x of rg.getClientRects()) tops.push(Math.round(x.top)); } return new Set(tops).size; }) : [];   // 04.12 (M11) : le ✎ devient l'icône « stift » (SVG) — on compte les lignes du TEXTE, pas le haut de l'icône
   // la ligne d'une fonction (desktop) : les trois cases d'une RANGÉE ont le même haut d'une fonction à l'autre
   const rangHaut = zeilen.map((z) => new Set(spalten.map((s) => Math.round(r(s.querySelector(`[data-zeile=${z}] input`)).top))).size);
   const platzhalter = [...document.querySelectorAll(".pj-sm input")].map((i) => i.placeholder).filter((x) => x === "—" || x === "·");
@@ -198,7 +198,7 @@ for (const dunkel of [false, true]) {
       expect(m.rangHaut, "chaque ligne (Soll, Preis, Ist) au même haut d'une fonction à l'autre").toEqual([1, 1, 1]);
       expect(m.kopfMitte, "en-tête centré au-dessus de sa colonne").toBeLessThanOrEqual(1);
       expect(m.hoehen).toEqual([44]);
-      expect(m.lblZeilen, "« Soll (h) », « Preis €/h », « Ist (h) ✎ » sur une ligne").toEqual([1, 1, 1]);
+      expect(m.lblZeilen, "« Soll (h) », « Preis €/h », « Ist (h) » + icône sur une ligne").toEqual([1, 1, 1]);
       expect(m.platzhalter, "aucun « — » ni « · » en filigrane").toEqual([]);
       expect(m.felder, "Budget, Personal, Anforderungen, von, bis : une seule hauteur").toEqual([44]);
       expect(m.ueberlauf, "aucun défilement horizontal dans le bloc").toBeLessThanOrEqual(0);

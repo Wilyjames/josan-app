@@ -59,6 +59,9 @@ const P = {
   mond: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />,
   punkt: <circle cx="12" cy="12" r="3.5" />,
   person: <><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a7 7 0 0 1 16 0v1" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 8h.01" /></>,   /* 04.12 (M11, PROJEKT-FORMAT) : l aide repliable « So funktioniert's » */
+  chevron: <path d="m9 6 6 6-6 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,   /* 04.12 (M11) : « Neues Projekt », « zuordnen », « Nachtrag frei erfassen » — à la place de ➕ */   /* 04.12 (M11) : la rangée cliquable d un projet */
 };
 
 export const LINIEN_ICONS = Object.freeze(Object.keys(P)); // eslint-disable-line react-refresh/only-export-components -- vorbestehend : la liste des noms, lue par les bancs des Bereiche (fahrgemeinschaft, projekte)

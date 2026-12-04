@@ -39,7 +39,7 @@ const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
-const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   // R3.4 P1
+const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   const PJ_WERT = (x) => (x == null ? -1e15 : x); const PJ_SORT = { titel: (a, b) => String(a.p.titel || a.p.pnr || "").localeCompare(String(b.p.titel || b.p.pnr || ""), "de"), quote: (a, b) => PJ_WERT(b.pStand.gesamt ? b.pStand.quote : null) - PJ_WERT(a.pStand.gesamt ? a.pStand.quote : null), abw: (a, b) => PJ_WERT(b.abwH) - PJ_WERT(a.abwH), offen: (a, b) => b.offenN - a.offenN };   /* R3.4 P1 (ohne_preis) ; 04.12 (M11) : le tri de la liste, sur les chiffres déjà calculés — aucun recalcul */
 const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
 const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };   // AUD-D14-005 (04.11.2026)
 
@@ -171,7 +171,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
 
   const [offenId, setOffenId] = useState(null); const [zeigeArchiv, setZeigeArchiv] = useState(false);   // audit 10.11 (ln m1) : les projets archivés, cachés par défaut
-  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte");   // 03.11 · Ressort Projekte : der Bereich des Etage 1
+  const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte"); const [pjSort, setPjSort] = useState("standard"); const [pjKunde, setPjKunde] = useState("");   // 03.11 · Ressort Projekte : der Bereich des Etage 1
   const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
   const [neuOffen, setNeuOffen] = useState(false);
   const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
@@ -432,16 +432,16 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}>{enteteModellAn() ? null : <><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}${nOffenArchiv ? ` (+${nOffenArchiv} ${tt("im Archiv")})` : ""}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={pjListe.bereiche} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={pjListe.reiter} /></>}{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
-          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</span>{projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}>🗄 {tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
+          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</span>{projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}><LinienIcon name="box" size={16} />{tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
           {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
               de tous les en-têtes de la maison — un `style` en pixels de plus
               ne faisait que redire, moins bien, ce que la feuille sait. */}
           {darfProjekt && <div className="sec-act no-print">
             <button className="btn-ghost sm"
-              onClick={() => setNeuOffen(!neuOffen)}>➕ {tt("Neues Projekt")}</button></div>}
+              onClick={() => setNeuOffen(!neuOffen)}><LinienIcon name="plus" size={16} />{tt("Neues Projekt")}</button></div>}
         </div>
         <div className="sec-b">
-          <div className="hint" data-pj-teil="projekte">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div>
+          <details className="pj-hilfe" data-pj-teil="projekte"><summary className="pj-hilfe-k"><LinienIcon name="info" size={16} />{tt("So funktioniert's")}</summary><div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div></details>
           {/* 14.10.2026, ANC3 — `pm-projekt-anlegen` (7 cit.) nomme « le bouton
               Neues Projekt, les champs du formulaire (Kunde, Projekt-Nr.,
               A-Nummern, Share-ID, SAP-Nr., von, bis, Budget) ET son Anlegen ».
@@ -478,82 +478,82 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
             (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt(darfProjekt ? "Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen." : "Noch kein Projekt angelegt.")}</div>)}</div>}{/* P019-F5 (11.11) : sans le droit `projekte`, ni « Anlegen » ni « übernehmen » — la phrase ne promet pas un geste absent */}
           {/* ============================================================
-              04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
-              Une `.kf-liste` de `.kf-item` : le liseré gauche dit le degré
-              du budget, l'en-tête porte le titre et les jetons du Kasten,
-              la ligne méta aligne Budget · Soll · Ist · Abweichung, et le
-              bloc de droite met le montant consommé de tous les projets sur
-              la MÊME colonne. Ce que Proprietaire voyait avant : trois faits de
-              rangs différents empilés sur une ligne, rien d'alignable.
+              04.12.2026 (M11, PROJEKT-FORMAT-1204) — LA LISTE DES PROJETS,
+              UNE LIGNE PAR PROJET. Ce que M3 a vu : des cartes hautes, des
+              jetons à emoji, quatre cases empilées sous le titre ; huit
+              projets ne tenaient pas dans l'écran. La rangée dit, de gauche
+              à droite : le titre et sa méta (Kunde · Projekt-Nr.), l'état
+              (Nachträge offen, genehmigt, korrigiert), le budget en barre
+              fine (ou « Budget fehlt »), Soll · Ist · Abweichung en colonnes
+              tabulaires, le chevron. Au téléphone la même rangée devient une
+              carte (projektFormat.js ⑤). Les CHIFFRES sont ceux d'hier :
+              même `projektIstGemerkt`, même `budgetStand`, même liseré
+              (STUFE_FARBE) — seul l'ordre peut changer, à la demande, par
+              le tri et le filtre Kunde au-dessus de la liste.
+              Le tri « Standard » garde l'ordre d'hier (celui du magasin) ;
+              le filtre Kunde ne retire que de la VUE, jamais du compte de
+              l'en-tête (« 2 Projekte · … » compte toujours tout). Le texte
+              d'aide n'est plus un pavé permanent au-dessus de la liste :
+              il vit replié dans « So funktioniert's » (details/summary),
+              ouvert d'un clic, lu par les lecteurs d'écran comme avant.
+              Plus d'emoji (📋 ⚖ ✓ ✎ ⏳) : des mots et les jetons de la
+              maison ; plus de cadre qui défile dans la page (la borne
+              --h-lange-liste ne s'applique plus à cette section, ⑤).
               ============================================================ */}
-          <div className="kf-liste pj-abstand" data-pj-teil="projekte">
-          {projekte.filter((p) => zeigeArchiv || !p.archiviert).map((p) => {
-            // AUDIT 06.08 (JOSAN-P1-031) — la carte calculait le budget sur l'Ist
-            // BRUT du plan, alors que la vue du projet ouvert applique
-            // `mitIstKorrektur`. Le n°109(a) dit pourtant : « une valeur saisie
-            // REMPLACE celle du plan pour CE code (budget consommé et candidats
-            // Nachtrag suivent la valeur corrigée) ». Le Projektmanager corrigeait
-            // l'Ist à la main, ouvrait le projet — 100 % — puis revenait à la
-            // liste et lisait 83 %. Deux chiffres pour le même projet, selon
-            // l'écran. La correction s'applique désormais aux deux endroits.
+          {projekte.length > 1 && <div className="kf-lt-akt pj-liste-werkzeug no-print" data-pj-teil="projekte" data-testid="pj-liste-werkzeug">
+            <label className="pj-lw-feld"><span className="lbl">{tt("Sortieren")}</span>
+              <select className="inp" value={pjSort} onChange={(e) => setPjSort(e.target.value)} data-testid="pj-sortieren">
+                <option value="standard">{tt("Standard")}</option><option value="titel">{tt("Name")}</option><option value="quote">{tt("Budgetverbrauch")}</option><option value="abw">{tt("Abweichung")}</option><option value="offen">{tt("Offene Nachträge")}</option></select></label>
+            <label className="pj-lw-feld"><span className="lbl">{tt("Kunde")}</span>
+              <select className="inp" value={pjKunde} onChange={(e) => setPjKunde(e.target.value)} data-testid="pj-kunde-filter">
+                <option value="">{tt("Alle Kunden")}</option>{[...new Set(projekte.map((p) => p.kunde).filter(Boolean))].sort().map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
+          </div>}
+          <div className="kf-liste pj-abstand pj-zeilen" data-pj-teil="projekte">
+          {projekte.filter((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)).map((p) => {
+            // AUDIT 06.08 (JOSAN-P1-031) — la liste applique `mitIstKorrektur` comme la vue ouverte (n°109(a)) ;
             // AUD-D14-004 : l'Ist s'arrête à aujourd'hui ; audit 11.11 : plan + projet + catalogue + jour inchangés → pas de recalcul (logic.js, projektIstGemerkt)
             const pIst = projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) });
-            // n°114 : la LISTE lit le même cadre que la vue ouverte — la leçon
-            // du n°109(b) juste au-dessus vaut aussi pour les avenants.
+            // n°114 : la LISTE lit le même cadre que la vue ouverte (avenants compris).
             const pStand = budgetStand(p, pIst, nachtraege.filter((n) => n.projektId === p.id));
-            // BUGS-947 · JOSAN-V2-L16 (C-SUR) — « PRÜFUNG » N'ÉTAIT PAS
-            // COMPTÉ OUVERT. Le circuit du §9.3 est erfasst → pruefung →
-            // eingereicht → genehmigt/abgelehnt → abgerechnet : un Nachtrag
-            // EN RELECTURE est aussi peu réglé qu'un Nachtrag saisi, et le
-            // compte de la carte le sautait. Un projet dont tous les
-            // avenants étaient en Prüfung affichait « 0 offen » pendant que
-            // la vue ouverte en listait trois.
+            // BUGS-947 · JOSAN-V2-L16 (C-SUR) — « pruefung » est compté ouvert (erfasst → pruefung → eingereicht).
             const offenN = nachtraege.filter((n) => n.projektId === p.id
               && ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length;
             const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))
               .reduce((s, n) => s + (n.betrag || 0), 0);
-            // Le Soll de la Maßnahme (heures commandées) et l'écart que la
-            // réalité a creusé — c'est LUI qui fabrique les Nachtrag-Kandidaten,
-            // il a donc sa place sur la carte, chiffré, et non deux écrans plus
-            // loin. `null` quand aucun Soll n'est saisi : « — », jamais « 0,0 h »,
-            // qui affirmerait qu'on n'a rien commandé.
+            // Le Soll (heures commandées) et l'écart : `null` sans Soll saisi — « — », jamais « 0,0 h ».
             const sollH = Object.values(p.sollStunden || {}).reduce((s, v) => s + (+v || 0), 0);
             const hatSoll = Object.values(p.sollStunden || {}).some((v) => v != null && v !== "");
             const abwH = hatSoll ? pIst.gesamtStunden - sollH : null;
-            return (
-              <div key={p.id} data-anker="projekte.projekt" data-such-key={"projekt:" + p.id} className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau")}
+            return { p, pIst, pStand, offenN, genehmigtEur, sollH, hatSoll, abwH };
+          }).sort(PJ_SORT[pjSort] || (() => 0)).map(({ p, pIst, pStand, offenN, genehmigtEur, sollH, hatSoll, abwH }) => (
+              <div key={p.id} data-anker="projekte.projekt" data-such-key={"projekt:" + p.id} className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau") + " pj-zeile"}
                 onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && setOffenId(p.id)}>
                 <div className="kf-item-h">
                   <LinienIcon name="baustelle" size={18} />
-                  <b className="kf-item-t">{p.titel || p.pnr || "—"}</b>
-                  {p.kunde && <span className="kf-chip blau">{p.kunde}</span>}
-                  {p.pnr && <span className="kf-chip grau">📋 {p.pnr}</span>}
-                  {/* Le jeton d'ÉTAT du budget — la même couleur que le liseré
-                      et que la jauge. « Kein Budget gesetzt » n'est plus une
-                      ligne grise perdue sous le titre : c'est un état, il se
-                      lit comme les autres. */}
-                  <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>
-                    {!pStand.gesamt ? tt("Kein Budget gesetzt") : pStand.ohnePreis ? tt("Kein Preis hinterlegt") : `${prozent((pStand.quote || 0) * 100)} ${tt("Budget")}`}</span>
-                  {pIst.korrigiert && <span className="kf-chip grau">✎ {tt("(von Hand korrigiert)")}</span>}{planLaedt && <span className="kf-chip orange" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}>⏳ {tt("Plan wird noch geladen")}</span>}
-                  {offenN > 0 && <span className="kf-chip orange">⚖ {zw(offenN, "Nachtrag offen", "Nachträge offen")}</span>}
-                  {genehmigtEur > 0 && <span className="kf-chip gruen">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
-                  {/* AUD-D14-002 (04.11.2026) : « Kein Preis hinterlegt · 0,00 € » — sans prix, le verbrauch
-                      n'est pas mesuré : « — », pas un montant que l'on lit comme un fait. */}
-                  <ZahlBlock gross={pStand.ohnePreis && !(pStand.verbraucht > 0) ? "—" : euro(pStand.verbraucht)}
-                    klein={`${zw(pIst.schichten, "Schicht", "Schichten")} · ${stunden(pIst.gesamtStunden)}`}
-                    titel={tt("Verbraucht")} />
+                  <span className="pj-zeile-kopf"><b className="kf-item-t">{p.titel || p.pnr || "—"}</b>
+                    <span className="pj-zeile-meta fns">{[p.kunde, p.pnr && `${tt("Projekt-Nr.")} ${p.pnr}`, zw(pIst.schichten, "Schicht", "Schichten")].filter(Boolean).join(" · ")}</span>
+                    {(offenN > 0 || genehmigtEur > 0 || pIst.korrigiert || planLaedt) && <span className="pj-zeile-status">
+                      {offenN > 0 && <span className="kf-chip orange">{zw(offenN, "Nachtrag offen", "Nachträge offen")}</span>}
+                      {genehmigtEur > 0 && <span className="kf-chip gruen">{euro(genehmigtEur)} {tt("genehmigt")}</span>}
+                      {pIst.korrigiert && <span className="kf-chip grau">{tt("von Hand korrigiert")}</span>}{planLaedt && <span className="kf-chip orange" data-anker="projekte.plan-laedt" title={tt(PLAN_LAEDT_TEXT)}>{tt("Plan wird noch geladen")}</span>}
+                    </span>}</span>
+                  {/* le budget : la barre fine de la maison (BudgetBalken, sa largeur en %), le montant consommé
+                      au-dessus — AUD-D14-002 : sans prix et sans rien de mesuré, « — », pas « 0,00 € ». */}
+                  <span className="pj-zeile-budget">
+                    <ZahlBlock gross={pStand.ohnePreis && !(pStand.verbraucht > 0) ? "—" : euro(pStand.verbraucht)}
+                      klein={pStand.gesamt ? `${tt("von")} ${euro(pStand.gesamt)} · ${prozent((pStand.quote || 0) * 100)}` : tt("verbraucht")} titel={tt("Verbraucht")} />
+                    {pStand.gesamt ? <BudgetBalken stand={pStand} /> : <span className={"kf-chip " + (STUFE_FARBE[pStand.stufe] || "grau")}>{tt("Budget fehlt")}</span>}</span>
                 </div>
                 <div className="kf-item-z">
-                  <MetaZahl label={tt("Budget")} wert={pStand.gesamt ? euro(pStand.gesamt) : "—"} />
                   <MetaZahl label={tt("Soll")} wert={hatSoll ? stunden(sollH) : "—"} />
                   <MetaZahl label={tt("Ist")} wert={stunden(pIst.gesamtStunden)} />
                   <MetaZahl label={tt("Abweichung")}
                     wert={abwH == null ? "—" : (abwH > 0 ? "+" : "") + stunden(abwH)} />
                 </div>
-                {!!pStand.gesamt && <BudgetBalken stand={pStand} />}
-              </div>);
-          })}
+                <span className="pj-zeile-chevron" aria-hidden="true"><LinienIcon name="chevron" size={18} /></span>
+              </div>))}
+          {projekte.length > 0 && !projekte.some((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)) && <div className="hint">{tt("Kein Projekt für diesen Filter.")}</div>}
           </div>
           {/* 17.09.2026 — ces vignettes se rendaient pour TOUT LE MONDE et le
               droit ne vivait que dans le `onClick` : un profil sans le domaine
@@ -575,7 +575,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <div className="kf-lt-akt pj-vorschlaege" data-pj-teil="register">
               {vorschlaege.slice(0, 8).map((v, i) => (
                 <button key={i} className="btn-ghost sm" onClick={() => anlegen(v)}>
-                  ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
+                  <LinienIcon name="plus" size={16} />{v.pnr ? tt("Projekt-Nr.") + " " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
             </div>
           </>}
           {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan, classées Kunde → Projekt-Nr → A-Nummer
@@ -610,7 +610,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                           {/* n°111 : UNE ligne par chantier réel — le nom le plus fréquent porte la ligne, les variantes en infobulle. */}
                           <td className="b" data-lbl={tt("Baustelle")} title={(e.namen || []).length > 1 ? (e.namen || []).join(" · ") : undefined}>
                             {e.baustelle}{(e.namen || []).length > 1 ? <span className="fns"> +{e.namen.length - 1}</span> : null}</td>
-                          <td data-lbl={tt("Projekt-Nr.")}>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">📋 {p}</span>) : "—"}</td>
+                          <td data-lbl={tt("Projekt-Nr.")}>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="kf-chip blau pj-zelle-chip">{p}</span>) : "—"}</td>
                           <td className="tnum" data-lbl={tt("A-Nr.")}>{(e.anrs || []).join(", ") || "—"}</td>
                           <td className="abw-md" data-lbl={tt("Share-ID")}>{(e.shareIds || []).join(", ") || "—"}</td>
                           <td className="abw-md" data-lbl={tt("SAP")}>{(e.saps || []).join(", ") || "—"}</td>
@@ -783,7 +783,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           sd={data && data.stammdaten ? data.stammdaten : null}
           verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
           drole={drole} akteur={akteur} toast={toast} />
-      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} modellExtras={modell ? (n) => <><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>{darfSchreiben && nachtragNaechste(n.status).includes("abgerechnet") && <button className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert="abgerechnet" onClick={() => statusSetzen(n, "abgerechnet")}>→ {tt(AKTION_LABEL.abgerechnet)}</button>}{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}</> : undefined} />
+      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} modellExtras={modell ? (n) => <><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>{darfSchreiben && nachtragNaechste(n.status).includes("abgerechnet") && <button className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert="abgerechnet" onClick={() => statusSetzen(n, "abgerechnet")}>→ {tt(AKTION_LABEL.abgerechnet)}</button>}{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}</> : undefined} />
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
@@ -792,12 +792,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         <div className="sec-b">
           {/* Ce qui est rattaché : les numéros et les noms — retirables. */}
           <div className="uk-fakten">
-            {projekt.pnr && <span>📋 {projekt.pnr}</span>}
+            {projekt.pnr && <span>{tt("Projekt-Nr.")} {projekt.pnr}</span>}
             {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
               {darfProjekt && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("A-Nr", a,
                   (p) => ({ anrs: (p.anrs || []).filter((x) => x !== a) }))}>{tt("×")}</button>}</span>)}
-            {(projekt.baustellen || []).map((n) => <span key={"b" + n}>🛠 {n}
+            {(projekt.baustellen || []).map((n) => <span key={"b" + n}>{n}
               {darfProjekt && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("Baustelle", n,
                   (p) => ({ baustellen: (p.baustellen || []).filter((x) => x !== n) }))}>{tt("×")}</button>}</span>)}
@@ -806,7 +806,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
           {/* Les VORSCHLÄGE : les grappes du même Kunde qui n'appartiennent pas encore. */}
           {darfProjekt && bstVorschlaege.length > 0 && <>
-            <div className="hint">💡 {tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
+            <div className="hint">{tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
             <div className="kf-lt-akt pj-abstand">
               {/* 14.10.2026, ANC3 — `pm-baustellen-uebernehmen` (1 cit.) : le geste
                   qui rattache les numéros de chantier au projet. La SECTION est
@@ -814,7 +814,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               {bstVorschlaege.slice(0, 8).map((c, i) => (
                 <button key={i} className="btn-ghost sm" data-anker="pm-baustellen-uebernehmen" data-id={c.baustelle} onClick={() => uebernehmen(c)}
                   title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
-                  ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {zw(c.schichten, "Schicht", "Schichten")}</button>))}
+                  <LinienIcon name="plus" size={16} />{c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {zw(c.schichten, "Schicht", "Schichten")}</button>))}
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
@@ -828,7 +828,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 onClick={async () => {
                   const ok = await sollSetzen((p) => ({ baustellen: [...new Set([...(p.baustellen || []), bstNeu.trim()])] }));
                   if (ok) { setBstNeu(""); toast && toast(tt("Baustelle zugeordnet ✓")); }   // audit 11.11 : refusé → le nom reste dans le champ
-                }}>➕ {tt("zuordnen")}</button>
+                }}><LinienIcon name="plus" size={16} />{tt("zuordnen")}</button>
             </div>
           </div>}
         </div>
@@ -877,7 +877,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Mise en forme seule : mêmes champs, mêmes valeurs, mêmes écritures (sollSetzen), mêmes classes de largeur
               nommées (w-menge / w-betrag, que la feuille étire à la colonne). Feuille : styles/projektFormat.js. */}
           <div className="pj-sm" data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
-            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} ✎</span></div>
+            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span></div>
             {CODES.map((c) => {
               // n°109 : le IST est ÉDITABLE — le plan propose (filigrane), la réalité corrige ; champ vidé = retour à
               // l'automatique. Le rouge du dépassement et le fond d'une valeur corrigée : classes `.inp.ueber` / `.inp.korr`.
@@ -892,7 +892,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/h")}</span><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
                     aria-label={`${c} · ${tt("Preis €/h")}`} defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : ""}
                     onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></label>
-                  <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (h)")} ✎</span><TarifFeld
+                  <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
                     className={"inp cell w-menge" + (ueber ? " ueber" : "") + (korr != null && korr !== "" ? " korr" : "")}
                     disabled={!darfProjekt} aria-label={`${c} · ${tt("Ist (h)")}`}
                     defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : ""}
@@ -916,14 +916,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> ⏳ {tt(PLAN_LAEDT_TEXT)}</span>}
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
           <div className="sec-act no-print"><div className="pj-tabs">
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
           </div></div>
         </div>
         <div className="sec-b">
-          {ist.korrigiert && <div className="hint">✎ {tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
+          {ist.korrigiert && <div className="hint">{tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
           {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
           {!!perioden.length && <div className="table-scroll ts-karten">
             {/* 04.09.2026, ronde RESPONSIVE — les periodes d'un projet sont une
@@ -947,7 +947,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 {aufgeklappt === z.key && z.baustellen.map((bst) => (
                   <tr key={bst.key} className="pj-bst">
                     <td colSpan={5}>
-                      <span className="fns">🛠 {bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · 📋 ${bst.pnr}` : ""} · {bst.weekTag}</span>{" "}<button type="button" className="linkbtn no-print" data-anker="projekte.kw-postfach" title={tt("Im Baustellen-Postfach öffnen")} onClick={() => zuSchirm("postfach", bst.key, { aktuelleView: "projekte" })}>📥 {tt("Postfach")}</button>   {/* m1/ba-04 (Wortlaut 1577) : « une KW dépliée montre ses Baustellen avec lien vers le Postfach existant » */}
+                      <span className="fns">{bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · ${tt("Projekt-Nr.")} ${bst.pnr}` : ""} · {bst.weekTag}</span>{" "}<button type="button" className="linkbtn no-print" data-anker="projekte.kw-postfach" title={tt("Im Baustellen-Postfach öffnen")} onClick={() => zuSchirm("postfach", bst.key, { aktuelleView: "projekte" })}><LinienIcon name="inbox" size={16} />{tt("Postfach")}</button>   {/* m1/ba-04 (Wortlaut 1577) : « une KW dépliée montre ses Baustellen avec lien vers le Postfach existant » */}
                     </td>
                   </tr>))}
               </Fragment>))}</tbody></table>
@@ -1010,7 +1010,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <label className="f2">{tt("Begründung (kommt ins Dokument)")}
                   <input className="inp" value={begruendung[k.ref] || ""}
                     onChange={(e) => setBegruendung({ ...begruendung, [k.ref]: e.target.value })} /></label>
-                <div className="fakt"><button className="btn-dark" data-anker="projekte.nachtrag-erfassen" onClick={() => erfassen(k)}>⚖ {tt("Als Nachtrag erfassen")}</button></div>
+                <div className="fakt"><button className="btn-dark" data-anker="projekte.nachtrag-erfassen" onClick={() => erfassen(k)}><LinienIcon name="waage" size={16} />{tt("Als Nachtrag erfassen")}</button></div>
               </div>}
             </div>))}
           </div>
@@ -1031,7 +1031,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {/* n°108 : la saisie LIBRE — pour ce que la machine ne détecte pas. */}
           {darfSchreiben && <div className="no-print pj-abstand">
             {!freiOffen
-              ? <button className="btn-ghost sm" onClick={() => setFreiOffen(true)}>➕ {tt("Nachtrag frei erfassen")}</button>
+              ? <button className="btn-ghost sm" onClick={() => setFreiOffen(true)}><LinienIcon name="plus" size={16} />{tt("Nachtrag frei erfassen")}</button>
               : <div className="fgrid">
                 {schalterAn(NACHTRAG_TRACKER_SCHALTER) && <TrackerLosWahl lose={projekt.lose || []} value={frei.losId || ""} onChange={(v) => setFrei({ ...frei, losId: v })} />}{/* T51 W3 · E16 : sous AN, le Los est obligatoire */}<label className="f2">{tt("Betreff")}
                   <input className="inp" value={frei.betreff} onChange={(e) => setFrei({ ...frei, betreff: e.target.value })} /></label>
@@ -1055,7 +1055,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                         ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
                         : tt("Nachtrag erfasst ✓"));
                     } catch (e) { toast && toast(e.message, "err"); }
-                  }}>⚖ {tt("Erfassen")}</button>
+                  }}><LinienIcon name="waage" size={16} />{tt("Erfassen")}</button>
                 </div>
               </div>}
           </div>}
@@ -1098,7 +1098,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 </div>
                 <div className="kf-item-z">
                   <span className="fns">{tt(n.typLabel || n.typ)}</span>
-                  {n.begruendung && <span className="fns">💬 {n.begruendung}</span>}{n.rechnungNr && <span className="fns" data-nachtrag-rechnung={n.rechnungNr}>{tt("Rechnung")} {n.rechnungNr}</span>}{/* audit 10.11 (ln M4) */}
+                  {n.begruendung && <span className="fns"><LinienIcon name="chat" size={14} />{n.begruendung}</span>}{n.rechnungNr && <span className="fns" data-nachtrag-rechnung={n.rechnungNr}>{tt("Rechnung")} {n.rechnungNr}</span>}{/* audit 10.11 (ln M4) */}
                 </div>
                 {/* n°115 — la décision porte son motif. Il est OBLIGATOIRE
                     pour une Ablehnung (décision du 09.08 : « un refus exige
@@ -1119,7 +1119,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   </label>
                 )}
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
+                  <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
                 </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-07 (K21.17 b) : Zahlungseingang, AUS = rien */}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-08 (K21.13) : Nachweis, AUS = rien */}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
@@ -1129,7 +1129,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   const d = [...(n.verlauf || [])].reverse()
                     .find((v) => (v.nach === "abgelehnt" || v.nach === "genehmigt") && String(v.notiz || "").trim());
                   return d ? (
-                    <div className="fns">⚖ {tt(d.nach === "abgelehnt" ? "Abgelehnt" : "Genehmigt")}
+                    <div className="fns">{tt(d.nach === "abgelehnt" ? "Abgelehnt" : "Genehmigt")}
                       {/* Les dossiers d'avant le 01.10 portent un libellé de
                           profil dans ce champ : il ne se rend pas comme un nom.
                           Le vrai auteur de ces mouvements est au Verlauf, qui
@@ -1165,7 +1165,7 @@ function NachtragBearbeiten({ n, akteur, toast }) {
         const werte = { betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
           betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" }; setF({ ...werte, _start: werte });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 ») ; m1/ba-04 (revue F5) : `_start` = ce qu'on a vu à l'ouverture — seul ce qui a changé depuis part
         setOffen(true);
-      }}>✎ {tt("Bearbeiten")}</button>
+      }}><LinienIcon name="stift" size={16} />{tt("Bearbeiten")}</button>
     </div>);
   const zahl = (v) => +String(v == null ? "" : v).replace(",", ".") || 0;
   return (

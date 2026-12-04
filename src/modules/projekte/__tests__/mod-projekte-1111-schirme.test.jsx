@@ -28,7 +28,7 @@ describe("« Neues Projekt » du Kopf suit le droit `projekte`, comme le bouton 
   };
   it("le Statistiker (droit `projekte`, pas `nachtrag`) voit les DEUX boutons — avant : un seul", () => {
     const html = rendre("statistiker");
-    expect(html, "le bouton de la section").toContain("➕ Neues Projekt");
+    expect(html, "le bouton de la section").toMatch(/<svg class="linien-icon "[^>]*>.*?<\/svg>Neues Projekt<\/button>/);   // 04.12 (M11, PROJEKT-FORMAT-1204, M3 : « pas d'emoji, icônes du design system ») : l'emoji devient l'icône au trait de la maison
     expect(html, "le bouton du Kopf").toContain('data-anker="projekte.kopf-neu"');
   });
   it("un profil sans le droit `projekte` n'en voit aucun", () => {
