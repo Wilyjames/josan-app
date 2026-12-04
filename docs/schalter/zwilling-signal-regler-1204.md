@@ -108,3 +108,12 @@ M10 62) ») : unter AN und 1. Schwelle ≠ 60 lautet der Text der ersten Stufe �
 Text von gestern, Byte für Byte. Die Texte der Stufen 30 / 7 folgen der Einstellung nicht (nicht entschieden).
 Kontrolle: Leitung öffnet die Unterteil (2 Lesungen), Simulieren (0 Aufrufe), ein Test-Übernehmen + Zurücksetzen (2 Versionen);
 Büro → 42501.
+
+**Los T6a-bis (M40-T6AB, 04.12, Entscheidungen M10 n° 63 und 47) — eine Wahrheit :** mit `20261204202210` liest der
+Browser-Wächter unter demselben Schlüssel dieselben Schwellen und dieselbe Priorität wie die Server-Wächter
+(`netz_signal_regler_waechter_tage()`, gelesen in `fuhrparkRepository.uebersicht` ; `FuhrparkWaechter.jsx` behält seine Form,
+die vier Formwächter bleiben grün). Gleichheit Server = Browser (Stufen, Priorität, Titel, Text, Ziel) : Bank
+`src/__tests__/m10-t6abis/t6abis-seuils-pglite.test.js`. **Der Schlüssel darf erst eingeschaltet werden, wenn 201960 UND
+202210 UND das Front von T6a-bis gesetzt sind.** Entscheidung 47 : `20261204202220` (eigener Schlüssel
+`netz:material_lage_1204`) liest die Material-Rückgaben serverseitig (nur Zahlen) ; das Signal bleibt gesperrt.
+Fiche : `docs/schalter/zwilling-signal-regler-t6abis-1204.md`.
