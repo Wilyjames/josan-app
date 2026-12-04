@@ -96,3 +96,9 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 66. En-tête « Einstellung testen » (lot R, déjà en prod) : restylé seulement sous les clés AN des lots, AUS md5 inchangé.
 67. « 44px » littéral de LernKarte : gardé (= --tap), assertion intacte.
 68. tb-knopf-prim / tb-feld-label à 650 dans le CSS commun : surcharges locales à --fw-text acceptées ; question à M3 pour une décision sur le CSS commun.
+
+## T16 Verteilung (A4, m10/a-t16-verteilung-1204 @d3f78dd6e8 ; rapport A/t16-verteilung.md)
+69. Vertretungen personal_lohn ⇄ verwaltung : restent refusées par le serveur (paie) ; la Leitung les pose à la main dans le Stamm si elle le veut (processus d'aujourd'hui).
+70. Exceptions quatre yeux par étape (sicherungsplan#2, eingangsrechnung#3 → GF) : mécanisme par étape dans un lot ultérieur (T16-bis), clé AUS.
+71. Prudence paie : les 3 étapes situées dans des Abläufe classés « paie » (fahrzeug_schaden#2, material_verlust#2 et #5) NE sont PAS transportées par la Verteilung tant que M3 n'a pas confirmé leurs classes réelles en prod ; elles gardent leur porteur d'aujourd'hui. À corriger par l'intégrateur sous la clé, banc à l'appui.
+72. Les 5 Aufgaben « à vérifier » restent hors de la liste jusqu'à vérification ; le doublon Steuerberater reste marqué pruefen.

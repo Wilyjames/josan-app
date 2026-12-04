@@ -50,3 +50,6 @@ La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon 
 ## ~18:00Z — porte visuelle de l'intégration 5 (V5)
 25. CSS commun : tb-knopf-prim et tb-feld-label sont à 650 ; pour tenir « 2 graisses par carte », V5 les surcharge localement à --fw-text. Une décision sur le CSS commun (ton périmètre) éviterait les surcharges.
 26. audit-schirm-rendu ⑨ rouge sur la base int5 : projekte/TrackerRegister (prod train16, M11) ne peint rien hors ligne et n'est pas déclaré. À M11.
+
+## T16 (A4, rapport A/t16-verteilung.md)
+27. En prod : netz_qe_saisie_1202() a-t-elle été exécutée ? Classes réelles des 18 étapes déplacées (dont fahrzeug_schaden#2, material_verlust#2/#5) ? Titres des Aufgaben exacts (sinon « nicht_gefunden ») ?

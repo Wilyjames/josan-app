@@ -27,7 +27,7 @@ L, R, QV-2, S, P, S-2, P-2, F1…F1-quater, G3 (lus/allumés selon ETAT). Branch
 | A1 intégration 4 → 5 | m10/a-integration-4-1204 (livraison sous m10/zw-integration-4-1204) | 200010, 201900–201990 | — |
 | A2 G1-bis | m10/a-g1bis-1204 @0a43c1f225 LIVRÉ (Worker + greffes f20ec4792b ; banc ③ CPU×4 vert UTC+Berlin en --seul, borne 50 ms intacte ; build 140 ; clé client AUS) | — | zwilling:rejeu_global_1204 |
 | A3 T14 paie par étape | m10/a-t14-1204 | 200300–200390 | netz:paie_schritt_1204, netz:kunde_stufe3_1204, netz:stufe3_vorschlag_1204 |
-| A4 T16 Verteilung | m10/a-t16-verteilung-1204 (+ version parallèle m10/zw-verteilung-1204 @a611b3562d, à fondre) | 200500–200590 | netz:verteilung_1204, zwilling:verteilung_1204 |
+| A4 T16 Verteilung | m10/a-t16-verteilung-1204 @d3f78dd6e8 LIVRÉ (vert UTC+Berlin, Chromium 1/1, build 140, porte visuelle : 24 captures ; migration 200500 + inverse ; clés netz:verteilung_1204, zwilling:verteilung_1204 AUS) | 200500–200590 | netz:verteilung_1204, zwilling:verteilung_1204 |
 | A5 T1 fin observée | m10/a-t1-1204 (+ version parallèle m10/zw-schritt-ende-1204 @2c68807f89, à fondre) | 200400–200490 | netz:schritt_ende_1204 |
 | A6 T3 une sonnerie | m10/a-t3-1204 | 200600–200690 | netz:signal_einmal_1204 |
 | A7 T6a seuils | m10/a-t6a-1204 @6efe659f62 LIVRÉ (vert UTC+Berlin, build 140 ; migration 200700 + inverse ; gardiens pas encore branchés → A1) | 200700–200790 | — |
