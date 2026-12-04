@@ -19,17 +19,31 @@ Zwilling** von Los P (`src/lib/zwilling/reglerSimulationSchnell.js`, Byte für B
   echten Schritten des Schritts) bzw. dieselbe Einstellung mit der Stufen-Zeile / den Werktagen je Stufe. « vorher » hängt nur am
   gelesenen Verlauf: **einmal** je Lesung gerechnet und im Speicher des Tabs gehalten (WeakMap am gelesenen Objekt) — ein zweites
   « Simulieren » rechnet nur noch « nachher ».
-- **in Scheiben auf dem Faden** (`src/modules/zwillingRechner/rejeuGlobalRechner.js`, ≈ 12 ms, dann `setTimeout 0`): Vorbereitung,
-  jeder 15-Minuten-Lauf, die Neuberechnung der Fristen (400 Zeilen) und der Vergleich (1 000 Gesten) sind eigene Schritte. Neuer
-  Einstieg im schnellen Zwilling: `rejoueZerlegt` (Vorbereitung + Nachspiel als ein Generator) — **keine** Ausgabe geändert. Der
-  Web Worker von Los R wird hier nicht benutzt: den ganzen Verlauf (≈ 12 000 Zeilen) hinüberzukopieren wäre selbst eine lange
-  Aufgabe des Hauptfadens.
+- **im eigenen Web Worker** (G1-bis, 04.12, M10-A2; `src/modules/zwillingRechner/rejeuGlobalRechner.worker.js`, eingebettet
+  `?worker&inline` wie der Worker von Los R, keine Datei mehr in `assets/`, MAX_ASSETS bleibt 140): Der gelesene Verlauf geht
+  **in Stücken** hinüber (≤ 200 Zeilen je Nachricht, ≤ 6 ms Senden je Aufgabe, einmal je Lesung — am Stück wäre die Kopie selbst
+  eine lange Aufgabe), der Worker behält ihn und den Speicher von « vorher ». Der Faden macht nur noch: Klick, Senden, Leiste,
+  Zeichnen des Ergebnisses. **Ursache der langen Aufgaben von G1** (Bank ③, CPU × 4, echtes Volumen): der Generator des schnellen
+  Zwillings (Los P) hat **unteilbare** Stücke von 25–45 ms unter CPU × 4 (Geschichte ≈ 40 ms, Beginn des Nachspiels ≈ 42 ms,
+  Vorbereitung ≈ 30 ms), je zweimal pro « Simulieren »; der Pilot von G1 füllte eine Scheibe bis 12 ms und startete dann das
+  nächste Stück: 12 + 44 > 50 ms. Kein Pilot teilt einen Generatorschritt; der Zwilling selbst gehört nicht zu diesem Los.
+  Ohne Worker (Node-Bänke, Worker verweigert, Panne, Änderung nicht kopierbar): dieselbe Rechnung auf dem Faden in Scheiben
+  (`globalRechnen`, ≈ 12 ms, dann `setTimeout 0`; ein mit `yield 0` angekündigtes Stück startet nicht mehr am Ende einer
+  Scheibe). Ergebnis Worker = Faden, Byte für Byte (Bänke `-rechner` und `-browser` ③). Die reine Rechnung steht in
+  `src/modules/tagesbericht/rejeuGlobalKern.js` (aus `rejeuGlobal.js` verschoben, dort weiter exportiert). Neuer Einstieg im
+  schnellen Zwilling (G1): `rejoueZerlegt` — **keine** Ausgabe geändert.
 - Fortschritt (`<progress>`, « Simulation läuft (ganzes Netz): N % », `role="status"`, eine eigene kleine Komponente: nur die Leiste
   wird neu gezeichnet) und **« Abbrechen »** (nichts gespeichert, nichts angezeigt, nichts gesendet).
+  **Abweichung von der Prod (gewollt, Relecture M3):** unter AN steht während der Rechnung « Abbrechen » an der Stelle, wo Los R
+  (Prod, AUS) « ✖ Verwerfen » zeigt. « Abbrechen » hält nur die Rechnung an (Worker beendet, Entwurf und Formular bleiben);
+  « Verwerfen » ist nach dem Abbruch oder nach dem Ergebnis wieder da. Unter AUS unverändert « Verwerfen ».
 - Der **vollständige Unterschied**:
   - Gesten, die sich ändern würden, **in allen Abläufen** (je Art); « Dieser Ablauf » (eine Zeile) und **« Nebenwirkungen in anderen
     Abläufen »** getrennt (je Ablauf: Gesten je Art, verspätete Schritte vorher → nachher; die ersten 8, « Alle anzeigen »).
-    Werktage je Stufe (gelten für alle Abläufe): « Änderungen je Ablauf ». Stufe eines Signals: Gesten dieses Signals = direkt.
+    Werktage je Stufe (gelten für alle Abläufe): « Änderungen je Ablauf ». Stufe eines Signals: Gesten dieses Signals = direkt;
+    die Abläufe, in denen sich nur sie ändern, stehen unter « Abläufe dieses Signals (N) », nie unter « Nebenwirkungen ».
+    G1-bis (Relecture M3): Kopf « Nebenwirkungen … in N Abläufen » und die Liste kommen aus **einer** Regel (`andere`, `direkte`
+    der Rechnung); vorher konnte eine Signal-Stufe einen Kopf mit 0 und trotzdem einen Ablauf in der Liste zeigen.
   - Verspätungen: der betroffene Schritt in der Geschichte (Frist / Träger, wie Los R: vermieden / neu entstanden) **und** im ganzen
     Netz die Schritte, die der Zwilling wegen Verspätung erinnert (eine Erinnerung entsteht erst nach überschrittener Frist),
     vorher → nachher, vermieden / neu entstanden; « Überfällig am Ende ».
@@ -73,5 +87,9 @@ Schlüssel AUS (sofort). Nichts am Server.
 - `src/modules/tagesbericht/__tests__/zwilling-rejeu-global-1204-aus.test.jsx` — AUS, Server-Rendering, md5.
 - `src/modules/tagesbericht/__tests__/zwilling-rejeu-global-1204-browser.test.js` — ① AUS, DOM Chromium, md5; ② AN 390 / 1280 × hell /
   dunkel: kein Überlauf, Ziele ≥ 44 px, Kontrast AA, Simulieren 0 Aufrufe; ③ AN, CPU × 4, echtes Volumen: keine Aufgabe ≥ 50 ms,
-  Fortschritt, Gesamtzeit angezeigt, Speicher, Abbrechen, kein Worker; Zeugen. Bilder und Messung: `GLOBAL_BILDER=<Ordner>`.
+  Fortschritt, Gesamtzeit angezeigt, Speicher, Abbrechen; G1-bis: gerechnet im Worker (`data-regel-rechner`), Worker = Faden
+  Byte für Byte im Browser (vorher: « kein Worker »; die Grenze 50 ms ist unverändert); Zeugen.
+- `src/modules/tagesbericht/__tests__/zwilling-rejeu-global-1204-rechner.test.js` (G1-bis) — der echte Worker-Code hinter einem
+  Node-Worker mit `structuredClone`: Ergebnis = Faden, Senden in Stücken, Speicher von « vorher », Abbrechen (Senden / Rechnen),
+  Rückfall auf den Faden, Fehler von `fortschritt` abgefangen, `yield 0`, eine Regel für Kopf und Listen. Bilder und Messung: `GLOBAL_BILDER=<Ordner>`.
 - Szene `src/modules/tagesbericht/__tests__/browser/netz-rejeu-global.jsx` (`?global=…`, `?gross=1`, `?dark=1`).
