@@ -11795,7 +11795,9 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    (.lnp-details, son résumé .lnp-details-s). Base partout où le Postfach se monte ; le module LN la précise (lnModul.js). */
 .lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
 .lnp-details{min-width:0}
-.lnp-details-s{display:inline-flex;align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}
+.lnp-details-s{display:inline-flex;gap:var(--sp-1);align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}
+.lnp-details-s::before{content:"›"}
+.lnp-details[open]>.lnp-details-s::before{content:"⌄"}
 
 /* La cellule que le vordruck laisse blanche par regle : elle n est pas un
    manque, donc elle ne porte ni le mot ni la couleur du manque. */

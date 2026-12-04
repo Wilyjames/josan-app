@@ -1139,7 +1139,7 @@ export default function LnPostfach({
                       : !clean(erwGrund) ? tt("Ohne genannten Grund wird die Woche nicht wieder geöffnet.")
                         : tt("Die Woche mit Grund wieder öffnen — der Abschluss bleibt im Verlauf lesbar.")}
                     onClick={kwOeffnen}>
-                    <LnIkon name="schloss" />{tt("Woche wieder öffnen")}
+                    <LnIkon name="schlossOffen" />{tt("Woche wieder öffnen")}
                   </button>)}
                 <button type="button" className="btn-dark" data-anker="ln-postfach.kw-schliessen"
                   disabled={!rechte.abschluss.darf || laeuft || !schliessbar.moeglich || !kwDerAnsicht() || !!kwStand}

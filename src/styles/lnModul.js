@@ -168,7 +168,9 @@ export const LN_MODUL_CSS = `
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>.fns{font-size:var(--t-klein);color:var(--tx-muted)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip{min-height:var(--tap,44px);padding:0 var(--sp-3);border:8px solid transparent;border-inline-width:0;background-clip:padding-box;background-color:var(--st-neutral-fl);border-radius:var(--r-l);color:var(--tinte);font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0;text-transform:none;box-shadow:none;cursor:pointer}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-struktur-tage>button.wchip.on{background-color:var(--akzent-weich);color:var(--akzent-tx)}
-.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;color:var(--tx-muted)}
+.ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;margin-inline-end:.3em;color:currentColor}
+.wchip>.ln-ikon{margin-inline-end:0}   /* la puce espace déjà ses enfants */   /* M13 tour 2 : base hors portée LN (LnPostfach dans Dateien › Baustellen-Postfach) — la couleur du texte, un petit écart après l'icône */
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .ln-ikon{flex:0 0 auto;width:1.1em;height:1.1em;vertical-align:-.18em;margin:0;color:var(--tx-muted)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .btn-mini>.ln-ikon,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .linkbtn>.ln-ikon{color:currentColor}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.linkbtn{min-height:var(--tap,44px);padding:0 var(--sp-2);border:0;border-radius:var(--r-s);background:none;color:var(--akzent-tx)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .conf-pill{font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0;text-transform:none}
