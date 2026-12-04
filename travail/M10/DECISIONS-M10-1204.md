@@ -66,3 +66,9 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 46. Beleg : reste verrouillé (argent, module Kraftstoff de M9/M13).
 47. Retour de matériel : lecture serveur de state:material dans un lot ultérieur (T6a-bis), pas maintenant.
 48. Führerschein lu par le juge existant _fz_fs_karte, nombres de jours seulement : accepté.
+
+## Intégration (A1, m10/a-integration-5-1204 @98020ad431, pas encore verte ; rapport A/integration-4.md §9–10)
+49. Pose en deux étapes : (a) intégration 5 = son contenu ACTUEL (G2, T2, T4+T5, T9, T10, T0+200010, T13, 201900, T11, T1) rendue verte UTC+Berlin → demande de pose à M3 ; (b) intégration 6 ensuite, sur la nouvelle prod, avec G1-bis, T7, T8, T12, T17, T6a, T14, T16 et les décisions 1–2, 14, 28, 39, 44, 45.
+50. G2 pire cas ≤ 700 ms (709 Berlin, 908 UTC) : JUGER UNE FOIS PAR ABLAUF (optimisation sans changement de comportement, banc d'égalité avant/après), pas de plafond à 2 ; aucune borne relevée ; mesure en banc.sh --seul.
+51. Nom de la branche de pose : m10/a-integration-5-1204 (M3 peut en exiger un autre au GO).
+52. Mindestbestand : décision 27 = destinataire d'aujourd'hui → la clé material:bestand_niedrig_server_1204 est allumable avec le destinataire d'aujourd'hui (si le passage reste < 1 s). kunde : décision 25 (libéré par T0-bis, intégration 6). Lecture du magasin des demandes par T2 : décision 26 (acceptée).

@@ -36,3 +36,7 @@ Cockpit en lecture remplace « Mein Teil des Netzes » ; textes d'état validés
 
 ## MISE À JOUR ~15:50Z
 La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon ton Vorschlag pour l'intérêt supérieur du concept »). Réponses dans travail/M10/DECISIONS-M10-1204.md. Restent POUR M3 : Q9 (état prod de schreib_zeile.plan_week et dokumente:blob), confirmation du numéro 20261204201320 pour T17 (Q16), et la prise en charge des circuits congés / Jahreswechsel classés paie (Q10). Tu peux t'opposer à toute décision au moment du GO.
+
+## ~16:40Z — numéros de migration réservés par M3 sur des minutes %15 ∈ {0,1}
+19. 100050 (10:00), 200000, 200010 (20:00), 200100…200150 (20:01) tombent sur des minutes que la règle §1 dit d'éviter. Ce sont des réserves données ou confirmées par toi : on les garde, ou tu attribues des remplaçants ? (A1 ne renumérote rien sans ta réponse.)
+20. Les 3 assertions réécrites par T2 dans netz-draht-qe-1202 (l.187, 191, 192) ne peuvent pas revenir telles quelles (l'edge a changé de lecture) ; même force, justification au rapport A1 §… : accord ?
