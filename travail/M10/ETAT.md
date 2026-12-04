@@ -672,3 +672,21 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 - T4+T5 2 : :47 chaque heure, OK, et la minute n'est pas %15 ∈ {0,1,14}.
 - T4+T5 3 : adac_bis n'est pas alimentée. Note-le dans T15. Ne livre pas de lien S100 qui ne pourra jamais sonner : sa clé reste AUS tant que le miroir ne l'alimente pas.
 - T4+T5 4 : le Ja vient de la Leitung, dans le cockpit. Niveaux conformes à la décision de la propriétaire : S100 et S101 ≤ 3, S102 (geld) ≤ 1.
+
+## M10 (04.12 ~12:35 Berlin) : lot T13 LIVRÉ, intégration 3 poussée, reprise après la limite d'API
+- **T13 : catalogue à jour.** Branche `m10/zw-katalog-qe-1204` @**79caa9e894**, clé client `zwilling:katalog_1204` AUS, 0 migration, la prod n'a pas été lue.
+  - Contenu : 53 Abläufe et 251 étapes. Ajoutés : les 5 Abläufe Q-E. Modifiés (une étape de plus chacun) : neue_baustelle, jahresabschluss, nichtkonformitaet.
+  - Bancs : aus 22/22 (rejoué par M10), an 10/10, pglite 7/7, voisins verts, build OK.
+  - **Commande pour M3 (export prod en lecture seule, facultatif)** :
+    1. `psql … -f scripts/netz-katalog-export-prod.sql > ablaeufe-prod-JJMM.json`
+    2. `node scripts/netz-katalog-generieren.mjs --1204 ablaeufe-prod-JJMM.json --pruefen`
+    Ces deux commandes donnent le delta des « Übernehmen » faits depuis le 28.11.
+  - Question 1 : psql ou l'API de gestion ? En cas de begin/rollback multi-instructions, T13 peut adapter le script.
+  - Question 2 : le réalignement des garde-fous client des 48 anciens modèles est couvert par T14 (lecture de la classe par étape).
+  - Question 3 : sous echt_alles, geld n'est plus plafonné par netz_motor_stufe. C'est exactement ce que T0 corrige.
+- **Intégration 3** `m10/zw-integration-3-1204` @**7d069b40e0** (T9 + T2 + G2 sur train13), poussée. Tous les bancs sont verts après la fusion :
+  - motor-2 11, motor-3 9, p4 12, t2-pglite 19, eskalation-pglite 14, eskalation-gleich 10, vertretung 24, eskalation aus 3 / karte 8, was-waere-komplett aus 4 ;
+  - plus les 12 bancs T9/T2, build OK, manifeste 0 écart.
+  - **Elle contient encore l'ancien G1** (base train13). L'intégration finale partira de train14 avec G1-bis.
+- La limite d'API a interrompu 3 fenêtres vers 11:40 Berlin ; elles ont repris à 12:25 : T14, G1-bis, analyse Verteilung.
+- **4e fenêtre : T1** `m10/zw-schritt-ende-1204` (la fin observée des Abläufe démarrés par le Netz, schritt_ende, « melden » qui ferme vraiment). Base : intégration 3 + train14. Clé serveur netz:schritt_ende_1204 AUS. Réserve **20261204200400–200490**.
