@@ -149,6 +149,11 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
                   {sim.funktionen.map((f) => <li key={f.id} style={S.text} data-verteilung-funktion={f.id}>{f.name}: {f.vorher} → {f.nachher} {tt("Schritte")}</li>)}
                 </ul>
               ) : null}
+              {sim.netz ? (
+                <p style={S.text} data-verteilung-netz="">{tt(T.netz)} {tt("Einsatzleitung in den Abläufen")}: {sim.netz.vorher.el_last} → {sim.netz.nachher.el_last} {tt("Schritte")}
+                  {" · "}{tt("fällt sie aus, bleiben stehen")}: {sim.netz.vorher.el_ausfall_blockiert} → {sim.netz.nachher.el_ausfall_blockiert}
+                  {" · "}{tt("zwei Wochen weg, warten")}: {sim.netz.vorher.el_2wochen_wartend} → {sim.netz.nachher.el_2wochen_wartend}</p>
+              ) : null}
               <p className="tb-hinweis" style={S.muted}>{tt(T.lohn)} {tt(T.anker)}</p>
               {sim.neu.length ? <p className="tb-hinweis" style={S.muted} data-verteilung-neu="">{sim.neu.length} · {tt(T.neu)}</p> : null}
               {sim.frei.length ? (
