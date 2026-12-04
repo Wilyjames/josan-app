@@ -18,7 +18,7 @@ export default function ErsatzAbgelehnt({ kette = null, dossier = null, kandidat
       {lage.gesperrt.length ? <div className="kf-item-g">{tt(ERSATZ_ABGELEHNT_WORT.andere_schritte)}</div>
         : n ? (
           <button type="button" className="btn-prim sm" data-anker="kette.ersatz-abgelehnt-weiter"
-            disabled={laeuft || typeof onWeiter !== "function"} onClick={() => onWeiter(n)}>
+            disabled={laeuft || typeof onWeiter !== "function"} title={typeof onWeiter !== "function" ? tt("Hier nicht möglich — bitte im Dossier der Abwesenheit einplanen") : ""} onClick={() => onWeiter(n)}>
             {tt("Nächsten Ersatz einplanen")}: {n.name}
           </button>)
           : <div className="kf-item-g">{tt(lage.kandidatenGelesen ? "Kein weiterer freier Kandidat." : "Kandidaten nicht bewertet.")}</div>}
