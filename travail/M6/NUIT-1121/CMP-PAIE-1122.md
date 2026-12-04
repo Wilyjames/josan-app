@@ -1337,3 +1337,9 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Revue : relecture indépendante GO avec réserves (R1 fuite CSS corrigée avant pose ; R2/R3 corrigées) ; revue visuelle app réelle sous clés de prod : 21/25 défauts int15 corrigés, 0 régression, 0 bloc-titre, 0 erreur console. Bancs projekte+gemeinsam+M9+M13 : 167 fichiers / 1339 tests UTC et Berlin ; M11 949 bancs App.jsx verts.
 - Staging 15:42–15:48Z : cmp IDENTIQUE, smoke 0. Prod 15:49–15:57Z : carte 1353 INCHANGÉE, cmp IDENTIQUE (REF et base), +5 0 notification, 0 erreur.
 - Base prod : b0470d0c47.
+
+## 04.12 16:33Z — KW50 (07.12–13.12) remplacée en prod (ordre de la propriétaire, classeur modifié)
+- Outil scripts/dispo/woche-ersetzen-tabellen.mjs, essai à blanc puis écriture ; copie du classeur : 1 nom inconnu rattaché à sa fiche existante (aucune fiche créée).
+- Avant : 12 Kästen, 35 Schichten, 20 affectations, 7 matériels → après (relu au serveur) : 13 Kästen, 42 Schichten, 64 affectations, 12 matériels. Fiches Mitarbeiter : 95 inchangé. Aucune cloche envoyée.
+- Staging non écrit (Plansperre serveur, fiches différentes — même cas que ce matin).
+- Retour : --wiederherstellen=2026-12-04T16-33-48-261Z --anwenden
