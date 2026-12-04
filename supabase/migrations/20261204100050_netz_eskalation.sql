@@ -224,10 +224,14 @@ begin
   loop
     v_k := r.kette;
     continue when public.netz_eskalation_pruefen(v_k) is not null;   -- une forme illisible : l'échelle d'hier (dans le doute)
-    if public.netz_reglage_schutz(r.ablauf_id, r.nr) is not null then   -- garde-fou : rappeler ou prévenir la Leitung, rien d'autre
-      v_k := (select jsonb_agg(x.e order by x.o) from jsonb_array_elements(v_k) with ordinality x(e, o)
-               where x.e ->> 'palier' in ('erinnerung', 'leitung'));
-      continue when v_k is null;
+    -- garde-fou : rappeler ou prévenir la Leitung, rien d'autre. Le juge n'est appelé que si la chaîne a vertretung ou gf (sinon
+    -- le filtre ne retire rien : même résultat, sans le coût du juge par étape)
+    if exists (select 1 from jsonb_array_elements(v_k) x where x ->> 'palier' not in ('erinnerung', 'leitung')) then
+      if public.netz_reglage_schutz(r.ablauf_id, r.nr) is not null then
+        v_k := (select jsonb_agg(x.e order by x.o) from jsonb_array_elements(v_k) with ordinality x(e, o)
+                 where x.e ->> 'palier' in ('erinnerung', 'leitung'));
+        continue when v_k is null;
+      end if;
     end if;
     v := v || jsonb_build_object(r.ablauf_id || '#' || r.nr::text, v_k);
   end loop;
@@ -627,7 +631,6 @@ begin
     v_lage := v_lage || jsonb_build_object('glocken', v_glocken);
   end if;
 
-  if v_esk then v_ketten := public.netz_eskalation_ketten(); end if;   -- lot G2 : les chaînes, une lecture par tranche, clé AN seulement (hier : —)
   <<lauf>> loop   -- M9 (02.12) netz-perf : les phases ⓑ…ⓖ ; « exit lauf » quand le budget de la tranche est épuisé (AN seulement)
 
   -- ⓑ observer les dossiers en cours (suivi seulement : aucune cloche, aucun geste)
@@ -816,6 +819,7 @@ begin
   -- échéance puis id) : l'arriéré démarre par tranches de N étapes par jour ouvré au lieu de partir d'un bloc (hier : toutes
   -- les étapes à v_epoche, paliers synchrones)
   if v_phase = 'f' then   -- M9 (02.12) netz-perf : la liste figée (hier : le curseur, même requête, même ordre ; le rang du lissage C suit, gardé)
+    if v_esk then v_ketten := public.netz_eskalation_ketten(); end if;   -- lot G2 : les chaînes, lues une fois par tranche à l'entrée de ⓕ (seule phase qui les lit), clé AN seulement (hier : —)
     if v_liste is null then
       v_liste := coalesce((select jsonb_agg(to_jsonb(x) order by x.frist, x.ablauf_id collate "C", x.nr, regexp_replace(x.anlass, '[0-9A-Fa-f]{8}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{4}-?[0-9A-Fa-f]{12}|pt_[0-9a-f]{12}', '', 'g') collate "C", x.id) from public.netz_motor_vorgaenge x
                             where x.stand = 'offen' and x.frist is not null), '[]'::jsonb);
