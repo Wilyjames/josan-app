@@ -55,6 +55,14 @@ describe("① le rejeu (pur, invented data)", () => {
     expect(r.gesten.geaendert).toBe(4);
     expect(r.ueberfaelligEnde).toEqual({ alt: 4, neu: 0 });
     expect(vergleichZeilen(r).map((z) => z.text)).toContain("Verspätungen vermieden: 4 · neu entstanden: 0");
+    // M10 (04.12) lot P-2 : seules les sous-lignes qui changent (hier : aussi « · Erinnern: n → n (geändert: 0) »)
+    const sub = vergleichZeilen(r).filter((z) => z.key.startsWith("gesten-"));
+    for (const z of sub) { const p = r.gesten.pro_aktion[z.key.slice(7)]; expect(p.alt !== p.neu || p.geaendert > 0).toBe(true); }
+    expect(sub.length).toBeGreaterThan(0);
+    const still = { ...r, gesten: { ...r.gesten, pro_aktion: { ...r.gesten.pro_aktion, erinnern: { alt: 7, neu: 7, geaendert: 0 }, starten: { alt: 3, neu: 3, geaendert: 1 } } } };
+    const st = vergleichZeilen(still).map((z) => z.text);
+    expect(st.some((x) => x.startsWith("· Erinnern:"))).toBe(false);
+    expect(st).toContain("· Starten: 3 → 3 (geändert: 1)");
     // l'étape 1 : ouverte le jeu. 05.11, fermée le mar. 10.11 ; son échéance au serveur (12.11) n'est PAS lue (R3, revue M3) :
     // « avant » est recalculé par le jumeau avec la Frist du modèle (0 → 05.11 : en retard), comme « après »
     const k = vergleich({ art: "frist", ablaufId: "arbeitsunfall", nr: 1, wert: 2 });   // 2 → lun. 09.11 : encore en retard
