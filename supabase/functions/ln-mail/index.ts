@@ -142,7 +142,7 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
     anhaenge.push({ name: K.anhangName(l), base64: pdf.base64 });
   }
   const t = await K.graphToken(env, fetch);
-  if (!t.ok) { await fertig(false, { fehler: t.fehler }); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
+  if (!t.ok) { await fertig(false, { fehler: t.fehler }); if (t.fehler !== "nicht_eingerichtet") await glocke(`Anmeldung bei Microsoft fehlgeschlagen (${t.fehler}). Im LN-Versand « Erneut senden ».`); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
   const r = await K.versandAusfuehren({ token: t.token, fetchFn: fetch, absender, betreff: a.betreff, text: a.text, empfaenger: a.empfaenger,
     anhaenge, marke: b.marke, kopf: a.lns.map((l: Obj) => `${l.id}:${l.version}`).join(","), wieder: !!b.wieder,
     internetMessageId: b.internet_message_id || null,
