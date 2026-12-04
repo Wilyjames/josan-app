@@ -825,3 +825,9 @@ L'ancien conteneur n'est pas mort : T14, G1-bis, T1 et T16 n'ont PAS été perdu
 **Équipes A et C** : 19 agents Opus au travail, ordre « enrichir » appliqué ; relecteur A15 relancé ; aucun lot A ou C fini à cette heure.
 
 **Questions à la propriétaire ajoutées** (B1) : (1) « Plan senden » mis à jour : remplacer la cloche « bitte bestätigen » de la semaine plutôt qu'en ajouter une seconde ? (2) une heure modifiée invalide-t-elle l'ancienne confirmation (Wortlaut 09.08) ou seulement « Uhrzeit geändert » (ordre du 22.10, `src/lib/woche.js:129`) ? (3) accepter un banc pglite pour rejouer la perte d'écriture par empreintes avancées avant correction ? (B5) relecture des droits au retour du canal rechte_rt : comportement neuf sous clé AUS, ou seulement dire le refus ?
+
+### Décisions (04.12 ~13:45 UTC) — déléguées par la propriétaire à M10 (« de 1 à 4 tu tranches selon ta proposition »)
+1. « Plan senden » mis à jour : la cloche « bitte bestätigen » de la semaine est REMPLACÉE (une seule par Mitarbeiter et par semaine), sous une clé neuve AUS ; M3 allume. → B1.
+2. Heure modifiée : l'ordre du 22.10 fait foi (le plus récent) ; l'Uhrzeit reste hors de l'empreinte, seulement « Uhrzeit geändert ». Aucun changement de code.
+3. Perte d'écriture par empreintes avancées : banc pglite de rejeu d'abord ; correction seulement sur rouge prouvé, sous clé AUS si le comportement change. → B1.
+4. rechte_rt : le refus n'est plus muet (correction) ; relecture des droits au retour sous clé AUS ; aucun droit ne change, roles.js / AuthGate.jsx / gardes serveur intouchés (sinon transmis à M3). → B4.
