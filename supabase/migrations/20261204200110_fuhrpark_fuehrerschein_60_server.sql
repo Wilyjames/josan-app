@@ -19,7 +19,7 @@
 --    · state:fuhrpark / state:verwaltung illisibles → {lauf:"nicht_gelesen"} ; absents ou d'une autre forme →
 --      {lauf:"ohne_fuhrpark"} / {lauf:"ohne_verwaltung"} (n°266 : jamais sur une lecture tombée) ;
 --    · insert … on conflict do nothing (idempotent, jamais une résurrection) ; PLAFOND 500 ; dauer_ms.
---  ③ pg_cron « fuhrpark-fs-60 » '29 4,5 * * *' (06:29 Berlin).
+--  ③ pg_cron « fuhrpark-fs-60 » '27 4,5 * * *' (06:27 Berlin ; M10-A1 intégration 4 : était 29, minute %15 = 14 interdite).
 -- LE NAVIGATEUR (FuehrerscheinWaechter.jsx) : sous la MÊME clé ET l'horloge des gardiens en marche, il n'envoie plus
 --  le palier 60 et le garde dans son soll (il ne retire pas ce que le serveur pose). Clé AUS : hier, à l'octet.
 -- CE QU'ELLE NE FAIT PAS : aucun DELETE ; aucun droit nouveau ; _fz_fs_soll et fuhrpark_fristen_ticken intouchés ;
@@ -162,14 +162,14 @@ begin
     'gekappt', v_kappe, 'dauer_ms', round(extract(epoch from clock_timestamp() - v_t0) * 1000, 1));
 end $$;
 comment on function public.fuhrpark_fs60_ticken(timestamptz, boolean) is
-  'M10 lot T4a (04.12.2026) : le palier 60 jours du permis posé par le serveur sous fuhrpark:fuehrerschein_60_server_1204 (et fz02). AUS = rien lu, rien écrit. Idempotent, plafond 500, dauer_ms. Job pg_cron fuhrpark-fs-60, 06:29 Berlin.';
+  'M10 lot T4a (04.12.2026) : le palier 60 jours du permis posé par le serveur sous fuhrpark:fuehrerschein_60_server_1204 (et fz02). AUS = rien lu, rien écrit. Idempotent, plafond 500, dauer_ms. Job pg_cron fuhrpark-fs-60, 06:27 Berlin.';
 revoke execute on function public.fuhrpark_fs60_ticken(timestamptz, boolean) from public, anon, authenticated, service_role;
 
 -- ③ ---------------------------------------------------------------------------
 do $$
 begin
   if exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
-    perform cron.schedule('fuhrpark-fs-60', '29 4,5 * * *',
+    perform cron.schedule('fuhrpark-fs-60', '27 4,5 * * *',   -- M10-A1 intégration 4 : minute 27 (était 29 : 29 mod 15 = 14, interdite)
       $job$ select public.fuhrpark_fs60_ticken(now(), true) $job$);
   else
     raise notice 'pg_cron absent — job "fuhrpark-fs-60" à planifier au staging/prod.';
