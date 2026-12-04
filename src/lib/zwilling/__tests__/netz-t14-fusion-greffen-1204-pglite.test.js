@@ -33,6 +33,7 @@ const J = (x) => JSON.stringify(x);
 const CLE = "netz:paie_schritt_1204";
 const CLE3 = "netz:stufe3_vorschlag_1204";
 const GCLE = "netz:geld_stufe1_1204";
+const CLEK = "netz:kunde_stufe3_1204";
 const KCLE = "netz:kunde_stufe3_1204";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
@@ -261,6 +262,24 @@ describe("⑥ la proposition reprise : un passage du moteur au volume", () => {
     expect(r.zeilen).toEqual(["abwesenheit_ersatz#1|1", "fahrzeug_schaden#1|3"]);
     expect(r.lohn).toBe(0);
     await ohne(CLE); await ohne(CLE3);
+  }, 600_000);
+  it("⑥b (D10) toute la chaîne, les QUATRE clés du lot AN (T0, paie_schritt, stufe3_vorschlag, kunde_stufe3) : 200320 appelle les fonctions de 200310 sans erreur", async () => {
+    await schalter({ [CLE]: "an", [CLE3]: "an", [CLEK]: "an" });
+    const r = await imTx(async () => {
+      const p = await alsIn("chefin", "select public.netz_stufe3_vorschlag() r");
+      expect(typeof p, String(p)).toBe("object");
+      const stand = (await eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) s")).s;
+      const m = p.stufen && p.stufen.length ? await alsIn("chefin", "select public.netz_steuerung_simulation_melden('{}'::jsonb, $1::jsonb, $2, $3::jsonb) r",
+        [J(p.stufen), p.version, J({ verlauf_stand: stand, verlauf_tage: 28, banc: "T14F" })]) : null;
+      const u = m ? await alsIn("chefin", "select public.netz_stufe3_vorschlag_uebernehmen($1, 'Banc T14F', $2, $3) r", [p.stand, p.version, m.simulation_id]) : null;
+      const k = await eins("select public.netz_kunde_stufe3_tx() t, public.netz_kunde_stufe3_an() a");
+      return { p, u, k };
+    });
+    await ohne(CLE); await ohne(CLE3); await ohne(CLEK);
+    console.log(`[t14-fusion] ⑥b quatre clés : schalter ${J(r.p.schalter)} ; lignes ${(r.p.stufen || []).length} ; reprise ${J(r.u).slice(0, 100)}`);
+    expect(r.p.schalter).toEqual({ paie_schritt: true, geld_stufe1: true, kunde_stufe3: true });
+    expect(r.k).toEqual({ t: true, a: true });
+    if (r.u !== null) expect(typeof r.u, String(r.u)).toBe("object");
   }, 600_000);
 });
 
