@@ -128,3 +128,9 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 ## 04.12 — Berlin 7
 - liens ⑦ rouge (registre en retard après les trains) : régénéré 74dc210bcb sur m13/rouges-1204b ; liens 11/11 UTC et Berlin, liens-format 10/10.
 - Berlin 8 en cours sur 5a569445de.
+
+## 04.12 11:13Z — PAUSE des rouges, mission « format LN » (M3, cahier travail/M3/DESIGN-PROJEKTE-LN-1204.md @a1d1581adf)
+- Arrêt noté dans ROUGES-EN-COURS (Berlin 9 arrêtée ; 2 bancs de vitesse de Berlin 8 à rejouer seuls).
+- Périmètre M13 (cahier) : module LN, onglets Zu prüfen, Fehlend, Abrechnung, Woche, Archiv ; écran RE setzen / Rechnungen / Tankbelege. La barre d'onglets sombre reste à M9.
+- Ceci lève, pour ce périmètre seulement et sur ordre de M3, l'interdit initial « ne touche pas src/modules/ln/* ». Présentation seulement : aucun calcul, donnée, droit ni texte métier (sauf règle 8).
+- Branche m13/ln-format-1204 depuis origin/m3/train14-1204 @5a569445de.

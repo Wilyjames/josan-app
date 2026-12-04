@@ -3,6 +3,11 @@
 Partage du 04.12 (M3) : **M13** = rouges HORS zone protégée ; **M9** = zone protégée (src/legacy/App.jsx, src/modules/ln, Netz*, tagesbericht/components, lohn/paie) + wortlaut-459 + boutons S38.
 Branche : `m13/rouges-1203` (pas de PR, pas de force-push). Chaque rouge est rejoué SEUL sur la tête, en UTC ET en Europe/Berlin, avant d'être compté.
 
+## ⏸ EN PAUSE (04.12 11:13Z, ordre M3 : mission format LN)
+- Tranches Europe/Berlin : 1–8 faites, 9 ARRÊTÉE en cours (sur 74dc210bcb), 10–12 non lancées. Base m13/rouges-1204b @74dc210bcb.
+- Berlin 8 : ketten-einmal-vorher-pglite ③ (199,7 > 180,1) et rls-app-state-pglite (0,602 > 0,567) rouges en tranche ; leur rejeu seul a été ARRÊTÉ avant résultat — à rejouer seuls à la reprise (borne non touchée). verw-c-sondes : garde dist.
+- Reprise : rejouer ces deux bancs seuls, puis Berlin 9–12 sur la base posée du moment.
+
 ## TENUS PAR M13 (en cours)
 - Base : m13/rouges-1203 = train6 m3/train6-1204 @701a6532d5 (fusion rapide, 04.12).
 - Suite par tranches : UTC 11/12 en cours ; puis UTC 12, puis les 12 tranches Europe/Berlin.
