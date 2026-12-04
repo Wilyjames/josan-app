@@ -91,7 +91,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     // et l'étage franchi ne concerne plus personne. La source est chargée (le
     // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
     tor.lauf(sollSignatur(sig, soll), async () => {
-      if (ids60.size && server60SchalterAn(TUEV_60_SERVER_SCHALTER)) { const senden = await lotOhne60(reglerLot(lot), ids60, TUEV_60_SERVER_SCHALTER); if (senden.length) await notificationsRepository.sendeAlle(senden); } else if (lot.length) await notificationsRepository.sendeAlle(reglerLot(lot));   // M10 T4a : clé AUS → la ligne d'hier, aucune lecture de plus   // M40-T6AB lot T6a-bis : reglerLot = priorité réglée et texte du palier 1 (décision 62) ; clé AUS → le MÊME tableau
+      { const r = reglerLot(lot); if (r !== lot) lot.splice(0, lot.length, ...r); } if (ids60.size && server60SchalterAn(TUEV_60_SERVER_SCHALTER)) { const senden = await lotOhne60(lot, ids60, TUEV_60_SERVER_SCHALTER); if (senden.length) await notificationsRepository.sendeAlle(senden); } else if (lot.length) await notificationsRepository.sendeAlle(lot);   // M10 T4a : clé AUS → la ligne d'hier, aucune lecture de plus   // M40-T6AB lot T6a-bis : en tête de ligne, reglerLot = priorité réglée et texte du palier 1 (décision 62), recopiés dans le MÊME tableau ; clé AUS → rien ne bouge
       // BUGS-947 S137-3 — LE CACHE NE RETIENT QUE CE QUI EST PARTI. Les cles
       // etaient posees dans `gesendet` AVANT l envoi, et le `catch` ne faisait
       // qu avertir la console : un envoi echoue n etait donc plus jamais

@@ -127,7 +127,7 @@ const setze = async (key, v) => q("insert into public.app_state (key, value, ver
 const aktiv = () => q("select quelle_id, an, empfaenger_id, text, daten from public.notifications where typ = 'material_rueckgabe_faellig' and zurueckgezogen_am is null order by quelle_id, empfaenger_id");
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M, M196] });
+  db = await basisAufbauen({ ohne: [M, M196, "20261204202220_netz_material_rueckgabe_lage.sql"] });   // M40-T6AB (04.12) lot T6a-bis : 202220 exige 196300 (sa garde) — hors de ce monde qui rejoue 194100/196300 (hier : [M, M196])
   await setze("state:material", MAT);
   await setze("plan:index", WOCHEN.map((w) => w.monday));
   for (const w of WOCHEN) await setze("plan:week:" + w.monday, w);
