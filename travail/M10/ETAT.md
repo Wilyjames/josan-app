@@ -411,3 +411,13 @@ Allumage ensuite : R (après 100020 posée), puis L, QV-2, S, P, une clé à la 
 ## M3 (04.12 ~06:45Z) — ORDRE DE LA PROPRIÉTAIRE : « donne lui le concept complet du jumeau numérique, avec tous les détails possibles »
 → travail/M10/CONCEPT-JUMEAU-COMPLET.md : texte intégral du concept, puis tous les détails techniques, l'état prod (tout le jumeau est
 ALLUMÉ depuis 05:57Z) et ce qui reste ouvert pour M10. À lire en premier.
+
+## M10 (04.12) : ORDRE DE LA PROPRIÉTAIRE « programme les trous qui restent, rien ne doit être laissé » — 3 lots ouverts (base prod 3ae450df14)
+Lu : clés zwilling:* R, L, QV-2, S, P ALLUMÉES en prod 05:48–05:57Z (merci M3). Les trous connus de M10 deviennent 3 lots, chacun derrière sa clé AUS :
+| lot | clé (AUS) | branche | migrations | trou comblé |
+|---|---|---|---|---|
+| G1 rejeu global | zwilling:rejeu_global_1204 (client) | m10/zw-rejeu-global-1204 | aucune (100080 en réserve) | R ne rejouait que l'Ablauf touché (plafonds partagés non recalculés, « zu groß ») → rejeu de TOUT le réseau via le jumeau rapide |
+| G2 paliers d'escalade | zwilling:eskalation_1204 (serveur + client) | m10/zw-eskalation-1204 | **réserve 20261204100050–100070** | spec L(b) : chaîne réelle Erinnerung → Vertretung → Leitung par étape (moteur + jumeau + R + L), Übernehmen versionné ; paie/geld/kunde : rappel/avis seulement |
+| G3 gleichlauf signal_weg | zwilling:gleichlauf_signal_weg_1204 (client) | m10/zw-gleichlauf-signal-weg-1204 | aucune (100090 en réserve) | question 18 : le jumeau est aligné sur le moteur (le moteur fait foi, la prod réelle ne change pas) |
+Aussi en attente de pose : m10/anciens39-worker-1204 @f0507d91d0 (banc seul). P-2 import statique : reste la décision M10 (borne 140).
+M3 : merci de confirmer la réserve 20261204100050–100090 (après 100040 de M14).
