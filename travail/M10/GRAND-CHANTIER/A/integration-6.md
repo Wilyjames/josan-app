@@ -218,3 +218,29 @@ RESTE À FAIRE (dans l'ordre) :
 5. Intégration 5 finale (A1b) → merge (train17 déjà fusionnée ici).
 6. Décision 63 (lot T6a-bis, B2) et décisions 1–2 (greffe T1, B3) : non faites. Décision 60 (T15) : non faite (fiche T15).
 7. Passage complet UTC + Berlin sur la tête finale, build 140, eslint (fichiers changés : 0), manifeste.
+
+---
+# A16c (M10-A16c) — reprise d'A16b, 04.12 dès ≈20:55Z — rapport tenu au fil de l'eau
+Branche `m10/a-integration-6-1204`, reprise @926485b8d1, worktree /home/user/wt/integration-6. Commits auteur `M10-A16c <m10@bus>`.
+Journaux A16c : /tmp/claude-0/s/978880248723/scratchpad/a16c/logs/ (runner a16c/r.sh = celui d'A16b, journaux à part ; légers
+a16c/leicht.sh, en direct, par lots de 50). Instantané du passage léger : /home/user/wt/i6c-p1 (détaché, à retirer après).
+
+## B10. Bancs en file à l'arrêt d'A16b — lus
+- t16 (926485b8d1) : 45/46 UTC et Berlin ; seul rouge t12-etat-cible « couvre exactement » (T17, l.97 de 201320 : corrigé chez A13
+  @2d8f4f00ef « deux lectures read_from séparées », à refusionner).
+- audit UTC (926485b8d1, après train17) : **audit-schirm-rendu 100 % vert (⑨ compris : TrackerRegister vert sur train17, décision 98 —
+  question M3 n° 26 réglée)** ; styles.test.js ① rouge = les 14 classes tb-schritt* de SchrittSteuerung.jsx (WIP T8, décision 81).
+  707/708.
+- build2 (926485b8d1) : 140 assets. lernen-komplett ⑦ --seul : 20/20 ×2. echt3 UTC 38/38.
+- chromium (10706ec03a) : netz-echt-text-1202 / netz-echt-alles-text-1202 ne se construisent pas (import `?worker&inline` de T8 WIP)
+  → corrigé chez A9 @3925dc7f30 (rejeuRechner chargé au clic), à refusionner.
+- Ménage : i6-l4, i6-l6 encore présents (bancs d'A16 dedans) ; le script d'A16b les retire à leur fin.
+
+## B11. Commits A16c
+| SHA | objet |
+|---|---|
+| eff9abe0ff | refusion de T12 m10/a-t12-1204 @4e5bf215a0 (M40-V16, décision 95 : libellés à la source, plus d'id translittéré ; AUS intact) — sans conflit. Légers T12 (kette-fusion + schrift) 15/15 UTC et Berlin ; décision 39 (a16-kette-fusion-t2) 3/3 ×2 ; Chromium kette-fusion 2/2 UTC et Berlin. |
+| 6d247c1671 | fiche T6a (docs/schalter/zwilling-signal-regler-1204.md) : décisions 63/99 (clé zwilling:signal_regler_1204 NON allumée avant T6a-bis) et 62. Décision 63 NON posée. |
+| 974bb13f1b | fusion de l'intégration 5 @e3fc606171 (sa fusion de train17, déjà ici) : arbre inchangé, filiation seulement. |
+Générateur 201950 vérifié : reproduit le fichier posé à l'octet (scratchpad a16c/gen/out0.sql) ; essai à blanc sur le 200800 de T6b
+@e435bae3a0 : ausfuehren = 200800 + 1 ligne T17 (18 « -- lot t6b » + T17) — en-têtes prêts (a16c/gen/kopf*.sql).

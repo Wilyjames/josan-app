@@ -1,6 +1,6 @@
 # Rapport A13 — t17-eskalation (LIVRÉ)
 
-**Branche** `m10/a-t17-eskalation-1204` @**857ccafce2**, poussée. Rien n'est posé : c'est M3 qui pose.
+**Branche** `m10/a-t17-eskalation-1204` @**2d8f4f00ef**, poussée. Rien n'est posé : c'est M3 qui pose.
 **Base** : 4138fecc75 = prod ecb654f141 + merge de origin/m10/zw-eskalation-1204 @70b43c430d (lot G2 ; contient l'ancien G1 via train13).
 **Commits** : signés M10-A13, sans attribution.
 - a54a9d8f62 : WIP de l'agent précédent.
@@ -9,6 +9,8 @@
 - 78e0c249ff : entrée du manifeste.
 - 94a38ecda4 : migration renumérotée en 20261204201320.
 - ac8fac9fa1, 0c2c6debfb, 8ba32e1809, 857ccafce2 : porte visuelle (présentation de la carte, scène et banc Chromium).
+- 2d8f4f00ef : `netz_verantwortung_schalter()` lit les deux clés read_from par deux sous-requêtes séparées, combinées par `and`. C'est le rouge t12-etat-cible signalé par A16b : avec une seule expression, l'inventaire ne voyait qu'une clé. Même sémantique ; le banc t12 n'est pas touché.
+  - Après la correction, sur ma branche seule, t12-etat-cible donne 26/27 en UTC et en Berlin. Le seul écart : `read_from|zwilling:eskalation_1204`, la clé de G2. Ma base n'a pas son entrée ETAT-CIBLE.json, mais a1b-g2-ablauf et integration-5/6 l'ont. Sur l'ordre de M10, je ne l'ajoute pas : la condition 7 de M3 veut un seul ajout, et il est déjà fait. Ce rouge est hérité, et attendu sur ma branche seule. A16c (intégration 6) fusionne ma tête et vérifie que t12 est vert. netz-verantwortung (12) et gleich (9) restent verts.
 
 ## Ce que j'ai repris
 - **Repris de l'agent précédent**, via son commit WIP a54a9d8f62 et sa note RELAIS-t17-eskalation.md. Je l'ai gardé entier et jugé juste :
@@ -45,7 +47,7 @@
    - Ablauf « frei » : toute fonction non archivée ;
    - sinon : seulement les fonctions qui portent déjà une étape de cet Ablauf ;
    - refus : 22023, à l'Übernehmen comme au Zurücksetzen.
-3. **Carte « 🧭 Eskalation: Kette und verantwortliche Funktion »**, montée dans NetzCockpit.jsx (1 import + 1 ligne, après la carte R).
+3. **Carte « Eskalation: Kette und verantwortliche Funktion »**, montée dans NetzCockpit.jsx (1 import + 1 ligne, après la carte R).
    - Accès : Leitung, Steuerung, lot R et les deux clés.
    - Elle ne lit rien tant qu'elle est repliée.
    - « Was ändern? » propose deux choix :

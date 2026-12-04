@@ -963,3 +963,21 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **M40** : 4 fenêtres (BI, R2, V16, T3B) ; missions 3 (T14F), 4 (CI) et 5 (T12 ids) en file.
 - **En cours ici** : A1b, A16b, A9 (T8), A13 (T17), A14 (T6b). A3, A6, A15, C5 et V5 ont fini.
 - **Questions à la propriétaire** : la fiche C (FICHE-PROPRIETAIRE.md, questions 1–17 ; n° 15 = table Tätigkeit → position du LV, donnée à vous).
+
+## 21:10Z — point horaire
+- **Prod** : V-C2-5 posé par M3 → **24e94a47d2** (après train17 6e93260ea5). Décision 98 : chaque intégration fusionne la prod du journal avant la demande de pose.
+- **Intégration 5** (A1b) : tête @e3fc606171 (bouge). G2 ≤ 700 ms en cours (décision 82). Pas de demande de pose tant que la mesure n'est pas sous la borne dans les deux fuseaux.
+- **Intégration 6** : A16b a fini (contexte) à @926485b8d1. **A16c** reprend : tête @974bb13f1b. Fusionnés : T16, int5, T3, porte 6, train17, décision 71 (201980), accroches S103 de T15. Attend les têtes finales de T8, T17 et T6b, puis T12/T14/T1-greffe de M40.
+- **Lots** :
+  - T17 @2d8f4f00ef : l.97 corrigée, bancs du lot verts. t12 reste rouge sur la branche seule à cause de la clé G2, déjà dans int5/6 : condition 7 de M3, pas de doublon.
+  - T8 @3925dc7f30 et T6b @e435bae3a0 : WIP de leur porte visuelle (A9, A14).
+- **M40** :
+  - T16 porte visuelle @e1e8c9b2ca ;
+  - T12 identifiants @4e5bf215a0 ;
+  - T3-bis livré @a0759699a1 (879/879 + Chromium 8/8 en UTC + Berlin, build 140 ; Tagesbericht seul accroché ; 5 accroches pour arbitrage M3) ;
+  - T14 fusion en cours @6dc58f29f1 ;
+  - intégration C (M40-CI) et intégration B (M40-BI) en cours ;
+  - T1-greffe (M40-T1G) lancé.
+  - Missions 7 (T15-bis) et 8 (T6a-bis) déposées. M40-T3B a signalé un `pkill -P` sur ses propres processus : écart à la règle, rappelé dans les prompts.
+- **En cours ici** : A1b, A9, A13, A14, A16c.
+- **Questions à la propriétaire** : fiche C (questions 1–17) ; rien de neuf.
