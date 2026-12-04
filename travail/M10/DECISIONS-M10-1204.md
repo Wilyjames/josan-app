@@ -49,3 +49,10 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 35. Factures Offenbach : par state:rechnreg, bestätigt avec date (processus existant). La case « Nachtrag-Modell » : cochée par la Leitung seule.
 36. D2–D6 sont dans les fichiers de M11 : C5 prépare des corrections minimales sur sa branche, vérifiées par git merge-tree contre M11, listées pour l'arbitrage de M3 au GO (règle POSE-DEUX-COMPTES §4).
 37. Saisie des Bestell-Nr. 010–012 et des budgets : donnée de prod → M3 / Leitung.
+
+## T12 fusion modèle ↔ chaîne (A11, m10/a-t12-1204 @fc01fd03f8 ; rapport A/t12.md §8)
+38. Cloche de départ et départ de la chaîne = un seul fait (principe « une seule sonnerie »).
+39. serverKetten passé à fusionBauen quand T2 est AN : oui, par A1 à l'intégration.
+40. Lot « T12-bis » APRÈS l'intégration 5, clé AUS : état d'une étape de chaîne = fait serveur (schritt_ende pour les 11 étapes fusionnées) ; l'étape du dossier se ferme quand l'étape de chaîne se termine ; geste Leitung « als erledigt eintragen », versionné et annulable.
+41. Libellés décidés et lisibles pour les chaînes (ex. « TÜV-Erneuerung »), liste dans la fiche : dans T12-bis.
+42. Chaîne abwesenheit partie d'une Glocke affichée « läuft ohne Kette » : acceptable pour cette pose.
