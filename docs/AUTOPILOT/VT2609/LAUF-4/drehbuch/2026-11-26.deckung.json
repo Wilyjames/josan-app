@@ -1432,6 +1432,34 @@
    "text": "LN-Management ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-lnb-projekte#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T15:20",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/projekte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "ansicht:projekte"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Projekte & Nachträge » et en consulte le contenu, en lecture seule (décision propriétaire 04.12.2026, « oui c est neccessaire »)."
+  },
+  {
    "id": "2026-11-26|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-protokollanlegen#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T15:36",

@@ -17997,6 +17997,16 @@
      "verweigert": []
     },
     {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-lnb-projekte#deckung"
+     ],
+     "verweigert": []
+    },
+    {
      "view": "abweichungen",
      "label": "Abweichungen & Maßnahmen",
      "gruppe": "QUALITÄT",
