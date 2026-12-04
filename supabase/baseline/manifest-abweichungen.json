@@ -2908,6 +2908,21 @@
     "20261204001200": [
       "funktion:ln_mail_dienst_ok(p_schluessel text)",
       "koerper:ln_mail_dienst_ok(p_schluessel text)"
+    ],
+    "20261204200400": [
+      "funktion:netz_schritt_ende_an()",
+      "funktion:netz_schritt_ende_kennung(p_text text)",
+      "funktion:netz_schritt_ende_ketten(p_ketten jsonb)",
+      "funktion:netz_schritt_ende_meldungen()",
+      "funktion:netz_schritt_ende_objekt(p_anlass text, p_signal text)",
+      "koerper:netz_motor_dossiers()",
+      "koerper:netz_motor_ticken()",
+      "koerper:netz_schritt_ende_an()",
+      "koerper:netz_schritt_ende_kennung(p_text text)",
+      "koerper:netz_schritt_ende_ketten(p_ketten jsonb)",
+      "koerper:netz_schritt_ende_meldungen()",
+      "koerper:netz_schritt_ende_objekt(p_anlass text, p_signal text)",
+      "koerper:tagesbericht_netz_lage(p_bis timestamp with time zone)"
     ]
   },
   "jamais": {
