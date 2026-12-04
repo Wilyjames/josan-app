@@ -15,7 +15,7 @@ import { LN_STATUS_META, lnRecAkzeptiert } from "../logic.js";
 import { klaerungRepository, klaerungenFuer } from "../klaerung.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { lnArtSetzen } from "../managementRepository.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 
 /** la carte d'un Baustellen-Tag (EintragCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function eintragKarte(e, ctx) {
@@ -37,22 +37,22 @@ export function eintragKarte(e, ctx) {
           ↳ {tt("Aus der Benachrichtigung geöffnet")}</div>}
         <div className="ln-card-h">
           <span className="ln-card-tag">{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
-          <b className="ln-card-t">🛠 {e.title}</b>
-          <span className={"wchip " + chip}>{meta.ic} {tt(meta.label)}</span>
+          <b className="ln-card-t"><LnIkon name="baustelle" />{e.title}</b>
+          <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={e.quelle} />
           <span className="grow" />
           {e.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
           {e.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
         </div>
         <div className="ln-card-g">
-          {e.uhrzeit}{e.kunde ? ` · ${e.kunde}` : ""}{e.anr ? ` · ${e.anr}` : ""}
+          {e.uhrzeit}{e.kunde && e.kunde !== e.title ? ` · ${e.kunde}` : ""}{e.anr ? ` · ${e.anr}` : ""}
           {e.statusLabel ? ` · ${e.statusLabel}` : ""}
         </div>
 
         {/* Sakra + contact */}
         <div className="ln-card-z">
           {e.sakra
-            ? <span className="ln-sakra">⭐ {e.sakra}<ContactActions name={e.sakra} tel={e.sakraTel} mail={e.sakraMail} /></span>
+            ? <span className="ln-sakra"><LnIkon name="person" />{e.sakra}<ContactActions name={e.sakra} tel={e.sakraTel} mail={e.sakraMail} /></span>
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {e.team.join(", ") || "—"}</span>}
         </div>
 
@@ -60,7 +60,7 @@ export function eintragKarte(e, ctx) {
             « Kontakt bei fehlendem LN ») */}
         {e.ap && (e.ap.name || e.ap.tel || e.ap.mail) &&
           <div className="ln-card-z ln-ap">
-            👤 {tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
+            <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
             <ContactActions name={e.ap.name} tel={e.ap.tel} mail={e.ap.mail} />
             {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
@@ -80,7 +80,7 @@ export function eintragKarte(e, ctx) {
           <div className="ln-card-z">
             {dateienVon(e).map((d, di) =>
               <button key={d.fileId || di} className="linkbtn" data-anker="lnb-ouvrir-avant-decider" data-id={d.fileId || e.key} onClick={() => oeffnen(e, d)}>
-                {geoeffnet.current.has(d.fileId) ? "✓" : "📎"} {d.fname || tt("Nachweis ansehen")}</button>)}
+                {geoeffnet.current.has(d.fileId) ? "✓ " : <LnIkon name="anhang" />}{d.fname || tt("Nachweis ansehen")}</button>)}
             {mussOeffnen(e) && <span className="fns" style={{ color: lesbar(C.amber) }}>
               · {dateienVon(e).length > 1
                 ? `${ungelesen(e).length}/${dateienVon(e).length} ${tt("noch ungelesen")}`
@@ -100,7 +100,7 @@ export function eintragKarte(e, ctx) {
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
               onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>}
             {zeigLn && <button className="linkbtn" data-anker="lnb-box-neu-zuordnen" data-id={e.key} onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>}
-            {zeigDateien && <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)} data-anker="ln.ln-management.datei-loeschen" data-ln-management-key={e.key}>🗑 {tt("Datei löschen")}</button>}
+            {zeigDateien && <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)} data-anker="ln.ln-management.datei-loeschen" data-ln-management-key={e.key}><LnIkon name="loeschen" />{tt("Datei löschen")}</button>}
           </>}
           {e.needsLn && e.lnStatus !== "eingereicht" && <>
             {/* n°197 : meme trou ici — sans destinataire, le panneau s ouvre
@@ -108,11 +108,11 @@ export function eintragKarte(e, ctx) {
             {zeigLn && <button className="btn-mini" disabled={!zz.ziele.length}
               title={zz.ziele.length ? empfLabel : tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}
               data-anker="lnb-sakra-anschreiben" data-id={e.key}
-              onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>}
+              onClick={() => schreibenStart(e)}><LnIkon name={zz.anTeam ? "team" : "mail"} />{zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>}
             {!zz.ziele.length &&
               <span className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
-            {zeigLn && <button className="linkbtn" style={{ color: "var(--st-ok)" }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>}
+            {zeigLn && <button className="linkbtn" style={{ color: "var(--st-ok)" }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}><LnIkon name="telefon" />{tt("per WhatsApp erhalten ✓")}</button>}
           </>}
           {/* ============================================================
               04.09.2026 — UN LN ACCEPTÉ REDEVIENT EXAMINABLE.
@@ -142,7 +142,7 @@ export function eintragKarte(e, ctx) {
               (managementRepository.js), le bouton ne s'offre pas ailleurs. */}
           {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && entkZiel !== e.key && !!e.rec && e.rec.st === "geprueft" &&
             <button className="linkbtn" onClick={() => { setEntkZiel(e.key); setEntkGrund(""); }}>
-              ⛓ {tt("Baustelle entfallen — entkoppeln")}</button>}
+              <LnIkon name="kette" />{tt("Baustelle entfallen — entkoppeln")}</button>}
           {e.needsRe && darfLnSchreiben &&
             <button className="linkbtn" style={{ color: "var(--st-ok)" }} disabled={!!reZuText(e)} title={reZuText(e) || undefined} onClick={() => mgmt.reSetzen(e, true, drole || null,
               (data && data.stammdaten && data.stammdaten.schreibrechte) || null)}>€ {tt("RE setzen ✓")}</button>}
@@ -156,7 +156,7 @@ export function eintragKarte(e, ctx) {
               // question de la Schicht B — la photo du MAUVAIS Nachweis
               // comme pièce d'un écart.
               setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); setKlaerDateien([]);
-            }}>❓ {tt("Einsatzleitung fragen")}</button>{lnPapierAn && (() => { const art = lnArtWirksam({ karte: lnArtKarte, tag: week.tag, bi: e.bi, nachweis: ((week.blocks || [])[e.bi] || {}).nachweis }); return <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }} data-anker="ln.schicht.ln-art"><JosanWahl className="inp" aria-label={tt("LN für diese Schicht")} data-anker="ln.schicht.ln-art.wahl" value={art} onChange={async (ev) => { try { const r = await lnArtSetzen({ tag: week.tag, bi: e.bi, art: ev.target.value, akteur, rolle: drole || null }); setLnArtKarte(lnArtKarteAus(r.ln)); toast && toast(ev.target.value === LN_ART.PAPIER ? tt("LN: Papier — die App bereitet für diese Schicht keinen LN mehr vor") : tt("LN: Vorbereitet — die App bereitet den LN vor")); } catch (err) { toast && toast(tt(err.message), "err"); } }}><option value={LN_ART.VORBEREITET}>{tt("LN: Vorbereitet")}</option><option value={LN_ART.PAPIER}>{tt("LN: Papier")}</option></JosanWahl><button type="button" className="btn btn-sm" data-anker="ln.schicht.ln-hochladen" onClick={() => lnUploadStart({ bi: e.bi, d: e.d, key: e.key, title: e.title, zaehlendTage: [e.d], aktiveTage: [e.d], von: e.dd, bis: e.dd, tage: [{ anr: e.anr || "" }] })}>📎 {tt("LN hochladen")}</button></span>; })()}{/* HOTFIX LN-PAPIER 12.11 (AN, lnb/master/chefin) : choisir le LN de CE Schicht ; déposer le papier reçu (photo ou PDF) sur CE Schicht → « liegt vor » */}
+            }}><LnIkon name="frage" />{tt("Einsatzleitung fragen")}</button>{lnPapierAn && (() => { const art = lnArtWirksam({ karte: lnArtKarte, tag: week.tag, bi: e.bi, nachweis: ((week.blocks || [])[e.bi] || {}).nachweis }); return <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }} data-anker="ln.schicht.ln-art"><JosanWahl className="inp" aria-label={tt("LN für diese Schicht")} data-anker="ln.schicht.ln-art.wahl" value={art} onChange={async (ev) => { try { const r = await lnArtSetzen({ tag: week.tag, bi: e.bi, art: ev.target.value, akteur, rolle: drole || null }); setLnArtKarte(lnArtKarteAus(r.ln)); toast && toast(ev.target.value === LN_ART.PAPIER ? tt("LN: Papier — die App bereitet für diese Schicht keinen LN mehr vor") : tt("LN: Vorbereitet — die App bereitet den LN vor")); } catch (err) { toast && toast(tt(err.message), "err"); } }}><option value={LN_ART.VORBEREITET}>{tt("LN: Vorbereitet")}</option><option value={LN_ART.PAPIER}>{tt("LN: Papier")}</option></JosanWahl><button type="button" className="btn btn-sm" data-anker="ln.schicht.ln-hochladen" onClick={() => lnUploadStart({ bi: e.bi, d: e.d, key: e.key, title: e.title, zaehlendTage: [e.d], aktiveTage: [e.d], von: e.dd, bis: e.dd, tage: [{ anr: e.anr || "" }] })}><LnIkon name="anhang" />{tt("LN hochladen")}</button></span>; })()}{/* HOTFIX LN-PAPIER 12.11 (AN, lnb/master/chefin) : choisir le LN de CE Schicht ; déposer le papier reçu (photo ou PDF) sur CE Schicht → « liegt vor » */}
         </div>
 
         {/* Panneau : reprendre l'acceptation — motif obligatoire, comme partout */}
@@ -180,7 +180,7 @@ export function eintragKarte(e, ctx) {
         {/* Panneau : découpler (S77) — motif obligatoire, comme partout */}
         {entkZiel === e.key &&
           <div className="ln-panel">
-            <div className="ln-panel-t">⛓ {tt("Baustelle entfallen — entkoppeln")}</div>
+            <div className="ln-panel-t"><LnIkon name="kette" />{tt("Baustelle entfallen — entkoppeln")}</div>
             <div className="fns">{tt("Der Nachweis bleibt gültig und behält seinen Prüfer. Der Haken fällt, damit der Plan keinen Tag mehr abdeckt, den es nicht gibt.")}</div>
             <input className="inp" value={entkGrund} placeholder={tt("Grund (Pflicht)")}
               onChange={(ev) => setEntkGrund(ev.target.value)} />
@@ -239,8 +239,8 @@ export function eintragKarte(e, ctx) {
           return (<div className="ln-panel">
             {faeden.map((k) => (
               <div key={k.id} className="fns" style={{ marginBottom: 6 }}>
-                <div><b>❓ {k.von}:</b> {k.frage}</div>
-                {k.antwort && <div><b>💬 {k.antwortVon}:</b> {k.antwort}</div>}
+                <div><b><LnIkon name="frage" />{k.von}:</b> {k.frage}</div>
+                {k.antwort && <div><b><LnIkon name="chat" />{k.antwortVon}:</b> {k.antwort}</div>}
                 {k.entscheidung && <div><b>✓ {k.entschiedenVon}:</b> {k.entscheidung}</div>}
                 {/* 04.09.2026 — LE BOUTON QUI NE COÛTAIT AUCUNE PORTE (audit
                     ENTSCHEIDUNGEN §2) : `klaerungRepository.abschliessen` n'a
@@ -281,7 +281,7 @@ export function eintragKarte(e, ctx) {
                   placeholder={tt("Frage an die Einsatzleitung — z. B. „Laut LN 5 Mann, geplant 4 — wer war der Fünfte?“")}
                   value={klaerTxt} onChange={(ev) => setKlaerTxt(ev.target.value)} />
                 <button className="btn-mini" onClick={() => setKlaerDcOffen(true)}>
-                  📎 {tt("Datei anhängen")}{klaerDateien.length ? ` (${klaerDateien.length})` : ""}</button>
+                  <LnIkon name="anhang" />{tt("Datei anhängen")}{klaerDateien.length ? ` (${klaerDateien.length})` : ""}</button>
                 <button className="btn-mini" onClick={async () => {
                   try {
                     await klaerungRepository.fragen({ ref: { weekTag: week.tag, bi: e.bi, tag: e.d },
@@ -299,7 +299,7 @@ export function eintragKarte(e, ctx) {
         {/* Panneau : Sakra anschreiben */}
         {schreibZiel === e.key &&
           <div className="ln-panel">
-            <div className="ln-panel-t">📨 {tt("Nachricht")} {empfLabel}</div>
+            <div className="ln-panel-t"><LnIkon name="senden" />{tt("Nachricht")} {empfLabel}</div>
             <textarea className="inp" rows={2} placeholder={tt("Standard: „LN fehlt — bitte hochladen.“ · oder eigenen Text")}
               value={schreibTxt} onChange={(ev) => setSchreibTxt(ev.target.value)} />
             <div className="rowbtns">

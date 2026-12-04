@@ -15,7 +15,7 @@ import { anrDerBoxen, boxenImZeitraum, boxenNachAnr, sakraZiele } from "../manag
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { lnEinreichungen } from "../lnTafelStand.js";
 import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 
 /** la carte d'une Baustellenbox, Leistungszeitraum (BoxCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function boxKarte(box, ctx) {
@@ -50,9 +50,9 @@ export function boxKarte(box, ctx) {
     return (
       <div key={box.key} data-such-key={"box:" + box.key} className="ln-card">
         <div className="ln-card-h">
-          <span className="ln-card-tag">🗓 {zr}{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
-          <b className="ln-card-t">🛠 {box.title}</b>
-          <span className={"wchip " + chip}>{meta.ic} {tt(meta.label)}</span>
+          <span className="ln-card-tag"><LnIkon name="kalender" />{zr}{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
+          <b className="ln-card-t"><LnIkon name="baustelle" />{box.title}</b>
+          <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={box.quelle} />
           <span className="grow" />
           {box.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
@@ -60,23 +60,23 @@ export function boxKarte(box, ctx) {
           {box.bestaetigt && box.zuordnungTyp === "manuell" && <span className="wchip blue">{tt("manuell")}</span>}
         </div>
         <div className="ln-card-g">
-          {box.uhrzeit}{box.kunde ? ` · ${box.kunde}` : ""}{box.anr ? ` · ${box.anr}` : ""}
+          {box.uhrzeit}{box.kunde && box.kunde !== box.title ? ` · ${box.kunde}` : ""}{box.anr ? ` · ${box.anr}` : ""}
         </div>
 
         <div className="ln-card-z">
           {box.sakra
-            ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions name={box.sakra} tel={box.sakraTel} mail={box.sakraMail} /></span>
+            ? <span className="ln-sakra"><LnIkon name="person" />{box.sakra}<ContactActions name={box.sakra} tel={box.sakraTel} mail={box.sakraMail} /></span>
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {bz.ziele.join(", ") || "—"}</span>}
         </div>
         {box.ap && (box.ap.name || box.ap.tel || box.ap.mail) &&
           <div className="ln-card-z ln-ap">
-            👤 {tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
+            <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
             <ContactActions name={box.ap.name} tel={box.ap.tel} mail={box.ap.mail} />
             {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Statut par jour du Zeitraum */}
-        <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <div className="ln-card-z ln-card-tage" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {tageOpts.map((d) => {
             const t = (box.tage || []).find((x) => x.d === d) || {};
             return <span key={d} className={"wchip " + ((t.planX || (lnVorbereitetNurAufWunsch() && t.lnStatus === "akzeptiert")) ? "green" : "amber")}>
@@ -95,18 +95,18 @@ export function boxKarte(box, ctx) {
             restent que là où aucun document n'existe (`box.needsLn`). */}
         {box.dokument &&
           <div className="ln-panel" style={{ borderColor: C.prim }} data-anker="ln.kasten.abgeleitet">
-            <div className="ln-panel-t">✍ {tt("Leistungsnachweis abgeleitet")} · {tt("Version")} {box.dokument.version} · {tt((LN_STATUS_META[box.lnStatus] || {}).label || "")}</div>
+            <div className="ln-panel-t"><LnIkon name="stift" />{tt("Leistungsnachweis abgeleitet")} · {tt("Version")} {box.dokument.version} · {tt((LN_STATUS_META[box.lnStatus] || {}).label || "")}</div>
             {box.dokument.offen > 0 &&
               <div className="fns">{tt("Noch zu ergänzen")}: {box.dokument.offen}</div>}
             <div className="rowbtns no-print">
               <button className="btn-mini" data-anker="ln.kasten.abgeleitet-oeffnen"
                 onClick={() => { const r = phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: box.dokument.id }); if (r && r.refus && toast) toast(tt(r.refus.text)); }}>
-                📄 {tt("Dokument öffnen")}</button>
+                <LnIkon name="dokument" />{tt("Dokument öffnen")}</button>
             </div>
           </div>}
         {box.needsLn && !boxHatUpload(box) &&
           <div className="ln-panel">
-            <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
+            <div className="ln-panel-t"><LnIkon name="uhr" />{tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
             <div className="fns" data-anker="lnb-box-warte-text">{(box.tage || []).some((t) => lnRecAkzeptiert((lnState || {})[t.key])) ? `${tt("Für einen Teil der Tage liegt schon ein geprüfter LN vor")} (${(box.tage || []).filter((t) => lnRecAkzeptiert((lnState || {})[t.key])).length} ${tt("Tage")}) — ${tt("ein neuer Upload ersetzt ihn erst nach Rückfrage.")}` : tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>{/* REV-LN 1111 · P092-3 ③ : la box ne dit plus « Kein LN hochgeladen » quand un jour porte déjà un LN geprüft */}
             {bNiemand &&
               <div className="fns" style={{ color: lesbar(C.red), fontWeight: 700 }}>
@@ -116,7 +116,7 @@ export function boxKarte(box, ctx) {
                 title={bNiemand ? tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.") : bEmpf}
                 onClick={() => mgmt.sakraAnschreiben(box, undefined, drole || null,
                   (data && data.stammdaten && data.stammdaten.schreibrechte) || null).catch((err) => toast && toast(err.message, "err"))}>
-                {bz.anTeam ? `📨 ${tt("Team anschreiben")}` : `⭐ ${tt("Sakra anschreiben")}`}</button>}
+                <LnIkon name={bz.anTeam ? "team" : "mail"} />{bz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>}
               {/* La réclamation formelle vivait dans la SEULE branche « un LN a
                   déjà été déposé » — elle manquait donc exactement là où elle
                   sert : le Sakra n'a rien rendu. La fiche ne lui connaît aucune
@@ -125,8 +125,8 @@ export function boxKarte(box, ctx) {
                   dans un fil ; l'Anfrage, elle, se relance, se voit dans les
                   Anträge du Mitarbeiter, et se referme seule au dépôt. */}
               <button className="btn-mini" data-anker="lnb-ln-anfordern" data-id={box.key} onClick={() => mgmt.lnAnfordern(box)}>
-                📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
-              {zeigDateien && <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>}
+                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+              {zeigDateien && <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
             </div>
           </div>}
         {/* M9 (03.12) LN-STRUKTUR C-2 — sous AN de ln:struktur_1203, dans « Fehlend » seulement (`kompakt`) : le même encart, rangé.
@@ -136,24 +136,24 @@ export function boxKarte(box, ctx) {
         {box.needsLn && boxHatUpload(box) && kompakt &&
           <div className="ln-panel ln-struktur-vorschlag" style={{ borderColor: C.prim }} data-anker="ln.struktur.vorschlag" data-id={box.key}>
             <div className="ln-struktur-vorschlag-z">
-              <span className="ln-panel-t">🗓 {tt("Vorschlag")}: <b>{zr}</b>{!einTag ? ` (${box.anzahlTage} ${tt("Tage")})` : ""}</span>
+              <span className="ln-panel-t"><LnIkon name="kalender" />{tt("Vorschlag")}: <b>{zr}</b>{!einTag ? ` (${box.anzahlTage} ${tt("Tage")})` : ""}</span>
               {zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
                 disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
-                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `⏳ ${tt("Wird bestätigt …")}` : `✓ ${tt("Akzeptieren")}`}</button>}
+                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `${tt("Wird bestätigt …")}` : `✓ ${tt("Akzeptieren")}`}</button>}
             </div>
-            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}>🔒 {tt(boxZuGrund(box))}</div>}
+            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}><LnIkon name="schloss" />{tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print ln-struktur-weiter">
               <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
-                📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
-              {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>}
+                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+              {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
               <details className="ln-struktur-zuordnen" data-anker="ln.struktur.zuordnen">
                 <summary className="btn-mini">{tt("Zuordnen …")}</summary>
                 <div className="rowbtns">
-                  {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>}
-                  {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>}
-                  {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>}
+                  {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name="kalender" />{tt("Manuell zuordnen")}</button>}
+                  {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name="kalender" />{tt("Zeitraum auf alle Baustellen")}</button>}
+                  {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}><LnIkon name="schluessel" />{tt("Nach A-Nummer")}</button>}
                   <button className="btn-mini" onClick={() => setDcBox(box)}>
-                    🗄 {tt("Aus Datencenter zuordnen")}</button>
+                    <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>
                 </div>
               </details>
               <details className="ln-struktur-info-zu" data-anker="ln.struktur.vorschlag-info">
@@ -164,26 +164,26 @@ export function boxKarte(box, ctx) {
           </div>}
         {box.needsLn && boxHatUpload(box) && !kompakt &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
-            <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
+            <div className="ln-panel-t"><LnIkon name="kalender" />{tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
-            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}>🔒 {tt(boxZuGrund(box))}</div>}
+            {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}><LnIkon name="schloss" />{tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print">
               {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
                   la porte peut jeter avant lui — sans ce `.catch`, le rejet
                   partait en `unhandledrejection`. */}
               {zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
                 disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
-                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `⏳ ${tt("Wird bestätigt …")}` : `✓ ${tt("Vorschlag akzeptieren")}`}</button>}
-              {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>}
-              {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>}
-              {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>}
-              {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>}
+                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `${tt("Wird bestätigt …")}` : `✓ ${tt("Vorschlag akzeptieren")}`}</button>}
+              {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name="kalender" />{tt("Manuell zuordnen")}</button>}
+              {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name="kalender" />{tt("Zeitraum auf alle Baustellen")}</button>}
+              {zeigLn && <button className="btn-mini" onClick={() => anrStart(box)}><LnIkon name="schluessel" />{tt("Nach A-Nummer")}</button>}
+              {zeigDateien && <button className="linkbtn" onClick={() => lnUploadStart(box)}><LnIkon name="eingang" />{tt("LN selbst hochladen")}</button>}
               {/* Wortlaut 24.07 (14) : depuis la BOX, trois voies —
                   réclamer · piocher dans le Datencenter · déposer soi-même. */}
               <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
-                📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+                <LnIkon name="senden" />{offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
               <button className="btn-mini" onClick={() => setDcBox(box)}>
-                🗄 {tt("Aus Datencenter zuordnen")}</button>
+                <LnIkon name="archiv" />{tt("Aus Datencenter zuordnen")}</button>
             </div>
           </div>}
 
@@ -194,12 +194,12 @@ export function boxKarte(box, ctx) {
             const covered = anrVal ? boxenNachAnr(boxen, anrVal, anrImZeitraum ? anrVon : null, anrImZeitraum ? anrBis : null) : [];
             return (
               <div className="ln-panel" data-panel-id={box.key} style={{ borderColor: C.prim }}>
-                <div className="ln-panel-t">🔑 {tt("LN nach A-Nummer zuordnen")}</div>
+                <div className="ln-panel-t"><LnIkon name="schluessel" />{tt("LN nach A-Nummer zuordnen")}</div>
                 <div className="fns">{tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellenboxen mit dieser Auftragsnummer erhalten den LN.")}</div>
                 {liste.length
                   ? <JosanWahl className="inp" value={anrVal} onChange={(ev) => setAnrVal(ev.target.value)}>
                       <option value="">{tt("— A-Nummer wählen —")}</option>
-                      {liste.map((a) => <option key={a.anr} value={a.anr}>{`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
+                      {liste.map((a) => <option key={a.anr} value={a.anr}>{`${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
                     </JosanWahl>
                   : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
                 <label className="fns" style={{ display: "block", margin: "6px 0" }}>
@@ -219,7 +219,7 @@ export function boxKarte(box, ctx) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {covered.length
                     ? covered.map((c) => <span key={c.key} className={"wchip " + (c.vollGedeckt ? "green" : "amber")}>
-                        🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}{!c.vollGedeckt ? " ⚠" : ""}</span>)
+                        <LnIkon name="baustelle" />{c.title} · {c.gedeckteTage.length} {tt("Tage")}{!c.vollGedeckt ? " ⚠" : ""}</span>)
                     : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
                 </div>
                 <div className="rowbtns no-print" style={{ marginTop: 6 }}>
@@ -243,7 +243,7 @@ export function boxKarte(box, ctx) {
             const covered = boxenImZeitraum(boxen, von, bis);
             return (
               <div className="ln-panel" data-panel-id={box.key} style={{ borderColor: C.prim }}>
-                <div className="ln-panel-t">🗓 {tt("Leistungszeitraum einstellen → auf alle Baustellen der Periode")}</div>
+                <div className="ln-panel-t"><LnIkon name="kalender" />{tt("Leistungszeitraum einstellen → auf alle Baustellen der Periode")}</div>
                 <div className="rowbtns">
                   <label className="fns">{tt("Von")} <JosanWahl className="inp" value={von} onChange={(ev) => setAVon(+ev.target.value)}>
                     {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
@@ -258,7 +258,7 @@ export function boxKarte(box, ctx) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {covered.length
                     ? covered.map((c) => <span key={c.key} className={"wchip " + (c.vollGedeckt ? "green" : "amber")}>
-                        🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}{!c.vollGedeckt ? " ⚠" : ""}</span>)
+                        <LnIkon name="baustelle" />{c.title} · {c.gedeckteTage.length} {tt("Tage")}{!c.vollGedeckt ? " ⚠" : ""}</span>)
                     : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
                 </div>
                 <div className="rowbtns no-print" style={{ marginTop: 6 }}>
@@ -276,7 +276,7 @@ export function boxKarte(box, ctx) {
         {/* Panneau : Manuell zuordnen (édition période) */}
         {zeitraumZiel === box.key &&
           <div className="ln-panel" data-panel-id={box.key}>
-            <div className="ln-panel-t">🗓 {tt("Leistungszeitraum anpassen")} — {box.title}</div>
+            <div className="ln-panel-t"><LnIkon name="kalender" />{tt("Leistungszeitraum anpassen")} — {box.title}</div>
             <div className="rowbtns">
               <label className="fns">{tt("Von")} <JosanWahl className="inp" value={mVon ?? box.vonD} onChange={(ev) => setMVon(+ev.target.value)}>
                 {tageOpts.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
