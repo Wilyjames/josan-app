@@ -1299,3 +1299,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - 10:32Z : 1er appel de pose-sure avec un chemin complet dans la liste au lieu du nom seul. Rien n'a été posé (anon toujours true). Relancé avec le nom seul.
 - Staging posée 10:32:36Z ; prod posée 10:33:21Z. Les deux mondes : anon=false, authenticated=true, service_role=true. Tick ln-mail → 200 ok:true. Smoke staging 0/0. cmp prod IDENTIQUE.
 - Pas de front (bancs + migration seulement).
+
+## KW50 (07.12–13.12.26) mise en prod — ordre de la propriétaire 04.12 ~11:00Z (fenêtre M3) — M3
+- Outil : scripts/dispo/woche-ersetzen-tabellen.mjs, à partir de l'onglet « 07.12.26-13.12.26 » du classeur Dispo de la propriétaire.
+- Règles appliquées : aucune fiche Mitarbeiter créée ; noms rattachés aux fiches existantes ; matériel rattaché au Lager ; aucune cloche (l'envoi reste au bouton « Plan an alle senden » de l'Einsatzleitung).
+- Dans une copie du classeur (l'original de la propriétaire n'est pas touché), la cellule AP39 a été vidée. Elle contenait un numéro de commande (G0115…) que l'outil lisait comme un nom de personne ; c'est la même colonne que les autres G.0162… que l'outil ignore. Sans cela, une affectation « fantôme » aurait été écrite.
+- Staging : refus du serveur `nicht_planbar` (Plansperre serveur, fiches staging différentes : 156 contre 95). Rien n'a été écrit en staging. Rien n'a été contourné.
+- Prod 11:00:52Z, profil master 31a7c115… : 12 Kästen, 38 Schichten, 20 affectations, 7 matériels (SH2 Scheibe × 8, article std-sh2-scheibe), relus au serveur. La liste des fiches reste à 95. Trace plan_woche_ersetzt au Verlauf.
+- Les postes laissés vides par le classeur restent vides : Winden Scheibensteller, Main KORIDOR HIBA, Norheim BÜP/HIBA, Ludwigsburg nuit. Rien n'a été inventé.
+- Photo backup:woche-ersetzen:2026-12-04T11-00-52-645Z. Retour : `--wiederherstellen=2026-12-04T11-00-52-645Z --anwenden`.
+- cmp paie prod (novembre) IDENTIQUE.
