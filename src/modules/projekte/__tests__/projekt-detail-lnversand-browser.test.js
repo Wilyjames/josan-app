@@ -186,12 +186,15 @@ describe("HOTFIX 04.12 · LN-Versand (E-Mail) : une carte de la maison, 5 onglet
           const cases = [...koerper.querySelectorAll("label.lnv-check")].filter((l) => l.offsetParent).map((l) => {
             const i = r(l.querySelector("input")); const t = document.createRange(); t.selectNodeContents(l); const tr = t.getBoundingClientRect();
             return Math.abs((i.top + i.height / 2) - (tr.top + tr.height / 2)); });
-          return { reiterDs: !!karte.querySelector("nav.pa2-reiter .pa2-reit.pa2-reit-an"), feld: r(karte.querySelector(".lnv-b > .lnv-feld")).width,
+          const titel = karte.querySelector(".sec-h .sec-t");
+          const titelGleich = getComputedStyle(titel).textTransform === "uppercase" || titel.textContent === titel.textContent.toUpperCase();
+          return { titelGleich, reiterDs: !!karte.querySelector("nav.pa2-reiter .pa2-reit.pa2-reit-an"), feld: r(karte.querySelector(".lnv-b > .lnv-feld")).width,
             klein: [...karte.querySelectorAll("button, label.lnv-check")].filter((e) => e.offsetParent && r(e).height < 44 - 0.5).map((e) => e.textContent.trim().slice(0, 30)),
             reiterTops, aktivSichtbar, navRand: nb.left < k.left + 12 - 0.5 || nb.right > k.right - 12 + 0.5,
             rand, graisse, cases, scroll: document.documentElement.scrollWidth, vw: window.innerWidth };
         });
         expect(m.reiterDs, `${reiter} : onglets du design system`).toBe(true);
+        expect(m.titelGleich, `${reiter} : titre de carte en capitales`).toBe(true);
         expect(m.feld, `${reiter} : Geltungsbereich de largeur normale`).toBeLessThanOrEqual(width < 560 ? width : 340);
         expect(m.rand, `${reiter} : éléments qui touchent le bord de la carte`).toBe(0);
         expect(new Set(m.reiterTops).size, `${reiter} : onglets sur UNE ligne`).toBe(1);
