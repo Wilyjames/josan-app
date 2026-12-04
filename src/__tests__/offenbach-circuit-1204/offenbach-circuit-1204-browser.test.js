@@ -12,6 +12,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { bauen } from "./offenbach-circuit-1204-browser-welt.mjs";
@@ -19,6 +20,7 @@ import { bauen } from "./offenbach-circuit-1204-browser-welt.mjs";
 const WURZEL = process.cwd();
 const DIST = process.env.OFFENBACH_DIST || path.join(process.env.BANK_TMP || os.tmpdir(), "josan-offenbach-circuit-1204-dist");
 const BILDER = process.env.OFFENBACH_BILDER || "";
+const PROTOKOLL = process.env.OFFENBACH_PROTOKOLL || "";   // facultatif : journal détaillé du passage (mise au point)
 const SKRIPT = path.join("src", "__tests__", "offenbach-circuit-1204", "offenbach-circuit-1204-browser-lauf.mjs");
 const BREITEN = [1280, 390];
 const ADR = { an: "bauueberwacher@example.com", cc: "projektbuero@example.com", absender: "ln-versand@example.com" };
@@ -28,10 +30,11 @@ beforeAll(() => {
   bauen(DIST, WURZEL);
   for (const b of BREITEN) {
     const env = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(VITEST|VITE_TEST|TEST$|NODE_ENV$|MODE$)/.test(k))) };
-    const aus = execFileSync(process.execPath, [SKRIPT, "--dist", DIST, "--breite", String(b), ...(BILDER ? ["--bilder", BILDER] : [])],
+    const aus = execFileSync(process.execPath, [SKRIPT, "--dist", DIST, "--breite", String(b), ...(BILDER ? ["--bilder", BILDER] : []), ...(PROTOKOLL ? ["--protokoll", `${PROTOKOLL}-${b}.txt`] : [])],
       { cwd: WURZEL, env, encoding: "utf8", timeout: 1500000, maxBuffer: 1 << 26 });
     const z = aus.split("\n").find((x) => x.startsWith("ERGEBNIS "));
     R[b] = z ? JSON.parse(z.slice(9)) : { fehler: "kein ERGEBNIS", aus: aus.slice(-2000) };
+    if (PROTOKOLL) fs.writeFileSync(`${PROTOKOLL}-${b}.json`, JSON.stringify(R[b], null, 1));
   }
 }, 3600000);
 
@@ -58,16 +61,26 @@ for (const b of BREITEN) {
       expect(f.cc, "CC").toEqual([ADR.cc]);
       expect(f.aktiv, "Versand aktiv").toBe(true);
     });
-    it("② le plan prépare les LN au modèle InfraGO Büro, chacun avec son numéro F/K/L-AAAA-0001", () => {
-      const s = st(b, "2-plan-planfolger");
+    it("② le plan est à l'écran (semaine cible) et la Leitung voit les LN préparés au modèle InfraGO Büro, numérotés F/L-AAAA-0001", () => {
+      const e = st(b, "2-plan-el");
+      expect(e.ok, JSON.stringify(e)).toBe(true);
+      expect(e.kSichtbar, "Kasten K dans le plan").toBe(true);
+      const s = st(b, "2-plan-leitung");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect((s.planFolger || []).length, "passage [planFolger]").toBeGreaterThan(0);
-      for (const x of ["F", "K", "L"]) {
+      for (const x of ["F", "L"]) {
         const ln = s.lns && s.lns[x];
         expect(ln, `LN ${x} préparé`).toBeTruthy();
         expect(ln.vorlage, `modèle ${x}`).toBe("LNW-INFRAGO");
         expect(ln.lnNummer, `numéro ${x}`).toMatch(new RegExp(`^${x}-\\d{4}-0001$`));
       }
+    });
+    it("② le LN préparé sur l'appareil de l'Einsatzleitung (celle qui planifie) reçoit son numéro K-AAAA-0001", () => {
+      const e = st(b, "2-plan-el");
+      expect(e.ok, JSON.stringify(e)).toBe(true);
+      expect(e.ln, "LN K préparé").toBeTruthy();
+      expect(e.ln.vorlage).toBe("LNW-INFRAGO");
+      expect(e.ln.lnNummer, `ln_nummer_ziehen : ${JSON.stringify(e.nummerRufe)}`).toMatch(/^K-\d{4}-0001$/);
     });
     it("③ le LN-Manager ouvre le LN F préparé : zones « LN-Management » (bureau) et Auftraggeber (Bauüberwacher)", () => {
       const s = st(b, "3-ln-oeffnen");
