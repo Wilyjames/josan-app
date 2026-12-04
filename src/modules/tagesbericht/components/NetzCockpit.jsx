@@ -32,6 +32,7 @@ import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé 
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
+import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragtAn } from "../pauseFragt.js";   // M10-A10 (04.12) T11 : la vraie pause « fragt vorher » (clé netz:pause_fragt_1204 AUS : jamais monté)
 
 export const WAS_SPEICHER = "josan:netz-cockpit-1202:was";   // « offen » | « zu » (navigateur seul ; une commodité)
 function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } catch { return null; } }
@@ -362,6 +363,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
         {meldung && meldung.steuern ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} aria-hidden="true"
           data-cockpit-meldung-steuern="">{meldung.text}</p> : null}{/* r3c (P2) : redit près du bouton (aria-hidden : la zone vivante du haut l'annonce déjà) */}
       </div>
+      {an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}
 
       {/* Les niveaux, une fois, en petit */}
       <div style={S.karte} data-cockpit="stufen">
