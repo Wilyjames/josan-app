@@ -186,3 +186,18 @@ Rien à saisir avant le 14.12. C'est là que se trouvent « Jetzt versenden (nur
 15. **Table Tätigkeit → Position du LV** (décision M10 pt 31, défaut D1, pas encore codé) : pour chacun des 4 projets, quelle fonction du LN (lettre de la légende : A = Sipo, C = Sakra …) correspond à quelle position du LV (ex. 01.01.0010) ? Sans cette table, la ligne d'Abruf proposée reste « à affecter ».
 16. **Une facture pour plusieurs LN** (décision M10 pt 33, clé `projekte:rechnung_mehrere_ln_1204`) : quand une facture couvre plusieurs LN, saisis-tu dans chaque ligne LN la PART de la facture (brut) qui le concerne ? (sinon le montant est compté autant de fois qu'il y a de lignes).
 17. **LN déjà nés sans numéro** (défaut C1-D3) : avec la clé `ln:mail_nummer_pflicht_1204`, un LN sans numéro ne part plus. Poser la lettre F/K/L/M ne numérote PAS les LN déjà nés : faut-il les recréer, ou attendre le rattrapage (à faire, M13) ?
+
+## Réponses de la propriétaire (04.12 ~21:15Z, QCM posé par M10 ; ses mots entre guillemets)
+- Q2 Budget netto par Los : « Par defaut c est les montant qui st dans öe excel mais on pourra changer nous meme ». Par défaut, le budget = les montants de l'Excel ; ils le changent eux-mêmes dans l'écran. **À vérifier par l'équipe C** : l'import Excel porte-t-il un budget par Los distinct du LV netto ? Si oui, il devient la valeur par défaut. Si non, le LV netto actuel (732 600,00 € par Los) est déjà ce défaut.
+- Q5 Invitations : depuis une boîte gestionnaire. Elle se choisit dans l'écran (« Absender für Einladungen », après « Testmail OK »).
+- Q6 Destinataires : « On va nous mettrw einstellen ca ds l app ». Ils les règlent eux-mêmes dans l'app.
+- Q7 Objet et texte standard : gardés tels quels.
+- Q8 A-Nummer : aucune ; la Projekt-Nr. suffit.
+- Q9 Ansprechpartner : le Kasten suffit, pas de champ neuf sur le projet.
+- Q10 Heure de l'envoi du lundi : **09:00** (et non 08:00), à régler dans l'onglet « Zeitplan ».
+- Q12 Gare : la mettre dans le message (Bf Frankfurt Mühlberg, Offenbach-Kaiserlei, Offenbach-Ledermuseum, Offenbach-Marktplatz). Elle est à enregistrer sur chaque projet : **M3** (donnée de prod), avec la clé `ln:mail_baustelle_1204`.
+- Q13 LN-Manager : il voit **tout Projekte & Nachträge**. Droit à poser par **M3** (roles.js est intouchable pour M10).
+- Q14 Nachtrag genehmigt : il s'ajoute au budget commandé, comme le fait la correction.
+- Q16 Facture sur plusieurs LN : la part de la facture (brut) est saisie sur chaque ligne LN.
+- Q17 LN déjà nés sans numéro : attendre le rattrapage de **M13**.
+- Encore ouvertes (données à saisir dans les écrans, jamais dans le chat) : Q1 Bestell-Nr., Q3 boîtes d'envoi, Q4 Zuständig / Vertretung, Q9 contacts dans les Kasten. Questions de sens posées à la propriétaire en clair : Q11 (unité « ZSS ») et Q15 (table Tätigkeit → position du LV).
