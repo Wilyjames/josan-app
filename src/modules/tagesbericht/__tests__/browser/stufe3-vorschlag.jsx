@@ -6,7 +6,7 @@
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
 import Stufe3VorschlagKarte from "../../components/Stufe3VorschlagKarte.jsx";
-import G from "../../../../lib/zwilling/katalogModelle.gen.json";
+import E1 from "../fixtures/e1-ablaufvorlagen-staging.json";   // M40-T14F (fusion, porte visuelle) : les modèles tels que le Cockpit les passe (noms, titres d'étape ; lecture seule staging du 28.11, aucune personne)
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 
 const q = new URLSearchParams(location.search);
@@ -16,7 +16,7 @@ schalterLeserSetzen(() => ({ "tagesbericht:modul": "an", "tagesbericht:netz": "a
   "ui:zentrale_kopf": "an", "netz:stufe3_vorschlag_1204": "an" }));
 const z = (art, element, aktion, von) => ({ art, element, aktion, von, auf: 3 });
 const AEND = [z("ablauf", "problem_baustelle", "alle", 2), z("schritt", "abwesenheit_ersatz#2", "alle", 1), z("schritt", "fahrzeug_schaden#2", "weitergeben", 1),
-  z("signal", "glocke:fz_protokoll_sehr_lang_damit_der_umbruch_geprueft_wird", "erinnern", 2)];
+  z("signal", "glocke:fahrgemeinschaft_fahrzeug_problem", "erinnern", 2)];   // M40-T14F : une vraie Glocke (GLOCKE_TEXT), plus un id de test à l'écran
 const P = { an: true, version: 12, stand: "a".repeat(32), stufen: AEND.map(({ art, element, aktion }) => ({ art, element, aktion, stufe: 3 })), aenderungen: AEND,
   bleibt: [{ art: "schritt", element: "abwesenheit_ersatz#1", aktion: "alle", stufe: 1, grund: "lohn" }, { art: "schritt", element: "mietmaterial#2", aktion: "weitergeben", stufe: 1, grund: "geld" },
     { art: "ablauf", element: "vorschuss", aktion: "erinnern", stufe: 0, grund: "aus" }, { art: "signal", element: null, aktion: "alle", stufe: 1, grund: "kennung" }],
@@ -39,7 +39,7 @@ const s = document.createElement("style");
 s.textContent = css;
 document.head.appendChild(s);
 createRoot(document.getElementById("root")).render(
-  <main className="content"><div className="tb-modul" data-anker="tagesbericht.team">
-    <Stufe3VorschlagKarte modelle={G.modelle} repo={repo} steuerungRepo={steuerungRepo} simulieren={simulieren} />
+  <main className="content app-bg"><div className="tb-modul" data-anker="tagesbericht.team">
+    <Stufe3VorschlagKarte modelle={E1.modelle} repo={repo} steuerungRepo={steuerungRepo} simulieren={simulieren} />
   </div></main>
 );
