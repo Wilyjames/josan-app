@@ -55,9 +55,15 @@ describe("lot T7 — AUS à l'octet (rendu serveur, calculs purs)", () => {
       expect(h).toContain('data-cockpit="funktion-regler"');
       expect(h).not.toMatch(/data-fregler-ergebnis|data-fregler-form|data-fregler-liest/);
       const a = h.lastIndexOf("<div", h.indexOf('data-cockpit="funktion-regler"'));
-      const ende = h.indexOf("<!--/fregler-->", a);
-      expect(ende, `${n} : la marque de fin de la carte`).toBeGreaterThan(a);
-      expect(md5(h.slice(0, a) + h.slice(ende + "<!--/fregler-->".length)), `${n} sans la carte`).toBe(BASIS.md5[n]);
+      // la fin de la carte : le </div> qui referme son <div> racine (compte des <div … > et </div>, aucune marque dans le produit)
+      let tiefe = 0; let ende = -1;
+      const marke = /<div\b|<\/div>/g; marke.lastIndex = a;
+      for (let m = marke.exec(h); m; m = marke.exec(h)) {
+        tiefe += m[0] === "</div>" ? -1 : 1;
+        if (tiefe === 0) { ende = m.index + m[0].length; break; }
+      }
+      expect(ende, `${n} : la carte se referme`).toBeGreaterThan(a);
+      expect(md5(h.slice(0, a) + h.slice(ende)), `${n} sans la carte`).toBe(BASIS.md5[n]);
     }
   });
 });
