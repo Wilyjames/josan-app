@@ -1192,3 +1192,12 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Front staging : cmp IDENTIQUE, smoke 0/0. Front prod : carte INCHANGÉE (1340, 81f14a37390a). cmp 9686091ea6 et 5d049364e5 → eee7b72f3d IDENTIQUE.
   0 erreur à +5 min.
 - NOUVELLE BASE PROD : eee7b72f3d. Clés zwilling:* toujours AUS.
+
+## 04.12 04:17–04:40Z — POSE train OF-1 (m3/train-of1-1204 @131d3536d5 = prod eee7b72f3d + M9 OF-1 @9fc7eba367 + M11 @5b473f636d + M12 OF-2/OF-3 @689583b92b)
+- Revues indépendantes : OF-1 GO clé AUS (trous de numéro acceptés + journal des tirages avant AN : lot of1-nummer M9) ; OF-3 GO AUS (F1 orphelins corrigé 689583b92b) ; M11 revu le 03.12.
+- Fusion M3 : registre ⑤ = 128 (124 + M13 1 + M9 2 + M11 1) ; import istAdmin en double retiré ; banc vertretung (6 migrations) ; ba04 F6 (losId) ; LnVersandSchirm importé direct (141 > MAX_ASSETS 140 : borne inchangée).
+- Migrations 000700, 001200, 001300, 004200, 004300 : staging 04:17Z, prod 04:18Z (128 déclencheurs app_state).
+- 1er deploy staging refusé (141 assets) ; 2e : cmp CMP-E2 = disque plein (98 %) → 7 worktrees retirés (58 %) ; 3e : cmp IDENTIQUE, smoke 0/0.
+- Prod : carte INCHANGÉE (1340, 81f14a37390a) ; cmp 9686091ea6 et eee7b72f3d → 131d3536d5 IDENTIQUE ; 0 erreur à +5 min.
+- NOUVELLE BASE PROD : 131d3536d5. Clés ln:projekt_buero_1203, projekte:nachtrag_modell_1203, ln:mail_ms_1203, auth:einladung_ms_1203, projekte:nachtrag_motiv_server_1203 : AUS.
+- Hotfix iOS en cours : 952ebb36ae (lookbehind de NetzSchutzListe, relevé par M13).
