@@ -22,7 +22,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
-import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, messungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
+import { netzRepository, leitungRepository, steuerungRepository, einstufungRepository, automatikRepository, messungRepository, annehmen, verwerfen, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF, netzKetteStartAn } from "../netzVorschlaege.js";
 import { leitungFehler } from "../netzLeitung.js"; import { knopfGrundAn } from "../../../lib/knopfGrund.js";   // M9 (04.12) S38 : le motif des boutons refusés, sous ui:knopf_grund_1204 (AUS = le Cockpit d hier à l octet)
 import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
@@ -449,8 +449,9 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
   const draehte = useMemo(() => (voll ? komplettDraehte() : null), [voll]);   // T9 AN : le câblage en vigueur (liens QE compris sous netz:draht_qe_1202)
   // W-2 R6 : la liste des faits se calcule à l'OUVERTURE du scénario ② seulement (pas à chaque rendu du Cockpit), et le clic la réutilise
-  const ereignisse = useMemo(() => (voll ? (art === "ereignis" || art === "kombi" ? ereignisListe(modelle, draehte) || [] : [])
-    : (art === "ereignis" ? ereignisListe(modelle) || [] : [])), [art, modelle, voll, draehte]);
+  const ketteStart = useMemo(() => (voll ? (art === "ereignis" || art === "kombi") : art === "ereignis") && netzKetteStartAn(), [art, voll]);   // M10 (04.12) lot T2 : clé netz:kette_start_d2_1204 (hier : false) ; T9 AN : aussi pour « kombi »
+  const ereignisse = useMemo(() => (voll ? (art === "ereignis" || art === "kombi" ? ereignisListe(modelle, draehte, { ketteStart }) || [] : [])
+    : (art === "ereignis" ? ereignisListe(modelle, undefined, { ketteStart }) || [] : [])), [art, modelle, voll, draehte, ketteStart]);
   const setze = (k) => (e) => { setEin((x) => ({ ...x, [k]: e.target.value })); setErgebnis(null); };
   const waehle = (a) => { setArt(a); setErgebnis(null); };
   const rechnenKomplett = async () => {   // T9 AN : au clic seulement ; rien d'écrit ; une seule lecture (le verlauf, déjà lu par la Steuerung)
@@ -465,15 +466,15 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
         setLiest(false);
       }
       setErgebnis(ausfallKomplett({ ...gemeinsam, laufend, motor, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage }));
-    } else if (art === "ereignis") setErgebnis(ereignisKomplett({ ...gemeinsam, draehte, ereignisId, abTag: ein.ab, ereignisse }));
-    else if (art === "kombi") setErgebnis(ereignisKomplett({ ...gemeinsam, draehte, ereignisId, abTag: ein.ab, ereignisse,
+    } else if (art === "ereignis") setErgebnis(ereignisKomplett({ ...gemeinsam, draehte, ereignisId, abTag: ein.ab, ereignisse, ketteStart }));
+    else if (art === "kombi") setErgebnis(ereignisKomplett({ ...gemeinsam, draehte, ereignisId, abTag: ein.ab, ereignisse, ketteStart,
       ausfall: { funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ausAb, tage: ein.tage } }));
     else if (art === "mehr") setErgebnis(mehrKomplett({ ...gemeinsam, laufend, draehte, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
   };
   const rechnen = () => {
     if (voll) { rechnenKomplett(); return; }
     if (art === "ausfall") setErgebnis(ausfallSzenario({ modelle, funktionen, laufend, zuordnungen, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage, heute }));
-    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse }));
+    else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse, ketteStart }));
     else if (art === "mehr") setErgebnis(mehrSzenario({ modelle, funktionen, laufend, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
   };
   const feld = (label, kind) => <label className="tb-feld" style={{ minWidth: 0 }}><span className="tb-feld-label">{tt(label)}</span>{kind}</label>;

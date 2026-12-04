@@ -247,7 +247,7 @@ const ausfallLesen = ({ funktionId, abTag = 0, tage = 10, heute, zuordnungen }) 
  * zeilen, nichtGelesen, dauerText, am, ende, schritte, ablaeufe, last, blockiert, gekappt } | { gueltig: false, grund }.
  */
 export function ereignisKomplett({ modelle = null, funktionen = null, draehte = null, ereignisId, abTag = 0, heute, ereignisse = null,
-  zuordnungen = null, messung = undefined, dauerModus = "frist", ausfall = null, kapazitaet = null } = {}) {
+  zuordnungen = null, messung = undefined, dauerModus = "frist", ausfall = null, kapazitaet = null, ketteStart = false } = {}) {   // intégration T2 : + ketteStart (netz:kette_start_d2_1204 ; sans : identique)
   const ab = zahl(abTag, 0, WAS_WAERE_MAX_TAGE);
   if (!TAG.test(text(heute)) || ab === null || !text(ereignisId)) return { gueltig: false, grund: "eingabe" };
   const d = dauerQuelle({ modus: dauerModus, messung });
@@ -255,14 +255,14 @@ export function ereignisKomplett({ modelle = null, funktionen = null, draehte = 
     return { gueltig: true, satz: `Die Abläufe sind ${WAS_WAERE_TEXT.nicht_gelesen}.`, zeilen: [], listen: [], nichtGelesen: ["Abläufe"], dauerText: d.text() };
   }
   const kabel = Array.isArray(draehte) ? draehte : komplettDraehte();
-  const wahl = (Array.isArray(ereignisse) ? ereignisse : ereignisListe(modelle, kabel) || []).find((e) => e.id === text(ereignisId));
+  const wahl = (Array.isArray(ereignisse) ? ereignisse : ereignisListe(modelle, kabel, { ketteStart }) || []).find((e) => e.id === text(ereignisId));
   if (!wahl) return { gueltig: false, grund: "eingabe" };
   let aus = null;
   if (ausfall) { aus = ausfallLesen({ ...ausfall, heute, zuordnungen }); if (!aus) return { gueltig: false, grund: "eingabe" }; }
   const fnMap = namen(funktionen); const anMap = namen(modelle);
   const fn = (id) => fnMap.get(id) || id; const an = (id) => anMap.get(id) || "ein Ablauf";
   const am = werktagePlus(berlinTagPlus(heute, ab), 0);
-  const netz = simNetz(modelle, kabel, { unter: true });
+  const netz = simNetz(modelle, kabel, { unter: true, ketteStart });
   const kap = istObj(kapazitaet) ? { kapazitaet } : {};
   const mit = besetzungPruefer({ zuordnungen, funktionen, ausfall: aus });
   const r = simuliereSignal(netz, { signal: `draht:${wahl.id}`, am, maxZeilen: WAS_WAERE_MAX_SCHRITTE, dauer: d.dauer,

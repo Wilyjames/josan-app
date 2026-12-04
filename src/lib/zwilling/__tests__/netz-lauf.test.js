@@ -110,7 +110,8 @@ describe("⑤ l'instantané du registre", () => {
 });
 
 describe("⑥ le noyau se charge seul", () => {
-  const KERN_DATEIEN = { "netzLauf.js": ["./verdrahtungKern.js"], "verdrahtungKern.js": ["./netzBasis.js"], "netzBasis.js": [], "drahtVorschlaege.js": [] };
+  // M10 (04.12) lot T2 : netzLauf lit les listes fermées du lot dans drahtVorschlaege.js — lui-même du noyau, sans import (hier : verdrahtungKern seul)
+  const KERN_DATEIEN = { "netzLauf.js": ["./verdrahtungKern.js", "./drahtVorschlaege.js"], "verdrahtungKern.js": ["./netzBasis.js"], "netzBasis.js": [], "drahtVorschlaege.js": [] };
   it("imports fermés : le noyau n'atteint ni React, ni Vite, ni le magasin, ni un module de paie", () => {
     for (const [f, erlaubt] of Object.entries(KERN_DATEIEN)) {
       const src = fs.readFileSync(path.join(process.cwd(), "src/lib/zwilling", f), "utf8");

@@ -269,7 +269,81 @@ export const DRAHT_QE_1202 = Object.freeze([
 
 /** M9 (02.12) : le catalogue selon la clé `netz:draht_qe_1202` (lue par l'appelant : `schalterAn` côté app, la carte
  *  read_from côté edge). Seul `true` ajoute les liens QE ; sinon DRAHT_VORSCHLAEGE, le même objet (hier : DRAHT_VORSCHLAEGE seul). */
-export function drahtKatalog(qeAn = false) {
-  return qeAn === true ? DRAHT_MIT_QE : DRAHT_VORSCHLAEGE;
+export function drahtKatalog(qeAn = false, t2 = null) {   // M10 (04.12) lot T2 : + t2 (t2Schalter) ; seul t2.antragArt === true change le catalogue (hier : qeAn seul)
+  const basis = qeAn === true ? DRAHT_MIT_QE : DRAHT_VORSCHLAEGE;
+  return t2 && t2.antragArt === true ? antragArtKatalog(basis) : basis;   // M10 (04.12) lot T2 (hier : return basis)
 }
 const DRAHT_MIT_QE = Object.freeze([...DRAHT_VORSCHLAEGE, ...DRAHT_QE_1202]);
+
+// ------------------------------------------------------------
+//  M10 (04.12) · LOT T2 — LES DÉMARREURS VUS DU SERVEUR (hier : aucun). Quatre clés SERVEUR read_from, toutes AUS (absentes),
+//  lues par la fonction edge netz-vorschlaege (une lecture de la carte par passage) et par les fonctions SQL du lot :
+//   · netz:antrag_art_1204         la SORTE d'une demande (`art`) rejoint la Glocke antrag_neu (20261204200200) : S05, S08, S09 et
+//                                  S10 deviennent jugeables au serveur (art filtrée par le noyau ; jamais le contenu, le montant,
+//                                  une date ni un nom) ; l'objet devient la DEMANDE (« antrag:<id> ») au lieu d'une Glocke par profil ;
+//   · netz:urlaub_storno_ende_1204 B05 : « urlaub-storno:<id> » correspond EXPLICITEMENT au départ « antrag:<id> » (netzLauf.js) ;
+//   · netz:kette_start_d2_1204     le départ d'une Kette du code devient un fait D2 (20261204200210) : S12 (aufnahme →
+//                                  neueinstellung), S17 (erneuerung_nachweis → nachweis_ablauf) ;
+//   · netz:regel_server_1204       une règle `regel:` calculée en SQL (20261204200220) : S02 (tausch_offen → schicht_tausch).
+//  Le moteur (20261204200230) juge si un fait kette / regel est encore là (fermeture « signal_weg »), sous les mêmes clés.
+//  AUS : drahtKatalog(qeAn) rend l'objet d'hier ; netzLauf ne reçoit ni `art`, ni ketten, ni regeln : la sortie d'hier.
+//  Paie et argent : niveau ≤ 1 (netzLauf écrit toujours stufe ≤ 1 ; le moteur classe urlaub, vorschuss, krank en paie).
+//  Fiches : docs/schalter/netz-antrag-art-1204.md, netz-urlaub-storno-ende-1204.md, netz-kette-start-d2-1204.md,
+//  netz-regel-server-1204.md.
+// ------------------------------------------------------------
+export const T2_SCHALTER = Object.freeze({
+  antragArt: "netz:antrag_art_1204",
+  urlaubStornoEnde: "netz:urlaub_storno_ende_1204",
+  ketteStart: "netz:kette_start_d2_1204",
+  regelServer: "netz:regel_server_1204",
+});
+/** Les sortes de demande que le serveur transmet (liste FERMÉE) ; toute autre sorte = inconnue (aucun lien à `art` ne répond). */
+export const T2_ANTRAG_ARTEN = Object.freeze(["urlaub", "krank", "vorschuss", "gespraech", "sonstige", "tausch"]);
+/** Les liens `glocke:antrag_neu` qui deviennent jugeables au serveur sous netz:antrag_art_1204, et la sorte qu'ils attendent. */
+export const T2_ANTRAG_DRAEHTE = Object.freeze({ S05: "krank", S08: "urlaub", S09: "vorschuss", S10: "gespraech" });
+/** Les Ketten du code dont le DÉPART est un fait D2 (groupe « kette ») : seulement celles dont l'Ablauf n'a aucun autre démarreur
+ *  au serveur (un fait = un déclencheur ; les autres — abwesenheit, neuer_auftrag, baustellenende, audit_probe, erneuerung_tuev,
+ *  erneuerung_fuehrerschein, erneuerung_material — doubleraient S03, S20, S31, S32, S96, S56 ou U09 ; TÜV et permis relèvent en plus d'une autre fenêtre : non ouverts, voir la fiche). */
+export const T2_KETTEN = Object.freeze(["aufnahme", "erneuerung_nachweis"]);
+/** Les règles de la file calculées en SQL (groupe « regel »). nachweis_laeuft_ab, pflicht_vor_einsatz et ma_nicht_planbar ne
+ *  se calculent pas proprement en SQL (plan, pièces, qualifications, Stamm de paie) ; ln_fehlt et kraftstoff_offen : modules
+ *  interdits à ce lot (voir la fiche netz-regel-server-1204.md). */
+export const T2_REGELN = Object.freeze(["tausch_offen"]);
+
+/**
+ * LE REGISTRE DES DÉMARREURS SERVEUR (lot T2) : chaque départ, sa source, son lien (validé D1 : « ja »), son Ablauf, sa clé et
+ * la migration qui le fournit. Repris par signalRegister.js (serverStarter) et l'instantané netzKern.gen.json ; banc de
+ * concordance : src/lib/zwilling/__tests__/netz-t2-starter-1204.test.js.
+ */
+export const T2_STARTER = Object.freeze([
+  { quelle: "glocke:antrag_neu", art: "urlaub", draht: "S08", ablauf: "urlaub_antrag", wirkung: "startet", schalter: T2_SCHALTER.antragArt, migration: "20261204200200", schutz: "paie" },
+  { quelle: "glocke:antrag_neu", art: "krank", draht: "S05", ablauf: "abwesenheit_ersatz", wirkung: "startet", schalter: T2_SCHALTER.antragArt, migration: "20261204200200", schutz: "paie" },
+  { quelle: "glocke:antrag_neu", art: "vorschuss", draht: "S09", ablauf: "vorschuss", wirkung: "startet", schalter: T2_SCHALTER.antragArt, migration: "20261204200200", schutz: "geld" },
+  { quelle: "glocke:antrag_neu", art: "gespraech", draht: "S10", ablauf: "mitarbeitergespraech", wirkung: "startet", schalter: T2_SCHALTER.antragArt, migration: "20261204200200", schutz: "person" },
+  { quelle: "glocke:urlaub_storniert", art: null, draht: "B05", ablauf: "urlaub_antrag", wirkung: "beendet", schalter: T2_SCHALTER.urlaubStornoEnde, migration: null, schutz: "paie" },
+  { quelle: "kette:aufnahme", art: null, draht: "S12", ablauf: "neueinstellung", wirkung: "startet", schalter: T2_SCHALTER.ketteStart, migration: "20261204200210", schutz: "person" },
+  { quelle: "kette:erneuerung_nachweis", art: null, draht: "S17", ablauf: "nachweis_ablauf", wirkung: "startet", schalter: T2_SCHALTER.ketteStart, migration: "20261204200210", schutz: null },
+  { quelle: "regel:tausch_offen", art: null, draht: "S02", ablauf: "schicht_tausch", wirkung: "startet", schalter: T2_SCHALTER.regelServer, migration: "20261204200220", schutz: null },
+].map((x) => Object.freeze(x)));
+
+/** La carte read_from → les quatre clés du lot T2 (seul « an » allume ; toute autre forme = AUS). */
+export function t2Schalter(karte) {
+  const k = karte && typeof karte === "object" && !Array.isArray(karte) ? karte : {};
+  return Object.freeze(Object.fromEntries(Object.entries(T2_SCHALTER).map(([name, key]) => [name, k[key] === "an"])));
+}
+
+const T2_ANTRAG_KATALOG = new WeakMap();
+/** Sous netz:antrag_art_1204 : S05, S08, S09, S10 sans la marque G1 (`serverPruefbar: false`), avec la sorte attendue. Le reste,
+ *  à l'octet (mêmes objets). Mémoïsé : le même catalogue d'entrée rend le même objet. */
+function antragArtKatalog(basis) {
+  if (T2_ANTRAG_KATALOG.has(basis)) return T2_ANTRAG_KATALOG.get(basis);
+  const neu = Object.freeze(basis.map((d) => {
+    const art = T2_ANTRAG_DRAEHTE[d.id];
+    if (!art) return d;
+    const o = { ...d, art };
+    delete o.serverPruefbar;
+    return Object.freeze(o);
+  }));
+  T2_ANTRAG_KATALOG.set(basis, neu);
+  return neu;
+}
