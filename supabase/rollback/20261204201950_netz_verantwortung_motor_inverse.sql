@@ -3,11 +3,16 @@
 -- REFUSE (55000) tant que read_from["zwilling:eskalation_verantwortung_1204"] = "an".
 -- Rend À L'OCTET les corps d'avant : netz_eskalation_ketten() = 20261204201910, netz_motor_ausfuehren = 20261204200800 (T6b, décision M10 96),
 -- netz_motor_ticken = 20261204200400. À jouer AVANT l'inverse de 20261204201320 (qui l'exige). 0 DELETE.
+-- REFUSE (55000) aussi tant que netz_motor_ticken porte une ligne « -- lot T1-greffe » (20261204201990 posée APRÈS 201950 sur son
+--    corps) : jouer d'abord l'inverse de 201990, sinon ses lignes seraient effacées sans bruit (M10-A16c, relecture M40-R2 §16 R2).
 -- =============================================================================
 do $inv$
 begin
   if coalesce((select c.value ->> 'zwilling:eskalation_verantwortung_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     raise exception 'Inverse 20261204201950 refusé : zwilling:eskalation_verantwortung_1204 est an' using errcode = '55000';
+  end if;
+  if strpos(coalesce((select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.netz_motor_ticken()')), ''), '-- lot T1-greffe') > 0 then   -- M10-A16c (R2)
+    raise exception 'Inverse 20261204201950 refusé : netz_motor_ticken porte encore les lignes « lot T1-greffe » (jouer d''abord l''inverse de 20261204201990)' using errcode = '55000';
   end if;
 end
 $inv$;

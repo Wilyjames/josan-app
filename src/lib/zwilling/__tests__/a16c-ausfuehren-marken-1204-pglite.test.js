@@ -4,6 +4,8 @@
 //  PGlite, TOUTE la chaîne de migrations dans l'ordre de pose (aucune exclue). Aucune donnée de personne, aucune donnée de paie.
 //   ① la définition lue en base (pg_get_functiondef) : 18 lignes t6b + 1 ligne T17 ; sans la ligne T17 = corps de 200800 à l'octet
 //   ② inverse dans l'ordre inverse strict (201990⁻¹ puis 201950⁻¹) : ausfuehren = corps de 200800 à l'octet (les lignes t6b restent)
+//   ③ relecture M40-R2 §16 R2 : avec 201990 posée, l'inverse de 201950 REFUSE 55000 (ticken porte « -- lot T1-greffe ») et ne change
+//      rien ; après 201990⁻¹ il passe (ticken = 200400 à l'octet) ; sans 201990 : banc a16-verantwortung-motor ③ (monde sans 201990)
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -17,6 +19,7 @@ const INV = lies("supabase/rollback/20261204201950_netz_verantwortung_motor_inve
 const INV1990 = lies("supabase/rollback/20261204201990_netz_schritt_ende_greffe_inverse.sql");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); if (i < 0) return null; const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
 const SIG = "public.netz_motor_ausfuehren(uuid,text)";
+const T1 = lies("supabase/migrations/20261204200400_netz_schritt_ende.sql");
 const zeilen = (t, m) => t.split("\n").filter((z) => z.includes(m)).length;
 
 let db;
@@ -45,6 +48,22 @@ describe("décision M10 96 : netz_motor_ausfuehren porte « -- lot t6b » ET « 
       expect(b).toBe(korpus(K800, "netz_motor_ausfuehren"));
       expect(zeilen(b, "-- lot t6b")).toBe(18);
       expect(zeilen(b, "-- lot T17")).toBe(0);
+    } finally { await db.exec("rollback"); }
+  }, 600_000);
+  it("③ R2 : 201990 posée → l'inverse de 201950 refuse 55000 sans rien changer ; après 201990⁻¹ il passe, ticken = corps de 200400", async () => {
+    const vorher = (await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s;
+    expect(zeilen(vorher, "-- lot T1-greffe")).toBeGreaterThan(0);
+    await db.exec("begin");
+    try {
+      await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000" });
+    } finally { await db.exec("rollback"); }
+    expect((await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s).toBe(vorher);
+    expect(await body()).toBe(korpus(MIG, "netz_motor_ausfuehren"));
+    await db.exec("begin");
+    try {
+      await db.exec(INV1990);
+      await db.exec(INV);
+      expect((await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s).toBe(korpus(T1, "netz_motor_ticken"));
     } finally { await db.exec("rollback"); }
   }, 600_000);
 });
