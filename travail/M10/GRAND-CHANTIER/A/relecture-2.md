@@ -602,3 +602,50 @@ technique, noms inventés lisibles, sombre lisible, pas de débordement à 390. 
 - (b) À 390, la phrase « Simuliert: vier Wochen nachgespielt. Prüf den Unterschied, dann „Übernehmen“ » s'affiche sous l'introduction, **au-dessus du choix de
   l'Ablauf**, loin du résultat qu'elle commente. Elle serait mieux juste au-dessus de l'encadré « Nachgespielt ».
 - (c) Le cadre parent « Steuerung des Netzes » n'a pas de style (dit par A9, hors lot pour ne pas toucher l'AUS d'hier) → passe dédiée.
+
+## 21. T6a-bis @9c716d9f43 (+ fiche @c70338b821) — `m10/a-t6a-bis-1204` (M40-T6AB ; clés `zwilling:signal_regler_1204` (celle de T6a) + neuve `netz:material_lage_1204` ; migrations 202210, 202220) — **code GO avec remarques ; porte visuelle sans objet**
+
+Relu le 05.12, 23:05–23:25Z, par M40-R2 (D26). Je n'ai pas écrit ce lot : la mission 8 est allée à M40-T6AB. Base int6 @d79c49f6e2 (ancêtre). Code relu sur
+**9c716d9f43** ; la tête d'origin **c70338b821** n'ajoute que 3 lignes à la fiche (condition D24). 6 commits, tous signés M40-T6AB, sans ligne d'attribution. Rapport
+`A/t6a-bis.md` lu en entier.
+
+- **Balayage (21 fichiers, +1 091 / −11)** : rien d'interdit ; 0 lookbehind ; 0 DELETE ; 0 secret ; pas de cron ; 1 RPC client (`netz_signal_regler_waechter_tage`,
+  lecture). 2 bancs existants modifiés, seulement dans des listes de migrations (`vertretung` NACH + 202210/202220 ; `v3-f2` : 202220 dans `ohne`, car sa garde exige
+  196300 que ce monde rejoue après coup). **Aucune assertion touchée.** eslint : 0 erreur (1 avertissement préexistant, FuhrparkWaechter l. 104).
+- **Les 4 gardes de FuhrparkWaechter : aucune affaiblie.** Le fichier fait toujours **107 lignes** (comme à la base). Seules 2 lignes changent de contenu : l. 14,
+  un import ajouté sur la ligne d'import existante ; l. 94, `{ const r = reglerLot(lot); if (r !== lot) lot.splice(0, lot.length, ...r); }` en tête de ligne, et le reste
+  de la ligne (`lotOhne60`, `sendeAlle(lot)`) est identique à l'octet. Gardes et épinglages rejoués et **verts** : k3-fuhrpark-mittel-09, ba05-tagestakt,
+  fz02-fristen-glocken, vorrat-ruhe, n344, n313, agenten-r12 ×5, S134–S138, qcm-los-f1, signal-einmal (tout `fuhrpark/__tests__` y est).
+- **Sous AUS, rien ne change** : `mitSeuils` rend **la même promesse** (`repository.uebersicht`) ; `seuilsVon` est null, donc `tuevGlockeStufen`, `fuehrerscheinStufe`,
+  la priorité et le texte prennent la ligne d'hier, et `reglerLot` rend le même tableau (`r === lot`, aucun splice). La clé est lue à chaque appel.
+- **Égalité serveur = navigateur des seuils** : `labelNach` (≤ 3e → 7, ≤ 2e → 30, ≤ 1er → 60) suit la règle de `_fz_tuev_soll` / `_fz_fs_soll`. Le jour J du TÜV
+  repasse au palier 0 (map d'hier, inchangée), et le palier 0 ou « abgelaufen » n'a pas d'index dans `LABEL`, donc pas de priorité réglée : **J et abgelaufen restent
+  kritisch** (côté permis aussi : `!abgelaufen && tage > 0`). La validation des réglages est stricte (3 entiers 1–180 strictement décroissants, mots de priorité connus),
+  sinon null, c'est-à-dire la règle d'hier, comme au serveur. Banc ② : les VRAIS gardiens des deux côtés, à 06:00 et 00:30 de Berlin, standard + 4 réglages + 1
+  invalide, contre-épreuve. Rejoué **vert**.
+- **202210 et 202220** : minute 22 (%15 = 7, permis) ; **un seul blob chacun** sur origin. Aucune table, aucune fonction existante redéfinie, 0 DELETE. Inverses :
+  202210 refuse 55000 tant que la clé T6a est AN (sinon le navigateur retomberait aux standards alors que le serveur garde les réglages : la garde est juste) ;
+  202220 refuse 55000 tant que `netz:material_lage_1204` est AN, puis retire ses 3 fonctions.
+- **`_mat_rg_positionen` = `_mat_rg_soll` (196300, le dernier corps en vigueur) à l'octet** : vérifié ici par extraction. Les 145 lignes du corps jusqu'à « continue when
+  not ueber; » exclue sont **identiques**, et la déclaration aussi (`p_ruht` n'est lu qu'à la l. 251 de `_mat_rg_soll`, après la coupe). Après la coupe : 9 lignes, toutes
+  « -- lot T6a-bis » (quantité due, id de la règle, `return next`). Seuls la signature et le type de retour changent. `revoke … from service_role` aussi : personne ne
+  l'appelle en direct, seule la fonction definer le lit. Le banc de parité (6 instants) est vert.
+- **Clé neuve `netz:material_lage_1204` : AUS.** `netz_material_lage_an()` est vrai seulement si `read_from` contient exactement « an ». ETAT-CIBLE.json : entrée 292,
+  `prod: null`, `staging: null`, « RESTE AUS jusqu'au GO M3 ». La RPC demande AUSSI la clé T6a et la Leitung (55000, puis 42501).
+- **D24 / Q1 (« jamais en ordre » sur une lecture tombée)** : **tenu**. Aucun écran ne lit ces deux RPC (grep : seulement les 4 fichiers fuhrpark du gardien, qui est
+  invisible). La lecture du matériel rend `{gelesen: false}` dès que l'état manque ou ne se lit pas (l. 228–239), jamais « 0 cas ». La fiche @c70338b821 écrit la condition
+  pour tout écran futur. Reste vrai (Q1) : pendant la session, une lecture tombée sous AN donne les standards côté navigateur et les réglages côté serveur, donc 2 cloches
+  peuvent différer de priorité ou de palier jusqu'au rechargement. Accepté par D24.
+- **Paire AUS (rejouée)** : `t6abis-aus` vert sur la branche. Copié sur la **base nue d79c49f6e2** (avec `reglerSeuils.js`) : AUS sous 5 formes, « les cloches
+  existent » et « AN + standards = base » **verts** ; « AN + réglage → change » **rouge** (UTC et Berlin). Le rouge AVANT est prouvé.
+- **Bancs rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : légers (110 fichiers : tout `fuhrpark/__tests__`, n344, n313, S134–S138, signal-einmal, vorrat-ruhe, T6a
+  aus/karte/pur, gardes hf-ios, audit-knopf) **1 098/1 098 ×2** ; PGlite (8 fichiers : t6abis-seuils, t6abis-material-lage, a16-signal-regler-waechter, tuev-60-server,
+  netz-signal-regler, v3-f2, vertretung, t12) **106/106 ×2**. Build et manifeste : non rejoués (rapport : 140 et 0 écart).
+- **Fusion dans l'int6 actuelle** (`git merge-tree`) : **3 conflits**, tous des listes (ETAT-CIBLE.md, liste NACH de vertretung-pglite, manifest-abweichungen.json), à
+  résoudre par l'intégrateur en gardant les deux côtés. Aucun conflit de code ni de migration.
+- Questions ouvertes : Q2 (déverrouiller le retour de matériel = lot suivant, M10) ; Q3 (mots de priorité normal/hoch vs info/wichtig, même classe) → M3.
+
+**Verdict code : GO avec remarques.** Pose : 200700 → 201960 → 202210 → 202220, et le front T6a + T6a-bis ensemble avant d'allumer `zwilling:signal_regler_1204`.
+
+**Porte visuelle : sans objet.** Aucun écran neuf ni modifié. Seul le texte du palier 1 d'une cloche change sous AN quand le 1er seuil ≠ 60 (« in weniger als N Tagen »,
+le texte du serveur, décision 62), et il est épinglé par le banc.
