@@ -28,6 +28,7 @@ import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
+import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
@@ -379,7 +380,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {an.messung === true && an.leitung === true && daten && messung !== undefined ? <MessungKarte messung={messung} funktionen={funktionen} /> : null}{/* M9 (03.12) zwilling-messung : clé zwilling:messung_1203 (AUS : rien) */}
       {an.messung === true && an.leitung === true && daten && messung !== undefined ? <LernKarte ich={ich} messung={messung} modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) zwilling-lernen : clé zwilling:lernen_1203 et rôle Leitung (AUS : rien) */}
       {an.wasWaere === true && an.steuerung === true ? <WasWaereKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend}
-        zuordnungen={zuordnungen} heute={heute} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) */}
+        zuordnungen={zuordnungen} heute={heute} {...(wasWaereKomplettAn() ? { komplett: true, messung, steuerungRepo } : {})} /> : null}{/* M9 (03.12) zwilling-was-waere : clé zwilling:was_waere_1203 et droit de la Steuerung (AUS : rien) ; M10 (04.12) T9 : + zwilling:was_waere_komplett_1204 (AUS : les props d'hier) */}
       {entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
 
@@ -436,18 +437,41 @@ function HilfeBlatt({ titel, okLabel, onZu }) {
 /** M9 (03.12) zwilling-was-waere : « Was wäre, wenn? » — trois scénarios, calculés AU CLIC (jamais au rendu), en mémoire : rien
  *  n'est écrit, rien n'est lu de neuf (les modèles, fonctions, dossiers et affectations que l'onglet a déjà). Classes et styles du
  *  Cockpit seulement. Aucun nom de personne : des fonctions. */
-function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
+function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, komplett = false, messung = undefined, steuerungRepo = null }) {
   const basis = useId();
-  const [art, setArt] = useState(null);   // ausfall | ereignis | mehr
-  const [ein, setEin] = useState({ funktion: "", ab: "", tage: "10", ereignis: "", ablauf: "", anzahl: "5" });
+  const voll = komplett === true;   // M10 (04.12) T9 : clé zwilling:was_waere_komplett_1204 (AUS : false, la carte d'hier)
+  const [art, setArt] = useState(null);   // ausfall | ereignis | mehr (T9 AN : + kombi)
+  const [ein, setEin] = useState({ funktion: "", ab: "", tage: "10", ereignis: "", ablauf: "", anzahl: "5", ausAb: "", dauer: "frist" });   // T9 : + ausAb, dauer (AUS : jamais montrés)
   const [ergebnis, setErgebnis] = useState(null);
+  const [liest, setLiest] = useState(false);   // T9 AN : le verlauf (étapes du moteur) est en lecture
+  const motorRef = useRef(undefined);   // T9 AN : le verlauf lu une fois (au premier « Durchspielen » du scénario ①)
   const aktiveF = useMemo(() => (Array.isArray(funktionen) ? funktionen : []).filter((f) => f && f.id && !f.archiviert && !f.archiviert_am), [funktionen]);
   const aktiveM = useMemo(() => (Array.isArray(modelle) ? modelle : []).filter((m) => m && m.id && !m.archiviert && !m.archiviert_am), [modelle]);
+  const draehte = useMemo(() => (voll ? komplettDraehte() : null), [voll]);   // T9 AN : le câblage en vigueur (liens QE compris sous netz:draht_qe_1202)
   // W-2 R6 : la liste des faits se calcule à l'OUVERTURE du scénario ② seulement (pas à chaque rendu du Cockpit), et le clic la réutilise
-  const ereignisse = useMemo(() => (art === "ereignis" ? ereignisListe(modelle) || [] : []), [art, modelle]);
+  const ereignisse = useMemo(() => (voll ? (art === "ereignis" || art === "kombi" ? ereignisListe(modelle, draehte) || [] : [])
+    : (art === "ereignis" ? ereignisListe(modelle) || [] : [])), [art, modelle, voll, draehte]);
   const setze = (k) => (e) => { setEin((x) => ({ ...x, [k]: e.target.value })); setErgebnis(null); };
   const waehle = (a) => { setArt(a); setErgebnis(null); };
+  const rechnenKomplett = async () => {   // T9 AN : au clic seulement ; rien d'écrit ; une seule lecture (le verlauf, déjà lu par la Steuerung)
+    const gemeinsam = { modelle, funktionen, zuordnungen, heute, messung, dauerModus: ein.dauer === "gemessen" ? "gemessen" : "frist" };
+    const ereignisId = ein.ereignis || (ereignisse[0] || {}).id;
+    if (art === "ausfall") {
+      let motor = motorRef.current;
+      if (motor === undefined) {
+        setLiest(true);
+        try { const v = steuerungRepo && typeof steuerungRepo.verlauf === "function" ? await steuerungRepo.verlauf(28) : null; motor = v && typeof v === "object" && !istFehler(v) ? v : null; } catch { motor = null; }
+        if (motor) motorRef.current = motor;   // illisible : « nicht gelesen », relu au prochain clic
+        setLiest(false);
+      }
+      setErgebnis(ausfallKomplett({ ...gemeinsam, laufend, motor, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage }));
+    } else if (art === "ereignis") setErgebnis(ereignisKomplett({ ...gemeinsam, draehte, ereignisId, abTag: ein.ab, ereignisse }));
+    else if (art === "kombi") setErgebnis(ereignisKomplett({ ...gemeinsam, draehte, ereignisId, abTag: ein.ab, ereignisse,
+      ausfall: { funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ausAb, tage: ein.tage } }));
+    else if (art === "mehr") setErgebnis(mehrKomplett({ ...gemeinsam, laufend, draehte, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
+  };
   const rechnen = () => {
+    if (voll) { rechnenKomplett(); return; }
     if (art === "ausfall") setErgebnis(ausfallSzenario({ modelle, funktionen, laufend, zuordnungen, funktionId: ein.funktion || (aktiveF[0] || {}).id, abTag: ein.ab, tage: ein.tage, heute }));
     else if (art === "ereignis") setErgebnis(ereignisSzenario({ modelle, funktionen, ereignisId: ein.ereignis || (ereignisse[0] || {}).id, abTag: ein.ab, heute, ereignisse }));
     else if (art === "mehr") setErgebnis(mehrSzenario({ modelle, funktionen, laufend, ablaufId: ein.ablauf || (aktiveM[0] || {}).id, anzahl: ein.anzahl }));
@@ -460,16 +484,22 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
       {optionen.map((o) => <option key={o.id} value={o.id}>{o.name || o.text}</option>)}
     </JosanWahl>);
   const zeilen = ergebnis && ergebnis.gueltig ? ergebnis.zeilen : [];
+  const TX = voll ? { ...WW, kombi: KT.kombi } : WW;
+  const ohneEreignis = (art === "ereignis" || (voll && art === "kombi")) && !ereignisse.length;
+  const dauerFeld = () => feld(KT.dauer_label, (
+    <JosanWahl className="tb-feld-text" name={`${basis}-dauer`} value={ein.dauer === "gemessen" ? "gemessen" : "frist"} onChange={setze("dauer")} data-wasw-feld="dauer">
+      <option value="frist">{tt(KT.dauer_frist)}</option><option value="gemessen">{tt(KT.dauer_gemessen)}</option>
+    </JosanWahl>));
   return (
     <div style={S.karte} data-cockpit="was-waere">
       <h3 style={S.h}>🔮 {tt(WW.titel)}</h3>
       <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW.was)}</p>
       <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
-        {["ausfall", "ereignis", "mehr"].map((a) => (
+        {(voll ? ["ausfall", "ereignis", "kombi", "mehr"] : ["ausfall", "ereignis", "mehr"]).map((a) => (
           <div key={a} style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
             <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} aria-pressed={art === a}
-              data-wasw-szenario={a} onClick={() => waehle(a)}>{WW[a].ic} {tt(WW[a].text)}</button>
-            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(WW[a].unter)}</p>
+              data-wasw-szenario={a} onClick={() => waehle(a)}>{TX[a].ic} {tt(TX[a].text)}</button>
+            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(TX[a].unter)}</p>
           </div>
         ))}
       </div>
@@ -479,12 +509,34 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute }) {
           {art === "ereignis" && ereignisse.length ? <>{feld("Was passiert?", wahl("ereignis", ereignisse))}{feld("In … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}</> : null}
           {art === "ereignis" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
           {art === "mehr" ? <>{feld("Welcher Ablauf?", wahl("ablauf", aktiveM))}{feld("Wie viele mehr?", zahlFeld("anzahl", 1, WAS_WAERE_MAX_MEHR))}</> : null}
-          <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={art === "ereignis" && !ereignisse.length} title={knopfGrundAn() && art === "ereignis" && !ereignisse.length ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>
+          {voll && art === "kombi" && ereignisse.length ? <>{feld("Was passiert?", wahl("ereignis", ereignisse))}{feld("In … Tagen", zahlFeld("ab", 0, WAS_WAERE_MAX_TAGE))}
+            {feld("Welche Funktion fehlt?", wahl("funktion", aktiveF))}{feld("Fehlt ab in … Tagen", zahlFeld("ausAb", 0, WAS_WAERE_MAX_TAGE))}{feld("Wie viele Tage?", zahlFeld("tage", 1, WAS_WAERE_MAX_TAGE))}</> : null}
+          {voll && art === "kombi" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
+          {voll && !ohneEreignis ? dauerFeld() : null}
+          <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={ohneEreignis || (voll && liest)} title={knopfGrundAn() && ohneEreignis ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>▶ {tt(WW.rechnen)}</button>{/* T9 : ohneEreignis = hier (art ereignis, liste vide) ; + kombi et la lecture en cours sous la clé AN */}
         </div>
       ) : null}
       <div aria-live="polite" aria-atomic="true">
         {ergebnis && !ergebnis.gueltig ? <p className="tb-fehler" data-wasw-fehler="">{tt("Bitte die Angaben prüfen.")}</p> : null}
-        {ergebnis && ergebnis.gueltig ? (
+        {voll && liest ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-liest="">{tt(KT.laedt)}</p> : null}
+        {voll && ergebnis && ergebnis.gueltig ? (
+          <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-wasw-ergebnis={art}>
+            <p style={S.satz} data-wasw-satz="">{ergebnis.satz}</p>
+            {(ergebnis.listen || []).filter((l) => l.zeilen.length).map((l) => (
+              <div key={l.art} style={{ display: "grid", gap: "var(--sp-1)", minWidth: 0 }} data-wasw-teil={l.art}>
+                <h4 style={{ ...S.h, fontSize: "var(--fs-sm)" }}>{tt(l.titel)}</h4>
+                <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" }} data-wasw-liste="">
+                  {l.zeilen.slice(0, WAS_WAERE_LISTE).map((z, i) => <li key={i} style={S.text}>{z.text}</li>)}
+                </ul>
+                {l.zeilen.length > WAS_WAERE_LISTE ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-weitere="">… {tt(WW.weitere)} ({l.zeilen.length - WAS_WAERE_LISTE})</p> : null}
+              </div>
+            ))}
+            {ergebnis.nichtGelesen.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-nicht-gelesen="">{tt(WW.nicht_gelesen)}: {ergebnis.nichtGelesen.join(", ")}</p> : null}
+            {ergebnis.dauerText ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-dauer="">{ergebnis.dauerText}</p> : null}
+            <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(KT.annahme)}</p>
+          </div>
+        ) : null}
+        {!voll && ergebnis && ergebnis.gueltig ? (
           <div style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0 }} data-wasw-ergebnis={art}>
             <p style={S.satz} data-wasw-satz="">{ergebnis.satz}</p>
             {zeilen.length ? <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" }} data-wasw-liste="">
