@@ -47,3 +47,4 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - 03.12 : nouvelle base prod 35e5c3b641 fusionnée (merge propre, aucun fichier M11 touché) → tête de56c66aaa. Rejoués : moteur 52 · écrans 22 · gestes 13 · preisfix 3 · AUS md5 36/36 · motiv pglite 9 · manifeste 2 · T12 6 : passed.
 
 - 2026-12-04T00:49Z · registre hygiene-base c-eventlog ⑤ (demande M3) : +1 trg_18f_nachtrag_motiv_server vérifié par nom, 124→125 → m11/nachtrag-modell-1203 @ 63d63be207. Banc seul : n=126 (le +1 restant = base, M13). SHA envoyé à M3.
+- 2026-12-04T02:12Z · fusion prod e379d421f4 → m11/nachtrag-modell-1203 @ 5b473f636d (union manifest ; md5 à horloge figée 03.12 ; import replié ligne 36, ancres lv-lose-schirm intactes). Bancs verts sauf ⑤ (+1 base, M13). SHA envoyé à M3.
