@@ -370,3 +370,55 @@ depuis la base, tous signés M10-A13, sans ligne d'attribution). Rapport `A/t17-
   en pilule pleine largeur à côté de la pilule compacte de T17. A13 le signale lui-même ; à corriger par A1b, puis recapture des deux parties ensemble.
 - Ce qui va : en-tête ►/▼, pilules à la même hauteur, sombre lisible, « Übernehmen » désactivé avec son motif (« Bitte gib einen Grund an »), « Verwerfen »/« Zurücksetzen »
   présents, version et « Gilt jetzt » à jour après Übernehmen, aucun id technique à l'écran (noms d'Ablauf et de fonction lisibles), ni emoji dans la partie T17.
+
+## 16. T1-greffe @57a18d38b0 — `m10/a-t1-greffe-1204` (M40-T1G ; clés `netz:schritt_ende_1204` serveur (celle d'A5) + `zwilling:schritt_ende_1204` client ; migration 20261204201990) — **code GO avec remarques ; porte visuelle GO avec remarques**
+
+Relu le 04.12, 22:30–22:55Z, par M40-R2 (mission D22 n° 1). Base int6 @974bb13f1b, ancêtre de la tête et contenue dans l'int6 actuelle (@ac3b2d06cb).
+9 commits, tous signés M40-T1G, sans ligne d'attribution. Rapport `A/t1-greffe.md` lu ; 20 captures `captures-visuel-1204/T1-greffe/`.
+
+- **Balayage (32 fichiers, +2 837 / −17)** : rien d'interdit ; 0 lookbehind ; 0 DELETE ni TRUNCATE ; 0 secret ; pas de cron ; aucune table de paie lue. Écritures client :
+  3 RPC seulement (`netz_schritt_ende_lesen`, `netz_schritt_erledigt`, `netz_schritt_ende_meine`). **8 bancs existants modifiés** : seulement des listes de migrations
+  (201990 en tête des « derniers corps », ou dans `ohne` des mondes qui s'arrêtent avant 201950). **Aucune assertion affaiblie** (diff relu ligne par ligne). eslint 0.
+- **Numéro 201990** : minute 19, %15 = 4 (permis) ; un seul blob sur origin (le lot). Il reste à confirmer par M3.
+- **Corps à l'octet (vérifiés ici)** : sans leurs lignes « -- lot T1-greffe », `netz_motor_ticken` = corps de 201950 (e87f9e93…, +4 lignes),
+  `netz_motor_fakt_da` = corps de 200230 (ad1a4f52…, +3), `netz_motor_aktion_anlegen` = corps de 20261204100000 (5b57d0a5…, +1). L'inverse rend les trois mêmes md5.
+  Ces trois corps sont les derniers en vigueur dans l'int6 actuelle (blobs 201950/200230/100000 identiques entre 974bb13f1b et ac3b2d06cb). Aucune branche ne les
+  redéfinit après 201990 (seule exception : l'ancien conteneur `zw-schritt-ende-1204`, 200410, jamais posé). T6b (200800) ne touche que `ausfuehren` : pas de conflit.
+  La garde de pose refuse si A5 ou les lignes « -- lot T17 » manquent.
+- **E1–E3 (D21)** : **E1** pas de redéfinition de `tagesbericht_netz_lage` : juste, une seule vérité (A5) ; `_fertig/_fertig_da` lisent `netz_schritt_ende_ketten` d'A5.
+  **E2** la décision 2 est dans `netz_motor_aktion_anlegen` : vérifié, c'est la porte commune au relais réel (via `ausfuehren`) et simulé (ticken) ; la ligne
+  ne joue que sous `netz_schritt_ende_an()` et seulement pour `weitergeben` vers une étape absente. **E3** `netz_schritt_ende_meine()` (authenticated) :
+  `where x.traeger = auth.uid()`, ni personne, ni Anlass, 42501 sans uid. Les trois écarts sont acceptables, à confirmer par M10/A16c à la fusion.
+- **Droits de `netz_schritt_erledigt`** : 55000 (clé, moteur éteint, mode test), 42501 si ni porteur ni compte `leitung`, 22023 si étape inconnue. Il ferme par la porte
+  existante `netz_motor_ausfuehren`, avec une ligne de journal propre. **Remarque** : le message (serveur et client) dit « oder die Geschäftsführung » alors que le test
+  est `tagesbericht_ablauf_konto() = 'leitung'`. Les deux mots doivent nommer le même compte ; à aligner sur le libellé de la maison (D9/M10).
+- **Ancien blob 201320** : la branche porte 6ac2176eca (celui de sa base 974bb13f1b) et ne le modifie pas. `git merge-tree` dans l'int6 actuelle : **sans conflit**,
+  201320 = **356e7614f9** (le bon). → Sans danger SI seule la fusion dans l'int6 part en pose. La branche seule ne doit jamais partir. Corollaire : le rouge t12 de la
+  branche (Q1 : `…verantwortung_1204` invisible à la regex dans l'ancien blob) disparaît après la fusion ; il reste celui de la clé G2 (déjà connu).
+- **R2 — même mécanisme que R1 (§15), pour A16b avant la pose de l'int6** : l'inverse de **201950** remet `netz_motor_ticken` au corps de 200400 sans regarder si
+  201990 est posé. Scénario : T1-greffe posé, on retire T17 seul (inverse 201950). Résultat : les 4 lignes « -- lot T1-greffe » de ticken disparaissent sans bruit, alors que
+  la clé `netz:schritt_ende_1204` peut être AN. Le catalogue n'est plus lu, les étapes nées du moteur ne se ferment plus que par « Erledigt ». Correction : l'inverse
+  de 201950 refuse (55000) tant que ticken porte une ligne « -- lot T1-greffe ». C'est cohérent avec la garde de pose de 201990, qui exige 201950.
+- **Paires AUS (rejouées)** : client `schritt-ende-greffe-1204-aus` vert sur la branche. Sur la **base nue 974bb13f1b** : AUS **vert**, contre-épreuve AN **rouge**
+  (UTC et Berlin). Moteur `netz-schritt-ende-greffe-1204-aus-pglite` : AUS vert sur la branche et sur la base. **Remarque** : sa contre-épreuve « an » est **VERTE sur la
+  base aussi**, car la clé serveur est celle d'A5 et l'allumer change déjà le moteur sans la greffe. Elle prouve que la clé commande A5, pas la greffe. La preuve propre
+  à la greffe est le ⓪ du PGlite du lot (rouge sur la base, selon le rapport). Rejoint Q3 : une clé serveur propre à la greffe rendrait la contre-épreuve probante.
+- **Bancs rejoués (UTC et Berlin, `--maxWorkers=1`, flock)** : légers (10 fichiers : aus client, schalter, gardes hf-ios, audit-knopf, regler-simulation,
+  2 simulationsbericht, verantwortung-aus, vorschlaege-folgen-client) **63/64 ×2**. Le rouge est audit-knopf, avec 8 boutons tous hérités de la base 974bb13f1b
+  (EskalationKetteTeil, EskalationVerantwortungKarte avant edf67546fb, FunktionReglerKarte, VerteilungKarte), **aucun dans NetzSchrittErledigt.jsx** ; l'int6 actuelle est
+  verte (décision 101). PGlite (14 fichiers : greffe, greffe-aus, schritt-ende-gleich, a16-verantwortung-motor, motor-2/3, schritt-ende A5, verantwortung-gleich,
+  eskalation-ablauf, netz-verantwortung, vertretung, gleichlauf-1201, signal-weg, t12) **164/165 ×2** (le rouge est t12, Q1, voir ci-dessus). Chromium
+  `schritt-ende-greffe-1204-browser` **3/3 ×2**. Build **140** (au plafond). `db-manifest vergleich` **0 écart** (3 019 acceptés).
+
+**Verdict code : GO avec remarques.** Pose : par la fusion dans l'int6 seulement. R2 doit être corrigée par A16b. Le libellé « Geschäftsführung »/`leitung` est à aligner.
+
+**Porte visuelle : GO avec remarques** (20 captures ; regardées : an-390-hell, an-refus-1280-dunkel, an-erledigt-390-dunkel, an-nicht-gelesen-390-hell).
+La scène est sous `.app-bg` avec la vraie feuille : police de la maison, clair et sombre lisibles. Le bloc « Vom Netz gestartete Schritte » reprend les classes existantes
+(tb-ablauf). Le refus est dit en mots dans un bandeau d'erreur, au-dessus de la liste. « Als erledigt eingetragen. » s'affiche et l'étape quitte la liste. « Nicht gelesen. »
+n'est jamais présenté comme « rien à faire ».
+- (a) `fahrgemeinschaft_ausfall · Schritt 3 von 3` : un identifiant technique à l'écran. C'est **permis par D9** (pas de nom dans le Stamm → l'id tel quel, signalé :
+  Q2), donc pas de NON ici, contrairement à T12/T14 qui étaient antérieurs à D9. Mais la scène l'a VOULU (`name: "fahrgemeinschaft_ausfall"`). Il faut que M3 dise si
+  cet Ablauf a vraiment un nom vide en prod ; sinon, ce cas n'arrive pas.
+- (b) Deux boutons voisins : « Erledigt melden » (contour, étapes de « Meine Ablauf-Schritte ») et « Erledigt » (or plein, étapes du Netz). Leurs sens sont proches et
+  leurs styles différents. Ce n'est pas bloquant, mais la Leitung devrait trancher : même mot et même poids, ou une phrase qui dit la différence.
+- (c) « Nicht gelesen. » seul : il manque un « bitte später erneut » ou un bouton « Erneut lesen » (le composant ne relit qu'au montage).
