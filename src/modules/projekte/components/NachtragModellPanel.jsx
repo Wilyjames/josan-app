@@ -12,6 +12,7 @@
 //  Le drapeau nachtragModell du projet : la Leitung seule (décision M3, `darfLeitung`).
 // ============================================================
 import { useMemo, useState } from "react";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // 04.12 (M11)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
@@ -22,7 +23,7 @@ import { projekteRepository } from "../repository.js";
 import { schreibGeste } from "../eingabe.js";
 import { nachtragNaechste } from "../nachtrag.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
-import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer } from "../nachtragModell.js";
+import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer, modellStatus } from "../nachtragModell.js";
 import { LnErfassen, LnRechnungNrFeld, RechnungsSchluesselFeld } from "./LvLosePanel.jsx";   // revue M3 (M2) : les saisies de LosBlock, réutilisées
 import { lvRechnungenLesen, lvImportieren, fuerSchirm, modellNachtraege } from "../nachtragModellSchirm.js";
 import TrackerCockpit from "./TrackerCockpit.jsx";
@@ -39,6 +40,7 @@ const menge = (x) => (x == null ? "" : (+x).toLocaleString("de-DE", { maximumFra
 const tag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
 const ctEuro = (c) => euro((+c || 0) / 100);
 const STATUS_CHIP = { [MODELL_STATUS.ENTWURF]: "grau", [MODELL_STATUS.BEANTRAGT]: "orange", [MODELL_STATUS.GENEHMIGT]: "gruen", [MODELL_STATUS.ABGELEHNT]: "rot", [MODELL_STATUS.STORNIERT]: "grau" };
+const NM_ICON = { [MODELL_STATUS.BEANTRAGT]: "send", [MODELL_STATUS.GENEHMIGT]: "check", [MODELL_STATUS.ABGELEHNT]: "kreuz", [MODELL_STATUS.STORNIERT]: "kreuz" };   // 04.12 (M11) : plus de « → »
 const GESTE_WORT = { [MODELL_STATUS.BEANTRAGT]: "beantragen", [MODELL_STATUS.GENEHMIGT]: "genehmigt (Kunde)", [MODELL_STATUS.ABGELEHNT]: "abgelehnt (Kunde)", [MODELL_STATUS.STORNIERT]: "stornieren" };
 
 /** Le bouton « Mengenermittlung importieren (xlsx) » — partagé avec NachtragModellPanel (M11). */
@@ -58,8 +60,8 @@ export function ModellSchalter({ projekt = {}, darfLeitung = false, onSpeichern 
   const an = projekt.nachtragModell === true;
   return (
     <div className="no-print pj-abstand" data-testid="nm-schalter">
-      <label style={{ minHeight: 44, display: "inline-flex", alignItems: "center", gap: 8, cursor: darfLeitung ? "pointer" : "default" }}>
-        <input type="checkbox" data-testid="nm-schalter-box" checked={an} disabled={!darfLeitung} style={{ width: 22, height: 22 }}
+      <label className={"nm-schalter-l" + (darfLeitung ? " klickbar" : "")}>   {/* 04.12 (M11, M3 a) : case à la taille de la maison, plus 22 px */}
+        <input type="checkbox" data-testid="nm-schalter-box" checked={an} disabled={!darfLeitung}
           onChange={(e) => { if (darfLeitung && onSpeichern) onSpeichern({ nachtragModell: !!e.target.checked }); }} />
         {tt("Nachtrag-Modell für dieses Projekt")}
       </label>
@@ -68,48 +70,73 @@ export function ModellSchalter({ projekt = {}, darfLeitung = false, onSpeichern 
   );
 }
 
+// 04.12 (M11, M3 « PAS POSABLE » tour 2, points 1-2) : des en-têtes COURTS (libellé entier en title et data-lbl) — le
+// tableau tient dans 1280 sans rien cacher ; au téléphone, une ligne par Los (styles/projektFormat.js ⑧).
+const Kopf = ({ kurz, lang, r: rechts, mehr }) => <th className={[rechts && "r", mehr && "nm-mehr-sp"].filter(Boolean).join(" ") || undefined} title={tt(lang)}>{tt(kurz)}</th>;
 function Uebersicht({ stand, projekt }) {
   const name = (t) => clean(((projekt.lose || []).find((l) => l && l.id === t.losId) || {}).kurz) || `Los ${t.code}`;
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="nm-tbl-wrap">
       <table className="tbl" data-testid="nm-uebersicht"><thead><tr>
-        <th>{tt("Los")}</th><th className="r">{tt("Entwürfe")}</th><th className="r">{tt("beantragt offen (Anz.)")}</th><th className="r">{tt("davon überfällig")}</th><th className="r">{tt("ohne Position")}</th>
-        <th className="r">{tt("genehmigt (Anz.)")}</th><th className="r">{tt("abgelehnt (Anz.)")}</th>
-        <th className="r">{tt("Beantragt offen netto")}</th><th className="r">{tt("Genehmigt netto")}</th><th className="r">{tt("Genehmigt brutto")}</th>
+        <Kopf kurz="Los" lang="Los" /><Kopf r kurz="Entwürfe" lang="Entwürfe" /><Kopf r kurz="Offen" lang="beantragt offen (Anz.)" /><Kopf r kurz="Überfällig" lang="davon überfällig" /><Kopf r kurz="o. Pos." lang="ohne Position" />
+        <Kopf r kurz="Gen." lang="genehmigt (Anz.)" /><Kopf r kurz="Abgel." lang="abgelehnt (Anz.)" />
+        <Kopf r kurz="Offen netto" lang="Beantragt offen netto" /><Kopf r kurz="Gen. netto" lang="Genehmigt netto" /><Kopf r kurz="Gen. brutto" lang="Genehmigt brutto" />
       </tr></thead><tbody>
         {stand.lose.map((t) => (
           <tr key={t.losId} data-testid={`nm-uebersicht-${t.losId}`}>
-            <td>{name(t)}</td><td className="r tnum">{t.kpi.entwuerfe}</td><td className="r tnum">{t.kpi.beantragtOffen}</td>
-            <td className={"r tnum" + (t.kpi.ueberfaellig > 0 ? " trk-rot" : "")}>{t.kpi.ueberfaellig}</td><td className={"r tnum" + (t.kpi.ohnePosition > 0 ? " trk-rot" : "")}>{t.kpi.ohnePosition}</td>
-            <td className="r tnum">{t.kpi.genehmigt}</td><td className="r tnum">{t.kpi.abgelehnt}</td>
-            <td className="r tnum">{ctEuro(t.kpi.beantragtOffenCt)}</td><td className="r tnum">{ctEuro(t.kpi.genehmigtCt)}</td><td className="r tnum">{ctEuro(t.kpi.genehmigtBruttoCt)}</td>
+            <td data-lbl={tt("Los")}>{name(t)}</td><td className="r tnum" data-lbl={tt("Entwürfe")} data-k={tt("Entw.")}>{t.kpi.entwuerfe}</td><td className="r tnum" data-lbl={tt("beantragt offen (Anz.)")} data-k={tt("offen")}>{t.kpi.beantragtOffen}</td>
+            <td className={"r tnum" + (t.kpi.ueberfaellig > 0 ? " trk-rot" : "")} data-lbl={tt("davon überfällig")} data-k={tt("überf.")}>{t.kpi.ueberfaellig}</td><td className={"r tnum" + (t.kpi.ohnePosition > 0 ? " trk-rot" : "")} data-lbl={tt("ohne Position")} data-k={tt("o. Pos.")}>{t.kpi.ohnePosition}</td>
+            <td className="r tnum" data-lbl={tt("genehmigt (Anz.)")} data-k={tt("gen.")}>{t.kpi.genehmigt}</td><td className="r tnum" data-lbl={tt("abgelehnt (Anz.)")} data-k={tt("abgel.")}>{t.kpi.abgelehnt}</td>
+            <td className="r tnum" data-lbl={tt("Beantragt offen netto")} data-k={tt("offen")}>{ctEuro(t.kpi.beantragtOffenCt)}</td><td className="r tnum nm-ue-gen" data-lbl={tt("Genehmigt netto")} data-k={tt("genehmigt")}>{ctEuro(t.kpi.genehmigtCt)}</td><td className="r tnum" data-lbl={tt("Genehmigt brutto")} data-k={tt("brutto")}>{ctEuro(t.kpi.genehmigtBruttoCt)}</td>
           </tr>))}
       </tbody></table>
     </div>
   );
 }
 
-function Register({ stand, projekt }) {
+// 04.12 (M11, M3 tour 2, points 1, 2 et 4) : au bureau un tableau de 9 colonnes + ⌄ ; Preis, beantragt am, brutto,
+// Bemerkung ET les gestes d'aujourd'hui d'un NT sans décision en cours (« … » = modellExtras) se déplient sous la ligne —
+// plus de liste NT en doublon sous le tableau. Au téléphone (≤ 620 px) : une carte par ligne (NT-Nr + Status en tête,
+// Los · Position, Kurztext, montant à droite), le reste derrière le même ⌄.
+function Register({ stand, projekt, extras = null }) {
+  const [auf, setAuf] = useState(() => new Set());
   const name = (losId) => { const t = stand.lose.find((x) => x.losId === losId) || {}; return clean(((projekt.lose || []).find((l) => l && l.id === losId) || {}).kurz) || `Los ${t.code || ""}`; };
   const tage = (stand.param && stand.param.nachfassenTage) || 14;
   if (!stand.register.length) return <div className="hint" data-testid="nm-register-leer">{tt("Noch kein Nachtrag im Register.")}</div>;
+  const kippen = (k) => setAuf((o) => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
+  const gesehen = new Set();
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="nm-tbl-wrap">
       <table className="tbl trk-tbl" data-testid="nm-register"><thead><tr>
-        <th>{tt("NT-Nr.")}</th><th>{tt("Los")}</th><th>{tt("Position")}</th><th>{tt("Kurztext")}</th><th className="r">{tt("Preis €")}</th>
-        <th className="r">{tt("Menge beantragt")}</th><th className="r">{tt("Betrag beantragt netto")}</th><th>{tt("beantragt am")}</th><th>{tt("Status")}</th>
-        <th className="r">{tt("Menge genehmigt")}</th><th className="r">{tt("Betrag genehmigt netto")}</th><th className="r">{tt("Budget-Wirkung brutto")}</th><th>{tt("Bemerkung")}</th>
+        <Kopf kurz="NT-Nr." lang="NT-Nr." /><Kopf kurz="Los" lang="Los" /><Kopf kurz="Pos." lang="Position" /><Kopf kurz="Kurztext" lang="Kurztext" /><Kopf r mehr kurz="Preis €" lang="Preis €" />
+        <Kopf r kurz="Menge" lang="Menge beantragt" /><Kopf r kurz="Betrag" lang="Betrag beantragt netto" /><Kopf mehr kurz="beantragt am" lang="beantragt am" /><Kopf kurz="Status" lang="Status" />
+        <Kopf r kurz="Menge gen." lang="Menge genehmigt" /><Kopf r kurz="Betrag gen." lang="Betrag genehmigt netto" /><Kopf r mehr kurz="Budget-Wirkung brutto" lang="Budget-Wirkung brutto" /><Kopf mehr kurz="Bemerkung" lang="Bemerkung" />
+        <th className="nm-auf" aria-label={tt("Details")} />
       </tr></thead><tbody>
-        {stand.register.map((z) => (
-          <tr key={z.schluessel} data-testid="nm-register-zeile" data-status={z.status}>
-            <td className="tnum">{z.ntNr}</td><td>{name(z.losId)}</td><td className="tnum">{z.ohnePosition ? <span className="kf-chip rot" data-testid="nm-ohne-position">⚠ {tt("ohne Position")}</span> : z.position}</td><td>{z.kurztext}</td>
-            <td className="r tnum">{euro(z.preis)}<div className="fns" data-testid="nm-preis-art">{tt(z.preisFix ? "fest (beim Beantragen)" : "LV-Preis (vorläufig)")}</div></td>
-            <td className="r tnum">{menge(z.mengeBeantragt)}</td><td className="r tnum">{ctEuro(z.betragBeantragtCt)}</td><td className="tnum">{tag(z.beantragtAm)}</td>
-            <td><span className={"kf-chip " + (STATUS_CHIP[z.status] || "grau")}>{tt(z.status)}</span>
+        {stand.register.map((z) => {
+          const erste = !gesehen.has(z.nachtragId); gesehen.add(z.nachtragId);
+          const mehr = erste && typeof extras === "function" ? extras(z.nachtragId) : null;
+          const offen = auf.has(z.schluessel);
+          return [
+          <tr key={z.schluessel} data-testid="nm-register-zeile" data-status={z.status} className={offen ? "nm-offen" : undefined}>
+            <td className="tnum" data-lbl={tt("NT-Nr.")}>{z.ntNr}</td><td data-lbl={tt("Los")}>{name(z.losId)}</td><td className="tnum" data-lbl={tt("Position")}>{z.ohnePosition ? <span className="kf-chip rot" data-testid="nm-ohne-position">{tt("ohne Position")}</span> : z.position}</td><td data-lbl={tt("Kurztext")}>{z.kurztext}</td>
+            <td className="r tnum nm-mehr-sp" data-lbl={tt("Preis €")}>{euro(z.preis)}<div className="fns" data-testid="nm-preis-art">{tt(z.preisFix ? "fest (beim Beantragen)" : "LV-Preis (vorläufig)")}</div></td>
+            <td className="r tnum" data-lbl={tt("Menge beantragt")}>{menge(z.mengeBeantragt)}</td><td className="r tnum" data-lbl={tt("Betrag beantragt netto")}>{ctEuro(z.betragBeantragtCt)}</td><td className="tnum nm-mehr-sp" data-lbl={tt("beantragt am")}>{tag(z.beantragtAm)}</td>
+            <td data-lbl={tt("Status")}><span className={"kf-chip " + (STATUS_CHIP[z.status] || "grau")}>{tt(z.status)}</span>
               {z.ueberfaellig && <div><span className="kf-chip rot" data-testid="nm-ueberfaellig">{tt("nachfassen")} ({z.alterTage} {tt("Tage")} &gt; {tage})</span></div>}</td>
-            <td className={"r tnum" + (z.mengeFehlt ? " trk-rot" : "")}>{z.status === MODELL_STATUS.GENEHMIGT ? (z.mengeFehlt ? tt("fehlt") : menge(z.mengeGenehmigt)) : ""}</td>
-            <td className="r tnum">{ctEuro(z.betragGenehmigtCt)}</td><td className="r tnum">{ctEuro(z.bruttoCt)}</td><td>{z.bemerkung}</td>
-          </tr>))}
+            <td className={"r tnum" + (z.mengeFehlt ? " trk-rot" : "")} data-lbl={tt("Menge genehmigt")}>{z.status === MODELL_STATUS.GENEHMIGT ? (z.mengeFehlt ? tt("fehlt") : menge(z.mengeGenehmigt)) : ""}</td>
+            <td className="r tnum" data-lbl={tt("Betrag genehmigt netto")}>{ctEuro(z.betragGenehmigtCt)}</td><td className="r tnum nm-mehr-sp" data-lbl={tt("Budget-Wirkung brutto")}>{ctEuro(z.bruttoCt)}</td><td className="nm-mehr-sp" data-lbl={tt("Bemerkung")}>{z.bemerkung}</td>
+            <td className="nm-auf"><button type="button" className="btn-ghost sm pj-reg-knopf" aria-expanded={offen} aria-label={tt("Details")} title={tt("Details")} onClick={() => kippen(z.schluessel)}><span className="pj-reg-chev" aria-hidden="true" /></button></td>
+          </tr>,
+          offen && <tr key={z.schluessel + ":d"} className="nm-detail"><td colSpan={14}>
+            <dl className="pj-reg-dl">
+              <div><dt>{tt("Preis €")}</dt><dd className="tnum">{euro(z.preis)} · {tt(z.preisFix ? "fest (beim Beantragen)" : "LV-Preis (vorläufig)")}</dd></div>
+              <div><dt>{tt("beantragt am")}</dt><dd className="tnum">{tag(z.beantragtAm) || "—"}</dd></div>
+              <div><dt>{tt("Budget-Wirkung brutto")}</dt><dd className="tnum">{ctEuro(z.bruttoCt)}</dd></div>
+              <div className="pj-reg-dl-breit"><dt>{tt("Bemerkung")}</dt><dd>{z.bemerkung || "—"}</dd></div>
+            </dl>
+            {mehr && <div className="kf-lt-akt no-print nm-akt" data-testid="nm-mehr">{mehr}</div>}</td></tr>,
+        ]; })}
       </tbody></table>
     </div>
   );
@@ -136,6 +163,16 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const lose = ok ? stand.lose : [];
   const kurz = (t) => `Los ${t.code}`;
   const losVon = (n) => (projekt.lose || []).find((l) => l && `lv:${l.id}` === clean(n && n.ref)) || null;   // D11 : le Los dont le LV fige le prix
+  // revue M3 13:38 (a)(b) : la carte de décision lit Kurztext et prix au LV du Los, comme le registre du dessus
+  // (Entwurf → prix du LV ; dès Beantragt → le prix figé de la position, sinon celui du LV). Vue seulement, rien n'est écrit.
+  const kartenSicht = (n) => {
+    const los = losVon(n); const nk = (x) => clean(x).replace(/\.+$/, "");
+    const lv = new Map(((los && los.positionen) || []).filter(Boolean).map((p) => [nk(p.nr), p]));
+    const entwurf = modellStatus(n && n.status) === MODELL_STATUS.ENTWURF;
+    return { ...n, positionen: ((n && n.positionen) || []).map((p) => { const q = p && lv.get(nk(p.nr)); if (!q) return p;
+      const zahl = p.preis !== "" && p.preis != null && Number.isFinite(+p.preis);
+      return { ...p, kurztext: clean(q.kurztext) || p.kurztext, preis: entwurf || !zahl ? q.preis : p.preis }; }) };
+  };
   const onLos = (id) => (fn) => speichern((p) => ({ lose: (p.lose || []).map((l) => (l && l.id === id ? fn(l) : l)) }));
   // revue M3 (9) : un NT encore en cours (Entwurf ou Beantragt) pour ce Los → avertissement, SANS blocage.
   const laufendFuer = (losId) => (losId ? alle.filter((x) => x && clean(x.ref) === `lv:${losId}` && ["erfasst", "pruefung", "eingereicht"].includes(x.status)) : []);
@@ -156,7 +193,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
       const wirkung = g.nach === MODELL_STATUS.GENEHMIGT ? tt("Menge und Budget des Loses steigen um die genehmigte Menge.")
         : g.nach === MODELL_STATUS.ABGELEHNT ? tt("Der Nachtrag zählt nur noch als abgelehnt.") : tt("Der genehmigte Nachtrag wird storniert: Menge und Budget des Loses sinken wieder.");
       const sicher = await frage({ titel: tt("Bist du sicher?"), text: `${ntNr} · ${clean(n.betreff)} — ${betragModell(n)}`,
-        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(n, mengenGenehmigt))}\n\n` : "") + wirkung + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}` : ""),
+        details: (mengenGenehmigt ? `${tt("Betrag genehmigt netto")}: ${euro(betragGenehmigtVorschau(kartenSicht(n), mengenGenehmigt))}\n\n` : "") + wirkung + (notiz ? `\n\n${tt("Grund der Entscheidung")}: ${notiz}` : ""),
         gefahr: g.nach !== MODELL_STATUS.GENEHMIGT, okLabel: tt(GESTE_WORT[g.nach] || g.nach) });
       if (!sicher) return;
     }
@@ -198,14 +235,20 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const dbAbw = lose.filter((t) => t.kpi.budgetDbAbweichungCt != null && t.kpi.budgetDbAbweichungCt !== 0);
 
   return (
-    <section className="sec" data-testid="nachtrag-modell">
+    <section className="sec nm" data-testid="nachtrag-modell">
       <div className="sec-h"><span className="sec-t">{tt("Nachtrag-Modell")}</span>
         {ok && <span className="fns">{tt("Stand")} {tag(heute)} · {tt("Beträge netto")}</span>}</div>
       <div className="sec-b" style={{ minWidth: 0 }}>
-        {(v.auftraggeber || v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
-        <div className="seg2 wide no-print" role="tablist" aria-label={tt("Nachtrag-Modell")} data-testid="nm-ansichten" style={{ flexWrap: "wrap", rowGap: 3 }}>
+        {/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (cahier M3) : le contexte du contrat en ligne de méta sous le titre (le Kunde
+            en tête, puis Vergabe-Nr., puis la Maßnahme), et les onglets de la maison (soulignés, jamais tronqués). */}
+        {(v.auftraggeber || v.vergabeNr || v.massnahme) && <div className="nm-kontext" data-testid="nm-kontext">
+          {v.auftraggeber && <span className="nm-kontext-kunde">{v.auftraggeber}</span>}
+          {v.vergabeNr && <span>{tt("Vergabe-Nr.")} {v.vergabeNr}</span>}
+          {v.massnahme && <span>{v.massnahme}</span>}
+        </div>}
+        <div className="nm-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Modell")} data-testid="nm-ansichten">
           {ansichten.map(([id, wort]) => (
-            <button key={id} type="button" role="tab" aria-selected={ansicht === id} className={ansicht === id ? "on" : ""} style={{ minHeight: 44 }}
+            <button key={id} type="button" role="tab" aria-selected={ansicht === id} className={ansicht === id ? "on" : ""}
               data-testid={`nm-ansicht-${id}`} onClick={() => setAnsicht(id)}>{wort}</button>
           ))}
         </div>
@@ -223,35 +266,48 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
         {ok && ansicht === "alarm" && <TrackerAlarm projekt={projekt} daten={daten} heute={heute} an bloecke={lose.map((t) => t.alarm)} darf={darfNachtrag}
           onAktion={({ art, losId }) => { if (art === "beantragen") { setAntragLos(losId); setAnsicht("antrag"); } else if (art === "nachfassen") setAnsicht("nachtraege"); }} />}
 
-        {ok && ansicht === "nachtraege" && <div data-testid="nm-nachtraege">
+        {ok && ansicht === "nachtraege" && <div data-testid="nm-nachtraege" className="nm-nachtraege">
+          {/* 04.12 (M11, M3 tour 2, points 3-5) : l'aide repliée ; une CARTE par NT à décider (en-tête Nr · Status · Betreff ·
+              montant ; Menge genehmigt et Grund sur une ligne ; UNE action principale, la secondaire, le reste dans « … ») ;
+              les NT sans décision en cours n'ont plus de liste en doublon — leurs gestes vivent dans le ⌄ du registre. */}
+          <details className="pj-hilfe"><summary className="pj-hilfe-k"><LinienIcon name="info" size={16} />{tt("So funktioniert's")}</summary>
+            <div className="hint">{tt("Status Genehmigt + Menge genehmigt → Menge der Position UND Budget des Loses steigen. Beantragt → Alarm-Zentrale „NT läuft – nachfassen“. Der Preis wird beim Beantragen festgeschrieben.")}</div></details>
           <Uebersicht stand={stand} projekt={projekt} />
-          <Register stand={stand} projekt={projekt} />
-          <div className="hint">{tt("Status Genehmigt + Menge genehmigt → Menge der Position UND Budget des Loses steigen. Beantragt → Alarm-Zentrale „NT läuft – nachfassen“. Der Preis wird beim Beantragen festgeschrieben.")}</div>
-          {eintraege.length > 0 && <ul className="kf-liste pj-abstand" data-testid="nm-gesten">
+          <Register stand={stand} projekt={projekt} extras={typeof modellExtras === "function" ? (id) => { const e = eintraege.find((x) => x.n.id === id); if (!e) return null; const g = modellSchritte(e.n.status, { stornoAn }).filter((x) => darfNachtrag && (!x.entscheiden || darfEntscheiden)); return g.length ? null : modellExtras(e.n); } : null} />
+          {eintraege.some((e) => modellSchritte(e.n.status, { stornoAn }).some((g) => darfNachtrag && (!g.entscheiden || darfEntscheiden))) && <ul className="nm-karten" data-testid="nm-gesten">
             {eintraege.map((e) => {
               const { n } = e;
               const gesten = modellSchritte(n.status, { stornoAn }).filter((g) => darfNachtrag && (!g.entscheiden || darfEntscheiden));
+              if (!gesten.length) return null;
               const ueber = stand.register.some((z) => z.nachtragId === n.id && z.ueberfaellig);
+              const prim = gesten.find((g) => g.nach === MODELL_STATUS.GENEHMIGT || g.nach === MODELL_STATUS.BEANTRAGT);
+              const sek = gesten.find((g) => g !== prim && g.nach === MODELL_STATUS.ABGELEHNT);
+              const rest = gesten.filter((g) => g !== prim && g !== sek);
+              const knopf = (g, art) => (
+                <button key={g.nach} type="button" className={art} data-testid="nm-geste" data-id={n.id} data-nach={g.nach}
+                  disabled={!!laeuft} onClick={() => geste(e, g)}><LinienIcon name={NM_ICON[g.nach] || "punkt"} size={16} />{tt(GESTE_WORT[g.nach] || g.nach)}</button>);
+              const mitMenge = gesten.some((g) => g.schritte.includes("genehmigt")) && (n.positionen || []).length > 0;
+              const mitGrund = gesten.some((g) => g.motif);
               return (
-                <li key={n.id} className="kf-item-z" data-testid={`nm-nt-${n.id}`} style={{ display: "block", minWidth: 0 }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+                <li key={n.id} className="kf-item nm-karte" data-testid={`nm-nt-${n.id}`}>
+                  <div className="nm-karte-kopf">
                     <span className="kf-chip grau">{e.ntNr}</span><span className={"kf-chip " + (STATUS_CHIP[e.wort] || "grau")}>{tt(e.wort)}</span>
                     {ueber && <span className="kf-chip rot">{tt("nachfassen")}</span>}
-                    <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{clean(n.betreff)}</span><span className="fns tnum" data-testid="nm-betrag">{betragModell(n)}</span>
+                    <span className="nm-karte-t">{clean(n.betreff)}</span><b className="nm-karte-betrag tnum" data-testid="nm-betrag">{betragModell(n)}</b>
                   </div>
-                  {gesten.some((g) => g.schritte.includes("genehmigt")) && (n.positionen || []).length > 0 && (
-                    <details><summary className="linkbtn" style={{ minHeight: 44, display: "flex", alignItems: "center" }}>{tt("Menge genehmigt")}</summary>
-                      <TrackerMengeGenehmigt n={n} value={mengen[n.id]} onChange={(m) => setMengen((x) => ({ ...x, [n.id]: m }))} /></details>)}
-                  {gesten.some((g) => g.motif) && (
-                    <label className="lbl pj-abstand">{tt("Grund der Entscheidung (Pflicht bei Ablehnung und Storno)")}
-                      <input type="text" className="inp" data-testid="nm-grund" value={grund[n.id] || ""} onChange={(ev) => setGrund((x) => ({ ...x, [n.id]: ev.target.value }))} /></label>)}
-                  {gesten.length > 0 && <div className="kf-lt-akt no-print" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    {gesten.map((g) => (
-                      <button key={g.nach} type="button" className="btn-ghost sm" style={{ minHeight: 44 }} data-testid="nm-geste" data-id={n.id} data-nach={g.nach}
-                        disabled={!!laeuft} onClick={() => geste(e, g)}>→ {tt(GESTE_WORT[g.nach] || g.nach)}</button>))}
+                  {(mitMenge || mitGrund) && <div className="nm-karte-felder">
+                    {mitMenge && <TrackerMengeGenehmigt n={kartenSicht(n)} value={mengen[n.id]} onChange={(m) => setMengen((x) => ({ ...x, [n.id]: m }))} />}
+                    {mitGrund && <label className="nm-grund-l"><span className="lbl">{tt("Grund der Entscheidung")}</span>
+                      <input type="text" className="inp" data-testid="nm-grund" value={grund[n.id] || ""} onChange={(ev) => setGrund((x) => ({ ...x, [n.id]: ev.target.value }))} />
+                      <span className="fns">{tt("Pflicht bei Ablehnung und Storno")}</span></label>}
                   </div>}
-                  {typeof modellExtras === "function" && <details className="no-print" data-testid="nm-mehr"><summary className="linkbtn" aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")} style={{ minHeight: 44, minWidth: 44, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>…</summary>
-                    <div className="kf-lt-akt" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{modellExtras(n)}</div></details>}
+                  <div className="kf-lt-akt no-print nm-akt">
+                    {prim && knopf(prim, "btn-dark sm")}
+                    {sek && knopf(sek, "btn-ghost sm")}
+                    {(rest.length > 0 || typeof modellExtras === "function") && <details className="nm-mehr-d" data-testid={typeof modellExtras === "function" ? "nm-mehr" : undefined}>
+                      <summary className="btn-ghost sm" aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")}>…</summary>
+                      <div className="nm-mehr-menue">{rest.map((g) => knopf(g, "btn-ghost sm"))}{typeof modellExtras === "function" && modellExtras(n)}</div></details>}
+                  </div>
                 </li>);
             })}
           </ul>}

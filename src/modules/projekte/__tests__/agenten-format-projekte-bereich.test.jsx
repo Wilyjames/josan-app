@@ -108,8 +108,11 @@ describe("② le grand chiffre et sa sous-ligne sont DEUX éléments", () => {
     const bloc = /<span class="pj-zahl tnum"[^>]*><b>([^<]+)<\/b><span class="fns">([^<]+)<\/span><\/span>/.exec(html);
     expect(bloc, "le bloc de chiffres de la carte a disparu").toBeTruthy();
     expect(bloc[1], "le grand chiffre : le montant consommé").toBe(euro(1000));
-    expect(bloc[2], "la sous-ligne : les vacations et les heures")
-      .toBe(`0 Schichten · ${stunden(12.5)}`);
+    // 04.12 (M11, PROJEKT-FORMAT-1204, M3 « PAS POSABLE », point c) : la liste devient UNE LIGNE PAR PROJET —
+    // le montant consommé garde son bloc (b + fns), la sous-ligne dit « von <Budget> · <quote> » ; Soll · Ist ·
+    // Abweichung restent des cases `.pj-mz` étiquetées ; « Kein Budget gesetzt » devient le jeton « Budget fehlt ».
+    expect(bloc[2], "la sous-ligne : le cadre et la quote")
+      .toBe(`von ${euro(1200)} · ${prozent((1000 / 1200) * 100)}`);
     expect(bloc[1] + bloc[2], "jamais collés dans le même élément")
       .not.toBe(bloc[0]);
   });
@@ -118,11 +121,13 @@ describe("② le grand chiffre et sa sous-ligne sont DEUX éléments", () => {
     const html = rendre();
     const cases = [...html.matchAll(
       /<span class="pj-mz tnum"[^>]*><span class="lbl">([^<]*)<\/span><b>([^<]*)<\/b><\/span>/g)];
-    expect(cases.length, "Budget · Soll · Ist · Abweichung").toBeGreaterThanOrEqual(4);
+    // 04.12 (M11, PROJEKT-FORMAT-1204, M3 « PAS POSABLE », point c) : la liste devient UNE LIGNE PAR PROJET —
+    // le montant consommé garde son bloc (b + fns), la sous-ligne dit « von <Budget> · <quote> » ; Soll · Ist ·
+    // Abweichung restent des cases `.pj-mz` étiquetées ; « Kein Budget gesetzt » devient le jeton « Budget fehlt ».
+    expect(cases.length, "Soll · Ist · Abweichung").toBeGreaterThanOrEqual(3);
     // les quatre PREMIÈRES cases : celles de la première carte (les deux
     // projets portent les mêmes étiquettes — c'est tout l'intérêt d'une liste)
-    const lu = Object.fromEntries(cases.slice(0, 4).map((m) => [m[1], m[2]]));
-    expect(lu.Budget).toBe(euro(1200));
+    const lu = Object.fromEntries(cases.slice(0, 3).map((m) => [m[1], m[2]]));
     expect(lu.Soll).toBe(stunden(10));
     expect(lu.Ist).toBe(stunden(12.5));
     expect(lu.Abweichung, "un dépassement se lit avec son signe").toBe("+2,5 h");
@@ -132,7 +137,7 @@ describe("② le grand chiffre et sa sous-ligne sont DEUX éléments", () => {
     const html = rendre();
     // la carte du second projet : Budget et Soll inconnus
     expect(html).toContain('<span class="lbl">Soll</span><b>—</b>');
-    expect(html).toContain('<span class="lbl">Budget</span><b>—</b>');
+    expect(html, "04.12 (M11) : sans budget, le jeton « Budget fehlt » à la place de la case").toContain('<span class="kf-chip grau">Budget fehlt</span>');
   });
 });
 
@@ -142,7 +147,7 @@ describe("③ la liste est une LISTE — mêmes classes, mêmes colonnes", () =>
   it("les cartes vivent dans une `.kf-liste` de `.kf-item` de la maison", () => {
     const html = rendre();
     expect(html).toContain('class="kf-liste');
-    expect(html).toMatch(/class="kf-item klickbar (orange|gruen|rot|grau)"/);
+    expect(html).toMatch(/class="kf-item klickbar (orange|gruen|rot|grau) pj-zeile"/);   // 04.12 (M11) : + la rangée pj-zeile
     expect(html).toContain('class="kf-item-h"');
     expect(html).toContain('class="kf-item-t"');
     expect(html).toContain('class="kf-item-z"');
@@ -150,9 +155,13 @@ describe("③ la liste est une LISTE — mêmes classes, mêmes colonnes", () =>
 
   it("« Kein Budget gesetzt » est un ÉTAT (un jeton), plus une phrase grise", () => {
     const html = rendre();
-    expect(html).toContain('<span class="kf-chip grau">Kein Budget gesetzt</span>');
-    // …et le projet chiffré porte le jeton coloré de son degré (83 % → warnung)
-    expect(html).toMatch(/<span class="kf-chip orange">83,3 % Budget<\/span>/);
+    // 04.12 (M11, PROJEKT-FORMAT-1204, M3 « PAS POSABLE », point c) : la liste devient UNE LIGNE PAR PROJET —
+    // le montant consommé garde son bloc (b + fns), la sous-ligne dit « von <Budget> · <quote> » ; Soll · Ist ·
+    // Abweichung restent des cases `.pj-mz` étiquetées ; « Kein Budget gesetzt » devient le jeton « Budget fehlt ».
+    expect(html).toContain('<span class="kf-chip grau">Budget fehlt</span>');
+    // …et le projet chiffré porte le degré de son budget sur le liseré de la rangée (83 % → warnung → orange) et dit sa quote
+    expect(html).toMatch(/class="kf-item klickbar orange pj-zeile"/);
+    expect(html).toContain("83,3 %");
   });
 
   it("le liseré de la carte, le jeton et la jauge disent le MÊME degré", () => {
@@ -164,8 +173,8 @@ describe("③ la liste est une LISTE — mêmes classes, mêmes colonnes", () =>
   it("le texte d'introduction reste un `.hint`, les tableaux un `.tbl` scrollable", () => {
     const html = rendre();
     expect(html).toContain('class="hint"');
-    expect(SRC).toContain('className="table-scroll pj-abstand"');
-    expect(SRC).toContain('<table className="tbl">');
+    expect(SRC, "04.12 (M11) : le Register est un tableau tbl-karten (une carte au téléphone)").toContain('className="table-scroll tbl-karten pj-rg-tabelle"');
+    expect(SRC, "04.12 (M11) : les tableaux du module sont des tbl-karten (une carte par ligne au téléphone)").toMatch(/<table className="tbl tbl-karten">/);
     expect(SRC, "les colonnes de nombres sont à droite et tabulaires")
       .toContain('className="r tnum"');
   });

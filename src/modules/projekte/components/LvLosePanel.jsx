@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { fokusMerken, feldGeaendert } from "../feldWert.js";   // m1/ba-04 (11.11, revue F6) : le champ n'écrit que si on l'a changé
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
@@ -232,7 +232,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
   const v = projekt.vertrag || {};
   return (
     <section className="sec" data-testid="lv-lose">
-      <div className="sec-h"><span className="sec-t">{tt("LV & Lose")}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📑")}</span><span className="sec-t">{tt("LV & Lose").toUpperCase()}</span>{/* int15 #10 (accord M3 13:42) : le titre comme les autres cartes — tuile d'icône, capitales */}
         {stand && <span className={"kf-chip " + (CHIP[stand.stufe] || "grau")} data-testid="lv-projekt-stufe">{stand.alarmLose ? `${stand.alarmLose} ${tt(stand.alarmLose === 1 ? "Los im Alarm" : "Lose im Alarm")}` : tt(CHIP[stand.gesamtStufe] === "grau" ? "im Rahmen" : WORT[stand.gesamtStufe])}</span>}
       </div>
       <div className="sec-b">
