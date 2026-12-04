@@ -10,7 +10,7 @@
 //  Textes en allemand ; JosanWahl, jamais de liste native ; aucun lien ; aucun nom de personne ; classes du module.
 //  Bancs : `start` (verlauf), `startVersionen`, `startOffen` (aucune lecture).
 // ============================================================
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";   // M10 (04.12) lot P : + useRef (hier : sans)
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native (<select>)
@@ -18,6 +18,8 @@ import { steuerungRepository as SREPO, netzSchutzListeAn } from "../netzVorschla
 import NetzSchutzListe from "./NetzSchutzListe.jsx";   // M9 (02.12) netz-schutz-erweitert : « Automatisch ohne Schutz » (hier : sans)
 import NetzSchutzEinstufung from "./NetzSchutzEinstufung.jsx";   // M9 (02.12) netz-schutz-erweitert : « Einstufung » (import statique : aucun chunk neuf) (hier : sans)
 import { simuliereEinstellung, simuliereEchtbetrieb } from "../../../lib/zwilling/reglerSimulation.js";   // M9 (01.12) netz-simulationsbericht (echt) : + simuliereEchtbetrieb (hier : simuliereEinstellung seul)
+import { simulierenZerlegt, altCacheNeu } from "../../../lib/zwilling/reglerSimulationSchnell.js";   // M10 (04.12) lot P « Steuerung schnell » : le jumeau rapide, par tranches — sous la clé zwilling:steuerung_tempo_1204 seulement (hier : sans)
+import { steuerungTempoAn, TEMPO_TEXT, prozent } from "../steuerungTempo.js";   // M10 (04.12) lot P (hier : sans)
 import { steuerungElemente, leererEntwurf, entwurfAuswerten, entwurfSchluessel, ergebnisKurz, ergebnisZeilen, wechselZeilen,
   versionZeilen, steuerungFehler, stufeOptionen, funktionSetzen, GLOBAL_FELDER, globalWert, globalSetzen, standardFrei, globalFeldText, globalOptionen, STEUERUNG_TEXT,
   STUFE_TEXT, GRUND_MIN, GRUND_MAX, gfSatz, zurueckZiel, berichtAnsichten, BERICHT_ECHT_TEXT } from "../netzSteuerung.js";   // M9 (01.12) netz-steuerung-4 (9)/(3) : + gfSatz, zurueckZiel ; M9 (01.12) netz-simulationsbericht : + berichtTabelle ; M9 (01.12) netz-simulationsbericht (echt) : berichtAnsichten, BERICHT_ECHT_TEXT à la place de berichtTabelle (hier : berichtTabelle)
@@ -70,6 +72,31 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     Promise.resolve().then(() => (lebt ? laden() : null));
     return () => { lebt = false; };
   }, [offen, verlauf, start, laden]);
+  // M10 (04.12) lot P « Steuerung schnell » (clé zwilling:steuerung_tempo_1204) : la progression d'une simulation par tranches
+  // (null hors calcul : rien n'est rendu, l'écran d'hier) ; l'arrêt (AbortController) et le rejeu « en vigueur » gardé (hier : sans)
+  const [tempo, setTempo] = useState(null);
+  const steuer = useRef(null);
+  useEffect(() => () => { if (steuer.current && steuer.current.ctrl) steuer.current.ctrl.abort(); }, []);
+  /** → { ergebnis, echt } ou null (abgebrochen). Les mêmes résultats que simuliereEinstellung + echtbetrieb, sans figer la page. */
+  const zerlegt = async (alt, neu) => {
+    const s = steuer.current || (steuer.current = { ctrl: null, cache: altCacheNeu(), anzeige: null });
+    const ctrl = new AbortController();
+    s.ctrl = ctrl;
+    setTempo({ fertig: 0, gesamt: 1 });
+    try {
+      const r = await simulierenZerlegt({ verlauf, alt, neu, stichtag: verlauf.stichtag, signal: ctrl.signal, cache: s.cache,
+        fortschritt: (fertig, gesamt) => { if (s.anzeige) s.anzeige(fertig, gesamt); } });   // seule la barre se redessine (TempoFortschritt), pas l'écran
+      if (r.abgebrochen) { setMeldung({ fehler: false, text: tt(TEMPO_TEXT.abgebrochen) }); return null; }
+      return r;
+    } finally { if (s.ctrl === ctrl) s.ctrl = null; setTempo(null); }
+  };
+  const abbrechen = () => { if (steuer.current && steuer.current.ctrl) steuer.current.ctrl.abort(); };
+  /** La barre s'inscrit pour recevoir la progression ; → la désinscription. */
+  const anzeigeAnmelden = (f) => {
+    const s = steuer.current; if (!s) return undefined;
+    s.anzeige = f;
+    return () => { if (s.anzeige === f) s.anzeige = null; };
+  };
 
   const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
   const auswertung = verlauf ? entwurfAuswerten(verlauf, entwurf) : null;
@@ -88,8 +115,15 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     if (!auswertung || !auswertung.anzahl || !grundOk) return;
     setLaeuft(true); setMeldung(null);
     try {
-      const ergebnis = simuliereEinstellung(verlauf, auswertung.alt, auswertung.neu, { stichtag: verlauf.stichtag });
-      const echt = echtbetrieb(verlauf, auswertung.alt, auswertung.neu);   // M9 (01.12) netz-simulationsbericht (echt) : « Echtbetrieb (simuliert) », keiner / jeder angenommen — dans le navigateur, jamais annoncé au serveur (hier : sans)
+      let ergebnis; let echt;
+      if (steuerungTempoAn()) {   // M10 (04.12) lot P : le jumeau rapide, par tranches ; « Abbrechen » : rien n'est annoncé (hier : sans)
+        const z = await zerlegt(auswertung.alt, auswertung.neu);
+        if (!z) return;
+        ({ ergebnis, echt } = z);
+      } else {
+        ergebnis = simuliereEinstellung(verlauf, auswertung.alt, auswertung.neu, { stichtag: verlauf.stichtag });
+        echt = echtbetrieb(verlauf, auswertung.alt, auswertung.neu);   // M9 (01.12) netz-simulationsbericht (echt) : « Echtbetrieb (simuliert) », keiner / jeder angenommen — dans le navigateur, jamais annoncé au serveur (hier : sans)
+      }
       let r;
       try { r = await repo.simulationMelden({ werte: auswertung.p_werte, stufen: auswertung.p_stufen, version, ergebnis: mitStand(ergebnisKurz(ergebnis), verlauf) }); }   // M9 (01.12) netz-steuerung-4 (2) : + l'empreinte du verlauf simulé (hier : le résumé seul)
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
@@ -135,8 +169,15 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
     setLaeuft(true); setMeldung(null);
     try {
       const ziel = zurueckZiel(verlauf, eintrag);
-      const ergebnis = simuliereEinstellung(verlauf, auswertung.alt, ziel.neu, { stichtag: verlauf.stichtag });
-      const echt = echtbetrieb(verlauf, auswertung.alt, ziel.neu);   // M9 (01.12) netz-simulationsbericht (echt) : (hier : sans)
+      let ergebnis; let echt;
+      if (steuerungTempoAn()) {   // M10 (04.12) lot P (hier : sans)
+        const z = await zerlegt(auswertung.alt, ziel.neu);
+        if (!z) return;
+        ({ ergebnis, echt } = z);
+      } else {
+        ergebnis = simuliereEinstellung(verlauf, auswertung.alt, ziel.neu, { stichtag: verlauf.stichtag });
+        echt = echtbetrieb(verlauf, auswertung.alt, ziel.neu);   // M9 (01.12) netz-simulationsbericht (echt) : (hier : sans)
+      }
       let r;
       try { r = await repo.simulationMelden({ werte: ziel.p_werte, stufen: ziel.p_stufen, version, ergebnis: mitStand(ergebnisKurz(ergebnis), verlauf) }); }
       catch { r = { fehler: STEUERUNG_TEXT.nicht_gespeichert, code: null }; }
@@ -258,6 +299,7 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
                 <button type="button" className="tb-knopf" data-steuerung-geste="uebernehmen" disabled={laeuft || !simAktuell || !grundOk}
                   title={!simAktuell ? tt("Erst simulieren.") : warten} onClick={uebernehmen}>{tt("Übernehmen")}</button>
               </div>
+              {tempo ? <TempoFortschritt anmelden={anzeigeAnmelden} abbrechen={abbrechen} /> : null}{/* M10 (04.12) lot P : pendant le calcul seulement (hier : sans) */}
               {ergebnis ? (
                 <div data-anker="tagesbericht.netz.steuerung.ergebnis">
                   <p className="tb-hinweis">{tt("Nachgespielt")}: {ergebnis.von} – {ergebnis.stichtag} · {tt("bisher → neu")}</p>
@@ -297,6 +339,20 @@ export default function NetzSteuerung({ modelle = [], funktionen = [], repo = SR
           ) : null}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** M10 (04.12) lot P « Steuerung schnell » : la barre de progression et « Abbrechen ». Son propre état : une tranche finie ne
+ *  redessine qu'elle (un rendu par point de %), jamais tout l'écran. `anmelden(f)` : f(fertig, gesamt) reçoit la progression. */
+function TempoFortschritt({ anmelden, abbrechen }) {
+  const [p, setP] = useState(0);
+  useEffect(() => anmelden((fertig, gesamt) => setP(prozent(fertig, gesamt))), [anmelden]);
+  return (
+    <div className="tb-ablauf-aktion" role="status" data-steuerung-fortschritt={p}>
+      <progress className="tb-anhang-fortschritt" max={100} value={p} aria-label={tt(TEMPO_TEXT.fortschritt)} />
+      <p className="tb-hinweis">{tt(TEMPO_TEXT.laeuft)}: {p} %</p>
+      <button type="button" className="tb-knopf" data-steuerung-geste="abbrechen" onClick={abbrechen}>{tt(TEMPO_TEXT.abbrechen)}</button>
     </div>
   );
 }

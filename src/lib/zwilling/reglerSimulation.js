@@ -918,3 +918,7 @@ export function simuliereEchtbetrieb(verlauf, aktuelleEinstellung, neueEinstellu
   return { stichtag, von: String(v.von || tagPlus(stichtag, -28)), annahmen: { testmodus: "aus", stufenSchalter, takt },
     keine: szenario("keine"), alle: szenario("alle") };
 }
+
+/** M10 (04.12) lot P « Steuerung schnell » (clé zwilling:steuerung_tempo_1204) : les pièces internes, RELUES telles quelles par
+ *  reglerSimulationSchnell.js (même historique, même calendrier, mêmes sommes et rapports : un seul code pour ces parties) (hier : sans). */
+export const _intern = Object.freeze({ historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme });
