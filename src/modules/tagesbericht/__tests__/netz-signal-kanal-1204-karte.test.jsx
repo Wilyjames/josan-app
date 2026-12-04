@@ -159,3 +159,16 @@ describe("③ le dépôt et la clé", () => {
     expect(k({ ...KARTE_NETZ, "tagesbericht:netz": "aus", [SIGNAL_KANAL_SCHALTER]: "an" })).toBe(false);
   });
 });
+
+describe("lot t6b · porte visuelle — la source de la carte", () => {
+  it("jetons de la maison seulement : aucune taille / graisse / hauteur en dur, pas de ModulKopf, icônes LinienIcon, aucun emoji", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync(new URL("../components/SignalKanalKarte.jsx", import.meta.url), "utf8");
+    expect(src).not.toMatch(/font(Size|Weight): *"?\d/);
+    expect(src).not.toMatch(/(minHeight|height): *"\d+px"/);
+    expect(src).not.toMatch(/ModulKopf/);
+    expect(src).toMatch(/import LinienIcon from "..\/..\/gemeinsam\/LinienIcon.jsx"/);
+    expect(src).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(src).toContain('fontFamily: "var(--jf)"');
+  });
+});
