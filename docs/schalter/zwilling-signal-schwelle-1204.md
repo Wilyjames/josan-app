@@ -153,3 +153,6 @@ der Motor (ⓓ) schlägt dann noch « Vorschlag schließen (signal_weg) » vor (
 ihn ist der Vorschlag mit dem Start erledigt). Das ist ein Unterschied von gestern; ihn im Zwilling nachzubauen hieße, die
 Ausgaben ohne Schwelle zu ändern (gegen « AUS = gestern »). Die Bank spielt diesen Fall deshalb nur unter AN (dort wird nicht
 gestartet). Soll der Motor gestartete Vorschläge in ⓓ überspringen, oder der Zwilling den Vorschlag nachbilden?
+
+**Antwort (Los G3, M10 04.12):** der Motor macht die Regel — der Zwilling wird nachgebildet, unter dem eigenen Client-Schlüssel
+`zwilling:gleichlauf_signal_weg_1204` (AUS = gestern Byte für Byte). Fiche: `docs/schalter/zwilling-gleichlauf-signal-weg-1204.md`.
