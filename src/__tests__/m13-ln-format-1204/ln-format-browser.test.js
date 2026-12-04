@@ -9,6 +9,9 @@
 //     leur carte.
 //   ③ Fehlend (1280) : au plus deux graisses par carte (.ln-card), et pas d'italique.
 //   ④ Archiv › Postfach (1280) : chaque case à cocher est sur la même ligne que son libellé, et le libellé est cliquable.
+//   ⑤ la barre d'onglets LN (« ln-card mod-bereich », de M9) : le libellé de chaque onglet (.ln-card-t) ≥ 4,5:1, clair et sombre.
+//      (Le sous-titre gris .mod-bereich-unter des onglets inactifs mesure 2,28:1 en clair DÉJÀ sur la base 5a569445de :
+//      barre de M9, hors format LN, signalé à M3 — pas mesuré ici.)
 //  DONNÉES INVENTÉES (monde komm).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -144,6 +147,34 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
       expect(p.dy, `« ${p.text} » : écart vertical case / première ligne du libellé (px)`).toBeLessThanOrEqual(6);
     }
   }, 300000);
+
+  // ⑤ (M9 / M3, 04.12) : la barre d'onglets LN (ModulBereiche, « ln-card mod-bereich ») n'est pas une carte de travail —
+  //    le format ne la touche pas. Chaque onglet, actif ou non, se lit (AA ≥ 4,5:1), en clair et en sombre.
+  for (const dunkel of [false, true]) {
+    it(`⑤ barre d'onglets LN, 1280 ${dunkel ? "sombre" : "clair"} : chaque onglet ≥ 4,5:1`, async () => {
+      const { ctx, page } = await ln(1280, dunkel, ["^Fehlend"]);
+      await page.waitForSelector(".mod-bereich", { timeout: 60000 });
+      const r = await page.evaluate(() => {
+        const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+        const lum = ([a, b, c]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(a) + 0.7152 * f(b) + 0.0722 * f(c); };
+        const fond = (e) => { for (let n = e; n && n !== document.documentElement; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c[3] > 0.95) return c.slice(0, 3); } return rgb(getComputedStyle(document.body).backgroundColor).slice(0, 3); };
+        const out = [];
+        for (const b of document.querySelectorAll(".mod-bereich")) {
+          for (const e of b.querySelectorAll(".ln-card-t")) {
+            const n = e, f = rgb(getComputedStyle(e).color).slice(0, 3), g = fond(e);
+            out.push({ text: n.textContent.trim().slice(0, 20), an: b.classList.contains("an"), ratio: Math.round(((Math.max(lum(f), lum(g)) + 0.05) / (Math.min(lum(f), lum(g)) + 0.05)) * 100) / 100 });
+          }
+        }
+        return { theme: document.documentElement.getAttribute("data-theme"), out };
+      });
+      await ctx.close();
+      if (dunkel) expect(r.theme).toBe("dark");
+      expect(r.out.length, "les onglets Zu prüfen, Fehlend, Abrechnung, Woche, Archiv").toBeGreaterThanOrEqual(5);
+      expect(r.out.filter((o) => !o.an).length, "des onglets inactifs").toBeGreaterThan(0);
+      for (const o of r.out) expect(o.ratio, `« ${o.text} »${o.an ? " (actif)" : ""}`).toBeGreaterThanOrEqual(4.5);
+    }, 300000);
+  }
 
   it("aucune requête hors de 127.0.0.1", () => { expect(fremd).toEqual([]); });
 });
