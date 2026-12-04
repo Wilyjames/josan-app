@@ -1,0 +1,11 @@
+# Prüfung · écran « Nachtrag-Modell » (clé projekte:nachtrag_modell_1203)
+
+À jouer par M3 après la saisie des 4 projets Offenbach et l'allumage de la clé. Base : m3/train-of1-1204 @131d3536d5. Aucune donnée réelle n'est écrite ici. Une ligne = un contrôle, coché OK/KO avec le projet testé.
+
+1. **Périmètre.** Sur un projet Offenbach, dans Projekte › LV & Lose, la Leitung coche « Nachtrag-Modell für dieses Projekt ». Seule la bande seg2 apparaît (Cockpit · Alarm-Zentrale · Nachträge · NT-Antrag · Los 010–013 · LV · Parameter). Les blocs Kandidaten/erkennen, la prognose et l'ancienne liste de Nachträge disparaissent. Un projet hors cluster reste identique à hier. Un rôle non-Leitung voit « Nur die Leitung schaltet das Nachtrag-Modell ein. »
+2. **Chiffres.** Pour un Los, Cockpit « Bezahlt » = somme des Rechnungen brutto ÷ (1 + MwSt.), au centime près, contre le relevé. « LN-Wert × Preis − Rechnung netto » sert seulement d'information. « Beantragt offen » et « Genehmigt » = somme du registre Nachträge.
+3. **Circuit d'un NT.** Dans NT-Antrag, un Los : la « NT-Nr. » prévue suit NT-<Los>-NNN. Saisir une « Menge NT », puis « übernehmen » : le Nachtrag est créé et suit le circuit habituel jusqu'à eingereicht. Changer ensuite un prix dans le LV : le montant du NT eingereicht ne bouge pas (prix figés). Pour genehmigt, Menge et Budget du Los augmentent de la quantité genehmigt.
+4. **Alarmes.** Alarm-Zentrale signale « nachfassen » au-delà de 14 jours sans réponse, ainsi que « ohne Position ». Un paiement daté dans le futur porte ⚠ « Zahlungsdatum in der Zukunft ». « Für dieses Los läuft bereits ein Nachtrag » avertit sans bloquer. Pour un refus ou un storno, « Grund der Entscheidung » est exigé.
+5. **Droits, affichage, retour.** Sans schreiben.nachtrag, rien n'est écrivable. Sans nachtrag_entscheiden, il n'y a aucun geste de décision. À 390 px et à 1280 px, en clair et en sombre : aucun débordement horizontal, des boutons d'au moins 44 px. Clé AUS : l'écran d'hier revient à l'identique, les données restent (state:nachtraege inchangé, aucun NT perdu).
+
+Hors de cette checklist : la clé serveur projekte:nachtrag_motiv_server_1203 (trg_18f) reste AUS. Elle s'allume séparément, par l'acte de M3.
