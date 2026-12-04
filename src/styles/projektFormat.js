@@ -12,6 +12,10 @@
 // ============================================================
 import { C } from "./tokens.js";   // train 17 #17 : l'or PLEIN de la maison (C.prim) — le sombre n'a pas de jeton qui le porte
 
+// V-C2-6 (M10 équipe C, transmis par M3) : « au plus 2 graisses par carte ». Les cartes de M11 seulement — l'en-tête du projet
+// (projekte.titel), Machbarkeit, LN-Modus et LN-Versand sont à M12.
+const MEINE_KARTEN = ':is(section.sec:has(>.sec-h>.sec-t:is([data-pj-karte],[data-anker="projekte.baustellen"],[data-anker="projekte.soll"],[data-anker="projekte.verlauf"],[data-anker="projekte.nachtrag-kandidaten"],[data-anker="projekte.nachtraege"])),[data-testid=lv-lose],.sec.nm)';
+
 export const PROJEKT_FORMAT_CSS = `
 /* ① SOLL : la ligne de champs — toutes les cases à 44 px, alignées sur leur bas */
 .sec .fgrid.pj-soll-felder{align-items:end}
@@ -537,4 +541,8 @@ export const PROJEKT_FORMAT_CSS = `
 /* D 390 : en carte, la cellule A-Nr est un flex « space-between » — les numéros restent ensemble, à droite de leur étiquette */
 .rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr{justify-content:flex-start;flex-wrap:wrap;column-gap:.3em}
 .rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr>.pj-nw:first-of-type{margin-left:auto}
+/* V-C2-6 deux graisses par carte : 400 pour le texte, 600 pour ce qui se distingue (titre de carte, montants, boutons,
+   étiquettes de champ, puces). Les 500 / 650 / 700 / 800 de la maison sont ramenés à l'une des deux. */
+.shell .rf-qm-projekte ${MEINE_KARTEN} :is(.sec-t,b,strong,th,dt,td.b,.kf-item-t,button,summary,label,.kf-chip,.lbl,.pj-rg-name,.pj-balken-t,.trk-k-wert,.trk-titel,.trk-hb-text,.trk-st,.trk-k-label,tfoot td,td.trk-rot,tr.trk-summe>td,.tbl-karten tbody td:first-child),.shell ${MEINE_KARTEN} :is(.sec-t,b,strong,th,dt,td.b,.kf-item-t,button,summary,label,.kf-chip,.lbl){font-weight:600}
+.shell .rf-qm-projekte ${MEINE_KARTEN} :is(.pj-mz .lbl,summary.pj-hilfe-k,.pj-seg>button:not(.on),.pj-sec-zahl,.fns,.hint,p,dd,.pj-rg-zahl,.trk-hb-ok .trk-st,.trk-hb-ok .trk-hb-text),.shell ${MEINE_KARTEN} :is(.pj-sec-zahl,.fns,.hint,p,dd,.pj-seg>button:not(.on)){font-weight:400}
 `;
