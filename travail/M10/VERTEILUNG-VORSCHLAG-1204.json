@@ -1,0 +1,5828 @@
+{
+ "_quelle": "M10 analyse Verteilung 04.12.2026, lecture seule ; modèles prod 28.11 + Q-E (identiques à katalogModelle-1204.gen.json 79caa9e894) ; ids de fonctions et d'Abläufe, titres d'étapes ; aucun nom de personne, aucune donnée de paie",
+ "regeln": {
+  "lohn": "classe d'étape paie ou fonction personal_lohn : jamais déplacée, niveau 1",
+  "geld": "classe d'étape geld : niveau 1",
+  "sonst": "niveau 3",
+  "anwendung": "éditeur Abläufe (Leitung) puis nouvelle Einstufung de chaque étape déplacée ; Übernehmen du jumeau refuse (22023)"
+ },
+ "schritte": [
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 1,
+   "titel": "Krankmeldung des Mitarbeiters erfassen und AU-Bescheinigung anfordern",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 1,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 2,
+   "titel": "Nachweise des Ersatzes prüfen (Führerschein, Schulungen)",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 3,
+   "titel": "Kunden über den Personalwechsel informieren",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "contact client sur l'équipe du chantier : celui qui dirige le chantier informe le client",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Kundenkontakt Baustelle",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "nr": 4,
+   "titel": "Abwesenheit für die Stundenprüfung vermerken",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "arbeitsunfall",
+   "nr": 1,
+   "titel": "Unfallmeldung aufnehmen, Baustelle und Ersatz sichern",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "première prise en charge sur place, délai 0, remplacement : terrain",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Terrain : Erstmeldung, Ersatz",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "arbeitsunfall",
+   "nr": 2,
+   "titel": "Baustelle koordinieren: Unfallort prüfen und Sicherung anpassen",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Sicherung vor Ort",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "arbeitsunfall",
+   "nr": 3,
+   "titel": "Arbeitsunfall: Verbandbuch prüfen und Unfallanzeige an die BG senden",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "unumkehrbar",
+    "titelwort": "irreversibel",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "arbeitsunfall",
+   "nr": 4,
+   "titel": "Unfall als Nichtkonformität bewerten und Maßnahme festlegen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "QM (Nichtkonformität)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "arbeitsunfall",
+   "nr": 5,
+   "titel": "Ausfallzeit für die Lohnabrechnung vermerken",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 5,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "audit_probe",
+   "nr": 1,
+   "titel": "Fehlende LN zur Audit-Probe nachreichen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "auslagen",
+   "nr": 1,
+   "titel": "Antrag und Beleg des Mitarbeiters aufnehmen",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung (Antrag)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "auslagen",
+   "nr": 2,
+   "titel": "Auslage dem Einsatz zuordnen und bestätigen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "seule l'EL peut confirmer que la dépense appartient à l'Einsatz (argent, niveau 1)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatz-Wissen (Bestätigung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "auslagen",
+   "nr": 3,
+   "titel": "Auslagenerstattung prüfen und mit der Lohnabrechnung erstatten",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "auslagen",
+   "nr": 4,
+   "titel": "Beleg in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "auslagen",
+   "nr": 5,
+   "titel": "Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 1,
+   "titel": "Personalwesen: Kündigung und Austrittsdatum erfassen",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "person",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 2,
+   "titel": "Mitarbeiter aus der Einsatzplanung nehmen und Ersatz einplanen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "retirer du planning et prévoir le remplacement : planification",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 3,
+   "titel": "Fahrzeugrückgabe prüfen (Rückgabeprotokoll)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 4,
+   "titel": "Material und PSA zurücknehmen",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 5,
+   "titel": "Auszug aus der Unterkunft abwickeln",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 6,
+   "titel": "Offene Tankbelege und Rückzahlungen klären",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 7,
+   "titel": "Austritt: Sozialversicherung abmelden und Personalakte archivieren",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 5,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "austritt",
+   "nr": 8,
+   "titel": "Austritt: Endabrechnung und Arbeitspapiere",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "person",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 5,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "baustellenende",
+   "nr": 1,
+   "titel": "Baustellenende in der Einsatztabelle eintragen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "Einsatztabelle (Aufgabe 2 de l'EL)",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "baustellenende",
+   "nr": 2,
+   "titel": "Fahrzeugrückgabe der Baustelle prüfen (Protokoll)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "baustellenende",
+   "nr": 3,
+   "titel": "Schlussrechnung der Baustelle vorbereiten und schreiben",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "baustellenende",
+   "nr": 4,
+   "titel": "Baustellendokumentation prüfen und archivieren",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "eingangsrechnung",
+   "nr": 1,
+   "titel": "Rechnungsprüfung, Eingangsrechnung in Lexoffice zuordnen und Partner pflegen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "eingangsrechnung",
+   "nr": 2,
+   "titel": "Rechnungsprüfung und Angaben in der Eingangsrechnungs-Übersicht",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "eingangsrechnung",
+   "nr": 3,
+   "titel": "Zahlung in der Eingangs- und Ausgangsrechnungs-Tabelle erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 1,
+   "titel": "Einsatz abgeschlossen: Einsatztabelle aktualisieren",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "Einsatztabelle (Aufgabe 2 de l'EL)",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 2,
+   "titel": "Schichtverfolgung abschließen und LN pflegen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 3,
+   "titel": "Aktuelle Leistungsnachweise verarbeiten und Eingang in der Einsatztabelle eintragen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 4,
+   "titel": "Rechnung vorbereiten und schreiben",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 5,
+   "titel": "Ausgangsrechnungs-Tabelle pflegen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 6,
+   "titel": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 7,
+   "titel": "Ausgangsrechnung in Lexoffice zuordnen (DB, Raten) und Zahlung verfolgen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "nr": 8,
+   "titel": "Steuerberater: Rechnungen übermitteln",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrgemeinschaft_ausfall",
+   "nr": 1,
+   "titel": "Fahrgemeinschaften einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
+   "von": "einsatzleitung",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "conducteur et véhicule = savoir du Fuhrpark (permis, remise du véhicule à l'étape 2) ; suit P3 (Aufgabe 9 au Fuhrpark)",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen: neuen Fahrer bestimmen und Mitfahrer informieren",
+   "bedingung": "covoiturage seulement, les équipes ne changent pas (P3)",
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "fahrgemeinschaft_ausfall",
+   "nr": 2,
+   "titel": "Fahrzeug an den neuen Fahrer übergeben (Übernahmeprotokoll)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fahrgemeinschaft_ausfall",
+   "nr": 3,
+   "titel": "Tankfreigabe auf den neuen Fahrer umstellen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 1,
+   "titel": "Fuhrpark: Anmeldung, TÜV oder Wartung terminieren",
+   "von": "lager_fuhrpark",
+   "nach": "lager_fuhrpark",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 2,
+   "titel": "Autoversicherung prüfen und aktualisieren",
+   "von": "verwaltung",
+   "nach": "lager_fuhrpark",
+   "verschoben": true,
+   "stufe": 1,
+   "grund": "l'Autoversicherung est en double (Verwaltung 5 et Lager & Fuhrpark 5) ; Lager & Fuhrpark déclare déjà les sinistres à l'assurance (fahrzeug_schaden#3) ; allège la Verwaltung",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fahrzeugversicherung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true,
+   "titel_vorschlag": "Autoversicherung prüfen und aktualisieren",
+   "bedingung": "argent : niveau 1 inchangé ; quelle fonction tient l'assurance auto ? (point 6)",
+   "uebernehmen_server": "refusé 22023 (geld)"
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 3,
+   "titel": "Fahrten des Fahrzeugs bis zum TÜV absichern",
+   "von": "einsatzleitung",
+   "nach": "lager_fuhrpark",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "le rendez-vous TÜV et les trajets jusqu'au TÜV vont ensemble : Lager & Fuhrpark fixe le TÜV à l'étape 1 (son Aufgabe 4) ; variante au rapport Q-R (qui visait le Fuhrpark) pour ne pas créer un nouveau goulot au Fuhrpark",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark (TÜV, Verfügbarkeit)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Fuhrpark — Anmeldung, TÜV, Wartung: Fahrten des Fahrzeugs bis zum TÜV absichern",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 4,
+   "titel": "Kfz-Kosten des Fahrzeugs erfassen",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 5,
+   "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "nr": 6,
+   "titel": "Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "nr": 1,
+   "titel": "Fahrzeuganfrage des Mitarbeiters bearbeiten und Fahrzeug zuordnen",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "nr": 2,
+   "titel": "Fahrzeugübernahme prüfen (Protokoll, km, Tank, Fotos, Vorschäden)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "nr": 3,
+   "titel": "Fahrzeug in der Einsatzplanung vermerken",
+   "von": "einsatzleitung",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "la colonne Auto du plan est déjà tenue par le Fuhrpark (wochenplan_bestaetigung#2) ; les étapes 1 et 2 sont déjà au Fuhrpark",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Fahrzeugbedarf aus dem Wochenplan decken: Fahrzeug in der Einsatzplanung vermerken (Spalte Auto)",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "nr": 4,
+   "titel": "Tankkarte und Tankfreigabe für Fahrer und Fahrzeug einrichten",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "nr": 1,
+   "titel": "Fahrzeugrückgabe prüfen (Protokoll, km, Schäden, Fotos)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "nr": 2,
+   "titel": "Tankstand und Tankverlauf bei der Rückgabe abgleichen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "nr": 3,
+   "titel": "Fahrzeug in der Einsatzplanung wieder freigeben",
+   "von": "einsatzleitung",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "même logique ; l'étape 1 est déjà au Fuhrpark",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Fahrzeugbedarf aus dem Wochenplan decken: Fahrzeug in der Einsatzplanung wieder freigeben",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 1,
+   "titel": "Panne oder Schaden aufnehmen und Ersatzfahrzeug stellen",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 2,
+   "titel": "Fahrzeugausfall in der Einsatzplanung berücksichtigen",
+   "von": "einsatzleitung",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "le Fuhrpark fournit le véhicule de remplacement à l'étape 1 ; l'EL reste prévenue par le signal fahrt_nach_planaenderung",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Fahrzeugbedarf aus dem Wochenplan decken: Fahrzeugausfall in der Einsatzplanung (Spalte Auto) berücksichtigen",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (paie)"
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 3,
+   "titel": "Autoversicherung: Schaden melden und Werkstatt beauftragen",
+   "von": "lager_fuhrpark",
+   "nach": "lager_fuhrpark",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 4,
+   "titel": "Schuldfrage klären und Kfz-Kosten erfassen",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 5,
+   "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 5,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 6,
+   "titel": "Werkstatt- oder Versicherungsrechnung in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "nr": 7,
+   "titel": "Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "nr": 1,
+   "titel": "Führerscheine der Fahrer kontrollieren (Ablauf, Klasse)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "nr": 2,
+   "titel": "Führerschein & Schulung: Nachweis in der Personalakte erneuern",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "person",
+    "titelwort": "person",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "nr": 3,
+   "titel": "Fahrer für die betroffenen Schichten absichern",
+   "von": "einsatzleitung",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "le Fuhrpark contrôle le permis à l'étape 1 et connaît les conducteurs",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Führerscheine der Fahrer kontrollieren: Ersatzfahrer für die betroffenen Schichten bestimmen",
+   "bedingung": "conducteur de remplacement pris dans le même covoiturage ; sinon question à l'EL",
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 1,
+   "titel": "Inventur: Lagerbestand erfassen",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "signatur",
+    "titelwort": null,
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 2,
+   "titel": "Inventur: Fahrzeuge und Anlagen erfassen",
+   "von": "lager_fuhrpark",
+   "nach": "lager_fuhrpark",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "signatur",
+    "titelwort": null,
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 3,
+   "titel": "Bilanz – Vorbereitung: Inventarliste und Unterlagen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "signatur",
+    "titelwort": "signatur",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 4,
+   "titel": "Konten abstimmen und offene Posten klären (Steuerberater)",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 5,
+   "titel": "Bilanz vorbereiten und mit dem Steuerberater abgeben (Jahresabschluss)",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "signatur",
+    "titelwort": "signatur",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 15,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "nr": 1,
+   "titel": "LN-Anforderungen an die Baustelle senden (Baustelle, Mitarbeiter)",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "nr": 2,
+   "titel": "LN anmahnen und Unterschrift des Kunden einholen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "signatur",
+    "titelwort": "signatur",
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "nr": 3,
+   "titel": "Eingegangenen LN verarbeiten und Einsatztabelle mit dem Eingang aktualisieren",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "nr": 4,
+   "titel": "Abweichungen zwischen LN und Einsatztabelle klären",
+   "von": "einsatzleitung",
+   "nach": "ln_ausgang",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "le rapprochement LN – Einsatztabelle est l'Aufgabe 6 de LN & Ausgangsrechnung ; l'EL n'est sollicitée qu'en cas d'écart réel",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "LN-Pflege (Einsatztabelle)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Einsatz-T. – Pflege (LN – RN): Abweichungen zwischen LN und Einsatztabelle klären, bei Bedarf mit der Einsatzleitung",
+   "bedingung": "conditionnel (B) : seulement si LN & Ausgangsrechnung peut lire l'Einsatztabelle",
+   "uebernehmen_server": "refusé 22023 (kunde)"
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "nr": 5,
+   "titel": "Alte Leistungsnachweise nachsuchen und ablegen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "material_qr",
+   "nr": 1,
+   "titel": "QR-Ausgabe des Mitarbeiters prüfen und Bestand buchen",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "material_qr",
+   "nr": 2,
+   "titel": "QR-Rückgabe des Mitarbeiters prüfen und entscheiden (Zustand, Menge)",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "material_qr",
+   "nr": 3,
+   "titel": "Lagerbestand verfolgen und Nachbestellung melden",
+   "von": "lager_fuhrpark",
+   "nach": "lager_fuhrpark",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true,
+   "umklassierung_vorschlag": "signale seulement un besoin de réassort (l'étape équivalente materialbestellung#1 est « frei »)"
+  },
+  {
+   "ablauf_id": "material_verlust",
+   "nr": 1,
+   "titel": "Nicht erhalten, Verlust und Defekt bearbeiten: Meldung prüfen",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Materiallogistik",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "material_verlust",
+   "nr": 2,
+   "titel": "Ersatzmaterial für die Baustelle sicherstellen",
+   "von": "einsatzleitung",
+   "nach": "material_logistik",
+   "verschoben": true,
+   "stufe": 1,
+   "grund": "la Materiallogistik traite déjà les étapes 1 et 3 (son Aufgabe 9) ; un relais de moins",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Materiallogistik",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true,
+   "titel_vorschlag": "Nicht erhalten, Verlust und Defekt bearbeiten: Ersatzmaterial für die Baustelle sicherstellen",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (paie)",
+   "umklassierung_vorschlag": "fournir le matériel de remplacement = logistique ; la commande (argent) est l'étape 5"
+  },
+  {
+   "ablauf_id": "material_verlust",
+   "nr": 3,
+   "titel": "Verlust buchen oder Defekt erledigen (Reparatur, Ersatz)",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Materiallogistik (Buchung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "material_verlust",
+   "nr": 4,
+   "titel": "Lohnabzüge prüfen: Kostenbeteiligung des Mitarbeiters",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "material_verlust",
+   "nr": 5,
+   "titel": "Materialbestellung für den Ersatz auslösen",
+   "von": "qm",
+   "nach": "lager_fuhrpark",
+   "verschoben": true,
+   "stufe": 1,
+   "grund": "même logique que materialbestellung#2",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einkauf Lager",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true,
+   "titel_vorschlag": "Lagerbestand verfolgen: Ersatzmaterial bestellen",
+   "bedingung": "argent : porteur changé pour le métier, niveau 1 inchangé",
+   "uebernehmen_server": "refusé 22023 (paie)"
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "nr": 1,
+   "titel": "Lagerbestand prüfen und Bedarf melden",
+   "von": "material_logistik",
+   "nach": "lager_fuhrpark",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "le stock est l'Aufgabe 1 de Lager & Fuhrpark (doublon chez la Materiallogistik) ; étapes 1 à 3 d'une seule main",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Lagerbestand",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Lagerbestand verfolgen: Bestand prüfen und Bedarf melden",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (geld)"
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "nr": 2,
+   "titel": "Materialbestellung auslösen",
+   "von": "qm",
+   "nach": "lager_fuhrpark",
+   "verschoben": true,
+   "stufe": 1,
+   "grund": "commander du matériel est un métier du stock, pas de la QM ; suit l'Aufgabe 4 « Materialbestellung » de la QM vers Lager & Fuhrpark",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Einkauf Lager",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true,
+   "titel_vorschlag": "Lagerbestand verfolgen: Material bestellen",
+   "bedingung": "argent : porteur changé pour le métier, niveau 1 inchangé",
+   "uebernehmen_server": "refusé 22023 (geld)"
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "nr": 3,
+   "titel": "Wareneingang prüfen und Lagerbestand verfolgen",
+   "von": "lager_fuhrpark",
+   "nach": "lager_fuhrpark",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "nr": 4,
+   "titel": "Lieferantenrechnung in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "nr": 5,
+   "titel": "Rechnungsprüfung",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "nr": 6,
+   "titel": "Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "nr": 1,
+   "titel": "Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
+   "von": "einsatzleitung",
+   "nach": "sicherung",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "le besoin (barrières, signalisation) naît du Sicherungsplan ; « A » du rapport Q-R",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung (Bedarf aus dem Plan)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Sicherungspläne erstellen: Bedarf an Mietmaterial melden (Baustelle, Zeitraum)",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (geld)"
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "nr": 2,
+   "titel": "Mietmaterial: anmieten, Preis und Kaution erfassen",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "nr": 3,
+   "titel": "Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben",
+   "von": "lager_fuhrpark",
+   "nach": "material_logistik",
+   "verschoben": true,
+   "stufe": 1,
+   "grund": "la Materiallogistik fait les étapes 2 et 4 (location) ; « Ausgabe & Rücknahme » est son Aufgabe 2 ; étapes 2 à 4 d'une seule main",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Materiallogistik (Miete)",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": true,
+   "titel_vorschlag": "Ausgabe & Rücknahme Baustellen: Mietmaterial zum Nutzungsende an den Vermieter zurückgeben",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (geld)",
+   "umklassierung_vorschlag": "rendre le matériel au loueur = logistique ; les coûts sont suivis à l'étape 4"
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "nr": 4,
+   "titel": "Mietmaterial: Rückgabe bestätigen und Kosten verfolgen",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "nr": 5,
+   "titel": "Mietrechnung in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "nr": 6,
+   "titel": "Kosten der Baustelle zuordnen und Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "mitarbeitergespraech",
+   "nr": 1,
+   "titel": "Antrag aufnehmen und Termin mit der Geschäftsführung vereinbaren",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "mitarbeitergespraech",
+   "nr": 2,
+   "titel": "Termin mit dem Einsatz abstimmen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "caler le rendez-vous avec l'Einsatz : planification",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "mitarbeitergespraech",
+   "nr": 3,
+   "titel": "Ergebnis in der Personalakte dokumentieren und dem Mitarbeiter antworten",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "person",
+    "titelwort": "person",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 1,
+   "titel": "Einsatztabelle des Monats abschließen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "LOHN : va au Lohn, reste inchangée (niveau 1)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "plan",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 2,
+   "titel": "Schichtverfolgung und LN des Monats abgleichen (Einsatz-T. – Pflege)",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "plan",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 3,
+   "titel": "Rückzahlungen und Lohnabzüge aus Tank des Monats melden",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 4,
+   "titel": "Stundenprüfung mit den Mitarbeitern",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 5,
+   "titel": "Lohnabrechnung erstellen und Monatsabschluss schließen",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 6,
+   "titel": "Kontoführung: Lohnzahlungen anweisen und abgleichen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "nr": 7,
+   "titel": "Steuerberater: Lohnjournal übermitteln",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 1,
+   "titel": "Mehrleistung auf der Baustelle melden (Menge, Fotos, LN)",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "la prestation supplémentaire se constate sur place (quantités, photos) ; « B » du rapport Q-R non retenu",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Terrain : Aufmaß/Mehrleistung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 2,
+   "titel": "Nachträge erfassen und prüfen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 3,
+   "titel": "Brücke Einsatzleitung–Rechnungswesen: LN und Nachweise der Mehrleistung beifügen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 4,
+   "titel": "Nachtrag beim Kunden einreichen und der Geschäftsführung zur Entscheidung vorlegen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 5,
+   "titel": "Verfolgung Nachträge: Entscheidung nachhalten und abrechnen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 6,
+   "titel": "Ausgangsrechnungs-Tabelle pflegen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "nr": 7,
+   "titel": "Nachtragsrechnung in Lexoffice zuordnen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachweis_ablauf",
+   "nr": 1,
+   "titel": "Ablauf von Nachweisen überwachen: Dokument beim Mitarbeiter anfordern",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachweis_ablauf",
+   "nr": 2,
+   "titel": "Betroffene Schichten bis zur Erneuerung absichern",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "couvrir les postes : planification",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachweis_ablauf",
+   "nr": 3,
+   "titel": "Eingereichtes Dokument prüfen und freigeben",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nachweis_ablauf",
+   "nr": 4,
+   "titel": "Nachweis für Audit und Ecota ablegen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 1,
+   "titel": "Angebot erstellen, Machbarkeit prüfen und Auftrag bestätigen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 2,
+   "titel": "Sicherungspläne erstellen und Baustelle koordinieren",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 3,
+   "titel": "Fahrzeugbedarf der neuen Baustelle decken",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 4,
+   "titel": "Unterkunftsbedarf der neuen Baustelle prüfen und Unterkünfte buchen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 5,
+   "titel": "Baustellencheckliste und Qualitätsvorgaben prüfen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 6,
+   "titel": "Baustellenstart bestätigen und Baustelle verfolgen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "démarrage et suivi du chantier (Aufgabe 4 de l'EL)",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Terrain : Baustellenstart",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neueinstellung",
+   "nr": 1,
+   "titel": "Personalwesen: Vertrag erstellen",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": "signatur",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neueinstellung",
+   "nr": 2,
+   "titel": "Stammdaten anlegen und Sozialversicherung anmelden",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neueinstellung",
+   "nr": 3,
+   "titel": "PSA & Materialbestellung: PSA bestellen",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Material (PSA) – Lohn-Aufgabe 6",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": true
+  },
+  {
+   "ablauf_id": "neueinstellung",
+   "nr": 4,
+   "titel": "PSA und Arbeitsmaterial ausgeben",
+   "von": "material_logistik",
+   "nach": "material_logistik",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Material/Lager",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neueinstellung",
+   "nr": 5,
+   "titel": "Unterkunft organisieren, falls nötig",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "nichtkonformitaet",
+   "nr": 1,
+   "titel": "Nichtkonformitäten bewerten und Maßnahmen festlegen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nichtkonformitaet",
+   "nr": 2,
+   "titel": "Maßnahme auf der Baustelle umsetzen und melden",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "appliquer la mesure sur le chantier ; la Sicherung en contrôle l'efficacité (étape 3) : pas d'auto-contrôle",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Terrain : Maßnahme",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nichtkonformitaet",
+   "nr": 3,
+   "titel": "Baustellencheck: Wirksamkeit der Maßnahme prüfen",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "nichtkonformitaet",
+   "nr": 4,
+   "titel": "Nichtkonformität zum Abschluss vorlegen und dokumentieren",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "problem_baustelle",
+   "nr": 1,
+   "titel": "Problemmeldung des Mitarbeiters aufnehmen und klären",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "premier contact, délai 0 : terrain",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Terrain : Erstkontakt",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "problem_baustelle",
+   "nr": 2,
+   "titel": "Baustelle koordinieren: vor Ort klären und Sicherung anpassen",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "problem_baustelle",
+   "nr": 3,
+   "titel": "Lösung umsetzen und dem Mitarbeiter antworten",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "solution sur place et réponse au salarié : terrain / équipe",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Terrain/Team",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 1,
+   "titel": "Projekt-Budget und Soll/Ist pflegen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 2,
+   "titel": "Ist-Stunden und Einsätze je Projekt bestätigen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "LOHN (heures réelles) : reste inchangée (niveau 1)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 3,
+   "titel": "Kosten- und Erlös-Zuordnung je Baustelle prüfen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 4,
+   "titel": "Abweichungen Soll/Ist und mögliche Nachträge erkennen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "nr": 5,
+   "titel": "Statistik: Rentabilität an die Geschäftsführung berichten",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Statistik",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "prozess_verbesserung",
+   "nr": 1,
+   "titel": "Prozessautomatisierung: Verbesserung beschreiben",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "prozess_verbesserung",
+   "nr": 2,
+   "titel": "Optimierung der App und der Excel-Tabellen umsetzen (Verwaltungs-Cockpit)",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "App/Tabellen",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "prozess_verbesserung",
+   "nr": 3,
+   "titel": "QM-Freigabe der Vorlagen, neuen Ablauf einführen und alle Beteiligten schulen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "signatur",
+    "titelwort": null,
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qualitaet_baustelle",
+   "nr": 1,
+   "titel": "Baustellencheck planen (Ecota, Nachhaltigkeit)",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qualitaet_baustelle",
+   "nr": 2,
+   "titel": "Baustellencheck mit der Baustellencheckliste durchführen",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qualitaet_baustelle",
+   "nr": 3,
+   "titel": "Mängel aus dem Baustellencheck beheben",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "corriger les défauts = terrain ; la Sicherung contrôle (étape 2) : pas d'auto-contrôle",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Terrain : Mängel beheben",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qualitaet_baustelle",
+   "nr": 4,
+   "titel": "Schulungsnachweise der Mitarbeiter prüfen",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qualitaet_baustelle",
+   "nr": 5,
+   "titel": "Ergebnis dokumentieren und Ecota-Zertifikat pflegen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "person",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "rechnung_verfolgung",
+   "nr": 1,
+   "titel": "Verfolgung Ausgangsrechnungen: offene Posten feststellen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "rechnung_verfolgung",
+   "nr": 2,
+   "titel": "Ansprechpartner: Kunden wegen der offenen Rechnung kontaktieren",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "rechnung_verfolgung",
+   "nr": 3,
+   "titel": "Brücke Einsatzleitung–Rechnungswesen: fehlende LN oder Unterschrift nachreichen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "signatur",
+    "titelwort": "signatur",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "rechnung_verfolgung",
+   "nr": 4,
+   "titel": "Zahlung erfassen oder Mahnung vorbereiten und berichten",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "schicht_tausch",
+   "nr": 1,
+   "titel": "Tausch prüfen (Qualifikation, Fahrzeug, Unterkunft) und im Plan umsetzen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "échange de postes dans le plan : planification",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "schicht_tausch",
+   "nr": 2,
+   "titel": "Fahrzeugzuordnung nach dem Tausch anpassen",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "schicht_tausch",
+   "nr": 3,
+   "titel": "Belegung der Unterkunft nach dem Tausch anpassen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "schicht_tausch",
+   "nr": 4,
+   "titel": "Schichtverfolgung und LN-Zuordnung nach dem Tausch anpassen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "sicherungsplan",
+   "nr": 1,
+   "titel": "Sicherungspläne erstellen und das Dossier zur Prüfung geben",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "sicherungsplan",
+   "nr": 2,
+   "titel": "Planprüfung der Sicherungspläne (Vier-Augen)",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "contrôle à quatre yeux (Aufgabe 10 de l'EL) ; la Sicherung est l'auteur, elle ne peut pas se contrôler",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "signatur",
+    "titelwort": null,
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "Vier-Augen Sicherung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "sicherungsplan",
+   "nr": 3,
+   "titel": "Betra-Antrag stellen und verfolgen",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "unumkehrbar",
+    "titelwort": "irreversibel",
+    "motor_heute": "irreversibel",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "sicherungsplan",
+   "nr": 4,
+   "titel": "Einweisung der Mitarbeiter für die Baustelle vorbereiten",
+   "von": "einsatzleitung",
+   "nach": "sicherung",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "l'auteur du Sicherungsplan prépare l'instruction ; l'EL garde le contrôle à quatre yeux (étape 2)",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung (Einweisung)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Baustelle koordinieren: Einweisung der Mitarbeiter für die Baustelle vorbereiten",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (signatur)"
+  },
+  {
+   "ablauf_id": "sicherungsplan",
+   "nr": 5,
+   "titel": "Geprüften Sicherungsplan im Nachweis-Paket ablegen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "Sicherung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "nr": 1,
+   "titel": "Storno prüfen und erstellen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "irreversibel",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "nr": 2,
+   "titel": "Bearbeitung Storno in der Ausgangsrechnungs-Tabelle",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "nr": 3,
+   "titel": "LN und Einsatztabelle anpassen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "nr": 4,
+   "titel": "Korrigierte Rechnung vorbereiten, schreiben und in der Ausgangsrechnungs-Tabelle eintragen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Fakturierung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "nr": 5,
+   "titel": "Storno in Lexoffice zuordnen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": "irreversibel",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "nr": 6,
+   "titel": "Steuerberater informieren",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "nr": 1,
+   "titel": "Strafzettelbrief scannen und erfassen",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung (Post/Bußgeld)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "nr": 2,
+   "titel": "Fahrer zur Tatzeit aus Zuordnung und Protokollen ermitteln",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "nr": 3,
+   "titel": "Fahrer am Tattag in der Einsatztabelle bestätigen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "confirmation indépendante du conducteur avant une retenue sur salaire (le Fuhrpark l'identifie à l'étape 2 : quatre yeux)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "person",
+    "titelwort": "plan",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatz-Wissen (Bestätigung vor Abzug)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "nr": 4,
+   "titel": "Anhörungsbogen beantworten",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "signatur",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "nr": 5,
+   "titel": "Lohnabzüge prüfen: Bußgeld erstatten oder abziehen",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "nr": 6,
+   "titel": "Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "nr": 1,
+   "titel": "Fehlenden Tankbeleg beim Mitarbeiter anmahnen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Tank",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "nr": 2,
+   "titel": "Fahrten und Einsatz am Tanktag bestätigen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "confirmation indépendante avant une retenue carburant (argent, niveau 1)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatz-Wissen (Bestätigung vor Abzug)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "nr": 3,
+   "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "nr": 4,
+   "titel": "Lohnabzüge prüfen: vorgeschlagenen Tank-Abzug entscheiden",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "nr": 5,
+   "titel": "Rückzahlung oder Abzug in der Kontoführung abgleichen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "nr": 1,
+   "titel": "Tankverlauf und Verbrauch je Fahrzeug kontrollieren",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "nr": 2,
+   "titel": "Kilometerstände der Übergabeprotokolle abgleichen",
+   "von": "fuhrpark_uebergabe",
+   "nach": "tank_ln",
+   "verschoben": true,
+   "stufe": 1,
+   "grund": "le contrôle de consommation est le métier de Tank & LN (Aufgabe 2), qui fait déjà les étapes 1 et 3 : étapes 1 à 3 d'une seule main ; allège le Fuhrpark",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Tankkontrolle",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true,
+   "titel_vorschlag": "Tankverlauf prüfen und freigeben: Kilometerstände der Übergabeprotokolle abgleichen",
+   "bedingung": "argent : niveau 1 (3 si reclassement, liste U)",
+   "uebernehmen_server": "refusé 22023 (geld)",
+   "umklassierung_vorschlag": "comparer des kilométrages = contrôle sans flux d'argent"
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "nr": 3,
+   "titel": "Tankgeld oder Unterkunft: Fahrtkosten mit der Einsatzleitung abwägen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "nr": 4,
+   "titel": "Einsatzplanung nach den Fahrtkosten anpassen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "adapter le planning : décision de planification",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "nr": 5,
+   "titel": "Statistik: Tankkosten je Baustelle prüfen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tankbeleg",
+   "nr": 1,
+   "titel": "Tankanfragen der Mitarbeiter prüfen und freigeben",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tankbeleg",
+   "nr": 2,
+   "titel": "Tankbeleg prüfen (Betrag, OCR, Doppelbeleg) und für Lexoffice bereitstellen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tankbeleg",
+   "nr": 3,
+   "titel": "Tankrechnung in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "tankbeleg",
+   "nr": 4,
+   "titel": "Kontoführung: Zahlung abgleichen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 1,
+   "titel": "Bedarf melden: Baustelle, Zeitraum, Anzahl Personen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le besoin (chantier, période, nombre) sort du planning ; étape 1",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung (Bedarf)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 2,
+   "titel": "Tankgeld oder Unterkunft: Fahrtkosten abwägen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Tank",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 3,
+   "titel": "Unterkünfte suchen und buchen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft (Buchung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 4,
+   "titel": "Mietverträge, Kaution und Unterlagen ablegen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "signatur",
+    "titelwort": "signatur",
+    "motor_heute": "signatur",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 5,
+   "titel": "Mitarbeiter einer Unterkunft zuweisen (Belegung)",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 6,
+   "titel": "Mitarbeitern die Unterkunft mitteilen",
+   "von": "einsatzleitung",
+   "nach": "rechnung_unterkunft",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "Rechnung & Unterkunft envoie déjà l'adresse dans unterkunft_einzug#2 et attribue les lits à l'étape 5",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft (Belegung)",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Mitarbeiter einer Unterkunft zuweisen (Belegung): Mitarbeitern die Unterkunft mitteilen",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 7,
+   "titel": "Rechnung der Unterkunft in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "nr": 8,
+   "titel": "Zahlung erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "geld",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft_auszug",
+   "nr": 1,
+   "titel": "Belegung beenden, Auszug terminieren und Leerstand prüfen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_auszug",
+   "nr": 2,
+   "titel": "Auszug, Schlüssel und Schäden abwickeln",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft_auszug",
+   "nr": 3,
+   "titel": "Unterkunft: Kündigung des Mietvertrags und Rückzahlung der Kaution",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "signatur",
+    "titelwort": "person",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_auszug",
+   "nr": 4,
+   "titel": "Schlussrechnung der Unterkunft in Lexoffice zuordnen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft_auszug",
+   "nr": 5,
+   "titel": "Kaution und Zahlungen in der Kontoführung abgleichen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "unterkunft_einzug",
+   "nr": 1,
+   "titel": "Freies Bett suchen und Mitarbeiter zuweisen (Belegung)",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_einzug",
+   "nr": 2,
+   "titel": "Adresse, Schlüssel und Hausregeln an den Mitarbeiter senden",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "kunde",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_einzug",
+   "nr": 3,
+   "titel": "Fahrgemeinschaft ab der Unterkunft einteilen",
+   "von": "einsatzleitung",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "covoiturage = véhicule + conducteur ; suit P3",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen: Fahrgemeinschaft ab der Unterkunft einteilen",
+   "bedingung": "comme fahrgemeinschaft_ausfall#1",
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "unterkunft_problem",
+   "nr": 1,
+   "titel": "Probleme in der Unterkunft bearbeiten: Meldung übernehmen und mit dem Vermieter klären",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_problem",
+   "nr": 2,
+   "titel": "Einsatz der betroffenen Mitarbeiter prüfen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "vérifier l'Einsatz des salariés touchés : planification",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "plan",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_problem",
+   "nr": 3,
+   "titel": "Schaden oder Mangel dokumentieren",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_problem",
+   "nr": 4,
+   "titel": "Problem erledigen und dem Mitarbeiter antworten",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterkunft_problem",
+   "nr": 5,
+   "titel": "Lohnabzüge prüfen: Kostenbeteiligung bei verursachtem Schaden",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 5,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterweisung_schulung",
+   "nr": 1,
+   "titel": "Schulungsbedarf feststellen (Ecota, Nachhaltigkeit)",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterweisung_schulung",
+   "nr": 2,
+   "titel": "Unterweisungen und Schulungen planen und ankündigen",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "person",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterweisung_schulung",
+   "nr": 3,
+   "titel": "Teilnehmer in der Einsatzplanung freistellen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "libérer les participants dans le planning : planification",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterweisung_schulung",
+   "nr": 4,
+   "titel": "Teilnahme und Zertifikat in der Personalakte ablegen",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "person",
+    "titelwort": "person",
+    "motor_heute": "person",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "unterweisung_schulung",
+   "nr": 5,
+   "titel": "Wirksamkeit dokumentieren und Ecota-Nachweis pflegen",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Personalverwaltung",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "urlaub_antrag",
+   "nr": 1,
+   "titel": "Anträge der Mitarbeiter bearbeiten: Urlaubsantrag prüfen und zur Entscheidung vorlegen",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 1,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "urlaub_antrag",
+   "nr": 2,
+   "titel": "Urlaub mit dem Wochenplan abgleichen und Ersatz einplanen",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Ablauf paie, étape classée paie : reste inchangée (niveau 1)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "urlaub_antrag",
+   "nr": 3,
+   "titel": "Entscheidung im Antrag eintragen und den Mitarbeiter informieren",
+   "von": "verwaltung",
+   "nach": "verwaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": null,
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Personalverwaltung (Antrag)",
+   "frist_werktage": 1,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "urlaub_antrag",
+   "nr": 4,
+   "titel": "Urlaub für die Lohnabrechnung vermerken",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 3,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "nr": 1,
+   "titel": "Tankbelege des Monats für Lexoffice bereitstellen",
+   "von": "tank_ln",
+   "nach": "tank_ln",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "nr": 2,
+   "titel": "Eingangsrechnungen des Monats vollständig zuordnen und Umsatzsteuer-Voranmeldung vorprüfen",
+   "von": "bilanz_eingang",
+   "nach": "bilanz_eingang",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "nr": 3,
+   "titel": "Ausgangsrechnungen des Monats in Lexoffice zuordnen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "kunde",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Buchhaltung (Buchung/Zahlung)",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "nr": 4,
+   "titel": "Prüfung der Umsatzsteuer-Voranmeldung und BWA anfordern",
+   "von": "steuer",
+   "nach": "steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": "geld",
+    "motor_heute": "extra",
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "vorschuss",
+   "nr": 1,
+   "titel": "Vorschussanträge bearbeiten: prüfen und entscheiden",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 1,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "vorschuss",
+   "nr": 2,
+   "titel": "Kontoführung: Vorschuss auszahlen und erfassen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 2,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "vorschuss",
+   "nr": 3,
+   "titel": "Vorschuss in der Lohnabrechnung verrechnen",
+   "von": "personal_lohn",
+   "nach": "personal_lohn",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "Lohn : reste où elle est (règle « ce qui va au Lohn reste au Lohn »)",
+   "klassen": {
+    "ablauf": "paie",
+    "schritt": "paie",
+    "titelwort": "paie",
+    "motor_heute": "paie",
+    "stufe_heute": "0"
+   },
+   "metier": "Lohn/Personalwesen",
+   "frist_werktage": 10,
+   "lohn": true,
+   "geld": false
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "nr": 1,
+   "titel": "Wochenplan senden und Bestätigungen nachhalten (Absagen, offene Antworten)",
+   "von": "einsatzleitung",
+   "nach": "einsatzleitung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "Wochenplan (Aufgabe 7 de l'EL), étape 1",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Einsatzplanung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "nr": 2,
+   "titel": "Fahrzeugbedarf aus dem Wochenplan decken (Spalte Auto)",
+   "von": "fuhrpark_uebergabe",
+   "nach": "fuhrpark_uebergabe",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Fuhrpark",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "nr": 3,
+   "titel": "Unterkunftsbedarf aus dem Wochenplan prüfen und Mitarbeiter zuweisen",
+   "von": "rechnung_unterkunft",
+   "nach": "rechnung_unterkunft",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Unterkunft",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "nr": 4,
+   "titel": "Materialvorbereitung der Woche je Baustelle",
+   "von": "lager_fuhrpark",
+   "nach": "material_logistik",
+   "verschoben": true,
+   "stufe": 3,
+   "grund": "la préparation du matériel est le nom même de la Materiallogistik (Aufgabe 1) ; doublon chez Lager & Fuhrpark",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "Materialvorbereitung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false,
+   "titel_vorschlag": "Materialvorbereitung der Woche je Baustelle",
+   "bedingung": null,
+   "uebernehmen_server": "refusé 22023 (plan)"
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "nr": 5,
+   "titel": "Schichtverfolgung: jeden Morgen Anruf und Ankunft prüfen",
+   "von": "ln_ausgang",
+   "nach": "ln_ausgang",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "plan",
+    "schritt": "plan",
+    "titelwort": "plan",
+    "motor_heute": "plan",
+    "stufe_heute": "1"
+   },
+   "metier": "LN/Leistungsnachweis",
+   "frist_werktage": 0,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "nr": 1,
+   "titel": "Vergabeportale und Ausschreibungen sichten: Vergabeunterlagen anfordern, Fristen erfassen, Teilnahme vorschlagen",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Ausschreibung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "nr": 2,
+   "titel": "Machbarkeit neuer Aufträge prüfen (Personal, Fahrzeuge, Zeitraum der Ausschreibung)",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "nr": 3,
+   "titel": "Sicherungspläne erstellen: Sicherungskonzept für das Angebot skizzieren",
+   "von": "sicherung",
+   "nach": "sicherung",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "nr": 4,
+   "titel": "Angebot erstellen: Leistungsverzeichnis kalkulieren und Preise festlegen",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "nr": 5,
+   "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Nachweise beifügen, zur Freigabe vorlegen",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Ausschreibung/Kundenanforderungen",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "nr": 6,
+   "titel": "Angebotsunterlagen zusammenstellen und Abgabefristen überwachen: Angebot nach Freigabe der GF fristgerecht abgeben",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Ausschreibung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qm_jahresbewertung",
+   "nr": 1,
+   "titel": "Jährliche QM-Bewertung (Management-Review): Kennzahlen sammeln (Nichtkonformitäten, Audits, Reklamationen)",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM-Bewertung",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qm_jahresbewertung",
+   "nr": 2,
+   "titel": "Nichtkonformitäten bewerten und Maßnahmen verfolgen: Jahresauswertung und offene Maßnahmen liefern",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qm_jahresbewertung",
+   "nr": 3,
+   "titel": "Umsetzung von Qualitätsverbesserungsmaßnahmen: Ziele und Maßnahmen der Geschäftsführung vorschlagen",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM-Bewertung",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "qm_jahresbewertung",
+   "nr": 4,
+   "titel": "QM-Freigabe der Vorlagen: beschlossene Änderungen freigeben und Beteiligte informieren",
+   "von": "qm",
+   "nach": "qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "frei",
+    "schritt": "signatur",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "steuer_finanzamt",
+   "nr": 1,
+   "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Schreiben des Finanzamts aufnehmen, Frist erfassen",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "steuer_finanzamt",
+   "nr": 2,
+   "titel": "Steuerberater — allgemeine Fragen: Buchungsunterlagen zum Bescheid bereitstellen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "steuer_finanzamt",
+   "nr": 3,
+   "titel": "Steuerangelegenheiten – Kommunikation mit Finanzamt und Steuerberater: Bescheid prüfen, Vorschlag an die GF",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "steuer_finanzamt",
+   "nr": 4,
+   "titel": "Steuerbescheide prüfen und Einspruchsfristen überwachen: Entscheidung umsetzen (Einspruch oder Zahlung)",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 3,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "steuer_finanzamt",
+   "nr": 5,
+   "titel": "Kontoführung: Steuerzahlung erfassen und abgleichen",
+   "von": "buchhaltung",
+   "nach": "buchhaltung",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "geld",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "altfall_klaerung",
+   "nr": 1,
+   "titel": "Altfälle-Liste führen und nachverfolgen: Altfall aufnehmen, Unterlagen sammeln und Ursache klären",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "unumkehrbar",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Altfälle",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "altfall_klaerung",
+   "nr": 2,
+   "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: Lösung der Geschäftsführung zur Entscheidung vorlegen",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "unumkehrbar",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Altfälle",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "altfall_klaerung",
+   "nr": 3,
+   "titel": "Erarbeitung und Umsetzung von Lösungsmaßnahmen: beschlossene Maßnahme umsetzen und Altfall abschließen",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "unumkehrbar",
+    "schritt": "unumkehrbar",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Altfälle",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "projekt_wochenstatus",
+   "nr": 1,
+   "titel": "Koordination und Überwachung der Projektabwicklung: Wochenstand erheben (Termine, Mengen, offene Punkte)",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "frei",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Projektleitung",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "projekt_wochenstatus",
+   "nr": 2,
+   "titel": "Projekt-Budget und Soll/Ist pflegen: Stand des Projekts liefern",
+   "von": "rechnungswesen",
+   "nach": "rechnungswesen",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Projekt/Kalkulation",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "projekt_wochenstatus",
+   "nr": 3,
+   "titel": "Projekt-Statusbericht an die Geschäftsführung: Risiken und mögliche Nachträge benennen",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Projektleitung",
+   "frist_werktage": 1,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "nr": 7,
+   "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Erstkontrolle nach dem Baustellenstart",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM/Kundenanforderungen",
+   "frist_werktage": 5,
+   "lohn": false,
+   "geld": false
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "nr": 6,
+   "titel": "Koordination der Umsatzsteuer, Körperschaftsteuer und Gewerbesteuer: Jahreserklärungen mit dem Steuerberater abstimmen",
+   "von": "projekt_altlasten_steuer",
+   "nach": "projekt_altlasten_steuer",
+   "verschoben": false,
+   "stufe": 1,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "signatur",
+    "schritt": "geld",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "Steuer/Abschluss",
+   "frist_werktage": 10,
+   "lohn": false,
+   "geld": true
+  },
+  {
+   "ablauf_id": "nichtkonformitaet",
+   "nr": 5,
+   "titel": "Kontrolle der Einhaltung interner Vorgaben und Kundenanforderungen: Kundenbezug prüfen, Meldung vorbereiten",
+   "von": "ausschreibung_qm",
+   "nach": "ausschreibung_qm",
+   "verschoben": false,
+   "stufe": 3,
+   "grund": "le métier correspond à la fonction : reste",
+   "klassen": {
+    "ablauf": "kunde",
+    "schritt": "kunde",
+    "titelwort": null,
+    "motor_heute": null,
+    "stufe_heute": "1"
+   },
+   "metier": "QM/Kundenanforderungen",
+   "frist_werktage": 2,
+   "lohn": false,
+   "geld": false
+  }
+ ],
+ "aufgaben": [
+  {
+   "funktion_id": "einsatzleitung",
+   "position": 9,
+   "titel": "Fahrgemeinschaften und Fahrzeuge je Baustelle einteilen",
+   "aktion": "verschieben",
+   "nach": "fuhrpark_uebergabe",
+   "grund": "P3 : déplacer (pas partager : le partage n'existe pas au Stamm). Suit les 3 étapes de covoiturage et 3 étapes véhicule ; le signal fahrt_nach_planaenderung part avec elle (verdrahten : signal_umgezogen, voulu)",
+   "frage": "P3"
+  },
+  {
+   "funktion_id": "qm",
+   "position": 4,
+   "titel": "Materialbestellung",
+   "aktion": "verschieben",
+   "nach": "lager_fuhrpark",
+   "grund": "commander est un métier du stock ; suit materialbestellung#2 et material_verlust#5",
+   "frage": null
+  },
+  {
+   "funktion_id": "verwaltung",
+   "position": 5,
+   "titel": "Autoversicherung",
+   "aktion": "entfaellt",
+   "grund": "doublon : reste chez Lager & Fuhrpark (Aufgabe 5) ; suit fahrzeug#2"
+  },
+  {
+   "funktion_id": "lager_fuhrpark",
+   "position": 2,
+   "titel": "Materialvorbereitung",
+   "aktion": "entfaellt",
+   "grund": "doublon : reste chez la Materiallogistik (Aufgabe 1) ; suit wochenplan_bestaetigung#4"
+  },
+  {
+   "funktion_id": "lager_fuhrpark",
+   "position": 3,
+   "titel": "Ausgabe & Rücknahme Baustellen",
+   "aktion": "entfaellt",
+   "grund": "doublon : reste chez la Materiallogistik (Aufgabe 2) ; suit mietmaterial#3"
+  },
+  {
+   "funktion_id": "material_logistik",
+   "position": 3,
+   "titel": "Lagerbestand verfolgen",
+   "aktion": "entfaellt",
+   "grund": "doublon : reste chez Lager & Fuhrpark (Aufgabe 1) ; suit materialbestellung#1"
+  },
+  {
+   "funktion_id": "steuer",
+   "position": 9,
+   "titel": "Lexoffice – Zuordnung der Eingangsrechnungen · Tank usw.)",
+   "aktion": "entfaellt",
+   "grund": "doublon : toutes les étapes correspondantes sont portées par Bilanz & Eingangsrechnungen (Aufgabe 4)"
+  },
+  {
+   "funktion_id": "steuer",
+   "position": 10,
+   "titel": "Verwaltung der Partner in der Eingangsrechnungs-T.",
+   "aktion": "entfaellt",
+   "grund": "doublon : reste chez Bilanz & Eingangsrechnungen (Aufgabe 5), qui porte eingangsrechnung#1"
+  },
+  {
+   "funktion_id": "rechnung_unterkunft",
+   "position": 4,
+   "titel": "Steuerberater — Rechnungen",
+   "aktion": "entfaellt_pruefen",
+   "grund": "doublon : l'étape einsatz_zur_rechnung#8 est chez Steuer (Aufgabe 1)"
+  },
+  {
+   "funktion_id": "tank_ln",
+   "position": 8,
+   "titel": "Rechnung – Vorbereitung + Schreiben",
+   "aktion": "pruefen",
+   "grund": "aucune étape d'Ablauf ; les factures sont écrites par Rechnungswesen et Rechnung & Unterkunft. À garder seulement si Tank & LN écrit vraiment des factures"
+  },
+  {
+   "funktion_id": "tank_ln",
+   "position": 10,
+   "titel": "Bearbeitung Storno",
+   "aktion": "pruefen",
+   "grund": "aucune étape d'Ablauf ; le Storno est porté par Rechnungswesen et Rechnung & Unterkunft"
+  },
+  {
+   "funktion_id": "personal_lohn",
+   "position": 6,
+   "titel": "PSA & Materialbestellung",
+   "aktion": "pruefen",
+   "grund": "métier = matériel, mais règle « ce qui va au Lohn reste au Lohn » : PAS déplacée, question seulement"
+  },
+  {
+   "funktion_id": "steuer",
+   "position": 7,
+   "titel": "Bilanz – Vorbereitung + Abgabe",
+   "aktion": "pruefen",
+   "grund": "recoupe Bilanz & Eingangsrechnungen 1 ; les Abläufe séparent déjà (préparation chez Bilanz & Eingang, dépôt chez Steuer) : préciser le titre en « Bilanz – Abgabe mit dem Steuerberater »"
+  },
+  {
+   "funktion_id": "steuer",
+   "position": 8,
+   "titel": "Prüfung der Umsatzsteuer-Voranmeldung",
+   "aktion": "pruefen",
+   "grund": "recoupe Bilanz & Eingangsrechnungen 2 ; les Abläufe séparent déjà (pré-contrôle / contrôle) : garder les deux, préciser les titres"
+  }
+ ],
+ "vertretungen": [
+  {
+   "funktion_id": "einsatzleitung",
+   "vertretung_funktion_id": "sicherung",
+   "grund": "P4 : même Abteilung (einsatzleiter), connaît les chantiers ; EXCEPTION sicherungsplan#2 (quatre yeux) : en remplacement, à la GF, jamais à la Sicherung (son propre plan)"
+  },
+  {
+   "funktion_id": "sicherung",
+   "vertretung_funktion_id": "einsatzleitung",
+   "grund": "même Abteilung, savoir du chantier ; après la décharge, l'EL porte 26 étapes au lieu de 38"
+  },
+  {
+   "funktion_id": "fuhrpark_uebergabe",
+   "vertretung_funktion_id": "lager_fuhrpark",
+   "grund": "savoir du parc (TÜV, entretien, assurance, inventaire des véhicules)"
+  },
+  {
+   "funktion_id": "lager_fuhrpark",
+   "vertretung_funktion_id": "material_logistik",
+   "grund": "même Abteilung (material), savoir du stock et du matériel"
+  },
+  {
+   "funktion_id": "material_logistik",
+   "vertretung_funktion_id": "lager_fuhrpark",
+   "grund": "même Abteilung (material)"
+  },
+  {
+   "funktion_id": "personal_lohn",
+   "vertretung_funktion_id": "verwaltung",
+   "grund": "administration du personnel (SV, Personalakte, demandes) ; PAS la Buchhaltung : qui paie le salaire ne doit pas l'établir (quatre yeux monatsabschluss_lohn#5/#6). Le Lohn reste au niveau 1 : propositions seulement"
+  },
+  {
+   "funktion_id": "verwaltung",
+   "vertretung_funktion_id": "personal_lohn",
+   "grund": "savoir du personnel ; attention à la charge (17 étapes)"
+  },
+  {
+   "funktion_id": "buchhaltung",
+   "vertretung_funktion_id": "bilanz_eingang",
+   "grund": "savoir Lexoffice ; EXCEPTION eingangsrechnung#3 : pas la même personne que #1 (quatre yeux), alors GF"
+  },
+  {
+   "funktion_id": "bilanz_eingang",
+   "vertretung_funktion_id": "steuer",
+   "grund": "même Abteilung (verwaltung), mêmes Aufgaben (bilan, UStVA, factures fournisseurs)"
+  },
+  {
+   "funktion_id": "steuer",
+   "vertretung_funktion_id": "bilanz_eingang",
+   "grund": "réciproque, même Abteilung"
+  },
+  {
+   "funktion_id": "ln_ausgang",
+   "vertretung_funktion_id": "tank_ln",
+   "grund": "même Abteilung (lnb), les deux tiennent les LN"
+  },
+  {
+   "funktion_id": "tank_ln",
+   "vertretung_funktion_id": "ln_ausgang",
+   "grund": "réciproque, même Abteilung"
+  },
+  {
+   "funktion_id": "rechnung_unterkunft",
+   "vertretung_funktion_id": "tank_ln",
+   "grund": "même Abteilung (lnb) ; Tank & LN arbitre déjà « Tankgeld oder Unterkunft »"
+  },
+  {
+   "funktion_id": "rechnungswesen",
+   "vertretung_funktion_id": "projekt_altlasten_steuer",
+   "grund": "projet, Soll/Ist, Nachträge ; alternative : Rechnung & Unterkunft pour les seules factures"
+  },
+  {
+   "funktion_id": "qm",
+   "vertretung_funktion_id": "ausschreibung_qm",
+   "grund": "savoir QM (standards de qualité, exigences du client)"
+  },
+  {
+   "funktion_id": "ausschreibung_qm",
+   "vertretung_funktion_id": "qm",
+   "grund": "réciproque pour la QM ; délais d'appel d'offres : prévenir le Rechnungswesen"
+  },
+  {
+   "funktion_id": "projekt_altlasten_steuer",
+   "vertretung_funktion_id": "steuer",
+   "grund": "le délai d'Einspruch (1 mois) ne doit pas se perdre ; partie projet : Rechnungswesen"
+  }
+ ],
+ "ablauf_verantwortung": [
+  {
+   "ablauf_id": "abwesenheit_ersatz",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "einsatzleitung"
+  },
+  {
+   "ablauf_id": "arbeitsunfall",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "sicherung"
+  },
+  {
+   "ablauf_id": "audit_probe",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "qm"
+  },
+  {
+   "ablauf_id": "auslagen",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "personal_lohn"
+  },
+  {
+   "ablauf_id": "austritt",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "personal_lohn"
+  },
+  {
+   "ablauf_id": "baustellenende",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "einsatzleitung"
+  },
+  {
+   "ablauf_id": "eingangsrechnung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "bilanz_eingang"
+  },
+  {
+   "ablauf_id": "einsatz_zur_rechnung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnungswesen"
+  },
+  {
+   "ablauf_id": "fahrgemeinschaft_ausfall",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "fuhrpark_uebergabe"
+  },
+  {
+   "ablauf_id": "fahrzeug",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "lager_fuhrpark"
+  },
+  {
+   "ablauf_id": "fahrzeug_nehmen",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "fuhrpark_uebergabe"
+  },
+  {
+   "ablauf_id": "fahrzeug_rueckgabe",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "fuhrpark_uebergabe"
+  },
+  {
+   "ablauf_id": "fahrzeug_schaden",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "fuhrpark_uebergabe"
+  },
+  {
+   "ablauf_id": "fuehrerschein_kontrolle",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "fuhrpark_uebergabe"
+  },
+  {
+   "ablauf_id": "jahresabschluss",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "steuer"
+  },
+  {
+   "ablauf_id": "ln_anforderung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "ln_ausgang"
+  },
+  {
+   "ablauf_id": "material_qr",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "material_logistik"
+  },
+  {
+   "ablauf_id": "material_verlust",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "material_logistik"
+  },
+  {
+   "ablauf_id": "materialbestellung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "lager_fuhrpark"
+  },
+  {
+   "ablauf_id": "mietmaterial",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "material_logistik"
+  },
+  {
+   "ablauf_id": "mitarbeitergespraech",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "verwaltung"
+  },
+  {
+   "ablauf_id": "monatsabschluss_lohn",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "personal_lohn"
+  },
+  {
+   "ablauf_id": "nachtrag",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnungswesen"
+  },
+  {
+   "ablauf_id": "nachweis_ablauf",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "verwaltung"
+  },
+  {
+   "ablauf_id": "neue_baustelle",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "einsatzleitung"
+  },
+  {
+   "ablauf_id": "neueinstellung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "personal_lohn"
+  },
+  {
+   "ablauf_id": "nichtkonformitaet",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "qm"
+  },
+  {
+   "ablauf_id": "problem_baustelle",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "einsatzleitung"
+  },
+  {
+   "ablauf_id": "projekt_controlling",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnungswesen"
+  },
+  {
+   "ablauf_id": "prozess_verbesserung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "qm"
+  },
+  {
+   "ablauf_id": "qualitaet_baustelle",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "qm"
+  },
+  {
+   "ablauf_id": "rechnung_verfolgung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "buchhaltung"
+  },
+  {
+   "ablauf_id": "schicht_tausch",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "einsatzleitung"
+  },
+  {
+   "ablauf_id": "sicherungsplan",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "sicherung"
+  },
+  {
+   "ablauf_id": "storno_ausgangsrechnung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnungswesen"
+  },
+  {
+   "ablauf_id": "strafzettel",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "verwaltung"
+  },
+  {
+   "ablauf_id": "tank_beleg_fehlt",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "tank_ln"
+  },
+  {
+   "ablauf_id": "tank_kontrolle",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "tank_ln"
+  },
+  {
+   "ablauf_id": "tankbeleg",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "tank_ln"
+  },
+  {
+   "ablauf_id": "unterkunft",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnung_unterkunft"
+  },
+  {
+   "ablauf_id": "unterkunft_auszug",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnung_unterkunft"
+  },
+  {
+   "ablauf_id": "unterkunft_einzug",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnung_unterkunft"
+  },
+  {
+   "ablauf_id": "unterkunft_problem",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "rechnung_unterkunft"
+  },
+  {
+   "ablauf_id": "unterweisung_schulung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "verwaltung"
+  },
+  {
+   "ablauf_id": "urlaub_antrag",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "verwaltung"
+  },
+  {
+   "ablauf_id": "ust_bwa",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "steuer"
+  },
+  {
+   "ablauf_id": "vorschuss",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "personal_lohn"
+  },
+  {
+   "ablauf_id": "wochenplan_bestaetigung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "einsatzleitung"
+  },
+  {
+   "ablauf_id": "ausschreibung_angebot",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "ausschreibung_qm"
+  },
+  {
+   "ablauf_id": "qm_jahresbewertung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "ausschreibung_qm"
+  },
+  {
+   "ablauf_id": "steuer_finanzamt",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "projekt_altlasten_steuer"
+  },
+  {
+   "ablauf_id": "altfall_klaerung",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "projekt_altlasten_steuer"
+  },
+  {
+   "ablauf_id": "projekt_wochenstatus",
+   "heute": "einsatzleitung (leitung_funktion global)",
+   "vorschlag": "projekt_altlasten_steuer"
+  }
+ ],
+ "zaehler": {
+  "schritte": 251,
+  "verschoben": 19,
+  "stufe3": 144,
+  "stufe1": 107,
+  "lohn": 31,
+  "geld": 76,
+  "ablaeufe_alle3": 19,
+  "ablaeufe_gemischt": 24,
+  "ablaeufe_alle1": 10,
+  "einsatzleitung": {
+   "vorher": {
+    "schritte": 38,
+    "ablaeufe": 35,
+    "frist": 48,
+    "start": 11
+   },
+   "nachher": {
+    "schritte": 26,
+    "ablaeufe": 25,
+    "frist": 37,
+    "start": 9
+   },
+   "kaskade_vorher": 141,
+   "kaskade_nachher": 83
+  }
+ }
+}

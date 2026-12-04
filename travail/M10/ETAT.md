@@ -690,3 +690,31 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   - **Elle contient encore l'ancien G1** (base train13). L'intégration finale partira de train14 avec G1-bis.
 - La limite d'API a interrompu 3 fenêtres vers 11:40 Berlin ; elles ont repris à 12:25 : T14, G1-bis, analyse Verteilung.
 - **4e fenêtre : T1** `m10/zw-schritt-ende-1204` (la fin observée des Abläufe démarrés par le Netz, schritt_ende, « melden » qui ferme vraiment). Base : intégration 3 + train14. Clé serveur netz:schritt_ende_1204 AUS. Réserve **20261204200400–200490**.
+
+## M10 (04.12 ~13:15 Berlin) : ANALYSE DE LA VERTEILUNG livrée + décisions de M10 (validation déléguée par la propriétaire)
+- Rapport : `travail/M10/VERTEILUNG-ANALYSE-1204.md`. Proposition machine : `travail/M10/VERTEILUNG-VORSCHLAG-1204.json`. Lecture seule, aucun nom de personne, aucune donnée de paie.
+- **Avant → après :**
+  - Einsatzleitung : 38 → 27 étapes (26 dans l'analyse, + ln_anforderung#4 gardée) ; cascade 141 → ≈83.
+  - Absence de l'EL : signaux bloqués 57 → 38 ; retard sur 2 semaines 430 → 265 jours ouvrés.
+  - Aucun nouveau goulot. Aucune étape Lohn déplacée.
+- **Décisions de M10 :**
+  1. 18 déplacements adoptés (§4), sauf **ln_anforderung#4, qui reste à l'EL** : LN appartient à M9 et la condition de lecture n'est pas établie.
+     - fahrzeug#3 et l'Autoversicherung vont à Lager & Fuhrpark.
+     - Les étapes geld changent de porteur ; leur niveau reste ≤ 1.
+  2. **P3 :** l'Aufgabe 9 de l'EL passe au Fuhrpark (Übergabe & Schäden). L'Aufgabe 4 de la QM passe à Lager & Fuhrpark. Les 7 doublons sont retirés par « Entfällt ab ».
+  3. **P4 :** la Vertretung de l'EL est la Sicherung ; pour sicherungsplan#2, c'est la GF. Une Vertretung pour chacune des 17 fonctions ; celle de Personal & Lohn est la Verwaltung, pas la Buchhaltung.
+  4. **P2 :** Projektmanagement/Altlasten/Steuern → projektmanager ; Ausschreibungen & QM → qm.
+  5. **Niveaux :**
+     - Lohn (par étape) et geld ≤ 1.
+     - **kunde n'est plus plafonné** : T0-bis dans T14 (la migration 200000 n'est pas posée).
+     - signatur, irreversibel et extra restent ≤ 1.
+     - Les 4 étapes de la liste U sont reclassées dans leur vraie classe.
+     - Les étapes Lohn sont au niveau 1, pas 0.
+  6. La « fonction responsable par Ablauf » (palier Leitung de l'escalade) → futur lot **T17**.
+- **Chemin d'application :** `netz_reglage_anwenden` refuse ces déplacements (22023). L'éditeur Abläufe remet la classe à « neu ».
+  - → Lot **T16** `m10/zw-verteilung-1204` (base intégration 3 + train14), clé serveur `netz:verteilung_1204` et clé client `zwilling:verteilung_1204`, toutes deux AUS. Réserve **20261204200500–200590**.
+  - RPC `netz_verteilung_uebernehmen` : liste fermée, Leitung seulement, simulation obligatoire, PT409. Elle transporte l'Einstufung, refuse toute étape Lohn, applique les Aufgaben (Entfällt ab), les Vertretungen et P2, et écrit une trace versionnée.
+  - RPC `netz_verteilung_zurueck` : rend l'état d'avant à l'octet.
+  - **M3 : tu es d'accord sur ce chemin ?** Il ouvre un Übernehmen en bloc, limité à la liste validée, avec refus pour Lohn.
+- **M3, à vérifier :** la saisie Q-E (`netz_qe_saisie_1202()`) a-t-elle bien été exécutée en prod ? Sinon, les 2 fonctions Q-E retombent à 0 étape.
+- Fenêtres en cours : T14, G1-bis, T1, T16.
