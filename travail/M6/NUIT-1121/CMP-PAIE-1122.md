@@ -1246,3 +1246,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Staging : cmp IDENTIQUE, smoke 0/0. Prod 06:47Z : carte INCHANGÉE ; cmp 9686091ea6 et 3ae450df14 → 701a6532d5 IDENTIQUE.
   2 lignes « info Hook ran successfully » : ce ne sont pas des erreurs.
 - BASE PROD : 701a6532d5. Concept intégral du jumeau transmis à M10 (CONCEPT-JUMEAU-COMPLET.md + CONCEPT-JUMEAU-INTEGRAL.md).
+
+## Train7 — m3/train7-1204 @8c3f05175b (base 701a6532d5) — M3
+- Contenu : M9 d870ec83ea (a1-stamm regex, ProjektLnModus JosanWahl) · M12 179a9146a1 (JosanWahl ×9, « Jetzt versenden », règles → src/modules/projekte/lnVersand/lnMailRegeln.js) · M13 1e33487e2c. Aucune migration.
+- Tests : 156 fichiers / 1184 tests verts, UTC et Europe/Berlin.
+- Staging 06:59–07:02Z : cmp IDENTIQUE avant/après, smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow.
+- Prod 07:02–07:10Z : carte 0702 (1351 clés, md5 3f0386d402a6) INCHANGÉE ; cmp 9686091ea6→ et 701a6532d5→8c3f05175b IDENTIQUE ; 0 ligne d'erreur.
+- Edge ln-mail redéployée 07:10Z staging puis prod (kern.js importe lnMailRegeln.js) ; tick 07:11Z → ok:true dans les deux mondes.
+- Base prod actuelle : 8c3f05175b.
