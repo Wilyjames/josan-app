@@ -110,7 +110,7 @@ describe("③ AN : la cloche d'un fait déjà sonné chez cette personne naît s
       const st = async (quelle, an) => (await zeile(quelle, an)).stumm;
       expect(await st("fz-tuev:fz-t3-1:2027-01-31:30:dispo:fuhrpark")).toBe(false);   // la première sonne
       expect(await st("fz-tuev:fz-t3-1:2027-01-31:30:dispo:chefin")).toBe(true);      // même émission, autre adresse
-      expect(await st("fz-tuev-anfrage:fz-t3-1")).toBe(true);                          // autre type, même fait
+      expect(await st("fz-tuev-anfrage:fz-t3-1")).toBe(false);                         // décision 73 : le refus de Tankanfrage est un fait distinct
       expect(await st("fz-tuev:fz-t3-1:2027-01-31:7:dispo:fuhrpark")).toBe(false);     // autre palier : la relance de son émetteur, même avec l'autre type ouvert
       expect(await st("fz-tuev-anfrage:fz-t3-1-krit")).toBe(false);                    // autre objet (id différent)
       expect(await st("ks-anfrage:anf-1")).toBe(false);
@@ -119,7 +119,7 @@ describe("③ AN : la cloche d'un fait déjà sonné chez cette personne naît s
       expect(await st("ks-beleg-mahnung:bel-1:14")).toBe(false);                      // palier suivant : sonne
       expect(await st("fz-tuev:fz-t3-1:2027-01-31:30:dispo:chefin", U2())).toBe(false); // une autre personne : sonne
       expect(await st("t3-n-1")).toBe(false);
-      const m = await zeile("fz-tuev-anfrage:fz-t3-1");
+      const m = await zeile("fz-tuev:fz-t3-1:2027-01-31:30:dispo:chefin");
       expect(m.push_ergebnis).toBe("einmal");
       expect(m.gelesen_am).toBeNull();                                                 // rien n'est marqué lu
       expect(m.zurueckgezogen_am).toBeNull();                                          // rien n'est retiré
@@ -129,10 +129,10 @@ describe("③ AN : la cloche d'un fait déjà sonné chez cette personne naît s
     await imTx(async () => {
       await schalter({ [CLE]: "an" });
       await glocke(U(), "fz_tuev", "fz-tuev:v9:2027-01-31:30:dispo:fuhrpark", "info");
-      await glocke(U(), "fahrzeug_tuev", "fz-tuev-anfrage:v9", "kritisch");
-      expect((await zeile("fz-tuev-anfrage:v9")).stumm).toBe(false);
-      await glocke(U(), "fz_tuev", "fz-tuev:v9:2027-01-31:30:dispo:chefin", "wichtig", { adresse: "dispo:chefin" });
-      expect((await zeile("fz-tuev:v9:2027-01-31:30:dispo:chefin")).stumm).toBe(true);   // la kritisch ouverte couvre
+      await glocke(U(), "fz_tuev", "fz-tuev:v9:2027-01-31:30:dispo:chefin", "kritisch", { adresse: "dispo:chefin" });
+      expect((await zeile("fz-tuev:v9:2027-01-31:30:dispo:chefin")).stumm).toBe(false);  // plus urgente que l'ouverte : sonne
+      await glocke(U(), "fz_tuev", "fz-tuev:v9:2027-01-31:30:dispo", "wichtig", { adresse: "dispo" });
+      expect((await zeile("fz-tuev:v9:2027-01-31:30:dispo")).stumm).toBe(true);          // la kritisch ouverte couvre
     });
   });
   it("une première cloche lue, retirée, refusée ou pas encore visible ne compte pas", async () => {
@@ -181,8 +181,8 @@ describe("③-bis le pré-filtre ne perd ni n'invente rien", () => {
       expect((await zeile(nachbar + ":dispo:einsatzleiter")).stumm).toBe(false);
       // TÜV : l'objet « fz-t3-1 » n'est pas le préfixe de « fz-t3-10 »
       await glocke(U(), "fz_tuev", "fz-tuev:fz-t3-10:2027-01-31:30:dispo:fuhrpark");
-      await glocke(U(), "fahrzeug_tuev", "fz-tuev-anfrage:fz-t3-1");
-      expect((await zeile("fz-tuev-anfrage:fz-t3-1")).stumm).toBe(false);
+      await glocke(U(), "fz_tuev", "fz-tuev:fz-t3-1:2027-01-31:30:dispo");
+      expect((await zeile("fz-tuev:fz-t3-1:2027-01-31:30:dispo")).stumm).toBe(false);
     });
   });
 });
@@ -240,8 +240,8 @@ describe("⑥ temps", () => {
     const lauf = async () => {
       const t = performance.now();
       await q(`insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, text, quelle_id)
-        select $1, 'dispo:fuhrpark', case when i % 2 = 0 then 'fz_tuev' else 'fahrzeug_tuev' end, 'wichtig', 'T3', 'T3-perf',
-               case when i % 2 = 0 then 'fz-tuev:v' || (i / 2) || ':2027-01-31:30:dispo:fuhrpark' else 'fz-tuev-anfrage:v' || (i / 2) end
+        select $1, 'dispo:fuhrpark', 'fz_tuev', 'wichtig', 'T3', 'T3-perf',
+               'fz-tuev:v' || (i / 2) || ':2027-01-31:30:dispo' || case when i % 2 = 0 then ':fuhrpark' else ':chefin' end
           from generate_series(1, 2000) i`, [U()]);
       return performance.now() - t;
     };

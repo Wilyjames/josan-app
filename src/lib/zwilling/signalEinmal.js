@@ -47,7 +47,8 @@ export const EINMAL_KANAELE = Object.freeze(["glocke", "file", "kompass", "tages
 //   une fois l'ADRESSE de fin retirée (`:dispo:<rôle>`, `:ma:<id>`, `:konto:<id>`, `:dispo`, `:kf`).
 //   Formes relevées (04.12, base ecb654f141) :
 //    fz_tuev                    fz-tuev:<véhicule>:<tuevBis>:<palier|abgelaufen>:<adresse>      fuhrpark/components/FuhrparkWaechter.jsx l.65, serveur 20261130020000
-//    fahrzeug_tuev              fz-tuev-anfrage:<véhicule>                                      kraftstoff/repository.js l.498
+//    fahrzeug_tuev              (RETIRÉ, décision M10 n° 73 : « Kraftstoff-Anfrage abgelehnt: TÜV abgelaufen » est un refus
+//                               adressé au demandeur, un fait distinct — il sonne séparément) → EINMAL_AUSGENOMMEN
 //    fz_fuehrerschein           fz-fs:<maId>:<gueltigBis>:<palier|abgelaufen>:<adresse>         fuhrpark/fuehrerscheinWaechter.js l.36, serveur 20261130160100
 //    fz_bedarf                  fz-bedarf:<lundi>:<maId>:<von>_<bis>:<adresse>                  fuhrpark/planBedarf.js l.60 / l.221
 //    material_rueckgabe_faellig material-rg-faellig:<article>:<chantier>:<depuis>:(dispo|ma:<id>) notifications/ereignisse.js l.937
@@ -59,7 +60,6 @@ export const EINMAL_KANAELE = Object.freeze(["glocke", "file", "kompass", "tages
 // ------------------------------------------------------------
 const GLOCKE = Object.freeze({
   fz_tuev: Object.freeze({ signal: "fahrzeug_tuev_laeuft_ab", praefix: "fz-tuev:", objekt: "teil" }),
-  fahrzeug_tuev: Object.freeze({ signal: "fahrzeug_tuev_laeuft_ab", praefix: "fz-tuev-anfrage:", objekt: "teil" }),
   fz_fuehrerschein: Object.freeze({ signal: "fuehrerschein_laeuft_ab", praefix: "fz-fs:", objekt: "teil" }),
   fz_bedarf: Object.freeze({ signal: "fahrzeug_bedarf", praefix: "fz-bedarf:", objekt: "rest" }),
   material_rueckgabe_faellig: Object.freeze({ signal: "material_rueckgabe_ueberfaellig", praefix: "material-rg-faellig:", objekt: "rest" }),
@@ -68,6 +68,10 @@ const GLOCKE = Object.freeze({
   kraftstoff_anfrage: Object.freeze({ signal: "kraftstoff_offen", praefix: "ks-anfrage:", objekt: "teil" }),
   tankbeleg_mahnung: Object.freeze({ signal: "beleg_fehlt", praefix: "ks-beleg-mahnung:", objekt: "teil" }),
   tankbeleg_fehlt: Object.freeze({ signal: "beleg_fehlt", praefix: null, objekt: null }),
+});
+/** Les lignes de `KANAL_VORSCHLAEGE` que le lot NE suit PAS, avec la décision qui les écarte (banc ① : le reste = le registre). */
+export const EINMAL_AUSGENOMMEN = Object.freeze({
+  "glocke:fahrzeug_tuev": "décision M10 n° 73 (04.12) : refus adressé au demandeur, fait distinct du TÜV qui expire",
 });
 /** Les types de Glocke qui sont le canal d'un des neuf signaux (liste FERMÉE, la même que le serveur). */
 export const EINMAL_GLOCKE_TYPEN = Object.freeze(Object.keys(GLOCKE));
@@ -258,7 +262,10 @@ export function einmalFalten(liste) {
     aus.push({
       ...kopf,
       text: text(kopf.text) + auchGemeldet(kopf, rest),
-      signalEinmal: Object.freeze({ id: s.id, signal: s.signal, ids: Object.freeze(g.glieder.map((x) => String(x.id))), weitere: rest.length }),
+      signalEinmal: Object.freeze({ id: s.id, signal: s.signal, ids: Object.freeze(g.glieder.map((x) => String(x.id))), weitere: rest.length,
+        // les clés d'arrivée (notifications/ankunft.js `ankunftSchluessel` : id|created_at) de TOUTES les cloches de la ligne :
+        // une sœur qui reprend la place de la ligne retirée a déjà été vue (décision M10 n° 75 ; branchement : lot T3-bis)
+        schluessel: Object.freeze(g.glieder.map((x) => String(x.id) + "|" + String(x.created_at || ""))) }),
     });
   }
   return aus;

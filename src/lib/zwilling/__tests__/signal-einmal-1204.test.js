@@ -14,7 +14,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
-  SIGNAL_EINMAL_SCHALTER, EINMAL_SIGNALE, EINMAL_KANAELE, EINMAL_GLOCKE_TYPEN, EINMAL_KANAL_TYPEN, EINMAL_STAENDE,
+  SIGNAL_EINMAL_SCHALTER, EINMAL_SIGNALE, EINMAL_KANAELE, EINMAL_GLOCKE_TYPEN, EINMAL_KANAL_TYPEN, EINMAL_STAENDE, EINMAL_AUSGENOMMEN,
   glockeAusgabe, glockeSignal, rueckgabeObjekt, kanalSignal, glockeStand, gemeinsamerStand,
   einmalFalten, einmalGeschwister, signalEinmalAnbringen,
 } from "../signalEinmal.js";
@@ -39,15 +39,19 @@ describe("① une seule source : la table du lot et le registre", () => {
     expect(SCHALTER).toBe(SIGNAL_EINMAL_SCHALTER);
     expect(lies(MIGRATION)).toContain("value->>'netz:signal_einmal_1204'");
   });
-  it("EINMAL_KANAL_TYPEN = KANAL_VORSCHLAEGE, ligne pour ligne (aucune copie qui dérive)", () => {
-    expect({ ...EINMAL_KANAL_TYPEN }).toEqual({ ...KANAL_VORSCHLAEGE });
+  it("EINMAL_KANAL_TYPEN = KANAL_VORSCHLAEGE ligne pour ligne, moins les lignes écartées par décision (aucune copie qui dérive)", () => {
+    expect(Object.keys(EINMAL_AUSGENOMMEN)).toEqual(["glocke:fahrzeug_tuev"]);   // décision M10 n° 73
+    for (const k of Object.keys(EINMAL_AUSGENOMMEN)) expect(KANAL_VORSCHLAEGE, k).toHaveProperty([k]);
+    const soll = Object.fromEntries(Object.entries(KANAL_VORSCHLAEGE).filter(([k]) => !(k in EINMAL_AUSGENOMMEN)));
+    expect({ ...EINMAL_KANAL_TYPEN }).toEqual(soll);
   });
   it("les neuf signaux du tableau des doublons sont des signaux du registre, tous atteints par un canal", () => {
     expect(EINMAL_SIGNALE).toHaveLength(9);
     for (const s of EINMAL_SIGNALE) expect(signalVon(s), s).not.toBeNull();
     expect([...new Set(Object.values(EINMAL_KANAL_TYPEN))].sort()).toEqual([...EINMAL_SIGNALE].sort());
     expect(EINMAL_KANAELE).toEqual(["glocke", "file", "kompass", "tagesbericht", "todo", "postfach", "radar", "material"]);
-    expect(EINMAL_GLOCKE_TYPEN).toHaveLength(10);
+    expect(EINMAL_GLOCKE_TYPEN).toHaveLength(9);
+    expect(EINMAL_GLOCKE_TYPEN).not.toContain("fahrzeug_tuev");
   });
 });
 
@@ -97,7 +101,6 @@ describe("② les ids des vrais émetteurs se lisent", () => {
   it("chaque préfixe est encore écrit dans le fichier de son émetteur (sinon la forme a bougé : le banc le dit)", () => {
     const wo = {
       "fz-tuev:": "src/modules/fuhrpark/components/FuhrparkWaechter.jsx",
-      "fz-tuev-anfrage:": "src/modules/kraftstoff/repository.js",
       "fz-fs:": "src/modules/fuhrpark/fuehrerscheinWaechter.js",
       "fz-bedarf:": "src/modules/fuhrpark/planBedarf.js",
       "material-rg-faellig:": "src/modules/notifications/ereignisse.js",
@@ -112,13 +115,13 @@ describe("② les ids des vrais émetteurs se lisent", () => {
       expect(eigen, praefix).toContain(`praefix: "${praefix}"`);
     }
   });
-  it("TÜV : le palier et l'adresse ne changent pas l'objet ; fz_tuev et fahrzeug_tuev = le même signal", () => {
+  it("TÜV : le palier et l'adresse ne changent pas l'objet ; fahrzeug_tuev (refus de Tankanfrage) n'est PAS ce signal (décision 73)", () => {
     const a = glockeSignal({ id: "fz-tuev:fz-t3-1:2027-01-31:30:dispo:fuhrpark", typ: "fz_tuev" });
     const b = glockeSignal({ id: "fz-tuev:fz-t3-1:2027-01-31:abgelaufen:dispo:chefin", typ: "fz_tuev" });
     const c = glockeSignal({ id: "fz-tuev-anfrage:fz-t3-1", typ: "fahrzeug_tuev" });
     expect(a.id).toBe("fahrzeug_tuev_laeuft_ab:fz-t3-1");
     expect(b.id).toBe(a.id);
-    expect(c.id).toBe(a.id);
+    expect(c).toBeNull();
     expect(glockeSignal({ id: "fz-tuev:fz-t3-2:2027-01-31:30:dispo:fuhrpark", typ: "fz_tuev" }).id).not.toBe(a.id);
   });
   it("dans le doute, pas d'id commun : type inconnu → null ; forme inconnue, objet vide ou avec blanc, démo → id null", () => {
@@ -196,25 +199,29 @@ describe("⑤ le repli de la Glocke d'une personne", () => {
     expect(einmalFalten(leer)).toBe(leer);
     expect(einmalFalten(null)).toEqual([]);
   });
-  it("deux types du même fait + la même émission par deux adresses → UNE ligne ; aucun id perdu", () => {
+  it("deux paliers du même fait + la même émission par deux adresses → UNE ligne ; le refus de Tankanfrage reste à part ; aucun id perdu", () => {
     const l = [
       G("n0", "nachricht"),
       G("fz-tuev:a:d:30:dispo:fuhrpark", "fz_tuev", { created_at: "2026-12-04T09:01:00.000Z", titel: "TÜV-Termin planen" }),
       G("fz-tuev:a:d:30:dispo", "fz_tuev", { an: "dispo", created_at: "2026-12-04T09:02:00.000Z", titel: "TÜV-Termin planen" }),
-      G("fz-tuev-anfrage:a", "fahrzeug_tuev", { prioritaet: "kritisch", created_at: "2026-12-04T09:00:30.000Z", titel: "Anfrage abgelehnt: TÜV" }),
+      G("fz-tuev:a:d:abgelaufen:dispo:fuhrpark", "fz_tuev", { prioritaet: "kritisch", created_at: "2026-12-04T09:00:30.000Z", titel: "TÜV abgelaufen" }),
       G("fz-tuev:b:d:30:dispo:fuhrpark", "fz_tuev"),
+      G("fz-tuev-anfrage:a", "fahrzeug_tuev", { prioritaet: "kritisch", titel: "Anfrage abgelehnt: TÜV" }),
     ];
     const vorher = JSON.stringify(l);
     const f = einmalFalten(l);
     expect(JSON.stringify(l)).toBe(vorher);                       // rien modifié en place
-    expect(f.map((n) => n.id)).toEqual(["n0", "fz-tuev-anfrage:a", "fz-tuev:b:d:30:dispo:fuhrpark"]);   // la plus urgente, à la place de la première du groupe
+    expect(f.map((n) => n.id)).toEqual(["n0", "fz-tuev:a:d:abgelaufen:dispo:fuhrpark", "fz-tuev:b:d:30:dispo:fuhrpark", "fz-tuev-anfrage:a"]);   // la plus urgente, à la place de la première du groupe
     expect(f[0]).toBe(l[0]);
     expect(f[2]).toBe(l[4]);
+    expect(f[3]).toBe(l[5]);                                       // décision 73 : le refus sonne à part, intact
     const kopf = f[1];
     expect(kopf).not.toBe(l[3]);
-    expect(kopf.signalEinmal).toEqual({ id: "fahrzeug_tuev_laeuft_ab:a", signal: "fahrzeug_tuev_laeuft_ab", ids: ["fz-tuev:a:d:30:dispo:fuhrpark", "fz-tuev:a:d:30:dispo", "fz-tuev-anfrage:a"], weitere: 2 });
-    expect(kopf.text).toBe("x fz-tuev-anfrage:a · Auch gemeldet: TÜV-Termin planen");
-    expect(kopf.titel).toBe("Anfrage abgelehnt: TÜV");
+    expect(kopf.signalEinmal).toEqual({ id: "fahrzeug_tuev_laeuft_ab:a", signal: "fahrzeug_tuev_laeuft_ab",
+      ids: ["fz-tuev:a:d:30:dispo:fuhrpark", "fz-tuev:a:d:30:dispo", "fz-tuev:a:d:abgelaufen:dispo:fuhrpark"], weitere: 2,
+      schluessel: ["fz-tuev:a:d:30:dispo:fuhrpark|2026-12-04T09:01:00.000Z", "fz-tuev:a:d:30:dispo|2026-12-04T09:02:00.000Z", "fz-tuev:a:d:abgelaufen:dispo:fuhrpark|2026-12-04T09:00:30.000Z"] });
+    expect(kopf.text).toBe("x fz-tuev:a:d:abgelaufen:dispo:fuhrpark · Auch gemeldet: TÜV-Termin planen");
+    expect(kopf.titel).toBe("TÜV abgelaufen");
     // aucun id perdu : repliés + restés = tous
     const alle = f.flatMap((n) => (n.signalEinmal ? n.signalEinmal.ids : [n.id]));
     expect([...alle].sort()).toEqual(l.map((n) => n.id).sort());
@@ -239,8 +246,9 @@ describe("⑤ le repli de la Glocke d'une personne", () => {
 
 describe("⑥ le même état", () => {
   it("einmalGeschwister : tous les ids du même fait, l'id demandé en tête ; hors liste ou illisible : lui seul", () => {
-    const l = [G("fz-tuev:a:d:30:dispo:fuhrpark", "fz_tuev"), G("fz-tuev-anfrage:a", "fahrzeug_tuev"), G("fz-tuev:b:d:30:dispo", "fz_tuev"), G("n1", "nachricht"), G("kaputt", "fz_tuev")];
-    expect(einmalGeschwister(l, "fz-tuev-anfrage:a")).toEqual(["fz-tuev-anfrage:a", "fz-tuev:a:d:30:dispo:fuhrpark"]);
+    const l = [G("fz-tuev:a:d:30:dispo:fuhrpark", "fz_tuev"), G("fz-tuev:a:d:7:dispo", "fz_tuev"), G("fz-tuev:b:d:30:dispo", "fz_tuev"), G("n1", "nachricht"), G("kaputt", "fz_tuev"), G("fz-tuev-anfrage:a", "fahrzeug_tuev")];
+    expect(einmalGeschwister(l, "fz-tuev:a:d:7:dispo")).toEqual(["fz-tuev:a:d:7:dispo", "fz-tuev:a:d:30:dispo:fuhrpark"]);
+    expect(einmalGeschwister(l, "fz-tuev-anfrage:a")).toEqual(["fz-tuev-anfrage:a"]);   // décision 73
     expect(einmalGeschwister(l, "fz-tuev:b:d:30:dispo")).toEqual(["fz-tuev:b:d:30:dispo"]);
     expect(einmalGeschwister(l, "n1")).toEqual(["n1"]);
     expect(einmalGeschwister(l, "kaputt")).toEqual(["kaputt"]);
@@ -269,11 +277,11 @@ describe("⑥ le même état", () => {
 describe("⑦ l'accroche (dépôt factice)", () => {
   const bauen = (karte) => {
     const rufe = [];
-    const liste = [G("fz-tuev:a:d:30:dispo:fuhrpark", "fz_tuev"), G("fz-tuev-anfrage:a", "fahrzeug_tuev"), G("n1", "nachricht")];
+    const liste = [G("fz-tuev:a:d:30:dispo:fuhrpark", "fz_tuev"), G("fz-tuev:a:d:30:dispo", "fz_tuev"), G("n1", "nachricht")];
     const repo = {
       async list(who) { rufe.push(["list", who]); return liste; },
       async markGelesen(who, id) { rufe.push(["markGelesen", who, id]); return "g:" + id; },
-      async bestaetigen(who, id) { rufe.push(["bestaetigen", who, id]); if (id === "fz-tuev-anfrage:a") throw new Error("nein"); return "b:" + id; },
+      async bestaetigen(who, id) { rufe.push(["bestaetigen", who, id]); if (id === "fz-tuev:a:d:30:dispo") throw new Error("nein"); return "b:" + id; },
       async ablehnen(who, id, grund) { rufe.push(["ablehnen", who, id, grund]); return "a:" + id; },
       async markAlleGelesen(who) { rufe.push(["alle", who]); return 3; },
     };
@@ -285,9 +293,9 @@ describe("⑦ l'accroche (dépôt factice)", () => {
     const { repo, rufe, liste, alle, r } = bauen({});
     expect(r).toBe(repo);
     expect(await repo.list("W")).toBe(liste);
-    expect(await repo.markGelesen("W", "fz-tuev-anfrage:a")).toBe("g:fz-tuev-anfrage:a");
-    expect(await repo.ablehnen("W", "fz-tuev-anfrage:a", "G")).toBe("a:fz-tuev-anfrage:a");
-    expect(rufe).toEqual([["list", "W"], ["markGelesen", "W", "fz-tuev-anfrage:a"], ["ablehnen", "W", "fz-tuev-anfrage:a", "G"]]);
+    expect(await repo.markGelesen("W", "fz-tuev:a:d:30:dispo")).toBe("g:fz-tuev:a:d:30:dispo");
+    expect(await repo.ablehnen("W", "fz-tuev:a:d:30:dispo", "G")).toBe("a:fz-tuev:a:d:30:dispo");
+    expect(rufe).toEqual([["list", "W"], ["markGelesen", "W", "fz-tuev:a:d:30:dispo"], ["ablehnen", "W", "fz-tuev:a:d:30:dispo", "G"]]);
     expect(repo.markAlleGelesen).toBe(alle);
     expect(Object.keys(repo)).toEqual(["list", "markGelesen", "bestaetigen", "ablehnen", "markAlleGelesen"]);   // rien d'énumérable en plus
     for (const k of ["list", "markGelesen", "bestaetigen", "ablehnen"]) expect(Object.prototype.toString.call(repo[k])).toBe("[object AsyncFunction]");   // mitWache les reconnaît comme hier
@@ -296,10 +304,10 @@ describe("⑦ l'accroche (dépôt factice)", () => {
     const { repo, rufe } = bauen(AN_KARTE);
     const l = await repo.list("W");
     expect(l.map((n) => n.id)).toEqual(["fz-tuev:a:d:30:dispo:fuhrpark", "n1"]);
-    expect(l[0].signalEinmal.ids).toEqual(["fz-tuev:a:d:30:dispo:fuhrpark", "fz-tuev-anfrage:a"]);
+    expect(l[0].signalEinmal.ids).toEqual(["fz-tuev:a:d:30:dispo:fuhrpark", "fz-tuev:a:d:30:dispo"]);
     rufe.length = 0;
     expect(await repo.markGelesen("W", "fz-tuev:a:d:30:dispo:fuhrpark")).toBe("g:fz-tuev:a:d:30:dispo:fuhrpark");
-    expect(rufe).toEqual([["list", "W"], ["markGelesen", "W", "fz-tuev:a:d:30:dispo:fuhrpark"], ["markGelesen", "W", "fz-tuev-anfrage:a"]]);
+    expect(rufe).toEqual([["list", "W"], ["markGelesen", "W", "fz-tuev:a:d:30:dispo:fuhrpark"], ["markGelesen", "W", "fz-tuev:a:d:30:dispo"]]);
     rufe.length = 0;
     expect(await repo.ablehnen("W", "n1", "G")).toBe("a:n1");
     expect(rufe).toEqual([["list", "W"], ["ablehnen", "W", "n1", "G"]]);
@@ -309,7 +317,7 @@ describe("⑦ l'accroche (dépôt factice)", () => {
     const { repo } = bauen(AN_KARTE);
     expect(await repo.bestaetigen("W", "fz-tuev:a:d:30:dispo:fuhrpark")).toBe("b:fz-tuev:a:d:30:dispo:fuhrpark");
     expect(warn).toHaveBeenCalledTimes(1);
-    await expect(repo.bestaetigen("W", "fz-tuev-anfrage:a")).rejects.toThrow("nein");
+    await expect(repo.bestaetigen("W", "fz-tuev:a:d:30:dispo")).rejects.toThrow("nein");
     warn.mockRestore();
   });
   it("la clé est relue à CHAQUE geste ; une accroche posée deux fois ne s'empile pas ; un lecteur qui casse = AUS", async () => {
@@ -357,8 +365,9 @@ describe("⑧ le VRAI dépôt de la Glocke, clé AN (rouge sur la base : sans l'
     const f = await notificationsRepository.list(WER.fuhrpark);
     const tuev = f.filter((x) => x.typ === "fz_tuev" || x.typ === "fahrzeug_tuev");
     expect(tuev.map((x) => x.id)).toEqual(expect.arrayContaining(["fz-tuev-anfrage:fz-t3-1", "fz-tuev:fz-t3-2:2027-02-28:60:dispo:fuhrpark"]));
-    expect(tuev).toHaveLength(2);
-    expect(tuev.find((x) => x.signalEinmal).signalEinmal.weitere).toBe(2);
+    expect(tuev).toHaveLength(3);                                             // décision 73 : le refus de Tankanfrage reste une ligne à part
+    expect(tuev.find((x) => x.id === "fz-tuev-anfrage:fz-t3-1").signalEinmal).toBeUndefined();
+    expect(tuev.find((x) => x.signalEinmal).signalEinmal.weitere).toBe(1);
     expect(f.filter((x) => x.typ === "fz_fuehrerschein")).toHaveLength(1);
     expect(f.find((x) => x.typ === "fz_fuehrerschein").prioritaet).toBe("kritisch");
     expect(f.filter((x) => x.typ === "nachricht")).toHaveLength(1);
@@ -371,7 +380,7 @@ describe("⑧ le VRAI dépôt de la Glocke, clé AN (rouge sur la base : sans l'
     schalterLeserSetzen(null);
     const l = await notificationsRepository.list(WER.fuhrpark);
     const fakt = l.filter((x) => kopf.signalEinmal.ids.includes(x.id));
-    expect(fakt).toHaveLength(3);
+    expect(fakt).toHaveLength(2);
     for (const x of fakt) expect(x.gelesen_am, x.id).toBeTruthy();
     const andere = l.find((x) => x.id === "fz-tuev:fz-t3-2:2027-02-28:60:dispo:fuhrpark");
     expect(andere.gelesen_am).toBeFalsy();                                     // un autre véhicule : intact
@@ -396,6 +405,7 @@ describe("⑨ hygiène du fichier", () => {
   it("la jumelle SQL cite chaque type vivant et son préfixe ; la ligne d'accroche est UNE ligne, marquée du lot", () => {
     const sql = lies(MIGRATION);
     for (const t of EINMAL_GLOCKE_TYPEN) expect(sql, t).toContain(`'${t}'`);
+    expect(sql).not.toContain("'fahrzeug_tuev'");                            // décision 73, au serveur aussi
     for (const m of src.matchAll(/praefix: "([^"]+)"/g)) expect(sql, m[1]).toContain(`'${m[1]}'`);
     const repo = lies("src/modules/notifications/repository.js").split("\n").filter((z) => /signalEinmal/.test(z));
     expect(repo).toHaveLength(1);

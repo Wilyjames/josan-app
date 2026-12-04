@@ -2651,7 +2651,7 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-signal-einmal-1204.md",
    "migration": "20261204200600_netz_signal_einmal.sql",
-   "bemerkung": "04.12 (M10-A6, lot T3, concept §4 règles 2 et 3) : AUS (clé absente) = le déclencheur trg_06_netz_signal_einmal rend chaque ligne telle quelle (10 types : une lecture de app_config ; les autres : aucune lecture) ; la Glocke client d'hier. AN = une cloche des 10 types d'un fait déjà ouvert, au moins aussi urgent, chez la même personne (même émission par une autre adresse, ou première émission d'un autre type ; un autre palier du même type sonne) naît sans push (push_gesendet_am = now(), push_ergebnis 'einmal'), non lue ; le client replie ces cloches en une ligne et le geste vaut pour toutes. Paie : rien. Inverse : refuse 55000 sous la clé, retire déclencheur + 4 fonctions, aucune ligne touchée. RESTE AUS jusqu'au GO M3."
+   "bemerkung": "04.12 (M10-A6, lot T3, concept §4 règles 2 et 3) : AUS (clé absente) = le déclencheur trg_06_netz_signal_einmal rend chaque ligne telle quelle (9 types : une lecture de app_config ; les autres : aucune lecture) ; la Glocke client d'hier. AN = une cloche des 9 types (fahrzeug_tuev exclu, décision M10 n° 73) d'un fait déjà ouvert, au moins aussi urgent, chez la même personne (même émission par une autre adresse, ou première émission d'un autre type ; un autre palier du même type sonne) naît sans push (push_gesendet_am = now(), push_ergebnis 'einmal'), non lue ; le client replie ces cloches en une ligne et le geste vaut pour toutes. Paie : rien. Inverse : refuse 55000 sous la clé, retire déclencheur + 4 fonctions, aucune ligne touchée. RESTE AUS jusqu'au GO M3."
   }
  ]
 }

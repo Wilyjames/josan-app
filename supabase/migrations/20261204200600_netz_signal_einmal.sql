@@ -6,7 +6,8 @@
 --
 -- QUOI. Les neuf faits du tableau des doublons (TÜV, Führerschein, besoin en véhicules, retour de matériel, stock bas,
 --  matériel non reçu, Tankanfrage, Beleg manquant, facture manquante) arrivent à la même personne par plusieurs
---  cloches : deux TYPES pour le même fait (fz_tuev et fahrzeug_tuev ; tankbeleg_mahnung et tankbeleg_fehlt), ou le
+--  cloches : deux TYPES pour le même fait (tankbeleg_mahnung et tankbeleg_fehlt ; fahrzeug_tuev RETIRÉ, décision M10 n° 73 :
+--  le refus d'une Tankanfrage pour TÜV est un fait distinct, il sonne), ou le
 --  MÊME message par deux adresses (deux rôles, ou un rôle et le compte : « …:dispo:fuhrpark » et « …:dispo:chefin »).
 --  Le client replie ces cloches en UNE ligne (src/lib/zwilling/signalEinmal.js, même clé). Ici : la part que le
 --  client ne peut pas tenir — le PUSH. Une cloche de ces types, née (ou réarmée) alors que la MÊME personne a déjà
@@ -24,7 +25,7 @@
 --  · une cloche dont l'objet ne se lit pas dans son id sonne (dans le doute, ça sonne) ; tous les autres types de
 --    cloche : la fonction rend la ligne à sa première instruction, SANS lire la clé ni aucune table.
 --
--- CLÉ AUS (absente, « aus », tout sauf « an ») : pour les dix types de la liste, UNE lecture de app_config, puis la
+-- CLÉ AUS (absente, « aus », tout sauf « an ») : pour les neuf types de la liste, UNE lecture de app_config, puis la
 --  ligne est rendue telle quelle — aucun autre objet lu, rien d'écrit de plus. Les lignes naissent à l'octet d'hier
 --  (banc : mêmes émissions sur la base sans cette migration, colonnes comparées une à une).
 --
@@ -82,7 +83,6 @@ declare
 begin
   case p_typ
     when 'fz_tuev'                    then v_sig := 'fahrzeug_tuev_laeuft_ab';         v_pre := 'fz-tuev:';
-    when 'fahrzeug_tuev'              then v_sig := 'fahrzeug_tuev_laeuft_ab';         v_pre := 'fz-tuev-anfrage:';
     when 'fz_fuehrerschein'           then v_sig := 'fuehrerschein_laeuft_ab';         v_pre := 'fz-fs:';
     when 'fz_bedarf'                  then v_sig := 'fahrzeug_bedarf';                 v_pre := 'fz-bedarf:';            v_teil := false;
     when 'material_rueckgabe_faellig' then v_sig := 'material_rueckgabe_ueberfaellig'; v_pre := 'material-rg-faellig:';  v_teil := false;
@@ -114,7 +114,7 @@ declare
   v_aus text;
 begin
   -- hors de la liste fermée : rien n'est lu, pas même la clé
-  if new.typ is null or new.typ not in ('fz_tuev', 'fahrzeug_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
+  if new.typ is null or new.typ not in ('fz_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
        'material_bestand_niedrig', 'material_nicht_erhalten', 'kraftstoff_anfrage', 'tankbeleg_mahnung', 'tankbeleg_fehlt') then
     return new;
   end if;
@@ -133,7 +133,7 @@ begin
     select 1 from public.notifications x
      where x.empfaenger_id = new.empfaenger_id
        and x.id <> new.id
-       and x.typ in ('fz_tuev', 'fahrzeug_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
+       and x.typ in ('fz_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
                      'material_bestand_niedrig', 'material_nicht_erhalten', 'kraftstoff_anfrage', 'tankbeleg_mahnung', 'tankbeleg_fehlt')      -- = le prédicat de l'index ⑤
        and x.quelle_id is not null
        and x.gelesen_am is null and x.zurueckgezogen_am is null and x.abgelehnt_am is null
@@ -148,7 +148,7 @@ begin
                      and y.id <> new.id
                      and y.typ = new.typ
                      and y.quelle_id is not null
-                     and y.typ in ('fz_tuev', 'fahrzeug_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
+                     and y.typ in ('fz_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
                                    'material_bestand_niedrig', 'material_nicht_erhalten', 'kraftstoff_anfrage', 'tankbeleg_mahnung', 'tankbeleg_fehlt')
                      and public.netz_signal_einmal_von(y.typ, y.quelle_id) = v_sig
                      and public.netz_signal_einmal_ausgabe(y.quelle_id) <> v_aus)))
@@ -164,11 +164,11 @@ revoke execute on function public.netz_signal_einmal_glocke() from public, anon,
 
 -- ⑤ l'INDEX du lot : « même personne, même fait » se trouve par l'index, pas en parcourant toutes les cloches de la
 --    personne (mesuré : 2 000 cloches d'une personne, sans index 58 s, avec 2 lectures d'index par cloche). Partiel : les
---    10 types de la liste seulement ; netz_signal_einmal_von est IMMUTABLE et ne lève jamais (rend null au doute).
+--    9 types de la liste seulement ; netz_signal_einmal_von est IMMUTABLE et ne lève jamais (rend null au doute).
 create index if not exists notifications_netz_signal_einmal_idx
   on public.notifications (empfaenger_id, public.netz_signal_einmal_von(typ, quelle_id))
   where quelle_id is not null
-    and typ in ('fz_tuev', 'fahrzeug_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
+    and typ in ('fz_tuev', 'fz_fuehrerschein', 'fz_bedarf', 'material_rueckgabe_faellig',
                 'material_bestand_niedrig', 'material_nicht_erhalten', 'kraftstoff_anfrage', 'tankbeleg_mahnung', 'tankbeleg_fehlt');
 
 drop trigger if exists trg_06_netz_signal_einmal on public.notifications;
