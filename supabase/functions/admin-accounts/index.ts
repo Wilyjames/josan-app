@@ -1204,7 +1204,9 @@ async function einladungOderSupabase(admin: any, typ: "invite" | "recovery", art
   if (!an) return await heute();
   const { einladungOderHeute } = await import("../_shared/einladungMs.js");
   const r = await einladungOderHeute({ admin, env: msEnv(), typ, art, email, redirectTo, heute, fetchFn: fetch,
-    protokoll: (code: string) => console.error("admin-accounts: ms-versand", code) });   // code Graph assaini seulement
+    protokoll: (code: string) => console.error("admin-accounts: ms-versand", code),   // code Graph assaini seulement
+    // revue M3 F1 : le compte existait-il avant generateLink(invite) ? (sinon, échec Graph → retiré, aucun orphelin)
+    kontoVorhanden: async (e: string) => (await alleAuthKonten(admin)).some((u) => normalizeEmail(u.email) === e) });
   if (r && r.ms && r.data && !r.error) MS_ZUGESTELLT.add(r.data);
   return r;
 }

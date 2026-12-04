@@ -8,7 +8,8 @@
 --  Lue par admin-accounts (service) : clé auth:einladung_ms_1203 = "an" + secrets MS + cette adresse prête (Testmail OK,
 --  active, pas abwesend) → invitation / renvoi / lien de mot de passe par Graph ; sinon le chemin Supabase d'aujourd'hui.
 --  La migration NE LIT PAS la clé auth:einladung_ms_1203 (seule la fonction de bord la lit).
--- Aucune ligne écrite, aucun droit neuf, aucune policy neuve. Rejouable.
+-- Aucune ligne écrite, aucune policy neuve. UN droit neuf : la mise à jour de la colonne einladung_absender pour authenticated (fin du
+--  fichier) — la RLS d'OF-2 (Leitung, clé ln:mail_ms_1203 AN) reste le seul filtre des lignes. Rejouable.
 -- INVERSE : supabase/rollback/20261203001300_einladung_ms_inverse.sql (la colonne RESTE : retirer = décision humaine).
 -- BANC : src/__tests__/of3-einladung/of3-einladung-pglite.test.js
 -- =============================================================================

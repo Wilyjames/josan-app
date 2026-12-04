@@ -58,9 +58,11 @@ export async function einladungMsSenden({ art, link, an, absender, env, fetchFn 
 /** Le pas complet pour admin-accounts (injecté : admin = client service, heute = l'appel Supabase d'hier).
  *  Clé ≠ "an", secrets absents, Absender pas prêt, ou toute erreur de lecture → `heute()` tel quel (+ ms:false).
  *  Sinon generateLink (invite | recovery) → modèle → Graph. Rend { data, error, ms } (forme de l'appel d'hier).
+ *  `kontoVorhanden(email)` (invite) : le compte existait-il avant ? Sur échec Graph, seul un compte né de CET appel est
+ *  supprimé (aucun compte orphelin sans profil ni rôle) ; un compte préexistant ou un doute → rien n'est supprimé.
  *  Échec Graph : JAMAIS de repli silencieux sur Supabase/Brevo — error.quelle = "ms_versand" (M3 : l'erreur doit se voir).
  *  `protokoll(code)` ne reçoit que le code Graph assaini. Le lien ne sort jamais de cette fonction. */
-export async function einladungOderHeute({ admin, env, typ, art, email, redirectTo, heute, fetchFn, protokoll = () => {} }) {
+export async function einladungOderHeute({ admin, env, typ, art, email, redirectTo, heute, fetchFn, protokoll = () => {}, kontoVorhanden }) {
   let weg = { weg: "supabase" };
   try {
     const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
@@ -72,6 +74,12 @@ export async function einladungOderHeute({ admin, env, typ, art, email, redirect
     }
   } catch { weg = { weg: "supabase" }; }
   if (weg.weg !== "ms" || !weg.absender) { const h = await heute(); return { ...(h || {}), ms: false }; }
+  // Revue M3 F1 : generateLink(invite) CRÉE le compte Auth avant l'envoi. On note AVANT s'il existait déjà :
+  // vorher === false → ce compte naît de CET appel et sera retiré si Graph échoue ; true ou inconnu → jamais touché.
+  let vorher = null;
+  if (typ === "invite" && typeof kontoVorhanden === "function") {
+    try { vorher = (await kontoVorhanden(txt(email).toLowerCase())) === true; } catch { vorher = null; }
+  }
   const { data: link, error } = await admin.auth.admin.generateLink({ type: typ, email, options: redirectTo ? { redirectTo } : undefined });
   // recovery sur une adresse sans compte : comme resetPasswordForEmail (aucun refus visible) — rien ne part
   if (error && typ === "recovery" && (error.status === 404 || /not found/i.test(String(error.message || "")))) return { data: {}, error: null, ms: true };
@@ -80,6 +88,13 @@ export async function einladungOderHeute({ admin, env, typ, art, email, redirect
   const r = await einladungMsSenden({ art, link: actionLink, an: email, absender: weg.absender, env, fetchFn });
   if (!r.ok) {
     protokoll(r.fehler);
+    const neuId = typ === "invite" && vorher === false && link.user && link.user.id;
+    if (neuId) {
+      try {
+        const d = await admin.auth.admin.deleteUser(String(neuId));
+        if (d && d.error) protokoll("aufraeumen_fehlgeschlagen");
+      } catch { protokoll("aufraeumen_fehlgeschlagen"); }
+    } else if (typ === "invite" && vorher === null) protokoll("konto_vorher_unbekannt");
     return { data: null, error: { message: `ms_versand ${r.fehler}`, status: r.klasse === "voruebergehend" ? 503 : 502, quelle: "ms_versand" }, ms: true };
   }
   return { data: { user: link.user }, error: null, ms: true };

@@ -46,13 +46,24 @@ export async function mitZeit(fetchFn, url, init) {
 export const graphCode = (b) => (b && b.error && (b.error.code || b.error)) || "";
 
 /** Jeton applicatif (client credentials). { ok, token } ou { ok:false, fehler }. */
-export async function graphToken(env, fetchFn) {
+// Cache en mémoire (par instance de la fonction) : le jeton sert jusqu'à son expiration MOINS 5 min (revue M3 OF-3).
+// Seulement si Microsoft donne expires_in ; jamais écrit ailleurs, jamais journalisé.
+const TOKEN_CACHE = new Map();
+const TOKEN_MARGE_MS = 5 * 60 * 1000;
+export function graphTokenCacheLeeren() { TOKEN_CACHE.clear(); }
+export async function graphToken(env, fetchFn, jetzt = Date.now) {
   if (!graphBereit(env)) return { ok: false, fehler: "nicht_eingerichtet" };
+  const schluessel = `${txt(env.MS_TENANT_ID)}|${txt(env.MS_CLIENT_ID)}|${txt(env.MS_CLIENT_SECRET)}`;
+  const c = TOKEN_CACHE.get(schluessel);
+  if (c && c.bis > jetzt()) return { ok: true, token: c.token };
   const form = new URLSearchParams({ client_id: txt(env.MS_CLIENT_ID), client_secret: txt(env.MS_CLIENT_SECRET),
     scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" });
   const r = await mitZeit(fetchFn, `${LOGIN_BASIS}/${encodeURIComponent(txt(env.MS_TENANT_ID))}/oauth2/v2.0/token`,
     { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() });
   if (!r.ok || !r.body || typeof r.body.access_token !== "string") return { ok: false, fehler: fehlerText(r.status, r.body && r.body.error), klasse: fehlerKlasse(r.status || 401) };
+  const sek = Number(r.body.expires_in);
+  if (Number.isFinite(sek) && sek * 1000 > TOKEN_MARGE_MS) TOKEN_CACHE.set(schluessel, { token: r.body.access_token, bis: jetzt() + sek * 1000 - TOKEN_MARGE_MS });
+  else TOKEN_CACHE.delete(schluessel);
   return { ok: true, token: r.body.access_token };
 }
 

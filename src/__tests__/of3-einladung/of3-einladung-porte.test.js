@@ -34,4 +34,7 @@ describe("admin-accounts sous auth:einladung_ms_1203", () => {
     expect(src).toContain('return json({ error: "Einladung über Microsoft fehlgeschlagen – bitte Absender prüfen", grund: "ms_versand" }, 502);');
     expect(src).toContain('return !!e && e.quelle === "ms_versand";');
   });
+  it("F1 (M3) : l'existence du compte est lue AVANT generateLink, pour ne retirer qu'un compte né de cet appel", () => {
+    expect(src).toContain('kontoVorhanden: async (e: string) => (await alleAuthKonten(admin)).some((u) => normalizeEmail(u.email) === e) });');
+  });
 });
