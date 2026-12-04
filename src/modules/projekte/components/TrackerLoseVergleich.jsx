@@ -10,6 +10,7 @@
 //  Couleurs (SPEC §7) : % Rest ≤ Alarm en rouge ; Alarme > 0 rouge, = 0 vert ; badges NT beantragen / nachfassen rouge plein,
 //  NT einplanen ocre, Zahlung prüfen bleu clair, OK vert. Le mot du badge est toujours écrit : la couleur n'est jamais seule.
 // ============================================================
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
@@ -36,8 +37,23 @@ function Kpi({ label, wert, unter, testid }) {
 }
 
 /** Graphiques 2–5 (§9.9 AY/BC/BG) : barres « Bezahlt im Monat », ligne Rest fin de mois, ligne Alarmgrenze. En €. */
-const B = 640, H = 200, L = 92, R = 12, O = 10, U = 26;
+const B0 = 640, H = 200, L = 92, R = 12, O = 10, U = 26;
+// 04.12.2026 · M11 PROJEKT-FORMAT-1204 : la largeur du dessin suit son cadre (mesurée) — texte à sa taille, traits fins ;
+// premier rendu (et rendu serveur) à 640, comme avant. Mise en forme seule.
+function useBreite() {
+  const [B, setB] = useState(B0);
+  const rahmen = useRef(null);
+  useEffect(() => {
+    const el = rahmen.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w > 0) setB(Math.max(300, w)); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [B, rahmen];
+}
 function LosGrafik({ monate, i, farbe, testid }) {
+  const [B, rahmen] = useBreite();
   const reihe = monate.map((m) => m.lose[i]).filter(Boolean);
   if (!reihe.length) return <div className="hint" data-testid={`${testid}-leer`}>{tt("Kein Projektbeginn — keine Monatsübersicht.")}</div>;
   const hi = Math.max(1, ...reihe.map((j) => Math.max(zahl(j.restEnde), zahl(j.bezahltNetto), zahl(j.alarmGrenze))));
@@ -47,9 +63,12 @@ function LosGrafik({ monate, i, farbe, testid }) {
   const y = (v) => O + ((hi - v) * (H - O - U)) / (hi - lo || 1);
   const rest = reihe.map((j, k) => `${k ? "L" : "M"}${x(k).toFixed(1)},${y(zahl(j.restEnde)).toFixed(1)}`).join(" ");
   const grenze = zahl(reihe[0].alarmGrenze);
-  const schritt = Math.max(1, Math.ceil(n / 7));
+  // au plus une étiquette de mois par ~48 px (7 au plus, comme avant à 640) ; la dernière seulement si elle a sa place
+  const schritt = Math.max(1, Math.ceil(n / Math.max(2, Math.min(7, Math.floor((B - L - R) / 48)))));
+  const proMonat = (B - L - R) / Math.max(1, n - 1);
+  const letzteDa = ((n - 1) % schritt === 0) || (((n - 1) % schritt) * proMonat >= 40);
   return (
-    <div className="trk-kurve" data-testid={testid}>
+    <div className="trk-kurve" data-testid={testid} ref={rahmen}>
       <div className="trk-legende" aria-hidden="true">
         <span><svg width="14" height="10"><rect width="14" height="10" fill={farbe} opacity="0.55" /></svg>{tt("Bezahlt im Monat")}</span>
         <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke={farbe} strokeWidth="2.5" /></svg>{tt("Rest")}</span>
@@ -61,7 +80,7 @@ function LosGrafik({ monate, i, farbe, testid }) {
         {reihe.map((j, k) => { const v = zahl(j.bezahltNetto); return v > 0 ? <rect key={k} x={x(k) - breit * 0.3} width={breit * 0.6} y={y(v)} height={Math.max(0, y(0) - y(v))} fill={farbe} opacity="0.55" /> : null; })}
         <line className="trk-alarm" x1={L} x2={B - R} y1={y(grenze)} y2={y(grenze)} />
         <path d={rest} fill="none" stroke={farbe} strokeWidth="2.5" strokeLinejoin="round" />
-        {monate.map((m, k) => (k % schritt === 0 || k === n - 1) && <text key={m.monat} x={x(k)} y={H - 8} textAnchor="middle">{monatKurz(m.monat)}</text>)}
+        {monate.map((m, k) => (k % schritt === 0 || (k === n - 1 && letzteDa)) && <text key={m.monat} x={x(k)} y={H - 8} textAnchor="middle">{monatKurz(m.monat)}</text>)}
       </svg>
       <details data-testid={`${testid}-tabelle`}>
         <summary className="fns">{tt("Tabelle")}</summary>
@@ -105,30 +124,30 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
   return (
     <div data-testid="trk-vergleich">
       <h3 className="trk-titel">{tt("Lose im Vergleich")}</h3>
-      <div className="table-scroll">
-        <table className="tbl trk-tbl" data-testid="trk-vergleich-tabelle">
+      <div className="table-scroll tbl-karten">   {/* M11 04.12 PROJEKT-FORMAT-1204 : cartes étiquetées sous 620 px (data-lbl) */}
+        <table className="tbl trk-tbl tbl-karten" data-testid="trk-vergleich-tabelle">
           <thead><tr><th>{tt("Los")}</th><th className="r">{tt("Budget")}</th><th className="r">{tt("Bezahlt")}</th><th className="r">{tt("Rest")}</th><th className="r">{tt("% Rest")}</th><th className="r">{tt("Alarme")}</th></tr></thead>
           <tbody>
             {stand.lose.map((t, i) => {
               const { kurz, farbe } = name(t, i); const k = t.kpi;
               return (
                 <tr key={t.losId} data-testid={`trk-vergleich-${t.losId}`}>
-                  <td><span className="trk-punkt" style={{ background: farbe }} aria-hidden="true" />{kurz}</td>
-                  <td className="r tnum">{euro(k.budget)}</td>
-                  <td className="r tnum">{euro(k.bezahltNetto)}</td>
-                  <td className="r tnum">{euro(k.restNetto)}</td>
-                  <td className={`r tnum${rot(k.restAnteil, k.budget) ? " trk-rot" : ""}`} data-testid="trk-vergleich-anteil">{pct1(k.restAnteil)}</td>
-                  <td className={`r tnum ${k.posAlarm > 0 ? "trk-rot" : "trk-gruen"}`} data-testid="trk-vergleich-alarme">{k.posAlarm}</td>
+                  <td data-lbl={tt("Los")}><span className="trk-punkt" style={{ background: farbe }} aria-hidden="true" />{kurz}</td>
+                  <td data-lbl={tt("Budget")} className="r tnum">{euro(k.budget)}</td>
+                  <td data-lbl={tt("Bezahlt")} className="r tnum">{euro(k.bezahltNetto)}</td>
+                  <td data-lbl={tt("Rest")} className="r tnum">{euro(k.restNetto)}</td>
+                  <td data-lbl={tt("% Rest")} className={`r tnum${rot(k.restAnteil, k.budget) ? " trk-rot" : ""}`} data-testid="trk-vergleich-anteil">{pct1(k.restAnteil)}</td>
+                  <td data-lbl={tt("Alarme")} className={`r tnum ${k.posAlarm > 0 ? "trk-rot" : "trk-gruen"}`} data-testid="trk-vergleich-alarme">{k.posAlarm}</td>
                 </tr>
               );
             })}
             <tr className="trk-summe" data-testid="trk-vergleich-gesamt">
-              <td>{tt("Gesamt")}</td>
-              <td className="r tnum">{euro(c.budget)}</td>
-              <td className="r tnum">{euro(c.bezahltNetto)}</td>
-              <td className="r tnum">{euro(c.restNetto)}</td>
-              <td className={`r tnum${rot(zahl(c.restAnteil), zahl(c.budget)) ? " trk-rot" : ""}`} data-testid="trk-vergleich-anteil">{pct1(c.restAnteil)}</td>
-              <td className={`r tnum ${alarme > 0 ? "trk-rot" : "trk-gruen"}`} data-testid="trk-vergleich-alarme">{alarme}</td>
+              <td data-lbl={tt("Los")}>{tt("Gesamt")}</td>
+              <td data-lbl={tt("Budget")} className="r tnum">{euro(c.budget)}</td>
+              <td data-lbl={tt("Bezahlt")} className="r tnum">{euro(c.bezahltNetto)}</td>
+              <td data-lbl={tt("Rest")} className="r tnum">{euro(c.restNetto)}</td>
+              <td data-lbl={tt("% Rest")} className={`r tnum${rot(zahl(c.restAnteil), zahl(c.budget)) ? " trk-rot" : ""}`} data-testid="trk-vergleich-anteil">{pct1(c.restAnteil)}</td>
+              <td data-lbl={tt("Alarme")} className={`r tnum ${alarme > 0 ? "trk-rot" : "trk-gruen"}`} data-testid="trk-vergleich-alarme">{alarme}</td>
             </tr>
           </tbody>
         </table>

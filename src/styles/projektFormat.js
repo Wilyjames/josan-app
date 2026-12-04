@@ -125,4 +125,66 @@ export const PROJEKT_FORMAT_CSS = `
  .pj-kat-raster .pj-sm-zelle{display:block;flex:0 0 72px}
  .pj-kat-raster .pj-sm-mlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
+
+/* ④ NACHTRAG-MODELL (04.12, cahier M3) — la carte « LV & Lose » d'un projet du modèle et ses onglets (.sec.nm) */
+.sec.nm .nm-kontext{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
+.sec.nm .nm-kontext>span{min-width:0;overflow-wrap:anywhere}
+.sec.nm .nm-kontext>span+span::before{content:"·";margin-right:var(--sp-3);color:var(--linie)}
+.sec.nm .nm-kontext-kunde{font-weight:600;color:var(--tinte)}
+/* onglets de la maison : soulignés, le texte entier, l'actif à l'accent */
+.sec.nm .nm-reiter{display:flex;flex-wrap:wrap;gap:0 var(--sp-1);margin:0 0 var(--sp-4);border-bottom:1px solid var(--linie)}
+.sec.nm .nm-reiter>button{appearance:none;flex:0 0 auto;min-height:44px;margin:0 0 -1px;padding:0 var(--sp-3);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;font:inherit;font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);white-space:nowrap;cursor:pointer}
+.sec.nm .nm-reiter>button:hover{color:var(--tinte)}
+.sec.nm .nm-reiter>button.on{color:var(--tinte);border-bottom-color:var(--akzent);background:none}
+.sec.nm .nm-reiter>button:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px}
+@media(max-width:620px){.sec.nm .nm-reiter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sec.nm .nm-reiter::-webkit-scrollbar{display:none}}
+/* tuiles statistiques : même hauteur, libellé discret sur une ligne, valeur forte, chiffres tabulaires */
+.sec.nm .trk-kacheln{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));grid-auto-rows:1fr;gap:var(--sp-2);margin:0 0 var(--sp-3)}
+.sec.nm .trk-kachel{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border-radius:var(--r-m)}
+.sec.nm .trk-k-label{font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec.nm .trk-k-wert{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);font-size:var(--fs-md);font-weight:600;color:var(--tinte);font-variant-numeric:tabular-nums}
+.sec.nm .trk-k-unter{font-size:var(--fs-xs);line-height:1.4;color:var(--tx-muted)}
+.sec.nm .trk-st{font-size:var(--fs-xs);font-weight:600;padding:1px var(--sp-2);border-radius:999px;line-height:1.5}
+/* les Lose du Cockpit : une ligne compacte — titre + statut à droite, barre fine, méta, bouton secondaire à droite */
+.sec.nm [data-testid=trk-lose]{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));grid-auto-rows:auto}
+.sec.nm .trk-kachel.trk-kachel-los{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t s" "b b" "m k";align-items:center;gap:var(--sp-2) var(--sp-3)}
+.sec.nm .trk-kachel-los>.trk-k-label{grid-area:t;font-size:var(--fs-sm);font-weight:600;color:var(--tinte)}
+.sec.nm .trk-kachel-los>.trk-k-wert{grid-area:s;justify-self:end}
+.sec.nm .trk-kachel-los>.trk-balken{grid-area:b;height:4px;margin:0;border-radius:2px}
+.sec.nm .trk-kachel-los>.trk-k-unter{grid-area:m;min-width:0}
+.sec.nm .trk-kachel-los>button{grid-area:k;justify-self:end;align-self:end;white-space:nowrap}
+/* titres : un titre de ligne n'est jamais plus gros que le titre de sa carte */
+.sec.nm .trk-titel{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--fs-sm);font-weight:600;letter-spacing:.04em;color:var(--tinte)}
+.sec.nm .trk-losblock{margin:var(--sp-4) 0;padding:0 0 0 var(--sp-3)}
+.sec.nm .trk-losblock>.trk-titel{margin-top:0}
+.sec.nm .trk-hb-text{font-size:var(--fs-sm);font-weight:600;line-height:1.4}
+.sec.nm .trk-hb-liste{gap:var(--sp-2)}
+.sec.nm .trk-hb{padding:var(--sp-1) 0 var(--sp-1) var(--sp-2);border-left-width:3px}
+.sec.nm h4.trk-k-label{margin:0 0 var(--sp-2);font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sec.nm .trk-tbl th{white-space:normal}
+@media(max-width:620px){
+ .sec.nm .trk-kacheln:not([data-testid=trk-lose]){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+ .sec.nm .trk-kacheln:not([data-testid=trk-lose]) .trk-k-label{white-space:normal}
+ .sec.nm .trk-kachel{padding:var(--sp-2) var(--sp-3)}
+ .sec.nm .nm-kontext{flex-direction:column;gap:2px}
+ .sec.nm .nm-kontext>span+span::before{content:none}
+}
+/* ④ les grands tableaux du modèle (Los : 21 colonnes, le tableur lui-même ; Alarm : 12) : compacts, en-têtes repliés
+   (jamais coupés), pastilles sur une ligne, Position + Kurztext épinglés pendant le défilement du tableau */
+.sec.nm .tbl :is(th,td){padding:var(--sp-2) 6px}
+.sec.nm .tbl thead th{white-space:normal;vertical-align:bottom;line-height:1.3}
+.sec.nm .tbl td{font-size:var(--fs-sm);vertical-align:middle}
+.sec.nm .tbl td:is(.r,.tnum){white-space:nowrap}
+.sec.nm .tbl td :is(.kf-chip,.trk-st,span){white-space:nowrap}
+:is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle],[data-testid=nt-antrag-tabelle]) td:nth-child(2),[data-testid=nm-register] td:nth-child(4){white-space:normal;min-width:14ch;max-width:26ch}
+.sec.nm .tbl td:first-child{white-space:nowrap}
+.sec.nm [data-testid=nt-antrag-tabelle] td:nth-child(3){white-space:nowrap}
+.sec.nm .inp{min-height:44px;box-sizing:border-box}
+.sec.nm .fgrid{align-items:end}
+@media(min-width:621px){
+ .sec.nm :is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle]) :is(th,td):first-child{position:sticky;left:0;z-index:2;width:84px;min-width:84px;max-width:84px;background:var(--flaeche)}
+ .sec.nm :is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle]) :is(th,td):nth-child(2){position:sticky;left:84px;z-index:2;background:var(--flaeche);box-shadow:inset -1px 0 0 var(--linie)}
+ .sec.nm :is([data-testid=trl-positionen],[data-testid=tracker-alarm-tabelle]) thead :is(th):is(:first-child,:nth-child(2)){z-index:3}
+}
+@media(max-width:620px){.sec.nm>.sec-h{flex-wrap:wrap;row-gap:2px}.sec.nm>.sec-h>.fns{flex-basis:100%;padding-left:var(--sp-2);box-sizing:border-box}}
 `;

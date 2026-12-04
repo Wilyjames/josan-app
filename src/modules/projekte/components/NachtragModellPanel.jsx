@@ -198,14 +198,20 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const dbAbw = lose.filter((t) => t.kpi.budgetDbAbweichungCt != null && t.kpi.budgetDbAbweichungCt !== 0);
 
   return (
-    <section className="sec" data-testid="nachtrag-modell">
+    <section className="sec nm" data-testid="nachtrag-modell">
       <div className="sec-h"><span className="sec-t">{tt("Nachtrag-Modell")}</span>
         {ok && <span className="fns">{tt("Stand")} {tag(heute)} · {tt("Beträge netto")}</span>}</div>
       <div className="sec-b" style={{ minWidth: 0 }}>
-        {(v.auftraggeber || v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
-        <div className="seg2 wide no-print" role="tablist" aria-label={tt("Nachtrag-Modell")} data-testid="nm-ansichten" style={{ flexWrap: "wrap", rowGap: 3 }}>
+        {/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (cahier M3) : le contexte du contrat en ligne de méta sous le titre (le Kunde
+            en tête, puis Vergabe-Nr., puis la Maßnahme), et les onglets de la maison (soulignés, jamais tronqués). */}
+        {(v.auftraggeber || v.vergabeNr || v.massnahme) && <div className="nm-kontext" data-testid="nm-kontext">
+          {v.auftraggeber && <span className="nm-kontext-kunde">{v.auftraggeber}</span>}
+          {v.vergabeNr && <span>{tt("Vergabe-Nr.")} {v.vergabeNr}</span>}
+          {v.massnahme && <span>{v.massnahme}</span>}
+        </div>}
+        <div className="nm-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Modell")} data-testid="nm-ansichten">
           {ansichten.map(([id, wort]) => (
-            <button key={id} type="button" role="tab" aria-selected={ansicht === id} className={ansicht === id ? "on" : ""} style={{ minHeight: 44 }}
+            <button key={id} type="button" role="tab" aria-selected={ansicht === id} className={ansicht === id ? "on" : ""}
               data-testid={`nm-ansicht-${id}`} onClick={() => setAnsicht(id)}>{wort}</button>
           ))}
         </div>
