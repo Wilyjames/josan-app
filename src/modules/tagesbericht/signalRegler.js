@@ -45,7 +45,7 @@ const PRIO_WORT = Object.freeze({ info: "Info", wichtig: "wichtig", kritisch: "k
 export const REGLER_TEXT = Object.freeze({
   titel: "Schwellen in Tagen und Priorität",
   was: "Ab wie vielen Tagen ein Signal warnt, und wie dringend die Glocke ist. Jede Änderung wird zuerst nachgespielt, dann mit Version gespeichert und lässt sich mit einem Klick zurücksetzen.",
-  wirkung: "Noch ohne Wirkung auf die Glocken: die Wächter lesen diese Einstellung noch nicht — bis sie angeschlossen sind, warnen sie weiter mit den Standardwerten.",
+  wirkung: "Wirkung auf die Glocken: Die Server-Wächter für TÜV und Führerschein warnen mit dieser Einstellung (Stufen und Priorität; am Tag selbst und danach bleibt die Glocke kritisch). Der Fuhrpark im Browser warnt weiter mit den Standardwerten.",   // M10-A16 (04.12) intégration 6, décision M10 45 : les gardiens serveur lisent le réglage (20261204201960) (hier : « Noch ohne Wirkung … »)
   nicht_gelesen: "Die Termine dieses Signals konnten nicht gelesen werden — keine Simulation möglich.",
   regler_nicht_gelesen: "Die geltenden Einstellungen konnten nicht gelesen werden — keine Simulation möglich.",
   ungueltig: "Schwellen in ganzen Tagen, innerhalb der Grenzen, der Reihe nach.",

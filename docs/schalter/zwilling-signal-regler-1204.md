@@ -53,6 +53,15 @@ Zugeklappte Unterteil « Schwellen in Tagen und Priorität » — zugeklappt **k
    stellt « vorher » als **neue** Version her (PT409, wenn sie nicht mehr gilt). Die Geschichte wird nie geändert, nie gelöscht.
 
 ## Wirkung — ehrlich gesagt
+**Integration 6 (M10-A16, Entscheidung M10 n° 45) :** die Server-Wächter sind jetzt angeschlossen — Migration
+`20261204201960_fuhrpark_signal_regler_waechter.sql` (Inverse in `supabase/rollback/`) : `_fz_tuev_soll`, `_fz_tuev60_soll`,
+`_fz_fs_soll`, `_fz_fs60_soll` = letzte Körper à l'octet + Zeilen « -- lot T6a », gelesen NUR unter `zwilling:signal_regler_1204` AN
+(AUS = gestern, Bank `src/__tests__/m10-t45/a16-signal-regler-waechter-1204-pglite.test.js`). Stufe 1 = Fenster ]2. Schwelle ; 1.
+Schwelle], Stufe « 30 » = 2. Schwelle, Stufe « 7 » = 3. Schwelle ; Priorität je Stufe = `netz_signal_regler_prio` ; Tag J und
+abgelaufen bleiben kritisch ; Namen der Stufen in den Glocken-Schlüsseln, Titel und Texte unverändert. Der Browser-Wächter
+(`FuhrparkWaechter.jsx`) warnt weiter mit den Standardwerten (gleicher Glocken-Schlüssel : die zuerst gesetzte Glocke gilt).
+Der folgende Absatz beschreibt den Stand des Loses T6a vor der Integration.
+
 **Die Wächter lesen diese Einstellung in diesem Los noch nicht.** Die Glocken sonnen weiter mit den Standardwerten; die Karte
 sagt es (`REGLER_TEXT.wirkung`). Warum: die Wächter TÜV / Führerschein (`_fz_tuev_soll` 20261130020000, `_fz_fs_soll`
 20261130160100, die Stufe 60 im Browser `fuhrpark/logic.js`) werden vom Los T4+T5 (`fuhrpark:tuev_60_server_1204`,
