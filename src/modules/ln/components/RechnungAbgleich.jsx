@@ -201,7 +201,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           Leistungszeitraum §133), par A-NUMMER (clé universelle du chantier,
           éventuellement ∩ Einsatzzeitraum §139), ou par LEISTUNGSZEITRAUM
           (toutes les Baustellen de la période §88). */}
-      {darfSchreiben && <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
+      {darfSchreiben && <Sec n="🎯" t="Rechnung zuordnen — Manuell · A-Nummer · Leistungszeitraum"
         sub="Rechnung immer aus der Ausgangstabelle. Drei Modi: MANUELL = eine Baustelle, OHNE Leistungszeitraum (direkt 1:1) · A-NUMMER = alle Baustellen mit dieser Auftragsnummer (optional nur im Zeitraum) · LEISTUNGSZEITRAUM = alle Baustellen der Periode. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
           {/* (1) Rechnung — immer aus dem Ausgang */}
@@ -355,7 +355,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </div>
 
       {/* ---------- Vorschläge 1:1 à confirmer ---------- */}
-      <Sec n="€" t={`AUTOMATISCHE VORSCHLÄGE 1:1 — BESTÄTIGEN (${vorschlaege.length})`}
+      <Sec n="💶" t={`Automatische Vorschläge 1:1 — bestätigen (${vorschlaege.length})`}
         sub="Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und den RE-Haken auf der Baustelle — oder korrigieren.">
         {vorschlaege.length ? vorschlaege.map((e) => (
           <div key={e.key} className="rg-card vorschlag">
@@ -497,7 +497,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
       {/* ---------- Sans facture au registre ---------- */}
       {offen.length > 0 &&
-        <Sec n="○" t={`Ohne Rechnung im Register (${offen.length})`}
+        <Sec n="📋" t={`Ohne Rechnung im Register (${offen.length})`}
           sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
           {offen.map((e) => (
             <div key={e.key} className="drow">

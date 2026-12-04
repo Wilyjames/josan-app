@@ -172,7 +172,7 @@ export default function LnStrukturSicht({
     // la règle « erledigt » : un jour dont le RE est gesetzt sort de la liste et descend dans « ✓ Erledigt »
     const reErledigt = L.filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && !e.needsRe);
     return (<>
-      <LnSec n="RE" t={`RE setzen · ${wocheTag}`} anker="ln.struktur.re"
+      <LnSec n="💶" t={`RE setzen · ${wocheTag}`} anker="ln.struktur.re"
         sub="Tage mit Leistungsnachweis, aber ohne Rechnungsfreigabe.">
         {reTage.length
           ? reTage.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)
