@@ -798,7 +798,7 @@ function basisMerken(tag, week, { vomServer = false } = {}) {
 /** 09.10.2026 : l'écran qui ADOPTE une semaine lue avec `{ basis: false }`
  *  (temps réel, vague de chargement) la retient comme base, et seulement
  *  celle-là. Même garde de fraîcheur que la lecture. */
-export function planBasisUebernehmen(tag, week) { basisMerken(tag, week); }
+export function planBasisUebernehmen(tag, week) { if (week === undefined) return; basisMerken(tag, week); }   // M10-B1 (04.12) : `undefined` = lecture tombée (App.jsx `.catch(() => undefined)`) : la base ne bouge pas ; `null` = semaine supprimée, inchangé
 /** Remettre la base EXACTEMENT où elle était. Sert quand une écriture
  *  fusionnée n'aboutit pas : la relecture qu'elle a faite en chemin a déplacé
  *  la base, et repartir de cette base-là ferait passer les changements du
