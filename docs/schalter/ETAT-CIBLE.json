@@ -2605,6 +2605,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:funktion_regler_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-funktion-regler-1204.md",
+   "migration": "20261204200900_netz_funktion_last.sql",
+   "bemerkung": "04.12 (M10-A8, lot T7 « Funktion einstellen », trou T7 du concept : Steuerung, ligne « Fonction » — titulaire, remplaçants, charge maximale par jour) : AUS (clé absente) = netz_funktion_last_lesen / netz_funktion_last_anwenden / netz_funktion_last_zurueck répondent 55000 avant toute lecture, rien n'écrit ; netz_funktion_last_wert rend 0 ; AUCUNE fonction existante n'est redéfinie (moteur, Leitstand, verlauf, D1 = hier) ; la carte n'existe pas (Cockpit md5 = base). AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) règle la Höchstlast pro Tag d'une fonction (0–50 débuts d'étape par jour ouvré, 0 = aucune limite) : forme fermée, simulation du MÊME brouillon exigée (55000), version lue (PT409), versions dans netz_funktion_last_versionen, « Zurücksetzen » en un clic. Le jumeau la lit ; le moteur NE la lit PAS (question à la propriétaire). Hauptperson / Vertretung ne sont que simulées (le jumeau lit D1) ; le réel reste dans Stamm › Zuordnungen. Inverse : refuse 55000 sous la clé ; retire les 6 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "lexoffice:schluessel_app_1202",
    "prod": null,
    "staging": null,
