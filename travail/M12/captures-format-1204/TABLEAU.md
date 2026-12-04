@@ -1,36 +1,37 @@
 # Hotfix format Projekte / LN-Versand — M12, 04.12
-Branche m12/projekt-format-1204 (base m3/train14-1204 @5a569445de). Présentation seule : aucun calcul, donnée, droit ou texte métier changé.
-Captures : `vorher-*` = 5a569445de, `nachher-*` = branche ; 390/1280 × light/dark.
-Banc Chromium : src/modules/projekte/__tests__/projekt-format-browser.test.js (12 cas).
+Branche **m12/projekt-format-1204 @47c11e5213** (base m3/train14-1204, merge m3/hotfix-pjband-1204). Présentation seule.
 
-| # | Défaut (M3) | Corrigé | Capture |
-|---|---|---|---|
-| A1 | LN-Modus : select « Standard » très large | champ ≤ 320 px (.pj-ln-feld), banc mesure | nachher-projekt-{1280,390}-{light,dark} |
-| A2 | libellé collé en bas | libellé au-dessus du champ (label .lbl standard) | idem |
-| A3 | case flottante à droite | case SUR la ligne de son libellé, libellé cliquable (banc : centre ±4 px, écart ≤ 16 px, clic sur libellé) | idem |
-| B1 | chiffres clés serrés, mal alignés | 6 tuiles égales (3 cols < 1020 px, 2 cols < 560 px), même haut par rangée (banc) | nachher-projekt-1280-light vs vorher-projekt-1280-light |
-| B2 | « Kein Budget gesetzt » hors grille | dans la tuile Budget (banc : inclus dans ses bornes) | nachher-projekt-* (scène ?budget=0 dans le banc) |
-| B3 | puce « Marge nicht messbar » mal placée | sous la barre de budget, marge pj-abstand, style tb-hinweis | nachher-projekt-1280-* |
-| C1 | « Funktion je Schicht » : select / nombre / « + Funktion » désalignés | grille minmax(0,1fr) auto, bouton sur la ligne de base des champs (banc ≥ 1024 px) | nachher-projekt-1280-* |
-| C2 | hauteurs de champs inégales | une hauteur : var(--tap) 44 px (banc : égales) | idem ; 390 : bouton pleine largeur |
-| D1 | contenu collé au bord gauche, titre/libellés coupés | LN-Versand devient sa propre carte .sec / .sec-b (était montée hors sec-b) ; banc : rien à < 12 px du bord | nachher-lnversand-*-1280-* |
-| D2 | select de portée pleine largeur à côté du titre | « Geltungsbereich » champ libellé ≤ 340 px sous l'en-tête | nachher-lnversand-empfaenger-1280-light |
-| D3 | onglets en pilule grise | onglets du système (.pa2-reiter / .pa2-reit-an) ; 390 : grille 2 colonnes | nachher-lnversand-*-{1280,390}-* |
-| D4 | champ d'adresse énorme, « Hinzufügen » beige pâle | champ ≤ 720 px, bouton btn-prim sur la ligne de base ; pâle = état désactivé tant que l'adresse est invalide (title donne la raison) | nachher-lnversand-absender-1280-* |
-| D5 | aide sans marge | <p class="tb-hinweis"> (miroir local du style) | nachher-lnversand-*-1280-* |
-| D6 | carte déborde à droite | 0 débordement (banc 390 et 1280, 5 onglets) | nachher-lnversand-*-390-* |
-| T | 5 onglets Absender, Empfänger, Standardnachricht, Zeitplan, Verlauf | même gabarit : lnv-feld, lnv-liste, lnv-akt, lnv-fuss ; ≤ 2 graisses par carte (400/600, banc) | nachher-lnversand-{absender,empfaenger,standardnachricht,zeitplan,verlauf}-* |
+## Captures — carte des clés de PROD (règle M3 13:17Z)
+- `prod-*.png` : banc Chromium `src/modules/projekte/__tests__/projekt-detail-lnversand-browser.test.js` (18 cas), scène sous
+  ui:entete_modell_1123, ui:entete_alle_1123, ln:struktur_1203, ui:zentrale_kopf = an ; cadre de App (.shell > aside.side > main.main > .content),
+  ZentraleBand montée comme App, police Inter et jetons :root d'index.html, schriftAnwenden (100 %, marche Telefon en 390).
+  Banc « Clés de PROD » : aucun header.mod-kopf / .mod-kopf-ring / .mod-bereiche dans la liste, le détail et LN-Versand ; la bande porte les Bereiche.
+- AVANT = captures de la revue M3 int15 (clés de prod) : travail/M3/revue-int15-1204/ (04-projekt-kl-*, 06-lnv-*).
+- Les anciennes séries vorher/nachher/nachher2 (sans les clés de prod) sont RETIRÉES : elles montraient un entête qui n'existe pas en prod.
+- Fichiers : prod-projekt-format-{390,1280}-{light,dark}[-ohne-budget] ; prod-ln-versand-{absender,empfaenger,standardnachricht,zeitplan,verlauf,fehler}-{390,1280}-{light,dark}.
 
-Notes :
-- Crochet de banc `lnMailLadenErsetzen` (lnVersandDaten.js) : null en production, utilisé seulement par la scène navigateur (la garde ohneSitzungWache bloque REST sans JWT).
-- ProjektLnModus.jsx était un fichier de M9 ; M3 me l'a confié pour ce hotfix.
-- styles.js intact (21 440 lignes) ; CSS dans src/modules/projekte/projektDetailStil.js et dans LnVersandSchirm ; aucune ligne de ProjekteBereich décalée ; pas de !important ni de lookbehind.
+## Revue int15 (M3, 13:40Z) — mes numéros
+| # | Défaut | Corrigé | Preuve (banc) | Capture |
+|---|---|---|---|---|
+| 4 | emoji / flèche-texte dans l'en-tête | icônes au trait (doc, kreuz, box, zurueck, haus, liste, link, beleg, plan) | aucun pictogramme dans .sec-h / .uk-fakten | prod-projekt-format-1280-light |
+| 5 | 390 : 4 boutons qui passent à la ligne | PDF · « … » (Löschen, Archivieren) · Alle Projekte sur UNE ligne ; « … » ouvre le menu | même top ; menu = [Löschen, Archivieren] | prod-projekt-format-390-* |
+| 6 | puce « Marge nicht messbar » + note 11 px | une seule forme d'aide : pa2-hinweis (la note du Planungsassistant) ; puces gardées pour les montants | formes d'aide = pa2-hinweis | prod-projekt-format-* |
+| 7 | champs 38 / 44 px | tous à 44 px (y c. sous .shell .rf-qm-projekte) | hauteurs = 44 | prod-projekt-format-1280-* |
+| 8 | « ➕ Funktion » 28 px emoji ; 🧭 ; 5 graisses | + au trait, 44 px, sur la ligne des champs ; icône au trait ; 2 graisses (400/600) | graisses ≤ 2 ; cibles ≥ 44 | idem |
+| 9 | carte dans la carte | cadre intérieur retiré | border = 0 | idem |
+| 13 | « Nur die Leitung… » 11 px ; libellé 10 px | aide pa2-hinweis ; libellés = .lbl de la feuille Projekte (11,5 px, 12 en 390) | taille = .pj-mz .lbl | prod-projekt-format-390-dark (LN-MODUS) |
+| 23 | erreur rouge brute « (PGRST301) » | boîte de la maison (cadre, liseré), texte métier + « Bitte später erneut öffnen… », code en title seulement | texte sans code ; title contient PGRST301 | prod-ln-versand-fehler-* |
+| 24 | 390 : onglets sur 3 rangées | une ligne défilante, l'onglet actif ramené dans la vue | tops égaux ; actif visible | prod-ln-versand-*-390-* |
 
-## Relecture M3 (13:10Z) — commit 986c33caa8 ; captures `nachher2-*` (1280/390 × light/dark × avec/sans budget)
-| # | Point M3 | Corrigé | Capture |
-|---|---|---|---|
-| R1 | emoji dans l'en-tête (📄 🗑 🗄 💼 📋 📆, 🔗 🗂) | icônes au trait de la maison (LinienIcon ré-exporté par projektDetailStil.js sous `PjLinie` : pas de double import avec la l.36 de M11) ; aussi 🧭 de « Machbarkeit prüfen » (secIkone). Banc : aucun pictogramme dans .sec-h / .uk-fakten | nachher2-1280-light, nachher2-390-dark |
-| R2 | LN-Buchstabe en texte courant | libellé .lbl en capitales (label htmlFor), champ 44 px, bouton sur sa ligne de base, « Vorschlag » et motifs en tb-hinweis. Banc : uppercase, h ≥ 44, |Δbas| ≤ 2 | nachher2-1280-light (bas), nachher2-390-dark |
-| R3 | barre « 0 % · Rest » et ligne de marge collées | --sp-3 entre tuiles, barre et ligne de marge. Banc : écart ≥ 8 px | nachher2-1280-light |
-| R4 | placeholder « 22:00-06:00 » | voulu et antérieur (exemple de format, comme « ATWS: 1 » et « aus dem Angebot ») : texte métier, non touché | — |
-Note : le banc AUD-D14-009 épinglait « 📆 {projekt.zeitraum.von ? berlinDatum… » ; regex ramenée au format seul (la garde TT.MM.JJJJ reste).
+Aussi corrigé en passant (vu sous le vrai cadre) : barre « 0 % · Rest » qui sortait de la carte (marge −22 px de .kf-liste) → bornes des tuiles ; cibles 44 px forcées dans mon périmètre (règle prod .shell .rf-qm-projekte .btn-ghost.sm = 28 px).
+Non à moi (renvoyé à M3) : #17 btn-prim sombre pâle (jetons), #3 bande défilante en 390, SOLL / LV / Verlauf / Nachträge / liste / Register / Katalog.
+
+## Relecture M3 13:10Z
+| R1 | emoji en-tête | voir #4 | | |
+| R2 | LN-Buchstabe | libellé .lbl (label htmlFor), champ 44, bouton sur la ligne de base, Vorschlag en aide | uppercase, h ≥ 44, Δbas ≤ 2 | prod-projekt-format-390-dark |
+| R3 | barre et ligne de marge collées | --sp-3 | écart ≥ 8 | prod-projekt-format-1280-light |
+| R4 | placeholder 22:00-06:00 | voulu, antérieur, texte métier : non touché | | |
+
+## Premier passage (défauts A–D)
+A (LN-Modus), B (tuiles, Kein Budget dans la tuile), C (Funktion je Schicht), D (LN-Versand carte, Geltungsbereich, onglets pa2, champs, aide, débordement) : bancs du même fichier, captures prod-*.
+Tests touchés hors de mes fichiers : aud-formate-d14-009 (regex sans l'emoji 📆, garde du format gardée) ; nachtrag-modell-1203-ecrans (la recherche du forecast lit kf-chip OU pa2-hinweis).
