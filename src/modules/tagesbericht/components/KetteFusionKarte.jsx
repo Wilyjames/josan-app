@@ -12,6 +12,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
+import { ketteName } from "../zwillingKetteFusion.js";   // M40-V16 (04.12, décision M10 95) : le titre lisible de la chaîne
 import { fusionKatalog, fusionPruefen, fusionLage, FUSION_TEXT as FT, FUSION_BEFUND } from "../../../lib/zwilling/katalogFusion.js";
 import { lesbarerName } from "../netzCockpit.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle 6 : l'icône au trait
@@ -88,7 +89,7 @@ export default function KetteFusionKarte({ modelle = [], laufend = null, kettenL
                 <p style={S.satz}>{name(z.id)}</p>
                 <dl style={{ margin: 0, display: "grid", gap: "var(--sp-2)", minWidth: 0 }}>
                   <div style={S.feld}><dt style={S.dt}>{tt(FT.beschreibt)}</dt><dd style={S.dd}>{tt(FT.einmal)}: {z.einmal}</dd></div>
-                  <div style={S.feld}><dt style={S.dt}>{tt(FT.fuehrtAus)}</dt><dd style={S.dd}>{z.fuehrtAus.ketten.map((k) => lesbarerName(k)).join(", ")}</dd></div>
+                  <div style={S.feld}><dt style={S.dt}>{tt(FT.fuehrtAus)}</dt><dd style={S.dd}>{z.fuehrtAus.ketten.map((k) => tt(ketteName(k))).join(", ")}</dd></div>
                   <div style={S.feld}><dt style={S.dt}>{tt(FT.ein_start)}</dt>
                     <dd style={S.dd} data-fusion-doppelstart={z.doppelStart.length ? "ja" : "nein"}>{tt(FT.start_kette)}{z.doppelStart.length ? ` ${tt(FT.doppelstart)}` : ""}</dd></div>
                   {z.doppelGlocke.length ? <div style={S.feld}><dt style={S.dt}>{tt(FT.schritt)} {z.doppelGlocke.join(", ")}</dt><dd style={S.dd}>{tt(FT.doppelglocke)}</dd></div> : null}

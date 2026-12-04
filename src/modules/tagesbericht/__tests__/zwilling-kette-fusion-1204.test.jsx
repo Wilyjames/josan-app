@@ -72,7 +72,7 @@ describe("zwilling:kette_fusion_1204 — la carte du Cockpit", () => {
     expect(zeilen.map((z) => z.props["data-fusion-zeile"])).toEqual(["abwesenheit_ersatz", "audit_probe", "baustellenende", "fahrzeug", "fuehrerschein_kontrolle", "nachweis_ablauf", "neue_baustelle", "neueinstellung"]);
     const nb = r.text(zeilen[6]);
     expect(nb).toContain("Neue Baustelle");
-    expect(nb).toContain(FT.beschreibt); expect(nb).toContain(FT.fuehrtAus); expect(nb).toContain("Neuer Auftrag");
+    expect(nb).toContain(FT.beschreibt); expect(nb).toContain(FT.fuehrtAus); expect(nb).toContain("Neue Baustelle aus dem Auftrag");   // M40-V16 (décision 95) : titre existant de la chaîne (hier : code translittéré « Neuer Auftrag »)
     expect(nb).toContain(FT.start_kette); expect(nb).toContain(FT.doppelstart);
     expect(nb).toContain(`${FT.schritt} 1, 4`); expect(nb).toContain(FT.doppelglocke);
     const ne = r.text(zeilen[7]);

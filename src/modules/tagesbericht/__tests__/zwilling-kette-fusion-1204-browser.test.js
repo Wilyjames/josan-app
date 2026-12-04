@@ -112,10 +112,13 @@ describe("ZWILLING T12 · « Ablauf und Kette: eine Zeile » — Chromium, 390/1
       if (m.gemessen < 40) fehler.push(`${name}: trop peu de textes mesurés (${m.gemessen})`);
       expect(m.lesungen).toBe(1);
       expect(await page.$$eval(`${KARTE} [data-fusion-zeile]`, (xs) => xs.length)).toBe(8);
-      for (const t of ["Neue Baustelle: vom Auftrag bis zum Start", "Kette führt aus", "Neuer Auftrag", "Die Zeile startet mit ihrer Kette.",
+      for (const t of ["Neue Baustelle: vom Auftrag bis zum Start", "Kette führt aus", "Neue Baustelle aus dem Auftrag", "Die Zeile startet mit ihrer Kette.",
         "Ablauf der App ohne Ketten-Code: 19", "Lohn: nur der Name.", "Was gerade läuft",
         "Schritt 1: Die Kette hat diesen Schritt erledigt.", "Schritt 2: Offen in der Kette und im Ablauf: dieselbe Arbeit, zwei Glocken.",
         "Neueinstellung eines Mitarbeiters: Läuft ohne Kette der App"]) expect(m.text, `${name} « ${t} »`).toContain(t);
+      // M40-V16 (décision M10 95, principe des décisions 65/79) : « Neuer Auftrag » était le code neuer_auftrag translittéré ; la chaîne porte
+      // désormais le titre que l'app montre déjà (AUFGABEN_KETTE_TEXT). Même toContain ; AUS non concerné (carte non montée).
+      for (const t of ["Tuev", "Fuehrerschein", "Material Qr", "Rueckgabe", "Ersatz Schichten", "Audit Probe"]) expect(m.text, `${name} « ${t} »`).not.toContain(t);
       expect(m.text).not.toMatch(/[a-z]_[a-z]|kette:|glocke:|\bS\d{2}\b|Stufe|A-2026|S-4711|undefined/);
       expect(await page.$$eval(`${KARTE} button`, (xs) => xs.map((b) => b.dataset.fusionGeste))).toEqual(["zu"]);
       const ganz = await page.evaluate(messen, "main");

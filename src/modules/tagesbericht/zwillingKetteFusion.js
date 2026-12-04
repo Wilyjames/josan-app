@@ -8,6 +8,16 @@
 // ============================================================
 import { ketteFusionAn } from "../../lib/zwilling/katalogFusion.js";
 import { tagesberichtNetzAn, wasWaereDarf } from "./schalter.js";
+import { lesbarerName } from "./netzCockpit.js";
+import { AUFGABEN_KETTE_TEXT } from "../ketten/aufgabenKetteText.js";
+
+/** M40-V16 (04.12, décision M10 95) : le nom lisible d'une chaîne — le titre que l'app montre déjà pour elle (AUFGABEN_KETTE_TEXT :
+ *  « TÜV-Erneuerung », « Führerschein-Erneuerung »…), sinon le repli lisible commun du jumeau (lesbarerName : « Abwesenheit »,
+ *  « Baustellenende »). Aucun texte inventé ; jamais l'id translittéré quand un titre existe. */
+export function ketteName(code) {
+  const t = AUFGABEN_KETTE_TEXT[code];
+  return t && typeof t.titel === "string" && t.titel.trim() ? t.titel.trim() : lesbarerName(code);
+}
 
 /** La carte se monte-t-elle dans le Cockpit ? (réseau, clé du lot, droit de la Steuerung du Cockpit ET rôle Leitung) */
 export function ketteFusionHier(an, drole) {
