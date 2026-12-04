@@ -90,3 +90,9 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 62. Texte du palier « weniger als 2 Monaten » sous zwilling:signal_regler_1204 AN : texte calculé à partir du seuil réglé (« in weniger als N Tagen »), AUS = texte d'hier à l'octet. Pas de borne artificielle à 60.
 63. Gardien du navigateur : sous la même clé AN, il lit les MÊMES seuils réglés que le serveur (une seule vérité) ; AUS = standards d'hier.
 64. Disque : au plus 2 instantanés de banc à la fois par intégrateur, chacun retiré dès la fin de ses bancs (le disque est descendu à 5 Go libres).
+
+## Porte visuelle de l'intégration 5 (V5, m10/a-visuel-5-1204 @b115ef8668 ; rapport A/visuel-5.md ; captures travail/M10/captures-visuel-1204/{G2,T9,T10,T11}/)
+65. « Premium sous AN » prime : pour T9 (carte « Was wäre » fermée) et T10 (Entlastung repliée), nouvelle empreinte AN = rendu premium (+ bloc kombi pour T9), AJOUTÉE comme assertion explicite ; l'empreinte AUS reste celle d'hier à l'octet et son assertion reste inchangée. Ce n'est pas un affaiblissement : AUS est toujours prouvé identique, AN est prouvé premium.
+66. En-tête « Einstellung testen » (lot R, déjà en prod) : restylé seulement sous les clés AN des lots, AUS md5 inchangé.
+67. « 44px » littéral de LernKarte : gardé (= --tap), assertion intacte.
+68. tb-knopf-prim / tb-feld-label à 650 dans le CSS commun : surcharges locales à --fw-text acceptées ; question à M3 pour une décision sur le CSS commun.

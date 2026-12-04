@@ -46,3 +46,7 @@ La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon 
 22. D-C2-4 : upsert des réglages LN-Versand refusé 42501 (projekt_key dans le DO UPDATE SET, pas de grant update) — à confirmer sur staging ; choix de la correction (client ou grant).
 23. Défauts visuels V-C2-1 à 6 (LN-Versand bord/onglet coupé en 390 ; contraste 2,3–3,0 en sombre sur document LN, Bearbeiten, Wochenplan ; boutons-emoji ; 5–7 graisses par écran) dans les périmètres M9/M11/M12/M13 : à intégrer à leur refonte.
 24. T15 / ADAC : valeur de kv_spiegel.fuhrpark en prod et résultat de la sonde lecture seule docs/schalter/sonde-adac-bis-spiegel-1204.sql (branche m10/a-t15-1204) ; faut-il un vrai réalignement (kv_spiegel_angleichen ne corrige pas un écart de colonne sur une ligne existante) ?
+
+## ~18:00Z — porte visuelle de l'intégration 5 (V5)
+25. CSS commun : tb-knopf-prim et tb-feld-label sont à 650 ; pour tenir « 2 graisses par carte », V5 les surcharge localement à --fw-text. Une décision sur le CSS commun (ton périmètre) éviterait les surcharges.
+26. audit-schirm-rendu ⑨ rouge sur la base int5 : projekte/TrackerRegister (prod train16, M11) ne peint rien hors ligne et n'est pas déclaré. À M11.
