@@ -30,17 +30,9 @@ export async function buehne(quelle) {
     writeFileSync(entree, quelle.replaceAll("@src/", SRC.split(path.sep).join("/") + "/"));
     // Sous vitest NODE_ENV vaut « test » : le JSX sortirait en runtime de dev face à un React de prod.
     const vorher = process.env.NODE_ENV; process.env.NODE_ENV = "production";
-    // M13, 04.12 : depuis 1e415d5a45, certains graphes portent un cycle atteint par import() ; avec le tree-shaking,
-    // rolldown garde une 2e chunk et refuse l'IIFE. Seulement sur ce refus, la scène est reconstruite SANS tree-shaking
-    // (le code à effets est gardé dans les deux cas) et l'await mort de ma-design/seedPalette.js (DEV=false) est
-    // neutralisé, comme dans les bancs p099. Les scènes qui se construisaient déjà ne changent pas.
-    const bauen = (ohneTreeshake) => build({ configFile: false, root: ROOT, logLevel: "silent", mode: "production",
+    const r = await build({ configFile: false, root: ROOT, logLevel: "silent", mode: "production",
       define: { "process.env.NODE_ENV": '"production"' },
-      ...(ohneTreeshake ? { plugins: [{ name: "palette-await-tot", transform: (code, id) => (/ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null) }] } : {}),
-      build: { write: false, minify: false, lib: { entry: entree, formats: ["iife"], name: "Buehne" },
-        ...(ohneTreeshake ? { rolldownOptions: { treeshake: false } } : {}) } });
-    const r = await bauen(false)
-      .catch((e) => { if (!/not supported for code-splitting builds/.test(String(e && e.message))) throw e; return bauen(true); })
+      build: { write: false, minify: false, lib: { entry: entree, formats: ["iife"], name: "Buehne" } } })
       .finally(() => { if (vorher === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = vorher; });
     const code = (Array.isArray(r) ? r[0] : r).output[0].code;
     browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox"] });
