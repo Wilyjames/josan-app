@@ -90,7 +90,7 @@ const anwendbar = (l) => ["schritte", "aufgaben", "vertretungen", "abteilungen"]
 beforeAll(async () => {
   db = await weltAufbauen();
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:auftrag": "an", "tagesbericht:netz": "an",
-    "netz:steuerung_1201": "an", "netz:schutz_erweitert_1202": "an" });
+    "netz:motor_1201": "an", "netz:steuerung_1201": "an", "netz:schutz_erweitert_1202": "an" });
   const fids = [...new Set(Object.values(FX.modelle).flat().map((s) => s.funktion_id).concat(FX.liste.vertretungen.map((v) => v.funktion_id)))];
   await q(`insert into public.tagesbericht_funktionen (id, name, position)
     select x, case when x = 'personal_lohn' then 'Personal & Lohn' else 'Funktion ' || o end, o from unnest($1::text[]) with ordinality u(x, o) on conflict do nothing`, [fids]);
@@ -370,7 +370,7 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
     expect(fns.map((f) => f.n)).toEqual([...namen].sort());
     for (const f of fns) {
       expect(f.d, f.n).toBe(true);
-      expect(f.c, f.n).toContain('search_path=""');
+      expect(f.c, f.n).toMatch(/search_path=(""|\\"\\")/);
       expect(f.an, f.n).toBe(false);
       expect(f.a, f.n).toBe(["netz_verteilung_lesen", "netz_verteilung_uebernehmen", "netz_verteilung_zurueck"].includes(f.n));
     }
@@ -393,5 +393,29 @@ describe("T16 Verteilung — serveur (PGlite)", () => {
     await schalter({ [CLE]: "an" });
     expect((await lesen()).versionen).toHaveLength(6);
     expect(INV.replace(/^\s*--.*$/gm, "")).not.toMatch(/\bdelete\s+from\b|\bdrop\s+table\b|\btruncate\b/i);
+  });
+
+  it("⑫ moteur éteint : l'étape change de porteur sans Einstufung (reste « neu », ≤ 1) ; Zurücksetzen attend la porte de l'Einstufung (55000)", async () => {
+    const vor = await effektiv();
+    await schalter({ "netz:motor_1201": "aus" });
+    const l = await lesen();
+    const r = await ueb(["schritt:unterkunft#6"], l.stand);
+    expect(r).toMatchObject({ angewendet: 1, eingestuft: 0, neu_einzustufen: 1 });
+    expect((await lesen()).liste.schritte.find((s) => s.id === "schritt:unterkunft#6")).toMatchObject({ zustand: "schon", klasse: "neu" });
+    // rien à rendre côté classes : Zurücksetzen passe même moteur éteint
+    expect(await zurueck(r.version)).toMatchObject({ zurueck_auf: r.version });
+    expect(await effektiv()).toBe(vor);
+    // une version dont l'Einstufung a voyagé : Zurücksetzen exige la porte (55000), rien n'est écrit
+    await schalter({ "netz:motor_1201": "an" });
+    const l2 = await lesen();
+    const r2 = await ueb(["schritt:unterkunft#6"], l2.stand);
+    expect(r2).toMatchObject({ eingestuft: 1, neu_einzustufen: 0 });
+    await schalter({ "netz:motor_1201": "aus" });
+    const roh0 = await roh();
+    expect(await zurueck(r2.version)).toMatch(/^55000 Zurücksetzen braucht die Einstufung/);
+    expect(await roh()).toBe(roh0);
+    await schalter({ "netz:motor_1201": "an" });
+    expect(await zurueck(r2.version)).toMatchObject({ zurueck_auf: r2.version });
+    expect(await effektiv()).toBe(vor);
   });
 });
