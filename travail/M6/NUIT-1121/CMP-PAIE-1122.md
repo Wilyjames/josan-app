@@ -1259,3 +1259,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Uniquement des bancs et fixtures (netz-p4-paie-luecken, schicht-kacheln-390, drehbuch *.kontrolle.json). Aucun fichier de src exécuté en prod, aucune migration → pas de pose front ni de cmp nécessaires ; branche = nouvelle base des trains.
 - Bancs touchés : 7/7 fichiers verts en Berlin ; en UTC, seul p72-d1-20 refuse de tourner (exige TZ=Europe/Berlin par construction, pas un rouge).
 - Interrupteurs : revue des 33 clés éteintes/absentes en prod (3 relecteurs, lecture seule) → aucune à allumer sans décision de la propriétaire ; tableau remis à la propriétaire 07:20Z. Rien changé.
+
+## Train9 — m3/train9-1204 @fa9d4ea589 (= train8 + m9/gsmr-sas-1204) — M3
+- Décision propriétaire 04.12 (fenêtre M3) : GSMR pour le SAS « si dans son travail il en a besoin alors oui » → oui (Schaltantragsteller, liaison Zentralschaltstelle/Fdl). gsmrPflichtig : lettre C ou O ; sans lettre abrechnungsCode ∈ {150, 300} (302 SAS/BE oui, BE/SAS non) ; 175 non. Même clé plan:sakra_gsmr_auto_1203 (AN).
+- Relu M3 (+ contrôle de la fonction sur 10 cas). 41 fichiers / 423 tests verts UTC et Berlin.
+- Staging 07:35–07:38Z : cmp IDENTIQUE, smoke 0 pageerror / 0 overflow.
+- Prod 07:38–07:46Z : carte 0740 INCHANGÉE ; cmp 9686091ea6→ et 8c3f05175b→fa9d4ea589 IDENTIQUE ; 2 lignes d'erreur / 0,1 h (plafond 1000).
+- Base prod : fa9d4ea589.
+- Demandé à M9 : zwilling-lernen-1203-aus (titres S38 visibles sous AUS, +79 caractères — corriger le code) et lot2-09-lohn-ohne-bank (UTC seulement).
