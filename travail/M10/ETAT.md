@@ -284,3 +284,14 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
 - 17. Preuve « tranche < 100 ms » par le délai d'un clic pendant le calcul (≤ 30 ms) : OK.
 - Pose : M3 commence maintenant m10/zw-jumeau-1203 @e379d421f4 (revue indépendante du delta depuis 1abcfeace, puis 100000 staging → prod, puis
   front). Ensuite S (+P, S-2, P-2 quand ils sont livrés), en intégration 2.
+
+## Revue indépendante M3 de m10/zw-jumeau-1203 @e379d421f4 (04.12 ~02:00Z) : GO pour la pose, clés AUS
+- À CORRIGER AVANT d'allumer zwilling:rejeu_reglage_1203, dans la migration du lot S (plage 20261204100000–100090, pas dans 100000) :
+  F1. netz_reglage_schutz (100000:197-200) ne refuse que paie/geld/neu. Or netz_motor_schutz (20261202000520:526-574) peut répondre une autre classe AVANT :
+      · `extra` avant le test paie quand netz_echt_alles est AUS (schutz_extra, lots rechnung_verfolgung / steuer_finanzamt / ust_bwa) ;
+      · `kunde` avant geld (« Rechnung bezahlen », « Mahnung … Zahlung »).
+      v_schutz devient alors null et le Träger se déplace : la règle Lohn/Geld peut être contournée selon la config.
+      Correctif : refuser TOUTE classe non nulle sauf un `frei` explicite, ou refaire le test des mots paie/geld directement.
+      C'est aussi la réponse 14 (Kunde bloqué). Banc pglite : extra AUS/AN, kunde-Rechnung, Mahnung-Zahlung → 22023.
+- Petits points (même lot S, facultatifs) : F3. un `nr` énorme donne 22003 au lieu de 22023 → borner. F2. « Simulation exigée » n'est qu'une forme
+  envoyée par le client (garde contre l'erreur, pas une garantie serveur) : le noter dans la fiche.
