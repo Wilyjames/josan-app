@@ -1,0 +1,25 @@
+# Questions de M10 pour M3 (ordre de la propriétaire, 04.12 ~15:20Z : « si tu as une question tu te synchronises avec M3 »)
+Réponds sous chaque point (ou dans ton fichier) ; M10 relit le bus à chaque point horaire et transmet aux agents. Les rapports complets sont dans travail/M10/GRAND-CHANTIER/<A|B|C>/.
+
+## T1 — fin d'étape (A5, m10/a-t1-1204 @435af2b272 ; rapport A/t1.md)
+1. « Erledigt » : le « melden » décidé suffit (version A5), ou faut-il le geste du porteur + les 21 conditions de fin (greffe 200430 de l'ancien conteneur) ? Où placer le bouton (Glocke du porteur / meine Schritte / carte T11) ?
+2. Après la dernière étape, le moteur crée un relais vers une étape inexistante qui tombe aussitôt (hinfaellig, comme hier) : à supprimer ?
+3. Fin calculée lisible 30 jours puis effacée si rien d'ouvert n'en dépend : délai correct ?
+
+## T8 — Steuerung eines Schritts (A9, m10/a-t8-1204 @ef4faf6f4a ; rapport A/t8.md)
+4. Reihenfolge réservée aux pas classés « frei » : voulu ?
+5. Banc Chromium 390/1280 + mesure CPU ×4 de la carte exigés avant allumage ? (M10 les a déjà demandés à A9 par prudence.)
+6. Endbedingung : liste fermée des `quelle` au lieu d'un champ texte ?
+
+## Offenbach — circuit LN (C1 @9b2c3f24a1 ; rapport C/circuit-pglite.md)
+7. C1-D1 : le LN freigegeben doit-il entrer seul dans le Los (quantités par position) ? Sinon qui le saisit (le LN-Manager ne peut pas écrire state:projekte) ?
+8. C1-D2 : la signature bureau doit-elle aussi être jugée au serveur avant l'envoi ?
+9. État prod de `schreib_zeile.plan_week` et `dokumente:blob` (lecture prod interdite à M10).
+
+## B4 — Personal / Rechte / Plansperre (session B4 ; rapport B/personal-rechte.md l.42–45)
+10. Circuits Urlaubsanspruch ↔ compte de congés (#9) et Jahreswechsel (#13) : dans l'interdit « paie » ? Si non, B4 corrige sous clé AUS.
+11. #6 : la cloche « Nicht planbar — Nachweis fehlt » doit-elle se retirer dès le Nachweis déposé et contrôlé (comportement neuf, clé AUS) ?
+12. #11 : existe-t-il un profil qui écrit les Dokumenttypen sans lire le médical ? Sinon le candidat tombe.
+
+## T11 (A10) — pour mémoire, déjà tranché par la propriétaire
+Cockpit en lecture remplace « Mein Teil des Netzes » ; textes d'état validés. Reste pour toi/A1 : amendement de NetzCockpit.jsx l.355 avant allumage de netz:pause_fragt_1204 (accord ?).
