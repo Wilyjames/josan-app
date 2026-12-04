@@ -11,8 +11,9 @@
 //     masqué par pointer-events.
 //  Exception expliquée : « ✓ Erledigt (n) · diese Woche » (.ln-struktur-erledigt) — l'historique des LN DÉJÀ zugeordnet ; son
 //  « Anderer Baustelle zuordnen » est une RE-affectation, repliée exprès avec l'historique (M9, C-2). Hors de ce repli, rien.
-//  Rouge sur la base b0470d0c47 : Fehlend, « Manuell zuordnen », « Zeitraum auf alle Baustellen », « Nach A-Nummer »,
-//  « Aus Datencenter zuordnen » sous « Zuordnen … » (replié).
+//  Rouge sur la base b0470d0c47 (relevé) : Fehlend 1280 et 390, « Manuell zuordnen » et « Aus Datencenter zuordnen » de chaque
+//  box « invisible (dans <details> fermé .ln-struktur-zuordnen) ». (« Zeitraum auf alle Baustellen » et « Nach A-Nummer », repliés
+//  avec eux sur la base, n'ont pas « zuordn » dans leur libellé : ln-struktur-c C-2 vérifie qu'aucun repli ne les contient plus.)
 //  DONNÉES INVENTÉES (monde komm).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
