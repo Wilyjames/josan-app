@@ -107,18 +107,34 @@ const bueroLns = async () => (await alleDoks()).filter((x) => x && String(x.vorl
 const lnVon = async (b) => { const l = (await bueroLns()).filter((x) => x.lnProjekt === projektId(P[b].pnr)); const k = new Set(l.map((x) => x.vorgaenger).filter(Boolean)); return l.filter((x) => !k.has(x.id)).sort((a, c) => (c.version || 0) - (a.version || 0))[0] || null; };
 const kurz = (x) => (x ? { id: x.id, version: x.version, vorlage: x.vorlage, lnNummer: x.lnNummer || null, zeitraum: x.zeitraum && x.zeitraum.label, unterschriften: (x.unterschriften || []).map((u) => u.zone), freigabe: (x.entscheidungen || []).filter((e) => /freigabe/.test(e.art || e.typ || "")).map((e) => e.art || e.typ) } : null);
 
+/** Le menu se dessine après la connexion : attendre l'entrée voulue (20 s au plus), puis cliquer. */
+async function menue(page, id) {
+  const sel = `[data-anker="menue-eintrag-${id}"]`;
+  for (let i = 0; i < 40 && !(await page.$(sel)); i++) await warten(500);
+  if (!(await klick(page, sel))) throw new Error("entrée de menu absente : " + id);
+  await warten(2500);
+}
+/** La barre de semaine (plan, module LN) jusqu'à la semaine cible. */
+async function zurZielwoche(page) {
+  const bar = '[data-anker="einsatzleiter-plan-semaine-naviguer"]';
+  for (let i = 0; i < 4; i++) { const t = await text(page, bar); if (!t || t.includes(zielTag.slice(0, 5))) return t; await klickText(page, "‹", { genau: true, wurzel: bar }); await warten(2500); }
+  return text(page, bar);
+}
+const sichtbar = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel);
 async function projektOeffnen(page, p) {
-  await klick(page, '[data-anker="menue-eintrag-projekte"]'); await warten(2500);
+  await menue(page, "projekte");
   if (await page.$('[data-anker="projekte.zurueck"]')) { await klick(page, '[data-anker="projekte.zurueck"]'); await warten(1000); }
-  const r = await klickText(page, p.titel, { tags: "[role=button],button" }); await warten(2500);
+  let r = null;
+  for (let i = 0; i < 8 && !r; i++) { r = await klickText(page, p.titel, { tags: "[role=button],button" }); if (!r) await warten(1500); }
+  await warten(2500);
   if (!r) throw new Error("projet introuvable dans la liste : " + p.titel);
   return r;
 }
 async function lnVersandOeffnen(page, scope) {
-  await klick(page, '[data-anker="menue-eintrag-projekte"]'); await warten(2500);
+  await menue(page, "projekte");
   if (await page.$('[data-anker="projekte.zurueck"]')) { await klick(page, '[data-anker="projekte.zurueck"]'); await warten(1000); }
-  if (!(await page.$('[data-anker="ln-versand"]'))) { await klickText(page, "LN-Versand (E-Mail)"); await warten(2500); }
-  if (!(await page.$('[data-anker="ln-versand"]'))) throw new Error("écran LN-Versand introuvable");
+  for (let i = 0; i < 6 && !(await sichtbar(page, '[data-anker="ln-versand"]')); i++) { await klickText(page, "LN-Versand (E-Mail)"); await warten(2000); }
+  if (!(await sichtbar(page, '[data-anker="ln-versand"]'))) { await dump(page, "ohne-ln-versand"); throw new Error("écran LN-Versand introuvable"); }
   if (scope) { const ok = await wahl(page, "Geltungsbereich", scope); await warten(1500); if (!ok) throw new Error("Geltungsbereich " + scope + " introuvable"); }
 }
 const reiter = async (page, name) => { const r = await klickText(page, name, { tags: "[role=tab]", genau: true, wurzel: '[data-anker="ln-versand"]' }); await warten(1200); return r; };
@@ -174,31 +190,48 @@ E.planFolgerChefin = s.konsole.filter((x) => x.startsWith("[planFolger]"));
 await s.ctx.close();
 
 // ---------------------------------------------------------------- ② le plan → LN préparés
-await schritt("2-plan-schreiben", async () => { const wo = await w.planSchreiben(PROJEKTE.map((p, i) => kasten(p, { nr: i })), zielTag); return { bloecke: wo.blocks.length }; });
+//  ②a le Kasten K est planifié, puis l'Einsatzleitung ouvre l'app : planFolger tourne sur SON appareil (cas de la prod :
+//      l'EL planifie, la dérivation suit l'écriture du plan sur cet appareil).
+await schritt("2-plan-schreiben-K", async () => { const wo = await w.planSchreiben([kasten(P.K, { nr: 1 })], zielTag); return { bloecke: wo.blocks.length }; });
 s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE });
-await schritt("2-plan-planfolger", async () => {
+await schritt("2-plan-el", async () => {
   let pf = [];
   for (let i = 0; i < 60; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
   await warten(4000);
-  await klick(s.page, '[data-anker="menue-eintrag-plan"]'); await warten(3000);
-  // vers la semaine cible (la Vorwoche) : « ‹ » de la barre de semaine
-  for (let i = 0; i < 3; i++) { const t = await text(s.page, '[data-anker="einsatzleiter-plan-semaine-naviguer"]'); if (t && t.includes(zielTag.slice(0, 5))) break; await klickText(s.page, "‹", { genau: true, wurzel: '[data-anker="einsatzleiter-plan-semaine-naviguer"]' }); await warten(2500); }
-  const woche = await text(s.page, '[data-anker="einsatzleiter-plan-semaine-naviguer"]');
+  await menue(s.page, "plan");
+  const woche = await zurZielwoche(s.page);
   const planText = (await text(s.page, "main")) || "";
   await bild(s.page, "03-plan"); await mass(s.page, "plan");
-  const lns = await Promise.all(["F", "K", "L", "M"].map(async (b) => [b, kurz(await lnVon(b))]));
-  return { planFolger: pf, woche, kaestenSichtbar: PROJEKTE.filter((p) => planText.includes(p.titel) || planText.includes(p.pnr)).length, lns: Object.fromEntries(lns) };
+  return { planFolger: pf, woche, kSichtbar: planText.includes(P.K.titel) || planText.includes(P.K.pnr), ln: kurz(await lnVon("K")),
+    nummerRufe: w.rufe.filter((r) => r.wer === "einsatzleiter" && r.name === "ln_nummer_ziehen").map((r) => r.fehler || "ok") };
 });
 E.elKonsole = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
+await s.ctx.close();
+//  ②b les Kästen F, L, M, puis la Leitung (droit schreiben.ln) ouvre l'app : planFolger tourne sur son appareil.
+await schritt("2-plan-schreiben-FLM", async () => { const wo = await w.planSchreiben([kasten(P.F, { nr: 0 }), kasten(P.L, { nr: 2 }), kasten(P.M, { nr: 3 })], zielTag); return { bloecke: wo.blocks.length }; });
+s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE });
+await schritt("2-plan-leitung", async () => {
+  let pf = [];
+  for (let i = 0; i < 60; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
+  await warten(5000);
+  const lns = await Promise.all(["F", "K", "L", "M"].map(async (b) => [b, kurz(await lnVon(b))]));
+  return { planFolger: pf, lns: Object.fromEntries(lns), nummerRufe: w.rufe.filter((r) => r.wer === "chefin" && r.name === "ln_nummer_ziehen").map((r) => r.fehler || "ok") };
+});
 await s.ctx.close();
 
 // ---------------------------------------------------------------- ③ lnb : ouvrir le LN F, corriger, signer, libérer
 s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
+for (let i = 0; i < 40 && !(await s.page.$('[data-anker="menue-eintrag-ln"]')); i++) await warten(500);
 E.lnbMenue = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker^="menue-eintrag-"]')].map((e) => e.getAttribute("data-anker").slice(14)));
 const lnF0 = await lnVon("F");
 async function lnFOeffnen(page) {
-  await klick(page, '[data-anker="menue-eintrag-ln"]'); await warten(3500);
-  if (!(await page.$('[data-anker="ln-postfach"]'))) { await klick(page, '[data-anker="ln.bereich-archiv"]'); await warten(2500); await klickText(page, "Postfach", { tags: "button,[role=tab]", genau: true, wurzel: '[data-anker="ln"]' }); await warten(3000); }
+  await menue(page, "ln"); await warten(1500);
+  await zurZielwoche(page);
+  if (!(await sichtbar(page, '[data-anker="ln-postfach"]'))) {
+    for (let i = 0; i < 10 && !(await page.$('[data-anker="ln.bereich-archiv"]')); i++) await warten(500);
+    await klick(page, '[data-anker="ln.bereich-archiv"]'); await warten(2500);
+    if (!(await sichtbar(page, '[data-anker="ln-postfach"]'))) { await klickText(page, "Postfach", { tags: "button,[role=tab]", wurzel: '[data-anker="ln"]' }); await warten(3000); }
+  }
   if (!(await page.$('[data-anker="ln-postfach"]'))) { await dump(page, "ln-ohne-postfach"); throw new Error("Postfach du module LN introuvable"); }
   const nr = (await lnVon("F") || {}).lnNummer || "";
   const gefunden = await page.evaluate(({ nr, titel }) => {
@@ -335,7 +368,7 @@ await schritt("4-zweites-versenden", async () => {   // idempotence : rien de ne
 });
 await schritt("4-verlauf-app", async () => {
   // le Verlauf de l'app (chefin) : une trace « LN per E-Mail versendet » ?
-  await klick(s.page, '[data-anker="menue-eintrag-verlauf"]'); await warten(4000);
+  await menue(s.page, "verlauf"); await warten(1500);
   const t = (await text(s.page, "main")) || "";
   await bild(s.page, "11-verlauf-app");
   return { erwaehnt: /E-Mail versendet|per E-Mail|LN-Versand/i.test(t), nummer: t.includes("F-2026"), auszug: t.slice(0, 500) };
@@ -378,7 +411,7 @@ await schritt("6-nummer-nachgeholt", async () => {
   let pf = []; for (let i = 0; i < 45; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
   await warten(5000);
   const m = await lnVon("M");
-  return { planFolger: pf, ln: kurz(m), ohneNummer: ohneNummer(m) };
+  return { planFolger: pf, ln: kurz(m), ohneNummer: ohneNummer(m), k: kurz(await lnVon("K")) };
 });
 await s.ctx.close();
 // ---------------------------------------------------------------- le LN après l'envoi : badge d'envoi et Verlauf du document (lnb)
