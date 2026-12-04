@@ -22,3 +22,4 @@ src/modules/bestaetigung/sendeSchluessel.js | B1
 src/modules/bestaetigung/components/UnbestaetigtBoard.jsx | B1
 src/__tests__/b1-*.test.* | B1
 src/modules/einsatzsteuerung/__tests__/b1-*.test.* | B1
+src/modules/ln/managementRepository.js | B2
