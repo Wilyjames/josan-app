@@ -29,6 +29,7 @@ const DIST = path.resolve(arg("dist"));
 const BREITE = Number(arg("breite", "1280"));
 const HOEHE = BREITE <= 500 ? 844 : 900;
 const BILDER = arg("bilder");
+const DUNKEL = process.argv.includes("--dunkel");   // porte visuelle : le même circuit en thème sombre
 const PROTOKOLL = arg("protokoll");   // facultatif : journal détaillé (dumps) pour la mise au point
 const t0 = Date.now();
 const E = { breite: BREITE, schritte: {}, geometrie: [], bilder: [], protokoll: [] };
@@ -73,9 +74,11 @@ async function wahl(page, label, wert) {
   return page.evaluate((w) => { const o = [...document.querySelectorAll('[role=option]')].find((x) => x.getAttribute("data-wert") === w); if (!o) return false; o.click(); return true; }, wert);
 }
 async function bild(page, name) {
+  // porte visuelle : chaque écran capturé est aussi mesuré (E.visuell, relevé ; le banc ne juge que le débordement)
+  try { const g = E.geometrie.length; await mass(page, name); E.visuell = (E.visuell || []).concat(E.geometrie.splice(g)); } catch { /* mesure facultative */ }
   if (!BILDER) return;
   fs.mkdirSync(BILDER, { recursive: true });
-  const f = path.join(BILDER, `c2-${name}-${BREITE}.png`);
+  const f = path.join(BILDER, `c2-${name}-${BREITE}${DUNKEL ? "-dunkel" : ""}.png`);
   try { await page.screenshot({ path: f, fullPage: false }); E.bilder.push(f); } catch (e) { log("bild KO", name, String(e).slice(0, 120)); }
 }
 /** Géométrie de l'écran tel qu'il est : débordement horizontal, cibles d'action < 44 px (relevées, le banc juge). */
@@ -85,7 +88,24 @@ async function mass(page, schirm) {
     const klein = [...document.querySelectorAll("main button, main [role=button], main [role=tab], main input:not([type=hidden]), main select")]
       .filter(sicht).filter((e) => { const r = e.getBoundingClientRect(); return r.height < 44 && r.width < 44 * 6; })
       .map((e) => (e.getAttribute("data-anker") || e.getAttribute("aria-label") || (e.innerText || "").trim() || e.tagName).slice(0, 40));
-    return { scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, klein: klein.length, kleinBeispiele: [...new Set(klein)].slice(0, 8) };
+    // porte visuelle (DESIGN-PROJEKTE-LN-1204, règles 1, 2, 9, 10) : relevé, pas jugé ici
+    const dialoge = [...document.querySelectorAll("[role=dialog], dialog[open]")].filter(sicht);
+    const wurzel = dialoge[dialoge.length - 1] || document.querySelector("main") || document.body;
+    const mitText = [...wurzel.querySelectorAll("*")].filter(sicht).filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+    const farbe = (c) => { const m = /rgba?\(([^)]+)\)/.exec(c || ""); if (!m) return null; const v = m[1].split(",").map((x) => parseFloat(x)); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
+    const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+    const grund = (e) => { for (let x = e; x; x = x.parentElement) { const c = farbe(getComputedStyle(x).backgroundColor); if (c && c.a > 0.5) return c; } return farbe(getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 }; };
+    const schwach = [];
+    for (const e of mitText) { const cs = getComputedStyle(e); const c = farbe(cs.color); if (!c || c.a < 0.5) continue; const g = grund(e);
+      const l1 = lum(c), l2 = lum(g); const k = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      const gross = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.6 && Number(cs.fontWeight) >= 700);
+      if (k < (gross ? 3 : 4.5)) schwach.push(`${(e.innerText || "").trim().slice(0, 30)} (${k.toFixed(1)})`); }
+    const gewichte = [...new Set(mitText.map((e) => getComputedStyle(e).fontWeight))].sort();
+    const groessen = [...new Set(mitText.map((e) => getComputedStyle(e).fontSize))].sort((a, b) => parseFloat(a) - parseFloat(b));
+    const links = mitText.filter((e) => e.getBoundingClientRect().left < -1).map((e) => (e.innerText || "").trim().slice(0, 30));
+    const emoji = [...wurzel.querySelectorAll("button")].filter(sicht).map((b) => (b.innerText || "").trim()).filter((t) => /^[\u2190-\u2BFF\u{1F300}-\u{1FAFF}]/u.test(t)).map((t) => t.slice(0, 25));
+    return { scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, klein: klein.length, kleinBeispiele: [...new Set(klein)].slice(0, 8),
+      gewichte, groessen, kontrastSchwach: schwach.length, kontrastBeispiele: [...new Set(schwach)].slice(0, 6), linksAbgeschnitten: [...new Set(links)].slice(0, 5), emojiKnoepfe: [...new Set(emoji)].slice(0, 8) };
   });
   E.geometrie.push({ schirm, ...m });
   return m;
@@ -156,7 +176,7 @@ async function lnVersandOeffnen(page, scope) {
 const reiter = async (page, name) => { const r = await klickText(page, name, { tags: "[role=tab]", genau: true, wurzel: '[data-anker="ln-versand"]' }); await warten(1200); return r; };
 
 // ---------------------------------------------------------------- ① chefin : lettres F, K, L + réglages d'envoi
-let s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE });
+let s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 for (const b of ["F", "K", "L"]) {
   await schritt(`1-buchstabe-${b}`, async () => {
     await projektOeffnen(s.page, P[b]);
@@ -225,7 +245,7 @@ await s.ctx.close();
 //  ②a le Kasten K est planifié, puis l'Einsatzleitung ouvre l'app : planFolger tourne sur SON appareil (cas de la prod :
 //      l'EL planifie, la dérivation suit l'écriture du plan sur cet appareil).
 await schritt("2-plan-schreiben-K", async () => { const wo = await w.planSchreiben([kasten(P.K, { nr: 1 })], zielTag); return { bloecke: wo.blocks.length }; });
-s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE });
+s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 await schritt("2-plan-el", async () => {
   let pf = [];
   for (let i = 0; i < 60; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
@@ -241,7 +261,7 @@ E.elKonsole = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10
 await s.ctx.close();
 //  ②b les Kästen F, L, M, puis la Leitung (droit schreiben.ln) ouvre l'app : planFolger tourne sur son appareil.
 await schritt("2-plan-schreiben-FLM", async () => { const wo = await w.planSchreiben([kasten(P.F, { nr: 0 }), kasten(P.L, { nr: 2 }), kasten(P.M, { nr: 3 })], zielTag); return { bloecke: wo.blocks.length }; });
-s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE });
+s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 await schritt("2-plan-leitung", async () => {
   let pf = [];
   for (let i = 0; i < 60; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
@@ -252,7 +272,7 @@ await schritt("2-plan-leitung", async () => {
 await s.ctx.close();
 
 // ---------------------------------------------------------------- ③ lnb : ouvrir le LN F, corriger, signer, libérer
-s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
+s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 for (let i = 0; i < 40 && !(await s.page.$('[data-anker="menue-eintrag-ln"]')); i++) await warten(500);
 E.lnbMenue = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker^="menue-eintrag-"]')].map((e) => e.getAttribute("data-anker").slice(14)));
 const lnF0 = await lnVon("F");
@@ -383,7 +403,7 @@ await schritt("4-lnb-erreicht-versand", async () => {
 await s.ctx.close();
 
 // ---------------------------------------------------------------- ④ e-mail (simulé) : Vorschau, versenden, Verlauf
-s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE });
+s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 await schritt("4-vorschau", async () => {
   await lnVersandOeffnen(s.page, projektId(P.F.pnr));
   await reiter(s.page, "Standardnachricht");
@@ -450,7 +470,7 @@ await schritt("6-buchstabe-M-spaet", async () => {
 });
 E.chefinKonsole2 = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
 await s.ctx.close();
-s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE });
+s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 await schritt("6-nummer-nachgeholt", async () => {
   let pf = []; for (let i = 0; i < 45; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
   await warten(5000);
@@ -459,7 +479,7 @@ await schritt("6-nummer-nachgeholt", async () => {
 });
 await s.ctx.close();
 // ---------------------------------------------------------------- le LN après l'envoi : badge d'envoi et Verlauf du document (lnb)
-s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
+s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE, dunkel: DUNKEL });
 await schritt("4-badge-nach-versand", async () => {
   await lnFOeffnen(s.page);
   const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
