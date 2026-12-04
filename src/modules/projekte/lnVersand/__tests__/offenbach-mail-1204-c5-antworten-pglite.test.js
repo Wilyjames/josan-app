@@ -6,7 +6,7 @@
 //  Les bancs de C3 (…-defauts-pglite) restent rouges sous AUS : c'est voulu (la clé n'y est pas posée).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from "vitest";
-import { weltAufbauen, PF, PK, PM, W51 } from "./offenbach-mail-1204-welt.js";
+import { weltAufbauen, PF, PK, PL, PM, W51 } from "./offenbach-mail-1204-welt.js";
 
 let w;
 beforeAll(async () => { w = await weltAufbauen(); }, 240000);
@@ -161,5 +161,17 @@ describe("C1-D2 AN (ln:mail_signatur_pflicht_1204) : sans signature bureau, le s
     await w.setzen("state:projekte", pj.map((p) => (p.id === PF.id ? { ...p, unterschrift_vor_freigabe: false } : p)));
     await schalten({ "ln:mail_signatur_pflicht_1204": "an" });
     expect(await w.ruf("senden", { projekt_key: PF.id, tag: W51 })).toMatchObject({ ok: true });
+  });
+});
+
+describe("D-C2-4 (C2) : la preuve SQL — sous la Leitung, l'upsert PostgREST (projekt_key dans le SET) est refusé, l'update sans projekt_key passe", () => {
+  it("upsert = 42501 (ce que fait l'écran sous AUS) ; update / insert = permis (ce que fait l'écran sous ln:versand_speichern_1204)", async () => {
+    const upsert = await w.alsKonto("chefin", () => w.q(`insert into public.ln_mail_einstellungen (projekt_key, zustaendig) values ($1, 'z2@example.com')
+      on conflict (projekt_key) do update set projekt_key = excluded.projekt_key, zustaendig = excluded.zustaendig returning projekt_key`, [PF.id]));
+    expect(upsert).toBe("42501");
+    const update = await w.alsKonto("chefin", () => w.q("update public.ln_mail_einstellungen set zustaendig = 'z2@example.com' where projekt_key = $1 returning projekt_key", [PF.id]));
+    expect(update).toEqual([{ projekt_key: PF.id }]);
+    const insert = await w.alsKonto("chefin", () => w.q("insert into public.ln_mail_einstellungen (projekt_key, zustaendig) values ($1, 'z1@example.com') returning projekt_key", [PL.id]));
+    expect(insert).toEqual([{ projekt_key: PL.id }]);
   });
 });
