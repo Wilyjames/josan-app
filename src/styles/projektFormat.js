@@ -76,12 +76,12 @@ export const PROJEKT_FORMAT_CSS = `
 .pj-reg-dl>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pj-reg-dl>.pj-reg-dl-breit{grid-column:1/-1}
 .pj-reg-dl dt{font-size:var(--fs-xs);color:var(--tx-muted)}
-.pj-reg-dl dd{margin:0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:anywhere}
+.pj-reg-dl dd{margin:0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:break-word}
 @container (max-width:620px){
  .pj-reg [data-tracker=zeilen],.pj-reg [data-tracker=zeilen] tbody{display:block;width:auto}
  .pj-reg [data-tracker=zeilen] thead,.pj-reg [data-tracker=zeilen] .pj-reg-auf,.pj-reg [data-tracker=zeilen] tr.pj-reg-detail{display:none}
  .pj-reg [data-tracker=zeilen] tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2);padding:var(--sp-3);border:1px solid var(--linie);border-radius:10px;background:var(--flaeche)}
- .kf-item.pj-reg [data-tracker=zeilen] td,.kf-item.pj-reg [data-tracker=zeilen] td:nth-child(n){display:flex;flex-direction:column;gap:2px;min-width:0;max-width:none;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ .kf-item.pj-reg [data-tracker=zeilen] td,.kf-item.pj-reg [data-tracker=zeilen] td:nth-child(n){display:flex;flex-direction:column;gap:2px;min-width:0;max-width:none;padding:0;border:0;text-align:left;white-space:normal;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
  .kf-item.pj-reg [data-tracker=zeilen] td.pj-reg-auf{display:none}
  .pj-reg [data-tracker=zeilen] td::before{content:attr(data-lbl);font-size:var(--fs-xs);color:var(--tx-muted)}
  .pj-reg [data-tracker=zeilen] td:empty{display:none}
@@ -141,7 +141,7 @@ export const PROJEKT_FORMAT_CSS = `
 .pj-rg-kopf:focus-visible{outline:2px solid var(--akzent);outline-offset:-2px}
 .pj-rg-chev{flex:0 0 auto;width:7px;height:7px;margin:0 var(--sp-1) 0 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--tr);color:var(--tx-muted)}
 .pj-rg-kopf[aria-expanded=true] .pj-rg-chev{transform:rotate(45deg)}
-.pj-rg-name{min-width:0;font-size:var(--fs-md);font-weight:600;color:var(--tx-body);overflow-wrap:anywhere}
+.pj-rg-name{min-width:0;font-size:var(--fs-md);font-weight:600;color:var(--tx-body);overflow-wrap:break-word}
 .pj-rg-zahl{margin-left:auto;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .pj-rg-tabelle{margin:0 0 var(--sp-3)}
 /* ③ Preiskatalog : titre, puis le champ Kunde aligné dessous, puis une colonne par fonction (la grille SOLL) */
@@ -166,7 +166,7 @@ export const PROJEKT_FORMAT_CSS = `
 
 /* ④ NACHTRAG-MODELL (04.12, cahier M3) — la carte « LV & Lose » d'un projet du modèle et ses onglets (.sec.nm) */
 .sec.nm .nm-kontext{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);font-size:var(--fs-sm);line-height:1.45;color:var(--tx-muted)}
-.sec.nm .nm-kontext>span{min-width:0;overflow-wrap:anywhere}
+.sec.nm .nm-kontext>span{min-width:0;overflow-wrap:break-word}
 .sec.nm .nm-kontext>span+span::before{content:"·";margin-right:var(--sp-3);color:var(--linie)}
 .sec.nm .nm-kontext-kunde{font-weight:600;color:var(--tinte)}
 /* onglets de la maison : soulignés, le texte entier, l'actif à l'accent */
@@ -351,7 +351,7 @@ export const PROJEKT_FORMAT_CSS = `
 .nm-karte.kf-item{gap:var(--sp-3)}
 .nm-karte-kopf{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-2);row-gap:var(--sp-1)}
 .nm-karte-kopf>.kf-chip.rot{grid-column:auto}
-.nm-karte-t{min-width:0;font-weight:600;color:var(--tinte);overflow-wrap:anywhere}
+.nm-karte-t{min-width:0;font-weight:600;color:var(--tinte);overflow-wrap:break-word}
 .nm-karte-betrag{justify-self:end;font-size:var(--fs-md);font-weight:600;color:var(--tinte)}
 .nm-karte-felder{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-3)}
 .nm-karte-felder>[data-tracker=menge-genehmigt]{flex:0 1 auto;margin:0;padding:0;border:0;box-shadow:none;background:none}
