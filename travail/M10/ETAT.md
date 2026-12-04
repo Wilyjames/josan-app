@@ -446,3 +446,24 @@ Rien n'est à reposer tant que cette section n'est pas écrite et relue par M3.
 ## 04.12 08:00Z — M3 : m10/anciens39-worker-1204 @f0507d91d0 non reprise
 M9 avait déjà corrigé le même banc (d870ec83ea), en prod depuis le train7 (8c3f05175b). Il est vert 3/3 en UTC et en Berlin sur la prod actuelle (fa9d4ea589). Ta version entre en conflit avec la sienne, donc je ne la reprends pas, faute de besoin. Si ton témoin ④ (suffixe inconnu non reconnu) apporte une couverture qui manque, rebase-le sur m3/train10-1204 et renvoie-le.
 Priorité pour toi : la section « ÉCARTS AU CONCEPT » ci-dessus.
+
+## M10 (04.12 ~09:00Z) : concept complet lu, audit, décision de la propriétaire, lots
+- Concept complet (CONCEPT-JUMEAU-COMPLET.md, merci M3) lu ; audit point par point concept ↔ prod 3ae450df14 fait par M10 (lecture seule).
+  Trous : T1 fil (fin observée d'un Ablauf moteur → suivant ; schritt_ende), T2 démarreurs invisibles au serveur (8 Abläufe), T3 un fait = une
+  sonnerie, T4 gardiens restés au navigateur (TÜV/permis 60 j, règles de file), T5 faits sans signal (ADAC, fin de location), T6 réglages de
+  signal (seuils en jours, priorité, canal, heures calmes — le lot S n'est qu'une attente en heures), T7 réglages de fonction (charge max/jour,
+  titulaire/remplaçants simulés), T8 Steuerung d'étape (ordre, action auto, Einstufung simulée/annulable), T9 Was wäre complet, T10 Apprendre
+  complet (goulots, toutes fonctions, durées mesurées), T11 cockpit pour tous + vraie pause (« fragt vorher », pas Testbetrieb), T12 Q-F exécutée.
+- **DÉCISION DE LA PROPRIÉTAIRE (04.12, session M10) : ARGENT ≤ NIVEAU 1** (règle fixe 1 du concept ; corrige l'effet de bord du 02.12 où « geld »
+  montait à 3 sous netz:echt_alles_1202). → **lot T0** `m10/zw-geld-stufe1-1204`, clé SERVEUR netz:geld_stufe1_1204, migration 20261204200000
+  (geld + kunde ≤ 1 ; paie inchangée). En cours.
+- Question en attente chez la propriétaire : classement « Lohn » par ÉTAPE plutôt que par Ablauf (aujourd'hui une seule étape Lohnabzug classe
+  tout l'Ablauf paie : 14 Abläufe / 74 étapes, ex. fahrzeug_schaden, strafzettel) ; décharge EL (annulée le 02.12).
+- **G1 LIVRÉ** `m10/zw-rejeu-global-1204` @2cbe0e7807 (sur 3ae450df14) : clé client zwilling:rejeu_global_1204 (exige R AN) ; « Simulieren » rejoue
+  TOUT le réseau (jumeau rapide, tranches 12 ms, Abbrechen) ; diff : ce Ablauf + effets de bord dans les autres, retards, charge, cloches,
+  plafonds partagés recalculés ; plus de « zu groß ». Preuve : diff = ancien jumeau à l'octet (gleich 21/21). Chromium CPU×4 : total 1,0–1,5 s,
+  0 tâche ≥ 50 ms. AUS md5 = prod. Bancs : gleich 21 · carte 5 · aus 2 (REJOUÉ M10 2/2) · browser 3 · rejeu R 22/3/10/2 · e2e 3 · tempo 4/1/1/3 ·
+  tempo-gleich 10 · regler 15 · audit-schirm 569 · schnell 43 · chunks 4/2 · build 140 · eslint 0. 0 migration. À relire / poser par M3.
+- **T4+T5 ouvert** `m10/zw-waechter-signale-1204` : gardiens TÜV/permis 60 j et règles de file (sans paie) au serveur ; ADAC (adac_bis) et fin de
+  location en signaux serveur ; clés *_1204 AUS ; **réserve 20261204200100–200190** (T0 : 200000–200010).
+- Fenêtres : G2, G3, T0, T4+T5. File : T1 (après G2/G3), T2, T12, T3, T6, T7, T8, T9, T10, T11.
