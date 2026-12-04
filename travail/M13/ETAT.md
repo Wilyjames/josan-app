@@ -154,3 +154,15 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
 - ln-format2: `8f790206f0` = 0d486d9639 (v10 break-word, 4 rgba → var(--linie)) + hotfix merge; frozen in train 17. Tip e72da033f5 = revert of c94fbd575f (same tree as 8f790206f0).
 - `m13/ln-format3-1204` @c94fbd575f: V-C2-4 (LnwBearbeiten « Zeile n » on --tx-muted). Still to do: V-C2-3 / V-C2-6. The 42501 LN-Versand upsert is in projekte, so M12.
 - Incident: the bus merge 1b3352d22b went out with the default identity. M3 says leave it.
+
+## 04–05.12 — after the hotfix
+- The round-2 Postfach REGRESSION, caught by `zuordnung-sichtbar`: Zuordnen was behind « … ». Fixed in `m13/ln-format3-1204` @933a2227ff (train 17 in place of 8f790206f0).
+- Train 17 review fixes, ln-format3 @e9d089023b:
+  - the priority and the open task are visible again, outside « Details » (⑧ measures it);
+  - `.ln-ikon` and the base `.lnp-*` rules are scoped to `:is(.ln-mgmt,.lnp)`.
+  - Train 17 is in prod at 6e93260ea5, including e9d089023b.
+- 286-file replays:
+  - 933a2227ff and e9d089023b: 3 reds, none mine (TrackerRegister, design.klassen projekte, v10 Projekte/nm).
+  - `m13/ln-format4-1204` @81d89dfe85 (from 6e93260ea5): 0 red in UTC and Berlin.
+- V-C2-6: Rechnungen `.drow .b` → --fw-text. New bench ⑩ (≤ 2 weights per card, 6 LN screens), red on 6e93260ea5.
+- V-C2-3 (DokumentAnsicht, dateien) and the LN-Versand 42501: M12, per M3. Not touched.
