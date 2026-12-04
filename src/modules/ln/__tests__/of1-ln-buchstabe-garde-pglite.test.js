@@ -1,6 +1,6 @@
 // ============================================================
 //  OF-1 « Offenbach » (M9, 03.12.2026) — la LETTRE du projet (ln_buchstabe dans state:projekte) :
-//  garde trg_18e_ln_buchstabe de 20261203004200_ln_nummer.sql (20261203000700 et sa garde 18d inchangées).
+//  garde trg_18e_ln_buchstabe de 20261203004300_ln_nummer.sql (20261203000700 et sa garde 18d inchangées).
 //  ① hors Leitung (sonder.vollzugriff) : poser / changer / vider la lettre → 42501 ; le reste du projet comme avant ;
 //  ② lettre hors forme (minuscule, deux lettres, chiffre, vide, nombre) → 22023, même pour la Leitung ;
 //  ③ lettre en double parmi les projets Büro → 23505 (archivés compris) ; un projet Standard ne compte pas ;

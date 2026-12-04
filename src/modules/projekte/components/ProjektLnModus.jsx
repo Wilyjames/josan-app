@@ -8,7 +8,7 @@
 //  NULL = le comportement d'aujourd'hui. Seule la Leitung (sonder.vollzugriff, `darf`) écrit ; le serveur le
 //  juge aussi (garde trg_18d de 20261203000700 sur state:projekte). Aucune donnée de projet n'est posée ici.
 //  M9 (03.12) OF-1, numéro de LN : pour un projet Büro seulement, la lettre `ln_buchstabe` (A–Z, unique parmi les
-//  projets Büro ; garde trg_18e de 20261203004200). Proposée et préremplie (Mühlberg/Frankfurt F, Kaiserlei K,
+//  projets Büro ; garde trg_18e de 20261203004300). Proposée et préremplie (Mühlberg/Frankfurt F, Kaiserlei K,
 //  Ledermuseum L, Marktplatz M), jamais imposée : rien n'est écrit sans « Buchstabe speichern ». L'écran appelant
 //  (ProjekteBereich) n'est pas touché : la liste des projets vient du cache PROJEKTE_QK.
 // ============================================================

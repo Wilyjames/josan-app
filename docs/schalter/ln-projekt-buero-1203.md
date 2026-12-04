@@ -2,8 +2,8 @@
 
 03.12.2026, M9, Branche `m9/offenbach-of1-1203`. Spec: bus `travail/M3/OFFENBACH-LN-MAIL-1203.md` (OF-1, Ergänzung 5).
 Standard AUS (Schlüssel fehlt). Der Client liest ihn (`schalterAn`); die Migration 20261203000700 liest ihn NICHT
-(nur ihr Inverse, 55000). Seit 20261203004200 (LN-Nummer) liest ihn auch der Server (`ln_nummer_an()`) — darum
-EINE Zeile in `ETAT-CIBLE.json` (Migration 20261203004200).
+(nur ihr Inverse, 55000). Seit 20261203004300 (LN-Nummer) liest ihn auch der Server (`ln_nummer_an()`) — darum
+EINE Zeile in `ETAT-CIBLE.json` (Migration 20261203004300).
 
 ## Was diese Scheibe liefert (rein, kein Bildschirm, kein Server)
 - `src/modules/ln/projektBuero.js`: `lnProjektBueroAn` / `lnProjektBueroSetzen` (Bank); `istBueroProjekt`
@@ -50,7 +50,7 @@ Alle Funktionen antworten wie heute: kein Projekt gezielt, Freigabe frei. `INFRA
 ## Scheibe LN-Nummer (Branche `m9/offenbach-of1-db-1203`)
 Nummer `<Buchstabe>-<JJJJ>-<NNNN>`, z. B. `F-2026-0001`. Zähler je Projekt und Jahr, bei der LN-Vorbereitung
 gezogen, nie wiederverwendet, ohne Doppel bei Gleichzeitigkeit; neues Jahr → wieder `0001`.
-- Migration `supabase/migrations/20261203004200_ln_nummer.sql` (20261203000700 unverändert):
+- Migration `supabase/migrations/20261203004300_ln_nummer.sql` (20261203000700 unverändert):
   - Tabelle `public.ln_nummer_zaehler (projekt_key text, jahr int, n int)`, PK `(projekt_key, jahr)`; RLS an,
     keine Policy; `revoke all` public/anon/authenticated, `grant select` service_role (Muster `nummern_zaehler`).
   - `public.ln_nummer_ziehen(p_projekt_key text, p_jahr integer) returns integer` — SECURITY DEFINER,
@@ -63,7 +63,7 @@ gezogen, nie wiederverwendet, ohne Doppel bei Gleichzeitigkeit; neues Jahr → w
     `search_path = ''`, Probe angeglichen): ohne `sonder.vollzugriff` setzen/ändern/leeren → 42501; nicht genau
     EIN Großbuchstabe A–Z → 22023; derselbe Buchstabe bei zwei Büro-Projekten (archivierte mitgezählt: ihre
     Nummern gibt es) → 23505 (nur ein NEUES Doppel). Liest den Schlüssel nicht (schützt auch unter AUS).
-  - Inverse `supabase/rollback/20261203004200_ln_nummer_inverse.sql` (nie automatisch; 55000 solange der
+  - Inverse `supabase/rollback/20261203004300_ln_nummer_inverse.sql` (nie automatisch; 55000 solange der
     Schlüssel `an` ist; entfernt Garde und Funktionen; die Zählertabelle BLEIBT — eine Nummer kommt nie wieder).
 - Rein: `src/modules/ln/lnNummer.js` — `lnNummerFormat(b, jahr, n)` → `F-2026-0001`; `lnNummerParse(s)`;
   `buchstabeVorschlag(projekt)` (Mühlberg/Frankfurt F, Kaiserlei K, Ledermuseum L, Marktplatz M; titel/name/ort/

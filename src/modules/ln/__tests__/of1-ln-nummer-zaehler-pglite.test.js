@@ -1,5 +1,5 @@
 // ============================================================
-//  OF-1 « Offenbach » (M9, 03.12.2026) — le NUMÉRO de LN : 20261203004200_ln_nummer.sql, côté compteur.
+//  OF-1 « Offenbach » (M9, 03.12.2026) — le NUMÉRO de LN : 20261203004300_ln_nummer.sql, côté compteur.
 //  ① ln_nummer_ziehen : compteur par projet ET par année (1, 2, 3 … ; un autre projet repart à 1) ;
 //  ② deux tirages concurrents → deux numéros distincts (aucun doublon, aucun trou) ;
 //  ③ l'année change → le compteur repart à 0001 ; l'ancienne année continue où elle était ;
@@ -14,8 +14,8 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, DROLES, KONTEN } from "../../../__tests__/droits-fuites/_basis.js";
 import { lnNummerFormat } from "../lnNummer.js";
 
-const MIG = "20261203004200_ln_nummer.sql";
-const INVERSE = path.join(process.cwd(), "supabase/rollback/20261203004200_ln_nummer_inverse.sql");
+const MIG = "20261203004300_ln_nummer.sql";
+const INVERSE = path.join(process.cwd(), "supabase/rollback/20261203004300_ln_nummer_inverse.sql");
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 async function probe(fn) { await db.exec("begin"); try { return await fn(); } finally { await db.exec("rollback"); } }
