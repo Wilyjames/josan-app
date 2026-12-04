@@ -2559,6 +2559,44 @@
       "koerper:netz_motor_stufe(p_aktion text, p_ablauf text, p_nr integer, p_signal text, p_simulation boolean)",
       "koerper:netz_zwilling_verlauf(p_tage integer)"
     ],
+    "20261204200300": [
+      "funktion:netz_paie_schritt_an()",
+      "funktion:netz_paie_schritt_klasse(p_ablauf text, p_nr integer, p_signal text)",
+      "funktion:netz_paie_schritt_klassen()",
+      "funktion:netz_paie_schritt_lohn(p_ablauf text, p_nr integer, p_signal text, p_schritte jsonb)",
+      "funktion:netz_paie_schritt_tx()",
+      "funktion:netz_paie_schritt_wort(p_nr integer, p_signal text, p_schritte jsonb)",
+      "koerper:netz_paie_schritt_an()",
+      "koerper:netz_paie_schritt_klasse(p_ablauf text, p_nr integer, p_signal text)",
+      "koerper:netz_paie_schritt_klassen()",
+      "koerper:netz_paie_schritt_lohn(p_ablauf text, p_nr integer, p_signal text, p_schritte jsonb)",
+      "koerper:netz_paie_schritt_tx()",
+      "koerper:netz_paie_schritt_wort(p_nr integer, p_signal text, p_schritte jsonb)"
+    ],
+    "20261204200310": [
+      "funktion:netz_kunde_stufe3_an()",
+      "funktion:netz_kunde_stufe3_geld(p_ablauf text, p_nr integer, p_signal text, p_schutz text)",
+      "funktion:netz_kunde_stufe3_geldwort(p_text text)",
+      "funktion:netz_kunde_stufe3_tx()",
+      "koerper:netz_kunde_stufe3_an()",
+      "koerper:netz_kunde_stufe3_geld(p_ablauf text, p_nr integer, p_signal text, p_schutz text)",
+      "koerper:netz_kunde_stufe3_geldwort(p_text text)",
+      "koerper:netz_kunde_stufe3_tx()"
+    ],
+    "20261204200320": [
+      "funktion:netz_stufe3_grund(p_art text, p_element text)",
+      "funktion:netz_stufe3_vorschlag()",
+      "funktion:netz_stufe3_vorschlag_an()",
+      "funktion:netz_stufe3_vorschlag_plan()",
+      "funktion:netz_stufe3_vorschlag_uebernehmen(p_stand text, p_grund text, p_version integer, p_simulation uuid)",
+      "funktion:netz_stufe3_vorschlag_zuruecksetzen(p_grund text, p_version integer)",
+      "koerper:netz_stufe3_grund(p_art text, p_element text)",
+      "koerper:netz_stufe3_vorschlag()",
+      "koerper:netz_stufe3_vorschlag_an()",
+      "koerper:netz_stufe3_vorschlag_plan()",
+      "koerper:netz_stufe3_vorschlag_uebernehmen(p_stand text, p_grund text, p_version integer, p_simulation uuid)",
+      "koerper:netz_stufe3_vorschlag_zuruecksetzen(p_grund text, p_version integer)"
+    ],
     "20261203004200": [
       "funktion:app_state_nachtrag_motiv_server()",
       "funktion:nachtrag_motiv_server_an()",
