@@ -334,7 +334,14 @@ Deno.serve(async (req: Request) => {
   const b: Obj = body && typeof body === "object" && !Array.isArray(body) ? body : {};
   const aktion = String(b.aktion || "");
   try {
-    const dienst = gleich(req.headers.get("authorization") || "", `Bearer ${key}`);
+    const kopf = req.headers.get("authorization") || "";
+    let dienst = gleich(kopf, `Bearer ${key}`);
+    // 04.12 (M3) : le tic peut aussi prouver par l'aléa né dans la base (Vault ln_mail_schluessel), vérifié PAR la base ;
+    // seulement pour « faellig », jamais journalisé, jamais rendu
+    if (!dienst && aktion === "faellig" && /^Bearer [A-Za-z0-9_-]{32,200}$/.test(kopf)) {
+      const ok = await sb.rpc("ln_mail_dienst_ok", { p_schluessel: kopf.slice(7) });
+      dienst = !ok.error && ok.data === true;
+    }
     let uid: string | null = null; let ich: string | null = null;
     if (!dienst) {
       const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();

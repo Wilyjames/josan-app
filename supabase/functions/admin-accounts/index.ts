@@ -1202,7 +1202,10 @@ async function einladungOderSupabase(admin: any, typ: "invite" | "recovery", art
     an = (cfg?.value as Record<string, unknown> | null)?.["auth:einladung_ms_1203"] === "an";
   } catch { an = false; }
   if (!an) return await heute();
-  const { einladungOderHeute } = await import("../_shared/einladungMs.js");
+  // module absent du paquet déployé : rien n'est encore parti → l'appel d'hier (code seul au journal)
+  let einladungOderHeute;
+  try { ({ einladungOderHeute } = await import("../_shared/einladungMs.js")); }
+  catch { console.error("admin-accounts: ms-versand", "modul_fehlt"); return await heute(); }
   const r = await einladungOderHeute({ admin, env: msEnv(), typ, art, email, redirectTo, heute, fetchFn: fetch,
     protokoll: (code: string) => console.error("admin-accounts: ms-versand", code),   // code Graph assaini seulement
     // revue M3 F1 : le compte existait-il avant generateLink(invite) ? (sinon, échec Graph → retiré, aucun orphelin)

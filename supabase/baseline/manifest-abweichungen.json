@@ -2806,6 +2806,10 @@
       "constraint:ln_mail_einstellungen.ln_mail_einstellungen_einladung_absender",
       "spalte:ln_mail_einstellungen.einladung_absender",
       "spaltenrecht:ln_mail_einstellungen.einladung_absender authenticated"
+    ],
+    "20261204001200": [
+      "funktion:ln_mail_dienst_ok(p_schluessel text)",
+      "koerper:ln_mail_dienst_ok(p_schluessel text)"
     ]
   },
   "jamais": {
