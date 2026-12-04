@@ -744,7 +744,7 @@ export function anteilDerRechnung(r,baustelle){
  *  toutes les créances. `sortiere(zeilen)` : l'ordre de l'écran, refait. */
 export function margeRechnungAnwenden(res,geld,{an=false,imZeitraum=null,sortiere=null}={}){
   if(!an||!res||!Array.isArray(res.zeilen))return res;
-  const tagVon=(f)=>String((f&&(f.datum||f.von))||"").slice(0,10);
+  const tagVon=(f)=>{const roh=f&&(f.datum||f.von),t=roh?tagStart(roh):null;return t?isoDay(t):"";};   // M10-B2 (04.12) : jour LOCAL d'un horodatage d'import, pas ses 10 caractères
   const ford=((geld&&geld.forderungen)||[]).filter(Boolean)
     .filter((f)=>{if(typeof imZeitraum!=="function")return true;const t=tagVon(f);return !!t&&imZeitraum(t);});
   const offenCtVon=(b)=>ford.reduce((s,f)=>s+(f.offen==null||f.offen===""?0:margeCt(+f.offen*anteilDerRechnung(f,b))),0);
