@@ -48,7 +48,7 @@ export default function SignalReglerTeil({ repo = reglerRepository, start = null
     setAuf(true);
     if (antwort !== undefined || laeuft) return;
     setLaeuft(true);
-    let l = null;
+    let l;   // M10-A16b : eslint no-useless-assignment (null réassigné dans try comme dans catch) — comportement inchangé
     try { [, l] = await Promise.all([lesen(), repo.lage()]); } catch { l = null; }
     setLage(l && !istFehler(l) && typeof l === "object" ? l : null);
     setLaeuft(false);

@@ -70,7 +70,7 @@ describe("① repliée, ouverte", () => {
     expect(r.text(attr(r, "data-regler-wirkung")[0])).toBe(T.wirkung);
     // refermer puis rouvrir : aucune relecture
     geste(r, "oeffnen").props.onClick(); let r2 = await m.neu();
-    geste(r2, "oeffnen").props.onClick(); r2 = await m.neu();
+    geste(r2, "oeffnen").props.onClick(); await m.neu();   // M10-A16b : eslint (la valeur rendue n'était pas relue)
     expect(rufe(p)).toBe(2);
   });
 });
