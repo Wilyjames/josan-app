@@ -2692,6 +2692,26 @@
    "fiche": "docs/schalter/material-bestand-niedrig-server-1204.md",
    "migration": "20261204200140_material_bestand_niedrig_server.sql",
    "bemerkung": "04.12 (M10, lot T4b) : AUS = material_bestand_ticken {lauf: aus} ; MaterialWaechter émet et retire « Mindestbestand unterschritten » comme hier. AN (et waechter_uhr.aktiv) = le job horaire material-bestand mène cette famille (mêmes ids que le navigateur, porteur du jour de material_logistik sinon dispo:material, retrait sans DELETE, garde 1064) et MaterialWaechter ne l'émet ni ne la retire plus ; fait Netz material:bestand_niedrig (20261204200150) → S102 → Ablauf materialbestellung (niveau 1)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:cockpit_alle_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-cockpit-alle-1204.md",
+   "migration": "20261204201100_netz_cockpit_teil.sql",
+   "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_cockpit_teil() 55000 avant toute lecture, Mein Tagesbericht d'hier à l'octet. AN = le cockpit en lecture pour l'Einsatzleitung (partie planning) et chaque Abteilung (sa part), filtré au serveur par netz_leitstand et les juges Q-V ; aucun geste. Inverse : refuse 55000 sous la clé, retire les 2 fonctions."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:pause_fragt_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-pause-fragt-1204.md",
+   "migration": "20261204201110_netz_pause_fragt.sql",
+   "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_pause_fragt_status/_setzen/_fortsetzen 55000 avant toute lecture, rien écrit, Cockpit d'hier à l'octet. AN = Leitung : ⏸ plafond stufe_max à 1 (fragt vorher, réseau en réel, un Ja est exécuté), ▶ plafond d'avant la pause à l'identique ; versions de la Steuerung. Inverse : refuse 55000 sous la clé ou pause en cours, retire les 5 fonctions, garde le journal."
   }
  ]
 }
