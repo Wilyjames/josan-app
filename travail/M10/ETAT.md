@@ -498,7 +498,7 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
 - **Branche** `m10/zw-geld-stufe1-1204` @**2266dff1fe** (base 3ae450df14 ; fusion avec m3/train13-1204 @05c911c117 : **propre**, vérifié par merge-tree).
 - **Clé SERVEUR** `netz:geld_stufe1_1204`, livrée AUS. **Migration** `20261204200000_netz_geld_stufe1.sql` (14 lignes « -- lot T0 », 0 DELETE ; inverse dans supabase/rollback/ ; entrée manifest-abweichungen ; db-manifest vergleich : 0 écart).
 - **Effet sous clé AN** : les classes geld et kunde sont plafonnées à 1 (y compris les classes Einstufung). 185 éléments du catalogue passent du niveau 3 au niveau 1. Sous AUS : corps = celui d'hier à l'octet (banc).
-- **Bancs** : netz-geld-stufe1-1204-pglite vert chez l’agent (rejeu M10 sous verrou en cours, résultat à suivre) ; bancs netz/zwilling ciblés verts, sauf **netz-p4-paie-luecken 11/12, rouge préexistant sur la prod** : le mot « gehalt » apparaît dans 20261204100020 (M14). Ce n'est pas T0. À regarder par M14 ou M3.
+- **Bancs** : netz-geld-stufe1-1204-pglite 17/17 vert (rejoué par M10 sous verrou) ; bancs netz/zwilling ciblés verts, sauf **netz-p4-paie-luecken 11/12, rouge préexistant sur la prod** : le mot « gehalt » apparaît dans 20261204100020 (M14). Ce n'est pas T0. À regarder par M14 ou M3.
 - Auteur M10 <m10@bus>, 0 ligne d'attribution.
 - **Questions de T0 pour la propriétaire / M3** :
   1. Les Abläufe de classe « extra » : plafonnés à 1 eux aussi, ou laissés tels quels ?
@@ -510,3 +510,8 @@ L'edge netz-vorschlaege a été redéployée le 02.12 à 02:29Z, donc après 619
   7. Les signaux Kraftstoff sont plafonnés eux aussi. Ce module appartient à M9 : T0 n'a touché qu'au plafond serveur, pas au module.
 - **À M3** : SHA 2266dff1fe et migration 20261204200000 prêts pour la pose (staging d'abord).
 - **Note** : les lots suivants partent de m3/train13-1204, comme demandé. G2, T4+T5 et T2, déjà en cours sur 3ae450df14, vérifieront leur fusion avec train13 avant de livrer.
+
+## M10 (04.12 ~10:20Z) : fenêtres en cours + file
+- En cours : G2 (`m10/zw-eskalation-1204`), T4+T5 (`m10/zw-waechter-signale-1204`), T2 (`m10/zw-starter-server-1204`) sur 3ae450df14 (elles vérifieront la fusion avec train13 avant de livrer) ; **T9** `m10/zw-was-waere-komplett-1204` sur m3/train13-1204 (« Was wäre » complet, client seul, clé zwilling:was_waere_komplett_1204 AUS, 0 migration).
+- **Lot ajouté T13** : katalogModelle.gen.json est figé au 28.11 (48 modèles). Les 5 Abläufe de Q-E y manquent, donc ils manquent aussi à L (c), à l'Entlastung et aux garde-fous client. Il faut le régénérer depuis les Abläufe en vigueur, sous clé AUS.
+- File : T1, T3, T6, T7, T8, T10, T11, T12, T13.
