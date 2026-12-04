@@ -698,6 +698,8 @@ const _projekteRepositoryRoh = {
       const mgFrueh = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null; const betragGen = mgFrueh ? Math.round(mgFrueh.reduce((s, p) => s + (+(p && p.preis) || 0) * (+(p && p.mengeGenehmigt) || 0) * 100, 0) + 1e-7) / 100 : null;   // M10-B3 (04.12, décision de la propriétaire) : accord partiel — le montant ACCORDÉ fait foi
       const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: betragGen != null ? betragGen : alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif (M10-B3 : sur le montant accordé)
       if (fehler) throw new Error(fehler);
+      if (alt === "abgelehnt" && clean(alle[i].ref)) { const zwilling = alle.find((x) => x && x.id !== id && x.projektId === alle[i].projektId && clean(x.ref) === clean(alle[i].ref) && !["abgelehnt", "storniert"].includes(x.status));   // M10-B3 (04.12, décision de la propriétaire) : une cause, un Nachtrag vivant — rouvrir un refus dont la cause a été re-réclamée donnait deux Erlöse pour une Schicht
+        if (zwilling) throw new Error(`Diese Ursache steht schon in Nachtrag ${zwilling.nr || zwilling.id} — erst diesen stornieren oder ablehnen`); }
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
       // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
       if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = mgFrueh;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
