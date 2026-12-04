@@ -9,6 +9,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { NeuInTeamKarte } from "../MaHeute.jsx";
 import { neuZeit, neuAvatar } from "../neuInTeamAnzeige.js";
+// « neu » se dit au jour LOCAL de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const jetzt = new Date("2026-11-09T05:40:00Z");   // Mo. 06:40 Berlin
 const eintraege = [
