@@ -145,7 +145,7 @@ describe("② AN : la tête et les zones", () => {
     // « Fehlende anmahnen » : un bouton d'en-tête de la section Fehlend, le geste d'hier
     let geklickt = 0;
     const f = renderToStaticMarkup(createElement(LnStrukturSicht, { seg: "fehlend", wocheTag: TAG, karte: () => null, boxKarte: () => null, onAnmahnen: () => { geklickt += 1; } }));
-    expect(f).toMatch(/<span class="sec-act"><button type="button" class="btn-dark no-print" data-anker="ln\.kopf-anmahnen">⏰ Fehlende anmahnen<\/button>/);
+    expect(f).toMatch(/<span class="sec-act"><button type="button" class="btn-dark no-print" data-anker="ln\.kopf-anmahnen"><svg class="ln-ikon"[^>]*>[\s\S]*?<\/svg>Fehlende anmahnen<\/button>/);   // M13 (04.12) format LN, règle 9 du cahier M3 : l'icône du module à la place de l'emoji ⏰ ; même bouton, même ancre, même place
     expect(geklickt).toBe(0);
     expect(lies(VUE)).toContain("onAnmahnen={() => mgmt.anmahnen()}");
   });
@@ -214,10 +214,13 @@ describe("③ aucun geste perdu, droits identiques — carte par carte, profil p
     const zeile = v.slice(0, v.indexOf('class="rowbtns no-print ln-struktur-weiter"'));
     expect(zeile).toContain("lnb-box-akzeptieren");
     const sichtbar = v.slice(v.indexOf('class="rowbtns no-print ln-struktur-weiter"'), v.indexOf('data-anker="ln.struktur.zuordnen"'));
-    expect(knoepfe(sichtbar)).toEqual(["📨 LN anfordern", "🗂 LN selbst hochladen"]);
+    expect(knoepfe(sichtbar)).toEqual(["LN anfordern", "LN selbst hochladen"]);   // M13 (04.12) format LN, règle 9 : les emoji 📨 🗂 deviennent les icônes du module (une par bouton, ci-dessous) ; mêmes libellés, même ordre
+    expect((sichtbar.match(/<svg class="ln-ikon"/g) || []).length).toBe(2);
     const zu = v.slice(v.indexOf('data-anker="ln.struktur.zuordnen"'), v.indexOf('data-anker="ln.struktur.vorschlag-info"'));
-    expect(zu).not.toMatch(/<details[^>]*open/);
-    expect(knoepfe(zu)).toEqual(["🗓 Manuell zuordnen", "🗓 Zeitraum auf alle Baustellen", "🔑 Nach A-Nummer", "🗄 Aus Datencenter zuordnen"]);
+    expect(zu.replace(/<details class="ln-struktur-info-zu" $/, "")).not.toMatch(/<details|<summary/);   // M13 HOTFIX (04.12, « où est le zuordnung des LN ? », plan validé par M3 16:48Z) : plus de repli du tout — les gestes de Zuordnung sont visibles dans la carte (avant : « pas ouvert par défaut »)
+    expect(zu).toMatch(/^data-anker="ln\.struktur\.zuordnen"><span class="ln-struktur-zu-t">Zuordnen:<\/span>/);
+    expect(knoepfe(zu)).toEqual(["Manuell zuordnen", "Zeitraum auf alle Baustellen", "Nach A-Nummer", "Aus Datencenter zuordnen"]);   // M13 (04.12) format LN, règle 9 : 🗓 🗓 🔑 🗄 → icônes du module ; mêmes libellés, même ordre
+    expect((zu.match(/<svg class="ln-ikon"/g) || []).length).toBe(4);
     // l'ordre d'hier, sans les visibles
     const hier = knoepfe(alt.slice(alt.indexOf("Vorschlag Leistungszeitraum"))).filter((x) => /Manuell|alle Baustellen|A-Nummer|Datencenter/.test(x));
     expect(hier.slice(0, 4)).toEqual(knoepfe(zu));

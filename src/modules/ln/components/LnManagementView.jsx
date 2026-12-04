@@ -12,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { lesbarAufHell } from "../../../lib/farbeLesbar.js";
+import LnIkon from "./LnIkon.jsx";   // M13 format LN 04.12, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : lesbarAufHell n'est plus importé — la puce « Quelle » prend ses couleurs des jetons (lnModul.js, .wchip.ln-quelle)
 import { useEffect, useMemo, useRef, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { lnSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L2 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -99,8 +99,8 @@ const Kpi = KpiKachel;
 function QuelleChip({ quelle }) {
   if (!quelle) return null;
   const m = quelleMeta(quelle);
-  return <span className="wchip" style={{ background: C.primPale, color: lesbarAufHell(C.primDeep) }}
-    title={tt(m.hinweis || "Herkunft des Leistungsnachweises")} data-anker="lnb-quelle" data-quelle={quelle}>{tt("Quelle")}: {m.ic} {tt(m.label)}{m.zusatz ? <> · {tt(m.zusatz)}</> : null}</span>;   // P75 · QCM D6 : « Digital » mit klarem Hinweis (m.hinweis/zusatz n'existent que sous AN ln:digital_hinweis)
+  return <span className="wchip ln-quelle"
+    title={tt(m.hinweis || "Herkunft des Leistungsnachweises")} data-anker="lnb-quelle" data-quelle={quelle}>{tt("Quelle")}: {tt(m.label)}{m.zusatz ? <> · {tt(m.zusatz)}</> : null}</span>;   // P75 · QCM D6 : « Digital » mit klarem Hinweis (m.hinweis/zusatz n'existent que sous AN ln:digital_hinweis)
 }
 function ContactActions({ tel, mail }) {
   if (!tel && !mail) return null;
@@ -710,7 +710,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}
       {seg === "postfach" &&
-        <Sec n="266" t="LEISTUNGSNACHWEIS-POSTFACH" anker="ln.postfach"
+        <Sec n="📥" t="Leistungsnachweis-Postfach" anker="ln.postfach"
           sub="Alle Leistungsnachweise an einem Ort, digital wie auf Papier: empfangen, öffnen, zuordnen und verfolgen — pro Tag, pro Woche, pro Monat oder pro Jahr. Dieselbe Ablage liest das Baustellen-Postfach: was hier zugeordnet wird, ist dort zugeordnet.">
           <LnPostfach
             data={data} week={week} stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
@@ -1098,11 +1098,11 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
 
   const PickPanel = (b) => (pickFor !== b.belegId ? null :
     <div className="ln-panel">
-      <div className="ln-panel-t">🛠 {tt("Tankbeleg zuordnen")}</div>
+      <div className="ln-panel-t"><LnIkon name="baustelle" />{tt("Tankbeleg zuordnen")}</div>
       <div className="rowbtns no-print" style={{ marginBottom: 6 }}>
-        <button className={"btn-mini" + (modus === "manuell" ? " green" : "")} onClick={() => setModus("manuell")}>🛠 {tt("Ein Kasten")}</button>
-        <button className={"btn-mini" + (modus === "zeitraum" ? " green" : "")} onClick={() => setModus("zeitraum")}>🗓 {tt("Leistungszeitraum")}</button>
-        <button className={"btn-mini" + (modus === "anr" ? " green" : "")} onClick={() => setModus("anr")}>🔑 {tt("Nach A-Nummer")}</button>
+        <button className={"btn-mini" + (modus === "manuell" ? " green" : "")} onClick={() => setModus("manuell")}><LnIkon name="baustelle" />{tt("Ein Kasten")}</button>
+        <button className={"btn-mini" + (modus === "zeitraum" ? " green" : "")} onClick={() => setModus("zeitraum")}><LnIkon name="kalender" />{tt("Leistungszeitraum")}</button>
+        <button className={"btn-mini" + (modus === "anr" ? " green" : "")} onClick={() => setModus("anr")}><LnIkon name="schluessel" />{tt("Nach A-Nummer")}</button>
       </div>
 
       {modus === "manuell" && (kaesten.length
@@ -1123,7 +1123,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({zeitraumCovered.length}):</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {zeitraumCovered.length
-            ? zeitraumCovered.map((c) => <span key={c.key} className="wchip blue">🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+            ? zeitraumCovered.map((c) => <span key={c.key} className="wchip blue">{c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
             : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
         </div>
       </>}
@@ -1132,7 +1132,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         {anrListe.length
           ? <JosanWahl className="inp" value={tbAnr} onChange={(ev) => setTbAnr(ev.target.value)}>
               <option value="">{tt("— A-Nummer wählen —")}</option>
-              {anrListe.map((a) => <option key={a.anr} value={a.anr}>{`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
+              {anrListe.map((a) => <option key={a.anr} value={a.anr}>{`${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
             </JosanWahl>
           : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
         <label className="fns" style={{ display: "block", margin: "6px 0" }}>
@@ -1151,7 +1151,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({anrCovered.length}):</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {anrCovered.length
-            ? anrCovered.map((c) => <span key={c.key} className="wchip blue">🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+            ? anrCovered.map((c) => <span key={c.key} className="wchip blue">{c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
             : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
         </div>
       </>}
@@ -1167,26 +1167,26 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
   const Row = (b) => (
     <div className="ln-card" key={b.belegId}>
       <div className="ln-card-h">
-        <b className="ln-card-t">⛽ {b.maName}</b>
+        <b className="ln-card-t"><LnIkon name="tank" />{b.maName}</b>
         <span className="wchip blue">{tt("Beleg")} {eur(b.belegBetrag)}</span>
         <span className="grow" />
         {b.zugeordnet
           ? (b.ziele && b.ziele.length > 1
-              ? <span className="wchip green">🛠 {b.ziele.length} {tt("Kästen")}{b.modus === "anr" && b.anr ? ` · A-Nr. ${b.anr}` : ""}</span>
-              : <span className="wchip green">🛠 {b.baustelle}</span>)
+              ? <span className="wchip green">{b.ziele.length} {tt("Kästen")}{b.modus === "anr" && b.anr ? ` · A-Nr. ${b.anr}` : ""}</span>
+              : <span className="wchip green">{b.baustelle}</span>)
           : <span className="wchip amber">{tt("ohne Kasten")}</span>}
       </div>
       {b.fahrt && <div className="ln-card-g">{b.fahrt}</div>}
       {b.zugeordnet && b.ziele && b.ziele.length > 1 &&
         <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {b.ziele.map((z) => <span key={z.baustelleKey} className="wchip blue">🛠 {z.baustelle}</span>)}
+          {b.ziele.map((z) => <span key={z.baustelleKey} className="wchip blue">{z.baustelle}</span>)}
         </div>}
-      {b.zugeordnet && b.note && <div className="ln-card-z">📝 „{b.note}“</div>}
+      {b.zugeordnet && b.note && <div className="ln-card-z">„{b.note}“</div>}
       <div className="ln-card-actions no-print" data-anker="ln.ln-management.tankbeleg-karte" data-ln-management-key={b.belegId}>
-        <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : "🛠 " + tt("Baustellenkasten zuordnen")}</button>
+        <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : <><LnIkon name="baustelle" />{tt("Baustellenkasten zuordnen")}</>}</button>
         {b.zugeordnet && <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben" data-ln-management-key={b.belegId}>✕ {tt("Zuordnung aufheben")}</button>}
-        <button className="linkbtn" onClick={() => oeffnen(b)}>👁 {tt("öffnen")}</button>
-        <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("Datei löschen")}</button>
+        <button className="linkbtn" onClick={() => oeffnen(b)}><LnIkon name="auge" />{tt("öffnen")}</button>
+        <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}><LnIkon name="loeschen" />{tt("Datei löschen")}</button>
       </div>
       {PickPanel(b)}
     </div>);
@@ -1204,7 +1204,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         {offen.length
           ? offen.map((b) => Row(b))
           : <div className="okrow">✓ <span>{tt("Alle Tankbelege sind einem Baustellenkasten zugeordnet.")}</span></div>}
-        {lnStrukturAn() && vorschlaegeOffen.map((b) => (<div key={b.belegId} className="drow" data-anker="ln.struktur.tankbeleg-vorschlag" data-ln-management-key={b.belegId}><span className="b w150">⛽ {b.maName}</span><span>{eur(b.belegBetrag)}</span><span className="grow fns">🛠 {kastenTitel(b.baustelleKey) || b.baustelle || ""}</span><span className="wchip amber">⏳ {tt("Vorschlag — noch nicht freigegeben")}</span><button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>{darfFreigeben && <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}{darfFreigeben && <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">✕ {tt("verwerfen")}</button>}{PickPanel(b)}</div>))}
+        {lnStrukturAn() && vorschlaegeOffen.map((b) => (<div key={b.belegId} className="drow" data-anker="ln.struktur.tankbeleg-vorschlag" data-ln-management-key={b.belegId}><span className="b w150"><LnIkon name="tank" />{b.maName}</span><span>{eur(b.belegBetrag)}</span><span className="grow fns"><LnIkon name="baustelle" />{kastenTitel(b.baustelleKey) || b.baustelle || ""}</span><span className="wchip amber">{tt("Vorschlag — noch nicht freigegeben")}</span><button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>{darfFreigeben && <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}{darfFreigeben && <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">✕ {tt("verwerfen")}</button>}{PickPanel(b)}</div>))}
       </Sec>
 
       {proKasten.length > 0 &&
@@ -1213,15 +1213,15 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
           {proKasten.map((g) => (
             <div key={g.key} className="ln-card">
               <div className="ln-card-h">
-                <b className="ln-card-t">🛠 {g.baustelle}</b>
+                <b className="ln-card-t"><LnIkon name="baustelle" />{g.baustelle}</b>
                 <span className="grow" />
                 <span className="wchip green">{g.belege.length} {tt("Tankbelege")}</span>
               </div>
               {g.belege.map((b) => (
                 <div key={b.belegId} className="drow" data-ln-management-key={b.belegId}>
-                  <span className="b w150">⛽ {b.maName}</span>
+                  <span className="b w150"><LnIkon name="tank" />{b.maName}</span>
                   <span>{eur(b.belegBetrag)}</span>
-                  <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : b.fahrt || ""}</span>
+                  <span className="grow fns">{b.note ? "„" + b.note + "“" : b.fahrt || ""}</span>
                   {/* 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung),
                       fiche d'Abbildung `lnb-tankbeleg` : une proposition
                       MACHINE (b.vorschlagOffen, management.js) se lisait
@@ -1230,9 +1230,9 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                       encore (Wortlaut 25.07, §34). Les deux portes existaient
                       (managementRepository.js), rien ne les appelait. */}
                   {b.vorschlagOffen &&
-                    <span className="wchip amber">⏳ {tt("Vorschlag — noch nicht freigegeben")}</span>}
+                    <span className="wchip amber">{tt("Vorschlag — noch nicht freigegeben")}</span>}
                   <button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>
-                  <button className="linkbtn" onClick={() => oeffnen(b)}>👁 {tt("öffnen")}</button>
+                  <button className="linkbtn" onClick={() => oeffnen(b)}><LnIkon name="auge" />{tt("öffnen")}</button>
                   {b.vorschlagOffen && darfFreigeben &&
                     <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}
                   {b.vorschlagOffen && darfFreigeben &&

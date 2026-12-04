@@ -5,40 +5,65 @@
 //  Écriture : Leitung (chefin, master) — jugée aussi par la RLS ; lecture : sonder.ln_mail_senden (lnb …).
 //  Rien ne part d'ici sans la fonction de bord, qui ne prend QUE des LN freigegeben (règle d'or au serveur).
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { versandTextAn, versandTextFeld, versandSpurAn, versandSpur } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
 import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
+import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const BEISPIEL = { Baustelle: "Bf Beispiel", "A-Nummer": "G000000000", Projekt: "Beispielprojekt", Zeitraum: "07.12.2026 – 13.12.2026", KW: 50, Firma: "Josan GmbH" };
+// hotfix 04.12 (M3, cahier DESIGN-PROJEKTE-LN-1204) : une carte .sec comme les autres, onglets du design system (.pa2-reiter),
+// champs de largeur normale, boutons de la famille (primaire / secondaire), aides en .tb-hinweis ; jetons seulement.
 const CSS = `
-.lnv{display:flex;flex-direction:column;gap:12px;min-width:0}
-.lnv .seg2{flex-wrap:wrap;max-width:100%}
-.lnv .seg2 button{min-height:44px}
-.lnv-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.lnv-kopf select{max-width:100%}
-.lnv-zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--tinte,#0a1b2e) 10%,transparent);min-width:0}
-.lnv-zeile>.lnv-haupt{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
-.lnv-chip{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;font-size:var(--fs-xs,12px);font-weight:700;border:1px solid currentColor}
-.lnv-ok{color:#1f7a3a}.lnv-warn{color:#a15c00}.lnv-err{color:#b3261e}.lnv-neutral{color:var(--tx-muted,#5b6b7b)}
-.lnv button,.lnv select,.lnv input:not([type=checkbox]){min-height:44px}
-.lnv label.lnv-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.lnv label.lnv-check input{width:22px;height:22px}
-.lnv-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.lnv-vars{display:flex;flex-wrap:wrap;gap:6px}
-.lnv-vorschau{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-sm,14px);border:1px dashed color-mix(in srgb,var(--tinte,#0a1b2e) 25%,transparent);border-radius:10px;padding:10px 12px}
-.lnv-fehler{color:#b3261e;font-size:var(--fs-sm,14px)}
-@media (prefers-color-scheme: dark){.lnv-ok{color:#6fd08c}.lnv-warn{color:#f2b65a}.lnv-err{color:#ff8a80}.lnv-fehler{color:#ff8a80}}
+.lnv-b{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.lnv-feld{display:flex;flex-direction:column;gap:var(--sp-1);width:100%;max-width:340px;min-width:0;font-size:var(--fs-xxs);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
+.lnv-feld>.inp,.lnv-feld>.josan-wahl,.lnv-feld>input,.lnv-feld>textarea{width:100%;box-sizing:border-box;text-transform:none;letter-spacing:normal}
+.lnv-feld-breit{max-width:720px}
+.lnv-reiter{margin:0}
+.lnv-reiter>.pa2-reit{font-size:var(--fs-md);font-weight:var(--fw-text)}
+.lnv-teil{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lnv-liste{display:flex;flex-direction:column;min-width:0;border-top:1px solid var(--linie-weich)}
+.lnv-zeile{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich);min-width:0}
+.lnv-haupt{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere;font-size:var(--fs-md);color:var(--tinte)}
+.lnv-haupt>small,.lnv-meta{font-size:var(--t-klein);color:var(--tx-muted)}
+.lnv-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.lnv-chip{display:inline-flex;align-items:center;min-height:26px;padding:0 var(--sp-2);border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-text);border:1px solid currentColor;white-space:nowrap}
+.lnv-ok{color:var(--st-ok,#1f7a3a)}.lnv-warn{color:#a15c00}.lnv-err{color:#b3261e}.lnv-neutral{color:var(--tx-muted)}
+.lnv .btn-ghost,.lnv .btn-prim,.lnv .btn-dark,.shell .rf-qm-projekte section.lnv :is(.btn-ghost,.btn-prim,.btn-dark){min-height:var(--tap);box-sizing:border-box;justify-content:center;padding:0 var(--sp-4);font-size:var(--fs-md);font-weight:var(--fw-text);border-radius:var(--r-s)}
+.lnv .btn-prim{width:auto}
+.shell .rf-qm-projekte section.lnv :is(button,.btn-ghost.sm){min-height:var(--tap)}
+.lnv .inp{min-height:var(--tap);box-sizing:border-box}
+.lnv textarea.inp{min-height:calc(var(--tap) * 2);resize:vertical}
+.lnv label.lnv-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer;font-size:var(--fs-md);font-weight:var(--fw-text);color:var(--tinte)}
+.lnv label.lnv-check>input{width:20px;height:20px;margin:0;flex:0 0 auto}
+.lnv-feldzeile{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2);min-width:0}
+.lnv-feldzeile>.lnv-feld{flex:0 1 420px;max-width:420px}
+.lnv-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),300px));gap:var(--sp-3) var(--sp-4);align-items:end}
+.lnv-raster>.lnv-feld{max-width:none}
+.lnv-vars{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnv-vars>button{min-height:var(--tap);font-weight:var(--fw-text);font-size:var(--t-klein)}
+.lnv-vorschau{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);max-width:720px;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-tief,transparent);padding:var(--sp-3) var(--sp-4)}
+.lnv-vorschau>strong{font-weight:var(--fw-text)}
+.lnv-abschnitt{margin:var(--sp-2) 0 0;font-size:var(--fs-xxs);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
+.lnv-fehler{color:#b3261e;font-size:var(--fs-sm)}
+.lnv .pa2-hinweis{max-width:72ch}
+.lnv>.sec-h .sec-t{text-transform:uppercase}   /* titre de carte en capitales, comme les autres cartes de Projekte (train17 B) ; le texte reste « LN-Versand (E-Mail) » */
+.lnv-meldung{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:1px solid var(--linie-weich);border-left:3px solid #b3261e;border-radius:var(--r-m);background:var(--flaeche)}
+.lnv-meldung-t{font-weight:var(--fw-text);color:var(--tinte)}
+:root[data-theme="dark"] .lnv-meldung{border-left-color:#ff8a80}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lnv-ok{color:#6fd08c}:root:not([data-theme="light"]) .lnv-warn{color:#f2b65a}:root:not([data-theme="light"]) .lnv-err{color:#ff8a80}:root:not([data-theme="light"]) .lnv-fehler{color:#ff8a80}:root:not([data-theme="light"]) .lnv-meldung{border-left-color:#ff8a80}}   /* sombre automatique du système (revue train16 R3) */
+.lnv-fuss{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+@media (max-width:560px){.lnv-feld,.lnv-feldzeile>.lnv-feld{max-width:none;flex-basis:100%}.lnv .lnv-feldzeile>button,.lnv .lnv-fuss>button{width:100%}.lnv-raster{grid-template-columns:minmax(0,1fr)}.lnv .lnv-reiter{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.lnv .lnv-reiter::-webkit-scrollbar{display:none}.lnv .lnv-reiter>.pa2-reit{flex:0 0 auto}}
 :root[data-theme="dark"] .lnv-ok{color:#6fd08c}:root[data-theme="dark"] .lnv-warn{color:#f2b65a}:root[data-theme="dark"] .lnv-err{color:#ff8a80}:root[data-theme="dark"] .lnv-fehler{color:#ff8a80}
-:root[data-theme="light"] .lnv-ok{color:#1f7a3a}:root[data-theme="light"] .lnv-warn{color:#a15c00}:root[data-theme="light"] .lnv-err{color:#b3261e}
 .kf-lt[data-pj-gruppe="lnversand"] [data-pj-teil]:not([data-pj-teil="lnversand"]){display:none}
+.kf-lt[data-pj-gruppe="lnversand"] [data-pj-haupt]{display:none}
 `;
 const STATUS_TEXT = { ok: ["Testmail OK", "lnv-ok"], abgelehnt: ["Nicht freigegeben", "lnv-err"], ungeprueft: ["Testmail fehlt", "lnv-warn"] };
 const VERSAND_TEXT = { gesendet: ["versendet", "lnv-ok"], laeuft: ["läuft", "lnv-neutral"], fehler: ["Fehler", "lnv-err"] };
@@ -51,6 +76,8 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
   const [scope, setScope] = useState("*");
   const [d, setD] = useState(null);
   const [fehler, setFehler] = useState("");
+  const [fehlerCode, setFehlerCode] = useState("");   // revue M3 int15 #23 : le code technique ne s'affiche qu'en title
+  const reiterRef = useRef(null);
   const [laeuft, setLaeuft] = useState(false);
   const darfSchreiben = istAdmin(drole);
   const darfSenden = darfSchreiben || hatRecht("sonder.ln_mail_senden", drole);
@@ -58,46 +85,50 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
   const sag = (t) => { if (typeof toast === "function") toast(t); };
 
   const laden = useCallback(async () => {
-    try { setD(await lnMailLaden()); setFehler(""); } catch (e) { setFehler(tt("Einstellungen konnten nicht geladen werden.") + (e && e.code ? ` (${e.code})` : "")); }
+    try { setD(await lnMailLaden()); setFehler(""); setFehlerCode(""); } catch (e) { setFehler(tt("Einstellungen konnten nicht geladen werden.")); setFehlerCode(e && e.code ? String(e.code) : ""); }
   }, []);
-  useEffect(() => { let lebt = true; lnMailLaden().then((x) => { if (lebt) { setD(x); setFehler(""); } }, (e) => { if (lebt) setFehler(tt("Einstellungen konnten nicht geladen werden.") + (e && e.code ? ` (${e.code})` : "")); }); return () => { lebt = false; }; }, []);
+  useEffect(() => { let lebt = true; lnMailLaden().then((x) => { if (lebt) { setD(x); setFehler(""); setFehlerCode(""); } }, (e) => { if (lebt) { setFehler(tt("Einstellungen konnten nicht geladen werden.")); setFehlerCode(e && e.code ? String(e.code) : ""); } }); return () => { lebt = false; }; }, []);
 
   const einst = useMemo(() => {
     const m = new Map((d?.einstellungen || []).map((e) => [e.projekt_key, e]));
     return { global: m.get("*") || { projekt_key: "*", an: [], cc: [], bcc: [], plan: {} }, von: (k) => m.get(k) || { projekt_key: k, aktiv: false, an: [], cc: [], bcc: [], plan: {} } };
   }, [d]);
   const aktuell = scope === "*" ? einst.global : einst.von(scope);
+  useEffect(() => {   // 390 : une seule ligne défilante ; l'onglet actif reste visible (revue M3 int15 #24)
+    const nav = reiterRef.current; const n = nav && nav.querySelector(".pa2-reit-an"); if (!n) return;
+    const a = n.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    if (a.left < b.left) nav.scrollLeft -= b.left - a.left; else if (a.right > b.right) nav.scrollLeft += a.right - b.right;
+  }, [reiter]);
 
   const schreiben = async (fn, okText) => {
     setLaeuft(true);
     try { await fn(); await laden(); if (okText) sag(tt(okText)); }
-    catch (e) { setFehler(e && e.code === "23514" ? tt("Eingabe ungültig (Adressformat?).") : e && e.code === "23505" ? tt("Diese Adresse ist schon eingetragen.") : e && e.code === "42501" ? tt("Keine Berechtigung.") : tt("Speichern fehlgeschlagen.")); }
+    catch (e) { setFehlerCode(e && e.code ? String(e.code) : ""); setFehler(e && e.code === "23514" ? tt("Eingabe ungültig (Adressformat?).") : e && e.code === "23505" ? tt("Diese Adresse ist schon eingetragen.") : e && e.code === "42501" ? tt("Keine Berechtigung.") : tt("Speichern fehlgeschlagen.")); }
     finally { setLaeuft(false); }
   };
 
   return (
-    <div className="lnv" data-pj-teil="lnversand" data-anker="ln-versand">
+    <section className="sec lnv" data-pj-teil="lnversand" data-anker="ln-versand">
       <style>{CSS}</style>
-      <div className="lnv-kopf">
-        <strong>{tt("LN-Versand (E-Mail)")}</strong>
-        <JosanWahl className="inp" aria-label={tt("Geltungsbereich")} value={scope} onChange={(e) => setScope(e.target.value)} style={{ width: "auto", flex: "1 1 220px" }}>
+      <div className="sec-h"><span className="sec-n">{secIkone("📨")}</span><span className="sec-t">{tt("LN-Versand (E-Mail)")}</span></div>
+      <div className="sec-b lnv-b">
+      <label className="lnv-feld">{tt("Geltungsbereich")}
+        <JosanWahl className="inp" aria-label={tt("Geltungsbereich")} value={scope} onChange={(e) => setScope(e.target.value)}>
           <option value="*">{tt("Standard (alle Projekte)")}</option>
           {buero.map((p) => <option key={p.id} value={String(p.id)}>{p.titel || p.id}</option>)}
-        </JosanWahl>
-      </div>
-      <div className="plan-toolbar">
-        <div className="seg2" role="tablist">
-          {REITER.map(([id, label]) => <button key={id} role="tab" aria-selected={reiter === id} className={reiter === id ? "on" : ""} onClick={() => setReiter(id)}>{tt(label)}</button>)}
-        </div>
-      </div>
-      {fehler && <div className="lnv-fehler" role="alert">{fehler}</div>}
-      {!d && !fehler && <div className="hint">{tt("Wird geladen …")}</div>}
+        </JosanWahl></label>
+      <nav ref={reiterRef} className="pa2-reiter lnv-reiter" role="tablist" aria-label={tt("LN-Versand")}>
+        {REITER.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={reiter === id} className={"pa2-reit" + (reiter === id ? " pa2-reit-an" : "")} onClick={() => setReiter(id)}>{tt(label)}</button>)}
+      </nav>
+      {fehler && <div className="lnv-meldung" role="alert" title={fehlerCode ? `${tt("Technischer Code")}: ${fehlerCode}` : undefined}><span className="lnv-meldung-t">{fehler}</span>{fehler === tt("Einstellungen konnten nicht geladen werden.") && <span className="pa2-hinweis">{tt("Bitte später erneut öffnen. Bleibt es so, die Verwaltung informieren.")}</span>}</div>}
+      {!d && !fehler && <p className="pa2-hinweis">{tt("Wird geladen …")}</p>}
       {d && reiter === "absender" && <Absender d={d} scope={scope} aktuell={aktuell} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} laden={laden} />}
       {d && reiter === "empfaenger" && <Empfaenger key={scope} scope={scope} aktuell={aktuell} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
       {d && reiter === "nachricht" && <Nachricht key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
       {d && reiter === "zeitplan" && <Zeitplan key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
       {d && reiter === "verlauf" && <Verlauf d={d} buero={buero} scope={scope} darfSenden={darfSenden} akteur={akteur} laden={laden} sag={sag} />}
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -113,52 +144,49 @@ function Absender({ d, scope, aktuell, darf, laeuft, schreiben, laden }) {
     await laden();
   };
   return (
-    <div>
-      {d.absender.length === 0 && <div className="hint">{tt("Noch keine Absender-Adresse. Jede Adresse ist das Postfach einer Person, die das Projekt betreut; jeder Versand geht von genau einer Adresse.")}</div>}
-      {d.absender.map((a) => {
+    <div className="lnv-teil">
+      {d.absender.length === 0 && <p className="pa2-hinweis">{tt("Noch keine Absender-Adresse. Jede Adresse ist das Postfach einer Person, die das Projekt betreut; jeder Versand geht von genau einer Adresse.")}</p>}
+      {d.absender.length > 0 && <div className="lnv-liste">{d.absender.map((a) => {
         const [st, kl] = STATUS_TEXT[a.testmail_status] || STATUS_TEXT.ungeprueft;
         return (
           <div className="lnv-zeile" key={a.id} data-anker="ln-versand.absender">
             <div className="lnv-haupt"><div>{a.adresse}</div>{test[a.id] && <small>{test[a.id]}</small>}</div>
+            <div className="lnv-akt">
             <span className={`lnv-chip ${kl}`}>{tt(st)}</span>
             {!a.aktiv && <span className="lnv-chip lnv-neutral">{tt("inaktiv")}</span>}
             <button className="btn-ghost sm" disabled={!darf || !a.aktiv} title={!darf ? tt("Dafür fehlt das Recht.") : !a.aktiv ? tt("Absender ist deaktiviert – erst aktivieren.") : undefined} onClick={() => testmail(a)}>{tt("Testmail senden")}</button>
             <label className="lnv-check"><input type="checkbox" disabled={!darf || laeuft} checked={!!a.abwesend} onChange={(e) => schreiben(() => absenderAendern(a.id, { abwesend: e.target.checked }))} />{tt("abwesend")}</label>
             <button className="btn-ghost sm" disabled={!darf || laeuft} title={!darf ? tt("Dafür fehlt das Recht.") : undefined} onClick={() => schreiben(() => absenderAendern(a.id, { aktiv: !a.aktiv }))}>{a.aktiv ? tt("Deaktivieren") : tt("Aktivieren")}</button>
+            </div>
           </div>
         );
-      })}
-      {darf && <div className="lnv-zeile">
-        <input className="inp lnv-haupt" type="email" placeholder={tt("name@firma.de")} aria-label={tt("Neue Absender-Adresse")} value={neu} onChange={(e) => setNeu(e.target.value)} />
-        <button className="btn-dark" disabled={!gueltig || laeuft} title={!gueltig ? tt("Bitte eine gültige E-Mail-Adresse eingeben.") : undefined} onClick={() => schreiben(() => absenderAnlegen(neu), "Absender hinzugefügt.").then(() => setNeu(""))}>{tt("Hinzufügen")}</button>
+      })}</div>}
+      {darf && <div className="lnv-feldzeile">
+        <label className="lnv-feld">{tt("Neue Absender-Adresse")}
+          <input className="inp" type="email" placeholder={tt("name@firma.de")} aria-label={tt("Neue Absender-Adresse")} value={neu} onChange={(e) => setNeu(e.target.value)} /></label>
+        <button className="btn-prim" disabled={!gueltig || laeuft} title={!gueltig ? tt("Bitte eine gültige E-Mail-Adresse eingeben.") : undefined} onClick={() => schreiben(() => absenderAnlegen(neu), "Absender hinzugefügt.").then(() => setNeu(""))}>{tt("Hinzufügen")}</button>
       </div>}
-      <div className="lnv-raster" style={{ marginTop: 12 }}>
-        <div>
-          <span className="lbl">{tt(scope === "*" ? "Zuständig (Standard)" : "Zuständig für den Versand")}</span>
+      <div className="lnv-raster">
+        <label className="lnv-feld">{tt(scope === "*" ? "Zuständig (Standard)" : "Zuständig für den Versand")}
           <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.zustaendig || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { zustaendig: e.target.value || null }), "Gespeichert.")}>
             <option value="">{tt("— keine —")}</option>
             {aktive.map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
-          </JosanWahl>
-        </div>
-        <div>
-          <span className="lbl">{tt("Vertretung")}</span>
+          </JosanWahl></label>
+        <label className="lnv-feld">{tt("Vertretung")}
           <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.vertretung || ""} onChange={(e) => schreiben(() => einstellungenSpeichern(scope, { vertretung: e.target.value || null }), "Gespeichert.")}>
             <option value="">{tt("— keine —")}</option>
             {aktive.map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
-          </JosanWahl>
-        </div>
+          </JosanWahl></label>
       </div>
-      {scope === "*" && einladungMsAn() && <div className="lnv-raster" style={{ marginTop: 12 }} data-anker="ln-versand.einladung-absender">
-        <div>
-          <span className="lbl">{tt("Absender für Einladungen")}</span>
+      {scope === "*" && einladungMsAn() && <div className="lnv-teil" data-anker="ln-versand.einladung-absender">
+        <label className="lnv-feld">{tt("Absender für Einladungen")}
           <JosanWahl className="inp" disabled={!darf || laeuft} value={aktuell.einladung_absender || ""} onChange={(e) => schreiben(() => einstellungenSpeichern("*", { einladung_absender: e.target.value || null }), "Gespeichert.")}>
             <option value="">{tt("— Standard (Supabase) —")}</option>
             {aktive.filter((a) => a.testmail_status === "ok").map((a) => <option key={a.id} value={a.adresse}>{a.adresse}</option>)}
-          </JosanWahl>
-          <small>{tt("Einladungen, erneute Einladungen und Passwort-Links gehen von dieser Adresse über Microsoft. Ohne Auswahl oder ohne Testmail: wie bisher.")}</small>
-        </div>
+          </JosanWahl></label>
+        <p className="pa2-hinweis">{tt("Einladungen, erneute Einladungen und Passwort-Links gehen von dieser Adresse über Microsoft. Ohne Auswahl oder ohne Testmail: wie bisher.")}</p>
       </div>}
-      <div className="hint">{tt("Automatischer Versand: von der zuständigen Adresse; ist sie abwesend oder ohne Testmail, von der Vertretung. Manueller Versand: von Ihrer Adresse, wenn sie in der Liste steht. Microsoft muss jede Adresse für die App freigeben.")}</div>
+      <p className="pa2-hinweis">{tt("Automatischer Versand: von der zuständigen Adresse; ist sie abwesend oder ohne Testmail, von der Vertretung. Manueller Versand: von Ihrer Adresse, wenn sie in der Liste steht. Microsoft muss jede Adresse für die App freigeben.")}</p>
     </div>
   );
 }
@@ -168,16 +196,15 @@ function Empfaenger({ scope, aktuell, darf, laeuft, schreiben }) {
   const geprueft = { an: K.adressenLesen(w.an), cc: K.adressenLesen(w.cc), bcc: K.adressenLesen(w.bcc) };
   const ok = geprueft.an.ok && geprueft.cc.ok && geprueft.bcc.ok;
   return (
-    <div>
+    <div className="lnv-teil">
       {[["an", "An (To)"], ["cc", "CC"], ["bcc", "BCC"]].map(([k, label]) => (
-        <div key={k}>
-          <span className="lbl">{tt(label)}</span>
+        <label key={k} className="lnv-feld lnv-feld-breit">{tt(label)}
           <textarea className="inp" rows={2} disabled={!darf} value={w[k]} onChange={(e) => setW({ ...w, [k]: e.target.value })} aria-label={tt(label)} />
-          {!geprueft[k].ok && <div className="lnv-fehler">{tt("Ungültig:")} {geprueft[k].falsch.join(", ")}</div>}
-        </div>
+          {!geprueft[k].ok && <span className="lnv-fehler">{tt("Ungültig:")} {geprueft[k].falsch.join(", ")}</span>}
+        </label>
       ))}
-      <div className="hint">{tt(scope === "*" ? "Standard für alle Projekte ohne eigene Empfänger." : "Leer lassen = Standard-Empfänger. Mehrere Adressen mit Komma trennen.")}</div>
-      {darf && <div className="lnv-zeile"><button className="btn-dark" disabled={!ok || laeuft} title={!ok ? tt("Eine Adresse ist ungültig – bitte prüfen.") : undefined} onClick={() => schreiben(() => einstellungenSpeichern(scope, { an: geprueft.an.liste, cc: geprueft.cc.liste, bcc: geprueft.bcc.liste }), "Empfänger gespeichert.")}>{tt("Speichern")}</button></div>}
+      <p className="pa2-hinweis">{tt(scope === "*" ? "Standard für alle Projekte ohne eigene Empfänger." : "Leer lassen = Standard-Empfänger. Mehrere Adressen mit Komma trennen.")}</p>
+      {darf && <div className="lnv-fuss"><button className="btn-prim" disabled={!ok || laeuft} title={!ok ? tt("Eine Adresse ist ungültig – bitte prüfen.") : undefined} onClick={() => schreiben(() => einstellungenSpeichern(scope, { an: geprueft.an.liste, cc: geprueft.cc.liste, bcc: geprueft.bcc.liste }), "Empfänger gespeichert.")}>{tt("Speichern")}</button></div>}
     </div>
   );
 }
@@ -198,23 +225,23 @@ function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
   };
   const lokal = { betreff: K.variablenFuellen(betreff || basisB, BEISPIEL, { einzeilig: true }) + " [LN F-2026-0001]", text: K.variablenFuellen(text || basisT, BEISPIEL) };
   return (
-    <div>
-      <span className="lbl">{tt("Betreff")}</span>
-      <input className="inp" disabled={!darf} maxLength={300} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => setBetreff(e.target.value)} />
-      <span className="lbl">{tt("Text")}</span>
-      <textarea className="inp" rows={8} disabled={!darf} maxLength={K.TEXT_MAX} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => setText(e.target.value.slice(0, K.TEXT_MAX))} />
-      <small className={text.length > K.TEXT_MAX - 200 ? "lnv-fehler" : ""}>{text.length} / {K.TEXT_MAX}</small>
+    <div className="lnv-teil">
+      <label className="lnv-feld lnv-feld-breit">{tt("Betreff")}
+        <input className="inp" disabled={!darf} maxLength={300} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => setBetreff(e.target.value)} /></label>
+      <label className="lnv-feld lnv-feld-breit">{tt("Text")}
+        <textarea className="inp" rows={8} disabled={!darf} maxLength={K.TEXT_MAX} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => setText(e.target.value.slice(0, K.TEXT_MAX))} />
+        <span className={text.length > K.TEXT_MAX - 200 ? "lnv-fehler" : "lnv-meta"}>{text.length} / {K.TEXT_MAX}</span></label>
       {darf && <div className="lnv-vars" aria-label={tt("Variablen einfügen")}>{K.VARIABLEN.map((v) => <button key={v} className="btn-ghost sm" onClick={() => einfuegen(v)}>{`{${v}}`}</button>)}</div>}
-      <div className="hint">{tt("Variablen werden beim Versand gefüllt. Keine Personennamen. Der Betreff erhält immer die LN-Nummern, z. B. [LN F-2026-0001]. Leer = Standard.")}</div>
-      <span className="lbl">{tt("Vorschau")}</span>
+      <p className="pa2-hinweis">{tt("Variablen werden beim Versand gefüllt. Keine Personennamen. Der Betreff erhält immer die LN-Nummern, z. B. [LN F-2026-0001]. Leer = Standard.")}</p>
+      <span className="lnv-abschnitt">{tt("Vorschau")}</span>
       <div className="lnv-vorschau" data-anker="ln-versand.vorschau"><strong>{lokal.betreff}</strong>{"\n\n"}{lokal.text}</div>
-      <div className="lnv-zeile">
-        {darf && <button className="btn-dark" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { betreff: betreff.trim() || null, text: text.trim() || null }), "Standardnachricht gespeichert.")}>{tt("Speichern")}</button>}
+      <div className="lnv-fuss">
+        {darf && <button className="btn-prim" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { betreff: betreff.trim() || null, text: text.trim() || null }), "Standardnachricht gespeichert.")}>{tt("Speichern")}</button>}
         {scope !== "*" && <button className="btn-ghost sm" onClick={echteVorschau}>{tt("Vorschau mit echtem LN")}</button>}
       </div>
-      {vorschau && (vorschau.laedt ? <div className="hint">{tt("Wird geladen …")}</div>
+      {vorschau && (vorschau.laedt ? <p className="pa2-hinweis">{tt("Wird geladen …")}</p>
         : vorschau.vorschau ? <div className="lnv-vorschau"><strong>{vorschau.vorschau.betreff}</strong>{"\n\n"}{vorschau.vorschau.text}{Array.isArray(vorschau.abgewiesen) && vorschau.abgewiesen.length ? `\n\n${tt("Nicht versendet (A-Nummer mehrdeutig oder andere Variante):")} ${vorschau.abgewiesen.map((x) => x.nummer || x.id).join(", ")}` : ""}</div>
-        : <div className="hint">{vorschau.meldung || tt("Keine Vorschau möglich.")}</div>)}
+        : <p className="pa2-hinweis">{vorschau.meldung || tt("Keine Vorschau möglich.")}</p>)}
     </div>
   );
 }
@@ -226,33 +253,33 @@ function Zeitplan({ scope, aktuell, global, darf, laeuft, schreiben }) {
   const naechster = K.naechsterTermin(p, new Date());
   const setze = (k, v) => setP((x) => ({ ...x, [k]: v }));
   return (
-    <div>
+    <div className="lnv-teil">
       {scope !== "*" && <label className="lnv-check"><input type="checkbox" disabled={!darf} checked={aktiv} onChange={(e) => setAktiv(e.target.checked)} />{tt("Versand für dieses Projekt aktiv")}</label>}
       <div className="lnv-raster">
-        <div><span className="lbl">{tt("Rhythmus")}</span>
+        <label className="lnv-feld">{tt("Rhythmus")}
           <JosanWahl className="inp" disabled={!darf} value={p.rhythmus} onChange={(e) => setze("rhythmus", e.target.value)}>
             <option value="woechentlich">{tt("Wöchentlich")}</option><option value="taeglich">{tt("Täglich")}</option><option value="manuell">{tt("Nur manuell")}</option>
-          </JosanWahl></div>
-        {p.rhythmus === "woechentlich" && <div><span className="lbl">{tt("Wochentag")}</span>
+          </JosanWahl></label>
+        {p.rhythmus === "woechentlich" && <label className="lnv-feld">{tt("Wochentag")}
           <JosanWahl className="inp" disabled={!darf} value={p.wochentag} onChange={(e) => setze("wochentag", Number(e.target.value))}>
             {TAGE.map((t, i) => <option key={t} value={i + 1}>{tt(t)}</option>)}
-          </JosanWahl></div>}
-        <div><span className="lbl">{tt("Uhrzeit (Europe/Berlin)")}</span>
-          <input className="inp" type="time" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></div>
-        <div><span className="lbl">{tt("Zeitraum")}</span>
+          </JosanWahl></label>}
+        <label className="lnv-feld">{tt("Uhrzeit (Europe/Berlin)")}
+          <input className="inp" type="time" disabled={!darf} value={p.uhrzeit} onChange={(e) => setze("uhrzeit", e.target.value)} /></label>
+        <label className="lnv-feld">{tt("Zeitraum")}
           <JosanWahl className="inp" disabled={!darf} value={p.periode} onChange={(e) => setze("periode", e.target.value)}>
             <option value="vorwoche">{tt("Vorwoche (Mo–So)")}</option><option value="vortag">{tt("Vortag")}</option>
-          </JosanWahl></div>
-        <div><span className="lbl">{tt("Später freigegebene LN")}</span>
+          </JosanWahl></label>
+        <label className="lnv-feld">{tt("Später freigegebene LN")}
           <JosanWahl className="inp" disabled={!darf} value={p.nachtrag} onChange={(e) => setze("nachtrag", e.target.value)}>
             <option value="naechster_termin">{tt("Nächster Termin")}</option><option value="sofort">{tt("Sofort nach Freigabe")}</option>
-          </JosanWahl></div>
-        <div><span className="lbl">{tt("Erinnerung ohne Rücklauf nach (Werktagen)")}</span>
-          <input className="inp" type="number" min={1} max={30} disabled={!darf} value={p.erinnerung_tage} onChange={(e) => setze("erinnerung_tage", Number(e.target.value))} /></div>
+          </JosanWahl></label>
+        <label className="lnv-feld">{tt("Erinnerung ohne Rücklauf nach (Werktagen)")}
+          <input className="inp" type="number" min={1} max={30} disabled={!darf} value={p.erinnerung_tage} onChange={(e) => setze("erinnerung_tage", Number(e.target.value))} /></label>
       </div>
       <label className="lnv-check"><input type="checkbox" disabled={!darf} checked={p.pausiert} onChange={(e) => setze("pausiert", e.target.checked)} />{tt("Pausiert")}</label>
-      <div className="hint">{naechster ? `${tt("Nächster Termin")}: ${TAG_KURZ[(new Date(`${naechster.tag}T12:00:00Z`).getUTCDay() + 6) % 7]} ${naechster.tag.slice(8, 10)}.${naechster.tag.slice(5, 7)}. ${naechster.uhrzeit}` : tt(p.pausiert ? "Versand pausiert." : "Nur manueller Versand.")} · {tt("Es gehen nur freigegebene LN raus.")}</div>
-      {darf && <div className="lnv-zeile"><button className="btn-dark" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, scope === "*" ? { plan: { ...(global.plan || {}), ...p } } : { plan: p, aktiv }), "Zeitplan gespeichert.")}>{tt("Speichern")}</button></div>}
+      <p className="pa2-hinweis">{naechster ? `${tt("Nächster Termin")}: ${TAG_KURZ[(new Date(`${naechster.tag}T12:00:00Z`).getUTCDay() + 6) % 7]} ${naechster.tag.slice(8, 10)}.${naechster.tag.slice(5, 7)}. ${naechster.uhrzeit}` : tt(p.pausiert ? "Versand pausiert." : "Nur manueller Versand.")} · {tt("Es gehen nur freigegebene LN raus.")}</p>
+      {darf && <div className="lnv-fuss"><button className="btn-prim" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, scope === "*" ? { plan: { ...(global.plan || {}), ...p } } : { plan: p, aktiv }), "Zeitplan gespeichert.")}>{tt("Speichern")}</button></div>}
     </div>
   );
 }
@@ -284,30 +311,31 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
     await laden();
   };
   return (
-    <div>
-      {scope !== "*" && darfSenden && <div className="lnv-zeile">
-        <button className="btn-dark" onClick={() => senden("senden")}>{tt("Jetzt versenden (nur freigegebene)")}</button>
-        <input className="inp lnv-haupt" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} />
+    <div className="lnv-teil">
+      {scope !== "*" && darfSenden && <div className="lnv-feldzeile">
+        <button className="btn-prim" onClick={() => senden("senden")}>{tt("Jetzt versenden (nur freigegebene)")}</button>
+        <label className="lnv-feld">{tt("Grund für erneutes Senden")}
+          <input className="inp" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
       {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
       {scope !== "*" && darfSenden && textAn && <label className="lnv-feld lnv-feld-breit" data-anker="ln-versand.text-dieser-versand">{tt("Text für diesen Versand (leer = Standardnachricht)")}
         <textarea className="inp" rows={4} maxLength={K.TEXT_MAX} value={text} onChange={(e) => setText(e.target.value)} /></label>}
       {verpasst.length > 0 && <>
-        <span className="lbl">{tt("Verpasste Termine — Versand nachholen?")}</span>
-        {verpasst.map((v) => (
+        <span className="lnv-abschnitt">{tt("Verpasste Termine — Versand nachholen?")}</span>
+        <div className="lnv-liste">{verpasst.map((v) => (
           <div className="lnv-zeile" key={`${v.projekt_key}|${v.periode_schluessel}`} data-anker="ln-versand.nachholen">
             <div className="lnv-haupt"><div>{name(v.projekt_key)} · {v.periode_schluessel.replace("-W", " · KW ")}</div><small>{tt("Nichts geht ohne Entscheidung raus.")}</small></div>
-            {darfSenden && <button className="btn-dark" onClick={() => senden("senden", { projekt_key: v.projekt_key, tag: K.periodeTagAusSchluessel(v.periode_schluessel) })}>{tt("Jetzt versenden")}</button>}
-          </div>))}
+            {darfSenden && <button className="btn-prim" onClick={() => senden("senden", { projekt_key: v.projekt_key, tag: K.periodeTagAusSchluessel(v.periode_schluessel) })}>{tt("Jetzt versenden")}</button>}
+          </div>))}</div>
       </>}
       {eingang.length > 0 && <>
-        <span className="lbl">{tt("Rückläufe (unterschrieben?)")}</span>
-        {eingang.map((e) => <Ruecklauf key={e.id} e={e} darf={darfSenden} onOk={bestaetigen} onWeg={async () => { await eingangErledigen(e.id, "verworfen"); await laden(); }} lns={d.versandLn} />)}
+        <span className="lnv-abschnitt">{tt("Rückläufe (unterschrieben?)")}</span>
+        <div className="lnv-liste">{eingang.map((e) => <Ruecklauf key={e.id} e={e} darf={darfSenden} onOk={bestaetigen} onWeg={async () => { await eingangErledigen(e.id, "verworfen"); await laden(); }} lns={d.versandLn} />)}</div>
       </>}
-      <span className="lbl">{tt("Versendet")}</span>
-      {versand.length === 0 && <div className="hint">{tt("Noch kein Versand.")}</div>}
-      {versand.map((v) => {
+      <span className="lnv-abschnitt">{tt("Versendet")}</span>
+      {versand.length === 0 && <p className="pa2-hinweis">{tt("Noch kein Versand.")}</p>}
+      {versand.length > 0 && <div className="lnv-liste">{versand.map((v) => {
         const [st, kl] = VERSAND_TEXT[v.status] || VERSAND_TEXT.laeuft;
         const lns = lnsVon(v.id);
         return (
@@ -320,10 +348,10 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
             <span className={`lnv-chip ${kl}`}>{tt(st)}{v.status === "fehler" && v.fehler ? ` ${v.fehler}` : ""}</span>
           </div>
         );
-      })}
+      })}</div>}
       {d.verlauf.length > 0 && <>
-        <span className="lbl">{tt("Änderungen der Einstellungen")}</span>
-        {d.verlauf.slice(0, 10).map((x) => <div className="lnv-zeile" key={x.id}><div className="lnv-haupt"><small>{de(x.am)} · {tt(x.tabelle === "absender" ? "Absender" : "Einstellungen")} · {x.schluessel === "*" ? tt("Standard") : x.tabelle === "absender" ? x.schluessel : name(x.schluessel)}</small></div></div>)}
+        <span className="lnv-abschnitt">{tt("Änderungen der Einstellungen")}</span>
+        <div className="lnv-liste">{d.verlauf.slice(0, 10).map((x) => <div className="lnv-zeile" key={x.id}><div className="lnv-haupt"><small>{de(x.am)} · {tt(x.tabelle === "absender" ? "Absender" : "Einstellungen")} · {x.schluessel === "*" ? tt("Standard") : x.tabelle === "absender" ? x.schluessel : name(x.schluessel)}</small></div></div>)}</div>
       </>}
     </div>
   );
@@ -335,12 +363,14 @@ function Ruecklauf({ e, darf, onOk, onWeg, lns }) {
   return (
     <div className="lnv-zeile" data-anker="ln-versand.ruecklauf">
       <div className="lnv-haupt"><div>{e.anhang_name}</div><small>{de(e.empfangen_am)}{e.status === "zuordnen" ? ` · ${tt("Zuordnen")}` : ""}</small>{e.absender_unbekannt && <> <span className="lnv-chip lnv-warn">{tt("Absender unbekannt")}</span></>}</div>
-      <JosanWahl className="inp" style={{ width: "auto", flex: "1 1 160px" }} disabled={!darf} value={dok} onChange={(x) => setDok(x.target.value)} aria-label={tt("LN zuordnen")}>
+      <div className="lnv-akt">
+      <JosanWahl className="inp" style={{ width: "auto", minWidth: 180 }} disabled={!darf} value={dok} onChange={(x) => setDok(x.target.value)} aria-label={tt("LN zuordnen")}>
         <option value="">{tt("— LN wählen —")}</option>
         {wahl.map((l) => <option key={l.dok_id} value={l.dok_id}>{l.nummer || l.dok_id}</option>)}
       </JosanWahl>
-      <button className="btn-dark" disabled={!darf || !dok} title={!darf ? tt("Dafür fehlt das Recht.") : !dok ? tt("Bitte zuerst einen LN wählen.") : undefined} onClick={() => onOk(e, dok)}>{tt("Unterschrift Bauüberwacher vorhanden ✓")}</button>
+      <button className="btn-prim" disabled={!darf || !dok} title={!darf ? tt("Dafür fehlt das Recht.") : !dok ? tt("Bitte zuerst einen LN wählen.") : undefined} onClick={() => onOk(e, dok)}>{tt("Unterschrift Bauüberwacher vorhanden ✓")}</button>
       <button className="btn-ghost sm" disabled={!darf} title={!darf ? tt("Dafür fehlt das Recht.") : undefined} onClick={onWeg}>{tt("Verwerfen")}</button>
+      </div>
     </div>
   );
 }

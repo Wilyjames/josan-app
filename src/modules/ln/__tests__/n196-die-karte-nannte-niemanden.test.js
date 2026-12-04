@@ -71,10 +71,13 @@ import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../../lib/woche.js";
 import { sakraZiele, lnBaustellenboxen } from "../management.js";
 import { traegtLn } from "../logic.js";
-import { lmvQuelle } from "./_ln-struktur-a.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
+import { lmvQuelle } from "./_ln-struktur-a.js"; import { vorM13 } from "./_ln-format-m13.js";   // M9 (03.12) LN-STRUKTUR A : le source de l'écran = la vue + ses deux cartes (EintragKarte, BoxKarte), mêmes motifs
 
 const strip = (s) => s.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
-const VUE = strip(lmvQuelle());
+// M13 (04.12) format LN, ordre propriétaire (cahier DESIGN-PROJEKTE-LN-1204 règles 8/9), décision M3 : les emoji des boutons
+// (📨 ⭐) sont devenus les icônes du module. vorM13 défait EXACTEMENT ce format, paire par paire (et lève si une paire manque) :
+// ⑩ et ⑪ gardent leurs chaînes à l'octet — sans lui, ⑪ (« toBe(false) ») passerait à vide.
+const VUE = strip(vorM13(lmvQuelle()));
 const HOOKS = strip(readFileSync(new URL("../hooks.js", import.meta.url), "utf8"));
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });

@@ -43,8 +43,8 @@ const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
 
 /** Les trois fichiers : chemin, titre de leurs blocs dans les docs, lignes (awk NR) et sha256 de la base d'hier. */
 export const DATEIEN = Object.freeze({
-  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "72f22d97599e3bf8ca789ce81f46d8882b44e6a5f782079970a998c3a0d55a1c" },
-  entete: { pfad: "src/modules/gemeinsam/enteteModell.js", titel: "enteteModell.js · ligne", nr: 58, basisSha256: "3d740630810a1208e40336bd41ba70ca31715740654881a7491c88d2fd44ac8b" },
+  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "2fe01e0760af3d20f719574789c11f4883d35e2e835c3fb63186cb6d81cde9ef" },   // int15 #2 (M11, accord M3) : lignes hors patch (App l.637, 4635, 4983, 5524)
+  entete: { pfad: "src/modules/gemeinsam/enteteModell.js", titel: "enteteModell.js · ligne", nr: 58, basisSha256: "e5ffabfcb34829941664d80a08a80ba73dd91c911c238333d445352e6c957c5c" },   // int15 #2 (M11, accord M3) : lignes hors patch ; enteteModell ramené à 58 l.
   gate: { pfad: "src/AuthGate.jsx", titel: "AuthGate.jsx · ligne", nr: 1247, basisSha256: "9ddc93c229dff56030392405f6467e224f0232321396a512826e59b85a934fa3" },
 });
 /** Les couches, dans l'ordre de pose : nom (messages), doc de patch. */

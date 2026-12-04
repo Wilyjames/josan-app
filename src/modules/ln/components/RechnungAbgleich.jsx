@@ -9,7 +9,7 @@
 // ============================================================
 import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ZahlungseingangFeld from "./ZahlungseingangFeld.jsx";   // L3 v2 (C12)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 import { C } from "../../../styles.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
@@ -201,7 +201,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           Leistungszeitraum §133), par A-NUMMER (clé universelle du chantier,
           éventuellement ∩ Einsatzzeitraum §139), ou par LEISTUNGSZEITRAUM
           (toutes les Baustellen de la période §88). */}
-      {darfSchreiben && <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
+      {darfSchreiben && <Sec n="🎯" t="Rechnung zuordnen — Manuell · A-Nummer · Leistungszeitraum"
         sub="Rechnung immer aus der Ausgangstabelle. Drei Modi: MANUELL = eine Baustelle, OHNE Leistungszeitraum (direkt 1:1) · A-NUMMER = alle Baustellen mit dieser Auftragsnummer (optional nur im Zeitraum) · LEISTUNGSZEITRAUM = alle Baustellen der Periode. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
           {/* (1) Rechnung — immer aus dem Ausgang */}
@@ -212,7 +212,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 {ausgang.map((r) => {
                   const zr = rechnungZeitraum(r);
                   return <option key={r.nr} value={clean(r.nr)}>
-                    {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle ? " · " + r.baustelle : ""}${zr.hat ? ` · 🗓 ${dateLabel(zr.von)}–${dateLabel(zr.bis)}` : ""}`}
+                    {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle && r.baustelle !== r.kunde ? " · " + r.baustelle : ""}${zr.hat ? ` · ${dateLabel(zr.von)}–${dateLabel(zr.bis)}` : ""}`}
                   </option>;
                 })}
               </JosanWahl>
@@ -226,11 +226,11 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           <div className="ln-panel-t" style={{ marginTop: 8 }}>② {tt("Zuordnungs-Modus")}</div>
           <div className="rowbtns no-print" style={{ marginBottom: 6 }}>
             <button className={"btn-mini" + (zrModus === "manuell" ? " green" : "")} onClick={() => setZrModus("manuell")}>
-              🏗 {tt("Manuell (eine Baustelle)")}</button>
+              <LnIkon name="baustelle" />{tt("Manuell (eine Baustelle)")}</button>
             <button className={"btn-mini" + (zrModus === "anr" ? " green" : "")} onClick={() => setZrModus("anr")}>
-              🔑 {tt("Nach A-Nummer")}</button>
+              <LnIkon name="schluessel" />{tt("Nach A-Nummer")}</button>
             <button className={"btn-mini" + (zrModus === "zeitraum" ? " green" : "")} onClick={() => setZrModus("zeitraum")}>
-              🗓 {tt("Leistungszeitraum")}</button>
+              <LnIkon name="kalender" />{tt("Leistungszeitraum")}</button>
           </div>
 
           {/* MODE MANUEL — Baustelle, OHNE Leistungszeitraum (§133) */}
@@ -242,7 +242,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
               <option value="">{tt("— Baustelle wählen —")}</option>
               {alleBaustellen.map((e) => (
                 <option key={e.key} value={e.bi}>
-                  {`🏗 ${e.title}${e.rechnr ? ` · Nr. ${e.rechnr}` : ""} · ${e.tage.length} ${tt("Tage")}`}
+                  {`${e.title}${e.rechnr ? ` · Nr. ${e.rechnr}` : ""} · ${e.tage.length} ${tt("Tage")}`}
                 </option>))}
             </JosanWahl>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
@@ -256,7 +256,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 onClick={sendManuell}>
                 ✓ {tt("Rechnung dieser Baustelle zuordnen")}</button>
               {(!zrNr || zrBst == null) &&
-                <span className="fns">🚫 {!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen") : tt("Zuerst eine Baustelle wählen")}</span>}
+                <span className="fns">{!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen") : tt("Zuerst eine Baustelle wählen")}</span>}
             </div>
           </>}
 
@@ -269,7 +269,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
               ? <JosanWahl className="inp" value={zrAnr} onChange={(ev) => setZrAnr(ev.target.value)}>
                   <option value="">{tt("— A-Nummer wählen —")}</option>
                   {anrListe.map((a) => <option key={a.anr} value={a.anr}>
-                    {`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
+                    {`${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
                 </JosanWahl>
               : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
             <label className="fns" style={{ display: "block", margin: "6px 0" }}>
@@ -288,7 +288,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             <div className="fns" style={{ margin: "6px 0 4px" }}>{tt("Betroffene Baustellen")} ({anrCovered.length}):</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {anrCovered.length
-                ? anrCovered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+                ? anrCovered.map((c) => <span key={c.key} className="wchip blue">{c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
                 : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
             </div>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
@@ -301,7 +301,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 onClick={sendAnr}>
                 ✓ {tt("Nr. allen mit dieser A-Nummer zuordnen")} ({anrCovered.length})</button>
               {(!zrNr || !zrAnr) &&
-                <span className="fns">🚫 {!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen") : tt("Bitte eine A-Nummer wählen")}</span>}
+                <span className="fns">{!zrNr ? tt("Bitte eine Rechnung aus dem Ausgang wählen") : tt("Bitte eine A-Nummer wählen")}</span>}
             </div>
           </>}
 
@@ -310,10 +310,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {zrNr && (zrInfo.hat
               ? (zrMapped
                   ? <div className="fns" style={{ color: lesbar(C.green), margin: "6px 0" }}>
-                      🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
+                      <LnIkon name="kalender" />{tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
                     </div>
                   : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
-                      🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
+                      <LnIkon name="kalender" />{tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
                     </div>)
               : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
                   ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
@@ -329,7 +329,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             <div className="fns" style={{ margin: "6px 0 4px" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {covered.length
-                ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+                ? covered.map((c) => <span key={c.key} className="wchip blue">{c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
                 : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
             </div>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
@@ -339,7 +339,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                   : (!covered.length ? tt("Keine Baustelle in diesem Zeitraum") : "")}
                 onClick={sendZeitraum}>
                 ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
-              {!zrNr && <span className="fns">🚫 {tt("Bitte eine Rechnung aus dem Ausgang wählen")}</span>}
+              {!zrNr && <span className="fns">{tt("Bitte eine Rechnung aus dem Ausgang wählen")}</span>}
             </div>
           </>}
         </div>
@@ -355,12 +355,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </div>
 
       {/* ---------- Vorschläge 1:1 à confirmer ---------- */}
-      <Sec n="€" t={`AUTOMATISCHE VORSCHLÄGE 1:1 — BESTÄTIGEN (${vorschlaege.length})`}
+      <Sec n="💶" t={`Automatische Vorschläge 1:1 — bestätigen (${vorschlaege.length})`}
         sub="Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und den RE-Haken auf der Baustelle — oder korrigieren.">
         {vorschlaege.length ? vorschlaege.map((e) => (
           <div key={e.key} className="rg-card vorschlag">
             <div className="rg-h">
-              <b className="rg-t">🏗 {e.title}</b>
+              <b className="rg-t"><LnIkon name="baustelle" />{e.title}</b>
               <span className="wchip blue">{e.vorschlag.konfidenz === "hoch" ? tt("A-Nr. exakt") : tt("Kunde/Name")}</span>
               <span className="grow" />
               <span className="wchip amber">{tt("zu bestätigen")}</span>
@@ -417,7 +417,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           {abgelehnt.map((e) => (
             <div key={e.key} className="rg-card abgelehnt">
               <div className="rg-h">
-                <b className="rg-t">🏗 {e.title}</b>
+                <b className="rg-t"><LnIkon name="baustelle" />{e.title}</b>
                 <span className="grow" />
                 {e.vorschlag && e.vorschlag.nr && <span className="wchip slate">{tt("Nr.")} {e.vorschlag.nr}</span>}
                 <span className="wchip slate">{tt("abgelehnt")}</span>
@@ -441,7 +441,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
         {manuelle.length ? manuelle.map((e) => (
           <div key={e.key} className="rg-card manuell">
             <div className="rg-h">
-              <b className="rg-t">🏗 {e.title}</b>
+              <b className="rg-t"><LnIkon name="baustelle" />{e.title}</b>
               <span className="grow" />
               {e.rechnr && <span className="wchip red">{tt("Nr.")} {e.rechnr}</span>}
               <span className="wchip amber">{tt("manuell")}</span>
@@ -497,7 +497,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
       {/* ---------- Sans facture au registre ---------- */}
       {offen.length > 0 &&
-        <Sec n="○" t={`Ohne Rechnung im Register (${offen.length})`}
+        <Sec n="📋" t={`Ohne Rechnung im Register (${offen.length})`}
           sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
           {offen.map((e) => (
             <div key={e.key} className="drow">

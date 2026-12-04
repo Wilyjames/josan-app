@@ -39,7 +39,7 @@ export function modulBandMelden(view, daten) {
   hoerer.forEach((f) => f());
 }
 const abo = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
-const lies = () => stand;
+const lies = () => stand; export function useModulBandWahl(view, waehle) { const lese = () => waehle(enteteVueAn(view) ? (stand[view] || null) : null); return useSyncExternalStore(abo, lese, lese); }   // M11 int15 #2 : un SÉLECTEUR pour un abonné haut placé (App) — `waehle` rend une valeur primitive : l'abonné ne se re-rend que quand elle change (sur une ligne existante : le fichier garde ses 58 lignes, patchs tagesbericht A10/A12 l.25)
 /** Lu par ZentraleBand : les Bereiche annoncés pour CETTE vue, sous AN seulement ; sinon null. */
 export function useModulBand(view) {
   const s = useSyncExternalStore(abo, lies, lies);

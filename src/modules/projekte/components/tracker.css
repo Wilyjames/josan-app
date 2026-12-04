@@ -29,3 +29,14 @@
 .trk-tip { position: absolute; top: 0; pointer-events: none; background: var(--flaeche-hoch, var(--flaeche)); border: 1px solid var(--linie); border-radius: var(--r-s); padding: var(--sp-1) var(--sp-2); font-size: var(--fs-xs); color: var(--tinte); white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
 .trk-legende { display: flex; flex-wrap: wrap; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--tinte); }
 .trk-legende svg { vertical-align: middle; margin-right: 4px; }
+/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (cahier M3) — les dessins : la largeur du viewBox suit le cadre (TrackerKurve,
+   LosGrafik), donc le texte garde sa taille ; légende EN LIGNE (ses pastilles n'héritent plus du 100 % des dessins),
+   axes en petit et discrets, traits fins (la propriété CSS l'emporte sur l'attribut SVG). Mise en forme seule. */
+.trk-kurve .trk-legende { align-items: center; gap: var(--sp-1) var(--sp-3); margin-bottom: var(--sp-2); color: var(--tx-muted); }
+.trk-kurve .trk-legende > span { display: inline-flex; align-items: center; gap: var(--sp-1); white-space: nowrap; }
+.trk-kurve .trk-legende svg { display: inline-block; flex: 0 0 auto; width: 22px; height: 10px; margin: 0; overflow: visible; }
+.trk-kurve > svg text { font-size: var(--fs-xs); fill: var(--tx-muted); font-variant-numeric: tabular-nums; }
+.trk-kurve > svg text.trk-label { fill: var(--tinte); }
+.trk-kurve > svg path { stroke-width: 1.5; }
+.trk-kurve > svg path[stroke="currentColor"] { stroke-width: 2; }
+.trk-kurve .trk-legende line { stroke-width: 1.5; }

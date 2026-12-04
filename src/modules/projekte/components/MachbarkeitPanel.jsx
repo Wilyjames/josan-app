@@ -15,7 +15,7 @@
 //  « faisable ». Les lectures lourdes (dossiers, matériel, logements) ne
 //  partent qu'au clic : un projet qu'on ne simule pas ne coûte rien.
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { PjPlus } from "../projektDetailStil.js";   /* M12 hotfix 04.12 : icône au trait */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -136,7 +136,7 @@ export default function MachbarkeitPanel({
             <DatumFeld className="inp" value={form.von} onChange={(e) => set({ von: e.target.value })} /></label>
           <label>{tt("bis")}
             <DatumFeld className="inp" value={form.bis} onChange={(e) => set({ bis: e.target.value })} /></label>
-          {form.funktionen.map((x, i) => (
+          <div className="mbk-funktionen">{/* M12 hotfix 04.12 : une grille ; « + Funktion » sur la ligne des champs */}{form.funktionen.map((x, i) => (
             <label key={"f" + i} className="mbk-funktion">{tt("Funktion je Schicht")}
               <span className="kf-lt-akt">
                 <JosanWahl className="inp" data-anker={`machbarkeit.funktion-${i}`} value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
@@ -146,9 +146,9 @@ export default function MachbarkeitPanel({
                 <input className="inp w-kurz" type="number" min="1" value={x.anzahl} title={tt("Anzahl")}
                   onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, anzahl: e.target.value } : y) })} />
               </span></label>))}
-          <div className="fakt mbk-plus">
-            <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}>➕ {tt("Funktion")}</button>
-          </div>
+          <div className="fakt mbk-plus" style={{ "--mbk-zeile": form.funktionen.length || 1 }}>
+            <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}><PjPlus />{tt("Funktion")}</button>
+          </div></div>
           <label title={tt("Material (Name: Menge, Komma)")}>{tt("Material")}
             <input className="inp" placeholder="ATWS: 1" defaultValue={sollMaterialText(form.material)}
               /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) ; la Menge reste un texte, vide = non dite */
@@ -167,7 +167,7 @@ export default function MachbarkeitPanel({
               onChange={(e) => set({ preisProNachtEuro: e.target.value })} /></label>
           <div className="fakt mbk-tat">
             <button className={lauf ? "btn-ghost mbk-pruefen" : "btn-prim mbk-pruefen"} data-anker="machbarkeit.pruefen" onClick={pruefen}>
-              🧭 {lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
+              {secIkone("🧭")}{lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
           </div>
         </div>
 
