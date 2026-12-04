@@ -76,7 +76,7 @@ async function kontext(sb: SB) {
 }
 function projektSicht(p: Obj, e: Obj | undefined) {
   const anrs = Array.isArray(p.anrs) ? p.anrs.map((a: unknown) => String(a).trim()).filter(Boolean) : [];
-  return { key: String(p.id), name: String(p.titel || ""), anrs,
+  return { key: String(p.id), name: String(p.titel || ""), anrs, unterschriftVorFreigabe: p.unterschrift_vor_freigabe !== false,
     anummer: anrs.join(", ") || String(p.pnr || ""), baustelle: Array.isArray(p.baustellen) ? p.baustellen.join(", ") : "",
     einstellungen: e ? { zustaendig: e.zustaendig, vertretung: e.vertretung, empfaenger: { an: e.an, cc: e.cc, bcc: e.bcc },
       betreff: e.betreff, text: e.text, aktiv: e.aktiv === true } : { aktiv: false }, plan: { ...(e && e.plan) } };
@@ -111,7 +111,13 @@ async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: O
 /** Envoie un lot (règle d'or rejugée par le SQL à l'ouverture ET juste avant /sendMail ; jamais de double envoi). */
 async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs: Obj[]; periode: Obj; lns: Obj[];
   art: string; grund?: string | null; ich?: string | null; von?: string | null; text?: string | null; r1204?: Obj }) {
-  const r1204 = ctx.r1204 || {};
+  let r1204 = ctx.r1204 || {};
+  if (r1204.signaturPflicht) {   // M10-C5 C1-D2 : les LN signés par le bureau (zone ln_management), lus au serveur
+    const ids = ctx.lns.map((l: Obj) => String(l.id));
+    const { data: sig, error: se } = ids.length ? await sb.rpc("ln_mail_buero_signiert", { p_dok_ids: ids }) : { data: [], error: null };
+    if (se) return { ok: false, grund: "db" };
+    r1204 = { ...r1204, signiert: (sig || []).map((x: unknown) => String(typeof x === "object" && x ? Object.values(x as Obj)[0] : x)) };
+  }
   const v = K.versandVorbereiten({ projekt: ctx.projekt, global: ctx.global, absender: ctx.abs, lns: ctx.lns, periode: ctx.periode,
     ich: ctx.ich || null, firma: ctx.global.firma, nummer: NUMMER, textOverride: ctx.text ?? null, regeln: r1204 });
   // M10-C5 D-C3-5 (clé ln:mail_nummer_pflicht_1204) : LN sans numéro → rien ne part, cloche au LN-Management (retirée au prochain envoi réussi)
@@ -122,6 +128,14 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
       p_daten: { projekt: ctx.projekt.key, periode: ctx.periode.schluessel, lns: v.ohneNummer.slice(0, 50) } });
     log({ ereignis: "versand", ok: false, grund: "ohne_nummer", lns: v.ohneNummer.length });
     return { ok: false, grund: "ohne_nummer", ohne_nummer: v.ohneNummer.length };
+  }
+  if (!v.ok && v.grund === "ohne_signatur") {   // M10-C5 C1-D2 (clé ln:mail_signatur_pflicht_1204)
+    const sgSchluessel = `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
+    await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: sgSchluessel, p_titel: "LN ohne Unterschrift — nicht gesendet",
+      p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${v.ohneSignatur.length} freigegebene LN ohne Unterschrift des LN-Managements — nichts wurde gesendet. Bitte unterschreiben, dann « Jetzt versenden ».`,
+      p_daten: { projekt: ctx.projekt.key, periode: ctx.periode.schluessel, lns: v.ohneSignatur.slice(0, 50) } });
+    log({ ereignis: "versand", ok: false, grund: "ohne_signatur", lns: v.ohneSignatur.length });
+    return { ok: false, grund: "ohne_signatur", ohne_signatur: v.ohneSignatur.length };
   }
   if (!v.ok) return { ok: false, grund: v.grund };
   const a = v.auftrag;
@@ -165,6 +179,7 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   await fertig(r.ok, r);
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
   if (r.ok && r1204.nummerPflicht) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: nrSchluessel });
+  if (r.ok && r1204.signaturPflicht) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200) });
   if (r.ok && r1204.verlauf) {   // M10-C5 D-C3-10 (clé ln:mail_verlauf_1204) : Verlauf de l'app ET du document LN ; un échec de trace ne défait pas l'envoi, il se dit
     const { data: spur, error: se } = await sb.rpc("ln_mail_verlauf_eintragen", { p_versand_id: b.id });
     log({ ereignis: "verlauf", versand_id: b.id, ok: !se && !!spur?.ok, dokumente: spur?.dokumente ?? null, code: se?.code || null });
@@ -347,6 +362,7 @@ const MELDUNG: Record<string, string> = {
   berechtigung: "Diese Adresse ist für den Versand nicht freigegeben.",
   nichts: "Keine freigegebenen Leistungsnachweise in diesem Zeitraum.",
   text_zu_lang: "Der Text ist zu lang (höchstens 8000 Zeichen).",
+  ohne_signatur: "Nicht gesendet: freigegebene LN ohne Unterschrift des LN-Managements. Bitte zuerst unterschreiben.",   // M10-C5 C1-D2
   ohne_nummer: "Nicht gesendet: freigegebene LN ohne Nummer (F/K/L/M). Bitte im Projekt den LN-Buchstaben setzen — das LN-Management ist benachrichtigt.",   // M10-C5 D-C3-5
   anr_mehrdeutig: "Diese A-Nummer gehört zu mehreren Büro-Projekten — LN ohne Projektzuordnung werden nicht versendet.",
 };

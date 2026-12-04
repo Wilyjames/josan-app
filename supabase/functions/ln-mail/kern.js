@@ -293,6 +293,10 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
     const ohne = lnsOhneNummer(senden);
     if (ohne.length) return { ok: false, grund: "ohne_nummer", ohneNummer: ohne.map((l) => l.id), abgelehnt };
   }
+  if (r1204.signaturPflicht && Array.isArray(r1204.signiert)) {   // C1-D2 (clé ln:mail_signatur_pflicht_1204) : sans signature bureau, rien ne part
+    const ohne = lnsOhneSignatur(senden, r1204.signiert, { pflicht: !(projekt && projekt.unterschriftVorFreigabe === false) });
+    if (ohne.length) return { ok: false, grund: "ohne_signatur", ohneSignatur: ohne.map((l) => l.id), abgelehnt };
+  }
   const einst = (projekt && projekt.einstellungen) || {};
   const g = global || {};   // M10-C5 D-C3-1 : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) »
   const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
