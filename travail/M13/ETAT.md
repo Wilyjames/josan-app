@@ -22,3 +22,15 @@ Les deux `!important` sont NÉCESSAIRES (preuve : retirés, mobil-a/p2-bureau-te
 
 Revue M3 : régression ref JosanWahl (React 19) corrigée → 35e5c3b641 (banc josanwahl-ref-1203-chromium), EN PROD 22:32Z avec la migration 20261203004130.
 POINT D'ARRÊT : 8 bancs sur 8 verts. Tête c9f177d165 (option a), à poser au train suivant. Hors liste, rouge déjà sur la base : wortlaut-474-portrait ⑥.
+
+## 04.12 — liste M9 (via M3), tête 2ef36a7860
+| banc | cause | correctif | commit |
+|---|---|---|---|
+| wortlaut-474-portrait ⑥ | garde de l'ordre des blocs ignorait le 3ᵉ appendice MOBIL-A (f0c191eabd) | fin exacte reconnue, témoins refusés | 58fec59d59 |
+| wache1-jede-tabelle | 004130 classe après la création (0480 posée) | SPAETER_KLASSIERT | 4862e1082c |
+| b3-qualis-ungelesen-garde | nachreichenZiel (C40) : spread après Array.isArray | exception écrite | c3bf86b38b |
+| n339 ⑮bis | 016386a208 : 28ᵉ porte avec statut | compte 27→28 | dd7824c020 |
+| w2-p16 ④ ×4 | bac à sable sans fehlerZaehlerSenderSetzen (016386a208) | liaison fournie | 2f2905d193 |
+| agenten-r21 A12 ×2 (UTC) | jour de l'appareil (n°252), banc sans TZ | TZ épinglé | 2ef36a7860 |
+Laissés : plan-als-bild (App.jsx, M9) ; wortlaut-477 ③ (décision M3/M9, cloches kraftstoff sans clé) ; register-v5 (ln, M9) ; vertretung-pglite (M9).
+POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 2ef36a7860.
