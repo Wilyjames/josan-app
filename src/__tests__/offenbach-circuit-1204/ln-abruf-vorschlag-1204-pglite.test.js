@@ -15,7 +15,8 @@ import * as W from "./offenbach-circuit-1204-pglite-welt.js";
 import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
 import { lnwVarianteFuerDokument } from "../../modules/ln/projektBuero.js";
 import { modellStand } from "../../modules/projekte/nachtragModell.js";
-import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufVorschlag, lnZeilenAusDokument, ABRUF_TABELLE } from "../../lib/lv/lnAbrufTabelle.js";
+import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufVorschlag, lnZeilenAusDokument, ABRUF_TABELLE, abrufHinzufuegen, abrufAbweichungen } from "../../lib/lv/lnAbrufTabelle.js";
+import { D_FREIGABE_ZURUECK } from "../../lib/dokument/objekt.js";
 
 const LN_ID = "dok-d1-ln1";
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
@@ -90,13 +91,23 @@ describe("lot D1 · LN freigegeben → proposition → confirmation → RE fehlt
     const abruf = abrufAusVorschlag(S.v, { datum: "2026-12-16" });
     expect(abruf).toMatchObject({ ln: "F-2026-0001", rechnungNr: "", datum: "2026-12-16" });
     expect(Object.keys(abruf.mengen).length).toBeGreaterThan(0);
-    expect(await W.projektAendern(db, "projektmanager", (p) => ({ ...p, lose: p.lose.map((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] })) }))).toMatchObject({ ok: true });
+    // la porte existante (abrufe du Los), avec l'updater idempotent du lot (D38)
+    expect(await W.projektAendern(db, "projektmanager", (p) => ({ ...p, lose: p.lose.map((l) => (l.id === S.v.losId ? abrufHinzufuegen(abruf)(l) : l)) }))).toMatchObject({ ok: true });
     const l = await losStand();
     expect(l.ln).toMatchObject([{ ln: "F-2026-0001", status: "RE fehlt" }]);
     expect(l.ln[0].wertNettoCt).toBeGreaterThan(0);
     const projekt = await W.projektLesen(db);
     expect(abrufVorschlaegeFuerProjekt(projekt, (await W.kvLesen(db, "state:dokumente")).value)).toEqual([]);
     S.abruf = abruf; S.wert = l.ln[0].wertNettoCt;
+  });
+
+  it("⑧b D38 · une seconde confirmation (second clic, second onglet) : toujours UN Abruf ; aucun écart signalé", async () => {
+    const vorher = md5(JSON.stringify((await W.projektLesen(db)).lose));
+    expect(await W.projektAendern(db, "projektmanager", (p) => ({ ...p, lose: p.lose.map((l) => (l.id === S.v.losId ? abrufHinzufuegen(S.abruf)(l) : l)) }))).toMatchObject({ ok: true });
+    const p = await W.projektLesen(db);
+    expect(p.lose[0].abrufe.filter((a) => a.ln === "F-2026-0001")).toHaveLength(1);
+    expect(md5(JSON.stringify(p.lose))).toBe(vorher);
+    expect(abrufAbweichungen(p, (await W.kvLesen(db, "state:dokumente")).value)).toEqual([]);
   });
 
   it("⑨ Rechnungs-Nr. + Rechnung brutto → « RE offen »", async () => {
@@ -111,5 +122,18 @@ describe("lot D1 · LN freigegeben → proposition → confirmation → RE fehlt
     expect(l.ln[0].status).toBe("Bezahlt");
     const pos = Object.fromEntries(l.positionen.map((x) => [x.nr, x]));
     for (const [nr, m] of Object.entries(S.abruf.mengen)) expect(pos[nr].mengeBezahlt, nr).toBeCloseTo(m, 6);
+  });
+
+  it("⑪ D38 · Freigabe RETIRÉE après paiement : l'écart est signalé, l'Abruf confirmé et « Bezahlt » ne changent pas, rien n'est reproposé", async () => {
+    const vorher = md5(JSON.stringify((await W.projektLesen(db)).lose));
+    const d = await W.dokLesen(db, LN_ID);
+    expect((await W.dokSetzen(db, "lnb", W.freigabeEintragen(d, { dateiId: "dokp-d1-1", art: D_FREIGABE_ZURUECK, am: "2026-12-22T09:00:00.000Z" }))).ok).toBe(true);
+    const lns = await q("select freigegeben from public.ln_mail_lns('2026-12-14','2026-12-20') where dok_id = $1", [LN_ID]);
+    expect(lns).toEqual([{ freigegeben: false }]);
+    const p = await W.projektLesen(db); const docs = (await W.kvLesen(db, "state:dokumente")).value;
+    expect(abrufAbweichungen(p, docs)).toMatchObject([{ ln: "F-2026-0001", art: "nicht_mehr_freigegeben" }]);
+    expect(abrufVorschlaegeFuerProjekt(p, docs)).toEqual([]);
+    expect(md5(JSON.stringify(p.lose))).toBe(vorher);
+    expect((await losStand()).ln[0].status).toBe("Bezahlt");
   });
 });

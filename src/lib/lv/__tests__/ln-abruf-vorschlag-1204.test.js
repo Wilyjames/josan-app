@@ -7,7 +7,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { INFRAGO_LEGENDE } from "../../lnwVordruck.js";
 import { D_FREIGABE_ZURUECK } from "../../dokument/objekt.js";
-import { abrufVorschlag, abrufVorschlaegeFuerProjekt, abrufAusVorschlag, lnZeilenAusDokument, lnAbrufVorschlagAn, ABRUF_TABELLE,
+import { abrufVorschlag, abrufVorschlaegeFuerProjekt, abrufAusVorschlag, lnZeilenAusDokument, lnAbrufVorschlagAn, ABRUF_TABELLE, abrufHinzufuegen, abrufAbweichungen, ABWEICHUNG_TEXT,
   BUCHSTABE_ZU_KLAEREN, BUCHSTABE_OHNE_POSITION, GRUND_TEXT, LN_ABRUF_VORSCHLAG_SCHALTER, posNr } from "../lnAbrufTabelle.js";
 
 const LV = ["01.01.0010", "01.01.0020", "01.01.0030", "01.01.0040", "01.01.0050", "01.02.0010", "01.02.0020", "01.02.0030", "01.02.0040", "01.02.0050",
@@ -202,10 +202,10 @@ describe("⑥ les lignes d'un LN, le projet, la confirmation", () => {
   });
   it("abrufAusVorschlag : l'Abruf de la porte existante ({ ln, rechnungNr, datum, mengen }) — seules les lignes avec position partent", () => {
     const v = abrufVorschlaegeFuerProjekt(projekt(), [dok({ tabellen: { blatt1: [zeileDok({ nz: "3" })] } })])[0];
-    expect(abrufAusVorschlag(v, { datum: "2026-12-16" })).toEqual({ ln: "F-2026-0001", rechnungNr: "", datum: "2026-12-16", mengen: { "01.01.0010": 8.5, "01.01.0020": 1 } });
+    expect(abrufAusVorschlag(v, { datum: "2026-12-16" })).toEqual({ ln: "F-2026-0001", rechnungNr: "", datum: "2026-12-16", mengen: { "01.01.0010": 8.5, "01.01.0020": 1 }, ausLn: { dokId: "dok-d1-1", version: 1 } });
     // la Leitung donne 0030 à la ligne « nuit » et retire la ZSS
     const i = v.zeilen.findIndex((z) => z.grund === "nacht"); const j = v.zeilen.findIndex((z) => z.position === "01.01.0020");
-    expect(abrufAusVorschlag(v, { wahl: { [i]: "01.01.0030.", [j]: "" } })).toEqual({ ln: "F-2026-0001", rechnungNr: "", datum: null, mengen: { "01.01.0010": 8.5, "01.01.0030": 3 } });
+    expect(abrufAusVorschlag(v, { wahl: { [i]: "01.01.0030.", [j]: "" } })).toEqual({ ln: "F-2026-0001", rechnungNr: "", datum: null, mengen: { "01.01.0010": 8.5, "01.01.0030": 3 }, ausLn: { dokId: "dok-d1-1", version: 1 } });
     expect(abrufAusVorschlag({ ln: "X", zeilen: [{ position: null, menge: 3 }] })).toBe(null);
     expect(abrufAusVorschlag(null)).toBe(null);
   });
@@ -217,5 +217,73 @@ describe("⑦ la clé", () => {
     _readFromFuerBank({}); expect(lnAbrufVorschlagAn()).toBe(false);
     _readFromFuerBank({ [LN_ABRUF_VORSCHLAG_SCHALTER]: "ja" }); expect(lnAbrufVorschlagAn()).toBe(false);
     _readFromFuerBank({ [LN_ABRUF_VORSCHLAG_SCHALTER]: "an" }); expect(lnAbrufVorschlagAn()).toBe(true);
+  });
+});
+
+describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, aucun écran ne l'appelle", () => {
+  it("mêmes objets → le même résultat (identité), gelé ; autre liste de documents → recalculé", () => {
+    const p = projekt(); const docs = [dok()];
+    const a = abrufVorschlaegeFuerProjekt(p, docs);
+    expect(abrufVorschlaegeFuerProjekt(p, docs)).toBe(a);
+    expect(Object.isFrozen(a)).toBe(true);
+    expect(abrufVorschlaegeFuerProjekt(p, [dok()])).not.toBe(a);
+    expect(abrufVorschlaegeFuerProjekt(p, [dok()])).toEqual(a);
+  });
+  it("un an de LN (52 LN de 7 jours × 10 personnes = 3 640 lignes) + 500 autres documents : premier calcul < 1 s, second ~0", async () => {
+    const tage = ["MO", "DI", "MI", "DO", "FR", "SA", "SO"];
+    const ln = (w) => dok({ id: `dok-y-${w}`, wurzel: `dok-y-${w}`, lnNummer: `F-2027-${String(w + 1).padStart(4, "0")}`, tabellen: Object.fromEntries(tage.map((t, i) => [`blatt${i + 1}`,
+      [...Array.from({ length: 10 }, (_, k) => zeileDok({ name: `Person ${k} (erfunden)`, datumLang: `${i + 1}.`, tag: t, taetigkeit: ["C", "A", "A", "F", "L", "O", "M", "K", "D", "A"][k], svs: "8,5", nz: k === 3 ? "2" : null })), { leer: true }]])) });
+    const docs = [...Array.from({ length: 52 }, (_, w) => ln(w)), ...Array.from({ length: 500 }, (_, i) => ({ id: `fremd-${i}`, vorlage: "X", tabellen: {} }))];
+    const p = projekt();
+    const t0 = performance.now(); const v = abrufVorschlaegeFuerProjekt(p, docs); const t1 = performance.now(); abrufVorschlaegeFuerProjekt(p, docs); const t2 = performance.now();
+    expect(v).toHaveLength(52);
+    expect(t1 - t0).toBeLessThan(1000);
+    expect(t2 - t1).toBeLessThan(5);
+    if (process.env.D1_MESSUNG) (await import("node:fs")).writeFileSync(process.env.D1_MESSUNG, JSON.stringify({ zeilen: 52 * 70, ersterMs: Math.round((t1 - t0) * 10) / 10, memoMs: Math.round((t2 - t1) * 1000) / 1000 }));
+  });
+  it("hors clé, aucun coût au rendu : aucun fichier de l'app n'importe le module (seuls lib/lv et les bancs)", async () => {
+    const { execSync } = await import("node:child_process");
+    const treffer = execSync("git grep -l lnAbrufTabelle -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
+    expect(treffer.filter((f) => !/__tests__\//.test(f) && f !== "src/lib/lv/lnAbrufTabelle.js")).toEqual([]);
+  });
+});
+
+describe("⑨ D38 · seuls les LN freigegeben ; un LN modifié ou retiré après confirmation : signalé, l'Abruf ne change jamais", () => {
+  const bestaetigt = () => { const v = abrufVorschlaegeFuerProjekt(projekt(), [dok()])[0]; return projekt([abrufAusVorschlag(v, { datum: "2026-12-16" })]); };
+  it("confirmé, LN inchangé : rien à signaler, plus de proposition", () => {
+    const p = bestaetigt();
+    expect(abrufAbweichungen(p, [dok()])).toEqual([]);
+    expect(abrufVorschlaegeFuerProjekt(p, [dok()])).toEqual([]);
+  });
+  it("Freigabe retirée → « nicht_mehr_freigegeben » ; version neuve non libérée → idem ; LN disparu → « nicht_gefunden » ; l'Abruf identique", () => {
+    const p = bestaetigt(); const avant = JSON.stringify(p);
+    const zurueck = dok({ entscheidungen: [FREIGABE, { ...FREIGABE, art: D_FREIGABE_ZURUECK, am: "2026-12-18T10:00:00.000Z" }] });
+    expect(abrufAbweichungen(p, [zurueck])).toEqual([{ losId: "los-010", ln: "F-2026-0001", art: "nicht_mehr_freigegeben", text: ABWEICHUNG_TEXT.nicht_mehr_freigegeben }]);
+    expect(abrufAbweichungen(p, [dok(), dok({ id: "dok-d1-2", version: 2, vorgaenger: "dok-d1-1" })]).map((x) => x.art)).toEqual(["nicht_mehr_freigegeben"]);
+    expect(abrufAbweichungen(p, [])).toEqual([{ losId: "los-010", ln: "F-2026-0001", art: "nicht_gefunden", text: ABWEICHUNG_TEXT.nicht_gefunden }]);
+    expect(abrufVorschlaegeFuerProjekt(p, [zurueck])).toEqual([]);
+    expect(JSON.stringify(p)).toBe(avant);
+  });
+  it("nouvelle version LIBÉRÉE (quantités changées) → « neue_fassung » signalé, pas de seconde proposition, l'Abruf identique", () => {
+    const p = bestaetigt(); const avant = JSON.stringify(p);
+    const v2 = dok({ id: "dok-d1-2", version: 2, vorgaenger: "dok-d1-1", entscheidungen: [{ ...FREIGABE, version: 2 }], tabellen: { blatt1: [zeileDok({ svs: "10" })] } });
+    expect(abrufAbweichungen(p, [dok(), v2]).map((x) => x.art)).toEqual(["neue_fassung"]);
+    expect(abrufVorschlaegeFuerProjekt(p, [dok(), v2])).toEqual([]);
+    expect(JSON.stringify(p)).toBe(avant);
+  });
+  it("un Abruf saisi à la main (sans origine) n'est pas jugé (hier)", () => {
+    expect(abrufAbweichungen(projekt([{ ln: "F-2026-0001", mengen: { "01.01.0010": 1 } }]), [])).toEqual([]);
+  });
+});
+
+describe("⑩ D38 · idempotence de la porte : deux confirmations = un Abruf", () => {
+  it("abrufHinzufuegen : le même LN-Nr. une seconde fois → le Los rendu tel quel", () => {
+    const a = abrufAusVorschlag(abrufVorschlaegeFuerProjekt(projekt(), [dok()])[0]);
+    const los1 = abrufHinzufuegen(a)({ id: "los-010", abrufe: [] });
+    expect(los1.abrufe).toHaveLength(1);
+    const los2 = abrufHinzufuegen(a)(los1);
+    expect(los2).toBe(los1);
+    expect(abrufHinzufuegen(null)(los1)).toBe(los1);
+    expect(abrufHinzufuegen(a)({ id: "x" }).abrufe).toEqual([a]);
   });
 });

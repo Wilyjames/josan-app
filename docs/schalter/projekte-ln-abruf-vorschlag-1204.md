@@ -14,6 +14,10 @@ Schlüssel **CLIENT** (`read_from`), Standard **AUS**. Keine Migration, keine Ed
     (gleiche LN-Nr. : idempotent) ;
   - `abrufAusVorschlag(vorschlag, { wahl, datum })` : der Abruf für die bestehende Tür (`{ ln, rechnungNr, datum, mengen }`, wie
     `LnErfassen#onSpeichern`).
+  - `abrufHinzufuegen(abruf)` (D38) : der Updater für die bestehende Tür ; gleiche LN-Nr. schon im Los → Los unverändert (zwei Klicks = ein Abruf) ;
+  - `abrufAbweichungen(projekt, dokumente)` (D38) : übernommene Abrufe, deren LN danach zurückgezogen, nicht mehr vorhanden oder neu
+    freigegeben wurde — zum ANZEIGEN ; der Abruf selbst ändert sich nie. Ein Abruf aus einem Vorschlag trägt `ausLn: { dokId, version }`.
+  - Der Vorschlag wird memoisiert (gleiche Objekte → keine Rechnung). Gemessen : 3 640 LN-Zeilen in ~15 ms.
 - Nichts ruft das Modul heute auf. Die Bildschirme (M11) und das LN-Modell (M13) werden NICHT geändert. Die Diffs für das Einhängen
   stehen im Bericht `travail/M10/GRAND-CHANTIER/C/d1-abruf.md` (« pour arbitrage M3 »).
 

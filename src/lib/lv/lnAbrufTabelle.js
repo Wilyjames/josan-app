@@ -169,19 +169,35 @@ export function abrufVorschlag(lnZeilen, lv = null) {
  *  Rien n'est écrit : `los.abrufe` ne change qu'à la confirmation de la Leitung (abrufAusVorschlag + la porte existante).
  *  → [{ losId, ln, dokId, version, zeilen }]  (losId null si le projet a plusieurs Lose : la Leitung choisit)
  */
+// D38 (M40) : le calcul est MÉMOÏSÉ par identité des deux entrées (le projet et la liste des documents, tels que la requête les rend) :
+// un second rendu avec les mêmes objets ne recalcule rien. WeakMap : rien n'est retenu quand l'écran lâche ses objets.
+const MEMO = new WeakMap();
 export function abrufVorschlaegeFuerProjekt(projekt, dokumente) {
+  if (projekt && typeof projekt === "object" && Array.isArray(dokumente)) {
+    const proProjekt = MEMO.get(dokumente) || new WeakMap(); MEMO.set(dokumente, proProjekt);
+    if (proProjekt.has(projekt)) return proProjekt.get(projekt);
+    const r = Object.freeze(vorschlaegeRechnen(projekt, dokumente)); proProjekt.set(projekt, r); return r;
+  }
+  return vorschlaegeRechnen(projekt, dokumente);
+}
+/** Le LN en vigueur de chaque chaîne du projet : { ln, dok (version en vigueur), frei (freigegeben ?) } par LN-Nr. */
+function lnStaende(p, dokumente) {
+  const liste = (Array.isArray(dokumente) ? dokumente : []).filter((d) => d && typeof d === "object" && txt(d.lnProjekt) === txt(p.id));
+  const aus = new Map();
+  for (const w of new Set(liste.map((d) => txt(d.wurzel) || txt(d.id)))) {
+    const d = aktuelleVersion(liste, w);
+    if (d && txt(d.lnNummer)) aus.set(txt(d.lnNummer), { ln: txt(d.lnNummer), dok: d, frei: !!letzteFreigabe(d) });
+  }
+  return aus;
+}
+function vorschlaegeRechnen(projekt, dokumente) {
   const p = projekt && typeof projekt === "object" ? projekt : null;
   if (!p || !txt(p.id)) return [];
   const lose = Array.isArray(p.lose) ? p.lose.filter(Boolean) : [];
   const schon = new Set(lose.flatMap((l) => (Array.isArray(l.abrufe) ? l.abrufe : []).map((a) => txt(a && a.ln))).filter(Boolean));
-  const liste = (Array.isArray(dokumente) ? dokumente : []).filter((d) => d && typeof d === "object" && txt(d.lnProjekt) === txt(p.id));
-  const wurzeln = [...new Set(liste.map((d) => txt(d.wurzel) || txt(d.id)))];
   const aus = [];
-  for (const w of wurzeln) {
-    const d = aktuelleVersion(liste, w);
-    if (!d || !letzteFreigabe(d)) continue;
-    const ln = txt(d.lnNummer);
-    if (!ln || schon.has(ln)) continue;
+  for (const { ln, dok: d, frei } of lnStaende(p, dokumente).values()) {
+    if (!frei || schon.has(ln)) continue;
     const los = lose.length === 1 ? lose[0] : null;
     aus.push({ losId: los ? txt(los.id) || null : null, ln, dokId: txt(d.id), version: d.version || 1,
       zeilen: abrufVorschlag(lnZeilenAusDokument(d), los ? los.positionen : null) });
@@ -204,5 +220,50 @@ export function abrufAusVorschlag(vorschlag, { wahl = {}, datum = null } = {}) {
     if (!pos || !(m > 0)) return;
     mengen[pos] = rund((mengen[pos] || 0) + m);
   });
-  return Object.keys(mengen).length ? { ln: txt(v.ln), rechnungNr: "", datum: datum || null, mengen } : null;
+  // `ausLn` (D38) : d'où vient l'Abruf (le document et SA version libérée) — pour signaler une version libérée plus récente ou un LN retiré
+  return Object.keys(mengen).length ? { ln: txt(v.ln), rechnungNr: "", datum: datum || null, mengen, ...(txt(v.dokId) ? { ausLn: { dokId: txt(v.dokId), version: Number(v.version) || 1 } } : {}) } : null;
+}
+
+/**
+ *  D38 (M40) · LA PORTE, IDEMPOTENTE : l'updater à passer à `onLos` (la porte existante). Un Abruf du même LN-Nr. déjà dans le Los →
+ *  le Los RENDU TEL QUEL (deux clics, deux onglets : un seul Abruf ; l'updater s'applique sur l'état frais relu par la porte).
+ */
+export function abrufHinzufuegen(abruf) {
+  return (los) => {
+    const l = los && typeof los === "object" ? los : {};
+    const abrufe = Array.isArray(l.abrufe) ? l.abrufe : [];
+    if (!abruf || !txt(abruf.ln) || abrufe.some((a) => a && txt(a.ln) === txt(abruf.ln))) return l;
+    return { ...l, abrufe: [...abrufe, abruf] };
+  };
+}
+
+/**
+ *  D38 (M40) · UN LN CONFIRMÉ PUIS MODIFIÉ OU RETIRÉ : l'Abruf confirmé ne change JAMAIS (rien n'est écrit ici) ; l'écart est rendu
+ *  pour être SIGNALÉ. → [{ losId, ln, art, text }] avec art :
+ *   · « nicht_mehr_freigegeben » : la version en vigueur du LN n'est plus libérée (Freigabe retirée, ou version neuve non libérée) ;
+ *   · « nicht_gefunden »         : le LN n'est plus parmi les documents du projet ;
+ *   · « neue_fassung »           : une AUTRE version du LN est libérée et en vigueur que celle d'où l'Abruf est venu.
+ *  Ne juge que les Abrufe nés d'une proposition (`ausLn`) : un Abruf saisi à la main n'est pas jugé (hier).
+ */
+export const ABWEICHUNG_TEXT = Object.freeze({
+  nicht_mehr_freigegeben: "LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen",
+  nicht_gefunden: "LN nicht mehr vorhanden — Abruf unverändert, bitte prüfen",
+  neue_fassung: "Neue freigegebene Fassung des LN nach der Übernahme — Abruf unverändert, bitte prüfen",
+});
+export function abrufAbweichungen(projekt, dokumente) {
+  const p = projekt && typeof projekt === "object" ? projekt : null;
+  if (!p || !txt(p.id)) return [];
+  const st = lnStaende(p, dokumente);
+  const aus = [];
+  for (const l of Array.isArray(p.lose) ? p.lose.filter(Boolean) : []) for (const a of Array.isArray(l.abrufe) ? l.abrufe : []) {
+    const ln = txt(a && a.ln);
+    const her = a && a.ausLn && typeof a.ausLn === "object" ? a.ausLn : null;
+    if (!ln || !her) continue;
+    const s = st.get(ln);
+    const art = !s ? "nicht_gefunden" : !s.frei ? "nicht_mehr_freigegeben" : null;
+    const neu = !art && (txt(s.dok.id) !== txt(her.dokId) || (Number(s.dok.version) || 1) !== (Number(her.version) || 1));
+    const was = art || (neu ? "neue_fassung" : null);
+    if (was) aus.push({ losId: txt(l.id) || null, ln, art: was, text: ABWEICHUNG_TEXT[was] });
+  }
+  return aus;
 }
