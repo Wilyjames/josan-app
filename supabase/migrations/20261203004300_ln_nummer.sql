@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261203004200_ln_nummer.sql — M9 (03.12.2026), lot OF-1 « Offenbach », tranche DB : le NUMÉRO de LN par lettre de projet.
+-- 20261203004300_ln_nummer.sql — M9 (03.12.2026), lot OF-1 « Offenbach », tranche DB : le NUMÉRO de LN par lettre de projet.
 -- Spec : bus travail/M3/OFFENBACH-LN-MAIL-1203.md (OF-1). Clé ln:projekt_buero_1203 (AUS). 20261203000700 n'est PAS modifiée.
 -- =============================================================================
 -- LE NUMÉRO : « <Lettre>-<AAAA>-<NNNN> » (ex. F-2026-0001). Le compteur est PAR PROJET et PAR ANNÉE, tiré à la
@@ -40,7 +40,7 @@
 --  REJOUABLE : oui (if not exists, create or replace, drop trigger if exists, on conflict).
 --  FICHE : docs/schalter/ln-projekt-buero-1203.md. BANCS : src/modules/ln/__tests__/of1-ln-nummer-*.test.js
 --
--- INVERSE (supabase/rollback/20261203004200_ln_nummer_inverse.sql, JAMAIS JOUÉ D'OFFICE, acte de M3) :
+-- INVERSE (supabase/rollback/20261203004300_ln_nummer_inverse.sql, JAMAIS JOUÉ D'OFFICE, acte de M3) :
 --   refuse 55000 tant que read_from["ln:projekt_buero_1203"] = 'an' ; puis retire la garde trg_18e (Probe réalignée)
 --   et les fonctions ②③, et remet le corps de app_state_ln_projekt_buero_felder de 20261203000700 à l'identique ; la TABLE ① et ses compteurs RESTENT (un numéro donné ne doit jamais revenir).
 -- =============================================================================
@@ -311,7 +311,7 @@ end
 $function$;
 revoke all on function public.app_state_ln_projekt_buero_felder() from public, anon, authenticated;
 comment on function public.app_state_ln_projekt_buero_felder() is
-  'OF-1 (03.12.2026 ; étendue par 20261203004200) : sur state:projekte / demo:state:projekte, seule la Leitung (hat_recht sonder.vollzugriff) change ln_modus, unterschrift_vor_freigabe ou nachtragModell (absent = false) d''un projet (42501 sinon). Tout le reste passe comme avant.';
+  'OF-1 (03.12.2026 ; étendue par 20261203004300) : sur state:projekte / demo:state:projekte, seule la Leitung (hat_recht sonder.vollzugriff) change ln_modus, unterschrift_vor_freigabe ou nachtragModell (absent = false) d''un projet (42501 sinon). Tout le reste passe comme avant.';
 
 -- la Probe de la porte directe porte les mêmes BEFORE que app_state (règle de 20261103171100)
 do $probe$

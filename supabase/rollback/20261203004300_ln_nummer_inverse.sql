@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261203004200_ln_nummer.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
+-- INVERSE de 20261203004300_ln_nummer.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que ln:projekt_buero_1203 est « an » (éteindre D'ABORD).
 -- Retire la garde de la lettre (trg_18e_ln_buchstabe + sa fonction, Probe réalignée) et les fonctions
 -- ln_nummer_ziehen / ln_nummer_an. La table public.ln_nummer_zaehler et ses compteurs RESTENT : un numéro de LN
@@ -11,7 +11,7 @@
 do $inv$
 begin
   if coalesce((select value->>'ln:projekt_buero_1203' from public.app_config where key='read_from'),'') = 'an' then
-    raise exception 'Inverse 20261203004200 refusé : ln:projekt_buero_1203 est an' using errcode = '55000';
+    raise exception 'Inverse 20261203004300 refusé : ln:projekt_buero_1203 est an' using errcode = '55000';
   end if;
 end
 $inv$;
