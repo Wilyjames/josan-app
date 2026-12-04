@@ -3,3 +3,5 @@ src/modules/projekte/repository.js | B3
 src/modules/projekte/__tests__/b3-*.test.* | B3
 src/data/broadcast.js | B5
 src/data/__tests__/b5-*.test.* | B5
+src/modules/ln/hooks.js | B2
+src/modules/ln/management.js | B2
