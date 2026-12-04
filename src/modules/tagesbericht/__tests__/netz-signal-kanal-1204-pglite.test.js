@@ -119,7 +119,7 @@ const takt = () => q("update public.netz_signal_kanal_uhr set letzter_lauf = now
 const fenster = async () => { const h = (await eins("select extract(hour from (now() at time zone 'Europe/Berlin'))::int h")).h; return { drin: [h, (h + 2) % 24], draussen: [(h + 2) % 24, (h + 4) % 24] }; };
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204201950_netz_verantwortung_motor.sql"] });   // M10-A16c (04.12) intégration 6 : le monde du lot t6b — 201950 (décision 96) repose ausfuehren = 200800 + la ligne T17, jugée par a16c-ausfuehren-marken-1204-pglite (chaîne entière) ; son inverse refuse 55000 tant que 201950 est là (hier : toutes les migrations)
   vol = await netzVolumen(db);
   // des départs depuis les Glocken : niveau 2 (automatique) — le moteur exécute SEUL des gestes qui sonnent ; plafond de gestes large
   await q(`insert into public.netz_motor_stufen (art, element, aktion, stufe)

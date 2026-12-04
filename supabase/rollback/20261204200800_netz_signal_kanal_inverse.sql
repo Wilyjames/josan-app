@@ -5,6 +5,8 @@
 --   · tant qu'une ligne de Sammelmeldung attend (netz_signal_kanal_zustellung, digest, non délivrée) : jouer d'abord
 --     « select public.netz_signal_kanal_nachliefern(); » (délivre tout ce qui attend, clé AUS comprise) — aucun Hinweis perdu ;
 --   · tant qu'un job pg_cron appelle netz_signal_kanal_ticken (le retirer d'abord : cron.unschedule('netz-signal-digest')).
+--   · tant que netz_motor_ausfuehren porte une ligne « -- lot T17 » (20261204201950, posée APRÈS 200800 sur son corps, décision
+--     M10 96) : jouer d'abord l'inverse de 201950, sinon sa ligne serait effacée sans bruit (M10-A16c, même mécanisme que R1 / R2).
 -- ① netz_motor_ausfuehren reprend le corps de 20261202000400 À L'OCTET (copie exacte ci-dessous, sans les lignes « lot t6b ») ;
 -- ② les fonctions neuves tombent ; les QUATRE TABLES RESTENT (état, historique « qui, quand, pourquoi », trace des Hinweise
 --    non sonnés) et se relisent au re-aller (create table if not exists). Sans les lignes du moteur, aucune ligne de
@@ -28,6 +30,9 @@ begin
     if v_n > 0 then
       raise exception 'Inverse 20261204200800 refusé : un job pg_cron appelle encore netz_signal_kanal_ticken' using errcode = '55000';
     end if;
+  end if;
+  if strpos(coalesce((select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.netz_motor_ausfuehren(uuid,text)')), ''), '-- lot T17') > 0 then   -- M10-A16c (intégration 6)
+    raise exception 'Inverse 20261204200800 refusé : netz_motor_ausfuehren porte encore la ligne « lot T17 » (jouer d''abord l''inverse de 20261204201950)' using errcode = '55000';
   end if;
 end
 $inv$;

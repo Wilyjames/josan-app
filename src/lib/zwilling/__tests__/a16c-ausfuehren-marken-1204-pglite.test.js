@@ -6,6 +6,8 @@
 //   ② inverse dans l'ordre inverse strict (201990⁻¹ puis 201950⁻¹) : ausfuehren = corps de 200800 à l'octet (les lignes t6b restent)
 //   ③ relecture M40-R2 §16 R2 : avec 201990 posée, l'inverse de 201950 REFUSE 55000 (ticken porte « -- lot T1-greffe ») et ne change
 //      rien ; après 201990⁻¹ il passe (ticken = 200400 à l'octet) ; sans 201990 : banc a16-verantwortung-motor ③ (monde sans 201990)
+//   ④ même mécanisme pour T6b : avec 201950 posée, l'inverse de 200800 REFUSE 55000 (ausfuehren porte « -- lot T17 ») ; après
+//      201990⁻¹ puis 201950⁻¹ il passe (ausfuehren = corps de 000400 à l'octet)
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -20,6 +22,8 @@ const INV1990 = lies("supabase/rollback/20261204201990_netz_schritt_ende_greffe_
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); if (i < 0) return null; const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
 const SIG = "public.netz_motor_ausfuehren(uuid,text)";
 const T1 = lies("supabase/migrations/20261204200400_netz_schritt_ende.sql");
+const INV800 = lies("supabase/rollback/20261204200800_netz_signal_kanal_inverse.sql");
+const P400 = lies("supabase/migrations/20261202000400_netz_perf_lauf.sql");
 const zeilen = (t, m) => t.split("\n").filter((z) => z.includes(m)).length;
 
 let db;
@@ -64,6 +68,20 @@ describe("décision M10 96 : netz_motor_ausfuehren porte « -- lot t6b » ET « 
       await db.exec(INV1990);
       await db.exec(INV);
       expect((await eins("select prosrc s from pg_proc where oid = 'public.netz_motor_ticken()'::regprocedure")).s).toBe(korpus(T1, "netz_motor_ticken"));
+    } finally { await db.exec("rollback"); }
+  }, 600_000);
+  it("④ 201950 posée → l'inverse de 200800 refuse 55000 sans rien changer ; après 201990⁻¹ puis 201950⁻¹ il passe, ausfuehren = corps de 000400", async () => {
+    await db.exec("begin");
+    try {
+      await expect(db.exec(INV800)).rejects.toMatchObject({ code: "55000" });
+    } finally { await db.exec("rollback"); }
+    expect(await body()).toBe(korpus(MIG, "netz_motor_ausfuehren"));
+    await db.exec("begin");
+    try {
+      await db.exec(INV1990);
+      await db.exec(INV);
+      await db.exec(INV800);
+      expect(await body()).toBe(korpus(P400, "netz_motor_ausfuehren"));
     } finally { await db.exec("rollback"); }
   }, 600_000);
 });
