@@ -112,7 +112,7 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 // 08.10.2026 · Wortlaut 475 : la feuille en entier, en grand, avant de signer.
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
-import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js"; import { lnQrAusDatei, lnQrLesen, lnQrRueckgabeWarnung } from "../../ln/lnQr.js"; import { lnProjektBueroAn } from "../../ln/projektBuero.js";   /* OF-1 (03.12, AUS) : l'avertissement QR du retour */
+import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js"; import { lnQrAusDatei, lnQrLesen, lnQrRueckgabeWarnung } from "../../ln/lnQr.js"; import { lnProjektBueroAn } from "../../ln/projektBuero.js";   /* OF-1 (03.12, AUS) : l'avertissement QR du retour */ import LnVersandBadge from "../../projekte/lnVersand/LnVersandBadge.jsx";   /* OF-2 (M12, 04.12, AUS) : état d'envoi du LN */
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
@@ -1006,7 +1006,7 @@ export default function DokumentAnsicht({
           {freigabe &&
             <span className="wchip green" data-testid="dka-freigabe"
               title={`${tt("Freigegeben von")} ${clean(freigabe.von)} · ${berlinDatum(freigabe.am)}`}>
-              {tt(BEREIT_ZUR_UNTERSCHRIFT)}</span>}
+              {tt(BEREIT_ZUR_UNTERSCHRIFT)}</span>}<LnVersandBadge dok={d} freigegeben={!!freigabe} />
           {/* §3.3, §6.1 — une version PARTIE ne se réécrit plus : une correction
               fera la version suivante. Le dire ici évite au manager de
               découvrir la règle au moment où il corrige. */}
