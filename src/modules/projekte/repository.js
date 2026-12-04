@@ -391,7 +391,7 @@ const _projekteRepositoryRoh = {
       // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui
       // raconterait un changement qui n'a pas eu lieu (K1690).
       unveraendert = Object.keys(teil).length > 0
-        && Object.keys(teil).every((f) => JSON.stringify(alle[i][f]) === JSON.stringify(teil[f]));
+        && Object.keys(teil).every((f) => { const j = (x) => { const t = JSON.stringify(x); return t === undefined || t === "{}" ? "" : t; }; return j(alle[i][f]) === j(teil[f]); });   // M10-B3 (04.12) : absent ≡ {} — traverser une ligne vide n'écrit plus
       if (unveraendert) return;
       alle[i] = { ...alle[i], ...teil, geaendert: new Date().toISOString() };
       await sSet(PROJEKTE_KEY, alle);
