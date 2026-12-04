@@ -44,6 +44,9 @@ und 10 Funktionen `netz_verteilung_*` (SECURITY DEFINER, `search_path ''`).
   Aufgaben, Zuordnungen, Abteilungen); neue Zeilen werden **archiviert** (0 DELETE). Die Funktion vergleicht selbst: ist das
   Bild danach nicht genau das Bild vorher → PT409, alles zurückgerollt. Inzwischen von Dritten geändert → PT409.
 - Kein Niveau des Motors wird geändert, keine Lohndaten gelesen.
+- Entscheid M10 (DECISIONS-M10-1204 Pkt. 29): die Lohn-Wache gilt auch für Vertretungen (`personal_lohn`, `verwaltung` ⇄
+  Lohn → « gesperrt/lohn », 22023). U-Liste (`material_qr#3`, `material_verlust#2`, `mietmaterial#3`, `tank_kontrolle#2`):
+  das Konzept nennt keine Zielklasse → sie bleiben « geld » (≤ Stufe 1); dieser Weg hebt nie eine Klasse.
 
 ## Kontrolle nach dem Einschalten (M3)
 1. Büro- und EL-Konto: `select netz_verteilung_lesen()` → 42501.
