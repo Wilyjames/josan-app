@@ -25,6 +25,14 @@ import {
   STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER, zelleAufStandAn,
 } from "../plansperreFunktion.js";
 
+// M10-B4 (04.12) : le retour d'écriture de DokumentTypen (VerwaltungBereich.jsx, stempelNehmen / zurueckgehalten / sagErfolg).
+import { ausstehendeSchreibungen } from "../../../lib/storage.js";
+import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
+import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
+import { VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js";
+const AUSSTAND = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
+const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";   // même phrase que VerwaltungBereich.jsx
+
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
 
 export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur }) {
@@ -64,8 +72,14 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
       if (a !== true) return;   // `frage` sans saisie rend un booléen (lib/frage.js)
     }
     laeuft.current = true;
+    const stempel = ausstandStempel(ausstehendeSchreibungen(), AUSSTAND);   // M10-B4 (04.12) : comme DokumentTypen (ehrlichMelden, R29A-7 / P096-09)
     try {
       await vw.dokumentTypSpeichern({ ...neu, akteur: akteur || tt("Verwaltung"), plansperreZelle: { funktion: code, stufe, ...(zelleAufStandAn() ? { nurZelle: true } : {}) } });   // F-PLAN-01 (clé AUS) : sous AN, le magasin pose CETTE case sur son type
+      // M10-B4 (04.12) : le magasin ne lève pas quand l'écriture est retenue ou reste dans la file hors ligne —
+      // « ✓ » ne se dit que si elle est partie (banc b4-plansperre-ehrlich-browser).
+      const e = neuZurueckgehalten(ausstehendeSchreibungen(), AUSSTAND, stempel);
+      if (e) { toast && toast("⛔ " + (e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund)), "err"); return; }
+      if ((typeof navigator !== "undefined" && navigator.onLine === false) || wartetInSchlange(AUSSTAND)) { toast && toast("⚠ " + tt(WARTET_TEXT), "warn"); return; }
       toast && toast("✓ " + tt("Plansperre gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); } finally { laeuft.current = false; }
   };
