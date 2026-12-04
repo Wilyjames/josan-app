@@ -80,3 +80,8 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 56. Naissance des LN : l'Einsatzleitung, sur son appareil ; le numéro est tiré par le serveur à la naissance quel que soit le rôle autorisé à faire naître le LN (D-C2-1), sans élargir les droits d'écriture. Clé AUS. Pose des lettres F/K/L/M sur les 4 projets de prod avant le 14.12 : donnée de prod → M3 / Leitung.
 57. D-C2-4 (upsert LN-Versand refusé 42501) : à confirmer par M3 sur staging ; correction proposée : upsert sans projekt_key dans le SET (client) ou grant ciblé (migration) — choix de M3.
 58. Défauts visuels V-C2-1 à 6 : fichiers de M9/M11/M12/M13 (en refonte visuelle) → transmis à M3 avec captures ; M10 n'y touche pas.
+
+## T15 (A12, m10/a-t15-1204 @59dd2d6297 ; rapport A/t15.md)
+59. Voie serveur qui lit le plan et le Stamm pour S15, S16, S22, S26, S57, S70, S80, S90 : oui, lot ultérieur « T15-bis » après l'intégration 6, clé AUS.
+60. S54 (navigateur) et S103 (serveur) sur le même permis : UN seul dossier par permis (clé d'objet du permis) ; si un dossier est ouvert, le second « Ja » s'y rattache au lieu d'en ouvrir un autre. Référence : S103.
+61. Accroches S103 (netz-vorschlaege/index.ts, netzVerbindungen.js, netzVorschlaege.js) : posées par A16 dans l'intégration 6 ; edge netz-vorschlaege redéployée à la pose (M10 sous GO M3).

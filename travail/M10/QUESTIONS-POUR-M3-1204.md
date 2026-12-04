@@ -45,3 +45,4 @@ La propriétaire a délégué à M10 toutes ces questions (« tu tranches selon 
 21. D-C2-3 : le rôle lnb n'a pas la vue « projekte » (roles.js:356, intouchable pour M10) → le LN-Manager n'atteint pas LN-Versand. À toi.
 22. D-C2-4 : upsert des réglages LN-Versand refusé 42501 (projekt_key dans le DO UPDATE SET, pas de grant update) — à confirmer sur staging ; choix de la correction (client ou grant).
 23. Défauts visuels V-C2-1 à 6 (LN-Versand bord/onglet coupé en 390 ; contraste 2,3–3,0 en sombre sur document LN, Bearbeiten, Wochenplan ; boutons-emoji ; 5–7 graisses par écran) dans les périmètres M9/M11/M12/M13 : à intégrer à leur refonte.
+24. T15 / ADAC : valeur de kv_spiegel.fuhrpark en prod et résultat de la sonde lecture seule docs/schalter/sonde-adac-bis-spiegel-1204.sql (branche m10/a-t15-1204) ; faut-il un vrai réalignement (kv_spiegel_angleichen ne corrige pas un écart de colonne sur une ligne existante) ?

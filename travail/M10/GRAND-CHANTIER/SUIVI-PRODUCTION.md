@@ -35,7 +35,7 @@ L, R, QV-2, S, P, S-2, P-2, F1…F1-quater, G3 (lus/allumés selon ETAT). Branch
 | A9 T8 Steuerung d'étape | m10/a-t8-1204 @ef4faf6f4a LIVRÉ AVEC RÉSERVE (lot vert UTC+Berlin ; voisins/build/eslint/manifest Berlin manquants ; pas de banc Chromium 390/1280 ni CPU×4 — demandés à A9) | 201000–201090 | — |
 | A10 T11 cockpit pour tous + pause | m10/a-t11-1204 @b97d231ab8 LIVRÉ 14:3xZ (vert UTC+Berlin, build 140 ; l.355 NetzCockpit à amender par A1 avant pause_fragt ; rapport A/t11.md) | 201100–201190 | netz:cockpit_alle_1204, netz:pause_fragt_1204 |
 | A11 T12 fusion Q-F | m10/a-t12-1204 @fc01fd03f8 LIVRÉ (vert UTC+Berlin, Chromium 2/2, build 140 ; clé client zwilling:kette_fusion_1204, sans migration) | 201200–201290 | zwilling:kette_fusion_1204 |
-| A12 T15 règles serveur | m10/a-t15-1204 | 201300–201390 | fuhrpark:fuehrerschein_d2_1204 |
+| A12 T15 règles serveur | m10/a-t15-1204 @59dd2d6297 LIVRÉ (30/30 UTC+Berlin ; migration 201300 + inverse ; clé fuhrpark:fuehrerschein_d2_1204 AUS ; accroches S103 + redéploiement netz-vorschlaege à poser par l'intégrateur ; sans écran) | 201300–201390 | fuhrpark:fuehrerschein_d2_1204 |
 | A13 T17 escalade par Ablauf | m10/a-t17-eskalation-1204 @78e0c249ff LIVRÉ (vert UTC+Berlin, build 140 ; migration 201400 = minute 14 interdite → renuméroter ; 3 lignes moteur à poser par A1) | 201400–201490 | — |
 | A14 T6b canal + heures calmes | m10/a-t6b-1204 | 200800–200890 | netz:signal_kanal_1204 (+ cron netz-signal-digest pour M3) |
 | A15 relecture A + B | rapport GRAND-CHANTIER/A/relecture.md | — | — |
