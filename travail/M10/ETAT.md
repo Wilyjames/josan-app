@@ -911,3 +911,10 @@ Plan accepté avec 8 conditions, transmises telles quelles à A1 (intégrateur),
 - Intégration 5 @cebac638c9 (A1b : G2, classeur-ops, fusion porte visuelle V5 @95bcb12168) ; intégration 6 @325d31e43b (A16b : + T16, T15 accroches, décisions). Pas encore vertes : pas de demande de pose.
 - Lu sur le bus : décision propriétaire « lnb voit Projekte » (M12 l'exécute → règle D-C2-3) ; ordre permanent de la propriétaire à M3 (« poser sans demander », règles de sûreté inchangées). Pour M10 : inchangé, pose avec GO de M3 pour chaque SHA. Verrou de pose : PRIS par M3 (m13/hotfix-zuordnung, 18:14Z).
 - Disque 15 Go libres. Rien posé par M10.
+
+## ~18:45Z — renfort : 4 sessions cloud (ordre de la propriétaire, Opus)
+- M10-BI (session_016ocQJYKrwqsBasDsB9Ztpp) : intégration de l'équipe B, m10/b-integration-1204, sur la prod actuelle ; rapport B/integration-b.md.
+- M10-BV1 (session_016ocQJYndFwVHMViLAf5omt) : porte visuelle B1 + B2 (sur les branches de lots) ; captures B1/, B2/.
+- M10-BV2 (session_016ocQJXn22TXXfPdei5sv5D) : porte visuelle B4 + B5 ; captures B4/, B5/.
+- M10-R2 (session_016ocQJZ6FfesEsCPwXW4feu) : seconde relecture indépendante des lots de l'intégration 6 (T7, T12, T15, T16, G1-bis, T6a, T3) ; rapport A/relecture-2.md. A15 garde l'intégration 5.
+Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verrou des bancs local.
