@@ -72,3 +72,11 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 50. G2 pire cas ≤ 700 ms (709 Berlin, 908 UTC) : JUGER UNE FOIS PAR ABLAUF (optimisation sans changement de comportement, banc d'égalité avant/après), pas de plafond à 2 ; aucune borne relevée ; mesure en banc.sh --seul.
 51. Nom de la branche de pose : m10/a-integration-5-1204 (M3 peut en exiger un autre au GO).
 52. Mindestbestand : décision 27 = destinataire d'aujourd'hui → la clé material:bestand_niedrig_server_1204 est allumable avec le destinataire d'aujourd'hui (si le passage reste < 1 s). kunde : décision 25 (libéré par T0-bis, intégration 6). Lecture du magasin des demandes par T2 : décision 26 (acceptée).
+
+## C2 circuit Chromium (m10/c-circuit-chromium-1204 @93f88b1588 ; rapport C/circuit-chromium.md ; captures travail/M10/captures-visuel-1204/C2/)
+53. Le numéro F/K/L/M apparaît dans l'en-tête du document LN (même numéro qu'objet, fichier, journal). Clé AUS.
+54. Envoi des LN : le LN-Manager (c'est son rôle) ET la Leitung. L'accès de lnb à l'écran LN-Versand (D-C2-3) touche roles.js (intouchable pour M10) → M3.
+55. Le PDF envoyé porte la signature du bureau (règle d'or : signature bureau avant Freigabe, rétablie à l'écran ET au serveur, cf. pt 8). Clé AUS.
+56. Naissance des LN : l'Einsatzleitung, sur son appareil ; le numéro est tiré par le serveur à la naissance quel que soit le rôle autorisé à faire naître le LN (D-C2-1), sans élargir les droits d'écriture. Clé AUS. Pose des lettres F/K/L/M sur les 4 projets de prod avant le 14.12 : donnée de prod → M3 / Leitung.
+57. D-C2-4 (upsert LN-Versand refusé 42501) : à confirmer par M3 sur staging ; correction proposée : upsert sans projekt_key dans le SET (client) ou grant ciblé (migration) — choix de M3.
+58. Défauts visuels V-C2-1 à 6 : fichiers de M9/M11/M12/M13 (en refonte visuelle) → transmis à M3 avec captures ; M10 n'y touche pas.
