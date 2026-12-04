@@ -4,7 +4,15 @@
   "f": []
  },
  {
+  "n": "G2 kette-entwurf 390px hell [data-cockpit='regel-test']",
+  "f": []
+ },
+ {
   "n": "G2 kette-simuliert 390px hell",
+  "f": []
+ },
+ {
+  "n": "G2 kette-simuliert 390px hell [data-cockpit='regel-test']",
   "f": []
  },
  {
@@ -12,7 +20,15 @@
   "f": []
  },
  {
+  "n": "G2 kette-versionen 390px hell [data-cockpit='regel-test']",
+  "f": []
+ },
+ {
   "n": "G2 kette-entwurf 390px dunkel",
+  "f": []
+ },
+ {
+  "n": "G2 kette-entwurf 390px dunkel [data-cockpit='regel-test']",
   "f": []
  },
  {
@@ -20,7 +36,15 @@
   "f": []
  },
  {
+  "n": "G2 kette-simuliert 390px dunkel [data-cockpit='regel-test']",
+  "f": []
+ },
+ {
   "n": "G2 kette-versionen 390px dunkel",
+  "f": []
+ },
+ {
+  "n": "G2 kette-versionen 390px dunkel [data-cockpit='regel-test']",
   "f": []
  },
  {
@@ -28,7 +52,15 @@
   "f": []
  },
  {
+  "n": "G2 kette-entwurf 1280px hell [data-cockpit='regel-test']",
+  "f": []
+ },
+ {
   "n": "G2 kette-simuliert 1280px hell",
+  "f": []
+ },
+ {
+  "n": "G2 kette-simuliert 1280px hell [data-cockpit='regel-test']",
   "f": []
  },
  {
@@ -36,7 +68,15 @@
   "f": []
  },
  {
+  "n": "G2 kette-versionen 1280px hell [data-cockpit='regel-test']",
+  "f": []
+ },
+ {
   "n": "G2 kette-entwurf 1280px dunkel",
+  "f": []
+ },
+ {
+  "n": "G2 kette-entwurf 1280px dunkel [data-cockpit='regel-test']",
   "f": []
  },
  {
@@ -44,71 +84,47 @@
   "f": []
  },
  {
+  "n": "G2 kette-simuliert 1280px dunkel [data-cockpit='regel-test']",
+  "f": []
+ },
+ {
   "n": "G2 kette-versionen 1280px dunkel",
   "f": []
  },
  {
-  "n": "T9 was-waere-ausfall 390px hell [data-wasw-form]",
+  "n": "G2 kette-versionen 1280px dunkel [data-cockpit='regel-test']",
   "f": []
  },
  {
-  "n": "T9 was-waere-ausfall 390px hell [data-wasw-ergebnis]",
+  "n": "T9 was-waere-ausfall 390px hell",
   "f": []
  },
  {
-  "n": "T9 was-waere-kombi 390px hell [data-wasw-form]",
+  "n": "T9 was-waere-kombi 390px hell",
   "f": []
  },
  {
-  "n": "T9 was-waere-kombi 390px hell [data-wasw-ergebnis]",
+  "n": "T9 was-waere-ausfall 390px dunkel",
   "f": []
  },
  {
-  "n": "T9 was-waere-ausfall 390px dunkel [data-wasw-form]",
+  "n": "T9 was-waere-kombi 390px dunkel",
   "f": []
  },
  {
-  "n": "T9 was-waere-ausfall 390px dunkel [data-wasw-ergebnis]",
+  "n": "T9 was-waere-ausfall 1280px hell",
   "f": []
  },
  {
-  "n": "T9 was-waere-kombi 390px dunkel [data-wasw-form]",
+  "n": "T9 was-waere-kombi 1280px hell",
   "f": []
  },
  {
-  "n": "T9 was-waere-kombi 390px dunkel [data-wasw-ergebnis]",
+  "n": "T9 was-waere-ausfall 1280px dunkel",
   "f": []
  },
  {
-  "n": "T9 was-waere-ausfall 1280px hell [data-wasw-form]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-ausfall 1280px hell [data-wasw-ergebnis]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-kombi 1280px hell [data-wasw-form]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-kombi 1280px hell [data-wasw-ergebnis]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-ausfall 1280px dunkel [data-wasw-form]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-ausfall 1280px dunkel [data-wasw-ergebnis]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-kombi 1280px dunkel [data-wasw-form]",
-  "f": []
- },
- {
-  "n": "T9 was-waere-kombi 1280px dunkel [data-wasw-ergebnis]",
+  "n": "T9 was-waere-kombi 1280px dunkel",
   "f": []
  },
  {
@@ -116,7 +132,11 @@
   "f": []
  },
  {
-  "n": "T10 entlastung-komplett 390px hell [data-entlastung='ergebnis']",
+  "n": "T10 entlastung-zu 390px hell",
+  "f": []
+ },
+ {
+  "n": "T10 entlastung-komplett 390px hell",
   "f": []
  },
  {
@@ -124,7 +144,11 @@
   "f": []
  },
  {
-  "n": "T10 entlastung-komplett 390px dunkel [data-entlastung='ergebnis']",
+  "n": "T10 entlastung-zu 390px dunkel",
+  "f": []
+ },
+ {
+  "n": "T10 entlastung-komplett 390px dunkel",
   "f": []
  },
  {
@@ -132,7 +156,11 @@
   "f": []
  },
  {
-  "n": "T10 entlastung-komplett 1280px hell [data-entlastung='ergebnis']",
+  "n": "T10 entlastung-zu 1280px hell",
+  "f": []
+ },
+ {
+  "n": "T10 entlastung-komplett 1280px hell",
   "f": []
  },
  {
@@ -140,7 +168,11 @@
   "f": []
  },
  {
-  "n": "T10 entlastung-komplett 1280px dunkel [data-entlastung='ergebnis']",
+  "n": "T10 entlastung-zu 1280px dunkel",
+  "f": []
+ },
+ {
+  "n": "T10 entlastung-komplett 1280px dunkel",
   "f": []
  },
  {
