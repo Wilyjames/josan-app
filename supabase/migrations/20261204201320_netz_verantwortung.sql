@@ -94,8 +94,9 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce((select c.value ->> 'zwilling:eskalation_1204' = 'an' and c.value ->> 'zwilling:eskalation_verantwortung_1204' = 'an'
-                     from public.app_config c where c.key = 'read_from'), false);
+  -- deux lectures séparées (une clé par expression : l'inventaire t12-etat-cible voit chaque garde), combinées par and
+  select coalesce((select c.value ->> 'zwilling:eskalation_1204' = 'an' from public.app_config c where c.key = 'read_from'), false)
+     and coalesce((select c.value ->> 'zwilling:eskalation_verantwortung_1204' = 'an' from public.app_config c where c.key = 'read_from'), false);
 $$;
 revoke all on function public.netz_verantwortung_schalter() from public, anon, authenticated;
 grant execute on function public.netz_verantwortung_schalter() to service_role;
