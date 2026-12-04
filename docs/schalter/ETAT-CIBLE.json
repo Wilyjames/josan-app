@@ -2612,16 +2612,6 @@
    "fiche": "docs/schalter/ln-mail-ms-1203.md",
    "migration": "20261203001200_ln_mail.sql",
    "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
-  },
-  {
-   "quelle": "read_from",
-   "cle": "auth:einladung_ms_1203",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/einladung-ms-1203.md",
-   "migration": "20261203001300_einladung_ms.sql",
-   "bemerkung": "03.12 (M12, lot OF-3, ordre M3) : AUS (clé absente) = admin-accounts invite / reinvite / resetPassword (lien) appellent Supabase Auth comme hier (inviteUserByEmail / resetPasswordForEmail, SMTP Brevo). AN + secrets MS + « Absender für Einladungen » prêt (ln_mail_absender, Testmail OK) = generateLink puis Graph /sendMail avec invite.html / reset-password.html ; lien jamais journalisé ni rendu ; tout manque = chemin d'hier. Exige OF-2 (ln:mail_ms_1203, 20261203001200). RESTE AUS jusqu'au GO M3."
   }
  ]
 }

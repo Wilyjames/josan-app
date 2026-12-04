@@ -2658,6 +2658,11 @@
       "trigger:ln_mail_absender.trg_ln_mail_absender_protokoll",
       "trigger:ln_mail_einstellungen.trg_ln_mail_einstellungen_protokoll"
     ],
+    "20261203001300": [
+      "constraint:ln_mail_einstellungen.ln_mail_einstellungen_einladung_absender",
+      "spalte:ln_mail_einstellungen.einladung_absender",
+      "spaltenrecht:ln_mail_einstellungen.einladung_absender authenticated"
+    ],
     "20261203100000": [
       "constraint:netz_reglage_versionen.netz_reglage_versionen_alt_check",
       "constraint:netz_reglage_versionen.netz_reglage_versionen_art_check",
