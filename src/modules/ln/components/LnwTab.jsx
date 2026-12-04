@@ -26,7 +26,7 @@
 //  avec son motif, quand le Kunde n'est pas réglé ou qu'un code de rôle n'a
 //  pas de correspondance.
 // ============================================================
-import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr } from "../lnNummerBruecke.js"; import { LNW_VARIANTE_INFRAGO_BUERO } from "../../../lib/lnwInfragoBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
+import { useBueroProjekte } from "../useBueroProjekte.js"; import { lnwVarianteFuerDokument, bueroProjektFuerDokument } from "../projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../lnNummerBruecke.js"; import { LNW_VARIANTE_INFRAGO_BUERO } from "../../../lib/lnwInfragoBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -338,7 +338,7 @@ export default function LnwTab({
         ...entwurf,
         akte: entwurf.akte || (akte && akte.nummer) || null,
         baustellen: kaestenDerGruppe, von: akteur,
-        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }) } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
+        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
       });
       frisch();
       return r;

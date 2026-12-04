@@ -2806,6 +2806,28 @@
       "constraint:ln_mail_einstellungen.ln_mail_einstellungen_einladung_absender",
       "spalte:ln_mail_einstellungen.einladung_absender",
       "spaltenrecht:ln_mail_einstellungen.einladung_absender authenticated"
+    ],
+    "20261204000100": [
+      "constraint:ln_nummer_journal.ln_nummer_journal_jahr_check",
+      "constraint:ln_nummer_journal.ln_nummer_journal_ln_id_check",
+      "constraint:ln_nummer_journal.ln_nummer_journal_n_check",
+      "constraint:ln_nummer_journal.ln_nummer_journal_pkey",
+      "constraint:ln_nummer_journal.ln_nummer_journal_projekt_key_check",
+      "funktion:ln_nummer_verloren(p_projekt_key text, p_jahr integer)",
+      "funktion:ln_nummer_zuordnen(p_projekt_key text, p_jahr integer, p_n integer, p_ln_id text)",
+      "index:ln_nummer_journal_pkey",
+      "koerper:ln_nummer_verloren(p_projekt_key text, p_jahr integer)",
+      "koerper:ln_nummer_zuordnen(p_projekt_key text, p_jahr integer, p_n integer, p_ln_id text)",
+      "recht:ln_nummer_journal anon",
+      "recht:ln_nummer_journal authenticated",
+      "recht:ln_nummer_journal service_role",
+      "spalte:ln_nummer_journal.gezogen_am",
+      "spalte:ln_nummer_journal.gezogen_von",
+      "spalte:ln_nummer_journal.jahr",
+      "spalte:ln_nummer_journal.ln_id",
+      "spalte:ln_nummer_journal.n",
+      "spalte:ln_nummer_journal.projekt_key",
+      "tabelle:ln_nummer_journal"
     ]
   },
   "jamais": {

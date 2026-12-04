@@ -39,3 +39,25 @@ export async function lnNummerZuteilen(supabase, projektKey, jahr, { an = lnProj
     return { ok: false, grund: "fehler", code: (e && e.code) || null, message: String((e && e.message) || e) };
   }
 }
+
+/** La RPC qui inscrit au journal le LN ayant reçu un numéro (20261204000100). */
+export const LN_NUMMER_ZUORDNEN_RPC = "ln_nummer_zuordnen";
+
+/** Après la naissance RÉUSSIE d'un LN qui a tiré un numéro : inscrit (projet, année, n) → lnId au journal
+ *  (ln_nummer_zuordnen). Trous acceptés (décision M3 04.12) : un numéro jamais inscrit reste « perdu » au journal.
+ *  { ok: true } ; { ok: false, grund: "aus" } sans appel sous AUS ; { ok: false, grund: "form" } sans appel si une
+ *  pièce manque ; { ok: false, grund: "fehler", code, message } (55000, 42501, 22023, P0002, 23505 autre LN, réseau).
+ *  Ne jette jamais. */
+export async function lnNummerZuordnen(supabase, projektKey, jahr, n, lnId, { an = lnProjektBueroAn() } = {}) {
+  if (!an) return { ok: false, grund: "aus" };
+  const p = String(projektKey || "").trim(), id = String(lnId || "").trim(), j = Number(jahr), k = Number(n);
+  if (!p || !id || !Number.isInteger(j) || !Number.isInteger(k) || k < 1) return { ok: false, grund: "form" };
+  try {
+    if (!supabase || typeof supabase.rpc !== "function") return { ok: false, grund: "fehler", code: null, message: "kein Server" };
+    const { data, error } = await supabase.rpc(LN_NUMMER_ZUORDNEN_RPC, { p_projekt_key: p, p_jahr: j, p_n: k, p_ln_id: id });
+    if (error) return { ok: false, grund: "fehler", code: error.code || null, message: String(error.message || "") };
+    return data === true ? { ok: true } : { ok: false, grund: "fehler", code: null, message: "Antwort ungültig" };
+  } catch (e) {
+    return { ok: false, grund: "fehler", code: (e && e.code) || null, message: String((e && e.message) || e) };
+  }
+}

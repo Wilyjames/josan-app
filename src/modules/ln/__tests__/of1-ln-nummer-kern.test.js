@@ -26,10 +26,11 @@ describe("lnNummerKern.js : zéro import", () => {
 describe("lnNummer.js réexporte le noyau : API inchangée", () => {
   const NAMEN = ["LN_BUCHSTABE_FELD", "LN_NUMMER_FELD", "LN_PROJEKT_FELD", "LN_SCHICHT_FELD", "LN_NUMMER_RPC", "lnNummerFormat", "lnNummerParse", "buchstabeVorschlag",
     "buchstabeGueltig", "lnMailBetreff", "lnNummerNoetig", "lnNummerUebernehmen"];
-  it("les mêmes objets, et lnNummerZuteilen en plus", () => {
+  it("les mêmes objets, et lnNummerZuteilen / lnNummerZuordnen (journal, 04.12) en plus", () => {
     for (const n of NAMEN) expect(LN[n], n).toBe(KERN[n]);
     expect(typeof LN.lnNummerZuteilen).toBe("function");
-    expect(Object.keys(LN).sort()).toEqual([...NAMEN, "lnNummerZuteilen"].sort());
+    expect(typeof LN.lnNummerZuordnen).toBe("function");
+    expect(Object.keys(LN).sort()).toEqual([...NAMEN, "lnNummerZuteilen", "lnNummerZuordnen", "LN_NUMMER_ZUORDNEN_RPC"].sort());
   });
   it("le noyau seul suffit à OF-2 : numéro → objet du mail", () => {
     expect(KERN.lnMailBetreff(KERN.lnNummerFormat("F", 2026, 1))).toBe("[LN F-2026-0001]");

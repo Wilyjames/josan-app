@@ -9,7 +9,7 @@
 //  Sans lettre, sous AUS, ou sur un refus du serveur : AUCUN numéro inventé (la case reste vide, comme aujourd'hui).
 // ============================================================
 import { lnProjektBueroAn, istBueroProjekt } from "./projektBuero.js";
-import { lnNummerZuteilen, lnNummerFormat, buchstabeGueltig, LN_BUCHSTABE_FELD } from "./lnNummer.js";
+import { lnNummerZuteilen, lnNummerZuordnen, lnNummerFormat, buchstabeGueltig, LN_BUCHSTABE_FELD, LN_NUMMER_FELD } from "./lnNummer.js";
 import { LN_NUMMER_MUSTER, lnNummerVon } from "./lnQr.js";
 export { LN_NUMMER_MUSTER, lnNummerVon };
 
@@ -35,7 +35,32 @@ export async function lnNummerFuerGeburt({ projekt = null, jahr = null } = {}, {
   if (!Number.isInteger(j) || j < 2000 || j > 2999) return null;
   let r = null;
   try { r = await zuteilen(txt(projekt.id), j); } catch { return null; }
-  return r && r.ok ? lnNummerFormat(buchstabe, j, r.n) : null;
+  const nummer = r && r.ok ? lnNummerFormat(buchstabe, j, r.n) : null;
+  if (nummer) GEZOGEN.set(nummer, { projektKey: txt(projekt.id), jahr: j, n: r.n });   // 04.12 : pour l'inscription au journal après la naissance
+  return nummer;
+}
+
+// 04.12 (M3, trous acceptés) : chaque tirage est journalisé au serveur ; après la naissance RÉUSSIE du LN, le pont
+// inscrit le LN qui a reçu le numéro (ln_nummer_zuordnen). Une naissance ratée laisse le numéro « perdu » au journal.
+const GEZOGEN = new Map();   // « F-2026-0001 » → { projektKey, jahr, n } (tirés dans cet onglet, pas encore inscrits)
+async function serverZuordnen(projektKey, jahr, n, lnId) {
+  const { supabase } = await import("../../supabase.js");
+  if (!supabase) return { ok: false, grund: "kein_server" };
+  return lnNummerZuordnen(supabase, projektKey, jahr, n, lnId);
+}
+let ZUORDNER = serverZuordnen;
+/** Remplace l'inscription `(projektKey, jahr, n, lnId) => Promise<{ ok }>` (bancs) ; null rend celle du serveur. */
+export function lnNummerZuordnerSetzen(fn) { ZUORDNER = typeof fn === "function" ? fn : serverZuordnen; }
+
+/** Après la naissance réussie d'un LN : inscrit au journal le LN (dok.id) qui a reçu son numéro (dok.lnNummer), si
+ *  ce numéro a été tiré par `lnNummerFuerGeburt`. Rend le résultat de l'inscription, ou null (rien à inscrire).
+ *  Ne jette jamais ; un échec laisse le numéro « perdu » au journal (trous acceptés). */
+export async function lnNummerNachGeburt(dok, { zuordnen = ZUORDNER } = {}) {
+  const nummer = txt(dok && dok[LN_NUMMER_FELD]), id = txt(dok && dok.id);
+  const t = nummer ? GEZOGEN.get(nummer) : null;
+  if (!t || !id || typeof zuordnen !== "function") return null;
+  GEZOGEN.delete(nummer);
+  try { return (await zuordnen(t.projektKey, t.jahr, t.n, id)) || null; } catch { return null; }
 }
 
 /** L'année du Leistungszeitraum d'un brouillon (`zeitraum.von`), ou null. */
