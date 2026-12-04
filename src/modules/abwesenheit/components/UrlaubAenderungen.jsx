@@ -60,11 +60,11 @@ export default function UrlaubAenderungen({ antraege, data = null, akteur = null
   return (
     <section className="sec" data-anker="abw-urlaub-aenderungen">
       <div className="sec-h"><span className="sec-t">{tt("URLAUB — ÄNDERUNG BEANTRAGT")}</span></div>
-      <div className="sec-b">{liste.map((a) => {
+      <div className="sec-b" style={{ display: "grid", gap: "var(--sp-2)" }}>{liste.map((a) => {   /* M40-BV2 (04.12, porte visuelle) : les demandes ne se touchent plus */
         const ae = a.aenderung;
         return (
           <div key={a.id} className="kf-item" data-anker={"abw-urlaub-aenderung." + a.id}>
-            <b>{a.name}</b><div className="fns">{tt("Genehmigt")}: {berlinDatum(a.von)}→{berlinDatum(a.bis || a.von)}</div>{/* T40 : plus de « · » orphelin en tête de ligne */}
+            <b style={{ fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)" }}>{a.name}</b>{/* M40-BV2 : titre de ligne sous le titre de carte (règle 1 : était plus gros et 800) */}<div className="fns">{tt("Genehmigt")}: {berlinDatum(a.von)}→{berlinDatum(a.bis || a.von)}</div>{/* T40 : plus de « · » orphelin en tête de ligne */}
             <div className="fns">{ae.art === "storno" ? tt("Ganz stornieren") : `${tt("Verkürzen auf")} ${berlinDatum(ae.von)}→${berlinDatum(ae.bis)}`} · {tt("Grund")}: {ae.grund}</div>
             {!nurLesen && <div className="kf-item-z no-print">
               <button type="button" className="btn sm" disabled={laeuft} data-anker={"abw-urlaub-aenderung-annehmen." + a.id} onClick={() => tun(a, true)}>✓ {tt("Annehmen")}</button>{" "}

@@ -14,7 +14,8 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native (src/__tests__/wortlaut-459-keine-nativen-listen.test.js)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV2 (04.12, porte visuelle) : les icônes du design system au lieu des emoji isolés   // Wortlaut 459 : pas de liste native (src/__tests__/wortlaut-459-keine-nativen-listen.test.js)
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
@@ -34,6 +35,8 @@ import { VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js";
 const AUSSTAND = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
 const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";   // même phrase que VerwaltungBereich.jsx
 
+// M40-BV2 (04.12, porte visuelle) : icône de ligne alignée sur le texte (styles du composant seulement, CSS commun intouché).
+const Ic = ({ name, size }) => <span aria-hidden="true" style={{ display: "inline-flex", verticalAlign: "-0.15em", marginRight: "var(--sp-1)" }}><LinienIcon name={name} size={size} /></span>;
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
 
 export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur }) {
@@ -101,25 +104,26 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
           {regel === "auch_fehlend"
             ? tt("Hausregel: fehlende UND abgelaufene Nachweise sperren.")
             : tt("Hausregel: nur abgelaufene Nachweise sperren — „sperrt auch wenn fehlt“ verschärft das für eine Funktion.")}</div>
-        <div className="reihe" style={{ flexWrap: "wrap", gap: 6, marginTop: 8 }} role="tablist">
+        {/* M40-BV2 (04.12, porte visuelle) : le sélecteur des Funktionen est une rangée de puces de filtre du Planungsassistant
+            (.fp-typ / .fp-typ-on, jetons --sp-*) — plus de bouton actif en 700 à bordure double ; graisses de la carte : 400/600. */}
+        <div className="reihe fp-typ" style={{ flexWrap: "wrap", marginTop: "var(--sp-2)" }} role="tablist">
           {FUNKTIONS_KATALOG.map((x) => {
             const z = zaehler[x.code] || { sperrt: 0, hinweis: 0 };
             return (
               <button key={x.code} type="button" role="tab" aria-selected={x.code === code}
                 className={"btn-ghost sm" + (x.code === code ? " fp-typ-on" : "")}
-                style={x.code === code ? { fontWeight: 700, borderColor: "currentColor", borderWidth: 2 } : undefined}
                 data-testid={"plansperre-fn-" + x.code} onClick={() => setCode(x.code)}>
                 {x.code} {x.kuerzel}{" "}
-                <span className={"kf-chip " + (z.sperrt ? "orange" : "rot")} title={tt("sperrende Dokumente")}>{z.sperrt ? "🔒" + z.sperrt : "⚠ 0"}</span>
-                {!!z.hinweis && <span className="kf-chip blau" style={{ marginLeft: 2 }}>ℹ{z.hinweis}</span>}
+                <span className={"kf-chip " + (z.sperrt ? "orange" : "rot")} title={tt("sperrende Dokumente")}><Ic name={z.sperrt ? "schloss" : "alert"} size={12} />{z.sperrt || 0}</span>
+                {!!z.hinweis && <span className="kf-chip blau" style={{ marginLeft: "var(--sp-1)" }}>ℹ{z.hinweis}</span>}
               </button>);
           })}
         </div>
-        {!zaehler[code]?.sperrt && <div className="hint orange" style={{ marginTop: 8 }} data-testid="plansperre-ohne-filter">
+        {!zaehler[code]?.sperrt && <div className="hint orange" style={{ marginTop: "var(--sp-2)" }} data-testid="plansperre-ohne-filter">
           ⚠ {f.code} {f.kuerzel}: {tt("kein Dokument sperrt diese Funktion — sie läuft durch keinen Filter.")}</div>}
-        <div className="fns" style={{ marginTop: 8 }} data-testid="plansperre-lage">
+        <div className="fns" style={{ marginTop: "var(--sp-2)" }} data-testid="plansperre-lage">
           {f.code} {f.kuerzel}: {lage.gesperrt.length} {tt("gesperrt")} · {lage.hinweis.length} {tt("mit Hinweis")}</div>
-        <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+        <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
           <table className="tbl tbl-karten vw-tbl"><thead><tr>
             <th>{tt("Dokumenttyp")}</th><th>{tt("Für")} {f.code} {f.kuerzel}</th>
           </tr></thead><tbody>
@@ -128,10 +132,10 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
               const wahl = waehlbareStufen(t);
               return (
                 <tr key={t.id} data-testid={"plansperre-zeile-" + t.id}>
-                  <td className="b" style={{ overflowWrap: "anywhere" }} data-lbl={tt("Dokumenttyp")}>📄 {t.name}</td>
+                  <td className="b" style={{ overflowWrap: "anywhere", fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)" }} data-lbl={tt("Dokumenttyp")}><Ic name="doc" size={14} />{t.name}</td>{/* M40-BV2 : titre de ligne SOUS le titre de carte (règle 1 : était --fs-lg/800) */}
                   <td data-lbl={`${tt("Für")} ${f.code} ${f.kuerzel}`}>
                     {wahl.length && an && !wacheFehler
-                      ? <JosanWahl className="inp" value={s} data-testid={"plansperre-stufe-" + t.id}
+                      ? <JosanWahl className="inp" value={s} data-testid={"plansperre-stufe-" + t.id} style={{ maxWidth: "22rem" }}
                         aria-label={`${t.name} — ${f.code} ${f.kuerzel}`}
                         onChange={(e) => setzen(t, e.target.value)}>
                         {wahl.map((w) => <option key={w} value={w}>{tt(STUFE_LABEL[w])}</option>)}
