@@ -2,7 +2,7 @@
 //  M10-A14 (04.12) lot t6b « Kanal und Ruhezeiten » — PORTE VISUELLE dans Chromium (scène browser/signal-kanal.jsx : le vrai
 //  onglet Abläufe, la vraie feuille, la carte des clés de PROD + clés de la porte, netz:signal_kanal_1204 « an », Leitung).
 //  390 / 1280 px × clair / sombre × (repliée, ouverte, simulée « * » Ruhezeit 22–6 + Wochenende) : aucun défilement horizontal,
-//  rien hors de la fenêtre, chaque bouton ≥ 44 × 44 px, contraste AA, AU PLUS 2 graisses dans la carte, aucun emoji ;
+//  rien hors de la fenêtre, chaque bouton ≥ 44 × 44 px, contraste AA, AU PLUS 2 graisses (texte ; boutons à part), police var(--jf), aucun emoji ;
 //  repliée = aucune lecture ; ouverte = 2 lectures ; Simulieren = AUCUN appel. Captures PNG : $KANAL_BILDER (sinon aucune).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -66,9 +66,17 @@ const messen = (sel = "[data-cockpit='signal-kanal']") => {
     const btn = e.closest("button");
     if (k < soll && !(btn && btn.disabled)) schwach.push(`${e.textContent.trim().slice(0, 40)} ${k.toFixed(2)}<${soll}`);
   }
-  const graisses = [...new Set(alle.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => getComputedStyle(e).fontWeight))];
+  const mitText = alle.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()));
+  const knopf = (e) => !!e.closest("button, [role='listbox'], [role='option']");
+  // ≤ 2 graisses pour le texte de la carte ; les boutons comptés à part (≤ 2 eux aussi)
+  const graisses = [...new Set(mitText.filter((e) => !knopf(e)).map((e) => getComputedStyle(e).fontWeight))];
+  const knopfGraisses = [...new Set(mitText.filter(knopf).map((e) => getComputedStyle(e).fontWeight))];
+  // la police de la maison (var(--jf)) partout dans la carte, jamais la police par défaut du navigateur
+  const probe = document.createElement("span"); probe.style.fontFamily = "var(--jf)"; document.body.appendChild(probe);
+  const jf = getComputedStyle(probe).fontFamily; probe.remove();
+  const fremd = [...new Set(mitText.map((e) => getComputedStyle(e).fontFamily).filter((x) => x !== jf))];
   const emoji = alle.some((e) => [...e.childNodes].some((n) => n.nodeType === 3 && /\p{Extended_Pictographic}/u.test(n.textContent)));
-  return { graisses, emoji, scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
+  return { graisses, knopfGraisses, jf, fremd, emoji, scroll: d.scrollWidth - d.clientWidth, rechts, links, klein, schwach, gemessen, text: c ? c.innerText : "", rufe: [...window.__rufe] };
 };
 
 describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre", () => {
@@ -91,6 +99,8 @@ describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre
         if (m.klein.length) fehler.push(`${n}: cibles < 44 px ${JSON.stringify(m.klein)}`);
         if (m.schwach.length) fehler.push(`${n}: contraste ${m.schwach.join(" | ")}`);
         if (m.graisses.length > 2) fehler.push(`${n}: ${m.graisses.length} graisses ${m.graisses.join(",")}`);
+        if (m.knopfGraisses.length > 2) fehler.push(`${n}: boutons en ${m.knopfGraisses.length} graisses ${m.knopfGraisses.join(",")}`);
+        if (!m.jf || /^\s*"?(serif|Times)/i.test(m.jf) || m.fremd.length) fehler.push(`${n}: police hors maison ${JSON.stringify(m.fremd)} (jf=${m.jf})`);
         if (m.emoji) fehler.push(`${n}: emoji dans la carte`);
         if (BILDER) { const el = await page.$("[data-cockpit='signal-kanal']"); await el.scrollIntoViewIfNeeded(); await el.screenshot({ path: path.join(BILDER, `${name}-${schritt}.png`) }); }
         return m;
