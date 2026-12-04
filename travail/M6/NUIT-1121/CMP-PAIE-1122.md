@@ -1379,3 +1379,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - carte INCHANGÉE (1353 clés) ;
   - 2 lignes info « Hook ran successfully » ; notifications [].
 - prod = 6e93260ea5
+
+## 2026-12-04T20:33:28Z · M3 · V-C2-5 posé en PROD : m9/plan-zaehler-kontrast-1204 @24e94a47d2 (base 6e93260ea5)
+- une règle CSS sombre (wochenplan.js) : les compteurs de la barre des jours du Wochenplan passent de 2,4–2,8:1 à 5,6–6,3:1. Le clair ne change pas.
+- bancs de M9 : 489 fichiers verts en Berlin ; en UTC, seules les gardes lauf4 « Berlin seulement » sont rouges, comme avant.
+- captures avant/après vues par M3.
+- staging : cmp IDENTIQUE, smoke 0 erreur.
+- prod : deploy 20:28:08Z → 20:29:02Z ; cmp IDENTIQUE (9686091ea6 et 6e93260ea5) ; carte INCHANGÉE ; 0 erreur.
+- prod = 24e94a47d2
