@@ -42,7 +42,7 @@
 do $t5a$
 begin
   if to_regprocedure('public.tagesbericht_netz_ereignisse_fuhrpark()') is null then
-    raise exception '20261204200120 : 20261129901500 doit être posée avant' using errcode = 'P0001';
+    raise exception '20261204200120 : public.tagesbericht_netz_ereignisse_fuhrpark does not exist (20261129901500 doit être posée avant)' using errcode = '42883';
   end if;
 end
 $t5a$;

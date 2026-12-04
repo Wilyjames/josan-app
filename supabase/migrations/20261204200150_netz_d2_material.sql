@@ -28,7 +28,7 @@
 do $t45m$
 begin
   if to_regprocedure('public._mat_bestand_soll(jsonb)') is null or to_regprocedure('public._mat_miete_soll(jsonb, timestamptz)') is null or to_regprocedure('public.tagesbericht_netz_an()') is null then
-    raise exception '20261204200150 : 20261204200130, 20261204200140 et 20261128900300 doivent être posées avant' using errcode = 'P0001';
+    raise exception '20261204200150 : public._mat_bestand_soll / _mat_miete_soll / tagesbericht_netz_an does not exist (20261204200130, 20261204200140 et 20261128900300 doivent être posées avant)' using errcode = '42883';
   end if;
 end
 $t45m$;

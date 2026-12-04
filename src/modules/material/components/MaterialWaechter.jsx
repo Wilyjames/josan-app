@@ -142,7 +142,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // Vague 3 F2 (C14) : quand le serveur mène « Rückgabe fällig », la sentinelle n'émet ni ne retire CETTE
       // famille (ni les cloches :ma ni :dispo) ; les trois autres restent ici. Clé AUS : la question n'est pas posée.
       const server = materialRueckgabeServerSchalterAn() && materialRueckgabeServerFuehrt(await waechterUhrLesen()); const bestandServer = materialBestandServerSchalterAn() && materialBestandServerFuehrt(await waechterUhrLesen());   // M10 T4b : clé AUS → faux, aucune lecture
-      const lot = [...notifs, ...bestandNotifs].slice(server ? notifs.length : 0, bestandServer ? notifs.length : undefined);   // M10 T4b : le serveur mène → ni émission (AUS : fin undefined = la tranche d'hier)
+      const lot = [...notifs, ...bestandNotifs].slice(server ? notifs.length : 0); if (bestandServer) lot.splice(lot.length - bestandNotifs.length, bestandNotifs.length);   // M10 T4b : le serveur mène → ni émission (AUS : la ligne d'hier, rien de retiré)
       if (lot.length) await notificationsRepository.sendeAlle(lot);
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa

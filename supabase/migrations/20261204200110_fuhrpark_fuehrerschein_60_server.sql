@@ -33,7 +33,7 @@
 do $t4fs$
 begin
   if to_regprocedure('public._fz_fs_karte(jsonb, jsonb)') is null then
-    raise exception '20261204200110 : 20261130160000 (_fz_fs_karte) doit être posée avant' using errcode = 'P0001';
+    raise exception '20261204200110 : public._fz_fs_karte does not exist (20261130160000 doit être posée avant)' using errcode = '42883';
   end if;
 end
 $t4fs$;

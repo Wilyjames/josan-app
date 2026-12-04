@@ -42,7 +42,7 @@
 do $t4b$
 begin
   if to_regprocedure('public._mat_menge(jsonb)') is null or to_regprocedure('public._uk_js_clean(text)') is null then
-    raise exception '20261204200140 : 20261130194100 (aides _mat_*) doit être posée avant' using errcode = 'P0001';
+    raise exception '20261204200140 : public._mat_menge does not exist (20261130194100, aides _mat_*, doit être posée avant)' using errcode = '42883';
   end if;
 end
 $t4b$;
