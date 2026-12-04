@@ -29,7 +29,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   const [verlauf, setVerlauf] = useState(() => (start ? start.verlauf : undefined));   // undefined : pas lu ; null : nicht gelesen
   const [antwort, setAntwort] = useState(() => (start ? start.kanaele : undefined));
   const [gesperrt, setGesperrt] = useState(null);
-  const [form, setForm] = useState({ signal: KANAL_ALLE, kanal: "", ruhe: "", von: "", bis: "" });
+  const [form, setForm] = useState({ signal: KANAL_ALLE, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" });
   const [sim, setSim] = useState(null);   // { schluessel, a, r }
   const [grund, setGrund] = useState("");
   const [meldung, setMeldung] = useState(null);
@@ -62,7 +62,11 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
   const ruhe = form.ruhe || (gilt ? gilt.ruhe : "");
   const von = form.von !== "" ? Number(form.von) : gilt && gilt.ruhe_von != null ? gilt.ruhe_von : 22;
   const bis = form.bis !== "" ? Number(form.bis) : gilt && gilt.ruhe_bis != null ? gilt.ruhe_bis : 6;
-  const roh = { art: "signal_kanal", signal: sig, kanal, ruhe, ruhe_von: ruhe === "fenster" ? von : null, ruhe_bis: ruhe === "fenster" ? bis : null };
+  const alle = sig === KANAL_ALLE;
+  const ds = form.ds !== "" ? Number(form.ds) : gilt && Number.isInteger(gilt.digest_stunde) ? gilt.digest_stunde : 7;
+  const we = form.we !== "" ? form.we === "ja" : !!(gilt && gilt.wochenende === true);
+  const roh = { art: "signal_kanal", signal: sig, kanal, ruhe, ruhe_von: ruhe === "fenster" ? von : null, ruhe_bis: ruhe === "fenster" ? bis : null,
+    ...(alle ? { digest_stunde: ds, wochenende: we } : {}) };
   const schluessel = JSON.stringify([roh, gilt ? gilt.version : null]);
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
   const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
@@ -82,7 +86,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
     setMeldung({ fehler: true, text: tt(f.text) });
   };
   const fertig = async (text) => {
-    setSim(null); setGrund(""); setForm((f) => ({ ...f, kanal: "", ruhe: "", von: "", bis: "" }));
+    setSim(null); setGrund(""); setForm((f) => ({ ...f, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" }));
     await lesenK();
     setMeldung({ fehler: false, text });
   };
@@ -99,7 +103,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
     if (istFehler(res)) { await fehler(res); return; }
     await fertig(`${tt(T.uebernommen)} ${res && res.version}.`);
   };
-  const verwerfen = () => { setSim(null); setGrund(""); setForm((f) => ({ ...f, kanal: "", ruhe: "", von: "", bis: "" })); setMeldung({ fehler: false, text: tt(T.verworfen) }); };
+  const verwerfen = () => { setSim(null); setGrund(""); setForm((f) => ({ ...f, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" })); setMeldung({ fehler: false, text: tt(T.verworfen) }); };
   const zuruecksetzen = async (v) => {
     if (laeuft) return;
     setLaeuft(true); setMeldung(null);
@@ -141,11 +145,13 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
         {antwort && !bereit ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-kanal-digest="nicht-bereit">{tt(T.digest_nicht_bereit)}</p> : null}
         {antwort && verlauf && !gesperrt ? (
           <div style={S.raster} data-kanal-form="">
-            {feld("Signal", wahl("signal", sig, signale.map((s) => ({ id: s, text: s === KANAL_ALLE ? "Alle Signale" : s })), (e) => { setForm({ signal: e.target.value, kanal: "", ruhe: "", von: "", bis: "" }); setMeldung(null); }), "signal")}
+            {feld("Signal", wahl("signal", sig, signale.map((s) => ({ id: s, text: s === KANAL_ALLE ? "Alle Signale" : s })), (e) => { setForm({ signal: e.target.value, kanal: "", ruhe: "", von: "", bis: "", ds: "", we: "" }); setMeldung(null); }), "signal")}
             {feld("Kanal", wahl("kanal", kanal, kanalOpt, (e) => setze("kanal", e.target.value)), "kanal")}
             {feld("Ruhezeit", wahl("ruhe", ruhe, ruheOpt, (e) => setze("ruhe", e.target.value)), "ruhe")}
             {ruhe === "fenster" ? feld("von", wahl("von", String(von), stdOpt, (e) => setze("von", e.target.value)), "von") : null}
             {ruhe === "fenster" ? feld("bis", wahl("bis", String(bis), stdOpt, (e) => setze("bis", e.target.value)), "bis") : null}
+            {alle ? feld("Sammelmeldung um", wahl("ds", String(ds), stdOpt, (e) => setze("ds", e.target.value)), "ds") : null}
+            {alle ? feld("Wochenende ruhig", wahl("we", we ? "ja" : "nein", [{ id: "nein", text: "nein" }, { id: "ja", text: "ja (Samstag und Sonntag)" }], (e) => setze("we", e.target.value)), "we") : null}
             <button type="button" className="tb-knopf-prim" style={{ ...S.gross, width: "100%" }} data-kanal-geste="simulieren" disabled={laeuft} onClick={simulieren}>▶ {tt("Simulieren")}</button>
           </div>) : null}
         {antwort && gilt ? <p style={S.text} data-kanal-gilt={gilt.kanal}>{tt("Gilt jetzt")}: <b>{tt(kanalWorte(gilt))}</b></p> : null}
