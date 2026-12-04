@@ -847,7 +847,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      setHaken(e, "ln", true);
+      // M10-B2 : « erhalten » vaut acceptation (rec « whatsapp », Zeitraum gardé) → mêmes jours que akzeptieren (n°61)
+      const zr = (r.rec && r.rec.zeitraum) || (e.rec && e.rec.zeitraum) || null;
+      const bi = Number(String(e.key).split("|")[1]);
+      const tage = zr ? hakenTageAkzeptanz(week, bi, e.gedecktVon || e.key, zr) : [];
+      if (tage.length) setHakenTage(bi, tage, []);
+      else setHaken(e, "ln", true);
       sync(r.ln);
       await notifySakra(e); await lnAbrechenbarMelden(e, { weekTag: week.tag, datum: e.dd ? dateLabel(e.dd) : "" });   // L3 v2 (3)
       verlaufQ.refetch();
