@@ -1,7 +1,7 @@
 // ============================================================
 //  OF-1 · OFFENBACH (M9, 03.12) — LE NUMÉRO DE LN PAR LETTRE DE PROJET : « <Lettre>-<AAAA>-<NNNN> » (F-2026-0001).
 //  Clé `ln:projekt_buero_1203` (AUS) : sous AUS, `lnNummerZuteilen` n'appelle rien et rend { ok:false, grund:"aus" } ;
-//  le serveur (ln_nummer_ziehen, 20261203000800) répond de toute façon 55000.
+//  le serveur (ln_nummer_ziehen, 20261203004200) répond de toute façon 55000.
 //
 //  CONTRAT POUR L'APPELANT (préparation du LN, PDF) :
 //   · le numéro est tiré UNE fois, à la préparation du LN :

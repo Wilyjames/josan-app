@@ -2403,6 +2403,29 @@
       "spalte:projekte.unterschrift_vor_freigabe",
       "trigger:app_state.trg_18d_ln_projekt_buero_felder",
       "trigger:dokumente_wache_probe.probe_trg_18d_ln_projekt_buero_felder"
+    ],
+    "20261203004200": [
+      "constraint:ln_nummer_zaehler.ln_nummer_zaehler_jahr_check",
+      "constraint:ln_nummer_zaehler.ln_nummer_zaehler_n_check",
+      "constraint:ln_nummer_zaehler.ln_nummer_zaehler_pkey",
+      "constraint:ln_nummer_zaehler.ln_nummer_zaehler_projekt_key_check",
+      "funktion:app_state_ln_buchstabe()",
+      "funktion:ln_nummer_an()",
+      "funktion:ln_nummer_ziehen(p_projekt_key text, p_jahr integer)",
+      "index:ln_nummer_zaehler_pkey",
+      "koerper:app_state_ln_buchstabe()",
+      "koerper:ln_nummer_an()",
+      "koerper:ln_nummer_ziehen(p_projekt_key text, p_jahr integer)",
+      "recht:ln_nummer_zaehler anon",
+      "recht:ln_nummer_zaehler authenticated",
+      "recht:ln_nummer_zaehler service_role",
+      "spalte:ln_nummer_zaehler.geaendert_am",
+      "spalte:ln_nummer_zaehler.jahr",
+      "spalte:ln_nummer_zaehler.n",
+      "spalte:ln_nummer_zaehler.projekt_key",
+      "tabelle:ln_nummer_zaehler",
+      "trigger:app_state.trg_18e_ln_buchstabe",
+      "trigger:dokumente_wache_probe.probe_trg_18e_ln_buchstabe"
     ]
   },
   "jamais": {

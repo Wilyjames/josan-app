@@ -7,12 +7,53 @@
 //    unterschrift_vor_freigabe null (= ja, coché) | false
 //  NULL = le comportement d'aujourd'hui. Seule la Leitung (sonder.vollzugriff, `darf`) écrit ; le serveur le
 //  juge aussi (garde trg_18d de 20261203000700 sur state:projekte). Aucune donnée de projet n'est posée ici.
+//  M9 (03.12) OF-1, numéro de LN : pour un projet Büro seulement, la lettre `ln_buchstabe` (A–Z, unique parmi les
+//  projets Büro ; garde trg_18e de 20261203004200). Proposée et préremplie (Mühlberg/Frankfurt F, Kaiserlei K,
+//  Ledermuseum L, Marktplatz M), jamais imposée : rien n'est écrit sans « Buchstabe speichern ». L'écran appelant
+//  (ProjekteBereich) n'est pas touché : la liste des projets vient du cache PROJEKTE_QK.
 // ============================================================
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { LN_MODUS_INFRAGO_BUERO, unterschriftVorFreigabe } from "../../ln/projektBuero.js";
+import { LN_BUCHSTABE_FELD, buchstabeVorschlag, buchstabeGueltig } from "../../ln/lnNummer.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { PROJEKTE_QK } from "../repository.js";
 
-export default function ProjektLnModus({ projekt, darf, setzen }) {
+/** La liste des projets pour l'unicité de la lettre : la prop si donnée, sinon le cache de l'écran Projekte
+ *  (PROJEKTE_QK, le même queryClient que l'app) — l'écran appelant reste intact. Le serveur juge de toute façon (23505). */
+function projekteListe(projekte) {
+  if (Array.isArray(projekte)) return projekte;
+  try { const d = queryClient.getQueryData(PROJEKTE_QK); return (d && Array.isArray(d.projekte)) ? d.projekte : []; } catch { return []; }
+}
+
+/** La lettre du numéro de LN (« F » → F-2026-0001). État local : le brouillon et le motif d'un refus. */
+export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
+  const gespeichert = projekt && typeof projekt[LN_BUCHSTABE_FELD] === "string" ? projekt[LN_BUCHSTABE_FELD] : "";
+  const vorschlag = buchstabeVorschlag(projekt);
+  const [entwurf, setEntwurf] = useState(gespeichert || vorschlag);
+  const [fehler, setFehler] = useState("");
+  const speichern = () => {
+    const b = entwurf.trim().toUpperCase();
+    const g = buchstabeGueltig(b, projekteListe(projekte), projekt.id);
+    if (!g.ok) { setFehler(g.grund === "doppelt" ? tt("Dieser Buchstabe gehört schon einem anderen Büro-Projekt.") : tt("Ein Großbuchstabe A–Z.")); return; }
+    setFehler("");
+    setzen({ [LN_BUCHSTABE_FELD]: b || null });
+  };
+  return (
+    <div className="no-print">
+      <label>{tt("LN-Buchstabe (Nummer z. B. F-2026-0001)")}{" "}
+        <input className="inp" value={entwurf} maxLength={1} disabled={!darf} aria-label={tt("LN-Buchstabe")}
+          style={{ width: "3.5em", textAlign: "center" }}
+          onChange={(e) => { setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} /></label>
+      {darf && <>{" "}<button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}
+      {!gespeichert && vorschlag && <p className="fns">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
+      {fehler && <p className="fns" role="alert">{fehler}</p>}
+    </div>
+  );
+}
+
+export default function ProjektLnModus({ projekt, projekte, darf, setzen }) {
   const modus = projekt && projekt.ln_modus === LN_MODUS_INFRAGO_BUERO ? LN_MODUS_INFRAGO_BUERO : "";
   return (
     <section className="sec">
@@ -30,6 +71,7 @@ export default function ProjektLnModus({ projekt, darf, setzen }) {
               onChange={(e) => setzen({ unterschrift_vor_freigabe: e.target.checked ? null : false })} />{" "}
             {tt("Unterschrift vor Freigabe erforderlich")}</label>
         </div>
+        {modus === LN_MODUS_INFRAGO_BUERO && <ProjektLnBuchstabe key={projekt.id} projekt={projekt} projekte={projekte} darf={darf} setzen={setzen} />}
         {!darf && <p className="fns">{tt("Nur die Leitung stellt den LN-Modus ein.")}</p>}
       </div>
     </section>
