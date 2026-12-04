@@ -11696,7 +11696,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    cellule de la grille et sa cible au doigt tombe sous le minimum. */
 .lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .lnp-nur input{width:18px;height:18px;flex:none}
-.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}/* M13 04.12 format LN tour 2 : rangée essentielle (.lnp-kern), reste replié (.lnp-details) ; ajouté sur cette ligne, styles.js est zeilenneutral (ext08) */.lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}.lnp-details{min-width:0}.lnp-details-s{display:inline-flex;gap:var(--sp-1);align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}.lnp-details-s::before{content:"›"}.lnp-details[open]>.lnp-details-s::before{content:"⌄"}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
 .lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
@@ -11790,14 +11790,6 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .lnp-nur{font-size:var(--fs-md);color:var(--tx-body)}
  .lnp-nur input{width:16px;height:16px}
 }
-
-/* M13 (04.12) format LN tour 2 : la carte du Postfach — UNE rangée de puces essentielles (.lnp-kern), le reste replié
-   (.lnp-details, son résumé .lnp-details-s). Base partout où le Postfach se monte ; le module LN la précise (lnModul.js). */
-.lnp-kern{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-width:0}
-.lnp-details{min-width:0}
-.lnp-details-s{display:inline-flex;gap:var(--sp-1);align-items:center;min-height:var(--tap);cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm)}
-.lnp-details-s::before{content:"›"}
-.lnp-details[open]>.lnp-details-s::before{content:"⌄"}
 
 /* La cellule que le vordruck laisse blanche par regle : elle n est pas un
    manque, donc elle ne porte ni le mot ni la couleur du manque. */
