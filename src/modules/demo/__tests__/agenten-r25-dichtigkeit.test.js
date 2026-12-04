@@ -497,9 +497,18 @@ describe("R25 · ce qui tient (protection)", () => {
     };
     gehen(racine);
     const benutzt = new Set();
-    for (const f of dateien)
-      for (const m of readFileSync(f, "utf8").matchAll(/"(state:[a-zA-Z0-9_]+)"/g))
+    // M13, 04.12 (016386a208, diag:fehler_zaehler) : lib/fehlerZaehler.js porte KV_PRAEFIXE, le MIROIR des PRÉFIXES de clés
+    // que le serveur admet (client_fehler_ziel_pruefen, 20261130040000) — une liste de mots, pas des magasins. Ce bloc,
+    // et lui seul, est ôté avant la lecture ; un vrai magasin qu'il nomme est encore vu ailleurs dans le code.
+    const PRAEFIX_BLOCK = /export const KV_PRAEFIXE = Object\.freeze\(\[[\s\S]*?\]\);/;
+    let praefixBlockGesehen = false;
+    for (const f of dateien) {
+      let text = readFileSync(f, "utf8");
+      if (/[\\/]lib[\\/]fehlerZaehler\.js$/.test(f)) { praefixBlockGesehen = PRAEFIX_BLOCK.test(text); text = text.replace(PRAEFIX_BLOCK, ""); }
+      for (const m of text.matchAll(/"(state:[a-zA-Z0-9_]+)"/g))
         benutzt.add(m[1]);
+    }
+    expect(praefixBlockGesehen, "le bloc des préfixes ôté est bien celui de lib/fehlerZaehler.js").toBe(true);
     const b = readFileSync(BACKUP_JS, "utf8");
     const gesichert = new Set([...b.matchAll(/"(state:[a-zA-Z0-9_]+)"/g)].map((m) => m[1]));
     expect(benutzt.size, "des magasins state: ont bien ete trouves").toBeGreaterThan(40);

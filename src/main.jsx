@@ -57,7 +57,7 @@ import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
 import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js"; import "./styles/responsiveGesamtFein.css";   /* 17.11 : facteur grand écran sous ui:responsive_gesamt_fein (AUS) */   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
-import { queryClient } from "./data/queryClient.js";
+import { queryClient } from "./data/queryClient.js";   import { urlaubMonatZuAppAnbinden } from "./modules/verwaltung/urlaubMonatZuApp.js"; urlaubMonatZuAppAnbinden();   // 04.12 (M9, t40) : l app pose la lecture du verrou du congé (urlaubMonatZu.js reste une feuille, sans import de l app)
 import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
 
 // Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).

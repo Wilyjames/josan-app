@@ -22,26 +22,19 @@ export async function buendeln(quelle) {
   const dir = mkdtempSync(path.join(process.cwd(), "node_modules", ".mod-gemeinsam-"));
   const eingang = path.join(dir, "eingang.jsx");
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
-  // M13, 04.12 : depuis 1e415d5a45 (abschluss/repository → verwaltung/urlaubMonatZu), certains graphes portent un
-  // cycle atteint par import() ; avec le tree-shaking, rolldown 1.1.5 y garde une 2e chunk malgré codeSplitting:false
-  // et refuse l'IIFE. Seulement dans ce cas, la scène est réassemblée SANS tree-shaking (le code à effets est gardé
-  // dans les deux cas : même comportement) ; l'await de haut niveau de ma-design/seedPalette.js, mort ici (DEV=false),
-  // est alors neutralisé comme dans les bancs p099. Les scènes qui s'assemblaient déjà ne changent pas.
-  const zusammen = async (ohneTreeshake) => {
+  try {
     const b = await rolldown({
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) ? { code: "export default ''", moduleType: "js" } : null; },
-        transform: (code, id) => (ohneTreeshake && /ma-design[\\/]seedPalette\.js$/.test(id) ? code.replace("? await (async", "? (async") : null) }],
+      plugins: [{ name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+        // Les imports d'actifs Vite (`?url`, `?raw`, `?worker`, ex. le worker de pdf.js, src/lib/pdfjsLaden.js) ne se
+        // chargent pas hors de Vite (UNLOADABLE_DEPENDENCY) : ils rendent un module vide, comme dans le harnais a2-ma-0607.
+        // Un tel import faisait déjà échouer l'assemblage : aucune scène qui s'assemblait ne change.
+        resolveId: (src) => (/\?(url|raw|worker|inline)$/.test(src) ? "\0leer:" + src : null) }],
       logLevel: "silent",
-      ...(ohneTreeshake ? { treeshake: false } : {}),
     });
     const { output } = await b.generate({ format: "iife", codeSplitting: false });
     return output[0].code;
-  };
-  try {
-    try { return await zusammen(false); }
-    catch (e) { if (!/not supported for code-splitting builds/.test(String(e && e.message))) throw e; return await zusammen(true); }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

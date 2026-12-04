@@ -16,6 +16,8 @@ import { zahlVon as zahlNachweis } from "../../lib/nachweis.js";
 import { maPasst, suchFalten } from "../../lib/maSuche.js";
 import { rechteSetzen } from "../../lib/rechte.js";
 import { modulListe, modusVon, vorschauBerechnen } from "../../lib/rechteModule.js";
+// Le jour LOCAL de l'appareil est celui de Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 describe("K4 · inBloecken ne boucle jamais sans fin", () => {
   it("taille 0, négative, illisible", () => {

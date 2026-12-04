@@ -26,6 +26,8 @@ import TeamAufgaben from "../components/TeamAufgaben.jsx";
 import ErinnerungenSenden from "../components/ErinnerungenSenden.jsx";
 import { erinnerungenAusloesen } from "../components/erinnerungenAusloesen.js";
 import { AufgabeKarte } from "../components/TodoEcke.jsx";
+// Les échéances se lisent au jour LOCAL de l'appareil, à Berlin. Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const holen = async (id) =>
   (await koordinationRepository.uebersicht()).todos.find((t) => t.id === id);

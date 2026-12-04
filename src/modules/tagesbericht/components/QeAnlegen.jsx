@@ -39,7 +39,7 @@ export default function QeAnlegen({ repo, onFertig = null } = {}) {
     <section className="tb-ablauf" aria-label={tt("Q-E anlegen")} data-anker="tagesbericht.ablauf.qe">
       <div className="tb-ablauf-aktion">
         {fertig ? (
-          <button type="button" className="tb-knopf" disabled data-qe-geste="fertig">{tt(QE_TEXT.fertig)}</button>
+          <button type="button" className="tb-knopf" disabled title={tt(QE_TEXT.fertig)} data-qe-geste="fertig">{tt(QE_TEXT.fertig)}</button>
         ) : frage ? (
           <>
             <p className="tb-hinweis">{tt(QE_TEXT.frage)}</p>

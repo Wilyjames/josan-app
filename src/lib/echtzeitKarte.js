@@ -10,6 +10,7 @@ export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["nichtkonformitaeten"],["tagesbericht"]],
   "app:stammdaten": [["abschluss"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"]],
+  "backup:excel-import:latest": [["projekte"]],
   "chat:abteilung_gesten_eigene": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:bearbeitung_glocke_1121": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
   "chat:bilanz": [["abschluss"],["akten"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["datencenter"],["dokumente"],["durchfuehrung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["frisch"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["ln"],["lohn"],["lohn-einstellungen"],["lohnkosten"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["planungsfaelle"],["postfach"],["projekte"],["smart"],["statistik"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
@@ -50,6 +51,7 @@ export const ECHTZEIT_KARTE = {
   "ln:papier_pruefen": [["dokumente"],["ln"]],
   "ln:planx_zu_pruefen_1130": [["erloeszuordnung"]],
   "ln:postfach_tafel": [["dokumente"],["ln"]],
+  "ln:projekt_buero_1203": [["dokumente"],["papierkorb"],["projekte"]],
   "ln:rechnung_rueckweg": [["alle-profil"],["kraftstoff"],["ln"],["projekte"],["team-gruppen-meine"]],
   "ln:signatur_konto": [["dokumente"]],
   "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"],["team-gruppen-meine"]],
@@ -283,7 +285,6 @@ export const ECHTZEIT_OHNE_LESER = [
   "app:demoglobal",
   "app:ui",
   "app:uk-bedarf:geo-extern",
-  "backup:excel-import:latest",
   "chat:alle_entfernen_leitung",
   "chat:glueckwunsch_selbst_1119",
   "demo:dispo-dm-stumm",
@@ -296,6 +297,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:entfernen_reihenfolge_1121",
   "ln:gesten_ehrlich_1121",
   "ln:in_korrektur_glocke_1130",
+  "ln:mail_ms_1203",
   "ln:menage_panel",
   "ln:ordre_css",
   "ln:ordre_entscheid_ln",
@@ -351,5 +353,6 @@ export const ECHTZEIT_OHNE_LESER_PRAEFIX = [
   "app:modulnav:",
   "file:-",
   "foto:-",
-  "ln:sakra:"
+  "ln:sakra:",
+  "plan:schreiben:"
 ];

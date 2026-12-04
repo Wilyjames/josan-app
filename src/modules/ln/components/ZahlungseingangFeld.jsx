@@ -29,6 +29,6 @@ export default function ZahlungseingangFeld({ e, toast, darfSchreiben = true }) 
   if (!darfSchreiben) return <span className="wchip amber" data-anker="rechnung-offen">{tt("nicht bezahlt")}</span>;
   return <span className="no-print" data-anker="rechnung-zahlungseingang" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
     <DatumFeld className="inp" aria-label={tt("Zahlungseingang")} value={datum} onChange={(ev) => setDatum(ev.target.value)} />
-    <button type="button" className="btn-mini green" data-a="bezahltSetzen" disabled={laeuft || !bezahltTag(datum)} onClick={() => setzen(datum)}>💶 {tt("Zahlungseingang")}</button>
+    <button type="button" className="btn-mini green" data-a="bezahltSetzen" disabled={laeuft || !bezahltTag(datum)} title={!bezahltTag(datum) ? tt("Bitte zuerst ein gültiges Datum wählen") : undefined} onClick={() => setzen(datum)}>💶 {tt("Zahlungseingang")}</button>
   </span>;
 }

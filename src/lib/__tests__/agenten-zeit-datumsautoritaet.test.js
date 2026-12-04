@@ -36,6 +36,8 @@ import {
   montagVonWeekTag, tagStart, tagEnde, tageBis, heuteIso, heuteMonat,
   zukunftAnker, isoWeek, dateLabel,
 } from "../dates.js";
+// Les instants du banc sont posés à l'heure LOCALE de l'appareil, à Berlin (minuit du 1er septembre). Le fuseau est épinglé AU CHARGEMENT, comme les autres bancs datés (M13, 04.12 : rouge en UTC, vert à Berlin).
+process.env.TZ = "Europe/Berlin";
 
 const SRC = readFileSync(new URL("../dates.js", import.meta.url), "utf8");
 const D = (y, m, d, h = 0, mi = 0) => new Date(y, m - 1, d, h, mi, 0, 0);

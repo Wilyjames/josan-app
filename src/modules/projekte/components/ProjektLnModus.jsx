@@ -14,7 +14,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M9, 04.12)
 import { LN_MODUS_INFRAGO_BUERO, unterschriftVorFreigabe } from "../../ln/projektBuero.js";
 import { LN_BUCHSTABE_FELD, buchstabeVorschlag, buchstabeGueltig } from "../../ln/lnNummer.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -46,7 +46,7 @@ export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
         <input className="inp" value={entwurf} maxLength={1} disabled={!darf} aria-label={tt("LN-Buchstabe")}
           style={{ width: "3.5em", textAlign: "center" }}
           onChange={(e) => { setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} /></label>
-      {darf && <>{" "}<button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}
+      {darf && <>{" "}<button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} title={(entwurf || "") === gespeichert ? tt("Keine Änderung zu speichern") : undefined} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}
       {!gespeichert && vorschlag && <p className="fns">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
       {fehler && <p className="fns" role="alert">{fehler}</p>}
     </div>
@@ -61,11 +61,11 @@ export default function ProjektLnModus({ projekt, projekte, darf, setzen }) {
       <div className="sec-b">
         <div className="fgrid no-print">
           <label>{tt("LN-Modus")}
-            <select className="inp" value={modus} disabled={!darf}
+            <JosanWahl className="inp" value={modus} disabled={!darf}
               onChange={(e) => setzen({ ln_modus: e.target.value === LN_MODUS_INFRAGO_BUERO ? LN_MODUS_INFRAGO_BUERO : null })}>
               <option value="">{tt("Standard")}</option>
               <option value={LN_MODUS_INFRAGO_BUERO}>{tt("Infrago Büro (Offenbach)")}</option>
-            </select></label>
+            </JosanWahl></label>
           <label className="f2">
             <input type="checkbox" checked={unterschriftVorFreigabe(projekt)} disabled={!darf}
               onChange={(e) => setzen({ unterschrift_vor_freigabe: e.target.checked ? null : false })} />{" "}
