@@ -146,3 +146,22 @@ Cadre inchangé : §1 du PROMPT (paie intouchée, argent ≤ 1, AUS = hier à l'
 100. Décisions 1–2 (greffe T1, « Erledigt » + 21 conditions de fin + pas de relais après la dernière étape) : un lot à part, **T1-greffe**, confié à M40 (mission 6). Il part de la tête de l'intégration 6, avec une migration APRÈS 201950 au numéro neuf 20261204201990 (minute 19, libre à vérifier sur toutes les branches). Ainsi 201950 n'est pas régénérée une fois de plus. Le plan détaillé est dans A/integration-6.md §B3. A16c fusionne la branche quand M40 la livre.
 
 101. audit-knopf-ohne-grund (S38 de M9, 0 attendu) : les 8 boutons qui refusent sans motif reçoivent un `title` de motif, pris aux phrases déjà présentes dans la carte, posé seulement quand le bouton refuse. La liste AUSNAHMEN reste vide. G2 → A1b (int5) ; T17 → A13 ; T7 et T16 → A16c (int6). Les empreintes AN changent (décision 65) et sont listées ligne par ligne.
+
+## Q15 et Q11 de la fiche C — tranchées par M10 (04.12 ~21:40Z)
+Sur la question, la propriétaire a répondu (texte intégral) : « Mais tu connais deja comment remplir les leistungsnachweis...u ne peut üar faire l equivalent des fonctions du LN model infrago avec les chiffre öa? C est encore a moi de te le dire? »
+Sources : légende InfraGO du formulaire LN (`src/lib/lnwVordruck.js` INFRAGO_LEGENDE) et LV des 4 Lose (travail/M3/NACHTRAG-MODELL-1203.md §5 ; LV identique pour les 4 Lose).
+102. Table fonction du LN → position du LV, la même pour les 4 projets (le LV est identique) :
+| Lettre (légende InfraGO) | Fonction | Heures normales | + nuit | + dimanche | + jour férié | par Schicht (ZSS) |
+|---|---|---|---|---|---|---|
+| C | Sakra (Sicherungskraft) = Sicherungsaufsicht | 01.01.0010. | 01.01.0030. | 01.01.0040. | 01.01.0050. | 01.01.0020. |
+| O | SAS (Sicherungs- und Aufsichtskraft) | 01.01.0010. | 01.01.0030. | 01.01.0040. | 01.01.0050. | 01.01.0020. |
+| A | Sipo (Sicherungsposten) | 01.02.0010. | 01.02.0030. | 01.02.0040. | 01.02.0050. | 01.02.0020. |
+| F, K, L | HIB, BüP, HIBüP (postes de sécurité) | 01.02.0010. | 01.02.0030. | 01.02.0040. | 01.02.0050. | 01.02.0020. |
+| M | Bahnerder | — | — | — | — | 03.02.0010. (Zulage Bahnerdungsberechtigter) |
+| D, H, P, Q, U, V, W | Azubi, Arbeiter, Raumkraft, Monteur Lf, ATWS, ServiceTechniker | aucune position dans ce LV → la ligne reste « à affecter » (Nachtrag possible) |
+- Les Zulagen s'AJOUTENT aux heures d'Einsatz : une heure de nuit compte en 0010 ET en 0030 ; un dimanche en 0010 ET en 0040 ; un jour férié en 0010 ET en 0050. Les Zulagen ne se remplacent pas entre elles.
+- Le matériel (03.01 Sh 2 ; 03.02.0020 Erdungsvorrichtung, 03.02.0030 Erdungsseil) ne vient pas des lignes de personnes : il est saisi à part, comme aujourd'hui.
+- C'est une proposition sous la clé du lot D1 (AUS). Chaque ligne d'Abruf reste confirmée par un clic de la Leitung, qui peut changer la position. Rien ne part seul.
+- Points sans source, NON devinés : (a) la fenêtre horaire « Nachtarbeit » et le calendrier des jours fériés viennent du texte long du contrat, que le dépôt n'a pas. Tant qu'ils manquent, 0030 et 0050 restent « à affecter ». (b) Lettres K et L : la légende de l'app dit « BüP (Bauüberwacher) ». Un Bauüberwacher est le signataire côté DB, pas un poste de sécurité. À vérifier sur le formulaire papier ; tant que ce n'est pas fait, K reste « à affecter ».
+103. Q11 « ZSS » : déduit des quantités du LV. Partout il y a 1 ZSS pour 10 h d'Einsatz : 13 750 h / 1 375 en 01.01, 8 750 h / 875 en 01.02 ; en 03.02, 250 ZSS pour 250 jours. ZSS se compte donc **par Schicht** (une Zulage par poste/jour de travail). Proposition : 1 ZSS par personne et par jour d'Einsatz sur le LN. À confirmer par la propriétaire en un mot ; sans effet sur le calcul du LV.
+104. Code de D1 (Abruf proposé à la Freigabe d'un LN) : il touche le modèle de lignes du LN (M13) et l'écran de confirmation (M11). Il part en lot après les intégrations, avec l'arbitrage de M3 ; la table 102 en est la donnée par défaut.
