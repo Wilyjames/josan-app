@@ -845,3 +845,67 @@ Relecteur : **M40-RC**, qui n'a jamais touché T6b. Lecture et bancs seulement.
 4. Les captures « simuliert » n'ont pas été refaites après D33. C'est justifié : aucun libellé `ereignis:<groupe>:…` n'y apparaît, et les versions montrent « Beleg Eingang », qui ne change pas avec D33.
 5. Le nit de R2 §19 (« … läuten immer », sans « nach der Ruhezeit », `KANAL_TEXT.annahme`) n'est pas touché, parce que c'est un texte métier. Il reste à M10 ou M3.
 6. La scène Chromium pose `html,body{font-family:var(--jf)}` comme `index.html`. Cela ne touche que la scène de banc, pas l'app.
+
+## int5 finale — mission 13 (D32) : `m10/a-integration-5-1204` @f30288e3ac contre @9b19dfedec
+
+Relecteur indépendant (je n'ai pas écrit l'int5). Sources lues : A/integration-4.md §12–12.1, ligne int5 de M3/POSE-DEUX-COMPTES-1204.md, décisions 82 et 101.
+
+### Le delta
+- **Premier parent** : 2 fusions de prod (e3fc606171 ← 6e93260ea5, 5482cddbb3 ← 24e94a47d2) + 3 commits `M10-A1b` : 4e671b665c (EskalationKetteTeil.jsx seul),
+  feed347db4 (201910 + banc), f30288e3ac (banc seul). **0 attribution.** Tout le reste du delta (styles.js, styles/*, ln, projekte, ZentraleBand, enteteModell,
+  _patchStand, drehbuch…) vient **uniquement** des prods (voir fusions). Aucun DELETE, aucune écriture client, aucune donnée de paie lue (les mots « paie » de 201910
+  sont les motifs du juge), aucun lookbehind dans src.
+- **Fusions des prods intermédiaires** : 98020ad431 (b0470d0c47), 9b19dfedec (9011ce845a), e3fc606171 (6e93260ea5), 5482cddbb3 (24e94a47d2) sont de **vrais merges**
+  (2 parents, prod en second) ; pour chacun, `git merge-tree --write-tree <p1> <p2>` rend **exactement l'arbre du commit** : rien d'autre que la prod et le lot, aucune
+  résolution cachée. `origin/main` est contenue dans la tête.
+
+### 201910 (décision 82) — équivalence avec le juge 100040
+- **Corps** : `netz_eskalation_ketten` de 201910 sans les lignes « -- lot A1b » = corps de 201900 **à l'octet** (md5 f1c7e6c2…, 47 lignes) ; donc toute ligne ajoutée
+  ou changée est marquée. L'inverse rend ce même corps (même md5) et **refuse 55000** sous `zwilling:eskalation_1204` = an. Minute 19 (%15 = 4). Une seule
+  version vaut pour la pose (blob 11a631ab65, int5 = int6) ; l'ancienne (a35f9cdcdb, d'avant la décision 82) reste sur 4 branches de lot (t1-greffe, t6a-bis,
+  t15bis, visuel-6) : elles posent via l'int6, jamais seules.
+- **Garde md5** : je recalcule le md5 du corps (`$$…$$`) du juge dans 20261204100040 = `b57f495a…` et de `netz_schutz_wortliste` dans 000480 = `eea23101…` : ce sont
+  les valeurs de la garde. Aucune migration plus récente, sur aucune branche origin/m10/* ou m3/*, ne redéfinit l'une ou l'autre. Les autres fonctions appelées
+  (`netz_motor_schutz`, `netz_schutz_klasse_von`, `netz_echt_alles_norm/lohnwort`, `netz_motor_werte`) sont appelées **telles quelles** des deux côtés : leur corps
+  n'a pas à être gardé.
+- **Équivalence, ligne à ligne** (100040 l. 37–121) : le juge rend null ⇔ v1 ∈ {null, frei} (l. 109–111, 116, 120) ∧ v2 = frei (v_frei null, l. 68, 119–120) ∧ v3 null
+  (l. 76–105 : paie l. 76/79–81, liste l. 76/84, geld/kunde l. 85–86, extra l. 88–92, zweifel l. 100–104) ∧ aucune erreur (l. 106). 201910 n'accepte que ce cas :
+  mêmes expressions ; **tous les littéraux de regex et de translate du juge sont présents à l'identique** (contrôle par script : 0 manquant, 0 en plus) ; p_nr
+  jamais null (filtre `^[1-8]$`) ; `v_ok` remis à faux à chaque pas ; erreur → juge ; texte introuvable → `v_ok` null → juge. Le gain ne vient que de la liste
+  lue une fois.
+- **« texte | replié | compact | chiffres »** : relu motif par motif dans 000480. `|` n'est ni lettre, ni espace, ni `[-/+]`. Les ancres `(^|[^a-z])` et `([^a-z]|$)`
+  voient donc `|` comme un bord. Les regards arrière (`(?<!versicherungs)praemie`, `befoerderung`, `bilanz`) et avant (`ferien(?!…)`, `vertrag(?!en)`,
+  `auslage(?!rung)`, `steuer(?!…te?([^a-z]|$)…)`, `kasse(?!tte)`, `zuschla[g](?!stoff)`) jugent pareil à un bord de texte et devant `|`. Les remplacements
+  préalables (umlauts, `projekt_altlasten_steuer`, `bilanz_eingang`, `hu…au`) ne contiennent pas `|`. Ce qui est trouvé dans une partie l'est donc dans la
+  concaténation. Le seul écart possible va dans le sens prudent : une correspondance à cheval sur `|` fait seulement appeler le juge. `coalesce(p_text, '')` : une
+  partie nulle annule tout, mais alors le juge lit '' aussi.
+- **Banc d'égalité (11 mondes, dont woerter, schutz_extra, ohne_klasse_von)** et **mes contre-épreuves** (copie de banc dans un worktree à part, jamais
+  poussée, nettoyée) :
+  - ① **60 tours aléatoires** (70 mots tirés des motifs de 000480/100040, au début, au milieu et en fin de titre, avec préfixes et suffixes des regards :
+    « versicherungspraemie », « ferienwohnung », « steuert », « HU - AU », « |lohn », « a|b », « 1ohn », « geh@lt », « Œuvre »…) : `netz_eskalation_ketten()`
+    avant = après **à l'octet** à chaque tour, et **91 appels du juge épargnés** (le raccourci sert) ;
+  - ② **replis** : juge redéfini (md5 ≠), liste redéfinie (md5 ≠), liste vide (toujours null), liste absente, erreur dans une fonction commune → résultat = avant
+    **et juge appelé autant qu'avant (9 → 9)** dans les 5 cas. **6/6 en UTC et 6/6 à Berlin.**
+- **Bancs officiels sur f30288e3ac (UTC et Berlin, `--maxWorkers=1`, flock)** :
+  - PGlite : eskalation-ablauf (11 mondes + inverse), deckel, netz-eskalation-1204, eskalation-gleich, vertretung, t12-etat-cible : **84/84 ×2** ;
+  - légers : eskalation aus + karte, audit-knopf, m9-knopf-grund, 2 gardes hf-ios : **35/35 ×2** ;
+  - Chromium eskalation : **2/2 ×2** ;
+  - build **140**, eslint 0, `db-manifest vergleich` **0 écart**.
+
+### 4ea19b7b8d et 4e671b665c (écrans)
+- **4ea19b7b8d** : les deux branches `voll ? … : …` deviennent un seul bouton. `disabled` est le même (`ohneEreignis || (voll && liest)` vaut `ohneEreignis || liest`
+  quand voll est vrai), `title` aussi. Le contenu est le même : icône au trait sous voll ; sinon « ▶ » puis le libellé, deux nœuds texte avant comme après.
+  Le rendu ne change pas.
+- **4e671b665c (décision 101)** : `title` de motif seulement quand le bouton refuse, sur les deux boutons d'EskalationKetteTeil, avec des phrases déjà présentes
+  dans la carte. Aucun texte nouveau, empreintes AUS inchangées (aus vert). audit-knopf **vert** sur la tête.
+- **Porte visuelle : sans objet.** Ni écran neuf ni changement d'apparence : une infobulle au survol d'un bouton qui refuse, et le même rendu.
+
+### Remarques
+- **I5-1** La garde compare le md5 de `prosrc` **en base**. Si 100040 ou 000480 ont été posées en prod avec un octet différent (fin de ligne, outil de pose), le
+  raccourci ne sert jamais. Le résultat reste juste (juge appelé), mais le gain G2 disparaît. **À vérifier au staging juste après la pose :**
+  `select md5(prosrc) from pg_proc where oid = 'public.netz_reglage_schutz(text,integer)'::regprocedure` → b57f495a… (et liste → eea23101…).
+- **I5-2** Le banc officiel ne prouve que le repli « ohne_klasse_von ». Les 5 replis ci-dessus et l'essai aléatoire méritent d'y entrer (suggestion à A1b, non
+  bloquante : je les ai prouvés ici).
+- **I5-3** Deux commits de la tête portent « WIP » dans leur titre, alors que le contenu est final d'après §12.1. Cosmétique.
+
+**Verdict code : GO** (avec remarques I5-1 à I5-3). **Verdict visuel : sans objet** (aucun écran changé à l'œil ; 4ea19b7b8d même rendu, 101 = infobulle de motif).
