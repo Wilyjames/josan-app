@@ -543,7 +543,9 @@ begin
   end loop;
   -- ③ les modèles : UNE écriture par Ablauf, par la porte des Abläufe (l'ancre d'Aufgabe d'une étape déplacée tombe : une
   --    ancre appartient à la fonction qui porte l'étape) ; ceinture Lohn avant d'écrire
-  v_schutz := coalesce((select c.value ->> 'netz:schutz_erweitert_1202' = 'an' from public.app_config c where c.key = 'read_from'), false);
+  -- la porte de l'Einstufung (netz_schutz_einstufen) exige aussi le moteur et la Steuerung : sans eux, l'étape reste « neu » (≤ 1)
+  v_schutz := coalesce((select c.value ->> 'netz:schutz_erweitert_1202' = 'an' from public.app_config c where c.key = 'read_from'), false)
+              and public.netz_motor_an() and public.netz_steuerung_an();
   foreach v_id in array v_abl loop
     select * into a from public.tagesbericht_ablaeufe x where x.id = v_id for update;
     select coalesce(jsonb_agg(case when w.y is null then s
@@ -663,6 +665,12 @@ begin
       'schritte', r.w -> 'schritte', 'archiviert', false));
   end loop;
   -- ④ l'Einstufung transportée revient avec l'étape (même catégorie, même motif ; l'empreinte se reprend du modèle rendu)
+  if exists (select 1 from jsonb_each(v.vorher -> 'klassen') x
+              where jsonb_typeof(x.value) = 'object' and x.value is distinct from (v.nachher -> 'klassen' -> x.key))
+     and not (coalesce((select c.value ->> 'netz:schutz_erweitert_1202' = 'an' from public.app_config c where c.key = 'read_from'), false)
+              and public.netz_motor_an() and public.netz_steuerung_an()) then
+    raise exception 'Zurücksetzen braucht die Einstufung (Netz-Motor, Steuerung, Schutz erweitert) — bitte erst einschalten' using errcode = '55000';
+  end if;
   for r in select x.key id, x.value w from jsonb_each(v.vorher -> 'klassen') x
             where jsonb_typeof(x.value) = 'object' and x.value is distinct from (v.nachher -> 'klassen' -> x.key) loop
     select * into k from public.netz_schutz_klassen x where x.art = 'schritt' and x.element = r.id;
