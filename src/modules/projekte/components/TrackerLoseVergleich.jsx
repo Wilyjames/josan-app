@@ -123,6 +123,7 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
   const rot = (anteil, budget) => budget > 0 && anteil <= zahl(P.alarm) + 1e-12;
   const name = (t, i) => { const l = lose.find((x) => x && x.id === t.losId) || {}; return { l, kurz: clean(l.kurz) || (clean(l.projektNr) ? `Los ${clean(l.projektNr)}` : `Los ${i + 1}`), farbe: losFarbe(l, i) }; };
   const alarme = stand.lose.reduce((s, t) => s + zahl(t.kpi.posAlarm), 0);
+  const [losAuf, setLosAuf] = useState(() => new Set());   // 04.12 (M11, accord M3) : au téléphone chaque Los est replié
   return (
     <div data-testid="trk-vergleich">
       <h3 className="trk-titel">{tt("Lose im Vergleich")}</h3>
@@ -161,8 +162,9 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
         const hb = bloc ? handlungsbedarf(bloc) : null;
         const id = `trk-losblock-${t.losId}`;
         return (
-          <section key={t.losId} className="trk-losblock" style={{ borderLeftColor: farbe }} data-testid={id}>
+          <section key={t.losId} className={"trk-losblock" + (losAuf.has(t.losId) ? " auf" : "")} style={{ borderLeftColor: farbe }} data-testid={id}>
             <h3 className="trk-titel trk-los-titel"><span className="trk-punkt" style={{ background: farbe }} aria-hidden="true" />{`${kurz} · ${clean(t.titel) || clean(l.titel)}`}</h3>{/* 04.12 (M11, M3 a) : plus de « ■ » ni de MAJUSCULES — le point de couleur du Los */}
+            <button type="button" className="btn-ghost sm trk-los-zeigen no-print" aria-expanded={losAuf.has(t.losId)} onClick={() => setLosAuf((o) => { const n = new Set(o); if (n.has(t.losId)) n.delete(t.losId); else n.add(t.losId); return n; })}>{tt(losAuf.has(t.losId) ? "Los einklappen" : "Los anzeigen")} · {pct1(k.restAnteil)} {tt("Rest")} · {k.posAlarm} {tt(k.posAlarm === 1 ? "Alarm" : "Alarme")}</button>
             <div className="trk-k-unter">{clean(l.projektNr) ? `${tt("Projekt")} ${clean(l.projektNr)} · ` : ""}{tt("nur von der")} {firma} {tt("bezahlte Rechnungen werden abgezogen")}</div>
             <div className="trk-kacheln">
               <Kpi testid={`${id}-budget`} label="Budget netto" wert={euro(k.budget)} />

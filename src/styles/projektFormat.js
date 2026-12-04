@@ -406,4 +406,11 @@ export const PROJEKT_FORMAT_CSS = `
 .sec.nm .trk-tbl:has([data-testid=trl-brutto]) :is(th,td){padding-left:5px;padding-right:5px}
 /* un tableau plus large que son cadre le DIT : ombres de bord (défilement visible), barre de défilement toujours là */
 .sec.nm .table-scroll{overflow-x:auto;scrollbar-width:thin;background:linear-gradient(to right,var(--flaeche) 30%,transparent) left center/40px 100% no-repeat local,linear-gradient(to left,var(--flaeche) 30%,transparent) right center/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.18),transparent) left center/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent) right center/14px 100% no-repeat scroll}
+/* le Cockpit au téléphone (accord M3, 04.12) : chaque Los est replié — titre + un bouton qui dit % Rest et Alarme */
+.trk-los-zeigen{display:none}
+.trk-losblock{container-type:inline-size}
+@media (max-width:620px){
+ .trk-los-zeigen{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin-top:var(--sp-2)}
+ .trk-losblock:not(.auf)>:not(.trk-titel):not(.trk-los-zeigen){display:none}
+}
 `;

@@ -102,7 +102,8 @@ describe("④ bords", () => {
     const { projekt, stand, bloecke } = welt(); const h = rendre({ projekt, stand, bloecke });
     for (const p of ["undefined", "NaN", "[object Object]", "Invalid Date", "Infinity"]) expect(h).not.toContain(p);
     expect(h, "aucun euro en double").not.toMatch(/€\s*€/);
-    expect(h).not.toMatch(/<button|<input|<select|<textarea/);
+    // 04.12 (M11, accord M3) : le seul bouton admis replie un Los au téléphone (trk-los-zeigen) — il n'écrit RIEN ; aucun champ
+    expect(h.replace(/<button type="button" class="btn-ghost sm trk-los-zeigen no-print"[^>]*>.*?<\/button>/g, "")).not.toMatch(/<button|<input|<select|<textarea/);
   });
   it("un projet sans Projektbeginn : le graphique le dit, le tableau peint", () => {
     const projekt = vierLose(); projekt.tracker = { ...(projekt.tracker || {}), beginn: "" }; projekt.zeitraum = {};
