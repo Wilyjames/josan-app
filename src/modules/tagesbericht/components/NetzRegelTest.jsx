@@ -21,6 +21,8 @@ import { aenderungAus, rejeuPlanSchritte, rejeuHistorieSchritte, rejeuErgebnis, 
   grundVorschlag, REJEU_TEXT as R, FRIST_MAX, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
 import { werteVon, PALIER_NAMEN } from "../../../lib/zwilling/reglerSimulation.js";
 import { zwillingRechnen } from "../../zwillingRechner/rejeuRechner.js";
+import { zwillingSignalSchwelleAn, SCHWELLE_ART } from "../zwillingSignalSchwelle.js";   // lot S (M10 04.12)
+import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12)
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);
@@ -131,7 +133,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
     if (!verlauf) { setMeldung({ fehler: true, text: tt(R.nicht_gelesen) }); return; }
     anhalten();
     const a = aenderungAus(roherEntwurf(), verlauf);
-    if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich } }); setMeldung(null); return; }
+    if (a.fehler) { setSim({ schluessel, a, r: { fehler: a.fehler, nichtVerfuegbar: !!a.nichtVerfuegbar, gleich: !!a.gleich, abgelehnt: !!a.abgelehnt } }); setMeldung(null); return; }
     const ich = { abbrechen: () => {} };
     lauf.current = ich;
     setSim(null); setMeldung(null); setRechnet({ fertig: 0, gesamt: 2 });
@@ -220,6 +222,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
   const vZeilen = versionen ? reglageVersionZeilen(versionen, { modelle, funktionen }) : [];
   const beleg = belegText(form.beleg);
   const signalNurAnzeige = form.art === "signal_schwelle";
+  const schwelleAn = zwillingSignalSchwelleAn();   // lot S (M10 04.12) : AUS → la carte d'hier
 
   return (
     <div ref={wurzel} style={S.karte} data-cockpit="regel-test">
@@ -235,8 +238,8 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
           <b>{tt(form.quelle === "lernen" ? "Vorschlag aus der Messung" : "Vorschlag: Entlastung Einsatzleitung")}</b>{beleg ? ` — ${tt(beleg)}` : ""}</p> : null}
         {verlauf && !gesperrt ? (
           <div style={{ ...S.bereich, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", alignItems: "end" }} data-regel-form={form.art}>
-            {signalNurAnzeige ? <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p> : <>
-              {feld("Was ändern?", wahl("art", form.art, ARTEN), "art")}
+            {signalNurAnzeige ? (schwelleAn ? <SignalSchwelleTeil verlauf={verlauf} funktionen={funktionen} artWahl={feld("Was ändern?", wahl("art", form.art, [...ARTEN, SCHWELLE_ART]), "art")} entwurf={form.signal ? form : null} onVerwerfen={verwerfen} /> : <p className="tb-hinweis" data-regel-nicht-verfuegbar="schwelle">{tt(R.nicht_verfuegbar_schwelle)}</p>) : <>
+              {feld("Was ändern?", wahl("art", form.art, schwelleAn ? [...ARTEN, SCHWELLE_ART] : ARTEN), "art")}
               {form.signal && form.art === "stufe" ? <p style={S.text} data-regel-signal="">{tt("Signal")}</p> : feld("Ablauf", wahl("ablaufId", ablaufId, aktiveM.map((m) => ({ id: m.id, text: m.name || m.id }))), "ablauf")}
               {(form.art === "eskalation" && !kette) || form.signal ? null : feld("Schritt", wahl("nr", nr === null ? "" : String(nr),
                 [...(form.art === "stufe" ? [{ id: "", text: "Ganzer Ablauf" }] : []), ...schritte.map((s) => ({ id: String(s.nr), text: titel(s.nr) }))]), "nr")}
@@ -254,7 +257,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
         ) : null}
         <div aria-live="polite" aria-atomic="true">
           {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} data-regel-meldung={meldung.fehler ? "fehler" : "ok"}>{meldung.text}</p> : null}
-          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"}>{tt(r.fehler)}</p> : null}
+          {r && r.fehler ? <p className={r.nichtVerfuegbar || r.gleich ? "tb-hinweis" : "tb-fehler"} data-regel-fehler={r.gleich ? "gleich" : r.nichtVerfuegbar ? "nicht-verfuegbar" : r.nichtGelesen ? "nicht-gelesen" : "fehler"} data-regel-abgelehnt={r.abgelehnt ? "" : undefined}>{tt(r.fehler)}</p> : null}
         </div>
         {r && !r.fehler ? (
           <div style={{ ...S.bereich }} data-regel-ergebnis={r.art}>

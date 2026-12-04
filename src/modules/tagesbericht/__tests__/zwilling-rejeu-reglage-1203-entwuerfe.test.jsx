@@ -174,6 +174,17 @@ describe("lot L — (c) Träger / QV-2 « Entlastung »", () => {
       expect(schreib(p)).toBe(0);
     }
   });
+  it("M10 (04.12) F1 (revue M3) : Träger VERS une fonction d'un client (Rechnung) — la carte dit « Abgelehnt », ni Übernehmen ni écriture", async () => {
+    zuruecksetzen(); _bancEntwurfZuruecksetzen();
+    const { p, r } = await empfangen(entwurfNeu({ art: "traeger", ablaufId: "baustelle", nr: 1, wert: "rechnungswesen", quelle: "hand", alt: "einsatzleitung" }));
+    const k = attr(r, "data-regel-abgelehnt", "");
+    expect(k.map((x) => r.text(x))).toEqual([REJEU_TEXT.traeger_geschuetzt]);
+    expect(r.text(k[0])).toMatch(/^Abgelehnt/);
+    expect(r.allesText()).not.toContain(REJEU_TEXT.simuliert);
+    expect(attr(r, "data-regel-ergebnis").length).toBe(0);
+    expect(geste(r, "uebernehmen")).toBeUndefined();
+    expect(schreib(p)).toBe(0);
+  });
   it("QV-2 : quelle « entlastung » dite ; Verwerfen = 0 appel, brouillon vidé ; Übernehmen porte quelle « entlastung »", async () => {
     let { p, el, r } = await empfangen(QV2_TRAEGER());
     expect(attr(r, "data-regel-quelle", "entlastung").length).toBe(1);
