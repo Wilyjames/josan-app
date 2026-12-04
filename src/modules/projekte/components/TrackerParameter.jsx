@@ -19,6 +19,18 @@ const zahl = (x) => (x == null || x === "" ? "" : String(x).replace(".", ","));
 const deTag = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join(".") : "");
 const FARB_WORT = { blau: "Blau", petrol: "Petrol", ocker: "Ocker", violett: "Violett" };
 
+/** M10-B3 (04.12) : ne garde que ce qui a changé depuis l'ouverture (règle F5, feldWert.nurGeaendert). Avant : tous les champs
+ *  partaient, vide = delete — un budget, un NT manuel, une Bestell-Nr. posés entre-temps par un collègue étaient effacés.
+ *  Une photo d'ouverture illisible : tout part, comme avant. */
+function nurGeaenderteParameter(vorher, nachher) {
+  if (!vorher || vorher.fehler) return nachher;
+  const gleich = (a, b) => String(a ?? "") === String(b ?? "");
+  const nur = (alt = {}, neu = {}) => Object.fromEntries(Object.entries(neu).filter(([k, v]) => !gleich(v, alt[k])));
+  const lose = {};
+  for (const [id, l] of Object.entries(nachher.lose || {})) { const d = nur((vorher.lose || {})[id], l); if (Object.keys(d).length) lose[id] = d; }
+  return { tracker: nur(vorher.tracker, nachher.tracker), vertrag: nur(vorher.vertrag, nachher.vertrag), lose };
+}
+
 function startWerte(projekt) {
   const t = projekt.tracker || {}, v = projekt.vertrag || {};
   return {
@@ -34,7 +46,7 @@ function startWerte(projekt) {
 /** M11 (NACHTRAG-MODELL-1203, D2/D3) : `modell` (optionnel) — ni NT manuel €, ni « Budget gesamt » du Tracker (le budget
  *  du modèle = Σ positions × prix, dans le Cockpit). Absent = l'écran d'aujourd'hui. */
 export default function TrackerParameter({ projekt = {}, nachtraege = [], darf = false, onSpeichern = null, modell = false, zahlen = null }) {   // M11 (revue M3) : `zahlen` = { [losId]: { lvNetto, lvBrutto, ntRegisterNetto } } du MOTEUR du modèle — un seul calcul ; absent = losBudget
-  const [f, setF] = useState(() => startWerte(projekt));
+  const [start] = useState(() => startWerte(projekt)); const [f, setF] = useState(start);   // M10-B3 : la photo d'ouverture — seuls les champs changés depuis partent
   const [fehler, setFehler] = useState("");
   const par = trackerParameter(projekt);
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
@@ -43,7 +55,7 @@ export default function TrackerParameter({ projekt = {}, nachtraege = [], darf =
     const r = eingabenLesen(f);
     if (r.fehler) { setFehler(r.fehler); return; }
     setFehler("");
-    if (onSpeichern) await onSpeichern(parameterPatch(r));
+    if (onSpeichern) await onSpeichern(parameterPatch(nurGeaenderteParameter(eingabenLesen(start), r)));
   };
   const feld = (k, label, platz, breit = false) => (
     <label className={breit ? "f2" : undefined}><span className="lbl">{tt(label)}</span>
