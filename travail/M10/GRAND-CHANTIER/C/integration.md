@@ -117,3 +117,63 @@ M12 (sans elle, les deux éléments n'ont pas leur style). AUS = hier à l'octet
 ## 8. Questions ouvertes
 Fiche `/home/user/rapports/C/FICHE-PROPRIETAIRE.md`, questions 1–17 (nouvelles : 14 NT sur budget commandé, 15 table Tätigkeit → position,
 16 part de facture par LN, 17 LN nés sans numéro).
+
+## Intégration sur la prod actuelle (M40-CI, 04.12 ~21:15–22:05Z)
+
+**Branche `m10/c-integration-1204` @a7d700c21f** (poussée, sans force), **base prod 24e94a47d2** (V-C2-5 posé par M3 à 20:33Z sur train17 6e93260ea5 ;
+VERROU-POSE « LIBRE 20:33:28Z », journal CMP-PAIE-1122 : « prod = 24e94a47d2 »). Commits `M40-CI <m40@bus>`, sans attribution. Rien posé, ni PR, ni main.
+
+### 1. Fusion et merge-tree
+- **b85c259e04** : merge de la prod 24e94a47d2 dans C5 @873c8ae212 — **aucun conflit** (97 fichiers apportés par la prod, dont 58 dans projekte/ln/
+  lib/dokument/ln-mail : la refonte M11/M12/M13 de train17). Aucun choix d'union nécessaire.
+- `git merge-tree` de la tête contre les têtes d'origin : m11/projekt-format-1204 @4b0dad7fb4, m12/projekt-format-1204 @47c11e5213,
+  m9/hotfix-schrift-1204 @71b006fc36 : **déjà contenues** (par la prod) ; m13/ln-format2-1204 @e72da033f5 (non contenue) : **propre**. Aucun conflit nouveau.
+- **c0fa3b1ab7** : `ln-versand-spur-1204-aus` et `ln-versand-text-1204-aus` étaient ROUGES après la fusion (8 cas, les 4 formes d'AUS × 2) : leurs
+  empreintes avaient été prises sur ecb654f141, et train17 a posé la refonte M12 de `LnVersandSchirm.jsx`. **Preuve avant de toucher** : sonde (même
+  rendu que le banc, non commitée) jouée sur la prod nue 24e94a47d2 et sur la tête → rendus AUS **identiques octet pour octet** pour les 3 cas de chaque
+  banc. Empreintes reprises sur la prod 24e94a47d2 ; **assertions inchangées** (md5 exact, 4 formes d'AUS ; la contre-épreuve AN reste active).
+  → à confirmer par M3 au GO (empreinte AUS réécrite, avec sa preuve).
+- **a7d700c21f** : `db-manifest vergleich` donnait **4 écarts** (funktion + koerper de `ln_mail_verlauf_eintragen` 202010 et `ln_mail_buero_signiert`
+  202020) : ces deux migrations n'avaient JAMAIS été déclarées dans `manifest-abweichungen.json` (absentes de 873c8ae212 aussi ; le « 0 écart » du §7
+  ne pouvait pas valoir pour cette tête). Ajoutées en « ausstehend » sous leur numéro (forme des autres lots) → **0 écart** (2 551 acceptés).
+
+### 2. Pour la pose (M3)
+- **Migrations, dans l'ordre de pose** (minutes 20 : hors {0,1,14} ; un seul fichier par numéro sur toutes les branches d'origin, vérifié) :
+  1. `20261204202010_ln_mail_verlauf_1204.sql` — crée `public.ln_mail_verlauf_eintragen(bigint)` ;
+  2. `20261204202020_ln_mail_signatur_1204.sql` — crée `public.ln_mail_buero_signiert(text[])` (lecture seule) ;
+  3. `20261204202030_ln_nummer_geburt_rolle_1204.sql` — **redéfinit** `ln_nummer_ziehen(text,integer)` et `ln_nummer_zuordnen(text,integer,integer,text)` :
+     vérifié à l'octet, corps = 20261204000100 (dernier corps de la prod) avec la SEULE garde de droit élargie sous `ln:nummer_geburt_rolle_1204`.
+  Toutes SECURITY DEFINER, `search_path ''`, service_role ; 0 DELETE/DROP de données, 0 cron.
+- **Inverses** (dans l'ordre inverse : 202030 → 202020 → 202010) : `supabase/rollback/20261204202030_ln_nummer_geburt_rolle_1204_inverse.sql` (rend les
+  deux corps de 20261204000100 À L'OCTET, vérifié md5), `…202020_ln_mail_signatur_1204_inverse.sql`, `…202010_ln_mail_verlauf_1204_inverse.sql`.
+- **Edge à redéployer** : `ln-mail` (`supabase/functions/ln-mail/index.ts`, `kern.js` ; partagé : `src/modules/projekte/lnVersand/lnMailRegeln1204.js`).
+- **Clés** (toutes AUS ; voir §2) et **ordre d'allumage** :
+  1. serveur : `ln:mail_signatur_pflicht_1204` (après 202020 + edge), `ln:mail_nummer_pflicht_1204` (après la pose des lettres F/K/L/M sur les 4 projets,
+     sinon tout LN est refusé), `ln:mail_baustelle_1204`, `ln:mail_verlauf_1204` (après 202010 + edge), `ln:nummer_geburt_rolle_1204` (après 202030) ;
+  2. client : `ln:freigabe_buero_lnprojekt_1204`, `ln:nummer_kopf_1204`, les 6 clés `projekte:*_1204` ;
+  3. **`ln:versand_text_1204` et `ln:versand_spur_1204` : seulement après la pose de la refonte M12 de l'écran** (décision 92) — elle est maintenant en
+     prod (train17) : la condition est remplie ; reste la porte visuelle (3 graisses de la carte, défaut transmis à M12/M3) et un GO de M3.
+- **Fichiers d'autres postes touchés** : inchangés depuis le §3 (liste C5 : M12 ln-mail/index.ts, kern.js, LnVersandSchirm.jsx, lnVersandDaten.js ;
+  M13 projektBuero.js, lib/dokument/objekt.js ; M11 eingabe.js, ntAntrag.js, TrackerAntrag.jsx, repository.js, alarmZentrale.js, lvCockpit.js, tracker.js,
+  nachtragModell.js, trackerDaten.js, LvLosePanel.jsx) ; la fusion avec leurs refontes (train17) est passée sans conflit.
+
+### 3. Bancs sur la tête (UTC ET Europe/Berlin, `--maxWorkers=1`, un groupe à la fois sous `flock /tmp/banc.lock`)
+| groupe | UTC | Berlin |
+|---|---|---|
+| `src/modules/projekte` entier (152 fichiers de banc, PGlite et Chromium compris), sur a7d700c21f | 1 247 verts, **10 rouges VOULUS** | idem |
+| Offenbach hors projekte : OF-1/OF-3, ln (of1-*, ln-freigabe-buero-lnprojekt), offenbach-circuit-1204-pglite (C1), sakra-gsmr (18 fichiers) | 186 verts + 5 `it.fails` attendus (C1 : D1, D2, D3, D4, D6) | idem |
+| `src/lib/dokument` (72) | 587/587 | 587/587 |
+| **Chromium C2** `offenbach-circuit-1204-browser` (app construite, 390 et 1280) — jamais rejoué par C5 | 28 verts + 14 `it.fails` attendus (7 × 2 largeurs) | idem |
+| `audit-schirm-rendu` + `design.*` (13 fichiers) | 682/682 | 682/682 |
+| `db-manifest vergleich` | 0 écart (2 551 acceptés) | — |
+| `npx vite build` | sortie 0, **140 assets** (MAX_ASSETS 140, borne non relevée) | — |
+| eslint (43 fichiers JS/JSX du delta C contre la prod) | 0 erreur | — |
+Les 10 rouges voulus, nommés dans la sortie, UTC = Berlin : C4 D1, D2b, D5, D6a, D6b ; C3 D-C3-5, D-C3-6, D-C3-8 ×2, D-C3-10. **Aucun autre rouge.**
+Les 8 rouges vus avant c0fa3b1ab7 (empreintes AUS) sont expliqués au §1. Aucun `it.fails` changé, aucune assertion affaiblie, aucune borne relevée.
+Balayage du delta C contre la prod : aucun fichier intouchable, 0 lookbehind ajouté, 0 secret (la seule touche « service_role » est une clé de banc
+inventée sur `http://banc.invalid`), aucun nom de personne, aucune donnée de paie ; auteurs M10-C1…C5 et M40-CI, 0 ligne d'attribution.
+
+### 4. Questions (M10 / M3)
+1. M3 au GO : accepter les deux empreintes AUS reprises sur 24e94a47d2 (c0fa3b1ab7, preuve dans le message de commit) ?
+2. M3 au GO : les 2 entrées « ausstehend » ajoutées (a7d700c21f) — à retirer après la pose de 202010/202020, comme pour les autres lots.
+3. Toujours ouvertes : D-C2-4 (pt 57, choix client / grant ciblé), D-C2-3 (accès lnb, roles.js), lettres F/K/L/M avant le 14.12, fiche propriétaire 1–17.
