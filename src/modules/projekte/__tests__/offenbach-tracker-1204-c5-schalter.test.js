@@ -1,0 +1,86 @@
+// ============================================================
+//  M10-C5 (04.12.2026) — C4-D5 sous la clé projekte:nachtrag_teilbetrag_1204 et C4-D6b sous projekte:ln_menge_ab_null_1204
+//  (trackerSchalter1204.js). Même harnais que offenbach-tracker-1204-defauts-kreis.test.js (C4) : vraies portes du dépôt
+//  sur MEM. AUS = hier (betrag demandé gardé ; « -180 » accepté) ; AN = la correction. DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { _resetDemo } from "../../notifications/repository.js";
+import { PROJEKTE_KEY, NACHTRAG_KEY } from "../logic.js";
+import { bueroProjekt, HEUTE } from "./fixtures/offenbach-tracker-1204.js";
+
+const SCHALTER = {};
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => SCHALTER[k] === "an" }));
+vi.mock("../../../lib/schalterKarte.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => SCHALTER[k] === "an" }));
+const { projekteRepository: repo } = await import("../repository.js");
+const { modellStand, ntAntragZuNachtrag, preiseFixFuer, modellSchritte, MODELL_STATUS, NACHTRAG_MODELL_SCHALTER } = await import("../nachtragModell.js");
+const { ntAntrag, ntAntragEingang } = await import("../ntAntrag.js");
+const { nachtragErloesCt } = await import("../nachtrag.js");
+
+const GF = "Leitung (erfunden)";
+const ID = "erfunden-e990000010";
+const projekt = async () => (await sGet(PROJEKTE_KEY, [])).find((p) => p.id === ID);
+const nachtraege = () => sGet(NACHTRAG_KEY, []);
+const stand = async () => modellStand(await projekt(), { reg: [], zuordnung: {}, nachtraege: await nachtraege() }, { heute: HEUTE });
+const nur = (mengen) => ({ ...Object.fromEntries(bueroProjekt().lose[0].positionen.map((q) => [q.nr, "0"])), ...mengen });
+/** Le NT-Antrag du modèle (NachtragModellPanel#uebernehmen) : erfassen, puis Prüfung → eingereicht avec les prix figés. */
+async function antragUebernehmen(eingaben) {
+  const p = await projekt(); const s = await stand(); const los = p.lose[0];
+  const a = ntAntrag({ projekt: p, los, ...ntAntragEingang(los, s.lose[0], s.param), eingaben, heute: HEUTE });
+  const { ntNr, ...eintrag } = ntAntragZuNachtrag({ projektId: p.id, los, rang: 0, antrag: a, nachtraege: await nachtraege() });
+  let n = await repo.nachtragErfassen({ ...eintrag, clientRequestId: "antrag-" + ntNr }, GF);
+  for (const schritt of modellSchritte(n.status).find((g) => g.nach === MODELL_STATUS.BEANTRAGT).schritte)
+    n = await repo.nachtragStatus(n.id, schritt, GF, "", { istGf: true, ...(schritt === "eingereicht" ? { preiseFix: preiseFixFuer(n, los) } : {}) });
+  return n;
+}
+
+beforeEach(async () => {
+  for (const k of Object.keys(MEM)) delete MEM[k]; for (const k of Object.keys(SCHALTER)) delete SCHALTER[k];
+  setDemo(true); _resetDemo();
+  setVerlaufAkteur({ drole: "chefin", name: GF });
+  SCHALTER[NACHTRAG_MODELL_SCHALTER] = "an"; SCHALTER["projekte:nachtrag_tracker"] = "an";
+  await sSet(PROJEKTE_KEY, [bueroProjekt("010", { nachtragModell: true })]);
+});
+afterEach(() => { setVerlaufAkteur(null); });
+
+const { lnMengenAusEingabe } = await import("../eingabe.js");
+
+describe("C4-D5 — accord partiel (projekte:nachtrag_teilbetrag_1204)", () => {
+  const partiel = async () => {
+    const n0 = await antragUebernehmen(nur({ "03.01.0030": "80" }));
+    return repo.nachtragStatus(n0.id, "genehmigt", GF, "", { istGf: true, mengenGenehmigt: { "03.01.0030": "20" } });
+  };
+  it("AUS (clé absente) : comme hier — betrag reste le demandé, aucun champ nouveau", async () => {
+    const n = await partiel();
+    expect(n.betrag).toBe(160);
+    expect("betragBeantragt" in n).toBe(false);
+  });
+  it("AUS (« aus ») : idem", async () => {
+    SCHALTER["projekte:nachtrag_teilbetrag_1204"] = "aus";
+    expect((await partiel()).betrag).toBe(160);
+  });
+  it("AN : betrag = Σ preis × Menge genehmigt (40,00 €), le demandé dans betragBeantragt ; Erlös 4000 ct", async () => {
+    SCHALTER["projekte:nachtrag_teilbetrag_1204"] = "an";
+    const n = await partiel();
+    expect([n.betrag, n.betragBeantragt, nachtragErloesCt(n)]).toEqual([40, 160, 4000]);
+  });
+  it("AN, accord ENTIER : rien ne change", async () => {
+    SCHALTER["projekte:nachtrag_teilbetrag_1204"] = "an";
+    const n0 = await antragUebernehmen(nur({ "03.01.0030": "80" }));
+    const n = await repo.nachtragStatus(n0.id, "genehmigt", GF, "", { istGf: true, mengenGenehmigt: { "03.01.0030": "80" } });
+    expect(n.betrag).toBe(160);
+    expect("betragBeantragt" in n).toBe(false);
+  });
+});
+
+describe("C4-D6b — quantité LN négative (projekte:ln_menge_ab_null_1204)", () => {
+  it("AUS : « -180 » passe comme hier", () => {
+    expect(lnMengenAusEingabe({ "01.01.0010": "-180" })).toEqual({ mengen: { "01.01.0010": -180 }, ungueltig: [] });
+  });
+  it("AN : « -180 » est refusé et nommé ; 0 et « 12,5 » passent comme avant", () => {
+    SCHALTER["projekte:ln_menge_ab_null_1204"] = "an";
+    expect(lnMengenAusEingabe({ "01.01.0010": "-180", "01.01.0020": "0", "01.01.0030": "12,5" }))
+      .toEqual({ mengen: { "01.01.0030": 12.5 }, ungueltig: ["01.01.0010"] });
+  });
+});
