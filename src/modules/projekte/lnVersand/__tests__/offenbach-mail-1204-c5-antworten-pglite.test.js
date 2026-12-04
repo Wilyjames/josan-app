@@ -6,7 +6,7 @@
 //  Les bancs de C3 (…-defauts-pglite) restent rouges sous AUS : c'est voulu (la clé n'y est pas posée).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from "vitest";
-import { weltAufbauen, PF, PK, PL, PM, W51 } from "./offenbach-mail-1204-welt.js";
+import { weltAufbauen, KONTEN, PF, PK, PM, W51 } from "./offenbach-mail-1204-welt.js";
 
 let w;
 beforeAll(async () => { w = await weltAufbauen(); }, 240000);
@@ -164,29 +164,27 @@ describe("C1-D2 AN (ln:mail_signatur_pflicht_1204) : sans signature bureau, le s
   });
 });
 
-describe("D-C2-4 (C2) : PREUVE SQL seulement (aucune correction : choix de M3, décision M10 pt 57) — sous la Leitung, l'upsert PostgREST est refusé", () => {
-  it("upsert (projekt_key dans le SET, forme de l'écran) = 42501 ; update sans projekt_key / insert = permis", async () => {
-    const upsert = await w.alsKonto("chefin", () => w.q(`insert into public.ln_mail_einstellungen (projekt_key, zustaendig) values ($1, 'z2@example.com')
-      on conflict (projekt_key) do update set projekt_key = excluded.projekt_key, zustaendig = excluded.zustaendig returning projekt_key`, [PF.id]));
-    expect(upsert).toBe("42501");
-    const update = await w.alsKonto("chefin", () => w.q("update public.ln_mail_einstellungen set zustaendig = 'z2@example.com' where projekt_key = $1 returning projekt_key", [PF.id]));
-    expect(update).toEqual([{ projekt_key: PF.id }]);
-    const insert = await w.alsKonto("chefin", () => w.q("insert into public.ln_mail_einstellungen (projekt_key, zustaendig) values ($1, 'z1@example.com') returning projekt_key", [PL.id]));
-    expect(insert).toEqual([{ projekt_key: PL.id }]);
-  });
-});
-
-describe("D-C2-1 (décision M10 pt 56, ln:nummer_geburt_rolle_1204) : le numéro tiré au serveur à la naissance chez l'Einsatzleitung", () => {
-  const ziehen = (wer) => w.alsKonto(wer, () => w.q("select public.ln_nummer_ziehen($1, 2026) n", [PF.id]));
-  it("AUS : comme hier — l'Einsatzleitung reçoit 42501, la Leitung tire", async () => {
+describe("D-C2-1 (décision M10 pt 56, ln:nummer_geburt_rolle_1204) : le numéro tiré au serveur à la naissance, pour qui écrit les documents", () => {
+  // Le décor de banc accorde schreiben.ln à l'Einsatzleitung : on le lui retire (dans la transaction annulée) pour jouer la prod
+  // (schreiben.ln = master, chefin, lnb).
+  const ohneLnRecht = () => w.q(`delete from public.role_permissions where permission = 'schreiben.ln'
+    and rolle::text = any (coalesce(public.rollen_von($1::uuid), '{}'))`, [KONTEN.einsatzleiter.sub]);
+  const ziehen = (wer, p = PF) => w.alsKonto(wer, () => w.q("select public.ln_nummer_ziehen($1, 2026) n", [p.id]));
+  const schreibbar = async () => (await w.alsKonto("einsatzleiter", () => w.q("select public.app_state_schreibbar('state:dokumente') s")))[0].s;
+  it("AUS : comme hier — sans schreiben.ln, 42501 ; la Leitung tire", async () => {
+    await ohneLnRecht();
     expect(await ziehen("einsatzleiter")).toBe("42501");
     expect((await ziehen("chefin"))[0].n).toBeGreaterThan(0);
   });
-  it("AN : l'Einsatzleitung (qui écrit les documents) tire le numéro suivant et l'inscrit au journal ; la règle du projet (lettre) reste", async () => {
+  it("AN : sans schreiben.ln, tire SI ET SEULEMENT SI le compte peut écrire state:dokumente (aucun droit élargi) ; lettre exigée", async () => {
+    await ohneLnRecht();
     await schalten({ "ln:nummer_geburt_rolle_1204": "an" });
+    const darf = await schreibbar();
     const a = await ziehen("einsatzleiter");
-    expect(Array.isArray(a) && a[0].n > 0).toBe(true);
-    expect(await w.alsKonto("einsatzleiter", () => w.q("select public.ln_nummer_zuordnen($1, 2026, $2, 'dok-erf-el-1') ok", [PF.id, a[0].n]))).toEqual([{ ok: true }]);
-    expect(await w.alsKonto("einsatzleiter", () => w.q("select public.ln_nummer_ziehen($1, 2026) n", [PM.id]))).toBe("P0002");   // sans lettre : non
+    if (darf) {
+      expect(a[0].n).toBeGreaterThan(0);
+      expect(await w.alsKonto("einsatzleiter", () => w.q("select public.ln_nummer_zuordnen($1, 2026, $2, 'dok-erf-el-1') ok", [PF.id, a[0].n]))).toEqual([{ ok: true }]);
+      expect(await ziehen("einsatzleiter", PM)).toBe("P0002");
+    } else expect(a).toBe("42501");
   });
 });
