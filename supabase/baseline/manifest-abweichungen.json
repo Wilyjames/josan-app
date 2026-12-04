@@ -3295,6 +3295,20 @@
     "20261204201300": [
       "funktion:tagesbericht_netz_ereignisse_fuehrerschein()",
       "koerper:tagesbericht_netz_ereignisse_fuehrerschein()"
+    ],
+    "20261204201950": [
+      "koerper:netz_eskalation_ketten()",
+      "koerper:netz_motor_ausfuehren(p_id uuid, p_wer text)",
+      "koerper:netz_motor_ticken()"
+    ],
+    "20261204201960": [
+      "koerper:_fz_fs60_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamp with time zone)",
+      "koerper:_fz_fs_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamp with time zone)",
+      "koerper:_fz_tuev60_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "koerper:_fz_tuev_soll(p_s jsonb, p_jetzt timestamp with time zone, p_leitung_ruht boolean)"
+    ],
+    "20261204201970": [
+      "koerper:netz_motor_stufe_setzen(p_art text, p_element text, p_aktion text, p_stufe integer, p_grund text)"
     ]
   },
   "jamais": {
