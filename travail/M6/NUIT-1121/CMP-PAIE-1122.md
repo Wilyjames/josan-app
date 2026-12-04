@@ -1212,3 +1212,17 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Migrations 20261204000100_ln_nummer_journal et 20261204001200_ln_mail_dienst : staging 04:57Z, prod 05:02Z.
 - Staging cmp IDENTIQUE, smoke 0/0. Prod : carte INCHANGÉE, cmp 9686091ea6 et 952ebb36ae → c5cebfb7cc IDENTIQUE, 0 erreur à +5 min.
 - NOUVELLE BASE PROD : c5cebfb7cc.
+
+## 04.12 05:17–05:28Z — POSE train3 (m3/train3-1204 @42078153f4 = c5cebfb7cc + M9 0306e3e5df + M14 F1-bis 3f05767d02)
+- Revues : M9 retouches relues par M3 ; F1-bis GO pose / NO-GO allumage R (contournements → F1-ter liste blanche, M14).
+- Migration 20261204100020_netz_reglage_schutz_3 : staging 05:17:23Z, prod 05:17:31Z.
+- Staging cmp IDENTIQUE, smoke 0/0. Prod : carte INCHANGÉE, cmp 9686091ea6 et c5cebfb7cc → 42078153f4 IDENTIQUE, 0 erreur. BASE PROD : 42078153f4.
+
+## 04.12 05:28–05:48Z — ALLUMAGES (ordre propriétaire « à mon réveil tout doit être prêt »)
+- Staging : ln:projekt_buero_1203, projekte:nachtrag_modell_1203, plan:sakra_gsmr_auto_1203, projekte:nachtrag_motiv_server_1203 → "an" ; cmp IDENTIQUE ; smoke 0/0 ; ln_nummer_an() = true.
+- Prod, une clé à la fois, cmp 9686091ea6→42078153f4 avant (IDENTIQUE) et après chacune :
+  05:32Z ln:projekt_buero_1203 → IDENTIQUE · 05:34Z projekte:nachtrag_modell_1203 → IDENTIQUE · 05:36Z plan:sakra_gsmr_auto_1203 → IDENTIQUE ·
+  05:38Z projekte:nachtrag_motiv_server_1203 → voir ligne suivante.
+- Restent AUS : ln:mail_ms_1203 (le déploiement edge demande la confirmation d'une personne : la CLI Supabase refuse en mode agent, non contourné),
+  auth:einladung_ms_1203 (ApplicationAccessPolicy Exchange recommandée d'abord), clés zwilling:* (F1-ter en revue).
+  cmp après motiv_server : [exited with code 0]
