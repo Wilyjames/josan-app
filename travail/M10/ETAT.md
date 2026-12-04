@@ -8,7 +8,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 | L « Apprendre » | zwilling:lernen_1203 | m10/zw-lernen-1203 | d4168d8f02 | LIVRÉ, à relire par M3 | aucune (client seul ; réserve 120000–120090 libérée) |
 | R « Tester un réglage » | zwilling:rejeu_reglage_1203 | m10/zw-rejeu-1203 | 46bdc677da | LIVRÉ, à relire par M3 | **20261203100000_netz_reglage** (+ inverse) ; 100010–100090 libres |
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
-| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | 8b86c329b | bancs combinés verts, build 0 | 20261203100000 seule |
+| **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | e379d421f4 | bancs combinés verts, build 0 | 20261203100000 seule |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -216,3 +216,13 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
 - Questions M3 nouvelles : 13. (R) Worker dans src/modules/zwillingRechner/ (hors tagesbericht à cause du banc schnell-ansicht cas 13) et embarqué
   inline (+~24 Ko au chunk tagesbericht) : OK ? 14. (R) Les étapes « Kunde » (Rechnung) ne sont PAS bloquées au déplacement de Träger (seulement
   paie/geld/neu/unbekannt) : les bloquer aussi ?
+- 04.12 — **BANC DE BOUT EN BOUT VERT** `zwilling-jumeau-1204-e2e-browser.test.js` (3/3, Chromium, 3 clés AN + dépendances, Leitung et EL, réseau bloqué
+  hors 127.0.0.1, RPC simulées), écrit sur m10/zw-e2e-1204 @e379d421f4 puis AVANCÉ (fast-forward, tests seuls) dans **m10/zw-jumeau-1203 @e379d421f4**.
+  ① L délai → carte R pré-remplie (Frist = médiane 5, preuve 9 cas, quelle lernen) → Simulieren (Worker, 0 appel) → Verwerfen 0 écriture → Übernehmen =
+  EXACTEMENT 1 appel netz_reglage_anwenden {art frist, ablauf_id, nr 1, wert 5, quelle lernen}, p_ablauf_version 1 · ② L escalade → carte R en chaîne,
+  jamais « nicht verfügbar », 0 écriture · ③ Entlastung → 17 candidats, 6 protégées, aucune Lohn/Geld → carte R Träger (quelle entlastung, Fuhrpark),
+  charge Einsatzleitung 16 → 9, Fuhrpark 0 → 7, 0 appel · ④ EL : « Mein Teil des Netzes » 0 élément d'action, ni L, ni R, ni Entlastung ·
+  ⑤ 3 clés AUS : md5 du DOM <main> = base 35e5c3b641 (Leitung et EL), 0 appel neuf ; témoin AN ≠ · ⑥ 390/1280 × clair/sombre : 0 débordement,
+  cibles ≥ 44 px, 0 erreur JS. Captures travail/M10/E2E/ (16).
+  Remarques cosmétiques (non bloquantes, notées) : diff Träger affiche une puce « · Erinnern: 7 → 7 » (sous-ligne sans changement) — NetzRegelTest.jsx.
+  → **SHA À POSER : m10/zw-jumeau-1203 @e379d421f4** (= 8b86c329b + bancs de bout en bout, aucun code applicatif en plus).
