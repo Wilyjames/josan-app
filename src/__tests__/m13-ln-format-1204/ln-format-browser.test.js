@@ -264,6 +264,9 @@ describe("M13 · format LN — alignement mesuré au navigateur", () => {
   it("⑧ Archiv › Postfach, 1280 : mêmes boutons qu'hier, une action visible (la première active), puces essentielles, sans cadre double", async () => {
     const { ctx, page } = await ln(1280, false, ["^Archiv"]);
     await page.waitForSelector(".lnp-zeile", { timeout: 60000 });
+    // la liste arrive par morceaux : on lit quand le nombre de cartes n'a plus bougé depuis 2 s (sous charge, la 8e venait après)
+    await page.waitForFunction(() => { const n = document.querySelectorAll(".lnp-zeile").length, w = window;
+      if (w.__m13n !== n) { w.__m13n = n; w.__m13t = Date.now(); return false; } return Date.now() - w.__m13t > 2000; }, null, { timeout: 60000, polling: 250 });
     const r = await page.evaluate(() => {
       const BILD = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{FE0F}]/gu;
       const lab = (b) => b.textContent.replace(BILD, "").replace(/\s+/g, " ").trim();

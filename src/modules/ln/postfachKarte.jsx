@@ -1,9 +1,9 @@
 // ============================================================
-//  M13 (04.12) · FORMAT LN, tour 2 — la carte du Postfach (LnPostfach.jsx), sa présentation. Ici et non dans LnPostfach :
+//  M13 (04.12) · FORMAT LN, tour 2 — la carte du Postfach (LnPostfach.jsx), sa présentation. Ici (hors de components/ : ce ne sont pas des composants) et non dans LnPostfach :
 //  ce fichier-là est figé à 1 308 lignes (banc ln-postfach-breite-1117 : « aucune ligne ajoutée à LnPostfach.jsx »).
 // ============================================================
 import { Children } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../i18n.js";
 
 /** Les situations rouges et ambre de la pastille (LageChip, LnPostfach.jsx) : une seule liste pour la couleur et le choix. */
 export const LAGE_ROT = ["nicht_zugeordnet", "anr_abweichung", "neu_pruefen", "abgelehnt"];
