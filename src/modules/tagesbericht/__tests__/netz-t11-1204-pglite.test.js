@@ -421,7 +421,7 @@ describe("NETZ · T11 B — la vraie pause « fragt vorher »", () => {
     expect(typeof ja, J(ja)).toBe("object");
     expect(ja.zustand).toBe("ausgefuehrt");
     expect((await gesten()).filter((g) => g.zustand === "ausgefuehrt" && g.erledigt_von === CHEFIN).length).toBe(1);
-    expect((await gesten()).filter((g) => !vor.has(g.id) && g.zustand === "ausgefuehrt" && g.erledigt_von === null)).toEqual([]);
+    expect((await gesten()).filter((g) => !vor.has(g.id) && g.zustand === "ausgefuehrt" && g.erledigt_von === "motor")).toEqual([]);   // le moteur signe « motor » (reprise 04.12 : « null » ne prouvait rien)
   });
 
   it("B⑥ ▶ : UNE version ; l'état d'avant la pause, à l'identique ; le moteur agit de nouveau seul ; double clic : rien", async () => {
@@ -464,9 +464,9 @@ describe("NETZ · T11 B — la vraie pause « fragt vorher »", () => {
       await q("select set_config('tb.heute', $1, false)", [(await eins("select ($1::date + $2::int)::text t", [heute, d])).t]);
       for (let k = 0; k < 2; k += 1) { const t = (await eins("select public.netz_motor_ticken() r")).r; paesse.push(t); expect(t.lauf).toBe("echt"); }
     }
-    const allein = (await gesten()).filter((g) => !vor.has(g.id) && g.zustand === "ausgefuehrt" && g.erledigt_von === null && g.stufe === 3);
+    const allein = (await gesten()).filter((g) => !vor.has(g.id) && g.zustand === "ausgefuehrt" && g.erledigt_von === "motor" && g.stufe === 3);   // reprise 04.12 : le moteur signe « motor » (le banc attendait null : faute du banc, prouvée par le diagnostic ci-dessous)
     // diagnostic (04.12, reprise) : si rien n'agit seul, dire pourquoi — les gestes nés depuis la reprise et les compteurs des passages
-    const diag = () => J({ neu: [], paesse: paesse.slice(-4) });
+    const diag = () => J({ paesse: paesse.slice(-4) });
     expect(allein.length, `${diag()} ${J((await gesten()).filter((g) => !vor.has(g.id)))} ${J(await q("select id::text, ablauf_id, nr, anlass, stand, frist from public.netz_motor_vorgaenge where stand = 'offen' order by anlass"))}`).toBeGreaterThan(0);
     expect((await gesten()).filter((g) => g.ablauf_id === "lohn_monat" || g.ablauf_id === "lohn_abrechnung")).toEqual([]);   // la paie : rien, jamais
   });
