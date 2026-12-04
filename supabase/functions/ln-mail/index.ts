@@ -114,6 +114,15 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   const r1204 = ctx.r1204 || {};
   const v = K.versandVorbereiten({ projekt: ctx.projekt, global: ctx.global, absender: ctx.abs, lns: ctx.lns, periode: ctx.periode,
     ich: ctx.ich || null, firma: ctx.global.firma, nummer: NUMMER, textOverride: ctx.text ?? null, regeln: r1204 });
+  // M10-C5 D-C3-5 (clé ln:mail_nummer_pflicht_1204) : LN sans numéro → rien ne part, cloche au LN-Management (retirée au prochain envoi réussi)
+  const nrSchluessel = `nummer|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
+  if (!v.ok && v.grund === "ohne_nummer") {
+    await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: nrSchluessel, p_titel: "LN ohne Nummer — nicht gesendet",
+      p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${v.ohneNummer.length} freigegebene LN ohne Nummer (F/K/L/M) — nichts wurde gesendet. Bitte im Projekt den LN-Buchstaben (F/K/L/M) setzen.`,
+      p_daten: { projekt: ctx.projekt.key, periode: ctx.periode.schluessel, lns: v.ohneNummer.slice(0, 50) } });
+    log({ ereignis: "versand", ok: false, grund: "ohne_nummer", lns: v.ohneNummer.length });
+    return { ok: false, grund: "ohne_nummer", ohne_nummer: v.ohneNummer.length };
+  }
   if (!v.ok) return { ok: false, grund: v.grund };
   const a = v.auftrag;
   const schluessel = ctx.art === "erneut" ? `${a.schluessel}|erneut|${Date.now()}` : a.schluessel;
@@ -155,6 +164,7 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   }
   await fertig(r.ok, r);
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
+  if (r.ok && r1204.nummerPflicht) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: nrSchluessel });
   if (!r.ok) await glocke(`Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`);
   log({ ereignis: "versand", versand_id: b.id, ok: r.ok, wiedergefunden: !!r.wiedergefunden, lns: a.lns.length, empfaenger: alle.length, fehler: r.ok ? null : r.fehler });
   return r.ok ? { ok: true, versand_id: b.id, lns: a.lns.length, wiedergefunden: !!r.wiedergefunden } : { ok: false, grund: r.klasse, fehler: r.fehler, versand_id: b.id };
@@ -333,6 +343,7 @@ const MELDUNG: Record<string, string> = {
   berechtigung: "Diese Adresse ist für den Versand nicht freigegeben.",
   nichts: "Keine freigegebenen Leistungsnachweise in diesem Zeitraum.",
   text_zu_lang: "Der Text ist zu lang (höchstens 8000 Zeichen).",
+  ohne_nummer: "Nicht gesendet: freigegebene LN ohne Nummer (F/K/L/M). Bitte im Projekt den LN-Buchstaben setzen — das LN-Management ist benachrichtigt.",   // M10-C5 D-C3-5
   anr_mehrdeutig: "Diese A-Nummer gehört zu mehreren Büro-Projekten — LN ohne Projektzuordnung werden nicht versendet.",
 };
 

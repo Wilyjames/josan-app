@@ -289,6 +289,10 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
   const { senden, abgelehnt } = nurFreigegeben(lns);
   if (!senden.length) return { ok: false, grund: abgelehnt.length ? "nicht_freigegeben" : "nichts", abgelehnt };
   const r1204 = regeln || {};   // M10-C5 : null / AUS = hier
+  if (r1204.nummerPflicht) {   // D-C3-5 (clé ln:mail_nummer_pflicht_1204) : un LN sans numéro ne part pas — rien ne part
+    const ohne = lnsOhneNummer(senden);
+    if (ohne.length) return { ok: false, grund: "ohne_nummer", ohneNummer: ohne.map((l) => l.id), abgelehnt };
+  }
   const einst = (projekt && projekt.einstellungen) || {};
   const g = global || {};   // M10-C5 D-C3-1 : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) »
   const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
