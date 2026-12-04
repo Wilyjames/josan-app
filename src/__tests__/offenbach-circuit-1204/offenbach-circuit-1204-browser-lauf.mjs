@@ -1,0 +1,401 @@
+// ============================================================
+//  M10-C2 (04.12.2026) · OFFENBACH — LE CIRCUIT ENTIER, À L'ÉCRAN, DANS CHROMIUM (un passage = une largeur).
+//  Lancé par offenbach-circuit-1204-browser.test.js (un processus Node à part, comme rendu-lnp3.mjs), ou à la main :
+//    node src/__tests__/offenbach-circuit-1204/offenbach-circuit-1204-browser-lauf.mjs --dist <app construite> --breite 1280 [--bilder <dossier>]
+//  Écrit sur la sortie une ligne « ERGEBNIS {json} » : chaque étape { ok, … ce qui a été vu }. Le banc juge ; ce
+//  script ne juge pas, il relève (une étape qui casse ne coupe pas les suivantes qui n'en dépendent pas).
+//
+//  Le circuit (bus travail/M3/OFFENBACH-LN-MAIL-1203.md, compléments 1–12) joué par les VRAIS rôles du monde :
+//   ① chefin (Leitung) : lettre LN F / K / L enregistrée à l'écran (M volontairement plus tard : scénario B) ;
+//      réglages LN-Versand (Absender + Testmail, zuständig, Empfänger, Versand aktiv) pour le projet F ;
+//   ② le plan : 4 Kästen dans la semaine que le lundi envoie (Vorwoche), écrits par les vraies RPC du plan ;
+//      einsatzleiter ouvre le plan → planFolger prépare les LN (modèle InfraGO Büro) avec numéro ;
+//   ③ lnb (LN-Manager) : LN F ouvert → correction (Bearbeiten) → Freigabe refusée avant signature → signature
+//      bureau sur le pad (zone ln_management) → Freigabe → numéro à l'écran et dans le PDF ;
+//   ④ e-mail simulé (edge ln-mail : vrai kern.js, vrai SQL sous service_role, Microsoft de papier) : Vorschau
+//      avec le vrai LN, « Jetzt versenden » → message standard + PDF ; Verlauf (liste « Versendet », badge du LN) ;
+//   ⑤ chefin : LV & Lose → case « Nachtrag-Modell » → vues du Tracker (Cockpit, Alarm-Zentrale, Los, LV, …) ;
+//   ⑥ scénario B : la lettre M enregistrée APRÈS la naissance du LN M — le LN reçoit-il un numéro ?
+//  DONNÉES INVENTÉES (welt.mjs) ; réseau : tout ce qui n'est ni 127.0.0.1 ni le double est abandonné et compté.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { weltStarten, PROJEKTE, kasten, projektId, wochenTagVon } from "./offenbach-circuit-1204-browser-welt.mjs";
+import { lnMailEdge, postausgang, K } from "./offenbach-circuit-1204-browser-edge.mjs";
+
+const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
+const DIST = path.resolve(arg("dist"));
+const BREITE = Number(arg("breite", "1280"));
+const HOEHE = BREITE <= 500 ? 844 : 900;
+const BILDER = arg("bilder");
+const PROTOKOLL = arg("protokoll");   // facultatif : journal détaillé (dumps) pour la mise au point
+const t0 = Date.now();
+const E = { breite: BREITE, schritte: {}, geometrie: [], bilder: [], protokoll: [] };
+const log = (...a) => { const s = `[${((Date.now() - t0) / 1000).toFixed(1)}s] ` + a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" "); E.protokoll.push(s.slice(0, 600)); if (PROTOKOLL) fs.appendFileSync(PROTOKOLL, s + "\n"); };
+const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+const ADR = { absender: "ln-versand@example.com", an: "bauueberwacher@example.com", cc: "projektbuero@example.com" };   // adresses de papier (RFC 2606)
+
+async function schritt(name, fn, ms = 90000) {
+  const ta = Date.now();
+  try {
+    const r = await Promise.race([fn(), new Promise((_, n) => setTimeout(() => n(new Error("timeout " + ms + " ms")), ms))]);
+    E.schritte[name] = { ok: true, ms: Date.now() - ta, ...(r && typeof r === "object" ? r : { wert: r }) };
+  } catch (e) { E.schritte[name] = { ok: false, ms: Date.now() - ta, fehler: String((e && e.message) || e).slice(0, 500) }; }
+  log(name, E.schritte[name]);
+  return E.schritte[name];
+}
+const klick = (page, sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el) return false; el.scrollIntoView({ block: "center" }); el.click(); return true; }, sel);
+const klickText = (page, text, { tags = "button,[role=button],[role=tab],a,summary,label", genau = false, wurzel = "body" } = {}) => page.evaluate(({ text, tags, genau, wurzel }) => {
+  const w = document.querySelector(wurzel) || document.body;
+  const t = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
+  const alle = [...w.querySelectorAll(tags)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  const el = alle.find((e) => (genau ? t(e) === text : t(e).includes(text)));
+  if (el) { el.scrollIntoView({ block: "center" }); el.click(); return t(el).slice(0, 80); } return null; }, { text, tags, genau, wurzel });
+const text = (page, sel = "body") => page.evaluate((s) => { const e = document.querySelector(s); return e ? (e.innerText || "").replace(/\s+/g, " ").trim() : null; }, sel);
+/** JosanWahl (liste maison) : ouvrir le bouton dont l'aria-label est donné, choisir l'option de valeur `wert`. */
+async function wahl(page, label, wert) {
+  const ok = await page.evaluate((l) => { const b = document.querySelector(`.jw-knopf[aria-label="${l}"]`) || [...document.querySelectorAll(".jw")].find((j) => (j.previousElementSibling && (j.previousElementSibling.innerText || "").includes(l)))?.querySelector(".jw-knopf"); if (!b) return false; b.scrollIntoView({ block: "center" }); b.click(); return true; }, label);
+  if (!ok) return false;
+  await warten(300);
+  return page.evaluate((w) => { const o = [...document.querySelectorAll('[role=option]')].find((x) => x.getAttribute("data-wert") === w); if (!o) return false; o.click(); return true; }, wert);
+}
+async function bild(page, name) {
+  if (!BILDER) return;
+  fs.mkdirSync(BILDER, { recursive: true });
+  const f = path.join(BILDER, `c2-${name}-${BREITE}.png`);
+  try { await page.screenshot({ path: f, fullPage: false }); E.bilder.push(f); } catch (e) { log("bild KO", name, String(e).slice(0, 120)); }
+}
+/** Géométrie de l'écran tel qu'il est : débordement horizontal, cibles d'action < 44 px (relevées, le banc juge). */
+async function mass(page, schirm) {
+  const m = await page.evaluate(() => {
+    const sicht = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight * 3; };
+    const klein = [...document.querySelectorAll("main button, main [role=button], main [role=tab], main input:not([type=hidden]), main select")]
+      .filter(sicht).filter((e) => { const r = e.getBoundingClientRect(); return r.height < 44 && r.width < 44 * 6; })
+      .map((e) => (e.getAttribute("data-anker") || e.getAttribute("aria-label") || (e.innerText || "").trim() || e.tagName).slice(0, 40));
+    return { scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, klein: klein.length, kleinBeispiele: [...new Set(klein)].slice(0, 8) };
+  });
+  E.geometrie.push({ schirm, ...m });
+  return m;
+}
+async function dump(page, name) {
+  if (!PROTOKOLL) return;
+  const d = await page.evaluate(() => {
+    const sicht = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const t = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
+    const main = document.querySelector("main") || document.body;
+    return { url: location.pathname, anker: [...new Set([...main.querySelectorAll("[data-anker]")].filter(sicht).map((e) => e.getAttribute("data-anker")))].join(" ").slice(0, 2500),
+      knoepfe: [...new Set([...main.querySelectorAll("button,[role=button],[role=tab],summary")].filter(sicht).map((e) => (e.disabled ? "⊘" : "") + t(e).slice(0, 40)))].join(" | ").slice(0, 2500),
+      text: t(main).slice(0, 3000) };
+  });
+  fs.appendFileSync(PROTOKOLL, `--- DUMP ${name}\n${JSON.stringify(d, null, 1)}\n`);
+}
+const ohneNummer = (x) => !x || !x.lnNummer;
+
+// ---------------------------------------------------------------- le monde
+const plan0 = K.planNormal({});
+const termin = K.letzterTermin({ ...plan0, pausiert: false }, new Date());
+const periode = K.periodeFuer(termin.tag, plan0.periode);
+const zielTag = wochenTagVon(new Date(periode.von + "T12:00:00")).tag;
+E.periode = periode; E.zielTag = zielTag;
+const post = postausgang();
+const w = await weltStarten({ dist: DIST, edge: lnMailEdge({ post }), log: (s) => log("[welt]", s) });
+log("welt prête", w.tag, "cible", zielTag);
+const P = Object.fromEntries(PROJEKTE.map((p) => [p.buchstabe, p]));
+const alleDoks = async () => { const d = (await w.kvLesen("state:dokumente")) || []; return Array.isArray(d) ? d : []; };
+const bueroLns = async () => (await alleDoks()).filter((x) => x && String(x.vorlage || "").startsWith("LNW") && PROJEKTE.some((p) => x.lnProjekt === projektId(p.pnr)));
+/** La DERNIÈRE version (tête de chaîne) du LN d'un projet. */
+const lnVon = async (b) => { const l = (await bueroLns()).filter((x) => x.lnProjekt === projektId(P[b].pnr)); const k = new Set(l.map((x) => x.vorgaenger).filter(Boolean)); return l.filter((x) => !k.has(x.id)).sort((a, c) => (c.version || 0) - (a.version || 0))[0] || null; };
+const kurz = (x) => (x ? { id: x.id, version: x.version, vorlage: x.vorlage, lnNummer: x.lnNummer || null, zeitraum: x.zeitraum && x.zeitraum.label, unterschriften: (x.unterschriften || []).map((u) => u.zone), freigabe: (x.entscheidungen || []).filter((e) => /freigabe/.test(e.art || e.typ || "")).map((e) => e.art || e.typ) } : null);
+
+async function projektOeffnen(page, p) {
+  await klick(page, '[data-anker="menue-eintrag-projekte"]'); await warten(2500);
+  if (await page.$('[data-anker="projekte.zurueck"]')) { await klick(page, '[data-anker="projekte.zurueck"]'); await warten(1000); }
+  const r = await klickText(page, p.titel, { tags: "[role=button],button" }); await warten(2500);
+  if (!r) throw new Error("projet introuvable dans la liste : " + p.titel);
+  return r;
+}
+async function lnVersandOeffnen(page, scope) {
+  await klick(page, '[data-anker="menue-eintrag-projekte"]'); await warten(2500);
+  if (await page.$('[data-anker="projekte.zurueck"]')) { await klick(page, '[data-anker="projekte.zurueck"]'); await warten(1000); }
+  if (!(await page.$('[data-anker="ln-versand"]'))) { await klickText(page, "LN-Versand (E-Mail)"); await warten(2500); }
+  if (!(await page.$('[data-anker="ln-versand"]'))) throw new Error("écran LN-Versand introuvable");
+  if (scope) { const ok = await wahl(page, "Geltungsbereich", scope); await warten(1500); if (!ok) throw new Error("Geltungsbereich " + scope + " introuvable"); }
+}
+const reiter = async (page, name) => { const r = await klickText(page, name, { tags: "[role=tab]", genau: true, wurzel: '[data-anker="ln-versand"]' }); await warten(1200); return r; };
+
+// ---------------------------------------------------------------- ① chefin : lettres F, K, L + réglages d'envoi
+let s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE });
+for (const b of ["F", "K", "L"]) {
+  await schritt(`1-buchstabe-${b}`, async () => {
+    await projektOeffnen(s.page, P[b]);
+    const inp = s.page.locator('input[aria-label="LN-Buchstabe"]'); await inp.waitFor({ timeout: 10000 }); await inp.scrollIntoViewIfNeeded();
+    const vorschlag = await inp.inputValue();
+    const hinweis = await s.page.evaluate(() => { const e = document.querySelector('input[aria-label="LN-Buchstabe"]'); const c = e && e.closest("section,div.card,div"); return c ? (c.innerText || "").replace(/\s+/g, " ").slice(0, 300) : ""; });
+    await inp.fill(b);
+    const k = await klickText(s.page, "Buchstabe speichern"); await warten(2500);
+    if (b === "F") { await bild(s.page, "01-buchstabe"); await mass(s.page, "projekt-detail"); await dump(s.page, "projekt-F"); }
+    const gespeichert = ((await w.kvLesen("state:projekte")) || []).find((x) => x.id === projektId(P[b].pnr))?.ln_buchstabe || null;
+    return { vorschlag, hinweis, knopf: k, gespeichert };
+  });
+}
+await schritt("1-versand-einstellungen", async () => {
+  await lnVersandOeffnen(s.page, null);
+  await reiter(s.page, "Absender");
+  await s.page.fill('input[aria-label="Neue Absender-Adresse"]', ADR.absender);
+  await klickText(s.page, "Hinzufügen", { wurzel: '[data-anker="ln-versand"]' }); await warten(2000);
+  const zeile = await s.page.$('[data-anker="ln-versand.absender"]');
+  if (!zeile) throw new Error("Absender non ajouté");
+  await klickText(s.page, "Testmail senden", { wurzel: '[data-anker="ln-versand.absender"]' }); await warten(2500);
+  const absenderText = await text(s.page, '[data-anker="ln-versand.absender"]');
+  // projet F : zuständig, Empfänger, Versand aktiv
+  const okScope = await wahl(s.page, "Geltungsbereich", projektId(P.F.pnr)); await warten(1500);
+  const zust = await s.page.evaluate((adr) => { const k = [...document.querySelectorAll('[data-anker="ln-versand"] .jw-knopf')]; return k.length; }, ADR.absender);
+  // le 2e JosanWahl de l'onglet Absender = « Zuständig für den Versand » (le 1er = Geltungsbereich)
+  await s.page.evaluate(() => { const k = [...document.querySelectorAll('[data-anker="ln-versand"] .jw-knopf')]; if (k[1]) { k[1].scrollIntoView({ block: "center" }); k[1].click(); } });
+  await warten(300);
+  const zustOk = await s.page.evaluate((adr) => { const o = [...document.querySelectorAll("[role=option]")].find((x) => x.getAttribute("data-wert") === adr); if (!o) return false; o.click(); return true; }, ADR.absender);
+  await warten(1800);
+  await reiter(s.page, "Empfänger");
+  await s.page.fill('textarea[aria-label="An (To)"]', ADR.an); await s.page.fill('textarea[aria-label="CC"]', ADR.cc);
+  await klickText(s.page, "Speichern", { wurzel: '[data-anker="ln-versand"]', genau: true }); await warten(1800);
+  await reiter(s.page, "Standardnachricht");
+  const nachrichtVorschau = await text(s.page, '[data-anker="ln-versand.vorschau"]');
+  await reiter(s.page, "Zeitplan");
+  const box = await s.page.evaluate(() => { const l = [...document.querySelectorAll('[data-anker="ln-versand"] label.lnv-check')].find((x) => (x.innerText || "").includes("Versand für dieses Projekt aktiv")); if (!l) return false; const i = l.querySelector("input"); if (!i.checked) i.click(); return true; });
+  await warten(300);
+  await klickText(s.page, "Speichern", { wurzel: '[data-anker="ln-versand"]', genau: true }); await warten(1800);
+  await bild(s.page, "02-versand-einstellungen"); await mass(s.page, "ln-versand-zeitplan");
+  const einst = await w.sqlLesen("select projekt_key, zustaendig, an, cc, aktiv from public.ln_mail_einstellungen order by projekt_key");
+  const abs = await w.sqlLesen("select adresse, testmail_status from public.ln_mail_absender");
+  return { okScope, zust, zustOk, box, absenderText, nachrichtVorschau: (nachrichtVorschau || "").slice(0, 400), einst, abs };
+});
+E.chefinKonsole1 = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
+E.planFolgerChefin = s.konsole.filter((x) => x.startsWith("[planFolger]"));
+await s.ctx.close();
+
+// ---------------------------------------------------------------- ② le plan → LN préparés
+await schritt("2-plan-schreiben", async () => { const wo = await w.planSchreiben(PROJEKTE.map((p, i) => kasten(p, { nr: i })), zielTag); return { bloecke: wo.blocks.length }; });
+s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE });
+await schritt("2-plan-planfolger", async () => {
+  let pf = [];
+  for (let i = 0; i < 60; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
+  await warten(4000);
+  await klick(s.page, '[data-anker="menue-eintrag-plan"]'); await warten(3000);
+  // vers la semaine cible (la Vorwoche) : « ‹ » de la barre de semaine
+  for (let i = 0; i < 3; i++) { const t = await text(s.page, '[data-anker="einsatzleiter-plan-semaine-naviguer"]'); if (t && t.includes(zielTag.slice(0, 5))) break; await klickText(s.page, "‹", { genau: true, wurzel: '[data-anker="einsatzleiter-plan-semaine-naviguer"]' }); await warten(2500); }
+  const woche = await text(s.page, '[data-anker="einsatzleiter-plan-semaine-naviguer"]');
+  const planText = (await text(s.page, "main")) || "";
+  await bild(s.page, "03-plan"); await mass(s.page, "plan");
+  const lns = await Promise.all(["F", "K", "L", "M"].map(async (b) => [b, kurz(await lnVon(b))]));
+  return { planFolger: pf, woche, kaestenSichtbar: PROJEKTE.filter((p) => planText.includes(p.titel) || planText.includes(p.pnr)).length, lns: Object.fromEntries(lns) };
+});
+E.elKonsole = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
+await s.ctx.close();
+
+// ---------------------------------------------------------------- ③ lnb : ouvrir le LN F, corriger, signer, libérer
+s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
+E.lnbMenue = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker^="menue-eintrag-"]')].map((e) => e.getAttribute("data-anker").slice(14)));
+const lnF0 = await lnVon("F");
+async function lnFOeffnen(page) {
+  await klick(page, '[data-anker="menue-eintrag-ln"]'); await warten(3500);
+  if (!(await page.$('[data-anker="ln-postfach"]'))) { await klick(page, '[data-anker="ln.bereich-archiv"]'); await warten(2500); await klickText(page, "Postfach", { tags: "button,[role=tab]", genau: true, wurzel: '[data-anker="ln"]' }); await warten(3000); }
+  if (!(await page.$('[data-anker="ln-postfach"]'))) { await dump(page, "ln-ohne-postfach"); throw new Error("Postfach du module LN introuvable"); }
+  const nr = (await lnVon("F") || {}).lnNummer || "";
+  const gefunden = await page.evaluate(({ nr, titel }) => {
+    const z = [...document.querySelectorAll('[data-anker="ln-postfach.zeile"]')];
+    const t = (e) => (e.innerText || "").replace(/\s+/g, " ");
+    const hit = z.find((e) => nr && t(e).includes(nr)) || z.find((e) => t(e).includes("Musterstadt 1")) || z.find((e) => t(e).includes(titel));
+    if (!hit) return { zeilen: z.length, beispiele: z.slice(0, 5).map((e) => t(e).slice(0, 120)) };
+    const b = hit.querySelector('[data-anker="ln-postfach.oeffnen"]'); hit.scrollIntoView({ block: "center" });
+    const zeile = t(hit).slice(0, 300); if (b && !b.disabled) b.click(); return { zeile, geoeffnet: !!(b && !b.disabled) };
+  }, { nr, titel: P.F.titel });
+  await warten(3500);
+  if (!gefunden.geoeffnet || !(await page.$('[data-anker="dokument.schirm"]'))) { await dump(page, "ln-postfach"); throw new Error("LN F non ouvert : " + JSON.stringify(gefunden).slice(0, 400)); }
+  return gefunden;
+}
+await schritt("3-ln-oeffnen", async () => {
+  const g = await lnFOeffnen(s.page);
+  const kopf = await text(s.page, '[data-anker="dokument.kopf"]');
+  await bild(s.page, "04-ln-vorbereitet"); await mass(s.page, "dokument");
+  await dump(s.page, "dokument-F");
+  const zonen = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker="dokument.unterschrift-zone"]')].map((z) => ({ zone: z.getAttribute("data-zone"), text: (z.innerText || "").replace(/\s+/g, " ").slice(0, 140) })));
+  return { ...g, kopf: (kopf || "").slice(0, 300), nummerImKopf: !!(lnF0 && lnF0.lnNummer && (kopf || "").includes(lnF0.lnNummer)), zonen, ln: kurz(lnF0) };
+});
+await schritt("3-korrektur", async () => {
+  if (!(await klick(s.page, '[data-anker="dokument.bearbeiten"]'))) throw new Error("bouton Bearbeiten absent");
+  await warten(1500);
+  await klick(s.page, '[data-anker="lnw-bearbeiten.tabelle-oeffnen"]'); await warten(800);
+  const ziel = await s.page.evaluate(() => {
+    const z = [...document.querySelectorAll('[data-anker="lnw-bearbeiten.zelle"]')];
+    const e = z.find((x) => /Bemerk/i.test(x.getAttribute("aria-label") || "")) || z[0];
+    return e ? e.getAttribute("aria-label") : null; });
+  if (!ziel) throw new Error("aucune cellule à corriger");
+  const zelle = s.page.locator(`[data-anker="lnw-bearbeiten.zelle"][aria-label="${ziel}"]`).first();
+  await zelle.scrollIntoViewIfNeeded(); await zelle.fill("Korrektur Banc C2");
+  await bild(s.page, "05-korrektur");
+  const vor = kurz(await lnVon("F"));
+  await klick(s.page, '[data-anker="lnw-bearbeiten.speichern"]'); await warten(3500);
+  const refus = await text(s.page, '[data-anker="lnw-bearbeiten.refus"]');
+  const nach = await lnVon("F");
+  const zellWert = JSON.stringify(nach && nach.tabellen || "").includes("Korrektur Banc C2");
+  return { zelle: ziel, vor, nach: kurz(nach), zellWert, refus };
+});
+await schritt("3-freigabe-vor-unterschrift", async () => {
+  const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { da: true, disabled: e.disabled, title: e.getAttribute("title"), text: (e.innerText || "").trim() } : { da: false }; });
+  let nachKlick = null;
+  if (b.da && !b.disabled) { await klick(s.page, '[data-anker="dokument.freigeben"]'); await warten(2500); nachKlick = { refus: await text(s.page, '[data-anker="dokument.refus"]'), ln: kurz(await lnVon("F")) }; }
+  return { knopf: b, nachKlick };
+});
+await schritt("3-unterschrift-pad", async () => {
+  const zone = '[data-anker="dokument.unterschrift-zone"][data-zone="ln_management"]';
+  if (!(await s.page.$(zone))) throw new Error("zone ln_management absente");
+  if (!(await klick(s.page, `${zone} [data-anker="dokument.unterschrift-oeffnen"]`))) throw new Error("« In der App unterschreiben » absent : " + (await text(s.page, zone)));
+  await warten(1500);
+  const canvas = s.page.locator('[data-anker="dokument.unterschrift-pad"] canvas').first();
+  await canvas.scrollIntoViewIfNeeded(); await warten(300);
+  const bb = await canvas.boundingBox(); if (!bb) throw new Error("pad sans canvas");
+  await s.page.mouse.move(bb.x + bb.width * 0.15, bb.y + bb.height * 0.6); await s.page.mouse.down();
+  for (let i = 1; i <= 12; i++) await s.page.mouse.move(bb.x + bb.width * (0.15 + i * 0.05), bb.y + bb.height * (0.6 - 0.25 * Math.sin(i / 2)), { steps: 3 });
+  await s.page.mouse.up(); await warten(400);
+  await bild(s.page, "06-pad");
+  await klick(s.page, '[data-anker="dokument.unterschrift-speichern"]'); await warten(3500);
+  const fehler = await text(s.page, '[data-anker="dokument.unterschrift-fehler"]');
+  const zoneText = await text(s.page, zone);
+  const ln = await lnVon("F");
+  return { fehler, zoneText: (zoneText || "").slice(0, 200), ln: kurz(ln), signiert: !!(ln && (ln.unterschriften || []).some((u) => u.zone === "ln_management")) };
+});
+await schritt("3-freigabe", async () => {
+  const b = await s.page.evaluate(() => { const e = document.querySelector('[data-anker="dokument.freigeben"]'); return e ? { disabled: e.disabled, title: e.getAttribute("title") } : null; });
+  if (!b) throw new Error("bouton Freigabe absent");
+  if (b.disabled) throw new Error("Freigabe grisée après signature : " + b.title);
+  await klick(s.page, '[data-anker="dokument.freigeben"]'); await warten(4000);
+  const refus = await text(s.page, '[data-anker="dokument.refus"]');
+  const ln = await lnVon("F");
+  const ents = (ln && ln.entscheidungen) || [];
+  const letzte = ents[ents.length - 1] || null;
+  const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
+  await bild(s.page, "07-freigabe");
+  return { refus, ln: kurz(ln), letzte: letzte ? { art: letzte.art || letzte.typ, dateiId: letzte.nachher && letzte.nachher.dateiId } : null, badge };
+});
+await schritt("3-nummer-pdf", async () => {
+  const ln = await lnVon("F");
+  const nr = ln && ln.lnNummer;
+  const ents = (ln && ln.entscheidungen) || [];
+  const dateiId = [...ents].reverse().map((e) => e.nachher && e.nachher.dateiId).find(Boolean) || null;
+  let pdf = null;
+  if (dateiId) {
+    const o = await w.kvLesen("file:" + dateiId);
+    const b64 = o && typeof o.data === "string" ? o.data.replace(/^data:[^,]*,/, "") : null;
+    if (b64) { const buf = Buffer.from(b64, "base64"); const roh = buf.toString("latin1"); const hex = nr ? Buffer.from(nr, "latin1").toString("hex").toUpperCase() : "";
+      pdf = { kopf: roh.slice(0, 5), bytes: buf.length, nummerKlar: !!(nr && roh.includes(nr)), nummerHex: !!(hex && roh.toUpperCase().includes(hex)) }; }
+  }
+  let ansicht = null;
+  if (await klick(s.page, '[data-anker="dokument.pdf-ansehen"]')) { await warten(5000); ansicht = { offen: !!(await s.page.$('[data-anker="dokument.pdf-ansicht"]')) }; await bild(s.page, "08-pdf"); await klick(s.page, '[data-anker="dokument.pdf-ansicht.schliessen"]'); await warten(800); }
+  const imSchirm = nr ? ((await text(s.page, '[data-anker="dokument.schirm"]')) || "").includes(nr) : false;
+  return { nummer: nr || null, format: !!(nr && /^[FKLM]-\d{4}-\d{4}$/.test(nr)), jahr: nr ? nr.slice(2, 6) : null, imSchirm, dateiId, pdf, ansicht };
+});
+E.lnbKonsole = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 12);
+E.lnbFremd = s.fremd.slice();
+// le LN-Manager atteint-il l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden ») ?
+await schritt("4-lnb-erreicht-versand", async () => {
+  const menue = E.lnbMenue;
+  let erreicht = false;
+  try { await lnVersandOeffnen(s.page, null); erreicht = true; } catch { erreicht = false; }
+  return { projekteImMenue: menue.includes("projekte"), erreicht };
+});
+await s.ctx.close();
+
+// ---------------------------------------------------------------- ④ e-mail (simulé) : Vorschau, versenden, Verlauf
+s = await w.anmelden("chefin", { breite: BREITE, hoehe: HOEHE });
+await schritt("4-vorschau", async () => {
+  await lnVersandOeffnen(s.page, projektId(P.F.pnr));
+  await reiter(s.page, "Standardnachricht");
+  await klickText(s.page, "Vorschau mit echtem LN", { wurzel: '[data-anker="ln-versand"]' }); await warten(3500);
+  const v = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker="ln-versand"] .lnv-vorschau')].map((e) => (e.innerText || "").trim()));
+  await bild(s.page, "09-vorschau"); await mass(s.page, "ln-versand-vorschau");
+  const r = w.rufe.filter((x) => x.art === "edge" && x.body && x.body.aktion === "vorschau").slice(-1)[0] || null;
+  return { vorschauen: v.map((x) => x.slice(0, 600)), aufruf: r ? r.body : null };
+});
+await schritt("4-versenden", async () => {
+  const vor = post.gesendet.length;
+  await reiter(s.page, "Verlauf");
+  await klickText(s.page, "Jetzt versenden (nur freigegebene)", { wurzel: '[data-anker="ln-versand"]' }); await warten(5000);
+  const fehler = await text(s.page, '[data-anker="ln-versand"] [role=alert]');
+  const neu = post.gesendet.slice(vor).filter((m) => /\[LN /.test(m.betreff || ""));
+  const verlauf = await s.page.evaluate(() => [...document.querySelectorAll('[data-anker="ln-versand.verlauf"]')].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()));
+  await bild(s.page, "10-versendet"); await mass(s.page, "ln-versand-verlauf");
+  const m = neu[0] || null;
+  return { fehler, anzahl: neu.length, mail: m ? { absender: m.absender, betreff: m.betreff, text: m.text, an: m.an, cc: m.cc, bcc: m.bcc, anhaenge: m.anhaenge, marke: m.marke } : null,
+    alleBetreffs: post.gesendet.map((x) => x.betreff), verlauf, versandDb: await w.sqlLesen("select status, art, empfaenger_anzahl, periode_schluessel from public.ln_mail_versand") };
+});
+await schritt("4-zweites-versenden", async () => {   // idempotence : rien de neuf ne part
+  const vor = post.gesendet.length;
+  await klickText(s.page, "Jetzt versenden (nur freigegebene)", { wurzel: '[data-anker="ln-versand"]' }); await warten(4000);
+  return { neu: post.gesendet.length - vor, meldung: await text(s.page, '[data-anker="ln-versand"] [role=alert]') };
+});
+await schritt("4-verlauf-app", async () => {
+  // le Verlauf de l'app (chefin) : une trace « LN per E-Mail versendet » ?
+  await klick(s.page, '[data-anker="menue-eintrag-verlauf"]'); await warten(4000);
+  const t = (await text(s.page, "main")) || "";
+  await bild(s.page, "11-verlauf-app");
+  return { erwaehnt: /E-Mail versendet|per E-Mail|LN-Versand/i.test(t), nummer: t.includes("F-2026"), auszug: t.slice(0, 500) };
+});
+
+// ---------------------------------------------------------------- ⑤ chefin : Nachtrag-Tracker et LV & Lose
+await schritt("5-lv-lose", async () => {
+  await projektOeffnen(s.page, P.F);
+  const r = await klickText(s.page, "LV & Lose"); await warten(2500);
+  const vor = await s.page.evaluate(() => { const b = document.querySelector('[data-testid="nm-schalter-box"]'); return b ? { da: true, checked: b.checked, disabled: b.disabled } : { da: false }; });
+  if (!vor.da) throw new Error("case Nachtrag-Modell absente (LV & Lose : " + r + ")");
+  if (!vor.checked) { await s.page.evaluate(() => { const b = document.querySelector('[data-testid="nm-schalter-box"]'); b.scrollIntoView({ block: "center" }); b.click(); }); await warten(3000); }
+  const ansichten = await s.page.evaluate(() => { const e = document.querySelector('[data-testid="nm-ansichten"]'); return e ? [...e.querySelectorAll("button,[role=tab]")].map((b) => (b.innerText || "").trim()) : null; });
+  const gespeichert = ((await w.kvLesen("state:projekte")) || []).find((x) => x.id === projektId(P.F.pnr))?.nachtragModell ?? null;
+  await bild(s.page, "12-nachtrag-cockpit"); await mass(s.page, "nachtrag-cockpit");
+  const cockpit = (await text(s.page, '[data-testid="nachtrag-modell"]')) || "";
+  const sicht = {};
+  for (const v of ["Alarm-Zentrale", "LV"]) { await klickText(s.page, v, { genau: true, wurzel: '[data-testid="nm-ansichten"]' }); await warten(1500); sicht[v] = ((await text(s.page, '[data-testid="nachtrag-modell"]')) || "").slice(0, 2500); }
+  const positionen = ["01.01.0010", "01.02.0050", "03.02.0030"].filter((x) => sicht.LV.includes(x)).length;
+  const losKnopf = ansichten && ansichten.find((x) => /^Los /.test(x));
+  if (losKnopf) { await klickText(s.page, losKnopf, { genau: true, wurzel: '[data-testid="nm-ansichten"]' }); await warten(1500); }
+  const los = ((await text(s.page, '[data-testid="nachtrag-modell"]')) || "");
+  await bild(s.page, "13-los"); await mass(s.page, "nachtrag-los");
+  const nr = (await lnVon("F") || {}).lnNummer || "F-";
+  return { vor, ansichten, gespeichert, cockpit: cockpit.slice(0, 600), alarm: sicht["Alarm-Zentrale"].slice(0, 400), positionen, losKnopf, lnImLos: los.includes(nr), losAuszug: los.slice(0, 600),
+    abrufe: ((await w.kvLesen("state:projekte")) || []).find((x) => x.id === projektId(P.F.pnr))?.lose?.[0]?.abrufe?.length ?? null };
+});
+
+// ---------------------------------------------------------------- ⑥ scénario B : lettre M après la naissance du LN M
+await schritt("6-buchstabe-M-spaet", async () => {
+  await projektOeffnen(s.page, P.M);
+  const inp = s.page.locator('input[aria-label="LN-Buchstabe"]'); await inp.waitFor({ timeout: 10000 }); await inp.fill("M");
+  await klickText(s.page, "Buchstabe speichern"); await warten(2500);
+  return { gespeichert: ((await w.kvLesen("state:projekte")) || []).find((x) => x.id === projektId(P.M.pnr))?.ln_buchstabe || null, lnVorher: kurz(await lnVon("M")) };
+});
+E.chefinKonsole2 = s.konsole.filter((x) => !x.startsWith("[planFolger]")).slice(0, 10);
+await s.ctx.close();
+s = await w.anmelden("einsatzleiter", { breite: BREITE, hoehe: HOEHE });
+await schritt("6-nummer-nachgeholt", async () => {
+  let pf = []; for (let i = 0; i < 45; i++) { pf = s.konsole.filter((x) => x.startsWith("[planFolger]")); if (pf.length) break; await warten(1000); }
+  await warten(5000);
+  const m = await lnVon("M");
+  return { planFolger: pf, ln: kurz(m), ohneNummer: ohneNummer(m) };
+});
+await s.ctx.close();
+// ---------------------------------------------------------------- le LN après l'envoi : badge d'envoi et Verlauf du document (lnb)
+s = await w.anmelden("lnb", { breite: BREITE, hoehe: HOEHE });
+await schritt("4-badge-nach-versand", async () => {
+  await lnFOeffnen(s.page);
+  const badge = await text(s.page, '[data-anker="ln.versand-badge"]');
+  const verlauf = (await text(s.page, '[data-anker="dokument.verlauf"]')) || "";
+  await bild(s.page, "14-ln-nach-versand");
+  return { badge, verlaufErwaehnt: /E-Mail|versendet/i.test(verlauf), verlauf: verlauf.slice(0, 400) };
+});
+await s.ctx.close();
+
+E.fremdAlle = [...new Set(w.fremdAlle)];
+E.rufeFehler = w.rufe.filter((r) => r.fehler).map((r) => `${r.wer}:${r.name} ${r.fehler.slice(0, 160)}`).slice(0, 20);
+E.rufeNamen = [...new Set(w.rufe.map((r) => `${r.wer}:${r.art}:${r.name}${r.body && r.body.aktion ? ":" + r.body.aktion : ""}`))];
+E.dauer = Math.round((Date.now() - t0) / 1000);
+await w.schliessen();
+process.stdout.write("ERGEBNIS " + JSON.stringify(E) + "\n");
+process.exit(0);
