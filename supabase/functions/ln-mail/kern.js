@@ -26,6 +26,9 @@ export { GRAPH_BASIS, LOGIN_BASIS, ZEITLIMIT_MS, MARKE_PROP, MARKE_KOPF, fehlerT
 // les règles pures (texte, adresses, calendrier Berlin, Zeitplan) vivent dans src/ (lues aussi par l'écran) ; ré-exportées telles quelles
 import { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen } from "../../../src/modules/projekte/lnVersand/lnMailRegeln.js";
 export { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen };
+// M10-C5 (04.12) : réponses de la propriétaire D-C3-5/6/10, chacune sous sa clé AUS (règles pures, src/…/lnMailRegeln1204.js)
+import { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnMailRegeln1204.js";
+export { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER };
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 // ---------------------------------------------------------------- règle d'or + idempotence
@@ -281,17 +284,19 @@ export function lnGehoertZuProjekt(ln, projekt, bueroProjekte = [projekt]) {
 // ---------------------------------------------------------------- un envoi de projet (orchestration pure)
 /** Prépare l'envoi d'un projet pour une période. Rien de réseau ici.
  *  { ok:true, auftrag:{ absender, empfaenger, betreff, text, lns, schluessel } } ou { ok:false, grund }. */
-export function versandVorbereiten({ projekt, global, absender, lns, periode, ich = null, firma = "", nummer = {}, textOverride = null }) {
+export function versandVorbereiten({ projekt, global, absender, lns, periode, ich = null, firma = "", nummer = {}, textOverride = null, regeln = null }) {
   if (textOverride != null && String(textOverride).length > TEXT_MAX) return { ok: false, grund: "text_zu_lang", abgelehnt: [] };
   const { senden, abgelehnt } = nurFreigegeben(lns);
   if (!senden.length) return { ok: false, grund: abgelehnt.length ? "nicht_freigegeben" : "nichts", abgelehnt };
+  const r1204 = regeln || {};   // M10-C5 : null / AUS = hier
   const einst = (projekt && projekt.einstellungen) || {};
   const g = global || {};   // M10-C5 D-C3-1 : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) »
   const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
   if (!ab.ok) return { ok: false, grund: ab.grund, abgelehnt };
   const emp = empfaengerWaehlen(einst.empfaenger, global && global.empfaenger);
   if (!emp.an.length) return { ok: false, grund: "keine_empfaenger", abgelehnt };
-  const werte = { Baustelle: projekt.baustelle, "A-Nummer": projekt.anummer, Projekt: projekt.name,
+  const baustelle = r1204.baustelle && !txt(projekt.baustelle) ? baustelleAusLns(senden) : projekt.baustelle;   // D-C3-6 : saisie de l'Einsatzleiter
+  const werte = { Baustelle: baustelle, "A-Nummer": projekt.anummer, Projekt: projekt.name,
     Zeitraum: periode.zeitraum, KW: periode.kw, Firma: firma };
   const vorlage = { betreff: txt(einst.betreff) || txt(global && global.betreff) || STANDARD_BETREFF,
     text: txt(einst.text) || txt(global && global.text) || STANDARD_TEXT };
@@ -299,6 +304,6 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
   return { ok: true, abgelehnt, auftrag: {
     absender: ab.adresse, absender_grund: ab.grund, empfaenger: emp,
     betreff: betreffBauen(vorlage.betreff, werte, sortiert.map((l) => l.nummer), nummer.betreff),
-    text: variablenFuellen(textOverride != null && txt(textOverride) ? textOverride : vorlage.text, werte),
+    text: (r1204.baustelle ? variablenFuellenOhneLuecke : variablenFuellen)(textOverride != null && txt(textOverride) ? textOverride : vorlage.text, werte),
     lns: sortiert, schluessel: inhaltSchluessel(projekt.key, periode.schluessel, sortiert) } };
 }

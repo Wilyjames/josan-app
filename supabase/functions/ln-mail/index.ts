@@ -51,10 +51,9 @@ async function kvLesen(sb: SB, key: string): Promise<unknown> {
   const { data } = await sb.from("app_state").select("value").eq("key", key).maybeSingle();
   try { return data && data.value != null ? (typeof data.value === "string" ? JSON.parse(data.value) : data.value) : null; } catch { return null; }
 }
-async function schalterAn(sb: SB): Promise<boolean> {
+async function schalterLesen(sb: SB): Promise<Obj> {
   const { data } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
-  const v = data && data.value && typeof data.value === "object" ? data.value : {};
-  return v[K.SCHALTER] === "an";
+  return data && data.value && typeof data.value === "object" ? data.value : {};
 }
 async function dateiLaden(sb: SB, id: string): Promise<Obj | null> {
   const o = await kvLesen(sb, "file:" + id) as Obj | null;
@@ -89,7 +88,7 @@ function globalSicht(g: Obj) {
 }
 
 /** Les LN d'un projet pour une période, avec leur état d'envoi. */
-async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: Obj[], abgewiesen: Obj[] = []) {
+async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: Obj[], abgewiesen: Obj[] = [], r1204: Obj = {}) {
   const { data, error } = await sb.rpc("ln_mail_lns", { p_von: periode.von, p_bis: periode.bis });
   if (error) throw error;
   const rows = (data || []).filter((r: Obj) => {
@@ -105,14 +104,16 @@ async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: O
   for (const v of vl || []) if (!v.erneut) reserviert.set(`${v.dok_id}:${v.version}`, { status: v.ln_mail_versand?.status || "laeuft", id: v.versand_id });
   return rows.map((r: Obj) => ({ id: r.dok_id, version: r.version, nummer: r.nummer, freigegeben: r.freigegeben === true,
     datei_id: r.datei_id, tag: r.tag, zustand: r.zustand, versand: reserviert.get(`${r.dok_id}:${r.version}`)?.status || null,
-    versand_id: reserviert.get(`${r.dok_id}:${r.version}`)?.id || null }));
+    versand_id: reserviert.get(`${r.dok_id}:${r.version}`)?.id || null,
+    ...(r1204.baustelle ? { baustelle: r.baustelle || null } : {}) }));   // M10-C5 D-C3-6 (clé ln:mail_baustelle_1204) : Baustelle saisie par l'Einsatzleiter
 }
 
 /** Envoie un lot (règle d'or rejugée par le SQL à l'ouverture ET juste avant /sendMail ; jamais de double envoi). */
 async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs: Obj[]; periode: Obj; lns: Obj[];
-  art: string; grund?: string | null; ich?: string | null; von?: string | null; text?: string | null }) {
+  art: string; grund?: string | null; ich?: string | null; von?: string | null; text?: string | null; r1204?: Obj }) {
+  const r1204 = ctx.r1204 || {};
   const v = K.versandVorbereiten({ projekt: ctx.projekt, global: ctx.global, absender: ctx.abs, lns: ctx.lns, periode: ctx.periode,
-    ich: ctx.ich || null, firma: ctx.global.firma, nummer: NUMMER, textOverride: ctx.text ?? null });
+    ich: ctx.ich || null, firma: ctx.global.firma, nummer: NUMMER, textOverride: ctx.text ?? null, regeln: r1204 });
   if (!v.ok) return { ok: false, grund: v.grund };
   const a = v.auftrag;
   const schluessel = ctx.art === "erneut" ? `${a.schluessel}|erneut|${Date.now()}` : a.schluessel;
@@ -154,7 +155,7 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   }
   await fertig(r.ok, r);
   if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(b.id) });
-  else await glocke(`Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`);
+  if (!r.ok) await glocke(`Versand fehlgeschlagen (${r.fehler}). Im LN-Versand « Erneut senden ».`);
   log({ ereignis: "versand", versand_id: b.id, ok: r.ok, wiedergefunden: !!r.wiedergefunden, lns: a.lns.length, empfaenger: alle.length, fehler: r.ok ? null : r.fehler });
   return r.ok ? { ok: true, versand_id: b.id, lns: a.lns.length, wiedergefunden: !!r.wiedergefunden } : { ok: false, grund: r.klasse, fehler: r.fehler, versand_id: b.id };
 }
@@ -172,7 +173,7 @@ async function idsNachholen(sb: SB, token: string) {
 /** Le passage du tic : chaque projet Büro actif. Période 0 (dernier Termin, manqué depuis MOINS d'une période) :
  *  traitée une fois, rattrapée toute seule. Périodes plus anciennes : compléments seulement si leur Termin a eu lieu ;
  *  un Termin manqué au-delà → « Versand nachholen? » (cloche), rien ne part. Reprises d'échecs, cloches, rappels. */
-async function faellig(sb: SB, env: Obj) {
+async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
   const { buero, global: g, proEinst, abs } = await kontext(sb);
   const global = globalSicht(g);
   const jetzt = new Date();
@@ -195,7 +196,7 @@ async function faellig(sb: SB, env: Obj) {
     const alleLns: Obj[] = [];
     for (const [i, periode] of perioden.entries()) {
       const abgewiesen: Obj[] = [];
-      const lns = await lnsDerPeriode(sb, projekt, periode, bueroSichten, abgewiesen);
+      const lns = await lnsDerPeriode(sb, projekt, periode, bueroSichten, abgewiesen, r1204);
       if (abgewiesen.length) out.push({ projekt: projekt.key, periode: periode.schluessel, abgewiesen });
       alleLns.push(...lns);
       // reprise d'un envoi en échec : son contenu exact (même empreinte), au plus 6 essais
@@ -208,7 +209,7 @@ async function faellig(sb: SB, env: Obj) {
         const ersetzt = new Set((ern || []).filter((x: Obj) => x.ln_mail_versand?.status === "gesendet").map((x: Obj) => `${x.dok_id}:${x.version}`));
         if (teil.length && teil.every((l: Obj) => ersetzt.has(`${l.id}:${l.version}`))) { await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(vid) }); continue; }
         out.push({ projekt: projekt.key, periode: periode.schluessel, reprise: vid,
-          ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art })) });
+          ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art, r1204 })) });
       }
       const offen = lns.filter((l: Obj) => l.freigegeben && !l.versand);
       const { count } = await sb.from("ln_mail_versand").select("id", { count: "exact", head: true })
@@ -225,7 +226,7 @@ async function faellig(sb: SB, env: Obj) {
         continue;
       }
       if (e.senden) {
-        const r = await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art });
+        const r = await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art, r1204 });
         out.push({ projekt: projekt.key, periode: periode.schluessel, ...r });
         // M10-C5 D-C3-2 : un réglage manquant ne fait plus échouer le Termin en silence — cloche au LN-Management, retirée au prochain envoi réussi
         const einstSchluessel = `einst|${glSchluessel}`.slice(0, 200);
@@ -369,11 +370,13 @@ Deno.serve(async (req: Request) => {
     } else if (aktion !== "faellig") return antworten({ ok: false, grund: "aktion" }, 400);
     if (!dienst && aktion === "faellig") return antworten({ ok: false, grund: "recht" }, 403);   // revue M3 n°1 : réservé au service
     if (b.text != null && (typeof b.text !== "string" || b.text.length > K.TEXT_MAX)) return antworten({ ok: false, grund: "text_zu_lang", meldung: MELDUNG.text_zu_lang }, 400);
-    if (!(await schalterAn(sb))) return antworten({ ok: false, grund: "aus", meldung: MELDUNG.aus });
+    const sw = await schalterLesen(sb);
+    if (sw[K.SCHALTER] !== "an") return antworten({ ok: false, grund: "aus", meldung: MELDUNG.aus });
+    const r1204 = K.regeln1204(sw);   // M10-C5 : D-C3-5/6/10, chacune sous sa clé (AUS = hier)
     const bereit = K.graphBereit(env);
     if (aktion === "faellig") {
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
-      const versand = await faellig(sb, env);
+      const versand = await faellig(sb, env, r1204);
       const tk = await K.graphToken(env, fetch);
       if (tk.ok) await idsNachholen(sb, tk.token);
       const eingang = await eingangLesen(sb, env);
@@ -403,9 +406,9 @@ Deno.serve(async (req: Request) => {
       const tag = /^\d{4}-\d{2}-\d{2}$/.test(String(b.tag || "")) ? String(b.tag) : (K.letzterTermin({ ...plan, pausiert: false, rhythmus: plan.rhythmus === "manuell" ? "woechentlich" : plan.rhythmus }, new Date())?.tag || K.berlin(new Date()).datum);
       const periode = b.tag ? K.periodeVonTag(tag, plan.periode) : K.periodeFuer(tag, plan.periode);
       const abgewiesen: Obj[] = [];
-      const lns = await lnsDerPeriode(sb, projekt, periode, buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined)), abgewiesen);
+      const lns = await lnsDerPeriode(sb, projekt, periode, buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined)), abgewiesen, r1204);
       if (aktion === "vorschau") {
-        const v = K.versandVorbereiten({ projekt, global, absender: abs, lns: lns.filter((l: Obj) => !l.versand), periode, ich, firma: global.firma, nummer: NUMMER, textOverride: b.text ?? null });
+        const v = K.versandVorbereiten({ projekt, global, absender: abs, lns: lns.filter((l: Obj) => !l.versand), periode, ich, firma: global.firma, nummer: NUMMER, textOverride: b.text ?? null, regeln: r1204 });
         return antworten({ ok: true, periode, lns: lns.map((l: Obj) => ({ id: l.id, nummer: l.nummer, freigegeben: l.freigegeben, versand: l.versand })),
           vorschau: v.ok ? { absender: v.auftrag.absender, betreff: v.auftrag.betreff, text: v.auftrag.text, empfaenger: v.auftrag.empfaenger, anzahl: v.auftrag.lns.length } : null,
           grund: v.ok ? null : v.grund, meldung: v.ok ? null : MELDUNG[v.grund] || null, eingerichtet: bereit, abgewiesen });
@@ -417,7 +420,7 @@ Deno.serve(async (req: Request) => {
       if (alt.data === "verpasst") await sb.rpc("ln_mail_glocke_zurueck", { p_art: "nachholen", p_schluessel: glSchluessel });
       const auswahl = aktion === "erneut" ? lns.filter((l: Obj) => l.freigegeben) : lns.filter((l: Obj) => l.freigegeben && !l.versand);
       const r = await versenden(sb, env, { projekt, global, abs, periode, lns: auswahl, art: aktion === "erneut" ? "erneut" : "manuell",
-        grund: aktion === "erneut" ? String(b.grund).trim().slice(0, 500) : null, ich, von: uid, text: b.text ?? null });
+        grund: aktion === "erneut" ? String(b.grund).trim().slice(0, 500) : null, ich, von: uid, text: b.text ?? null, r1204 });
       return antworten({ ...r, meldung: r.ok ? null : MELDUNG[String(r.grund)] || null });
     }
     return antworten({ ok: false, grund: "aktion" }, 400);
