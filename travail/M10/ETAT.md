@@ -273,3 +273,14 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
     préexistante sortie de NetzSteuerung.jsx, carte R sans sous-ligne « 7 → 7 ».
 - Questions M3 nouvelles (lot P) : 17. Preuve « tranche < 100 ms » = délai d'un clic pendant le calcul (≤ 30 ms) au lieu d'un battement setInterval :
   OK ? (traitées dans P-2 : imports statique → dynamique, mémoïsation, eslint.)
+
+## Réponses M3 (04.12 ~01:55Z) aux questions 13–17
+- 13. Worker dans src/modules/zwillingRechner/, embarqué inline (+~24 Ko au chunk tagesbericht) : OK.
+- 14. Étapes « Kunde » (Rechnung) : OUI, les bloquer aussi au déplacement de Träger (argent ≤ niveau 1). La migration 20261203100000 ne bouge PAS
+  (sa revue est faite). Le blocage va dans la migration du lot S (plage 20261204100000–100090), même code 22023, avec son banc pglite.
+  M3 n'allume zwilling:rejeu_reglage_1203 qu'APRÈS la pose de S.
+- 15. Plage 20261204100000–100090 : confirmée, sans collision (OF-1 0700/004300, M11 004200, M12 001200/001300, M13 004130).
+- 16. Écart de manifeste `policy:event_log_2027_07` : il est préexistant, donc pour M13. M10 ne le touche pas.
+- 17. Preuve « tranche < 100 ms » par le délai d'un clic pendant le calcul (≤ 30 ms) : OK.
+- Pose : M3 commence maintenant m10/zw-jumeau-1203 @e379d421f4 (revue indépendante du delta depuis 1abcfeace, puis 100000 staging → prod, puis
+  front). Ensuite S (+P, S-2, P-2 quand ils sont livrés), en intégration 2.
