@@ -43,7 +43,7 @@ describe("② un bloc par Los : titre, 6 KPI, graphique (§9.9 B39…AO44, AY/BC
   it("4 blocs, dans l'ordre des Lose, titre en majuscules et la ligne « nur von der <Firma> bezahlte Rechnungen »", () => {
     const ids = [...html.matchAll(/<section[^>]*data-testid="trk-losblock-([^"]+)"/g)].map((m) => m[1]);
     expect(ids).toEqual(["los_010", "los_011", "los_012", "los_013"]);
-    expect(html).toContain("■ ");
+    expect(html, "04.12 (M11, M3 a) : le titre du Los porte le point de couleur, plus le « ■ » ni les majuscules").toMatch(/<h3 class="trk-titel trk-los-titel"><span class="trk-punkt"/);
     expect(zaehle(html, "nur von der &lt;Firma&gt; bezahlte Rechnungen werden abgezogen")).toBe(4);
   });
   it("les 6 KPI du Los 010, avec leurs sous-lignes (H44, X44, AO44)", () => {

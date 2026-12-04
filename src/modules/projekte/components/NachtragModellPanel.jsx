@@ -58,8 +58,8 @@ export function ModellSchalter({ projekt = {}, darfLeitung = false, onSpeichern 
   const an = projekt.nachtragModell === true;
   return (
     <div className="no-print pj-abstand" data-testid="nm-schalter">
-      <label style={{ minHeight: 44, display: "inline-flex", alignItems: "center", gap: 8, cursor: darfLeitung ? "pointer" : "default" }}>
-        <input type="checkbox" data-testid="nm-schalter-box" checked={an} disabled={!darfLeitung} style={{ width: 22, height: 22 }}
+      <label className={"nm-schalter-l" + (darfLeitung ? " klickbar" : "")}>   {/* 04.12 (M11, M3 a) : case à la taille de la maison, plus 22 px */}
+        <input type="checkbox" data-testid="nm-schalter-box" checked={an} disabled={!darfLeitung}
           onChange={(e) => { if (darfLeitung && onSpeichern) onSpeichern({ nachtragModell: !!e.target.checked }); }} />
         {tt("Nachtrag-Modell für dieses Projekt")}
       </label>

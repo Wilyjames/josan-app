@@ -37,7 +37,9 @@ function Kpi({ label, wert, unter, testid }) {
 }
 
 /** Graphiques 2–5 (§9.9 AY/BC/BG) : barres « Bezahlt im Monat », ligne Rest fin de mois, ligne Alarmgrenze. En €. */
-const B0 = 640, H = 200, L = 92, R = 12, O = 10, U = 26;
+// 04.12 (M11, M3 a) : l axe dit « 138 T€ », pas « 138.000,00 € » — la valeur exacte reste dans la Tabelle
+const euroAchse = (v) => (Math.abs(v) >= 1000 ? `${Math.round(v / 1000).toLocaleString("de-DE")} T€` : `${Math.round(v).toLocaleString("de-DE")} €`);
+const B0 = 640, H = 200, L = 64, R = 12, O = 10, U = 26;
 // 04.12.2026 · M11 PROJEKT-FORMAT-1204 : la largeur du dessin suit son cadre (mesurée) — texte à sa taille, traits fins ;
 // premier rendu (et rendu serveur) à 640, comme avant. Mise en forme seule.
 function useBreite() {
@@ -75,7 +77,7 @@ function LosGrafik({ monate, i, farbe, testid }) {
         <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" className="trk-alarm" /></svg>{tt("Alarmgrenze")}</span>
       </div>
       <svg viewBox={`0 0 ${B} ${H}`} role="img" aria-label={tt("Budget je Monat: bezahlt im Monat, Rest und Alarmgrenze, in Euro netto")}>
-        {[0, 0.5, 1].map((t) => { const v = lo + (hi - lo) * t; return <g key={t}><line className="trk-gitter" x1={L} x2={B - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{euro(v)}</text></g>; })}
+        {[0, 0.5, 1].map((t) => { const v = lo + (hi - lo) * t; return <g key={t}><line className="trk-gitter" x1={L} x2={B - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{euroAchse(v)}</text></g>; })}
         <line className="trk-achse" x1={L} x2={B - R} y1={y(0)} y2={y(0)} />
         {reihe.map((j, k) => { const v = zahl(j.bezahltNetto); return v > 0 ? <rect key={k} x={x(k) - breit * 0.3} width={breit * 0.6} y={y(v)} height={Math.max(0, y(0) - y(v))} fill={farbe} opacity="0.55" /> : null; })}
         <line className="trk-alarm" x1={L} x2={B - R} y1={y(grenze)} y2={y(grenze)} />
@@ -83,7 +85,7 @@ function LosGrafik({ monate, i, farbe, testid }) {
         {monate.map((m, k) => (k % schritt === 0 || (k === n - 1 && letzteDa)) && <text key={m.monat} x={x(k)} y={H - 8} textAnchor="middle">{monatKurz(m.monat)}</text>)}
       </svg>
       <details data-testid={`${testid}-tabelle`}>
-        <summary className="fns">{tt("Tabelle")}</summary>
+        <summary className="trk-tabelle-k">{tt("Tabelle")}</summary>
         <div className="table-scroll">
           <table className="tbl trk-tbl">
             <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Bezahlt im Monat")}</th><th className="r">{tt("Rest")}</th><th className="r">{tt("Alarmgrenze")}</th></tr></thead>
@@ -160,7 +162,7 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
         const id = `trk-losblock-${t.losId}`;
         return (
           <section key={t.losId} className="trk-losblock" style={{ borderLeftColor: farbe }} data-testid={id}>
-            <h3 className="trk-titel">■ {`${kurz} · ${clean(t.titel) || clean(l.titel)}`.toUpperCase()}</h3>
+            <h3 className="trk-titel trk-los-titel"><span className="trk-punkt" style={{ background: farbe }} aria-hidden="true" />{`${kurz} · ${clean(t.titel) || clean(l.titel)}`}</h3>{/* 04.12 (M11, M3 a) : plus de « ■ » ni de MAJUSCULES — le point de couleur du Los */}
             <div className="trk-k-unter">{clean(l.projektNr) ? `${tt("Projekt")} ${clean(l.projektNr)} · ` : ""}{tt("nur von der")} {firma} {tt("bezahlte Rechnungen werden abgezogen")}</div>
             <div className="trk-kacheln">
               <Kpi testid={`${id}-budget`} label="Budget netto" wert={euro(k.budget)} />
@@ -185,7 +187,7 @@ export default function TrackerLoseVergleich({ projekt = {}, stand, bloecke = []
           </section>
         );
       })}
-      <div className="fns" data-testid="trk-vergleich-fuss">{tt("Statusfarben: Rot = Alarm · Ocker = Achtung · Grün = OK · alle Beträge netto")}</div>
+      <div className="hint trk-fuss" data-testid="trk-vergleich-fuss">{tt("Statusfarben: Rot = Alarm · Ocker = Achtung · Grün = OK · alle Beträge netto")}</div>
     </div>
   );
 }

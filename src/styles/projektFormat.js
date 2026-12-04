@@ -317,4 +317,20 @@ export const PROJEKT_FORMAT_CSS = `
  .pj-nt-akt:not(.mehr-offen)~.kf-lt-akt:has([data-anker="projekte.nachtrag-aendern"]){display:none}
  [data-anker=chefin-nachtrag].kf-item>.kf-lt-akt:has([data-anker="projekte.nachtrag-aendern"]){flex:1 1 100%}
 }
+/* ⑦ la vue Los du Tracker (04.12, M3 a) : titre en casse normale avec le point du Los, « Tabelle » en vrai bouton 44 px,
+   les états OK du Handlungsbedarf en ton discret, la légende du bas DANS un cadre, l'import et la case du modèle à taille normale */
+.trk-los-titel{display:flex;align-items:center;gap:var(--sp-2);text-transform:none;letter-spacing:0;font-size:var(--fs-md);font-weight:600}
+.trk-kurve>details>summary.trk-tabelle-k{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-size:var(--fs-sm);color:var(--tinte);font-weight:500}
+.trk-hb.trk-hb-ok .trk-hb-text{font-weight:400;color:var(--tx-muted)}
+.trk-hb.trk-hb-ok{border-left-width:2px}
+.trk-hb.trk-hb-ok .trk-st{font-size:var(--fs-xxs);font-weight:500}
+.trk-fuss{margin-top:var(--sp-3);font-size:var(--fs-xs)}
+:is(.sec.nm,.sec) label.btn-ghost:has(>input[type=file]){width:auto;max-width:max-content;font-size:var(--fs-sm);font-weight:500;padding:0 var(--sp-3)}
+.nm-schalter-l{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;font-size:var(--fs-sm);font-weight:500}
+.nm-schalter-l.klickbar{cursor:pointer}
+.nm-schalter-l>input[type=checkbox]{width:18px;height:18px;margin:0}
+.trk-kurve>details>summary.trk-tabelle-k{list-style:none}
+.trk-kurve>details>summary.trk-tabelle-k::-webkit-details-marker{display:none}
+.trk-kurve>details>summary.trk-tabelle-k::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
+.trk-kurve>details[open]>summary.trk-tabelle-k::before{transform:rotate(45deg)}
 `;
