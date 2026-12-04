@@ -1309,3 +1309,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Les postes laissés vides par le classeur restent vides : Winden Scheibensteller, Main KORIDOR HIBA, Norheim BÜP/HIBA, Ludwigsburg nuit. Rien n'a été inventé.
 - Photo backup:woche-ersetzen:2026-12-04T11-00-52-645Z. Retour : `--wiederherstellen=2026-12-04T11-00-52-645Z --anwenden`.
 - cmp paie prod (novembre) IDENTIQUE.
+
+## 4 projets Offenbach créés — ordre de la propriétaire 04.12 (fenêtre M3) — M3
+- Outil : scripts/daten/offenbach-projekte-anlegen.mjs (branche m3/offenbach-daten-1204 @0b7089bbd9). Il écrit par kv_zeilen_setzen, la porte de l'app, en une transaction, avec CAS, photo relue, trace Verlauf et retour possible. 13 bancs PGlite verts en UTC et en Berlin. Agent de la fenêtre M3 (M14 a refusé à raison : hors de son mandat).
+- Titres sans « UPVA » (complément 12 de la propriétaire, 03.12) : BS FFM Mühlberg G011513010, BS OFF Kaiserlei …011, BS OFF Ledermuseum …012, BS OFF Marktplatz …013. Kunde « Infrago », ln_modus infrago_buero. Un Los par projet avec les 17 positions du LV Sicherungsleistungen 2027. Bestell-Nr 0011/PQF/42636550 sur Marktplatz seulement.
+- Champs laissés vides (rien d'inventé) : budget DB par Los, Bestell-Nr 010–012, lettre LN F/K/L/M et case nachtragModell (gestes de la Leitung), A-Nummern, SAP, Ansprechpartner.
+- Staging 11:35:34Z : 4 créés ; 2e essai à blanc : « existe déjà » ×4 (idempotent). Prod 11:35:51Z : 4 créés, relus (titre, pnr, ln_modus). Retour : --wiederherstellen=2026-12-04T11-35-51-962Z.
+- cmp paie prod IDENTIQUE.
+- Fusion InfraGo → Infrago : outil prêt, essais à blanc faits (prod : 41 Schichten sur 6 semaines, dont 30.11–06.12, plus 1 Stammdaten et 3 Akten). Elle n'est PAS jouée : elle touche des Schichten déjà envoyées, et la KW49 est « NE PAS envoyer ». Question posée à la propriétaire.
