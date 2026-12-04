@@ -29,7 +29,7 @@
 import { STATUS, LN_STATUS, MOIS, statusVon, tagNr, isoVonTag, edate, kachelText, balken } from "./tracker.js";
 import { beantragtAmVon, verlaufTs, mengeGenehmigtVon } from "./trackerStatus.js";
 import { HANDLUNG, handlungsbedarf } from "./alarmZentrale.js";
-import { trackerProjekt, trackerParam } from "./trackerDaten.js";
+import { trackerProjekt, trackerParam } from "./trackerDaten.js"; import { rechnungMehrereLnAn } from "./trackerSchalter1204.js";   // M10-C5 pt 33 (AUS)
 import { trackerParameter as w6Parameter } from "./trackerEinstellungen.js";
 
 export const NACHTRAG_MODELL_SCHALTER = "projekte:nachtrag_modell_1203";
@@ -158,14 +158,14 @@ const zeileLeer = (a) => !a || (!txt(a.ln) && !txt(a.datum) && !txt(a.rechnungNr
 export function modellLn(los, param = {}, heute = "") {
   const P = modellParameter(param); const heuteTag = tagNr(txt(heute));
   const preis = new Map((los.positionen || []).filter(Boolean).map((p) => [nrKey(p.nr), num(p.preis)]));
-  const lnGesehen = new Set(), reGesehen = new Set();
+  const lnGesehen = new Set(), reGesehen = new Set(); const reDoppelt = !rechnungMehrereLnAn();   // M10-C5 pt 33
   return (los.abrufe || []).map((a, index) => {
     let status, bezahltZukunft = false;
     const bezTag = tagNr(txt(a && a.bezahltAm));
     const lnK = schluessel(a && a.ln), reK = schluessel(a && a.rechnungNr);
     if (zeileLeer(a)) status = LN_STATUS.LEER;
     else if (!lnK) status = LN_STATUS.LN_FEHLT;
-    else if (lnGesehen.has(lnK) || (reK && reGesehen.has(reK))) status = LN_STATUS.DOPPELT;
+    else if (lnGesehen.has(lnK) || (reDoppelt && reK && reGesehen.has(reK))) status = LN_STATUS.DOPPELT;
     else if (!reK || num(a.rechnungBrutto) <= 0) status = LN_STATUS.RE_FEHLT;
     // revue M3 (5) : une date de paiement saisie = « Bezahlt », comme le classeur, même future (⚠ bezahltZukunft, information).
     else if (bezTag !== null) { status = LN_STATUS.BEZAHLT; bezahltZukunft = heuteTag !== null && bezTag > heuteTag; }

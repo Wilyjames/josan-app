@@ -84,3 +84,24 @@ describe("C4-D6b — quantité LN négative (projekte:ln_menge_ab_null_1204)", (
       .toEqual({ mengen: { "01.01.0030": 12.5 }, ungueltig: ["01.01.0010"] });
   });
 });
+
+const { modellLn } = await import("../nachtragModell.js");
+const { lnStatusProjekt } = await import("../tracker.js");
+const { LV_NETTO_CT } = await import("./fixtures/offenbach-tracker-1204.js");
+
+describe("pt 33 — une facture pour plusieurs LN (projekte:rechnung_mehrere_ln_1204)", () => {
+  const zeile = (ln, mehr = {}) => ({ ln, datum: "2027-02-01", rechnungNr: "RE-E-100", rechnungBrutto: 1190, bezahltAm: "2027-02-20", mengen: { "01.01.0010": 1 }, ...mehr });
+  const p = () => { const x = bueroProjekt("010"); x.lose[0].abrufe = [zeile("X-2027-0001"), zeile("X-2027-0002"), zeile("X-2027-0001", { rechnungNr: "RE-E-101" })]; return x; };
+  const modell = () => modellLn(p().lose[0], {}, HEUTE).map((z) => z.status);
+  const t51 = () => lnStatusProjekt(p(), {}, { heute: HEUTE }).get(p().lose[0].id).map((z) => z.status);
+  it("AUS : la 2e ligne de la même facture est « ⚠ Doppelt » (modèle) ; T51 marque les deux (comme hier)", () => {
+    expect(modell()).toEqual(["Bezahlt", "⚠ Doppelt", "⚠ Doppelt"]);
+    expect(t51()).toEqual(["⚠ Doppelt", "⚠ Doppelt", "⚠ Doppelt"]);
+  });
+  it("AN : même facture, autre LN = « Bezahlt » ; le même LN-Nr. deux fois reste un doublon", () => {
+    SCHALTER["projekte:rechnung_mehrere_ln_1204"] = "an";
+    expect(modell()).toEqual(["Bezahlt", "Bezahlt", "⚠ Doppelt"]);
+    expect(t51()).toEqual(["⚠ Doppelt", "Bezahlt", "⚠ Doppelt"]);
+  });
+});
+
