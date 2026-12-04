@@ -15,10 +15,13 @@
 //      Ablauf mixte l'accepte sous la clé, pas sans elle
 //   ⑤ (ancien ② Einstufung) : la Leitung garde la main — étape classée paie reste paie, Ablauf classé paie devient paie entier
 //   ⑥ (ancien ④ passage) : la proposition reprise, un passage du moteur au volume n'exécute aucune étape Lohn ni ≤ 1
+//   ⑧ (ancien ① et ⑧) : un passage du moteur au volume sous AUS = la base (les trois inverses du lot joués, transaction annulée),
+//      à l'octet (md5 de l'état normalisé) ; sous AN (paie par étape) : < 1 s
 //   ⑦ décision M10 87 : sous netz:kunde_stufe3_1204 (T0 AN), le jumeau (stufeVon sur netz_zwilling_verlauf) = netz_motor_stufe sur
 //      tout le catalogue prod × 4 actions — « kunde » sans argent monte aussi dans le jumeau ; clé kunde AUS : idem (T0 seul)
 // ============================================================
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -72,6 +75,29 @@ const stufen = async (el) => (await eins(`select coalesce(jsonb_agg(jsonb_build_
     'r', public.netz_motor_stufe(k.k, e.a, e.n, e.s, false)) order by e.o, k.o), '[]'::jsonb) r
   from jsonb_to_recordset($1::jsonb) e(a text, n int, s text, o int) cross join unnest($2::text[]) with ordinality k(k, o)`,
 [J(el.map((x, i) => ({ ...x, o: i }))), AKT])).r;
+// l'état du moteur, normalisé (uuid et instants remplacés) — repris à l'identique de l'ancien banc (d2f917e5c6)
+async function zustand() {
+  const r = async (sql) => (await q(sql)).map((x) => x.j);
+  const passe = [(await eins("select to_jsonb(letzter_lauf) t from public.netz_motor_uhr")).t, (await eins("select to_jsonb(now()) t")).t];
+  const vg = await r("select to_jsonb(x) j from public.netz_motor_vorgaenge x");
+  const ak = await r("select to_jsonb(x) j from public.netz_motor_aktionen x");
+  const gl = await r("select jsonb_build_object('an', empfaenger_id, 'q', quelle_id, 'zu', zurueckgezogen_am is not null) j from public.notifications where typ = 'netz_motor'");
+  const vs = await r("select to_jsonb(x) - 'folgen_geprueft_am' j from public.tagesbericht_netz_vorschlaege x");
+  const vk = new Map(vg.map((v) => [v.id, `${v.ablauf_id}|${v.anlass}|${v.nr}`]));
+  const uu = (s) => (s == null ? s : String(s).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, (m) => vk.get(m) || m));
+  const ak2 = new Map(ak.map((a) => [a.id, uu(a.schluessel)]));
+  const t = (s) => { if (s == null) return s; const i = passe.indexOf(s); return i >= 0 ? `P${i}` : s; };
+  const ms = (s) => Date.parse(s);
+  return {
+    vg: vg.map((v) => J({ ...v, id: vk.get(v.id), eroeffnet_am: t(v.eroeffnet_am), geschlossen_am: t(v.geschlossen_am) })).sort(),
+    ak: ak.map((a) => J({ ...a, id: ak2.get(a.id), schluessel: uu(a.schluessel), vorgang_id: vk.get(a.vorgang_id) ?? a.vorgang_id,
+      erstellt_am: t(a.erstellt_am), erledigt_am: t(a.erledigt_am), fakt_weg_am: t(a.fakt_weg_am),
+      faellig_ab: a.faellig_ab == null ? null : `${t(a.erstellt_am)}+${ms(a.faellig_ab) - ms(a.erstellt_am)}` })).sort(),
+    gl: gl.map((g) => J({ ...g, q: uu(String(g.q).replace(/^netz:motor:/, "")).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/, (m) => ak2.get(m) || m) })).sort(),
+    vs: vs.map((v) => J({ ...v, automatisch_aktion: v.automatisch_aktion ? ak2.get(v.automatisch_aktion) || v.automatisch_aktion : null, automatisch_am: v.automatisch_am ? "T" : null })).sort(),
+  };
+}
+const passage = async () => { const r = (await eins("select public.netz_motor_ticken() r")).r; return { ende: r, z: await zustand() }; };
 const name = (x) => (x.s ? `signal ${x.s}` : x.n == null ? `Ablauf ${x.a}` : `${x.a}#${x.n}`);
 let KATALOG = [];
 const A = {};
@@ -268,4 +294,23 @@ describe("⑦ décision 87 : le jumeau aussi strict que le moteur, sans plus (ku
   it.fails("clé kunde AN : jumeau = moteur partout (égalité complète) — CONNU : 40 gestes jumeau 3 / moteur 1 (mot d'argent dans une étape)", () => {
     expect(AN.ab).toEqual([]);
   });
+});
+
+describe("⑧ un passage du moteur au volume", () => {
+  const BASIS = ["supabase/rollback/20261204200320_netz_stufe3_vorschlag_inverse.sql", "supabase/rollback/20261204200310_netz_kunde_stufe3_inverse.sql",
+    "supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql"].map(lies);
+  const md5 = (x) => crypto.createHash("md5").update(J(x)).digest("hex");
+  it("clés du lot AUS : l'état après un passage = la base à l'octet (md5) ; clé paie par étape AN : un passage < 1 s", async () => {
+    const aus = await imTx(passage);
+    const basis = await imTx(async () => { for (const s of BASIS) await db.exec(s); return passage(); });
+    await schalter({ [CLE]: "an" });
+    let ms = Infinity;
+    for (let i = 0; i < 2; i++) ms = Math.min(ms, await imTx(async () => { const t = performance.now(); await eins("select public.netz_motor_ticken() r"); return performance.now() - t; }));
+    await ohne(CLE);
+    console.log(`[t14-fusion] ⑧ passage : AUS ${J(aus.ende).slice(0, 120)} ; AN ${Math.round(ms)} ms`);
+    expect(md5(aus.ende)).toBe(md5(basis.ende));
+    expect(md5(aus.z)).toBe(md5(basis.z));
+    expect(aus.z.vg.length + aus.z.ak.length).toBeGreaterThan(0);
+    expect(ms).toBeLessThan(1000);
+  }, 600_000);
 });
