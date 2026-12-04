@@ -38,3 +38,6 @@ src/modules/ln/anfrageRepository.js | B2
 src/modules/ln/anfrageGlocke.js | B2
 src/modules/verwaltung/hooks.js | B4
 src/modules/projekte/components/TrackerParameter.jsx | B3
+src/modules/einsatzsteuerung/planSenden.js | B1
+src/modules/einsatzsteuerung/avisEinePlanWoche.js | B1
+docs/schalter/einsatzsteuerung-avis-eine-pro-woche-1204.md | B1
