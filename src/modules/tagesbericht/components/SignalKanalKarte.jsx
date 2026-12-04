@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { steuerungRepository, GLOCKE_TEXT } from "../netzVorschlaege.js";
+import { steuerungRepository, GLOCKE_TEXT, EREIGNIS_TEXT } from "../netzVorschlaege.js";
 import { lesbarerName, EIN_ABLAUF } from "../netzCockpit.js";
 import { kanalRepository } from "../zwillingSignalKanal.js";
 import { kanalSignale, kanalZeile, kanalAenderung, kanalVergleich, kanalZeilen, kanalFehler, kanalVersionZeilen, kanalWorte,
@@ -23,7 +23,8 @@ const GRUND_MIN = 3;
 const GRUND_MAX = 300;
 const STUNDEN = Array.from({ length: 24 }, (_, i) => i);
 const h2 = (n) => `${String(n).padStart(2, "0")}:00`;
-// porte visuelle t6b (M3 r3 ; D9) : un signal à l'écran par son libellé — GLOCKE_TEXT[typ] (« glocke:* »), sinon lesbarerName ;
+// porte visuelle t6b (M3 r3 ; D9 ; D33) : un signal à l'écran par son libellé — GLOCKE_TEXT[typ] (« glocke:* »), EREIGNIS_TEXT[typ]
+// (« ereignis:<groupe>:<fait> », faits D2), sinon lesbarerName ;
 // aucune source lisible → l'id tel quel (rien d'inventé), marqué data-kanal-roh. La valeur envoyée reste l'id (option value).
 function signalName(s) {
   if (s === KANAL_ALLE) return "alle Signale";
@@ -31,6 +32,8 @@ function signalName(s) {
   const sorte = i < 0 ? "" : s.slice(0, i); const typ = i < 0 ? s : s.slice(i + 1);
   const gl = sorte === "glocke" ? GLOCKE_TEXT[typ] : null;
   if (gl) return gl.ereignis;
+  const er = sorte === "ereignis" ? EREIGNIS_TEXT[typ] : null;
+  if (er) return er;
   const n = lesbarerName(typ.split(":").join(" "));
   return n === EIN_ABLAUF ? s : n;
 }

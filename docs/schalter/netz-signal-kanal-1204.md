@@ -109,3 +109,12 @@ oder ein Cron-Job `netz_signal_kanal_ticken` aufruft (`cron.unschedule('netz-sig
 - `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-aus.test.jsx` — AUS Byte für Byte (md5 der Basis).
 - `src/modules/tagesbericht/__tests__/netz-signal-kanal-1204-browser.test.js` — Porte visuelle in Chromium (390 / 1280 px, hell / dunkel,
   zu / offen / simuliert; Prod-Schlüssel): kein Querscrollen, Ziele ≥ 44 px, Kontrast AA, ≤ 2 Schriftstärken (600 / 800), kein Emoji.
+
+## Signalnamen auf der Karte (Porte visuelle, M40-V6B, 05.12 ; D9, D33)
+- Ein Signal erscheint nie mit seiner Kennung, sondern mit seinem Namen. Die Quellen gelten in dieser Reihenfolge :
+  `GLOCKE_TEXT` (« glocke:* »), `EREIGNIS_TEXT` (« ereignis:<Gruppe>:<Fakt> »), `lesbarerName`.
+  Gilt für die Auswahl « Signal », den Satz der Simulation und die Versionen.
+- Liefert keine Quelle einen lesbaren Namen, bleibt die Kennung stehen (nichts wird erfunden). Die Option trägt dann `data-kanal-roh`.
+- An den Server geht weiter die Kennung.
+- **Bekannte Grenze** : zwei Signale verschiedener Art mit demselben Typ (z. B. `frist:x` und `ereignis:x`) bekämen denselben Namen.
+  Der Fall ist nicht aufgetreten. Unterscheidende Zusätze werden nicht erfunden (D33, Q2).

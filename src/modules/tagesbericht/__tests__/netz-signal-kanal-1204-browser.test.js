@@ -134,7 +134,18 @@ describe("lot t6b · Kanal und Ruhezeiten — Chromium, 390/1280 × clair/sombre
       // la liste « Signal » : les libellés de la maison (GLOCKE_TEXT, puis lesbarerName), jamais l'id
       await page.click("[data-kanal-wahl='signal']");
       const liste = await page.$eval("[role='listbox']", (e) => e.innerText);
-      if (/\b[a-z]+:[a-z]/.test(liste) || !liste.includes("AU-Bescheinigung eingegangen") || !liste.includes("Beleg Eingang")) fehler.push(`${name}: liste Signal ${JSON.stringify(liste)}`);
+      if (BILDER) {
+        // D33 : la vue touchée par les libellés = la liste « Signal » ouverte (rectangle carte ∪ liste)
+        await page.mouse.move(0, 0);
+        await page.waitForFunction(() => document.getAnimations().every((x) => x.playState !== "running"));
+        const box = await page.evaluate(() => {
+          const rs = [document.querySelector("[data-kanal-wahl='signal']").closest("[data-kanal-form]"), document.querySelector("[role='listbox']")].map((e) => e.getBoundingClientRect());
+          const x = Math.max(0, Math.min(...rs.map((r) => r.left)) - 8); const y = Math.max(0, Math.min(...rs.map((r) => r.top)) - 8);
+          return { x, y, width: Math.min(innerWidth - x, Math.max(...rs.map((r) => r.right)) - x + 8), height: Math.max(...rs.map((r) => r.bottom)) - y + 8 };
+        });
+        await page.screenshot({ path: path.join(BILDER, `${name}-signal-liste.png`), clip: box });
+      }
+      if (/\b[a-z]+:[a-z]/.test(liste) || !liste.includes("AU-Bescheinigung eingegangen") || !liste.includes("Beleg Eingang") || !liste.includes("HU/TÜV fällig") || liste.includes("Tuev Faellig")) fehler.push(`${name}: liste Signal ${JSON.stringify(liste)}`);
       await page.click("[role='listbox'] [data-wert='*']");
       const vor = m.rufe.length;
       expect(m.rufe.filter((r) => /netz_signal_kanal_lesen|netz_zwilling_verlauf/.test(r)).length, name).toBe(2);

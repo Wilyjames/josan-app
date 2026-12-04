@@ -121,6 +121,7 @@ export function wennText(roh) {
 
 /** Le type du fait (« arbeitsunfall », « rechnung:storno », « neue_baustelle#2 »…) : la source sans sa sorte. */
 function faktTyp(v) { const q = txt(v && v.quelle); const i = q.indexOf(":"); return i < 0 ? "" : q.slice(i + 1); }
+export { EREIGNIS_TEXT };   // M40-V6B (05.12, D33) : lu par SignalKanalKarte (libellés des signaux « ereignis:* ») ; la table, à l'octet
 /** L'id d'objet de la proposition (l'Anlass sans le type du fait), ou l'Anlass entier s'il n'en a pas. */
 export function objektVon(v) {
   const a = txt(v && v.anlass); const t = faktTyp(v);
