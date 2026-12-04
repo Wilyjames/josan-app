@@ -39,6 +39,9 @@ T16 @d3f78dd6e8, G1-bis @0a43c1f225, T6a @6efe659f62, **T3 @710b83d430** (tête 
 Lot ajouté : **T6b @e52bfed0d3 — code GO avec remarques, porte NON** ; condition d'intégration : 201950 (T17) à régénérer sur le corps de 200800, sinon les
 18 lignes t6b du moteur sont effacées (§12). **En attente** (pas livrés) : T8, T17, T14 (§13).
 
+**MISE À JOUR (troisième passe, §15, 22:40Z)** — **T17 @0a38d4d27a : code GO avec remarques, porte NON** (police Times, simulation sans différence) ;
+R1 : l'inverse de 201320 efface les corps A1/A1b de `ketten` si on retire T17 seul dans l'intégration 6 → à corriger par A16b avant la pose.
+
 **Synthèse (première passe)** : tous les bancs rejoués sont VERTS en UTC et en Berlin, toutes les paires AUS tiennent (vertes sur la base nue, contre-épreuve
 rouge là où le banc en a une). **Aucun NON de code.** Les NON sont tous ceux de la porte visuelle (règle de la propriétaire) : 4 lots
 sans capture (T7, T12, G1-bis, T6a — V5 y travaille sur `m10/a-visuel-6-1204`), T16 (défaut d'écran), T3 (captures périmées).
@@ -312,3 +315,58 @@ Base f83366bb95 = prod ecb654f141 + T0 @2266dff1fe. Delta propre (f83366bb95 →
   « abwesenheit_ersatz · Schritt 2 », « fahrzeug_schaden », « mietmaterial », « vorschuss », « Signal glocke:fz_protokoll_sehr_lang_damit_der_umbruch_geprueft_wird »
   (id de test) — pire que les translittérations de T12/T16. Scénario : la Leitung lit « abwesenheit_ersatz · Schritt 2 : Stufe 1 → 3 » sans savoir de quelle étape il
   s'agit, sur un écran qui décide des niveaux de 4 lignes d'un coup. → noms lisibles (nom de l'Ablauf, titre de l'étape) puis recapture.
+
+## 15. T17 @0a38d4d27a — `m10/a-t17-eskalation-1204` (clé `zwilling:eskalation_verantwortung_1204`, migration 20261204201320 ; 201950 dans l'intégration 6) — **code GO avec remarques (1 condition pour la pose de l'intégration 6) ; porte visuelle NON**
+
+Relu le 04.12, 22:00–22:40Z, par M40-R2 (mission 9). Base 4138fecc75 (prod ecb654f141 + G2), ancêtre de la tête. 3 commits relus depuis 857ccafce2 (12 au total
+depuis la base, tous signés M10-A13, sans ligne d'attribution). Rapport `A/t17-eskalation.md` lu en entier ; 20 captures `captures-visuel-1204/t17-eskalation/`.
+
+- **Balayage du delta (21 fichiers, +2 258 / −15)** : rien d'interdit (aucun fichier intouchable, pas de CSS commun, rien sur l'Istzeit) ; 0 lookbehind ; 0 DELETE ni
+  TRUNCATE dans la migration (les `drop function if exists` ne sont que dans l'inverse) ; 0 secret ; pas de cron ; aucun banc existant modifié ; aucune personne, aucune
+  donnée de paie (le mot « Lohn » n'apparaît qu'en classe d'Ablauf protégée). Écritures client : 3 RPC seulement (`netz_verantwortung_lesen/_anwenden/_zurueck`).
+  Fichiers existants modifiés : NetzCockpit.jsx (+1 import, +1 ligne de montage, gardée par la clé), reglerSimulation.js et reglerSimulationSchnell.js (lignes
+  « lot T17 » ; `verantwortungVon` rend `null` quand `@verantwortung` est absent : le jumeau d'hier), ETAT-CIBLE.json/.md, manifest-abweichungen.json. eslint : 0.
+- **Numéro 201320** (décision 16) : minute 13, %15 = 13 (permis) ; un seul fichier sur ce numéro par branche ; **deux blobs différents sur origin** : 356e7614f9
+  (T17, intégration 6, T15-bis) et **6ac2176eca (t1-greffe @0fa2cc880a, visuel-6 @83a565627b)** = l'ancien 201320 (avant 2d8f4f00ef, la double lecture de
+  `netz_verantwortung_schalter`). Rien à faire si ces deux branches ne partent jamais en pose. Sinon, M40-T1G doit reprendre le blob 356e7614f9 à la
+  fusion. Le numéro reste à confirmer par M3.
+- **Corps à l'octet** : `netz_eskalation_ketten()` de 201320 sans sa ligne « -- lot T17 » = corps de 100050 (md5 91064225…, 37 lignes) ; l'inverse le rend à l'octet
+  (même md5). Les 11 autres fonctions sont neuves. **201950 (intégration 6 @d79c49f6e2, blob 4c0cd85309)** : chaque corps sans ses lignes « -- lot T17 » = le dernier
+  corps en vigueur dans l'ordre de pose, à l'octet : `netz_motor_ticken` = 20261204200400 (05ab7cf6…), `netz_motor_ausfuehren` = 20261202000400 (a0155bda…),
+  `netz_eskalation_ketten` = **201910** (afe9a108…) ; l'inverse 201950 rend les trois mêmes md5. Les 3 lignes moteur sont **identiques à l'octet** au texte
+  `MOTOR_ZEILEN` (`_verantwortung-motor.js`), aux ancres prévues ; la ligne `verantwortung_marken` de `ketten` est la même que dans 201320.
+- **Décision 96** : 200800 (T6b) n'est encore que sur `m10/a-t6b-1204`. Dans l'intégration 6, 201950 est donc posé sur le corps de 20261202000400 pour `ausfuehren`, ce qui
+  est juste aujourd'hui. **À la fusion de T6b, A16b doit régénérer 201950 sur le corps de 200800** (18 lignes t6b + 1 ligne T17), sinon les 18 lignes t6b sont
+  effacées (§12). Le banc grep des deux marques reste à faire à ce moment-là.
+- **Décision 101** : `audit-knopf-ohne-grund` sur la tête : **seuls les 3 rouges hérités** (EskalationKetteTeil.jsx:214, :238 → A1b ; NetzRegelTest.jsx:306 → A16c) ;
+  **aucun dans EskalationVerantwortungKarte.jsx** (les l.189/213 signalées par M10 à 21:10Z sont corrigées par edf67546fb). Dans l'intégration 6, l'audit est vert (M10).
+- **Paire AUS (rejouée)** : `zwilling-verantwortung-1204-aus` **3/3** sur la branche (UTC et Berlin). Test et fixture copiés sur la **base nue 4138fecc75** (aide
+  `_eskalation-aus-render.js` identique, `cmp`) : les 2 tests AUS (4 scènes × 5 formes d'AUS, md5 et longueur) sont **verts** ; la contre-épreuve « an » est **rouge**
+  (carte absente) en UTC et en Berlin. Le rouge AVANT est prouvé ici. Garde hf-ios (garde-statique + regex-ohne-lookbehind) : verte.
+- **Bancs rejoués (UTC et Berlin, `--maxWorkers=1`, sous flock)** : légers (17 fichiers : aus, karte, 3 netz-cockpit-1202, 5 zwilling-*-1203,
+  netz-vorschlaege-folgen-client, netz-regler-simulation, 2 netz-simulationsbericht, 2 gardes hf-ios, audit-knopf) **193/194 ×2** (le rouge = audit-knopf, hérité,
+  voir ci-dessus) ; PGlite (8 fichiers : verantwortung-gleich, netz-verantwortung, netz-eskalation-1204, zwilling-eskalation-gleich, netz-zwilling-gleichlauf-1201,
+  netz-motor-1201, netz-perf-1202, t12-etat-cible) **94/95 ×2** (le rouge = t12 « ETAT-CIBLE couvre chaque garde » : il manque `read_from|zwilling:eskalation_1204`,
+  la clé de G2, héritée de la base ; la clé de T17 est bien listée) ; Chromium `zwilling-verantwortung-1204-browser` **4/4 ×2** ; `vite build` : **140** fichiers
+  (MAX_ASSETS 140, au plafond) ; `db-manifest vergleich` **0 écart**.
+- **R1 — à corriger avant la pose de l'intégration 6 (pas dans le lot)** : l'inverse de 201320 remet `netz_eskalation_ketten()` au corps de **100050** sans condition.
+  Dans la chaîne de l'intégration 6, 201900 (A1, plafond `netz_eskalation_deckel`) et 201910 (A1b, « juger une fois par Ablauf ») redéfinissent `ketten` APRÈS 201320.
+  Scénario : on retire T17 seul (la clé est AUS) en jouant l'inverse de 201950 (`ketten` = corps 201910), puis celui de 201320, comme le dit l'en-tête de 201950. Résultat :
+  `ketten` = corps 100050, **le plafond A1 et le juge une fois par Ablauf de A1b disparaissent sans bruit**. Or ce plafond tient la limite de 1 s exigée par M3
+  (pire cas mesuré 980 ms sans plafond). L'ordre inverse strict (201950 → 201910 → 201900 → 201320) est juste ; seul le retrait sélectif de T17 casse.
+  Correction proposée (A16b, dans l'intégration 6) : l'inverse de 201320 ne réécrit `ketten` que si son corps courant porte encore la ligne `netz_verantwortung_marken` ;
+  sinon, il la laisse telle quelle. Autre solution : refuser 55000 si le corps courant n'est ni celui de 201320 ni celui de 100050. Banc : rejeu PGlite de la chaîne
+  int6 → inverse 201950 → inverse 201320 → `ketten` = corps 201910 à l'octet. Sur la base seule du lot (4138fecc75), l'inverse est juste.
+- Remarques héritées (A15 §18) : porte l'ancien G1 via G2/train13 ; liste blanche non rejugée à la lecture (décision 17).
+
+**Verdict code : GO avec remarques.** Pose : seulement par l'intégration 6, avec R1 corrigée et 201950 régénérée sur 200800 si T6b y entre (décision 96).
+
+**Porte visuelle : NON** (20 captures regardées : 390-hell-1-zu, 390-hell-3-simuliert, 1280-dunkel-2-offen, 1280-hell-4-uebernommen, 390-dunkel-5-kette) :
+- (a) **police à empattements (Times) partout** : la scène `__tests__/browser/zwilling-verantwortung.{html,jsx}` (et `_zwilling-jumeau-szene.jsx`) n'importe aucune
+  feuille de style et ne pose pas `.app-bg`. Les captures ne montrent donc pas l'écran réel. C'est le même défaut qui a valu un NON à T6b et T14 : même règle ici.
+- (b) **la simulation ne montre aucune différence** : sur 3-simuliert, « Gesten … 0 », « Überfällig 0 → 0 (±0) », « Glocken 0 → 0 (±0) ». La capture ne prouve pas que
+  l'écran sait montrer un changement de destinataire, ce qui est sa raison d'être. → données de scène avec au moins une étape au palier Leitung, puis recapture.
+- (c) hérité G2 (A1b), même carte, 5-kette : cases à cocher grises non stylées et éloignées de leur libellé, « nach … Werktagen » sur une ligne à part, « ▶ Simulieren »
+  en pilule pleine largeur à côté de la pilule compacte de T17. A13 le signale lui-même ; à corriger par A1b, puis recapture des deux parties ensemble.
+- Ce qui va : en-tête ►/▼, pilules à la même hauteur, sombre lisible, « Übernehmen » désactivé avec son motif (« Bitte gib einen Grund an »), « Verwerfen »/« Zurücksetzen »
+  présents, version et « Gilt jetzt » à jour après Übernehmen, aucun id technique à l'écran (noms d'Ablauf et de fonction lisibles), ni emoji dans la partie T17.
