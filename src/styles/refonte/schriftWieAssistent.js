@@ -32,13 +32,13 @@ export const REFONTE_SCHRIFT_ASSISTENT_CSS = `
 .geld-banner[data-uk-faelle] .wchip{font-size:var(--t-klein);font-weight:var(--fw-text);text-transform:none;letter-spacing:normal}
 .geld-banner[data-uk-faelle] .wchip .linkbtn,.geld-banner[data-uk-faelle] .wchip em{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
 .geld-banner[data-uk-faelle] .wchip em{text-decoration:none}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied{grid-template-columns:36px minmax(0,1fr) auto}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied.an{background:color-mix(in srgb,var(--nacht-elfenbein) 11%,transparent);border-color:color-mix(in srgb,var(--nacht-gold) 70%,transparent);box-shadow:inset 0 -2px 0 var(--nacht-gold)}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied.an .zentrale-glied-t{color:var(--nacht-elfenbein)}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied.an .zentrale-glied-u{color:var(--nacht-dunst)}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied.an .zentrale-glied-ic{background:color-mix(in srgb,var(--nacht-gold) 18%,transparent);color:var(--nacht-gold)}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied .seg-badge{justify-self:end;align-self:center;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:22px;height:20px;margin:0;padding:0 6px;border-radius:999px;font-size:var(--t-mikro);font-weight:var(--fw-text);font-style:normal;line-height:1;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--nacht-elfenbein) 14%,transparent);color:var(--nacht-elfenbein)}
-.shell .zentrale[data-anker="zentrale.leistungsnachweise"] .zentrale-glied.an .seg-badge{background:var(--nacht-gold);color:var(--akzent-tinte)}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied{grid-template-columns:36px minmax(0,1fr) auto}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied.an{background:color-mix(in srgb,var(--nacht-elfenbein) 11%,transparent);border-color:color-mix(in srgb,var(--nacht-gold) 70%,transparent);box-shadow:inset 0 -2px 0 var(--nacht-gold)}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied.an .zentrale-glied-t{color:var(--nacht-elfenbein)}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied.an .zentrale-glied-u{color:var(--nacht-dunst)}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied.an .zentrale-glied-ic{background:color-mix(in srgb,var(--nacht-gold) 18%,transparent);color:var(--nacht-gold)}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied .seg-badge{justify-self:end;align-self:center;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:22px;height:22px;margin:0;padding:0 3px;border-radius:999px;font-size:var(--t-mikro);font-weight:var(--fw-text);font-style:normal;line-height:1;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--nacht-elfenbein) 14%,transparent);color:var(--nacht-elfenbein)}
+.shell .zentrale:not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"]) .zentrale-glied.an .seg-badge{background:var(--nacht-gold);color:var(--akzent-tinte)}
 [data-anker="plan-veraltet.leiste"].pvl{margin:var(--sp-4) 0 0;padding:var(--sp-3) var(--sp-4);min-width:0;font-size:var(--t-text);line-height:1.4}
 [data-anker="plan-veraltet.leiste"] .pvl-kopf{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);min-width:0}
 [data-anker="plan-veraltet.leiste"] .pvl-titel{font-size:var(--t-text);font-weight:var(--fw-stark);min-width:0;overflow-wrap:break-word}
