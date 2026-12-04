@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/wt-tempo
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:35:58
+   Duration  39.67s (transform 160ms, setup 545ms, import 136ms, tests 38.86s, environment 0ms)
+

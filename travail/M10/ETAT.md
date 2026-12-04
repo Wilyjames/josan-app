@@ -10,7 +10,7 @@ Branches : m10/zw-lernen-1203, m10/zw-rejeu-1203, m10/zw-qv2-1203 (base b7ec2613
 | QV-2 + Entlastung EL | zwilling:qv2_entlastung_1203 | m10/zw-qv2-1203 | ef0d66cf24 | LIVRÉ, à relire par M3 | aucune (réserve 110000–110090 libérée) |
 | **INTÉGRATION (les 3)** | les 3 clés, chacune AUS | m10/zw-jumeau-1203 | e379d421f4 | bancs combinés verts, build 0 | 20261203100000 seule |
 | S « Signalschwelle » | zwilling:signal_schwelle_1204 | m10/zw-signal-schwelle-1204 | e702b1f6ad | LIVRÉ, à relire par M3 | **20261204100000_netz_signal_schwelle** (+ inverse) — numéro à confirmer |
-| P « Steuerung schnell » | zwilling:steuerung_tempo_1204 | m10/zw-steuerung-tempo-1204 | (en cours) | en cours (fenêtre 4) | aucune |
+| P « Steuerung schnell » | zwilling:steuerung_tempo_1204 | m10/zw-steuerung-tempo-1204 | 014b1fc155 | LIVRÉ, à relire par M3 | aucune |
 
 ## Journal M10
 - 03.12 ~20:10Z — Démarrage. 3 branches depuis origin/m9/hotfix-treffpunkt-1203 @fc3f77f57a (prod). Commit commun 584281726 sur les 3 :
@@ -250,3 +250,26 @@ Conséquences pour M10 (M10 n'allume rien lui-même et ne touche ni staging ni p
     rejeu pourrait montrer un départ plus tôt que le moteur. Petit lot S-2 dès que P a rendu : netz_zwilling_verlauf rend netz_signal_schwellen (clé S AN
     seulement) et le jumeau (ancien et rapide) applique l'attente ; AUS = octet d'hier.
 - Questions M3 nouvelles : 15. (S) Numéros 20261204100000–100090 : confirmer. 16. Écart de manifeste préexistant `policy:event_log_2027_07` : à qui ?
+- 04.12 — **LOT P LIVRÉ** `m10/zw-steuerung-tempo-1204` @014b1fc155 (base 35e5c3b641 ; 4bd0a9ec5 = empreintes AUS prises AVANT tout changement). Clé client
+  zwilling:steuerung_tempo_1204. « Simulieren » de la Steuerung : ≈ 539 s (6 rejeux : 92 s + 447 s) → ≈ 0,7–1,4 s (Node) ; Chromium 740–910 ms (307–439 ms
+  avant en cache) ; CPU ×4 : 3,1–4,7 s, page JAMAIS figée (tranches 20–51 ms, délai d'un clic pendant le calcul ≤ 30 ms), barre d'avancement + Abbrechen.
+  · Cause : chacun des 2 784 passages (15 min × 4 semaines) relisait tout (some/filter sur toutes les étapes et tous les gestes, tri complet par regex,
+    Date.parse par proposition). Correctif : reglerSimulationSchnell.js, MÊMES décisions dans le MÊME ordre (index à ordre d'insertion, insertion
+    dichotomique stable, élément sans effet possible endormi jusqu'au changement d'une entrée, générateur en tranches ~16 ms) ; historique, calendrier,
+    sommes et rapports repris tels quels de l'ancien fichier (UNE ligne ajoutée : export _intern). Ancien code intact et appelé sous AUS.
+  · Égalité : dumps du volume complet IDENTIQUES à l'octet (einstellung, echt, einstellungAus) ; shim qui substitue la version rapide dans les bancs
+    existants et compare chaque appel : 98 appels, 0 écart (regler-simulation 15, simulationsbericht 6, -echt 5, netz-steuerung 7, steuerung-echt 3,
+    gleichlauf 23 ; passe antérieure : verlauf 5, steuerung-4 10, -6 7, echt-1201 6, echt-alles 38, -woerter 12, echt-anwenden 21).
+  · Bancs : tempo-aus 1/1 · -aus-klick 1/1 · tempo 4/4 (REJOUÉS M10 : 1/1, 1/1, 4/4) · gleich-pglite 10/10 · Chromium 3/3 · netz-steuerung 7 · -aus 3 ·
+    -echt-1202 3 · simulationsbericht 1/1/3 · audit-gesten 6 · audit-schirm-rendu 562 · wortlaut-459 1 · -249 30 · k4-chunk-plan 4 · r35-chunk 2 ·
+    schalter 83 · build 0 · eslint : 1 erreur PRÉEXISTANTE sur la base (react-refresh dans NetzSteuerung.jsx). Captures travail/M10/P/.
+  · Incident : le conteneur M10 a été tué (mémoire, code 137) pendant la ré-exécution du banc gleich-pglite par M10 en parallèle d'autres bancs ;
+    rejoué seul. Désormais les bancs lourds passent sous un verrou (un à la fois).
+- 04.12 — **INTÉGRATION 2 `m10/zw-jumeau-2-1204` @8a5a81476** = m10/zw-jumeau-1203 @e379d421f4 + S @e702b1f6ad + P @014b1fc155 (merges sans conflit ;
+  JSON valides). Base des deux derniers lots de reprise, en cours (ordre « rien laissé ») :
+  · S-2 `m10/zw-schwelle-zwilling-1204` : le jumeau (ancien et rapide) applique le seuil de signal comme le moteur (sous la clé S seulement) ;
+    netz_zwilling_verlauf rend les seuils sous la clé S ; gleichlauf avec seuil.
+  · P-2 `m10/zw-steuerung-feinschliff-1204` : import dynamique du calcul rapide (bundle AUS inchangé), mémoïsation sous la clé P, erreur eslint
+    préexistante sortie de NetzSteuerung.jsx, carte R sans sous-ligne « 7 → 7 ».
+- Questions M3 nouvelles (lot P) : 17. Preuve « tranche < 100 ms » = délai d'un clic pendant le calcul (≤ 30 ms) au lieu d'un battement setInterval :
+  OK ? (traitées dans P-2 : imports statique → dynamique, mémoïsation, eslint.)

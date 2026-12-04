@@ -1,0 +1,23 @@
+import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+const { createServer } = await import("/home/user/wt-tempo/node_modules/vite/dist/node/index.js");
+const { chromium } = createRequire("/home/user/wt-tempo/package.json")("playwright");
+const P = process.env.P; const W = "/home/user/wt-tempo"; const body = fs.readFileSync(P + "/verlauf.json", "utf8");
+const server = await createServer({ root: W, configFile: path.join(W, "vite.config.js"), logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen(); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.pathname === "/__tempo/verlauf.json") return r.fulfill({ status: 200, contentType: "application/json", body }); return u.hostname === "127.0.0.1" ? r.continue() : r.abort(); });
+await page.goto(`${basis}/src/modules/tagesbericht/__tests__/browser/netz-steuerung-tempo.html?tempo=an`); await page.waitForSelector("[data-steuerung-geste='simulieren']");
+await page.click("[data-steuerung-gruppe='global'] button");
+await page.fill("[data-steuerung-global='einspruch_stunden'] input", "12");
+await page.fill("[data-steuerung-feld='grund']", "Lot P Messung Tempo");
+const cdp = await page.context().newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+await page.click("[data-steuerung-geste='simulieren']"); await page.waitForSelector("[data-steuerung-fortschritt]");
+const info = await page.evaluate(() => { const d = document.documentElement; const out = { docH: d.scrollHeight, clientH: d.clientHeight, bodyH: document.body.scrollHeight, scrollers: [] };
+  for (const e of document.querySelectorAll("*")) { const cs = getComputedStyle(e); if (/(auto|scroll|hidden)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 2) out.scrollers.push(`${e.tagName}.${e.className} ${cs.overflowY} ${e.clientHeight}/${e.scrollHeight}`); }
+  const live = document.querySelector("[aria-live='polite']"); out.live = live ? live.getBoundingClientRect().top : null;
+  const s = document.querySelector("[data-steuerung-geste='simulieren']").getBoundingClientRect(); out.sim = s.top; return out; });
+console.log(JSON.stringify(info, null, 1));
+console.log(await page.evaluate(() => { const f = document.querySelector("[data-steuerung-fortschritt]"); const r = f.getBoundingClientRect(); const cs = getComputedStyle(document.documentElement); const b = getComputedStyle(document.body);
+  return JSON.stringify({ top: r.top, h: r.height, html: [cs.overflowY, cs.height], body: [b.overflowY, b.height], lives: [...document.querySelectorAll("[aria-live]")].map((x) => x.getAttribute("aria-live") + ":" + Math.round(x.getBoundingClientRect().top) + ":" + x.textContent.slice(0, 30)), sy: scrollY, se: document.scrollingElement.tagName }); }));
+await page.screenshot({ path: P + "/layout-full.png", fullPage: true });
+await browser.close(); await server.close();
