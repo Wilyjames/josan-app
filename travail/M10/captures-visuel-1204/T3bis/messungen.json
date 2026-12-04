@@ -1,0 +1,722 @@
+{
+ "390-hell-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ]
+ },
+ "390-hell-ohne-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "1.28"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "1.28"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ]
+ },
+ "390-dunkel-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ]
+ },
+ "390-dunkel-ohne-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ]
+ },
+ "1280-hell-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ]
+ },
+ "1280-hell-ohne-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "5.78"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "5.78"
+   }
+  ]
+ },
+ "1280-dunkel-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "550",
+     "650",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "550",
+     "400",
+     "600"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ]
+ },
+ "1280-dunkel-ohne-design": {
+  "aus": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ],
+  "an": [
+   {
+    "id": "beleg_fehlt:anf-t3b-0001",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0003",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "beleg_fehlt:anf-t3b-0004",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0002",
+    "graisses": [
+     "400",
+     "650"
+    ],
+    "kontrastMin": "6.34"
+   },
+   {
+    "id": "kraftstoff_offen:anf-t3b-0005",
+    "graisses": [
+     "400"
+    ],
+    "kontrastMin": "6.34"
+   }
+  ]
+ }
+}
