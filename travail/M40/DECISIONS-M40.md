@@ -110,3 +110,11 @@ Contrôle : t12-etat-cible vert et db-manifest vergleich à 0 écart, en UTC et 
 ## D60 — 05.12 05:44Z · relecture par R17 de la fusion de la prod dans C : la condition D20 tient
 R17 a écrit e723c40373 (décision 119), qui est la base du delta de fusion fait par P8. R17 n'a écrit ni la fusion ni le reste de C, donc il peut relire ce delta.
 Exception : si la fusion touche offenbach-circuit-1204-browser.test.js, R17 le signale et ce seul point est confié à RC.
+
+## D61 — 05.12 06:05Z · mission 19 de M10 (décision 124) : on aligne D58 et on répartit D1
+1. La mission 19 confirme D58 : P8 fait les fusions de la prod dans int6, C et B ; R17 relit les fusions int6 et C ; RC relit la fusion B ; I7B refusionne via l'int6 finale.
+2. On aligne D58 sur la mission 19 : **un conflit lauf4 se règle toujours par le générateur (voie D28), en citant la commande**. L'option « version de la prod » est retirée.
+3. Pour C : les 8 empreintes AUS sont reprises si la prod les a changées, avec la preuve D15.
+4. **D1** m10/c-d1-abruf-1204 @01b5dd1585 : fusion de 08fbe1140e et phrase R2 de la décision 123 dans docs/schalter/projekte-ln-abruf-vorschlag-1204.md. Ce travail va à **M40-R17**, qui est libre maintenant. Elle a relu D1-113 mais n'en a écrit aucun code. Sa relecture de la fusion int6 passe avant, dès que la tête arrive.
+5. La relecture de la fusion D1 ira à RC ou à P8 : aucune des deux ne l'a écrite (D20).
+6. Décision 125 (allumage des clés de l'int5 avec l'accord de la propriétaire) : c'est M3 qui allume. Aucune fenêtre M40 ne touche une clé.
