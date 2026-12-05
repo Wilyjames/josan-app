@@ -124,7 +124,7 @@ const tabelle = (liste = TABELLE) => q(`insert into public.netz_eskalation_kette
   on conflict (ablauf_id, nr) do update set kette = excluded.kette`, [J(liste.map(([a, n, k]) => ({ a, n, k })))]);
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204201950_netz_verantwortung_motor.sql", "20261204201990_netz_schritt_ende_greffe.sql"] });   // M40-G6 (05.12, décision M10 120) : le monde du lot — 201950 (T17) et 201990 (T1-greffe) reposent netz_motor_ticken après 100050 ; l'inverse de ce lot refuse désormais 55000 tant que ces lignes de l'intégration 6 sont là (prouvé par g6-inverse-gardes-1204-pglite) ; 201990 exige 201950, elle sort avec elle (assertions inchangées ; hier : toutes les migrations)
   vol = await netzVolumen(db);
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "max_glocken_pro_lauf": 200, "max_glocken_pro_empfaenger_tag": 50}'::jsonb where id = 1`);
   for (const id of ["ablauf_01", "ablauf_02", "ablauf_03"]) await frei(id);

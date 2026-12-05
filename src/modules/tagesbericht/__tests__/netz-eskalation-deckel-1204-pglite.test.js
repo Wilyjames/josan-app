@@ -14,6 +14,9 @@
 //   ⑤ temps : la lecture et le passage du moteur au PIRE CAS que le plafond laisse (les N Abläufe « frei » aux étapes les plus
 //      nombreuses) contre la base sans plafond (13 Abläufe)
 //   ⑥ inverse : refus 55000 sous la clé ; aller → retour (corps de 100050 à l'octet, plafond parti) → re-aller
+//  M40-G6 (05.12) — décision 120 : inverses joués dans l'ordre de pose, la garde refuse le hors-ordre. L'inverse de 201900 refuse 55000
+//  tant que netz_eskalation_ketten porte « -- lot T17 » (201950) : la base joue donc d'abord 201990⁻¹ puis 201950⁻¹ (ordnung),
+//  puis 201900⁻¹, dans la même transaction annulée. Monde, assertions et bornes inchangés (choix B de M40, D57).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -29,6 +32,9 @@ const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const G2 = lies("supabase/migrations/20261204100050_netz_eskalation.sql");
 const MIG = lies("supabase/migrations/20261204201900_netz_eskalation_deckel.sql");
 const INV = lies("supabase/rollback/20261204201900_netz_eskalation_deckel_inverse.sql");
+// M40-G6 (décision 120) : l'int6 défaite dans l'ordre de pose avant 201900⁻¹ (201990⁻¹ puis 201950⁻¹ ; la garde refuse le hors-ordre)
+const ORDNUNG = ["20261204201990_netz_schritt_ende_greffe", "20261204201950_netz_verantwortung_motor"].map((n) => lies(`supabase/rollback/${n}_inverse.sql`));
+const ordnung = async () => { for (const sql of ORDNUNG) await db.exec(sql); };
 const T17M = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261204201950_netz_verantwortung_motor.sql")) ? lies("supabase/migrations/20261204201950_netz_verantwortung_motor.sql") : null;   // M10-A16 (04.12) intégration 6 : ketten reposée en dernier (+ ligne « -- lot T17 ») (hier : absent)
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
@@ -60,7 +66,7 @@ const ohne = (k) => q("update public.app_config set value = value - $1 where key
 async function imTx(fn, { basis = false, an = false } = {}) {
   await db.exec("begin");
   try {
-    if (basis) await db.exec(INV);
+    if (basis) { await ordnung(); await db.exec(INV); }
     if (an) await schalter({ [CLE]: "an" });
     return await fn();
   } finally { await db.exec("rollback"); }
@@ -237,11 +243,11 @@ describe("⑤ temps", () => {
     // le pire cas sous le plafond : les N Abläufe « frei » aux étapes les plus nombreuses (le juge court pour chacune de leurs étapes)
     const dick = (await q(`select id, jsonb_array_length(schritte) n from public.tagesbericht_ablaeufe where id = any($1::text[]) order by 2 desc, id collate "C" limit $2`, [FREI, N]));
     const pire = dick.map((x) => [x.id, 0, VOLL]);
-    const lesen = (liste, basis) => zeit(async () => { await q("begin"); try { if (basis) await db.exec(INV); await tabelle(liste); await q("select public.netz_eskalation_ketten()"); } finally { await q("rollback"); } });
+    const lesen = (liste, basis) => zeit(async () => { await q("begin"); try { if (basis) { await ordnung(); await db.exec(INV); } await tabelle(liste); await q("select public.netz_eskalation_ketten()"); } finally { await q("rollback"); } });
     const tick = (liste, { basis = false, an = true } = {}) => zeit(async () => {
       await q("begin");
       try {
-        if (basis) await db.exec(INV);
+        if (basis) { await ordnung(); await db.exec(INV); }
         if (liste) await tabelle(liste);
         if (an) await schalter({ [CLE]: "an" });
         await q("select public.netz_motor_ticken()");
@@ -269,7 +275,7 @@ describe("⑥ inverse", () => {
   it("refus 55000 sous la clé ; aller → retour (corps de 100050 à l'octet, plafond parti) → re-aller", async () => {
     await schalter({ [CLE]: "an" });
     await db.exec("begin");
-    try { await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000" }); } finally { await db.exec("rollback"); }
+    try { await ordnung(); await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000" }); } finally { await db.exec("rollback"); }
     await ohne(CLE);
     const body = async (f) => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [f])).s;
     await imTx(async () => {
@@ -289,6 +295,7 @@ describe("⑥ inverse", () => {
   it("prérequis : sans 20261204100050 (fonctions de l'escalade absentes), la migration refuse 55000", async () => {
     await db.exec("begin");
     try {
+      await ordnung();
       await db.exec(INV);
       await db.exec(lies("supabase/rollback/20261204200010_netz_zwilling_verlauf_g2_t0_inverse.sql"));
       await db.exec(lies("supabase/rollback/20261204100050_netz_eskalation_inverse.sql"));
