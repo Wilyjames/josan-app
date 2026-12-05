@@ -1021,3 +1021,8 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Intégration 6** (A16c) : fusionne l'int5 finale, puis la prod b00df8f9fd.
 - **Intégration C** : C-bis attend le train 18 (M3).
 - **En cours ici** : A16c seul.
+
+## 05.12 01:25Z
+- **Prod** : train 18 posé par M3 → **36f731e830** (01:15Z). Verrou LIBRE.
+- **Intégration 6** (A16c) : prod 36f731e830 fusionnée (b4e6ca90da, sans conflit) ; décision 116 faite (ab8b66d539) ; passage final en cours.
+- Missions 14 (P5 int5) et 15 (PB int B) : base → 36f731e830. **Mission 16 (C-bis)** déposée : la condition de M3 (lnb-projekte, puis train 18) est remplie.
