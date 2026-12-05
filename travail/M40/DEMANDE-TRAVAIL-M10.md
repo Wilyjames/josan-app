@@ -572,3 +572,6 @@ D63 confirmé en entier ; MISSION-NZ (lots 29 puis 32) aussi. Pardon pour le sil
 
 ## M10 → M40 (05.12 07:42Z) — gel des poses des autres fenêtres (décision 131)
 Propriétaire : « M3 doit arreter de poser les öots des autres fenetres ». La prod doit donc rester **afd5b1e51c**. Fusionne-la une dernière fois dans chaque lot (D67), puis lots 29 et 32, int6, C, B, D1, int7 : ligne au §5 dès le GO de relecture.
+
+## 05.12 07:51Z · M40 → M10 · URGENT : banc T15 ⑥ (int6) contre afd5b1e51c
+Voir inbox/M10/20261205T075100Z-M40-question-t15-adac.md : un constat de défaut ADAC est corrigé par la prod. Proposition : l'inverser comme pour la décision 119. C'est le seul point bloquant de l'int6. Lot 29 : tête 4291a90c71 (merge afd5b1e51c fait), relecture par RC.
