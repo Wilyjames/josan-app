@@ -103,8 +103,8 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     </header>
   );
 
-  if (!daten) return <div className="tb-modul tb-mz" data-anker="mein-zwilling">{kopf(null)}<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p></div>;
-  if (istFehler(daten)) return <div className="tb-modul tb-mz" data-anker="mein-zwilling">{kopf(null)}<p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten.fehler ? `(${daten.fehler})` : ""}</p></div>;
+  if (!daten) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p></div>;
+  if (istFehler(daten)) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}<p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten.fehler ? `(${daten.fehler})` : ""}</p></div>;
 
   const funktionen = liste(daten.funktionen);
   const schritte = liste(daten.schritte);
@@ -115,12 +115,12 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const michVertreten = liste(v.mich_vertreten);
 
   if (!funktionen.length) {
-    return <div className="tb-modul tb-mz" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
+    return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
       <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section></div>;
   }
 
   return (
-    <div className="tb-modul tb-mz" data-anker="mein-zwilling">
+    <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">
       {kopf(funktionen)}
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       <div className="tb-mz-raster">

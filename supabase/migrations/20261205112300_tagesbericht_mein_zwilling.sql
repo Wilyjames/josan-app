@@ -4,9 +4,10 @@
 -- mission M3 → R17 11:25Z. Clé NEUVE read_from["zwilling:mein_zwilling_1205"] (AUS = absente ou ≠ "an").
 --
 -- UNE fonction neuve, en lecture seule : public.tagesbericht_mein_zwilling_lesen() → jsonb.
---   · Clé AUS → 55000 avant toute lecture (l'app d'hier ne l'appelle pas : la vue n'existe pas sous AUS).
---   · Module éteint, anonyme, profil inconnu ou inactif → 42501 (comme tagesbericht_konto) ; TOUT AUTRE profil actif
---     (Büro, Leitung, Mitarbeiter) est servi : sans fonction ce jour, il reçoit l'état vide propre (listes vides).
+--   · D'abord le garde commun du module, tagesbericht_konto() : module éteint, anonyme, profil inconnu ou inactif, compte
+--     ni Büro ni Leitung (un Mitarbeiter) → 42501, clé ou pas (Audit H, h-ma-naht).
+--   · Puis clé AUS → 55000 avant toute autre lecture (l'app d'hier ne l'appelle pas : la vue n'existe pas sous AUS).
+--   · Un compte Büro ou Leitung sans fonction ce jour reçoit l'état vide propre (listes vides).
 --   · LE FILTRE EST ICI, côté serveur, pour auth.uid() et le jour de Berlin (tagesbericht_heute), par les juges
 --     existants seulement — aucune règle neuve :
 --       - mes fonctions du jour : tagesbericht_auftrag_traeger (titulaire = haupt ; remplaçant DU JOUR = règle D1,
@@ -39,7 +40,6 @@ set search_path = ''
 as $$
 declare
   ich uuid := auth.uid();
-  p public.profiles;
   v_heute date;
   v_funk jsonb := '[]'::jsonb;
   v_meine text[] := '{}';
@@ -64,16 +64,11 @@ declare
   v_ich_vertrete jsonb := '[]'::jsonb;
   v_mich_vertreten jsonb := '[]'::jsonb;
 begin
+  -- le garde commun du module D'ABORD (Audit H : toute RPC tagesbericht_* refuse un Mitarbeiter par 42501, clé ou pas) :
+  -- module éteint, anonyme, sans profil, inactif, compte qui n'est ni Büro ni Leitung → 42501
+  perform public.tagesbericht_konto();
   if not coalesce((select c.value ->> 'zwilling:mein_zwilling_1205' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     raise exception 'Mein digitaler Zwilling ist ausgeschaltet' using errcode = '55000';
-  end if;
-  if not public.tagesbericht_an() then
-    raise exception 'Tagesbericht ist ausgeschaltet' using errcode = '42501';
-  end if;
-  if ich is null then raise exception 'Keine Berechtigung' using errcode = '42501'; end if;
-  select * into p from public.profiles x where x.id = ich;
-  if not found or not coalesce(p.aktiv, true) then
-    raise exception 'Keine Berechtigung' using errcode = '42501';
   end if;
   v_heute := public.tagesbericht_heute();
 

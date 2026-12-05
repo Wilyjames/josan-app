@@ -1,8 +1,9 @@
 // ============================================================
 //  « MEIN DIGITALER ZWILLING » (20261205112300, clé zwilling:mein_zwilling_1205) — BANC DES DROITS contre la vraie base
 //  (monde de la matrice RLS : toutes les migrations, droits de PRODUCTION ; chaque appel dans la session REST du compte).
-//   ① clé absente / « aus » / autre valeur : 55000 pour tout compte, avant toute lecture ; anon : 42501 (aucun EXECUTE) ;
-//      inactif, connecté sans profil : 42501 ; module éteint : 42501 ;
+//   ① le garde commun du module d'abord : Mitarbeiter 42501, clé ou pas (Audit H) ; anon : 42501 (aucun EXECUTE) ;
+//      inactif, connecté sans profil : 42501 ; module éteint : 42501 ; puis clé absente / « aus » / autre valeur : 55000
+//      pour tout compte Büro ou Leitung ;
 //   ② chaque rôle ne voit QUE sa part, filtrée au serveur :
 //      - Fuhrpark (titulaire fp, lp) : son étape ouverte, PAS l'étape classée geld, PAS l'Ablauf de paie, PAS l'étape de la
 //        Verwaltung ; son Auftrag ; ses signaux sans celui de Lohn ni celui classé geld ; son remplaçant affecté (pas « heute ») ;
@@ -10,7 +11,7 @@
 //      - Material (remplaçant de vw que D1 désigne AUJOURD'HUI) : l'étape et l'Auftrag de vw ; « ich vertrete vw heute » ;
 //        du titulaire, le nom affiché seul (M3 11:40Z), jamais son uuid ;
 //      - QM (remplaçant affecté à fp, qui NE porte PAS aujourd'hui) : rien de fp ;
-//   ③ un rôle sans fonction (Mitarbeiter, Geschäftsführung, Statistiker) : l'état vide propre, aucune erreur ;
+//   ③ un compte Büro ou Leitung sans fonction (Geschäftsführung, Statistiker, Master) : l'état vide propre, aucune erreur ;
 //   ④ jamais d'uuid, jamais de Tagesbericht, de réglage, de paie ; dossiers interrompus et étapes faites/annulées absents ;
 //   ⑤ la fonction : STABLE, definer, search_path vide ; un seul objet neuf ; rien n'est écrit ; anon sans EXECUTE ;
 //   ⑥ l'inverse : 55000 sous la clé, puis il retire la fonction ;
@@ -124,15 +125,18 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("Mein digitaler Zwilling · droits", () => {
-  it("① clé absente, « aus », autre valeur : 55000 pour tout compte ; anon 42501 ; inactif et sans profil 42501 ; module éteint 42501", async () => {
-    for (const k of ["fuhrpark", "verwaltung", "material", "ma", "chefin"]) {
+  it("① Mitarbeiter 42501 clé ou pas ; clé absente, « aus », autre valeur : 55000 pour tout compte Büro ; anon 42501 ; inactif et sans profil 42501 ; module éteint 42501", async () => {
+    for (const k of ["fuhrpark", "verwaltung", "material", "chefin"]) {
       expect(await lesen(k), k).toMatch(/^55000 Mein digitaler Zwilling ist ausgeschaltet/);
     }
+    expect(await lesen("ma")).toMatch(/^42501 Keine Berechtigung/);   // Audit H : le garde du module passe avant la clé
     for (const w of ["aus", "AN", "ein", ""]) {
       await schalter({ [Z]: w });
       expect(await lesen("fuhrpark"), w).toMatch(/^55000 /);
     }
     await schalter({ [Z]: "an" });
+    expect(await lesen("ma")).toMatch(/^42501 Keine Berechtigung/);
+    expect(await lesen("ma2")).toMatch(/^42501 Keine Berechtigung/);
     expect(await lesen("anon")).toMatch(/^42501 permission denied/);
     expect(await lesen("inaktiv")).toMatch(/^42501 Keine Berechtigung/);
     expect(await lesen("ohne")).toMatch(/^42501 Keine Berechtigung/);
@@ -190,8 +194,8 @@ describe("Mein digitaler Zwilling · droits", () => {
     expect(r.vertretung).toEqual({ ich_vertrete: [], mich_vertreten: [] });
   });
 
-  it("③ sans fonction (Mitarbeiter, Geschäftsführung, Statistiker) : l'état vide propre", async () => {
-    for (const k of ["ma", "chefin", "statistiker", "master"]) {
+  it("③ sans fonction (Geschäftsführung, Statistiker, Master) : l'état vide propre", async () => {
+    for (const k of ["chefin", "statistiker", "master"]) {
       const r = await lesen(k);
       expect(r, k).toEqual({ heute: H, funktionen: [], schritte: [], schritte_gelesen: true, auftraege: [], signale: [],
         vertretung: { ich_vertrete: [], mich_vertreten: [] } });
@@ -199,7 +203,7 @@ describe("Mein digitaler Zwilling · droits", () => {
   });
 
   it("④ jamais d'uuid, de Tagesbericht, de réglage, de paie ; aucune étape de dossier interrompu, faite ou annulée", async () => {
-    for (const k of ["fuhrpark", "verwaltung", "material", "qm", "ma"]) {
+    for (const k of ["fuhrpark", "verwaltung", "material", "qm", "chefin"]) {
       const r = await lesen(k);
       const t = J(r);
       expect(t, k).not.toMatch(UUID);
