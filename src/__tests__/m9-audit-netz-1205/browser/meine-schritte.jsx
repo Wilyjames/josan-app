@@ -4,7 +4,7 @@
 //  compte le voit (Cockpit pour tous, netz:cockpit_alle_1204). La démo de la maison n'ouvre pas « Mein Tagesbericht » à
 //  l'Einsatzleitung (?dev=dispo : Projektierung et Mein Konto seulement) : les VRAIS composants sont montés ici, dans le
 //  cadre de App (.shell > main.main > .content > .tb-modul[data-design]), feuille RÉELLE, carte des clés de PROD EXACTE
-//  (carte-prod-1205.json), réponses simulées (app-daten.js, fixtures du module), aucun réseau. ?theme=dark|light.
+//  (carte.js : prod du moment + netz:audit_bild_1205 = an), réponses simulées (app-daten.js, fixtures du module), aucun réseau. ?theme=dark|light.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -16,7 +16,7 @@ import AblaufVerwaltung from "../../../modules/tagesbericht/components/AblaufVer
 import MeineAblaufSchritte from "../../../modules/tagesbericht/components/MeineAblaufSchritte.jsx";
 import { JETZT } from "../../../modules/tagesbericht/__tests__/_netz-cockpit-daten.js";
 import { LM, LF, SCHRITT_EL } from "../../../modules/tagesbericht/__tests__/browser/_zwilling-jumeau-daten.js";
-import PROD from "../carte-prod-1205.json";
+import { AUDIT_KARTE as PROD } from "../carte.js";
 import { einspielen } from "./app-daten.js";
 
 setDemo(true);

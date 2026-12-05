@@ -1,6 +1,7 @@
 // ============================================================
 //  M9 · 05.12.2026 — AUDIT des écrans TAGESBERICHT / NETZ allumés par l'intégration 5, sous la CARTE DES CLÉS DE PROD
-//  (carte-prod-1205.json : read_from de prod au 03.12 + les clés allumées depuis, cf. LISEZMOI du bus). L'APP RÉELLE
+//  (carte.js — demande M3 12:26Z : l'état SOUS la clé netz:audit_bild_1205 = an, sur la carte de prod du moment 1373 fed99c3e6076 ;
+//  avant : carte-prod-1205.json, la carte 0801 sans la clé, cf. LISEZMOI du bus). L'APP RÉELLE
 //  (vite, ?dev=dispo, Geschäftsführung) ; les réponses du serveur par un client simulé posé sur les portes de banc des
 //  modules du Netz (browser/app-daten.js, fixtures des scènes du module) ; aucun réseau hors 127.0.0.1.
 //  Onglet Tagesberichte · Team › Abläufe (NetzCockpit, ses cartes : Wartet, Probleme, Steuern, So läuft es, Das Netz lernt,
@@ -24,7 +25,6 @@ const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../..");
 for (const k of ["VITE_SUPABASE_URL_PRODUKTION", "VITE_SUPABASE_URL_STAGING", "VITE_SUPABASE_URL"]) process.env[k] = "http://127.0.0.1:9";
 for (const k of ["VITE_SUPABASE_KEY_PRODUKTION", "VITE_SUPABASE_KEY_STAGING", "VITE_SUPABASE_ANON_KEY"]) process.env[k] = "bidon";
-const PROD = JSON.parse(fs.readFileSync(path.join(HIER, "carte-prod-1205.json"), "utf8"));
 const BILDER = process.env.AUDIT_BILDER || "";
 const NUR = process.env.AUDIT_NUR_MESSEN === "1";
 const KONTEXTE = [[390, "light"], [390, "dark"], [1280, "light"], [1280, "dark"]].filter(([w, t]) => !process.env.AUDIT_KONTEXT || process.env.AUDIT_KONTEXT === `${w}-${t}`);   // mise au point : un seul contexte
@@ -49,7 +49,7 @@ beforeAll(async () => {
     try {
       await p.goto(basis + "/?dev=dispo");
       // la carte et les réponses AVANT le profil : chaque carte se monte déjà sous la carte de prod (pas de course)
-      const setzen = async () => { await p.evaluate(`import("/src/data/backendFlag.js").then((m) => m._readFromFuerBank(${JSON.stringify(PROD)}))`);
+      const setzen = async () => { await p.evaluate(`import("/src/__tests__/m9-audit-netz-1205/carte.js").then((k) => import("/src/data/backendFlag.js").then((m) => m._readFromFuerBank(k.AUDIT_KARTE)))`);
         await p.evaluate(`import("/src/__tests__/m9-audit-netz-1205/browser/app-daten.js").then((m) => m.einspielen())`); };
       await setzen();
       await p.getByText("Geschäftsführung", { exact: true }).first().click();
