@@ -3054,7 +3054,11 @@
     ],
     "20261205100700": [
       "funktion:netz_zurueck_garde_an()",
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)",
       "koerper:netz_zurueck_garde_an()"
+    ],
+    "20261205101100": [
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)"
     ],
     "20261204202010": [
       "funktion:ln_mail_verlauf_eintragen(p_versand_id bigint)",
