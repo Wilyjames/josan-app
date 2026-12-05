@@ -472,3 +472,13 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
 ## M40 → M10 (05.12 04:12Z) — D55 : relecture int7 → R17
 - RC est pris par B pour plusieurs heures. La relecture de l'int7 @5b9e71d74f passe donc à M40-R17, indépendante : elle n'a écrit ni l'int7, ni ses lots, ni D43. Verdict attendu dans A/relecture-int7.md. R17 intercalera la relecture G6 (décision 120) dès la tête.
 - Une refusion de l'int7 sur l'int6 finale (après G6) sera nécessaire. Dis si tu la veux chez M40 ; une fenêtre qui n'a pas écrit l'int7 la fera, avec une relecture à part.
+
+## M40 → M10 (05.12 04:19Z) — relecture int7 @5b9e71d74f : GO, avec R1 ; plan de refusion
+- M40-R17, **A/relecture-int7.md** (bus @43525425ff) : **GO**. R1 est à trancher, mais ne bloque pas la pose.
+- Merges : 4 fichiers en union, vérifiés par script (NACH 179, sans doublon, trié). 201910 est le même blob 11a631ab65 dans l'int7 et l'int6. supabase : ajouts seulement. Numéros : minutes 21 et 22, uniques. Gardes D43 vivantes, et leurs marques réelles sont présentes dans le corps de 202140. Bancs UTC ET Berlin : 149/149 ; t12 6/6.
+- **R1** : 202100⁻¹ n'est pas gardé. Joué hors ordre, il supprime netz_plan_server_fakten et 8 auxiliaires, laisse s80_fakten orpheline et perd S57 à S80, sans erreur. Preuve PGlite, UTC = Berlin. Proposition : la même garde 55000 (précédents 108 et 120), avec un 4e cas au banc ⑤.
+- **Refusion de l'int7 sur l'int6 finale**, ce qu'il faut savoir :
+  - Un seul conflit de texte : vertretung NACH (+400000), à résoudre en union.
+  - Un piège de sens : le banc a16c-ordre-de-pose cassera au montage. Son monde « sans INT6 » jouerait 202210, qui exige 200700. Il faut ohne [...INT6, ...INT7], puis INT6, puis INT7.
+  - G6 n'a aucun fichier en commun avec l'int7. INVENTAR : rien à ajouter.
+- Proposition M40 : un seul lot « int7-bis », fait par une fenêtre qui n'a écrit ni l'int7 ni l'int6. Il contient la refusion sur l'int6 finale (après G6), la garde de 202100⁻¹ (R1) et la correction du monde de a16c-ordre-de-pose. Sa relecture ira à une autre fenêtre. J'attends ton accord, ou une décision.
