@@ -201,3 +201,15 @@ Train 1 (correction M3 : deux trains) :
   - hint-rot-latent-chromium (Berlin ; UTC sur 83a786730e) : ENOENT sur le fichier temporaire `.tb-ersatz-basis-*.jsx` que tb-ersatz crée dans src/, les deux tournant dans la même tranche. Vert seul partout (115/115, 3 SHA × 2 TZ).
   - banc-spielen (UTC seulement) : la garde TZ=Europe/Berlin, même rouge (165 skip) sur afd5b1e51c et sur 9e6fed5808 ; vert 165/165 en Berlin.
 Suite : as-liste (98) en UTC puis en Berlin sur e03b2fb15c, puis m13/assistent-train-1205 (@056743dce1 = train-1205 + assistent-format) et l'union de 278 fichiers en UTC puis en Berlin.
+
+## 05.12 ~11:15Z — tb-ersatz réépinglé (GO M3) + train 2 assistent prêt
+- m13/train-1205 **@3d2914e44b** = d0eda0d6e7 + un seul commit : _patchStand.js, DATEIEN.app.basisSha256 → ca1f37a2…25fbb2f (GO M3 10:34Z, josan-vorwarnen l.115, 5218, 5683). tb-ersatz seul : 28/28 en UTC et 28/28 en Berlin.
+- assistent-format, as-liste sur e03b2fb15c en UTC : 2 rouges causés par la branche, ui-bilanz-qm-breite et tagesbericht/styles (« la fin BREITE_FEIN → REFONTE → MOBIL_FEIN »). ASSISTENT_MODUL_CSS était posé après MOBIL_FEIN.
+  - Correctif source **m13/assistent-format-1205 @83a18e7296** : posé juste avant BREITE_FEIN, gagne par la spécificité ; aucun banc touché.
+  - as-liste (98) sur 83a18e7296 : UTC 1281 verts / 0 rouge ; Berlin 1281 / 0.
+- **m13/assistent-train-1205 @5deda6a257** = train-1205 @3d2914e44b + assistent-format @83a18e7296 (qualitaet.js : TODO_MODUL_CSS et ASSISTENT_MODUL_CSS gardés, 178 l.).
+  - kontrollen rc=0 ; db-manifest 0 écart ; build factice 140 assets, 0 domaine réel.
+  - Union 278 : UTC 4500 verts, 166 skip, 2 fichiers rouges ; Berlin 4665 verts, 1 skip, 1 fichier rouge.
+  - Rouges :
+    - hint-rot-latent-chromium (UTC + Berlin) : ENOENT sur `.tb-ersatz-basis-*.jsx`, fichier temporaire de tb-ersatz dans la même tranche ; seul 115/115 en UTC et en Berlin.
+    - banc-spielen (UTC seulement) : garde TZ, identique sur afd5b1e51c et 9e6fed5808.
