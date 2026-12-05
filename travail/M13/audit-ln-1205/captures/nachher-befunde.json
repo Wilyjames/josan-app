@@ -1,0 +1,46 @@
+{
+ "karte": "ef46ff04285f",
+ "provisorisch": false,
+ "befunde": {
+  "nachher-ln-4-rechnungen-390-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 0
+  },
+  "nachher-todo-1-aufgaben-390-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 0
+  },
+  "nachher-ln-4-rechnungen-390-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 0
+  },
+  "nachher-todo-1-aufgaben-390-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 0
+  },
+  "nachher-ln-4-rechnungen-1280-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  },
+  "nachher-todo-1-aufgaben-1280-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  },
+  "nachher-ln-4-rechnungen-1280-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  },
+  "nachher-todo-1-aufgaben-1280-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  }
+ }
+}

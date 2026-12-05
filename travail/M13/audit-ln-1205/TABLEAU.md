@@ -25,10 +25,19 @@ Branch `m13/audit-ln-1205` (from afd5b1e51c). Captures: Chromium, demo world `?d
 | V3 | TODO | meta text in italics (« System-Radar: … ») | `.kf-item-g` | M13 | **fixed** (scoped CSS `styles/todoModul.js`) |
 | V4 | TODO 390 | System-Vorschlag: « Übernehmen » alone on its line, chips scattered | `.kf-item-h` | M13 | **fixed**: priority, « überfällig » and « Übernehmen » on one line |
 | V5 | TODO | Report box (« ☀ Tagesbericht ») and « Meine Ziele » / « Tagesziele » / « Wochenziele » (🎯, CAPITALS) | `TodoEcke.jsx` l.241/244 (pinned by `tb-ersatz-bericht-tag`), `tagesbericht/components/MeineZiele.jsx` | tagesbericht (forbidden) | **not touched**: reported |
-| V6 | LN Rechnungen 390 | the title « Rechnung zuordnen — Manuell · A-Nummer · Leistungszeitraum » breaks after « A- » | `ln/components/RechnungAbgleich.jsx` | M13 | minor, to fix |
+| V6 | LN Rechnungen 390 | the title « Rechnung zuordnen — Manuell · A-Nummer · Leistungszeitraum » breaks after « A- » | `ln/components/RechnungAbgleich.jsx` l.204 | M13 | **fixed** @2b64784596: non-breaking hyphen U+2011 (« A‑Nummer », same words, line-neutral) |
 | V7 | LN Rechnungen | help text « Drei Modi: MANUELL = … OHNE … A-NUMMER … » | `RechnungAbgleich.jsx` | M13 | business text; left as-is (already noted on 04.12) |
 | V8 | Josan-Assistent | labels in CAPITALS (« DAS WICHTIGSTE FÜR HEUTE », « JOSAN », « GEMEINT », « ZEIT », « FREI », « ABWESENDE », « ZU BEACHTEN »), emoji 🔊 🎤 | `assistent/components/*` | to assign | reported |
 | V9 | Josan-Assistent 390 | page 29 531 px tall (the whole day's conversation laid out) | `assistent/components/*` | to assign | reported |
+
+## Proof (LN V6)
+- `src/__tests__/m13-audit-ln-1205/ln-rechnungen-titel-browser.test.js` (Chromium 390, light and dark, exact map, md5 checked): measures the position of « A » and « N » in « A‑Nummer ».
+  - RED on the base title: 2 failures (« Nummer » at y=422, « A- » at y=402).
+  - Green 3/3 at 2b64784596, in UTC and in Berlin.
+
+## Captures (exact map ef46ff04285f), `captures/`
+- `vorher-*` (afd5b1e51c) and `nachher-*` (2b64784596): TODO and LN Rechnungen, at 390 and 1280, light and dark.
+- 0 ModulKopf, 0 overflow, before and after (`nachher-befunde.json`).
 
 ## Proof (TODO)
 - `src/__tests__/m13-audit-ln-1205/todo-format-browser.test.js` (Chromium, exact map in `fixtures/`, md5 checked):
