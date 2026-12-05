@@ -1488,3 +1488,5 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - cmp paie IDENTIQUE en staging (988ef557…) et en prod (f967c8e8…) ; smoke staging 0 erreur.
 - restent « aus » : notifications:kv et verlauf:kv (« aus » = la copie KV est coupée, l'état AVANCÉ ; propriétaire : « ca reste aus ») ; netz:testmodus_1201, planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt (propriétaire : « les 4 groupes doivent être éteints »).
 - netz:qe_saisie_1202 n'autorise qu'UNE écriture : la propriétaire clique une fois « Q-E anlegen » (Abläufe) ; M3 remet ensuite la clé à « aus » (runbook 20261202000100).
+
+- 2026-12-05T07:55:21Z · M3 · tagesbericht:datenschutz = aus en staging ET en prod. Ordre de la propriétaire dans la fenêtre M3 : « Ca tz l eteind ». cmp prod après : après afd5b1e51c : lignes 40 (Baustelle 40, Büro 0) · md5 f967c8e801d148708ddd17603f71d7be VERDICT : IDENTIQUE 
