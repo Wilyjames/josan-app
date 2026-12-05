@@ -252,3 +252,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - La garde admet, par fonction, deux états : les corps posés par 201960, OU les corps que l'inverse rend lui-même (le second passage est idempotent, mêmes octets). Tout autre corps (M12, 101300, inconnu) → 55000.
 - a16 ④ (« 201960⁻¹ rejouable ») reste tel quel ; aucune assertion n'est affaiblie.
 - Conditions (relues par K1) : contrôle global avant toute écriture (cas mélangé → 55000, 4 md5 inchangés) ; états admis propres à chaque fonction (corps d'une autre fonction → 55000) ; mutant « garde accepte tout » rouge ; md5 admis tirés des migrations sources, avec leur provenance en commentaire ; bancs UTC puis Berlin, puis fusion 8de73ed3ef et banc de composition 100930 × 101300.
+
+## 05.12 14:50Z — Zwilling « Mitarbeiter » étendu (demandes, échéances, à faire) : reporté
+- Décision de la propriétaire : pas maintenant, une autre fois. Aucune mission n'est donnée. K2 garde sa mission actuelle (Mein digitaler Zwilling dans l'app Mitarbeiter, option A, après le lot de R17), sans extension.
