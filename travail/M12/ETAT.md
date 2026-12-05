@@ -105,3 +105,9 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 ## 04.12 projekt-format3 (train 18)
 - V-C2-6 bfa75a419c : Machbarkeit à 2 graisses + banc des cartes.
 - V-C2-3 9319d64a3b : DokumentAnsicht passe aux icônes au trait, un seul geste plein ; lignes inchangées ; banc navigateur.
+
+## 05.12 00:25Z — lnb-projekte EN PROD (b00df8f9fd)
+- Migration 20261204400000 posée par M3 à 00:17Z, front à 00:20Z.
+- Prod relue par M3 : ln_manager a ansicht.projekte, aucun droit d écriture.
+- Correctif final @db1d9cd52d : Rückweg 27.10 (ENTSCHEIDE LNB-PJ) + liste vertretung.
+- projekt-format3 @b97d6436e7 part dans le train 18 (m3/train18-1204).
