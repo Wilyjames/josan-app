@@ -28,7 +28,7 @@ import path from "node:path";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const WURZEL = path.resolve(new URL("../..", import.meta.url).pathname);
-const MUSTER = [/tt\("\+ ([^"]+)"\)/g, /＋ ?\{tt\("([^"]+)"\)\}/g, /"＋ " \+ tt\("([^"]+)"\)/g, /\{I\.plus\}<span>\{tt\("([^"]+)"\)\}/g,
+const MUSTER = [/tt\("\+ ([^"]+)"\)/g, /＋ ?\{tt\("([^"]+)"\)\}/g, /"＋ " \+ tt\("([^"]+)"\)/g, /\{I\.plus\}<span>\{tt\("([^"]+)"\)\}/g, /\{ik\("plus"\)\}\{tt\("([^"]+)"\)\}/g /* 04.12 V-C2-3 : l icône au trait de DokumentAnsicht remplace « ＋ » */,
   /<b className="wm-kurz">＋ <\/b>\{tt\(([^)]+)\)\}/g, /className="wm-slot-ic">＋<\/span><span className="wm-slot-t">\{tt\("([^"]+)"\)\}/g];
 
 function gesten() {
