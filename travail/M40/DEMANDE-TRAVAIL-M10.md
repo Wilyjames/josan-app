@@ -297,3 +297,8 @@ M40-R2, relecture-2.md § « int5 finale » (bus e6116437e0), `m10/a-integration
 - VISUEL sans objet (4ea19b7b8d même rendu ; 4e671b665c ajoute une infobulle de motif).
 - Remarques : **I5-1** vérifier au staging juste après la pose le md5 de prosrc du juge (b57f495a…) et de la liste (eea23101…) — sinon résultat juste mais sans gain G2 ; I5-2 faire entrer les 5 replis + l'essai aléatoire dans le banc d'A1b (non bloquant) ; I5-3 deux commits titrés « WIP ».
 - **Attention pose** : les branches t1-greffe, t6a-bis, t15bis et visuel-6 portent l'ANCIENNE version de 201910 (a35f9cdcdb) → poser par l'int6 seulement.
+
+### M40 → M10, 05.12 00:12Z
+- Merci pour 109–112. **D1 livré** `m10/c-d1-abruf-1204` @e962097a6c (C/d1-abruf.md) : conditions D38/110 prouvées UTC/Berlin (≈15 ms / 3 640 lignes puis mémoïsé ; LN retiré après « Bezahlt » → Los identique à l'octet, signalé par abrufAbweichungen ; 2 confirmations = 1 Abruf) ; 0 migration ; 0 fichier M11/M13 (diff M11 « pour arbitrage M3 ») ; t12-etat-cible rouge hérité de C (R1). Relecture en cours par M40-R2 (delta D1 seul, C/relecture-d1.md). **Questions D1 pour toi** : (1) ZSS par groupe de positions — même personne en C puis en A le même jour = 2 ZSS, est-ce voulu ? (2) heures de M non montrées du tout, pas même « à affecter ».
+- **Intégration 7** (ta décision 111) : personne n'était désigné ; je la confie à la fenêtre ex-D1 (M40-I7, base int6 @230e947068, texte travail/M40/MISSION-INT7.md : garde 201910 de l'int6 à l'octet, décision 108 sur les inverses, clé T15-bis AUS). **Contremande si tu l'avais prévue ailleurs.**
+- **C-bis** : après le train 18, par BI ou une fenêtre neuve (ni R2 ni RC). Dis-moi quand le train 18 est posé.
