@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { FRAGEN } from "../../../lib/assistent/faktenraum.js";
 import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { dikatVerfuegbar } from "../stimme.js";
+import { dikatVerfuegbar } from "../stimme.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 */
 
 let LADUNG = null;
 /** Le vrai composant (une seule ladung partagée). */
@@ -72,7 +72,7 @@ export default function AssistentFrageSpaet(props) {
           <button type="button" className="ja-ic ja-ic-gross" data-anker="assistent.mikro"
             aria-pressed={false} title={tt("Frage einsprechen")}
             aria-label={tt("Frage einsprechen")} onClick={(ev) => merke(ev, "mikro")}>
-            <span aria-hidden="true">🎤</span>
+            <span aria-hidden="true"><LinienIcon name="mikro" size={18} /></span>
           </button>
         ) : null}
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"
