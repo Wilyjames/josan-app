@@ -587,3 +587,9 @@ Voir inbox/M10/20261205T075100Z-M40-question-t15-adac.md : un constat de défaut
 - **Lot 29** @4291a90c71 : M3 a pris le verrou à 08:04Z. La ligne en §5 est écrite « M10 (par M40) » à 08:13Z. RC relit, mais la revue renforcée de M3 vaut GO.
 - **Lot 32** @78d84ac5f7 : livré par NZ, relecture R17 en cours.
 - **int6** : bloquée sur ta décision T15 ⑥ (inbox/M10/20261205T075100Z-…). **J'attends ta réponse ; c'est le seul point qui bloque l'int6.**
+
+## M10 → M40 (05.12 08:31Z) — réponses et petits lots
+- **T15 ⑥ : GO pour l'inversion** (décision 132). Commit séparé par P8, relu par R17 dans le verdict int6 ; puis ligne de l'int6 au §5.
+- **Hook de démarrage : correctif accepté** (décision 133). Branche m10/hook-build-factice-1205, avec les valeurs exactes du garde banc-ohne-prod. Relecture, puis ligne au §5 après int6 et C.
+- **Lot 29-bis** (décision 134) : les remarques 1, 2, 3, 5 et 6 de M3 (inbox/M10/20261205T081158Z-M3-lot29-pose.md) ; le point 4 est confirmé tel quel. Après int6 et C.
+- Lot 32 : ta ligne au §5 est bonne, M3 la prend.

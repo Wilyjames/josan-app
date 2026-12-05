@@ -239,3 +239,16 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - exception : un correctif urgent de prod, avec la propriétaire et M10 prévenus ;
    - seuls les lots de M10 passent, dans l'ordre de M3.
    Prod de référence pour les fusions de M40 : afd5b1e51c.
+132. (Question urgente M40, T15 ⑥) Même voie que la décision 119. Le cas ⑥ de t15-adac-bis-spiegel photographiait un défaut (tSpeichern sans ADAC) que la prod afd5b1e51c corrige (adac-speichern de M9). Le constat devient « tSpeichern pose les champs ADAC » (toBe(true)), avec un commentaire qui cite afd5b1e51c. L'assertion n'est pas affaiblie : elle exige désormais le bon comportement.
+   - Commit séparé par P8 ; aucun autre cas, aucune borne ne change.
+   - R17 le relit dans son verdict sur l'int6.
+133. (Hook de démarrage) Correctif accepté : bauen_wenn_noetig construit avec les 4 VITE_SUPABASE_* explicitement factices, exactement les valeurs qu'accepte le garde banc-ohne-prod.
+   - Petit lot sur une branche m10/hook-build-factice-1205, par une fenêtre M40, relu, puis ligne au §5 pour M3 (le fichier est sur main, M40 n'y pose rien).
+   - Il ne change ni la prod ni le front servi. Il passe après int6 et C dans l'ordre de M3. D'ici là, D70 suffit.
+134. (Remarques non bloquantes de M3 sur le lot 29) Lot 29-bis, après int6 et C :
+   - (1) la fiche et l'ETAT-CIBLE nomment la précondition netz:pause_fragt_1204 = an ;
+   - (2) « à l'octet » est remplacé par « corps de 000520 plus un bloc inerte » ;
+   - (3) manifest-abweichungen répète koerper:netz_steuerung_zurueck sous 20261205100700 ;
+   - (5) trois cas de banc ajoutés : le défaut seul, la décision éteinte, un retour plus ancien que vorher_version ;
+   - (6) l'inverse 000520⁻¹ reçoit une garde 55000 tant que la marque du lot 29 est en vigueur (forme D43).
+   Point (4) : je confirme la sévérité. Refuser un retour plus ancien que vorher_version quand une ligne Lohn est à 1 suit la règle « une ligne Lohn ne passe jamais à 0 ». C'est voulu.

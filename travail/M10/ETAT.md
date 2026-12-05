@@ -1099,3 +1099,11 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 07:42Z — gel des poses des autres fenêtres
 - Ordre de la propriétaire → décision 131, transmise à M3 et à M40. Prod de référence : afd5b1e51c.
+
+## 05.12 08:31Z — point horaire
+- **Lot 29 EN PROD** (M3 08:06Z) : clé netz:zurueck_garde_1205 allumée, cmp IDENTIQUE. La migration seule part en base ; le front reste afd5b1e51c. Verrou LIBRE.
+- Clés : 5 des 13 allumées (07:49Z). datenschutz et qe_saisie ont ensuite été éteintes par M3, sur ordre de la propriétaire dans sa fenêtre. notifications:kv et verlauf:kv restent AUS, comme confirmé par la propriétaire chez M3. Le gel des autres fenêtres est APPLIQUÉ par M3.
+- **Lot 32** @0c3bbd76e0 : relu GO, ligne au §5 (M10 par M40), au tour de M3.
+- **Int6** : T15 ⑥ débloqué (décision 132) ; ensuite le verdict de R17 et la ligne au §5.
+- **B** @4a2d53c4ff : RC code GO, visuel GO avec remarques ; fusion de afd5b1e51c (P8), puis relecture.
+- **C** : P8 ; NZ : int7-bis. Décisions 133 (hook de build factice) et 134 (lot 29-bis).
