@@ -70,3 +70,5 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - 18:33Z M3 : 295e25ca43 reçu, il ira dans le train 18. V-C2-2 est clos pour M11 (M12 l a réglé). M3 transmet à M12 l en-tête du projet et Machbarkeit.
 
 - 19:48Z train 17 en prod (6e93260ea5). Branche projekt-format4 fusionnée sur 6e93260ea5 = 03cc8187a4 (diff vs prod : 2 fichiers). Bancs format + 3 bancs naguère rouges : 93/93 Berlin et UTC.
+
+- 05.12 00:40Z revue train 18 : les règles V-C2-6 sont bornées à .rf-qm-projekte. Branche m11/projekt-format5-1205 (depuis m3/train18-1204 ac78f02cbc), avec un banc de portée. Bancs : 94/94 en Berlin et en UTC.
