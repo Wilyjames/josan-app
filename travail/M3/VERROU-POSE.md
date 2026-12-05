@@ -18,3 +18,4 @@ PRIS M3 m3/train25-1205 9a974c34a3 2026-12-05T20:01:33Z (train25 : e2 8b21440612
 LIBRE 2026-12-05T20:18:46Z (après train25, front prod = 9a974c34a3, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200 + 112300)
 PRIS M3 m3/train26a-1205 f7dcc0fc8d 2026-12-05T20:41:34Z (train26a = int6 GO K1 : 17 migrations 200300…201990 + 101300 d'un seul tenant, edge netz-vorschlaege, puis front ; clés AUS à la pose)
 LIBRE 2026-12-05T21:39:27Z (après train26a = int6, front prod = f7dcc0fc8d ; base + … + 112300 + 200300…201990 (16) + 101300)
+PRIS M3 m3/train25b-1205 9d27783c78 2026-12-05T23:50:19Z (train25b = lot5 emoji + K2 + hotfix premium 51841ad9e0, front seul, aucune migration ; GO M11 balayage 1231, GO M13/K2 ; clés AUS à la pose)
