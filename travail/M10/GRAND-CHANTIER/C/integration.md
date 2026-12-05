@@ -459,3 +459,41 @@ Nouvelle liste ordonnée de C : **15 clés**. `projekte:nachtrag_teilbetrag_1204
    7. `ln:freigabe_buero_lnprojekt_1204` ; 8. `ln:nummer_kopf_1204` ;
    9. `projekte:budget_bestellt_referenz_1204` ; 10. `projekte:ln_menge_ab_null_1204` ; 11. `projekte:ln_zeile_korrigieren_1204` ; 12. `projekte:lv_summe_tracker_1204` ; 13. `projekte:rechnung_mehrere_ln_1204`.
 3. 14. `ln:versand_text_1204` et 15. `ln:versand_spur_1204`, après la porte visuelle et un GO de M3.
+
+## C sur le train25 + int6 posée (M40-P8, 05.12 ~21:40 – 06.12 23:06Z) — branche `p8/c-sur-train25-1205`, tête **b018cd7460**
+Demande de M3 (21:39Z) : l'int6 f7dcc0fc8d est POSÉE en prod (migrations 20:52Z, front 21:02Z). La branche C doit la contenir. Branche : 78df0b5901 → **b018cd7460**, en avance rapide. Merges seulement.
+
+### 1. Commits
+| commit | objet |
+|---|---|
+| dcc0af8ed9 | fusion de `m10/a-integration-6-1204` @f7dcc0fc8d (D67), qui contient déjà le train25 ; 7 conflits, tous des registres |
+| b018cd7460 | lauf4 réglé par ses générateurs (D61) : `TZ=Europe/Berlin node scripts/v10/lauf4/{liens.mjs, liens.mjs --plan, leser-anker-poser.mjs, kontrollen.mjs}` |
+
+### 2. Conflits (union D59, entrées de l'int6 recopiées telles quelles après leur prédécesseur)
+- ETAT-CIBLE.json : + 10 entrées de l'int6, soit 321, 0 doublon. ETAT-CIBLE.md : + 9 lignes. Vérifié : aucune clé de C ni de l'int6 ne manque. `zwilling:schritt_steuerung_1204` : une seule ligne (.json et .md).
+- manifest-abweichungen.json : `ausstehend` + les 17 migrations de l'int6.
+- vertretung NACH : + les 17 migrations de l'int6, union triée sans doublon, commentaires de l'int6 recopiés.
+- LAUF-4 (ANKER, LIENS, LIENS-PLAN) : côté int6, puis régénérés.
+
+### 3. Preuve 137
+- **(A)** f7dcc0fc8d (int6 posée, train25 compris) est ancêtre de la tête. Les bancs ont été refaits après.
+- **(B)** Delta 9a974c34a3 → f7dcc0fc8d (l'int6) croisé avec C : seuls les registres sont communs (§2). Aucun fichier de code commun. Aucune migration de l'int6 ne cite `ln_nummer_*` ni `ln_mail_*`. L'edge `ln-mail` et src/modules/projekte ne sont pas touchés. **Recouvrement vide côté code.** La relecture RC de la tête précédente (repository.js, LvLosePanel, TrackerAntrag) reste à faire.
+- **(C)** Inchangé : `ln_nummer_ziehen` (base 0bb10576…) et `ln_nummer_zuordnen` (base 5e49a5b0…).
+
+### 4. Bancs sur b018cd7460 (UTC PUIS Europe/Berlin, `--maxWorkers=1`, sous `flock`)
+| groupe | UTC | Berlin |
+|---|---|---|
+| projekte | 1335 + **9 rouges VOULUS** (identiques à la tête précédente, nom par nom) | idem |
+| x : bancs du delta de prod depuis e3873c04c0 (int6 comprise, 150 fichiers hors projekte et lauf4) + a16, g6, a16e, circuit C2, m13-ln-format, t12, vertretung, netz-echt-alles | 1526/1527 | 1526/1527 |
+| fuhrpark | 1595/1595 | 1595/1595 |
+| audit-* + design.* | 1306/1306 | 1306/1306 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction | 2402 verts, 5 sautés, 0 rouge |
+- Le rouge de x est le même dans les deux fuseaux : la mesure de temps de `zwilling-verteilung-1204` (int6, « gestes < 1 s », sous charge). **Seul, il passe 1/1 en UTC et en Berlin.** Aucune borne relevée.
+- `kontrollen.mjs --pruefen` : rc 0 (deux passes). Manifeste : **0 écart** (3178), en UTC et en Berlin.
+- Build factice (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles : 0, 0, 0, 0. dist/ supprimé.
+
+### 5. Pour la pose
+Inchangée : 20261204202010 → 202020 → 202030, puis l'edge `ln-mail`. Inverses : 202030⁻¹ → 202020⁻¹ → 202010⁻¹, chaque clé AUS d'abord. Rien de la prod n'est à fusionner : train25 et int6 sont contenus.
+
+### Clés à allumer après la pose
+La liste ordonnée des **15 clés** de C reste celle de la section précédente (« C sur le train25 »). `projekte:nachtrag_teilbetrag_1204` n'y figure plus : elle est couverte par B3 en prod. Toutes AUS ; je n'allume rien.
