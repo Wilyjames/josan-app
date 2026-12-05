@@ -16,7 +16,7 @@
 import { DEMO } from "../../lib/storage.js"; import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 import { fehlerAus, istFehler } from "./repository.js";
 import { kennungAus } from "./ablauf.js";
-import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul)
+import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER, DRAHT_T45_1204, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul) ; M10 (04.12) : + T2_SCHALTER (lot T2), + DRAHT_T45_* (lots T4b + T5)
 import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";   // M10 (04.12) lot G3 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
@@ -105,11 +105,12 @@ const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
  *  chaîne « plan:… », « state:… » d'un fichier lecteur pour une clé app_state (w2-datenschicht) — le groupe « plan »
  *  des faits D2 n'en est pas une. */
 const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
-  fuhrpark: { wartung_faellig: "Wartung fällig", versicherung_faellig: "Versicherung läuft ab", bussgeld: "Bußgeld", tuev_faellig: "HU/TÜV fällig", rueckgabe_mangel: "Rückgabe mit Mangel" },
+  fuhrpark: { wartung_faellig: "Wartung fällig", versicherung_faellig: "Versicherung läuft ab", bussgeld: "Bußgeld", tuev_faellig: "HU/TÜV fällig", rueckgabe_mangel: "Rückgabe mit Mangel", adac_faellig: "ADAC-Schutz läuft ab" },   // M10 T5a (04.12) : adac_faellig (le fait n'existe que clé AN)
   rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt" },
   verwaltung: { austritt: "Austritt" },
   projektierung: { geprueft: "Plan geprüft" },
   plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen" },
+  material: { miete_ende: "Mietmaterial: Rückgabe fällig", bestand_niedrig: "Mindestbestand unterschritten" },   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
 }).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
 /** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
 export function wennText(roh) {
@@ -188,8 +189,8 @@ export const GLOCKE_TEXT = Object.freeze(Object.fromEntries([
     unterkunft_vertrag_ablauf: "Unterkunft: Vertrag läuft ab", unterkunft_zahlung_ueberfaellig: "Unterkunft: Zahlung überfällig", unterkunft_zugewiesen: "Unterkunft zugewiesen" }),
 ]));
 /** La nature de l'objet d'un fait D2, par groupe (« <groupe>:<fait> »). */
-const EREIGNIS_OBJEKT = Object.freeze({ fuhrpark: "Fahrzeug", rechnung: "Rechnung", verwaltung: "Austritt", projektierung: "Projektierung", plan: "Baustelle", antrag: "Antrag" });
-const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll" });
+const EREIGNIS_OBJEKT = Object.freeze({ fuhrpark: "Fahrzeug", rechnung: "Rechnung", verwaltung: "Austritt", projektierung: "Projektierung", plan: "Baustelle", antrag: "Antrag", material: "Material" });   // M10 (04.12) : + material
+const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll", "material:miete_ende": "Mietmaterial", "material:bestand_niedrig": "Artikel" });   // M10 (04.12) : + les deux faits material
 const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 /** Une période du calendrier (netzLauf.js `kalenderFaellig` : « 2026-W49 », « 2026-12 », « 2026-Q4 », « 2026-H2 », « 2026 ») en mots. */
 export function kalenderZeitraum(objekt) {
@@ -231,7 +232,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   const q = txt(v && v.quelle); const sorte = q.split(":")[0];
   const typ = faktTyp(v);
   const objekt = objektVon(v);
-  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objekt) : null;
+  const tuev = sorte === "ereignis" && typ === "fuhrpark:tuev_faellig" ? tuevText(objekt) : sorte === "ereignis" ? fristText(typ, objekt) : null;   // M10 (04.12) : ADAC et Miete lisent aussi leur jour (hier : TÜV seul)
   const gl = sorte === "glocke" ? GLOCKE_TEXT[typ] || null : null;
   let ereignis; let art;
   if (sorte === "kalender") { ereignis = KALENDER_TEXT[typ] || lesbar(typ); art = kalenderZeitraum(objekt) || "Zeitraum"; }
@@ -244,7 +245,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else { ereignis = lesbar(typ); art = "Vorgang"; }
   const woche = sorte === "glocke" ? wochenText(objekt) : "";
   const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
-  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined);   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul)
+  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id));   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
   return Object.freeze({ titel, anlass: woche ? `${art}, ${woche}` : art, anlassRoh: txt(v && v.anlass), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
@@ -504,4 +505,33 @@ const DRAHT_QE = new Map(DRAHT_QE_1202.map((d) => [d.id, d]));
 /** Vrai seulement si la carte dit « an » pour `netz:draht_qe_1202` ; toute erreur = AUS. */
 export function netzDrahtQeAn() {
   try { return schalterAn(DRAHT_QE_SCHALTER) === true; } catch { return false; }
+}
+
+// M10 (04.12) lot T2 — la clé `netz:kette_start_d2_1204` (absente = AUS), la même que celle du serveur (20261204200210) :
+// AN, « Was wäre » propose aussi le départ d'une Kette aufnahme / erneuerung_nachweis (S12, S17). AUS : la liste d'hier.
+/** Vrai seulement si la carte dit « an » pour `netz:kette_start_d2_1204` ; toute erreur = AUS. */
+export function netzKetteStartAn() {
+  try { return schalterAn(T2_SCHALTER.ketteStart) === true; } catch { return false; }
+}
+
+// ------------------------------------------------------------
+//  M10 lots T4b + T5 (04.12) · LES LIENS S100–S102 (hier : aucun), chacun sous SA clé serveur, lue ici par `schalterAn`
+//  (la même carte read_from que le serveur). AUS : catalogue, écran « Verbindungen » et textes d'hier, octet pour octet.
+// ------------------------------------------------------------
+const DRAHT_T45 = new Map(DRAHT_T45_1204.map((d) => [d.id, d]));
+/** { <clé>: true|false } pour les trois clés des liens S100–S102 ; toute erreur = AUS. */
+export function netzT45Schalter() {
+  return Object.fromEntries(Object.values(DRAHT_T45_SCHALTER).map((k) => { try { return [k, schalterAn(k) === true]; } catch { return [k, false]; } }));
+}
+function drahtT45(id) {
+  if (!DRAHT_T45.has(id)) return undefined;
+  return netzT45Schalter()[DRAHT_T45_SCHALTER[id]] === true ? DRAHT_T45.get(id) : undefined;
+}
+/** ADAC (fuhrpark:adac_faellig) et Miete (material:miete_ende), objet « <id>.<AAAAMMJJ> » : le jour tiré de l'objet, comme
+ *  tuevText (l'id d'app SEULEMENT, jamais une plaque, un nom ou un montant). Autre fait ou autre forme : null. */
+export function fristText(typ, objekt) {
+  const art = typ === "fuhrpark:adac_faellig" ? ["Fahrzeug", "ADAC-Schutz endet am"] : typ === "material:miete_ende" ? ["Mietmaterial", "Rückgabe an den Vermieter geplant am"] : null;
+  if (!art) return null;
+  const m = /^([A-Za-z0-9_.-]{1,71})\.(\d{4})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.exec(txt(objekt));
+  return m ? Object.freeze({ anlass: `${art[0]} ${m[1]}`, ereignis: `${art[1]} ${m[4]}.${m[3]}.${m[2]}` }) : null;
 }

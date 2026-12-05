@@ -1664,6 +1664,15 @@ async function maUuidFinden(maId) {
   } catch { return null; }
 }
 
+/** M9 · 05.12 (défaut ADAC) : la ligne `fahrzeuge` recevait tout SAUF l'ADAC (case, n°, gültig bis).
+ *  Même lecture que le miroir serveur kvs_fuhrpark_fahrzeuge (20261105010100) : booléen strict,
+ *  numéro vide = null, date AAAA-MM-JJ (les 10 premiers caractères) ou null. */
+export const adacSpalten = (f) => ({
+  adac: f.adac === true,
+  adac_nummer: (f.adacNummer == null ? "" : String(f.adacNummer).trim()) || null,
+  adac_bis: /^\d{4}-\d{2}-\d{2}/.test(String(f.adacBis || "")) ? String(f.adacBis).slice(0, 10) : null,
+});
+
 async function tSpeichern(f) {
   const supabase = await sb();
   // 42 FZ-13 (T44) : la colonne ne suivait AUCUNE attribution quand le double
@@ -1681,6 +1690,7 @@ async function tSpeichern(f) {
     tuev_bis: f.tuevBis,
     status: f.status,
     notiz: f.notiz,
+    ...adacSpalten(f),
   }, { onConflict: "source_key" });
   if (error) throw new Error("fahrzeuge upsert: " + error.message);
 }

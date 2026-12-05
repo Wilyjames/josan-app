@@ -1,0 +1,60 @@
+{
+  "basis": "05c911c11",
+  "schluessel": "zwilling:was_waere_komplett_1204",
+  "ssr": {
+    "md5": {
+      "leitung_cockpit": "2c899c8e48170371d752e4926eb78906",
+      "leitung_tab": "ce30fd8c889fbac96ba44f64c3fa0aae",
+      "rein": "61e72fe70a766448cfb5aeed7cbd28b9"
+    },
+    "laenge": {
+      "leitung_cockpit": 23386,
+      "leitung_tab": 11697,
+      "rein": 542634
+    }
+  },
+  "klick": {
+    "md5": {
+      "zu": "3aafd4bbc43010fb8830fd3169474067",
+      "voll_ausfall_offen": "70a8884f0e6261f1672f80313d66991d",
+      "voll_ausfall_ergebnis": "ecc2fa0e36515e62bba019e23bde94fc",
+      "voll_ereignis_offen": "21a744f639b2390d07c92956e020d7b7",
+      "voll_ereignis_ergebnis": "75f729399c3b1e63f482116d66891db4",
+      "voll_mehr_offen": "97370f828c77204ce39ecd8b60213382",
+      "voll_mehr_ergebnis": "0503604707d59a7533b506ecfd1fa688",
+      "leer_ausfall_offen": "70a8884f0e6261f1672f80313d66991d",
+      "leer_ausfall_ergebnis": "1e9a3ccef48f20eebfe48af58c8a00ac",
+      "leer_ereignis_offen": "21a744f639b2390d07c92956e020d7b7",
+      "leer_ereignis_ergebnis": "75f729399c3b1e63f482116d66891db4",
+      "leer_mehr_offen": "97370f828c77204ce39ecd8b60213382",
+      "leer_mehr_ergebnis": "0503604707d59a7533b506ecfd1fa688",
+      "blind_ausfall_offen": "70a8884f0e6261f1672f80313d66991d",
+      "blind_ausfall_ergebnis": "a89a0d94c394f0df1b54ecc8d8e24fe5",
+      "blind_ereignis_offen": "21a744f639b2390d07c92956e020d7b7",
+      "blind_ereignis_ergebnis": "75f729399c3b1e63f482116d66891db4",
+      "blind_mehr_offen": "97370f828c77204ce39ecd8b60213382",
+      "blind_mehr_ergebnis": "872a3fcaa2bfad771ef316c07d80404a"
+    },
+    "laenge": {
+      "zu": 5422,
+      "voll_ausfall_offen": 12881,
+      "voll_ausfall_ergebnis": 19077,
+      "voll_ereignis_offen": 11798,
+      "voll_ereignis_ergebnis": 17640,
+      "voll_mehr_offen": 11770,
+      "voll_mehr_ergebnis": 16196,
+      "leer_ausfall_offen": 12881,
+      "leer_ausfall_ergebnis": 18925,
+      "leer_ereignis_offen": 11798,
+      "leer_ereignis_ergebnis": 17640,
+      "leer_mehr_offen": 11770,
+      "leer_mehr_ergebnis": 16196,
+      "blind_ausfall_offen": 12881,
+      "blind_ausfall_ergebnis": 18061,
+      "blind_ereignis_offen": 11798,
+      "blind_ereignis_ergebnis": 17640,
+      "blind_mehr_offen": 11770,
+      "blind_mehr_ergebnis": 16860
+    }
+  }
+}

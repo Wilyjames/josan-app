@@ -323,5 +323,87 @@
       "funktion_id": "ln_ausgang",
       "aufgabe": "Rechnung der Baustelle im Plan bestätigen (RE-Haken)"
     }
+  ],
+  "starter": [
+    {
+      "quelle": "glocke:antrag_neu",
+      "art": "urlaub",
+      "draht": "S08",
+      "ablauf": "urlaub_antrag",
+      "wirkung": "startet",
+      "schalter": "netz:antrag_art_1204",
+      "migration": "20261204200200",
+      "schutz": "paie"
+    },
+    {
+      "quelle": "glocke:antrag_neu",
+      "art": "krank",
+      "draht": "S05",
+      "ablauf": "abwesenheit_ersatz",
+      "wirkung": "startet",
+      "schalter": "netz:antrag_art_1204",
+      "migration": "20261204200200",
+      "schutz": "paie"
+    },
+    {
+      "quelle": "glocke:antrag_neu",
+      "art": "vorschuss",
+      "draht": "S09",
+      "ablauf": "vorschuss",
+      "wirkung": "startet",
+      "schalter": "netz:antrag_art_1204",
+      "migration": "20261204200200",
+      "schutz": "geld"
+    },
+    {
+      "quelle": "glocke:antrag_neu",
+      "art": "gespraech",
+      "draht": "S10",
+      "ablauf": "mitarbeitergespraech",
+      "wirkung": "startet",
+      "schalter": "netz:antrag_art_1204",
+      "migration": "20261204200200",
+      "schutz": "person"
+    },
+    {
+      "quelle": "glocke:urlaub_storniert",
+      "art": null,
+      "draht": "B05",
+      "ablauf": "urlaub_antrag",
+      "wirkung": "beendet",
+      "schalter": "netz:urlaub_storno_ende_1204",
+      "migration": null,
+      "schutz": "paie"
+    },
+    {
+      "quelle": "kette:aufnahme",
+      "art": null,
+      "draht": "S12",
+      "ablauf": "neueinstellung",
+      "wirkung": "startet",
+      "schalter": "netz:kette_start_d2_1204",
+      "migration": "20261204200210",
+      "schutz": "person"
+    },
+    {
+      "quelle": "kette:erneuerung_nachweis",
+      "art": null,
+      "draht": "S17",
+      "ablauf": "nachweis_ablauf",
+      "wirkung": "startet",
+      "schalter": "netz:kette_start_d2_1204",
+      "migration": "20261204200210",
+      "schutz": null
+    },
+    {
+      "quelle": "regel:tausch_offen",
+      "art": null,
+      "draht": "S02",
+      "ablauf": "schicht_tausch",
+      "wirkung": "startet",
+      "schalter": "netz:regel_server_1204",
+      "migration": "20261204200220",
+      "schutz": null
+    }
   ]
 }

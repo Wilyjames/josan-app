@@ -19,12 +19,13 @@
 // aucun appel du navigateur. Env injectés par la plateforme : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Aucun secret
 // dans le dépôt. Journal : des nombres seulement — jamais un type d'objet, un id, un nom.
 // GROUPES D2 : tagesbericht_netz_ereignisse_<groupe>() pour chaque groupe de NETZ_EREIGNIS_GRUPPEN (netzLauf.js) ;
-// une fonction absente (groupe pas encore posé) ou éteinte (clé AUS) est ignorée.
+// une fonction absente (groupe pas encore posé) ou éteinte (clé AUS) est ignorée. M10 (04.12) : + « material » quand
+// material:miete_ende_server_1204 ou material:bestand_niedrig_server_1204 est AN (netzEreignisGruppen).
 // PAIE : aucun lien (la LAGE ne contient aucune table de paie ; un lien de paie a stufe 0 et ne produit rien).
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { netzLauf, ereignisseSammeln, LAUF_VERSION, NETZ_EREIGNIS_GRUPPEN } from "../../../src/lib/zwilling/netzLauf.js";
-import { drahtKatalog, DRAHT_QE_SCHALTER } from "../../../src/lib/zwilling/drahtVorschlaege.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE)
+import { netzLauf, ereignisseSammeln, LAUF_VERSION, NETZ_EREIGNIS_GRUPPEN, t2Gruppen, antragIdsAus, antragArtAnwenden, t2FaktenAufteilen, netzEreignisGruppen, NETZ_EREIGNIS_GRUPPE_MATERIAL } from "../../../src/lib/zwilling/netzLauf.js";   // M10 (04.12) lot T2 : + t2Gruppen, antragIdsAus, antragArtAnwenden, t2FaktenAufteilen (hier : —) ; lots T4b + T5 : le groupe material derrière ses clés (hier : NETZ_EREIGNIS_GRUPPEN seul)
+import { drahtKatalog, DRAHT_QE_SCHALTER, t2Schalter, DRAHT_T45_SCHALTER } from "../../../src/lib/zwilling/drahtVorschlaege.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE) ; M10 (04.12) lot T2 : + t2Schalter ; lots T4b + T5 : S100–S102 derrière leurs clés serveur
 import KERN from "../../../src/lib/zwilling/netzKern.gen.json" with { type: "json" };
 
 /** G3 (M3 t25p) : comparaison en temps constant (toute la longueur est parcourue, quelle que soit la 1re différence). */
@@ -54,11 +55,43 @@ Deno.serve(async (req: Request) => {
       const { data, error } = await sb.rpc(`tagesbericht_netz_ereignisse_${gruppe}`);
       antworten.push({ gruppe, data, error: error ? true : false });
     }
-    const gesammelt = ereignisseSammeln(antworten);
     // M9 (02.12) : la clé netz:draht_qe_1202 lue dans la carte read_from (même contrat que schalterAn : seul « an » allume) ;
     // illisible ou absente = AUS = le catalogue d'hier (hier : vorschlaege: DRAHT_VORSCHLAEGE)
-    const qeAn = await qeSchalterLesen(sb);
-    const r = netzLauf({ lage: { ...lage, ereignisse: gesammelt.ereignisse }, register: KERN.register, vorschlaege: drahtKatalog(qeAn) });
+    // M10 (04.12) lot T2 : la MÊME lecture de la carte donne aussi les quatre clés du lot (hier : qeSchalterLesen, qe seul)
+    // M10 (04.12) lots T4b + T5 : la MÊME lecture (une seule) porte les clés des liens S100–S102 ; une clé material AN ajoute le
+    // groupe material APRÈS ceux d'hier (clés AUS : mêmes appels, même ordre, même catalogue qu'hier)
+    // M10-A1 (04.12) intégration 4 : les deux lots composés — UNE lecture de la carte, d'abord le groupe material (T4b + T5,
+    // dans `antworten`, avant ereignisseSammeln), puis la sorte des demandes et les groupes du lot T2 (dans lageT2).
+    const karte = await karteLesen(sb);
+    const qeAn = karte[DRAHT_QE_SCHALTER] === "an";
+    const t2 = t2Schalter(karte);
+    const t45 = Object.fromEntries(Object.values(DRAHT_T45_SCHALTER).map((k) => [k, karte[k] === "an"]));
+    const gruppen = netzEreignisGruppen(t45[DRAHT_T45_SCHALTER.S101] === true || t45[DRAHT_T45_SCHALTER.S102] === true);
+    for (const gruppe of gruppen.filter((g) => g === NETZ_EREIGNIS_GRUPPE_MATERIAL)) {
+      const { data, error } = await sb.rpc(`tagesbericht_netz_ereignisse_${gruppe}`);
+      antworten.push({ gruppe, data, error: error ? true : false });
+    }
+    const gesammelt = ereignisseSammeln(antworten, gruppen);
+    const lageT2: Record<string, unknown> = { ...lage, ereignisse: gesammelt.ereignisse };
+    // M10 (04.12) lot T2 — netz:antrag_art_1204 : la SORTE des demandes citées par les Glocken antrag_neu (jamais le contenu) ;
+    // non lue (erreur) = les Glocken d'hier (aucune sorte devinée) (hier : —)
+    if (t2.antragArt) {
+      const ids = antragIdsAus((lage as { glocken?: unknown[] }).glocken);
+      let arten: unknown = {};
+      if (ids.length) { const { data, error } = await sb.rpc("tagesbericht_netz_antrag_arten", { p_ids: ids }); arten = error ? null : data; }
+      lageT2.glocken = antragArtAnwenden((lage as { glocken?: unknown[] }).glocken, arten);
+    }
+    // M10 (04.12) lot T2 — netz:kette_start_d2_1204, netz:regel_server_1204 : les groupes du lot, lus seulement sous leur clé (hier : —)
+    const gruppenT2 = t2Gruppen(t2);
+    if (gruppenT2.length) {
+      const antwortenT2 = [];
+      for (const gruppe of gruppenT2) {
+        const { data, error } = await sb.rpc(`tagesbericht_netz_ereignisse_${gruppe}`);
+        antwortenT2.push({ gruppe, data, error: error ? true : false });
+      }
+      Object.assign(lageT2, t2FaktenAufteilen(ereignisseSammeln(antwortenT2, gruppenT2).ereignisse, t2));
+    }
+    const r = netzLauf({ lage: lageT2, register: KERN.register, vorschlaege: drahtKatalog(qeAn, t2, t45), t2 });   // M10 (04.12) lot T2 (hier : lage { ...lage, ereignisse }, drahtKatalog(qeAn)) ; lots T4b + T5 : + t45 ; M10-A1 : les deux
     const { data: geschrieben, error: e2 } = await sb.rpc("tagesbericht_netz_vorschlaege_schreiben",
       { p_zeilen: r.zeilen, p_bis: bis, p_zaehler: r.zaehler });
     if (e2) throw e2;
@@ -71,11 +104,12 @@ Deno.serve(async (req: Request) => {
 });
 
 // M9 (02.12) : la carte read_from lue au moment du passage (comme ks-schaetz-waechter) ; toute erreur = AUS (hier : aucune lecture).
-async function qeSchalterLesen(sb: ReturnType<typeof createClient>): Promise<boolean> {
+// M10 (04.12) lots T2 et T4b + T5 : rend la CARTE (une seule lecture, la même requête qu'hier) ; toute erreur = {} = toutes les clés AUS (hier : qeSchalterLesen → booléen QE).
+async function karteLesen(sb: ReturnType<typeof createClient>): Promise<Record<string, unknown>> {
   try {
     const { data, error } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
-    if (error || !data) return false;
+    if (error || !data) return {};
     const karte = (data as { value?: Record<string, unknown> }).value;
-    return !!karte && typeof karte === "object" && karte[DRAHT_QE_SCHALTER] === "an";
-  } catch { return false; }
+    return !!karte && typeof karte === "object" && !Array.isArray(karte) ? karte : {};
+  } catch { return {}; }
 }

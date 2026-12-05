@@ -12,17 +12,20 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
 
 /** Ce qu'un brouillon peut changer. frist : jours ouvrés (entier 0…365) d'une étape ; traeger : funktion_id d'une étape ;
- *  stufe : niveau 0…3 d'un Ablauf / d'une étape / d'un signal ; eskalation : paliers (liste ordonnée de PALIER_NAMEN) ;
+ *  stufe : niveau 0…3 d'un Ablauf / d'une étape / d'un signal ; eskalation : paliers (liste ordonnée de PALIER_NAMEN ; lot G2 : ou de { palier, nach_werktagen }) ;
  *  signal_schwelle : seuil d'un signal (entier ≥ 0). */
 export const ENTWURF_ARTEN = Object.freeze(["frist", "traeger", "stufe", "eskalation", "signal_schwelle"]);
 /** D'où vient le brouillon. */
 export const ENTWURF_QUELLEN = Object.freeze(["lernen", "entlastung", "hand"]);
 
+/** lot G2 (M10 04.12) : un palier d'une chaîne réelle { palier, nach_werktagen } (la forme fine est jugée au serveur). */
+const stufeOk = (p) => istObj(p) && typeof p.palier === "string" && txt(p.palier).length > 0 && Number.isInteger(p.nach_werktagen) && p.nach_werktagen >= 1 && p.nach_werktagen <= 60;
 function wertOk(art, wert) {
   if (art === "frist") return Number.isInteger(wert) && wert >= 0 && wert <= 365;
   if (art === "traeger") return typeof wert === "string" && txt(wert).length > 0 && txt(wert).length <= 120;
   if (art === "stufe") return Number.isInteger(wert) && wert >= 0 && wert <= 3;
-  if (art === "eskalation") return Array.isArray(wert) && wert.length > 0 && wert.length <= 4 && wert.every((p) => typeof p === "string" && txt(p).length > 0);
+  if (art === "eskalation") return Array.isArray(wert) && wert.length > 0 && wert.length <= 4 && (wert.every((p) => typeof p === "string" && txt(p).length > 0)
+    || wert.every(stufeOk));   // lot G2 (M10 04.12) : ou des paliers avec jours { palier, nach_werktagen } (clé zwilling:eskalation_1204)
   if (art === "signal_schwelle") return Number.isInteger(wert) && wert >= 0 && wert <= 100000;
   return false;
 }
@@ -35,7 +38,7 @@ export function entwurfNeu({ art, ablaufId = null, nr = null, signal = null, wer
   if (!a && !s) return null;
   if (nr !== null && !Number.isInteger(nr)) return null;
   const b = istObj(beleg) ? Object.freeze(Object.fromEntries(Object.entries(beleg).filter(([, v]) => v === null || typeof v === "number" || typeof v === "string" || typeof v === "boolean"))) : null;
-  return Object.freeze({ art, ablaufId: a, nr, signal: s, wert: Array.isArray(wert) ? Object.freeze([...wert]) : wert, quelle, beleg: b, alt: alt === undefined ? null : alt });
+  return Object.freeze({ art, ablaufId: a, nr, signal: s, wert: Array.isArray(wert) ? Object.freeze(wert.map((p) => (istObj(p) ? Object.freeze({ palier: txt(p.palier), nach_werktagen: p.nach_werktagen }) : p))) : wert, quelle, beleg: b, alt: alt === undefined ? null : alt });
 }
 
 /** La clé d'un brouillon (même élément, même art). */

@@ -104,7 +104,7 @@ let db; let base; let H; let B;
 const aus = {};
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG, "20261202000530_netz_echt_alles_woerter.sql"] });   // M9 (02.12) 000530 : la base reste l'arbre SANS 000520 ni ce qui en dépend (hier : sans 000520 seule)
+  base = await weltAufbauen({ ohne: [MIG, "20261202000530_netz_echt_alles_woerter.sql", "20261204200000_netz_geld_stufe1.sql", "20261204200010_netz_zwilling_verlauf_g2_t0.sql"] });   // M10-A1 (04.12) intégration 4 : 20261204200010 dépend de 200000 (elle refuse 55000 sans elle) — la base est aussi sans elle (ajout à la liste, aucune assertion touchée)     // M9 (02.12) 000530 : la base reste l'arbre SANS 000520 ni ce qui en dépend (hier : sans 000520 seule)   // M10 (04.12) lot T0 : 20261204200000 repose netz_motor_stufe (corps de 000520 + lignes « -- lot T0 ») — elle dépend de 000520, la base est aussi sans elle (hier : —)
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   // ① AUS, avant la décision du 02.12 : tout ce qui se lit, des deux côtés
