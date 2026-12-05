@@ -113,3 +113,40 @@ Banc `integration-7-kette-pglite` :
 - **④ à rebours** : toujours égal au monde SANS les 7 migrations, et le re-aller redonne la chaîne à l'octet.
 
 Les bancs m10-t15bis/* (aller-retours du lot, joués à rebours) restent verts : **66/66 en UTC et 66/66 en Berlin** (8 fichiers). Manifeste : **0 écart**.
+
+## int7-bis (M40-I7B)
+Branche `m10/a-integration-7-1204` **@fadccde487** (de 5b9e71d74f). Base int6 **@155f393566** (base prod 92fc1205c6 ; la tête int6 finale —
+merge afd5b1e51c + T15 ⑥ — donnera un dernier merge, petit). Auteur M40-I7B ; merges seulement ; rien n'est posé. MISSION-I7B.md, décision 121, D56.
+
+### Commits
+| commit | étape | conflits et choix |
+|---|---|---|
+| 3f8f297f2f | ① garde de 202100⁻¹ (R1 de R17, décisions 108/120, D43) : 55000 tant que `netz_plan_server_fakten` porte « -- lot T15-bis (S57/S90/S70/S80, 2021x0) » ; banc ⑤ 4e cas | — |
+| c10886a256 | ② refusion : merge de l'int6 @155f393566 | **1 conflit** : `vertretung-pglite` NACH → union triée sans doublon (179 int7, 173 int6 → 180 ; l'int6 n'apporte que 20261204400000), commentaires des deux côtés. `roles.js`, `styles.js` = int6 = prod 92fc1205c6, entrés sans conflit |
+| 1c22146b9b | ③ `a16c-ordre-de-pose` : monde B = `ohne [...INT6, ...INT7]`, puis INT6, puis INT7 (écrit en tête du banc) | — |
+| fadccde487 | ③ (suite) `g6-inverse-gardes` (décision 120) : POSE = int5, int6, **int7** | même cause, vue au rejeu (non listée par R17) |
+
+### ① 202100⁻¹
+Rouge sur 5b9e71d74f (l'inverse passe « ok » et efface ; ④ tombe en cascade), vert après. ④ : à rebours = monde SANS, re-aller à l'octet.
+
+### ③ les deux bancs de l'int6 qui jouaient l'int7 dans un monde « sans int6 »
+- `a16c-ordre-de-pose` : sans ③, `202210 : 20261204200700 (T6a) doit être posée avant` ; avec, 3/3 UTC et Berlin.
+- `g6-inverse-gardes` : même refus au montage du monde SANS (fichier entier rouge) ; avec INT7 dans POSE (② retour : les 7 de l'int7 d'abord ;
+  ③ re-aller : à la fin), 4/4 UTC et Berlin. Ajouts de listes seulement, aucune assertion retirée, aucune borne relevée.
+
+### Bancs (`--maxWorkers=1`, flock), UTC ET Berlin, sur fadccde487 — 33 fichiers
+integration-7-kette (chaîne int7 : aller, retour, re-aller ; gardes D43 + 202100⁻¹), m10-t15bis/* (7), m10-t6abis/* (2), t6abis-aus,
+signal-einmal-kanaele (lib et AUS), a16c-inverse-gardes (décision 108), g6-inverse-gardes (décision 120), a16c-ordre-de-pose,
+a16c-ausfuehren-marken, a1-t45-inverse-garde, a16-signal-regler-waechter, a16-kette-fusion-t2, a16-verantwortung-motor,
+zwilling-katalog (pglite, an, aus), ketten-500 (4), push-kette-uhr, r10-journal-kette, k3-dokument-kette-archiv, vertretung, t12-etat-cible.
+- **UTC : 286/287 ; Berlin : 286/287.** Le seul rouge : `m10-t6abis/t6abis-material-lage-pglite` ③ — **hérité** : rouge aussi sur 3f8f297f2f
+  (avant la refusion) ; absent de l'int6 (pas de prod nue où le jouer). Cause : le banc ancre ses mouvements sur le **04.12 07:00** (`tag(-10)`,
+  « 10 jours dehors ») alors que le serveur compte depuis l'heure réelle : le 05.12, il lit 11. Banc dépendant de l'horloge, du lot T6a-bis ;
+  non touché ici — **à corriger par son auteur** (ancrer sur la date du jour), signalé à M40.
+- Manifeste `db-manifest vergleich` : **0 écart ×2** (3239 acceptés).
+- Build (D70 : les 4 VITE_SUPABASE_* factices, URL/KEY génériques retirées) : **140 assets**, MAX_ASSETS 140 ; **0 fichier de dist/ avec une valeur réelle**, distPruefen 0 ; rien de dist/ commité.
+- eslint (fichiers touchés) : 0.
+- Note : un premier lancement des 33 avait une liste vide (fichier écrit hors du scratchpad) et jouait toute la suite : arrêté (TaskStop), aucun résultat retenu, relancé.
+
+### Pour la suite
+Dernier merge quand la tête int6 finale existe (afd5b1e51c + T15 ⑥). Relecture du delta : R17 (décision 121).
