@@ -1563,3 +1563,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Clé fuhrpark:glocke_lot3_1205 = an (staging 14:29:50Z, prod 14:29:51Z) ; carte prod 1375, 7c56e35a87c0 ; cmp staging 988ef557… et prod f967c8e8… IDENTIQUE après la clé ; err24 0.
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front 8de73ed3ef ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200
+
+## TRAIN24 posé : m3/train24-1205 @4673c252db = Mein digitaler Zwilling 8425b97434 (GO M11 + droits M3) + fusion M9/prod c42d1bb9e2 (GO RC ; fusion M40-RV) + fichiers du lot Admin 9544f12474 (102200 déjà en prod, non rejouée) ; fusions M3 relues par M11 (GO) ; base 8de73ed3ef ; migration 112300 puis front
+- Bancs M3 : 269 fichiers en UTC puis Berlin. Berlin 269/269. UTC 268/269 : 1 rouge de chronométrage (netz-eskalation-deckel ⑤, mesuré sous charge), vert seul (12/12). Bancs de composition M11 : 243/243 en UTC puis en Berlin. kontrollen rc=0 ; manifeste 0 écart.
+- Preuve C : avant la pose, tagesbericht_mein_zwilling_lesen absente en staging ET en prod ; dernière migration des deux mondes = 20261205102200 ; clés zwilling:mein_zwilling_1205 et netz:audit_bild_1205 absentes.
+- cmp avant la migration (8de73ed3ef) : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE.
+- Migration (pose-sure.sh) : staging 16:32:18Z, prod 16:33:33Z ; corps 8dd69ee752d4053666818e1fb97d08dd dans les deux mondes ; cmp IDENTIQUE en staging puis en prod.
+- Front staging 16:36:55Z → 16:37:37Z, cmp IDENTIQUE avant et après, smoke 0 pageerror. Prod 16:41:09Z → 16:41:52Z, bundle index-BJrhggjP.js, carte INCHANGÉE (1375, 7c56e35a87c0), cmp IDENTIQUE avant et après, err24 +5 min 0.
+- Clés zwilling:mein_zwilling_1205 = an et netz:audit_bild_1205 = an (staging 16:46:22Z, prod 16:46:23Z) ; carte prod 1377, e4dcc23de24f ; cmp staging 988ef557… et prod f967c8e8… IDENTIQUE après les clés ; err24 0.
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front 4673c252db ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200 + 112300
