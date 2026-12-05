@@ -1387,3 +1387,17 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - staging : cmp IDENTIQUE, smoke 0 erreur.
 - prod : deploy 20:28:08Z → 20:29:02Z ; cmp IDENTIQUE (9686091ea6 et 6e93260ea5) ; carte INCHANGÉE ; 0 erreur.
 - prod = 24e94a47d2
+
+## 2026-12-05T00:24:29Z · M3 · lnb VOIT Projekte, posé en PROD : m3/lnb-1204 @b00df8f9fd (prod 24e94a47d2 + M12 db1d9cd52d)
+- décision de la propriétaire (« oui c est neccessaire »). Voir seulement : aucun droit d'écriture.
+- migration 20261204400000_lnb_ansicht_projekte : additive et idempotente.
+  - staging 00:10:48Z ; prod 00:17:07Z (minute %15 = 2).
+  - relu en prod : ln_manager a ansicht.projekte et projekte.select ; « lnb » est dans le standard du catalogue ; aucun droit insert/update/delete/schreiben sur projekte ou nachtrag.
+- code : roles.js (lnb + « projekte » après « ln ») ; garde-fous mis à jour pour lnb seulement, décision citée ; journal du Rückweg 27.10 (LNB-PJ) ; liste des migrations de vertretung.
+- bancs :
+  - UTC : 1347 fichiers sur la première version, 4 rouges venus du lot, corrigés par db1d9cd52d ; puis 279 fichiers (droits + migrations) : 278 verts, 1 sauté.
+  - Berlin : 1613 fichiers, 1608 verts et 5 sautés, 0 rouge.
+- front :
+  - staging : cmp IDENTIQUE, smoke 0 erreur ;
+  - prod : deploy 00:19:15Z → 00:20:11Z, cmp IDENTIQUE (9686091ea6 et 24e94a47d2), carte INCHANGÉE, 0 erreur.
+- prod = b00df8f9fd

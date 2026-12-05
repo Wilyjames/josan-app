@@ -1,1 +1,1 @@
-PRIS M3 m3/lnb-1204 b00df8f9fd 2026-12-05T00:10:38Z
+LIBRE 2026-12-05T00:24:29Z (après lnb-projekte, prod = b00df8f9fd)
