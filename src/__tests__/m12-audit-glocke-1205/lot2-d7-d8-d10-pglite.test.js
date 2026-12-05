@@ -29,7 +29,9 @@ const zeilen = (quelle) => q("select an, quelle_id, text, ziel, daten from publi
 const FP = (fz, protokolle = [], fuehrerscheine = {}) => ({ fahrzeuge: fz, protokolle, zuordnungen: [], fahrzeugAnfragen: [], fuehrerscheine });
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  // M40-P8 (05.12), décision D78 (M3 11:55Z) : sans 20261205101300 (int6 : corps de M12 + lignes T6a, jugés dans
+  // src/__tests__/m10-t45/a16-signal-regler-waechter-1204-pglite.test.js ⑤) — ce banc juge les corps du lot 2 seuls. Ajout seul.
+  db = await basisAufbauen({ ohne: ["20261205101300_fuhrpark_signal_regler_nach_lot2.sql"] });
   await q("update public.waechter_uhr set aktiv = true where id = 1");
   await schalter("fuhrpark:tuev_60_server_1204", "an");
   await schalter("fuhrpark:fuehrerschein_60_server_1204", "an");

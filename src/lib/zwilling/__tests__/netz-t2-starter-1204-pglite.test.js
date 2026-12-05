@@ -127,7 +127,7 @@ const KETTEN = [
 const hash = (id) => `k${md5(id).slice(0, 19)}`;
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: ["20261204201990_netz_schritt_ende_greffe.sql"] });   // M10-A16c (04.12, décision M10 108) : le monde du lot — 201990 (T1-greffe) repose netz_motor_fakt_da après 200230 ; l'inverse de ce lot refuse désormais 55000 tant que ces lignes de l'intégration 6 sont là (prouvé par a16c-inverse-gardes-1204-pglite) (hier : toutes les migrations)
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await q("select set_config('tb.heute', '2026-12-04', false)");

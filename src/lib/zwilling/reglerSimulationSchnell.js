@@ -30,9 +30,10 @@
 // ============================================================
 import { PALIER_NAMEN, einstellungVon, stufeVon, schutzVon, allesFrei, berlinTag, berlinMitternacht, tagPlus,
   stufenWechsel, differenz, ohneKennung, schwellenVon, schwelleHaelt, kettenVon, naechsteStufe, _intern } from "./reglerSimulation.js";   // M10 (04.12) lot S-2 : + schwellenVon, schwelleHaelt (la porte du moteur, un seul code) (hier : sans)   // M10 (04.12) lot G2 : + kettenVon, naechsteStufe (hier : sans)
-import { signalWegNachStart } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
+import { verantwortungVon, leitungZiel } from "./reglerSimulation.js";   // M10 (04.12) lot T17 : la fonction responsable par Ablauf, un seul code (hier : sans)
+import { signalWegNachStart, schrittEndeVon } from "./reglerSimulation.js";   // M10 (04.12) lot G3 : la marque du verlauf, un seul code (hier : sans)
 
-const { historie, kalender, summieren, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
+const { historie, historieSchritte, kalender, summieren, summierenSchritte, aktionAus, glockenBericht, berichtVergleich, lohnGezaehlt, echtbetriebVerweigert, annahme } = _intern;
 const GLOCKE = new Set(["starten", "weitergeben", "erinnern"]);
 const H = 3_600_000;
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -125,6 +126,47 @@ function* vorbereitenSchritte(verlauf, stichtag) {
 }
 function vorbereiten(verlauf, stichtag) { return leeren(vorbereitenSchritte(verlauf, stichtag)); }
 
+// M10 (04.12) lot G1-bis (clé zwilling:rejeu_global_1204, rejoueZerlegt seul) : la même préparation en morceaux FINS — l'historique par
+// paquets de lignes, les filtres par paquets de FEIN lignes, chaque tri à part — et `fein: true`, qui fait céder aussi la mise en place
+// et la sortie de rejoueSchritte toutes les FEIN lignes. Sur un téléphone (CPU ×4), aucun morceau ne dépasse quelques ms. Mêmes valeurs
+// que vorbereitenSchritte (mêmes filtres, mêmes tris stables sur la même entrée) ; hier : vorbereitenSchritte seul.
+export const FEIN = 200;
+function* vorbereitenFeinSchritte(verlauf, stichtag) {
+  const hist = yield* historieSchritte(verlauf);
+  yield 0;
+  const kal0 = kalender(verlauf && verlauf.feiertage);
+  const plusCache = new Map();
+  const kal = { werktag: kal0.werktag, seit: kal0.seit,
+    plus: (tag, n) => { const k = `${tag}|${n}`; let r = plusCache.get(k); if (r === undefined) { r = kal0.plus(tag, n); plusCache.set(k, r); } return r; } };
+  const von = String((verlauf && verlauf.von) || tagPlus(stichtag, -28));
+  const startMs = berlinMitternacht(von);
+  const endeMs = berlinMitternacht(tagPlus(stichtag, 1));
+  yield 0;
+  const auf = (v) => ms(v.eroeffnet_am);
+  const bx = [];
+  for (let i = 0; i < hist.vorgaenge.length; i += 1) {
+    const v = hist.vorgaenge[i];
+    if (v.herkunft === "dossier" && auf(v) !== null && auf(v) >= startMs) bx.push({ v, t: auf(v) });
+    if (i % FEIN === FEIN - 1) yield 0;
+  }
+  yield 0;
+  bx.sort((a, b) => a.t - b.t || String(a.v.id).localeCompare(String(b.v.id)));
+  yield 0;
+  const beobachtbar = bx.map((x) => x.v);
+  const px = [];
+  for (let i = 0; i < hist.vorschlaege.length; i += 1) {
+    const p = hist.vorschlaege[i];
+    const x = { p, t: ms(p.erstellt_am) };
+    if (x.t !== null && x.t >= startMs) px.push(x);
+    if (i % FEIN === FEIN - 1) yield 0;
+  }
+  yield 0;
+  px.sort((a, b) => a.t - b.t || ohneUuidS(a.p, b.p, F_VORSCHLAG) || String(a.p.id).localeCompare(String(b.p.id)));
+  yield 0;
+  const vorschlaege = px.map((x) => x.p);
+  return { hist, kal, von, startMs, endeMs, beobachtbar, vorschlaege, fein: true };
+}
+
 /** Le nombre de passages d'un rejeu (pour la progression). */
 export function passagen(verlauf, { stichtag, takt = 15 } = {}) {
   const von = String((verlauf && verlauf.von) || tagPlus(stichtag, -28));
@@ -139,6 +181,9 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   const w = ein.werte;
   const vb = vorbereitet || vorbereiten(verlauf, stichtag);
   const { hist, kal, von, startMs, endeMs, beobachtbar, vorschlaege } = vb;
+  const fein = vb.fein === true;   // M10 (04.12) lot G1-bis : rejoueZerlegt — céder aussi toutes les FEIN lignes de la mise en place et de la sortie (hier : sans)
+  let feinN = 0;
+  const feinPause = () => fein && (feinN += 1) % FEIN === 0;
   const test = testmodus === "aus" ? false : (w.testmodus !== false || echtbetriebVerweigert(verlauf));
   const maxA = zahl(w.max_aktionen_pro_lauf) === null ? 25 : Math.max(0, Math.min(500, Math.round(w.max_aktionen_pro_lauf)));
   const maxG = zahl(w.max_glocken_pro_lauf) === null ? 10 : Math.max(0, Math.min(200, Math.round(w.max_glocken_pro_lauf)));
@@ -159,6 +204,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   };
   const schw = schwellenVon(verlauf);   // M10 (04.12) lot S-2 : null sans verlauf.schwellen (clé AUS) — hier
   const ket = kettenVon(verlauf);   // M10 (04.12) lot G2 : null sans verlauf.eskalation (clé AUS) — hier
+  const vt = verantwortungVon(verlauf);   // M10 (04.12) lot T17 : null sans la marque (clé AUS, ou rien de réglé) — hier
   const swg = signalWegNachStart(verlauf);   // M10 (04.12) lot G3 : false sans la marque (clé AUS) — hier
   const alles = allesFrei(verlauf);
   const paieCache = new Map();
@@ -211,7 +257,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
   const cmpF = (a, b) => (a.frist < b.frist ? -1 : a.frist > b.frist ? 1 : ohneUuidS(a, b, F_STEP) || a.id.localeCompare(b.id) || a._seq - b._seq);
 
   const histStep = new Map();
-  for (const v of hist.vorgaenge) histStep.set(skey(v.ablauf_id, v.anlass, v.nr), v);
+  for (const v of hist.vorgaenge) { histStep.set(skey(v.ablauf_id, v.anlass, v.nr), v); if (feinPause()) yield 0; }
   const finRoh = (key, sig, vorschlagId) => {
     const h = histStep.get(key);
     if (h) {
@@ -251,6 +297,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     return st;
   };
   for (const v of hist.vorgaenge) {
+    if (feinPause()) yield 0;
     const auf = ms(v.eroeffnet_am); if (auf === null || auf >= startMs) continue;
     const zu = v.stand === "geschlossen" ? ms(v.geschlossen_am) : null;
     if (zu !== null && zu < startMs) continue;
@@ -258,40 +305,47 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
       frist: v.frist || null, eroeffnet: startMs, herkunft: v.herkunft, vorschlagId: v.vorschlag_id || null, vorStart: true });
   }
   yield 0;
-  const beobT = beobachtbar.map((v) => ms(v.eroeffnet_am));
+  const beobT = new Array(beobachtbar.length);   // = beobachtbar.map(ms(eroeffnet_am)) (M10 04.12 lot G1-bis : en boucle, pour céder ; hier : map)
+  for (let i = 0; i < beobachtbar.length; i += 1) { beobT[i] = ms(beobachtbar[i].eroeffnet_am); if (feinPause()) yield 0; }
   const finB = new Map();   // fin(key, null, null) : constant au long du rejeu — on n'en garde que t
   const finBT = (key) => { if (finB.has(key)) return finB.get(key); const e = finRoh(key, null, null); const t = e && e.t != null ? e.t : null; finB.set(key, t); return t; };
   const vInfo = new Map();
   for (const p of vorschlaege) {
     const x = hist.vorschlagWeg.get(p.id);
     vInfo.set(p, { t: ms(p.erstellt_am), e: ms(p.entschieden_am), weg: x ? x.t : null });
+    if (feinPause()) yield 0;
   }
   const vorschlagMitId = new Map();
   for (const p of vorschlaege) if (!vorschlagMitId.has(p.id)) vorschlagMitId.set(p.id, p);
+  if (fein) yield 0;
 
-  const empfaengerDa = (palier, funktion, tag) => {
+  const empfaengerDa = (palier, funktion, tag, ablauf) => {   // M10 (04.12) lot T17 : + ablauf (hier : sans)
     const f = hist.funktionen.get(funktion);
     if (palier === 1) return !!f && !f.ohneTraeger.has(tag);
     if (palier === 2) return !!f && !f.ohneVertretung.has(tag);
+    if (palier === 3 && vt) { const zl = leitungZiel(vt, ablauf, funktion); if (zl === "gf") return hist.gfAnzahl > 0; if (zl) { const l = hist.funktionen.get(zl); return !!l && !l.ohneTraeger.has(tag); } }   // M10 (04.12) lot T17 (hier : —)
     if (palier === 3) { const l = hist.funktionen.get(w.leitung_funktion); return !!l && !l.ohneTraeger.has(tag); }
     return hist.gfAnzahl > 0;
   };
-  const rolleVon = (p, f) => (p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`);
+  const rolleVon = (p, f, ablauf) => { const zl = p === 3 && vt ? leitungZiel(vt, ablauf, f) : null; if (zl) return zl === "gf" ? "gf" : `traeger:${zl}`;   // M10 (04.12) lot T17 (hier : —)
+    return p === 4 ? "gf" : p === 3 ? `traeger:${w.leitung_funktion}` : `${p === 2 ? "vertretung" : "traeger"}:${f}`; };
   const empfaengerKey = (a) => {
     const p = a.aktion === "erinnern" ? a.palier : 1;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    return rolleVon(p, f);
+    return rolleVon(p, f, a.ablauf);   // M10 (04.12) lot T17 : + a.ablauf
   };
   const empfaengerZahl = (a, tag) => {
     const p = a.aktion === "erinnern" ? a.palier : 1;
     if (p === 4) return hist.gfAnzahl;
     const st = a.vorgangKey ? steps.get(a.vorgangKey) : null;
     const f = a.aktion === "erinnern" ? (st && st.funktion) : (schritt(a.ablauf, a.nr ?? 1) || {}).funktion;
-    return empfaengerDa(p, f, tag) ? 1 : 0;
+    if (p === 3 && vt && leitungZiel(vt, a.ablauf, f) === "gf") return hist.gfAnzahl;   // M10 (04.12) lot T17 (hier : —)
+    return empfaengerDa(p, f, tag, a.ablauf) ? 1 : 0;   // M10 (04.12) lot T17 : + a.ablauf
   };
   const anlegen = (schluessel, aktion, o, T) => {
     if (proKey.has(schluessel)) return null;
+    if (aktion === "weitergeben" && schrittEndeVon(verlauf) && !hist.schritte.has(`${o.ablauf}#${o.nr}`)) return null;   // M40-T1G (04.12) lot T1-greffe, décision M10 n° 2 : sous la marque schritt_ende_1204 (le serveur sous netz:schritt_ende_1204), comme netz_motor_aktion_anlegen (201990) : aucun relais vers une étape absente du modèle ; sans la marque : le relais d'hier
     const st = stufe(aktion, o.ablauf, o.nr, o.signal);
     if (st.stufe === 0) { nullStufe.add(`${aktion}:${schluessel}`); return null; }
     const a = { schluessel, aktion, ...o, stufe: st.stufe, gewollt: st.gewollt !== st.stufe ? st.gewollt : null, schutz: st.schutz,
@@ -379,7 +433,7 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
       if (!st || !st.offen) erg = "hinfaellig"; else { funktion = st.funktion; palier = a.palier; }
     }
     if (erg === "ausgefuehrt" && GLOCKE.has(a.aktion)) {
-      const n = palier === 4 ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag) ? 1 : 0;
+      const n = palier === 4 || (palier === 3 && vt && leitungZiel(vt, a.ablauf, funktion) === "gf") ? hist.gfAnzahl : empfaengerDa(palier, funktion, tag, a.ablauf) ? 1 : 0;   // M10 (04.12) lot T17 (hier : palier === 4 seul, sans a.ablauf)
       if (n === 0) erg = "kein_empfaenger";
       else {
         a.empfaenger = true; a.empfaengerZahl = n; a.glockeFunktion = (st && st.funktion) || funktion || "?"; a.rolle = empfaengerKey(a);
@@ -390,7 +444,8 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     return erg;
   };
 
-  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
+  const entscheidungen = [...hist.halts.map((h) => ({ halt: h.vorgang, t: h.t, vor: 0 })), ...hist.erledigte.map((h) => ({ erledigt: h.vorgang, schluessel: h.schluessel, t: h.t, vor: 0 })),   // M10 (04.12) lot T1 : + le geste « Erledigt » (vide sans la clé) (hier : —)
+    ...[...hist.entscheid.entries()].map(([k, e]) => ({ k, ...e, vor: 1 }))]
     .sort((a, b) => a.t - b.t || a.vor - b.vor);
   const ja = annahme(jaAnnahme);
   const plusVon = new Map();
@@ -417,6 +472,18 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
         if (st && st.offen) {
           st.offen = false; st.geschlossenAm = e.t; st.geschlossenVon = "mensch"; st.halt = true; z.mensch_geschlossen += 1; zuMachen(st);
           if (!test) for (const a of alleVon.get(st.key) || []) if (a.zustand === "vorgeschlagen" || a.zustand === "wartet") { a.erledigt = e.t; a.durch = "mensch"; setZ(a, "hinfaellig"); }
+        }
+        continue;
+      }
+      if (e.erledigt) {   // M10 (04.12) lot T1 : netz_schritt_erledigt, comme le modèle (hier : —)
+        const st = test ? null : stepVonId.get(e.erledigt);
+        if (st && st.offen) {
+          const a = { schluessel: e.schluessel, aktion: "schliessen", ablauf: st.ablauf, nr: st.nr, anlass: st.anlass, signal: st.signal, vorgangKey: st.key, vorschlagId: null,
+            grund: "erledigt", stufe: 1, gewollt: null, schutz: null, angelegtStufe: 1, erstellt: e.t, erledigt: null, zustand: "vorgeschlagen", faellig: null, empfaenger: false, gekappt: 0, vonMensch: true };
+          aktionen.push(a); proKey.set(a.schluessel, a); vorgeschlagen.add(a);
+          anhaengen(alleVon, a.vorgangKey, a); anhaengen(schlVon, a.vorgangKey, a); bump(a.vorgangKey);
+          ausfuehren(a, e.t, "mensch");
+          st.geschlossenVon = "mensch"; z.mensch_geschlossen += 1;
         }
         continue;
       }
@@ -549,8 +616,8 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
         const schwelle = naechste ? naechste.wt : schwellen[palier - 1];   // M10 (04.12) lot G2 : les jours de la chaîne (hier : w.paliers seul)
         if (schwelle === null || schwelle < 1) return true;
         if (kal.seit(ab, heute) < schwelle) return true;
-        if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute)
-          && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; return false; }
+        if (test && stufe("erinnern", st.ablauf, st.nr, st.signal).stufe >= 2 && empfaengerDa(palier, st.funktion, heute, st.ablauf)   // M10 (04.12) lot T17 : + st.ablauf (ici et à la ligne suivante)
+          && (proEmpfaengerTagSim.get(`${heute}|${rolleVon(palier, st.funktion, st.ablauf)}`) || 0) >= maxE) { z.gekappt += 1; z.pro_empfaenger += 1; return false; }
         const k = `erinnern:${st.id}:${palier}`;
         if (proKey.has(k)) return false;
         if (nNeu >= maxA) { z.gekappt += 1; return false; }
@@ -605,10 +672,12 @@ export function* rejoueSchritte(verlauf, einstellungRoh, { stichtag, stufenSchal
     yield 1;
   }
   // la sortie, en sous-étapes (même ordre de calcul que le modèle : summe, aktionen, bericht)
-  const summe = summieren({ aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs, maxE, lohn: lohnGezaehlt(verlauf) });
+  const sArg = { aktionen, steps, nullStufe, z, kal, stichtag, endeMs, startMs, maxE, lohn: lohnGezaehlt(verlauf) };
+  const summe = fein ? yield* summierenSchritte(sArg) : summieren(sArg);   // M10 (04.12) lot G1-bis : en morceaux sous rejoueZerlegt (hier : summieren)
   yield 0;
   const aus = new Array(aktionen.length);
-  for (let i = 0; i < aktionen.length; i += 1) { aus[i] = aktionAus(aktionen[i]); if (i % 1000 === 999) yield 0; }
+  const paket = fein ? FEIN : 1000;   // M10 (04.12) lot G1-bis (hier : 1000)
+  for (let i = 0; i < aktionen.length; i += 1) { aus[i] = aktionAus(aktionen[i]); if (i % paket === paket - 1) yield 0; }
   yield 0;
   const bericht = glockenBericht(test ? proEmpfaengerTagSim : proEmpfaengerTag, { test, von, stichtag, kal, maxE, leitung: w.leitung_funktion });
   return { summe, aktionen: aus, bericht };
@@ -746,4 +815,15 @@ export async function simulierenZerlegt({ verlauf, alt, neu, stichtag, budgetMs 
   } catch { echt = { fehler: true }; }
   if (typeof fortschritt === "function") fortschritt(gesamt, gesamt);
   return { ergebnis: e.wert, echt, abgebrochen: false };
+}
+
+// ------------------------------------------------------------ M10 (04.12) lot G1 « rejeu global » (clé zwilling:rejeu_global_1204)
+/** UN rejeu rapide, préparation comprise, en générateur (hier : la préparation d'un rejeu seul — vorbereiten — tenait en un bloc,
+ *  seul simulierenZerlegt la découpait) : « yield 0 » entre les morceaux de la préparation, « yield 1 » après chaque passage ; la
+ *  valeur de retour = rejoue(verlauf, einstellungRoh, opts) du modèle, à l'octet. M10 (04.12) lot G1-bis : la préparation FINE
+ *  (vorbereitenFeinSchritte) ; sa marque `fein` fait céder aussi la mise en place et la sortie de rejoueSchritte (sans la marque : hier). */
+export function* rejoueZerlegt(verlauf, einstellungRoh, opts = {}) {
+  const vb = yield* vorbereitenFeinSchritte(verlauf, opts.stichtag);   // M10 (04.12) lot G1-bis : morceaux fins (hier : vorbereitenSchritte)
+  yield 0;
+  return yield* rejoueSchritte(verlauf, einstellungRoh, opts, vb);
 }

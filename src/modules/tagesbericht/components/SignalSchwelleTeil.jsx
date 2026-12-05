@@ -17,6 +17,8 @@ import { schwelleRepository } from "../zwillingSignalSchwelle.js";
 import { entwurfLeeren } from "../zwillingEntwurf.js";
 import { schwelleSignale, geltendeSchwelle, schwelleAenderung, schwelleVergleich, schwelleText, schwelleZeilen, schwelleLastZeilen,
   schwelleFehler, schwelleVersionZeilen, SCHWELLE_TEXT as T, SCHWELLE_MAX_STUNDEN } from "../signalSchwelle.js";
+import { zwillingSignalReglerAn } from "../zwillingSignalRegler.js";   // lot T6a (M10-A7, 04.12) : clé zwilling:signal_regler_1204
+import SignalReglerTeil from "./SignalReglerTeil.jsx";                 // lot T6a
 
 const GRUND_MIN = 3;
 const GRUND_MAX = 300;
@@ -168,6 +170,7 @@ export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = 
           </ul>
         </div>
       ) : null}
+      {zwillingSignalReglerAn() ? <SignalReglerTeil /> : null /* lot T6a : seuils en jours et priorité — AUS = rien, à l'octet */}
     </div>
   );
 }

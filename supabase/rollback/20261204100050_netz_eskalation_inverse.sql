@@ -8,6 +8,19 @@
 --    Un passage en tranches en cours garde au plus la marque « esk » dans netz_perf_lauf.zust : le corps d'hier ne la lit pas.
 --    0 DELETE.
 -- =============================================================================
+-- M40-G6 (05.12, intégration 6, décision M10 120 = R1 de M40-R17) : REFUSE (55000) tant que netz_motor_ticken porte une marque de
+-- l'intégration 6 (« -- lot T17 », « -- lot T1-greffe » ; 201950, 201990) : une migration de l'int6 l'a reposée APRÈS celle-ci ; jouer d'abord les inverses de l'int6
+-- (ordre inverse strict), sinon ses lignes seraient effacées sans bruit. Sans ces marques : comme hier (même garde que la décision 108).
+do $g120$
+begin
+  if exists (select 1 from pg_catalog.pg_proc p
+              where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_motor_ticken')
+                and (strpos(p.prosrc, '-- lot T17') > 0 or strpos(p.prosrc, '-- lot T1-greffe') > 0)) then
+    raise exception 'Inverse 20261204100050 refusé : netz_motor_ticken porte encore des lignes de l''intégration 6 (jouer d''abord ses inverses)' using errcode = '55000';
+  end if;
+end
+$g120$;
+
 do $inv$
 begin
   if coalesce((select c.value ->> 'zwilling:eskalation_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then

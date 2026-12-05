@@ -6,6 +6,19 @@
 -- ORDRE : cet inverse AVANT celui de 20261204100050 (qui fait tomber les fonctions de l'escalade ; joué seul, il laisserait
 -- netz_eskalation_deckel sans appelant — sans danger, mais à retirer par cet inverse-ci, rejouable).
 -- =============================================================================
+-- M40-G6 (05.12, intégration 6, décision M10 120 = R1 de M40-R17) : REFUSE (55000) tant que netz_eskalation_ketten porte une marque de
+-- l'intégration 6 (« -- lot T17 » ; 201320, 201950) : une migration de l'int6 l'a reposée APRÈS celle-ci ; jouer d'abord les inverses de l'int6
+-- (ordre inverse strict), sinon ses lignes seraient effacées sans bruit. Sans ces marques : comme hier (même garde que la décision 108).
+do $g120$
+begin
+  if exists (select 1 from pg_catalog.pg_proc p
+              where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_eskalation_ketten')
+                and (strpos(p.prosrc, '-- lot T17') > 0)) then
+    raise exception 'Inverse 20261204201900 refusé : netz_eskalation_ketten porte encore des lignes de l''intégration 6 (jouer d''abord ses inverses)' using errcode = '55000';
+  end if;
+end
+$g120$;
+
 do $inv$
 begin
   if coalesce((select c.value ->> 'zwilling:eskalation_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then

@@ -1,0 +1,22 @@
+{
+ "_zweck": "Empreintes md5 du rendu serveur (vrai React) du Cockpit prises sur la BASE 4138fecc75 (prod ecb654f141 + lot G2), NetzCockpit.jsx de la base, avant le montage du lot T17 ; lots L et R allumés.",
+ "basis": "4138fecc75",
+ "szenen": {
+  "cockpit_chefin_g2_absent": {
+   "md5": "1ae2d1622fb403ea5996b6b534ce71e1",
+   "laenge": 26326
+  },
+  "cockpit_verwaltung_g2_absent": {
+   "md5": "fbec0ef29704266c2d1240e617f13c8a",
+   "laenge": 19587
+  },
+  "cockpit_chefin_g2_an": {
+   "md5": "21ae3e72114ad6c851d1681c54d46350",
+   "laenge": 26414
+  },
+  "cockpit_verwaltung_g2_an": {
+   "md5": "fbec0ef29704266c2d1240e617f13c8a",
+   "laenge": 19587
+  }
+ }
+}
