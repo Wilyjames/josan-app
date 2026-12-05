@@ -84,7 +84,7 @@ describe("T4a Führerschein 60 · ③ AN : le palier 60, comme le navigateur", (
     expect([...new Set(z.map((x) => x.quelle_id))].sort()).toEqual(js.filter((m) => !["ma:fs-a", "ma:fs-b"].includes(m.an)).map((m) => m.id).sort());
     for (const m of js) for (const x of z.filter((y) => y.quelle_id === m.id))
       expect([x.an, x.titel, x.text, x.ziel, x.p]).toEqual([m.an, m.titel, m.text, m.ziel, "info"]);
-    expect(z.find((x) => x.quelle_id === "fz-fs:fs-a:2027-01-20:60:dispo:fuhrpark").text).toBe("Test Fahrer A — Führerschein läuft in weniger als 2 Monaten ab (2027-01-20).");
+    expect(z.find((x) => x.quelle_id === "fz-fs:fs-a:2027-01-20:60:dispo:fuhrpark").text).toBe("Test Fahrer A — Führerschein läuft in weniger als 2 Monaten ab (20.01.2027).");   // D3 (audit M12 05.12, M3) : JJ.MM.AAAA (20261205100200)
     expect(z.filter((x) => x.an === "ma:anna-a").map((x) => x.empfaenger_id)).toEqual([KONTEN.ma.sub]);
     expect(r.soll).toBe(6);
     expect(r.ohne_empfaenger).toBe(2);       // ma:fs-a et ma:fs-b n'ont pas de compte (comme le navigateur : personne)

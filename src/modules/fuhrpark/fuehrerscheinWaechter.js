@@ -9,7 +9,7 @@
 //  reste une seule relance, critique.
 // ============================================================
 import { TUEV_STUFEN } from "./logic.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { berlinTag, berlinTageDiff, berlinDatum } from "../../lib/dates.js";
 
 export const FS_PRAEFIX = "fz-fs:";
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
@@ -33,7 +33,7 @@ export function fuehrerscheinMeldungen(fuehrerscheine, namen = {}, now = new Dat
     const st = fuehrerscheinStufe(fs, now);
     if (!st) continue;
     const key = `${FS_PRAEFIX}${maId}:${fs.gueltigBis}:${st.abgelaufen ? "abgelaufen" : st.stufe}`;
-    const wann = st.abgelaufen ? `ist ABGELAUFEN (${fs.gueltigBis})` : `läuft ${STUFE_TEXT[st.stufe]} ab (${fs.gueltigBis})`;
+    const wann = st.abgelaufen ? `ist ABGELAUFEN (${berlinDatum(fs.gueltigBis)})` : `läuft ${STUFE_TEXT[st.stufe]} ab (${berlinDatum(fs.gueltigBis)})`;   // D3 (audit M12 05.12, M3) : JJ.MM.AAAA, comme le serveur (20261205100200)
     const prioritaet = st.abgelaufen || st.stufe <= 7 ? "kritisch" : st.stufe <= 30 ? "hoch" : "normal";
     const titel = st.abgelaufen ? "Führerschein ist ABGELAUFEN" : "Führerschein läuft ab";
     const name = namen[maId] || "Mitarbeiter";

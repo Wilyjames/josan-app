@@ -78,7 +78,7 @@ beforeAll(async () => {
   await schalter("fuhrpark:fs_sperre_server_1130", true);
   rot = await matrix();   // la prod d'aujourd'hui
   await schalter("fuhrpark:fs_sperre_server_1130", false);
-  for (let i = 0; i < 2; i++) { await spielen(db, M1); await spielen(db, M2); }   // rejouable : la seconde pose ne change rien
+  for (let i = 0; i < 2; i++) { await spielen(db, M1); await spielen(db, M2); } await spielen(db, "20261205100200_fuhrpark_fs_datum.sql");   // rejouable : la seconde pose ne change rien ; D3 (M12 05.12) : la redéfinition qui SUIT M2 en prod, rejouée après lui
 }, 600000);
 afterAll(async () => { await db?.close(); });
 
@@ -169,8 +169,8 @@ describe("L6 · C37 — le permis qui expire sonne sans navigateur (fuhrpark_fri
       "fz-fs:m-7:2026-11-20:abgelaufen:dispo:fuhrpark", "fz-fs:m-heute:2026-11-30:7:dispo:fuhrpark"]);
     const anna = zeilen.filter((z) => z.empfaenger_id === KONTEN.ma.sub);
     expect(anna.map((z) => [z.an, z.quelle_id, z.titel, z.text, z.p])).toEqual([["ma:anna-a", "fz-fs:anna-a:2026-12-05:7:ma:anna-a",
-      "Führerschein läuft ab", "Dein Führerschein läuft in weniger als 1 Woche ab (2026-12-05). Bitte den neuen beim Fuhrpark vorlegen.", "kritisch"]]);
-    expect(zeilen.find((z) => z.quelle_id === "fz-fs:m-30:2026-12-20:30:dispo:fuhrpark").text).toBe("Dreissig Tage — Führerschein läuft in weniger als 1 Monat ab (2026-12-20).");
+      "Führerschein läuft ab", "Dein Führerschein läuft in weniger als 1 Woche ab (05.12.2026). Bitte den neuen beim Fuhrpark vorlegen.", "kritisch"]]);
+    expect(zeilen.find((z) => z.quelle_id === "fz-fs:m-30:2026-12-20:30:dispo:fuhrpark").text).toBe("Dreissig Tage — Führerschein läuft in weniger als 1 Monat ab (20.12.2026).");   // D3 (M12 05.12) : JJ.MM.AAAA
     const r2 = await ticken();
     expect(r2.fs_gesetzt).toBe(0);
     expect((await fs()).length).toBe(zeilen.length);
