@@ -49,7 +49,8 @@ describe("② une ligne par lettre (jour de semaine, sans nuit ni jour férié)"
   it("M (Bahnerder) → la Zulage 03.02.0010 seule (inchangée), ses heures « zuzuordnen » pour information (décision 113 b)", () => {
     const r = abrufVorschlag([Z({ taetigkeit: "M", tag: "SO", nz: "2", fz: "8,5" })], LV);
     expect(sicher(r)).toEqual([["03.02.0010", 1, "zss"]]);
-    expect(offen(r)).toEqual([["bahnerder_stunden", "stunden", 8.5, null, "M"]]);
+    // D50 de M40 : les NZ / FZ que le LN porte pour M sortent aussi, même motif, sans position, chacune une fois
+    expect(offen(r)).toEqual([["bahnerder_stunden", "feiertag", 8.5, null, "M"], ["bahnerder_stunden", "nacht", 2, null, "M"], ["bahnerder_stunden", "stunden", 8.5, null, "M"]]);
   });
   it("K → toute la ligne « zuzuordnen » (pt 102 b), aucune position", () => {
     const r = abrufVorschlag([Z({ taetigkeit: "K" })], LV);
@@ -143,6 +144,22 @@ describe("④ ZSS : 1 par personne et par jour d'Einsatz (pt 103, décision 113)
     const r = abrufVorschlag([Z({ name: "Person  A (erfunden)", svs: "4" }), Z({ name: " person a  (ERFUNDEN) ", taetigkeit: "A", svs: "5" }),
       Z({ name: "Person A (erfunden)", taetigkeit: "M", svs: "1" }), Z({ name: "PERSON   A (erfunden)", taetigkeit: "M", svs: "1" })], LV);
     expect(sicher(r)).toEqual([["01.01.0010", 4, "stunden"], ["01.02.0010", 5, "stunden"], ["01.02.0020", 1, "zss"], ["03.02.0010", 1, "zss"]]);
+  });
+  it("D50 (1) : M + C la même nuit fériée — les NZ / FZ de M « bahnerder_stunden », celles de C par la règle 102 a ; aucune heure comptée deux fois", () => {
+    const r = abrufVorschlag([Z({ taetigkeit: "M", von: "22:00", bis: "06:00", svs: "7,5", nz: "6", fz: "2" }), Z({ von: "20:00", bis: "23:00", svs: "3", nz: "1", fz: "3" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 3, "stunden"], ["01.01.0020", 1, "zss"], ["03.02.0010", 1, "zss"]]);
+    expect(offen(r)).toEqual([["nacht", "nacht", 1, "01.01.0030", "C"], ["feiertag", "feiertag", 3, "01.01.0050", "C"],
+      ["bahnerder_stunden", "feiertag", 2, null, "M"], ["bahnerder_stunden", "nacht", 6, null, "M"], ["bahnerder_stunden", "stunden", 7.5, null, "M"]]);
+    const summe = (q) => r.filter((x) => x.quelle === q).reduce((a, x) => a + x.menge, 0);
+    expect([summe("nacht"), summe("feiertag")]).toEqual([7, 5]);   // = NZ 6 + 1 et FZ 2 + 3 du LN : ni perdu ni doublé
+  });
+  it("D50 (2) : une seule clé « personne » partout — 03.02.0010 comprise ; le module ne réécrit aucun nom", () => {
+    const zeilen = [Z({ name: "Person  B (erfunden)", taetigkeit: "M", svs: "4" }), Z({ name: " person b (Erfunden)", taetigkeit: "M", svs: "4" }), Z({ name: "Person B  (erfunden) ", svs: "1" })];
+    const vorher = JSON.stringify(zeilen);
+    const r = abrufVorschlag(zeilen, LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 1, "stunden"], ["01.01.0020", 1, "zss"], ["03.02.0010", 1, "zss"]]);
+    expect(JSON.stringify(zeilen)).toBe(vorher);
+    expect(lnZeilenAusDokument({ tabellen: { blatt1: [{ name: "Person  B (erfunden)", tag: "MI" }] } })[0].name).toBe("Person  B (erfunden)");   // l'affichage garde le texte du LN
   });
   it("deux personnes distinctes le même jour → deux ZSS, chacune à son groupe", () => {
     expect(sicher(abrufVorschlag([Z(), Z({ name: "Person B (erfunden)", taetigkeit: "A" })], LV)))

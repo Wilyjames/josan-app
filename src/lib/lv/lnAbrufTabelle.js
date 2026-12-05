@@ -8,7 +8,7 @@
 //  jour d'Einsatz), pt 104 (le code touche M13 et M11 : seulement des diffs proposés, rien dans leurs fichiers).
 //  M40-D1B (05.12), décision 113 : UNE SEULE ZSS par personne et par jour (et non une par groupe), au groupe de la fonction qui a le
 //  plus d'heures ce jour-là pour cette personne ; égalité → 01.01 (Sicherungsaufsicht). M (Bahnerder) n'est pas candidat : sa ligne
-//  03.02.0010 ne change pas, ses heures du jour sont montrées « zuzuordnen » (motif `bahnerder_stunden`), pour information. La
+//  03.02.0010 ne change pas, ses heures du jour (SVS, et NZ / FZ portées par le LN : D50 de M40) sont montrées « zuzuordnen » (motif `bahnerder_stunden`), pour information. La
 //  personne se reconnaît à son nom après trim, réduction des espaces et minuscules. Le jour est celui de la ligne du LN (jour de
 //  début d'une Schicht qui passe minuit, comme hier). Rien n'est recalculé : les heures sont celles que le LN porte (SVS).
 //
@@ -155,7 +155,13 @@ export function abrufVorschlag(lnZeilen, lv = null) {
         const g = gruppen.get(t.zss) || { h: 0, buchstaben: new Set() }; g.h += h; g.buchstaben.add(b); gruppen.set(t.zss, g); zssPersonTag.set(k, gruppen);
       }
     }
-    if (!t.stunden) { zu("bahnerder_stunden", "stunden", h, b); continue; }   // M : heures « zuzuordnen » pour information (113 b) ; ni dimanche ni nuit ni jour férié
+    if (!t.stunden) {                                  // M : heures « zuzuordnen » pour information (113 b), ni dimanche ni position
+      zu("bahnerder_stunden", "stunden", h, b);
+      // D50 de M40 : ses heures NZ / FZ du LN aussi, sous le même motif (la règle 102 a ne les montre pas pour M : aucun double)
+      if (nz > 0) zu("bahnerder_stunden", "nacht", nz, b);
+      if (fz > 0) zu("bahnerder_stunden", "feiertag", fz, b);
+      continue;
+    }
     // ③ le dimanche (0040) : le jour de la ligne le dit ; une Schicht sur deux jours ne dit pas sa part de dimanche
     const wt = tagVon(z);
     const mitternacht = ueberMitternacht(z.von, z.bis);
