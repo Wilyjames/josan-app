@@ -16,7 +16,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { aufgabenErinnerungen } from "../aufgabe.js";
-import { erinnerungenAusloesen, erinnerungenVorschau } from "./erinnerungenAusloesen.js";
+import { erinnerungenAusloesen, erinnerungenVorschau } from "./erinnerungenAusloesen.js"; import { TodoIc } from "../todoIkon.jsx";
 
 export default function ErinnerungenSenden({
   todos = null, drole = "", akteur = "", schreibRechte = null, toast = null,
@@ -56,7 +56,7 @@ export default function ErinnerungenSenden({
           <div className="hint">{anzahl} {tt(anzahl === 1 ? "fällige Aufgabe" : "fällige Aufgaben")}</div>
           <button type="button" className="btn-ghost sm" data-anker="todo.erinnerungen-senden"
             onClick={oeffnen}>
-            🔔 {tt("Erinnerungen senden")}
+            <TodoIc e="🔔" />{tt("Erinnerungen senden")}
           </button>
         </>}
         {phase === "bestaetigen" && vorschau && (vorschau.neu === 0

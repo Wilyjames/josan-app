@@ -4,9 +4,9 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 30,
+  "admin_fest": 32,
   "empfaenger": 66,
-  "kein_recht": 37,
+  "kein_recht": 38,
   "standardliste": 33,
   "zuordnung": 22
  },
@@ -2844,6 +2844,39 @@
    "einordnung": "admin_fest",
    "recht": "—",
    "notiz": "04.12.2026 · décision M3 (aucun droit changé cette nuit) : Bestand, Rolle = Entscheider laut Eigentümerin — Tagesbericht : la Geschäftsführung n'écrit pas de Tagesbericht, sauf si elle est aussi administrator. Passage à role_permissions : lot à part, avec l'accord de la propriétaire."
+  },
+  {
+   "sig": "sql:funktion:netz_cockpit_teil#v_el := 'einsatzleiter' = any (v_rollen);#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_cockpit_teil():37",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "05.12.2026 · int5 lot T11 (20261204201100, clé netz:cockpit_alle_1204, en prod 08fbe1140e) : netz_cockpit_teil reprend le même juge Q-V (au « order by » près) de netz_leitstand (000310, déjà au Bestand en admin_fest par décision M3 du 04.12) pour choisir les fonctions vues hors GF — la Leitung est l'Einsatzleitung (einsatzleiter). Ne donne aucun droit (lecture filtrée, après netz_leitstand qui juge 42501/55000) ; aucun droit changé. Passage à role_permissions : lot à part, avec l'accord de la propriétaire (même dette que netz_leitstand)."
+  },
+  {
+   "sig": "sql:funktion:netz_cockpit_teil#select coalesce(array_agg(fa.funktion_id) filter (where public.rolle_aus_drole('disposition', fa.rolle)::text = 'einsatzleiter'), '{}'),#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_cockpit_teil():38",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "05.12.2026 · int5 lot T11 (20261204201100, clé netz:cockpit_alle_1204, en prod 08fbe1140e) : netz_cockpit_teil reprend le même juge Q-V (au « order by » près) de netz_leitstand (000310, déjà au Bestand en admin_fest par décision M3 du 04.12) pour choisir les fonctions vues hors GF — la Leitung est l'Einsatzleitung (einsatzleiter). Ne donne aucun droit (lecture filtrée, après netz_leitstand qui juge 42501/55000) ; aucun droit changé. Passage à role_permissions : lot à part, avec l'accord de la propriétaire (même dette que netz_leitstand)."
+  },
+  {
+   "sig": "src/lib/zwilling/netzLauf.js#einzelkonstante#NETZ_EREIGNIS_GRUPPE_MATERIAL = \"material\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/lib/zwilling/netzLauf.js:38",
+   "rollen": [
+    "material"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "05.12.2026 · int5 lots T4b + T5b (20261204200150) : nom du GROUPE d'événements D2 « material » (suffixe de tagesbericht_netz_ereignisse_material, appelé par la fonction edge), homonyme du rôle material — ne décide d'aucun accès (même nature que « fuhrpark », « rechnung »… de NETZ_EREIGNIS_GRUPPEN, domaines) ; kein_recht"
   }
  ],
  "nachtraege": [
@@ -2984,6 +3017,12 @@
    "basis": "m13/rouges-1203 (base prod m3/train5-1204 3ae450df14)",
    "stellen": 5,
    "grund": "Décision M3 du 04.12 (2e message) : les 5 places venues de la base prod (lnwInfragoBuero.BUERO_DROLEN, SQL tagesbericht_netz_vorschlaege_lesen ×2, tagesbericht_schreibt ×2) suivent le même traitement ; aucun droit changé ; admin_fest +5 (M13 pour M3)"
+  },
+  {
+   "am": "2026-12-05",
+   "basis": "m10/rollen-inventar-int5-1205 (base prod m3/train20-1205 c64e02ad4e)",
+   "stellen": 3,
+   "grund": "Rouge hérité de la prod (int5 08fbe1140e) signalé par M40-NZ, demande M3 11:37Z : netz_cockpit_teil ×2 (copie du juge Q-V de netz_leitstand, admin_fest comme lui, décision M3 du 04.12) et NETZ_EREIGNIS_GRUPPE_MATERIAL (nom de groupe d'événements, kein_recht) ; aucun droit changé, rien d'élargi ; admin_fest 30 → 32, kein_recht 37 → 38"
   }
  ]
 }
