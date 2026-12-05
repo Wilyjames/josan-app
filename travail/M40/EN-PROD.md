@@ -8,10 +8,11 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | int5 (G2, T0, T2, T4/T5, T9–T13, T1, 201900/201910, porte V5) | m10/a-integration-5-1204 @86bb83e13b | **EN PROD** (08fbe1140e), 21 clés allumées | — |
 | Garde netz_steuerung_zurueck (lot 29) | m10/netz-zurueck-garde-1205 @4291a90c71 (clé netz:zurueck_garde_1205, base afd5b1e51c) | **EN PROD** (M3, verrou libéré à 08:11:58Z ; migration 20261205100700) ; clé à allumer : netz:zurueck_garde_1205 ; relecture RC a posteriori | relecture, §5, pose M3 |
 | Fermeture de netz_steuerung_anwenden (lot 32) | m10/netz-anwenden-zu-1205 @78d84ac5f7 (base afd5b1e51c ; clé zwilling:schritt_steuerung_1204, après T8) @0c3bbd76e0 (+ lot 29) | relu **GO** (R17) ; **GO de M3 08:48Z** | **EN PROD** 09:05Z (staging 09:03Z), cmp IDENTIQUE ×2 ; clé AUS jusqu'à T8 (int6) |
+| train19 (M3/M13/M14 : material C2, todo, lauf4) | m3/train19-1205 @9e6fed5808 (base afd5b1e51c) | **EN PROD** (M3 : migration 20261205100000 staging 09:47Z / prod 09:51Z ; front staging 09:50Z / prod 09:54Z ; cmp IDENTIQUE ×2 ; verrou libéré 09:59Z) | — |
 | int6 | m10/a-integration-6-1204 @155f393566 (base 92fc1205c6, 15 clés listées) | T15 ⑥ tranché (décision 132) → P8 ; merge du lot 29 ; puis relecture R17 | relecture R17, §5, pose |
 | C (Offenbach LN-Versand) | m10/c-integration-1204 @e723c40373 (relu GO) | fusion de 92fc1205c6 en cours (P8) | relecture R17, §5, pose |
 | B | m10/b-integration-1204 @4a2d53c4ff (relu **code GO, visuel GO avec remarques**, RC 08:11Z) | fusion de afd5b1e51c (P8) | fusion de 92fc1205c6, relecture, §5, pose |
 | D1 (abruf) | m10/c-d1-abruf-1204 @01b5dd1585 (relu GO) | intermédiaire ; refusion de la C finale (D66) | relecture RC ou P8, §5, pose |
 | int7 / int7-bis | m10/a-integration-7-1204 @3f8f297f2f @fadccde487 | ② ③ faits (NZ) sur int6 155f393566 ; 286/287, 1 rouge hérité qui dépend de l'horloge (question à M10) | dernier merge de l'int6 finale | relecture R17, §5, pose après int6 |
-| Lot 29-bis (décision 134) | à créer | NZ après int7-bis | relecture RC, §5, après int6 et C |
+| Lot 29-bis (décision 134) | m10/netz-zurueck-garde-bis-1205 @ac7b30a6bf (migration 20261205101100 ; preuve C 3d2796cf… en staging et prod) | relu **GO** (RC 09:56Z) ; NZ fusionne la prod 9e6fed5808 (train19), petite relecture RC | pose M3 |
 | Hook de démarrage factice (décision 133) | m10/hook-build-factice-1205 | RC après le delta B | relecture R17, §5 (fichier sur main) |

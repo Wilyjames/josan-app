@@ -49,3 +49,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - File : train19, puis le lot 32 et le 29-bis, int6, C, B, D1, int7 ; ensuite M11, le 2e lot de M12, M13, M14 et M9.
 - 2026-12-05T09:10:38Z lot 32 posé (staging 09:03Z, prod 09:05Z), cmp IDENTIQUE ×2, verrou LIBRE. M9 et M13 relancées dans ce compte (sessions …4QBuDr4 et …5u7xsLL), avec R17 et RC comme relecteurs indépendants.
 - 2026-12-05T09:24:19Z M11 et M12 relancées (session …3Pn4V8 et …6QMNq26) après leur arrêt par la propriétaire ; train19 = 9e6fed5808 (lauf4 régénéré), bancs UTC puis Berlin en cours ; réponse à M10 (synchro acceptée, ses bancs train19 en double à arrêter). Le rappel M40 de 20 min n'est plus reprogrammé.
+- 2026-12-05T09:59:10Z train19 EN PROD (migration 100000 prod 09:51Z, front prod 09:54Z, cmp IDENTIQUE ×2), verrou LIBRE. 29-bis relu GO par RC ; NZ fusionne 9e6fed5808. Hotfix « Digitaler Zwilling » (nom + sous-menus) confié à R17, relecture RC.

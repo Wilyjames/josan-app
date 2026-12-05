@@ -1500,3 +1500,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Clé zwilling:schritt_steuerung_1204 : absente de read_from = AUS dans les deux mondes ; elle s'allume après la pose de T8 (int6).
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front afd5b1e51c ; base + 20261205100700 + 20261205100800
+
+## 2026-12-05T09:59:10Z · M3 · TRAIN19 posé : m3/train19-1205 @9e6fed5808 (base afd5b1e51c ; material C2 + todo M13 + régénération lauf4 par générateur)
+- Revue : bancs UTC (lauf4 + dg-alle 165 → 403/408, les 5 rouges = gardes Berlin seules, mêmes sur la base) puis Berlin (602/602) ; kontrollen --pruefen rc=0 ; db-manifest 0 écart ; build factice 140 assets, 0 domaine réel.
+- Preuve C : corps de base material_bestand_ticken 941feaa8110d330275720c205f29c491 en staging, en prod et dans 20261204200140.
+- Migration 20261205100000 (pose-sure.sh) : staging 09:47:11Z, prod 09:51:37Z ; nouveau corps 246f644444f36983369b48148105be69 dans les deux mondes.
+- Front (dg-m8) : staging 09:49:12Z → 09:50:07Z, prod 09:53:48Z → 09:54:29Z, bundle index-DvWmkchC.js ; carte des clés prod INCHANGÉE (1371 clés, 22f8e8bba995).
+- cmp paie : staging avant/après 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; prod avant/après f967c8e801d148708ddd17603f71d7be IDENTIQUE. Smoke staging 0 erreur (iPhone 12, Pixel 5). err24 prod +5 min : 0 erreur (1 ligne info du hook).
+- Clés : aucune nouvelle ; material:bestand_niedrig_server_1204 était déjà an.
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front 9e6fed5808 ; base + 20261205100700 + 20261205100800 + 20261205100000
