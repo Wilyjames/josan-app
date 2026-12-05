@@ -1,1 +1,1 @@
-LIBRE 2026-12-05T07:51:45Z (après allumage 5 clés, prod = afd5b1e51c)
+PRIS par M3 2026-12-05T08:04:56Z : lot 29 (4291a90c71, migration 20261205100700 seule)
