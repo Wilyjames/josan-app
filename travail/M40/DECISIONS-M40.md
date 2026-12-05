@@ -118,3 +118,10 @@ Exception : si la fusion touche offenbach-circuit-1204-browser.test.js, R17 le s
 4. **D1** m10/c-d1-abruf-1204 @01b5dd1585 : fusion de 08fbe1140e et phrase R2 de la décision 123 dans docs/schalter/projekte-ln-abruf-vorschlag-1204.md. Ce travail va à **M40-R17**, qui est libre maintenant. Elle a relu D1-113 mais n'en a écrit aucun code. Sa relecture de la fusion int6 passe avant, dès que la tête arrive.
 5. La relecture de la fusion D1 ira à RC ou à P8 : aucune des deux ne l'a écrite (D20).
 6. Décision 125 (allumage des clés de l'int5 avec l'accord de la propriétaire) : c'est M3 qui allume. Aucune fenêtre M40 ne touche une clé.
+
+## D62 — 05.12 06:06Z · R17, fusion de 08fbe1140e dans D1 : conflit de code LnVersandSchirm.jsx l.332
+Côté D1 : la ligne `lnv-fehler`, puis le label et le textarea « Text für diesen Versand » (textAn). Côté prod (M12) : pa2-hinweis, puis `lnv-meldung` / `lnv-meldung-t`.
+Résolution : on reprend à l'octet celle de C-bis (relue GO par RCB). D'abord les 2 lignes de la prod, ensuite le label et le textarea de D1. Le code de M12 l'emporte, comme dans la règle de la mission CB.
+Preuve : un diff vide du bloc contre C @e723c40373, l.332–335.
+Comme `lnv-fehler` disparaît, on cherche les références restantes. Si un banc l'attend, on s'arrête et on remonte la question, sans toucher le banc.
+Les 2 autres conflits (ETAT-CIBLE.md, manifest-abweichungen.json) se règlent par union selon D59.
