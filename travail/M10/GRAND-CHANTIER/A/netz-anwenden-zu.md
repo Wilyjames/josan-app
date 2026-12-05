@@ -67,3 +67,9 @@ Aucune donnée manquante.
 
 ## Build : contrôle D70
 Les builds de ce lot fixaient **les 4** variables de la session (`VITE_SUPABASE_URL_PRODUKTION`, `_KEY_PRODUKTION`, `_URL_STAGING`, `_KEY_STAGING`) à des valeurs factices (`http://127.0.0.1:9`, `sb_publishable_banc_ohne_prod`), et retiraient `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY` (`env -u`). Vérifié après coup, sans afficher les valeurs : **0 fichier de dist/ ne contient un domaine réel ni une clé réelle** ; `distPruefen` rend 0. Rien de dist/ n'est commité. Pas de build à refaire.
+
+## Fusion du lot 29 en prod (0c3bbd76e0)
+- **0c3bbd76e0** : merge de m10/netz-zurueck-garde-1205 @4291a90c71 (lot 29, posé en prod à 08:11:58Z, 20261205100700 incluse) sur 78d84ac5f7.
+  Trois conflits de listes, union, prod d'abord : ETAT-CIBLE.json (ligne netz:zurueck_garde_1205, puis zwilling:schritt_steuerung_1204 ; une ligne par clé),
+  ETAT-CIBLE.md (idem), vertretung NACH (… 100700, 100800). Manifeste : sans conflit (version du lot 29). **Tête du lot 32 : 0c3bbd76e0** (GO R17).
+- Bancs sur 0c3bbd76e0 : netz-anwenden-zu-1205, netz-zurueck-garde-1205, t12-etat-cible, vertretung, netz-echt-alles — **93/93 en UTC et en Berlin** ; manifeste **0 écart ×2**.
