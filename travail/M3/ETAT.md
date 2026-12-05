@@ -74,3 +74,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 16:55Z — missions : R17 prépare D1 (C c692460e37 + prod 4673c252db) ; M9 prépare int7 (prod 4673c252db ; int6 finale ensuite) ; K2 : feu vert Mein Zwilling MA (option A).
 - 05.12 17:05Z — contrôle horaire : K1 GO sur B f26d8c94d6 → fusionné dans le train25 (382133e30c, poussé) ; M40-RV relit les fusions du train25 ; NZ relit M12 lot 4 ; RC relit C ; R17 D1 ; M9 int7 ; P8 int6.
 - 2026-12-05T17:11:27Z K2 : feu vert M3 reçu ; branche m10/mein-zwilling-app-1205 @2cb7f927cd (base prod 4673c252db) : clé client neuve zwilling:mein_zwilling_ma_1205 (AUS), carte honnête sans lecture dans Heute + repli ; AUS = prod au caractère près (carte 1377 e4dcc23de24f) ; client 14/14, droits 8/8, Chromium 24/24, UTC+Berlin ; preuve 137 en cours.
+- 05.12 18:03Z — contrôle horaire : C GO RC (07257f7ae9) ; int6 : K1-14 → P8 fusionne train25 ; train25 bancs en cours ; M12 lot 5 lancé (relecture NZ).
