@@ -180,3 +180,10 @@ Intégration 5 :
   - **Manifeste** (`node scripts/db-manifest.mjs vergleich`, 400000 comprise) : **0 écart** (2 711 acceptés).
   - **Build** : exit 0, **140 assets**.
 - Aucun rouge causé par la fusion. Aucune borne relevée, aucune assertion affaiblie.
+
+### 12.3 Prod 36f731e830 (train 18, M40-P5) — tête `m10/a-integration-5-1204` @ **86bb83e13b**
+- **Fusion (merge, jamais rebase)** de la prod 36f731e830 (train 18, base b00df8f9fd ; 24 fichiers, aucune migration) dans e9f23d78d0 → **86bb83e13b**, poussée en avance rapide. **Aucun conflit.** roles.js et styles.js (intouchables ; styles.js changé par train 18 : `.dka-akt`) = **prod à l'octet**, entrés par le merge, rien écrit à la main.
+- **Bancs** (`--maxWorkers=1`, sous `flock /tmp/banc.lock`) — 89 fichiers : les 16 bancs du delta, ceux qui importent une source du delta (DokumentAnsicht, LinienIcon, LnVersandSchirm, lnVersandDaten, projektDetailStil, styles/lnModul, styles/projektFormat), dont 5 Chromium, plus les 12 design.*, audit-schirm-rendu et audit-knopf-ohne-grund : **UTC 89/89 (1 722/1 722), Berlin 89/89 (1 722/1 722).**
+- **G2 seul** (deckel ⑤) : UTC 12/12, AN pire **578,6 ms** (AUS 536,6) ; Berlin 12/12, AN pire **640,8 ms** (AUS 468,3). ⇒ < 700 dans les deux fuseaux.
+- **Manifeste** : 0 écart (2 711 acceptés). **Build** : exit 0, **140 assets**.
+- Aucun rouge, aucun rejeu nécessaire. Aucune borne relevée, aucune assertion affaiblie.
