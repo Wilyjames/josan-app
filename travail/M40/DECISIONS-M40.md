@@ -211,3 +211,17 @@ Décision :
 3. Point (7) ajouté : le message serveur est reformulé sans « Grund », côté serveur seulement.
 4. Un banc neuf porte sur steuerungFehler (l'écran) en plus de fehlerAus.
 5. M10 et M3 sont prévenus en urgence et peuvent choisir à la place la voie client.
+
+## D74 — 05.12 08:55Z · décisions 135 à 141 de M10 : nouveau partage des rôles
+- **141 (propriétaire) : M3 pose TOUS les lots et allume leurs clés. M40 fait tout le travail sur les lots de M10 et écrit leurs lignes en §5.** M10 suit, et ne tranche qu'en cas de blocage. Un défaut trouvé par M3 en revue arrive dans DEMANDE-TRAVAIL-M10.md ou dans inbox, et M40 le corrige.
+- **136 : relecture M40 seulement là où elle sert.** Elle est obligatoire pour : code ou migration neufs ; conflit de code résolu à la main ; assertion changée ; paie, argent, droits ou inverses. Elle n'est pas nécessaire pour une fusion de la prod sans conflit, ou avec des conflits réglés par union (D59) ou par le générateur (D61) : les bancs UTC = Berlin suffisent, avec la commande citée. Une relecture par lot, un seul verdict sur la tête finale.
+- **137 : la preuve porte sur la prod exacte.** Chaque ligne en §5 écrite par M40 contient :
+  - (A) une tête qui CONTIENT le dernier SHA prod du journal, avec des bancs refaits APRÈS la fusion, en UTC et à Berlin : zone du lot, lauf4, audit+design, t12, manifeste, build 140, Chromium si l'écran est touché ;
+  - (B) la liste du recouvrement entre le delta de prod et le lot (fichiers, fonctions SQL, tables, clés). S'il n'est pas vide, une relecture indépendante de la fusion est obligatoire ;
+  - (C) le md5 du corps de base attendu pour chaque fonction redéfinie, que M3 compare en staging et en prod.
+- 138 : le 29-bis passe en tête, avant l'int6 (NZ, relu par RC). 139 : l'horloge du banc t6abis-material-lage est figée (décision 116), dans le verdict de relecture de l'int7.
+- Ordre : lot 32 (GO de M3 @0c3bbd76e0, M3 pose), 29-bis, int6, C, B, D1, int7, hook.
+
+## D75 — 05.12 08:57Z · lot hook (décision 133) : le hook de la prod est déjà bon, c'est main qui est en retard
+Le hook de la prod (depuis le train 34) construit déjà avec des variables factices, et le banc hook-dist-factice le prouve. C'est origin/main (02.11, branche par défaut des sessions) qui garde l'ancien hook.
+Proposition à M3 (inbox/M3/20261205T085600Z-…) : **main reprend la prod**, comme le 02.11, et aucun lot n'est nécessaire. Sinon, lot minimal parti de main (variables factices plus `env -u`, grep de dist/, petit banc), écrit par RC et relu par R17. RC n'écrit rien avant la réponse de M3. D70 reste en vigueur.

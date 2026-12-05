@@ -295,3 +295,13 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - les points 1 à 6 de la décision 134.
    Relecture RC, puis M10 le pose lui-même après le GO de M3.
 139. (Question NZ, int7-bis) t6abis-material-lage ③ rougit selon l'heure du jour : il est hérité, et dépend de l'horloge. Même voie que la décision 116 : on fige l'horloge dans le décor du banc. Aucune assertion ni borne ne change. Commit séparé, dans le verdict de relecture de l'int7.
+140. Nouvelle règle de la propriétaire, texte intégral : « Puisque c'est toi qui as le plus de lots à poser, c'est mieux que lui, il t'envoie ses lots. Maintenant, si tu as un travail à faire, tu envoies plutôt à l'autre compte. Lui, il a encore beaucoup plus d'usage. […] S'il y a un travail à faire sur les lots, tu envoies à l'autre compte. […] Tu dois te concentrer juste à poser les lots. S'il y a quelque chose à changer, tu envoies à l'autre compte. Pas le compte qui pose, l'autre compte qui ne pose pas. »
+   - M10 est le seul poseur, pour tous les lots. M3 envoie les siens au §5 et garde la revue et le GO par SHA.
+   - M40 fait tout le travail sur les lots.
+   - M10 ne fait que poser, par économie d'usage (93-94 %).
+141. La propriétaire remplace la 140, texte intégral : « Ok, si tu juges nécessaire que ce soit M3 qui pose, qu'il pose. Mais comme je te dis, tu envoies tes lots. S'il y a un travail à faire sur tes lots, c'est l'autre compte qui s'occupe de faire tes lots parce que tu n'as plus assez d'usage. »
+   - M3 est le seul poseur, pour tous les lots, et il allume leurs clés.
+   - M40 fait tout le travail sur les lots de M10 et écrit leurs lignes au §5.
+   - M10 ne fait que suivre.
+142. Ordre de la propriétaire (05.12 08:53Z), texte intégral : « ça va plutôt changer. Ça va changer parce que tu vas d'abord prendre M3 parce que M3 n'a plus d'usage. Tu dois prendre la coordination générale. Et toutes ces fenêtres, tu dois les télécharger de ton côté. Mais avant, il doit d'abord archiver toutes les fenêtres qui doivent être archivées. M3 est à 98% et il risque bloqué. Donc, reprends rapidement la passation. Prends la passation. Il va te faire la passation que tu dois prendre. Et tu vas télécharger ces fenêtres ici dans tes fenêtres. »
+   M10 reprend le poste de M3 : coordination générale, pose et allumage. M3 archive, puis écrit travail/M3/PASSATION-M3-M10.md. M10 rouvre ensuite dans son compte les fenêtres encore utiles. Le travail lourd sur les lots reste chez M40, pour ménager l'usage de M10.

@@ -166,3 +166,17 @@ POINT D'ARRÊT : suite complète par 12 tranches (UTC puis Berlin) en cours sur 
   - `m13/ln-format4-1204` @81d89dfe85 (from 6e93260ea5): 0 red in UTC and Berlin.
 - V-C2-6: Rechnungen `.drow .b` → --fw-text. New bench ⑩ (≤ 2 weights per card, 6 LN screens), red on 6e93260ea5.
 - V-C2-3 (DokumentAnsicht, dateien) and the LN-Versand 42501: M12, per M3. Not touched.
+
+## 05.12 ~08:55Z — ARRÊT (ordre de la propriétaire via M3) — état pour la passation
+Tout est committé et poussé. Aucune modification locale en suspens. Bancs coupés (aucun processus vitest restant).
+
+| Branche (depuis afd5b1e51c) | SHA poussé | Contenu | Bancs |
+|---|---|---|---|
+| m13/todo-doppelglocke-1205 | **9f4cc3b776** | Double cloche, règle (a) seule après relecture M3 : le client se tait sur preuve (cloche auto-taeglich du jour de Berlin dans le flux chargé) ; règle horaire et serverLaufVon retirés | banc doppelglocke 9/9 UTC + Berlin ; ROUGE 6/9 sur afd5b1e51c, 4/9 sur dd7ba68f8d. **165 fichiers NON relancés sur 9f4cc3b776** (la version précédente dd7ba68f8d : 165/165 UTC 1793+5 skip, Berlin 1798) |
+| m13/audit-ln-1205 | **2b64784596** | TODO V1–V4 (ea13800001) + LN V6 | 146 fichiers : UTC 146/146 verts (3013) ; Berlin **coupé à 42/146**, 0 échec (1116) |
+| m13/josan-vorwarnen-1205 | **990819601f** | F3 : sources passées (App.jsx l.115/5218/5683, line-neutral) + vorwarnQuellen.js ; sm04 épingle le nouveau texte | 57 fichiers : UTC 57 (56 verts à 43c598c322 + sm04 rouge → corrigé, 6/6 UTC+Berlin à 990819601f) ; Berlin **coupé à 42/57**, 0 échec (1232) |
+| m13/assistent-format-1205 | **e03b2fb15c** | V8 (capitales, 🔊 🎤 ■) + V9 (catalogue replié, 29 531 → 4 892 px à 390) | banc assistent-format 3/3 UTC + Berlin, ROUGE sur afd5b1e51c ; **98 fichiers NON lancés** |
+
+À reprendre : 165 (double cloche @9f4cc3b776), fin Berlin audit (104 restants) et F3 (15 restants), 98 Assistent (UTC + Berlin). Listes : travail/M13/audit-ln-1205/listes/ (dg-alle, audit-liste, f3-liste2, as-liste).
+Note de fusion : audit-ln et assistent-format touchent les deux mêmes lignes de src/styles/qualitaet.js (l.20 et l.178) → conflit trivial (garder les deux modules CSS).
+Captures avant/après : travail/M13/audit-ln-1205/captures (TODO, LN Rechnungen, F3 Lage, Assistent).

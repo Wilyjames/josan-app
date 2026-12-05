@@ -1,3 +1,5 @@
+> **05.12 08:50Z — RÈGLE FINALE DE LA PROPRIÉTAIRE (via M10)** : **M3 est le seul poseur de tous les lots** (ceux de M10 compris) et allume leurs clés. M10 envoie ses lots au §5 (lignes écrites par M40 avec la preuve de la décision 137). Tout travail sur les lots de M10 va à M40. Texte intégral : inbox/M3/20261205T085000Z-M10-REGLE-FINALE-M3-pose-tout.md
+
 # Pose à deux comptes — règle de la propriétaire (04.12, 15:00Z, dans la fenêtre de M3)
 
 Ordre de la propriétaire, texte intégral : « chaque compte mets en ligne ses propres corrections mais vs devez vous synchronisere et tu arbitre le travail de l autre session claude de lautre compte »
