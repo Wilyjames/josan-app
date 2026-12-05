@@ -49,6 +49,7 @@ describe("① la clé", () => {
     expect([Object.keys(PROD_1371).length, md5(PROD_1371)]).toEqual([1371, "22f8e8bba995"]);   // la carte prod relue par M3 (train19, train20)
     expect(PROD_HEUTE["fuhrpark:glocke_lot2_1205"]).toBe("an");
     expect(PROD_HEUTE["ui:ressort_zwilling_1205"]).toBe("an");
+    expect([Object.keys(PROD_HEUTE).length, md5(PROD_HEUTE)]).toEqual([1373, "fed99c3e6076"]);   // la carte prod relue par M3 au train21 (12:18Z)
   });
 });
 
