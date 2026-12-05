@@ -143,3 +143,26 @@ Texte intégral : « Tout doit être en production avec toutes les clés allumé
 2. L'allumage reste l'affaire de M3 (règle des deux comptes, cmp paie avant/après). Aucune fenêtre M40 n'allume de clé.
 3. Exceptions (« sauf celles dont je ne veux pas ») : la propriétaire tranche. La question lui est posée pour les 13 clés laissées AUS exprès par des décisions antérieures (liste de M3, journal CMP-PAIE-1122, 06:16Z).
 4. Paie et argent : niveau 1 au plus, toujours un humain qui décide. Allumer une clé ne change rien à cette règle.
+
+## D65 — 05.12 07:27Z · lot 29 (NZ) : où s'applique la garde de netz_steuerung_zurueck
+Q29 vise un retour « vers une version qui n'est pas celle d'avant la décision ». La réponse 29 de M3 dit : « le reste de la fonction ne change pas ».
+Décision :
+- La garde (raise en allemand, 55000) ne joue que si la décision du 02.12 est en vigueur (netz_echt_alles_tx()).
+- Elle refuse tout retour dont le plan baisse une ligne de classe paie, ou dont un défaut stufen_standard tombe sous le défaut en vigueur.
+- Le retour sur vorher_version (l'interrupteur de la décision en un clic, geste humain de la Leitung prévu par 000520) reste permis.
+- Le banc compte 5 cas. Le cas ③ prouve que l'interrupteur est inchangé.
+- Le rapport l'écrit en clair, et M3 peut resserrer à sa revue renforcée.
+
+## D66 — 05.12 07:27Z · D1 : rouges causés par la fusion de la prod → D1 refusionne la C finale
+Les faits : D1 est un delta de 6 commits sur une C ancienne (base a7d700c21f) ; 31 commits de C n'y sont pas. Les rouges causés (D-C2-3 ④ = 119 ; les 8 empreintes AUS ln-versand = D15) sont déjà réglés dans C.
+Décision :
+1. R17 pousse ses 3 commits locaux comme état intermédiaire, avec des rouges nommés, pas pour la pose.
+2. Après le GO sur la fusion de C, R17 fusionne la tête C finale dans D1.
+3. S'il reste un écart sur des fixtures ou des bancs propres à D1, R17 refait la preuve D15 pour la version D1, en commit séparé.
+4. D1 est posée après C.
+
+## D67 — 05.12 07:27Z · la prod bouge souvent (afd5b1e51c, adac-speichern) : règle de fusion
+- Prod = afd5b1e51c (M3, 07:10Z). Elle contient 92fc1205c6, plus 7 fichiers fuhrpark.
+- Règle : chaque lot fusionne la prod du moment juste avant sa ligne en §5, dans un commit séparé, et la même relecture couvre ce dernier merge. Bancs : zone touchée, lauf4 si un registre rougit (par le générateur), t12, manifeste, build 140, audit+design.
+- int6 : P8 fusionne afd5b1e51c maintenant, et R17 rend un seul verdict sur la tête finale.
+- Lignes en §5 : M10 autorise « M10 (par M40) » s'il tarde (décision 126).
