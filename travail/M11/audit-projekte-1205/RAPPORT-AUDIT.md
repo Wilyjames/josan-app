@@ -130,3 +130,13 @@
 - **Build :** les 4 VITE_SUPABASE_* sont factices (http://127.0.0.1:9).
   - Dans dist/ : 0 domaine de projet réel. Il ne reste que les jokers `*.supabase.co`/`*.supabase.in` de la CSP et `bank.supabase.co` de la garde ; `distPruefen` ne trouve rien. dist/ n'est pas commité.
 - **Captures :** celles de `d3-d4-d7/apres` restent valables. Le correctif ne change que la façon de lire le cache, avec la même clé et le même affichage.
+
+### Sur la prod c64e02ad4e (train 20) : branche 94468d83fc
+- **Fusion :** merge de c64e02ad4e sans conflit ; aucun rebase. `git diff c64e02ad4e HEAD` ne montre que les 11 fichiers de M11.
+- **Preuve 137 (le lot tient-il sur la nouvelle prod ?) :**
+  - les registres générés tiennent sans régénération : lauf4 `kontrollen --pruefen` rc=0, `db-manifest vergleich` 0 écart, WORTLAUT-ABDECKUNG identique à la date près ;
+  - aucune migration sur cette branche, donc pas de preuve C de corps de fonction.
+- **Bancs, liste refaite :** `listes/balayage-1205-c64e-1029.txt`, avec en plus ln-modus-gesperrt-browser de M12.
+  - UTC : 1028/1029 fichiers, 0 test rouge ; seule la garde Berlin de lauf4/banc-spielen échoue, comme sur c64e02ad4e.
+  - Berlin, ensuite : 1029/1029 fichiers, 11816 passed, 5 skipped.
+- **Build factice :** 140 fichiers dans assets/, 0 domaine réel, distPruefen 0.
