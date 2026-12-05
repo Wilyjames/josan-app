@@ -1455,3 +1455,17 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - material:bestand_niedrig_server_1204 : le destinataire n'est pas tranché ; la clé retire et ressuscite des cloches posées par le navigateur.
   - les 13 clés posées « aus » EXPRÈS par des décisions antérieures : josan.arbzg_tor, josan.vorwarnen, planung:arbzg_streng, planung:woche_archivieren, netz:testmodus_1201, netz:qe_saisie_1202, notifications:kv, verlauf:kv, tagesbericht:datenschutz, todo:frist_erinnerung, ui:responsive_gesamt, plan:treffpunkt_nur_uk_kraft, geld_sicht.material. La revue du 04.12 (3 relecteurs) avait conclu « aucune à allumer sans décision ».
 - prod : 20 clés _1204 à « an ».
+
+## 2026-12-05T06:27:34Z · M3 · PRIMAIRE (défaut #17) posé en PROD : m9/primaire-1205 @92fc1205c6 (base 08fbe1140e)
+- primaerKnopf.js, jetons seuls :
+  - désactivé : --tx-muted sur --flaeche-tief (LN-Versand clair 2,01 → 4,82 ; sombre 3,0 → 6,78) ;
+  - actif sombre : --nacht-gold (7,4).
+  - Le clair actif est inchangé.
+- banc primaire-kontrast 12/12 en UTC et Berlin (4 rouges sur la base). 108 fichiers et 2059 tests verts en UTC et Berlin ; ein-wort 52/52.
+- captures avant/après vues par M3 : désactivé gris lisible, actif or franc en sombre, pas de hero.
+- staging : cmp IDENTIQUE, smoke 0 erreur.
+- prod :
+  - deploy 06:22:13Z → 06:22:54Z ;
+  - carte INCHANGÉE (nouvelle référence après les allumages : 1369 clés, fcbbca8787dd) ;
+  - cmp IDENTIQUE ; 0 erreur.
+- prod = 92fc1205c6

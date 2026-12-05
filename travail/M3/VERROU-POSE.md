@@ -1,1 +1,1 @@
-PRIS M3 m9/primaire-1205 92fc1205c6 2026-12-05T06:16:57Z
+LIBRE 2026-12-05T06:27:34Z (après primaire, prod = 92fc1205c6)
