@@ -15,7 +15,7 @@ import { useMemo, useState, useEffect, useRef } from "react"; import SucheKopf f
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../../data/queryClient.js";
+import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
@@ -1328,7 +1328,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
             <div className="warn-gross" role="alert" data-testid="renta-ohne-lohn">
               ⚠ <b>{tt("Ohne Lohnkosten — die Marge ist unvollständig.")}</b>{" "}
               {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „Lohn nicht sichtbar“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
-            </div>}{!lohnUnbekannt && res.zeilen.some((r) => r.kleineGruppe) && <div className="hint" role="note" data-testid="renta-kleine-gruppe-hinweis">⚠ {tt(KLEINE_GRUPPE_HINWEIS)} — {tt("die Lohnsumme der mit ⚠ markierten Baustellen ruht auf weniger als drei Personen.")}</div>}
+            </div>}{!lohnUnbekannt && res.zeilen.some((r) => r.kleineGruppe) && <div className="hint" role="note" data-testid="renta-kleine-gruppe-hinweis">⚠ {tt(KLEINE_GRUPPE_HINWEIS)} — {tt("die Lohnsumme der mit ⚠ markierten Baustellen ruht auf weniger als drei Personen.")}</div>}{!!res.zeilen.length && mieteNichtGemessen(ctx.drole, queryClient.getQueryData(["material", "inventar"])) && <div className="warn-gross" role="alert" data-testid="renta-ohne-miete">⚠ <b>{tt(MIETE_NICHT_GEMESSEN_TITEL)}</b>{" "}{tt(MIETE_NICHT_GEMESSEN_TEXT)}</div>}
 
           {/* L'autre cas : les chiffres VIENNENT d'un dépôt. Un agrégat est une
               photo, pas la vérité vivante — on donne sa date, et l'on nomme les
