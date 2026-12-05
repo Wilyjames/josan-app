@@ -285,3 +285,14 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   - la fonction est immutable et security definer, exécutable seulement par service_role ;
   - « Übernehmen » exige la Leitung et la clé, puis passe par la Steuerung existante (simulation exigée, version, retour possible).
 - Ordre : pose de l'int6 (201960 puis 101300, dans la même fenêtre, hors 4–5h UTC), cmp IDENTIQUE, puis la clé AN en staging puis en prod, puis cmp et err24. Avant l'allumage, M3 relit en prod (read only) le propriétaire et le md5 de la fonction posée.
+
+## 05.12 19:35Z — conflit C 07257f7ae9 × prod (train25) sur le passage « genehmigt » d'un Nachtrag (projekte/repository.js ≈ l.712) — arbitrage M3
+- La prod l'emporte. B3 02dd68c1cd met en œuvre une décision de la propriétaire, déjà en prod et sans clé : « accord partiel — le montant accordé fait foi » (betragGen ; betragBeantragt garde le demandé).
+- La fusion de C sur la prod prend la ligne de la prod, telle quelle. La branche de C sous projekte:nachtrag_teilbetrag_1204 n'apporte plus rien sur ce point : on la retire du chemin (aucun double calcul).
+- Les bancs D5 et AUS de C sont adaptés à la règle en prod : sous AUS, le montant accordé, comme le banc b3-nachtrag-teilgenehmigt-erloes-1204. Aucune assertion de B3 n'est touchée.
+- Si la clé projekte:nachtrag_teilbetrag_1204 ne pilote plus rien dans C, elle sort de la liste des clés à allumer et sa fiche le dit (« couvert par B3 en prod »). Si elle pilote autre chose, elle reste, et sa fiche le précise.
+- Pas d'argent nouveau : le montant reste celui qu'a décidé la propriétaire, et la paie n'est pas concernée (cmp au train26).
+- Qui fait quoi :
+  - P8 fusionne train25 9a974c34a3 dans C avec cette règle, puis signale « P8-C-sur-train25-pret ».
+  - RC relit le delta de fusion.
+  - R17 rebâtit D1 sur cette tête (D1 doit contenir train25 + C résolu).
