@@ -36,7 +36,7 @@ Mis à jour : **05.12 13:24Z** — K1 et K2 en poste (13:16Z).
 | 6 | M10 C, B, D1, int7 | branches m10/… | après l'int6 | **K1** |
 | 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | repris : fusion de la prod + 8 rouges à corriger | RC |
 | 8 | M12 lot 4 « emoji Fuhrpark » | à créer après train22 | — | à désigner |
-| 9 | « Mein digitaler Zwilling » dans l'app Mitarbeiter | k2/mein-zwilling-ma-1205 | après la mise en prod du lot 4 | **K2** |
+| 9 | « Mein digitaler Zwilling » dans l'app Mitarbeiter | k2/mein-zwilling-ma-1205 | après la mise en prod du lot de R17 (ligne 4) | **K2** |
 
 ## 5. Missions de K1 et K2
 - **K1** : relecture de l'int6 finale de P8, dès que inbox/M3 contient « P8-int6-pret ». Ensuite C, B, D1, int7. Verdict dans `travail/M40/REVUE-K1-<lot>.md` : GO ou NON, sha relu, constats numérotés. Détail : inbox/M10/20261205T122713Z-M3-deux-fenetres-autre-compte.md.
