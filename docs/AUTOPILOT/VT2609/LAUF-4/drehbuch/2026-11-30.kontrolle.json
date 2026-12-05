@@ -3228,7 +3228,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:585"
+     "quelle": "src/modules/fuhrpark/repository.js:586"
     }
    },
    "erwartet": {
@@ -3319,7 +3319,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:585"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:586"
      },
      {
       "was": "état final",
@@ -3356,7 +3356,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:585"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:586"
      },
      "endzustand": "dernier écrivain gagne : verbrauchAuto 8 et verbrauchBus 10,5 ; deux lignes verbrauch_einstellungen_gespeichert, le vorher de la seconde est le nachher de la première (rien de perdu au journal)"
     }
@@ -3648,7 +3648,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:523"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:524"
      },
      {
       "was": "état final",
@@ -3685,7 +3685,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:523"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:524"
      },
      "endzustand": "la période porte le bis du premier onglet (02.12) ET le von du second (01.12) : le champ non fourni garde la valeur de l'état frais ; deux lignes zuordnung_periode_bearbeitet"
     }
@@ -3989,7 +3989,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:447"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:448"
      },
      {
       "was": "état final",
@@ -4026,7 +4026,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:447"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:448"
      },
      "endzustand": "l'historique porte la période de m08 (close au von de la seconde) et celle de m04, ouverte ; m04 est le conducteur courant (la relève nominale d'une période ouverte sur une période ouverte n'est pas un chevauchement) ; deux lignes zuordnung_periode_gespeichert"
     }
@@ -23216,7 +23216,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:585"
+     "quelle": "src/modules/fuhrpark/repository.js:586"
     }
    },
    "erwartet": {
@@ -24531,7 +24531,7 @@
      "filter": {
       "key": "eq.state:fuhrpark"
      },
-     "quelle": "src/modules/fuhrpark/repository.js:274"
+     "quelle": "src/modules/fuhrpark/repository.js:275"
     }
    },
    "erwartet": {
@@ -34234,7 +34234,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:989"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:990"
      },
      {
       "was": "état final",
@@ -34271,7 +34271,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:989"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:990"
      },
      "endzustand": "le véhicule est retiré une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus et rend geloescht:false ; une seule ligne fahrzeug_geloescht"
     }
@@ -34646,7 +34646,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:558"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:559"
      },
      {
       "was": "état final",
@@ -34683,7 +34683,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:558"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:559"
      },
      "endzustand": "la période est supprimée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et ne change rien, mais trace une ligne zuordnung_periode_geloescht avec unbekannt:true"
     }

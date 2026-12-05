@@ -8,13 +8,13 @@
 //  vider), le même que <ModulSuche>. Classes existantes seulement (banc
 //  design.klassen-existieren) ; ModulSuche.jsx n'est pas touché.
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { gemI } from "../gemeinsam/emojiGemeinsam.jsx";   // M12 lot 5 : ui:emoji_gemeinsam_1205 (AUS : la loupe d'hier)
 
 export default function FilterSuche({ wert = "", setzen, platzhalter, label, inputClass, ...rest }) {
   const setze = (v) => { if (typeof setzen === "function") setzen(v); };
   return (
     <div className="fsearch-bar" role="search">
-      <span className="fsearch-ic" aria-hidden="true">🔍</span>
+      <span className="fsearch-ic" aria-hidden="true">{gemI("🔍")}</span>
       <input type="text" inputMode="search" enterKeyHint="search" autoComplete="off" className={inputClass}
         aria-label={label || platzhalter} placeholder={platzhalter} value={wert}
         onChange={(e) => setze(e.target.value)}

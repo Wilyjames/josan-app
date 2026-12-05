@@ -18,7 +18,7 @@
 //  téléphone ; le reste dans `modulSucheStil.js`, en jetons seulement.
 // ============================================================
 import { useEffect, useId, useInsertionEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { gemI } from "./emojiGemeinsam.jsx";   // M12 lot 5 : ui:emoji_gemeinsam_1205 (AUS : la loupe d'hier)
 import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
 import { modulSuchen, trefferFlach, suchAktiv, istSuchTaste } from "./modulSuche.js";
 import { stilEinsetzen } from "./modulSucheStil.js";
@@ -97,7 +97,7 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
     <div className="fsearch msuche no-print" data-modulsuche={modulId}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOffen(false); }}>
       <div className="fsearch-bar" role="search">
-        <span className="fsearch-ic" aria-hidden="true">🔍</span>
+        <span className="fsearch-ic" aria-hidden="true">{gemI("🔍")}</span>
         <input ref={setFeld} type="text" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
           role="combobox" aria-label={label || lang} aria-autocomplete="list"
           aria-expanded={sichtbar} aria-controls={sichtbar && flach.length ? listId : undefined}

@@ -8,6 +8,8 @@
 //   ③ les deux mondes ont les MÊMES fonctions publiques : même corps (prosrc) à l'octet, même security definer, même search_path,
 //      mêmes droits anon / authenticated / service_role. (201320 repose un instant netz_eskalation_ketten sur le corps de 100050
 //      + la ligne T17 ; 201950, posée ensuite dans la même pose, rend le corps de 201910 + la ligne T17 : l'état final est le même.)
+//   ④ (M40-I7B, 05.12, int7-bis) : l'intégration 7 se pose après l'int6 ; le monde B est donc « sans [...INT6, ...INT7] », puis INT6,
+//      puis INT7 (202210/202220 exigent 200700 de l'int6). Un ajout de liste : aucune assertion retirée, aucune borne relevée.
 //  Aucune donnée de personne, aucune donnée de paie.
 //  M40-P8 (05.12), décision D78 : 20261205101300 (int6, posée par M3 juste après 201960, dans la même fenêtre) s'ajoute à la pose
 //  de l'int6 (INT6_NACH). Dans B, 201960 écrase d'abord les corps du lot 2 de M12, puis 101300 pose M12 + T6a : l'état final
@@ -26,6 +28,15 @@ const INT6 = [
   "20261204201960_fuhrpark_signal_regler_waechter.sql", "20261204201970_netz_geld_stufe_setzen.sql",
   "20261204201980_netz_verteilung_paie_vorsicht.sql", "20261204201990_netz_schritt_ende_greffe.sql",
 ];
+// M40-I7B (05.12, int7-bis, R17 point 2 de la refusion) : les 7 migrations de l'intégration 7, posées APRÈS l'int6 (décisions 111, 115).
+// Le monde B les écarte AUSSI : sinon 202210 jouerait dans le monde « sans int6 » et refuserait (42883) sans netz_signal_regler_* de 200700,
+// et 202220 sans netz_signal_regler_leitung (200700). Monde B = ohne [...INT6, ...INT7], puis INT6, puis INT7. Aucune assertion retirée.
+const INT7 = [
+  "20261204202100_netz_signale_server_plan.sql", "20261204202110_netz_signale_server_plan_s57.sql",
+  "20261204202120_netz_signale_server_plan_s90.sql", "20261204202130_netz_signale_server_plan_s70.sql",
+  "20261204202140_netz_signale_server_plan_s80.sql", "20261204202210_netz_signal_regler_waechter_tage.sql",
+  "20261204202220_netz_material_rueckgabe_lage.sql",
+];
 
 // D78 : posée juste après 201960, dans la même fenêtre (ordre de pose réel)
 const INT6_NACH = ["20261205101300_fuhrpark_signal_regler_nach_lot2.sql"];
@@ -38,8 +49,9 @@ const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecde
 let A, B;
 beforeAll(async () => {
   A = await weltAufbauen();
-  B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH] });   // D78 : et sans 101300
+  B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH, ...INT7] });   // D78 : et sans 101300 ; M40-I7B : l'int7 aussi, posée après l'int6
   for (const f of [...INT6, ...INT6_NACH]) await spielen(B, f);
+  for (const f of INT7) await spielen(B, f);
 }, 3_600_000);
 afterAll(async () => { await A?.close(); await B?.close(); });
 

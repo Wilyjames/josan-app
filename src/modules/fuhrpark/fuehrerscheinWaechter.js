@@ -10,6 +10,7 @@
 // ============================================================
 import { TUEV_STUFEN } from "./logic.js";
 import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { fsDatum } from "./glockeLot2.js";   // M12 lot 2 · D3 : JJ.MM.AAAA sous fuhrpark:glocke_lot2_1205 (AUS : la date brute d'hier)
+import { seuilsVon, labelNach, prioNach, text60Nach, FS_SIGNAL } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis : les seuils réglés (clé zwilling:signal_regler_1204 AN ; AUS : hier)
 
 export const FS_PRAEFIX = "fz-fs:";
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
@@ -22,6 +23,7 @@ export function fuehrerscheinStufe(fs, now = new Date()) {
   const tage = berlinTageDiff(a, b);
   if (tage == null || Number.isNaN(tage)) return null;
   if (tage < 0) return { stufe: TUEV_STUFEN[TUEV_STUFEN.length - 1], tage, abgelaufen: true };
+  const se = seuilsVon(FS_SIGNAL); if (se) { const stufe = labelNach(tage, se.tage); return stufe == null ? null : { stufe, tage, abgelaufen: false }; }   // lot T6a-bis : les seuils réglés (la règle de _fz_fs_soll / _fz_fs60_soll) (hier : 60 / 30 / 7)
   const erreicht = TUEV_STUFEN.filter((s) => tage <= s);
   return erreicht.length ? { stufe: erreicht[erreicht.length - 1], tage, abgelaufen: false } : null;
 }
@@ -33,8 +35,8 @@ export function fuehrerscheinMeldungen(fuehrerscheine, namen = {}, now = new Dat
     const st = fuehrerscheinStufe(fs, now);
     if (!st) continue;
     const key = `${FS_PRAEFIX}${maId}:${fs.gueltigBis}:${st.abgelaufen ? "abgelaufen" : st.stufe}`;
-    const wann = st.abgelaufen ? `ist ABGELAUFEN (${fsDatum(fs.gueltigBis)})` : `läuft ${STUFE_TEXT[st.stufe]} ab (${fsDatum(fs.gueltigBis)})`;   // D3 (audit M12 05.12, M3) : JJ.MM.AAAA sous la clé, comme le serveur (20261205100200)
-    const prioritaet = st.abgelaufen || st.stufe <= 7 ? "kritisch" : st.stufe <= 30 ? "hoch" : "normal";
+    const wann = st.abgelaufen ? `ist ABGELAUFEN (${fsDatum(fs.gueltigBis)})` : `läuft ${(st.stufe === 60 && text60Nach(FS_SIGNAL)) || STUFE_TEXT[st.stufe]} ab (${fsDatum(fs.gueltigBis)})`;   // lot T6a-bis (décision M10 62) : le texte du palier 1 suit le 1er seuil réglé (hier : STUFE_TEXT) ; M9 int7 : + D3 du lot 2 de M12 (prod), fsDatum sous fuhrpark:glocke_lot2_1205
+    const prioritaet = (!st.abgelaufen && st.tage > 0 && prioNach(FS_SIGNAL, st.stufe)) || (st.abgelaufen || st.stufe <= 7 ? "kritisch" : st.stufe <= 30 ? "hoch" : "normal");   // lot T6a-bis : priorité réglée (J et abgelaufen restent kritisch) (hier : la seule ligne de droite)
     const titel = st.abgelaufen ? "Führerschein ist ABGELAUFEN" : "Führerschein läuft ab";
     const name = namen[maId] || "Mitarbeiter";
     out.push({ id: `${key}:dispo:fuhrpark`, an: "dispo:fuhrpark", typ: "fz_fuehrerschein", prioritaet, titel,
