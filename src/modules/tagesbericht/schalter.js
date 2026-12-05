@@ -93,6 +93,15 @@ export const MENUE_EINTRAG_MEIN_ZWILLING = "Mein digitaler Zwilling";
 export function meinZwillingAn() {
   try { return tagesberichtAn() && schalterAn(MEIN_ZWILLING_SCHALTER) === true; } catch { return false; }
 }
+/** HOTFIX 05.12 (propriétaire, via M3 18:15Z) — « Mein Zwilling premium » : clé client `ui:mein_zwilling_premium_1205`.
+ *  AUS (absente, « aus », toute autre valeur, carte illisible) = l'écran de la prod à l'octet. AN : en-tête sobre avec la
+ *  date, une seule carte calme quand rien n'est en cours, seuls les domaines non vides en carte, Vertretung compacte.
+ *  Rendu seul : aucune RPC, aucun droit, aucune vue. Lue au rendu (comme ui:ressort_zwilling_1205), sans bit de repeinte.
+ *  Fiche : docs/schalter/ui-mein-zwilling-premium-1205.md. */
+export const MEIN_ZWILLING_PREMIUM_SCHALTER = "ui:mein_zwilling_premium_1205";
+export function meinZwillingPremiumAn() {
+  try { return schalterAn(MEIN_ZWILLING_PREMIUM_SCHALTER) === true; } catch { return false; }
+}
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */
 export function tagesberichtAn() {
