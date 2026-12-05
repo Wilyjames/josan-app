@@ -34,6 +34,8 @@ export const STANDARD_NACH_W4 = Object.freeze({
   // 14.11.2026 · A8 (F94 / L-REFUS-10 H3, DECISIONS-1111 n° 30) : la Geschäftsführung entre dans le standard de « Führerscheine pflegen »
   //  (la ligne role_permissions est à 20261111308000) ; nom du fichier = celui que pose A.mig pour 433210.
   "sonder.fuehrerschein_pflegen": { neu: ["chefin"], migration: "20261113433210_f94_gf_fuehrerschein_standard.sql" },
+  // 04.12.2026 · lnb-projekte (Proprietaire : « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md) : le LN-Management VOIT Projekte (pour LN-Versand).
+  "ansicht.projekte": { neu: ["lnb"], migration: "20261204400000_lnb_ansicht_projekte.sql" },
 });
 // L'ordre du Standard dans la W4 : master puis l'ordre des profils (roles.js DROLE_ORDER) — un profil `weg` y reprend sa place.
 const W4_ORDNUNG = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "mitarbeiter"];
