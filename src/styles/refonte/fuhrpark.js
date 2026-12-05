@@ -19,6 +19,9 @@
 // (bornés à .rf-fuhrpark, repris sous [data-theme=dark]). Tailles de texte : px exacts des planches ; au
 // téléphone, le montant des tuiles garde son jeton (les 26 px de la planche 82 déborderaient un montant en euros).
 // Hauteurs réduites (28/36 px) seulement au-dessus de 640 px : au téléphone, les cibles gardent 44 px.
+// AUDIT M12 05.12 (F1/F2, décision M3 08:47Z) : la règle des cibles ≥ 44 px vaut à 390 ET à 1280 — boutons et champs
+// font 44 px partout ; une pastille cliquable (.kf-chip[data-hinweis]) garde sa pilule de 24 px et répond au doigt sur
+// 44 px (zone tactile ::after, 10 px au-dessus et au-dessous).
 const R = ".rf-fuhrpark";
 
 // Chaque sélecteur, préfixé par la coque et la portée, en clair ET sous [data-theme=dark] (les couches
@@ -121,12 +124,13 @@ ${k(".tbl td.b")}{color:var(--tinte)}
 @media (min-width:641px){
  ${k(".sec>.sec-h")}{min-height:52px;flex-wrap:wrap}
  ${k(".sec-h>.sec-t")}{padding-top:14px;padding-bottom:14px}
- ${k(".sec-h .btn-ghost,.sec-h .btn-prim")}{min-height:36px;padding:0 12px}
+ ${k(".sec-h .btn-ghost,.sec-h .btn-prim")}{min-height:var(--tap,44px);padding:0 12px}
  ${k(".btn-ghost")}{font-size:13px}
- ${k(".btn-prim")}{min-height:36px;padding:0 14px;font-size:13px}
- ${k(".kf-item .btn-ghost.sm,.kf-item .btn-prim,.kf-item+.kf-lt-akt .btn-ghost,.kf-item+.kf-lt-akt .btn-prim")}{min-height:28px;height:auto;padding:0 9px;font-size:12px}
- ${k(".seg2 button")}{min-height:30px;padding:0 12px}
- ${k(".inp:not(.jw)")}{min-height:36px;font-size:13px}
+ ${k(".btn-prim")}{min-height:var(--tap,44px);padding:0 14px;font-size:13px}
+ ${k(".kf-item .btn-ghost.sm,.kf-item .btn-prim,.kf-item+.kf-lt-akt .btn-ghost,.kf-item+.kf-lt-akt .btn-prim")}{min-height:var(--tap,44px);height:auto;padding:0 12px;font-size:12px}
+ ${k(".seg2 button")}{min-height:var(--tap,44px);padding:0 12px}
+ ${k(".inp:not(.jw)")}{min-height:var(--tap,44px);font-size:13px}
+ ${k("button.btn-ghost,button.btn-prim,select")}{min-height:var(--tap,44px)}
  ${k(".lbl")}{font-size:13px}
 }
 @media (min-width:621px){
@@ -155,6 +159,11 @@ ${k(".tbl td.b")}{color:var(--tinte)}
  ${k(".kf-lt-betraege>.kf-lt-b")}{min-width:0;flex:1 1 140px;padding:14px 16px}
  ${k(".kf-lt-betraege>.kf-lt-b>b")}{font-size:var(--fs-2xl)}
 }
+/* F1/F2 (audit M12 05.12) : la case et son libellé, la pastille cliquable au doigt */
+${k(".fz-prot-check")}{min-height:var(--tap,44px);align-items:center;box-sizing:border-box}
+${k(".kf-chip[data-hinweis]")}{position:relative}
+${k(".kf-item-h:has(>.kf-chip[data-hinweis])")}{row-gap:20px}   /* deux pastilles passées à la ligne : leurs zones de 44 px ne se chevauchent pas */
+${k(".kf-chip[data-hinweis]::after")}{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 @media print{.shell ${R} .sec,.shell .sec${R}{box-shadow:none}}
 /* == ANKER-css-seite-fuhrpark == Les chiffres (Fahrten, Kilometer, Kraftstoff ; Gesamt, Kfz-Steuer, …) : une
    bande à filets au lieu de tuiles séparées dont la première peinte en beige, la même que Material et
