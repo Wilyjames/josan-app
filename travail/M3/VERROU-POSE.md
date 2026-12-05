@@ -16,3 +16,4 @@ PRIS M3 m3/train24-1205 4673c252db 2026-12-05T16:28:41Z (train24 : Mein Zwilling
 LIBRE 2026-12-05T16:49:55Z (après train24, front prod = 4673c252db, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200 + 112300)
 PRIS M3 m3/train25-1205 9a974c34a3 2026-12-05T20:01:33Z (train25 : e2 8b21440612 + NZ berichte-leer 24fcd6e6e5 + B f26d8c94d6 + M12 lot4 37202e723b ; front seul, aucune migration ; clés AUS à la pose)
 LIBRE 2026-12-05T20:18:46Z (après train25, front prod = 9a974c34a3, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200 + 112300)
+PRIS M3 m3/train26a-1205 f7dcc0fc8d 2026-12-05T20:41:34Z (train26a = int6 GO K1 : 17 migrations 200300…201990 + 101300 d'un seul tenant, edge netz-vorschlaege, puis front ; clés AUS à la pose)
