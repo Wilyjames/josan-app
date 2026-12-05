@@ -3,7 +3,7 @@
 Demande : propriétaire → M3, 05.12 18:15Z (vue en prod sur téléphone, 390 clair, compte Büro à une fonction sans rien en cours :
 « l'écran doit être plus premium »). Arbitrage M3 18:20Z : **variante sans trait** (garde design3b « aucun trait coloré à gauche »
 maintenu, sans exception ; l'action se signale par la pastille d'accent).
-Branche **`m10/mein-zwilling-premium-1205` @ e44a62188e**, un commit sur la prod **m3/train25-1205 @9a974c34a3** (parent direct).
+Branche **`m10/mein-zwilling-premium-1205` @ 51841ad9e0** (e44a62188e + correctif de props, NON M13 21:35Z), un commit sur la prod **m3/train25-1205 @9a974c34a3** (parent direct).
 
 ## Ce que fait le hotfix (client seul)
 - `tagesbericht/schalter.js` : `MEIN_ZWILLING_PREMIUM_SCHALTER`, `meinZwillingPremiumAn()` (vrai seulement pour `"an"`), lue au rendu
