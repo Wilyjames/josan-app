@@ -20,6 +20,8 @@
 //  le corps posé par 201960). Dans l'ordre réel, après 101300⁻¹ ces corps sont ceux du lot 2 de M12 : à sa place dans la chaîne,
 //  201960⁻¹ REFUSE (55000, rien d'écrit) et la chaîne continue ; 100910⁻¹ et 100200⁻¹ (train20, joués ensuite) rendent les corps
 //  d'avant M12. ② et ④ exigent ce refus à cette place ; le monde SANS et le re-aller restent exigés à l'octet.
+//  M3 16:04Z (ordre de retrait réel, par ajout) : ② rejoue 201960⁻¹ après le train20 (avant 100000⁻¹) — il passe, sans changer
+//  un octet (voie a : corps rendus).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -74,6 +76,14 @@ async function refusM12() {
   const nachher = []; for (const f of FZ) nachher.push(await body(f));
   expect(nachher).toEqual(vorher);
 }
+/** M3 16:04Z, ordre de retrait jusqu'avant le train20 : 101300⁻¹, 100910⁻¹ et 100200⁻¹, PUIS 201960⁻¹ — il passe (voie a : les
+ *  corps sont ceux qu'il rend) et ne change aucun octet */
+async function passeRendu() {
+  const vorher = []; for (const f of FZ) vorher.push(await body(f));
+  await db.exec(inv(R201960));
+  const nachher = []; for (const f of FZ) nachher.push(await body(f));
+  expect(nachher).toEqual(vorher);
+}
 const body = async (f) => (await db.query("select string_agg(p.prosrc, E'\\n--\\n' order by p.oid) s from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1", [f])).rows[0].s;
 
 beforeAll(async () => {
@@ -103,6 +113,7 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
     try {
       for (const n of [...POSE_REEL].reverse()) {   // D77 (a) : 100000⁻¹ entre l'int6 et l'int5
         if (n === R201960) { await refusM12(); continue; }   // K1-1 : 55000 à sa place, rien d'écrit ; le train20 rend ensuite
+        if (n === "20261205100000") await passeRendu();   // M3 16:04Z : après 100910⁻¹ et 100200⁻¹, 201960⁻¹ passe (corps = ceux qu'il rend)
         try { await db.exec(inv(n)); } catch (e) { throw new Error(`inverse ${n} refusé dans l'ordre inverse strict : ${e.code} ${e.message}`, { cause: e }); }
       }
       for (const { f, marken } of Object.values(FAELLE)) {
