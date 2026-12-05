@@ -54,12 +54,15 @@ export const KONTEN = Object.fromEntries([
  *  profil Geschäftsführung), compte connecté sans profil, anonyme. */
 export const SPALTEN = [...DROLES, "ma", "inaktiv", "ohne", "anon"];
 
-export async function weltAufbauen({ ohne = [], bis = null } = {}) {
+export async function weltAufbauen({ ohne = [], bis = null, vorMigration = null } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   await db.exec(SUPABASE_STANDARDRECHTE);   // les privilèges par défaut de la plateforme (comme scripts/audit-rls.mjs, db-test.mjs)
   await db.exec(STORAGE_DEKOR);
-  for (const f of migrationsListe()) if (!ohne.includes(f) && (!bis || f <= bis)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && (!bis || f <= bis)) {
+    if (vorMigration) await vorMigration(db, f);   // M10 (04.12, T13) : crochet facultatif (poser des données à une date de l'arbre) ; absent = comme hier
+    await spielen(db, f);
+  }
   await db.exec(fs.readFileSync(SEED, "utf8"));
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
   await db.exec("set session_replication_role = replica");

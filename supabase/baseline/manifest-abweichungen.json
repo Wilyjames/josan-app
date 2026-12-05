@@ -2547,6 +2547,88 @@
     "20261204100040": [
       "koerper:netz_reglage_schutz(p_ablauf text, p_nr integer)"
     ],
+    "20261204100050": [
+      "constraint:netz_eskalation_ketten.netz_eskalation_ketten_ablauf_id_check",
+      "constraint:netz_eskalation_ketten.netz_eskalation_ketten_kette_check",
+      "constraint:netz_eskalation_ketten.netz_eskalation_ketten_nr_check",
+      "constraint:netz_eskalation_ketten.netz_eskalation_ketten_pkey",
+      "constraint:netz_eskalation_ketten.netz_eskalation_ketten_version_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_ablauf_id_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_alt_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_art_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_check1",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_ergebnis_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_grund_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_neu_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_nr_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_pkey",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_quelle_check",
+      "constraint:netz_eskalation_versionen.netz_eskalation_versionen_version_check",
+      "funktion:netz_eskalation_an()",
+      "funktion:netz_eskalation_anwenden(p_entwurf jsonb, p_grund text, p_stand integer, p_ergebnis jsonb)",
+      "funktion:netz_eskalation_garde(p_ablauf text, p_nr integer, p_kette jsonb)",
+      "funktion:netz_eskalation_kanon(p_kette jsonb)",
+      "funktion:netz_eskalation_ketten()",
+      "funktion:netz_eskalation_leitung()",
+      "funktion:netz_eskalation_lesen()",
+      "funktion:netz_eskalation_pruefen(p_kette jsonb)",
+      "funktion:netz_eskalation_schutz(p_ablauf text, p_nr integer)",
+      "funktion:netz_eskalation_zurueck(p_version integer, p_grund text)",
+      "index:netz_eskalation_ketten_pkey",
+      "index:netz_eskalation_versionen_pkey",
+      "index:netz_eskalation_versionen_schritt",
+      "koerper:netz_eskalation_an()",
+      "koerper:netz_eskalation_anwenden(p_entwurf jsonb, p_grund text, p_stand integer, p_ergebnis jsonb)",
+      "koerper:netz_eskalation_garde(p_ablauf text, p_nr integer, p_kette jsonb)",
+      "koerper:netz_eskalation_kanon(p_kette jsonb)",
+      "koerper:netz_eskalation_ketten()",
+      "koerper:netz_eskalation_leitung()",
+      "koerper:netz_eskalation_lesen()",
+      "koerper:netz_eskalation_pruefen(p_kette jsonb)",
+      "koerper:netz_eskalation_schutz(p_ablauf text, p_nr integer)",
+      "koerper:netz_eskalation_zurueck(p_version integer, p_grund text)",
+      "recht:netz_eskalation_ketten anon",
+      "recht:netz_eskalation_ketten authenticated",
+      "recht:netz_eskalation_ketten service_role",
+      "recht:netz_eskalation_versionen anon",
+      "recht:netz_eskalation_versionen authenticated",
+      "recht:netz_eskalation_versionen service_role",
+      "spalte:netz_eskalation_ketten.ablauf_id",
+      "spalte:netz_eskalation_ketten.geaendert_am",
+      "spalte:netz_eskalation_ketten.kette",
+      "spalte:netz_eskalation_ketten.nr",
+      "spalte:netz_eskalation_ketten.version",
+      "spalte:netz_eskalation_versionen.ablauf_id",
+      "spalte:netz_eskalation_versionen.alt",
+      "spalte:netz_eskalation_versionen.art",
+      "spalte:netz_eskalation_versionen.ergebnis",
+      "spalte:netz_eskalation_versionen.geaendert_am",
+      "spalte:netz_eskalation_versionen.geaendert_von",
+      "spalte:netz_eskalation_versionen.grund",
+      "spalte:netz_eskalation_versionen.neu",
+      "spalte:netz_eskalation_versionen.nr",
+      "spalte:netz_eskalation_versionen.quelle",
+      "spalte:netz_eskalation_versionen.version",
+      "spalte:netz_eskalation_versionen.zurueck_auf",
+      "tabelle:netz_eskalation_ketten",
+      "tabelle:netz_eskalation_versionen"
+    ],
+    "20261204200000": [
+      "funktion:netz_geld_stufe1_an()",
+      "funktion:netz_geld_stufe1_klasse(p_ablauf text, p_nr integer, p_signal text)",
+      "funktion:netz_geld_stufe1_tx()",
+      "funktion:netz_geld_stufe1_verlauf(p_salz text)",
+      "koerper:netz_geld_stufe1_an()",
+      "koerper:netz_geld_stufe1_klasse(p_ablauf text, p_nr integer, p_signal text)",
+      "koerper:netz_geld_stufe1_tx()",
+      "koerper:netz_geld_stufe1_verlauf(p_salz text)",
+      "koerper:netz_motor_stufe(p_aktion text, p_ablauf text, p_nr integer, p_signal text, p_simulation boolean)",
+      "koerper:netz_zwilling_verlauf(p_tage integer)"
+    ],
+    "20261204200010": [
+      "koerper:netz_zwilling_verlauf(p_tage integer)"
+    ],
     "20261203004200": [
       "funktion:app_state_nachtrag_motiv_server()",
       "funktion:nachtrag_motiv_server_an()",
@@ -2841,6 +2923,134 @@
     "20261204001200": [
       "funktion:ln_mail_dienst_ok(p_schluessel text)",
       "koerper:ln_mail_dienst_ok(p_schluessel text)"
+    ],
+    "20261204200100": [
+      "funktion:_fz_tuev60_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "funktion:fuhrpark_tuev60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_fz_tuev60_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_tuev60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)"
+    ],
+    "20261204200110": [
+      "funktion:_fz_fs60_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamp with time zone)",
+      "funktion:fuhrpark_fs60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_fz_fs60_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_fs60_ticken(p_jetzt timestamp with time zone, p_morgens boolean)"
+    ],
+    "20261204200120": [
+      "funktion:_fz_adac_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "funktion:fuhrpark_adac_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_fz_adac_soll(p_s jsonb, p_jetzt timestamp with time zone)",
+      "koerper:fuhrpark_adac_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:tagesbericht_netz_ereignisse_fuhrpark()"
+    ],
+    "20261204200130": [
+      "funktion:_mat_miete_soll(p_m jsonb, p_jetzt timestamp with time zone)",
+      "funktion:material_miete_ende_ticken(p_jetzt timestamp with time zone, p_morgens boolean)",
+      "koerper:_mat_miete_soll(p_m jsonb, p_jetzt timestamp with time zone)",
+      "koerper:material_miete_ende_ticken(p_jetzt timestamp with time zone, p_morgens boolean)"
+    ],
+    "20261204200140": [
+      "funktion:_mat_bestand_soll(p_m jsonb)",
+      "funktion:_mat_js_zahl(p jsonb)",
+      "funktion:material_bestand_ticken(p_jetzt timestamp with time zone)",
+      "koerper:_mat_bestand_soll(p_m jsonb)",
+      "koerper:_mat_js_zahl(p jsonb)",
+      "koerper:material_bestand_ticken(p_jetzt timestamp with time zone)"
+    ],
+    "20261204200150": [
+      "funktion:tagesbericht_netz_ereignisse_material()",
+      "koerper:tagesbericht_netz_ereignisse_material()"
+    ],
+    "20261204200200": [
+      "funktion:tagesbericht_netz_antrag_arten(p_ids text[])",
+      "koerper:tagesbericht_netz_antrag_arten(p_ids text[])"
+    ],
+    "20261204200210": [
+      "funktion:tagesbericht_netz_ereignisse_kette()",
+      "koerper:tagesbericht_netz_ereignisse_kette()"
+    ],
+    "20261204200220": [
+      "funktion:tagesbericht_netz_ereignisse_regel()",
+      "koerper:tagesbericht_netz_ereignisse_regel()"
+    ],
+    "20261204200230": [
+      "koerper:netz_motor_ereignisse()",
+      "koerper:netz_motor_fakt_da(p_quelle text, p_anlass text, p_lage jsonb)"
+    ],
+    "20261204201900": [
+      "funktion:netz_eskalation_deckel()",
+      "koerper:netz_eskalation_deckel()",
+      "koerper:netz_eskalation_garde(p_ablauf text, p_nr integer, p_kette jsonb)",
+      "koerper:netz_eskalation_ketten()"
+    ],
+    "20261204201910": [
+      "koerper:netz_eskalation_ketten()"
+    ],
+    "20261204201100": [
+      "funktion:netz_cockpit_alle_an()",
+      "funktion:netz_cockpit_teil()",
+      "koerper:netz_cockpit_alle_an()",
+      "koerper:netz_cockpit_teil()"
+    ],
+    "20261204201110": [
+      "constraint:netz_pause_fragt.netz_pause_fragt_id_check",
+      "constraint:netz_pause_fragt.netz_pause_fragt_pause_version_check",
+      "constraint:netz_pause_fragt.netz_pause_fragt_pkey",
+      "constraint:netz_pause_fragt.netz_pause_fragt_vorher_stufe_max_check",
+      "constraint:netz_pause_fragt.netz_pause_fragt_vorher_version_check",
+      "constraint:netz_pause_fragt_verlauf.netz_pause_fragt_verlauf_art_check",
+      "constraint:netz_pause_fragt_verlauf.netz_pause_fragt_verlauf_pkey",
+      "funktion:netz_pause_fragt_an()",
+      "funktion:netz_pause_fragt_fortsetzen()",
+      "funktion:netz_pause_fragt_max()",
+      "funktion:netz_pause_fragt_setzen()",
+      "funktion:netz_pause_fragt_status()",
+      "index:netz_pause_fragt_pkey",
+      "index:netz_pause_fragt_verlauf_pkey",
+      "koerper:netz_pause_fragt_an()",
+      "koerper:netz_pause_fragt_fortsetzen()",
+      "koerper:netz_pause_fragt_max()",
+      "koerper:netz_pause_fragt_setzen()",
+      "koerper:netz_pause_fragt_status()",
+      "recht:netz_pause_fragt anon",
+      "recht:netz_pause_fragt authenticated",
+      "recht:netz_pause_fragt service_role",
+      "recht:netz_pause_fragt_verlauf anon",
+      "recht:netz_pause_fragt_verlauf authenticated",
+      "recht:netz_pause_fragt_verlauf service_role",
+      "spalte:netz_pause_fragt.aktiv",
+      "spalte:netz_pause_fragt.id",
+      "spalte:netz_pause_fragt.pause_version",
+      "spalte:netz_pause_fragt.seit",
+      "spalte:netz_pause_fragt.von",
+      "spalte:netz_pause_fragt.vorher_stufe_max",
+      "spalte:netz_pause_fragt.vorher_version",
+      "spalte:netz_pause_fragt_verlauf.am",
+      "spalte:netz_pause_fragt_verlauf.art",
+      "spalte:netz_pause_fragt_verlauf.identisch",
+      "spalte:netz_pause_fragt_verlauf.nr",
+      "spalte:netz_pause_fragt_verlauf.stufe_max_alt",
+      "spalte:netz_pause_fragt_verlauf.stufe_max_neu",
+      "spalte:netz_pause_fragt_verlauf.version",
+      "spalte:netz_pause_fragt_verlauf.von",
+      "spalte:netz_pause_fragt_verlauf.vorher_version",
+      "tabelle:netz_pause_fragt",
+      "tabelle:netz_pause_fragt_verlauf"
+    ],
+    "20261204200400": [
+      "funktion:netz_schritt_ende_an()",
+      "funktion:netz_schritt_ende_kennung(p_text text)",
+      "funktion:netz_schritt_ende_ketten(p_ketten jsonb)",
+      "funktion:netz_schritt_ende_meldungen()",
+      "funktion:netz_schritt_ende_objekt(p_anlass text, p_signal text)",
+      "koerper:netz_motor_dossiers()",
+      "koerper:netz_motor_ticken()",
+      "koerper:netz_schritt_ende_an()",
+      "koerper:netz_schritt_ende_kennung(p_text text)",
+      "koerper:netz_schritt_ende_ketten(p_ketten jsonb)",
+      "koerper:netz_schritt_ende_meldungen()",
+      "koerper:netz_schritt_ende_objekt(p_anlass text, p_signal text)",
+      "koerper:tagesbericht_netz_lage(p_bis timestamp with time zone)"
     ],
     "20261204202010": [
       "funktion:ln_mail_verlauf_eintragen(p_versand_id bigint)",

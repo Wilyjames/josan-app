@@ -62,6 +62,12 @@ const P = {
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 8h.01" /></>,   /* 04.12 (M11, PROJEKT-FORMAT) : l aide repliable « So funktioniert's » */
   chevron: <path d="m9 6 6 6-6 6" />,
   plus: <path d="M12 5v14M5 12h14" />,   /* 04.12 (M11) : « Neues Projekt », « zuordnen », « Nachtrag frei erfassen » — à la place de ➕ */   /* 04.12 (M11) : la rangée cliquable d un projet */
+  // 04.12 (M12, V-C2-3) : les gestes du document (DokumentAnsicht) — à la place de ✍ 🔓 👁 📥 🖨
+  unterschrift: <><path d="M3 16c2.5-5 4.5-5.5 5.5-2.5s2.5 2.5 4-1.5 3-3 4.5.5" /><path d="M3 20h18" /></>,
+  schloss_offen: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 7.7-1.5" /></>,
+  auge: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
+  herunter: <><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></>,
+  drucker: <><path d="M6 9V3h12v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M7 14h10v7H7z" /></>,
 };
 
 export const LINIEN_ICONS = Object.freeze(Object.keys(P)); // eslint-disable-line react-refresh/only-export-components -- vorbestehend : la liste des noms, lue par les bancs des Bereiche (fahrgemeinschaft, projekte)

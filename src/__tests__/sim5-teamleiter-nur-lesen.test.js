@@ -404,7 +404,7 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
      
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
       verwaltung: 27, lohn: 24,   // QCM B7 b (30.10.2026) : lohn 23 → 24 (urlaubverw)
-      material: 16, lnb: 16, projektmanager: 16, qm: 68,   // R33 · 27.10.2026 (Koordinator b) : qm 35 → 44, neun Fuhrpark-Menüs nur lesend ; r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : 44 → 68
+      material: 16, lnb: 17, projektmanager: 16, qm: 68,   // lnb 16 → 17 : + projekte (04.12.2026, PROPRIÉTAIRE « oui c est neccessaire », DECISIONS-PROPRIETAIRE.md ; VOIR seulement, migration 20261204400000) — la référence ne bouge que pour lnb ;   // R33 · 27.10.2026 (Koordinator b) : qm 35 → 44, neun Fuhrpark-Menüs nur lesend ; r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : 44 → 68
     };
     for (const [r, n] of Object.entries(TAILLES)) {
       expect(DISPO_ALLOW[r], r).toHaveLength(n);

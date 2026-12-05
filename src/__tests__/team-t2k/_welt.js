@@ -28,11 +28,14 @@ export const KONTEN = Object.freeze({
 // sans que chaque banc ait à les énumérer.
 const ABLAUF_MIGRATION = "20261125270000_tagesbericht_ablauf.sql";
 const NETZ_MIGRATION = /^(2026112[89]9\d{5}|202612\d{8})_netz_/;   // M3 train62 (hier : /^2026112[89]9\d{5}_netz_/) : les migrations Netz du 1201 (moteur, Leitstand) exigent aussi l'Ablauf
+// M10-A16c (intégration 6) : migrations hors « _netz_ » qui REDÉFINISSENT une fonction du Netz et le refusent tout haut s'il manque
+// (20261204200120 : tagesbericht_netz_ereignisse_fuhrpark de 20261129901500, garde 42883) — laissées dehors avec le Netz (hier : jouées)
+const NETZ_ABHAENGIG = ["20261204200120_fuhrpark_adac_frist.sql"];
 export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const ohneNetz = ohne.includes(ABLAUF_MIGRATION);
-  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneNetz && NETZ_MIGRATION.test(f))) await spielen(db, f);
+  for (const f of migrationsListe()) if (!ohne.includes(f) && !(ohneNetz && (NETZ_MIGRATION.test(f) || NETZ_ABHAENGIG.includes(f)))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   for (const k of Object.values(KONTEN)) {

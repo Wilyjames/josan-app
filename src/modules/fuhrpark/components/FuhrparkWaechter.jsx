@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { fuhrparkGlockeEmpfaenger } from "../logic.js"; import { useVorratRuhe, useMitRuhe, ruheEmpfaenger } from "../../tagesbericht/vorratRuhe.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { lotOhne60, server60SchalterAn, TUEV_60_SERVER_SCHALTER } from "../server60.js";   // M10 T4a (04.12) : le palier 60 au serveur sous sa clé (AUS : hier)
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import { useFahrzeugBedarfGlocke } from "../bedarfGlocke.js"; import { tuevGlockeStufen, TUEV_STUFE_HEUTE } from "../tuevGlocke.js"; import { useBerlinTag } from "../tagesTakt.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx"; import { useOhneUebergabeGlocke } from "../ohneUebergabeGlocke.js";   // n°1065f ③ : cloche « ohne Übergabe » (AUS fuhrpark:glocke_ohne_uebergabe_1124 : aucun appel)   // BA-05 F-03 : les paliers TÜV se recalculent à minuit (ligne collée : fichier zeilenneutral, k3-fuhrpark-mittel-09) · FZ-02 (09-K6)
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
@@ -41,7 +41,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     // à deux destinataires, la boucle relisait quarante fois la même liste.
     const lot = []; if (ruheRef.current !== ruhe) { ruheRef.current = ruhe; gesendet.current.clear(); }   // C4 : le repos change → tout se repose (une cloche rendue à la Leitung revient)
     const soll = []; // ce que la règle émettrait MAINTENANT — cache ignoré
-    const neueKeys = [];
+    const neueKeys = []; const ids60 = new Set();   // M10 T4a : les cloches du palier 60 (le serveur les pose quand il mène)
     const sig = []; // ce que la règle dirait, cache compris : la signature du tour
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
@@ -64,7 +64,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
         const empfaenger = ruheEmpfaenger(fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen }), ruhe, { stufe, abgelaufen });   /* C4 : la Leitung se tait au palier de 30 jours seulement (k97p R3), quand la fonction a un titulaire ; le Fuhrpark et le Fahrer jamais */   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
-        for (const an of empfaenger) soll.push(`${key}:${an}`);
+        for (const an of empfaenger) soll.push(`${key}:${an}`); if (!abgelaufen && stufe === 60) for (const an of empfaenger) ids60.add(`${key}:${an}`);   // M10 T4a : restent au soll (jamais retirées à tort)
         sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
         neueKeys.push(key);
@@ -91,7 +91,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
     // et l'étage franchi ne concerne plus personne. La source est chargée (le
     // garde ci-dessus), donc une famille absente du soll est vraiment réglée.
     tor.lauf(sollSignatur(sig, soll), async () => {
-      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      if (ids60.size && server60SchalterAn(TUEV_60_SERVER_SCHALTER)) { const senden = await lotOhne60(lot, ids60, TUEV_60_SERVER_SCHALTER); if (senden.length) await notificationsRepository.sendeAlle(senden); } else if (lot.length) await notificationsRepository.sendeAlle(lot);   // M10 T4a : clé AUS → la ligne d'hier, aucune lecture de plus
       // BUGS-947 S137-3 — LE CACHE NE RETIENT QUE CE QUI EST PARTI. Les cles
       // etaient posees dans `gesendet` AVANT l envoi, et le `catch` ne faisait
       // qu avertir la console : un envoi echoue n etait donc plus jamais

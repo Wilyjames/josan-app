@@ -182,7 +182,7 @@ export const LN_MODUL_CSS = `
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-mini,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-dark,.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .rowbtns>.btn-ghost{border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:0}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .sec-t{text-transform:none}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .drow{min-height:0;padding:var(--sp-2) 0;gap:var(--sp-3);align-items:center}
-.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .drow+.drow{border-top:var(--bd-soft)}
+.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .drow+.drow{border-top:var(--bd-soft)}.shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] :is(.sec,.ln-done) .drow .b{font-weight:var(--fw-text)}   /* M13 (V-C2-6, M10 C) : deux graisses par ligne — le nom de Baustelle n'est plus à 800 */
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card{padding:var(--sp-4);gap:var(--sp-2);border-radius:var(--r-m);font-weight:400}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-h{gap:var(--sp-2)}
 .shell .content .ln-mgmt.ln-mgmt.ln-mgmt.rf-ln.rf-ln[data-anker="ln"] .rg-card .rg-t{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte)}

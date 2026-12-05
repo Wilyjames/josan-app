@@ -17,6 +17,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { ablaufGesten as GESTEN } from "../ablaufRepository.js";
 import { weitergebenText, ERLEDIGT_LABEL } from "../ablauf.js";
 import NetzQvLesen from "./NetzQvLesen.jsx"; import { qvLesenHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung : « Mein Teil des Netzes » (clé AUS : jamais monté)
+import NetzCockpitLesen from "./NetzCockpitLesen.jsx"; import { cockpitAlleHier } from "../cockpitAlle.js";   // M10-A10 (04.12) T11 : « das Cockpit für alle », en lecture (clé netz:cockpit_alle_1204 AUS : jamais monté)
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
 
@@ -34,12 +35,14 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const heute = heuteProp || heuteIso();
   const [ich] = useState(() => ichVon(ichProp));
   const [qv] = useState(() => qvLesenHier(ich.drole));   // M10 (03.12) : clé zwilling:qv2_entlastung_1203 ET profil Büro hors Leitung (le serveur filtre)
+  const [alle] = useState(() => cockpitAlleHier(ich.drole));   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 ET profil Büro hors Leitung (le serveur filtre)
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : null));
+  const [meineGelesen, setMeineGelesen] = useState(() => Array.isArray(start));   // T11 : « Wartet auf dich » n'affiche un nombre que si mes étapes ont vraiment été lues
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
 
   const holen = useCallback(() => gesten.meine({ kontoId: ich.kontoId }), [gesten, ich.kontoId]);
-  const uebernehmen = (r) => setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []);
+  const uebernehmen = (r) => { setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); };   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
   useEffect(() => {
     let lebt = true;
     Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => { if (lebt) setSchritte([]); });
@@ -89,5 +92,8 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   );
   // M10 (03.12) zwilling-qv2-entlastung : clé AUS → `meine` (null ou la section d'hier, à l'octet) ; AN → « Mein Teil des Netzes »
   // à une place FIXE (2e enfant) : il ne se remonte pas quand les étapes arrivent (une seule lecture)
+  // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 AN → le cockpit en lecture (il contient « Mein Teil des Netzes »), à la même
+  // place fixe ; « Wartet auf dich » = mes étapes ouvertes ci-dessus. Clé AUS : la ligne d'hier, telle quelle.
+  if (alle) return <>{meine}<NetzCockpitLesen meineOffen={meineGelesen && schritte ? schritte.length : null} /></>;
   return qv ? <>{meine}<NetzQvLesen /></> : meine;
 }

@@ -20,17 +20,26 @@
 //  existant. Aucun nom, aucune paie : un lien de paie a stufe 0 et ne produit aucune ligne.
 // ============================================================
 import { verdrahten, reaktion, draehteMitEntscheidung, KALENDER, QUELLE, STUFE } from "./verdrahtungKern.js";
+import { T2_ANTRAG_ARTEN, T2_KETTEN, T2_REGELN } from "./drahtVorschlaege.js";   // M10 (04.12) lot T2 : les listes fermées des démarreurs serveur (hier : —)
 
 const text = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
-export const LAUF_VERSION = "netz-vorschlaege 2026-11-30.2";   // M9 (30.11) : « oui les 7 », témoin du redéploiement (hier : .1) ; M9 L5b (30.11) : sources S05, S09 et B05 corrigées, filtre `art` du noyau ; les liens de paie restent à 0 — la réponse de l'edge redéployée le dit (hier : 2026-11-29.3)
+export const LAUF_VERSION = "netz-vorschlaege 2026-12-04.1";   // M10 (04.12) lot T2 : témoin du redéploiement (démarreurs serveur derrière quatre clés AUS ; clés AUS = les lignes d'hier) (hier : 2026-11-30.2) ; M9 (30.11) : « oui les 7 », témoin du redéploiement (hier : .1) ; M9 L5b (30.11) : sources S05, S09 et B05 corrigées, filtre `art` du noyau ; les liens de paie restent à 0 — la réponse de l'edge redéployée le dit (hier : 2026-11-29.3)
 /**
  * Les groupes D2 (décision de M3, 28.11) : la fonction edge appelle tagesbericht_netz_ereignisse_<groupe>() pour
  * chacun ; une fonction absente (groupe pas encore posé) ou éteinte est ignorée. Ordre = ordre de M3.
  */
 // G2 (M3 t25p) : pas de groupe « antrag » — une fonction qui lirait les demandes toucherait Urlaub / Abwesenheit (paie).
 export const NETZ_EREIGNIS_GRUPPEN = Object.freeze(["fuhrpark", "rechnung", "verwaltung", "projektierung", "plan"]);
+/** M10 lots T4b + T5b (04.12) : le groupe « material » (tagesbericht_netz_ereignisse_material, 20261204200150 :
+ *  Miete-Ende, Mindestbestand) n'est appelé que si l'une de ses deux clés serveur est AN (l'appelant la lit) ; il vient
+ *  APRÈS les groupes d'hier. AUS : NETZ_EREIGNIS_GRUPPEN, le même objet (même ordre d'appels qu'hier). */
+export const NETZ_EREIGNIS_GRUPPE_MATERIAL = "material";
+const GRUPPEN_MIT_MATERIAL = Object.freeze([...NETZ_EREIGNIS_GRUPPEN, NETZ_EREIGNIS_GRUPPE_MATERIAL]);
+export function netzEreignisGruppen(materialAn = false) {
+  return materialAn === true ? GRUPPEN_MIT_MATERIAL : NETZ_EREIGNIS_GRUPPEN;
+}
 const EREIGNIS_TYP_RE = /^[a-z][a-z0-9_]{0,30}:[a-z][a-z0-9_]{0,40}$/;
 
 // ------------------------------------------------------------
@@ -70,11 +79,12 @@ const OBJEKT_RE = /^[A-Za-z0-9_.-]{1,80}$/;
  * Une réponse en erreur, éteinte ({ aus }) ou mal formée ne compte pas ; un fait illisible est écarté ;
  * un type doit appartenir à son groupe (« fuhrpark:… » pour le groupe fuhrpark).
  */
-export function ereignisseSammeln(antworten) {
+export function ereignisseSammeln(antworten, gruppen = NETZ_EREIGNIS_GRUPPEN) {   // M10 (04.12) lot T2 : + gruppen (T2_GRUPPEN) ; lots T4b + T5 : `gruppen` = netzEreignisGruppen(…) (hier : NETZ_EREIGNIS_GRUPPEN seul)
   const ereignisse = []; const gesehen = new Set(); const zaehler = { gruppen: 0, aus: 0, fehlt: 0, verworfen: 0 };
+  const erlaubt = Array.isArray(gruppen) ? gruppen : NETZ_EREIGNIS_GRUPPEN;
   for (const a of liste(antworten)) {
     const g = text(a.gruppe);
-    if (!NETZ_EREIGNIS_GRUPPEN.includes(g)) continue;
+    if (!erlaubt.includes(g)) continue;   // M10 (04.12) lots T2 et T4b + T5, même ligne (hier : NETZ_EREIGNIS_GRUPPEN.includes(g))
     if (a.error || !Array.isArray(a.data)) { if (a.data && a.data.aus) zaehler.aus += 1; else zaehler.fehlt += 1; continue; }
     zaehler.gruppen += 1;
     for (const e of a.data) {
@@ -87,6 +97,60 @@ export function ereignisseSammeln(antworten) {
   }
   return { ereignisse, zaehler };
 }
+// ------------------------------------------------------------
+//  M10 (04.12) · LOT T2 — LES DÉMARREURS VUS DU SERVEUR (drahtVorschlaege.js, T2_SCHALTER ; hier : aucun). Fonctions PURES :
+//  la fonction edge les appelle seulement sous la clé de chaque famille ; clé AUS = rien n'est appelé, la lage d'hier.
+// ------------------------------------------------------------
+/** Les groupes D2 du lot T2 à lire pour ces clés (t2Schalter) : « kette » (20261204200210), « regel » (20261204200220). */
+export function t2Gruppen(t2) {
+  const s = t2 && typeof t2 === "object" ? t2 : {};
+  return [...(s.ketteStart === true ? ["kette"] : []), ...(s.regelServer === true ? ["regel"] : [])];
+}
+const ANTRAG_OBJEKT_RE = /^antrag:([A-Za-z0-9_.-]{1,80})(?::|$)/;
+/** Les ids des demandes que les Glocken antrag_neu du passage citent (« antrag:<id>[:<profil>] ») : au plus 500, sans doublon. */
+export function antragIdsAus(glocken) {
+  const ids = new Set();
+  for (const g of liste(glocken)) {
+    if (text(g && g.typ) !== "antrag_neu") continue;
+    const m = ANTRAG_OBJEKT_RE.exec(text(g.objekt));
+    if (m) ids.add(m[1]);
+    if (ids.size >= MAX_ZEILEN) break;
+  }
+  return [...ids].sort();
+}
+/**
+ * netz:antrag_art_1204 : la SORTE rejoint chaque Glocke antrag_neu, et l'objet devient la DEMANDE (« antrag:<id> » : une Glocke
+ * par profil ne fait plus plusieurs objets). `arten` : ce que rend tagesbericht_netz_antrag_arten ({ <id>: <sorte> }) ; null =
+ * non lu → les Glocken d'hier, telles quelles (aucune sorte devinée : un lien à `art` ne répond pas). Une sorte hors de la liste
+ * fermée, ou une demande absente : pas de sorte. Les autres Glocken : inchangées (mêmes objets).
+ */
+export function antragArtAnwenden(glocken, arten) {
+  if (!arten || typeof arten !== "object" || Array.isArray(arten)) return liste(glocken);
+  return liste(glocken).map((g) => {
+    if (text(g && g.typ) !== "antrag_neu") return g;
+    const m = ANTRAG_OBJEKT_RE.exec(text(g.objekt));
+    if (!m) return g;
+    const art = text(arten[m[1]]);
+    return { typ: "antrag_neu", objekt: `antrag:${m[1]}`, ...(T2_ANTRAG_ARTEN.includes(art) ? { art } : {}) };
+  });
+}
+/** netz:urlaub_storno_ende_1204 (B05) : l'objet de la fin (« urlaub-storno:<id> ») → l'objet du départ (« antrag:<id> »), ou null. */
+export function urlaubStornoBezug(objekt) {
+  const m = /^urlaub-storno:([A-Za-z0-9_.-]{1,80})$/.exec(text(objekt));
+  return m ? `antrag:${m[1]}` : null;
+}
+/** Les faits des groupes T2 (ereignisseSammeln) → { ketten, regeln } pour la lage, selon les clés ; un cas hors liste fermée est écarté. */
+export function t2FaktenAufteilen(ereignisse, t2) {
+  const s = t2 && typeof t2 === "object" ? t2 : {};
+  const ketten = []; const regeln = [];
+  for (const e of liste(ereignisse)) {
+    const [g, fall] = text(e && e.typ).split(":");
+    if (g === "kette" && s.ketteStart === true && T2_KETTEN.includes(fall)) ketten.push({ typ: fall, objekt: text(e.objekt) });
+    else if (g === "regel" && s.regelServer === true && T2_REGELN.includes(fall)) regeln.push({ typ: fall, objekt: text(e.objekt) });
+  }
+  return { ...(s.ketteStart === true ? { ketten } : {}), ...(s.regelServer === true ? { regeln } : {}) };
+}
+
 /** Garde-fou de volume : au plus tant de lignes par passage (le reste attend le passage suivant). */
 export const MAX_ZEILEN = 500;
 
@@ -161,7 +225,7 @@ export function dossierFakten(dossiers) {
  * UN PASSAGE. `lage` : ce que tagesbericht_netz_lage rend ; `register` : l'instantané du registre des signaux
  * (netzKern.gen.json) ; `vorschlaege` : DRAHT_VORSCHLAEGE (le code). Rend les lignes à écrire et des nombres.
  */
-export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
+export function netzLauf({ lage = {}, register = [], vorschlaege = [], t2 = null } = {}) {   // M10 (04.12) lot T2 : + t2 (t2Schalter : seul urlaubStornoEnde est lu ici) (hier : —)
   const l = lage && typeof lage === "object" ? lage : {};
   const heute = TAG_RE.test(text(l.heute)) ? text(l.heute) : null;
   // G1 (M3 t25p) : un lien dont la condition n'est pas jugeable au serveur ne vaut jamais dans ce passage
@@ -178,7 +242,8 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
     if (!/^[a-z][a-z0-9_]{0,60}$/.test(typ)) continue;
     const k = `${typ}|${objekt}`;
     if (gesehen.has(k)) continue;
-    gesehen.add(k); glocken.push({ quelle: QUELLE.GLOCKE, typ, objekt });
+    const art = T2_ANTRAG_ARTEN.includes(text(g.art)) ? text(g.art) : null;   // M10 (04.12) lot T2 : la sorte, si la lage la porte (netz:antrag_art_1204) (hier : —)
+    gesehen.add(k); glocken.push({ quelle: QUELLE.GLOCKE, typ, objekt, ...(art ? { art } : {}) });   // M10 (04.12) lot T2 (hier : { quelle, typ, objekt })
   }
   const kalender = kalenderFaellig(heute, l.feiertage).map((k) => ({ quelle: QUELLE.KALENDER, typ: k.kadenz, objekt: k.objekt }));
   // les faits des groupes D2 (la fonction edge les a réunis par ereignisseSammeln) : relus ici, par prudence
@@ -188,7 +253,18 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
     if (!EREIGNIS_TYP_RE.test(typ) || !OBJEKT_RE.test(objekt) || gesehenE.has(`${typ}|${objekt}`)) continue;
     gesehenE.add(`${typ}|${objekt}`); ereignisF.push({ quelle: QUELLE.EREIGNIS, typ, objekt });
   }
-  const fakten = [...glocken, ...kalender, ...dossierF, ...ereignisF];
+  // M10 (04.12) lot T2 : les départs de Kette (netz:kette_start_d2_1204) et les règles calculées en SQL (netz:regel_server_1204),
+  // seulement si la lage les porte (la fonction edge les y met sous leur clé) (hier : —)
+  const t2F = []; const gesehenT2 = new Set();
+  for (const [quelle, roh, erlaubt] of [[QUELLE.KETTE, l.ketten, T2_KETTEN], [QUELLE.REGEL, l.regeln, T2_REGELN]]) {
+    for (const e of liste(roh)) {
+      const typ = text(e && e.typ); const objekt = text(e && e.objekt);
+      if (!erlaubt.includes(typ) || !OBJEKT_RE.test(objekt) || gesehenT2.has(`${quelle}|${typ}|${objekt}`)) continue;
+      gesehenT2.add(`${quelle}|${typ}|${objekt}`); t2F.push({ quelle, typ, objekt });
+    }
+  }
+  const fakten = [...glocken, ...kalender, ...dossierF, ...ereignisF, ...t2F];   // M10 (04.12) lot T2 : + t2F (hier : sans)
+  const bezugAn = !!(t2 && t2.urlaubStornoEnde === true);   // M10 (04.12) lot T2 : B05 (hier : —)
 
   // Un Ablauf par objet : les dossiers rangent leur Anlass sous la CLÉ (anlassKennung, 40 signes au plus) ; on
   // compare sous la clé. CONVENTION (D2) : un dossier ouvert depuis une proposition prend pour Anlass l'id d'OBJET
@@ -203,10 +279,13 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   const zeilen = []; const doppelt = new Set(); const abgewiesen = {};
   for (const f of fakten) {
     const r = reaktion(v, f, { einstellungen: ent.einstellungen, laufend: [] });
+    // M10 (04.12) lot T2 (B05) : la fin « urlaub-storno:<id> » vaut pour le départ « antrag:<id> » (correspondance explicite) (hier : —)
+    const bezug = bezugAn && f.quelle === QUELLE.GLOCKE && f.typ === "urlaub_storniert" ? urlaubStornoBezug(f.objekt) : null;
     for (const p of r.vorschlaege) {
+      if (f.quelle === QUELLE.REGEL && !p.draht) continue;   // M10 (04.12) lot T2 : une règle du serveur ne vaut que par ses LIENS (pas de « melden » dérivé de l'Aufgabe) (hier : aucune règle au serveur)
       if (p.tun === "starten" && laeuft(p.ablauf, p.anlass, f.objekt)) continue;
       // D2 (B08) : clore un Ablauf qui ne tourne pas pour cet objet n'a pas de sens — pas de proposition
-      if (p.tun === "beenden" && !laeuft(p.ablauf, p.anlass, f.objekt)) continue;
+      if (p.tun === "beenden" && !laeuft(p.ablauf, p.anlass, f.objekt) && !(bezug && laeuft(p.ablauf, "", bezug))) continue;   // M10 (04.12) lot T2 : + le bezug (hier : sans)
       const stufe = p.tun === "melden" ? STUFE.VORSCHLAGEN : p.stufe;
       if (!(stufe >= STUFE.VORSCHLAGEN)) continue;
       const z = { tun: p.tun, ablauf_id: p.ablauf, nr: Number.isInteger(p.nr) ? p.nr : null, anlass: p.anlass,
@@ -221,6 +300,8 @@ export function netzLauf({ lage = {}, register = [], vorschlaege = [] } = {}) {
   const gekappt = zeilen.length > MAX_ZEILEN;
   return { version: LAUF_VERSION, zeilen: zeilen.slice(0, MAX_ZEILEN),
     zaehler: { fakten: fakten.length, glocken: glocken.length, kalender: kalender.length, dossiers: dossierF.length, ereignisse: ereignisF.length,
+      ...(Array.isArray(l.ketten) ? { ketten: t2F.filter((x) => x.quelle === QUELLE.KETTE).length } : {}),   // M10 (04.12) lot T2 (hier : —)
+      ...(Array.isArray(l.regeln) ? { regeln: t2F.filter((x) => x.quelle === QUELLE.REGEL).length } : {}),   // M10 (04.12) lot T2 (hier : —)
       laufend: laufend.length, zeilen: Math.min(zeilen.length, MAX_ZEILEN), gekappt, links: ent.geltend.length,
       // R4 : les lignes refusées par le noyau, par motif — des nombres seulement (clés ^[a-z_]{1,30}$ pour p_zaehler)
       abgewiesen: Object.values(abgewiesen).reduce((a, b) => a + b, 0),

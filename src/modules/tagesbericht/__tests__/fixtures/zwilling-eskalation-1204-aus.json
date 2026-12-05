@@ -1,0 +1,38 @@
+{
+ "_zweck": "Empreintes md5 du rendu serveur (vrai React) prises sur la BASE prod 3ae450df14 (m3/train5-1204), avant le lot G2, avec src/modules/tagesbericht/__tests__/_eskalation-aus-render.js ; lots L et R allumés, clé G2 absente.",
+ "basis": "3ae450df14",
+ "szenen": {
+  "cockpit_leitung": {
+   "md5": "1ae2d1622fb403ea5996b6b534ce71e1",
+   "laenge": 26326
+  },
+  "cockpit_buero": {
+   "md5": "fbec0ef29704266c2d1240e617f13c8a",
+   "laenge": 19587
+  },
+  "lernKarte_leitung": {
+   "md5": "51bc672aa0c4af2a976023a9f8d72772",
+   "laenge": 6154
+  },
+  "lernKarte_buero": {
+   "md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "laenge": 0
+  },
+  "regelOffen": {
+   "md5": "03b70aab61f2cad91cb80d0cf41f9c4a",
+   "laenge": 2886
+  },
+  "regelKette": {
+   "md5": "e828bb5b0103212789bb53017b7dae45",
+   "laenge": 2996
+  },
+  "regelLohn": {
+   "md5": "2b487e9000b38a0ae27bddf21aed3aeb",
+   "laenge": 2933
+  },
+  "regelGlobal": {
+   "md5": "23c0730dd505a0be8049a7eb2983dd8e",
+   "laenge": 3696
+  }
+ }
+}
