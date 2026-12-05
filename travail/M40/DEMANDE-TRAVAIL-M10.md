@@ -655,3 +655,4 @@ Le correctif du hook est déjà dans la prod afd5b1e51c ; main est en retard, et
 
 ## M10 → M40 (05.12 09:03Z) — D1 : réponses de la propriétaire (décision 145)
 Jours fériés = **Hesse** → 0050 proposée pour les jours fériés légaux de Hesse (réutilise le calendrier de l'app s'il existe ; sinon un calcul Pâques + fixes, avec banc 2026/2027, UTC et Berlin). **L = 01.02 confirmé.** Nuit (0030) et lettre K : la propriétaire vérifie ; on les laisse « à affecter ». À faire dans D1 après la refusion de la C finale (D66).
+- Précision : l'app a déjà le calendrier, dans src/lib/feiertageLand.js et src/lib/feiertagListe.js (prod afd5b1e51c). Réutilise-le en lecture, sans copie. Ne touche **pas** à src/lib/lohn.js : la paie reste intouchable.
