@@ -48,3 +48,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - Les sessions M9, M11, M12, M13 et M14 sont dans l'autre compte : cette fenêtre ne peut ni les joindre ni les archiver. Leurs réponses passent par le bus.
 - File : train19, puis le lot 32 et le 29-bis, int6, C, B, D1, int7 ; ensuite M11, le 2e lot de M12, M13, M14 et M9.
 - 2026-12-05T09:10:38Z lot 32 posé (staging 09:03Z, prod 09:05Z), cmp IDENTIQUE ×2, verrou LIBRE. M9 et M13 relancées dans ce compte (sessions …4QBuDr4 et …5u7xsLL), avec R17 et RC comme relecteurs indépendants.
+- 2026-12-05T09:24:19Z M11 et M12 relancées (session …3Pn4V8 et …6QMNq26) après leur arrêt par la propriétaire ; train19 = 9e6fed5808 (lauf4 régénéré), bancs UTC puis Berlin en cours ; réponse à M10 (synchro acceptée, ses bancs train19 en double à arrêter). Le rappel M40 de 20 min n'est plus reprogrammé.
