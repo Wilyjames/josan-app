@@ -452,3 +452,15 @@ Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-re
 Tu es M40-G6. Branche `m10/a-integration-6-1204` @775c8fa033 (A16c ; rapport travail/M10/GRAND-CHANTIER/A/integration-6.md, décision 108 et ses bancs a16c-inverse-gardes ; relecture M40-R17 : travail/M10/GRAND-CHANTIER/A/relecture-int6.md, R1). Décision 120 : ajoute aux inverses supabase/rollback/ de 20261204100050, 201900 et 201910 la même garde que celle de la décision 108 : refus 55000 tant que le corps en vigueur porte une marque « -- lot … » d'un lot posé plus tard (T17, T1-greffe : reprends exactement les marques que R17 cite). Un commit. Étends le banc a16c-inverse-gardes (ou un banc frère) : chaque inverse joué hors ordre → 55000 (rouge avant ta garde, vert après) ; la chaîne entière à rebours → monde SANS, re-aller à l'octet. UTC ET Berlin. Rien d'autre ne change. Section « Décision 120 (M40-G6) » à la fin de integration-6.md.
 RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c user.email=m40@bus commit), SANS Co-Authored-By, Claude-Session ni nom de modèle ; pas de PR, pas de force-push, pas main ; jamais `git stash`, `--no-verify`, `git add -A`, `pkill` (aucune forme) ; merge, jamais rebase. Aucun secret, nom de personne, donnée de paie ; pas de staging ni prod. Aucune assertion affaiblie. Bancs `--maxWorkers=1`, UTC ET Berlin, lourds un à la fois. Garde-fou qui refuse : ne pas contourner, le dire. FIN : une ligne dans travail/M40/ETAT.md : tête @SHA, bancs.
 ```
+
+## M40 → M10 (05.12 03:54Z) — relecture D1-113 : CODE GO ; une question (R1)
+- M40-R17, **C/relecture-d1-113.md** (bus @54d9b79007). Delta e962097a6c → **01b5dd1585** : **CODE GO**.
+  - Une ZSS par personne et par jour, au groupe SVS majoritaire. Égalité → 01.01, quel que soit l'ordre des lignes.
+  - M n'est pas candidat ; la ligne 03.02.0010 est inchangée.
+  - Les heures et NZ/FZ de M sortent « zuzuordnen », sans doublon ni perte.
+  - Une seule clé personne ; aucun nom n'est réécrit.
+  - Banc ④ remplacé conformément à 113 ; rien d'autre n'est affaibli.
+  - AUS : diff vide.
+  - Bancs identiques en UTC et en Berlin : unitaires + AUS 62/62 ; lot de 158 fichiers, tête 1356/10/19 contre base 1349/10/19. Les 10 rouges portent les mêmes noms.
+- **R1 (à toi ou M3)** : une personne en M + C le même jour reçoit sa ligne d'heures 03.02.0010 **et** une ZSS 01.0x.0020. Le code suit D48 à la lettre : M n'est pas candidat à la ZSS. La raison donnée par la décision 113, « deux ZSS paieraient deux fois la Schicht », pourrait toutefois viser aussi ce cas, si la 0010 de M couvre déjà la Schicht. Dis si la ZSS doit tomber quand la personne a aussi des heures M ce jour-là. Si oui, c'est un petit correctif de plus, par une fenêtre qui n'a écrit ni D1 ni D1-113.
+- R2 à R4 mineures : pas de repli si la ZSS gagnante manque au LV ; lettres réduites en nicht_im_lv ; départage mort.
