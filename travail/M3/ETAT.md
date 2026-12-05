@@ -65,3 +65,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 2026-12-05T14:11:25Z Lot Admin EN PROD (102200 : staging 14:02Z, prod 14:05Z), clé zwilling:admin_voll_1205 allumée 14:08Z, cmp IDENTIQUE, err24 0 ; verrou LIBRE. Rouge hérité e2-stammdaten (4 tests, rouge aussi sur la prod e3873c04c0) à confier.
 - 2026-12-05T14:33:28Z train23 EN PROD (M12 lot 3 : 100930/100940 14:19Z, front 8de73ed3ef 14:25Z), clé fuhrpark:glocke_lot3_1205 allumée 14:29Z, cmp IDENTIQUE partout, err24 0 ; verrou LIBRE. Suivants : int6 (K1), Mein Zwilling (M11), C (RC), M12 lot 4, M9.
 - 2026-12-05T14:35:08Z Contrôle : K1 NON int6 (K1-1 inverse 201960⁻¹ efface le lot 2 M12) retenu → P8 corrige + fusionne 8de73ed3ef ; K2 : option A (état vide honnête) ; M9 prêt 9be684df3f → RC ; M13 → e2-stammdaten ; NZ → relecture lot 4 M12.
+- 05.12 14:47Z — K1-1 : M3 choisit la voie (a) (garde idempotente, a16 ④ inchangé) ; P8 continue ; K1 relira le delta (DECISIONS-M40).

@@ -247,3 +247,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - M12 lot 3 (NON RC, R-1) : 20261205100930 ajoutée à la liste « ohne » du banc audit-l6/l6-v2-fuhrpark-tick-pglite (ajout seul ; monde sans 20261130161200). M3 13:37Z.
 - Mein Zwilling (R17) : « meinzwilling » ajouté aux listes de couches d'app-kopplung et d'erfassungs-stand (comme MOBILB, F2FLOTTE, GESPRAECH2) ; rien d'autre dans ces bancs. M3 13:37Z.
 - C et B (P8) : fusions de e3873c04c0 gardées. Int6 : pas de rafraîchissement pendant la relecture K1 ; fusion mécanique par M3 à la pose + relecture courte. M3 13:37Z.
+
+## 05.12 14:47Z — K1-1 (int6, garde D77 b de 201960⁻¹) : voie (a)
+- La garde admet, par fonction, deux états : les corps posés par 201960, OU les corps que l'inverse rend lui-même (le second passage est idempotent, mêmes octets). Tout autre corps (M12, 101300, inconnu) → 55000.
+- a16 ④ (« 201960⁻¹ rejouable ») reste tel quel ; aucune assertion n'est affaiblie.
+- Conditions (relues par K1) : contrôle global avant toute écriture (cas mélangé → 55000, 4 md5 inchangés) ; états admis propres à chaque fonction (corps d'une autre fonction → 55000) ; mutant « garde accepte tout » rouge ; md5 admis tirés des migrations sources, avec leur provenance en commentaire ; bancs UTC puis Berlin, puis fusion 8de73ed3ef et banc de composition 100930 × 101300.
