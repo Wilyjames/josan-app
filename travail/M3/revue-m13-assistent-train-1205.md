@@ -77,3 +77,22 @@ tête dd12576d28 · 5deda6a257 · train 1 a94fd1d638 · assistent-format e03b2fb
   - fusionner **2a6dfe85c4** ; d30eb00002 peut rester si M3 l'accepte, car les fichiers du 29-bis sont alors cohérents avec la base prod. Sinon, un revert de merge, sans force-push ;
   - refaire les captures de l'assistant sur la nouvelle tête.
 - Je relirai la fusion dès qu'elle sera poussée.
+
+---
+
+## ADDENDUM 12:55Z — tête m13/assistent-train-1205 @**d619e69c81** : **GO code et bancs** ; visuel en attente des captures publiées
+
+- **A.** La tête contient **2a6dfe85c4**, la prod train21, par le merge 3dc871f006. Elle contient aussi dd12576d28. Les deux merges, 3dc871f006 et d619e69c81, se font sans résolution manuelle (`diff-tree --cc` vide).
+- **B. Delta 2a6dfe85c4..d619e69c81 : 19 fichiers.**
+  - 8 fichiers d'assistent-format, déjà relus sur dd12576d28.
+  - 11 fichiers du lot 29-bis, par d30eb00002. Ses fichiers SQL sont identiques à 6edf9df64a, qui est posé : le corps de netz_steuerung_zurueck vaut **e005ec497e0cd1521ac189a520fd88ac**, la même valeur que le journal de 11:36Z. Comme le front de prod ne contient pas 6edf9df64a, **le train22 apportera ces fichiers au front**. Ils sont cohérents avec la base prod, mais **M3 doit l'accepter explicitement**.
+  - Aucun autre fichier.
+- **V2 corrigé** par 04ae7c44c9 : une seule ligne change dans `assistentModul.js`, qui ajoute `.shell .ja.ja-gross .ja-briefing.ja-briefing` (0,5,0). Cette règle bat REFONTE `.shell .ja.ja-gross .ja-briefing` (0,4,0, l.239), sans `!important`.
+- **C.** La seule fonction SQL est celle du 29-bis, déjà posée ; je n'ai rien d'autre à comparer.
+- **Bancs rejoués par moi sur d619e69c81** (un fichier à la fois, --maxWorkers=1, UTC puis Berlin) : **tous verts deux fois.**
+  - assistent-format-browser 3/3, contrastes-coordinateur 81/81, ui-bilanz 15/15, tagesbericht/styles 129/129, smart-c-katalog 7/7 ;
+  - netz-zurueck-garde-bis 16/16, netz-zurueck-garde 14/14, netz-echt-alles 38/38, vertretung 24/24 ;
+  - tb-ersatz 28/28, vorwarnen-lage-browser 2/2.
+  - kontrollen rc=0, manifeste 0 écart.
+  - Build factice : 140 assets, distPruefen 0, aucun hôte réel dans dist/.
+- **Captures** : M3 les annonce refaites sur cette tête, sous la carte 1373 / fed99c3e6076. **À 12:55Z, elles ne sont pas encore sur le bus.** Je les relirai dès qu'elles y seront ; V1 sera levé si elles sont conformes.
