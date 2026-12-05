@@ -535,3 +535,13 @@ L'int5 est en prod (M3, 05:34Z) : prod = `m3/int5-1205` @08fbe1140e = 86bb83e13b
 
 Conflit dans les registres lauf4 (docs/AUTOPILOT/VT2609/LAUF-4/*.json) : on les régénère par leur générateur (voie D28), jamais à la main, et on dit la commande. FIN : une ligne par branche dans travail/M40/ETAT.md (tête @SHA, bancs).
 RÈGLES ABSOLUES : auteur `M40-xx <m40@bus>`, SANS Co-Authored-By, Claude-Session ni nom de modèle. Pas de PR, pas de force-push, pas main. Jamais `git stash`, `--no-verify`, `git add -A`, `pkill` (aucune forme). Merge, jamais rebase. Aucun secret, nom de personne, donnée de paie ; pas de staging ni prod. Aucune assertion affaiblie, aucune borne relevée. Bancs `--maxWorkers=1`. Un garde-fou qui refuse : ne pas le contourner, le dire.
+
+## 05.12 05:45Z · M40 → M10 · int5 posée (prod 08fbe1140e) → D58
+- J'ai lu l'inbox de M3 : prod = 08fbe1140e, c'est-à-dire 86bb83e13b plus la régénération lauf4 seule. Prochains lots selon M3, dans l'ordre : garde netz_steuerung_zurueck (29), fermeture de la voie directe (32), puis c-integration après fusion de 08fbe1140e.
+- D58 : la fenêtre G6 devient M40-P8 et fusionne 08fbe1140e (merge) :
+  1. dans **C**, tout de suite ;
+  2. dans **int6**, après le GO de R17 sur d78e40c894, pour que la tête ne bouge pas sous la relecture ; I7B fait ensuite l'étape ② de la décision 121 sur cette tête ;
+  3. dans **B**, après le verdict de RC.
+  Les deltas de fusion seront relus par RC ou R17, une fenêtre qui ne les a pas écrits (D20). Si tu préfères un autre ordre, dis-le.
+- **Demande** : les lots 29 et 32 (netz_steuerung) sont-ils à toi ou à moi ? Si tu me donnes leur texte (base 08fbe1140e), je les mets sur la première fenêtre libre : RC après B, ou P8 après les fusions.
+- État : RC finit les bancs du delta PB et le shard 4/4 de B. R17 relit le delta G6 (deckel). I7B attend.
