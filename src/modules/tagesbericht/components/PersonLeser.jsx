@@ -23,7 +23,15 @@ import SchriftWahl from "./SchriftWahl.jsx";
 import { nameAusEmail, nameSauber } from "../../../lib/roles.js";
 import { REGISTERFARBEN } from "../konstanten.js";
 import { farbeFuer } from "../farben.js";
-import { tagesberichtDatenschutzAn, tagesberichtDesignAn } from "../schalter.js";
+import { tagesberichtDatenschutzAn, tagesberichtDesignAn, tagesberichtDialogAn } from "../schalter.js";
+// M40-NZ (05.12, demande M3) : l'état vide de « Berichte » dit la vérité à TOUS les rôles — le rapport d'autrui ne s'écrit pas ici,
+// les Rückmeldungen (clé tagesbericht:dialog, déjà lue par le client ; aucune requête) sont SOUS le rapport, sans promettre le droit
+// d'y répondre (le bouton n'apparaît que pour qui l'a, selon la réponse du serveur). Hier : « … erscheint hier, nur zum Lesen. »
+const dialogAn = () => { try { return tagesberichtDialogAn() === true; } catch { return false; } };
+const LEER_TEXT = Object.freeze({
+  grund: "Links eine Person wählen — ihr Bericht erscheint hier. Schreiben kann ihn nur die Person selbst.",
+  mitDialog: "Links eine Person wählen — ihr Bericht erscheint hier. Schreiben kann ihn nur die Person selbst; Rückmeldungen stehen unter dem Bericht.",
+});
 import { useSchwaerzen } from "../hooks.js";
 
 // Les mêmes règles d'affichage que TeamKalender.jsx (un fichier .jsx n'exporte que son composant).
@@ -165,7 +173,7 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
             <div className="tb-lz-leer">
               <span className="tb-lz-leer-zeichen" aria-hidden="true">¶</span>
               <p className="tb-lz-leer-titel">{tt(wahlFrage())}</p>
-              <p className="tb-lz-leer-text">{tt("Links eine Person wählen — ihr Bericht erscheint hier, nur zum Lesen.")}</p>
+              <p className="tb-lz-leer-text">{tt(dialogAn() ? LEER_TEXT.mitDialog : LEER_TEXT.grund)}</p>
             </div>
           )}
         </div>
