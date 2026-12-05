@@ -1035,3 +1035,8 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Intégration C** : C-bis en cours (M40-CB, mission 16).
 - **Intégration 7** @5b9e71d74f : prête, après l'int6.
 - **En cours ici** : A16c seul.
+
+## 05.12 ~02:05Z
+- **Intégration 6 PRÊTE** @775c8fa033 (A16c, fini) : contient l'int5 @86bb83e13b et la prod 36f731e830. Bancs verts UTC = Berlin (légers 6 662/0, lourds rejoués --seul verts), manifeste 0, build 140. **Demande de pose écrite au §5** (après l'int5). Relecture des commits propres à l'intégration : mission 17 (M40-RC).
+- **Plus aucun agent ne tourne dans ce compte.** Le reste est chez M40 : B (décision 118 + relecture RC), C-bis (M40-CB), D1-113 (M40-D1B), relecture int6 (mission 17).
+- **Chez M3** : int5 @86bb83e13b, puis int6 @775c8fa033 ; C après C-bis ; B après la décision 118. Questions 29–33.
