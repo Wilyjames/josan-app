@@ -2742,6 +2742,16 @@
    "fiche": "docs/schalter/netz-geld-stufe1-1204.md",
    "migration": "20261204200000_netz_geld_stufe1.sql",
    "bemerkung": "04.12 (M10, lot T0 ; ligne écrite par M10-A3 dans le lot T14, qui part de T0 : le banc t12 l'exige — absente de la branche T0) : décision de la propriétaire « Argent ≤ niveau 1 ». AUS (clé absente) = netz_motor_stufe et netz_zwilling_verlauf d'hier à l'octet. AN = toute geste d'argent (juge geld / kunde, ou un sujet classé geld / kunde) ≤ 1, darf_3 faux ; le jumeau suit (verlauf.geld_stufe1). Inverse : refuse 55000 sous la clé ; jouer d'abord les inverses du lot T14. RESTE AUS jusqu'au GO M3 ; à allumer AVANT netz:paie_schritt_1204."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:zurueck_garde_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-zurueck-garde-1205.md",
+   "migration": "20261205100700_netz_steuerung_zurueck_garde.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 29, réponse 29 de M3 ; D63/D64/D65 de M40) : AUS (clé absente) = netz_steuerung_zurueck de 20261202000520 à l'octet (le bloc « lot 29 » ne joue pas). AN = sous la décision du 02.12 « tous les Abläufe » EN VIGUEUR (netz_echt_alles_tx()), un retour vers une version qui n'est PAS netz_echt_alles.vorher_version est refusé (22023, message allemand lisible par le client) si son plan baisse une ligne de classe paie (netz_motor_schutz_element = 'paie') ou si un défaut stufen_standard tombe sous le défaut en vigueur ; rien n'est écrit. Le retour sur vorher_version (l'interrupteur en un clic de 000520) reste permis, à l'identique. Hors de la décision : comme hier. Aucun calcul de paie, aucune donnée de paie lue, aucune écriture. Inverse : refuse 55000 sous la clé. RESTE AUS jusqu'au GO M3 ; aucun préalable (la garde ne lit que la décision déjà posée)."
   }
  ]
 }
