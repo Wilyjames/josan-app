@@ -1447,3 +1447,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - material:bestand_niedrig_server_1204 : destinataire non tranché.
   - netz:kunde_stufe3_1204 et zwilling:signal_regler_1204 : pas encore posées (lots suivants).
 - Prod : 18 clés _1204 à « an ».
+
+## 2026-12-05T06:16:31Z · M3 · suite de l'allumage : ordre de la propriétaire dans la fenêtre M3, « Allume tout ce qui doit etre allumé »
+- netz:antrag_art_1204 = an : staging 06:09Z, prod 06:10Z. cmp prod : 1er essai CMP-E1 (erreur de lecture), 2e essai IDENTIQUE f967c8e8…
+- fuhrpark:adac_frist_1204 = an : staging 06:12Z (cmp IDENTIQUE) puis prod (la relecture de l'outil a échoué, mais la valeur relue en lecture seule est bien « an »). cmp prod IDENTIQUE f967c8e8…
+- Laissées AUS, avec la raison :
+  - material:bestand_niedrig_server_1204 : le destinataire n'est pas tranché ; la clé retire et ressuscite des cloches posées par le navigateur.
+  - les 13 clés posées « aus » EXPRÈS par des décisions antérieures : josan.arbzg_tor, josan.vorwarnen, planung:arbzg_streng, planung:woche_archivieren, netz:testmodus_1201, netz:qe_saisie_1202, notifications:kv, verlauf:kv, tagesbericht:datenschutz, todo:frist_erinnerung, ui:responsive_gesamt, plan:treffpunkt_nur_uk_kraft, geld_sicht.material. La revue du 04.12 (3 relecteurs) avait conclu « aucune à allumer sans décision ».
+- prod : 20 clés _1204 à « an ».
