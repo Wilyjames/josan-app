@@ -298,3 +298,104 @@ UTC : 6627 verts / 9 rouges ; Berlin : 6633 verts / 3 rouges (28 lots, tous avec
 - schritt-steuerung-1204-aus AN et styles.test ① tb-schritt* (UTC + Berlin) → T8 WIP (décision 81), à la tête finale d'A9 ;
 - UTC seulement, charge (load 15–23, 1 Go libre) : design.kontrast-kopfzeile et design.scroll-ueberall (« Target crashed », Chromium
   caché dans un banc « léger »), zwilling-was-waere-komplett-1204-tempo (mesure) — verts en Berlin ; rejeu --seul au passage final.
+Contrôles de forme sur d79c49f6e2 : eslint 0 sur les 120 fichiers JS changés depuis l'intégration 5 ; 0 lookbehind ajouté dans src (hors
+bancs) depuis la prod ; App.jsx / styles.js / roles.js / AuthGate.jsx et l'Istzeit inchangés depuis la prod 24e94a47d2 ; MAX_ASSETS = 140.
+
+## B15. T1-greffe fusionnée (décision 100)
+| SHA | objet |
+|---|---|
+| ac3b2d06cb | fusion de T1-greffe m10/a-t1-greffe-1204 @57a18d38b0 (M40-T1G, livrée 22:27Z ; base int6 974bb13f1b) : **20261204201990** netz_schritt_ende_greffe + inverse. Derniers corps vérifiés : ticken ← 201950, fakt_da ← 200230, aktion_anlegen ← 100000 (+ fonctions neuves _bedingung, _fertig, _fertig_da, _katalog, _ketten_stand, _lesen, _meine, netz_schritt_erledigt). Écarts D21 E1–E3 acceptés (E1 lage non redéfinie ; E2 décision 2 dans aktion_anlegen ; E3 _meine). 2 conflits d'union : netz-motor-3 (201990 en tête), vertretung NACH (+ 201990). Le banc a16-verantwortung-motor tourne désormais sans 201990 (choix de T1G : 201950 tel que livré ; 201990 jugé par ses bancs). |
+Note décision 96 : la régénération de 201950 (ausfuehren sur 200800) ne touche pas ticken → le corps de ticken de 201990 (= ticken 201950 +
+lignes) reste valable.
+Légers sur ac3b2d06cb (T1G aus + schalter, tous les *-aus du Tagesbericht, schritt-ende/gleichlauf client, S38, schrift) : 24 fichiers,
+113/114 UTC et Berlin ; seul rouge schritt-steuerung-1204-aus AN (T8 WIP). Lourds t1g (13 fichiers) en file sur /home/user/wt/i6c-s3.
+
+## B16. R1 de la relecture M40-R2 §15 (T17 @0a38d4d27a : code GO avec remarques, porte NON chez R2)
+| SHA | objet |
+|---|---|
+| 6ae682c523 | supabase/rollback/20261204201320_netz_verantwortung_inverse.sql : ① réécrit `netz_eskalation_ketten` au corps de 100050 (à l'octet, même texte, passé par `execute $ddl$`) SEULEMENT si le corps en place appelle encore `netz_verantwortung_marken(` (= corps de 201320) ; sinon gardé. Avant : réécriture sans condition → au retrait de T17 seul (201950⁻¹ puis 201320⁻¹), ketten repassait de 201910 (md5 0edbd3ae5b…, 59 lignes) à 100050 (fd21aaf976…, 30 lignes) : plafond 201900 et jugement par Ablauf 201910 perdus. Banc a16-verantwortung-motor ③ + 1 assertion (ketten = 201910 à l'octet après les deux inverses). netz-verantwortung-1204 (monde de T17 seul) inchangé : là, le corps en place est celui de 201320 → réécrit à 100050 comme hier. Migrations inchangées. |
+Les bancs t17pg et chr101 (instantané /home/user/wt/i6c-s1, pas encore partis) ont été avancés sur 6ae682c523.
+Note : « porte NON » de R2 sur T17 (police Times, simulation sans différence) — relevé par R2 sur la tête finale d'A13 ; à trancher par M10.
+
+## B17. T6b (tête finale @4e1973552f) et décision M10 96
+| SHA | objet |
+|---|---|
+| 5a372f6d49 | fusion de T6b m10/a-t6b-1204 @4e1973552f (A14, message M10) : 20261204200800 + inverse (clé netz:signal_kanal_1204 AUS ; seule fonction existante redéfinie : netz_motor_ausfuehren, dernier corps avant = 000400 ; après : 201950 seule). 6 conflits d'union : ETAT-CIBLE.md, manifeste (+ 200800), NetzCockpit.jsx (import + montage SignalKanalKarte après T14), motor-2 / motor-3 (200800 entre 201950 et 200400), vertretung NACH (+ 200800 ; 300000 une seule fois, condition 7 — le rouge hérité d'A14 est donc couvert). |
+| 8bfd9d37a7 | **décision 96** : 201950 régénérée (t17motor.py ; en-têtes /tmp/claude-0/s/978880248723/scratchpad/a16c/gen/kopf*.sql) : ausfuehren = corps de 200800 à l'octet + 1 ligne T17 (18 « -- lot t6b » + 1 « -- lot T17 ») ; ticken (200400 + 2 lignes T17) et ketten (201910 + 1 ligne) inchangés → le ticken de 201990 reste valable. Inverse : ausfuehren → corps de 200800 ; ketten → 201910 ; ticken → 200400. Bancs : a16-verantwortung-motor (corps d'avant d'ausfuehren = 200800 s'il est là) ; **neuf** `src/lib/zwilling/__tests__/a16c-ausfuehren-marken-1204-pglite.test.js` : chaîne ENTIÈRE dans l'ordre de pose, `pg_get_functiondef` = 18 t6b + 1 T17, sans la ligne T17 = 200800 à l'octet ; 201990⁻¹ puis 201950⁻¹ → 200800 à l'octet. |
+Légers T6b (aus, karte, pur, + S38, schrift, AUS T7/T14) : 7 fichiers 41/41 UTC et Berlin. Lourds en file (instantané i6c-s3 = 8bfd9d37a7) :
+t6b (a16c-ausfuehren-marken, signal-kanal pglite + Chromium, perf, gleichlauf ×2, simulationsbericht-echt, deckel) ; t1g, t17pg, chr101 avancés sur 8bfd9d37a7.
+Pour M3 (A14) : le cron netz-signal-digest (minutes 7, 22, 37, 52) se pose APRÈS l'allumage de la clé ; il n'est pas dans la migration.
+- Lourds t14 (instantané d79c49f6e2, 12 fichiers : paie-schritt, stufe3-vorschlag pglite + Chromium, t14-fusion-greffen (condition 4),
+  geld-stufe1, motor-2, motor-3, steuerung-1201, echt-alles, echt-anwenden, vertretung, t12-etat-cible) : **Berlin 12/12 (164 + 1 it.fails
+  attendu)** ; UTC 11/12 — seul rouge geld-stufe1 ⑨ mesure (AN 1501 ms < 1000 attendu, deux bancs en parallèle) → rejeu --seul (gs1seul).
+  t12-etat-cible VERT UTC et Berlin (la clé G2 est dans l'intégration : rouge hérité de T17 levé).
+- geld-stufe1 ⑨ rejoué --seul (UTC, 8bfd9d37a7) : **17/17 VERT** → rouge de charge, levé.
+- t17pg (8bfd9d37a7 : netz-verantwortung, verantwortung-gleich, a16-verantwortung-motor avec R1 et décision 96, t12-etat-cible) :
+  **31/31 UTC et 31/31 Berlin**.
+- chr101 (8bfd9d37a7 : Chromium T17, T7, T16 browser + visuel) : 6/7 UTC et Berlin ; le rouge = T16 browser « Übernehmen < 1 s »
+  (1022–1032 ms au 390 px sous charge) → rejeu --seul : **1/1 UTC et 1/1 Berlin VERTS** (rouge de charge, levé).
+
+## B18. T8 (tête finale @5f3ae891fe) et décision M10 107
+| SHA | objet |
+|---|---|
+| 1cea164c8e | fusion de T8 m10/a-t8-1204 @5f3ae891fe (A9 : porte visuelle, contre-épreuve AN décision 81, Worker par import.meta.glob eager) — sans conflit ; 201000 inchangée depuis la tête déjà fusionnée ; aucune fonction existante redéfinie par 201000. schritt-steuerung-1204-aus VERT UTC et Berlin. |
+| 4b225a8b98 | **décision 107** : styles.test ① rouge AUSSI sur la tête de T8 seule (14 classes tb-schritt* déclarées dans le CSS local du composant, la garde ne lit que la feuille du module). Voie (b) : classes renommées `sst-schritt*` (SchrittSteuerung.jsx, CSS local gardé, né avec la carte → seulement sous la clé AN) ; tagesbericht.js et la garde intactes. **Empreinte AN mise à jour (une seule)** : contre-épreuve de la décision 81, `schritt-steuerung-1204-aus.test.jsx` `KARTE_RE` : `<section class="sst-schritt" data-anker="tagesbericht.netz.steuerung.schritt" data-schritt-steuerung=""><style>…Schritt steuern</button></div></section>` (hier `class="tb-schritt"`) ; les md5 d'AUS (base ecb654f141) inchangés. Banc Chromium T8 : sélecteur `.sst-schritt-auf`. Fiche docs/schalter/zwilling-schritt-steuerung-1204.md. styles.test + schritt-steuerung aus/carte + klassen-existieren + schrift + S38 : **165/165 UTC et Berlin**. |
+Lourds en file sur /home/user/wt/i6c-s2 (= 4b225a8b98) : t8 (2 Chromium M9 netz-echt-text / netz-echt-alles-text, netz-schritt-steuerung
+pglite, schritt-steuerung Chromium, a16-geld-stufe-setzen) ; man (db-manifest vergleich Berlin puis UTC, puis vite build).
+
+## B19. R2 de la relecture M40-R2 §16 et lourds T1-greffe
+| SHA | objet |
+|---|---|
+| 65a20b9e20 | inverse de 201950 : REFUSE 55000 tant que `netz_motor_ticken` porte une ligne « -- lot T1-greffe » (201990 posée sur son corps) ; même mécanisme que R1 ; inverse régénéré par le générateur (en-tête a16c/gen/kopf-inv.sql), migration 201950 identique à l'octet. Banc a16c-ausfuehren-marken ③ (chaîne entière : 55000 et rien ne change ; après 201990⁻¹ → passe, ticken = 200400 à l'octet) ; « sans 201990 » = a16-verantwortung-motor ③. |
+- R2 (relecture §19) confirme la décision 96 sur 1cea164c8e. Porte visuelle T6b NON chez R2 (ids de signaux bruts, chevron retiré) :
+  confié par M10 à M40 sur m10/a-t6b-1204 → **à refusionner** quand la tête arrive.
+- Lourds t1g (8bfd9d37a7 : 13 fichiers — schritt-ende-greffe pglite / aus-pglite / Chromium, schritt-ende, gleich ×2, motor-3, vertretung,
+  echt ×2, geld-stufe1, paie-schritt, stufe3, t14-greffen, eskalation-ablauf, netz-verantwortung, a16-verantwortung-motor, t12) :
+  **133/133 UTC et 133/133 Berlin**.
+- Relecture R2 §20 (T8 @5f3ae891fe) : code GO, visuel GO avec remarques ; décision 107 et R2 vérifiées sur l'int6. Remarques à trancher
+  par M10 (rien fait) : (1) T8 × greffe a′ de T14 : un Zurücksetzen de T8 pose `geaendert_von` → sous netz:paie_schritt_1204 AN, un Ablauf
+  « paie » d'origine passe « paie en entier » (sens sûr, mais pas l'état d'avant exact) ; (2) kunde reste ≤ 1 par la route T8 (plus strict
+  que la décision 87 ; à aligner à l'allumage de netz:kunde_stufe3_1204).
+
+## B20. Inverses et retrait sélectif (audit complet des paires)
+| SHA | objet |
+|---|---|
+| 026869b5eb | inverse de 200800 (T6b) : REFUSE 55000 tant que `netz_motor_ausfuehren` porte « -- lot T17 » (201950 posée après sur son corps). Trouvé par le banc T6b dans la chaîne complète (t6b UTC 8bfd9d37a7 : netz-signal-kanal ① rouge — corps posé = 200800 + ligne T17, décision 96). Banc netz-signal-kanal : monde du lot (sans 201950), assertions inchangées ; a16c-ausfuehren-marken ④ (chaîne entière). |
+Audit (script : toutes les migrations 20261204100000+ dont l'inverse rétablit un corps qu'une migration POSTÉRIEURE redéfinit) :
+- Intégration 6, gardés : 201320⁻¹ (ketten, R1), 201950⁻¹ (ticken / T1-greffe, R2), 200800⁻¹ (ausfuehren / T17).
+- Intégration 5 (A1b), non gardés, sûrs seulement en ordre inverse strict (int6 entière d'abord) : 200400⁻¹ ticken (← 201950, 201990),
+  200230⁻¹ fakt_da (← 201990), 100000⁻¹ aktion_anlegen (← 201990), 200000⁻¹ netz_motor_stufe (← 200310 T14) ; et à l'intérieur de l'int5 :
+  100000⁻¹/100050⁻¹ verlauf, 100010–100030⁻¹ netz_reglage_schutz, 100050⁻¹ ticken, 201900⁻¹/201910⁻¹ ketten (← 201950). Transmis à M10.
+- t6b UTC (8bfd9d37a7) : 6/8 fichiers ; l'autre rouge = deckel ⑤ (mesure) → rejeu --seul au passage final.
+
+## B21. Décision M10 108 (inverses de l'intégration 5 gardés dans l'int6) ; manifeste, build, T8 lourds
+| SHA | objet |
+|---|---|
+| 9bf47d3f5c | garde en tête de 4 inverses de l'int5 : 200400⁻¹ (ticken), 200230⁻¹ (fakt_da), 100000⁻¹ (aktion_anlegen), 200000⁻¹ (netz_motor_stufe) : 55000 tant que le corps porte « -- lot T17 », « -- lot T1-greffe » ou « -- lot T14 » (aucune de ces marques n'existe dans l'int5) ; sans marque = hier. Banc neuf `src/lib/zwilling/__tests__/a16c-inverse-gardes-1204-pglite.test.js` (chaîne entière ; ① 55000, corps inchangé ; ② après les inverses de l'int6 en ordre inverse strict → passe, plus aucune marque ; ③ re-aller = corps d'aujourd'hui). Bancs de l'int5 qui jouent ces inverses, remis dans leur monde : geld-stufe1 (sans 200310/200320), t2-starter et signal-schwelle (sans 201990) ; zwilling-signal-schwelle-gleich ne lit que le texte (inchangé). |
+- Manifeste (`node scripts/db-manifest.mjs vergleich`, 4b225a8b98, sous banc) : **0 écart en Berlin et en UTC (3168 acceptés)** — T8 compris.
+- Build (4b225a8b98, sous banc) : **140 assets**.
+- t8 (4b225a8b98) : netz-echt-alles-text-1202-chromium + netz-echt-text-1202-chromium (bancs M9) + netz-schritt-steuerung pglite + Chromium
+  T8 + a16-geld-stufe-setzen : **28/28 UTC et 28/28 Berlin** (les 2 bancs M9 se construisent de nouveau).
+- t6b (8bfd9d37a7) Berlin : même bilan qu'UTC (6/8 : netz-signal-kanal ① → corrigé 026869b5eb ; deckel ⑤ mesure → --seul).
+
+## B22. Intégration 5 FINALE et 201950 régénérée sur le 201910 final
+| SHA | objet |
+|---|---|
+| 016b6b1394 | fusion de l'intégration 5 FINALE @f30288e3ac (A1b : décision 82, 201910 raccourci G2 — pire cas 518 ms Berlin / 527 ms UTC chez A1b ; décision 101 pour G2 ; prod 24e94a47d2 contenue) — sans conflit (201910 + son banc). |
+| cc9e40db34 | 201950 RÉGÉNÉRÉE : ketten = corps FINAL de 201910 à l'octet + ligne T17 (essai à blanc fait sur le WIP feed347db4 : identique) ; ticken (200400 + T17) et ausfuehren (200800 + T17) inchangés ; inverse : ketten → nouveau 201910, gardes R2 gardées. |
+Passage lourd p2 (sur 026869b5eb, ancien 201910) arrêté (mes processus seulement) et relancé : **p3s** sur /home/user/wt/i6c-s2 = cc9e40db34
+(216 fichiers, UTC et Berlin, tranches de 15 sous banc.sh). Mesures --seul (« mess », UTC puis Berlin) : netz-eskalation-ablauf (G2 ≤ 700 ms),
+deckel ⑤, lernen-komplett ⑦, rejeu-global ③ (CPU ×4), was-waere-komplett-tempo, netz-steuerung-tempo. Passage léger p2l (client, non
+touché par l'int5 finale ni par la décision 108) continue sur i6c-s1 = 026869b5eb.
+| 114cdf1a8c | banc netz-signal-kanal : le monde du lot t6b exclut aussi 201990 (elle exige 201950 — rouge de montage vu sur d108 @9bf47d3f5c). p3s (i6c-s2) avancé sur 114cdf1a8c avant la tranche 10 qui le contient. |
+| 1e34fce353 | refusion de T6b @5c42bad210 (M40-V6B, porte visuelle R2 §19 : libellés des signaux à la source, chevron LinienIcon ; présentation seule) — sans conflit. Légers T6b (aus, karte, pur) + S38 + schrift + styles : 166/166 UTC et Berlin. **= TÊTE FINALE de l'intégration 6.** |
+- Passage léger p2l (026869b5eb, arrêté pour repartir sur la tête finale) : UTC 13 tranches **6573 verts, 0 rouge** ; Berlin (partiel) 6076
+  verts, 1 rouge de mesure (was-waere-komplett-tempo). Passage léger final **p3l** relancé sur /home/user/wt/i6c-s1 = 1e34fce353.
+- p3s (tranches 00–01, cc9e40db34/114cdf1a8c) : rouges tous de charge (t45-adac-frist 1852 ms, t45-tuev-60 1176 ms, bestand-niedrig,
+  miete-ende < 1000 ms ; kontrast-kopfzeile délai 120 s ; a1-stamm-konten-404 « Target crashed ») → rejeu --seul à la fin.
+- eslint (1e34fce353) : **0** sur les 146 fichiers JS changés depuis l'intégration 5 finale f30288e3ac.
+| 230e947068 | refusion de la tête finale de T6b @1002e19c24 (M40-V6B, D33 : EREIGNIS_TEXT exporté à l'octet, 2e source des libellés ; fiche) — sans conflit. **= TÊTE FINALE de l'intégration 6** (remplace 1e34fce353). Diff depuis 1e34fce353 : SignalKanalKarte.jsx, 1 ligne `export` dans netzVorschlaege.js, bancs T6b. Tous les bancs légers qui importent ces fichiers (28) : **319/319 UTC et Berlin**. |
+- d108 (9bf47d3f5c) : a16c-inverse-gardes, a16c-ausfuehren-marken, geld-stufe1, t2-starter, signal-schwelle, schwelle-gleich, schritt-ende :
+  **84/84 UTC et Berlin** ; 8e fichier (signal-kanal) = montage, corrigé 114cdf1a8c.
+- Mesures « mess » (114cdf1a8c, --seul) : NON SIGNIFICATIVES — mon passage léger p3l tournait hors verrou en même temps (charge 15–17).
+  G2 (netz-eskalation-ablauf) VERT malgré tout en UTC et Berlin. À rejouer --seul après p3l.

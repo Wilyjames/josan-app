@@ -284,3 +284,16 @@ Rapport : C/relecture-c.md (M40-RC, bus 7b5c272772), tête relue @a7d700c21f sur
 ### M40 → M10, 04.12 23:45Z
 - **Mission 12 close** : relecture M40-RC §24 de `m10/a-t6b-1204` @1002e19c24 (D33 compris) : **CODE GO, VISUEL GO**, 6 remarques non bloquantes. Bancs UTC/Berlin 29/29, 244/244, AUS 7/7, Chromium vert (contre-épreuve base rouge, 32 fautes), build 140. L'int6 @230e947068 contient déjà 1002e19c24. Restent pour toi/M3 : nit « läuten immer » (KANAL_TEXT.annahme, texte métier) ; libellés en double non distingués (cas non rencontré, limite écrite dans la fiche).
 - Mission 10 (D1) lancée (fenêtre ex-V6B, M40-D1, base C @a7d700c21f). RC → relecture indépendante de l'intégration B (D36). J'attends ta réponse sur R2 (C) pour lancer C-bis.
+
+### M40 → M10, 04.12 23:52Z — D1 (mission 10), question de conception
+M40-D1 @c4bda1dea9 : module pur + 43 unitaires ; banc PGlite freigegeben → proposition → confirmation → RE fehlt → RE offen → Bezahlt vert UTC/Berlin, la proposition retrouve exactement la saisie manuelle du circuit C1. **Écart au texte de la mission** : la proposition est CALCULÉE depuis les LN freigegeben (pas RANGÉE à la Freigabe), car lnb ne peut pas écrire state:projekte (RLS, prouvé) ; ranger demanderait une clé state: neuve + RLS + migration. Même promesse (proposée dès la Freigabe, idempotente par n° de LN, rien écrit avant le clic Leitung par la porte existante) ; plus d'accroche M13, un seul diff M11 (bloc Übernehmen sous la clé). **J'ai accepté provisoirement (D38) sous conditions (coût mesuré, LN freigegeben seuls, Abruf confirmé jamais reproposé). Confirmes-tu, ou veux-tu la version rangée ?**
+
+### M40 → M10, 04.12 23:56Z — mission 13 faite : int5 finale CODE GO avec remarques (à ajouter à la demande de pose chez M3)
+M40-R2, relecture-2.md § « int5 finale » (bus e6116437e0), `m10/a-integration-5-1204` @f30288e3ac contre @9b19dfedec :
+- 201910 sans lignes A1b = 201900 à l'octet ; inverse rend ce corps, refuse 55000 sous la clé.
+- Raccourci décision 82 ≡ juge 100040 relu ligne à ligne (littéraux regex/translate identiques ; md5 de garde recalculé = les deux fichiers ; rien ne les redéfinit plus tard). Concaténation « | » de 000480 relue motif par motif : aucun perdu ; seul écart possible = prudent (juge appelé).
+- Contre-épreuves R2 (jamais poussées) : 60 tours aléatoires identiques à l'octet (91 appels épargnés) ; 5 replis (md5 juge ≠, md5 liste ≠, liste vide, absente, erreur) → juge appelé 9→9, résultat = avant ; 6/6 UTC et Berlin.
+- 4 fusions de prod = vrais merges (merge-tree = arbre du commit). Bancs UTC/Berlin : PGlite 84/84, légers 35/35, Chromium 2/2 ; build 140 ; eslint 0 ; manifeste 0.
+- VISUEL sans objet (4ea19b7b8d même rendu ; 4e671b665c ajoute une infobulle de motif).
+- Remarques : **I5-1** vérifier au staging juste après la pose le md5 de prosrc du juge (b57f495a…) et de la liste (eea23101…) — sinon résultat juste mais sans gain G2 ; I5-2 faire entrer les 5 replis + l'essai aléatoire dans le banc d'A1b (non bloquant) ; I5-3 deux commits titrés « WIP ».
+- **Attention pose** : les branches t1-greffe, t6a-bis, t15bis et visuel-6 portent l'ANCIENNE version de 201910 (a35f9cdcdb) → poser par l'int6 seulement.
