@@ -180,3 +180,24 @@ Tout est committé et poussé. Aucune modification locale en suspens. Bancs coup
 À reprendre : 165 (double cloche @9f4cc3b776), fin Berlin audit (104 restants) et F3 (15 restants), 98 Assistent (UTC + Berlin). Listes : travail/M13/audit-ln-1205/listes/ (dg-alle, audit-liste, f3-liste2, as-liste).
 Note de fusion : audit-ln et assistent-format touchent les deux mêmes lignes de src/styles/qualitaet.js (l.20 et l.178) → conflit trivial (garder les deux modules CSS).
 Captures avant/après : travail/M13/audit-ln-1205/captures (TODO, LN Rechnungen, F3 Lage, Assistent).
+
+## 05.12 ~10:35Z — M13 relancée : bancs coupés finis + train 1 prêt
+Bancs des branches (en série) :
+- audit-ln @2b64784596, Berlin : 146/146 fichiers, 3013 verts, 0 rouge (UTC déjà 146/146).
+- josan-vorwarnen @990819601f, Berlin : 57/57 fichiers, 1503 verts, 1 skip, 0 rouge (UTC déjà 57/57).
+Train 1 (correction M3 : deux trains) :
+- **m13/train-1205 @d0eda0d6e7** = 0c3bbd76e0 (afd5b1e51c + 20261205100700 + 20261205100800) + merge audit-ln + merge josan-vorwarnen + merge de la prod 9e6fed5808 (train19).
+  - 83a786730e = revert de la fusion assistent-format poussée par erreur avant la correction (pas de force-push).
+  - Conflit vertretung-pglite : la liste des migrations, union triée (+20261205100000).
+  - kontrollen --pruefen rc=0 ; db-manifest 0 écart ; build factice 140 assets, 0 domaine réel dans dist/.
+- Union audit + F3 + vertretung-pglite, 199 fichiers, sur d0eda0d6e7 :
+  - UTC : 3689 verts, 166 skip, 2 fichiers rouges ;
+  - Berlin : 3852 verts, 1 skip, 2 fichiers rouges.
+- Rouges et cause (rejoués seuls sur d0eda0d6e7, afd5b1e51c et 9e6fed5808, en UTC puis en Berlin) :
+  - tb-ersatz-bericht-tag (UTC + Berlin) : rouge seul sur la tête, vert sur afd5b1e51c et sur 9e6fed5808 ; rouge aussi sur josan-vorwarnen 990819601f seule ; vert sur audit-ln.
+    - Cause : _patchStand.js épingle l'empreinte de la base reconstruite d'App.jsx. F3 change App.jsx l.115, 5218 et 5683 (1 ligne chacune, hors des lignes du patch).
+    - Empreinte attendue 2fe01e0760af3d20…cde9ef, obtenue ca1f37a2c4104b29…25fbb2f.
+    - NON réépinglé (arbitrage M3/R17).
+  - hint-rot-latent-chromium (Berlin ; UTC sur 83a786730e) : ENOENT sur le fichier temporaire `.tb-ersatz-basis-*.jsx` que tb-ersatz crée dans src/, les deux tournant dans la même tranche. Vert seul partout (115/115, 3 SHA × 2 TZ).
+  - banc-spielen (UTC seulement) : la garde TZ=Europe/Berlin, même rouge (165 skip) sur afd5b1e51c et sur 9e6fed5808 ; vert 165/165 en Berlin.
+Suite : as-liste (98) en UTC puis en Berlin sur e03b2fb15c, puis m13/assistent-train-1205 (@056743dce1 = train-1205 + assistent-format) et l'union de 278 fichiers en UTC puis en Berlin.
