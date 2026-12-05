@@ -3274,6 +3274,10 @@
       "koerper:netz_schritt_ende_objekt(p_anlass text, p_signal text)",
       "koerper:tagesbericht_netz_lage(p_bis timestamp with time zone)"
     ],
+    "20261205100700": [
+      "funktion:netz_zurueck_garde_an()",
+      "koerper:netz_zurueck_garde_an()"
+    ],
     "20261204201320": [
       "constraint:netz_eskalation_verantwortung.netz_eskalation_verantwortung_ablauf_id_check",
       "constraint:netz_eskalation_verantwortung.netz_eskalation_verantwortung_funktion_id_check",
