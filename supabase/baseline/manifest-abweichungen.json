@@ -3055,6 +3055,11 @@
     "20261205100700": [
       "funktion:netz_zurueck_garde_an()",
       "koerper:netz_zurueck_garde_an()"
+    ],
+    "20261205102200": [
+      "funktion:zwilling_admin_voll_an()",
+      "koerper:tagesbericht_dialog_gf(p_uid uuid)",
+      "koerper:zwilling_admin_voll_an()"
     ]
   },
   "jamais": {
