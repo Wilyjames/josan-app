@@ -221,3 +221,7 @@ Décision :
   - (C) le md5 du corps de base attendu pour chaque fonction redéfinie, que M3 compare en staging et en prod.
 - 138 : le 29-bis passe en tête, avant l'int6 (NZ, relu par RC). 139 : l'horloge du banc t6abis-material-lage est figée (décision 116), dans le verdict de relecture de l'int7.
 - Ordre : lot 32 (GO de M3 @0c3bbd76e0, M3 pose), 29-bis, int6, C, B, D1, int7, hook.
+
+## D75 — 05.12 08:57Z · lot hook (décision 133) : le hook de la prod est déjà bon, c'est main qui est en retard
+Le hook de la prod (depuis le train 34) construit déjà avec des variables factices, et le banc hook-dist-factice le prouve. C'est origin/main (02.11, branche par défaut des sessions) qui garde l'ancien hook.
+Proposition à M3 (inbox/M3/20261205T085600Z-…) : **main reprend la prod**, comme le 02.11, et aucun lot n'est nécessaire. Sinon, lot minimal parti de main (variables factices plus `env -u`, grep de dist/, petit banc), écrit par RC et relu par R17. RC n'écrit rien avant la réponse de M3. D70 reste en vigueur.
