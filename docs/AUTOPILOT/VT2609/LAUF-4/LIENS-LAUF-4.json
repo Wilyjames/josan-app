@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-05T10:09:13.083Z",
+  "erzeugtAm": "2026-12-05T10:56:45.835Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -42515,7 +42515,7 @@
     {"modul":"tagesbericht","ecran":"SignaleKachel","datei":"src/modules/tagesbericht/components/Signale.jsx","zeile":143,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/hooks.js#useStamm"]},
     {"modul":"tagesbericht","ecran":"StammEditor","datei":"src/modules/tagesbericht/components/StammEditor.jsx","zeile":91,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/hooks.js#useStamm"]},
     {"modul":"tagesbericht","ecran":"TagEditor","datei":"src/modules/tagesbericht/components/TagEditor.jsx","zeile":414,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/hooks.js#useTagSpeichern"]},
-    {"modul":"tagesbericht","ecran":"TagesberichteTeam","datei":"src/modules/tagesbericht/components/TagesberichteTeam.jsx","zeile":290,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/hooks.js#useTeam"]},
+    {"modul":"tagesbericht","ecran":"TagesberichteTeam","datei":"src/modules/tagesbericht/components/TagesberichteTeam.jsx","zeile":318,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/hooks.js#useTeam"]},
     {"modul":"tagesbericht","ecran":"TeamCockpit","datei":"src/modules/tagesbericht/components/TeamCockpit.jsx","zeile":415,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/hooks.js#useTeam"]},
     {"modul":"tagesbericht","ecran":"UngedecktKachel","datei":"src/modules/tagesbericht/components/UngedecktKachel.jsx","zeile":59,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/repository.js#vertretungRepository","src/modules/tagesbericht/hooks.js#useVertretungsplan"]},
     {"modul":"tagesbericht","ecran":"Vertretungsplan","datei":"src/modules/tagesbericht/components/Vertretungsplan.jsx","zeile":175,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/repository.js#vertretungRepository","src/modules/tagesbericht/hooks.js#useVertretungsplan"]},
