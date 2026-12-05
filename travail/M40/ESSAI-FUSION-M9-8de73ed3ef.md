@@ -39,8 +39,15 @@ Fonctions SQL :
 
 Clés : M9 n'en ajoute aucune.
 
-## 3. Bancs sur c42d1bb9e2 (en cours)
+## 3. Bancs sur c42d1bb9e2
 - Liste : **360 fichiers**. Ce sont les bancs du lot M9 (m9-audit-netz-1205, m9-netz-emoji-1205) et tous les bancs `src/modules/tagesbericht/**`, `src/lib/zwilling/**` et ceux dont le chemin contient netz ou zwilling. Cela fait 22 bancs navigateur et 116 PGlite.
 - Méthode : un fichier à la fois, `flock` sur un verrou unique, `--maxWorkers=1`, d'abord en UTC, puis en TZ=Europe/Berlin.
 - Puis `kontrollen --pruefen`, `db-manifest vergleich`, et le build avec les VITE_SUPABASE_* factices.
-- **Résultats : à compléter ici dès la fin** (section 3 bis).
+- Résultats : voir la section 3 bis.
+
+## 3 bis. Résultats (16:51Z)
+- Build factice : 140 assets, distPruefen 0, aucun hôte réel dans dist/.
+- **UTC : 360/360 verts**, aucun rouge. `kontrollen --pruefen` rc=0, `db-manifest vergleich` 0 écart.
+- **Berlin : 4 fichiers verts, puis arrêt volontaire à 16:51Z.** M3 m'a écrit à 16:50Z que le train24 (front 4673c252db, qui contient c42d1bb9e2) est en prod depuis 16:41Z, et que ces bancs ne bloquent plus rien. Le passage à Berlin n'a donc pas été fait en entier.
+- Aucun rouge à rejouer, ni sur la tête ni sur 8de73ed3ef.
+- La branche m40/m9-fusion-8de73ed3ef = c42d1bb9e2 n'a reçu aucun autre commit.
