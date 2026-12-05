@@ -1,7 +1,8 @@
 // ============================================================
 //  M10-C5 (04.12.2026, équipe C Offenbach) — clés AUS des corrections du Tracker / LV & Lose (défauts C4, DEFAUTS.md ;
 //  décisions M10 DECISIONS-M10-1204.md pt 31–36). AUS (absente ou autre valeur que « an ») = hier à l'octet.
-//   · projekte:nachtrag_teilbetrag_1204 (C4-D5) : accord PARTIEL d'un Nachtrag → betrag = Σ preis × Menge genehmigt.
+//   · (projekte:nachtrag_teilbetrag_1204, C4-D5 : retirée le 05.12 — couvert par B3 en prod, M10-B3 02dd68c1cd, sans clé ;
+//     repository.js ne lit plus aucune clé pour l'accord partiel. Décision de M3, 19:34Z.)
 //   · projekte:ln_menge_ab_null_1204 (C4-D6b)   : une quantité LN négative est refusée à la saisie (décimal ≥ 0).
 //   · projekte:rechnung_mehrere_ln_1204 (pt 33)   : une même facture peut couvrir plusieurs LN sans « ⚠ Doppelt » (seul un même
 //     LN-Nr. deux fois est un doublon) — Tracker T51 (tracker.js) et Nachtrag-Modell (nachtragModell.js).
@@ -16,7 +17,6 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 
-export const TEILBETRAG_SCHALTER = "projekte:nachtrag_teilbetrag_1204";
 export const MENGE_AB_NULL_SCHALTER = "projekte:ln_menge_ab_null_1204";
 export const RECHNUNG_MEHRERE_LN_SCHALTER = "projekte:rechnung_mehrere_ln_1204";
 export const BUDGET_BESTELLT_SCHALTER = "projekte:budget_bestellt_referenz_1204";
@@ -24,7 +24,6 @@ export const LV_SUMME_TRACKER_SCHALTER = "projekte:lv_summe_tracker_1204";
 export const LN_ZEILE_KORRIGIEREN_SCHALTER = "projekte:ln_zeile_korrigieren_1204";
 
 const an = (k) => { try { return schalterAn(k) === true; } catch { return false; } };
-export const teilbetragAn = () => an(TEILBETRAG_SCHALTER);
 export const mengeAbNullAn = () => an(MENGE_AB_NULL_SCHALTER);
 export const rechnungMehrereLnAn = () => an(RECHNUNG_MEHRERE_LN_SCHALTER);
 export const budgetBestelltAn = () => an(BUDGET_BESTELLT_SCHALTER);

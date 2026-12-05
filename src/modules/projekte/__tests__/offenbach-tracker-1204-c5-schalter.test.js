@@ -1,7 +1,7 @@
 // ============================================================
-//  M10-C5 (04.12.2026) — C4-D5 sous la clé projekte:nachtrag_teilbetrag_1204 et C4-D6b sous projekte:ln_menge_ab_null_1204
+//  M10-C5 (04.12.2026) — C4-D5 (couvert par B3 en prod depuis le 05.12, sans clé) et C4-D6b sous projekte:ln_menge_ab_null_1204
 //  (trackerSchalter1204.js). Même harnais que offenbach-tracker-1204-defauts-kreis.test.js (C4) : vraies portes du dépôt
-//  sur MEM. AUS = hier (betrag demandé gardé ; « -180 » accepté) ; AN = la correction. DONNÉES INVENTÉES.
+//  sur MEM. AUS = hier (« -180 » accepté) ; AN = la correction. D5 : règle B3 de la prod, AUS comme AN. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
@@ -46,27 +46,27 @@ afterEach(() => { setVerlaufAkteur(null); });
 
 const { lnMengenAusEingabe } = await import("../eingabe.js");
 
-describe("C4-D5 — accord partiel (projekte:nachtrag_teilbetrag_1204)", () => {
+describe("C4-D5 — accord partiel : couvert par B3 en prod (M10-B3 02dd68c1cd, sans clé ; décision de M3 05.12 19:34Z)", () => {
+  // La clé projekte:nachtrag_teilbetrag_1204 ne pilote plus rien : la règle de la prod (B3) s'applique AUS comme AN.
   const partiel = async () => {
     const n0 = await antragUebernehmen(nur({ "03.01.0030": "80" }));
     return repo.nachtragStatus(n0.id, "genehmigt", GF, "", { istGf: true, mengenGenehmigt: { "03.01.0030": "20" } });
   };
-  it("AUS (clé absente) : comme hier — betrag reste le demandé, aucun champ nouveau", async () => {
+  it("AUS (clé absente) : règle de la prod — betrag = Σ preis × Menge genehmigt (40,00 €), le demandé dans betragBeantragt ; Erlös 4000 ct", async () => {
     const n = await partiel();
-    expect(n.betrag).toBe(160);
-    expect("betragBeantragt" in n).toBe(false);
+    expect([n.betrag, n.betragBeantragt, nachtragErloesCt(n)]).toEqual([40, 160, 4000]);
   });
   it("AUS (« aus ») : idem", async () => {
     SCHALTER["projekte:nachtrag_teilbetrag_1204"] = "aus";
-    expect((await partiel()).betrag).toBe(160);
+    const n = await partiel();
+    expect([n.betrag, n.betragBeantragt]).toEqual([40, 160]);
   });
-  it("AN : betrag = Σ preis × Menge genehmigt (40,00 €), le demandé dans betragBeantragt ; Erlös 4000 ct", async () => {
+  it("« an » : aucun effet de plus (pas de double calcul) — 40,00 € / 160,00 €", async () => {
     SCHALTER["projekte:nachtrag_teilbetrag_1204"] = "an";
     const n = await partiel();
     expect([n.betrag, n.betragBeantragt, nachtragErloesCt(n)]).toEqual([40, 160, 4000]);
   });
-  it("AN, accord ENTIER : rien ne change", async () => {
-    SCHALTER["projekte:nachtrag_teilbetrag_1204"] = "an";
+  it("accord ENTIER : rien ne change", async () => {
     const n0 = await antragUebernehmen(nur({ "03.01.0030": "80" }));
     const n = await repo.nachtragStatus(n0.id, "genehmigt", GF, "", { istGf: true, mengenGenehmigt: { "03.01.0030": "80" } });
     expect(n.betrag).toBe(160);
