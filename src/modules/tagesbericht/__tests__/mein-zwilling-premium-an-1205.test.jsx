@@ -15,7 +15,7 @@ import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import MeinZwilling, { MZ_LEER, MZ_NICHT_GELESEN, MZ_TITEL, MZ_SATZ } from "../components/MeinZwilling.jsx";
-import { MZP_RUHE_TITEL, MZP_RUHE_SATZ, MZP_VERTRETUNG_LEER } from "../components/MeinZwillingPremium.jsx";
+import MeinZwillingPremium, { MeinZwillingPremiumHinweis, MZP_RUHE_TITEL, MZP_RUHE_SATZ, MZP_VERTRETUNG_LEER } from "../components/MeinZwillingPremium.jsx";
 import { tagLang } from "../meinZwillingTag.js";
 import { ZUSTAENDE } from "./mein-zwilling-premium-daten.js";
 
@@ -120,5 +120,17 @@ describe("⑥ rien d'autre", () => {
       expect(h, z).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/);
       expect(h, z).not.toMatch(/€|EUR\b/);
     }
+  });
+});
+
+describe("⑦ rendu sans props (banc audit-schirm-rendu, M13 21:35Z)", () => {
+  it("le rendu premium et son état d'attente ne tombent pas et n'écrivent ni « undefined » ni « NaN » ; textes d'hier", () => {
+    for (const el of [<MeinZwillingPremium key="a" />, <MeinZwillingPremium key="b" daten={null} />, <MeinZwillingPremium key="c" daten="kaputt" />, <MeinZwillingPremiumHinweis key="d" />]) {
+      const h = renderToStaticMarkup(el);
+      expect(h).not.toMatch(/undefined|NaN|\[object Object\]|Invalid Date/);
+      expect(h).toContain(`<h2>${MZ_TITEL}</h2>`);
+      expect(h).toContain(MZ_SATZ);
+    }
+    expect(renderToStaticMarkup(<MeinZwillingPremium />)).toContain(MZ_LEER);
   });
 });

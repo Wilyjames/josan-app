@@ -22,6 +22,12 @@ export const MZP_VERTRETUNG_LEER = "Vertretung: in den nächsten 14 Tagen nichts
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
 const liste = (v) => (Array.isArray(v) ? v : []);
 
+// Valeurs par défaut (rendu sans props, p. ex. banc audit-schirm-rendu) : les textes d'hier, jamais « undefined ».
+const TITEL_STD = "Mein digitaler Zwilling";
+const SATZ_STD = "Was heute über deine Funktionen bei dir liegt.";
+const LEER_STD = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, erscheint hier, was bei dir liegt.";
+const nichts = () => {};
+
 const WURZEL = { className: "tb-modul tb-mz tb-mzp", "data-design": "ja", "data-anker": "mein-zwilling", "data-premium": "ja" };
 
 function Kopf({ funktionen, heute, titel, satz }) {
@@ -93,13 +99,15 @@ function VertretungListe({ ichVertrete, michVertreten, heute }) {
 }
 
 /** L'état « chargement » ou « échec » sous la clé (même texte qu'hier, en-tête sobre). */
-export function MeinZwillingPremiumHinweis({ titel, satz, heute, kind }) {
+export function MeinZwillingPremiumHinweis({ titel = TITEL_STD, satz = SATZ_STD, heute = "", kind = null } = {}) {
   return <div {...WURZEL}><Kopf funktionen={null} heute={heute} titel={titel} satz={satz} />{kind}</div>;
 }
 
 /** @param {{ daten: object, heute: string, titel: string, satz: string, leerText: string, meldung: object|null,
  *  laeuft: boolean, melden: Function, quittieren: Function }} props */
-export default function MeinZwillingPremium({ daten, heute, titel, satz, leerText, meldung, laeuft, melden, quittieren }) {
+export default function MeinZwillingPremium({ daten: datenProp = null, heute = "", titel = TITEL_STD, satz = SATZ_STD, leerText = LEER_STD,
+  meldung = null, laeuft = false, melden = nichts, quittieren = nichts } = {}) {
+  const daten = datenProp && typeof datenProp === "object" ? datenProp : {};   // garde : sans réponse, l'état « sans fonction » propre
   const tag = daten.heute || heute;
   const funktionen = liste(daten.funktionen);
   const schritte = liste(daten.schritte);
