@@ -1554,3 +1554,12 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - cmp paie : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE après la migration (14:03Z) et après la clé ; prod f967c8e801d148708ddd17603f71d7be IDENTIQUE après la migration et après la clé. Note : le cmp prod lancé AVANT la migration (14:03Z) a tourné, mais son verdict n'a pas été capturé (mauvais filtre de sortie) ; le md5 prod est le même que celui de la pose précédente (13:30Z) et que celui d'après.
 - err24 prod : 0 ligne. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front e3873c04c0 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100 + 102200
+
+## TRAIN23 posé : m3/train23-1205 @8de73ed3ef = M12 lot 3 (cbcbb8a8d7, GO RC lot + correctif L6) + fusion de e3873c04c0 par M3 (4e54e3d519, GO RC) ; base e3873c04c0 ; migrations 100930 + 100940 puis front
+- Bancs M3 : 1054 fichiers en UTC puis Berlin : 1052 verts, 1 sauté, 1 rouge (t36/e2-stammdaten-gleiches-dom, 4 tests), rouge identique sur la prod e3873c04c0 seule : HÉRITÉ, confié à M13. kontrollen rc=0 ; manifeste 0 écart ; build factice 140 assets, 0 domaine réel.
+- Preuve C : avant la pose, fuhrpark_fristen_ticken 852cbf9be657beb880192d6887f18877 et _mat_miete_soll 89baf11b23ed233bf384d6603bf977c0 en staging ET en prod (= rapport M12). Aucun autre lot de la file ne redéfinit ces fonctions.
+- Migrations (pose-sure.sh) : staging 14:17:07Z / 14:17:15Z, prod 14:19:25Z / 14:19:32Z ; nouveaux corps 7c1948c50688edd093c1d88bc3ff014e (fristen_ticken) et 549699d02adc182082270080d2714c45 (_mat_miete_soll) dans les deux mondes. cmp prod avant les migrations : IDENTIQUE.
+- Front staging 14:20:38Z → 14:21:19Z, cmp IDENTIQUE avant et après, smoke 0 pageerror. Prod 14:24:39Z → 14:25:26Z, bundle index-ReupcXYl.js, carte INCHANGÉE (1374, 1bcc17a3708a), cmp IDENTIQUE avant et après, err24 +5 min 0.
+- Clé fuhrpark:glocke_lot3_1205 = an (staging 14:29:50Z, prod 14:29:51Z) ; carte prod 1375, 7c56e35a87c0 ; cmp staging 988ef557… et prod f967c8e8… IDENTIQUE après la clé ; err24 0.
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front 8de73ed3ef ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200

@@ -11,3 +11,4 @@ LIBRE 2026-12-05T13:35:33Z (après train22, front prod = e3873c04c0, base + 1007
 PRIS M3 m10/zwilling-admin-voll-1205 9544f12474 2026-12-05T13:59:29Z (lot Admin : migration 20261205102200 seule, front inchangé ; clé zwilling:admin_voll_1205 allumée après)
 LIBRE 2026-12-05T14:11:25Z (après lot Admin, front prod = e3873c04c0, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100 + 102200)
 PRIS M3 m3/train23-1205 8de73ed3ef 2026-12-05T14:11:43Z (train23 : M12 lot 3 = migrations 100930 + 100940 puis front ; clé fuhrpark:glocke_lot3_1205 AUS à la pose)
+LIBRE 2026-12-05T14:33:28Z (après train23, front prod = 8de73ed3ef, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200)

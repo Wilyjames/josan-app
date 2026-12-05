@@ -20,3 +20,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | Train21 (M13 train 1 + M14 + inventaire des rôles) | m3/train21-1205 @2a6dfe85c4 | **EN PROD** (M3 : staging 12:14Z, prod 12:18Z ; cmp IDENTIQUE ×2 ; err24 0) | — |
 | Train22 (M13 train 2 assistent-format + M11 audit Projekte) | m3/train22-1205 @e3873c04c0 | **EN PROD** (M3 : staging 13:26Z, prod 13:30Z ; cmp IDENTIQUE ×2 ; err24 0) | — |
 | Lot Admin « Digitaler Zwilling » (NZ) | m10/zwilling-admin-voll-1205 @9544f12474 (migration 20261205102200) | **EN PROD** (M3 : staging 14:02Z, prod 14:05Z ; clé zwilling:admin_voll_1205 an 14:08Z ; cmp IDENTIQUE) | fichiers au front par un train suivant |
+| Train23 (M12 lot 3 Fuhrpark D9 D10 F4 F5) | m3/train23-1205 @8de73ed3ef (migrations 100930, 100940) | **EN PROD** (M3 : migrations 14:19Z, front 14:25Z ; clé fuhrpark:glocke_lot3_1205 an 14:29Z ; cmp IDENTIQUE) | — |
