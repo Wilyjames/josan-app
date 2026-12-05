@@ -61,7 +61,7 @@ describe("S136-1 — un formulaire abandonne ne ferme plus celui du voisin", () 
     const fermeture = apres.indexOf("schliessen();");
     expect(garde, "la garde existe").toBeGreaterThan(0);
     expect(garde, "et elle passe DEVANT la fermeture").toBeLessThan(fermeture);
-    const toast = apres.indexOf('toast("✓ " + tt("Fahrzeug gespeichert")');
+    const toast = apres.indexOf('toast(fz4Toast("✓", tt("Fahrzeug gespeichert"))');   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
     expect(garde, "et devant le toast de succes").toBeLessThan(toast);
   });
 

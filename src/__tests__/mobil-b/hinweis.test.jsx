@@ -79,7 +79,7 @@ describe("les informations utiles au travail portent <Hinweis>", () => {
     ["src/modules/material/components/MaterialVerfolgung.jsx", '<Hinweis className="kf-chip rot" title={tt(ueberfaelligGrundLabel(o.grund))}>', "kf-chip rot (überfällig)"],
     ["src/modules/material/components/MaterialVerfolgung.jsx", '<Hinweis key={t.name} className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail', "kf-chip orange (ohne Kontakt)"],
     ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", '<Hinweis className={"kf-chip " + tuev.farbe} title={tt(fz02An()', "kf-chip (TÜV-Ampel)"],
-    ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", '<Hinweis className="kf-chip rot" title={tt(sperre)}>⛔', "kf-chip rot (Sperre)"],
+    ["src/modules/fuhrpark/components/FuhrparkBereich.jsx", '<Hinweis className="kf-chip rot" title={tt(sperre)}>{fz4I("⛔")}', "kf-chip rot (Sperre)"],   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
     ["src/modules/kraftstoff/components/LeitstandBelege.jsx", '<Hinweis className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken', "kf-chip rot (km-Stand)"],
     ["src/modules/notation/components/StellungnahmeBereich.jsx", '<Hinweis label={tt("Entscheidung und Note stimmen nicht überein")} className="kf-chip orange" title={tt("Entscheidung', "kf-chip orange ⚠ (icône seule)"],
   ];
@@ -113,7 +113,7 @@ describe("les boutons qui ne sont qu'une icône ont un nom", () => {
   it("Material-Woche (App.jsx) : 🗑 « Position löschen » ; Fuhrpark Kfz-Kosten ✎ 🗑", () => {
     expect(lies("src/legacy/App.jsx")).toContain('<button className="edp-del" title={tt("Position löschen")} aria-label={tt("Position löschen")} data-anker="material-woche-position-editer"');
     const f = lies("src/modules/fuhrpark/components/FuhrparkBereich.jsx");
-    expect(f).toContain('aria-label={tt("Bearbeiten")} title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>');
+    expect(f).toContain('aria-label={tt("Bearbeiten")} title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>{fz4I("✎", { allein: true })}</button>');   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
     expect(f).toContain('aria-label={tt("Löschen")} title={tt("Löschen")} data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen"');
   });
 });
