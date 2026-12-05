@@ -1,0 +1,44 @@
+# D5 : montants de location et schreiben.material (options pour la décision de la propriétaire)
+M11, 05.12. Note de décision seulement : rien n'est codé. Aucun montant, aucun nom.
+
+## Le constat
+- **Serveur :** quand geld_sicht.material est à ein, la ligne complète de `state:material` part vers les porteurs de `material.miete_geld` **ou** de `schreiben.material`.
+  - Champs concernés : preis, nebenkosten et endkosten des locations ; anhangId et anhangName ; les mêmes champs dans l'audit des locations.
+  - Les autres profils reçoivent la part réduite, sans ces champs.
+  - Où c'est écrit : migration 20261111109100 (lesematrix et règle « ohne », l.145-158) ; greffe 20261111422400 (Kaution, l.39-41).
+- **Client :** l'écran ne regarde que `material.miete_geld` (`mieteGeldSicht`, src/modules/material/miete.js:333).
+- **Aujourd'hui :** aucun effet. Les listes par défaut du code se recouvrent :
+  - `schreiben.material` (MATERIAL_SCHREIBT, roles.js:930) = master, chefin, einsatzleiter, material ;
+  - `material.miete_geld` (MIETE_GELD_ROLLEN) = les mêmes, plus lohn.
+  - La table des droits de prod n'a pas été lue.
+
+## Les écrans concernés
+- **Material → Mietmaterial** (MaterialMiete.jsx) : Kennzahlen « laufende Mietkosten », colonnes de prix, export CSV, Kaution (mieteKaution.js). Le formulaire de saisie d'une location comprend le prix.
+- **Material → Postfach, Wochen-Recap, Wochenrückblick** (MaterialPostfach, MaterialWocheRecap, MaterialWochenRueckblick, materialWoche.js, wochenRueckblick.js).
+- **En-tête du module Material** (MaterialModulKopf.jsx).
+- **Koordination → Kosten je Abteilung** (KostenJeAbteilung.jsx) : sans le droit, l'écran affiche « nicht gemessen ».
+- **Controlling → Rentabilität** (sammler.js#kostenAusMietmaterial) : sans prix, la location sort des coûts. L'avertissement D4 « Mietmaterial nicht gemessen » le dit.
+
+## Option A : ne rien changer au code, documenter
+- **Serveur et client :** rien ne change.
+- **Runbook :** une ligne dans docs/schalter/geld-sicht.md : « retirer material.miete_geld à un profil impose de lui retirer aussi schreiben.material ».
+- **Risque sur les droits :** si l'on retire un jour `miete_geld` à un profil qui garde `schreiben.material`, l'écran lui cache les montants, mais ils arrivent quand même dans son navigateur, lisibles dans les outils de développement. La protection repose alors sur la discipline du runbook.
+
+## Option B : aligner le serveur sur le client (lecture = material.miete_geld seul)
+- **Serveur :** une migration neuve, sous une clé serveur AUS. Sous la clé, la permission `material.miete_geld|schreiben.material` devient `material.miete_geld`, à la lesematrix, dans la règle « ohne » et dans la greffe Kaution. Il faut aussi l'inverse et un banc pglite.
+- **Client :** rien, pour la lecture.
+- **Effet aujourd'hui :** nul, puisque les listes se recouvrent.
+- **Risque sur les droits :**
+  - le jour où un profil écrit dans Material sans avoir `miete_geld`, il saisit une location sans voir ni pouvoir relire le prix ;
+  - **à vérifier avant tout codage :** que l'écriture d'un profil qui reçoit la part réduite ne réécrit pas les prix à vide. La règle de la base est « schreiben: ganz » ; il faut un banc de non-perte.
+  - Le formulaire de saisie devrait alors cacher ou bloquer le champ prix pour ce profil, ce qui touche le client.
+
+## Option C : aligner le client sur le serveur (montrer les montants aux porteurs de schreiben.material)
+- **Serveur :** rien.
+- **Client :** `mieteGeldSicht` accepterait aussi `schreiben.material`. Tous les écrans de la liste ci-dessus suivent cette fonction.
+- **Effet aujourd'hui :** nul.
+- **Risque sur les droits :** le droit `material.miete_geld` ne décide plus seul. Celui qui reçoit l'écriture de Material voit l'argent de la location, même si la propriétaire voulait le lui cacher. Visibilité plus large, mais cohérente avec ce que le navigateur reçoit déjà.
+
+## À trancher par la propriétaire
+- **Question :** qui doit voir les montants de location ? Les seuls porteurs du droit « voir l'argent de la location » (A ou B), ou aussi tous ceux qui écrivent dans Material (C) ?
+- **Recommandation de M11, si elle veut une garantie :** B. C'est la seule option où le serveur n'envoie pas ce que l'écran cache, mais elle demande le banc de non-perte à l'écriture. Sinon, A suffit tant que les listes de droits restent alignées.
