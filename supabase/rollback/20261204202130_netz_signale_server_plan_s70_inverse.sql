@@ -9,6 +9,9 @@ begin
   if coalesce((select c.value ->> 'netz:signale_server_plan_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     raise exception 'inverse 20261204202130 : la clé netz:signale_server_plan_1204 est AN — l''éteindre d''abord' using errcode = '55000';
   end if;
+  if strpos(coalesce((select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.netz_plan_server_fakten(date)')), ''), '-- lot T15-bis (S80, 20261204202140)') > 0 then   -- M40-I7 (05.12, D43, décision 108) : une règle posée plus tard est en vigueur
+    raise exception 'inverse 20261204202130 : netz_plan_server_fakten porte la marque « -- lot T15-bis (S80, 20261204202140) » — jouer d''abord son inverse (à rebours)' using errcode = '55000';
+  end if;
 end
 $inv$;
 -- le corps de 20261204202120, à l'octet
