@@ -3,6 +3,7 @@
 //  Ce que la coque (legacy/App.jsx) et les autres modules prennent du Tagesbericht :
 //    · MeinTagesbericht (A5)   — « Mein Tagesbericht », le rapport de la personne (profil principal) ;
 //    · TagesberichteTeam (A7)  — « Tagesberichte », les onglets de la Geschäftsführung (sonder.vollzugriff) ;
+//    · MeinZwilling (05.12)    — « Mein digitaler Zwilling », la part du jumeau de la personne (clé zwilling:mein_zwilling_1205) ;
 //    · tout ce que schalter.js (A3) exporte : l'interrupteur `tagesbericht:modul`, le menu, la nav.
 //  La coque charge ce fichier À LA DEMANDE (un seul morceau pour les deux écrans) ; elle importe
 //  schalter.js en dur, comme projektierung/schalter.js. Clé absente = AUS : aucun écran ne se monte.
@@ -11,8 +12,10 @@
 import * as meinModul from "./components/MeinTagesbericht.jsx";
 import * as teamModul from "./components/TagesberichteTeam.jsx";
 import * as schalterModul from "./schalter.js";
+import MeinZwillingSchirm from "./components/MeinZwilling.jsx";
 
 export const MeinTagesbericht = meinModul.MeinTagesbericht || meinModul.default;
 export const TagesberichteTeam = teamModul.TagesberichteTeam || teamModul.default;
+export const MeinZwilling = MeinZwillingSchirm;
 export * from "./schalter.js";
 export const schalter = schalterModul;
