@@ -15,7 +15,8 @@
 //   ⑥ (D3 de M40) emoji ⏰ 📤 ⏳ 💬 → icônes du design system (LinienIcon, .ub-ic), alignées sur le texte, chacune collée à son texte (.ub-nw : `.ub-meta` est un flex) ; le 📤 de
 //     `ub-erst-senden` reste : deux bancs le figent (audit1011-board-widerspricht-sich-nicht:18, audit-1011-m4-…:15).
 //  UNE CHAÎNE POSÉE DANS <head>, PAS UN .css : un `import "./x.css"` dans un morceau sans feuille ajoute un fichier à
-//  dist/assets (MAX_ASSETS 140). Posée une fois, à l'import du board ; sans document (rendu serveur des bancs) : rien.
+//  dist/assets (MAX_ASSETS 140). Posée une fois, au PREMIER MONTAGE du board (décision 118 de M10, 05.12 : plus à l'import,
+//  les autres écrans restent identiques à hier jusque dans <head>) ; sans document (rendu serveur des bancs) : rien.
 // ============================================================
 export const BOARD_STIL_ID = "ub-board-format-1204";
 const B = ".ub.rf-komm-best";
@@ -40,4 +41,3 @@ export function boardStilEinsetzen(doc = typeof document !== "undefined" ? docum
   const st = doc.createElement("style"); st.id = BOARD_STIL_ID; st.textContent = BOARD_CSS; doc.head.appendChild(st);
   return true;
 }
-boardStilEinsetzen();
