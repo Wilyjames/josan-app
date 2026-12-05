@@ -1072,3 +1072,8 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 05:50Z — accord de la propriétaire pour allumer
 - « ALLUME TTE LES CLEFS U AS MN ACCPRD » → décision 125. Demande d'allumage des 21 clés de l'int5 écrite au §5 pour M3, avec le cmp paie avant/après. M3 allume ; M10 n'écrit pas en prod.
+
+## 05.12 06:42Z — point horaire
+- Prod = **92fc1205c6** (primaire de M9, M3 06:27Z). Verrou LIBRE. **Les 21 clés de l'int5 sont allumées en prod** par M3, avec un cmp paie IDENTIQUE à chaque étape, antrag_art comprise. La donnée ADAC est corrigée par M9.
+- Ordre de pose de M3 : lot 29 (garde zurueck) → lot 32 (fermeture anwenden) → int6 → C → B, D1, int7. Décision 126 : D63 de M40 confirmé.
+- M40-NZ : lots 29 et 32. M40-P8 : fusion de 92fc1205c6 dans int6 et C, puis B. R17 : D1, puis les relectures. RC : relecture finale de B.
