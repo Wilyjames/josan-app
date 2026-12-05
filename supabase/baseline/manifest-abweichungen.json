@@ -3055,6 +3055,10 @@
     "20261205100700": [
       "funktion:netz_zurueck_garde_an()",
       "koerper:netz_zurueck_garde_an()"
+    ],
+    "20261205112300": [
+      "funktion:tagesbericht_mein_zwilling_lesen()",
+      "koerper:tagesbericht_mein_zwilling_lesen()"
     ]
   },
   "jamais": {

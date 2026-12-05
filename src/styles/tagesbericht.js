@@ -3261,4 +3261,15 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>.tb-kw-stunden:has(>[data-einheit])::after{content:"\\00a0h"}
 }
 /* ====== fin M3 · hotfix Monat au téléphone ====== */
+/* ====== Mein digitaler Zwilling (05.12, clé zwilling:mein_zwilling_1205 ; la vue n'existe pas sous AUS) ====== */
+.tb-mz{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.tb-mz-kopf{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.tb-mz-kopf>h2{margin:0;font-size:var(--fs-lg);font-weight:650;line-height:1.3;color:var(--tinte)}
+.tb-mz-funktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-1) 0 0;padding:0;list-style:none}
+.tb-mz-funktion{display:inline-flex;align-items:center;gap:var(--sp-1);padding:2px var(--sp-2);border:1px solid var(--linie);border-radius:999px;background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs)}
+.tb-mz-funktion--vertretung{border-color:color-mix(in oklab,var(--st-warn) 40%,var(--linie));background:var(--st-warn-fl)}
+.tb-mz-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--sp-4);align-items:start;min-width:0}
+.tb-mz-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;padding:0 var(--sp-1);border-radius:999px;background:var(--linie-weich);color:var(--tx-muted);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.tb-mz-meta{font-size:var(--fs-xs);color:var(--tx-muted)}
+.tb-mz-zeile{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);min-width:0}
 `;

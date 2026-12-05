@@ -1,0 +1,207 @@
+// ============================================================
+//  « MEIN DIGITALER ZWILLING » (05.12.2026, propriétaire ; clé zwilling:mein_zwilling_1205, vue `mein_zwilling`).
+//  La part du jumeau qui concerne la personne connectée, PAR SES FONCTIONS DU JOUR (titulaire, ou remplaçant que D1
+//  désigne). Tout vient d'UNE lecture filtrée AU SERVEUR (tagesbericht_mein_zwilling_lesen, 20261205112300) : le client
+//  ne filtre rien et ne voit rien d'autre.
+//   · Meine Schritte   — ses étapes d'Ablauf ouvertes ; les deux gestes d'aujourd'hui (« Erledigt melden », « … und an
+//                        ‹Funktion› weitergeben »), par ablaufGesten.weitergeben : les contrôles serveur d'aujourd'hui ;
+//   · Meine Aufträge   — « Übernehmen » par tagesberichtRepository.auftragUebernehmen (contrôle serveur d'aujourd'hui) ;
+//   · Meine Signale    — les signaux de ses fonctions (lecture) ;
+//   · Meine Vertretung — qui je remplace (fonction, jour, nom affiché du titulaire seul) ; qui me remplace (rang, nom, « heute »).
+//  Jamais : réglages, Tagesberichte, données d'autres personnes, argent, paie (le serveur ne les rend pas).
+//  Sans fonction ce jour : UN état vide propre. Lecture en échec : « nicht gelesen », jamais une liste vide inventée.
+// ============================================================
+import { useCallback, useEffect, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { heuteIso } from "../../../lib/dates.js";
+import { kontoAktuell } from "../../../lib/storage.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { ablaufGesten } from "../ablaufRepository.js";
+import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
+import { tagesberichtRepository, istFehler } from "../repository.js";
+import { VORRAT_STANDARD } from "../vorrat.js";
+
+export const MZ_TITEL = "Mein digitaler Zwilling";
+export const MZ_SATZ = "Was heute über deine Funktionen bei dir liegt.";
+export const MZ_LEER = "Dir ist heute keine Funktion zugeordnet. Sobald du eine Funktion hältst oder vertrittst, erscheint hier, was bei dir liegt.";
+export const MZ_NICHT_GELESEN = "Mein digitaler Zwilling konnte nicht gelesen werden.";
+
+const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
+const liste = (v) => (Array.isArray(v) ? v : []);
+const SIGNAL_TEXT = new Map(VORRAT_STANDARD.filter((x) => x && x.typ && x.aufgabe).map((x) => [x.typ, x.aufgabe]));
+const signalText = (typ) => SIGNAL_TEXT.get(typ) || String(typ || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+
+function ichVon() {
+  let kontoId, a;
+  try { kontoId = kontoAktuell() || ""; } catch { kontoId = ""; }
+  try { a = verlaufAkteur(); } catch { a = null; }
+  return { kontoId, name: (a && a.name) || "", drole: (a && a.drole) || "" };
+}
+
+function Karte({ titel, anzahl, anker, children }) {
+  return (
+    <section className="tb-ablauf" data-anker={anker} aria-label={tt(titel)}>
+      <div className="tb-ablauf-kopf"><h3>{tt(titel)}</h3>{anzahl != null ? <span className="tb-mz-zahl">{anzahl}</span> : null}</div>
+      {children}
+    </section>
+  );
+}
+const Leer = ({ text }) => <p className="tb-hinweis">{tt(text)}</p>;
+
+/** @param {{ lesen?: Function, gesten?: object, uebernehmen?: Function, ich?: object, heute?: string, start?: object }} props
+ *  `lesen`, `gesten`, `uebernehmen` : les portes (bancs, scène) ; sinon les vraies. `start` : la première réponse. */
+export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null } = {}) {
+  const heute = heuteProp || heuteIso();
+  const [ich] = useState(() => ichProp || ichVon());
+  const [daten, setDaten] = useState(start);
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const holen = useCallback(() => (lesen ? lesen() : tagesberichtRepository.meinZwillingLesen()), [lesen]);
+  const laden = useCallback(async () => {
+    let r;
+    try { r = await holen(); } catch (e) { r = { fehler: String((e && e.message) || e) }; }
+    setDaten(r || { fehler: MZ_NICHT_GELESEN });
+  }, [holen]);
+  useEffect(() => {
+    if (start) return undefined;
+    let lebt = true;
+    Promise.resolve().then(holen).then((r) => { if (lebt) setDaten(r || { fehler: MZ_NICHT_GELESEN }); },
+      (e) => { if (lebt) setDaten({ fehler: String((e && e.message) || e) }); });
+    return () => { lebt = false; };
+  }, [holen, start]);
+
+  const melden = async (z, mitWeitergabe) => {
+    setLaeuft(true); setMeldung(null);
+    const r = await gesten.weitergeben({ aufgabeId: z.aufgabe_id, ich, heute, mitWeitergabe });
+    setLaeuft(false);
+    if (r && r.refus) setMeldung({ fehler: true, text: r.refus.text });
+    else if (r && r.fehler) setMeldung({ fehler: true, text: r.fehler });
+    else setMeldung({ fehler: false, text: mitWeitergabe && r && r.weitergegeben ? tt("Erledigt und weitergegeben.") : tt("Als erledigt gemeldet.") });
+    await laden();
+  };
+  const quittieren = async (a) => {
+    setLaeuft(true); setMeldung(null);
+    const r = await (uebernehmen ? uebernehmen({ id: a.id }) : tagesberichtRepository.auftragUebernehmen({ id: a.id }));
+    setLaeuft(false);
+    setMeldung(istFehler(r) ? { fehler: true, text: r.fehler } : { fehler: false, text: tt("Auftrag übernommen.") });
+    await laden();
+  };
+
+  const kopf = (funktionen) => (
+    <header className="tb-mz-kopf" data-anker="mein-zwilling.kopf">
+      <h2>{tt(MZ_TITEL)}</h2>
+      <p className="tb-hinweis">{tt(MZ_SATZ)}</p>
+      {funktionen && funktionen.length ? (
+        <ul className="tb-mz-funktionen" aria-label={tt("Meine Funktionen heute")}>
+          {funktionen.map((f) => (
+            <li key={f.funktion_id} className={f.als === "vertretung" ? "tb-mz-funktion tb-mz-funktion--vertretung" : "tb-mz-funktion"} data-funktion={f.funktion_id}>
+              {f.name}{f.als === "vertretung" ? <span className="tb-mz-meta">· {tt("Vertretung")}</span> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </header>
+  );
+
+  if (!daten) return <div className="tb-modul tb-mz" data-anker="mein-zwilling">{kopf(null)}<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p></div>;
+  if (istFehler(daten)) return <div className="tb-modul tb-mz" data-anker="mein-zwilling">{kopf(null)}<p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten.fehler ? `(${daten.fehler})` : ""}</p></div>;
+
+  const funktionen = liste(daten.funktionen);
+  const schritte = liste(daten.schritte);
+  const auftraege = liste(daten.auftraege);
+  const signale = liste(daten.signale);
+  const v = daten.vertretung || {};
+  const ichVertrete = liste(v.ich_vertrete);
+  const michVertreten = liste(v.mich_vertreten);
+
+  if (!funktionen.length) {
+    return <div className="tb-modul tb-mz" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
+      <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section></div>;
+  }
+
+  return (
+    <div className="tb-modul tb-mz" data-anker="mein-zwilling">
+      {kopf(funktionen)}
+      {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      <div className="tb-mz-raster">
+        <Karte titel="Meine Schritte" anzahl={daten.schritte_gelesen === false ? null : schritte.length} anker="mein-zwilling.schritte">
+          {daten.schritte_gelesen === false ? <p className="tb-fehler">{tt("Abläufe nicht gelesen.")}</p>
+            : !schritte.length ? <Leer text="Kein offener Schritt." />
+            : (
+              <ul className="tb-ablauf-schritte">
+                {schritte.map((z) => (
+                  <li key={z.aufgabe_id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-aufgabe={z.aufgabe_id}>
+                    <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
+                    <strong className="tb-ablauf-titel">{z.titel}</strong>
+                    <span className="tb-mz-meta">{z.funktion}{z.frist ? ` · ${tt("Frist")} ${datumDe(z.frist)}` : ""}</span>
+                    <div className="tb-ablauf-aktion">
+                      <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>{tt(ERLEDIGT_LABEL)}</button>
+                      {z.naechster ? (
+                        <button type="button" className="tb-knopf tb-knopf-prim" disabled={laeuft} data-geste="weitergeben" onClick={() => melden(z, true)}>
+                          {weitergebenText({ funktion_name: z.naechster.name, funktion_id: z.naechster.funktion_id })}
+                        </button>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </Karte>
+        <Karte titel="Meine Aufträge" anzahl={auftraege.length} anker="mein-zwilling.auftraege">
+          {!auftraege.length ? <Leer text="Kein Auftrag für deine Funktionen." /> : (
+            <ul className="tb-ablauf-schritte">
+              {auftraege.map((a) => {
+                const quittiert = !!(a.empfang && a.empfang.art);
+                return (
+                  <li key={a.id} className={quittiert ? "tb-ablauf-schritt tb-ablauf-schritt--erledigt" : "tb-ablauf-schritt tb-ablauf-schritt--offen"} data-auftrag={a.id}>
+                    <strong className="tb-ablauf-titel">{a.titel || tt("Auftrag")}</strong>
+                    <span className="tb-mz-meta">{a.funktion}{a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}{a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}</span>
+                    <div className="tb-ablauf-aktion">
+                      {quittiert ? <span className="tb-mz-meta">{a.empfang.von_mir ? tt("Von dir übernommen") : tt("Übernommen")}</span>
+                        : <button type="button" className="tb-knopf" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</button>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Karte>
+        <Karte titel="Meine Signale" anzahl={signale.length} anker="mein-zwilling.signale">
+          {!signale.length ? <Leer text="Keine Signale für deine Funktionen." /> : (
+            <ul className="tb-ablauf-schritte">
+              {signale.map((g) => (
+                <li key={g.typ} className="tb-ablauf-schritt" data-signal={g.typ}>
+                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{tt(signalText(g.typ))}</strong><span className="tb-mz-meta">{g.funktion}</span></div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Karte>
+        <Karte titel="Meine Vertretung" anker="mein-zwilling.vertretung">
+          <div className="tb-mz-zeile"><span className="tb-ablauf-name">{tt("Ich vertrete")}</span></div>
+          {!ichVertrete.length ? <Leer text="In den nächsten 14 Tagen vertrittst du niemanden." /> : (
+            <ul className="tb-ablauf-schritte">
+              {ichVertrete.map((x) => (
+                <li key={`${x.funktion_id}:${x.datum}`} className="tb-ablauf-schritt tb-ablauf-schritt--wartet" data-vertrete={x.funktion_id}>
+                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{x.funktion}</strong><span className="tb-mz-meta">{x.datum === daten.heute ? tt("heute") : datumDe(x.datum)}</span></div>
+                  {x.titular ? <span className="tb-mz-meta">{tt("für")} {x.titular}</span> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="tb-mz-zeile"><span className="tb-ablauf-name">{tt("Mich vertreten")}</span></div>
+          {!michVertreten.length ? <Leer text="Für deine Funktionen ist keine Vertretung eingetragen." /> : (
+            <ul className="tb-ablauf-schritte">
+              {michVertreten.map((x) => (
+                <li key={`${x.funktion_id}:${x.rang}:${x.name}`} className="tb-ablauf-schritt" data-vertreter={x.funktion_id}>
+                  <div className="tb-mz-zeile"><strong className="tb-ablauf-titel">{x.name}</strong>
+                    <span className="tb-mz-meta">{x.funktion}{x.rang != null ? ` · ${tt("Rang")} ${x.rang}` : ""}{x.heute ? ` · ${tt("heute")}` : ""}</span></div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Karte>
+      </div>
+    </div>
+  );
+}
