@@ -8,7 +8,8 @@ import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
 import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
 import { enteteVueAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1058-a · ui:entete_alle_1123 : sous AN, les Bereiche passent dans la bande du Ressort (modèle Personal)
 import { MAT_BEREICHE, MAT_REITER_LABEL, rueckgabenInPruefung, artikelUnterMindest } from "../matBereiche.js";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { matZielHoeren, matZielNehmen } from "../matZiel.js";   // 05.12 · M12 lot 3 D9 : la cloche Mietmaterial ouvre l'onglet (clé fuhrpark:glocke_lot3_1205 ; AUS : rien n'est déposé)
 import { useProjekteFuerEnde } from "../useProjekteFuerEnde.js";   // 14.11 · train 42 : la clôture du projet termine la Baustelle (interrupteur AUS)
 import { DAYS_S } from "../../../lib/dates.js";
 // 09.11.2026 · SUCHE-MODULE L2b : la recherche du module, sous ses Bereiche (positions de la semaine, Artikel).
@@ -25,6 +26,7 @@ export { default as MaterialMiete } from "./MaterialMiete.jsx";   // 10.11.2026 
 export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [], total = 0, wocheText = "", week = null, weeks = [], stammdaten = null, drole = "" }) {
   const suchQuellen = useMemo(() => materialSuchQuellen({ week, inventar: mat.inventar, label: { tag: (i) => tt(DAYS_S[i] || "") },
     oeffnen: (ziel, k) => { setSeg(ziel); zuSchirm("material", k, { aktuelleView: "material" }); } }), [week, mat.inventar, setSeg]);
+  useEffect(() => { const nimm = () => { const z = matZielNehmen(); if (z) setSeg(z); }; nimm(); return matZielHoeren(nimm); }, [setSeg]);   // D9 lot 3
   const pruef = rueckgabenInPruefung(mat.rueckgaben);
   const knapp = (engpass || []).length;
   const unterMindest = artikelUnterMindest(mat.inventar, mat.bewegungen);   // BA-05 · C4 : le disponible, comme le tableau (lagerInventar(…, { bewegungen }))
