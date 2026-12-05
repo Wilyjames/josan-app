@@ -11,6 +11,10 @@
 //  M40-P8 (05.12), décision D78 : le lot 2 de M12 (prod, 20261205100200 et 100910) redéfinit les MÊMES 4 corps ; 20261205101300
 //  (int6) pose M12 + les lignes T6a. ①–④ jugent 201960 dans un monde où elle est la dernière à les poser (sans 100200, 100910,
 //  101300 : ajout à « ohne », aucune assertion touchée) ; ⑤ juge 101300 dans le monde entier, ordre réel compris.
+//  M40-P8 (05.12), K1-1 / décision de M3 14:35Z : le dernier cas de ⑤ exige désormais le REFUS de 201960⁻¹ après 101300⁻¹
+//  (hier : il exigeait les corps d'avant M12, c'est-à-dire le défaut) ; un mutant à l'ancienne garde fait tomber la vérification.
+//  Voie (a) de M3 (14:46Z) : deux états admis par fonction (posé par 201960 / rendu par l'inverse), contrôle global ; ④ (rejouable)
+//  reste tel quel ; cas mélangé, corps d'une autre fonction et mutant « tout corps » ajoutés à ⑤.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -215,16 +219,85 @@ describe("⑤ D78 : 20261205101300 = corps de M12 (lot 2) + lignes T6a, monde en
     await imTx(async () => { await db.exec(INV2); expect(await glocken()).toEqual(jetzt); });
   }, 600_000);
 
-  it("inverses : 101300⁻¹ 55000 sous la clé ; 201960⁻¹ refusé tant que 101300 est posée ; 101300⁻¹ rend M12 à l'octet, puis 201960⁻¹ passe", async () => {
+  // K1-1 (décision de M3, 14:35Z) : la garde de 201960⁻¹ prend la forme D77 b — 55000 tant qu'un des 4 corps n'est pas EXACTEMENT
+  //  celui posé par 201960. Dans l'ordre de pose réel, 101300⁻¹ rend les corps de M12 (lot 2, clé AN en prod) : 201960⁻¹ doit alors
+  //  REFUSER, et non remettre les corps d'avant M12 (D3/D8 effacés sans bruit). Le mutant remet l'ancienne garde (« md5 ∈ 101300 ») :
+  //  la même vérification tombe.
+  const ALTE_GARDE = `do $g_d78$
+begin
+  if exists (select 1 from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace
+               and md5(p.prosrc) in ('4ed5b3e75e1e6b70d9aee71633a62f80', '9fad6b6850676f580164c65448919523', '99cfd02e942514fdc228cd39d00430b2', 'fbdcb3f8e8f1dae4fda9015822883757')) then
+    raise exception 'Inverse 20261204201960 refusé : 20261205101300 est posée — jouer d''abord son inverse' using errcode = '55000';
+  end if;
+end
+$g_d78$;`;
+  const MUTANT = INV.slice(0, INV.indexOf("do $g_d78$")) + ALTE_GARDE + INV.slice(INV.indexOf("$g_d78$;", INV.indexOf("do $g_d78$")) + "$g_d78$;".length);
+  /** 101300⁻¹ puis l'inverse donné : il doit refuser 55000, et les 4 corps rester ceux de M12 (D3/D8 présents) */
+  const rueckwegBehaeltM12 = async (inv) => imTx(async () => {
+    await db.exec(INV2);
+    for (const [f, quelle] of Object.entries(QUELLE_M12)) expect(await prosrc(f), f).toBe(korpus(lies(`supabase/migrations/${quelle}`), f));
+    await db.exec("savepoint k1");
+    let code = null;
+    try { await db.exec(inv); } catch (e) { code = e.code; }
+    await db.exec("rollback to savepoint k1");
+    expect(code, "201960⁻¹ après 101300⁻¹ : refus 55000 (les corps sont ceux de M12)").toBe("55000");
+    for (const [f, quelle] of Object.entries(QUELLE_M12)) {
+      const ist = await prosrc(f);
+      expect(ist, f).toBe(korpus(lies(`supabase/migrations/${quelle}`), f));
+      expect(ist.includes(MARKE_M12[f]), f).toBe(true);
+    }
+  });
+
+  it("inverses : 101300⁻¹ 55000 sous la clé ; 201960⁻¹ refusé tant que 101300 est posée ; 101300⁻¹ rend M12 à l'octet, puis 201960⁻¹ REFUSE (K1-1) ; mutant à l'ancienne garde → la vérification tombe", async () => {
     await schalter({ [CLE]: "an" });
     await imTx(async () => { await expect(db.exec(INV2)).rejects.toMatchObject({ code: "55000" }); });
     await ohne(CLE);
     await imTx(async () => { await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000", message: expect.stringContaining("20261205101300") }); });
+    await rueckwegBehaeltM12(INV);
+    expect(MUTANT).not.toBe(INV);
+    expect(MUTANT.includes("md5(p.prosrc) in (")).toBe(true);
+    await expect(rueckwegBehaeltM12(MUTANT)).rejects.toThrow();   // l'ancienne garde laisse passer et efface M12
+  }, 600_000);
+
+  // Décision de M3 14:46Z (voie a) : deux états admis PAR FONCTION — le corps posé par 201960, ou celui que l'inverse rend lui-même ;
+  //  contrôle global avant toute écriture. Les corps sont posés directement dans pg_proc (transaction annulée), sans donnée.
+  const RENDU = Object.fromEntries(Object.entries(QUELLE).map(([f, q]) => [f, korpus(lies(`supabase/migrations/${q}`), f)]));
+  const GESETZT = Object.fromEntries(Object.keys(QUELLE).map((f) => [f, korpus(MIG, f)]));
+  const setzeKorpus = (f, k) => q("update pg_catalog.pg_proc set prosrc = $1 where oid = $2::regprocedure", [k, SIG[f]]);
+  const md5s = async () => Object.fromEntries(await Promise.all(Object.entries(SIG).map(async ([f, sig]) => [f, (await eins("select md5(prosrc) m from pg_proc where oid = $1::regprocedure", [sig])).m])));
+  /** pose les corps donnés, joue l'inverse : rend le code d'erreur (null = passé), les md5 avant / après */
+  const versuch = async (korpora, inv = INV) => {
+    let erg;
     await imTx(async () => {
-      await db.exec(INV2);
-      for (const [f, quelle] of Object.entries(QUELLE_M12)) expect(await prosrc(f), f).toBe(korpus(lies(`supabase/migrations/${quelle}`), f));
-      await db.exec(INV);
-      for (const [f, quelle] of Object.entries(QUELLE)) expect(await prosrc(f), f).toBe(korpus(lies(`supabase/migrations/${quelle}`), f));
+      for (const [f, k] of Object.entries(korpora)) await setzeKorpus(f, k);
+      const vorher = await md5s();
+      await db.exec("savepoint va");
+      let code = null; let nachPassage = null;
+      try { await db.exec(inv); nachPassage = await md5s(); } catch (e) { code = e.code; }   // après un refus : la transaction est à relever d'abord
+      await db.exec("rollback to savepoint va");
+      erg = { code, vorher, nachPassage, nachher: await md5s() };
     });
+    return erg;
+  };
+  const MUT_ALLES = INV.replace("md5(p.prosrc) = any (r.erlaubt)", "true");
+
+  it("voie (a) : posé ×4 → passe et rend ; rendu ×4 → passe sans rien changer ; mélange (tuev = 201960, fs = M12) → 55000, 4 md5 inchangés ; corps d'une AUTRE fonction → 55000 ; mutant « tout corps » → la vérification tombe", async () => {
+    await ohne(CLE);
+    const gesetzt = await versuch(GESETZT);
+    expect(gesetzt.code).toBe(null);
+    expect(gesetzt.nachPassage).not.toEqual(gesetzt.vorher);
+    const rendu = await versuch(RENDU);
+    expect(rendu.code).toBe(null);
+    expect(rendu.nachPassage).toEqual(rendu.vorher);   // rejouable : les mêmes octets
+    const m12fs = korpus(lies(`supabase/migrations/${QUELLE_M12._fz_fs_soll}`), "_fz_fs_soll");
+    const gemischt = await versuch({ ...GESETZT, _fz_fs_soll: m12fs });
+    expect(gemischt.code).toBe("55000");
+    expect(gemischt.nachher).toEqual(gemischt.vorher);
+    const fremd = await versuch({ ...RENDU, _fz_fs_soll: RENDU._fz_tuev_soll });
+    expect(fremd.code).toBe("55000");
+    expect(fremd.nachher).toEqual(fremd.vorher);
+    expect(MUT_ALLES).not.toBe(INV);
+    expect((await versuch({ ...GESETZT, _fz_fs_soll: m12fs }, MUT_ALLES)).code).toBe(null);   // le mutant laisse passer le mélange
+    await expect(rueckwegBehaeltM12(MUT_ALLES)).rejects.toThrow();   // et efface M12 après 101300⁻¹
   }, 600_000);
 });

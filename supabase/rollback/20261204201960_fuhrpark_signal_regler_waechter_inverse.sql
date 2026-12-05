@@ -12,14 +12,32 @@ begin
 end
 $inv$;
 
--- M40-P8 (05.12), décision D78 (forme D77 b) : REFUSE (55000) tant que 20261205101300 est posée — un des 4 corps porte
---  encore le md5 qu'elle pose. Jouer d'abord l'inverse de 101300 (qui rend les corps de M12).
+-- M40-P8 (05.12), décision D78, forme D77 b, correction K1-1 (décision de M3 14:46Z, voie a) : CONTRÔLE GLOBAL AVANT TOUTE
+--  ÉCRITURE — si UNE des 4 fonctions manque ou ne porte aucun des DEUX corps admis POUR ELLE, 55000 et rien n'est écrit.
+--  Corps admis, propres à chaque fonction :
+--   (1) celui que 20261204201960 a posé → l'inverse fait son travail ;
+--   (2) celui que cet inverse rend lui-même → le passage réécrit les mêmes octets (rejouable, sans effet).
+--  Tout autre corps (lot 2 de M12, 20261205101300, inconnu) → 55000 : un corps posé après 201960 n'est jamais écrasé. Après
+--  101300⁻¹ (corps de M12, clé AN en prod), cet inverse REFUSE donc, au lieu d'effacer D3/D8.
+--  Provenance des md5(prosrc) : les corps des FICHIERS de migration (aucune lecture de la prod) —
+--   (1) supabase/migrations/20261204201960_fuhrpark_signal_regler_waechter.sql ;
+--   (2) _fz_tuev_soll : 20261130020000_fuhrpark_tuev_server_tick.sql ; _fz_tuev60_soll : 20261204200100_fuhrpark_tuev_60_server.sql ;
+--       _fz_fs_soll : 20261130160100_fuhrpark_fuehrerschein_server_tick.sql ; _fz_fs60_soll : 20261204200110_fuhrpark_fuehrerschein_60_server.sql
+--       (= les corps rendus ci-dessous, à l'octet).
 do $g_d78$
+declare
+  r record;
 begin
-  if exists (select 1 from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace
-               and md5(p.prosrc) in ('4ed5b3e75e1e6b70d9aee71633a62f80', '9fad6b6850676f580164c65448919523', '99cfd02e942514fdc228cd39d00430b2', 'fbdcb3f8e8f1dae4fda9015822883757')) then
-    raise exception 'Inverse 20261204201960 refusé : 20261205101300 est posée — jouer d''abord son inverse' using errcode = '55000';
-  end if;
+  for r in select * from (values
+    (to_regprocedure('public._fz_tuev_soll(jsonb, timestamptz, boolean)'), array['3084f4774a3aa2d67d8bc9a0524a8539', 'f2d28c96c513a15b851004c2e5e7cd01']),
+    (to_regprocedure('public._fz_tuev60_soll(jsonb, timestamptz)'), array['4b18b35edb394b8ee2c8f23d3e654633', '0725754af1e6c427f59dd142d5190c2c']),
+    (to_regprocedure('public._fz_fs_soll(jsonb, jsonb, timestamptz)'), array['7caa3ef6c42b55d7d9089fbede565c69', 'c079743c2fe386f0364761458f5f8e77']),
+    (to_regprocedure('public._fz_fs60_soll(jsonb, jsonb, timestamptz)'), array['ae0e140de471bfd24f7f5071037a9a5b', 'b32491de9689280277f8a72f52610440'])
+  ) v(f, erlaubt) loop
+    if r.f is null or not exists (select 1 from pg_catalog.pg_proc p where p.oid = r.f and md5(p.prosrc) = any (r.erlaubt)) then
+      raise exception 'Inverse 20261204201960 refusé : % ne porte ni le corps posé par 20261204201960 ni celui que cet inverse rend (20261205101300 posée, ou lot 2 de M12 en place) — rien n''est écrit', coalesce(r.f::text, '(fonction absente)') using errcode = '55000';
+    end if;
+  end loop;
 end
 $g_d78$;
 
