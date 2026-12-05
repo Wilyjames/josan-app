@@ -5,7 +5,7 @@ Objet : `m10/c-integration-1204`, delta **a7d700c21f → dc82df61bc** (4 commits
 Textes lus : MISSION-RCB, MISSION-CB (mission 16), décisions M10 92–94, 106, 109, C/relecture-c.md (R1, R2), section « C-bis » de
 C/integration.md, POSE-DEUX-COMPTES-1204.md §5, sonde travail/M40/CB/.
 
-## Verdict : **CODE GO** sur dc82df61bc (remarques RCB-1 à RCB-5, aucune bloquante)
+## Verdict : **CODE GO** sur dc82df61bc (remarques RCB-1 à RCB-5, aucune bloquante) — **verdict final : CODE GO sur e723c40373** (addendum en fin de fichier)
 
 Le commit de la décision 119 (D-C2-3 ④ `it.fails` → `it`, par M40-R17) n'était pas sur la branche à la fin de la relecture
 (ls-remote : dc82df61bc). Il sera relu en addendum ci-dessous dès que M40 transmet la nouvelle tête (RCB-5).
@@ -91,5 +91,13 @@ Les 10 rouges voulus : C4 D1, D2b, D5, D6a, D6b ; C3 D-C3-5, D-C3-6, D-C3-8 ×2,
   et c'est couvert par le banc AUS = prod (D-C3-1).
 - **RCB-5 (suite)** : le commit de la décision 119 sera relu en addendum (seul D-C2-3 ④ change, les 6 autres restent `it.fails`).
 
-## Addendum décision 119
-(en attente de la nouvelle tête)
+## Addendum décision 119 (RCB-5) — tête e723c40373 : **CODE GO**
+- ls-remote : `m10/c-integration-1204` = e723c40373. Un seul commit sur dc82df61bc, auteur `M40-R17 <m40@bus>`, sans attribution ; 1 fichier,
+  `offenbach-circuit-1204-browser.test.js`, +4/−1.
+- La seule ligne changée : `defaut("DEFAUT D-C2-3 · ④ …"` → `it(…)`, dans la boucle `BREITEN` (donc 390 ET 1280). Le corps et les 2 assertions sont inchangés.
+  Le commentaire cite la décision 119, b00df8f9fd, 20261204400000 + roles.js et la précision de RCB-1 (la migration seule le fait passer).
+- `const defaut = C2_ROUGE ? it : it.fails` est inchangé ; il reste **6** `defaut("DEFAUT …")` (D-C2-4, -1, -5, -6, -7, -2), donc 12 échecs attendus.
+- Code de l'app et edge : 0 écart avec dc82df61bc (seul ce banc change), donc les autres bancs de la relecture restent valables pour cette tête.
+- Chromium C2 sur e723c40373 (`--maxWorkers=1`, flock) : **42/42 en UTC ET en Europe/Berlin** = 30 `it` verts + 12 `it.fails` attendus, 0 rouge.
+  Le rouge non voulu D-C2-3 ④ a disparu.
+- Durcissement, aucune assertion affaiblie, aucun autre `it.fails` touché. RCB-5 est fermée.
