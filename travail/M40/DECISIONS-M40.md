@@ -73,3 +73,6 @@ CB a livré C-bis @dc82df61bc, base prod 36f731e830 : fusion 425fe329f4, R1 fe96
 
 ## D53 — 05.12 03:06Z — Décision 119 (D-C2-3 ④ it.fails → it) confiée à R17
 M10 (décision 119) : le commit est fait dans C-bis par une fenêtre M40 autre que RCB, puis RCB le relit. Toutes les fenêtres sont occupées : RC (B puis int7), PB (B), RCB (relecture C-bis), R17 (mission 17 + D1-113). R17 n'a écrit ni C ni C-bis, et ce commit ne touche ni l'int6 ni D1 : son indépendance pour ses deux relectures tient. Elle fait ce commit d'une ligne (plus le commentaire) pendant que ses bancs tournent. RCB étend sa relecture au delta a7d700c21f → nouvelle tête.
+
+## D54 — 05.12 03:51Z — Mission 18 (décision 120) → fenêtre RCB, après son addendum
+M10 demande une fenêtre qui n'a écrit ni l'int6 ni sa relecture, donc ni R17, ni P5, ni D1B. RCB remplit la condition : elle n'a relu que C-bis. Elle va finir l'addendum RCB-5 sur e723c40373, puis devenir M40-G6 (MISSION-G6.md). La relecture du delta int6 775c8fa033 → nouvelle tête ira à R17, qui n'aura pas écrit la garde. RC et PB restent sur B.
