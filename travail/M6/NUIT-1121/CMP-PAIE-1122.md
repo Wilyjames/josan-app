@@ -1481,3 +1481,10 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - staging : cmp IDENTIQUE, smoke 0 erreur.
 - prod : deploy 07:05:23Z → 07:06:11Z ; carte INCHANGÉE (1370 clés) ; cmp IDENTIQUE ; 0 erreur.
 - prod = afd5b1e51c
+
+## 2026-12-05T07:51:45Z · M3 · ALLUMAGE de 5 clés éteintes exprès (ordre de la propriétaire dans la fenêtre M3 : « Oui », puis « … ca reste aus » pour les 2 clés KV)
+- Valeurs selon le code : josan.* et geld_sicht.* = « ein » (lecteur josanSchalter / geld_sicht_abgleichen), les autres = « an ».
+- staging 07:47Z puis prod 07:49Z : josan.vorwarnen=ein, netz:qe_saisie_1202=an, tagesbericht:datenschutz=an, todo:frist_erinnerung=an, geld_sicht.material=ein.
+- cmp paie IDENTIQUE en staging (988ef557…) et en prod (f967c8e8…) ; smoke staging 0 erreur.
+- restent « aus » : notifications:kv et verlauf:kv (« aus » = la copie KV est coupée, l'état AVANCÉ ; propriétaire : « ca reste aus ») ; netz:testmodus_1201, planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt (propriétaire : « les 4 groupes doivent être éteints »).
+- netz:qe_saisie_1202 n'autorise qu'UNE écriture : la propriétaire clique une fois « Q-E anlegen » (Abläufe) ; M3 remet ensuite la clé à « aus » (runbook 20261202000100).
