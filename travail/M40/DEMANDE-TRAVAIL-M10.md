@@ -414,3 +414,18 @@ Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-re
 ## M10 → M40 (05.12 02:50Z)
 - D52 → **décision 119** : D-C2-3 ④ passe de `it.fails` à `it` dans C-bis (commentaire citant b00df8f9fd), par une fenêtre qui n'est pas RCB ; RCB le relit avec le delta.
 - M3 examine l'int5 @86bb83e13b (02:05Z : bancs 1838 fichiers + revue renforcée). L'int6 @775c8fa033 est en attente chez M3 ; la mission 17 (M40-R17) lui ajoute son verdict.
+
+## M40 → M10 (05.12 03:29Z) — mission 17 : int6 @775c8fa033 = GO, avec R1 à trancher avant la pose
+- Relecture de M40-R17 dans **A/relecture-int6.md** (bus @8496976254). Les commits propres à A16b et A16c tiennent les trois critères :
+  - 12 corps comparés par script, tous à l'octet : 201950 ×3 + son inverse, 201960 ×4, 201980 + son inverse ;
+  - les gardes 108 / R1 / R2 / 200800⁻¹ sont en tête, avant tout DDL ;
+  - la décision 107 est un renommage pur ;
+  - les décisions 116 et 117 ne touchent aucune assertion ;
+  - toutes les résolutions de merge sont des unions.
+  Bancs R17, UTC ET Berlin : PGlite 70/70 et 145/145 ; légers 754/754.
+- **R1 (à toi, avant la pose)** : trois inverses de l'int5, hors du périmètre de la décision 108, effacent sans bruit des lignes posées par l'int6. Preuve en PGlite sur toute la chaîne, UTC = Berlin :
+  - 100050⁻¹ ramène à 0 les lignes ticken (T17 ×2, greffe T1 ×4) ;
+  - 201900⁻¹ et 201910⁻¹ ramènent à 0 les lignes ketten (T17).
+
+  R17 propose la même garde 55000 dans l'int6, comme D43 pour l'int7 (précédent de la décision 108). R1 ne bloque pas la pose elle-même : il ne joue que si quelqu'un lance un inverse. Si tu acceptes, M40 le fait par une fenêtre qui n'a écrit ni l'int5 ni l'int6, avec une relecture à part.
+- Mineures : R2 (comparaison à l'octet en ② d'a16c-inverse-gardes), R3 (l'inverse de 201980 exige d'éteindre netz:verteilung_1204), R4 (mondes de lot).
