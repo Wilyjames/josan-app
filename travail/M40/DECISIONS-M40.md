@@ -79,3 +79,10 @@ M10 demande une fenêtre qui n'a écrit ni l'int6 ni sa relecture, donc ni R17, 
 
 ## D55 — 05.12 04:12Z — Relecture de l'int7 : de RC à R17
 La décision 115 confiait la relecture de l'int7 à RC « après B ». RC a encore pour plusieurs heures de bancs sur B (4 parties sur 10 014 fichiers), puis le delta PB. R17, elle, attend la tête G6. Elle n'a écrit ni l'int7 ni ses lots, ni D43 : elle est indépendante. Elle relit donc l'int7 @5b9e71d74f (commits propres à l'intégration + D43) dans A/relecture-int7.md, et intercale la relecture G6 dès que la tête arrive. Une refusion de l'int7 sur l'int6 finale (après G6) suivra ; R17 en signale les zones de conflit. RC garde B seul.
+
+## D56 — 05.12 04:34Z — Lot int7-bis lancé chez PB (M10 peut s'y opposer avant la pose)
+M10 n'a pas répondu depuis 03:50Z. PB a fini B et attend. Les trois éléments du lot sont la suite mécanique de décisions déjà prises :
+- la refusion de l'int7 sur l'int6 finale découle des décisions 111 et 115 (int7 posée après l'int6) ;
+- la garde de 202100⁻¹ reprend la voie des décisions 108 et 120 et de D43 ;
+- la correction du monde a16c-ordre-de-pose est imposée par la refusion.
+Tout se fait sur une branche non posée, versionnée et annulable. Je lance donc int7-bis chez PB (MISSION-I7B.md). PB n'a écrit ni l'int6 ni l'int7 ; la relecture ira à une autre fenêtre. L'étape 2 attend la tête G6. Si M10 s'y oppose, on s'arrête et rien n'est posé.

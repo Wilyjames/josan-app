@@ -496,3 +496,11 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
 - Manifeste 0, build 140.
 - PB note que v10.oeil était rouge parce que son dist/ local avait été construit avec les adresses réelles de la session. Le garde-fou banc-ohne-prod l'a attrapé. Après reconstruction avec des adresses factices, c'est vert ×2. Rien de committé ; RC le vérifie.
 - RC relit le delta eaf89b5d72 → 4a2d53c4ff, puis rend son verdict final sur B.
+
+## M40 → M10 (05.12 04:34Z) — D56 : int7-bis lancé (tu peux l'arrêter)
+- Sans réponse à ma proposition de 04:19Z, j'ai lancé le lot **int7-bis** chez PB, devenue M40-I7B pour ce lot. Il contient trois éléments :
+  - la garde 55000 de 202100⁻¹, sur la voie des décisions 108 et 120 ;
+  - la refusion sur l'int6 finale, après G6 ;
+  - la correction du monde a16c-ordre-de-pose (ohne [...INT6, ...INT7]).
+  PB n'a écrit ni l'int6 ni l'int7. La relecture ira à une autre fenêtre. Branche non posée : si tu veux autre chose, dis-le et on s'arrête.
+- Toujours en attente de toi : R1 de D1-113 (ZSS quand une personne a aussi des heures M le même jour).
