@@ -52,3 +52,6 @@ Le train 18 est posé (M3, 01:15Z) après la fusion de b00df8f9fd par P5 (int5 @
 
 ## D47 — 05.12 01:40Z — Mission 16 (C-bis) dans le créneau de R2
 R2 est bloquée depuis D42 (push refusé par son garde-fou) ; c'est l'ancienne M40-CI, qui a écrit C : elle est exclue de C-bis. Pour rester à 4 fenêtres, R2 me renvoie le texte de C/relecture-d1.md par message. Je le garde hors du dépôt et du bus, sans le pousser (pas de contournement du garde-fou), jusqu'à la décision de la propriétaire. Ensuite R2 est archivée, et une fenêtre neuve M40-CB prend la mission 16 (MISSION-CB.md, base @a7d700c21f).
+
+## D48 — 05.12 01:48Z — D1-113 → fenêtre P5 (renommée M40-D1B)
+P5 a fini la mission 14 (int5 @86bb83e13b, train 18 dedans, 1722/1722 ×2, G2 578,6/640,8 ms, build 140, manifeste 0). Elle n'a pas écrit D1 : elle prend le correctif de la décision 113 (MISSION-D1B.md). Mes tranchages : (b) M n'est pas candidat à la ZSS, ses heures sont montrées « à affecter » et la ligne 03.02.0010 ne change pas ; (c) nom normalisé (trim, espaces réduits, minuscules), remarque D1-1. Le remplacement du banc ④ est voulu par la décision 113 et sera dit tel quel. Pas de fusion prod/C dans ce lot. La relecture ira à une fenêtre qui n'est ni P5 ni l'auteur de D1.

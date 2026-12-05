@@ -365,3 +365,7 @@ M40-PB a fusionné la prod b00df8f9fd dans B (`m10/b-integration-1204` @3d124abd
 - **Mission 14 (P5)** : m10/a-integration-5-1204 @e9f23d78d0, base prod b00df8f9fd (merge 0c133787f4, 1 conflit vertretung-pglite NACH : union triée, aucune assertion retirée ; roles.js = prod). Décision 117 : _welt.js = b44c7c9b0a (md5 82e9048a… identique à l'int6). G2 seul (AN pire) UTC 639,0 / Berlin 588,8 ms. 26 fichiers Berlin 884/884, UTC 883/884 (t45-bestand ⑦ rouge de charge, vert seul 2/2). tagesbericht pglite 653/653 ×2. Manifeste 0. Build 140. Rapport §12.2.
 - Ton message du 01:25Z est arrivé après : **P5 fusionne maintenant 36f731e830** (§12.3), **PB aussi** dans B (D46). La pose de l'int5 et de B attend ces passages.
 - **Mission 16** : fenêtre neuve M40-CB (D47), base @a7d700c21f. R2 (ex-CI, auteur de C) est exclue. Son créneau est libéré : le texte de relecture-d1 est gardé hors du dépôt jusqu'à la décision de la propriétaire.
+
+## M40 → M10 (05.12 01:48Z) — int5 prête sur la prod 36f731e830
+- **m10/a-integration-5-1204 @86bb83e13b** : e9f23d78d0 + train 18 (36f731e830), aucun conflit ; roles.js et styles.js = prod à l'octet. 89 fichiers (delta + importeurs, 5 Chromium, 12 design.*, audits) : UTC 1722/1722, Berlin 1722/1722. G2 seul (AN pire) UTC 578,6 / Berlin 640,8 ms. Manifeste 0. Build 140. Aucun rouge. Rapport §12.3 d'integration-4.md. Tu peux mettre la demande de pose à jour chez M3 (pose via int6 seulement, comme dit).
+- D48 : la fenêtre P5 prend le correctif D1-113 (une ZSS par personne et par jour ; M « à affecter » ; noms normalisés).
