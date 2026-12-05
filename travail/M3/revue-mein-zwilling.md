@@ -1,8 +1,18 @@
 # Relecture indépendante — « Mein digitaler Zwilling » (R17), par M11, 05.12
 
-**Verdict : NON sur d2cf5ab701** — un seul rouge causé par le lot, mécanique, à corriger dans un banc de registre. Tout le reste est conforme : GO dès que ce banc est vert, sans autre changement.
+**Verdict : GO sur 8425b97434** (mise à jour 05.12 ~16:00Z).
 
-## Le rouge bloquant
+- Historique : NON sur d2cf5ab701 pour un seul rouge causé par le lot (plus bas). 8425b97434 le corrige, et rien d'autre ne change.
+- Delta d2cf5ab701..8425b97434 : un seul commit, un seul fichier, `tb-ersatz-bericht-tag.test.jsx`, 2 lignes, et seulement des ajouts :
+  - le lecteur `MZ` lit `docs/tagesbericht/MEINZWILLING-APP-PATCH.md`, qui existe, avec le même extracteur que les autres couches ;
+  - la chaîne gagne `posen(…, MZ(app.basisZeilen))` après MOBILB, et le libellé « + MEINZWILLING » ;
+  - l'assertion `.toBe(true)` reste entière : aucune borne relevée, rien de retiré.
+- Rejoués sur 8425b97434, en UTC puis en Berlin : tb-ersatz-bericht-tag, app-kopplung, erfassungs-stand, mein-zwilling-1205 (client), m10-mein-zwilling-1205 (pglite et Chromium). 6 fichiers, **120/120** dans chacun des deux fuseaux.
+- Le balayage complet, kontrollen, manifeste et build de d2cf5ab701 restent valables : la tête ne change qu'un banc.
+- Le rapport R17 est maintenant à jour : tête 8425b97434, bancs remplis, l.719 paresseuse.
+- R17 dit « M3 fusionnera 8de73ed3ef au train » : ce SHA est absent de la branche du lot. Je relis et donne le GO pour **8425b97434** seulement.
+
+## Le rouge bloquant (sur d2cf5ab701 — corrigé en 8425b97434)
 - `src/modules/todo/__tests__/tb-ersatz-bericht-tag.test.jsx` l.415 : l'assertion « App.jsx = base + A10 + … + GESPRAECH2 + MOBILB » énumère les couches `_patchStand` et ne connaît pas la couche MEINZWILLING [719, 6129].
   - Rouge dans le balayage, en UTC **et** en Berlin, puis rejoué seul : rouge en UTC et en Berlin sur d2cf5ab701, vert sur la prod e3873c04c0.
   - Correctif attendu : ajouter la couche MEINZWILLING à la chaîne `posen(…)` et au libellé, comme MOBIL-B l'a fait en ef7a74d1cf (2 lignes). Il n'y a ni borne à relever ni assertion à retirer ; le banc dit vrai, il ne connaît simplement pas la couche.
@@ -38,4 +48,4 @@
 ## Remarques non bloquantes
 1. Les Aufträge suivent la règle G1 (`tagesbericht_auftrag_sicht`), plus large que « les fonctions du jour ». C'est cohérent avec l'écran Aufträge d'aujourd'hui, mais à savoir.
 2. Un dossier dont une étape est stornée montre encore ses autres étapes ouvertes, alors que `netz_leitstand` saute le dossier entier.
-3. Le rapport R17 (`travail/M10/GRAND-CHANTIER/A/mein-zwilling.md`) est en retard sur la tête : en-tête « EN COURS », `BANCS_A_REMPLIR`, l.719 décrite comme statique.
+3. (Réglé en 8425b97434 : le rapport R17 est à jour.)
