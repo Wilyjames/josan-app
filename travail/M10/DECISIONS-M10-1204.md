@@ -234,3 +234,8 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - S'allume : geld_sicht.material, avec un cmp paie IDENTIQUE.
    - Restent AUS (6 clés) : testmodus_1201, arbzg_streng, woche_archivieren, treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt.
    - S'allument en tout : 7 clés.
+131. Ordre de la propriétaire, texte intégral : « M3 doit arreter de poser les öots des autres fenetres ». Transmis à M3 (inbox/M3 et §5) :
+   - plus aucune pose d'autres fenêtres jusqu'à nouvel ordre ;
+   - exception : un correctif urgent de prod, avec la propriétaire et M10 prévenus ;
+   - seuls les lots de M10 passent, dans l'ordre de M3.
+   Prod de référence pour les fusions de M40 : afd5b1e51c.

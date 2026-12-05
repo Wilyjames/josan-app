@@ -1096,3 +1096,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 07:38Z — 2e correction
 - geld_sicht.material s'allume (cmp IDENTIQUE). Décision 130 : 6 clés restent AUS, 7 s'allument. Transmis à M3.
+
+## 05.12 07:42Z — gel des poses des autres fenêtres
+- Ordre de la propriétaire → décision 131, transmise à M3 et à M40. Prod de référence : afd5b1e51c.
