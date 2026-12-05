@@ -1,0 +1,26 @@
+{
+ "karte": "ef46ff04285f",
+ "provisorisch": false,
+ "befunde": {
+  "nachher-f3-lage-390-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  },
+  "nachher-f3-lage-390-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  },
+  "nachher-f3-lage-1280-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 4
+  },
+  "nachher-f3-lage-1280-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 4
+  }
+ }
+}

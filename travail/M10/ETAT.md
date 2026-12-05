@@ -1107,3 +1107,9 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Int6** : T15 ⑥ débloqué (décision 132) ; ensuite le verdict de R17 et la ligne au §5.
 - **B** @4a2d53c4ff : RC code GO, visuel GO avec remarques ; fusion de afd5b1e51c (P8), puis relecture.
 - **C** : P8 ; NZ : int7-bis. Décisions 133 (hook de build factice) et 134 (lot 29-bis).
+
+## 05.12 08:41Z — correction : chacun pose ses lots
+- Décision 135 : le gel de la décision 131 est annulé (erreur de lecture de M10). Retour à la règle de la propriétaire du 04.12 : M10 pose lui-même lot 32, int6, C, B, D1, int7, avec le GO de M3 par SHA. Transmis à M3 et à M40.
+
+## 05.12 08:42Z — relectures allégées
+- Décision 136 : relecture M40 seulement pour le code neuf ou sensible ; les fusions de prod mécaniques passent sur bancs verts ; un seul verdict par lot. Transmis à M40.
