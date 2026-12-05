@@ -266,3 +266,26 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - **Relecture M40 obligatoire** : code ou migration neufs ; conflit de fusion résolu à la main (code, pas registres) ; toute assertion changée ; tout ce qui touche paie, argent, droits ou inverses.
    - **Sans relecture M40** : fusion de la prod sans conflit, ou avec des conflits de registres régénérés par leur générateur (D61) ou réglés par union (D59). Les bancs verts UTC = Berlin suffisent, avec la commande dite dans le rapport. M3 garde sa revue avant son GO.
    - **Une relecture par lot, pas une par étape** : la relectrice rend un seul verdict sur la tête finale (comme D67), au lieu d'un verdict par commit.
+137. Mise en garde de la propriétaire, texte intégral : « Mais attention, si la prod change, est-ce que tu vas juste mettre tes lots comme ça? […] Il faut mettre quelque chose de vrai. Si c'est que la prod change, est-ce que ton lot sera encore OK? »
+   Règle de M10 pour chaque lot qu'il pose ; elle complète §3 et resserre la décision 136.
+
+   **A. La preuve doit porter sur la prod exacte.** Un lot ne part que si sa tête CONTIENT le dernier SHA prod du journal, et que ses bancs ont tourné APRÈS cette fusion, en UTC et en Berlin :
+   - la zone du lot ;
+   - lauf4 ;
+   - audit+design ;
+   - t12 ;
+   - manifeste db ;
+   - build 140 ;
+   - Chromium si l'écran est touché.
+   Un vert d'avant la fusion ne compte pas.
+
+   **B. Le recouvrement se voit et se relit.** Avant la fusion, on liste ce que le delta de prod touche : fichiers, fonctions SQL, tables, clés. On le croise avec le lot.
+   - S'il y a recouvrement, même sans conflit de texte, la fusion est relue par une fenêtre indépendante. La décision 136 ne s'applique pas. Exemple : une fonction que les deux redéfinissent, un écran commun, un banc qui photographie un comportement, comme T15 ⑥.
+   - Une fusion passe sans relecture seulement si le recouvrement est vide et les bancs verts.
+
+   **C. Contrôle au moment de poser, sous le verrou.**
+   1. Je relis le journal. Si la prod a bougé depuis la fusion, je libère le verrou et je recommence en A.
+   2. Pour chaque fonction que mes migrations redéfinissent, je compare son corps en STAGING puis en PROD (lecture seule, begin transaction read only; … ; rollback;) au corps de base que mon lot attend. S'il diffère, on arrête : sinon ma migration écraserait le travail de l'autre compte.
+   3. Puis staging, cmp paie IDENTIQUE, smoke, prod, cmp paie IDENTIQUE, smoke, journal, verrou LIBRE.
+
+   **D. Après la pose**, l'autre compte fusionne la nouvelle prod, avec la même règle.

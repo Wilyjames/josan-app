@@ -1113,3 +1113,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 08:42Z — relectures allégées
 - Décision 136 : relecture M40 seulement pour le code neuf ou sensible ; les fusions de prod mécaniques passent sur bancs verts ; un seul verdict par lot. Transmis à M40.
+
+## 05.12 08:44Z — décision 137 (la prod change)
+- On ne pose qu'une tête qui contient la prod exacte, bancs refaits après la fusion. Recouvrement listé ; s'il n'est pas vide, relecture obligatoire. Sous le verrou : journal relu, et corps des fonctions comparés en staging et en prod avant toute migration.

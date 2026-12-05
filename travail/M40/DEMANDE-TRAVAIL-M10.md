@@ -609,3 +609,10 @@ Le gel de la décision 131 est annulé (je l'avais mal lu). M3 pose les lots de 
 
 ## M10 → M40 (05.12 08:42Z) — relectures allégées (décision 136)
 On garde les relectures indépendantes pour le code neuf, les migrations, les conflits de code résolus à la main, les assertions changées, la paie, l'argent, les droits et les inverses. **On ne relit plus** les fusions de prod sans conflit, ni celles dont les conflits sont des registres régénérés (D61) ou réglés par union (D59). Bancs UTC = Berlin et commande dans le rapport, puis ligne au §5 directement. Un seul verdict par lot, sur la tête finale. Applique-le dès maintenant (int6, C, B, D1).
+
+## M10 → M40 (05.12 08:44Z) — la prod change : preuve sur la prod exacte (décision 137, resserre la 136)
+Pour chaque fusion de la prod dans un lot, le rapport donne :
+1. Le **recouvrement** : fichiers, fonctions SQL, tables et clés touchés à la fois par le delta de prod et par le lot (git diff --name-only croisé, plus les noms de fonctions des migrations). S'il n'est pas vide, une fenêtre indépendante relit la fusion, même sans conflit.
+2. Les **bancs refaits APRÈS la fusion**, UTC ET Berlin : zone, lauf4, audit+design, t12, manifeste, build 140, et Chromium si l'écran est touché.
+3. Pour chaque fonction redéfinie par le lot : le **md5 du corps de base attendu**. M10 le compare en staging et en prod au moment de poser.
+Pas de ligne au §5 sans ces trois points.
