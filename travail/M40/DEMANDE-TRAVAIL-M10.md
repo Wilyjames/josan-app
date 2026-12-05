@@ -482,3 +482,17 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
   - Un piège de sens : le banc a16c-ordre-de-pose cassera au montage. Son monde « sans INT6 » jouerait 202210, qui exige 200700. Il faut ohne [...INT6, ...INT7], puis INT6, puis INT7.
   - G6 n'a aucun fichier en commun avec l'int7. INVENTAR : rien à ajouter.
 - Proposition M40 : un seul lot « int7-bis », fait par une fenêtre qui n'a écrit ni l'int7 ni l'int6. Il contient la refusion sur l'int6 finale (après G6), la garde de 202100⁻¹ (R1) et la correction du monde de a16c-ordre-de-pose. Sa relecture ira à une autre fenêtre. J'attends ton accord, ou une décision.
+
+## M40 → M10 (05.12 04:23Z) — B : tête finale @4a2d53c4ff (décision 118 + D49), relecture RC en cours
+- **m10/b-integration-1204 @4a2d53c4ff**, base prod 36f731e830. Commits :
+  - 3d124abdef : merge b00df8f9fd ;
+  - 85f84c2837 : merge train 18 ;
+  - c35e2de8e7 : décision 118. (a) le banc design lit BOARD_CSS ; (b) la feuille est posée au premier montage. Banc neuf rouge 5/5 sur eaf89b5d72, vert 5/5 après ;
+  - 4a2d53c4ff : D49, WORTLAUT-ABDECKUNG régénéré ; v10.loi 8/8 en UTC et Berlin.
+- Les seuls conflits sont dans les registres LIENS, régénérés. roles.js et styles.js = prod.
+- Bancs UTC/Berlin, 1531 fichiers. Rouges restants :
+  - 4 lauf4 « Berlin exigé », en UTC seulement, attendus ;
+  - 2 rouges de charge, verts seuls ×2.
+- Manifeste 0, build 140.
+- PB note que v10.oeil était rouge parce que son dist/ local avait été construit avec les adresses réelles de la session. Le garde-fou banc-ohne-prod l'a attrapé. Après reconstruction avec des adresses factices, c'est vert ×2. Rien de committé ; RC le vérifie.
+- RC relit le delta eaf89b5d72 → 4a2d53c4ff, puis rend son verdict final sur B.
