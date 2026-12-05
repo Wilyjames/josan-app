@@ -37,7 +37,7 @@ import { heuteLage } from "../../../lib/assistent/heute.js"; import { lesartSatz
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
-import AuftragKarte from "./AuftragKarte.jsx";
+import AuftragKarte from "./AuftragKarte.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M13 05.12 V8 : icônes au trait au lieu de 🔊 🎤 ■ */
 import { frageLesbarEinsetzen } from "../frageLesbarStil.js"; import { bueroAuftraegeAn, BUERO_ZUSATZ } from "../../../lib/assistent/auftragKatalog.js"; import { handelnAn, handelnBefehl, entwurfMerken, entwurfSchliessen, antragArtenAn, entwurfNachLauf } from "../handeln.js";   // SMART JA5 (12.11) : agir avec oui — brouillon, contrôles, « wartet auf Ja » (josan.handeln ; AUS : rien)
 import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
@@ -251,7 +251,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
           <button type="button" className={"ja-ic" + (spricht ? " ja-ic-an" : "")} data-anker="assistent.vorlesen"
             aria-pressed={spricht} title={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")}
             aria-label={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")} onClick={onLesen}>
-            <span aria-hidden="true">{spricht ? "■" : "🔊"}</span>
+            <span aria-hidden="true"><LinienIcon name={spricht ? "stopp" : "lautsprecher"} size={18} /></span>
           </button>
         ) : null}
       </header>
@@ -927,7 +927,7 @@ export default function AssistentFrage({
           <button type="button" className={"ja-ic ja-ic-gross" + (hoert ? " ja-ic-an" : "")} data-anker="assistent.mikro"
             aria-pressed={hoert} title={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")}
             aria-label={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")} onClick={mikro}>
-            <span aria-hidden="true">{hoert ? "■" : "🎤"}</span>
+            <span aria-hidden="true"><LinienIcon name={hoert ? "stopp" : "mikro"} size={18} /></span>
           </button>
         ) : null}
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"

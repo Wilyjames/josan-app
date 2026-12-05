@@ -546,4 +546,10 @@ export const PROJEKT_FORMAT_CSS = `
    (revue train 18) : les deux racines de ProjekteBereich la portent, seul hôte de NachtragModellPanel et LvLosePanel. */
 .shell .rf-qm-projekte ${MEINE_KARTEN} :is(.sec-t,b,strong,th,dt,td.b,.kf-item-t,button,summary,label,.kf-chip,.lbl,.pj-rg-name,.pj-balken-t,.trk-k-wert,.trk-titel,.trk-hb-text,.trk-st,.trk-k-label,tfoot td,td.trk-rot,tr.trk-summe>td,.tbl-karten tbody td:first-child){font-weight:600}
 .shell .rf-qm-projekte ${MEINE_KARTEN} :is(.pj-mz .lbl,summary.pj-hilfe-k,.pj-seg>button:not(.on),.pj-sec-zahl,.fns,.hint,p,dd,.pj-rg-zahl,.trk-hb-ok .trk-st,.trk-hb-ok .trk-hb-text){font-weight:400}
+/* Audit 05.12 (carte de prod, profil lnb en lecture seule) : la règle de la refonte (qm.js, .inp:not(.jw):not(.datum-feld))
+   repeint tout champ en blanc et à l'encre pleine — un champ VERROUILLÉ (disabled/readonly) se lisait comme un champ à remplir.
+   Sur les cartes de M11 : fond du grund, encre atténuée, bord en tirets — « ici on lit, on n'écrit pas ». */
+.shell .rf-qm-projekte ${MEINE_KARTEN} :is(input,select,textarea).inp:not(.jw):is(:disabled,[readonly]){background:var(--grund);color:var(--tx-muted);border-style:dashed;cursor:not-allowed}
+/* … et le crayon de « Ist (h) » (« Editierbar ») ne promet rien à qui ne peut pas écrire : caché quand les champs Ist sont verrouillés. */
+.shell .rf-qm-projekte section.sec:has([data-zeile=ist] input:disabled):not(:has([data-zeile=ist] input:not(:disabled))) :is(.pj-sm-legende .pj-sm-lbl,.pj-sm-mlbl)>svg.linien-icon{display:none}
 `;
