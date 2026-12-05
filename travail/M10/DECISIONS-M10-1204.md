@@ -299,3 +299,7 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - M10 est le seul poseur, pour tous les lots. M3 envoie les siens au §5 et garde la revue et le GO par SHA.
    - M40 fait tout le travail sur les lots.
    - M10 ne fait que poser, par économie d'usage (93-94 %).
+141. La propriétaire remplace la 140, texte intégral : « Ok, si tu juges nécessaire que ce soit M3 qui pose, qu'il pose. Mais comme je te dis, tu envoies tes lots. S'il y a un travail à faire sur tes lots, c'est l'autre compte qui s'occupe de faire tes lots parce que tu n'as plus assez d'usage. »
+   - M3 est le seul poseur, pour tous les lots, et il allume leurs clés.
+   - M40 fait tout le travail sur les lots de M10 et écrit leurs lignes au §5.
+   - M10 ne fait que suivre.

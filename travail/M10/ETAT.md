@@ -1124,3 +1124,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 08:49Z — nouvelle règle : M10 seul poseur
 - Décision 140 : M10 pose tous les lots (ceux de M3 compris), M3 relit et donne son GO, M40 fait tout le travail. M10 économise son usage.
+
+## 05.12 08:50Z — règle finale : M3 seul poseur
+- Décision 141 (remplace la 140) : M3 pose tout et allume ; M40 fait tout le travail et écrit les lignes au §5 ; M10 suit seulement (usage presque épuisé).
