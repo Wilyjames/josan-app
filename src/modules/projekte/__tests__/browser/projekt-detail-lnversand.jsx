@@ -14,7 +14,7 @@ import { setDemo } from "../../../../lib/storage.js";
 import { queryClient } from "../../../../data/queryClient.js";
 import { PROJEKTE_QK } from "../../repository.js";
 import { lnProjektBueroSetzen } from "../../../ln/projektBuero.js";
-import { lnMailSetzen, lnMailLadenErsetzen } from "../../lnVersand/lnVersandDaten.js";
+import { lnMailSetzen, lnMailLadenErsetzen, lnMailAufrufErsetzen } from "../../lnVersand/lnVersandDaten.js";
 import FIX from "./lnVersandFixtur.json";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import ProjekteBereich from "../../components/ProjekteBereich.jsx";
@@ -28,6 +28,10 @@ lnMailLadenErsetzen(new URLSearchParams(location.search).get("fehler") === "1"
   ? async () => { throw Object.assign(new Error("JWT expired"), { code: "PGRST301" }); }   // ?fehler=1 : le chargement échoue (boîte d'erreur, revue M3 #23)
   : async () => ({ absender: FIX.ln_mail_absender, einstellungen: FIX.ln_mail_einstellungen, versand: FIX.ln_mail_versand,
   versandLn: FIX.ln_mail_versand_ln, eingang: FIX.ln_mail_eingang, verlauf: FIX.ln_mail_einstellungen_verlauf, verpasst: FIX.ln_mail_termin_lauf }));
+// l'edge ln-mail simulée (aucun réseau) : « vorschau » rend un aperçu inventé ; tout envoi est refusé (boîte d'erreur)
+lnMailAufrufErsetzen(async (aktion) => aktion === "vorschau"
+  ? { ok: true, vorschau: { betreff: "Leistungsnachweis Projekt Muster [LN K-2026-0001]", text: "Guten Tag,\nanbei der Leistungsnachweis (erfunden)." }, abgewiesen: [] }
+  : { ok: false, meldung: "Keine Berechtigung." });
 _readFromFuerBank({ "ln:mail_ms_1203": "an", "ln:projekt_buero_1203": "an", "auth:einladung_ms_1203": "an",
   "ui:entete_modell_1123": "an", "ui:entete_alle_1123": "an", "ln:struktur_1203": "an", "ui:zentrale_kopf": "an" });
 const q = new URLSearchParams(location.search);

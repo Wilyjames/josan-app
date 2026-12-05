@@ -52,7 +52,7 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // V-C2-3 (M10-C2, 04.12) : les gestes portent les icônes au trait de la maison, plus d emoji
 import { tt, ttFor } from "../../../i18n.js";
 // 08.10.2026 · Wortlaut 513 — la signature du Bauüberwacher, la plus simple
 // possible : la loi pure du geste (zone, état, nom proposé) et le pad du
@@ -987,7 +987,7 @@ export default function DokumentAnsicht({
 
   // ---- l'aperçu : le même texte que la feuille ----
   const kopfZellen = G.kopf || [];
-  const abschnitte = G.abschnitte || [];
+  const abschnitte = G.abschnitte || []; /* V-C2-3 (M10-C2, 04.12) : UN SEUL geste plein — l étape SUIVANTE du chemin (libérer → signer en app, puis par le Bauüberwacher → reconnaître la pièce signée → envoyer) : le premier là ET ouvrable, sinon le premier là ; les autres en contour */ const PLEIN = [["freigeben", freigabeOffen && !freigabe, !laeuft && kannFreigeben], ["unterschreiben", typeof onUnterschreiben === "function", !laeuft && !signSperre], ["bauue", !!kundenDirekt, !laeuft], ["anerkennen", darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN, !laeuft], ["appSenden", !!(onAppSenden && darfSenden), !laeuft && !sperre && gewaehlt.length > 0]].filter(([, da]) => da); const plein = (PLEIN.find(([, , offen]) => offen) || PLEIN[0] || [])[0]; const knopf = (k) => (plein === k ? "btn-prim" : "btn-ghost"); const ik = (name) => <LinienIcon name={name} size={18} className="dka-ik" />;
 
   return (
     <div className="dka" data-testid="dokument-ansicht" data-anker="dokument.schirm">
@@ -1055,15 +1055,15 @@ export default function DokumentAnsicht({
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
           {typeof onUnterschreiben === "function" &&
-            <button className="btn-prim" disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
+            <button className={knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
               title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
-              data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
+              data-anker="dokument.pdf-ansicht.unterschreiben">{ik("unterschrift")}{tt("In der App unterschreiben")}</button>}
           {kundenDirekt &&
-            <button className="btn-prim dka-bauue" disabled={laeuft} onClick={bauueberwacherLassen}
+            <button className={knopf("bauue") + " dka-bauue"} disabled={laeuft} onClick={bauueberwacherLassen}
               title={bauueGrund || tt("Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.")}
               data-anker="dokument.pdf-ansicht.bauueberwacher"
               data-stand={!bauue.zone ? "keine-zone" : bauue.unterschrift ? "unterschrieben" : "offen"}>
-              ✍ {tt(BAUUEBERWACHER_TEXT.geste)}</button>}
+              {ik("unterschrift")}{tt(BAUUEBERWACHER_TEXT.geste)}</button>}
           {meinRefus &&
             <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
           {kundenDirekt && (bauueRefus || bauueGrund) &&
@@ -1085,13 +1085,13 @@ export default function DokumentAnsicht({
               : bearbeiten ? tt("Die Bearbeitung schließen")
                 : tt("Alle Angaben des Leistungsnachweises von Hand an die Wirklichkeit auf der Baustelle anpassen")}
             onClick={() => { setRefusText(""); setBearbeiten((x) => !x); }}>
-            ✎ {bearbeiten ? tt("Bearbeitung schließen") : tt("Bearbeiten")}</button>}
+            {ik("stift")}{bearbeiten ? tt("Bearbeitung schließen") : tt("Bearbeiten")}</button>}
         {/* 01.10.2026 · §3.3 : « Zur Unterschrift freigeben ». Grisé AVEC son
             motif quand l'une des quatre vérifications manque (S38) ; absent
             quand la version est déjà libérée — il n'y a plus rien à libérer, et
             la pastille de l'en-tête le dit déjà. */}
         {freigabeOffen && !freigabe &&
-          <button className="btn-prim" disabled={laeuft || !kannFreigeben} onClick={freigeben}
+          <button className={knopf("freigeben")} disabled={laeuft || !kannFreigeben} onClick={freigeben}
             data-anker="dokument.freigeben" data-testid="dka-freigeben"
             title={freigabeGrund ? tt(freigabeGrund)
               : tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier.")}>
@@ -1101,44 +1101,44 @@ export default function DokumentAnsicht({
                 formulaire, et cet écran « ne coche aucune case ». Un cadenas
                 qui s'ouvre dit ce que le geste fait — il libère —, sans rien
                 attester. */}
-            {lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>🔓 {tt("Zur Unterschrift freigeben")}</>}</button>}   {/* LN-ORDRE W5 : sous AN, le verbe du LN-Postfach et d'ici est le même */}
+            {lnOrdreUnterschriftAn() ? <>{ik("send")}{tt(ZUR_UNTERSCHRIFT_SENDEN)}</> : <>{ik("schloss_offen")}{tt("Zur Unterschrift freigeben")}</>}</button>}   {/* LN-ORDRE W5 : sous AN, le verbe du LN-Postfach et d'ici est le même */}
         {/* §3.2 — le terrain signale un écart. Le geste n'existe que si l'hôte
             câble la porte, et sur un Leistungsnachweis seulement. */}
         {onKorrekturAnfordern && istLnw &&
           <button className="btn-ghost" disabled={laeuft} onClick={korrekturAnfordern}
             data-anker="dokument.korrektur-anfordern" data-testid="dka-korrektur-anfordern"
             title={tt("Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben.")}>
-            ⚑ {tt("Angaben stimmen nicht")}</button>}
+            {ik("alert")}{tt("Angaben stimmen nicht")}</button>}
         {/* Wortlaut 258 : on VOIT le PDF avant de le télécharger. */}
         {onAnsehen &&
           <button className="btn-ghost" disabled={laeuft} onClick={ansehen}
             title={tt("Das PDF so ansehen, wie es heruntergeladen oder gesendet wird")}
-            data-anker="dokument.pdf-ansehen" data-testid="dka-pdf-ansehen">👁 {tt("PDF ansehen")}</button>}
+            data-anker="dokument.pdf-ansehen" data-testid="dka-pdf-ansehen">{ik("auge")}{tt("PDF ansehen")}</button>}
         {/* Le PDF qui DESCEND quand l'hôte sait le faire ; sinon celui qu'on
             range (hôtes qui n'ont que `onExport`). Une seule prise. */}
         {onHerunterladen
           ? <button className="btn-ghost" disabled={laeuft} onClick={herunterladen}
-            data-anker="dokument.pdf" data-testid="dka-pdf">📥 {tt("PDF herunterladen")}</button>
+            data-anker="dokument.pdf" data-testid="dka-pdf">{ik("herunter")}{tt("PDF herunterladen")}</button>
           : onExport && <button className="btn-ghost" disabled={laeuft} onClick={exportieren}
-            data-anker="dokument.pdf" data-testid="dka-pdf">📄 {tt("PDF erzeugen")}</button>}
+            data-anker="dokument.pdf" data-testid="dka-pdf">{ik("doc")}{tt("PDF erzeugen")}</button>}
         {onDrucken &&
           <button className="btn-ghost" disabled={laeuft} onClick={drucken}
-            data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>}
+            data-anker="dokument.drucken" data-testid="dka-drucken">{ik("drucker")}{tt("Drucken")}</button>}
         {onArchivieren && darfArchivieren && d.zustand !== "archiviert" &&
           <button className="btn-ghost" disabled={laeuft} onClick={archivieren}
             title={tt("Diese Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar. Gibt es eine frühere Fassung, gilt sie wieder als aktuell; ändert sich der Plan, führt die App die Kette mit einem neuen Entwurf weiter.")}
-            data-anker="dokument.archivieren" data-testid="dka-archivieren">📦 {tt("Archivieren")}</button>}
+            data-anker="dokument.archivieren" data-testid="dka-archivieren">{ik("box")}{tt("Archivieren")}</button>}
         {onTeilen &&
           <button className="btn-ghost" disabled={laeuft || !!sperre} onClick={teilen}
             title={sperre ? sperreText : tt("Über die Teilen-Funktion des Geräts, sonst als Link zu WhatsApp")}
-            data-anker="dokument.whatsapp" data-testid="dka-whatsapp">💬 {tt("Per WhatsApp")}</button>}
+            data-anker="dokument.whatsapp" data-testid="dka-whatsapp">{ik("chat")}{tt("Per WhatsApp")}</button>}
         {onAppSenden && darfSenden &&
-          <button className="btn-prim" disabled={laeuft || !!sperre || !gewaehlt.length} onClick={appSenden}
+          <button className={knopf("appSenden")} disabled={laeuft || !!sperre || !gewaehlt.length} onClick={appSenden}
             title={sperre ? sperreText
               : !gewaehlt.length ? tt("Keine Person mit Zugang zur App ausgewählt.")
                 : tt("Das PDF geht mit einer Benachrichtigung an die ausgewählten Personen.")}
             data-anker="dokument.app-senden" data-testid="dka-app-senden">
-            📨 {tt("In der App senden")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>}
+            {ik("send")}{tt("In der App senden")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>}
         {/* Wortlaut 263 ⑥ : le receveur rend le LN SIGNÉ au
             Leistungsnachweis-Manager. Grisé tant que rien n'est signé, avec
             le motif de la porte (S38) — voir l'en-tête du calcul. */}
@@ -1147,23 +1147,23 @@ export default function DokumentAnsicht({
             data-anker="dokument.zurueck-an-manager" data-testid="dka-zurueck-manager"
             title={rueckwegGrund ? tt(rueckwegGrund)
               : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
-            ↩ {tt("An den LN-Manager zurück")}</button>}
+            {ik("zurueck")}{tt("An den LN-Manager zurück")}</button>}
         {darfSchreiben && !eingefroren && !uebergangPruefen(d.zustand, Z_GESENDET) && /* 09.11 Audit K4 G18 : seulement ce que le modèle permet (jamais depuis « abgelehnt » / « zurück ») */
           <button className="btn-ghost" disabled={laeuft || !!sperre} data-anker="dokument.versenden" data-testid="dka-senden"
             title={sperre ? sperreText : tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
-            ✉ {tt("Als gesendet markieren")}</button>}
+            {ik("mail")}{tt("Als gesendet markieren")}</button>}
         {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
-          <button className="btn-prim" disabled={laeuft} data-anker="dokument.unterschrieben" data-testid="dka-unterschrieben"
+          <button className={knopf("anerkennen")} disabled={laeuft} data-anker="dokument.unterschrieben" data-testid="dka-unterschrieben"
             onClick={() => zustandSetzen(Z_UNTERSCHRIEBEN, tt("Rückgabe als unterschrieben anerkennen"))}>
-            ✓ {tt("Als unterschrieben anerkennen")}</button>}
+            {ik("check")}{tt("Als unterschrieben anerkennen")}</button>}
         {darfSchreiben && d.zustand === Z_GESENDET &&
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.abgelehnt" data-testid="dka-abgelehnt"
             onClick={() => zustandSetzen(Z_ABGELEHNT, tt("Dokument wurde abgelehnt"))}>
-            ✕ {tt("Ablehnung erfassen")}</button>}
+            {ik("kreuz")}{tt("Ablehnung erfassen")}</button>}
         {darfSchreiben && (eingefroren || d.zustand === Z_ABGELEHNT) && /* G18 : corriger un document refusé = une version neuve, reliée */
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.neue-version" data-testid="dka-neue-version"
-            onClick={neueVersion}>＋ {tt("Neue Version anlegen")}</button>}
+            onClick={neueVersion}>{ik("plus")}{tt("Neue Version anlegen")}</button>}
       </div>
 
       {(eingefroren || d.zustand === Z_ABGELEHNT) &&
