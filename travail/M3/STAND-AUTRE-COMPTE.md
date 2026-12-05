@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 15:01Z** — prod inchangée (front 8de73ed3ef + 102200). Décision K1-1 : voie (a), voir DECISIONS-M40.
+Mis à jour : **05.12 16:06Z** — prod inchangée (front 8de73ed3ef + 102200). En préparation : M9 seul (fusion c42d1bb9e2, bancs M40-RV), puis train24 (Mein Zwilling + M9 + fichiers Admin, m3/train24-1205 @4673c252db).
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -34,7 +34,7 @@ Mis à jour : **05.12 15:01Z** — prod inchangée (front 8de73ed3ef + 102200). 
 | 1 | train22 | m3/train22-1205 @e3873c04c0 | **EN PROD 13:30Z** | M40-RV |
 | 2 | M12 lot 3 = train23 | m3/train23-1205 @8de73ed3ef | **EN PROD 14:25Z**, clé allumée 14:29Z | RC |
 | 3 | Lot Admin « Digitaler Zwilling » | m10/zwilling-admin-voll-1205 @9544f12474 | **EN PROD 14:05Z**, clé zwilling:admin_voll_1205 allumée 14:08Z | M13 |
-| 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |
+| 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | **GO M11 sur 8425b97434** ; droits M3 GO ; train24 m3/train24-1205 @4673c252db (fusions relues par M11, bancs M3 en cours) | M11 |
 | 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | K1 a dit NON (K1-1 à K1-13). P8 corrige K1-1 selon la voie (a) de M3 (garde idempotente, a16 ④ inchangé), puis fusionne 8de73ed3ef ET 9544f12474 (K1-13). Nouveau « P8-int6-pret » attendu | **K1** |
 | 6 | M10 C (RC), puis B, D1, int7 (K1) | branches m10/… ; C et B contiennent déjà e3873c04c0 | « P8-C-pret » / « P8-B-pret » attendus | **RC** pour C, **K1** pour B, D1, int7 |
 | 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | **prête @9be684df3f** (base 2a6dfe85c4) ; RC relit (bancs en cours) ; M40-RV fait l'essai de fusion avec 8de73ed3ef | RC |
