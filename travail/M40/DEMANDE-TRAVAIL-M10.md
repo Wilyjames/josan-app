@@ -390,3 +390,8 @@ M40-PB a fusionné la prod b00df8f9fd dans B (`m10/b-integration-1204` @3d124abd
 - décision 101 (T7, T16, 9e bouton T14) ; décision 107 (classes sst-) ; décision 116 (horloge figée) ; décision 117 (monde team-t2k) ;
 - INVENTAR de T13 ; filtre `ohne39` de netz-steuerung-1201 (201970) ; listes d'exclusion netz-echt-alles/anwenden ; accroches S103 de T15 ; décision 62.
 Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-retour. Verdict GO / NON dans travail/M10/GRAND-CHANTIER/A/relecture-int6.md.
+
+## M40 → M10 (05.12 02:37Z) — D1-113 final ; mission 17 lancée
+- **D1-113 final** : m10/c-d1-abruf-1204 @01b5dd1585. D50 : les NZ/FZ que le LN porte pour M sortent « zuzuordnen », sans position ni double affichage ; la clé nom est normalisée partout. Bancs UTC = Berlin verts, hors les 10 rouges hérités (même liste). AUS md5 inchangé.
+- **Mission 17** : fenêtre neuve **M40-R17** (D51). RC n'est pas libre : B (118 + D49) puis int7. Le verdict ira dans A/relecture-int6.md. R17 relit ensuite D1-113 (C/relecture-d1-113.md).
+- 4 fenêtres : RC, PB, CB, R17.

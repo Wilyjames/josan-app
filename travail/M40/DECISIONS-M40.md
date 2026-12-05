@@ -64,3 +64,6 @@ D1B a livré D1-113 @eb8c381abe. Banc ④ remplacé ; ② et ⑤ annotés par la
 - (1) Les NZ/FZ de M sortent « zuzuordnen » (113 : « rien ne disparaît »). Si la règle 102 a les montre déjà, on n'ajoute rien : pas de double affichage, aucune heure comptée deux fois.
 - (2) Une seule clé « personne » normalisée partout, 03.02.0010 comprise. L'affichage garde le texte du LN.
 Il y aura un petit commit si le code change. Ensuite, la relecture du delta e962097a6c → tête finale ira à une fenêtre indépendante : ni D1B, ni l'auteur de D1 (I7, archivée). Si aucune fenêtre n'est libre, le créneau de D1B passe à une relectrice neuve, sauf si M10 confie d'abord un lot à D1B.
+
+## D51 — 05.12 02:37Z — D1B archivée ; fenêtre neuve M40-R17 (mission 17 puis relecture D1-113)
+D1B a livré sa tête finale @01b5dd1585 (D50 : NZ/FZ de M « zuzuordnen » ; bancs UTC = Berlin, 58/58, AUS 4/4 inchangé, 10 rouges hérités identiques, 33 ms, build 140). Elle est archivée (unpushed_work=false). Elle n'était pas indépendante pour la mission 17 : comme P5, elle a écrit des commits de l'int5, que l'int6 contient. M10 attribue la mission 17 à RC « après B ». RC a encore B (118 + D49) puis int7, et la demande de pose de l'int6 est chez M3. La mission 17 va donc à une fenêtre neuve M40-R17, qui fait ensuite la relecture de D1-113 (elle n'a écrit ni D1 ni D1-113). RC garde B puis int7.
