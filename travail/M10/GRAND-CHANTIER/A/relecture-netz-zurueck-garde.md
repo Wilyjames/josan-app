@@ -142,3 +142,23 @@ Tête relue : **`m10/netz-zurueck-garde-bis-1205` @ac7b30a6bf**, qui fusionne la
 | `db-manifest vergleich` | **0 écart** | — |
 
 Je n'ai pas rejoué les rouges annoncés par NZ (liens ⑦, déjà rouge sur la prod nue ; les 4 gardes lauf4 « Berlin seulement » en UTC). Aucun fichier du lot ne les touche. Je n'ai lu aucune donnée de paie réelle.
+
+## 6. Lot 29-bis — fusion du train19 (M40-RC, 05.12, demande M3)
+
+Tête : **@6edf9df64a** = ac7b30a6bf + la prod train19 9e6fed5808. 1 commit de fusion `M40-NZ`, sans ligne d'attribution. **Verdict : GO.**
+
+**Conflit.**
+- Seul conflit : `vertretung-pglite` (liste NACH). Hors de lui, l'arbre commité = l'arbre automatique de `git merge-tree`.
+- Résolution vérifiée par script : la liste de la tête (161) = **l'union exacte** de celle du lot (160) et de celle de la prod (158) ; **0 doublon** ; **triée**.
+- Seul ajout par rapport à ac7b30a6bf : `20261205100000_material_bestand_1064_inhalt.sql`.
+
+**Fichiers du lot.**
+- La migration 101100, son inverse et le banc neuf sont **identiques** (même blob) à ceux d'ac7b30a6bf. Le GO du §5 vaut donc pour eux.
+- Delta contre la prod 9e6fed5808 : les fichiers des lots 29, 32 et 29-bis. 100700 et 100800 sont posés en base mais absents de ce front, comme pour M12.
+
+**Bancs sur 6edf9df64a**, `--maxWorkers=1`, sous `flock` :
+
+| Banc | UTC | Berlin |
+|---|---|---|
+| 29-bis + lot 29 + echt-alles + vertretung + t12-etat-cible | 5/5, **98/98** | 5/5, **98/98** |
+| `db-manifest vergleich` | 0 écart | — |
