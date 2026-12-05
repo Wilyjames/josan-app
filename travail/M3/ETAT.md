@@ -72,3 +72,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 16:06Z — contrôle horaire : M11 GO Mein Zwilling 8425b97434 ; train24 poussé @4673c252db (fusions M3 relues par M11 ; bancs 269 fichiers UTC puis Berlin en cours) ; M9 attend les bancs de M40-RV sur c42d1bb9e2 ; wt-dg-t21/t22 retirés.
 - 05.12 16:50Z — TRAIN24 EN PROD (front 4673c252db, migration 112300) : Mein digitaler Zwilling + M9 Netz + fichiers Admin ; clés zwilling:mein_zwilling_1205 et netz:audit_bild_1205 allumées ; cmp IDENTIQUE partout ; err24 0 ; verrou LIBRE.
 - 05.12 16:55Z — missions : R17 prépare D1 (C c692460e37 + prod 4673c252db) ; M9 prépare int7 (prod 4673c252db ; int6 finale ensuite) ; K2 : feu vert Mein Zwilling MA (option A).
+- 05.12 17:05Z — contrôle horaire : K1 GO sur B f26d8c94d6 → fusionné dans le train25 (382133e30c, poussé) ; M40-RV relit les fusions du train25 ; NZ relit M12 lot 4 ; RC relit C ; R17 D1 ; M9 int7 ; P8 int6.
