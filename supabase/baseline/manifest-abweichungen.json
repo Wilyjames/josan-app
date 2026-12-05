@@ -3276,7 +3276,11 @@
     ],
     "20261205100700": [
       "funktion:netz_zurueck_garde_an()",
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)",
       "koerper:netz_zurueck_garde_an()"
+    ],
+    "20261205101100": [
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)"
     ],
     "20261204201320": [
       "constraint:netz_eskalation_verantwortung.netz_eskalation_verantwortung_ablauf_id_check",
