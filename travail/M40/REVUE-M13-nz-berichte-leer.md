@@ -27,3 +27,15 @@
 
 ## Remarque non bloquante
 - Le 4ᵉ test du banc neuf (« le composant ne lit aucun rôle ») passe aussi sur la base, par vacuité : sans `LEER_TEXT` dans la source, il découpe un bloc arbitraire. Il protège l'après, pas l'avant ; les deux tests de texte font la preuve rouge → vert.
+
+---
+## 05.12 ~16:15Z — relecture du correctif : **GO sur 24fcd6e6e5**
+- Delta 1703ec12af..24fcd6e6e5 : un seul commit (M40-NZ, sans attribution), un seul fichier, `kompakt-aus-empreintes.test.jsx` (+5/−2) :
+  - les 2 empreintes « team lesen » des cartes « saisie an » et « saisie an, kompakt aus » : fde05529fea2… → 32bfaa74502e… ;
+  - 3 lignes de commentaire.
+  - Aucune autre empreinte, aucune assertion retirée ou affaiblie, aucune borne touchée.
+- 32bfaa74502e… = **ma mesure indépendante** sur 1703ec12af (KOMPAKT_EMPREINTE_AUFNEHMEN, hors dépôt), pour ces 2 cartes. Les 6 autres cartes gardent leur « team lesen » (091fe184…, 6307816…).
+- Le message du commit donne l'ancien texte (« … erscheint hier, nur zum Lesen. ») et le nouveau (« … erscheint hier. Schreiben kann ihn nur die Person selbst. »), l'empreinte avant/après et la méthode.
+- Rejoués seuls sur 24fcd6e6e5 : kompakt-aus-empreintes + berichte-leer-text-1205, 13/13 en UTC puis 13/13 en Berlin.
+- Les 259 fichiers : NZ les annonce verts en UTC et en Berlin ; le code est inchangé depuis 1703ec12af, où seul ce banc était rouge.
+- Le reste du verdict (texte, droits, AN/AUS, rouge → vert, build factice) tient : PersonLeser.jsx est inchangé depuis 1703ec12af.
