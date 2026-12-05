@@ -1116,3 +1116,8 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 08:44Z — décision 137 (la prod change)
 - On ne pose qu'une tête qui contient la prod exacte, bancs refaits après la fusion. Recouvrement listé ; s'il n'est pas vide, relecture obligatoire. Sous le verrou : journal relu, et corps des fonctions comparés en staging et en prod avant toute migration.
+
+## 05.12 08:46Z — état des lots
+- Prêt à poser : **lot 32** @0c3bbd76e0 (GO de relecture, ligne au §5) ; j'attends le GO de M3.
+- 29-bis en tête (décision 138 : mauvais message d'écran du lot 29 en prod, la clé reste AN).
+- Non prêts : int6 (T15 ⑥, puis merge du lot 29, bancs, relecture), C et B (fusion de la prod en cours), D1 (après C), int7 (après int6 ; décision 139), hook.

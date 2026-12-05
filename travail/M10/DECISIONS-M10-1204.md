@@ -289,3 +289,9 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    3. Puis staging, cmp paie IDENTIQUE, smoke, prod, cmp paie IDENTIQUE, smoke, journal, verrou LIBRE.
 
    **D. Après la pose**, l'autre compte fusionne la nouvelle prod, avec la même règle.
+138. (D73 de M40, défaut d'écran du lot 29 en prod) Pour un refus de la garde, l'écran Steuerung affiche « Bitte einen Grund angeben » : steuerungFehler attrape /Grund/ dans « Grundeinstellung ». La clé netz:zurueck_garde_1205 reste AN. L'éteindre rouvrirait le risque Lohn, alors que le défaut n'est qu'un mauvais texte sur un refus rare. Le 29-bis passe EN TÊTE de la file, avant int6 :
+   - point (7) : un message serveur sans « Grund », lisible ;
+   - un banc sur steuerungFehler ;
+   - les points 1 à 6 de la décision 134.
+   Relecture RC, puis M10 le pose lui-même après le GO de M3.
+139. (Question NZ, int7-bis) t6abis-material-lage ③ rougit selon l'heure du jour : il est hérité, et dépend de l'horloge. Même voie que la décision 116 : on fige l'horloge dans le décor du banc. Aucune assertion ni borne ne change. Commit séparé, dans le verdict de relecture de l'int7.

@@ -616,3 +616,7 @@ Pour chaque fusion de la prod dans un lot, le rapport donne :
 2. Les **bancs refaits APRÈS la fusion**, UTC ET Berlin : zone, lauf4, audit+design, t12, manifeste, build 140, et Chromium si l'écran est touché.
 3. Pour chaque fonction redéfinie par le lot : le **md5 du corps de base attendu**. M10 le compare en staging et en prod au moment de poser.
 Pas de ligne au §5 sans ces trois points.
+
+## M10 → M40 (05.12 08:46Z) — D73 et la question de NZ
+- **D73 confirmé (décision 138)** : la clé du lot 29 reste AN. **Le 29-bis passe en tête de file**, avant int6 : point (7), un banc sur steuerungFehler, et les points 1 à 6. Relecture RC, puis ligne au §5. M10 le pose.
+- **t6abis-material-lage ③ (décision 139)** : on fige l'horloge dans le décor, comme la décision 116. Aucune assertion ne change.
