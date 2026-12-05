@@ -1,0 +1,83 @@
+{
+  "basis": "05c911c11",
+  "szenen": {
+    "katalog": {
+      "md5": "4c87ab8e4eb8b1c1b53ea36ab1324ee5",
+      "laenge": 240643
+    },
+    "netz": {
+      "md5": "b6cd73ac41389a4cb7b4c8645c9d81d5",
+      "laenge": 7522
+    },
+    "lernen": {
+      "md5": "393da8514622b6b154e8028755d3d9d8",
+      "laenge": 5322
+    },
+    "lernenNichtGelesen": {
+      "md5": "37a6259cc0c1dae299a7866489dff0bd",
+      "laenge": 4
+    },
+    "schutz": {
+      "md5": "dd22f656277918dbbb515e8658f3d9de",
+      "laenge": 10883
+    },
+    "entlastung": {
+      "md5": "272a11e1d914a2c14eb0e6a3a8203d83",
+      "laenge": 12447
+    },
+    "entlastungNichtGelesen": {
+      "md5": "679235898a6f0f57baf2b32bcc91f723",
+      "laenge": 8628
+    }
+  },
+  "render": {
+    "lernen_cockpit": {
+      "md5": "a06a2fe75acce8e02e24aa60c9bfe791",
+      "laenge": 25741
+    },
+    "lernen_cockpitNichtGelesen": {
+      "md5": "0317b2091dea9bf848442ce0be73dac0",
+      "laenge": 19475
+    },
+    "lernen_cockpitOhneMessungKey": {
+      "md5": "ee0b0bf3eb55fd280e14f66b662ca811",
+      "laenge": 18479
+    },
+    "lernen_tab": {
+      "md5": "7b10c80493c83afb5390b2fad873d6b4",
+      "laenge": 25802
+    },
+    "qv2_leitung_tab": {
+      "md5": "ce30fd8c889fbac96ba44f64c3fa0aae",
+      "laenge": 11697
+    },
+    "qv2_leitung_cockpit": {
+      "md5": "e707aa0d69b979eae4e11d4e1bdc3e81",
+      "laenge": 24239
+    },
+    "qv2_el_schritte": {
+      "md5": "ebb7f278e4b8993a86dfbe36434ff6e3",
+      "laenge": 587
+    },
+    "qv2_el_leer": {
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "laenge": 0
+    },
+    "qv2_abteilung_schritte": {
+      "md5": "ebb7f278e4b8993a86dfbe36434ff6e3",
+      "laenge": 587
+    },
+    "qv2_abteilung_leer": {
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "laenge": 0
+    },
+    "qv2_buero_schritte": {
+      "md5": "ebb7f278e4b8993a86dfbe36434ff6e3",
+      "laenge": 587
+    },
+    "qv2_buero_leer": {
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "laenge": 0
+    }
+  }
+}

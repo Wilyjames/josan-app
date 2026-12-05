@@ -2645,6 +2645,106 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:tuev_60_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-tuev-60-server-1204.md",
+   "migration": "20261204200100_fuhrpark_tuev_60_server.sql",
+   "bemerkung": "04.12 (M10, lot T4a) : AUS (clé absente) = fuhrpark_tuev60_ticken rend {lauf: aus} sans rien lire ; FuhrparkWaechter pose le palier 60 du TÜV comme hier. AN (et waechter_uhr.aktiv) = le job fuhrpark-tuev-60 (06:19 Berlin) pose le palier 60 (mêmes ids, destinataires, textes que le navigateur) et le navigateur ne l'envoie plus (il ne le retire pas non plus : raeumeAuf inchangé)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:fuehrerschein_60_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fuehrerschein-60-server-1204.md",
+   "migration": "20261204200110_fuhrpark_fuehrerschein_60_server.sql",
+   "bemerkung": "04.12 (M10, lot T4a) : AUS = fuhrpark_fs60_ticken {lauf: aus} ; FuehrerscheinWaechter pose le palier 60 comme hier. AN (avec fuhrpark:fz02_fristen_glocken = an et waechter_uhr.aktiv) = le job fuhrpark-fs-60 (06:29 Berlin) pose le palier 60 du permis, mêmes ids que le navigateur, qui ne l'envoie plus."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:adac_frist_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-adac-frist-1204.md",
+   "migration": "20261204200120_fuhrpark_adac_frist.sql",
+   "bemerkung": "04.12 (M10, lot T5a) : AUS = fuhrpark_adac_ticken {lauf: aus}, tagesbericht_netz_ereignisse_fuhrpark identique à 20261129901500 (aucun fait adac_faellig), lien S100 absent du catalogue. AN = fin du Schutz ADAC (J-30 / J-7 / J0 / abgelaufen) sonne au porteur du jour de lager_fuhrpark (sinon dispo:fuhrpark), job fuhrpark-adac 06:39 ; fait Netz fuhrpark:adac_faellig → S100 → Ablauf fahrzeug (niveau 1, après le « Ja » de la Leitung)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:miete_ende_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-miete-ende-server-1204.md",
+   "migration": "20261204200130_material_miete_ende_server.sql",
+   "bemerkung": "04.12 (M10, lot T5b) : AUS = material_miete_ende_ticken {lauf: aus}, groupe D2 material non appelé, lien S101 absent. AN = fin de location (J-3..J-1 / J0 / überfällig) sonne au porteur du jour de material_logistik (sinon dispo:material), job material-miete-ende 06:49, sans aucun montant ; fait Netz material:miete_ende (20261204200150) → S101 → Ablauf mietmaterial (argent : niveau 1, avertit seulement)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "material:bestand_niedrig_server_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/material-bestand-niedrig-server-1204.md",
+   "migration": "20261204200140_material_bestand_niedrig_server.sql",
+   "bemerkung": "04.12 (M10, lot T4b) : AUS = material_bestand_ticken {lauf: aus} ; MaterialWaechter émet et retire « Mindestbestand unterschritten » comme hier. AN (et waechter_uhr.aktiv) = le job horaire material-bestand mène cette famille (mêmes ids que le navigateur, porteur du jour de material_logistik sinon dispo:material, retrait sans DELETE, garde 1064) et MaterialWaechter ne l'émet ni ne la retire plus ; fait Netz material:bestand_niedrig (20261204200150) → S102 → Ablauf materialbestellung (niveau 1)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:cockpit_alle_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-cockpit-alle-1204.md",
+   "migration": "20261204201100_netz_cockpit_teil.sql",
+   "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_cockpit_teil() 55000 avant toute lecture, Mein Tagesbericht d'hier à l'octet. AN = le cockpit en lecture pour l'Einsatzleitung (partie planning) et chaque Abteilung (sa part), filtré au serveur par netz_leitstand et les juges Q-V ; aucun geste. Inverse : refuse 55000 sous la clé, retire les 2 fonctions."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:pause_fragt_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-pause-fragt-1204.md",
+   "migration": "20261204201110_netz_pause_fragt.sql",
+   "bemerkung": "04.12 (M10-A10, lot T11) : AUS (clé absente) = netz_pause_fragt_status/_setzen/_fortsetzen 55000 avant toute lecture, rien écrit, Cockpit d'hier à l'octet. AN = Leitung : ⏸ plafond stufe_max à 1 (fragt vorher, réseau en réel, un Ja est exécuté), ▶ plafond d'avant la pause à l'identique ; versions de la Steuerung. Inverse : refuse 55000 sous la clé ou pause en cours, retire les 5 fonctions, garde le journal."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:eskalation_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-eskalation-1204.md",
+   "migration": "20261204100050_netz_eskalation.sql",
+   "bemerkung": "04.12 (M10, lot G2 « paliers d'escalade », ligne ajoutée par M10-A1 à l'intégration 5 — omise par le lot, rouge t12-etat-cible) : clé serveur ET client. AUS (clé absente) = netz_eskalation_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture ; le moteur ne lit pas les chaînes ; le verlauf ne rend pas « eskalation » ; la carte R d'hier. AN = chaîne Erinnerung → Vertretung → Leitung par étape, Übernehmen / Zurücksetzen versionnés (Leitung), plafond 20261204201900 (3 Abläufe avec vertretung / gf)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:schritt_ende_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-schritt-ende-1204.md",
+   "migration": "20261204200400_netz_schritt_ende.sql",
+   "bemerkung": "04.12 (M10, lot T1 « le fil : la fin observée d'un Ablauf démarré par le Netz lance le suivant ») : clé SERVEUR seule. AUS (clé absente ou toute valeur autre que « an ») = netz_motor_ticken (corps de 20261204100050 à l'octet + lignes « -- lot T1 »), netz_motor_dossiers (corps de 20261201001000) et tagesbericht_netz_lage (corps de 20261129900100) se comportent comme hier (banc md5 contre la base sans 200400) ; un « melden » décidé ne ferme rien. AN = pour une étape suivie née du moteur (herkunft motor, sans dossier), un « melden » DÉCIDÉ (angenommen, ou automatisch/stufe3) pour la même étape et le même objet vaut la condition de fin observée (fakt_da) : fermeture par la porte d'hier (niveau jugé par netz_motor_stufe, garde-fous et plafonds d'hier ; paie ≤ 1 = proposée), relais comme hier ; un Ablauf démarré par le Netz dont toutes les étapes sont fermées sur un fait devient un dossier calculé (jamais écrit dans state:ketten) : le fait « ende:<ablauf> » existe pour le moteur et pour la fonction de bord netz-vorschlaege (sans redéploiement). Aucune table, aucune colonne. Inverse : refuse 55000 sous la clé ; rend les trois corps à l'octet, retire les 5 fonctions neuves. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:geld_stufe1_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-geld-stufe1-1204.md",
+   "migration": "20261204200000_netz_geld_stufe1.sql",
+   "bemerkung": "04.12 (M10, lot T0 ; ligne écrite par M10-A3 dans le lot T14, qui part de T0 : le banc t12 l'exige — absente de la branche T0) : décision de la propriétaire « Argent ≤ niveau 1 ». AUS (clé absente) = netz_motor_stufe et netz_zwilling_verlauf d'hier à l'octet. AN = toute geste d'argent (juge geld / kunde, ou un sujet classé geld / kunde) ≤ 1, darf_3 faux ; le jumeau suit (verlauf.geld_stufe1). Inverse : refuse 55000 sous la clé ; jouer d'abord les inverses du lot T14. RESTE AUS jusqu'au GO M3 ; à allumer AVANT netz:paie_schritt_1204."
+  },
+  {
+   "quelle": "read_from",
    "cle": "ln:mail_verlauf_1204",
    "prod": null,
    "staging": null,

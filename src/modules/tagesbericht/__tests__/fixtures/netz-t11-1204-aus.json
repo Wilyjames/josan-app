@@ -1,0 +1,33 @@
+{
+ "basis": "ecb654f141",
+ "md5": {
+  "leitung_tab": "ce30fd8c889fbac96ba44f64c3fa0aae",
+  "leitung_cockpit": "59ad71f8e2851c73683f9146329144c0",
+  "leitung_prod_auto": "518d41366a6982522370ecae8c40c176",
+  "leitung_prod_fragt": "9fbb0b87baedd76239ae643a880b4763",
+  "leitung_prod_test": "da01e0827b43113f8e2726b108603eb6",
+  "el_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+  "el_leer": "d41d8cd98f00b204e9800998ecf8427e",
+  "el_prod_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+  "el_prod_leer": "d41d8cd98f00b204e9800998ecf8427e",
+  "abteilung_prod_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+  "abteilung_prod_leer": "d41d8cd98f00b204e9800998ecf8427e",
+  "buero_prod_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+  "leitung_prod_meine": "ebb7f278e4b8993a86dfbe36434ff6e3"
+ },
+ "laenge": {
+  "leitung_tab": 11697,
+  "leitung_cockpit": 20919,
+  "leitung_prod_auto": 25671,
+  "leitung_prod_fragt": 25627,
+  "leitung_prod_test": 26129,
+  "el_schritte": 587,
+  "el_leer": 0,
+  "el_prod_schritte": 587,
+  "el_prod_leer": 0,
+  "abteilung_prod_schritte": 587,
+  "abteilung_prod_leer": 0,
+  "buero_prod_schritte": 587,
+  "leitung_prod_meine": 587
+ }
+}
