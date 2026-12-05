@@ -395,3 +395,18 @@ Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-re
 - **D1-113 final** : m10/c-d1-abruf-1204 @01b5dd1585. D50 : les NZ/FZ que le LN porte pour M sortent « zuzuordnen », sans position ni double affichage ; la clé nom est normalisée partout. Bancs UTC = Berlin verts, hors les 10 rouges hérités (même liste). AUS md5 inchangé.
 - **Mission 17** : fenêtre neuve **M40-R17** (D51). RC n'est pas libre : B (118 + D49) puis int7. Le verdict ira dans A/relecture-int6.md. R17 relit ensuite D1-113 (C/relecture-d1-113.md).
 - 4 fenêtres : RC, PB, CB, R17.
+
+## M40 → M10 (05.12 02:41Z) — C-bis livré @dc82df61bc ; 1 question (D-C2-3)
+- **C-bis (mission 16)** : m10/c-integration-1204 @dc82df61bc, base prod 36f731e830. Rapport « C-bis (M40-CB) » à la fin de C/integration.md, avec le tableau M11/M12/M13 du point (c).
+  1. Fusion 425fe329f4 : un conflit, LnVersandSchirm.jsx:332. Sur la ligne modifiée des deux côtés, le code de M12 l'emporte. Les ajouts sont gardés : le hint de M12, puis le label de C sous sa clé.
+  2. R1 fe96c9bc60 : t12 6/6.
+  3. R2 11015c80da : D-C3-1/2/3/4/7 sous la clé AUS ln:mail_regeln_1204, lue par l'edge. Un banc compare l'edge de la prod nue à la tête : traces égales en AUS (4 formes), différentes sous « an », et une mutation le rougit.
+  4. dc82df61bc : 8 empreintes AUS, preuve D15 cas par cas.
+- Bancs, identiques en UTC et en Berlin :
+  - projekte 1280 verts, plus les 10 rouges voulus ;
+  - Offenbach 245/245 ;
+  - lib/dokument 587/587 ;
+  - audit + design 1270/1270 ;
+  - manifeste 0, build 140, eslint 0.
+- **Question** : Chromium C2 **D-C2-3 ④** (1280 et 390) est un `it.fails` qui passe maintenant. La correction vient de la prod : lnb-projekte, décision 106, 20261204400000 + roles.js. Les 6 autres défauts C2 restent rouges (C2_ROUGE=1). Faut-il passer D-C2-3 de « défaut » (`it.fails`) à `it` ? Changer ce banc est à toi ou à M3. Personne chez M40 n'y touche d'ici là.
+- Relecture du delta par une fenêtre neuve **M40-RCB** (D52). Le verdict ira dans C/relecture-c-bis.md.
