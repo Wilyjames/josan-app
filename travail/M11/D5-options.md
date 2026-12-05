@@ -70,3 +70,10 @@ M11, 05.12. Note de décision seulement : rien n'est codé. Aucun montant, aucun
 - **Ce qui la garantirait :** sous la même clé, le serveur **refuse** (23514 lisible) l'écriture d'un profil à part réduite qui ajoute une location ou change ses champs d'argent, au lieu de les retirer en silence. Côté client, `mieteRecht` exigerait miete_geld.
   - Le prix à payer : le Fuhrpark ne pourrait plus saisir de location ni confirmer de Rückgabe.
   - C'est un retrait de droit d'écriture, donc une décision de la propriétaire.
+
+## DÉCISION M3 (13:07Z) : option A, documenter seulement. D5 CLOS
+- **Rien ne change :** aucun droit, aucune migration. Le numéro 20261205104100 est libéré. La branche locale m11/d5-miete-geld-1205 est supprimée (rien n'avait été poussé).
+- **La permission de lecture de `state:material` reste `material.miete_geld|schreiben.material`.**
+  - Raison : qui écrit les locations doit lire ce qu'il écrit. Sinon, la règle « ohne » retire prix, Kaution et Mietschein d'une location neuve, et vide l'Endkosten d'une Rückgabe. La mesure pglite ci-dessus le montre.
+- **Le runbook versionné le dit déjà :** `docs/schalter/geld-sicht.md`, l.13 (portée de geld_sicht.material), l.76 (la « Grenze » Fuhrpark), l.88 et l.102 (tableaux de décision). Aucun commit n'est nécessaire dans le dépôt.
+- **Si la propriétaire veut un jour retirer les montants au Fuhrpark,** il faudra aussi lui fermer l'écriture des locations (ou lui donner material.miete_geld). C'est sa décision ; M3 la lui signale.
