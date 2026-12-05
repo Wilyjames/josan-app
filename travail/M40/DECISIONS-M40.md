@@ -136,3 +136,10 @@ Décisions :
 2. **Toutes les fusions passent sur 92fc1205c6** : P8 (int6, C, puis B) et R17 (D1). Si 08fbe1140e est déjà fusionnée, on ajoute un merge de 92fc1205c6 par-dessus. Sinon, on fusionne 92fc1205c6 directement. Mêmes règles : D59, D61, D62.
 3. Chaque lot fini et relu reçoit sa ligne en §5 (M10) et part à M3 pour la pose. Aucun lot ne reste sans demande de pose. M40 tient la liste « livré / en prod » dans ETAT.md.
 4. M10 est informé et peut reprendre les lots 29/32 s'il les avait déjà confiés à une autre fenêtre.
+
+## D64 — 05.12 06:42Z · ordre de la propriétaire : tout le concept en prod, toutes les clés allumées
+Texte intégral : « Tout doit être en production avec toutes les clés allumées, sauf celles dont je ne veux pas. Mais toutes les clés, tout le concept doit être allumé en production. »
+1. Chaque lot M40 garde la livraison AUS à l'octet (règle absolue). Pour **chaque** lot, la demande de pose en §5 liste **toutes** ses clés à allumer aussitôt après la pose, avec l'ordre et les dépendances. Une clé qui manque d'une donnée est nommée, avec la donnée qui manque.
+2. L'allumage reste l'affaire de M3 (règle des deux comptes, cmp paie avant/après). Aucune fenêtre M40 n'allume de clé.
+3. Exceptions (« sauf celles dont je ne veux pas ») : la propriétaire tranche. La question lui est posée pour les 13 clés laissées AUS exprès par des décisions antérieures (liste de M3, journal CMP-PAIE-1122, 06:16Z).
+4. Paie et argent : niveau 1 au plus, toujours un humain qui décide. Allumer une clé ne change rien à cette règle.
