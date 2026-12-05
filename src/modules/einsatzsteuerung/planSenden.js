@@ -38,7 +38,7 @@ import { amVergleich, planAm } from "../../lib/schichtStand.js"; import { berlin
 //  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
 //  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
 import { berlinTag, heuteIso, montagVonWeekTag, isoDay } from "../../lib/dates.js";
-import { zuweisungAvise } from "./planStille.js"; import { aviseNurOffenLeser } from "./aviseNurOffen.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
+import { zuweisungAvise } from "./planStille.js"; import { alteAviseZurueckziehen } from "./avisEinePlanWoche.js"; import { aviseNurOffenLeser } from "./aviseNurOffen.js"; import { entferntWiederAn, wiederNachEntzug, entferntGlockenLesen, entferntGlockenZurueckziehen } from "./entferntWieder.js";   // CONF2-3 (21.11) : einsatzsteuerung:entfernt_wieder_senden_1121 (AUS)
 import { notificationsRepository } from "../notifications/repository.js";
 import { sGet, sSet, frischGelesen } from "../../lib/storage.js"; import { maeClientAn } from "../bestaetigung/maeClient.js"; import { waOhneKarteUmhaengen } from "../../lib/bugs947/umbenennen.js"; import { urlaubFreigabenLesen, sitzungsLesung } from "../verwaltung/urlaubFreigabenLesen.js"; import { abwesenheitsPruefer } from "../abwesenheit/deckung.js"; import { nachVersandStrengAn } from "./nachVersandStreng.js"; import { kopieNurEigeneAn, tagNurEigeneKopie } from "./kopieNurEigene.js";   //  12.11 : read_from["schicht:nach_versand_streng"] (20261111430000) — P25 et D5 (P18) se suivent sur cette ligne
 
@@ -939,7 +939,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
       try { await melde(avis); } catch (e) { verloren.push(avis); console.warn("[plan] zuweisung", e); }
     }
   } else if (avise.length) {
-    try { await meldeAlle(avise); } catch (e) { verloren.push(...avise); console.warn("[plan] zuweisung", e); }
+    try { await meldeAlle(avise); } catch (e) { verloren.push(...avise); console.warn("[plan] zuweisung", e); }   void alteAviseZurueckziehen({ weekTag: week.tag, avise: avise.filter((a) => !verloren.includes(a)) }).catch(() => {});   // M10-B1 (04.12, einsatzsteuerung:avis_eine_pro_woche_1204, AUS : rien lu) : une seule cloche « bitte bestätigen » par homme et par semaine
   }
   if (verloren.length) {
     const an = new Set(verloren.map((v) => String((v && v.an) || "")));

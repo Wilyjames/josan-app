@@ -29,7 +29,10 @@ import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.
 import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
-export const PROJEKTE_QK = ["projekte"];
+// M10-B3 (04.12) : l'écran Projekte range ici un OBJET { projekte, nachtraege, kataloge } ; la clé nue ["projekte"] porte le
+// TABLEAU de liste() (Akte, PhaseC, LN-Management, Audit). Une seule clé pour deux formes : le premier écran visité imposait la
+// sienne à l'autre (liste Projekte vide, Checkliste qui cesse de vérifier). Sous la racine "projekte" : chaque invalidation la touche.
+export const PROJEKTE_QK = ["projekte", "bereich"];
 
 // ---------------------------------------------------------------------------
 //  29.09.2026 · F1 — LA PORTE DU REGISTRE DES AKTE. `state:akten` ne porte que
@@ -388,7 +391,7 @@ const _projekteRepositoryRoh = {
       // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui
       // raconterait un changement qui n'a pas eu lieu (K1690).
       unveraendert = Object.keys(teil).length > 0
-        && Object.keys(teil).every((f) => JSON.stringify(alle[i][f]) === JSON.stringify(teil[f]));
+        && Object.keys(teil).every((f) => { const j = (x) => { const t = JSON.stringify(x); return t === undefined || t === "{}" ? "" : t; }; return j(alle[i][f]) === j(teil[f]); });   // M10-B3 (04.12) : absent ≡ {} — traverser une ligne vide n'écrit plus
       if (unveraendert) return;
       alle[i] = { ...alle[i], ...teil, geaendert: new Date().toISOString() };
       await sSet(PROJEKTE_KEY, alle);
@@ -449,7 +452,7 @@ const _projekteRepositoryRoh = {
     });
     if (schonWeg) return;
     let weg = 0;
-    const entschieden = [];
+    const entschieden = []; const wegIds = [];
     //  G25 (Proprietaire 09.11.2026) : « genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ».
     //  Un avenant DÉCIDÉ reste dans state:nachtraege, marqué `archiviert` (avec quand
     //  et pourquoi) ; seuls les avenants non décidés partent (au Papierkorb, trg_93).
@@ -468,7 +471,7 @@ const _projekteRepositoryRoh = {
           neu.push(n.archiviert ? n : { ...n, archiviert: true, archiviertAm: jetzt, archivGrund: "projekt_geloescht" });
         } else if (n.id) ids.push(n.id);
       }
-      weg = ids.length;
+      weg = ids.length; wegIds.push(...ids);
       const geaendert = weg || entschieden.length;
       if (geaendert) await sSet(NACHTRAG_KEY, neu.filter((n) => !n || !ids.includes(n.id)), weg ? { entfernen: ids, grund: clean(grund) } : undefined);
     });
@@ -476,6 +479,13 @@ const _projekteRepositoryRoh = {
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
       details: { nachtraege: weg, entschieden, archiviert: entschieden.length, papierkorb: weg > 0 } });
+    // M10-B3 (04.12) : la cloche meurt avec son fait (NUIT-1121, même clé) — un Nachtrag non décidé parti au Papierkorb ne
+    // laisse plus « eingereicht » / sa décision sonner vers un Nachtrag introuvable. Les décidés, archivés (G25), restent
+    // facturables : leur « abrechenbar » reste. AUS : aucun retrait, comme avant.
+    if (wegIds.length && schalterAn(B3_GLOCKEN_SCHALTER)) {
+      const erledigt = wegIds.flatMap((nid) => [...NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + nid), "nt-ent:" + nid, "nt-ent-autor:" + nid]);
+      const lauf = Promise.all([nachtragRetrait, mitFrist(notificationsRepository.zurueckziehenAlle(erledigt)).catch(() => {})]).then(() => { if (nachtragRetrait === lauf) nachtragRetrait = null; }); nachtragRetrait = lauf;
+    }
     await invalidiere();
   },
 
@@ -685,14 +695,17 @@ const _projekteRepositoryRoh = {
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       const alt = alle[i].status; if (alt === status) { n = alle[i]; gleich = true; return; }   // audit 11.11 — LE SECOND CLIC REJOUAIT LE PAS : l'écran propose le pas d'après SON rendu ; le double tap sur « einreichen » arrivait ici avec von === nach, que la table laisse passer — seconde ligne au verlauf, second événement, secondes cloches (et « abgerechnet » rejoué sans numéro EFFAÇAIT la Rechnungs-Nr.). Le pas est fait : rien ne s'écrit.
-      const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
+      const mgFrueh = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null; const betragGen = mgFrueh ? Math.round(mgFrueh.reduce((s, p) => s + (+(p && p.preis) || 0) * (+(p && p.mengeGenehmigt) || 0) * 100, 0) + 1e-7) / 100 : null;   // M10-B3 (04.12, décision de la propriétaire) : accord partiel — le montant ACCORDÉ fait foi
+      const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: betragGen != null ? betragGen : alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif (M10-B3 : sur le montant accordé)
       if (fehler) throw new Error(fehler);
+      if (alt === "abgelehnt" && clean(alle[i].ref)) { const zwilling = alle.find((x) => x && x.id !== id && x.projektId === alle[i].projektId && clean(x.ref) === clean(alle[i].ref) && !["abgelehnt", "storniert"].includes(x.status));   // M10-B3 (04.12, décision de la propriétaire) : une cause, un Nachtrag vivant — rouvrir un refus dont la cause a été re-réclamée donnait deux Erlöse pour une Schicht
+        if (zwilling) throw new Error(`Diese Ursache steht schon in Nachtrag ${zwilling.nr || zwilling.id} — erst diesen stornieren oder ablehnen`); }
       // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
       // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
-      if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
+      if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = mgFrueh;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
       const fixPos = status === "eingereicht" && preiseFix && typeof preiseFix === "object" && Array.isArray(alle[i].positionen) ? alle[i].positionen.map((p) => (p && Object.prototype.hasOwnProperty.call(preiseFix, clean(p.nr)) && Number.isFinite(+preiseFix[clean(p.nr)]) && +preiseFix[clean(p.nr)] >= 0 ? { ...p, preis: +preiseFix[clean(p.nr)] } : p)) : null;   // M11 · D11
       if (fixPos) alle[i] = { ...alle[i], positionen: fixPos, betrag: Math.round(fixPos.reduce((s, p) => s + (+(p && p.preis) || 0) * (+(p && p.menge) || 0) * 100, 0) + 1e-7) / 100 };
-      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...autorStempel, ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}),
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...autorStempel, ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}), ...(mgPos && betragGen !== (+alle[i].betrag || 0) ? { betrag: betragGen, betragBeantragt: alle[i].betrag } : {}),   // M10-B3 : l'Erlös, le budget, la Statistik, le PDF et la facture suivent l'accord ; le demandé reste à part
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString(), ...(mgPos ? { mengen: Object.fromEntries(mgPos.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
@@ -901,15 +914,16 @@ projekteRepository.nachtragZahlung = mitWache({ nachtragZahlung: _projekteReposi
 //  et l'Erlös ne bougent pas. AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture).
 //  En fin de fichier : repository.js est cité par numéro de ligne.
 // ============================================================
-_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
+_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [], basis = null } = {}, akteur) {
   if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Nachweis am Nachtrag ist noch nicht freigeschaltet");
-  const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
+  let nw = nachtragNachweis({ dateien, einsaetze, lnIds });
   let n = null, vorher = 0;
   await sSeriell(NACHTRAG_KEY, async () => {
     const alle = await sGet(NACHTRAG_KEY, []);
     const i = (alle || []).findIndex((x) => x && x.id === id);
     if (i < 0) throw new Error("Nachtrag nicht gefunden");
     vorher = nachtragNachweis(alle[i]).anzahl;
+    if (basis) nw = nachweisDifferenz(nachtragNachweis(alle[i]), nachtragNachweis(basis), nw);   // M10-B3 (04.12) : la différence sur le Nachtrag relu — la pièce posée entre-temps par un autre reste
     n = { ...alle[i], dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds };
     const kopie = [...alle]; kopie[i] = n;
     await sSet(NACHTRAG_KEY, kopie);
@@ -921,3 +935,13 @@ _projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisS
   return n;
 };
 projekteRepository.nachtragNachweisSetzen = mitWache({ nachtragNachweisSetzen: _projekteRepositoryRoh.nachtragNachweisSetzen }, torWache("nachtrag")).nachtragNachweisSetzen;
+// M10-B3 (04.12) : la clé des cloches NUIT-1121, lue aussi par `loeschen` (déclarée ici : le témoin ⑪ lit la ligne du circuit).
+const B3_GLOCKEN_SCHALTER = "projekte:nachtrag_glocken_1121";
+/** M10-B3 (04.12) : (magasin − ce que l'écran a retiré) ∪ ce qu'il a ajouté, par liste (pièces par dateiId). Avant : les listes
+ *  d'ouverture remplaçaient tout, et la pièce posée entre-temps par un collègue disparaissait. */
+function nachweisDifferenz(jetzt, basis, neu) {
+  const k = (x) => (x && typeof x === "object" ? String(x.dateiId) : String(x));
+  const eine = (j, b, nn) => { const bK = new Set(b.map(k)), nK = new Set(nn.map(k)); const weg = new Set([...bK].filter((x) => !nK.has(x)));
+    const out = j.filter((x) => !weg.has(k(x))); const da = new Set(out.map(k)); for (const x of nn) if (!bK.has(k(x)) && !da.has(k(x))) { out.push(x); da.add(k(x)); } return out; };
+  return nachtragNachweis({ dateien: eine(jetzt.dateien, basis.dateien, neu.dateien), einsaetze: eine(jetzt.einsaetze, basis.einsaetze, neu.einsaetze), lnIds: eine(jetzt.lnIds, basis.lnIds, neu.lnIds) });
+}

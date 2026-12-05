@@ -1073,9 +1073,9 @@ const _lnManagementRepositoryRoh = {
     const entnehmen = (b) => {
       const fileId = dateiId || b.dateiId || null;
       const schon = b.dateiPapierkorb && b.dateiPapierkorb.fileId ? b.dateiPapierkorb : null;
-      return { ...b, dateiId: null, dateiGeloescht: true,
+      const ohne = (l) => (Array.isArray(l) ? l.filter((x) => x !== fileId) : l), inTeilen = fileId && Array.isArray(b.teile) ? b.teile.map((t, i) => (t && Array.isArray(t.dateien) && t.dateien.includes(fileId) ? i : -1)).filter((i) => i >= 0) : []; return { ...b, dateiId: null, dateiGeloescht: true, ...(fileId && Array.isArray(b.dateien) ? { dateien: ohne(b.dateien) } : {}), ...(inTeilen.length ? { teile: b.teile.map((t) => (t && Array.isArray(t.dateien) ? { ...t, dateien: ohne(t.dateien) } : t)) } : {}),   // M10-B2 (04.12) : la pièce quitte aussi dateien et teile[].dateien (Leitstand, file Lexoffice) ; le billet note ses Teile
         ...(schon || !fileId ? {} : { dateiPapierkorb: { fileId, fname: b.dateiName || b.fname || "",
-          von: akteur || "LN-Management", ts: jetzt, grund: sauber(grund) || null } }) };
+          von: akteur || "LN-Management", ts: jetzt, grund: sauber(grund) || null, ...(inTeilen.length ? { teile: inTeilen } : {}) } }) };
     };
     // ------------------------------------------------------------
     //  16.10.2026 · BUGS-947 S159-6 — « ok: true » POUR UN BELEG QUI N'EXISTE
@@ -1106,7 +1106,7 @@ const _lnManagementRepositoryRoh = {
   // ---- Tankbeleg → Baustellenkasten (+ note explicative), sidecar KV ----
   /** Map des attributions de Tankbelege : belegId → { baustelleKey, baustelle, note }. */
   async tankbelegZuordnungList() { return sGet(TANKBELEG_ZUORDNUNG_KEY, {}); },
-  async tankbelegDateiWiederherstellen({ belegId, akteur }) { let r = null; await sSeriell(FUELREQ_KEY_LN, async () => { const S = await sGet(FUELREQ_KEY_LN, null); const b0 = S && Array.isArray(S.belege) ? S.belege.find((b) => b && b.id === belegId) : null; if (!b0) return; const korb = b0.dateiPapierkorb && b0.dateiPapierkorb.fileId ? b0.dateiPapierkorb : null; if (!korb) { r = b0.dateiId ? "schon" : "leer"; return; } r = korb; await sSet(FUELREQ_KEY_LN, { ...S, belege: S.belege.map((b) => (b && b.id === belegId ? { ...b, dateiId: korb.fileId, dateiGeloescht: false, dateiPapierkorb: null } : b)) }); }); if (!r) throw new Error(ttFor("de", "Beleg nicht gefunden")); if (r === "leer") throw new Error(ttFor("de", "Keine Datei im Papierkorb")); if (r === "schon") return { ok: true, unveraendert: true }; await logEreignis({ aktion: "datei_wiederhergestellt", akteur, ref: belegId, dateien: [r.fileId], details: { art: "tankbeleg", papierkorb: false } }); return { ok: true }; }, /** 12.11.2026 · AB-122 (M1.ba-03) — LE RETOUR DU RETRAIT : la pièce détachée par `tankbelegDateiLoeschen` attendait dans `dateiPapierkorb` un retour qui n'existait que pour un Beleg supprimé en entier (kraftstoff `wiederherstellen`). On la RACCROCHE ici ; second clic : rien. */
+  async tankbelegDateiWiederherstellen({ belegId, akteur }) { let r = null; await sSeriell(FUELREQ_KEY_LN, async () => { const S = await sGet(FUELREQ_KEY_LN, null); const b0 = S && Array.isArray(S.belege) ? S.belege.find((b) => b && b.id === belegId) : null; if (!b0) return; const korb = b0.dateiPapierkorb && b0.dateiPapierkorb.fileId ? b0.dateiPapierkorb : null; if (!korb) { r = b0.dateiId ? "schon" : "leer"; return; } r = korb; await sSet(FUELREQ_KEY_LN, { ...S, belege: S.belege.map((b) => (b && b.id === belegId ? zurueckHaengen(b, korb) : b)) }); }); if (!r) throw new Error(ttFor("de", "Beleg nicht gefunden")); if (r === "leer") throw new Error(ttFor("de", "Keine Datei im Papierkorb")); if (r === "schon") return { ok: true, unveraendert: true }; await logEreignis({ aktion: "datei_wiederhergestellt", akteur, ref: belegId, dateien: [r.fileId], details: { art: "tankbeleg", papierkorb: false } }); return { ok: true }; }, /** 12.11.2026 · AB-122 (M1.ba-03) — LE RETOUR DU RETRAIT : la pièce détachée par `tankbelegDateiLoeschen` attendait dans `dateiPapierkorb` un retour qui n'existait que pour un Beleg supprimé en entier (kraftstoff `wiederherstellen`). On la RACCROCHE ici ; second clic : rien. */
   /** Attribue un Tankbeleg reçu à un Baustellenkasten avec une note explicative
    *  (Wortlaut §94 : plusieurs Tankbelege → un même Kasten). Ré-appel =
    *  réattribution (note mise à jour). Miroir KV du RPC tankbeleg_baustelle_zuordnen. */
@@ -1686,4 +1686,14 @@ export async function lnArtSetzen({ tag, bi, art, akteur = "", rolle = null }) {
   await sSet(LN_KEY, { ...ln0, [key]: rec });
   await logEreignis({ aktion: "ln_art_gewaehlt", akteur, ref: key, details: { art, vorher: (alt && alt.art) || null } });
   return { ln: { ...ln0, [key]: rec }, rec };
+}
+
+// M10-B2 (04.12) — le retour d'une pièce de Tankbeleg (tankbelegDateiWiederherstellen) : dateiId, et les listes qu'elle
+// avait quittées (`dateien` en tête, ses Teile notés au billet) ; un Beleg ancien sans `dateien` reste sans `dateien`.
+function zurueckHaengen(b, korb) {
+  const f = korb.fileId;
+  const teile = Array.isArray(korb.teile) ? korb.teile : [];
+  return { ...b, dateiId: f, dateiGeloescht: false, dateiPapierkorb: null,
+    ...(Array.isArray(b.dateien) ? { dateien: [f, ...b.dateien.filter((x) => x !== f)] } : {}),
+    ...(teile.length && Array.isArray(b.teile) ? { teile: b.teile.map((t, i) => (t && teile.includes(i) && Array.isArray(t.dateien) && !t.dateien.includes(f) ? { ...t, dateien: [f, ...t.dateien] } : t)) } : {}) };
 }
