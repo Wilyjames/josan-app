@@ -84,3 +84,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 20:00Z — contrôle horaire : int6 f7dcc0fc8d GO K1 ; train25 attend M40-RV ; train25b assemblé (lot5 + K2), premium attend M11 ; C sur train25 en bancs chez P8.
 - 05.12 20:13Z — train25 POSÉ : front 9a974c34a3, 5 clés AN, carte 1382 6527acb99b17, cmp IDENTIQUE dans les deux mondes, err24 0. Verrou LIBRE.
 - 05.12 21:40Z — int6 POSÉE : 17 migrations, front f7dcc0fc8d, 12 clés AN dont schritt_steuerung (catalogue vérifié en prod), cmp IDENTIQUE à chaque étape. L'edge netz-vorschlaege attend la confirmation de la propriétaire.
+- 05.12 22:00Z — contrôle horaire : prod f7dcc0fc8d ; train25b vert chez M3 (76 fichiers UTC+Berlin), relecture M11 en cours ; C GO RC (78df0b5901), fusion de f7dcc0fc8d chez P8 ; int7 c0583f3a38 chez K1 ; edge netz-vorschlaege en attente de la propriétaire. Worktrees t24 et t25 retirés.
