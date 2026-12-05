@@ -7,8 +7,8 @@ M3 → R17 11:25Z ; arbitrages M3 11:40Z. Clé **serveur et client**. AUS (absen
 | Où | AN | AUS |
 |---|---|---|
 | Menu (tagesbericht/schalter.js) | vue `mein_zwilling` pour **tout profil Büro** (Leitung comprise), entrée « Mein digitaler Zwilling » dans le groupe TAGESBERICHT, après « Mein Tagesbericht » | le même tableau qu'hier, aucune entrée |
-| Écran `MeinZwilling.jsx` (monté dans App.jsx, 2 ajouts en fin de ligne, GO M3) | 4 cartes : Meine Schritte, Meine Aufträge, Meine Signale, Meine Vertretung ; sans fonction : un état vide propre | jamais monté |
-| Serveur `tagesbericht_mein_zwilling_lesen()` (20261205112300) | la part de auth.uid(), filtrée ici | 55000 avant toute lecture |
+| Écran `MeinZwilling.jsx` (monté dans App.jsx par le morceau index.js, couche MEINZWILLING l.719 et 6129, arbitrage M3 13:20Z) | 4 cartes : Meine Schritte, Meine Aufträge, Meine Signale, Meine Vertretung ; sans fonction : un état vide propre | jamais monté |
+| Serveur `tagesbericht_mein_zwilling_lesen()` (20261205112300) | la part de auth.uid(), filtrée ici | 42501 pour qui n'est ni Büro ni Leitung (garde du module d'abord), puis 55000 |
 
 ## Le filtre (serveur seulement, juges existants)
 - Fonctions du jour : `tagesbericht_auftrag_traeger` — titulaire (haupt) ou remplaçant que D1 désigne ce jour.
@@ -17,7 +17,7 @@ M3 → R17 11:25Z ; arbitrages M3 11:40Z. Clé **serveur et client**. AUS (absen
 - **Meine Signale** : signaux actifs de mes fonctions, sans ceux de Lohn (`tagesbericht_vorrat_ist_lohn`) ni ceux classés paie/geld.
 - **Meine Vertretung** (sous `tagesbericht:vertretung`) : qui je remplace (14 jours : fonction, jour, **nom affiché du titulaire** seul) ; qui me remplace (rang, nom affiché, « heute »).
 - Jamais : réglages, Tagesberichte, uuid ou donnée d'une autre personne (hors noms affichés ci-dessus), argent, paie. **Aucune table de paie n'est lue** (banc ⑦ : analyse statique + appel avec toutes les tables de paie retirées).
-- Tout profil actif connecté est servi ; sans fonction ce jour (Mitarbeiter, GF, …) : listes vides. Inactif, sans profil, anonyme, module éteint : 42501.
+- Garde commun du module d'abord (`tagesbericht_konto()`, Audit H) : Mitarbeiter, inactif, sans profil, anonyme, module éteint → 42501, clé ou pas. Un compte Büro ou Leitung sans fonction ce jour : listes vides.
 
 ## Reste à faire (hors lot, M3 11:40Z)
 - Rien dans l'app Mitarbeiter (src/ma) pour ce lot : M3 le dit à la propriétaire.
