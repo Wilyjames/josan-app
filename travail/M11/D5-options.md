@@ -58,3 +58,15 @@ M11, 05.12. Note de décision seulement : rien n'est codé. Aucun montant, aucun
 - **Avant de coder, il faut :**
   - (1) lire en prod, en lecture seule, qui porte schreiben.material sans material.miete_geld (M3) ;
   - (2) une décision de la propriétaire : B avec fermeture de l'écriture des locations pour ces profils, ou A (documenter seulement).
+
+## MESURE (13:20Z) : la perte est réelle sous B
+- **Sonde :** pglite, avec le monde d'essai de `src/__tests__/lot-j-geld-sicht/geld-sicht-pglite.test.js` (le Fuhrpark porte schreiben.material sans miete_geld). geld_sicht.material est à ein, puis la permission de lecture devient `material.miete_geld` seul, à la lesematrix et dans la règle « ohne ». Sonde temporaire, non commitée.
+- **Lecture du Fuhrpark :** il reçoit la part réduite, sans prix.
+- **Location neuve saisie par le Fuhrpark, avec prix, Kaution et Mietschein :** stockée **sans** preis, nebenkosten, anhangId ni anhangName.
+- **Rückgabe confirmée par le Fuhrpark, avec un Endkosten :** l'Endkosten stocké est **null** ; le calcul est perdu.
+- **Les prix déjà stockés** restent intacts : la règle « ohne » les remet depuis le serveur.
+- **Aujourd'hui (droit `miete_geld|schreiben.material`) :** tout est stocké tel quel.
+- **Conclusion :** sous B seul, la non-perte n'est **pas** garantie côté serveur. Rien n'est commité ni poussé sur m11/d5-miete-geld-1205.
+- **Ce qui la garantirait :** sous la même clé, le serveur **refuse** (23514 lisible) l'écriture d'un profil à part réduite qui ajoute une location ou change ses champs d'argent, au lieu de les retirer en silence. Côté client, `mieteRecht` exigerait miete_geld.
+  - Le prix à payer : le Fuhrpark ne pourrait plus saisir de location ni confirmer de Rückgabe.
+  - C'est un retrait de droit d'écriture, donc une décision de la propriétaire.
