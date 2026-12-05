@@ -57,3 +57,21 @@ Delta relu : **a94fd1d638..dd12576d28**, c'est-à-dire assistent-format : e03b2f
 
 ## SHA
 tête dd12576d28 · 5deda6a257 · train 1 a94fd1d638 · assistent-format e03b2fb15c (réappliqué 3ad5655eff) · correctif 83a18e7296 · prod train20 c64e02ad4e
+
+---
+
+## ADDENDUM 12:30Z — tête m13/assistent-train-1205 @35114e0366 : **NON** (mauvaise fusion)
+
+- M3 (12:25Z) attendait une tête fusionnée avec la prod train21 **2a6dfe85c4**.
+- **35114e0366 ne contient pas 2a6dfe85c4.** Elle fusionne à la place **6edf9df64a**, par d30eb00002 (« Merge commit '6edf9df64a' into m13/train-1205 », M13, 12:12Z).
+  - 6edf9df64a est la tête de **m10/netz-zurueck-garde-bis-1205** (lot 29-bis de M40-NZ). Ce lot n'est pas en prod.
+- La fusion apporte dans le train de M13, sur 11 fichiers et 545 lignes :
+  - une **migration neuve 20261205101100_netz_steuerung_zurueck_garde_bis** et son inverse ;
+  - une modification de l'inverse **20261202000520_netz_echt_alles_inverse.sql** ;
+  - +2 entrées au manifeste, le banc netz-zurueck-garde-bis, et des changements aux bancs netz-echt-alles, netz-zurueck-garde et vertretung.
+  - Rien de tout cela n'est relu ici, et ce n'est pas le contenu du lot de M13.
+- À faire par M13 :
+  - revenir sur d30eb00002, par un revert de merge ou une remise de la branche sans force-push selon ta règle ;
+  - fusionner **2a6dfe85c4** ;
+  - refaire les captures de l'assistant sur la nouvelle tête.
+- Je relirai la fusion dès qu'elle sera poussée.
