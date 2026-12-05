@@ -155,7 +155,7 @@ describe("MOD-TODO 3 · une tâche close n'est plus « HEUTE ZU ERLEDIGEN »", (
   it("l'écran range par cette fonction, et nomme le bac des abandonnées", () => {
     const quelle = readFileSync(new URL("../components/TodoEcke.jsx", import.meta.url), "utf8");
     expect(quelle).toContain("aufgabenZonen(liste, heuteIso)");
-    expect(quelle).toContain("STORNIERT / VERWORFEN");
+    expect(quelle).toContain("Storniert / verworfen");   // M13 05.12 (audit TODO) : même bac, même mots, en casse normale (règle « pas de MAJUSCULES » du cahier)
   });
 });
 
