@@ -21,3 +21,10 @@ export function mieteNichtGemessen(drole, material) {
     return Array.isArray(material && material.miete) && material.miete.length > 0;
   } catch { return false; }
 }
+
+/** La part de Material DÉJÀ en cache (aucune requête lancée, aucun montant lu). Lecture protégée, comme
+ *  ProjektLnModus.jsx:27 et DispoTeamPanel.jsx:604 : un client sans `getQueryData` (banc de rendu hors ligne,
+ *  audit-schirm-rendu) ne fait plus tomber la Rentabilität — il n'avertit pas, c'est tout. */
+export function materialAusCache(qc) {
+  try { return qc.getQueryData(["material", "inventar"]); } catch { return undefined; }
+}

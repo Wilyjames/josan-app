@@ -34,9 +34,17 @@ describe("D4 · Mietmaterial nicht gemessen", () => {
     _readFromFuerBank(EIN);
     for (const m of [{ miete: [] }, {}, null, undefined]) expect(mieteNichtGemessen("projektmanager", m)).toBe(false);
   });
+  it("le cache est lu sous la clé [material, inventar] ; un client sans getQueryData ne fait pas tomber l'écran", async () => {
+    const { materialAusCache } = await import("../mieteNichtGemessen.js");
+    const gelesen = [];
+    const m = { miete: [zeile()] };
+    expect(materialAusCache({ getQueryData: (k) => { gelesen.push(k); return m; } })).toBe(m);
+    expect(gelesen).toEqual([["material", "inventar"]]);
+    for (const qc of [{}, null, undefined]) expect(materialAusCache(qc)).toBeUndefined();
+  });
   it("la Rentabilität affiche l'avertissement, à côté de celui du Lohn, sans toucher au calcul", () => {
     const src = fs.readFileSync(path.join(HIER, "../components/StatistikBereich.jsx"), "utf8");
-    expect(src).toMatch(/mieteNichtGemessen\(ctx\.drole, queryClient\.getQueryData\(\["material", "inventar"\]\)\) && <div className="warn-gross" role="alert" data-testid="renta-ohne-miete">/);
+    expect(src).toMatch(/mieteNichtGemessen\(ctx\.drole, materialAusCache\(queryClient\)\) && <div className="warn-gross" role="alert" data-testid="renta-ohne-miete">/);
     const sammler = fs.readFileSync(path.join(HIER, "../sammler.js"), "utf8");
     expect(sammler).not.toMatch(/mieteNichtGemessen/);
   });
