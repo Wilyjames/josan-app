@@ -202,3 +202,12 @@ Ajout à D70, 08:01Z : le hook `.claude/hooks/session-start.sh` construit dist/ 
 - Prod du moment pour toutes les fusions (D67) : afd5b1e51c + lot 29, soit la tête m10/netz-zurueck-garde-1205 @4291a90c71. Une fois le lot 32 posé, on prend sa tête 0c3bbd76e0.
 - 134 (lot 29-bis : précondition pause_fragt, wording, manifeste, 3 cas de banc, garde 55000 sur 000520⁻¹) → **NZ**, après int7-bis. Relecture par RC. Il passe après int6 et C.
 - 133 (hook de démarrage factice, branche m10/hook-build-factice-1205, fichier sur main) → **RC** l'écrit après sa relecture du delta B ; R17 le relit. Il passe après int6 et C.
+
+## D73 — 05.12 08:42Z · lot 29 en prod : l'écran Steuerung affiche « Bitte einen Grund angeben » pour un refus de la garde
+Constat de RC : steuerungFehler attrape tout 22023 dont le texte contient /Grund/ ; le message de la garde contient « Grundeinstellung ». Le refus est correct, aucune écriture n'a lieu, mais le texte affiché trompe la Leitung.
+Décision :
+1. La clé reste AN, puisqu'elle protège la paie.
+2. Le lot 29-bis est avancé : NZ le fait maintenant, comme correctif de prod.
+3. Point (7) ajouté : le message serveur est reformulé sans « Grund », côté serveur seulement.
+4. Un banc neuf porte sur steuerungFehler (l'écran) en plus de fehlerAus.
+5. M10 et M3 sont prévenus en urgence et peuvent choisir à la place la voie client.
