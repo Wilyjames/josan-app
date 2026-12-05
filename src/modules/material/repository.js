@@ -142,7 +142,7 @@ const norm = (s) => mitStammdaten({ ...LEER, ...(s || {}),   // R33 : der Stammd
 const zahl = (v) => mengeZahl(v);
 const materialMelden = (n) => notificationsRepository.sende(n)
   .catch((e) => console.warn("[material] notification", e)); const materialAusgegebenNotif = (maId, o) => ({ ...uebernommenOhneSeit(maId, o), seit: new Date().toISOString() }); const RG_PRUEFUNG_GLOCKE = "material:rueckgabe_pruefung_glocke_1121"; const rgPruefungGlockeAn = () => { try { return schalterAn(RG_PRUEFUNG_GLOCKE) === true; } catch { return false; } }; const rgPruefungGlocke = (notiz) => ({ ...materialRueckgabePruefungNotif(notiz), ...(rgPruefungGlockeAn() && notiz && notiz.rgId ? { id: "mat-rg-pruefung:" + notiz.rgId } : {}) }); const rgPruefungGlockeWeg = (id) => { if (rgPruefungGlockeAn()) void Promise.resolve().then(() => notificationsRepository.zurueckziehen("mat-rg-pruefung:" + id)).catch(() => {}); }; const CHARGE_GLOCKE = "material:charge_glocke_1121"; const chargeGlockeAn = () => { try { return schalterAn(CHARGE_GLOCKE) === true; } catch { return false; } }; const chargeGlocke = (empfaengerId, artikel, menge, baustelle) => { if (!chargeGlockeAn() || !clean(empfaengerId) || !artikel) return; materialMelden(materialAusgegebenNotif(clean(empfaengerId), { artikel: artikel.name, artikelId: artikel.id, menge: `${menge} ${artikel.einheit || "Stück"}`, baustelle })); };   // n°81, clé AUS (docs/schalter/material-charge-glocke-1121.md) : « Material übernommen » à l'homme dont la charge MONTE (Annahme corrigée vers le haut, reliquat d'un Transfer) · NUIT 21.11 : l'instant de l'ACTE dans « Material übernommen » — sans lui, une 2e sortie identique (ou un Storno levé) réémet la même cloche, que `sende` et glocke_senden gardent LUE · clé AUS par défaut (docs/schalter/material-rueckgabe-pruefung-glocke-1121.md) : « Material-Rückgabe prüfen » porte l'id de SA Rückgabe et tombe à la décision, jamais attendue
-const meldeNiedrigenBestand = (artikel) => {
+const meldeNiedrigenBestand = (artikel) => { if (materialBestandServerSchalterAn()) return;   // audit M12 05.12 : sous material:bestand_niedrig_server_1204 le serveur (ou, horloge arrêtée, MaterialWaechter) porte CETTE famille — le geste ne sonne plus dispo:material à côté du porteur
   if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
     materialMelden(materialBestandNiedrigNotif(artikel));
 };
@@ -3550,7 +3550,7 @@ materialRepository.mieteWiederherstellen = _mieteTor.mieteWiederherstellen;
 //  motif obligatoire. Le double clic rend l'existant.
 // ============================================================
 import { mieteGeldSicht } from "./miete.js";
-import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js";
+import { kautionStand, kautionFehler, KAUTION_FEHLER } from "./mieteKaution.js"; import { materialBestandServerSchalterAn } from "./bestandServer.js";
 
 const _kautionTor = seriellesRepository(MATERIAL_KEY, {
   /** @rueckweg mieteKautionSetzen — « erstattet » se retire (erstattet: false), motif obligatoire. */
