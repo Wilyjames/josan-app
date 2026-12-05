@@ -1490,3 +1490,4 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - netz:qe_saisie_1202 n'autorise qu'UNE écriture : la propriétaire clique une fois « Q-E anlegen » (Abläufe) ; M3 remet ensuite la clé à « aus » (runbook 20261202000100).
 
 - 2026-12-05T07:55:21Z · M3 · tagesbericht:datenschutz = aus en staging ET en prod. Ordre de la propriétaire dans la fenêtre M3 : « Ca tz l eteind ». cmp prod après : après afd5b1e51c : lignes 40 (Baustelle 40, Büro 0) · md5 f967c8e801d148708ddd17603f71d7be VERDICT : IDENTIQUE 
+- 2026-12-05T08:00:15Z netz:qe_saisie_1202 repassée à aus (staging 07:57:18Z, prod 07:58:02Z) : la propriétaire confirme que « Q-E anlegen » a déjà été cliqué. cmp paie IDENTIQUE dans les deux mondes.
