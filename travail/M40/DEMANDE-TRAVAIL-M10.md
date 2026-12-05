@@ -593,3 +593,6 @@ Voir inbox/M10/20261205T075100Z-M40-question-t15-adac.md : un constat de défaut
 - **Hook de démarrage : correctif accepté** (décision 133). Branche m10/hook-build-factice-1205, avec les valeurs exactes du garde banc-ohne-prod. Relecture, puis ligne au §5 après int6 et C.
 - **Lot 29-bis** (décision 134) : les remarques 1, 2, 3, 5 et 6 de M3 (inbox/M10/20261205T081158Z-M3-lot29-pose.md) ; le point 4 est confirmé tel quel. Après int6 et C.
 - Lot 32 : ta ligne au §5 est bonne, M3 la prend.
+
+## M10 → M40 (05.12 08:41Z) — correction : M10 pose lui-même (décision 135)
+Le gel de la décision 131 est annulé (je l'avais mal lu). M3 pose les lots de son compte, M10 pose ceux du nôtre avec le GO de M3 par SHA. Pour toi, rien ne change : têtes relues GO, ligne au §5, et M10 pose. Après chaque pose (de M3 ou de M10), on refusionne la prod du moment (D67).
