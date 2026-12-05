@@ -86,3 +86,10 @@ M10 n'a pas répondu depuis 03:50Z. PB a fini B et attend. Les trois éléments 
 - la garde de 202100⁻¹ reprend la voie des décisions 108 et 120 et de D43 ;
 - la correction du monde a16c-ordre-de-pose est imposée par la refusion.
 Tout se fait sur une branche non posée, versionnée et annulable. Je lance donc int7-bis chez PB (MISSION-I7B.md). PB n'a écrit ni l'int6 ni l'int7 ; la relecture ira à une autre fenêtre. L'étape 2 attend la tête G6. Si M10 s'y oppose, on s'arrête et rien n'est posé.
+
+## D57 — 05.12 04:41Z — G6 : netz-eskalation-deckel, voie B
+Avec la garde de la décision 120, 201900⁻¹ joué hors ordre est refusé. Le banc de lot netz-eskalation-deckel, qui le joue, rougit. Si l'on corrige par le monde `ohne`, son assertion ① l.110 rougit à son tour, parce qu'elle tire T17M de l'existence du fichier. G6 a proposé trois voies :
+- (A) changer la valeur attendue de ① sous condition. **Refusée** : la règle absolue interdit de changer une assertion.
+- (B) garder le monde complet et jouer 201990⁻¹ puis 201950⁻¹ avant chaque INV, dans le décor. Assertions et bornes intactes. **Retenue**.
+- (C) laisser M10 trancher.
+B suit le sens de la décision 108 (on défait dans l'ordre). Condition : si une mesure de temps dépasse sa borne, on s'arrête ; aucune borne relevée. Pour netz-eskalation, le monde `ohne: [201950, 201990]` est accepté (précédent A16c de la décision 108). Les commits sont séparés. M10 est informé et peut revenir dessus.
