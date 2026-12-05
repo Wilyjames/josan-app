@@ -19,6 +19,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import { neueVorschlaege } from "./logic.js";
 import { aufgabenErinnerungen, erinnerungsId } from "./aufgabe.js";
+import { ohneServerDoppel } from "./serverErinnerung.js";   // M13 05.12 : double cloche client + serveur (T44), option A
 
 export { KOORD_KEY };
 
@@ -128,7 +129,7 @@ export const todoRepository = {
   //  LA TRACE NE PARLE QUE SI ELLE A QUELQUE CHOSE À DIRE : une ouverture
   //  qui ne réveille personne n'écrit pas une ligne « 0 rappel » au journal.
   // ------------------------------------------------------------
-  async aufgabeErinnerungenSenden({ drole = "", akteur = "", schreibRechte = null, now = new Date() } = {}) {
+  async aufgabeErinnerungenSenden({ drole = "", akteur = "", schreibRechte = null, now = new Date(), serverAn = undefined, glockenListen = null } = {}) {
     const wer = clean(drole) || ((verlaufAkteur() && verlaufAkteur().drole) || "");
     if (wer && !darfSchreiben("koordination", wer, schreibRechte || schreibRechteAktuell()))
       throw new Error("Keine Schreibrechte für Aufgaben & Berichte");
@@ -144,8 +145,10 @@ export const todoRepository = {
     // BUGS-947 JOSAN-V2-F20 / S195-2 — une relance RETIREE aujourd'hui ne
     // revient pas aujourd'hui. Voir ERINNERUNG_ZURUECK_KEY plus haut.
     const zurueck = { ...(await sGet(ERINNERUNG_ZURUECK_KEY, null) || {}) };
-    const neue = faellig.filter((n) =>
-      buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag);
+    // M13 05.12 (option A, décision M3) : quand le serveur sonne aussi (notify:auto_taeglich), ne
+    // garder que ce qu'il n'a pas déjà sonné — voir serverErinnerung.js.
+    const neue = ohneServerDoppel(faellig.filter((n) =>
+      buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag), S.todos || [], now, { an: serverAn, listen: glockenListen });
     // BUGS-947 S194-8 — la boucle parcourait `faellig`, donc elle rappelait
     // la porte des cloches pour CHAQUE echeance a chaque chargement ; seul
     // `meldungUnveraendert` cachait les doublons, au prix d'une ecriture pour
@@ -235,12 +238,13 @@ todoRepository.aufgabeErinnerungenSenden = function (arg) {
 
 /** Combien de rappels partiraient VRAIMENT maintenant (registre du jour et
  *  retraits du jour déduits) ? Lecture seule : n'écrit rien, ne sonne rien. */
-todoRepository.aufgabeErinnerungenVorschau = async function ({ now = new Date() } = {}) {
+todoRepository.aufgabeErinnerungenVorschau = async function ({ now = new Date(), serverAn = undefined, glockenListen = null } = {}) {
   const S = { ...LEER, ...(await sGet(KOORD_KEY, null) || {}) };
   const faellig = aufgabenErinnerungen(S.todos || [], now);
   const buch = { ...(await sGet(ERINNERUNG_KEY, null) || {}) };
   const zurueck = { ...(await sGet(ERINNERUNG_ZURUECK_KEY, null) || {}) };
-  const neu = faellig.filter((n) => buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag);
+  const neu = ohneServerDoppel(faellig.filter((n) => buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag),
+    S.todos || [], now, { an: serverAn, listen: glockenListen });   // M13 05.12 : la même règle que l'envoi
   return { faellig: faellig.length, neu: neu.length };
 };
 // REV-TODO 3 (11.11.2026) — « Übernehmen » d'une proposition, sérialisé : au double tap, le second appel relit le magasin APRÈS le premier et rend null (no-op), au lieu d'un second « übernommen ».
