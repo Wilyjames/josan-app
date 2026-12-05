@@ -9,6 +9,9 @@
 //      mêmes droits anon / authenticated / service_role. (201320 repose un instant netz_eskalation_ketten sur le corps de 100050
 //      + la ligne T17 ; 201950, posée ensuite dans la même pose, rend le corps de 201910 + la ligne T17 : l'état final est le même.)
 //  Aucune donnée de personne, aucune donnée de paie.
+//  M40-P8 (05.12), décision D78 : 20261205101300 (int6, posée par M3 juste après 201960, dans la même fenêtre) s'ajoute à la pose
+//  de l'int6 (INT6_NACH). Dans B, 201960 écrase d'abord les corps du lot 2 de M12, puis 101300 pose M12 + T6a : l'état final
+//  doit être celui de A (ordre numérique, où 101300 passe après 100200 / 100910). Ajout seul : INT6 et ses assertions inchangés.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -24,6 +27,9 @@ const INT6 = [
   "20261204201980_netz_verteilung_paie_vorsicht.sql", "20261204201990_netz_schritt_ende_greffe.sql",
 ];
 
+// D78 : posée juste après 201960, dans la même fenêtre (ordre de pose réel)
+const INT6_NACH = ["20261205101300_fuhrpark_signal_regler_nach_lot2.sql"];
+
 const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecdef d, coalesce(p.proconfig::text, '') c,
   has_function_privilege('anon', p.oid, 'execute') a, has_function_privilege('authenticated', p.oid, 'execute') u,
   has_function_privilege('service_role', p.oid, 'execute') s
@@ -32,8 +38,8 @@ const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecde
 let A, B;
 beforeAll(async () => {
   A = await weltAufbauen();
-  B = await weltAufbauen({ ohne: INT6 });
-  for (const f of INT6) await spielen(B, f);
+  B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH] });   // D78 : et sans 101300
+  for (const f of [...INT6, ...INT6_NACH]) await spielen(B, f);
 }, 3_600_000);
 afterAll(async () => { await A?.close(); await B?.close(); });
 

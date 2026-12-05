@@ -13,6 +13,9 @@
 //  material_bestand_ticken (née en 20261204200140, int5). ② suit donc l'ordre RÉEL de pose (int5, 100000, int6) : à rebours,
 //  l'inverse de 100000 se joue entre ceux de l'int6 et ceux de l'int5, et le monde SANS est aussi sans 100000 (ajout seul :
 //  aucune assertion retirée, aucune borne changée). ④ (D77 b) : 200140⁻¹ refuse 55000 tant que le corps n'est pas celui de 200140.
+//  M40-P8 (05.12), décision D78 (M3 11:24Z / 11:40Z) : l'ordre réel s'allonge — le train20 (lot 2 de M12 : 100100…100500,
+//  100900…100920) est posé entre 100000 et l'int6, et 20261205101300 (int6) juste après 201960. À rebours : 101300⁻¹, l'int6,
+//  le train20 (100920 → 100100), 100000⁻¹, puis l'int5. Ajout seul.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -32,8 +35,11 @@ const INT6 = ["20261204200300", "20261204200310", "20261204200320", "20261204200
   "20261204200900", "20261204201000", "20261204201300", "20261204201320", "20261204201950", "20261204201960", "20261204201970",
   "20261204201980", "20261204201990"];
 // D77 (a) : hier POSE = [...INT5, ...INT6] ; les migrations de prod posées entre l'int5 et l'int6 s'y insèrent (ordre de pose réel)
-const PROD_ZWISCHEN = ["20261205100000"];
-const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6];
+const PROD_ZWISCHEN = ["20261205100000",
+  // D78 : le train20 (lot 2 de M12), posé après 100000 et avant l'int6
+  "20261205100100", "20261205100200", "20261205100300", "20261205100400", "20261205100500", "20261205100900", "20261205100910", "20261205100920"];
+const INT6_NACH = ["20261205101300"];   // D78 : posée juste après 201960, dans la même fenêtre
+const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH];
 const TICKEN = "public.material_bestand_ticken(timestamptz)";
 const MD5_200140 = "941feaa8110d330275720c205f29c491";   // corps posé par 20261204200140 (D77 b)
 
@@ -100,8 +106,8 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
     expect(await tickenMd5()).toBe(jetzt);
     await db.exec("begin");
     try {
-      for (const n of [...INT6].reverse()) await db.exec(inv(n));   // l'ordre de pose : l'int6 d'abord (gardes 120)
-      await db.exec(inv("20261205100000"));
+      for (const n of [...INT6, ...INT6_NACH].reverse()) await db.exec(inv(n));   // l'ordre de pose : l'int6 d'abord (gardes 120 ; D78 : 101300⁻¹ en tête)
+      for (const n of [...PROD_ZWISCHEN].reverse()) await db.exec(inv(n));   // D78 : le train20 (100920 → 100100), puis 100000⁻¹
       expect(await tickenMd5()).toBe(MD5_200140);
       await db.exec(inv("20261204200140"));
       expect(await tickenMd5()).toBe(null);
