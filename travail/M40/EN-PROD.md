@@ -6,7 +6,7 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 |---|---|---|---|
 | Train 18 et lots antérieurs | — | **EN PROD** (36f731e830) | — |
 | int5 (G2, T0, T2, T4/T5, T9–T13, T1, 201900/201910, porte V5) | m10/a-integration-5-1204 @86bb83e13b | **EN PROD** (08fbe1140e), 21 clés allumées | — |
-| Garde netz_steuerung_zurueck (lot 29) | m10/netz-zurueck-garde-1205 @4291a90c71 (clé netz:zurueck_garde_1205, base afd5b1e51c) | livré (NZ) ; relecture RC après B | relecture, §5, pose M3 |
+| Garde netz_steuerung_zurueck (lot 29) | m10/netz-zurueck-garde-1205 @4291a90c71 (clé netz:zurueck_garde_1205, base afd5b1e51c) | **en pose chez M3** (verrou 08:04Z) ; ligne en §5 écrite par M40 à 08:13Z ; relecture RC à venir | relecture, §5, pose M3 |
 | Fermeture de netz_steuerung_anwenden (lot 32) | m10/netz-anwenden-zu-1205 @78d84ac5f7 (base afd5b1e51c ; clé zwilling:schritt_steuerung_1204, après T8) | livré (NZ) ; relecture R17 | §5, pose M3 |
 | int6 | m10/a-integration-6-1204 @155f393566 (base 92fc1205c6, 15 clés listées) | merge afd5b1e51c fait localement (506f54d137) ; T15 ⑥ attend la décision de M10 (même cas que 119) | relecture R17, §5, pose |
 | C (Offenbach LN-Versand) | m10/c-integration-1204 @e723c40373 (relu GO) | fusion de 92fc1205c6 en cours (P8) | relecture R17, §5, pose |
