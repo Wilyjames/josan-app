@@ -79,3 +79,9 @@ Avant la fusion du lot 32 (tête 75ff3a2b2e) : zone du lot 121/121 fichiers, 165
 
 ## Clés à allumer après la pose
 Aucune nouvelle. `netz:zurueck_garde_1205` reste AN (décision 138). Précondition à vérifier : `netz:pause_fragt_1204` = an.
+
+## Mise à jour 05.12 ~11:20Z — fusion de train19 (D67)
+- Tête **6edf9df64a** = ac7b30a6bf (RC GO) + fusion de **train19 9e6fed5808** (prod 09:59Z : 20261205100000, régénération lauf4). Un conflit : vertretung NACH, union triée (161). Registres lauf4 repris de train19 sans conflit.
+- (B) recouvrement train19 / 29-bis : le seul fichier NACH ; aucune fonction, table ni clé commune.
+- Bancs refaits après la fusion (734 fichiers) : **Berlin 734/734** ; UTC 730/734 (4 bancs lauf4 réservés à Berlin, voulus). **liens ⑦ vert.** Manifeste 0 écart (UTC, Berlin). Build factice 140 assets, aucune valeur réelle.
+- `rollen-inventar-wache` (hors zone) : rouge hérité de la prod (netzLauf.js:38, netz_cockpit_teil():37-38), sans lien avec le lot.
