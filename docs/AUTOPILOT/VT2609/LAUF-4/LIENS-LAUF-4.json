@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-04T23:58:32.046Z",
+  "erzeugtAm": "2026-12-05T01:04:58.542Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -39006,7 +39006,7 @@
     "orte": [
      {
       "datei": "src/modules/projekte/lnVersand/lnVersandDaten.js",
-      "zeile": 91,
+      "zeile": 95,
       "einheit": "eingangErledigen"
      }
     ]
