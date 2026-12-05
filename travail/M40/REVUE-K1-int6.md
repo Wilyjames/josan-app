@@ -52,3 +52,11 @@ Une fois K1-1 corrigé, je relis seulement le delta : la garde de 201960⁻¹, l
 - Sonde K1-1 : défaut reproduit en UTC et en Berlin (tableau ci-dessus).
 - db-manifest vergleich : **0 écart** (3170 acceptés).
 - Build D70 (les 4 VITE_SUPABASE_* factices) : **140 assets**. grep de dist/ : 0 sous-domaine de projet `*.supabase.co`. Les seules occurrences sont la CSP générique `*.supabase.co` et l'hôte factice. dist/ est ignoré par git, supprimé après le build, jamais commité, et aucune valeur n'a été affichée.
+
+---
+## Addendum K1 (05.12 14:06Z) : la prod a bougé après ma relecture
+**K1-12 (s'ajoute au NON) : 137 A n'est plus tenue.** Le train22 est EN PROD depuis 13:30Z (journal : front **e3873c04c0**, base inchangée). 51df857101 ne le contient pas.
+- La correction de K1-1 doit donc aussi fusionner e3873c04c0, puis refaire les bancs en UTC et en Berlin.
+- Croisement 137 B, que j'ai fait à l'avance (2a6dfe85c4 → e3873c04c0 contre la tête int6) : **aucune migration neuve**. Le train22 ne porte que les fichiers du 29-bis (101100, son inverse, l'inverse de 000520), **identiques à l'octet** à ceux de l'int6. Il n'y a donc aucun objet SQL commun.
+- `git merge-tree` donne 3 conflits, tous des registres ou des listes : LIENS-LAUF-4.json et LIENS-PLAN.json (à régénérer par les générateurs, D61), vertretung-pglite (union D59). ETAT-CIBLE, manifeste et netz-echt-alles fusionnent sans conflit, mais il faudra vérifier qu'ils ne gardent aucun doublon (t12, manifeste).
+- Je relirai la nouvelle tête sur trois points : K1-1, la fusion de e3873c04c0 et les bancs.
