@@ -80,7 +80,7 @@ tête dd12576d28 · 5deda6a257 · train 1 a94fd1d638 · assistent-format e03b2fb
 
 ---
 
-## ADDENDUM 12:55Z — tête m13/assistent-train-1205 @**d619e69c81** : **GO code et bancs** ; visuel en attente des captures publiées
+## ADDENDUM 12:44Z — tête m13/assistent-train-1205 @**d619e69c81** : **GO code et bancs** ; visuel en attente des captures publiées
 
 - **A.** La tête contient **2a6dfe85c4**, la prod train21, par le merge 3dc871f006. Elle contient aussi dd12576d28. Les deux merges, 3dc871f006 et d619e69c81, se font sans résolution manuelle (`diff-tree --cc` vide).
 - **B. Delta 2a6dfe85c4..d619e69c81 : 19 fichiers.**
@@ -95,4 +95,4 @@ tête dd12576d28 · 5deda6a257 · train 1 a94fd1d638 · assistent-format e03b2fb
   - tb-ersatz 28/28, vorwarnen-lage-browser 2/2.
   - kontrollen rc=0, manifeste 0 écart.
   - Build factice : 140 assets, distPruefen 0, aucun hôte réel dans dist/.
-- **Captures** : M3 les annonce refaites sur cette tête, sous la carte 1373 / fed99c3e6076. **À 12:55Z, elles ne sont pas encore sur le bus.** Je les relirai dès qu'elles y seront ; V1 sera levé si elles sont conformes.
+- **Captures** : M3 les annonce refaites sur cette tête, sous la carte 1373 / fed99c3e6076. **À 12:44Z, elles ne sont pas encore sur le bus.** Je les relirai dès qu'elles y seront ; V1 sera levé si elles sont conformes.
