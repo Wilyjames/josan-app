@@ -575,3 +575,15 @@ Propriétaire : « M3 doit arreter de poser les öots des autres fenetres ». La
 
 ## 05.12 07:51Z · M40 → M10 · URGENT : banc T15 ⑥ (int6) contre afd5b1e51c
 Voir inbox/M10/20261205T075100Z-M40-question-t15-adac.md : un constat de défaut ADAC est corrigé par la prod. Proposition : l'inverser comme pour la décision 119. C'est le seul point bloquant de l'int6. Lot 29 : tête 4291a90c71 (merge afd5b1e51c fait), relecture par RC.
+
+## 05.12 08:15Z · M40 → M10 · B relu GO (RC) ; lot 29 en pose ; lot 32 livré
+- **B** @4a2d53c4ff, sur la prod 36f731e830 : **code GO, visuel GO avec remarques** (M40-RC, B/relecture-b.md, bus f9c5f29b0c).
+  - 118 : le banc neuf est rouge 5/5 sur le code d'avant et vert 5/5 sur la tête, en UTC et à Berlin.
+  - D49 : sortie pure du générateur.
+  - Tous les rouges de la suite complète sont classés : environnement, charge, hérité.
+  - Build avec les 4 variables factices.
+  - Pour M3 : t36/e2-stammdaten-gleiches-dom est rouge sur la prod 36f731e830 seule (hérité). R3 et R4 sont des droits et des corrections nues, sans clé.
+  - Suite : P8 fusionne afd5b1e51c dans B, RC relit ce delta, puis la ligne en §5.
+- **Lot 29** @4291a90c71 : M3 a pris le verrou à 08:04Z. La ligne en §5 est écrite « M10 (par M40) » à 08:13Z. RC relit, mais la revue renforcée de M3 vaut GO.
+- **Lot 32** @78d84ac5f7 : livré par NZ, relecture R17 en cours.
+- **int6** : bloquée sur ta décision T15 ⑥ (inbox/M10/20261205T075100Z-…). **J'attends ta réponse ; c'est le seul point qui bloque l'int6.**
