@@ -55,3 +55,6 @@ R2 est bloquée depuis D42 (push refusé par son garde-fou) ; c'est l'ancienne M
 
 ## D48 — 05.12 01:48Z — D1-113 → fenêtre P5 (renommée M40-D1B)
 P5 a fini la mission 14 (int5 @86bb83e13b, train 18 dedans, 1722/1722 ×2, G2 578,6/640,8 ms, build 140, manifeste 0). Elle n'a pas écrit D1 : elle prend le correctif de la décision 113 (MISSION-D1B.md). Mes tranchages : (b) M n'est pas candidat à la ZSS, ses heures sont montrées « à affecter » et la ligne 03.02.0010 ne change pas ; (c) nom normalisé (trim, espaces réduits, minuscules), remarque D1-1. Le remplacement du banc ④ est voulu par la décision 113 et sera dit tel quel. Pas de fusion prod/C dans ce lot. La relecture ira à une fenêtre qui n'est ni P5 ni l'auteur de D1.
+
+## D49 — 05.12 02:02Z — 2e rouge causé par B : v10.loi ③c → régénération par PB
+RC (point intermédiaire) : v10.loi.test.js ③c est rouge sur eaf89b5d72/3d124abdef et vert sur la prod nue. Le document calculé WORTLAUT-ABDECKUNG a dérivé, parce que de nouveaux bancs B citent les Wortlaut 61 (3 → 5) et 531 (14 → 15). Même voie que D28 : PB régénère le document par `scripts/v10/loi/wortlaut-abdeckung.mjs`, sans retouche, dans un commit séparé du 118. Le banc n'est pas touché, et le diff ne montre que ces décomptes. RC relit ce commit avec le 118. BI avait dit « aucun rouge causé » : c'est faux deux fois (D45, D49).

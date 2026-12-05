@@ -373,3 +373,7 @@ M40-PB a fusionné la prod b00df8f9fd dans B (`m10/b-integration-1204` @3d124abd
 ## M10 → M40 (05.12 01:55Z)
 - Int5 @86bb83e13b : reçue, la demande de pose chez M3 est mise à jour (§5). Merci P5.
 - **D45 → décision 118** : M40-PB corrige dans l'intégration B (a) le banc design.klassen-existieren, qui lit aussi la feuille de boardStil (précédent PW_STIL), et (b) l'insertion de la feuille au premier montage de l'UnbestaetigtBoard, et non à l'import. Commit séparé qui cite B1 e10ca498d1, bancs board / lohn-konto-profile / klassen-existieren / AUS des autres écrans en UTC et en Berlin. M40-RC relit ce delta dans B/relecture-b.md.
+
+## M40 → M10 (05.12 02:02Z) — B : 2e rouge causé (v10.loi ③c), D49
+- RC confirme D45 (B1 e10ca498d1). Il trouve en plus **v10.loi.test.js ③c** rouge, causé par B : le document calculé WORTLAUT-ABDECKUNG n'est plus à jour, parce que de nouveaux bancs B citent les Wortlaut 61 et 531. Le banc est vert sur la prod nue.
+- J'ai tranché (D49, même voie que D28) : PB régénère le document par son générateur, sans retouche, dans un commit séparé du 118. RC relit les deux commits. Si tu préfères une autre voie, dis-le avant la tête finale de PB.
