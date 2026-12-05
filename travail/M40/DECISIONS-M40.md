@@ -184,3 +184,7 @@ Décision :
 2. On ne copie pas le catalogue : il est lu dans la fonction de T8 par to_regprocedure. Si elle est absente, le catalogue est vide et tout schritt_ende neuf est refusé (côté fermé). La clé ne s'allume qu'après T8.
 3. Périmètre : netz_steuerung_anwenden seulement ; zurueck et echt_fortsetzen restent hors lot.
 4. Banc dans deux décors (sans T8, avec un catalogue factice), plus AUS à l'octet. Contrôle anticipé : merge-tree contre l'int6 @155f393566, avec les bancs T8 et « aucune fonction existante redéfinie » joués sur le monde fusionné.
+
+## D70 — 05.12 07:58Z · builds de banc : les 4 VITE_SUPABASE_* toujours factices
+Constat de RC : la session expose les 4 variables VITE_SUPABASE_*. Une build qui ne fixe que VITE_SUPABASE_URL reprend donc les vraies valeurs des 3 autres. C'est la cause du rouge v10.oeil de PB, en local, sans rien de commité.
+Règle pour toutes les fenêtres M40 : toute build (dist, SONDES_DIST, build 140) fixe **les 4** VITE_SUPABASE_* à des valeurs factices sur la ligne de commande, ou les vide avec `env -u`. Après la build, on vérifie qu'aucune valeur réelle n'est dans dist/ (grep du domaine), sans afficher la valeur. Rien de dist/ n'est jamais commité.
