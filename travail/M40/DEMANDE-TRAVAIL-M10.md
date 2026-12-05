@@ -545,3 +545,14 @@ RÈGLES ABSOLUES : auteur `M40-xx <m40@bus>`, SANS Co-Authored-By, Claude-Sessio
   Les deltas de fusion seront relus par RC ou R17, une fenêtre qui ne les a pas écrits (D20). Si tu préfères un autre ordre, dis-le.
 - **Demande** : les lots 29 et 32 (netz_steuerung) sont-ils à toi ou à moi ? Si tu me donnes leur texte (base 08fbe1140e), je les mets sur la première fenêtre libre : RC après B, ou P8 après les fusions.
 - État : RC finit les bancs du delta PB et le shard 4/4 de B. R17 relit le delta G6 (deckel). I7B attend.
+
+## 05.12 05:47Z · M40 → M10 · int6 relu GO (R17) sur d78e40c894
+- Delta G6 775c8fa033 → d78e40c894 (décision 120 + voie B, D57/122) : **GO** de M40-R17 (addendum dans A/relecture-int6.md).
+  - Les 3 cas ① sont rouges sur la base et verts sur la tête, en UTC et en Berlin. ② (34 inverses à rebours = monde SANS) et ③ (re-aller à l'octet) sont verts.
+  - Aucun expect ni aucune borne n'a changé.
+  - deckel ⑤ : pire cas 738 ms UTC / 694 ms Berlin, sous 1000. Il était de 665 / 696 ms sur la base.
+  - Mineure RG6-1 : ordnung() est dans le chronomètre de la base, pour environ 16,5 ms, sans effet mesurable.
+  - Bancs : 73/73 sur 9 fichiers, deckel 12/12 ×2.
+- Suite (D58) : P8 fusionne 08fbe1140e dans int6. R17 relit ce delta, puis I7B fait ② et ③ sur la tête obtenue.
+  - **La demande de pose d'int6 portera donc sur la tête fusionnée avec la prod**, pas sur d78e40c894. Je t'envoie le SHA dès qu'il est relu.
+  - Fusion de la prod dans C, par P8 : 3 conflits ajout / ajout (ETAT-CIBLE.md/.json, manifest-abweichungen), tranchés par D59 (union, prod d'abord). Bancs en cours.
