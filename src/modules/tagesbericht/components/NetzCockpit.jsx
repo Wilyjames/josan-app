@@ -28,7 +28,7 @@ import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait de « Durchspielen » (T9 AN seulement)
-import { netzLinienAn, netzIc, ohneEmoji } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:linien_icon_1205 (AUS : l'octet d'hier)
+import { netzLinienAn, netzIc, ohneEmoji } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
@@ -70,7 +70,7 @@ function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } 
 function wasSchreiben(w) { try { window.localStorage.setItem(WAS_SPEICHER, w); } catch { /* sans stockage : rien */ } }
 
 const FARBE = Object.freeze({ ok: "var(--st-ok)", warn: "var(--st-warn)", neutral: "var(--st-neutral)" });
-const S = Object.freeze({
+const S_BASIS = Object.freeze({
   wurzel: { display: "grid", gap: "var(--sp-4)", minWidth: 0 },
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
@@ -79,8 +79,8 @@ const S = Object.freeze({
   unten: { marginTop: "auto" },
   raster: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },   // M9 (05.12) audit : deux graisses par carte (400 / --fw-text), comme les cartes premium (h, satz, zahlWert, leerGross ; r1-r3 : 800/700/900)
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.35 },
+  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
   ic: { fontSize: "1.5rem", lineHeight: 1, flex: "0 0 auto" },
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
@@ -90,10 +90,10 @@ const S = Object.freeze({
   // fait 232 px à 320 px — deux bases de 120 px + l'écart n'y tiennent pas), marge intérieure 12 px (r2 : 110 px, retour à la ligne)
   jaNein: { flex: "1 1 100px", minHeight: "52px", fontSize: "var(--fs-md)", whiteSpace: "nowrap", paddingInline: "12px" },
   zahl: { display: "grid", gap: "2px", justifyItems: "start", minWidth: 0 },
-  zahlWert: { fontSize: "var(--t-display)", fontWeight: "var(--fw-text)", lineHeight: 1.05, color: "var(--tinte)" },   // r2 (P2.3) (r1 : --t-titel)
+  zahlWert: { fontSize: "var(--t-display)", fontWeight: "var(--fw-zahl)", lineHeight: 1.05, color: "var(--tinte)" },   // r2 (P2.3) (r1 : --t-titel)
   // r2 (P2.3) : la ligne grise en double reste pour les lecteurs d'écran, cachée à l'œil
   nurVorlesen: { position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 },
-  leerGross: { margin: 0, padding: "var(--sp-5) var(--sp-4)", textAlign: "center", fontSize: "var(--t-titel)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.2 },   // r2 (P2.5)
+  leerGross: { margin: 0, padding: "var(--sp-5) var(--sp-4)", textAlign: "center", fontSize: "var(--t-titel)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.2 },   // r2 (P2.5)
   chip: { background: "var(--flaeche-hoch)", color: "var(--tinte)", border: "1px solid var(--linie)", textTransform: "none", letterSpacing: 0, alignSelf: "start", justifySelf: "start" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },   // M9 (02.12) : chaque section sur sa surface (contraste mesuré quel que soit le fond de la page)
@@ -102,7 +102,14 @@ const S = Object.freeze({
   balken: { height: "10px", borderRadius: "999px", background: "var(--linie-stark)", overflow: "hidden" },
   balkenVoll: { height: "100%", background: "var(--akzent-tx)" },
 });
-const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1]; return <span className="kf-chip" style={S.chip}>{netzIc(s.ic, netzLinienAn())} {tt(s.text)}</span>; };
+// M9 (05.12) audit Netz, défaut 4 — DEUX graisses par carte (400 / --fw-text), comme les cartes premium de l'intégration 5
+// (r1-r3 : h 800, satz 700, zahlWert --fw-zahl, leerGross 800, leereZeile 700). Style EN LIGNE, donc dans le DOM : posé sous la clé
+// du lot visuel (netzLinien.jsx, netz:audit_bild_1205) ; AUS : S_BASIS, les graisses d'hier, le DOM de la base À L'OCTET (les
+// empreintes md5 des bancs AUS restent ; une feuille CSS ne bat un style en ligne qu'avec !important, sous plafond exact).
+const S_AUDIT = Object.freeze({ ...S_BASIS, h: { ...S_BASIS.h, fontWeight: "var(--fw-text)" }, satz: { ...S_BASIS.satz, fontWeight: "var(--fw-text)" },
+  zahlWert: { ...S_BASIS.zahlWert, fontWeight: "var(--fw-text)" }, leerGross: { ...S_BASIS.leerGross, fontWeight: "var(--fw-text)" } });
+const stil = () => (netzLinienAn() ? S_AUDIT : S_BASIS);
+const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1]; return <span className="kf-chip" style={S_BASIS.chip}>{netzIc(s.ic, netzLinienAn())} {tt(s.text)}</span>; };
 
 /** @param {{ modelle?, funktionen?, laufend?, laufendFehler?, ich?, gesten?, onNeuLaden?, onExperten?, onHinweisWeg?, expertenOffen?,
  *   an?: { netz?, leitung?, steuerung?, echt?, einstufung? }, netzRepo?, leitungRepo?, steuerungRepo?, einstufungRepo?, start?, jetzt? }} props
@@ -110,6 +117,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
   steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null } = {}) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
   const [fehler, setFehler] = useState([]);
@@ -269,7 +277,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   // r2 (P2.5) : une section vide tient sur UNE ligne
   const leereZeile = (ic, titel, n, text, d) => (
     <div style={{ ...S.bereich, padding: "var(--sp-3) var(--sp-4)" }} data-cockpit={d} data-leer="">
-      <p style={{ ...S.text, fontWeight: "var(--fw-text)" }}><span aria-hidden="true">{netzIc(ic, li)}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{li ? ohneEmoji(tt(text)) : tt(text)}</span></p>
+      <p style={{ ...S.text, fontWeight: li ? "var(--fw-text)" : 700 }}><span aria-hidden="true">{netzIc(ic, li)}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{li ? ohneEmoji(tt(text)) : tt(text)}</span></p>
     </div>);
 
   return (
@@ -434,6 +442,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
  *  fondu en bas quand elle défile sur mobile. Classes de la boîte de la maison (modal-bg, modal, frage-box, m-actions). (r1 :
  *  Bestaetigen : ×, « Schließen » et « Verstanden ») */
 function HilfeBlatt({ titel, okLabel, onZu }) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const titelId = `${useId()}-wie`;
   const ok = useRef(null);
   const zuRef = useRef(onZu);
@@ -471,6 +480,7 @@ function HilfeBlatt({ titel, okLabel, onZu }) {
  *  n'est écrit, rien n'est lu de neuf (les modèles, fonctions, dossiers et affectations que l'onglet a déjà). Classes et styles du
  *  Cockpit seulement. Aucun nom de personne : des fonctions. */
 function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, komplett = false, messung = undefined, steuerungRepo = null }) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const basis = useId();
   const voll = komplett === true;   // M10 (04.12) T9 : clé zwilling:was_waere_komplett_1204 (AUS : false, la carte d'hier)
   const [art, setArt] = useState(null);   // ausfall | ereignis | mehr (T9 AN : + kombi)
@@ -591,6 +601,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
 
 /** M9 (03.12) zwilling-messung : la carte compacte des mesures — une phrase, au plus 4 lignes ; illisible : « nicht gelesen ». */
 function MessungKarte({ messung, funktionen }) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const sicht = messungSicht(messung, funktionen);
   return (
     <div style={S.karte} data-cockpit="messung">

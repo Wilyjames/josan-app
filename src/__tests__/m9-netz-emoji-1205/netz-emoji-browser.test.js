@@ -1,6 +1,6 @@
 // ============================================================
 //  M9 · 05.12.2026 — LOT E de l'audit Netz (décision M3) : les emoji d'affichage du Netz deviennent les icônes au trait de
-//  la maison (LinienIcon), sous la clé client netz:linien_icon_1205 (src/modules/tagesbericht/netzLinien.jsx).
+//  la maison (LinienIcon), sous la clé client netz:audit_bild_1205 (src/modules/tagesbericht/netzLinien.jsx).
 //  Même chemin que le banc d'audit (m9-audit-netz-1205) : l'APP RÉELLE (vite, ?dev=dispo, Geschäftsführung), Tagesberichte ·
 //  Team › Abläufe, cartes dépliées (Was wäre complet, Entlastung, Einstellung testen › EskalationKetteTeil), puis la scène
 //  de l'Einsatzleitung (Meine Ablauf-Schritte + Cockpit en lecture). Carte des clés : ./karte.js (prod EXACTE 0801 +
@@ -116,7 +116,7 @@ describe.each(ALLE)("Netz › Abläufe %s", (k) => {
     expect(a.lesen.emoji.length, "le banc ne voit plus les emoji d'hier").toBeGreaterThan(3);
     expect(a.lesen.netzIc).toBe(0);
   });
-  it("après (netz:linien_icon_1205 = an) : aucun emoji visible, des icônes au trait à leur place, le même texte", () => {
+  it("après (netz:audit_bild_1205 = an) : aucun emoji visible, des icônes au trait à leur place, le même texte", () => {
     const a = R[`avant-${k}`]; const n = R[`apres-${k}`];
     expect(n.abbruch || "", n.abbruch).toBe("");
     if (!k.startsWith("el-")) expect(n.geklickt).toEqual([true, true, true]);

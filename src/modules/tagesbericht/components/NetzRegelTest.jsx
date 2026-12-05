@@ -26,7 +26,7 @@ import SignalSchwelleTeil from "./SignalSchwelleTeil.jsx";   // lot S (M10 04.12
 import { zwillingEskalationAn } from "../zwillingEskalation.js";   // lot G2 (M10 04.12)
 import EskalationKetteTeil from "./EskalationKetteTeil.jsx";   // lot G2 (M10 04.12)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (décision 66) : en-tête premium sous G2 AN
-import { netzLinienAn, netzIc } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:linien_icon_1205 (AUS : l'octet d'hier)
+import { netzLinienAn, netzIc } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 
 const ARTEN = Object.freeze([{ id: "frist", text: "Frist eines Schritts" }, { id: "traeger", text: "Träger eines Schritts" },
   { id: "stufe", text: "Stufe des Netzes" }, { id: "eskalation", text: "Eskalation" }]);

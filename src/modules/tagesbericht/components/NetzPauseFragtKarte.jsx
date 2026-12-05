@@ -11,7 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait du design system (hier : l'emoji du texte)
-import { netzLinienAn, netzIc } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:linien_icon_1205 (AUS : l'octet d'hier)
+import { netzLinienAn, netzIc } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 import { istFehler } from "../repository.js";
 import { pauseFragtRepository, pauseSicht, pauseAntwort, PAUSE_FRAGT_TEXT as T } from "../pauseFragt.js";
 

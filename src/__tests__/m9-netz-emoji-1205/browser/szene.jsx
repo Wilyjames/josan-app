@@ -4,7 +4,7 @@
 //  compte le voit (Cockpit pour tous, netz:cockpit_alle_1204). La démo de la maison n'ouvre pas « Mein Tagesbericht » à
 //  l'Einsatzleitung (?dev=dispo : Projektierung et Mein Konto seulement) : les VRAIS composants sont montés ici, dans le
 //  cadre de App (.shell > main.main > .content > .tb-modul[data-design]), feuille RÉELLE, carte des clés de PROD EXACTE
-//  (./karte.js : 0801 + qe_saisie aus + zurueck_garde an ; ?an=1 : + netz:linien_icon_1205 = an), réponses simulées (app-daten.js, fixtures du module), aucun réseau. ?theme=dark|light.
+//  (./karte.js : 0801 + qe_saisie aus + zurueck_garde an ; ?an=1 : + netz:audit_bild_1205 = an), réponses simulées (app-daten.js, fixtures du module), aucun réseau. ?theme=dark|light.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { createRoot } from "react-dom/client";

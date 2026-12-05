@@ -9,7 +9,7 @@
 //   ③ Le repère « ≡ » des titres de section (::before, Abläufe et Aufträge) : --tbd-nacht en sombre est le bleu nuit de la
 //      carte (1,2:1, invisible) → --tx-muted sur --flaeche-hoch, comme les autres repères en sombre.
 //  Le contraste du primaire Tagesbericht (.tb-knopf-prim) : primaerKnopf.js ③ ④.
-//   ④ (05.12, lot E) les icônes au trait qui remplacent les emoji du Netz (netzLinien.jsx, clé netz:linien_icon_1205) : posées
+//   ④ (05.12, lot E) les icônes au trait qui remplacent les emoji du Netz (netzLinien.jsx, clé netz:audit_bild_1205) : posées
 //      sur la ligne du texte, jamais écrasées dans un bouton flexible.
 // ============================================================
 export const REFONTE_TAGESBERICHT_NETZ_CSS = `

@@ -1,5 +1,5 @@
 // ============================================================
-//  M9 · 05.12.2026 — LOT E (emoji → icônes au trait), banc unitaire de la clé client netz:linien_icon_1205 :
+//  M9 · 05.12.2026 — LOT E (emoji → icônes au trait), banc unitaire de la clé client netz:audit_bild_1205 :
 //   ① seul « an » allume (absente, « aus », « AN », carte illisible, sans tagesbericht:netz : AUS) ;
 //   ② AUS : netzIc rend l'emoji TEL QUEL (même enfant React, espace compris) — le Cockpit d'hier à l'octet ;
 //   ③ AN : chaque emoji affiché par le Netz (champ `ic` des textes de netzCockpit.js, littéraux des quatre composants) a son
@@ -27,7 +27,7 @@ afterEach(() => schalterLeserSetzen(null));
 
 describe("① la clé", () => {
   it("seul « an » allume, et seulement avec tagesbericht:netz", () => {
-    expect(NETZ_LINIEN_SCHALTER).toBe("netz:linien_icon_1205");
+    expect(NETZ_LINIEN_SCHALTER).toBe("netz:audit_bild_1205");
     schalterLeserSetzen(() => karte(true)); expect(netzLinienAn()).toBe(true);
     schalterLeserSetzen(() => karte(false)); expect(netzLinienAn()).toBe(false);
     for (const v of ["aus", "AN", "true", "1", ""]) { schalterLeserSetzen(() => ({ ...PROD_HEUTE, [NETZ_LINIEN_SCHALTER]: v })); expect(netzLinienAn(), v).toBe(false); }
@@ -79,8 +79,8 @@ describe("③ AN : chaque emoji affiché a son icône", () => {
 
 describe("④ registres", () => {
   it("ETAT-CIBLE.md (client seul, aucune ligne JSON) et la fiche", () => {
-    expect(lies("docs/schalter/ETAT-CIBLE.md")).toContain("`netz:linien_icon_1205`");
-    expect(lies("docs/schalter/ETAT-CIBLE.json")).not.toContain("netz:linien_icon_1205");
-    expect(lies("docs/schalter/netz-linien-icon-1205.md")).toContain("`netz:linien_icon_1205`");
+    expect(lies("docs/schalter/ETAT-CIBLE.md")).toContain("`netz:audit_bild_1205`");
+    expect(lies("docs/schalter/ETAT-CIBLE.json")).not.toContain("netz:audit_bild_1205");
+    expect(lies("docs/schalter/netz-audit-bild-1205.md")).toContain("`netz:audit_bild_1205`");
   });
 });

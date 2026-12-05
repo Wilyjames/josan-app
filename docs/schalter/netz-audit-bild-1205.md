@@ -1,4 +1,4 @@
-# Schalter `netz:linien_icon_1205` — Linien-Icons statt Emoji im Netz
+# Schalter `netz:audit_bild_1205` — Netz-Audit 05.12: Linien-Icons statt Emoji, zwei Schriftstärken
 
 05.12.2026, M9 (Los `m9/audit-netz-1205`, Lot E des Netz-Audits, Entscheidung M3 05.12). **Nur Client-Schlüssel**, keine
 Migration, daher keine Zeile in `ETAT-CIBLE.json`. Standard AUS (Schlüssel fehlt). Wirkt nur zusammen mit `tagesbericht:netz`.
@@ -12,9 +12,13 @@ Farbe des Status), Karten « Wartet » und « Probleme », Knöpfe (Ja / Nein, D
 Zurücksetzen), Stufen, « Wie funktioniert das? », die Rückfragen (Pausieren, Fortsetzen, Nicht mehr verfolgen).
 Die Texte bleiben dieselben, ohne Emoji (« Alles erledigt », « Nichts hängt. »).
 
+Dazu (Audit-Mangel 4) im Cockpit **zwei Schriftstärken je Karte** (400 / `--fw-text`) statt 800/700/900: Überschriften,
+Sätze, große Zahlen, leere Zeilen. Diese Stärken stehen im Inline-Stil (also im DOM), deshalb hinter dem Schlüssel; die
+übrigen Punkte des Audits (Primärknopf, ≡, Listenwerte, `b`/`strong`) sind reines CSS und gelten ohne Schlüssel.
+
 ## Was es nie tut
 Keine Lesung, kein Schreiben, kein Server. Die Daten (`netzCockpit.js`, Feld `ic`) ändern sich nicht: die Übersetzung
-geschieht beim Zeichnen (`src/modules/tagesbericht/netzLinien.jsx`).
+geschieht beim Zeichnen (`src/modules/tagesbericht/netzLinien.jsx`, Stärken: `S_AUDIT` in `NetzCockpit.jsx`).
 
 ## AUS
 Das Cockpit von gestern, Byte für Byte (dieselben React-Kinder, dasselbe DOM; die md5-Bänke der AUS-Szenen bleiben).
