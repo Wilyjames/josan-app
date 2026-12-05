@@ -1,0 +1,1198 @@
+{
+ "390-light": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "390-dark": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "1280-light": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "1280-dark": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "el-390-light": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ },
+ "el-390-dark": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ },
+ "el-1280-light": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ },
+ "el-1280-dark": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ }
+}

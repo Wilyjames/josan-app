@@ -1,0 +1,2655 @@
+{
+ "390-light": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "3.12 < 4.5"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "390-dark": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 💡 Was ist das hier? »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.3 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🙋 Wartet auf dich (5) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🚧 Probleme (2) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🎛️ Steuern »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « So entscheidet das Netz »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 📏 So läuft es »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Das Netz lernt »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Jemand fällt aus »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Durchspielen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Was wäre, wenn? »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Durchspielen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Entlastung Einsatzleitung »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Simulieren »",
+      "wert": "1.53 < 4.5"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Automatik pausieren – das Ne »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "1280-light": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "3.12 < 4.5"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [
+     {
+      "art": "texte-coupe",
+      "wo": "span.jw-wert « So lange wie die Frist (Stan »",
+      "wert": "233 > 144"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "1280-dark": {
+  "konsole": [],
+  "drole": "chefin",
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "kette": 2,
+  "modulKopf": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 💡 Was ist das hier? »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.3 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🙋 Wartet auf dich (5) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🚧 Probleme (2) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🎛️ Steuern »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « So entscheidet das Netz »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 📏 So läuft es »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Das Netz lernt »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [
+     {
+      "art": "texte-coupe",
+      "wo": "span.jw-wert « So lange wie die Frist (Stan »",
+      "wert": "233 > 144"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Jemand fällt aus »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Durchspielen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Was wäre, wenn? »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Durchspielen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Entlastung Einsatzleitung »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « Simulieren »",
+      "wert": "1.53 < 4.5"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Automatik pausieren – das Ne »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ]
+ },
+ "el-390-light": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Meine Ablauf-Schritte",
+      "wert": "400/600/700",
+      "proben": {
+       "400": [
+        "span.tb-ablauf-name « Baustelle vorbereiten · Schr »",
+        "span.tb-ablauf-name « Fahrzeugwechsel · Schritt 1  »"
+       ],
+       "600": [
+        "button.tb-knopf « Erledigt melden »",
+        "button.tb-knopf « Erledigt melden »"
+       ],
+       "700": [
+        "h3 « Meine Ablauf-Schritte »",
+        "strong.tb-ablauf-titel « Einsatz planen »",
+        "span.tb-ablauf-stand « Frist: 04.12.2026 »"
+       ]
+      }
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "700": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "3.12 < 4.5"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ },
+ "el-390-dark": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Meine Ablauf-Schritte",
+      "wert": "400/600/700",
+      "proben": {
+       "400": [
+        "span.tb-ablauf-name « Baustelle vorbereiten · Schr »",
+        "span.tb-ablauf-name « Fahrzeugwechsel · Schritt 1  »"
+       ],
+       "600": [
+        "button.tb-knopf « Erledigt melden »",
+        "button.tb-knopf « Erledigt melden »"
+       ],
+       "700": [
+        "h3 « Meine Ablauf-Schritte »",
+        "strong.tb-ablauf-titel « Einsatz planen »",
+        "span.tb-ablauf-stand « Frist: 04.12.2026 »"
+       ]
+      }
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "700": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 💡 Was ist das hier? »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.3 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🙋 Wartet auf dich (5) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🚧 Probleme (1) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🎛️ Steuern »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « So entscheidet das Netz »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 📏 So läuft es »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Automatik pausieren – das Ne »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ },
+ "el-1280-light": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Meine Ablauf-Schritte",
+      "wert": "400/600/700",
+      "proben": {
+       "400": [
+        "span.tb-ablauf-name « Baustelle vorbereiten · Schr »",
+        "span.tb-ablauf-name « Fahrzeugwechsel · Schritt 1  »"
+       ],
+       "600": [
+        "button.tb-knopf « Erledigt melden »",
+        "button.tb-knopf « Erledigt melden »"
+       ],
+       "700": [
+        "h3 « Meine Ablauf-Schritte »",
+        "strong.tb-ablauf-titel « Einsatz planen »",
+        "span.tb-ablauf-stand « Frist: 04.12.2026 »"
+       ]
+      }
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "700": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "3.12 < 4.5"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ },
+ "el-1280-dark": {
+  "konsole": [],
+  "meine": [
+   {
+    "karte": "Meine Ablauf-Schritte",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Meine Ablauf-Schritte",
+      "wert": "400/600/700",
+      "proben": {
+       "400": [
+        "span.tb-ablauf-name « Baustelle vorbereiten · Schr »",
+        "span.tb-ablauf-name « Fahrzeugwechsel · Schritt 1  »"
+       ],
+       "600": [
+        "button.tb-knopf « Erledigt melden »",
+        "button.tb-knopf « Erledigt melden »"
+       ],
+       "700": [
+        "h3 « Meine Ablauf-Schritte »",
+        "strong.tb-ablauf-titel « Einsatz planen »",
+        "span.tb-ablauf-stand « Frist: 04.12.2026 »"
+       ]
+      }
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "700": 3
+    }
+   }
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 💡 Was ist das hier? »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.3 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "button.tb-knopf-prim « ✅ Ja, machen »",
+      "wert": "1.53 < 4.5"
+     },
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🙋 Wartet auf dich (5) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf « ✋ Nein »",
+        "span.kf-chip « 🙋 Fragt dich vorher »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "p « „Tankbeleg“ abschließen »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🚧 Probleme (1) »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 🎛️ Steuern »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « So entscheidet das Netz »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "800": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « 📏 So läuft es »",
+      "wert": "1.28 < 3"
+     },
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [
+     {
+      "art": "contraste",
+      "wo": "::before \"≡\" de h3 « Automatik pausieren – das Ne »",
+      "wert": "1.28 < 3"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "cockpit": 1
+ }
+}
