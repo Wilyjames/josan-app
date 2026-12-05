@@ -20,14 +20,18 @@ const datei = (n) => fs.readdirSync(path.join(process.cwd(), "supabase/migration
 const inv = (n) => lies(`supabase/rollback/${datei(n)}_inverse.sql`);
 const mig = (n) => lies(`supabase/migrations/${datei(n)}.sql`);
 
-// ordre de pose (POSE-DEUX-COMPTES-1204.md §5) : l'int5 entière, puis l'int6
+// ordre de pose (POSE-DEUX-COMPTES-1204.md §5) : l'int5 entière, puis l'int6, puis l'int7 (M40-I7B)
 const INT5 = ["20261204100050", "20261204200000", "20261204200010", "20261204200100", "20261204200110", "20261204200120", "20261204200130",
   "20261204200140", "20261204200150", "20261204200200", "20261204200210", "20261204200220", "20261204200230", "20261204200400",
   "20261204201100", "20261204201110", "20261204201900", "20261204201910"];
 const INT6 = ["20261204200300", "20261204200310", "20261204200320", "20261204200500", "20261204200600", "20261204200700", "20261204200800",
   "20261204200900", "20261204201000", "20261204201300", "20261204201320", "20261204201950", "20261204201960", "20261204201970",
   "20261204201980", "20261204201990"];
-const POSE = [...INT5, ...INT6];
+// M40-I7B (05.12, int7-bis, refusion de l'int7 sur l'int6) : l'intégration 7 se pose APRÈS l'int6 (décisions 111, 115). Sans elle dans
+// POSE, le monde « SANS » jouait 202210 sans 200700 (refus) et la chaîne à rebours défaisait l'int6 sous l'int7. Ajout de liste :
+// la pose réelle est int5, int6, int7 ; aucune assertion retirée, aucune borne relevée.
+const INT7 = ["20261204202100", "20261204202110", "20261204202120", "20261204202130", "20261204202140", "20261204202210", "20261204202220"];
+const POSE = [...INT5, ...INT6, ...INT7];
 
 const FAELLE = {
   "20261204100050": { f: "netz_motor_ticken", marken: ["-- lot T17", "-- lot T1-greffe"] },
