@@ -1,5 +1,14 @@
 -- INVERSE de 20261204202030_ln_nummer_geburt_rolle_1204.sql (M10-C5, D-C2-1). JAMAIS JOUÉ D'OFFICE : acte de M3.
 -- Clé ln:nummer_geburt_rolle_1204 à AUS d'abord ; puis rejouer les corps de 20261204000100 (copiés ci-dessous, à l'octet).
+-- M40-P8 (05.12), C-4 de RC (décision de M3 17:34Z), forme D43 (modèle 20261205100700⁻¹) : REFUSE (55000) tant que
+--  read_from["ln:nummer_geburt_rolle_1204"] = "an" — seule clé lue par les lignes que 202030 ajoute à ln_nummer_ziehen / ln_nummer_zuordnen. Éteindre la clé d'abord ; rien n'est touché.
+do $inv$
+begin
+  if coalesce((select c.value ->> 'ln:nummer_geburt_rolle_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'inverse 20261204202030 : la clé ln:nummer_geburt_rolle_1204 est AN — l''éteindre d''abord' using errcode = '55000';
+  end if;
+end
+$inv$;
 create or replace function public.ln_nummer_ziehen(p_projekt_key text, p_jahr integer)
 returns integer
 language plpgsql
