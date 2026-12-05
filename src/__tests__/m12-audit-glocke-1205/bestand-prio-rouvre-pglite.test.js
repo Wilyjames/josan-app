@@ -7,6 +7,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen } from "../droits-fuites/_basis.js";
 
 const J = "2026-12-05T09:47:00.000Z";
+const L2 = "fuhrpark:glocke_lot2_1205";   // la clé neuve du lot 2 (AUS à la pose)
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const setzen = (bestand) => q("insert into public.app_state (key, value) values ('state:material', $1) on conflict (key) do update set value = excluded.value",
@@ -21,6 +22,21 @@ beforeAll(async () => {
     on conflict (key) do update set value = public.app_config.value || '{"material:bestand_niedrig_server_1204": "an"}'::jsonb`);
 }, 600000);
 afterAll(async () => { await db?.close(); });
+
+describe("D5 · clé fuhrpark:glocke_lot2_1205 AUS : hier", () => {
+  it("la priorité monte : la cloche reste LUE ; puis la clé passe AN", async () => {
+    const aus = (b) => q("insert into public.app_state (key, value) values ('state:material', $1) on conflict (key) do update set value = excluded.value",
+      [JSON.stringify({ inventar: [{ id: "a-aus", name: "Test Aus", bestand: b, mindest: 8 }], bewegungen: [], verbrauch: [] })]);
+    await aus(5); await ticken();
+    await q("update public.notifications set gelesen_am = now() where quelle_id = 'material-bestand:a-aus'");
+    await aus(0); await ticken();
+    const z = await q("select prioritaet::text p, gelesen_am from public.notifications where quelle_id = 'material-bestand:a-aus' and zurueckgezogen_am is null");
+    expect(z.length).toBeGreaterThan(0);
+    expect(z.every((x) => x.p === "kritisch" && x.gelesen_am !== null)).toBe(true);
+    await db.exec(`insert into public.app_config (key, value) values ('read_from', '{"${L2}": "an"}'::jsonb)
+      on conflict (key) do update set value = public.app_config.value || '{"${L2}": "an"}'::jsonb`);
+  });
+});
 
 describe("D5 · Mindestbestand : la priorité monte, la cloche se rouvre", () => {
   it("lue à « wichtig » ; autre chiffre, même priorité : reste lue ; Bestand 0 (« kritisch ») : non lue, en tête, à repousser", async () => {

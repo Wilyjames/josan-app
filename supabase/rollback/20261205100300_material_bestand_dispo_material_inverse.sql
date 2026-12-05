@@ -1,4 +1,16 @@
--- INVERSE de 20261205100300 (jamais joué d'office) : material_bestand_ticken telle que 20261205100000 la pose (porteur du jour).
+-- =============================================================================
+-- INVERSE de 20261205100300_material_bestand_dispo_material.sql (M12, lot 2) — JAMAIS JOUÉ D'OFFICE.
+-- Refuse (55000) tant que read_from["fuhrpark:glocke_lot2_1205"] = "an" : éteindre la clé d'abord.
+-- Sinon : rend material_bestand_ticken au corps de 20261205100000 À L'OCTET, droits réémis.
+-- =============================================================================
+do $inv$
+begin
+  if coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'inverse 20261205100300 : la clé fuhrpark:glocke_lot2_1205 est AN — l''éteindre d''abord' using errcode = '55000';
+  end if;
+end
+$inv$;
+-- le corps de 20261205100000, à l'octet
 create or replace function public.material_bestand_ticken(p_jetzt timestamptz default now())
 returns jsonb
 language plpgsql

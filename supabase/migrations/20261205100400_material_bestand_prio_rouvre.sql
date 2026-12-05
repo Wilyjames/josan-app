@@ -1,17 +1,19 @@
 -- =============================================================================
--- 20261205100400 · AUDIT GLOCKE (M12, 05.12.2026) — D5, décision M3 08:47Z : « Mindestbestand » se ROUVRE quand sa priorité monte.
+-- 20261205100400 · AUDIT GLOCKE (M12, lot 2, 05.12.2026) — D5 : la cloche Mindestbestand se rouvre quand sa priorité monte.
 -- =============================================================================
--- CONSTAT : material_bestand_ticken met à jour EN PLACE la cloche qui sonne déjà (priorité, titre, texte, ziel) sans
---  toucher gelesen_am : le passage de « wichtig » (sous le minimum) à « kritisch » (Bestand 0) ne renotifie personne.
--- CE QUE POSE CETTE MIGRATION : material_bestand_ticken redéfinie À L'IDENTIQUE de 20261205100300, sauf la mise à jour en
---  place : quand la nouvelle priorité est PLUS HAUTE (ordre de l'enum : info < wichtig < kritisch), la ligne se rouvre :
---  gelesen_am = null, bestaetigt_am = null, created_at = now() (en tête ; la fenêtre push de 6 h repart), état push remis
---  à zéro (push_gesendet_am, push_ergebnis, push_versuche, push_naechster_versuch, push_beansprucht_bis, push_rest) — les
---  mêmes champs que le retour d'une ligne retirée. Priorité égale ou plus basse : rien d'autre ne change qu'avant.
--- CE QU'ELLE NE FAIT PAS : aucun DELETE ; aucun droit nouveau ; une ligne retirée n'est pas touchée ici (zurueckgezogen_am
---  is null, comme avant) ; _mat_bestand_soll et le job intouchés.
--- DROITS : SECURITY DEFINER, search_path '' ; exécutable par PERSONNE. Rejouable : create or replace.
--- INVERSE : supabase/rollback/20261205100400_material_bestand_prio_rouvre_inverse.sql (la fonction de 20261205100300)
+-- CONSTAT : la mise à jour en place (prio, texte) ne remet pas gelesen_am à zéro : le passage de « wichtig » à
+--  « kritisch, Bestand 0 » ne renotifie pas.
+-- CE QUE POSE CETTE MIGRATION : sous la clé, AVANT la mise à jour de base, la cloche dont la priorité monte redevient non lue, non confirmée, en tête (created_at), push remis à zéro.
+--  Corps de base repris À L'OCTET ; seuls s'AJOUTENT des déclarations et des blocs gardés par
+--  read_from["fuhrpark:glocke_lot2_1205"] = "an" (clé NEUVE, AUS à la pose).
+-- CLÉ AUS (état livré) : la fonction d'hier, résultat compris, à l'octet (bancs M10 d'origine, inchangés).
+-- CE QU'ELLE NE FAIT PAS : aucun DELETE (un retrait passe par zurueckgezogen_am) ; aucun droit nouveau ; aucune donnée de
+--  paie ; aucun objet de 20261205100700 ni de 20261205100800 ; jobs pg_cron intouchés.
+-- ORDRE : APRÈS 20261205100300, dont elle reprend le corps.
+-- DROITS : réémis à l'identique (SECURITY DEFINER, search_path '', exécutables par PERSONNE). Rejouable.
+-- CORPS DE BASE ATTENDUS (md5(prosrc)) : material_bestand_ticken 937b28196a04f5e802b4d5856d7d68f3 (20261205100300).
+-- CORPS POSÉS : material_bestand_ticken 570f3d413299e01c19b065b10606668f.
+-- INVERSE : supabase/rollback/20261205100400_material_bestand_prio_rouvre_inverse.sql (refuse 55000 sous la clé AN).
 -- Banc : src/__tests__/m12-audit-glocke-1205/bestand-prio-rouvre-pglite.test.js
 -- =============================================================================
 
@@ -44,6 +46,7 @@ declare
   v_offen   jsonb;
   v_sollj   jsonb;
   v_emp     uuid[];
+  v_l2      boolean := coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false);   -- M12 lot 2 (clé fuhrpark:glocke_lot2_1205)
 begin
   if not coalesce((select c.value ->> 'material:bestand_niedrig_server_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     return jsonb_build_object('lauf', 'aus');
@@ -66,9 +69,17 @@ begin
   end if;
   v_1064 := coalesce((select c.value ->> 'glocke:keine_auferstehung_1064' = 'an' from public.app_config c where c.key = 'read_from'), false);
 
-  -- D4 (audit M12 05.12, décision M3) : TOUS les profils Material, comme le navigateur (MaterialWaechter, geste) le faisait —
-  -- plus le seul porteur du jour de material_logistik (v_tr reste nul : la réponse dit « dispo:material »)
-  v_an := 'dispo:material';
+  -- le porteur du jour de material_logistik (sans porteur : dispo:material)
+  begin
+    if to_regprocedure('public.netz_motor_traeger(text, date)') is not null then
+      v_tr := nullif(public.netz_motor_traeger('material_logistik', (p_jetzt at time zone 'Europe/Berlin')::date) ->> 'traeger', '')::uuid;
+    end if;
+  exception when others then v_tr := null;
+  end;
+  v_an := case when v_tr is null then 'dispo:material' else 'konto:' || v_tr::text end;
+  if v_l2 then   -- M12 lot 2 · D4 (20261205100300) : TOUS les profils Material (dispo:material), comme le navigateur et le geste le faisaient
+    v_tr := null; v_an := 'dispo:material';
+  end if;
 
   -- UNE lecture de ce qui sonne déjà (cloche non retirée de cette famille, tout type, tout destinataire) et UNE
   -- résolution des destinataires : le passage reste sous la seconde à volume
@@ -83,17 +94,16 @@ begin
     v_soll := v_soll || r.o_quelle;
     -- déjà sonné (navigateur, geste ou tick ; tout destinataire) : le chiffre suit en place, aucune seconde cloche
     if v_offen ? r.o_quelle then
-      -- D5 (audit M12 05.12, décision M3) : la priorité MONTE (wichtig → kritisch, Bestand 0) : la cloche se ROUVRE — non lue,
-      -- non confirmée, en tête (created_at), et repoussée (état push remis à zéro), comme un retour. Sinon : le chiffre suit en place.
+      if v_l2 then   -- M12 lot 2 · D5 (20261205100400) : la priorité MONTE (wichtig → kritisch) : la cloche se ROUVRE — non lue, non
+        --  confirmée, en tête (created_at), push remis à zéro, comme un retour. Le chiffre suit ensuite en place (update de base).
+        update public.notifications n
+           set created_at = now(), gelesen_am = null, bestaetigt_am = null, push_gesendet_am = null, push_ergebnis = null,
+               push_versuche = 0, push_naechster_versuch = null, push_beansprucht_bis = null, push_rest = null
+         where n.quelle_id = r.o_quelle and n.typ = 'material_bestand_niedrig' and n.zurueckgezogen_am is null
+           and r.o_prio::public.notification_prioritaet > n.prioritaet;
+      end if;
       update public.notifications n
-         set prioritaet = r.o_prio::public.notification_prioritaet, titel = r.o_titel, text = r.o_text, ziel = r.o_ziel,
-             (created_at, gelesen_am, bestaetigt_am, push_gesendet_am, push_ergebnis, push_versuche, push_naechster_versuch, push_beansprucht_bis, push_rest)
-               = (select case when s.steigt then now() else n.created_at end, case when s.steigt then null else n.gelesen_am end,
-                         case when s.steigt then null else n.bestaetigt_am end, case when s.steigt then null else n.push_gesendet_am end,
-                         case when s.steigt then null else n.push_ergebnis end, case when s.steigt then 0 else n.push_versuche end,
-                         case when s.steigt then null else n.push_naechster_versuch end, case when s.steigt then null else n.push_beansprucht_bis end,
-                         case when s.steigt then null else n.push_rest end
-                    from (select r.o_prio::public.notification_prioritaet > n.prioritaet steigt) s)
+         set prioritaet = r.o_prio::public.notification_prioritaet, titel = r.o_titel, text = r.o_text, ziel = r.o_ziel
        where n.quelle_id = r.o_quelle and n.typ = 'material_bestand_niedrig' and n.zurueckgezogen_am is null
          and (n.prioritaet::text, n.titel, n.text, n.ziel) is distinct from (r.o_prio, r.o_titel, r.o_text, r.o_ziel);
       v_schon := v_schon + 1; continue;

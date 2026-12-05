@@ -1,4 +1,16 @@
--- INVERSE de 20261205100400 (jamais joué d'office) : material_bestand_ticken telle que 20261205100300 la pose.
+-- =============================================================================
+-- INVERSE de 20261205100400_material_bestand_prio_rouvre.sql (M12, lot 2) — JAMAIS JOUÉ D'OFFICE.
+-- Refuse (55000) tant que read_from["fuhrpark:glocke_lot2_1205"] = "an" : éteindre la clé d'abord.
+-- Sinon : rend material_bestand_ticken au corps de 20261205100300 À L'OCTET, droits réémis.
+-- =============================================================================
+do $inv$
+begin
+  if coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'inverse 20261205100400 : la clé fuhrpark:glocke_lot2_1205 est AN — l''éteindre d''abord' using errcode = '55000';
+  end if;
+end
+$inv$;
+-- le corps de 20261205100300, à l'octet
 create or replace function public.material_bestand_ticken(p_jetzt timestamptz default now())
 returns jsonb
 language plpgsql
@@ -28,6 +40,7 @@ declare
   v_offen   jsonb;
   v_sollj   jsonb;
   v_emp     uuid[];
+  v_l2      boolean := coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false);   -- M12 lot 2 (clé fuhrpark:glocke_lot2_1205)
 begin
   if not coalesce((select c.value ->> 'material:bestand_niedrig_server_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     return jsonb_build_object('lauf', 'aus');
@@ -50,9 +63,17 @@ begin
   end if;
   v_1064 := coalesce((select c.value ->> 'glocke:keine_auferstehung_1064' = 'an' from public.app_config c where c.key = 'read_from'), false);
 
-  -- D4 (audit M12 05.12, décision M3) : TOUS les profils Material, comme le navigateur (MaterialWaechter, geste) le faisait —
-  -- plus le seul porteur du jour de material_logistik (v_tr reste nul : la réponse dit « dispo:material »)
-  v_an := 'dispo:material';
+  -- le porteur du jour de material_logistik (sans porteur : dispo:material)
+  begin
+    if to_regprocedure('public.netz_motor_traeger(text, date)') is not null then
+      v_tr := nullif(public.netz_motor_traeger('material_logistik', (p_jetzt at time zone 'Europe/Berlin')::date) ->> 'traeger', '')::uuid;
+    end if;
+  exception when others then v_tr := null;
+  end;
+  v_an := case when v_tr is null then 'dispo:material' else 'konto:' || v_tr::text end;
+  if v_l2 then   -- M12 lot 2 · D4 (20261205100300) : TOUS les profils Material (dispo:material), comme le navigateur et le geste le faisaient
+    v_tr := null; v_an := 'dispo:material';
+  end if;
 
   -- UNE lecture de ce qui sonne déjà (cloche non retirée de cette famille, tout type, tout destinataire) et UNE
   -- résolution des destinataires : le passage reste sous la seconde à volume

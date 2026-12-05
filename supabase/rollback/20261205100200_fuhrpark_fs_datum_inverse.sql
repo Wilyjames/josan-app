@@ -1,4 +1,16 @@
--- INVERSE de 20261205100200 (jamais joué d'office) : _fz_fs_soll (20261130160100) et _fz_fs60_soll (20261204200110) telles qu'elles étaient.
+-- =============================================================================
+-- INVERSE de 20261205100200_fuhrpark_fs_datum.sql (M12, lot 2) — JAMAIS JOUÉ D'OFFICE.
+-- Refuse (55000) tant que read_from["fuhrpark:glocke_lot2_1205"] = "an" : éteindre la clé d'abord.
+-- Sinon : rend _fz_fs_soll (20261130160100) et _fz_fs60_soll (20261204200110) À L'OCTET, droits réémis.
+-- =============================================================================
+do $inv$
+begin
+  if coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'inverse 20261205100200 : la clé fuhrpark:glocke_lot2_1205 est AN — l''éteindre d''abord' using errcode = '55000';
+  end if;
+end
+$inv$;
+-- le corps de 20261130160100, à l'octet
 create or replace function public._fz_fs_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamptz default now())
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb)
 language plpgsql
@@ -59,6 +71,7 @@ begin
 end $$;
 revoke execute on function public._fz_fs_soll(jsonb, jsonb, timestamptz) from public, anon, authenticated, service_role;
 
+-- le corps de 20261204200110, à l'octet
 create or replace function public._fz_fs60_soll(p_fp jsonb, p_v jsonb, p_jetzt timestamptz default now())
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb)
 language plpgsql

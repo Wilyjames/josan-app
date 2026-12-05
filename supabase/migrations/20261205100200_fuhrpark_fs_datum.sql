@@ -1,16 +1,21 @@
 -- =============================================================================
--- 20261205100200 · AUDIT GLOCKE (M12, 05.12.2026) — D3, décision M3 08:47Z : la date du permis en JJ.MM.AAAA.
+-- 20261205100200 · AUDIT GLOCKE (M12, lot 2, 05.12.2026) — D3 : la date du permis en JJ.MM.AAAA, SOUS CLÉ.
 -- =============================================================================
--- CONSTAT : les cloches « Führerschein läuft ab / ist ABGELAUFEN » disaient la date en ISO (« … ab (2027-01-15) »), au
+-- CONSTAT : les cloches « Führerschein läuft ab / ist ABGELAUFEN » disent la date en ISO (« … ab (2027-01-15) »), au
 --  serveur (_fz_fs_soll 20261130160100 : 30 / 7 / abgelaufen ; _fz_fs60_soll 20261204200110 : 60) comme au navigateur
 --  (fuhrpark/fuehrerscheinWaechter.js). Le TÜV, l'ADAC et la Miete disent déjà JJ.MM.AAAA.
--- CE QUE POSE CETTE MIGRATION : les deux règles redéfinies À L'IDENTIQUE, sauf la date du texte : to_char(…, 'DD.MM.YYYY')
---  — ENSEMBLE avec le navigateur (berlinDatum, même commit). Ids (fz-fs:<ma>:<gueltigBis brut>:<palier>), titres,
---  priorités, destinataires, ziel : inchangés.
--- EFFET VOULU (accepté par M3) : sous n°1064, une cloche retirée dont le texte change revient UNE fois (contenu changé).
--- CE QU'ELLE NE FAIT PAS : aucun DELETE ; aucun droit nouveau ; ticks et jobs intouchés.
--- DROITS : SECURITY DEFINER, search_path '' ; exécutables par PERSONNE. Rejouable : create or replace.
--- INVERSE : supabase/rollback/20261205100200_fuhrpark_fs_datum_inverse.sql
+-- CE QUE POSE CETTE MIGRATION : les deux règles reprises À L'OCTET ; s'AJOUTENT une déclaration (v_l2 = la clé) et, après
+--  le calcul de v_wann, le bloc D3 : sous read_from["fuhrpark:glocke_lot2_1205"] = "an", « (AAAA-MM-JJ) » devient
+--  « (JJ.MM.AAAA) ». Le navigateur suit sous la MÊME clé (glockeLot2.js#fsDatum). Ids, titres, priorités, destinataires,
+--  ziel : inchangés.
+-- CLÉ AUS (état livré) : les textes d'hier, à l'octet (bancs L6 et M10 T4a d'origine, inchangés).
+-- EFFET SOUS LA CLÉ : sous n°1064, une cloche retirée dont le texte change revient UNE fois (contenu changé).
+-- CE QU'ELLE NE FAIT PAS : aucun DELETE ; aucun droit nouveau ; aucune donnée de paie ; aucun objet de 100700/100800.
+-- DROITS : réémis à l'identique (SECURITY DEFINER, search_path '', exécutables par PERSONNE). Rejouable.
+-- CORPS DE BASE ATTENDUS (md5(prosrc)) : _fz_fs_soll c079743c2fe386f0364761458f5f8e77 (20261130160100) ;
+--  _fz_fs60_soll b32491de9689280277f8a72f52610440 (20261204200110).
+-- CORPS POSÉS : _fz_fs_soll 763d7d9b80867c79edf2e04cbe681e0c ; _fz_fs60_soll 3d3307141e0f334e3c5b9d8bb32ff427.
+-- INVERSE : supabase/rollback/20261205100200_fuhrpark_fs_datum_inverse.sql (refuse 55000 sous la clé AN).
 -- Banc : src/__tests__/m12-audit-glocke-1205/fs-datum-pglite.test.js
 -- =============================================================================
 
@@ -33,6 +38,7 @@ declare
   v_name   text;
   v_prio   text;
   v_titel  text;
+  v_l2     boolean := coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false);   -- M12 lot 2 · D3
 begin
   for k in select * from public._fz_fs_karte(p_fp, p_v) loop
     continue when k.gueltig_bis is null or k.gueltig_bis !~ '^\d{4}-\d{2}-\d{2}$';
@@ -43,10 +49,12 @@ begin
     v_stufe := case when v_ab or v_tage <= 7 then 7 when v_tage <= 30 then 30 end;
     continue when v_stufe is null;   -- 31 jours et plus : le palier 60 reste au navigateur
     v_key := 'fz-fs:' || k.ma_id || ':' || k.gueltig_bis || ':' || case when v_ab then 'abgelaufen' else v_stufe::text end;
-    -- D3 (audit M12 05.12, M3) : la date en JJ.MM.AAAA, comme le navigateur (fuehrerscheinWaechter.js, berlinDatum)
-    v_wann := case when v_ab then 'ist ABGELAUFEN (' || to_char(v_bis, 'DD.MM.YYYY') || ')'
-                   when v_stufe = 7 then 'läuft in weniger als 1 Woche ab (' || to_char(v_bis, 'DD.MM.YYYY') || ')'
-                   else 'läuft in weniger als 1 Monat ab (' || to_char(v_bis, 'DD.MM.YYYY') || ')' end;
+    v_wann := case when v_ab then 'ist ABGELAUFEN (' || k.gueltig_bis || ')'
+                   when v_stufe = 7 then 'läuft in weniger als 1 Woche ab (' || k.gueltig_bis || ')'
+                   else 'läuft in weniger als 1 Monat ab (' || k.gueltig_bis || ')' end;
+    if v_l2 then   -- M12 lot 2 · D3 (20261205100200, clé fuhrpark:glocke_lot2_1205) : la date en JJ.MM.AAAA, comme le navigateur (glockeLot2.js#fsDatum)
+      v_wann := replace(v_wann, '(' || k.gueltig_bis || ')', '(' || to_char(v_bis, 'DD.MM.YYYY') || ')');
+    end if;
     v_prio := case when v_ab or v_stufe <= 7 then 'kritisch' else 'wichtig' end;
     v_titel := case when v_ab then 'Führerschein ist ABGELAUFEN' else 'Führerschein läuft ab' end;
     -- namenAusFuhrpark : zuordnungen, puis fahrzeugAnfragen, puis protokolle ; le premier nom gagne
@@ -90,6 +98,7 @@ declare
   v_key    text;
   v_wann   text;
   v_name   text;
+  v_l2     boolean := coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false);   -- M12 lot 2 · D3
 begin
   for k in select * from public._fz_fs_karte(p_fp, p_v) loop
     continue when k.gueltig_bis is null or k.gueltig_bis !~ '^\d{4}-\d{2}-\d{2}$';
@@ -98,7 +107,10 @@ begin
     v_tage := v_bis - v_heute;
     continue when v_tage < 31 or v_tage > 60;   -- le palier 60 SEUL (30, 7, abgelaufen : 20261130160100)
     v_key := 'fz-fs:' || k.ma_id || ':' || k.gueltig_bis || ':60';
-    v_wann := 'läuft in weniger als 2 Monaten ab (' || to_char(v_bis, 'DD.MM.YYYY') || ')';   -- D3 (audit M12 05.12, M3) : JJ.MM.AAAA
+    v_wann := 'läuft in weniger als 2 Monaten ab (' || k.gueltig_bis || ')';
+    if v_l2 then   -- M12 lot 2 · D3 (20261205100200, clé fuhrpark:glocke_lot2_1205) : la date en JJ.MM.AAAA, comme le navigateur (glockeLot2.js#fsDatum)
+      v_wann := replace(v_wann, '(' || k.gueltig_bis || ')', '(' || to_char(v_bis, 'DD.MM.YYYY') || ')');
+    end if;
     select n.nm into v_name
       from (select z0.l, z.i,
                    coalesce(nullif(case when jsonb_typeof(x -> 'mitarbeiterId') in ('string', 'number') then x ->> 'mitarbeiterId' end, ''),

@@ -38,7 +38,7 @@ export const PROJEKT_DETAIL_CSS = `
 .pj-check{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer;font-size:var(--fs-md);font-weight:var(--fw-text);color:var(--tx-body)}
 .pj-check>input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:${C.prim}}
 .pj-check:has(input:disabled){cursor:default;opacity:.75}
-/* Audit M12 05.12 (D6 de M11) : le LN-Modus VERROUILLÉ (sans sonder.vollzugriff) se lisait comme un champ à remplir. Aspect lecture seule
+/* Audit M12 05.12 (D6 de M11) : le choix du mode LN, VERROUILLÉ (sans sonder.vollzugriff), se lisait comme un champ à remplir. Aspect lecture seule
    de M11 (projektFormat.js) : fond du grund, encre atténuée, bord en tirets. Portée stricte : le seul déclencheur verrouillé de .pj-ln-form. */
 .shell .rf-qm-projekte .pj-ln-form .pj-ln-feld>.jw>.jw-knopf:disabled,[data-theme=dark] .shell .rf-qm-projekte .pj-ln-form .pj-ln-feld>.jw>.jw-knopf:disabled{background:var(--grund);color:var(--tx-muted);border-style:dashed;cursor:not-allowed}
 

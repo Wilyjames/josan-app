@@ -1,19 +1,18 @@
 -- =============================================================================
--- 20261205100500 · AUDIT GLOCKE (M12, 05.12.2026) — D6, décision M3 08:47Z : « Mindestbestand » se tait la nuit, sans rien perdre.
+-- 20261205100500 · AUDIT GLOCKE (M12, lot 2, 05.12.2026) — D6 : la nuit (20:00–06:00 Berlin), la cloche Mindestbestand attend 06:00.
 -- =============================================================================
--- CONSTAT : le job material-bestand passe chaque heure ('47 * * * *'), jour et nuit ; une cloche (et son push) pouvait
---  partir à 03:47.
--- CE QUE POSE CETTE MIGRATION : material_bestand_ticken redéfinie À L'IDENTIQUE de 20261205100400, plus : entre 20:00 et
---  06:00 heure de Berlin (été comme hiver), une cloche qui NAÎT, REVIENT (ligne retirée, contenu changé) ou se ROUVRE
---  (priorité qui monte, D5) porte sichtbar_ab = 06:00 Berlin suivant. La colonne existe (20261106140000) : la cloche du
---  navigateur la masque avant l'heure (notifications/logic.js), push_faellige_beanspruchen / push_uhr_ticken ne poussent
---  pas avant, et la fenêtre de 6 h compte depuis sichtbar_ab : AUCUNE cloche perdue, elle apparaît et part à 06:00.
---  Le jour : sichtbar_ab = null (immédiat), comme avant. Le passage de nuit fait le reste comme avant (chiffre en place,
---  sortie) : une cloche déjà visible ne disparaît pas.
--- CE QU'ELLE NE FAIT PAS : aucun DELETE ; aucun droit nouveau ; le job garde son horaire ; _mat_bestand_soll intouchée ;
---  le déclencheur notifications_sichtbar_ab_aus_daten n'est pas sollicité (daten reste nul : la colonne est posée).
--- DROITS : SECURITY DEFINER, search_path '' ; exécutable par PERSONNE. Rejouable : create or replace.
--- INVERSE : supabase/rollback/20261205100500_material_bestand_nachtruhe_inverse.sql (la fonction de 20261205100400)
+-- CONSTAT : cron horaire « 47 * * * », sans plage : cloches et pushs peuvent partir la nuit.
+-- CE QUE POSE CETTE MIGRATION : sous la clé, v_ab = 06:00 Berlin suivant la nuit (nul le jour) ; la ligne née, revenue (après l'insert) ou rouverte (D5) porte sichtbar_ab = v_ab.
+--  Corps de base repris À L'OCTET ; seuls s'AJOUTENT des déclarations et des blocs gardés par
+--  read_from["fuhrpark:glocke_lot2_1205"] = "an" (clé NEUVE, AUS à la pose).
+-- CLÉ AUS (état livré) : la fonction d'hier, résultat compris, à l'octet (bancs M10 d'origine, inchangés).
+-- CE QU'ELLE NE FAIT PAS : aucun DELETE (un retrait passe par zurueckgezogen_am) ; aucun droit nouveau ; aucune donnée de
+--  paie ; aucun objet de 20261205100700 ni de 20261205100800 ; jobs pg_cron intouchés.
+-- ORDRE : APRÈS 20261205100400, dont elle reprend le corps.
+-- DROITS : réémis à l'identique (SECURITY DEFINER, search_path '', exécutables par PERSONNE). Rejouable.
+-- CORPS DE BASE ATTENDUS (md5(prosrc)) : material_bestand_ticken 570f3d413299e01c19b065b10606668f (20261205100400).
+-- CORPS POSÉS : material_bestand_ticken 58b1148450550d1ae145194fe4582606.
+-- INVERSE : supabase/rollback/20261205100500_material_bestand_nachtruhe_inverse.sql (refuse 55000 sous la clé AN).
 -- Banc : src/__tests__/m12-audit-glocke-1205/bestand-nachtruhe-pglite.test.js
 -- =============================================================================
 
@@ -46,7 +45,8 @@ declare
   v_offen   jsonb;
   v_sollj   jsonb;
   v_emp     uuid[];
-  v_ab      timestamptz;
+  v_l2      boolean := coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false);   -- M12 lot 2 (clé fuhrpark:glocke_lot2_1205)
+  v_ab      timestamptz;   -- M12 lot 2 · D6
 begin
   if not coalesce((select c.value ->> 'material:bestand_niedrig_server_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     return jsonb_build_object('lauf', 'aus');
@@ -69,15 +69,24 @@ begin
   end if;
   v_1064 := coalesce((select c.value ->> 'glocke:keine_auferstehung_1064' = 'an' from public.app_config c where c.key = 'read_from'), false);
 
-  -- D4 (audit M12 05.12, décision M3) : TOUS les profils Material, comme le navigateur (MaterialWaechter, geste) le faisait —
-  -- plus le seul porteur du jour de material_logistik (v_tr reste nul : la réponse dit « dispo:material »)
-  v_an := 'dispo:material';
-  -- D6 (audit M12 05.12, décision M3) : la NUIT (20:00–06:00, heure de Berlin) aucune cloche ne s'affiche et aucun push ne part :
-  -- ce qui naît ou se rouvre la nuit porte sichtbar_ab = 06:00 Berlin suivant (la cloche l'ignore avant, push_* aussi). Rien n'est perdu.
-  v_ab := case when extract(hour from (p_jetzt at time zone 'Europe/Berlin')) >= 20
-               then (((p_jetzt at time zone 'Europe/Berlin')::date + 1) + time '06:00') at time zone 'Europe/Berlin'
-               when extract(hour from (p_jetzt at time zone 'Europe/Berlin')) < 6
-               then ((p_jetzt at time zone 'Europe/Berlin')::date + time '06:00') at time zone 'Europe/Berlin' end;
+  -- le porteur du jour de material_logistik (sans porteur : dispo:material)
+  begin
+    if to_regprocedure('public.netz_motor_traeger(text, date)') is not null then
+      v_tr := nullif(public.netz_motor_traeger('material_logistik', (p_jetzt at time zone 'Europe/Berlin')::date) ->> 'traeger', '')::uuid;
+    end if;
+  exception when others then v_tr := null;
+  end;
+  v_an := case when v_tr is null then 'dispo:material' else 'konto:' || v_tr::text end;
+  if v_l2 then   -- M12 lot 2 · D4 (20261205100300) : TOUS les profils Material (dispo:material), comme le navigateur et le geste le faisaient
+    v_tr := null; v_an := 'dispo:material';
+  end if;
+  if v_l2 then   -- M12 lot 2 · D6 (20261205100500) : la NUIT (20:00–06:00 Berlin), ce qui naît, revient ou se rouvre porte
+    --  sichtbar_ab = 06:00 Berlin suivant (ni cloche ni push avant ; rien n'est perdu)
+    v_ab := case when extract(hour from (p_jetzt at time zone 'Europe/Berlin')) >= 20
+                 then (((p_jetzt at time zone 'Europe/Berlin')::date + 1) + time '06:00') at time zone 'Europe/Berlin'
+                 when extract(hour from (p_jetzt at time zone 'Europe/Berlin')) < 6
+                 then ((p_jetzt at time zone 'Europe/Berlin')::date + time '06:00') at time zone 'Europe/Berlin' end;
+  end if;
 
   -- UNE lecture de ce qui sonne déjà (cloche non retirée de cette famille, tout type, tout destinataire) et UNE
   -- résolution des destinataires : le passage reste sous la seconde à volume
@@ -92,17 +101,21 @@ begin
     v_soll := v_soll || r.o_quelle;
     -- déjà sonné (navigateur, geste ou tick ; tout destinataire) : le chiffre suit en place, aucune seconde cloche
     if v_offen ? r.o_quelle then
-      -- D5 (audit M12 05.12, décision M3) : la priorité MONTE (wichtig → kritisch, Bestand 0) : la cloche se ROUVRE — non lue,
-      -- non confirmée, en tête (created_at), et repoussée (état push remis à zéro), comme un retour. Sinon : le chiffre suit en place.
+      if v_l2 then   -- M12 lot 2 · D5 (20261205100400) : la priorité MONTE (wichtig → kritisch) : la cloche se ROUVRE — non lue, non
+        --  confirmée, en tête (created_at), push remis à zéro, comme un retour. Le chiffre suit ensuite en place (update de base).
+        update public.notifications n
+           set created_at = now(), gelesen_am = null, bestaetigt_am = null, push_gesendet_am = null, push_ergebnis = null,
+               push_versuche = 0, push_naechster_versuch = null, push_beansprucht_bis = null, push_rest = null
+         where n.quelle_id = r.o_quelle and n.typ = 'material_bestand_niedrig' and n.zurueckgezogen_am is null
+           and r.o_prio::public.notification_prioritaet > n.prioritaet;
+      end if;
+      if v_l2 then   -- M12 lot 2 · D6 : la cloche qui se rouvre (D5) prend l'heure de la nuit (nul le jour)
+        update public.notifications n set sichtbar_ab = v_ab
+         where n.quelle_id = r.o_quelle and n.typ = 'material_bestand_niedrig' and n.zurueckgezogen_am is null
+           and r.o_prio::public.notification_prioritaet > n.prioritaet;
+      end if;
       update public.notifications n
-         set prioritaet = r.o_prio::public.notification_prioritaet, titel = r.o_titel, text = r.o_text, ziel = r.o_ziel,
-             (sichtbar_ab, created_at, gelesen_am, bestaetigt_am, push_gesendet_am, push_ergebnis, push_versuche, push_naechster_versuch, push_beansprucht_bis, push_rest)
-               = (select case when s.steigt then v_ab else n.sichtbar_ab end, case when s.steigt then now() else n.created_at end, case when s.steigt then null else n.gelesen_am end,
-                         case when s.steigt then null else n.bestaetigt_am end, case when s.steigt then null else n.push_gesendet_am end,
-                         case when s.steigt then null else n.push_ergebnis end, case when s.steigt then 0 else n.push_versuche end,
-                         case when s.steigt then null else n.push_naechster_versuch end, case when s.steigt then null else n.push_beansprucht_bis end,
-                         case when s.steigt then null else n.push_rest end
-                    from (select r.o_prio::public.notification_prioritaet > n.prioritaet steigt) s)
+         set prioritaet = r.o_prio::public.notification_prioritaet, titel = r.o_titel, text = r.o_text, ziel = r.o_ziel
        where n.quelle_id = r.o_quelle and n.typ = 'material_bestand_niedrig' and n.zurueckgezogen_am is null
          and (n.prioritaet::text, n.titel, n.text, n.ziel) is distinct from (r.o_prio, r.o_titel, r.o_text, r.o_ziel);
       v_schon := v_schon + 1; continue;
@@ -114,13 +127,13 @@ begin
       if v_gesetzt >= v_max then v_kappe := v_kappe + 1; continue; end if;
       v_id := null;
       insert into public.notifications as n
-        (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id, sichtbar_ab)
-      values (e, v_an, 'material_bestand_niedrig', r.o_prio::public.notification_prioritaet, r.o_titel, r.o_text, r.o_ziel, r.o_quelle, null, v_ab)
+        (empfaenger_id, an, typ, prioritaet, titel, text, ziel, quelle_id, absender_id)
+      values (e, v_an, 'material_bestand_niedrig', r.o_prio::public.notification_prioritaet, r.o_titel, r.o_text, r.o_ziel, r.o_quelle, null)
       on conflict (empfaenger_id, quelle_id) where quelle_id is not null
       do update set
         an = excluded.an, typ = excluded.typ, prioritaet = excluded.prioritaet,
         titel = excluded.titel, text = excluded.text, ziel = excluded.ziel,
-        created_at = now(), gelesen_am = null, bestaetigt_am = null, sichtbar_ab = excluded.sichtbar_ab,
+        created_at = now(), gelesen_am = null, bestaetigt_am = null,
         abgelehnt_am = null, ablehnung_grund = null, zurueckgezogen_am = null,
         push_gesendet_am = null, push_ergebnis = null, push_versuche = 0,
         push_naechster_versuch = null, push_beansprucht_bis = null, push_rest = null
@@ -128,6 +141,9 @@ begin
         and (not v_1064   -- le fait revient ; n°1064 (audit M12 05.12) : la ligne revient SI son contenu a changé, comme glocke_senden et les meneurs G4
              or (n.typ::text, n.prioritaet::text, n.titel, n.text, n.ziel) is distinct from (excluded.typ::text, excluded.prioritaet::text, excluded.titel, excluded.text, excluded.ziel))
       returning n.id into v_id;
+      if v_l2 and v_id is not null then   -- M12 lot 2 · D6 : la ligne née ou revenue porte l'heure de la nuit (nul le jour)
+        update public.notifications n set sichtbar_ab = v_ab where n.id = v_id;
+      end if;
       if v_id is not null then v_gesetzt := v_gesetzt + 1; end if;
     end loop;
     if v_n = 0 then v_ohne := v_ohne + 1; end if;

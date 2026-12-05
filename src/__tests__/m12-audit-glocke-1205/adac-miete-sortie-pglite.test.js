@@ -9,6 +9,7 @@ import { basisAufbauen } from "../droits-fuites/_basis.js";
 
 const J = "2026-12-05T05:39:00.000Z";   // 06:39 Berlin
 const TAG = (n) => new Date(Date.parse("2026-12-05T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const L2 = "fuhrpark:glocke_lot2_1205";   // la clé neuve du lot 2 (AUS à la pose)
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const state = (key, v) => q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [key, JSON.stringify(v)]);
@@ -26,6 +27,17 @@ beforeAll(async () => {
   await schalter("material:miete_ende_server_1204", "an");
 }, 600000);
 afterAll(async () => { await db?.close(); });
+
+describe("D1 · clé fuhrpark:glocke_lot2_1205 AUS : hier", () => {
+  it("palier 7 → palier 0 : les DEUX restent ouvertes, aucun « zurueckgezogen » ; puis la clé passe AN", async () => {
+    const tick = async () => (await q("select public.fuhrpark_adac_ticken($1::timestamptz, false) r", [J]))[0].r;
+    await state("state:fuhrpark", adac(TAG(5), { id: "fz-t0" })); await tick();
+    await state("state:fuhrpark", adac(TAG(0), { id: "fz-t0" })); const r = await tick();
+    expect(r.zurueckgezogen).toBeUndefined();
+    expect(await offen("fz-adac:fz-t0:")).toEqual([`fz-adac:fz-t0:${TAG(0)}:0:traeger`, `fz-adac:fz-t0:${TAG(5)}:7:traeger`]);
+    await schalter(L2, "an");
+  });
+});
 
 describe("D1 · ADAC : la sortie", () => {
   const tick = async () => (await q("select public.fuhrpark_adac_ticken($1::timestamptz, false) r", [J]))[0].r;

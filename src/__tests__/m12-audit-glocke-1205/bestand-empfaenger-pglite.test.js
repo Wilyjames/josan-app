@@ -7,6 +7,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, KONTEN } from "../droits-fuites/_basis.js";
 
 const J = "2026-12-05T09:47:00.000Z";
+const L2 = "fuhrpark:glocke_lot2_1205";   // la clé neuve du lot 2 (AUS à la pose)
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const schalter = (cle, wert) => db.exec(`insert into public.app_config (key, value) values ('read_from', '{"${cle}": "${wert}"}'::jsonb)
@@ -23,6 +24,17 @@ beforeAll(async () => {
   await q("insert into public.app_state (key, value) values ('state:material', $1)", [JSON.stringify({ inventar: [{ id: "a-kegel", name: "Test Kegel", bestand: 2, mindest: 8 }], bewegungen: [], verbrauch: [] })]);
 }, 600000);
 afterAll(async () => { await db?.close(); });
+
+describe("D4 · clé fuhrpark:glocke_lot2_1205 AUS : hier", () => {
+  it("avec un porteur du jour : le porteur SEUL (konto:) ; puis la clé passe AN", async () => {
+    await q("update public.app_state set value = $1 where key = 'state:material'", [JSON.stringify({ inventar: [{ id: "a-aus", name: "Test Aus", bestand: 2, mindest: 8 }], bewegungen: [], verbrauch: [] })]);
+    const r = (await q("select public.material_bestand_ticken($1::timestamptz) r", [J]))[0].r;
+    expect(r.an).toBe("traeger");
+    expect((await q("select an from public.notifications where quelle_id = 'material-bestand:a-aus'")).map((x) => x.an)).toEqual([`konto:${KONTEN.lnb.sub}`]);
+    await q("update public.app_state set value = $1 where key = 'state:material'", [JSON.stringify({ inventar: [{ id: "a-kegel", name: "Test Kegel", bestand: 2, mindest: 8 }], bewegungen: [], verbrauch: [] })]);
+    await schalter(L2, "an");
+  });
+});
 
 describe("D4 · Mindestbestand : dispo:material, tous les profils Material", () => {
   it("avec un porteur du jour : la cloche va à dispo:material (material + master), pas au porteur seul", async () => {

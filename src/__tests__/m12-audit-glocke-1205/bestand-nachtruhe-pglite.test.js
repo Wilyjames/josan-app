@@ -7,6 +7,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen } from "../droits-fuites/_basis.js";
 import { nochGeplant } from "../../modules/notifications/logic.js";
 
+const L2 = "fuhrpark:glocke_lot2_1205";   // la clé neuve du lot 2 (AUS à la pose)
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const setzen = (id, bestand) => q("insert into public.app_state (key, value) values ('state:material', $1) on conflict (key) do update set value = excluded.value",
@@ -22,6 +23,15 @@ beforeAll(async () => {
     on conflict (key) do update set value = public.app_config.value || '{"material:bestand_niedrig_server_1204": "an"}'::jsonb`);
 }, 600000);
 afterAll(async () => { await db?.close(); });
+
+describe("D6 · clé fuhrpark:glocke_lot2_1205 AUS : hier", () => {
+  it("23:30 Berlin : sichtbar_ab nul (la cloche sonne la nuit, comme hier) ; puis la clé passe AN", async () => {
+    await setzen("a-aus", 2); await ticken("2026-12-05T22:30:00.000Z");
+    expect(await ab("a-aus")).toEqual([null]);
+    await db.exec(`insert into public.app_config (key, value) values ('read_from', '{"${L2}": "an"}'::jsonb)
+      on conflict (key) do update set value = public.app_config.value || '{"${L2}": "an"}'::jsonb`);
+  });
+});
 
 describe("D6 · Mindestbestand : la nuit se tait, rien ne se perd", () => {
   it("23:30 Berlin (hiver) : sichtbar_ab = 06:00 Berlin du lendemain ; la cloche la masque ; aucun push maintenant", async () => {

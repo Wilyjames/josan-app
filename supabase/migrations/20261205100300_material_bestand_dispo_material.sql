@@ -1,17 +1,19 @@
 -- =============================================================================
--- 20261205100300 · AUDIT GLOCKE (M12, 05.12.2026) — D4, décision M3 08:47Z : « Mindestbestand unterschritten » revient à
---  dispo:material (tous les profils Material), comme le navigateur avant le lot T4b.
+-- 20261205100300 · AUDIT GLOCKE (M12, lot 2, 05.12.2026) — D4 : « Mindestbestand unterschritten » à dispo:material.
 -- =============================================================================
--- CONSTAT : sous material:bestand_niedrig_server_1204, material_bestand_ticken (20261204200140, puis 20261205100000) ne vise
---  que le porteur du jour de material_logistik (konto:<uuid>) ; MaterialWaechter et le geste visaient dispo:material. Les
---  autres profils Material ne recevaient plus rien.
--- CE QUE POSE CETTE MIGRATION : material_bestand_ticken redéfinie À L'IDENTIQUE de 20261205100000, sauf le destinataire :
---  toujours 'dispo:material' (glocke_empfaenger : drole material, master, droles[]). La réponse « an » dit « dispo:material ».
---  Un fait = une sonnerie, la sortie, n°1064 (contenu changé) : inchangés. Les cloches déjà posées chez un porteur
---  (konto:*) gardent leur ligne : même quelle_id, le chiffre suit en place, la sortie les retire.
--- CE QU'ELLE NE FAIT PAS : aucun DELETE ; aucun droit nouveau ; _mat_bestand_soll et le job intouchés.
--- DROITS : SECURITY DEFINER, search_path '' ; exécutable par PERSONNE. Rejouable : create or replace.
--- INVERSE : supabase/rollback/20261205100300_material_bestand_dispo_material_inverse.sql (la fonction de 20261205100000)
+-- CONSTAT : material_bestand_ticken (20261204200140, 20261205100000) vise le seul porteur du jour de material_logistik ;
+--  le navigateur (MaterialWaechter) et le geste visaient dispo:material : les autres profils Material ne reçoivent plus rien.
+-- CE QUE POSE CETTE MIGRATION : sous la clé, v_tr nul et v_an = 'dispo:material' (le résultat dit « dispo:material »).
+--  Corps de base repris À L'OCTET ; seuls s'AJOUTENT des déclarations et des blocs gardés par
+--  read_from["fuhrpark:glocke_lot2_1205"] = "an" (clé NEUVE, AUS à la pose).
+-- CLÉ AUS (état livré) : la fonction d'hier, résultat compris, à l'octet (bancs M10 d'origine, inchangés).
+-- CE QU'ELLE NE FAIT PAS : aucun DELETE (un retrait passe par zurueckgezogen_am) ; aucun droit nouveau ; aucune donnée de
+--  paie ; aucun objet de 20261205100700 ni de 20261205100800 ; jobs pg_cron intouchés.
+-- ORDRE : APRÈS 20261205100000 (lot 1, train19), dont elle reprend le corps.
+-- DROITS : réémis à l'identique (SECURITY DEFINER, search_path '', exécutables par PERSONNE). Rejouable.
+-- CORPS DE BASE ATTENDUS (md5(prosrc)) : material_bestand_ticken 246f644444f36983369b48148105be69 (20261205100000).
+-- CORPS POSÉS : material_bestand_ticken 937b28196a04f5e802b4d5856d7d68f3.
+-- INVERSE : supabase/rollback/20261205100300_material_bestand_dispo_material_inverse.sql (refuse 55000 sous la clé AN).
 -- Banc : src/__tests__/m12-audit-glocke-1205/bestand-empfaenger-pglite.test.js
 -- =============================================================================
 
@@ -44,6 +46,7 @@ declare
   v_offen   jsonb;
   v_sollj   jsonb;
   v_emp     uuid[];
+  v_l2      boolean := coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false);   -- M12 lot 2 (clé fuhrpark:glocke_lot2_1205)
 begin
   if not coalesce((select c.value ->> 'material:bestand_niedrig_server_1204' = 'an' from public.app_config c where c.key = 'read_from'), false) then
     return jsonb_build_object('lauf', 'aus');
@@ -66,9 +69,17 @@ begin
   end if;
   v_1064 := coalesce((select c.value ->> 'glocke:keine_auferstehung_1064' = 'an' from public.app_config c where c.key = 'read_from'), false);
 
-  -- D4 (audit M12 05.12, décision M3) : TOUS les profils Material, comme le navigateur (MaterialWaechter, geste) le faisait —
-  -- plus le seul porteur du jour de material_logistik (v_tr reste nul : la réponse dit « dispo:material »)
-  v_an := 'dispo:material';
+  -- le porteur du jour de material_logistik (sans porteur : dispo:material)
+  begin
+    if to_regprocedure('public.netz_motor_traeger(text, date)') is not null then
+      v_tr := nullif(public.netz_motor_traeger('material_logistik', (p_jetzt at time zone 'Europe/Berlin')::date) ->> 'traeger', '')::uuid;
+    end if;
+  exception when others then v_tr := null;
+  end;
+  v_an := case when v_tr is null then 'dispo:material' else 'konto:' || v_tr::text end;
+  if v_l2 then   -- M12 lot 2 · D4 (20261205100300) : TOUS les profils Material (dispo:material), comme le navigateur et le geste le faisaient
+    v_tr := null; v_an := 'dispo:material';
+  end if;
 
   -- UNE lecture de ce qui sonne déjà (cloche non retirée de cette famille, tout type, tout destinataire) et UNE
   -- résolution des destinataires : le passage reste sous la seconde à volume

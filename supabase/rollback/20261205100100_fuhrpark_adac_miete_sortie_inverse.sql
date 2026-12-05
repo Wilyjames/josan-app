@@ -1,4 +1,16 @@
--- INVERSE de 20261205100100 (jamais joué d'office) : fuhrpark_adac_ticken (20261204200120) et material_miete_ende_ticken (20261204200130) telles qu'elles étaient.
+-- =============================================================================
+-- INVERSE de 20261205100100_fuhrpark_adac_miete_sortie.sql (M12, lot 2) — JAMAIS JOUÉ D'OFFICE.
+-- Refuse (55000) tant que read_from["fuhrpark:glocke_lot2_1205"] = "an" : éteindre la clé d'abord.
+-- Sinon : rend fuhrpark_adac_ticken (20261204200120) et material_miete_ende_ticken (20261204200130) À L'OCTET, droits réémis.
+-- =============================================================================
+do $inv$
+begin
+  if coalesce((select c.value ->> 'fuhrpark:glocke_lot2_1205' = 'an' from public.app_config c where c.key = 'read_from'), false) then
+    raise exception 'inverse 20261205100100 : la clé fuhrpark:glocke_lot2_1205 est AN — l''éteindre d''abord' using errcode = '55000';
+  end if;
+end
+$inv$;
+-- le corps de 20261204200120, à l'octet
 create or replace function public.fuhrpark_adac_ticken(p_jetzt timestamptz default now(), p_morgens boolean default false)
 returns jsonb
 language plpgsql
@@ -82,6 +94,7 @@ comment on function public.fuhrpark_adac_ticken(timestamptz, boolean) is
   'M10 lot T5a (04.12.2026) : la fin du Schutz ADAC (30 / 7 / 0 / abgelaufen) sonne au porteur du jour de lager_fuhrpark (sinon dispo:fuhrpark) sous fuhrpark:adac_frist_1204. AUS = rien lu, rien écrit. Un fait = une sonnerie, plafond 500, dauer_ms. Job pg_cron fuhrpark-adac, 06:39 Berlin.';
 revoke execute on function public.fuhrpark_adac_ticken(timestamptz, boolean) from public, anon, authenticated, service_role;
 
+-- le corps de 20261204200130, à l'octet
 create or replace function public.material_miete_ende_ticken(p_jetzt timestamptz default now(), p_morgens boolean default false)
 returns jsonb
 language plpgsql
