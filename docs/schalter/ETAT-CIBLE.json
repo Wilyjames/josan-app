@@ -2642,6 +2642,26 @@
    "fiche": "docs/schalter/ln-mail-ms-1203.md",
    "migration": "20261203001200_ln_mail.sql",
    "bemerkung": "03.12 (M12, lot OF-2, spec M3 OFFENBACH-LN-MAIL-1203) : AUS (clé absente) = ln_mail_versand_beginnen / ln_mail_eingang_ablegen / ln_mail_eingang_erledigen 55000, écritures des réglages refusées par la RLS, tic pg_cron « aus » sans rien lire, fonction de bord ln-mail « aus » (rien ne part, rien n'est lu), écran et droit sonder.ln_mail_senden absents côté client. AN = envoi Microsoft Graph des seuls LN freigegeben (règle d'or au serveur), un mail par projet et période, Zeitplan réglable, retours PDF proposés puis confirmés par un humain. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:mail_verlauf_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-mail-verlauf-1204.md",
+   "migration": "20261204202010_ln_mail_verlauf_1204.sql",
+   "bemerkung": "04.12 (M10-C5, D-C3-10 / C1-D6 ; inscrite par M40-CB le 05.12, R1 de la relecture C) : AUS (clé absente) = public.ln_mail_verlauf_eintragen(bigint) relit la clé et n'écrit rien ; l'edge ln-mail ne l'appelle pas : la trace de l'envoi reste dans ln_mail_versand seul (hier). AN = après chaque envoi réussi, une ligne event_log (domaine ln, action ln_mail_versendet, jamais une adresse) et un pas dans le Verlauf de chaque document LN envoyé (dokument_setzen), une fois par envoi. Inverse : supabase/rollback/20261204202010_ln_mail_verlauf_1204_inverse.sql (clé à AUS d'abord). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:nummer_geburt_rolle_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-nummer-geburt-rolle-1204.md",
+   "migration": "20261204202030_ln_nummer_geburt_rolle_1204.sql",
+   "bemerkung": "04.12 (M10-C5, D-C2-1, décision M10 pt 56 ; inscrite par M40-CB le 05.12, R1 de la relecture C) : AUS (clé absente) = public.ln_nummer_ziehen(text, integer) et public.ln_nummer_zuordnen(text, integer, integer, text) exigent schreiben.ln comme hier (corps de 20261204000100, seule la garde de droit lit la clé). AN = peut aussi tirer / inscrire le numéro qui peut écrire state:dokumente (app_state_schreibbar), donc l'appareil de l'Einsatzleitung qui fait naître le LN ; aucun droit d'écriture élargi, lettre, journal et unicité inchangés. Inverse : supabase/rollback/20261204202030_ln_nummer_geburt_rolle_1204_inverse.sql (rend les corps de 20261204000100). RESTE AUS jusqu'au GO M3."
   }
  ]
 }
