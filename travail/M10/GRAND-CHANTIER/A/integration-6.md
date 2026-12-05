@@ -814,3 +814,82 @@ Les 15 clés et l'ordre de la section précédente restent valables, avec trois 
   `netz_steuerung_anwenden` aux conditions de fin hors catalogue de T8 (fiche docs/schalter/netz-anwenden-zu-1205.md). Elle ne
   doit donc s'allumer qu'avec l'int6 posée (le catalogue vient de T8 ; sans lui, toute condition de fin neuve est refusée).
 - `netz:zurueck_garde_1205` (lot 29) est déjà AN en prod (journal 08:09:35Z) ; aucun effet nouveau de l'int6 sur elle.
+
+## Correction K1-1 et fusions de prod 3 (M40-P8, 05.12 ~14:35–17:08Z) — tête 08003c70d5
+
+Base : 51df857101 (relue par K1 : NON, constat bloquant K1-1, travail/M40/REVUE-K1-int6.md). Merges seulement, aucun rebase, aucun force-push.
+
+### 1. K1-1 (décision de M3, 14:35Z) : la garde de 201960⁻¹ prend la vraie forme D77 b
+- `supabase/rollback/20261204201960_fuhrpark_signal_regler_waechter_inverse.sql`, voie (a) de M3 (14:46Z), commit 22d5e1f817. Le bloc `$g_d78$` fait un contrôle global AVANT toute écriture : si une des 4 `_fz_*` manque, ou ne porte aucun des DEUX corps admis POUR ELLE, 55000 et rien n'est écrit. Les deux corps admis :
+  - celui que 201960 a posé (3084f477…, 4b18b35e…, 7caa3ef6…, ae0e140d…) : l'inverse fait son travail ;
+  - celui que l'inverse rend lui-même (f2d28c96…, 0725754a…, c079743c…, b32491de…) : il réécrit les mêmes octets, donc il reste rejouable ; a16 ④ est inchangé et vert.
+  Tout autre corps déclenche 55000 : M12, 101300 ou un corps inconnu. Les md5 viennent des FICHIERS de migration (201960 ; 20261130020000, 200100, 20261130160100, 200110) ; la provenance est en commentaire.
+  L'ancienne garde (« md5 ∈ corps de 101300 ») laissait passer après 101300⁻¹ et remettait les corps d'avant M12 : D3 et D8 du lot 2 de M12 étaient effacés sans bruit, alors que la clé est AN en prod.
+- **201960⁻¹ ne réécrit QUE ces 4 fonctions** (aucun autre objet : 4 `create or replace function`, plus la garde de clé et la garde D78). C'est ce qui justifie la suite de la chaîne à rebours : un refus de 201960⁻¹ ne laisse aucun autre objet de 201960 en place.
+- Banc **a16 ⑤**, dernier cas : assertion changée et RENFORCÉE, acceptée par M3 (16:04Z, point 1, d'après inbox/M3/20261205T150723Z-K1-voie-a-deux-points.md). Après INV2 (101300⁻¹), 201960⁻¹ doit REFUSER 55000, et les 4 md5 de M12 rester inchangés, marques D3/D8 comprises. Hier, ce cas exigeait « 201960⁻¹ passe », c'est-à-dire le défaut. Un **mutant** à l'ancienne garde fait tomber la vérification.
+- Banc **a16 ⑤**, cas neuf de la voie (a), conditions de M3 de 14:46Z :
+  - posé ×4 → l'inverse passe et rend ;
+  - rendu ×4 → il passe sans changer un octet ;
+  - **mélange** (`_fz_tuev_soll` au corps 201960, `_fz_fs_soll` au corps M12) → 55000, les 4 md5 inchangés ;
+  - corps « rendu » de `_fz_tuev_soll` posé dans `_fz_fs_soll` (**corps d'une autre fonction**) → 55000 ;
+  - **mutant « tout corps »** (garde toujours vraie) : il laisse passer le mélange et efface M12 après 101300⁻¹, donc la vérification tombe.
+  ①–④ ne changent pas : leur monde est sans M12, donc 201960⁻¹ y passe.
+- Banc **g6 ② et ④** (lecture confirmée par M3, 14:37Z) : dans la chaîne à rebours de l'ordre réel, 201960⁻¹ est exigé en REFUS 55000 à sa place, juste après 101300⁻¹, avec les 4 corps inchangés, puis la chaîne continue. 100910⁻¹ et 100200⁻¹ (train20) rendent ensuite les corps d'avant M12.
+  - Par ajout (c98aad1ddf, M3 16:04Z, ordre de retrait réel) : après le train20 et avant 100000⁻¹, ② rejoue 201960⁻¹. Il PASSE sans changer un octet.
+  - PROD_ZWISCHEN reçoit 102200, 100930 et 100940, posés avant l'int6 ; 100940 redéfinit `_mat_miete_soll`, née dans l'int5 (200130).
+  - Le monde SANS et le re-aller restent exigés à l'octet.
+
+### 2. Fusions de prod (D67, chacune dans un commit à part)
+- **5cdaf24f27**, prod du journal 8de73ed3ef (train22 e3873c04c0 + train23, lot 3 de M12 : 100930, 100940). 5 conflits, union D59, la prod d'abord :
+  - ETAT-CIBLE.json : entrée `fuhrpark:glocke_lot3_1205` recopiée telle quelle, indentation de la prod comprise, après celle du lot 2 ;
+  - ETAT-CIBLE.md : même ligne, même place ;
+  - vertretung NACH : + 100930 et 100940 ;
+  - LIENS-* : version de la prod, puis régénération (D61).
+- **3e5f9d0d78**, lot Admin `m10/zwilling-admin-voll-1205` @9544f12474 (posé : 20261205102200 seule, front inchangé). 4 conflits, union D59 :
+  - ETAT-CIBLE.json et .md : `zwilling:admin_voll_1205` après le lot 3 ;
+  - manifeste `ausstehend` : + 102200 après 101100 ;
+  - vertretung : + 102200.
+- **08003c70d5** : registres lauf4 régénérés par leurs générateurs (D61), sans retouche.
+
+### 3. Preuve 137
+- **(A)** La prod du journal (front 8de73ed3ef ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200) est contenue : 8de73ed3ef et 9544f12474 sont ancêtres de la tête. Les bancs ci-dessous ont été refaits après ces fusions.
+- **(B)** Delta de prod depuis 51df857101 : le train22 (fichiers du 29-bis, identiques à l'octet), le lot 3 (`fuhrpark_fristen_ticken`, `_mat_miete_soll`) et le lot Admin (`tagesbericht_dialog_gf`). Aucune migration de l'int6 ne redéfinit ces 3 fonctions. **Recouvrement NON VIDE par appel** : 100930 (`fuhrpark_fristen_ticken`, sous `fuhrpark:glocke_lot3_1205`) appelle `public._fz_fs_soll(v_fp, v_v, p_jetzt)`, redéfinie par 101300. Sous la clé lot 3, sans maDokumente, elle reçoit v_v = {"maDokumente": []}. → nouveau banc de composition **a16e** (§4), **à relire par K1**.
+- **Train24** (en prod depuis 16:41Z : front 4673c252db, + 20261205112300 et les fichiers Admin) : M3 le fusionne à la pose (16:50Z), sans nouveaux bancs demandés. Grep fait : 112300 ne crée qu'une fonction neuve, `tagesbericht_mein_zwilling_lesen`, et ne cite aucune `_fz_*`, ni aucune fonction de 201960, de 101300, du lot 3, de 102200 ou de C. Aucune tête (int6, C, B) ne nomme cette fonction. Recouvrement vide.
+- **(C)** Pas de nouvelle fonction redéfinie par l'int6. Les md5 de base des 13 fonctions ne changent pas : le lot 3 et le lot Admin ne touchent aucune d'elles.
+
+### 4. Banc de composition 100930 × 101300 (demande de M3, 14:35Z) — `src/__tests__/m10-t45/a16e-komposition-lot3-signal-regler-1205-pglite.test.js`
+- Conditions : monde entier ; `fuhrpark:glocke_lot2_1205` AN comme en prod ; l'ancienne fiche seule (pas de maDokumente) ; données inventées.
+- ① Corps en place : `fuhrpark_fristen_ticken` = 100930 (qui appelle bien `_fz_fs_soll(v_fp, v_v, p_jetzt)`) ; les 4 `_fz_*` = 101300, avec les marques D3/D8 et T6a.
+- ② lot3 AUS / T6a AUS, puis lot3 AUS / T6a AN : « ohne_verwaltung », aucune cloche fz-fs.
+- ③ lot3 AN / T6a AUS : l'ancienne fiche sonne aux paliers 30, 7 et 30, avec la date en JJ.MM.AAAA (D3).
+- ④ lot3 AN / T6a AN, seuils standard : aucune erreur ; le résultat du tick, `_fz_fs_soll(fiche, {"maDokumente": []})` et les cloches écrites sont identiques à lot 3 seul.
+- ⑤ lot3 AN / T6a AN, seuils réglés 90/25/10 « hoch » : palier et priorité réglés (28 j sort du palier 30), D3 présent ; sous T6a AUS, le réglage est ignoré.
+- ⑥ D8 (TÜV sans Kennzeichen → « Fahrzeug »), sous T6a AN comme AUS.
+- Résultat : 8/8 en UTC (seul) ; vert dans le groupe des lots, en UTC et en Berlin (§5).
+
+### 5. Bancs sur 08003c70d5 (UTC PUIS Europe/Berlin, `--maxWorkers=1`, un groupe à la fois sous `flock /tmp/banc.lock`)
+| groupe | UTC | Berlin |
+|---|---|---|
+| fuhrpark (685 fichiers : fuhrpark, tuev, fuehrerschein, adac, fahrzeug, T15) | 1612/1612 | 1612/1612 |
+| lots : bancs de l'int6, D77/D78, a16 (⑤ voie a), **a16e (composition)**, g6, a16c, lot2-d7-d8-d10, fs-datum, **lot3-serveur**, **lot3-d9-matziel**, l6-v2-fuhrpark-tick, **zwilling-admin-voll**, dialog, tagesbericht-basis, vertretung, netz-*, t45, doppelglocke, bestand M12 | **456/456** | **456/456** |
+| netz-steuerung | 47/47 | 47/47 |
+| audit-* + design.* | 1284/1284 | 1284/1284 |
+| t12-etat-cible | 6/6 | 6/6 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction | 2402 verts, 5 sautés, 0 rouge |
+- t45-bestand ⑦ (borne de 1000 ms), rouge de charge sur la tête précédente : vert dans les deux passes.
+- Manifeste `db-manifest.mjs vergleich` : **0 écart** (3172 acceptés), en UTC et en Berlin.
+- md5 de base : 13 signatures redéfinies, comme avant (le lot 3 et 102200 n'en touchent aucune).
+- Build avec les 4 `VITE_SUPABASE_*` factices (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles dans dist/ : 0, 0, 0, 0. dist/ supprimé, rien de commité.
+
+### 6. Pour la pose (§5) — K1-2 et K1-10
+- **201960 puis 20261205101300, l'une juste après l'autre, dans la même fenêtre %15 (minutes 2 à 13), hors de 4 h et 5 h UTC** (crons `fuhrpark-*`).
+- Si 101300 échoue : la rejouer tout de suite après correction. **JAMAIS 201960⁻¹ seule.** Pour remettre M12 en attendant, rejouer 100200 et 100910.
+- **Ordre de retrait réel** (M3, 16:04Z) :
+  - **retrait de l'int6 seule** : 101300⁻¹, et c'est tout. 201960⁻¹ n'est PAS joué : M12 est déjà l'état d'avant 201960. S'il était joué, il refuserait 55000, sans rien écrire ;
+  - **retrait jusqu'avant le train20** : 101300⁻¹, puis 100910⁻¹ et 100200⁻¹ sous leurs clés (`fuhrpark:glocke_lot2_1205` éteinte d'abord), puis 201960⁻¹. Ce dernier ne passe que si les corps sont ceux qu'il rend, ce qui est le cas ici ;
+  - 200140⁻¹ : D77, inchangé (100500 → 100300, puis 100000 d'abord).
+
+### Clés à allumer après la pose
+Liste et ordre inchangés (integration-6.md, « Clés à allumer »), toutes AUS à la pose ; je n'allume rien. Deux précisions :
+- **`zwilling:schritt_steuerung_1204` (K1-10)** reste AUS. Elle ne s'allume qu'après la vérification par la propriétaire de `netz_schritt_steuerung_ende_katalog()`.
+- `zwilling:signal_regler_1204` et `fuhrpark:glocke_lot3_1205` peuvent être AN ensemble : la composition est prouvée par a16e (§4).
