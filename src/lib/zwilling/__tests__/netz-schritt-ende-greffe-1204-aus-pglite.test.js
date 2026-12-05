@@ -10,16 +10,24 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";   // M10-A16c décision 116 : + vi (horloge figée)
 import { welt, szenario, ausAbdruck, md5, CLE, J } from "./_schritt-ende-greffe-welt.js";
 
 const FIXTURE = path.join(process.cwd(), "src/lib/zwilling/__tests__/fixtures/netz-schritt-ende-greffe-1204-aus.json");
+// M10-A16c (05.12) décision M10 116 : l'empreinte contient lage.heute (tagesbericht_heute() = now() de Berlin) ; le fixture a été pris le
+// 04.12. L'horloge du banc est FIGÉE au jour du fixture (Date simulée ; le now() de PGlite la suit — sa wasm lit Date.now()) et avance
+// d'elle-même : le banc ne dépend plus du jour. Fixture et assertion inchangés.
+const UHR = new Date("2026-12-04T12:00:00Z");
 const lauf = async (wert) => {
-  const W = await welt();
-  try {
-    if (wert !== undefined) await W.Q("update public.app_config set value = value || jsonb_build_object($1::text, $2::jsonb) where key = 'read_from'", [CLE, J(wert)]);
-    return md5(ausAbdruck(await szenario(W, { an: false, erledigt: false })));
-  } finally { await W.db.close(); }
+  vi.useFakeTimers({ toFake: ["Date"], now: UHR, shouldAdvanceTime: true });   // M10-A16c décision 116
+  try {   // M10-A16c décision 116
+    const W = await welt();
+    try {
+      expect((await W.E1("select public.tagesbericht_heute()::text h")).h, "horloge du banc figée au 04.12").toBe("2026-12-04");   // M10-A16c décision 116
+      if (wert !== undefined) await W.Q("update public.app_config set value = value || jsonb_build_object($1::text, $2::jsonb) where key = 'read_from'", [CLE, J(wert)]);
+      return md5(ausAbdruck(await szenario(W, { an: false, erledigt: false })));
+    } finally { await W.db.close(); }
+  } finally { vi.useRealTimers(); }   // M10-A16c décision 116
 };
 
 describe("T1-greffe ① AUS : le moteur d'hier (md5 de la base 974bb13f1b)", () => {
