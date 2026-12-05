@@ -1011,3 +1011,13 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **D1** (M40-D1) @e962097a6c : en cours ; décision 110 (proposition calculée).
 - **En cours ici** : A16c seul.
 - **Questions à la propriétaire** : nuit / jours fériés du contrat et lettre K (décision 102) ; D18 de M40.
+
+## 05.12 00:55Z — point horaire
+- **Prod** : lnb-projekte posé par M3 → **b00df8f9fd** (00:24Z ; migration 20261204400000, roles.js lnb → projekte). Verrou LIBRE.
+- **Intégration 5** @f30288e3ac : demande chez M3 (en attente), delta relu GO (M40-R2). Doit contenir b00df8f9fd → mission 14 (M40-P5).
+- **Intégration B FINALE** @eaf89b5d72 (M40-BI) : relecture M40-RC en cours ; prod b00df8f9fd à fusionner → mission 15 (M40-PB). Écart BV1 (style ub-board-format-1204 inséré dès l'import, icônes D3 hors clé) remonté à M3 (décision 112).
+- **Intégration 7 FINALE** @5b9e71d74f (M40-I7 : T3-bis, T6a-bis, T15-bis, sur int6 @230e947068 ; 214/214, voisins 5305/5305, UTC + Berlin ; gardes D43). Pose après l'int6 (décision 115).
+- **D1** @e962097a6c livré (M40-D1), relu code GO avec remarques par M40-R2. Le fichier de relecture n'a pas pu être poussé : le garde-fou de la session R2 a refusé (D42), ce n'est pas contourné, la propriétaire est prévenue. Décision 113 (ZSS) à appliquer.
+- **Intégration 6** (A16c) : fusionne l'int5 finale, puis la prod b00df8f9fd.
+- **Intégration C** : C-bis attend le train 18 (M3).
+- **En cours ici** : A16c seul.
