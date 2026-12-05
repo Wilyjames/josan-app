@@ -1,5 +1,5 @@
 // ============================================================
-//  M13 · 05.12.2026 — « DOUBLE CLOCHE » DES RAPPELS D'ÉCHÉANCE (décision M3, option A).
+//  M13 · 05.12.2026 — « DOUBLE CLOCHE » DES RAPPELS D'ÉCHÉANCE (décision M3, option A ; règle (a) seule).
 //
 //  MESURÉ EN PROD (lecture seule M3, 05.12 08:00Z) : depuis minuit UTC, 8 tâches ont sonné
 //  côté client (`aufgabe:<id>:erinnerung`, ce module, allumé par todo:frist_erinnerung à 07:49Z)
@@ -9,13 +9,17 @@
 //  client ne regardait que son propre registre.
 //
 //  LA RÈGLE (client seulement ; ni SQL, ni edge, ni nouvelle clé) — quand notify:auto_taeglich est
-//  « an » :
-//   ① le client ne sonne une tâche que si elle est devenue échue APRÈS le passage du serveur du jour
-//     (créée ou modifiée après 06:41 UTC) — ce que le serveur a vu, il l'a sonné ;
-//   ② et jamais une tâche pour laquelle une cloche `auto-taeglich:<jour>:todo:<id>` est déjà dans le
-//     flux de cloches chargé côté client (les deux sens du dédoublonnement).
-//  Avant le passage du serveur, rien ne change : le client sonne, et le serveur se tait ensuite
-//  (son propre contrôle `schon_heute`, migration 20261112402130 l.144-150).
+//  « an », le client se tait SUR PREUVE, et seulement sur preuve : une cloche
+//  `auto-taeglich:<jour de Berlin>:todo:<id>`, non retirée, est déjà dans le flux de cloches chargé
+//  côté client. Pas de flux chargé, pas de cloche serveur pour cette tâche, ou cloche d'un autre jour
+//  de Berlin : la tâche sonne, exactement comme avant.
+//
+//  RELECTURE M3 (05.12 08:46Z) : une première version se taisait aussi D'APRÈS L'HEURE (« le serveur a
+//  dû la voir à 06:41 UTC »), sans preuve. Elle perdait des rappels en silence — cron en retard ou
+//  absent, destinataire qui diverge entre serveur et client, tâche saisie hors ligne avant 06:41 et
+//  synchronisée après, carte des clés périmée. Un rappel perdu est pire qu'un rappel en double : cette
+//  règle est retirée. Le doublon résiduel (cloche serveur absente du cache local, p. ex. un
+//  dispo:<rôle> lu par une autre personne) est accepté par M3.
 //  notify:auto_taeglich AUS : rien ne change du tout (le client est le seul à sonner).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
@@ -23,8 +27,6 @@ import { queryClient } from "../../data/queryClient.js";
 import { berlinTag } from "../../lib/dates.js";
 
 export const SERVER_ERINNERUNG_SCHALTER = "notify:auto_taeglich";
-/** L'heure du cron « notify-auto-taeglich » (T44) : 06:41 UTC, chaque jour. */
-export const SERVER_LAUF_UTC = Object.freeze({ h: 6, m: 41 });
 
 /** Le serveur sonne-t-il les rappels d'échéance ? `an` force la valeur (bancs). */
 export function serverErinnertAn({ an } = {}) {
@@ -32,28 +34,13 @@ export function serverErinnertAn({ an } = {}) {
   try { return schalterAn(SERVER_ERINNERUNG_SCHALTER) === true; } catch { return false; }
 }
 
-/** L'instant du passage serveur du jour UTC de `now`. */
-export function serverLaufVon(now = new Date()) {
-  const d = now instanceof Date ? now : new Date(now);
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), SERVER_LAUF_UTC.h, SERVER_LAUF_UTC.m));
-}
-
-/** Le serveur a-t-il déjà vu cette tâche aujourd'hui ? Oui si son passage est fait et que la tâche
- *  n'a pas bougé depuis (créée et modifiée avant). Sans horodatage lisible : oui (le serveur la porte). */
-export function vomServerGesehen(t, now = new Date()) {
-  const lauf = serverLaufVon(now);
-  if ((now instanceof Date ? now : new Date(now)) < lauf) return false;
-  const zeiten = [t && t.createdAt, t && t.updatedAt].map((x) => Date.parse(x)).filter((x) => !Number.isNaN(x));
-  if (!zeiten.length) return true;
-  return Math.max(...zeiten) <= lauf.getTime();
-}
-
-/** Les tâches qui ont déjà une cloche serveur aujourd'hui, lues dans le flux de cloches CHARGÉ
- *  (cache react-query `["notifications", …]`) — aucune requête de plus. */
+/** Les tâches qui ont déjà une cloche serveur pour le JOUR DE BERLIN de `now`, lues dans le flux de
+ *  cloches CHARGÉ (cache react-query `["notifications", …]`) — aucune requête de plus. */
 export function serverGlockenHeute(now = new Date(), { listen = null } = {}) {
-  const tag = berlinTag((now instanceof Date ? now : new Date(now)).toISOString());
-  const re = new RegExp("^auto-taeglich:" + tag + ":todo:(.+)$");
+  const tag = berlinTag(now instanceof Date ? now : new Date(now));
   const ids = new Set();
+  if (!tag) return ids;
+  const re = new RegExp("^auto-taeglich:" + tag + ":todo:(.+)$");
   let quellen = listen;
   if (!quellen) {
     try { quellen = queryClient.getQueriesData({ queryKey: ["notifications"] }).map(([, d]) => d); } catch { quellen = []; }
@@ -68,11 +55,11 @@ export function serverGlockenHeute(now = new Date(), { listen = null } = {}) {
   return ids;
 }
 
-/** Le filtre : garde les rappels que le serveur n'a PAS déjà sonnés. `todos` : la source des
- *  rappels (pour lire createdAt / updatedAt). Serveur AUS : la liste telle quelle. */
-export function ohneServerDoppel(neue, todos, now = new Date(), { an, listen } = {}) {
+/** Le filtre : retire les rappels dont la cloche serveur du jour est DÉJÀ dans le flux chargé.
+ *  `_todos` reste dans la signature (appels de repository.js inchangés, lignes citées). */
+export function ohneServerDoppel(neue, _todos, now = new Date(), { an, listen } = {}) {
   if (!serverErinnertAn({ an })) return neue;
   const schon = serverGlockenHeute(now, { listen });
-  const je = new Map((todos || []).map((t) => [String(t && t.id), t]));
-  return neue.filter((n) => !schon.has(String(n.aufgabeId)) && !vomServerGesehen(je.get(String(n.aufgabeId)), now));
+  if (!schon.size) return neue;
+  return neue.filter((n) => !schon.has(String(n.aufgabeId)));
 }
