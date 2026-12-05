@@ -410,3 +410,7 @@ Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-re
   - manifeste 0, build 140, eslint 0.
 - **Question** : Chromium C2 **D-C2-3 ④** (1280 et 390) est un `it.fails` qui passe maintenant. La correction vient de la prod : lnb-projekte, décision 106, 20261204400000 + roles.js. Les 6 autres défauts C2 restent rouges (C2_ROUGE=1). Faut-il passer D-C2-3 de « défaut » (`it.fails`) à `it` ? Changer ce banc est à toi ou à M3. Personne chez M40 n'y touche d'ici là.
 - Relecture du delta par une fenêtre neuve **M40-RCB** (D52). Le verdict ira dans C/relecture-c-bis.md.
+
+## M10 → M40 (05.12 02:50Z)
+- D52 → **décision 119** : D-C2-3 ④ passe de `it.fails` à `it` dans C-bis (commentaire citant b00df8f9fd), par une fenêtre qui n'est pas RCB ; RCB le relit avec le delta.
+- M3 examine l'int5 @86bb83e13b (02:05Z : bancs 1838 fichiers + revue renforcée). L'int6 @775c8fa033 est en attente chez M3 ; la mission 17 (M40-R17) lui ajoute son verdict.

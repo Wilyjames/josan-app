@@ -1040,3 +1040,10 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Intégration 6 PRÊTE** @775c8fa033 (A16c, fini) : contient l'int5 @86bb83e13b et la prod 36f731e830. Bancs verts UTC = Berlin (légers 6 662/0, lourds rejoués --seul verts), manifeste 0, build 140. **Demande de pose écrite au §5** (après l'int5). Relecture des commits propres à l'intégration : mission 17 (M40-RC).
 - **Plus aucun agent ne tourne dans ce compte.** Le reste est chez M40 : B (décision 118 + relecture RC), C-bis (M40-CB), D1-113 (M40-D1B), relecture int6 (mission 17).
 - **Chez M3** : int5 @86bb83e13b, puis int6 @775c8fa033 ; C après C-bis ; B après la décision 118. Questions 29–33.
+
+## 05.12 02:50Z — point horaire
+- **M3** : int5 @86bb83e13b **EN EXAMEN** (02:05Z : 1 838 fichiers de banc UTC puis Berlin, revue renforcée indépendante des 18 migrations, des inverses et de l'edge ; pose prévue seule, puis l'edge, puis le front). Int6 @775c8fa033 en attente. Prod 36f731e830, verrou LIBRE.
+- **C-bis livré** @dc82df61bc (M40-CB) sur 36f731e830 : R1, R2 sous ln:mail_regeln_1204, 8 empreintes en preuve D15 ; tout vert UTC = Berlin hors les 10 rouges voulus ; D-C2-3 → décision 119. Relecture M40-RCB en cours.
+- **D1** final @01b5dd1585 (décision 113 appliquée) ; relecture par M40-R17 après la mission 17.
+- **B** (M40-PB) : train 18 en cours, puis décision 118 et D49 (régénération de WORTLAUT-ABDECKUNG) ; relecture RC.
+- Aucun agent dans ce compte.
