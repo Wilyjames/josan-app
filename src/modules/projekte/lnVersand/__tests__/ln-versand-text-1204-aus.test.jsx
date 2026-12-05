@@ -4,6 +4,9 @@
 //  24e94a47d2 (empreinte dans fixtures/ln-versand-text-1204-aus.json). M40-CI (04.12) : reprise sur la prod 24e94a47d2 (train17 a
 //  posé la refonte M12 de LnVersandSchirm.jsx) ; preuve : rendu AUS de la tête = rendu de la prod nue, octet pour octet (sonde).
 //  Hier (base ecb654f141, C5_FIXTURE_SCHREIBEN=1) : « …|chefin » 1f00a50d…. Assertions inchangées.
+//  M40-CB (05.12) : empreinte reprise une troisième fois, sur la prod 36f731e830 (train 18 : M12 change la carte, lnv-meldung +
+//  hint du Grund) ; preuve D15 : rendu AUS de la tête = rendu de la prod nue, octet pour octet, 3 cas × 4 formes, UTC = Berlin
+//  (sonde hors dépôt, rapport C-bis). Sur 24e94a47d2 : « …|chefin » 3eb14660…. Assertions inchangées.
 //  AN : le champ « Text für diesen Versand » apparaît, et l'appel senden porte le texte. Données inventées.
 // ============================================================
 import fs from "node:fs";

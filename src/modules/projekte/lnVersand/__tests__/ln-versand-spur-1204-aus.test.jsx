@@ -5,6 +5,9 @@
 //  (fixtures/ln-versand-spur-1204-aus.json). M40-CI (04.12) : empreinte reprise sur la prod 24e94a47d2 (train17 a posé la
 //  refonte M12 de LnVersandSchirm.jsx) ; preuve : rendu AUS de la tête = rendu de la prod nue, octet pour octet (sonde, 3 cas).
 //  Hier (base ecb654f141) : « …|chefin » fe4f3bb9…. Assertions inchangées. AN : adresse + message-id.
+//  M40-CB (05.12) : empreinte reprise une troisième fois, sur la prod 36f731e830 (train 18 : M12 change la carte, lnv-meldung +
+//  hint du Grund) ; preuve D15 : rendu AUS de la tête = rendu de la prod nue, octet pour octet, 3 cas × 4 formes, UTC = Berlin
+//  (sonde hors dépôt, rapport C-bis). Sur 24e94a47d2 : « …|chefin » 230336c3…. Assertions inchangées.
 //  Données inventées (@example.com).
 // ============================================================
 import fs from "node:fs";
