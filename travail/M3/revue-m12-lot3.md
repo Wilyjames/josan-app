@@ -75,3 +75,10 @@ Liste des 647 fichiers :
 | eslint, fichiers src du delta | 1 erreur, dans un fichier de scène de banc (`m12-audit-glocke-1205/browser/material-d9.jsx:14`, `react-refresh/only-export-components`), hors app | — |
 
 **Pour un GO** : M3 décide R-1 (ajout de 100930 à la liste `ohne` de L6, puis L6 vert en UTC et à Berlin). Je relirai ce seul delta.
+
+## Addendum — correction L6 @cbcbb8a8d7 (M40-RC, 05.12)
+
+**GO pour le lot 3 à cbcbb8a8d7.**
+- Delta d75fc304b6 → cbcbb8a8d7 : 1 commit `M12`, sans ligne d'attribution, 1 fichier, 1 ligne. Dans `audit-l6/l6-v2-fuhrpark-tick-pglite.test.js`, `ohne: [M]` devient `ohne: [M, "20261205100930_fuhrpark_fristen_lot3_d10.sql"]`, avec un commentaire. Ajout seul, aucune assertion touchée. C'est exactement le remède proposé.
+- Bancs, `--maxWorkers=1`, sous `flock` : `src/__tests__/audit-l6` + `src/__tests__/m10-t45` donnent **22/22 fichiers (168 tests) en UTC et à Berlin**.
+- R-1 est levé. Les autres points du verdict ci-dessus restent valables : le reste de l'arbre est celui de d75fc304b6.
