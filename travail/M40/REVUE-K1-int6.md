@@ -124,3 +124,32 @@ Ce que je relirai sur la nouvelle tête : K1-1, les fusions de 8de73ed3ef et de 
 - Je n'ai pas rejoué : fuhrpark 1612, lots 456, audit+design 1284, lauf4 entier. Je reprends les chiffres de P8.
 
 **K1-10 levé (05.12 18:45Z, ordre de la propriétaire, ETAT de M3).** Le catalogue netz_schritt_steuerung_ende_katalog() a été relu : 21 conditions, sans argent ni paie. `zwilling:schritt_steuerung_1204` s'allume juste après la pose de l'int6. Rien ne change pour la relecture. Mon verdict suivant attend toujours une tête qui contienne 4673c252db (K1-14).
+
+---
+# Relecture de la fusion du train25 (K1-14) — int6 **f7dcc0fc8d** (K1, 05.12 19:58Z)
+- **SHA relu : `f7dcc0fc8d`** (« P8-int6-pret », inbox/M3/20261205T194401Z), en avance rapide depuis 08003c70d5. Commits : 7ab27d7bbb (fusion de m3/train25-1205 @9a974c34a3 = prod 4673c252db + M13 e2, NZ berichte-leer, B, M12 lot 4), 7c8a8ec6c8 (règle de M9 : le 4e ✖ passe par netzIc), f7dcc0fc8d (lauf4).
+- Périmètre : seulement cette fusion et le commit 7c8a8ec6c8. Le reste de l'int6 a été relu plus haut, avec K1-1, K1-12 et K1-13 levés sur 08003c70d5. Les deux composants n'ont pas bougé dans l'int6 depuis.
+
+## Verdict : **GO** (K1-14 levé). Il ne reste aucun constat bloquant sur l'int6.
+
+**K1-15 (OK) : 137 A.** La prod du journal (front 4673c252db, base + … + 112300) est ancêtre de la tête, par 9a974c34a3. La tête contient **aussi** le train25 (9a974c34a3), qui n'est pas encore posé, et donc B. **Conséquence pour la pose : l'int6 ne peut partir qu'avec le train25 ou après lui.** Si M3 posait l'int6 seule, le train25 entrerait avec elle. Mes bancs ont tourné après la fusion.
+
+**K1-16 (OK) : 137 B.** La seule migration du delta est 112300 (`tagesbericht_mein_zwilling_lesen`, neuve). Elle n'est ni redéfinie ni appelée par l'int6. Les md5 de base des 13 fonctions ne changent pas, puisqu'aucune migration de l'int6 ni de la prod n'a bougé.
+
+**K1-17 (OK) : conflits de CODE, relus ligne à ligne.**
+- **NetzCockpit.jsx.** Toutes les lignes propres à l'int6 et toutes les lignes propres à la prod (au sens « absentes de la base commune ») sont présentes dans la tête, et aucune ligne n'est nouvelle : c'est une union stricte. Les deux seules lignes de la prod remplacées sont la signature de `WasWaereKarte` et son appel. La version de l'int6 garde tous les paramètres de la prod et ajoute `lastRepo`.
+- **NetzRegelTest.jsx.** Les 6 lignes en conflit (✖ ×4, ↩, ⏳/▶) sont recombinées en `glob ? <LinienIcon …/> : netzIc("…", li)`. `netzIc(e, false)` rend `e` à l'octet (netzLinien.jsx l.49-50). **Clés AUS** (`glob` = zwilling rejeu global, `li` = netz:audit_bild_1205) : chaque bouton rend la chaîne d'hier. **Sous `li` seul** : l'icône de M9, comme en prod. **Sous `glob`** : la carte premium de l'int6, comme avant la fusion. La ligne ⏳/▶ garde le cas `rechnet.global` de l'int6 dans les deux branches. 7c8a8ec6c8 applique la même forme au 4e ✖ (bloc du résultat global, propre à l'int6). « ✔ Übernehmen » n'est pas touché : c'est le reliquat connu, déjà en prod.
+- **Registres et listes** : ETAT-CIBLE.md/.json ne perdent que la ligne du lot 32 (note c, ligne unique `zwilling:schritt_steuerung_1204`) et la bemerkung T1 de la prod, prolongée par T1-greffe. vertretung : aucune migration perdue, ni de la prod ni de l'int6. Manifeste : 0 ligne perdue. JSON valides.
+
+## Bancs K1 sur f7dcc0fc8d (`--maxWorkers=1`, UTC PUIS Europe/Berlin ; variables factices, `BANK_TMP` dans le scratchpad)
+- Tous les fichiers de test qui citent NetzCockpit, NetzRegelTest, netzLinien ou audit_bild (45 fichiers) :
+  - hors navigateur : **33 fichiers, 951/951 UTC ; 951/951 Berlin** ;
+  - navigateur : **12 fichiers, 72/72 UTC ; 72/72 Berlin**.
+- zwilling-verteilung-1204-browser, seul (rouge de temps annoncé par P8 en Berlin, 1000–1037 ms pour une borne de 1 s) : **vert en UTC et en Berlin**. Aucune borne touchée. Remarque : ce banc est près de sa borne sous charge ; à surveiller, sans bloquer.
+- Je n'ai pas rejoué : netz 660, audit+design 1306, lauf4, manifeste ni build sur cette tête. Ce sont les chiffres de P8. Le delta ne touche aucune migration, et manifeste et build étaient verts sur 08003c70d5.
+
+## Pour la pose (§5), rappel des points K1
+- K1-2 : 201960 puis 101300 dans la même fenêtre %15, hors de 4 h et 5 h UTC, idéalement dans une seule transaction.
+- Retrait de l'int6 seule : 101300⁻¹ seulement. 201960⁻¹ refuse 55000, ce qui est voulu.
+- K1-15 : l'int6 part avec le train25 ou après lui.
+- K1-10 levé : `zwilling:schritt_steuerung_1204` s'allume juste après la pose (ordre de la propriétaire, 18:45Z).
