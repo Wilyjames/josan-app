@@ -11,6 +11,9 @@
 //   ④ (M40-I7B, 05.12, int7-bis) : l'intégration 7 se pose après l'int6 ; le monde B est donc « sans [...INT6, ...INT7] », puis INT6,
 //      puis INT7 (202210/202220 exigent 200700 de l'int6). Un ajout de liste : aucune assertion retirée, aucune borne relevée.
 //  Aucune donnée de personne, aucune donnée de paie.
+//  M40-P8 (05.12), décision D78 : 20261205101300 (int6, posée par M3 juste après 201960, dans la même fenêtre) s'ajoute à la pose
+//  de l'int6 (INT6_NACH). Dans B, 201960 écrase d'abord les corps du lot 2 de M12, puis 101300 pose M12 + T6a : l'état final
+//  doit être celui de A (ordre numérique, où 101300 passe après 100200 / 100910). Ajout seul : INT6 et ses assertions inchangés.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
@@ -35,6 +38,9 @@ const INT7 = [
   "20261204202220_netz_material_rueckgabe_lage.sql",
 ];
 
+// D78 : posée juste après 201960, dans la même fenêtre (ordre de pose réel)
+const INT6_NACH = ["20261205101300_fuhrpark_signal_regler_nach_lot2.sql"];
+
 const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecdef d, coalesce(p.proconfig::text, '') c,
   has_function_privilege('anon', p.oid, 'execute') a, has_function_privilege('authenticated', p.oid, 'execute') u,
   has_function_privilege('service_role', p.oid, 'execute') s
@@ -43,8 +49,8 @@ const STAND = `select p.oid::regprocedure::text sig, md5(p.prosrc) k, p.prosecde
 let A, B;
 beforeAll(async () => {
   A = await weltAufbauen();
-  B = await weltAufbauen({ ohne: [...INT6, ...INT7] });   // M40-I7B : l'int7 aussi hors du monde B, posée après l'int6
-  for (const f of INT6) await spielen(B, f);
+  B = await weltAufbauen({ ohne: [...INT6, ...INT6_NACH, ...INT7] });   // D78 : et sans 101300 ; M40-I7B : l'int7 aussi, posée après l'int6
+  for (const f of [...INT6, ...INT6_NACH]) await spielen(B, f);
   for (const f of INT7) await spielen(B, f);
 }, 3_600_000);
 afterAll(async () => { await A?.close(); await B?.close(); });

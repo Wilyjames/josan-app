@@ -141,12 +141,14 @@ describe("T15 adac_bis · ⑤ la sonde", () => {
 });
 
 describe("T15 adac_bis · ⑥ le double écrivain du navigateur", () => {
-  it("tSpeichern n'envoie aucun champ ADAC (constat du lot T4+T5) ; kv.speichern les écrit dans state:fuhrpark", () => {
+  // M40-P8 (05.12), décision M10 132 : le constat du lot T4+T5 (« tSpeichern n'envoie aucun champ ADAC ») est corrigé par la
+  // prod afd5b1e51c (adac-speichern de M9 : tSpeichern pose adac / adac_nummer / adac_bis) ; le cas l'affirme désormais (hier : toBe(false))
+  it("tSpeichern pose les champs ADAC (corrigé par afd5b1e51c, adac-speichern de M9) ; kv.speichern les écrit dans state:fuhrpark", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/fuhrpark/repository.js"), "utf8");
     const a = src.indexOf("async function tSpeichern(f)");
     expect(a).toBeGreaterThan(0);
     const koerper = src.slice(a, src.indexOf("\n}\n", a));
-    expect(/adac/i.test(koerper)).toBe(false);
+    expect(/adac/i.test(koerper)).toBe(true);
     expect(/adacBis: fahrzeug\.adacBis \|\| null/.test(src)).toBe(true);
   });
 });

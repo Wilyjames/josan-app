@@ -5,6 +5,9 @@
 //   · A1_INV_DIR (facultatif) : dossier des inverses à juger — la preuve « rouge avant » rejoue ce banc sur les inverses d'origine
 //     (f21546d428) : ② doit alors ÉCHOUER (l'inverse passe sous clé AN).
 // Aucune ligne effacée : on compte les notifications avant / après.
+// M40-P8 (05.12), décision D77 (a) étendue par M3 (10:24Z) : la prod 20261205100000 (train19) redéfinit material_bestand_ticken
+// après l'int5 ; 200140⁻¹ porte la garde md5 D77 (b). Dans ③, l'inverse de 100000 se joue donc juste avant 200140⁻¹ (ordre de
+// pose réel), avec la même vérification « passe » ; et 200140⁻¹ SANS lui rend 55000 (la garde mord). Ajout seul.
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -29,6 +32,7 @@ const setze = (k, v) => db.exec(v == null
 const procs = async () => (await q("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public'"))[0].n;
 const notif = async () => (await q("select count(*)::int n from public.notifications"))[0].n;
 const sql = (f) => fs.readFileSync(path.join(DIR, `${f}_inverse.sql`), "utf8");
+const spielenDatei = async (datei) => { await db.exec("begin"); try { await db.exec(fs.readFileSync(datei, "utf8")); await db.exec("commit"); return null; } catch (e) { await db.exec("rollback"); return e.code || String(e.message); } };
 const spielen = async (f) => { await db.exec("begin"); try { await db.exec(sql(f)); await db.exec("commit"); return null; } catch (e) { await db.exec("rollback"); return e.code || String(e.message); } };
 
 beforeAll(async () => { db = await basisAufbauen(); }, 600000);
@@ -55,6 +59,10 @@ describe("A1 · T4+T5 · les inverses refusent sous clé AN (55000), rien ne tom
     const n0 = await notif();
     for (const [f, keys, fn] of INVERSE) {
       for (const k of keys) await setze(k, "aus");
+      if (f === "20261204200140_material_bestand_niedrig_server") {   // D77 : la garde mord, puis l'ordre de pose réel
+        expect(await spielen(f), `${f} sans l'inverse de 20261205100000 (garde D77)`).toBe("55000");
+        expect(await spielenDatei(path.join(process.cwd(), "supabase/rollback/20261205100000_material_bestand_1064_inhalt_inverse.sql")), "20261205100000⁻¹").toBe(null);
+      }
       expect(await spielen(f), f).toBe(null);
       if (fn) expect((await q(`select to_regprocedure('${fn}') is null weg`))[0].weg).toBe(true);
     }
