@@ -51,5 +51,5 @@ queryClient.setQueryData(PROJEKTE_QK, { projekte: [voll, leer], nachtraege: regi
 createRoot(document.getElementById("root")).render(
   // la coque de la prod : .shell = colonne de navigation (var(--side-w)) + main.content ; la colonne reste vide ici
   <div className="app-bg"><div className="shell"><div aria-hidden="true" /><main className="content" data-bank-projekt={q.get("p") || "p-t51"}>
-    <QueryClientProvider client={queryClient}><ProjekteBereich data={{ weeks }} drole="master" akteur="Test (erfunden)" toast={() => {}} /></QueryClientProvider>
+    <QueryClientProvider client={queryClient}><ProjekteBereich data={{ weeks }} drole={q.get("drole") || "master"} akteur="Test (erfunden)" toast={() => {}} /></QueryClientProvider>
   </main></div></div>);
