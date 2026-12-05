@@ -171,3 +171,4 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 05.12 08:19Z — P8 (D70) : ses builds passées (C, int6) avaient pris les 4 vraies valeurs, en local seulement, jamais commitées. Builds refaites en factice, dist/ réels supprimés, bancs navigateur rejoués. P8 commence B en parallèle.
 - 05.12 R17 : fusion lot 29 → lot 32 (0c3bbd76e0) relue : GO (unions sans perte, aucun corps commun, 115+6+9 verts UTC/Berlin). Addendum dans A/relecture-netz-anwenden-zu.md.
 - 05.12 08:26Z — R17 : merge lot 29 → lot 32 (0c3bbd76e0) GO, 115/115 UTC et Berlin. Ligne en §5 du lot 32 écrite « M10 (par M40) » ; il attend la pose par M3.
+- 05.12 08:35Z — M40 contrôle : M10 décisions 132 (T15 ⑥ inversé → P8), 133 (hook factice → RC, plus tard), 134 (lot 29-bis → NZ après int7-bis) → D72. Lot 32 : ligne en §5 écrite, verrou M3 libre. NZ : int7-bis ② ③ poussés @1c22146b9b, bancs en cours.

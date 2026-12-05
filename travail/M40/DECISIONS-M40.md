@@ -196,3 +196,9 @@ Ajout à D70, 08:01Z : le hook `.claude/hooks/session-start.sh` construit dist/ 
 - Relecture par **R17**, qui ne l'a pas écrit (D20), pendant que l'int6 attend la décision de M10 sur T15 ⑥.
 - Quand le lot 32 sera dans la prod et que l'int6 la fusionnera : **une seule ligne ETAT-CIBLE** pour zwilling:schritt_steuerung_1204 (celle de T8, plus une phrase sur le lot 32), sinon t12 rougit. Ce point est pour P8.
 - NZ fait int7-bis ② ③ maintenant sur l'int6 @155f393566. Un dernier petit merge viendra avec la tête int6 finale.
+
+## D72 — 05.12 08:35Z · décisions 132 à 134 de M10 : répartition
+- 132 (T15 ⑥, inversé comme pour la 119) → P8, en commit séparé. Puis P8 fusionne le lot 29 (la prod du moment) dans l'int6 et envoie la tête finale à R17.
+- Prod du moment pour toutes les fusions (D67) : afd5b1e51c + lot 29, soit la tête m10/netz-zurueck-garde-1205 @4291a90c71. Une fois le lot 32 posé, on prend sa tête 0c3bbd76e0.
+- 134 (lot 29-bis : précondition pause_fragt, wording, manifeste, 3 cas de banc, garde 55000 sur 000520⁻¹) → **NZ**, après int7-bis. Relecture par RC. Il passe après int6 et C.
+- 133 (hook de démarrage factice, branche m10/hook-build-factice-1205, fichier sur main) → **RC** l'écrit après sa relecture du delta B ; R17 le relit. Il passe après int6 et C.
