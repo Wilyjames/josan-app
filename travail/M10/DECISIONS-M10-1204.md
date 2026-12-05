@@ -230,3 +230,7 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - Restent AUS (7 clés) : netz:testmodus_1201 ; planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft ; josan.arbzg_tor, geld_sicht.material ; ui:responsive_gesamt.
    - S'allument : les 6 autres (josan.vorwarnen, netz:qe_saisie_1202, notifications:kv, verlauf:kv, tagesbericht:datenschutz, todo:frist_erinnerung).
    Transmis en urgence à M3.
+130. Deuxième correction de la propriétaire, texte intégral : « geld_sicht.material peut etre allumé : elles touchent au temps de travail et à l'argent. La paie doit rester identique au contrôle. »
+   - S'allume : geld_sicht.material, avec un cmp paie IDENTIQUE.
+   - Restent AUS (6 clés) : testmodus_1201, arbzg_streng, woche_archivieren, treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt.
+   - S'allument en tout : 7 clés.

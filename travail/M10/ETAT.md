@@ -1093,3 +1093,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 07:38Z — correction de la propriétaire
 - « Nn les 4 groupes dpivent etre eteinte » → décision 129 : 7 clés restent AUS, 6 s'allument. Transmis en urgence à M3 (inbox/M3 et §5).
+
+## 05.12 07:38Z — 2e correction
+- geld_sicht.material s'allume (cmp IDENTIQUE). Décision 130 : 6 clés restent AUS, 7 s'allument. Transmis à M3.
