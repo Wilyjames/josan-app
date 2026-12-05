@@ -85,3 +85,28 @@ Base : prod du journal **9e6fed5808** (train19, CMP-PAIE-1122, entrée de 09:59:
 
 ## SHA
 tête 3d2914e44b · d0eda0d6e7 · base prod 9e6fed5808 · audit-ln 2b64784596 (TODO ea13800001) · josan-vorwarnen 990819601f · revert 83a786730e · lots 29/32 déjà posés en base 0c3bbd76e0
+
+---
+
+## ADDENDUM — fusion de train20 : m13/train-1205 @a94fd1d638 (M40-RV)
+
+Parents : 3d2914e44b (relu GO ci-dessus) et c64e02ad4e (prod train20). Merge seulement.
+
+### VERDICT : **GO**
+
+- **A.** a94fd1d638 contient c64e02ad4e et 3d2914e44b. Il n'y a aucun rebase.
+- **B. Recouvrement** entre le delta 9e6fed5808..c64e02ad4e (58 fichiers) et le lot : 13 fichiers.
+  - 10 d'entre eux sont les fichiers des lots 29 et 32 (0c3bbd76e0, présent dans les deux branches), identiques des deux côtés.
+  - Les 3 autres diffèrent vraiment :
+    - `docs/schalter/ETAT-CIBLE.{json,md}` : les ajouts de train20 sont gardés ;
+    - `vertretung-pglite.test.js` : c'est le seul fichier où la fusion diffère de ses deux parents. La liste NACH est l'union triée exacte, soit 168 entrées, identiques à celles de train20. Seuls des commentaires ont été ajoutés ; aucune assertion n'est touchée.
+- **Contenu propre au lot** : pour chacun des 18 fichiers du lot, le diff c64e02ad4e..a94fd1d638 est identique ligne à ligne au diff 9e6fed5808..3d2914e44b.
+- **Intouchables** : App.jsx, `_patchStand.js`, styles.js, roles.js, AuthGate.jsx et lohn.js sont identiques à 3d2914e44b. train20 ne touche pas App.jsx.
+  - La base reconstruite reste « gesetzt », avec 0 fehler, 22520 lignes et le sha ca1f37a2….
+- **C.** La fusion n'ajoute aucune fonction SQL au lot. Les migrations de train20 (fuhrpark, material, glocke lot 2) sont déjà en prod et hors du lot.
+- **Bancs rejoués par moi sur a94fd1d638** (un fichier à la fois, --maxWorkers=1, UTC puis Berlin) : les mêmes 17 fichiers que ci-dessus, avec les mêmes résultats.
+  - Ils sont tous verts, dont vertretung-pglite 24/24, tb-ersatz 28/28 et hint-rot seul 115/115.
+  - Les 5 gardes Berlin sont rouges seulement en UTC, et vertes à Berlin.
+  - `kontrollen --pruefen` sort à 0. Le manifeste a **0 écart**.
+  - Build factice : 140 assets, distPruefen 0, aucun hôte réel dans dist/. dist/ n'est pas commité.
+- **Captures** : la fusion ne change aucun écran du lot. Les arbitrages R1, R2 et R3 de M3 (11:27Z) restent acquis.
