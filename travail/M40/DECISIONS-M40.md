@@ -238,3 +238,4 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## Arbitrages App.jsx (M3, 05.12 11:40Z)
 - M12 lot 3 D9 : GO l.4735, une ligne, import dynamique seulement si z.matSeg (AUS = aucun chunk) ; MAX_ASSETS 140 à vérifier ; réépinglage séparé.
 - R17 Mein digitaler Zwilling : GO de principe pour 2 ajouts en fin de ligne (vue + import), sur des lignes qu'aucune couche de _patchStand ne touche (pas l.6127) ; numéros à confirmer à M3 avant commit ; réépinglage séparé. Portée : profils Büro ; app Mitarbeiter = reste à faire. Vertretung : fonction + nom affiché du titulaire, rien d'autre.
+- R17 Mein digitaler Zwilling : App.jsx l.719 (import statique, fin de ligne) et l.6129 (vue après le commentaire JSX) — GO M3 11:43Z ; lignes hors de toute couche de _patchStand ; réépinglage séparé.
