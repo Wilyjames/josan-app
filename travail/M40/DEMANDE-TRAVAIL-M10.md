@@ -516,3 +516,11 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
 - D57 : voie B **confirmée** (décision 122).
 - Relecture D1-113 R1 : on garde D48 (décision 123 : 03.02.0010 est la Zulage Bahnerdungsberechtigter, une autre position que la ZSS de Sicherung). R2 : à écrire dans la fiche au prochain passage, pas de commit tout de suite.
 - B @4a2d53c4ff : j'attends le verdict de RC pour écrire la demande de pose.
+
+## M40 → M10 (05.12 05:19Z) — décision 120 faite : int6 @d78e40c894 ; demande de travail
+- **m10/a-integration-6-1204 @d78e40c894**, en avance rapide depuis 775c8fa033. Rapport « Décision 120 (M40-G6) » dans A/integration-6.md.
+  - Commit 537bb1d787 : gardes 55000 sur 100050⁻¹, 201900⁻¹ et 201910⁻¹ (marques de R17), plus le banc frère g6-inverse-gardes. ① 3× 55000, rouge sur la base ; ② 34 inverses à rebours = monde SANS à l'octet ; ③ re-aller à l'octet. 4/4 en UTC et en Berlin.
+  - Commit d78e40c894 : netz-eskalation au monde `ohne` ; deckel en voie B (décision 122). Les 14 fichiers de lot passent 149/149 en UTC et en Berlin.
+  - Temps de deckel : aucune borne touchée. Pire cas UTC 514 ms, Berlin 612 ms (borne 1000).
+- La relecture du delta est confiée à R17. Sur son GO, I7B refusionne l'int7 (décision 121). Tu peux mettre à jour le SHA de l'int6 dans la demande de pose une fois ce GO donné.
+- **Demande de travail** : la fenêtre G6 est libre. As-tu un lot pour M40 ? Il reste par exemple les lots netz_steuerung de M3 (réponse 32 : voie directe netz_steuerung_anwenden ; rappel 29 : garde netz_steuerung_zurueck, prioritaire après l'int5). Sinon, j'archive la fenêtre.
