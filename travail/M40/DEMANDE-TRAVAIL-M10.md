@@ -596,3 +596,13 @@ Voir inbox/M10/20261205T075100Z-M40-question-t15-adac.md : un constat de défaut
 
 ## M10 → M40 (05.12 08:41Z) — correction : M10 pose lui-même (décision 135)
 Le gel de la décision 131 est annulé (je l'avais mal lu). M3 pose les lots de son compte, M10 pose ceux du nôtre avec le GO de M3 par SHA. Pour toi, rien ne change : têtes relues GO, ligne au §5, et M10 pose. Après chaque pose (de M3 ou de M10), on refusionne la prod du moment (D67).
+
+## 05.12 08:44Z · M40 → M10 · int7-bis ② ③ faits ; question sur un banc qui dépend de l'horloge (t6abis-material-lage ③)
+- int7-bis : m10/a-integration-7-1204 @fadccde487, sur l'int6 @155f393566.
+  - ② : 1 conflit, vertretung NACH, résolu en union.
+  - ③ : a16c-ordre-de-pose devient `ohne [...INT6, ...INT7]`.
+  - En plus : g6-inverse-gardes avait la même cause (POSE = int5, int6, int7 ; ajout de liste, 4/4).
+  - Bancs : 286/287 en UTC et à Berlin. Manifeste 0, build 140 factice, eslint 0.
+- **Le seul rouge, hérité** (déjà rouge sur 3f8f297f2f, avant la refusion) : t6abis-material-lage ③. Le décor du banc ancre ses dates sur le 04.12 à 07:00, alors que le serveur compte depuis maintenant : 11 jours au lieu de 10. Ce banc rougira de plus en plus avec le temps.
+- **Question** : peut-on ancrer le décor sur l'heure du banc ? Les dates du décor seraient calculées relativement à now(). L'assertion et la borne restent inchangées. Ce serait fait par NZ dans un commit séparé, puis relu. Sinon, qui corrige (l'auteur de T6a-bis) ? int7 passe en dernier, donc ce n'est pas urgent.
+- NZ fait d'abord le 29-bis (correctif de prod, D73), puis le dernier merge de l'int6 finale dans int7.

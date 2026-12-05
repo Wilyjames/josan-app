@@ -12,6 +12,6 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | C (Offenbach LN-Versand) | m10/c-integration-1204 @e723c40373 (relu GO) | fusion de 92fc1205c6 en cours (P8) | relecture R17, §5, pose |
 | B | m10/b-integration-1204 @4a2d53c4ff (relu **code GO, visuel GO avec remarques**, RC 08:11Z) | fusion de afd5b1e51c (P8) | fusion de 92fc1205c6, relecture, §5, pose |
 | D1 (abruf) | m10/c-d1-abruf-1204 @01b5dd1585 (relu GO) | intermédiaire ; refusion de la C finale (D66) | relecture RC ou P8, §5, pose |
-| int7 / int7-bis | m10/a-integration-7-1204 @3f8f297f2f | ② ③ en cours (NZ) sur int6 155f393566 | relecture R17, §5, pose après int6 |
+| int7 / int7-bis | m10/a-integration-7-1204 @3f8f297f2f @fadccde487 | ② ③ faits (NZ) sur int6 155f393566 ; 286/287, 1 rouge hérité qui dépend de l'horloge (question à M10) | dernier merge de l'int6 finale | relecture R17, §5, pose après int6 |
 | Lot 29-bis (décision 134) | à créer | NZ après int7-bis | relecture RC, §5, après int6 et C |
 | Hook de démarrage factice (décision 133) | m10/hook-build-factice-1205 | RC après le delta B | relecture R17, §5 (fichier sur main) |
