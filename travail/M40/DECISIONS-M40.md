@@ -166,3 +166,13 @@ Décision :
 - Règle : chaque lot fusionne la prod du moment juste avant sa ligne en §5, dans un commit séparé, et la même relecture couvre ce dernier merge. Bancs : zone touchée, lauf4 si un registre rougit (par le générateur), t12, manifeste, build 140, audit+design.
 - int6 : P8 fusionne afd5b1e51c maintenant, et R17 rend un seul verdict sur la tête finale.
 - Lignes en §5 : M10 autorise « M10 (par M40) » s'il tarde (décision 126).
+
+## D68 — 05.12 07:48Z · lot 29 : refus en 22023 plutôt qu'en 55000
+NZ a livré m10/netz-zurueck-garde-1205 @31773f1c32 : migration 20261205100700, clé netz:zurueck_garde_1205.
+Le client (fehlerAus, repository.js) remplace tout 55000 par « Nicht gespeichert — bitte erneut versuchen », alors qu'un 22023 affiche le message du serveur. La réponse 29 demande un « message clair en allemand » et aucun changement visuel. **On accepte donc 22023** : 55000 obligerait à toucher le client.
+R1 : 000520⁻¹, joué après le lot, efface la garde sans bruit (même cas que T0). On n'y touche pas ; c'est signalé à M3 dans la ligne en §5.
+Suite :
+- merge de afd5b1e51c (D67) ;
+- relecture par **RC** (D20), juste après son verdict sur B ;
+- ligne en §5 (M10, ou M10 par M40) ;
+- pose et allumage par M3.
