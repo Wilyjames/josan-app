@@ -101,3 +101,8 @@ M3 a posé int5 : prod = m3/int5-1205 @08fbe1140e = 86bb83e13b + régénération
 3. Enfin, elle fusionne 08fbe1140e dans **B** après le verdict de RC sur 4a2d53c4ff.
 Pour les fichiers lauf4 générés en conflit, on prend la version de la prod si le lot n'y touche pas. Sinon, on les régénère par le générateur dans un commit séparé (précédent D49), sans édition à la main. Chaque choix est dit.
 Relecture des deltas de fusion par une fenêtre qui ne les a pas écrits (D20) : RC ou R17, selon qui se libère en premier.
+
+## D59 — 05.12 05:43Z · P8, fusion de 08fbe1140e dans C : 3 conflits ajout / ajout → union
+Les 3 conflits sont ETAT-CIBLE.md, ETAT-CIBLE.json et supabase/baseline/manifest-abweichungen.json (« ausstehend »). Aucun ne porte sur un fichier lauf4. Il n'y a aucune ligne modifiée des deux côtés : la prod ajoute les entrées de l'int5, C ajoute ses gardes R1/R2 et 202010/202020.
+Résolution : union, sans rien réécrire. Les entrées de la prod d'abord, celles de C ensuite. JSON valide, aucun doublon.
+Contrôle : t12-etat-cible vert et db-manifest vergleich à 0 écart, en UTC et en Berlin. Le reste de la fusion est automatique.
