@@ -73,6 +73,16 @@ export const STAND_RECHT = "sonder.tagesbericht_stand";
 /** Le standard du code, tant que la table des droits n'est pas lue (comme le catalogue serveur, 20261124230000). */
 export const STAND_STANDARD = Object.freeze(["master", "chefin", "qm"]);
 export const MENUE_EINTRAG_STAND = "Tagesbericht · Stand";
+/** HOTFIX 05.12 (propriétaire, M10 09:31Z/09:36Z) — le ressort « Tagesberichte · Team » s'appelle « Digitaler Zwilling »,
+ *  sous la clé client `ui:ressort_zwilling_1205` (AUS = l'écran d'hier à l'octet). Libellés et ordre seulement : vues, keys,
+ *  segments d'URL et droits ne changent pas. Fiche : docs/schalter/ui-ressort-zwilling-1205.md. */
+export const ZWILLING_NAME_SCHALTER = "ui:ressort_zwilling_1205";
+export const ZWILLING_TITEL = "Digitaler Zwilling";
+export const ZWILLING_SATZ = "Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen.";
+/** Le nouveau nom est-il allumé ? Sans carte : éteint (le nom d'hier). */
+export function ressortZwillingAn() {
+  try { return schalterAn(ZWILLING_NAME_SCHALTER) === true; } catch { return false; }
+}
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */
 export function tagesberichtAn() {
@@ -284,7 +294,7 @@ export function tagesberichtNav(nav, allow, icon) {
   if (!Array.isArray(nav) || !Array.isArray(allow) || !tagesberichtAn()) return nav;
   const eintraege = [];
   if (allow.includes(TAGESBERICHT_ANSICHT) && !hatEintrag(nav, TAGESBERICHT_ANSICHT)) eintraege.push([TAGESBERICHT_ANSICHT, MENUE_EINTRAG, icon]);
-  if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, MENUE_EINTRAG_TEAM, icon]);
+  if (allow.includes(TEAM_ANSICHT) && !hatEintrag(nav, TEAM_ANSICHT)) eintraege.push([TEAM_ANSICHT, ressortZwillingAn() ? ZWILLING_TITEL : MENUE_EINTRAG_TEAM, icon]);   // hotfix 05.12 : AUS, la chaîne d'hier
   // M8 design3 (demande de la gérante, clé tagesbericht:design SEULEMENT) : « Stand » est déjà un onglet de la rangée de
   //  Tagesberichte Team (même condition : tagesbericht:erinnerung) — un compte qui a AUSSI la vue Team n'a plus l'entrée
   //  latérale en double. Stand sans Team : l'entrée reste (son seul accès). La vue reste permise (allow, tagesberichtMenue
