@@ -231,3 +231,10 @@ Proposition à M3 (inbox/M3/20261205T085600Z-…) : **main reprend la prod**, co
 La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par 20261204200140 (int5). Voie (c) :
 (a) le banc ② suit l'ordre réel de pose (int5, 100000, int6) ; la chaîne à rebours joue l'inverse de 100000 avant ceux de l'int5 ; le monde SANS est aussi sans 100000 ; ajouts seulement.
 (b) l'inverse de 200140 refuse (55000) tant que md5(prosrc) de material_bestand_ticken ≠ 941feaa8110d330275720c205f29c491 (corps de 200140) : jouer d'abord les inverses plus récents (100000 ; plus tard M12 lot 2 100500 → 100300). Banc de refus/passage. Fichier de rollback seulement, aucune migration réécrite. Relecture R17 avec l'int6.
+
+## D78 (M3, 05.12 11:40Z) — int6 × train20 : _fz_fs_soll, _fz_fs60_soll, _fz_tuev_soll, _fz_tuev60_soll redéfinies deux fois (question P8)
+201960 (int6, T6a) et le lot 2 de M12 (100200, 100910, en prod) partent des mêmes corps de base. Voie retenue : migration neuve de l'int6 20261205101300_fuhrpark_signal_regler_nach_lot2 = corps de M12 + lignes « -- lot T6a » de 201960 à l'octet, garde md5 des corps de M12 avant écriture ; inverse = corps de M12 à l'octet, 55000 sous zwilling:signal_regler_1204 AN ; 201960 inchangée, son inverse refuse tant que 101300 est posée (forme D77 b) ; a16 et g6 ② étendus par ajout dans l'ordre réel. Pose réelle : 201960 et 101300 dans la même fenêtre, à la suite. L'int6 n'est pas réécrite.
+
+## Arbitrages App.jsx (M3, 05.12 11:40Z)
+- M12 lot 3 D9 : GO l.4735, une ligne, import dynamique seulement si z.matSeg (AUS = aucun chunk) ; MAX_ASSETS 140 à vérifier ; réépinglage séparé.
+- R17 Mein digitaler Zwilling : GO de principe pour 2 ajouts en fin de ligne (vue + import), sur des lignes qu'aucune couche de _patchStand ne touche (pas l.6127) ; numéros à confirmer à M3 avant commit ; réépinglage séparé. Portée : profils Büro ; app Mitarbeiter = reste à faire. Vertretung : fonction + nom affiché du titulaire, rien d'autre.
