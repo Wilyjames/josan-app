@@ -1520,3 +1520,12 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - ALLUMAGE (staging 11:19Z, prod 11:20Z) : fuhrpark:glocke_lot2_1205 = an ; ui:ressort_zwilling_1205 = an (hotfix demandé par la propriétaire).
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front c64e02ad4e ; base + 20261205100700 + 20261205100800 + 20261205100000 + 20261205100100…100500 + 20261205100900…100920
+
+## 2026-12-05T11:36:00Z · M3 · LOT 29-bis posé : m10/netz-zurueck-garde-bis-1205 @6edf9df64a (migration seule ; front inchangé)
+- Revue : RC GO sur ac7b30a6bf (09:56Z) et GO sur la fusion du train19 @6edf9df64a (11:23Z). Bancs NZ : Berlin 734/734, UTC 730/734 (4 gardes Berlin seules) ; RC 98/98 UTC et Berlin ; manifeste 0 écart.
+- Préconditions : netz:pause_fragt_1204 = an et netz:zurueck_garde_1205 = an, en staging et en prod.
+- Preuve C : md5(prosrc) netz_steuerung_zurueck(integer,text,uuid) = 3d2796cfe43f703b0286ec0d2a165a5c (corps de 100700) en staging et en prod, revérifié juste avant la pose. Aucun objet commun avec train19 ni train20.
+- Migration 20261205101100 (pose-sure.sh) : staging 11:32:14Z, prod 11:33:26Z ; nouveau corps e005ec497e0cd1521ac189a520fd88ac = celui du fichier, dans les deux mondes. Message de refus sans « Grund » ni « Schutz » (22023).
+- cmp paie : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; prod f967c8e801d148708ddd17603f71d7be IDENTIQUE. err24 prod : 0 ligne.
+- Aucune clé nouvelle. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front c64e02ad4e ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100
