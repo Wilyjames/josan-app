@@ -1,6 +1,12 @@
 # Relecture indépendante — hotfix « Mein Zwilling premium » (R17), par M11, 05.12
 
-**Verdict : GO sur m10/mein-zwilling-premium-1205 @e44a62188e** (un commit, parent direct : la prod train25 9a974c34a3).
+**Verdict corrigé : NON sur e44a62188e** (21:45Z). Mon GO de 20:00Z était faux : M13, en relisant le train25b, a trouvé un rouge que j'avais manqué.
+
+- `src/__tests__/audit-schirm-rendu.test.js` est rouge sur e44a62188e, en UTC et en Berlin (573/575), et je l'ai confirmé. « tagesbericht/MeinZwillingPremium se peint sans poison » tombe : `undefined.heute`, props absentes ; c'est la 5e chute au lieu de 4.
+- **Mon erreur :** ma liste de 315 bancs prenait les lecteurs des fichiers touchés par leur chemin, mais pas ce banc transversal, qui rend tout composant exporté sans props. Le constat 6 plus bas est donc incomplet.
+- R17 corrige en ajoutant une garde sur les props. Je relirai le delta : l'assertion ne doit pas être affaiblie, AUS doit rester la prod, et audit-schirm-rendu doit être vert en UTC et en Berlin.
+
+**Verdict initial (20:00Z, caduc) : GO sur m10/mein-zwilling-premium-1205 @e44a62188e** (un commit, parent direct : la prod train25 9a974c34a3).
 
 ## Constats
 1. **Périmètre.** 15 fichiers, sans migration, sans RPC, sans droit, et App.jsx n'est pas touché.
