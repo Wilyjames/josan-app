@@ -93,3 +93,11 @@ Avec la garde de la décision 120, 201900⁻¹ joué hors ordre est refusé. Le 
 - (B) garder le monde complet et jouer 201990⁻¹ puis 201950⁻¹ avant chaque INV, dans le décor. Assertions et bornes intactes. **Retenue**.
 - (C) laisser M10 trancher.
 B suit le sens de la décision 108 (on défait dans l'ordre). Condition : si une mesure de temps dépasse sa borne, on s'arrête ; aucune borne relevée. Pour netz-eskalation, le monde `ohne: [201950, 201990]` est accepté (précédent A16c de la décision 108). Les commits sont séparés. M10 est informé et peut revenir dessus.
+
+## D58 — 05.12 05:45Z · prod 08fbe1140e (int5 posée) → fusion dans les lots en attente ; G6 → M40-P8
+M3 a posé int5 : prod = m3/int5-1205 @08fbe1140e = 86bb83e13b + régénération lauf4 seule (6 fichiers docs/AUTOPILOT/VT2609/LAUF-4/*.json). M3 demande « partez de 08fbe1140e » et place c-integration « après fusion de 08fbe1140e ». Décision :
+1. M40-G6 (finie, unpushed_work=false) devient **M40-P8**. Elle fusionne 08fbe1140e (merge, jamais rebase) d'abord dans **C** m10/c-integration-1204 @e723c40373.
+2. Ensuite, et seulement après le GO de R17 sur d78e40c894, elle fusionne 08fbe1140e dans **int6**, pour que la tête ne bouge pas sous la relecture. I7B fera l'étape ② (décision 121) sur cette tête-là.
+3. Enfin, elle fusionne 08fbe1140e dans **B** après le verdict de RC sur 4a2d53c4ff.
+Pour les fichiers lauf4 générés en conflit, on prend la version de la prod si le lot n'y touche pas. Sinon, on les régénère par le générateur dans un commit séparé (précédent D49), sans édition à la main. Chaque choix est dit.
+Relecture des deltas de fusion par une fenêtre qui ne les a pas écrits (D20) : RC ou R17, selon qui se libère en premier.
