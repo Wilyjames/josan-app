@@ -89,3 +89,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 23:00Z — contrôle horaire : int7 GO K1 ; train25b attend M11 ; C attend la fusion de P8 ; disque 49 %.
 - 06.12 23:10Z — la propriétaire autorise durablement tout déploiement (« mon oui est pour tout »), hors refus listés ; noté dans DECISIONS-M40.
 - 05.12 23:20Z — ordre propriétaire : M3 travaille seule, sans demander d'autorisation (DECISIONS-M40).
+- 05.12 23:25Z — ordre de nuit : M3 tranche seule et ne s'arrête pas ; objectif = tout posé au réveil de la propriétaire.

@@ -312,3 +312,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - M3 ne pose plus de question à la propriétaire. Elle pose, déploie et allume de façon autonome, dans le cadre de l'autorisation durable de 23:10Z et de ses refus.
 - Les garde-fous de responsabilité restent tous en vigueur : revue indépendante, bancs, staging avant prod, cmp paie, pas de DELETE, aucun secret ni nom.
 - Si un garde-fou technique de permission refuse une action, M3 ne le contourne pas. Elle l'inscrit dans le journal et dans STAND, et en informe la propriétaire dans son compte rendu, sans attendre de réponse pour continuer le reste.
+
+## 05.12 ~23:25Z — la propriétaire, pour la nuit
+- « S'il y a quelque chose, tu tranches selon ta recommandation. Tu n'arrêtes en aucun cas le travail parce que tu as une demande. »
+- M3 tranche seule tout point ouvert, selon sa recommandation, et le note dans DECISIONS-M40. Toute question soulevée par une fenêtre est arbitrée par M3 sans attendre.
+- Objectif : à son réveil, train25b, train27 (int7), C et D1 sont posés et leurs clés allumées, hors refus. Mêmes garde-fous de responsabilité.
