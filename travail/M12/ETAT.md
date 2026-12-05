@@ -125,3 +125,8 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Bancs 231 fichiers : Berlin 231/231 ; UTC 229/231 (banc-spielen hérité d'afd5b1e51c ; t45 ⑦ volume < 1 s, timing sous charge, identique avec et sans C1).
 - Captures : C1/C2 ne changent aucun écran → les 24 « vorher » valent « nachher ».
 - D1–D10, F1–F5 : signalés, en attente de décision M3.
+
+## 05.12 · lot 2 — ARRÊT et push sur ordre du propriétaire
+- m12/audit-glocke-lot2-1205 @c2a0812d3e : LN-Modus, D1, D3, D4, D5, D6 (bancs rouge→vert UTC/Berlin).
+- m12/audit-glocke-lot2-ui @0799974489 (fille) : F1 F2 F4 F5 EN COURS, non relu ; banc 22/22 vert, suite voisine non passée.
+- Pas fait : D7, D8, D10 ; captures F* ; banc complet.
