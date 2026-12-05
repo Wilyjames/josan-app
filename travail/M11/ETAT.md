@@ -78,3 +78,5 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - 05.12 05:35Z : intégration 5 de M10 en prod (08fbe1140e). Base désormais : 08fbe1140e.
 
 - 05.12 audit Projekte/Material sous la carte de prod. Branche m11/audit-projekte-1205 = 98ece8b7e5. D1 et D2 corrigés ; D3 à D7 à attribuer. Rapport : audit-projekte-1205/RAPPORT-AUDIT.md
+
+- 05.12 09:15Z ARRÊT sur ordre. Branche m11/audit-projekte-1205 = 28dc862046 (D1, D2, D3, D4, D7, infobulle). Balayage large inachevé, avec 1 échec non analysé (audit-schirm-rendu). Réponse : inbox/M11/20261205T0915Z-M11-reponse-branche-sha.md
