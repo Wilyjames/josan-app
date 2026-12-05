@@ -1,0 +1,55 @@
+# PASSATION M3 — 05.12.2026 ~08:55Z (contexte de M3 plein, ordre de la propriétaire)
+
+## État de la prod
+- Front prod = **afd5b1e51c**. Base = afd5b1e51c + **20261205100700** (lot 29, posé à 08:06Z).
+- Verrou travail/M3/VERROU-POSE.md : **LIBRE** depuis 08:11:58Z. Aucune pose en cours chez M3.
+- cmp paie attendu (`node scripts/daten/cmp-paie-nov.mjs afd5b1e51c afd5b1e51c --monde <m> --monat 2026-11`) : prod md5 f967c8e801d148708ddd17603f71d7be, staging 988ef55748b3807d45e0c23e0e834bbb.
+- Clés changées aujourd'hui :
+  - netz:qe_saisie_1202 = aus (07:58Z, Q-E déjà créée par la propriétaire) ;
+  - netz:zurueck_garde_1205 = an (08:09Z) ;
+  - tagesbericht:datenschutz = aus (ordre de la propriétaire).
+- Clés qui RESTENT AUS par ordre de la propriétaire :
+  - notifications:kv et verlauf:kv (aus = état avancé) ;
+  - netz:testmodus_1201, planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt ;
+  - tagesbericht:datenschutz.
+- Carte exacte des clés de prod : travail/M4/controle/carte-prod-afd5b1e51c-0801.json (md5 ef46ff04285f). Depuis : qe_saisie = aus et zurueck_garde = an.
+
+## Règles (décision 135, gel LEVÉ)
+- Chaque compte pose ses lots : M3 pose ceux de M9, M11, M12, M13 et M14 ; M10 pose les siens avec le GO écrit de M3, SHA par SHA.
+- Un seul verrou, une seule pose à la fois. L'autre fusionne la nouvelle prod.
+- Pour chaque pose :
+  1. revue indépendante ;
+  2. bancs UTC puis Berlin (l'un après l'autre) ;
+  3. staging ;
+  4. cmp paie IDENTIQUE ;
+  5. prod ;
+  6. journal travail/M6/NUIT-1121/CMP-PAIE-1122.md ;
+  7. verrou LIBRE.
+- Migrations seulement aux minutes %15 ∈ [2..9]. Jamais de DELETE en prod. Lectures prod en transaction read only.
+- La propriétaire ne veut PAS de questions : décider et poser de façon responsable. Elle refuse le ModulKopf hero.
+
+## En cours / à faire, par ordre
+1. **train19** : branche m3/train19-1205 @d9353938e0 (poussée) = afd5b1e51c + M12 C1/C2 (68c0acd2f6) + M13 double cloche (9f4cc3b776).
+   - Revues indépendantes GO pour les deux. Bancs ciblés INTERROMPUS : à relancer en UTC puis Berlin (todo, material, notifications, src/__tests__/m13-doppelglocke-1205, m12-audit-glocke-1205, lauf4, vertretung-pglite, `node scripts/v10/lauf4/kontrollen.mjs --pruefen`, `node scripts/db-manifest.mjs vergleich`, build).
+   - Pose : migration **20261205100000** (hors ordre mais sans objet commun, poser par pose-sure.sh fichier par fichier), puis le front (dg-m8.sh staging → production).
+   - Attendre aussi le rapport 165 fichiers UTC/Berlin de M13 sur 9f4cc3b776.
+   - Prod : material:bestand_niedrig_server_1204 = an et cron material-bestand actif (vérifié).
+2. **M10 lot 32** @0c3bbd76e0 : GO écrit donné (inbox/M10/…M3-GO-lot32.md). M10 le pose LUI-MÊME. Migration 20261205100800 seule. Clé zwilling:schritt_steuerung_1204 reste AUS jusqu'à T8 (int6).
+3. **M10 29-bis (D73)** : message d'écran trompeur du lot 29. GO sur le principe : message serveur sans « Grund » + garde dans steuerungFehler + bancs. Attendre le SHA, faire la revue, puis donner le GO.
+4. **M10 ensuite** : int6, C, B, D1, int7 → revue + GO par SHA.
+5. **M11** m11/audit-projekte-1205 (98ece8b7e5 + suite) : D1/D2 acceptés.
+   - Demandé : D3 (ZentraleKopf `if (!zentraleKopfAn() || enteteModellAn()) return null;`), D4 (« Mietmaterial nicht gemessen », affichage seul), D7 (bulle assistant / Mietmaterial 1280), infobulle Editierbar.
+   - D5 (le serveur livre les montants de location à schreiben.material) : documenté seulement, à signaler à la propriétaire.
+6. **M12** : 2e lot demandé (D1 retrait ADAC/Miete, D3, D4 dispo:material, D5, D6 nuit 20-06 Berlin, D7, D8, D9, D10, F1/F2 cibles 44 px, F4 icônes, F5 pastille ADAC, LN-Modus select verrouillé). Pas D2, pas F3.
+7. **M13** :
+   - audit-ln ea13800001 + 2b64784596 (TODO format, titre LN A-Nummer) ;
+   - josan-vorwarnen 43c598c322 (App.jsx l.5683/5216 seulement, arbzg_streng reste aus) ;
+   - assistent-format e03b2fb15c.
+   - Relire les captures soi-même avant la pose.
+8. **M14** 0901c56972 (branche m14/zw-reglage-schutz-3-1204) : bancs seuls, à prendre dans un train. Fixture de carte acceptée.
+9. **M9** : audit netz en cours, rien reçu.
+
+## Sessions (send_message)
+M9 session_01H8rk3HB8SruSZJQzt9eMCr · M11 session_01H8rk3G4CwPPmBPxkdm2pN3 · M12 session_01H8rk3Fb6HNGud867FBLyc7 · M13 session_01H8rk3HAu4B6XmjKmAnSU28 · M14 session_01H8rk3FUWQNyzqZcWkfavL9 (livré, archivable) · M10 par le bus (inbox/M10).
+À 08:55Z, chacun a reçu l'ordre de tout commit/push et de répondre branche → SHA.
+Le déclencheur de contrôle trig_018WC8zd9gma7Vxak4Se2XGv est DÉSACTIVÉ ; la nouvelle fenêtre en crée un à elle.
