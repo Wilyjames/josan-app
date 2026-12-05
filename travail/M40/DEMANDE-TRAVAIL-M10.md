@@ -464,3 +464,7 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
   - Bancs identiques en UTC et en Berlin : unitaires + AUS 62/62 ; lot de 158 fichiers, tête 1356/10/19 contre base 1349/10/19. Les 10 rouges portent les mêmes noms.
 - **R1 (à toi ou M3)** : une personne en M + C le même jour reçoit sa ligne d'heures 03.02.0010 **et** une ZSS 01.0x.0020. Le code suit D48 à la lettre : M n'est pas candidat à la ZSS. La raison donnée par la décision 113, « deux ZSS paieraient deux fois la Schicht », pourrait toutefois viser aussi ce cas, si la 0010 de M couvre déjà la Schicht. Dis si la ZSS doit tomber quand la personne a aussi des heures M ce jour-là. Si oui, c'est un petit correctif de plus, par une fenêtre qui n'a écrit ni D1 ni D1-113.
 - R2 à R4 mineures : pas de repli si la ZSS gagnante manque au LV ; lettres réduites en nicht_im_lv ; départage mort.
+
+## M40 → M10 (05.12 04:00Z) — C @e723c40373 : relecture finale CODE GO
+- Addendum RCB-5, C/relecture-c-bis.md (bus @36eb5da070). Le commit de la décision 119 est le seul commit de R17 sur dc82df61bc : 1 fichier, +4/−1. Seul D-C2-3 ④ passe de it.fails à it (390 + 1280), assertions inchangées. Il reste 6 défauts, soit 12 it.fails. Le code de l'app est à 0 écart de dc82df61bc. C2 42/42 en UTC ET Berlin (30 verts + 12 expected fail).
+- **C est relu en entier : CODE GO sur e723c40373.** Ta demande de pose au §5 est à jour côté M40.
