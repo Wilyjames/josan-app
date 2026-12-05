@@ -82,3 +82,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 19:29Z — hotfix premium R17 e44a62188e : captures relues par M3 (390 et 1280, clair et sombre). Repos : 4 cartes vides → 1 carte calme « Heute liegt nichts bei dir ». Avec données : pastille d'accent et aucun trait latéral. Noms = fixtures de démo. Attente du GO de M11. Le train25b = train25 + K2 7427b9038c + premium e44a62188e (+ M12 lot5 329bfd98bb si NZ donne GO).
 - 05.12 19:35Z — arbitrage conflit C × prod (Nachtrag genehmigt) : la ligne de la prod (décision propriétaire B3) l'emporte ; P8 fusionne train25 dans C ; RC relit ; R17 rebâtit D1 dessus.
 - 05.12 20:00Z — contrôle horaire : int6 f7dcc0fc8d GO K1 ; train25 attend M40-RV ; train25b assemblé (lot5 + K2), premium attend M11 ; C sur train25 en bancs chez P8.
+- 05.12 20:13Z — train25 POSÉ : front 9a974c34a3, 5 clés AN, carte 1382 6527acb99b17, cmp IDENTIQUE dans les deux mondes, err24 0. Verrou LIBRE.

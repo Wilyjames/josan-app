@@ -22,3 +22,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | Lot Admin « Digitaler Zwilling » (NZ) | m10/zwilling-admin-voll-1205 @9544f12474 (migration 20261205102200) | **EN PROD** (M3 : staging 14:02Z, prod 14:05Z ; clé zwilling:admin_voll_1205 an 14:08Z ; cmp IDENTIQUE) | fichiers au front par un train suivant |
 | Train23 (M12 lot 3 Fuhrpark D9 D10 F4 F5) | m3/train23-1205 @8de73ed3ef (migrations 100930, 100940) | **EN PROD** (M3 : migrations 14:19Z, front 14:25Z ; clé fuhrpark:glocke_lot3_1205 an 14:29Z ; cmp IDENTIQUE) | — |
 | 05.12 16:41Z | train24 | m3/train24-1205 @4673c252db | Mein digitaler Zwilling (112300) + M9 Netz (audit, hotfix So entscheidet) + fichiers Admin | clés zwilling:mein_zwilling_1205, netz:audit_bild_1205 AN 16:46Z | cmp IDENTIQUE, err24 0 |
+| 05.12 20:07Z | train25 | 9a974c34a3 | e2 + berichte-leer + B + M12 lot 4 ; 5 clés AN ; carte 1382 6527acb99b17 ; cmp IDENTIQUE |

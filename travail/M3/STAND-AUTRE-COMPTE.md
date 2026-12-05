@@ -83,3 +83,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - C sur train25 (p8/c-sur-train25-1205) : bancs P8 en cours, puis relecture RC → train26b.
 - train25b (m3/train25b-1205, local) : lot5 M12 (GO NZ) + K2 (GO NZ) fusionnés ; hotfix premium R17 en attente du GO de M11.
 - D1 : R17 la rebâtit sur C résolu ; relecture K1.
+
+
+### 20:13Z — train25 POSÉ
+- Prod = 9a974c34a3, carte 1382 6527acb99b17. **Toute branche prête doit CONTENIR 9a974c34a3.**
+- Suivant : int6 f7dcc0fc8d (GO K1), migrations 201960 puis 101300 dans une même fenêtre, puis front ; ensuite schritt_steuerung AN. Puis train25b, puis C (train26b).

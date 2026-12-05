@@ -1573,3 +1573,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Clés zwilling:mein_zwilling_1205 = an et netz:audit_bild_1205 = an (staging 16:46:22Z, prod 16:46:23Z) ; carte prod 1377, e4dcc23de24f ; cmp staging 988ef557… et prod f967c8e8… IDENTIQUE après les clés ; err24 0.
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front 4673c252db ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200 + 112300
+
+## TRAIN25 — 05.12 (M3) — front 9a974c34a3 (e2 + NZ berichte-leer + B + M12 lot 4), aucune migration
+- Relectures : M40-RV GO sur les fusions (revue-train25-fusions.md), plus K1 (e2, B), M13 (berichte-leer) et NZ (lot 4).
+- Bancs M3 sur la tête, 2138 fichiers : verts en UTC puis en Berlin. 3 rouges de temps sous charge, verts rejoués seuls. lauf4 kontrollen rc 0 ; db-manifest 0 écart.
+- Front staging 20:01:43–20:04:17Z, bundle index-Cm7GqX7h.js ; smoke 0 pageerror.
+- Front prod 20:04:40–20:12:01Z (deploy 20:06:59–20:07:42Z) ; carte inchangée (1377) ; err24 +5 min : 0.
+- Clés AN, staging 20:12:24Z puis prod 20:12:25Z : einsatzsteuerung:avis_eine_pro_woche_1204, planung:fond_lesen_ohne_cas_1204, verwaltung:nicht_planbar_rueckzug_1204, rechte:rt_wieder_lesen_1204, fuhrpark:emoji_lot4_1205. glocke:panel_v2 était déjà an.
+- Carte prod 1382, 6527acb99b17.
+- cmp, avant/après le deploy et après les clés : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE, prod f967c8e801d148708ddd17603f71d7be IDENTIQUE.
+- err24 0 ; smoke 0.
