@@ -1,1 +1,1 @@
-PRIS M3 m3/int5-1205 08fbe1140e 2026-12-05T05:17:21Z (int5 M10)
+LIBRE 2026-12-05T05:34:06Z (après int5, prod = 08fbe1140e)

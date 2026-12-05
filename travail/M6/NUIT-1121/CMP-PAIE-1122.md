@@ -1415,3 +1415,23 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - staging : cmp IDENTIQUE ; smoke 0 erreur.
 - prod : deploy 01:10:24Z → 01:11:13Z ; cmp IDENTIQUE (9686091ea6 et b00df8f9fd) ; carte INCHANGÉE ; 0 erreur.
 - prod = 36f731e830
+
+## 2026-12-05T05:34:06Z · M3 · INTÉGRATION 5 (M10, autre compte) posée en PROD : m3/int5-1205 @08fbe1140e = m10/a-integration-5-1204 86bb83e13b + régénération lauf4 (base 36f731e830)
+- 18 migrations 20261204100050 → 201910 (eskalation G2, geld_stufe1 T0, fuhrpark TÜV/FS/ADAC 60 j, material miete/bestand, netz D2/T2/T1, cockpit, pause_fragt, deckel/ablauf).
+  - staging : 05:17:33Z → 05:19:43Z.
+  - prod : 05:23:3x → 05:25:47Z, hors minutes %15 ∈ {0,1,14}.
+  - relu en prod : 18/18 dans schema_migrations ; 5 crons planifiés, qui rendent « aus » tant que leur clé est AUS ; aucune clé *_1204 à AN avant la pose.
+- edge netz-vorschlaege, posée après les migrations : staging v11 05:20:16Z, prod v11 05:26:17Z (--yes, ordre permanent de la propriétaire de poser sans la déranger).
+- front : staging cmp IDENTIQUE, smoke 0 erreur ; prod deploy 05:28:46Z → 05:29:28Z, cmp IDENTIQUE (9686091ea6 et 36f731e830), carte INCHANGÉE (1353 clés), 0 erreur, notifications [].
+- revues indépendantes (M3), GO toutes les deux :
+  - migrations : aucun DELETE, ni paie ni écriture d'argent ; geld_stufe1 réduit seulement ; SECURITY DEFINER avec search_path et revoke ; aucun vault.
+  - front : clés AUS = prod inchangée ; aucune donnée personnelle dans les .gen.json.
+- bancs M3 sur 1838 fichiers :
+  - UTC : 1824 verts. Les 9 rouges : 4 gardes lauf4 « Berlin seulement », 3 gardes de lanceur (p015, SONDES_DIST), 2 lauf4 régénérés puis verts.
+  - Berlin : 1830 verts ; 3 rouges, les gardes de lanceur.
+- TOUTES LES CLÉS RESTENT AUS. Conditions d'allumage :
+  - netz:antrag_art_1204 : pas sans l'accord explicite de la propriétaire (lit le type des demandes Urlaub/Krank/Vorschuss) ;
+  - netz:geld_stufe1_1204 AVANT fuhrpark:adac_frist_1204 et material:* ;
+  - fuhrpark:adac_frist_1204 et material:bestand_niedrig_server_1204 non allumables en l'état (données ; destinataire) ;
+  - les inverses se jouent strictement dans l'ordre inverse.
+- prod = 08fbe1140e
