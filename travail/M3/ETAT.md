@@ -47,3 +47,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - Prod lue au journal : front afd5b1e51c, base + 20261205100700. Verrou LIBRE depuis 08:11:58Z.
 - Les sessions M9, M11, M12, M13 et M14 sont dans l'autre compte : cette fenêtre ne peut ni les joindre ni les archiver. Leurs réponses passent par le bus.
 - File : train19, puis le lot 32 et le 29-bis, int6, C, B, D1, int7 ; ensuite M11, le 2e lot de M12, M13, M14 et M9.
+- 2026-12-05T09:10:38Z lot 32 posé (staging 09:03Z, prod 09:05Z), cmp IDENTIQUE ×2, verrou LIBRE. M9 et M13 relancées dans ce compte (sessions …4QBuDr4 et …5u7xsLL), avec R17 et RC comme relecteurs indépendants.

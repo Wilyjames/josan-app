@@ -1492,3 +1492,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - 2026-12-05T07:55:21Z · M3 · tagesbericht:datenschutz = aus en staging ET en prod. Ordre de la propriétaire dans la fenêtre M3 : « Ca tz l eteind ». cmp prod après : après afd5b1e51c : lignes 40 (Baustelle 40, Büro 0) · md5 f967c8e801d148708ddd17603f71d7be VERDICT : IDENTIQUE 
 - 2026-12-05T08:00:15Z netz:qe_saisie_1202 repassée à aus (staging 07:57:18Z, prod 07:58:02Z) : la propriétaire confirme que « Q-E anlegen » a déjà été cliqué. cmp paie IDENTIQUE dans les deux mondes.
 - 2026-12-05 lot 29 (M10/M40-NZ, 4291a90c71) : revue indépendante GO (garde avant toute écriture, aucune donnée de paie lue, inverse exact, banc 14/14). Migration 20261205100700 seule (aucun changement front) : staging 08:05:05Z, prod 08:06:13Z. cmp paie IDENTIQUE staging et prod. Réserve de revue « pause ⏸ » levée : netz:pause_fragt_1204 = an dans les deux mondes. Clé netz:zurueck_garde_1205 = an staging 08:08:36Z, prod 08:09:35Z, cmp IDENTIQUE ×2. Code front prod inchangé : afd5b1e51c.
+
+## 2026-12-05T09:10:38Z · M3 (nouvelle fenêtre, décision 143) · LOT 32 posé : m10/netz-anwenden-zu-1205 @0c3bbd76e0 (migration seule ; front inchangé)
+- Revue : GO M3 (08:48Z) et relecture indépendante M40-R17 GO (addendum sur la fusion du lot 29). Preuve C (décision 137) : md5(prosrc) de netz_steuerung_anwenden = 156496a084a7d27457c32b07634454af en staging ET en prod, égal au corps attendu de 20261201003700.
+- Migration 20261205100800 posée avec pose-sure.sh : staging 09:03:25Z, prod 09:05:32Z (minutes 03 et 05, %15 ∈ [2..9]). Nouveau corps 042bce05144b4039ddcd5b84a20ae7e3 = celui du fichier, dans les deux mondes.
+- cmp paie : staging après = 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; prod après (09:07Z) = f967c8e801d148708ddd17603f71d7be IDENTIQUE. Smoke staging : 0 erreur (iPhone 12, Pixel 5). err24 prod : 0 ligne.
+- Clé zwilling:schritt_steuerung_1204 : absente de read_from = AUS dans les deux mondes ; elle s'allume après la pose de T8 (int6).
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front afd5b1e51c ; base + 20261205100700 + 20261205100800
