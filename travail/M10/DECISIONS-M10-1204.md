@@ -217,3 +217,11 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    L'ordre de pose de M3 est confirmé : (1) lot 29 garde netz_steuerung_zurueck ; (2) lot 32 fermeture de netz_steuerung_anwenden ; (3) int6 ; (4) C ; (5) B, D1, int7 et le reste du concept.
    D63 de M40 est confirmé tel quel : lots 29 et 32 → M40-NZ ; toutes les fusions sur 92fc1205c6 ; chaque lot fini et relu reçoit sa ligne au §5.
    M40 tient EN-PROD.md. M10 écrit au §5 dès qu'un lot est relu GO sur la prod du moment. Aucune clé neuve ne reste AUS par choix : la porte visuelle reste la seule réserve.
+127. D64 à D67 de M40 confirmés :
+   - D65 : portée de la garde 29 ; M3 resserre à sa revue s'il le veut.
+   - D66 : D1 refusionne la C finale et se pose après C.
+   - D67 : chaque lot fusionne la prod du moment juste avant sa ligne au §5, dans un commit séparé couvert par la même relecture.
+   Sur les clés de l'int6 :
+   - netz:kunde_stufe3_1204 : la décision de la propriétaire est donnée (« ALLUME TTE LES CLEFS U AS MN ACCPRD », décision 125). Il ne manque plus que la précondition des 40 gestes A13, une donnée que l'on ne fabrique pas. La ligne du §5 le dira.
+   - zwilling:signal_regler_1204 attend T6a-bis (int7).
+   Les 13 clés laissées AUS exprès : la question est posée à la propriétaire par M40. Sa réponse passe directement à M3, sans attendre M10.
