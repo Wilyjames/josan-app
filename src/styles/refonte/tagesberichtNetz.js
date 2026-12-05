@@ -9,10 +9,14 @@
 //   ③ Le repère « ≡ » des titres de section (::before, Abläufe et Aufträge) : --tbd-nacht en sombre est le bleu nuit de la
 //      carte (1,2:1, invisible) → --tx-muted sur --flaeche-hoch, comme les autres repères en sombre.
 //  Le contraste du primaire Tagesbericht (.tb-knopf-prim) : primaerKnopf.js ③ ④.
+//   ④ (05.12, lot E) les icônes au trait qui remplacent les emoji du Netz (netzLinien.jsx, clé netz:linien_icon_1205) : posées
+//      sur la ligne du texte, jamais écrasées dans un bouton flexible.
 // ============================================================
 export const REFONTE_TAGESBERICHT_NETZ_CSS = `
 .shell .content [data-anker="tagesbericht.netz.cockpit"] :is(.tb-knopf-prim.tb-knopf-prim,b,strong){font-weight:var(--fw-text)}
 .shell .content [data-anker="tagesbericht.ablauf.meine"][data-anker] :is(h3,.tb-ablauf-titel,.tb-ablauf-stand){font-weight:var(--fw-text)}
 .shell .content [data-anker="tagesbericht.netz.cockpit"] .jw .jw-wert{white-space:normal;overflow-wrap:break-word;text-overflow:clip;overflow:visible}
 [data-theme=dark] .shell .tb-modul[data-design] :is([data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]){--tb3r-sek:var(--tx-muted);--tb3r-sek-fl:var(--flaeche-hoch)}
+.shell .tb-netz-ic{display:inline-block;flex:0 0 auto;vertical-align:-.2em}
+.shell button.tb-hinweis > .tb-netz-ic{margin-inline-end:.35em}
 `;
