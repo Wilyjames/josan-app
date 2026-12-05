@@ -98,6 +98,9 @@ const FAELLE = {
 // Audit TB lot A (28.11.2026, clé design) : sous les deux cartes « saisie an… », « team kalender » seul re-mesuré
 // (KOMPAKT_EMPREINTE_AUFNEHMEN) — le Kalender ne compte plus « offen » un jour posé Feiertag ni un jour hors affectation
 // (sollTage reçoit zuordnungen et tage, comme le serveur et le Cockpit) ; aucune autre case, aucune autre carte ne bouge.
+// NZ berichte-leer (05.12, demande M3, relecture M13) : sous les deux cartes « saisie an… » (clé design allumée), « team lesen »
+//  seul re-mesuré (KOMPAKT_EMPREINTE_AUFNEHMEN) — l'état vide de PersonLeser dit « … erscheint hier. Schreiben kann ihn nur die
+//  Person selbst. » au lieu de « … erscheint hier, nur zum Lesen. » ; aucune autre carte, aucun autre écran ne bouge.
 // DSGVO2 (20261128413000, 28.11) : le texte Art. 13 v5 corrigé (sans les deux champs retirés, Vermerk sans personne) —
 //  les écrans « mein … » des cartes qui allument tagesbericht:datenschutz REMESURÉS par ce banc, les autres inchangés ;
 //  konstanten.js de a4bd41e9d2 remis rend les anciennes empreintes à l'octet (vérifié) : la cause est le texte seul.
@@ -198,7 +201,7 @@ const EMPREINTE = {
     "mein band": "c7f5578faf29284c5c5c0b0202745715dec708c83789d9272a2150794e8847e4",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "2e452fea2d5a2cd3796c4f5c0e27b2a4af8c2bd4d854b6a51ced16beaf7edabb",
-    "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
+    "team lesen": "32bfaa74502e1e4bfdc99d8162d90a908b69bb733281f46368f1663774061573",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
     "editor gestern": "d9b4242465c4012688b3b91afe02b8030c026ff5be60128690d8d5c45e58e6a1",
     "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
@@ -224,7 +227,7 @@ const EMPREINTE = {
     "mein band": "c7f5578faf29284c5c5c0b0202745715dec708c83789d9272a2150794e8847e4",
     "team cockpit": "c3c9b8444532bc9ddd7869f57c084a691175aa2f6a85ce0b733b638c73a7f26b",
     "team kalender": "2e452fea2d5a2cd3796c4f5c0e27b2a4af8c2bd4d854b6a51ced16beaf7edabb",
-    "team lesen": "fde05529fea2396bfbf1ffcf6711e940d98ed53cf3885cad4e9a0126c441ae40",
+    "team lesen": "32bfaa74502e1e4bfdc99d8162d90a908b69bb733281f46368f1663774061573",
     "editor heute": "afa49c6f0363a5b5db8fed11276a01b1cf4034ba1424032b898a2409560ef22b",
     "editor gestern": "d9b4242465c4012688b3b91afe02b8030c026ff5be60128690d8d5c45e58e6a1",
     "editor lesen": "cce1671b8d3365d53f33465d4945eaa089925f154a933adb3190bbf3e7f764f0",
