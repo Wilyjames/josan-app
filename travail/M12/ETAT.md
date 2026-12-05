@@ -1,5 +1,7 @@
 # M12 — OF-2 envoi e-mail Graph (clé ln:mail_ms_1203, AUS)
 
+> **05.12, 15:13Z — LOT 4 « emoji Fuhrpark » PRÊT** : `m12/lot4-emoji-1205` @ **37202e723b** (base prod 8de73ed3ef, lot 3 en prod au train23). Clé client `fuhrpark:emoji_lot4_1205` AUS, aucune migration. 8 bancs épinglés adaptés (commit 18282dd059). UTC 824/824, Berlin 822/824 (2 bornes de temps, vertes seules tête et base). Captures lot4-emoji (48). Rapport : inbox/M3/20261205T151355Z-M12-lot4-emoji-pret.md. Relecteur M40-RV.
+
 > **05.12, 13:05Z — LOT 3 PRÊT** : `m12/lot3-1205` @ **d75fc304b6** (base prod 2a6dfe85c4, train21 fusionné). D10 30/7 (100930), D9 (100940 + App.jsx l.4735, GO M3, réépinglé _patchStand 9cb1d056…), F5, F4. Clé `fuhrpark:glocke_lot3_1205` AUS. Bancs UTC puis Berlin, build 140 assets (= base), manifest 0, captures lot3-ui (48). Rapport : inbox/M3/20261205T130534Z-M12-lot3-pret.md. Relecteur RC. En attente M3.
 Branche m12/of2-mail-1203 @ 1d1c5609f0 (rendu 1 : 3515ecb02a ; suite : a72d36e5ca) (base prod 75379f8d45 + merge M9 m9/offenbach-of1-db-1203 @ afdd16e3b4 pour lnNummer/lnNummerKern).
 Spec : travail/M3/OFFENBACH-LN-MAIL-1203.md. Fiche : docs/schalter/ln-mail-ms-1203.md (gestes de pose staging → prod).
