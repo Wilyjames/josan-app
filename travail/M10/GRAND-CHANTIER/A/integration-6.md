@@ -893,3 +893,59 @@ Base : 51df857101 (relue par K1 : NON, constat bloquant K1-1, travail/M40/REVUE-
 Liste et ordre inchangés (integration-6.md, « Clés à allumer »), toutes AUS à la pose ; je n'allume rien. Deux précisions :
 - **`zwilling:schritt_steuerung_1204` (K1-10)** reste AUS. Elle ne s'allume qu'après la vérification par la propriétaire de `netz_schritt_steuerung_ende_katalog()`.
 - `zwilling:signal_regler_1204` et `fuhrpark:glocke_lot3_1205` peuvent être AN ensemble : la composition est prouvée par a16e (§4).
+
+
+## Fusion du train25 (K1-14) — M40-P8, 05.12 ~18:00–19:45Z — tête f7dcc0fc8d
+Base : 08003c70d5. K1 a levé K1-1, K1-12 et K1-13 (inbox/M3/20261205T171937Z). Il restait K1-14 : la prod a avancé (train24 4673c252db), et sa fusion donne des conflits de CODE. M3 demande de fusionner la tête du train25, `m3/train25-1205` @**9a974c34a3** : elle contient 4673c252db, M13 e2, NZ berichte-leer, B et le lot 4 de M12. Merges seulement.
+
+### 1. Commits
+| commit | objet |
+|---|---|
+| 7ab27d7bbb | fusion de 9a974c34a3 : 2 conflits de code, résolus en gardant les deux intentions ; registres en union D59 par clé ; lauf4 côté prod |
+| 7c8a8ec6c8 | règle de M9 (int7 01ac8f7301, relayée par M3) : 4e « ✖ » par netzIc |
+| f7dcc0fc8d | lauf4 régénéré par les générateurs (D61) |
+
+### 2. Conflits de code (lot M9 « So entscheidet das Netz » face à l'int6)
+- **NetzCockpit.jsx** : le fichier fusionné = la prod 9a974c34a3 plus les seuls ajouts de l'int6 (vérifié par diff).
+  - Ajouts de l'int6 : signature de `WasWaereKarte` avec `lastRepo = null` (T7, décision 14), et les cartes T12, T14, T16, T17, t6b.
+  - De M9 : `const S = stil();` en tête de WasWaereKarte, NetzCockpit, HilfeBlatt et MessungKarte, netzIc, `(li ? STUFEN_KLAR : STUFEN)`.
+- **NetzRegelTest.jsx** : règle de M9 (identique à int7).
+  - Le mode premium `glob` de l'int6 (`P = glob ? SG : S`, LinienIcon) est gardé tel quel.
+  - Hors glob, les emoji passent par `netzIc(…, li)` :
+    - 🧪 dans l'en-tête ;
+    - ⏳/▶ de Simulieren : `li ? <>{netzIc(…)}…</> : ancien emoji`, avec la distinction `rechnet.global` de l'int6 ;
+    - ✖ Verwerfen ×4, dont le bouton propre à l'int6 dans le résultat global ;
+    - ↩ Zurücksetzen.
+  - Sous les deux clés AUS : l'octet d'hier. « ✔ Übernehmen » n'est pas touché : reliquat connu, déjà en prod.
+- Les deux fichiers n'avaient pas bougé dans l'int6 depuis 08003c70d5. eslint : 0.
+
+### 3. Registres (union D59 par clé ; entrées de la prod recopiées telles quelles, après leur prédécesseur dans la prod)
+- ETAT-CIBLE.json : + `zwilling:mein_zwilling_1205`, soit 319 entrées, 0 doublon. **Une seule** ligne `zwilling:schritt_steuerung_1204`, en .json comme en .md (t12 ②).
+- ETAT-CIBLE.md : + `netz:audit_bild_1205`, `zwilling:mein_zwilling_1205`, les 4 clés de B, `fuhrpark:emoji_lot4_1205`.
+- Manifeste `ausstehend` : + 20261205112300.
+- vertretung NACH : + 112300.
+- LIENS-LAUF-4, LIENS-PLAN, ANKER-APP-A-POSER : version de la prod, puis régénération.
+
+### 4. Preuve 137
+- **(A)** 9a974c34a3, qui contient 4673c252db, 8de73ed3ef et le lot Admin, est ancêtre de la tête. Les bancs ont été refaits après.
+- **(B)** Delta 8de73ed3ef → 9a974c34a3 : la seule migration est 112300 (`tagesbericht_mein_zwilling_lesen`, fonction neuve). Grep fait : aucun objet SQL commun avec l'int6. Recouvrement de CODE : NetzCockpit.jsx et NetzRegelTest.jsx (§2), à relire par K1.
+- **(C)** Inchangé : 13 fonctions, mêmes md5 de base.
+
+### 5. Bancs sur f7dcc0fc8d (UTC PUIS Europe/Berlin, `--maxWorkers=1`, sous `flock`)
+| groupe | UTC | Berlin |
+|---|---|---|
+| k : a16 (⑤ voie a), g6, a16e (composition), t12-etat-cible | 30/30 | 30/30 |
+| m9 : m9-audit-netz, m9-netz-emoji | 58/58 | 58/58 |
+| netz (tous les bancs netz-*, NetzCockpit, NetzRegelTest) | 660 verts, 2 sautés | 660 verts, 2 sautés |
+| tagesbericht (module entier) | 3999 verts, 1 sauté, **2 rouges de MESURE DE TEMPS**, verts seuls | 3998 verts, 1 sauté, **3 rouges de MESURE DE TEMPS** (voir dessous) |
+| audit-* + design.* | 1306/1306 | 1306/1306 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction | 2402 verts, 5 sautés, 0 rouge |
+- Rouges de temps, sous charge (série complète, d'autres bancs tournent sur la machine) ; aucune assertion fonctionnelle :
+  - UTC : `zwilling-rejeu-reglage-1203` R2 et `zwilling-verteilung-1204` → verts seuls ;
+  - Berlin : `netz-eskalation-deckel-1204` et `zwilling-rejeu-global-1204` → verts seuls. `zwilling-verteilung-1204` : 390 px sombre, « uebernehmen » à 1037 puis 1029 ms seul, 1000 ms à l'essai 1 de comparaison (borne : < 1 s), **vert à l'essai 2**. Ce banc n'existe que dans l'int6 ; aucune comparaison avec la prod n'est donc possible. La fusion ne touche pas son chemin (Verteilung) : marginal, j'y vois un effet de charge. Aucune borne relevée.
+- Manifeste `db-manifest.mjs vergleich` : **0 écart** (3174 acceptés), en UTC et en Berlin.
+- Build avec les 4 `VITE_SUPABASE_*` factices (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles dans dist/ : 0, 0, 0, 0. dist/ supprimé, rien de commité.
+- Poussé en avance rapide : `m10/a-integration-6-1204` 08003c70d5 → **f7dcc0fc8d**.
+
+### Clés à allumer après la pose
+Inchangées (sections précédentes). Toutes AUS, et `zwilling:schritt_steuerung_1204` reste AUS jusqu'à la vérification par la propriétaire (K1-10). Je n'allume rien.
