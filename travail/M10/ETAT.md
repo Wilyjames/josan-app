@@ -1047,3 +1047,9 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **D1** final @01b5dd1585 (décision 113 appliquée) ; relecture par M40-R17 après la mission 17.
 - **B** (M40-PB) : train 18 en cours, puis décision 118 et D49 (régénération de WORTLAUT-ABDECKUNG) ; relecture RC.
 - Aucun agent dans ce compte.
+
+## 05.12 03:50Z — point horaire
+- M3 : l'int5 @86bb83e13b est toujours EN EXAMEN ; int6 en attente. Prod 36f731e830, verrou LIBRE.
+- **Int6** : relecture M40-R17 GO, avec R1 → décision 120 (gardes de 3 inverses de l'int5), mission 18 (M40-G6). Le SHA va changer.
+- **C** @e723c40373 : relecture RCB **CODE GO** sur dc82df61bc, plus le commit 119 (addendum en cours). **Demande de pose écrite au §5** (l'ordre de M3 est rempli).
+- **B** : M40-PB @4a2d53c4ff (train 18 en cours), puis décision 118 et D49 ; relecture RC.
