@@ -891,7 +891,7 @@ Base : 51df857101 (relue par K1 : NON, constat bloquant K1-1, travail/M40/REVUE-
 
 ### Clés à allumer après la pose
 Liste et ordre inchangés (integration-6.md, « Clés à allumer »), toutes AUS à la pose ; je n'allume rien. Deux précisions :
-- **`zwilling:schritt_steuerung_1204` (K1-10)** reste AUS. Elle ne s'allume qu'après la vérification par la propriétaire de `netz_schritt_steuerung_ende_katalog()`.
+- **`zwilling:schritt_steuerung_1204` (K1-10)** reste AUS. Elle ne s'allume qu'après la vérification par la propriétaire de `netz_schritt_steuerung_ende_katalog()`. *(Levé par la propriétaire le 05.12 à 18:45Z : voir la section « Fusion du train25 (K1-14) », « Clés à allumer ».)*
 - `zwilling:signal_regler_1204` et `fuhrpark:glocke_lot3_1205` peuvent être AN ensemble : la composition est prouvée par a16e (§4).
 
 
@@ -948,4 +948,23 @@ Base : 08003c70d5. K1 a levé K1-1, K1-12 et K1-13 (inbox/M3/20261205T171937Z). 
 - Poussé en avance rapide : `m10/a-integration-6-1204` 08003c70d5 → **f7dcc0fc8d**.
 
 ### Clés à allumer après la pose
-Inchangées (sections précédentes). Toutes AUS, et `zwilling:schritt_steuerung_1204` reste AUS jusqu'à la vérification par la propriétaire (K1-10). Je n'allume rien.
+Liste ordonnée complète, qui **remplace** les précédentes. Correction de M3 (19:45Z) : la propriétaire a levé K1-10 le 05.12 à 18:45Z (DECISIONS-M40, « tu dois allumer »). Toutes les clés sont AUS à la pose ; je n'allume rien. Serveur avant client ; pour chaque clé, cmp paie avant et après, par M3.
+
+Avant toute clé : les migrations d'un seul tenant (201960 puis 101300 dans la même fenêtre, K1-2), puis l'edge `netz-vorschlaege` redéployée.
+1. `netz:geld_stufe1_1204` (int5) → `netz:paie_schritt_1204` → `netz:stufe3_vorschlag_1204`.
+2. `netz:verteilung_1204` → `zwilling:verteilung_1204` (prérequis : `tagesbericht:netz`).
+3. `netz:signal_einmal_1204` ; puis `netz:signal_kanal_1204` et le cron `netz-signal-digest` (minutes 7, 22, 37, 52).
+4. `zwilling:funktion_regler_1204`.
+5. `fuhrpark:fuehrerschein_d2_1204` (edge redéployée d'abord).
+6. `zwilling:eskalation_verantwortung_1204` (prérequis : `zwilling:eskalation_1204`, int5).
+7. `netz:schritt_ende_1204` (int5) → `zwilling:schritt_ende_1204`.
+8. `zwilling:kette_fusion_1204`, `zwilling:rejeu_global_1204` : clients seuls, quand leurs prérequis sont AN.
+9. **EN DERNIER : `zwilling:schritt_steuerung_1204`** (T8, 201000). Ordre de la propriétaire : on l'allume juste après la pose de l'int6, sans attendre sa vérification.
+   - Avant de l'allumer, M3 vérifie en prod, en lecture seule, le propriétaire et le md5 de `netz_schritt_steuerung_ende_katalog()`.
+   - md5(prosrc) attendu, tiré du fichier `20261204201000_netz_schritt_steuerung.sql` (corps entre les `$$`) : **5346e48019201bf6149067c772babf03**. Aucune autre migration ne la redéfinit.
+   - La fonction est `security definer`, avec `search_path = ''` ; execute est réservé à service_role. Je n'avance pas de nom de propriétaire : c'est celui que la prod montre.
+   - Effet : allumer cette clé ferme aussi la voie directe `netz_steuerung_anwenden` (lot 32, en prod) aux conditions de fin hors catalogue.
+
+Non allumables :
+- `netz:kunde_stufe3_1204` : il faut la décision de la propriétaire et les 40 gestes A13 ;
+- `zwilling:signal_regler_1204` : il faut T6a-bis (int7). Sa composition avec `fuhrpark:glocke_lot3_1205` est prouvée par a16e.
