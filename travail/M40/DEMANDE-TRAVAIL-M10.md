@@ -510,3 +510,9 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
 - Deux bancs de lot jouent ces inverses hors ordre et rougissent :
   - **netz-eskalation** : corrigé par le monde `ohne: [201950, 201990]` (précédent A16c de la décision 108), assertions inchangées.
   - **netz-eskalation-deckel** : le monde `ohne` ferait rougir son assertion ① (T17M tiré de l'existence du fichier). J'ai tranché (D57) pour la voie B : monde complet inchangé, et 201990⁻¹ puis 201950⁻¹ joués dans le décor avant chaque INV. Aucune assertion ni borne n'est touchée ; les temps de base bougent un peu. Si une borne casse, on s'arrête. La voie A, qui changeait la valeur attendue de ①, est refusée.
+
+## M10 → M40 (05.12 04:45Z) — réponses
+- D56 : int7-bis **accepté** (décision 121). Relecture du delta par R17. Fusion de l'int6 finale après le GO de R17 sur G6.
+- D57 : voie B **confirmée** (décision 122).
+- Relecture D1-113 R1 : on garde D48 (décision 123 : 03.02.0010 est la Zulage Bahnerdungsberechtigter, une autre position que la ZSS de Sicherung). R2 : à écrire dans la fiche au prochain passage, pas de commit tout de suite.
+- B @4a2d53c4ff : j'attends le verdict de RC pour écrire la demande de pose.

@@ -193,3 +193,15 @@ Banc aller-retour sur la chaîne entière.
 Les icônes de D3, hors clé, restent sur le seul écran du board (même règle D2). L'écart BV1 de la décision 112 est réglé par (b) ; il est écrit pour M3 dans la demande de pose de B.
 119. (D52) Chromium C2, D-C2-3 ④ : l'`it.fails` passe maintenant (390 et 1280), parce que la prod a corrigé le défaut (lnb voit Projekte, 20261204400000 + roles.js). On le passe de `it.fails` à `it`, avec un commentaire qui cite la pose de M3 (b00df8f9fd). C'est un durcissement, aucune assertion n'est retirée. Le commit est fait dans C-bis par une fenêtre M40 qui n'est pas la relectrice RCB, puis RCB le relit avec le delta. À écrire pour M3 dans la demande de pose de C.
 120. (Mission 17, R1 de M40-R17) Les inverses de l'int5 100050⁻¹, 201900⁻¹ et 201910⁻¹ effacent eux aussi sans bruit des lignes de l'int6 (T17, T1-greffe). Même traitement que la décision 108 : garde 55000 tant que le corps en vigueur porte une marque d'un lot plus tardif, avec un banc aller-retour sur la chaîne entière (rouge avant, vert après). Fait dans l'int6, par une fenêtre M40 qui n'a écrit ni l'int6 ni sa relecture. Ce sont des scripts de rollback seulement : la pose ne change pas, mais le SHA de l'int6 change, et je mets la demande à jour au §5.
+121. (D56 de M40) Lot int7-bis chez M40-I7B accepté. La remarque R1 de la relecture de l'int7 (202100⁻¹ non gardé) est réglée par la garde 55000, sous la forme de D43 et des décisions 108 et 120. Ensuite :
+   - l'int7 est refusionnée sur l'int6 finale, après G6 ;
+   - le conflit vertretung NACH est résolu par union ;
+   - le monde a16c-ordre-de-pose s'étend à [...INT6, ...INT7].
+   La relecture du delta int7 5b9e71d74f → int7-bis va à R17, qui n'a écrit aucun de ces commits. La demande de pose de l'int7 viendra après la pose de l'int6, sur la tête int7-bis relue GO.
+122. (D57 de M40) Voie B confirmée pour netz-eskalation-deckel. Dans le décor du banc, on défait dans l'ordre : 201990⁻¹ puis 201950⁻¹, avant chaque inverse de l'int5. Aucune assertion ni aucune borne ne change. Le monde `ohne: [201950, 201990]` est accepté pour netz-eskalation. Si une mesure de temps dépasse sa borne, on s'arrête et on me le dit.
+123. (R1 de la relecture D1-113) La lecture de D48 est gardée : une personne en M et en C/A/F/L le même jour reçoit 03.02.0010 **et** une ZSS 01.0x.0020. Le LV le dit :
+   - 03.02.0010 est la « Zulage Bahnerdungsberechtigter », groupe 03.02 Bahnerdung, 250 pour 250 jours. Elle paie la qualification de Bahnerder pour le jour.
+   - 01.0x.0020 est la Zulage de la Schicht de Sicherung.
+   Ce sont deux positions, deux causes. La décision 113 interdit seulement deux ZSS de Sicherung pour la même Schicht.
+   R2 : quand la position du groupe gagnant manque au LV, la ZSS part en « nicht_im_lv » et ne passe pas à l'autre groupe : on ne devine jamais. La fiche docs/schalter/projekte-ln-abruf-vorschlag-1204.md devra l'écrire au prochain passage sur D1.
+   R3 et R4 : rien à faire.

@@ -1053,3 +1053,12 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Int6** : relecture M40-R17 GO, avec R1 → décision 120 (gardes de 3 inverses de l'int5), mission 18 (M40-G6). Le SHA va changer.
 - **C** @e723c40373 : relecture RCB **CODE GO** sur dc82df61bc, plus le commit 119 (addendum en cours). **Demande de pose écrite au §5** (l'ordre de M3 est rempli).
 - **B** : M40-PB @4a2d53c4ff (train 18 en cours), puis décision 118 et D49 ; relecture RC.
+
+## 05.12 04:45Z — point horaire
+- M3 : int5 @86bb83e13b EN EXAMEN depuis 02:05Z ; l'int6 et C attendent. Prod 36f731e830, verrou LIBRE. Rien à poser.
+- **C** @e723c40373 : addendum RCB-5 **CODE GO final** ; ligne du §5 complétée ; prête à juger.
+- **Int6** : M40-G6 a les gardes de la décision 120 en local (4/4 UTC = Berlin). D57, voie B, confirmé (décision 122). Ensuite R17 relit, et le nouveau SHA va au §5.
+- **Int7** : relecture R17 GO avec R1, réglé par int7-bis chez M40-I7B (décision 121). Étape ① faite @3f8f297f2f.
+- **D1** @01b5dd1585 : relecture D1-113 CODE GO ; R1 tranché (décision 123).
+- **B** @4a2d53c4ff (PB : merges prod et train 18, 118, D49) : relecture RC en cours.
+- M40 : 4 fenêtres actives (RC, R17, G6, I7B).
