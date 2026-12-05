@@ -18,6 +18,7 @@ import { ablaufGesten as GESTEN } from "../ablaufRepository.js";
 import { weitergebenText, ERLEDIGT_LABEL } from "../ablauf.js";
 import NetzQvLesen from "./NetzQvLesen.jsx"; import { qvLesenHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung : « Mein Teil des Netzes » (clé AUS : jamais monté)
 import NetzCockpitLesen from "./NetzCockpitLesen.jsx"; import { cockpitAlleHier } from "../cockpitAlle.js";   // M10-A10 (04.12) T11 : « das Cockpit für alle », en lecture (clé netz:cockpit_alle_1204 AUS : jamais monté)
+import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M40-T1G (04.12) lot T1-greffe : « Vom Netz gestartete Schritte » + « Erledigt » (clé zwilling:schritt_ende_1204 AUS : jamais monté)
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
 
@@ -36,6 +37,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const [ich] = useState(() => ichVon(ichProp));
   const [qv] = useState(() => qvLesenHier(ich.drole));   // M10 (03.12) : clé zwilling:qv2_entlastung_1203 ET profil Büro hors Leitung (le serveur filtre)
   const [alle] = useState(() => cockpitAlleHier(ich.drole));   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 ET profil Büro hors Leitung (le serveur filtre)
+  const [netzEnde] = useState(() => zwillingSchrittEndeAn());   // M40-T1G (04.12) lot T1-greffe : clés tagesbericht:netz ET zwilling:schritt_ende_1204
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : null));
   const [meineGelesen, setMeineGelesen] = useState(() => Array.isArray(start));   // T11 : « Wartet auf dich » n'affiche un nombre que si mes étapes ont vraiment été lues
   const [meldung, setMeldung] = useState(null);
@@ -94,6 +96,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   // à une place FIXE (2e enfant) : il ne se remonte pas quand les étapes arrivent (une seule lecture)
   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 AN → le cockpit en lecture (il contient « Mein Teil des Netzes »), à la même
   // place fixe ; « Wartet auf dich » = mes étapes ouvertes ci-dessus. Clé AUS : la ligne d'hier, telle quelle.
+  if (netzEnde) return <>{meine}<NetzSchrittErledigt />{alle ? <NetzCockpitLesen meineOffen={meineGelesen && schritte ? schritte.length : null} /> : qv ? <NetzQvLesen /> : null}</>;   // M40-T1G (04.12) lot T1-greffe : le bloc juste sous mes étapes ; le reste comme hier
   if (alle) return <>{meine}<NetzCockpitLesen meineOffen={meineGelesen && schritte ? schritte.length : null} /></>;
   return qv ? <>{meine}<NetzQvLesen /></> : meine;
 }

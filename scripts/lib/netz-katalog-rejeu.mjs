@@ -43,6 +43,10 @@ export const INVENTAR = Object.freeze({
   "20261128900100_netz_ablauf_aufgabe_anker.sql": "porte",
   "20261202000100_netz_qe_saisie.sql": "geste",
   "20261203100000_netz_reglage.sql": "app",
+  // M10-A16c (intégration 6) : T7 et T8, arrivés après T13 — fonctions de l'app sous clé AUS qui écrivent par la porte
+  // (tagesbericht_stamm_schreiben / tagesbericht_ablauf_schreiben) ; la migration elle-même n'écrit aucune donnée
+  "20261204200500_netz_verteilung.sql": "app",
+  "20261204201000_netz_schritt_steuerung.sql": "app",
 });
 
 /** Ce qui, dans une migration (commentaires retirés), écrit un Ablauf, une étape ou une fonction. */

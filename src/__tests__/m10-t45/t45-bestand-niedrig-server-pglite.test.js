@@ -263,6 +263,7 @@ describe("T4b Bestand · ⑨ inverses", () => {
     const rb = (f) => db.exec(fs.readFileSync(path.join(process.cwd(), "supabase/rollback", f), "utf8"));
     await db.exec("update public.app_config set value = value - 'fuhrpark:tuev_60_server_1204' - 'fuhrpark:fuehrerschein_60_server_1204' - 'fuhrpark:adac_frist_1204' - 'material:miete_ende_server_1204' - 'material:bestand_niedrig_server_1204' where key = 'read_from'");   // M10-A1 intégration 4 : les inverses refusent 55000 sous clé AN (banc a1-t45-inverse-garde) — on éteint d'abord, comme la fiche le demande
     await rb("20261204200150_netz_d2_material_inverse.sql");
+    await rb("20261205100000_material_bestand_1064_inhalt_inverse.sql");   // M40-P8 (05.12), D77 (a) : la prod 100000 redéfinit material_bestand_ticken après l'int5 ; son inverse d'abord (garde md5 de 200140⁻¹)
     await rb("20261204200140_material_bestand_niedrig_server_inverse.sql");
     expect((await q(`select to_regprocedure('public.material_bestand_ticken(timestamptz)') a, to_regprocedure('public._mat_bestand_soll(jsonb)') b,
       to_regprocedure('public._mat_js_zahl(jsonb)') c, to_regprocedure('public._mat_menge(jsonb)') d`))[0]).toMatchObject({ a: null, b: null, c: null });

@@ -4,6 +4,19 @@
 -- Rend netz_motor_ereignisse() (corps de 20261201001000) et netz_motor_fakt_da(text, text, jsonb) (corps de 20261202000310)
 -- À L'OCTET (copies exactes ci-dessous). Aucune donnée touchée, 0 DELETE ; les propositions déjà nées restent (jugées null).
 -- =============================================================================
+-- M10-A16c (04.12, intégration 6, décision M10 108) : REFUSE (55000) tant que netz_motor_fakt_da porte une marque de l'intégration 6
+-- (« -- lot T17 », « -- lot T1-greffe », « -- lot T14 ») : une migration de l'int6 l'a reposée APRÈS celle-ci ; jouer d'abord
+-- les inverses de l'int6 (ordre inverse strict), sinon ses lignes seraient effacées sans bruit. Sans ces marques : comme hier.
+do $g108$
+begin
+  if exists (select 1 from pg_catalog.pg_proc p
+              where p.pronamespace = 'public'::regnamespace and p.proname in ('netz_motor_fakt_da')
+                and (strpos(p.prosrc, '-- lot T17') > 0 or strpos(p.prosrc, '-- lot T1-greffe') > 0 or strpos(p.prosrc, '-- lot T14') > 0)) then
+    raise exception 'Inverse 20261204200230 refusé : netz_motor_fakt_da porte encore des lignes de l''intégration 6 (jouer d''abord ses inverses)' using errcode = '55000';
+  end if;
+end
+$g108$;
+
 do $inv$
 begin
   if coalesce((select c.value ->> 'netz:kette_start_d2_1204' = 'an' or c.value ->> 'netz:regel_server_1204' = 'an'

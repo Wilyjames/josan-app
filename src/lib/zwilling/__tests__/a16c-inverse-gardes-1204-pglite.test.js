@@ -1,0 +1,57 @@
+// ============================================================
+//  M10-A16c (04.12) intégration 6 — DÉCISION M10 108 : les inverses de l'intégration 5 qui rétablissent un corps que
+//  l'intégration 6 repose plus tard REFUSENT 55000 tant que ce corps porte une marque de l'int6 (« -- lot T17 »,
+//  « -- lot T1-greffe », « -- lot T14 ») ; sans ces marques, ils font ce qu'ils faisaient hier.
+//  PGlite, TOUTE la chaîne de migrations dans l'ordre de pose (aucune exclue), clés absentes. Aucune donnée de personne ni de paie.
+//  Pour chaque inverse : ① chaîne entière → 55000 (message « intégration 6 »), le corps en place inchangé ;
+//  ② après les inverses de l'int6 qui reposent ce corps (ordre inverse strict) → l'inverse passe ; le corps rendu ne porte plus
+//  aucune marque de l'int6 ; ③ re-aller (les migrations rejouées) = les corps des fichiers.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { weltAufbauen } from "../../../__tests__/m2-s-droits/_welt.js";
+
+const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
+const inv = (n) => lies(`supabase/rollback/${n}_inverse.sql`);
+const mig = (n) => lies(`supabase/migrations/${n}.sql`);
+const MARKEN = ["-- lot T17", "-- lot T1-greffe", "-- lot T14"];
+const hatMarke = (t) => MARKEN.some((m) => t.includes(m));
+
+// inverse de l'int5 → [fonction rétablie, inverses de l'int6 à jouer d'abord (ordre inverse strict), migrations à rejouer au re-aller]
+const FAELLE = {
+  "20261204200400_netz_schritt_ende": { f: "netz_motor_ticken", vorher: ["20261204201990_netz_schritt_ende_greffe", "20261204201950_netz_verantwortung_motor"] },
+  "20261204200230_netz_motor_t2": { f: "netz_motor_fakt_da", vorher: ["20261204201990_netz_schritt_ende_greffe"] },
+  "20261204100000_netz_signal_schwelle": { f: "netz_motor_aktion_anlegen", vorher: ["20261204201990_netz_schritt_ende_greffe"] },
+  "20261204200000_netz_geld_stufe1": { f: "netz_motor_stufe", vorher: ["20261204200320_netz_stufe3_vorschlag", "20261204200310_netz_kunde_stufe3"] },
+};
+
+let db;
+const eins = async (sql, p) => (await db.query(sql, p)).rows[0];
+const body = async (f) => (await eins("select string_agg(p.prosrc, E'\\n--\\n' order by p.oid) s from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1", [f])).s;
+
+beforeAll(async () => { db = await weltAufbauen(); }, 1_800_000);
+afterAll(async () => { await db?.close(); });
+
+describe("décision M10 108 : inverses de l'intégration 5 gardés contre l'effacement des lignes de l'intégration 6", () => {
+  for (const [n, { f, vorher }] of Object.entries(FAELLE)) {
+    it(`${n}⁻¹ (${f}) : 55000 dans la chaîne entière ; passe après ${vorher.map((v) => v.slice(8, 14)).join(", ")}⁻¹ ; re-aller`, async () => {
+      const jetzt = await body(f);
+      expect(hatMarke(jetzt), "le corps en place porte une marque de l'int6").toBe(true);
+      await db.exec("begin");
+      try {
+        await expect(db.exec(inv(n))).rejects.toMatchObject({ code: "55000", message: expect.stringContaining("intégration 6") });
+      } finally { await db.exec("rollback"); }
+      expect(await body(f)).toBe(jetzt);   // ① rien n'a changé
+      await db.exec("begin");
+      try {
+        for (const v of vorher) await db.exec(inv(v));   // ② l'int6 d'abord, ordre inverse strict
+        await db.exec(inv(n));
+        expect(hatMarke(await body(f)), "plus aucune marque de l'int6").toBe(false);
+        await db.exec(mig(n));   // ③ re-aller, dans l'ordre de pose
+        for (const v of [...vorher].reverse()) await db.exec(mig(v));
+        expect(await body(f)).toBe(jetzt);
+      } finally { await db.exec("rollback"); }
+    }, 600_000);
+  }
+});
