@@ -6,6 +6,11 @@
 //  Décisions M10 (DECISIONS-M10-1204.md) : pt 7 et 31 (la proposition, confirmée d'un clic par la Leitung ; rien ne part seul),
 //  pt 32 (4 projets à 1 Los), pt 102 (la table lettre du LN → position du LV, ici EN DONNÉES), pt 103 (1 ZSS par personne et par
 //  jour d'Einsatz), pt 104 (le code touche M13 et M11 : seulement des diffs proposés, rien dans leurs fichiers).
+//  M40-D1B (05.12), décision 113 : UNE SEULE ZSS par personne et par jour (et non une par groupe), au groupe de la fonction qui a le
+//  plus d'heures ce jour-là pour cette personne ; égalité → 01.01 (Sicherungsaufsicht). M (Bahnerder) n'est pas candidat : sa ligne
+//  03.02.0010 ne change pas, ses heures du jour sont montrées « zuzuordnen » (motif `bahnerder_stunden`), pour information. La
+//  personne se reconnaît à son nom après trim, réduction des espaces et minuscules. Le jour est celui de la ligne du LN (jour de
+//  début d'une Schicht qui passe minuit, comme hier). Rien n'est recalculé : les heures sont celles que le LN porte (SVS).
 //
 //  Module PUR : aucune lecture, aucune écriture, aucune date du jour, aucun calcul de paie. Il LIT ce que le LN porte déjà
 //  (colonnes InfraGO `taetigkeit`, `tag`, `von`, `bis`, `svs`, `nz`, `fz` remplies par la Vorbereitung, lnw.js#lnwStunden) et n'en
@@ -30,6 +35,8 @@ const txt = (v) => (v == null ? "" : String(v).trim());
 /** « 01.01.0010. » (texte du LV) et « 01.01.0010 » (clé de l'app) sont la même position. */
 export const posNr = (v) => txt(v).replace(/\.$/, "");
 const rund = (x) => Math.round(x * 100) / 100;
+/** Décision 113 (c) : la clé « personne » — trim, espaces multiples réduits à un, minuscules (« Max  Muster » = « max muster »). */
+export const personSchluessel = (v) => txt(v).replace(/\s+/g, " ").toLowerCase();
 
 // ---- la table de la décision 102, en données -------------------------------------------------------------------------------
 const gruppe = (g) => Object.freeze({ stunden: `${g}.0010`, zss: `${g}.0020`, nacht: `${g}.0030`, sonntag: `${g}.0040`, feiertag: `${g}.0050` });
@@ -61,6 +68,7 @@ export const GRUND_TEXT = Object.freeze({
   name_fehlt: "Name fehlt: Zulage je Person und Tag nicht zählbar",
   sonntag_mitternacht: "Sonntag in einer Schicht über Mitternacht: Anteil nicht auf dem LN",
   nicht_im_lv: "Position fehlt im LV des Loses",
+  bahnerder_stunden: "Bahnerder: Stunden ohne Position in der Tabelle (zur Information; Zulage 03.02.0010 je Person und Tag)",
 });
 export const QUELLE_TEXT = Object.freeze({ stunden: "Einsatzstunden", zss: "Zulage je Person und Einsatztag", nacht: "Nachtarbeit", sonntag: "Sonntag", feiertag: "Feiertag" });
 
@@ -104,7 +112,8 @@ export function abrufVorschlag(lnZeilen, lv = null) {
   const imLv = lvSet(lv);
   const sicher = new Map();      // position → { menge, quelle, buchstaben:Set }
   const offen = new Map();       // grund|quelle|kandidat|buchstabe → { … }
-  const zssTage = new Map();     // position → Set("name|datum")
+  const zssTage = new Map();     // position → Set("name|datum") — M (03.02.0010) seulement, comme hier
+  const zssPersonTag = new Map();  // décision 113 : "name|datum" → Map(position ZSS → { h, buchstaben:Set })
   const plus = (pos, quelle, menge, b) => {
     if (!(menge > 0)) return;
     if (imLv && !imLv.has(pos)) { zu("nicht_im_lv", quelle, menge, b, pos); return; }
@@ -135,13 +144,18 @@ export function abrufVorschlag(lnZeilen, lv = null) {
     }
     // ① les heures d'Einsatz (0010) — M (Bahnerder) n'en a pas (« — » de la table 102)
     if (t.stunden) plus(t.stunden, "stunden", h, b);
-    // ② la Zulage par personne et par jour d'Einsatz (pt 103) : comptée une fois par (nom, jour) et par position
+    // ② la Zulage par personne et par jour d'Einsatz (pt 103, décision 113) : UNE par (nom, jour), attribuée après la boucle au
+    //    groupe qui a le plus d'heures ; M garde sa Zulage 03.02.0010 propre, comptée une fois par (nom, jour) comme hier
     if (t.zss) {
-      const name = txt(z.name).toLowerCase(), tag = txt(z.datum);
+      const name = personSchluessel(z.name), tag = txt(z.datum);
       if (!name || !tag) zu("name_fehlt", "zss", 1, b, t.zss);
-      else { const s = zssTage.get(t.zss) || new Set(); const k = `${name}|${tag}`; if (!s.has(k)) { s.add(k); plus(t.zss, "zss", 1, b); } zssTage.set(t.zss, s); }
+      else if (!t.stunden) { const s = zssTage.get(t.zss) || new Set(); const k = `${name}|${tag}`; if (!s.has(k)) { s.add(k); plus(t.zss, "zss", 1, b); } zssTage.set(t.zss, s); }
+      else {
+        const k = `${name}|${tag}`; const gruppen = zssPersonTag.get(k) || new Map();
+        const g = gruppen.get(t.zss) || { h: 0, buchstaben: new Set() }; g.h += h; g.buchstaben.add(b); gruppen.set(t.zss, g); zssPersonTag.set(k, gruppen);
+      }
     }
-    if (!t.stunden) continue;                          // M : ni dimanche ni nuit ni jour férié dans la table 102
+    if (!t.stunden) { zu("bahnerder_stunden", "stunden", h, b); continue; }   // M : heures « zuzuordnen » pour information (113 b) ; ni dimanche ni nuit ni jour férié
     // ③ le dimanche (0040) : le jour de la ligne le dit ; une Schicht sur deux jours ne dit pas sa part de dimanche
     const wt = tagVon(z);
     const mitternacht = ueberMitternacht(z.von, z.bis);
@@ -151,6 +165,19 @@ export function abrufVorschlag(lnZeilen, lv = null) {
     // ④ nuit (0030) et jour férié (0050) : les heures que le LN porte, à affecter faute de la source du contrat (pt 102 a)
     if (nz > 0) zu("nacht", "nacht", nz, b, t.nacht);
     if (fz > 0) zu("feiertag", "feiertag", fz, b, t.feiertag);
+  }
+  // ② bis (décision 113 a) : la ZSS du jour va au groupe qui a le plus d'heures ; égalité → 01.01 (Sicherungsaufsicht)
+  const VORRANG = ABRUF_TABELLE.C.zss;
+  for (const gruppen of zssPersonTag.values()) {
+    let best = null;
+    for (const [pos, g] of gruppen) {
+      if (!best) { best = [pos, g]; continue; }
+      const d = rund(g.h) - rund(best[1].h);
+      if (d > 0 || (d === 0 && (pos === VORRANG || (best[0] !== VORRANG && pos < best[0])))) best = [pos, g];
+    }
+    const [pos, g] = best; const bs = [...g.buchstaben].sort();
+    plus(pos, "zss", 1, bs[0]);
+    const x = sicher.get(pos); if (x) for (const l of bs) x.buchstaben.add(l);
   }
   const ordnung = imLv ? [...imLv] : [];
   const rang = (p) => { const i = ordnung.indexOf(p); return i < 0 ? Number.MAX_SAFE_INTEGER : i; };

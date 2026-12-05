@@ -24,7 +24,7 @@ Schlüssel **CLIENT** (`read_from`), Standard **AUS**. Keine Migration, keine Ed
 ## Regeln (pt 102, 103)
 - C, O → 01.01.* ; A, F, L → 01.02.* ; M → nur 03.02.0010 (ZSS).
 - Die Zulagen kommen ZU den Einsatzstunden (0010) hinzu : ein Sonntag zählt in 0010 UND in 0040.
-- 1 ZSS je Person und Einsatztag.
+- 1 ZSS je Person und Einsatztag (Entscheidung 113 von M10) : eine einzige, nicht eine je Gruppe ; sie geht an die Gruppe der Funktion mit den meisten Stunden an diesem Tag, bei Gleichstand 01.01. M (Bahnerder) ist kein Kandidat : 03.02.0010 bleibt, seine Stunden erscheinen « zuzuordnen » (zur Information). Person = Name nach trim, mehrfachen Leerzeichen zu einem, Kleinbuchstaben. Tag = Datum der LN-Zeile (Beginn einer Schicht über Mitternacht).
 - « zuzuordnen » (nie geraten) :
   - Nacht (0030) und Feiertag (0050) : Zeitfenster und Kalender des Vertrags fehlen. Die Stunden NZ / FZ des LN werden als Menge
     mitgegeben ;

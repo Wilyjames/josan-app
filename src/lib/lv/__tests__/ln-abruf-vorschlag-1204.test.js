@@ -45,10 +45,11 @@ describe("② une ligne par lettre (jour de semaine, sans nuit ni jour férié)"
       expect(offen(r)).toEqual([]);
     });
   }
-  it("M (Bahnerder) → la Zulage 03.02.0010 seule, aucune heure (« — » de la table 102)", () => {
+  // M40-D1B : attente changée par la DÉCISION 113 (b) — les heures de M sont montrées « zuzuordnen », pour information (hier : rien)
+  it("M (Bahnerder) → la Zulage 03.02.0010 seule (inchangée), ses heures « zuzuordnen » pour information (décision 113 b)", () => {
     const r = abrufVorschlag([Z({ taetigkeit: "M", tag: "SO", nz: "2", fz: "8,5" })], LV);
     expect(sicher(r)).toEqual([["03.02.0010", 1, "zss"]]);
-    expect(offen(r)).toEqual([]);
+    expect(offen(r)).toEqual([["bahnerder_stunden", "stunden", 8.5, null, "M"]]);
   });
   it("K → toute la ligne « zuzuordnen » (pt 102 b), aucune position", () => {
     const r = abrufVorschlag([Z({ taetigkeit: "K" })], LV);
@@ -103,18 +104,60 @@ describe("③ les Zulagen s'AJOUTENT à 0010 ; nuit et jour férié « zuzuordne
   });
 });
 
-describe("④ ZSS : 1 par personne et par jour d'Einsatz (pt 103)", () => {
+// M40-D1B (05.12) : CE BANC ④ EST REMPLACÉ, comme le veut la DÉCISION 113 de M10 — il épinglait « 1 ZSS par groupe de positions »
+// (la même personne en C puis en A le même jour : deux ZSS). Règle 113 : UNE SEULE ZSS par personne et par jour, au groupe de la
+// fonction qui a le plus d'heures ce jour-là ; égalité → 01.01 ; M (Bahnerder) n'est pas candidat (03.02.0010 inchangée, heures
+// « zuzuordnen ») ; nom comparé après trim + espaces réduits + minuscules. Le jour = la date de la ligne du LN (jour de DÉBUT d'une
+// Schicht qui passe minuit, comme hier). Les autres cas d'hier (même personne deux lignes, deux jours, nom absent) sont gardés.
+describe("④ ZSS : 1 par personne et par jour d'Einsatz (pt 103, décision 113)", () => {
   it("deux lignes de la même personne le même jour → 1 ZSS ; deux jours → 2 ; deux personnes → 2", () => {
     const r = abrufVorschlag([Z({ von: "06:00", bis: "10:00", svs: "4" }), Z({ von: "12:00", bis: "16:00", svs: "4" }), Z({ datum: "17.", tag: "DO" }), Z({ name: "Person B (erfunden)" })], LV);
     expect(sicher(r)).toEqual([["01.01.0010", 25, "stunden"], ["01.01.0020", 3, "zss"]]);
   });
-  it("la même personne en C puis en A le même jour : une ZSS par groupe de positions", () => {
-    expect(sicher(abrufVorschlag([Z(), Z({ taetigkeit: "A" })], LV))).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 8.5, "stunden"], ["01.02.0020", 1, "zss"]]);
+  it("la même personne en C puis en A le même jour : UNE ZSS, au groupe qui a le plus d'heures (113 a)", () => {
+    expect(sicher(abrufVorschlag([Z({ svs: "8,5" }), Z({ taetigkeit: "A", von: "17:00", bis: "21:00", svs: "4" })], LV)))
+      .toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 4, "stunden"]]);
+    expect(sicher(abrufVorschlag([Z({ svs: "3" }), Z({ taetigkeit: "A", svs: "9" })], LV)))
+      .toEqual([["01.01.0010", 3, "stunden"], ["01.02.0010", 9, "stunden"], ["01.02.0020", 1, "zss"]]);
+    // les heures d'un groupe s'additionnent sur ses lignes du jour (C 3 + O 3 = 6 > A 5)
+    expect(sicher(abrufVorschlag([Z({ svs: "3" }), Z({ taetigkeit: "O", svs: "3" }), Z({ taetigkeit: "A", svs: "5" })], LV)))
+      .toEqual([["01.01.0010", 6, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 5, "stunden"]]);
+  });
+  it("égalité d'heures → 01.01 (Sicherungsaufsicht), quel que soit l'ordre des lignes", () => {
+    const erwartet = [["01.01.0010", 4, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 4, "stunden"]];
+    expect(sicher(abrufVorschlag([Z({ svs: "4" }), Z({ taetigkeit: "A", svs: "4" })], LV))).toEqual(erwartet);
+    expect(sicher(abrufVorschlag([Z({ taetigkeit: "A", svs: "4" }), Z({ svs: "4" })], LV))).toEqual(erwartet);
+    expect(sicher(abrufVorschlag([Z({ taetigkeit: "F", svs: "4,25" }), Z({ taetigkeit: "O", svs: "4,25" })], LV)))
+      .toEqual([["01.01.0010", 4.25, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 4.25, "stunden"]]);
+  });
+  it("personne en M + C le même jour : M « zuzuordnen » (heures), 03.02.0010 inchangée, la ZSS au groupe C même si M a plus d'heures (113 b)", () => {
+    const r = abrufVorschlag([Z({ taetigkeit: "M", svs: "9" }), Z({ svs: "2" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 2, "stunden"], ["01.01.0020", 1, "zss"], ["03.02.0010", 1, "zss"]]);
+    expect(offen(r)).toEqual([["bahnerder_stunden", "stunden", 9, null, "M"]]);
+    // M seul ce jour-là : aucune ZSS de groupe, la Zulage 03.02.0010 comme hier, les heures pour information
+    const m = abrufVorschlag([Z({ taetigkeit: "M", svs: "9" })], LV);
+    expect(sicher(m)).toEqual([["03.02.0010", 1, "zss"]]);
+    expect(offen(m)).toEqual([["bahnerder_stunden", "stunden", 9, null, "M"]]);
+  });
+  it("noms aux espaces doubles, aux bords ou en majuscules : la même personne (113 c)", () => {
+    const r = abrufVorschlag([Z({ name: "Person  A (erfunden)", svs: "4" }), Z({ name: " person a  (ERFUNDEN) ", taetigkeit: "A", svs: "5" }),
+      Z({ name: "Person A (erfunden)", taetigkeit: "M", svs: "1" }), Z({ name: "PERSON   A (erfunden)", taetigkeit: "M", svs: "1" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 4, "stunden"], ["01.02.0010", 5, "stunden"], ["01.02.0020", 1, "zss"], ["03.02.0010", 1, "zss"]]);
+  });
+  it("deux personnes distinctes le même jour → deux ZSS, chacune à son groupe", () => {
+    expect(sicher(abrufVorschlag([Z(), Z({ name: "Person B (erfunden)", taetigkeit: "A" })], LV)))
+      .toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 8.5, "stunden"], ["01.02.0020", 1, "zss"]]);
+  });
+  it("Schicht qui passe minuit : le jour est celui de la ligne (jour de début, comme hier)", () => {
+    // 16. 22:00 → 17. 06:00 (ligne du 16.), puis une ligne du 17. : deux jours → deux ZSS ; le groupe se juge par jour de début
+    const r = abrufVorschlag([Z({ tag: "MI", datum: "16.", von: "22:00", bis: "06:00", svs: "7,5" }), Z({ tag: "DO", datum: "17.", taetigkeit: "A", von: "14:00", bis: "18:00", svs: "4" })], LV);
+    expect(sicher(r)).toEqual([["01.01.0010", 7.5, "stunden"], ["01.01.0020", 1, "zss"], ["01.02.0010", 4, "stunden"], ["01.02.0020", 1, "zss"]]);
   });
   it("nom ou jour absent : la ZSS de la ligne « zuzuordnen » (non comptable), les heures restent sûres", () => {
     const r = abrufVorschlag([Z({ name: "" }), Z({ datum: "" })], LV);
     expect(sicher(r)).toEqual([["01.01.0010", 17, "stunden"]]);
     expect(offen(r)).toEqual([["name_fehlt", "zss", 2, "01.01.0020", "C"]]);
+    expect(offen(abrufVorschlag([Z({ name: "   " })], LV))).toEqual([["name_fehlt", "zss", 1, "01.01.0020", "C"]]);
   });
 });
 
@@ -151,12 +194,13 @@ describe("⑤ données qui manquent, quantités, LN vide", () => {
     expect(sicher(abrufVorschlag([Z()]))).toEqual([["01.01.0010", 8.5, "stunden"], ["01.01.0020", 1, "zss"]]);
   });
   it("chaque motif a son texte ; aucune ligne sans position n'a de position", () => {
-    for (const g of ["nacht", "feiertag", "buchstabe_k", "ohne_position", "buchstabe_fehlt", "tag_fehlt", "stunden_fehlen", "name_fehlt", "sonntag_mitternacht", "nicht_im_lv"])
+    for (const g of ["nacht", "feiertag", "buchstabe_k", "ohne_position", "buchstabe_fehlt", "tag_fehlt", "stunden_fehlen", "name_fehlt", "sonntag_mitternacht", "nicht_im_lv", "bahnerder_stunden"])
       expect(GRUND_TEXT[g], g).toBeTruthy();
   });
+  // M40-D1B : + « bahnerder_stunden » en fin de liste, voulu par la DÉCISION 113 (b) (les heures de M montrées « zuzuordnen »)
   it("une semaine mêlée : ordre du LV, puis les motifs", () => {
     const r = abrufVorschlag([Z(), Z({ taetigkeit: "A", tag: "SO", datum: "20." }), Z({ taetigkeit: "M" }), Z({ taetigkeit: "K" }), Z({ nz: "3", datum: "17." })], LV);
-    expect(r.map((x) => x.position || x.grund)).toEqual(["01.01.0010", "01.01.0020", "01.02.0010", "01.02.0020", "01.02.0040", "03.02.0010", "nacht", "buchstabe_k"]);
+    expect(r.map((x) => x.position || x.grund)).toEqual(["01.01.0010", "01.01.0020", "01.02.0010", "01.02.0020", "01.02.0040", "03.02.0010", "nacht", "buchstabe_k", "bahnerder_stunden"]);
   });
 });
 
