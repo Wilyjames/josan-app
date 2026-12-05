@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-04T19:21:49.789Z",
+ "erzeugtAm": "2026-12-05T07:04:08.907Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8100
+   "gestes": 8101
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,7 +27,7 @@
   "liens": 6784,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8100,
+  "gestes": 8101,
   "gestesPorteurs": 6048,
   "liensOuverts": 6784,
   "liensFermes": 968,
@@ -36,7 +36,7 @@
   "portesEcriture": 615,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14158,
+  "lectures": 14159,
   "ancresIntrouvables": 212
  },
  "parJour": {

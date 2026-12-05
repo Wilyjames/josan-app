@@ -64,7 +64,8 @@ describe("W5 · un seul verbe pour la libération", () => {
   });
   it("Dokument-Schirm : même verbe sous AN, l'ancien à AUS (lu dans le code)", () => {
     const src = fs.readFileSync("src/modules/dateien/components/DokumentAnsicht.jsx", "utf8");
-    expect(src).toContain('{lnOrdreUnterschriftAn() ? `✉ ${tt(ZUR_UNTERSCHRIFT_SENDEN)}` : <>🔓 {tt("Zur Unterschrift freigeben")}</>}</button>}');
+    // 04.12 (V-C2-3, M10-C2) : l emoji devient l icône au trait de la maison ; le verbe, lui, ne change pas
+    expect(src).toContain('{lnOrdreUnterschriftAn() ? <>{ik("send")}{tt(ZUR_UNTERSCHRIFT_SENDEN)}</> : <>{ik("schloss_offen")}{tt("Zur Unterschrift freigeben")}</>}</button>}');
     // la boîte de confirmation garde son titre (« Zur Unterschrift freigeben » : ce que le geste fait) — banc z7 ⑯
     expect(src).toContain('titel: tt("Zur Unterschrift freigeben"),');
   });

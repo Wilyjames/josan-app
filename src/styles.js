@@ -8763,7 +8763,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dka-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
  padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
 .dka-akt{display:flex;gap:8px;flex-wrap:wrap}
-.dka-akt>button{min-height:44px}
+.dka-akt>button{min-height:44px}.dka-akt>button{display:inline-flex;align-items:center;justify-content:center}.dka-akt .dka-ik{flex:none;margin-right:var(--sp-2)}
 /* 01.10.2026 . clause 311 . DEUX BANDES PLEINE LARGEUR COUPAIENT LA RANGEE EN
    TROIS. Mesure a 1440 px, document ouvert : onze boutons dans cette rangee,
    neuf en largeur naturelle de 101 a 221 px, et DEUX en 926 px, c est a dire
