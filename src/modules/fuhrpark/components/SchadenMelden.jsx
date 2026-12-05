@@ -4,7 +4,7 @@
 //  MEIN FAHRZEUG du profil. Rien sans l'interrupteur fuhrpark:schaden_jedes_fahrzeug.
 //  La règle vit dans schadenMelden.js ; la porte la rejuge.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -38,7 +38,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
       const r = await fuhrparkRepository.schadenMelden({ fahrzeugId: fzId, maId: me.id, maName: me.name, art, beschreibung: text,
         zeitpunkt: zp.toISOString(), ort, spaetGrund: alt ? spaet : null, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}) });
       queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
-      toast && toast("✓ " + tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : "") + fotoWartetZusatz(fa, tt) + (verletztHinweis ? " · " + tt(verletztHinweis) : ""), fa.wartend ? "warn" : (fa.ohneNetz || (r && r.monatGeschlossen)) ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit, en warn   // NUIT 21.11 (n°179) : sous clé, le mois clos se dit
+      toast && toast(fz4Toast("✓", tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : "") + (r && r.monatGeschlossen ? " · " + tt(SCHADEN_TEXTE.monatZu) : "") + fotoWartetZusatz(fa, tt) + (verletztHinweis ? " · " + tt(verletztHinweis) : "")), fa.wartend ? "warn" : (fa.ohneNetz || (r && r.monatGeschlossen)) ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit, en warn   // NUIT 21.11 (n°179) : sous clé, le mois clos se dit
       setOffen(false); setText(""); setSpaet(""); setOrt(""); setFoto(null);
     } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
