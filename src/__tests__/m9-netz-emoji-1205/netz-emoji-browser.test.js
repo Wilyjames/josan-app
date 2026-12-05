@@ -4,7 +4,7 @@
 //  Même chemin que le banc d'audit (m9-audit-netz-1205) : l'APP RÉELLE (vite, ?dev=dispo, Geschäftsführung), Tagesberichte ·
 //  Team › Abläufe, cartes dépliées (Was wäre complet, Entlastung, Einstellung testen › EskalationKetteTeil), puis la scène
 //  de l'Einsatzleitung (Meine Ablauf-Schritte + Cockpit en lecture). Carte des clés : ./karte.js (prod EXACTE 0801 +
-//  qe_saisie aus + zurueck_garde an). 390 / 1280 × clair / sombre. Aucun réseau hors 127.0.0.1.
+//  qe_saisie aus + zurueck_garde an = 22f8e8bba995, + l'allumage de train20 : glocke_lot2 an, ressort_zwilling an). 390 / 1280 × clair / sombre. Aucun réseau hors 127.0.0.1.
 //   AVANT (clé absente, la carte de prod telle quelle) : les emoji sont là (témoin : le banc sait les voir).
 //   APRÈS (clé « an ») : AUCUN emoji visible dans le Cockpit, des icônes au trait à leur place, les mêmes textes sans l'emoji,
 //   et aucun autre défaut de l'audit (débordement, coupe, contraste, graisses, bouton hors carte) ; aucune erreur de console.

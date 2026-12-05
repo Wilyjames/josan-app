@@ -15,7 +15,8 @@ import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { LINIEN_ICONS } from "../../modules/gemeinsam/LinienIcon.jsx";
 import { NETZ_LINIEN_SCHALTER, netzLinienAn, netzIc, ohneEmoji, NETZ_EMOJI_LINIE } from "../../modules/tagesbericht/netzLinien.jsx";
 import { STUFEN, WIE_PUNKTE, KNOPF_TEXT, COCKPIT_TEXT } from "../../modules/tagesbericht/netzCockpit.js";
-import { karte, PROD_HEUTE } from "./karte.js";
+import crypto from "node:crypto";
+import { karte, PROD_HEUTE, PROD_1371 } from "./karte.js";
 
 const WURZEL = process.cwd();
 const lies = (f) => fs.readFileSync(path.join(WURZEL, f), "utf8");
@@ -35,13 +36,19 @@ describe("① la clé", () => {
     schalterLeserSetzen(null); expect(netzLinienAn()).toBe(false);
     schalterLeserSetzen(() => { throw new Error("illisible"); }); expect(netzLinienAn()).toBe(false);
   });
-  it("la carte du banc est la carte de prod 0801 exacte, plus les deux clés posées le 05.12", () => {
+  it("la carte du banc est la carte de prod exacte : 0801, plus les quatre clés posées le 05.12 (22f8e8bba995, puis l'allumage de train20)", () => {
     const roh = JSON.parse(lies("src/__tests__/m9-netz-emoji-1205/carte-prod-afd5b1e51c-0801.json"));
     expect(Object.keys(roh)).toHaveLength(1370);
     expect(roh["netz:qe_saisie_1202"]).toBe("an");
     expect(PROD_HEUTE["netz:qe_saisie_1202"]).toBe("aus");
     expect(PROD_HEUTE["netz:zurueck_garde_1205"]).toBe("an");
     expect(PROD_HEUTE[NETZ_LINIEN_SCHALTER]).toBeUndefined();
+    // format VAGUES-43 (outils/m4/carte-md5.mjs du bus) : clés triées, une par ligne
+    const md5 = (m) => crypto.createHash("md5").update("{\n" + Object.keys(m).sort().map((k) => JSON.stringify(k) + ": " + JSON.stringify(m[k])).join(",\n") + "\n}").digest("hex").slice(0, 12);
+    expect([Object.keys(roh).length, md5(roh)]).toEqual([1370, "ef46ff04285f"]);
+    expect([Object.keys(PROD_1371).length, md5(PROD_1371)]).toEqual([1371, "22f8e8bba995"]);   // la carte prod relue par M3 (train19, train20)
+    expect(PROD_HEUTE["fuhrpark:glocke_lot2_1205"]).toBe("an");
+    expect(PROD_HEUTE["ui:ressort_zwilling_1205"]).toBe("an");
   });
 });
 
