@@ -2632,7 +2632,17 @@
    "valeur_ein": "an",
    "fiche": "docs/schalter/zwilling-signal-regler-1204.md",
    "migration": "20261204200700_netz_signal_regler.sql",
-   "bemerkung": "04.12 (M10-A7, lot T6a, concept §8 Steuerung ligne « Signal ») : AUS (clé absente) = netz_signal_regler_lesen / _lage / _anwenden / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; les lecteurs netz_signal_regler_tage / _prio rendent le standard du catalogue ; aucune fonction existante redéfinie ; la partie du lot S est celle d'hier (md5). AN = la Leitung (42501 sinon) règle les paliers en jours et la priorité d'un signal de la liste blanche serveur (TÜV, Führerschein ; Beleg et retour de matériel verrouillés 22023), rejeu au clic sur les échéances lues (des entiers seulement), Übernehmen versionné (simulation exigée 55000, version lue PT409), Zurücksetzen en un clic. Les gardiens ne lisent pas encore le réglage (lot suivant). Exige zwilling:rejeu_reglage_1203 et zwilling:signal_schwelle_1204 AN. Inverse : refuse 55000 sous la clé ; retire les 9 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3."
+   "bemerkung": "04.12 (M10-A7, lot T6a, concept §8 Steuerung ligne « Signal ») : AUS (clé absente) = netz_signal_regler_lesen / _lage / _anwenden / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; les lecteurs netz_signal_regler_tage / _prio rendent le standard du catalogue ; aucune fonction existante redéfinie ; la partie du lot S est celle d'hier (md5). AN = la Leitung (42501 sinon) règle les paliers en jours et la priorité d'un signal de la liste blanche serveur (TÜV, Führerschein ; Beleg et retour de matériel verrouillés 22023), rejeu au clic sur les échéances lues (des entiers seulement), Übernehmen versionné (simulation exigée 55000, version lue PT409), Zurücksetzen en un clic. Les gardiens ne lisent pas encore le réglage (lot suivant). Exige zwilling:rejeu_reglage_1203 et zwilling:signal_schwelle_1204 AN. Inverse : refuse 55000 sous la clé ; retire les 9 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3. — 04.12 (M40-T6AB, lot T6a-bis, décision 63, 20261204202210) : AN = aussi le gardien du navigateur sur les MÊMES seuils et la même priorité (netz_signal_regler_waechter_tage, authenticated, null sous AUS) ; ne s'allume qu'avec 201960 ET 202210 ET le front de T6a-bis (décision 99). Fiche docs/schalter/zwilling-signal-regler-t6abis-1204.md."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:material_lage_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-signal-regler-t6abis-1204.md",
+   "migration": "20261204202220_netz_material_rueckgabe_lage.sql",
+   "bemerkung": "04.12 (M40-T6AB, lot T6a-bis, décision M10 47) : clé SERVEUR seule. AUS (clé absente ou autre valeur) = netz_signal_regler_material_lage() 55000 avant toute lecture. AN (et zwilling:signal_regler_1204 AN, Leitung seule, 42501 sinon) = le retour de matériel lu dans state:material + semaines du plan, en lecture seule, par _mat_rg_positionen (= _mat_rg_soll 196300 à l'octet + lignes marquées, parité au banc) : des nombres seulement (jours au sens du radar, Einsatz fini, chantier supprimé, fällig). Le signal reste verrouillé dans le catalogue T6a. Inverse : refuse 55000 sous la clé ; retire les 3 fonctions. RESTE AUS jusqu'au GO M3."
   },
   {
    "quelle": "read_from",
