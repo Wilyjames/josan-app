@@ -157,15 +157,15 @@ describe("T4b Bestand · ④ un fait = une sonnerie ; le chiffre suit en place ;
     expect((await zeilen()).length).toBe(n);
     await schalter(SCHLUESSEL, null);
   });
-  it("porteur du jour de material_logistik : un fait nouveau va au porteur SEUL", async () => {
+  it("porteur du jour de material_logistik : un fait nouveau va à dispo:material, PAS au porteur seul (D4, M12 05.12, décision M3 : 20261205100300)", async () => {
     await db.exec(`insert into public.tagesbericht_funktionen (id, name, position) values ('material_logistik', 'Material & Logistik', 8) on conflict (id) do nothing;
       insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab)
         values ('00000000-0000-4000-8000-0000000c4521', '${KONTEN.lnb.sub}', 'material_logistik', 'haupt', '2026-01-01');`);
     await schalter(SCHLUESSEL, "an");
     await setzen("state:material", { ...MAT, inventar: [...MAT.inventar, { id: "a-neu", name: "Test Neu", bestand: 1, mindest: 2 }] });
     const r = await ticken();
-    expect([r.an, r.neu, r.schon]).toEqual(["traeger", 1, 6]);
-    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-neu").map((x) => [x.an, x.empfaenger_id])).toEqual([[`konto:${KONTEN.lnb.sub}`, KONTEN.lnb.sub]]);
+    expect([r.an, r.neu, r.schon]).toEqual(["dispo:material", 1, 6]);
+    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-neu").map((x) => [x.an, x.empfaenger_id]).sort()).toEqual([["dispo:material", KONTEN.master.sub], ["dispo:material", KONTEN.material.sub]].sort());
     await schalter(SCHLUESSEL, null);
   });
 });
@@ -184,9 +184,9 @@ describe("T4b Bestand · ⑤ la sortie : retirer, jamais effacer ; le retour du 
     await setzen("state:material", { ...MAT, inventar: [...MAT.inventar, { id: "a-neu", name: "Test Neu", bestand: 1, mindest: 2 }] });
     const r2 = await ticken();
     expect(r2.neu).toBe(1);
-    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-knapp").map((x) => x.an)).toEqual([`konto:${KONTEN.lnb.sub}`]);
+    expect((await offen()).filter((x) => x.quelle_id === "material-bestand:a-knapp").map((x) => x.an)).toEqual(["dispo:material", "dispo:material"]);   // D4 : les deux lignes retirées reviennent en place
     const n1 = await alle();
-    expect(n1).toBe(n0 + 1);                   // la nouvelle cloche du porteur ; les deux retirées restent là
+    expect(n1).toBe(n0);                       // D4 : aucune ligne neuve, les deux reviennent (même destinataire)
     // n°1064 : une cloche retirée ne ressuscite pas
     await setzen("state:material", auf); await ticken();
     await schalter("glocke:keine_auferstehung_1064", "an");
@@ -195,7 +195,7 @@ describe("T4b Bestand · ⑤ la sortie : retirer, jamais effacer ; le retour du 
     expect([r3.neu, r3.gesetzt]).toEqual([1, 0]);
     expect((await offen()).some((x) => x.quelle_id === "material-bestand:a-knapp")).toBe(false);
     expect(await alle()).toBe(n1);             // retirer n'efface rien ; 1064 ne ressuscite rien
-    expect((await zeilen()).filter((x) => x.quelle_id === "material-bestand:a-knapp").length).toBe(3);
+    expect((await zeilen()).filter((x) => x.quelle_id === "material-bestand:a-knapp").length).toBe(2);   // D4 : master + material
     await schalter("glocke:keine_auferstehung_1064", null);
     await setzen("state:material", MAT);
     await schalter(SCHLUESSEL, null);
@@ -237,7 +237,7 @@ describe("T4b Bestand · ⑦ volume", () => {
     expect(r.dauer_ms).toBeLessThan(1000);
     const r2 = await ticken();                 // le passage suivant : 500 déjà là (mis à jour en place), 500 de plus
     if (process.env.T45_ZEIGEN) process.stdout.write(`BESTAND VOLUMEN-2 ${JSON.stringify(r2)}\n`);
-    expect([r2.schon, r2.gesetzt]).toEqual([500, 500]);
+    expect([r2.schon, r2.gesetzt]).toEqual([250, 500]);   // D4 : 500 cloches = 250 faits × 2 profils (material, master)
     expect(r2.dauer_ms).toBeLessThan(1000);
     await setzen("state:material", MAT);
     await schalter(SCHLUESSEL, null);
