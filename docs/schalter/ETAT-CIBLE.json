@@ -2846,6 +2846,16 @@
  },
   {
    "quelle": "read_from",
+   "cle": "zwilling:admin_voll_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-admin-voll-1205.md",
+   "migration": "20261205102200_zwilling_admin_voll.sql",
+   "bemerkung": "05.12 (M40-NZ, lot ADMIN, DEMANDE-TRAVAIL-M10 09:36Z point 2 ; propriétaire « GF + Admin complet ») : clé serveur (tagesbericht_dialog_gf, 20261205102200). AUS (clé absente) = tagesbericht_dialog_gf de 20261125220000 à l'octet (l'Admin lit le dialogue, n'écrit pas, ne sonne pas). AN = un profil actif avec sonder.vollzugriff est « GF » du dialogue même s'il porte administrator : Rückmeldungen schreiben, Faden gelesen, GF-Punkte erledigen (darf_schliessen), Zielgespräche planen/protokollieren (darf_planen), et les cloches « Braucht GF » / « Dringend ». Le client suit la réponse du serveur (rolle, darf_schreiben, darf_schliessen, darf_planen) : aucun changement d'écran ; « Nur lesen » disparaît pour l'Admin sous AN. Netz/Zwilling : l'Admin y écrit déjà comme la GF (tagesbericht_konto = leitung). Rien de la paie. RESTE AUS jusqu'au GO M3 (revue renforcée)."
+  },
+  {
+   "quelle": "read_from",
    "cle": "fuhrpark:fuehrerschein_d2_1204",
    "prod": null,
    "staging": null,
