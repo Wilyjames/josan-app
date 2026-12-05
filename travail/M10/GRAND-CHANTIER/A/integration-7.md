@@ -93,3 +93,23 @@ Ces deux bancs AUS passent sur l'int7 en UTC et en Berlin (§6). Pour T15-bis, c
 - Worktree temporaire de l'int6 nue (bouchon `reglerSeuils.js` jamais poussé) retiré.
 - Commits signés `M40-I7 <m40@bus>`, sans aucune autre attribution.
 - Pas de stash, de `--no-verify`, de `add -A` ni de force-push.
+
+## 9. Suite D43 (Q1 tranchée par M40) — nouvelle tête **@5b9e71d74f**
+
+Un seul commit, séparé (5b9e71d74f) : 3 inverses durcis et le banc. Rien d'autre ne change, aucune migration posée n'est réécrite.
+
+Les inverses 202110⁻¹, 202120⁻¹ et 202130⁻¹ refusent en **55000** tant que le corps en vigueur de `netz_plan_server_fakten` porte la marque d'une règle posée plus tard, détectée par strpos. Les marques sont les vraies, posées par les migrations :
+
+| inverse | marques qui le font refuser |
+|---|---|
+| 202110⁻¹ | `-- lot T15-bis (S90, 20261204202120)`, `-- lot T15-bis (S70, 20261204202130)`, `-- lot T15-bis (S80, 20261204202140)` |
+| 202120⁻¹ | S70 et S80 |
+| 202130⁻¹ | S80 |
+
+Les gardes sont dans le bloc `do $inv$`, après le refus sous AN. Le corps rendu reste à l'octet.
+
+Banc `integration-7-kette-pglite` :
+- **⑤ hors ordre** : les 3 inverses donnent 55000 et la photo des fonctions ne change pas. **Rouge avant la garde** : avec les inverses d'avant, 202110⁻¹ passe (« expected 'ok' to be '55000' »), journal d43-avant-UTC. **Vert après.**
+- **④ à rebours** : toujours égal au monde SANS les 7 migrations, et le re-aller redonne la chaîne à l'octet.
+
+Les bancs m10-t15bis/* (aller-retours du lot, joués à rebours) restent verts : **66/66 en UTC et 66/66 en Berlin** (8 fichiers). Manifeste : **0 écart**.
