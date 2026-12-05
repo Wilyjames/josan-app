@@ -243,3 +243,15 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Lot Admin Zwilling (NZ) : sous AN, l'Admin reçoit aussi les cloches GF (« Braucht GF », « Dringend ») — accepté (choix propriétaire « GF + Admin complet ») avec banc « aucun autre rôle ». Pas de clé client : accepté si le banc AUS prouve que l'écran Admin = hier (Nur lesen). M3 13:03Z.
 - D5 (M11) : restreindre state:material / app_state_eigen_spec de « material.miete_geld|schreiben.material » à « material.miete_geld » seul, sous clé serveur AUS material:miete_geld_allein_1205, migration 20261205104100 + inverse ; effet nul aujourd'hui. Relecture RC. M3 13:03Z.
 - D5 RÉVISÉE (13:06Z) : option A (documenter). La lecture « material.miete_geld|schreiben.material » est voulue (20261111109100 l.45-55 : qui écrit les locations lit ce qu'il écrit ; sinon perte prix/Kaution/Mietschein). Aucun changement de droit ; 20261205104100 libéré ; décision précédente D5 annulée. Retirer les montants au Fuhrpark exigerait de lui fermer l'écriture des locations : décision propriétaire, signalée.
+- Mein digitaler Zwilling (R17) : App.jsx l.719/l.6129 portées par une couche MEINZWILLING de _patchStand (fiche MEINZWILLING-APP-PATCH.md), montage par index.js (faul), basisSha256 = prod, réépinglages annulés ; app-kopplung : l.719 ajoutée à côté de 717, garde non affaibli (voie A). Remplace le GO l.719/6129 de 11:43Z quant à la forme. M3 13:20Z.
+- M12 lot 3 (NON RC, R-1) : 20261205100930 ajoutée à la liste « ohne » du banc audit-l6/l6-v2-fuhrpark-tick-pglite (ajout seul ; monde sans 20261130161200). M3 13:37Z.
+- Mein Zwilling (R17) : « meinzwilling » ajouté aux listes de couches d'app-kopplung et d'erfassungs-stand (comme MOBILB, F2FLOTTE, GESPRAECH2) ; rien d'autre dans ces bancs. M3 13:37Z.
+- C et B (P8) : fusions de e3873c04c0 gardées. Int6 : pas de rafraîchissement pendant la relecture K1 ; fusion mécanique par M3 à la pose + relecture courte. M3 13:37Z.
+
+## 05.12 14:47Z — K1-1 (int6, garde D77 b de 201960⁻¹) : voie (a)
+- La garde admet, par fonction, deux états : les corps posés par 201960, OU les corps que l'inverse rend lui-même (le second passage est idempotent, mêmes octets). Tout autre corps (M12, 101300, inconnu) → 55000.
+- a16 ④ (« 201960⁻¹ rejouable ») reste tel quel ; aucune assertion n'est affaiblie.
+- Conditions (relues par K1) : contrôle global avant toute écriture (cas mélangé → 55000, 4 md5 inchangés) ; états admis propres à chaque fonction (corps d'une autre fonction → 55000) ; mutant « garde accepte tout » rouge ; md5 admis tirés des migrations sources, avec leur provenance en commentaire ; bancs UTC puis Berlin, puis fusion 8de73ed3ef et banc de composition 100930 × 101300.
+
+## 05.12 14:50Z — Zwilling « Mitarbeiter » étendu (demandes, échéances, à faire) : reporté
+- Décision de la propriétaire : pas maintenant, une autre fois. Aucune mission n'est donnée. K2 garde sa mission actuelle (Mein digitaler Zwilling dans l'app Mitarbeiter, option A, après le lot de R17), sans extension.

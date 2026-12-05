@@ -226,3 +226,8 @@ Suite : as-liste (98) en UTC puis en Berlin sur e03b2fb15c, puis m13/assistent-t
   - UTC : 4502 verts, 166 skip, 1 fichier rouge (banc-spielen, la garde TZ, identique sur la base) ;
   - Berlin : 4665 verts, 1 skip, 1 fichier rouge (hint-rot, ENOENT de tranche sur le fichier temporaire de tb-ersatz ; seul 115/115 en UTC et en Berlin).
 - kontrollen rc=0 ; db-manifest 0 écart ; build factice 140 assets, 0 domaine réel.
+
+## 05.12 ~15:45Z — relectures NZ + e2-stammdaten
+- Lot ADMIN NZ : GO 9544f12474 (travail/M3/revue-nz-admin-zwilling.md). Posé par M3 à 14:05Z, clé allumée à 14:08Z.
+- **m13/e2-stammdaten-1205 @8b21440612** : la fixture t36 e2 réépinglée (4 vues master, +15 « LN-Management, »). Cause par bissection : 355149a889 (M12, lnb voit Projekte, voulu). Bancs 42 fichiers verts (un rouge de charge, vert seul). Rapport : inbox/M3/20261205T1545Z-M13-e2-pret.md.
+- NZ berichte-leer 1703ec12af : NON. kompakt-aus-empreintes « team lesen » est à réépingler par NZ ; le fond est bon (travail/M40/REVUE-M13-nz-berichte-leer.md).

@@ -1,0 +1,33 @@
+{
+ "tete": "9be684df3f",
+ "prod_fusionnee": "2a6dfe85c4",
+ "UTC": {
+  "fichiers": 1307,
+  "tests": 10814,
+  "verts": 10605,
+  "rouges": 2,
+  "fichiers_rouges": {
+   "src/__tests__/lauf4/banc-befunde.test.js": [],
+   "src/__tests__/lauf4/banc-doublon.test.js": [],
+   "src/__tests__/lauf4/banc-last.test.js": [],
+   "src/__tests__/lauf4/banc-spielen.test.js": [],
+   "src/__tests__/lauf4/liens.test.js": [
+    "④ aucune porte d'écriture du Gate Sweep n'est oubliée"
+   ],
+   "src/modules/tagesbericht/__tests__/zwilling-rejeu-reglage-1203-browser.test.js": [
+    "R2 : au téléphone simulé (CPU ×4), au volume réel — chaque tranche < 100 ms, Worker, « avant » en cache, annulable"
+   ]
+  }
+ },
+ "Europe-Berlin": {
+  "fichiers": 1307,
+  "tests": 10814,
+  "verts": 10785,
+  "rouges": 1,
+  "fichiers_rouges": {
+   "src/modules/tagesbericht/__tests__/zwilling-rejeu-reglage-1203-browser.test.js": [
+    "R2 : au téléphone simulé (CPU ×4), au volume réel — chaque tranche < 100 ms, Worker, « avant » en cache, annulable"
+   ]
+  }
+ }
+}

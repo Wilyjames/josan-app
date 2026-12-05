@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 13:16Z**
+Mis à jour : **05.12 15:01Z** — prod inchangée (front 8de73ed3ef + 102200). Décision K1-1 : voie (a), voir DECISIONS-M40.
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -11,10 +11,10 @@ Mis à jour : **05.12 13:16Z**
 - Pour signaler quelque chose à M3, écris un fichier dans `inbox/M3/<AAAAMMJJTHHMMZ>-<fenêtre>-<sujet>.md`, puis pousse (fetch, merge, push ; jamais de force-push).
 
 ## 2. Prod actuelle
-- **Front : 2a6dfe85c4** (train21, en prod depuis 12:18Z).
-- **Migrations :** base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100.
+- **Front : 8de73ed3ef** (train23, en prod depuis 14:25Z).
+- **Migrations :** base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200.
 - **cmp paie :** IDENTIQUE à chaque pose (prod f967c8e8…, staging 988ef557…). err24 : 0.
-- **Carte des clés prod :** 1373 clés, md5 fed99c3e6076. Copie dans travail/M13/audit-ln-1205/captures-train2/carte-prod-1373-fed99c3e6076.json, à utiliser pour toutes les captures.
+- **Carte des clés prod :** 1375 clés, md5 7c56e35a87c0 (après le lot Admin et le lot 3). Pour les captures, demande la carte à M3 ou ajoute zwilling:admin_voll_1205=an et fuhrpark:glocke_lot3_1205=an à la carte 1373 fed99c3e6076.
 
 ## 3. Posé aujourd'hui (05.12)
 | Heure (Z) | Lot | Contenu |
@@ -24,19 +24,23 @@ Mis à jour : **05.12 13:16Z**
 | 11:14–11:20 | train20 | M12 lot 2 (8 migrations) + hotfix « Digitaler Zwilling » ; clés fuhrpark:glocke_lot2_1205 et ui:ressort_zwilling_1205 allumées |
 | 11:33 | 29-bis | migration 101100 |
 | 12:18 | train21 | M13 train 1 (audit-ln, josan-vorwarnen) + M14 + inventaire des rôles ; front 2a6dfe85c4 |
+| 13:30 | train22 | M13 train 2 (assistent-format) + M11 (audit Projekte) ; front e3873c04c0 |
+| 14:05 | lot Admin | migration 102200 ; clé zwilling:admin_voll_1205 allumée |
+| 14:25 | train23 | M12 lot 3 (migrations 100930, 100940) ; front 8de73ed3ef ; clé fuhrpark:glocke_lot3_1205 allumée |
 
-## 4. File en cours (chaque lot doit CONTENIR 2a6dfe85c4 avant d'être « prêt »)
+## 4. File en cours (chaque lot doit CONTENIR e3873c04c0 — ou au moins 2a6dfe85c4 s'il n'a pas de front en commun — avant d'être « prêt »)
 | # | Lot | Branche @tête | État | Relectrice |
 |---|---|---|---|---|
-| 1 | **train22** = M13 train 2 (assistent-format) + M11 (audit Projekte) | m3/train22-1205 @e3873c04c0 | bancs M3 269/269 en UTC puis Berlin ; build factice OK ; GO visuel M13 ; pose dès le GO final | M40-RV |
-| 2 | M12 lot 3 (Fuhrpark D9, D10, F4, F5 ; 2 migrations 100930/100940) | m12/lot3-1205 @d75fc304b6 | prêt, en relecture | RC |
-| 3 | Lot Admin « Digitaler Zwilling » (Admin = GF dans ce module ; migration 102200) | m10/zwilling-admin-voll-1205 @936a01f5b8 | bancs Berlin en cours chez NZ | M13 |
-| 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @5269569b33 | bancs en cours chez R17 | M11 |
-| 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | P8, tête locale 51df857101 | bancs Berlin en cours ; « P8-int6-pret » attendu vers 13:45Z | **K1** (sinon R17) |
-| 6 | M10 C, B, D1, int7 | branches m10/… | après l'int6 | **K1** |
-| 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | repris : fusion de la prod + 8 rouges à corriger | RC |
+| 1 | train22 | m3/train22-1205 @e3873c04c0 | **EN PROD 13:30Z** | M40-RV |
+| 2 | M12 lot 3 = train23 | m3/train23-1205 @8de73ed3ef | **EN PROD 14:25Z**, clé allumée 14:29Z | RC |
+| 3 | Lot Admin « Digitaler Zwilling » | m10/zwilling-admin-voll-1205 @9544f12474 | **EN PROD 14:05Z**, clé zwilling:admin_voll_1205 allumée 14:08Z | M13 |
+| 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |
+| 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | K1 a dit NON (K1-1 à K1-13). P8 corrige K1-1 selon la voie (a) de M3 (garde idempotente, a16 ④ inchangé), puis fusionne 8de73ed3ef ET 9544f12474 (K1-13). Nouveau « P8-int6-pret » attendu | **K1** |
+| 6 | M10 C (RC), puis B, D1, int7 (K1) | branches m10/… ; C et B contiennent déjà e3873c04c0 | « P8-C-pret » / « P8-B-pret » attendus | **RC** pour C, **K1** pour B, D1, int7 |
+| 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | **prête @9be684df3f** (base 2a6dfe85c4) ; RC relit (bancs en cours) ; M40-RV fait l'essai de fusion avec 8de73ed3ef | RC |
 | 8 | M12 lot 4 « emoji Fuhrpark » | à créer après train22 | — | à désigner |
-| 9 | « Mein digitaler Zwilling » dans l'app Mitarbeiter | k2/mein-zwilling-ma-1205 | après la mise en prod du lot 4 | **K2** |
+| 8b | NZ « Berichte : état vide » (texte seul) | m40/nz-berichte-leer-1205 @1703ec12af | prête, en relecture | M13 |
+| 9 | « Mein digitaler Zwilling » dans l'app Mitarbeiter | k2/mein-zwilling-ma-1205 | après la mise en prod du lot de R17 (ligne 4) | **K2** |
 
 ## 5. Missions de K1 et K2
 - **K1** : relecture de l'int6 finale de P8, dès que inbox/M3 contient « P8-int6-pret ». Ensuite C, B, D1, int7. Verdict dans `travail/M40/REVUE-K1-<lot>.md` : GO ou NON, sha relu, constats numérotés. Détail : inbox/M10/20261205T122713Z-M3-deux-fenetres-autre-compte.md.
