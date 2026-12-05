@@ -1,0 +1,190 @@
+{
+ "carte_brute_md5": "ef46ff04285f",
+ "carte_posee_md5": "d3a3bb58b132",
+ "ecarts": {
+  "netz:qe_saisie_1202": "aus",
+  "netz:zurueck_garde_1205": "an"
+ },
+ "captures": [
+  {
+   "datei": "vorher-fzliste-390-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzliste-390-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzliste-1280-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzliste-1280-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzwartung-390-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzwartung-390-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzwartung-1280-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzwartung-1280-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-390-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-390-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-1280-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-1280-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fz-form-390-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fz-form-390-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fz-form-1280-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fz-form-1280-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-adac-form-390-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-adac-form-390-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-adac-form-1280-light.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-adac-form-1280-dark.png",
+   "n": 1371,
+   "qe": "aus",
+   "zg": "an",
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  }
+ ]
+}

@@ -130,3 +130,10 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - m12/audit-glocke-lot2-1205 @c2a0812d3e : LN-Modus, D1, D3, D4, D5, D6 (bancs rouge→vert UTC/Berlin).
 - m12/audit-glocke-lot2-ui @0799974489 (fille) : F1 F2 F4 F5 EN COURS, non relu ; banc 22/22 vert, suite voisine non passée.
 - Pas fait : D7, D8, D10 ; captures F* ; banc complet.
+
+## 05.12 ~10:06Z · lot 2 — PRÊT À POSER : m12/lot2-final-1205 @dd4b9bb2d5
+- Contient : prod (front afd5b1e51c + 20261205100700/100800 via 0c3bbd76e0, merge), lot 1 68c0acd2f6, LN-Modus, D1, D3–D8, D10, F1, F2, F4, F5. D9 non fait (ordre M3). D2, F3 non demandés.
+- Clé NEUVE `fuhrpark:glocke_lot2_1205` (AUS) pour tous les correctifs serveur du lot 2 ; inverses refusant 55000 sous la clé.
+- Bancs : suite voisine 460 fichiers UTC puis Berlin, 460/460 ; manifeste 0 écart ; build factice OK (aucune réf. projet Supabase dans dist/, dist/ non commité).
+- Captures : audit-glocke-1205/captures/lot2-ui/ (40 + 2 protocoles).
+- Rapport : inbox/M3/20261205T100606Z-M12-lot2-pret.md.

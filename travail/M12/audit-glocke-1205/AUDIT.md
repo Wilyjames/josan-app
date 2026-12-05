@@ -56,3 +56,30 @@ Dossier `captures/` (24 fichiers, carte md5 02ad8a47d76c) : `vorher-{fzliste,fzw
 Banc `src/__tests__/m12-audit-glocke-1205/ln-modus-gesperrt-browser.test.js` : 4 cas lnb (clair/sombre × 390/1280 : fond = grund, ≠ carte, tirets, not-allowed, contraste ≥ 4,5, ≥ 44 px, 0 débordement, autres choix de l'écran solid) rouges avant, verts après ; contre-épreuve master (clair/sombre) verte avant et après.
 Captures `captures/ln-modus/{vorher,nachher}-{lnb,master}-{light,dark}-{390,1280}.png`, carte EXACTE de prod (1370 clés, md5 02ad8a47d76c). Master : identique avant/après.
 Hors portée, signalé : le champ « LN-Buchstabe » (input.inp disabled, seulement en mode Büro) n'est pas couvert ; les champs SOLL de lnb relèvent de la règle de M11 (m11/audit-projekte-1205).
+
+## Lot 2 (décisions M3 08:47Z ; correction M3 : D9 NE SE FAIT PAS) — branche à poser `m12/lot2-final-1205`
+
+| # | État | Migration / fichier | Garde |
+|---|---|---|---|
+| D1 | CORRIGÉ | 20261205100100 (fuhrpark_adac_ticken, material_miete_ende_ticken) | clé NEUVE `fuhrpark:glocke_lot2_1205`, AUS |
+| D2 | NON demandé | — | — |
+| D3 | CORRIGÉ | 20261205100200 (_fz_fs_soll, _fz_fs60_soll) + glockeLot2.js#fsDatum | même clé, AUS |
+| D4 | CORRIGÉ | 20261205100300 (material_bestand_ticken) | même clé, AUS |
+| D5 | CORRIGÉ | 20261205100400 | même clé, AUS |
+| D6 | CORRIGÉ | 20261205100500 | même clé, AUS |
+| D7 | CORRIGÉ | 20261205100900 (fuhrpark_tuev60_ticken, fuhrpark_fs60_ticken) : ma: sans compte → dispo:verwaltung comme glocke_senden | clé NEUVE `fuhrpark:glocke_lot2_1205`, AUS |
+| D8 | CORRIGÉ | 20261205100910 (_fz_tuev_soll, _fz_tuev60_soll) + src/modules/fuhrpark/glockeLot2.js (FuhrparkWaechter, nombre de lignes inchangé) : « Fahrzeug » sans Kennzeichen, serveur ET navigateur | même clé, AUS |
+| D9 | NON FAIT (ordre M3) : toucherait src/legacy/App.jsx (intouchable). Reste documenté tel quel ci-dessus. | — | — |
+| D10 | CORRIGÉ | 20261205100920 (fuhrpark_fs60_ticken, corps de 100900) : sans maDokumente, l'ancienne fiche lue seule (comme fuehrerscheineSicht) | même clé, AUS. Sous clé AUS, le banc M10 t45 ④ (« ohne_verwaltung ») reste vrai et INCHANGÉ |
+| F1/F2 | CORRIGÉ | src/styles/refonte/fuhrpark.js (≥ 44 px à 390 et 1280 ; pastilles : zone tactile ::after 44 px) | — |
+| F3 | NON demandé. La bande ZentraleKopf « RESSORT · Fuhrpark » (mod-kopf) reste visible sur TOUTES les captures, avant comme après : c'est la prod (ui:zentrale_kopf = an). Le D3 de M11 la retire. | — | — |
+| F4 | CORRIGÉ sur les écrans audités (liste, Wartung, ADAC, formulaires) : icônes LinienIcon. Restent hors portée : « Verbunden » commun, loupe du filtre commun, autres onglets du module (≈ 70 emoji, lot à part). | FuhrparkBereich.jsx | — |
+| F5 | CORRIGÉ : la pastille de la liste dit « bis JJ.MM.AAAA », « in N Tagen » (≤ 30, orange) ou « abgelaufen » (rouge). Écart signalé : l'onglet ADAC garde vert à J-20 (adacGilt), la liste dit orange. | FuhrparkBereich.jsx:214 | — |
+| LN-Modus | CORRIGÉ (fenêtre précédente) | projektDetailStil.js | — |
+
+Bancs neufs : `lot2-d7-d8-d10-pglite.test.js` (8 : rouge sur la base aux 4 correctifs, vert après ; corps posés et inverses vérifiés par md5(prosrc) ; inverses 55000 sous clé AN), `lot2-d8-navigateur.test.js` (3 : rouge sur la base).
+Captures : `captures/lot2-ui/{vorher,nachher}-{fzliste,fzwartung,fzadac,fz-form,adac-form}-{390,1280}-{light,dark}.png` (40) + protocoles JSON. vorher = arbre afd5b1e51c, nachher = m12/lot2-final-1205. Carte : fichier brut md5 ef46ff04285f (1370 clés) + netz:qe_saisie_1202 = aus + netz:zurueck_garde_1205 = an → 1371 clés vérifiées à chaque capture ; 0 erreur de page, 0 débordement.
+
+### Reprise (relance M12, 05.12) — D1, D3–D6 remis SOUS clé
+La fenêtre précédente avait posé D1, D3–D6 SANS clé neuve (sous des clés AN en prod) et changé les attentes de bancs M10 (T4a, T4b) et L6. Repris : corps de base à l'octet + blocs gardés par `fuhrpark:glocke_lot2_1205` (AUS) ; bancs M10/L6 revenus à leur état d'origine (verts : AUS = hier). Gardes de forme cassées par F4/F5 (n°406, K4, REP.5, OF-1) : corrigées dans le CODE (ik(), FUHRPARK_WARN_STUFEN[1], commentaire CSS), aucun banc touché.
+Suite voisine (460 fichiers, liste = modules fuhrpark/material/notifications + bancs citant les fonctions et écrans touchés) : UTC 460/460 (5226), puis Berlin 460/460 (5226).
