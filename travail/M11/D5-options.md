@@ -42,3 +42,19 @@ M11, 05.12. Note de décision seulement : rien n'est codé. Aucun montant, aucun
 ## À trancher par la propriétaire
 - **Question :** qui doit voir les montants de location ? Les seuls porteurs du droit « voir l'argent de la location » (A ou B), ou aussi tous ceux qui écrivent dans Material (C) ?
 - **Recommandation de M11, si elle veut une garantie :** B. C'est la seule option où le serveur n'envoie pas ce que l'écran cache, mais elle demande le banc de non-perte à l'écriture. Sinon, A suffit tant que les listes de droits restent alignées.
+
+## CORRECTIF (13:10Z) : l'option B n'est PAS sans effet ni sans risque
+- **L'en-tête de la migration 20261111109100 (l.46-58)** dit pourquoi `schreiben.material` a été ajouté **exprès** (« qui écrit les locations lit ce qu'il écrit », consigne du 11.11) :
+  - un profil qui saisit une location ou confirme une Rückgabe sans lire les montants enverrait une location neuve ;
+  - la règle « ohne » en retirerait alors prix, Kaution et Mietschein, sans valeur serveur à remettre ;
+  - il calculerait aussi un Endkosten sur des prix qu'il ne voit pas ;
+  - bref, une **perte de données**.
+- **Le même en-tête dit :** « aujourd'hui cela ne concerne que le Fuhrpark (schreiben.material sans material.miete_geld) ».
+  - Les semences du code ne donnent pas schreiben.material au Fuhrpark. Le droit vient donc sans doute de la table des droits de prod, que M11 ne lit pas.
+  - Mon « effet nul aujourd'hui » plus haut ne vaut donc que pour les listes par défaut du code, **pas forcément pour la prod**.
+- **Conséquence :** l'option B seule (lecture = miete_geld) réintroduit ce risque de perte pour tout porteur de schreiben.material sans miete_geld.
+- **Une option B sûre demande en plus de fermer l'écriture des locations** aux profils sans miete_geld : côté client, `mieteRecht` dans repository.js:3357 ; côté serveur, une garde sur l'écriture des lignes `miete`.
+  - Fermer cette écriture, c'est **retirer un droit d'écriture** au Fuhrpark (s'il l'a en prod). Selon la règle du lot J, cela revient à la propriétaire.
+- **Avant de coder, il faut :**
+  - (1) lire en prod, en lecture seule, qui porte schreiben.material sans material.miete_geld (M3) ;
+  - (2) une décision de la propriétaire : B avec fermeture de l'écriture des locations pour ces profils, ou A (documenter seulement).
