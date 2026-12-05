@@ -542,7 +542,8 @@ export const PROJEKT_FORMAT_CSS = `
 .rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr{justify-content:flex-start;flex-wrap:wrap;column-gap:.3em}
 .rf-qm-projekte .pj-rg-tabelle td.pj-rg-anr>.pj-nw:first-of-type{margin-left:auto}
 /* V-C2-6 deux graisses par carte : 400 pour le texte, 600 pour ce qui se distingue (titre de carte, montants, boutons,
-   étiquettes de champ, puces). Les 500 / 650 / 700 / 800 de la maison sont ramenés à l'une des deux. */
-.shell .rf-qm-projekte ${MEINE_KARTEN} :is(.sec-t,b,strong,th,dt,td.b,.kf-item-t,button,summary,label,.kf-chip,.lbl,.pj-rg-name,.pj-balken-t,.trk-k-wert,.trk-titel,.trk-hb-text,.trk-st,.trk-k-label,tfoot td,td.trk-rot,tr.trk-summe>td,.tbl-karten tbody td:first-child),.shell ${MEINE_KARTEN} :is(.sec-t,b,strong,th,dt,td.b,.kf-item-t,button,summary,label,.kf-chip,.lbl){font-weight:600}
-.shell .rf-qm-projekte ${MEINE_KARTEN} :is(.pj-mz .lbl,summary.pj-hilfe-k,.pj-seg>button:not(.on),.pj-sec-zahl,.fns,.hint,p,dd,.pj-rg-zahl,.trk-hb-ok .trk-st,.trk-hb-ok .trk-hb-text),.shell ${MEINE_KARTEN} :is(.pj-sec-zahl,.fns,.hint,p,dd,.pj-seg>button:not(.on)){font-weight:400}
+   étiquettes de champ, puces). Les 500 / 650 / 700 / 800 de la maison sont ramenés à l'une des deux. Bornées à .rf-qm-projekte
+   (revue train 18) : les deux racines de ProjekteBereich la portent, seul hôte de NachtragModellPanel et LvLosePanel. */
+.shell .rf-qm-projekte ${MEINE_KARTEN} :is(.sec-t,b,strong,th,dt,td.b,.kf-item-t,button,summary,label,.kf-chip,.lbl,.pj-rg-name,.pj-balken-t,.trk-k-wert,.trk-titel,.trk-hb-text,.trk-st,.trk-k-label,tfoot td,td.trk-rot,tr.trk-summe>td,.tbl-karten tbody td:first-child){font-weight:600}
+.shell .rf-qm-projekte ${MEINE_KARTEN} :is(.pj-mz .lbl,summary.pj-hilfe-k,.pj-seg>button:not(.on),.pj-sec-zahl,.fns,.hint,p,dd,.pj-rg-zahl,.trk-hb-ok .trk-st,.trk-hb-ok .trk-hb-text){font-weight:400}
 `;

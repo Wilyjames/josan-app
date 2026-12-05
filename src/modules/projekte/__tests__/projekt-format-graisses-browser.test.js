@@ -35,6 +35,13 @@ const messen = (meine) => {
 };
 
 describe("V-C2-6 : au plus 2 graisses par carte (cartes de M11)", () => {
+  it("les règles des deux graisses sont toutes bornées à .rf-qm-projekte (revue train 18)", async () => {
+    const { PROJEKT_FORMAT_CSS } = await import("../../../styles/projektFormat.js");
+    const regeln = PROJEKT_FORMAT_CSS.split("\n").filter((z) => /\{font-weight:(400|600)\}$/.test(z) && z.includes("section.sec:has("));
+    expect(regeln.length).toBe(2);
+    for (const r of regeln) { let sel0 = r.slice(0, r.lastIndexOf("{")); while (/\([^()]*\)/.test(sel0)) sel0 = sel0.replace(/\([^()]*\)/g, "");
+      for (const sel of sel0.split(",")) expect(sel.trim().startsWith(".shell .rf-qm-projekte "), sel.slice(0, 60)).toBe(true); }
+  });
   for (const dunkel of [false, true]) for (const breite of [1280, 390]) it(`${breite} ${dunkel ? "sombre" : "clair"}`, async () => {
     const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
     const fehler = []; page.on("pageerror", (e) => fehler.push(String(e)));
