@@ -1,0 +1,10 @@
+{
+  "basis": "ecb654f141 (origin/m3/hotfix-pjband-1204, prod 04.12)",
+  "erzeugt_mit": "_signal-regler-aus-render.js, vor jeder Änderung an SignalSchwelleTeil.jsx",
+  "teil": "b53b654caf85ba193c90f1ef5630d8e4",
+  "teil_laenge": 2478,
+  "teil_laedt": "0d18fd5e0586507f3fb85685dafcb8ff",
+  "r_karte_schwelle": "63415357b6fca12fc9d571122eef69da",
+  "cockpit_leitung": "a1511f14115c1cafb50fff8cf66788a3",
+  "cockpit_verwaltung": "59ad71f8e2851c73683f9146329144c0"
+}

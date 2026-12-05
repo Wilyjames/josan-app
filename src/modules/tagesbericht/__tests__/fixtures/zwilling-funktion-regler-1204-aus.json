@@ -1,0 +1,20 @@
+{
+ "basis": "0f97a0f99a",
+ "schluessel": "zwilling:funktion_regler_1204",
+ "md5": {
+  "cockpit": "2c899c8e48170371d752e4926eb78906",
+  "cockpit_steuerung": "2c899c8e48170371d752e4926eb78906",
+  "cockpit_t9": "78965c060e2d7cf601113f7d5ecdfde8",
+  "cockpit_alles": "eccd808bcf9dafb297df4d37acdf76b1",
+  "tab": "ce30fd8c889fbac96ba44f64c3fa0aae",
+  "rein": "61e72fe70a766448cfb5aeed7cbd28b9"
+ },
+ "laenge": {
+  "cockpit": 23386,
+  "cockpit_steuerung": 23386,
+  "cockpit_t9": 23765,
+  "cockpit_alles": 27668,
+  "tab": 11697,
+  "rein": 542634
+ }
+}

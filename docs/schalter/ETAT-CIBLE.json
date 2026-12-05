@@ -2595,6 +2595,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:eskalation_verantwortung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-eskalation-verantwortung-1204.md",
+   "migration": "20261204201320_netz_verantwortung.sql",
+   "bemerkung": "04.12 (M10-A13, lot T17) : AUS (clé absente) = netz_verantwortung_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; netz_eskalation_ketten() (corps de 20261204100050 + UNE ligne « -- lot T17 ») rend la réponse d'hier ; netz_verantwortung_empfaenger rend les destinataires d'hier. AN (avec zwilling:eskalation_1204 AN et les trois lignes « -- lot T17 » posées dans netz_motor_ticken / netz_motor_ausfuehren) = la Leitung règle une fonction responsable par Ablauf pour le palier 3 de l'escalade (liste blanche du serveur : Ablauf frei → toute fonction ; protégé → son cercle ; 22023 sinon), simulation exigée (55000), PT409, versionné, Zurücksetzen. Paie / argent : le geste reste « erinnern », niveau inchangé. Inverse : refuse 55000 sous la clé et tant que le moteur appelle netz_verantwortung_empfaenger. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:signal_schwelle_1204",
    "prod": null,
    "staging": null,
@@ -2602,6 +2612,27 @@
    "fiche": "docs/schalter/zwilling-signal-schwelle-1204.md",
    "migration": "20261204100000_netz_signal_schwelle.sql",
    "bemerkung": "04.12 (M10, lot S « Schwelle eines Signals », ordre de la propriétaire « tout doit être programmé, rien ne doit être laissé » ; réponse M3 n° 9 avait reporté les seuils) : AUS (clé absente) = netz_signal_schwellen_lesen / netz_signal_schwelle_anwenden / netz_signal_schwelle_zurueck répondent 55000 avant toute lecture, rien n'écrit ; la porte du moteur netz_motor_aktion_anlegen (redéfinie : corps de 20261202000400 à l'octet + un bloc qui ne s'ouvre que sous la clé ; banc md5 du prosrc + passage du moteur au volume identique à la base) fait ce qu'elle faisait hier ; la carte du lot R est celle d'hier (md5). AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) règle la « Wartezeit » d'un type de signal glocke:* / ereignis:* (0–168 h) : le réseau ne démarre un Ablauf automatiquement (niveau ≥ 2, moteur ⓔ ; niveau 3, netz_vorschlaege_folgen ⓓ) depuis la proposition de ce signal qu'une fois âgée de N heures, le signal toujours là (sinon fermée signal_weg, comme hier). Ne monte jamais un niveau ; paie ≤ 1. Rejeu au clic sur 4 semaines (signalSchwelle.js, 0 appel) ; « Übernehmen » versionné (simulation exigée 55000, version lue PT409) dans netz_signal_schwelle_versionen ; « Zurücksetzen » en un clic. Exige zwilling:rejeu_reglage_1203 AN (la partie vit dans sa carte). Clé client jumelle : la même (zwillingSignalSchwelle.js, zwillingSignalSchwelleAn). Inverse : refuse 55000 sous la clé ; rend la porte d'hier, retire les 6 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3."
+  },
+  {"quelle": "read_from", "cle": "netz:signal_kanal_1204", "prod": null, "staging": null, "valeur_ein": "an", "fiche": "docs/schalter/netz-signal-kanal-1204.md", "migration": "20261204200800_netz_signal_kanal.sql", "bemerkung": "04.12 (M10-A14, lot t6b « Kanal und Ruhezeiten », trou T6 du concept §8) : AUS (clé absente) = netz_signal_kanal_lesen / _anwenden / _zurueck répondent 55000 avant toute lecture, netz_signal_kanal_ticken rend {lauf:'aus'} sans rien lire ni écrire ; netz_motor_ausfuehren (redéfinie : corps de 20261202000400 à l'octet + les lignes « -- lot t6b », banc md5 du prosrc + passage du moteur au volume identique à la base) fait ce qu'il faisait hier ; le Cockpit est celui d'hier (md5). AN = la Leitung (42501 sinon) règle par type de signal (ou « * ») le canal des gestes que le Netz fait SEUL (glocke / digest = une Übersicht par personne et par jour à partir de 7 h / still) et des heures calmes (heures pleines de Berlin : une Glocke attend la fin de la fenêtre) ; le Ja de la Leitung sonne toujours ; plafonds inchangés (netz_motor_ticken non redéfinie). Rejeu au clic sur 4 semaines (signalKanal.js, 0 appel) ; « Übernehmen » versionné (simulation exigée 55000, version lue PT409, digest sans battement 55000) ; « Zurücksetzen » en un clic. Exige un job pg_cron netz_signal_kanal_ticken (M3) pour le digest. Clé client jumelle : la même (zwillingSignalKanal.js, signalKanalAn). Inverse : refuse 55000 sous la clé, tant qu'un Hinweis attend (nachliefern d'abord) ou qu'un job cron l'appelle ; rend le moteur d'hier, retire 15 fonctions, les 4 tables restent. Décisions M10 pts 20–23 : escalade Leitung / GF toujours en Glocke ; heure de la Sammelmeldung (7 h) et Wochenende (éteint) réglables sur « * ». RESTE AUS jusqu'au GO M3."},
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:funktion_regler_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-funktion-regler-1204.md",
+   "migration": "20261204200900_netz_funktion_last.sql",
+   "bemerkung": "04.12 (M10-A8, lot T7 « Funktion einstellen », trou T7 du concept : Steuerung, ligne « Fonction » — titulaire, remplaçants, charge maximale par jour) : AUS (clé absente) = netz_funktion_last_lesen / netz_funktion_last_anwenden / netz_funktion_last_zurueck répondent 55000 avant toute lecture, rien n'écrit ; netz_funktion_last_wert rend 0 ; AUCUNE fonction existante n'est redéfinie (moteur, Leitstand, verlauf, D1 = hier) ; la carte n'existe pas (Cockpit md5 = base). AN = la Leitung (tagesbericht_ablauf_konto() = 'leitung', sinon 42501) règle la Höchstlast pro Tag d'une fonction (0–50 débuts d'étape par jour ouvré, 0 = aucune limite) : forme fermée, simulation du MÊME brouillon exigée (55000), version lue (PT409), versions dans netz_funktion_last_versionen, « Zurücksetzen » en un clic. Le jumeau la lit ; le moteur NE la lit PAS (question à la propriétaire). Hauptperson / Vertretung ne sont que simulées (le jumeau lit D1) ; le réel reste dans Stamm › Zuordnungen. Inverse : refuse 55000 sous la clé ; retire les 6 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:signal_regler_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-signal-regler-1204.md",
+   "migration": "20261204200700_netz_signal_regler.sql",
+   "bemerkung": "04.12 (M10-A7, lot T6a, concept §8 Steuerung ligne « Signal ») : AUS (clé absente) = netz_signal_regler_lesen / _lage / _anwenden / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; les lecteurs netz_signal_regler_tage / _prio rendent le standard du catalogue ; aucune fonction existante redéfinie ; la partie du lot S est celle d'hier (md5). AN = la Leitung (42501 sinon) règle les paliers en jours et la priorité d'un signal de la liste blanche serveur (TÜV, Führerschein ; Beleg et retour de matériel verrouillés 22023), rejeu au clic sur les échéances lues (des entiers seulement), Übernehmen versionné (simulation exigée 55000, version lue PT409), Zurücksetzen en un clic. Les gardiens ne lisent pas encore le réglage (lot suivant). Exige zwilling:rejeu_reglage_1203 et zwilling:signal_schwelle_1204 AN. Inverse : refuse 55000 sous la clé ; retire les 9 fonctions, les 2 tables restent. RESTE AUS jusqu'au GO M3."
   },
   {
    "quelle": "read_from",
@@ -2795,6 +2826,36 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:fuehrerschein_d2_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-fuehrerschein-d2-1204.md",
+   "migration": "20261204201300_netz_d2_fuehrerschein.sql",
+   "bemerkung": "04.12 (M10, lot T15) : AUS (clé absente) = tagesbericht_netz_ereignisse_fuehrerschein rend [] avant toute lecture, la fonction edge n'appelle pas le groupe, le lien S103 est absent du catalogue. AN (avec les accroches d'une ligne dans netz-vorschlaege et netzVerbindungen, demandées à l'intégration) = fait Netz fuehrerschein:laeuft_ab (maId.AAAAMMJJ, J-30..J+30, carte _fz_fs_karte) → S103 → Ablauf fuehrerschein_kontrolle (niveau 1, après le « Ja » de la Leitung). Jumeau serveur de S54, qui reste au navigateur."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:verteilung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-verteilung-1204.md",
+   "migration": "20261204200500_netz_verteilung.sql",
+   "bemerkung": "04.12 (M10-A4, lot T16 « Verteilung », décharge de l'Einsatzleitung relancée par la propriétaire) : AUS (clé absente) = netz_verteilung_lesen / _uebernehmen / _zurueck répondent 55000 avant toute lecture, rien n'écrit ; aucune fonction existante redéfinie. AN = la Leitung (sinon 42501) applique par « Übernehmen » un choix dans la LISTE FERMÉE (18 étapes, 9 Aufgaben, 17 Vertretungen, 2 Abteilungen), simulation exigée (55000), PT409, refus serveur de toute étape / Aufgabe / Vertretung Lohn (22023) et des Vertretungen à exception quatre yeux ; écrit par les portes existantes, trace versionnée ; « Zurücksetzen » rend l'état d'avant (comparé par le serveur, 0 DELETE). Clé client jumelle zwilling:verteilung_1204. Inverse : refuse 55000 sous la clé ou tant qu'une version vaut. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:signal_einmal_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-signal-einmal-1204.md",
+   "migration": "20261204200600_netz_signal_einmal.sql",
+   "bemerkung": "04.12 (M10-A6, lot T3, concept §4 règles 2 et 3) : AUS (clé absente) = le déclencheur trg_06_netz_signal_einmal rend chaque ligne telle quelle (9 types : une lecture de app_config ; les autres : aucune lecture) ; la Glocke client d'hier. AN = une cloche des 9 types (fahrzeug_tuev exclu, décision M10 n° 73) d'un fait déjà ouvert, au moins aussi urgent, chez la même personne (même émission par une autre adresse, ou première émission d'un autre type ; un autre palier du même type sonne) naît sans push (push_gesendet_am = now(), push_ergebnis 'einmal'), non lue ; le client replie ces cloches en une ligne et le geste vaut pour toutes. Paie : rien. Inverse : refuse 55000 sous la clé, retire déclencheur + 4 fonctions, aucune ligne touchée. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:schritt_steuerung_1204",
    "prod": null,
    "staging": null,
@@ -2802,6 +2863,36 @@
    "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
    "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
    "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:paie_schritt_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-paie-schritt-1204.md",
+   "migration": "20261204200300_netz_paie_schritt.sql",
+   "bemerkung": "04.12 (M10-A3, lot T14, décision de la propriétaire « paie classée PAR ÉTAPE, seules les étapes Lohn restent au niveau 1 ») : AUS (clé absente) = netz_motor_schutz d'hier à l'octet (corps de 20261202000520 + lignes « -- lot T14 » sans effet ; banc md5 classes et niveaux du catalogue, prosrc). AN, ET SEULEMENT SI netz:geld_stufe1_1204 (lot T0) EST AN (sinon sans effet : une étape d'argent libérée de la paie monterait à 3) : le geste d'une étape n'est « paie » que si l'étape elle-même est Lohn (sa classe d'Einstufung, un mot de paie dans sa fonction ou son titre, ou le signal) ; les autres étapes des Abläufe paie gardent leur propre classe (neu, plan, geld ≤ 1 par T0 …). Le geste d'Ablauf (départ, fermeture) reste paie. RPC de lecture netz_paie_schritt_klassen (Leitung, 55000 sous AUS). Inverse : refuse 55000 sous la clé et tant que 20261204200320 est posée. RESTE AUS jusqu'au GO M3 ; ordre : T0 d'abord."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:kunde_stufe3_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-kunde-stufe3-1204.md",
+   "migration": "20261204200310_netz_kunde_stufe3.sql",
+   "bemerkung": "04.12 (M10-A3, lot T14, décision M10 n° 5 de l'analyse Verteilung — QUESTION À LA PROPRIÉTAIRE) : AUS (clé absente) = netz_motor_stufe et netz_geld_stufe1_verlauf du lot T0 à l'octet. AN (avec netz:geld_stufe1_1204 AN) : « kunde » sans argent n'est plus plafonné à 1 ; l'argent (juge geld, sujet classé geld, mot d'argent) reste ≤ 1. NE PAS ALLUMER avant la décision de la propriétaire ET la ligne du jumeau (reglerSimulation.js geldGeste, autre lot) : sinon le jumeau est plus strict que le moteur. Inverse : refuse 55000 sous la clé."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:stufe3_vorschlag_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-stufe3-vorschlag-1204.md",
+   "migration": "20261204200320_netz_stufe3_vorschlag.sql",
+   "bemerkung": "04.12 (M10-A3, lot T14, décision de la propriétaire « tout au niveau 3 sauf Lohn et Geld », Übernehmen versionné) : clé serveur ET client (src/modules/tagesbericht/stufe3Vorschlag.js, stufe3VorschlagAn, en plus de tagesbericht:netz ; Leitung seule). AUS (clé absente) = netz_stufe3_vorschlag / netz_stufe3_vorschlag_uebernehmen répondent 55000 avant toute lecture ; aucune fonction existante redéfinie ; le Cockpit d'hier à l'octet (md5). AN : la Leitung lit la liste blanche du serveur (lignes de netz_motor_stufen à 1 ou 2 ni Lohn, ni Geld, ni neu → 3 ; le reste avec son motif) ; « Übernehmen » après simulation annoncée : la liste RECALCULÉE au serveur, écrite par netz_steuerung_anwenden (une version) ; « Zurücksetzen » = netz_stufe3_vorschlag_zuruecksetzen (la descente exacte de sa version ; netz_steuerung_zurueck défairait plus — R5, Lohn à 0). Ne touche jamais stufen_standard, stufe_max, testmodus, ni une ligne à 0. Inverse : refuse 55000 sous la clé. RESTE AUS jusqu'au GO M3."
   },
   {
    "quelle": "read_from",

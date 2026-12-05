@@ -1,0 +1,24 @@
+{
+  "basis": "08c33c7417",
+  "quelle": "M10-A3 lot T14 : rendus SSR de _qv2-aus-faelle.js sur la base, avant le montage de la carte",
+  "md5": {
+    "leitung_tab": "ce30fd8c889fbac96ba44f64c3fa0aae",
+    "leitung_cockpit": "2c899c8e48170371d752e4926eb78906",
+    "el_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+    "el_leer": "d41d8cd98f00b204e9800998ecf8427e",
+    "abteilung_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+    "abteilung_leer": "d41d8cd98f00b204e9800998ecf8427e",
+    "buero_schritte": "ebb7f278e4b8993a86dfbe36434ff6e3",
+    "buero_leer": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "laenge": {
+    "leitung_tab": 11697,
+    "leitung_cockpit": 23386,
+    "el_schritte": 587,
+    "el_leer": 0,
+    "abteilung_schritte": 587,
+    "abteilung_leer": 0,
+    "buero_schritte": 587,
+    "buero_leer": 0
+  }
+}

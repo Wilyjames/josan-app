@@ -1,0 +1,15 @@
+{
+ "basis": "ecb654f141",
+ "md5": {
+  "leitung_tab": "ce30fd8c889fbac96ba44f64c3fa0aae",
+  "leitung_cockpit": "2c899c8e48170371d752e4926eb78906",
+  "leitung_cockpit_voll": "518d41366a6982522370ecae8c40c176",
+  "buero_cockpit_voll": "485d98be99417077a204f913704bb792"
+ },
+ "laenge": {
+  "leitung_tab": 11697,
+  "leitung_cockpit": 23386,
+  "leitung_cockpit_voll": 25671,
+  "buero_cockpit_voll": 21591
+ }
+}

@@ -16,11 +16,12 @@
 //
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Aucun nom de personne.
 // ============================================================
-import { NACH_D1, FEHLENDE_SIGNALE, DRAHT_QE_1202, DRAHT_T45_1204, drahtKatalog } from "../../lib/zwilling/drahtVorschlaege.js";   // M9 (02.12) : drahtKatalog selon netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE)
+import { NACH_D1, FEHLENDE_SIGNALE, DRAHT_QE_1202, DRAHT_T45_1204, drahtKatalog } from "../../lib/zwilling/drahtVorschlaege.js";
+import { DRAHT_T15_1204, drahtKatalogT15 } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 sous sa clé (hier : —)   // M9 (02.12) : drahtKatalog selon netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE)
 import { SCHUTZ, STUFE, STUFE_FREIGEGEBEN } from "../../lib/zwilling/verdrahtungKern.js";
 import { istLohnRegel } from "./vorrat.js";
 import { KONFLIKT_CODE, OHNE_NETZ_TEXT } from "./repository.js";
-import { drahtQuelleText, wennText, netzDrahtQeAn, netzT45Schalter } from "./netzVorschlaege.js";   // M10 (04.12) : + les clés des liens S100–S102
+import { drahtQuelleText, wennText, netzDrahtQeAn, netzT45Schalter, netzT15Schalter } from "./netzVorschlaege.js";   // M10 (04.12) : + les clés des liens S100–S102
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 
@@ -115,7 +116,7 @@ export function verbindungEintrag(draht, zeile = null, { modelle = [] } = {}) {
   const entschieden = !!z && entscheidung !== "offen";
   return Object.freeze({
     id: txt(d.id), gruppe: txt(d.id).charAt(0), von: txt(d.von), nach: txt(d.nach), wirkung: txt(d.wirkung) || "startet",
-    titel: verbindungTitel(d, { modelle }), wenn: wennText(d.wenn), neu: NACH_D1.includes(txt(d.id)) || QE_IDS.has(txt(d.id)) || T45_IDS.has(txt(d.id)),
+    titel: verbindungTitel(d, { modelle }), wenn: wennText(d.wenn), neu: NACH_D1.includes(txt(d.id)) || QE_IDS.has(txt(d.id)) || T45_IDS.has(txt(d.id)) || T15_IDS.has(txt(d.id)),
     entscheidung, stufe, stand, standText, version: z ? version(z.version) : null, geaendertAm: z ? txt(z.geaendert_am) || null : null,
     maxStufe: grenze.max, grenzeText: grenze.grenzeText, gruende: grenze.gruende,
     kannJa: grenze.max >= STUFE.VORSCHLAGEN && !istErlaubt,
@@ -128,7 +129,7 @@ export function verbindungEintrag(draht, zeile = null, { modelle = [] } = {}) {
  * Le catalogue fusionné avec les lignes du serveur. `zeilen` : le rendu de tagesbericht_draehte_lesen (un tableau).
  * → { gruppen: [{ key, titel, eintraege, zahlen: { alle, an, offen, aus } }], eintraege, verwaist: string[] }
  */
-export function verbindungenSicht(zeilen, { modelle = [], katalog = drahtKatalog(netzDrahtQeAn(), netzT45Schalter()) } = {}) {   // M9 (02.12) : + liens QE clé AN (hier : katalog = DRAHT_VORSCHLAEGE) ; M10 (04.12) : + S100–S102, chacun sous sa clé
+export function verbindungenSicht(zeilen, { modelle = [], katalog = drahtKatalogT15(drahtKatalog(netzDrahtQeAn(), netzT45Schalter()), netzT15Schalter()) } = {}) {   // M10-A16b lot T15 : + S103 à la fin, clé AN seulement ; AUS : le même objet (hier : drahtKatalog(…) seul)   // M9 (02.12) : + liens QE clé AN (hier : katalog = DRAHT_VORSCHLAEGE) ; M10 (04.12) : + S100–S102, chacun sous sa clé
   const nachId = new Map((Array.isArray(zeilen) ? zeilen : []).filter(zeileGueltig).map((z) => [txt(z.draht_id), z]));
   const eintraege = (Array.isArray(katalog) ? katalog : []).filter((d) => d && txt(d.id))
     .map((d) => verbindungEintrag(d, nachId.get(txt(d.id)) || null, { modelle }));
@@ -188,3 +189,5 @@ export function verbindungErfolg(id, aktion) {
 const QE_IDS = new Set(DRAHT_QE_1202.map((d) => d.id));
 // M10 (04.12) : les ids des liens S100–S102 (chacun sous sa clé serveur), « neu » de même (hier : aucun).
 const T45_IDS = new Set(DRAHT_T45_1204.map((d) => d.id));
+// M10-A16b (04.12) intégration 6, lot T15 : l'id du lien S103 (sous sa clé serveur), « neu » de même (hier : aucun).
+const T15_IDS = new Set(DRAHT_T15_1204.map((d) => d.id));
