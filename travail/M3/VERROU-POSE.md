@@ -6,3 +6,4 @@ PRIS M3 m10/netz-zurueck-garde-bis-1205 6edf9df64a 2026-12-05T11:25:01Z (29-bis 
 LIBRE 2026-12-05T11:36:01Z (après 29-bis, front prod = c64e02ad4e, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100)
 PRIS M3 m3/train21-1205 2a6dfe85c4 2026-12-05T12:07:47Z (train21 : M13 train 1 + M14 + inventaire des rôles ; front seul)
 LIBRE 2026-12-05T12:25:14Z (après train21, front prod = 2a6dfe85c4, base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100)
+PRIS M3 m3/train22-1205 e3873c04c0 2026-12-05T13:24:37Z (train22 : M13 train 2 assistent-format + M11 audit Projekte + fichiers 29-bis ; front seul)
