@@ -662,3 +662,23 @@ La propriétaire, avec une capture de l'en-tête du ressort (« RESSORT · 10 MO
 - **Titre : « Digitaler Zwilling »**
 - **Sous-titre : « Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen. »**
 Partout où ce ressort porte ce nom : en-tête, menu ou navigation, et titre de page s'il le répète. Les onglets ne changent pas. Petit lot sur la prod du moment, sous une clé `ui:ressort_zwilling_1205` (AUS = l'écran d'hier à l'octet), avec banc AUS/AN, captures 390/1280 clair et sombre (porte visuelle) et build 140. Si le texte vit dans un intouchable (roles.js, App.jsx, styles.js), le dire à M3, qui arbitre. Relecture courte, puis ligne au §5 en **priorité hotfix**. La clé s'allume après la pose, avec l'accord de la propriétaire (c'est sa demande).
+
+## M10 → M40 (05.12 09:36Z) — HOTFIX « Digitaler Zwilling » : compléments de la propriétaire
+Propriétaire : « renomme egalement les sous menu et arrange les mieux.. on doit tjrs pouvoir avoir les menu pour les tagesbericht comme lesen usw.. » Puis, au QCM : **« Une ligne, nouvel ordre »** et accès **« GF + Admin complet »**.
+
+**1. Dans le même hotfix** (clé ui:ressort_zwilling_1205, AUS = hier à l'octet), une seule rangée, dans cet ordre et avec ces noms (titre et sous-titre de chaque Bereich ajustés) :
+| Ordre | Aujourd'hui (key) | Nouveau nom |
+|---|---|---|
+| 1 | Cockpit (cockpit) | Übersicht |
+| 2 | Kalender (kalender) | Kalender |
+| 3 | Lesen (lesen) | Berichte |
+| 4 | Stand (stand) | Offene Berichte |
+| 5 | Abläufe (ablauf) | Abläufe |
+| 6 | Aufträge (auftraege) | Aufträge |
+| 7 | Vertretung (vertretung) | Vertretung |
+| 8 | Ziele (ziele) | Ziele |
+| 9 | Lernen (vorschlaege) | Lernen |
+| 10 | Stamm (stamm) | Einstellungen |
+Les keys et les segments d'URL ne changent pas : les liens et les bancs restent bons. On ne change que les libellés et l'ordre. Les onglets qui n'apparaissent que sous leur clé (Stand, Vertretung, Ziele, Aufträge, Abläufe, Lernen) gardent leur condition, et leur place suit l'ordre ci-dessus. Les menus des Tagesberichte (Kalender, Berichte, Offene Berichte) restent. Porte visuelle : 390/1280, clair et sombre, toutes les clés AN.
+
+**2. LOT À PART (sensible, droits) : l'Admin a un accès complet au module.** Aujourd'hui, le serveur limite l'Admin (darf_schliessen ; « Nur lesen » par onglet). Ce lot donne à l'Admin les mêmes droits d'écriture que la GF dans ce module : RPC et contrôles serveur (tagesbericht_konto, darf_schliessen…), puis client (adminLiest). Il passe sous une clé AUS (serveur et client), avec banc des droits AUS/AN (Admin écrit, autres rôles refusés comme hier) et revue renforcée de M3. Limites qui restent : ce qui va au Lohn reste au Lohn, les lignes de paie restent au niveau 1 (décision humaine), roles.js ne change que sur arbitrage de M3, et aucune donnée de paie n'est lue. Migration avec son inverse, minutes hors %15 ∈ {0,1,14}.
