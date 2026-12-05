@@ -111,3 +111,7 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Prod relue par M3 : ln_manager a ansicht.projekte, aucun droit d écriture.
 - Correctif final @db1d9cd52d : Rückweg 27.10 (ENTSCHEIDE LNB-PJ) + liste vertretung.
 - projekt-format3 @b97d6436e7 part dans le train 18 (m3/train18-1204).
+
+## 05.12 01:16Z — TRAIN 18 EN PROD (36f731e830)
+- Contient projekt-format3 (V-C2-3, V-C2-6) et ln-speichern (keine_zeile).
+- Prochaine base : 36f731e830.
