@@ -2836,6 +2836,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:signale_server_plan_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-signale-server-plan-1204.md",
+   "migration": "20261204202100_netz_signale_server_plan.sql",
+   "bemerkung": "04.12 (M10, lot T15-bis, décision 59) : AUS (clé absente) = le groupe « plan » du Netz (tagesbericht_netz_ereignisse_plan, 20261128900800, appelé par l'edge à chaque passage) exécute son corps d'hier à l'octet : ses 3 lignes « -- lot T15-bis » ne font rien et le plan n'est pas lu ; l'edge n'est pas modifiée. AN = la réponse D2 d'hier + les faits Netz lus au SERVEUR sur la semaine du jour du Tagesbericht (Berlin), même résultat que la file du navigateur (banc d'égalité) : plan:schicht_problem (S22, objet = sid) ; plan:fahrzeug_bedarf (S57, objet = maId.AAAAMMJJ du lundi, migration 20261204202110, M40-T15C ; lit en plus les cases de personne, state:fuhrpark et state:verwaltung ; le Stamm n'est PAS lu, décision M40 D19 : écarts E1–E4 écrits dans la fiche et prouvés par le banc) ; plan:unterkunft_fehlt (S90, migration 20261204202120, repli sans Stamm : seulement un lit sur un AUTRE chantier ; « Kein Bett » reste au navigateur, il lit l'adresse du domicile au Stamm) ; plan:fahrt_nach_planaenderung (S70, migration 20261204202130, objet = id du covoiturage ; lit en plus state:fahrgemeinschaften, sans le Stamm) ; plan:material_nicht_bereit (S80, migration 20261204202140, part « nicht erhalten » seulement, objet = état.id du signalement ; lit state:material ; la part « Engpass » plan × stock reste au navigateur). Lecture seule ; aucune donnée de paie. RESTE AUS jusqu'au GO M3 et à la porte visuelle de l'écran qui montrera le lien."
+  },
+  {
+   "quelle": "read_from",
    "cle": "netz:verteilung_1204",
    "prod": null,
    "staging": null,
