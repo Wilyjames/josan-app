@@ -27,3 +27,14 @@ Relectrice indépendante : R17 n'a pas écrit le lot 32 (D20). Textes : rapport 
 - Sur 78d84ac5f7 : netz-anwenden-zu-1205, la sonde de type, netz-steuerung ×4 (1201, 4, 5, 6), t12, vertretung : **81/81 UTC, 81/81 Berlin**.
 - Sans le bloc : 4 rouges ×2 (attendu, voir ci-dessus).
 - Monde fusionné int6 + lot 32 : **130/130 UTC, 130/130 Berlin**.
+
+## Addendum — fusion du lot 29 dans le lot 32 (M40-R17, 05.12)
+**Delta relu : merge 0c3bbd76e0** (parents 78d84ac5f7 et 4291a90c71, base commune afd5b1e51c). Seul ce merge est relu.
+**Verdict : GO.**
+- **Aucun chevauchement de corps.** Le lot 29 (20261205100700) redéfinit `netz_steuerung_zurueck` et crée `netz_zurueck_garde_an()`. Il ne touche pas `netz_steuerung_anwenden` : aucune des migrations apportées par le merge ne la nomme. Le corps de 100800 reste donc juste, avec AUS = 003700 à l'octet (banc ③ vert).
+- **Unions** (mon script, ligne à ligne, contre les deux parents) : ETAT-CIBLE.json, ETAT-CIBLE.md et manifest-abweichungen.json ne perdent **aucune ligne** d'un côté et n'en inventent **aucune**. Le JSON se lit. Chaque clé n'y a qu'**une seule** ligne : `zwilling:schritt_steuerung_1204` ×1, `netz:zurueck_garde_1205` ×1. NACH de vertretung : … 100700, 100800, trié, commentaires des deux lots gardés. `netz-echt-alles-1202` = la version du lot 29 (le lot 32 ne l'avait pas touché).
+- **Bancs R17 sur 0c3bbd76e0** (`--maxWorkers=1`, flock), tous verts en UTC ET en Berlin :
+  - netz-anwenden-zu-1205, netz-zurueck-garde-1205, netz-echt-alles-1202, netz-steuerung ×4 et vertretung : 115/115 ;
+  - t12 : 6/6 ;
+  - manifeste (rekonstruktion + releve) : 9/9.
+- Clés à allumer pour le lot 32 : rien ne change, toujours la seule `zwilling:schritt_steuerung_1204`. La clé du lot 29 appartient au lot 29, déjà en prod.
