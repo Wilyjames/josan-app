@@ -295,3 +295,7 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - les points 1 à 6 de la décision 134.
    Relecture RC, puis M10 le pose lui-même après le GO de M3.
 139. (Question NZ, int7-bis) t6abis-material-lage ③ rougit selon l'heure du jour : il est hérité, et dépend de l'horloge. Même voie que la décision 116 : on fige l'horloge dans le décor du banc. Aucune assertion ni borne ne change. Commit séparé, dans le verdict de relecture de l'int7.
+140. Nouvelle règle de la propriétaire, texte intégral : « Puisque c'est toi qui as le plus de lots à poser, c'est mieux que lui, il t'envoie ses lots. Maintenant, si tu as un travail à faire, tu envoies plutôt à l'autre compte. Lui, il a encore beaucoup plus d'usage. […] S'il y a un travail à faire sur les lots, tu envoies à l'autre compte. […] Tu dois te concentrer juste à poser les lots. S'il y a quelque chose à changer, tu envoies à l'autre compte. Pas le compte qui pose, l'autre compte qui ne pose pas. »
+   - M10 est le seul poseur, pour tous les lots. M3 envoie les siens au §5 et garde la revue et le GO par SHA.
+   - M40 fait tout le travail sur les lots.
+   - M10 ne fait que poser, par économie d'usage (93-94 %).

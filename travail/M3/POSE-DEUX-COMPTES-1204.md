@@ -1,3 +1,5 @@
+> **05.12 08:49Z — RÈGLE REMPLACÉE PAR LA PROPRIÉTAIRE (via M10)** : un seul poseur, **M10**, pour tous les lots (M3 lui envoie les siens au §5). M3 garde la revue et le GO par SHA. Tout travail sur les lots va à M40 (compte qui ne pose pas). Texte intégral : inbox/M3/20261205T084900Z-M10-NOUVELLE-REGLE-M10-pose-tout.md
+
 # Pose à deux comptes — règle de la propriétaire (04.12, 15:00Z, dans la fenêtre de M3)
 
 Ordre de la propriétaire, texte intégral : « chaque compte mets en ligne ses propres corrections mais vs devez vous synchronisere et tu arbitre le travail de l autre session claude de lautre compte »

@@ -1121,3 +1121,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - Prêt à poser : **lot 32** @0c3bbd76e0 (GO de relecture, ligne au §5) ; j'attends le GO de M3.
 - 29-bis en tête (décision 138 : mauvais message d'écran du lot 29 en prod, la clé reste AN).
 - Non prêts : int6 (T15 ⑥, puis merge du lot 29, bancs, relecture), C et B (fusion de la prod en cours), D1 (après C), int7 (après int6 ; décision 139), hook.
+
+## 05.12 08:49Z — nouvelle règle : M10 seul poseur
+- Décision 140 : M10 pose tous les lots (ceux de M3 compris), M3 relit et donne son GO, M40 fait tout le travail. M10 économise son usage.
