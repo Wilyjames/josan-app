@@ -6,7 +6,7 @@
 //  l'importe, et ses bancs simulent les modules Kraftstoff en partie.
 //  LECTURE SEULE : gestes `role="button"` (traversent le garde lecture seule).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { tt } from "../../i18n.js";
 import { getFile } from "../../lib/files.js";
 import { dialogA11y } from "../../lib/dialogFokus.js";
@@ -81,7 +81,7 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
   return (
     <Modal titel={`${artWort(p)} · ${p.kennzeichen}`} onClose={onClose}>
       <div className="fz-akte-prot" data-anker="fp.akte-protokoll" data-id={p.id}>
-        {p.widerrufen && <div className="kf-abl" data-anker="fp.akte-widerrufen">⛔ {tt("Widerrufen")}: {p.widerrufGrund || "—"}{p.widerrufVon ? ` · ${p.widerrufVon}` : ""}</div>}
+        {p.widerrufen && <div className="kf-abl" data-anker="fp.akte-widerrufen">{fzI("⛔")}{tt("Widerrufen")}: {p.widerrufGrund || "—"}{p.widerrufVon ? ` · ${p.widerrufVon}` : ""}</div>}
         {p.selbstAbholung && <div className="kf-abl kf-hinweis">{tt("Per Fahrzeug-QR, ohne Manager übernommen")}</div>}
         <dl className="fz-akte-dl">{zeilen.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {p.formular && <div className="fz-akte-formular" data-anker="fp.akte-formular">
@@ -90,10 +90,10 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
           <p className="hint">{tt("Bestätigt am")} {zeitText(p.formular.bestaetigtUm)} · {tt("Fassung")} {p.formular.version}</p>
         </div>}
         <div className="fz-akte-knoepfe">
-          {p.unterschriftId ? <Knopf data-anker="fp.akte-unterschrift" onClick={() => datei(p.unterschriftId, `Unterschrift · ${p.kennzeichen} · ${p.maName}`)}>✍ {tt("Unterschrift")}</Knopf>
+          {p.unterschriftId ? <Knopf data-anker="fp.akte-unterschrift" onClick={() => datei(p.unterschriftId, `Unterschrift · ${p.kennzeichen} · ${p.maName}`)}>{fzI("✍")}{tt("Unterschrift")}</Knopf>
             : <span className="kf-chip grau">{tt("ohne digitale Unterschrift")}</span>}
-          {b.fotos.map((id, i) => <Knopf key={id} data-anker="fp.akte-foto" onClick={() => datei(id, `Foto ${i + 1} · ${p.kennzeichen}`)}>📷 {tt("Foto")} {i + 1}</Knopf>)}
-          <Knopf className="btn-prim sm" data-anker="fp.akte-pdf" title={protokollDateiname(p)} onClick={herunterladen}>⬇ {tt(laedt ? "Wird erstellt …" : "Herunterladen (PDF)")}</Knopf>
+          {b.fotos.map((id, i) => <Knopf key={id} data-anker="fp.akte-foto" onClick={() => datei(id, `Foto ${i + 1} · ${p.kennzeichen}`)}>{fzI("📷")}{tt("Foto")} {i + 1}</Knopf>)}
+          <Knopf className="btn-prim sm" data-anker="fp.akte-pdf" title={protokollDateiname(p)} onClick={herunterladen}>{fzI("⬇")}{tt(laedt ? "Wird erstellt …" : "Herunterladen (PDF)")}</Knopf>
         </div>
         {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       </div>
@@ -115,8 +115,8 @@ export function PapierAnsicht({ d, fahrzeug, onClose, toast }) {
           <div><dt>{tt("Abgelegt von")}</dt><dd>{d.wer || "—"}</dd></div>
         </dl>
         <div className="fz-akte-knoepfe">
-          <Knopf data-anker="fp.akte-papier-ansehen" onClick={async () => { const x = await lies(); if (x) setVorschau({ ...x, name: d.dateiName || d.titel }); }}>👁 {tt("Ansehen")}</Knopf>
-          <Knopf className="btn-prim sm" data-anker="fp.akte-papier-laden" onClick={async () => { const x = await lies(); if (x) dateiHerunterladen(x, protokollDateiname({ kennzeichen: fahrzeug && fahrzeug.kennzeichen, ts: d.createdAt || d.ts }, endung)); }}>⬇ {tt("Original herunterladen")}</Knopf>
+          <Knopf data-anker="fp.akte-papier-ansehen" onClick={async () => { const x = await lies(); if (x) setVorschau({ ...x, name: d.dateiName || d.titel }); }}>{fzI("👁")}{tt("Ansehen")}</Knopf>
+          <Knopf className="btn-prim sm" data-anker="fp.akte-papier-laden" onClick={async () => { const x = await lies(); if (x) dateiHerunterladen(x, protokollDateiname({ kennzeichen: fahrzeug && fahrzeug.kennzeichen, ts: d.createdAt || d.ts }, endung)); }}>{fzI("⬇")}{tt("Original herunterladen")}</Knopf>
         </div>
         {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       </div>

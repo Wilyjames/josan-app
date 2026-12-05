@@ -877,7 +877,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Mise en forme seule : mêmes champs, mêmes valeurs, mêmes écritures (sollSetzen), mêmes classes de largeur
               nommées (w-menge / w-betrag, que la feuille étire à la colonne). Feuille : styles/projektFormat.js. */}
           <div className={"pj-sm" + (sollAlle ? " alle" : "")} data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
-            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span></div>
+            <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={darfProjekt ? tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch") : undefined}>{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span></div>
             {CODES.map((c) => {
               // n°109 : le IST est ÉDITABLE — le plan propose (filigrane), la réalité corrige ; champ vidé = retour à
               // l'automatique. Le rouge du dépassement et le fond d'une valeur corrigée : classes `.inp.ueber` / `.inp.korr`.
