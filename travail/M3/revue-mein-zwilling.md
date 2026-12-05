@@ -10,7 +10,7 @@
 - Rejoués sur 8425b97434, en UTC puis en Berlin : tb-ersatz-bericht-tag, app-kopplung, erfassungs-stand, mein-zwilling-1205 (client), m10-mein-zwilling-1205 (pglite et Chromium). 6 fichiers, **120/120** dans chacun des deux fuseaux.
 - Le balayage complet, kontrollen, manifeste et build de d2cf5ab701 restent valables : la tête ne change qu'un banc.
 - Le rapport R17 est maintenant à jour : tête 8425b97434, bancs remplis, l.719 paresseuse.
-- R17 dit « M3 fusionnera 8de73ed3ef au train » : ce SHA est absent de la branche du lot. Je relis et donne le GO pour **8425b97434** seulement.
+- 8de73ed3ef (prod du train 23) est absent de la branche à dessein, sur consigne de M3 de la fusionner à la pose (R17, 15:59Z). La preuve 137 A vaut donc pour la prod e3873c04c0 ; à la pose, il faudra la refaire sur 8de73ed3ef. GO pour **8425b97434**.
 
 ## Le rouge bloquant (sur d2cf5ab701 — corrigé en 8425b97434)
 - `src/modules/todo/__tests__/tb-ersatz-bericht-tag.test.jsx` l.415 : l'assertion « App.jsx = base + A10 + … + GESPRAECH2 + MOBILB » énumère les couches `_patchStand` et ne connaît pas la couche MEINZWILLING [719, 6129].
