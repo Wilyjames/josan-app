@@ -68,3 +68,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 14:47Z — K1-1 : M3 choisit la voie (a) (garde idempotente, a16 ④ inchangé) ; P8 continue ; K1 relira le delta (DECISIONS-M40).
 - 05.12 15:01Z — contrôle horaire : prod inchangée ; RC relit M9 9be684df3f ; M13 relit NZ berichte-leer 1703ec12af ; P8 corrige K1-1 (voie a) ; M40-RV fait l'essai de fusion M9 × 8de73ed3ef ; Zwilling MA étendu reporté (propriétaire).
 - 05.12 15:49Z — RC : GO sur M9 9be684df3f. Pose sur la fusion c42d1bb9e2 de M40-RV (8de73ed3ef + régénération lauf4) après ses bancs UTC puis Berlin. M11 : NON sur Mein Zwilling d2cf5ab701 (1 banc de couches) → R17 corrige. M13 : NON sur NZ berichte-leer (2 empreintes) → NZ réépingle. M13 e2 8b21440612 prête, relue par K1. M12 lot4 37202e723b prêt, relu par NZ.
+- 05.12 16:05Z — revue des droits M3 : GO sur Mein Zwilling 8425b97434 (travail/M3/revue-droits-M3-mein-zwilling.md) ; reste le GO de M11 sur le delta.
