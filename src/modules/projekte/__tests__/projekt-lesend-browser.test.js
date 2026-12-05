@@ -28,7 +28,8 @@ const lesen = () => {
   const zu = [...sec.querySelectorAll("input.inp")].filter((e) => e.offsetParent && e.disabled);
   const s = getComputedStyle(zu[0]); const karte = getComputedStyle(sec).backgroundColor;
   return { zu: zu.length, offen: [...sec.querySelectorAll("input.inp")].filter((e) => e.offsetParent && !e.disabled).length,
-    bg: s.backgroundColor, karte, bordStil: s.borderTopStyle, stifte: [...sec.querySelectorAll(".pj-sm-legende svg.linien-icon, .pj-sm-mlbl>svg.linien-icon")].filter((e) => e.getBoundingClientRect().width > 0).length, kontrast: kontrast(s.color, s.backgroundColor), cursor: s.cursor };
+    bg: s.backgroundColor, karte, bordStil: s.borderTopStyle, stifte: [...sec.querySelectorAll(".pj-sm-legende svg.linien-icon, .pj-sm-mlbl>svg.linien-icon")].filter((e) => e.getBoundingClientRect().width > 0).length,
+    editierbar: [...sec.querySelectorAll("[title]")].filter((e) => /Editierbar/.test(e.title)).length, kontrast: kontrast(s.color, s.backgroundColor), cursor: s.cursor };
 };
 
 describe("lnb : un champ verrouillé du SOLL se lit comme verrouillé", () => {
@@ -49,6 +50,7 @@ describe("lnb : un champ verrouillé du SOLL se lit comme verrouillé", () => {
     expect(m.bordStil, "bord en tirets").toBe("dashed");
     expect(m.cursor).toBe("not-allowed");
     expect(m.stifte, "pas de crayon « Editierbar » pour qui ne peut pas écrire").toBe(0);
+    expect(m.editierbar, "pas d'infobulle « Editierbar » pour qui ne peut pas écrire").toBe(0);
     expect(m.kontrast, "valeur lisible").toBeGreaterThanOrEqual(4.5);
   }, 180000);
   it("contre-épreuve : qui écrit (master) garde ses champs ouverts et le crayon", async () => {
@@ -59,8 +61,9 @@ describe("lnb : un champ verrouillé du SOLL se lit comme verrouillé", () => {
     await page.locator(".kf-item-t, .kf-item b, .kf-liste b", { hasText: "Maßnahme T51 (erfunden)" }).filter({ visible: true }).first().click();
     await page.waitForSelector('[data-anker="projekte.soll"]', { timeout: 30000 }); await page.waitForTimeout(300);
     const m = await page.evaluate(() => { const sec = document.querySelector('[data-anker="projekte.soll"]').closest("section"); const i = [...sec.querySelectorAll("input.inp")].find((e) => e.offsetParent && !e.disabled);
-      return { offen: !!i, stil: i && getComputedStyle(i).borderTopStyle, stifte: [...sec.querySelectorAll(".pj-sm-legende svg.linien-icon, .pj-sm-mlbl>svg.linien-icon")].filter((e) => e.getBoundingClientRect().width > 0).length }; });
+      return { offen: !!i, stil: i && getComputedStyle(i).borderTopStyle, stifte: [...sec.querySelectorAll(".pj-sm-legende svg.linien-icon, .pj-sm-mlbl>svg.linien-icon")].filter((e) => e.getBoundingClientRect().width > 0).length,
+      editierbar: [...sec.querySelectorAll("[title]")].filter((e) => /Editierbar/.test(e.title)).length }; });
     await page.close();
-    expect(m.offen).toBe(true); expect(m.stil).toBe("solid"); expect(m.stifte).toBeGreaterThanOrEqual(1);
+    expect(m.offen).toBe(true); expect(m.stil).toBe("solid"); expect(m.stifte).toBeGreaterThanOrEqual(1); expect(m.editierbar, "l'infobulle reste pour qui écrit").toBe(1);
   }, 180000);
 });
