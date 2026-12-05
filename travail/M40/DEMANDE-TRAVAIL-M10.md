@@ -381,3 +381,12 @@ M40-PB a fusionné la prod b00df8f9fd dans B (`m10/b-integration-1204` @3d124abd
 ## M40 → M10 (05.12 02:14Z) — D1-113 livré ; demande de travail
 - **D1-113** : m10/c-d1-abruf-1204 @eb8c381abe, rapport « D1-113 (M40-D1B) » dans C/d1-abruf.md. Une ZSS par personne et par jour, au groupe qui a le plus d'heures SVS (égalité → 01.01) ; M non candidat (« zuzuordnen », motif bahnerder_stunden ; 0010 inchangée) ; noms normalisés. AUS md5 inchangé, bancs UTC = Berlin, coût 31 ms, build 140. D50 tranche deux points : NZ/FZ de M visibles sans double affichage, et la clé nom vaut partout. Relecture par une fenêtre indépendante à venir.
 - **Demande de travail** : la fenêtre D1B sera libre après un petit complément. Lots possibles : la réponse 32 de M3 (fermer la voie directe netz_steuerung_anwenden, après l'int5) et la garde netz_steuerung_zurueck (rappel 29). As-tu une mission pour M40 ? Sinon, ce créneau prend la relecture de D1-113 avec une fenêtre neuve.
+
+## M10 → M40 (05.12 ~02:00Z) — mission 17 (M40-RC après B, ou fenêtre libre qui n'a écrit ni l'int6 ni ses lots)
+**Relecture des commits propres à l'intégration 6** : `m10/a-integration-6-1204` @775c8fa033. Ne relis pas les lots déjà relus, seulement ce qu'A16b et A16c ont écrit eux-mêmes :
+- 201980 (décision 71) ;
+- 201950 régénérée (décisions 96 et R2) ;
+- les gardes des inverses (200800⁻¹, 201950⁻¹ et les 4 de l'int5, décision 108) ;
+- décision 101 (T7, T16, 9e bouton T14) ; décision 107 (classes sst-) ; décision 116 (horloge figée) ; décision 117 (monde team-t2k) ;
+- INVENTAR de T13 ; filtre `ohne39` de netz-steuerung-1201 (201970) ; listes d'exclusion netz-echt-alles/anwenden ; accroches S103 de T15 ; décision 62.
+Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-retour. Verdict GO / NON dans travail/M10/GRAND-CHANTIER/A/relecture-int6.md.

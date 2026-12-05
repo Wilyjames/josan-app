@@ -399,3 +399,140 @@ touché par l'int5 finale ni par la décision 108) continue sur i6c-s1 = 026869b
   **84/84 UTC et Berlin** ; 8e fichier (signal-kanal) = montage, corrigé 114cdf1a8c.
 - Mesures « mess » (114cdf1a8c, --seul) : NON SIGNIFICATIVES — mon passage léger p3l tournait hors verrou en même temps (charge 15–17).
   G2 (netz-eskalation-ablauf) VERT malgré tout en UTC et Berlin. À rejouer --seul après p3l.
+- Décision M10 111 : T15-bis, T6a-bis (et T3-bis) NE vont PAS dans l'intégration 6 (intégration 7, posée après).
+- **Passage léger final p3l (1e34fce353 ; client identique à 230e947068 hors T6b, rejoué à part) : 643 fichiers, 26 tranches, UTC 6575 verts /
+  0 rouge / 24 sautés ; Berlin 6575 verts / 0 rouge / 24 sautés.**
+- Mesures --seul relancées sur 230e947068 (« mess2 », aucun banc A16c hors verrou en même temps).
+- **Tête finale 230e947068, sous banc** : mesures --seul (netz-eskalation-ablauf G2 ≤ 700 ms, deckel ⑤, lernen-komplett ⑦ < 50 ms,
+  rejeu-global ③ CPU ×4 — plus longue tâche 0 ms —, was-waere-komplett-tempo ≤ 250 ms, netz-steuerung-tempo CPU ×4) : **58/58 UTC et
+  58/58 Berlin** (le premier passage « mess » était faussé par ma propre charge, cf. plus haut) ; manifeste **0 écart Berlin et UTC
+  (3168 acceptés)** ; build **140 assets** ; T6b Chromium + signal-kanal PGlite : **20/20 UTC et Berlin**.
+
+## B23. Après la tête 230e947068 : ordre de pose, p3s lus, prod b00df8f9fd (05.12)
+| SHA | objet |
+|---|---|
+| 20c26c1dda | banc neuf a16c-ordre-de-pose-1204-pglite : l'ordre de pose RÉEL (int5 entière, puis les 16 migrations de l'int6 dans l'ordre numérique, dont 200300…201320 posées APRÈS 201900/201910) = l'ordre numérique (fonctions publiques, corps à l'octet, security definer, search_path, droits, ketten = 201910 + ligne T17) — 3/3 UTC et Berlin. |
+| 6c… (commit « inventaire T13 ») | zwilling-katalog-1204 ① : l'inventaire T13 (migrations ≥ 28.11 qui écrivent un Ablauf) voit 200500 (T7) et 201000 (T8), arrivés après T13 : fonctions de l'app sous clé AUS qui écrivent par la porte → inscrites « app » dans INVENTAR (scripts/lib/netz-katalog-rejeu.mjs), comme le banc le prévoit ; aucune assertion touchée ; instantané ④ inchangé (vert). |
+| 6f5d00a27d | fusion de la PROD b00df8f9fd (M3, 05.12 00:24Z : lnb-projekte, 20261204400000_lnb_ansicht_projekte + roles.js — contenu prod, non modifié ici) ; un conflit : vertretung-pglite, liste en union triée, 400000 une seule fois. Aucune autre liste de banc n'énumère les migrations du 04.12 (vérifié : seul of2-ln-mail cite 300000, sans liste). 400000 = données seules (role_permissions, rechte_katalog), aucune fonction de l'int6 touchée. |
+| b44c7c9b0a | monde de banc team-t2k (src/__tests__/team-t2k/_welt.js) : quand l'Ablauf est exclu, 20261204200120 (int5, T5a — redéfinit tagesbericht_netz_ereignisse_fuhrpark, garde 42883 sans le Netz) est laissée dehors avec les migrations « _netz_ » (hier : jouée → 25 bancs tagesbericht/*-pglite rouges AU MONTAGE, PRÉEXISTANT sur l'int5 finale f30288e3ac, ablauf-pglite rouge pareil). Infrastructure de banc seule ; aucune assertion touchée. Signalé à M10 (doublon possible chez M40-P5). |
+- Décision 111 (M10) : l'intégration 7 de M40 (@5b9e71d74f, partie de l'int6 @230e947068) n'est PAS fusionnée ici ; posée après.
+- **Rouge PRÉEXISTANT de T1-greffe, dépendant de la date — question M10** : netz-schritt-ende-greffe-1204-aus ① compare le md5 de
+  l'empreinte AUS au fixture bb72d449 (pris le 04.12). L'empreinte contient `lage.r.heute` (date du jour ; ohneZeit retire les horodatages
+  ISO, pas les dates seules). Empreinte vidée en clair (fichier temporaire non suivi, retiré) sur **4df420a5d3** (base T1-greffe, sans
+  201990), **57a18d38b0** (tête T1-greffe) et **20c26c1dda** (int6) : **identiques à l'octet** (md5 5ad321f2…, le 05.12). Le comportement
+  AUS n'a pas changé ; le banc rougit chaque jour depuis le 05.12. Ni assertion ni fixture touchés ; correction proposée (lot T1-greffe) :
+  neutraliser « heute » dans ausAbdruck et reprendre le fixture sur 974bb13f1b.
+- p3s (114cdf1a8c) lus : rouges = (a) lenteur sous charge → rejeu --seul ; (b) team-t2k → b44c7c9b0a ; (c) greffe-aus ① → ci-dessus ;
+  (d) zwilling-katalog ① → inventaire. Passage lourd **p4s** relancé sur la nouvelle tête b44c7c9b0a (220 fichiers = p3s + ordre de pose +
+  4 bancs lourds de la prod), UTC sur /home/user/wt/i6c-s2 et Berlin sur /home/user/wt/i6c-s3 ; léger **p4l** (647 fichiers) ensuite.
+| ab8b66d539 | **Décision M10 116** : banc netz-schritt-ende-greffe-1204-aus, horloge FIGÉE au jour du fixture (`vi.useFakeTimers({toFake:["Date"], now: 2026-12-04T12:00Z, shouldAdvanceTime:true})`). Essai préalable : le now() de PGlite suit la Date simulée, sa wasm lisant Date.now(). La date ne passe pas par le paramètre de lage : tagesbericht_netz_lage(p_bis) lit tagesbericht_heute() = now() de Berlin, et p_bis ne borne que les cloches. Fixture bb72d449 et assertion stricte inchangés, plus une garde : tagesbericht_heute() = 2026-12-04 dans le monde du banc. Contrôle hors banc : l'empreinte du 05.12, avec heute remis au 04.12, a pour md5 **bb72d449** exactement ; heute est donc le seul écart. |
+- Décisions M10 (05.12) : (3) INVENTAR « app » accepté ; (4) team-t2k accepté, même correction transmise à M40-P5 pour l'int5 (contenu identique).
+| b4e6ca90da | fusion de la PROD 36f731e830 (train18, M3 05.12 01:15:35Z : client seulement — DokumentAnsicht, LnVersand, projektFormat, LinienIcon + 5 icônes, styles .dka-akt ; aucune migration) — sans conflit. **= TÊTE FINALE de l'intégration 6** (en attente de l'int5 de M40-P5, décision 117). |
+- **Passage lourd p4s** (b44c7c9b0a = la tête finale moins train18 et décision 116 ; 220 fichiers, 15 tranches sous banc.sh) : UTC 2092 verts /
+  15 rouges / 8 sautés ; Berlin 2097 / 11 / 8. **Rouges tous de lenteur ou de délai sous charge** (deux passages en parallèle) : t45
+  bestand-niedrig, fuehrerschein-60, tuev-60 (> 1 s) ; geld-stufe1 ⑨ ; t2-starter ⑧ ; deckel ⑤ ; lernen-komplett ⑦ ; rejeu-reglage-1203 R2
+  (1829 > 1428 ms) ; verteilung-browser (Übernehmen 1011 ms ≥ 1 s) ; délais Chromium de 90 s (rejeu-global ①, signal-schwelle, jumeau-e2e,
+  visuel-5 G2) ; délais de 20 ou 120 s (echt-alles-woerter ③, schutz-erweitert A/C, kontrast-kopfzeile). S'y ajoute greffe-aus ① : le
+  correctif (décision 116) n'était pas dans l'instantané. Les 16 fichiers sont rejoués une fois --seul sur la tête finale (« seul4 »).
+  zwilling-katalog (inventaire), les 25 bancs du monde team-t2k, vertretung, lnb-ansicht-projekte, rollen-16 et ordre de pose : **verts**.
+- **Passage léger p4l (b4e6ca90da, TÊTE FINALE ; 649 fichiers, direct, lots de 50) : UTC 6662 verts / 0 rouge / 24 sautés (636 fichiers
+  verts + 13 sautés) ; Berlin 6662 / 0 / 24.**
+- Complément lourd « p4z » sur la tête finale : greffe-aus (décision 116) + les 5 bancs lourds de la prod (ln-format, dokument-ansicht-ln,
+  projekt-detail-lnversand, projekt-format-graisses, of2-ln-mail-einstellungen-42501).
+- **eslint (tête finale)** : **0** sur les 149 fichiers JS changés par l'int6 (changés depuis l'int5 finale f30288e3ac et différents de la
+  prod 36f731e830). Deux erreurs PRÉEXISTANTES dans des fichiers de la prod, identiques à 36f731e830 : ln-format-browser.test.js l.272
+  (no-misleading-character-class) et sim5-teamleiter-nur-lesen.test.js l.51 (import inutilisé). Aucun lookbehind ajouté par l'int6
+  (diff depuis f30288e3ac : 0). MAX_ASSETS = 140 (public/sw.js inchangé).
+- **p4z (tête finale b4e6ca90da)** : greffe-aus (décision 116, horloge figée) et les 5 bancs lourds de la prod : **68/68 UTC et Berlin**.
+- **seul4 (tête finale, --seul, les 16 fichiers rouges de lenteur de p4s)** : Berlin **138/138** ; UTC 137/138. Le seul rouge, verteilung-browser
+  (390 px clair, Übernehmen 1029 ms ≥ 1 s), venait en fin de file de 16. Rejoué SEUL et isolé (t16kopf) : **vert UTC et Berlin**. Base T16
+  e1e8c9b2ca isolée : verte aussi. Rouge de charge, pas de régression ; borne non touchée.
+- **Manifeste (tête finale) : 0 écart Berlin et UTC (3168 acceptés) ; vite build 140 assets.**
+| 775c8fa033 | fusion de l'intégration 5 @86bb83e13b (M40-P5 : f30288e3ac + prod b00df8f9fd + décision 117 + prod 36f731e830) : un conflit dans vertretung, où la liste de l'int6 porte déjà l'union ; **arbre identique à b4e6ca90da** (diff vide). Les bancs de b4e6ca90da valent donc pour 775c8fa033. **= TÊTE FINALE.** |
+- Instantanés A16c i6c-s1, i6c-s2, i6c-s3 retirés (les miens ; propres, aucun processus dessus). Fichiers temporaires zz-a16c-* retirés,
+  jamais commités.
+
+## Prêt pour la pose (A16c, 05.12)
+**Tête : `m10/a-integration-6-1204` @775c8fa033** (poussée). Rien n'est posé par A16c : c'est M10 qui demande la pose à M3.
+
+**Base prod : 36f731e830** (M3, train18, 05.12 01:15:35Z), qui contient b00df8f9fd (lnb-projekte : 20261204400000 déjà posée) et
+24e94a47d2. Fusionnée ici (b4e6ca90da), avec l'int5 @86bb83e13b qui la porte aussi (775c8fa033). **L'intégration 5 (f30288e3ac, livrée en @86bb83e13b avec la même prod) est posée D'ABORD** (201900, 201910, etc.), puis l'int6. L'intégration 7 de M40
+(@5b9e71d74f) n'est pas dans l'int6 (décision 111) : elle est posée après.
+
+### Migrations de l'int6 : ordre de pose (16, toutes neuves, aucune migration de l'int5 modifiée)
+1. 20261204200300_netz_paie_schritt
+2. 20261204200310_netz_kunde_stufe3
+3. 20261204200320_netz_stufe3_vorschlag
+4. 20261204200500_netz_verteilung
+5. 20261204200600_netz_signal_einmal
+6. 20261204200700_netz_signal_regler
+7. 20261204200800_netz_signal_kanal
+8. 20261204200900_netz_funktion_last
+9. 20261204201000_netz_schritt_steuerung
+10. 20261204201300_netz_d2_fuehrerschein
+11. 20261204201320_netz_verantwortung
+12. 20261204201950_netz_verantwortung_motor
+13. 20261204201960_fuhrpark_signal_regler_waechter
+14. 20261204201970_netz_geld_stufe_setzen
+15. 20261204201980_netz_verteilung_paie_vorsicht
+16. 20261204201990_netz_schritt_ende_greffe (sa garde exige 201950 et les lignes « -- lot T17 »)
+
+Les numéros 1 à 11 sont plus petits que 201900 et 201910 (int5) : ils sont pourtant posés APRÈS eux. Le banc
+a16c-ordre-de-pose-1204-pglite prouve que cet ordre réel (int5 entière, puis les 16) donne exactement l'état de l'ordre numérique :
+mêmes fonctions publiques, corps à l'octet, security definer, search_path, droits. **État transitoire dans la même pose** : entre 201320
+et 201950, netz_eskalation_ketten porte le corps de 100050 + la ligne T17. 201950 rend ensuite le corps FINAL de 201910 + la ligne T17.
+Poser les 16 d'un seul tenant, sans allumer de clé entre les deux.
+
+**Inverses** (supabase/rollback/<n>_inverse.sql), dans l'**ordre inverse strict** : 201990, 201980, 201970, 201960, 201950, 201320,
+201300, 201000, 200900, 200800, 200700, 200600, 200500, 200320, 200310, 200300. Des gardes 55000 refusent tout retrait hors ordre
+(R1 201320, R2 201950, 200800, 200310 sous clé). Chaque garde a son banc : a16c-ausfuehren-marken, a16-verantwortung-motor,
+a16c-inverse-gardes.
+**Décision 108** : quatre inverses de l'INT5 (100000 — déjà posée en prod —, 200000, 200230, 200400) sont remplacés DANS l'int6 par une
+version gardée. Ils refusent 55000 tant que le corps en place porte « -- lot T17 », « -- lot T1-greffe » ou « -- lot T14 », et ils passent
+une fois les inverses de l'int6 joués. **Entre la pose de l'int5 et celle de l'int6, les inverses en vigueur sont ceux de l'int5 (sûrs :
+aucune marque de l'int6 n'existe encore) ; à la pose de l'int6, ils sont remplacés par les versions gardées.**
+
+### Après les migrations, avant toute clé
+- **Edge `netz-vorschlaege` à REDÉPLOYER** (T15 S103 : supabase/functions/netz-vorschlaege/index.ts), après les migrations et avant
+  `fuhrpark:fuehrerschein_d2_1204`.
+- **pg_cron `netz-signal-digest`** (minutes 7, 22, 37, 52 → `select public.netz_signal_kanal_ticken()`) : posé par M3 APRÈS la clé
+  `netz:signal_kanal_1204`, il ne fait pas partie de la migration (fiche netz-signal-kanal-1204).
+
+### Clés (toutes absentes = AUS à la pose ; AUS = hier à l'octet) et ordre d'allumage
+Chaque clé serveur est allumée avant sa clé client. Fiches : docs/schalter/*.md.
+1. T0 `netz:geld_stufe1_1204` (int5) avant `netz:paie_schritt_1204` (sans T0, aucun effet) ; puis `netz:stufe3_vorschlag_1204`.
+2. `netz:verteilung_1204` puis `zwilling:verteilung_1204` (T16 + 201980).
+3. `netz:signal_einmal_1204` (T3) ; `netz:signal_kanal_1204` (T6b), puis le cron netz-signal-digest.
+4. `zwilling:funktion_regler_1204` (T7, 200900) ; `zwilling:schritt_steuerung_1204` (T8, 201000).
+5. `fuhrpark:fuehrerschein_d2_1204` (T15 / 201300) : après le redéploiement de l'edge.
+6. `zwilling:eskalation_verantwortung_1204` (T17, 201320 + 201950).
+7. `netz:schritt_ende_1204` (A5 + greffe ensemble ; exige `netz:motor_1201` AN), puis `zwilling:schritt_ende_1204` (201990).
+**Ne s'allument PAS encore** :
+- `zwilling:signal_regler_1204` (T6a, 200700 + 201960) : pas avant le lot T6a-bis (décisions 63 et 99 ; T6a-bis va dans l'int7,
+  décision 111). Écrit dans docs/schalter/zwilling-signal-regler-1204.md.
+- `netz:kunde_stufe3_1204` (200310) : pas avant la décision de la propriétaire et les 40 gestes A13.
+
+### Points de relecture pour M3
+- Condition 4 (T14) : le dernier corps du jumeau (netz_zwilling_verlauf) porte « -- lot T0 » et appelle la fonction auxiliaire
+  netz_geld_stufe1_verlauf, qui porte « -- lot T0 » ET « -- lot T14 ». La condition est tenue par cette fonction auxiliaire (banc
+  netz-t14-fusion-greffen ①). Question à M3 : cette forme vous convient-elle ?
+- Aucun calcul de paie changé ; les marches Lohn restent ≤ 1 (bancs paie-schritt, verteilung 22023, t14 ④).
+
+### Bancs (tête finale ; arbre de 775c8fa033 = b4e6ca90da)
+- Passage léger p4l : **649 fichiers, UTC 6662 verts / 0 rouge / 24 sautés ; Berlin idem.**
+- Passage lourd p4s (220 fichiers, b44c7c9b0a) et complément p4z sur la tête finale (68/68 ×2). Les rouges de p4s viennent tous de la
+  lenteur ou des délais sous charge (deux passages en parallèle) ; rejoués --seul sur la tête finale : **Berlin 138/138 ; UTC 137/138, le
+  dernier (verteilung Übernehmen 1029 ms) vert rejoué isolé UTC et Berlin.** Aucune borne relevée, aucune assertion retirée ni affaiblie.
+- Mesures --seul de 230e947068 (58/58 ×2), avec G2 ≤ 700 ms : netz-eskalation-ablauf de nouveau vert dans p4s.
+- Manifeste 0 écart (3168 acceptés) ×2 ; build 140 assets ; eslint 0 sur les 149 fichiers JS de l'int6 ; aucun lookbehind ajouté.
+- Bancs propres à la pose : a16c-ordre-de-pose (ordre réel = numérique), a16c-inverse-gardes (décision 108), a16c-ausfuehren-marken
+  (décision 96, R2), a16-verantwortung-motor (R1) : verts ×2.
+### Rouges et écarts préexistants, nommés (aucun n'est introduit par l'int6)
+- eslint, 2 erreurs dans des fichiers de la prod identiques à 36f731e830 : ln-format-browser.test.js l.272, sim5-teamleiter-nur-lesen.test.js l.51.
+- Monde team-t2k : 25 bancs tagesbericht/*-pglite rouges au montage sur l'int5 f30288e3ac. Corrigé (b44c7c9b0a, décision 117, repris à
+  l'identique dans l'int5).
+- greffe-aus ① dépendait du jour (lage.heute) : corrigé par la décision 116.
+- Bancs de mesure sensibles à la charge (t45 volume, geld-stufe1 ⑨, t2-starter ⑧, deckel ⑤, lernen ⑦, rejeu-reglage R2, verteilung,
+  Chromium 90 s, kontrast-kopfzeile, echt-alles-woerter, schutz-erweitert) : rouges sous charge seulement, verts seuls.
+- eslint du dépôt entier : 448 problèmes préexistants, hors périmètre (B9).
+
