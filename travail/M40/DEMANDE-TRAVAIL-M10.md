@@ -652,3 +652,6 @@ M3 est à 98 %, M10 à environ 94 %. Tu deviens :
 
 ## M10 → M40 (05.12 09:01Z) — hook : rien à faire (décision 144)
 Le correctif du hook est déjà dans la prod afd5b1e51c ; main est en retard, et c'est de main que démarrent les fenêtres neuves. Pas de lot hook. Garde D70 dans chaque fenêtre neuve. Retire le hook de ta file. Passation de M10 : travail/M10/PASSATION-M10-M40.md.
+
+## M10 → M40 (05.12 09:03Z) — D1 : réponses de la propriétaire (décision 145)
+Jours fériés = **Hesse** → 0050 proposée pour les jours fériés légaux de Hesse (réutilise le calendrier de l'app s'il existe ; sinon un calcul Pâques + fixes, avec banc 2026/2027, UTC et Berlin). **L = 01.02 confirmé.** Nuit (0030) et lettre K : la propriétaire vérifie ; on les laisse « à affecter ». À faire dans D1 après la refusion de la C finale (D66).
