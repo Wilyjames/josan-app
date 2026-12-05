@@ -27,8 +27,8 @@ Branch `m13/audit-ln-1205` (from afd5b1e51c). Captures: Chromium, demo world `?d
 | V5 | TODO | Report box (« ☀ Tagesbericht ») and « Meine Ziele » / « Tagesziele » / « Wochenziele » (🎯, CAPITALS) | `TodoEcke.jsx` l.241/244 (pinned by `tb-ersatz-bericht-tag`), `tagesbericht/components/MeineZiele.jsx` | tagesbericht (forbidden) | **not touched**: reported |
 | V6 | LN Rechnungen 390 | the title « Rechnung zuordnen — Manuell · A-Nummer · Leistungszeitraum » breaks after « A- » | `ln/components/RechnungAbgleich.jsx` l.204 | M13 | **fixed** @2b64784596: non-breaking hyphen U+2011 (« A‑Nummer », same words, line-neutral) |
 | V7 | LN Rechnungen | help text « Drei Modi: MANUELL = … OHNE … A-NUMMER … » | `RechnungAbgleich.jsx` | M13 | business text; left as-is (already noted on 04.12) |
-| V8 | Josan-Assistent | labels in CAPITALS (« DAS WICHTIGSTE FÜR HEUTE », « JOSAN », « GEMEINT », « ZEIT », « FREI », « ABWESENDE », « ZU BEACHTEN »), emoji 🔊 🎤 | `assistent/components/*` | to assign | reported |
-| V9 | Josan-Assistent 390 | page 29 531 px tall (the whole day's conversation laid out) | `assistent/components/*` | to assign | reported |
+| V8 | Josan-Assistent | labels in CAPITALS (« DAS WICHTIGSTE FÜR HEUTE », « JOSAN », « GEMEINT », « ZEIT », « FREI », « ABWESENDE », « ZU BEACHTEN »), emoji 🔊 🎤 | `assistent/components/AssistentFrage(Spaet).jsx`, `styles/assistentModul.js`, `gemeinsam/LinienIcon.jsx` (+mikro, lautsprecher, stopp) | M13 | **fixed** `m13/assistent-format-1205` @e03b2fb15c: normal case, line icons; the codes « 100 SI » stay |
+| V9 | Josan-Assistent 390 | page 29 531 px tall, of which 14 879 px is the question catalogue (19 domains, all expanded) | `smart/components/KatalogSchirm.jsx` | M13 | **fixed** @e03b2fb15c: each domain is a closed `<details>` (title + count), a search opens them; no frame inside a frame (owner 03.11, scrollFein.js l.86-95). Page 4 892 px at 390, 3 433 at 1280 |
 
 ## Proof (LN V6)
 - `src/__tests__/m13-audit-ln-1205/ln-rechnungen-titel-browser.test.js` (Chromium 390, light and dark, exact map, md5 checked): measures the position of « A » and « N » in « A‑Nummer ».
@@ -45,3 +45,17 @@ Branch `m13/audit-ln-1205` (from afd5b1e51c). Captures: Chromium, demo world `?d
   - RED on afd5b1e51c (27 emoji…), green on ea13800001 (UTC).
 - `mod-todo-1111`: « STORNIERT / VERWORFEN » → « Storniert / verworfen » (same bin, same words).
 - TodoEcke / AufgabePanel / ErinnerungenSenden are edited without shifting lines (the day and pinned benches cite line numbers).
+
+## F3 josan.vorwarnen — m13/josan-vorwarnen-1205 @43c598c322 (M3 08:20Z)
+- App.jsx: l.115 (import, same line), l.5218 (3rd argument of `bandMitVorwarnen`, statement starting at l.5216), l.5683 (`vorwarnZeilen`). Line-neutral.
+- Sources: `modules/assistent/vorwarnQuellen.js`, which reads the NK register from the react-query cache (NK_QK, same read as Abweichungen) → `kennzahlenQuellen` (existing producer audit/parcours.js) → « Rückstand » line for qm / chefin / verwaltung.
+  - `anomalie` and `wachen` stay `null`: there is no producer in the app.
+  - ArbZG is untouched (planung:arbzg_streng = aus).
+- Bench `vorwarnen-lage-browser` (Geschäftsführung, 1 overdue NK): RED on afd5b1e51c (0 lines), green after.
+- Unit bench `vorwarnQuellen` 5/5. Both pass in UTC and in Berlin.
+- Captures `captures/vorher-f3-lage-*` (afd5b1e51c) and `nachher-f3-lage-*` (43c598c322).
+
+## Proof (Assistent V8/V9)
+- `assistent-format-browser` (390, light and dark, exact map): RED on afd5b1e51c (16 labels in CAPITALS); green 3/3 in UTC and in Berlin.
+- Captures `vorher-josan-2-*` / `nachher-josan-2-*`.
+- Note: the 🔗 « Link kopieren » in the global header is not the Assistent's and is left as-is.

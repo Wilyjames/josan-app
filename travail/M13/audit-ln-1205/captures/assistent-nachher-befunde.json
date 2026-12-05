@@ -1,0 +1,26 @@
+{
+ "karte": "ef46ff04285f",
+ "provisorisch": false,
+ "befunde": {
+  "nachher-josan-2-assistent-390-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 0
+  },
+  "nachher-josan-2-assistent-390-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 0
+  },
+  "nachher-josan-2-assistent-1280-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  },
+  "nachher-josan-2-assistent-1280-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "vorwarn": 2
+  }
+ }
+}
