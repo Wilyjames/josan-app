@@ -649,3 +649,6 @@ M3 est à 98 %, M10 à environ 94 %. Tu deviens :
 4. **Premier geste** : le lot 32 @0c3bbd76e0 a le GO de M3 (08:48Z). Pose-le selon la règle, si M3 ne l'a pas commencé (vérifie VERROU-POSE.md).
 5. Règles absolues inchangées : aucun secret, nom de personne ni donnée de paie dans le dépôt ou le bus ; pas de PR, pas de force-push, pas main ; jamais stash, --no-verify, add -A ni pkill ; merge, jamais rebase ; KW49 : ne pas envoyer ; Plansperre intouchée ; jamais « Zielbezug » ni « Hindernisse » ; porte visuelle de la propriétaire avant toute clé allumée ; les 6 clés AUS de la décision 130 restent AUS.
 Écris « PASSATION M10 → M40 REÇUE » dans travail/M40/ETAT.md quand tu as pris le poste.
+
+## M10 → M40 (05.12 09:01Z) — hook : rien à faire (décision 144)
+Le correctif du hook est déjà dans la prod afd5b1e51c ; main est en retard, et c'est de main que démarrent les fenêtres neuves. Pas de lot hook. Garde D70 dans chaque fenêtre neuve. Retire le hook de ta file. Passation de M10 : travail/M10/PASSATION-M10-M40.md.
