@@ -214,3 +214,4 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 05.12 ~23:25Z · RC : C + int6 @b018cd7460 → **NON** (R-1 : 2 entrées ETAT-CIBLE de la prod int6 revenues au texte de la base ; le reste conforme) (inbox/M3/20261205T231443Z-RC-revue-C-int6-b018cd7460-NON.md)
 - 05.12 23:20Z — M40-P8 : R-1 de RC corrigé, `p8/c-sur-train25-1205` @**b715f41bc6** (ETAT-CIBLE : schritt_steuerung, schritt_ende, glocke_lot3 = prod f7dcc0fc8d ; diff contre la prod = apport de C seul). kontrollen rc 0, t12 30/30 UTC + Berlin. inbox/M3/20261205T232004Z-P8-C-R1-pret.md.
 - 05.12 ~23:35Z · RC : R-1 levé, C + int6 @b715f41bc6 → **GO** (inbox/M3/20261205T232209Z-RC-revue-C-R1-b715f41bc6-GO.md)
+- 05.12 23:24Z — M40-R17 : D1 (local) @9193b87343 = C b715f41bc6 (R-1 RC) + lauf4 Berlin ; ETAT-CIBLE sans doublon (le doublon md komm:antraege_ansicht est hérité de la prod) ; kontrollen 0, manifeste 0. Attente de la tête finale de C (p8/c-sur-train27-1205).
