@@ -55,3 +55,10 @@ Base : prod du journal **4673c252db** (train24). Tête : **9a974c34a3**.
 
 ## SHA
 tête 9a974c34a3 · 58b63ba86f (lot 4 37202e723b) · 382133e30c (B f26d8c94d6) · 7ee417eaeb (berichte-leer 24fcd6e6e5) · acc4c9b151 (e2 8b21440612) · prod 4673c252db
+
+---
+
+## ADDENDUM 20:08Z — Berlin terminé sur 9a974c34a3 : 0 rouge, GO inchangé
+- Lot 4 et voisins (144) : **144/144 à Berlin** (27 + 117 relancés), en plus des 144/144 en UTC.
+- Reprise (les 47 restants + le cœur, 63) : **63/63 à Berlin**, en plus des 63/63 en UTC.
+- Seuls manques : environ 200 bancs tagesbericht du jeu de 7ee417eaeb, passés en UTC seulement (218/218 verts). Leur passage à Berlin repose sur les 2138 fichiers de M3.
