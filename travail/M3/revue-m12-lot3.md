@@ -82,3 +82,15 @@ Liste des 647 fichiers :
 - Delta d75fc304b6 → cbcbb8a8d7 : 1 commit `M12`, sans ligne d'attribution, 1 fichier, 1 ligne. Dans `audit-l6/l6-v2-fuhrpark-tick-pglite.test.js`, `ohne: [M]` devient `ohne: [M, "20261205100930_fuhrpark_fristen_lot3_d10.sql"]`, avec un commentaire. Ajout seul, aucune assertion touchée. C'est exactement le remède proposé.
 - Bancs, `--maxWorkers=1`, sous `flock` : `src/__tests__/audit-l6` + `src/__tests__/m10-t45` donnent **22/22 fichiers (168 tests) en UTC et à Berlin**.
 - R-1 est levé. Les autres points du verdict ci-dessus restent valables : le reste de l'arbre est celui de d75fc304b6.
+
+## Addendum 2 — fusion du train23 @8de73ed3ef (M40-RC, 05.12)
+
+**GO pour la fusion.** `m3/train23-1205` @8de73ed3ef = cbcbb8a8d7 + fusion 4e54e3d519 de la prod e3873c04c0 (train22) + régénération lauf4. Commits `M3`, sans ligne d'attribution.
+- La tête contient e3873c04c0.
+- Conflits de la fusion :
+  - `LIENS-LAUF-4.json` et `LIENS-PLAN.json` : pris de la prod (même blob dans 4e54e3d519), puis régénérés (8de73ed3ef). Relancés par moi en Berlin (`liens.mjs`, `--plan`, `leser-anker-poser.mjs`) : **seul `erzeugtAm` diffère** ;
+  - la liste NACH de `vertretung-pglite` : 171 entrées = **union exacte** de celles du lot (170) et de la prod (169), triée, sans doublon. Les seules entrées en plus de la prod sont 100930 et 100940.
+  - Hors de ces 3 fichiers, l'arbre commité = l'arbre automatique.
+- App.jsx contre la prod e3873c04c0 : **seule la l. 4735** (D9).
+- Fichiers du lot 3 (migrations 100930 et 100940, leurs inverses, L6) : **mêmes blobs** que cbcbb8a8d7. Les deux GO ci-dessus valent donc pour la tête du train23.
+- Je n'ai pas rejoué les bancs larges : M3 fait tourner 1 054 fichiers en UTC et à Berlin.

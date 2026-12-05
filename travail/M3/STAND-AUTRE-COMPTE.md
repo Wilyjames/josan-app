@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 13:35Z** — train22 EN PROD.
+Mis à jour : **05.12 13:46Z** — train23 (M12 lot 3) en bancs ; C relue par RC pour paralléliser.
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -30,11 +30,11 @@ Mis à jour : **05.12 13:35Z** — train22 EN PROD.
 | # | Lot | Branche @tête | État | Relectrice |
 |---|---|---|---|---|
 | 1 | train22 | m3/train22-1205 @e3873c04c0 | **EN PROD 13:30Z** | M40-RV |
-| 2 | M12 lot 3 (Fuhrpark D9, D10, F4, F5 ; 2 migrations 100930/100940) | m12/lot3-1205 @d75fc304b6 | prêt, en relecture | RC |
+| 2 | M12 lot 3 (Fuhrpark D9, D10, F4, F5 ; migrations 100930/100940) = **train23** | m3/train23-1205 @8de73ed3ef | GO RC (lot + fusion) ; bancs M3 en cours ; pose ensuite | RC |
 | 3 | Lot Admin « Digitaler Zwilling » (Admin = GF dans ce module ; migration 102200) | m10/zwilling-admin-voll-1205 @9544f12474 | prêt ; GO droits M3 ; relecture en cours | M13 |
 | 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |
 | 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | **PRÊTE** (inbox/M3/*-P8-int6-pret.md) ; à relire | **K1** |
-| 6 | M10 C, B, D1, int7 | branches m10/… | après l'int6 | **K1** |
+| 6 | M10 C (RC), puis B, D1, int7 (K1) | branches m10/… ; C et B contiennent déjà e3873c04c0 | « P8-C-pret » / « P8-B-pret » attendus | **RC** pour C, **K1** pour B, D1, int7 |
 | 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | repris : fusion de la prod + 8 rouges à corriger | RC |
 | 8 | M12 lot 4 « emoji Fuhrpark » | à créer après train22 | — | à désigner |
 | 9 | « Mein digitaler Zwilling » dans l'app Mitarbeiter | k2/mein-zwilling-ma-1205 | après la mise en prod du lot de R17 (ligne 4) | **K2** |
