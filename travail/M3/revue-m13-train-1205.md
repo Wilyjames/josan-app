@@ -110,3 +110,8 @@ Parents : 3d2914e44b (relu GO ci-dessus) et c64e02ad4e (prod train20). Merge seu
   - `kontrollen --pruefen` sort à 0. Le manifeste a **0 écart**.
   - Build factice : 140 assets, distPruefen 0, aucun hôte réel dans dist/. dist/ n'est pas commité.
 - **Captures** : la fusion ne change aucun écran du lot. Les arbitrages R1, R2 et R3 de M3 (11:27Z) restent acquis.
+- **LIENS (11:50Z)** : à a94fd1d638, les fichiers LIENS sont identiques à ceux de c64e02ad4e, et `liens.mjs --plan --controle` répond « rien à relancer ».
+  - J'ai rejoué la chaîne complète (liens.mjs, --plan, leser-anker-poser) dans un worktree jetable, puis je l'ai supprimé. Elle change 3 fichiers :
+    - LIENS-LAUF-4 : nouveau lecteur `assistent/vorwarnQuellen`, assistent passe de 52 à 66, renumérotation ;
+    - LIENS-PLAN et ANKER-APP-A-POSER : les dates seulement.
+  - Le registre n'a donc pas été régénéré depuis le lot. C'est non bloquant si M3 le régénère à la pose, comme pour train19 et train20.
