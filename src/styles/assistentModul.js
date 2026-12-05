@@ -6,7 +6,7 @@
 //  (styles.js l.16600/16613/16653/19168/19225, refonte/assistenz.js l.284). Mêmes mots, même taille, même
 //  couleur : seule la casse et l'espacement des lettres reviennent au texte. Les codes de qualification
 //  (« 100 SI », .ja-pille) sont des sigles : ils restent tels quels.
-//  Posé APRÈS la refonte et MOBIL_FEIN (qualitaet.js, fin de la chaîne), spécificité .shell + classe doublée.
+//  Posé juste AVANT BREITE_FEIN → REFONTE → MOBIL_FEIN (fin gardée par ui-bilanz) ; il l emporte par la spécificité (.shell + classe doublée), pas par l ordre.
 // ============================================================
 export const ASSISTENT_MODUL_CSS = `
 .shell .ja-briefing.ja-briefing,.shell .ja-wer.ja-wer,.shell .ja-vst-wort.ja-vst-wort,.shell .ja-block-t.ja-block-t,
