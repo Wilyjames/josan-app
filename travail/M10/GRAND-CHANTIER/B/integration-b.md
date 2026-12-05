@@ -133,3 +133,54 @@ Les 7 liens neufs sont ouverts par des gestes existants. 6791 liens ouverts, 969
   - Lexoffice ;
   - le 📤 de `UnbestaetigtBoard.jsx:684`, figé par deux bancs ;
   - `UrlaubAenderungen.jsx:20` (lint hérité).
+
+## Prod b00df8f9fd (M40-PB)
+Mission 15 de M10, puis train 18, décision 118 (D45) et D49. Branche `m10/b-integration-1204`, de **eaf89b5d72** à **4a2d53c4ff**. Auteur M40-PB. Merges seulement, aucun rebase. Rien n'est posé.
+
+### Commits
+| commit | objet | conflits et choix |
+|---|---|---|
+| 3d124abdef | merge de la prod **b00df8f9fd** (lnb → projekte, 20261204400000) | 2 conflits : `LIENS-LAUF-4.json` et `LIENS-PLAN.json` (registres générés). Choix : régénérés par `liens.mjs` puis `liens.mjs --plan` sur l'arbre fusionné (D28), sans retouche. Écart avec la tête B, vérifié : le registre gagne seulement « lnb » dans des listes de profils (masqué : 0 ligne) ; la table gagne 1 geste (deckung lnb › projekte du 15.12) |
+| 85f84c2837 | merge du train 18, prod **36f731e830** (contient b00df8f9fd) | 2 conflits, les mêmes registres. Même choix (régénération). Écart avec 3d124abdef = le delta propre de la prod b00df→36f73, ligne pour ligne (le compteur `sites` reste décalé de +1 par B). LIENS-PLAN identique hors horodatage |
+| c35e2de8e7 | **décision 118** : (a) le banc design lit `BOARD_CSS` ; (b) la feuille du board est posée au premier montage | — |
+| 4a2d53c4ff | **D49** : `WORTLAUT-ABDECKUNG.md` régénéré par `scripts/v10/loi/wortlaut-abdeckung.mjs` | — |
+
+**Intouchables.** `roles.js` : c'est la version de la prod, entrée par le merge sans conflit (`lnb` gagne `"projekte"`). `styles.js` (train 18, `.dka-akt`) : c'est aussi la version de la prod, entrée sans conflit. Je n'ai rien écrit dans ces deux fichiers. Les autres fichiers du delta (`LinienIcon.jsx`, `projektDetailStil.js`) ne contiennent que des ajouts.
+
+**B4 personal-rechte face à lnb → projekte.** Les deux côtés ne touchent aucune ligne commune. B4 a modifié `rechte.js` (statut du canal `rechte_rt`, relecture au retour) et `rollenlisten-auf-rechte` (nachtrag_entscheiden). La prod donne à lnb le droit de VOIR seulement : `rechteDienst` est inchangé et l'écriture reste sur la matrice. Bancs droits, rôles, Verwaltung, Plansperre, sim5, qm1, rollen-16 et vertretung : verts (passages ci-dessous).
+
+**Fichiers déjà relus par M40-RC que j'ai touchés, sur ordre (118 et D49) :**
+- `src/modules/bestaetigung/boardStil.js` ;
+- `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` (ligne 15 : import ; fin de ligne 74 : `useLayoutEffect`. Aucun numéro de ligne ne bouge) ;
+- `src/__tests__/design.klassen-existieren.test.js` (une source de plus) ;
+- `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` (généré).
+
+Fichier neuf : `src/modules/bestaetigung/__tests__/b1-board-stil-erst-beim-montage-118.test.js`.
+
+### Rouges causés par B (et non par la fusion)
+| banc | cause | preuve | remède |
+|---|---|---|---|
+| `design.klassen-existieren` | **causé par B1 e10ca498d1** (porte visuelle BV1) : `.ub-ic` et `.ub-nw` ne sont définies que dans la feuille injectée de `boardStil.js` | rouge sur eaf89b5d72 (avant la fusion), vert sur la prod nue b00df8f9fd, en UTC et en Berlin. Deux voies : (a) étendre la liste des feuilles lues par le banc (précédent PW_STIL) ; (b) poser les classes de B1 sous clé | **décision 118** : (a) appliquée, avec en plus la feuille posée au premier montage (c35e2de8e7). Vert en UTC et en Berlin |
+| `v10.loi` ③c | **causé par B** (trouvé par M40-RC ; ma sélection de bancs ne contenait pas v10.loi) : les bancs neufs citent des Wortlaut. 61 passe de 3 à 5 (b2-ln-haken-akzeptieren/-erhalten), 531 de 14 à 15 (b5-broadcast-geteilter-kanal) | rouge sur 85f84c2837 et sur c35e2de8e7, vert sur la prod nue | **D49** : régénération (4a2d53c4ff). Le diff ne contient que ces 2 décomptes et l'horodatage. 8/8 en UTC et en Berlin |
+
+**Décision 118 (b).** `boardStil.js` ne s'appelle plus à l'import. `UnbestaetigtBoard` appelle `boardStilEinsetzen()` dans un `useLayoutEffect(…, [])`, donc avant la peinture. Un autre écran qui importe le module, ou le board sans l'afficher, ne pose rien dans `<head>`. Le banc neuf le vérifie en 5 points, avec un faux `document` posé avant l'import (le dépôt n'a ni jsdom ni happy-dom). Il est **rouge 5/5 sur eaf89b5d72** et **vert 5/5 après**, en UTC et en Berlin. Les registres LAUF 4, relancés après la 118, sont identiques hors horodatage : rien n'est commité.
+
+### Bancs (`--maxWorkers=1`, flock)
+| passage | tête | UTC | Berlin |
+|---|---|---|---|
+| B + voisins (droits, rôles, Verwaltung, Plansperre, board, lohn-konto-profile, audit-*, design.*, lauf4, bancs de la prod), 1 271 fichiers | 3d124abdef | 5 fichiers rouges : 4 lauf4 « Berlin exigé » (banc-befunde, -doublon, -last, -spielen) et design.klassen (B1) | 1 rouge : design.klassen (B1) |
+| idem + delta du train 18 (DokumentAnsicht, lnversand, ln-format, projekt-format, k4, w5, of2…), 1 531 fichiers | 85f84c2837 | idem, 4 lauf4 et design.klassen | design.klassen, plus `lot-f-lesen-1111/dokumente-seit-pglite` (mesure de temps sous charge, 12,9 ms contre 2 × 6,6 ms). Rejoué seul : **7/7 en Berlin et 7/7 en UTC**. Fichier hors B et hors delta |
+| 118 : bestaetigung, b1, lauf4, board, lohn-konto-profile, design.* (341 fichiers) | c35e2de8e7 | 337/341 : seuls les 4 lauf4 « Berlin exigé » sont rouges | **341/341** |
+| v10.loi | 4a2d53c4ff | 8/8 | 8/8 |
+| documents générés : v10.*, wortlaut, registre, abdeckung, manifest (247 fichiers) | 4a2d53c4ff | 245/247 : `hotfix-1113-register-v5-browser` (charge) et `v10.oeil-sol-propre-port-libre` (environnement, voir plus bas) | 246/247 : `hotfix-1113-register-v5-browser` (charge, build partagé `/tmp/rech-v5-dist`, la même famille que dans BI). Les deux bancs, rejoués seuls avec un dist propre : **9/9 en UTC et 9/9 en Berlin** |
+
+**`v10.oeil` : rouge d'environnement, causé par moi.** Mes `npm run build` ont été lancés avec les `VITE_SUPABASE_*` réels de la session. Le `dist/` produit porte donc une adresse réelle, et le garde-fou banc-ohne-prod refuse de le servir (`distPruefen` : 1 fichier). Sur eaf89b5d72, le banc était vert parce qu'il avait construit lui-même son `dist/` avec les adresses factices. J'ai reconstruit `dist/` avec ces adresses factices : 140 assets, 0 adresse réelle, et le banc est vert. Aucun code n'est en cause. Aucun banc du passage précédent n'en dépendait. **Ce point vaut pour tout banc qui sert `dist/` : il faut construire avec les adresses factices.**
+
+lohn-konto-profile est vert à chaque passage, en UTC et en Berlin. Je n'y ai pas touché.
+
+**Autres contrôles**
+- **Manifeste** `db-manifest.mjs vergleich` : 0 écart (2547 acceptés), en UTC et en Berlin, sur 3d124abdef et sur 85f84c2837.
+- **Build** : rc=0, **140 assets**, `MAX_ASSETS = 140`, sur 3d124abdef, 85f84c2837 et c35e2de8e7.
+- **eslint** sur les fichiers apportés par la prod : 1 erreur héritée, `sim5-teamleiter-nur-lesen.test.js:51` (`readFileSync` inutilisé, déjà présente sur 24e94a47d2). Fichiers de la 118 : 0.
+
+**Pour M3 (pose de B) :** prod de base 36f731e830. Aucune migration ajoutée par B.
