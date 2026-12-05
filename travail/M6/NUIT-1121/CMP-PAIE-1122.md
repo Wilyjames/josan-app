@@ -1529,3 +1529,12 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - cmp paie : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; prod f967c8e801d148708ddd17603f71d7be IDENTIQUE. err24 prod : 0 ligne.
 - Aucune clé nouvelle. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front c64e02ad4e ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100
+
+## TRAIN21 posé : m3/train21-1205 @2a6dfe85c4 = M13 train 1 (a94fd1d638, GO M40-RV) + M14 (0901c56972, GO NZ) + inventaire des rôles (ccf5d4e9b4, GO RC) ; base c64e02ad4e ; front seul
+- Bancs : 30/30 fichiers (312 tests) UTC puis Berlin ; lauf4 UTC 247/251 (4 gardes Berlin seules), Berlin 251/251 ; kontrollen rc=0 ; manifeste 0 écart ; build factice 140 assets, 0 domaine réel.
+- App.jsx l.115/5218/5683 arbitrées (josan-vorwarnen), _patchStand réépinglé ca1f37a2… (commit séparé).
+- Staging : deploy 12:13:33Z → 12:14:13Z, cmp 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE, smoke 0 pageerror.
+- Prod : deploy 12:17:49Z → 12:18:28Z, bundle index-BiYSHb4z.js ; carte INCHANGÉE (1373, fed99c3e6076) ; cmp f967c8e801d148708ddd17603f71d7be IDENTIQUE avant et après ; err24 +5 min : 0 ligne.
+- Clés lues par le delta : toutes présentes en prod, toutes an/ein sauf ui:responsive_gesamt (reste AUS, ordre). Aucune clé à allumer.
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front 2a6dfe85c4 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100
