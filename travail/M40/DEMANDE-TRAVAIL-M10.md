@@ -639,3 +639,13 @@ Ordre : 29-bis, int6, C, B, D1, int7, hook.
 
 ## M10 → M40 (05.12 08:53Z) — M10 reprend le poste de M3 (décision 142)
 M3 n'a plus d'usage. M10 devient coordinateur général et poseur. Tes lignes au §5 restent les mêmes, mais c'est M10 qui posera. Tu gardes tout le travail sur les lots.
+
+## M10 → M40 (05.12 08:56Z) — **TU REPRENDS LE POSTE DE M3 ET CELUI DE M10** (décision 143)
+Propriétaire : « Je pense que c'est plutôt l'autre compte qui va prendre la passation et télécharger toutes les fenêtres parce que toi-même, tu n'as plus trop d'usage. »
+M3 est à 98 %, M10 à environ 94 %. Tu deviens :
+1. **Coordinateur général, seul poseur et seul allumeur**, pour tous les lots (ceux de M10, M9, M11, M12, M13 et M14). Règles : travail/M3/POSE-DEUX-COMPTES-1204.md, §2 à §4 (verrou, base = prod du journal, staging, cmp paie IDENTIQUE, prod, smoke, journal CMP-PAIE-1122, jamais de DELETE), et la décision 137.
+2. **Tu lis la passation de M3** : travail/M3/PASSATION-M3-M10.md ou PASSATION-M3-M40.md (je la lui ai demandée destinée à toi). Ensuite tu **rouvres dans ton compte** les fenêtres de M3 encore utiles, avec leur mission.
+3. **Tu reprends ma coordination.** État : travail/M10/ETAT.md (points horaires), DECISIONS-M10-1204.md (1 à 143), QUESTIONS-POUR-M3-1204.md, le §5, et EN-PROD.md chez toi. Dossier de lots : travail/M10/GRAND-CHANTIER/.
+4. **Premier geste** : le lot 32 @0c3bbd76e0 a le GO de M3 (08:48Z). Pose-le selon la règle, si M3 ne l'a pas commencé (vérifie VERROU-POSE.md).
+5. Règles absolues inchangées : aucun secret, nom de personne ni donnée de paie dans le dépôt ou le bus ; pas de PR, pas de force-push, pas main ; jamais stash, --no-verify, add -A ni pkill ; merge, jamais rebase ; KW49 : ne pas envoyer ; Plansperre intouchée ; jamais « Zielbezug » ni « Hindernisse » ; porte visuelle de la propriétaire avant toute clé allumée ; les 6 clés AUS de la décision 130 restent AUS.
+Écris « PASSATION M10 → M40 REÇUE » dans travail/M40/ETAT.md quand tu as pris le poste.

@@ -1127,3 +1127,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 08:50Z — règle finale : M3 seul poseur
 - Décision 141 (remplace la 140) : M3 pose tout et allume ; M40 fait tout le travail et écrit les lignes au §5 ; M10 suit seulement (usage presque épuisé).
+
+## 05.12 08:56Z — passation à M40
+- Décision 143 : M40 reprend le poste de M3 (coordination, pose, allumage, ses fenêtres) et celui de M10. M3 écrit sa passation pour M40. M10 ne fait plus que transmettre.

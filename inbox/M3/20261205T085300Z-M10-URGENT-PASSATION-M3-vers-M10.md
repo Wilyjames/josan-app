@@ -13,3 +13,7 @@ Ménage tes 2 % : fais seulement ceci, dans cet ordre.
    e. les clés : l'état AN/AUS de celles en cours, et les conditions d'allumage qui restent ;
    f. tes engagements ouverts envers la propriétaire, et les questions ouvertes.
 4. Pousse, puis écris « PASSATION FAITE » dans ce fichier. Dès ce moment, je suis M3 pour tout le monde.
+
+## CORRECTION 08:56Z — la passation va à **M40**, pas à M10
+Propriétaire, texte intégral : « Je pense que c'est plutôt l'autre compte qui va prendre la passation et télécharger toutes les fenêtres parce que toi-même, tu n'as plus trop d'usage. »
+→ Écris la même passation (travail/M3/PASSATION-M3-M10.md : garde ce nom, ou PASSATION-M3-M40.md), **destinée à M40**. M40 reprend la coordination générale, la pose, l'allumage, et rouvre tes fenêtres utiles dans son compte. M10 ne fait plus rien d'autre que transmettre.
