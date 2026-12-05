@@ -52,3 +52,17 @@ node scripts/v10/balayage/sql-mondes.mjs <monde> "begin transaction read only; s
 - **Tout écart staging ≠ prod est bloquant** pour la ligne concernée.
 - Si `_fz_*` montre f2d28c96, 0725754a, c079743c ou b32491de : le lot 2 de M12 n'est pas posé dans ce monde. La garde D78 de 101300 l'accepte, mais **l'ordre de pose change** : à revoir avec P8 avant de poser.
 - Après la pose : rejouer la même requête. Attendu : la colonne « après », et `da = true` pour les lignes 1 et 2.
+
+## Lecture M3 — pré-contrôle 2026-12-05T19:05Z, read only, staging puis prod
+| fonction | staging | prod | attendu « avant » |
+|---|---|---|---|
+| ln_mail_verlauf_eintragen(bigint) | absente | absente | absente ✔ |
+| ln_mail_buero_signiert(text[]) | absente | absente | absente ✔ |
+| ln_nummer_ziehen | 0bb10576 | 0bb10576 | 0bb10576 ✔ |
+| ln_nummer_zuordnen | 5e49a5b0 | 5e49a5b0 | 5e49a5b0 ✔ |
+| _fz_tuev_soll | 1568457f | 1568457f | 1568457f ✔ |
+| _fz_tuev60_soll | 8a37bec8 | 8a37bec8 | 8a37bec8 ✔ |
+| _fz_fs_soll | 763d7d9b | 763d7d9b | 763d7d9b ✔ |
+| _fz_fs60_soll | 3d330714 | 3d330714 | 3d330714 ✔ |
+- Les 6 fonctions présentes : propriétaire postgres, security definer, search_path="" dans les deux mondes. Staging = prod.
+- La preuve sera rejouée juste avant la pose du train26, puis après.
