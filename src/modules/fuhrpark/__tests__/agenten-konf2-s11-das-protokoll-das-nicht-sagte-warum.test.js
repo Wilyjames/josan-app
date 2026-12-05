@@ -149,7 +149,7 @@ describe("S11/KONF2 · ② le sheet du protocole écrit son refus, il ne le murm
     expect(fang, "un refus refermait le sheet — huit champs et une signature au doigt")
       .not.toMatch(/onClose/);
     // `onClose()` ne doit vivre que sur le chemin du SUCCÈS.
-    expect(SHEET.slice(SHEET.indexOf("toast && toast(\"✓ \""), i),
+    expect(SHEET.slice(SHEET.indexOf("toast && toast(fz4Toast(\"✓\""), i),   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
       "le succès, lui, referme toujours").toMatch(/onClose && onClose\(\)/);
   });
 

@@ -19,7 +19,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, uid, gleicherName } from "../../lib/format.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "./anfrageErfuellt.js"; import { lnAnfrageGlockenAus } from "./anfrageGlocke.js"; export { lnAnfrageErfuellt }; export { lnAnfrageGlockeNachUpload } from "./anfrageGlocke.js"; import { lnAnfragenVorAnfordern } from "./anfrageErinnern.js";   // NUIT 1121 (M8.lnw) : la demande servie et sa cloche — règles dans ces deux fichiers, aucune ligne déplacée ici
+import { notificationsRepository } from "../notifications/repository.js"; import { lnAnfrageErfuellt, lnAnfrageMaErfuelltAn } from "./anfrageErfuellt.js"; import { lnAnfrageGlockenAus, lnAnfrageAlteEmpfaengerAus } from "./anfrageGlocke.js"; export { lnAnfrageErfuellt }; export { lnAnfrageGlockeNachUpload } from "./anfrageGlocke.js"; import { lnAnfragenVorAnfordern } from "./anfrageErinnern.js";   // NUIT 1121 (M8.lnw) : la demande servie et sa cloche — règles dans ces deux fichiers, aucune ligne déplacée ici
 
 export const LNANFRAGE_KEY = "state:lnanfragen";
 export const LNANFRAGE_QK = ["ln", "anfragen"];
@@ -88,7 +88,7 @@ const _lnAnfrageRepositoryRoh = {
     await sSet(LNANFRAGE_KEY, offen
       ? liste.map((a) => (a.id === eintrag.id ? eintrag : a))
       : [...liste, eintrag]);
-    invalidate();
+    invalidate(); lnAnfrageAlteEmpfaengerAus(offen, empfaenger);   // M10-B2 (04.12) : une relance vers d'autres destinataires retire les cloches des anciens (anfrageGlocke.js)
     // Une RELANCE n'est pas une première demande : l'entrée dit laquelle des
     // deux, et le rang de la relance. C'est ce qui se relit six mois plus tard
     // quand on demande pourquoi un Nachweis a mis trois semaines à arriver.

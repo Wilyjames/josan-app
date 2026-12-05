@@ -15,7 +15,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { 
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { isoWeek, isoDay, tagStart } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
 import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -1405,7 +1405,7 @@ export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
   const out = [];
   for (const r of serienRechnungen(geld, forderungen)) {
     const q = rechnungsAnteil(r, baustelle);
-    const datum = String(r.datum || r.von || "").slice(0, 10);
+    const roh = r.datum || r.von || "", t = roh ? tagStart(roh) : null, datum = t ? isoDay(t) : "";   // M10-B2 (04.12) : le jour LOCAL d'un horodatage d'import (« 01.12.2026 » rangé « 2026-11-30T23:00Z »), pas ses 10 caractères
     if (!(q > 0) || !datum) continue;
     const fakturiert = R2((+r.netto || 0) * q);
     if (fakturiert > 0)

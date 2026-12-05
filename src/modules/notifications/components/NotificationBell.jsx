@@ -11,7 +11,7 @@ import { useState, useRef, useEffect } from "react"; import { createPortal } fro
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
+import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { navZiel } from "../navZiel.js";import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
@@ -177,7 +177,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     if (aktion.kind === "nav") {
       if (quittiert && !n.gelesen_am) markGelesen(n.id);
       setOpen(false);
-      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
+      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: navZiel(n.ziel, aktion.ziel) } : n);   // M10-B1 (04.12) : le weekTag de la cloche « Unbestätigt » survit au bouton (navZiel.js)
       return;
     }if (!quittiert) return; return einmal(n.id, () => schreibe(n, aktion, opt)); }; const schreibe = async (n, aktion, opt) => { // 24.10 : consulter n'est pas muter. `nav` est passé au-dessus — ouvrir un écran est une LECTURE ; tout ce qui suit ÉCRIT (bestaetigen, ablehnen, erinnern, antworten), et aucune de ces portes ne vérifie le destinataire : `erinnern` déplace la Frist par id SEUL et trace une ligne au nom du lecteur. Vue empruntée (n°302) et boîte étrangère : rien.
     // Audit 23.07 : Bestätigen/Ablehnen d'une notif de SCHICHT doit écrire la

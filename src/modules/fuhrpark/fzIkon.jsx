@@ -58,3 +58,31 @@ export function mitIkone(t, e) {
   if (!lot3An() || typeof t !== "string" || !t.includes(e)) return t;
   return t.split(e).flatMap((teil, i) => (i ? [<span key={i}>{fzI(e, { allein: true })}</span>, teil] : [teil]));
 }
+
+// ============================================================
+//  M12 · lot 4 « emoji Fuhrpark » (05.12.2026) — clé fuhrpark:emoji_lot4_1205 (AUS à la pose), empilé sur le lot 3.
+//  Les emoji que des bancs épinglaient au lot 3 : toasts « ✓ »/« ⚠ », 🗑 ✎ (Ereignis, Versicherung, Kfz-Kosten),
+//  ⛔ (puce Sperre), ⚠ (bande fahrzeugWarnung), ★ (meilleur véhicule). Clé AUS : la chaîne / le texte d'hier,
+//  au caractère près. Clé AN : l'icône au trait (LinienIcon). Indépendante de la clé du lot 3.
+// ============================================================
+export const EMOJI_LOT4_SCHALTER = "fuhrpark:emoji_lot4_1205";
+
+/** La clé du lot 4 ; toute erreur = AUS. */
+export function lot4An() { try { return schalterAn(EMOJI_LOT4_SCHALTER) === true; } catch { return false; } }
+
+const EIGEN4 = { "✓": "check", "⚠": "alert", "🗑": "kreuz", "✎": "stift", "⛔": "schloss", "★": "stern" };
+const name4 = (e) => EIGEN4[String(e == null ? "" : e).replace(/️/g, "")] || fzIkonName(e);
+
+/** Devant une étiquette (lot 4) : AUS `e + " "` (ou `e` seul si `allein`) ; AN l'icône (et son espace). */
+export function fz4I(e, { allein = false, size = 14 } = {}) {
+  if (!lot4An()) return allein ? e : e + " ";
+  const ic = <LinienIcon name={name4(e)} size={size} className="zeile-ic" />;
+  return allein ? ic : <>{ic}{" "}</>;
+}
+
+/** Le message d'un toast qui était `"e " + t` : AUS la même chaîne, au caractère près ; AN l'icône puis le texte
+ *  (le toast commun d'App.jsx rend tel quel ce qui n'est pas une chaîne : `toastText`). */
+export function fz4Toast(e, t) {
+  if (!lot4An()) return e + " " + t;
+  return <><LinienIcon name={name4(e)} size={14} className="zeile-ic" />{" "}{t}</>;
+}

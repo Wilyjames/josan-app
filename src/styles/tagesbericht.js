@@ -3261,4 +3261,17 @@ ${Array.from({ length: 20 }, (_, i) => ".tb-modul[data-design] .tb-tk-monat-jaug
 .tb-modul[data-design] .tb-monat>table>tbody>tr>td.tb-kw-seite>button.tb-knopf>.tb-kw-stunden:has(>[data-einheit])::after{content:"\\00a0h"}
 }
 /* ====== fin M3 · hotfix Monat au téléphone ====== */
+/* ====== Mein digitaler Zwilling (05.12, clé zwilling:mein_zwilling_1205 ; la vue n'existe pas sous AUS ; l'écran porte toujours la couche design, comme MeinTagesbericht ; jetons --tbd-*, aucune longueur en dur) ====== */
+.tb-modul[data-design].tb-mz{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0}
+.tb-modul[data-design] .tb-mz-kopf{display:flex;flex-direction:column;gap:var(--tbd-s1);min-width:0}
+.tb-modul[data-design] .tb-mz-kopf>h2{margin:0;font-size:var(--tbd-t-lg);font-weight:650;line-height:1.3;color:var(--tbd-ink)}
+.tb-modul[data-design] .tb-mz-funktionen{display:flex;flex-wrap:wrap;gap:var(--tbd-s2);margin:var(--tbd-s1) 0 0;padding:0;list-style:none}
+.tb-modul[data-design] .tb-mz-funktion{display:inline-flex;align-items:center;gap:var(--tbd-s1);padding:2px var(--tbd-s2);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font-size:var(--tbd-t-xs)}
+.tb-modul[data-design] .tb-mz-funktion--vertretung{border-color:color-mix(in oklab,var(--tbd-warn) 40%,var(--tbd-line));background:var(--tbd-warn-fl)}
+.tb-modul[data-design] .tb-mz-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--tb3b-feld) * 1.8)),1fr));gap:var(--tbd-s4);align-items:start;min-width:0}
+.tb-modul[data-design] .tb-mz-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--tbd-t-xs) * 1.8);padding:0 var(--tbd-s1);border-radius:999px;background:var(--tbd-line-weich);color:var(--tbd-muted);font-size:var(--tbd-t-xs);font-variant-numeric:tabular-nums}
+.tb-modul[data-design] .tb-mz-meta{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.tb-modul[data-design] .tb-mz-zeile{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--tbd-s1) var(--tbd-s3);min-width:0}
+.tb-modul[data-design] .tb-mz-leer{display:flex;flex-direction:column;gap:var(--tbd-s2);min-width:0}
+.tb-modul[data-design].tb-mz :is(.tb-knopf,.tb-knopf-prim){font-weight:650}
 `;

@@ -3287,6 +3287,10 @@
       "koerper:tagesbericht_dialog_gf(p_uid uuid)",
       "koerper:zwilling_admin_voll_an()"
     ],
+    "20261205112300": [
+      "funktion:tagesbericht_mein_zwilling_lesen()",
+      "koerper:tagesbericht_mein_zwilling_lesen()"
+    ],
     "20261204201320": [
       "constraint:netz_eskalation_verantwortung.netz_eskalation_verantwortung_ablauf_id_check",
       "constraint:netz_eskalation_verantwortung.netz_eskalation_verantwortung_funktion_id_check",
