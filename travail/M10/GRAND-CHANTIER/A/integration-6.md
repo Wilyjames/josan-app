@@ -613,3 +613,70 @@ Contrôles : eslint 0 sur les 3 fichiers de banc touchés (une erreur `preserve-
 4/4 UTC et Berlin sur d78e40c894) ; aucune assertion retirée ni changée, aucune borne relevée, aucun `it.fails` ; migrations inchangées
 (seuls des inverses), donc manifeste et build non concernés ; 0 secret, nom de personne ou donnée de paie.
 Pour M3 : SHA de l'int6 = **d78e40c894** (la demande du §5 est à mettre à jour par M10) ; la relecture du delta 775c8fa033 → d78e40c894 ira à M40-R17.
+
+## Fusion prod 08fbe1140e puis 92fc1205c6 (M40-P8)
+
+**Branche `m10/a-integration-6-1204` @155f393566** (poussée sans force depuis d78e40c894, GO de R17 sur d78e40c894 reçu par M40),
+**base prod 92fc1205c6** (m9/primaire-1205, qui contient 08fbe1140e = int5 86bb83e13b posée + régénération lauf4 de M3). 3 commits
+`M40-P8 <m40@bus>`, sans attribution ; rien posé, ni PR, ni main.
+| commit | quoi | conflits / choix |
+|---|---|---|
+| 829da700ac | merge 08fbe1140e | aucun conflit ; l'int5 86bb83e13b était déjà contenue ; 6 registres lauf4 de M3, que l'int6 ne touchait pas depuis 86bb83e13b → version de la prod (fusion automatique) |
+| eae2147ed2 | merge 92fc1205c6 (D63) | aucun conflit ; 3 fichiers (src/styles/refonte/primaerKnopf.js, index.js, banc primaire-kontrast-browser) que l'int6 ne touche pas |
+| 155f393566 | registres lauf4 régénérés (D61, voie D28) | voir ci-dessous |
+
+### Registres lauf4 (D61) — 155f393566
+Après la fusion, liens ⑦ et leser-anker-poser ⑬ étaient rouges (sur la prod nue 08fbe1140e, les mêmes bancs : 42/42 en Berlin). Cause :
+le code de l'int6 (T7–T17) n'est pas dans les registres de la prod. Régénérés par leurs générateurs, sans retouche, TZ=Europe/Berlin :
+`node scripts/v10/lauf4/liens.mjs` ; `node scripts/v10/lauf4/liens.mjs --plan` ; `node scripts/v10/lauf4/leser-anker-poser.mjs`.
+Écart : tableau `liens` **identique** (6 784, aucun lien ajouté, retiré ni réécrit) ; `quellen.rpcTabellen` gagne les RPC de l'int6
+(netz_funktion_last_*, netz_schritt_steuerung_*, netz_signal_kanal_*, netz_signal_regler_*, netz_stufe3_vorschlag*, netz_verantwortung_*,
+netz_verteilung_*, netz_schritt_ende_*, netz_paie_schritt_klassen ; netz_leitung_entscheiden et netz_zwilling_verlauf lisent/écrivent
+les tables neuves) ; serveur.fonctions 2305 → 2402, triggers 569 → 570 ; summe.lecteurs 291 672 → 301 861, sites 2 536 → 2 564,
+ecrituresHorsPortes 418 → 446 ; ANKER-APP-A-POSER : data-anker littéraux 5 641 → 5 645 ; LIENS-PLAN : horodatage seul.
+Générateurs relancés après la fusion de 92fc1205c6 : même sortie.
+
+### Bancs (UTC ET Europe/Berlin, `--maxWorkers=1`, lourds sous flock)
+| banc | UTC | Berlin |
+|---|---|---|
+| 14 fichiers de lot + g6-inverse-gardes (sur 829da700ac) | 153/153 | 153/153 |
+| deckel ⑤ passage_an_plafond_pire (borne 1000, inchangée) | 787,9 ms | 557,1 ms |
+| lauf4 entier (251 fichiers) | 2 221 + 2 rouges avant régénération | 2 402/2 402, 0 rouge (sur les registres régénérés) |
+| liens + leser-anker-poser + kontrollen, registres régénérés | 42/42 | 42/42 |
+| t12-etat-cible | 6/6 | 6/6 |
+| db-manifest vergleich | 0 écart (3 168 acceptés) | 0 écart |
+| tête 155f393566 : tous les audit-* + design.* (173 fichiers) | 1 282/1 282 | 1 282/1 282 |
+| tête 155f393566 : primaire-kontrast-browser + liens + anker-poser + kontrollen + t12 | 60/60 | 60/60 |
+| build (`vite build`) | 140 assets | — |
+(Les 2 suites lauf4 banc-last et banc-spielen exigent Berlin et se refusent en UTC, comme prévu. Deckel ⑤ : R17 mesurait 738 ms UTC /
+694 ms Berlin ; les écarts viennent de la machine partagée avec les bancs de C.)
+
+### Clés à allumer après la pose (D64 ; la livraison reste AUS à l'octet, je n'allume rien)
+Liste complète des clés de l'int6 (15) : relevée sur les entrées neuves d'ETAT-CIBLE, les fiches docs/schalter neuves et les lectures
+`read_from` du code client neuf.
+| clé | côté | lot / migration | dépend de |
+|---|---|---|---|
+| `netz:paie_schritt_1204` | serveur + client | T14 / 200300 (+201970) | `netz:geld_stufe1_1204` (int5) AN avant, sinon sans effet |
+| `netz:stufe3_vorschlag_1204` | serveur + client | T14 / 200320 | `netz:paie_schritt_1204` |
+| `netz:kunde_stufe3_1204` | serveur | T14 / 200310 | **NON ALLUMABLE** : décision de la propriétaire et les 40 gestes A13 manquent |
+| `netz:verteilung_1204` | serveur | T16 / 200500 (+201980) | — |
+| `zwilling:verteilung_1204` | client | T16 | `netz:verteilung_1204`, `tagesbericht:netz` |
+| `netz:signal_einmal_1204` | serveur + client | T3 / 200600 | — |
+| `netz:signal_kanal_1204` | serveur + client | T6b / 200800 | puis M3 pose le cron `netz-signal-digest` (minutes 7, 22, 37, 52) |
+| `zwilling:signal_regler_1204` | serveur + client | T6a / 200700 (+201960) | **NON ALLUMABLE** : le lot T6a-bis manque (int7, décisions 63, 99, 111) |
+| `zwilling:funktion_regler_1204` | serveur + client | T7 / 200900 | — |
+| `zwilling:schritt_steuerung_1204` | serveur + client | T8 / 201000 | — |
+| `fuhrpark:fuehrerschein_d2_1204` | serveur + client | T15 / 201300 | redéploiement de l'edge `netz-vorschlaege` d'abord |
+| `zwilling:eskalation_verantwortung_1204` | serveur + client | T17 / 201320 + 201950 | `zwilling:eskalation_1204` (int5) |
+| `zwilling:schritt_ende_1204` | client | T1-greffe / 201990 | `netz:schritt_ende_1204` (int5, allume A5 + la greffe ; exige `netz:motor_1201`) |
+| `zwilling:kette_fusion_1204` | client seul | T12 | — |
+| `zwilling:rejeu_global_1204` | client seul | G1-bis | `zwilling:rejeu_reglage_1203` et `tagesbericht:netz` (Leitung seule) |
+Ordre (serveur avant client ; chaque clé avec cmp paie avant/après, par M3) : avant toute clé, migrations d'un seul tenant puis edge
+`netz-vorschlaege` redéployée ; 1. `netz:geld_stufe1_1204` (int5) → `netz:paie_schritt_1204` → `netz:stufe3_vorschlag_1204` ;
+2. `netz:verteilung_1204` → `zwilling:verteilung_1204` ; 3. `netz:signal_einmal_1204` ; `netz:signal_kanal_1204` puis le cron ;
+4. `zwilling:funktion_regler_1204` ; `zwilling:schritt_steuerung_1204` ; 5. `fuhrpark:fuehrerschein_d2_1204` ;
+6. `zwilling:eskalation_verantwortung_1204` ; 7. `netz:schritt_ende_1204` (int5) → `zwilling:schritt_ende_1204` ;
+8. `zwilling:kette_fusion_1204`, `zwilling:rejeu_global_1204` (clients seuls, quand leurs prérequis sont AN).
+Non allumables : `netz:kunde_stufe3_1204` (propriétaire + 40 gestes A13) ; `zwilling:signal_regler_1204` (T6a-bis, int7).
+Ordre et conditions repris de « Prêt pour la pose » (A16c) et des fiches ; la liste est complétée par le relevé ci-dessus
+(`zwilling:kette_fusion_1204` et `zwilling:rejeu_global_1204` n'y figuraient pas).

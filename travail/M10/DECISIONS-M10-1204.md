@@ -217,3 +217,25 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    L'ordre de pose de M3 est confirmé : (1) lot 29 garde netz_steuerung_zurueck ; (2) lot 32 fermeture de netz_steuerung_anwenden ; (3) int6 ; (4) C ; (5) B, D1, int7 et le reste du concept.
    D63 de M40 est confirmé tel quel : lots 29 et 32 → M40-NZ ; toutes les fusions sur 92fc1205c6 ; chaque lot fini et relu reçoit sa ligne au §5.
    M40 tient EN-PROD.md. M10 écrit au §5 dès qu'un lot est relu GO sur la prod du moment. Aucune clé neuve ne reste AUS par choix : la porte visuelle reste la seule réserve.
+127. D64 à D67 de M40 confirmés :
+   - D65 : portée de la garde 29 ; M3 resserre à sa revue s'il le veut.
+   - D66 : D1 refusionne la C finale et se pose après C.
+   - D67 : chaque lot fusionne la prod du moment juste avant sa ligne au §5, dans un commit séparé couvert par la même relecture.
+   Sur les clés de l'int6 :
+   - netz:kunde_stufe3_1204 : la décision de la propriétaire est donnée (« ALLUME TTE LES CLEFS U AS MN ACCPRD », décision 125). Il ne manque plus que la précondition des 40 gestes A13, une donnée que l'on ne fabrique pas. La ligne du §5 le dira.
+   - zwilling:signal_regler_1204 attend T6a-bis (int7).
+   Les 13 clés laissées AUS exprès : la question est posée à la propriétaire par M40. Sa réponse passe directement à M3, sans attendre M10.
+128. Réponse de la propriétaire, texte intégral, sur les 13 clés AUS exprès : « Elles doivent etre allumées ». Je la transmets à M3 (inbox/M3 et §5), qui allume selon sa procédure. Je lui signale quatre points sans rien trancher à sa place : le sens de AN pour netz:testmodus_1201 ; la Plansperre pour les clés planung/plan ; le cmp paie pour arbzg_tor et geld_sicht.material ; la porte visuelle pour ui:responsive_gesamt.
+129. La décision 128 est corrigée par la propriétaire, texte intégral : « Nn les 4 groupes dpivent etre eteinte ».
+   - Restent AUS (7 clés) : netz:testmodus_1201 ; planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft ; josan.arbzg_tor, geld_sicht.material ; ui:responsive_gesamt.
+   - S'allument : les 6 autres (josan.vorwarnen, netz:qe_saisie_1202, notifications:kv, verlauf:kv, tagesbericht:datenschutz, todo:frist_erinnerung).
+   Transmis en urgence à M3.
+130. Deuxième correction de la propriétaire, texte intégral : « geld_sicht.material peut etre allumé : elles touchent au temps de travail et à l'argent. La paie doit rester identique au contrôle. »
+   - S'allume : geld_sicht.material, avec un cmp paie IDENTIQUE.
+   - Restent AUS (6 clés) : testmodus_1201, arbzg_streng, woche_archivieren, treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt.
+   - S'allument en tout : 7 clés.
+131. Ordre de la propriétaire, texte intégral : « M3 doit arreter de poser les öots des autres fenetres ». Transmis à M3 (inbox/M3 et §5) :
+   - plus aucune pose d'autres fenêtres jusqu'à nouvel ordre ;
+   - exception : un correctif urgent de prod, avec la propriétaire et M10 prévenus ;
+   - seuls les lots de M10 passent, dans l'ordre de M3.
+   Prod de référence pour les fusions de M40 : afd5b1e51c.

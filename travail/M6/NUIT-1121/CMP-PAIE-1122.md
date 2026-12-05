@@ -1469,3 +1469,25 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - carte INCHANGÉE (nouvelle référence après les allumages : 1369 clés, fcbbca8787dd) ;
   - cmp IDENTIQUE ; 0 erreur.
 - prod = 92fc1205c6
+
+- 2026-12-05T06:54:54Z · M3 · material:bestand_niedrig_server_1204 = an (staging 06:27Z, prod 06:28Z, cmp IDENTIQUE ; destinataire : le porteur de material_logistik, sinon dispo:material). 1er passage du cron 06:47Z : succeeded, 0 cloche (aucun article sous le minimum). Les 21 clés de l'int5 sont à « an » en prod.
+
+## 2026-12-05T07:10:35Z · M3 · ADAC speichern posé en PROD : m9/adac-speichern-1205 @afd5b1e51c (base 92fc1205c6)
+- diagnostic M9 : l'écran enregistre déjà adac, adacNummer et adacBis dans le KV, et le miroir est juste. Le trou était tSpeichern (double écrivain, chemin dualSchreiben), qui n'envoyait aucun champ ADAC. Il envoie maintenant adacSpalten(f).
+- correctif visuel annexe : le type de véhicule choisi (Auto/Bus) est enfin visible (jetons, plus aria-pressed).
+- en prod, en lecture seule : 21 véhicules, dont 3 avec adac=true, et 0 adacBis. Les dates n'ont jamais été saisies, ce n'est pas une perte.
+- bancs : 23/23 en UTC et en Berlin (7 rouges sur la base). 326 fichiers verts en Berlin ; en UTC, seule la garde d'environnement banc-spielen est rouge.
+- captures vues par M3.
+- staging : cmp IDENTIQUE, smoke 0 erreur.
+- prod : deploy 07:05:23Z → 07:06:11Z ; carte INCHANGÉE (1370 clés) ; cmp IDENTIQUE ; 0 erreur.
+- prod = afd5b1e51c
+
+## 2026-12-05T07:51:45Z · M3 · ALLUMAGE de 5 clés éteintes exprès (ordre de la propriétaire dans la fenêtre M3 : « Oui », puis « … ca reste aus » pour les 2 clés KV)
+- Valeurs selon le code : josan.* et geld_sicht.* = « ein » (lecteur josanSchalter / geld_sicht_abgleichen), les autres = « an ».
+- staging 07:47Z puis prod 07:49Z : josan.vorwarnen=ein, netz:qe_saisie_1202=an, tagesbericht:datenschutz=an, todo:frist_erinnerung=an, geld_sicht.material=ein.
+- cmp paie IDENTIQUE en staging (988ef557…) et en prod (f967c8e8…) ; smoke staging 0 erreur.
+- restent « aus » : notifications:kv et verlauf:kv (« aus » = la copie KV est coupée, l'état AVANCÉ ; propriétaire : « ca reste aus ») ; netz:testmodus_1201, planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt (propriétaire : « les 4 groupes doivent être éteints »).
+- netz:qe_saisie_1202 n'autorise qu'UNE écriture : la propriétaire clique une fois « Q-E anlegen » (Abläufe) ; M3 remet ensuite la clé à « aus » (runbook 20261202000100).
+
+- 2026-12-05T07:55:21Z · M3 · tagesbericht:datenschutz = aus en staging ET en prod. Ordre de la propriétaire dans la fenêtre M3 : « Ca tz l eteind ». cmp prod après : après afd5b1e51c : lignes 40 (Baustelle 40, Büro 0) · md5 f967c8e801d148708ddd17603f71d7be VERDICT : IDENTIQUE 
+- 2026-12-05T08:00:15Z netz:qe_saisie_1202 repassée à aus (staging 07:57:18Z, prod 07:58:02Z) : la propriétaire confirme que « Q-E anlegen » a déjà été cliqué. cmp paie IDENTIQUE dans les deux mondes.

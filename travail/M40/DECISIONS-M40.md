@@ -143,3 +143,56 @@ Texte intégral : « Tout doit être en production avec toutes les clés allumé
 2. L'allumage reste l'affaire de M3 (règle des deux comptes, cmp paie avant/après). Aucune fenêtre M40 n'allume de clé.
 3. Exceptions (« sauf celles dont je ne veux pas ») : la propriétaire tranche. La question lui est posée pour les 13 clés laissées AUS exprès par des décisions antérieures (liste de M3, journal CMP-PAIE-1122, 06:16Z).
 4. Paie et argent : niveau 1 au plus, toujours un humain qui décide. Allumer une clé ne change rien à cette règle.
+
+## D65 — 05.12 07:27Z · lot 29 (NZ) : où s'applique la garde de netz_steuerung_zurueck
+Q29 vise un retour « vers une version qui n'est pas celle d'avant la décision ». La réponse 29 de M3 dit : « le reste de la fonction ne change pas ».
+Décision :
+- La garde (raise en allemand, 55000) ne joue que si la décision du 02.12 est en vigueur (netz_echt_alles_tx()).
+- Elle refuse tout retour dont le plan baisse une ligne de classe paie, ou dont un défaut stufen_standard tombe sous le défaut en vigueur.
+- Le retour sur vorher_version (l'interrupteur de la décision en un clic, geste humain de la Leitung prévu par 000520) reste permis.
+- Le banc compte 5 cas. Le cas ③ prouve que l'interrupteur est inchangé.
+- Le rapport l'écrit en clair, et M3 peut resserrer à sa revue renforcée.
+
+## D66 — 05.12 07:27Z · D1 : rouges causés par la fusion de la prod → D1 refusionne la C finale
+Les faits : D1 est un delta de 6 commits sur une C ancienne (base a7d700c21f) ; 31 commits de C n'y sont pas. Les rouges causés (D-C2-3 ④ = 119 ; les 8 empreintes AUS ln-versand = D15) sont déjà réglés dans C.
+Décision :
+1. R17 pousse ses 3 commits locaux comme état intermédiaire, avec des rouges nommés, pas pour la pose.
+2. Après le GO sur la fusion de C, R17 fusionne la tête C finale dans D1.
+3. S'il reste un écart sur des fixtures ou des bancs propres à D1, R17 refait la preuve D15 pour la version D1, en commit séparé.
+4. D1 est posée après C.
+
+## D67 — 05.12 07:27Z · la prod bouge souvent (afd5b1e51c, adac-speichern) : règle de fusion
+- Prod = afd5b1e51c (M3, 07:10Z). Elle contient 92fc1205c6, plus 7 fichiers fuhrpark.
+- Règle : chaque lot fusionne la prod du moment juste avant sa ligne en §5, dans un commit séparé, et la même relecture couvre ce dernier merge. Bancs : zone touchée, lauf4 si un registre rougit (par le générateur), t12, manifeste, build 140, audit+design.
+- int6 : P8 fusionne afd5b1e51c maintenant, et R17 rend un seul verdict sur la tête finale.
+- Lignes en §5 : M10 autorise « M10 (par M40) » s'il tarde (décision 126).
+
+## D68 — 05.12 07:48Z · lot 29 : refus en 22023 plutôt qu'en 55000
+NZ a livré m10/netz-zurueck-garde-1205 @31773f1c32 : migration 20261205100700, clé netz:zurueck_garde_1205.
+Le client (fehlerAus, repository.js) remplace tout 55000 par « Nicht gespeichert — bitte erneut versuchen », alors qu'un 22023 affiche le message du serveur. La réponse 29 demande un « message clair en allemand » et aucun changement visuel. **On accepte donc 22023** : 55000 obligerait à toucher le client.
+R1 : 000520⁻¹, joué après le lot, efface la garde sans bruit (même cas que T0). On n'y touche pas ; c'est signalé à M3 dans la ligne en §5.
+Suite :
+- merge de afd5b1e51c (D67) ;
+- relecture par **RC** (D20), juste après son verdict sur B ;
+- ligne en §5 (M10, ou M10 par M40) ;
+- pose et allumage par M3.
+
+## D69 — 05.12 07:50Z · lot 32 (fermeture de netz_steuerung_anwenden) sans T8 dans la base
+Le catalogue des 21 conditions et la clé zwilling:schritt_steuerung_1204 naissent avec T8 (int6), alors que M3 pose le lot 32 avant l'int6.
+Décision :
+1. Le bloc, ajouté au corps de 003700 sous la clé de T8, ne contrôle que les entrées de schritt_ende neuves ou changées. Retirer une entrée reste permis, une entrée inchangée ne bloque rien. Refus en 22023 avec le texte de T8.
+2. On ne copie pas le catalogue : il est lu dans la fonction de T8 par to_regprocedure. Si elle est absente, le catalogue est vide et tout schritt_ende neuf est refusé (côté fermé). La clé ne s'allume qu'après T8.
+3. Périmètre : netz_steuerung_anwenden seulement ; zurueck et echt_fortsetzen restent hors lot.
+4. Banc dans deux décors (sans T8, avec un catalogue factice), plus AUS à l'octet. Contrôle anticipé : merge-tree contre l'int6 @155f393566, avec les bancs T8 et « aucune fonction existante redéfinie » joués sur le monde fusionné.
+
+## D70 — 05.12 07:58Z · builds de banc : les 4 VITE_SUPABASE_* toujours factices
+Constat de RC : la session expose les 4 variables VITE_SUPABASE_*. Une build qui ne fixe que VITE_SUPABASE_URL reprend donc les vraies valeurs des 3 autres. C'est la cause du rouge v10.oeil de PB, en local, sans rien de commité.
+Règle pour toutes les fenêtres M40 : toute build (dist, SONDES_DIST, build 140) fixe **les 4** VITE_SUPABASE_* à des valeurs factices sur la ligne de commande. `env -u` ne marche pas : le garde banc-ohne-prod refuse la build (constat de R17). Après la build, on vérifie qu'aucune valeur réelle n'est dans dist/ (grep du domaine), sans afficher la valeur. Rien de dist/ n'est jamais commité.
+
+Ajout à D70, 08:01Z : le hook `.claude/hooks/session-start.sh` construit dist/ au démarrage avec les vraies valeurs. Toute fenêtre supprime donc dist/ et le reconstruit en factice avant ses bancs. Correctif du hook proposé à M10 et M3 (inbox/M10/20261205T080100Z-…) ; M40 ne touche pas main.
+
+## D71 — 05.12 08:11Z · lot 32 livré ; relecture par R17 ; int7-bis lancé sur la tête int6 actuelle
+- Lot 32 : m10/netz-anwenden-zu-1205 @78d84ac5f7, base afd5b1e51c. Migration 20261205100800 sous zwilling:schritt_steuerung_1204. Banc 11/11 UTC et Berlin, avec 3 rouges sans le bloc. Contrôle anticipé contre l'int6 : 130/130.
+- Relecture par **R17**, qui ne l'a pas écrit (D20), pendant que l'int6 attend la décision de M10 sur T15 ⑥.
+- Quand le lot 32 sera dans la prod et que l'int6 la fusionnera : **une seule ligne ETAT-CIBLE** pour zwilling:schritt_steuerung_1204 (celle de T8, plus une phrase sur le lot 32), sinon t12 rougit. Ce point est pour P8.
+- NZ fait int7-bis ② ③ maintenant sur l'int6 @155f393566. Un dernier petit merge viendra avec la tête int6 finale.

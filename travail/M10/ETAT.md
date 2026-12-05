@@ -1077,3 +1077,25 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - Prod = **92fc1205c6** (primaire de M9, M3 06:27Z). Verrou LIBRE. **Les 21 clés de l'int5 sont allumées en prod** par M3, avec un cmp paie IDENTIQUE à chaque étape, antrag_art comprise. La donnée ADAC est corrigée par M9.
 - Ordre de pose de M3 : lot 29 (garde zurueck) → lot 32 (fermeture anwenden) → int6 → C → B, D1, int7. Décision 126 : D63 de M40 confirmé.
 - M40-NZ : lots 29 et 32. M40-P8 : fusion de 92fc1205c6 dans int6 et C, puis B. R17 : D1, puis les relectures. RC : relecture finale de B.
+
+## 05.12 07:36Z — point horaire
+- Prod = **afd5b1e51c** (adac-speichern de M9, M3 07:10Z). Verrou LIBRE. Les clés de l'int5 sont allumées ; bestand_niedrig a fait son premier tick (journal de M3).
+- Aucun lot n'est relu GO sur la prod du moment, donc aucune ligne neuve au §5 :
+  - **int6** @155f393566 (base 92fc1205c6, bancs verts UTC = Berlin) : fusion de afd5b1e51c (P8), puis verdict unique de R17.
+  - **lot 29** chez NZ, portée D65.
+  - **C** : fusion en cours (P8).
+  - **B** : bancs finaux de RC.
+  - **D1** : état intermédiaire, refusion de la C finale (D66).
+- Décision 127 : D64 à D67 confirmés. kunde_stufe3 a l'accord de la propriétaire ; il manque seulement les 40 gestes A13.
+
+## 05.12 07:37Z — les 13 clés AUS exprès (heure corrigée par date -u)
+- Propriétaire : « Elles doivent etre allumées ». C'est la décision 128. La demande est transmise à M3 (inbox/M3 et §5), avec quatre points de vigilance.
+
+## 05.12 07:38Z — correction de la propriétaire
+- « Nn les 4 groupes dpivent etre eteinte » → décision 129 : 7 clés restent AUS, 6 s'allument. Transmis en urgence à M3 (inbox/M3 et §5).
+
+## 05.12 07:38Z — 2e correction
+- geld_sicht.material s'allume (cmp IDENTIQUE). Décision 130 : 6 clés restent AUS, 7 s'allument. Transmis à M3.
+
+## 05.12 07:42Z — gel des poses des autres fenêtres
+- Ordre de la propriétaire → décision 131, transmise à M3 et à M40. Prod de référence : afd5b1e51c.
