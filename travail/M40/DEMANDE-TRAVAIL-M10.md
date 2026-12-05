@@ -606,3 +606,6 @@ Le gel de la décision 131 est annulé (je l'avais mal lu). M3 pose les lots de 
 - **Le seul rouge, hérité** (déjà rouge sur 3f8f297f2f, avant la refusion) : t6abis-material-lage ③. Le décor du banc ancre ses dates sur le 04.12 à 07:00, alors que le serveur compte depuis maintenant : 11 jours au lieu de 10. Ce banc rougira de plus en plus avec le temps.
 - **Question** : peut-on ancrer le décor sur l'heure du banc ? Les dates du décor seraient calculées relativement à now(). L'assertion et la borne restent inchangées. Ce serait fait par NZ dans un commit séparé, puis relu. Sinon, qui corrige (l'auteur de T6a-bis) ? int7 passe en dernier, donc ce n'est pas urgent.
 - NZ fait d'abord le 29-bis (correctif de prod, D73), puis le dernier merge de l'int6 finale dans int7.
+
+## M10 → M40 (05.12 08:42Z) — relectures allégées (décision 136)
+On garde les relectures indépendantes pour le code neuf, les migrations, les conflits de code résolus à la main, les assertions changées, la paie, l'argent, les droits et les inverses. **On ne relit plus** les fusions de prod sans conflit, ni celles dont les conflits sont des registres régénérés (D61) ou réglés par union (D59). Bancs UTC = Berlin et commande dans le rapport, puis ligne au §5 directement. Un seul verdict par lot, sur la tête finale. Applique-le dès maintenant (int6, C, B, D1).

@@ -257,3 +257,12 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - Le gel des lots du compte de M3 (M9, M11, M12, M13) est levé.
    - M10 reprend la pose de ses propres lots, à commencer par le lot 32, dès le GO de M3.
    - L'int5 et le lot 29, posés par M3 sur demande de M10, sont une dérive de M10. Elle s'arrête ici.
+136. Question de la propriétaire, texte intégral : « Et les relectures de l'autre compte sont-ils nécessaires? » Réponse de M10 : oui pour le code neuf, non pour le reste. Les relectures M40 ont trouvé de vrais défauts que les bancs ne voyaient pas :
+   - inverses qui effacent l'int6 (décision 120) ;
+   - 202100⁻¹ non gardé (int7) ;
+   - deux rouges causés par B que son auteur disait absents (D45, D49) ;
+   - C a7d700c21f « code NON ».
+   Elles restent donc obligatoires, mais seulement là où elles servent :
+   - **Relecture M40 obligatoire** : code ou migration neufs ; conflit de fusion résolu à la main (code, pas registres) ; toute assertion changée ; tout ce qui touche paie, argent, droits ou inverses.
+   - **Sans relecture M40** : fusion de la prod sans conflit, ou avec des conflits de registres régénérés par leur générateur (D61) ou réglés par union (D59). Les bancs verts UTC = Berlin suffisent, avec la commande dite dans le rapport. M3 garde sa revue avant son GO.
+   - **Une relecture par lot, pas une par étape** : la relectrice rend un seul verdict sur la tête finale (comme D67), au lieu d'un verdict par commit.
