@@ -296,3 +296,14 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   - P8 fusionne train25 9a974c34a3 dans C avec cette règle, puis signale « P8-C-sur-train25-pret ».
   - RC relit le delta de fusion.
   - R17 rebâtit D1 sur cette tête (D1 doit contenir train25 + C résolu).
+
+## 06.12 ~23:10Z (05.12 UTC) — la propriétaire : « Mon oui est pour tout »
+- Elle donne une autorisation durable pour tout déploiement nécessaire : edges Supabase (`functions deploy … --yes`), front, migrations, clés. Sont exclus les refus de la propriétaire :
+  - les clés qui restent AUS ;
+  - KW49 non envoyée ;
+  - Plansperre inchangée ;
+  - netz:kunde_stufe3_1204, qui attend sa décision ;
+  - MA Zwilling étendu, reporté.
+- « Tout ce que tu fais doit aller au serveur. Toutes les migrations doivent aller, sauf celles que j'ai refusées. »
+- Les règles de responsabilité ne changent pas : revue indépendante, bancs UTC puis Berlin, staging avant prod, cmp paie IDENTIQUE, fenêtres %15, preuve 137, jamais de DELETE en prod.
+- Conséquence : la confirmation de la CLI Supabase pour l'edge ln-mail (C) est couverte. M3 déploie avec --yes, staging puis prod, puis err24.
