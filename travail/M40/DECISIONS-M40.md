@@ -187,4 +187,6 @@ Décision :
 
 ## D70 — 05.12 07:58Z · builds de banc : les 4 VITE_SUPABASE_* toujours factices
 Constat de RC : la session expose les 4 variables VITE_SUPABASE_*. Une build qui ne fixe que VITE_SUPABASE_URL reprend donc les vraies valeurs des 3 autres. C'est la cause du rouge v10.oeil de PB, en local, sans rien de commité.
-Règle pour toutes les fenêtres M40 : toute build (dist, SONDES_DIST, build 140) fixe **les 4** VITE_SUPABASE_* à des valeurs factices sur la ligne de commande, ou les vide avec `env -u`. Après la build, on vérifie qu'aucune valeur réelle n'est dans dist/ (grep du domaine), sans afficher la valeur. Rien de dist/ n'est jamais commité.
+Règle pour toutes les fenêtres M40 : toute build (dist, SONDES_DIST, build 140) fixe **les 4** VITE_SUPABASE_* à des valeurs factices sur la ligne de commande. `env -u` ne marche pas : le garde banc-ohne-prod refuse la build (constat de R17). Après la build, on vérifie qu'aucune valeur réelle n'est dans dist/ (grep du domaine), sans afficher la valeur. Rien de dist/ n'est jamais commité.
+
+Ajout à D70, 08:01Z : le hook `.claude/hooks/session-start.sh` construit dist/ au démarrage avec les vraies valeurs. Toute fenêtre supprime donc dist/ et le reconstruit en factice avant ses bancs. Correctif du hook proposé à M10 et M3 (inbox/M10/20261205T080100Z-…) ; M40 ne touche pas main.
