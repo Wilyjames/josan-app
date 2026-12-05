@@ -297,3 +297,8 @@ bancs existants de la prod modifiés : 0 ; `it.fails` inchangés ; auteurs M10-C
 - **16 clés**, toutes AUS (les 15 du §2 + `ln:mail_regeln_1204`, serveur, à allumer après le redéploiement de l'edge, cmp avant / après).
 - À trancher : empreintes AUS reprises sur 36f731e830 (§4) ; D-C2-3 ④ (`it.fails` devenu vert par la prod, §6) ; restent ouverts R3, R4, R8 de la
   relecture, D-C2-4 (pt 57), lettres F/K/L/M, fiche propriétaire 1–17.
+
+## C-bis — décision 119 (M40-R17)
+- Commit **e723c40373** sur `m10/c-integration-1204` (base dc82df61bc), auteur M40-R17 : Chromium C2 D-C2-3 ④ passe de `it.fails` à `it` (390 et 1280). Le commentaire cite la pose de M3 b00df8f9fd (20261204400000 + roles.js, décision 106 ; seule la migration fait passer le cas) et la décision 119. Aucune assertion retirée, rien d'autre de changé.
+- Chromium C2 `offenbach-circuit-1204-browser`, UTC ET Europe/Berlin : **30 verts + 12 expected fail** (les 6 autres défauts C2 × 2 largeurs restent `it.fails`).
+- Relecture du commit avec le delta : M40-RCB.
