@@ -78,8 +78,8 @@ const S = Object.freeze({
   unten: { marginTop: "auto" },
   raster: { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", minWidth: 0, margin: 0, padding: 0, listStyle: "none" },
   kopf: { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "var(--sp-2)", minWidth: 0 },
-  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.25 },
-  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: 700, color: "var(--tinte)", lineHeight: 1.35 },
+  h: { margin: 0, fontSize: "var(--t-kopf)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.25 },   // M9 (05.12) audit : deux graisses par carte (400 / --fw-text), comme les cartes premium (h, satz, zahlWert, leerGross ; r1-r3 : 800/700/900)
+  satz: { margin: 0, fontSize: "var(--fs-md)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.35 },
   text: { margin: 0, fontSize: "var(--fs-sm)", color: "var(--tinte)", lineHeight: 1.45 },
   ic: { fontSize: "1.5rem", lineHeight: 1, flex: "0 0 auto" },
   zeile: { display: "flex", gap: "var(--sp-3)", alignItems: "flex-start", minWidth: 0 },
@@ -89,10 +89,10 @@ const S = Object.freeze({
   // fait 232 px à 320 px — deux bases de 120 px + l'écart n'y tiennent pas), marge intérieure 12 px (r2 : 110 px, retour à la ligne)
   jaNein: { flex: "1 1 100px", minHeight: "52px", fontSize: "var(--fs-md)", whiteSpace: "nowrap", paddingInline: "12px" },
   zahl: { display: "grid", gap: "2px", justifyItems: "start", minWidth: 0 },
-  zahlWert: { fontSize: "var(--t-display)", fontWeight: "var(--fw-zahl)", lineHeight: 1.05, color: "var(--tinte)" },   // r2 (P2.3) (r1 : --t-titel)
+  zahlWert: { fontSize: "var(--t-display)", fontWeight: "var(--fw-text)", lineHeight: 1.05, color: "var(--tinte)" },   // r2 (P2.3) (r1 : --t-titel)
   // r2 (P2.3) : la ligne grise en double reste pour les lecteurs d'écran, cachée à l'œil
   nurVorlesen: { position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 },
-  leerGross: { margin: 0, padding: "var(--sp-5) var(--sp-4)", textAlign: "center", fontSize: "var(--t-titel)", fontWeight: 800, color: "var(--tinte)", lineHeight: 1.2 },   // r2 (P2.5)
+  leerGross: { margin: 0, padding: "var(--sp-5) var(--sp-4)", textAlign: "center", fontSize: "var(--t-titel)", fontWeight: "var(--fw-text)", color: "var(--tinte)", lineHeight: 1.2 },   // r2 (P2.5)
   chip: { background: "var(--flaeche-hoch)", color: "var(--tinte)", border: "1px solid var(--linie)", textTransform: "none", letterSpacing: 0, alignSelf: "start", justifySelf: "start" },
   bereich: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)" },   // M9 (02.12) : chaque section sur sa surface (contraste mesuré quel que soit le fond de la page)
@@ -267,7 +267,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   // r2 (P2.5) : une section vide tient sur UNE ligne
   const leereZeile = (ic, titel, n, text, d) => (
     <div style={{ ...S.bereich, padding: "var(--sp-3) var(--sp-4)" }} data-cockpit={d} data-leer="">
-      <p style={{ ...S.text, fontWeight: 700 }}><span aria-hidden="true">{ic}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{tt(text)}</span></p>
+      <p style={{ ...S.text, fontWeight: "var(--fw-text)" }}><span aria-hidden="true">{ic}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{tt(text)}</span></p>
     </div>);
 
   return (

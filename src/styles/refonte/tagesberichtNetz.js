@@ -1,0 +1,18 @@
+// ============================================================
+//  M9 (05.12.2026) · AUDIT DES ÉCRANS TAGESBERICHT / NETZ allumés par l'intégration 5 (tâche M3 07:55Z). Jetons seulement.
+//  Mesuré dans l'app réelle sous la carte des clés de prod exacte (banc src/__tests__/m9-audit-netz-1205/) :
+//   ① DEUX graisses par carte (400 / --fw-text), comme les cartes premium de l'intégration 5 (Das Netz lernt, Was wäre,
+//      Entlastung, Pause) : dans le Cockpit le primaire perdait 600 contre le 700 de tagesbericht.js et les <b> de « So
+//      entscheidet das Netz » étaient en 800 ; « Meine Ablauf-Schritte » (titre 700, étape et Frist 650).
+//   ② La valeur d'une liste (JosanWahl) va à la ligne au lieu d'être coupée : « So lange wie die F… » (Was wäre),
+//      « 1 · Verkehrsschilder bestell… » (Einstellung testen), à 1280 (règle déjà appliquée au téléphone, refonte/basis.js:100).
+//   ③ Le repère « ≡ » des titres de section (::before, Abläufe et Aufträge) : --tbd-nacht en sombre est le bleu nuit de la
+//      carte (1,2:1, invisible) → --tx-muted sur --flaeche-hoch, comme les autres repères en sombre.
+//  Le contraste du primaire Tagesbericht (.tb-knopf-prim) : primaerKnopf.js ③ ④.
+// ============================================================
+export const REFONTE_TAGESBERICHT_NETZ_CSS = `
+.shell .content [data-anker="tagesbericht.netz.cockpit"] :is(.tb-knopf-prim.tb-knopf-prim,b,strong){font-weight:var(--fw-text)}
+.shell .content [data-anker="tagesbericht.ablauf.meine"][data-anker] :is(h3,.tb-ablauf-titel,.tb-ablauf-stand){font-weight:var(--fw-text)}
+.shell .content [data-anker="tagesbericht.netz.cockpit"] .jw .jw-wert{white-space:normal;overflow-wrap:break-word;text-overflow:clip;overflow:visible}
+[data-theme=dark] .shell .tb-modul[data-design] :is([data-anker="tagesbericht.team.auftraege"],[data-anker="tagesbericht.ablauf"]){--tb3r-sek:var(--tx-muted);--tb3r-sek-fl:var(--flaeche-hoch)}
+`;
