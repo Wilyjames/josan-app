@@ -1,13 +1,13 @@
 # M40 · livré ↔ en prod (tenu par M40, D63)
-Prod = **afd5b1e51c** (M3, 05.12 07:10Z : adac-speichern ; avant : 92fc1205c6 primaire 06:27Z). Pose et allumage : M3 seulement, selon la règle des deux comptes. **Gel (décision 131) : la prod reste afd5b1e51c ; seuls passent les lots de M10/M40, dans l'ordre 29, 32, int6, C, B, D1, int7.**
+Prod = **afd5b1e51c + lot 29 (20261205100700)**, front afd5b1e51c (M3, 05.12 07:10Z : adac-speichern ; avant : 92fc1205c6 primaire 06:27Z). Pose et allumage : M3 seulement, selon la règle des deux comptes. **Gel (décision 131) : la prod reste afd5b1e51c ; seuls passent les lots de M10/M40, dans l'ordre 29, 32, int6, C, B, D1, int7.**
 Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent AUS (testmodus_1201, arbzg_streng, woche_archivieren, treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt) ; 7 s'allument (vorwarnen, qe_saisie_1202, notifications:kv, verlauf:kv, tagesbericht:datenschutz, todo:frist_erinnerung, geld_sicht.material), allumage par M3 en cours.
 
 | Lot | Branche @tête | Statut | Prochaine étape |
 |---|---|---|---|
 | Train 18 et lots antérieurs | — | **EN PROD** (36f731e830) | — |
 | int5 (G2, T0, T2, T4/T5, T9–T13, T1, 201900/201910, porte V5) | m10/a-integration-5-1204 @86bb83e13b | **EN PROD** (08fbe1140e), 21 clés allumées | — |
-| Garde netz_steuerung_zurueck (lot 29) | m10/netz-zurueck-garde-1205 @4291a90c71 (clé netz:zurueck_garde_1205, base afd5b1e51c) | **en pose chez M3** (verrou 08:04Z) ; ligne en §5 écrite par M40 à 08:13Z ; relecture RC à venir | relecture, §5, pose M3 |
-| Fermeture de netz_steuerung_anwenden (lot 32) | m10/netz-anwenden-zu-1205 @78d84ac5f7 (base afd5b1e51c ; clé zwilling:schritt_steuerung_1204, après T8) | livré (NZ) ; relecture R17 | §5, pose M3 |
+| Garde netz_steuerung_zurueck (lot 29) | m10/netz-zurueck-garde-1205 @4291a90c71 (clé netz:zurueck_garde_1205, base afd5b1e51c) | **EN PROD** (M3, verrou libéré à 08:11:58Z ; migration 20261205100700) ; clé à allumer : netz:zurueck_garde_1205 ; relecture RC a posteriori | relecture, §5, pose M3 |
+| Fermeture de netz_steuerung_anwenden (lot 32) | m10/netz-anwenden-zu-1205 @78d84ac5f7 (base afd5b1e51c ; clé zwilling:schritt_steuerung_1204, après T8) | relu **GO** (R17 08:16Z) ; merge du lot 29 (prod du moment) par NZ | ligne en §5, pose M3 |
 | int6 | m10/a-integration-6-1204 @155f393566 (base 92fc1205c6, 15 clés listées) | merge afd5b1e51c fait localement (506f54d137) ; T15 ⑥ attend la décision de M10 (même cas que 119) | relecture R17, §5, pose |
 | C (Offenbach LN-Versand) | m10/c-integration-1204 @e723c40373 (relu GO) | fusion de 92fc1205c6 en cours (P8) | relecture R17, §5, pose |
 | B | m10/b-integration-1204 @4a2d53c4ff (relu **code GO, visuel GO avec remarques**, RC 08:11Z) | fusion de afd5b1e51c (P8) | fusion de 92fc1205c6, relecture, §5, pose |
