@@ -43,7 +43,7 @@ const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
 
 /** Les trois fichiers : chemin, titre de leurs blocs dans les docs, lignes (awk NR) et sha256 de la base d'hier. */
 export const DATEIEN = Object.freeze({
-  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "2fe01e0760af3d20f719574789c11f4883d35e2e835c3fb63186cb6d81cde9ef" },   // int15 #2 (M11, accord M3) : lignes hors patch (App l.637, 4635, 4983, 5524)
+  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "9cb1d056382e2351bae735f7af45fecb665e9eef6b34f5c6cb23e9a68753c97d" },   // int15 #2 (M11, accord M3) : lignes hors patch (App l.637, 4635, 4983, 5524)   // josan-vorwarnen (05.12, GO M3) : l.115, 5218, 5683   // M12 lot 3 D9 (05.12, GO M3) : l.4735
   entete: { pfad: "src/modules/gemeinsam/enteteModell.js", titel: "enteteModell.js · ligne", nr: 58, basisSha256: "e5ffabfcb34829941664d80a08a80ba73dd91c911c238333d445352e6c957c5c" },   // int15 #2 (M11, accord M3) : lignes hors patch ; enteteModell ramené à 58 l.
   gate: { pfad: "src/AuthGate.jsx", titel: "AuthGate.jsx · ligne", nr: 1247, basisSha256: "9ddc93c229dff56030392405f6467e224f0232321396a512826e59b85a934fa3" },
 });
@@ -62,6 +62,7 @@ export const SCHICHTEN = Object.freeze([
   { wer: "G2MSGS", doc: "G2MSGS-APP-PATCH.md", de: "de G2MSGS", feld: "g2msgs", extrait: true },   // vague 4 G2 (30.11) : l.1965 — setMsgs remet la valeur d'avant quand state:msgs est refusé (« Problem melden »)
   { wer: "GESPRAECH2", doc: "GESPRAECH2-APP-PATCH.md", de: "de GESPRAECH2", feld: "gespraech2", extrait: true },   // M9 C24-2 (30.11) : l.403 (import), 13540 (ligne du décideur) — Verschieben/Absagen du Gesprächstermin sous antraege:gespraech_termin_2_1201
   { wer: "MOBILB", doc: "MOBILB-APP-PATCH.md", de: "de MOBILB", feld: "mobilb", extrait: true },   // MOBIL-B (30.11) : iPhone/Android — hôtes (fichiers, icônes du plan), ZahlFeld, aria-label ; aucune ligne de la carte du plan
+  { wer: "MEINZWILLING", doc: "MEINZWILLING-APP-PATCH.md", de: "de MEINZWILLING", feld: "meinzwilling", extrait: true },   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -78,6 +79,7 @@ export const GENANNT = Object.freeze({
   G2MSGS: { app: [1965], entete: [], gate: [] },   // vague 4 G2 (30.11) : après KRANKOFFEN (ligne disjointe)
   GESPRAECH2: { app: [403, 13540], entete: [], gate: [] },   // M9 C24-2 (30.11) : après G2MSGS (lignes disjointes)
   MOBILB: { app: [110, 3154, 15314, 15690, 17001, 17588, 17626, 22062], entete: [], gate: [] },   // MOBIL-B (30.11) : après GESPRAECH2 (lignes disjointes)
+  MEINZWILLING: { app: [719, 6129], entete: [], gate: [] },   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
@@ -188,5 +190,5 @@ export function patchStand() {
   const zustaende = [...new Set(Object.values(dateien).map((x) => x.zustand))];
   if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE, B6BIS, L1PLAN, AUDITA1, F2FLOTTE, KRANKOFFEN, G2MSGS, GESPRAECH2 puis MOBILB) ou pas du tout`);
   const zustand = zustaende.length === 1 && zustaende[0] !== "anders" ? zustaende[0] : "anders";
-  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, L1PLAN: B.L1PLAN, AUDITA1: B.AUDITA1, F2FLOTTE: B.F2FLOTTE, KRANKOFFEN: B.KRANKOFFEN, G2MSGS: B.G2MSGS, GESPRAECH2: B.GESPRAECH2, MOBILB: B.MOBILB, dateien };   // vague 3 F2 : + F2FLOTTE après AUDITA1   // M9 B6bis-2 (30.11) : + B6BIS ; L1 (30.11) : + L1PLAN
+  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, L1PLAN: B.L1PLAN, AUDITA1: B.AUDITA1, F2FLOTTE: B.F2FLOTTE, KRANKOFFEN: B.KRANKOFFEN, G2MSGS: B.G2MSGS, GESPRAECH2: B.GESPRAECH2, MOBILB: B.MOBILB, MEINZWILLING: B.MEINZWILLING, dateien };   // vague 3 F2 : + F2FLOTTE après AUDITA1   // M9 B6bis-2 (30.11) : + B6BIS ; L1 (30.11) : + L1PLAN
 }

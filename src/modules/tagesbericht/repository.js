@@ -347,6 +347,11 @@ export const tagesberichtRepository = Object.freeze({
     if (demoAktiv()) return demo(() => demoAuftrag().lesen(args));
     return aufruf(AUFTRAEGE_NICHT, (supabase) => supabase.rpc("tagesbericht_auftraege_lesen", args));
   },
+  /** Mein digitaler Zwilling (clé zwilling:mein_zwilling_1205) : la part de la personne, filtrée AU SERVEUR. Démo : non lue. */
+  meinZwillingLesen() {
+    if (demoAktiv()) return Promise.resolve({ fehler: "In der Demo nicht verfügbar.", code: null });
+    return aufruf("Mein digitaler Zwilling konnte nicht geladen werden.", (supabase) => supabase.rpc("tagesbericht_mein_zwilling_lesen", {}));
+  },
   /** G1 · « Übernehmen » : la quittance (une seule par Auftrag). → Auftrag */
   auftragUebernehmen({ id } = {}) {
     const args = { p_id: id == null ? null : String(id) };

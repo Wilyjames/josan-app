@@ -3637,6 +3637,23 @@
       "spalte:netz_verteilung_versionen.vorher",
       "spalte:netz_verteilung_versionen.zurueck_auf",
       "tabelle:netz_verteilung_versionen"
+    ],
+    "20261205100700": [
+      "funktion:netz_zurueck_garde_an()",
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)",
+      "koerper:netz_zurueck_garde_an()"
+    ],
+    "20261205101100": [
+      "koerper:netz_steuerung_zurueck(p_version integer, p_grund text, p_simulation uuid)"
+    ],
+    "20261205102200": [
+      "funktion:zwilling_admin_voll_an()",
+      "koerper:tagesbericht_dialog_gf(p_uid uuid)",
+      "koerper:zwilling_admin_voll_an()"
+    ],
+    "20261205112300": [
+      "funktion:tagesbericht_mein_zwilling_lesen()",
+      "koerper:tagesbericht_mein_zwilling_lesen()"
     ]
   },
   "jamais": {

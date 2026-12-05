@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { vorratRuheVorschlaege } from "../../tagesbericht/vorratRuhe.js";   // C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : la même liste)
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -597,18 +597,18 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         aria-expanded={detailOffen} aria-label={(t.titel || "") + " — " + tt("Details")}
         onClick={() => setDetailOffen((o) => !o)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailOffen((o) => !o); } }}>
-        <b className="kf-item-t">{q.ic} {t.titel}</b>
+        <b className="kf-item-t"><TodoIc e={q.ic} />{t.titel}</b>
         <span className="grow" />
         <span className={"kf-chip " + prioInfo(t.prioritaet).farbe}>{tt(prioInfo(t.prioritaet).label)}</span>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
-        {ueber && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+        {ueber && <span className="kf-chip rot"><TodoIc e="⏰" />{tt("überfällig")}</span>}
         <span className="td-karte-caret" aria-hidden="true">{detailOffen ? "▾" : "›"}</span>
       </div>
       <div className="kf-item-z">
-        <span>{q.ic} {tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
-        {t.deadline && <span>📅 {tt("bis")} {tagLbl(t.deadline)}</span>}
+        <span><TodoIc e={q.ic} />{tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
+        {t.deadline && <span><TodoIc e="📅" />{tt("bis")} {tagLbl(t.deadline)}</span>}
         {t.organisationStatus &&
-          <span>🗂 {tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>}
+          <span><TodoIc e="🗂" />{tt("Organisation")}: {tt(t.organisationStatus)}{t.organisationDeadline ? ` (${tagLbl(t.organisationDeadline)})` : ""}</span>}
       </div>
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
 
@@ -629,7 +629,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
       {organisationMoeglich(t) && !t.organisationStatus &&
         <div className="hint" style={{ margin: "6px 0", borderLeft: "3px solid #B45A1B", background: "rgba(180,90,27,.08)" }}>
-          📌 {tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
+          <TodoIc e="📌" />{tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
         </div>}
 
       {/* Réponse à une tâche assignée : proposer une organisation (Deadline) */}
@@ -692,7 +692,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   return (
     <div className="kf-item blau" style={{ marginBottom: 10 }}>
-      <div className="kf-item-h"><b className="kf-item-t">✍️ {tt("Eigene Aufgabe")}</b></div>
+      <div className="kf-item-h"><b className="kf-item-t"><TodoIc e="✍" />{tt("Eigene Aufgabe")}</b></div>
       <div className="fp-form">
         <label className="lbl">{tt("Priorität")}
           <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
@@ -823,12 +823,12 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           <span className="sec-t">
             {bereich === "tag" ? tt("MEIN ARBEITSTAG")
               : bereich === "fristen" ? tt("FRISTEN — MEINE ZUSAGEN")
-                : tt("MEINE AUFGABEN")} — {rolleLabel(drole)}</span>
+                : tt("Meine Aufgaben")} — {rolleLabel(drole)}</span>
           <span className="grow" />
           {bereich === "meine" &&
             <div className="td-seg no-print">
-              <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
-              <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
+              <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}><TodoIc e="📅" />{tt("Kalender")}</button>
+              <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}><TodoIc e="≣" />{tt("Liste")}</button>
             </div>}
           {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm(true)}>＋ {tt("Aufgabe")}</button>}
         </div>
@@ -838,11 +838,11 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
               et s'organisent jusqu'à erledigen la tâche ». */}
           <div className="seg2 wide no-print" style={{ marginBottom: 10 }}>
             <button className={bereich === "meine" ? "on" : ""} onClick={() => setBereich("meine")}>
-              🗒️ {tt("Meine Aufgaben")}{zaehler.meine ? ` (${zaehler.meine})` : ""}</button>
+              <TodoIc e="🗒" />{tt("Meine Aufgaben")}{zaehler.meine ? ` (${zaehler.meine})` : ""}</button>
             <button className={bereich === "tag" ? "on" : ""} onClick={() => { setBereich("tag"); setSelIso(null); }}>
-              ☀ {tt("Mein Arbeitstag")}{zaehler.tag ? ` (${zaehler.tag})` : ""}</button>
+              <TodoIc e="☀" />{tt("Mein Arbeitstag")}{zaehler.tag ? ` (${zaehler.tag})` : ""}</button>
             <button className={bereich === "fristen" ? "on" : ""} onClick={() => { setBereich("fristen"); setSelIso(null); }}>
-              ⏳ {tt("Fristen")}{zaehler.fristen ? ` (${zaehler.fristen})` : ""}</button>
+              <TodoIc e="⏳" />{tt("Fristen")}{zaehler.fristen ? ` (${zaehler.fristen})` : ""}</button>
           </div>
           {bereich === "tag" && (
             <div className="hint" style={{ marginBottom: 8 }}>
@@ -857,7 +857,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           {bereich === "fristen" && (
             <div className="hint" style={{ marginBottom: 8 }}>
               {fristen.zuBeantworten.length
-                ? `📌 ${fristen.zuBeantworten.length} ${tt("warten auf deine Zusage — jemand rechnet damit.")} `
+                ? <><TodoIc e="📌" />{`${fristen.zuBeantworten.length} ${tt("warten auf deine Zusage — jemand rechnet damit.")} `}</>
                 : tt("Keine offene Zusage.") + " "}
               {fristen.laufend.length ? `${fristen.laufend.length} ${tt("laufend")}` : ""}
               {fristen.ueberfaellig.length
@@ -883,7 +883,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {vorschlaege.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
-            <span className="sec-t">{tt("SYSTEM-VORSCHLÄGE")} ({vorschlaege.length})</span></div>
+            <span className="sec-t">{tt("System-Vorschläge")} ({vorschlaege.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Automatisch aus Anomalien erkannt (LN · Belege · Dokumente · Bestätigungen). Übernehmen, um sie im Kalender zu verfolgen.")}</div>
             <div className="kf-liste" style={{ marginTop: 8 }}>
@@ -899,15 +899,15 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
                 const spaet = istUeberfaellig({ ...d, status: "offen" });
                 return (
                 <div key={d.vorschlagKey} className={"kf-item " + prioInfo(d.prioritaet).farbe}>
-                  <div className="kf-item-h"><b className="kf-item-t">🤖 {d.titel}</b>
+                  <div className="kf-item-h"><b className="kf-item-t"><TodoIc e="🤖" />{d.titel}</b>
                     <span className="grow" />
                     <span className={"kf-chip " + prioInfo(d.prioritaet).farbe}>{tt(prioInfo(d.prioritaet).label)}</span>
-                    {spaet && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+                    {spaet && <span className="kf-chip rot"><TodoIc e="⏰" />{tt("überfällig")}</span>}
                     <button className="btn-ghost sm no-print" onClick={() => uebernehmen(d)}>＋ {tt("Übernehmen")}</button>
                   </div>
                   {d.deadline &&
                     <div className="kf-item-z">
-                      <span>📅 {tt("bis")} {tagLbl(d.deadline)}</span>
+                      <span><TodoIc e="📅" />{tt("bis")} {tagLbl(d.deadline)}</span>
                       {/* Une echeance DEVINEE ne doit pas ressembler a une
                           echeance ancree — meme doctrine que `LAGE` (U0.3). */}
                       {d.fristAusEreignis === false &&
@@ -951,7 +951,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         const { heute, mitFrist, ohneFrist, erledigt, abgebrochen } = aufgabenZonen(liste, heuteIso);
         const zone = (n, titel, items, hint) => (
           <section className="sec">
-            <div className="sec-h"><span className="sec-n">{n}</span>
+            <div className="sec-h"><span className="sec-n">{secIkone(n)}</span>
               <span className="sec-t">{titel} ({items.length})</span>
               {gefiltert && <><span className="grow" /><button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button></>}
             </div>
@@ -961,12 +961,12 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             </div>
           </section>
         );
-        if (gefiltert) return zone("•", tt("AUFGABEN AM") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
+        if (gefiltert) return zone("•", tt("Aufgaben am") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
         return (<>
-          {zone("☀️", tt("HEUTE ZU ERLEDIGEN (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
-          {zone("⏳", tt("MIT FRIST — BIS ZUM ERLEDIGEN"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
-          {zone("•", tt("OHNE FRIST / SONSTIGE"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
-          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("STORNIERT / VERWORFEN"), abgebrochen, "")}
+          {zone("☀️", tt("Heute zu erledigen (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
+          {zone("⏳", tt("Mit Frist — bis zum Erledigen"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
+          {zone("•", tt("Ohne Frist / sonstige"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
+          {erledigt.length > 0 && zone("✓", tt("Erledigt"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("Storniert / verworfen"), abgebrochen, "")}
         </>);
       })()}
     </div>

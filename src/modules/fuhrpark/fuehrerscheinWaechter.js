@@ -9,7 +9,7 @@
 //  reste une seule relance, critique.
 // ============================================================
 import { TUEV_STUFEN } from "./logic.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { fsDatum } from "./glockeLot2.js";   // M12 lot 2 · D3 : JJ.MM.AAAA sous fuhrpark:glocke_lot2_1205 (AUS : la date brute d'hier)
 import { seuilsVon, labelNach, prioNach, text60Nach, FS_SIGNAL } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis : les seuils réglés (clé zwilling:signal_regler_1204 AN ; AUS : hier)
 
 export const FS_PRAEFIX = "fz-fs:";
@@ -35,7 +35,7 @@ export function fuehrerscheinMeldungen(fuehrerscheine, namen = {}, now = new Dat
     const st = fuehrerscheinStufe(fs, now);
     if (!st) continue;
     const key = `${FS_PRAEFIX}${maId}:${fs.gueltigBis}:${st.abgelaufen ? "abgelaufen" : st.stufe}`;
-    const wann = st.abgelaufen ? `ist ABGELAUFEN (${fs.gueltigBis})` : `läuft ${(st.stufe === 60 && text60Nach(FS_SIGNAL)) || STUFE_TEXT[st.stufe]} ab (${fs.gueltigBis})`;   // lot T6a-bis (décision M10 62) : le texte du palier 1 suit le 1er seuil réglé (hier : STUFE_TEXT)
+    const wann = st.abgelaufen ? `ist ABGELAUFEN (${fsDatum(fs.gueltigBis)})` : `läuft ${(st.stufe === 60 && text60Nach(FS_SIGNAL)) || STUFE_TEXT[st.stufe]} ab (${fsDatum(fs.gueltigBis)})`;   // lot T6a-bis (décision M10 62) : le texte du palier 1 suit le 1er seuil réglé (hier : STUFE_TEXT) ; M9 int7 : + D3 du lot 2 de M12 (prod), fsDatum sous fuhrpark:glocke_lot2_1205
     const prioritaet = (!st.abgelaufen && st.tage > 0 && prioNach(FS_SIGNAL, st.stufe)) || (st.abgelaufen || st.stufe <= 7 ? "kritisch" : st.stufe <= 30 ? "hoch" : "normal");   // lot T6a-bis : priorité réglée (J et abgelaufen restent kritisch) (hier : la seule ligne de droite)
     const titel = st.abgelaufen ? "Führerschein ist ABGELAUFEN" : "Führerschein läuft ab";
     const name = namen[maId] || "Mitarbeiter";

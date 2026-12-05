@@ -101,6 +101,12 @@ describe("① les RPC du contrat", () => {
     expect(genannt.filter((n) => A3.includes(n))).toEqual(A3);
     for (const n of A3) expect(migA3, n).toContain(`create or replace function public.${n}(`);
     genannt.splice(0, genannt.length, ...genannt.filter((n) => !A3.includes(n)));
+    // Mein digitaler Zwilling (20261205112300, M40-R17 05.12) : sa RPC, jugée à part
+    const MZ = ["tagesbericht_mein_zwilling_lesen"];
+    const migMZ = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261205112300_tagesbericht_mein_zwilling.sql"), "utf8");
+    expect(genannt.filter((n) => MZ.includes(n))).toEqual(MZ);
+    for (const n of MZ) expect(migMZ, n).toContain(`create or replace function public.${n}(`);
+    genannt.splice(0, genannt.length, ...genannt.filter((n) => !MZ.includes(n)));
     // G1 (Auftrag, 20261125260000) : ses cinq RPC
     const G1 = ["tagesbericht_auftraege_lesen", "tagesbericht_auftrag_abteilung_setzen", "tagesbericht_auftrag_anlegen", "tagesbericht_auftrag_auskunft",
       "tagesbericht_auftrag_uebernehmen"];
