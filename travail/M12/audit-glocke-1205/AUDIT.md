@@ -47,3 +47,12 @@ Méthode :
 ## Captures
 
 Dossier `captures/` (24 fichiers, carte md5 02ad8a47d76c) : `vorher-{fzliste,fzwartung,fzadac,fz-form,adac-form,glocke}-{390,1280}-{light,dark}.png`. État de prod, puisque les corrections C1/C2 ne changent aucun écran.
+
+## D6-M11 · LN-Modus verrouillé (relance M3 08:46Z) — CORRIGÉ
+| Défaut | Fichier | Correctif |
+|---|---|---|
+| Le choix « LN-Modus » verrouillé (sans sonder.vollzugriff, ex. lnb) restait blanc à l'encre pleine, identique au champ ouvert (mesuré : fond 255,255,255 / bord solid en clair ; 22,28,38 en sombre) | src/modules/projekte/projektDetailStil.js (règle sous .pj-check) ; rendu par ProjektLnModus.jsx via JosanWahl (div.jw > button.jw-knopf:disabled) | Aspect lecture seule de M11 : fond --grund, encre --tx-muted, bord en tirets, curseur not-allowed. Portée : `.shell .rf-qm-projekte .pj-ln-form .pj-ln-feld>.jw>.jw-knopf:disabled` seulement |
+
+Banc `src/__tests__/m12-audit-glocke-1205/ln-modus-gesperrt-browser.test.js` : 4 cas lnb (clair/sombre × 390/1280 : fond = grund, ≠ carte, tirets, not-allowed, contraste ≥ 4,5, ≥ 44 px, 0 débordement, autres choix de l'écran solid) rouges avant, verts après ; contre-épreuve master (clair/sombre) verte avant et après.
+Captures `captures/ln-modus/{vorher,nachher}-{lnb,master}-{light,dark}-{390,1280}.png`, carte EXACTE de prod (1370 clés, md5 02ad8a47d76c). Master : identique avant/après.
+Hors portée, signalé : le champ « LN-Buchstabe » (input.inp disabled, seulement en mode Büro) n'est pas couvert ; les champs SOLL de lnb relèvent de la règle de M11 (m11/audit-projekte-1205).
