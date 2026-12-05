@@ -64,6 +64,11 @@ const fristenAn = () => { try { return tagesberichtFristenAn() === true; } catch
 // D1 (audit TB.2 n° 1) : la tuile « Ungedeckte Funktionen » au Cockpit, SEULEMENT sous tagesbericht:ungedeckt (+ vertretung, design).
 //  L'une et l'autre AUS : les expressions d'hier, mot pour mot (même emplacement d'enfant, mêmes octets, mêmes useId).
 import { tagesberichtSignaleAn, tagesberichtUngedecktKachelAn } from "../schalter.js";
+// HOTFIX 05.12 « Digitaler Zwilling » (clé ui:ressort_zwilling_1205) : le nom du ressort, sa phrase, l'ordre et les libellés
+//  de ses onglets. Keys, segments d'URL, conditions des onglets et droits ne changent pas. AUS : les listes REÇUES, les mêmes
+//  objets, et les chaînes d'hier.
+import { ressortZwillingAn, ZWILLING_TITEL, ZWILLING_SATZ } from "../schalter.js";
+const zwillingAn = () => { try { return ressortZwillingAn() === true; } catch { return false; } };
 import { SignaleKachel, SignaleReferenz } from "./Signale.jsx";
 import UngedecktKachel from "./UngedecktKachel.jsx";
 const signaleAn = () => { try { return tagesberichtSignaleAn() === true; } catch { return false; } };
@@ -239,6 +244,29 @@ function nachDesign(liste) {
   }
   return DESIGN_LISTEN.get(sig);
 }
+/** Hotfix 05.12 : une seule rangée, dans l'ordre de la propriétaire ; un onglet absent (sa clé éteinte) ne prend pas de place. */
+const ZWILLING_REIHE = Object.freeze(["cockpit", "kalender", "lesen", "stand", "ablauf", "auftraege", "vertretung", "ziele", "vorschlaege", "stamm"]);
+/** Les libellés neufs (onglet et titre du Bereich) ; les autres gardent leur nom. */
+const ZWILLING_NAMEN = Object.freeze({ cockpit: "Übersicht", lesen: "Berichte", stand: "Offene Berichte", vorschlaege: "Lernen", stamm: "Einstellungen" });
+/** Les sous-titres ajustés au nom neuf (les autres restent ceux d'hier). */
+const ZWILLING_UNTER = Object.freeze({ stamm: "Funktionen, Aufgaben und Zuordnungen." });
+const ZWILLING_LISTEN = new Map();
+function nachZwilling(liste) {
+  if (!zwillingAn()) return liste;
+  const sig = liste.map((x) => (x.key ? `r:${x.key}:${x.label}` : `b:${x.id}:${x.titel}:${x.unter}`)).join("|");
+  if (!ZWILLING_LISTEN.has(sig)) {
+    const rang = (x) => { const i = ZWILLING_REIHE.indexOf(x.key || x.id); return i < 0 ? ZWILLING_REIHE.length : i; };
+    const neu = [...liste].sort((a, b) => rang(a) - rang(b)).map((x) => {
+      const k = x.key || x.id;
+      const name = ZWILLING_NAMEN[k];
+      if (x.key) return name ? Object.freeze({ ...x, label: name }) : x;
+      const unter = ZWILLING_UNTER[k];
+      return name || unter ? Object.freeze({ ...x, ...(name ? { titel: name } : {}), ...(unter ? { unter } : {}) }) : x;
+    });
+    ZWILLING_LISTEN.set(sig, Object.freeze(neu));
+  }
+  return ZWILLING_LISTEN.get(sig);
+}
 // R2 du k97p (C1-d) : `vorratWelt` (le menueWelt de la coque) et `drole`, lus SEULEMENT par la tuile sous tagesbericht:signale
 //  (docs/tagesbericht/SIGNALE-APP-PATCH.md) ; clé AUS : jamais lus.
 export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpit", vorratWelt = null, drole = "" } = {}) {
@@ -261,8 +289,8 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     : mitVertretung ? [...(mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), VERTRETUNG_BEREICH]
     : mitZiele ? (mitStand ? TB_BEREICHE_MIT_STAND_ZIELE : TB_BEREICHE_MIT_ZIELE)
     : mitAuftrag(mitLernen ? (mitStand ? TB_BEREICHE_MIT_STAND_LERNEN : TB_BEREICHE_MIT_LERNEN) : (mitStand ? TB_BEREICHE_MIT_STAND : TB_BEREICHE), auftraegeAn);
-  const reiterListe = nachDesign(mitAblauf(reiterListe0, ABLAUF_REITER));   // G2 : clé AUS, la même liste ; allumée, « Abläufe » en dernier
-  const bereiche = nachDesign(mitAblauf(bereiche0, ABLAUF_BEREICH));   // Design TB.2 n° 4 : AUS = la même liste
+  const reiterListe = nachZwilling(nachDesign(mitAblauf(reiterListe0, ABLAUF_REITER)));   // G2 : clé AUS, la même liste ; allumée, « Abläufe » en dernier
+  const bereiche = nachZwilling(nachDesign(mitAblauf(bereiche0, ABLAUF_BEREICH)));   // Design TB.2 n° 4 : AUS = la même liste
   const [gewaehlt, setReiter] = useState(start);
   // un onglet hors liste (clé éteinte entre-temps, `start` inconnu) retombe sur le Cockpit
   const reiter = reiterListe.some((r) => r.key === gewaehlt) ? gewaehlt : "cockpit";
@@ -359,7 +387,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   let bandAn;
   try { bandAn = enteteVueAn(TB_TEAM_VIEW) === true; } catch { bandAn = false; }
   useModulBandMelden(TB_TEAM_VIEW, { bereiche: mitNurLesen(bereiche, nurLesenDa), aktiv: reiter, onWahl: waehlen,
-    zentrale: { id: "tagesbericht", linie: "doc", titel: "Tagesberichte · Team", satz: designAn() ? TEAM_SATZ : LEITSATZ } });
+    zentrale: { id: "tagesbericht", linie: "doc", titel: zwillingAn() ? ZWILLING_TITEL : "Tagesberichte · Team", satz: zwillingAn() ? ZWILLING_SATZ : designAn() ? TEAM_SATZ : LEITSATZ } });
 
   // TB.2 (banc visuel) : dans Lesen, une personne ouverte apporte SA période et SON en-tête
   // (MeinTagesbericht nurLesen) — la barre de période et la ligne de titre de l'écran se taisent,
@@ -370,7 +398,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
     <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined} {...(designAn() ? schrift.attribute : {})}>
       {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
-          <strong>{tt("Tagesberichte · Team")}</strong>{designAn() ? null : <> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
+          <strong>{tt(zwillingAn() ? ZWILLING_TITEL : "Tagesberichte · Team")}</strong>{designAn() ? null : <> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
         </p>
       )}
 
