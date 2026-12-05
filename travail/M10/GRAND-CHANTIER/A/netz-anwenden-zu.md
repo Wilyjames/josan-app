@@ -64,3 +64,6 @@ Les décors ① et ② mettent de côté la fonction de T8 si elle existe (renom
 1. **Après la pose de T8 (int6)** et le GO de M3 : `read_from["zwilling:schritt_steuerung_1204"] = "an"` — c'est aussi la clé de T8 :
    l'allumer ouvre T8 ET ferme la voie directe, d'un même geste. Avant T8, la laisser AUS (allumée seule, elle refuserait toute condition de fin neuve).
 Aucune donnée manquante.
+
+## Build : contrôle D70
+Les builds de ce lot fixaient **les 4** variables de la session (`VITE_SUPABASE_URL_PRODUKTION`, `_KEY_PRODUKTION`, `_URL_STAGING`, `_KEY_STAGING`) à des valeurs factices (`http://127.0.0.1:9`, `sb_publishable_banc_ohne_prod`), et retiraient `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY` (`env -u`). Vérifié après coup, sans afficher les valeurs : **0 fichier de dist/ ne contient un domaine réel ni une clé réelle** ; `distPruefen` rend 0. Rien de dist/ n'est commité. Pas de build à refaire.
