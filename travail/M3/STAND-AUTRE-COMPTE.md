@@ -94,3 +94,10 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Prod = f7dcc0fc8d, carte 1394 fcea26bebd15. **Toute branche prête doit CONTENIR f7dcc0fc8d.**
 - 12 clés AN, dont zwilling:schritt_steuerung_1204. fuhrpark:fuehrerschein_d2_1204 attend le redéploiement de l'edge netz-vorschlaege (confirmation demandée à la propriétaire).
 - Suivant : train25b (M13 relit les fusions), puis C sur train25 (P8 → RC) à refondre sur f7dcc0fc8d, puis D1, puis int7.
+
+### 23:00Z — contrôle horaire
+- Prod f7dcc0fc8d. Edge netz-vorschlaege v12 et fuhrpark:fuehrerschein_d2_1204 AN (oui de la propriétaire, 22:28Z). Carte 1395 6a96d169f704. Verrou LIBRE.
+- train25b 9d27783c78 : bancs M3 verts ; M11 balaie 1231 fichiers.
+- C : GO RC sur 78df0b5901 ; P8 fusionne f7dcc0fc8d.
+- int7 c0583f3a38 : **GO K1** (7 migrations, une seule fonction redéfinie). Ordre retenu : train25b, puis int7 (fusion du train25b par M3, relecture de la fusion), puis C, puis D1.
+- Edge ln-mail (C) : confirmation de la propriétaire demandée.

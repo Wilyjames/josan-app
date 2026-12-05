@@ -86,3 +86,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 21:40Z — int6 POSÉE : 17 migrations, front f7dcc0fc8d, 12 clés AN dont schritt_steuerung (catalogue vérifié en prod), cmp IDENTIQUE à chaque étape. L'edge netz-vorschlaege attend la confirmation de la propriétaire.
 - 05.12 22:00Z — contrôle horaire : prod f7dcc0fc8d ; train25b vert chez M3 (76 fichiers UTC+Berlin), relecture M11 en cours ; C GO RC (78df0b5901), fusion de f7dcc0fc8d chez P8 ; int7 c0583f3a38 chez K1 ; edge netz-vorschlaege en attente de la propriétaire. Worktrees t24 et t25 retirés.
 - 05.12 22:28Z — oui de la propriétaire : edge netz-vorschlaege redéployée (v12, staging puis prod), fuhrpark:fuehrerschein_d2_1204 AN, cmp IDENTIQUE, carte 1395 6a96d169f704.
+- 05.12 23:00Z — contrôle horaire : int7 GO K1 ; train25b attend M11 ; C attend la fusion de P8 ; disque 49 %.
