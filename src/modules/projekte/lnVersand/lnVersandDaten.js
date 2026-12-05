@@ -66,7 +66,11 @@ export async function einstellungenSpeichern(projektKey, felder) {
   const geaendert = await aendern();
   if (Array.isArray(geaendert) && geaendert.length) return geaendert;
   const neu = await s.from("ln_mail_einstellungen").insert({ projekt_key: projektKey, ...felder }).select("projekt_key");
-  if (neu.error && neu.error.code === "23505") return aendern();
+  if (neu.error && neu.error.code === "23505") {   // revue train 18 (M3, 05.12) : la 2e mise à jour peut ne toucher AUCUNE ligne (effacée ou cachée entre-temps) — jamais « Gespeichert. » sur rien
+    const nochmal = await aendern();
+    if (Array.isArray(nochmal) && nochmal.length) return nochmal;
+    throw Object.assign(new Error("ln_mail_einstellungen : keine Zeile gespeichert (" + projektKey + ")"), { code: "keine_zeile" });
+  }
   return pruefen(neu);
 }
 /** La fonction de bord. Rend toujours un objet { ok, grund?, meldung?, … } (jamais une exception réseau). */
