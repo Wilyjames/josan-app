@@ -28,11 +28,12 @@ import { steuerungFehler } from "../netzSteuerung.js";
 import { messungSicht, MESSUNG_TEXT } from "../netzMessung.js";   // M9 (03.12) zwilling-messung (clé AUS : jamais appelé)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // M9 (03.12) zwilling-was-waere : la liste de la maison (Wortlaut 459)
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : l'icône au trait de « Durchspielen » (T9 AN seulement)
+import { netzLinienAn, netzIc, ohneEmoji } from "../netzLinien.jsx";   // M9 (05.12) lot E : les emoji → icônes au trait sous netz:audit_bild_1205 (AUS : l'octet d'hier)
 import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAERE_TEXT as WW, WAS_WAERE_LISTE, WAS_WAERE_MAX_TAGE, WAS_WAERE_MAX_MEHR } from "../wasWaere.js";   // M9 (03.12) zwilling-was-waere (clé AUS : jamais appelé)
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
-import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
+import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, STUFEN_KLAR, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
 import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragtAn } from "../pauseFragt.js";   // M10-A10 (04.12) T11 : la vraie pause « fragt vorher » (clé netz:pause_fragt_1204 AUS : jamais monté)
 
@@ -69,7 +70,7 @@ function wasLesen() { try { return window.localStorage.getItem(WAS_SPEICHER); } 
 function wasSchreiben(w) { try { window.localStorage.setItem(WAS_SPEICHER, w); } catch { /* sans stockage : rien */ } }
 
 const FARBE = Object.freeze({ ok: "var(--st-ok)", warn: "var(--st-warn)", neutral: "var(--st-neutral)" });
-const S = Object.freeze({
+const S_BASIS = Object.freeze({
   wurzel: { display: "grid", gap: "var(--sp-4)", minWidth: 0 },
   karte: { display: "grid", gap: "var(--sp-3)", minWidth: 0, padding: "var(--sp-4)", background: "var(--flaeche)", color: "var(--tinte)",
     border: "1px solid var(--linie)", borderRadius: "var(--r2)", boxShadow: "var(--sh-1)", overflowWrap: "anywhere" },
@@ -101,7 +102,14 @@ const S = Object.freeze({
   balken: { height: "10px", borderRadius: "999px", background: "var(--linie-stark)", overflow: "hidden" },
   balkenVoll: { height: "100%", background: "var(--akzent-tx)" },
 });
-const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1]; return <span className="kf-chip" style={S.chip}>{s.ic} {tt(s.text)}</span>; };
+// M9 (05.12) audit Netz, défaut 4 — DEUX graisses par carte (400 / --fw-text), comme les cartes premium de l'intégration 5
+// (r1-r3 : h 800, satz 700, zahlWert --fw-zahl, leerGross 800, leereZeile 700). Style EN LIGNE, donc dans le DOM : posé sous la clé
+// du lot visuel (netzLinien.jsx, netz:audit_bild_1205) ; AUS : S_BASIS, les graisses d'hier, le DOM de la base À L'OCTET (les
+// empreintes md5 des bancs AUS restent ; une feuille CSS ne bat un style en ligne qu'avec !important, sous plafond exact).
+const S_AUDIT = Object.freeze({ ...S_BASIS, h: { ...S_BASIS.h, fontWeight: "var(--fw-text)" }, satz: { ...S_BASIS.satz, fontWeight: "var(--fw-text)" },
+  zahlWert: { ...S_BASIS.zahlWert, fontWeight: "var(--fw-text)" }, leerGross: { ...S_BASIS.leerGross, fontWeight: "var(--fw-text)" } });
+const stil = () => (netzLinienAn() ? S_AUDIT : S_BASIS);
+const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1]; return <span className="kf-chip" style={S_BASIS.chip}>{netzIc(s.ic, netzLinienAn())} {tt(s.text)}</span>; };
 
 /** @param {{ modelle?, funktionen?, laufend?, laufendFehler?, ich?, gesten?, onNeuLaden?, onExperten?, onHinweisWeg?, expertenOffen?,
  *   an?: { netz?, leitung?, steuerung?, echt?, einstufung? }, netzRepo?, leitungRepo?, steuerungRepo?, einstufungRepo?, start?, jetzt? }} props
@@ -109,6 +117,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
 export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
   steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null } = {}) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const basis = useId();
   const [daten, setDaten] = useState(() => (start && typeof start === "object" ? start : null));
   const [fehler, setFehler] = useState([]);
@@ -254,20 +263,21 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const laufendAn = status === "auto" || status === "fragt";
   const warten = sicht.warten.filter((k) => !weg.has(k.key));   // r2 (B2) : la carte traitée disparaît tout de suite
   const fortsetzenAn = an.fortsetzen === true;
+  const li = netzLinienAn();   // M9 (05.12) lot E
   const neuText = an.steuerung === true && an.einstufung === true && daten && daten.einstufung ? neueText(daten.einstufung.anzahl_offen) : "";
   const zahl = (wert, text) => (
     <div style={S.zahl}><span style={S.zahlWert}>{laedt ? "…" : wert}</span><span style={{ ...S.text, fontWeight: 600 }}>{tt(text)}</span></div>);
   const steuerKnopf = (k, onClick, { prim = false, gesperrt = false, daten: d, grund = "" } = {}) => (
     <div style={{ display: "grid", gap: "var(--sp-1)", alignContent: "start", minWidth: 0 }}>
       <button type="button" className={prim ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} disabled={laeuft || gesperrt} title={knopfGrundAn() && gesperrt ? tt(grund || "Gerade nicht möglich") : undefined}
-        data-cockpit-steuer={d} onClick={onClick}>{k.ic} {tt(k.text)}</button>
+        data-cockpit-steuer={d} onClick={onClick}>{netzIc(k.ic, li)} {tt(k.text)}</button>
       <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.unter)}</p>
       {gesperrt && grund ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-gesperrt={d}>{tt(grund)}</p> : null}{/* r2 (L3) : la raison d'un bouton gris */}
     </div>);
   // r2 (P2.5) : une section vide tient sur UNE ligne
   const leereZeile = (ic, titel, n, text, d) => (
     <div style={{ ...S.bereich, padding: "var(--sp-3) var(--sp-4)" }} data-cockpit={d} data-leer="">
-      <p style={{ ...S.text, fontWeight: 700 }}><span aria-hidden="true">{ic}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{tt(text)}</span></p>
+      <p style={{ ...S.text, fontWeight: li ? "var(--fw-text)" : 700 }}><span aria-hidden="true">{netzIc(ic, li)}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{li ? ohneEmoji(tt(text)) : tt(text)}</span></p>
     </div>);
 
   return (
@@ -275,18 +285,18 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {/* « Was ist das hier? » */}
       <div style={S.karte} data-cockpit="was">
         <div style={S.kopf}>
-          <h3 style={S.h}>💡 {tt(T.was_titel)}</h3>
+          <h3 style={S.h}>{netzIc("💡 ", li)}{tt(T.was_titel)}</h3>
           <button type="button" className="tb-knopf" aria-expanded={wasOffen} aria-controls={`${basis}-was`} data-cockpit-geste="was"
             onClick={wasUmschalten}>{tt(wasOffen ? "Zuklappen" : "Aufklappen")}</button>
         </div>
         {wasOffen ? <p id={`${basis}-was`} style={S.text} data-cockpit-was-text="">{tt(wasText(status))}</p> : null}
-        <button type="button" className="tb-hinweis" data-cockpit-geste="wie" onClick={() => setWie(true)}>❓ {tt(T.wie_link)}</button>
+        <button type="button" className="tb-hinweis" data-cockpit-geste="wie" onClick={() => setWie(true)}>{netzIc("❓ ", li)}{tt(T.wie_link)}</button>
       </div>
 
       {/* La bannière : une phrase, une couleur */}
       <div style={{ ...S.karte, borderInlineStart: `8px solid ${FARBE[sicht.farbe] || FARBE.neutral}` }} data-cockpit="status" data-status={status} role="status">
         <div style={S.zeile}>
-          <span aria-hidden="true" style={S.ic}>{sicht.ic}</span>
+          <span aria-hidden="true" style={li ? { ...S.ic, color: FARBE[sicht.farbe] || FARBE.neutral } : S.ic}>{netzIc(sicht.ic, li, { solo: true })}</span>
           <p style={{ ...S.satz, fontSize: "var(--t-kopf)" }} data-cockpit-satz="">{laedt && !start ? tt(T.laedt) : tt(sicht.satz)}</p>
         </div>
         <div style={{ display: "grid", gap: "var(--sp-2)", gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))", minWidth: 0 }} data-cockpit="zahlen" aria-hidden="true">
@@ -305,27 +315,27 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {/* Wartet auf dich */}
       {!laedt && !warten.length ? (
         <div style={S.bereich} data-cockpit="warten">
-          <p style={S.leerGross} data-cockpit-leer="">{tt(T.leer)}</p>
+          <p style={S.leerGross} data-cockpit-leer="">{li ? ohneEmoji(tt(T.leer)) : tt(T.leer)}</p>
         </div>
       ) : (
         <div style={S.bereich} data-cockpit="warten">
-          <h3 style={S.h}>🙋 {tt(T.warten_titel)} {laedt ? "" : `(${warten.length})`}</h3>
+          <h3 style={S.h}>{netzIc("🙋 ", li)}{tt(T.warten_titel)} {laedt ? "" : `(${warten.length})`}</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.warten_was)}</p>
           {warten.length ? (
             <ul style={S.raster}>
               {warten.map((k) => { const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
                 <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
-                  <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{k.ic}</span><p style={S.satz}>{k.satz}</p></div>
+                  <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(k.ic, li, { solo: true })}</span><p style={S.satz}>{k.satz}</p></div>
                   {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
                   {stufeChip(k.stufe)}
-                  <p style={S.text}>✅ {tt(k.jaFolge)}<br />✋ {tt(k.neinFolge)}</p>
+                  <p style={S.text}>{netzIc("✅ ", li)}{tt(k.jaFolge)}<br />{netzIc("✋ ", li)}{tt(k.neinFolge)}</p>
                   {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
                   {nach ? <p className="tb-hinweis" style={{ ...S.text, fontWeight: 700 }} data-cockpit-nachtragen="">{tt(NACHTRAGEN_TEXT)}</p> : null}
                   <div style={{ ...S.knoepfe, ...S.unten }}>
                     <button type="button" className="tb-knopf-prim" style={nach ? { ...S.jaNein, whiteSpace: "normal", hyphens: "none" } : S.jaNein} disabled={laeuft || k.jaGesperrt} title={knopfGrundAn() && k.jaGesperrt ? tt(k.gesperrtText || "Gerade nicht möglich") : undefined} data-cockpit-geste="ja"
-                      onClick={() => ja(k)}>✅ {tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
+                      onClick={() => ja(k)}>{netzIc("✅ ", li)}{tt(nach ? NACHTRAGEN_KNOPF : T.ja)}</button>
                     <button type="button" className="tb-knopf" style={S.jaNein} disabled={laeuft || nach} title={knopfGrundAn() && nach ? tt("Schon gestartet — hier nur die Entscheidung nachtragen") : undefined} data-cockpit-geste="nein"
-                      onClick={() => nein(k)}>✋ {tt(T.nein)}</button>
+                      onClick={() => nein(k)}>{netzIc("✋ ", li)}{tt(T.nein)}</button>
                   </div>
                 </li>
               ); })}
@@ -337,9 +347,9 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {/* Läuft gerade */}
       {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, 0, T.laufen_leer, "laufen") : (
         <div style={S.bereich} data-cockpit="laufen">
-          <h3 style={S.h}>🔄 {tt(T.laufen_titel)} ({sicht.laufen.length + (sicht.netzLaeuft || 0)})</h3>
+          <h3 style={S.h}>{netzIc("🔄 ", li)}{tt(T.laufen_titel)} ({sicht.laufen.length + (sicht.netzLaeuft || 0)})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>
-          {sicht.netzLaeuft ? <p style={S.text} data-cockpit-netz-laeuft="">🤖 {tt("Das Netz verfolgt gerade selbst")} <b>{sicht.netzLaeuft}</b> {tt(sicht.netzLaeuft === 1 ? "Schritt" : "Schritte")} — {tt("es erinnert die zuständige Stelle und meldet sich, wenn etwas hängt.")}</p> : null}{/* M9 (02.12) netz-vorschlaege-folgen (clé AUS : rien) */}
+          {sicht.netzLaeuft ? <p style={S.text} data-cockpit-netz-laeuft="">{netzIc("🤖 ", li)}{tt("Das Netz verfolgt gerade selbst")} <b>{sicht.netzLaeuft}</b> {tt(sicht.netzLaeuft === 1 ? "Schritt" : "Schritte")} — {tt("es erinnert die zuständige Stelle und meldet sich, wenn etwas hängt.")}</p> : null}{/* M9 (02.12) netz-vorschlaege-folgen (clé AUS : rien) */}
           {sicht.laufen.length ? <ul style={S.raster}>
             {sicht.laufen.map((l) => (
               <li key={l.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="laufen">
@@ -352,7 +362,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
                 </div>
                 <div style={S.knoepfe}>
                   <button type="button" className="tb-knopf" style={{ minHeight: "var(--tap)" }} data-cockpit-geste="details"
-                    onClick={() => experten({ kette: l.ketteId })}>🔎 {tt(T.details)}</button>
+                    onClick={() => experten({ kette: l.ketteId })}>{netzIc("🔎 ", li)}{tt(T.details)}</button>
                 </div>
               </li>
             ))}
@@ -363,12 +373,12 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {/* Probleme */}
       {!sicht.probleme.length ? leereZeile("🚧", T.probleme_titel, 0, T.probleme_leer, "probleme") : (
         <div style={S.bereich} data-cockpit="probleme">
-          <h3 style={S.h}>🚧 {tt(T.probleme_titel)} ({sicht.probleme.length})</h3>
+          <h3 style={S.h}>{netzIc("🚧 ", li)}{tt(T.probleme_titel)} ({sicht.probleme.length})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.probleme_was)}</p>
           <ul style={S.raster}>
             {sicht.probleme.map((p) => (
               <li key={p.key} style={{ ...S.karte, ...S.spalte, borderInlineStart: "6px solid var(--st-gefahr)" }} data-cockpit-karte="problem" data-art={p.art}>
-                <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{p.ic}</span><p style={S.satz}>{tt(p.satz)}</p></div>
+                <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(p.ic, li, { solo: true })}</span><p style={S.satz}>{tt(p.satz)}</p></div>
                 <div style={{ ...S.knoepfe, ...S.unten }}>
                   <button type="button" className="tb-knopf" style={S.gross} disabled={laeuft} data-cockpit-geste={`problem-${p.art}`}
                     onClick={() => problem(p)}>{tt(p.knopf)}</button>
@@ -381,7 +391,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
 
       {/* Les gros boutons */}
       <div style={{ ...S.karte }} data-cockpit="steuerung">
-        <h3 style={{ ...S.h, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}><span aria-hidden="true" style={S.ic}>🎛️</span> {tt("Steuern")}</h3>
+        <h3 style={{ ...S.h, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}><span aria-hidden="true" style={S.ic}>{netzIc("🎛️", li, { solo: true })}</span> {tt("Steuern")}</h3>
         <div style={{ display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
           {an.steuerung === true && laufendAn && !pauseFragtAn() ? steuerKnopf(KNOPF_TEXT.pause, () => setFrage({ art: "pause" }), { daten: "pause", gesperrt: !sicht.pauseZiel, grund: FRAGE.pause_fehlt }) : null}{/* M10-A1 intégration 5 (demande T11 Q1) : sous netz:pause_fragt_1204 AN, l'ancien ⏸ (Testbetrieb) cède la place à la vraie pause ; clé AUS : pauseFragtAn() faux, le bouton d'hier à l'identique */}
           {an.steuerung === true && (status === "test" || status === "pausiert") ? steuerKnopf(fortsetzenAn ? KNOPF_TEXT.weiter_an : KNOPF_TEXT.weiter, () => setFrage({ art: "weiter" }), { prim: true, daten: "weiter" }) : null}
@@ -389,7 +399,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           {steuerKnopf(expertenOffen ? { ...KNOPF_TEXT.experten, text: T.experten_zu } : KNOPF_TEXT.experten, () => experten({ umschalten: true }), { daten: "experten" })}
         </div>
         {neuText ? <button type="button" className="tb-hinweis" style={{ ...S.text, fontWeight: 700, textAlign: "start", minHeight: "var(--tap)", display: "inline-flex", alignItems: "center", justifySelf: "start", alignSelf: "start", width: "fit-content", maxWidth: "100%" }} disabled={laeuft}
-          data-cockpit-geste="einstufen" onClick={() => experten({ steuerung: true, einstufung: true })}>🏷️ {tt(neuText)}</button> : null}{/* r3 : dernier enfant (aucune position déplacée) ; le chemin de « Alles prüfen » */}
+          data-cockpit-geste="einstufen" onClick={() => experten({ steuerung: true, einstufung: true })}>{netzIc("🏷️ ", li)}{tt(neuText)}</button> : null}{/* r3 : dernier enfant (aucune position déplacée) ; le chemin de « Alles prüfen » */}
         {meldung && meldung.steuern ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} style={meldung.fehler ? undefined : { ...S.text, fontWeight: 700 }} aria-hidden="true"
           data-cockpit-meldung-steuern="">{meldung.text}</p> : null}{/* r3c (P2) : redit près du bouton (aria-hidden : la zone vivante du haut l'annonce déjà) */}
       </div>
@@ -398,9 +408,9 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       <div style={S.karte} data-cockpit="stufen">
         <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>{tt(T.stufen_titel)}</h3>
         <ul style={{ ...S.raster, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))" }}>
-          {STUFEN.map((x) => (
+          {(li ? STUFEN_KLAR : STUFEN).map((x) => (   // hotfix 05.12 (propriétaire) : sous la clé, Lohn dit une fois (netzCockpit.js STUFEN_KLAR)
             <li key={x.key} style={S.zeile} data-cockpit-stufe={x.key}>
-              <span aria-hidden="true" style={S.ic}>{x.ic}</span>
+              <span aria-hidden="true" style={S.ic}>{netzIc(x.ic, li, { solo: true })}</span>
               <span style={S.text}><b>{tt(x.text)}</b><br />{tt(x.beispiel)}</span>
             </li>
           ))}
@@ -414,13 +424,13 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {entlastungHier(an, ich && ich.drole) ? <EntlastungKarte modelle={modelle} funktionen={funktionen} laufend={laufendFehler ? null : laufend} messung={messung} messungRepo={messungRepo} /> : null}{/* M10 (03.12) zwilling-qv2-entlastung : clé zwilling:qv2_entlastung_1203, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() ? <NetzRegelTest modelle={modelle} funktionen={funktionen} /> : null}{/* M10 (03.12) lot R : clé zwilling:rejeu_reglage_1203, Leitung seule (AUS : rien) */}
 
-      {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic="⏸️"
+      {frage && frage.art === "pause" ? <Bestaetigen titel={tt(FRAGE.pause_titel)} text={tt(FRAGE.pause_text)} okLabel={tt(FRAGE.pause_ok)} gefahr={false} ic={netzIc("⏸️", li)}
         onOk={pausieren} onAbbrechen={() => setFrage(null)} /> : null}
-      {frage && frage.art === "weiter" && fortsetzenAn ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_an_text)} okLabel={tt(FRAGE.weiter_an_ok)} gefahr={false} ic="▶️"
+      {frage && frage.art === "weiter" && fortsetzenAn ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_an_text)} okLabel={tt(FRAGE.weiter_an_ok)} gefahr={false} ic={netzIc("▶️", li)}
         onOk={fortsetzen} onAbbrechen={() => setFrage(null)} /> : null}
-      {frage && frage.art === "weiter" && !fortsetzenAn ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_text)} okLabel={tt(FRAGE.weiter_ok)} gefahr={false} ic="▶️"
+      {frage && frage.art === "weiter" && !fortsetzenAn ? <Bestaetigen titel={tt(FRAGE.weiter_titel)} text={tt(FRAGE.weiter_text)} okLabel={tt(FRAGE.weiter_ok)} gefahr={false} ic={netzIc("▶️", li)}
         onOk={() => { setFrage(null); experten({ steuerung: true }); }} onAbbrechen={() => setFrage(null)} /> : null}
-      {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic="🧱"
+      {frage && frage.art === "folgen" ? <Bestaetigen titel={tt(FRAGE.folgen_titel)} text={tt(FRAGE.folgen_text)} okLabel={tt(FRAGE.folgen_ok)} gefahr ic={netzIc("🧱", li)}
         onOk={() => { const ref = frage.ref; setFrage(null); motor(ref, "nicht_mehr_verfolgen", tt("Der Schritt wird nicht mehr verfolgt.")); }} onAbbrechen={() => setFrage(null)} /> : null}
       {wie ? <HilfeBlatt titel={tt(T.wie_link)} okLabel={tt(FRAGE.wie_ok)} onZu={() => setWie(false)} /> : null}
       {an.steuerung === true && pauseFragtAn() ? <NetzPauseFragtKarte onFertig={laden} /> : null}{/* M10-A10 (04.12) T11 : ⏸ = tout à « fragt vorher » (réel), ▶ = l'état d'avant, à l'identique — clé netz:pause_fragt_1204, droit de la Steuerung (AUS : rien) */}{/* M10-A1 intégration 5 : montage déplacé en DERNIER enfant de la section (était après la carte « Steuern ») — sinon la place de chaque carte suivante change (WasWaereKarte « section/10 » → « 11 ») et les empreintes AUS de T9 (aus-klick) rougissent */}
@@ -432,6 +442,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
  *  fondu en bas quand elle défile sur mobile. Classes de la boîte de la maison (modal-bg, modal, frage-box, m-actions). (r1 :
  *  Bestaetigen : ×, « Schließen » et « Verstanden ») */
 function HilfeBlatt({ titel, okLabel, onZu }) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const titelId = `${useId()}-wie`;
   const ok = useRef(null);
   const zuRef = useRef(onZu);
@@ -452,7 +463,7 @@ function HilfeBlatt({ titel, okLabel, onZu }) {
         </div>
         <div className="frage-b">
           <ul style={{ margin: 0, padding: "var(--sp-2) 0 28px", listStyle: "none", display: "grid", gap: "var(--sp-3)" }} data-cockpit="wie">
-            {WIE_PUNKTE.map((p) => <li key={p.titel} style={S.zeile}><span aria-hidden="true" style={S.ic}>{p.ic}</span><span><b>{tt(p.titel)}</b><br />{tt(p.text)}</span></li>)}
+            {WIE_PUNKTE.map((p) => <li key={p.titel} style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(p.ic, netzLinienAn(), { solo: true, name: p.ic === "✋" ? "person" : undefined })}</span><span><b>{tt(p.titel)}</b><br />{tt(p.text)}</span></li>)}
           </ul>
           <div aria-hidden="true" data-cockpit-fade="" style={{ position: "sticky", bottom: 0, height: "28px", marginTop: "-28px", pointerEvents: "none",
             background: "linear-gradient(to bottom, transparent, var(--flaeche))" }} />
@@ -469,6 +480,7 @@ function HilfeBlatt({ titel, okLabel, onZu }) {
  *  n'est écrit, rien n'est lu de neuf (les modèles, fonctions, dossiers et affectations que l'onglet a déjà). Classes et styles du
  *  Cockpit seulement. Aucun nom de personne : des fonctions. */
 function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, komplett = false, messung = undefined, steuerungRepo = null }) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const basis = useId();
   const voll = komplett === true;   // M10 (04.12) T9 : clé zwilling:was_waere_komplett_1204 (AUS : false, la carte d'hier)
   const [art, setArt] = useState(null);   // ausfall | ereignis | mehr (T9 AN : + kombi)
@@ -525,7 +537,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
   return (
     <div style={S.karte} data-cockpit="was-waere">
       {voll ? <div style={V9.kopf}><span style={V9.ic} aria-hidden="true"><LinienIcon name="ziel" size={20} /></span><h3 style={V9.h}>{tt(WW.titel)}</h3></div>
-        : <h3 style={S.h}>🔮 {tt(WW.titel)}</h3>}{/* M10-V5 (décision 65) : en-tête premium sous T9 AN ; AUS : celui d'hier */}
+        : <h3 style={S.h}>{netzIc("🔮 ", netzLinienAn())}{tt(WW.titel)}</h3>}{/* M10-V5 (décision 65) : en-tête premium sous T9 AN ; AUS : celui d'hier */}
       <p className="tb-hinweis" style={voll ? V9.hinweis : { color: "var(--tx-muted)" }}>{tt(WW.was)}</p>
       <div style={voll ? V9.szenarien : { display: "grid", gap: "var(--sp-3)", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", minWidth: 0 }}>
         {(voll ? ["ausfall", "ereignis", "kombi", "mehr"] : ["ausfall", "ereignis", "mehr"]).map((a) => (
@@ -533,7 +545,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
             {voll ? <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={V9.szenario} aria-pressed={art === a}
               data-wasw-szenario={a} onClick={() => waehle(a)}><LinienIcon name={V9_ICON[a]} size={18} />{tt(TX[a].text)}</button>
               : <button type="button" className={art === a ? "tb-knopf-prim" : "tb-knopf"} style={{ ...S.gross, width: "100%" }} aria-pressed={art === a}
-                data-wasw-szenario={a} onClick={() => waehle(a)}>{TX[a].ic} {tt(TX[a].text)}</button>}{/* M10-V5 (décision 65) : sous T9 AN, bouton à la hauteur des champs, icône au trait ; AUS : celui d'hier */}
+                data-wasw-szenario={a} onClick={() => waehle(a)}>{netzIc(TX[a].ic, netzLinienAn())} {tt(TX[a].text)}</button>}{/* M10-V5 (décision 65) : sous T9 AN, bouton à la hauteur des champs, icône au trait ; AUS : celui d'hier */}
             <p className="tb-hinweis" style={voll ? V9.hinweis : { color: "var(--tx-muted)" }}>{tt(TX[a].unter)}</p>
           </div>
         ))}
@@ -548,7 +560,7 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
             {feld("Welche Funktion fehlt?", wahl("funktion", aktiveF))}{feld("Fehlt ab in … Tagen", zahlFeld("ausAb", 0, WAS_WAERE_MAX_TAGE))}{feld("Wie viele Tage?", zahlFeld("tage", 1, WAS_WAERE_MAX_TAGE))}</> : null}
           {voll && art === "kombi" && !ereignisse.length ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-wasw-leer="">{tt(WW.kein_ereignis)}</p> : null}
           {voll && !ohneEreignis ? dauerFeld() : null}
-          <button type="button" className="tb-knopf-prim" style={voll ? V9.knopf : { ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={ohneEreignis || (voll && liest)} title={knopfGrundAn() && ohneEreignis ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>{voll ? <LinienIcon name="chevron" size={18} /> : "▶ "}{tt(WW.rechnen)}</button>{/* M10-V5 : sous T9 AN, le bouton primaire à la hauteur des champs, l'icône au trait ; AUS : le bouton d'hier */}{/* M10-A1b : UN bouton (props conditionnelles, même rendu) — knopf-grund-1204 compte 4 titres « knopfGrundAn() && … » dans ce fichier */}{/* T9 : ohneEreignis = hier (art ereignis, liste vide) ; + kombi et la lecture en cours sous la clé AN */}
+          <button type="button" className="tb-knopf-prim" style={voll ? V9.knopf : { ...S.gross, width: "100%" }} data-wasw-geste="rechnen" disabled={ohneEreignis || (voll && liest)} title={knopfGrundAn() && ohneEreignis ? tt("Kein Ereignis zum Durchrechnen vorhanden") : undefined} onClick={rechnen}>{voll ? <LinienIcon name="chevron" size={18} /> : netzIc("▶ ", netzLinienAn())}{tt(WW.rechnen)}</button>{/* M10-V5 : sous T9 AN, le bouton primaire à la hauteur des champs, l'icône au trait ; AUS : le bouton d'hier */}{/* M10-A1b : UN bouton (props conditionnelles, même rendu) — knopf-grund-1204 compte 4 titres « knopfGrundAn() && … » dans ce fichier */}{/* T9 : ohneEreignis = hier (art ereignis, liste vide) ; + kombi et la lecture en cours sous la clé AN */}
         </div>
       ) : null}
       <div aria-live="polite" aria-atomic="true">
@@ -589,10 +601,11 @@ function WasWaereKarte({ modelle, funktionen, laufend, zuordnungen, heute, kompl
 
 /** M9 (03.12) zwilling-messung : la carte compacte des mesures — une phrase, au plus 4 lignes ; illisible : « nicht gelesen ». */
 function MessungKarte({ messung, funktionen }) {
+  const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
   const sicht = messungSicht(messung, funktionen);
   return (
     <div style={S.karte} data-cockpit="messung">
-      <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>📏 {tt(MESSUNG_TEXT.titel)}</h3>
+      <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>{netzIc("📏 ", netzLinienAn())}{tt(MESSUNG_TEXT.titel)}</h3>
       {sicht ? <>
         <p style={S.satz} data-messung-satz="">{sicht.satz}</p>
         {sicht.zeilen.length ? <ul style={{ margin: 0, paddingInlineStart: "1.2em", display: "grid", gap: "var(--sp-1)" }} data-messung-liste="">

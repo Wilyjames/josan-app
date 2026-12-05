@@ -2775,6 +2775,16 @@
   },
  {
   "quelle": "read_from",
+  "cle": "fuhrpark:glocke_lot3_1205",
+  "prod": null,
+  "staging": null,
+  "valeur_ein": "an",
+  "fiche": "docs/schalter/fuhrpark-glocke-lot3-1205.md",
+  "migration": "20261205100930_fuhrpark_fristen_lot3_d10.sql",
+  "bemerkung": "05.12 (M12, audit Glocke lot 3, décisions M3) : AUS (clé absente) = fuhrpark_fristen_ticken, _mat_miete_soll et le module Fuhrpark d'hier (textes, emoji et couleurs à l'octet). AN = D10 côté 30/7 (100930) : permis sans state:verwaltung.maDokumente → l'ancienne fiche (comme lot 2 D10), illisible reste « unlesbar » ; D9 (100940) : la cloche Mietmaterial ouvre {view: material, matSeg: miete} ; F4 (client, fuhrpark/fzIkon.jsx) : les emoji du module remplacés par les icônes du système (hors composants communs) ; F5 (client) : l'onglet ADAC prend la couleur de la liste (orange à J-30). Inverses : refusent 55000 sous la clé ; ordre 100940, 100930. RESTE AUS jusqu'au GO M3."
+  },
+ {
+  "quelle": "read_from",
   "cle": "zwilling:mein_zwilling_1205",
   "prod": null,
   "staging": null,
@@ -2782,6 +2792,6 @@
   "fiche": "docs/schalter/zwilling-mein-zwilling-1205.md",
   "migration": "20261205112300_tagesbericht_mein_zwilling.sql",
   "bemerkung": "05.12 (M40-R17, lot « Mein digitaler Zwilling », M10 09:37Z/09:38Z, M3 11:25Z et 11:40Z) : clé serveur ET client. AUS (absente) = 55000 de tagesbericht_mein_zwilling_lesen avant toute lecture ; côté client, ni vue ni entrée de menu (tagesberichtMenue/Nav : le même tableau). AN = la vue mein_zwilling pour tout profil Büro ; la RPC rend, pour auth.uid() et le jour de Berlin, seulement ce qui passe par ses fonctions du jour (titulaire ou remplaçant D1) : étapes ouvertes sans paie ni geld, Aufträge (auftrag_sicht), Signale sans paie, Vertretung (nom affiché du titulaire et des remplaçants seulement). Aucune table de paie lue. Inverse : 55000 sous la clé. RESTE AUS jusqu'au GO M3 et à l'accord de la propriétaire."
- }
+  }
  ]
 }
