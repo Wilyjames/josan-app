@@ -263,3 +263,15 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   - retrait jusqu'avant le train20 = 101300⁻¹, puis 100910⁻¹ et 100200⁻¹ (sous leurs clés), puis 201960⁻¹.
 - g6 ② suit cet ordre, par ajout ; le monde SANS reste égal à l'octet.
 - Train25 prévu : M13 e2 8b21440612 (GO de K1), NZ berichte-leer (après le GO de M13 sur 24fcd6e6e5), M12 lot 4 (après le GO de NZ).
+
+## 05.12 18:15Z — Hotfix « Mein digitaler Zwilling premium » (ordre de la propriétaire, d'après une capture prod en 390)
+- Constat : sans rien en cours, l'écran montre 4 grandes cartes vides l'une sous l'autre, chacune avec une pastille « 0 » et une phrase « Kein… ». C'est répétitif et la hiérarchie est faible.
+- Lot R17, prioritaire sur D1. Clé client neuve `ui:mein_zwilling_premium_1205`, livrée AUS. Pas de migration, ni de RPC, ni de droit. AUS = prod à l'octet.
+- Sous AN :
+  - en-tête sobre, sans ModulKopf en héros, avec la date et les chips des fonctions ;
+  - tout vide : une seule carte calme, avec une icône au trait et une ligne de résumé ;
+  - les domaines non vides seulement gardent leur carte ; la pastille n'apparaît que si le compte est supérieur à 0 ;
+  - Vertretung compacte ;
+  - mode sombre ; grille en 1280.
+- Hors périmètre : le bandeau commun « Bald fehlt etwas », App.jsx et les fichiers communs.
+- Relecture M11, captures relues par M3, pose puis clé AN.
