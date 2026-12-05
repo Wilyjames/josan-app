@@ -302,3 +302,66 @@ bancs existants de la prod modifiés : 0 ; `it.fails` inchangés ; auteurs M10-C
 - Commit **e723c40373** sur `m10/c-integration-1204` (base dc82df61bc), auteur M40-R17 : Chromium C2 D-C2-3 ④ passe de `it.fails` à `it` (390 et 1280). Le commentaire cite la pose de M3 b00df8f9fd (20261204400000 + roles.js, décision 106 ; seule la migration fait passer le cas) et la décision 119. Aucune assertion retirée, rien d'autre de changé.
 - Chromium C2 `offenbach-circuit-1204-browser`, UTC ET Europe/Berlin : **30 verts + 12 expected fail** (les 6 autres défauts C2 × 2 largeurs restent `it.fails`).
 - Relecture du commit avec le delta : M40-RCB.
+
+## C — fusions de prod jusqu'au train22 (M40-P8, 05.12 ~07:00–16:45Z) — tête c692460e37
+
+- Branche `m10/c-integration-1204` : e723c40373 → **c692460e37**, en avance rapide (merges seulement, aucun rebase, aucun force-push).
+- Prod contenue : front **e3873c04c0** (train22, verrou LIBRE à 13:35:33Z) ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100. Le train23 (8de73ed3ef) et le lot Admin (9544f12474) ne sont **pas** dans C : M3 les fusionne à la pose (message de 14:33Z). C ne redéfinit ni fuhrpark_fristen_ticken, ni _mat_miete_soll, ni tagesbericht_dialog_gf ; à blanc, la fusion donne LIENS-*, ETAT-CIBLE.json/.md et vertretung.
+
+### 1. Fusions (la prod dans un commit à part, D67) et conflits
+| commit | fusion | conflits et résolution |
+|---|---|---|
+| fad69bdcc7 | prod 08fbe1140e (int5) | union D59, la prod d'abord : ETAT-CIBLE.md (5 entrées de l'int5, puis la section de C), ETAT-CIBLE.json (305 entrées, 0 doublon), manifest-abweichungen ausstehend (200100…201910, puis 202010 et 202020) |
+| 7ff2776937 | prod 92fc1205c6 (M9 primaire) | aucun |
+| fa09b19c38 | prod afd5b1e51c (M9 adac-speichern) | aucun |
+| 133adece1e | lot 32 @0c3bbd76e0 (= afd5 + 100700 + 100800) | union D59 : ETAT-CIBLE.json (2 + 2), ETAT-CIBLE.md (2 lignes en fin de la liste netz), ausstehend (100700 + 202010/202020). C n'a pas T8 : la ligne zwilling:schritt_steuerung_1204 du lot 32 est la seule |
+| 2b5a6cd77b | prod 9e6fed5808 (train19) | vertretung NACH + 100000 trié ; LIENS-* pris côté prod |
+| ea0c996107 | prod c64e02ad4e (train20) | ETAT-CIBLE + fuhrpark:glocke_lot2_1205 (texte de la prod, après les lignes des lots 29/32) ; vertretung + les 8 migrations du train20 ; LIENS-* côté prod |
+| 05b89e82f8 | 29-bis @cbff73f919 (posé 6edf9df64a, 101100) | vertretung + 101100 ; ausstehend 100700 = version de la prod, + 101100 |
+| 45f0d19eea | prod 2a6dfe85c4 (train21) | vertretung : un commentaire de M13 ; LIENS-* côté prod |
+| f550e56988 | prod e3873c04c0 (train22) | vertretung : un commentaire de la prod, aucun nom neuf ; LIENS-* côté prod |
+
+- Ajout séparé **4e1055138c** (accord de M3, 10:35Z) : 202010, 202020 et 202030 entrent à leur place triée dans NACH de vertretung-pglite. Le rouge existait déjà sur toutes les têtes de C, car la liste « après D1 » ne les nommait pas. Aucune assertion n'est touchée.
+- Registres lauf4 réglés par leurs générateurs (D61, voie D28), toujours dans un commit séparé, sans retouche : 447bbe909c, 51958966e5, cd87299c80, d43eafefed, ef60af2357, ef39ef2041, c692460e37. Commandes : `TZ=Europe/Berlin node scripts/v10/lauf4/liens.mjs ; liens.mjs --plan ; leser-anker-poser.mjs ; kontrollen.mjs`.
+
+### 2. Preuve 137
+- **(A)** La prod du journal e3873c04c0 est ancêtre de la tête, et la base posée est contenue. Les bancs ci-dessous ont été refaits APRÈS cette dernière fusion.
+- **(B)** Croisement du delta de prod depuis la dernière relecture de C (36f731e830 → e3873c04c0, 297 fichiers) avec le lot C (76 fichiers hors lauf4). Fichiers communs :
+  - ETAT-CIBLE.json et .md, manifest-abweichungen.json : unions D59, détaillées au §1 ;
+  - vertretung-pglite.test.js : liste NACH.
+  Aucun fichier de code commun. Aucune migration de la prod ne touche `ln_nummer_ziehen`, `ln_nummer_zuordnen`, `ln_mail_verlauf_eintragen` ni `ln_mail_buero_signiert`, et l'edge `ln-mail` n'est pas touchée par la prod. **Recouvrement vide côté code** : la décision 136 s'applique, sans relecture imposée.
+- **(C)** md5 du corps de base, c'est-à-dire la prod du journal rejouée sans les 3 migrations de C :
+  | migration | fonction redéfinie | md5 de base (prod) | md5 après C |
+  |---|---|---|---|
+  | 202030 | `ln_nummer_ziehen(text,integer)` | 0bb105761915b2b5fa240ddb29b1a7d6 | 7d09db4773e579483720b52f5b8ab4d4 |
+  | 202030 | `ln_nummer_zuordnen(text,integer,integer,text)` | 5e49a5b0fc5006f43187a59bf2d55f86 | 40215276a26bb3333615c676a4b5bccb |
+  202010 et 202020 ne créent que des fonctions neuves. À recalculer par M3 en staging et en prod sous le verrou, avant la pose.
+
+### 3. Bancs sur c692460e37 (UTC ET Europe/Berlin, `--maxWorkers=1`, un groupe à la fois sous `flock /tmp/banc.lock`, rapports JSON)
+| groupe | UTC | Berlin |
+|---|---|---|
+| x : les 9 tests du train22 + Chromium C2 Offenbach (30 verts et 12 `it.fails` voulus, comptés verts) + primaire + u4 + t12 + lots 29, 29-bis et 32 + netz-echt-alles + vertretung + doppelglocke M13 + bestand M12 | 230/230 | 230/230 |
+| projekte (src/modules/projekte) | 1283 verts + **10 rouges VOULUS** (défauts D-C3-5/6/8/10, D1, D2b, D5, D6a/b documentés), **identiques à la référence** (même liste, nom par nom) | idem, identiques |
+| fuhrpark (tous) | 1561/1561 | 1561/1561 |
+| audit-* + design.* | 1275/1275 | 1275/1275 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction | 2402 verts, 5 sautés, 0 rouge |
+- Manifeste `db-manifest.mjs vergleich` : **0 écart** (2717 acceptés), en UTC et en Berlin.
+- Build avec les 4 `VITE_SUPABASE_*` factices (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles dans dist/ : 0, 0, 0, 0. dist/ supprimé, rien de commité.
+
+### 4. Pour la pose (M3)
+- Migrations, dans l'ordre : 20261204202010 → 202020 → 202030. Inverses : 202030 → 202020 → 202010. Edge `ln-mail` à redéployer après les migrations (`index.ts`, `kern.js`, partagé `lnMailRegeln1204.js`).
+- Rien d'autre hors prod : aucune autre migration, aucun cron.
+
+### Clés à allumer après la pose
+Toutes AUS à la pose. Je n'allume rien. Ordre :
+1. Serveur :
+   - `ln:mail_signatur_pflicht_1204`, après 202020 et l'edge ;
+   - `ln:mail_verlauf_1204`, après 202010 et l'edge ;
+   - `ln:nummer_geburt_rolle_1204`, après 202030 ;
+   - `ln:mail_baustelle_1204` ;
+   - `ln:mail_regeln_1204`, après le redéploiement de l'edge, avec cmp avant et après ;
+   - `ln:mail_nummer_pflicht_1204`, seulement après la pose des lettres F/K/L/M sur les 4 projets ; sinon, tout LN est refusé.
+2. Client :
+   - `ln:freigabe_buero_lnprojekt_1204`, `ln:nummer_kopf_1204` ;
+   - `projekte:budget_bestellt_referenz_1204`, `projekte:ln_menge_ab_null_1204`, `projekte:ln_zeile_korrigieren_1204`, `projekte:lv_summe_tracker_1204`, `projekte:nachtrag_teilbetrag_1204`, `projekte:rechnung_mehrere_ln_1204`.
+3. `ln:versand_text_1204` et `ln:versand_spur_1204` : la refonte M12 est en prod (décision 92) ; il reste la porte visuelle et un GO de M3.
