@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fzI, fzT, lot3An } from "../fzIkon.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fz4Toast, fzI, fzT, lot3An } from "../fzIkon.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -103,16 +103,16 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })();
       const r = await fp.protokollAnlegen({ ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}), fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current }); if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
+        selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current }); if (fzFotos.ohneNetz) toast && toast(fz4Toast("⚠", tt(FZ_FOTO_OHNE_NETZ_TEXT)), "warn");
       // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
       // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
       const zm = protokollZuordnungMeldung(r && r.zuordnung);
       const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
       // AUD-D10-303 (04.11.2026) : une écriture restée dans la file n'est pas « ✓ ».
       const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })();
-      if (wartet) toast && toast("⚠ " + tt(NICHT_GESENDET_PROTOKOLL), "warn");
-      else toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
-        + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit (le PV en file, lui, dit déjà « nachgesendet »)
+      if (wartet) toast && toast(fz4Toast("⚠", tt(NICHT_GESENDET_PROTOKOLL)), "warn");
+      else toast && toast(fz4Toast("✓", (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
+        + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt)), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit (le PV en file, lui, dit déjà « nachgesendet »)
       onClose && onClose();
     } catch (e) {
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais

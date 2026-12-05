@@ -217,7 +217,7 @@ import {
   funktionenVon, funktionsSchluessel,
   jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
 // recopie pas sa règle : `state:sonstige_antraege` est le magasin de R18.
 import { sonstigeAntraegeRepository } from "../antraege/repository.js";
@@ -1308,7 +1308,7 @@ const kv = {
         id: `dok-pruefung:${id}`, prioritaet: "wichtig",
         titel: status === "ungueltig" ? "Dokument ungültig" : "Dokument unklar",
         text: `${pruefungNotiz || "Bitte bei der Verwaltung melden."}`,
-        ziel: { view: "konto" } }); if (pruefungGlockeErledigtAn()) void pruefungGlockeErledigen(alt, status, notificationsRepository);   // nuit 21.11 : le verdict repris solde la cloche du refus (pruefungGlocke.js, clé AUS)
+        ziel: { view: "konto" } }); if (pruefungGlockeErledigtAn()) void pruefungGlockeErledigen(alt, status, notificationsRepository); if (status === "geprueft" && alt.mitarbeiterId && nichtPlanbarRueckzugAn()) await nichtPlanbarNachPruefung(alt.mitarbeiterId, { ...S, maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, pruefung } : d)) }, notificationsRepository);   /* M10-B4 (04.12, clé AUS, décision 11) : contrôlée et plus bloquée → la cloche « nicht planbar » se retire (nichtPlanbarRueckzug.js) */   // nuit 21.11 : le verdict repris solde la cloche du refus (pruefungGlocke.js, clé AUS)
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },

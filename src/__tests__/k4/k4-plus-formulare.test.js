@@ -58,12 +58,12 @@ describe("K4-PLUS ① Muster busy : « Fahrzeug speichern » (FuhrparkBereich.js
     const tuSpeichern = new Function("setBusy", "setFehler", "setWartet", "wartUhr", "ANTWORT_FRIST_MS", "speichern", "f", "clean", "zahl", "verlassen", "toast", "tt", "schliessen",
       // AUD-D10-302 : la Rückfrage (Modul-Helfer `plausibelBestaetigt`, FuhrparkBereich.jsx:107) ist ein await mehr —
       // busy muss trotzdem VOR ihr stehen ; ein plausibler Wert (keine Frage) antwortet sofort « ja ».
-      "plausibelBestaetigt", "verbrauchPlausibelFrage",
+      "plausibelBestaetigt", "verbrauchPlausibelFrage", "fz4Toast",
       `${koerper};\nreturn tuSpeichern;`)(
       (b) => { busy = b; }, () => {}, () => {}, { current: null }, 60000,
       () => { aufrufe++; return new Promise((r) => { antworte = r; }); }, { kennzeichen: "K4-P 1", name: "Probe" },
       (x) => String(x || "").trim(), (v) => Number(v) || null, { current: false }, () => {}, (x) => x, () => {},
-      async (frageText) => !frageText, () => null);
+      async (frageText) => !frageText, () => null, (e, t) => e + " " + t);   // M12 lot 4 (05.12, GO M3) : fz4Toast injecté, sa forme AUS (la chaîne d'hier)
     // Ein Klick auf einen gesperrten Knopf erreicht den Handler nicht (React).
     const klick = () => { if (!busy) tuSpeichern(); };
     klick(); klick();
@@ -83,10 +83,10 @@ describe("K4-PLUS ② Muster clientRequestId : « Kfz-Kosten » (FuhrparkBereich
     const schluessel = [];
     const fp = { kfzKostenSpeichern: (k) => { schluessel.push(k.clientRequestId); return fuhrparkRepository.kfzKostenSpeichern(k); } };
     // AUD-D10-302 : `speichern` fragt vorher `plausibelBestaetigt(kostenPlausibelFrage(betrag))` (120 € : keine Frage → « ja »).
-    const speichern = new Function("useRef", "fp", "form", "zahl", "toast", "tt", "setForm", "plausibelBestaetigt", "kostenPlausibelFrage",
+    const speichern = new Function("useRef", "fp", "form", "zahl", "toast", "tt", "setForm", "plausibelBestaetigt", "kostenPlausibelFrage", "fz4Toast",
       `${koerper};\nreturn speichern;`)((v) => ({ current: v }), fp,
       { art: "kfz_steuer", fahrzeugId: "", bezeichnung: "Kfz-Steuer Probe", betrag: "120", datum: "2026-10-20" },
-      (v) => Number(String(v).replace(",", ".")) || null, () => {}, (s) => s, () => {}, async (frageText) => !frageText, () => null);
+      (v) => Number(String(v).replace(",", ".")) || null, () => {}, (s) => s, () => {}, async (frageText) => !frageText, () => null, (e, t) => e + " " + t);   // M12 lot 4 (05.12, GO M3) : fz4Toast injecté, sa forme AUS (la chaîne d'hier)
     await Promise.all([speichern(), speichern()]);
     expect(new Set(schluessel).size).toBe(1);
     const fp2 = await sGet("state:fuhrpark", null) || {};

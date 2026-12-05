@@ -384,7 +384,7 @@ export function abwesenheitAm(quelle, ma, iso) {
   return ((antraege || []).find((a) => {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) return false;
     if (!imZeitraum(iso, a.von, a.bis)) return false;
-    const aid = clean(a.mitarbeiterId);
+    const aid = clean(a.mitarbeiterId || a.maId);   // M10-B1 (04.12) : les Anträge portent `maId` (saisie bureau, krankAusDurchfuehrung, antragMitMaId) — même lecture que deckung.js
     // un enregistrement qui SAIT de qui il parle ne se laisse pas
     // rapprocher par le nom : c'est le repli qui rendrait l'homonyme.
     return aid ? aid === ma.id : norm(a.name) === n;
@@ -1145,7 +1145,7 @@ export function planungsKontext(roh) {
     if (!a || !(a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") || !abwesenheitInKraft(a)) continue;
     // Doctrine U0.1 : l'identifiant d'abord, le nom pour les enregistrements
     // qui n'en portent pas (les anciens, et ceux saisis par téléphone).
-    const id = clean(a.mitarbeiterId);
+    const id = clean(a.mitarbeiterId || a.maId);   // M10-B1 (04.12) : `maId` aussi, comme le balayage
     if (id) { if (!abw.has(id)) abw.set(id, []); abw.get(id).push(a); }
     else { const n = norm(a.name); if (!abwName.has(n)) abwName.set(n, []); abwName.get(n).push(a); }
   }
@@ -1419,8 +1419,8 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // tait, et la lacune PERSON_UNKLAR plus bas dit déjà pourquoi.
   const abwesenheiten = (k.antraege || [])
     .filter((a) => a && (a.typ === "urlaub" || a.typ === "krank" || a.typ === "abwesend") && abwesenheitInKraft(a)
-      && (clean(a.mitarbeiterId)
-        ? clean(a.mitarbeiterId) === ma.id
+      && (clean(a.mitarbeiterId || a.maId)   // M10-B1 (04.12) : `maId` aussi
+        ? clean(a.mitarbeiterId || a.maId) === ma.id
         : (!nameGeteilt && norm(a.name) === norm(ma.name))))
     .map((a) => ({ art: a.typ === "krank" ? "Krank" : a.typ === "abwesend" ? "Abwesend" : "Urlaub genehmigt", von: a.von, bis: a.bis || a.von }));
 

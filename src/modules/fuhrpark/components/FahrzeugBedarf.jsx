@@ -6,7 +6,7 @@
 //  affecte : `fp.zuordnenPeriode` (le chemin existant : droit, collision, clef).
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useEffect, useMemo, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js";
@@ -74,7 +74,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     try {
       await fp.zuordnenPeriode({ fahrzeugId: v.fahrzeugId, mitarbeiterId: b.maId, mitarbeiterName: b.name, von: b.von, bis: b.bis, akteur, ...(kl.grund ? { grund: kl.grund } : {}), clientRequestId: ruf.current.get(k) });
       ruf.current.delete(k);
-      toast && toast(`✓ ${v.kennzeichen} → ${b.name} (${zeitraum(b)})`);
+      toast && toast(fz4Toast("✓", `${v.kennzeichen} → ${b.name} (${zeitraum(b)})`));
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err");
     } finally { setBusy(""); }

@@ -55,7 +55,7 @@ describe("AUD-D10-303 · une écriture restée dans la file se dit « nicht gese
   it("le volet du protocole prend l'instantané, puis dit « nicht gesendet » au lieu de « ✓ »", () => {
     const s = lies("components/FahrzeugProtokollSheet.jsx");
     expect(s).toMatch(/const vorher = .*fuhrparkStempel\(ausstehendeSchreibungen\(\), FUHRPARK_KEY\)/);
-    expect(s).toMatch(/if \(wartet\) toast && toast\("⚠ " \+ tt\(NICHT_GESENDET_PROTOKOLL\), "warn"\)/);
+    expect(s).toMatch(/if \(wartet\) toast && toast\(fz4Toast\("⚠", tt\(NICHT_GESENDET_PROTOKOLL\)\), "warn"\)/);   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
     expect(s).toContain('{tt("nicht gesendet")}');
     expect(NICHT_GESENDET_PROTOKOLL).toMatch(/^Nicht gesendet/);
   });

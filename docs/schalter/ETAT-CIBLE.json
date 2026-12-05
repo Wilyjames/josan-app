@@ -2755,16 +2755,6 @@
   },
   {
    "quelle": "read_from",
-   "cle": "zwilling:schritt_steuerung_1204",
-   "prod": null,
-   "staging": null,
-   "valeur_ein": "an",
-   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
-   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
-   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
-  },
-  {
-   "quelle": "read_from",
    "cle": "fuhrpark:glocke_lot2_1205",
    "prod": null,
    "staging": null,
@@ -2802,6 +2792,16 @@
    "fiche": "docs/schalter/zwilling-admin-voll-1205.md",
    "migration": "20261205102200_zwilling_admin_voll.sql",
    "bemerkung": "05.12 (M40-NZ, lot ADMIN, DEMANDE-TRAVAIL-M10 09:36Z point 2 ; propriétaire « GF + Admin complet ») : clé serveur (tagesbericht_dialog_gf, 20261205102200). AUS (clé absente) = tagesbericht_dialog_gf de 20261125220000 à l'octet (l'Admin lit le dialogue, n'écrit pas, ne sonne pas). AN = un profil actif avec sonder.vollzugriff est « GF » du dialogue même s'il porte administrator : Rückmeldungen schreiben, Faden gelesen, GF-Punkte erledigen (darf_schliessen), Zielgespräche planen/protokollieren (darf_planen), et les cloches « Braucht GF » / « Dringend ». Le client suit la réponse du serveur (rolle, darf_schreiben, darf_schliessen, darf_planen) : aucun changement d'écran ; « Nur lesen » disparaît pour l'Admin sous AN. Netz/Zwilling : l'Admin y écrit déjà comme la GF (tagesbericht_konto = leitung). Rien de la paie. RESTE AUS jusqu'au GO M3 (revue renforcée)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:schritt_steuerung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
+   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
   },
   {
    "quelle": "read_from",

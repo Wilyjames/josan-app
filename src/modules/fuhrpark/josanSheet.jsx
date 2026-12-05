@@ -12,7 +12,7 @@
 //  « rendu hors ligne » sans défaut ; il est monté par l'aiguillage de
 //  FahrzeugProtokollSheet.
 // ============================================================
-import { useRef, useState } from "react"; import { fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useRef, useState } from "react"; import { fz4Toast, fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../i18n.js";
 import { clean } from "../../lib/format.js";
 import { saveFile } from "../../lib/files.js";
@@ -113,10 +113,10 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
         art, km, tank, zustand, maengel: clean(f.bemerkungen) || null, bedingungen: ABSCHNITT_6.haftung, bedingungenOk: f.bestaetigt.haftung, schaedenUebernahme: f.bestaetigt.haftung,
         selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current,
         formular: { ...formular(), unterschriftUebergeberId, skizzeId } });
-      if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
+      if (fzFotos.ohneNetz) toast && toast(fz4Toast("⚠", tt(FZ_FOTO_OHNE_NETZ_TEXT)), "warn");
       const zm = protokollZuordnungMeldung(r && r.zuordnung);
       const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
-      toast && toast("✓ " + tt(uebernahme ? "Fahrzeug übernommen — Protokoll unterschrieben" : "Fahrzeug zurückgegeben — Protokoll unterschrieben") + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit
+      toast && toast(fz4Toast("✓", tt(uebernahme ? "Fahrzeug übernommen — Protokoll unterschrieben" : "Fahrzeug zurückgegeben — Protokoll unterschrieben") + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt)), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit
       onClose && onClose();
     } catch (e) {
       setFehler(klartextBreit(tt(e && e.message ? e.message : "Nicht gespeichert")));

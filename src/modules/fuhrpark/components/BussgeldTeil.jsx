@@ -13,7 +13,7 @@
 //     Lohnmanager, qui décide (lohn/fuhrparkAbzug.js). Même chemin pour la
 //     Selbstbeteiligung d'un Unfall.
 // ============================================================
-import { useMemo, useState } from "react"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useMemo, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean, euro } from "../../../lib/format.js";
@@ -78,7 +78,7 @@ export function BussgeldZeileTeil({ e, fp, toast, akteur = "" }) {
     setBusy(true);
     try {
       await fp.abzugVorschlagen({ ereignisId: e.id, betrag: b, grund: clean(grund) || undefined, monat: String(heuteIso()).slice(0, 7), bearbeiter: akteur || null });
-      toast && toast("✓ " + tt("Lohnabzug vorgeschlagen — die Lohnbuchhaltung entscheidet"));
+      toast && toast(fz4Toast("✓", tt("Lohnabzug vorgeschlagen — die Lohnbuchhaltung entscheidet")));
       setBetrag(""); setGrund("");
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Nicht gespeichert"), "err"); }
     setBusy(false);

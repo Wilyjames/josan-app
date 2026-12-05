@@ -1,5 +1,12 @@
 # Schalter `projekte:nachtrag_teilbetrag_1204` — Teilgenehmigung eines Nachtrags (C4-D5, M10-C5, 04.12.2026)
 
+> **Stand 05.12.2026 (M40-P8, Entscheidung M3 19:34Z) : couvert par B3 en prod — Schlüssel steuert NICHTS mehr.**
+> Die Prod (M10-B3 02dd68c1cd, Entscheidung der Eigentümerin) rechnet bei Teilgenehmigung `betrag` = Σ Preis × Menge genehmigt
+> OHNE Schlüssel, der beantragte Betrag bleibt in `betragBeantragt`. Die Bedingung `teilbetragAn()` von C ist aus `repository.js`
+> entfernt (kein doppeltes Rechnen), `teilbetragAn`/`TEILBETRAG_SCHALTER` aus `trackerSchalter1204.js` ebenso.
+> Der Schlüssel steht in keiner Liste « Clés à allumer » mehr ; ihn zu setzen ändert nichts. Banc `offenbach-tracker-1204-c5-schalter`
+> prüft die Prod-Regel (AUS wie AN : 40,00 € genehmigt, 160,00 € beantragt). Der Text unten ist der Stand vom 04.12 (Historie).
+
 Defekt C4-D5: bei « genehmigt » mit Mengen (`mengenGenehmigt`) setzt `repository.js#nachtragStatus` die `mengeGenehmigt` der Positionen,
 rechnet aber `betrag` nicht neu → Erlös, Glocke « genehmigt — abrechenbar » und Kunden-PDF zeigen den BEANTRAGTEN Betrag.
 Spez.: bus travail/M3/NACHTRAG-MODELL-1203.md §2.2 (betrag_genehmigt = Preis × Menge genehmigt), §7 D11. Entscheidung M10 pt 36 (Datei von M11 :

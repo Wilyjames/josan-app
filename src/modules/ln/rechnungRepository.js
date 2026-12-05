@@ -24,7 +24,7 @@ import { abschlussRepository } from "../abschluss/repository.js"; import { monat
 // S161-1 / S161-2 : le lundi d'un weekTag — l'unique regle de la maison.
 import { montagVonWeekTag, isoDay } from "../../lib/dates.js";
 import { rechnungLnPflichtPruefen } from "./rechnungLnPflicht.js";   // T38 · R9 (12.11.2026) : derrière read_from["db:pflichten"], AUS
-import { schalterAn } from "../../data/backendFlag.js"; import { rechnungBezahltAn, bezahltAnwenden, BEZAHLT_AUS } from "./rechnungBezahlt.js";   // P3 P40 (T41) : ln:rechnung_rueckweg · L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
+import { schalterAn } from "../../data/backendFlag.js"; import { rechnungBezahltAn, bezahltAnwenden, BEZAHLT_AUS, bezahltUebernehmen } from "./rechnungBezahlt.js";   // P3 P40 (T41) : ln:rechnung_rueckweg · L3 v2 (C12) : rechnung:bezahlt_1130 (AUS)
 
 export const RECHNUNG_ZUORDNUNG_KEY = "state:rechnungzuordnung";
 export const RECHNUNG_QK = ["ln", "rechnungzuordnung"];
@@ -205,14 +205,14 @@ const _rechnungRepositoryRoh = {
     // les deux chemins répondent désormais la même chose.
     const altBest = (z || {})[key];
     if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
-      && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
+      && String(altBest.betrag) === String(betrag) && (!(zrVon || zrBis) || (String(altBest.zr_von ?? "") === String(zrVon || "") && String(altBest.zr_bis ?? "") === String(zrBis || "")))) return { zuordnung: z, rec: altBest };   // M10-B2 (04.12) : une période passée et corrigée EST un changement (comme zeitraumZuordnen, MOD-LN 1111 · 14) ; sans période passée : comme hier
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
     await rechnungLnPflichtPruefen([key], async () => (await import("./repository.js")).lnRepository.list());   // T38 · R9 : interrupteur AUS = rien ne change
     const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
-      bestaetigt: true, manuell: !!manuell,
+      bestaetigt: true, manuell: !!manuell, ...bezahltUebernehmen((z || {})[key], nr),   // M10-B2 (04.12) : la même facture garde son Zahlungseingang
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     if (zrVon || zrBis) { rec.zeitraum = true; rec.zr_von = zrVon || null; rec.zr_bis = zrBis || null; }
@@ -266,7 +266,7 @@ const _rechnungRepositoryRoh = {
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
     for (const key of keys) {
-      neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
+      neu[key] = { ...bezahltUebernehmen((z || {})[key], nr), nr, betrag: betrag == null ? null : betrag, bestaetigt: true,   // M10-B2 (04.12) : la même facture garde son Zahlungseingang
         manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
         ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}), von: akteur || "LN-Management", ts,
         ...(zuZeitraum.length ? { nach_abschluss: zuZeitraum } : {}) };
