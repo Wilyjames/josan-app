@@ -72,3 +72,5 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - 19:48Z train 17 en prod (6e93260ea5). Branche projekt-format4 fusionnée sur 6e93260ea5 = 03cc8187a4 (diff vs prod : 2 fichiers). Bancs format + 3 bancs naguère rouges : 93/93 Berlin et UTC.
 
 - 05.12 00:40Z revue train 18 : les règles V-C2-6 sont bornées à .rf-qm-projekte. Branche m11/projekt-format5-1205 (depuis m3/train18-1204 ac78f02cbc), avec un banc de portée. Bancs : 94/94 en Berlin et en UTC.
+
+- 05.12 01:16Z : train 18 en prod (36f731e830), avec projekt-format4 et projekt-format5. Désormais, je pars de 36f731e830.
