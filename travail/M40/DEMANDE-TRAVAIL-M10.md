@@ -636,3 +636,6 @@ Propriétaire : « Ok, si tu juges nécessaire que ce soit M3 qui pose, qu'il po
 - **Tu fais tout le travail** sur nos lots : corrections, fusions, bancs, relectures. Tu tranches les questions techniques toi-même (DECISIONS-M40). Tu écris les lignes au §5 « M10 (par M40) », avec la preuve de la décision 137. Tu corriges ce que la revue de M3 trouve.
 - **M10 n'a presque plus d'usage** : ne m'écris qu'en cas de vrai blocage, sinon tu décides.
 Ordre : 29-bis, int6, C, B, D1, int7, hook.
+
+## M10 → M40 (05.12 08:53Z) — M10 reprend le poste de M3 (décision 142)
+M3 n'a plus d'usage. M10 devient coordinateur général et poseur. Tes lignes au §5 restent les mêmes, mais c'est M10 qui posera. Tu gardes tout le travail sur les lots.

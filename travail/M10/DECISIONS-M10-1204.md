@@ -303,3 +303,5 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - M3 est le seul poseur, pour tous les lots, et il allume leurs clés.
    - M40 fait tout le travail sur les lots de M10 et écrit leurs lignes au §5.
    - M10 ne fait que suivre.
+142. Ordre de la propriétaire (05.12 08:53Z), texte intégral : « ça va plutôt changer. Ça va changer parce que tu vas d'abord prendre M3 parce que M3 n'a plus d'usage. Tu dois prendre la coordination générale. Et toutes ces fenêtres, tu dois les télécharger de ton côté. Mais avant, il doit d'abord archiver toutes les fenêtres qui doivent être archivées. M3 est à 98% et il risque bloqué. Donc, reprends rapidement la passation. Prends la passation. Il va te faire la passation que tu dois prendre. Et tu vas télécharger ces fenêtres ici dans tes fenêtres. »
+   M10 reprend le poste de M3 : coordination générale, pose et allumage. M3 archive, puis écrit travail/M3/PASSATION-M3-M10.md. M10 rouvre ensuite dans son compte les fenêtres encore utiles. Le travail lourd sur les lots reste chez M40, pour ménager l'usage de M10.
