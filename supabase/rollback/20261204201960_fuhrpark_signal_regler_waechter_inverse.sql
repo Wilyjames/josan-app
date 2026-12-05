@@ -12,6 +12,17 @@ begin
 end
 $inv$;
 
+-- M40-P8 (05.12), décision D78 (forme D77 b) : REFUSE (55000) tant que 20261205101300 est posée — un des 4 corps porte
+--  encore le md5 qu'elle pose. Jouer d'abord l'inverse de 101300 (qui rend les corps de M12).
+do $g_d78$
+begin
+  if exists (select 1 from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace
+               and md5(p.prosrc) in ('4ed5b3e75e1e6b70d9aee71633a62f80', '9fad6b6850676f580164c65448919523', '99cfd02e942514fdc228cd39d00430b2', 'fbdcb3f8e8f1dae4fda9015822883757')) then
+    raise exception 'Inverse 20261204201960 refusé : 20261205101300 est posée — jouer d''abord son inverse' using errcode = '55000';
+  end if;
+end
+$g_d78$;
+
 -- _fz_tuev_soll : rendu au corps de 20261130020000 À L'OCTET
 create or replace function public._fz_tuev_soll(p_s jsonb, p_jetzt timestamptz default now(), p_leitung_ruht boolean default false)
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb)
