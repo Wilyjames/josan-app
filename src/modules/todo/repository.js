@@ -18,8 +18,7 @@ import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import { neueVorschlaege } from "./logic.js";
-import { aufgabenErinnerungen, erinnerungsId } from "./aufgabe.js";
-import { ohneServerDoppel } from "./serverErinnerung.js";   // M13 05.12 : double cloche client + serveur (T44), option A
+import { aufgabenErinnerungen, erinnerungsId } from "./aufgabe.js"; import { ohneServerDoppel } from "./serverErinnerung.js";   // M13 05.12 : double cloche client + serveur (T44), option A
 
 export { KOORD_KEY };
 
@@ -145,9 +144,7 @@ export const todoRepository = {
     // BUGS-947 JOSAN-V2-F20 / S195-2 — une relance RETIREE aujourd'hui ne
     // revient pas aujourd'hui. Voir ERINNERUNG_ZURUECK_KEY plus haut.
     const zurueck = { ...(await sGet(ERINNERUNG_ZURUECK_KEY, null) || {}) };
-    // M13 05.12 (option A, décision M3) : quand le serveur sonne aussi (notify:auto_taeglich), ne
-    // garder que ce qu'il n'a pas déjà sonné — voir serverErinnerung.js.
-    const neue = ohneServerDoppel(faellig.filter((n) =>
+    const neue = ohneServerDoppel(faellig.filter((n) =>   // M13 05.12 (option A, M3) : serveur T44 aussi allumé → seulement ce qu'il n'a pas sonné (serverErinnerung.js)
       buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag), S.todos || [], now, { an: serverAn, listen: glockenListen });
     // BUGS-947 S194-8 — la boucle parcourait `faellig`, donc elle rappelait
     // la porte des cloches pour CHAQUE echeance a chaque chargement ; seul
@@ -243,8 +240,7 @@ todoRepository.aufgabeErinnerungenVorschau = async function ({ now = new Date(),
   const faellig = aufgabenErinnerungen(S.todos || [], now);
   const buch = { ...(await sGet(ERINNERUNG_KEY, null) || {}) };
   const zurueck = { ...(await sGet(ERINNERUNG_ZURUECK_KEY, null) || {}) };
-  const neu = ohneServerDoppel(faellig.filter((n) => buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag),
-    S.todos || [], now, { an: serverAn, listen: glockenListen });   // M13 05.12 : la même règle que l'envoi
+  const neu = ohneServerDoppel(faellig.filter((n) => buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag), S.todos || [], now, { an: serverAn, listen: glockenListen });   // M13 05.12 : la même règle que l'envoi
   return { faellig: faellig.length, neu: neu.length };
 };
 // REV-TODO 3 (11.11.2026) — « Übernehmen » d'une proposition, sérialisé : au double tap, le second appel relit le magasin APRÈS le premier et rend null (no-op), au lieu d'un second « übernommen ».
