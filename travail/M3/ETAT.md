@@ -61,3 +61,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 2026-12-05T13:15:50Z Stand pour l'autre compte : travail/M3/STAND-AUTRE-COMPTE.md (point d'entrée unique, tenu à jour) + inbox/M10/20261205T131550Z-M3-LIRE-EN-PREMIER-stand.md.
 - 2026-12-05T13:25:04Z K2 en poste (compte M10) : point 1 annulé (M3 13:06Z) ; Mein digitaler Zwilling app Mitarbeiter — lot serveur R17 pas encore EN PROD, plan dans travail/M40/K2-PLAN.md, aucun code.
 - 2026-12-05T13:35:33Z train22 EN PROD (M13 train 2 + M11, front e3873c04c0, prod 13:30Z), cmp IDENTIQUE ×2, smoke 0, err24 0, aucune clé neuve ; verrou LIBRE. Suivants : lot Admin NZ (M13), M12 lot 3 (RC), int6 (K1), Mein Zwilling (M11).
+- 2026-12-05T13:56:41Z K2 : ERREUR signalée — le commit de fusion du bus 25c410b90e porte l’auteur par défaut au lieu de « K2 <k2@bus> » (poussé ; pas de force-push, donc non réécrit). Identité K2 fixée en config locale depuis.
