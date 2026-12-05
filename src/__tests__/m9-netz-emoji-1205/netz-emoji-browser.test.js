@@ -6,7 +6,8 @@
 //  de l'Einsatzleitung (Meine Ablauf-Schritte + Cockpit en lecture). Carte des clés : ./karte.js (prod EXACTE 0801 +
 //  qe_saisie aus + zurueck_garde an = 22f8e8bba995, + l'allumage de train20 : glocke_lot2 an, ressort_zwilling an). 390 / 1280 × clair / sombre. Aucun réseau hors 127.0.0.1.
 //   AVANT (clé absente, la carte de prod telle quelle) : les emoji sont là (témoin : le banc sait les voir).
-//   APRÈS (clé « an ») : AUCUN emoji visible dans le Cockpit, des icônes au trait à leur place, les mêmes textes sans l'emoji,
+//   APRÈS (clé « an ») : AUCUN emoji visible dans le Cockpit, des icônes au trait à leur place, les mêmes textes sans l'emoji
+//   (sauf les deux du hotfix « So entscheidet das Netz », exactement),
 //   et aucun autre défaut de l'audit (débordement, coupe, contraste, graisses, bouton hors carte) ; aucune erreur de console.
 //  EMOJI_BILDER=<dossier> : captures avant/ et apres/ par carte, et mesures.json.
 // ============================================================
@@ -123,7 +124,10 @@ describe.each(ALLE)("Netz › Abläufe %s", (k) => {
     expect(n.lesen.emoji).toEqual([]);
     expect(n.lesen.netzIc).toBeGreaterThan(3);
     expect(n.lesen.linien).toBeGreaterThan(a.lesen.linien);
-    expect(n.lesen.text).toBe(a.lesen.text);
+    // hotfix de la propriétaire (05.12, « So entscheidet das Netz », même clé) : les DEUX seules différences de texte voulues
+    const avantHotfix = a.lesen.text.replace(" Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst", "").replace("Fragt dich vorher z. B. alles mit Lohn oder Geld", "Fragt dich vorher z. B. Krankmeldung weitergeben");
+    expect(avantHotfix).not.toBe(a.lesen.text);
+    expect(n.lesen.text).toBe(avantHotfix);
   });
   it("après : aucun défaut de l'audit (emoji compris), aucune erreur de console", () => {
     const n = R[`apres-${k}`];

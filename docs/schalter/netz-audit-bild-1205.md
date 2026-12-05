@@ -16,6 +16,11 @@ Dazu (Audit-Mangel 4) im Cockpit **zwei Schriftstärken je Karte** (400 / `--fw-
 Sätze, große Zahlen, leere Zeilen. Diese Stärken stehen im Inline-Stil (also im DOM), deshalb hinter dem Schlüssel; die
 übrigen Punkte des Audits (Primärknopf, ≡, Listenwerte, `b`/`strong`) sind reines CSS und gelten ohne Schlüssel.
 
+Dazu der **Hotfix der Inhaberin (05.12)** für die Karte « So entscheidet das Netz »: Lohn wird nur einmal gesagt (die untere
+Zeile « Lohn entscheidest immer du. » bleibt, die dritte Spalte « Nur Lohn: immer du » entfällt), « Fragt dich vorher » bekommt
+ein Beispiel ohne Lohn (« z. B. Krankmeldung weitergeben »). Nur Anzeige: Stufen, Schlüssel und das Stufen-Abzeichen der Karten
+bleiben (`STUFEN_KLAR` in `netzCockpit.js`).
+
 ## Was es nie tut
 Keine Lesung, kein Schreiben, kein Server. Die Daten (`netzCockpit.js`, Feld `ic`) ändern sich nicht: die Übersetzung
 geschieht beim Zeichnen (`src/modules/tagesbericht/netzLinien.jsx`, Stärken: `S_AUDIT` in `NetzCockpit.jsx`).

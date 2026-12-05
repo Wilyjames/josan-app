@@ -33,7 +33,7 @@ import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAE
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
-import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
+import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, STUFEN_KLAR, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
 import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragtAn } from "../pauseFragt.js";   // M10-A10 (04.12) T11 : la vraie pause « fragt vorher » (clé netz:pause_fragt_1204 AUS : jamais monté)
 
@@ -408,7 +408,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       <div style={S.karte} data-cockpit="stufen">
         <h3 style={{ ...S.h, fontSize: "var(--fs-md)" }}>{tt(T.stufen_titel)}</h3>
         <ul style={{ ...S.raster, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))" }}>
-          {STUFEN.map((x) => (
+          {(li ? STUFEN_KLAR : STUFEN).map((x) => (   // hotfix 05.12 (propriétaire) : sous la clé, Lohn dit une fois (netzCockpit.js STUFEN_KLAR)
             <li key={x.key} style={S.zeile} data-cockpit-stufe={x.key}>
               <span aria-hidden="true" style={S.ic}>{netzIc(x.ic, li, { solo: true })}</span>
               <span style={S.text}><b>{tt(x.text)}</b><br />{tt(x.beispiel)}</span>
