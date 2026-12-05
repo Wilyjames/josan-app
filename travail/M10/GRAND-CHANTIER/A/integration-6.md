@@ -656,7 +656,7 @@ Liste complète des clés de l'int6 (15) : relevée sur les entrées neuves d'ET
 `read_from` du code client neuf.
 | clé | côté | lot / migration | dépend de |
 |---|---|---|---|
-| `netz:paie_schritt_1204` | serveur | T14 / 200300 (+201970) | `netz:geld_stufe1_1204` (int5) AN avant, sinon sans effet |
+| `netz:paie_schritt_1204` | serveur + client | T14 / 200300 (+201970) | `netz:geld_stufe1_1204` (int5) AN avant, sinon sans effet |
 | `netz:stufe3_vorschlag_1204` | serveur + client | T14 / 200320 | `netz:paie_schritt_1204` |
 | `netz:kunde_stufe3_1204` | serveur | T14 / 200310 | **NON ALLUMABLE** : décision de la propriétaire et les 40 gestes A13 manquent |
 | `netz:verteilung_1204` | serveur | T16 / 200500 (+201980) | — |
