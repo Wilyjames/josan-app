@@ -1,5 +1,6 @@
 # M40 · livré ↔ en prod (tenu par M40, D63)
-Prod = **afd5b1e51c** (M3, 05.12 07:10Z : adac-speichern ; avant : 92fc1205c6 primaire 06:27Z). Pose et allumage : M3 seulement, selon la règle des deux comptes.
+Prod = **afd5b1e51c** (M3, 05.12 07:10Z : adac-speichern ; avant : 92fc1205c6 primaire 06:27Z). Pose et allumage : M3 seulement, selon la règle des deux comptes. **Gel (décision 131) : la prod reste afd5b1e51c ; seuls passent les lots de M10/M40, dans l'ordre 29, 32, int6, C, B, D1, int7.**
+Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent AUS (testmodus_1201, arbzg_streng, woche_archivieren, treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt) ; 7 s'allument (vorwarnen, qe_saisie_1202, notifications:kv, verlauf:kv, tagesbericht:datenschutz, todo:frist_erinnerung, geld_sicht.material), allumage par M3 en cours.
 
 | Lot | Branche @tête | Statut | Prochaine étape |
 |---|---|---|---|
