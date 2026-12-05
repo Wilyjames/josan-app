@@ -117,3 +117,11 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Prochaine base : 36f731e830.
 
 ## 05.12 05:35Z — base prod = 08fbe1140e (intégration 5 de M10)
+
+## 05.12 · audit Glocke/Fuhrpark — correctifs livrés
+- Branche m12/audit-glocke-1205 @68c0acd2f6 (base afd5b1e51c), poussée.
+- C1 : migration 20261205100000_material_bestand_1064_inhalt (+ inverse supabase/rollback/…_inverse.sql) ; banc bestand-1064-inhalt-pglite rouge avant, vert après.
+- C2 : repository.js meldeNiedrigenBestand gardé par materialBestandServerSchalterAn (ligne-neutre, 3754 lignes) ; banc bestand-geste-unter-schalter rouge avant, vert après.
+- Bancs 231 fichiers : Berlin 231/231 ; UTC 229/231 (banc-spielen hérité d'afd5b1e51c ; t45 ⑦ volume < 1 s, timing sous charge, identique avec et sans C1).
+- Captures : C1/C2 ne changent aucun écran → les 24 « vorher » valent « nachher ».
+- D1–D10, F1–F5 : signalés, en attente de décision M3.
