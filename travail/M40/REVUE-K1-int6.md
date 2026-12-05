@@ -122,3 +122,5 @@ Ce que je relirai sur la nouvelle tête : K1-1, les fusions de 8de73ed3ef et de 
 - db-manifest vergleich : **0 écart** (3172 acceptés).
 - Build D70 : **140 assets**, 0 sous-domaine de projet dans dist/ ; dist/ supprimé.
 - Je n'ai pas rejoué : fuhrpark 1612, lots 456, audit+design 1284, lauf4 entier. Je reprends les chiffres de P8.
+
+**K1-10 levé (05.12 18:45Z, ordre de la propriétaire, ETAT de M3).** Le catalogue netz_schritt_steuerung_ende_katalog() a été relu : 21 conditions, sans argent ni paie. `zwilling:schritt_steuerung_1204` s'allume juste après la pose de l'int6. Rien ne change pour la relecture. Mon verdict suivant attend toujours une tête qui contienne 4673c252db (K1-14).
