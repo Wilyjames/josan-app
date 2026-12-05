@@ -1,0 +1,70 @@
+22c22
+< <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: 800; color: var(--tinte); line-height: 1.25;">💡 Was ist das hier?</h3>
+---
+> <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.25;">💡 Was ist das hier?</h3>
+30c30
+< <p data-cockpit-satz="" style="margin: 0px; font-size: var(--t-kopf); font-weight: 700; color: var(--tinte); line-height: 1.35;">Das Netz arbeitet automatisch</p>
+---
+> <p data-cockpit-satz="" style="margin: 0px; font-size: var(--t-kopf); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">Das Netz arbeitet automatisch</p>
+34c34
+< <span style="font-size: var(--t-display); font-weight: var(--fw-zahl); line-height: 1.05; color: var(--tinte);">1</span>
+---
+> <span style="font-size: var(--t-display); font-weight: var(--fw-text); line-height: 1.05; color: var(--tinte);">1</span>
+38c38
+< <span style="font-size: var(--t-display); font-weight: var(--fw-zahl); line-height: 1.05; color: var(--tinte);">5</span>
+---
+> <span style="font-size: var(--t-display); font-weight: var(--fw-text); line-height: 1.05; color: var(--tinte);">5</span>
+42c42
+< <span style="font-size: var(--t-display); font-weight: var(--fw-zahl); line-height: 1.05; color: var(--tinte);">1</span>
+---
+> <span style="font-size: var(--t-display); font-weight: var(--fw-text); line-height: 1.05; color: var(--tinte);">1</span>
+51c51
+< <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: 800; color: var(--tinte); line-height: 1.25;">🙋 Wartet auf dich (5)</h3>
+---
+> <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.25;">🙋 Wartet auf dich (5)</h3>
+57c57
+< <p style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">„Urlaubsantrag“ starten</p>
+---
+> <p style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">„Urlaubsantrag“ starten</p>
+71c71
+< <p style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">„Tankbeleg“ abschließen</p>
+---
+> <p style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">„Tankbeleg“ abschließen</p>
+84c84
+< <p style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">An „Urlaubsantrag“ erinnern</p>
+---
+> <p style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">An „Urlaubsantrag“ erinnern</p>
+96c96
+< <p style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">„Krankmeldung“ weitergeben</p>
+---
+> <p style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">„Krankmeldung“ weitergeben</p>
+108c108
+< <p style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">„Urlaubsantrag“ abschließen</p>
+---
+> <p style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">„Urlaubsantrag“ abschließen</p>
+120c120
+< <p style="margin: 0px; font-size: var(--fs-sm); color: var(--tinte); line-height: 1.45; font-weight: 700;">
+---
+> <p style="margin: 0px; font-size: var(--fs-sm); color: var(--tinte); line-height: 1.45; font-weight: var(--fw-text);">
+125c125
+< <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: 800; color: var(--tinte); line-height: 1.25;">🚧 Probleme (1)</h3>
+---
+> <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.25;">🚧 Probleme (1)</h3>
+131c131
+< <p style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt.</p>
+---
+> <p style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt.</p>
+140c140
+< <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: 800; color: var(--tinte); line-height: 1.25; display: flex; align-items: center; gap: var(--sp-2);">
+---
+> <h3 style="margin: 0px; font-size: var(--t-kopf); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.25; display: flex; align-items: center; gap: var(--sp-2);">
+158c158
+< <h3 style="margin: 0px; font-size: var(--fs-md); font-weight: 800; color: var(--tinte); line-height: 1.25;">So entscheidet das Netz</h3>
+---
+> <h3 style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.25;">So entscheidet das Netz</h3>
+182,183c182,183
+< <h3 style="margin: 0px; font-size: var(--fs-md); font-weight: 800; color: var(--tinte); line-height: 1.25;">📏 So läuft es</h3>
+< <p data-messung-satz="" style="margin: 0px; font-size: var(--fs-md); font-weight: 700; color: var(--tinte); line-height: 1.35;">Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen.</p>
+---
+> <h3 style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.25;">📏 So läuft es</h3>
+> <p data-messung-satz="" style="margin: 0px; font-size: var(--fs-md); font-weight: var(--fw-text); color: var(--tinte); line-height: 1.35;">Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen.</p>

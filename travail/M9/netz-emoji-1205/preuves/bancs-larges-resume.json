@@ -1,0 +1,38 @@
+{
+ "UTC": {
+  "fichiers": 434,
+  "tests": 5256,
+  "verts": 5245,
+  "rouges": 8,
+  "fichiers_rouges": {
+   "src/__tests__/m9-audit-netz-1205/audit-netz-browser.test.js": [
+    "aucun défaut dans les cartes",
+    "aucun défaut dans les cartes",
+    "aucun défaut dans les cartes",
+    "aucun défaut dans les cartes",
+    "aucun défaut",
+    "aucun défaut",
+    "aucun défaut",
+    "aucun défaut"
+   ]
+  }
+ },
+ "Europe-Berlin": {
+  "fichiers": 434,
+  "tests": 5256,
+  "verts": 5245,
+  "rouges": 8,
+  "fichiers_rouges": {
+   "src/__tests__/m9-audit-netz-1205/audit-netz-browser.test.js": [
+    "aucun défaut dans les cartes",
+    "aucun défaut dans les cartes",
+    "aucun défaut dans les cartes",
+    "aucun défaut dans les cartes",
+    "aucun défaut",
+    "aucun défaut",
+    "aucun défaut",
+    "aucun défaut"
+   ]
+  }
+ }
+}

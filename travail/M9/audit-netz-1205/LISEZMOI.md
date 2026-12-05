@@ -40,3 +40,11 @@ Branche m9/audit-netz-1205 @936217edc0 (base afd5b1e51c).
   1. netz-steuerung-tempo-1204-browser : banc de vitesse sensible à la charge, rouge connu. À rejouer seul.
   2. **zwilling-jumeau-1204-e2e-browser « md5 du DOM de <main> identique à la base »** : très probablement mes valeurs de graisse dans NetzCockpit.jsx (style en ligne, donc DOM changé). À vérifier ; ré-épingler le md5 avec la cause notée, ou trancher.
 - Reste à faire : finir les bancs larges en UTC et en Berlin ; le lot emoji (E) si M3 le décide.
+
+## REPRISE 05.12 ~10:50Z (nouvelle fenêtre M9) — voir travail/M9/netz-emoji-1205/LISEZMOI.md
+- Branche complète : défauts 1 à 6, banc et captures présents, rien de perdu à refaire.
+- netz-steuerung-tempo-1204-browser : vert SEUL en UTC (3/3) et en Berlin (3/3). Rouge de charge seulement. Il est aussi vert dans la passe large finale.
+- zwilling-jumeau ⑤ : cause exacte = les graisses en ligne de NetzCockpit.jsx. La base redonne les anciennes empreintes à l'octet ; le diff sans font-weight est vide (preuves dans netz-emoji-1205/preuves/).
+  - Une feuille CSS ne peut pas le faire : il faudrait !important, sous plafond exact.
+  - Tranché : graisses passées sous la clé netz:audit_bild_1205. L'empreinte d'origine est rétablie, sans ré-épinglage.
+- Conséquence : sous la carte de prod sans clé, CE banc d'audit montre 8 rouges (défaut 4 seul) tant que la clé est AUS.

@@ -1,0 +1,3342 @@
+{
+ "avant-390-light": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "⚠",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 16,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-390-dark": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "⚠",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 16,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-1280-light": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "⚠",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 16,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-1280-dark": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 0 »",
+        "span « 5 »",
+        "span « 2 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (2)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »",
+        "button.tb-knopf « Erneut laden »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »",
+        "p « Ein Teil konnte nicht gelade »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (2) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (2)",
+      "wert": "🚧 🧱 ⚠"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 2,
+     "700": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "⚠",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 16,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-390-light": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 61,
+   "netzIc": 45,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-390-dark": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 61,
+   "netzIc": 45,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-1280-light": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 61,
+   "netzIc": 45,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-1280-dark": {
+  "konsole": [],
+  "geklickt": [
+   true,
+   true,
+   true
+  ],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (2)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz lernt",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Was wäre, wenn?",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Entlastung Einsatzleitung",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Einstellung testen",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 61,
+   "netzIc": 45,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 0 Heute erledigt 5 Wartet auf dich 2 Probleme Heute erledigt: 0 · Wartet auf dich: 5 · Probleme: 2 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (2) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Ein Teil konnte nicht geladen werden. Erneut laden Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Das Netz lernt Vorschläge aus der Messung — nichts wird geändert, du entscheidest in der Steuerung. Engpässe: ein Vorschlag je Engpass Engpass Einsatzleitung (6 überfällig, meist 3 Werktage): Baustelle vorbereiten · 1. Verkehrsschilder bestellen — Frist verlängern 3 Werktage → 5 Werktage (Median aus 9 erledigten Schritten) Als Entwurf öffnen Fristen aus der Messung Baustelle vorbereiten · 1. Verkehrsschilder bestellen: Frist 3 Werktage → 5 Werktage (Median 5 Werktage aus 9 erledigten Schritten, letzte 30 Tage) Simulieren Fahrgemeinschaft ausfall · 1. Schritt: Frist 0 Werktage → 2 Werktage (Median 2 Werktage aus 7 erledigten Schritten, letzte 30 Tage) Simulieren Erinnern, wenn es oft zu spät wird Baustelle vorbereiten · 1. Verkehrsschilder bestellen: nur 33 % in der Frist (9 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). Als Entwurf öffnen Fahrgemeinschaft ausfall · 1. Schritt: nur 71 % in der Frist (7 mit Frist, letzte 30 Tage) → Entwurf (Werktage nach der Frist): Erinnerung 1 → Vertretung 2 → Leitung 4 Nur Erinnerung: weiter nur bei Schritten, die die Einstufung als „frei“ führt (nie Lohn, nie Geld). In der Steuerung geöffnet: dort simulieren, dann übernehmen oder verwerfen. Als Entwurf öffnen Lohn: nie angefasst. Geld: höchstens eine Erinnerung, nie verschoben — darüber entscheidest immer du. Was wäre, wenn? Spielt eine Lage durch, ohne etwas zu ändern. Nichts wird gespeichert oder gestartet. Jemand fällt aus Eine Funktion ist für ein paar Tage nicht da. Ein Ereignis passiert Zum Beispiel ein Unfall oder ein Termin, der fällig wird. Ereignis und Ausfall Ein Ereignis passiert, während eine Funktion fehlt. Mehr Arbeit Mehrere Abläufe kommen dazu. Welche Funktion fehlt? Disposition ▾ Ab in … Tagen Wie viele Tage? Wie lange dauert ein Schritt? So lange wie die Frist (Standard) ▾ Durchspielen Wenn Disposition vom 05.12. bis 14.12. fehlt, bleibt in den vom Netz verfolgten Schritten nichts liegen. Außerdem Vertretung für Disposition: ja (1) 0 Abläufe haben einen Schritt bei Disposition (auch künftige Starts warten dann). Vom Netz verfolgte Schritte: 0 offen (ohne die aus laufenden Abläufen) nicht gelesen: laufende Abläufe Dauer: jeder Schritt so lange wie seine Frist (Werktage, Feiertage RP). Annahme: jeder Vorschlag wird angenommen; ein Schritt, der ein eigener Ablauf ist, endet mit diesem; Werktage, Feiertage RP. Entlastung Einsatzleitung Welche Schritte der Einsatzleitung könnten Sicherung oder Fuhrpark übernehmen? Nur durchgespielt — nichts wird geändert. Durchspielen Einstellung testen Eine Änderung wird zuerst mit den letzten vier echten Wochen nachgespielt. Erst „Übernehmen“ speichert sie — als neue Version, jederzeit zurücksetzbar. Vorschlag aus der Messung — Median gemessen: 2 Werktage · 7 Fälle · letzte 30 Tage Was ändern? Eskalation ▾ Ablauf Fahrgemeinschaft ausfall ▾ Schritt Schritt 1 ▾ Wer nach wie vielen Werktagen über der Frist erinnert wird — für diesen Schritt (oder den ganzen Ablauf). Das Netz erinnert nur: es verschiebt nichts und erledigt nichts. Gilt jetzt: Standard (ohne eigene Kette) Geschützter Schritt (Lohn, Geld, Kunde oder nicht freigegeben): nur Erinnerung und Leitung — die Erinnerung bleibt ein Vorschlag, wie bisher. Stufen (Werktage nach der Frist) Erinnerung nach Werktagen Vertretung nach Werktagen Leitung nach Werktagen Geschäftsführung nach Werktagen Standard (ohne eigene Kette) Simulieren Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-el-390-light": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 2,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-el-390-dark": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 2,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-el-1280-light": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 2,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "avant-el-1280-dark": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Was ist das hier?",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p « Hier siehst du alle Abläufe  »",
+        "button.tb-hinweis « ❓ Wie funktioniert das? »"
+       ],
+       "600": [
+        "button.tb-knopf « Zuklappen »"
+       ],
+       "800": [
+        "h3 « 💡 Was ist das hier? »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Was ist das hier?",
+      "wert": "💡 ❓"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🟢Das Netz arbeitet automati »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "600/700/900",
+      "proben": {
+       "600": [
+        "span « Heute erledigt »",
+        "span « Wartet auf dich »",
+        "span « Probleme »"
+       ],
+       "700": [
+        "p « Das Netz arbeitet automatisc »"
+       ],
+       "900": [
+        "span « 1 »",
+        "span « 5 »",
+        "span « 1 »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🟢"
+     }
+    ],
+    "gewichte": {
+     "600": 3,
+     "700": 1,
+     "900": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Wartet auf dich (5)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Das Netz möchte etwas tun un »",
+        "p « Anlass: Meldung »",
+        "p « ✅ Dann wird der Ablauf gesta »"
+       ],
+       "600": [
+        "span.kf-chip « 🙋 Fragt dich vorher »",
+        "button.tb-knopf-prim « ✅ Ja, machen »",
+        "button.tb-knopf « ✋ Nein »"
+       ],
+       "700": [
+        "p « „Urlaubsantrag“ starten »",
+        "p « „Tankbeleg“ abschließen »",
+        "p « An „Urlaubsantrag“ erinnern »"
+       ],
+       "800": [
+        "h3 « 🙋 Wartet auf dich (5) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Wartet auf dich (5)",
+      "wert": "🙋 🚀 ✅ ✋ 🏁 🔔 ➡ 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "700": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [
+     {
+      "art": "emoji",
+      "wo": "Läuft gerade (0) · Gerade läuft kein Abl",
+      "wert": "🔄"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "700": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "Probleme (1)",
+      "wert": "400/600/700/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Hier hängt etwas. Ein Klick  »"
+       ],
+       "600": [
+        "button.tb-knopf « Nicht mehr verfolgen »"
+       ],
+       "700": [
+        "p « Tankbeleg: „Tankbeleg“ hängt »"
+       ],
+       "800": [
+        "h3 « 🚧 Probleme (1) »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "Probleme (1)",
+      "wert": "🚧 🧱"
+     }
+    ],
+    "gewichte": {
+     "400": 1,
+     "600": 1,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "div « 🎛️ Steuern🔍 Alles prüfenZe »",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "p.tb-hinweis « Zeigt, welche Abläufe automa »",
+        "p.tb-hinweis « Zeigt alle Einstellungen und »"
+       ],
+       "600": [
+        "button.tb-knopf « 🔍 Alles prüfen »",
+        "button.tb-knopf « 🛠 Expertenansicht »"
+       ],
+       "800": [
+        "h3 « 🎛️ Steuern »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "",
+      "wert": "🎛 🔍 🛠"
+     }
+    ],
+    "gewichte": {
+     "400": 2,
+     "600": 2,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So entscheidet das Netz",
+      "wert": "400/600/800",
+      "proben": {
+       "400": [
+        "span « Automatischz. B. Erinnerung  »",
+        "span « Fragt dich vorherz. B. alles »",
+        "span « Nur Lohn: immer duAlles mit  »"
+       ],
+       "600": [
+        "b « Automatisch »",
+        "b « Fragt dich vorher »",
+        "b « Nur Lohn: immer du »"
+       ],
+       "800": [
+        "h3 « So entscheidet das Netz »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So entscheidet das Netz",
+      "wert": "⚡ 🙋 💶"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "600": 3,
+     "800": 1
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [
+     {
+      "art": "graisses",
+      "wo": "So läuft es",
+      "wert": "400/700/800",
+      "proben": {
+       "400": [
+        "li « Engpass: Einsatzleitung — 6  »",
+        "li « Das Netz hat 4 Schritte selb »",
+        "p.tb-hinweis « Gemessen an den Schritten, d »"
+       ],
+       "700": [
+        "p « Letzte 30 Tage: 52 Schritte  »"
+       ],
+       "800": [
+        "h3 « 📏 So läuft es »"
+       ]
+      }
+     },
+     {
+      "art": "emoji",
+      "wo": "So läuft es",
+      "wert": "📏"
+     }
+    ],
+    "gewichte": {
+     "400": 3,
+     "700": 1,
+     "800": 1
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [
+    "💡",
+    "❓",
+    "🟢",
+    "🙋",
+    "🚀",
+    "✅",
+    "✋",
+    "🏁",
+    "🔔",
+    "➡",
+    "💶",
+    "🔄",
+    "🚧",
+    "🧱",
+    "🎛",
+    "🔍",
+    "🛠",
+    "⚡",
+    "📏"
+   ],
+   "linien": 2,
+   "netzIc": 0,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-el-390-light": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 46,
+   "netzIc": 44,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-el-390-dark": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 46,
+   "netzIc": 44,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-el-1280-light": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 46,
+   "netzIc": 44,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ },
+ "apres-el-1280-dark": {
+  "konsole": [],
+  "karten": [
+   {
+    "karte": "Was ist das hier?",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Das Netz arbeitet automatisch",
+    "defekte": [],
+    "gewichte": {
+     "600": 3
+    }
+   },
+   {
+    "karte": "Wartet auf dich (5)",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Läuft gerade (0) · Gerade läuft kein Abl",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 1
+    }
+   },
+   {
+    "karte": "Probleme (1)",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 3
+    }
+   },
+   {
+    "karte": "Steuern",
+    "defekte": [],
+    "gewichte": {
+     "400": 2,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So entscheidet das Netz",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 3
+    }
+   },
+   {
+    "karte": "So läuft es",
+    "defekte": [],
+    "gewichte": {
+     "400": 3,
+     "600": 2
+    }
+   },
+   {
+    "karte": "Automatik pausieren – das Netz fragt vor",
+    "defekte": [],
+    "gewichte": {
+     "400": 1,
+     "600": 2
+    }
+   }
+  ],
+  "lesen": {
+   "emoji": [],
+   "linien": 46,
+   "netzIc": 44,
+   "text": "Was ist das hier? Zuklappen Hier siehst du alle Abläufe im Betrieb – zum Beispiel Urlaubsantrag, Krankmeldung, Tankbeleg. Das Netz kümmert sich automatisch darum, dass jeder Schritt zur richtigen Person kommt und nichts liegen bleibt. Wenn es dich braucht, steht es unter „Wartet auf dich“. Wie funktioniert das? Das Netz arbeitet automatisch 1 Heute erledigt 5 Wartet auf dich 1 Probleme Heute erledigt: 1 · Wartet auf dich: 5 · Probleme: 1 Wartet auf dich (5) Das Netz möchte etwas tun und fragt dich vorher. „Urlaubsantrag“ starten Anlass: Meldung Fragt dich vorher Dann wird der Ablauf gestartet. Dann passiert nichts. Die Vorlage dieses Ablaufs fehlt. Bitte in der Expertenansicht prüfen. Ja, machen Nein „Tankbeleg“ abschließen Anlass: abgeschlossener Vorgang Fragt dich vorher Dann wird deine Entscheidung vermerkt; den Schritt erledigt der laufende Ablauf. Dann passiert nichts. Ja, machen Nein An „Urlaubsantrag“ erinnern Fragt dich vorher Dann bekommt die zuständige Stelle eine Erinnerung. Dann passiert nichts. Ja, machen Nein „Krankmeldung“ weitergeben Fragt dich vorher Dann wird es weitergegeben an die nächste Stelle. Dann passiert nichts. Ja, machen Nein „Urlaubsantrag“ abschließen Nur Lohn: immer du Dann wird der Schritt abgeschlossen. Dann passiert nichts. Ja, machen Nein Läuft gerade (0) · Gerade läuft kein Ablauf. Probleme (1) Hier hängt etwas. Ein Klick zeigt, was zu tun ist. Tankbeleg: „Tankbeleg“ hängt – das Abschließen wurde abgelehnt. Nicht mehr verfolgen Steuern Alles prüfen Zeigt, welche Abläufe automatisch laufen dürfen. Expertenansicht Zeigt alle Einstellungen und Listen wie bisher. So entscheidet das Netz Automatisch z. B. Erinnerung an offenen Urlaubsantrag Fragt dich vorher z. B. alles mit Lohn oder Geld Nur Lohn: immer du Alles mit Geld/Lohn bestätigst du selbst Lohn entscheidest immer du. So läuft es Letzte 30 Tage: 52 Schritte erledigt, 72 % in der Frist, meist nach 2 Werktagen. Engpass: Einsatzleitung — 6 Schritte überfällig, meist 3 Werktagen Das Netz hat 4 Schritte selbst abgeschlossen. Gemessen an den Schritten, die das Netz verfolgt hat. Automatik pausieren – das Netz fragt vorher Automatik pausieren Alle Stufen gehen zurück auf „fragt vorher“. Das Netz bleibt im echten Betrieb: es schlägt vor, du sagst Ja oder Nein."
+  }
+ }
+}
