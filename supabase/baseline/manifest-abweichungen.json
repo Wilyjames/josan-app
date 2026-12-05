@@ -3052,6 +3052,10 @@
       "koerper:netz_schritt_ende_objekt(p_anlass text, p_signal text)",
       "koerper:tagesbericht_netz_lage(p_bis timestamp with time zone)"
     ],
+    "20261205100700": [
+      "funktion:netz_zurueck_garde_an()",
+      "koerper:netz_zurueck_garde_an()"
+    ],
     "20261204202010": [
       "funktion:ln_mail_verlauf_eintragen(p_versand_id bigint)",
       "koerper:ln_mail_verlauf_eintragen(p_versand_id bigint)"

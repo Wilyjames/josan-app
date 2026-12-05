@@ -2745,6 +2745,26 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:zurueck_garde_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-zurueck-garde-1205.md",
+   "migration": "20261205100700_netz_steuerung_zurueck_garde.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 29, réponse 29 de M3 ; D63/D64/D65 de M40) : AUS (clé absente) = netz_steuerung_zurueck de 20261202000520 à l'octet (le bloc « lot 29 » ne joue pas). AN = sous la décision du 02.12 « tous les Abläufe » EN VIGUEUR (netz_echt_alles_tx()), un retour vers une version qui n'est PAS netz_echt_alles.vorher_version est refusé (22023, message allemand lisible par le client) si son plan baisse une ligne de classe paie (netz_motor_schutz_element = 'paie') ou si un défaut stufen_standard tombe sous le défaut en vigueur ; rien n'est écrit. Le retour sur vorher_version (l'interrupteur en un clic de 000520) reste permis, à l'identique. Hors de la décision : comme hier. Aucun calcul de paie, aucune donnée de paie lue, aucune écriture. Inverse : refuse 55000 sous la clé. RESTE AUS jusqu'au GO M3 ; aucun préalable (la garde ne lit que la décision déjà posée)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:schritt_steuerung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
+   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
+  },
+  {
+   "quelle": "read_from",
    "cle": "ln:mail_verlauf_1204",
    "prod": null,
    "staging": null,
