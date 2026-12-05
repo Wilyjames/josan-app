@@ -386,3 +386,76 @@ RC a rendu NON sur c692460e37 pour un seul constat bloquant, C-4 (travail/M40/RE
 
 ### Clés à allumer après la pose
 Inchangées : les 16 clés de la section précédente, toutes AUS. Je n'allume rien.
+
+## C sur le train25 (M40-P8, 05.12 ~19:36–20:42Z) — branche `p8/c-sur-train25-1205`, tête **78df0b5901**
+Demande de M3 (19:34Z), pour le train26 : partir de C **07257f7ae9** (C-4 corrigé, GO de RC) et fusionner `m3/train25-1205` @**9a974c34a3** dans une branche neuve, `p8/c-sur-train25-1205`. `m10/c-integration-1204` n'est pas touchée. Merges seulement, aucun rebase.
+
+### 1. Commits
+| commit | objet |
+|---|---|
+| 99f01c3197 | fusion de la prod 9a974c34a3 (D67), 9 conflits, détaillés au §2 |
+| 8771edde01 | C4-D5 couvert par B3 en prod : `teilbetragAn` retiré, banc c5 adapté, fiche mise à jour (§3) |
+| 78df0b5901 | lauf4 réglé par ses générateurs (D61) : `TZ=Europe/Berlin node scripts/v10/lauf4/{liens.mjs, liens.mjs --plan, leser-anker-poser.mjs, kontrollen.mjs}` ; `kontrollen.mjs --pruefen` sort rc 0 |
+
+### 2. Conflits (99f01c3197)
+- **src/modules/projekte/repository.js** (code) : arbitrage de M3.
+  - La ligne de la **prod** est prise telle quelle : M10-B3 02dd68c1cd, décision de la propriétaire. `betragGen` se calcule sans clé et `betragBeantragt` garde le demandé.
+  - La branche `teilbetragAn()` de C sort du chemin, son import aussi : pas de double calcul. Le fichier est maintenant **identique à celui de la prod**.
+- **ETAT-CIBLE.json / .md** : union D59 par clé. Les entrées de la prod sont recopiées telles quelles, après leur prédécesseur dans la prod.
+  - json : + `fuhrpark:glocke_lot3_1205`, `zwilling:mein_zwilling_1205`, `zwilling:admin_voll_1205`, soit 311 entrées, 0 doublon ;
+  - md : + 9 lignes de la prod (audit_bild, mein_zwilling, lot 3, admin_voll, les 4 clés de B, emoji_lot4) ;
+  - `zwilling:schritt_steuerung_1204` : une seule ligne, en .json comme en .md.
+- **manifest-abweichungen.json** : union par version (`ausstehend` + 102200, 112300).
+- **vertretung-pglite.test.js** : NACH en union triée sans doublon (+ 100930, 100940, 102200, 112300), avec les commentaires de la prod.
+- **LAUF-4** : ANKER-APP-A-POSER, LIENS-LAUF-4, LIENS-PLAN et drehbuch/2026-11-26.kontrolle.json sont pris côté prod, puis régénérés (78df0b5901).
+- Fusionnés sans conflit, mais modifiés des deux côtés (**à relire par RC**) :
+  - `LvLosePanel.jsx` : la prod ajoute `key={antragLos}` sur TrackerAntrag ; C ajoute l'en-tête `lvSummeKopf` (D2b, sous clé). Lignes distinctes.
+  - `TrackerAntrag.jsx` : la prod (B3) remet `crid` à neuf à chaque changement de Los ; C passe `nachtragNr` au PDF (D4). Lignes distinctes, intentions indépendantes.
+
+### 3. C4-D5 et la clé `projekte:nachtrag_teilbetrag_1204` (8771edde01)
+- `trackerSchalter1204.js` : `teilbetragAn` et `TEILBETRAG_SCHALTER` sont supprimés, car plus rien ne les lit.
+- Banc `offenbach-tracker-1204-c5-schalter`, bloc C4-D5, adapté à la règle en prod (demande de M3). Sous AUS (clé absente et « aus »), il attend le montant accordé : `betrag` 40,00 €, `betragBeantragt` 160,00 €, Erlös 4000 ct. « an » ne change rien. L'accord entier reste inchangé. Les autres blocs du banc ne bougent pas.
+- Les bancs de B3 ne sont pas touchés (`b3-nachtrag-teilgenehmigt-erloes-1204`, `b3-export-ohne-preis-1204`) ; ils sont verts.
+- **La clé ne pilote plus rien.** Elle sort de la liste des clés à allumer de C, et sa fiche porte « couvert par B3 en prod ».
+- Effet de bord attendu : le rouge VOULU « DÉFAUT D5 » de `offenbach-tracker-1204-defauts-kreis` passe au vert, puisque la prod corrige ce défaut. Il reste **9** rouges voulus dans projekte au lieu de 10.
+
+### 4. Preuve 137
+- **(A)** 9a974c34a3 est ancêtre de la tête. Il contient la prod du journal : train22 à 24, lot 3, lot Admin, B, M13, NZ et le lot 4 de M12. Les bancs ont été refaits après la fusion.
+- **(B)** Delta e3873c04c0 → 9a974c34a3, croisé avec C :
+  - migrations 100930, 100940, 102200 et 112300 : aucune ne touche `ln_nummer_*`, `ln_mail_*` ni l'edge `ln-mail` ;
+  - fichiers communs : les registres (§2), et en code `repository.js` (arbitré), `LvLosePanel.jsx` et `TrackerAntrag.jsx` (fusion automatique, lignes distinctes).
+  - **Recouvrement NON VIDE côté code** : relecture par RC.
+- **(C)** Inchangé : 202030 redéfinit `ln_nummer_ziehen` (base 0bb10576…) et `ln_nummer_zuordnen` (base 5e49a5b0…). Le delta ne les touche pas. Le banc C-4 vérifie encore les md5 de base à l'octet.
+
+### 5. Bancs sur 78df0b5901 (UTC PUIS Europe/Berlin, `--maxWorkers=1`, un groupe à la fois sous `flock`)
+| groupe | UTC | Berlin |
+|---|---|---|
+| projekte (src/modules/projekte : C, B3, c5, C-4 et voisins) | 1335 verts + **9 rouges VOULUS** (D-C3 et D1–D6, liste de référence moins D5, maintenant corrigé par la prod) | idem, identiques nom par nom |
+| x : bancs du delta de prod hors projekte (64 fichiers), circuit Offenbach C2 Chromium, m13-ln-format, t12-etat-cible, vertretung, netz-echt-alles | 778/779 ; 1 rouge de course : `design.klassen-existieren` a lu un fichier temporaire `.tb-ersatz-basis-*.jsx` créé puis supprimé par `tb-ersatz-bericht-tag` (prod) → **6/6 seul** | **779/779** |
+| fuhrpark (tous) | 1576/1576 | 1576/1576 |
+| audit-* + design.* | 1297/1297 | 1297/1297 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction | 2402 verts, 5 sautés, 0 rouge |
+- En plus, c5 + `b3-nachtrag-teilgenehmigt-erloes-1204` + `b3-export-ohne-preis-1204` : 19/19 en UTC et en Berlin.
+- `kontrollen.mjs --pruefen` : rc 0 (deux passes).
+- Manifeste `db-manifest.mjs vergleich` : **0 écart** (2721 acceptés), en UTC et en Berlin.
+- Build avec les 4 `VITE_SUPABASE_*` factices (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles dans dist/ : 0, 0, 0, 0. dist/ supprimé, rien de commité.
+- Poussée : `p8/c-sur-train25-1205` @**78df0b5901** (branche neuve).
+
+### 6. Pour la pose
+- Migrations : 20261204202010 → 202020 → 202030. Ensuite, redéployer l'edge `ln-mail`.
+- Inverses (gardes C-4) : 202030⁻¹ → 202020⁻¹ → 202010⁻¹, chaque clé AUS d'abord.
+- Rien de la prod n'est à fusionner à la pose : le train25 est contenu.
+
+### Clés à allumer après la pose
+Nouvelle liste ordonnée de C : **15 clés**. `projekte:nachtrag_teilbetrag_1204` en est retirée, car elle est couverte par B3 en prod. Toutes AUS à la pose ; je n'allume rien.
+1. Serveur :
+   1. `ln:mail_signatur_pflicht_1204`, après 202020 et l'edge ;
+   2. `ln:mail_verlauf_1204`, après 202010 et l'edge ;
+   3. `ln:nummer_geburt_rolle_1204`, après 202030 ;
+   4. `ln:mail_baustelle_1204` ;
+   5. `ln:mail_regeln_1204`, après le redéploiement de l'edge, avec cmp avant et après ;
+   6. `ln:mail_nummer_pflicht_1204`, seulement après la pose des lettres F/K/L/M sur les 4 projets ; sinon, tout LN est refusé.
+2. Client :
+   7. `ln:freigabe_buero_lnprojekt_1204` ; 8. `ln:nummer_kopf_1204` ;
+   9. `projekte:budget_bestellt_referenz_1204` ; 10. `projekte:ln_menge_ab_null_1204` ; 11. `projekte:ln_zeile_korrigieren_1204` ; 12. `projekte:lv_summe_tracker_1204` ; 13. `projekte:rechnung_mehrere_ln_1204`.
+3. 14. `ln:versand_text_1204` et 15. `ln:versand_spur_1204`, après la porte visuelle et un GO de M3.
