@@ -201,7 +201,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           Leistungszeitraum §133), par A-NUMMER (clé universelle du chantier,
           éventuellement ∩ Einsatzzeitraum §139), ou par LEISTUNGSZEITRAUM
           (toutes les Baustellen de la période §88). */}
-      {darfSchreiben && <Sec n="🎯" t="Rechnung zuordnen — Manuell · A-Nummer · Leistungszeitraum"
+      {darfSchreiben && <Sec n="🎯" t="Rechnung zuordnen — Manuell · A‑Nummer · Leistungszeitraum"
         sub="Rechnung immer aus der Ausgangstabelle. Drei Modi: MANUELL = eine Baustelle, OHNE Leistungszeitraum (direkt 1:1) · A-NUMMER = alle Baustellen mit dieser Auftragsnummer (optional nur im Zeitraum) · LEISTUNGSZEITRAUM = alle Baustellen der Periode. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
           {/* (1) Rechnung — immer aus dem Ausgang */}
