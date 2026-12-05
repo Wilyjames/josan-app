@@ -7,7 +7,7 @@
 //  Zuordnung — permis, TÜV, seconde voiture et droit y sont jugés — et la
 //  réponse au Mitarbeiter nomme la voiture. « Beantworten » seul reste là.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { fzI, fzS } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; mots deja a l ecran de ce fichier (l.21 le toast, l.29 l option vide)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { anfrageZuordnen } from "../anfrageZuordnen.js"; import { fz02An } from "../fz02Schalter.js";   // FZ-02 : AUS = rien
@@ -20,7 +20,7 @@ export default function AnfrageZuordnen({ fp = {}, anfrage = null, akteur = "", 
     const fz = fahrzeuge.find((f) => f.id === fzId);
     if (!fz) { toast && toast(tt("Fahrzeug wählen"), "err"); return; }
     try { await anfrageZuordnen({ fp, anfrage, fahrzeug: fz, akteur });
-      toast && toast("✓ " + tt("Fahrzeug zugeordnet — der Mitarbeiter wurde benachrichtigt")); }
+      toast && toast(fzS("✓") + tt("Fahrzeug zugeordnet — der Mitarbeiter wurde benachrichtigt")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (<span className="kf-lt-akt no-print" data-testid="fuhrpark-anfrage-zuordnen" data-id={anfrage.id}>
@@ -28,6 +28,6 @@ export default function AnfrageZuordnen({ fp = {}, anfrage = null, akteur = "", 
       <option value="">{tt("Fahrzeug wählen")}</option>
       {fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
     </JosanWahl>
-    <button className="btn-ghost sm" disabled={!fzId} title={!fzId ? tt("Fahrzeug wählen") : ""} onClick={los}>🚗 {tt("Zuordnen & beantworten")}</button>
+    <button className="btn-ghost sm" disabled={!fzId} title={!fzId ? tt("Fahrzeug wählen") : ""} onClick={los}>{fzI("🚗")}{tt("Zuordnen & beantworten")}</button>
   </span>);
 }
