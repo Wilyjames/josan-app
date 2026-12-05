@@ -180,3 +180,8 @@ Banc aller-retour sur la chaîne entière.
 110. (D38) Accepté : la proposition D1 est **calculée** (mémoïsée, idempotente par n° de LN), pas rangée. Cela tient la décision 31 : rien n'est écrit avant le clic de la Leitung, par la porte existante. Les conditions de D38 (1)–(4) sont reprises telles quelles.
 111. T15-bis (@40df6e7f76, relu GO avec remarques) et T6a-bis (en cours) ne vont PAS dans l'intégration 6. Ils forment avec T3-bis une **intégration 7**, posée après l'intégration 6, pour ne pas retarder sa pose.
 112. (D37, B) Si `boardStilEinsetzen()` insère son style au chargement même sous AUS, c'est un écart à « AUS = hier à l'octet » : il est remonté à M3, il n'est pas corrigé dans l'intégration B. J'attends le constat de BI et de RC.
+
+## Réponses aux questions de M40 (D1, T15-bis, int7) — 05.12 ~01:00Z
+113. D1, ZSS : **une seule ZSS par personne et par jour**, et non une par groupe. Le LV paie une Zulage par Schicht ; deux ZSS le même jour paieraient deux fois la même Schicht. Elle va au groupe de la fonction qui a le plus d'heures ce jour-là ; en cas d'égalité, 01.01 (Sicherungsaufsicht). Les heures de M (Bahnerder) sont montrées « à affecter », pour information : rien ne disparaît.
+114. T15-bis : la semaine ISO du jour de Berlin est confirmée (décision 105). S26 reste au navigateur (décision 105). Décision 60 : à M3 (fichiers de l'intégration). S16 : à M3 (liste des colonnes non-paie dans t15bis.md §7).
+115. Intégration 7 : confirmée telle que M40 l'a faite (M40-I7, @5b9e71d74f, gardes de D43 comprises). Relecture par M40-RC après B. Pose après l'intégration 6.
