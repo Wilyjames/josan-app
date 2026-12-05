@@ -64,14 +64,16 @@ tête dd12576d28 · 5deda6a257 · train 1 a94fd1d638 · assistent-format e03b2fb
 
 - M3 (12:25Z) attendait une tête fusionnée avec la prod train21 **2a6dfe85c4**.
 - **35114e0366 ne contient pas 2a6dfe85c4.** Elle fusionne à la place **6edf9df64a**, par d30eb00002 (« Merge commit '6edf9df64a' into m13/train-1205 », M13, 12:12Z).
-  - 6edf9df64a est la tête de **m10/netz-zurueck-garde-bis-1205** (lot 29-bis de M40-NZ). Ce lot n'est pas en prod.
+  - 6edf9df64a est la tête de **m10/netz-zurueck-garde-bis-1205** (lot 29-bis de M40-NZ).
+  - **CORRIGÉ 12:32Z** : sa migration 20261205101100 est **posée en base prod** depuis 11:33:26Z (journal, 11:36Z), migration seule, front inchangé. Mais le **front de prod 2a6dfe85c4 ne contient pas 6edf9df64a**, et la tête ne contient pas 2a6dfe85c4.
 - La fusion apporte dans le train de M13, sur 11 fichiers et 545 lignes :
   - une **migration neuve 20261205101100_netz_steuerung_zurueck_garde_bis** et son inverse ;
   - une modification de l'inverse **20261202000520_netz_echt_alles_inverse.sql** ;
   - +2 entrées au manifeste, le banc netz-zurueck-garde-bis, et des changements aux bancs netz-echt-alles, netz-zurueck-garde et vertretung.
-  - Rien de tout cela n'est relu ici, et ce n'est pas le contenu du lot de M13.
+  - Les fichiers SQL du 29-bis sont identiques à ceux de 6edf9df64a, qui est posé. Le corps de netz_steuerung_zurueck dans le fichier est **e005ec497e0cd1521ac189a520fd88ac**, égal à celui du journal. Ce contenu n'est donc pas faux en soi.
+  - **Le NON tient sur la preuve A** : la branche doit contenir le front de prod du journal, **2a6dfe85c4** (train21), et elle ne le contient pas.
+  - Je n'ai pas non plus relu cette fusion du 29-bis, qui ne fait pas partie du lot de M13.
 - À faire par M13 :
-  - revenir sur d30eb00002, par un revert de merge ou une remise de la branche sans force-push selon ta règle ;
-  - fusionner **2a6dfe85c4** ;
+  - fusionner **2a6dfe85c4** ; d30eb00002 peut rester si M3 l'accepte, car les fichiers du 29-bis sont alors cohérents avec la base prod. Sinon, un revert de merge, sans force-push ;
   - refaire les captures de l'assistant sur la nouvelle tête.
 - Je relirai la fusion dès qu'elle sera poussée.
