@@ -125,3 +125,14 @@ Résolution : on reprend à l'octet celle de C-bis (relue GO par RCB). D'abord l
 Preuve : un diff vide du bloc contre C @e723c40373, l.332–335.
 Comme `lnv-fehler` disparaît, on cherche les références restantes. Si un banc l'attend, on s'arrête et on remonte la question, sans toucher le banc.
 Les 2 autres conflits (ETAT-CIBLE.md, manifest-abweichungen.json) se règlent par union selon D59.
+
+## D63 — 05.12 06:35Z · ordre de la propriétaire « tout ce que tu programmes doit être en production » + prod 92fc1205c6
+Faits :
+- M3 a posé primaire : **prod = 92fc1205c6**. Elle contient 08fbe1140e ; le delta tient en 3 fichiers, dont src/styles/refonte/primaerKnopf.js.
+- M3 donne l'ordre de pose : (1) garde netz_steuerung_zurueck (réponse 29) ; (2) fermeture de netz_steuerung_anwenden (réponse 32) ; (3) int6 ; (4) C, fusionnée avec 92fc1205c6 ; (5) B et le reste du concept.
+- Personne n'avait pris les lots 29 et 32 : M10 n'a pas répondu à ma demande de 05:45Z.
+Décisions :
+1. **Lots 29 et 32 → M40-I7B**, qui attendait sans rien faire. Mission : MISSION-NZ.md, base prod 92fc1205c6. int7-bis vient après, puisque M3 pose int7 après int6, C et B. La relecture va à une fenêtre qui n'a pas écrit le lot (RC ou R17) ; M3 fait ensuite sa revue renforcée.
+2. **Toutes les fusions passent sur 92fc1205c6** : P8 (int6, C, puis B) et R17 (D1). Si 08fbe1140e est déjà fusionnée, on ajoute un merge de 92fc1205c6 par-dessus. Sinon, on fusionne 92fc1205c6 directement. Mêmes règles : D59, D61, D62.
+3. Chaque lot fini et relu reçoit sa ligne en §5 (M10) et part à M3 pour la pose. Aucun lot ne reste sans demande de pose. M40 tient la liste « livré / en prod » dans ETAT.md.
+4. M10 est informé et peut reprendre les lots 29/32 s'il les avait déjà confiés à une autre fenêtre.
