@@ -1,0 +1,700 @@
+diff --git a/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx b/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx
+new file mode 100644
+index 0000000000..caaa21c5c2
+--- /dev/null
++++ b/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx
+@@ -0,0 +1,188 @@
++// ============================================================
++//  K2 (05.12.2026) — « MEIN DIGITALER ZWILLING » DANS L'APP MITARBEITER (clé zwilling:mein_zwilling_1205), le client.
++//   ① AUS (sans carte, module seul, clé « aus », clé « ein », clé an sans module) : MeinZwillingPlatz rend "" et ne LIT
++//      RIEN ; Heute (MaHeute, 4 moments du seed de DEV) = l'empreinte de la prod d'hier, OCTET pour OCTET ; aucune
++//      feuille de style posée ;
++//   ② AN : vue empruntée (nurLesen) → "" et rien n'est lu ; sinon la carte, une seule lecture serveur ;
++//   ③ l'écran : mes fonctions, les 4 lignes (Meine Schritte, Meine Aufträge, Meine Signale, Meine Vertretung) avec ce
++//      que le SERVEUR a rendu, rien d'autre ; chaque feuille ;
++//   ④ sans fonction : UN état vide propre (aucune des 4 lignes) ; lecture en échec : « nicht gelesen » ;
++//   ⑤ montage : import STATIQUE dans MaHeute.jsx (aucun morceau neuf), aucun intouchable touché ; aucun mot d'argent ou
++//      de paie à l'écran.
++//  (Les gestes, cliqués pour de vrai : banc Chromium mein-zwilling-ma-browser.test.js.) Données inventées.
++// ============================================================
++import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
++import { createHash } from "node:crypto";
++import { readFileSync, appendFileSync } from "node:fs";
++import { createElement } from "react";
++import { renderToStaticMarkup } from "react-dom/server";
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
++
++const R = vi.hoisted(() => ({ rufe: [] }));
++vi.mock("../../modules/tagesbericht/repository.js", async (orig) => {
++  const echt = await orig();
++  return { ...echt, tagesberichtRepository: { ...echt.tagesberichtRepository,
++    meinZwillingLesen: () => { R.rufe.push("meinZwillingLesen"); return new Promise(() => {}); },
++    auftragUebernehmen: () => { R.rufe.push("auftragUebernehmen"); return Promise.resolve({ fehler: "banc" }); } } };
++});
++
++const MeinZwillingPlatz = (await import("../../modules/maHeute/components/MeinZwillingPlatz.jsx")).default;
++const MeinZwillingMa = (await import("../../modules/maHeute/components/MeinZwillingMa.jsx")).default;
++const { TEILE, MZMA_CSS } = await import("../../modules/maHeute/components/MeinZwillingMa.jsx");
++const { MZ_LEER, MZ_NICHT_GELESEN } = await import("../../modules/tagesbericht/components/MeinZwilling.jsx");
++const MaHeute = (await import("../../modules/ma-design/MaHeute.jsx")).default;
++const { heuteSeed } = await import("../../modules/ma-design/vorschau/heuteSeed.js");
++
++const Z = "zwilling:mein_zwilling_1205";
++const M = { "tagesbericht:modul": "an" };
++const karte = (k) => schalterLeserSetzen(k === null ? null : () => k);
++const html = (el) => renderToStaticMarkup(el);
++const md5 = (s) => createHash("md5").update(s).digest("hex");
++beforeEach(() => { R.rufe.length = 0; vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-09T09:30:00")); });
++afterEach(() => { schalterLeserSetzen(null); vi.useRealTimers(); });
++
++export const DATEN = {
++  heute: "2026-12-09",
++  funktionen: [{ funktion_id: "lager", name: "Lager", als: "haupt" }, { funktion_id: "fp", name: "Fuhrpark", als: "vertretung" }],
++  schritte: [{ kette_id: "funktion_folge:lager_check:a1", aufgabe_id: "kette:funktion_folge:lager_check:a1:folge_2", ablauf_id: "lager_check",
++    name: "Lager-Check", nr: 2, anzahl: 3, titel: "Warnleuchten zählen", funktion_id: "lager", funktion: "Lager", frist: "2026-12-10",
++    naechster: { nr: 3, funktion_id: "fp", name: "Fuhrpark" } }],
++  schritte_gelesen: true,
++  auftraege: [{ id: "tba-aaaaaaaa-0002", titel: "Kabeltrommel holen", funktion: "Lager", als: "haupt", frist: "2026-12-10T10:00:00Z", empfang: null },
++    { id: "tba-bbbbbbbb-0002", titel: "Reifendruck prüfen", funktion: "Fuhrpark", als: "vertretung", frist: null, empfang: { art: "uebernommen", von_mir: true } }],
++  signale: [{ typ: "fahrzeug_bedarf", funktion_id: "fp", funktion: "Fuhrpark" }],
++  vertretung: { ich_vertrete: [{ funktion_id: "fp", funktion: "Fuhrpark", datum: "2026-12-09", rang: 1, titular: "Paula Probe" }],
++    mich_vertreten: [{ funktion_id: "lager", funktion: "Lager", rang: 1, name: "Otto Test", heute: false }] },
++};
++const LEER = { heute: "2026-12-09", funktionen: [], schritte: [], schritte_gelesen: true, auftraege: [], signale: [], vertretung: { ich_vertrete: [], mich_vertreten: [] } };
++
++function heuteHtml(moment) {
++  const seed = heuteSeed(moment);
++  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
++  qc.setQueryData(["sonstige_antraege", "uebersicht"], { checkins: seed.checkins || [] }); qc.setQueryData(["sonstige_antraege", "papierkorb"], []); qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []);
++  return html(createElement(QueryClientProvider, { client: qc }, createElement(MaHeute, seed.props)));
++}
++// L'empreinte de Heute sur la prod d'hier (MaHeute.jsx sans ce lot), même horloge, même seed : voir le rapport K2.
++export const HIER = { vor: "e28f4c4a7e0af6a605000968fa9346a4", laeuft: "de4bb7c26701211ffddbd7556a472d91", nach: "87103a1740f35a18558c50e042346bb9", frei: "25a6f155ed171c729d966d42ac35d41f" };
++
++const AUS = [["sans carte", null], ["module seul", M], ["clé aus", { ...M, [Z]: "aus" }], ["clé « ein »", { ...M, [Z]: "ein" }], ["clé an sans module", { [Z]: "an" }]];
++
++describe("① AUS : rien, et Heute d'hier à l'octet", () => {
++  for (const [n, k] of AUS) {
++    it(n, () => {
++      karte(k);
++      expect(html(createElement(MeinZwillingPlatz, { toast: () => {} }))).toBe("");
++      for (const m of ["vor", "laeuft", "nach", "frei"]) {
++        const h = heuteHtml(m);
++        expect(h).not.toMatch(/mein-zwilling|Mein digitaler Zwilling/);
++        if (process.env.K2_HIER_DRUCKEN) appendFileSync(process.env.K2_HIER_DRUCKEN, `${n} ${m} ${md5(h)}\n`);
++        if (HIER[m]) expect(md5(h)).toBe(HIER[m]);
++      }
++      expect(R.rufe).toEqual([]);
++    });
++  }
++  it("les empreintes d'hier sont toutes posées (une empreinte vide ne prouve rien)", () => {
++    expect(Object.values(HIER).every((x) => /^[0-9a-f]{32}$/.test(x))).toBe(true);
++  });
++});
++
++describe("② AN : vue empruntée → rien ; sinon la carte et UNE lecture", () => {
++  it("nurLesen : \"\" et aucune lecture", () => {
++    karte({ ...M, [Z]: "an" });
++    expect(html(createElement(MeinZwillingPlatz, { nurLesen: true }))).toBe("");
++    expect(R.rufe).toEqual([]);
++  });
++  it("AN : la carte, en chargement, sans rien inventer", () => {
++    karte({ ...M, [Z]: "an" });
++    const h = html(createElement(MeinZwillingPlatz, { toast: () => {} }));
++    expect(h).toContain('data-anker="mein-zwilling-ma"');
++    expect(h).toContain("Mein digitaler Zwilling");
++    expect(h).toContain('aria-busy="true"');
++    expect(h).not.toMatch(/Meine Schritte|Kein offener Schritt/);
++  });
++  it("AN : Heute porte la carte aux deux mises en page, juste après « Zur Unterschrift »", () => {
++    karte({ ...M, [Z]: "an" });
++    expect(heuteHtml("vor")).toContain('data-anker="mein-zwilling-ma"');
++    expect(heuteHtml("frei")).toContain('data-anker="mein-zwilling-ma"');
++  });
++});
++
++describe("③ l'écran : ce que le serveur a rendu, rien d'autre", () => {
++  it("mes fonctions et les 4 lignes, avec leurs nombres", () => {
++    const h = html(createElement(MeinZwillingMa, { start: DATEN }));
++    expect(h).toContain('data-funktion="lager"');
++    expect(h).toContain("Fuhrpark · Vertretung");
++    for (const [id, titel] of TEILE) { expect(h).toContain(`data-anker="mein-zwilling-ma.${id}"`); expect(h).toContain(titel); }
++    expect(h).toContain('data-anker="mein-zwilling-ma.schritte.zahl">1<');
++    expect(h).toContain('data-anker="mein-zwilling-ma.auftraege.zahl">1<');   // un seul encore à übernehmen
++    expect(h).toContain('data-anker="mein-zwilling-ma.signale.zahl">1<');
++    expect(h).toContain("Warnleuchten zählen");
++    expect(h).toContain("Heute in Vertretung.");
++    expect(h).not.toContain('role="dialog"');
++  });
++  it("feuille Meine Schritte : l'étape, ses deux gestes", () => {
++    const h = html(createElement(MeinZwillingMa, { start: DATEN, offen: "schritte" }));
++    expect(h).toContain('data-anker="mein-zwilling-ma.blatt.schritte"');
++    expect(h).toContain('data-aufgabe="kette:funktion_folge:lager_check:a1:folge_2"');
++    expect(h).toContain('data-geste="erledigt"');
++    expect(h).toContain('data-geste="weitergeben"');
++    expect(h).toContain("Schritt 2 von 3");
++  });
++  it("feuille Meine Aufträge : « Übernehmen » seulement pour celui qui n'est pas quittancé", () => {
++    const h = html(createElement(MeinZwillingMa, { start: DATEN, offen: "auftraege" }));
++    expect(h.match(/data-geste="uebernehmen"/g)).toHaveLength(1);
++    expect(h).toContain("Von dir übernommen");
++    expect(h).toContain("in Vertretung");
++  });
++  it("feuille Meine Signale et Meine Vertretung", () => {
++    expect(html(createElement(MeinZwillingMa, { start: DATEN, offen: "signale" }))).toContain('data-signal="fahrzeug_bedarf"');
++    const v = html(createElement(MeinZwillingMa, { start: DATEN, offen: "vertretung" }));
++    expect(v).toContain("für Paula Probe");
++    expect(v).toContain("Otto Test");
++    expect(v).toContain("Rang 1");
++  });
++  it("étapes non lues : « Abläufe nicht gelesen. », jamais « Kein offener Schritt »", () => {
++    const h = html(createElement(MeinZwillingMa, { start: { ...DATEN, schritte: [], schritte_gelesen: false } }));
++    expect(h).toContain("Abläufe nicht gelesen.");
++    expect(h).not.toContain('data-anker="mein-zwilling-ma.schritte.zahl"');
++  });
++});
++
++describe("④ vide et échec", () => {
++  it("sans fonction : UN état vide propre, aucune des 4 lignes", () => {
++    const h = html(createElement(MeinZwillingMa, { start: LEER }));
++    expect(h).toContain('data-leer="ja"');
++    expect(h).toContain(MZ_LEER);
++    for (const [id] of TEILE) expect(h).not.toContain(`data-anker="mein-zwilling-ma.${id}"`);
++  });
++  it("lecture en échec : « nicht gelesen », aucune liste", () => {
++    const h = html(createElement(MeinZwillingMa, { start: { fehler: "Keine Berechtigung", code: "42501" } }));
++    expect(h).toContain(MZ_NICHT_GELESEN);
++    expect(h).toContain('role="alert"');
++    for (const [id] of TEILE) expect(h).not.toContain(`data-anker="mein-zwilling-ma.${id}"`);
++  });
++});
++
++describe("⑤ montage et frontières", () => {
++  const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
++  it("MaHeute.jsx : import STATIQUE (aucun morceau neuf), un seul montage, sur le fragment des deux mises en page", () => {
++    const s = src("../../modules/ma-design/MaHeute.jsx");
++    expect(s).toMatch(/^import MeinZwillingPlatz from "\.\.\/maHeute\/components\/MeinZwillingPlatz\.jsx";$/m);
++    expect(s.match(/<MeinZwillingPlatz /g)).toHaveLength(1);
++    expect(s).toMatch(/^  const zu = <><ZurUnterschriftKarte [^\n]*\/><MeinZwillingPlatz nurLesen=\{nurLesen\} toast=\{q && q\.toast\} Sheet=\{Sheet\} \/><\/>;/m);
++    expect(s).not.toMatch(/import\(\s*["'][^"']*MeinZwilling/);
++    expect(src("../../modules/maHeute/components/MeinZwillingPlatz.jsx")).not.toMatch(/import\(|lazy\(/);
++  });
++  it("aucun mot d'argent ou de paie à l'écran, aucune lecture d'autre chose que la RPC de R17", () => {
++    const h = [undefined, ...TEILE.map((t) => t[0])].map((o) => html(createElement(MeinZwillingMa, { start: DATEN, offen: o }))).join("");
++    expect(h).not.toMatch(/€|Lohn|Gehalt|Stundenlohn|Abrechnung|Einstellung|Steuerung|Einstufung|Tagesbericht/i);
++    const s = src("../../modules/maHeute/components/MeinZwillingMa.jsx").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");   // le code, sans les commentaires
++    expect(s).not.toMatch(/supabase|\.rpc\(|lohn\/|abwesenheit\/|zeitbefund\//);
++    expect(s.match(/tagesberichtRepository\.meinZwillingLesen\(/g)).toHaveLength(1);
++  });
++  it("la feuille de style propre ne touche que .maapp et n'a aucune couleur en dur", () => {
++    for (const l of MZMA_CSS.split("\n").filter((x) => x.includes("{"))) expect(l.startsWith(".maapp ")).toBe(true);
++    expect(MZMA_CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i);
++  });
++});
+diff --git a/src/__tests__/k2-mein-zwilling-ma-1205/rechte-ma-pglite.test.js b/src/__tests__/k2-mein-zwilling-ma-1205/rechte-ma-pglite.test.js
+new file mode 100644
+index 0000000000..0842aa2f61
+--- /dev/null
++++ b/src/__tests__/k2-mein-zwilling-ma-1205/rechte-ma-pglite.test.js
+@@ -0,0 +1,185 @@
++// ============================================================
++//  K2 (05.12.2026) — « MEIN DIGITALER ZWILLING » DANS L'APP MITARBEITER : BANC DES DROITS, profils Mitarbeiter d'abord,
++//  contre la vraie base (monde de la matrice RLS : toutes les migrations, droits de PRODUCTION ; chaque appel dans la
++//  session REST du compte). La lecture est celle de R17 (20261205112300), telle quelle : ce lot n'ajoute AUCUN droit.
++//   ⓪ LE MONDE RÉEL : la Leitung ne peut PAS affecter une fonction à un Mitarbeiter (tagesbericht_stamm_schreiben :
++//      « Zuordnung: nur ein Büro-Konto », 22023) ; un Mitarbeiter reçoit donc, en prod, l'état vide propre ;
++//   ① clé AUS : 55000 pour les deux Mitarbeiter, avant toute lecture ;
++//   ②–⑥ DÉFENSE EN PROFONDEUR : un monde HYPOTHÉTIQUE où des affectations de Mitarbeiter existent quand même (posées en
++//      base, hors de la seule voie officielle qui les refuse) — le filtre serveur tient encore :
++//   ② Mitarbeiter TITULAIRE (ma, Lager) : son étape ouverte, PAS l'étape classée geld, PAS l'étape d'une autre fonction ;
++//      son Auftrag seul ; ses signaux sans celui de Lohn ni celui classé geld ; son remplaçant (nom affiché, pas « heute ») ;
++//   ③ Mitarbeiter REMPLAÇANT DU JOUR (ma2, Fuhrpark, le titulaire est absent) : l'étape et l'Auftrag de fp ; « ich
++//      vertrete fp heute » avec le seul nom affiché du titulaire ; jamais l'uuid du titulaire ;
++//   ④ chaque rôle ne voit que SA part : le titulaire absent (fuhrpark) ne voit pas le Lager ; Lohn voit sa fonction mais
++//      AUCUNE étape de paie ; un Mitarbeiter sans fonction (et la GF) : l'état vide propre ;
++//   ⑤ jamais d'uuid, de Tagesbericht, de réglage, d'argent ou de paie dans ce que reçoit un Mitarbeiter ;
++//   ⑥ le geste « Übernehmen » (tagesbericht_auftrag_uebernehmen, contrôle d'aujourd'hui) : REFUSÉ à un Mitarbeiter
++//      (42501, « gehört zu einem Büro-Konto »), même pour l'Auftrag de sa fonction — aucune porte neuve, aucun droit neuf ;
++//   ⑦ ce lot n'ajoute aucune migration : la liste des migrations est celle de la base (aucun fichier « k2 »).
++//  DONNÉES INVENTÉES (fonctions, Abläufe, dossiers, tâches, noms).
++// ============================================================
++import fs from "node:fs";
++import path from "node:path";
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
++
++const Z = "zwilling:mein_zwilling_1205";
++const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
++const J = (x) => JSON.stringify(x);
++
++let db; let H; let zuordnen;
++const q = async (sql, p) => (await db.query(sql, p)).rows;
++const eins = async (sql, p) => (await q(sql, p))[0];
++async function als(k, sql, p) {
++  await db.exec("begin");
++  try {
++    await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: KONTEN[k].sub, role: "authenticated" })]);
++    await db.exec("set local role authenticated");
++    const r = (await q(sql, p))[0].r;
++    await db.exec("commit");
++    return r;
++  } catch (e) { await db.exec("rollback"); return `${e.code} ${e.message}`; }
++}
++const lesen = (k) => als(k, "select public.tagesbericht_mein_zwilling_lesen() r");
++const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
++  on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
++const tag = (n) => { const d = new Date(`${H}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
++const s = (nr, funktion_id, titel) => ({ nr, funktion_id, titel, frist_werktage: 2 });
++const dossier = (modell, anlass, schritte) => ({ id: `funktion_folge:${modell}:${anlass}`, kette: "funktion_folge",
++  kontext: { folge: { modell: { id: modell, version: 1, name: `Ablauf ${modell}` }, schritte }, anlass: "Anlass" },
++  schritte: [], abgebrochen: null, eroeffnetAm: `${tag(-3)}T09:00:00.000Z` });
++const aufgabe = (dossierId, nr, status) => ({ id: `kette:${dossierId}:folge_${nr}`, besitzerId: "profil-x", besitzerName: "Testa Beispiel",
++  status, titel: "Aufgabe", refTabelle: "ketten", refId: dossierId, deadline: tag(2) });
++const LAGER = [s(1, "lager", "Warnleuchten zählen"), s(2, "lager", "Ersatz bezahlen"), s(3, "fp", "Fahrzeug beladen")];
++const FAHRT = [s(1, "fp", "Fahrtenbuch prüfen"), s(2, "lager", "Material zurück")];
++const LOHN = [s(1, "lp", "Stunden abgleichen")];
++const keys = (r) => (r.schritte || []).map((x) => `${x.ablauf_id}#${x.nr}`).sort();
++
++beforeAll(async () => {
++  db = await weltAufbauen({});
++  // « aujourd'hui » figé à un MERCREDI (règle D1 : un remplaçant ne porte qu'un jour ouvré) — même résultat quel que soit le jour
++  await db.exec("create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = '' as $$ select date '2026-12-09' $$");
++  H = (await eins("select to_char(public.tagesbericht_heute(), 'YYYY-MM-DD') h")).h;
++  await q(`insert into public.tagesbericht_funktionen (id, name, position) values ('lager', 'Lager', 1), ('fp', 'Fuhrpark', 2), ('lp', 'Lohnprüfung', 3)`);
++  const zu = (k, f, art, rang = null) => q(`insert into public.tagesbericht_zuordnungen (id, profil_id, funktion_id, art, gueltig_ab, rang)
++    values (gen_random_uuid(), $1, $2, $3, '2026-01-01', $4)`, [KONTEN[k].sub, f, art, rang]);
++  zuordnen = zu;
++  await zu("material", "lager", "vertretung", 1);
++  await zu("fuhrpark", "fp", "haupt");
++  await zu("lohn", "lp", "haupt");
++  for (const [k, n] of [["ma", "Anna Test"], ["ma2", "Bernd Test"], ["material", "Mila Test"], ["fuhrpark", "Fritz Test"]]) {
++    await q("update public.profiles set name = $2 where id = $1", [KONTEN[k].sub, n]);
++  }
++  // le titulaire du Fuhrpark est absent AUJOURD'HUI : D1 désigne son remplaçant, le Mitarbeiter ma2
++  await q("insert into public.tagesbericht_fenster (id, profil_id, von, bis, quelle) values (gen_random_uuid(), $1, $2, $2, 'leitung')", [KONTEN.fuhrpark.sub, H]);
++  await q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values
++    ('lager_check', 'Lager-Check', 1, $1::jsonb), ('fahrt', 'Fahrt', 1, $2::jsonb), ('stundenlauf', 'Stundenlauf', 1, $3::jsonb)`, [J(LAGER), J(FAHRT), J(LOHN)]);
++  await q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck) values
++    ('ablauf', 'stundenlauf', 'paie', 'Lohn bleibt Stufe 1', md5('stundenlauf')),
++    ('schritt', 'lager_check#2', 'geld', 'Zahlung', md5('lager_check#2')),
++    ('signal', 'lager_kasse', 'geld', 'Kasse', null)
++    on conflict (art, element) do update set kategorie = excluded.kategorie`);
++  const D1 = dossier("lager_check", "a1", LAGER), D2 = dossier("lager_check", "a2", LAGER), D3 = dossier("fahrt", "b1", FAHRT), D4 = dossier("stundenlauf", "c1", LOHN);
++  const todos = [
++    aufgabe(D1.id, 1, "offen"),                                       // lager #1 : le Mitarbeiter titulaire
++    aufgabe(D2.id, 1, "erledigt"), aufgabe(D2.id, 2, "in_arbeit"),    // lager #2 = geld : jamais rendue
++    aufgabe(D3.id, 1, "offen"),                                       // fp #1 : le remplaçant du jour (ma2)
++    aufgabe(D4.id, 1, "offen"),                                       // lp, Ablauf de paie : jamais rendu
++    { id: "tba-cccccccc-0001", titel: "Kabeltrommel holen", status: "offen" },
++    { id: "tba-dddddddd-0001", titel: "Reifendruck prüfen", status: "offen" },
++  ];
++  await q(`insert into public.app_state (key, value, version) values ('state:ketten', $1, 1), ('state:koordination', $2, 1)
++    on conflict (key) do update set value = excluded.value`, [J([D1, D2, D3, D4]), J({ todos })]);
++  await q(`insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am) values
++    ('tba-cccccccc-0001', 'lager', 'material', now() + interval '2 days', now()),
++    ('tba-dddddddd-0001', 'fp', 'fuhrpark', now() + interval '2 days', now())`);
++  await q(`insert into public.tagesbericht_signale (typ, funktion_id, aktiv) values
++    ('lager_bestand_niedrig', 'lager', true), ('lager_lohn_frage', 'lager', true), ('lager_kasse', 'lager', true),
++    ('fp_tuev_faellig', 'fp', true)`);
++  await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:auftrag": "an", "tagesbericht:vertretung": "an" });
++}, 1_800_000);
++afterAll(async () => { await db?.close(); });
++
++const LEER = () => ({ heute: H, funktionen: [], schritte: [], schritte_gelesen: true, auftraege: [], signale: [], vertretung: { ich_vertrete: [], mich_vertreten: [] } });
++
++describe("Mein digitaler Zwilling · app Mitarbeiter · droits", () => {
++  it("⓪ monde réel : la Leitung ne peut pas affecter une fonction à un Mitarbeiter ; il reçoit l'état vide propre", async () => {
++    const op = (k, rolle) => [{ art: "zuordnung", id: "00000000-0000-4000-8000-00000000f0" + (rolle === "haupt" ? "01" : "02"), profil_id: KONTEN[k].sub,
++      funktion_id: rolle === "haupt" ? "lager" : "fp", rolle, gueltig_ab: "2026-01-01" }];
++    for (const [k, rolle] of [["ma", "haupt"], ["ma2", "vertretung"]]) {
++      const r = await als("chefin", "select public.tagesbericht_stamm_schreiben($1::jsonb) r", [J(op(k, rolle))]);
++      expect(r, k).toMatch(/^22023 .*Zuordnung: nur ein Büro-Konto/);
++    }
++    expect(await eins("select count(*)::int n from public.tagesbericht_zuordnungen where profil_id in ($1, $2)", [KONTEN.ma.sub, KONTEN.ma2.sub])).toEqual({ n: 0 });
++    await schalter({ [Z]: "an" });
++    for (const k of ["ma", "ma2"]) expect(await lesen(k), k).toEqual(LEER());
++    await schalter({ [Z]: "aus" });
++  });
++
++  it("① clé AUS : 55000 pour les deux Mitarbeiter, avant toute lecture", async () => {
++    for (const w of [undefined, "aus", "ein"]) {
++      if (w !== undefined) await schalter({ [Z]: w });
++      for (const k of ["ma", "ma2"]) expect(await lesen(k), `${k} ${w}`).toMatch(/^55000 Mein digitaler Zwilling ist ausgeschaltet/);
++    }
++  });
++
++  it("② (hypothétique) Mitarbeiter titulaire : sa part seulement — ni l'étape geld, ni l'étape d'une autre fonction", async () => {
++    await zuordnen("ma", "lager", "haupt"); await zuordnen("ma2", "fp", "vertretung", 1);   // hors de la voie officielle (⓪)
++    await schalter({ [Z]: "an" });
++    const r = await lesen("ma");
++    expect(typeof r, String(r)).toBe("object");
++    expect(r.funktionen).toEqual([{ funktion_id: "lager", name: "Lager", als: "haupt" }]);
++    expect(keys(r)).toEqual(["lager_check#1"]);
++    expect(r.schritte[0]).toMatchObject({ titel: "Warnleuchten zählen", funktion_id: "lager", nr: 1, anzahl: 3, naechster: { nr: 2, funktion_id: "lager", name: "Lager" } });
++    expect(r.auftraege.map((a) => a.id)).toEqual(["tba-cccccccc-0001"]);
++    expect(r.auftraege[0]).toMatchObject({ titel: "Kabeltrommel holen", als: "haupt" });
++    expect(r.signale.map((x) => x.typ)).toEqual(["lager_bestand_niedrig"]);
++    expect(r.vertretung).toEqual({ ich_vertrete: [], mich_vertreten: [{ funktion_id: "lager", funktion: "Lager", rang: 1, name: "Mila Test", heute: false }] });
++  });
++
++  it("③ (hypothétique) Mitarbeiter remplaçant du jour : l'étape et l'Auftrag de fp, « ich vertrete » avec le seul nom affiché du titulaire", async () => {
++    const r = await lesen("ma2");
++    expect(r.funktionen).toEqual([{ funktion_id: "fp", name: "Fuhrpark", als: "vertretung" }]);
++    expect(keys(r)).toEqual(["fahrt#1"]);
++    expect(r.auftraege.map((a) => [a.id, a.als])).toEqual([["tba-dddddddd-0001", "vertretung"]]);
++    expect(r.signale.map((x) => x.typ)).toEqual(["fp_tuev_faellig"]);
++    expect(r.vertretung.ich_vertrete).toEqual([{ funktion_id: "fp", funktion: "Fuhrpark", datum: H, rang: 1, titular: "Fritz Test" }]);
++    expect(r.vertretung.mich_vertreten).toEqual([]);
++    expect(J(r)).not.toContain(KONTEN.fuhrpark.sub);
++  });
++
++  it("④ chaque rôle sa part : le titulaire absent ne voit pas le Lager ; Lohn sans étape de paie ; sans fonction : vide propre", async () => {
++    const f = await lesen("fuhrpark");
++    expect(f.funktionen.map((x) => x.funktion_id)).toEqual(["fp"]);
++    expect(keys(f)).toEqual(["fahrt#1"]);   // « Material zurück » (Lager) n'est que le nom de la fonction suivante
++    expect(J(f)).not.toMatch(/lager_check|Warnleuchten|Kabeltrommel|lager_bestand/);
++    const l = await lesen("lohn");
++    expect(l.funktionen.map((x) => x.funktion_id)).toEqual(["lp"]);
++    expect(l.schritte).toEqual([]);
++    expect(J(l)).not.toMatch(/stundenlauf|Stunden abgleichen/);
++    for (const k of ["chefin", "statistiker", "qm"]) expect(await lesen(k), k).toEqual(LEER());
++  });
++
++  it("⑤ un Mitarbeiter ne reçoit jamais d'uuid, de Tagesbericht, de réglage, d'argent ou de paie", async () => {
++    for (const k of ["ma", "ma2"]) {
++      const r = await lesen(k);
++      const t = J(r);
++      expect(t, k).not.toMatch(UUID);
++      expect(t, k).not.toMatch(/Ersatz bezahlen|lager_check#2|lager_lohn|lager_kasse|stundenlauf|Stunden abgleichen|Lohn|€/);
++      expect(Object.keys(r).sort()).toEqual(["auftraege", "funktionen", "heute", "schritte", "schritte_gelesen", "signale", "vertretung"]);
++    }
++  });
++
++  it("⑥ « Übernehmen » : refusé à un Mitarbeiter (contrôle d'aujourd'hui), même pour SON Auftrag ; rien n'est écrit", async () => {
++    for (const [k, id] of [["ma", "tba-cccccccc-0001"], ["ma", "tba-dddddddd-0001"], ["ma2", "tba-dddddddd-0001"]]) {
++      expect(await als(k, "select public.tagesbericht_auftrag_uebernehmen($1) r", [id]), `${k} ${id}`).toMatch(/^42501 Keine Berechtigung — der Tagesbericht gehört zu einem Büro-Konto/);
++    }
++    for (const k of ["ma", "ma2"]) expect((await lesen(k)).auftraege.every((a) => a.empfang == null), k).toBe(true);
++  });
++
++  it("⑦ aucune migration neuve dans ce lot", () => {
++    const l = fs.readdirSync(path.join(process.cwd(), "supabase", "migrations"));
++    expect(l.filter((f) => /mein_zwilling/i.test(f))).toEqual(["20261205112300_tagesbericht_mein_zwilling.sql"]);   // celle de R17, seule
++  });
++});
+diff --git a/src/modules/ma-design/MaHeute.jsx b/src/modules/ma-design/MaHeute.jsx
+index 39a4281b90..1b4c4c3f68 100644
+--- a/src/modules/ma-design/MaHeute.jsx
++++ b/src/modules/ma-design/MaHeute.jsx
+@@ -491,7 +491,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
+   const bereit = !!gelesen && (!leser || !!V.aushaenge || aushaengeOffen !== null);
+   const aufgaben = <><AufgabenKarte liste={liste} erledigt={erledigt} titel={titel} bereit={bereit} quelle={HEUTE_QUELLEN}   // M9 C24-2 (hier : un fragment — la liste, puis la carte du Gesprächstermin, aux deux mises en page ; AUS = null, rendu inchangé)
+     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." /><GespraechTerminHeuteKarte nurLesen={nurLesen} jetzt={zeit} /></>;
+-  const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} />;
++  const zu = <><ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} /><MeinZwillingPlatz nurLesen={nurLesen} toast={q && q.toast} Sheet={Sheet} /></>;   // K2 05.12 : Mein digitaler Zwilling après « Zur Unterschrift », aux deux mises en page (AUS : null, rendu inchangé)
+   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
+   // FIX-TEAM 09.11 (parité Heute a) : les autres Schichten de la Mappe Sakra, repliables (ancien SakraMappe l.251-275),
+   // dans la case `weitere` après « Alles zur Schicht ». DÉCISION A 02:00Z (doublon avec 2c) : cette carte-ci, seule.
+@@ -528,3 +528,5 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
+ }
+ // M9 C24-2 (30.11.2026) : la carte du Gesprächstermin (abwesenheit), import STATIQUE — aucun chunk neuf ; AUS = null.
+ import GespraechTerminHeuteKarte from "../abwesenheit/components/GespraechTerminHeuteKarte.jsx";
++// K2 (05.12.2026) : Mein digitaler Zwilling (zwilling:mein_zwilling_1205), import STATIQUE — aucun chunk neuf ; AUS = null.
++import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";
+diff --git a/src/modules/maHeute/components/MeinZwillingMa.jsx b/src/modules/maHeute/components/MeinZwillingMa.jsx
+new file mode 100644
+index 0000000000..1747298d5b
+--- /dev/null
++++ b/src/modules/maHeute/components/MeinZwillingMa.jsx
+@@ -0,0 +1,240 @@
++// ============================================================
++//  05.12.2026 · K2 — « MEIN DIGITALER ZWILLING », la carte de l'app Mitarbeiter (clé zwilling:mein_zwilling_1205).
++//  Montée par MeinZwillingPlatz (Heute) seulement sous AN et hors vue empruntée.
++//  UNE lecture : tagesberichtRepository.meinZwillingLesen() (R17, filtrée AU SERVEUR) — le client ne filtre rien.
++//  La carte (palette mx-, comme « Für dich ») : mes fonctions du jour, puis 4 lignes — Meine Schritte, Meine Aufträge,
++//  Meine Signale, Meine Vertretung — chacune avec son nombre ; un tap ouvre la feuille de la partie (Sheet de MaHeute).
++//  Gestes : ceux de l'écran Büro, avec les contrôles serveur d'aujourd'hui (ablaufGesten.weitergeben,
++//  auftragUebernehmen). Un refus serveur s'affiche tel quel ; aucun bouton n'est caché côté client.
++//  Sans fonction ce jour : UN état vide propre. Lecture en échec : « nicht gelesen », jamais une liste inventée.
++//  Jamais : réglages, Tagesberichte, données d'autres personnes (hors nom affiché que le serveur rend), argent, paie.
++// ============================================================
++import { useCallback, useEffect, useState } from "react";
++import { tt } from "../../../i18n.js";
++import { heuteIso } from "../../../lib/dates.js";
++import { kontoAktuell } from "../../../lib/storage.js";
++import { verlaufAkteur } from "../../../lib/verlauf.js";
++import { ablaufGesten } from "../../tagesbericht/ablaufRepository.js";
++import { ERLEDIGT_LABEL, weitergebenText } from "../../tagesbericht/ablauf.js";
++import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
++import { VORRAT_STANDARD } from "../../tagesbericht/vorrat.js";
++import { MZ_TITEL, MZ_SATZ, MZ_LEER, MZ_NICHT_GELESEN } from "../../tagesbericht/components/MeinZwilling.jsx";
++import { IC } from "../../ma-design/icons.jsx";
++
++const Ic = ({ n }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
++// Les tuiles : la table COL de MaHeute.jsx (jetons seulement, clair et sombre suivent).
++const TON = {
++  gold: { "--c": "var(--mx-gold-tief)", "--c-s": "var(--akzent-weich)" },
++  blue: { "--c": "var(--st-info)", "--c-s": "var(--mx-info-fl)" },
++  amber: { "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" },
++  green: { "--c": "var(--st-ok)", "--c-s": "var(--st-ok-fl)" },
++};
++export const TEILE = Object.freeze([
++  ["schritte", "Meine Schritte", "list", "gold"],
++  ["auftraege", "Meine Aufträge", "inbox", "blue"],
++  ["signale", "Meine Signale", "bell", "amber"],
++  ["vertretung", "Meine Vertretung", "swap", "green"],
++]);
++
++// La feuille PROPRE de cette carte : posée seulement quand elle est montée (AN), jamais sous AUS.
++export const MZMA_CSS = `
++.maapp .mzma-funk{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 16px 6px}
++.maapp .mzma-funk .mx-pill{max-width:100%;overflow-wrap:anywhere}
++.maapp .mzma-funk .mzma-vertr{background:var(--st-warn-fl);color:var(--tinte)}
++.maapp .mzma .mx-lead{padding:0 16px 14px;margin:0}
++.maapp .mzma-sheet .mx-row{flex-wrap:wrap}
++.maapp .mzma-sheet .mx-row .mx-tx{flex:1 1 12em}
++.maapp .mzma-sheet .mx-row .mx-tx small{white-space:normal}
++.maapp .mzma-akt{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;max-width:100%}
++.maapp .mzma-akt .mx-mini{white-space:normal;height:auto;min-height:32px;text-align:left}
++.maapp .mzma-akt .mx-mini.gold{background:var(--akzent);color:var(--akzent-tx,var(--tinte));box-shadow:none}
++.maapp .mzma-unter{padding:12px 16px 2px;margin:0;font-size:var(--mx-fs-11-5);font-weight:var(--mx-fw-stark);letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
++.maapp .mzma-meldung{padding:0 16px 10px;margin:0;font-size:var(--mx-fs-sm)}
++.maapp .mzma-meldung.u{color:var(--st-gefahr)}
++`;
++export function mzmaStilEinsetzen(doc = typeof document !== "undefined" ? document : null) {
++  if (!doc || !doc.head || !doc.createElement) return false;
++  if (doc.getElementById && doc.getElementById("ma-mein-zwilling-stil")) return false;
++  const st = doc.createElement("style");
++  st.id = "ma-mein-zwilling-stil";
++  st.textContent = MZMA_CSS;
++  doc.head.appendChild(st);
++  return true;
++}
++
++const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
++const liste = (v) => (Array.isArray(v) ? v : []);
++const SIGNAL_TEXT = new Map(VORRAT_STANDARD.filter((x) => x && x.typ && x.aufgabe).map((x) => [x.typ, x.aufgabe]));
++const signalText = (typ) => SIGNAL_TEXT.get(typ) || String(typ || "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
++
++function ichVon() {
++  let kontoId, a;
++  try { kontoId = kontoAktuell() || ""; } catch { kontoId = ""; }
++  try { a = verlaufAkteur(); } catch { a = null; }
++  return { kontoId, name: (a && a.name) || "", drole: (a && a.drole) || "" };
++}
++
++/** La ligne de résumé d'une partie : le nombre et un sous-titre court (données du serveur seulement). */
++export function mzmaZeile(id, d) {
++  const v = (d && d.vertretung) || {};
++  if (id === "schritte") {
++    if (d.schritte_gelesen === false) return { zahl: null, sub: "Abläufe nicht gelesen." };
++    const l = liste(d.schritte); return { zahl: l.length, sub: l.length ? `${l[0].titel || l[0].name}${l.length > 1 ? ` · +${l.length - 1}` : ""}` : "Kein offener Schritt." };
++  }
++  if (id === "auftraege") {
++    const l = liste(d.auftraege); const offen = l.filter((a) => !(a && a.empfang && a.empfang.art)).length;
++    return { zahl: offen, sub: l.length ? (offen ? `${offen} ${tt("zu übernehmen")}` : "Alle übernommen.") : "Kein Auftrag für deine Funktionen." };
++  }
++  if (id === "signale") {
++    const l = liste(d.signale); return { zahl: l.length, sub: l.length ? signalText(l[0].typ) + (l.length > 1 ? ` · +${l.length - 1}` : "") : "Keine Signale für deine Funktionen." };
++  }
++  const iv = liste(v.ich_vertrete), mv = liste(v.mich_vertreten);
++  const heute = iv.filter((x) => x && x.datum === d.heute).length;
++  return { zahl: null, sub: heute ? "Heute in Vertretung." : iv.length ? `${iv.length} ${iv.length === 1 ? "Vertretungstag" : "Vertretungstage"} in 14 Tagen` : mv.length ? `${mv.length} ${mv.length === 1 ? "Vertretung eingetragen" : "Vertretungen eingetragen"}` : "Keine Vertretung eingetragen." };
++}
++
++/** @param {{ lesen?: Function, gesten?: object, uebernehmen?: Function, ich?: object, heute?: string, start?: object, offen?: string|null, toast?: Function, Sheet?: Function }} props */
++export default function MeinZwillingMa({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null, offen: offenStart = null, toast = null, Sheet = null } = {}) {
++  const heute = heuteProp || heuteIso();
++  const [ich] = useState(() => ichProp || ichVon());
++  const [daten, setDaten] = useState(start);
++  const [offen, setOffen] = useState(offenStart);
++  const [meldung, setMeldung] = useState(null);
++  const [laeuft, setLaeuft] = useState(false);
++  useEffect(() => { mzmaStilEinsetzen(); }, []);
++  const holen = useCallback(() => (lesen ? lesen() : tagesberichtRepository.meinZwillingLesen()), [lesen]);
++  const laden = useCallback(async () => {
++    let r;
++    try { r = await holen(); } catch (e) { r = { fehler: String((e && e.message) || e) }; }
++    setDaten(r || { fehler: MZ_NICHT_GELESEN });
++  }, [holen]);
++  useEffect(() => {
++    if (start) return undefined;
++    let lebt = true;
++    Promise.resolve().then(holen).then((r) => { if (lebt) setDaten(r || { fehler: MZ_NICHT_GELESEN }); },
++      (e) => { if (lebt) setDaten({ fehler: String((e && e.message) || e) }); });
++    return () => { lebt = false; };
++  }, [holen, start]);
++
++  const sagen = (m) => { setMeldung(m); if (toast && m) { try { toast(m.text, m.fehler ? "err" : undefined); } catch { /* le texte reste à l'écran */ } } };
++  const melden = async (z, mitWeitergabe) => {
++    setLaeuft(true); setMeldung(null);
++    let r;
++    try { r = await gesten.weitergeben({ aufgabeId: z.aufgabe_id, ich, heute, mitWeitergabe }); } catch (e) { r = { fehler: String((e && e.message) || e) }; }
++    setLaeuft(false);
++    if (r && r.refus) sagen({ fehler: true, text: r.refus.text });
++    else if (r && r.fehler) sagen({ fehler: true, text: r.fehler });
++    else sagen({ fehler: false, text: tt(mitWeitergabe && r && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet.") });
++    await laden();
++  };
++  const quittieren = async (a) => {
++    setLaeuft(true); setMeldung(null);
++    let r;
++    try { r = await (uebernehmen ? uebernehmen({ id: a.id }) : tagesberichtRepository.auftragUebernehmen({ id: a.id })); } catch (e) { r = { fehler: String((e && e.message) || e) }; }
++    setLaeuft(false);
++    sagen(istFehler(r) ? { fehler: true, text: r.fehler } : { fehler: false, text: tt("Auftrag übernommen.") });
++    await laden();
++  };
++
++  const kopf = (unter) => (
++    <div className="mx-sec-h"><h3>{tt(MZ_TITEL)}</h3>{unter ? <small>{unter}</small> : null}</div>
++  );
++  if (!daten) {
++    return (<section className="mx-card mzma" data-anker="mein-zwilling-ma" aria-busy="true">{kopf(null)}
++      <div className="mx-skel" aria-label={tt("Wird geladen")}><i /><i /></div></section>);
++  }
++  if (istFehler(daten)) {
++    return (<section className="mx-card mzma" data-anker="mein-zwilling-ma" data-zustand="fehler">{kopf(null)}
++      <p className="mx-lead" role="alert" data-anker="mein-zwilling-ma.fehler">{tt(MZ_NICHT_GELESEN)}</p></section>);
++  }
++  const funktionen = liste(daten.funktionen);
++  if (!funktionen.length) {
++    return (<section className="mx-card mzma" data-anker="mein-zwilling-ma" data-leer="ja">{kopf(tt("heute nichts für dich"))}
++      <p className="mx-lead" data-anker="mein-zwilling-ma.leer">{tt(MZ_LEER)}</p></section>);
++  }
++
++  const v = daten.vertretung || {};
++  const schritte = liste(daten.schritte), auftraege = liste(daten.auftraege), signale = liste(daten.signale);
++  const ichVertrete = liste(v.ich_vertrete), michVertreten = liste(v.mich_vertreten);
++  const leer = (text) => <p className="mx-lead" data-anker="mein-zwilling-ma.teil-leer">{tt(text)}</p>;
++
++  const inhalt = (id) => {
++    if (id === "schritte") {
++      if (daten.schritte_gelesen === false) return <p className="mx-lead" role="alert">{tt("Abläufe nicht gelesen.")}</p>;
++      return schritte.length ? <div className="mx-rows">{schritte.map((z) => (
++        <div key={z.aufgabe_id} className="mx-row" data-anker="mein-zwilling-ma.schritt" data-aufgabe={z.aufgabe_id}>
++          <span className="mx-ri"><Ic n="list" /></span>
++          <span className="mx-tx"><b>{z.titel}</b>
++            <small>{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl} · {z.funktion}{z.frist ? ` · ${tt("Frist")} ${datumDe(z.frist)}` : ""}</small></span>
++          <span className="mzma-akt">
++            <button type="button" className="mx-mini" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}><Ic n="check" />{tt(ERLEDIGT_LABEL)}</button>
++            {z.naechster ? <button type="button" className="mx-mini gold" disabled={laeuft} data-geste="weitergeben" onClick={() => melden(z, true)}>
++              {weitergebenText({ funktion_name: z.naechster.name, funktion_id: z.naechster.funktion_id })}</button> : null}
++          </span>
++        </div>))}</div> : leer("Kein offener Schritt.");
++    }
++    if (id === "auftraege") {
++      return auftraege.length ? <div className="mx-rows">{auftraege.map((a) => {
++        const quittiert = !!(a.empfang && a.empfang.art);
++        return (
++          <div key={a.id} className="mx-row" data-anker="mein-zwilling-ma.auftrag" data-auftrag={a.id} data-quittiert={quittiert ? "ja" : "nein"}>
++            <span className="mx-ri"><Ic n="inbox" /></span>
++            <span className="mx-tx"><b>{a.titel || tt("Auftrag")}</b>
++              <small>{a.funktion}{a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}{a.frist ? ` · ${tt("Frist")} ${datumDe(a.frist)}` : ""}</small></span>
++            <span className="mzma-akt">{quittiert ? <span className="mx-due">{tt(a.empfang.von_mir ? "Von dir übernommen" : "Übernommen")}</span>
++              : <button type="button" className="mx-mini" disabled={laeuft} data-geste="uebernehmen" onClick={() => quittieren(a)}>{tt("Übernehmen")}</button>}</span>
++          </div>);
++      })}</div> : leer("Kein Auftrag für deine Funktionen.");
++    }
++    if (id === "signale") {
++      return signale.length ? <div className="mx-rows">{signale.map((g) => (
++        <div key={`${g.typ}:${g.funktion_id}`} className="mx-row" data-anker="mein-zwilling-ma.signal" data-signal={g.typ}>
++          <span className="mx-ri"><Ic n="bell" /></span>
++          <span className="mx-tx"><b>{tt(signalText(g.typ))}</b><small>{g.funktion}</small></span>
++        </div>))}</div> : leer("Keine Signale für deine Funktionen.");
++    }
++    return (<>
++      <p className="mzma-unter">{tt("Ich vertrete")}</p>
++      {ichVertrete.length ? <div className="mx-rows">{ichVertrete.map((x) => (
++        <div key={`${x.funktion_id}:${x.datum}`} className="mx-row" data-anker="mein-zwilling-ma.ich-vertrete" data-vertrete={x.funktion_id}>
++          <span className="mx-ri"><Ic n="swap" /></span>
++          <span className="mx-tx"><b>{x.funktion}</b>{x.titular ? <small>{tt("für")} {x.titular}</small> : null}</span>
++          <span className={"mx-due" + (x.datum === daten.heute ? " s" : "")}>{x.datum === daten.heute ? tt("heute") : datumDe(x.datum)}</span>
++        </div>))}</div> : leer("In den nächsten 14 Tagen vertrittst du niemanden.")}
++      <p className="mzma-unter">{tt("Mich vertreten")}</p>
++      {michVertreten.length ? <div className="mx-rows">{michVertreten.map((x) => (
++        <div key={`${x.funktion_id}:${x.rang}:${x.name}`} className="mx-row" data-anker="mein-zwilling-ma.mich-vertreten" data-vertreter={x.funktion_id}>
++          <span className="mx-ri"><Ic n="user" /></span>
++          <span className="mx-tx"><b>{x.name}</b><small>{x.funktion}{x.rang != null ? ` · ${tt("Rang")} ${x.rang}` : ""}</small></span>
++          {x.heute ? <span className="mx-due s">{tt("heute")}</span> : null}
++        </div>))}</div> : leer("Für deine Funktionen ist keine Vertretung eingetragen.")}
++    </>);
++  };
++
++  const teil = offen ? TEILE.find((t) => t[0] === offen) : null;
++  const meldungEl = meldung ? <p className={"mzma-meldung" + (meldung.fehler ? " u" : "")} role={meldung.fehler ? "alert" : "status"} data-anker="mein-zwilling-ma.meldung">{meldung.text}</p> : null;
++  return (
++    <section className="mx-card mzma" data-anker="mein-zwilling-ma">
++      {kopf(tt(MZ_SATZ))}
++      <ul className="mzma-funk" aria-label={tt("Meine Funktionen heute")} data-anker="mein-zwilling-ma.funktionen">
++        {funktionen.map((f) => (
++          <li key={f.funktion_id} className={"mx-pill" + (f.als === "vertretung" ? " mzma-vertr" : "")} data-funktion={f.funktion_id}>
++            {f.name}{f.als === "vertretung" ? ` · ${tt("Vertretung")}` : ""}</li>))}
++      </ul>
++      {!teil ? meldungEl : null}
++      {TEILE.map(([id, titel, ic, ton]) => {
++        const z = mzmaZeile(id, daten);
++        return (
++          <button type="button" key={id} className="mx-task" data-anker={`mein-zwilling-ma.${id}`} aria-haspopup="dialog" onClick={() => setOffen(id)}>
++            <span className="mx-tic" style={TON[ton]}><Ic n={ic} /></span>
++            <span className="mx-tx"><b>{tt(titel)}</b><small>{tt(z.sub)}</small></span>
++            {z.zahl ? <span className="mx-due" data-anker={`mein-zwilling-ma.${id}.zahl`}>{z.zahl}</span> : null}
++          </button>);
++      })}
++      {teil && Sheet ? <Sheet titel={tt(teil[1])} unter={tt(MZ_TITEL)} onZu={() => setOffen(null)}>
++        <div className="mzma-sheet" data-anker={`mein-zwilling-ma.blatt.${teil[0]}`}>{meldungEl}{inhalt(teil[0])}</div>
++      </Sheet> : null}
++      {teil && !Sheet ? <div className="mzma-sheet" data-anker={`mein-zwilling-ma.blatt.${teil[0]}`}>{meldungEl}{inhalt(teil[0])}</div> : null}
++    </section>
++  );
++}
+diff --git a/src/modules/maHeute/components/MeinZwillingPlatz.jsx b/src/modules/maHeute/components/MeinZwillingPlatz.jsx
+new file mode 100644
+index 0000000000..54d1e1dd79
+--- /dev/null
++++ b/src/modules/maHeute/components/MeinZwillingPlatz.jsx
+@@ -0,0 +1,23 @@
++// ============================================================
++//  05.12.2026 · K2 — « MEIN DIGITALER ZWILLING » DANS L'APP MITARBEITER (clé zwilling:mein_zwilling_1205).
++//  La place, dans Heute (palette mx-, ma-design/MaHeute.jsx : l'écran que la prod rend aux MA par MaHeuteTor), juste
++//  après la carte du Gesprächstermin, aux deux mises en page. Lot serveur : R17 (20261205112300,
++//  tagesbericht_mein_zwilling_lesen, filtrée AU SERVEUR pour auth.uid()).
++//   · AUS (clé absente / ≠ "an", tagesbericht:modul éteint, carte pas lue) : null, AUCUNE lecture, aucune feuille de
++//     style posée — Heute d'hier, octet pour octet.
++//   · Vue empruntée (nurLesen = viewAs) : null — la RPC lit le compte CONNECTÉ, pas la personne regardée.
++//   · AN : la carte (MeinZwillingMa.jsx). Import STATIQUE (MaHeute.jsx est déjà chargé) : aucun morceau neuf.
++//  Repeinte quand la carte des clés arrive : le même abonnement que useTagesberichtSchalter.
++// ============================================================
++import { useSyncExternalStore } from "react";
++import { meinZwillingAn, tagesberichtKartenAnkunft } from "../../tagesbericht/schalter.js";
++import MeinZwillingMa from "./MeinZwillingMa.jsx";
++
++const stand = () => { try { return meinZwillingAn() ? 1 : 0; } catch { return 0; } };
++
++/** @param {{ nurLesen?: boolean, toast?: Function, Sheet?: Function }} props — `Sheet` : la feuille de MaHeute.jsx (passée par l'hôte). */
++export default function MeinZwillingPlatz({ nurLesen = false, toast = null, Sheet = null }) {
++  const an = useSyncExternalStore(tagesberichtKartenAnkunft, stand, stand) === 1;
++  if (!an || nurLesen) return null;
++  return <MeinZwillingMa toast={toast} Sheet={Sheet} />;
++}
+diff --git a/src/modules/smart/components/LageMitarbeiter.jsx b/src/modules/smart/components/LageMitarbeiter.jsx
+index 4bc02336e6..f1b95534a0 100644
+--- a/src/modules/smart/components/LageMitarbeiter.jsx
++++ b/src/modules/smart/components/LageMitarbeiter.jsx
+@@ -49,6 +49,7 @@ import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
+ import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, ohneHomonymSchichten } from "../../maHeute/logic.js";
+ import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
+ import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
++import MeinZwillingPlatz from "../../maHeute/components/MeinZwillingPlatz.jsx";   // K2 05.12 : Mein digitaler Zwilling au repli « ma.heute=alt » (AUS : null)
+ 
+ const MAX_PUNKTE = 3;
+ 
+@@ -215,7 +216,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
+             : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
+         </div>
+       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
+-      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
++      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}{q ? <MeinZwillingPlatz toast={q.toast} nurLesen={q.nurLesen} /> : null}
+       {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit, (q.me && q.me.id) || "")} onPlan={onPlan}
+           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
+       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]
