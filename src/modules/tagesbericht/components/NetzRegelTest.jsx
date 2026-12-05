@@ -315,7 +315,7 @@ export default function NetzRegelTest({ modelle = [], funktionen = [], verlaufRe
         {!grundOk ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(R.grund_fehlt)}</p> : null}
         <div style={P.knoepfe}>
           {gesperrt ? null : <button type="button" className="tb-knopf-prim" style={P.gross} data-regel-geste="uebernehmen" disabled={!simAktuell || !grundOk || laeuft} title={!simAktuell ? tt("Erst simulieren — das Ergebnis muss zur aktuellen Regel passen") : !grundOk ? tt("Bitte einen Grund angeben") : undefined} onClick={uebernehmen}>{glob ? <LinienIcon name="check" size={18} /> : "✔ "}{tt("Übernehmen")}</button>}
-          <button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : "✖ "}{tt("Verwerfen")}</button>
+          <button type="button" className="tb-knopf" style={P.gross} data-regel-geste="verwerfen" disabled={laeuft} onClick={verwerfen}>{glob ? <LinienIcon name="kreuz" size={18} /> : netzIc("✖ ", li)}{tt("Verwerfen")}</button>
         </div>
       </div>
     );
