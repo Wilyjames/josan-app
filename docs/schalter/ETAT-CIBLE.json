@@ -2742,6 +2742,16 @@
    "fiche": "docs/schalter/netz-geld-stufe1-1204.md",
    "migration": "20261204200000_netz_geld_stufe1.sql",
    "bemerkung": "04.12 (M10, lot T0 ; ligne écrite par M10-A3 dans le lot T14, qui part de T0 : le banc t12 l'exige — absente de la branche T0) : décision de la propriétaire « Argent ≤ niveau 1 ». AUS (clé absente) = netz_motor_stufe et netz_zwilling_verlauf d'hier à l'octet. AN = toute geste d'argent (juge geld / kunde, ou un sujet classé geld / kunde) ≤ 1, darf_3 faux ; le jumeau suit (verlauf.geld_stufe1). Inverse : refuse 55000 sous la clé ; jouer d'abord les inverses du lot T14. RESTE AUS jusqu'au GO M3 ; à allumer AVANT netz:paie_schritt_1204."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:schritt_steuerung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
+   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
   }
  ]
 }
