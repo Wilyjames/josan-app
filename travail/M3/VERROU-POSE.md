@@ -1,1 +1,1 @@
-LIBRE 2026-12-05T08:11:58Z (après lot 29, front prod = afd5b1e51c, base + 20261205100700)
+PRIS M3 m10/netz-anwenden-zu-1205 0c3bbd76e0 2026-12-05T09:03:09Z (lot 32, migration 20261205100800 seule)
