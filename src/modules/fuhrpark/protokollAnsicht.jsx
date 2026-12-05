@@ -65,7 +65,7 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
       const [unterschrift, unterschriftFirma, skizze, ...fotos] = await Promise.all([lies(p.unterschriftId), lies(fo && fo.unterschriftUebergeberId), lies(fo && fo.skizzeId), ...b.fotos.map(lies)]);
       const name = fo && josanFormularAn() ? await josanPdfLaden(p, fahrzeug, { logo: LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) })   // HF 18.11 : le formulaire Josan, à l'identique du papier — DIAG 19.11 : seulement clé AN (fuhrpark:protokoll_josan_formular) ; AUS = l'ancien PDF
         : await protokollPdfLaden(p, fahrzeug, { unterschrift, fotos: fotos.filter(Boolean) });
-      toast && toast(fzS("✓") + name);
+      toast && toast("✓ " + name);
     } catch (e) { toast && toast(tt((e && e.message) || "PDF konnte nicht erstellt werden"), "err"); }
     finally { setLaedt(false); }
   };

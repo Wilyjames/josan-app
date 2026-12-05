@@ -20,7 +20,7 @@ export default function AnfrageZuordnen({ fp = {}, anfrage = null, akteur = "", 
     const fz = fahrzeuge.find((f) => f.id === fzId);
     if (!fz) { toast && toast(tt("Fahrzeug wählen"), "err"); return; }
     try { await anfrageZuordnen({ fp, anfrage, fahrzeug: fz, akteur });
-      toast && toast(fzS("✓") + tt("Fahrzeug zugeordnet — der Mitarbeiter wurde benachrichtigt")); }
+      toast && toast("✓ " + tt("Fahrzeug zugeordnet — der Mitarbeiter wurde benachrichtigt")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (<span className="kf-lt-akt no-print" data-testid="fuhrpark-anfrage-zuordnen" data-id={anfrage.id}>

@@ -78,7 +78,7 @@ export function BussgeldZeileTeil({ e, fp, toast, akteur = "" }) {
     setBusy(true);
     try {
       await fp.abzugVorschlagen({ ereignisId: e.id, betrag: b, grund: clean(grund) || undefined, monat: String(heuteIso()).slice(0, 7), bearbeiter: akteur || null });
-      toast && toast(fzS("✓") + tt("Lohnabzug vorgeschlagen — die Lohnbuchhaltung entscheidet"));
+      toast && toast("✓ " + tt("Lohnabzug vorgeschlagen — die Lohnbuchhaltung entscheidet"));
       setBetrag(""); setGrund("");
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Nicht gespeichert"), "err"); }
     setBusy(false);
