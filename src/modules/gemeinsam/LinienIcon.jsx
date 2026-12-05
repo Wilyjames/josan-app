@@ -67,7 +67,7 @@ const P = {
   schloss_offen: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 7.7-1.5" /></>,
   auge: <><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
   herunter: <><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></>,
-  drucker: <><path d="M6 9V3h12v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M7 14h10v7H7z" /></>,
+  drucker: <><path d="M6 9V3h12v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M7 14h10v7H7z" /></>, mikro: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v3" /></>, lautsprecher: <><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7" /><path d="M19 6a8.5 8.5 0 0 1 0 12" /></>, stopp: <><rect x="6" y="6" width="12" height="12" rx="2" /></>,   /* M13 05.12 V8 : le Josan-Assistent sans 🔊 🎤 ■ */
 };
 
 export const LINIEN_ICONS = Object.freeze(Object.keys(P)); // eslint-disable-line react-refresh/only-export-components -- vorbestehend : la liste des noms, lue par les bancs des Bereiche (fahrgemeinschaft, projekte)
