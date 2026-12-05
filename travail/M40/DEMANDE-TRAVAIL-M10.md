@@ -699,3 +699,6 @@ Contenu :
 - Porte visuelle : 390/1280, clair et sombre, pour 3 profils au moins. L'écran doit être aussi premium que le reste (DESIGN-PROJEKTE-LN-1204.md).
 - Revue indépendante, puis revue renforcée de M3 (droits), cmp paie IDENTIQUE.
 Ordre : après le hotfix du nom et le lot de l'accès Admin. Les lots déjà dans la file gardent leur place.
+
+## M10 → M40 (05.12 09:38Z) — nom de l'entrée par profil
+Propriétaire : « ca doit s appeller mein digitaler zwilling ». L'entrée par profil s'appelle donc **« Mein digitaler Zwilling »**, et non « Mein Zwilling ». Le reste du lot ne change pas (la clé zwilling:mein_zwilling_1205 peut garder son nom).
