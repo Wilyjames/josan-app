@@ -1,16 +1,17 @@
 // ============================================================
-//  M14 (05.12) — LE RISQUE CONNU DE netz_steuerung_zurueck (corps de 20261202000520), REPRODUIT SUR LA PROD afd5b1e51c, clés de
-//  l'int5 AN. BANC SEUL, aucun code de prod, aucune donnée de paie (modèles prod du 28.11 : ids, noms, titres ; niveaux inventés,
-//  posés par le chemin réel de la Steuerung). Contre-épreuve de la garde de M10 (lot 29, 20261205100700, clé
-//  netz:zurueck_garde_1205) quand elle arrive.
+//  M14 (05.12) — LE RISQUE DE netz_steuerung_zurueck (corps de 20261202000520) ET SA GARDE (lot 29 de M10, 20261205100700, clé
+//  netz:zurueck_garde_1205), SUR LA PROD : afd5b1e51c + 20261205100700 (posée 08:06Z, clé AN 08:09Z). BANC SEUL, aucun code de prod,
+//  aucune donnée de paie (modèles prod du 28.11 : ids, noms, titres ; niveaux inventés, posés par le chemin réel de la Steuerung).
+// CARTE : la carte EXACTE de la prod (bus @612e8ef832, travail/M4/controle/carte-prod-afd5b1e51c-0801.json, md5 ef46ff04285f), plus
+//  les deux changements d'après (netz:qe_saisie_1202 = aus ; netz:zurueck_garde_1205 = an, lot 29 posé 08:09Z) :
+//  fixtures/carte-prod-20261205-0810.json (1 371 clés ; drapeaux et dates seulement, aucun secret, aucune personne).
 //  LE RISQUE : sous la décision du 02.12 « tous les Abläufe » (netz_echt_alles), un Zurücksetzen vers une version qui n'est PAS
 //  celle d'avant la décision (netz_echt_alles.vorher_version) met les lignes Lohn à 0 (least(stufe, 0) pour « paie ») et le défaut
 //  global 3 → 1 (R5), sans simulation (une descente).
-//   ① CONSTAT (vert sur la prod) : le retour passe, Lohn 1 → 0, défaut 3 → 1, sans simulation
-//   ② PROPRIÉTÉ VOULUE : refusé (rien écrit) OU ni Lohn ni défaut abaissés. Sur la prod : it.fails (le risque est là : le test
-//      « échoue comme prévu ») ; GARDE_LOHN_STRENG=1 en fait un `it` strict → ROUGE sur la prod, comme demandé par M3
-//   ③ CONTRE-ÉPREUVE : quand 20261205100700 est dans l'arbre, clé netz:zurueck_garde_1205 AN → la propriété tient (sinon : sauté)
-//   ④ l'interrupteur en un clic (retour sur vorher_version) reste permis
+//   ① CONSTAT, clé de la garde AUS : le risque revient (Lohn 1 → 0, défaut 3 → 1) — ce que l'on perd si la clé est éteinte
+//   ② PROPRIÉTÉ, carte de prod (garde AN) : chaque retour sous la décision est refusé (22023, rien écrit) ou n'abaisse ni Lohn
+//      ni défaut — STRICT (rouge si la garde manque ou s'éteint)
+//   ③ l'interrupteur en un clic (retour sur vorher_version) reste permis, garde AN et AUS
 //  Chaque retour est joué dans une transaction ANNULÉE.
 // ============================================================
 import fs from "node:fs";
@@ -22,6 +23,7 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 const J = (x) => JSON.stringify(x);
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
+const CARTE_PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/carte-prod-20261205-0810.json"));
 const PSCHRITTE = (a) => a.schritte.map((s, i) => ({ nr: s.nr ?? i + 1, funktion_id: s.funktion_id ?? s[0], titel: s.titel ?? s[1], frist_werktage: 1 }));
 const BASIS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
   "netz:stufen_1201": "an", "netz:zwilling_verlauf_1201": "an", "netz:echtbetrieb_freigabe": "an", "netz:steuerung_1201": "an",
@@ -32,8 +34,6 @@ const INT5 = ["netz:geld_stufe1_1204", "netz:antrag_art_1204", "netz:cockpit_all
   "zwilling:eskalation_1204", "zwilling:gleichlauf_signal_weg_1204", "zwilling:katalog_1204", "zwilling:lernen_komplett_1204",
   "zwilling:signal_schwelle_1204", "zwilling:steuerung_tempo_1204", "zwilling:was_waere_komplett_1204", "fuhrpark:tuev_60_server_1204",
   "fuhrpark:fuehrerschein_60_server_1204", "material:miete_ende_server_1204", "fuhrpark:adac_frist_1204", "material:bestand_niedrig_server_1204"];
-const GARDE = fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261205100700_netz_steuerung_zurueck_garde.sql"));
-const STRENG = process.env.GARDE_LOHN_STRENG === "1";
 // les lignes Lohn du banc (deux éléments de paie, un Ablauf et un pas, autres que ceux du banc de M10)
 const LOHN_ZEILEN = [["ablauf", "vorschuss", "alle"], ["schritt", "monatsabschluss_lohn#1", "alle"]];
 
@@ -85,7 +85,7 @@ const sicher = (x) => {
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  await schalter({ ...BASIS, ...Object.fromEntries(INT5.map((k) => [k, "an"])) });
+  await schalter(CARTE_PROD);
   for (const a of PROD) await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, J(PSCHRITTE(a))]);
   S.echt = (await eins("select public.netz_echt_anwenden() r")).r;
   S.alles = (await eins("select public.netz_echt_alles_anwenden() r")).r;
@@ -95,59 +95,51 @@ beforeAll(async () => {
 }, 1_800_000);
 afterAll(async () => { await db?.close(); });
 
-describe("① CONSTAT sur la prod : le risque est là", () => {
-  it("le décor : la décision du 02.12 en vigueur, les lignes Lohn à 1, le défaut à 3, V1 n'est pas vorher_version", async () => {
+describe("① CONSTAT, clé de la garde AUS : le risque revient", () => {
+  it("le décor : carte de prod (garde AN, clés de base et de l'int5 AN), décision du 02.12 en vigueur, Lohn à 1, défaut à 3", async () => {
+    const rf = (await eins("select value v from public.app_config where key = 'read_from'")).v;
+    for (const k of [...Object.keys(BASIS), ...INT5, "netz:zurueck_garde_1205"]) expect(rf[k], k).toBe("an");
     expect(S.alles).toMatchObject({ version: expect.any(Number), vorher_version: expect.any(Number) });
     expect((await eins("select public.netz_echt_alles_tx() r")).r).toBe(true);
     for (const [art, el] of LOHN_ZEILEN) expect((await eins("select public.netz_motor_schutz_element($1, $2) s", [art, el])).s, el).toBe("paie");
     expect(Object.values(await lohn())).toEqual([1, 1]);
     expect(await standard()).toEqual({ starten: 3, erinnern: 3, schliessen: 3, weitergeben: 3 });
     expect(S.v1.version).not.toBe(S.alles.vorher_version);
+    expect(fs.existsSync(path.join(process.cwd(), "supabase/migrations/20261205100700_netz_steuerung_zurueck_garde.sql"))).toBe(true);
   });
-  it("le retour sur V1 passe, sans simulation : Lohn 1 → 0, défaut 3 → 1", async () => {
+  it("garde AUS : le retour sur V1 passe, sans simulation : Lohn 1 → 0, défaut 3 → 1", async () => {
     await ohne("netz:zurueck_garde_1205");
-    const x = await zurueck(S.v1.version);
-    expect(x.ok, J(x)).toBe(true);
-    expect(x.r).toMatchObject({ zurueck_auf: S.v1.version, mit_simulation: false });
-    expect(Object.values(x.nach.lohn)).toEqual([0, 0]);
-    expect(x.nach.standard).toEqual({ starten: 1, erinnern: 1, schliessen: 1, weitergeben: 1 });
-    expect(sicher(x).sicher).toBe(false);
+    try {
+      const x = await zurueck(S.v1.version);
+      expect(x.ok, J(x)).toBe(true);
+      expect(x.r).toMatchObject({ zurueck_auf: S.v1.version, mit_simulation: false });
+      expect(Object.values(x.nach.lohn)).toEqual([0, 0]);
+      expect(x.nach.standard).toEqual({ starten: 1, erinnern: 1, schliessen: 1, weitergeben: 1 });
+      expect(sicher(x).sicher).toBe(false);
+    } finally { await schalter({ "netz:zurueck_garde_1205": "an" }); }
   });
 });
 
-describe("② PROPRIÉTÉ VOULUE (rouge sur la prod)", () => {
-  (STRENG ? it : it.fails)("un retour sous la décision du 02.12 refuse, ou n'abaisse ni Lohn ni défaut — prod : échoue (it.fails) ; GARDE_LOHN_STRENG=1 : rouge", async () => {
-    await ohne("netz:zurueck_garde_1205");
+describe("② PROPRIÉTÉ, carte de prod (garde AN) — strict", () => {
+  it("chaque retour sous la décision du 02.12 (V1, V2) : refusé 22023 et rien écrit, ou ni Lohn ni défaut abaissés", async () => {
+    expect((await eins("select value ->> 'netz:zurueck_garde_1205' v from public.app_config where key = 'read_from'")).v).toBe("an");
     for (const v of [S.v1.version, S.v2.version]) {
+      const vor = await alles();
       const x = await zurueck(v);
       expect(sicher(x), `retour sur V${v} : ${J(sicher(x))}`).toMatchObject({ sicher: true });
+      if (!x.ok) expect(x.code, x.message).toBe("22023");
+      expect(await alles(), "rien écrit").toBe(vor);
     }
   });
 });
 
-describe("③ CONTRE-ÉPREUVE de la garde de M10 (20261205100700)", () => {
-  (GARDE ? it : it.skip)("clé netz:zurueck_garde_1205 AN : le retour sur V1 et sur V2 est sûr (refusé, rien écrit)", async () => {
-    await schalter({ "netz:zurueck_garde_1205": "an" });
-    try {
-      for (const v of [S.v1.version, S.v2.version]) {
-        const x = await zurueck(v);
-        expect(sicher(x), `retour sur V${v} : ${J(x)}`).toMatchObject({ sicher: true });
-        if (!x.ok) expect(x.code).toBe("22023");
-      }
-    } finally { await ohne("netz:zurueck_garde_1205"); }
-  });
-  it(`la garde est-elle dans l'arbre ? ${GARDE ? "oui : ③ joué" : "non : ③ sauté (prod afd5b1e51c)"}`, () => {
-    expect(typeof GARDE).toBe("boolean");
-  });
-});
-
-describe("④ l'interrupteur en un clic reste permis", () => {
-  it("le retour sur vorher_version passe (clé de la garde AUS ; et AN si la garde est là)", async () => {
-    for (const an of GARDE ? [false, true] : [false]) {
+describe("③ l'interrupteur en un clic reste permis", () => {
+  it("le retour sur vorher_version passe, garde AN comme AUS", async () => {
+    for (const an of [true, false]) {
       if (an) await schalter({ "netz:zurueck_garde_1205": "an" }); else await ohne("netz:zurueck_garde_1205");
       const x = await zurueck(S.alles.vorher_version);
       expect(x.ok, `garde ${an} : ${J(x)}`).toBe(true);
     }
-    await ohne("netz:zurueck_garde_1205");
+    await schalter({ "netz:zurueck_garde_1205": "an" });
   });
 });

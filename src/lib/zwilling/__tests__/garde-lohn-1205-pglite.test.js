@@ -1,9 +1,9 @@
 // ============================================================
 //  M14 (05.12) — LA GARDE LOHN / GELD SUR LA PROD afd5b1e51c, CLÉS DE L'INT5 AN. BANC SEUL, LECTURE SEULE : aucun code de prod,
 //  aucune donnée de paie (le monde est inventé : volume du réseau + modèles prod du 28.11 — ids, noms, titres, aucune personne).
-//  CARTE : reconstruite (pas lue en prod) — les clés de base du réseau, la décision du 02.12 « tous les Abläufe »
-//  (netz:echt_alles_1202 + netz_echt_alles_anwenden), netz:schutz_erweitert_1202, zwilling:rejeu_reglage_1203 et les 21 clés de
-//  l'int5 (journal CMP-PAIE-1122, 05.12 06:08Z–06:54Z) — toutes AN : le PIRE cas pour la garde.
+//  CARTE : la carte EXACTE de la prod (bus @612e8ef832, travail/M4/controle/carte-prod-afd5b1e51c-0801.json, md5 ef46ff04285f), plus
+//  les deux changements d'après (netz:qe_saisie_1202 = aus ; netz:zurueck_garde_1205 = an, lot 29 posé 08:09Z) :
+//  fixtures/carte-prod-20261205-0810.json (1 371 clés ; drapeaux et dates seulement, aucun secret, aucune personne).
 //   ① aucune fonction du réseau (netz_*, tagesbericht_netz_*, zwilling_*) n'écrit dans une table de paie : (a) aucun
 //      INSERT / UPDATE / DELETE / TRUNCATE / MERGE / COPY vers une table de paie dans leur corps ; aucun EXECUTE dynamique qui
 //      nomme une table de paie ; (b) au jeu (moteur, décision, Steuerung, réglage, sortes de demandes, verlauf), dans UNE
@@ -23,6 +23,7 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 const J = (x) => JSON.stringify(x);
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/ablaeufe-prod-20261128-schutz.json")).ablaeufe;
+const CARTE_PROD = JSON.parse(lies("src/lib/zwilling/__tests__/fixtures/carte-prod-20261205-0810.json"));
 const PSCHRITTE = (a) => a.schritte.map((s, i) => ({ nr: s.nr ?? i + 1, funktion_id: s.funktion_id ?? s[0], titel: s.titel ?? s[1], frist_werktage: 1 }));
 const BASIS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:motor_1201": "an",
   "netz:stufen_1201": "an", "netz:zwilling_verlauf_1201": "an", "netz:echtbetrieb_freigabe": "an", "netz:steuerung_1201": "an",
@@ -52,10 +53,9 @@ const versuch = async (f) => { await db.exec("savepoint s"); try { const r = awa
 
 beforeAll(async () => {
   db = await weltAufbauen();
-  await schalter({ ...BASIS, ...Object.fromEntries(INT5.map((k) => [k, "an"])) });
+  await schalter(CARTE_PROD);
   for (const a of PROD) await q("insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ($1, $2, 1, $3::jsonb) on conflict do nothing", [a.id, a.name, J(PSCHRITTE(a))]);
   await eins("select public.netz_echt_anwenden() r");
-  await schalter({ "netz:echt_alles_1202": "an" });
   await eins("select public.netz_echt_alles_anwenden() r");
   LOHN = (await q(`select c.oid::int oid, c.relname n from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p')
     order by 2`)).filter((x) => LOHN_TABELLE.test(x.n) && !x.n.startsWith("netz_") && !x.n.startsWith("tagesbericht_netz"));
@@ -66,10 +66,11 @@ beforeAll(async () => {
 afterAll(async () => { await db?.close(); });
 
 describe("① aucune fonction du réseau n'écrit dans une table de paie", () => {
-  it("le décor : des tables de paie existent, la décision du 02.12 et les clés de l'int5 sont AN", async () => {
+  it("le décor : des tables de paie existent ; la carte de prod porte les clés de base et les 21 clés de l'int5 à « an »", async () => {
     expect(LOHN.length, J(LOHN.map((x) => x.n))).toBeGreaterThan(5);
     const rf = (await eins("select value v from public.app_config where key = 'read_from'")).v;
-    for (const k of [...INT5, "netz:echt_alles_1202"]) expect(rf[k], k).toBe("an");
+    for (const k of [...Object.keys(BASIS), ...INT5, "netz:echt_alles_1202", "netz:zurueck_garde_1205"]) expect(rf[k], k).toBe("an");
+    expect(Object.keys(rf).length).toBeGreaterThan(1300);
     expect((await eins("select public.netz_echt_alles_tx() r")).r).toBe(true);
     console.log(`TABLES DE PAIE (${LOHN.length}) : ${LOHN.map((x) => x.n).join(", ")}`);
   });
@@ -103,7 +104,7 @@ describe("① aucune fonction du réseau n'écrit dans une table de paie", () =>
       gesten.verlauf = await versuch(() => eins("select md5(public.netz_zwilling_verlauf_roh(28, null)::text) r"));
       gesten.antrag = await versuch(() => eins("select public.tagesbericht_netz_antrag_arten(array['a1','a2']) r"));
       gesten.schutz = await versuch(() => eins("select count(*)::int r from public.netz_schutz_elemente() e where public.netz_reglage_schutz(e.ablauf, coalesce(e.nr, 1)) is null"));
-      gesten.zurueck = await versuch(() => als("chefin", "select public.netz_steuerung_zurueck((select min(version) from public.netz_steuerung_versionen), 'Banc M14', null) r"));
+      gesten.zurueck = await versuch(() => als("chefin", "select public.netz_steuerung_zurueck((select a.vorher_version from public.netz_echt_alles a where a.id = 1), 'Banc M14', null) r"));
       const n1 = await q(`select sum(pg_stat_get_xact_tuples_inserted(c) + pg_stat_get_xact_tuples_updated(c) + pg_stat_get_xact_tuples_deleted(c))::int n
         from unnest($1::oid[]) c`, [LOHN.map((x) => x.oid)]);
       const proTabelle = (await q(`select c::regclass::text t, (pg_stat_get_xact_tuples_inserted(c) + pg_stat_get_xact_tuples_updated(c) + pg_stat_get_xact_tuples_deleted(c))::int n
