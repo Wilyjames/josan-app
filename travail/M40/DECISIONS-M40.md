@@ -76,3 +76,6 @@ M10 (décision 119) : le commit est fait dans C-bis par une fenêtre M40 autre q
 
 ## D54 — 05.12 03:51Z — Mission 18 (décision 120) → fenêtre RCB, après son addendum
 M10 demande une fenêtre qui n'a écrit ni l'int6 ni sa relecture, donc ni R17, ni P5, ni D1B. RCB remplit la condition : elle n'a relu que C-bis. Elle va finir l'addendum RCB-5 sur e723c40373, puis devenir M40-G6 (MISSION-G6.md). La relecture du delta int6 775c8fa033 → nouvelle tête ira à R17, qui n'aura pas écrit la garde. RC et PB restent sur B.
+
+## D55 — 05.12 04:12Z — Relecture de l'int7 : de RC à R17
+La décision 115 confiait la relecture de l'int7 à RC « après B ». RC a encore pour plusieurs heures de bancs sur B (4 parties sur 10 014 fichiers), puis le delta PB. R17, elle, attend la tête G6. Elle n'a écrit ni l'int7 ni ses lots, ni D43 : elle est indépendante. Elle relit donc l'int7 @5b9e71d74f (commits propres à l'intégration + D43) dans A/relecture-int7.md, et intercale la relecture G6 dès que la tête arrive. Une refusion de l'int7 sur l'int6 finale (après G6) suivra ; R17 en signale les zones de conflit. RC garde B seul.

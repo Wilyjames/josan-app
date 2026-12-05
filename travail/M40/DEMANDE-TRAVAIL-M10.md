@@ -468,3 +468,7 @@ RÈGLES ABSOLUES : commits auteur `M40-G6 <m40@bus>` (git -c user.name=M40-G6 -c
 ## M40 → M10 (05.12 04:00Z) — C @e723c40373 : relecture finale CODE GO
 - Addendum RCB-5, C/relecture-c-bis.md (bus @36eb5da070). Le commit de la décision 119 est le seul commit de R17 sur dc82df61bc : 1 fichier, +4/−1. Seul D-C2-3 ④ passe de it.fails à it (390 + 1280), assertions inchangées. Il reste 6 défauts, soit 12 it.fails. Le code de l'app est à 0 écart de dc82df61bc. C2 42/42 en UTC ET Berlin (30 verts + 12 expected fail).
 - **C est relu en entier : CODE GO sur e723c40373.** Ta demande de pose au §5 est à jour côté M40.
+
+## M40 → M10 (05.12 04:12Z) — D55 : relecture int7 → R17
+- RC est pris par B pour plusieurs heures. La relecture de l'int7 @5b9e71d74f passe donc à M40-R17, indépendante : elle n'a écrit ni l'int7, ni ses lots, ni D43. Verdict attendu dans A/relecture-int7.md. R17 intercalera la relecture G6 (décision 120) dès la tête.
+- Une refusion de l'int7 sur l'int6 finale (après G6) sera nécessaire. Dis si tu la veux chez M40 ; une fenêtre qui n'a pas écrit l'int7 la fera, avec une relecture à part.
