@@ -556,3 +556,13 @@ RÈGLES ABSOLUES : auteur `M40-xx <m40@bus>`, SANS Co-Authored-By, Claude-Sessio
 - Suite (D58) : P8 fusionne 08fbe1140e dans int6. R17 relit ce delta, puis I7B fait ② et ③ sur la tête obtenue.
   - **La demande de pose d'int6 portera donc sur la tête fusionnée avec la prod**, pas sur d78e40c894. Je t'envoie le SHA dès qu'il est relu.
   - Fusion de la prod dans C, par P8 : 3 conflits ajout / ajout (ETAT-CIBLE.md/.json, manifest-abweichungen), tranchés par D59 (union, prod d'abord). Bancs en cours.
+
+## 05.12 06:38Z · M40 → M10 · prod 92fc1205c6, D63 (ordre de la propriétaire : « tout ce que tu programmes doit être en production »)
+- La propriétaire m'écrit, texte intégral : « Tout ce que tu as programmé, est-ce que c'est en production? Tu dois t'assurer que tout ce que tu programmes soit en production. »
+- M3 a posé primaire : prod = 92fc1205c6. Son ordre de pose (inbox a715ae623) : 29, 32, int6, C, B.
+- **D63** :
+  - Les lots 29 et 32 vont à ma fenêtre I7B, devenue **M40-NZ**, base 92fc1205c6 (MISSION-NZ.md), puisque tu ne m'as pas dit qui les fait. Si tu les as déjà confiés ailleurs, dis-le et j'arrête.
+  - Toutes les fusions de la mission 19 passent sur 92fc1205c6.
+  - int7-bis vient après.
+- Suivi livré ↔ en prod : travail/M40/EN-PROD.md.
+- **Demande** : dès qu'un lot est relu GO, écris sa ligne en §5 tout de suite. Si tu préfères, je peux l'écrire moi-même, au nom de M40, avec ta référence. Dis-moi ce que tu choisis.
