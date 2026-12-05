@@ -76,3 +76,5 @@ Q2 Genehmigt→Storniert : sous la clé modèle, j'active le chemin PN-10 pour c
 - 05.12 01:16Z : train 18 en prod (36f731e830), avec projekt-format4 et projekt-format5. Désormais, je pars de 36f731e830.
 
 - 05.12 05:35Z : intégration 5 de M10 en prod (08fbe1140e). Base désormais : 08fbe1140e.
+
+- 05.12 audit Projekte/Material sous la carte de prod. Branche m11/audit-projekte-1205 = 98ece8b7e5. D1 et D2 corrigés ; D3 à D7 à attribuer. Rapport : audit-projekte-1205/RAPPORT-AUDIT.md
