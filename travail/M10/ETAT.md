@@ -1090,3 +1090,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 
 ## 05.12 07:37Z — les 13 clés AUS exprès (heure corrigée par date -u)
 - Propriétaire : « Elles doivent etre allumées ». C'est la décision 128. La demande est transmise à M3 (inbox/M3 et §5), avec quatre points de vigilance.
+
+## 05.12 07:38Z — correction de la propriétaire
+- « Nn les 4 groupes dpivent etre eteinte » → décision 129 : 7 clés restent AUS, 6 s'allument. Transmis en urgence à M3 (inbox/M3 et §5).
