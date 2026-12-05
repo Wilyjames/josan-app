@@ -536,3 +536,80 @@ Chaque clé serveur est allumée avant sa clé client. Fiches : docs/schalter/*.
   Chromium 90 s, kontrast-kopfzeile, echt-alles-woerter, schutz-erweitert) : rouges sous charge seulement, verts seuls.
 - eslint du dépôt entier : 448 problèmes préexistants, hors périmètre (B9).
 
+
+## Décision 120 (M40-G6)
+
+**Branche `m10/a-integration-6-1204` @d78e40c894** (poussée sans force depuis 775c8fa033, base inchangée au ls-remote), 2 commits
+`M40-G6 <m40@bus>`, sans attribution ; rien posé, ni PR, ni main. Fenêtre M40-RCB devenue M40-G6 : n'a écrit ni l'int6 ni sa relecture.
+Deux commits et non un : M40 l'a demandé (D57), pour séparer les gardes des bancs de lot.
+
+### 1. Gardes — 537bb1d787
+En tête de chaque inverse, avant tout DDL et avant la garde de clé, même forme que la décision 108 (bloc `do $g120$`, 55000,
+message « … lignes de l'intégration 6 (jouer d'abord ses inverses) ») ; sans marque : comme hier.
+| inverse (int5) | fonction lue | marques (celles de R17, A/relecture-int6.md R1) | qui les pose dans l'int6 |
+|---|---|---|---|
+| 20261204100050⁻¹ | netz_motor_ticken | « -- lot T17 », « -- lot T1-greffe » | 201950, 201990 |
+| 20261204201900⁻¹ | netz_eskalation_ketten | « -- lot T17 » | 201320, 201950 |
+| 20261204201910⁻¹ | netz_eskalation_ketten | « -- lot T17 » | 201320, 201950 |
+Complétude vérifiée : dans l'int6, ticken n'est reposé que par 201950 et 201990, ketten que par 201320 et 201950 (« -- lot T14 » ne touche
+aucune de ces deux fonctions). Scripts de rollback seulement, jamais joués à la pose.
+
+### 2. Banc frère `src/lib/zwilling/__tests__/g6-inverse-gardes-1204-pglite.test.js` (PGlite, chaîne entière, clés absentes)
+- ① chaque inverse joué hors ordre → 55000 (« intégration 6 »), corps inchangé ;
+- ② les **34 inverses** (int6 puis int5, ordre inverse strict de la pose, POSE-DEUX-COMPTES §5) passent ; les 3 fonctions ne portent plus
+  de marque ; **toutes les fonctions publiques** (nom, arguments, résultat, corps, config, definer, volatilité) = celles du **monde SANS**
+  (`weltAufbauen({ ohne: les 34 })`), à l'octet ;
+- ③ re-aller (les 34 migrations dans l'ordre de pose) → chaque fonction publique = celle d'avant, à l'octet.
+| | UTC | Europe/Berlin |
+|---|---|---|
+| base 775c8fa033 (sans garde) | **3 rouges ①** (« promise resolved instead of rejecting » : les 3 inverses passent), ② vert | idem |
+| tête d78e40c894 | **4/4** | **4/4** |
+
+### 3. Bancs de lot — d78e40c894
+Deux bancs jouaient ces inverses dans un monde qui contient l'int6 ; avec la garde seule, ils rougissent (R17 l'annonçait) :
+- **netz-eskalation** (100050⁻¹) : le monde du lot, `ohne: [201950, 201990]`. C'est le précédent A16c de la décision 108 : une ligne,
+  assertions inchangées.
+- **netz-eskalation-deckel** (201900⁻¹) : le monde du lot faisait rougir l'assertion ① (`T17M`, tiré du fichier 201950). **Choix B (M40, D57)** :
+  le monde complet est inchangé, et la base joue **201990⁻¹ puis 201950⁻¹ avant 201900⁻¹** (base, mesures, ⑥, prérequis), dans la même
+  transaction annulée. Raison : la règle absolue interdit de changer la valeur attendue d'une assertion (le choix A le faisait) ; B ne fait
+  que défaire les lots dans l'ordre de pose, ce que la garde 120 impose (sens de la décision 108). Assertions et bornes inchangées.
+  En-tête du banc : « décision 120 : inverses joués dans l'ordre de pose, la garde refuse le hors-ordre ». M10 peut revenir sur ce choix.
+
+Temps de deckel ⑤ (ms, meilleur de 3 / de 2 ; bornes inchangées : passage_an_plafond_* < 1000, lecture_plafond_* < lecture_sans_plafond_13) :
+| mesure | avant UTC | après UTC | avant Berlin | après Berlin |
+|---|---|---|---|---|
+| lecture_plafond_13 | 47,5 | 47,5 | 38,8 | 38,5 |
+| lecture_plafond_pire | 62,9 | 64,4 | 52,8 | 52,1 |
+| lecture_sans_plafond_13 (base) | 315,9 | 398,6 | 324,8 | 311,1 |
+| passage_aus | 538,9 | 570,2 | 458,4 | 565,3 |
+| passage_an_plafond_13 | 385,5 | 384,5 | 393,6 | 468,7 |
+| passage_an_plafond_pire | 529,4 | 513,7 | 543,0 | 611,8 |
+| passage_an_sans_plafond_13 (base) | 733,8 | 801,3 | 800,0 | 901,7 |
+Aucune borne dépassée, aucune relevée. Les mesures plafonnées ne dépendent pas de la base ; les écarts restent dans le bruit d'une machine
+partagée (passage_aus, sans base, varie aussi de 459 à 570).
+
+Les 14 fichiers de lot qui jouent ces inverses (+ le banc frère), `--maxWorkers=1`, flock :
+| fichier | base UTC | base Berlin | garde seule UTC | après UTC | après Berlin |
+|---|---|---|---|---|---|
+| netz-eskalation-1204-pglite | 14/14 | 14/14 | **11/14** | 14/14 | 14/14 |
+| netz-eskalation-deckel-1204-pglite | 12/12 | 12/12 | **6/12** | 12/12 | 12/12 |
+| netz-eskalation-ablauf-1204-pglite | 18/18 | 18/18 | 18/18 | 18/18 | 18/18 |
+| netz-verantwortung-1204-pglite | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 |
+| vertretung-pglite | 24/24 | 24/24 | 24/24 | 24/24 | 24/24 |
+| zwilling-verantwortung-1204-gleich-pglite | 9/9 | 9/9 | 9/9 | 9/9 | 9/9 |
+| zwilling-eskalation-1204-gleich-pglite | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| zwilling-signal-schwelle-1204-gleich-pglite | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| netz-motor-2-1201-pglite | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
+| netz-motor-3-1201-pglite | 9/9 | 9/9 | 9/9 | 9/9 | 9/9 |
+| netz-zwilling-verlauf-g2-t0-1204-pglite | 8/8 | 8/8 | 8/8 | 8/8 | 8/8 |
+| a16-verantwortung-motor-1204-pglite | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| a16c-inverse-gardes-1204-pglite | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| a16c-ausfuehren-marken-1204-pglite | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| g6-inverse-gardes-1204-pglite (neuf) | 3 rouges ① | 3 rouges ① | — | 4/4 | 4/4 |
+(« garde seule » = gardes posées, bancs de lot pas encore adaptés. Le même passage en Berlin a donné les mêmes 9 rouges dans les mêmes
+2 fichiers, mais il a tourné en partie pendant ma modification des bancs : je ne compte que l'UTC dans cette colonne.)
+
+Contrôles : eslint 0 sur les 3 fichiers de banc touchés (une erreur `preserve-caught-error` corrigée avant le commit, banc rejoué
+4/4 UTC et Berlin sur d78e40c894) ; aucune assertion retirée ni changée, aucune borne relevée, aucun `it.fails` ; migrations inchangées
+(seuls des inverses), donc manifeste et build non concernés ; 0 secret, nom de personne ou donnée de paie.
+Pour M3 : SHA de l'int6 = **d78e40c894** (la demande du §5 est à mettre à jour par M10) ; la relecture du delta 775c8fa033 → d78e40c894 ira à M40-R17.
