@@ -53,3 +53,21 @@
 M9 session_01H8rk3HB8SruSZJQzt9eMCr · M11 session_01H8rk3G4CwPPmBPxkdm2pN3 · M12 session_01H8rk3Fb6HNGud867FBLyc7 · M13 session_01H8rk3HAu4B6XmjKmAnSU28 · M14 session_01H8rk3FUWQNyzqZcWkfavL9 (livré, archivable) · M10 par le bus (inbox/M10).
 À 08:55Z, chacun a reçu l'ordre de tout commit/push et de répondre branche → SHA.
 Le déclencheur de contrôle trig_018WC8zd9gma7Vxak4Se2XGv est DÉSACTIVÉ ; la nouvelle fenêtre en crée un à elle.
+
+## Réponses reçues à 08:55Z (tout est poussé)
+- **M14** : 0901c56972, arbre propre. Session ARCHIVÉE.
+- **M13** (session archivée par M3 après cette réponse) :
+  - todo-doppelglocke 9f4cc3b776 : 9/9 en UTC et en Berlin, mais les 165 fichiers ne sont PAS rejoués sur ce SHA ;
+  - audit-ln 2b64784596 : UTC 146/146 ; Berlin coupé à 42/146, 0 rouge ;
+  - josan-vorwarnen **990819601f** (remplace 43c598c322) : UTC 57/57 ; Berlin coupé à 42/57 ;
+  - assistent-format e03b2fb15c : banc dédié 3/3, les 98 fichiers NON lancés.
+  - Conflit trivial audit-ln × assistent-format dans qualitaet.js (l.20 et 178) : garder les deux modules CSS.
+  - Listes de bancs : travail/M13/audit-ln-1205/listes/ ; état : travail/M13/ETAT.md.
+- **M9** (session archivée par M3 après cette réponse) : m9/audit-netz-1205 → 936217edc0, NON posée.
+  - 25 défauts visuels Netz corrigés (contraste du bouton primaire en sombre, repère ≡, graisses, valeurs coupées) ; banc d'audit 21/21 en UTC et en Berlin.
+  - Bancs larges INACHEVÉS. Deux rouges vus :
+    - netz-steuerung-tempo-1204 (vitesse, connu) ;
+    - zwilling-jumeau-1204-e2e « md5 DOM de <main> » : probablement les graisses de NetzCockpit.jsx. À trancher AVANT de poser.
+  - Emoji (environ 270) : non corrigés, lot à part proposé.
+  - Détails : travail/M9/audit-netz-1205/LISEZMOI.md et travail/M9/ETAT-1205.md.
+- **M11, M12** : pas encore de réponse à 08:55Z. Vérifier leurs branches (m11/audit-projekte-1205, m12/audit-glocke-1205 et le 2e lot), puis les archiver.
