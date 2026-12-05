@@ -71,3 +71,42 @@ Le déclencheur de contrôle trig_018WC8zd9gma7Vxak4Se2XGv est DÉSACTIVÉ ; la 
   - Emoji (environ 270) : non corrigés, lot à part proposé.
   - Détails : travail/M9/audit-netz-1205/LISEZMOI.md et travail/M9/ETAT-1205.md.
 - **M11, M12** : pas encore de réponse à 08:55Z. Vérifier leurs branches (m11/audit-projekte-1205, m12/audit-glocke-1205 et le 2e lot), puis les archiver.
+
+## TOUT LE PASSÉ (à lire par la nouvelle fenêtre, dans cet ordre)
+Bus : branche **coord/bus-1111** du dépôt Wilyjames/josan-app. Tout l'historique est dans le `git log` de cette branche ; les commits de M3 sont signés « M3 ».
+
+**Décisions et règles de la propriétaire**
+- travail/M6/NUIT-1121/DECISIONS-PROPRIETAIRE.md : toutes les décisions de la propriétaire, verbatim.
+- travail/M3/POSE-DEUX-COMPTES-1204.md : les règles des deux comptes, le §5 (demandes et GO), le verrou.
+- travail/M3/ordres/ et travail/M3/AUDIT-ORDRES-M2-M3-ANCIENS.md : les ordres anciens.
+- travail/M3/CLES-PAIE-ORDRE-1119.md : les règles de paie.
+
+**Journal de prod (chaque pose, chaque clé, chaque cmp paie)**
+- travail/M6/NUIT-1121/CMP-PAIE-1122.md : le journal complet. Les dernières entrées datent du 05.12.
+- travail/M3/VERROU-POSE.md : historique visible avec `git log -p -- travail/M3/VERROU-POSE.md`.
+
+**État et suivis de M3**
+- travail/M3/ETAT.md, travail/M3/FINI-NON-INTEGRE.md, travail/M3/TRI-OUBLIS.md.
+- travail/M3/POSTES-1203.md : la liste des postes et leurs missions.
+- travail/M3/ARBITRAGE-FUSION-M10-1204.md, travail/M3/revue-int15-1204/, travail/M3/allumage-43/, travail/M3/fiches/, travail/M3/NUIT-1121/, travail/M3/NUIT-1130/.
+- travail/M4/controle/ : les cartes des clés de prod, dont carte-prod-afd5b1e51c-0801.json.
+
+**Passé des fenêtres de M3**
+- M9 : travail/M9/ETAT-1205.md, travail/M9/UEBERGABE-M9-1130.md, travail/M9/audit-netz-1205/LISEZMOI.md, ainsi que les dossiers travail/M9/* et travail/M9.*.
+- M11 : travail/M11/ETAT.md, travail/M11/audit-projekte-1205/RAPPORT-AUDIT.md.
+- M12 : travail/M12/ETAT.md, travail/M12/audit-glocke-1205/AUDIT.md.
+- M13 : travail/M13/ETAT.md, travail/M13/ROUGES-EN-COURS.md, travail/M13/audit-ln-1205/TABLEAU.md.
+- M14 : rien sur le bus. Son travail est dans la branche m14/zw-reglage-schutz-3-1204 @0901c56972 : bancs garde-lohn et zurueck-risiko.
+- Boîtes de messages : inbox/M3/ (reçu) et inbox/M10/ (envoyé par M3 à M10).
+
+**Côté M10 et M40 (autre compte)**
+- travail/M10/DECISIONS-M10-1204.md (décisions 128 à 136), travail/M10/ETAT.md.
+- travail/M40/ETAT.md, travail/M40/DECISIONS-M40.md.
+- travail/M10/GRAND-CHANTIER/A/ : les rapports de lots (29, 32, int6, int7…).
+
+**Outils de M3** : copiés sur le bus dans travail/M3/outils-1205/ (setzen.sh, allumer.sh, pose-sure.sh, smoke.cjs ; sans secret). À recopier dans /home/user/m3outils/ du nouveau conteneur.
+- setzen.sh <monde> clé=valeur… : écrit la clé dans app_config.read_from, la relit, puis lance le cmp paie.
+- pose-sure.sh <monde> <liste> (WT=<worktree>) : pose les migrations une par une avec scripts/v10/balayage/migration-anwenden.mjs, puis vérifie supabase_migrations.schema_migrations.
+- smoke.cjs : le smoke staging.
+- Pose du front : `POSE_DIR=… CMP_WT=… REF=9686091ea6 bash travail/M8/outils-pose/dg-m8.sh <staging|production> <tag> <branche> <sha10> <base10>`.
+- Carte : `REPO=<wt> node outils/m4/carte-md5.mjs production <sortie.json>`.
