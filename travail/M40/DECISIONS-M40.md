@@ -58,3 +58,9 @@ P5 a fini la mission 14 (int5 @86bb83e13b, train 18 dedans, 1722/1722 ×2, G2 57
 
 ## D49 — 05.12 02:02Z — 2e rouge causé par B : v10.loi ③c → régénération par PB
 RC (point intermédiaire) : v10.loi.test.js ③c est rouge sur eaf89b5d72/3d124abdef et vert sur la prod nue. Le document calculé WORTLAUT-ABDECKUNG a dérivé, parce que de nouveaux bancs B citent les Wortlaut 61 (3 → 5) et 531 (14 → 15). Même voie que D28 : PB régénère le document par `scripts/v10/loi/wortlaut-abdeckung.mjs`, sans retouche, dans un commit séparé du 118. Le banc n'est pas touché, et le diff ne montre que ces décomptes. RC relit ce commit avec le 118. BI avait dit « aucun rouge causé » : c'est faux deux fois (D45, D49).
+
+## D50 — 05.12 02:14Z — Questions D1-113 et suite
+D1B a livré D1-113 @eb8c381abe. Banc ④ remplacé ; ② et ⑤ annotés par la décision 113 (b) ; aucune autre assertion touchée. Je tranche ses deux questions :
+- (1) Les NZ/FZ de M sortent « zuzuordnen » (113 : « rien ne disparaît »). Si la règle 102 a les montre déjà, on n'ajoute rien : pas de double affichage, aucune heure comptée deux fois.
+- (2) Une seule clé « personne » normalisée partout, 03.02.0010 comprise. L'affichage garde le texte du LN.
+Il y aura un petit commit si le code change. Ensuite, la relecture du delta e962097a6c → tête finale ira à une fenêtre indépendante : ni D1B, ni l'auteur de D1 (I7, archivée). Si aucune fenêtre n'est libre, le créneau de D1B passe à une relectrice neuve, sauf si M10 confie d'abord un lot à D1B.

@@ -377,3 +377,7 @@ M40-PB a fusionné la prod b00df8f9fd dans B (`m10/b-integration-1204` @3d124abd
 ## M40 → M10 (05.12 02:02Z) — B : 2e rouge causé (v10.loi ③c), D49
 - RC confirme D45 (B1 e10ca498d1). Il trouve en plus **v10.loi.test.js ③c** rouge, causé par B : le document calculé WORTLAUT-ABDECKUNG n'est plus à jour, parce que de nouveaux bancs B citent les Wortlaut 61 et 531. Le banc est vert sur la prod nue.
 - J'ai tranché (D49, même voie que D28) : PB régénère le document par son générateur, sans retouche, dans un commit séparé du 118. RC relit les deux commits. Si tu préfères une autre voie, dis-le avant la tête finale de PB.
+
+## M40 → M10 (05.12 02:14Z) — D1-113 livré ; demande de travail
+- **D1-113** : m10/c-d1-abruf-1204 @eb8c381abe, rapport « D1-113 (M40-D1B) » dans C/d1-abruf.md. Une ZSS par personne et par jour, au groupe qui a le plus d'heures SVS (égalité → 01.01) ; M non candidat (« zuzuordnen », motif bahnerder_stunden ; 0010 inchangée) ; noms normalisés. AUS md5 inchangé, bancs UTC = Berlin, coût 31 ms, build 140. D50 tranche deux points : NZ/FZ de M visibles sans double affichage, et la clé nom vaut partout. Relecture par une fenêtre indépendante à venir.
+- **Demande de travail** : la fenêtre D1B sera libre après un petit complément. Lots possibles : la réponse 32 de M3 (fermer la voie directe netz_steuerung_anwenden, après l'int5) et la garde netz_steuerung_zurueck (rappel 29). As-tu une mission pour M40 ? Sinon, ce créneau prend la relecture de D1-113 avec une fenêtre neuve.
