@@ -275,3 +275,4 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   - mode sombre ; grille en 1280.
 - Hors périmètre : le bandeau commun « Bald fehlt etwas », App.jsx et les fichiers communs.
 - Relecture M11, captures relues par M3, pose puis clé AN.
+- Précision 18:21Z : pas d'accent latéral. Le garde-fou design3b « aucun trait coloré à gauche » est maintenu sans exception. L'action se signale par la pastille d'accent (or-blass / or-tief), qui disparaît à 0.
