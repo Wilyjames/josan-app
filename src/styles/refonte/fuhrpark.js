@@ -78,7 +78,7 @@ ${k(".kf-chip.grau")}{background:var(--st-neutral-fl);color:var(--rf-fp-neu)}
 
 /* == boutons : .ghost / .mini (blanc, filet D9D3C6) et .prim (or, texte nuit) == */
 ${k(".btn-ghost")}{background:var(--flaeche);border:1px solid var(--rf-fp-filet);color:var(--tinte);border-radius:10px;font-weight:600;box-shadow:none}
-${k(".btn-ghost:hover:not(:disabled)")}{background:var(--rf-fp-papier);border-color:var(--rf-fp-filet)}
+${k(".btn-ghost:hover:not(:disabled)")}{background:var(--rf-fp-papier);border-color:var(--rf-fp-filet)}${k(".fp-typ .btn-ghost.fp-typ-on,.fp-typ .btn-ghost.fp-typ-on:hover:not(:disabled)")}{background:var(--rf-fp-offen);border-color:var(--akzent);color:var(--tinte);box-shadow:inset 0 0 0 1px var(--akzent)}
 ${k(".btn-prim")}{background:var(--akzent);background-image:none;border:1px solid var(--akzent);color:var(--rf-fp-nacht);border-radius:10px;font-weight:650;letter-spacing:0;box-shadow:none;text-shadow:none}
 ${k(".btn-prim:hover:not(:disabled)")}{background:color-mix(in srgb,var(--akzent) 88%,var(--tinte));transform:none;box-shadow:none}
 ${k(".kf-item .btn-ghost.sm,.kf-item .btn-prim,.kf-item+.kf-lt-akt .btn-ghost,.kf-item+.kf-lt-akt .btn-prim")}{border-radius:8px;font-size:12px}

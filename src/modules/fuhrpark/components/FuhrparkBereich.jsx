@@ -360,7 +360,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
         <div className="lbl">{tt("Fahrzeugtyp")}
           <div className="fp-typ">
             {[["auto", "🚗", "Auto"], ["bus", "🚐", "Bus"]].map(([typ, ic, lbl]) => (
-              <button key={typ} className={"btn-ghost sm" + (f.typ === typ ? " fp-typ-on" : "")}
+              <button key={typ} className={"btn-ghost sm" + (f.typ === typ ? " fp-typ-on" : "")} aria-pressed={f.typ === typ}
                 onClick={() => patch({ typ })}>{ic} {tt(lbl)}</button>
             ))}
           </div>
