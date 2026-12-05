@@ -10,7 +10,7 @@
 // ============================================================
 export const ASSISTENT_MODUL_CSS = `
 .shell .ja-briefing.ja-briefing,.shell .ja-wer.ja-wer,.shell .ja-vst-wort.ja-vst-wort,.shell .ja-block-t.ja-block-t,
-.shell .ja-hinweise-t.ja-hinweise-t,.shell .kat-wrap .kat-marke.kat-marke,.shell .kat-wrap .kat-hinweis.kat-hinweis{text-transform:none;letter-spacing:.01em}
+.shell .ja-hinweise-t.ja-hinweise-t,.shell .kat-wrap .kat-marke.kat-marke,.shell .kat-wrap .kat-hinweis.kat-hinweis,.shell .ja.ja-gross .ja-briefing.ja-briefing{text-transform:none;letter-spacing:.01em}
 .shell .ja-ic .linien-icon{display:block}
 .shell .kat-gruppe>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--sp-2);min-height:44px}
 .shell .kat-gruppe>summary::-webkit-details-marker{display:none}
