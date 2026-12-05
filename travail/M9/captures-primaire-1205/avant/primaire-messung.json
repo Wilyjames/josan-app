@@ -1,0 +1,286 @@
+{
+ "dokument-390-light": [
+  {
+   "text": "Zur Unterschrift freigeben",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "dokument-390-dark": [
+  {
+   "text": "Zur Unterschrift freigeben",
+   "aus": false,
+   "k": 9.29,
+   "deckung": 1,
+   "fond": "rgb(212,188,133)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(212, 188, 133)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "dokument-1280-light": [
+  {
+   "text": "Zur Unterschrift freigeben",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "dokument-1280-dark": [
+  {
+   "text": "Zur Unterschrift freigeben",
+   "aus": false,
+   "k": 9.29,
+   "deckung": 1,
+   "fond": "rgb(212,188,133)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(212, 188, 133)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "projekte-390-light": [
+  {
+   "text": "Machbarkeit prüfen",
+   "aus": false,
+   "k": 6.51,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(27,37,55)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "projekte-390-dark": [
+  {
+   "text": "Machbarkeit prüfen",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "projekte-1280-light": [
+  {
+   "text": "Machbarkeit prüfen",
+   "aus": false,
+   "k": 6.51,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(27,37,55)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "projekte-1280-dark": [
+  {
+   "text": "Machbarkeit prüfen",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  }
+ ],
+ "lnversand-390-light": [
+  {
+   "text": "Jetzt versenden",
+   "aus": false,
+   "k": 6.51,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(27,37,55)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": false,
+   "k": 6.51,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(27,37,55)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": true,
+   "k": 2.01,
+   "deckung": 0.48,
+   "fond": "rgb(229,211,169)",
+   "farbe": "rgb(145,150,159)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "0.48"
+   }
+  }
+ ],
+ "lnversand-390-dark": [
+  {
+   "text": "Jetzt versenden",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": true,
+   "k": 3,
+   "deckung": 0.48,
+   "fond": "rgb(115,107,87)",
+   "farbe": "rgb(27,35,49)",
+   "roh": {
+    "bg": "rgb(212, 188, 133)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "0.48"
+   }
+  }
+ ],
+ "lnversand-1280-light": [
+  {
+   "text": "Jetzt versenden",
+   "aus": false,
+   "k": 6.51,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(27,37,55)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": false,
+   "k": 6.51,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(27,37,55)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": true,
+   "k": 2.01,
+   "deckung": 0.48,
+   "fond": "rgb(229,211,169)",
+   "farbe": "rgb(145,150,159)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "0.48"
+   }
+  }
+ ],
+ "lnversand-1280-dark": [
+  {
+   "text": "Jetzt versenden",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": false,
+   "k": 7.3,
+   "deckung": 1,
+   "fond": "rgb(201,164,76)",
+   "farbe": "rgb(34,26,8)",
+   "roh": {
+    "bg": "rgb(201, 164, 76)",
+    "color": "rgb(34, 26, 8)",
+    "opacity": "1"
+   }
+  },
+  {
+   "text": "Unterschrift Bauüberwacher vorhanden ✓",
+   "aus": true,
+   "k": 3,
+   "deckung": 0.48,
+   "fond": "rgb(115,107,87)",
+   "farbe": "rgb(27,35,49)",
+   "roh": {
+    "bg": "rgb(212, 188, 133)",
+    "color": "rgb(27, 37, 55)",
+    "opacity": "0.48"
+   }
+  }
+ ]
+}
