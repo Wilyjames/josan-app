@@ -77,3 +77,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 18:03Z — contrôle horaire : C GO RC (07257f7ae9) ; int6 : K1-14 → P8 fusionne train25 ; train25 bancs en cours ; M12 lot 5 lancé (relecture NZ).
 - 05.12 18:15Z — ordre propriétaire : hotfix « Mein Zwilling premium » → R17 (D1 en pause), relecture M11, clé ui:mein_zwilling_premium_1205.
 - 05.12 18:45Z — ordre propriétaire : zwilling:schritt_steuerung_1204 sera allumée juste après la pose de l'int6 (catalogue relu : 21 conditions, ni argent ni paie).
+- 05.12 18:51Z — K2 Mein Zwilling app MA 7427b9038c : GO de NZ. Il ira dans le train25b, avec le hotfix premium de R17, une fois le train25 posé. train25 : bancs UTC verts, Berlin en cours ; relecture M40-RV en cours (bancs).
