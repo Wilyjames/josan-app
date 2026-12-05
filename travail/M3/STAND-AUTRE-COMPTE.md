@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 13:46Z** — train23 (M12 lot 3) en bancs ; C relue par RC pour paralléliser.
+Mis à jour : **05.12 14:11Z** — lot Admin EN PROD et allumé ; train23 ensuite.
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -12,7 +12,7 @@ Mis à jour : **05.12 13:46Z** — train23 (M12 lot 3) en bancs ; C relue par RC
 
 ## 2. Prod actuelle
 - **Front : e3873c04c0** (train22, en prod depuis 13:30Z).
-- **Migrations :** base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100.
+- **Migrations :** base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100 + 102200.
 - **cmp paie :** IDENTIQUE à chaque pose (prod f967c8e8…, staging 988ef557…). err24 : 0.
 - **Carte des clés prod :** 1373 clés, md5 fed99c3e6076. Copie dans travail/M13/audit-ln-1205/captures-train2/carte-prod-1373-fed99c3e6076.json, à utiliser pour toutes les captures.
 
@@ -31,7 +31,7 @@ Mis à jour : **05.12 13:46Z** — train23 (M12 lot 3) en bancs ; C relue par RC
 |---|---|---|---|---|
 | 1 | train22 | m3/train22-1205 @e3873c04c0 | **EN PROD 13:30Z** | M40-RV |
 | 2 | M12 lot 3 (Fuhrpark D9, D10, F4, F5 ; migrations 100930/100940) = **train23** | m3/train23-1205 @8de73ed3ef | GO RC (lot + fusion) ; bancs M3 en cours ; pose ensuite | RC |
-| 3 | Lot Admin « Digitaler Zwilling » (Admin = GF dans ce module ; migration 102200) | m10/zwilling-admin-voll-1205 @9544f12474 | prêt ; GO droits M3 ; relecture en cours | M13 |
+| 3 | Lot Admin « Digitaler Zwilling » | m10/zwilling-admin-voll-1205 @9544f12474 | **EN PROD 14:05Z**, clé zwilling:admin_voll_1205 allumée 14:08Z | M13 |
 | 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |
 | 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | **PRÊTE** (inbox/M3/*-P8-int6-pret.md) ; à relire | **K1** |
 | 6 | M10 C (RC), puis B, D1, int7 (K1) | branches m10/… ; C et B contiennent déjà e3873c04c0 | « P8-C-pret » / « P8-B-pret » attendus | **RC** pour C, **K1** pour B, D1, int7 |

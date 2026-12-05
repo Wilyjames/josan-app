@@ -1546,3 +1546,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Prod : deploy 13:30:06Z → 13:30:51Z, bundle index-vRGG99XR.js ; carte INCHANGÉE (1373, fed99c3e6076) ; cmp f967c8e801d148708ddd17603f71d7be IDENTIQUE avant et après ; err24 +5 min : 0 ligne.
 - Aucune clé neuve. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front e3873c04c0 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100
+
+## LOT ADMIN « Digitaler Zwilling » posé : m10/zwilling-admin-voll-1205 @9544f12474 (NZ ; GO M13 ; GO droits M3) — migration 20261205102200 seule, front inchangé (e3873c04c0)
+- Preuve C : corps de base de tagesbericht_dialog_gf = d937232558aa77ca4802af5680525bc3 en staging ET en prod avant la pose, ACL postgres + service_role ; l'inverse rend ce corps à l'octet.
+- Migration (pose-sure.sh) : staging 14:02:16Z, prod 14:05:46Z ; nouveau corps acdfcf8dee45e2d98980e8daf1ed1a3e dans les deux mondes ; zwilling_admin_voll_an créée.
+- Clé zwilling:admin_voll_1205 = an (staging 14:08:48Z, prod 14:08:49Z ; choix de la propriétaire « GF + Admin complet ») ; carte prod 1374 clés, md5 1bcc17a3708a.
+- cmp paie : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE après la migration (14:03Z) et après la clé ; prod f967c8e801d148708ddd17603f71d7be IDENTIQUE après la migration et après la clé. Note : le cmp prod lancé AVANT la migration (14:03Z) a tourné, mais son verdict n'a pas été capturé (mauvais filtre de sortie) ; le md5 prod est le même que celui de la pose précédente (13:30Z) et que celui d'après.
+- err24 prod : 0 ligne. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front e3873c04c0 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100 + 102200
