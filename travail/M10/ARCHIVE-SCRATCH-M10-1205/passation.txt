@@ -1,0 +1,15 @@
+PASSATION ordonnée par la propriétaire (transmise par M10) : tu t'arrêtes, tu sauvegardes ton travail et ta mémoire, et un agent Opus 5.5 continue ton lot exactement où tu t'arrêtes.
+1. Ne commence rien de neuf. Finis seulement le geste en cours (le fichier que tu es en train d'écrire). Ne lance aucun nouveau banc long ; si un banc tourne déjà, note où lire son résultat.
+2. Sauvegarde le travail : dans ton worktree, `git add` fichier par fichier (jamais -A, jamais stash), commit local signé comme d'habitude (M10-<ton id>), message « WIP passation <lot> — pas fini, ne pas relire », puis `git push -u origin <ta branche>` (sauvegarde ; pas de force-push, pas de PR). Si tu n'as pas de worktree (relecteur), saute ce point.
+3. Sauvegarde ta mémoire : écris le fichier RELAIS indiqué plus bas, depuis ta mémoire, en texte intégral (pas un résumé ; le successeur n'aura QUE ce fichier, le brief et le disque) :
+   (a) sources lues, avec les lignes, et ce que tu n'as PAS lu ;
+   (b) ce que tu as compris du lot, tes décisions et leur raison ;
+   (c) fait : commits (SHA), fichiers, migrations (numéros), clés, fiches ;
+   (d) en cours à l'instant de l'arrêt : fichier, fonction, idée, ce qu'il reste à taper ;
+   (e) la suite, pas à pas, dans l'ordre où tu l'aurais faite ;
+   (f) bancs : commandes exactes, résultats en UTC et en Berlin, rouges connus et leur cause ;
+   (g) pièges trouvés et fausses pistes à ne pas refaire ;
+   (h) questions ouvertes pour M10, M3 ou la propriétaire ;
+   (i) fichiers temporaires à supprimer.
+   Aucun secret, aucun nom de personne, aucune donnée de paie dans ce fichier.
+4. Termine en répondant seulement : le chemin du fichier RELAIS et le SHA du commit WIP. N'écris plus rien après.

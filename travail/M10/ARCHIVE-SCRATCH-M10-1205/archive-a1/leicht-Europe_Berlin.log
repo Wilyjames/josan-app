@@ -1,0 +1,3 @@
+     × les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables 32953ms
+     × chaque scénario, un clic : ≤ 250 ms au pire ; la mesure est écrite dans la sortie 8397ms
+FIN

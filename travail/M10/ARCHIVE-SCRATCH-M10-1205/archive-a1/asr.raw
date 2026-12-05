@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/wt/integration-4
+
+
+ Test Files  1 passed (1)
+      Tests  570 passed (570)
+   Start at  13:36:03
+   Duration  42.56s (transform 31.55s, setup 690ms, import 8.07s, tests 33.67s, environment 0ms)
+

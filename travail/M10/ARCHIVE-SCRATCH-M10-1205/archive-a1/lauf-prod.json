@@ -1,0 +1,26 @@
+{
+ "version": "netz-vorschlaege 2026-11-30.2",
+ "zeilen": [
+  {
+   "tun": "starten",
+   "ablauf_id": "fahrzeug",
+   "nr": null,
+   "anlass": "fuhrpark:tuev_faellig:fz5.20261209",
+   "quelle": "ereignis:fuhrpark:tuev_faellig",
+   "draht_id": "S96",
+   "stufe": 1
+  }
+ ],
+ "zaehler": {
+  "fakten": 10,
+  "glocken": 1,
+  "kalender": 5,
+  "dossiers": 0,
+  "ereignisse": 4,
+  "laufend": 0,
+  "zeilen": 1,
+  "gekappt": false,
+  "links": 1,
+  "abgewiesen": 0
+ }
+}

@@ -1,0 +1,5 @@
+M10 : le verrou des bancs passe de 1 à 3 places (70 bancs attendaient en file, la machine est à moitié chargée).
+- Tes PROCHAINS bancs lourds (PGlite, Chromium, build) : `/home/user/rapports/banc.sh env TZ=UTC npx vitest run <fichiers> --maxWorkers=1` (même chose avec TZ=Europe/Berlin, ou `npx vite build`).
+- Un banc qui MESURE un temps (pire cas ≤ 700 ms, < 50 ms, tâches longues, perf) : `/home/user/rapports/banc.sh --seul …` (il tourne seul sur la machine).
+- Ce que tu as DÉJÀ mis en file sur /tmp/m10-banc.lock : laisse-le, ne le relance pas, ne le tue pas.
+- Toujours --maxWorkers=1. Si un banc rougit seulement par lenteur ou « Worker exited unexpectedly », rejoue-le une fois avec --seul avant de conclure.

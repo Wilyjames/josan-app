@@ -1,0 +1,1 @@
+[eskalation-deckel] plafond 3 Abläufe ; ms (meilleur de 3 / de 2) : {"etapes_jugees_pire_cas":14,"lecture_plafond_13":93.3,"lecture_plafond_pire":137.1,"lecture_sans_plafond_13":381.6,"passage_aus":676.2,"passage_an_plafond_13":650.6,"passage_an_plafond_pire":908,"passage_an_sans_plafond_13":967.4}

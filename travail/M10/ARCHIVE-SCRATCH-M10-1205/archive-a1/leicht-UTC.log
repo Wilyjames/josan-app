@@ -1,0 +1,7 @@
+     × les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables 23205ms
+     × chaque scénario, un clic : ≤ 250 ms au pire ; la mesure est écrite dans la sortie 7761ms
+ FAIL  |baenke| src/__tests__/audit-schirm-rendu.test.js [ src/__tests__/audit-schirm-rendu.test.js ]
+ FAIL  |baenke| src/lib/zwilling/__tests__/zwilling-was-waere-komplett-1204-tempo.test.js > T9 — temps d'un scénario (48 Abläufe, 227 étapes) > chaque scénario, un clic : ≤ 250 ms au pire ; la mesure est écrite dans la sortie
+ FAIL  |baenke| src/modules/tagesbericht/__tests__/classeur-ops.test.js > ⑥ bout à bout, sous un vrai Postgres > les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables
+ Test Files  3 failed | 194 passed (197)
+      Tests  2 failed | 2973 passed | 1 skipped (2976)

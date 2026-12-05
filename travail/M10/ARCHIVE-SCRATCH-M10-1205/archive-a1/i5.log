@@ -1,0 +1,31 @@
+== UTC léger ::  Test Files 1 failed | 29 passed (30)  Tests 2 failed | 826 passed (828) 
+     × 19 scènes (fermée, ouverte, lancée × 3 scénarios × 3 variantes) : les md5 de la base sous toutes les formes d'AUS 224ms
+     × « an » avec tagesbericht:netz éteint : les scènes de la clé absente (la base), à l'octet 266ms
+ FAIL  |baenke| src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-aus-klick.test.jsx > lot T9 — AUS à l'octet, au clic > 19 scènes (fermée, ouverte, lancée × 3 scénarios × 3 variantes) : les md5 de la base sous toutes les f
+ FAIL  |baenke| src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-aus-klick.test.jsx > lot T9 — AUS à l'octet, au clic > « an » avec tagesbericht:netz éteint : les scènes de la clé absente (la base), à l'octet
+== Europe/Berlin léger ::  Test Files 1 failed | 29 passed (30)  Tests 2 failed | 826 passed (828) 
+     × 19 scènes (fermée, ouverte, lancée × 3 scénarios × 3 variantes) : les md5 de la base sous toutes les formes d'AUS 152ms
+     × « an » avec tagesbericht:netz éteint : les scènes de la clé absente (la base), à l'octet 151ms
+ FAIL  |baenke| src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-aus-klick.test.jsx > lot T9 — AUS à l'octet, au clic > 19 scènes (fermée, ouverte, lancée × 3 scénarios × 3 variantes) : les md5 de la base sous toutes les f
+ FAIL  |baenke| src/modules/tagesbericht/__tests__/zwilling-was-waere-komplett-1204-aus-klick.test.jsx > lot T9 — AUS à l'octet, au clic > « an » avec tagesbericht:netz éteint : les scènes de la clé absente (la base), à l'octet
+== UTC src/modules/tagesbericht/__tests__/netz-t11-1204-pglite.test.js 55s ::  Tests 19 passed (19)
+== UTC src/__tests__/m2-t12/t12-etat-cible-pglite.test.js 18s ::  Tests 1 failed | 5 passed (6)
+     × ETAT-CIBLE.json couvre exactement chaque garde lue par une migration (alarme de dérive du dépôt) 120ms
+AssertionError: expected [ 'c15|e16', 'c15|e16_01', …(291) ] to deeply equal [ 'c15|e16', 'c15|e16_01', …(293) ]
+== UTC src/modules/tagesbericht/__tests__/vertretung-pglite.test.js 10s ::  Tests 24 passed (24)
+== UTC src/modules/tagesbericht/__tests__/zwilling-qv2-entlastung-1203-pglite.test.js 18s ::  Tests 2 passed (2)
+== UTC src/modules/tagesbericht/__tests__/netz-cockpit-1202-browser.test.js 96s ::  Tests 4 passed (4)
+== UTC src/modules/tagesbericht/__tests__/zwilling-qv2-entlastung-1203-browser.test.js 41s ::  Tests 2 passed (2)
+== UTC src/modules/tagesbericht/__tests__/zwilling-eskalation-1204-browser.test.js 62s ::  Tests 2 passed (2)
+== Europe/Berlin src/modules/tagesbericht/__tests__/netz-t11-1204-pglite.test.js 20s ::  Tests 19 passed (19)
+== Europe/Berlin src/__tests__/m2-t12/t12-etat-cible-pglite.test.js 16s ::  Tests 1 failed | 5 passed (6)
+     × ETAT-CIBLE.json couvre exactement chaque garde lue par une migration (alarme de dérive du dépôt) 103ms
+AssertionError: expected [ 'c15|e16', 'c15|e16_01', …(291) ] to deeply equal [ 'c15|e16', 'c15|e16_01', …(293) ]
+== Europe/Berlin src/modules/tagesbericht/__tests__/vertretung-pglite.test.js 9s ::  Tests 24 passed (24)
+== Europe/Berlin src/modules/tagesbericht/__tests__/zwilling-qv2-entlastung-1203-pglite.test.js 19s ::  Tests 2 passed (2)
+== Europe/Berlin src/modules/tagesbericht/__tests__/netz-cockpit-1202-browser.test.js 86s ::  Tests 4 passed (4)
+== Europe/Berlin src/modules/tagesbericht/__tests__/zwilling-qv2-entlastung-1203-browser.test.js 35s ::  Tests 2 passed (2)
+== Europe/Berlin src/modules/tagesbericht/__tests__/zwilling-eskalation-1204-browser.test.js 54s ::  Tests 2 passed (2)
+== build5 exit 0 assets 140
+== MANIFESTE5 migrations seulement dans pglite (supabase/migrations) : 20261105030100, 20261113433820, 20261113433830, 20261116100000, 20261124220000, 20261124230000, 20261125000000, 20261125100000, 20261125110000, 20261125120000, 20261125200000, 20261125210000, 20261125220000, 20261125230000, 20261125240000, 202
+#### FIN i5 15:05:46

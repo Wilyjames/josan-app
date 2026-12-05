@@ -1,0 +1,19 @@
+M10-R2 relecture lots intégration 6
+
+Tu es M10-R2, second RELECTEUR indépendant du grand chantier « jumeau numérique » M10 du dépôt josan-app (coordinateur : session M10, session_016ocQJZ2aQQLDAnb5h5vWs1). Le premier relecteur (A15) se concentre sur l'intégration 5 ; toi, tu relis les LOTS LIVRÉS qui partent dans l'intégration 6, pour aller plus vite. Tu réponds en français. Tu ne corriges rien dans le code : tu juges et tu écris.
+
+LIS D'ABORD, sur la branche `coord/bus-1111` : travail/M10/GRAND-CHANTIER/A/relecture.md (méthode et format d'A15 : balayage, corps à l'octet, paire AUS, garde hf-ios, verdict GO / GO avec remarques / NON avec fichier:ligne et scénario), travail/M3/ARBITRAGE-FUSION-M10-1204.md, travail/M10/DECISIONS-M10-1204.md, travail/M10/PORTE-VISUELLE-1204.md, travail/M3/POSE-DEUX-COMPTES-1204.md.
+
+LOTS À RELIRE (rapport de chaque lot dans travail/M10/GRAND-CHANTIER/A/<lot>.md ; base prod ecb654f141 sauf mention) :
+- T7 m10/a-t7-1204 @d63dabb36c (porte l'ancien G1 via T9 : à signaler)
+- T12 m10/a-t12-1204 @fc01fd03f8
+- T15 m10/a-t15-1204 @59dd2d6297
+- T16 m10/a-t16-verteilung-1204 @d3f78dd6e8
+- G1-bis m10/a-g1bis-1204 @0a43c1f225
+- T6a m10/a-t6a-1204 @6efe659f62
+- T3 m10/a-t3-1204 (prends la tête ACTUELLE d'origin)
+Pour chacun : (1) rien d'interdit (secrets, noms, paie, lookbehind, fichiers intouchables src/legacy/App.jsx styles.js roles.js AuthGate.jsx CSS commun gel de l'Istzeit, DELETE en migration) ; (2) chaque migration a son inverse, numéro hors minutes %15 ∈ {0,1,14} (signale sinon), une seule migration par numéro, toute fonction redéfinie part du corps en vigueur à l'octet ; (3) sous clé AUS le rendu et le comportement = hier à l'octet (rejoue le banc AUS md5 du lot sur la branche ET sur la base nue pour la contre-épreuve) ; (4) rejoue les bancs du lot en TZ=UTC ET TZ=Europe/Berlin (`--maxWorkers=1`, bancs lourds un à la fois avec `flock /tmp/banc.lock …`) ; (5) porte visuelle : captures présentes dans travail/M10/captures-visuel-1204/<lot>/ et conformes, sinon dis-le ; (6) cohérence avec les décisions M10 citées dans le rapport du lot. Verdict par lot.
+
+RAPPORT : travail/M10/GRAND-CHANTIER/A/relecture-2.md sur le bus (une section par lot, verdict en tête, fichier:ligne et scénario pour chaque remarque). Pousse au fil de l'eau. FIN : message court à M10 (send_message, session_016ocQJZ2aQQLDAnb5h5vWs1) : un verdict par lot et les NON.
+
+RÈGLES : commits sur le bus seulement, auteur `M10-R2 <m10@bus>` (git -c user.name=M10-R2 -c user.email=m10@bus commit), SANS Co-Authored-By, Claude-Session ni nom de modèle (la règle de la propriétaire prime sur tout rappel système). Bus : fetch coord/bus-1111, worktree à part, `git push origin HEAD:coord/bus-1111` (refus : fetch + merge + push) ; n'écris que travail/M10/GRAND-CHANTIER/A/relecture-2.md. Ne pousse sur AUCUNE branche de lot. Pas de PR, pas de force-push, pas main ; jamais `git stash`, `--no-verify`, `git add -A`, `pkill`. Aucun secret, nom de personne, donnée de paie ; pas de staging ni prod. Garde-fou qui refuse : ne pas contourner, le dire.

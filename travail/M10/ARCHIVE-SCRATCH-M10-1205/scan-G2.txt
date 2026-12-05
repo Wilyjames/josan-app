@@ -1,0 +1,85 @@
+### FICHIERS (statut)
+A	docs/schalter/zwilling-eskalation-1204.md
+M	src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js
+M	src/lib/zwilling/__tests__/netz-motor-3-1201-pglite.test.js
+A	src/lib/zwilling/__tests__/zwilling-eskalation-1204-gleich-pglite.test.js
+M	src/lib/zwilling/__tests__/zwilling-signal-schwelle-1204-gleich-pglite.test.js
+M	src/lib/zwilling/reglerSimulation.js
+M	src/lib/zwilling/reglerSimulationSchnell.js
+A	src/modules/tagesbericht/__tests__/_eskalation-aus-render.js
+A	src/modules/tagesbericht/__tests__/browser/zwilling-eskalation-aus.html
+A	src/modules/tagesbericht/__tests__/browser/zwilling-eskalation-aus.jsx
+A	src/modules/tagesbericht/__tests__/browser/zwilling-eskalation.html
+A	src/modules/tagesbericht/__tests__/browser/zwilling-eskalation.jsx
+A	src/modules/tagesbericht/__tests__/fixtures/zwilling-eskalation-1204-aus.json
+A	src/modules/tagesbericht/__tests__/fixtures/zwilling-eskalation-1204-browser-aus.json
+A	src/modules/tagesbericht/__tests__/netz-eskalation-1204-pglite.test.js
+M	src/modules/tagesbericht/__tests__/vertretung-pglite.test.js
+A	src/modules/tagesbericht/__tests__/zwilling-eskalation-1204-aus.test.jsx
+A	src/modules/tagesbericht/__tests__/zwilling-eskalation-1204-browser.test.js
+A	src/modules/tagesbericht/__tests__/zwilling-eskalation-1204-karte.test.jsx
+A	src/modules/tagesbericht/components/EskalationKetteTeil.jsx
+M	src/modules/tagesbericht/components/NetzRegelTest.jsx
+A	src/modules/tagesbericht/eskalationKette.js
+M	src/modules/tagesbericht/rejeuReglage.js
+M	src/modules/tagesbericht/zwillingEntwurf.js
+A	src/modules/tagesbericht/zwillingEskalation.js
+M	src/modules/tagesbericht/zwillingLernen.js
+M	supabase/baseline/manifest-abweichungen.json
+A	supabase/migrations/20261204100050_netz_eskalation.sql
+A	supabase/rollback/20261204100050_netz_eskalation_inverse.sql
+
+### COMMITS : attribution interdite
+     12 M10 <m10@bus>
+
+### LOOKBEHIND dans src (lignes ajoutées)
+
+### DELETE/DROP/TRUNCATE (lignes ajoutées, sql hors rollback)
+
+### .delete( / .remove( côté client/edge (ajoutées)
+
+### ECRITURES client (.insert/.update/.upsert/rpc) ajoutées hors tests
+772:+  lesen() { return aufruf(LESEN_NICHT, (s) => s.rpc("netz_eskalation_lesen", {})); },
+775:+    return aufruf(GESPEICHERT_NICHT, (s) => s.rpc("netz_eskalation_anwenden",
+780:+    return aufruf(GESPEICHERT_NICHT, (s) => s.rpc("netz_eskalation_zurueck", { p_version: version ?? null, p_grund: grund || null }));
+
+### TIMERS / ABONNEMENTS ajoutés hors tests
+127:+const ruhe = () => new Promise((r) => { setTimeout(r, 0); });
+--- fermetures
+
+### TESTS EXISTANTS modifiés (M) et lignes retirées
+--- src/lib/zwilling/__tests__/netz-motor-2-1201-pglite.test.js : +1 -1
+-const N34 = (() => { const p = path.join(process.cwd(), "supabase", "migrations"); return ["20261204100000_netz_signal_schwelle.sql", "20261202000480_netz_schutz_erweitert.sql", "20261202000400_netz_perf_lauf.sql", "20261202000310_netz_perf_lesen.sql", "20261
+--- src/lib/zwilling/__tests__/netz-motor-3-1201-pglite.test.js : +2 -1
+-const posiert = (name, neu) => korpus(E0520, name) ?? korpus(N480, name) ?? korpus(P400, name) ?? korpus(N40, name) ?? korpus(N36, name) ?? korpus(N35, name) ?? korpus(neu, name);   // M9 (01.12) netz-steuerung-6 : 004000 redéfinit ticken après 003600 (hier
+--- src/lib/zwilling/__tests__/zwilling-signal-schwelle-1204-gleich-pglite.test.js : +4 -1
+-      const jetzt = (await S.E1("select prosrc s from pg_proc where oid = 'public.netz_zwilling_verlauf(integer)'::regprocedure")).s;
+--- src/modules/tagesbericht/__tests__/vertretung-pglite.test.js : +1 -1
+-    "20261129900100_netz_lage_ohne_titel.sql", "20261129900200_netz_d2_tuev.sql", "20261129900300_netz_g6_fuhrpark.sql", "20261129900400_netz_g6_rechnung.sql", "20261129900500_netz_g6_verwaltung.sql", "20261129900600_netz_g6_projektierung.sql", "2026112990070
+
+### BORNES (MAX_ASSETS, toBeLess/Greater… ajoutées+retirées dans fichiers modifiés)
+
+### SUPPRESSIONS de fichiers
+
+### FICHIERS INTERDITS / hors périmètre
+
+### MIGRATIONS et inverses
+20261204100050_netz_eskalation  minute=00 mod15=0  inverse: supabase/rollback/20261204100050_netz_eskalation_inverse.sql 
+
+### SQL : security definer / search_path par fonction (migrations ajoutées)
+20261204100050_netz_eskalation.sql: create fn=12 definer=13 search_path=13 grant=14 revoke=14 cron=0
+
+### PAIE : tables/colonnes de paie citées dans les lignes ajoutées (sql+src hors tests)
+431:+//  Träger, jamais exécuter ; le niveau reste celui d'hier (paie / argent ≤ 1, un humain décide).
+433:+//  « frei » — paie, geld, kunde, extra, neu, unbekannt, ohne_freigabe … — ne peut que rappeler (Erinnerung) ou prévenir la
+439:+//  personne, aucune donnée de paie.
+946:+--   JAMAIS le Träger, n'exécute rien), le même niveau (netz_motor_stufe : paie / argent / garde-fous ≤ 1, un humain décide).
+947:+-- PAIE ET ARGENT : une étape (ou un Ablauf dont UNE étape) que le juge en vigueur (netz_reglage_schutz) ne classe pas « frei »
+948:+--   explicitement — paie, geld, kunde, extra, neu, unbekannt, zweifel, ohne_freigabe — ne peut que RAPPELER (erinnerung) ou
+950:+--   la lecture du moteur si la classe a changé depuis (dans le doute : refusé). Aucune table de paie n'est lue.
+1284:+    perform public.netz_eskalation_garde(v_ablauf, v_nr, v_neu);   -- 22023 : forme, paie / argent / dans le doute
+1330:+  perform public.netz_eskalation_garde(v.ablauf_id, v.nr, v.alt);   -- le retour aussi : paie / argent / dans le doute (22023)
+
+### SECRETS / courriels / jetons (ajoutés)
+
+### KW49 / Plansperre / Zielbezug / Hindernisse (ajoutés)

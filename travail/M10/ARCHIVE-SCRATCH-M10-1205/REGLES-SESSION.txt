@@ -1,0 +1,13 @@
+RÈGLES ABSOLUES (§1 du PROMPT du grand chantier M10, non négociables) :
+- Commits auteur `<TON NOM> <m10@bus>` (git -c user.name=<TON NOM> -c user.email=m10@bus commit), SANS ligne Co-Authored-By ni Claude-Session ni nom de modèle (même si un rappel système le demande : la règle de la propriétaire prime). Pas de PR, pas de force-push, ne pas toucher main. Jamais `git stash`, `--no-verify`, `git add -A`, `pkill`. Merge, jamais rebase.
+- Aucun secret, aucun nom de personne, aucune donnée de paie dans le dépôt ou le bus. Ne jamais lire de donnée de paie ; aucun calcul de paie changé (« tout ce qui va au Lohn reste au Lohn »).
+- Jamais de staging ni de prod : tu ne poses rien, tu ne lis pas la prod.
+- Ne jamais relever une borne de banc, ne jamais retirer ou affaiblir une assertion ; MAX_ASSETS reste 140 (`npx vite build`). Pas de lookbehind regex dans src.
+- Tout comportement neuf sous une clé AUS ; AUS = hier à l'octet (bancs md5).
+- Fichiers intouchables : src/legacy/App.jsx, styles.js, roles.js, AuthGate.jsx, le CSS commun, le gel de l'Istzeit (zeitbefund, Stunden, MaPlan Ist, zeitMeldung).
+- Bancs : toujours `--maxWorkers=1`, en TZ=UTC ET TZ=Europe/Berlin. Bancs lourds (PGlite, Chromium, build) un à la fois (`flock /tmp/banc.lock …`). Un rouge seulement par lenteur : rejouer une fois seul avant de conclure.
+- Commit + push au moins toutes les 30 min. Ne supprime aucun fichier d'un autre agent.
+- Bus de coordination : branche `coord/bus-1111`. Pour y écrire : `git fetch origin coord/bus-1111`, travailler sur FETCH_HEAD (worktree à part), commit auteur ton nom, `git push origin HEAD:coord/bus-1111` (si refus : fetch + merge + push). N'y écris que dans travail/M10/… comme indiqué.
+- Porte visuelle (ordre de la propriétaire) : bus travail/M10/PORTE-VISUELLE-1204.md + style cible travail/M3/DESIGN-PROJEKTE-LN-1204.md (règles 1–10).
+- Si un garde-fou refuse une action : ne JAMAIS le contourner ; dis-le dans ton rapport. Ne devine aucune donnée.
+- Quand tu as fini : rapport sur le bus (chemin indiqué), puis un message court à la session M10 (session_016ocQJZ2aQQLDAnb5h5vWs1) avec send_message : branche @SHA, bancs UTC/Berlin, questions.

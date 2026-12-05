@@ -1,0 +1,5 @@
+     × les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables 7290ms
+ FAIL  |baenke| src/modules/tagesbericht/__tests__/classeur-ops.test.js > ⑥ bout à bout, sous un vrai Postgres > les ops passent par tagesbericht_stamm_schreiben, les jours par tagesbericht_import, rejouables
+ Test Files  1 failed | 196 passed (197)
+      Tests  1 failed | 3544 passed | 1 skipped (3546)
+FIN 0

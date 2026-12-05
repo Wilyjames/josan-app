@@ -1,0 +1,9 @@
+M10 : ma demande précédente (fichier RELAIS) est annulée, n'en tiens plus compte.
+Ton lot a été repris par un agent Opus 5.5 qui travaille EN CE MOMENT dans ton worktree. Donc : n'écris RIEN sur le disque (ni worktree, ni git, ni fichier, ni rapport), ne lance aucun banc, ne reprends pas le lot.
+La propriétaire demande que tu fasses ta passation. Donne-la comme réponse finale, courte, en liste, des faits seulement :
+1. fichiers finis, et fichiers inachevés (lequel, ce qui y manque) ;
+2. bancs lancés : commande, fuseau, résultat ;
+3. ce qui reste à faire pour livrer le lot, dans l'ordre ;
+4. faits que le successeur ne peut pas voir sur le disque (par exemple un rouge dont la cause est connue, un fichier temporaire à supprimer, une dépendance envers un autre lot) ;
+5. questions ouvertes pour M10, M3 ou la propriétaire.
+Aucun secret, aucun nom de personne, aucune donnée de paie. Si la plateforme retient ta réponse, n'insiste pas et ne la reformule pas.

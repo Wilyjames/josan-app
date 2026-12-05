@@ -1,0 +1,23 @@
+#!/bin/bash
+# usage: scan.sh <base-ref> <branch-ref>   (delta propre = base...branch)
+cd /home/user/josan-app || exit 1
+B=$1; H=$2
+echo "### FICHIERS (statut)"; git diff --name-status $B...$H
+echo; echo "### COMMITS : attribution interdite"; git log --format='%h %an <%ae>%n%B' $B..$H --no-merges | grep -inE 'co-authored|claude-session|claude|fable|opus|sonnet|anthropic|generated with' | head
+git log --format='%an <%ae>' $B..$H | sort | uniq -c
+echo; echo "### LOOKBEHIND dans src (lignes ajoutées)"; git diff $B...$H -- src supabase/functions | grep -nE '^\+.*\(\?<[=!]' | head
+echo; echo "### DELETE/DROP/TRUNCATE (lignes ajoutées, sql hors rollback)"; git diff $B...$H -- 'supabase/migrations' | grep -inE '^\+.*\b(delete\s+from|drop\s+(table|column|function|policy|index|trigger|schema|type)|truncate)\b' | head -40
+echo; echo "### .delete( / .remove( côté client/edge (ajoutées)"; git diff $B...$H -- src supabase/functions | grep -nE '^\+.*\.(delete|remove)\(' | grep -vE '\.(delete|remove)\((\)|[a-zA-Z_.]+\))' | head -20
+git diff $B...$H -- src supabase/functions | grep -nE "^\+.*from\(['\"][a-z_]+['\"]\)\.(insert|update|upsert|delete)" | head
+echo; echo "### ECRITURES client (.insert/.update/.upsert/rpc) ajoutées hors tests"; git diff $B...$H -- src ':!src/**/__tests__/**' | grep -nE '^\+.*(\.insert\(|\.update\(|\.upsert\(|\.rpc\(|rpc\(["'"'"'])' | cut -c1-220 | head -60
+echo; echo "### TIMERS / ABONNEMENTS ajoutés hors tests"; git diff $B...$H -- src ':!src/**/__tests__/**' | grep -nE '^\+.*(setInterval|setTimeout|addEventListener|\.subscribe\(|\.channel\(|new Worker|requestAnimationFrame|MutationObserver|IntersectionObserver|ResizeObserver|BroadcastChannel|new AbortController)' | cut -c1-220 | head -60
+echo "--- fermetures"; git diff $B...$H -- src ':!src/**/__tests__/**' | grep -nE '^\+.*(clearInterval|clearTimeout|removeEventListener|unsubscribe|removeChannel|\.terminate\(|cancelAnimationFrame|\.disconnect\(|\.abort\()' | cut -c1-200 | head -60
+echo; echo "### TESTS EXISTANTS modifiés (M) et lignes retirées"; for f in $(git diff --name-status $B...$H | awk '$1=="M"{print $2}' | grep -E '__tests__|\.test\.|scripts/|vite\.config|vitest|package\.json|chunk'); do echo "--- $f : +$(git diff $B...$H -- $f | grep -c '^+[^+]') -$(git diff $B...$H -- $f | grep -c '^-[^-]')"; git diff $B...$H -- $f | grep -E '^-[^-]' | cut -c1-260 | head -30; done
+echo; echo "### BORNES (MAX_ASSETS, toBeLess/Greater… ajoutées+retirées dans fichiers modifiés)"; git diff $B...$H | grep -nE '^[-+].*(MAX_ASSETS|maxAssets)' | head
+echo; echo "### SUPPRESSIONS de fichiers"; git diff --name-status $B...$H | grep -E '^D' 
+echo; echo "### FICHIERS INTERDITS / hors périmètre"; git diff --name-only $B...$H | grep -E 'src/legacy/App\.jsx|styles\.js|roles\.js|AuthGate\.jsx|\.css$|src/modules/projekte/|src/modules/ln/|lnVersand|PlanungsPanel|PlanVeraltetLeiste|kraftstoff/' 
+echo; echo "### MIGRATIONS et inverses"; for m in $(git diff --name-status $B...$H | awk '$1=="A"{print $2}' | grep -E '^supabase/migrations/'); do n=$(basename $m .sql); num=${n%%_*}; min=$((10#${num:10:2})); inv=$(git ls-tree -r --name-only $H supabase/rollback | grep "$num" | head -3 | tr '\n' ' '); echo "$n  minute=${num:10:2} mod15=$((min%15))  inverse: ${inv:-AUCUN}"; done
+echo; echo "### SQL : security definer / search_path par fonction (migrations ajoutées)"; for m in $(git diff --name-status $B...$H | awk '$1=="A"{print $2}' | grep -E '^supabase/migrations/'); do c=$(git show $H:$m); echo "$(basename $m): create fn=$(echo "$c" | grep -ciE 'create (or replace )?function') definer=$(echo "$c" | grep -ciE 'security definer') search_path=$(echo "$c" | grep -ciE "search_path") grant=$(echo "$c" | grep -ciE '^\s*grant ') revoke=$(echo "$c" | grep -ciE '^\s*revoke ') cron=$(echo "$c" | grep -ciE 'cron\.schedule')"; done
+echo; echo "### PAIE : tables/colonnes de paie citées dans les lignes ajoutées (sql+src hors tests)"; git diff $B...$H -- supabase src ':!src/**/__tests__/**' | grep -inE '^\+.*(lohn_|_lohn|gehalt|zeitbefund|stundenzettel|abrechnung|betrag|netto|brutto|stundenlohn|paie|payroll|lohnabzug|vorschuss)' | cut -c1-230 | head -70
+echo; echo "### SECRETS / courriels / jetons (ajoutés)"; git diff $B...$H | grep -nE '^\+.*(eyJ[A-Za-z0-9_-]{20,}|sk_live|sk-[A-Za-z0-9]{20,}|service_role_key|SUPABASE_SERVICE|password\s*[:=]\s*["'"'"'][^"'"'"']{4,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(de|com|net|org)|[0-9a-f]{40,})' | grep -vE 'm10@bus|example\.|@test\.|sha256|md5' | cut -c1-200 | head -20
+echo; echo "### KW49 / Plansperre / Zielbezug / Hindernisse (ajoutés)"; git diff $B...$H | grep -nE '^\+.*(KW ?49|plansperre|Zielbezug|Hindernisse)' | cut -c1-200 | head
