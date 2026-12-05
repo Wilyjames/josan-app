@@ -10,6 +10,11 @@
 //     de chaque document LN envoyé (fonction SQL ln_mail_verlauf_eintragen, migration 20261204202010).
 //   · ln:mail_signatur_pflicht_1204 (C1-D2, décision M10 pt 8) : un LN Büro sans signature bureau (zone ln_management)
 //     ne part pas quand le projet l'exige (« Unterschrift vor Freigabe ») ; refus dit + cloche, comme D-C3-5.
+//   · ln:mail_regeln_1204 (M40-CB, décision M10 109 = R2 de la relecture C) : les 5 corrections C3 de l'edge, livrées d'abord
+//     sans clé, passent sous cette clé : D-C3-1 (projet sans zuständige / Vertretung → celles de « Standard »), D-C3-2 (Termin
+//     bloqué kein_absender / keine_empfaenger → cloche), D-C3-3 (jeton Microsoft en échec → cloche), D-C3-4 (le tic ne reprend
+//     pas un envoi dont chaque LN est reparti par « Erneut senden » réussi), D-C3-7 (Testmail en panne passagère ne change pas
+//     l'état de l'adresse). AUS = l'edge d'hier à l'octet de comportement. Fiche docs/schalter/ln-mail-regeln-1204.md.
 //   · ln:versand_spur_1204 (D-C3-8, clé CLIENT) : l'onglet Verlauf du LN-Versand montre l'adresse d'envoi et le
 //     message-id de chaque envoi.
 //  Fiches : docs/schalter/ln-mail-nummer-pflicht-1204.md, ln-mail-baustelle-1204.md, ln-mail-verlauf-1204.md,
@@ -22,6 +27,7 @@ export const BAUSTELLE_SCHALTER = "ln:mail_baustelle_1204";
 export const VERLAUF_SCHALTER = "ln:mail_verlauf_1204";
 export const SPUR_SCHALTER = "ln:versand_spur_1204";
 export const SIGNATUR_PFLICHT_SCHALTER = "ln:mail_signatur_pflicht_1204";
+export const REGELN_SCHALTER = "ln:mail_regeln_1204";   // M40-CB, décision M10 109 : D-C3-1, -2, -3, -4, -7
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const NUMMER_RE = /^[A-Z]-\d{4}-\d{4,}$/;
@@ -30,7 +36,8 @@ const NUMMER_RE = /^[A-Z]-\d{4}-\d{4,}$/;
 export function regeln1204(readFrom) {
   const v = readFrom && typeof readFrom === "object" ? readFrom : {};
   return { nummerPflicht: v[NUMMER_PFLICHT_SCHALTER] === "an", baustelle: v[BAUSTELLE_SCHALTER] === "an",
-    verlauf: v[VERLAUF_SCHALTER] === "an", signaturPflicht: v[SIGNATUR_PFLICHT_SCHALTER] === "an" };
+    verlauf: v[VERLAUF_SCHALTER] === "an", signaturPflicht: v[SIGNATUR_PFLICHT_SCHALTER] === "an",
+    mailRegeln: v[REGELN_SCHALTER] === "an" };
 }
 
 /** D-C3-5 : les LN d'un envoi qui n'ont pas de numéro F/K/L/M-AAAA-NNNN. */

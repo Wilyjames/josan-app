@@ -142,6 +142,17 @@ function clientAufPglite(db, welt) {
     auth: { getUser: async (jwt) => (welt.jwts[jwt] ? { data: { user: welt.jwts[jwt] }, error: null } : { data: { user: null }, error: { message: "jwt" } }) } };
 }
 
+// ---------------------------------------------------------------- la fonction de bord, transpilée
+/** Le code d'une fonction de bord ln-mail (TypeScript) transpilé ; ses trois `import` sont retirés (vérifiés) et remplacés
+ *  par les mêmes modules au moment de l'appel. */
+export async function edgeQuelle(ts) {
+  const js = (await transformWithOxc(ts, "index.ts", { lang: "ts" })).code;
+  const importe = js.match(/^import [^\n]*$/gm) || [];
+  if (importe.length !== 3 || !importe.some((x) => x.includes("./kern.js")) || !importe.some((x) => x.includes("lnNummerKern.js")) || !importe.some((x) => x.includes("supabase-js")))
+    throw new Error("banc : les imports de ln-mail/index.ts ont changé — adapter le décor (" + importe.join(" | ") + ")");
+  return js.replace(/^import [^\n]*$/gm, "");
+}
+
 // ---------------------------------------------------------------- le monde
 /** { db, q, graph, ruf(aktion, werte, wer), dienst(aktion), alsKonto(wer, fn), setzen(key, wert), journal } */
 export async function weltAufbauen() {
@@ -161,11 +172,8 @@ export async function weltAufbauen() {
     ($1, true, 'z1@example.com', 'z2@example.com', array['bauueberwachung@example.com'], array['kopie@example.com'], array['archiv@example.com']),
     ($2, true, 'z1@example.com', null, '{}', '{}', '{}'), ($3, true, 'z1@example.com', null, '{}', '{}', '{}')`, [PF.id, PK.id, PM.id]);
 
-  const js = (await transformWithOxc(fs.readFileSync(path.join(process.cwd(), "supabase/functions/ln-mail/index.ts"), "utf8"), "index.ts", { lang: "ts" })).code;
-  const importe = js.match(/^import [^\n]*$/gm) || [];
-  if (importe.length !== 3 || !importe.some((x) => x.includes("./kern.js")) || !importe.some((x) => x.includes("lnNummerKern.js")) || !importe.some((x) => x.includes("supabase-js")))
-    throw new Error("banc : les imports de ln-mail/index.ts ont changé — adapter le décor (" + importe.join(" | ") + ")");
-  const quelle = js.replace(/^import [^\n]*$/gm, "");
+  const quelle = await edgeQuelle(fs.readFileSync(path.join(process.cwd(), "supabase/functions/ln-mail/index.ts"), "utf8"));
+  let edge = { quelle, K };   // M40-CB : la fonction de bord jouée (par défaut celle du dépôt) ; welt.edgeSetzen la remplace (banc AUS contre la prod nue)
 
   const JWTS = Object.fromEntries(["lnb", "chefin", "master", "einsatzleiter"].map((d) => [`jwt-${d}`, { id: KONTEN[d].sub, email: `${d}@example.com` }]));
   const welt = { db, q, setzen, graph: graphSim(), journal: [], rpcs: [], env: { ...ENV }, jwts: { ...JWTS } };
@@ -173,8 +181,8 @@ export async function weltAufbauen() {
   const handler = () => {
     let h = null;
     const Deno = { env: { get: (k) => welt.env[k] }, serve: (x) => { h = x; } };
-    new Function("createClient", "K", "lnMailBetreff", "lnNummerParse", "Deno", "console", "fetch", quelle)(
-      () => clientAufPglite(db, welt), K, lnMailBetreff, lnNummerParse, Deno, konsole, (u, i) => welt.graph.fetch(u, i));
+    new Function("createClient", "K", "lnMailBetreff", "lnNummerParse", "Deno", "console", "fetch", edge.quelle)(
+      () => clientAufPglite(db, welt), edge.K, lnMailBetreff, lnNummerParse, Deno, konsole, (u, i) => welt.graph.fetch(u, i));
     return h;
   };
   const post = async (kopf, body) => {
@@ -183,6 +191,8 @@ export async function weltAufbauen() {
   };
   /** Un appel de l'app (JWT de `wer`). */
   welt.ruf = (aktion, werte = {}, wer = "lnb") => post(`Bearer jwt-${wer}`, { aktion, ...werte });
+  /** M40-CB : jouer une autre fonction de bord ({ quelle: edgeQuelle(ts), K: son kern.js }) ; sans argument, celle du dépôt. */
+  welt.edgeSetzen = (e) => { edge = e || { quelle, K }; };
   /** Le tic (clé de service). */
   welt.dienst = (aktion = "faellig") => post(`Bearer ${DIENST}`, { aktion });
   welt.ohneAnmeldung = (aktion, werte = {}) => post(null, { aktion, ...werte });

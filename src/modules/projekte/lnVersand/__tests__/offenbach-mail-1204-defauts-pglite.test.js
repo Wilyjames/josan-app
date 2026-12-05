@@ -17,9 +17,13 @@ const montag = (iso = "2026-12-21T07:05:00Z") => { vi.useFakeTimers({ toFake: ["
 const nur = (p) => w.q("update public.ln_mail_einstellungen set aktiv = false where projekt_key <> $1 and projekt_key <> '*'", [p.id]);
 /** Les messages Graph réellement partis qui portent ce fichier. */
 const mitDatei = (name) => w.graph.postfach.filter((x) => x.message.attachments.some((a) => a.name === name));
+/** M40-CB (décision M10 109) : D-C3-1, -2, -3, -4, -7 sont corrigés SOUS la clé ln:mail_regeln_1204 ; leurs cas jouent la clé AN
+ *  (AUS = prod nue : offenbach-mail-1204-regeln-aus-pglite). Assertions inchangées. */
+const regelnAn = () => w.q("update public.app_config set value = value || '{\"ln:mail_regeln_1204\":\"an\"}'::jsonb where key = 'read_from'");
 
 describe("D-C3-1 · Absender « Zuständig (Standard) » (portée « Standard (alle Projekte) ») jamais utilisé", () => {
   it("spec compl. 3 « défaut global choisi dans la liste » : un projet sans zuständige propre part de la zuständige du Standard", async () => {
+    await regelnAn();   // M40-CB : clé ln:mail_regeln_1204 AN
     await w.q("update public.ln_mail_einstellungen set zustaendig = 'z1@example.com', vertretung = 'z2@example.com' where projekt_key = '*'");
     await w.q("update public.ln_mail_einstellungen set zustaendig = null, vertretung = null where projekt_key = $1", [PF.id]);
     const r = await w.ruf("senden", { projekt_key: PF.id, tag: W51 });
@@ -30,6 +34,7 @@ describe("D-C3-1 · Absender « Zuständig (Standard) » (portée « Standard (a
 
 describe("D-C3-2 · le Termin du lundi échoue EN SILENCE quand un réglage manque", () => {
   it("aucun Absender prêt : le tic ne dit rien à personne (ni cloche, ni ligne au Verlauf) alors que 2 LN freigegeben attendent", async () => {
+    await regelnAn();   // M40-CB : clé ln:mail_regeln_1204 AN
     montag(); await nur(PF);
     await w.q("update public.ln_mail_absender set testmail_status = 'abgelehnt' where adresse in ('z1@example.com', 'z2@example.com')");
     await w.dienst();
@@ -42,6 +47,7 @@ describe("D-C3-2 · le Termin du lundi échoue EN SILENCE quand un réglage manq
     expect(spur).toBeGreaterThan(0);                                         // aujourd'hui : 0 — et la période est marquée « gelaufen »
   });
   it("aucun destinataire : même silence", async () => {
+    await regelnAn();   // M40-CB : clé ln:mail_regeln_1204 AN
     montag(); await nur(PK);
     await w.q("update public.ln_mail_einstellungen set an = '{}' where projekt_key = '*'");
     await w.dienst();
@@ -52,6 +58,7 @@ describe("D-C3-2 · le Termin du lundi échoue EN SILENCE quand un réglage manq
 
 describe("D-C3-3 · échec du jeton Microsoft (secret expiré, 401) pendant l'envoi : aucune cloche", () => {
   it("spec OF-2 « échec = cloche au LN-Manager » : l'envoi passe « fehler » ET le LN-Management est sonné", async () => {
+    await regelnAn();   // M40-CB : clé ln:mail_regeln_1204 AN
     montag(); await nur(PF);
     w.graph.token = 401;
     await w.dienst();
@@ -62,6 +69,7 @@ describe("D-C3-3 · échec du jeton Microsoft (secret expiré, 401) pendant l'en
 
 describe("D-C3-4 · « Erneut senden » après un échec + reprise automatique = le même LN part DEUX fois", () => {
   it("la cloche d'échec dit « Im LN-Versand Erneut senden » ; après ce renvoi réussi, le tic ne doit plus renvoyer l'envoi d'origine", async () => {
+    await regelnAn();   // M40-CB : clé ln:mail_regeln_1204 AN
     montag(); await nur(PF);
     w.graph.senden["z1@example.com"] = [503];
     await w.dienst();                                                         // envoi du Termin : échec 503, cloche « Erneut senden »
@@ -108,6 +116,7 @@ describe("D-C3-10 · aucun envoi n'entre au Verlauf de l'app (journal event_log 
 
 describe("D-C3-7 · Testmail : une panne PASSAGÈRE de Microsoft (503) rétrograde une adresse « ok » en « Nicht freigegeben »", () => {
   it("après un 503, l'adresse déjà validée reste utilisable (l'état « abgelehnt » est réservé au refus de Microsoft)", async () => {
+    await regelnAn();   // M40-CB : clé ln:mail_regeln_1204 AN
     w.graph.senden["z1@example.com"] = [503];
     const r = await w.ruf("testmail", { adresse: "z1@example.com" }, "chefin");
     expect(r).toMatchObject({ ok: false, grund: "voruebergehend" });         // le message est honnête : « Fehler 503:ServiceUnavailable »
