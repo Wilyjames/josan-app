@@ -1510,3 +1510,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Clés : aucune nouvelle ; material:bestand_niedrig_server_1204 était déjà an.
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front 9e6fed5808 ; base + 20261205100700 + 20261205100800 + 20261205100000
+
+## 2026-12-05T11:23:00Z · M3 · TRAIN20 posé : m3/train20-1205 @c64e02ad4e = M12 lot 2 (m12/lot2-final-1205 @c589e582a2, GO RC) + hotfix « Digitaler Zwilling » (m10/hotfix-zwilling-name-1205 @a5a3d9e4f7, R17, GO RC) ; base 9e6fed5808
+- Fusion par l'arbre automatique (aucun conflit) + régénération lauf4 par générateur (TagesberichteTeam ligne 290 → 318). Bancs du delta + koordination + liens + tb-ersatz : 117/117 fichiers, 1212 tests, UTC puis Berlin. Build factice 140 assets, 0 domaine réel.
+- Preuve C (M3) : les 9 corps de base du lot 2 égaux au rapport en staging ET en prod avant pose (dont material_bestand_ticken 246f6444…).
+- Migrations (pose-sure.sh, fichier par fichier, hors ordre) 100100, 100200, 100300, 100400, 100500, 100900, 100910, 100920 : staging 10:47:08–10:48:08Z, prod 10:51:29–10:52:31Z. Corps posés = tableau du rapport dans les deux mondes (material_bestand_ticken 58b11484…).
+- Front (dg-m8) : staging 11:09:10Z → 11:09:56Z, prod 11:13:41Z → 11:14:20Z, bundle index-Bvmc-cxx.js ; carte prod INCHANGÉE (1371 clés, 22f8e8bba995).
+- cmp paie : staging après migrations, avant/après front et après allumage 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; prod après migrations, avant/après front et après allumage f967c8e801d148708ddd17603f71d7be IDENTIQUE. Smoke staging 0 erreur (iPhone 12, Pixel 5). err24 prod +5 min : 0 erreur.
+- ALLUMAGE (staging 11:19Z, prod 11:20Z) : fuhrpark:glocke_lot2_1205 = an ; ui:ressort_zwilling_1205 = an (hotfix demandé par la propriétaire).
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front c64e02ad4e ; base + 20261205100700 + 20261205100800 + 20261205100000 + 20261205100100…100500 + 20261205100900…100920
