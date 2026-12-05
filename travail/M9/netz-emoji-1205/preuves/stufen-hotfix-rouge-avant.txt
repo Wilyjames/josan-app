@@ -1,0 +1,39 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ |baenke| src/__tests__/m9-netz-emoji-1205/stufen-hotfix.test.jsx (4 tests | 1 failed) 43ms
+     × AN : Lohn/Geld dit UNE seule fois (la ligne du bas) ; « Fragt dich vorher » a un exemple sans Lohn 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |baenke| src/__tests__/m9-netz-emoji-1205/stufen-hotfix.test.jsx > hotfix « So entscheidet das Netz » sous netz:audit_bild_1205 > AN : Lohn/Geld dit UNE seule fois (la ligne du bas) ; « Fragt dich vorher » a un exemple sans Lohn
+AssertionError: expected [ Array(6) ] to deeply equal [ 'Lohn' ]
+
+- Expected
++ Received
+
+  [
+    "Lohn",
++   "Geld",
++   "Lohn",
++   "Geld",
++   "Lohn",
++   "Lohn",
+  ]
+
+ ❯ src/__tests__/m9-netz-emoji-1205/stufen-hotfix.test.jsx:30:35
+     28|   it("AN : Lohn/Geld dit UNE seule fois (la ligne du bas) ; « Fragt di…
+     29|     const t = text(stufenBlock(SZENEN.cockpit(AN)));
+     30|     expect(t.match(/Lohn|Geld/g)).toEqual(["Lohn"]);
+       |                                   ^
+     31|     expect(t).toContain("Lohn entscheidest immer du.");
+     32|     expect(t).not.toContain("Nur Lohn: immer du");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  13:04:30
+   Duration  6.16s (transform 4.53s, setup 613ms, import 5.38s, tests 43ms, environment 0ms)
+

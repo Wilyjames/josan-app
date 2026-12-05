@@ -26,3 +26,11 @@ Branche m9/audit-netz-1205 @95ac624a59. Base afd5b1e51c, prod du moment fusionn�
 
 ## Captures
 avant/ (clé absente) et apres/ (clé an) : NN-<largeur>-<thème>.png par carte du Cockpit, el-cockpit-*. mesures.json = mesures brutes.
+
+## Mise à jour ~14:00Z — tête 9be684df3f
+- Prod 2a6dfe85c4 fusionnée (train19→21) ; LIENS refaits par les générateurs.
+- Le banc m9-audit-netz-1205 juge l'état SOUS la clé (demande M3) : 21/21.
+- Hotfix de la propriétaire « So entscheidet das Netz », sous la même clé (STUFEN_KLAR) : Lohn n'est dit qu'une fois, l'exemple de « Fragt dich vorher » ne parle pas de Lohn, et les icônes sont au trait. Banc stufen-hotfix : rouge avant, vert après.
+- Carte des bancs : 1373 clés, fed99c3e6076 (la carte prod relue au train21).
+- Captures avant/ et apres/ refaites.
+- Preuve 137 : preuves/preuve137-resume.json et liste-preuve137-1307.txt.
