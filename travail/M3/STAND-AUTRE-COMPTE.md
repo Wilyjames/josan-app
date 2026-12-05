@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 13:16Z**
+Mis à jour : **05.12 13:24Z** — K1 et K2 en poste (13:16Z).
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -30,9 +30,9 @@ Mis à jour : **05.12 13:16Z**
 |---|---|---|---|---|
 | 1 | **train22** = M13 train 2 (assistent-format) + M11 (audit Projekte) | m3/train22-1205 @e3873c04c0 | bancs M3 269/269 en UTC puis Berlin ; build factice OK ; GO visuel M13 ; pose dès le GO final | M40-RV |
 | 2 | M12 lot 3 (Fuhrpark D9, D10, F4, F5 ; 2 migrations 100930/100940) | m12/lot3-1205 @d75fc304b6 | prêt, en relecture | RC |
-| 3 | Lot Admin « Digitaler Zwilling » (Admin = GF dans ce module ; migration 102200) | m10/zwilling-admin-voll-1205 @936a01f5b8 | bancs Berlin en cours chez NZ | M13 |
-| 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @5269569b33 | bancs en cours chez R17 | M11 |
-| 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | P8, tête locale 51df857101 | bancs Berlin en cours ; « P8-int6-pret » attendu vers 13:45Z | **K1** (sinon R17) |
+| 3 | Lot Admin « Digitaler Zwilling » (Admin = GF dans ce module ; migration 102200) | m10/zwilling-admin-voll-1205 @9544f12474 | prêt ; GO droits M3 ; relecture en cours | M13 |
+| 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |
+| 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | **PRÊTE** (inbox/M3/*-P8-int6-pret.md) ; à relire | **K1** |
 | 6 | M10 C, B, D1, int7 | branches m10/… | après l'int6 | **K1** |
 | 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | repris : fusion de la prod + 8 rouges à corriger | RC |
 | 8 | M12 lot 4 « emoji Fuhrpark » | à créer après train22 | — | à désigner |
