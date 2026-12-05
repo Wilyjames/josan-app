@@ -38,7 +38,7 @@ Mis à jour : **05.12 16:50Z** — **train24 EN PROD** ; prod = front 4673c252db
 | 3 | Lot Admin « Digitaler Zwilling » | m10/zwilling-admin-voll-1205 @9544f12474 | **EN PROD 14:05Z**, clé zwilling:admin_voll_1205 allumée 14:08Z | M13 |
 | 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | **EN PROD 16:41Z (train24)**, clé allumée 16:46Z | M11 |
 | 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | K1 a dit NON (K1-1 à K1-13). P8 corrige K1-1 selon la voie (a) de M3 (garde idempotente, a16 ④ inchangé), puis fusionne 8de73ed3ef ET 9544f12474 (K1-13). Nouveau « P8-int6-pret » attendu | **K1** |
-| 6 | M10 C (RC), puis B, D1, int7 (K1) | branches m10/… ; C et B contiennent déjà e3873c04c0 | « P8-C-pret » / « P8-B-pret » attendus | **RC** pour C, **K1** pour B, D1, int7 |
+| 6 | M10 C, B, D1, int7 | C m10/c-integration-1204 @c692460e37 (**prêt**, RC relit) ; B m10/b-integration-1204 @f26d8c94d6 (**prêt**, K1 relit) ; D1 m10/c-d1-abruf-1204 (R17 fusionne C + prod 4673c252db) ; int7 m10/a-integration-7-1204 (M9 fusionne la prod ; l'int6 finale suivra) | **RC** pour C, **K1** pour B, D1, int7 |
 | 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | **EN PROD 16:41Z (train24)**, clé netz:audit_bild_1205 allumée 16:46Z | RC |
 | 8 | M12 lot 4 « emoji Fuhrpark » | à créer après train22 | — | à désigner |
 | 8b | NZ « Berichte : état vide » (texte seul) | m40/nz-berichte-leer-1205 @1703ec12af | prête, en relecture | M13 |
