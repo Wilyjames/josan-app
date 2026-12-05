@@ -1401,3 +1401,17 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - staging : cmp IDENTIQUE, smoke 0 erreur ;
   - prod : deploy 00:19:15Z → 00:20:11Z, cmp IDENTIQUE (9686091ea6 et 24e94a47d2), carte INCHANGÉE, 0 erreur.
 - prod = b00df8f9fd
+
+## 2026-12-05T01:15:35Z · M3 · TRAIN 18 posé en PROD : m3/train18-1204 @36f731e830 (base b00df8f9fd)
+- contenu :
+  - M11 projekt-format4 03cc8187a4 et projekt-format5 1a3e9bb21e : 2 graisses par carte, règles bornées à .rf-qm-projekte ;
+  - M12 projekt-format3 b97d6436e7 : document LN avec des icônes au lieu des emoji et UN seul bouton plein ; Machbarkeit ; LN-Versand (fondu des onglets, un seul aperçu, raison visible) ; correctif 42501 côté client ;
+  - M12 ln-speichern 7b94c15d6b : « keine_zeile » au lieu d'un faux « Gespeichert » ;
+  - M13 ln-format4 81d89dfe85 : Rechnungen à 2 graisses ;
+  - régénération lauf4.
+  Aucune migration, aucune clé.
+- bancs : 597 fichiers en UTC et en Berlin, 597/597 et 7782 tests verts ; delta des 2 derniers correctifs, 32 fichiers, 32/32 en UTC et en Berlin.
+- revue indépendante du code : rien de bloquant ; ses 2 remarques sont corrigées (1a3e9bb21e, 7b94c15d6b). Captures V-C2-3 vues par M3 : 1 seul plein, icônes, pas de hero.
+- staging : cmp IDENTIQUE ; smoke 0 erreur.
+- prod : deploy 01:10:24Z → 01:11:13Z ; cmp IDENTIQUE (9686091ea6 et b00df8f9fd) ; carte INCHANGÉE ; 0 erreur.
+- prod = 36f731e830
