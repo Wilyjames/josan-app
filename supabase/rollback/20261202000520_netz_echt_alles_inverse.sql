@@ -1,6 +1,7 @@
 -- =============================================================================
 -- INVERSE de 20261202000520_netz_echt_alles.sql (M9, 02.12). JAMAIS JOUÉ D'OFFICE — seulement sur décision de M3.
--- Refuse 55000 tant que la clé netz:echt_alles_1202 est « an » (l'éteindre d'abord : la décision cesse aussitôt d'agir ;
+-- Refuse 55000 tant que la clé netz:echt_alles_1202 est « an » — et (M40-NZ, lot 29-bis) tant que netz_steuerung_zurueck porte la marque
+-- « -- lot 29 (netz-zurueck-garde » (jouer d'abord les inverses de 20261205101100 puis 20261205100700) ; (l'éteindre d'abord : la décision cesse aussitôt d'agir ;
 -- revenir aussi, si voulu, par netz_steuerung_zurueck sur la version d'avant). Rend À L'OCTET les corps d'avant :
 -- netz_motor_stufe (20261202000510), netz_motor_stufen_schutz (20261201001300), netz_motor_stufe_setzen (20261201003400),
 -- netz_motor_vorgang_oeffnen (20261202000400), netz_steuerung_zurueck (20261201003700), netz_zwilling_verlauf_roh et
@@ -12,6 +13,9 @@ do $g$
 begin
   if coalesce((select value->>'netz:echt_alles_1202' from public.app_config where key='read_from'),'') = 'an' then
     raise exception 'Inverse 20261202000520 verweigert: netz:echt_alles_1202 ist an (zuerst ausschalten)' using errcode = '55000';
+  end if;
+  if strpos(coalesce((select p.prosrc from pg_catalog.pg_proc p where p.oid = to_regprocedure('public.netz_steuerung_zurueck(integer,text,uuid)')), ''), '-- lot 29 (netz-zurueck-garde') > 0 then   -- M40-NZ (05.12, lot 29-bis, décision 134 (6), forme D43) : la garde du lot 29 est en vigueur
+    raise exception 'Inverse 20261202000520 verweigert: netz_steuerung_zurueck trägt die Marke « -- lot 29 (netz-zurueck-garde » — zuerst die Inversen von 20261205101100 und 20261205100700 spielen (rückwärts)' using errcode = '55000';
   end if;
 end
 $g$;

@@ -104,7 +104,7 @@ let db; let base; let H; let B;
 const aus = {};
 beforeAll(async () => {
   db = await weltAufbauen();
-  base = await weltAufbauen({ ohne: [MIG, "20261202000530_netz_echt_alles_woerter.sql", "20261204200000_netz_geld_stufe1.sql", "20261204200010_netz_zwilling_verlauf_g2_t0.sql", "20261205100700_netz_steuerung_zurueck_garde.sql"] });   // M40-NZ (05.12) lot 29 : 20261205100700 repose netz_steuerung_zurueck (corps de 000520 + bloc « lot 29 ») — elle dépend de 000520, la base est aussi sans elle (ajout à la liste, aucune assertion touchée)   // M10-A1 (04.12) intégration 4 : 20261204200010 dépend de 200000 (elle refuse 55000 sans elle) — la base est aussi sans elle (ajout à la liste, aucune assertion touchée)     // M9 (02.12) 000530 : la base reste l'arbre SANS 000520 ni ce qui en dépend (hier : sans 000520 seule)   // M10 (04.12) lot T0 : 20261204200000 repose netz_motor_stufe (corps de 000520 + lignes « -- lot T0 ») — elle dépend de 000520, la base est aussi sans elle (hier : —)
+  base = await weltAufbauen({ ohne: [MIG, "20261202000530_netz_echt_alles_woerter.sql", "20261204200000_netz_geld_stufe1.sql", "20261204200010_netz_zwilling_verlauf_g2_t0.sql", "20261205100700_netz_steuerung_zurueck_garde.sql", "20261205101100_netz_steuerung_zurueck_garde_bis.sql"] });   // M40-NZ (05.12) lot 29-bis : 20261205101100 repose netz_steuerung_zurueck après 100700 — la base est aussi sans elle (ajout à la liste)   // M40-NZ (05.12) lot 29 : 20261205100700 repose netz_steuerung_zurueck (corps de 000520 + bloc « lot 29 ») — elle dépend de 000520, la base est aussi sans elle (ajout à la liste, aucune assertion touchée)   // M10-A1 (04.12) intégration 4 : 20261204200010 dépend de 200000 (elle refuse 55000 sans elle) — la base est aussi sans elle (ajout à la liste, aucune assertion touchée)     // M9 (02.12) 000530 : la base reste l'arbre SANS 000520 ni ce qui en dépend (hier : sans 000520 seule)   // M10 (04.12) lot T0 : 20261204200000 repose netz_motor_stufe (corps de 000520 + lignes « -- lot T0 ») — elle dépend de 000520, la base est aussi sans elle (hier : —)
   H = helfer(db); B = helfer(base);
   await seed(db); await seed(base);
   // ① AUS, avant la décision du 02.12 : tout ce qui se lit, des deux côtés
@@ -938,6 +938,11 @@ describe("NETZ · netz-echt-alles — ⑨ retour en un clic, ⑩ inverse", () =>
     expect(INV).toMatch(/55000/);
     await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000" });
     await H.q("update public.app_config set value = value - $1 where key = 'read_from'", [CLE]);
+    // M40-NZ (05.12) lot 29-bis, décision 134 (6) : clé AUS mais la marque du lot 29 en vigueur ⇒ 55000 (forme D43) ; on joue d'abord,
+    //  dans l'ordre strictement inverse, les inverses de 20261205101100 puis de 20261205100700 (assertion ajoutée, aucune retirée)
+    await expect(db.exec(INV)).rejects.toMatchObject({ code: "55000", message: expect.stringMatching(/lot 29 \(netz-zurueck-garde/) });
+    await db.exec(lies("rollback", "20261205101100_netz_steuerung_zurueck_garde_bis_inverse.sql"));
+    await db.exec(lies("rollback", "20261205100700_netz_steuerung_zurueck_garde_inverse.sql"));
     await db.exec(INV);
     const avant = {
       netz_motor_stufe: "20261202000510_netz_echt_anwenden_2.sql", netz_motor_stufen_schutz: "20261201001300_netz_motor_schutz_stufen.sql",
