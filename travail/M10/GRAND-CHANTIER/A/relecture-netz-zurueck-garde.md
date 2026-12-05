@@ -99,3 +99,46 @@ En résumé, la protection de la paie tient en prod, mais la Leitung reçoit un 
 | `steuerungFehler(<refus de la garde>)` (écran Steuerung) | **« Bitte einen Grund angeben (3–300 Zeichen). »** (RC-1) | — |
 
 Je n'ai lu aucune donnée de paie réelle : seulement les fixtures du banc (modèle prod du 28.11 sans personne, lignes inventées).
+
+## 5. Lot 29-bis — relecture indépendante (M40-RC, 05.12, demande M3)
+
+Tête relue : **`m10/netz-zurueck-garde-bis-1205` @ac7b30a6bf**, qui fusionne la prod 0c3bbd76e0 (lot 32) dans 75ff3a2b2e. Rapport NZ : `A/netz-zurueck-garde-bis.md`. 2 commits `M40-NZ`, aucune ligne d'attribution.
+
+**Verdict : GO.** RC-1 est levé : l'écran Steuerung montre maintenant le refus mot pour mot. RC-2 à RC-5 sont traités ou documentés.
+
+**Preuve de la décision 137 — vérifiée.**
+- (A) La tête contient la prod 0c3bbd76e0, qui contient le lot 29 4291a90c71 (`merge-base --is-ancestor`).
+- (B) Le recouvrement se limite à 3 conflits : `ETAT-CIBLE.json`, `ETAT-CIBLE.md` et la liste NACH de `vertretung-pglite`. En dehors d'eux, l'arbre commité = l'arbre automatique de `git merge-tree`. Résolution par **union** :
+  - le JSON se parse ; il garde la remarque revue de `netz:zurueck_garde_1205` **et** l'entrée neuve `zwilling:schritt_steuerung_1204` (lot 32) ; 305 clés, comme sur la prod ;
+  - le .md fait 69 lignes, comme la prod, avec les deux lignes ;
+  - la liste NACH contient une fois chacune 100700, 100800 et 101100.
+- (C) md5 du corps de base de `netz_steuerung_zurueck` (100700), recalculé par moi depuis le fichier : **3d2796cfe43f703b0286ec0d2a165a5c**, la valeur mesurée par M3 en staging et en prod. Corps neuf (101100) : **e005ec497e0cd1521ac189a520fd88ac**.
+
+**Migration 20261205101100 — conforme.**
+- Elle ne redéfinit que `netz_steuerung_zurueck`, avec les droits réémis à l'identique.
+- Le corps de 101100 diffère de celui de 100700 par **une seule ligne de code**, le `raise` du refus (code 22023 inchangé), plus une ligne de commentaire. Le reste est égal ; la marque « -- lot 29 (netz-zurueck-garde » reste.
+- Inverse de 101100 : 55000 sous la clé ; son corps = celui de 100700, **égalité exacte** (même md5 3d2796cf…).
+- Inverse de 000520 (fichier de rollback, jamais joué d'office) : il **ajoute** un refus 55000 tant que la marque du lot 29 est dans `netz_steuerung_zurueck` (forme D43, RC-5). Rien n'est retiré.
+
+**Texte allemand — lisible.** « Zurücksetzen auf Version N abgelehnt: Dieser Stand würde Lohn-Abläufe oder die Standardstufen unter die Entscheidung vom 02.12 senken. Erlaubt bleibt das Zurücksetzen auf die Version vor dieser Entscheidung. »
+- Ni « Grund » ni « Schutz ».
+- Mesuré sur la tête : `steuerungFehler(fehlerAus({code:"22023", message}))` rend **le message mot pour mot** (`gesperrt: false`).
+
+**Autres points de la décision 134 — conformes.**
+- (1) La fiche pose la condition **`netz:pause_fragt_1204` = an** (RC-2).
+- (2) « byte-gleich » est devenu « plus un bloc inerte ».
+- (3) Manifeste : `koerper:netz_steuerung_zurueck` est répété sous 20261205101100.
+- (5) Le banc couvre le défaut seul, la décision éteinte, et un retour plus ancien que `vorher_version` (refusé, comme voulu au point 4) (RC-4).
+- Bancs existants modifiés par **ajout** seulement, sans aucune assertion retirée :
+  - `netz-zurueck-garde-1205` : 101100 ajouté à la liste `ohne` ;
+  - `netz-echt-alles-1202` : 101100 ajouté à la liste `ohne` de la base, et 3 lignes avant l'inverse de 000520 (le refus 55000 de la marque, puis les inverses 101100 et 100700).
+
+**Bancs** (`--maxWorkers=1`, sous `flock`, worktree détachée @ac7b30a6bf, retirée ensuite) :
+
+| Banc | UTC | Berlin |
+|---|---|---|
+| `netz-zurueck-garde-bis-1205` (neuf) + `netz-zurueck-garde-1205` + `netz-echt-alles-1202` + `vertretung-pglite` + `t12-etat-cible` | 5/5 fichiers, **98/98** | 5/5, **98/98** |
+| Banc neuf avec l'**ancien** message remis dans 101100 (copie locale, restaurée) | **7 rouges** / 16 | **7 rouges** / 16 |
+| `db-manifest vergleich` | **0 écart** | — |
+
+Je n'ai pas rejoué les rouges annoncés par NZ (liens ⑦, déjà rouge sur la prod nue ; les 4 gardes lauf4 « Berlin seulement » en UTC). Aucun fichier du lot ne les touche. Je n'ai lu aucune donnée de paie réelle.
