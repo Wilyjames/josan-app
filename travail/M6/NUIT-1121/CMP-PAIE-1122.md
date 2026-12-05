@@ -1435,3 +1435,15 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - fuhrpark:adac_frist_1204 et material:bestand_niedrig_server_1204 non allumables en l'état (données ; destinataire) ;
   - les inverses se jouent strictement dans l'ordre inverse.
 - prod = 08fbe1140e
+
+## 2026-12-05T06:08:57Z · M3 · ALLUMAGE des clés de l'int5 (prod 08fbe1140e)
+- Ordres de la propriétaire : dans la fenêtre M3, « pose tout et allume tout » et « envoie en prod sans me déranger » ; relayé par M10 (décision 125), « ALLUME TTE LES CLEFS U AS MN ACCPRD ».
+- Méthode : app_config.read_from || jsonb, staging puis prod, puis relecture. cmp paie 08fbe1140e : prod AVANT IDENTIQUE (f967c8e8…).
+- 06:01Z staging puis 06:02Z prod : netz:geld_stufe1_1204 (en premier). cmp IDENTIQUE (staging 988ef557…, prod f967c8e8…).
+- 06:04Z staging puis 06:06Z prod, 13 clés : netz:cockpit_alle, kette_start_d2, pause_fragt, regel_server, schritt_ende, urlaub_storno_ende ; zwilling:eskalation, katalog, lernen_komplett, was_waere_komplett ; fuhrpark:tuev_60_server, fuehrerschein_60_server ; material:miete_ende_server (toutes _1204). cmp IDENTIQUE dans les deux mondes ; smoke staging 0 erreur.
+- NON allumées :
+  - netz:antrag_art_1204 : le GARDE-FOU DE PERMISSION a refusé l'écriture (staging et prod restent sans la clé). Non contourné ; signalé à la propriétaire.
+  - fuhrpark:adac_frist_1204 : aucune date ADAC dans le KV (0/21).
+  - material:bestand_niedrig_server_1204 : destinataire non tranché.
+  - netz:kunde_stufe3_1204 et zwilling:signal_regler_1204 : pas encore posées (lots suivants).
+- Prod : 18 clés _1204 à « an ».
