@@ -317,3 +317,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - « S'il y a quelque chose, tu tranches selon ta recommandation. Tu n'arrêtes en aucun cas le travail parce que tu as une demande. »
 - M3 tranche seule tout point ouvert, selon sa recommandation, et le note dans DECISIONS-M40. Toute question soulevée par une fenêtre est arbitrée par M3 sans attendre.
 - Objectif : à son réveil, train25b, train27 (int7), C et D1 sont posés et leurs clés allumées, hors refus. Mêmes garde-fous de responsabilité.
+
+## 23:41Z — C × int7 : banc integration-7-kette-pglite cas ①
+- Question P8 : avec C (202010→202030) dans l arbre, le cas ① (« 202100 suit 201990 ») tombe. Voies : (a) ajuster le cas ① ; (b) renuméroter C après l int7.
+- Décision M3 (autorité propriétaire « tu tranches selon ta recommandation ») : **(a)**. pose-sure.sh/migration-anwenden.mjs posent fichier par fichier sans contrainte d ordre croissant ; précédent 20261205101300. Ajustement limité au cas ① : précédente hors les 3 de C = 201990, plus assertion positive « seules les 3 de C entre 201990 et 202100 ». Commit séparé, relu par RC.
