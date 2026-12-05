@@ -2792,6 +2792,16 @@
   "fiche": "docs/schalter/zwilling-mein-zwilling-1205.md",
   "migration": "20261205112300_tagesbericht_mein_zwilling.sql",
   "bemerkung": "05.12 (M40-R17, lot « Mein digitaler Zwilling », M10 09:37Z/09:38Z, M3 11:25Z et 11:40Z) : clé serveur ET client. AUS (absente) = 55000 de tagesbericht_mein_zwilling_lesen avant toute lecture ; côté client, ni vue ni entrée de menu (tagesberichtMenue/Nav : le même tableau). AN = la vue mein_zwilling pour tout profil Büro ; la RPC rend, pour auth.uid() et le jour de Berlin, seulement ce qui passe par ses fonctions du jour (titulaire ou remplaçant D1) : étapes ouvertes sans paie ni geld, Aufträge (auftrag_sicht), Signale sans paie, Vertretung (nom affiché du titulaire et des remplaçants seulement). Aucune table de paie lue. Inverse : 55000 sous la clé. RESTE AUS jusqu'au GO M3 et à l'accord de la propriétaire."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:admin_voll_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-admin-voll-1205.md",
+   "migration": "20261205102200_zwilling_admin_voll.sql",
+   "bemerkung": "05.12 (M40-NZ, lot ADMIN, DEMANDE-TRAVAIL-M10 09:36Z point 2 ; propriétaire « GF + Admin complet ») : clé serveur (tagesbericht_dialog_gf, 20261205102200). AUS (clé absente) = tagesbericht_dialog_gf de 20261125220000 à l'octet (l'Admin lit le dialogue, n'écrit pas, ne sonne pas). AN = un profil actif avec sonder.vollzugriff est « GF » du dialogue même s'il porte administrator : Rückmeldungen schreiben, Faden gelesen, GF-Punkte erledigen (darf_schliessen), Zielgespräche planen/protokollieren (darf_planen), et les cloches « Braucht GF » / « Dringend ». Le client suit la réponse du serveur (rolle, darf_schreiben, darf_schliessen, darf_planen) : aucun changement d'écran ; « Nur lesen » disparaît pour l'Admin sous AN. Netz/Zwilling : l'Admin y écrit déjà comme la GF (tagesbericht_konto = leitung). Rien de la paie. RESTE AUS jusqu'au GO M3 (revue renforcée)."
   }
  ]
 }
