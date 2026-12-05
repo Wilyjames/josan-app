@@ -137,3 +137,7 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 - Bancs : suite voisine 460 fichiers UTC puis Berlin, 460/460 ; manifeste 0 écart ; build factice OK (aucune réf. projet Supabase dans dist/, dist/ non commité).
 - Captures : audit-glocke-1205/captures/lot2-ui/ (40 + 2 protocoles).
 - Rapport : inbox/M3/20261205T100606Z-M12-lot2-pret.md.
+
+## 05.12 10:18Z · lot 2 — base train19 fusionnée : m12/lot2-final-1205 @c589e582a2
+- Merge m3/train19-1205 @9e6fed5808 (34575c9f0b) + LIENS régénérés par générateurs (c589e582a2). Preuve A (9e6fed5808) OK, recouvrement B = 3 fichiers (LIENS ×2, liste vertretung).
+- Suite voisine 480 fichiers : UTC 480/480 puis Berlin 480/480 (5510) ; manifeste 0 ; build factice OK. Captures inchangées (aucun écran du module touché par la fusion).
