@@ -115,3 +115,5 @@ Bancs : lnVersand 62/62 (pglite 21, kern 32, aus 4, porte edge 5) ; + projekte +
 ## 05.12 01:16Z — TRAIN 18 EN PROD (36f731e830)
 - Contient projekt-format3 (V-C2-3, V-C2-6) et ln-speichern (keine_zeile).
 - Prochaine base : 36f731e830.
+
+## 05.12 05:35Z — base prod = 08fbe1140e (intégration 5 de M10)
