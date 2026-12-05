@@ -213,3 +213,16 @@ Suite : as-liste (98) en UTC puis en Berlin sur e03b2fb15c, puis m13/assistent-t
   - Rouges :
     - hint-rot-latent-chromium (UTC + Berlin) : ENOENT sur `.tb-ersatz-basis-*.jsx`, fichier temporaire de tb-ersatz dans la même tranche ; seul 115/115 en UTC et en Berlin.
     - banc-spielen (UTC seulement) : garde TZ, identique sur afd5b1e51c et 9e6fed5808.
+
+## 05.12 ~13:00Z — train 2 assistent prêt sur la prod 2a6dfe85c4 (train21)
+- Train 1 (a94fd1d638) posé en prod par M3 dans train21 (2a6dfe85c4).
+- **m13/assistent-train-1205 @d619e69c81** = … d30eb00002 (29-bis, déjà en prod) + merge 2a6dfe85c4 (3dc871f006) + merge assistent-format @04ae7c44c9. `merge-base --is-ancestor 2a6dfe85c4 HEAD` OK ; le front diffère de la prod par les 6 fichiers d'assistent-format seulement.
+- V2 M40-RV : `.shell .ja.ja-gross .ja-briefing.ja-briefing` (0,5,0) > refonte/assistenz.js l.239 (0,4,0) ; mesuré à .01em à 390 et 1280 ; sans !important, CSS commune non touchée.
+- Captures `captures-train2/` sous la carte de prod 1373 clés, fed99c3e6076 (confirmée par M3) :
+  - « avant » = 2a6dfe85c4, « après » = d619e69c81 ;
+  - 390/1280, clair/sombre ; 0 ModulKopf, 0 débordement ;
+  - hauteur à 390 : 29 531 → 4 892 px ; capitales : 396 → 0.
+- Union 278 :
+  - UTC : 4502 verts, 166 skip, 1 fichier rouge (banc-spielen, la garde TZ, identique sur la base) ;
+  - Berlin : 4665 verts, 1 skip, 1 fichier rouge (hint-rot, ENOENT de tranche sur le fichier temporaire de tb-ersatz ; seul 115/115 en UTC et en Berlin).
+- kontrollen rc=0 ; db-manifest 0 écart ; build factice 140 assets, 0 domaine réel.
