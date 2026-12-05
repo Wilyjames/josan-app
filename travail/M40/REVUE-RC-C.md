@@ -87,3 +87,19 @@ Le constat porte sur 3 scripts de rollback, qui ne sont pas posés. Aucune migra
 
 ## Pour un GO
 P8 ajoute la garde D43 aux 3 inverses (C-4) et y joint un banc. Je relirai ce seul delta : inverses, banc, md5 des corps rendus inchangés. Je n'ai lu aucune donnée de paie réelle.
+
+## Addendum — correction C-4 @07257f7ae9 (M40-RC, 05.12 ~17:55Z)
+
+**GO pour C à 07257f7ae9.**
+- Delta c692460e37 → 07257f7ae9 : 1 commit `M40-P8`, sans ligne d'attribution, 4 fichiers, **117 ajouts et 0 retrait**.
+- **3 inverses** : un DO-block D43 est ajouté en tête de chacun, sur le modèle 100700⁻¹ ; le reste du script est intact.
+  - 202010⁻¹ lit `ln:mail_verlauf_1204` ;
+  - 202020⁻¹ lit `ln:mail_signatur_pflicht_1204` ;
+  - 202030⁻¹ lit `ln:nummer_geburt_rolle_1204`.
+  - Chacun lève 55000 si la valeur est exactement « an ». La clé est bien celle qui protège l'objet de chaque inverse (C-4).
+- 202030⁻¹ rend toujours les corps de 20261204000100 **à l'octet** (vérifié de nouveau par mon script : 0bb10576… et 5e49a5b0…). Aucune migration ni edge ne change : les md5 de C-1 restent.
+- **Banc neuf** `offenbach-1204-inverse-gardes-c4-pglite` (4 cas : objets posés, puis un cas par inverse, sous AN → 55000 avec les objets inchangés ; sous « aus » et absente → passe, corps de base vérifiés par md5 de prosrc) :
+  - **4/4** sur la tête, en UTC et à Berlin ;
+  - joué contre les inverses d'avant (c692460e37) : **3 rouges sur 4**, un par inverse. La preuve tient.
+- Avec `vertretung-pglite` et `m2-t12`, le groupe passe **34/34** en UTC et à Berlin.
+- C-4 est levé. Les constats C-1 à C-3 et C-5 à C-7 restent valables : en dehors de `supabase/rollback` et du banc neuf, l'arbre est celui de c692460e37.
