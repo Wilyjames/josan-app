@@ -166,7 +166,7 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
     anhaenge.push({ name: K.anhangName(l), base64: pdf.base64 });
   }
   const t = await K.graphToken(env, fetch);
-  if (!t.ok) { await fertig(false, { fehler: t.fehler }); if (t.fehler !== "nicht_eingerichtet") await glocke(`Anmeldung bei Microsoft fehlgeschlagen (${t.fehler}). Im LN-Versand « Erneut senden ».`); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
+  if (!t.ok) { await fertig(false, { fehler: t.fehler }); if (r1204.mailRegeln && t.fehler !== "nicht_eingerichtet") await glocke(`Anmeldung bei Microsoft fehlgeschlagen (${t.fehler}). Im LN-Versand « Erneut senden ».`); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
   const r = await K.versandAusfuehren({ token: t.token, fetchFn: fetch, absender, betreff: a.betreff, text: a.text, empfaenger: a.empfaenger,
     anhaenge, marke: b.marke, kopf: a.lns.map((l: Obj) => `${l.id}:${l.version}`).join(","), wieder: !!b.wieder,
     internetMessageId: b.internet_message_id || null,
@@ -232,11 +232,13 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
       for (const vid of [...new Set(lns.filter((l: Obj) => l.versand === "fehler").map((l: Obj) => l.versand_id))]) {
         const { data: vk } = await sb.from("ln_mail_versand").select("art,versuche").eq("id", vid).maybeSingle();
         if (!vk || vk.versuche >= 6) continue;
-        // M10-C5 D-C3-4 : un « Erneut senden » RÉUSSI de chaque LN de cet envoi l'a remplacé — pas de reprise (sinon le LN part deux fois)
-        const teil = lns.filter((l: Obj) => l.versand_id === vid);
-        const { data: ern } = await sb.from("ln_mail_versand_ln").select("dok_id,version,ln_mail_versand(status)").eq("erneut", true).in("dok_id", teil.map((l: Obj) => l.id));
-        const ersetzt = new Set((ern || []).filter((x: Obj) => x.ln_mail_versand?.status === "gesendet").map((x: Obj) => `${x.dok_id}:${x.version}`));
-        if (teil.length && teil.every((l: Obj) => ersetzt.has(`${l.id}:${l.version}`))) { await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(vid) }); continue; }
+        // M10-C5 D-C3-4 (clé ln:mail_regeln_1204, M40-CB ; AUS = hier) : un « Erneut senden » RÉUSSI de chaque LN de cet envoi l'a remplacé — pas de reprise (sinon le LN part deux fois)
+        if (r1204.mailRegeln) {
+          const teil = lns.filter((l: Obj) => l.versand_id === vid);
+          const { data: ern } = await sb.from("ln_mail_versand_ln").select("dok_id,version,ln_mail_versand(status)").eq("erneut", true).in("dok_id", teil.map((l: Obj) => l.id));
+          const ersetzt = new Set((ern || []).filter((x: Obj) => x.ln_mail_versand?.status === "gesendet").map((x: Obj) => `${x.dok_id}:${x.version}`));
+          if (teil.length && teil.every((l: Obj) => ersetzt.has(`${l.id}:${l.version}`))) { await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: String(vid) }); continue; }
+        }
         out.push({ projekt: projekt.key, periode: periode.schluessel, reprise: vid,
           ...(await versenden(sb, env, { projekt, global, abs, periode, lns: lns.filter((l: Obj) => l.versand_id === vid), art: vk.art, r1204 })) });
       }
@@ -257,13 +259,15 @@ async function faellig(sb: SB, env: Obj, r1204: Obj = {}) {
       if (e.senden) {
         const r = await versenden(sb, env, { projekt, global, abs, periode, lns: offen, art: e.art, r1204 });
         out.push({ projekt: projekt.key, periode: periode.schluessel, ...r });
-        // M10-C5 D-C3-2 : un réglage manquant ne fait plus échouer le Termin en silence — cloche au LN-Management, retirée au prochain envoi réussi
+        // M10-C5 D-C3-2 (clé ln:mail_regeln_1204, M40-CB ; AUS = hier) : un réglage manquant ne fait plus échouer le Termin en silence — cloche au LN-Management, retirée au prochain envoi réussi
         const einstSchluessel = `einst|${glSchluessel}`.slice(0, 200);
-        if (!r.ok && (r.grund === "kein_absender" || r.grund === "keine_empfaenger"))
-          await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: einstSchluessel, p_titel: "LN-Versand nicht möglich",
-            p_text: `${projekt.name} · ${periode.zeitraum}: ${MELDUNG[r.grund]} ${offen.length} freigegebene LN warten. Einstellungen im LN-Versand prüfen, dann « Jetzt versenden ».`,
-            p_daten: { projekt: projekt.key, periode: periode.schluessel, grund: r.grund } });
-        else if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: einstSchluessel });
+        if (r1204.mailRegeln) {
+          if (!r.ok && (r.grund === "kein_absender" || r.grund === "keine_empfaenger"))
+            await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: einstSchluessel, p_titel: "LN-Versand nicht möglich",
+              p_text: `${projekt.name} · ${periode.zeitraum}: ${MELDUNG[r.grund]} ${offen.length} freigegebene LN warten. Einstellungen im LN-Versand prüfen, dann « Jetzt versenden ».`,
+              p_daten: { projekt: projekt.key, periode: periode.schluessel, grund: r.grund } });
+          else if (r.ok) await sb.rpc("ln_mail_glocke_zurueck", { p_art: "fehler", p_schluessel: einstSchluessel });
+        }
       }
       // LN pas encore freigegeben d'une période dont le Termin a eu lieu : cloche « fehlt » (mise à jour), retirée quand plus rien ne manque
       const m = marke.get(periode.schluessel) || e.markieren;
@@ -403,7 +407,7 @@ Deno.serve(async (req: Request) => {
     if (b.text != null && (typeof b.text !== "string" || b.text.length > K.TEXT_MAX)) return antworten({ ok: false, grund: "text_zu_lang", meldung: MELDUNG.text_zu_lang }, 400);
     const sw = await schalterLesen(sb);
     if (sw[K.SCHALTER] !== "an") return antworten({ ok: false, grund: "aus", meldung: MELDUNG.aus });
-    const r1204 = K.regeln1204(sw);   // M10-C5 : D-C3-5/6/10, chacune sous sa clé (AUS = hier)
+    const r1204 = K.regeln1204(sw);   // M10-C5 : D-C3-5/6/10, chacune sous sa clé (AUS = hier) ; M40-CB : D-C3-1/2/3/4/7 sous ln:mail_regeln_1204
     const bereit = K.graphBereit(env);
     if (aktion === "faellig") {
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
@@ -420,7 +424,7 @@ Deno.serve(async (req: Request) => {
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
       const t = await K.graphToken(env, fetch);
       const r = t.ok ? await K.graphTestmail({ token: t.token, absender: adresse, fetchFn: fetch }) : { ok: false, fehler: t.fehler, klasse: "berechtigung" };
-      if (r.ok || r.klasse !== "voruebergehend") await sb.rpc("ln_mail_testmail_ergebnis", { p_adresse: adresse, p_ok: r.ok, p_fehler: r.ok ? null : r.fehler });   // M10-C5 D-C3-7 : une panne passagère (429/5xx/réseau) ne change pas l'état de l'adresse
+      if (!r1204.mailRegeln || r.ok || r.klasse !== "voruebergehend") await sb.rpc("ln_mail_testmail_ergebnis", { p_adresse: adresse, p_ok: r.ok, p_fehler: r.ok ? null : r.fehler });   // M10-C5 D-C3-7 (clé ln:mail_regeln_1204, M40-CB ; AUS = hier) : une panne passagère (429/5xx/réseau) ne change pas l'état de l'adresse
       return antworten(r.ok ? { ok: true } : { ok: false, grund: r.klasse, meldung: r.klasse === "berechtigung" || r.klasse === "postfach" ? MELDUNG.berechtigung : `Fehler ${r.fehler}` });
     }
     if (aktion === "eingang") {

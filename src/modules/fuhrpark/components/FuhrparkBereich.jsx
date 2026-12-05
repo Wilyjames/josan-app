@@ -12,7 +12,7 @@
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
  *  remonter en haut ». Les formulaires des TABLEAUX (Versicherung, Kfz-Kosten)
@@ -211,7 +211,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       <div className="kf-item-h">
         <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
-        {f.adac && <Hinweis className={"kf-chip " + (f.adacBis && String(f.adacBis).slice(0, 10) < heuteIso() ? "rot" : "gruen")} title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : "")}>{tt("🛟 ADAC")}</Hinweis>}
+        {f.adac && (() => { const bis = f.adacBis ? String(f.adacBis).slice(0, 10) : "", tage = bis ? Math.round((Date.parse(bis) - Date.parse(heuteIso())) / 864e5) : null; /* F5 (audit M12 05.12) : l'échéance comme l'onglet ADAC ; bald = 30 Tage, le palier du serveur (fuhrpark:adac_frist_1204) */ return <Hinweis className={"kf-chip " + (tage == null ? "gruen" : tage < 0 ? "rot" : tage <= FUHRPARK_WARN_STUFEN[1] ? "orange" : "gruen")} title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : "")}><LinienIcon name="schild" size={14} className="zeile-ic" /> {tt("ADAC")}{bis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : ""}{tage == null ? "" : tage < 0 ? " · " + tt("abgelaufen") : tage <= FUHRPARK_WARN_STUFEN[1] ? " · " + tt(inTagenWort(tage)) : ""}</Hinweis>; })()}
         {tuev && (
           <Hinweis className={"kf-chip " + tuev.farbe} title={tt(fz02An() ? "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30." : "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
             TÜV {tagLbl(f.tuevBis)}
@@ -225,14 +225,14 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         {/* n°218 : un Mitarbeiter disparu se dit, il ne s'affiche pas en id nu. */}
         <span><LinienIcon name="person" size={16} className="zeile-ic" /> {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId + " · " + tt("nicht mehr vorhanden")) : tt("niemand zugeordnet")}
           {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
-        {f.halterName&&<span>🔑 {tt("Halter")}: {f.halterName}</span>}
-        {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
+        {f.halterName&&<span><LinienIcon name="schloss" size={16} className="zeile-ic" /> {tt("Halter")}: {f.halterName}</span>}
+        {f.versicherungsnummer&&<span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
-      {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}<BearbeitetGerade art="fahrzeug" id={f.id} />
+      {f.notiz && <div className="kf-item-g"><LinienIcon name="stift" size={14} className="zeile-ic" /> {f.notiz}</div>}<BearbeitetGerade art="fahrzeug" id={f.id} />
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
-        <button className="btn-ghost sm" data-anker="fuhrpark-fahrzeug-loeschen" data-id={f.id} onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
+        <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>{ik("stift")}{tt("Bearbeiten")}</button>
+        <button className="btn-ghost sm" data-anker="fuhrpark-fahrzeug-loeschen" data-id={f.id} onClick={() => loeschen(f)}>{ik("kreuz")}{tt("Löschen")}</button>
       </div><VerbundenKnopf objekt={{ art: "fahrzeug", id: f.id }} welt={verbundenWelt} />
     </div>
   );
@@ -349,7 +349,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   return (
     <div className="kf-item blau rf-fuhrpark-form" data-anker="fuhrpark-fahrzeug-anlegen">
       <div className="kf-item-h"><b className="kf-item-t">
-        {f.id ? "✎ " + tt("Fahrzeug bearbeiten") : "＋ " + tt("Fahrzeug hinzufügen")}</b></div>{f.id ? <BearbeitetGerade art="fahrzeug" id={f.id} ich /> : null}
+        {f.id ? <><LinienIcon name="stift" size={16} className="zeile-ic" /> {tt("Fahrzeug bearbeiten")}</> : <>{ik("plus", 16)}{tt("Fahrzeug hinzufügen")}</>}</b></div>{f.id ? <BearbeitetGerade art="fahrzeug" id={f.id} ich /> : null}
       <div className="fp-form">
         <label className="lbl">{tt("Kennzeichen")} *
           <input className="inp" value={f.kennzeichen} placeholder="GG-JS 123"
@@ -359,9 +359,9 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
             onChange={(e) => patch({ name: e.target.value })} /></label>
         <div className="lbl">{tt("Fahrzeugtyp")}
           <div className="fp-typ">
-            {[["auto", "🚗", "Auto"], ["bus", "🚐", "Bus"]].map(([typ, ic, lbl]) => (
-              <button key={typ} className={"btn-ghost sm" + (f.typ === typ ? " fp-typ-on" : "")}
-                onClick={() => patch({ typ })}>{ic} {tt(lbl)}</button>
+            {[["auto", "auto", "Auto"], ["bus", "truck", "Bus"]].map(([typ, ic, lbl]) => (
+              <button key={typ} className={"btn-ghost sm" + (f.typ === typ ? " fp-typ-on" : "")} aria-pressed={f.typ === typ}
+                onClick={() => patch({ typ })}><LinienIcon name={ic} size={16} className="zeile-ic" /> {tt(lbl)}</button>
             ))}
           </div>
         </div>
@@ -379,7 +379,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           </JosanWahl></label>
         <label className="lbl fz-prot-check">{/* Wortlaut 23.07 : quelles voitures ont déjà l'ADAC */}
           <input type="checkbox" checked={!!f.adac} onChange={(e) => patch({ adac: e.target.checked })} />
-          <span>🛟 {tt("Hat ADAC-Schutz")}</span></label>
+          <span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Hat ADAC-Schutz")}</span></label>
         {f.adac && <>
           <label className="lbl">{tt("ADAC-Nr. (optional)")}
             <input className="inp" value={f.adacNummer || ""} onChange={(e) => patch({ adacNummer: e.target.value })} /></label>
@@ -396,9 +396,9 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           Deux lignes distinctes du motif de refus — un refus et une attente
           ne sont pas la même nouvelle, et un mesureur doit pouvoir les
           distinguer d'un seul regard (`.fp-form-warte`, `.fp-form-stumm`). */}
-      {busy && !wartet && <div className="hint fp-form-warte" role="status">⏳ {tt("Wird gespeichert …")}</div>}
+      {busy && !wartet && <div className="hint fp-form-warte" role="status"><LinienIcon name="clock" size={14} className="zeile-ic" /> {tt("Wird gespeichert …")}</div>}
       {busy && wartet && <div className="hint rot fp-form-stumm" role="status">
-        ⏳ {tt("Der Speicher hat noch nicht geantwortet. Deine Eingabe bleibt stehen — nichts ist verloren.")}</div>}
+        <LinienIcon name="clock" size={14} className="zeile-ic" /> {tt("Der Speicher hat noch nicht geantwortet. Deine Eingabe bleibt stehen — nichts ist verloren.")}</div>}
       {/* ============================================================
           06.09.2026, S46/KONF2 — LA SORTIE DE SECOURS DU SILENCE.
           Trouvée en REPRENANT le ROUGE de confirmation, à la lecture de ce
@@ -524,7 +524,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
           <span className="sec-t">{tt("FUHRPARK — FAHRZEUGE")} ({fp.fahrzeuge.length})</span>
           <span className="grow" />
           {!form && <button className="btn-ghost sm no-print"
-            onClick={() => setForm({ ...LEERES_FORMULAR })}>＋ {tt("Fahrzeug hinzufügen")}</button>}
+            onClick={() => setForm({ ...LEERES_FORMULAR })}>{ik("plus")}{tt("Fahrzeug hinzufügen")}</button>}
         </div>
         <div className="sec-b">
         {/* 05.09.2026, vague PREMIUM — UN CONTENU DE FORME CONNUE ARRIVE EN
@@ -1442,14 +1442,14 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
                 <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
                 <span className="grow" />
                 {f.adac
-                  ? <span className={"kf-chip " + (adacGilt(f) ? "gruen" : "rot")}>{tt("🛟 ADAC")}{f.adacNummer ? " · " + f.adacNummer : ""}{f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : ""}{adacGilt(f) ? "" : " · " + tt("abgelaufen")}</span>   /* MOD-FUHRPARK 6 (11.11.2026) : « bis 2027-03-31 » — une date ISO n'est pas une date (S48) */
+                  ? <span className={"kf-chip " + (adacGilt(f) ? "gruen" : "rot")}><LinienIcon name="schild" size={14} className="zeile-ic" /> {tt("ADAC")}{f.adacNummer ? " · " + f.adacNummer : ""}{f.adacBis ? " · " + tt("bis") + " " + fuehrerscheinDatumLabel(f.adacBis) : ""}{adacGilt(f) ? "" : " · " + tt("abgelaufen")}</span>   /* MOD-FUHRPARK 6 (11.11.2026) : « bis 2027-03-31 » — une date ISO n'est pas une date (S48) */
                   : <span className="kf-chip rot">{tt("kein ADAC")}</span>}
               </div>
               {edit && edit.id === f.id
                 ? <div className="fp-form" style={{ marginTop: 8 }}>
                     <label className="lbl fz-prot-check">
                       <input type="checkbox" checked={!!edit.adac} onChange={(e) => setAdacEdit({ ...edit, adac: e.target.checked })} />
-                      <span>🛟 {tt("Hat ADAC-Schutz")}</span></label>
+                      <span><LinienIcon name="schild" size={16} className="zeile-ic" /> {tt("Hat ADAC-Schutz")}</span></label>
                     <label className="lbl">{tt("ADAC-Nr. (optional)")}
                       <input className="inp" value={edit.adacNummer || ""} onChange={(e) => setAdacEdit({ ...edit, adacNummer: e.target.value })} /></label>
                     <label className="lbl">{tt("ADAC gültig bis (optional)")}
@@ -1459,8 +1459,8 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
                       <button className="btn-ghost sm" onClick={() => setAdacEdit(null)}>{tt("Abbrechen")}</button></div>
                   </div>
                 : <div className="kf-lt-akt no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
-                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-bearbeiten" data-id={f.id} onClick={() => setAdacEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "", vorher: { adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" } })}>✎ {tt("Bearbeiten")}</button>
-                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-postfach" data-id={f.id} onClick={() => setPostfach(f)}>📮 {tt("ADAC-Ausweis hochladen")}</button>
+                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-bearbeiten" data-id={f.id} onClick={() => setAdacEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "", vorher: { adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" } })}>{ik("stift")}{tt("Bearbeiten")}</button>
+                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-postfach" data-id={f.id} onClick={() => setPostfach(f)}>{ik("inbox")}{tt("ADAC-Ausweis hochladen")}</button>
                   </div>}
             </div>
           ))}
@@ -1547,7 +1547,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   // La tuile ouvre donc la BOÎTE DE LECTURE de la maison — elle dit tout ce que
   // la carte porte et NOMME l'écran où l'objet se corrige.
   const fahrzeugLesen = (f, tuev) => frage({
-    titel: `${f.typ === "bus" ? "🚐" : "🚗"} ${f.kennzeichen}${f.name ? " · " + f.name : ""}`,
+    titel: `${f.kennzeichen}${f.name ? " · " + f.name : ""}`,
     text: `${tt("TÜV bis")}: ${tagLbl(f.tuevBis)} · ${tuev.stufe === "abgelaufen"
       ? `${tt("abgelaufen")} · ${tt(ueberfaelligWort(tuev.tage))}`
       : tt(inTagenWort(tuev.tage))}`,
@@ -1590,7 +1590,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                       : `TÜV ${tt(inTagenWort(tuev.tage))}`}
                   </span>
                   <span className="grow" />
-                  <span className="kf-chip grau">📅 {tagLbl(f.tuevBis)}</span>
+                  <span className="kf-chip grau"><LinienIcon name="plan" size={14} className="zeile-ic" /> {tagLbl(f.tuevBis)}</span>
                 </div>
               </div>
             ))}
@@ -1617,7 +1617,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                   const w = tuevWartungInfo(f.tuevBis, now);
                   return (
                     <tr key={f.id} data-fuhrpark-key={f.id}>
-                      <td className="b" data-label={tt("Fahrzeug")}>{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
+                      <td className="b" data-label={tt("Fahrzeug")}><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
                       <td data-label={tt("Status")}><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
                       <td data-label={tt("TÜV bis")}>{tagLbl(f.tuevBis)}</td>
                       <td data-label={tt("Erinnerung")} data-anker="fuhrpark-tuev-waechter" data-id={f.id}>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : tt(tageZahl(w.tage))}</span>}</td>

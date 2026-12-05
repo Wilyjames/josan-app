@@ -99,7 +99,7 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 // 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE. La boîte de
 // confirmation qui servait de lecteur depuis le 04.09 tombe ici et dans
 // `TeamleiterBereich` le même jour : un seul composant, deux écrans.
-import BerichtLeser from "./BerichtLeser.jsx"; import { tagesberichtAn, TEAM_ANSICHT } from "../../tagesbericht/schalter.js";   // Tagesbericht A-ersatz (fiche TB.2 FICHE 1) : le renvoi vers « Tagesberichte Team »
+import BerichtLeser from "./BerichtLeser.jsx"; import { tagesberichtAn, TEAM_ANSICHT } from "../../tagesbericht/schalter.js"; import { ressortZwillingAn } from "../../tagesbericht/schalter.js";   // Tagesbericht A-ersatz (fiche TB.2 FICHE 1) : le renvoi vers « Tagesberichte Team »
 // 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
 // Leistungsnachweis-Postfach, par la même composition que son écran.
 import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { useQuelleGefallen } from "../../gemeinsam/quelleGefallen.js"; import { KOORD_KEY } from "../repository.js"; import { glockeToast } from "../glockeVerdikt.js"; const GF_GELD_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq"];   // T28 (12.11) : la panne n'est pas « rien » ; T28 (13.11, GfCockpit:181) : une source de l'argent tombée (sGet) = « nicht gemessen », sous ui:fehlerzustand (AUS)
@@ -929,7 +929,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
         <div className="sec-h"><span className="sec-n">{secIkone("📥")}</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({letzte.size})</span></div>   {/* 11.11.2026 (mod-koordination 07) : le compte de ce qu'on VOIT (une tuile par Abteilung), comme chez le Teamleiter (BUGS-947 S141-7) */}
         <div className="sec-b">
-          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>{onTagesberichteTeam ? <div className="hint">{tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")} <button type="button" className="linkbtn" onClick={onTagesberichteTeam}>{tt("Zu „Tagesberichte Team“")}</button></div> : null}
+          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>{onTagesberichteTeam ? <div className="hint">{ressortZwillingAn() ? tt("Die täglichen Berichte der Büros stehen unter „Digitaler Zwilling“.") : tt("Die täglichen Berichte der Büros stehen unter „Tagesberichte Team“.")} <button type="button" className="linkbtn" onClick={onTagesberichteTeam}>{ressortZwillingAn() ? tt("Zu „Digitaler Zwilling“") : tt("Zu „Tagesberichte Team“")}</button></div> : null}
           <div className="gf-kacheln koo-liste-w">
             {/* 04.09.2026 (14 h 30) — Proprietaire : « le Bericht doit être ouvrable
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et

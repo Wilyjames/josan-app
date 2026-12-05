@@ -30634,7 +30634,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:698"
+      "clefQuelle": "src/modules/projekte/repository.js:699"
      },
      {
       "was": "état final",
@@ -30673,7 +30673,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/repository.js:698"
+      "clefQuelle": "src/modules/projekte/repository.js:699"
      },
      "endzustand": "l'avenant reste « eingereicht » (la première écriture) ; la table de transitions refuse « Eingereicht → Erfasst » sur l'état frais relu après la collision ; une seule paire de cloches"
     }

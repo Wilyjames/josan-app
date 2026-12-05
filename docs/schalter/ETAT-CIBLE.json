@@ -2742,6 +2742,56 @@
    "fiche": "docs/schalter/netz-geld-stufe1-1204.md",
    "migration": "20261204200000_netz_geld_stufe1.sql",
    "bemerkung": "04.12 (M10, lot T0 ; ligne écrite par M10-A3 dans le lot T14, qui part de T0 : le banc t12 l'exige — absente de la branche T0) : décision de la propriétaire « Argent ≤ niveau 1 ». AUS (clé absente) = netz_motor_stufe et netz_zwilling_verlauf d'hier à l'octet. AN = toute geste d'argent (juge geld / kunde, ou un sujet classé geld / kunde) ≤ 1, darf_3 faux ; le jumeau suit (verlauf.geld_stufe1). Inverse : refuse 55000 sous la clé ; jouer d'abord les inverses du lot T14. RESTE AUS jusqu'au GO M3 ; à allumer AVANT netz:paie_schritt_1204."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:zurueck_garde_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-zurueck-garde-1205.md",
+   "migration": "20261205100700_netz_steuerung_zurueck_garde.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 29, réponse 29 de M3 ; D63/D64/D65 de M40) : AUS (clé absente) = le corps de 20261202000520 plus un bloc inerte (le bloc « lot 29 » ne joue pas). AN = sous la décision du 02.12 « tous les Abläufe » EN VIGUEUR (netz_echt_alles_tx()), un retour vers une version qui n'est PAS netz_echt_alles.vorher_version est refusé (22023, message allemand lisible par le client) si son plan baisse une ligne de classe paie (netz_motor_schutz_element = 'paie') ou si un défaut stufen_standard tombe sous le défaut en vigueur ; rien n'est écrit. Le retour sur vorher_version (l'interrupteur en un clic de 000520) reste permis, à l'identique. Hors de la décision : comme hier. Aucun calcul de paie, aucune donnée de paie lue, aucune écriture. Inverse : refuse 55000 sous la clé. Préalable : netz:pause_fragt_1204 = an (sinon l'ancien ⏸ du Cockpit, retour sur la dernière version de test, est refusé sous la décision et le Cockpit dit « Nicht gespeichert »). Lot 29-bis (20261205101100, D73) : le message du refus ne contient plus « Grund » (l'écran Steuerung le montre tel quel)."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:glocke_lot2_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-glocke-lot2-1205.md",
+   "migration": "20261205100100_fuhrpark_adac_miete_sortie.sql",
+   "bemerkung": "05.12 (M12, audit Glocke lot 2, décisions M3) : AUS (clé absente) = fuhrpark_adac_ticken, material_miete_ende_ticken, _fz_fs_soll, _fz_fs60_soll, material_bestand_ticken, fuhrpark_tuev60_ticken, fuhrpark_fs60_ticken, _fz_tuev_soll, _fz_tuev60_soll, fuehrerscheinWaechter et FuhrparkWaechter d'hier (résultats et textes à l'octet ; bancs M10/L6 d'origine). AN = D1 (100100) : sortie des cloches ADAC / Mietmaterial (retirées, jamais effacées) ; D3 (100200) : date du permis en JJ.MM.AAAA, serveur et navigateur ; D4 (100300) : Mindestbestand à dispo:material ; D5 (100400) : la cloche se rouvre quand la priorité monte ; D6 (100500) : la nuit (20–06 Berlin), sichtbar_ab = 06:00 ; D7 (100900) : ma: sans compte des paliers 60 → dispo:verwaltung ; D8 (100910) : TÜV sans Kennzeichen → « Fahrzeug », serveur et navigateur ; D10 (100920) : permis 60 sans maDokumente → l'ancienne fiche. Inverses : refusent 55000 sous la clé ; ordre 100920, 100910, 100900, 100500, 100400, 100300, 100200, 100100. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:schritt_steuerung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
+   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:mail_verlauf_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-mail-verlauf-1204.md",
+   "migration": "20261204202010_ln_mail_verlauf_1204.sql",
+   "bemerkung": "04.12 (M10-C5, D-C3-10 / C1-D6 ; inscrite par M40-CB le 05.12, R1 de la relecture C) : AUS (clé absente) = public.ln_mail_verlauf_eintragen(bigint) relit la clé et n'écrit rien ; l'edge ln-mail ne l'appelle pas : la trace de l'envoi reste dans ln_mail_versand seul (hier). AN = après chaque envoi réussi, une ligne event_log (domaine ln, action ln_mail_versendet, jamais une adresse) et un pas dans le Verlauf de chaque document LN envoyé (dokument_setzen), une fois par envoi. Inverse : supabase/rollback/20261204202010_ln_mail_verlauf_1204_inverse.sql (clé à AUS d'abord). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:nummer_geburt_rolle_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-nummer-geburt-rolle-1204.md",
+   "migration": "20261204202030_ln_nummer_geburt_rolle_1204.sql",
+   "bemerkung": "04.12 (M10-C5, D-C2-1, décision M10 pt 56 ; inscrite par M40-CB le 05.12, R1 de la relecture C) : AUS (clé absente) = public.ln_nummer_ziehen(text, integer) et public.ln_nummer_zuordnen(text, integer, integer, text) exigent schreiben.ln comme hier (corps de 20261204000100, seule la garde de droit lit la clé). AN = peut aussi tirer / inscrire le numéro qui peut écrire state:dokumente (app_state_schreibbar), donc l'appareil de l'Einsatzleitung qui fait naître le LN ; aucun droit d'écriture élargi, lettre, journal et unicité inchangés. Inverse : supabase/rollback/20261204202030_ln_nummer_geburt_rolle_1204_inverse.sql (rend les corps de 20261204000100). RESTE AUS jusqu'au GO M3."
   }
  ]
 }

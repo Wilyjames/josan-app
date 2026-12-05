@@ -27,8 +27,8 @@ export { GRAPH_BASIS, LOGIN_BASIS, ZEITLIMIT_MS, MARKE_PROP, MARKE_KOPF, fehlerT
 import { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen } from "../../../src/modules/projekte/lnVersand/lnMailRegeln.js";
 export { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, TEXT_MAX, VARIABLEN, STANDARD_BETREFF, STANDARD_TEXT, emailGueltig, adressenLesen, variablenFuellen, betreffBauen, berlin, tagPlus, isoWoche, periodeFuer, periodeTagAusSchluessel, periodeVonTag, planNormal, letzterTermin, naechsterTermin, werktageZwischen };
 // M10-C5 (04.12) : réponses de la propriétaire D-C3-5/6/10, chacune sous sa clé AUS (règles pures, src/…/lnMailRegeln1204.js)
-import { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnMailRegeln1204.js";
-export { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER };
+import { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnMailRegeln1204.js";
+export { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER };
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 // ---------------------------------------------------------------- règle d'or + idempotence
@@ -298,7 +298,7 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
     if (ohne.length) return { ok: false, grund: "ohne_signatur", ohneSignatur: ohne.map((l) => l.id), abgelehnt };
   }
   const einst = (projekt && projekt.einstellungen) || {};
-  const g = global || {};   // M10-C5 D-C3-1 : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) »
+  const g = r1204.mailRegeln ? global || {} : {};   // M10-C5 D-C3-1 (clé ln:mail_regeln_1204, M40-CB) : un projet sans zuständige / Vertretung propre prend celles de « Standard (alle Projekte) » ; AUS = hier
   const ab = absenderWaehlen(absender, { zustaendig: einst.zustaendig || g.zustaendig, vertretung: einst.vertretung || g.vertretung }, ich);
   if (!ab.ok) return { ok: false, grund: ab.grund, abgelehnt };
   const emp = empfaengerWaehlen(einst.empfaenger, global && global.empfaenger);
