@@ -165,3 +165,14 @@ Le banc « chaque motif a son texte » gagne le motif neuf. Aucune autre asserti
 ### Questions
 1. Le motif `bahnerder_stunden` rend les heures SVS de M ; ses NZ/FZ ne sont pas montrées (la table 102 n'a pas de nuit ni de jour férié pour M). Faut-il les montrer aussi, pour information ? Rien n'est inventé tant que M10 ne l'a pas dit.
 2. La normalisation (c) vaut aussi pour la 03.02.0010 de M : deux graphies d'un même nom le même jour donnent une Zulage au lieu de deux. C'est la lecture que je fais de la remarque D1-1 ; à confirmer.
+
+### D50 de M40 (réponses aux 2 questions) — tête finale `m10/c-d1-abruf-1204` @ **01b5dd1585**
+- **(1) NZ/FZ de M** : code changé, commit séparé 01b5dd1585. Les heures NZ et FZ que le LN porte pour une ligne M sortent « zuzuordnen » sous le même motif `bahnerder_stunden` (quelle `nacht` / `feiertag`, sans position, rien recalculé). La règle 102 a ne les montrait pas pour M (M sortait avant elle) : il n'y a donc aucun double affichage. Le banc « D50 (1) » le prouve : M et C la même nuit fériée ; les sommes nuit et férié de la proposition égalent celles du LN (6 + 1 et 2 + 3), rien n'est perdu ni compté deux fois. L'attente ② M (NZ 2, FZ 8,5) montre maintenant les trois lignes `bahnerder_stunden` ; c'est annoté dans le banc.
+- **(2) Une seule clé « personne »** : rien à changer dans le code (c'était déjà fait dans eb8c381abe). Banc « D50 (2) » ajouté : trois graphies du même nom, deux lignes M et une C, donnent 1 ZSS 01.01 et 1 Zulage 03.02.0010. Les lignes d'entrée ne sont pas modifiées, et `lnZeilenAusDokument` garde le nom du LN tel quel (espaces doubles compris).
+- **Bancs sur 01b5dd1585, UTC ET Berlin** :
+  - unitaires 58/58 ;
+  - AUS md5 4/4 (fichier inchangé depuis e962097a6c) ;
+  - PGlite 7/7 ;
+  - lv + Offenbach + projekte + audit-knopf, 158 fichiers : **1 356 verts, 10 rouges, 19 « expected fail »**, avec la liste des 10 rouges **IDENTIQUE** à celle de la base e962097a6c ;
+  - coût ⑧ 32,8 ms (UTC) / 31,0 ms (Berlin), mémoïsé ≤ 0,005 ms ;
+  - build 140 assets ; eslint 0.
