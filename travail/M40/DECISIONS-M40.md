@@ -106,3 +106,7 @@ Relecture des deltas de fusion par une fenêtre qui ne les a pas écrits (D20) :
 Les 3 conflits sont ETAT-CIBLE.md, ETAT-CIBLE.json et supabase/baseline/manifest-abweichungen.json (« ausstehend »). Aucun ne porte sur un fichier lauf4. Il n'y a aucune ligne modifiée des deux côtés : la prod ajoute les entrées de l'int5, C ajoute ses gardes R1/R2 et 202010/202020.
 Résolution : union, sans rien réécrire. Les entrées de la prod d'abord, celles de C ensuite. JSON valide, aucun doublon.
 Contrôle : t12-etat-cible vert et db-manifest vergleich à 0 écart, en UTC et en Berlin. Le reste de la fusion est automatique.
+
+## D60 — 05.12 05:44Z · relecture par R17 de la fusion de la prod dans C : la condition D20 tient
+R17 a écrit e723c40373 (décision 119), qui est la base du delta de fusion fait par P8. R17 n'a écrit ni la fusion ni le reste de C, donc il peut relire ce delta.
+Exception : si la fusion touche offenbach-circuit-1204-browser.test.js, R17 le signale et ce seul point est confié à RC.
