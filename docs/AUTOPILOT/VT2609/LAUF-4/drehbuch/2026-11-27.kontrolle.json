@@ -8198,7 +8198,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même état, la porte relit l'entrée dans la file de state:akten, voit que geprueft vaut déjà la cible et rend l'état tel quel : aucune écriture, aucune seconde ligne de journal, aucun nouvel horodatage",
-     "quelle": "src/modules/projekte/repository.js:222"
+     "quelle": "src/modules/projekte/repository.js:225"
     },
     {
      "porte": "aktenRepository.punktGeprueft",
@@ -8208,7 +8208,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "checkliste_punkt_geprueft",
-     "quelle": "src/modules/projekte/repository.js:236"
+     "quelle": "src/modules/projekte/repository.js:239"
     },
     {
      "porte": "aktenRepository.punktGeprueft",
@@ -8278,7 +8278,7 @@
      "filter": {
       "key": "eq.state:akten"
      },
-     "quelle": "src/modules/projekte/repository.js:232"
+     "quelle": "src/modules/projekte/repository.js:235"
     }
    },
    "erwartet": {
@@ -8369,7 +8369,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:akten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:232"
+      "clefQuelle": "src/modules/projekte/repository.js:235"
      },
      {
       "was": "état final",
@@ -8406,7 +8406,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:akten",
-      "clefQuelle": "src/modules/projekte/repository.js:232"
+      "clefQuelle": "src/modules/projekte/repository.js:235"
      },
      "endzustand": "la lecture du registre et le calcul de l'état neuf sont rejoués dans la file de state:akten après la collision : le point porte la reprise du second onglet (geprueft faux, zurueckVon « Projektmanagement »), et le visa du premier reste lisible à côté (geprueftVon, geprueftAm), une reprise n'efface pas l'aller"
     }
@@ -8527,7 +8527,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même patch rejoué écrit les mêmes valeurs, date de nouveau « geaendert » et ajoute une seconde ligne de Verlauf ; un patch donné en fonction est appliqué sur l'état relu",
-     "quelle": "src/modules/projekte/repository.js:428"
+     "quelle": "src/modules/projekte/repository.js:431"
     },
     {
      "porte": "projekteRepository.aendern",
@@ -8537,7 +8537,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_geaendert",
-     "quelle": "src/modules/projekte/repository.js:375"
+     "quelle": "src/modules/projekte/repository.js:378"
     },
     {
      "porte": "projekteRepository.aendern",
@@ -8709,7 +8709,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:394"
+      "clefQuelle": "src/modules/projekte/repository.js:397"
      },
      {
       "was": "état final",
@@ -8746,7 +8746,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:394"
+      "clefQuelle": "src/modules/projekte/repository.js:397"
      },
      "endzustand": "le patch du second onglet est appliqué sur le projet frais relu dans la file après la collision : le budget du premier et le Soll-Personal du second sont tous deux présents"
     }
@@ -8886,7 +8886,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même titre, la même Projekt-Nr et le même Kunde, la porte rend le projet existant : pas de seconde id, pas de seconde ligne au Verlauf",
-     "quelle": "src/modules/projekte/repository.js:286"
+     "quelle": "src/modules/projekte/repository.js:289"
     },
     {
      "porte": "projekteRepository.anlegen",
@@ -8896,7 +8896,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_angelegt",
-     "quelle": "src/modules/projekte/repository.js:338"
+     "quelle": "src/modules/projekte/repository.js:341"
     },
     {
      "porte": "projekteRepository.anlegen",
@@ -9083,7 +9083,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:355"
+      "clefQuelle": "src/modules/projekte/repository.js:358"
      },
      {
       "was": "état final",
@@ -9120,7 +9120,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:355"
+      "clefQuelle": "src/modules/projekte/repository.js:358"
      },
      "endzustand": "la lecture est rejouée dans la file de state:projekte après la collision : les deux projets sont présents, rien de perdu"
     }
@@ -9244,7 +9244,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même prix rejoué remplace la même entrée du catalogue (rien ne s'additionne) mais relogue à chaque appel ; un prix vide supprime le code",
-     "quelle": "src/modules/projekte/repository.js:591"
+     "quelle": "src/modules/projekte/repository.js:601"
     },
     {
      "porte": "projekteRepository.katalogSetzen",
@@ -9254,7 +9254,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "katalog_preis",
-     "quelle": "src/modules/projekte/repository.js:594"
+     "quelle": "src/modules/projekte/repository.js:604"
     },
     {
      "porte": "projekteRepository.katalogSetzen",
@@ -9418,7 +9418,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:kundenkataloge",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:614"
+      "clefQuelle": "src/modules/projekte/repository.js:624"
      },
      {
       "was": "état final",
@@ -9455,7 +9455,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:kundenkataloge",
-      "clefQuelle": "src/modules/projekte/repository.js:614"
+      "clefQuelle": "src/modules/projekte/repository.js:624"
      },
      "endzustand": "le catalogue est relu dans la file après la collision et le second prix y est ajouté : les codes 250 et 275 sont présents pour le Kunde"
     }
@@ -18808,7 +18808,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund angeben — die Löschung wird protokolliert",
-    "quelle": "src/modules/projekte/repository.js:428"
+    "quelle": "src/modules/projekte/repository.js:431"
    },
    "lesen": [
     {
@@ -18830,7 +18830,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund angeben — die Löschung wird protokolliert",
-     "quelle": "src/modules/projekte/repository.js:428"
+     "quelle": "src/modules/projekte/repository.js:431"
     }
    ],
    "deckt": [
@@ -18945,7 +18945,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la suppression rejouée trouve le projet absent : elle rend sans réécrire le magasin ni poser de seconde ligne de Verlauf (le premier appel a retiré projet et Nachträge)",
-     "quelle": "src/modules/projekte/repository.js:418"
+     "quelle": "src/modules/projekte/repository.js:421"
     },
     {
      "porte": "projekteRepository.loeschen",
@@ -18955,7 +18955,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "projekt_geloescht",
-     "quelle": "src/modules/projekte/repository.js:430"
+     "quelle": "src/modules/projekte/repository.js:433"
     },
     {
      "porte": "projekteRepository.loeschen",

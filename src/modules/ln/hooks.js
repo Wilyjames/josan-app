@@ -28,7 +28,7 @@ import {
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
-  tageImZeitraum, hakenTageZurueck,
+  hakenTageZurueck, hakenTageAkzeptanz,
 } from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { vorabUrteil } from "./vorabUrteil.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
@@ -343,7 +343,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Kasten dans cette période, pas seulement le jour de la clé.
       const zr = (r.rec && r.rec.zeitraum) || (e.rec && e.rec.zeitraum) || null;
       const bi = Number(String(e.key).split("|")[1]);
-      const tage = zr ? tageImZeitraum(week, bi, zr.von, zr.bis) : [];
+      const tage = zr ? hakenTageAkzeptanz(week, bi, e.gedecktVon || e.key, zr) : [];   // M10-B2 : + le jour de la clé (symétrique de hakenTageZurueck)
       if (tage.length) setHakenTage(bi, tage, []);
       else setHaken(e, "ln", true);
       sync(r.ln);
@@ -847,7 +847,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         toast && toast(String((err && err.message) || err), "err");
         return null;
       }
-      setHaken(e, "ln", true);
+      { const zr = (r.rec && r.rec.zeitraum) || (e.rec && e.rec.zeitraum) || null, bi = Number(String(e.key).split("|")[1]), tage = zr ? hakenTageAkzeptanz(week, bi, e.gedecktVon || e.key, zr) : []; if (tage.length) setHakenTage(bi, tage, []); else setHaken(e, "ln", true); }   // M10-B2 (04.12) : « erhalten » vaut acceptation (rec « whatsapp », Zeitraum gardé) → mêmes jours que akzeptieren (n°61)
       sync(r.ln);
       await notifySakra(e); await lnAbrechenbarMelden(e, { weekTag: week.tag, datum: e.dd ? dateLabel(e.dd) : "" });   // L3 v2 (3)
       verlaufQ.refetch();

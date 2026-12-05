@@ -22,7 +22,7 @@ export default function NachtragNachweis({ n, akteur, toast, darfSchreiben = fal
   if (!n) return null;
   const nw = nachtragNachweis(n);
   const oeffnen = () => {
-    setForm({ einsaetze: nw.einsaetze.join(", "), lnIds: nw.lnIds.join(", "), dateien: nw.dateien });
+    setForm({ einsaetze: nw.einsaetze.join(", "), lnIds: nw.lnIds.join(", "), dateien: nw.dateien, basis: { dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds } });   // M10-B3 : la photo d'ouverture part avec la sauvegarde
     setOffen(true);
   };
   const dateiWaehlen = async (ev) => {
@@ -39,7 +39,7 @@ export default function NachtragNachweis({ n, akteur, toast, darfSchreiben = fal
   const speichern = async () => {
     try {
       await projekteRepository.nachtragNachweisSetzen({ id: n.id, dateien: form.dateien || [],
-        einsaetze: liste(form.einsaetze), lnIds: liste(form.lnIds) }, akteur);
+        einsaetze: liste(form.einsaetze), lnIds: liste(form.lnIds), basis: form.basis || null }, akteur);
       setOffen(false);
       toast && toast(tt("Nachweis gespeichert ✓"));
     } catch (e) { toast && toast(e.message, "err"); }

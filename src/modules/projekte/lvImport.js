@@ -112,7 +112,8 @@ export function loseZusammenfuehren(alt = [], neu = [], { an = false } = {}) {  
     const importiert = (l.abrufe || []).map((x) => {
       const vorher = altImport.get(clean(x.ln));
       if (!vorher) return x;
-      return { ...x, rechnungNr: clean(x.rechnungNr) || clean(vorher.rechnungNr) || "", datum: x.datum || vorher.datum || null };
+      const hand = {}; for (const f of ["bezahltAm", "rechnungBrutto", "bemerkung"]) if ((x[f] == null || x[f] === "") && vorher[f] != null && vorher[f] !== "") hand[f] = vorher[f];   // M10-B3 (04.12) : les saisies du Tracker (lnFeldPatch) suivent leur LN
+      return { ...x, ...hand, rechnungNr: clean(x.rechnungNr) || clean(vorher.rechnungNr) || "", datum: x.datum || vorher.datum || null };
     });
     const handNT = an ? new Map((a.positionen || []).filter((q) => q && q.mengeNTManuell != null).map((q) => [clean(q.nr), q.mengeNTManuell])) : null; const positionen = handNT && handNT.size ? (l.positionen || []).map((q) => (handNT.has(clean(q.nr)) ? { ...q, mengeNTManuell: handNT.get(clean(q.nr)) } : q)) : l.positionen;   // T51 W6 (AN) : la Menge NT saisie dans l'app suit sa position ; budget, NT manuel €, couleur et libellé court restent par le « ...a »
     return { ...a, ...l, ...(an ? { positionen, bestellNr: clean(l.bestellNr) || a.bestellNr || "" } : {}), abrufe: [...eigene, ...importiert], rechnungsSchluessel: a.rechnungsSchluessel || [] };

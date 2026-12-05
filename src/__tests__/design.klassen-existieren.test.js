@@ -53,7 +53,10 @@ import { JOSAN_CSS } from "../modules/fuhrpark/josanStil.js";
 const LNP_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnZentralePremium.css"), "utf8");
 // 17.11 (M6.DIAG, ui:kaskade_leiste_kompakt) : la feuille du repli de la bannière Kaskade, importée par son composant (KaskadeListe.jsx `import "./kaskadeListe.css"`) comme les feuilles Team — absente de `css`, lue ici. Elle définit .off-kaskaden et .off-kaskaden-liste ; une classe qu'elle ne définit pas reste rouge.
 const KASKADE_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/components/kaskadeListe.css"), "utf8");
-const STYLE = css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// Décision 118 de M10 (05.12, D45 ; suite de B1 e10ca498d1) : la feuille du board « Unbestätigt », posée en <style> par
+// boardStilEinsetzen() au premier montage de UnbestaetigtBoard.jsx — absente de `css`, lue ici comme PW_STIL. Elle définit .ub-ic et .ub-nw.
+import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
+const STYLE = BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).

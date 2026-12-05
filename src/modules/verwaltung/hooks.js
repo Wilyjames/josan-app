@@ -32,7 +32,7 @@ export function useVerwaltung() {
   const fq = useQuery({ queryKey: ["verwaltung", "urlaubFreigaben"], queryFn: () => urlaubFreigabenLesen() });
   const fSicht = freigabenSicht({ data: fq.data, isError: fq.isError });
 
-  return useMemo(() => {
+  const vw = useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
     // r29b, 11.11.2026 — on relit AUSSI après un refus : « inzwischen geändert —
     // bitte neu öffnen » rouvrait sinon la même fiche périmée, sans fin.
@@ -153,4 +153,13 @@ export function useVerwaltung() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading, fq.data, fq.isError]);
+  // M10-B4 (04.12.2026) — UNE RELECTURE TOMBÉE SE DIT. Une relecture qui échoue garde q.data et q.isLoading :
+  // le memo ci-dessus ne se refait pas, et l'objet rendu gardait lesefehler: false / fehler: null alors que
+  // react-query est en erreur (et que lesefehlerMelden(true) a levé le drapeau global). L'état de lecture est
+  // donc reposé ici, sur ses propres dépendances ; tout le reste est l'objet d'avant, inchangé.
+  // Banc : b4-verwaltung-lesefehler-refetch-browser.
+  const lesefehler = q.isError === true, fehler = q.isError ? (q.error || null) : null;
+  return useMemo(() => (vw.lesefehler === lesefehler && vw.fehler === fehler ? vw
+    : { ...vw, lesefehler, fehler, ...(leseAn ? { leseOhneDaten: lesefehler && q.data === undefined } : {}) }),
+  [vw, lesefehler, fehler, leseAn, q.data]);
 }

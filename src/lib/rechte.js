@@ -219,11 +219,11 @@ function rtKanalAuf(supabase, geaendert) {
   try {
     KANAL = supabase.channel("rechte_rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
-      .subscribe();
+      .subscribe(rtStatus(geaendert));   // M10-B4 (04.12) : le refus du canal se dit (n°342) — fin de fichier
   } catch (e) { console.warn("[rechte] temps réel", e); }
 }
 function rtKanalZu(supabase) {   // AN seulement : à la déconnexion, plus de socket pour une page sans session
-  const k = KANAL; if (!k) return; KANAL = null;
+  const k = KANAL; if (!k) return; KANAL = null; kanalAbsichtlichSchliessen("rechte_rt");   // M10-B4 (04.12) : fermeture voulue, le CLOSED qui suit ne dit rien
   try { Promise.resolve(supabase.removeChannel(k)).catch(() => {}); } catch { /* déjà retiré */ }
 }
 
@@ -319,3 +319,32 @@ export async function jeKontoBeenden(supabase, { konto, recht }) {
   if (error) throw Object.assign(new Error(error.message || "Recht nicht beendet"), { code: error.code });
   return data;
 }
+
+// ============================================================
+//  M10-B4 · 04.12.2026 — LE CANAL « rechte_rt » DIT SON REFUS (transmis par B5,
+//  B/echtzeit-nav.md ligne 3 ; décision de la propriétaire relayée par M10).
+//  `.subscribe()` était appelé NU : un refus (CHANNEL_ERROR / TIMED_OUT) ne
+//  s'inscrivait ni au registre `kanalZustand` ni à la console — famille n°342,
+//  que les trois autres chemins temps réel lisent déjà. Le statut passe ici par
+//  `kanalStatusLeser("rechte_rt")` (lib/kanalstatus.js, sans import, sans effet
+//  hors registre et console). Aucun droit, aucune lecture ne change.
+//  Banc : src/lib/__tests__/b4-rechte-rt-kanalstatus.test.js.
+// ============================================================
+// Clé `rechte:rt_wieder_lesen_1204` (AUS, lib/rechteRtWiederLesen.js) : sous « an », le RETOUR du canal après un
+// trou (CHANNEL_ERROR / TIMED_OUT / CLOSED) relit la table par le chemin de l'événement temps réel (`geaendert` :
+// débounce puis lecture) — un droit changé pendant le trou arrive sans rechargement. Le premier abonnement n'est pas
+// un retour. Chaque canal garde son propre trou. AUS : le lecteur seul, aucune lecture de plus.
+// Banc : src/lib/__tests__/b4-rechte-rt-wieder-lesen.test.js ; fiche docs/schalter/rechte-rt-wieder-lesen-1204.md.
+function rtStatus(geaendert) {
+  const lesen = kanalStatusLeser("rechte_rt");
+  let loch = false;
+  return function rechteRtStatus(status, fehler) {
+    const z = lesen(status, fehler);
+    const st = String(status || "");
+    if (st === "SUBSCRIBED") { const zurueck = loch; loch = false; if (zurueck && rechteRtWiederLesenAn() && typeof geaendert === "function") geaendert(); }
+    else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT" || st === "CLOSED") loch = true;
+    return z;
+  };
+}
+import { rechteRtWiederLesenAn } from "./rechteRtWiederLesen.js";   // M10-B4 : clé (b), AUS
+import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";   // M10-B4 : import en bas — les lignes du haut sont citées par numéro

@@ -27,7 +27,7 @@
 //  déclare, il ne se devine pas.
 // ============================================================
 import { befehlDefinieren, OHNE } from "./befehle.js";
-import { clean } from "./format.js"; import { rechtOderStandard } from "./rechteSpeicher.js";   // K3-FIX-BEISEITE 29.10 : Nachtrag genehmigen/ablehnen = nachtrag.entscheiden (RLS)
+import { clean } from "./format.js"; import { darfSchreiben } from "./roles.js";   // M10-B3 (04.12, décision de la propriétaire) : trancher un Nachtrag = la ligne « Nachträge entscheiden » de la matrice, comme l'écran, l'étape « droits » et le serveur (trg_18)   // K3-FIX-BEISEITE 29.10 : Nachtrag genehmigen/ablehnen = nachtrag.entscheiden (RLS)
 import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js"; import { schalterAn } from "../data/backendFlag.js";   // FAUTE-A2-partiels-26 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { fahrgemeinschaftenRepository } from "../modules/fahrgemeinschaft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
@@ -244,7 +244,7 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     if ((status === "abgelehnt" || status === "storniert") && !String(notiz || "").trim())   // AUD-D14-005 (04.11.2026) : un storno porte son motif, comme un refus
       return status === "storniert" ? "Eine Stornierung braucht ihren Grund — er steht im Verlauf des Nachtrags" : "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
     const weg = nachtragUebergangFehler(nachtrag.status, status,
-      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]),
+      { istGf: darfSchreiben("nachtrag_entscheiden", drole),
         betrag: nachtrag.betrag != null ? nachtrag.betrag : 0, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
     if (weg) return weg;
     if (status === "abgerechnet" && nachtrag.status !== "abgerechnet" && !String(rechnungNr || "").trim())   // audit 10.11 (ln M4) : « abgerechnet » nomme sa facture
@@ -253,7 +253,7 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
   },
   schreiben: ({ nachtrag, status, akteur, notiz, drole, rechnungNr, mengenGenehmigt }) =>
     projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",
-      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]), rechnungNr: rechnungNr || "", ...(mengenGenehmigt ? { mengenGenehmigt } : {}) }),   // T51 W3
+      { istGf: darfSchreiben("nachtrag_entscheiden", drole), rechnungNr: rechnungNr || "", ...(mengenGenehmigt ? { mengenGenehmigt } : {}) }),   // T51 W3
   // §9.3 : « Erlös seulement si genehmigt » — l'impact le dit à voix haute.
   auswirkungen: ({ status, nachtrag, mengenGenehmigt }) => [
     { was: "erloes",

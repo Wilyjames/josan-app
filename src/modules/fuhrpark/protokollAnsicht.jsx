@@ -6,7 +6,7 @@
 //  l'importe, et ses bancs simulent les modules Kraftstoff en partie.
 //  LECTURE SEULE : gestes `role="button"` (traversent le garde lecture seule).
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useEffect, useRef, useState } from "react"; import { fz4Toast, fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { tt } from "../../i18n.js";
 import { getFile } from "../../lib/files.js";
 import { dialogA11y } from "../../lib/dialogFokus.js";
@@ -65,7 +65,7 @@ export function ProtokollAnsicht({ p, fahrzeug, onClose, toast }) {
       const [unterschrift, unterschriftFirma, skizze, ...fotos] = await Promise.all([lies(p.unterschriftId), lies(fo && fo.unterschriftUebergeberId), lies(fo && fo.skizzeId), ...b.fotos.map(lies)]);
       const name = fo && josanFormularAn() ? await josanPdfLaden(p, fahrzeug, { logo: LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) })   // HF 18.11 : le formulaire Josan, à l'identique du papier — DIAG 19.11 : seulement clé AN (fuhrpark:protokoll_josan_formular) ; AUS = l'ancien PDF
         : await protokollPdfLaden(p, fahrzeug, { unterschrift, fotos: fotos.filter(Boolean) });
-      toast && toast("✓ " + name);
+      toast && toast(fz4Toast("✓", name));
     } catch (e) { toast && toast(tt((e && e.message) || "PDF konnte nicht erstellt werden"), "err"); }
     finally { setLaedt(false); }
   };

@@ -35,10 +35,10 @@ export default function TrackerAntrag({ projekt: pP = null, lose: lP = null, los
   const [wahl, setWahl] = useState(losId || (lose[0] && lose[0].los.id) || "");
   const [eingaben, setEingaben] = useState({});
   const [nrKunde, setNrKunde] = useState("");
-  const [crid] = useState(() => "ntantrag-" + uid());          // un geste = un Nachtrag (double clic, file)
+  const [crid, setCrid] = useState(() => "ntantrag-" + uid());          // un geste = un Nachtrag (double clic, file)
   const [gespeichertId, setGespeichertId] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
-  const losWechseln = (id) => { setWahl(id); setEingaben({}); setGespeichertId(null); if (typeof onLos === "function") onLos(id); };   // D4 : changer de Los vide la saisie
+  const losWechseln = (id) => { setWahl(id); setEingaben({}); setGespeichertId(null); setCrid("ntantrag-" + uid()); /* M10-B3 : un Los = un geste — avant, le Los B reprenait l'identifiant du Los A (« Schon im Register », rien écrit) */ if (typeof onLos === "function") onLos(id); };   // D4 : changer de Los vide la saisie
 
   const eintrag = lose.find((x) => x.los.id === wahl) || lose[0] || null;
   const los = (eintrag && eintrag.los) || {};

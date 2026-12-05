@@ -118,7 +118,7 @@ export function geldeingangJeBaustelle({ data, fin = null, rechnreg, zuordnung =
     .map((r) => [clean(r.nr), r]));
   const zeilen = new Map();
   const zeile = (name) => {
-    if (!zeilen.has(name)) zeilen.set(name, { baustelle: name, ct: 0, nrs: new Set(), schichten: 0, schichtenMitNr: 0 });
+    if (!zeilen.has(name)) zeilen.set(name, { baustelle: name, eur: 0, nrs: new Set(), schichten: 0, schichtenMitNr: 0 });
     return zeilen.get(name);
   };
   const weitere = karte[Symbol.for("josan.erloes.weitereNr")] || {};
@@ -129,12 +129,12 @@ export function geldeingangJeBaustelle({ data, fin = null, rechnreg, zuordnung =
   });
   geld.valid.filter((e) => e.weekTag === week.tag).forEach((e) => {
     const z = zeile(clean(e.baustelle) || "—");
-    z.ct += ct(geld.erloes[e.id]);
+    z.eur += Number(geld.erloes[e.id]) || 0;   // M10-B2 (04.12) : on somme, puis UN arrondi par ligne (arrondir chaque Einsatz donnait 99,99 pour 100,00)
     Object.keys(geld.erloesQuellen[e.id] || {}).forEach((nr) => { if (nr !== "manuell") z.nrs.add(nr); });
   });
   const out = [...zeilen.values()].map((z) => ({
     baustelle: z.baustelle,
-    geldeingang: z.ct / 100,
+    geldeingang: ct(z.eur) / 100,
     schichten: z.schichten,
     schichtenMitNr: z.schichtenMitNr,
     rechnungen: [...z.nrs].sort().map((nr) => {
