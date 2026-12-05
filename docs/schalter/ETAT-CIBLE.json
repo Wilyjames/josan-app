@@ -2765,6 +2765,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "fuhrpark:glocke_lot2_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-glocke-lot2-1205.md",
+   "migration": "20261205100100_fuhrpark_adac_miete_sortie.sql",
+   "bemerkung": "05.12 (M12, audit Glocke lot 2, décisions M3) : AUS (clé absente) = fuhrpark_adac_ticken, material_miete_ende_ticken, _fz_fs_soll, _fz_fs60_soll, material_bestand_ticken, fuhrpark_tuev60_ticken, fuhrpark_fs60_ticken, _fz_tuev_soll, _fz_tuev60_soll, fuehrerscheinWaechter et FuhrparkWaechter d'hier (résultats et textes à l'octet ; bancs M10/L6 d'origine). AN = D1 (100100) : sortie des cloches ADAC / Mietmaterial (retirées, jamais effacées) ; D3 (100200) : date du permis en JJ.MM.AAAA, serveur et navigateur ; D4 (100300) : Mindestbestand à dispo:material ; D5 (100400) : la cloche se rouvre quand la priorité monte ; D6 (100500) : la nuit (20–06 Berlin), sichtbar_ab = 06:00 ; D7 (100900) : ma: sans compte des paliers 60 → dispo:verwaltung ; D8 (100910) : TÜV sans Kennzeichen → « Fahrzeug », serveur et navigateur ; D10 (100920) : permis 60 sans maDokumente → l'ancienne fiche. Inverses : refusent 55000 sous la clé ; ordre 100920, 100910, 100900, 100500, 100400, 100300, 100200, 100100. RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "zwilling:admin_voll_1205",
    "prod": null,
    "staging": null,
