@@ -21,12 +21,6 @@
 //     « noch nicht lesbar ». Le catalogue est complet, la lecture ne l'est pas,
 //     et l'écran dit lequel des deux il montre.
 //
-//  M13 · 05.12.2026 · V9 (audit, décision M3 08:20Z) : la page du Josan-Assistent mesurait 29 531 px à 390
-//  (17 009 à 1280), dont 14 879 pour ce catalogue, ses 19 domaines tous dépliés. Le cadre borné est exclu
-//  (Inhaber 03.11 : « la page doit défiler directement », scrollFein.js l.86-95). Chaque domaine est donc
-//  un <details> fermé, titre + nombre de phrases ; une recherche les ouvre tous. Aucune phrase ne quitte
-//  le DOM : le catalogue reste complet, et les droits restent dits phrase par phrase.
-//
 //  SANS `onFrage`, AUCUN BOUTON. L'hôte décide si une phrase est cliquable ;
 //  tant qu'il ne donne pas la porte, le catalogue est une LISTE et le dit par
 //  sa forme, jamais un bouton qui ne ferait rien.
@@ -35,7 +29,6 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { SMART_DOMAENEN, ART, STAND, MA_PROFIL, katalogFuer } from "../../../lib/smart/katalog.js";
-import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 
 /** Le nom lisible d'un profil. Le Mitarbeiter n'est pas dans `DROLE_LABEL`
  *  (il n'est pas un profil de bureau) : il a son mot à lui. */
@@ -107,8 +100,8 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
       )}
 
       {gruppen.map((g) => (
-        <details className="kat-gruppe" key={g.id} data-anker={`katalog-domaene-${g.id}`} open={suche.trim() !== ""}>
-          <summary><h3 className="kat-gruppe-titel">{tt(g.titel)}</h3><span className="kat-gruppe-n">{g.saetze.length}</span><LinienIcon name="chevron" size={16} /></summary>
+        <section className="kat-gruppe" key={g.id} data-anker={`katalog-domaene-${g.id}`}>
+          <h3 className="kat-gruppe-titel">{tt(g.titel)}</h3>
           <ul className="kat-liste">
             {g.saetze.map((e) => {
               const klickbar = e.darf && typeof onFrage === "function";
@@ -140,7 +133,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
               );
             })}
           </ul>
-        </details>
+        </section>
       ))}
     </section>
   );
