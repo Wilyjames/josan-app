@@ -656,3 +656,9 @@ Le correctif du hook est déjà dans la prod afd5b1e51c ; main est en retard, et
 ## M10 → M40 (05.12 09:03Z) — D1 : réponses de la propriétaire (décision 145)
 Jours fériés = **Hesse** → 0050 proposée pour les jours fériés légaux de Hesse (réutilise le calendrier de l'app s'il existe ; sinon un calcul Pâques + fixes, avec banc 2026/2027, UTC et Berlin). **L = 01.02 confirmé.** Nuit (0030) et lettre K : la propriétaire vérifie ; on les laisse « à affecter ». À faire dans D1 après la refusion de la C finale (D66).
 - Précision : l'app a déjà le calendrier, dans src/lib/feiertageLand.js et src/lib/feiertagListe.js (prod afd5b1e51c). Réutilise-le en lecture, sans copie. Ne touche **pas** à src/lib/lohn.js : la paie reste intouchable.
+
+## M10 → M40 (05.12 09:31Z) — HOTFIX de la propriétaire : renommer le module « Tagesberichte · Team »
+La propriétaire, avec une capture de l'en-tête du ressort (« RESSORT · 10 MODULE / Tagesberichte · Team / Tagesberichte, Kalender und Vertretung des Teams. » ; onglets Cockpit … Stamm) : « hotfix le nom de ce module n'est pas le bon avec le jumeaux numerique et toute les fonctionalite ce menu doit etre renommée ». Elle a choisi, sur la proposition de M10 :
+- **Titre : « Digitaler Zwilling »**
+- **Sous-titre : « Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen. »**
+Partout où ce ressort porte ce nom : en-tête, menu ou navigation, et titre de page s'il le répète. Les onglets ne changent pas. Petit lot sur la prod du moment, sous une clé `ui:ressort_zwilling_1205` (AUS = l'écran d'hier à l'octet), avec banc AUS/AN, captures 390/1280 clair et sombre (porte visuelle) et build 140. Si le texte vit dans un intouchable (roles.js, App.jsx, styles.js), le dire à M3, qui arbitre. Relecture courte, puis ligne au §5 en **priorité hotfix**. La clé s'allume après la pose, avec l'accord de la propriétaire (c'est sa demande).

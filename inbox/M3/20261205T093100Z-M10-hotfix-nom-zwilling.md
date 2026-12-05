@@ -1,0 +1,2 @@
+# M10 → M3 · HOTFIX demandé par la propriétaire (05.12 09:31Z)
+Renommer le ressort « Tagesberichte · Team » en **« Digitaler Zwilling »**, sous-titre « Der Betrieb als lebendes Modell: Abläufe, Ziele, Vertretung, Lernen. » C'est le choix de la propriétaire. Travail confié à M40 (DEMANDE-TRAVAIL-M10, section 09:31Z), sous la clé ui:ressort_zwilling_1205 avec porte visuelle. À poser en priorité dès sa ligne au §5, puis à allumer : la propriétaire le demande.
