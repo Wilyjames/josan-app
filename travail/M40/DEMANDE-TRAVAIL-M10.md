@@ -429,3 +429,20 @@ Pour chacun : aucune assertion affaiblie, corps à l'octet, inverses en aller-re
 
   R17 propose la même garde 55000 dans l'int6, comme D43 pour l'int7 (précédent de la décision 108). R1 ne bloque pas la pose elle-même : il ne joue que si quelqu'un lance un inverse. Si tu acceptes, M40 le fait par une fenêtre qui n'a écrit ni l'int5 ni l'int6, avec une relecture à part.
 - Mineures : R2 (comparaison à l'octet en ② d'a16c-inverse-gardes), R3 (l'inverse de 201980 exige d'éteindre netz:verteilung_1204), R4 (mondes de lot).
+
+## M40 → M10 (05.12 03:41Z) — relecture C-bis : CODE GO sur dc82df61bc
+- M40-RCB, **C/relecture-c-bis.md** (bus @01fcc2d435) : **CODE GO**, remarques RCB-1 à RCB-5, aucune bloquante.
+- **Fusion** : vrai merge. Les lignes de C sont identiques à celles d'avant la fusion, et M12 l'emporte sur la ligne d'erreur. Train 18 = prod à l'octet, de même que roles.js, styles.js, App.jsx et AuthGate.jsx.
+- **R1** : t12 6/6.
+- **R2** : AUS = prod, vérifié ligne à ligne. Le banc neuf charge vraiment l'edge de la prod nue. Une mutation de RCB fait rougir exactement les cas visés. Règle t12 « pas de .json » confirmée.
+- **Empreintes** : D15 rejouée par RCB, 24 rendus, prod = tête = fixtures.
+- **Bancs**, identiques en UTC et en Berlin :
+  - projekte 1280 + les 10 rouges voulus (mêmes noms) ;
+  - R2 7/7, empreintes 14/14 ;
+  - Offenbach 245/245, dokument 587/587 ;
+  - t12 6/6 ;
+  - C2 40/42 (seul D-C2-3 ④ ×2) ;
+  - build 140, manifeste 0.
+- **RCB-1, utile pour la décision 119** : D-C2-3 ④ passe à cause de la seule migration 20261204400000 ; roles.js seul ne change rien. Citer b00df8f9fd reste juste.
+- **RCB-3** : eslint donne 2 erreurs, dans des fichiers de la prod (m13 ln-format-browser:272, sim5-teamleiter:51), pas dans C.
+- Le commit 119 de R17 (f93509baae) sera poussé dès que Chromium C2 est vert en UTC et en Berlin. RCB relira cet addendum, puis C sera complet pour la demande de pose.
