@@ -1,3 +1,238 @@
+diff --git a/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.html b/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.html
+new file mode 100644
+index 0000000000..5dfabfe9ff
+--- /dev/null
++++ b/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.html
+@@ -0,0 +1,4 @@
++<!doctype html>
++<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mein digitaler Zwilling MA Bank</title>
++<link rel="stylesheet" href="/fonts/inter.css"><style>:root{--jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}html,body{margin:0;font-family:var(--jf)}</style></head>
++<body><div id="root"></div><script type="module" src="./heute.jsx"></script></body></html>
+diff --git a/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.jsx b/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.jsx
+new file mode 100644
+index 0000000000..ce10f7ef87
+--- /dev/null
++++ b/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.jsx
+@@ -0,0 +1,72 @@
++// ============================================================
++//  K2 (05.12.2026) — SCÈNE DU BANC NAVIGATEUR « Mein digitaler Zwilling » dans l'app Mitarbeiter.
++//  Le VRAI Heute (ma-design/MaHeute.jsx, seed de DEV vorschau/heuteSeed.js) dans l'emboîtement de l'app
++//  (.app-bg > .maapp > .macontent), sous la VRAIE feuille de la maison (`css` de src/styles.js, palette MA comprise).
++//  La carte lit la réponse que tagesbericht_mein_zwilling_lesen rend (DONNÉES INVENTÉES, aucun réseau) :
++//   ?p=leer   — un Mitarbeiter réel (aucune fonction : la Zuordnung est réservée aux comptes Büro) ;
++//   ?p=voll   — monde HYPOTHÉTIQUE (une affectation existerait quand même) : les 4 lignes ;
++//   ?p=fehler — lecture refusée.  ?aus=1 : la clé AUS (Heute d'hier).  ?m=vor|frei : moment du seed.  ?dark=1.
++//   ?blatt=schritte|auftraege|signale|vertretung : ouvre la feuille de cette partie.
++//  Les gestes vont dans window.__aufrufe.
++// ============================================================
++import { createRoot } from "react-dom/client";
++import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
++import { css } from "../../../styles.js";
++import { setDemo } from "../../../lib/storage.js";
++import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
++import MaHeute from "../../../modules/ma-design/MaHeute.jsx";
++import { heuteSeed } from "../../../modules/ma-design/vorschau/heuteSeed.js";
++import { _bancToreSetzen } from "../../../modules/maHeute/components/MeinZwillingMa.jsx";
++
++const q = new URLSearchParams(location.search);
++setDemo(true);
++if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
++const st = document.createElement("style");
++st.textContent = css;
++document.head.appendChild(st);
++schalterLeserSetzen(() => (q.get("aus") === "1" ? { "tagesbericht:modul": "an" } : { "tagesbericht:modul": "an", "zwilling:mein_zwilling_1205": "an" }));
++
++const H = "2026-11-09";
++const DATEN = {
++  leer: { heute: H, funktionen: [], schritte: [], schritte_gelesen: true, auftraege: [], signale: [], vertretung: { ich_vertrete: [], mich_vertreten: [] } },
++  voll: {
++    heute: H,
++    funktionen: [{ funktion_id: "lager", name: "Lager & Material", als: "haupt" }, { funktion_id: "fp", name: "Fuhrpark", als: "vertretung" }],
++    schritte: [
++      { kette_id: "funktion_folge:lager_check:a1", aufgabe_id: "kette:funktion_folge:lager_check:a1:folge_1", ablauf_id: "lager_check", name: "Wochenstart Lager",
++        nr: 1, anzahl: 3, titel: "Warnleuchten und Batterien zählen", funktion_id: "lager", funktion: "Lager & Material", frist: "2026-11-10",
++        naechster: { nr: 2, funktion_id: "fp", name: "Fuhrpark" } },
++      { kette_id: "funktion_folge:fahrt:b1", aufgabe_id: "kette:funktion_folge:fahrt:b1:folge_2", ablauf_id: "fahrt", name: "Fahrzeugrückgabe",
++        nr: 2, anzahl: 2, titel: "Fahrtenbuch abschließen", funktion_id: "fp", funktion: "Fuhrpark", frist: "2026-11-11", naechster: null },
++    ],
++    schritte_gelesen: true,
++    auftraege: [
++      { id: "tba-cccccccc-0001", titel: "Kabeltrommeln aus dem Depot holen", funktion: "Lager & Material", als: "haupt", frist: "2026-11-10T10:00:00Z", empfang: null },
++      { id: "tba-dddddddd-0002", titel: "Reifendruck am Transporter prüfen", funktion: "Fuhrpark", als: "vertretung", frist: null, empfang: { art: "uebernommen", von_mir: true } },
++    ],
++    signale: [{ typ: "bestand_niedrig", funktion_id: "lager", funktion: "Lager & Material" }],
++    vertretung: { ich_vertrete: [{ funktion_id: "fp", funktion: "Fuhrpark", datum: H, rang: 1, titular: "Testa Fuhrpark" }, { funktion_id: "fp", funktion: "Fuhrpark", datum: "2026-11-10", rang: 1, titular: "Testa Fuhrpark" }],
++      mich_vertreten: [{ funktion_id: "lager", funktion: "Lager & Material", rang: 1, name: "Probe Lager", heute: false }] },
++  },
++  fehler: { fehler: "Keine Berechtigung", code: "42501" },
++};
++const p = q.get("p") || "leer";
++window.__aufrufe = [];
++_bancToreSetzen({
++  lesen: async () => { window.__aufrufe.push({ lesen: p }); return DATEN[p]; },
++  gesten: { weitergeben: async (a) => { window.__aufrufe.push({ weitergeben: a.aufgabeId, mit: a.mitWeitergabe }); return { refus: { text: "Keine Berechtigung — der Tagesbericht gehört zu einem Büro-Konto." } }; } },
++  uebernehmen: async (a) => { window.__aufrufe.push({ uebernehmen: a.id }); return { fehler: "Keine Berechtigung — der Tagesbericht gehört zu einem Büro-Konto.", code: "42501" }; },
++});
++
++const seed = heuteSeed(q.get("m") || "vor");
++const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
++qc.setQueryData(["sonstige_antraege", "uebersicht"], { checkins: seed.checkins || [] }); qc.setQueryData(["sonstige_antraege", "papierkorb"], []); qc.setQueryData(["fahrgemeinschaft", "bestaetigt"], []);
++createRoot(document.getElementById("root")).render(
++  <QueryClientProvider client={qc}>
++    <div className="app-bg"><div className="maapp"><div className="macontent" data-ma-tab="heute"><div>
++      <MaHeute {...seed.props} />
++    </div></div></div></div>
++  </QueryClientProvider>);
++if (q.get("blatt")) {
++  const t = setInterval(() => { const b = document.querySelector(`[data-anker="mein-zwilling-ma.${q.get("blatt")}"]`); if (b) { clearInterval(t); b.click(); } }, 50);
++}
+diff --git a/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma-browser.test.js b/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma-browser.test.js
+new file mode 100644
+index 0000000000..11d3a0d5eb
+--- /dev/null
++++ b/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma-browser.test.js
+@@ -0,0 +1,141 @@
++// ============================================================
++//  K2 (05.12.2026) — « MEIN DIGITALER ZWILLING » DANS L'APP MITARBEITER, MESURÉ dans Chromium (scène browser/heute.jsx :
++//  le vrai Heute, la vraie feuille de l'app, données inventées, aucun réseau).
++//   ① profils × 390/1280 × clair/sombre — Mitarbeiter réel (état vide), monde hypothétique (4 lignes), lecture refusée :
++//      aucun débord horizontal ; au plus 2 graisses dans la carte ; rien de collé au bord ; aucun ModulKopf ;
++//      contraste du texte ≥ 4.5 (AA) ;
++//   ② AUS : aucune trace de la carte, aucune lecture, aucune feuille de style propre posée ;
++//   ③ chaque feuille (Sheet de Heute) : sans débord, ≤ 2 graisses par ligne ; les gestes appellent les portes
++//      d'aujourd'hui avec la ligne, et le REFUS du serveur s'affiche tel quel ; puis l'écran relit.
++//  K2_CAPTURES=<dossier> : les captures de la porte visuelle (deviceScaleFactor 2).
++// ============================================================
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import { createServer } from "vite";
++import { chromium } from "playwright";
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++
++const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
++const SEITE = "/src/__tests__/k2-mein-zwilling-ma-1205/browser/heute.html";
++const CAPTURES = process.env.K2_CAPTURES || "";
++const J = (x) => JSON.stringify(x);
++let server, browser, basis;
++
++beforeAll(async () => {
++  server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
++    server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
++  await server.listen();
++  basis = "http://127.0.0.1:" + server.httpServer.address().port;
++  browser = await chromium.launch();
++}, 120000);
++afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
++
++async function seite(query, breite, warten = "[data-anker='mein-zwilling-ma']") {
++  const page = await browser.newPage({ viewport: { width: breite, height: 900 }, ...(CAPTURES ? { deviceScaleFactor: 2 } : {}) });
++  await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
++  await page.goto(basis + SEITE + "?" + query);
++  await page.waitForSelector("[data-anker='ma-heute']", { timeout: 90000 });
++  if (warten) await page.waitForSelector(warten, { timeout: 30000 });
++  await page.waitForTimeout(600);
++  return page;
++}
++const messen = (page, wurzel) => page.evaluate((sel) => {
++  const lum = (c) => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b] = m.slice(0, 3).map((x) => { const v = +x / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
++  const grund = (el) => { let e = el; while (e) { const b = getComputedStyle(e).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; e = e.parentElement; } return "rgb(255, 255, 255)"; };
++  const kontrast = (el) => { const a = lum(getComputedStyle(el).color), b = lum(grund(el)); if (a == null || b == null) return 21; const [h, d] = a > b ? [a, b] : [b, a]; return (h + 0.05) / (d + 0.05); };
++  const k = document.querySelector(sel);
++  if (!k) return null;
++  const texte = [...k.querySelectorAll("*")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length);
++  const kb = k.getBoundingClientRect();
++  // la boîte du TEXTE (pas celle de l'élément, dont la marge intérieure fait justement l'écart au bord)
++  const textBox = (e) => { const rg = document.createRange(); const rs = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim())
++    .flatMap((n) => { rg.selectNodeContents(n); return [...rg.getClientRects()]; });
++    return rs.length ? { left: Math.min(...rs.map((r) => r.left)), right: Math.max(...rs.map((r) => r.right)) } : e.getBoundingClientRect(); };
++  const zeilen = [...k.querySelectorAll(".mx-task, .mx-row")];
++  return {
++    graisses: new Set(texte.map((e) => getComputedStyle(e).fontWeight)).size,
++    graissesZeile: Math.max(0, ...zeilen.map((z) => new Set([...z.querySelectorAll("*")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).map((e) => getComputedStyle(e).fontWeight)).size)),
++    rand: Math.min(99, ...texte.map((e) => { const r = textBox(e); return Math.min(r.left - kb.left, kb.right - r.right); })),
++    ueber: texte.filter((e) => { const r = e.getBoundingClientRect(); return r.right > kb.right + 0.5 || r.left < kb.left - 0.5; }).length,
++    kontrastMin: Math.min(21, ...texte.map(kontrast)),
++    // pour le message d'échec : l'élément le plus près du bord, le plus faible contraste, les graisses vues
++    wo: (() => { const n = (e) => `${e.tagName.toLowerCase()}.${[...e.classList].join(".")}「${e.textContent.trim().slice(0, 24)}」`;
++      const r = texte.map((e) => { const b = textBox(e); return [Math.min(b.left - kb.left, kb.right - b.right), n(e)]; }).sort((a, b) => a[0] - b[0])[0];
++      const c = texte.map((e) => [kontrast(e), n(e), getComputedStyle(e).color, grund(e)]).sort((a, b) => a[0] - b[0])[0];
++      return { rand: r, kontrast: c, graisses: [...new Set(texte.map((e) => getComputedStyle(e).fontWeight + " " + n(e).slice(0, 40)))].slice(0, 12) }; })(),
++    zeilen: [...k.querySelectorAll("[data-anker^='mein-zwilling-ma.'][aria-haspopup]")].map((e) => e.getAttribute("data-anker")),
++    leer: !!k.querySelector("[data-anker='mein-zwilling-ma.leer']"),
++    fehler: !!k.querySelector("[data-anker='mein-zwilling-ma.fehler']"),
++    held: !!document.querySelector(".modul-kopf, .modul-kopf-held"),
++    scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth,
++  };
++}, wurzel);
++
++const PROFILE = [["leer", "vor"], ["voll", "vor"], ["voll", "frei"], ["fehler", "vor"]];
++describe("Mein digitaler Zwilling · app Mitarbeiter · porte visuelle", () => {
++  for (const [p, m] of PROFILE) for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
++    it(`① ${p} · ${m} · ${breite} · ${dunkel ? "sombre" : "clair"}`, async () => {
++      const page = await seite(`p=${p}&m=${m}${dunkel ? "&dark=1" : ""}`, breite);
++      const x = await messen(page, "[data-anker='mein-zwilling-ma']");
++      if (CAPTURES) {
++        await page.locator("[data-anker='mein-zwilling-ma']").scrollIntoViewIfNeeded();
++        await page.screenshot({ path: `${CAPTURES}/heute-${p}-${m}-${breite}-${dunkel ? "dunkel" : "hell"}.png`, fullPage: true });
++        await page.locator("[data-anker='mein-zwilling-ma']").screenshot({ path: `${CAPTURES}/karte-${p}-${m}-${breite}-${dunkel ? "dunkel" : "hell"}.png` });
++      }
++      await page.close();
++      expect(x.scroll).toBeLessThanOrEqual(0);
++      expect(x.held).toBe(false);
++      expect(x.ueber).toBe(0);
++      expect(x.rand, J(x.wo.rand)).toBeGreaterThanOrEqual(8);
++      expect(x.graisses, J(x.wo.graisses)).toBeLessThanOrEqual(2);
++      expect(x.kontrastMin, J(x.wo.kontrast)).toBeGreaterThanOrEqual(4.5);
++      if (p === "leer") { expect(x.leer).toBe(true); expect(x.zeilen).toEqual([]); }
++      else if (p === "fehler") { expect(x.fehler).toBe(true); expect(x.zeilen).toEqual([]); }
++      else expect(x.zeilen).toEqual(["mein-zwilling-ma.schritte", "mein-zwilling-ma.auftraege", "mein-zwilling-ma.signale", "mein-zwilling-ma.vertretung"]);
++    }, 180000);
++  }
++
++  for (const breite of [390, 1280]) {
++    it(`② AUS · ${breite} : aucune trace, aucune lecture, aucune feuille propre`, async () => {
++      const page = await seite("p=voll&aus=1", breite, null);
++      await page.waitForTimeout(800);
++      const r = await page.evaluate(() => ({ karte: !!document.querySelector("[data-anker^='mein-zwilling']"), stil: !!document.getElementById("ma-mein-zwilling-stil"),
++        text: document.body.innerText.includes("Mein digitaler Zwilling"), aufrufe: window.__aufrufe.length }));
++      if (CAPTURES) await page.screenshot({ path: `${CAPTURES}/heute-aus-vor-${breite}-hell.png`, fullPage: true });
++      await page.close();
++      expect(r).toEqual({ karte: false, stil: false, text: false, aufrufe: 0 });
++    }, 180000);
++  }
++
++  for (const blatt of ["schritte", "auftraege", "signale", "vertretung"]) for (const breite of [390, 1280]) for (const dunkel of [false, true]) {
++    it(`③ feuille ${blatt} · ${breite} · ${dunkel ? "sombre" : "clair"}`, async () => {
++      const page = await seite(`p=voll&blatt=${blatt}${dunkel ? "&dark=1" : ""}`, breite, `[data-anker='mein-zwilling-ma.blatt.${blatt}']`);
++      const x = await messen(page, ".mx-sheet");
++      if (CAPTURES) await page.screenshot({ path: `${CAPTURES}/blatt-${blatt}-${breite}-${dunkel ? "dunkel" : "hell"}.png` });
++      await page.close();
++      expect(x.scroll).toBeLessThanOrEqual(0);
++      expect(x.ueber).toBe(0);
++      expect(x.graissesZeile).toBeLessThanOrEqual(2);
++      expect(x.kontrastMin, J(x.wo.kontrast)).toBeGreaterThanOrEqual(4.5);
++    }, 180000);
++  }
++
++  it("③ gestes : les portes d'aujourd'hui avec la ligne ; le refus du serveur s'affiche ; puis une relecture", async () => {
++    const page = await seite("p=voll&blatt=schritte", 1280, "[data-anker='mein-zwilling-ma.blatt.schritte']");
++    await page.click("[data-aufgabe='kette:funktion_folge:lager_check:a1:folge_1'] [data-geste='weitergeben']");
++    await page.waitForSelector("[data-anker='mein-zwilling-ma.meldung'][role='alert']");
++    const t1 = await page.textContent("[data-anker='mein-zwilling-ma.meldung']");
++    await page.click("[data-anker='heute.panel.schliessen']");
++    await page.click("[data-anker='mein-zwilling-ma.auftraege']");
++    await page.click("[data-auftrag='tba-cccccccc-0001'] [data-geste='uebernehmen']");
++    await page.waitForFunction(() => window.__aufrufe.filter((x) => x.lesen).length >= 3);
++    const a = await page.evaluate(() => window.__aufrufe);
++    await page.close();
++    expect(t1).toContain("Büro-Konto");
++    expect(a.filter((x) => !x.lesen)).toEqual([
++      { weitergeben: "kette:funktion_folge:lager_check:a1:folge_1", mit: true },
++      { uebernehmen: "tba-cccccccc-0001" },
++    ]);
++    expect(a.filter((x) => x.lesen).length).toBe(3);   // l'ouverture, puis une relecture après chaque geste
++  }, 180000);
++});
 diff --git a/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx b/src/__tests__/k2-mein-zwilling-ma-1205/mein-zwilling-ma.test.jsx
 new file mode 100644
 index 0000000000..caaa21c5c2
@@ -404,10 +639,10 @@ index 39a4281b90..1b4c4c3f68 100644
 +import MeinZwillingPlatz from "../maHeute/components/MeinZwillingPlatz.jsx";
 diff --git a/src/modules/maHeute/components/MeinZwillingMa.jsx b/src/modules/maHeute/components/MeinZwillingMa.jsx
 new file mode 100644
-index 0000000000..1747298d5b
+index 0000000000..aca844bf51
 --- /dev/null
 +++ b/src/modules/maHeute/components/MeinZwillingMa.jsx
-@@ -0,0 +1,240 @@
+@@ -0,0 +1,254 @@
 +// ============================================================
 +//  05.12.2026 · K2 — « MEIN DIGITALER ZWILLING », la carte de l'app Mitarbeiter (clé zwilling:mein_zwilling_1205).
 +//  Montée par MeinZwillingPlatz (Heute) seulement sous AN et hors vue empruntée.
@@ -428,7 +663,7 @@ index 0000000000..1747298d5b
 +import { ERLEDIGT_LABEL, weitergebenText } from "../../tagesbericht/ablauf.js";
 +import { tagesberichtRepository, istFehler } from "../../tagesbericht/repository.js";
 +import { VORRAT_STANDARD } from "../../tagesbericht/vorrat.js";
-+import { MZ_TITEL, MZ_SATZ, MZ_LEER, MZ_NICHT_GELESEN } from "../../tagesbericht/components/MeinZwilling.jsx";
++import { MZ_TITEL, MZ_LEER, MZ_NICHT_GELESEN } from "../../tagesbericht/components/MeinZwilling.jsx";
 +import { IC } from "../../ma-design/icons.jsx";
 +
 +const Ic = ({ n }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -449,7 +684,12 @@ index 0000000000..1747298d5b
 +// La feuille PROPRE de cette carte : posée seulement quand elle est montée (AN), jamais sous AUS.
 +export const MZMA_CSS = `
 +.maapp .mzma-funk{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 16px 6px}
-+.maapp .mzma-funk .mx-pill{max-width:100%;overflow-wrap:anywhere}
++.maapp .mzma-funk .mx-pill{max-width:100%;overflow-wrap:anywhere;font-weight:inherit;color:var(--tinte)}   /* l'or de la puce sur son fond pâle : 4,0 — l'encre : AA */
++/* Au plus 2 graisses dans la carte (cahier DESIGN-PROJEKTE-LN-1204 §1) : le titre de la carte garde la sienne, tout le
++   reste est en graisse de texte ; la hiérarchie des lignes passe par la taille et l'encre. */
++.maapp .mzma .mx-task .mx-tx b,.maapp .mzma-sheet .mx-row .mx-tx b{font-weight:inherit;color:var(--tinte)}
++.maapp .mzma .mx-due,.maapp .mzma-sheet .mx-due{font-weight:inherit;font-variant-numeric:tabular-nums}
++.maapp .mzma-sheet .mx-mini{font-weight:inherit}
 +.maapp .mzma-funk .mzma-vertr{background:var(--st-warn-fl);color:var(--tinte)}
 +.maapp .mzma .mx-lead{padding:0 16px 14px;margin:0}
 +.maapp .mzma-sheet .mx-row{flex-wrap:wrap}
@@ -457,8 +697,7 @@ index 0000000000..1747298d5b
 +.maapp .mzma-sheet .mx-row .mx-tx small{white-space:normal}
 +.maapp .mzma-akt{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;max-width:100%}
 +.maapp .mzma-akt .mx-mini{white-space:normal;height:auto;min-height:32px;text-align:left}
-+.maapp .mzma-akt .mx-mini.gold{background:var(--akzent);color:var(--akzent-tx,var(--tinte));box-shadow:none}
-+.maapp .mzma-unter{padding:12px 16px 2px;margin:0;font-size:var(--mx-fs-11-5);font-weight:var(--mx-fw-stark);letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
++.maapp .mzma-unter{padding:12px 16px 2px;margin:0;font-size:var(--mx-fs-11-5);font-weight:inherit;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
 +.maapp .mzma-meldung{padding:0 16px 10px;margin:0;font-size:var(--mx-fs-sm)}
 +.maapp .mzma-meldung.u{color:var(--st-gefahr)}
 +`;
@@ -503,8 +742,17 @@ index 0000000000..1747298d5b
 +  return { zahl: null, sub: heute ? "Heute in Vertretung." : iv.length ? `${iv.length} ${iv.length === 1 ? "Vertretungstag" : "Vertretungstage"} in 14 Tagen` : mv.length ? `${mv.length} ${mv.length === 1 ? "Vertretung eingetragen" : "Vertretungen eingetragen"}` : "Keine Vertretung eingetragen." };
 +}
 +
++// Les portes des bancs (scène navigateur seulement) : null en prod — les vraies portes d'aujourd'hui.
++let bancTore = null;
++export function _bancToreSetzen(t) { bancTore = t || null; }
++
 +/** @param {{ lesen?: Function, gesten?: object, uebernehmen?: Function, ich?: object, heute?: string, start?: object, offen?: string|null, toast?: Function, Sheet?: Function }} props */
-+export default function MeinZwillingMa({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null, offen: offenStart = null, toast = null, Sheet = null } = {}) {
++export default function MeinZwillingMa(props = {}) {
++  const b = bancTore || {};
++  return <MeinZwillingMaKarte {...props} lesen={props.lesen || b.lesen || null} gesten={props.gesten || b.gesten || ablaufGesten} uebernehmen={props.uebernehmen || b.uebernehmen || null} />;
++}
++
++function MeinZwillingMaKarte({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null, offen: offenStart = null, toast = null, Sheet = null } = {}) {
 +  const heute = heuteProp || heuteIso();
 +  const [ich] = useState(() => ichProp || ichVon());
 +  const [daten, setDaten] = useState(start);
@@ -621,11 +869,12 @@ index 0000000000..1747298d5b
 +    </>);
 +  };
 +
++  const offenZahl = (daten.schritte_gelesen === false ? 0 : schritte.length) + auftraege.filter((a) => !(a && a.empfang && a.empfang.art)).length;
 +  const teil = offen ? TEILE.find((t) => t[0] === offen) : null;
 +  const meldungEl = meldung ? <p className={"mzma-meldung" + (meldung.fehler ? " u" : "")} role={meldung.fehler ? "alert" : "status"} data-anker="mein-zwilling-ma.meldung">{meldung.text}</p> : null;
 +  return (
 +    <section className="mx-card mzma" data-anker="mein-zwilling-ma">
-+      {kopf(tt(MZ_SATZ))}
++      {kopf(offenZahl ? `${offenZahl} ${tt("offen")}` : tt("nichts offen"))}
 +      <ul className="mzma-funk" aria-label={tt("Meine Funktionen heute")} data-anker="mein-zwilling-ma.funktionen">
 +        {funktionen.map((f) => (
 +          <li key={f.funktion_id} className={"mx-pill" + (f.als === "vertretung" ? " mzma-vertr" : "")} data-funktion={f.funktion_id}>
