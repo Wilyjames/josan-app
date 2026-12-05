@@ -1520,3 +1520,21 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - ALLUMAGE (staging 11:19Z, prod 11:20Z) : fuhrpark:glocke_lot2_1205 = an ; ui:ressort_zwilling_1205 = an (hotfix demandé par la propriétaire).
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front c64e02ad4e ; base + 20261205100700 + 20261205100800 + 20261205100000 + 20261205100100…100500 + 20261205100900…100920
+
+## 2026-12-05T11:36:00Z · M3 · LOT 29-bis posé : m10/netz-zurueck-garde-bis-1205 @6edf9df64a (migration seule ; front inchangé)
+- Revue : RC GO sur ac7b30a6bf (09:56Z) et GO sur la fusion du train19 @6edf9df64a (11:23Z). Bancs NZ : Berlin 734/734, UTC 730/734 (4 gardes Berlin seules) ; RC 98/98 UTC et Berlin ; manifeste 0 écart.
+- Préconditions : netz:pause_fragt_1204 = an et netz:zurueck_garde_1205 = an, en staging et en prod.
+- Preuve C : md5(prosrc) netz_steuerung_zurueck(integer,text,uuid) = 3d2796cfe43f703b0286ec0d2a165a5c (corps de 100700) en staging et en prod, revérifié juste avant la pose. Aucun objet commun avec train19 ni train20.
+- Migration 20261205101100 (pose-sure.sh) : staging 11:32:14Z, prod 11:33:26Z ; nouveau corps e005ec497e0cd1521ac189a520fd88ac = celui du fichier, dans les deux mondes. Message de refus sans « Grund » ni « Schutz » (22023).
+- cmp paie : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; prod f967c8e801d148708ddd17603f71d7be IDENTIQUE. err24 prod : 0 ligne.
+- Aucune clé nouvelle. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front c64e02ad4e ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100
+
+## TRAIN21 posé : m3/train21-1205 @2a6dfe85c4 = M13 train 1 (a94fd1d638, GO M40-RV) + M14 (0901c56972, GO NZ) + inventaire des rôles (ccf5d4e9b4, GO RC) ; base c64e02ad4e ; front seul
+- Bancs : 30/30 fichiers (312 tests) UTC puis Berlin ; lauf4 UTC 247/251 (4 gardes Berlin seules), Berlin 251/251 ; kontrollen rc=0 ; manifeste 0 écart ; build factice 140 assets, 0 domaine réel.
+- App.jsx l.115/5218/5683 arbitrées (josan-vorwarnen), _patchStand réépinglé ca1f37a2… (commit séparé).
+- Staging : deploy 12:13:33Z → 12:14:13Z, cmp 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE, smoke 0 pageerror.
+- Prod : deploy 12:17:49Z → 12:18:28Z, bundle index-BiYSHb4z.js ; carte INCHANGÉE (1373, fed99c3e6076) ; cmp f967c8e801d148708ddd17603f71d7be IDENTIQUE avant et après ; err24 +5 min : 0 ligne.
+- Clés lues par le delta : toutes présentes en prod, toutes an/ein sauf ui:responsive_gesamt (reste AUS, ordre). Aucune clé à allumer.
+- Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front 2a6dfe85c4 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100

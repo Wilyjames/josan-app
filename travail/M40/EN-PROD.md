@@ -15,5 +15,6 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | B | m10/b-integration-1204 @4a2d53c4ff (relu **code GO, visuel GO avec remarques**, RC 08:11Z) | fusion de afd5b1e51c (P8) | fusion de 92fc1205c6, relecture, §5, pose |
 | D1 (abruf) | m10/c-d1-abruf-1204 @01b5dd1585 (relu GO) | intermédiaire ; refusion de la C finale (D66) | relecture RC ou P8, §5, pose |
 | int7 / int7-bis | m10/a-integration-7-1204 @3f8f297f2f @fadccde487 | ② ③ faits (NZ) sur int6 155f393566 ; 286/287, 1 rouge hérité qui dépend de l'horloge (question à M10) | dernier merge de l'int6 finale | relecture R17, §5, pose après int6 |
-| Lot 29-bis (décision 134) | m10/netz-zurueck-garde-bis-1205 @ac7b30a6bf (migration 20261205101100 ; preuve C 3d2796cf… en staging et prod) | relu **GO** (RC 09:56Z) ; NZ fusionne la prod 9e6fed5808 (train19), petite relecture RC | pose M3 |
+| Lot 29-bis (décision 134) | m10/netz-zurueck-garde-bis-1205 @6edf9df64a (migration 20261205101100) | **EN PROD** (M3 : staging 11:32Z, prod 11:33Z ; corps e005ec49… ; cmp IDENTIQUE ×2) | — |
 | Hook de démarrage factice (décision 133) | m10/hook-build-factice-1205 | RC après le delta B | relecture R17, §5 (fichier sur main) |
+| Train21 (M13 train 1 + M14 + inventaire des rôles) | m3/train21-1205 @2a6dfe85c4 | **EN PROD** (M3 : staging 12:14Z, prod 12:18Z ; cmp IDENTIQUE ×2 ; err24 0) | — |

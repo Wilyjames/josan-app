@@ -1,0 +1,276 @@
+{
+ "carte_brute_md5": "ef46ff04285f",
+ "carte_posee_md5": "396bd278d630",
+ "ecarts": {
+  "netz:qe_saisie_1202": "aus",
+  "netz:zurueck_garde_1205": "an",
+  "fuhrpark:glocke_lot2_1205": "an",
+  "fuhrpark:glocke_lot3_1205": "an"
+ },
+ "captures": [
+  {
+   "datei": "vorher-fzliste-390-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 7,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzliste-390-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 7,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzliste-1280-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 7,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzliste-1280-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 7,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-390-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 2,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-390-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 2,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-1280-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 2,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzadac-1280-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 2,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzereignis-390-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 15,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzereignis-390-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 15,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzereignis-1280-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 15,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzereignis-1280-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 15,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzprotokoll-390-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 29,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzprotokoll-390-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 29,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzprotokoll-1280-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 29,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzprotokoll-1280-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 29,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzzuord-390-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 38,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzzuord-390-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 38,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzzuord-1280-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 38,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzzuord-1280-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 38,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzkosten-390-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 6,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzkosten-390-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 6,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzkosten-1280-light.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 6,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  },
+  {
+   "datei": "vorher-fzkosten-1280-dark.png",
+   "n": 1373,
+   "qe": "aus",
+   "zg": "an",
+   "l3": "an",
+   "emo": 6,
+   "modulKopf": 1,
+   "ueberlauf": 0,
+   "fehler": 0
+  }
+ ]
+}

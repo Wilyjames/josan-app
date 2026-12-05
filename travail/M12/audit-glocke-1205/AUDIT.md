@@ -1,5 +1,7 @@
 # M12 — Audit des CLOCHES serveur et des écrans FUHRPARK (relance M3 du 05.12, 07:55Z)
 
+> **05.12, 13:05Z — LOT 3 PRÊT** : `m12/lot3-1205` @ **d75fc304b6** (base prod 2a6dfe85c4, train21 fusionné). D10 30/7 (100930), D9 (100940 + App.jsx l.4735, GO M3, réépinglé _patchStand 9cb1d056…), F5, F4. Clé `fuhrpark:glocke_lot3_1205` AUS. Bancs UTC puis Berlin, build 140 assets (= base), manifest 0, captures lot3-ui (48). Rapport : inbox/M3/20261205T130534Z-M12-lot3-pret.md. Relecteur RC. En attente M3.
+
 Base : prod afd5b1e51c. Branche : `m12/audit-glocke-1205`. Pose GELÉE par la propriétaire : les corrections restent sur la branche.
 
 Les cinq clés auditées sont `fuhrpark:tuev_60_server_1204`, `fuhrpark:fuehrerschein_60_server_1204`, `fuhrpark:adac_frist_1204`, `material:miete_ende_server_1204` et `material:bestand_niedrig_server_1204`.

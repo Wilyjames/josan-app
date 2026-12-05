@@ -1,0 +1,31 @@
+{
+ "karte": "fed99c3e6076",
+ "schluessel": 1373,
+ "fremd": 0,
+ "befunde": {
+  "vorher-josan-assistent-390-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "hoehe": 29531,
+   "capitales": 396
+  },
+  "vorher-josan-assistent-390-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "hoehe": 29531,
+   "capitales": 396
+  },
+  "vorher-josan-assistent-1280-hell.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "hoehe": 17009,
+   "capitales": 396
+  },
+  "vorher-josan-assistent-1280-dunkel.png": {
+   "modulKopf": 0,
+   "ueberlauf": 0,
+   "hoehe": 17009,
+   "capitales": 396
+  }
+ }
+}
