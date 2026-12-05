@@ -90,3 +90,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 06.12 23:10Z — la propriétaire autorise durablement tout déploiement (« mon oui est pour tout »), hors refus listés ; noté dans DECISIONS-M40.
 - 05.12 23:20Z — ordre propriétaire : M3 travaille seule, sans demander d'autorisation (DECISIONS-M40).
 - 05.12 23:25Z — ordre de nuit : M3 tranche seule et ne s'arrête pas ; objectif = tout posé au réveil de la propriétaire.
+- 23:20Z M3 : archivées (travail fini) M40-RV, M12, NZ, M9. Restent actives : M11 (balayage train25b 9d27783c78), M13 (revue train27), P8 (C, R-1 corrigé b715f41bc6), RC (re-relecture C), R17 (D1). Bancs train27 UTC 94/94 fichiers 1590/1590 verts, Berlin en cours.
