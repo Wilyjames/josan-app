@@ -95,3 +95,38 @@
 - **Effet aujourd'hui :** aucun, d'après les listes par défaut du code. Les porteurs de `schreiben.material` (`MATERIAL_SCHREIBT`, roles.js:930 : master, chefin, einsatzleiter, material) ont tous `material.miete_geld` (`MIETE_GELD_ROLLEN` = les mêmes, plus lohn). La table des droits en prod n'a pas été lue.
 - **Risque :** si l'on retire un jour `material.miete_geld` à un profil qui garde `schreiben.material`, l'écran cachera les montants, mais ils arriveront quand même dans le navigateur, lisibles dans les outils de développement.
 - **Décision à prendre par la propriétaire :** soit aligner le serveur (lecture = `miete_geld` seul), soit noter dans le runbook `docs/schalter/geld-sicht.md` que retirer `miete_geld` impose de retirer aussi `schreiben.material`.
+
+## Reprise du 05.12 (nouvelle fenêtre M11) : branche 7ad252b644
+### Le rouge audit-schirm-rendu (sur 28dc862046)
+- **Rouge :** 2 cas sur 573. « statistik/StatistikBereich se peint sans poison », et la chute propre au lecteur sans droit : 5 écrans tombés au lieu des 4 de SANS_PROP.
+- **Cause :** l'avertissement D4 lisait `queryClient.getQueryData(["material","inventar"])` pendant le rendu de la Rentabilität.
+  - Le banc hors ligne double `@tanstack/react-query` avec une classe `QueryClient {}` vide : le singleton n'a pas de `getQueryData`, donc l'écran tombe.
+  - Le kopf D3 n'y est pour rien.
+- **Pas d'entrée de liste :** SANS_PROP sert aux objets calculés par la vue parente (props absentes), ce qui n'est pas ce cas.
+- **Correctif dans le code :** `materialAusCache(qc)`, dans `src/modules/statistik/mieteNichtGemessen.js`.
+  - Lecture protégée par un try, comme `ProjektLnModus.jsx:27` et `DispoTeamPanel.jsx:604`.
+  - StatistikBereich appelle `mieteNichtGemessen(ctx.drole, materialAusCache(queryClient))`, sur la même ligne qu'avant. Le fichier garde son nombre de lignes.
+  - Dans l'app, le résultat est le même : même clé de cache, même singleton.
+- **Banc D4 (le mien, ajouté sur cette branche) :**
+  - la regex qui relit le source suit le nouvel appel (même force : avertissement à côté du Lohn, sammler non touché) ;
+  - un cas ajouté : la clé lue est bien [material, inventar], et un client sans `getQueryData` (ou null/undefined) donne undefined, sans chute.
+  - Aucune assertion retirée.
+- **Résultat :** audit-schirm-rendu et miete-nicht-gemessen passent, 578/578, en UTC puis en Berlin.
+
+### Balayage large (refait, 1028 fichiers)
+- **Liste :** `listes/balayage-1205-1028.txt` (md5 8f808ca0197b). Elle réunit :
+  - les bancs qui citent `projekte` ou `styles/` (581, ce qui remplace la liste « 568 ciblés », perdue avec l'ancien scratchpad) ;
+  - les dossiers statistik, gemeinsam, material et projekte ;
+  - les lecteurs de ZentraleKopf, StatistikBereich, modulPremium, ProjekteBereich, geldSicht et mieteNichtGemessen.
+- **Berlin, en entier :** 1028/1028 fichiers ; 11810 passed, 0 failed, 5 skipped.
+  - Les 5 sauts sont conditionnels et prévus dans les bancs : perf-0511 diagnose-projektion, les 3 cas de t44-p58 nav, et parcours-complet ⑨ (mode d'écriture de référence).
+- **UTC, en entier, joué ensuite :** 1027/1028 fichiers ; 0 test rouge.
+  - Le seul fichier rouge est `lauf4/banc-spielen` : sa garde d'environnement lève « TZ=Europe/Berlin attendu » et ses 165 tests sont sautés.
+  - Rejoué seul : même résultat. Sur la base afd5b1e51c : même résultat. En Berlin, il passe. Ce n'est pas une régression.
+- **v10.loi :** 8/8 en UTC et en Berlin.
+  - Le générateur WORTLAUT-ABDECKUNG ne change que la ligne « Compile le », comme sur la base, puisque D4 ne cite aucun Wortlaut. Rien n'est commité.
+- **Fusion de la prod :** le front afd5b1e51c est déjà la base (Already up to date).
+  - Les migrations 20261205100700 et 100800 ne sont pas dans l'arbre de la branche (elles sont chez M10) et ne changent pas le front.
+- **Build :** les 4 VITE_SUPABASE_* sont factices (http://127.0.0.1:9).
+  - Dans dist/ : 0 domaine de projet réel. Il ne reste que les jokers `*.supabase.co`/`*.supabase.in` de la CSP et `bank.supabase.co` de la garde ; `distPruefen` ne trouve rien. dist/ n'est pas commité.
+- **Captures :** celles de `d3-d4-d7/apres` restent valables. Le correctif ne change que la façon de lire le cache, avec la même clé et le même affichage.
