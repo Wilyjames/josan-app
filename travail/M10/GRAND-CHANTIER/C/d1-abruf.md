@@ -121,3 +121,47 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = [], onLo
 2. **Heures de M (Bahnerder) non montrées** : la table 102 dit « — » pour les heures de M ; seule la ZSS 03.02.0010 est proposée, et les heures de M n'apparaissent pas, pas même en « à affecter ». Faut-il les montrer en « à affecter », pour information ? Rien n'est changé tant que M10 n'a pas répondu.
 3. **Calcul plutôt que stockage** : accepté à titre provisoire par M40 (D38), confirmation de M10/M3 en attente.
 4. Lettre K, nuit, jour férié : restent « à affecter » tant que le papier (K) et le texte long du contrat (fenêtre de nuit, calendrier) manquent (pt 102 a/b).
+
+## D1-113 (M40-D1B) — branche `m10/c-d1-abruf-1204` @ **eb8c381abe** (base e962097a6c, qui n'avait pas bougé ; ni prod ni C fusionnées)
+Un commit, auteur M40-D1B, 3 fichiers : `src/lib/lv/lnAbrufTabelle.js`, son banc unitaire et la fiche de la clé. Rien ne change sous AUS : le module n'est importé par aucun écran de l'app (garde ⑧), et le banc AUS md5 n'est pas touché. Aucune migration, aucun calcul de paie, aucun fichier de M11/M13.
+
+### Ce qui change (décision 113)
+- **(a) Une seule ZSS par personne et par jour.** Pendant la boucle, les heures SVS du LN sont cumulées par (personne, jour) et par groupe ZSS candidat (01.01.0020 pour C et O, 01.02.0020 pour A, F et L). Après la boucle, une ZSS par (personne, jour) va au groupe qui a le plus d'heures. En cas d'égalité, comparée au centième, elle va à **01.01** quel que soit l'ordre des lignes. Aucune heure n'est recalculée.
+- **(b) M (Bahnerder)** n'est pas candidat à la ZSS. Sa ligne **03.02.0010 ne change pas** : une par (personne, jour), comme hier. Ses heures du jour sont rendues « zuzuordnen » avec le motif neuf `bahnerder_stunden` (texte dans `GRUND_TEXT`, ajouté en dernier : l'ordre des autres motifs ne change pas), `kandidat: null`, pour information. Rien ne disparaît.
+- **(c) Clé « personne »** : `personSchluessel` = trim, espaces multiples réduits à un, minuscules. Elle vaut pour la ZSS de groupe ET pour la 03.02.0010. Nom ou jour absent : comportement d'hier (« name_fehlt », une ligne par ligne du LN).
+- **Schicht qui passe minuit** : le jour est la date de la ligne du LN, c'est-à-dire le jour de début, comme hier. Le groupe majoritaire se juge sur ce jour.
+
+### Bancs (`--maxWorkers=1`, flock), UTC ET Europe/Berlin
+| banc | UTC | Berlin |
+|---|---|---|
+| AUS md5 de D1 (`ln-abruf-vorschlag-1204-aus`, **fichier et empreintes inchangés**) | 4/4 | 4/4 |
+| unitaires du module (51 → 56) | 56/56 | 56/56 |
+| PGlite Offenbach `ln-abruf-vorschlag-1204-pglite` | 7/7 | 7/7 |
+| audit-knopf-ohne-grund | 3/3 | 3/3 |
+| `src/lib/lv` + `src/__tests__/offenbach-circuit-1204` + `src/modules/projekte` + audit-knopf (158 fichiers) | 154/158 ; 1 354 verts, **10 rouges**, 19 « expected fail » | idem : 154/158 ; 1 354 / **10** / 19 |
+| coût ⑧ (3 640 lignes + 500 documents) : premier calcul / mémoïsé | 31,4 ms / 0,005 ms | 29,9 ms / 0,007 ms |
+| build | 140 assets | — |
+| eslint (module + banc) | 0 | — |
+- **Les 10 rouges sont les mêmes que dans le rapport D1** : les 4 fichiers « DÉFAUT » de C3/C4 (tracker-defauts ×4, defauts-kreis ×1, mail-defauts-pglite ×3, mail-defauts-schirm ×2). Je les ai rejoués sur la base **e962097a6c** dans un worktree à part : la liste des noms est **IDENTIQUE** (diff vide) en UTC et en Berlin. Aucun de ces fichiers n'est touché.
+- Coût ⑧ sur la base e962097a6c (UTC) : 29,7 ms. La nouvelle règle ne coûte rien de mesurable (bornes < 1 s et < 5 ms inchangées).
+
+### Banc ④ REMPLACÉ (voulu par la décision 113 ; écrit en tête du banc)
+L'ancien cas « C puis A le même jour → une ZSS par groupe » est retiré. Le nouveau banc ④ a 8 cas :
+- même personne, deux lignes / deux jours / deux personnes (gardé d'hier) ;
+- C puis A le même jour → une ZSS au groupe majoritaire, dans les deux sens, avec les heures d'un groupe additionnées (C 3 + O 3 > A 5) ;
+- égalité → 01.01, quel que soit l'ordre, aussi en décimales (F 4,25 = O 4,25) ;
+- M + C : la ZSS va à C même quand M a plus d'heures, 03.02.0010 reste, M est « zuzuordnen » ; M seul ce jour-là : pas de ZSS de groupe ;
+- noms à espaces doubles, à espaces aux bords et en majuscules : une seule personne, pour la ZSS de groupe et pour la 03.02.0010 ;
+- deux personnes distinctes → deux ZSS ;
+- Schicht qui passe minuit → jour de début ;
+- nom ou jour absent (gardé d'hier), plus un nom fait seulement d'espaces.
+
+Deux autres attentes changent, et c'est voulu par **113 (b)**. Chacune est annotée dans le banc :
+- ② M : `offen` passe de `[]` à la ligne `bahnerder_stunden` ;
+- ⑤ « semaine mêlée » : + `bahnerder_stunden` en fin de liste.
+
+Le banc « chaque motif a son texte » gagne le motif neuf. Aucune autre assertion n'est touchée, aucune borne n'est relevée.
+
+### Questions
+1. Le motif `bahnerder_stunden` rend les heures SVS de M ; ses NZ/FZ ne sont pas montrées (la table 102 n'a pas de nuit ni de jour férié pour M). Faut-il les montrer aussi, pour information ? Rien n'est inventé tant que M10 ne l'a pas dit.
+2. La normalisation (c) vaut aussi pour la 03.02.0010 de M : deux graphies d'un même nom le même jour donnent une Zulage au lieu de deux. C'est la lecture que je fais de la remarque D1-1 ; à confirmer.
