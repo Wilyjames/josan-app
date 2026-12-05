@@ -1088,5 +1088,5 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
   - **D1** : état intermédiaire, refusion de la C finale (D66).
 - Décision 127 : D64 à D67 confirmés. kunde_stufe3 a l'accord de la propriétaire ; il manque seulement les 40 gestes A13.
 
-## 05.12 07:46Z — les 13 clés AUS exprès
+## 05.12 07:37Z — les 13 clés AUS exprès (heure corrigée par date -u)
 - Propriétaire : « Elles doivent etre allumées ». C'est la décision 128. La demande est transmise à M3 (inbox/M3 et §5), avec quatre points de vigilance.
