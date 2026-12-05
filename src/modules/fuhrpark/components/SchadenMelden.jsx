@@ -4,7 +4,7 @@
 //  MEIN FAHRZEUG du profil. Rien sans l'interrupteur fuhrpark:schaden_jedes_fahrzeug.
 //  La règle vit dans schadenMelden.js ; la porte la rejuge.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import { fzI, fzS } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";

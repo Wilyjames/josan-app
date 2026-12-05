@@ -12,7 +12,7 @@
 //  « rendu hors ligne » sans défaut ; il est monté par l'aiguillage de
 //  FahrzeugProtokollSheet.
 // ============================================================
-import { useRef, useState } from "react"; import { fzI, fzS } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useRef, useState } from "react"; import { fzI } from "./fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { tt } from "../../i18n.js";
 import { clean } from "../../lib/format.js";
 import { saveFile } from "../../lib/files.js";

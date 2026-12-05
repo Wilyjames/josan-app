@@ -13,7 +13,7 @@
 //     Lohnmanager, qui décide (lohn/fuhrparkAbzug.js). Même chemin pour la
 //     Selbstbeteiligung d'un Unfall.
 // ============================================================
-import { useMemo, useState } from "react"; import { fzI, fzS } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useMemo, useState } from "react"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean, euro } from "../../../lib/format.js";

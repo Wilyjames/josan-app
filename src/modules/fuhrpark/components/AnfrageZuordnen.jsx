@@ -7,7 +7,7 @@
 //  Zuordnung — permis, TÜV, seconde voiture et droit y sont jugés — et la
 //  réponse au Mitarbeiter nomme la voiture. « Beantworten » seul reste là.
 // ============================================================
-import { useState } from "react"; import { fzI, fzS } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
+import { useState } from "react"; import { fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier)
 import { tt } from "../../../i18n.js";   // B10 (15.11.2026) : un bouton qui refuse dit pourquoi — banc src/__tests__/audit-knopf-ohne-grund.test.js ; mots deja a l ecran de ce fichier (l.21 le toast, l.29 l option vide)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { anfrageZuordnen } from "../anfrageZuordnen.js"; import { fz02An } from "../fz02Schalter.js";   // FZ-02 : AUS = rien
