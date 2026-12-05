@@ -57,7 +57,7 @@ Mis à jour : **05.12 18:03Z** — prod = front 4673c252db (train24). Train25 (m
 
 ## 7. Clés qui restent AUS
 notifications:kv, verlauf:kv, tagesbericht:datenschutz, netz:testmodus_1201, planung:arbzg_streng, planung:woche_archivieren, plan:treffpunkt_nur_uk_kraft, josan.arbzg_tor, ui:responsive_gesamt.
-zwilling:schritt_steuerung_1204 : seulement après l'int6, et après vérification du propriétaire de netz_schritt_steuerung_ende_katalog().
+zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** (ordre de la propriétaire, 05.12 18:45Z ; catalogue relu par M3, voir DECISIONS-M40).
 
 ## 8. Règles (non négociables)
 - Aucun secret, aucun nom de personne, aucune donnée de paie dans le dépôt ou le bus. Les données de paie ne se lisent jamais. Aucun calcul de paie modifié (src/lib/lohn.js intouchable).

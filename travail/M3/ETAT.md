@@ -76,3 +76,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 2026-12-05T17:11:27Z K2 : feu vert M3 reçu ; branche m10/mein-zwilling-app-1205 @2cb7f927cd (base prod 4673c252db) : clé client neuve zwilling:mein_zwilling_ma_1205 (AUS), carte honnête sans lecture dans Heute + repli ; AUS = prod au caractère près (carte 1377 e4dcc23de24f) ; client 14/14, droits 8/8, Chromium 24/24, UTC+Berlin ; preuve 137 en cours.
 - 05.12 18:03Z — contrôle horaire : C GO RC (07257f7ae9) ; int6 : K1-14 → P8 fusionne train25 ; train25 bancs en cours ; M12 lot 5 lancé (relecture NZ).
 - 05.12 18:15Z — ordre propriétaire : hotfix « Mein Zwilling premium » → R17 (D1 en pause), relecture M11, clé ui:mein_zwilling_premium_1205.
+- 05.12 18:45Z — ordre propriétaire : zwilling:schritt_steuerung_1204 sera allumée juste après la pose de l'int6 (catalogue relu : 21 conditions, ni argent ni paie).

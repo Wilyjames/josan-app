@@ -276,3 +276,12 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Hors périmètre : le bandeau commun « Bald fehlt etwas », App.jsx et les fichiers communs.
 - Relecture M11, captures relues par M3, pose puis clé AN.
 - Précision 18:21Z : pas d'accent latéral. Le garde-fou design3b « aucun trait coloré à gauche » est maintenu sans exception. L'action se signale par la pastille d'accent (or-blass / or-tief), qui disparaît à 0.
+
+## 05.12 18:45Z — zwilling:schritt_steuerung_1204 : la propriétaire ordonne de l'ALLUMER après la pose de l'int6
+- La condition « après vérification de la propriétaire de netz_schritt_steuerung_ende_katalog() » est levée par la propriétaire elle-même : « tu dois allumer ».
+- Relecture de M3 (source 20261204201000, tête de l'int6 08003c70d5) :
+  - le catalogue compte 21 couples pas → condition de fin. Ce sont des cloches (au_eingegangen, fz_protokoll, nachtrag_*, ln_angefordert, dokument_*, schulung_angekuendigt, unterkunft_zugewiesen, rechnung_zugeordnet, kraftstoff_rueckzahlung) et des conditions d'Erneuerung (TÜV, Führerschein, Nachweis, Aufnahme, neuer Auftrag) ;
+  - aucune ne déplace d'argent ni ne touche la paie : une condition de fin clôt seulement un pas ;
+  - la fonction est immutable et security definer, exécutable seulement par service_role ;
+  - « Übernehmen » exige la Leitung et la clé, puis passe par la Steuerung existante (simulation exigée, version, retour possible).
+- Ordre : pose de l'int6 (201960 puis 101300, dans la même fenêtre, hors 4–5h UTC), cmp IDENTIQUE, puis la clé AN en staging puis en prod, puis cmp et err24. Avant l'allumage, M3 relit en prod (read only) le propriétaire et le md5 de la fonction posée.
