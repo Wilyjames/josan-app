@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 13:24Z** — K1 et K2 en poste (13:16Z).
+Mis à jour : **05.12 13:35Z** — train22 EN PROD.
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -11,7 +11,7 @@ Mis à jour : **05.12 13:24Z** — K1 et K2 en poste (13:16Z).
 - Pour signaler quelque chose à M3, écris un fichier dans `inbox/M3/<AAAAMMJJTHHMMZ>-<fenêtre>-<sujet>.md`, puis pousse (fetch, merge, push ; jamais de force-push).
 
 ## 2. Prod actuelle
-- **Front : 2a6dfe85c4** (train21, en prod depuis 12:18Z).
+- **Front : e3873c04c0** (train22, en prod depuis 13:30Z).
 - **Migrations :** base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100.
 - **cmp paie :** IDENTIQUE à chaque pose (prod f967c8e8…, staging 988ef557…). err24 : 0.
 - **Carte des clés prod :** 1373 clés, md5 fed99c3e6076. Copie dans travail/M13/audit-ln-1205/captures-train2/carte-prod-1373-fed99c3e6076.json, à utiliser pour toutes les captures.
@@ -24,11 +24,12 @@ Mis à jour : **05.12 13:24Z** — K1 et K2 en poste (13:16Z).
 | 11:14–11:20 | train20 | M12 lot 2 (8 migrations) + hotfix « Digitaler Zwilling » ; clés fuhrpark:glocke_lot2_1205 et ui:ressort_zwilling_1205 allumées |
 | 11:33 | 29-bis | migration 101100 |
 | 12:18 | train21 | M13 train 1 (audit-ln, josan-vorwarnen) + M14 + inventaire des rôles ; front 2a6dfe85c4 |
+| 13:30 | train22 | M13 train 2 (assistent-format) + M11 (audit Projekte) ; front e3873c04c0 |
 
-## 4. File en cours (chaque lot doit CONTENIR 2a6dfe85c4 avant d'être « prêt »)
+## 4. File en cours (chaque lot doit CONTENIR e3873c04c0 — ou au moins 2a6dfe85c4 s'il n'a pas de front en commun — avant d'être « prêt »)
 | # | Lot | Branche @tête | État | Relectrice |
 |---|---|---|---|---|
-| 1 | **train22** = M13 train 2 (assistent-format) + M11 (audit Projekte) | m3/train22-1205 @e3873c04c0 | bancs M3 269/269 en UTC puis Berlin ; build factice OK ; GO visuel M13 ; pose dès le GO final | M40-RV |
+| 1 | train22 | m3/train22-1205 @e3873c04c0 | **EN PROD 13:30Z** | M40-RV |
 | 2 | M12 lot 3 (Fuhrpark D9, D10, F4, F5 ; 2 migrations 100930/100940) | m12/lot3-1205 @d75fc304b6 | prêt, en relecture | RC |
 | 3 | Lot Admin « Digitaler Zwilling » (Admin = GF dans ce module ; migration 102200) | m10/zwilling-admin-voll-1205 @9544f12474 | prêt ; GO droits M3 ; relecture en cours | M13 |
 | 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |

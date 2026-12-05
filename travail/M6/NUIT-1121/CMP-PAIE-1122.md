@@ -1538,3 +1538,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Clés lues par le delta : toutes présentes en prod, toutes an/ein sauf ui:responsive_gesamt (reste AUS, ordre). Aucune clé à allumer.
 - Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
 - prod = front 2a6dfe85c4 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100
+
+## TRAIN22 posé : m3/train22-1205 @e3873c04c0 = M13 train 2 assistent-format (d619e69c81, GO M40-RV code, bancs et visuel) + M11 audit Projekte (94468d83fc, GO M40-RV) + fichiers du 29-bis (accord M3, migration non rejouée) ; base 2a6dfe85c4 ; front seul
+- Bancs M3 : 269/269 fichiers (3383 tests) en UTC puis en Berlin ; kontrollen rc=0 ; manifeste 0 écart ; lauf4 régénéré par les générateurs (ZentraleKopf l.11) ; build factice 140 assets, 0 domaine réel.
+- Captures M13 relues par M3 (1280 clair et sombre, 390 clair) ; carte des captures = prod (1373, fed99c3e6076).
+- Staging : deploy 13:25:46Z → 13:26:31Z ; cmp 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE avant et après ; smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 débordement.
+- Prod : deploy 13:30:06Z → 13:30:51Z, bundle index-vRGG99XR.js ; carte INCHANGÉE (1373, fed99c3e6076) ; cmp f967c8e801d148708ddd17603f71d7be IDENTIQUE avant et après ; err24 +5 min : 0 ligne.
+- Aucune clé neuve. Aucun DELETE, aucune donnée lue hors du cmp, aucun calcul de paie touché.
+- prod = front e3873c04c0 ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100

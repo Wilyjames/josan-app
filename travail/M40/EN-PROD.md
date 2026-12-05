@@ -18,3 +18,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | Lot 29-bis (décision 134) | m10/netz-zurueck-garde-bis-1205 @6edf9df64a (migration 20261205101100) | **EN PROD** (M3 : staging 11:32Z, prod 11:33Z ; corps e005ec49… ; cmp IDENTIQUE ×2) | — |
 | Hook de démarrage factice (décision 133) | m10/hook-build-factice-1205 | RC après le delta B | relecture R17, §5 (fichier sur main) |
 | Train21 (M13 train 1 + M14 + inventaire des rôles) | m3/train21-1205 @2a6dfe85c4 | **EN PROD** (M3 : staging 12:14Z, prod 12:18Z ; cmp IDENTIQUE ×2 ; err24 0) | — |
+| Train22 (M13 train 2 assistent-format + M11 audit Projekte) | m3/train22-1205 @e3873c04c0 | **EN PROD** (M3 : staging 13:26Z, prod 13:30Z ; cmp IDENTIQUE ×2 ; err24 0) | — |
