@@ -59,6 +59,15 @@ const uebernehmen = async (werte, { behalten = false } = {}) => {
 };
 
 const M = {};
+// la fonction catalogue de T8 : absente en prod, présente après la fusion avec l'int6. Les décors ① et ② la mettent de côté
+// le temps du décor (renommée, puis rendue) : le banc juge la même chose dans les deux mondes.
+const KAT = "public.netz_schritt_steuerung_ende_katalog()";
+const WEG = "netz_schritt_steuerung_ende_katalog_banc_weg";
+const beiseite = async () => {
+  if ((await eins(`select to_regprocedure('${KAT}') r`)).r) { await db.exec(`alter function ${KAT} rename to ${WEG}`); return true; }
+  return false;
+};
+const zurueckLegen = async (war) => { if (war) await db.exec(`alter function public.${WEG}() rename to netz_schritt_steuerung_ende_katalog`); };
 beforeAll(async () => {
   db = await weltAufbauen({ ohne: [NEU] });
   await schalter(KEYS);
@@ -84,9 +93,10 @@ describe("⓪ le défaut, avant le lot", () => {
 });
 
 describe("① décor SANS la fonction catalogue de T8 (catalogue vide)", () => {
-  beforeAll(async () => { await schalter({ [CLE]: "an" }); });
-  afterAll(async () => { await ohne(CLE); });
-  it("la fonction de T8 est absente du monde", async () => {
+  let war = false;
+  beforeAll(async () => { war = await beiseite(); await schalter({ [CLE]: "an" }); });
+  afterAll(async () => { await ohne(CLE); await zurueckLegen(war); });
+  it("la fonction de T8 est absente du décor", async () => {
     expect((await eins("select to_regprocedure('public.netz_schritt_steuerung_ende_katalog()') r")).r).toBe(null);
   });
   it("toute condition de fin neuve est refusée : 22023, le texte de T8, rien écrit", async () => {
@@ -111,12 +121,14 @@ describe("① décor SANS la fonction catalogue de T8 (catalogue vide)", () => {
 });
 
 describe("② décor AVEC une fonction catalogue FACTICE de même signature", () => {
+  let war = false;
   beforeAll(async () => {
+    war = await beiseite();
     await db.exec(`create function public.netz_schritt_steuerung_ende_katalog() returns jsonb language sql immutable security definer
       set search_path = '' as $$ select '${J(KATALOG)}'::jsonb $$`);
     await schalter({ [CLE]: "an" });
   });
-  afterAll(async () => { await ohne(CLE); await db.exec("drop function public.netz_schritt_steuerung_ende_katalog()"); });
+  afterAll(async () => { await ohne(CLE); await db.exec("drop function public.netz_schritt_steuerung_ende_katalog()"); await zurueckLegen(war); });
   it("l'entrée du catalogue, à son pas, avec « da », passe", async () => {
     const neu = { quelle: KATALOG["abwesenheit_ersatz#1"], wenn: "da" };
     const r = await uebernehmen({ schritt_ende: { ...ALT_FREI, "abwesenheit_ersatz#1": neu } });
