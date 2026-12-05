@@ -680,3 +680,137 @@ Ordre (serveur avant client ; chaque clé avec cmp paie avant/après, par M3) : 
 Non allumables : `netz:kunde_stufe3_1204` (propriétaire + 40 gestes A13) ; `zwilling:signal_regler_1204` (T6a-bis, int7).
 Ordre et conditions repris de « Prêt pour la pose » (A16c) et des fiches ; la liste est complétée par le relevé ci-dessus
 (`zwilling:kette_fusion_1204` et `zwilling:rejeu_global_1204` n'y figuraient pas).
+
+## Fusions de prod 2 (afd5b1e51c, lots 29 et 32, train19, train20, 29-bis), décision 132, D77, D78 (M40-P8) — tête **51df857101**
+
+Prod du journal à la tête (VERROU-POSE LIBRE 12:25:14Z) : front **2a6dfe85c4** (train21) ; base + 20261205100700 (lot 29) +
+100800 (lot 32) + 100000 (train19) + 100100…100500 et 100900…100920 (train20, lot 2 de M12) + 101100 (29-bis). Base de l'int6 : 506f54d137. Merge, jamais rebase ; un commit par étape.
+
+### Commits, dans l'ordre
+| commit | quoi |
+|---|---|
+| 58e5039756 | merge de la prod afd5b1e51c (M9 adac-speichern) — déjà poussé |
+| 506f54d137 | lauf4 régénéré par les générateurs (D61) — déjà poussé. **Correction** : son message annonce « 125 valeurs » ; le décompte ne couvrait que les liens, les portes et tables de fuhrpark ont aussi bougé. Le registre reste celui des générateurs, sans retouche. |
+| 089569cbf1 | **décision 132** : T15 ⑥ « tSpeichern pose les champs ADAC » — `toBe(false)` → `toBe(true)`, titre et commentaire citant afd5b1e51c. Seul ce cas change (à relire : c'est une assertion). L'en-tête du fichier (⑥ « n'envoie aucun champ ADAC ») n'a pas été touché (consigne : aucun autre changement) ; il décrit l'état d'hier. |
+| ffe37bc2bd | merge du lot 29 (m10/netz-zurueck-garde-1205 @4291a90c71) |
+| 21c92b8691 | merge du lot 32 (m10/netz-anwenden-zu-1205 @0c3bbd76e0) |
+| 0d62fe7365 | merge de la prod 9e6fed5808 (train19) |
+| 20f4e999ba | lauf4 régénéré (D61) : `TZ=Europe/Berlin node scripts/v10/lauf4/liens.mjs` ; `liens.mjs --plan` ; `leser-anker-poser.mjs` ; `kontrollen.mjs` — seuls LIENS-LAUF-4.json et LIENS-PLAN.json changent |
+| c295f1b69e | **D77 (voie c)** : garde md5 de 20261204200140⁻¹ (b) et ordre de pose réel dans g6 ② + ④ neuf (a) |
+| 790d2fd2cd | **D77 (a) étendue** (M3 10:24Z) : a1-t45-inverse-garde ③ et t45-bestand-niedrig-server ⑨ jouent 20261205100000⁻¹ juste avant 200140⁻¹ |
+| 975195423d | merge de la prod c64e02ad4e (train20) |
+| 7e0ea1f594 | lauf4 régénéré (D61, mêmes commandes) |
+| 28dd85ce08 | merge du 29-bis (m10/netz-zurueck-garde-bis-1205 @cbff73f919, posé 6edf9df64a) |
+| 6234d08a81 | **D78** : migration 20261205101300_fuhrpark_signal_regler_nach_lot2, son inverse, garde de 201960⁻¹ |
+| d5ac5e2efe | **D78** : bancs (a16 ⑤, a16c, g6, vertretung, lot2-d7-d8-d10 de M12) |
+| 9756f054fe | merge de la prod 2a6dfe85c4 (train21, front seul : un commentaire de M13 dans vertretung) |
+| 51df857101 | lauf4 régénéré (D61, mêmes commandes) — **tête poussée** (`m10/a-integration-6-1204`, 506f54d137 → 51df857101, avance rapide) |
+
+### Conflits (tous ajout / ajout, union D59 : la prod d'abord, puis l'int6 ; aucune ligne réécrite sauf la note c ; JSON valide ; aucun doublon)
+- lot 29 : ETAT-CIBLE.json (1 + 11 entrées), ETAT-CIBLE.md (1 + 7 lignes), manifest-abweichungen.json `ausstehend` (100700 + 16 clés),
+  netz-echt-alles-1202 (liste `ohne` + 100700 à sa place triée, commentaire du lot), vertretung-pglite (liste + 100700, idem).
+- lot 32 : ETAT-CIBLE.json / .md — **une seule ligne** pour `zwilling:schritt_steuerung_1204` (DECISIONS-M40 l.197, note c de M3) :
+  celle de T8 (20261204201000) gardée, plus une phrase sur le lot 32 (bemerkung du .json, fin de la ligne du .md) ; l'entrée du lot 32
+  n'est pas reprise (sinon t12 rougit : doublon). vertretung-pglite : + 100800 trié.
+- train19 : vertretung-pglite (+ 100000 trié) ; LIENS-LAUF-4.json / LIENS-PLAN.json pris côté prod dans le merge, puis régénérés (20f4e999ba).
+- train20 : ETAT-CIBLE.json / .md (+ fuhrpark:glocke_lot2_1205, texte de la prod tel quel, après la ligne du lot 29 ; l'entrée du lot 32
+  que porte le train20 n'est pas reprise, note c) ; vertretung-pglite (+ 8 migrations triées) ; LIENS-*.json côté prod, puis régénérés.
+- 29-bis : ETAT-CIBLE.md (la ligne netz:zurueck_garde_1205 prend la version de la prod — l'int6 ne l'avait pas changée ; ligne du lot 32
+  non reprise) ; manifest-abweichungen (ausstehend 100700 = version de la prod, + 101100) ; netz-echt-alles et vertretung (+ 101100 trié).
+
+### Preuve 137
+**(A) la tête contient la prod du journal** : 2a6dfe85c4 (train21, qui contient c64e02ad4e) et 6edf9df64a (29-bis) sont ancêtres (lots 29 et 32 aussi) ; `comm` des
+migrations : 0 migration de prod absente de l'int6 ; 17 migrations de l'int6 absentes de la prod (les 16 de la pose + 101300, D78). Bancs refaits APRÈS la dernière fusion (tableau ci-dessous).
+
+**(B) delta de prod × int6 — recouvrement NON VIDE : relecture indépendante obligatoire**
+| delta de prod | touche | croisement avec l'int6 |
+|---|---|---|
+| afd5b1e51c (M9 adac-speichern) | src/modules/fuhrpark/repository.js (`adacSpalten`, tSpeichern écrit `fahrzeuge.adac / adac_nummer / adac_bis`), FuhrparkBereich.jsx, styles fuhrpark, 2 bancs m9 | **RECOUVREMENT** : le lot T15 de l'int6 (banc t15-adac-bis-spiegel, sonde docs/schalter/sonde-adac-bis-spiegel-1204.sql) et 20261204200120 (lot T4+T5, déjà en prod) supposent que la colonne `fahrzeuge.adac_bis` n'est écrite que par le miroir serveur (kvs_fuhrpark_fahrzeuge). Le navigateur l'écrit désormais aussi (deux écrivains : `adac === true` strict et date tronquée côté client, contre la normalisation du miroir — cf. ④ du banc T15). Décision 132 : ⑥ affirme le nouvel état ; ③ ④ ⑤ restent verts, mais la sonde et ④ ne voient pas le double écrivain. |
+| lot 29 (20261205100700) | `netz_steuerung_zurueck` (redéfinie : corps de 000520 + bloc lot 29), `netz_zurueck_garde_an()` (neuve), clé `netz:zurueck_garde_1205` ; ETAT-CIBLE, manifeste, vertretung, netz-echt-alles | aucune migration de l'int6 ne redéfinit ni n'appelle `netz_steuerung_zurueck` (mentions en commentaire et dans un message d'erreur seulement) ; fichiers communs = registres et listes de bancs (union) — pas de recouvrement de code |
+| lot 32 (20261205100800) | `netz_steuerung_anwenden` (redéfinie), lit la clé **de T8** `zwilling:schritt_steuerung_1204` et la fonction **de T8** `netz_schritt_steuerung_ende_katalog` | **RECOUVREMENT** : la clé et la fonction catalogue naissent dans l'int6 (T8, 201000). Dans l'int6, allumer la clé allume aussi la fermeture du lot 32. Banc netz-anwenden-zu-1205 vert dans l'int6 (UTC et Berlin). |
+| train20 c64e02ad4e (100100…100500, 100900…100920) | fuhrpark_adac_ticken, material_miete_ende_ticken, **_fz_fs_soll, _fz_fs60_soll** (100200, D3), material_bestand_ticken (100300, 100400, 100500), fuhrpark_fs60/tuev60_ticken (100900, 100920), **_fz_tuev_soll, _fz_tuev60_soll** (100910, D8) ; clé fuhrpark:glocke_lot2_1205 | **RECOUVREMENT** : 201960 (T6a) redéfinit les mêmes 4 _fz_* depuis les mêmes bases → **D78** ; material_bestand_ticken → garde D77 de 200140⁻¹ (elle refuse aussi tant que 100500 → 100300 ne sont pas inversées) |
+| 29-bis 6edf9df64a (20261205101100) | netz_steuerung_zurueck (nouveau corps e005ec49…), inverse de 000520 | aucun objet commun : aucune migration de l'int6 ne redéfinit ni n'appelle netz_steuerung_zurueck |
+| train19 9e6fed5808 (20261205100000) | `material_bestand_ticken` (redéfinie, née en 200140 de l'int5), clés `glocke:keine_auferstehung_1064`, `material:bestand_niedrig_server_1204` ; material/todo repository, serverErinnerung, bancs m12/m13 | aucune migration de l'int6 ne touche material/todo ; **mais** la chaîne d'inverses de l'int5 (g6 ②) effaçait le corps de 100000 → **D77** (ci-dessous) |
+
+**(C) md5 des corps de base** (md5(prosrc) dans le monde prod du journal : migrations de 2a6dfe85c4 + 101100 ; et
+après l'int6). Fonctions redéfinies par les 17 migrations de l'int6. Script : PGlite, `DECOR` + `spielen` de `_pglite-dekor.js`, une
+fois sans les 17 migrations, une fois avec. C'est ce calcul qui a montré le recouvrement D78 : les bases attendues de 201960
+(f2d28c96…, 0725754a…, c079743c…, b32491de…) ne sont plus celles de la prod (corps de M12 : 1568457f…, 8a37bec8…, 763d7d9b…, 3d330714…).
+| fonction (signature) | redéfinie par | md5 corps de base attendu (prod 2a6dfe85c4 + migrations du journal) | md5 corps après l'int6 |
+|---|---|---|---|
+| `netz_motor_schutz(text,integer,text)` | 20261204200300 | `af400dcf292b292f6422fb9b890239ab` | `06f428a26ac959fa6271d967346ac7b2` |
+| `netz_motor_stufe(text,text,integer,text,boolean)` | 20261204200310 | `7c09534ed03fe6d290bce0d868b86b2b` | `1c8ab176ba5eff17db7eafe08e8d8eb3` |
+| `netz_geld_stufe1_verlauf(text)` | 20261204200310 | `e5540b7fd0969ef4ab6cfee60df51442` | `c41e674572475bff346fd13e2565cf4e` |
+| `netz_motor_ausfuehren(uuid,text)` | 20261204200800, 20261204201950 | `7b7852ee24002faae1833c3a179f1126` | `b8cbf28cd18715de5d4062f760acc61a` |
+| `netz_eskalation_ketten()` | 20261204201320, 20261204201950 | `e2c65330be9f305214d8e1d575f9143c` | `c0b9d7b1ead5c82f29ca0b86d19e0b94` |
+| `netz_motor_ticken()` | 20261204201950, 20261204201990 | `9052297d7142bd554d4a645170427897` | `e40c5c105ef6fa62b9e7b49a985de773` |
+| `_fz_tuev_soll(jsonb,timestamp with time zone,boolean)` | 20261204201960, 20261205101300 | `1568457f22668be738d441f117be44dd` | `4ed5b3e75e1e6b70d9aee71633a62f80` |
+| `_fz_tuev60_soll(jsonb,timestamp with time zone)` | 20261204201960, 20261205101300 | `8a37bec80ed978b0b0372cd9dabfae39` | `9fad6b6850676f580164c65448919523` |
+| `_fz_fs_soll(jsonb,jsonb,timestamp with time zone)` | 20261204201960, 20261205101300 | `763d7d9b80867c79edf2e04cbe681e0c` | `99cfd02e942514fdc228cd39d00430b2` |
+| `_fz_fs60_soll(jsonb,jsonb,timestamp with time zone)` | 20261204201960, 20261205101300 | `3d3307141e0f334e3c5b9d8bb32ff427` | `fbdcb3f8e8f1dae4fda9015822883757` |
+| `netz_motor_stufe_setzen(text,text,text,integer,text)` | 20261204201970 | `c1c406918a5a895f309b3235f59de1e6` | `7e49d327fa8595487d21eee3a3d920fd` |
+| `netz_motor_fakt_da(text,text,jsonb)` | 20261204201990 | `88be513b4f024a31cc8474c3021e1959` | `f00664d4878326b666f9b1c019650a11` |
+| `netz_motor_aktion_anlegen(text,text,uuid,uuid,text,integer,text,text,integer,text,boolean)` | 20261204201990 | `186b6c06b0d5569c26d26032e0a577f7` | `e014f172677844e5d3d8daedaa1e1f70` |
+
+### D77 (M3 10:22Z et 10:24Z) — g6 ② et la garde de 200140⁻¹
+Constat : après le train19, g6 ② rougissait (2251 fonctions contre 2252) — 20261205100000 (prod, posée ENTRE l'int5 et l'int6)
+redéfinit `material_bestand_ticken` ; 200140⁻¹ (int5) la `drop` et effaçait donc aussi ce corps.
+- (b) `supabase/rollback/20261204200140_material_bestand_niedrig_server_inverse.sql` : bloc `$g_d77$` après la garde de clé —
+  55000 tant que `md5(prosrc)` de `material_bestand_ticken(timestamptz)` ≠ `941feaa8110d330275720c205f29c491` (corps de 200140) ;
+  le message renvoie aux inverses plus récents (100000 ; plus tard 100500 → 100300). Fonction absente : passe. Rollback jamais
+  joué d'office, aucune migration réécrite.
+- (a) g6 ② : `POSE_REEL = int5, 20261205100000, int6` (monde SANS aussi sans 100000 ; 100000⁻¹ entre l'int6 et l'int5 à rebours ;
+  re-aller dans cet ordre) ; ④ neuf : refus 55000 avec 100000 posée (corps inchangé), passage après 100000⁻¹ (md5 = celui de 200140),
+  puis fonction tombée. Ajout seul (seule ligne retirée : `const POSE`, remplacée par `POSE_REEL`), aucune borne.
+- (a) étendue à l'int5 : a1-t45-inverse-garde ③ (200140⁻¹ sans 100000⁻¹ → 55000 = la garde mord ; puis 100000⁻¹ passe ; puis
+  200140⁻¹ passe comme hier) ; t45-bestand-niedrig-server ⑨ (`rb(100000⁻¹)` entre 200150⁻¹ et 200140⁻¹). Aucune assertion changée.
+À signaler à M12 / M3 : tout lot qui redéfinit `material_bestand_ticken` (lot 2 de M12 : 100300, 100500) doit avoir son inverse joué
+avant 200140⁻¹ — la garde md5 le refuse sinon.
+
+### D78 (M3 11:40Z et 11:55Z) — 201960 × lot 2 de M12
+- `20261205101300_fuhrpark_signal_regler_nach_lot2.sql` : les 4 corps de M12 à l'octet + les lignes « -- lot T6a » de 201960 à l'octet
+  (fusion à trois voies des prosrc base / 201960 / M12, ajouts seuls ; contrôle : corps posé = M12 + exactement les lignes T6a).
+  Point de contact unique : _fz_fs60_soll, palier 60 — la ligne T6a précède le bloc D3 (accord de M3). Garde en tête : chaque corps =
+  M12 **ou** celui posé par 201960 (en pose réelle, 201960 passe juste avant ; accord de M3), sinon 55000 et rien n'est écrit.
+  md5 posés : _fz_tuev_soll 4ed5b3e7…, _fz_tuev60_soll 9fad6b68…, _fz_fs_soll 99cfd02e…, _fz_fs60_soll fbdcb3f8….
+- Inverse : 55000 sous zwilling:signal_regler_1204 AN ; sinon les 4 corps de M12 à l'octet.
+- 201960 inchangée ; son inverse refuse 55000 tant qu'un des 4 corps porte un md5 posé par 101300.
+- **Pose réelle (pour §5)** : M3 pose 201960 puis 101300 dans la même fenêtre, l'une juste après l'autre (quelques secondes ; clés AUS :
+  aucun effet visible entre les deux).
+- Bancs, ajouts seuls : a16 (①–④ dans un monde sans 100200 / 100910 / 101300 ; ⑤ neuf dans le monde entier), a16c-ordre-de-pose
+  (INT6_NACH = 101300), g6 (POSE_REEL avec train20 et 101300), vertretung (+101300), et le banc de M12 lot2-d7-d8-d10 (son monde sans
+  101300, accord de M3 11:55Z ; M12 + T6a sont jugés par a16 ⑤).
+
+### Bancs sur **51df857101** (UTC ET Europe/Berlin, `--maxWorkers=1`, lourds sous flock, variables factices D70)
+| banc | UTC | Europe/Berlin |
+|---|---|---|
+| fuhrpark (T15, TÜV, Führerschein, ADAC, Fahrzeug : tous les fichiers de test dont le nom les cite) | 1597/1597 (206 fichiers) | 1597/1597 (206 fichiers) |
+| lots de l'int6 + g6 + a16 / a16c (D78) + a1-t45 / t45 (D77) + lots 29, 29-bis, 32 + m12 (fs-datum, lot2-d7-d8-d10, bestand) + m13 + scans paie p4/p6 + vertretung + netz-echt-alles | 330/331 (32 fichiers) | 330/331 (32 fichiers) |
+| netz-steuerung (pglite + écrans, hors navigateur) | 47/47 (10 fichiers) | 47/47 (10 fichiers) |
+| audit-* + design.* | 1283/1283 (173 fichiers) | 1283/1283 (173 fichiers) |
+| t12-etat-cible | 6/6 (1 fichiers) | 6/6 (1 fichiers) |
+| lauf4 entier | 2223/2223 (251 fichiers) | 2402/2402 (251 fichiers) |
+| build (`vite build`, variables factices D70) | 140 assets ; grep des 4 valeurs réelles dans dist/ : 0 fichier chacune | — |
+| db-manifest vergleich | 0 écart (3 170 acceptés) | 0 écart (3 170 acceptés) |
+
+Le seul rouge, **t45-bestand-niedrig-server ⑦** (« 2 000 articles, 10 000 mouvements : < 1 s ») : 1 081 ms (UTC) et 1 021 ms (Berlin)
+pour une borne de 1 000 ms, dans la grande file des lots (32 fichiers lourds sous PGlite). Rejoué seul, fichier entier : **vert 8 fois
+sur 8**, 11/11 à chaque fois — 2 × UTC et 2 × Berlin sur l'int6, 2 × UTC et 2 × Berlin sur la prod pure 2a6dfe85c4 (worktree détaché).
+La fonction mesurée (material_bestand_ticken) n'est redéfinie par aucune migration de l'int6 (corps du train20). Charge de la machine ;
+banc et borne non touchés. Les 2 p029 ADAC (rev-fuhrpark, zero-ouv), rouges par délai dépassé dans la grande file fuhrpark UTC lors des
+tours précédents, sont verts dans ce tour (UTC et Berlin) et seuls (2/2 en UTC sur l'int6 et sur C). Les 4 suites lauf4 qui exigent
+Berlin (banc-befunde, -doublon, -last, -spielen) s'arrêtent en UTC comme prévu ; 0 test rouge.
+
+### D70 (écart et correction)
+Mes builds du 05.12 avant D70 (p8i6c, C-fin) avaient tourné sans fixer les 4 variables : un domaine réel était dans dist/ (jamais
+commité ; dist/ supprimés à la racine, dans l'int6 et dans C). Depuis : chaque build fixe les 4 variables à des valeurs factices
+(bank.supabase.co), et un grep des 4 valeurs réelles sur dist/ donne 0 fichier (affiché sans la valeur).
+
+### Clés à allumer après la pose (D64 ; mise à jour ; je n'allume rien)
+Les 15 clés et l'ordre de la section précédente restent valables, avec trois points :
+- `zwilling:signal_regler_1204` (T6a, toujours NON ALLUMABLE : T6a-bis manque) : ses lignes vivent désormais dans 101300 sur les
+  corps de M12 ; l'allumer plus tard ne touche pas aux blocs D3/D8 de `fuhrpark:glocke_lot2_1205`.
+- `zwilling:schritt_steuerung_1204` (T8) : depuis le lot 32 (en prod), l'allumer ferme AUSSI la voie directe
+  `netz_steuerung_anwenden` aux conditions de fin hors catalogue de T8 (fiche docs/schalter/netz-anwenden-zu-1205.md). Elle ne
+  doit donc s'allumer qu'avec l'int6 posée (le catalogue vient de T8 ; sans lui, toute condition de fin neuve est refusée).
+- `netz:zurueck_garde_1205` (lot 29) est déjà AN en prod (journal 08:09:35Z) ; aucun effet nouveau de l'int6 sur elle.
