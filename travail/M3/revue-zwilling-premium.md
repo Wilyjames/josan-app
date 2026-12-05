@@ -1,6 +1,25 @@
 # Relecture indépendante — hotfix « Mein Zwilling premium » (R17), par M11, 05.12
 
-**Verdict corrigé : NON sur e44a62188e** (21:45Z). Mon GO de 20:00Z était faux : M13, en relisant le train25b, a trouvé un rouge que j'avais manqué.
+**Verdict final : GO sur m3/train25b-1205 @9d27783c78** (06.12 ~00:00Z), pour le hotfix premium corrigé (51841ad9e0) tel que fusionné.
+
+- Delta e44a62188e..51841ad9e0 : 2 fichiers, 23 lignes. MeinZwillingPremium et MeinZwillingPremiumHinweis prennent des valeurs par défaut : textes d'hier, gestes inertes, et `daten` qui n'est pas un objet est traité comme {}. Le banc AN gagne ⑦ (rendu sans props : aucun « undefined », « NaN » ni « Invalid Date », textes d'hier). **audit-schirm-rendu.test.js n'est pas touché**, donc son assertion n'est pas affaiblie.
+- La tête 9d27783c78 contient f7dcc0fc8d (dernière prod du journal) et 51841ad9e0. Les 5 fichiers premium (MeinZwillingPremium, MeinZwilling, schalter, styles/tagesbericht, meinZwillingTag) y sont identiques, blob pour blob, à 51841ad9e0. AUS = prod : le banc AUS et ses empreintes sont dans le balayage, verts.
+- **Balayage élargi** : 1231 fichiers, en TZ=UTC puis en TZ=Europe/Berlin. Il couvre :
+  - mon balayage du jour et tout tagesbericht ;
+  - les **bancs transversaux** qui parcourent src/, les modules ou les composants (glob, readdirSync), dont audit-schirm-rendu : la leçon de mon manque ;
+  - les bancs du delta f7dcc0fc8d..9d27783c78 (lot 5 de M12, K2, premium) et les lecteurs de chaque fichier source touché.
+  - Résultat : UTC 13493/13692, Berlin 13656/13692. audit-schirm-rendu est **vert** dans les deux fuseaux.
+- **Chaque rouge rejoué seul, sur la tête puis sur la prod f7dcc0fc8d, à la même heure (23:30-23:50Z)** : les fichiers rouges sont **les mêmes sur la prod et sur la tête**, en UTC comme en Berlin. Aucun rouge ne vient du delta.
+  - lauf4 banc-last, banc-spielen, banc-befunde, banc-doublon et rappels p72 (en UTC) : garde Berlin, comme toujours.
+  - Mesures de temps (t45, zwilling-lernen-komplett, zwilling-rejeu-global, netz-*) et waechter-bank (STACK_TRACE_ERROR, vert seul) : sensibles à la charge ; rouges ou verts à l'identique sur la prod.
+  - **Déjà rouges sur la prod, à signaler** :
+    - diagnose-register-projektion-lecteurs ② : `import.meta.glob` de tagesbericht/components/SchrittSteuerung.jsx (l.26, commits M10-A9/A16c antérieurs au train) n'est pas épinglé dans IMPORT_META ;
+    - zwilling-verteilung-1204-browser : une ligne de mesure ;
+    - **bombes de date** : hotfix-zwilling-name-aus-1205 (18 cas, des empreintes de rendu qui dépendent du jour réel) et m12 fuhrpark-ziele-ikonen et lot3-fuhrpark (« in 20 Tagen » attendu, « in 19 Tagen » lu). Ces bancs ont basculé au rouge au passage de minuit à Berlin, sur la prod comme sur la tête ; ils étaient verts plus tôt dans ma passe UTC.
+- `kontrollen --pruefen` donne 0 (Berlin), `db-manifest vergleich` 0 écart (3174 acceptés). Build factice : rc 0, `dist/assets` = 140 = MAX_ASSETS, 0 domaine réel.
+- Preuve 137 : A tenue (f7dcc0fc8d contenue). Pour B, les fusions ont été relues par M13. C est sans objet pour le premium.
+
+**Verdict intermédiaire : NON sur e44a62188e** (21:45Z). Mon GO de 20:00Z était faux : M13, en relisant le train25b, a trouvé un rouge que j'avais manqué.
 
 - `src/__tests__/audit-schirm-rendu.test.js` est rouge sur e44a62188e, en UTC et en Berlin (573/575), et je l'ai confirmé. « tagesbericht/MeinZwillingPremium se peint sans poison » tombe : `undefined.heute`, props absentes ; c'est la 5e chute au lieu de 4.
 - **Mon erreur :** ma liste de 315 bancs prenait les lecteurs des fichiers touchés par leur chemin, mais pas ce banc transversal, qui rend tout composant exporté sans props. Le constat 6 plus bas est donc incomplet.
