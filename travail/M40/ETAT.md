@@ -200,3 +200,6 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 05.12 16:38Z — M40-R17 : Mein Zwilling @8425b97434, **GO de M11**. Correctif tb-ersatz ⑪ (2 lignes) ; voisins tagesbericht 1073 fichiers UTC 0 rouge, Berlin 1 rouge de charge vert rejoué seul. inbox/M3 « R17-mein-zwilling-pret ». Attend la revue des droits de M3.
 - 05.12 16:50Z — M40-R17 : « Mein digitaler Zwilling » EN PROD (M3 : train24, front 4673c252db, migration 112300 posée à 16:33Z, clé allumée à 16:46Z). Lot clos. R17 libre, mission demandée à M3.
 - 05.12 17:08Z — M40-P8 : int6 corrigée (K1-1, voie a) et poussée, `m10/a-integration-6-1204` @**08003c70d5** (prod 8de73ed3ef + lot Admin 9544f12474 contenus ; train24 4673c252db fusionné par M3 à la pose). Banc de composition a16e. Bancs UTC = Berlin tous verts. Rapport : A/integration-6.md ; §5 ; inbox/M3/20261205T170841Z-P8-int6-pret.md.
+- 05.12 ~17:45Z · RC : revue C (Offenbach) @c692460e37 → **NON** (C-4 : 3 inverses sans garde 55000 ; le reste conforme) (travail/M40/REVUE-RC-C.md)
+- 05.12 17:45Z — M40-P8 : C-4 de RC corrigé, `m10/c-integration-1204` @**07257f7ae9** (garde D43 sur 202010⁻¹, 202020⁻¹, 202030⁻¹ ; banc C-4 4/4 UTC = Berlin). inbox/M3/20261205T174507Z-P8-C-pret.md ; R17 prévenu (D1).
+- 05.12 ~17:55Z · RC : C-4 corrigé @07257f7ae9 → **GO pour C** (addendum de travail/M40/REVUE-RC-C.md)

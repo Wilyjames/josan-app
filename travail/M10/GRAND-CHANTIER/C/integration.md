@@ -365,3 +365,24 @@ Toutes AUS à la pose. Je n'allume rien. Ordre :
    - `ln:freigabe_buero_lnprojekt_1204`, `ln:nummer_kopf_1204` ;
    - `projekte:budget_bestellt_referenz_1204`, `projekte:ln_menge_ab_null_1204`, `projekte:ln_zeile_korrigieren_1204`, `projekte:lv_summe_tracker_1204`, `projekte:nachtrag_teilbetrag_1204`, `projekte:rechnung_mehrere_ln_1204`.
 3. `ln:versand_text_1204` et `ln:versand_spur_1204` : la refonte M12 est en prod (décision 92) ; il reste la porte visuelle et un GO de M3.
+
+## C — correction C-4 de RC (M40-P8, 05.12) — tête **07257f7ae9**
+RC a rendu NON sur c692460e37 pour un seul constat bloquant, C-4 (travail/M40/REVUE-RC-C.md) : aucun des 3 inverses de C n'avait de garde 55000 sous clé AN. Correction décidée par M3 (17:34Z), dans les **scripts de rollback seulement**. Migrations, edge et md5 inchangés.
+- **Commit 07257f7ae9**, en avance rapide depuis c692460e37. Un DO-block D43 en tête de chaque inverse, sur le modèle de 20261205100700⁻¹ : 55000 tant que la clé est « an », rien n'est touché. Le reste de chaque script n'a pas changé.
+- **Choix des clés** : chaque inverse lit la clé qui protège SON objet.
+  | inverse | clé | pourquoi |
+  |---|---|---|
+  | 202010⁻¹ (retire `ln_mail_verlauf_eintragen(bigint)`) | `ln:mail_verlauf_1204` | l'edge ln-mail n'appelle la fonction que sous cette clé (`index.ts`, `verlauf`) ; joué sous AN, la trace Verlauf se perdrait sans bruit |
+  | 202020⁻¹ (retire `ln_mail_buero_signiert(text[])`) | `ln:mail_signatur_pflicht_1204` | l'edge n'appelle la fonction que sous cette clé (`signaturPflicht`) ; joué sous AN, plus aucun envoi contrôlé ne partirait |
+  | 202030⁻¹ (rend `ln_nummer_ziehen` / `ln_nummer_zuordnen` à 20261204000100) | `ln:nummer_geburt_rolle_1204` | seule clé lue par la ligne que 202030 ajoute ; joué sous AN, l'Einsatzleitung reprendrait le refus 42501 |
+- **Banc neuf** `src/modules/projekte/lnVersand/__tests__/offenbach-1204-inverse-gardes-c4-pglite.test.js` (monde entier). Pour chaque inverse :
+  - la garde est en tête ;
+  - clé AN → 55000, message citant la clé, les 4 objets inchangés (md5) ;
+  - clé « aus » et clé absente → passe : 202010 et 202020 retirent leur fonction, 202030 rend les deux corps de 000100 **à l'octet** (md5 0bb10576… et 5e49a5b0…) ;
+  - rejouable.
+  Résultat : **4/4 en UTC et en Berlin**.
+- **Bancs de contrôle** sur 07257f7ae9 (t12 + src/modules/projekte/lnVersand + audit-* + design.*), UTC puis Berlin : 1442 verts. Les 5 rouges sont les défauts D-C3-5, -6, -8 ×2 et -10, déjà dans la liste voulue (C-5 de RC), identiques dans les deux fuseaux. Les registres lauf4 et t12 ne lisent pas supabase/rollback : rien à régénérer.
+- Pose : inchangée. Inverses : 202030⁻¹ → 202020⁻¹ → 202010⁻¹, **chaque clé AUS d'abord**.
+
+### Clés à allumer après la pose
+Inchangées : les 16 clés de la section précédente, toutes AUS. Je n'allume rien.

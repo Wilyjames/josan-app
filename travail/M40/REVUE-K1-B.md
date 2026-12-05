@@ -30,3 +30,16 @@
 
 ## Clés (toutes AUS à la livraison ; je n'allume rien)
 Ordre de P8 repris : glocke:panel_v2 puis einsatzsteuerung:avis_eine_pro_woche_1204 ; planung:fond_lesen_ohne_cas_1204 ; verwaltung:nicht_planbar_rueckzug_1204 ; rechte:rt_wieder_lesen_1204.
+
+## Addendum K1 (05.12 17:12Z) : points de la demande de M3 (inbox/M10/20261205T161602Z)
+1. **AUS = prod à l'octet** : rien de neuf dans le delta (K1-B-1). Les bancs AUS de B font partie des 50 fichiers de B rejoués : verts en UTC puis en Berlin.
+2. **Ordre d'allumage** : celui du rapport, repris au bas de ce fichier. Les 5 clés sont absentes de la prod (AUS à la livraison).
+3. **Aucun banc affaibli** : dans le delta, la seule résolution qui touche un banc est vertretung, où seul le commentaire change (K1-B-2). Les commits de P8 ne touchent aucun test.
+4. **Rouge register-v5, rejoué par K1 sur la tête f26d8c94d6** (UTC, `BANK_TMP` propre au scratchpad, variables factices D70) :
+   - hotfix-1113-register-v5.test.js seul : **19/19** ;
+   - hotfix-1113-register-v5-browser.test.js seul : **6/6** (2 min 40) ;
+   - hotfix-1113-register-v5-rendu-browser.test.js seul : **pas de verdict**. Il dépasse ma tranche de 10 minutes (timeout à 590 s, sans aucun rouge affiché). Les trois fichiers ensemble dépassent aussi 10 minutes.
+   Les règles imposent des morceaux de 10 minutes au plus, au premier plan. Je n'ai donc **ni reproduit ni infirmé** le rouge à trois fichiers, et je n'ai pas rejoué la prod pour ce banc. Je n'ai contourné aucune limite. Le build fait par le banc ne contient aucun domaine réel (grep : 0).
+   **Ce point reste ouvert** : la preuve « préexistant, identique sur 2a6dfe85c4, vert seul » repose sur le rapport de P8. Ce banc ne touche que le module ln (rendu de registre), et le delta de B ne contient aucune modification ln propre (seulement des fusions de prod). Mon GO tient ; M3 décide si ce point doit être prouvé avant la pose.
+5. **D70** : fait (140 assets, 0 domaine réel).
+L'int6 est déclarée prête (08003c70d5) : je passe dessus en priorité.

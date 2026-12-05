@@ -68,3 +68,57 @@ Croisement 137 B, que j'ai fait à l'avance contre 51df857101 :
 - **Fichiers** (`git merge-tree`) : avec le train23, conflits sur LIENS-LAUF-4/PLAN (à régénérer, D61), ETAT-CIBLE.json/.md (union D59) et vertretung (union). Avec le lot Admin : ETAT-CIBLE.json/.md, vertretung et le manifeste `ausstehend` (union). Ce sont des registres et des listes seulement.
 - **Clé** : `zwilling:admin_voll_1205` (AN en prod). Aucune migration de l'int6 ne la lit.
 Ce que je relirai sur la nouvelle tête : K1-1, les fusions de 8de73ed3ef et de 9544f12474 (unions sans doublon, t12, manifeste), et les bancs en UTC puis en Berlin.
+
+---
+# Relecture du delta 51df857101 → 08003c70d5 (K1, 05.12 17:25Z)
+- **SHA relu : `08003c70d5`** (« P8-int6-pret », inbox/M3/20261205T170841Z), en avance rapide depuis 51df857101. Commits : 5cdaf24f27 (fusion de 8de73ed3ef), 3e5f9d0d78 (fusion du lot Admin 9544f12474), 22d5e1f817 (K1-1), c98aad1ddf (g6 ② : ordre de retrait réel), 08003c70d5 (lauf4).
+
+## Verdict : **K1-1, K1-12 et K1-13 sont LEVÉS ; la porte reste NON à cause de K1-14 (la prod a encore bougé, et la fusion à venir touche du code).**
+
+**K1-1 levé.**
+- La garde de 201960⁻¹ (voie a de M3) fait un **contrôle global avant toute écriture**. Pour chacune des 4 `_fz_*`, il n'admet que **deux corps, propres à cette fonction** :
+  - le corps posé par 201960 ;
+  - le corps que l'inverse rend lui-même.
+  Tout autre corps donne 55000 et rien n'est écrit. Le bloc est en tête, après la garde de clé et avant tout `create or replace`.
+- J'ai recalculé les md5 de mon côté, à partir des fichiers (script K1, même découpe du prosrc que les bancs) :
+  - posés par 201960 = 3084f477…, 4b18b35e…, 7caa3ef6…, ae0e140d… ;
+  - rendus = f2d28c96…, 0725754a…, c079743c…, b32491de… = les corps de 20261130020000, 200100, 20261130160100 et 200110 = les corps écrits par l'inverse lui-même, à l'octet.
+  La provenance est écrite en commentaire.
+- **Ma sonde K1-1 rejouée** (monde entier, lot2 et lot3 AN) : après 101300⁻¹, 201960⁻¹ donne **55000**, et les 4 corps de M12 restent intacts (D3/D8 présents). Résultat identique en **UTC et en Berlin**.
+- a16 ⑤ : le dernier cas passe de « passe, corps d'avant M12 » à « **55000, M12 intact** ». C'est une assertion renforcée, acceptée par M3 à 16:04Z. S'y ajoutent les cas de la voie (a), qui passent tous :
+  - posé ×4 → passe ;
+  - rendu ×4 → passe sans rien changer ;
+  - mélange → 55000, 4 md5 inchangés ;
+  - corps d'une autre fonction → 55000 ;
+  - deux mutants (ancienne garde, « tout corps ») font tomber la vérification.
+  ①–④ ne changent pas.
+- g6 ② ④ :
+  - 201960⁻¹ refuse à sa place, puis la chaîne continue. Rejoué après le train20, il passe sans changer un octet.
+  - PROD_ZWISCHEN reçoit 102200, 100930 et 100940, par ajout. La seule ligne retirée est la liste, prolongée.
+  - Le monde SANS et le re-aller restent exigés à l'octet.
+
+**K1-12 et K1-13 levés pour 8de73ed3ef et 9544f12474.**
+- Les deux sont ancêtres de la tête.
+- Résolutions comparées à l'arbre automatique : les écarts ne portent que sur LIENS-LAUF-4/PLAN, ETAT-CIBLE.md/.json, vertretung et le manifeste.
+- Unions vérifiées :
+  - aucune migration perdue ni en double dans vertretung ;
+  - manifeste : 0 ligne perdue ;
+  - JSON valides ;
+  - les seules lignes ETAT-CIBLE « absentes » sont remplacées par une version plus complète : la ligne unique `zwilling:schritt_steuerung_1204` (note c, comme pour 51df857101), la ligne `netz:zurueck_garde_1205` de la prod (à l'octet ; 9544f12474 portait une version plus ancienne), et la bemerkung T1 prolongée par T1-greffe (préfixe identique).
+- Intouchables et lohn.js inchangés contre 8de73ed3ef.
+- **a16e** (100930 × 101300, 4 états, lot2 AN) : vert. Il couvre l'appel de `_fz_fs_soll` par `fuhrpark_fristen_ticken`.
+
+**K1-14 (bloque la porte) : la prod est maintenant le front `4673c252db`** (train24, 16:49Z : Mein Zwilling, M9, fichiers du lot Admin ; migration **112300**). 08003c70d5 ne la contient pas.
+- 137 B, croisement fait à l'avance :
+  - 112300 crée `tagesbericht_mein_zwilling_lesen` (neuve). Elle n'est ni redéfinie ni appelée par l'int6 : **pas de recouvrement SQL**.
+  - **Mais `git merge-tree` donne des conflits de CODE** sur `src/modules/tagesbericht/components/NetzCockpit.jsx` et `NetzRegelTest.jsx`. S'y ajoutent ANKER-APP-A-POSER, LIENS-LAUF-4/PLAN, ETAT-CIBLE.json/.md, vertretung et le manifeste.
+  - Fichiers communs aussi sans conflit : dialog-pglite, tagesbericht-basis-pglite, zwilling-admin-voll-1205-pglite.
+- Selon D136 et 137 B, une résolution à la main dans du code donne une **relecture obligatoire de la fusion**. Je la ferai dès « P8-int6-pret » sur la tête qui contient 4673c252db. Je relirai seulement cette fusion (les deux composants, les bancs Netz/Cockpit et Mein Zwilling, les unions) et les bancs en UTC puis en Berlin.
+
+## Bancs K1 sur 08003c70d5 (`--maxWorkers=1`, UTC PUIS Europe/Berlin)
+- Les 12 fichiers de test du delta, hors navigateur, plus a16c-ordre-de-pose, lot2-d7-d8-d10 et t12 : **15 fichiers, 194/194 UTC ; 194/194 Berlin**. Cela comprend a16 (⑤ nouveau), a16e, g6, vertretung, dialog, tagesbericht-basis, zwilling-admin-voll, lot3-serveur et l6-v2.
+- Les 4 fichiers navigateur du delta (lot3-fuhrpark, assistent-format, miete-leiste, projekt-lesend ; variables factices, `BANK_TMP` dans mon scratchpad) : **25/25 UTC ; 25/25 Berlin**.
+- Sonde K1-1 : 55000 et M12 intact, en UTC et en Berlin. Elle est retirée, jamais commitée.
+- db-manifest vergleich : **0 écart** (3172 acceptés).
+- Build D70 : **140 assets**, 0 sous-domaine de projet dans dist/ ; dist/ supprimé.
+- Je n'ai pas rejoué : fuhrpark 1612, lots 456, audit+design 1284, lauf4 entier. Je reprends les chiffres de P8.
