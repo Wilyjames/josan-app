@@ -320,3 +320,185 @@ export function signalEinmalAnbringen(repo, an) {
   Object.defineProperty(repo, "__signalEinmal", { value: true, enumerable: false });
   return repo;
 }
+
+// ============================================================
+//  LOT T3-bis (M40-T3B, 04.12.2026) — LA MÊME SOURCE, BRANCHÉE SUR LES AUTRES CANAUX.
+//  Clé CLIENT `netz:signal_einmal_kanaele_1204` (AUS = l'app d'hier, à l'octet). Décisions M10 n° 74, 75, 76.
+//   · `kanalKennung` : l'id commun d'une entrée de canal, en ne gardant que les objets qui sont des IDENTIFIANTS
+//     (n° 76 : TodoEcke — jamais un texte libre ni un nom ; le repli `x.id || x.mitarbeiter` de todo/logic.js et
+//     `x.key || x.baustelle` y mettent un nom quand l'id manque : refusé) ;
+//   · `kanalStand` : ce que chaque canal accroché sait de l'état, pour `gemeinsamerStand` (un canal non lu → null :
+//     jamais « erledigt » conclu sans lui) ;
+//   · `einmalVorratZu` : l'accroche du Tagesbericht (une ligne dans tagesbericht/components/WochenVorrat.jsx) — la réserve de la KW
+//     reconnaît l'Aufgabe de la TodoEcke qui dit LE MÊME fait, au lieu de proposer une seconde tâche ;
+//   · `einmalKanalMarkieren` : l'accroche générique proposée aux modules des autres postes (arbitrage M3) — une
+//     liste d'un canal, chaque entrée portant `signalEinmal` (id commun), les doublons du même fait repliés.
+//  Toujours pur, sans import. La décision 75 (aucune carte « Neue Benachrichtigung » pour une sœur qui reprend la
+//  place) est dans notifications/ankunft.js, sous la clé T3 (les lignes repliées n'existent que sous elle).
+// ============================================================
+/** La clé du lot T3-bis (client seulement). Seul « an » allume. */
+export const SIGNAL_EINMAL_KANAELE_SCHALTER = "netz:signal_einmal_kanaele_1204";
+/** Le lecteur de la carte, appelé à chaque usage : absent, en erreur, autre valeur que « an » → AUS. */
+const kanaeleAn = (an) => { try { return typeof an === "function" && an(SIGNAL_EINMAL_KANAELE_SCHALTER) === true; } catch { return false; } };
+
+// TodoEcke « Rechnung fehlt » : la clé de rechnungOffenListe (todo/logic.js) = `<semaine>|<n° de bloc>` — un identifiant ;
+// le repli `x.baustelle` (un nom de chantier) n'a pas de « | » suivi d'un numéro : refusé.
+const RE_KENNUNG = /^[0-9A-Za-z_-]{1,40}\|\d{1,4}$/;
+/**
+ * Décision M10 n° 76 : l'objet d'une entrée de la TodoEcke n'est accepté que s'il est un IDENTIFIANT.
+ *  · auto:anfrage / auto:beleg : l'objet doit être EXACTEMENT le `refId` que la TodoEcke a posé sur la tâche (l'id
+ *    de la demande) — sans refId (repli sur le nom du salarié) ou avec un autre : refusé ;
+ *  · auto:re : la clé de bloc `<semaine>|<n>` seulement (jamais le nom du chantier).
+ * → l'objet, ou null.
+ */
+export function todoKennung(e) {
+  const s = kanalSignal("todo", e);
+  if (!s || !s.objekt) return null;
+  const art = /^auto:([a-z_]+):/.exec(text(e.vorschlagKey) || text(e.quelle));
+  if (art && art[1] === "re") return RE_KENNUNG.test(s.objekt) ? s.objekt : null;
+  return text(e.refId) && text(e.refId) === s.objekt ? s.objekt : null;
+}
+
+/** L'id commun d'une entrée de canal, objet IDENTIFIANT seulement (n° 76 pour la TodoEcke) ; null sinon. Les autres
+ *  canaux : l'id de `kanalSignal`, sauf l'objet d'ensemble « gesamt » de la file (un compte, pas un objet). */
+// Le Postfach Kraftstoff RÉEL (kraftstoff/kraftstoffPostfach.js l.47, l.51) : `{ art: "anfrage", id: "anf:<demande>" }` et
+// `{ art: "beleg_fehlt", id: "feh:<demande>" }` — pas la forme `{ art: tankgeld|beleg }` de la table du registre (que
+// `kanalSignal` garde, ligne pour ligne, pour le banc ①). L'objet est l'id de la demande, comme la Glocke et la TodoEcke.
+const POSTFACH_ECHT = Object.freeze({ anfrage: ["kraftstoff_offen", "anf:"], beleg_fehlt: ["beleg_fehlt", "feh:"] });
+export function kanalKennung(kanal, eintrag) {
+  const k = text(kanal);
+  const echt = k === "postfach" && eintrag && typeof eintrag === "object" ? POSTFACH_ECHT[text(eintrag.art)] : null;
+  if (echt) { const id = text(eintrag.id); const s = id.startsWith(echt[1]) ? sig(echt[0], id.slice(echt[1].length), k) : null; return s && s.id ? s.id : null; }
+  const s = kanalSignal(k, eintrag);
+  if (!s || !s.id) return null;
+  if (k === "todo") return todoKennung(eintrag) ? s.id : null;
+  if ((k === "file" || k === "kompass" || k === "tagesbericht") && s.objekt === "gesamt") return null;
+  return s.id;
+}
+
+/** L'état d'une Aufgabe (statuts de todo/ et koordination/) ; statut inconnu → null (non lu, jamais deviné). */
+const TODO_STAND = Object.freeze({ offen: "neu", zugewiesen: "neu", in_arbeit: "in_arbeit", blockiert: "in_arbeit", unzureichend: "in_arbeit", geprueft: "erledigt", erledigt: "erledigt" });
+/**
+ * Ce qu'UN canal accroché sait de l'état d'un signal → un état de EINMAL_STAENDE, ou null = ce canal n'a pas été lu.
+ *   glocke : `glockeStand` ; todo : le statut de la tâche ; file | kompass | tagesbericht : présent et mesuré = « neu »,
+ *   « nicht gemessen » = null ; postfach | radar | material : `stand` s'il en porte un connu, sinon null.
+ * À passer à `gemeinsamerStand` : [{ kanal, stand: kanalStand(kanal, e) }].
+ */
+export function kanalStand(kanal, e) {
+  const k = text(kanal);
+  if (!e || typeof e !== "object") return null;
+  if (k === "glocke") return glockeStand(e);
+  if (k === "todo") return TODO_STAND[text(e.status)] || null;
+  if (k === "file" || k === "kompass" || k === "tagesbericht") return e.nichtGemessen ? null : "neu";
+  return EINMAL_STAENDE.includes(text(e.stand)) ? text(e.stand) : null;
+}
+
+/** L'Aufgabe de `todos` qui dit le même fait que l'id commun `id` (n° 76 : objet identifiant seulement), ou null. */
+export function einmalAufgabe(todos, id) {
+  const ziel = text(id);
+  if (!ziel || !Array.isArray(todos)) return null;
+  for (const t of todos) if (t && typeof t === "object" && kanalKennung("todo", t) === ziel) return t;
+  return null;
+}
+
+/**
+ * La règle (3) du Tagesbericht, étendue (utilisée par `einmalVorratZu`, l'accroche posée ; vorrat.js n'est pas touché).
+ * `alt` = aufgabeZurEntscheidung (lib/entscheidungen.js : refTabelle « entscheidungen », refId = id du fait), `an` = le
+ * lecteur de la carte. Rend une fonction de MÊME contrat `(todos, id) → tâche | null` :
+ *   · d'abord la réponse d'hier ; si elle trouve une tâche, c'est elle, telle quelle ;
+ *   · clé AUS (ou lecteur absent / en erreur) : la réponse d'hier, telle quelle (même objet, même null) ;
+ *   · clé AN, rien par la voie d'hier : la tâche de la TodoEcke qui dit le MÊME fait (`einmalAufgabe` sur l'id commun
+ *     du fait de la file) — la ligne dit alors « Aufgabe läuft » et n'offre plus une seconde tâche.
+ *     Ce que le texte d'hier (vorrat.js, règle (4)) refusait de deviner « par famille ou par texte » se lit désormais
+ *     par l'id commun, objet identifiant seulement : rien n'est deviné.
+ */
+export function einmalAufgabeZu(alt, an) {
+  if (typeof alt !== "function") return alt;
+  return function aufgabeZurEntscheidung(todos, id) {
+    const gestern = alt(todos, id);
+    if (gestern) return gestern;
+    if (!kanaeleAn(an)) return gestern;
+    const sid = text(id);
+    const regel = sid.split(":")[0];
+    const kennung = kanalKennung("tagesbericht", { regel, id: sid });
+    return (kennung && einmalAufgabe(todos, kennung)) || gestern;
+  };
+}
+
+/**
+ * L'ACCROCHE DU TAGESBERICHT, posée (une ligne, sur la ligne d'import de tagesbericht/components/WochenVorrat.jsx, qui y
+ * rebaptise `wochenvorrat` ; vorrat.js reste PUR et garde ses deux imports, banc vorrat ⑧). `alt` = wochenvorrat (vorrat.js),
+ * `an` = le lecteur de la carte. Rend une fonction de MÊME contrat :
+ *   · clé AUS (ou lecteur absent / en erreur), Aufgaben non lues (`todos` pas un tableau) : la réserve d'hier, MÊME objet ;
+ *   · clé AN : chaque fait SANS Aufgabe par la voie d'hier (règle (3) : refTabelle « entscheidungen », refId = id du fait)
+ *     reçoit l'Aufgabe de la TodoEcke qui dit le MÊME fait (`einmalAufgabeZu`, objet identifiant seulement), sous la forme
+ *     courte de vorrat.js ({ id, status, besitzerRolle }) → la ligne dit « Aufgabe läuft » et n'offre plus « Als Aufgabe ».
+ *     Copie : rien n'est modifié en place ; aucun fait ajouté ni retiré, aucun compte changé.
+ */
+export function einmalVorratZu(alt, an) {
+  if (typeof alt !== "function") return alt;
+  const finden = einmalAufgabeZu(() => null, an);
+  return function wochenvorrat(p) {
+    const r = alt(p);
+    const todos = p && typeof p === "object" ? p.todos : null;
+    if (!kanaeleAn(an) || !Array.isArray(todos) || !r || !Array.isArray(r.funktionen)) return r;
+    let neu = false;
+    const funktionen = r.funktionen.map((f) => {
+      const themen = (f.themen || []).map((th) => {
+        const faelle = (th.faelle || []).map((fall) => {
+          if (!fall || fall.aufgabe || fall.nichtGemessen) return fall;
+          const t = finden(todos, fall.id);
+          if (!t) return fall;
+          neu = true;
+          return { ...fall, aufgabe: { id: t.id || null, status: text(t.status) || null, besitzerRolle: text(t.besitzerRolle) || null } };
+        });
+        return { ...th, faelle };
+      });
+      return { ...f, themen };
+    });
+    return neu ? { ...r, funktionen } : r;
+  };
+}
+
+/**
+ * L'ACCROCHE GÉNÉRIQUE d'un canal (proposée aux modules des autres postes, une ligne chacun) : `liste` d'un canal →
+ * clé AUS : la MÊME liste (même objet). Clé AN : une entrée par fait — chaque entrée qui est le canal d'un des neuf
+ * signaux, objet identifiant, devient une COPIE portant `signalEinmal` ({ id, signal, kanal, ids }) ; les entrées
+ * suivantes du même fait sont repliées dans la première (`ids` les nomme : rien n'est perdu). Les autres entrées
+ * passent telles quelles. `idVon(e)` : l'identifiant de l'entrée dans son module (défaut : e.id, sinon e.key).
+ */
+export function einmalKanalMarkieren(kanal, liste, an, idVon = (e) => (e && (e.id ?? e.key ?? e.vorschlagKey)) ?? null) {
+  if (!kanaeleAn(an) || !Array.isArray(liste)) return liste;
+  const platz = new Map();
+  const aus = [];
+  for (const e of liste) {
+    const id = e && typeof e === "object" ? kanalKennung(kanal, e) : null;
+    if (!id) { aus.push(e); continue; }
+    const eigen = String(idVon(e) ?? "");
+    if (platz.has(id)) { aus[platz.get(id)].signalEinmal.ids.push(eigen); continue; }
+    platz.set(id, aus.length);
+    aus.push({ ...e, signalEinmal: { id, signal: id.split(":")[0], kanal: text(kanal), ids: [eigen] } });
+  }
+  for (const i of platz.values()) { Object.freeze(aus[i].signalEinmal.ids); Object.freeze(aus[i].signalEinmal); }
+  return aus;
+}
+
+/**
+ * L'accroche proposée à la TodoEcke (le miroir de celle du Tagesbericht) : `vorschlaege` (Vorschläge auto) → clé AUS :
+ * la MÊME liste. Clé AN : sans les Vorschläge dont le fait a DÉJÀ une Aufgabe dans `todos` — prise par la voie de la
+ * file (« Als Aufgabe » du Tagesbericht / de l'Entscheidungsfeld : refTabelle « entscheidungen », refId = id du fait)
+ * ou par un autre Vorschlag repris (id commun, objet identifiant). Un Vorschlag sans identifiant (n° 76) reste.
+ */
+export function einmalOhneAufgabe(vorschlaege, todos, an) {
+  if (!kanaeleAn(an) || !Array.isArray(vorschlaege) || !Array.isArray(todos)) return vorschlaege;
+  const belegt = new Set();
+  for (const t of todos) {
+    if (!t || typeof t !== "object") continue;
+    const ueberFile = text(t.refTabelle) === "entscheidungen" ? kanalKennung("file", { regel: text(t.refId).split(":")[0], id: text(t.refId) }) : null;
+    const id = ueberFile || kanalKennung("todo", t);
+    if (id) belegt.add(id);
+  }
+  if (!belegt.size) return vorschlaege;
+  const aus = vorschlaege.filter((v) => { const id = v && typeof v === "object" ? kanalKennung("todo", v) : null; return !id || !belegt.has(id); });
+  return aus.length === vorschlaege.length ? vorschlaege : aus;
+}
