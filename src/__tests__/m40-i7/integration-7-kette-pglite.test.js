@@ -67,7 +67,15 @@ describe("M40-I7 · intégration 7 — la chaîne entière", () => {
     const pos = NEU.map((m) => alle.indexOf(`${m}.sql`));
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
     // rien de l'int6 entre les lots : 202100 suit la dernière migration 2021xx de l'int6 (201990)
-    expect(alle[pos[0] - 1]).toBe("20261204201990_netz_schritt_ende_greffe.sql");
+    // M40-P8 (05.12, décision (a) de M3 23:41Z) : C (équipe Offenbach) porte 3 migrations numérotées entre 201990 et
+    // 202100 et posées APRÈS l'int7 (pose fichier par fichier, sans contrainte d'ordre croissant). Elles sont nommées ici ;
+    // hors d'elles, 202100 suit toujours 201990, et rien d'autre ne peut se glisser entre les deux.
+    const C_OFFENBACH = ["20261204202010_ln_mail_verlauf_1204.sql", "20261204202020_ln_mail_signatur_1204.sql",
+      "20261204202030_ln_nummer_geburt_rolle_1204.sql"];
+    const ohneC = alle.filter((f) => !C_OFFENBACH.includes(f));
+    expect(ohneC[ohneC.indexOf(`${NEU[0]}.sql`) - 1]).toBe("20261204201990_netz_schritt_ende_greffe.sql");
+    const i1990 = alle.indexOf("20261204201990_netz_schritt_ende_greffe.sql");
+    expect(alle.slice(i1990 + 1, pos[0])).toEqual(C_OFFENBACH);   // entre 201990 et 202100 : exactement les 3 de C
     const t = lies(E201910);
     expect(md5(t)).toBe(MD5_201910);
     expect(md5(t)).not.toBe(MD5_201910_ALT);
