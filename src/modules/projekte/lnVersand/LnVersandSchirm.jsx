@@ -59,7 +59,7 @@ const CSS = `
 :root[data-theme="dark"] .lnv-meldung{border-left-color:#ff8a80}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lnv-ok{color:#6fd08c}:root:not([data-theme="light"]) .lnv-warn{color:#f2b65a}:root:not([data-theme="light"]) .lnv-err{color:#ff8a80}:root:not([data-theme="light"]) .lnv-fehler{color:#ff8a80}:root:not([data-theme="light"]) .lnv-meldung{border-left-color:#ff8a80}}   /* sombre automatique du système (revue train16 R3) */
 .lnv-fuss{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
-@media (max-width:560px){.lnv-feld,.lnv-feldzeile>.lnv-feld{max-width:none;flex-basis:100%}.lnv .lnv-feldzeile>button,.lnv .lnv-fuss>button{width:100%}.lnv-raster{grid-template-columns:minmax(0,1fr)}.lnv .lnv-reiter{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.lnv .lnv-reiter::-webkit-scrollbar{display:none}.lnv .lnv-reiter>.pa2-reit{flex:0 0 auto}}
+@media (max-width:560px){.lnv-feld,.lnv-feldzeile>.lnv-feld{max-width:none;flex-basis:100%}.lnv .lnv-feldzeile>button,.lnv .lnv-fuss>button{width:100%}.lnv-raster{grid-template-columns:minmax(0,1fr)}.lnv .lnv-reiter{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.lnv .lnv-reiter::-webkit-scrollbar{display:none}.lnv .lnv-reiter>.pa2-reit{flex:0 0 auto}.lnv .lnv-reiter[data-mehr="rechts"]{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}.lnv .lnv-reiter[data-mehr="links"]{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent)}.lnv .lnv-reiter[data-mehr="beide"]{-webkit-mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
 :root[data-theme="dark"] .lnv-ok{color:#6fd08c}:root[data-theme="dark"] .lnv-warn{color:#f2b65a}:root[data-theme="dark"] .lnv-err{color:#ff8a80}:root[data-theme="dark"] .lnv-fehler{color:#ff8a80}
 .kf-lt[data-pj-gruppe="lnversand"] [data-pj-teil]:not([data-pj-teil="lnversand"]){display:none}
 .kf-lt[data-pj-gruppe="lnversand"] [data-pj-haupt]{display:none}
@@ -96,8 +96,16 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
   useEffect(() => {   // 390 : une seule ligne défilante ; l'onglet actif reste visible (revue M3 int15 #24)
     const nav = reiterRef.current; const n = nav && nav.querySelector(".pa2-reit-an"); if (!n) return;
     const a = n.getBoundingClientRect(), b = nav.getBoundingClientRect();
-    if (a.left < b.left) nav.scrollLeft -= b.left - a.left; else if (a.right > b.right) nav.scrollLeft += a.right - b.right;
+    const rand = nav.scrollWidth > nav.clientWidth ? 32 : 0;   // hors du fondu
+    if (a.left < b.left + rand) nav.scrollLeft -= b.left + rand - a.left; else if (a.right > b.right - rand) nav.scrollLeft += a.right - (b.right - rand);
   }, [reiter]);
+  useEffect(() => {   // revue M10-C2 (V-C2-1) : un fondu dit qu'il y a d'autres onglets hors champ, à gauche ou à droite
+    const nav = reiterRef.current; if (!nav) return undefined;
+    const merken = () => { const l = nav.scrollLeft > 1, rr = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1;
+      nav.dataset.mehr = l && rr ? "beide" : l ? "links" : rr ? "rechts" : ""; };
+    merken(); nav.addEventListener("scroll", merken, { passive: true }); window.addEventListener("resize", merken);
+    return () => { nav.removeEventListener("scroll", merken); window.removeEventListener("resize", merken); };
+  }, [d]);
 
   const schreiben = async (fn, okText) => {
     setLaeuft(true);
@@ -222,25 +230,28 @@ function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
     const r = await lnMailAufruf("vorschau", { projekt_key: scope, text: text || null });
     setVorschau(r);
   };
+  const echt = vorschau && !vorschau.laedt && vorschau.vorschau ? vorschau.vorschau : null;
   const lokal = { betreff: K.variablenFuellen(betreff || basisB, BEISPIEL, { einzeilig: true }) + " [LN F-2026-0001]", text: K.variablenFuellen(text || basisT, BEISPIEL) };
   return (
     <div className="lnv-teil">
       <label className="lnv-feld lnv-feld-breit">{tt("Betreff")}
-        <input className="inp" disabled={!darf} maxLength={300} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => setBetreff(e.target.value)} /></label>
+        <input className="inp" disabled={!darf} maxLength={300} value={betreff} placeholder={basisB} onFocus={() => setFeld("betreff")} onChange={(e) => { setBetreff(e.target.value); setVorschau(null); }} /></label>
       <label className="lnv-feld lnv-feld-breit">{tt("Text")}
-        <textarea className="inp" rows={8} disabled={!darf} maxLength={K.TEXT_MAX} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => setText(e.target.value.slice(0, K.TEXT_MAX))} />
+        <textarea className="inp" rows={8} disabled={!darf} maxLength={K.TEXT_MAX} value={text} placeholder={basisT} onFocus={() => setFeld("text")} onChange={(e) => { setText(e.target.value.slice(0, K.TEXT_MAX)); setVorschau(null); }} />
         <span className={text.length > K.TEXT_MAX - 200 ? "lnv-fehler" : "lnv-meta"}>{text.length} / {K.TEXT_MAX}</span></label>
       {darf && <div className="lnv-vars" aria-label={tt("Variablen einfügen")}>{K.VARIABLEN.map((v) => <button key={v} className="btn-ghost sm" onClick={() => einfuegen(v)}>{`{${v}}`}</button>)}</div>}
       <p className="pa2-hinweis">{tt("Variablen werden beim Versand gefüllt. Keine Personennamen. Der Betreff erhält immer die LN-Nummern, z. B. [LN F-2026-0001]. Leer = Standard.")}</p>
-      <span className="lnv-abschnitt">{tt("Vorschau")}</span>
-      <div className="lnv-vorschau" data-anker="ln-versand.vorschau"><strong>{lokal.betreff}</strong>{"\n\n"}{lokal.text}</div>
+      {/* Revue M10-C2 (V-C2-1) : UN seul aperçu — celui du LN réel remplace l'aperçu d'exemple tant que le texte ne change pas */}
+      <span className="lnv-abschnitt">{echt ? tt("Vorschau mit echtem LN") : tt("Vorschau")}</span>
+      {echt
+        ? <div className="lnv-vorschau" data-anker="ln-versand.vorschau" data-echt="ja"><strong>{echt.betreff}</strong>{"\n\n"}{echt.text}{Array.isArray(vorschau.abgewiesen) && vorschau.abgewiesen.length ? `\n\n${tt("Nicht versendet (A-Nummer mehrdeutig oder andere Variante):")} ${vorschau.abgewiesen.map((x) => x.nummer || x.id).join(", ")}` : ""}</div>
+        : <div className="lnv-vorschau" data-anker="ln-versand.vorschau"><strong>{lokal.betreff}</strong>{"\n\n"}{lokal.text}</div>}
+      {vorschau && vorschau.laedt && <p className="pa2-hinweis">{tt("Wird geladen …")}</p>}
+      {vorschau && !vorschau.laedt && !vorschau.vorschau && <p className="pa2-hinweis">{vorschau.meldung || tt("Keine Vorschau möglich.")}</p>}
       <div className="lnv-fuss">
         {darf && <button className="btn-prim" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { betreff: betreff.trim() || null, text: text.trim() || null }), "Standardnachricht gespeichert.")}>{tt("Speichern")}</button>}
         {scope !== "*" && <button className="btn-ghost sm" onClick={echteVorschau}>{tt("Vorschau mit echtem LN")}</button>}
       </div>
-      {vorschau && (vorschau.laedt ? <p className="pa2-hinweis">{tt("Wird geladen …")}</p>
-        : vorschau.vorschau ? <div className="lnv-vorschau"><strong>{vorschau.vorschau.betreff}</strong>{"\n\n"}{vorschau.vorschau.text}{Array.isArray(vorschau.abgewiesen) && vorschau.abgewiesen.length ? `\n\n${tt("Nicht versendet (A-Nummer mehrdeutig oder andere Variante):")} ${vorschau.abgewiesen.map((x) => x.nummer || x.id).join(", ")}` : ""}</div>
-        : <p className="pa2-hinweis">{vorschau.meldung || tt("Keine Vorschau möglich.")}</p>)}
     </div>
   );
 }
@@ -316,7 +327,8 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
           <input className="inp" placeholder={tt("Grund für erneutes Senden")} value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
         <button className="btn-ghost sm" disabled={grund.trim().length < 3} title={grund.trim().length < 3 ? tt("Bitte einen Grund angeben (mindestens 3 Zeichen).") : undefined} onClick={() => senden("erneut")}>{tt("Erneut senden")}</button>
       </div>}
-      {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-fehler" role="alert">{antwort.meldung || tt("Nicht gesendet.")}</div>}
+      {scope !== "*" && darfSenden && grund.trim().length < 3 && <p className="pa2-hinweis">{tt("Bitte einen Grund angeben (mindestens 3 Zeichen).")}</p>}
+      {antwort && !antwort.laedt && !antwort.ok && <div className="lnv-meldung" role="alert"><span className="lnv-meldung-t">{antwort.meldung || tt("Nicht gesendet.")}</span></div>}
       {verpasst.length > 0 && <>
         <span className="lnv-abschnitt">{tt("Verpasste Termine — Versand nachholen?")}</span>
         <div className="lnv-liste">{verpasst.map((v) => (
