@@ -204,3 +204,4 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 05.12 17:45Z — M40-P8 : C-4 de RC corrigé, `m10/c-integration-1204` @**07257f7ae9** (garde D43 sur 202010⁻¹, 202020⁻¹, 202030⁻¹ ; banc C-4 4/4 UTC = Berlin). inbox/M3/20261205T174507Z-P8-C-pret.md ; R17 prévenu (D1).
 - 05.12 ~17:55Z · RC : C-4 corrigé @07257f7ae9 → **GO pour C** (addendum de travail/M40/REVUE-RC-C.md)
 - 05.12 ~19:20Z · RC : preuve 137 C/int6 train26 préparée depuis le dépôt (travail/M3/preuve137C-train26.md) ; lecture staging/prod NON faite (hors de mes règles), requête unique fournie à M3
+- 05.12 19:29Z — M40-R17 : hotfix « Mein Zwilling premium » prêt, `m10/mein-zwilling-premium-1205` @e44a62188e (prod train25 9a974c34a3), clé ui:mein_zwilling_premium_1205 AUS = prod à l'octet ; variante sans trait (M3 18:20Z). Ligne §5, rapport A/zwilling-premium.md, inbox/M3. D1 en pause (245070d4f0).
