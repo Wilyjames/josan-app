@@ -12,7 +12,7 @@
 //      tage ≥ 7 OU entfallen_tage ≥ 7 (la règle du radar) ; aucune écriture
 //   ④ inverse : 55000 sous la clé ; retire les 3 fonctions ; re-aller = le fichier
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";   // M40-I7B décision 139 : + vi (horloge figée)
 import fs from "node:fs";
 import path from "node:path";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
@@ -66,15 +66,20 @@ async function als(konto, sql, p) {
 const lage = (konto = "chefin") => als(konto, "select public.netz_signal_regler_material_lage() r");
 const zustand = () => q("select key, md5(value) m from public.app_state where key in ('state:material', 'plan:index', 'plan:week:2026-11-23') order by key");
 
+// M40-I7B (05.12) décision 139 (même voie que la décision 116) : « tage » se mesure contre now() ; les mouvements sont datés autour du
+// 04.12 (tag(), JETZT). L'horloge du banc est FIGÉE à JETZT (Date simulée ; le now() de PGlite la suit — sa wasm lit Date.now()) et avance
+// d'elle-même : le banc ne dépend plus du jour. Aucune assertion ni borne ne change.
 beforeAll(async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(JETZT), shouldAdvanceTime: true });   // M40-I7B décision 139
   db = await weltAufbauen();
+  expect((await eins("select (now() at time zone 'utc')::date::text d")).d, "horloge du banc figée au 04.12").toBe("2026-12-04");   // M40-I7B décision 139
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" });
   await db.exec("select set_config('josan.intern', 'on', false)");
   for (const [k, v] of [["state:material", MATERIAL], ["plan:index", ["2026-11-23"]], ["plan:week:2026-11-23", WOCHE]]) {
     await q("insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
   }
 }, 1_800_000);
-afterAll(async () => { await db?.close(); });
+afterAll(async () => { await db?.close(); vi.useRealTimers(); });   // M40-I7B décision 139 : + useRealTimers
 
 describe("① le fichier 202220", () => {
   it("_mat_rg_positionen = _mat_rg_soll (196300) à l'octet jusqu'à « continue when not ueber; » + lignes « -- lot T6a-bis » ; posé = le fichier", async () => {
