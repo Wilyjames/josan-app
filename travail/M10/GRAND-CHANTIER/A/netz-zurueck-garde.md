@@ -61,3 +61,8 @@ mesures AVANT la garde, migration jouée, mesures APRÈS (clé AUS puis AN).
 ## Clés à allumer après la pose
 1. `read_from["netz:zurueck_garde_1205"] = "an"` — aucune condition préalable (la garde ne lit que la décision déjà posée). L'éteindre agit aussitôt.
 Aucune donnée manquante.
+
+## Fusion de la prod afd5b1e51c (D67) et D68
+- **4291a90c71** : merge de afd5b1e51c (adac-speichern, 7 fichiers fuhrpark, aucune migration) sur 31773f1c32. Aucun conflit. **Tête du lot 29 : 4291a90c71.**
+- Rejeu sur 4291a90c71 : banc du lot + t12-etat-cible + vertretung **44/44 en UTC et en Berlin** ; manifeste **0 écart ×2** ; build (factice) **140**.
+- D68 : 22023 accepté (raison : fehlerAus, ci-dessus). R1 reste signalé à M3 par M40 en §5, non touché.
