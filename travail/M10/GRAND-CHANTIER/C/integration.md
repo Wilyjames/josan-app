@@ -460,7 +460,7 @@ Nouvelle liste ordonnée de C : **15 clés**. `projekte:nachtrag_teilbetrag_1204
    9. `projekte:budget_bestellt_referenz_1204` ; 10. `projekte:ln_menge_ab_null_1204` ; 11. `projekte:ln_zeile_korrigieren_1204` ; 12. `projekte:lv_summe_tracker_1204` ; 13. `projekte:rechnung_mehrere_ln_1204`.
 3. 14. `ln:versand_text_1204` et 15. `ln:versand_spur_1204`, après la porte visuelle et un GO de M3.
 
-## C sur le train25 + int6 posée (M40-P8, 05.12 ~21:40 – 06.12 23:06Z) — branche `p8/c-sur-train25-1205`, tête **b018cd7460**
+## C sur le train25 + int6 posée (M40-P8, 05.12 ~21:40–23:06Z) — branche `p8/c-sur-train25-1205`, tête **b018cd7460**
 Demande de M3 (21:39Z) : l'int6 f7dcc0fc8d est POSÉE en prod (migrations 20:52Z, front 21:02Z). La branche C doit la contenir. Branche : 78df0b5901 → **b018cd7460**, en avance rapide. Merges seulement.
 
 ### 1. Commits
