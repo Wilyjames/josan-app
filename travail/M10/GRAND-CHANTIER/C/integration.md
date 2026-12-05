@@ -497,3 +497,15 @@ Inchangée : 20261204202010 → 202020 → 202030, puis l'edge `ln-mail`. Invers
 
 ### Clés à allumer après la pose
 La liste ordonnée des **15 clés** de C reste celle de la section précédente (« C sur le train25 »). `projekte:nachtrag_teilbetrag_1204` n'y figure plus : elle est couverte par B3 en prod. Toutes AUS ; je n'allume rien.
+
+## C — correction R-1 de RC (M40-P8, 05.12 ~23:16Z) — tête **b715f41bc6**
+RC a rendu NON sur b018cd7460 pour un seul constat, R-1 (inbox/M3/20261205T231443Z-RC-revue-C-int6-b018cd7460-NON.md) : la résolution de dcc0af8ed9 gardait le texte de la base pour des entrées d'ETAT-CIBLE que l'int6 avait réécrites.
+- **Commit b715f41bc6**, en avance rapide depuis b018cd7460, docs seulement. Repris TELS QUELS de f7dcc0fc8d :
+  - ETAT-CIBLE.json : `zwilling:schritt_steuerung_1204` (bemerkung M10-A9, lot t8) et `netz:schritt_ende_1204` (entrée enrichie). Aussi `fuhrpark:glocke_lot3_1205`, dont l'indentation diffère d'un caractère entre le train25 et l'int6 : c'est la version de la prod qui est prise ;
+  - ETAT-CIBLE.md : la ligne `zwilling:schritt_steuerung_1204` M10-A9 remplace celle du lot 32. Il n'y a toujours qu'une ligne.
+- **Règle** : quand C ne touche pas une entrée (même texte en 9a974c34a3 et en 78df0b5901), on prend le texte de la prod.
+- **Vérification par diff contre f7dcc0fc8d** : 0 entrée absente et 0 entrée différente, en .json comme en .md. En plus de la prod, il n'y a que l'apport de C : `ln:mail_verlauf_1204` et `ln:nummer_geburt_rolle_1204` dans le .json, 4 lignes de la section C dans le .md.
+- **Contrôles** : régénération lauf4 en Berlin → seul `erzeugtAm` diffère, non commité. `kontrollen --pruefen` : rc 0. t12-etat-cible + vertretung : 30/30 en UTC et en Berlin. Manifeste : 0 écart (3178) dans les deux fuseaux. Aucun code touché.
+
+### Clés à allumer après la pose
+Inchangées : les 15 clés de C, toutes AUS. Je n'allume rien.
