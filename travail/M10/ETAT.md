@@ -1069,3 +1069,6 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Int6** : G6 a poussé la décision 120 @d78e40c894 (g6 4/4, lot 149/149 UTC = Berlin). R17 relit, puis la fusion de la prod, puis la demande au §5 avec la tête finale.
 - **C** @e723c40373 : relu GO final ; à refusionner sur 08fbe1140e avant que M3 la juge.
 - **B** @4a2d53c4ff : RC relit (lot UTC 57/57, suite en file).
+
+## 05.12 05:50Z — accord de la propriétaire pour allumer
+- « ALLUME TTE LES CLEFS U AS MN ACCPRD » → décision 125. Demande d'allumage des 21 clés de l'int5 écrite au §5 pour M3, avec le cmp paie avant/après. M3 allume ; M10 n'écrit pas en prod.
