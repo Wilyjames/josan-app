@@ -131,7 +131,10 @@ for (const b of BREITEN) {
       expect((v.verlauf || []).some((z) => z.includes(s.nummer)), `écran LN-Versand : ${JSON.stringify(v.verlauf)}`).toBe(true);
       expect(v.mail && v.mail.anhaenge && v.mail.anhaenge[0] && v.mail.anhaenge[0].name, "pièce").toBe(`${s.nummer}.pdf`);
     });
-    defaut("DEFAUT D-C2-3 · ④ le LN-Manager atteint l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden »)", () => {
+    // M40-R17 (05.12), décision M10 119 : D-C2-3 est corrigé par la pose de M3 b00df8f9fd (lnb voit Projekte :
+    // 20261204400000 + roles.js, décision 106 ; c'est la migration 20261204400000 seule qui le fait passer, roles.js seul ne change rien)
+    // — l'`it.fails` passait en 390 et en 1280 ; durci en `it`, assertions inchangées (hier : defaut)
+    it("DEFAUT D-C2-3 · ④ le LN-Manager atteint l'écran LN-Versand (Vorschau, « Jetzt versenden », « Erneut senden »)", () => {
       const s = st(b, "4-lnb-erreicht-versand");
       expect(s.ok, JSON.stringify(s)).toBe(true);
       expect(s.erreicht, `menu lnb : ${JSON.stringify(R[b].lnbMenue)}`).toBe(true);
