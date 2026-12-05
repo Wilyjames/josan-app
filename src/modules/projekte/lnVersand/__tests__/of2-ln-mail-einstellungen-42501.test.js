@@ -24,6 +24,8 @@ async function ausfuehren(sql, werte) {
   catch (e) { await db.exec("rollback to savepoint pr"); return { data: null, error: { code: e.code, message: e.message } }; }
 }
 const ident = (x) => '"' + String(x).replace(/"/g, '""') + '"';
+/** Perturbation de banc (revue train 18) : nombre de mises à jour qui rendent [] sans rien toucher. */
+const STOERUNG = { leereUpdates: 0 };
 /** Le sous-ensemble de supabase-js utilisé par lnVersandDaten : from().update().eq().select(), insert().select(), upsert().select(). */
 const PostgREST = {
   from(tabelle) {
@@ -32,6 +34,7 @@ const PostgREST = {
       update(felder) {
         const cols = Object.keys(felder);
         return { eq(k, v) { return { select(ret) {
+          if (STOERUNG.leereUpdates > 0) { STOERUNG.leereUpdates--; return { data: [], error: null }; }   // une autre session a effacé / caché la ligne : la mise à jour ne touche rien
           return ausfuehren(`update ${t} set ${cols.map((c, i) => `${ident(c)} = $${i + 1}`).join(", ")} where ${ident(k)} = $${cols.length + 1} returning ${ret}`, [...cols.map((c) => felder[c]), v]);
         } }; } };
       },
@@ -123,6 +126,15 @@ describe("APRÈS : einstellungenSpeichern (mise à jour des seuls champs, sinon 
     const r = await alsLeitung(async () => { await einstellungenSpeichern("p-muster", { betreff: "A" }); return einstellungenSpeichern("p-muster", { betreff: "B" }); });
     expect(r.code).toBeUndefined();
     expect(r.zeilen.filter((z) => z.projekt_key === "p-muster").map((z) => z.betreff)).toEqual(["B"]);
+  });
+  it("revue train 18 : 23505 puis une 2e mise à jour qui ne touche AUCUNE ligne → erreur « keine_zeile », jamais « Gespeichert. »", async () => {
+    STOERUNG.leereUpdates = 2;   // 1re mise à jour : rien ; l'insertion de '*' (existante) → 23505 ; 2e mise à jour : rien
+    try {
+      const r = await alsLeitung(() => einstellungenSpeichern("*", { betreff: "Verloren" }));
+      expect(r.ok, "aucun succès rendu").toBeUndefined();
+      expect(r.code).toBe("keine_zeile");
+      expect(r.zeilen.find((z) => z.projekt_key === "*").betreff).not.toBe("Verloren");
+    } finally { STOERUNG.leereUpdates = 0; }
   });
   it("les gardes du serveur jugent toujours : adresse invalide → 23514", async () => {
     const r = await alsLeitung(() => einstellungenSpeichern("*", { an: ["Gross@Example.com"] }));
