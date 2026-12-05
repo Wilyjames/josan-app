@@ -34,7 +34,7 @@
 //  native (clause 459) ; aucun hook dans le composant : tout l'état vit
 //  dans `nav`, ce qui le rend jouable au banc sans DOM.
 // ============================================================
-import { tt } from "../../i18n.js"; import { usePasstPlatzhalter } from "../../lib/feldPassung.js"; import { blattFokus } from "./blattFokus.js";
+import { tt } from "../../i18n.js"; import { usePasstPlatzhalter } from "../../lib/feldPassung.js"; import { blattFokus } from "./blattFokus.js"; import { gemI } from "./emojiGemeinsam.jsx";   // M12 lot 5 : ui:emoji_gemeinsam_1205 (AUS : la loupe d'hier)
 import { kwLabel, kwVon, kwVerschieben, zahlDe, zaehlerText, einheitFuer, optionenNorm } from "./modulNavigation.js";
 
 const ZEILE = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", margin: "var(--sp-2) 0 0" };
@@ -120,7 +120,7 @@ export default function ModulNavigation({ nav, suche = true, filter = [], gruppe
     <div className="fsearch modnav no-print" data-modnav="kopf" data-modul={nav.modulId}>
       {suche !== false && (
         <div className="fsearch-bar" role="search">
-          <span className="fsearch-ic" aria-hidden="true">🔍</span>
+          <span className="fsearch-ic" aria-hidden="true">{gemI("🔍")}</span>
           <input type="search" value={nav.suche || ""} placeholder={suchPh} aria-label={platzhalter} ref={suchFeld} title={suchTitel}
             onChange={(e) => nav.setSuche(e.target.value)} />
           {nav.schmal && hatFacetten && (
