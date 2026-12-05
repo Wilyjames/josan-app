@@ -203,3 +203,4 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 05.12 ~17:45Z · RC : revue C (Offenbach) @c692460e37 → **NON** (C-4 : 3 inverses sans garde 55000 ; le reste conforme) (travail/M40/REVUE-RC-C.md)
 - 05.12 17:45Z — M40-P8 : C-4 de RC corrigé, `m10/c-integration-1204` @**07257f7ae9** (garde D43 sur 202010⁻¹, 202020⁻¹, 202030⁻¹ ; banc C-4 4/4 UTC = Berlin). inbox/M3/20261205T174507Z-P8-C-pret.md ; R17 prévenu (D1).
 - 05.12 ~17:55Z · RC : C-4 corrigé @07257f7ae9 → **GO pour C** (addendum de travail/M40/REVUE-RC-C.md)
+- 05.12 ~19:20Z · RC : preuve 137 C/int6 train26 préparée depuis le dépôt (travail/M3/preuve137C-train26.md) ; lecture staging/prod NON faite (hors de mes règles), requête unique fournie à M3
