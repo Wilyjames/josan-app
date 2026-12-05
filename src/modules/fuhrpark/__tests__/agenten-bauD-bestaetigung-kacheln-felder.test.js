@@ -95,7 +95,7 @@ describe("règle 1 · le Fuhrpark demande avant d'effacer, et dit ce qui ne revi
     expect(bloc).toMatch(IRREVERSIBLE);
     expect(bloc).toContain('okLabel: tt("Ja, Ereignis entfernen")');
     // Le bouton passe l'ÉVÉNEMENT, pas son seul id : sans lui, rien à nommer.
-    expect(BEREICH).toContain("onClick={() => loeschen(e)}>🗑</button>");
+    expect(BEREICH).toContain("onClick={() => loeschen(e)}>{fz4I(\"🗑\", { allein: true })}</button>");   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
   });
 
   it("④ A2-15 / A2-16 — l'assurance et la position de coût nomment leur argent", () => {
@@ -104,14 +104,14 @@ describe("règle 1 · le Fuhrpark demande avant d'effacer, et dit ce qui ne revi
     expect(vers).toContain("euro(summeV)");
     expect(vers).toMatch(IRREVERSIBLE);
     expect(vers).toContain('okLabel:tt("Ja, Vertrag löschen")');
-    expect(BEREICH, "le bouton passe le contrat entier").toContain("onClick={()=>loeschen(v)}>🗑</button>");
+    expect(BEREICH, "le bouton passe le contrat entier").toContain("onClick={()=>loeschen(v)}>{fz4I(\"🗑\", { allein: true })}</button>");   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
 
     const kfz = entre(BEREICH, "const loeschen = async (p) => {", "await fp.kfzKostenLoeschen(");
     expect(kfz).toContain("await frage({");
     expect(kfz).toContain("euro(Number(p.betrag) || 0)");
     expect(kfz).toMatch(IRREVERSIBLE);
     expect(kfz).toContain('okLabel: tt("Ja, Kostenposition entfernen")');
-    expect(BEREICH).toContain("onClick={() => loeschen(p)}>🗑</button>");
+    expect(BEREICH).toContain("onClick={() => loeschen(p)}>{fz4I(\"🗑\", { allein: true })}</button>");   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
   });
 
   it("⑤ A2-30 — le document du Fahrzeugpostfach dit ce qu'on perd", () => {

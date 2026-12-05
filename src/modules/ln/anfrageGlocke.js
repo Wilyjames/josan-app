@@ -59,3 +59,14 @@ export async function lnAnfrageGlockeNachUpload({ key, maId, name } = {}) {
     return (r && Number(r.entfernt)) || 0;
   } catch (e) { console.warn("[ln-anfrage] Glocke nach Upload", e); return 0; }
 }
+
+/** M10-B2 (04.12) — UNE RELANCE VERS D'AUTRES DESTINATAIRES (équipe → Sakra planifié entre-temps) : `anfordern` remplace
+ *  `empfaenger`, et les cloches des anciens destinataires n'étaient plus connues de personne (ni de la clôture, ni du dépôt).
+ *  Elles tombent ici, à la relance (ils ne sont plus destinataires). Même interrupteur que les deux retraits ci-dessus. */
+export function lnAnfrageAlteEmpfaengerAus(alt, empfaenger) {
+  if (!alt || !lnAnfrageMaErfuelltAn()) return 0;
+  const bleiben = new Set((Array.isArray(empfaenger) ? empfaenger : []).filter((e) => e && e.id).map((e) => e.id));
+  const ids = (alt.empfaenger || []).filter((e) => e && e.id && !bleiben.has(e.id)).map((e) => glockenId(alt, e));
+  if (ids.length) imHintergrund(ids);
+  return ids.length;
+}

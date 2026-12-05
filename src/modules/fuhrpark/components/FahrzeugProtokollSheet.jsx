@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fz4Toast, fzI, fzT, lot3An } from "../fzIkon.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -103,16 +103,16 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })();
       const r = await fp.protokollAnlegen({ ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}), fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current }); if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
+        selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current }); if (fzFotos.ohneNetz) toast && toast(fz4Toast("⚠", tt(FZ_FOTO_OHNE_NETZ_TEXT)), "warn");
       // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
       // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
       const zm = protokollZuordnungMeldung(r && r.zuordnung);
       const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
       // AUD-D10-303 (04.11.2026) : une écriture restée dans la file n'est pas « ✓ ».
       const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })();
-      if (wartet) toast && toast("⚠ " + tt(NICHT_GESENDET_PROTOKOLL), "warn");
-      else toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
-        + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit (le PV en file, lui, dit déjà « nachgesendet »)
+      if (wartet) toast && toast(fz4Toast("⚠", tt(NICHT_GESENDET_PROTOKOLL)), "warn");
+      else toast && toast(fz4Toast("✓", (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
+        + (zText ? " · " + zText : "") + fotoWartetZusatz(fzFotos, tt)), fzFotos.wartend || (zm && zm.art === "warn") ? "warn" : undefined);   // audit L6 : la photo qui attend le réseau se dit (le PV en file, lui, dit déjà « nachgesendet »)
       onClose && onClose();
     } catch (e) {
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
@@ -135,8 +135,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <div className="fns">{tt("Übergabe und Rückgabe finden im BETRIEB statt. Das Protokoll wird in der App ausgefüllt und auf dem Telefon unterschrieben.")}</div>
           </div>
           <div className="seg2" style={{ margin: "8px 0" }}>
-            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>{palette ? <PfeilIc d={PFEIL_UEB} /> : "➡ "}{tt("Übernahme")}</button>
-            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>{palette ? <PfeilIc d={PFEIL_RUECK} /> : "↩ "}{tt("Rückgabe")}</button>
+            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>{palette ? <PfeilIc d={PFEIL_UEB} /> : fzI("➡")}{tt("Übernahme")}</button>
+            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>{palette ? <PfeilIc d={PFEIL_RUECK} /> : fzI("↩")}{tt("Rückgabe")}</button>
           </div>
           {/* Corriger un champ efface le motif : il ne survit pas à sa réparation. */}
           <div className="fp-form" onInput={() => { if (fehler) setFehler(""); }}
@@ -147,7 +147,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 passent par tt() ; la date, elle, reste une date. */}
             {art === "uebernahme" && tuevSperre && (
               <div className="okrow warte" style={{ gridColumn: "1 / -1" }}>
-                ⛔ <span><b>{tt(tuevSperre.wort)} {tuevSperre.datum}</b>
+                {fzI("⛔")}<span><b>{tt(tuevSperre.wort)} {tuevSperre.datum}</b>
                   {" — " + tt(tuevSperre.hinweis)}</span></div>
             )}
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
@@ -186,9 +186,9 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <label className="lbl">{tt("Kilometerstand")} *
               {/* AUD-D10-301 (04.11.2026) : « 12.500 » est douze mille cinq cents km, pas 12,5 */}<ZahlFeld className="inp" min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />
               {letzte && Number(letzte.km) >= 0 && (
-                <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}
+                <span className="fns fz-prot-kmvor">{fzI("📍")}{tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? fzT("➡", tt("Übernahme")) : fzT("↩", tt("Rückgabe"))}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}
                   {(() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return false; } })()
-                    && <b className="fz-prot-ungesendet" style={{ color: lesbar(C.red) }} role="status"> · ⚠ {tt("nicht gesendet")}</b>}</span>
+                    && <b className="fz-prot-ungesendet" style={{ color: lesbar(C.red) }} role="status">{lot3An() ? <> · {fzI("⚠")}</> : " · ⚠ "}{tt("nicht gesendet")}</b>}</span>
               )}</label>
             <label className="lbl">{tt("Tankstand")}
               <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
@@ -217,7 +217,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               <SignaturPad onChange={setUnterschrift} />
             </div>
             {/* S11 : le motif du refus, écrit ici, et il y reste jusqu'à la correction. */}
-            {fehler && <div className="hint rot fp-form-fehler" style={{ gridColumn: "1 / -1" }}>✕ {fehler}</div>}
+            {fehler && <div className="hint rot fp-form-fehler" style={{ gridColumn: "1 / -1" }}>{fzI("✕")}{fehler}</div>}
             <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
               {/* S38 (11.09.2026) — cette signature ENGAGE : l'homme prend sur
                   lui les dégâts et les amendes. Les deux serrures de
@@ -244,7 +244,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                     return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(fuehrerscheinSperreHinweis(sp, selbst))}`;
                   })() : "")}
                 onClick={speichern}>
-                ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
+                {fzI("✓")}{art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
               <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
             </div>
           </div>

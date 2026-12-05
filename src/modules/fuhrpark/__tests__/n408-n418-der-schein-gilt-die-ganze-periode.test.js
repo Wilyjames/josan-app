@@ -103,7 +103,7 @@ describe("n°418 — un véhicule à l'atelier s'assigne, mais ça se dit et ça
 
   it("⑥ KETTE — la carte porte la bande, aux deux endroits, sans remplacer la Sperre TÜV", () => {
     expect(JSX.split("const warnung = fahrzeugWarnung(f);").length - 1).toBe(2);
-    expect(JSX.split('{!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}').length - 1).toBe(2);
+    expect(JSX.split('{!sperre && warnung && <div className="kf-abl kf-hinweis">{fz4I("⚠")}{tt(warnung)}</div>}').length - 1).toBe(2);   // M12 lot 4 (05.12, GO M3) : le texte vit sous fuhrpark:emoji_lot4_1205 (AUS = hier au caractère près)
     expect(JSX).toContain("fahrzeugWarnung");
   });
 });

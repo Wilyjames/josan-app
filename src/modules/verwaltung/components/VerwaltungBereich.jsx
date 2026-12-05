@@ -1037,7 +1037,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   }, [vw.maDokumente, vw.dokumentTypen, maId, dokGelesen]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
-  const [form, setForm] = useState(null);
+  const [form, setForm] = useState(null); const [dossierVon, setDossierVon] = useState(maId); if (dossierVon !== maId) { setDossierVon(maId); setForm(null); setFnEdit(false); setFnText(fn.join(", ")); }   // M10-B4 (04.12) : UN DOSSIER PAR PERSONNE — monté sans clé, le formulaire ✎ et l'éditeur des Funktionen survivaient au changement de personne et « Speichern » écrivait chez la suivante ; ils se ferment (état ajusté au rendu). Banc b4-madokumente-personwechsel-browser ; ligne repliée : l'écran ne gagne aucune ligne (1:1)
 
   // n°410-suite (K-0199) : pendant un vrai 401, le formulaire se fermait et le
   // toast disait « gespeichert » — la file avait RETENU l'écriture (n°404). Le

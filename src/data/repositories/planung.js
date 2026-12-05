@@ -24,7 +24,7 @@
 import { tagGeplant } from "../../lib/tagMarken.js"; import { demoWeltOhneNetz } from "../../lib/demoWeltNetz.js";   // FIX-TANK 08.11
 import { sGet, sSet, DEMO, dualSchreiben, istTeamModus, schreibungVormerken, sSeriell, frischGelesen,
   ausstehendeSchreibungen } from "../../lib/storage.js";
-import { torWache, mitWache } from "../../lib/torwache.js";
+import { torWache, mitWache } from "../../lib/torwache.js"; import { fondLesenOhneCasAn, fondLesen, fondUebernehmen } from "./planFondCas.js";   // M10-B1 (04.12, planung:fond_lesen_ohne_cas_1204, AUS) : une lecture de fond n'avance pas les empreintes CAS
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren } from "../../lib/woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
 // lettre du gabarit. Les tables sont le SECOND chemin d'enregistrement de la
@@ -798,7 +798,7 @@ function basisMerken(tag, week, { vomServer = false } = {}) {
 /** 09.10.2026 : l'écran qui ADOPTE une semaine lue avec `{ basis: false }`
  *  (temps réel, vague de chargement) la retient comme base, et seulement
  *  celle-là. Même garde de fraîcheur que la lecture. */
-export function planBasisUebernehmen(tag, week) { basisMerken(tag, week); }
+export function planBasisUebernehmen(tag, week) { if (week === undefined) return; if (fondLesenOhneCasAn()) fondUebernehmen(_fondKarten(), _fondBeiseite, tag); basisMerken(tag, week); }   // M10-B1 (04.12) : `undefined` = lecture tombée (App.jsx `.catch(() => undefined)`) : la base ne bouge pas ; `null` = semaine supprimée, inchangé
 /** Remettre la base EXACTEMENT où elle était. Sert quand une écriture
  *  fusionnée n'aboutit pas : la relecture qu'elle a faite en chemin a déplacé
  *  la base, et repartir de cette base-là ferait passer les changements du
@@ -896,7 +896,7 @@ const _planungRepositoryRoh = {
     }
     // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
-    const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
+    const tabellenLesen = (!basis && fondLesenOhneCasAn()) ? (t) => fondLesen(_fondKarten(), _fondBeiseite, [t], () => tabellenLesenOderGeraet(t)) : tabellenLesenOderGeraet;   // M10-B1 (04.12, AUS = tabellenLesenOderGeraet seul)   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
     const kvProbieren = ohneKv && planSchreibenEineLesungAn() && !_kvOffen.has(tag);   // P122 (lenteur 3.2) : AUS par defaut ; voir planSchreibenEineLesungAn
     let w, ausKv, kvUebergehen = false;   /* a2-droits ① : on ne saute la copie KV QUE si les tables ont vraiment rendu la semaine ; sinon elle est lue comme avant (sans elle, une semaine absente des tables rendrait null et la sauvegarde pourrait l'ecraser) */
     if (kvProbieren) { const [tw, kvKopf] = await Promise.all([tabellenLesen(tag), _elKopf(tag)]); w = tw; if (w && _elRapprochiert(tag, kvKopf)) { ausKv = null; kvUebergehen = true; } else { ausKv = await kv.readWeek(tag); } }   /* P122 v2 (19.11, M6.perf) : la copie KV n'est sautée que si SA tête (sKopf) porte la version déjà rapprochée ; sinon relue et rapprochée comme AUS (fin du fichier) */
@@ -1306,7 +1306,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
   if (!liste.length || liste.length > 60 || DEMO || !istTeamModus()) return einzeln();
   const tables = (await planungBackendBereit()) === "tables";
   const kvRoh = sGetViele(liste.map((t) => "plan:week:" + t), null).catch(() => null);
-  const ausTab = tables ? await tabellenLesenViele(liste).catch(() => null) : null;
+  const ausTab = tables ? await ((!basis && fondLesenOhneCasAn()) ? fondLesen(_fondKarten(), _fondBeiseite, liste, () => tabellenLesenViele(liste)) : tabellenLesenViele(liste)).catch(() => null) : null;   // M10-B1 (04.12, AUS = tabellenLesenViele seul)
   const kvWerte = await kvRoh;
   if (!kvWerte || (tables && !ausTab)) return einzeln();
   const je = new Map();
@@ -2224,3 +2224,6 @@ function _efLesenStart(tag) { return planEineInFlugAn() ? (_efGen.get(tag) || 0)
 function _efUeberholt(tag, g) { return g !== null && g !== undefined && (_efGen.get(tag) || 0) !== g; }
 /** Banc : files et compteurs vidés ; `ms` = la borne d'attente. */
 export function _efFuerBank(ms) { _efGesten.clear(); _efFluege.clear(); _efGen.clear(); if (ms != null) _efWarteMs = ms; }
+// M10-B1 (04.12.2026) — planFondCas.js : les cartes d'empreintes de la page, et celles des lectures de fond mises de côté.
+function _fondKarten() { return [_gelesen, _gelesenRoh, _k0311Woche]; }
+const _fondBeiseite = new Map();

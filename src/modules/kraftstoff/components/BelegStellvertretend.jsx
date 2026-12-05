@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
-import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js";   // HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
+import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV1 04.12 : LinienIcon = l icône de la marque (porte visuelle B2) ; HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
@@ -17,11 +17,11 @@ export function StellvertretendMarke({ beleg }) {
   if (!stv || typeof stv !== "object") return null;
   return (
     <div className="kf-chip" data-anker="kraftstoff.beleg-stellvertretend-marke" role="note"
-      style={{ display: "block", whiteSpace: "normal", margin: "6px 0", background: "var(--warn-bg, #fff4d6)", color: "var(--warn-fg, #6b4a00)" }}>
-      🛈 {tt(markeText(stv))}
+      style={{ display: "flex", alignItems: "flex-start", gap: "var(--sp-2)", whiteSpace: "normal", margin: "var(--sp-2) 0", padding: "var(--sp-2) var(--sp-3)", borderRadius: "var(--r-s)", background: "var(--st-warn-fl)", color: "var(--tinte)", textTransform: "none", letterSpacing: 0, fontSize: "var(--t-klein)", fontWeight: "var(--fw-text)", lineHeight: 1.45 }}>
+      <span aria-hidden="true" style={{ flex: "0 0 auto", display: "inline-flex", color: "var(--st-warn)", paddingTop: 2 }}><LinienIcon name="beleg" size={14} /></span><span>{tt(markeText(stv))}
       {stv.entfernt ? " · " + tt("Beleg entfernt (archiviert)") : ""}
       {stv.abweichung ? " · " + tt("Abweichung bestätigt") + (stv.abweichungGrund ? ": " + stv.abweichungGrund : "") : ""}
-      {(beleg.ersetzteDateien || []).length ? " · " + (beleg.ersetzteDateien.length) + " " + tt("ersetzte Datei(en) archiviert") : ""}
+      {(beleg.ersetzteDateien || []).length ? " · " + (beleg.ersetzteDateien.length) + " " + tt("ersetzte Datei(en) archiviert") : ""}</span>
     </div>);
 }
 

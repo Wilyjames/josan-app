@@ -257,7 +257,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
             onLos={losAendern(s.id)} onNachtrag={an ? (x) => antragOeffnen(x.id) : nachtrag} an={an}
             t={tStand && !tStand.fehler ? tStand.lose.find((x) => x.losId === s.id) : null} gesperrt={nachtragGesperrt(s.id)} />
         ))}{an && stand && reiter === "parameter" && <TrackerParameter projekt={projekt} nachtraege={(q.data && q.data.nachtraege) || []} darf={darf} onSpeichern={speichern} />}{an && stand && reiter === "lv" && <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} />}{/* T51 W6 : AN seulement — Parameter et LV du Tracker */}
-        {an && antragLos && tStand && !tStand.fehler && <TrackerAntrag projekt={projekt} losId={antragLos} param={trackerParam(projekt)}
+        {an && antragLos && tStand && !tStand.fehler && <TrackerAntrag key={antragLos} projekt={projekt} losId={antragLos} param={trackerParam(projekt)}
           lose={(projekt.lose || []).filter(Boolean).map((los) => ({ los, losT: (tStand.lose || []).find((x) => x.losId === los.id) })).filter((x) => x.losT)}
           nachtraege={(q.data && q.data.nachtraege) || []} akteur={akteur} darf={darfNachtrag} toast={toast}
           onSchliessen={() => setAntragLos(null)} onGeaendert={() => q.refetch && q.refetch()} />}{/* T51 W5 (ba-01) : AN seulement */}

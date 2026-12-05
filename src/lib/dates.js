@@ -288,7 +288,7 @@ const zuDatum=(x)=>{
   if(x instanceof Date)return isNaN(x)?null:x;
   const s=String(x==null?"":x).trim();
   if(!s)return null;
-  const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)){const t=new Date(s);if(!isNaN(t))return t;}const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);   // M10-B2 (04.12) : un horodatage complet garde son instant (comme monatDatum) — l'import du Rechnungsausgang range « 2026-08-10T22:00Z » pour le 11.08 de Berlin
   if(iso){const d=new Date(+iso[1],+iso[2]-1,+iso[3]);return DATUM_STRENG&&(d.getMonth()!==+iso[2]-1||d.getDate()!==+iso[3])?null:d;}   // jour LOCAL, pas UTC · D2 (interrupteur datum_streng, bas du fichier) : le 30.02 n'est pas le 02.03
   if(DATUM_STRENG){const de=deDatumInstant(s,true);if(de!==undefined)return de;}const d=new Date(s);return isNaN(d)?null:d;};   // D1 (datum_streng) : « JJ.MM.AAAA » se lit jour.mois
 
