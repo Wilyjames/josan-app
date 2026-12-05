@@ -9,6 +9,10 @@
 //     publiques sont alors celles du monde SANS (le même monde construit sans les 34 migrations), à l'octet ;
 //  ③ re-aller (les 34 migrations rejouées dans l'ordre de pose) : chaque fonction publique = celle d'avant, à l'octet.
 //  (Avant la garde, ① était rouge : les trois inverses passaient sans erreur et effaçaient les marques — sonde R17, rapport §120.)
+//  M40-P8 (05.12), décision D77 : la prod 20261205100000 (train19, M12) s'est posée ENTRE l'int5 et l'int6 et redéfinit
+//  material_bestand_ticken (née en 20261204200140, int5). ② suit donc l'ordre RÉEL de pose (int5, 100000, int6) : à rebours,
+//  l'inverse de 100000 se joue entre ceux de l'int6 et ceux de l'int5, et le monde SANS est aussi sans 100000 (ajout seul :
+//  aucune assertion retirée, aucune borne changée). ④ (D77 b) : 200140⁻¹ refuse 55000 tant que le corps n'est pas celui de 200140.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -27,7 +31,11 @@ const INT5 = ["20261204100050", "20261204200000", "20261204200010", "20261204200
 const INT6 = ["20261204200300", "20261204200310", "20261204200320", "20261204200500", "20261204200600", "20261204200700", "20261204200800",
   "20261204200900", "20261204201000", "20261204201300", "20261204201320", "20261204201950", "20261204201960", "20261204201970",
   "20261204201980", "20261204201990"];
-const POSE = [...INT5, ...INT6];
+// D77 (a) : hier POSE = [...INT5, ...INT6] ; les migrations de prod posées entre l'int5 et l'int6 s'y insèrent (ordre de pose réel)
+const PROD_ZWISCHEN = ["20261205100000"];
+const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6];
+const TICKEN = "public.material_bestand_ticken(timestamptz)";
+const MD5_200140 = "941feaa8110d330275720c205f29c491";   // corps posé par 20261204200140 (D77 b)
 
 const FAELLE = {
   "20261204100050": { f: "netz_motor_ticken", marken: ["-- lot T17", "-- lot T1-greffe"] },
@@ -43,7 +51,7 @@ const funktionen = async (w) => Object.fromEntries((await w.query(FUNKTIONEN)).r
 const body = async (f) => (await db.query("select string_agg(p.prosrc, E'\\n--\\n' order by p.oid) s from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1", [f])).rows[0].s;
 
 beforeAll(async () => {
-  const w = await weltAufbauen({ ohne: POSE.map((n) => `${datei(n)}.sql`) });   // le monde SANS les 34 migrations
+  const w = await weltAufbauen({ ohne: POSE_REEL.map((n) => `${datei(n)}.sql`) });   // le monde SANS les 34 migrations (D77 : et sans 100000)
   sans = await funktionen(w);
   await w.close();
   db = await weltAufbauen();
@@ -67,7 +75,7 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
     const vorher = await funktionen(db);
     await db.exec("begin");
     try {
-      for (const n of [...POSE].reverse()) {
+      for (const n of [...POSE_REEL].reverse()) {   // D77 (a) : 100000⁻¹ entre l'int6 et l'int5
         try { await db.exec(inv(n)); } catch (e) { throw new Error(`inverse ${n} refusé dans l'ordre inverse strict : ${e.code} ${e.message}`, { cause: e }); }
       }
       for (const { f, marken } of Object.values(FAELLE)) {
@@ -75,8 +83,29 @@ describe("décision M10 120 : 100050⁻¹, 201900⁻¹, 201910⁻¹ gardés cont
         expect({ f, marke: !!b && marken.some((m) => b.includes(m)) }).toEqual({ f, marke: false });
       }
       expect(await funktionen(db)).toEqual(sans);   // ② monde SANS, à l'octet (fonctions publiques)
-      for (const n of POSE) await db.exec(mig(n));   // ③ re-aller, dans l'ordre de pose
+      for (const n of POSE_REEL) await db.exec(mig(n));   // ③ re-aller, dans l'ordre de pose réel (D77)
       expect(await funktionen(db)).toEqual(vorher);
     } finally { await db.exec("rollback"); }
+  }, 1_800_000);
+
+  // ④ D77 (b) : 200140⁻¹ gardé contre l'effacement d'un corps postérieur de material_bestand_ticken
+  const tickenMd5 = async () => (await db.query("select md5(p.prosrc) m from pg_catalog.pg_proc p where p.oid = to_regprocedure($1)", [TICKEN])).rows[0]?.m ?? null;
+  it("④ D77 : 20261204200140⁻¹ refuse 55000 avec 100000 posée (corps inchangé), passe après 100000⁻¹ qui rend le corps de 200140", async () => {
+    const jetzt = await tickenMd5();
+    expect(jetzt, "le corps en place est celui de 100000, pas celui de 200140").not.toBe(MD5_200140);
+    await db.exec("begin");
+    try {
+      await expect(db.exec(inv("20261204200140"))).rejects.toMatchObject({ code: "55000", message: expect.stringContaining("20261205100000") });
+    } finally { await db.exec("rollback"); }
+    expect(await tickenMd5()).toBe(jetzt);
+    await db.exec("begin");
+    try {
+      for (const n of [...INT6].reverse()) await db.exec(inv(n));   // l'ordre de pose : l'int6 d'abord (gardes 120)
+      await db.exec(inv("20261205100000"));
+      expect(await tickenMd5()).toBe(MD5_200140);
+      await db.exec(inv("20261204200140"));
+      expect(await tickenMd5()).toBe(null);
+    } finally { await db.exec("rollback"); }
+    expect(await tickenMd5()).toBe(jetzt);
   }, 1_800_000);
 });
