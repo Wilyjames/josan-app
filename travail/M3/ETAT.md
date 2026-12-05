@@ -88,3 +88,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05.12 22:28Z — oui de la propriétaire : edge netz-vorschlaege redéployée (v12, staging puis prod), fuhrpark:fuehrerschein_d2_1204 AN, cmp IDENTIQUE, carte 1395 6a96d169f704.
 - 05.12 23:00Z — contrôle horaire : int7 GO K1 ; train25b attend M11 ; C attend la fusion de P8 ; disque 49 %.
 - 06.12 23:10Z — la propriétaire autorise durablement tout déploiement (« mon oui est pour tout »), hors refus listés ; noté dans DECISIONS-M40.
+- 05.12 23:20Z — ordre propriétaire : M3 travaille seule, sans demander d'autorisation (DECISIONS-M40).
