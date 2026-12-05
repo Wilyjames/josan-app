@@ -176,3 +176,11 @@ Suite :
 - relecture par **RC** (D20), juste après son verdict sur B ;
 - ligne en §5 (M10, ou M10 par M40) ;
 - pose et allumage par M3.
+
+## D69 — 05.12 07:50Z · lot 32 (fermeture de netz_steuerung_anwenden) sans T8 dans la base
+Le catalogue des 21 conditions et la clé zwilling:schritt_steuerung_1204 naissent avec T8 (int6), alors que M3 pose le lot 32 avant l'int6.
+Décision :
+1. Le bloc, ajouté au corps de 003700 sous la clé de T8, ne contrôle que les entrées de schritt_ende neuves ou changées. Retirer une entrée reste permis, une entrée inchangée ne bloque rien. Refus en 22023 avec le texte de T8.
+2. On ne copie pas le catalogue : il est lu dans la fonction de T8 par to_regprocedure. Si elle est absente, le catalogue est vide et tout schritt_ende neuf est refusé (côté fermé). La clé ne s'allume qu'après T8.
+3. Périmètre : netz_steuerung_anwenden seulement ; zurueck et echt_fortsetzen restent hors lot.
+4. Banc dans deux décors (sans T8, avec un catalogue factice), plus AUS à l'octet. Contrôle anticipé : merge-tree contre l'int6 @155f393566, avec les bancs T8 et « aucune fonction existante redéfinie » joués sur le monde fusionné.
