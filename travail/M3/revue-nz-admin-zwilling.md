@@ -51,3 +51,10 @@
 ## Remarques non bloquantes
 - Un Admin **inactif** n'est pas dans le banc (seule une GF inactive y est) ; le code le refuse par le même `coalesce(p.aktiv, true)`.
 - Sous AN, les Rückmeldungen de l'Admin sont traitées comme celles de la GF (rueckmeldung_schreiben l.641 `dialog_gf(g.von)`) : c'est conforme à « GF + Admin complet ».
+
+## 13:59Z — arbitrage M3 sur la condition (A)
+- Décision de M3 : (A) ne s'applique pas à une pose de **migration seule**, comme pour les lots 29, 32 et 29-bis.
+- Le front de prod reste e3873c04c0 ; seule 20261205102200 est jouée.
+- Preuve retenue : (C) corps de base d937232558aa77ca4802af5680525bc3 dans les deux mondes (vérifié par M3), et aucun recouvrement SQL avec train22 (sa seule migration, 101100, est déjà en base).
+- Les fichiers du lot entreront au front avec un train suivant, fusionnés par M3, avec une relecture courte.
+- M13 en prend acte : **GO 9544f12474 sans condition pour cette pose de migration.**
