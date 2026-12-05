@@ -71,7 +71,22 @@ const messen = async () => {
   };
   const offen = async (k) => { const r = await als(k, "select public.tagesbericht_gf_punkte_offen() r"); return typeof r === "object" ? r.darf_schliessen : r; };
   const planen = async (k) => { const r = await als(k, "select public.tagesbericht_zielgespraeche_uebersicht() r"); return typeof r === "object" ? r.darf_planen : r; };
-  const m = { gf, lesen: {}, schreiben: {}, offen: {}, planen: {} };
+  // les cloches de la GF : l'Einsatzleiter pose un point « Braucht GF » dringend (transaction ANNULÉE) ; qui les reçoit ?
+  const glocken = async () => {
+    const wer = Object.fromEntries(Object.entries(KONTEN).filter(([, v]) => v.sub).map(([k, v]) => [v.sub, k]));
+    await db.exec("begin");
+    try {
+      await q("select set_config('request.jwt.claims', $1, true)", [J({ sub: ziel, role: "authenticated" })]);
+      await db.exec("set local role authenticated");
+      await q("select public.tagesbericht_gf_punkt_setzen($1::date, null, true, 'Banc Admin voll', 'banc-admin-voll-punkt') r", [heute]);
+      await db.exec("reset role");
+      const n = await q("select n.empfaenger_id e, split_part(n.quelle_id, ':', 2) art from public.notifications n where n.quelle_id like 'tb:gf%'");
+      const r = {};
+      for (const x of n) (r[x.art] ||= new Set()).add(wer[x.e] || "inconnu");
+      return Object.fromEntries(Object.entries(r).map(([k, v]) => [k, [...v].sort()]));
+    } catch (e) { return `${e.code} ${e.message}`; } finally { await db.exec("rollback"); }
+  };
+  const m = { gf, lesen: {}, schreiben: {}, offen: {}, planen: {}, glocken: await glocken() };
   for (const k of ["master", "chefin", "teamleiter"]) {
     m.lesen[k] = await lesen(k); m.schreiben[k] = await schreiben(k); m.offen[k] = await offen(k); m.planen[k] = await planen(k);
   }
@@ -139,7 +154,25 @@ describe("clé AN : l'Admin écrit comme la GF", () => {
   });
 });
 
+describe("les cloches de la GF (décision M3 13:04Z : accepté sous AN, « GF + Admin complet »)", () => {
+  it("clé AN : « Braucht GF » (tb:gf) et « Dringend » (tb:gfd) vont à la GF ET à l'Admin, à AUCUN autre rôle ni compte inactif", () => {
+    expect(M.an.glocken).toEqual({ gf: ["chefin", "master"], gfd: ["chefin", "master"] });
+  });
+  it("clé AUS : la GF seule, comme avant la migration (jamais l'Admin)", () => {
+    expect(M.aus.glocken).toEqual({ gf: ["chefin"], gfd: ["chefin"] });
+    expect(M.vorAus.glocken).toEqual(M.aus.glocken);
+  });
+});
+
 describe("ⓐ AUS : la fonction d'hier", () => {
+  it("clé AUS (décision M3 13:04Z, sans clé client) : la réponse du serveur à l'Admin est celle d'hier — l'écran reste « Nur lesen »", () => {
+    // AdminLeseQuelle (NurLesen.jsx) montre « Nur lesen » si gf_punkte_offen.darf_schliessen === false ; DialogTagRahmen si rolle === "admin"
+    expect(M.aus.offen.master).toBe(false);
+    expect(M.aus.lesen.master).toEqual({ rolle: "admin", darf_schreiben: false });
+    expect(M.aus.schreiben.master).toMatch(/^42501 .*die Administration liest Rückmeldungen nur/);
+    expect(M.aus.planen.master).toBe(false);
+    for (const f of ["offen", "lesen", "schreiben", "planen"]) expect(M.aus[f].master, f).toEqual(M.vorAus[f].master);
+  });
   it("clé absente, « aus », « AN », « true » : chaque réponse identique à avant la migration", () => {
     expect(M.aus).toEqual(M.vorAus);
     for (const w of ["aus", "AN", "true"]) expect(M[`aus_${w}`], w).toEqual(M.vorAus);
