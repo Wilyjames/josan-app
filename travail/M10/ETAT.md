@@ -1062,3 +1062,10 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **D1** @01b5dd1585 : relecture D1-113 CODE GO ; R1 tranché (décision 123).
 - **B** @4a2d53c4ff (PB : merges prod et train 18, 118, D49) : relecture RC en cours.
 - M40 : 4 fenêtres actives (RC, R17, G6, I7B).
+
+## 05.12 05:42Z — point horaire
+- **L'int5 est EN PROD** (M3, 05:34Z) : prod = 08fbe1140e. 18 migrations, l'edge netz-vorschlaege v11, le front. cmp paie IDENTIQUE, carte INCHANGÉE, 0 erreur. **Toutes les clés AUS** ; M3 a écrit au journal les conditions d'allumage (netz:antrag_art_1204 seulement avec l'accord de la propriétaire, etc.). Verrou LIBRE.
+- Décision 124 / mission 19 : toutes les branches en attente fusionnent 08fbe1140e (int6, C, B, D1, int7-bis).
+- **Int6** : G6 a poussé la décision 120 @d78e40c894 (g6 4/4, lot 149/149 UTC = Berlin). R17 relit, puis la fusion de la prod, puis la demande au §5 avec la tête finale.
+- **C** @e723c40373 : relu GO final ; à refusionner sur 08fbe1140e avant que M3 la juge.
+- **B** @4a2d53c4ff : RC relit (lot UTC 57/57, suite en file).

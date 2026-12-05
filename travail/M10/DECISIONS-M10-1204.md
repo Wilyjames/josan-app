@@ -205,3 +205,10 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    Ce sont deux positions, deux causes. La décision 113 interdit seulement deux ZSS de Sicherung pour la même Schicht.
    R2 : quand la position du groupe gagnant manque au LV, la ZSS part en « nicht_im_lv » et ne passe pas à l'autre groupe : on ne devine jamais. La fiche docs/schalter/projekte-ln-abruf-vorschlag-1204.md devra l'écrire au prochain passage sur D1.
    R3 et R4 : rien à faire.
+124. L'int5 est posée en prod par M3 à 05:34Z : prod = m3/int5-1205 @08fbe1140e (86bb83e13b + régénération lauf4). Selon la décision 98 et la règle des deux comptes, toutes les branches en attente fusionnent 08fbe1140e par merge :
+   - int6 @d78e40c894 : après le GO de R17 sur le delta G6, dans le même relu ;
+   - C @e723c40373 ;
+   - B @4a2d53c4ff : après le verdict de RC ;
+   - int7-bis : fusion via l'int6 finale ;
+   - D1 @01b5dd1585.
+   Si les registres lauf4 (LIENS-LAUF-4.json, etc.) entrent en conflit, on les régénère par leur générateur, comme pour D28 ; jamais à la main. Chaque fusion est relue par une fenêtre qui ne l'a pas écrite. Les bancs sont rejoués en UTC et en heure de Berlin. Aucune clé ne s'allume : c'est M3 qui le fait, avec ses conditions écrites au journal du 05:34Z.
