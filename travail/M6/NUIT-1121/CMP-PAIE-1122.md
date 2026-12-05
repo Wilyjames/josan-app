@@ -1471,3 +1471,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - prod = 92fc1205c6
 
 - 2026-12-05T06:54:54Z · M3 · material:bestand_niedrig_server_1204 = an (staging 06:27Z, prod 06:28Z, cmp IDENTIQUE ; destinataire : le porteur de material_logistik, sinon dispo:material). 1er passage du cron 06:47Z : succeeded, 0 cloche (aucun article sous le minimum). Les 21 clés de l'int5 sont à « an » en prod.
+
+## 2026-12-05T07:10:35Z · M3 · ADAC speichern posé en PROD : m9/adac-speichern-1205 @afd5b1e51c (base 92fc1205c6)
+- diagnostic M9 : l'écran enregistre déjà adac, adacNummer et adacBis dans le KV, et le miroir est juste. Le trou était tSpeichern (double écrivain, chemin dualSchreiben), qui n'envoyait aucun champ ADAC. Il envoie maintenant adacSpalten(f).
+- correctif visuel annexe : le type de véhicule choisi (Auto/Bus) est enfin visible (jetons, plus aria-pressed).
+- en prod, en lecture seule : 21 véhicules, dont 3 avec adac=true, et 0 adacBis. Les dates n'ont jamais été saisies, ce n'est pas une perte.
+- bancs : 23/23 en UTC et en Berlin (7 rouges sur la base). 326 fichiers verts en Berlin ; en UTC, seule la garde d'environnement banc-spielen est rouge.
+- captures vues par M3.
+- staging : cmp IDENTIQUE, smoke 0 erreur.
+- prod : deploy 07:05:23Z → 07:06:11Z ; carte INCHANGÉE (1370 clés) ; cmp IDENTIQUE ; 0 erreur.
+- prod = afd5b1e51c
