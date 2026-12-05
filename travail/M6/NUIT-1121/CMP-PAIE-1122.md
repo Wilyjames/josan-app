@@ -1469,3 +1469,5 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
   - carte INCHANGÉE (nouvelle référence après les allumages : 1369 clés, fcbbca8787dd) ;
   - cmp IDENTIQUE ; 0 erreur.
 - prod = 92fc1205c6
+
+- 2026-12-05T06:54:54Z · M3 · material:bestand_niedrig_server_1204 = an (staging 06:27Z, prod 06:28Z, cmp IDENTIQUE ; destinataire : le porteur de material_logistik, sinon dispo:material). 1er passage du cron 06:47Z : succeeded, 0 cloche (aucun article sous le minimum). Les 21 clés de l'int5 sont à « an » en prod.
