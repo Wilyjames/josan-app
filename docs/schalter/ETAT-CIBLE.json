@@ -2762,6 +2762,16 @@
    "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
    "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
    "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "fuhrpark:glocke_lot2_1205",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/fuhrpark-glocke-lot2-1205.md",
+   "migration": "20261205100900_fuhrpark_glocke_lot2_d7.sql",
+   "bemerkung": "05.12 (M12, audit Glocke lot 2, D7/D8/D10 décidés par M3) : AUS (clé absente) = fuhrpark_tuev60_ticken, fuhrpark_fs60_ticken, _fz_tuev_soll, _fz_tuev60_soll et FuhrparkWaechter d'hier (résultat et textes à l'octet). AN = D7 : un ma: sans compte des paliers 60 TÜV/permis va à dispo:verwaltung comme dans glocke_senden (« · ohne App-Konto — », ziel dokumente, quelle inchangée) ; D8 : TÜV sans Kennzeichen → « Fahrzeug », serveur (20261205100910) et navigateur (fuhrpark/glockeLot2.js) ensemble ; D10 : permis 60 sans maDokumente → l'ancienne fiche state:fuhrpark.fuehrerscheine lue seule (20261205100920). Inverses : refusent 55000 sous la clé ; ordre 100920, 100910, 100900. RESTE AUS jusqu'au GO M3."
   }
  ]
 }
