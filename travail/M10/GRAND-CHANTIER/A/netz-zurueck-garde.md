@@ -66,3 +66,6 @@ Aucune donnée manquante.
 - **4291a90c71** : merge de afd5b1e51c (adac-speichern, 7 fichiers fuhrpark, aucune migration) sur 31773f1c32. Aucun conflit. **Tête du lot 29 : 4291a90c71.**
 - Rejeu sur 4291a90c71 : banc du lot + t12-etat-cible + vertretung **44/44 en UTC et en Berlin** ; manifeste **0 écart ×2** ; build (factice) **140**.
 - D68 : 22023 accepté (raison : fehlerAus, ci-dessus). R1 reste signalé à M3 par M40 en §5, non touché.
+
+## Build : contrôle D70
+Les builds de ce lot fixaient **les 4** variables de la session (`VITE_SUPABASE_URL_PRODUKTION`, `_KEY_PRODUKTION`, `_URL_STAGING`, `_KEY_STAGING`) à des valeurs factices (`http://127.0.0.1:9`, `sb_publishable_banc_ohne_prod`), et retiraient `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY` (`env -u`). Vérifié après coup, sans afficher les valeurs : **0 fichier de dist/ ne contient un domaine réel ni une clé réelle** ; `distPruefen` rend 0. Rien de dist/ n'est commité. Pas de build à refaire.

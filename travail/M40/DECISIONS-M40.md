@@ -190,3 +190,9 @@ Constat de RC : la session expose les 4 variables VITE_SUPABASE_*. Une build qui
 Règle pour toutes les fenêtres M40 : toute build (dist, SONDES_DIST, build 140) fixe **les 4** VITE_SUPABASE_* à des valeurs factices sur la ligne de commande. `env -u` ne marche pas : le garde banc-ohne-prod refuse la build (constat de R17). Après la build, on vérifie qu'aucune valeur réelle n'est dans dist/ (grep du domaine), sans afficher la valeur. Rien de dist/ n'est jamais commité.
 
 Ajout à D70, 08:01Z : le hook `.claude/hooks/session-start.sh` construit dist/ au démarrage avec les vraies valeurs. Toute fenêtre supprime donc dist/ et le reconstruit en factice avant ses bancs. Correctif du hook proposé à M10 et M3 (inbox/M10/20261205T080100Z-…) ; M40 ne touche pas main.
+
+## D71 — 05.12 08:11Z · lot 32 livré ; relecture par R17 ; int7-bis lancé sur la tête int6 actuelle
+- Lot 32 : m10/netz-anwenden-zu-1205 @78d84ac5f7, base afd5b1e51c. Migration 20261205100800 sous zwilling:schritt_steuerung_1204. Banc 11/11 UTC et Berlin, avec 3 rouges sans le bloc. Contrôle anticipé contre l'int6 : 130/130.
+- Relecture par **R17**, qui ne l'a pas écrit (D20), pendant que l'int6 attend la décision de M10 sur T15 ⑥.
+- Quand le lot 32 sera dans la prod et que l'int6 la fusionnera : **une seule ligne ETAT-CIBLE** pour zwilling:schritt_steuerung_1204 (celle de T8, plus une phrase sur le lot 32), sinon t12 rougit. Ce point est pour P8.
+- NZ fait int7-bis ② ③ maintenant sur l'int6 @155f393566. Un dernier petit merge viendra avec la tête int6 finale.
