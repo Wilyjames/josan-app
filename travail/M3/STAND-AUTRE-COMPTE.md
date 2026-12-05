@@ -86,5 +86,11 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 
 
 ### 20:13Z — train25 POSÉ
-- Prod = 9a974c34a3, carte 1382 6527acb99b17. **Toute branche prête doit CONTENIR 9a974c34a3.**
+- Prod = 9a974c34a3, carte 1382 6527acb99b17. **Toute branche prête doit CONTENIR f7dcc0fc8d.**
 - Suivant : int6 f7dcc0fc8d (GO K1), migrations 201960 puis 101300 dans une même fenêtre, puis front ; ensuite schritt_steuerung AN. Puis train25b, puis C (train26b).
+
+
+### 21:40Z — int6 POSÉE (train26a)
+- Prod = f7dcc0fc8d, carte 1394 fcea26bebd15. **Toute branche prête doit CONTENIR f7dcc0fc8d.**
+- 12 clés AN, dont zwilling:schritt_steuerung_1204. fuhrpark:fuehrerschein_d2_1204 attend le redéploiement de l'edge netz-vorschlaege (confirmation demandée à la propriétaire).
+- Suivant : train25b (M13 relit les fusions), puis C sur train25 (P8 → RC) à refondre sur f7dcc0fc8d, puis D1, puis int7.

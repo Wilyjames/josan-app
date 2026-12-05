@@ -1583,3 +1583,21 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Carte prod 1382, 6527acb99b17.
 - cmp, avant/après le deploy et après les clés : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE, prod f967c8e801d148708ddd17603f71d7be IDENTIQUE.
 - err24 0 ; smoke 0.
+
+## TRAIN26a — 05.12 (M3) — int6 f7dcc0fc8d (GO K1) : 17 migrations + front
+- Bancs M3 : 87 fichiers du delta 9a974c34a3..f7dcc0fc8d, verts en UTC puis en Berlin (809 + 1 échec attendu). P8 et K1 ont fait les bancs larges.
+- Preuve C : les 13 fonctions de base ont le md5 attendu, identique en staging et en prod. Aucune des 17 migrations n'était posée.
+- Migrations : staging 20:47:03–20:49:17Z, prod 20:49:49–20:52:08Z, une seule fenêtre chacune ; 201960 puis 101300 dans la même fenêtre. Les 14 md5 « après » sont égaux aux attendus dans les deux mondes.
+- Edge netz-vorschlaege : PAS redéployée. La CLI Supabase exige une confirmation de l'utilisatrice (garde-fou non contourné, question posée à la propriétaire). Elle ne sert qu'à fuhrpark:fuehrerschein_d2_1204, qui reste AUS.
+- Front : staging 20:57:25–20:58:04Z ; prod 21:01:44–21:02:28Z, bundle index-DkjGoSvn.js ; carte inchangée ; err24 +5 min : 0 ; smoke 0.
+- Clés AN, staging puis prod, avec un cmp dans les deux mondes après chaque étape :
+  - netz:paie_schritt_1204 et netz:stufe3_vorschlag_1204 (21:07Z) ;
+  - netz:verteilung_1204 (21:10Z), zwilling:verteilung_1204 (21:13Z) ;
+  - netz:signal_einmal_1204 (21:16Z), netz:signal_kanal_1204 (21:19Z), plus le cron netz-signal-digest (7,22,37,52) dans les deux mondes ;
+  - zwilling:funktion_regler_1204 (21:22Z), zwilling:eskalation_verantwortung_1204 (21:26Z), zwilling:schritt_ende_1204 (21:29Z) ;
+  - zwilling:kette_fusion_1204 et zwilling:rejeu_global_1204 (21:32Z) ;
+  - enfin zwilling:schritt_steuerung_1204 (21:35:41Z), après vérification read only en prod de netz_schritt_steuerung_ende_katalog() : propriétaire postgres, security definer, search_path="", md5 5346e48019201bf6149067c772babf03 = source, execute réservé à postgres et service_role.
+- Non allumées : fuhrpark:fuehrerschein_d2_1204 (edge), netz:kunde_stufe3_1204 et zwilling:signal_regler_1204 (non allumables).
+- Carte prod 1394, fcea26bebd15.
+- cmp après chaque étape : staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE, prod f967c8e801d148708ddd17603f71d7be IDENTIQUE.
+- err24 : 2 lignes « info Hook ran successfully », aucune erreur ; smoke 0.
