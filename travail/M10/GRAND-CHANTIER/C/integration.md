@@ -177,3 +177,123 @@ inventée sur `http://banc.invalid`), aucun nom de personne, aucune donnée de p
 1. M3 au GO : accepter les deux empreintes AUS reprises sur 24e94a47d2 (c0fa3b1ab7, preuve dans le message de commit) ?
 2. M3 au GO : les 2 entrées « ausstehend » ajoutées (a7d700c21f) — à retirer après la pose de 202010/202020, comme pour les autres lots.
 3. Toujours ouvertes : D-C2-4 (pt 57, choix client / grant ciblé), D-C2-3 (accès lnb, roles.js), lettres F/K/L/M avant le 14.12, fiche propriétaire 1–17.
+
+## C-bis (M40-CB, 05.12 ~01:45–02:45Z)
+
+**Branche `m10/c-integration-1204` @dc82df61bc** (poussée, sans force, depuis a7d700c21f), **base prod 36f731e830** (train 18 : M11 03cc8187a4,
+M12 b97d6436e7, M13 81d89dfe85 + lnb-projekte). Commits `M40-CB <m40@bus>`, sans attribution. Rien posé (ni staging ni prod), ni PR, ni main.
+Fenêtre neuve : n'a écrit ni C (M40-CI) ni sa relecture (M40-RC), conformément à D34.
+
+### 1. Fusion de la prod 36f731e830 — 425fe329f4 (merge, pas de rebase)
+Un seul conflit, celui annoncé : `src/modules/projekte/lnVersand/LnVersandSchirm.jsx` l. 332 (onglet Verlauf). Choix, ligne par ligne :
+- **la ligne d'erreur** (`antwort && !antwort.ok`) : même ligne modifiée des deux côtés (C l'avait laissée = base ; M12 la passe de `lnv-fehler`
+  à `lnv-meldung` / `lnv-meldung-t`) → **le code de M12 l'emporte** ; C n'y perd rien (il ne l'avait pas changée) ;
+- **la ligne neuve de M12** (hint « Bitte einen Grund angeben (mindestens 3 Zeichen) », `pa2-hinweis`) : ajout → **gardée** ;
+- **le `<label>` de C** « Text für diesen Versand » : ajout → **gardé**, placé après les deux lignes de M12, déjà sous sa clé
+  `ln:versand_text_1204` (`textAn`), inchangé.
+`lnVersandDaten.js` (M12 + lecture `internet_message_id` de C) : fusion automatique. Aucun autre fichier en conflit.
+
+### 2. R1 — fe96c9bc60
+`ln:mail_verlauf_1204` (lue par 20261204202010) et `ln:nummer_geburt_rolle_1204` (lue par 20261204202030) inscrites dans
+`docs/schalter/ETAT-CIBLE.json` (2 lignes à l'état AUS : prod/staging `null`, `valeur_ein` « an », fiche, migration) et `ETAT-CIBLE.md`
+(section « Gardes de l'intégration C »). Aucune assertion touchée. **t12-etat-cible : 6/6 en UTC et en Berlin** (était 5/6).
+
+### 3. R2 (décision 109) — 11015c80da
+Clé neuve **`ln:mail_regeln_1204`**, AUS, `read_from`, lue par l'**edge seule** (`index.ts` lit la carte, `regeln1204()` → `mailRegeln`, transmis
+à `kern.js`) ; seul « an » allume. Sous la clé : **D-C3-1** (`kern.js` : repli sur zuständige / Vertretung de « Standard »), **D-C3-2** (cloche
+Termin bloqué et son retrait), **D-C3-3** (cloche jeton Microsoft), **D-C3-4** (pas de reprise d'un envoi remplacé par « Erneut senden », y compris
+la lecture qui le décide), **D-C3-7** (Testmail passager). AUS = les lignes de la prod 36f731e830.
+- **Banc AUS contre la prod nue** (neuf) `src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-regeln-aus-pglite.test.js` : pour chacun
+  des 5 défauts (6 cas, D-C3-2 ×2), le décor exact du banc C3 est joué sur le même PGlite avec **l'edge de la prod nue 36f731e830** (index.ts et
+  kern.js lus par `git show`, jamais copiés dans le dépôt ; le banc vérifie que les 3 modules partagés de l'edge sont ceux de la prod à l'octet),
+  puis avec l'edge de la tête sous les **4 formes d'AUS** (absente, « aus », « true », "") : trace égale (réponses, messages Graph et appels Graph,
+  cloches, journal des envois, état des adresses, appels RPC). Contre-épreuve « an » : la trace diffère, pour chaque cas. **Mutation** (garde de
+  D-C3-7 retirée) : le cas rougit. 7/7 UTC et Berlin.
+- Bancs C3 de ces défauts **passés sous AN** : dans `offenbach-mail-1204-defauts-pglite`, les 6 cas D-C3-1/2/3/4/7 posent la clé AN ; assertions
+  inchangées ; verts.
+- Décor `offenbach-mail-1204-welt.js` : `edgeQuelle()` extrait (même contrôle des 3 imports) et `welt.edgeSetzen()` ; défaut inchangé.
+- Fiche `docs/schalter/ln-mail-regeln-1204.md` ; `ETAT-CIBLE.md` : clé lue par l'edge seule, **pas de ligne dans le .json** (t12 refuse une garde
+  qu'aucune migration ne lit — même règle que `auth:einladung_ms_1203`).
+- Pour M3 : la clé **s'ajoute** à la liste des clés de C (16 au lieu de 15), serveur, allumable dès le redéploiement de l'edge ; R2 fermé.
+
+### 4. Empreintes AUS ln-versand-spur/text — dc82df61bc (preuve D15, cas par cas)
+Les 8 cas AUS rougissaient sur la fusion (M12 change la carte). **Preuve avant de toucher** : sonde hors dépôt (mêmes rendus que les deux bancs,
+HTML complet ; `travail/M40/CB/sonde-d15.test.jsx`) jouée dans un worktree de la **prod nue 36f731e830** et sur la tête, 4 formes d'AUS,
+UTC et Berlin : chaque rendu est **identique octet pour octet** (prod = tête, 4 formes, 2 fuseaux) :
+| banc | cas | md5 = nouvelle empreinte | octets |
+|---|---|---|---|
+| spur | `erfunden-e990000010|chefin` | fcff67493522e671a0985a2ca56cc3ab | 8 457 |
+| spur | `erfunden-e990000010|lnb` | c4fd5b36e1b572bfa8f9c8f6fdc65589 | 8 033 |
+| spur | `*|chefin` | 1976dd92133bc6c4bc57798f8c9c340b | 8 055 |
+| text | `erfunden-e990000010|chefin` | 338d7ac023c75118e671a1c0240cd651 | 7 637 |
+| text | `erfunden-e990000010|lnb` | c1527575ebe72a1279b246a4c2ec5d40 | 7 213 |
+| text | `*|chefin` | b745fb51371fc70d3f1e1d652a111f7f | 7 235 |
+Assertions inchangées (md5 exact, 4 formes, contre-épreuves AN actives) ; seuls les fixtures et l'en-tête des deux bancs changent. 14/14 UTC et Berlin.
+→ à confirmer par M3 au GO (troisième reprise, avec sa preuve).
+
+### 5. Point (c) de M3 — ce que C change chez M11, M12 et M13, après le train 18 (prod 36f731e830)
+Méthode : `git diff --numstat 36f731e830 <tête>` sur les fichiers **existants dans la prod** que C modifie (les 56 autres fichiers du delta sont
+neufs). « Poste » = qui signe le dernier commit du fichier sur la prod ; « T51 » = lots du tracker antérieurs aux postes (domaine actuel M11).
+Colonne « train 18 » : ce que M11 (03cc8187a4), M12 (b97d6436e7) et M13 (81d89dfe85), entrés dans la prod par 36f731e830, font au même fichier.
+
+| fichier | poste | lignes C (+/−) | ce que fait C | clé | train 18 |
+|---|---|---|---|---|---|
+| `src/modules/projekte/lnVersand/LnVersandSchirm.jsx` | M12 | +7 / −2 | champ « Text für diesen Versand », ligne « von … · Message-ID … » | `ln:versand_text_1204`, `ln:versand_spur_1204` | **M12 : conflit résolu** (merge 425fe329f4, §1) ; empreintes AUS reprises (§4) |
+| `src/modules/projekte/lnVersand/lnVersandDaten.js` | M12 | +1 / −1 | lit `internet_message_id` dans `ln_mail_versand` | lecture ; affichage sous `ln:versand_spur_1204` | M12 : même fichier, fusion automatique |
+| `supabase/functions/ln-mail/index.ts` | M12 | +74 / −21 | Verlauf (D-C3-10), refus sans signature (C1-D2), règles 1204 au noyau ; **D-C3-2, -3, -4, -7 désormais sous clé** (R2) | `ln:mail_verlauf_1204`, `ln:mail_signatur_pflicht_1204`, `ln:mail_nummer_pflicht_1204`, `ln:mail_baustelle_1204`, **`ln:mail_regeln_1204`** | non touché |
+| `supabase/functions/ln-mail/kern.js` | M12 | +18 / −4 | refus sans numéro / sans signature ; {Baustelle} de l'Einsatzleiter ; texte sans « (, …) » ; **D-C3-1 désormais sous clé** | `ln:mail_nummer_pflicht_1204`, `ln:mail_signatur_pflicht_1204`, `ln:mail_baustelle_1204`, **`ln:mail_regeln_1204`** | non touché |
+| `supabase/baseline/manifest-abweichungen.json` | commun (dernier : M14) | +8 / −0 | `ausstehend` 202010, 202020 | — | non touché |
+| `docs/schalter/ETAT-CIBLE.json` | commun (dernier : M9) | +20 / −0 | 2 gardes lues par 202010 / 202030 (R1) | `ln:mail_verlauf_1204`, `ln:nummer_geburt_rolle_1204` | non touché |
+| `docs/schalter/ETAT-CIBLE.md` | commun (dernier : M10) | +5 / −0 | les 2 gardes (R1) + `ln:mail_regeln_1204` (edge seule, hors .json) | — | non touché |
+| `src/modules/projekte/components/LvLosePanel.jsx` | M11 | +3 / −2 | en-tête « Alle Lose » = montants du Tracker (C4-D2b) | `projekte:lv_summe_tracker_1204` | non touché |
+| `src/modules/projekte/components/TrackerAntrag.jsx` | M11 | +3 / −2 | le PDF NT porte le n° de l'écran (C4-D4) | `projekte:nachtrag_modell_1203` + case (R8) | non touché |
+| `src/modules/projekte/nachtragModell.js` | M11 | +7 / −5 | facture pour plusieurs LN ≠ doublon (pt 33) ; budget commandé = référence (pt 34) | `projekte:rechnung_mehrere_ln_1204`, `projekte:budget_bestellt_referenz_1204` | non touché |
+| `src/modules/projekte/repository.js` | M11 | +3 / −2 | accord partiel : Σ prix × quantité accordée (C4-D5) | `projekte:nachtrag_teilbetrag_1204` | non touché |
+| `src/modules/projekte/alarmZentrale.js` | T51 (domaine M11) | +5 / −1 | projet du modèle : cloches depuis les blocs du modèle (C4-D3) | `projekte:nachtrag_modell_1203` + case (R8) | non touché |
+| `src/modules/projekte/lvCockpit.js` | T51 (domaine M11) | +13 / −0 | Cockpit d'un projet du modèle lu dans le modèle (C4-D2) | `projekte:nachtrag_modell_1203` + case (R8) | non touché |
+| `src/modules/projekte/ntAntrag.js` | T51 (domaine M11) | +3 / −2 | n° du modèle d'abord (C4-D4) | `projekte:nachtrag_modell_1203` + case (R8) | non touché |
+| `src/modules/projekte/tracker.js` | T51 (domaine M11) | +3 / −3 | facture pour plusieurs LN ≠ doublon (pt 33) | `projekte:rechnung_mehrere_ln_1204` | non touché |
+| `src/modules/projekte/trackerDaten.js` | M3 (dernier commit) ; domaine M11 | +16 / −2 | corriger / retirer une ligne LN, quantités ≥ 0 (C4-D6a, couche données) | `projekte:ln_zeile_korrigieren_1204` | non touché |
+| `src/modules/projekte/eingabe.js` | T51 (domaine M11) | +3 / −3 | quantité LN négative refusée (C4-D6b) | `projekte:ln_menge_ab_null_1204` | non touché |
+| `src/lib/dokument/objekt.js` | M9 (OF-1) ; gabarit LN = M13 | +8 / −4 | en-tête « lnNr » vide = numéro F/K/L/M (pt 53) | `ln:nummer_kopf_1204` | non touché |
+| `src/modules/ln/projektBuero.js` | M9 (OF-1) ; domaine M13 | +3 / −2 | LN né du plan (lnProjekt) = LN Büro à la Freigabe (D-C2-5) | `ln:freigabe_buero_lnprojekt_1204` | non touché |
+
+Résumé train 18 :
+- **M11** (`src/styles/projektFormat.js` + 1 banc) : aucun fichier commun avec C.
+- **M12** (14 fichiers de code dont `roles.js`, `styles.js`, `DokumentAnsicht.jsx`, `LinienIcon.jsx`, `projektDetailStil.js`, migration 20261204400000 lnb-projekte) :
+  2 fichiers communs, `LnVersandSchirm.jsx` (1 conflit, résolu §1) et `lnVersandDaten.js` (automatique).
+- **M13** (`src/styles/lnModul.js` + 1 banc) : aucun fichier commun ; C ne touche aucun fichier signé M13.
+- C ne touche ni `roles.js` ni `styles.js` (changés par M12 dans le train : arrivés par la prod, intacts dans la tête).
+
+### 6. Bancs sur la tête dc82df61bc (UTC ET Europe/Berlin, `--maxWorkers=1`, un groupe à la fois sous `flock /tmp/banc.lock`, rapports JSON)
+| groupe | UTC | Berlin |
+|---|---|---|
+| `src/modules/projekte` entier (155 fichiers, PGlite et navigateur compris) | 1 280 verts, **10 rouges VOULUS** | idem, **mêmes noms** |
+| Offenbach hors projekte (24 fichiers : OF-1/OF-3, ln of1-*, `ln-freigabe-buero-lnprojekt`, `ln-nummer-kopf`, C1 `offenbach-circuit-1204-pglite`, sakra-gsmr ×2) | 245/245 (dont 5 `it.fails` C1 attendus) | 245/245 |
+| `src/lib/dokument` (72) | 587/587 | 587/587 |
+| **Chromium C2** `offenbach-circuit-1204-browser` (app construite, 1280 et 390) | 40 verts (dont 12 `it.fails` attendus), **2 rouges : voir ci-dessous** | idem |
+| `t12-etat-cible` | 6/6 | 6/6 |
+| `audit-*` + `design.*` de tête (`src/__tests__`, 19 fichiers) | 707/707 | 707/707 |
+| tous les `audit-*` + `design.*` du dépôt (173 fichiers) | 1 270/1 270 | 1 270/1 270 |
+| `db-manifest vergleich` | 0 écart (2 551 acceptés) | — |
+| `npx vite build` | sortie 0, **140 assets** (MAX_ASSETS 140, borne non relevée) | — |
+| eslint (47 fichiers JS/JSX/MJS du delta C contre 36f731e830) | 0 erreur | — |
+Les 10 rouges voulus (UTC = Berlin) : C4 D1, D2b, D5, D6a, D6b ; C3 D-C3-5, D-C3-6, D-C3-8 ×2, D-C3-10.
+
+**Seul autre rouge : D-C2-3 ④ du Chromium C2, à 1280 et à 390 (« Expect test to fail »).** C'est un `it.fails` (« le LN-Manager atteint
+l'écran LN-Versand ») qui **passe** maintenant. Cause vérifiée : avec `C2_ROUGE=1` (les cas `defaut` joués en `it`), seul D-C2-3 ④ est vert aux deux
+largeurs ; les 6 autres défauts C2 restent rouges. D-C2-3 a été **corrigé par la prod** : lnb-projekte de M12 (migration 20261204400000 + `roles.js`,
+entré avec 36f731e830 ; décision M10 106). C ne touche pas `roles.js`. **Je n'ai pas changé l'`it.fails`** (règle absolue) : passer D-C2-3 de
+`defaut` à `it` (ou le retirer de la liste des défauts) est à décider par M10 / M3. Sur a7d700c21f (avant la fusion), M40-CI et M40-RC le voyaient
+en échec attendu.
+
+Balayage du delta contre la prod (75 fichiers : 56 neufs, 19 modifiés) : aucun intouchable (App.jsx, styles.js, roles.js, AuthGate.jsx, CSS communes,
+Istzeit), 0 lookbehind ajouté, 0 secret (seule clé : la clé de banc inventée sur `http://banc.invalid`), aucun nom de personne, aucune donnée de paie ;
+bancs existants de la prod modifiés : 0 ; `it.fails` inchangés ; auteurs M10-C1…C5, M40-CI, M40-CB, 0 ligne d'attribution.
+
+### 7. Pour M3 (mise à jour de la demande de pose)
+- SHA **dc82df61bc**, base **36f731e830** ; migrations, inverses et ordre inchangés (202010 → 202020 → 202030 ; inverses 202030 → 202020 → 202010).
+- **Edge ln-mail à redéployer** : `index.ts`, `kern.js`, partagé `lnMailRegeln1204.js` (porte désormais `ln:mail_regeln_1204`).
+- **16 clés**, toutes AUS (les 15 du §2 + `ln:mail_regeln_1204`, serveur, à allumer après le redéploiement de l'edge, cmp avant / après).
+- À trancher : empreintes AUS reprises sur 36f731e830 (§4) ; D-C2-3 ④ (`it.fails` devenu vert par la prod, §6) ; restent ouverts R3, R4, R8 de la
+  relecture, D-C2-4 (pt 57), lettres F/K/L/M, fiche propriétaire 1–17.
