@@ -62,7 +62,7 @@ async function ursprung(ereignis, vorMs) {   // la cloche « zur Freigabe » de 
 }
 
 beforeAll(async () => {
-  db = await basisAufbauen({ ohne: [M] });
+  db = await basisAufbauen({ ohne: [M, "20261205100930_fuhrpark_fristen_lot3_d10.sql"] });   // M12 lot 3 (05.12, décision M3) : 100930 redéfinit fuhrpark_fristen_ticken, qui appelle _fz_vers_soll de 161200 — absente de ce monde
   await setzen("state:fuhrpark", FP); await setzen("state:verwaltung", VERW);
   await q("update public.waechter_uhr set aktiv = true where id = 1");
   await ursprung("E-alt", 4 * tagMs); await ursprung("E-grenze", 3 * tagMs); await ursprung("E-neu", 3 * tagMs - 3600000); await ursprung("E-erl", 10 * tagMs);
