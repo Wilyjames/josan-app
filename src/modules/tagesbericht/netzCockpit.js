@@ -66,6 +66,11 @@ export const STUFEN = Object.freeze([
   { key: "fragt", ic: "🙋", text: "Fragt dich vorher", beispiel: "z. B. alles mit Lohn oder Geld" },   // r2 (L1) : « abschließen » est à 3 sous la décision (r1 : « einen Ablauf abschließen »)
   { key: "lohn", ic: "💶", text: "Nur Lohn: immer du", beispiel: "Alles mit Geld/Lohn bestätigst du selbst" },
 ]);
+/** HOTFIX 05.12 (propriétaire ; M9, sous la clé client netz:audit_bild_1205) : la carte « So entscheidet das Netz » dit Lohn
+ *  UNE seule fois. « Was ist das hier? » ne le dit pas : la ligne du bas (COCKPIT_TEXT.lohn) reste seule, la 3e colonne part,
+ *  « Fragt dich vorher » prend un exemple sans Lohn. Affichage seulement : STUFEN (niveaux, clés, puce des cartes) ne change pas. */
+export const STUFEN_KLAR = Object.freeze(STUFEN.filter((x) => x.key !== "lohn")
+  .map((x) => (x.key === "fragt" ? Object.freeze({ ...x, beispiel: "z. B. Krankmeldung weitergeben" }) : x)));
 
 /** La feuille « Wie funktioniert das? » : cinq points (quoi, qui, quand, automatique, chez toi). */
 export const WIE_PUNKTE = Object.freeze([

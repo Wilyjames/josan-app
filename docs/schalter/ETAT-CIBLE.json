@@ -2755,6 +2755,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "zwilling:schritt_steuerung_1204",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
+   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
+   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
+  },
+  {
+   "quelle": "read_from",
    "cle": "fuhrpark:glocke_lot2_1205",
    "prod": null,
    "staging": null,
@@ -2763,15 +2773,35 @@
    "migration": "20261205100100_fuhrpark_adac_miete_sortie.sql",
    "bemerkung": "05.12 (M12, audit Glocke lot 2, décisions M3) : AUS (clé absente) = fuhrpark_adac_ticken, material_miete_ende_ticken, _fz_fs_soll, _fz_fs60_soll, material_bestand_ticken, fuhrpark_tuev60_ticken, fuhrpark_fs60_ticken, _fz_tuev_soll, _fz_tuev60_soll, fuehrerscheinWaechter et FuhrparkWaechter d'hier (résultats et textes à l'octet ; bancs M10/L6 d'origine). AN = D1 (100100) : sortie des cloches ADAC / Mietmaterial (retirées, jamais effacées) ; D3 (100200) : date du permis en JJ.MM.AAAA, serveur et navigateur ; D4 (100300) : Mindestbestand à dispo:material ; D5 (100400) : la cloche se rouvre quand la priorité monte ; D6 (100500) : la nuit (20–06 Berlin), sichtbar_ab = 06:00 ; D7 (100900) : ma: sans compte des paliers 60 → dispo:verwaltung ; D8 (100910) : TÜV sans Kennzeichen → « Fahrzeug », serveur et navigateur ; D10 (100920) : permis 60 sans maDokumente → l'ancienne fiche. Inverses : refusent 55000 sous la clé ; ordre 100920, 100910, 100900, 100500, 100400, 100300, 100200, 100100. RESTE AUS jusqu'au GO M3."
   },
+ {
+  "quelle": "read_from",
+  "cle": "fuhrpark:glocke_lot3_1205",
+  "prod": null,
+  "staging": null,
+  "valeur_ein": "an",
+  "fiche": "docs/schalter/fuhrpark-glocke-lot3-1205.md",
+  "migration": "20261205100930_fuhrpark_fristen_lot3_d10.sql",
+  "bemerkung": "05.12 (M12, audit Glocke lot 3, décisions M3) : AUS (clé absente) = fuhrpark_fristen_ticken, _mat_miete_soll et le module Fuhrpark d'hier (textes, emoji et couleurs à l'octet). AN = D10 côté 30/7 (100930) : permis sans state:verwaltung.maDokumente → l'ancienne fiche (comme lot 2 D10), illisible reste « unlesbar » ; D9 (100940) : la cloche Mietmaterial ouvre {view: material, matSeg: miete} ; F4 (client, fuhrpark/fzIkon.jsx) : les emoji du module remplacés par les icônes du système (hors composants communs) ; F5 (client) : l'onglet ADAC prend la couleur de la liste (orange à J-30). Inverses : refusent 55000 sous la clé ; ordre 100940, 100930. RESTE AUS jusqu'au GO M3."
+  },
+ {
+  "quelle": "read_from",
+  "cle": "zwilling:mein_zwilling_1205",
+  "prod": null,
+  "staging": null,
+  "valeur_ein": "an",
+  "fiche": "docs/schalter/zwilling-mein-zwilling-1205.md",
+  "migration": "20261205112300_tagesbericht_mein_zwilling.sql",
+  "bemerkung": "05.12 (M40-R17, lot « Mein digitaler Zwilling », M10 09:37Z/09:38Z, M3 11:25Z et 11:40Z) : clé serveur ET client. AUS (absente) = 55000 de tagesbericht_mein_zwilling_lesen avant toute lecture ; côté client, ni vue ni entrée de menu (tagesberichtMenue/Nav : le même tableau). AN = la vue mein_zwilling pour tout profil Büro ; la RPC rend, pour auth.uid() et le jour de Berlin, seulement ce qui passe par ses fonctions du jour (titulaire ou remplaçant D1) : étapes ouvertes sans paie ni geld, Aufträge (auftrag_sicht), Signale sans paie, Vertretung (nom affiché du titulaire et des remplaçants seulement). Aucune table de paie lue. Inverse : 55000 sous la clé. RESTE AUS jusqu'au GO M3 et à l'accord de la propriétaire."
+  },
   {
    "quelle": "read_from",
-   "cle": "zwilling:schritt_steuerung_1204",
+   "cle": "zwilling:admin_voll_1205",
    "prod": null,
    "staging": null,
    "valeur_ein": "an",
-   "fiche": "docs/schalter/netz-anwenden-zu-1205.md",
-   "migration": "20261205100800_netz_steuerung_anwenden_zu.sql",
-   "bemerkung": "05.12 (M40-NZ, lot 32, réponse 32 de M3 ; D69) : la clé de T8 (20261204201000, int6), lue aussi par netz_steuerung_anwenden. AUS (clé absente) = netz_steuerung_anwenden de 20261201003700 à l'octet. AN = la voie directe n'accepte une condition de fin (werte.schritt_ende) NEUVE ou CHANGÉE que si c'est celle du catalogue de T8 pour ce pas, avec « da » (22023 sinon, texte de T8) ; retrait permis ; entrée inchangée sans effet. Sans la fonction catalogue de T8 : catalogue vide, toute condition neuve refusée. À la fusion avec l'int6, UNE seule ligne pour cette clé (celle de T8, complétée de cette phrase). RESTE AUS jusqu'au GO M3, et après T8."
+   "fiche": "docs/schalter/zwilling-admin-voll-1205.md",
+   "migration": "20261205102200_zwilling_admin_voll.sql",
+   "bemerkung": "05.12 (M40-NZ, lot ADMIN, DEMANDE-TRAVAIL-M10 09:36Z point 2 ; propriétaire « GF + Admin complet ») : clé serveur (tagesbericht_dialog_gf, 20261205102200). AUS (clé absente) = tagesbericht_dialog_gf de 20261125220000 à l'octet (l'Admin lit le dialogue, n'écrit pas, ne sonne pas). AN = un profil actif avec sonder.vollzugriff est « GF » du dialogue même s'il porte administrator : Rückmeldungen schreiben, Faden gelesen, GF-Punkte erledigen (darf_schliessen), Zielgespräche planen/protokollieren (darf_planen), et les cloches « Braucht GF » / « Dringend ». Le client suit la réponse du serveur (rolle, darf_schreiben, darf_schliessen, darf_planen) : aucun changement d'écran ; « Nur lesen » disparaît pour l'Admin sous AN. Netz/Zwilling : l'Admin y écrit déjà comme la GF (tagesbericht_konto = leitung). Rien de la paie. RESTE AUS jusqu'au GO M3 (revue renforcée)."
   },
   {
    "quelle": "read_from",
