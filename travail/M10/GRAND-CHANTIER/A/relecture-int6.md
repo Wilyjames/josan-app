@@ -65,3 +65,31 @@ monde, comme pour la décision 108. Hors int6, avant la pose de l'int6, ces inve
 - Comparaisons à l'octet : script de R17 (scratchpad), 12 corps (201950 ×3 + inverse ×3, 201960 ×4, 201980 + inverse) : tous OCTET.
 - Non rejoués par R17 : Chromium, mesures --seul, passage complet, manifeste, build. Je reprends ici les chiffres d'A16c (p4l, p4s, seul4,
   manifeste 0 écart, build 140) sans les avoir revérifiés.
+
+---
+## Addendum — relecture G6 (décision M10 120 = R1 ci-dessus), M40-R17, 05.12
+**Delta relu : `m10/a-integration-6-1204` 775c8fa033 → d78e40c894** (avance rapide, 2 commits M40-G6 : 537bb1d787, d78e40c894 ; 6 fichiers).
+R17 n'a écrit ni la garde ni les bancs : l'indépendance tient.
+
+### Verdict : **GO**
+
+| point | constat |
+|---|---|
+| marques = celles de R1 | 100050⁻¹ : `netz_motor_ticken` porte « -- lot T17 » ou « -- lot T1-greffe ». 201900⁻¹ et 201910⁻¹ : `netz_eskalation_ketten` porte « -- lot T17 ». **Exactement** les marques de R1. Même forme que la décision 108 (`pg_proc`, `strpos`, 55000, message « intégration 6 »). |
+| place des gardes | Bloc `do $g120$` **en tête** de chaque inverse, avant le refus sous clé et avant tout DDL (lignes 11–14). |
+| ① 3× 55000, rouge avant et vert après | Le banc `g6-inverse-gardes`, copié tel quel sur la base 775c8fa033 (copie temporaire, retirée) : **les 3 cas ① rouges** en UTC et en Berlin ; ②③ verts. Sur d78e40c894 : verts. Ma sonde de R1 (passe sans erreur, marques → 0) était le même rouge. |
+| ② 34 inverses à rebours = monde SANS | Le banc joue les 34 inverses (int5 + int6) dans l'ordre inverse strict. Il compare alors les fonctions publiques au monde construit sans ces 34 migrations ; aucune marque ne reste. Vert. |
+| ③ re-aller à l'octet | Les 34 migrations rejouées dans l'ordre de pose = les fonctions d'avant à l'octet. Vert. |
+| bancs de lot : aucune assertion ni borne changée | netz-eskalation : seule la ligne `weltAufbauen` change (monde sans 201950 et 201990, même précédent que la décision 108). netz-eskalation-deckel : seuls des appels `ordnung()` (201990⁻¹ puis 201950⁻¹) sont ajoutés avant `INV`, plus des commentaires ; aucun `expect` ni aucune borne n'est modifié (diff lu ligne à ligne). Les autres bancs qui citent ces inverses ne sont pas cassés : zwilling-eskalation-gleich ne fait que lire le texte, et netz-eskalation-ablauf joue dans un monde sans 201950/201990, donc sans marque T17 dans ketten. |
+| temps de deckel ⑤ | Mesuré par R17 (`NETZ_PERF_MESSUNG`, deckel seul sous flock). **Tête : pire cas du passage 738 ms UTC / 694 ms Berlin** (base 775c8fa033 : 665 / 696 ms), sous la borne de 1000. G6 annonçait 514 / 612 ms : mes chiffres sont plus hauts, mais restent sous la borne. |
+
+### Remarque (mineure, ne bloque pas)
+- RG6-1. Dans deckel ⑤, `ordnung()` s'exécute **dans** la fermeture chronométrée de la base « sans plafond ». Les inverses entrent donc
+  dans la référence des assertions `lecture_plafond_* < lecture_sans_plafond_13`. Sonde R17 (UTC) : 201990⁻¹ + 201950⁻¹ coûtent environ 16,5 ms, et 201900⁻¹ seul environ 2,3 ms, ce qui était déjà dans la référence avant G6. La mesure réelle ne montre **aucun effet** : référence 444 / 441 ms sur la tête contre 460 / 432 ms sur la base, pour une lecture avec plafond de 53 à 72 ms. La marge reste d'un facteur 6. À l'occasion, il serait plus propre de sortir
+  les inverses du chronomètre.
+
+### Bancs R17 sur d78e40c894 (`--maxWorkers=1`, flock, UTC ET Europe/Berlin)
+- g6-inverse-gardes, netz-eskalation, netz-eskalation-ablauf, netz-eskalation-deckel, zwilling-eskalation-gleich, a16c-inverse-gardes,
+  a16c-ausfuehren-marken, a16-verantwortung-motor, a16c-ordre-de-pose : **73/73 UTC, 73/73 Berlin**.
+- deckel seul, mesuré : 12/12 ×2 (tête) et 12/12 ×2 (base).
+- Base 775c8fa033 + banc G6 : ① 3 rouges ×2 (attendu).
