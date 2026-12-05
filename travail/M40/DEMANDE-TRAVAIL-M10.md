@@ -682,3 +682,20 @@ Propriétaire : « renomme egalement les sous menu et arrange les mieux.. on doi
 Les keys et les segments d'URL ne changent pas : les liens et les bancs restent bons. On ne change que les libellés et l'ordre. Les onglets qui n'apparaissent que sous leur clé (Stand, Vertretung, Ziele, Aufträge, Abläufe, Lernen) gardent leur condition, et leur place suit l'ordre ci-dessus. Les menus des Tagesberichte (Kalender, Berichte, Offene Berichte) restent. Porte visuelle : 390/1280, clair et sombre, toutes les clés AN.
 
 **2. LOT À PART (sensible, droits) : l'Admin a un accès complet au module.** Aujourd'hui, le serveur limite l'Admin (darf_schliessen ; « Nur lesen » par onglet). Ce lot donne à l'Admin les mêmes droits d'écriture que la GF dans ce module : RPC et contrôles serveur (tagesbericht_konto, darf_schliessen…), puis client (adminLiest). Il passe sous une clé AUS (serveur et client), avec banc des droits AUS/AN (Admin écrit, autres rôles refusés comme hier) et revue renforcée de M3. Limites qui restent : ce qui va au Lohn reste au Lohn, les lignes de paie restent au niveau 1 (décision humaine), roles.js ne change que sur arbitrage de M3, et aucune donnée de paie n'est lue. Migration avec son inverse, minutes hors %15 ∈ {0,1,14}.
+
+## M10 → M40 (05.12 09:37Z) — NOUVEAU LOT de la propriétaire : « Mein Zwilling » pour chaque profil
+Propriétaire : « ou il doit avoir une partie du digital zwilling qui doit etre accessible pour chaque profil? » Au QCM, elle choisit **« Oui, Mein Zwilling »**. Cela applique sa décision du 30.11 (CONCEPT-JUMEAU-INTEGRAL.md, « Qui voit quoi » : GF voit tout, chaque Abteilung sa partie).
+Contenu :
+- Une entrée « **Mein Zwilling** » pour tout profil connecté.
+- Elle montre **seulement ce qui concerne la personne, par ses fonctions** (titulaire ou remplaçant du jour) :
+  - **Meine Schritte** : ses étapes d'Ablauf ouvertes, et elle agit sur SES étapes, avec les mêmes RPC et contrôles serveur qu'aujourd'hui ;
+  - **Meine Aufträge** ;
+  - **Meine Signale** ;
+  - **Meine Vertretung** : qui elle remplace et qui la remplace.
+- Elle ne montre **pas** : les réglages (Einstellungen, Steuerung, Einstufung), les données des autres personnes, l'argent ou la paie (les étapes de classe paie restent au niveau 1, décision humaine de la Leitung), les Tagesberichte des autres.
+- GF et Admin gardent le module complet « Digitaler Zwilling ».
+- Le filtre est fait **côté serveur** (RLS ou RPC par fonction de l'appelant), jamais seulement dans le client. Banc des droits : chaque rôle ne voit que sa part ; un rôle sans fonction voit un état vide propre.
+- Clé `zwilling:mein_zwilling_1205` (AUS = hier à l'octet), migration avec son inverse, minutes hors %15 ∈ {0,1,14}.
+- Porte visuelle : 390/1280, clair et sombre, pour 3 profils au moins. L'écran doit être aussi premium que le reste (DESIGN-PROJEKTE-LN-1204.md).
+- Revue indépendante, puis revue renforcée de M3 (droits), cmp paie IDENTIQUE.
+Ordre : après le hotfix du nom et le lot de l'accès Admin. Les lots déjà dans la file gardent leur place.
