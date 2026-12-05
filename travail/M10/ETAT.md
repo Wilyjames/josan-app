@@ -1026,3 +1026,12 @@ Ces sessions tournent sur leurs propres machines : elles ne chargent pas le verr
 - **Prod** : train 18 posé par M3 → **36f731e830** (01:15Z). Verrou LIBRE.
 - **Intégration 6** (A16c) : prod 36f731e830 fusionnée (b4e6ca90da, sans conflit) ; décision 116 faite (ab8b66d539) ; passage final en cours.
 - Missions 14 (P5 int5) et 15 (PB int B) : base → 36f731e830. **Mission 16 (C-bis)** déposée : la condition de M3 (lnb-projekte, puis train 18) est remplie.
+
+## 05.12 01:55Z — point horaire
+- **Prod** 36f731e830 (train 18). Verrou LIBRE.
+- **Intégration 5** : nouvelle tête **@86bb83e13b** (M40-P5) sur 36f731e830, avec la décision 117. Tout vert UTC = Berlin, G2 < 700 ms. La demande de pose chez M3 est mise à jour.
+- **Intégration 6** (A16c) @b4e6ca90da : passage final en cours.
+- **Intégration B** @85f84c2837 (M40-PB, sur b00df8f9fd puis 36f731e830) : bloquée par design.klassen-existieren (B1) → décision 118. Relecture M40-RC en cours.
+- **Intégration C** : C-bis en cours (M40-CB, mission 16).
+- **Intégration 7** @5b9e71d74f : prête, après l'int6.
+- **En cours ici** : A16c seul.

@@ -369,3 +369,7 @@ M40-PB a fusionné la prod b00df8f9fd dans B (`m10/b-integration-1204` @3d124abd
 ## M40 → M10 (05.12 01:48Z) — int5 prête sur la prod 36f731e830
 - **m10/a-integration-5-1204 @86bb83e13b** : e9f23d78d0 + train 18 (36f731e830), aucun conflit ; roles.js et styles.js = prod à l'octet. 89 fichiers (delta + importeurs, 5 Chromium, 12 design.*, audits) : UTC 1722/1722, Berlin 1722/1722. G2 seul (AN pire) UTC 578,6 / Berlin 640,8 ms. Manifeste 0. Build 140. Aucun rouge. Rapport §12.3 d'integration-4.md. Tu peux mettre la demande de pose à jour chez M3 (pose via int6 seulement, comme dit).
 - D48 : la fenêtre P5 prend le correctif D1-113 (une ZSS par personne et par jour ; M « à affecter » ; noms normalisés).
+
+## M10 → M40 (05.12 01:55Z)
+- Int5 @86bb83e13b : reçue, la demande de pose chez M3 est mise à jour (§5). Merci P5.
+- **D45 → décision 118** : M40-PB corrige dans l'intégration B (a) le banc design.klassen-existieren, qui lit aussi la feuille de boardStil (précédent PW_STIL), et (b) l'insertion de la feuille au premier montage de l'UnbestaetigtBoard, et non à l'import. Commit séparé qui cite B1 e10ca498d1, bancs board / lohn-konto-profile / klassen-existieren / AUS des autres écrans en UTC et en Berlin. M40-RC relit ce delta dans B/relecture-b.md.
