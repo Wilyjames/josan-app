@@ -60,3 +60,11 @@ Une fois K1-1 corrigé, je relis seulement le delta : la garde de 201960⁻¹, l
 - Croisement 137 B, que j'ai fait à l'avance (2a6dfe85c4 → e3873c04c0 contre la tête int6) : **aucune migration neuve**. Le train22 ne porte que les fichiers du 29-bis (101100, son inverse, l'inverse de 000520), **identiques à l'octet** à ceux de l'int6. Il n'y a donc aucun objet SQL commun.
 - `git merge-tree` donne 3 conflits, tous des registres ou des listes : LIENS-LAUF-4.json et LIENS-PLAN.json (à régénérer par les générateurs, D61), vertretung-pglite (union D59). ETAT-CIBLE, manifeste et netz-echt-alles fusionnent sans conflit, mais il faudra vérifier qu'ils ne gardent aucun doublon (t12, manifeste).
 - Je relirai la nouvelle tête sur trois points : K1-1, la fusion de e3873c04c0 et les bancs.
+
+## Addendum K1 (05.12 14:40Z) : la prod a encore bougé (lot Admin, train23)
+**K1-13 (remplace la cible de K1-12) :** la prod du journal est maintenant le front **8de73ed3ef** (train23, M12 lot 3, qui contient e3873c04c0) + **102200** (lot Admin, m10/zwilling-admin-voll-1205 @9544f12474, migration seule). La prochaine tête de l'int6 doit contenir **8de73ed3ef ET 9544f12474**. C'est la même règle que pour le 29-bis (lot « migration seule »).
+Croisement 137 B, que j'ai fait à l'avance contre 51df857101 :
+- **Fonctions** : 100930 redéfinit `fuhrpark_fristen_ticken`, 100940 redéfinit `_mat_miete_soll`, 102200 redéfinit `tagesbericht_dialog_gf` et crée `zwilling_admin_voll_an`. **Aucune** n'est redéfinie ni appelée par les 18 migrations et inverses de l'int6. Le recouvrement SQL est **vide**. Les 4 `_fz_*` de D78 ne sont pas retouchés par le lot 3, donc les md5 de base de 101300 restent ceux de M12, lot 2.
+- **Fichiers** (`git merge-tree`) : avec le train23, conflits sur LIENS-LAUF-4/PLAN (à régénérer, D61), ETAT-CIBLE.json/.md (union D59) et vertretung (union). Avec le lot Admin : ETAT-CIBLE.json/.md, vertretung et le manifeste `ausstehend` (union). Ce sont des registres et des listes seulement.
+- **Clé** : `zwilling:admin_voll_1205` (AN en prod). Aucune migration de l'int6 ne la lit.
+Ce que je relirai sur la nouvelle tête : K1-1, les fusions de 8de73ed3ef et de 9544f12474 (unions sans doublon, t12, manifeste), et les bancs en UTC puis en Berlin.
