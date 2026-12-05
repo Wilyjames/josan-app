@@ -75,3 +75,11 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - K2 Mein Zwilling app MA 7427b9038c : GO NZ → train25b, avec le hotfix premium R17 (en cours, relecture M11).
 - train26 : C 07257f7ae9 (RC GO) et int6 (en attente de la fusion du train25 par P8, puis du GO K1). Preuve 137 C préparée par RC. Clé schritt_steuerung allumée juste après l'int6.
 - M13 : vérifie la clé du texte berichte-leer.
+
+### 20:00Z — contrôle horaire
+- Prod inchangée : 4673c252db, carte 1377 e4dcc23de24f, verrou LIBRE.
+- train25 9a974c34a3 : bancs M3 verts (UTC et Berlin ; 3 rouges de temps sous charge, verts seuls) ; attente du verdict M40-RV.
+- int6 f7dcc0fc8d (contient le train25) : **GO K1**. Elle part juste après le train25 (train26a : 201960 puis 101300 dans la même fenêtre, puis front), puis schritt_steuerung AN après vérification du md5 5346e480… en prod.
+- C sur train25 (p8/c-sur-train25-1205) : bancs P8 en cours, puis relecture RC → train26b.
+- train25b (m3/train25b-1205, local) : lot5 M12 (GO NZ) + K2 (GO NZ) fusionnés ; hotfix premium R17 en attente du GO de M11.
+- D1 : R17 la rebâtit sur C résolu ; relecture K1.
