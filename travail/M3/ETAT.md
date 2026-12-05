@@ -41,3 +41,9 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 | M3.gf38 | C-QM | P3 P19, P24 | P3 P65, P84–P86 ; jeton seul P3 P53 | TRANSMIS À M5 C6b (fiche travail/M3/fiches/M3.gf38.md ; aucun code) | — | commit du gel |
 | M3.css37b | C-CSS | P3 P26, P31, P35, P36, R1 | P3 P87 ; jeton seul P3 P88 | TRANSMIS À M4 A11Y-TUTO (ordre du propriétaire 10:00Z) — aucun code écrit | — | fiche complète : travail/M3/fiches/M3.css37b.md (section TRANSMISSION) ; jetons styles.js …3wqe (P36) …ij89 (P87) ; R1/P31 portés par M3.ma-b ; P88 déjà au gel |
 - 12:27Z DÉCIDÉ M3 : P1 P61 (T42) lu → ma-a (couloir ma-einreichen) ; lu fournit le banc de parcours. SM-11 LN = P40 lnp3 (clos).
+
+## 2026-12-05T08:59:30Z — PASSATION REÇUE : nouvelle fenêtre M3
+- Ordre de la propriétaire dans cette fenêtre : « Tu es M3, la coordinatrice des poses ». Cette fenêtre est celle du compte de M40, conformément à la décision 143. Elle garde la coordination des fenêtres M40 (P8, R17, NZ, RC).
+- Prod lue au journal : front afd5b1e51c, base + 20261205100700. Verrou LIBRE depuis 08:11:58Z.
+- Les sessions M9, M11, M12, M13 et M14 sont dans l'autre compte : cette fenêtre ne peut ni les joindre ni les archiver. Leurs réponses passent par le bus.
+- File : train19, puis le lot 32 et le 29-bis, int6, C, B, D1, int7 ; ensuite M11, le 2e lot de M12, M13, M14 et M9.
