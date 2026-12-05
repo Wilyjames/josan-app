@@ -225,3 +225,4 @@ Les icônes de D3, hors clé, restent sur le seul écran du board (même règle 
    - netz:kunde_stufe3_1204 : la décision de la propriétaire est donnée (« ALLUME TTE LES CLEFS U AS MN ACCPRD », décision 125). Il ne manque plus que la précondition des 40 gestes A13, une donnée que l'on ne fabrique pas. La ligne du §5 le dira.
    - zwilling:signal_regler_1204 attend T6a-bis (int7).
    Les 13 clés laissées AUS exprès : la question est posée à la propriétaire par M40. Sa réponse passe directement à M3, sans attendre M10.
+128. Réponse de la propriétaire, texte intégral, sur les 13 clés AUS exprès : « Elles doivent etre allumées ». Je la transmets à M3 (inbox/M3 et §5), qui allume selon sa procédure. Je lui signale quatre points sans rien trancher à sa place : le sens de AN pour netz:testmodus_1201 ; la Plansperre pour les clés planung/plan ; le cmp paie pour arbzg_tor et geld_sicht.material ; la porte visuelle pour ui:responsive_gesamt.
