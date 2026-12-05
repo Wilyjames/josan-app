@@ -14,7 +14,8 @@ export const PROJEKT_DETAIL_CSS = `
 .pj-kennzahlen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-2)}
 .pj-kennzahlen .pj-mz{min-width:0;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche)}
 .pj-kennzahlen .pj-mz>.lbl{margin:0}
-.pj-kennzahlen .pj-mz>b{font-size:var(--fs-lg);overflow:hidden;text-overflow:ellipsis}
+.pj-kennzahlen .pj-mz>b{font-size:var(--fs-lg);font-weight:var(--fw-text);overflow:hidden;text-overflow:ellipsis}
+.shell .rf-qm-projekte .pj-kennzahlen .pj-mz>b,.rf-qm-projekte .pj-kennzahlen~.kf-liste .pj-balken-t{font-weight:var(--fw-text)}   /* revue M10-C2 V-C2-6 : 2 graisses dans le corps de la carte */
 .pj-mz-hinweis{font-size:var(--fs-xs);font-weight:var(--fw-text);color:var(--tx-muted);line-height:1.3;white-space:normal;overflow-wrap:break-word}
 .rf-qm-projekte .pj-prognose{align-items:center;gap:var(--sp-2)}
 .rf-qm-projekte .pj-kennzahlen~.kf-liste.pj-abstand,.rf-qm-projekte .pj-kennzahlen~.pj-prognose{margin-top:var(--sp-3)}
@@ -46,6 +47,7 @@ export const PROJEKT_DETAIL_CSS = `
 section.mbk .fgrid.mbk-anfrage{border:0;background:none;box-shadow:none;padding:0;border-radius:0}
 .shell .rf-qm-projekte .mbk .mbk-anfrage input.inp:not(.jw),.mbk .mbk-anfrage input.inp{min-height:var(--tap);height:var(--tap);box-sizing:border-box}
 .shell .rf-qm-projekte section.mbk .sec-b label{font-weight:var(--fw-text)}
+.shell .rf-qm-projekte section.mbk .sec-h .mbk-info,.rf-qm-projekte section.mbk .sec-h .mbk-info{font-weight:var(--fw-text)}
 .shell .rf-qm-projekte section.mbk .sec-b :is(.btn-prim,.btn-ghost,.btn-dark){font-weight:var(--fw-text)}
 /* Menu « … » de l'en-tête (#5) */
 .pj-mehr,.pj-mehr-inhalt{display:contents}
