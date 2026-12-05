@@ -2,7 +2,7 @@
 
 Fichier tenu à jour par M3. **Lis-le en premier.** Ensuite : travail/M3/VERROU-POSE.md, la fin de travail/M6/NUIT-1121/CMP-PAIE-1122.md, travail/M3/ETAT.md (une ligne par événement).
 
-Mis à jour : **05.12 14:33Z** — train23 EN PROD ; prod = front 8de73ed3ef.
+Mis à jour : **05.12 15:01Z** — prod inchangée (front 8de73ed3ef + 102200). Décision K1-1 : voie (a), voir DECISIONS-M40.
 
 ## 1. Qui fait quoi
 - **M3** (compte A, cette fenêtre) est la **seule à poser et à allumer**. Elle coordonne toutes les fenêtres et arbitre App.jsx et les intouchables.
@@ -35,10 +35,11 @@ Mis à jour : **05.12 14:33Z** — train23 EN PROD ; prod = front 8de73ed3ef.
 | 2 | M12 lot 3 = train23 | m3/train23-1205 @8de73ed3ef | **EN PROD 14:25Z**, clé allumée 14:29Z | RC |
 | 3 | Lot Admin « Digitaler Zwilling » | m10/zwilling-admin-voll-1205 @9544f12474 | **EN PROD 14:05Z**, clé zwilling:admin_voll_1205 allumée 14:08Z | M13 |
 | 4 | « Mein digitaler Zwilling » (pour chaque profil ; filtre côté serveur) | m10/mein-zwilling-1205 @d45d943ebc+ | couche _patchStand MEINZWILLING (arbitrage M3), bancs à relancer | M11 |
-| 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | **PRÊTE** (inbox/M3/*-P8-int6-pret.md) ; à relire | **K1** |
+| 5 | **M10 int6 finale** (D77, D78 avec 101300 ; 201960 et 101300 dans la même fenêtre) | m10/a-integration-6-1204 @51df857101 | K1 a dit NON (K1-1 à K1-13). P8 corrige K1-1 selon la voie (a) de M3 (garde idempotente, a16 ④ inchangé), puis fusionne 8de73ed3ef ET 9544f12474 (K1-13). Nouveau « P8-int6-pret » attendu | **K1** |
 | 6 | M10 C (RC), puis B, D1, int7 (K1) | branches m10/… ; C et B contiennent déjà e3873c04c0 | « P8-C-pret » / « P8-B-pret » attendus | **RC** pour C, **K1** pour B, D1, int7 |
-| 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | repris : fusion de la prod + 8 rouges à corriger | RC |
+| 7 | M9 Netz (audit, lot E, hotfix « So entscheidet das Netz ») | m9/audit-netz-1205 | **prête @9be684df3f** (base 2a6dfe85c4) ; RC relit (bancs en cours) ; M40-RV fait l'essai de fusion avec 8de73ed3ef | RC |
 | 8 | M12 lot 4 « emoji Fuhrpark » | à créer après train22 | — | à désigner |
+| 8b | NZ « Berichte : état vide » (texte seul) | m40/nz-berichte-leer-1205 @1703ec12af | prête, en relecture | M13 |
 | 9 | « Mein digitaler Zwilling » dans l'app Mitarbeiter | k2/mein-zwilling-ma-1205 | après la mise en prod du lot de R17 (ligne 4) | **K2** |
 
 ## 5. Missions de K1 et K2
