@@ -12,6 +12,8 @@
 //      migrations rejouées dans l'ordre → = la chaîne entière d'avant, à l'octet
 //   ⑤ (D43) hors ordre : 202110⁻¹, 202120⁻¹, 202130⁻¹ refusent en 55000 tant que le corps de netz_plan_server_fakten porte
 //      la marque « -- lot T15-bis (Sxx, 2021x0) » d'une règle posée plus tard ; rien ne change
+//      4e cas (M40-I7B, 05.12, R1 de R17) : 202100⁻¹ refuse lui aussi en 55000 tant que le corps porte la marque S57, S90, S70
+//      ou S80 — sinon il supprimait netz_plan_server_fakten et ses auxiliaires, et S57 à S80 étaient perdues sans un mot
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -92,11 +94,13 @@ describe("M40-I7 · intégration 7 — la chaîne entière", () => {
 
   // D43 (décision 108 à l'intérieur de T15-bis) : un inverse joué HORS ORDRE, alors qu'une règle posée plus tard est en
   // vigueur, refuse en 55000 et ne change rien (hier : 202120⁻¹ passait et retirait S70 et S80 de netz_plan_server_fakten).
-  it("⑤ hors ordre : 202110⁻¹, 202120⁻¹, 202130⁻¹ refusent en 55000 tant qu'une règle plus tardive est posée, sans rien changer", async () => {
+  it("⑤ hors ordre : 202100⁻¹, 202110⁻¹, 202120⁻¹, 202130⁻¹ refusent en 55000 tant qu'une règle plus tardive est posée, sans rien changer", async () => {
     const vor = await foto(db);
     for (const m of T15BIS.slice(1, 4)) {
       expect(await code(db.exec(ohneSupabaseExtension(lies(INV(m)))))).toBe("55000");
     }
+    // 4e cas (M40-I7B, R1 de R17) : 202100⁻¹ hors ordre
+    expect(await code(db.exec(ohneSupabaseExtension(lies(INV(T15BIS[0])))))).toBe("55000");
     expect(await foto(db)).toEqual(vor);
   }, 120_000);
 
