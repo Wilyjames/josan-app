@@ -255,3 +255,11 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 
 ## 05.12 14:50Z — Zwilling « Mitarbeiter » étendu (demandes, échéances, à faire) : reporté
 - Décision de la propriétaire : pas maintenant, une autre fois. Aucune mission n'est donnée. K2 garde sa mission actuelle (Mein digitaler Zwilling dans l'app Mitarbeiter, option A, après le lot de R17), sans extension.
+
+## 05.12 16:10Z — K1-1 voie (a), conséquences signalées par K1 (inbox/M3/20261205T150723Z)
+- a16 ⑤, dernier `it` : l'attente devient « 201960⁻¹ → 55000 après 101300⁻¹, 4 md5 de M12 inchangés ». C'est une assertion **renforcée**, acceptée par M3 et relue par K1.
+- Ordre de retrait réel (fiche §5 de l'int6) :
+  - retrait de l'int6 seule = 101300⁻¹ uniquement ; 201960⁻¹ n'est pas joué ;
+  - retrait jusqu'avant le train20 = 101300⁻¹, puis 100910⁻¹ et 100200⁻¹ (sous leurs clés), puis 201960⁻¹.
+- g6 ② suit cet ordre, par ajout ; le monde SANS reste égal à l'octet.
+- Train25 prévu : M13 e2 8b21440612 (GO de K1), NZ berichte-leer (après le GO de M13 sur 24fcd6e6e5), M12 lot 4 (après le GO de NZ).

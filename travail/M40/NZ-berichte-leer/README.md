@@ -25,3 +25,7 @@ Harness m9-kontext, `k=design,dialog`, `team=lesen`, en 1280 et 390, clair et so
 Remarques :
 - **390** : la mise en page téléphone ne montre que la liste des personnes. Le panneau de droite (l'état vide) n'est pas affiché, mais le texte est bien dans le DOM. On voit le rapport dès qu'une personne est choisie. Rien n'a changé ici.
 - **Büro** : le lecteur d'équipe n'est monté que pour la Leitung (commentaire en tête de PersonLeser). Un compte Büro n'atteint jamais cet écran, donc il n'y a pas de capture Büro. Le texte est le même pour tous les rôles, puisque PersonLeser ne reçoit aucun rôle.
+
+## Après la relecture M13 (NON sur 1703ec12af) → 24fcd6e6e5
+- J'avais manqué kompakt-aus-empreintes dans mon grep : il épingle le rendu par empreinte, pas par texte. « team lesen » est réépinglé sous les 2 cartes « saisie an… », dans un commit séparé ; rien d'autre ne bouge.
+- 259 fichiers voisins : verts en UTC et à Berlin.

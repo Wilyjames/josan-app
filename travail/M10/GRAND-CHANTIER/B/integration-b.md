@@ -184,3 +184,54 @@ lohn-konto-profile est vert à chaque passage, en UTC et en Berlin. Je n'y ai pa
 - **eslint** sur les fichiers apportés par la prod : 1 erreur héritée, `sim5-teamleiter-nur-lesen.test.js:51` (`readFileSync` inutilisé, déjà présente sur 24e94a47d2). Fichiers de la 118 : 0.
 
 **Pour M3 (pose de B) :** prod de base 36f731e830. Aucune migration ajoutée par B.
+
+## B — fusions de prod jusqu'au train22 (M40-P8, 05.12 ~07:00–16:30Z) — tête **f26d8c94d6**
+
+- Branche `m10/b-integration-1204` : 4a2d53c4ff → **f26d8c94d6**, en avance rapide (merges seulement, aucun rebase, aucun force-push). Auteur M40-P8.
+- Prod contenue : front **e3873c04c0** (train22) ; base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100920 + 101100. Le train23 (8de73ed3ef) et le lot Admin (9544f12474) ne sont **pas** dans B : M3 les fusionne à la pose (message de 14:33Z). Le croisement ci-dessous en tient compte.
+
+### 1. Fusions (la prod dans un commit à part, D67) et conflits
+| commit | fusion | conflits et résolution |
+|---|---|---|
+| 0ae4301c37 | prod afd5b1e51c (contient l'int5 08fbe1140e et M9 primaire 92fc1205c6) | ETAT-CIBLE.md : union D59, les 5 entrées de l'int5 d'abord, puis les 4 de B ; LIENS-* côté prod |
+| a3261f1a45 | lot 29 @4291a90c71 | ETAT-CIBLE.md : la ligne du lot d'abord, puis les 4 de B |
+| 2c3a8eb068 | lot 32 @0c3bbd76e0 | ETAT-CIBLE.md : la ligne du lot 32 après celle du lot 29. B n'a pas T8 : la ligne zwilling:schritt_steuerung_1204 du lot 32 est la seule |
+| 458fce97d3 | prod 9e6fed5808 (train19) | vertretung NACH + 100000 ; LIENS-* côté prod |
+| db8d8c6cce | prod c64e02ad4e (train20) | ETAT-CIBLE + fuhrpark:glocke_lot2_1205, texte de la prod tel quel ; vertretung + les 8 migrations du train20 ; LIENS-* côté prod |
+| 842d85d60a | 29-bis @cbff73f919 (posé 6edf9df64a) | vertretung + 101100 |
+| 5c27250c03 | prod 2a6dfe85c4 (train21) | vertretung : un commentaire ; LIENS-* côté prod |
+| 1ae707f5d1 | prod e3873c04c0 (train22) | vertretung : un commentaire, aucun nom neuf ; LIENS-* côté prod |
+
+Registres lauf4 réglés par leurs générateurs (D61, voie D28), toujours dans un commit séparé, sans retouche : 7107a26d93, 91d3bea8ce, e7e21b793e, 33b8a2ee52, aca0564b2e, f26d8c94d6. Commandes : `TZ=Europe/Berlin node scripts/v10/lauf4/liens.mjs ; liens.mjs --plan ; leser-anker-poser.mjs ; kontrollen.mjs`.
+
+### 2. Preuve 137
+- **(A)** e3873c04c0 et 6edf9df64a sont ancêtres de la tête. Les bancs ci-dessous ont été refaits APRÈS la dernière fusion et la régénération.
+- **(B)** Delta de prod depuis la dernière base relue de B (36f731e830 → e3873c04c0, 297 fichiers), croisé avec le lot B (113 fichiers hors lauf4). Communs : `docs/schalter/ETAT-CIBLE.md` et `vertretung-pglite.test.js`, deux unions détaillées au §1. Aucun fichier de code commun. Train23 et lot Admin (100930, 100940, 102200, front du lot 3) : B n'a aucune migration et ne touche ni fuhrpark ni material. **Recouvrement vide** : décision 136.
+- **(C)** B n'a **aucune migration hors prod**, donc aucune fonction redéfinie et rien à hacher.
+
+### 3. Bancs sur f26d8c94d6 (`--maxWorkers=1`, un groupe à la fois sous `flock /tmp/banc.lock`, UTC PUIS Europe/Berlin)
+| groupe | UTC | Berlin |
+|---|---|---|
+| x : delta depuis c64e02ad4e (dont les 9 tests du train22) + b1 + lohn-konto-profile + v10.loi + t12 + vertretung + bestaetigung | 854/854 | 854/854 |
+| mod : projekte, ln, verwaltung | 4596 verts, 6 sautés, 1 fichier rouge (voir ci-dessous) | idem |
+| fuhrpark (tous les bancs fuhrpark, tuev, fuehrerschein, adac, fahrzeug) | 1561/1561 | 1561/1561 |
+| audit-* + design.* | 1275/1275 | 1275/1275 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction (banc-befunde, -doublon, -last, -spielen) | 2402 verts, 5 sautés, 0 rouge |
+- **Rouge de mod, préexistant à B et reproduit sur la prod** : `src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js` (et sa variante -rendu). Les deux fichiers relancent une build vite dans le même dossier partagé `/tmp/rech-v5-dist` ; la seconde tombe sur le garde-fou ma-vorrat (« marqueur absent de sw.js »).
+  - Rejoués ensemble, ils tombent de la même façon sur la **prod pure 2a6dfe85c4** et sur B.
+  - Chacun est vert seul (6/6 sur B en UTC).
+  - B n'a aucun écart avec la prod sur ces fichiers, ni sur vite.config.js, scripts/lib/ma-vorrat.mjs ou public/sw.js.
+  - Déjà noté dans la section M40-PB (« build partagé »). C'est un défaut du banc, que je n'ai pas corrigé : hors du lot, à confier à son auteur.
+- Manifeste `db-manifest.mjs vergleich` : **0 écart** (2713 acceptés), en UTC et en Berlin.
+- Build avec les 4 `VITE_SUPABASE_*` factices (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles dans dist/ : 0, 0, 0, 0. dist/ supprimé, rien de commité.
+
+### 4. Pour la pose (M3)
+Aucune migration, aucun cron, aucune edge : le front seul. M3 fusionne 8de73ed3ef et 9544f12474 à la pose (conflits attendus : LIENS-*, ETAT-CIBLE.md, vertretung).
+
+### Clés à allumer après la pose
+Toutes AUS à la pose. Je n'allume rien. Ordre inchangé :
+1. `glocke:panel_v2` = an (s'il ne l'est pas déjà), PUIS `einsatzsteuerung:avis_eine_pro_woche_1204` (D1).
+2. `planung:fond_lesen_ohne_cas_1204` (contrôle à deux navigateurs).
+3. `verwaltung:nicht_planbar_rueckzug_1204`.
+4. `rechte:rt_wieder_lesen_1204`.
+Rappel de la section M40-BI : la porte visuelle BV1 (style du board, icônes) agit sans clé.
