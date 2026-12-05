@@ -57,7 +57,7 @@ describe("SM-04 · la bande et les Vorwarnungen", () => {
 
   it("la coque appelle bien la fonction, et lui passe l'écran regardé", () => {
     expect(APP).toContain("bandMitVorwarnen(beifahrerFuer(");
-    expect(APP).toContain("}),view,{drole,week,jetzt:new Date().toISOString()});const josanBeifahrer=");
+    expect(APP).toContain("}),view,{drole,week,jetzt:new Date().toISOString(),...vorwarnQuellen({drole})});const josanBeifahrer=");   // M13 05.12 F3 (décision M3 08:20Z) : la coque passe aussi les sources lues (assistent/vorwarnQuellen.js)
     expect(APP).toContain('import { bandMitVorwarnen } from "../modules/assistent/bandVorwarnen.js";');
   });
 });
