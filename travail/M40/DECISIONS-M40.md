@@ -341,3 +341,4 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Edge netz-vorschlaege : validée par la propriétaire (06.12) → redéployée avec le lot accroches S104 (P8), puis netz:signale_server_plan_1204 AN.
 - projekte:ln_abruf_vorschlag_1204 : M3 accepte les diffs M11 (a)(b)(c) de d1-abruf.md ; raccordement confié à M40-W1 ; puis revue, pose, AN.
 - e2-stammdaten : déjà corrigé (train25), 8/8 UTC+Berlin sur la prod actuelle.
+| 07:22Z | M3 : ordre mission 21 = B2 lexoffice puis Plan/PWA (réconcilié par M10 sur B2) |
