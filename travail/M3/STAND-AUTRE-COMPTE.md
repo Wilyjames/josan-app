@@ -114,3 +114,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 ## 2026-12-06T02:14:12Z — C POSÉ
 - Prod c760c9b893 (C + int6 + train27). 3 migrations, edge ln-mail v3 (verify_jwt false). 14 clés AN ; ln:mail_nummer_pflicht_1204 AUS (lettres). Carte 1415 cc3820cc0fee. cmp IDENTIQUE. Verrou LIBRE.
 - Toute branche prête doit désormais CONTENIR c760c9b893. Suivant : D1 (R17 sur c760c9b893, relecture K1).
+
+## 2026-12-06T03:09:58Z — D1 POSÉ — file de la nuit terminée
+- Prod a436ae41f5 (D1 sur C). Clé projekte:ln_abruf_vorschlag_1204 AUS (module sans appelant). Carte 1415 cc3820cc0fee. cmp IDENTIQUE. Verrou LIBRE.
+- Posés cette nuit : train25b (00:01Z), train27/int7 (00:28Z), C (02:11Z), D1 (03:10Z).
+- En cours : P8 correctif S80 (relecture RC) ; M13 bancs dépendants de la date (relecture M11). Toute branche prête doit CONTENIR a436ae41f5.

@@ -25,3 +25,4 @@ LIBRE 2026-12-06T00:31:17Z (après train27, front prod = 9deda9507b ; base + …
 PRIS M3 p8/c-sur-train27-1205 c760c9b893 2026-12-06T01:39:44Z (C sur train27, GO RC ; 3 migrations 202010→202030 après l'int7, edge ln-mail --no-verify-jwt, front ; preuve 137 staging=prod conforme 00:3xZ ; bancs M3 487 fichiers UTC+Berlin : 9 rouges voulus (défauts) + hotfix-1113-register-v5 (collision de dist partagé, vert seul))
 LIBRE 2026-12-06T02:14:12Z (après C, front prod = c760c9b893 ; + 202010 + 202020 + 202030 ; edge ln-mail v3)
 PRIS M3 m10/c-d1-abruf-1204 a436ae41f5 2026-12-06T02:59:55Z (D1, GO K1 ; front seul, module pur sans appelant, clé AUS ; bancs M3 91 fichiers UTC+Berlin : 4 rouges voulus de C seulement)
+LIBRE 2026-12-06T03:09:58Z (après D1, front prod = a436ae41f5 ; migrations inchangées depuis C)

@@ -1630,3 +1630,10 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Captures relues par M3 : ln:versand_text/spur (P8, travail/M10/captures-visuel-1204/C-versand, démo seule).
 - Clés AN (staging puis prod, cmp IDENTIQUE après chaque groupe) : 02:01:59Z ln:mail_signatur_pflicht_1204, ln:mail_verlauf_1204, ln:nummer_geburt_rolle_1204, ln:mail_baustelle_1204 ; 02:04:50Z ln:mail_regeln_1204 ; 02:07:57Z ln:freigabe_buero_lnprojekt_1204, ln:nummer_kopf_1204, projekte:budget_bestellt_referenz_1204, projekte:ln_menge_ab_null_1204, projekte:ln_zeile_korrigieren_1204, projekte:lv_summe_tracker_1204, projekte:rechnung_mehrere_ln_1204 ; 02:10:43Z ln:versand_text_1204, ln:versand_spur_1204. Carte 1415 cc3820cc0fee. Smoke propre, err24 0.
 - AUS : ln:mail_nummer_pflicht_1204 (1 seul des 4 projets Büro a sa lettre F/K/L/M en prod ; allumée, elle refuserait les LN des 3 autres). À allumer après la pose des lettres par la propriétaire.
+
+## D1 — 06.12 (M3) — m10/c-d1-abruf-1204 a436ae41f5 (GO K1), branche de pose m3/d1-pose-1206 : front seul
+- Contenu : module pur lnAbrufTabelle.js (sans appelant) + 3 bancs + fiche + 1 ligne ETAT-CIBLE. Aucune migration, aucune edge.
+- Bancs M3 (91 fichiers, UTC puis Berlin) : 1561/1565, seuls rouges = 4 bancs « défauts » voulus de C (identiques sur la prod).
+- Staging : deploy 03:00:54–03:01:21Z, cmp IDENTIQUE 988ef557…, smoke propre, err24 0. Bundle index-DIFEGgce.js = celui de C (module non importé).
+- Prod : deploy 03:02Z → FIN 03:09:35Z, carte inchangée 1415 cc3820cc0fee, cmp 9686091ea6→ et c760c9b893→a436ae41f5 IDENTIQUE f967c8e8…, err24 0, smoke propre.
+- Clé projekte:ln_abruf_vorschlag_1204 : AUS (décision M3, DECISIONS-M40 06.12 : à allumer avec le lot de câblage relu).
