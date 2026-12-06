@@ -7,6 +7,8 @@
 //   ⓪ structure inchangée : la vue Verbindungen (titres masqués) et les 170 propositions (Quelle masquée) = md5 de la base
 //      d5f6d44218 ; ids, ordre, groupes, « neu », Stand, Anlass, wenn identiques ;
 //   ① Meldung : la source « glocke:<typ> » dit le texte de GLOCKE_TEXT (celui que la proposition montre déjà) ;
+//   ② Regel : la source « regel:<code> » dit le texte de la règle dans entscheidungen.js (regelVon(code).text, le titre que
+//      l'app montre déjà pour cette décision) ;
 //  DONNÉES INVENTÉES. Aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { createHash } from "node:crypto";
@@ -15,6 +17,7 @@ import { _readFromFuerBank } from "../../data/backendFlag.js";
 import * as DV from "../../lib/zwilling/drahtVorschlaege.js";
 import { verbindungenSicht, verbindungTitel } from "../../modules/tagesbericht/netzVerbindungen.js";
 import { vorschlagText, drahtQuelleText, GLOCKE_TEXT } from "../../modules/tagesbericht/netzVorschlaege.js";
+import { regelVon } from "../../lib/entscheidungen.js";
 
 const md5 = (x) => createHash("md5").update(JSON.stringify(x)).digest("hex");
 const maske = (x, k) => JSON.parse(JSON.stringify(x), (key, v) => (k.includes(key) ? "·" : v));
@@ -50,5 +53,24 @@ describe("① Meldung : la source dit le texte de GLOCKE_TEXT", () => {
   });
   it("une Meldung inconnue garde son repli d'hier (le type, « _ » en espace)", () => {
     expect(drahtQuelleText("glocke:gibt_es_nicht")).toBe("Meldung · gibt es nicht");
+  });
+});
+
+describe("② Regel : la source dit le texte de la règle (entscheidungen.js)", () => {
+  it("les liens « regel:* » du catalogue (vue et proposition)", () => {
+    _readFromFuerBank({});
+    const r = katalog().filter((d) => sorte(d) === "regel");
+    expect(r.length).toBeGreaterThan(15);
+    for (const d of r) {
+      const text = regelVon(typ(d)) && regelVon(typ(d)).text;
+      expect(typeof text === "string" && text.length > 3, d.id).toBe(true);
+      expect(drahtQuelleText(d.von), d.id).toBe(`Regel · ${text}`);
+      expect(vorschlagText(zeile(d)).quelle, d.id).toBe(`Regel · ${text}`);
+    }
+    expect(drahtQuelleText("regel:tausch_offen")).toBe("Regel · Schichttausch wartet auf Entscheidung");
+  });
+  it("une règle inconnue garde son repli d'hier", () => {
+    expect(drahtQuelleText("regel:gibt_es_nicht")).toBe("Regel · gibt es nicht");
+    expect(vorschlagText({ ...zeile({ id: "X1", nach: "x", von: "regel:gibt_es_nicht" }) }).quelle).toBe("Regel · Gibt es nicht");
   });
 });
