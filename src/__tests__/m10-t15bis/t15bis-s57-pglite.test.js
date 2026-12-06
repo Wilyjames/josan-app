@@ -114,7 +114,7 @@ describe("T15-bis S57 ⓪ la redéfinition part du corps en vigueur", () => {
     const hier = koerperAus(fs.readFileSync(path.join(process.cwd(), "supabase/migrations", SOCLE.migration), "utf8"), "netz_plan_server_fakten");
     const jetzt = (await q("select prosrc s from pg_proc where oid = 'public.netz_plan_server_fakten(date)'::regprocedure"))[0].s;
     const zeilen = jetzt.split("\n");
-    expect(zeilen.filter((l) => l.includes("lot T15-bis")).length).toBe(T15BIS_LOT.length - 1);
+    expect(zeilen.filter((l) => l.includes("lot T15-bis")).length).toBe(T15BIS_LOT.filter((x) => x.faktenZeile !== false).length - 1);   // M40-P8 : S80-objet n'ajoute pas de ligne
     expect(zeilen.filter((l) => l.includes("lot T15-bis (S57,")).length).toBe(1);
     expect(zeilen.filter((l) => !l.includes("lot T15-bis")).join("\n")).toBe(hier);
   });
