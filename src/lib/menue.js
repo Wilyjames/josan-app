@@ -76,10 +76,11 @@
 //  chiffre n'est fabriqué pour le justifier.
 // ============================================================
 
+import { zwillingGruppeNachOben, zwillingNavGestern, MOBBAR_NAV } from "./zwillingMenueOben1206.js";   // hotfix 06.12 : clé ui:zwilling_menue_oben_1206 (AUS : rien ne bouge)
+
 /** Le réglage du menu vit dans le champ `menue` de `josan:anzeige`. La clé,
  *  elle, n'a qu'un propriétaire : `lib/ui-schrift.js` (« une file par clé :
  *  tous les écrivains »). Ce fichier-ci ne touche jamais `localStorage`. */
-import { zwillingGruppeNachOben } from "./zwillingMenueOben1206.js";   // hotfix 06.12 : clé ui:zwilling_menue_oben_1206 (AUS : rien ne bouge)
 export const MENUE_FELD = "menue";
 
 /** Ce qu'un appareil qui n'a rien décidé vaut. Jamais `{}` nu : les deux
@@ -316,16 +317,21 @@ export function gruppenOrdnen(nav, nutzung, opt) {
   const liste = Array.isArray(nav) ? nav : [];
   const an = !opt || opt.an !== false;
   const n = nutzung && typeof nutzung === "object" ? nutzung : { gemessen: false, jeAnsicht: {} };
-  if (!an || !n.gemessen) return zwillingGruppeNachOben(liste.slice());   // AUS : la copie d'hier, la même
   const je = n.jeAnsicht || {};
   const gewicht = (g) => (g[1] || []).reduce((s, it) => s + (je[it[0]] || 0), 0);
   // Tri STABLE : à poids égal, l'ordre du code décide. Un tri instable ferait
   // danser le menu d'un rendu à l'autre sans qu'aucun usage ait changé.
-  // Hotfix 06.12 (clé ui:zwilling_menue_oben_1206) : AN, le groupe du module reste en tête après le tri ; AUS, le tri d'hier.
-  return zwillingGruppeNachOben(liste
+  const ordnen = (l) => (!an || !n.gemessen) ? l.slice() : l
     .map((g, i) => ({ g, i, w: gewicht(g) }))
     .sort((a, b) => (b.w - a.w) || (a.i - b.i))
-    .map((x) => x.g));
+    .map((x) => x.g);
+  // Hotfix 06.12 (clé ui:zwilling_menue_oben_1206) : AN, le groupe du module reste en tête après le tri ; la barre du bas
+  //  (mobbarAnsichten) garde le menu d'hier, porté par une propriété NON énumérable. AUS : le tri d'hier, rien d'attaché.
+  const gestern = zwillingNavGestern(liste);
+  if (!gestern) return ordnen(liste);
+  const aus = zwillingGruppeNachOben(ordnen(liste));
+  Object.defineProperty(aus, MOBBAR_NAV, { value: ordnen(gestern), enumerable: false });
+  return aus;
 }
 
 /**
@@ -347,7 +353,9 @@ export function mobbarAnsichten(nav, nutzung, opt) {
   const anzahl = Math.max(1, Number(o.anzahl) || 4);
   const aktuell = text(o.aktuell);
   const alle = [];
-  for (const [, items] of (Array.isArray(nav) ? nav : [])) for (const it of (items || [])) alle.push(it);
+  // Hotfix 06.12 : sous la clé ui:zwilling_menue_oben_1206, la barre du bas lit le menu d'hier (gruppenOrdnen) ; AUS : absent.
+  const quelle = Array.isArray(nav) && Array.isArray(nav[MOBBAR_NAV]) ? nav[MOBBAR_NAV] : nav;
+  for (const [, items] of (Array.isArray(quelle) ? quelle : [])) for (const it of (items || [])) alle.push(it);
   if (!alle.length) return [];
   const n = nutzung && typeof nutzung === "object" ? nutzung : { gemessen: false, jeAnsicht: {} };
   const je = (n.gemessen && n.jeAnsicht) || {};

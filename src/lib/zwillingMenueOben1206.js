@@ -36,3 +36,24 @@ export function zwillingGruppeNachOben(nav) {
   if (oben.every((g, i) => nav[i] === g)) return nav;
   return [...oben, ...nav.filter((g) => !istZwillingGruppe(g))];
 }
+
+/** La propriété (non énumérable) par laquelle `gruppenOrdnen` passe à `mobbarAnsichten` le menu d'hier : la barre du
+ *  bas du téléphone ne bouge pas sous la clé (décision M3, 06.12, option a). */
+export const MOBBAR_NAV = "__mobbarNavGestern1206";
+
+/** Ordre d'hier des entrées du groupe (tagesberichtNav, clé AUS). */
+const GESTERN_ORDNUNG = ["tagesbericht", "mein_zwilling", "tagesberichte_team", "tagesbericht_stand"];
+const hatKonto = (g) => Array.isArray(g) && Array.isArray(g[1]) && g[1].some((it) => it && it[0] === "konto");
+
+/** Le menu tel que tagesberichtNav l'aurait peint clé AUS : le groupe du module retiré de la tête, ses entrées dans
+ *  l'ordre d'hier, remis juste avant « Mein Konto » (sinon en dernier). Clé AUS, pas un tableau, ou aucun groupe du
+ *  module : null (rien à reconstruire, l'appelant garde son menu). */
+export function zwillingNavGestern(nav) {
+  if (!Array.isArray(nav) || !zwillingMenueObenAn()) return null;
+  const grp = nav.filter(istZwillingGruppe);
+  if (!grp.length) return null;
+  const rest = nav.filter((g) => !istZwillingGruppe(g));
+  const zurueck = grp.map((g) => [g[0], g[1].slice().sort((a, b) => GESTERN_ORDNUNG.indexOf(a[0]) - GESTERN_ORDNUNG.indexOf(b[0]))]);
+  const k = rest.findIndex(hatKonto);
+  return k === -1 ? [...rest, ...zurueck] : [...rest.slice(0, k), ...zurueck, ...rest.slice(k)];
+}

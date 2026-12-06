@@ -4,12 +4,14 @@
 //     (banc de paires : même sortie qu'avec la carte sans la clé, même tableau quand rien n'est à peindre) ;
 //   AN : groupe en tête, ordre Digitaler Zwilling · Mein digitaler Zwilling · Mein Tagesbericht · Stand, avec et sans
 //     « Nach Nutzung ordnen », profil Leitung et profil Büro sans Leitung ; aucune entrée ajoutée ni retirée.
+//   MOBBAR (décision M3 06.12, option a) : la barre du bas du téléphone est la MÊME clé AN et AUS, avec et sans usage
+//     mesuré, Leitung et Büro, 3 et 4 entrées, vue ouverte ou non.
 //  Données inventées, aucun nom de personne.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 import { tagesberichtNav, tagesberichtSchalterStand } from "../../modules/tagesbericht/schalter.js";
-import { gruppenOrdnen } from "../../lib/menue.js";
+import { gruppenOrdnen, mobbarAnsichten } from "../../lib/menue.js";
 import { zwillingGruppeNachOben, istZwillingGruppe, ZWILLING_MENUE_OBEN_SCHALTER } from "../../lib/zwillingMenueOben1206.js";
 
 afterEach(() => { schalterLeserSetzen(null); });
@@ -110,5 +112,35 @@ describe("AN : le groupe en tête", () => {
     karte(AN);
     const n1 = tagesberichtNav(nav0(), LEITUNG, "i");
     expect(tagesberichtNav(n1, LEITUNG, "i")).toBe(n1);
+  });
+});
+
+describe("MOBBAR : la barre du bas d'hier, clé AN = clé AUS", () => {
+  const AN = { ...BASIS, [K]: "an" };
+  const nutzungen = [["sans mesure", OHNE], ["mesuré (fzliste 9, plan 5)", GEMESSEN],
+    ["mesuré (tagesbericht 50)", { gemessen: true, jeAnsicht: { tagesbericht: 50 } }],
+    ["mesuré (team 3, start 3)", { gemessen: true, jeAnsicht: { tagesberichte_team: 3, start: 3 } }]];
+  for (const [profil, allow] of [["Leitung", LEITUNG], ["Büro", BUERO]]) {
+    for (const [nn, nutzung] of nutzungen) {
+      for (const tri of [true, false]) {
+        for (const [anzahl, aktuell] of [[4, ""], [3, ""], [4, "konto"], [4, "mein_zwilling"]]) {
+          it(`${profil} · ${nn} · tri ${tri ? "AN" : "AUS"} · ${anzahl} · ${aktuell || "—"}`, () => {
+            karte(BASIS);
+            const aus = mobbarAnsichten(menue(allow, nutzung, tri), nutzung, { aktuell, anzahl });
+            karte(AN);
+            const navs = menue(allow, nutzung, tri);
+            expect(navs[0][0]).toBe("TAGESBERICHT");   // le menu, lui, a bien bougé
+            expect(JSON.stringify(mobbarAnsichten(navs, nutzung, { aktuell, anzahl }))).toBe(JSON.stringify(aus));
+          });
+        }
+      }
+    }
+  }
+  it("la propriété de la barre n'est pas énumérable (le menu sérialisé ne change pas de forme)", () => {
+    karte(AN);
+    const navs = menue(LEITUNG, OHNE, true);
+    expect(Object.keys(navs)).toEqual(navs.map((_, i) => String(i)));
+    karte(BASIS);
+    expect(Object.getOwnPropertyNames(menue(LEITUNG, OHNE, true))).toEqual(Object.getOwnPropertyNames(menue(LEITUNG, OHNE, true)));
   });
 });

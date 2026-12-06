@@ -10,10 +10,11 @@ Demande : propriétaire, 06.12 ~15:50Z (tiroir du menu Büro, « Nach Nutzung or
 | Ordre dans le groupe | Digitaler Zwilling (vue `tagesberichte_team`) · Mein digitaler Zwilling · Mein Tagesbericht · Tagesbericht · Stand | Mein Tagesbericht · Mein digitaler Zwilling · Team · Stand |
 | « Nach Nutzung ordnen » coché | le groupe reste en tête ; les autres groupes suivent le tri d'hier | le tri d'hier |
 | Repeinte (`tagesberichtSchalterStand`) | + 64 | la valeur d'hier |
+| Barre du bas du téléphone (`mobbarAnsichten`, « Schnellzugriff ») | **inchangée** : elle lit le menu d'hier (propriété non énumérable posée par `gruppenOrdnen`) — décision M3 06.12, option (a) | celle d'hier |
 
 Ce qui ne change pas : chaque entrée n'apparaît que si elle apparaît aujourd'hui (mêmes clés `tagesbericht:*`,
 `zwilling:mein_zwilling_1205`, mêmes droits, même `allow`), mêmes vues, mêmes libellés (« Digitaler Zwilling » seulement
-sous `ui:ressort_zwilling_1205`, sinon « Tagesberichte Team »), mêmes segments d'URL, la barre du bas (`mobbarAnsichten`).
+sous `ui:ressort_zwilling_1205`, sinon « Tagesberichte Team »), mêmes segments d'URL, la barre du bas du téléphone (même choix d'entrées, clé AN = clé AUS, banc de paires).
 Aucun intouchable touché (App.jsx, styles.js, roles.js, AuthGate.jsx, CSS commune, lohn.js : non).
 
 **Allumer** (avec l'accord de la propriétaire).
@@ -23,4 +24,4 @@ Aucun intouchable touché (App.jsx, styles.js, roles.js, AuthGate.jsx, CSS commu
 **Zurück.** `update public.app_config set value = value - 'ui:zwilling_menue_oben_1206' where key = 'read_from';`
 
 **Banc.** `src/__tests__/m40w3-menu-zwilling-oben-1206/menu-zwilling-oben.test.js` (paires AUS, ordre AN, avec et sans
-« Nach Nutzung ordnen », Leitung et Büro sans Leitung).
+« Nach Nutzung ordnen », Leitung et Büro sans Leitung ; paires MOBBAR AN = AUS avec et sans usage mesuré).
