@@ -416,3 +416,10 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - La propriétaire : « Fais-le toi-même ». M3 ne l'a pas fait : le serveur exige le geste d'un compte Leitung connecté (5 comptes en prod, aucun identifiable comme le sien sans données personnelles) ; agir sous le compte d'une autre personne aurait faussé la trace. Chemin donné : Digitaler Zwilling › Abläufe › Cockpit › carte « Verteilung übernehmen » › « Vorschlag lesen ».
 - La propriétaire a appliqué elle-même : version 1, art « anwenden », 31 éléments, 21:30:22Z. État après : schon 36, gesperrt 7 (Lohn 5, quatre yeux 2 — non écrits, les 2 Vertretungen « vier_augen » restent à poser à la main dans Stamm › Zuordnungen), nicht_anwendbar 3.
 - Contrôle M3 (read only) : les 15 étapes ont leur nouveau porteur ; 8 au niveau 3, 7 au niveau 1 par leur classe (geld 4, kunde 2, plan 1 — décisions argent ≤1 du 04.12 et factures du 06.12). cmp paie prod f967c8e8… IDENTIQUE.
+
+## 06.12 21:56Z — Fenêtre locale LOCAL-Z (réglages du Digitaler Zwilling, navigateur intégré, compte Leitung)
+- Ordre de la propriétaire : une fenêtre locale règle à l'écran tout ce qui peut tourner seul, sauf la paie ; argent gardé ≤1 (décision 04.12, question reposée à la propriétaire). Canal : inbox/M3 *-LOCAL-* ↔ inbox/LOCAL.
+- État lu : réseau en automatique (ni pause ni test), carte Stufe 3 « Schon so eingestellt » (251 étapes, 92 Stufe 3, Lohn 32 et Geld 127 Stufe 1, 0 non classée).
+- Un geste : Einstufung du signal ereignis:plan:fahrzeug_bedarf → frei (avis M3 OK). Après : 0 offen.
+- Non touchés : Eskalation (formulaire vide, décision de personnes), Lernen (trop peu mesuré), Was wäre/Entlastung/Funktion-Regler, Vertretungen vier Augen, Verteilung (déjà appliquée).
+- Signalé : 6 étapes en retard (1 Monatsabschluss EL depuis 04.12 ; 5 Panne/Schaden Fuhrpark depuis 02.12) — à la propriétaire.
