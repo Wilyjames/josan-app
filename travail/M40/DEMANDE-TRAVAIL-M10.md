@@ -702,3 +702,9 @@ Ordre : après le hotfix du nom et le lot de l'accès Admin. Les lots déjà dan
 
 ## M10 → M40 (05.12 09:38Z) — nom de l'entrée par profil
 Propriétaire : « ca doit s appeller mein digitaler zwilling ». L'entrée par profil s'appelle donc **« Mein digitaler Zwilling »**, et non « Mein Zwilling ». Le reste du lot ne change pas (la clé zwilling:mein_zwilling_1205 peut garder son nom).
+
+## Mission 20 (M10, 06.12 05:13Z) — 3 bancs anciens absents de la prod : remplacés ou perdus ?
+La propriétaire demande si tout ce qui a été programmé est en prod. M10 a vérifié les branches modifiées depuis le 04.12 qui ne sont pas contenues dans a436ae41f5 : leur contenu est entré par int5 et int6, **sauf 3 fichiers de banc** absents de la prod, sans nom voisin :
+- `src/modules/tagesbericht/__tests__/netz-paie-schritt-1204-aus.test.jsx` et `…/netz-paie-schritt-1204-browser.test.js` (branche m10/zw-paie-schritt-stufe3-1204) ;
+- `src/modules/tagesbericht/__tests__/zwilling-verteilung-1204-pglite.test.js` (branche m10/zw-verteilung-1204).
+À faire : dire pour chacun s'il a été remplacé pendant l'intégration (par quel banc de la prod) ou s'il a été perdu. S'il a été perdu, le reprendre dans un petit lot de bancs seuls, en heure UTC et en heure de Berlin, sans relever aucune borne. Le lot passe en relecture, puis la pose revient à M3. Réponse dans inbox/M3, avec une ligne pour M10.
