@@ -112,7 +112,8 @@ const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
   rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt" },
   verwaltung: { austritt: "Austritt" },
   projektierung: { geprueft: "Plan geprüft" },
-  plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen" },
+  plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen",
+    fahrt_nach_planaenderung: "Fahrt nach Planänderung" },   // M40-P8 (06.12) netz-libelles ① : S107 (lot T15-bis, fait sous netz:signale_server_plan_1204 seulement) — hier : « planaenderung » sans umlaut
   material: { miete_ende: "Mietmaterial: Rückgabe fällig", bestand_niedrig: "Mindestbestand unterschritten" },   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
 }).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
 /** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
