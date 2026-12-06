@@ -33,12 +33,13 @@ Les inverses se jouent **à rebours** (la dernière règle d'abord) : l'inverse 
   - S90 lit en plus (lecture seule) : `state:unterkunft` (unterkuenfte : baustelle ; belegungen : maId, name, von, bis). Ni loyer, ni caution, ni paiement.
   - S70 lit en plus (lecture seule) : `state:fahrgemeinschaften` (id, status, datum, baustelle, plaetze, fahrer et mitfahrer : name, maId). Les noms servent à la comparaison avec le plan ; ils ne sont jamais rendus.
   - S80 lit en plus (lecture seule) : `state:material` (nichtErhalten ; bewegungen : typ, storniert, fehlgeschlagen, geplantFuer, empfaenger, baustelle, artikelId, name, artikel, ts, menge ; inventar : id, name ; geloeschteStammdaten = le catalogue de MATÉRIEL supprimé, pas le Stamm des personnes). Le catalogue de base du matériel (`MATERIAL_STAMMDATEN`, 23 articles, id et nom) est copié dans la migration ; le banc vérifie la copie. Ni prix, ni paie. Le plan n'est pas lu.
-- **L'edge n'est pas modifiée.**
+- **L'edge n'est pas modifiée par les migrations.** Les accroches du catalogue S104–S108 y sont posées à part (M40-P8, 06.12, `p8/s80-text-1206`) : une ligne, la même lecture de la carte ; aucun groupe ajouté (« plan » est déjà lu) ; clé AUS = le catalogue d'hier (même objet). `LAUF_VERSION` « netz-vorschlaege 2026-12-06.1 » = témoin du redéploiement.
 
 ## Ordre d'allumage
-1. Poser 20261204202100, puis 20261204202110 (S57), puis 20261204202120 (S90), puis 20261204202130 (S70), puis 20261204202140 (S80). Elles sont sans effet tant que la clé est absente.
+1. Poser 20261204202100, puis 20261204202110 (S57), puis 20261204202120 (S90), puis 20261204202130 (S70), puis 20261204202140 (S80), puis 20261206100000 (objet stable de S80). Elles sont sans effet tant que la clé est absente.
 2. `tagesbericht:netz` AN.
 3. Liens du catalogue (`ereignis:plan:schicht_problem` → S104, `ereignis:plan:fahrzeug_bedarf` → S105, `ereignis:plan:unterkunft_fehlt` → S106, `ereignis:plan:fahrt_nach_planaenderung` → S107, `ereignis:plan:material_nicht_bereit` → S108) → Ablauf. Sans lien, le fait ne propose rien. À poser avec la porte visuelle de l'écran Verbindungen.
+   - M40-P8 (06.12) : accroches posées (edge `netz-vorschlaege` : `drahtKatalogT15bis(drahtKatalogT15(…), t15bisSchalter(karte))` ; `netzVerbindungen.js` : catalogue + « neu » ; `netzVorschlaege.js` : `t15bisDraht` pour le texte, `netzT15bisSchalter`). Banc `src/__tests__/m10-t15bis/t15bis-accroches.test.js`. L'edge est **à redéployer** à la pose du front.
 4. `netz:signale_server_plan_1204` AN, après le GO M3.
 
 ## Écarts et limites

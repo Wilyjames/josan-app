@@ -19,6 +19,7 @@ import { kennungAus } from "./ablauf.js";
 import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER, DRAHT_T45_1204, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul) ; M10 (04.12) : + T2_SCHALTER (lot T2), + DRAHT_T45_* (lots T4b + T5)
 import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";
 import { t15Schalter, t15Draht, t15FristText, T15_FAKT } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 (hier : —)   // M10 (04.12) lot G3 (hier : sans)
+import { t15bisSchalter, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";   // M40-P8 (06.12) lot T15-bis : les textes de S104–S108 sous netz:signale_server_plan_1204 (hier : —)
 import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js";   // M10 (04.12) lot T1 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
@@ -248,7 +249,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else { ereignis = lesbar(typ); art = "Vorgang"; }
   const woche = sorte === "glocke" ? wochenText(objekt) : "";
   const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
-  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id)) || t15Draht(txt(v && v.draht_id), netzT15Schalter());   // M10-A16b lot T15 : S103 seulement sous sa clé (hier : sans)   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
+  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id)) || t15Draht(txt(v && v.draht_id), netzT15Schalter()) || t15bisDraht(txt(v && v.draht_id), netzT15bisSchalter());   // M40-P8 (06.12) lot T15-bis : S104–S108 seulement sous leur clé (hier : —)   // M10-A16b lot T15 : S103 seulement sous sa clé (hier : sans)   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
   return Object.freeze({ titel, anlass: woche ? `${art}, ${woche}` : art, anlassRoh: txt(v && v.anlass), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
@@ -531,6 +532,11 @@ export function netzT45Schalter() {
  *  read_from que le serveur) ; toute erreur = AUS (hier : —). */
 export function netzT15Schalter() {
   return t15Schalter((k) => schalterAn(k) === true);
+}
+/** M40-P8 (06.12) lot T15-bis : true|false pour netz:signale_server_plan_1204, lu par `schalterAn` (la même carte read_from
+ *  que le serveur) ; toute erreur = AUS (hier : —). */
+export function netzT15bisSchalter() {
+  return t15bisSchalter((k) => schalterAn(k) === true);
 }
 function drahtT45(id) {
   if (!DRAHT_T45.has(id)) return undefined;
