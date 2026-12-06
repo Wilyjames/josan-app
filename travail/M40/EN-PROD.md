@@ -29,3 +29,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 02:11Z | C | c760c9b893 | 3 migrations + edge ln-mail v3 ; 14 clés AN ; mail_nummer_pflicht AUS (lettres F/K/L/M 1/4) ; carte 1415 cc3820cc0fee ; cmp IDENTIQUE |
 | 06.12 03:10Z | D1 | a436ae41f5 | front seul (module pur sans appelant) ; clé AUS ; carte 1415 inchangée ; cmp IDENTIQUE |
 | S80 objet stable (+ train28 bancs) | 4673161e5a | 2026-12-06 05:18Z mig / 05:33Z front | migration 20261206100000, aucune clé | cmp IDENTIQUE |
+| Lettres LN F/K/L/M + clé ln:mail_nummer_pflicht_1204 | données + clé | 2026-12-06 05:35Z / 05:37Z | state:projekte v9 ; clé AN | cmp IDENTIQUE |

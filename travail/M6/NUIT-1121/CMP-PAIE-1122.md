@@ -1642,3 +1642,7 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Avant : netz_plan_s80_fakten(date) md5 d67ad5ae… staging+prod, v20261206100000 absente (preuve 137). cmp AVANT 05:07–05:08Z : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE.
 - Migration 20261206100000 : staging 05:17:17Z, prod 05:18:42Z (pose-sure) → md5 0b6fcf8c3341377526f7b88eba2e1927 dans les deux mondes, DEFINER, search_path ''. cmp APRÈS 05:20–05:21Z : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. err24 0/0.
 - Front : staging 05:24:48Z, prod 05:28:04Z → FIN 05:33:06Z ; bundle index-DIFEGgce.js (inchangé, tests seuls côté client) ; carte INCHANGÉE 1415 cc3820cc0fee ; cmp a436ae41f5→4673161e5a IDENTIQUE (staging 988ef557…, prod f967c8e8…) ; err24 0 ; smoke propre. Aucune clé allumée.
+
+## Lettres LN + ln:mail_nummer_pflicht_1204 (décision propriétaire 05:08Z) — M3
+- state:projekte, écriture gardée (CAS version, lettre = proposition du code lnNummerKern, aucune en double, aucun nom imprimé) : staging 05:34Z v172→173 (4 projets Büro : F/K/L/M ; 29 projets intacts), prod 05:35Z v8→9 (F déjà posée ; K/L/M posées ; 4 projets intacts). cmp après : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE ; err24 0.
+- Clé ln:mail_nummer_pflicht_1204 AN 05:37Z (cle-an.sh) staging + prod ; cmp IDENTIQUE dans les deux mondes ; carte prod 1416 clés 0f55c0df2a2d ; smoke propre ; err24 0.

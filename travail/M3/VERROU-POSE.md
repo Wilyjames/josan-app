@@ -29,3 +29,4 @@ LIBRE 2026-12-06T03:09:58Z (après D1, front prod = a436ae41f5 ; migrations inch
 PRIS M3 m3/s80-pose-1206 4673161e5a 2026-12-06T05:07:11Z (S80 objet stable, GO RC 05:06Z ; migration 20261206100000 + front ; aucune clé ; bancs M3 65 fichiers 507/507 UTC+Berlin)
 LIBRE 2026-12-06T05:33:46Z (après S80, front prod = 4673161e5a ; migration 20261206100000 posée)
 PRIS M3 lettres LN + ln:mail_nummer_pflicht_1204 2026-12-06T05:34:00Z (décision propriétaire 05:08Z ; données state:projekte CAS, puis cle-an.sh)
+LIBRE 2026-12-06T05:40:53Z (lettres LN posées, ln:mail_nummer_pflicht_1204 AN ; front prod = 4673161e5a)
