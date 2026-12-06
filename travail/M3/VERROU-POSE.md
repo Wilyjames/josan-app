@@ -1,2 +1,2 @@
 # Verrou de pose
-LIBRE — M3, 19:16Z. Dernier lot : rouges Offenbach c37f7715ca (prod 19:10Z, cmp IDENTIQUE). Prod = c37f7715ca.
+PRIS — M3, 21:54Z. Lot : m3/m20-pose-1206 @8de12a0ec2 (bancs seuls : mission 20 RV f113f39c8f + VIDE_PAR_DESSEIN AbrufVorschlaege ; GO RW).
