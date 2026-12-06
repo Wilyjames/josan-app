@@ -14,6 +14,8 @@ import { euro } from "../../lib/format.js";   // M9 (03.12) n286 ⑬ : le montan
 
 export const LEXOFFICE_STATUS_SCHALTER = "kraftstoff:lexoffice_status_1201";
 export function lexofficeStatusAn() { try { return schalterAn(LEXOFFICE_STATUS_SCHALTER) === true; } catch { return false; } }
+export const LEXOFFICE_TESTLAUF_RUECKZUG_SCHALTER = "kraftstoff:lexoffice_testlauf_rueckzug_1206";   // M10-L 06.12 (B2 T4), fiche docs/schalter/kraftstoff-lexoffice-testlauf-rueckzug-1206.md
+export function lexofficeTestlaufRueckzugAn() { try { return schalterAn(LEXOFFICE_TESTLAUF_RUECKZUG_SCHALTER) === true; } catch { return false; } }
 
 /** Le libellé (allemand) et la couleur d'une ligne de suivi ; null = rien à dire. */
 export function lexofficeAnzeige(z) {
@@ -36,6 +38,10 @@ export function lexofficeAnzeige(z) {
   }
   if (z.status === "verworfen" && z.post_versucht)
     return { text: "Nicht mehr angenommen — in Lexoffice prüfen", farbe: "orange", abweichung: null, geaendert: null, zurueckgezogen: null };
+  // M10-L 06.12 (B2 T4), clé kraftstoff:lexoffice_testlauf_rueckzug_1206 : un Testlauf RETIRÉ (rien n'est parti : ni POST tenté,
+  // ni voucher) ne dit plus « in Lexoffice prüfen » — comme une ligne verworfen avant l'envoi. AUS : la ligne d'hier.
+  if (z.status === "trocken" && z.zurueckgezogen_am && !z.post_versucht && !z.lexoffice_voucher_id && lexofficeTestlaufRueckzugAn())
+    return { text: "Nicht mehr angenommen — wird nicht gesendet", farbe: "grau", abweichung: null, geaendert: null, zurueckgezogen: null };
   if (z.status === "wartet" && z.trocken_am)
     return { text: "Freigegeben — wird gesendet, sobald Lexoffice scharf geschaltet ist", farbe: "grau", abweichung: null, geaendert: null, zurueckgezogen: null };
   const geaendert = z.betrag_aktuell != null && z.betrag_gesendet != null && Number(z.betrag_aktuell) !== Number(z.betrag_gesendet);
