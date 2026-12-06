@@ -2933,6 +2933,26 @@
    "fiche": "docs/schalter/ln-nummer-geburt-rolle-1204.md",
    "migration": "20261204202030_ln_nummer_geburt_rolle_1204.sql",
    "bemerkung": "04.12 (M10-C5, D-C2-1, décision M10 pt 56 ; inscrite par M40-CB le 05.12, R1 de la relecture C) : AUS (clé absente) = public.ln_nummer_ziehen(text, integer) et public.ln_nummer_zuordnen(text, integer, integer, text) exigent schreiben.ln comme hier (corps de 20261204000100, seule la garde de droit lit la clé). AN = peut aussi tirer / inscrire le numéro qui peut écrire state:dokumente (app_state_schreibbar), donc l'appareil de l'Einsatzleitung qui fait naître le LN ; aucun droit d'écriture élargi, lettre, journal et unicité inchangés. Inverse : supabase/rollback/20261204202030_ln_nummer_geburt_rolle_1204_inverse.sql (rend les corps de 20261204000100). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:lexoffice_ersetzt_pruefen_1206",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/kraftstoff-lexoffice-ersetzt-pruefen-1206.md",
+   "migration": "20261206100500_kraftstoff_lexoffice_ersetzt_pruefen.sql",
+   "bemerkung": "06.12 (M10-L, mission 21 pt 6, audit B2 T3) : AUS (clé absente) = kraftstoff_lexoffice_eintragen comme 20261201005140 (la re-Prüfung efface la marque du retrait). AN = un ticket REMPLACÉ (autres pièces, comparées sans l ordre) sur une ligne dont un POST a pu partir (voucher connu ou post_versucht) et ni wartet_freigabe ni verworfen GARDE zurueckgezogen_am : l écran dit « Nicht mehr angenommen — in Lexoffice prüfen » au lieu d un « gesendet » vert. Rien n est annulé ni renvoyé chez Lexware. Inverse : supabase/rollback/20261206100500_kraftstoff_lexoffice_ersetzt_pruefen_inverse.sql (55000 sous la clé AN ; rend le corps de 005140 à l octet). RESTE AUS jusqu au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:lexoffice_tick_trocken_1206",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/kraftstoff-lexoffice-tick-trocken-1206.md",
+   "migration": "20261206100700_kraftstoff_lexoffice_tick_trocken.sql",
+   "bemerkung": "06.12 (M10-L, mission 21 pt 7, audit B2 T5) : AUS (clé absente) = kraftstoff_lexoffice_ticken comme 20261201005100 (appel de la fonction de bord dès qu une ligne wartet / fehler est échue, toutes les 5 min). AN = si les seules lignes échues sont des Testläufe re-freigegeben qui attendent la clé Lexoffice (trocken_am ; holen en mode TROCKEN ne les prend jamais) et qu aucune ligne avec POST tenté ou envoi n a bougé depuis 60 min, au plus un appel par heure (retour testlauf_wartet, rien d écrit). Inverse : supabase/rollback/20261206100700_kraftstoff_lexoffice_tick_trocken_inverse.sql (55000 sous la clé AN ; rend le corps de 005100 à l octet). RESTE AUS jusqu au GO M3."
   }
  ]
 }

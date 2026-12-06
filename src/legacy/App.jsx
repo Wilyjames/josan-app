@@ -17068,7 +17068,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         ?rechnungRepository.bestaetigen({key,nr,betrag,akteur,baustelle:z.title,manuell:true,...zr})
         // 23.09.2026 (Gate Sweep ⑤) — cascade du geste Statistik : son motif
         // est ce geste lui-même (même forme que l'Austritt, « Austritt »).
-        :rechnungRepository.aufheben({key,akteur,baustelle:z.title,grund:"In der Statistik manuell entfernt"});
+        :rechnungRepository.aufheben({key,akteur,baustelle:z.title,grund:"In der Statistik manuell entfernt",...(schalterAn("ln:rechnung_aufheben_nr_1206")&&clean(z.altNr||"")?{nr:clean(z.altNr)}:{})});   /* M10-L 06.12 (B2 T1) : AN = la Nr. retirée part (Verlauf + motif) ; AUS = l'appel d'hier */
       // n°82 : ne jamais annoncer ce qui n'a pas eu lieu. Le rattachement est
       // deja ecrit ; si le journal echoue, on le DIT au lieu de se taire.
       p.catch(e=>{console.warn("[statistik] Zuordnungs-Audit",e);
@@ -17344,13 +17344,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         for(const m of (rechnungen||F.rechnungen))
           if((m.baustelle===r.title)||(m.anr&&anrArr.includes(clean(m.anr))))q.push({von:m.von,bis:m.bis});
         return q;};
-      const setKasten=(r,nr)=>{if(!updateWeek)return false;
+      const setKasten=(r,nr)=>{const altNr=clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||"");if(!updateWeek)return false;
         if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return false;}
         updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});
         reSync(r,reQuellen(r,{nr}));
         // n°273 — la trace, dans les DEUX sens (poser / retirer). Voir le bloc
         // de commentaire au-dessus de `auditZuordnung`.
-        auditZuordnung([{wtag:r.wtag,bi:r.bi,title:r.title}],clean(nr));
+        auditZuordnung([{wtag:r.wtag,bi:r.bi,title:r.title,altNr}],clean(nr));
         return true;};
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>

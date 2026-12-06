@@ -46,7 +46,7 @@ import LnPostfach from "../../ln/components/LnPostfach.jsx";
 import { klaerungRepository, KLAERUNG_QK } from "../../ln/klaerung.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import { belegungAm } from "../../unterkunft/logic.js";
 import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/repository.js";
-import { rechnungRepository } from "../../ln/rechnungRepository.js";
+import { rechnungRepository } from "../../ln/rechnungRepository.js"; import { postfachAufhebenArgs, RECHNUNG_AUFHEBEN_NR_SCHALTER } from "../postfachRechnungAufheben.js";   // M10-L 06.12 (B2 T1), clé ln:rechnung_aufheben_nr_1206
 import { ausgangNummern } from "../../ln/rechnung.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { usePostfachSidecars } from "../hooks.js";
@@ -1110,7 +1110,7 @@ export default function BaustellenPostfach(props) {
     });
     if (!a || !a.ok) return;
     try {
-      await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title, grund: String(a.text || "").trim() });
+      await rechnungRepository.aufheben(postfachAufhebenArgs({ kasten, akteur, grund: a.text }, schalterAn(RECHNUNG_AUFHEBEN_NR_SCHALTER)));   // M10-L 06.12 (B2 T1) : AN = la Nr. du Kasten part (Verlauf + motif) ; AUS = l'appel d'hier
       planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
       toast && toast(tt("Rechnungs-Zuordnung entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }

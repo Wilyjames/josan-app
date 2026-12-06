@@ -386,13 +386,13 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeit
       {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
-      {lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && <LexofficeStatus huelle belegId={a.beleg.id} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg, revue M3 D2 : Teil geprüft avant la clôture, Prüfung rouverte, Beleg refusé — la ligne Lexoffice dès qu'un suivi existe (AUS : rien) */}
+      {lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && <LexofficeStatus huelle belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg, revue M3 D2 : Teil geprüft avant la clôture, Prüfung rouverte, Beleg refusé — la ligne Lexoffice dès qu'un suivi existe (AUS : rien) */}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
           {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
           {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
-          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
+          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
           {/* 04.09.2026 — LA PRÜFUNG SE ROUVRE. « Der Tankbeleg ist bereits
               geprüft » fermait tout : le montant contrôlé fixe ce qui compte,
               et une erreur de lecture restait acquise — `freigabeKorrigieren`
