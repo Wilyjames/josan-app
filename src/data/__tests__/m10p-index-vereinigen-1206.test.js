@@ -10,6 +10,7 @@
 //  (f23b-index-panne-nicht-ueberschreiben). Données inventées.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import fs from "node:fs";
 
 vi.mock("../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }) } }));
 
@@ -108,5 +109,60 @@ describe("M10-P · point 3 — « Woche hinzufügen » et la semaine non lue", (
     AN(); lesen = server(SERVER);
     await planungRepository.writeIndex([]);
     expect(geschrieben).toEqual([[]]);
+  });
+});
+
+// Les VRAIES lignes d'App.jsx (persistAll : l'écriture de l'index et son catch), jouées contre le dépôt réel du harnais.
+const APP = fs.readFileSync("src/legacy/App.jsx", "utf8").split("\n");
+const AB = APP.findIndex((l) => l.includes("try{await planungRepository.writeIndex(d.weeks.map(w=>w.tag)"));
+const PERSIST_INDEX = APP.slice(AB, AB + 2).join("\n");
+const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+/** persistAll(d, nur) réduit à son écriture d'index, telle qu'App.jsx l'écrit. Rend les refus ramassés. */
+async function persistAllIndex(d, nur) {
+  const fehler = [];
+  await new AsyncFunction("d", "nur", "planungRepository", "fehler", "tt", PERSIST_INDEX)(d, nur, planungRepository, fehler, (x) => x);
+  return fehler;
+}
+const nd = (tags) => ({ weeks: tags.map((tag) => ({ tag, blocks: [] })) });
+
+describe("M10-P · point 3 — les vraies lignes d'App.jsx (persistAll)", () => {
+  it("les lignes sont trouvées (writeIndex puis son catch)", () => {
+    expect(AB).toBeGreaterThan(0);
+    expect(PERSIST_INDEX).toMatch(/catch\(e\)\{fehler\.push/);
+  });
+
+  it("AN, « Woche hinzufügen » (persistAll(nd, { tags: [neu] })) : la semaine NON chargée reste dans plan:index", async () => {
+    AN(); lesen = server(SERVER);
+    expect(await persistAllIndex(nd([...ECRAN, NEU]), { tags: [NEU], stammdaten: false })).toEqual([]);
+    expect(geschrieben).toEqual([[...ECRAN, NEU, "30.11-06.12.26"]]);
+    expect(geschrieben[0]).toContain("30.11-06.12.26");
+  });
+
+  it("AN, « Woche kopieren » (deux tags) : la semaine non chargée reste aussi", async () => {
+    AN(); lesen = server(SERVER);
+    await persistAllIndex(nd([...ECRAN, NEU]), { tags: [ECRAN[1], NEU] });
+    expect(geschrieben[0]).toContain("30.11-06.12.26");
+  });
+
+  it("AN, écriture ENTIÈRE (persistAll(nd) sans `nur` : import, démo, « Einsatzplanung entfernen ») : remplacement, comme hier", async () => {
+    AN(); lesen = server(SERVER);
+    await persistAllIndex(nd([]));
+    await persistAllIndex(nd([...ECRAN]));
+    expect(geschrieben).toEqual([[], [...ECRAN]]);
+    expect(gelesen).toBe(0);
+  });
+
+  it("AN, index illisible : le refus est ramassé par persistAll (« Wochen-Übersicht »), rien n'est écrit", async () => {
+    AN(); lesen = keinNetz;
+    const fehler = await persistAllIndex(nd([...ECRAN, NEU]), { tags: [NEU] });
+    expect(fehler.map((f) => f.was)).toEqual(["Wochen-Übersicht"]);
+    expect(geschrieben).toEqual([]);
+  });
+
+  it("AUS = hier : « Woche hinzufügen » écrit l'index de l'écran, sans relecture (la semaine non chargée sort)", async () => {
+    lesen = server(SERVER);
+    await persistAllIndex(nd([...ECRAN, NEU]), { tags: [NEU] });
+    expect(geschrieben).toEqual([[...ECRAN, NEU]]);
+    expect(gelesen).toBe(0);
   });
 });

@@ -2283,7 +2283,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // ============================================================
   const persistAll=async(d,nur)=>{   // W1-h 05-H1 : `nur` = seulement ces semaines (src/lib/planTeilSchreiben.js)
     const fehler=[],teil=persistTeile(d,nur);
-    try{await planungRepository.writeIndex(d.weeks.map(w=>w.tag));}
+    try{await planungRepository.writeIndex(d.weeks.map(w=>w.tag),nur?{vereinigen:true}:undefined);}   // M10-P (06.12, mission 21 pt 3, oui de principe M3 06:00Z ; clé planung:index_vereinigen_1206, AUS = hier) : écriture partielle (addWeek, copyWeek) → les semaines du serveur que l écran ne tient pas restent dans plan:index (planung.js, fin du fichier)
     catch(e){fehler.push({was:tt("Wochen-Übersicht"),e});}
     for(const w of teil.wochen){
       try{await planungRepository.writeWeek(w.tag,w);}

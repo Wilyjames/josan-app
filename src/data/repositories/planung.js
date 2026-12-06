@@ -2238,7 +2238,7 @@ const _fondBeiseite = new Map();
 //  encore hydratée en sortait au prochain ajout / copie de semaine : les autres
 //  navigateurs la retiraient, la sauvegarde (backup.js) l'oubliait.
 //  AN, et seulement quand l'appelant le demande (`writeIndex(tags, { vereinigen: true })`,
-//  les écritures PARTIELLES de persistAll — `nur` —, diff d'App.jsx proposé à M3) :
+//  les écritures PARTIELLES de persistAll — `nur` —, App.jsx l.2286, oui de principe M3 06:00Z) :
 //  l'index du serveur est relu ; ses semaines que l'écran ne tient pas restent,
 //  après celles de l'écran (dans l'ordre d'hier). Index illisible : refus, comme
 //  la suite F23. Les écritures ENTIÈRES (import, démo, « alles entfernen »)

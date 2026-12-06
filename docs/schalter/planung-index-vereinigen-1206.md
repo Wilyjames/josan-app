@@ -8,15 +8,15 @@ Mission 21, point 3 (défaut transmis par B1, audit des circuits du 04.12, GRAND
 
 | AUS (aujourd'hui) | `"an"` | Banc |
 |---|---|---|
-| L'app d'hier : l'index de l'écran remplace celui du serveur. | Quand l'appelant passe `{ vereinigen: true }` : l'index du serveur est relu ; ses semaines que l'écran ne tient pas restent, après celles de l'écran. Index illisible : refus nommé (comme la suite F23). Sans `vereinigen` (écritures entières : import, démo, « Einsatzplanung entfernen ») : remplacement, comme hier. | `src/data/__tests__/m10p-index-vereinigen-1206.test.js` (8 essais) |
+| L'app d'hier : l'index de l'écran remplace celui du serveur. | Quand l'appelant passe `{ vereinigen: true }` : l'index du serveur est relu ; ses semaines que l'écran ne tient pas restent, après celles de l'écran. Index illisible : refus nommé (comme la suite F23). Sans `vereinigen` (écritures entières : import, démo, « Einsatzplanung entfernen ») : remplacement, comme hier. | `src/data/__tests__/m10p-index-vereinigen-1206.test.js` (14 essais, dont 6 sur les vraies lignes de persistAll d'App.jsx) |
 
 ## Réserve
-- **Effectif seulement quand App.jsx passe `{ vereinigen: true }`** sur ses écritures partielles (`persistAll(nd, nur)`, `nur` donné : addWeek, copyWeek) — diff d'une ligne proposé à M3 (App.jsx intouchable sans son accord). Sans ce diff, AN ne change rien.
+- App.jsx l.2286 (`persistAll`) passe `nur?{vereinigen:true}:undefined` (oui de principe de M3, 06.12 06:00Z ; M3 relit le hunk à la pose) : écritures partielles seulement (addWeek, copyWeek). Le banc rejoue aussi les vraies lignes de persistAll : rouge 3/14 avant la ligne d'App.jsx, vert 14/14 après.
 - Une lecture de `plan:index` de plus par ajout / copie de semaine (sous AN seulement).
 
 ## Basculer
 ```sql
 update public.app_config set value = value || '{"planung:index_vereinigen_1206": "an"}'::jsonb where key = 'read_from';
 ```
-Contrôle (staging, après le diff d'App.jsx) : navigateur A ouvert sur une liste de semaines ; dans un navigateur B, créer une semaine ; dans A (sans recharger), « Woche hinzufügen » : la semaine de B est toujours dans `plan:index` (B la garde après rechargement).
+Contrôle (staging) : navigateur A ouvert sur une liste de semaines ; dans un navigateur B, créer une semaine ; dans A (sans recharger), « Woche hinzufügen » : la semaine de B est toujours dans `plan:index` (B la garde après rechargement).
 Retour en arrière : supprimer l'entrée.
