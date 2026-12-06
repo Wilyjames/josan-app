@@ -47,6 +47,9 @@ export const INVENTAR = Object.freeze({
   // (tagesbericht_stamm_schreiben / tagesbericht_ablauf_schreiben) ; la migration elle-même n'écrit aucune donnée
   "20261204200500_netz_verteilung.sql": "app",
   "20261204201000_netz_schritt_steuerung.sql": "app",
+  // PROFIL (06.12) lot 1 : redéfinit la porte tagesbericht_ablauf_schreiben (champ `profil`, clé netz:profil_empfang_1206 AUS) ;
+  // la migration elle-même n'écrit aucune donnée
+  "20261206120500_netz_profil_empfang.sql": "porte",
 });
 
 /** Ce qui, dans une migration (commentaires retirés), écrit un Ablauf, une étape ou une fonction. */

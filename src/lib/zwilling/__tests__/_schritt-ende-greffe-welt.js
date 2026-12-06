@@ -28,7 +28,7 @@ export const ABLAEUFE = [
 ];
 
 export async function welt({ ohne = [] } = {}) {
-  const db = await weltAufbauen({ ohne });
+  const db = await weltAufbauen({ ohne: ["20261206120500_netz_profil_empfang.sql", ...ohne] });   // PROFIL (06.12) lot 1 : 20261206120500 repose ticken après 201990 et en dépend — le monde du lot T1-greffe s'arrête avant (assertions inchangées ; hier : { ohne })
   const Q = async (sql, p) => (await db.query(sql, p)).rows;
   const E1 = async (sql, p) => (await Q(sql, p))[0];
   const ALS = async (k, sql, p) => {

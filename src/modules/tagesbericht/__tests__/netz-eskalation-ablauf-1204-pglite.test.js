@@ -106,7 +106,7 @@ const WELTEN = {
 };
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261204201950_netz_verantwortung_motor.sql", "20261204201990_netz_schritt_ende_greffe.sql"] });   // M40-T1G (04.12) : + 201990 (sa garde exige 201950)   // M10-A16b (04.12) intégration 6 : le lot tel que livré — 201950 (T17) repose ketten APRÈS 201910 (= 201910 + la ligne « -- lot T17 », prouvé par a16-verantwortung-motor et deckel) (hier : weltAufbauen())
+  db = await weltAufbauen({ ohne: ["20261206120500_netz_profil_empfang.sql", "20261204201950_netz_verantwortung_motor.sql", "20261204201990_netz_schritt_ende_greffe.sql"] });   // M40-T1G (04.12) : + 201990 (sa garde exige 201950)   // M10-A16b (04.12) intégration 6 : le lot tel que livré — 201950 (T17) repose ketten APRÈS 201910 (= 201910 + la ligne « -- lot T17 », prouvé par a16-verantwortung-motor et deckel) (hier : weltAufbauen())   // PROFIL (06.12) lot 1 : + 20261206120500 (repose ticken, ausfuehren et trois corps d'Ablauf APRÈS 201950/201990 ; il en dépend, il sort avec eux — assertions inchangées)
   await netzVolumen(db);
   await q(`update public.netz_motor_einstellungen set werte = werte || '{"max_aktionen_pro_lauf": 500, "max_glocken_pro_lauf": 200, "max_glocken_pro_empfaenger_tag": 50}'::jsonb where id = 1`);
   FREI = (await q("select id from public.tagesbericht_ablaeufe where archiviert_am is null and id like 'ablauf\\___' order by id collate \"C\"")).map((x) => x.id);
