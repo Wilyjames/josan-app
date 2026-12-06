@@ -226,3 +226,5 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 06.12 ~10:10Z · RC : netz-libelles @d5f6d44218 → **GO** (inbox/M3/20261206T095444Z-RC-revue-netz-libelles-d5f6d44218-GO.md)
 - 06.12 ~10:45Z · RC : W2 registres @109e0e59fc → **GO** (inbox/M3/20261206T100505Z-RC-revue-registres-109e0e59fc-GO.md)
 - 06.12 11:12Z · P8 · netz-libelles-alt prêt @27b1e4e7df (p8/netz-libelles-alt-1206) · inbox/M3/20261206T111202Z-P8-netz-libelles-alt-pret.md
+
+- 20261206T131509Z RC état : suite UTC e688fe7096 en cours, verdicts (A) puis (B) vers 14:30Z.
