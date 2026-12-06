@@ -141,3 +141,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - 09:15Z : mission 21 Plan/PWA POSÉE (79df3b6abc, 4 clés AN). Toute branche prête doit CONTENIR 79df3b6abc.
 - 09:2xZ : ordre propriétaire — plus de travail à K1/K2 ; relectures locales (RC / fenêtre neuve).
 - 09:41Z : S80-text posé (prod 429afa4127), edge netz-vorschlaege v13, netz:signale_server_plan_1204 AN. Libellés P8 d5f6d44218 en relecture locale (RC).
+- 10:21Z : libellés Netz (d5f6d44218) et registres W2 (baa00c0dff) posés ; les 3 rouges hérités sont verts. Prod baa00c0dff.

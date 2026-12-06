@@ -1673,3 +1673,10 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Edge netz-vorschlaege prod v13 09:40:54–58Z (verify_jwt true inchangé) ; err24 0.
 - Clé netz:signale_server_plan_1204 AN : staging 09:41:08Z, prod 09:41:09Z. cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Carte prod 1426 clés, 29c973ea06c1.
 - Reste : la Leitung doit dire « Ja » à S104–S108 dans « Verbindungen (Stufe) ». Témoin au prochain lauf : tagesbericht_netz_uhr.letzte_zaehler.links (161 avant).
+
+## Libellés Netz P8 + registres W2 — 06.12 (M3)
+- Libellés m3/libelles-pose-1206 @d5f6d44218 (GO RC 09:54Z ; base prod 429afa4127). Bancs M3 277/277 UTC et Berlin ; captures avant/après relues par M3. Front seul.
+  - staging 10:01:05–10:01:43Z, cmp 988ef557… IDENTIQUE ; prod 10:04:51–10:05:29Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et 429afa4127→d5f6d44218) ; carte INCHANGÉE ; err24 : 2 × « Hook ran successfully » (info, pas une erreur).
+- Registres W2 109e0e59fc (GO RC 10:05Z) fusionnés par M3 sur d5f6d44218 → m3/registres-pose-1206 @baa00c0dff (fusion sans conflit ; echtzeit-karte --check « aktuell » ; kontrollen --pruefen 0). Bancs M3 330/330 (+1 skip) UTC et Berlin, dont w2-datenschicht et diagnose-register verts. Front seul.
+  - staging 10:11–10:13Z, cmp 988ef557… IDENTIQUE ; prod 10:15:46–10:16:23Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et d5f6d44218→baa00c0dff) ; carte INCHANGÉE (1426, 29c973ea06c1) ; err24 0.
+- « Ja » S104–S108 en prod : posés par la propriétaire elle-même via l'écran, 09:51Z.

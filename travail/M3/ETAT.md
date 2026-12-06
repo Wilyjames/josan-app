@@ -112,3 +112,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 09:15Z M3 : mission 21 Plan/PWA POSÉE 79df3b6abc + 4 clés AN (cmp IDENTIQUE). Mission 21 complète (B2 + Plan).
 - 09:2xZ M3 : ordre propriétaire, plus rien à K1/K2 ; relectures locales.
 - 09:41Z M3 : prod 429afa4127 (S80-text P8), edge netz-vorschlaege v13, netz:signale_server_plan_1204 AN, cmp IDENTIQUE. Lot libellés P8 d5f6d44218 → relecture RC.
+- 10:21Z M3 : prod baa00c0dff (libellés Netz P8 + registres W2), cmp IDENTIQUE. En cours : P8 libellés anciens (alt), W2 rendu D1 (+ queryKey D1 hors projekte).

@@ -34,3 +34,5 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | Mission 21 B2 Rechnungen + Lexoffice (M10) | 41eaefe9d9 | 2026-12-06 08:03Z mig / 08:15Z front / 08:16Z clés | 100500 + 100700 ; 5 clés AN | cmp IDENTIQUE |
 | Mission 21 Plan/PWA (M10) | 79df3b6abc | 2026-12-06 09:14Z front / 09:15Z clés | front seul ; 4 clés AN | cmp IDENTIQUE |
 | 06.12 09:41Z | S80-text P8 (429afa4127) + edge netz-vorschlaege v13 + netz:signale_server_plan_1204 AN | cmp IDENTIQUE |
+| 06.12 10:05Z | Libellés Netz P8 (d5f6d44218) | cmp IDENTIQUE |
+| 06.12 10:16Z | Registres W2 (baa00c0dff, 3 rouges hérités verts) | cmp IDENTIQUE |
