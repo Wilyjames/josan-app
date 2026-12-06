@@ -20,3 +20,6 @@ Note : en démo, le profil GF n'est pas profil principal → pas d'entrée « Me
 
 ## Allumer / retour
 Voir la fiche. AUS = l'app d'hier (banc de paires).
+
+## Complément (M3 16:20Z) — captures profil principal
+`nachher-1280-hell-hauptprofil.png`, `nachher-390-dunkel-hauptprofil.png` : profil Administrator de la démo = profil principal du compte (drole master), Leitung, avec Team et Stand. Ordre en tête : **Digitaler Zwilling · Mein digitaler Zwilling · Mein Tagesbericht · Tagesbericht · Stand**. Aucun défaut révélé, code inchangé (79e3323b3c).
