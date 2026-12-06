@@ -10,6 +10,8 @@
 //  chaque ligne = position (libellé du LV) puis sa quantité, jamais séparées ; le libellé choisi dans le select est redit en
 //  entier ; cibles ≥ 44 px ; V7 : une ligne sans position est ANNONCÉE (« … ohne Zuordnung — wird nicht übernommen ») et le
 //  bouton dit le nombre réellement repris (« 2 von 3 übernehmen »). CSS locale au composant : elle n'existe que sous la clé AN.
+//  Cibles : `.shell .rf-qm-projekte .btn-ghost` (36 px) et `… .inp` (38 px) compactent l'écran Projekte sur bureau ; les deux
+//  règles `.shell .abv …` ci-dessous gardent 44 px aux seules cibles de ce bloc.
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -57,10 +59,12 @@ const CSS = `
 .abv-menge b{color:var(--tinte)}
 .abv-wahl{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:0}
 .abv-wahl select{width:100%;max-width:100%;min-height:44px}
+.shell .abv .abv-wahl select.inp:not(.jw):not(.datum-feld){min-height:44px}
 .abv-gewaehlt{font-size:var(--fs-sm,13px);overflow-wrap:anywhere}
 .abv-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--linie)}
 .abv-fuss .abv-hinweis{flex:1 1 220px;margin:0;font-size:var(--fs-sm,13px);color:var(--tx-muted)}
 .abv-fuss button{min-height:44px;margin-left:auto}
+.shell .abv .abv-fuss .btn-ghost{min-height:44px}
 @media (min-width:720px){
   .abv-zeile{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
   .abv-menge{text-align:right}
