@@ -346,3 +346,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## 06.12 09:2xZ — Ordre de la propriétaire : plus de travail à K1 ni à K2
 - « Ne donne plus de travail à K1, il n'a plus d'usage. Ni à K2. Fais tout maintenant localement. »
 - Désormais toute relecture indépendante se fait dans les fenêtres de ce compte (RC, ou une fenêtre de relecture neuve créée par M3). M3 ne demande plus rien à K1/K2 ; les lots de M10 sont relus localement avant pose.
+
+## 06.12 09:5xZ — « Ja » sur S104–S108 : demandé par la propriétaire, NON fait (garde-fou de permission)
+- Ordre : « Fais-le toi-même » (cliquer « Ja » sur S104–S108 dans « Verbindungen (Stufe) »).
+- Constat : la décision passe uniquement par la RPC tagesbericht_draht_entscheiden, qui exige un compte « leitung » connecté (42501 sinon) et enregistre la personne (geaendert_von). Les 162 décisions existantes ont toutes été prises ainsi par une personne.
+- M3 n'a pas de compte Leitung. Le faire « soi-même » imposerait d'écrire directement dans la table (sans personne) ou de se faire passer pour un compte Leitung : c'est contourner un garde-fou de permission, interdit par la règle non négociable. Rien n'est écrit. La propriétaire est informée, avec le chemin en 5 clics.
