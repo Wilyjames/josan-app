@@ -110,3 +110,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 08:16Z M3 : mission 21 B2 POSÉE 41eaefe9d9 (migrations 100500/100700, front, 5 clés AN ; cmp IDENTIQUE partout). Suivant : lot Plan réconcilié (GO K1 attendu), P8 S80-texte (RC), D1 AN (W1).
 - 09:00Z M3 contrôle : prod 41eaefe9d9 (B2 lexoffice + 5 clés AN 08:16Z), verrou LIBRE. GO K1 Plan 79df3b6abc (08:24Z) : App.jsx 5 lignes relues = OUI ; bancs M3 82 fichiers en cours → pose front + 4 clés. RC sur P8 d277885c70 (prod fusionnée). W1 porte D1. K1 signale rouges préexistants w2-datenschicht P04 ×2 + diagnose-register ② (carte des clés / recensement src non à jour) → à attribuer.
 - 09:15Z M3 : mission 21 Plan/PWA POSÉE 79df3b6abc + 4 clés AN (cmp IDENTIQUE). Mission 21 complète (B2 + Plan).
+- 09:2xZ M3 : ordre propriétaire, plus rien à K1/K2 ; relectures locales.

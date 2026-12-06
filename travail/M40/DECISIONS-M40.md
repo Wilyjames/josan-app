@@ -342,3 +342,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - projekte:ln_abruf_vorschlag_1204 : M3 accepte les diffs M11 (a)(b)(c) de d1-abruf.md ; raccordement confié à M40-W1 ; puis revue, pose, AN.
 - e2-stammdaten : déjà corrigé (train25), 8/8 UTC+Berlin sur la prod actuelle.
 | 07:22Z | M3 : ordre mission 21 = B2 lexoffice puis Plan/PWA (réconcilié par M10 sur B2) |
+
+## 06.12 09:2xZ — Ordre de la propriétaire : plus de travail à K1 ni à K2
+- « Ne donne plus de travail à K1, il n'a plus d'usage. Ni à K2. Fais tout maintenant localement. »
+- Désormais toute relecture indépendante se fait dans les fenêtres de ce compte (RC, ou une fenêtre de relecture neuve créée par M3). M3 ne demande plus rien à K1/K2 ; les lots de M10 sont relus localement avant pose.
