@@ -75,7 +75,7 @@ const CSS = `
 /** Les LN freigegeben du projet, proposés au Los `losId` ; « Übernehmen » = la porte existante (onLos). */
 export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, onLos }) {
   // lu SOUS la clé seulement (le composant n'est monté qu'AN) ; la Leitung lit state:dokumente sous RLS (banc D1 ⑦)
-  const q = useQuery({ queryKey: ["projekte", "ln-abruf-dokumente"], queryFn: () => sGet("state:dokumente", []) });
+  const q = useQuery({ queryKey: ["ln-abruf-dokumente"], queryFn: () => sGet("state:dokumente", []) });
   const [wahl, setWahl] = useState({}); const [laeuft, setLaeuft] = useState("");
   const doks = Array.isArray(q.data) ? q.data : OHNE;
   const liste = abrufVorschlaegeFuerProjekt(projekt, doks).filter((v) => !v.losId || v.losId === losId);   // mémoïsé (mêmes objets → aucun calcul)

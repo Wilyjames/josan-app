@@ -25,7 +25,7 @@ const dok = (projektId, o = {}) => ({ id: "dok-b-1", wurzel: "dok-b-1", version:
 
 const rendre = (projekt, doks, { darf = true } = {}) => {
   queryClient.setQueryData(["projekte", "lv-rechnungen"], leereDaten());
-  if (doks) queryClient.setQueryData(["projekte", "ln-abruf-dokumente"], doks);
+  if (doks) queryClient.setQueryData(["ln-abruf-dokumente"], doks);
   return renderToStaticMarkup(<QueryClientProvider client={queryClient}><LvLosePanel projekt={projekt} darf={darf} darfNachtrag darfLeitung reiterStart="lose" ansichtStart={`los:${LOS_ID}`} /></QueryClientProvider>);
 };
 
