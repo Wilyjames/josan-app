@@ -93,6 +93,9 @@ describe("D2 — la tuile « LV & Nachträge » du Cockpit GF ne suit pas le Tra
 
 describe("D2b — l'en-tête « Alle Lose » de l'écran d'hier contredit son propre Cockpit", () => {
   it("DÉFAUT D2b — case AUS, Tracker AN : « Alle Lose » dit 0,00 € payés et Rest 108.983,50 € au lieu de Rest 54.270,60 €", () => {
+    // M40-W2 (06.12, mission 4, OUI de M3) : corrigé par M10-C5 sous projekte:lv_summe_tracker_1204, AN en prod (carte 06.12 15:20Z) ;
+    // le cas pose la clé de sa correction, l'assertion ne change pas. AUS = hier : banc offenbach-tracker-1204-c5-kopf.
+    _readFromFuerBank({ ...PROD, "projekte:lv_summe_tracker_1204": "an" });
     const html = rendre(bueroProjektMitLn(), { reiterStart: "cockpit" });
     expect(summe(html)).toContain("Rest 54.270,60 €");
   });
