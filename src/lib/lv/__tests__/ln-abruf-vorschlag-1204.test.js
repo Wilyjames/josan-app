@@ -302,10 +302,25 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
     expect(t2 - t1).toBeLessThan(5);
     if (process.env.D1_MESSUNG) (await import("node:fs")).writeFileSync(process.env.D1_MESSUNG, JSON.stringify({ zeilen: 52 * 70, ersterMs: Math.round((t1 - t0) * 10) / 10, memoMs: Math.round((t2 - t1) * 1000) / 1000 }));
   });
-  it("hors clé, aucun coût au rendu : aucun fichier de l'app n'importe le module (seuls lib/lv et les bancs)", async () => {
+  // Branchement D1 (M10 06.12, diffs (a)–(c) du rapport D1) : la garde « aucun importeur » devient une liste FERMÉE d'importeurs,
+  // et CHAQUE montage du composant passe par la clé. L'écran AUS reste prouvé à l'octet par ln-abruf-vorschlag-1204-aus.
+  it("hors clé, aucun coût au rendu : importeurs = liste fermée, et chaque <AbrufVorschlaege> est monté derrière lnAbrufVorschlagAn()", async () => {
     const { execSync } = await import("node:child_process");
+    const { readFileSync } = await import("node:fs");
     const treffer = execSync("git grep -l lnAbrufTabelle -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-    expect(treffer.filter((f) => !/__tests__\//.test(f) && f !== "src/lib/lv/lnAbrufTabelle.js")).toEqual([]);
+    expect(treffer.filter((f) => !/__tests__\//.test(f) && f !== "src/lib/lv/lnAbrufTabelle.js").sort()).toEqual([
+      "src/modules/projekte/components/AbrufVorschlaege.jsx",
+      "src/modules/projekte/components/LvLosePanel.jsx",
+      "src/modules/projekte/components/NachtragModellPanel.jsx",
+    ]);
+    const nutzer = execSync("git grep -l AbrufVorschlaege -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean)
+      .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/projekte/components/AbrufVorschlaege.jsx").sort();
+    expect(nutzer).toEqual(["src/modules/projekte/components/LvLosePanel.jsx", "src/modules/projekte/components/NachtragModellPanel.jsx"]);
+    for (const f of nutzer) {
+      const zeilen = readFileSync(f, "utf8").split("\n").filter((z) => z.includes("<AbrufVorschlaege"));
+      expect(zeilen.length, f).toBe(1);
+      for (const z of zeilen) expect(z, f).toMatch(/lnAbrufVorschlagAn\(\)\s*&&\s*<AbrufVorschlaege/);
+    }
   });
 });
 
