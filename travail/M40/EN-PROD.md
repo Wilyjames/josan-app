@@ -32,3 +32,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | Lettres LN F/K/L/M + clé ln:mail_nummer_pflicht_1204 | données + clé | 2026-12-06 05:35Z / 05:37Z | state:projekte v9 ; clé AN | cmp IDENTIQUE |
 | D1 branchement (M10) | f593f8841a | 2026-12-06 06:42Z | front seul, clé AUS (allumage après porte visuelle) | cmp IDENTIQUE |
 | Mission 21 B2 Rechnungen + Lexoffice (M10) | 41eaefe9d9 | 2026-12-06 08:03Z mig / 08:15Z front / 08:16Z clés | 100500 + 100700 ; 5 clés AN | cmp IDENTIQUE |
+| Mission 21 Plan/PWA (M10) | 79df3b6abc | 2026-12-06 09:14Z front / 09:15Z clés | front seul ; 4 clés AN | cmp IDENTIQUE |

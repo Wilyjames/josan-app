@@ -1658,3 +1658,9 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Migrations 20261206100500 + 20261206100700 : staging 08:02:19Z / 08:02:27Z, prod 08:03:18Z / 08:03:25Z → eintragen 9eab1062…, ticken 68411115… dans les deux mondes ; cmp APRÈS IDENTIQUE ; err24 0/0.
 - Front : staging 08:06:53Z, prod 08:10:27Z → FIN 08:15:29Z ; bundle index-B-PODH0c.js ; carte INCHANGÉE 1416 ; cmp f593f8841a→41eaefe9d9 IDENTIQUE ; err24 0 ; smoke propre.
 - Clés AN 08:15:57Z (cle-an.sh, staging + prod) : kraftstoff:lexoffice_ersetzt_pruefen_1206, kraftstoff:lexoffice_status_frisch_1206, kraftstoff:lexoffice_testlauf_rueckzug_1206, kraftstoff:lexoffice_tick_trocken_1206, ln:rechnung_aufheben_nr_1206 ; cmp IDENTIQUE ; carte 1421 5adcdc3ede34 ; err24 0 ; smoke propre.
+
+## Mission 21 Plan/PWA (M10, réconcilié sur B2) — m3/plan-pose-1206 @79df3b6abc (GO K1 08:24Z) — M3
+- App.jsx 5 lignes (import l.9, l.1703 garde lecture RT, l.2286 writeIndex vereinigen sur écritures partielles, l.8194/8203 uebPostenFuer) + main.jsx (pagehide/bfcache) relus par M3 : AUS = l'appel d'aujourd'hui → OUI final.
+- Bancs M3 82 fichiers UTC + Berlin : verts sauf 3 rouges PRÉEXISTANTS (prod comprise, signalés par K1) : w2-datenschicht P04 ×2, perf-0511/diagnose-register ②.
+- Front : staging 09:05:33Z, prod 09:09:18Z → FIN 09:14:20Z ; bundle index-ZgEHQTGW.js ; carte INCHANGÉE 1421 ; cmp 9686091ea6→ et 41eaefe9d9→79df3b6abc IDENTIQUE ; err24 0 ; smoke propre.
+- Clés AN 09:14:47Z (staging + prod) : planung:index_vereinigen_1206, planung:rt_lesefehler_behalten_1206, planung:uebertragen_material_index_1206, pwa:update_pruefung_bfcache_1206 ; cmp IDENTIQUE ; carte 1425 de930fba841c ; err24 : 1 ligne « Hook ran successfully » (pas d'erreur) ; smoke propre.
