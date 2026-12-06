@@ -20,6 +20,7 @@
 import { ausfuehrungsSchluessel } from "../../lib/ketten/kette.js";
 import { berlinTagPlus } from "../../lib/dates.js";
 import { feiertageRP, istWochenende } from "./logic.js";
+import { profilEmpfangAn, istAblaufProfil, LEITUNG_ROLLE } from "./profilEmpfang.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change)
 
 /** Le code générique de la chaîne dans state:ketten. */
 export const FOLGE_KETTE = "funktion_folge";
@@ -56,6 +57,7 @@ export const ABLAUF_REFUS = Object.freeze({
   titel: "Jeder Schritt braucht einen Titel.",
   frist: "Die Frist ist eine ganze Zahl von Werktagen, höchstens dreißig.",
   aufgabe: "Die Aufgabe dieses Schritts ist ungültig.",
+  profil: "Dieses Profil kann keinen Schritt übernehmen.",   // PROFIL lot 1 (clé AN seulement)
   archiviert: "Dieser Ablauf ist archiviert.",
   ohne_anlass: "Ohne Anlass wird keine Kette gestartet.",
   rekursion: "Eine Aufgabe aus einer Kette startet keine weitere Kette.",
@@ -96,7 +98,7 @@ export function ablaufPruefen(modell, { funktionen = null } = {}) {
     const s = ss[i];
     const nr = i + 1;
     if (!istObjekt(s)) return ablaufRefus("unbekanntes_feld", { nr });
-    if (Object.keys(s).some((k) => !SCHRITT_FELDER.includes(k))) return ablaufRefus("unbekanntes_feld", { nr });
+    if (Object.keys(s).some((k) => !SCHRITT_FELDER.includes(k) && !(k === "profil" && profilEmpfangAn()))) return ablaufRefus("unbekanntes_feld", { nr });   // PROFIL lot 1 : `profil` seulement clé AN (hier : SCHRITT_FELDER seul)
     if (s.nr !== nr) return ablaufRefus("reihenfolge", { nr });
     if (fk) {
       const f = fk.get(txt(s.funktion_id));
@@ -106,8 +108,14 @@ export function ablaufPruefen(modell, { funktionen = null } = {}) {
     if (typeof s.titel !== "string" || txt(s.titel).length < 1 || txt(s.titel).length > 120) return ablaufRefus("titel", { nr });
     if (!ganz(s.frist_werktage) || s.frist_werktage < 0 || s.frist_werktage > FRIST_WERKTAGE_MAX) return ablaufRefus("frist", { nr });
     if (s.aufgabe_id != null && !UUID_RE.test(txt(s.aufgabe_id))) return ablaufRefus("aufgabe", { nr });
+    if (s.profil != null && !istAblaufProfil(s.profil)) return ablaufRefus("profil", { nr });   // PROFIL lot 1 (clé AUS : déjà refusé plus haut, champ inconnu)
   }
   return { ok: true };
+}
+
+/** PROFIL lot 1 : `{ profil }` si la clé est AN et que l'étape porte un profil de la liste ; sinon `{}` (la forme d'hier). */
+export function profilFeld(s) {
+  return s && profilEmpfangAn() && istAblaufProfil(s.profil) ? { profil: s.profil } : {};
 }
 
 /** Le modèle tel qu'il part au serveur : seulement les clés du contrat, étapes renumérotées dans l'ordre. */
@@ -121,6 +129,7 @@ export function ablaufNutzlast(modell) {
       frist_werktage: Number.isFinite(Number(s && s.frist_werktage)) ? Number(s.frist_werktage) : 0,
       // l'ancre n'est envoyée que si l'étape en porte une : un modèle sans ancre part exactement comme avant
       ...(s && txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
+      ...profilFeld(s),   // PROFIL lot 1 : clé AUS ou sans profil → rien (hier : —)
     })),
   };
 }
@@ -134,6 +143,7 @@ export function schritteAusFormular(schritte) {
     nr: i + 1, funktion_id: s && s.funktion_id, titel: String((s && s.titel) || "").trim(),
     frist_werktage: Number(s && s.frist_werktage),
     ...(s && txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
+    ...profilFeld(s),   // PROFIL lot 1 (hier : —)
   }));
 }
 
@@ -183,6 +193,7 @@ export function ablaufKopie(modell, funktionen = null) {
       nr: i + 1, funktion_id: txt(s.funktion_id), funktion_name: namen.get(txt(s.funktion_id)) || txt(s.funktion_id),
       titel: txt(s.titel), frist_werktage: Number(s.frist_werktage) || 0,
       ...(txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
+      ...profilFeld(s),   // PROFIL lot 1 : la copie figée garde le profil (hier : —)
     }))),
   });
 }
@@ -270,15 +281,15 @@ export function empfaengerAus(antwort) {
  * (la GF au départ, la personne qui relaie ensuite) ; `vorgaengerId` : la tâche de l'étape d'avant
  * (`abhaengigVon` : la tâche ne se déclare pas faite tant que la précédente est ouverte).
  */
-export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole = null, heute, vorgaengerId = null }) {
+export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole = null, heute, vorgaengerId = null, rolle = null }) {   // PROFIL lot 1 : `rolle` (tâche du profil) ; null = la tâche d'hier
   const s = folgeSchritt(kette, nr);
   if (!s) return null;
   const modell = (kette.kontext.folge.modell || {});
   const entwurf = {
     id: folgeAufgabeId(kette.id, nr),
     titel: s.titel,
-    besitzerId: txt(empfaengerId),
-    besitzerRolle: null,
+    besitzerId: rolle ? null : txt(empfaengerId),   // PROFIL lot 1 : une tâche de profil n'a pas de personne (hier : txt(empfaengerId))
+    besitzerRolle: rolle ? txt(rolle) : null,   // PROFIL lot 1 (hier : null)
     prioritaet: "wichtig",
     status: "zugewiesen",
     quelle: "zugewiesen",
@@ -295,13 +306,42 @@ export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole
 }
 
 /** Les tâches de chaîne ouvertes d'un compte (le porteur voit SES étapes, jamais les autres porteurs). */
-export function meineFolgeAufgaben(todos, kontoId) {
+export function meineFolgeAufgaben(todos, kontoId, rollen = null) {
   const ich = txt(kontoId);
   if (!ich) return [];
+  const rr = profilEmpfangAn() ? liste(rollen).map(txt).filter(Boolean) : [];   // PROFIL lot 1 : clé AUS → [] (le filtre d'hier)
   return liste(todos).filter((t) => t && t.refTabelle === "ketten" && txt(t.refId).startsWith(FOLGE_KETTE + ":")
-    && txt(t.besitzerId) === ich && !FERTIG.includes(t.status) && !ABGEBROCHEN.includes(t.status)
+    && (txt(t.besitzerId) === ich || istProfilAufgabeVon(t, rr)) && !FERTIG.includes(t.status) && !ABGEBROCHEN.includes(t.status)
     && folgeNrVonAufgabe(t) != null);
 }
+
+/** PROFIL lot 1 : une tâche de chaîne posée au PROFIL (sans personne) dont je porte le rôle. */
+function istProfilAufgabeVon(t, rollen) {
+  return !txt(t && t.besitzerId) && !!txt(t && t.besitzerRolle) && liste(rollen).includes(txt(t.besitzerRolle));
+}
+
+/** PROFIL lot 1 : les étapes de MON profil déjà faites (par moi ou un autre membre — jamais son nom), depuis `seit`
+ *  (AAAA-MM-JJ, jour de Berlin de erledigtAm). Clé AUS : []. */
+export function imProfilErledigt(todos, rollen, seit) {
+  if (!profilEmpfangAn()) return [];
+  const rr = liste(rollen).map(txt).filter(Boolean);
+  const ab = txt(seit);
+  return liste(todos).filter((t) => t && t.refTabelle === "ketten" && txt(t.refId).startsWith(FOLGE_KETTE + ":")
+    && istProfilAufgabeVon(t, rr) && FERTIG.includes(t.status) && folgeNrVonAufgabe(t) != null
+    && (!ab || txt(t.erledigtAm).slice(0, 10) >= ab));
+}
+
+/**
+ * PROFIL lot 1 : la réponse du serveur (netz_profil_empfang) → le rôle qui reçoit l'étape : le profil s'il a un membre
+ * actif, sinon la Leitung (`ohneMitglied`). Lecture tombée : refus `empfaenger_ungelesen` (rien n'est écrit).
+ */
+export function profilEmpfaengerAus(antwort, profil) {
+  if (!istObjekt(antwort) || typeof antwort.fehler === "string" || antwort.profil !== profil || typeof antwort.anzahl !== "number") return ablaufRefus("empfaenger_ungelesen");
+  return antwort.anzahl > 0 ? { rolle: profil } : { rolle: LEITUNG_ROLLE, ohneMitglied: true };
+}
+
+/** PROFIL lot 1 : l'étape va-t-elle à un profil ? (clé AN et profil de la liste) */
+export const schrittMitProfil = (s) => !!s && profilEmpfangAn() && istAblaufProfil(s.profil);
 
 /**
  * L'état VIVANT de chaque étape, lu sur les tâches (la vérité des relais faits par geste) :
@@ -333,12 +373,13 @@ export function folgeLage(kette, todos) {
  * Le relais par geste, décidé AVANT toute écriture : la tâche est-elle la mienne, ouverte, l'étape suivante
  * existe-t-elle ? → { nr, naechster: étape | null } | { refus }
  */
-export function weitergabePruefen({ kette, aufgabe, kontoId }) {
+export function weitergabePruefen({ kette, aufgabe, kontoId, rollen = null }) {   // PROFIL lot 1 : `rollen` (clé AN)
   if (!kette) return ablaufRefus("kette_unbekannt");
   if (kette.abgebrochen) return ablaufRefus("kette_abgebrochen");
   const nr = folgeNrVonAufgabe(aufgabe);
   if (nr == null || !folgeSchritt(kette, nr) || txt(aufgabe.id) !== folgeAufgabeId(kette.id, nr)) return ablaufRefus("nicht_dein_schritt");
-  if (!txt(kontoId) || txt(aufgabe.besitzerId) !== txt(kontoId)) return ablaufRefus("nicht_dein_schritt");
+  if (!txt(kontoId) || (txt(aufgabe.besitzerId) !== txt(kontoId)
+    && !(profilEmpfangAn() && istProfilAufgabeVon(aufgabe, liste(rollen).map(txt))))) return ablaufRefus("nicht_dein_schritt");   // PROFIL lot 1 : ou membre du profil (hier : la personne seule)
   if (ABGEBROCHEN.includes(aufgabe.status)) return ablaufRefus("nicht_dein_schritt");
   return { nr, naechster: folgeSchritt(kette, nr + 1) };
 }

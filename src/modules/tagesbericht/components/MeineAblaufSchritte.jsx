@@ -18,6 +18,7 @@ import { ablaufGesten as GESTEN } from "../ablaufRepository.js";
 import { weitergebenText, ERLEDIGT_LABEL } from "../ablauf.js";
 import NetzQvLesen from "./NetzQvLesen.jsx"; import { qvLesenHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung : « Mein Teil des Netzes » (clé AUS : jamais monté)
 import NetzCockpitLesen from "./NetzCockpitLesen.jsx"; import { cockpitAlleHier } from "../cockpitAlle.js";   // M10-A10 (04.12) T11 : « das Cockpit für alle », en lecture (clé netz:cockpit_alle_1204 AUS : jamais monté)
+import { profilEmpfangAn, rollenVon } from "../profilEmpfang.js"; import { DROLE_LABEL } from "../../../lib/roles.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change ; roles.js lu, jamais modifié)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M40-T1G (04.12) lot T1-greffe : « Vom Netz gestartete Schritte » + « Erledigt » (clé zwilling:schritt_ende_1204 AUS : jamais monté)
 
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
@@ -37,19 +38,22 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const [ich] = useState(() => ichVon(ichProp));
   const [qv] = useState(() => qvLesenHier(ich.drole));   // M10 (03.12) : clé zwilling:qv2_entlastung_1203 ET profil Büro hors Leitung (le serveur filtre)
   const [alle] = useState(() => cockpitAlleHier(ich.drole));   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 ET profil Büro hors Leitung (le serveur filtre)
-  const [netzEnde] = useState(() => zwillingSchrittEndeAn());   // M40-T1G (04.12) lot T1-greffe : clés tagesbericht:netz ET zwilling:schritt_ende_1204
+  const [netzEnde] = useState(() => zwillingSchrittEndeAn());
+  const [profilAn] = useState(() => profilEmpfangAn());   // PROFIL lot 1 : AUS → l'appel et le rendu d'hier
+  const [imProfil, setImProfil] = useState([]);   // M40-T1G (04.12) lot T1-greffe : clés tagesbericht:netz ET zwilling:schritt_ende_1204
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : null));
   const [meineGelesen, setMeineGelesen] = useState(() => Array.isArray(start));   // T11 : « Wartet auf dich » n'affiche un nombre que si mes étapes ont vraiment été lues
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
 
-  const holen = useCallback(() => gesten.meine({ kontoId: ich.kontoId }), [gesten, ich.kontoId]);
-  const uebernehmen = (r) => { setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); };   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
+  const heuteP = profilAn ? heute : null;   // PROFIL lot 1 : clé AUS → aucune dépendance de plus (le rechargement d'hier)
+  const holen = useCallback(() => gesten.meine(profilAn ? { kontoId: ich.kontoId, rollen: rollenVon(ich), heute: heuteP } : { kontoId: ich.kontoId }), [gesten, ich, profilAn, heuteP]);   // PROFIL lot 1 (hier : { kontoId } seul)
+  const uebernehmen = useCallback((r) => { setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); if (profilAn) setImProfil(r && Array.isArray(r.imProfilErledigt) ? r.imProfilErledigt : []); }, [profilAn]);   // PROFIL lot 1 : useCallback (profilAn est constant : l'effet ne se rejoue pas)   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
   useEffect(() => {
     let lebt = true;
     Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => { if (lebt) setSchritte([]); });
     return () => { lebt = false; };
-  }, [holen]);
+  }, [holen, uebernehmen]);
   const laden = async () => uebernehmen(await holen());
 
   const melden = async (z, mitWeitergabe) => {
@@ -66,7 +70,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
     await laden();
   };
 
-  const leer = !schritte || (!schritte.length && !meldung);   // M10 (03.12) : la condition d'hier, nommée (hier : return null en ligne)
+  const leer = !schritte || (!schritte.length && !meldung && !(profilAn && imProfil.length));   // PROFIL lot 1 : AUS → la condition d'hier   // M10 (03.12) : la condition d'hier, nommée (hier : return null en ligne)
   const meine = leer ? null : (
     <section className="tb-ablauf" data-anker="tagesbericht.ablauf.meine" aria-label={tt("Meine Ablauf-Schritte")}>
       <div className="tb-ablauf-kopf"><h3>{tt("Meine Ablauf-Schritte")}</h3></div>
@@ -76,6 +80,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
           <li key={z.aufgabe.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-aufgabe={z.aufgabe.id}>
             <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
             <strong className="tb-ablauf-titel">{z.schritt.titel}</strong>
+            {profilAn && z.aufgabe.besitzerRolle && !z.aufgabe.besitzerId ? <span className="tb-ablauf-stand" data-profil={z.aufgabe.besitzerRolle}>{tt("Für das Profil")}: {DROLE_LABEL[z.aufgabe.besitzerRolle] || z.aufgabe.besitzerRolle}{z.schritt.profil && z.schritt.profil !== z.aufgabe.besitzerRolle ? ` · ${tt("Profil ohne aktive Mitglieder")}` : ""}</span> : null}
             {z.aufgabe.deadline ? <span className="tb-ablauf-stand">{tt("Frist")}: {datumDe(z.aufgabe.deadline)}</span> : null}
             <div className="tb-ablauf-aktion">
               <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>
@@ -90,6 +95,20 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
           </li>
         ))}
       </ul>
+      {profilAn && imProfil.length ? (   // PROFIL lot 1 : ce que le profil a déjà fait — sans nom, sans geste
+        <>
+          <h4 className="tb-ablauf-name">{tt("Vom Profil erledigt")}</h4>
+          <ul className="tb-ablauf-schritte" data-anker="tagesbericht.ablauf.profil-erledigt">
+            {imProfil.map((z) => (
+              <li key={z.aufgabe.id} className="tb-ablauf-schritt" data-aufgabe={z.aufgabe.id} data-stand="erledigt">
+                <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
+                <strong className="tb-ablauf-titel">{z.schritt.titel}</strong>
+                <span className="tb-ablauf-stand">{tt("Erledigt")}{z.aufgabe.erledigtAm ? ` · ${datumDe(String(z.aufgabe.erledigtAm).slice(0, 10))}` : ""}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </section>
   );
   // M10 (03.12) zwilling-qv2-entlastung : clé AUS → `meine` (null ou la section d'hier, à l'octet) ; AN → « Mein Teil des Netzes »
