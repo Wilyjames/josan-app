@@ -121,7 +121,7 @@ describe("② AUS : le catalogue et le passage d'hier", () => {
     expect(JSON.stringify(lauf(l, t2Schalter({})))).toBe(JSON.stringify(hier));
     expect(JSON.stringify(lauf(l, null))).toBe(JSON.stringify(hier));
     expect(hier.zeilen.some((z) => ["S05", "S08", "S09", "S10", "B05", "S02", "S12", "S17"].includes(z.draht_id))).toBe(false);
-    expect(LAUF_VERSION).toBe("netz-vorschlaege 2026-12-04.1");
+    expect(LAUF_VERSION).toBe("netz-vorschlaege 2026-12-06.1");   // M40-P8 (06.12) lot T15-bis : témoin du redéploiement (accroches S104–S108) ; le reste du passage est le même (lignes ci-dessus)
   });
   it("antragArtAnwenden(null) rend les Glocken telles quelles ; t2FaktenAufteilen clés AUS : {}", () => {
     expect(antragArtAnwenden(GLOCKEN, null)).toEqual(GLOCKEN);

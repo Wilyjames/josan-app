@@ -68,7 +68,9 @@ describe("③ l'edge netz-vorschlaege", () => {
     expect(i(/const t15 = t15Schalter\(karte\);/)).toBeGreaterThan(i(/const t45 = /));
     expect(i(/const gruppen = t15Gruppen\(netzEreignisGruppen\(/)).toBeGreaterThan(i(/const t15 = t15Schalter\(karte\);/));
     expect(src).toMatch(/gruppen\.filter\(\(g\) => g === NETZ_EREIGNIS_GRUPPE_MATERIAL \|\| g === NETZ_EREIGNIS_GRUPPE_T15\)/);
-    expect(src).toMatch(/vorschlaege: drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t2 \}\);/);
+    // M40-P8 (06.12) lot T15-bis : le catalogue T15 est maintenant ENVELOPPÉ par drahtKatalogT15bis (S104–S108, sa clé) ; même
+    // exigence sur la composition T15, ligne entière toujours exigée (banc des accroches T15-bis : t15bis-accroches.test.js)
+    expect(src).toMatch(/vorschlaege: drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), t2 \}\);/);
     expect(src.match(/karteLesen\(sb\)/g)).toHaveLength(1);
   });
   it("AUS : mêmes groupes (même objet), même catalogue ; AN : « fuehrerschein » après ceux d'hier", () => {
