@@ -17,7 +17,11 @@ const md5 = (s) => createHash("md5").update(s).digest("hex");
 const START = [{ draht_id: "S96", entscheidung: "ja", stufe: 1, version: 3 }, { draht_id: "S53", entscheidung: "nein", stufe: 0, version: 1 }];
 const rendu = () => renderToStaticMarkup(<NetzVerbindungen modelle={MODELLE.modelle} start={START} startOffen startGruppen={["S", "F", "R", "B", "U"]} />);
 // AVANT (3ae450df14), relevé par ce banc sur le code d'origine
-const HIER = "0b3bd59c9d03df0bab322a2842b9b49a";
+// M40-P8 (06.12) netz-libelles-alt : la SOURCE des liens plus anciens dit un libellé allemand (GLOCKE_TEXT, entscheidungen.js,
+// AUFGABEN_KETTE_TEXT, EREIGNIS_TEXT). Seul écart prouvé : HTML rendu sur la base d5f6d44218 (0b3bd59c…) et sur le lot, découpé en
+// balises / textes — 4941 segments des deux côtés, 105 différents, chacun SEULEMENT dans la source d'un titre « <Sorte> · <source> → … »
+// (même sorte, même cible) ; balises et autres textes identiques. Hier : "0b3bd59c9d03df0bab322a2842b9b49a".
+const HIER = "bfb6d53d4c0da052c3ff03c47427d068";
 
 afterEach(() => _readFromFuerBank(null));
 
