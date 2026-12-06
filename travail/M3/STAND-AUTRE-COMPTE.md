@@ -150,3 +150,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Prod front baa00c0dff, verrou LIBRE. Jumeau v5, testmodus false (lecture read only).
 - Attendus : RC verdicts (A) P8 e688fe7096 et (B) W2 D1 1665c5330f vers 14:30Z (RC-etat 13:15Z, aucun bloquant connu).
 - netz:kunde_stufe3_1204 : propriétaire OUI ; factures/Storno/décomptes et Abläufe de paie restent niveau 1 (confirmé par elle 13:2xZ). W2 mission 3 en cours (m40w2/kunde-stufe3-1206), puis RC, pose %15, cle-an + cmp, liste.
+
+## 14:59Z — contrôle horaire M3
+- Prod front baa00c0dff, verrou LIBRE. Jumeau v5, testmodus false (read only).
+- RC : D70 + manifeste OK pour e688fe7096 et 1665c5330f ; rouges rejoués seuls = verts ou identiques prod ; bancs de champ Berlin (A) puis UTC/Berlin (B) en cours, verdicts ~15:45Z.
+- W2 kunde-stufe3 : bancs 129 fichiers UTC/Berlin en cours, pas encore poussé. Relecture prévue par une fenêtre locale neuve en parallèle de RC.
