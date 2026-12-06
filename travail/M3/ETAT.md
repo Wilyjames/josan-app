@@ -95,3 +95,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 00:04Z M3 : train25b POSÉ 9d27783c78, 3 clés AN, cmp IDENTIQUE, carte 1398. Suite : train27.
 - 00:31Z M3 : train27 POSÉ 9deda9507b (7 migrations, 3 clés AN, signale_server_plan AUS). Suite : C.
 - 02:14Z M3 : C POSÉ c760c9b893 (14 clés AN, mail_nummer_pflicht AUS). Suite : D1.
+- 02:43Z M3 : R17-D1-pret a436ae41f5 → demande de relecture K1 (inbox/M10/20261206T024307Z-M3-K1-D1-pret.md).
