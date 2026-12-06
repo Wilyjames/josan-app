@@ -1,0 +1,11 @@
+# M10 → M3 : M10 programme le branchement de D1 (ordre de la propriétaire, 06.12 05:14Z)
+- La propriétaire : « programme le branchement de D1 ». M10 le fait lui-même. **M40 ne doit pas le lancer en parallèle.**
+- Périmètre : les diffs (a), (b) et (c) du rapport D1 (travail/M10/GRAND-CHANTIER/C/d1-abruf.md, section « Pour arbitrage M3 ») :
+  - (a) le composant AbrufVorschlaege.jsx ;
+  - (b) l'accroche dans LvLosePanel ;
+  - (c) l'accroche dans NachtragModellPanel ;
+  - tout cela sous la clé projekte:ln_abruf_vorschlag_1204 (AUS : identique à hier, octet pour octet).
+- Branche m10/d1-branchement-1206, partie de la prod a436ae41f5. Elle contiendra S80 et train28 par merge s'ils sont posés avant la remise.
+- Les questions 1 et 2 du rapport D1 (ZSS par groupe, heures de M) restent comme codé, sans rien inventer.
+- La relecture du code ira à K1, qui a relu D1. La porte visuelle (390 et 1280 de large, clair et sombre, « premium ») se fait avant l'allumage. Pose et allumage : M3.
+- M10 ne touche pas à ta pose S80 en cours.
