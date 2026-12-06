@@ -52,12 +52,17 @@ const messen = () => {
   return { ziele: ziele.length, klein, chips: chips.length, chipKlein, chipHoehe, emo: [...new Set(emo)], adac, ueberlauf: document.documentElement.scrollWidth - innerWidth };
 };
 
+// M13 (06.12) décision 139 : la scène date ses véhicules par rapport à l'horloge du navigateur (tag(n) : setDate + toISOString),
+// rouge entre 00:00 et 01:00 Berlin (« in 19 » au lieu de « in 20 Tagen »). L'horloge de la page est FIGÉE au 05.12 12:00 Berlin.
+const JETZT = "2026-12-05T11:00:00.000Z";   // M13 décision 139
 const oeffnen = async (view, tun, breite, theme) => {
   const page = await browser.newPage({ viewport: { width: breite, height: 900 } });
+  await page.clock.setFixedTime(new Date(JETZT));   // M13 décision 139 : horloge de la page figée
   const fehler = []; page.on("pageerror", (e) => fehler.push(String(e)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); return u.hostname === "127.0.0.1" || u.protocol === "data:" ? r.continue() : r.abort(); });
   await page.goto(`${basis}${SEITE}?view=${view}&theme=${theme}`);
   await page.waitForFunction(() => window.__fertig, null, { timeout: 90000 });
+  expect(await page.evaluate(() => new Date().toISOString()), "horloge de la page figée au 05.12 (garde, décision 139)").toBe(JETZT);
   await page.waitForSelector(".rf-fuhrpark", { timeout: 30000 }); await page.waitForTimeout(500);
   if (tun) { await tun(page); await page.waitForTimeout(400); }
   const m = await page.evaluate(messen); await page.close();
