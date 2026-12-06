@@ -39,6 +39,11 @@ describe("⓪ clé AUS : la structure du rendu d'hier (md5 de la base, titres / 
     const texte = kat.map((d) => vorschlagText({ tun: "starten", ablauf_id: String(d.nach).split("#")[0], nr: null, anlass: "x:o-1", quelle: d.von, draht_id: d.id, stufe: 1, objekt: "o-1" }));
     expect(md5(maske(verbindungenSicht([]), ["titel"]))).toBe("8093a8c43ae97cdaa8f38491654609ec");
     expect(md5(maske(texte, ["quelle"]))).toBe("8295bcc33f33e9bb7da66ee5454e12fd");
+    // M40-P8 (06.12) netz-libelles-alt 0fix (RC, validé M3 11:20Z) : ET le rendu COMPLET du nouvel état, à l'octet — sans cela, la Quelle
+    // des autres sortes (kalender, schritt, ende, autres ereignis) n'était plus fixée nulle part. md5(JSON.stringify), valeurs de RC = les miennes.
+    expect(md5(verbindungenSicht([]))).toBe("fb4d414b4789f6b3cf2f6303d3ac3f56");
+    expect(md5(texte)).toBe("1b7d8c663416e851a882c2531191cb40");
+    expect(md5(kat.map((d) => drahtQuelleText(d.von)))).toBe("47bd8ca06c46d36dd29f0337ef8157cc");
   });
 });
 

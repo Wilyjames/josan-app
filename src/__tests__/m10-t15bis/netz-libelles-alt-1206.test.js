@@ -40,6 +40,11 @@ describe("⓪ structure inchangée : seul le texte change (md5 de la base d5f6d4
     expect(kat).toHaveLength(170);
     expect(md5(maske(verbindungenSicht([]), ["titel"]))).toBe("8093a8c43ae97cdaa8f38491654609ec");
     expect(md5(maske(kat.map((d) => vorschlagText(zeile(d))), ["quelle"]))).toBe("8295bcc33f33e9bb7da66ee5454e12fd");
+    // M40-P8 (06.12) netz-libelles-alt 0fix (RC, validé M3 11:20Z) : ET le rendu COMPLET du nouvel état, à l'octet — sans cela, la Quelle
+    // des autres sortes (kalender, schritt, ende, autres ereignis) n'était plus fixée nulle part. md5(JSON.stringify), valeurs de RC = les miennes.
+    expect(md5(verbindungenSicht([]))).toBe("fb4d414b4789f6b3cf2f6303d3ac3f56");
+    expect(md5(kat.map((d) => vorschlagText(zeile(d))))).toBe("1b7d8c663416e851a882c2531191cb40");
+    expect(md5(kat.map((d) => drahtQuelleText(d.von)))).toBe("47bd8ca06c46d36dd29f0337ef8157cc");
   });
 });
 
