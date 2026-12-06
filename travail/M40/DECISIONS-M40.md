@@ -375,3 +375,10 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Remarque de la propriétaire : l'app ne produit ni facture ni Storno (vérifié : le seul lien Lexoffice est lexoffice-tankbeleg, reçus carburant).
 - Question posée : au niveau 3, seule la clôture d'une étape « Rechnung/Storno » par le jumeau présente un risque (facture oubliée).
 - Réponse : « Garder au niveau 1 ». Mission 3 de W2 inchangée : racines de facturation (rechnung, storno, lexoffice, abrechn, faktur, gutschrift) et étapes des Abläufe de paie ≤1 sous netz:kunde_stufe3_1204.
+
+## 15:03Z — kunde_stufe3 : réponses de M3 à W2 (72fa5a97c8)
+- Variante « titres seulement » : NON. La règle stricte (texte entier, nom d'Ablauf et fonction compris) est gardée ; elle suit la décision de la propriétaire (factures/Storno/décomptes au niveau 1). nachtrag#1–4, einsatz_zur_rechnung#1–2, neue_baustelle#1, unterkunft#5, unterkunft_einzug#1–2 restent ≤1.
+- ln_anforderung#1 (demande de LN au chantier, aucun mot d'argent) : peut monter au niveau 3. Pas de retenue supplémentaire.
+- racines dans rechnungswort (fonction à part), geldwort/wortliste inchangés : accepté.
+- projekt_wochenstatus, qm_jahresbewertung : M3 les recontrôle sur la prod (read only) après la pose de la migration, clé AUS, avant l'allumage.
+- Relecture : fenêtre locale neuve (RK), en parallèle de RC (RC occupé par A/B). Jamais K1/K2.
