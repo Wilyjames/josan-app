@@ -387,3 +387,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Visés : les 4 rouges voulus de src/modules/projekte/__tests__/offenbach-tracker-1204-defauts.test.jsx (C4 D1, D2b, D6a, D6b ; DEFAUTS.md de l'équipe C).
 - D1 (pas de pont LN libéré → Los) demandait une décision « porte automatique ou geste du bureau ». M3 tranche (recommandation) : **geste du bureau**, par les propositions d'appel D1 (AbrufVorschlaege + « Übernehmen », clé projekte:ln_abruf_vorschlag_1204 AN en prod depuis 15:28Z). Rien d'automatique à la Freigabe (argent/quantités facturées = humain).
 - Confié à W2 (mission 4, branche m40w2/offenbach-rouges-1206 depuis la prod ad752bd529). Revue locale (RK ou fenêtre neuve), pose, clé éventuelle AN avec cmp.
+
+## 15:51Z — HOTFIX menu (propriétaire)
+- Ordre : « Digitaler Zwilling », « Mein digitaler Zwilling » et « Mein Tagesbericht » en haut du menu. Confié à une fenêtre neuve W3 (MISSION-W3-MENU.md), clé ui:zwilling_menue_oben_1206 livrée AUS puis allumée après pose. Ordre retenu : Digitaler Zwilling, Mein digitaler Zwilling, Mein Tagesbericht ; en tête même avec « Nach Nutzung ordnen ». La capture de la propriétaire n'est pas copiée au bus.
