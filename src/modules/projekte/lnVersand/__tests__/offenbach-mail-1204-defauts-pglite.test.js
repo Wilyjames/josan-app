@@ -98,6 +98,7 @@ describe("D-C3-5 · un LN Büro SANS numéro part quand même, sans « [LN …] 
 
 describe("D-C3-6 · Standardnachricht : {Baustelle} vide pour les projets tels que créés en prod → « (, G011513011) »", () => {
   it("le message standard d'un projet sans « baustellen » ne montre aucun trou de variable", async () => {
+    await schluesselAn("ln:mail_baustelle_1204");   // M40-W2 : la clé de la correction C5
     await w.ruf("senden", { projekt_key: PK.id, tag: W51 });
     const text = w.graph.postfach[0].message.body.content;
     expect(text).toContain("BS OFF Kaiserlei");
