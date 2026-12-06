@@ -30,3 +30,4 @@ PRIS M3 m3/s80-pose-1206 4673161e5a 2026-12-06T05:07:11Z (S80 objet stable, GO R
 LIBRE 2026-12-06T05:33:46Z (après S80, front prod = 4673161e5a ; migration 20261206100000 posée)
 PRIS M3 lettres LN + ln:mail_nummer_pflicht_1204 2026-12-06T05:34:00Z (décision propriétaire 05:08Z ; données state:projekte CAS, puis cle-an.sh)
 LIBRE 2026-12-06T05:40:53Z (lettres LN posées, ln:mail_nummer_pflicht_1204 AN ; front prod = 4673161e5a)
+PRIS M3 m3/d1b-pose-1206 f593f8841a 2026-12-06T06:32:50Z (branchement D1 M10, GO K1 06:14Z ; front seul, clé projekte:ln_abruf_vorschlag_1204 AUS ; bancs M3 60 fichiers UTC+Berlin : 9 rouges voulus Offenbach seulement)
