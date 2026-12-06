@@ -4,6 +4,7 @@
 //   ⓪ clé AUS : la vue Verbindungen, les textes des 170 propositions d'hier (un par lien du catalogue complet AUS) et
 //      les sources des liens = les md5 pris sur la base ec0ec82ce7 AVANT ce lot (à l'octet) ;
 //   ① « Planänderung » : la source du fait plan:fahrt_nach_planaenderung s'écrit avec son umlaut ;
+//   ② titre lisible : la source des 5 liens est un libellé allemand, jamais l'id brut du fait (« plan:… », « _ ») ;
 //  DONNÉES INVENTÉES (ids d'app). Aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { createHash } from "node:crypto";
@@ -44,5 +45,27 @@ describe("① « Planänderung » avec son umlaut (S107)", () => {
     const { anlassRoh, ...sichtbar } = t;   // anlassRoh : la clé brute, en attribut seulement (jamais montrée)
     expect(anlassRoh).toBe("plan:fahrt_nach_planaenderung:fg-lib-1");
     expect(JSON.stringify(sichtbar)).not.toMatch(/planaenderung/i);
+  });
+});
+
+const M5 = [{ id: "problem_baustelle", name: "Problem auf der Baustelle" }, { id: "fahrzeug_nehmen", name: "Fahrzeug nehmen" },
+  { id: "unterkunft", name: "Unterkunft" }, { id: "fahrgemeinschaft_ausfall", name: "Fahrgemeinschaft fällt aus" }, { id: "material_verlust", name: "Material verloren" }];
+const QUELLE = { S104: "Ereignis · Schicht mit Problem-Status", S105: "Ereignis · Fahrzeug benötigt", S106: "Ereignis · Unterkunft fehlt",
+  S107: "Ereignis · Fahrt nach Planänderung", S108: "Ereignis · Material nicht bereit" };
+describe("② titre lisible : jamais l'id brut du fait (S104–S108)", () => {
+  for (const id of Object.keys(QUELLE)) {
+    it(id, () => {
+      expect(drahtQuelleText(D[id].von)).toBe(QUELLE[id]);
+      const titel = verbindungTitel(D[id], { modelle: M5 });
+      expect(titel).toBe(`${QUELLE[id]} → startet ${M5.find((m) => m.id === D[id].nach).name}`);
+      expect(titel).not.toMatch(/plan:|_/);
+      expect(anText(id).quelle).toBe(QUELLE[id]);
+    });
+  }
+  it("la vue Verbindungen sous la clé AN : aucun titre avec « plan: »", () => {
+    _readFromFuerBank({ [T15BIS_SCHALTER]: "an" });
+    const e = verbindungenSicht([], { modelle: M5 }).eintraege.filter((x) => D[x.id]);
+    expect(e.map((x) => x.id)).toEqual(Object.keys(QUELLE));
+    for (const x of e) expect(x.titel, x.id).not.toMatch(/plan:|_/);
   });
 });
