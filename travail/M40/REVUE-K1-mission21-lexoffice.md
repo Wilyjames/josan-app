@@ -1,0 +1,2 @@
+# REVUE K1 — mission 21, lot B2 Lexoffice/Rechnungen (m10/b-transmis-lexoffice-1206) — EN COURS
+- SHA relu : `41eaefe9d9` (prod f593f8841a contenue). Fait : migrations 100500/100700 (PGlite UTC+Berlin : md5 base/neuf, inverses 55000 clé AN, retour à l'octet, gardes sur corps inconnu), App.jsx 3 hunks (AUS neutre), client (AUS neutre), bancs existants (couche ajoutée seulement). Bancs UTC : 428 fichiers verts (mehrere-belege-pglite seul 19/19 en 455 s, comparaison prod en cours). Berlin et navigateur à suivre.
