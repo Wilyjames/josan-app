@@ -133,11 +133,11 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
     const beiSichtbar = () => { if (document.visibilityState === "visible") pruefen(); };
-    document.addEventListener("visibilitychange", beiSichtbar);
-    window.addEventListener("pagehide", () => {
-      window.clearInterval(timer);
+    document.addEventListener("visibilitychange", beiSichtbar); const bfc = pagehideWache({ fenster: window, pruefen, an: schalterAn(PWA_BFCACHE_SCHALTER) });   // M10-P (06.12, mission 21 pt 8) : AN, l entrée au bfcache ne coupe plus la vérification (modules/pwa/bfcachePruefung.js) ; AUS = { once: true }, hier
+    window.addEventListener("pagehide", (e) => {
+      if (bfc.behalten(e)) return; window.clearInterval(timer);
       document.removeEventListener("visibilitychange", beiSichtbar);
-    }, { once: true });
+    }, bfc.optionen);
   });
 }
 
@@ -163,7 +163,7 @@ aktivitaetBewachen();
 // 08.11.2026 · Proprietaire : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
 // « ziehen zum Aktualisieren » n'est plus posé, nulle part ; le geste natif reste coupé
 // (overscroll-behavior-y:none sur html/body, styles.js). Banc e5-app-komplett.
-import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
+import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js"; import { pagehideWache, PWA_BFCACHE_SCHALTER } from "./modules/pwa/bfcachePruefung.js";   // M10-P (06.12) : sur cette ligne, aucune citation ne se décale
 if (typeof window !== "undefined") {
   const e5Start = () => { updateHinweisZeigen(); };
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();
