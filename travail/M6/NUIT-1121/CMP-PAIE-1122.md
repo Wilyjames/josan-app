@@ -1685,3 +1685,8 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - m3/ab-pose-1206 @ad752bd529 = baa00c0dff + e688fe7096 (GO RC 15:03Z) + 1665c5330f (GO RC 15:03Z), fusion sans conflit ; echtzeit-karte --check « aktuell » ; kontrollen --pruefen rc 0. Bancs M3 224 fichiers : 1842/1846 UTC et Berlin, 4 rouges = rouges voulus offenbach-tracker-1204-defauts (D1, D2b, D6a, D6b), identiques prod. Captures avant/après relues par M3 (liens 1280 clair, 390 sombre ; D1 390 clair, 1280 sombre). Front seul.
   - staging 15:19:00–15:19:46Z, cmp 988ef557… IDENTIQUE ; prod 15:23:29–15:24:11Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et baa00c0dff→ad752bd529) ; carte INCHANGÉE (1426, 29c973ea06c1) ; err24 : 1 × « Hook ran successfully » (info).
 - Clé projekte:ln_abruf_vorschlag_1204 AN staging 15:28:51Z / prod 15:28:52Z ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow.
+
+## Hotfix menu W3 + ui:zwilling_menue_oben_1206 — 06.12 (M3)
+- m3/menu-pose-1206 @6a0bf4beb7 (W3 79e3323b3c + delta MOBBAR ; NON RK 16:24Z puis GO RK 16:38Z), base ad752bd529. Bancs M3 326 fichiers : UTC 4374/4378, Berlin 4376/4378, rouges = chronos sous charge (R2 CPU×4, gestes < 1 s, moteur au volume), variables d'un passage à l'autre, hors menu ; RK 491/491 bancs menu UTC/Berlin. Captures avant/après relues (390 sombre, 1280 clair, hauptprofil). Front seul.
+  - staging 17:08:38–17:09:20Z, cmp 988ef557… IDENTIQUE ; prod 17:12:49–17:13:34Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et ad752bd529→6a0bf4beb7) ; carte INCHANGÉE ; err24 0.
+- Clé ui:zwilling_menue_oben_1206 AN staging + prod ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow.

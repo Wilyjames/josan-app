@@ -404,3 +404,5 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 
 ## 16:36Z — usage de la propriétaire
 - Elle signale avoir presque plus d'usage. M3 avait reporté les rouges Offenbach ; contre-ordre de la propriétaire : « Non, corrige ». Mission 4 de W2 maintenue, après la mission 3. Contrôle automatique espacé à toutes les 3 h (59 */3).
+
+## 17:21Z — kunde_stufe3 8fead6f693 : kette:neuer_auftrag laissé ≤1 par W2 (dans le doute, argent) — accepté par M3.

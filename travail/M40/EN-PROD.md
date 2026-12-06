@@ -38,3 +38,5 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 10:16Z | Registres W2 (baa00c0dff, 3 rouges hérités verts) | cmp IDENTIQUE |
 | 06.12 15:24Z | front ad752bd529 (m3/ab-pose-1206) : libellés alt P8 e688fe7096 + D1 rendu W2 1665c5330f | cmp IDENTIQUE staging/prod |
 | 06.12 15:28Z | clé projekte:ln_abruf_vorschlag_1204 AN (staging + prod) | cmp IDENTIQUE |
+| 06.12 17:13Z | front 6a0bf4beb7 (m3/menu-pose-1206) : hotfix menu, Zwilling + Tagesbericht en haut | cmp IDENTIQUE |
+| 06.12 ~17:18Z | clé ui:zwilling_menue_oben_1206 AN | cmp IDENTIQUE |

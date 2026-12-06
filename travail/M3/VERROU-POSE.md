@@ -1,2 +1,2 @@
 # Verrou de pose
-PRIS — M3, 16:39Z. Lot : m3/menu-pose-1206 @6a0bf4beb7 (hotfix menu W3, GO RK 16:38Z), base prod ad752bd529. Puis clé ui:zwilling_menue_oben_1206.
+LIBRE — M3, 17:21Z. Dernière pose : 6a0bf4beb7 hotfix menu + clé ui:zwilling_menue_oben_1206 (prod). Suivants : kunde-stufe3 8fead6f693 puis offenbach-rouges de52c7ee13 après GO RK.
