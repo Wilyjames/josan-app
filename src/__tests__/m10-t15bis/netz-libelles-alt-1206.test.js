@@ -9,6 +9,8 @@
 //   ① Meldung : la source « glocke:<typ> » dit le texte de GLOCKE_TEXT (celui que la proposition montre déjà) ;
 //   ② Regel : la source « regel:<code> » dit le texte de la règle dans entscheidungen.js (regelVon(code).text, le titre que
 //      l'app montre déjà pour cette décision) ;
+//   ③ Kette : la source « kette:<code> » dit le titre que l'app montre déjà pour la chaîne (AUFGABEN_KETTE_TEXT, même règle
+//      que ketteName du jumeau), sinon le code lisible avec majuscule (« Abwesenheit », « Baustellenende ») ;
 //  DONNÉES INVENTÉES. Aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { createHash } from "node:crypto";
@@ -18,6 +20,7 @@ import * as DV from "../../lib/zwilling/drahtVorschlaege.js";
 import { verbindungenSicht, verbindungTitel } from "../../modules/tagesbericht/netzVerbindungen.js";
 import { vorschlagText, drahtQuelleText, GLOCKE_TEXT } from "../../modules/tagesbericht/netzVorschlaege.js";
 import { regelVon } from "../../lib/entscheidungen.js";
+import { AUFGABEN_KETTE_TEXT } from "../../modules/ketten/aufgabenKetteText.js";
 
 const md5 = (x) => createHash("md5").update(JSON.stringify(x)).digest("hex");
 const maske = (x, k) => JSON.parse(JSON.stringify(x), (key, v) => (k.includes(key) ? "·" : v));
@@ -72,5 +75,23 @@ describe("② Regel : la source dit le texte de la règle (entscheidungen.js)", 
   it("une règle inconnue garde son repli d'hier", () => {
     expect(drahtQuelleText("regel:gibt_es_nicht")).toBe("Regel · gibt es nicht");
     expect(vorschlagText({ ...zeile({ id: "X1", nach: "x", von: "regel:gibt_es_nicht" }) }).quelle).toBe("Regel · Gibt es nicht");
+  });
+});
+
+const KETTE = { abwesenheit: "Abwesenheit", audit_probe: "Audit-Probe als Kette", aufnahme: "Aufnahme einer Person", baustellenende: "Baustellenende",
+  erneuerung_fuehrerschein: "Führerschein-Erneuerung", erneuerung_material: "Material zurück oder Ersatz", erneuerung_nachweis: "Erneuerung eines Nachweises",
+  erneuerung_tuev: "TÜV-Erneuerung", neuer_auftrag: "Neue Baustelle aus dem Auftrag" };
+describe("③ Kette : la source dit le titre de la chaîne", () => {
+  it("les liens « kette:* » du catalogue (vue et proposition)", () => {
+    _readFromFuerBank({});
+    const k = katalog().filter((d) => sorte(d) === "kette");
+    expect(k.length).toBeGreaterThan(5);
+    for (const d of k) {
+      expect(KETTE[typ(d)], d.id).toBeTruthy();
+      expect(drahtQuelleText(d.von), d.id).toBe(`Kette · ${KETTE[typ(d)]}`);
+      expect(vorschlagText(zeile(d)).quelle, d.id).toBe(`Kette · ${KETTE[typ(d)]}`);
+      const t = AUFGABEN_KETTE_TEXT[typ(d)];
+      if (t && t.titel) expect(KETTE[typ(d)], d.id).toBe(t.titel);   // le titre de l'app, jamais un texte écrit ici
+    }
   });
 });

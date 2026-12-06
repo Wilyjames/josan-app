@@ -20,7 +20,8 @@ import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER, DRAHT
 import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";
 import { t15Schalter, t15Draht, t15FristText, T15_FAKT } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 (hier : —)   // M10 (04.12) lot G3 (hier : sans)
 import { t15bisSchalter, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";   // M40-P8 (06.12) lot T15-bis : les textes de S104–S108 sous netz:signale_server_plan_1204 (hier : —)
-import { regelVon } from "../../lib/entscheidungen.js";   // M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (le titre de la décision que l'app montre déjà) ; déjà importé par vorrat.js, aucun cycle
+import { regelVon } from "../../lib/entscheidungen.js";
+import { AUFGABEN_KETTE_TEXT } from "../ketten/aufgabenKetteText.js";   // M40-P8 (06.12) netz-libelles-alt ③ : le titre d'une chaîne (déjà importé par zwillingKetteFusion.js)   // M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (le titre de la décision que l'app montre déjà) ; déjà importé par vorrat.js, aucun cycle
 import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js";   // M10 (04.12) lot T1 (hier : sans)
 
 export const NETZ_SCHALTER = "tagesbericht:netz";
@@ -124,6 +125,9 @@ export function wennText(roh) {
 }
 
 /** M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (« regel:<code> ») d'après entscheidungen.js ; inconnue : "" (le repli d'hier). */
+/** M40-P8 (06.12) netz-libelles-alt ③ : le titre d'une chaîne (« kette:<code> ») — celui que l'app montre déjà (AUFGABEN_KETTE_TEXT,
+ *  même règle que ketteName du jumeau), sinon le code lisible. */
+function ketteText(code) { const t = AUFGABEN_KETTE_TEXT[txt(code)]; return t && typeof t.titel === "string" && t.titel.trim() ? t.titel.trim() : lesbar(code); }
 function regelText(code) { try { const r = regelVon(code); return r && typeof r.text === "string" ? r.text.trim() : ""; } catch { return ""; } }
 /** Le type du fait (« arbeitsunfall », « rechnung:storno », « neue_baustelle#2 »…) : la source sans sa sorte. */
 function faktTyp(v) { const q = txt(v && v.quelle); const i = q.indexOf(":"); return i < 0 ? "" : q.slice(i + 1); }
@@ -256,6 +260,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else if (sorte === "schritt") { const [a, nr] = typ.split("#"); ereignis = `Schritt ${Number(nr) || "?"} von ${ablaufName(a, modelle)}`; art = "laufender Vorgang"; }
   else if (sorte === "ende") { ereignis = ablaufName(typ, modelle); art = "abgeschlossener Vorgang"; }
   else if (sorte === "regel") { ereignis = regelText(typ) || lesbar(typ); art = "Vorgang"; }   // M40-P8 netz-libelles-alt ② (hier : lesbar(typ))
+  else if (sorte === "kette") { ereignis = ketteText(typ); art = "Vorgang"; }   // M40-P8 netz-libelles-alt ③ (hier : lesbar(typ))
   else { ereignis = lesbar(typ); art = "Vorgang"; }
   const woche = sorte === "glocke" ? wochenText(objekt) : "";
   const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
@@ -414,6 +419,7 @@ export function drahtQuelleText(von) {
   // M40-P8 (06.12) netz-libelles-alt ① : une Meldung dit le texte de GLOCKE_TEXT, celui que la proposition montre déjà (hier : le type brut)
   if (sorte === "glocke" && GLOCKE_TEXT[typ]) return `${QUELLE_TEXT.glocke} · ${GLOCKE_TEXT[typ].ereignis}`;
   if (sorte === "regel" && regelText(typ)) return `${QUELLE_TEXT.regel} · ${regelText(typ)}`;   // M40-P8 netz-libelles-alt ② (hier : le code brut)
+  if (sorte === "kette" && typ) return `${QUELLE_TEXT.kette} · ${ketteText(typ)}`;   // M40-P8 netz-libelles-alt ③ (hier : le code brut)
   return `${QUELLE_TEXT[sorte] || sorte} · ${EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
 }
 
