@@ -1646,3 +1646,8 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 ## Lettres LN + ln:mail_nummer_pflicht_1204 (décision propriétaire 05:08Z) — M3
 - state:projekte, écriture gardée (CAS version, lettre = proposition du code lnNummerKern, aucune en double, aucun nom imprimé) : staging 05:34Z v172→173 (4 projets Büro : F/K/L/M ; 29 projets intacts), prod 05:35Z v8→9 (F déjà posée ; K/L/M posées ; 4 projets intacts). cmp après : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE ; err24 0.
 - Clé ln:mail_nummer_pflicht_1204 AN 05:37Z (cle-an.sh) staging + prod ; cmp IDENTIQUE dans les deux mondes ; carte prod 1416 clés 0f55c0df2a2d ; smoke propre ; err24 0.
+
+## D1 branchement (M10) — m3/d1b-pose-1206 @f593f8841a (GO K1 06:14Z) — M3
+- Front seul, clé projekte:ln_abruf_vorschlag_1204 AUS. Bancs M3 60 fichiers UTC + Berlin : seuls les 9 rouges voulus Offenbach (défauts), identiques sur la prod.
+- Staging 06:33:45Z → FIN 06:35:09Z ; prod 06:37:16Z → FIN 06:42:18Z ; bundle index-DUg5VxNu.js ; carte INCHANGÉE 1416 0f55c0df2a2d ; cmp 9686091ea6→ et 4673161e5a→f593f8841a IDENTIQUE (staging 988ef557…, prod f967c8e8…) ; err24 : 2 lignes « info | Hook ran successfully » (pas d'erreur) ; smoke propre.
+- Allumage : après la porte visuelle (M40-W1) et ma relecture des captures.

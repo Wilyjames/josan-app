@@ -133,3 +133,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Toute branche prête doit CONTENIR 4673161e5a.
 - 05:38Z : lettres LN F/K/L/M posées sur les 4 projets Büro de prod ; ln:mail_nummer_pflicht_1204 AN (cmp IDENTIQUE).
 - 06:00Z contrôle : prod 4673161e5a inchangée ; D1 branchement M10 f593f8841a → GO K1 attendu, porte visuelle W1 ; P8 S80-texte + accroches S104 en cours ; mission 21 M10 : oui de principe App.jsx 1-4.
+- 06:42Z : D1 branchement POSÉ (f593f8841a, front seul, clé AUS) ; toute branche prête doit CONTENIR f593f8841a.

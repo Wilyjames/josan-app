@@ -30,3 +30,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 03:10Z | D1 | a436ae41f5 | front seul (module pur sans appelant) ; clé AUS ; carte 1415 inchangée ; cmp IDENTIQUE |
 | S80 objet stable (+ train28 bancs) | 4673161e5a | 2026-12-06 05:18Z mig / 05:33Z front | migration 20261206100000, aucune clé | cmp IDENTIQUE |
 | Lettres LN F/K/L/M + clé ln:mail_nummer_pflicht_1204 | données + clé | 2026-12-06 05:35Z / 05:37Z | state:projekte v9 ; clé AN | cmp IDENTIQUE |
+| D1 branchement (M10) | f593f8841a | 2026-12-06 06:42Z | front seul, clé AUS (allumage après porte visuelle) | cmp IDENTIQUE |
