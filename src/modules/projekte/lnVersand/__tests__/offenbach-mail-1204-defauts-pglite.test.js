@@ -111,6 +111,7 @@ describe("D-C3-10 · aucun envoi n'entre au Verlauf de l'app (journal event_log 
     const zaehlen = async () => ({
       tabelle: (await w.q("select count(*)::int n from public.event_log where tabelle like 'ln_mail%' or typ ilike '%mail%'"))[0].n,
       kv: (await w.q("select count(*)::int n from public.app_state where key like 'state:eventlog%' and value::text ilike '%E-Mail%'"))[0].n });
+    await schluesselAn("ln:mail_verlauf_1204");   // M40-W2 : la clé de la correction C5 (migration 20261204202010, en prod)
     const vorher = await zaehlen();
     expect(await w.ruf("senden", { projekt_key: PF.id, tag: W51 })).toMatchObject({ ok: true });
     expect((await w.versand())[0]).toMatchObject({ status: "gesendet" });   // le journal propre à ln-mail existe (onglet Verlauf du LN-Versand)
