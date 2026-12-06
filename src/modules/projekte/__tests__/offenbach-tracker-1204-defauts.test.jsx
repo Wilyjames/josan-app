@@ -148,6 +148,9 @@ describe("D6 — la saisie LN du Los", () => {
     expect(() => lnFeldPatch(LOS_ID, 0, "mengen", { "01.01.0010": 190 })).not.toThrow();
   });
   it("DÉFAUT D6b — une quantité négative passe à la saisie (« -180 ») ; la spec exige décimal ≥ 0", () => {
+    // M40-W2 (06.12, mission 4, OUI de M3) : corrigé par M10-C5 sous projekte:ln_menge_ab_null_1204, AN en prod (carte 06.12 15:20Z) ;
+    // le cas pose la clé de sa correction, l'assertion ne change pas. AUS = hier : banc offenbach-tracker-1204-c5-schalter.
+    _readFromFuerBank({ ...PROD, "projekte:ln_menge_ab_null_1204": "an" });
     expect(lnMengenAusEingabe({ "01.01.0010": "-180" }).ungueltig).toEqual(["01.01.0010"]);
   });
   it("constat : un texte est bien refusé et nommé", () => {
