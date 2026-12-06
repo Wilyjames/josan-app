@@ -48,7 +48,7 @@ import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarte
 import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, ohneHomonymSchichten } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
-import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
+import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx"; import MeinZwillingPlatz from "../../maHeute/components/MeinZwillingPlatz.jsx";   // K2 05.12 : Mein digitaler Zwilling au repli « ma.heute=alt » (zwilling:mein_zwilling_ma_1205 ; AUS : null), posé sur une ligne existante
 
 const MAX_PUNKTE = 3;
 
@@ -215,7 +215,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
             : <AufgabenListe liste={tun} titel={tunTitel} leerText={tunLeer} />}
         </div>
       ) : <p className="sx-leer" data-anker="start.ma.ohne-plan">{tt("Dein Plan wurde noch nicht geladen.")}</p>}
-      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}
+      {q ? <FuerDichPlatz onZiel={q.onTab} toast={q.toast} nurLesen={q.nurLesen} /> : null}{q ? <MeinZwillingPlatz nurLesen={q.nurLesen} /> : null}
       {q && planGelesen ? <HeuteWoche tage={wocheMoSo(q.data, name, zeit, (q.me && q.me.id) || "")} onPlan={onPlan}
           onTag={(t, sch) => { if (sch && q.onSchicht) q.onSchicht({ weekTag: t.weekTag, block: sch.block, tag: sch.tag }); else if (onPlan) onPlan(); }} /> : null}
       {q && planGelesen && q.mappe && Array.isArray(q.mappe.schichten) && ohneHomonymSchichten(q.mappe.schichten, q.data, name, (q.me && q.me.id) || "")[0]
