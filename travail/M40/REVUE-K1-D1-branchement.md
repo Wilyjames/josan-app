@@ -60,3 +60,8 @@ Il n'y a aucune migration, aucune edge, et aucun intouchable n'est touché (App.
 
 ## Pose et clé
 Front seul. La clé `projekte:ln_abruf_vorschlag_1204` reste AUS à la pose. Elle s'allume après la porte visuelle, par M3.
+
+## Addendum K1 (06.12 06:20Z) : b1c6b3558d, remarque de K1-BR-6 appliquée
+- Un seul commit, sur un seul banc (`ln-abruf-vorschlag-1204.test.js`, +3 lignes, aucune retirée). La garde ⑧ exige en plus que LvLosePanel et NachtragModellPanel n'importent de `lnAbrufTabelle.js` **que** `lnAbrufVorschlagAn`. L'assertion devient plus forte. Aucun fichier source ne change par rapport à f593f8841a.
+- Rejoué par K1 sur **b1c6b3558d** : le banc est vert en UTC et en Berlin.
+- **Le GO tient pour b1c6b3558d**, qui devient la tête à poser.
