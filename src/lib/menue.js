@@ -79,6 +79,7 @@
 /** Le réglage du menu vit dans le champ `menue` de `josan:anzeige`. La clé,
  *  elle, n'a qu'un propriétaire : `lib/ui-schrift.js` (« une file par clé :
  *  tous les écrivains »). Ce fichier-ci ne touche jamais `localStorage`. */
+import { zwillingGruppeNachOben } from "./zwillingMenueOben1206.js";   // hotfix 06.12 : clé ui:zwilling_menue_oben_1206 (AUS : rien ne bouge)
 export const MENUE_FELD = "menue";
 
 /** Ce qu'un appareil qui n'a rien décidé vaut. Jamais `{}` nu : les deux
@@ -315,15 +316,16 @@ export function gruppenOrdnen(nav, nutzung, opt) {
   const liste = Array.isArray(nav) ? nav : [];
   const an = !opt || opt.an !== false;
   const n = nutzung && typeof nutzung === "object" ? nutzung : { gemessen: false, jeAnsicht: {} };
-  if (!an || !n.gemessen) return liste.slice();
+  if (!an || !n.gemessen) return zwillingGruppeNachOben(liste.slice());   // AUS : la copie d'hier, la même
   const je = n.jeAnsicht || {};
   const gewicht = (g) => (g[1] || []).reduce((s, it) => s + (je[it[0]] || 0), 0);
   // Tri STABLE : à poids égal, l'ordre du code décide. Un tri instable ferait
   // danser le menu d'un rendu à l'autre sans qu'aucun usage ait changé.
-  return liste
+  // Hotfix 06.12 (clé ui:zwilling_menue_oben_1206) : AN, le groupe du module reste en tête après le tri ; AUS, le tri d'hier.
+  return zwillingGruppeNachOben(liste
     .map((g, i) => ({ g, i, w: gewicht(g) }))
     .sort((a, b) => (b.w - a.w) || (a.i - b.i))
-    .map((x) => x.g);
+    .map((x) => x.g));
 }
 
 /**

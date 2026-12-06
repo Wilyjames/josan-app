@@ -58,6 +58,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { konfigWarten } from "../../data/backendFlag.js";
 import { droleListe, istProfil, istAdmin } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { zwillingMenueObenAn } from "../../lib/zwillingMenueOben1206.js";   // hotfix 06.12 : le groupe en tête (AUS : rien)
 import { TAGESBERICHT_SCHALTER } from "./konstanten.js";
 
 export const TAGESBERICHT_ANSICHT = "tagesbericht";
@@ -324,6 +325,12 @@ export function tagesberichtNav(nav, allow, icon) {
   try { standDoppelt = allow.includes(TEAM_ANSICHT) && tagesberichtDesignAn() === true; } catch { standDoppelt = false; }
   if (!standDoppelt && allow.includes(STAND_ANSICHT) && tagesberichtErinnerungAn() && !hatEintrag(nav, STAND_ANSICHT)) eintraege.push([STAND_ANSICHT, MENUE_EINTRAG_STAND, icon]);
   if (!eintraege.length) return nav;
+  // Hotfix 06.12 (propriétaire) — clé ui:zwilling_menue_oben_1206 : le groupe EN PREMIER, dans l'ordre Digitaler Zwilling
+  //  (vue Team), Mein digitaler Zwilling, Mein Tagesbericht, Stand ; mêmes entrées, mêmes conditions. AUS : la place d'hier.
+  if (zwillingMenueObenAn() === true) {   // lecteur gardé (try/catch dans zwillingMenueObenAn) : sans carte, faux
+    const rang = [TEAM_ANSICHT, MEIN_ZWILLING_ANSICHT, TAGESBERICHT_ANSICHT, STAND_ANSICHT];
+    return [[MENUE_GRUPPE, eintraege.slice().sort((a, b) => rang.indexOf(a[0]) - rang.indexOf(b[0]))], ...nav];
+  }
   const gruppe = [MENUE_GRUPPE, eintraege];
   const k = nav.findIndex(hatKonto);
   return k === -1 ? [...nav, gruppe] : [...nav.slice(0, k), gruppe, ...nav.slice(k)];
@@ -355,7 +362,8 @@ export function tagesberichtSchalterStand() {
   const etapen = (an, bit) => { try { return an() === true ? bit : 0; } catch { return 0; } };
   return (tagesberichtErinnerungAn() ? 2 : 1)
     + etapen(() => tagesberichtDialogAn(), 4) + etapen(() => tagesberichtZieleAn(), 8) + etapen(() => tagesberichtVertretungAn(), 16)
-    + etapen(() => meinZwillingAn(), 32);   // Mein digitaler Zwilling : bit 32 (AUS : 0, la valeur d'hier)
+    + etapen(() => meinZwillingAn(), 32)
+    + etapen(() => zwillingMenueObenAn(), 64);   // hotfix 06.12 : bit 64, le groupe en tête repeint (AUS : 0)   // Mein digitaler Zwilling : bit 32 (AUS : 0, la valeur d'hier)
 }
 
 /** À appeler dans la coque, à côté de useProjektierungSchalter : repeint le menu quand la carte
