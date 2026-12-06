@@ -6,16 +6,67 @@
 //  Rien n'est écrit sans la Leitung : « Übernehmen » passe l'updater IDEMPOTENT abrufHinzufuegen à la porte existante (onLos,
 //  la même que « LN speichern ») ; une ligne « zuzuordnen » ne part qu'avec une position choisie. Aucune heure recalculée, aucune
 //  donnée de paie, aucun nom affiché (le module compte les personnes, l'écran montre des positions et des quantités).
+//  M40-W2 (06.12, porte visuelle NON → rendu, décision M3 09:57Z) : une carte par proposition, alignée sur la carte du Los ;
+//  chaque ligne = position (libellé du LV) puis sa quantité, jamais séparées ; le libellé choisi dans le select est redit en
+//  entier ; cibles ≥ 44 px ; V7 : une ligne sans position est ANNONCÉE (« … ohne Zuordnung — wird nicht übernommen ») et le
+//  bouton dit le nombre réellement repris (« 2 von 3 übernehmen »). CSS locale au composant : elle n'existe que sous la clé AN.
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
+import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, posNr, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
 
 const OHNE = [];
 const zahlText = (n) => String(n).replace(".", ",");
+
+/** V7 : ce que « Übernehmen » reprend vraiment — lignes avec position (choisie ou proposée) et quantité > 0 ; `offen` = lignes sans position. */
+function uebernahmeZaehlen(zeilen, wahl = {}) {
+  const z = Array.isArray(zeilen) ? zeilen : OHNE;
+  let genommen = 0, offen = 0;
+  z.forEach((x, i) => {
+    const pos = posNr(Object.prototype.hasOwnProperty.call(wahl, i) ? wahl[i] : x && x.position);
+    if (!pos) { offen++; return; }
+    if (Number(x && x.menge) > 0) genommen++;
+  });
+  return { gesamt: z.length, genommen, offen };
+}
+/** Le libellé du bouton : « Übernehmen » si tout part (ou rien : bouton éteint), sinon « n von m übernehmen ». */
+function uebernehmenText({ gesamt, genommen }) {
+  return genommen > 0 && genommen < gesamt ? `${genommen} ${tt("von")} ${gesamt} ${tt("übernehmen")}` : tt("Übernehmen");
+}
+function offenText(offen) {
+  return offen === 1 ? tt("1 Position ohne Zuordnung — wird nicht übernommen") : `${offen} ${tt("Positionen ohne Zuordnung — werden nicht übernommen")}`;
+}
+
+const CSS = `
+.abv{display:flex;flex-direction:column;gap:var(--sp-3,12px);margin-top:var(--sp-3,12px);min-width:0}
+.abv-abw{display:flex;align-items:flex-start;gap:8px;margin-top:0}
+.abv-abw>svg{flex:0 0 auto;margin-top:2px}
+.abv-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3,12px);min-width:0}
+.abv-karte{border:1px solid var(--linie);border-radius:var(--r-m,14px);background:var(--flaeche);padding:12px 14px;min-width:0;color:var(--tinte)}
+.abv-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:var(--fs-md,14px)}
+.abv-kopf>svg{flex:0 0 auto}
+.abv-kopf .abv-unter{font-size:var(--fs-sm,13px);color:var(--tx-muted)}
+.abv-zeilen{list-style:none;margin:10px 0 0;padding:0;min-width:0}
+.abv-zeile{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 16px;padding:8px 0;border-top:1px solid var(--linie);font-size:var(--fs-sm,13px);min-width:0}
+.abv-pos{min-width:0;overflow-wrap:anywhere}
+.abv-pos.abv-offen{color:var(--tx-muted)}
+.abv-menge{color:var(--tx-muted);white-space:nowrap}
+.abv-menge b{color:var(--tinte)}
+.abv-wahl{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:0}
+.abv-wahl select{width:100%;max-width:100%;min-height:44px}
+.abv-gewaehlt{font-size:var(--fs-sm,13px);overflow-wrap:anywhere}
+.abv-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--linie)}
+.abv-fuss .abv-hinweis{flex:1 1 220px;margin:0;font-size:var(--fs-sm,13px);color:var(--tx-muted)}
+.abv-fuss button{min-height:44px;margin-left:auto}
+@media (min-width:720px){
+  .abv-zeile{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+  .abv-menge{text-align:right}
+  .abv-wahl{max-width:520px}
+}
+`;
 
 /** Les LN freigegeben du projet, proposés au Los `losId` ; « Übernehmen » = la porte existante (onLos). */
 export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, onLos }) {
@@ -29,40 +80,51 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, on
   const pos = (Array.isArray(positionen) ? positionen : OHNE).filter(Boolean);
   const kurz = (nr) => { const p = pos.find((x) => x.nr === nr); return p ? `${nr} · ${p.kurztext}` : nr; };   // libellé du LV (D9)
   return (
-    <section className="pj-abstand" data-testid="lv-abruf-vorschlaege-bereich" aria-label={tt("Abruf-Vorschläge aus freigegebenen LN")}>
-      {abw.map((a) => <div key={a.ln} className="hint" role="status" data-testid="lv-abruf-abweichung"><LinienIcon name="alert" size={16} /> <b>{a.ln}</b>: {tt(a.text)}</div>)}
+    <section className="abv" data-testid="lv-abruf-vorschlaege-bereich" aria-label={tt("Abruf-Vorschläge aus freigegebenen LN")}>
+      <style>{CSS}</style>
+      {abw.map((a) => <div key={a.ln} className="hint abv-abw" role="status" data-testid="lv-abruf-abweichung"><LinienIcon name="alert" size={16} /><span><b>{a.ln}</b>: {tt(a.text)}</span></div>)}
       {liste.length > 0 && (
-        <ul className="kf-liste" data-testid="lv-abruf-vorschlaege">
+        <ul className="abv-liste" data-testid="lv-abruf-vorschlaege">
           {liste.map((v) => {
             const w = wahl[v.ln] || {};
             const abruf = abrufAusVorschlag(v, { wahl: w });
+            const n = uebernahmeZaehlen(v.zeilen, w);
             return (
-              <li key={v.ln} className="kf-item-z" data-testid={`lv-abruf-vorschlag-${v.ln}`} style={{ display: "block", padding: "10px 0" }}>
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-                  <LinienIcon name="doc" size={18} /><b>{v.ln}</b><span className="fns">{tt("Vorschlag aus dem freigegebenen LN")}</span>
+              <li key={v.ln} className="abv-karte" data-testid={`lv-abruf-vorschlag-${v.ln}`}>
+                <div className="abv-kopf">
+                  <LinienIcon name="doc" size={18} /><b>{v.ln}</b><span className="abv-unter">{tt("Vorschlag aus dem freigegebenen LN")}</span>
                 </div>
-                <ul style={{ listStyle: "none", margin: "6px 0 8px", padding: 0 }}>
-                  {v.zeilen.map((z, i) => (
-                    <li key={i} className="fns" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, minHeight: 32 }}>
-                      <span>{z.position ? kurz(z.position) : tt(GRUND_TEXT[z.grund] || "zuzuordnen")}</span>
-                      <span>· {tt(QUELLE_TEXT[z.quelle] || z.quelle)}: <b className="tnum">{zahlText(z.menge)}</b></span>
-                      {!z.position && (
-                        <select className="inp w-kurz" aria-label={`${tt("Position wählen")} ${v.ln}`} value={w[i] || ""}
-                          onChange={(e) => setWahl((alt) => ({ ...alt, [v.ln]: { ...(alt[v.ln] || {}), [i]: e.target.value } }))}>
-                          <option value="">{tt("zuzuordnen")}</option>
-                          {pos.map((p) => <option key={p.nr} value={p.nr}>{kurz(p.nr)}</option>)}
-                        </select>
-                      )}
-                    </li>
-                  ))}
+                <ul className="abv-zeilen">
+                  {v.zeilen.map((z, i) => {
+                    const gewaehlt = w[i] || "";
+                    return (
+                      <li key={i} className="abv-zeile" data-testid={`lv-abruf-zeile-${v.ln}-${i}`}>
+                        <span className={"abv-pos" + (z.position ? "" : " abv-offen")}>{z.position ? kurz(z.position) : tt(GRUND_TEXT[z.grund] || "zuzuordnen")}</span>
+                        <span className="abv-menge">{tt(QUELLE_TEXT[z.quelle] || z.quelle)}: <b className="tnum">{zahlText(z.menge)}</b></span>
+                        {!z.position && (
+                          <div className="abv-wahl">
+                            <select className="inp" aria-label={`${tt("Position wählen")} ${v.ln}`} value={gewaehlt}
+                              onChange={(e) => setWahl((alt) => ({ ...alt, [v.ln]: { ...(alt[v.ln] || {}), [i]: e.target.value } }))}>
+                              <option value="">{tt("zuzuordnen")}</option>
+                              {pos.map((p) => <option key={p.nr} value={p.nr}>{kurz(p.nr)}</option>)}
+                            </select>
+                            {gewaehlt && <span className="abv-gewaehlt" data-testid={`lv-abruf-gewaehlt-${v.ln}-${i}`}>→ {kurz(gewaehlt)}</span>}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
-                <button type="button" className="btn-dark" style={{ minHeight: 44 }} data-testid={`lv-abruf-uebernehmen-${v.ln}`}
-                  disabled={!!laeuft || !abruf} title={!abruf ? tt("Keine Zeile mit Position") : ""}
-                  onClick={async () => {
-                    if (!abruf || laeuft) return;
-                    setLaeuft(v.ln);
-                    try { await onLos(abrufHinzufuegen(abruf)); } finally { setLaeuft(""); }
-                  }}>{tt("Übernehmen")}</button>
+                <div className="abv-fuss">
+                  {n.offen > 0 && <p className="abv-hinweis" role="status" data-testid={`lv-abruf-offen-${v.ln}`}>{offenText(n.offen)}</p>}
+                  <button type="button" className="btn-ghost" data-testid={`lv-abruf-uebernehmen-${v.ln}`}
+                    disabled={!!laeuft || !abruf} title={!abruf ? tt("Keine Zeile mit Position") : ""}
+                    onClick={async () => {
+                      if (!abruf || laeuft) return;
+                      setLaeuft(v.ln);
+                      try { await onLos(abrufHinzufuegen(abruf)); } finally { setLaeuft(""); }
+                    }}>{uebernehmenText(n)}</button>
+                </div>
               </li>
             );
           })}
