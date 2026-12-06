@@ -1,2 +1,2 @@
 # Verrou de pose
-LIBRE — M3, 15:32Z. Dernière pose : ad752bd529 (libellés alt + D1) + clé projekte:ln_abruf_vorschlag_1204 (prod). Suivant : migration kunde-stufe3 W2 72fa5a97c8 après GO RK.
+PRIS — M3, 16:39Z. Lot : m3/menu-pose-1206 @6a0bf4beb7 (hotfix menu W3, GO RK 16:38Z), base prod ad752bd529. Puis clé ui:zwilling_menue_oben_1206.
