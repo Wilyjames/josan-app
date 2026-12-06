@@ -1,0 +1,961 @@
+{
+ "seed": "dokument_setzen(chefin)",
+ "ERG": [
+  {
+   "name": "d1-heute-an-390-hell",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "heute",
+   "breite": 390,
+   "dunkel": false,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0111]",
+      "txt": "Übernehmen",
+      "w": 122,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 306,
+      "h": 46
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0112]",
+      "txt": "2 von 3 übernehmen",
+      "w": 177,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0113: LN nach der Übernahme nicht",
+      "k": 5.78,
+      "px": "13px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0113",
+      "k": 5.78,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 5.78,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 5.78,
+      "px": "13px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 306,
+      "h": 46,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0111",
+     "lv-abruf-vorschlag-X-2026-0112"
+    ],
+    "abweichungen": [
+     "X-2026-0113: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "13px",
+     "14px",
+     "17px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 306,
+    "textBreite": 525,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-heute-an-390-dunkel",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "heute",
+   "breite": 390,
+   "dunkel": true,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0111]",
+      "txt": "Übernehmen",
+      "w": 122,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 306,
+      "h": 46
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0112]",
+      "txt": "2 von 3 übernehmen",
+      "w": 177,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0113: LN nach der Übernahme nicht",
+      "k": 6.34,
+      "px": "13px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0113",
+      "k": 6.34,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 6.34,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 6.34,
+      "px": "13px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 306,
+      "h": 46,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0111",
+     "lv-abruf-vorschlag-X-2026-0112"
+    ],
+    "abweichungen": [
+     "X-2026-0113: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "13px",
+     "14px",
+     "17px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 306,
+    "textBreite": 525,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-heute-an-1280-hell",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "heute",
+   "breite": 1280,
+   "dunkel": false,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0111]",
+      "txt": "Übernehmen",
+      "w": 110,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 520,
+      "h": 44
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0112]",
+      "txt": "2 von 3 übernehmen",
+      "w": 157,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0113: LN nach der Übernahme nicht",
+      "k": 5.78,
+      "px": "12.5px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0113",
+      "k": 5.78,
+      "px": "12.5px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 5.78,
+      "px": "12px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 5.78,
+      "px": "12px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 520,
+      "h": 44,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0111",
+     "lv-abruf-vorschlag-X-2026-0112"
+    ],
+    "abweichungen": [
+     "X-2026-0113: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "12.5px",
+     "13px",
+     "12px",
+     "13.5px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 520,
+    "textBreite": 417,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-heute-an-1280-dunkel",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "heute",
+   "breite": 1280,
+   "dunkel": true,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0111]",
+      "txt": "Übernehmen",
+      "w": 110,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 520,
+      "h": 44
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0112]",
+      "txt": "2 von 3 übernehmen",
+      "w": 157,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0113: LN nach der Übernahme nicht",
+      "k": 6.34,
+      "px": "12.5px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0113",
+      "k": 6.34,
+      "px": "12.5px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 6.34,
+      "px": "12px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 6.34,
+      "px": "12px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 520,
+      "h": 44,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0111",
+     "lv-abruf-vorschlag-X-2026-0112"
+    ],
+    "abweichungen": [
+     "X-2026-0113: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "12.5px",
+     "13px",
+     "12px",
+     "13.5px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 520,
+    "textBreite": 417,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-modell-an-390-hell",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "modell",
+   "breite": 390,
+   "dunkel": false,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0121]",
+      "txt": "Übernehmen",
+      "w": 122,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 306,
+      "h": 46
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0122]",
+      "txt": "2 von 3 übernehmen",
+      "w": 177,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0123: LN nach der Übernahme nicht",
+      "k": 5.78,
+      "px": "13px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0123",
+      "k": 5.78,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 5.78,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 5.78,
+      "px": "13px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 306,
+      "h": 46,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0121",
+     "lv-abruf-vorschlag-X-2026-0122"
+    ],
+    "abweichungen": [
+     "X-2026-0123: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "13px",
+     "14px",
+     "17px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 306,
+    "textBreite": 525,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-modell-an-390-dunkel",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "modell",
+   "breite": 390,
+   "dunkel": true,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0121]",
+      "txt": "Übernehmen",
+      "w": 122,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 306,
+      "h": 46
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0122]",
+      "txt": "2 von 3 übernehmen",
+      "w": 177,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0123: LN nach der Übernahme nicht",
+      "k": 6.34,
+      "px": "13px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0123",
+      "k": 6.34,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 6.34,
+      "px": "13px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 6.34,
+      "px": "13px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 306,
+      "h": 46,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0121",
+     "lv-abruf-vorschlag-X-2026-0122"
+    ],
+    "abweichungen": [
+     "X-2026-0123: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "13px",
+     "14px",
+     "17px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 306,
+    "textBreite": 525,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-modell-an-1280-hell",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "modell",
+   "breite": 1280,
+   "dunkel": false,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0121]",
+      "txt": "Übernehmen",
+      "w": 110,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 520,
+      "h": 44
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0122]",
+      "txt": "2 von 3 übernehmen",
+      "w": 157,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0123: LN nach der Übernahme nicht",
+      "k": 5.78,
+      "px": "12.5px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0123",
+      "k": 5.78,
+      "px": "12.5px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 5.78,
+      "px": "12px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 5.78,
+      "px": "12px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 520,
+      "h": 44,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0121",
+     "lv-abruf-vorschlag-X-2026-0122"
+    ],
+    "abweichungen": [
+     "X-2026-0123: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "12.5px",
+     "13px",
+     "12px",
+     "13.5px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(28, 32, 39)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 520,
+    "textBreite": 417,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d1-modell-an-1280-dunkel",
+   "zustand": "an",
+   "read_from_d1": "an",
+   "reiter": "modell",
+   "breite": 1280,
+   "dunkel": true,
+   "blocDa": true,
+   "releve": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "bloc": true,
+    "horsEcran": [],
+    "debordementInterne": [],
+    "cibles": [
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0121]",
+      "txt": "Übernehmen",
+      "w": 110,
+      "h": 44
+     },
+     {
+      "el": "select.inp",
+      "txt": "zuzuordnen\n01.01.0010 · [h] Ei",
+      "w": 520,
+      "h": 44
+     },
+     {
+      "el": "button[lv-abruf-uebernehmen-X-2026-0122]",
+      "txt": "2 von 3 übernehmen",
+      "w": 157,
+      "h": 44
+     }
+    ],
+    "kontrastMin": [
+     {
+      "el": "span",
+      "txt": "X-2026-0123: LN nach der Übernahme nicht",
+      "k": 6.34,
+      "px": "12.5px"
+     },
+     {
+      "el": "b",
+      "txt": "X-2026-0123",
+      "k": 6.34,
+      "px": "12.5px"
+     },
+     {
+      "el": "span.abv-unter",
+      "txt": "Vorschlag aus dem freigegebenen LN",
+      "k": 6.34,
+      "px": "12px"
+     },
+     {
+      "el": "span.abv-menge",
+      "txt": "Einsatzstunden: 17,5",
+      "k": 6.34,
+      "px": "12px"
+     }
+    ],
+    "texteCoupe": [],
+    "select": [
+     {
+      "w": 520,
+      "h": 44,
+      "wert": "zuzuordnen",
+      "optionen": 18,
+      "optionLaengste": 66
+     }
+    ],
+    "vorschlaege": [
+     "lv-abruf-vorschlag-X-2026-0121",
+     "lv-abruf-vorschlag-X-2026-0122"
+    ],
+    "abweichungen": [
+     "X-2026-0123: LN nach der Übernahme nicht mehr freigegeben — Abruf unverändert, bitte prüfen"
+    ],
+    "namen": false,
+    "groessen": [
+     "16px",
+     "12.5px",
+     "13px",
+     "12px",
+     "13.5px"
+    ],
+    "graisses": [
+     "400",
+     "600"
+    ],
+    "knoepfe": [
+     {
+      "txt": "Übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     },
+     {
+      "txt": "2 von 3 übernehmen",
+      "disabled": false,
+      "title": "",
+      "bg": "rgb(27, 34, 45)",
+      "color": "rgb(228, 234, 242)",
+      "opacity": "1"
+     }
+    ]
+   },
+   "ecranTop": 160,
+   "wahl": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+   "wahlMasse": {
+    "wert": "03.01.0040 · [St] Schutzhaltsignal (Sh 2), außer/in Betrieb setzen",
+    "breite": 520,
+    "textBreite": 417,
+    "knopf": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  }
+ ]
+}
