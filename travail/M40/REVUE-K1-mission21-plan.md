@@ -1,0 +1,2 @@
+# REVUE K1 — mission 21, lot Plan/PWA (m10/b-transmis-plan-sur-b2-1206) — EN COURS
+- SHA relu : `79df3b6abc` (= dc37530027 + B2 41eaefe9d9). Fait : App.jsx 5 lignes + main.jsx neutres AUS ; basisSha256 d5eca4… recalculé par K1 (base reconstruite ; ancienne base 9cb1d056… ≠ nouvelle sur les 5 lignes du lot seulement) ; banc index-vereinigen prouve la semaine non chargée gardée. Bancs UTC : 343 fichiers ; 3 rouges (w2-datenschicht ×2, diagnose-register ②) PRÉEXISTANTS sur la prod f593f8841a. Berlin en cours.
