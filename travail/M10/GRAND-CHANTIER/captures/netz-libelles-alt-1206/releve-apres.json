@@ -1,0 +1,90 @@
+[
+ {
+  "name": "netz-libelles-alt-apres-390-hell",
+  "etikett": "apres",
+  "breite": 390,
+  "dunkel": false,
+  "schluessel": {},
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "hell"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "netz-libelles-alt-apres-390-dunkel",
+  "etikett": "apres",
+  "breite": 390,
+  "dunkel": true,
+  "schluessel": {},
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "netz-libelles-alt-apres-1280-hell",
+  "etikett": "apres",
+  "breite": 1280,
+  "dunkel": false,
+  "schluessel": {},
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "hell"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "netz-libelles-alt-apres-1280-dunkel",
+  "etikett": "apres",
+  "breite": 1280,
+  "dunkel": true,
+  "schluessel": {},
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ }
+]
