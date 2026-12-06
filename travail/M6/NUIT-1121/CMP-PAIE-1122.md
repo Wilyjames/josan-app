@@ -1651,3 +1651,10 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Front seul, clé projekte:ln_abruf_vorschlag_1204 AUS. Bancs M3 60 fichiers UTC + Berlin : seuls les 9 rouges voulus Offenbach (défauts), identiques sur la prod.
 - Staging 06:33:45Z → FIN 06:35:09Z ; prod 06:37:16Z → FIN 06:42:18Z ; bundle index-DUg5VxNu.js ; carte INCHANGÉE 1416 0f55c0df2a2d ; cmp 9686091ea6→ et 4673161e5a→f593f8841a IDENTIQUE (staging 988ef557…, prod f967c8e8…) ; err24 : 2 lignes « info | Hook ran successfully » (pas d'erreur) ; smoke propre.
 - Allumage : après la porte visuelle (M40-W1) et ma relecture des captures.
+
+## Mission 21 B2 Rechnungen + Lexoffice (M10) — m3/lexoffice-pose-1206 @41eaefe9d9 (GO K1 07:47Z) — M3
+- Bancs M3 85 fichiers : 909/909 UTC et 909/909 Berlin. App.jsx : 3 hunks relus par M3 (aufheben + nr sous clé ; altNr lu avant la garde, sans effet ; altNr passé à auditZuordnung, lu sous AN seulement) = OUI final.
+- Preuve 137 : kraftstoff_lexoffice_eintragen c459bcb5…, kraftstoff_lexoffice_ticken d3e094d5… en staging et prod ; versions absentes. cmp AVANT IDENTIQUE (staging 988ef557…, prod f967c8e8…).
+- Migrations 20261206100500 + 20261206100700 : staging 08:02:19Z / 08:02:27Z, prod 08:03:18Z / 08:03:25Z → eintragen 9eab1062…, ticken 68411115… dans les deux mondes ; cmp APRÈS IDENTIQUE ; err24 0/0.
+- Front : staging 08:06:53Z, prod 08:10:27Z → FIN 08:15:29Z ; bundle index-B-PODH0c.js ; carte INCHANGÉE 1416 ; cmp f593f8841a→41eaefe9d9 IDENTIQUE ; err24 0 ; smoke propre.
+- Clés AN 08:15:57Z (cle-an.sh, staging + prod) : kraftstoff:lexoffice_ersetzt_pruefen_1206, kraftstoff:lexoffice_status_frisch_1206, kraftstoff:lexoffice_testlauf_rueckzug_1206, kraftstoff:lexoffice_tick_trocken_1206, ln:rechnung_aufheben_nr_1206 ; cmp IDENTIQUE ; carte 1421 5adcdc3ede34 ; err24 0 ; smoke propre.

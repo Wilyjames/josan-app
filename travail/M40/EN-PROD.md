@@ -31,3 +31,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | S80 objet stable (+ train28 bancs) | 4673161e5a | 2026-12-06 05:18Z mig / 05:33Z front | migration 20261206100000, aucune clé | cmp IDENTIQUE |
 | Lettres LN F/K/L/M + clé ln:mail_nummer_pflicht_1204 | données + clé | 2026-12-06 05:35Z / 05:37Z | state:projekte v9 ; clé AN | cmp IDENTIQUE |
 | D1 branchement (M10) | f593f8841a | 2026-12-06 06:42Z | front seul, clé AUS (allumage après porte visuelle) | cmp IDENTIQUE |
+| Mission 21 B2 Rechnungen + Lexoffice (M10) | 41eaefe9d9 | 2026-12-06 08:03Z mig / 08:15Z front / 08:16Z clés | 100500 + 100700 ; 5 clés AN | cmp IDENTIQUE |
