@@ -62,7 +62,8 @@ export const SCHICHTEN = Object.freeze([
   { wer: "G2MSGS", doc: "G2MSGS-APP-PATCH.md", de: "de G2MSGS", feld: "g2msgs", extrait: true },   // vague 4 G2 (30.11) : l.1965 — setMsgs remet la valeur d'avant quand state:msgs est refusé (« Problem melden »)
   { wer: "GESPRAECH2", doc: "GESPRAECH2-APP-PATCH.md", de: "de GESPRAECH2", feld: "gespraech2", extrait: true },   // M9 C24-2 (30.11) : l.403 (import), 13540 (ligne du décideur) — Verschieben/Absagen du Gesprächstermin sous antraege:gespraech_termin_2_1201
   { wer: "MOBILB", doc: "MOBILB-APP-PATCH.md", de: "de MOBILB", feld: "mobilb", extrait: true },   // MOBIL-B (30.11) : iPhone/Android — hôtes (fichiers, icônes du plan), ZahlFeld, aria-label ; aucune ligne de la carte du plan
-  { wer: "MEINZWILLING", doc: "MEINZWILLING-APP-PATCH.md", de: "de MEINZWILLING", feld: "meinzwilling", extrait: true },   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
+  { wer: "MEINZWILLING", doc: "MEINZWILLING-APP-PATCH.md", de: "de MEINZWILLING", feld: "meinzwilling", extrait: true },
+  { wer: "RECHNUNGNR", doc: "RECHNUNGNR-APP-PATCH.md", de: "de RECHNUNGNR", feld: "rechnungnr", extrait: true },   // M10-L (06.12, mission 21 pt 4, oui de principe M3 06:00Z) : l.17071, 17347, 17353 — après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12, arbitrage M3 13:20Z) : l.719, 6129 — après MOBILB (lignes disjointes)
 ]);
 /** Les lignes que chaque patch nomme, par fichier (la forme des docs, épinglée). */
 export const GENANNT = Object.freeze({
@@ -79,7 +80,8 @@ export const GENANNT = Object.freeze({
   G2MSGS: { app: [1965], entete: [], gate: [] },   // vague 4 G2 (30.11) : après KRANKOFFEN (ligne disjointe)
   GESPRAECH2: { app: [403, 13540], entete: [], gate: [] },   // M9 C24-2 (30.11) : après G2MSGS (lignes disjointes)
   MOBILB: { app: [110, 3154, 15314, 15690, 17001, 17588, 17626, 22062], entete: [], gate: [] },   // MOBIL-B (30.11) : après GESPRAECH2 (lignes disjointes)
-  MEINZWILLING: { app: [719, 6129], entete: [], gate: [] },   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
+  MEINZWILLING: { app: [719, 6129], entete: [], gate: [] },
+  RECHNUNGNR: { app: [17071, 17347, 17353], entete: [], gate: [] },   // M10-L (06.12) : après MEINZWILLING (lignes disjointes)   // Mein digitaler Zwilling (05.12) : après MOBILB (lignes disjointes)
 });
 
 /** awk 'END{print NR}' : une dernière ligne sans saut compte aussi. */
@@ -190,5 +192,5 @@ export function patchStand() {
   const zustaende = [...new Set(Object.values(dateien).map((x) => x.zustand))];
   if (zustaende.length !== 1) fehler.push(`état PARTIEL : ${Object.values(dateien).map((x) => `${x.pfad} = ${x.zustand}`).join(", ")} — les trois fichiers se posent ensemble (A10, A12, AERSATZ, C, C2, SIGNALE, HERKUNFT, HINTORANGE, B6BIS, L1PLAN, AUDITA1, F2FLOTTE, KRANKOFFEN, G2MSGS, GESPRAECH2 puis MOBILB) ou pas du tout`);
   const zustand = zustaende.length === 1 && zustaende[0] !== "anders" ? zustaende[0] : "anders";
-  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, L1PLAN: B.L1PLAN, AUDITA1: B.AUDITA1, F2FLOTTE: B.F2FLOTTE, KRANKOFFEN: B.KRANKOFFEN, G2MSGS: B.G2MSGS, GESPRAECH2: B.GESPRAECH2, MOBILB: B.MOBILB, MEINZWILLING: B.MEINZWILLING, dateien };   // vague 3 F2 : + F2FLOTTE après AUDITA1   // M9 B6bis-2 (30.11) : + B6BIS ; L1 (30.11) : + L1PLAN
+  return { zustand, fehler, A10: B.A10, A12: B.A12, AERSATZ: B.AERSATZ, C: B.C, C2: B.C2, SIGNALE: B.SIGNALE, HERKUNFT: B.HERKUNFT, HINTORANGE: B.HINTORANGE, B6BIS: B.B6BIS, L1PLAN: B.L1PLAN, AUDITA1: B.AUDITA1, F2FLOTTE: B.F2FLOTTE, KRANKOFFEN: B.KRANKOFFEN, G2MSGS: B.G2MSGS, GESPRAECH2: B.GESPRAECH2, MOBILB: B.MOBILB, MEINZWILLING: B.MEINZWILLING, RECHNUNGNR: B.RECHNUNGNR, dateien };   // vague 3 F2 : + F2FLOTTE après AUDITA1   // M9 B6bis-2 (30.11) : + B6BIS ; L1 (30.11) : + L1PLAN
 }

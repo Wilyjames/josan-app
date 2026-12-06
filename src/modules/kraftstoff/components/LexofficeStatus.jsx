@@ -12,7 +12,8 @@ import { Fragment, useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, freigabeText, lexofficeFreigeben,
   lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
-  betragLesen } from "../lexofficeStatus.js";
+  betragLesen, lexofficeFrischAn, lexofficeAbonnieren, lexofficeVeraltet, lexofficeSignatur, lexofficeGesehen, lexofficeUnterwegs,
+  LEXOFFICE_FRISCH_MS } from "../lexofficeStatus.js";   // M10-L 06.12 (B2 T2) : clé kraftstoff:lexoffice_status_frisch_1206
 
 //  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
 //  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
@@ -21,7 +22,7 @@ const GRUPPE = { display: "inline-flex", flexWrap: "wrap", alignItems: "center",
 
 //  huelle (revue M3, D2) : monté HORS de la phase « abgeschlossen » (Prüfung en cours, rouverte, refusée) — une ligne
 //  « Lexoffice: … » à part, rendue SEULEMENT s'il existe une ligne de suivi (sinon rien du tout).
-export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
+export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false, beleg = null }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
   const [karte, setKarte] = useState(() => lexofficeKarte());
   const [frage, setFrage] = useState(startFrage ? 0 : -1);
   const [felder, setFelder] = useState(null);
@@ -31,7 +32,24 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     lexofficeZeilenLaden().then((k) => { if (lebt) setKarte(k); }).catch(() => {});
     return () => { lebt = false; };
   }, []);
+  // M10-L 06.12 (B2 T2), clé kraftstoff:lexoffice_status_frisch_1206 — AUS : ces deux effets ne font rien (le cache d'hier).
+  // AN : abonnée aux relectures ; un Beleg changé depuis la dernière vue (Prüfung, refus, réouverture…) périme le cache.
+  const frisch = lexofficeFrischAn();
+  const signatur = frisch ? lexofficeSignatur(beleg) : "";
+  useEffect(() => {
+    if (!frisch) return undefined;
+    let lebt = true;
+    const ab = lexofficeAbonnieren((k) => { if (lebt) setKarte(k); });
+    if (lexofficeGesehen(belegId, signatur)) lexofficeVeraltet().catch(() => {});
+    return () => { lebt = false; ab(); };
+  }, [frisch, belegId, signatur]);
   const zeilen = (karte && karte.get(belegId)) || [];
+  const unterwegs = frisch && lexofficeUnterwegs(zeilen);   // en route (wartet, bail) : relecture au plus une fois par minute
+  useEffect(() => {
+    if (!unterwegs) return undefined;
+    const t = setInterval(() => { lexofficeZeilenLaden().catch(() => {}); }, LEXOFFICE_FRISCH_MS);
+    return () => clearInterval(t);
+  }, [unterwegs]);
   const mehrere = zeilen.length > 1 || zeilen.some((z) => z.teil_id);
   const darfRolle = darfFreigeben(drole, schreibRechte);
   const oeffnen = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
@@ -47,6 +65,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       else if (erneutFreigebbar(z)) await lexofficeErneutFreigeben(belegId, z.teil_id || null, aend);
       else await lexofficeBearbeiten(belegId, z.teil_id || null, aend);
       setKarte(lexofficeKarte());
+      if (frisch) lexofficeVeraltet().catch(() => {});   // M10-L 06.12 (B2 T2) : la ligne entière (Betrag / Bezeichnung saisis, statut)
       setFrage(-1); setFelder(null);
       if (toast) toast("✓ " + tt(z.status === "wartet_freigabe" || erneutFreigebbar(z) ? "An Lexoffice freigegeben" : "Angaben für Lexoffice korrigiert"));
     } catch (e) {
