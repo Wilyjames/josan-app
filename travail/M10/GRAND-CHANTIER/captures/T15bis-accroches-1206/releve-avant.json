@@ -1,0 +1,98 @@
+[
+ {
+  "name": "t15bis-avant-390-hell",
+  "etikett": "avant",
+  "breite": 390,
+  "dunkel": false,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "hell"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "t15bis-avant-390-dunkel",
+  "etikett": "avant",
+  "breite": 390,
+  "dunkel": true,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "t15bis-avant-1280-hell",
+  "etikett": "avant",
+  "breite": 1280,
+  "dunkel": false,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "hell"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "t15bis-avant-1280-dunkel",
+  "etikett": "avant",
+  "breite": 1280,
+  "dunkel": true,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [],
+   "verbindungenZeilenS": 78,
+   "vorschlaegeWenn": [],
+   "vorschlaegeHatServerText": false,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ }
+]

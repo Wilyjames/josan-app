@@ -220,3 +220,4 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 06.12 02:42Z — M40-R17 : **D1 prêt** `m10/c-d1-abruf-1204` @a436ae41f5 (C c760c9b893 + train27 + train25b + int6) ; preuve 137, kontrollen 0, manifeste 0, build 140 ; aucun rouge causé. Signalé : hotfix-zwilling-name-aus-1205 rouge en prod depuis minuit (dépend de l'horloge, prouvé). Relecture K1.
 - 06.12 04:57Z · P8 · S80 objet stable prêt @4673161e5a (p8/s80-objet-stable-1206) · inbox/M3/20261206T045742Z-P8-S80-pret.md
 - 06.12 ~05:25Z · RC : S80 objet stable @4673161e5a → **GO** (remarque : texte wenn S108 à corriger avant AN) (inbox/M3/20261206T050642Z-RC-revue-S80-4673161e5a-GO.md)
+- 06.12 07:46Z · P8 · S80-text + accroches S104–S108 prêt @ec0ec82ce7 (p8/s80-text-1206) · inbox/M3/20261206T074644Z-P8-S80-text-pret.md
