@@ -7,7 +7,7 @@ Méthode : carte prod read_from (1416 clés, md5 0f55c0df2a2d, 05:37Z) comparée
 |---|---|---|
 | netz:signale_server_plan_1204 | lot T15-bis (int7) | propriétaire : OUI noms S57/S90 (06.12 05:08Z) et OUI edge netz-vorschlaege. Reste : texte `wenn` S108 (RC S80 pt 6) + accroches S104 (edge l.96, netzVerbindungen.js, netzVorschlaege.js ; t15bis.md §2.3) + porte visuelle → revue RC → pose front + redéploiement edge → AN. Confié à P8. |
 | projekte:ln_abruf_vorschlag_1204 | module D1 sans appelant (clé AN = rien) | raccordement écran (diffs M11 (a)(b)(c) de d1-abruf.md, acceptés par M3) + porte visuelle → revue → pose → AN. Confié à M40-W1 (session neuve 05:46Z). |
-| netz:kunde_stufe3_1204 | refus de la propriétaire | — reste AUS |
+| netz:kunde_stufe3_1204 | PAS un refus : attend la décision de la propriétaire + précondition A13 (40 gestes kunde à mot d'argent) | voir DECISIONS-M40 12:3xZ |
 | netz:testmodus_1201 (aus) | refus de la propriétaire | — reste AUS |
 | tagesbericht:datenschutz (aus), tagesbericht:aufbewahrung_loeschen | refus de la propriétaire (ordre permanent) | — restent AUS |
 | netz:qe_saisie_1202 (aus) | geste unique par conception (runbook 20261202000100), déjà fait le 05.12 | — reste aus |
