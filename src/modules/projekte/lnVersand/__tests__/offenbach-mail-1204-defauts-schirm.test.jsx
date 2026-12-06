@@ -3,7 +3,7 @@
 //  Un `it` = un défaut de /home/user/rapports/C/DEFAUTS.md (D-C3-8, D-C3-9) ; vert quand C5 a corrigé.
 // ============================================================
 import fs from "node:fs";
-import { describe, it, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 // L'onglet « Verlauf » n'est pas l'onglet d'entrée et ses données arrivent par un effet (jamais joué au rendu serveur) :
@@ -14,6 +14,7 @@ vi.mock("react", async (orig) => {
   return { ...R, useState: (init) => { Z.n += 1; const v = Z.plan[Z.n]; return R.useState(v !== undefined ? v : init); } };
 });
 import LnVersandSchirm from "../LnVersandSchirm.jsx";
+import { _readFromFuerBank } from "../../../../data/backendFlag.js";   // M40-W2 (06.12, mission 5) : D-C3-8 corrigé par M10-C5 sous ln:versand_spur_1204
 
 const PF = { id: "offenbach-g011513010", titel: "BS FFM Mühlberg", pnr: "G011513010", ln_modus: "infrago_buero", ln_buchstabe: "F" };
 const zeile = (id, mehr) => ({ id, projekt_key: PF.id, periode_schluessel: "2026-W51", periode_von: "2026-12-14", periode_bis: "2026-12-20", art: "termin",
@@ -31,6 +32,10 @@ const zeilen = (html) => html.split('data-anker="ln-versand.verlauf"').slice(1).
 beforeEach(() => { Z.n = 0; Z.plan = {}; });
 
 describe("D-C3-8 · le Verlauf ne montre ni l'adresse expéditrice ni le message-id d'un envoi", () => {
+  // M40-W2 (06.12, mission 5 de M3) : corrigé par M10-C5 sous la clé CLIENT ln:versand_spur_1204 (fiche docs/schalter/ln-versand-spur-1204.md ;
+  // AUS = hier : banc ln-versand-spur-1204-aus) ; les deux cas posent la clé, assertions inchangées.
+  beforeEach(() => _readFromFuerBank({ "ln:versand_spur_1204": "an" }));
+  afterEach(() => _readFromFuerBank(null));
   it("spec compl. 4 « chaque envoi note l'adresse expéditrice » : la ligne d'un envoi dit de quelle boîte il est parti", () => {
     const z = zeilen(verlauf());
     expect(z[2]).toContain("z1@example.com");          // aujourd'hui : absente (la colonne est lue, jamais rendue)
