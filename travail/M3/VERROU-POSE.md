@@ -22,3 +22,4 @@ PRIS M3 m3/train25b-1205 9d27783c78 2026-12-05T23:50:19Z (train25b = lot5 emoji 
 LIBRE 2026-12-06T00:04:24Z (après train25b, front prod = 9d27783c78 ; migrations inchangées depuis train26a)
 PRIS M3 m3/train27-1205 9deda9507b 2026-12-06T00:05:54Z (train27 = int7 c0583f3a38 GO K1 + train25b, GO M13 fusion ; 7 migrations 202100…202140, 202210, 202220 puis front ; preuve C staging=prod : base 3a61af6f85a5, 35 neuves absentes, 0 version)
 LIBRE 2026-12-06T00:31:17Z (après train27, front prod = 9deda9507b ; base + … + 200300…201990 + 101300 + 202100…202140 + 202210 + 202220)
+PRIS M3 p8/c-sur-train27-1205 c760c9b893 2026-12-06T01:39:44Z (C sur train27, GO RC ; 3 migrations 202010→202030 après l'int7, edge ln-mail --no-verify-jwt, front ; preuve 137 staging=prod conforme 00:3xZ ; bancs M3 487 fichiers UTC+Berlin : 9 rouges voulus (défauts) + hotfix-1113-register-v5 (collision de dist partagé, vert seul))
