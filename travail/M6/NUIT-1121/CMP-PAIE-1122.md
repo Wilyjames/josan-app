@@ -1690,3 +1690,9 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - m3/menu-pose-1206 @6a0bf4beb7 (W3 79e3323b3c + delta MOBBAR ; NON RK 16:24Z puis GO RK 16:38Z), base ad752bd529. Bancs M3 326 fichiers : UTC 4374/4378, Berlin 4376/4378, rouges = chronos sous charge (R2 CPU×4, gestes < 1 s, moteur au volume), variables d'un passage à l'autre, hors menu ; RK 491/491 bancs menu UTC/Berlin. Captures avant/après relues (390 sombre, 1280 clair, hauptprofil). Front seul.
   - staging 17:08:38–17:09:20Z, cmp 988ef557… IDENTIQUE ; prod 17:12:49–17:13:34Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et ad752bd529→6a0bf4beb7) ; carte INCHANGÉE ; err24 0.
 - Clé ui:zwilling_menue_oben_1206 AN staging + prod ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow.
+
+## Kunde niveau 3 (W2 8fead6f693) + netz:kunde_stufe3_1204 — 06.12 (M3)
+- Migration 20261206110300 (GO RK 18:23Z) : staging 18:32:31Z, prod 18:33:31Z ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE.
+- Front m3/kunde-pose-1206 @7398063176 (base 6a0bf4beb7) : staging 18:38:06–18:38:54Z, cmp 988ef557… IDENTIQUE ; prod 18:42:14–18:42:59Z, cmp f967c8e8… IDENTIQUE (9686091ea6→7398063176) ; carte INCHANGÉE.
+- Clé netz:kunde_stufe3_1204 AN staging 18:45:45Z / prod 18:45:46Z ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow ; err24 0.
+- Mesure prod (lecture seule, × 4 actions, md5 de liste identique d70fa60f…) : gestes « kunde » 15 au niveau 3, 64 au niveau 1 ; 0 geste geld/paie au niveau 3. Niveau 3 : audit_probe(+#1), baustellenende#4, ln_anforderung#1, nichtkonformitaet(+#1–#5), projekt_wochenstatus#1/#3, qm_jahresbewertung(+#1/#3). Contrôles fiche : nichtkonformitaet#1 → 3, storno_ausgangsrechnung#5 → 1, mietmaterial#2 → 1.

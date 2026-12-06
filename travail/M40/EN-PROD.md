@@ -40,3 +40,6 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 15:28Z | clé projekte:ln_abruf_vorschlag_1204 AN (staging + prod) | cmp IDENTIQUE |
 | 06.12 17:13Z | front 6a0bf4beb7 (m3/menu-pose-1206) : hotfix menu, Zwilling + Tagesbericht en haut | cmp IDENTIQUE |
 | 06.12 ~17:18Z | clé ui:zwilling_menue_oben_1206 AN | cmp IDENTIQUE |
+| 06.12 18:33Z | migration 20261206110300 (kunde niveau 3, factures/Storno/paie ≤1) | cmp IDENTIQUE staging/prod |
+| 06.12 18:42Z | front 7398063176 (m3/kunde-pose-1206) | cmp IDENTIQUE |
+| 06.12 18:45Z | clé netz:kunde_stufe3_1204 AN (15 gestes kunde au niveau 3, 64 à 1) | cmp IDENTIQUE |
