@@ -113,3 +113,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 09:2xZ M3 : ordre propriétaire, plus rien à K1/K2 ; relectures locales.
 - 09:41Z M3 : prod 429afa4127 (S80-text P8), edge netz-vorschlaege v13, netz:signale_server_plan_1204 AN, cmp IDENTIQUE. Lot libellés P8 d5f6d44218 → relecture RC.
 - 10:21Z M3 : prod baa00c0dff (libellés Netz P8 + registres W2), cmp IDENTIQUE. En cours : P8 libellés anciens (alt), W2 rendu D1 (+ queryKey D1 hors projekte).
+- 11:00Z (contrôle horaire) : prod baa00c0dff, verrou LIBRE. Jumeau toujours en pause (v4, 03.12) — attend le clic « ▶ Automatik fortsetzen » de la propriétaire. En cours : W2 rendu D1, P8 libellés anciens.
