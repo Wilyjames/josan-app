@@ -34,3 +34,4 @@ PRIS M3 m3/d1b-pose-1206 f593f8841a 2026-12-06T06:32:50Z (branchement D1 M10, GO
 LIBRE 2026-12-06T06:42:48Z (après D1 branchement, front prod = f593f8841a)
 PRIS M3 m3/lexoffice-pose-1206 41eaefe9d9 2026-12-06T07:51:41Z (mission 21 B2 Rechnungen+Lexoffice, GO K1 07:47Z ; migrations 100500+100700 + front ; App.jsx 3 hunks relus par M3 = OUI ; bancs M3 85 fichiers 909/909 UTC+Berlin ; base eintragen c459bcb5… ticken d3e094d5… staging+prod)
 LIBRE 2026-12-06T08:19:18Z (après mission 21 B2 lexoffice, front prod = 41eaefe9d9 ; migrations 100500+100700 ; 5 clés AN)
+PRIS M3 m3/plan-pose-1206 79df3b6abc 2026-12-06T09:04:34Z (mission 21 Plan/PWA réconcilié sur B2, GO K1 08:24Z ; front seul + 4 clés ; App.jsx 5 lignes + main.jsx relus = OUI ; bancs M3 82 fichiers UTC+Berlin : seuls 3 rouges préexistants w2-datenschicht/diagnose-register)
