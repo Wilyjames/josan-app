@@ -232,3 +232,5 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 20261206T150358Z RC : (A) RC-revue-netz-libelles-alt-e688fe7096-GO ; (B) RC-revue-d1-rendu-1665c5330f-GO (remarque V7 quantité 0, non bloquante).
 
 - 20261206T185959Z M3 : kunde niveau 3 en prod (18:45Z, cmp IDENTIQUE, 15 gestes à 3 / 64 à 1). RK et W3 archivés. Pose Offenbach (de52c7ee13 + 08de82131f → c37f7715ca) en cours : UTC vert, Berlin en cours.
+
+- 20261206T191600Z M3 : rouges Offenbach en prod (c37f7715ca, 19:10Z, cmp IDENTIQUE). Verrou LIBRE. Plus aucun lot en file.

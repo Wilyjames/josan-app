@@ -43,3 +43,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 18:33Z | migration 20261206110300 (kunde niveau 3, factures/Storno/paie ≤1) | cmp IDENTIQUE staging/prod |
 | 06.12 18:42Z | front 7398063176 (m3/kunde-pose-1206) | cmp IDENTIQUE |
 | 06.12 18:45Z | clé netz:kunde_stufe3_1204 AN (15 gestes kunde au niveau 3, 64 à 1) | cmp IDENTIQUE |
+| 06.12 19:10Z | front c37f7715ca (m3/offenbach-pose-1206) : rouges Offenbach, bouton « Korrigieren » LN (D6a) | cmp IDENTIQUE staging/prod |
