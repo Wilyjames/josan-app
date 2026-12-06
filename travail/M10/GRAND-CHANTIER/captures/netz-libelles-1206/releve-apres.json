@@ -1,0 +1,146 @@
+[
+ {
+  "name": "netz-libelles-apres-390-hell",
+  "etikett": "apres",
+  "breite": 390,
+  "dunkel": false,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [
+    "S104 · Ereignis · Schicht mit Problem-Status → startet Problem auf der Baustelle Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S105 · Ereignis · Fahrzeug benötigt → startet Fahrzeug nehmen Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S106 · Ereignis · Unterkunft fehlt → startet Unterkunft Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S107 · Ereignis · Fahrt nach Planänderung → startet Fahrgemeinschaft fällt aus Bedingung: Fahrer betroffen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S108 · Ereignis · Material nicht bereit → startet Material verloren Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein"
+   ],
+   "verbindungenZeilenS": 83,
+   "vorschlaegeWenn": [
+    "Start · Ablauf starten: Problem auf der Baustelle Anlass: Schicht · Quelle: Ereignis · Schicht mit Problem-Status · seit 05.12.2026 Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrzeug nehmen Anlass: Fahrzeugbedarf · Quelle: Ereignis · Fahrzeug benötigt · seit 05.12.2026 Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Unterkunft Anlass: Unterkunft · Quelle: Ereignis · Unterkunft fehlt · seit 05.12.2026 Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrgemeinschaft fällt aus Anlass: Fahrgemeinschaft · Quelle: Ereignis · Fahrt nach Planänderung · seit 05.12.2026 Bedingung: Fahrer betroffen (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Material verloren Anlass: Materialmeldung · Quelle: Ereignis · Material nicht bereit · seit 05.12.2026 Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Annehmen Verwerfen"
+   ],
+   "vorschlaegeHatServerText": true,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "hell"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "netz-libelles-apres-390-dunkel",
+  "etikett": "apres",
+  "breite": 390,
+  "dunkel": true,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [
+    "S104 · Ereignis · Schicht mit Problem-Status → startet Problem auf der Baustelle Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S105 · Ereignis · Fahrzeug benötigt → startet Fahrzeug nehmen Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S106 · Ereignis · Unterkunft fehlt → startet Unterkunft Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S107 · Ereignis · Fahrt nach Planänderung → startet Fahrgemeinschaft fällt aus Bedingung: Fahrer betroffen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S108 · Ereignis · Material nicht bereit → startet Material verloren Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein"
+   ],
+   "verbindungenZeilenS": 83,
+   "vorschlaegeWenn": [
+    "Start · Ablauf starten: Problem auf der Baustelle Anlass: Schicht · Quelle: Ereignis · Schicht mit Problem-Status · seit 05.12.2026 Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrzeug nehmen Anlass: Fahrzeugbedarf · Quelle: Ereignis · Fahrzeug benötigt · seit 05.12.2026 Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Unterkunft Anlass: Unterkunft · Quelle: Ereignis · Unterkunft fehlt · seit 05.12.2026 Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrgemeinschaft fällt aus Anlass: Fahrgemeinschaft · Quelle: Ereignis · Fahrt nach Planänderung · seit 05.12.2026 Bedingung: Fahrer betroffen (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Material verloren Anlass: Materialmeldung · Quelle: Ereignis · Material nicht bereit · seit 05.12.2026 Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Annehmen Verwerfen"
+   ],
+   "vorschlaegeHatServerText": true,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "netz-libelles-apres-1280-hell",
+  "etikett": "apres",
+  "breite": 1280,
+  "dunkel": false,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [
+    "S104 · Ereignis · Schicht mit Problem-Status → startet Problem auf der Baustelle Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S105 · Ereignis · Fahrzeug benötigt → startet Fahrzeug nehmen Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S106 · Ereignis · Unterkunft fehlt → startet Unterkunft Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S107 · Ereignis · Fahrt nach Planänderung → startet Fahrgemeinschaft fällt aus Bedingung: Fahrer betroffen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S108 · Ereignis · Material nicht bereit → startet Material verloren Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein"
+   ],
+   "verbindungenZeilenS": 83,
+   "vorschlaegeWenn": [
+    "Start · Ablauf starten: Problem auf der Baustelle Anlass: Schicht · Quelle: Ereignis · Schicht mit Problem-Status · seit 05.12.2026 Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrzeug nehmen Anlass: Fahrzeugbedarf · Quelle: Ereignis · Fahrzeug benötigt · seit 05.12.2026 Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Unterkunft Anlass: Unterkunft · Quelle: Ereignis · Unterkunft fehlt · seit 05.12.2026 Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrgemeinschaft fällt aus Anlass: Fahrgemeinschaft · Quelle: Ereignis · Fahrt nach Planänderung · seit 05.12.2026 Bedingung: Fahrer betroffen (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Material verloren Anlass: Materialmeldung · Quelle: Ereignis · Material nicht bereit · seit 05.12.2026 Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Annehmen Verwerfen"
+   ],
+   "vorschlaegeHatServerText": true,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "hell"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "netz-libelles-apres-1280-dunkel",
+  "etikett": "apres",
+  "breite": 1280,
+  "dunkel": true,
+  "schluessel": {
+   "netz:signale_server_plan_1204": "an"
+  },
+  "releve": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "verbindungenS104bisS108": [
+    "S104 · Ereignis · Schicht mit Problem-Status → startet Problem auf der Baustelle Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S105 · Ereignis · Fahrzeug benötigt → startet Fahrzeug nehmen Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S106 · Ereignis · Unterkunft fehlt → startet Unterkunft Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S107 · Ereignis · Fahrt nach Planänderung → startet Fahrgemeinschaft fällt aus Bedingung: Fahrer betroffen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein",
+    "S108 · Ereignis · Material nicht bereit → startet Material verloren Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Stand: Offen — noch nicht entschieden · neu Ja Nein"
+   ],
+   "verbindungenZeilenS": 83,
+   "vorschlaegeWenn": [
+    "Start · Ablauf starten: Problem auf der Baustelle Anlass: Schicht · Quelle: Ereignis · Schicht mit Problem-Status · seit 05.12.2026 Bedingung: Schicht der laufenden Woche steht auf Problem-Status (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrzeug nehmen Anlass: Fahrzeugbedarf · Quelle: Ereignis · Fahrzeug benötigt · seit 05.12.2026 Bedingung: Für einen Einsatz mit Auto im Plan ist kein passendes Fahrzeug zugeordnet (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Unterkunft Anlass: Unterkunft · Quelle: Ereignis · Unterkunft fehlt · seit 05.12.2026 Bedingung: Für die geplante Schicht ist das Bett auf einer anderen Baustelle (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Fahrgemeinschaft fällt aus Anlass: Fahrgemeinschaft · Quelle: Ereignis · Fahrt nach Planänderung · seit 05.12.2026 Bedingung: Fahrer betroffen (vom Server gelesen) Annehmen Verwerfen",
+    "Start · Ablauf starten: Material verloren Anlass: Materialmeldung · Quelle: Ereignis · Material nicht bereit · seit 05.12.2026 Bedingung: Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) Annehmen Verwerfen"
+   ],
+   "vorschlaegeHatServerText": true,
+   "alterTextObjekt": false,
+   "neuerTextFakt": false,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ }
+]
