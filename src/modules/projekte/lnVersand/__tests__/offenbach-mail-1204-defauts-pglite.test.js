@@ -19,6 +19,9 @@ const nur = (p) => w.q("update public.ln_mail_einstellungen set aktiv = false wh
 const mitDatei = (name) => w.graph.postfach.filter((x) => x.message.attachments.some((a) => a.name === name));
 /** M40-CB (décision M10 109) : D-C3-1, -2, -3, -4, -7 sont corrigés SOUS la clé ln:mail_regeln_1204 ; leurs cas jouent la clé AN
  *  (AUS = prod nue : offenbach-mail-1204-regeln-aus-pglite). Assertions inchangées. */
+/** M40-W2 (06.12, mission 5 de M3) : D-C3-5, -6, -10 sont corrigés par M10-C5 sous leurs clés SERVEUR (fiches docs/schalter/ln-mail-nummer-pflicht-1204.md,
+ *  ln-mail-baustelle-1204.md, ln-mail-verlauf-1204.md ; AUS = hier : offenbach-mail-1204-c5-antworten-pglite) ; le cas pose SA clé. Assertions inchangées. */
+const schluesselAn = (k) => w.q("update public.app_config set value = value || jsonb_build_object($1::text, 'an') where key = 'read_from'", [k]);
 const regelnAn = () => w.q("update public.app_config set value = value || '{\"ln:mail_regeln_1204\":\"an\"}'::jsonb where key = 'read_from'");
 
 describe("D-C3-1 · Absender « Zuständig (Standard) » (portée « Standard (alle Projekte) ») jamais utilisé", () => {
@@ -84,6 +87,7 @@ describe("D-C3-4 · « Erneut senden » après un échec + reprise automatique =
 
 describe("D-C3-5 · un LN Büro SANS numéro part quand même, sans « [LN …] » et sous le nom « LN-<id>.pdf »", () => {
   it("spec compl. 11 : le numéro F/K/L/M-AAAA-NNNN est dans l'objet ET le fichier de tout LN envoyé (sinon : refus dit, rien ne part)", async () => {
+    await schluesselAn("ln:mail_nummer_pflicht_1204");   // M40-W2 : la clé de la correction C5
     const r = await w.ruf("senden", { projekt_key: PM.id, tag: W51 });       // projet tel que créé en prod : sans lettre → LN sans numéro
     const partis = w.graph.postfach;
     const ok = partis.length === 0 ? r.ok === false && !!r.meldung
