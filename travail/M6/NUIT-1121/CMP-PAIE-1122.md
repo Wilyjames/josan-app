@@ -1620,3 +1620,13 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Captures relues par M3 : T3-bis (signal_einmal_kanaele) et T6a (signal_regler).
 - Clés AN (staging puis prod, cmp IDENTIQUE après chacune) : zwilling:signal_regler_1204 00:21:54Z ; netz:material_lage_1204 00:25:00Z ; netz:signal_einmal_kanaele_1204 00:27:50Z. Carte 1401 a238c0a65b8e. Smoke propre, err24 0.
 - netz:signale_server_plan_1204 : reste AUS (décision M3, DECISIONS-M40 06.12 00:28Z).
+
+## C — 06.12 (M3) — p8/c-sur-train27-1205 c760c9b893 (GO RC ; = C + int6 + train27), branche de pose m3/c-pose-1206
+- Bancs M3 (487 fichiers, UTC puis Berlin) : seuls rouges = 9 bancs « défauts » voulus (documentent les défauts que les clés corrigent, AUS) + hotfix-1113-register-v5 (collision du dist partagé /tmp/rech-v5-dist, vert seul : rendu 104/104 UTC, browser 6/6 Berlin ; C ne touche ni sw.js ni vite.config).
+- Preuve 137 avant (staging = prod) : ln_mail_verlauf_eintragen / ln_mail_buero_signiert absentes ; ln_nummer_ziehen 0bb10576, ln_nummer_zuordnen 5e49a5b0 ; _fz_* = int6 (99cfd02e, fbdcb3f8, 4ed5b3e7, 9fad6b68) ; postgres / secdef / search_path="".
+- Migrations (pose-sure, fenêtre %15, après les 7 de l'int7) : staging 01:47:18–01:47:40Z ; prod 01:48:39–01:49:00Z. Après, dans les deux mondes : da122630…, b86395ec…, 7d09db47…, 40215276… = colonne « après » de la preuve. cmp IDENTIQUE.
+- Edge ln-mail (CLI, --no-verify-jwt --yes) : staging 01:51:16–01:51:21Z v3 ; prod 01:51:32–01:51:35Z v3 ; verify_jwt false conservé ; err24 0.
+- Front : staging 01:52:59–01:53:39Z (cmp avant/après IDENTIQUE, smoke propre) ; prod 01:54:48Z → FIN 02:01:49Z, carte inchangée 1401, cmp 9686091ea6→ et 9deda9507b→c760c9b893 IDENTIQUE, err24 0.
+- Captures relues par M3 : ln:versand_text/spur (P8, travail/M10/captures-visuel-1204/C-versand, démo seule).
+- Clés AN (staging puis prod, cmp IDENTIQUE après chaque groupe) : 02:01:59Z ln:mail_signatur_pflicht_1204, ln:mail_verlauf_1204, ln:nummer_geburt_rolle_1204, ln:mail_baustelle_1204 ; 02:04:50Z ln:mail_regeln_1204 ; 02:07:57Z ln:freigabe_buero_lnprojekt_1204, ln:nummer_kopf_1204, projekte:budget_bestellt_referenz_1204, projekte:ln_menge_ab_null_1204, projekte:ln_zeile_korrigieren_1204, projekte:lv_summe_tracker_1204, projekte:rechnung_mehrere_ln_1204 ; 02:10:43Z ln:versand_text_1204, ln:versand_spur_1204. Carte 1415 cc3820cc0fee. Smoke propre, err24 0.
+- AUS : ln:mail_nummer_pflicht_1204 (1 seul des 4 projets Büro a sa lettre F/K/L/M en prod ; allumée, elle refuserait les LN des 3 autres). À allumer après la pose des lettres par la propriétaire.

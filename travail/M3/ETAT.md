@@ -94,3 +94,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 23:41Z M3 : décision (a) sur banc int7 cas ① avec C (DECISIONS-M40). Bancs train27 Berlin 1590/1590 verts. RC GO C b715f41bc6. M13 GO train27.
 - 00:04Z M3 : train25b POSÉ 9d27783c78, 3 clés AN, cmp IDENTIQUE, carte 1398. Suite : train27.
 - 00:31Z M3 : train27 POSÉ 9deda9507b (7 migrations, 3 clés AN, signale_server_plan AUS). Suite : C.
+- 02:14Z M3 : C POSÉ c760c9b893 (14 clés AN, mail_nummer_pflicht AUS). Suite : D1.

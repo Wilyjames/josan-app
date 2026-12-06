@@ -324,3 +324,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 
 ## 06.12 00:31Z — int7 : netz:signale_server_plan_1204 reste AUS
 - Migrations 202100…202140 posées (déployé, comme ordonné). La clé n est PAS allumée : (1) S57/S90 lisent des noms (schicht_zeilen.roh, rapprochement par nom) côté serveur, remarque R2 « à trancher par M3 » ; règle propriétaire : ne pas étendre la lecture de données personnelles sans nécessité ; (2) S80 double S108 au changement d état (question M10 Q3 sans réponse). Recommandation M3 : rester AUS jusqu à une version de S57/S90 sans lecture de noms et une réponse sur S80. Signalé à la propriétaire dans le compte rendu.
+
+## 06.12 02:14Z — C : ln:mail_nummer_pflicht_1204 reste AUS
+- Lecture prod read only (comptes seulement) : 4 projets Büro, 1 avec lettre. La clé refuserait tout LN sans numéro → envoi bloqué pour 3 projets. Poser les lettres F/K/L/M est une donnée métier de la propriétaire (FICHE-PROPRIETAIRE C). Recommandation : poser les 3 lettres, puis allumer la clé (M3).

@@ -26,3 +26,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 05.12 21:02Z | train26a (int6) | f7dcc0fc8d | 17 migrations ; 12 clés AN dont schritt_steuerung ; fuehrerschein_d2 attend l'edge ; carte 1394 fcea26bebd15 ; cmp IDENTIQUE |
 | 06.12 00:01Z | train25b | 9d27783c78 | lot5 emoji + K2 Mein Zwilling MA + hotfix premium ; 3 clés AN ; carte 1398 ef6552a083f9 ; cmp IDENTIQUE |
 | 06.12 00:28Z | train27 (int7) | 9deda9507b | 7 migrations ; 3 clés AN (signal_regler, material_lage, signal_einmal_kanaele) ; signale_server_plan AUS ; carte 1401 a238c0a65b8e ; cmp IDENTIQUE |
+| 06.12 02:11Z | C | c760c9b893 | 3 migrations + edge ln-mail v3 ; 14 clés AN ; mail_nummer_pflicht AUS (lettres F/K/L/M 1/4) ; carte 1415 cc3820cc0fee ; cmp IDENTIQUE |
