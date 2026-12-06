@@ -397,3 +397,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Signaux sans racine ni Ablauf paie/geld (glocke ln_*, nichtkonformitaet, audit, projektierung, bautagebuch…) : peuvent monter au niveau 3.
 - R2 : renumérotation 20261206110000 → 20261206110300 (migration, inverse, manifeste, listes des bancs).
 - W2 interrompt la mission 4 (rouges Offenbach) pour ce correctif, puis la reprend. Re-relecture : RK.
+
+## 16:25Z — hotfix menu : NON de RK (79e3323b3c)
+- Cause : sous la clé AN, la barre du bas mobile (MOBBAR) changeait. Décision M3 : option (a), la barre du bas reste celle d'hier, à l'octet ; seul l'ordre du menu (barre latérale, tiroir) change. W3 corrige et ajoute une paire de banc, RK relit le delta.
+- Captures « hauptprofil » ajoutées sur demande de la propriétaire (« Où est Mein Tagesbericht ? ») : ordre Digitaler Zwilling, Mein digitaler Zwilling, Mein Tagesbericht, Stand.
