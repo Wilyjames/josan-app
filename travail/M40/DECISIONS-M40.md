@@ -390,3 +390,10 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 
 ## 15:51Z — HOTFIX menu (propriétaire)
 - Ordre : « Digitaler Zwilling », « Mein digitaler Zwilling » et « Mein Tagesbericht » en haut du menu. Confié à une fenêtre neuve W3 (MISSION-W3-MENU.md), clé ui:zwilling_menue_oben_1206 livrée AUS puis allumée après pose. Ordre retenu : Digitaler Zwilling, Mein digitaler Zwilling, Mein Tagesbericht ; en tête même avec « Nach Nutzung ordnen ». La capture de la propriétaire n'est pas copiée au bus.
+
+## 16:11Z — kunde_stufe3 : NON de RK (72fa5a97c8), décisions de M3
+- R1 accepté : sous la clé, les signaux schritt:<id>#<n>, ende:<id>, kette:<id> sont résolus vers leur Ablauf/étape et passent par la règle ① (texte, nom d'Ablauf, fonction) et la règle ② (Ablauf « paie »). Racine « abrech » (couvre abrechnen, Abrechnung, abrechenbar) au lieu de « abrechn ». Banc §③ étendu aux signaux (40 × 4 actions), liste attendue écrite.
+- Ajout règle ③ (argent ≤1, décision 04.12) : une étape ou un signal d'un Ablauf classé « geld » au niveau Ablauf reste ≤1, + racine « angebot » (offre chiffrée : ausschreibung_angebot#6 et voisins restent ≤1).
+- Signaux sans racine ni Ablauf paie/geld (glocke ln_*, nichtkonformitaet, audit, projektierung, bautagebuch…) : peuvent monter au niveau 3.
+- R2 : renumérotation 20261206110000 → 20261206110300 (migration, inverse, manifeste, listes des bancs).
+- W2 interrompt la mission 4 (rouges Offenbach) pour ce correctif, puis la reprend. Re-relecture : RK.
