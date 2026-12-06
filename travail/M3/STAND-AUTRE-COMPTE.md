@@ -160,3 +160,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Prod front ad752bd529 (15:24Z) ; projekte:ln_abruf_vorschlag_1204 AN (15:28Z) ; verrou LIBRE. Jumeau v5, testmodus false (read only).
 - P8 et RC archivés (travail fini).
 - En cours : RK (session neuve) relit kunde-stufe3 72fa5a97c8 ; W2 mission 4 (rouges Offenbach, m40w2/offenbach-rouges-1206) ; W3 (session neuve) hotfix menu Zwilling en haut (m40w3/menu-zwilling-oben-1206, clé ui:zwilling_menue_oben_1206).
+
+## 18:59Z — contrôle horaire M3
+- Prod front 7398063176 (18:42Z) : hotfix menu (6a0bf4beb7, clé ui:zwilling_menue_oben_1206 AN) + kunde niveau 3 (migration 20261206110300 18:33Z ; clé netz:kunde_stufe3_1204 AN 18:45Z). cmp IDENTIQUE à chaque étape. Jumeau v5, testmodus false (read only).
+- Kunde en prod : 15 gestes au niveau 3, 64 restent à 1 (factures, Storno, Lexoffice, Nachtrag, paie, argent) ; 0 geste geld/paie au niveau 3.
+- W3 et RK archivés (travail fini). Verrou PRIS : rouges Offenbach m3/offenbach-pose-1206 @c37f7715ca (GO RK ×2) ; bancs UTC 1408/1408 (+17 expected fail), Berlin en cours.
