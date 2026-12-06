@@ -8,7 +8,8 @@
 //   ① AUS : clé absente → rien lu ; source absente / illisible → aucun fait S80
 //   ② chemin réel, jour du Tagesbericht aux bords (dimanche / lundi, heure d'hiver, heure d'été, KW 53) : une remise PLANIFIÉE
 //      ne ferme qu'à son jour de Berlin ; les 4 états (josan, fremd, unbekannt, eigentum_ungemessen) ; faits = file du navigateur
-//   ②b changement d'état (D25) : même clé au navigateur, objet NEUF au serveur (écart écrit, remonté à M10)
+//   ②b changement d'état (D25) : même clé au navigateur ; au serveur, depuis 20261206100000 (M40-P8, réponse M10 Q3), MÊME objet
+//      (l'id du signalement), l'état passe dans le fait (`stand`). Avant : objet NEUF (écart écrit, remonté à M10, corrigé)
 //   ③ 1000 magasins tirés au sort : netz_plan_material_offen = materialNichtErhaltenQuelle (clé, état), null ↔ null
 //   ③b ÉCART ÉCRIT : la part « Engpass » (plan × stock, materialEngpass) n'est pas lue au serveur
 //   ④ lecture seule · ⑤ droits 42501 · ⑥ inverse (à rebours ; 55000 sous AN ; aller-retour)
@@ -138,34 +139,37 @@ describe("T15-bis S80 ② égalité serveur = navigateur, chemin réel", () => {
       for (const t of TAGE) {
         await heute(t);
         const b = browser(MAGAZIN, t);
-        const soll = [...new Set(b.map((x) => `${x.stand || "josan"}.${idVon.get(x.id)}`).filter((o) => ID.test(o)))].sort();
-        const ist = (await q("select public.tagesbericht_netz_ereignisse_plan() r"))[0].r.filter((x) => x.typ === FAKT).map((x) => x.objekt);
+        const soll = [...new Set(b.map((x) => idVon.get(x.id)).filter((o) => ID.test(o)))].sort();   // 20261206100000 : objet = id du signalement
+        const roh = (await q("select public.tagesbericht_netz_ereignisse_plan() r"))[0].r.filter((x) => x.typ === FAKT);
+        const ist = roh.map((x) => x.objekt).sort();
         expect(ist, t).toEqual(soll);
+        // 20261206100000 : l'état est une donnée du fait, égale à celle du navigateur
+        expect(roh.map((x) => [x.objekt, x.stand]).sort(), t).toEqual([...new Map(b.map((x) => [idVon.get(x.id), x.stand || "josan"])).entries()].filter(([o]) => ID.test(o)).sort());
         expect(formS(await server(tiroirs(MAGAZIN), t)), t).toEqual(formB(b));
-        const offen = ["josan.ne-t15c-josan", "fremd.ne-t15c-fremd", "unbekannt.ne-t15c-unbek", "eigentum_ungemessen.ne-t15c-unge", "josan.ne-t15c-teil"];
-        expect(ist, t).toEqual((t >= "2027-01-04" ? offen : [...offen, "josan.ne-t15c-geplant"]).sort());
+        const offen = ["ne-t15c-josan", "ne-t15c-fremd", "ne-t15c-unbek", "ne-t15c-unge", "ne-t15c-teil"];
+        expect(ist, t).toEqual((t >= "2027-01-04" ? offen : [...offen, "ne-t15c-geplant"]).sort());
       }
     } finally { await schalter(SCHLUESSEL, null); await schalter("tagesbericht:netz", null); }
   });
 });
 
 describe("T15-bis S80 ②b changement d'état (D25)", () => {
-  it("l'état de propriété change : le navigateur garde la MÊME clé et change de texte ; le serveur rend un objet NEUF (écart écrit, remonté à M10)", async () => {
+  it("l'état de propriété change : le navigateur garde la MÊME clé et change de texte ; le serveur garde le MÊME objet, l'état change dans le fait (20261206100000)", async () => {
     await schalter("tagesbericht:netz", "an"); await schalter(SCHLUESSEL, "an"); await heute("2026-12-04");
-    const fakten = async () => (await q("select public.netz_plan_s80_fakten('2026-12-04') r"))[0].r.map((x) => x.objekt).filter((o) => o.endsWith(".ne-t15c-unge"));
+    const fakten = async () => (await q("select public.netz_plan_s80_fakten('2026-12-04') r"))[0].r.filter((x) => x.objekt === "ne-t15c-unge").map((x) => `${x.objekt}|${x.stand}`);
     try {
       const vorB = browser(MAGAZIN, "2026-12-04").filter((x) => x.id === "s1-ne-t15c-unge#art-weste");
       expect(vorB.map((x) => x.stand)).toEqual(["eigentum_ungemessen"]);
-      expect(await fakten()).toEqual(["eigentum_ungemessen.ne-t15c-unge"]);
+      expect(await fakten()).toEqual(["ne-t15c-unge|eigentum_ungemessen"]);
       const neu = { ...MAGAZIN, nichtErhalten: MAGAZIN.nichtErhalten.map((m) => (m.id === "ne-t15c-unge" ? { ...m, eigentum: "fremd", firma: "Firma T" } : m)) };
       await db.exec("begin"); try {
         await zustand("state:material", neu);
         const nachB = browser(neu, "2026-12-04").filter((x) => x.id === "s1-ne-t15c-unge#art-weste");
         expect(nachB.map((x) => [x.id, x.stand])).toEqual([["s1-ne-t15c-unge#art-weste", "fremd"]]);   // même clé au navigateur
-        expect(await fakten()).toEqual(["fremd.ne-t15c-unge"]);                                       // objet neuf au serveur
+        expect(await fakten()).toEqual(["ne-t15c-unge|fremd"]);                                       // même objet au serveur, état changé dans le fait
         expect(formS(await server(tiroirs(neu), "2026-12-04"))).toEqual(formB(browser(neu, "2026-12-04")));
       } finally { await db.exec("rollback"); }
-      expect(await fakten()).toEqual(["eigentum_ungemessen.ne-t15c-unge"]);
+      expect(await fakten()).toEqual(["ne-t15c-unge|eigentum_ungemessen"]);
     } finally { await schalter(SCHLUESSEL, null); await schalter("tagesbericht:netz", null); }
   });
 });
@@ -223,7 +227,10 @@ describe("T15-bis S80 ③b écart écrit", () => {
         await db.exec("delete from public.schichten; delete from public.plan_bloecke; delete from public.plan_wochen");
         expect((await q("select public.netz_plan_s80_fakten('2026-12-04') r"))[0].r).toEqual(vor);
       } finally { await db.exec("rollback"); }
-      expect(vor.every((f) => /^(josan|fremd|unbekannt|eigentum_ungemessen)\./.test(f.objekt))).toBe(true);
+      // 20261206100000 : l'état est dans le fait (`stand`), l'objet est l'id d'un signalement « nicht erhalten » — jamais un manque « engpass »
+      const ids = new Set(MAGAZIN.nichtErhalten.map((m) => m.id));
+      expect(vor.length).toBeGreaterThan(0);
+      expect(vor.every((f) => /^(josan|fremd|unbekannt|eigentum_ungemessen)$/.test(f.stand) && ids.has(f.objekt))).toBe(true);
       const src = (await q("select prosrc s from pg_proc where oid = 'public.netz_plan_s80_fakten(date)'::regprocedure"))[0].s;
       expect(src).not.toMatch(/plan_wochen|schichten|engpass/i);
     } finally { await schalter(SCHLUESSEL, null); await schalter("tagesbericht:netz", null); }

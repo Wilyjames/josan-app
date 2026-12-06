@@ -3662,6 +3662,9 @@
     "20261204202020": [
       "funktion:ln_mail_buero_signiert(p_dok_ids text[])",
       "koerper:ln_mail_buero_signiert(p_dok_ids text[])"
+    ],
+    "20261206100000": [
+      "koerper:netz_plan_s80_fakten(p_heute date)"
     ]
   },
   "jamais": {

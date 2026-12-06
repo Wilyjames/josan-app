@@ -5,7 +5,7 @@
 //      remplaçant lui soit VISIBLE (Plan senden) — rouge sur eab71a3d38 : la demande part sur une case invisible.
 //   AUS : l'étape 2 part comme hier. Monde inventé (aucun vrai nom).
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi, beforeAll, afterAll } from "vitest";   // M13 décision 139 : + vi, beforeAll, afterAll
 import { MEM, setDemo, sSet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
@@ -52,6 +52,15 @@ beforeEach(async () => {
   setVerlaufAkteur({ name: "Gerda Muster", drole: "master" });
 });
 afterEach(() => { _readFromFuerBank(null); setVerlaufAkteur(null); setSchreibRechteAktuell(null); setDemo(false); });
+
+// M13 (06.12) décision 139 : le banc a été écrit le 30.11 pour la semaine du 07.12 (DATUM 11.12) ; l'état de la case dépend de
+// l'horloge (vert jusqu'au 11.12, rouge à partir du 12.12 : C03 ②). L'horloge du banc est FIGÉE au 30.11 12:00 Berlin (Date simulée).
+const JETZT = "2026-11-30T11:00:00.000Z";   // M13 décision 139
+beforeAll(() => {   // M13 décision 139 : horloge figée + garde
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(JETZT), shouldAdvanceTime: true });
+  expect(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), "horloge du banc figée au 30.11 (Berlin)").toBe("2026-11-30");
+});
+afterAll(() => { vi.useRealTimers(); });   // M13 décision 139
 
 describe("C03 ① · la cloche du remplaçant ouvre sa Schicht", () => {
   it("AUS : l'étape 2 part comme hier, et la cloche porte { tab: plan, weekTag, block, tag }", async () => {

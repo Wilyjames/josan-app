@@ -29,8 +29,13 @@ const T15BIS = ["20261204202100_netz_signale_server_plan", "20261204202110_netz_
   "20261204202140_netz_signale_server_plan_s80"];
 const T6ABIS = ["20261204202210_netz_signal_regler_waechter_tage", "20261204202220_netz_material_rueckgabe_lage"];
 const NEU = [...T15BIS, ...T6ABIS];
+// M40-P8 (06.12, réponse M10 Q3) : posée APRÈS l'int7, elle redéfinit netz_plan_s80_fakten (202140). Elle fait partie de la chaîne
+// jouée ici : absente du monde SANS, inverse jouée EN PREMIER à rebours, rejouée EN DERNIER. Les 7 et leurs exigences ne changent pas.
+const APRES_I7 = ["20261206100000_netz_s80_objet_stable"];
+const CHAINE = [...NEU, ...APRES_I7];
 const CLE = Object.fromEntries([...T15BIS.map((m) => [m, "netz:signale_server_plan_1204"]),
   [T6ABIS[0], "zwilling:signal_regler_1204"], [T6ABIS[1], "netz:material_lage_1204"]]);
+CLE[APRES_I7[0]] = "netz:signale_server_plan_1204";   // M40-P8 (06.12) : l'inverse de 20261206100000 refuse sous la même clé
 const MIG = (m) => `supabase/migrations/${m}.sql`;
 const INV = (m) => `supabase/rollback/${m}_inverse.sql`;
 // 201910 : blob 11a631ab65 de l'int6 (= int5 finale) ; l'ancienne (a35f9cdcdb) ne doit pas revenir
@@ -52,7 +57,7 @@ const code = async (p) => { try { await p; return "ok"; } catch (e) { return e.c
 describe("M40-I7 · intégration 7 — la chaîne entière", () => {
   beforeAll(async () => {
     db = await weltAufbauen();
-    ohne = await weltAufbauen({ ohne: NEU.map((m) => `${m}.sql`) });
+    ohne = await weltAufbauen({ ohne: CHAINE.map((m) => `${m}.sql`) });
   }, 900_000);
   afterAll(async () => { await db?.close(); await ohne?.close(); });
 
@@ -92,7 +97,7 @@ describe("M40-I7 · intégration 7 — la chaîne entière", () => {
 
   it("③ chaque inverse refuse en 55000 sous sa clé AN, et ne change rien", async () => {
     const vor = await foto(db);
-    for (const m of [...NEU].reverse()) {
+    for (const m of [...CHAINE].reverse()) {   // M40-P8 (06.12) : + l'inverse de 20261206100000, sous la même clé
       await schalter(CLE[m], "an");
       expect(await code(db.exec(ohneSupabaseExtension(lies(INV(m)))))).toBe("55000");
       await schalter(CLE[m], null);
@@ -114,9 +119,9 @@ describe("M40-I7 · intégration 7 — la chaîne entière", () => {
 
   it("④ aller-retour : inverses à rebours = monde SANS les 7 ; migrations rejouées = la chaîne d'avant à l'octet", async () => {
     const vor = await foto(db);
-    for (const m of [...NEU].reverse()) await db.exec(ohneSupabaseExtension(lies(INV(m))));
+    for (const m of [...CHAINE].reverse()) await db.exec(ohneSupabaseExtension(lies(INV(m))));
     expect(await foto(db)).toEqual(await foto(ohne));
-    for (const m of NEU) await db.exec(ohneSupabaseExtension(lies(MIG(m))));
+    for (const m of CHAINE) await db.exec(ohneSupabaseExtension(lies(MIG(m))));
     expect(await foto(db)).toEqual(vor);
   }, 300_000);
 });

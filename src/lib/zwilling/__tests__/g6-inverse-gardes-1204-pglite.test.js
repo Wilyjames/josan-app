@@ -52,7 +52,10 @@ const PROD_ZWISCHEN = ["20261205100000",
   //  avant l'int6 ; 100940 redéfinit _mat_miete_soll, née dans l'int5 (200130) : son inverse se joue avant ceux de l'int5
   "20261205102200", "20261205100930", "20261205100940"];
 const INT6_NACH = ["20261205101300"];   // D78 : posée juste après 201960, dans la même fenêtre
-const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH, ...INT7];   // M40-I7B : l'int7 après l'int6
+// M40-P8 (06.12, réponse M10 Q3) : S80 objet stable, posée APRÈS l'int7 (elle redéfinit netz_plan_s80_fakten de 202140). Ajout de liste :
+// absente du monde SANS, inverse jouée avant celles de l'int7, rejouée après ; aucune assertion retirée, aucune borne relevée.
+const INT7_NACH = ["20261206100000"];
+const POSE_REEL = [...INT5, ...PROD_ZWISCHEN, ...INT6, ...INT6_NACH, ...INT7, ...INT7_NACH];   // M40-I7B : l'int7 après l'int6 ; M40-P8 : puis 20261206100000
 const TICKEN = "public.material_bestand_ticken(timestamptz)";
 const MD5_200140 = "941feaa8110d330275720c205f29c491";   // corps posé par 20261204200140 (D77 b)
 const R201960 = "20261204201960";   // K1-1 : dans l'ordre réel, son inverse refuse (corps = M12 après 101300⁻¹)
