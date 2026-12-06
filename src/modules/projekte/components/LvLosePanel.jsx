@@ -21,6 +21,7 @@ import { laufenderLosNachtragFrisch } from "../lvNachtragTuer.js";
 import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./TrackerLos.jsx"; import TrackerAlarm from "./TrackerAlarm.jsx"; import TrackerAntrag from "./TrackerAntrag.jsx"; import { trackerStand, trackerParam } from "../trackerDaten.js"; import { alarmZentrale } from "../alarmZentrale.js"; import { heuteIso } from "../../../lib/dates.js";   // T51 W2b (jour de Berlin)
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js"; import { lvSummeKopf } from "../trackerSchalter1204.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
+import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
 import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx";   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
 const LV_QK = ["projekte", "lv-rechnungen"];
@@ -102,7 +103,7 @@ export function RechnungsSchluesselFeld({ losId, schluessel = [], onLos }) {
   );
 }
 
-function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t = null, gesperrt = "" }) {
+function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t = null, gesperrt = "", projekt = null }) {
   // T51 F1 (audit ba-13) : sous AN, les chiffres sont ceux du Tracker (tracker.js via trackerDaten : au PAIEMENT, E2 ; % Rest, E14).
   // Même position = même Rest partout. AUS : losStand, à l'identique.
   const T = an && t ? t : null; const tPos = (nr) => (T ? T.positionen.find((x) => x.nr === clean(nr).replace(/\.+$/, "")) : null);
@@ -166,6 +167,7 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
         </ul>
       )}
       {darf && <RechnungsSchluesselFeld losId={s.id} schluessel={los.rechnungsSchluessel} onLos={onLos} />}
+      {darf && projekt && lnAbrufVorschlagAn() && <AbrufVorschlaege projekt={projekt} losId={s.id} positionen={los.positionen || []} onLos={onLos} />}
       {darf && <LnErfassen los={s} onSpeichern={(abruf) => onLos((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />}
       {darfNachtrag && losAlarm && (
         <button type="button" className="btn-ghost sm" data-testid="lv-nachtrag-beantragen" style={{ minHeight: 44 }} disabled={an && !!gesperrt}
@@ -255,7 +257,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
         {stand && (!an || reiter === "lose") && stand.lose.map((s) => (
           <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}
             onLos={losAendern(s.id)} onNachtrag={an ? (x) => antragOeffnen(x.id) : nachtrag} an={an}
-            t={tStand && !tStand.fehler ? tStand.lose.find((x) => x.losId === s.id) : null} gesperrt={nachtragGesperrt(s.id)} />
+            t={tStand && !tStand.fehler ? tStand.lose.find((x) => x.losId === s.id) : null} gesperrt={nachtragGesperrt(s.id)} projekt={projekt} />
         ))}{an && stand && reiter === "parameter" && <TrackerParameter projekt={projekt} nachtraege={(q.data && q.data.nachtraege) || []} darf={darf} onSpeichern={speichern} />}{an && stand && reiter === "lv" && <TrackerLv projekt={projekt} darf={darf} onSpeichern={speichern} />}{/* T51 W6 : AN seulement — Parameter et LV du Tracker */}
         {an && antragLos && tStand && !tStand.fehler && <TrackerAntrag key={antragLos} projekt={projekt} losId={antragLos} param={trackerParam(projekt)}
           lose={(projekt.lose || []).filter(Boolean).map((los) => ({ los, losT: (tStand.lose || []).find((x) => x.losId === los.id) })).filter((x) => x.losT)}
