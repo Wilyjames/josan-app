@@ -22,7 +22,7 @@ Schlüssel AUS (sofort). Geänderte Zeilen bleiben geändert (Verlauf des Projek
 ## Nachtrag 06.12 (M40-W2, Mission 4 von M3) : der Knopf im Bildschirm
 Der fehlende Knopf ist jetzt da, unter **demselben** Schlüssel (kein neuer Schlüssel ; laut Karte von M3 vom 06.12, 15:20Z, ist er in der Prod AN : **der Knopf ist also ab der Einspielung sichtbar**).
 - Ort : `TrackerLos.jsx`, Tabelle « Erfassung (Leistungsnachweise) » (Los-Ansicht im LV & Lose **und** im Nachtrag-Modell).
-- Nur mit Schreibrecht (`darf`, wie die übrigen Felder der Zeile) : neue Spalte « Aktion », je LN-Zeile ein Knopf « Korrigieren » (44 px).
+- Nur mit Schreibrecht (`darf`, wie die übrigen Felder der Zeile) : je LN-Zeile ein Knopf « Korrigieren » (44 px) in der Zelle LN-Nr. (keine neue Spalte : der Knopf ist ohne seitliches Scrollen sichtbar).
 - Der Knopf öffnet unter der Tabelle eine Karte : LN-Nr., LN-Datum, Rechnungs-Nr., Mengen je Position des LV (leer oder 0 = keine Menge) ;
   « Korrektur speichern », « Abbrechen », « Zeile entfernen » (mit Rückfrage « Ja, entfernen » / « Nein »).
 - Geschrieben wird über dieselbe Tür wie heute (`aendern` → Verlauf des Projekts, `projekt_geaendert`), mit den Patches von M10-C5.

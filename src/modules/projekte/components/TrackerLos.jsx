@@ -144,7 +144,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
         <table className="tbl trk-tbl" data-testid="trl-erfassung">
           <thead><tr>
             <th>{tt("LN-Nr.")}</th><th>{tt("Leistungszeitraum / Bemerkung")}</th><th>{tt("LN-Datum")}</th><th>{tt("Rechnungs-Nr.")}</th>
-            <th className="r">{tt("Rechnung brutto")}</th><th>{tt("Bezahlt am")}</th><th>{tt("Status")}</th><th className="r">{tt("LN-Wert brutto")}</th><th className="r">{tt("Abweichung RE – LN")}</th>{korrAn && <th>{tt("Aktion")}</th>}
+            <th className="r">{tt("Rechnung brutto")}</th><th>{tt("Bezahlt am")}</th><th>{tt("Status")}</th><th className="r">{tt("LN-Wert brutto")}</th><th className="r">{tt("Abweichung RE – LN")}</th>
           </tr></thead>
           <tbody>
             {t.ln.map((x) => {
@@ -152,7 +152,9 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
               const a = abrufe[x.index] || {};
               return (
                 <tr key={x.index} data-testid={`trl-ln-${x.index}`}>
-                  <td>{x.ln || "—"}</td>
+                  <td>{korrAn ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}><span>{x.ln || "—"}</span>
+                    <button type="button" className="btn-ghost sm" style={{ minHeight: 44, whiteSpace: "nowrap" }} data-testid={`trl-korrigieren-${x.index}`}
+                      aria-label={`${tt("LN-Zeile korrigieren")} ${x.ln || ""}`.trim()} aria-expanded={!!korr && korr.index === x.index} onClick={() => oeffnen(x.index)}>{tt("Korrigieren")}</button></div> : (x.ln || "—")}</td>
                   <td><LnFeld darf={darf} wert={a.bemerkung || ""} label={`${tt("Bemerkung")} ${x.ln}`} testid="trl-bemerkung" onWert={setze(x.index, "bemerkung")} /></td>
                   <td className="tnum">{x.datum ? tagDe(x.datum) : ""}</td><td>{x.rechnungNr}</td>
                   <td className="r tnum">{darf ? <LnFeld darf typ="text" wert={a.rechnungBrutto == null ? "" : String(a.rechnungBrutto).replace(".", ",")} label={`${tt("Rechnung brutto")} ${x.ln}`} testid="trl-brutto" onWert={setze(x.index, "rechnungBrutto")} /> : (x.rechnungBrutto ? euro(x.rechnungBrutto) : "")}</td>
@@ -162,8 +164,6 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
                     {x.bezahltZukunft && <div className="fns" data-testid="trl-zahlung-zukunft">{tt("Zahlung erst am")} {tagDe(x.bezahltAm)}</div>}</td>
                   <td className="r tnum">{x.wertBrutto == null ? "" : euro(x.wertBrutto)}</td>
                   <td className={`r tnum ${x.abweichungSignal ? "trk-rot" : ""}`} data-testid="trl-abweichung">{x.abweichung == null ? "" : euro(x.abweichung)}</td>
-                  {korrAn && <td><button type="button" className="btn-ghost sm" style={{ minHeight: 44, whiteSpace: "nowrap" }} data-testid={`trl-korrigieren-${x.index}`}
-                    aria-label={`${tt("LN-Zeile korrigieren")} ${x.ln || ""}`.trim()} aria-expanded={!!korr && korr.index === x.index} onClick={() => oeffnen(x.index)}>{tt("Korrigieren")}</button></td>}
                 </tr>
               );
             })}
@@ -177,7 +177,7 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
             <label className="f2" style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>{tt("LN-Nr.")}
               <input className="inp" data-testid="trl-korr-ln" value={korr.form.ln} style={{ minHeight: 44, maxWidth: 220 }} onChange={(e) => feld("ln", e.target.value)} /></label>
             <label className="f2" style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>{tt("LN-Datum")}
-              <DatumFeld className="inp" data-testid="trl-korr-datum" value={korr.form.datum} style={{ minHeight: 44, maxWidth: 170 }} onChange={(e) => feld("datum", e.target.value)} /></label>
+              <DatumFeld className="inp" data-testid="trl-korr-datum" value={korr.form.datum} style={{ minHeight: 44, width: "100%", minWidth: 210, maxWidth: 260 }} onChange={(e) => feld("datum", e.target.value)} /></label>
             <label className="f2" style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>{tt("Rechnungs-Nr.")}
               <input className="inp" data-testid="trl-korr-rechnung" value={korr.form.rechnungNr} style={{ minHeight: 44, maxWidth: 220 }} onChange={(e) => feld("rechnungNr", e.target.value)} /></label>
           </div>

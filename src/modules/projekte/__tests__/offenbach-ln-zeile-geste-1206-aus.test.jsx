@@ -3,7 +3,7 @@
 //  LN du Los (TrackerLos.jsx), sous la clé EXISTANTE projekte:ln_zeile_korrigieren_1204 (M10-C5, fiche
 //  docs/schalter/projekte-ln-zeile-korrigieren-1204.md ; AN en prod d'après la carte de M3 du 06.12 15:20Z : le geste est donc
 //  VISIBLE dès la pose). Ce banc : AUS = l'écran d'hier À L'OCTET (md5 du HTML rendu par la version d'avant, ad752bd529),
-//  avec et sans droit ; AN sans droit = hier aussi ; AN avec droit : une colonne « Aktion » et un bouton par ligne LN, cibles
+//  avec et sans droit ; AN sans droit = hier aussi ; AN avec droit : un bouton dans la cellule LN-Nr. de chaque ligne, cibles
 //  44 px, aucun nom. Les gestes eux-mêmes : offenbach-ln-zeile-geste-1206.test.jsx. DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -39,17 +39,17 @@ describe("C4-D6a · geste à l'écran — AUS = hier", () => {
     _readFromFuerBank({ ...PROD, [KEY]: "an" });
     expect(md5(rendre(false))).toBe(HIER.lesen);
   });
-  it("clé AN avec droit : une colonne « Aktion », un bouton « Korrigieren » par ligne LN (4), 44 px, rien d'autre ne bouge", () => {
+  it("clé AN avec droit : un bouton « Korrigieren » dans la cellule LN-Nr. de chaque ligne LN (4), 44 px, rien d'autre ne bouge", () => {
     _readFromFuerBank({ ...PROD, [KEY]: "an" });
     const html = rendre(true);
     expect(md5(html)).not.toBe(HIER.darf);
     const knoepfe = html.match(/data-testid="trl-korrigieren-\d+"/g) || [];
     expect(knoepfe).toEqual(["0", "1", "2", "3"].map((i) => `data-testid="trl-korrigieren-${i}"`));
     expect((html.match(/<button[^>]*trl-korrigieren[^>]*>/g) || []).every((b) => b.includes("min-height:44px"))).toBe(true);
-    expect(html).toContain(">Aktion</th>");
+    expect(html).not.toContain("Aktion");   // aucune colonne neuve : le bouton reste visible sans défiler la table (capture 1280 du 06.12)
     expect(html).not.toContain("trl-korrektur");   // le formulaire ne s'ouvre qu'au clic
-    // sans les ajouts AN (la colonne et ses cellules), le HTML est celui d'hier : rien d'autre n'a bougé
-    const ohne = html.replace(/<th>Aktion<\/th>/, "").replace(/<td><button[^>]*trl-korrigieren-\d+[^>]*>[^<]*<\/button><\/td>/g, "");
+    // sans l'ajout AN (l'enveloppe et le bouton de la cellule LN-Nr.), le HTML est celui d'hier : rien d'autre n'a bougé
+    const ohne = html.replace(/<div style="[^"]*"><span>([^<]*)<\/span><button[^>]*trl-korrigieren-\d+[^>]*>[^<]*<\/button><\/div>/g, "$1");
     expect(md5(ohne)).toBe(HIER.darf);
     expect(html).not.toMatch(/Person|Mitarbeiter/);   // aucun nom de personne (la fixture n'en porte pas ; le titre du Los est un chantier inventé)
   });
