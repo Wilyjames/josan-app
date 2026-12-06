@@ -103,3 +103,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 05:34Z M3 : S80 POSÉ 4673161e5a (mig 20261206100000 + front, cmp IDENTIQUE, aucune clé). Suite : lettres LN K/L/M (staging puis prod) → ln:mail_nummer_pflicht_1204 AN ; P8 texte drahtT15bis → RC → netz:signale_server_plan_1204 AN.
 - 05:38Z M3 : lettres LN F/K/L/M posées (staging+prod), ln:mail_nummer_pflicht_1204 AN, cmp IDENTIQUE. Reste : netz:signale_server_plan_1204 (P8 texte → RC → pose → AN).
 - 05:47Z M3 : inventaire clés (INVENTAIRE-CLES-1206.md) ; P8 = texte S108 + accroches S104 (edge netz-vorschlaege validée) ; W1 (session neuve) = raccordement D1 ln_abruf_vorschlag ; e2-stammdaten déjà vert en prod.
+- 06:0xZ M3 : M10 a fait le branchement D1 (f593f8841a, ordre propriétaire 05:14Z) → W1 arrêtée sur le code, réaffectée à la porte visuelle D1 ; oui de principe à M10 pour App.jsx points 1-4 (mission 21), oui final sur diff. Prod inchangée 4673161e5a, verrou LIBRE.

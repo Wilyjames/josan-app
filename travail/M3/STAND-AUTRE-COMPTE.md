@@ -132,3 +132,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Propriétaire 05:08Z : (1) lettres LN posées par M3 puis ln:mail_nummer_pflicht_1204 AN ; (2) S57/S90 autorisés → netz:signale_server_plan_1204 AN après correction texte drahtT15bis.js (P8) + revue.
 - Toute branche prête doit CONTENIR 4673161e5a.
 - 05:38Z : lettres LN F/K/L/M posées sur les 4 projets Büro de prod ; ln:mail_nummer_pflicht_1204 AN (cmp IDENTIQUE).
+- 06:00Z contrôle : prod 4673161e5a inchangée ; D1 branchement M10 f593f8841a → GO K1 attendu, porte visuelle W1 ; P8 S80-texte + accroches S104 en cours ; mission 21 M10 : oui de principe App.jsx 1-4.
