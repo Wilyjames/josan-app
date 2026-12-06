@@ -89,6 +89,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
         .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund").order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
+      melden(stand.karte);   // M10-L 06.12 (B2 T2) : les cartes abonnées (clé kraftstoff:lexoffice_status_frisch_1206 AN) ; AUS : personne n'est abonné
       return stand.karte;
     } catch { return stand ? stand.karte : new Map(); }
     finally { laufend = null; }
@@ -224,3 +225,57 @@ export async function lexofficeBearbeiten(belegId, teilId = null, { bezeichnung 
 
 /** Banc seulement : oublie le cache. */
 export function lexofficeCacheLeeren() { stand = null; laufend = null; }
+
+// ============================================================
+//  M10-L (06.12.2026) · mission 21 point 5 (audit des circuits B2, T2) — LE CACHE DE 60 s N'ÉTAIT JAMAIS INVALIDÉ.
+//  Clé CLIENT kraftstoff:lexoffice_status_frisch_1206 (AUS = rien de ce qui suit n'est appelé : le cache d'hier, lu au
+//  montage, une lecture par minute au plus). AN :
+//   · un Beleg qui CHANGE (Prüfung, Teilannahme, réouverture, refus, ersetzen — ici ou chez un autre poste : la carte
+//     reçoit le Beleg du KV) rend le cache périmé : une relecture, partagée par toutes les cartes abonnées. La ligne de
+//     suivi naît au serveur dans la transaction de l'écriture du KV (trg_95 → trg_96) : elle est là quand le Beleg
+//     revient changé. « Wartet auf Freigabe » paraît donc après la Prüfung ;
+//   · après Freigabe / reprise / correction : relecture (Betrag et Bezeichnung saisis → « Betrag weicht ab ») ;
+//   · tant qu'une unité est EN ROUTE (wartet hors Testlauf, ou tenue par le worker) : relecture au plus une fois par
+//     minute, tant que la carte est montée → « wird gesendet » devient « an Lexoffice gesendet » sans remontage.
+//  Fiche : docs/schalter/kraftstoff-lexoffice-status-frisch-1206.md
+// ============================================================
+export const LEXOFFICE_FRISCH_SCHALTER = "kraftstoff:lexoffice_status_frisch_1206";
+export const LEXOFFICE_FRISCH_MS = FRISCH_MS;
+export function lexofficeFrischAn() { try { return schalterAn(LEXOFFICE_FRISCH_SCHALTER) === true; } catch { return false; } }
+
+const abonnenten = new Set();
+function melden(karte) { for (const fn of [...abonnenten]) { try { fn(karte); } catch { /* une carte démontée ne gêne pas les autres */ } } }
+/** S'abonner aux relectures ; rend la fonction de désabonnement. */
+export function lexofficeAbonnieren(fn) {
+  if (typeof fn !== "function") return () => {};
+  abonnenten.add(fn);
+  return () => { abonnenten.delete(fn); };
+}
+
+/** Le cache est périmé : une relecture (après celle en cours, qui peut précéder l'écriture), les abonnés la reçoivent. */
+export function lexofficeVeraltet() {
+  const neu = () => { if (stand) stand = { ...stand, am: -Infinity }; return lexofficeZeilenLaden(); };
+  return laufend ? laufend.then(neu, neu) : neu();
+}
+
+/** Ce qui, dans un Beleg, peut changer sa ligne de suivi au serveur — le Beleg entier, tel que le KV le rend. */
+export function lexofficeSignatur(beleg) {
+  if (!beleg || typeof beleg !== "object") return "";
+  try { return JSON.stringify(beleg); } catch { return ""; }
+}
+const gesehen = new Map();   // belegId → la dernière signature vue par une carte (survit au remontage : Prüfung = autre phase)
+/** Vrai si le Beleg a changé depuis la dernière fois qu'une carte l'a vu (la première vue : faux) ; retient la signature. */
+export function lexofficeGesehen(belegId, signatur) {
+  if (belegId == null) return false;
+  const vorher = gesehen.get(belegId);
+  gesehen.set(belegId, signatur);
+  return vorher !== undefined && vorher !== signatur;
+}
+
+/** Une unité est en route vers Lexoffice : la carte relit tant qu'elle est montée. */
+export function lexofficeUnterwegs(zeilen, jetzt = Date.now()) {
+  return (zeilen || []).some((z) => !!z && ((z.status === "wartet" && !z.trocken_am) || imBail(z, jetzt)));
+}
+
+/** Banc seulement : oublie abonnés et signatures. */
+export function lexofficeFrischLeeren() { abonnenten.clear(); gesehen.clear(); }
