@@ -116,3 +116,8 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 11:00Z (contrôle horaire) : prod baa00c0dff, verrou LIBRE. Jumeau toujours en pause (v4, 03.12) — attend le clic « ▶ Automatik fortsetzen » de la propriétaire. En cours : W2 rendu D1, P8 libellés anciens.
 - 12:0xZ : jumeau repris au niveau 3 (clic propriétaire 11:54Z) ; paie, argent et Kunde au niveau 1 (décision confirmée).
 - 13:00Z (contrôle horaire) : prod baa00c0dff, jumeau v5 testmodus false (niveau 3). Verrou LIBRE. RC relit P8 alt (e688fe7096) puis W2 D1 (1665c5330f). netz:kunde_stufe3_1204 : question de la propriétaire, attend son « oui ».
+
+## 13:59Z — contrôle horaire M3
+- Prod front baa00c0dff, verrou LIBRE. Jumeau v5, testmodus false (lecture read only).
+- Attendus : RC verdicts (A) P8 e688fe7096 et (B) W2 D1 1665c5330f vers 14:30Z (RC-etat 13:15Z, aucun bloquant connu).
+- netz:kunde_stufe3_1204 : propriétaire OUI ; factures/Storno/décomptes et Abläufe de paie restent niveau 1 (confirmé par elle 13:2xZ). W2 mission 3 en cours (m40w2/kunde-stufe3-1206), puis RC, pose %15, cle-an + cmp, liste.
