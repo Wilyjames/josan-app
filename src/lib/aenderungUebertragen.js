@@ -200,7 +200,7 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
   const bericht = { infos: 0, personen: [], material: 0, geloescht: 0, entfernt: [] };
   // Les lignes de matériel ajoutées s'empilent à la fin : les index de la
   // source restent ceux que la feuille a lus.
-  const neueMat = [];
+  const neueMat = []; const matAmAnfang = b.mat || [];   // M10-P (06.12, mission 21 pt 2) : les postes "material:<mi>" désignent les lignes de CE Kasten à l entrée (fin du fichier)
 
   for (const p of new Set(posten)) {
     const [art, k] = String(p).split(":");
@@ -268,7 +268,7 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
       b.mat = (b.mat || []).filter((m) => !(m && tagVon(m) === Number(nach) && matSchluessel(m) === schl));
       if (b.mat.length !== vorher) bericht.geloescht++;
     } else if (art === "material") {
-      const quelle = (b.mat || [])[Number(k)];
+      const quelle = (uebMaterialIndexAn() ? matAmAnfang : (b.mat || []))[Number(k)];   // M10-P (06.12) : AN, un « materialweg » coché AVANT ne décale plus l index de la source
       if (!quelle || tagVon(quelle) !== Number(von) || !clean(quelle.name)) continue;
       const schl = matSchluessel(quelle);
       const ziel = (b.mat || []).find((m) => m && tagVon(m) === Number(nach) && matSchluessel(m) === schl)
@@ -321,4 +321,65 @@ const effName = (x) => String(clean(x && x.abgerechnet) || clean(x && x.gemeldet
 function ersetztJemanden(q, z) {
   const alt = effName(z);
   return !!alt && alt !== effName(q) && uebertragenErsetztAn();
+}
+
+// ============================================================
+//  06.12.2026 · M10-P (mission 21, point 2 ; défaut transmis par B1, audit des
+//  circuits du 04.12, GRAND-CHANTIER/B/plan-dispo.md ligne 14) —
+//  « ⇄ ÜBERTRAGEN » : UN « materialweg » COCHÉ DÉCALAIT LES INDEX « material:<mi> ».
+//  Un poste "material:<mi>" désigne la ligne `mi` de `block.mat`. Le filtre de
+//  "materialweg:<nom>" retire des lignes de `b.mat` : toute ligne de la source
+//  placée APRÈS change d'index.
+//   ① DANS UN APPEL (corrigé ici) : coché d'abord, « materialweg » passait avant
+//     "material:<mi>" (la feuille garde l'ordre des coches) ; la ligne cherchée
+//     n'était plus à son index : rien n'était copié, sans refus, même vers UN jour.
+//     AN : l'index se lit sur le Kasten tel qu'il est ENTRÉ dans l'appel.
+//   ② ENTRE DEUX JOURS (l'appelant, App.jsx uebAusfuehren : trois boucles
+//     `for (const d of ziele) aenderungUebertragen(k, von, d, { posten })`) : après
+//     le 1er jour, `k.mat` a perdu la ligne retirée et gagné la copie ; au 2e jour
+//     "material:1" désignait la copie du 1er jour (tag ≠ source) : le 2e jour ne
+//     recevait rien, sans refus. `uebPostenFuer(original, aktuell, von, posten)`
+//     réécrit les postes sur le Kasten courant (même nom, même rang parmi les
+//     lignes de la source) ; l'appelant doit l'appeler à chaque tour — diff
+//     d'App.jsx proposé à M3 (App.jsx intouchable sans son accord).
+//  INTERRUPTEUR : `read_from["planung:uebertragen_material_index_1206"] = "an"`.
+//  AUS (défaut, carte illisible comprise) : l'index lu sur le Kasten courant,
+//  `uebPostenFuer` rend `posten` lui-même = l'app d'hier.
+//  Fiche : docs/schalter/planung-uebertragen-material-index-1206.md
+//  Banc : src/lib/__tests__/m10p-uebertragen-material-index-1206.test.js
+// ============================================================
+export const UEB_MATERIAL_INDEX_SCHALTER = "planung:uebertragen_material_index_1206";
+export function uebMaterialIndexAn() { try { return schalterAnKarte(UEB_MATERIAL_INDEX_SCHALTER) === true; } catch { return false; } }
+const quellRang = (mat, mi, von) => {
+  const q = mat[mi];
+  if (!q || tagVon(q) !== Number(von) || !clean(q.name)) return null;
+  const schl = matSchluessel(q);
+  let rang = 0;
+  for (let i = 0; i < mi; i++) if (mat[i] && tagVon(mat[i]) === Number(von) && clean(mat[i].name) && matSchluessel(mat[i]) === schl) rang++;
+  return { schl, rang };
+};
+/**
+ * Les postes de la feuille, réécrits sur le Kasten `aktuell` (après un ou plusieurs
+ * jours déjà transférés) : "material:<mi>" lu sur `original` (le Kasten à l'ouverture
+ * du geste) devient l'index de la même ligne de la source dans `aktuell`. Les autres
+ * postes ne changent pas. AUS : `posten` lui-même.
+ */
+export function uebPostenFuer(original, aktuell, von, posten) {
+  if (!Array.isArray(posten) || !uebMaterialIndexAn()) return posten;
+  const alt = (original && original.mat) || [];
+  const neu = (aktuell && aktuell.mat) || [];
+  return posten.map((p) => {
+    const [art, k] = String(p).split(":");
+    if (art !== "material") return p;
+    const r = quellRang(alt, Number(k), von);
+    if (!r) return p;
+    let rang = 0;
+    for (let i = 0; i < neu.length; i++) {
+      const m = neu[i];
+      if (!m || tagVon(m) !== Number(von) || !clean(m.name) || matSchluessel(m) !== r.schl) continue;
+      if (rang === r.rang) return "material:" + i;
+      rang++;
+    }
+    return p;
+  });
 }
