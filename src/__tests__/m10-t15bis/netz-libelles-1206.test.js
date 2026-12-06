@@ -5,6 +5,8 @@
 //      les sources des liens = les md5 pris sur la base ec0ec82ce7 AVANT ce lot (à l'octet) ;
 //   ① « Planänderung » : la source du fait plan:fahrt_nach_planaenderung s'écrit avec son umlaut ;
 //   ② titre lisible : la source des 5 liens est un libellé allemand, jamais l'id brut du fait (« plan:… », « _ ») ;
+//   ③ Anlass juste par lien : la nature de l'OBJET du fait (Schicht, Fahrzeugbedarf, Unterkunft, Fahrgemeinschaft,
+//      Materialmeldung), plus « Baustelle » pour les cinq ; plan:baustelle_abgeschlossen garde « Baustelle » ;
 //  DONNÉES INVENTÉES (ids d'app). Aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { createHash } from "node:crypto";
@@ -67,5 +69,15 @@ describe("② titre lisible : jamais l'id brut du fait (S104–S108)", () => {
     const e = verbindungenSicht([], { modelle: M5 }).eintraege.filter((x) => D[x.id]);
     expect(e.map((x) => x.id)).toEqual(Object.keys(QUELLE));
     for (const x of e) expect(x.titel, x.id).not.toMatch(/plan:|_/);
+  });
+});
+
+const ANLASS = { S104: "Schicht", S105: "Fahrzeugbedarf", S106: "Unterkunft", S107: "Fahrgemeinschaft", S108: "Materialmeldung" };
+describe("③ Anlass juste par lien (S104–S108)", () => {
+  for (const id of Object.keys(ANLASS)) it(id, () => { expect(anText(id).anlass).toBe(ANLASS[id]); });
+  it("plan:baustelle_abgeschlossen (D2 d'hier) garde « Baustelle »", () => {
+    _readFromFuerBank({});
+    expect(vorschlagText({ tun: "starten", ablauf_id: "x", nr: null, anlass: "plan:baustelle_abgeschlossen:b-1", quelle: "ereignis:plan:baustelle_abgeschlossen",
+      draht_id: null, stufe: 1, objekt: "b-1" }).anlass).toBe("Baustelle");
   });
 });

@@ -196,7 +196,11 @@ export const GLOCKE_TEXT = Object.freeze(Object.fromEntries([
 ]));
 /** La nature de l'objet d'un fait D2, par groupe (« <groupe>:<fait> »). */
 const EREIGNIS_OBJEKT = Object.freeze({ fuhrpark: "Fahrzeug", rechnung: "Rechnung", verwaltung: "Austritt", projektierung: "Projektierung", plan: "Baustelle", antrag: "Antrag", material: "Material" });   // M10 (04.12) : + material
-const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll", "material:miete_ende": "Mietmaterial", "material:bestand_niedrig": "Artikel" });   // M10 (04.12) : + les deux faits material
+const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll", "material:miete_ende": "Mietmaterial", "material:bestand_niedrig": "Artikel",
+  // M40-P8 (06.12) netz-libelles ③ : les faits T15-bis (sous netz:signale_server_plan_1204 seulement), la nature de leur OBJET — hier : « Baustelle »
+  // pour les cinq (le groupe). Écrit par groupe, sans chaîne « plan:… » (relevé scripts/echtzeit-karte.mjs, voir EREIGNIS_TEXT).
+  ...Object.fromEntries(Object.entries({ schicht_problem: "Schicht", fahrzeug_bedarf: "Fahrzeugbedarf", unterkunft_fehlt: "Unterkunft",
+    fahrt_nach_planaenderung: "Fahrgemeinschaft", material_nicht_bereit: "Materialmeldung" }).map(([fall, text]) => [["plan", fall].join(":"), text])) });   // M10 (04.12) : + les deux faits material
 const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 /** Une période du calendrier (netzLauf.js `kalenderFaellig` : « 2026-W49 », « 2026-12 », « 2026-Q4 », « 2026-H2 », « 2026 ») en mots. */
 export function kalenderZeitraum(objekt) {
