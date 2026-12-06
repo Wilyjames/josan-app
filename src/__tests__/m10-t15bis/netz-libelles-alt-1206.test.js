@@ -1,0 +1,54 @@
+// ============================================================
+//  M40-P8 · 06.12.2026 — LIBELLÉS DES LIENS PLUS ANCIENS (lot « alt », demandé par M3 09:45Z, après la porte visuelle de
+//  netz-libelles-1206). La SOURCE d'un lien, dans la vue « Verbindungen (Stufe) » et dans la Quelle d'une proposition, est
+//  un libellé allemand déjà écrit ailleurs dans l'app, jamais l'id technique. La CIBLE ne change pas : le nom du modèle
+//  (table des Abläufe) s'il est là, sinon l'id — règle existante (netz-verbindungen-sicht).
+//  Aucune clé ne porte ces liens : le rendu change, mais SEULEMENT le texte (⓪). Un défaut par commit, rouge avant / vert après.
+//   ⓪ structure inchangée : la vue Verbindungen (titres masqués) et les 170 propositions (Quelle masquée) = md5 de la base
+//      d5f6d44218 ; ids, ordre, groupes, « neu », Stand, Anlass, wenn identiques ;
+//   ① Meldung : la source « glocke:<typ> » dit le texte de GLOCKE_TEXT (celui que la proposition montre déjà) ;
+//  DONNÉES INVENTÉES. Aucun nom de personne, aucune donnée de paie.
+// ============================================================
+import { createHash } from "node:crypto";
+import { describe, it, expect, afterEach } from "vitest";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
+import * as DV from "../../lib/zwilling/drahtVorschlaege.js";
+import { verbindungenSicht, verbindungTitel } from "../../modules/tagesbericht/netzVerbindungen.js";
+import { vorschlagText, drahtQuelleText, GLOCKE_TEXT } from "../../modules/tagesbericht/netzVorschlaege.js";
+
+const md5 = (x) => createHash("md5").update(JSON.stringify(x)).digest("hex");
+const maske = (x, k) => JSON.parse(JSON.stringify(x), (key, v) => (k.includes(key) ? "·" : v));
+const katalog = () => DV.drahtKatalog(true, Object.fromEntries(Object.values(DV.DRAHT_T45_SCHALTER).map((k) => [k, true])));
+const zeile = (d) => ({ tun: "starten", ablauf_id: String(d.nach).split("#")[0], nr: null, anlass: "x:o-1", quelle: d.von, draht_id: d.id, stufe: 1, objekt: "o-1" });
+const sorte = (d) => d.von.split(":")[0];
+const typ = (d) => d.von.slice(d.von.indexOf(":") + 1);
+afterEach(() => { _readFromFuerBank(null); });
+
+describe("⓪ structure inchangée : seul le texte change (md5 de la base d5f6d44218, titres / Quelle masqués)", () => {
+  it("vue Verbindungen et 170 propositions", () => {
+    _readFromFuerBank({});
+    const kat = katalog();
+    expect(kat).toHaveLength(170);
+    expect(md5(maske(verbindungenSicht([]), ["titel"]))).toBe("8093a8c43ae97cdaa8f38491654609ec");
+    expect(md5(maske(kat.map((d) => vorschlagText(zeile(d))), ["quelle"]))).toBe("8295bcc33f33e9bb7da66ee5454e12fd");
+  });
+});
+
+describe("① Meldung : la source dit le texte de GLOCKE_TEXT", () => {
+  it("les liens « glocke:* » du catalogue (vue et proposition disent la même chose)", () => {
+    _readFromFuerBank({});
+    const g = katalog().filter((d) => sorte(d) === "glocke");
+    expect(g.length).toBeGreaterThan(60);
+    for (const d of g) {
+      const soll = `Meldung · ${GLOCKE_TEXT[typ(d)].ereignis}`;
+      expect(drahtQuelleText(d.von), d.id).toBe(soll);
+      expect(vorschlagText(zeile(d)).quelle, d.id).toBe(soll);
+      expect(verbindungTitel(d).startsWith(`${soll} → `), d.id).toBe(true);
+    }
+    expect(drahtQuelleText("glocke:ln_akzeptiert")).toBe("Meldung · Leistungsnachweis akzeptiert");
+    expect(drahtQuelleText("glocke:unterkunft_problem")).toBe("Meldung · Unterkunft: Problem gemeldet");
+  });
+  it("une Meldung inconnue garde son repli d'hier (le type, « _ » en espace)", () => {
+    expect(drahtQuelleText("glocke:gibt_es_nicht")).toBe("Meldung · gibt es nicht");
+  });
+});

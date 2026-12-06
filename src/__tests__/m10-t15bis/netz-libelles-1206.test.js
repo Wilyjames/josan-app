@@ -1,8 +1,8 @@
 // ============================================================
 //  M40-P8 · 06.12.2026 — LIBELLÉS DES LIENS S104–S108 pour la Leitung (porte visuelle D9 des accroches T15-bis :
 //  3 défauts relevés, lot à part demandé par M3 07:49Z). Un défaut par commit, banc rouge avant / vert après.
-//   ⓪ clé AUS : la vue Verbindungen, les textes des 170 propositions d'hier (un par lien du catalogue complet AUS) et
-//      les sources des liens = les md5 pris sur la base ec0ec82ce7 AVANT ce lot (à l'octet) ;
+//   ⓪ clé AUS : la vue Verbindungen et les textes des 170 propositions d'hier = les md5 pris sur la base (titres / Quelle masqués
+//      depuis le lot netz-libelles-alt, qui change le texte des sources plus anciennes ; avant : à l'octet, texte compris) ;
 //   ① « Planänderung » : la source du fait plan:fahrt_nach_planaenderung s'écrit avec son umlaut ;
 //   ② titre lisible : la source des 5 liens est un libellé allemand, jamais l'id brut du fait (« plan:… », « _ ») ;
 //   ③ Anlass juste par lien : la nature de l'OBJET du fait (Schicht, Fahrzeugbedarf, Unterkunft, Fahrgemeinschaft,
@@ -27,15 +27,18 @@ const zeile = (d, objekt) => ({ tun: "starten", ablauf_id: d.nach, nr: null, anl
 const anText = (id) => { _readFromFuerBank({ [T15BIS_SCHALTER]: "an" }); return vorschlagText(zeile(D[id], OBJEKT[id])); };
 afterEach(() => { _readFromFuerBank(null); });
 
-describe("⓪ clé AUS : le rendu d'hier à l'octet (md5 pris sur la base ec0ec82ce7, avant ce lot)", () => {
-  it("vue Verbindungen, textes des propositions, sources des liens", () => {
+describe("⓪ clé AUS : la structure du rendu d'hier (md5 de la base, titres / Quelle masqués)", () => {
+  // M40-P8 (06.12) : jusqu'au lot netz-libelles-alt, ce ⓪ exigeait aussi le TEXTE à l'octet (md5 81a3c46e… / 23f8951c… / daf55494…).
+  // Le lot alt change, comme demandé par M3 (09:45Z, « rendu ne changeant que le texte »), la source des liens plus anciens ;
+  // ⓪ garde l'exigence sur tout le reste (ids, ordre, groupes, « neu », Stand, Anlass, wenn), mêmes md5 que netz-libelles-alt ⓪.
+  it("vue Verbindungen et textes des propositions, hors titres et Quelle", () => {
     _readFromFuerBank({});
     const kat = DV.drahtKatalog(true, Object.fromEntries(Object.values(DV.DRAHT_T45_SCHALTER).map((k) => [k, true])));
     expect(kat).toHaveLength(170);
+    const maske = (x, k) => JSON.parse(JSON.stringify(x), (key, v) => (k.includes(key) ? "·" : v));
     const texte = kat.map((d) => vorschlagText({ tun: "starten", ablauf_id: String(d.nach).split("#")[0], nr: null, anlass: "x:o-1", quelle: d.von, draht_id: d.id, stufe: 1, objekt: "o-1" }));
-    expect(md5(verbindungenSicht([]))).toBe("81a3c46e7653cf428bde67d2648aeb76");
-    expect(md5(texte)).toBe("23f8951c1df7f4ea69fde692e7e48ad5");
-    expect(md5(kat.map((d) => drahtQuelleText(d.von)))).toBe("daf55494420644e6691b255c30a3808b");
+    expect(md5(maske(verbindungenSicht([]), ["titel"]))).toBe("8093a8c43ae97cdaa8f38491654609ec");
+    expect(md5(maske(texte, ["quelle"]))).toBe("8295bcc33f33e9bb7da66ee5454e12fd");
   });
 });
 

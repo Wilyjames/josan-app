@@ -407,6 +407,8 @@ export function drahtQuelleText(von) {
   const q = txt(von); const i = q.indexOf(":");
   const sorte = i < 0 ? q : q.slice(0, i); const typ = i < 0 ? "" : q.slice(i + 1);
   if (sorte === "kalender") return `${QUELLE_TEXT.kalender} · ${KALENDER_TEXT[typ] || typ}`;
+  // M40-P8 (06.12) netz-libelles-alt ① : une Meldung dit le texte de GLOCKE_TEXT, celui que la proposition montre déjà (hier : le type brut)
+  if (sorte === "glocke" && GLOCKE_TEXT[typ]) return `${QUELLE_TEXT.glocke} · ${GLOCKE_TEXT[typ].ereignis}`;
   return `${QUELLE_TEXT[sorte] || sorte} · ${EREIGNIS_TEXT[typ] || typ.replace(/_/g, " ")}`;
 }
 

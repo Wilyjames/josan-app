@@ -98,12 +98,14 @@ describe("② fusion", () => {
   });
 
   it("le titre : la source et la cible en mots, le nom du modèle s'il est là", () => {
-    expect(verbindungTitel(draht("S41"))).toBe("Meldung · ln akzeptiert → startet einsatz zur rechnung");
+    // M40-P8 (06.12) netz-libelles-alt ① : la source d'une Meldung dit le texte de GLOCKE_TEXT (hier : « Meldung · ln akzeptiert ») ;
+    // la cible ne change pas (nom du modèle s'il est là, sinon l'id)
+    expect(verbindungTitel(draht("S41"))).toBe("Meldung · Leistungsnachweis akzeptiert → startet einsatz zur rechnung");
     expect(verbindungTitel(draht("S41"), { modelle: [{ id: "einsatz_zur_rechnung", name: "Einsatz zur Rechnung" }] }))
-      .toBe("Meldung · ln akzeptiert → startet Einsatz zur Rechnung");
+      .toBe("Meldung · Leistungsnachweis akzeptiert → startet Einsatz zur Rechnung");
     expect(verbindungTitel(draht("U01"))).toBe("Schritt 2 von neue baustelle → startet sicherungsplan");
     expect(verbindungTitel(draht("F19"))).toBe("Ende von monatsabschluss lohn → startet ust bwa");
-    expect(verbindungTitel(draht("R01"))).toBe("Meldung · ln angefordert → meldet Schritt 1 von ln anforderung");
+    expect(verbindungTitel(draht("R01"))).toBe("Meldung · Leistungsnachweis angefordert → meldet Schritt 1 von ln anforderung");   // M40-P8 netz-libelles-alt ① (hier : « ln angefordert »)
     expect(verbindungTitel(draht("B08"))).toBe("Ereignis · Rechnung bezahlt → beendet rechnung verfolgung");
     expect(verbindungTitel(draht("S46"))).toBe("Kalender · Monat → startet projekt controlling");
     expect(eintrag("S43").wenn).not.toMatch(/Schalter|M3|D2/);
