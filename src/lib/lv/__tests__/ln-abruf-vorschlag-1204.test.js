@@ -317,6 +317,9 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
       .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/projekte/components/AbrufVorschlaege.jsx").sort();
     expect(nutzer).toEqual(["src/modules/projekte/components/LvLosePanel.jsx", "src/modules/projekte/components/NachtragModellPanel.jsx"]);
     for (const f of nutzer) {
+      // remarque K1 (06.12) : les deux écrans n'importent du module QUE la clé (le calcul reste dans AbrufVorschlaege)
+      const importe = [...readFileSync(f, "utf8").matchAll(/import\s*\{([^}]*)\}\s*from\s*"[^"]*lnAbrufTabelle\.js"/g)].map((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
+      expect(importe, f).toEqual([["lnAbrufVorschlagAn"]]);
       const zeilen = readFileSync(f, "utf8").split("\n").filter((z) => z.includes("<AbrufVorschlaege"));
       expect(zeilen.length, f).toBe(1);
       for (const z of zeilen) expect(z, f).toMatch(/lnAbrufVorschlagAn\(\)\s*&&\s*<AbrufVorschlaege/);
