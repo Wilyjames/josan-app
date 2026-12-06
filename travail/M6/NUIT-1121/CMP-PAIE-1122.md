@@ -1604,3 +1604,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Complément au TRAIN26a, 05.12, après le « oui » de la propriétaire (22:25Z). Edge netz-vorschlaege redéployée avec --yes depuis f7dcc0fc8d : staging 22:26:23–22:26:37Z (v12), prod 22:26:47–22:26:51Z (v12). verify_jwt true inchangé ; err24 0.
 - Clé fuhrpark:fuehrerschein_d2_1204 AN : staging 22:28:01Z, prod 22:28:02Z. cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE.
 - Carte prod 1395, 6a96d169f704. err24 0.
+
+## TRAIN25b — 05/06.12 (M3) — m3/train25b-1205 9d27783c78 : front seul
+- Contenu : M12 lot 5 emoji 329bfd98bb (GO NZ), K2 mein-zwilling 7427b9038c (GO K2), hotfix premium R17 e44a62188e + correctif 51841ad9e0 (GO M11 après balayage 1231 fichiers UTC+Berlin), fusion int6 f7dcc0fc8d, lauf4 régénéré. Aucune migration.
+- Staging : cmp AVANT IDENTIQUE 988ef55748b3807d45e0c23e0e834bbb ; deploy 23:51:21–23:52:04Z ; cmp après IDENTIQUE ; smoke 0 pageerror 0 overflow ; err24 0.
+- Prod : cmp AVANT IDENTIQUE f967c8e801d148708ddd17603f71d7be ; deploy 23:55:23–23:56:06Z ; carte inchangée 1395 ; cmp 9686091ea6→ et f7dcc0fc8d→9d27783c78 IDENTIQUE ; err24 0.
+- Captures relues par M3 : premium (19:29Z) et lot 5 emoji (loupe emoji → icône au trait, mise en page inchangée).
+- Clés AN 00:00:53Z staging / 00:00:54Z prod : ui:emoji_gemeinsam_1205, zwilling:mein_zwilling_ma_1205, ui:mein_zwilling_premium_1205. cmp après : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Carte 1398 ef6552a083f9. Smoke propre, err24 0.
+- À savoir (hérité de la prod, pas du train) : bombes de date rouges depuis minuit Berlin dans hotfix-zwilling-name-aus-1205, m12 fuhrpark-ziele-ikonen et lot3-fuhrpark (bancs, pas de code de prod en cause).

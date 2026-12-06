@@ -101,3 +101,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - C : GO RC sur 78df0b5901 ; P8 fusionne f7dcc0fc8d.
 - int7 c0583f3a38 : **GO K1** (7 migrations, une seule fonction redéfinie). Ordre retenu : train25b, puis int7 (fusion du train25b par M3, relecture de la fusion), puis C, puis D1.
 - Edge ln-mail (C) : confirmation de la propriétaire demandée.
+
+## 2026-12-06T00:04:24Z — train25b POSÉ
+- Prod 9d27783c78 (front seul). Clés AN : ui:emoji_gemeinsam_1205, zwilling:mein_zwilling_ma_1205, ui:mein_zwilling_premium_1205. Carte 1398 ef6552a083f9. cmp IDENTIQUE. Verrou LIBRE.
+- Suivant : train27 = int7 c0583f3a38 + train25b (m3/train27-1205 @9deda9507b, GO M13 fusion, GO K1 int7), 7 migrations puis front, puis C (p8/c-sur-train27-1205), puis D1.
+- Toute branche prête doit désormais CONTENIR 9d27783c78.

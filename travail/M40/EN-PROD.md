@@ -24,3 +24,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 05.12 16:41Z | train24 | m3/train24-1205 @4673c252db | Mein digitaler Zwilling (112300) + M9 Netz (audit, hotfix So entscheidet) + fichiers Admin | clés zwilling:mein_zwilling_1205, netz:audit_bild_1205 AN 16:46Z | cmp IDENTIQUE, err24 0 |
 | 05.12 20:07Z | train25 | 9a974c34a3 | e2 + berichte-leer + B + M12 lot 4 ; 5 clés AN ; carte 1382 6527acb99b17 ; cmp IDENTIQUE |
 | 05.12 21:02Z | train26a (int6) | f7dcc0fc8d | 17 migrations ; 12 clés AN dont schritt_steuerung ; fuehrerschein_d2 attend l'edge ; carte 1394 fcea26bebd15 ; cmp IDENTIQUE |
+| 06.12 00:01Z | train25b | 9d27783c78 | lot5 emoji + K2 Mein Zwilling MA + hotfix premium ; 3 clés AN ; carte 1398 ef6552a083f9 ; cmp IDENTIQUE |
