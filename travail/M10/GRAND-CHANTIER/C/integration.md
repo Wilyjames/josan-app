@@ -509,3 +509,63 @@ RC a rendu NON sur b018cd7460 pour un seul constat, R-1 (inbox/M3/20261205T23144
 
 ### Clés à allumer après la pose
 Inchangées : les 15 clés de C, toutes AUS. Je n'allume rien.
+
+## C sur train27 (int7 + train25b) — M40-P8, 05.12 ~23:22Z – 06.12 00:24Z — branche `p8/c-sur-train27-1205`, tête **c760c9b893**
+Demande de M3 (23:21Z), dans l'ordre de pose de la nuit : train25b → train27 (int7 + train25b) → C → D1. Branche neuve `p8/c-sur-train27-1205` = b715f41bc6 (R-1 corrigé) + fusion de `m3/train27-1205` @**9deda9507b**. `p8/c-sur-train25-1205` n'est pas touchée. Merges seulement, aucun rebase.
+
+### 1. Commits
+| commit | objet |
+|---|---|
+| 61b71a091c | fusion de 9deda9507b (D67), qui contient train25b 9d27783c78 et l'int6 f7dcc0fc8d ; 6 conflits, tous des registres |
+| 9a9931c59c | lauf4 réglé par ses générateurs (D61) : `TZ=Europe/Berlin node scripts/v10/lauf4/{liens.mjs, liens.mjs --plan, leser-anker-poser.mjs, kontrollen.mjs}` |
+| **c760c9b893** | **banc de l'int7, cas ① seul** (décision (a) de M3, 23:41Z), **à relire par RC** (§4) |
+
+### 2. Registres
+- ETAT-CIBLE.md : union D59 par clé, texte de train27 tel quel (+ `netz:material_lage_1204`, `netz:signal_einmal_kanaele_1204`, `ui:emoji_gemeinsam_1205`). Diff contre 9deda9507b : aucune ligne absente ; en plus, seulement les 4 lignes de la section C. Grep des `read_from` en double : seul `komm:antraege_ansicht`, admis.
+- ETAT-CIBLE.json (fusion automatique) : 323 entrées, 0 doublon (quelle, cle), 0 entrée différente de train27. En plus, l'apport de C seul : `ln:mail_verlauf_1204`, `ln:nummer_geburt_rolle_1204`.
+- Manifeste : `ausstehend` + les 7 de l'int7. vertretung NACH : + 202100…202140, 202210, 202220 (union triée).
+- LAUF-4 : côté train27, puis régénération ; `kontrollen --pruefen` rc 0.
+
+### 3. Ordre de pose : C (202010 → 202030) APRÈS les 7 de l'int7
+- **Aucune fonction commune.**
+  - C redéfinit ou crée `ln_mail_buero_signiert`, `ln_mail_verlauf_eintragen`, `ln_nummer_ziehen` et `ln_nummer_zuordnen`.
+  - L'int7 crée ou redéfinit les `netz_plan_*`, `netz_signal_regler_waechter_tage`, `netz_signal_regler_material_lage`, `netz_material_lage_an`, `_mat_rg_positionen` et `tagesbericht_netz_ereignisse_plan`.
+  - L'int7 ne crée ni ne modifie aucune table ni vue.
+- **Aucun appel croisé** : l'int7 ne cite aucune fonction de C, et C ne cite aucune fonction de l'int7. Les fonctions que C appelle (`hat_recht`, `dokument_setzen`, `app_state_schreibbar`, `ln_mail_an`, `ln_nummer_an`) ne sont pas redéfinies dans le delta f7dcc0fc8d → 9deda9507b, dont les seules migrations sont les 7 de l'int7.
+- L'ordre numérique (C avant l'int7) diffère de l'ordre de pose (C après). Cet écart n'a pas d'effet sur le schéma : le banc de chaîne de l'int7, cas ② à ⑤, joue la chaîne entière avec C (gardes 55000, hors-ordre, aller-retour des 7 inverses égal au monde sans les 7) et passe. pose-sure.sh pose fichier par fichier, sans contrainte d'ordre croissant (M3).
+
+### 4. Banc de l'int7, cas ① (c760c9b893) — à relire par RC
+- **Constat** : `integration-7-kette-pglite` ① exigeait `alle[pos[0] - 1] === 20261204201990…` (« 202100 suit 201990 »). Avec C dans l'arbre, c'est 20261204202030 qui précède 202100 : le cas tombait en UTC.
+- **Correction**, décision (a) de M3 :
+  - « 202100 suit 201990 » est exigé sur la liste sans les 3 migrations de C, nommées explicitement ;
+  - **assertion positive neuve** : entre 201990 et 202100, il y a exactement ces 3 migrations, dans l'ordre.
+- Rien d'autre n'est relâché : numéro unique, présence et ordre des 7, inverses, md5 de 201910, cas ② à ⑤.
+- Contrôle à blanc : un intrus 202050 fait tomber les deux assertions ; une migration de C manquante fait tomber l'assertion positive.
+- Banc : **5/5 en UTC et en Berlin**.
+
+### 5. Preuve 137
+- **(A)** 9deda9507b est ancêtre de la tête (train25b 9d27783c78, int6 f7dcc0fc8d, int7). Les bancs ont été refaits après.
+- **(B)** Delta f7dcc0fc8d → 9deda9507b croisé avec C : seuls les registres sont communs. Aucun fichier de code commun, aucune migration commune ni dépendante (§3). **Recouvrement vide côté code** ; il reste le commit de banc du §4.
+- **(C)** Inchangé : `ln_nummer_ziehen` (base 0bb10576…) et `ln_nummer_zuordnen` (base 5e49a5b0…). L'int7 ne les touche pas.
+
+### 6. Bancs sur c760c9b893 (UTC PUIS Europe/Berlin, `--maxWorkers=1`, sous `flock`)
+| groupe | UTC | Berlin |
+|---|---|---|
+| projekte | 1335 + **9 rouges VOULUS** (identiques, nom par nom) | idem |
+| x : bancs du delta de train27 (27 fichiers hors projekte et lauf4) + a16, g6, a16e, circuit C2, m13-ln-format, t12, vertretung, netz-echt-alles | 1010/1011 sur 9a9931c59c : le seul rouge était le cas ① de l'int7, corrigé par c760c9b893 (5/5 en UTC et en Berlin) | **1011/1011** |
+| fuhrpark | 1596/1599 : **3 rouges de DATE, préexistants** (voir dessous) | **1599/1599** |
+| audit-* + design.* | 1308/1308 | 1308/1308 |
+| lauf4 | 2223 verts, 0 test rouge ; 4 fichiers refusent l'UTC par construction | 2402 verts, 5 sautés, 0 rouge |
+- **Rouges de date, préexistants (lot 3 de M12, pas C)** : `fuhrpark-ziele-ikonen-browser` F5 ×2 et `lot3-fuhrpark-browser` J-20 attendent « in 20 Tagen » ; l'écran dit « in 19 Tagen ». La passe UTC tombait entre minuit à Berlin et minuit UTC (~23:45Z).
+  - **Reproduit sur la prod** 9a974c34a3, à 23:45Z : les mêmes 3 rouges.
+  - **Relancés à 00:09Z** dans C, en UTC : 37/37 ; en Berlin : verts.
+  - C'est un défaut de bord de jour dans ces bancs (date du test et date de l'écran prises dans deux fuseaux), à signaler au lot 3 de M12. Aucune borne relevée.
+- `kontrollen --pruefen` : rc 0 (deux passes). Manifeste : **0 écart** (3249), en UTC et en Berlin.
+- Build factice (D70) : rc=0, **140 assets** ; grep des 4 valeurs réelles : 0, 0, 0, 0. dist/ supprimé.
+
+### 7. Pour la pose
+- Après train25b et train27 : 20261204202010 → 202020 → 202030 (pose-sure.sh), puis redéploiement de l'edge `ln-mail`.
+- Inverses (gardes C-4) : 202030⁻¹ → 202020⁻¹ → 202010⁻¹, chaque clé AUS d'abord. Ils ne touchent aucun objet de l'int7.
+
+### Clés à allumer après la pose
+Inchangées : les **15 clés** de C, dans l'ordre de « C sur le train25 ». `projekte:nachtrag_teilbetrag_1204` est retirée (couverte par B3 en prod). Toutes AUS ; je n'allume rien.
