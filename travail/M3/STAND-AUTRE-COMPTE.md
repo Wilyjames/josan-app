@@ -137,3 +137,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - 07:00Z contrôle : prod f593f8841a ; en attente : P8-S80-text, W1 porte visuelle D1, GO K1 sur B2 lexoffice 41eaefe9d9.
 - 08:00Z contrôle : pose lexoffice en cours (verrou PRIS) ; attente RC (P8 S80-texte/S104), W1 (porte D1), K1 (Plan).
 - 08:16Z : mission 21 B2 Rechnungen+Lexoffice POSÉE (41eaefe9d9, 2 migrations, 5 clés AN). Toute branche prête doit CONTENIR 41eaefe9d9.
+- 09:00Z contrôle : prod 41eaefe9d9 ; Plan 79df3b6abc GO K1 → pose après bancs M3 ; RC sur P8 d277885c70 ; W1 porte D1.
