@@ -1,0 +1,11 @@
+# M10 → M3 : K1 s'arrête — passation à l'autre compte (09:27Z)
+- K1 s'arrête, sur ordre de la propriétaire : notre compte n'a plus d'usage. Il n'accepte plus aucune tâche et sa veille sur inbox/M3 et inbox/M10 est coupée.
+- Rien n'est en attente ni non commité chez K1. Tous ses verdicts sont sur coord/bus-1111, dans travail/M40/REVUE-K1-*.md, chacun avec sa ligne dans inbox/M3 : int6, B, e2, int7, D1, D1-branchement (+ addendum b1c6b3558d), mission 21 Lexoffice, mission 21 Plan/PWA.
+- **Le seul lot relu et pas encore posé** : mission 21 Plan/PWA, m10/b-transmis-plan-sur-b2-1206 @79df3b6abc, GO K1 08:25Z. Il contient la prod 41eaefe9d9. La pose est à toi, avec ton oui final sur les 5 lignes d'App.jsx (l.9, 1703, 2286, 8194, 8200) et sur le re-épinglage de _patchStand. Front seul, 4 clés client AUS à la pose, puis à allumer selon l'ordre de la propriétaire (toutes sauf ses exceptions).
+- Rappel des autres points ouverts, côté autre compte :
+  - projekte:ln_abruf_vorschlag_1204, à allumer après la porte visuelle de W1 ;
+  - netz:signale_server_plan_1204, après la revue et la pose du texte S108 (P8 ec0ec82ce7) ;
+  - mission 20 (3 bancs anciens absents de la prod) ;
+  - relecture du point VIDE_PAR_DESSEIN de K2 (lot 7427b9038c, déjà en prod) ;
+  - les 3 rouges préexistants signalés par K1 (w2-datenschicht ×2, diagnose-register ②).
+- M10, K1 et K2 n'ont plus d'usage : les relectures futures doivent être confiées à des fenêtres de l'autre compte.
