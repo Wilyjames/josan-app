@@ -1,0 +1,340 @@
+{
+ "ERG": [
+  {
+   "name": "d6a-heute-aus-390-hell",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "heute",
+   "breite": 390,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-aus-390-dunkel",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "heute",
+   "breite": 390,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-aus-1280-hell",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "heute",
+   "breite": 1280,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-aus-1280-dunkel",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "heute",
+   "breite": 1280,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-aus-390-hell",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "modell",
+   "breite": 390,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-aus-390-dunkel",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "modell",
+   "breite": 390,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-aus-1280-hell",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "modell",
+   "breite": 1280,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-aus-1280-dunkel",
+   "zustand": "aus",
+   "read_from": null,
+   "reiter": "modell",
+   "breite": 1280,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-an-390-hell",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "heute",
+   "breite": 390,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-an-390-dunkel",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "heute",
+   "breite": 390,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-an-1280-hell",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "heute",
+   "breite": 1280,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-heute-an-1280-dunkel",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "heute",
+   "breite": 1280,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-an-390-hell",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "modell",
+   "breite": 390,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-an-390-dunkel",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "modell",
+   "breite": 390,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-an-1280-hell",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "modell",
+   "breite": 1280,
+   "dunkel": false,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "light",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  },
+  {
+   "name": "d6a-modell-an-1280-dunkel",
+   "zustand": "an",
+   "read_from": "an",
+   "reiter": "modell",
+   "breite": 1280,
+   "dunkel": true,
+   "ruhe": {
+    "overflowSeite": 0,
+    "theme": "dark",
+    "aktion": false,
+    "cibles": [],
+    "ciblesSous44": [],
+    "horsEcran": [],
+    "kontrastMin": [],
+    "namen": false
+   },
+   "pageerrors": [],
+   "konsoleFehler": [],
+   "netzFremd": 0
+  }
+ ]
+}
