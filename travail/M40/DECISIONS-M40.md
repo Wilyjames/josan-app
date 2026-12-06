@@ -362,3 +362,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Chemin prévu et vérifié : bouton « ▶ Automatik fortsetzen » du cockpit (RPC netz_echt_fortsetzen, Leitung seule). Il remet la décision « alles » à l'identique : niveau 3, paie ≤ 1, éléments non classés (« neu ») ≤ 1 jusqu'à l'Einstufung.
 - M3 ne peut pas l'appeler (compte Leitung exigé). Recopier la logique à la main serait contourner un garde-fou ET risquer une erreur sur les plafonds par élément. Recommandation : la propriétaire clique (≈ 10 s). M3 vérifie ensuite (netz_motor_werte, cmp paie) et liste les éléments « neu » à classer.
 - netz:kunde_stufe3_1204 reste AUS (refus de la propriétaire).
+- 11:54:23Z : la propriétaire a cliqué « ▶ Automatik fortsetzen ». netz_motor_einstellungen v5 « Im Cockpit fortgesetzt » : testmodus false, stufen_standard 3 partout. cmp paie prod f967c8e8… IDENTIQUE ; err24 : 3 × « Hook ran successfully » (info).
+- Niveau effectif (netz_motor_stufe, lecture seule, 53 Abläufe actifs, identique pour starten / erinnern / weitergeben / schliessen) :
+  - niveau 3 : 19 (frei 2, plan 10, person 3, irreversibel 2, extra 1, signatur 1) ;
+  - niveau 1 : 34 — paie 14 (voulu) ; argent 9 (geld 1, extra 4, plan 4 : Rechnung / Steuer / USt / Storno / Angebot — décision du 04.12 « argent ≤ 1 », clé netz:geld_stufe1_1204) ; kunde 11 (plafonnés par la même clé tant que netz:kunde_stufe3_1204 reste AUS, refus de la propriétaire).
+  - Aucun élément « neu » (non classé) : rien à classer en Einstufung.
