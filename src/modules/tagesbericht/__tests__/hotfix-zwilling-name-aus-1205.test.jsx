@@ -9,7 +9,7 @@
 //     zentrale titel/satz), onglet Cockpit ;
 //   · le menu peint (tagesberichtNav) pour un compte qui a les deux vues.
 // ============================================================
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";   // M13 décision 139 : + beforeAll, afterAll
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 
@@ -87,7 +87,15 @@ const EMPREINTE = {
     nav: "4a2f9265a6d9bbcd88a2c0e4738451e3104fa0fb6994576752940b13a86ff5f4" },
 };
 
+// M13 (06.12) décision 139 : les empreintes ont été prises le 05.12 (jour de Berlin) et le rendu lit l'horloge (vert du 05.12
+// 00:30 au 05.12 23:30, rouge le 04.12, le 06.12 et après). L'horloge du banc est FIGÉE au 05.12 12:00 Berlin (Date simulée).
+const JETZT = "2026-12-05T11:00:00.000Z";   // M13 décision 139
 describe("hotfix Digitaler Zwilling · clé AUS = l'écran d'hier à l'octet", () => {
+  beforeAll(() => {   // M13 décision 139 : horloge figée + garde
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(JETZT), shouldAdvanceTime: true });
+    expect(new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), "horloge du banc figée au 05.12 (Berlin)").toBe("2026-12-05");
+  });
+  afterAll(() => { vi.useRealTimers(); });   // M13 décision 139
   if (process.env.R17_DRUCK === "1") {
     it("impression des empreintes (base)", () => {
       const out = {};
