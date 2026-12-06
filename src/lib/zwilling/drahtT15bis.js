@@ -17,7 +17,8 @@
 //   · M40-T15C (04.12) : S107, jumeau serveur de S70 (« Fahrt nach Planänderung ») — fait `plan:fahrt_nach_planaenderung`,
 //     objet = l'id du covoiturage (20261204202130) → Ablauf « fahrgemeinschaft_ausfall ».
 //   · M40-T15C (04.12) : S108, jumeau serveur de S80 (« Material nicht bereit »), part « nicht erhalten » seulement — fait
-//     `plan:material_nicht_bereit`, objet `<état>.<id du signalement>` (20261204202140) → Ablauf « material_verlust ».
+//     `plan:material_nicht_bereit`, objet = l'id du signalement SEUL, stable quel que soit l'état ; l'état est une donnée du
+//     fait (`stand`) — 20261204202140, objet corrigé par 20261206100000 (M40-P8, réponse M10 Q3) → Ablauf « material_verlust ».
 //   · les accroches PURES que l'appelant compose (edge : la carte read_from ; app : `schalterAn`) :
 //     `t15bisSchalter`, `drahtKatalogT15bis`, `t15bisDraht`. Tout AUS : elles rendent LE MÊME OBJET qu'hier.
 //     Aucun groupe à ajouter : le groupe « plan » est déjà appelé à chaque passage.
@@ -52,11 +53,12 @@ export const DRAHT_T15BIS_1204 = Object.freeze([
   //  Comme S70, « wenn » est montré, pas jugé : chaque cas démarre l'Ablauf.
   Object.freeze({ id: "S107", von: `ereignis:${T15BIS_FAKTEN.S70}`, nach: "fahrgemeinschaft_ausfall", wirkung: "startet", zwilling: "S70",
     wenn: "Fahrer betroffen (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
-  // M40-T15C (04.12) : jumeau serveur de S80, part « nicht erhalten » — le signalement encore ouvert, objet `<état>.<id>` ; l'état
-  //  (josan, fremd, unbekannt, eigentum_ungemessen) porte les 3 textes de entscheidungen.js (textJeStand) ; la part « Engpass »
+  // M40-T15C (04.12) : jumeau serveur de S80, part « nicht erhalten » — le signalement encore ouvert, objet = son id seul
+  //  (20261206100000, M40-P8 06.12 : stable quand l'état change, une seule proposition) ; l'état est dans le fait (`stand` :
+  //  josan, fremd, unbekannt, eigentum_ungemessen) et porte les 3 textes de entscheidungen.js (textJeStand) ; la part « Engpass »
   //  (plan × stock) reste au navigateur (20261204202140 ; juge = material/nichterhalten.js#materialNichtErhaltenQuelle, banc t15bis-s80-pglite)
   Object.freeze({ id: "S108", von: `ereignis:${T15BIS_FAKTEN.S80}`, nach: "material_verlust", wirkung: "startet", zwilling: "S80",
-    wenn: "Material als nicht erhalten gemeldet und noch nicht übergeben; Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen stehen im Objekt (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
+    wenn: "Material als nicht erhalten gemeldet und noch nicht übergeben; der Stand (Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen) steht im Fakt, nicht im Objekt (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
 ]);
 
 /** true | false. `lesen` : la carte read_from (edge : un objet, seul "an" allume) OU un lecteur (app :
