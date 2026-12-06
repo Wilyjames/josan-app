@@ -5,9 +5,10 @@
 //  On exécute les VRAIES lignes d'App.jsx (de `const w=await
 //  planungRepository.readWeek(tag,{basis:false})` à la fin de leur `if`)
 //  contre un écran simulé : `setData` rejoue le réducteur, `readWeek` est
-//  doublé. Puis les MÊMES lignes avec le diff d'une ligne proposé à M3
-//  (`planRtLesungAnwendbar(w)&&` en tête de la condition) : App.jsx reste
-//  intouché ici. Si M3 a déjà posé le diff, les lignes sont prises telles quelles.
+//  doublé. Lignes VIVANTES (App.jsx l.1703 porte la garde depuis le oui de
+//  principe de M3, 06.12 06:00Z) et lignes reconstruites SANS la garde (HEUTE,
+//  l'app d'avant) : le défaut est rejoué sur les secondes, la correction sur les
+//  premières.
 //  Clé planung:rt_lesefehler_behalten_1206 (AUS = hier). Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -84,6 +85,18 @@ describe("M10-P · point 1 — les vraies lignes d'App.jsx (cycle temps réel du
     const r = await spielen(HEUTE, tombe);
     expect(r.tags).toEqual([W1.tag]);
     expect(r.basis).toHaveBeenCalledWith(W2.tag, undefined);
+  });
+
+  it("App.jsx VIVANT, AN : la lecture tombe → la semaine reste à l'écran, rien n'est appliqué", async () => {
+    AN();
+    const r = await spielen(BLOCK, tombe);
+    expect(r.tags).toEqual([W1.tag, W2.tag]);
+    expect(r.basis).not.toHaveBeenCalled();
+  });
+
+  it("App.jsx VIVANT, AUS = hier : la lecture tombe → la semaine sort de l'écran", async () => {
+    const r = await spielen(BLOCK, tombe);
+    expect(r.tags).toEqual([W1.tag]);
   });
 
   it("diff proposé, AUS = hier : la semaine disparaît toujours", async () => {

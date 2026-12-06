@@ -6,7 +6,7 @@
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
-import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pt 1, oui de principe M3 06:00Z ; clé planung:rt_lesefehler_behalten_1206, AUS = hier) */
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js"; import { useMaChatGlocke } from "../modules/maTeamB1/maChatGlocke.js";
@@ -1700,7 +1700,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           const w=await planungRepository.readWeek(tag,{basis:false}).catch(e=>{console.warn("[plan] readWeek",tag,e);return undefined;});
           // Périmée : on ne l'applique pas — mais le reste du cycle continue,
           // les autres clés n'ont rien à voir avec cette semaine-là.
-          if(!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){
+          if(planRtLesungAnwendbar(w)&&!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){
             planBasisUebernehmen(tag,w);
             // 06.09.2026 · S61 — une semaine INCONNUE arrivant du temps réel se
             // glisse dans l'ordre des lundis : si elle passe DEVANT la semaine

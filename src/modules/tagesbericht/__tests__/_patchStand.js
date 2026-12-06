@@ -43,7 +43,7 @@ const lies = (...t) => fs.readFileSync(path.join(ROOT, ...t), "utf8");
 
 /** Les trois fichiers : chemin, titre de leurs blocs dans les docs, lignes (awk NR) et sha256 de la base d'hier. */
 export const DATEIEN = Object.freeze({
-  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "668b1f2386ea68e2e4ff4de547e9b99a709423a0d06b4bf7a5946660214ea9d1" },   // M10-P mission 21 pt 3 (06.12, oui de principe M3 06:00Z) : l.2286   // int15 #2 (M11, accord M3) : lignes hors patch (App l.637, 4635, 4983, 5524)   // josan-vorwarnen (05.12, GO M3) : l.115, 5218, 5683   // M12 lot 3 D9 (05.12, GO M3) : l.4735
+  app: { pfad: "src/legacy/App.jsx", titel: "Ligne", nr: 22520, basisSha256: "757930ec4d90e100c036e2f02c5323011c99e11b8b92ce5c656bc452e77a17c1" },   // M10-P mission 21 (06.12, oui de principe M3 06:00Z) : pt 3 l.2286 ; pt 1 l.9, 1703   // int15 #2 (M11, accord M3) : lignes hors patch (App l.637, 4635, 4983, 5524)   // josan-vorwarnen (05.12, GO M3) : l.115, 5218, 5683   // M12 lot 3 D9 (05.12, GO M3) : l.4735
   entete: { pfad: "src/modules/gemeinsam/enteteModell.js", titel: "enteteModell.js · ligne", nr: 58, basisSha256: "e5ffabfcb34829941664d80a08a80ba73dd91c911c238333d445352e6c957c5c" },   // int15 #2 (M11, accord M3) : lignes hors patch ; enteteModell ramené à 58 l.
   gate: { pfad: "src/AuthGate.jsx", titel: "AuthGate.jsx · ligne", nr: 1247, basisSha256: "9ddc93c229dff56030392405f6467e224f0232321396a512826e59b85a934fa3" },
 });

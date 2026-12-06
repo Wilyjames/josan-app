@@ -15,8 +15,8 @@
 //  AN : une lecture tombée n'applique RIEN (ni base, ni écran) ; `null`
 //  (semaine supprimée) et une semaine lue s'appliquent comme hier.
 //  AUS (défaut, carte illisible comprise) : toujours appliquée = l'app d'hier.
-//  L'appelant est App.jsx : diff d'une ligne proposé à M3 (App.jsx intouchable
-//  sans son accord) — `if (planRtLesungAnwendbar(w) && !inTipparbeit(tag) && …)`.
+//  L'appelant est App.jsx (l.1703, oui de principe M3 06:00Z ; import l.9) :
+//  `if (planRtLesungAnwendbar(w) && !inTipparbeit(tag) && …)`.
 //  INTERRUPTEUR : `read_from["planung:rt_lesefehler_behalten_1206"] = "an"`.
 //  Fiche : docs/schalter/planung-rt-lesefehler-behalten-1206.md
 //  Banc : src/lib/__tests__/m10p-plan-rt-lesefehler-1206.test.js (vraies lignes d'App.jsx)

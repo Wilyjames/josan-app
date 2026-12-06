@@ -9,15 +9,15 @@ Prouvé par le banc sur les vraies lignes d'App.jsx : la lecture tombe → la se
 
 | AUS (aujourd'hui) | `"an"` | Banc |
 |---|---|---|
-| L'app d'hier : toute réponse s'applique, `undefined` compris. | Une lecture tombée (`undefined`) n'applique rien (ni base ni écran) ; `null` (semaine supprimée) et une semaine lue s'appliquent comme hier. | `src/lib/__tests__/m10p-plan-rt-lesefehler-1206.test.js` (8 essais, dont 5 sur les vraies lignes d'App.jsx, avec et sans le diff proposé) |
+| L'app d'hier : toute réponse s'applique, `undefined` compris. | Une lecture tombée (`undefined`) n'applique rien (ni base ni écran) ; `null` (semaine supprimée) et une semaine lue s'appliquent comme hier. | `src/lib/__tests__/m10p-plan-rt-lesefehler-1206.test.js` (10 essais, dont 7 sur les vraies lignes d'App.jsx : vivantes, et reconstruites sans la garde) |
 
 ## Réserve
-- **Effectif seulement quand App.jsx appelle la garde** : diff d'une ligne proposé à M3 (App.jsx intouchable sans son accord) — `if(planRtLesungAnwendbar(w)&&!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){` + l'import. Sans ce diff, AN ne change rien.
+- App.jsx l.1703 appelle la garde (`if(planRtLesungAnwendbar(w)&&!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){`, import l.9) — oui de principe de M3 (06.12 06:00Z), M3 relit le hunk à la pose. Banc sur les vraies lignes : rouge avant la ligne d'App.jsx, vert après.
 - Un vrai changement distant pendant la panne est rattrapé au tick suivant (le cycle relit la clé).
 
 ## Basculer
 ```sql
 update public.app_config set value = value || '{"planung:rt_lesefehler_behalten_1206": "an"}'::jsonb where key = 'read_from';
 ```
-Contrôle (staging, après le diff d'App.jsx) : ouvrir une KW ; couper le réseau (DevTools, offline) pendant qu'un collègue modifie la semaine : la semaine reste affichée ; réseau rétabli, la modification arrive au tick suivant.
+Contrôle (staging) : ouvrir une KW ; couper le réseau (DevTools, offline) pendant qu'un collègue modifie la semaine : la semaine reste affichée ; réseau rétabli, la modification arrive au tick suivant.
 Retour en arrière : supprimer l'entrée.
