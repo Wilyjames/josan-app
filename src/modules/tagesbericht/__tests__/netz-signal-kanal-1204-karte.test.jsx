@@ -192,12 +192,13 @@ describe("lot t6b · porte visuelle — libellés des signaux (R2 §19 a, M3 r3,
   });
   it("D33 : « ereignis:<groupe>:<fait> » par EREIGNIS_TEXT (après GLOCKE_TEXT, avant lesbarerName) — « HU/TÜV fällig », plus « Tuev Faellig »", async () => {
     const verlauf = { ...VERLAUF, aktionen: [g("a1", "erinnern", "ereignis:fuhrpark:tuev_faellig", "2026-12-01T22:30:00Z"), g("a2", "erinnern", "ereignis:rechnung:storno", "2026-12-02T09:00:00Z"),
-      g("a3", "erinnern", "ereignis:rechnung:eingang", "2026-12-02T10:00:00Z")] };
+      g("a3", "erinnern", "ereignis:rechnung:eingang", "2026-12-02T10:00:00Z"),
+      g("a4", "erinnern", "ereignis:rechnung:gibt_es_nicht", "2026-12-02T11:00:00Z")] };   // M40-P8 (06.12) netz-libelles-alt ④ : rechnung:eingang a maintenant son texte ; a4 garde le repli lesbarerName couvert
     const lesen = { ...LESEN, liste: [...LESEN.liste, { version: 2, art: "anwenden", signal: "ereignis:fuhrpark:tuev_faellig", alt: { kanal: "standard", ruhe: "standard" },
       neu: { kanal: "digest", ruhe: "standard" }, zurueck_auf: null, grund: "zweite", von_ich: true, gilt: true }] };
     const { r } = await offen(repos({ verlauf, lesen }));
     const opt = wahl(r, "signal").kinder.filter((k) => k.tag === "option");
-    expect(opt.map((k) => r.text(k))).toEqual(["Alle Signale", "HU/TÜV fällig", "Rechnung Eingang", "Rechnung storniert"]);
+    expect(opt.map((k) => r.text(k))).toEqual(["Alle Signale", "HU/TÜV fällig", "Rechnung eingegangen", "Rechnung Gibt Es Nicht", "Rechnung storniert"]);   // M40-P8 netz-libelles-alt ④ (hier : « Rechnung Eingang », repli)
     const v = attr(r, "data-kanal-version", 2).map((k) => r.text(k)).join(" ");
     expect(v).toContain("HU/TÜV fällig: wie alle Signale");
     expect(r.allesText()).not.toContain("Tuev Faellig");

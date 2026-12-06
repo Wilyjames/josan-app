@@ -111,13 +111,15 @@ const DRAHT = new Map(DRAHT_VORSCHLAEGE.map((d) => [d.id, d]));
  *  des faits D2 n'en est pas une. */
 const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
   fuhrpark: { wartung_faellig: "Wartung fällig", versicherung_faellig: "Versicherung läuft ab", bussgeld: "Bußgeld", tuev_faellig: "HU/TÜV fällig", rueckgabe_mangel: "Rückgabe mit Mangel", adac_faellig: "ADAC-Schutz läuft ab" },   // M10 T5a (04.12) : adac_faellig (le fait n'existe que clé AN)
-  rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt" },
+  rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt", eingang: "Rechnung eingegangen" },   // M40-P8 (06.12) netz-libelles-alt ④ : + eingang (S45 ; texte neuf, sur le modèle du groupe)
   verwaltung: { austritt: "Austritt" },
   projektierung: { geprueft: "Plan geprüft" },
   plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen",
     fahrt_nach_planaenderung: "Fahrt nach Planänderung",
     schicht_problem: "Schicht mit Problem-Status", fahrzeug_bedarf: "Fahrzeug benötigt", unterkunft_fehlt: "Unterkunft fehlt", material_nicht_bereit: "Material nicht bereit" },   // M40-P8 (06.12) netz-libelles ② : S104, S105, S106, S108 — hier : l'id brut du fait dans le titre du lien (« plan:schicht problem »)   // M40-P8 (06.12) netz-libelles ① : S107 (lot T15-bis, fait sous netz:signale_server_plan_1204 seulement) — hier : « planaenderung » sans umlaut
-  material: { miete_ende: "Mietmaterial: Rückgabe fällig", bestand_niedrig: "Mindestbestand unterschritten" },   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
+  material: { miete_ende: "Mietmaterial: Rückgabe fällig", bestand_niedrig: "Mindestbestand unterschritten" },
+  antrag: { auslagen: "Auslagen beantragt" },   // M40-P8 (06.12) netz-libelles-alt ④ : S11 (texte neuf ; hier : « antrag:auslagen » dans la source du lien)
+  fuehrerschein: { laeuft_ab: "Führerschein läuft ab" },   // M40-P8 (06.12) netz-libelles-alt ④ : S103 (le nom du signal dans signalRegler.js REGLER_NAME ; sous sa clé, la proposition garde « Führerschein gültig bis … »)   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
 }).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
 /** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
 export function wennText(roh) {

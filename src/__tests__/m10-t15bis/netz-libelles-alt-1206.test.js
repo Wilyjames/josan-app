@@ -11,6 +11,9 @@
 //      l'app montre déjà pour cette décision) ;
 //   ③ Kette : la source « kette:<code> » dit le titre que l'app montre déjà pour la chaîne (AUFGABEN_KETTE_TEXT, même règle
 //      que ketteName du jumeau), sinon le code lisible avec majuscule (« Abwesenheit », « Baustellenende ») ;
+//   ④ Ereignis : les trois faits du catalogue sans libellé — fuehrerschein:laeuft_ab (« Führerschein läuft ab », REGLER_NAME
+//      de signalRegler.js), rechnung:eingang (« Rechnung eingegangen », TEXTE NEUF), antrag:auslagen (« Auslagen beantragt »,
+//      TEXTE NEUF) ; plus aucun lien du catalogue dont la source montre « <groupe>:<fait> » ;
 //  DONNÉES INVENTÉES. Aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { createHash } from "node:crypto";
@@ -92,6 +95,26 @@ describe("③ Kette : la source dit le titre de la chaîne", () => {
       expect(vorschlagText(zeile(d)).quelle, d.id).toBe(`Kette · ${KETTE[typ(d)]}`);
       const t = AUFGABEN_KETTE_TEXT[typ(d)];
       if (t && t.titel) expect(KETTE[typ(d)], d.id).toBe(t.titel);   // le titre de l'app, jamais un texte écrit ici
+    }
+  });
+});
+
+describe("④ Ereignis : plus d'id « groupe:fait » dans la source d'un lien", () => {
+  it("les trois faits sans libellé", () => {
+    _readFromFuerBank({});
+    expect(drahtQuelleText("ereignis:fuehrerschein:laeuft_ab")).toBe("Ereignis · Führerschein läuft ab");
+    expect(drahtQuelleText("ereignis:rechnung:eingang")).toBe("Ereignis · Rechnung eingegangen");
+    expect(drahtQuelleText("ereignis:antrag:auslagen")).toBe("Ereignis · Auslagen beantragt");
+    const s11 = katalog().find((d) => d.id === "S11");
+    expect(vorschlagText(zeile(s11)).quelle).toBe("Ereignis · Auslagen beantragt");
+  });
+  it("aucune source du catalogue complet (AUS) ne montre un id technique", () => {
+    _readFromFuerBank({});
+    for (const d of katalog()) {
+      const q = drahtQuelleText(d.von);
+      if (["ende", "schritt"].includes(sorte(d))) continue;   // la vue y met le nom de l'Ablauf (règle existante)
+      expect(q, d.id).not.toMatch(/[a-z]+:[a-z_]+|_/);
+      expect(q.split(" · ")[1].charAt(0), d.id).toMatch(/[A-ZÄÖÜ0-9„]/);   // „…“ : un libellé de GLOCKE_TEXT cité (B04)
     }
   });
 });
