@@ -423,3 +423,10 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Un geste : Einstufung du signal ereignis:plan:fahrzeug_bedarf → frei (avis M3 OK). Après : 0 offen.
 - Non touchés : Eskalation (formulaire vide, décision de personnes), Lernen (trop peu mesuré), Was wäre/Entlastung/Funktion-Regler, Vertretungen vier Augen, Verteilung (déjà appliquée).
 - Signalé : 6 étapes en retard (1 Monatsabschluss EL depuis 04.12 ; 5 Panne/Schaden Fuhrpark depuis 02.12) — à la propriétaire.
+
+## 06.12 22:34Z — Découpage par profil Cockpit : PROFIL-DEV lancée (ordre de la propriétaire « COMMENCE », relayé par LOCAL-Z)
+- Spécification : inbox/M3/20261206T222516Z-LOCAL-tableau-decoupage-profils-v2.md ; prompt : inbox/M3/20261206T223343Z-LOCAL-ORDRE-commencer-decoupage-profils.md (donné tel quel).
+- Décisions propriétaire : Q1 tous les comptes actifs du profil ; Q2 parties en parallèle ; Lohn/Geld ≤1 inchangés ; Sicherungsplan non bloquant ; **rien en prod sans son « oui » explicite pour chaque lot** (remplace, pour ce chantier, le oui général).
+- Préambule M3 (règles propriétaire) : base prod 8de12a0ec2 et non main (branche de restauration) ; pas de PR (remplace la phrase du prompt) ; aucun accès prod/staging pour PROFIL-DEV ; M3 seule poseuse ; commits M40-PROFIL sans attribution.
+- Session : session_01XpNVG3m3jyFtQ38b1iSZrW ; canal inbox/M3 *-PROFIL-* ↔ inbox/PROFIL.
+- Ouvert, à la propriétaire : Urlaub sans VW ? Rechnung schreiben LN ou PM ? étape « Konto einrichten » ? titre Unterkunft-Problem#3 ? « Team & Rollen » bloqué (M3 cherche).
