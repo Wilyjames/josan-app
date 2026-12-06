@@ -367,3 +367,4 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   - niveau 3 : 19 (frei 2, plan 10, person 3, irreversibel 2, extra 1, signatur 1) ;
   - niveau 1 : 34 — paie 14 (voulu) ; argent 9 (geld 1, extra 4, plan 4 : Rechnung / Steuer / USt / Storno / Angebot — décision du 04.12 « argent ≤ 1 », clé netz:geld_stufe1_1204) ; kunde 11 (plafonnés par la même clé tant que netz:kunde_stufe3_1204 reste AUS, refus de la propriétaire).
   - Aucun élément « neu » (non classé) : rien à classer en Einstufung.
+- Réponse propriétaire (≈12:00Z) : « Garder ainsi » — argent (9) et Kunde (11) restent au niveau 1 ; netz:kunde_stufe3_1204 reste AUS. Jumeau : tout le reste au niveau 3, paie au niveau 1. Ordre accompli.

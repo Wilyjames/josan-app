@@ -143,3 +143,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - 09:41Z : S80-text posé (prod 429afa4127), edge netz-vorschlaege v13, netz:signale_server_plan_1204 AN. Libellés P8 d5f6d44218 en relecture locale (RC).
 - 10:21Z : libellés Netz (d5f6d44218) et registres W2 (baa00c0dff) posés ; les 3 rouges hérités sont verts. Prod baa00c0dff.
 - 11:00Z (contrôle horaire) : prod baa00c0dff, verrou LIBRE. Jumeau toujours en pause (v4, 03.12) — attend le clic « ▶ Automatik fortsetzen » de la propriétaire. En cours : W2 rendu D1, P8 libellés anciens.
+- 12:0xZ : jumeau repris au niveau 3 (clic propriétaire 11:54Z) ; paie, argent et Kunde au niveau 1 (décision confirmée).
