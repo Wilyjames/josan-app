@@ -382,3 +382,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - racines dans rechnungswort (fonction à part), geldwort/wortliste inchangés : accepté.
 - projekt_wochenstatus, qm_jahresbewertung : M3 les recontrôle sur la prod (read only) après la pose de la migration, clé AUS, avant l'allumage.
 - Relecture : fenêtre locale neuve (RK), en parallèle de RC (RC occupé par A/B). Jamais K1/K2.
+
+## 15:45Z — ordre de la propriétaire : « Corrige les rouges »
+- Visés : les 4 rouges voulus de src/modules/projekte/__tests__/offenbach-tracker-1204-defauts.test.jsx (C4 D1, D2b, D6a, D6b ; DEFAUTS.md de l'équipe C).
+- D1 (pas de pont LN libéré → Los) demandait une décision « porte automatique ou geste du bureau ». M3 tranche (recommandation) : **geste du bureau**, par les propositions d'appel D1 (AbrufVorschlaege + « Übernehmen », clé projekte:ln_abruf_vorschlag_1204 AN en prod depuis 15:28Z). Rien d'automatique à la Freigabe (argent/quantités facturées = humain).
+- Confié à W2 (mission 4, branche m40w2/offenbach-rouges-1206 depuis la prod ad752bd529). Revue locale (RK ou fenêtre neuve), pose, clé éventuelle AN avec cmp.
