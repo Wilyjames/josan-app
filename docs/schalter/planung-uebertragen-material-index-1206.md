@@ -10,10 +10,10 @@ Mission 21, point 2 (défaut transmis par B1, audit des circuits du 04.12, GRAND
 
 | AUS (aujourd'hui) | `"an"` | Banc |
 |---|---|---|
-| L'app d'hier. | (1) corrigé dans la lib : l'index se lit sur le Kasten tel qu'il est entré dans l'appel. (2) `uebPostenFuer(original, aktuell, von, posten)` réécrit les postes sur le Kasten courant (même nom, même rang parmi les lignes de la source) — **effectif seulement quand App.jsx l'appelle à chaque tour** (diff proposé à M3, App.jsx intouchable sans son accord). | `src/lib/__tests__/m10p-uebertragen-material-index-1206.test.js` (9 essais) |
+| L'app d'hier. | (1) corrigé dans la lib : l'index se lit sur le Kasten tel qu'il est entré dans l'appel. (2) `uebPostenFuer(original, aktuell, von, posten)` réécrit les postes sur le Kasten courant (même nom, même rang parmi les lignes de la source) — App.jsx l'appelle à chaque tour (l.8194 ×2, l.8200 ; oui de principe M3 06:00Z, M3 relit les hunks à la pose). | `src/lib/__tests__/m10p-uebertragen-material-index-1206.test.js` (12 essais, dont 3 sur les vraies lignes d'uebAusfuehren) |
 
 ## Réserve
-- Sans le diff d'App.jsx, AN corrige le cas (1) seulement ; le cas (2) reste celui d'hier (le banc le garde).
+- Banc sur les vraies lignes d'App.jsx : rouge 2/12 avant les lignes d'App.jsx, vert 12/12 après.
 - Aucun autre poste ne change ; l'ordre des lignes stockées est celui d'hier.
 
 ## Basculer

@@ -10,6 +10,7 @@
 //  Clé planung:uebertragen_material_index_1206 (AUS = hier). Données inventées.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
+import fs from "node:fs";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { aenderungUebertragen, uebPostenFuer, UEB_MATERIAL_INDEX_SCHALTER, uebMaterialIndexAn } from "../aenderungUebertragen.js";
 
@@ -27,13 +28,13 @@ afterEach(() => schalterLeserSetzen(null));
 const amTag = (b, d) => b.mat.filter((m) => Number(m.tag) === d).map((m) => m.name).sort();
 const ohneEntfernt = ({ entfernt, ...rest }) => (void entfernt, rest);
 
-/** La boucle de l'appelant telle qu'App.jsx l'écrit aujourd'hui (uebAusfuehren, l.8194/8203). */
+/** La boucle de l'appelant telle qu'App.jsx l'écrivait sur 4673161e5a (uebAusfuehren, l.8194/8200). */
 function boucleHeute(posten, ziele = [2, 3]) {
   let k = kasten(); const berichte = {};
   for (const d of ziele) { const r = aenderungUebertragen(k, 0, d, { posten }); if (r.refus) continue; k = r.block; berichte[d] = ohneEntfernt(r.bericht); }
   return { k, berichte };
 }
-/** La même boucle avec le diff proposé à M3 : les postes réécrits à chaque tour sur le Kasten courant. */
+/** La même boucle avec uebPostenFuer (App.jsx depuis le oui de principe de M3) : les postes réécrits à chaque tour sur le Kasten courant. */
 function boucleVorschlag(posten, ziele = [2, 3]) {
   const original = kasten(); let k = kasten(); const berichte = {};
   for (const d of ziele) { const r = aenderungUebertragen(k, 0, d, { posten: uebPostenFuer(original, k, 0, posten) }); if (r.refus) continue; k = r.block; berichte[d] = ohneEntfernt(r.bericht); }
@@ -77,12 +78,12 @@ describe("② deux jours (mercredi, jeudi) — la boucle de l'appelant", () => {
     expect(berichte[3]).toEqual({ infos: 0, personen: [], material: 0, geloescht: 1 });
     expect(amTag(k, 3)).toEqual([]);
   });
-  it("AN sans le diff d'App.jsx : jeudi ne reçoit toujours rien — l'appelant doit réécrire les postes (diff proposé à M3)", () => {
+  it("AN, boucle SANS uebPostenFuer (l'App.jsx d'avant) : jeudi ne reçoit toujours rien — d'où les lignes d'App.jsx", () => {
     AN();
     const { berichte } = boucleHeute(posten);
     expect(berichte[3].material).toBe(0);
   });
-  it("AN avec le diff proposé (uebPostenFuer à chaque tour) : mercredi ET jeudi reçoivent Sand, le Kabel part des deux", () => {
+  it("AN, boucle AVEC uebPostenFuer à chaque tour : mercredi ET jeudi reçoivent Sand, le Kabel part des deux", () => {
     AN();
     for (const p of [posten, [...posten].reverse()]) {
       const { k, berichte } = boucleVorschlag(p);
@@ -122,5 +123,44 @@ describe("uebPostenFuer", () => {
     expect(uebPostenFuer(kasten(), k, 0, ["titel", "info:kunde", "material:1", "material:0", "material:9", "materialweg:kabel"]))
       .toEqual(["titel", "info:kunde", "material:0", "material:0", "material:9", "materialweg:kabel"]);
     expect(uebPostenFuer(kasten(), k, 0, null)).toBe(null);
+  });
+});
+
+// Les VRAIES lignes d'App.jsx (uebAusfuehren) : la boucle du pré-calcul de Planung nach Vertrag
+// (`kontingentLotSperre({ …, block: () => { … for (const d of ziele) aenderungUebertragen(k, von, d, …) … } })`), jouée telle quelle.
+const APP = fs.readFileSync("src/legacy/App.jsx", "utf8").split("\n");
+const UEB = APP.findIndex((l) => l.includes("const uebAusfuehren=(bogen)=>{"));
+const UEB_KORPUS = APP.slice(UEB, UEB + 30);
+const LOT = UEB_KORPUS.find((l) => l.includes("kontingentLotSperre({week,bi,sd:data.stammdaten,tt,block:()=>{let k=JSON.parse(JSON.stringify(week.blocks[bi]));for(const d of ziele){const r=aenderungUebertragen(k,von,d,"));
+const SCHLEIFE = LOT && /block:\(\)=>(\{let k=JSON\.parse\(JSON\.stringify\(week\.blocks\[bi\]\)\);for\(const d of ziele\)\{const r=aenderungUebertragen\(k,von,d,\{[^}]*\}\);if\(!r\.refus\)k=r\.block;\}return k;\})/.exec(LOT);
+function appSchleife(posten, ziele = [2, 3]) {
+  const week = { blocks: [kasten()] };
+  return new Function("week", "bi", "ziele", "von", "posten", "modus", "aenderungUebertragen", "uebPostenFuer", "return (()=>" + SCHLEIFE[1] + ")();")(
+    week, 0, ziele, 0, posten, "ueberschreiben", aenderungUebertragen, uebPostenFuer);
+}
+
+describe("M10-P · point 2 — les vraies lignes d'App.jsx (uebAusfuehren)", () => {
+  it("la boucle est trouvée ; les TROIS appels d'aenderungUebertragen de uebAusfuehren réécrivent les postes (uebPostenFuer)", () => {
+    expect(UEB).toBeGreaterThan(0);
+    expect(SCHLEIFE).toBeTruthy();
+    const aufrufe = UEB_KORPUS.join("\n").match(/aenderungUebertragen\([^)]*\)?[^;]*?;/g) || [];
+    const mitVon = UEB_KORPUS.join("\n").split("aenderungUebertragen(").slice(1).map((t) => t.slice(0, 80));
+    expect(mitVon.length, aufrufe.length + " appels").toBe(3);
+    for (const t of mitVon) expect(t, t).toMatch(/^[kb],von,d,\{posten:uebPostenFuer\((week\.blocks\[bi\],k|vorher,b),von,posten\),modus\}\)/);
+  });
+
+  it("AN : la boucle d'App.jsx porte Sand au mercredi ET au jeudi, et retire le Kabel des deux", () => {
+    AN();
+    for (const p of [["material:1", "materialweg:kabel"], ["materialweg:kabel", "material:1"]]) {
+      const k = appSchleife(p);
+      expect(amTag(k, 2), p.join(",")).toEqual(["Sand"]);
+      expect(amTag(k, 3), p.join(",")).toEqual(["Sand"]);
+    }
+  });
+
+  it("AUS = hier : la boucle d'App.jsx laisse jeudi sans Sand (le défaut, gardé)", () => {
+    const k = appSchleife(["material:1", "materialweg:kabel"]);
+    expect(amTag(k, 2)).toEqual(["Sand"]);
+    expect(amTag(k, 3)).toEqual([]);
   });
 });

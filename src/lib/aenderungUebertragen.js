@@ -340,8 +340,8 @@ function ersetztJemanden(q, z) {
 //     "material:1" désignait la copie du 1er jour (tag ≠ source) : le 2e jour ne
 //     recevait rien, sans refus. `uebPostenFuer(original, aktuell, von, posten)`
 //     réécrit les postes sur le Kasten courant (même nom, même rang parmi les
-//     lignes de la source) ; l'appelant doit l'appeler à chaque tour — diff
-//     d'App.jsx proposé à M3 (App.jsx intouchable sans son accord).
+//     lignes de la source) ; l'appelant l'appelle à chaque tour (App.jsx
+//     l.8194 ×2 et l.8200, oui de principe M3 06:00Z).
 //  INTERRUPTEUR : `read_from["planung:uebertragen_material_index_1206"] = "an"`.
 //  AUS (défaut, carte illisible comprise) : l'index lu sur le Kasten courant,
 //  `uebPostenFuer` rend `posten` lui-même = l'app d'hier.
