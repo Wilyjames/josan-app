@@ -327,3 +327,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 
 ## 06.12 02:14Z — C : ln:mail_nummer_pflicht_1204 reste AUS
 - Lecture prod read only (comptes seulement) : 4 projets Büro, 1 avec lettre. La clé refuserait tout LN sans numéro → envoi bloqué pour 3 projets. Poser les lettres F/K/L/M est une donnée métier de la propriétaire (FICHE-PROPRIETAIRE C). Recommandation : poser les 3 lettres, puis allumer la clé (M3).
+
+## 06.12 02:43Z — D1 : clé projekte:ln_abruf_vorschlag_1204 reste AUS à la pose
+- D1 (a436ae41f5) livre un module PUR (lnAbrufTabelle.js) qu aucun fichier source n appelle encore (pt 104 : le câblage dans les fichiers de M13/M11 n existe qu en diffs proposés). Poser D1 = front sans effet. Allumer la clé maintenant ne changerait rien, mais rendrait actif sans nouvelle porte le futur lot de câblage. Décision M3 : pose du front au GO K1, clé AUS jusqu au lot de câblage relu (qui l allumera).
