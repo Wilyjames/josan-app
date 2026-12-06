@@ -17,10 +17,13 @@ kehrt dann stumm zurück (nichts zu lösen) — kein Verlauf, der eingegebene Gr
 Gelesen von: `src/modules/dateien/components/BaustellenPostfach.jsx` (`delRechnung`) über
 `src/modules/dateien/postfachRechnungAufheben.js` (`postfachAufhebenArgs`, `RECHNUNG_AUFHEBEN_NR_SCHALTER`).
 
-Nicht berührt: `src/legacy/App.jsx` (die Statistik-Kaskade l. 17071, `aufheben` ohne `nr`) — unantastbar ohne
-Schiedsspruch von M3; Diff als Vorschlag im Bericht `travail/M10/GRAND-CHANTIER/B/transmis-lexoffice-1206.md` (Bus).
+Auch gelesen von `src/legacy/App.jsx` (Statistik, Kaskade von `auditZuordnung`, l. 17071; `setKasten` liest die alte Nr.
+vor `updateWeek`, l. 17347/17353) — Schicht RECHNUNGNR (`docs/tagesbericht/RECHNUNGNR-APP-PATCH.md`), „oui de principe“ von
+M3 (06.12 06:00Z), endgültiges Ja Hunk für Hunk bei der Pose. AUS: das Objekt von gestern; AN: `nr` = die entfernte Nr.
 
 ## Bank
+`src/__tests__/m10-b-transmis-1206/app-rechnung-aufheben-nr.test.js` (die Zeile aus App.jsx wird gelesen und ausgewertet) —
+rot auf 4673161e5a, grün danach.
 `src/modules/dateien/__tests__/m10-b-transmis-1206-rechnung-aufheben-nr.test.js` — rot auf 4673161e5a, grün danach
 (UTC und Europe/Berlin). AUS = die Argumente von gestern (JSON identisch) → 0 Verlaufszeilen; AN → 1 Zeile mit Grund und Nr.
 
