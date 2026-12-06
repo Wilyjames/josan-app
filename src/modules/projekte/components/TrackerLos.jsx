@@ -4,12 +4,16 @@
 //  (six états), la valeur LN brutto et l'Abweichung RE – LN. Champs saisissables d'un LN :
 //  Bemerkung, Rechnung brutto et « Bezahlt von … am » (lnFeldPatch, porte aendern) ; sans droit : lecture.
 //  Tout le calcul vient de tracker.js (ba-14). Monté seulement sous read_from["projekte:nachtrag_tracker"] = "an".
+//  M40-W2 (06.12, C4-D6a, mission 4 de M3) : sous la clé projekte:ln_zeile_korrigieren_1204 (M10-C5, couche données déjà là) et
+//  avec le droit d'écrire, chaque ligne LN se CORRIGE (LN-Nr., LN-Datum, Rechnungs-Nr., Mengen) ou se RETIRE — par la même
+//  porte (onSpeichern → aendern → Verlauf du projet), droits inchangés. La correction s'applique sur l'état relu par la porte
+//  et refuse d'écrire si la ligne visée n'est plus la même (autre onglet). AUS ou sans droit : l'écran d'hier à l'octet.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { losFarbe } from "../trackerEinstellungen.js";
-import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch } from "../trackerDaten.js"; import { rechnungBezahltAn } from "../../ln/rechnungBezahlt.js";   // L3 v2 (C12) : AN → « Bezahlt am » se lit dans la Zuordnung
+import { pct1, mengeDe, tagDe, statusKlasse, lnFeldPatch, lnZeileEntfernenPatch } from "../trackerDaten.js"; import { lnZeileKorrigierenAn } from "../trackerSchalter1204.js"; import { lnMengenAusEingabe } from "../eingabe.js"; import { rechnungBezahltAn } from "../../ln/rechnungBezahlt.js";   // M40-W2 C4-D6a : clé, lecture des Mengen · L3 v2 (C12) : AN → « Bezahlt am » se lit dans la Zuordnung
 import "./trackerStil.js";   // tracker.css + trackerLoseVergleich.css, posées dans <head> (MAX_ASSETS, train 37)
 
 const St = ({ s }) => (s ? <span className={`trk-st trk-st-${statusKlasse(s)}`}>{tt(s)}</span> : null);
@@ -33,14 +37,66 @@ function LnFeld({ wert, darf, typ = "text", label, testid, onWert }) {
     onBlur={(e) => { const v = e.target.value; if (v === (wert == null ? "" : String(wert))) return; onWert(v); }} />;
 }
 
+const nrKey = (nr) => clean(nr).replace(/\.+$/, "");
+const zahlFeld = (v) => (v == null || v === "" ? "" : String(v).replace(".", ","));
+const LEER = {};
+/** C4-D6a : l'état du formulaire de correction depuis la ligne enregistrée (Mengen : toutes les positions du LV + celles de la ligne). */
+function korrekturForm(a, positionen) {
+  const m = a && a.mengen && typeof a.mengen === "object" ? a.mengen : LEER;
+  const nrs = [...new Set([...(positionen || []).map((p) => nrKey(p && p.nr)).filter(Boolean), ...Object.keys(m).map(nrKey)])];
+  return { ln: clean(a && a.ln), datum: clean(a && a.datum), rechnungNr: clean(a && a.rechnungNr), mengen: Object.fromEntries(nrs.map((nr) => [nr, zahlFeld(m[nr])])) };
+}
+/** C4-D6a : la ligne `index` du Los est-elle encore celle qu'on a ouverte ? Sinon rien n'est écrit (la porte relit l'état frais). */
+const gleicheZeile = (vorher) => (x) => JSON.stringify({ ln: x && x.ln, datum: x && x.datum, rechnungNr: x && x.rechnungNr, mengen: x && x.mengen })
+  === JSON.stringify({ ln: vorher.ln, datum: vorher.datum, rechnungNr: vorher.rechnungNr, mengen: vorher.mengen });
+function geschuetzt(losId, index, vorher, patches) {
+  return (p) => {
+    const l = (p.lose || []).find((x) => x && x.id === losId);
+    if (!l || !gleicheZeile(vorher)((l.abrufe || [])[index])) throw new Error("Diese LN-Zeile wurde inzwischen geändert. Bitte die Ansicht neu laden.");
+    let q = p; for (const f of patches) q = { ...q, ...f(q) };
+    return { lose: q.lose };
+  };
+}
+
 export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = false, onSpeichern = null }) {
   const [fehler, setFehler] = useState("");
+  const [korr, setKorr] = useState(null);   // C4-D6a : { index, form, loeschen } — la ligne ouverte
   if (!t) return <div className="hint" data-testid="tracker-los-leer">{tt("Los ohne Tracker-Daten.")}</div>;
   const k = t.kpi; const abrufe = los.abrufe || [];
   const setze = (index, feld) => async (v) => {
     try { setFehler(""); if (onSpeichern) await onSpeichern(lnFeldPatch(los.id, index, feld, feld === "rechnungBrutto" && v !== "" ? Number(String(v).replace(",", ".")) : v)); }
     catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); }
   };
+  const korrAn = !!(darf && onSpeichern && lnZeileKorrigierenAn());
+  const oeffnen = (index) => { setFehler(""); setKorr({ index, form: korrekturForm(abrufe[index], los.positionen), loeschen: false }); };
+  const feld = (f, v) => setKorr((k) => (k ? { ...k, form: { ...k.form, [f]: v } } : k));
+  const menge = (nr, v) => setKorr((k) => (k ? { ...k, form: { ...k.form, mengen: { ...k.form.mengen, [nr]: v } } } : k));
+  const korrigieren = async () => {
+    if (!korr) return;
+    const a = abrufe[korr.index] || {}; const f = korr.form;
+    try {
+      setFehler("");
+      const gelesen = lnMengenAusEingabe(f.mengen);
+      if (gelesen.ungueltig.length) throw new Error(`Mengen: Positionen und Zahlen ≥ 0. (${gelesen.ungueltig.join(", ")})`);
+      const patches = [];
+      for (const k of ["ln", "datum", "rechnungNr"]) if (clean(f[k]) !== clean(a[k])) patches.push(lnFeldPatch(los.id, korr.index, k, f[k]));
+      const alt = Object.fromEntries(Object.entries(a.mengen || LEER).filter(([, z]) => +z).map(([nr, z]) => [nrKey(nr), +z]));
+      const norm = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, o[k]]));
+      if (norm(gelesen.mengen) !== norm(alt)) patches.push(lnFeldPatch(los.id, korr.index, "mengen", gelesen.mengen));
+      if (!patches.length) { setKorr(null); return; }
+      const ok = await onSpeichern(geschuetzt(los.id, korr.index, a, patches));
+      if (ok !== false) setKorr(null);
+    } catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); }
+  };
+  const entfernen = async () => {
+    if (!korr) return;
+    try {
+      setFehler("");
+      const ok = await onSpeichern(geschuetzt(los.id, korr.index, abrufe[korr.index] || {}, [lnZeileEntfernenPatch(los.id, korr.index)]));
+      if (ok !== false) setKorr(null);
+    } catch (e) { setFehler(klartextBreit(String((e && e.message) || e))); }
+  };
+  const korrLn = korr ? (abrufe[korr.index] || {}).ln || `LN ${korr.index + 1}` : "";
   const anzeigeNr = (nr) => { const p = (los.positionen || []).find((x) => clean(x.nr).replace(/\.+$/, "") === nr); return p ? p.nr : nr; };
   return (
     <div data-testid={`tracker-los-${los.projektNr}`} style={{ borderLeft: `4px solid ${losFarbe(los, rang)}`, paddingLeft: 8 }}>
@@ -96,7 +152,9 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
               const a = abrufe[x.index] || {};
               return (
                 <tr key={x.index} data-testid={`trl-ln-${x.index}`}>
-                  <td>{x.ln || "—"}</td>
+                  <td>{korrAn ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}><span>{x.ln || "—"}</span>
+                    <button type="button" className="btn-ghost sm" style={{ minHeight: 44, whiteSpace: "nowrap" }} data-testid={`trl-korrigieren-${x.index}`}
+                      aria-label={`${tt("LN-Zeile korrigieren")} ${x.ln || ""}`.trim()} aria-expanded={!!korr && korr.index === x.index} onClick={() => oeffnen(x.index)}>{tt("Korrigieren")}</button></div> : (x.ln || "—")}</td>
                   <td><LnFeld darf={darf} wert={a.bemerkung || ""} label={`${tt("Bemerkung")} ${x.ln}`} testid="trl-bemerkung" onWert={setze(x.index, "bemerkung")} /></td>
                   <td className="tnum">{x.datum ? tagDe(x.datum) : ""}</td><td>{x.rechnungNr}</td>
                   <td className="r tnum">{darf ? <LnFeld darf typ="text" wert={a.rechnungBrutto == null ? "" : String(a.rechnungBrutto).replace(".", ",")} label={`${tt("Rechnung brutto")} ${x.ln}`} testid="trl-brutto" onWert={setze(x.index, "rechnungBrutto")} /> : (x.rechnungBrutto ? euro(x.rechnungBrutto) : "")}</td>
@@ -112,6 +170,37 @@ export default function TrackerLos({ los = {}, t, rang = 0, param = {}, darf = f
           </tbody>
         </table>
       </div>
+      {korrAn && korr && (
+        <div className="trl-korr" data-testid="trl-korrektur" style={{ border: "1px solid var(--linie)", borderRadius: "var(--r-m, 14px)", background: "var(--flaeche)", padding: "12px 14px", marginTop: 12, minWidth: 0 }}>
+          <div className="sec-t" style={{ marginTop: 0 }}>{tt("LN-Zeile korrigieren")}: {korrLn}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 12px", marginTop: 8 }}>
+            <label className="f2" style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>{tt("LN-Nr.")}
+              <input className="inp" data-testid="trl-korr-ln" value={korr.form.ln} style={{ minHeight: 44, maxWidth: 220 }} onChange={(e) => feld("ln", e.target.value)} /></label>
+            <label className="f2" style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>{tt("LN-Datum")}
+              <DatumFeld className="inp" data-testid="trl-korr-datum" value={korr.form.datum} style={{ minHeight: 44, width: "100%", minWidth: 210, maxWidth: 260 }} onChange={(e) => feld("datum", e.target.value)} /></label>
+            <label className="f2" style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>{tt("Rechnungs-Nr.")}
+              <input className="inp" data-testid="trl-korr-rechnung" value={korr.form.rechnungNr} style={{ minHeight: 44, maxWidth: 220 }} onChange={(e) => feld("rechnungNr", e.target.value)} /></label>
+          </div>
+          <div className="fns" style={{ marginTop: 10 }}>{tt("Mengen je Position (leer oder 0 = keine Menge)")}</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 8, marginTop: 6 }}>
+            {Object.keys(korr.form.mengen).map((nr) => (
+              <label key={nr} className="fns tnum" style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>{anzeigeNr(nr)}
+                <input className="inp" inputMode="decimal" data-testid={`trl-korr-menge-${nr}`} aria-label={`${tt("Menge")} ${nr}`} value={korr.form.mengen[nr]} style={{ minHeight: 44 }} onChange={(e) => menge(nr, e.target.value)} /></label>))}
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 12 }}>
+            {!korr.loeschen && <>
+              <button type="button" className="btn-prim" style={{ minHeight: 44 }} data-testid="trl-korr-speichern" onClick={korrigieren}>{tt("Korrektur speichern")}</button>
+              <button type="button" className="btn-ghost" style={{ minHeight: 44 }} data-testid="trl-korr-abbrechen" onClick={() => { setFehler(""); setKorr(null); }}>{tt("Abbrechen")}</button>
+              <button type="button" className="btn-ghost" style={{ minHeight: 44, marginLeft: "auto" }} data-testid="trl-korr-entfernen" onClick={() => setKorr((k) => (k ? { ...k, loeschen: true } : k))}>{tt("Zeile entfernen")}</button>
+            </>}
+            {korr.loeschen && <>
+              <span role="status" data-testid="trl-korr-frage" style={{ flex: "1 1 220px" }}>{tt("Diese LN-Zeile wirklich aus dem Los entfernen?")} {tt("Die Änderung steht im Verlauf des Projekts.")}</span>
+              <button type="button" className="btn-ghost" style={{ minHeight: 44 }} data-testid="trl-korr-entfernen-ja" onClick={entfernen}>{tt("Ja, entfernen")}</button>
+              <button type="button" className="btn-ghost" style={{ minHeight: 44 }} data-testid="trl-korr-entfernen-nein" onClick={() => setKorr((k) => (k ? { ...k, loeschen: false } : k))}>{tt("Nein")}</button>
+            </>}
+          </div>
+        </div>
+      )}
       {fehler && <div className="hint" role="alert" data-testid="trl-fehler">{tt(fehler)}</div>}
     </div>
   );
