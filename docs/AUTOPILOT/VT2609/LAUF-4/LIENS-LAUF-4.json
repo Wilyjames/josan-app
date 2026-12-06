@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-06T09:06:22.946Z",
+  "erzeugtAm": "2026-12-06T09:57:51.824Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -39882,7 +39882,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 484,
+      "zeile": 499,
       "einheit": "automatikRepository"
      }
     ]
@@ -39902,7 +39902,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 446,
+      "zeile": 461,
       "einheit": "steuerungRepository"
      }
     ]
@@ -39912,7 +39912,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 64,
+      "zeile": 66,
       "einheit": "netzRepository"
      }
     ]
@@ -39982,7 +39982,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 65,
+      "zeile": 67,
       "einheit": "netzRepository"
      }
     ]
@@ -39992,7 +39992,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 507,
+      "zeile": 522,
       "einheit": "leitungRepository"
      }
     ]
@@ -40002,7 +40002,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 503,
+      "zeile": 518,
       "einheit": "leitungRepository"
      }
     ]
@@ -40012,7 +40012,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 491,
+      "zeile": 506,
       "einheit": "messungRepository"
      }
     ]
@@ -40102,7 +40102,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 423,
+      "zeile": 438,
       "einheit": "steuerungRepository"
      }
     ]
@@ -40182,7 +40182,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 475,
+      "zeile": 490,
       "einheit": "einstufungRepository"
      }
     ]
@@ -40192,7 +40192,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 472,
+      "zeile": 487,
       "einheit": "einstufungRepository"
      }
     ]
@@ -40202,7 +40202,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 463,
+      "zeile": 478,
       "einheit": "schutzListeRepository"
      }
     ]
@@ -40322,7 +40322,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 436,
+      "zeile": 451,
       "einheit": "steuerungRepository"
      }
     ]
@@ -40332,7 +40332,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 430,
+      "zeile": 445,
       "einheit": "steuerungRepository"
      }
     ]
@@ -40342,7 +40342,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 427,
+      "zeile": 442,
       "einheit": "steuerungRepository"
      }
     ]
@@ -40352,7 +40352,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 441,
+      "zeile": 456,
       "einheit": "steuerungRepository"
      }
     ]
@@ -40452,7 +40452,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 422,
+      "zeile": 437,
       "einheit": "steuerungRepository"
      }
     ]
@@ -40872,7 +40872,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 392,
+      "zeile": 403,
       "einheit": "verbindungenRepository"
      }
     ]
@@ -40882,7 +40882,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 400,
+      "zeile": 411,
       "einheit": "verbindungenRepository"
      }
     ]
@@ -41172,7 +41172,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 65,
+      "zeile": 67,
       "einheit": "netzRepository"
      }
     ]
@@ -41182,7 +41182,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 57,
+      "zeile": 59,
       "einheit": "netzRepository"
      }
     ]
@@ -41192,7 +41192,7 @@
     "orte": [
      {
       "datei": "src/modules/tagesbericht/netzVorschlaege.js",
-      "zeile": 60,
+      "zeile": 62,
       "einheit": "netzRepository"
      }
     ]
@@ -43346,10 +43346,10 @@
     {"modul":"tagesbericht","fonction":"useVorrat","datei":"src/modules/tagesbericht/hooks.js","zeile":381,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"tagesberichtRepository.vorratLesen"},
     {"modul":"tagesbericht","fonction":"useVorschlag","datei":"src/modules/tagesbericht/hooks.js","zeile":549,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"tagesberichtRepository.vorschlagLesen"},
     {"modul":"tagesbericht","fonction":"useHerkunft","datei":"src/modules/tagesbericht/hooks.js","zeile":560,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"tagesberichtRepository.herkunftLesen"},
-    {"modul":"tagesbericht","fonction":"netzRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":65,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_leitstand"},
-    {"modul":"tagesbericht","fonction":"annehmen","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":309,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#netzRepository"]},
-    {"modul":"tagesbericht","fonction":"verwerfen","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":339,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#netzRepository"]},
-    {"modul":"tagesbericht","fonction":"steuerungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":422,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_zwilling_verlauf"},
+    {"modul":"tagesbericht","fonction":"netzRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":67,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_leitstand"},
+    {"modul":"tagesbericht","fonction":"annehmen","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":320,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#netzRepository"]},
+    {"modul":"tagesbericht","fonction":"verwerfen","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":350,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/netzVorschlaege.js#netzRepository"]},
+    {"modul":"tagesbericht","fonction":"steuerungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":437,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_zwilling_verlauf"},
     {"modul":"tagesbericht","fonction":"tagesberichtRepository","datei":"src/modules/tagesbericht/repository.js","zeile":353,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"rpc","rpc":"tagesbericht_mein_zwilling_lesen"},
     {"modul":"tagesbericht","fonction":"lernQuellenLesen","datei":"src/modules/tagesbericht/repository.js","zeile":416,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository"],"als":"tagesberichtRepository.team"},
     {"modul":"tagesbericht","fonction":"lernenRepository","datei":"src/modules/tagesbericht/repository.js","zeile":433,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#tagesberichtRepository","src/modules/tagesbericht/repository.js#lernQuellenLesen"]},
@@ -43560,13 +43560,13 @@
     {"modul":"tagesbericht","fonction":"useZieleJauge","datei":"src/modules/tagesbericht/hooks.js","zeile":481,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#zieleRepository"],"als":"zieleRepository.zieleJauge"},
     {"modul":"tagesbericht","fonction":"useZieleSchreiben","datei":"src/modules/tagesbericht/hooks.js","zeile":492,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/tagesbericht/repository.js#zieleRepository"],"als":"zieleRepository.zieleSchreiben"},
     {"modul":"tagesbericht","fonction":"kontenNamenLesen","datei":"src/modules/tagesbericht/kontenNamen.js","zeile":22,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"tagesbericht_konten_namen"},
-    {"modul":"tagesbericht","fonction":"netzRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":57,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"tagesbericht_netz_vorschlaege_lesen"},
-    {"modul":"tagesbericht","fonction":"verbindungenRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":392,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"tagesbericht_draehte_lesen"},
-    {"modul":"tagesbericht","fonction":"schutzListeRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":463,"profile":[],"weg":"rpc","rpc":"netz_schutz_liste"},
-    {"modul":"tagesbericht","fonction":"einstufungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":472,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_schutz_einstufung"},
-    {"modul":"tagesbericht","fonction":"automatikRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":484,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_automatik_heute"},
-    {"modul":"tagesbericht","fonction":"messungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":491,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_messung"},
-    {"modul":"tagesbericht","fonction":"leitungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":503,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_leitung_lesen"},
+    {"modul":"tagesbericht","fonction":"netzRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":59,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"tagesbericht_netz_vorschlaege_lesen"},
+    {"modul":"tagesbericht","fonction":"verbindungenRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":403,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"tagesbericht_draehte_lesen"},
+    {"modul":"tagesbericht","fonction":"schutzListeRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":478,"profile":[],"weg":"rpc","rpc":"netz_schutz_liste"},
+    {"modul":"tagesbericht","fonction":"einstufungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":487,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_schutz_einstufung"},
+    {"modul":"tagesbericht","fonction":"automatikRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":499,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_automatik_heute"},
+    {"modul":"tagesbericht","fonction":"messungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":506,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_messung"},
+    {"modul":"tagesbericht","fonction":"leitungRepository","datei":"src/modules/tagesbericht/netzVorschlaege.js","zeile":518,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_leitung_lesen"},
     {"modul":"tagesbericht","fonction":"pauseFragtRepository","datei":"src/modules/tagesbericht/pauseFragt.js","zeile":99,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_pause_fragt_status"},
     {"modul":"tagesbericht","fonction":"reglageRepository","datei":"src/modules/tagesbericht/rejeuReglageDienst.js","zeile":51,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"netz_reglage_versionen"},
     {"modul":"tagesbericht","fonction":"tagesberichtRepository","datei":"src/modules/tagesbericht/repository.js","zeile":215,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"rpc","rpc":"tagesbericht_lesen"},
