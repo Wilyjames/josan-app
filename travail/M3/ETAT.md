@@ -98,3 +98,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 02:43Z M3 : R17-D1-pret a436ae41f5 → demande de relecture K1 (inbox/M10/20261206T024307Z-M3-K1-D1-pret.md).
 - 03:09Z M3 : D1 POSÉ a436ae41f5 (front seul, clé AUS). File de la nuit terminée : train25b, train27, C, D1.
 - 03:46Z M3 : GO M11 bancs-date → m3/train28-1206 c2866b4844 (tests seuls, 59/59 UTC+Berlin). M11 et M13 archivées.
+- 03:59Z M3 contrôle horaire : prod D1 a436ae41f5 ; verrou LIBRE ; S80 en bancs chez P8 (p8/s80-objet-stable-1206, contient train28) ; RC en attente ; fenêtres actives : P8, RC.
