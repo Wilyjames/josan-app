@@ -321,3 +321,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## 23:41Z — C × int7 : banc integration-7-kette-pglite cas ①
 - Question P8 : avec C (202010→202030) dans l arbre, le cas ① (« 202100 suit 201990 ») tombe. Voies : (a) ajuster le cas ① ; (b) renuméroter C après l int7.
 - Décision M3 (autorité propriétaire « tu tranches selon ta recommandation ») : **(a)**. pose-sure.sh/migration-anwenden.mjs posent fichier par fichier sans contrainte d ordre croissant ; précédent 20261205101300. Ajustement limité au cas ① : précédente hors les 3 de C = 201990, plus assertion positive « seules les 3 de C entre 201990 et 202100 ». Commit séparé, relu par RC.
+
+## 06.12 00:31Z — int7 : netz:signale_server_plan_1204 reste AUS
+- Migrations 202100…202140 posées (déployé, comme ordonné). La clé n est PAS allumée : (1) S57/S90 lisent des noms (schicht_zeilen.roh, rapprochement par nom) côté serveur, remarque R2 « à trancher par M3 » ; règle propriétaire : ne pas étendre la lecture de données personnelles sans nécessité ; (2) S80 double S108 au changement d état (question M10 Q3 sans réponse). Recommandation M3 : rester AUS jusqu à une version de S57/S90 sans lecture de noms et une réponse sur S80. Signalé à la propriétaire dans le compte rendu.

@@ -1612,3 +1612,11 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Captures relues par M3 : premium (19:29Z) et lot 5 emoji (loupe emoji → icône au trait, mise en page inchangée).
 - Clés AN 00:00:53Z staging / 00:00:54Z prod : ui:emoji_gemeinsam_1205, zwilling:mein_zwilling_ma_1205, ui:mein_zwilling_premium_1205. cmp après : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Carte 1398 ef6552a083f9. Smoke propre, err24 0.
 - À savoir (hérité de la prod, pas du train) : bombes de date rouges depuis minuit Berlin dans hotfix-zwilling-name-aus-1205, m12 fuhrpark-ziele-ikonen et lot3-fuhrpark (bancs, pas de code de prod en cause).
+
+## TRAIN27 — 06.12 (M3) — m3/train27-1205 9deda9507b = int7 c0583f3a38 (GO K1) + train25b (GO M13 fusion)
+- Preuve C avant pose, staging = prod : tagesbericht_netz_ereignisse_plan 3a61af6f85a5 (base attendue), 35 fonctions neuves absentes, 0 des 7 versions.
+- Migrations (pose-sure, fenêtre %15) : staging 00:06:28–00:07:22Z ; prod 00:08:22–00:09:15Z. 202100, 202110, 202120, 202130, 202140, 202210, 202220. Après : tête bb777b3e45b5, 35 neuves présentes, 7 versions, dans les deux mondes. cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE.
+- Front : staging deploy 00:12:46–00:13:28Z (cmp avant/après IDENTIQUE, smoke propre, err24 0) ; prod deploy 00:16:43–00:17:24Z, carte inchangée 1398, cmp 9686091ea6→ et 9d27783c78→9deda9507b IDENTIQUE, err24 0 (seules lignes « Hook ran successfully »).
+- Captures relues par M3 : T3-bis (signal_einmal_kanaele) et T6a (signal_regler).
+- Clés AN (staging puis prod, cmp IDENTIQUE après chacune) : zwilling:signal_regler_1204 00:21:54Z ; netz:material_lage_1204 00:25:00Z ; netz:signal_einmal_kanaele_1204 00:27:50Z. Carte 1401 a238c0a65b8e. Smoke propre, err24 0.
+- netz:signale_server_plan_1204 : reste AUS (décision M3, DECISIONS-M40 06.12 00:28Z).

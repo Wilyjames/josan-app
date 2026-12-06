@@ -106,3 +106,7 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Prod 9d27783c78 (front seul). Clés AN : ui:emoji_gemeinsam_1205, zwilling:mein_zwilling_ma_1205, ui:mein_zwilling_premium_1205. Carte 1398 ef6552a083f9. cmp IDENTIQUE. Verrou LIBRE.
 - Suivant : train27 = int7 c0583f3a38 + train25b (m3/train27-1205 @9deda9507b, GO M13 fusion, GO K1 int7), 7 migrations puis front, puis C (p8/c-sur-train27-1205), puis D1.
 - Toute branche prête doit désormais CONTENIR 9d27783c78.
+
+## 2026-12-06T00:31:17Z — train27 (int7) POSÉ
+- Prod 9deda9507b. 7 migrations. Clés AN : zwilling:signal_regler_1204, netz:material_lage_1204, netz:signal_einmal_kanaele_1204. netz:signale_server_plan_1204 AUS (décision M3). Carte 1401 a238c0a65b8e. cmp IDENTIQUE. Verrou LIBRE.
+- Toute branche prête doit désormais CONTENIR 9deda9507b. Suivant : C (p8/c-sur-train27-1205), puis D1.

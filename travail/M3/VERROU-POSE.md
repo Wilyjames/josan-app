@@ -21,3 +21,4 @@ LIBRE 2026-12-05T21:39:27Z (après train26a = int6, front prod = f7dcc0fc8d ; ba
 PRIS M3 m3/train25b-1205 9d27783c78 2026-12-05T23:50:19Z (train25b = lot5 emoji + K2 + hotfix premium 51841ad9e0, front seul, aucune migration ; GO M11 balayage 1231, GO M13/K2 ; clés AUS à la pose)
 LIBRE 2026-12-06T00:04:24Z (après train25b, front prod = 9d27783c78 ; migrations inchangées depuis train26a)
 PRIS M3 m3/train27-1205 9deda9507b 2026-12-06T00:05:54Z (train27 = int7 c0583f3a38 GO K1 + train25b, GO M13 fusion ; 7 migrations 202100…202140, 202210, 202220 puis front ; preuve C staging=prod : base 3a61af6f85a5, 35 neuves absentes, 0 version)
+LIBRE 2026-12-06T00:31:17Z (après train27, front prod = 9deda9507b ; base + … + 200300…201990 + 101300 + 202100…202140 + 202210 + 202220)
