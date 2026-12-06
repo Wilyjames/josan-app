@@ -36,3 +36,5 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 09:41Z | S80-text P8 (429afa4127) + edge netz-vorschlaege v13 + netz:signale_server_plan_1204 AN | cmp IDENTIQUE |
 | 06.12 10:05Z | Libellés Netz P8 (d5f6d44218) | cmp IDENTIQUE |
 | 06.12 10:16Z | Registres W2 (baa00c0dff, 3 rouges hérités verts) | cmp IDENTIQUE |
+| 06.12 15:24Z | front ad752bd529 (m3/ab-pose-1206) : libellés alt P8 e688fe7096 + D1 rendu W2 1665c5330f | cmp IDENTIQUE staging/prod |
+| 06.12 15:28Z | clé projekte:ln_abruf_vorschlag_1204 AN (staging + prod) | cmp IDENTIQUE |
