@@ -1664,3 +1664,12 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Bancs M3 82 fichiers UTC + Berlin : verts sauf 3 rouges PRÉEXISTANTS (prod comprise, signalés par K1) : w2-datenschicht P04 ×2, perf-0511/diagnose-register ②.
 - Front : staging 09:05:33Z, prod 09:09:18Z → FIN 09:14:20Z ; bundle index-ZgEHQTGW.js ; carte INCHANGÉE 1421 ; cmp 9686091ea6→ et 41eaefe9d9→79df3b6abc IDENTIQUE ; err24 0 ; smoke propre.
 - Clés AN 09:14:47Z (staging + prod) : planung:index_vereinigen_1206, planung:rt_lesefehler_behalten_1206, planung:uebertragen_material_index_1206, pwa:update_pruefung_bfcache_1206 ; cmp IDENTIQUE ; carte 1425 de930fba841c ; err24 : 1 ligne « Hook ran successfully » (pas d'erreur) ; smoke propre.
+
+## S80-text P8 + edge netz-vorschlaege + netz:signale_server_plan_1204 — 06.12 (M3)
+- Lot m3/s80text-pose-1206 @429afa4127 (p8/s80-text-1206 ; d277885c70 GO RC 09:21Z + fusion automatique de la prod 79df3b6abc, arbre vérifié). Bancs M3 262/262 UTC et Berlin. Condition 6 lue en read only : tagesbericht:netz = an, la clé absente (AUS), staging et prod.
+- Front staging 09:25:05–09:25:42Z ; cmp staging 988ef557… IDENTIQUE avant/après ; err24 0.
+- Edge netz-vorschlaege staging v13 09:26:40–45Z (verify_jwt true inchangé, comme la v12) ; LAUF_VERSION source « netz-vorschlaege 2026-12-06.1 ».
+- Front prod : 1er essai 09:29:34Z refusé par Cloudflare (code 971, limite de débit) — rien déployé ; 2e essai 09:35:41–09:36:09Z code 0. cmp prod f967c8e8… IDENTIQUE (9686091ea6→ et 79df3b6abc→429afa4127) ; carte INCHANGÉE ; err24 0.
+- Edge netz-vorschlaege prod v13 09:40:54–58Z (verify_jwt true inchangé) ; err24 0.
+- Clé netz:signale_server_plan_1204 AN : staging 09:41:08Z, prod 09:41:09Z. cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. Carte prod 1426 clés, 29c973ea06c1.
+- Reste : la Leitung doit dire « Ja » à S104–S108 dans « Verbindungen (Stufe) ». Témoin au prochain lauf : tagesbericht_netz_uhr.letzte_zaehler.links (161 avant).
