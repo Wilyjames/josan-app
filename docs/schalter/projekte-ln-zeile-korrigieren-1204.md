@@ -14,7 +14,23 @@ Wie gestern (« Unbekanntes LN-Feld », Entfernen abgelehnt).
 entfernt die Zeile. Negative Mengen werden abgelehnt.
 
 ## Kontrolle (M3, Staging)
-Erst wenn M11 den Knopf gesetzt hat. Vorher : nichts sichtbar.
+Seit dem 06.12 mit Knopf : siehe Nachtrag unten.
 
 ## Rückweg
 Schlüssel AUS (sofort). Geänderte Zeilen bleiben geändert (Verlauf des Projekts).
+
+## Nachtrag 06.12 (M40-W2, Mission 4 von M3) : der Knopf im Bildschirm
+Der fehlende Knopf ist jetzt da, unter **demselben** Schlüssel (kein neuer Schlüssel ; laut Karte von M3 vom 06.12, 15:20Z, ist er in der Prod AN : **der Knopf ist also ab der Einspielung sichtbar**).
+- Ort : `TrackerLos.jsx`, Tabelle « Erfassung (Leistungsnachweise) » (Los-Ansicht im LV & Lose **und** im Nachtrag-Modell).
+- Nur mit Schreibrecht (`darf`, wie die übrigen Felder der Zeile) : neue Spalte « Aktion », je LN-Zeile ein Knopf « Korrigieren » (44 px).
+- Der Knopf öffnet unter der Tabelle eine Karte : LN-Nr., LN-Datum, Rechnungs-Nr., Mengen je Position des LV (leer oder 0 = keine Menge) ;
+  « Korrektur speichern », « Abbrechen », « Zeile entfernen » (mit Rückfrage « Ja, entfernen » / « Nein »).
+- Geschrieben wird über dieselbe Tür wie heute (`aendern` → Verlauf des Projekts, `projekt_geaendert`), mit den Patches von M10-C5.
+  Die Tür liest den Stand frisch ; hat sich die Zeile inzwischen geändert (anderer Tab), wird **nichts** geschrieben (« Diese LN-Zeile wurde inzwischen geändert »).
+- Negative Mengen werden abgelehnt und genannt. Rechte unverändert.
+- AUS oder ohne Schreibrecht : Bildschirm von gestern, aufs Byte (Bank `offenbach-ln-zeile-geste-1206-aus`). Bank des Geste : `offenbach-ln-zeile-geste-1206`.
+
+### Kontrolle (M3, Staging)
+Projekt mit Nachtrag-Modell, Los öffnen, Zeile « Korrigieren » : eine Menge ändern, speichern → Zeile und Verlauf des Projekts zeigen die Änderung.
+Zweiter Tab mit derselben Zeile : dort speichern → Meldung « inzwischen geändert », nichts geschrieben. « Zeile entfernen » → Rückfrage, dann weg.
+
