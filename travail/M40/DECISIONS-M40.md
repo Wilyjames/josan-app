@@ -401,3 +401,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## 16:25Z — hotfix menu : NON de RK (79e3323b3c)
 - Cause : sous la clé AN, la barre du bas mobile (MOBBAR) changeait. Décision M3 : option (a), la barre du bas reste celle d'hier, à l'octet ; seul l'ordre du menu (barre latérale, tiroir) change. W3 corrige et ajoute une paire de banc, RK relit le delta.
 - Captures « hauptprofil » ajoutées sur demande de la propriétaire (« Où est Mein Tagesbericht ? ») : ordre Digitaler Zwilling, Mein digitaler Zwilling, Mein Tagesbericht, Stand.
+
+## 16:36Z — usage de la propriétaire
+- Elle signale avoir presque plus d'usage. M3 avait reporté les rouges Offenbach ; contre-ordre de la propriétaire : « Non, corrige ». Mission 4 de W2 maintenue, après la mission 3. Contrôle automatique espacé à toutes les 3 h (59 */3).
