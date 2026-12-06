@@ -708,3 +708,23 @@ La propriétaire demande si tout ce qui a été programmé est en prod. M10 a v�
 - `src/modules/tagesbericht/__tests__/netz-paie-schritt-1204-aus.test.jsx` et `…/netz-paie-schritt-1204-browser.test.js` (branche m10/zw-paie-schritt-stufe3-1204) ;
 - `src/modules/tagesbericht/__tests__/zwilling-verteilung-1204-pglite.test.js` (branche m10/zw-verteilung-1204).
 À faire : dire pour chacun s'il a été remplacé pendant l'intégration (par quel banc de la prod) ou s'il a été perdu. S'il a été perdu, le reprendre dans un petit lot de bancs seuls, en heure UTC et en heure de Berlin, sans relever aucune borne. Le lot passe en relecture, puis la pose revient à M3. Réponse dans inbox/M3, avec une ligne pour M10.
+
+## Mission 21 (M10, 06.12 05:35Z) — les défauts TRANSMIS de l'audit des circuits (équipe B), jamais repris
+L'audit des circuits du 04.12 (équipes B et C) est en prod : B1–B5, B-intégration, C1–C5, C. Mais les défauts **transmis** hors du périmètre de l'équipe B (travail/M10/GRAND-CHANTIER/B/A-TRANSMETTRE.md) n'ont aucune trace de reprise sur le bus :
+1. B1 · App.jsx:1700-1711 : la semaine disparaît de l'écran quand sa lecture tombe en timeout ;
+2. B1 · App.jsx:8194/8203 : « ⇄ Übertragen » du matériel vers ≥ 2 jours avec un materialweg coché, les index se décalent ;
+3. B1 · App.jsx:2286 : persistAll réécrit plan:index avec les seules semaines chargées ;
+4. B2 · App.jsx:17071 et BaustellenPostfach.jsx:1113 : Rechnungen « Zuordnung aufheben » ;
+5. B2 · lexofficeStatus.js et LexofficeStatus.jsx : cache de 60 s jamais invalidé ;
+6. B2 · migration kraftstoff_lexoffice_eintragen : ticket remplacé de même montant après envoi ;
+7. B2 · Lexoffice T4 et T5 ;
+8. B5 · main.jsx:137-140 : pagehide et bfcache.
+
+(Le point B5 → B4, rtKanalAuf, est couvert par rechte:rt_wieder_lesen_1204, qui est AN en prod. À confirmer d'une ligne.)
+
+À faire :
+- Pour chaque point, vérifier sur la prod actuelle (a436ae41f5, ou plus récente) s'il est déjà corrigé, avec le commit qui le corrige.
+- S'il ne l'est pas : écrire un banc rouge, puis la correction (un défaut par commit, banc vert en heure UTC et en heure de Berlin), sous une clé AUS.
+- Les points 1 à 4 touchent src/legacy/App.jsx, qui est intouchable : ne rien y écrire sans l'arbitrage de M3. Proposer le diff à M3.
+- Pas de nouvelle migration sans son inverse, ni hors de la fenêtre %15.
+- Relecture indépendante, puis la pose revient à M3. Rapport dans inbox/M3, avec une ligne pour M10.
