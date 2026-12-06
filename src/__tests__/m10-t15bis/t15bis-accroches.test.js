@@ -61,8 +61,9 @@ describe("② clé AN : S104–S108 à la fin, « neu », le « wenn » du lien"
       expect(JSON.stringify(t), d.id).not.toMatch(/Mustermann|Testperson/);
     }
     const s108 = vorschlagText(ZEILE(DRAHT_T15BIS_1204.find((d) => d.id === "S108"), OBJEKT.S108));
-    expect(s108.wenn).toMatch(/steht im Fakt, nicht im Objekt/);
-    expect(s108.wenn).not.toMatch(/stehen im Objekt/);
+    // M40-P8 (06.12) netz-libelles ④ (remarque RC) : le texte ne parle plus de « Fakt »/« Objekt » à la Leitung ; texte exact exigé
+    expect(s108.wenn).toBe("Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen)");
+    expect(s108.wenn).not.toMatch(/stehen im Objekt|Fakt|Objekt/);
   });
   it("les autres clés restent ce qu'elles sont : AN de T15-bis n'allume pas S103", () => {
     _readFromFuerBank({ [CLE]: "an" });

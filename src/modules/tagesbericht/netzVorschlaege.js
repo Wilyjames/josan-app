@@ -112,7 +112,9 @@ const EREIGNIS_TEXT = Object.freeze(Object.fromEntries(Object.entries({
   rechnung: { ausgang_ueberfaellig: "Rechnung überfällig", storno: "Rechnung storniert", bezahlt: "Rechnung bezahlt" },
   verwaltung: { austritt: "Austritt" },
   projektierung: { geprueft: "Plan geprüft" },
-  plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen" },
+  plan: { baustelle_abgeschlossen: "Baustelle abgeschlossen",
+    fahrt_nach_planaenderung: "Fahrt nach Planänderung",
+    schicht_problem: "Schicht mit Problem-Status", fahrzeug_bedarf: "Fahrzeug benötigt", unterkunft_fehlt: "Unterkunft fehlt", material_nicht_bereit: "Material nicht bereit" },   // M40-P8 (06.12) netz-libelles ② : S104, S105, S106, S108 — hier : l'id brut du fait dans le titre du lien (« plan:schicht problem »)   // M40-P8 (06.12) netz-libelles ① : S107 (lot T15-bis, fait sous netz:signale_server_plan_1204 seulement) — hier : « planaenderung » sans umlaut
   material: { miete_ende: "Mietmaterial: Rückgabe fällig", bestand_niedrig: "Mindestbestand unterschritten" },   // M10 T4b/T5b (04.12) : le groupe material (ses faits n'existent que clé AN)
 }).flatMap(([gruppe, faelle]) => Object.entries(faelle).map(([fall, text]) => [`${gruppe}:${fall}`, text]))));
 /** La condition écrite pour la GF, sans les notes internes du lien (« (D2, M3 28.11 ; Schalter …) »). */
@@ -194,7 +196,11 @@ export const GLOCKE_TEXT = Object.freeze(Object.fromEntries([
 ]));
 /** La nature de l'objet d'un fait D2, par groupe (« <groupe>:<fait> »). */
 const EREIGNIS_OBJEKT = Object.freeze({ fuhrpark: "Fahrzeug", rechnung: "Rechnung", verwaltung: "Austritt", projektierung: "Projektierung", plan: "Baustelle", antrag: "Antrag", material: "Material" });   // M10 (04.12) : + material
-const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll", "material:miete_ende": "Mietmaterial", "material:bestand_niedrig": "Artikel" });   // M10 (04.12) : + les deux faits material
+const EREIGNIS_OBJEKT_FALL = Object.freeze({ "fuhrpark:rueckgabe_mangel": "Rückgabe-Protokoll", "material:miete_ende": "Mietmaterial", "material:bestand_niedrig": "Artikel",
+  // M40-P8 (06.12) netz-libelles ③ : les faits T15-bis (sous netz:signale_server_plan_1204 seulement), la nature de leur OBJET — hier : « Baustelle »
+  // pour les cinq (le groupe). Écrit par groupe, sans chaîne « plan:… » (relevé scripts/echtzeit-karte.mjs, voir EREIGNIS_TEXT).
+  ...Object.fromEntries(Object.entries({ schicht_problem: "Schicht", fahrzeug_bedarf: "Fahrzeugbedarf", unterkunft_fehlt: "Unterkunft",
+    fahrt_nach_planaenderung: "Fahrgemeinschaft", material_nicht_bereit: "Materialmeldung" }).map(([fall, text]) => [["plan", fall].join(":"), text])) });   // M10 (04.12) : + les deux faits material
 const MONAT = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 /** Une période du calendrier (netzLauf.js `kalenderFaellig` : « 2026-W49 », « 2026-12 », « 2026-Q4 », « 2026-H2 », « 2026 ») en mots. */
 export function kalenderZeitraum(objekt) {
