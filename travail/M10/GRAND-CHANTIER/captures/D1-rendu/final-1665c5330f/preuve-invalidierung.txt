@@ -1,0 +1,2 @@
+[["akten"],["dateien"],["datencenter"],["dokumente"],["erfahrung"],["erloeszuordnung"],["ketten"],["ln-abruf-dokumente"],["lohn"],["material"],["papierkorb"],["unterweisung"]]
+projekte: false ln-abruf-dokumente: true
