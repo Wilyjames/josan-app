@@ -2227,3 +2227,46 @@ export function _efFuerBank(ms) { _efGesten.clear(); _efFluege.clear(); _efGen.c
 // M10-B1 (04.12.2026) — planFondCas.js : les cartes d'empreintes de la page, et celles des lectures de fond mises de côté.
 function _fondKarten() { return [_gelesen, _gelesenRoh, _k0311Woche]; }
 const _fondBeiseite = new Map();
+
+// ============================================================
+//  06.12.2026 · M10-P (mission 21, point 3 ; défaut transmis par B1, audit des
+//  circuits du 04.12, GRAND-CHANTIER/B/plan-dispo.md ligne 15) —
+//  « WOCHE HINZUFÜGEN » / « KOPIEREN » N'EFFACE PLUS UNE SEMAINE NON LUE DE L'INDEX.
+//  App.jsx `persistAll` écrit `writeIndex(d.weeks.map(w => w.tag))` : l'index
+//  ENTIER réécrit avec les seules semaines que l'écran tient. Une semaine dont
+//  la lecture a échoué au démarrage (`wochenLesen` → null, filtrée) ou pas
+//  encore hydratée en sortait au prochain ajout / copie de semaine : les autres
+//  navigateurs la retiraient, la sauvegarde (backup.js) l'oubliait.
+//  AN, et seulement quand l'appelant le demande (`writeIndex(tags, { vereinigen: true })`,
+//  les écritures PARTIELLES de persistAll — `nur` —, diff d'App.jsx proposé à M3) :
+//  l'index du serveur est relu ; ses semaines que l'écran ne tient pas restent,
+//  après celles de l'écran (dans l'ordre d'hier). Index illisible : refus, comme
+//  la suite F23. Les écritures ENTIÈRES (import, démo, « alles entfernen »)
+//  restent un remplacement : elles ne passent pas `vereinigen`.
+//  INTERRUPTEUR : `read_from["planung:index_vereinigen_1206"] = "an"`.
+//  AUS (défaut, carte illisible comprise), ou sans `vereinigen` : l'app d'hier.
+//  Fiche : docs/schalter/planung-index-vereinigen-1206.md
+//  Banc : src/data/__tests__/m10p-index-vereinigen-1206.test.js
+// ============================================================
+import { schalterAn as _ivSchalterAn } from "../../lib/schalterKarte.js";
+export const PLAN_INDEX_VEREINIGEN_SCHALTER = "planung:index_vereinigen_1206";
+export function planIndexVereinigenAn() { try { return _ivSchalterAn(PLAN_INDEX_VEREINIGEN_SCHALTER) === true; } catch { return false; } }
+{
+  const _ivWriteIndex = planungRepository.writeIndex;
+  planungRepository.writeIndex = function writeIndex(tags, opts) {
+    if (!(opts && opts.vereinigen === true) || !planIndexVereinigenAn()) return _ivWriteIndex.call(this, tags);   // AUS : l'appel d'hier, tel quel (même promesse)
+    return _ivVereinigt.call(this, tags);
+  };
+  async function _ivVereinigt(tags) {
+    const { wert, gefallen } = await sGetStand("plan:index", null);
+    if (wert == null && gefallen) {
+      const e = indexPanne(gefallen); kvPanneMerken("plan:index", e);
+      e.message = "Das Wochenverzeichnis konnte nicht gelesen werden — es wird nicht überschrieben. Bitte erneut versuchen.";
+      throw e;
+    }
+    kvPanneMerken("plan:index", null);
+    const eigene = Array.isArray(tags) ? tags : [];
+    const server = Array.isArray(wert) ? wert : [];
+    return _ivWriteIndex.call(this, [...eigene, ...server.filter((t) => !eigene.includes(t))]);
+  }
+}
