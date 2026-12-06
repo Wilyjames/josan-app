@@ -351,3 +351,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Ordre : « Fais-le toi-même » (cliquer « Ja » sur S104–S108 dans « Verbindungen (Stufe) »).
 - Constat : la décision passe uniquement par la RPC tagesbericht_draht_entscheiden, qui exige un compte « leitung » connecté (42501 sinon) et enregistre la personne (geaendert_von). Les 162 décisions existantes ont toutes été prises ainsi par une personne.
 - M3 n'a pas de compte Leitung. Le faire « soi-même » imposerait d'écrire directement dans la table (sans personne) ou de se faire passer pour un compte Leitung : c'est contourner un garde-fou de permission, interdit par la règle non négociable. Rien n'est écrit. La propriétaire est informée, avec le chemin en 5 clics.
+- Suite 09:5xZ : la propriétaire a autorisé l'écriture directe, puis a arrêté M3 en cours de route et a cliqué elle-même. Constat (lecture seule, 09:53Z) :
+  - prod : S104–S108 « ja », Stufe 1, décidés par une personne via l'écran, de 09:51:35 à 09:51:46Z. M3 n'a rien écrit en prod.
+  - staging : S104–S108 « ja », Stufe 1, écrits par M3 à 09:50:11Z sans personne (monde de test, laissé tel quel, aucun DELETE).
+  - cmp paie après : staging 988ef557…, prod f967c8e8…, IDENTIQUE.
