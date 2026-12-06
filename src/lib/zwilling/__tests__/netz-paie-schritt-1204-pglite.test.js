@@ -31,9 +31,12 @@ const MIGK = lies("supabase/migrations/20261204200310_netz_kunde_stufe3.sql");
 const INV = lies("supabase/rollback/20261204200300_netz_paie_schritt_inverse.sql");
 const INVK = lies("supabase/rollback/20261204200310_netz_kunde_stufe3_inverse.sql");
 const INVV = lies("supabase/rollback/20261204200320_netz_stufe3_vorschlag_inverse.sql");
+// M40-W2 (06.12) : 20261206110000 redéfinit netz_kunde_stufe3_geld et netz_geld_stufe1_verlauf APRÈS ce lot (lignes « -- W2 1206 »,
+// sous la clé kunde seulement) : son inverse ouvre la chaîne de la BASE (ordre inverse strict de la pose). Ajout de liste.
+const INVW2 = lies("supabase/rollback/20261206110000_netz_kunde_stufe3_rechnung_inverse.sql");
 const md5 = (s) => crypto.createHash("md5").update(s).digest("hex");
 const korpus = (s, name) => { const i = s.indexOf(`create or replace function public.${name}(`); const a = s.indexOf("as $$", i) + 5; return s.slice(a, s.indexOf("$$;", a)); };
-const ohneT14 = (s) => s.split("\n").filter((l) => !l.includes("-- lot T14")).join("\n");
+const ohneT14 = (s) => s.split("\n").filter((l) => !l.includes("-- lot T14") && !l.includes("-- W2 1206")).join("\n");   // M40-W2 (06.12) : et les lignes de 20261206110000, posée après
 const START = {
   netz_motor_schutz: korpus(lies("supabase/migrations/20261202000520_netz_echt_alles.sql"), "netz_motor_schutz"),
   netz_motor_stufe: korpus(lies("supabase/migrations/20261204200000_netz_geld_stufe1.sql"), "netz_motor_stufe"),
@@ -75,7 +78,7 @@ const als = async (k, sql, p) => {
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
 const ohne = (k) => q("update public.app_config set value = value - $1 where key = 'read_from'", [k]);
-const BASIS = [INVV, INVK, INV];
+const BASIS = [INVW2, INVV, INVK, INV];   // M40-W2 (06.12) : 20261206110000⁻¹ d'abord
 async function imTx(fn, { basis = false } = {}) {
   await db.exec("begin");
   try {
