@@ -355,3 +355,10 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   - prod : S104–S108 « ja », Stufe 1, décidés par une personne via l'écran, de 09:51:35 à 09:51:46Z. M3 n'a rien écrit en prod.
   - staging : S104–S108 « ja », Stufe 1, écrits par M3 à 09:50:11Z sans personne (monde de test, laissé tel quel, aucun DELETE).
   - cmp paie après : staging 988ef557…, prod f967c8e8…, IDENTIQUE.
+
+## 06.12 10:3xZ — Ordre : « tout le jumeau numérique au niveau 3, sauf la paie »
+- Constat (lecture seule, prod) : la décision du 02.12 (version 3 « alles » : testmodus false, niveau 3 partout, paie ≤ 1) a été mise en PAUSE depuis le cockpit le 03.12 à 07:28Z (version 4 « Im Cockpit pausiert », retour à la version 1 : testmodus true, niveau 1 partout). C'est toujours l'état en vigueur.
+- Toutes les clés nécessaires sont AN : motor, stufen, schutz_erweitert, echtbetrieb_freigabe, echt_anwenden, echt_alles, echt_fortsetzen, steuerung, pause_fragt ; testmodus_1201 AUS.
+- Chemin prévu et vérifié : bouton « ▶ Automatik fortsetzen » du cockpit (RPC netz_echt_fortsetzen, Leitung seule). Il remet la décision « alles » à l'identique : niveau 3, paie ≤ 1, éléments non classés (« neu ») ≤ 1 jusqu'à l'Einstufung.
+- M3 ne peut pas l'appeler (compte Leitung exigé). Recopier la logique à la main serait contourner un garde-fou ET risquer une erreur sur les plafonds par élément. Recommandation : la propriétaire clique (≈ 10 s). M3 vérifie ensuite (netz_motor_werte, cmp paie) et liste les éléments « neu » à classer.
+- netz:kunde_stufe3_1204 reste AUS (refus de la propriétaire).
