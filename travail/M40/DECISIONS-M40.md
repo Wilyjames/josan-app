@@ -335,3 +335,9 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - (1) Lettres F/K/L/M : « oui fais-le toi-même ». M3 pose les lettres manquantes sur les projets Büro de prod, selon la proposition du code (lnNummerKern VORSCHLAEGE, préremplie dans ProjektLnModus) : une lettre par projet, aucune en double ; F déjà posée en prod. Écriture gardée (CAS sur version de state:projekte, aucun nom imprimé), staging d'abord, cmp avant/après. Puis M3 allume ln:mail_nummer_pflicht_1204 (cle-an.sh).
 - (2) S57/S90 lisant des noms côté serveur : « oui j'autorise ». netz:signale_server_plan_1204 pourra passer AN après : S80 posé (fait 05:18Z), correction du texte `wenn` S108 + commentaire de drahtT15bis.js (condition RC revue S80 pt 6), revue indépendante, pose du front, puis cle-an.sh avec cmp.
 - 05:38Z : fait. Lettres posées, ln:mail_nummer_pflicht_1204 AN.
+
+## 06.12 05:47Z — Inventaire des clés et propriétaire « tout allumé sauf mes refus »
+- Inventaire : travail/M3/INVENTAIRE-CLES-1206.md. Rien à allumer sans lot.
+- Edge netz-vorschlaege : validée par la propriétaire (06.12) → redéployée avec le lot accroches S104 (P8), puis netz:signale_server_plan_1204 AN.
+- projekte:ln_abruf_vorschlag_1204 : M3 accepte les diffs M11 (a)(b)(c) de d1-abruf.md ; raccordement confié à M40-W1 ; puis revue, pose, AN.
+- e2-stammdaten : déjà corrigé (train25), 8/8 UTC+Berlin sur la prod actuelle.
