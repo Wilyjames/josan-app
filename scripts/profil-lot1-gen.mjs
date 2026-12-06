@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { weltAufbauen } from "../src/__tests__/m2-s-droits/_welt.js";
-import { P1_FUNKTIONEN, mitP1Zeilen, mitKoerper } from "../src/modules/tagesbericht/__tests__/_profil-empfang-zeilen.js";
+import { P1_FUNKTIONEN, mitP1Zeilen } from "../src/modules/tagesbericht/__tests__/_profil-empfang-zeilen.js";
 
 export const P1_MIGRATION = "20261206120500_netz_profil_empfang.sql";
 const MIG = path.join(process.cwd(), "supabase/migrations", P1_MIGRATION);
@@ -22,10 +22,14 @@ const ZU = "-- <<< lot P1";
 export async function p1Bloecke(db) {
   const neu = [], alt = [];
   for (const [name, sig] of Object.entries(P1_FUNKTIONEN)) {
-    const r = (await db.query("select prosrc s, pg_get_functiondef(oid) d from pg_proc where oid = $1::regprocedure", [sig])).rows[0];
-    const def = r.d.replace(/\s+$/, "");
-    alt.push(`-- ${name} : corps d'hier\n${def};`);
-    neu.push(`-- ${name} : corps en vigueur + lignes « -- lot P1 »\n${mitKoerper(def, r.s, mitP1Zeilen(name, r.s))};`);
+    const r = (await db.query(`select p.prosrc s, pg_get_function_arguments(p.oid) a, pg_get_function_result(p.oid) t, p.provolatile v,
+        p.prosecdef d, p.proconfig::text c, l.lanname l from pg_proc p join pg_language l on l.oid = p.prolang where p.oid = $1::regprocedure`, [sig])).rows[0];
+    if (!r.d || r.c !== '{"search_path=\\"\\""}' || r.l !== "plpgsql" || r.s.includes("$$")) throw new Error(`lot P1 : ${name} — forme inattendue (${r.c}, ${r.l})`);
+    const vol = { v: "volatile", s: "stable", i: "immutable" }[r.v];
+    // la forme de la maison (lue par les bancs : « create or replace function public.<nom>( » … « as $$ » … « $$; »)
+    const kopf = `create or replace function public.${name}(${r.a})\nreturns ${r.t}\nlanguage plpgsql\n${vol}\nsecurity definer\nset search_path = ''\nas $$`;
+    alt.push(`-- ${name} : corps d'hier\n${kopf}${r.s}$$;`);
+    neu.push(`-- ${name} : corps en vigueur + lignes « -- lot P1 »\n${kopf}${mitP1Zeilen(name, r.s)}$$;`);
   }
   return { neu: neu.join("\n\n"), alt: alt.join("\n\n") };
 }

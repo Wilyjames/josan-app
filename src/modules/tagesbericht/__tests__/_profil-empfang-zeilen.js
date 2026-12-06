@@ -81,10 +81,3 @@ export function mitP1Zeilen(funktion, prosrc) {
   return zeilen.join("\n");
 }
 
-/** Le texte « create or replace » d'une fonction (pg_get_functiondef) dont le corps est remplacé par `body`. */
-export function mitKoerper(def, alt, body) {
-  const t = String(def);
-  const i = t.indexOf(alt);
-  if (i < 0 || t.indexOf(alt, i + 1) >= 0) throw new Error("lot P1 : corps introuvable dans la définition");
-  return t.slice(0, i) + body + t.slice(i + alt.length);
-}

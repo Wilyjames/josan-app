@@ -21,12 +21,13 @@ $inv$;
 
 -- >>> lot P1 : CORPS D'HIER (scripts/profil-lot1-gen.mjs) — ne pas éditer à la main
 -- tagesbericht_ablauf_schreiben : corps d'hier
-CREATE OR REPLACE FUNCTION public.tagesbericht_ablauf_schreiben(p_ablauf jsonb)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.tagesbericht_ablauf_schreiben(p_ablauf jsonb)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
 declare
   v_konto text := public.tagesbericht_ablauf_konto();
   v_id text;
@@ -156,15 +157,16 @@ begin
    where a.id = v_id;
   return public.tagesbericht_ablauf_json(v_id);
 end;
-$function$;
+$$;
 
 -- tagesbericht_ablauf_empfaenger : corps d'hier
-CREATE OR REPLACE FUNCTION public.tagesbericht_ablauf_empfaenger(p_funktion text, p_datum date)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.tagesbericht_ablauf_empfaenger(p_funktion text, p_datum date)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
 declare
   v_konto text := public.tagesbericht_ablauf_konto();
   v_heute date := public.tagesbericht_heute();
@@ -228,15 +230,16 @@ begin
                             'besetzt', coalesce(array_length(v_ids, 1), 0) > 0,
                             'empfaenger', to_jsonb(v_ids));
 end;
-$function$;
+$$;
 
 -- tagesbericht_ablauf_weitergabe_eintragen : corps d'hier
-CREATE OR REPLACE FUNCTION public.tagesbericht_ablauf_weitergabe_eintragen(p_kette_id text, p_nr integer)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.tagesbericht_ablauf_weitergabe_eintragen(p_kette_id text, p_nr integer)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
 declare
   v_konto    text := public.tagesbericht_ablauf_konto();
   v_heute    date := public.tagesbericht_heute();
@@ -356,15 +359,16 @@ begin
   end if;
   return jsonb_build_object('kette_id', p_kette_id, 'nr', p_nr, 'eingetragen', p_nr + 1, 'unveraendert', false);
 end;
-$function$;
+$$;
 
 -- netz_motor_ticken : corps d'hier
-CREATE OR REPLACE FUNCTION public.netz_motor_ticken()
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.netz_motor_ticken()
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
 declare
   u public.netz_motor_uhr;
   w jsonb;
@@ -908,15 +912,16 @@ begin
                             'ausgefuehrt', n_exec, 'glocken', n_glocken, 'gekappt', n_gekappt,
                             'vorgeschlagen', n_vorg, 'wuerde_laeuten', n_wuerde);   -- M9 (01.12) netz-motor-3 H (hier : sans vorgeschlagen / wuerde_laeuten)
 end;
-$function$;
+$$;
 
 -- netz_motor_ausfuehren : corps d'hier
-CREATE OR REPLACE FUNCTION public.netz_motor_ausfuehren(p_id uuid, p_wer text)
- RETURNS text
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
+create or replace function public.netz_motor_ausfuehren(p_id uuid, p_wer text)
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
 declare
   a public.netz_motor_aktionen;
   v public.netz_motor_vorgaenge;
@@ -1048,7 +1053,7 @@ begin
    where x.id = a.id;
   return v_ergebnis;
 end;
-$function$;
+$$;
 -- <<< lot P1
 
 drop function if exists public.netz_profil_empfang(text);
