@@ -7,6 +7,8 @@
 //   ② titre lisible : la source des 5 liens est un libellé allemand, jamais l'id brut du fait (« plan:… », « _ ») ;
 //   ③ Anlass juste par lien : la nature de l'OBJET du fait (Schicht, Fahrzeugbedarf, Unterkunft, Fahrgemeinschaft,
 //      Materialmeldung), plus « Baustelle » pour les cinq ; plan:baustelle_abgeschlossen garde « Baustelle » ;
+//   ④ (remarque de RC, M3 09:22Z) le texte de S108 montré à la Leitung ne parle ni de « Fakt » ni d'« Objekt » (termes
+//      techniques) : le Stand est « mit der Meldung mitgelesen » ;
 //  DONNÉES INVENTÉES (ids d'app). Aucun nom de personne, aucune donnée de paie.
 // ============================================================
 import { createHash } from "node:crypto";
@@ -79,5 +81,16 @@ describe("③ Anlass juste par lien (S104–S108)", () => {
     _readFromFuerBank({});
     expect(vorschlagText({ tun: "starten", ablauf_id: "x", nr: null, anlass: "plan:baustelle_abgeschlossen:b-1", quelle: "ereignis:plan:baustelle_abgeschlossen",
       draht_id: null, stufe: 1, objekt: "b-1" }).anlass).toBe("Baustelle");
+  });
+});
+
+const WENN_S108 = "Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen)";
+describe("④ texte de S108 sans « Fakt » ni « Objekt » (remarque RC)", () => {
+  it("la proposition et la vue Verbindungen (clé AN)", () => {
+    expect(anText("S108").wenn).toBe(WENN_S108);
+    _readFromFuerBank({ [T15BIS_SCHALTER]: "an" });
+    const e = verbindungenSicht([], { modelle: M5 }).eintraege.find((x) => x.id === "S108");
+    expect(e.wenn).toBe(WENN_S108);
+    expect(`${e.wenn} ${anText("S108").wenn}`).not.toMatch(/Fakt|Objekt/);
   });
 });

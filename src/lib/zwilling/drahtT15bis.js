@@ -58,7 +58,7 @@ export const DRAHT_T15BIS_1204 = Object.freeze([
   //  josan, fremd, unbekannt, eigentum_ungemessen) et porte les 3 textes de entscheidungen.js (textJeStand) ; la part « Engpass »
   //  (plan × stock) reste au navigateur (20261204202140 ; juge = material/nichterhalten.js#materialNichtErhaltenQuelle, banc t15bis-s80-pglite)
   Object.freeze({ id: "S108", von: `ereignis:${T15BIS_FAKTEN.S80}`, nach: "material_verlust", wirkung: "startet", zwilling: "S80",
-    wenn: "Material als nicht erhalten gemeldet und noch nicht übergeben; der Stand (Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen) steht im Fakt, nicht im Objekt (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
+    wenn: "Material als nicht erhalten gemeldet und noch nicht übergeben; ob Fremdfirma, Eigentümer offen oder Eigentum nicht gelesen, wird mit der Meldung mitgelesen (vom Server gelesen) (M10 T15-bis 04.12 ; Schalter netz:signale_server_plan_1204)" }),
 ]);
 
 /** true | false. `lesen` : la carte read_from (edge : un objet, seul "an" allume) OU un lecteur (app :
