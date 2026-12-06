@@ -143,7 +143,7 @@ export function geldStufe1Von(verlauf) {
   GELD_MEMO.set(verlauf, r);
   return r;
 }
-/** M40-W2 (06.12) 20261206110000 : sous netz:kunde_stufe3_1204, verlauf.geld_stufe1.kunde_geld = les gestes « kunde » que le
+/** M40-W2 (06.12) 20261206110300 : sous netz:kunde_stufe3_1204, verlauf.geld_stufe1.kunde_geld = les gestes « kunde » que le
  *  moteur garde ≤ 1 (classe, mot d'argent, racine de facturation, étape d'un Ablauf « paie ») : « ablauf:… », « schritt:…#n »,
  *  « signal:… » (pseudonymisé). → Set, ou null : ABSENT = le jumeau d'hier, à l'octet. Mémorisé par verlauf. */
 const KUNDE_GELD_MEMO = new WeakMap();
@@ -159,7 +159,7 @@ export function kundeGeldVon(verlauf) {
  *  sujet est classé geld / kunde par l'Einstufung) — la paie garde sa règle. */
 export function geldGeste(geld, schutz, ablauf, nr, signal, kundeFrei = false, kundeGeld = null) {   // M40-T14F (04.12) décision M10 87 : kundeFrei = verlauf.geld_stufe1.kunde_frei === true (clé serveur netz:kunde_stufe3_1204, 20261204200310) (hier : —) · M40-W2 (06.12) kundeGeld = kundeGeldVon(verlauf) (hier : —)
   if (!geld || schutz === "paie") return false;
-  if (schutz === "kunde" && kundeFrei && kundeGeld && ((ablauf != null && kundeGeld.has(nr != null ? `schritt:${ablauf}#${nr}` : `ablauf:${ablauf}`)) || (signal != null && kundeGeld.has(`signal:${signal}`)))) return true;   // M40-W2 (06.12) 20261206110000 : le geste « kunde » que le moteur garde ≤ 1 (facturation, étape d'un Ablauf « paie »…) (hier : —)
+  if (schutz === "kunde" && kundeFrei && kundeGeld && ((ablauf != null && kundeGeld.has(nr != null ? `schritt:${ablauf}#${nr}` : `ablauf:${ablauf}`)) || (signal != null && kundeGeld.has(`signal:${signal}`)))) return true;   // M40-W2 (06.12) 20261206110300 : le geste « kunde » que le moteur garde ≤ 1 (facturation, étape d'un Ablauf « paie »…) (hier : —)
   return schutz === "geld" || (schutz === "kunde" && !kundeFrei) || (ablauf != null && geld.has(`ablauf:${ablauf}`))
     || (ablauf != null && nr != null && geld.has(`schritt:${ablauf}#${nr}`)) || (signal != null && geld.has(`signal:${signal}`));
 }

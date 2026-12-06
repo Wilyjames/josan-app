@@ -30,7 +30,7 @@ Mit diesem Schlüssel AN wäre der Zwilling **strenger** als der Motor (« Simul
 auf 3). Vorgeschlagene Zeile für den Integrator (A13 / A1), nicht in diesem Los geschrieben:
 `|| (schutz === "kunde" && !kundeFrei)` mit `kundeFrei = verlauf.geld_stufe1.kunde_frei === true`.
 
-## Nachtrag 06.12 — Ja der Eigentümerin (~13:05Z); Rechnung und Lohn-Schritte bleiben ≤ 1 (`20261206110000`)
+## Nachtrag 06.12 — Ja der Eigentümerin (~13:05Z); Rechnung und Lohn-Schritte bleiben ≤ 1 (`20261206110300`)
 M3 hat in der Produktion (nur lesend) gemessen: mit dem Schlüssel AN stiegen 46 Gesten auf 3, darunter Gesten der
 **Fakturierung**, die das Geld-Wort nicht sieht (Rechnung, Storno, Lexoffice, abrechnen), und Schritte von Abläufen, die
 der Richter « paie » nennt. Entscheidung M3 (13:12Z), **nur unter diesem Schlüssel**:
@@ -43,8 +43,8 @@ der Richter « paie » nennt. Entscheidung M3 (13:12Z), **nur unter diesem Schl�
 Beide Regeln stehen hinter `netz_kunde_stufe3_tx()`: Schlüssel AUS = gestern Byte für Byte (auch die Motive von
 `netz_stufe3_grund`). Der Zwilling: `netz_geld_stufe1_verlauf` liefert unter beiden Schlüsseln zusätzlich `kunde_geld`
 (die kunde-Gesten, die der Motor ≤ 1 hält); `geldGeste` liest sie — der Zwilling ist so streng wie der Motor.
-Migration `supabase/migrations/20261206110000_netz_kunde_stufe3_rechnung.sql`, Inverse
-`supabase/rollback/20261206110000_netz_kunde_stufe3_rechnung_inverse.sql` (nie automatisch; 55000 unter dem Schlüssel).
+Migration `supabase/migrations/20261206110300_netz_kunde_stufe3_rechnung.sql`, Inverse
+`supabase/rollback/20261206110300_netz_kunde_stufe3_rechnung_inverse.sql` (nie automatisch; 55000 unter dem Schlüssel).
 Banc: `src/lib/zwilling/__tests__/netz-kunde-stufe3-rechnung-1206-pglite.test.js` (Katalog 1204, 304 Gesten: vorher 47
 steigende Gesten, nachher 16 — Audit-Probe, LN-Anforderung, Baustellenende #1/#4, neue Baustelle #2/3/5/6,
 Nichtkonformität #1–4, Sicherungsplan #1).
@@ -73,3 +73,13 @@ Steigerungen, nur von ≤ 1, nie eine Geld-Klasse; Geld-Wörter), ⑤ Rechte, �
 ## Fragen an die Eigentümerin
 1. Ist « kunde » ohne Geld (Nachtrag, Angebot, LN, Kundenkontakt) frei (Stufe 3) — oder bleibt alles Kundenbezogene ≤ 1
    wie unter T0?
+
+## Nachtrag 06.12 (2) — NEIN von RK (16:11Z), Entscheidungen M3 (DECISIONS-M40, 16:1xZ)
+Migration umnummeriert : **20261206110300** (statt 110000 : Minute 00 verboten). Gleicher Schlüssel, AUS weiterhin gestern aufs Byte.
+- **Signale** `schritt:<id>#<n>`, `ende:<id>`, `kette:<id>` werden unter dem Schlüssel auf ihren Ablauf (und ihren Schritt) aufgelöst und
+  laufen durch ①, ② und ③. `glocke:`, `regel:`, `ereignis:` werden weiter nach ihrem eigenen Text beurteilt.
+  Ein `kette:`-Signal, dessen Name kein Ablauf ist (z. B. `kette:neuer_auftrag`), bleibt ≤ 1 (im Zweifel Geld, wie ein unlesbarer Ablauf).
+- **③ neu** : ein Schritt (oder ein solches Signal) eines Ablaufs, den der Richter auf Ablauf-Ebene « geld » nennt, bleibt ≤ 1.
+- **Wurzeln** : « abrechn » → « abrech » (abrechenbar) ; neu « angebot » (ausschreibung_angebot, neue_baustelle « vom Angebot … »).
+- Gemessen (Bank, 304 Gesten + 40 « kunde »-Signale × 4 Aktionen) : Gesten 47 → 12, Signale 33 → 16 ; Welt mit den Titeln der SAISIE
+  (20261202000100) : Gesten 64 → 19, Signale 33 → 16. Listen : Banken `netz-kunde-stufe3-rechnung-1206-pglite` und `…-saisie-pglite`.

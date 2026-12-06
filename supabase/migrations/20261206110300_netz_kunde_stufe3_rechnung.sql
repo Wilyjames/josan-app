@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261206110000 · NETZ — « KUNDE » NIVEAU 3 : LA FACTURATION ET LES ÉTAPES DE PAIE RESTENT ≤ 1 (M40-W2, 06.12 ; décision M3
+-- 20261206110300 · NETZ — « KUNDE » NIVEAU 3 : LA FACTURATION ET LES ÉTAPES DE PAIE RESTENT ≤ 1 (M40-W2, 06.12 ; décision M3
 -- 13:12Z après le OUI de la propriétaire à netz:kunde_stufe3_1204). BROUILLON W2 — POSÉ PAR M3 SEULEMENT.
 -- Prérequis : 20261204200310 (netz_kunde_stufe3_*, en vigueur), 20261204200300 (netz_motor_schutz par étape), 20261204200000.
 --
@@ -14,6 +14,12 @@
 --        recopié netz_kunde_stufe3_geldwort reste À L'OCTET (le banc T14 le compare à netz_schutz_wortliste) et la liste
 --        globale netz_schutz_wortliste n'est PAS touchée : la paie et le reste ne bougent pas ;
 --   ② une ÉTAPE d'un Ablauf dont le juge rend « paie » (netz_motor_schutz(ablauf, null, null)) reste ≤ 1.
+--   NON de RK (16:11Z) → décisions M3 (DECISIONS-M40, 16:1xZ), même clé :
+--   R1 les signaux schritt:<id>#<n>, ende:<id>, kette:<id> se résolvent vers leur Ablauf (et leur étape) et passent par ①, ② et ③ ;
+--      glocke:/regel:/ereignis: restent jugés sur leur propre texte ;
+--   ③ une étape (ou un tel signal) d'un Ablauf que le juge rend « geld » au niveau de l'Ablauf reste ≤ 1 (argent ≤ 1 du 04.12) ;
+--   racines : « abrechn » devient « abrech » (abrechenbar) ; « angebot » s'ajoute (ausschreibung_angebot#6 et voisins).
+--   R2 : renumérotée 20261206110000 → 20261206110300 (minute 03).
 --   Les deux règles sont derrière netz_kunde_stufe3_tx() DANS netz_kunde_stufe3_geld : clé AUS, la fonction rend ce qu'elle
 --   rendait (aussi pour netz_stufe3_grund de 20261204200320, qui l'appelle pour nommer le motif « kunde » / « geld »).
 -- LE JUMEAU : netz_geld_stufe1_verlauf (branche des deux clés AN seulement) porte en plus `kunde_geld`, la liste des gestes
@@ -23,7 +29,7 @@
 --   lignes, et la virgule rendue à « end)); », le corps de départ À L'OCTET : le banc compare). NEUVE : netz_kunde_stufe3_rechnungswort.
 -- Clé AUS : moteur, verlauf et proposition d'hier À L'OCTET. PAIE : rien lu (seule la CLASSE du juge, comme le moteur).
 --   search_path '', SECURITY DEFINER, droits réémis À L'IDENTIQUE (service_role seul). 0 DELETE. Aucune table.
--- Inverse : supabase/rollback/20261206110000_netz_kunde_stufe3_rechnung_inverse.sql (JAMAIS JOUÉ D'OFFICE ; 55000 sous la clé).
+-- Inverse : supabase/rollback/20261206110300_netz_kunde_stufe3_rechnung_inverse.sql (JAMAIS JOUÉ D'OFFICE ; 55000 sous la clé).
 -- Fiche : docs/schalter/netz-kunde-stufe3-1204.md · Banc : src/lib/zwilling/__tests__/netz-kunde-stufe3-rechnung-1206-pglite.test.js
 -- =============================================================================
 
@@ -40,7 +46,7 @@ declare
 begin
   v := replace(replace(replace(replace(v, 'ä', 'ae'), 'ö', 'oe'), 'ü', 'ue'), 'ß', 'ss');
   v := replace(replace(replace(v, 'Ä', 'ae'), 'Ö', 'oe'), 'Ü', 'ue');
-  return v ~ '(rechnung|storno|lexoffice|abrechn|faktur|gutschrift)';
+  return v ~ '(rechnung|storno|lexoffice|abrech|faktur|gutschrift|angebot)';
 end;
 $$;
 revoke all on function public.netz_kunde_stufe3_rechnungswort(text) from public, anon, authenticated;
@@ -57,11 +63,20 @@ as $$
 declare
   v_a public.tagesbericht_ablaeufe;
   v_text text := coalesce(p_ablauf, '') || ' ' || coalesce(p_signal, '');
+  v_sab text;   -- W2 1206 : l'Ablauf d'un signal schritt:/ende:/kette: (sous la clé seulement)
+  v_snr int;   -- W2 1206 : son étape (schritt:<id>#<n>)
 begin
   if p_schutz = 'geld' then
     return true;
   end if;
-  if public.netz_kunde_stufe3_tx() and p_ablauf is not null and p_nr is not null and public.netz_motor_schutz(p_ablauf, null, null) = 'paie' then   -- W2 1206 ② : sous la clé, une étape d'un Ablauf que le juge rend « paie » reste ≤ 1 (hier : —)
+  if public.netz_kunde_stufe3_tx() and p_ablauf is null and p_signal ~ '^schritt:[^#]+#[0-9]+$' then   -- W2 1206 R1 (RK, décision M3 16:1xZ) : le signal d'une étape se résout vers son Ablauf et son étape (hier : texte du signal seul)
+    v_sab := substring(p_signal from '^schritt:([^#]+)#');   -- W2 1206
+    v_snr := substring(p_signal from '#([0-9]+)$')::int;   -- W2 1206
+  elsif public.netz_kunde_stufe3_tx() and p_ablauf is null and p_signal ~ '^(ende|kette):.+$' then   -- W2 1206 : ende:<id> et kette:<id> se résolvent vers leur Ablauf
+    v_sab := regexp_replace(p_signal, '^(ende|kette):', '');   -- W2 1206
+  end if;   -- W2 1206
+  if public.netz_kunde_stufe3_tx() and ((p_ablauf is not null and p_nr is not null) or v_sab is not null)   -- W2 1206 ② et ③ : sous la clé, une étape (ou le signal d'une étape, d'une fin, d'une chaîne) d'un Ablauf
+     and public.netz_motor_schutz(coalesce(p_ablauf, v_sab), null, null) in ('paie', 'geld') then   -- W2 1206 que le juge rend « paie » ou « geld » AU NIVEAU DE L'ABLAUF reste ≤ 1 (hier : —)
     return true;   -- W2 1206
   end if;   -- W2 1206
   perform public.netz_schutz_cache(true);
@@ -81,7 +96,13 @@ begin
                      from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s
                     where p_nr is null or (s ->> 'nr') = p_nr::text), '');
   end if;
-  if public.netz_kunde_stufe3_tx() and public.netz_kunde_stufe3_rechnungswort(v_text) then return true; end if;   -- W2 1206 ① : sous la clé, une racine de facturation (Rechnung, Storno, Lexoffice, abrechnen, Faktur, Gutschrift) reste ≤ 1 (hier : —)
+  if v_sab is not null then   -- W2 1206 : le signal résolu lit le texte de son Ablauf (nom, fonction et titre de l'étape — toutes les étapes pour ende:/kette:)
+    select * into v_a from public.tagesbericht_ablaeufe a where a.id = v_sab;   -- W2 1206
+    if v_a.id is null then return true; end if;   -- W2 1206 : Ablauf illisible : dans le doute, de l'argent (comme pour un geste)
+    v_text := v_text || ' ' || coalesce(v_a.name, '') || ' ' || coalesce((select string_agg(coalesce(s ->> 'funktion_id', '') || ' ' || coalesce(s ->> 'titel', ''), ' ')   -- W2 1206
+      from jsonb_array_elements(case when jsonb_typeof(v_a.schritte) = 'array' then v_a.schritte else '[]'::jsonb end) s where v_snr is null or (s ->> 'nr') = v_snr::text), '');   -- W2 1206
+  end if;   -- W2 1206
+  if public.netz_kunde_stufe3_tx() and public.netz_kunde_stufe3_rechnungswort(v_text) then return true; end if;   -- W2 1206 ① : sous la clé, une racine de facturation (Rechnung, Storno, Lexoffice, abrech…, Faktur, Gutschrift, Angebot) reste ≤ 1 (hier : —)
   return public.netz_kunde_stufe3_geldwort(v_text);
 end;
 $$;

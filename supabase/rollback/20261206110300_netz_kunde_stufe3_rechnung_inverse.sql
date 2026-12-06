@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261206110000_netz_kunde_stufe3_rechnung.sql (M40-W2, 06.12) — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
+-- INVERSE de 20261206110300_netz_kunde_stufe3_rechnung.sql (M40-W2, 06.12) — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que read_from["netz:kunde_stufe3_1204"] = "an".
 -- ① netz_kunde_stufe3_geld et ② netz_geld_stufe1_verlauf reprennent le corps de 20261204200310 À L'OCTET ;
 -- ③ netz_kunde_stufe3_rechnungswort tombe. Mêmes droits. Aucune table, aucune donnée. 0 DELETE.
@@ -7,7 +7,7 @@
 do $inv$
 begin
   if coalesce((select value->>'netz:kunde_stufe3_1204' from public.app_config where key='read_from'),'') = 'an' then
-    raise exception 'Inverse 20261206110000 refusé : netz:kunde_stufe3_1204 est an' using errcode = '55000';
+    raise exception 'Inverse 20261206110300 refusé : netz:kunde_stufe3_1204 est an' using errcode = '55000';
   end if;
 end
 $inv$;

@@ -3666,7 +3666,7 @@
     "20261206100000": [
       "koerper:netz_plan_s80_fakten(p_heute date)"
     ],
-    "20261206110000": [
+    "20261206110300": [
       "funktion:netz_kunde_stufe3_rechnungswort(p_text text)",
       "koerper:netz_geld_stufe1_verlauf(p_salz text)",
       "koerper:netz_kunde_stufe3_geld(p_ablauf text, p_nr integer, p_signal text, p_schutz text)",

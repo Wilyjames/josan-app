@@ -133,7 +133,7 @@ describe("① condition 4 (arbitrage M3) : le dernier corps du jumeau après rej
     expect(g).toContain("'kunde_frei', true");
     // netz_geld_stufe1_verlauf est une fonction NEUVE de T0 (sans marque par ligne) : le corps en base, lignes T14 retirées, = le corps de T0 à l'octet
     const korpus = (t, fn) => { const i = t.indexOf(`create or replace function public.${fn}(`); const a = t.indexOf("as $$", i) + 5; return t.slice(a, t.indexOf("$$;", a)); };
-    const ohneT14 = (t) => t.split("\n").filter((l) => !l.includes("-- lot T14") && !l.includes("-- W2 1206")).join("\n");   // M40-W2 (06.12) : et les lignes de 20261206110000, posée après
+    const ohneT14 = (t) => t.split("\n").filter((l) => !l.includes("-- lot T14") && !l.includes("-- W2 1206")).join("\n");   // M40-W2 (06.12) : et les lignes de 20261206110300, posée après
     const prosrc = (await eins("select prosrc p from pg_proc where oid = 'public.netz_geld_stufe1_verlauf(text)'::regprocedure")).p;
     expect(ohneT14(prosrc)).toBe(korpus(lies("supabase/migrations/20261204200000_netz_geld_stufe1.sql"), "netz_geld_stufe1_verlauf"));
     // le même corps que le dernier fichier qui le définit, dans l'ordre de pose
@@ -142,7 +142,7 @@ describe("① condition 4 (arbitrage M3) : le dernier corps du jumeau après rej
     // sur la branche du lot : 200000 (T0) ; sur la chaîne de l'intégration 6 : 200010 (G2 × T0, intégration 5), qui garde la ligne « -- lot T0 »
     expect(["20261204200000_netz_geld_stufe1.sql", "20261204200010_netz_zwilling_verlauf_g2_t0.sql"]).toContain(dernier("netz_zwilling_verlauf"));
     expect(lies(`supabase/migrations/${dernier("netz_zwilling_verlauf")}`)).toContain("|| public.netz_geld_stufe1_verlauf(v_salz)   -- lot T0");
-    expect(dernier("netz_geld_stufe1_verlauf")).toBe("20261206110000_netz_kunde_stufe3_rechnung.sql");   // M40-W2 (06.12) : hier 200310 ; 20261206110000 le redéfinit (corps de 200310 + lignes « -- W2 1206 »)
+    expect(dernier("netz_geld_stufe1_verlauf")).toBe("20261206110300_netz_kunde_stufe3_rechnung.sql");   // M40-W2 (06.12) : hier 200310 ; 20261206110300 le redéfinit (corps de 200310 + lignes « -- W2 1206 »)
     expect(prosrc).toBe(korpus(lies(`supabase/migrations/${dernier("netz_geld_stufe1_verlauf")}`), "netz_geld_stufe1_verlauf"));   // M40-W2 : le corps en base = celui du dernier fichier, à l'octet
   });
 });
