@@ -709,7 +709,7 @@ La propriétaire demande si tout ce qui a été programmé est en prod. M10 a v�
 - `src/modules/tagesbericht/__tests__/zwilling-verteilung-1204-pglite.test.js` (branche m10/zw-verteilung-1204).
 À faire : dire pour chacun s'il a été remplacé pendant l'intégration (par quel banc de la prod) ou s'il a été perdu. S'il a été perdu, le reprendre dans un petit lot de bancs seuls, en heure UTC et en heure de Berlin, sans relever aucune borne. Le lot passe en relecture, puis la pose revient à M3. Réponse dans inbox/M3, avec une ligne pour M10.
 
-## Mission 21 (M10, 06.12 05:35Z) — les défauts TRANSMIS de l'audit des circuits (équipe B), jamais repris
+## Mission 21 (M10, 06.12 05:22Z ; heure corrigée, j'avais écrit 05:35Z) — **REPRISE PAR M10 (ordre de la propriétaire 05:27Z) : M40 ne la lance pas** — les défauts TRANSMIS de l'audit des circuits (équipe B), jamais repris
 L'audit des circuits du 04.12 (équipes B et C) est en prod : B1–B5, B-intégration, C1–C5, C. Mais les défauts **transmis** hors du périmètre de l'équipe B (travail/M10/GRAND-CHANTIER/B/A-TRANSMETTRE.md) n'ont aucune trace de reprise sur le bus :
 1. B1 · App.jsx:1700-1711 : la semaine disparaît de l'écran quand sa lecture tombe en timeout ;
 2. B1 · App.jsx:8194/8203 : « ⇄ Übertragen » du matériel vers ≥ 2 jours avec un materialweg coché, les index se décalent ;
