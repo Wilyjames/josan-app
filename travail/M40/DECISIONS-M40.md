@@ -406,3 +406,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Elle signale avoir presque plus d'usage. M3 avait reporté les rouges Offenbach ; contre-ordre de la propriétaire : « Non, corrige ». Mission 4 de W2 maintenue, après la mission 3. Contrôle automatique espacé à toutes les 3 h (59 */3).
 
 ## 17:21Z — kunde_stufe3 8fead6f693 : kette:neuer_auftrag laissé ≤1 par W2 (dans le doute, argent) — accepté par M3.
+
+## 17:43Z — 5 rouges e-mail Offenbach (C3)
+- Les 4 défauts (D-C3-5, -6, -8, -10) étaient déjà corrigés par C5 sous ln:mail_nummer_pflicht_1204, ln:mail_baustelle_1204, ln:versand_spur_1204, ln:mail_verlauf_1204 : toutes AN en prod (carte 17:45Z), edge ln-mail v3 (code C) depuis 06.12 02:11Z. Les bancs posent leur clé (W2 08de82131f, aucun code changé).
+- D-C3-5 : la décision « avertir » de M3 est retirée ; la réponse de la propriétaire du 04.12 (refuser l'envoi sans lettre F/K/L/M) prime.
