@@ -27,3 +27,4 @@ LIBRE 2026-12-06T02:14:12Z (après C, front prod = c760c9b893 ; + 202010 + 20202
 PRIS M3 m10/c-d1-abruf-1204 a436ae41f5 2026-12-06T02:59:55Z (D1, GO K1 ; front seul, module pur sans appelant, clé AUS ; bancs M3 91 fichiers UTC+Berlin : 4 rouges voulus de C seulement)
 LIBRE 2026-12-06T03:09:58Z (après D1, front prod = a436ae41f5 ; migrations inchangées depuis C)
 PRIS M3 m3/s80-pose-1206 4673161e5a 2026-12-06T05:07:11Z (S80 objet stable, GO RC 05:06Z ; migration 20261206100000 + front ; aucune clé ; bancs M3 65 fichiers 507/507 UTC+Berlin)
+LIBRE 2026-12-06T05:33:46Z (après S80, front prod = 4673161e5a ; migration 20261206100000 posée)

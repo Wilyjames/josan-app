@@ -100,3 +100,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - 03:46Z M3 : GO M11 bancs-date → m3/train28-1206 c2866b4844 (tests seuls, 59/59 UTC+Berlin). M11 et M13 archivées.
 - 03:59Z M3 contrôle horaire : prod D1 a436ae41f5 ; verrou LIBRE ; S80 en bancs chez P8 (p8/s80-objet-stable-1206, contient train28) ; RC en attente ; fenêtres actives : P8, RC.
 - 05:01Z M3 contrôle horaire : prod D1 a436ae41f5 ; verrou LIBRE ; P8-S80-pret 4673161e5a (contient train28) → relecture RC en cours ; bancs M3 S80 65 fichiers en cours (UTC puis Berlin) ; base netz_plan_s80_fakten d67ad5ae… staging+prod, v20261206100000 absente ; fenêtres actives : P8, RC.
+- 05:34Z M3 : S80 POSÉ 4673161e5a (mig 20261206100000 + front, cmp IDENTIQUE, aucune clé). Suite : lettres LN K/L/M (staging puis prod) → ln:mail_nummer_pflicht_1204 AN ; P8 texte drahtT15bis → RC → netz:signale_server_plan_1204 AN.

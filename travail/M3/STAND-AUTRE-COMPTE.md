@@ -126,3 +126,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 
 ## 2026-12-06T05:01Z — contrôle horaire
 - Prod inchangée (D1 a436ae41f5). S80 : P8 prêt @4673161e5a (contient train28 c2866b4844) ; relecture RC en cours ; pose après GO (migration 20261206100000 + front). netz:signale_server_plan_1204 reste AUS.
+
+## 2026-12-06T05:34Z — S80 POSÉ
+- Prod = 4673161e5a (S80 objet stable + bancs-date train28). Migration 20261206100000 (staging 05:17Z, prod 05:18Z), md5 0b6fcf8c… ; front 05:33Z ; cmp IDENTIQUE ; aucune clé.
+- Propriétaire 05:08Z : (1) lettres LN posées par M3 puis ln:mail_nummer_pflicht_1204 AN ; (2) S57/S90 autorisés → netz:signale_server_plan_1204 AN après correction texte drahtT15bis.js (P8) + revue.
+- Toute branche prête doit CONTENIR 4673161e5a.

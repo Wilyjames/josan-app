@@ -1637,3 +1637,8 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Staging : deploy 03:00:54–03:01:21Z, cmp IDENTIQUE 988ef557…, smoke propre, err24 0. Bundle index-DIFEGgce.js = celui de C (module non importé).
 - Prod : deploy 03:02Z → FIN 03:09:35Z, carte inchangée 1415 cc3820cc0fee, cmp 9686091ea6→ et c760c9b893→a436ae41f5 IDENTIQUE f967c8e8…, err24 0, smoke propre.
 - Clé projekte:ln_abruf_vorschlag_1204 : AUS (décision M3, DECISIONS-M40 06.12 : à allumer avec le lot de câblage relu).
+
+## S80 objet stable — m3/s80-pose-1206 @4673161e5a (GO RC 05:06Z) — M3
+- Avant : netz_plan_s80_fakten(date) md5 d67ad5ae… staging+prod, v20261206100000 absente (preuve 137). cmp AVANT 05:07–05:08Z : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE.
+- Migration 20261206100000 : staging 05:17:17Z, prod 05:18:42Z (pose-sure) → md5 0b6fcf8c3341377526f7b88eba2e1927 dans les deux mondes, DEFINER, search_path ''. cmp APRÈS 05:20–05:21Z : staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. err24 0/0.
+- Front : staging 05:24:48Z, prod 05:28:04Z → FIN 05:33:06Z ; bundle index-DIFEGgce.js (inchangé, tests seuls côté client) ; carte INCHANGÉE 1415 cc3820cc0fee ; cmp a436ae41f5→4673161e5a IDENTIQUE (staging 988ef557…, prod f967c8e8…) ; err24 0 ; smoke propre. Aucune clé allumée.
