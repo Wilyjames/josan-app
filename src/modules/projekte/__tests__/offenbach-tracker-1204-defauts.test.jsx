@@ -23,6 +23,7 @@ import { lnMengenAusEingabe } from "../eingabe.js";
 import { ntAntrag, ntAntragEingang } from "../ntAntrag.js";
 import { ntAntragDokument } from "../export.js";
 import { bueroProjekt, bueroProjektMitLn, LN, LOS_ID, HEUTE, leereDaten } from "./fixtures/offenbach-tracker-1204.js";
+import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, lnAbrufVorschlagAn, LN_ABRUF_VORSCHLAG_SCHALTER } from "../../../lib/lv/lnAbrufTabelle.js";   // M40-W2 (06.12) D1 : la porte décidée
 
 const PROD = { [NACHTRAG_MODELL_SCHALTER]: "an", "projekte:nachtrag_tracker": "an" };
 const rendre = (projekt, props = {}, d = leereDaten()) => {
@@ -42,11 +43,36 @@ describe("D1 — un LN libéré n'arrive pas dans le Los", () => {
   // src/modules/projekte n'écrit los.abrufe (grep) : seule la saisie « Leistungsnachweis erfassen » ou l'import Excel
   // le font. La forme du pont (automatique à la Freigabe ou geste du bureau, table Tätigkeit → OZ) est à décider
   // (C5 / M11 / M13 / propriétaire) : ce banc dit le BESOIN et suivra la porte choisie.
-  const lnFreigegeben = { id: "dok-erfunden-1", art: "lnw", status: "freigegeben", lnProjekt: "erfunden-e990000010", lnNummer: "X-2027-0004",
-    datum: "2027-03-08", zeilen: [{ taetigkeit: "C", stunden: 8 }, { taetigkeit: "A", stunden: 8 }, { taetigkeit: "A", stunden: 8 }] };
+  // M40-W2 (06.12, mission 4 de M3, décision DECISIONS-M40) : la porte est le GESTE DU BUREAU par les propositions d'appel D1
+  // (AbrufVorschlaege + « Übernehmen », clé projekte:ln_abruf_vorschlag_1204, AN en prod) — pas d'automatique à la Freigabe.
+  // Le cas suit CE chemin, avec les fonctions mêmes de l'écran : le document LN à sa forme réelle (tabellen.blattN, Freigabe de
+  // la version en vigueur) → abrufVorschlaegeFuerProjekt → abrufAusVorschlag (la confirmation) → abrufHinzufuegen (l'updater
+  // passé à la porte onLos ; le clic lui-même : banc d1-abruf-uebernehmen-1206). L'assertion d'hier reste mot pour mot (le LN
+  // est dans le Los) ; s'y ajoutent ses quantités exactes et l'idempotence. L'objet d'esquisse du 04.12 (« status », « zeilen »
+  // en heures) est remplacé par ce document : sa forme n'était pas celle du module LN (ni tabellen ni Freigabe), aucun chemin ne la lisait.
+  const zeile = (name, taetigkeit) => ({ nr: "1", name, tag: "MO", datumLang: "08.03.2027", von: "07:00", bis: "15:30", pause: "30", taetigkeit, svs: "8", nz: null, fz: null });
+  const lnDok = { id: "dok-erfunden-1", wurzel: "dok-erfunden-1", version: 1, art: "lnw", vorlage: "LNW-INFRAGO", zustand: "freigegeben",
+    lnProjekt: "erfunden-e990000010", lnNummer: "X-2027-0004", datum: "2027-03-08",
+    tabellen: { blatt1: [zeile("Person C (erfunden)", "C"), zeile("Person A1 (erfunden)", "A"), zeile("Person A2 (erfunden)", "A")] },
+    entscheidungen: [{ art: "freigabe", am: "2027-03-09T09:00:00.000Z", von: "LN-Manager (erfunden)", version: 1 }] };
   it("DÉFAUT D1 — le LN X-2027-0004 libéré du projet n'apparaît pas dans la saisie LN du Los (pas de pont LN → LV & Lose)", () => {
-    const s = modellStand(modell(), { ...leereDaten(), dokumente: [lnFreigegeben] }, { heute: HEUTE });
+    _readFromFuerBank({ ...PROD, [LN_ABRUF_VORSCHLAG_SCHALTER]: "an" });   // la clé de la porte, AN en prod (le composant n'est monté que sous elle)
+    expect(lnAbrufVorschlagAn()).toBe(true);
+    const p = modell();
+    const vorschlaege = abrufVorschlaegeFuerProjekt(p, [lnDok]);
+    expect(vorschlaege.map((v) => [v.losId, v.ln])).toEqual([[LOS_ID, "X-2027-0004"]]);   // proposé au Los du projet
+    const abruf = abrufAusVorschlag(vorschlaege[0]);   // « Übernehmen » sans choix : toutes les lignes ont leur position
+    const los = abrufHinzufuegen(abruf)(p.lose[0]);
+    expect(abrufHinzufuegen(abruf)(los)).toBe(los);   // deux clics = un Abruf
+    p.lose[0] = los;
+    const s = modellStand(p, { ...leereDaten(), dokumente: [lnDok] }, { heute: HEUTE });
     expect(JSON.stringify(s.lose[0].ln)).toContain("X-2027-0004");
+    // avec ses quantités : C → 01.01 (8 h + 1 ZSS), A × 2 → 01.02 (16 h + 2 ZSS) — table 102, décision 113 ; statut « RE fehlt »
+    const l = s.lose[0].ln.find((x) => x.ln === "X-2027-0004");
+    expect(l.mengen).toEqual({ "01.01.0010": 8, "01.01.0020": 1, "01.02.0010": 16, "01.02.0020": 2 });
+    expect(l.unbekannt).toEqual([]);
+    expect(l.status).toBe("RE fehlt");
+    expect(abrufVorschlaegeFuerProjekt(p, [lnDok])).toEqual([]);   // repris : plus proposé
   });
   it("constat : les LN SAISIS À LA MAIN dans le Los arrivent bien (4 lignes, les 3 avec facture comptées)", () => {
     const s = modellStand(modell(), leereDaten(), { heute: HEUTE });
