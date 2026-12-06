@@ -1703,3 +1703,9 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 
 ## Verteilung T16 appliquée (propriétaire, geste écran) — 06.12
 - netz_verteilung_versionen v1 « anwenden », 31 éléments, 21:30:22Z (geste de la propriétaire). cmp prod 9686091ea6→c37f7715ca, 21:31Z : f967c8e8… IDENTIQUE.
+
+## Mission 20 (bancs repris) + VIDE_PAR_DESSEIN AbrufVorschlaege — 06.12 (M3)
+- m3/m20-pose-1206 @8de12a0ec2 = c37f7715ca + f113f39c8f (RV : ce que 3 anciens bancs vérifiaient et que la prod ne vérifiait plus) + bcbc3efb78 (M3 : audit-schirm ⑨ rouge en prod — projekte/AbrufVorschlaege déclaré VIDE_PAR_DESSEIN). Bancs seuls (7 fichiers). GO RW. Bancs M3 5 fichiers 594/594 UTC et Berlin.
+  - staging 21:56:16–21:56:54Z, cmp 988ef557… IDENTIQUE ; prod 22:00:13–22:00:45Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et c37f7715ca→8de12a0ec2) ; carte INCHANGÉE ; err24 0 ; smoke 0 pageerror, 0 overflow.
+- VIDE_PAR_DESSEIN de K2 (maHeute/MeinZwillingPlatz, 7427b9038c) : relu par RV, GO (ne lit rien, rien de masqué).
+- Remarque RW (à traiter à part, code applicatif) : AbrufVorschlaege n'affiche rien si la lecture de state:dokumente échoue (pas de « nicht gelesen »).

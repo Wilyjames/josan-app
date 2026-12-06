@@ -165,3 +165,7 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Prod front 7398063176 (18:42Z) : hotfix menu (6a0bf4beb7, clé ui:zwilling_menue_oben_1206 AN) + kunde niveau 3 (migration 20261206110300 18:33Z ; clé netz:kunde_stufe3_1204 AN 18:45Z). cmp IDENTIQUE à chaque étape. Jumeau v5, testmodus false (read only).
 - Kunde en prod : 15 gestes au niveau 3, 64 restent à 1 (factures, Storno, Lexoffice, Nachtrag, paie, argent) ; 0 geste geld/paie au niveau 3.
 - W3 et RK archivés (travail fini). Verrou PRIS : rouges Offenbach m3/offenbach-pose-1206 @c37f7715ca (GO RK ×2) ; bancs UTC 1408/1408 (+17 expected fail), Berlin en cours.
+
+## 22:06Z — contrôle M3
+- Prod 8de12a0ec2 (22:00Z, bancs seuls mission 20 + audit ⑨). Rouges Offenbach en prod 19:10Z. Verteilung T16 appliquée par la propriétaire 21:30Z (v1, 31 éléments). Fenêtre locale LOCAL-Z : 1 Einstufung (fahrzeug_bedarf → frei), carte Stufe 3 déjà réglée (Lohn 32 / Geld 127 au niveau 1). Jumeau v5, testmodus false. cmp IDENTIQUE partout. Verrou LIBRE ; aucun agent actif.
+- Ouvert : question argent (≤1 ou niveau 3) posée à la propriétaire ; 6 étapes en retard signalées ; défaut AbrufVorschlaege « nicht gelesen » (remarque RW, non lancé).
