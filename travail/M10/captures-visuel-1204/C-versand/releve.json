@@ -1,0 +1,222 @@
+[
+ {
+  "name": "c-versand-aus-390-hell",
+  "zustand": "aus",
+  "read_from": {
+   "t": null,
+   "s": null
+  },
+  "breite": 390,
+  "dunkel": false,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [
+    "button.pa2-reit -74",
+    "button.pa2-reit 33"
+   ],
+   "debordementInterne": [],
+   "textfeld": [],
+   "spur": [],
+   "zeilen": 3,
+   "theme": "light"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-aus-390-dunkel",
+  "zustand": "aus",
+  "read_from": {
+   "t": null,
+   "s": null
+  },
+  "breite": 390,
+  "dunkel": true,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [
+    "button.pa2-reit -74",
+    "button.pa2-reit 33"
+   ],
+   "debordementInterne": [],
+   "textfeld": [],
+   "spur": [],
+   "zeilen": 3,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-aus-1280-hell",
+  "zustand": "aus",
+  "read_from": {
+   "t": null,
+   "s": null
+  },
+  "breite": 1280,
+  "dunkel": false,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "textfeld": [],
+   "spur": [],
+   "zeilen": 3,
+   "theme": "light"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-aus-1280-dunkel",
+  "zustand": "aus",
+  "read_from": {
+   "t": null,
+   "s": null
+  },
+  "breite": 1280,
+  "dunkel": true,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "textfeld": [],
+   "spur": [],
+   "zeilen": 3,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-an-390-hell",
+  "zustand": "an",
+  "read_from": {
+   "t": "an",
+   "s": "an"
+  },
+  "breite": 390,
+  "dunkel": false,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [
+    "button.pa2-reit -74",
+    "button.pa2-reit 33"
+   ],
+   "debordementInterne": [],
+   "textfeld": [
+    "TEXT FÜR DIESEN VERSAND (LEER = STANDARDNACHRICHT)"
+   ],
+   "spur": [
+    "von ln-versand@example.com",
+    "von ln-versand@example.com · Message-ID <AAMkADemoLangeMessageIdOhneLeerzeichen0123456789abcdefghijklmnopqrstuvwxyz@example.com>",
+    "von ln-versand@example.com · Message-ID <demo-ln-0001@example.com>"
+   ],
+   "zeilen": 3,
+   "theme": "light"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-an-390-dunkel",
+  "zustand": "an",
+  "read_from": {
+   "t": "an",
+   "s": "an"
+  },
+  "breite": 390,
+  "dunkel": true,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [
+    "button.pa2-reit -74",
+    "button.pa2-reit 33"
+   ],
+   "debordementInterne": [],
+   "textfeld": [
+    "TEXT FÜR DIESEN VERSAND (LEER = STANDARDNACHRICHT)"
+   ],
+   "spur": [
+    "von ln-versand@example.com",
+    "von ln-versand@example.com · Message-ID <AAMkADemoLangeMessageIdOhneLeerzeichen0123456789abcdefghijklmnopqrstuvwxyz@example.com>",
+    "von ln-versand@example.com · Message-ID <demo-ln-0001@example.com>"
+   ],
+   "zeilen": 3,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-an-1280-hell",
+  "zustand": "an",
+  "read_from": {
+   "t": "an",
+   "s": "an"
+  },
+  "breite": 1280,
+  "dunkel": false,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "textfeld": [
+    "TEXT FÜR DIESEN VERSAND (LEER = STANDARDNACHRICHT)"
+   ],
+   "spur": [
+    "von ln-versand@example.com",
+    "von ln-versand@example.com · Message-ID <AAMkADemoLangeMessageIdOhneLeerzeichen0123456789abcdefghijklmnopqrstuvwxyz@example.com>",
+    "von ln-versand@example.com · Message-ID <demo-ln-0001@example.com>"
+   ],
+   "zeilen": 3,
+   "theme": "light"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ },
+ {
+  "name": "c-versand-an-1280-dunkel",
+  "zustand": "an",
+  "read_from": {
+   "t": "an",
+   "s": "an"
+  },
+  "breite": 1280,
+  "dunkel": true,
+  "scope": true,
+  "relevé": {
+   "overflowSeite": 0,
+   "elementeHorsEcran": [],
+   "debordementInterne": [],
+   "textfeld": [
+    "TEXT FÜR DIESEN VERSAND (LEER = STANDARDNACHRICHT)"
+   ],
+   "spur": [
+    "von ln-versand@example.com",
+    "von ln-versand@example.com · Message-ID <AAMkADemoLangeMessageIdOhneLeerzeichen0123456789abcdefghijklmnopqrstuvwxyz@example.com>",
+    "von ln-versand@example.com · Message-ID <demo-ln-0001@example.com>"
+   ],
+   "zeilen": 3,
+   "theme": "dark"
+  },
+  "pageerrors": [],
+  "konsoleFehler": [],
+  "netzFremd": 0
+ }
+]
