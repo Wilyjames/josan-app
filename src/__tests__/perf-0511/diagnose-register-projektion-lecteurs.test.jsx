@@ -1497,6 +1497,11 @@ const IMPORT_META = {
     "le SEUL glob de src/, et il charge des modules : l'assembleur des fragments de palette de démonstration. Son motif les nomme par leur fichier (seedPalette.<écran>.js) — mesuré : 11 fragments sous src/modules/, aucun registre (.json) et aucun lecteur ne peut y correspondre. Il est NON eager et sous `import.meta.env.DEV && paletteAktiv()` : en production la condition vaut false dès la compilation, le build n'en garde aucun morceau (le pavé de la l.90-93 dit pourquoi un glob eager, lui, partait dans dist/)",
   "src/main.jsx : import.meta.hot":
     "le crochet de rechargement du serveur de dev (il recharge la page) : undefined dans le build, et il ne nomme aucun module",
+  // 06.12.2026 (M40-W2, épinglé selon la règle du message du banc ; arrivé avec T8 SchrittSteuerung, 5f3ae891fe / 4b225a8b98) :
+  //  un glob « eager » sur UN fichier littéral, sans motif. Mesuré : sa fermeture (rejeuRechner.js → rejeuRechner.worker.js,
+  //  lib/zwilling/reglerSimulation.js) ne nomme ni diagnose/ ni un .json, et ces fichiers sont eux-mêmes recensés.
+  "src/modules/tagesbericht/components/SchrittSteuerung.jsx : import.meta.glob(\"../../zwillingRechner/rejeuRechner.js\", { eager: true })":
+    "un glob eager sur UN fichier littéral (le jumeau du lot R, rejeuRechner.js), pas un motif : pour Vite c'est un import statique de ce seul fichier ; sa fermeture (rejeuRechner.worker.js, lib/zwilling/reglerSimulation.js) ne charge ni registre ni lecteur, et chacun de ces fichiers est recensé ici comme les autres",
 };
 /** require : chacun avec sa raison. */
 const REQUIRE_NUTZUNG = {
