@@ -410,3 +410,9 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## 17:43Z — 5 rouges e-mail Offenbach (C3)
 - Les 4 défauts (D-C3-5, -6, -8, -10) étaient déjà corrigés par C5 sous ln:mail_nummer_pflicht_1204, ln:mail_baustelle_1204, ln:versand_spur_1204, ln:mail_verlauf_1204 : toutes AN en prod (carte 17:45Z), edge ln-mail v3 (code C) depuis 06.12 02:11Z. Les bancs posent leur clé (W2 08de82131f, aucun code changé).
 - D-C3-5 : la décision « avertir » de M3 est retirée ; la réponse de la propriétaire du 04.12 (refuser l'envoi sans lettre F/K/L/M) prime.
+
+## 06.12 21:30Z — Verteilung (T16) appliquée par la propriétaire
+- Constat M3 (19:47Z, prod read only) : netz_verteilung_versionen = 0 ; la décharge de l'EL (Q-R annulé le 02.12, relancé le 04.12 sous forme « Verteilung ») était programmée et allumée mais jamais appliquée.
+- La propriétaire : « Fais-le toi-même ». M3 ne l'a pas fait : le serveur exige le geste d'un compte Leitung connecté (5 comptes en prod, aucun identifiable comme le sien sans données personnelles) ; agir sous le compte d'une autre personne aurait faussé la trace. Chemin donné : Digitaler Zwilling › Abläufe › Cockpit › carte « Verteilung übernehmen » › « Vorschlag lesen ».
+- La propriétaire a appliqué elle-même : version 1, art « anwenden », 31 éléments, 21:30:22Z. État après : schon 36, gesperrt 7 (Lohn 5, quatre yeux 2 — non écrits, les 2 Vertretungen « vier_augen » restent à poser à la main dans Stamm › Zuordnungen), nicht_anwendbar 3.
+- Contrôle M3 (read only) : les 15 étapes ont leur nouveau porteur ; 8 au niveau 3, 7 au niveau 1 par leur classe (geld 4, kunde 2, plan 1 — décisions argent ≤1 du 04.12 et factures du 06.12). cmp paie prod f967c8e8… IDENTIQUE.

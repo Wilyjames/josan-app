@@ -44,3 +44,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 18:42Z | front 7398063176 (m3/kunde-pose-1206) | cmp IDENTIQUE |
 | 06.12 18:45Z | clé netz:kunde_stufe3_1204 AN (15 gestes kunde au niveau 3, 64 à 1) | cmp IDENTIQUE |
 | 06.12 19:10Z | front c37f7715ca (m3/offenbach-pose-1206) : rouges Offenbach, bouton « Korrigieren » LN (D6a) | cmp IDENTIQUE staging/prod |
+| 06.12 21:30Z | Verteilung T16 appliquée par la propriétaire (v1, 31 éléments ; Lohn et quatre yeux non écrits) | cmp IDENTIQUE |

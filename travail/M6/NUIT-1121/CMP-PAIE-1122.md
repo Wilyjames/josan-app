@@ -1700,3 +1700,6 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 ## Rouges Offenbach (W2 de52c7ee13 + 08de82131f) — 06.12 (M3)
 - m3/offenbach-pose-1206 @c37f7715ca = prod 7398063176 + 08de82131f (contient de52c7ee13), fusion sans conflit ; GO RK 18:43Z et 18:44Z. Aucun intouchable, aucune migration, aucune clé neuve (projekte:ln_zeile_korrigieren_1204 et ln:mail_* / ln:versand_spur_1204 vérifiées AN en prod, read only). echtzeit-karte « aktuell », kontrollen rc 0. Bancs M3 180 fichiers (offenbach*, tracker*, projekte) : 1408/1408 (+17 expected fail) UTC et Berlin, 0 rouge. Captures D6a avant/après relues par M3 (1280 clair tabelle/entfernen, 390 clair korrektur, 1280 sombre tabelle).
   - staging 19:06:07–19:06:51Z, cmp 988ef557… IDENTIQUE ; prod 19:10:08–19:10:54Z, cmp f967c8e8… IDENTIQUE (9686091ea6→ et 7398063176→c37f7715ca) ; carte INCHANGÉE ; err24 0 ; smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow.
+
+## Verteilung T16 appliquée (propriétaire, geste écran) — 06.12
+- netz_verteilung_versionen v1 « anwenden », 31 éléments, 21:30:22Z (geste de la propriétaire). cmp prod 9686091ea6→c37f7715ca, 21:31Z : f967c8e8… IDENTIQUE.

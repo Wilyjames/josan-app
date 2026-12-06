@@ -234,3 +234,5 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 20261206T185959Z M3 : kunde niveau 3 en prod (18:45Z, cmp IDENTIQUE, 15 gestes à 3 / 64 à 1). RK et W3 archivés. Pose Offenbach (de52c7ee13 + 08de82131f → c37f7715ca) en cours : UTC vert, Berlin en cours.
 
 - 20261206T191600Z M3 : rouges Offenbach en prod (c37f7715ca, 19:10Z, cmp IDENTIQUE). Verrou LIBRE. Plus aucun lot en file.
+
+- 20261206T213400Z M3 : Verteilung T16 appliquée par la propriétaire (v1, 31 éléments, 21:30Z), cmp IDENTIQUE. RV (fenêtre locale) traite mission 20 + VIDE_PAR_DESSEIN K2.
