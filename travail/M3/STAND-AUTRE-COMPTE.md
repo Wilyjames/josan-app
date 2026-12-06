@@ -123,3 +123,6 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 ## 2026-12-06T03:46:37Z — train28 préparé (bancs seuls)
 - m3/train28-1206 @c2866b4844 = prod a436ae41f5 + bancs-date M13 555a42e2a4 (GO M11). 4 fichiers __tests__ seulement, aucun code de prod : pas de déploiement nécessaire ; partira avec le prochain lot (base de S80). Bancs M3 : 4 fichiers 59/59 UTC et Berlin.
 - Toute branche prête doit CONTENIR a436ae41f5 ; P8 peut fusionner m3/train28-1206.
+
+## 2026-12-06T05:01Z — contrôle horaire
+- Prod inchangée (D1 a436ae41f5). S80 : P8 prêt @4673161e5a (contient train28 c2866b4844) ; relecture RC en cours ; pose après GO (migration 20261206100000 + front). netz:signale_server_plan_1204 reste AUS.
