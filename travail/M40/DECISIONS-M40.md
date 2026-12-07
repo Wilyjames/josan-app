@@ -460,3 +460,9 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Relectures locales : RX-C GO (a6802e915c), RX-C2 GO (f97ffc1f7e ; 16 fichiers / 745 tests verts UTC et Berlin).
 - Remarques mineures RX-C2 acceptées sans nouveau commit : avis « veraltet » possible au-dessus d'un bloc sans proposition (miroir sans LN pour ce Los ; texte vrai, rien d'écrit) ; un commentaire d'en-tête périmé (l.17-19). À reprendre au prochain passage sur ce fichier.
 - Pose : avec Team & Rollen (W-B) en un seul front, dès que W-B est relu.
+
+## 20261207T063045Z — M3 (ex-relève) : poses C et B ; relecture lot 1 profil
+- C AbrufVorschlaege f97ffc1f7e (05:25Z) et B Team & Rollen ea13d86761 (06:25Z) posés, un front chacun, sans migration ni clé ; cmp paie IDENTIQUE partout. Décision M3 : B et C posés séparément (C prêt avant B), B sur la prod de C (branche m3/b-pose-1207 = f97ffc1f7e + 6e76998ac0).
+- RX-B : doutes de l auteure 1 et 2 acceptables, à suivre en ticket : setKontenFehler("") quand la liste sort du cache ; garde de clé à la réception de loadKonten.
+- Lot 1 profil (fcd9ff8d24) : RX-P1 GO. À trancher avant la clé AN : garde Lohn positionnelle (netz_profil_lohn_erlaubt teste ablauf#nr:profil, pas le contenu de l étape) ; repli « profil vide » : tâche → chefin (client) mais cloche → porteur Leitung (serveur). ORAKEL-2026-11-30.json modifié par le commit fcd9ff8d24 (artefact de banc) : retiré dans la branche de pose.
+- Rouge hérité confirmé sur 8de12a0ec2 nue : r34-lese-aufrufe-pglite ② (UTC et Berlin).

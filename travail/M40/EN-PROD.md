@@ -47,3 +47,4 @@ Clés laissées AUS exprès (décisions 129 et 130, propriétaire) : 6 restent A
 | 06.12 21:30Z | Verteilung T16 appliquée par la propriétaire (v1, 31 éléments ; Lohn et quatre yeux non écrits) | cmp IDENTIQUE |
 | 06.12 22:00Z | front 8de12a0ec2 (m3/m20-pose-1206) : bancs seuls mission 20 + VIDE_PAR_DESSEIN AbrufVorschlaege | cmp IDENTIQUE staging/prod |
 | 07.12 05:25Z | front f97ffc1f7e (m3/abruf-pose-1207) : AbrufVorschlaege « nicht gelesen », miroir gardé, « Erneut laden » (S32) | sans migration ni clé ; cmp IDENTIQUE staging/prod |
+| 07.12 06:25Z | front ea13d86761 (m3/b-pose-1207) : TEAM & ROLLEN ne reste plus sur « Lädt … » après un changement de profil (KontoView, kontenAnfordern) | sans migration ni clé ; cmp IDENTIQUE staging/prod |
