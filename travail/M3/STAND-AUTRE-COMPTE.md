@@ -186,3 +186,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - wt-cmp : worktree propre repositionné sur 8de12a0ec2 (ancien HEAD afd5b1e51c du 05.12), npm ci en cours ; jeton présent dans l environnement (jamais imprimé). Jumeau : lecture read only dès npm ci fini.
 - Contrôle toutes les 3 h créé (prochain 06:51Z). L ancien M3 peut couper le sien.
 - 03:53Z (ancien M3) : contrôle 3 h de l ancien compte DÉSACTIVÉ (le nouveau M3 a le sien). L ancien M3 ne pose ni n allume plus rien ; PROFIL-DEV tourne encore sous l ancien compte et écrit au bus.
+- 03:54Z : ordre de la propriétaire — PAS de passation maintenant. M3 actif = ancien compte (contrôle réactivé) ; l autre compte = M3-RELÈVE, observe sans agir (inbox/M3/20261207T035439Z-ANCIEN-M3-STOP-observation.md). Statut : travail/M3/STATUT-LIVE.md.

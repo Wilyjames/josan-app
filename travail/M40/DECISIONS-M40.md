@@ -445,3 +445,9 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Verbatim : « tu as deja mon oui..update le prompt ».
 - Lecture M3 : le « oui » explicite de la propriétaire est DONNÉ pour les lots du chantier « découpage par profil Cockpit » (lot 1 netz:profil_empfang_1206 / 20261206120500, et lot 2 parties parallèles). Ne plus le redemander.
 - Inchangé : chaque lot passe par revue locale indépendante, bancs UTC puis Berlin (rouges vérifiés préexistants sur 8de12a0ec2), staging, cmp paie IDENTIQUE, prod, cmp, smoke, err24, journal ; puis clé par cle-an.sh. Lohn et Geld au niveau 1.
+
+## 20261207T035439Z — PAS de passation maintenant (ordre de la propriétaire, fenêtre M3)
+- Verbatim : « il doit juste sappreter mais ne pas prendre la passation now..il observe tt tn travail pour linstant sans rien faire il doit avoir le statut update de tout ton travail..le moment venu a mon signsl il reprendra tt ton travail ».
+- M3 ACTIF = la session de l'ancien compte (session_01XpNVG3S11oJHMXCCZp8mCX), seule poseuse. Son contrôle 3 h est RÉACTIVÉ.
+- L'autre compte = **M3-RELÈVE** : il s'apprête (bus, outils, wt-cmp) et OBSERVE. Il ne pose rien, n'allume rien, ne crée ni ne modifie de branche ni de code, ne répond pas à PROFIL-DEV, ne lance aucun agent. Il ne prend la passation qu'au signal de la propriétaire.
+- Statut à jour pour la relève : travail/M3/STATUT-LIVE.md, tenu par M3 après chaque étape.
