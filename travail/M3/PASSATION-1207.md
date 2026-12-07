@@ -109,3 +109,8 @@ Bus : dépôt GitHub **Wilyjames/josan-app**, branche **coord/bus-1111**. Clone-
 - travail/M6/NUIT-1121/DECISIONS-PROPRIETAIRE.md (décisions verbatim) ; travail/M3/PASSATION-1205.md (passation précédente et index du passé).
 - inbox/M3/ (reçu), inbox/LOCAL/ et inbox/PROFIL/ (envoyé par M3).
 - Sessions archivées : RK, W2, W3, P8, RC. Subagents RV et RW finis. Seule session vivante : PROFIL-DEV.
+
+## Addendum 03:37Z (message PROFIL-DEV à l'ancien M3)
+- Lot 1 : branche profil/lot1-1206 poussée **fcd9ff8d24** (remplace d60aa6d649). Liste Lohn fermée + urlaub_antrag#1/#3 → VW (VW reste) ; partie Teamleiter = lot 2 (parties parallèles), comme Rechnung schreiben LN + PM.
+- Points 3 (« Konto in der App einrichten » → AD) et 4 (« Schaden oder Mangel dokumentieren » → VW) : saisie à l'écran après les lots, rien en dur.
+- Suite complète : tranches UTC 1–2 finies ; leurs 10 fichiers rouges sont rouges aussi sur la prod nue 8de12a0ec2 (préexistants, selon PROFIL) — **à vérifier par toi** (liste + rejeu sur 8de12a0ec2) avant de demander le oui. Tranches 3–6 UTC puis Berlin en cours.
