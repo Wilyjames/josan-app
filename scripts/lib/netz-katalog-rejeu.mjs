@@ -53,6 +53,9 @@ export const INVENTAR = Object.freeze({
   // M3-P2 (07.12) lot 2 : redéfinit la porte tagesbericht_ablauf_schreiben (champ `teile`, clé netz:profil_teile_1206 AUS) ;
   // la migration elle-même n'écrit aucune donnée
   "20261207070500_netz_profil_teile.sql": "porte",
+  // M3-P3 (07.12) lot 3 : « Profil-Verteilung (v2) » — fonctions de l'app sous clé AUS (netz:profil_verteilung_1207) qui écrivent
+  // par la porte tagesbericht_ablauf_schreiben sur le geste de la Leitung ; la migration elle-même n'écrit aucune donnée
+  "20261207120700_netz_profil_verteilung.sql": "app",
 });
 
 /** Ce qui, dans une migration (commentaires retirés), écrit un Ablauf, une étape ou une fonction. */

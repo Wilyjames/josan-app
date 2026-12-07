@@ -2957,22 +2957,32 @@
   {
    "quelle": "read_from",
    "cle": "netz:profil_empfang_1206",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-profil-empfang-1206.md",
    "migration": "20261206120500_netz_profil_empfang.sql",
-   "bemerkung": "06.12 (PROFIL-DEV, lot 1 profil « destinataires par profil Cockpit » ; ligne manquante inscrite par M3-P2 le 07.12, le banc T12 la réclamait) : AUS (clé absente) = les fonctions netz_profil_* rendent null / false / l'entrée telle quelle, netz_profil_empfang répond 55000 ; les cinq corps redéfinis sont ceux d'hier plus des lignes « -- lot P1 » sans effet ; un champ « profil » est refusé (22023). AN = une étape peut porter un profil Cockpit (tous ses membres actifs) ; garde Lohn ; moteur paliers 1–2 aux membres. Inverse : supabase/rollback/20261206120500_netz_profil_empfang_inverse.sql (55000 sous la clé AN ou tant qu'une étape porte « profil »). RESTE AUS jusqu'au GO M3."
+   "bemerkung": "06.12 (PROFIL-DEV, lot 1 profil « destinataires par profil Cockpit » ; ligne manquante inscrite par M3-P2 le 07.12, le banc T12 la réclamait) : AUS (clé absente) = les fonctions netz_profil_* rendent null / false / l'entrée telle quelle, netz_profil_empfang répond 55000 ; les cinq corps redéfinis sont ceux d'hier plus des lignes « -- lot P1 » sans effet ; un champ « profil » est refusé (22023). AN = une étape peut porter un profil Cockpit (tous ses membres actifs) ; garde Lohn ; moteur paliers 1–2 aux membres. Inverse : supabase/rollback/20261206120500_netz_profil_empfang_inverse.sql (55000 sous la clé AN ou tant qu'une étape porte « profil »). PROD = an depuis le 07.12 08:02Z (M3, ordre de la propriétaire « La clef doit etre allumé » ; DECISIONS-M40 20261207T080241Z) — ligne mise à jour par M3-P3 le 07.12 ; staging : non lu, reste null."
   },
   {
    "quelle": "read_from",
    "cle": "netz:profil_teile_1206",
-   "prod": null,
+   "prod": "an",
    "staging": null,
    "valeur_ein": "an",
    "fiche": "docs/schalter/netz-profil-teile-1206.md",
    "migration": "20261207070500_netz_profil_teile.sql",
-   "bemerkung": "07.12 (M3-P2, lot 2 profil « parties parallèles », décisions de la propriétaire Q2 et réponses du 07.12) : AUS (clé absente, ou netz:profil_empfang_1206 AUS) = les cinq corps (tagesbericht_ablauf_schreiben, tagesbericht_ablauf_empfaenger, tagesbericht_ablauf_weitergabe_eintragen, netz_motor_ticken, netz_motor_ausfuehren) sont ceux du lot 1 plus des lignes « -- lot P2 » sans effet ; un champ « teile » est refusé (22023). AN (avec la clé du lot 1) = une étape peut porter 2 à 4 parties parallèles { profil, titel, frist_werktage } ; une tâche par partie ; l'étape suivante démarre quand toutes sont faites ; relances par partie ; garde Lohn par partie (urlaub_antrag#1 et #3 → teamleiter comme partie seulement). La migration corrige aussi deux constats du lot 1 sous sa clé (garde Lohn par identité d'étape ; profil vide → tâche et cloche au porteur Leitung). Inverse : supabase/rollback/20261207070500_netz_profil_teile_inverse.sql (55000 sous la clé AN ou tant qu'une étape porte « teile » ; rend les corps du lot 1 à l'octet). RESTE AUS jusqu'au GO M3."
+   "bemerkung": "07.12 (M3-P2, lot 2 profil « parties parallèles », décisions de la propriétaire Q2 et réponses du 07.12) : AUS (clé absente, ou netz:profil_empfang_1206 AUS) = les cinq corps (tagesbericht_ablauf_schreiben, tagesbericht_ablauf_empfaenger, tagesbericht_ablauf_weitergabe_eintragen, netz_motor_ticken, netz_motor_ausfuehren) sont ceux du lot 1 plus des lignes « -- lot P2 » sans effet ; un champ « teile » est refusé (22023). AN (avec la clé du lot 1) = une étape peut porter 2 à 4 parties parallèles { profil, titel, frist_werktage } ; une tâche par partie ; l'étape suivante démarre quand toutes sont faites ; relances par partie ; garde Lohn par partie (urlaub_antrag#1 et #3 → teamleiter comme partie seulement). La migration corrige aussi deux constats du lot 1 sous sa clé (garde Lohn par identité d'étape ; profil vide → tâche et cloche au porteur Leitung). Inverse : supabase/rollback/20261207070500_netz_profil_teile_inverse.sql (55000 sous la clé AN ou tant qu'une étape porte « teile » ; rend les corps du lot 1 à l'octet). PROD = an depuis le 07.12 (M3, lot 2 posé et allumé, DECISIONS-M40 20261207T095333Z) — ligne mise à jour par M3-P3 le 07.12 ; staging : non lu, reste null."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:profil_verteilung_1207",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-profil-verteilung-1207.md",
+   "migration": "20261207120700_netz_profil_verteilung.sql",
+   "bemerkung": "07.12 (M3-P3, lot 3 profil « Profil-Verteilung v2 », ordre de la propriétaire « que tous les profils reçoivent leur part d'Ablauf ») : clé serveur ET client. AUS (clé absente) = les fonctions netz_profil_verteilung_* lèvent 55000 avant toute lecture ; aucun corps existant redéfini ; la carte n'est pas montée (Cockpit d'hier à l'octet). AN = carte Cockpit « Profil-Verteilung (v2) » (Leitung + Steuerung) : « Vorschlag lesen » (proposition fermée = src/modules/tagesbericht/profilVerteilungV2.json recopiée dans la migration), « Übernehmen » (un geste de la Leitung, par la porte tagesbericht_ablauf_schreiben, gardes Lohn / liste fermée des lots 1 et 2, idempotent, version tracée), « Zurücknehmen » (dernière version, modèles rendus à l'octet). La migration n'écrit aucun modèle. Exige netz:profil_empfang_1206 (et netz:profil_teile_1206 pour les étapes à parties). Inverse : supabase/rollback/20261207120700_netz_profil_verteilung_inverse.sql (55000 sous la clé AN ou tant qu'une version appliquée n'est pas reprise). RESTE AUS jusqu'au GO M3."
   }
  ]
 }
