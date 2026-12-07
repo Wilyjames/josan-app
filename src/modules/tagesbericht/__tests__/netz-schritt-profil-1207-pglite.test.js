@@ -32,6 +32,8 @@ const sub = (k) => KONTEN[k].sub;
 const md5 = (x) => crypto.createHash("md5").update(typeof x === "string" ? x : J(x)).digest("hex");
 const neutral = (x) => J(x).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>")
   .replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}(:\d{2})?)?/g, "<zeit>").replace(/:\d{13}\b/g, ":<ms>");
+/** Les md5 imprimés ; SP_MD5=<fichier> : aussi écrits dans ce fichier (le rapport de pose les recopie). */
+const zeigen = (z) => { console.log(z); if (process.env.SP_MD5) fs.appendFileSync(process.env.SP_MD5, `${z}\n`); };
 const ohneSP = (s) => s.split("\n").filter((l) => !l.includes("-- lot SP")).join("\n");
 const FUNKTIONEN = ["netz_schritt_erledigt(uuid)", "netz_schritt_ende_meine()"];
 const KOERPER = `select coalesce(jsonb_object_agg(p.oid::regprocedure::text, p.prosrc), '{}'::jsonb) r from pg_proc p
@@ -180,7 +182,7 @@ describe("② clé AUS = l'arbre d'avant à l'octet", () => {
       "netz_schritt_profil_teil(uuid,jsonb,uuid)", "netz_schritt_profil_meine(uuid)"]) {
       expect((await H.eins(`select has_function_privilege('authenticated', 'public.${f}'::regprocedure, 'execute') r`)).r, f).toBe(false);
     }
-    console.log(`[SP] md5 corps (sans lignes SP) ${md5(FUNKTIONEN.map((f) => ohneSP(k[f])).join("\n"))} = base ${md5(FUNKTIONEN.map((f) => kb[f]).join("\n"))}`);
+    zeigen(`[SP] md5 corps (sans lignes SP) ${md5(FUNKTIONEN.map((f) => ohneSP(k[f])).join("\n"))} = base ${md5(FUNKTIONEN.map((f) => kb[f]).join("\n"))}`);
   });
   it("la batterie (meine, erledigt de chacun, parties, Lohn, deux passages du moteur) : avec = sans la migration", async () => {
     for (const val of [null, "aus", "AN", "true"]) {
@@ -190,7 +192,7 @@ describe("② clé AUS = l'arbre d'avant à l'octet", () => {
       expect(neutral(a.r)).toBe(neutral(b.r));
       expect(a.r.erl.tl_profil).toMatch(/^42501 /);   // le défaut, tel qu'hier
       expect(a.r.meine.teamleiter.schritte).toEqual([]);
-      if (!val) console.log(`[SP] md5 batterie AUS avec ${md5(neutral(a.r))} = sans ${md5(neutral(b.r))}`);
+      if (!val) zeigen(`[SP] md5 batterie AUS avec ${md5(neutral(a.r))} = sans ${md5(neutral(b.r))}`);
     }
     expect((await H.eins("select count(*)::int r from public.netz_schritt_teile_erledigt")).r).toBe(0);
     await H.ohne(CLE);

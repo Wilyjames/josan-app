@@ -15,7 +15,8 @@ an diesem Tag nicht Träger der Funktion ist, bekommt die Glocke, sieht den Schr
 Die App von vorher, **Byte für Byte**: die beiden Rümpfe sind die von `20261204201990` plus 8 Zeilen « -- lot SP » ohne
 Wirkung (ohne diese Zeilen: der Rumpf von vorher — Bank prüft `prosrc`). Die Hilfsfunktionen geben zuerst `null` / `false`
 zurück. Batterie (meine, Erledigt von Träger / Mitglied / Fremdem, Teile, Lohn, zwei Motor-Läufe) mit und ohne Migration
-gleich (md5 im Bank-Log `[SP]`).
+gleich: Rümpfe ohne « -- lot SP » `8798652972170cf27e61b42746997da1` = Basis; Batterie (Schlüssel fehlt)
+mit = ohne Migration `319e81a8cff63a71f8dddb5e4b171181` (UTC und Europe/Berlin; « aus », « AN », « true » ebenso gleich).
 
 ## AN (« an »)
 - **Profil** (Los 1 AN): ein Mitglied des Profils des Schritts (dieselbe Definition: `drole` oder `droles`, Rolle Disposition,
