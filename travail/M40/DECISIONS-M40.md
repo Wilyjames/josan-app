@@ -430,3 +430,13 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Préambule M3 (règles propriétaire) : base prod 8de12a0ec2 et non main (branche de restauration) ; pas de PR (remplace la phrase du prompt) ; aucun accès prod/staging pour PROFIL-DEV ; M3 seule poseuse ; commits M40-PROFIL sans attribution.
 - Session : session_01XpNVG3m3jyFtQ38b1iSZrW ; canal inbox/M3 *-PROFIL-* ↔ inbox/PROFIL.
 - Ouvert, à la propriétaire : Urlaub sans VW ? Rechnung schreiben LN ou PM ? étape « Konto einrichten » ? titre Unterkunft-Problem#3 ? « Team & Rollen » bloqué (M3 cherche).
+
+## 20261207T033301Z — réponses de la propriétaire (fenêtre M3)
+- Team & Rollen « Lädt … » : OUI pour corriger (App.jsx, KontoView kontenAnfordern). Lot M3, revue locale, bancs, pose.
+- Argent : reste au niveau 1.
+- AbrufVorschlaege sans « nicht gelesen » : OUI pour corriger.
+- Découpage profils (tableau v2) :
+  1. Urlaub : Verwaltung ne sort PAS → étapes 1 et 3 restent VW (TL ajouté, pas à la place).
+  2. Rechnung schreiben (Baustellenende 3, Storno 4, Vom Einsatz 4) : LES DEUX, LN + PM (parties parallèles → lot 2).
+  3. Neueinstellung : ajouter l'étape « Konto in der App einrichten » → Administrator : OUI.
+  4. Problem in der Unterkunft · 3 : proposition M3 retenue — titre du catalogue « Schaden oder Mangel dokumentieren » → VW.
