@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 09:34Z (M3, session de ce compte)
+## 1. ÉTAT AU 07.12.2026 09:45Z (M3, session de ce compte)
 
 **Prod**
 - Front **bdf5f78bde** (branche m3/profil-pose-1207 : lot 1 profil, posé 07:54Z), par-dessus ea13d86761 (Team & Rollen, 06:25Z).
@@ -66,7 +66,8 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 **POSE EN COURS (verrou PRIS par M3 09:23Z : hotfix + lot 2)**
 - Fait : RX-P2 **GO** d8679bfcaa ; prod read only 0 étape à profil (sur 251) ; HF OK **08ca96387d** (banc 1 ligne ≥ 44 px ajouté) ; migration lot 2 **20261207070500 staging 09:23:56Z** (cmp 988ef557… IDENTIQUE) et **prod 09:32:08Z** (cmp AVANT et APRÈS f967c8e8… IDENTIQUE) → dernière migration prod = 20261207070500.
 - Branche de pose du lot 2 **m3/profil2-pose-1207 @4de960805e** = d8679bfcaa + hotfix 08ca96387d (fusion sans conflit, poussée) ; bancs ciblés 8 fichiers 165/165 UTC et Berlin.
-- En cours : front hotfix staging (dg-m8 hf-1207, relancé après limite Cloudflare 971 ; journal /home/user/pose/dg-staging-hf-1207.txt).
+- **HOTFIX EN PROD** : front 08ca96387d staging 09:35Z, prod 09:39:41–09:40:24Z ; carte 1430 / 9a1cabc0e0fb INCHANGÉE ; cmp IDENTIQUE ; +5 propre, err24 0 ; smoke 0/0. Prod = 08ca96387d.
+- Lot 2 : front staging 4de960805e 09:42:44–09:43:21Z, cmp IDENTIQUE, smoke 0/0. **En cours : front prod 4de960805e** (journal /home/user/pose/dg-production-p2-1207.txt ; s'il s'est arrêté avant « DEPLOY », relance la même commande).
 - Reste, dans l'ordre : smoke staging hotfix → carte prod → front hotfix prod (`dg-m8.sh production hf-1207 m3/hotfix-postfach-wahl-1207 08ca96387d bdf5f78bde <carte>`) → front lot 2 staging (`dg-m8.sh staging p2-1207 m3/profil2-pose-1207 4de960805e 08ca96387d`) → smoke → carte → front lot 2 prod (même chose en production avec la carte) → `cle-an.sh 4de960805e netz:profil_teile_1206` → smoke + err24 → clôture (journal, EN-PROD, STATUT-LIVE, DECISIONS, verrou LIBRE, ce fichier).
 
 **HOTFIX URGENT (propriétaire, 07.12 ~08:55Z, capture téléphone) — PRIORITAIRE, avant le lot 2**

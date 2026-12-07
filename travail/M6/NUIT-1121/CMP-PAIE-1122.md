@@ -1718,3 +1718,7 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - Front staging 07:48:58–07:50:19Z (index-D_8JlMTM.js), cmp AVANT/APRÈS 988ef557… IDENTIQUE ; smoke iPhone 12 / Pixel 5 : 0 pageerror, 0 overflow.
 - Front prod 07:54:01–07:54:39Z (version 8fae4943), carte 1429 / 57a800a5249b INCHANGÉE ; cmp 9686091ea6→ et ea13d86761→bdf5f78bde f967c8e8… IDENTIQUE ; +5 07:59:03Z notifications [] ; err24 0.
 - Clé netz:profil_empfang_1206 AN staging 07:59:11Z / prod 07:59:12Z (ordre de la propriétaire « La clef doit être allumée ») ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE ; smoke 0 pageerror, 0 overflow ; err24 0.
+
+## Hotfix Postfach — sélecteur « Baustelle » au téléphone (HF-PW 08ca96387d) — 07.12 (M3)
+- Ordre de la propriétaire « Hotfix urgent » (capture). Cause : postfachTelefon.js figeait .jw.inp à 44 px (hauteur et interligne) alors que basis.js fait passer la valeur à la ligne au téléphone. Correctif limité à postfachTelefon.js ; banc navigateur 4/6 rouge sur bdf5f78bde → 10/10 vert ; 85 fichiers UTC/Berlin 1199/1200 (TÉMOIN postfach-breite rouge aussi sur la base nue). Captures relues par M3.
+- Front staging 09:35:27–09:35:54Z (après limite Cloudflare 971), cmp 988ef557… IDENTIQUE, smoke 0/0 ; prod 09:39:41–09:40:24Z, carte 1430 / 9a1cabc0e0fb INCHANGÉE, cmp f967c8e8… IDENTIQUE (9686091ea6→ et bdf5f78bde→08ca96387d), +5 notifications [], err24 0.
