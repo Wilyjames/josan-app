@@ -164,7 +164,7 @@ async function geklingelt(db, palier, nr, vorher = null) {
 
 let W; let B; let HW; let HB; let aus; let base;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [P2_MIGRATION] })]);
+  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [P2_MIGRATION, "20261207210500_netz_schritt_profil.sql"] })]);
   await seed(W); await seed(B);
   HW = helfer(W); HB = helfer(B);
 }, 240_000);

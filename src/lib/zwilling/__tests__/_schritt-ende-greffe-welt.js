@@ -28,7 +28,7 @@ export const ABLAEUFE = [
 ];
 
 export async function welt({ ohne = [] } = {}) {
-  const db = await weltAufbauen({ ohne: ["20261207070500_netz_profil_teile.sql", "20261206120500_netz_profil_empfang.sql", ...ohne] });   // PROFIL (06.12) lot 1 : 20261206120500 repose ticken après 201990 et en dépend — le monde du lot T1-greffe s'arrête avant (assertions inchangées ; hier : { ohne })   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
+  const db = await weltAufbauen({ ohne: ["20261207210500_netz_schritt_profil.sql", "20261207070500_netz_profil_teile.sql", "20261206120500_netz_profil_empfang.sql", ...ohne] });   // PROFIL (06.12) lot 1 : 20261206120500 repose ticken après 201990 et en dépend — le monde du lot T1-greffe s'arrête avant (assertions inchangées ; hier : { ohne })   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
   const Q = async (sql, p) => (await db.query(sql, p)).rows;
   const E1 = async (sql, p) => (await Q(sql, p))[0];
   const ALS = async (k, sql, p) => {
