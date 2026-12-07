@@ -30,7 +30,7 @@ let db;
 const eins = async (sql, p) => (await db.query(sql, p)).rows[0];
 const body = async () => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG])).s;
 
-beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261207210500_netz_schritt_profil.sql", "20261207070500_netz_profil_teile.sql", "20261206120500_netz_profil_empfang.sql"] }); }, 1_800_000);   // PROFIL (06.12) lot 1 : sans 20261206120500 (repose ticken et ausfuehren après l'intégration 6, en dépend ; jugée par netz-profil-empfang-1206-pglite) — assertions inchangées (hier : weltAufbauen())   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
+beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql", "20261207210500_netz_schritt_profil.sql", "20261207070500_netz_profil_teile.sql", "20261206120500_netz_profil_empfang.sql"] }); }, 1_800_000);   // PROFIL (06.12) lot 1 : sans 20261206120500 (repose ticken et ausfuehren après l'intégration 6, en dépend ; jugée par netz-profil-empfang-1206-pglite) — assertions inchangées (hier : weltAufbauen())   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste
 afterAll(async () => { await db?.close(); });
 
 describe("décision M10 96 : netz_motor_ausfuehren porte « -- lot t6b » ET « -- lot T17 »", () => {

@@ -24,6 +24,7 @@ const CLE = "netz:profil_verteilung_1207";
 const CLE1 = "netz:profil_empfang_1206";
 const CLE2 = "netz:profil_teile_1206";
 const MIGRATION = "20261207120700_netz_profil_verteilung.sql";
+const V3_MIGRATIONEN = ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql"];   // M3-V3 (08.12) : la v3 redéfinit la liste et le juge, posée après — hors du monde de la v2 (hier : sans « ohne ») ; ajout de liste
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
@@ -95,7 +96,7 @@ const KOERPER = `select md5(string_agg(p.oid::regprocedure::text || '|' || p.pro
 
 let W; let B; let H; let HB;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [MIGRATION] })]);
+  [W, B] = await Promise.all([weltAufbauen({ ohne: V3_MIGRATIONEN }), weltAufbauen({ ohne: [MIGRATION, ...V3_MIGRATIONEN] })]);
   await seed(W); await seed(B);
   H = helfer(W); HB = helfer(B);
 }, 240_000);
