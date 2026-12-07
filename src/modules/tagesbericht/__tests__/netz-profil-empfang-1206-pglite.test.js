@@ -23,6 +23,7 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { P1_FUNKTIONEN, P1_ZEILEN, mitP1Zeilen } from "./_profil-empfang-zeilen.js";
 import { p1Bloecke, P1_MIGRATION } from "../../../../scripts/profil-lot1-gen.mjs";
 const P2_MIGRATION = "20261207070500_netz_profil_teile.sql";   // M3-P2 (07.12) : lot 2, posé après (hier : —)
+const P3_MIGRATION = "20261207120700_netz_profil_verteilung.sql";   // M3-P3 (07.12) : lot 3 (fonctions netz_profil_verteilung_*), posé après — hors du monde du lot 1 (hier : —)
 
 const J = (x) => JSON.stringify(x);
 const CLE = "netz:profil_empfang_1206";
@@ -145,7 +146,7 @@ async function geklingelt(db, palier, nr) {
 
 let W; let B; let HW; let aus; let base;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen({ ohne: [P2_MIGRATION] }), weltAufbauen({ ohne: [P1_MIGRATION, P2_MIGRATION] })]);   // M3-P2 (07.12) : le lot 2 (20261207070500) repose les cinq corps après le lot 1 — hors du monde du lot 1 (hier : sans « ohne »)
+  [W, B] = await Promise.all([weltAufbauen({ ohne: [P2_MIGRATION, P3_MIGRATION] }), weltAufbauen({ ohne: [P1_MIGRATION, P2_MIGRATION, P3_MIGRATION] })]);   // M3-P2 (07.12) : le lot 2 (20261207070500) repose les cinq corps après le lot 1 — hors du monde du lot 1 (hier : sans « ohne ») ; M3-P3 : + le lot 3 (hier : sans P3_MIGRATION)
   await seed(W); await seed(B);
   HW = helfer(W);
 }, 240_000);
