@@ -238,3 +238,5 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 20261206T213400Z M3 : Verteilung T16 appliquée par la propriétaire (v1, 31 éléments, 21:30Z), cmp IDENTIQUE. RV (fenêtre locale) traite mission 20 + VIDE_PAR_DESSEIN K2.
 
 - 20261206T220600Z M3 : m20 en prod (8de12a0ec2, cmp IDENTIQUE). Verrou LIBRE. LOCAL-Z fini (1 Einstufung).
+
+- 20261207T010000Z M3 : contrôle — prod 8de12a0ec2, jumeau v5 testmodus false, verrou LIBRE. PROFIL lot 1 en bancs complets (UTC/Berlin), pas encore prêt.
