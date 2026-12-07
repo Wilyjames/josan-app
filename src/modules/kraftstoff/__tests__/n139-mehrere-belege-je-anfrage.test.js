@@ -52,7 +52,8 @@ describe("n°139 · le Mitarbeiter peut joindre plusieurs documents", () => {
   it("④ l'input accepte la sélection multiple ET le cumul de choix successifs", () => {
     expect(ANFRAGE).toMatch(/<input ref=\{dateiRef\} type="file" multiple/);
     expect(ANFRAGE, "on ajoute à l'existant, on ne remplace pas")
-      .toMatch(/return \[\.\.\.alt, \.\.\.neu\.slice\(0, platz\)\]/);
+      // HOTFIX TANKBELEG 07.12 : le cumul borné vit dans belegAuswahl.js#dateienAnhaengen (mise à jour fonctionnelle).
+      .toMatch(/setDateien\(\(alt\) => \{\s*const r = dateienAnhaengen\(alt, neue, DATEIEN_MAX\);/);
   });
 
   it("⑤ chaque document se retire individuellement, par son rang", () => {
@@ -84,7 +85,8 @@ describe("n°139 · le contrat de stockage est celui des Belege", () => {
     // que la liste complete voyage ; elle exige en plus, maintenant, que
     // l identifiant soit REJOUABLE.
     expect(ANFRAGE, "chaque document est depose, sous l id de sa place dans la liste")
-      .toMatch(/for \(let i = 0; i < dateien\.length; i\+\+\) await saveFile\(dateiIds\[i\], dateien\[i\]\);/);
+      // HOTFIX TANKBELEG 07.12 (H4) : chaque document, sous son id, par `dateienAblegen` (file hors ligne sur réseau faible).
+      .toMatch(/await dateienAblegen\(dateiIds, dateien\);/);
     expect(ANFRAGE, "et cet id derive de la clef du brouillon — donc il se rejoue")
       .toMatch(/const dateiIds = dateien\.map\(\(_, i\) => `file-\$\{ruf\}-\$\{i\}`\);/);
     expect(ANFRAGE, "un id neuf par document et par essai laissait des octets orphelins")

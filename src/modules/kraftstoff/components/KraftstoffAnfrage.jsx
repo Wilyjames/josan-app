@@ -10,7 +10,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } 
 import { tt } from "../../../i18n.js";
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { dateienVorbereiten, ablehnungText, dateienAnhaengen, auswahlLauf, dateienAblegen, VORBEREITUNG_TEXT, ANFRAGE_BELEG_HINWEIS, ANFRAGE_DOK_OHNE_NETZ_TEXT, BELEG_WARTET_TEXT } from "../belegAuswahl.js";   // HOTFIX TANKBELEG 07.12 (H1/H2/H4)
 import { stufeFehler } from "../stufeFehler.js";
 import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZiel, ZIEL_QUELLE,
   treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
@@ -235,6 +235,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // ============================================================
   const [dateien, setDateien] = useState([]);     // [{ name, type, data }]
   const dateiRef = useRef();
+  // HOTFIX TANKBELEG 07.12 (H1) : combien de sélections se préparent encore ; le numéro du brouillon.
+  const [vorbereitung, setVorbereitung] = useState(0);
+  const lauf = useRef(null); if (lauf.current == null) lauf.current = auswahlLauf();
   // Bloc 17 : adresses RÉELLES — statut par champ (start/ziel/umweg-i) +
   // autocomplétion (datalist photon, deutsch). L'incorrect BLOQUE l'envoi.
   const [adressStatus, setAdressStatus] = useState({});
@@ -509,19 +512,25 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     const fs = [...(ev.target.files || [])];
     ev.target.value = "";
     if (!fs.length) return;
+    // HOTFIX TANKBELEG 07.12 : (H2) chaque fichier se prépare seul — un refusé
+    // est nommé, les autres restent ; (H1) l'envoi attend la préparation, et ce
+    // qui a été préparé pour un brouillon déjà envoyé ne passe pas au suivant.
+    const ticket = lauf.current.ticket();
+    setVorbereitung((n) => n + 1);
     try {
-      const neu = [];
-      for (const f of fs) neu.push(await prepFile(f, 1600));
+      const { neue, abgelehnt } = await dateienVorbereiten(fs);
+      if (abgelehnt.length) toast && toast(ablehnungText(abgelehnt, tt), "err");
+      if (!neue.length || !lauf.current.gueltig(ticket)) return;
       setDateien((alt) => {
-        const platz = DATEIEN_MAX - alt.length;
-        if (platz <= 0) { toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err"); return alt; }
-        if (neu.length > platz) toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err");
-        return [...alt, ...neu.slice(0, platz)];
+        const r = dateienAnhaengen(alt, neue, DATEIEN_MAX);
+        if (r.zuViele) toast && toast(tt("Höchstens 10 Dokumente je Anfrage."), "err");
+        return r.liste;
       });
-    } catch (err) { toast && toast(err.message, "err"); }
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
 
   const senden = async () => {
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     for (let s = 1; s <= 4; s++) {
       const f = stufeFehler(s, entwurf);
       if (f) { setFehler(f); setSchritt(s); return; }
@@ -595,7 +604,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     let quittiert = false;
     const fertig = () => {
       if (quittiert) return;
-      quittiert = true; if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
+      quittiert = true; lauf.current.neuerEntwurf(); /* HOTFIX TANKBELEG 07.12 (H1) : une préparation encore en route n'entre pas dans le brouillon suivant */ if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
       // est une AUTRE intention et reçoit la sienne.
@@ -617,8 +626,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // la demande vraiment partie : le second essai reecrit les MEMES octets
       // au MEME endroit, y compris apres un F5.
       const ruf = entwurf.clientRequestId || uid();
+      // HOTFIX TANKBELEG 07.12 (H4) : réseau faible → la file hors ligne des fichiers (motif fuhrpark/fotoAnhang.js).
+      //   Sans file (démo, poste seul) la demande ne part pas sans ses documents : refus AVANT l'écriture, brouillon gardé.
       const dateiIds = dateien.map((_, i) => `file-${ruf}-${i}`);
-      for (let i = 0; i < dateien.length; i++) await saveFile(dateiIds[i], dateien[i]);
+      const abgelegt = await dateienAblegen(dateiIds, dateien);
+      if (abgelegt.ohneNetz) throw new Error(ANFRAGE_DOK_OHNE_NETZ_TEXT);
+      if (abgelegt.wartend) toast && toast(tt(BELEG_WARTET_TEXT), "warn");
       const dateiId = dateiIds[0] || null; const kraftstoff = tore.kraftstoff;   // HOTFIX TANK (C) : en correction, la même porte d'envoi part vers `korrigieren`
       await kraftstoff.einreichen({
         name,
@@ -1077,7 +1090,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 <KfIc n="clip" />{dateien.length ? tt("Weiteres Dokument anhängen") : tt("Dokument anhängen (optional)")}
               </button>}
             <input ref={dateiRef} type="file" multiple accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
+            {vorbereitung > 0 && <span className="kf-ocr laeuft" role="status">{tt(VORBEREITUNG_TEXT)}</span>}
           </div>
+          {/* HOTFIX TANKBELEG 07.12 : ce champ n'est PAS le Tankbeleg — il se dépose après l'envoi de l'argent. */}
+          <div className="hint">{tt(ANFRAGE_BELEG_HINWEIS)}</div>
           {/* DÉCISION n°11 (05.09.2026) — le refus se VOIT aussi ici, à la
               dernière ligne avant l'engagement, et le bouton devient inerte :
               un homme ne doit pas apprendre par un toast ce que l'écran
@@ -1086,8 +1102,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           {tuevSperre && <div className="okrow warte"><KfIc n="warn" /><span>{tuevSperrZeile}</span></div>}
           {/* S38 (11.09.2026) — SOURCE UNIQUE : la même `tuevSperrZeile` que la
               ligne ⛔ au-dessus et que le message d'erreur du clic (l.262). */}
-          <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre} title={tuevSperre ? tuevSperrZeile : ""} onClick={senden}>
-            {busy ? tt("Wird gesendet …") : korrektur ? <><KfIc n="tank" />{tt("Korrektur senden")}</> : <><KfIc n="tank" />{tt("Anfrage senden")}</>}
+          <button data-anker="mitarbeiter-kraftstoff-anfrage" className="btn-prim" disabled={busy || !!tuevSperre || vorbereitung > 0} title={tuevSperre ? tuevSperrZeile : vorbereitung ? tt(VORBEREITUNG_TEXT) : ""} onClick={senden}>
+            {busy ? tt("Wird gesendet …") : vorbereitung ? tt(VORBEREITUNG_TEXT) : korrektur ? <><KfIc n="tank" />{tt("Korrektur senden")}</> : <><KfIc n="tank" />{tt("Anfrage senden")}</>}
           </button>
         </div>
       )}

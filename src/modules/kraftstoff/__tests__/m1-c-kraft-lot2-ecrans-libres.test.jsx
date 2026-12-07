@@ -94,7 +94,7 @@ describe("K3 · « Beleg senden » ne se réarme pas sur un formulaire déjà pa
   });
   it("l'accusé d'écriture pose `gesendet`, et le bouton le lit", () => {
     expect(UPLOAD).toMatch(/quittiert = true;\s*setGesendet\(true\);/);
-    expect(UPLOAD).toMatch(/disabled=\{sendeKnopfGesperrt\(\{ busy, gesendet, fotos, betrag \}\)\}/);
+    expect(UPLOAD).toMatch(/disabled=\{sendeKnopfGesperrt\(\{ busy, gesendet, fotos, betrag \}\)( \|\| vorbereitung > 0)?\}/);   // HOTFIX TANKBELEG 07.12 : + l'attente de la préparation
   });
 });
 
