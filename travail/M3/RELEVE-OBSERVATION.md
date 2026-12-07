@@ -15,3 +15,6 @@ Mode : j'observe sans agir jusqu'au signal « reprends » de la propriétaire da
 ## Suivi
 - Je suis STATUT-LIVE.md, inbox/M3, inbox/PROFIL, DECISIONS-M40, VERROU-POSE et le git log du bus. Mon contrôle 3 h est en lecture seule (06:51Z).
 - Lu en entier : PASSATION-1205, PASSATION-1207, passation PROFIL, EN-PROD, ETAT, STATUT-LIVE, STOP-observation, fins de STAND / DECISIONS-M40 / CMP-PAIE. Pas lu : milieu de DECISIONS-M40, REVUE-K1-*, K2-PLAN.
+
+## 04:02Z — demande envoyée
+- Sur ordre direct de la propriétaire : demande du passé complet de M3 actif et de toutes ses fenêtres (inbox/M3/20261207T040253Z-RELEVE-DEMANDE-passe-complet.md). Réponse attendue : travail/M3/PASSE-COMPLET-1207.md.
