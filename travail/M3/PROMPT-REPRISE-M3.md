@@ -57,7 +57,12 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
   - bancs 205 fichiers : Berlin 205/205, UTC 202 → les 2 rouges causés par la migration sont corrigés par ajout de liste ; le 3e est un seuil de temps T16 sous charge, vert sur la base nue ;
   - captures relues par M3 : OK.
 - **Chemin pour la propriétaire** (après pose et clé AN) : Digitaler Zwilling › Abläufe › Cockpit › carte « Profil-Verteilung (v2) » › « Vorschlag lesen » › « Übernehmen (243) ». Annuler : « Zurücknehmen » sur la dernière version, puis clé AUS, puis l'inverse si besoin. Après « Übernehmen », le « Zurücksetzen » de T16 répond PT409 sur les Abläufe touchés : reprendre ici d'abord.
-- Relecture RX-P3 en cours (worktree /home/user/wt-rx3).
+- **RX-P3 : NON sur 9bdfc74958**, un seul bloquant.
+  - B1 : après une 2e application, la 1re ne peut plus être reprise et l'inverse reste refusé (zurueck l.~763 et zuruecknehmbar l.~647 comptent les versions déjà reprises).
+  - Le reste est conforme : 53/53 Abläufe et 251/251 étapes comparés au tableau, les 9 « nicht anwendbar » sont justes, la clé AUS laisse tout à l'octet, la paie ≤ 1 ; bancs verts en UTC et en Berlin à 9bdfc74958.
+  - Envoyé à M3-P3 à corriger : B1 (+ banc v1/v2/reprise/inverse), le verrou avant jugement (course de quelques ms), le compteur 213 au lieu de 214, et un Hinweis material_verlust#5.
+  - Ensuite, RX-P3 relit seulement le delta.
+  - À dire à la propriétaire : après « Übernehmen », le Zurücksetzen T16 répond PT409 sur les Abläufe touchés ; un seul Ablauf refusé par la porte ferait échouer tout le geste (rollback, sûr).
 - Ensuite : GO de RX-P3 → verrou → migration staging/prod aux créneaux (cmp) → front staging (smoke) → front prod (carte, cmp, +5) → `cle-an.sh <sha> netz:profil_verteilung_1207` → donner à la propriétaire le chemin exact de la carte pour son geste « Übernehmen » → contrôle en lecture seule après son geste (nombre d'étapes à profil/parties, cmp paie IDENTIQUE).
 
 **À suivre (non bloquant) — constats RX-P2 du lot 2** (détail : DECISIONS-M40, dernière section) :
