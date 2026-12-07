@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 09:07Z (M3, session de ce compte)
+## 1. ÉTAT AU 07.12.2026 09:23Z (M3, session de ce compte)
 
 **Prod**
 - Front **bdf5f78bde** (branche m3/profil-pose-1207 : lot 1 profil, posé 07:54Z), par-dessus ea13d86761 (Team & Rollen, 06:25Z).
@@ -52,6 +52,8 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 - Le lot corrige aussi les deux constats du lot 1 :
   - (a) la garde Lohn teste l'identité de l'étape, plus sa position ;
   - (b) repli « profil sans membre actif » : la tâche ET la cloche vont au porteur de la fonction Leitung, et à chefin seulement s'il n'y a aucun porteur (décision M3).
+- **P2 PRÊT d8679bfcaa** (rapport M3-P2 09:1xZ) : 157 fichiers UTC et Berlin 2348 tests, seul rouge netz-echt-alles ⑦ (préexistant, prouvé sur bdf5f78bde nue) ; md5 AUS serveur 145f706d…, client 31c624a4… (= base), lot 1 4ba71450… ; niveaux stufe 834a5858…, schutz bab83e0c… inchangés ; (a) identité = Ablauf + md5(funktion_id|titel) ; (b) netz_profil_empfang rend l'id du porteur Leitung. Limites : le moteur sonne toutes les parties, même faites ; le jumeau compte une étape à parties comme UNE étape ; Steuerung/Verteilung reconstruisent probablement sans parties. Éteindre : retirer les parties à l'écran → clé AUS → inverse (refuse 55000 sinon). En attente : verdict RX-P2 (relu sur 17eee09985 + delta jusqu'à d8679bfcaa).
+- Pose du lot 2 APRÈS le hotfix : branche m3/profil2-pose-1207 = d8679bfcaa + hotfix (fusion sans conflit attendue, fichiers disjoints), bancs ciblés refaits sur la fusion, base de dg-m8 = la prod du moment (tête du hotfix).
 - Commits faits : 540395b259 (code), ae3fd68e89 (banc serveur), b4da82d988 (banc client), 35772f796b (fiche + listes), 17eee09985 (plpgsql, listes).
 - En cours dans la session M3 (agents LOCAUX, qui meurent avec elle) :
   - **M3-P2** (développeuse Opus, worktree /home/user/wt-p2) : bancs voisins TZ=UTC, puis Europe/Berlin.
@@ -63,6 +65,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 
 **HOTFIX URGENT (propriétaire, 07.12 ~08:55Z, capture téléphone) — PRIORITAIRE, avant le lot 2**
 - Défaut : Disposition › Baustellen-Postfach, sélecteur « 🗂 Baustelle » (JosanWahl dans BaustellenPostfach.jsx l.~1228) : au téléphone, la valeur longue sort de sa case (1re ligne sur l'étiquette, fin sous le cadre). Piste : src/styles/refonte/basis.js l.~100 (valeur qui passe à la ligne au téléphone) + hauteur/interligne fixe de la case dans cette barre.
+- **HF PRÊT 5d670fb1a2** (poussé) : cause = src/modules/dateien/postfachTelefon.js l.62-69 fige .jw.inp à height/line-height 44 px (≤ 480 px) contre basis.js (valeur à la ligne) ; correctif dans postfachTelefon.js seul (.jw.inp min-height 44, interligne normal) ; banc postfach-wahl-telefon-browser 4/6 rouge sur bdf5f78bde → 6/6 vert ; 85 fichiers UTC et Berlin 1199/1200 (seul rouge postfach-breite TÉMOIN, rouge aussi sur bdf5f78bde nue) ; captures relues par M3 : OK. Dernier point en cours : hauteur ≥ 44 px d'un sélecteur à UNE ligne au téléphone (mesure demandée à HF-PW). Puis pose front.
 - Correctrice LOCALE Opus HF-PW, worktree /home/user/wt-hf, branche **m3/hotfix-postfach-wahl-1207** depuis bdf5f78bde : banc navigateur rouge → vert (390/412 px, clair/sombre, 1280 inchangé), correction limitée à l'écran, UTC + Berlin, captures dans le scratchpad. Si elle n'a pas rendu : relance-la avec le même brief.
 - Pose : relecture locale indépendante rapide → front seul (sans migration) staging puis prod avec dg-m8 (base bdf5f78bde), smoke. Ensuite le lot 2 doit contenir ce hotfix : fusionne la tête du hotfix dans m3/profil-lot2-1207 (ou une branche de pose m3/profil2-pose-1207 = lot 2 + hotfix), bancs du lot 2 refaits sur la fusion, base de dg-m8 = la prod du moment.
 
