@@ -440,3 +440,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
   2. Rechnung schreiben (Baustellenende 3, Storno 4, Vom Einsatz 4) : LES DEUX, LN + PM (parties parallèles → lot 2).
   3. Neueinstellung : ajouter l'étape « Konto in der App einrichten » → Administrator : OUI.
   4. Problem in der Unterkunft · 3 : proposition M3 retenue — titre du catalogue « Schaden oder Mangel dokumentieren » → VW.
+
+## 20261207T034534Z — OUI de la propriétaire pour le chantier profil (fenêtre M3)
+- Verbatim : « tu as deja mon oui..update le prompt ».
+- Lecture M3 : le « oui » explicite de la propriétaire est DONNÉ pour les lots du chantier « découpage par profil Cockpit » (lot 1 netz:profil_empfang_1206 / 20261206120500, et lot 2 parties parallèles). Ne plus le redemander.
+- Inchangé : chaque lot passe par revue locale indépendante, bancs UTC puis Berlin (rouges vérifiés préexistants sur 8de12a0ec2), staging, cmp paie IDENTIQUE, prod, cmp, smoke, err24, journal ; puis clé par cle-an.sh. Lohn et Geld au niveau 1.

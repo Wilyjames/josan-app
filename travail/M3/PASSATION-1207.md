@@ -17,7 +17,7 @@ Bus : dépôt GitHub **Wilyjames/josan-app**, branche **coord/bus-1111**. Clone-
 ## 2. Décisions durables de la propriétaire
 - « Mon oui est pour tout… sauf celles que j'ai refusées. » Tu tranches seule selon ta recommandation, tu n'arrêtes jamais le travail, tu notes tes décisions dans travail/M40/DECISIONS-M40.md.
 - « Tout doit être allumé, sauf ce qui doit rester éteint selon mes décisions. » Archive les agents dont le travail est fini.
-- **Chantier profil : rien en prod sans son « oui » explicite pour CHAQUE lot.**
+- **Chantier profil : le « oui » de la propriétaire est DONNÉ (07.12, « tu as deja mon oui ») pour les lots 1 et 2. Ne le redemande pas ; pose chaque lot dès que revue locale et bancs UTC/Berlin sont bons (staging, cmp, prod, cmp, clé).**
 - Argent ≤ 1, **confirmé le 07.12** ; paie ≤ 1. Factures, Storno, Lexoffice, décomptes et étapes Lohn restent au niveau 1.
 - D-C3-5 : un envoi sans lettre F/K/L/M est refusé.
 - KW49 non envoyée ; Plansperre inchangée.
@@ -60,11 +60,11 @@ Bus : dépôt GitHub **Wilyjames/josan-app**, branche **coord/bus-1111**. Clone-
 - **Quand « prêt pour M3 » arrive** :
   1. revue locale indépendante (subagent neuf, avec le code, pas ta conclusion) ;
   2. bancs UTC puis Berlin ;
-  3. demander à la propriétaire son « oui » pour le lot 1 ;
+  3. (oui de la propriétaire déjà donné le 07.12 — ne pas redemander) ;
   4. migration 20261206120500 aux minutes %15 ∈ [2..9], staging puis prod (pose-sure.sh) ;
   5. front dg-m8 staging puis prod ; cmp ; smoke ; err24 ; journal ; verrou LIBRE ;
-  6. clé netz:profil_empfang_1206 avec cle-an.sh, seulement après son oui.
-- Puis **lot 2** (parties parallèles, y compris Rechnung schreiben LN + PM), même chemin, nouveau « oui ».
+  6. clé netz:profil_empfang_1206 avec cle-an.sh (oui déjà donné).
+- Puis **lot 2** (parties parallèles, y compris Rechnung schreiben LN + PM), même chemin (oui déjà donné).
 
 ### B. Team & Rollen bloqué sur « Lädt … » — OUI de la propriétaire pour corriger (07.12 03:33Z). PAS COMMENCÉ.
 - src/legacy/App.jsx, KontoView (~l.17758), à 8de12a0ec2 :
@@ -113,5 +113,5 @@ Bus : dépôt GitHub **Wilyjames/josan-app**, branche **coord/bus-1111**. Clone-
 ## Addendum 03:37Z (message PROFIL-DEV à l'ancien M3)
 - Lot 1 : branche profil/lot1-1206 poussée **fcd9ff8d24** (remplace d60aa6d649). Liste Lohn fermée + urlaub_antrag#1/#3 → VW (VW reste) ; partie Teamleiter = lot 2 (parties parallèles), comme Rechnung schreiben LN + PM.
 - Points 3 (« Konto in der App einrichten » → AD) et 4 (« Schaden oder Mangel dokumentieren » → VW) : saisie à l'écran après les lots, rien en dur.
-- Suite complète : tranches UTC 1–2 finies ; leurs 10 fichiers rouges sont rouges aussi sur la prod nue 8de12a0ec2 (préexistants, selon PROFIL) — **à vérifier par toi** (liste + rejeu sur 8de12a0ec2) avant de demander le oui. Tranches 3–6 UTC puis Berlin en cours.
+- Suite complète : tranches UTC 1–2 finies ; leurs 10 fichiers rouges sont rouges aussi sur la prod nue 8de12a0ec2 (préexistants, selon PROFIL) — **à vérifier par toi** (liste + rejeu sur 8de12a0ec2) avant la pose. Tranches 3–6 UTC puis Berlin en cours.
 - 03:43Z : PROFIL-DEV a écrit sa propre passation complète du lot 1 (fichiers, preuves md5, commandes pour finir la suite par tranches) : **inbox/M3/20261207T034312Z-PROFIL-PASSATION-lot1-et-suite.md** — à lire avant la revue. Si PROFIL-DEV s’arrête, finis la suite toi-même avec ces commandes.
