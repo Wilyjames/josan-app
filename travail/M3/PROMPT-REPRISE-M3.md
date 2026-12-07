@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 09:56Z
+## 1. ÉTAT AU 07.12.2026 09:59Z
 
 **Prod**
 - Front **4de960805e** (branche m3/profil2-pose-1207 = lot 2 profil d8679bfcaa + hotfix Postfach 08ca96387d), posé 09:48Z, par-dessus 08ca96387d (hotfix, 09:40Z) et bdf5f78bde (lot 1 profil, 07:54Z).
@@ -44,11 +44,11 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 - Carte des clés prod : **1431 clés, md5 ad6634162b5c** (09:53Z).
 - Verrou : **LIBRE**.
 - Comparaison de la paie attendue, IDENTIQUE : prod md5 **f967c8e801d148708ddd17603f71d7be** (40 lignes), staging **988ef55748b3807d45e0c23e0e834bbb** (14 lignes). REF = 9686091ea6.
-- Aucun lot en cours de pose. Lots profil 1 et 2 : FINIS. Hotfix Postfach : FINI.
+- Aucune pose en cours (verrou LIBRE). Lots profil 1 et 2 : POSÉS et ALLUMÉS. Hotfix Postfach : POSÉ.
 
 **LOT 3 « Profil-Verteilung v2 » — EN COURS (ordre de la propriétaire 09:5xZ : « que tous les profils reçoivent leur part d'Ablauf »)**
 - Principe (DECISIONS-M40, dernière section) : proposition v2 appliquée EN UN GESTE par la propriétaire (carte Cockpit, comme la Verteilung T16), versionnée, annulable ; clé **netz:profil_verteilung_1207** ; la migration ne modifie aucun modèle.
-- Développeuse locale Opus **M3-P3**, worktree /home/user/wt-p3, branche **m3/profil-verteilung-1207** depuis 4de960805e. Si elle n'a pas rendu : relance-la (brief = ce paragraphe + le tableau inbox/M3/20261206T222516Z-LOCAL-tableau-decoupage-profils-v2.md + décisions du 07.12).
+- Développeuse locale Opus **M3-P3** lancée à 09:55Z, worktree /home/user/wt-p3, branche **m3/profil-verteilung-1207** depuis 4de960805e ; à 09:59Z : en lecture et en conception, aucun commit, branche pas encore poussée. Vérifie avec `git ls-remote origin refs/heads/m3/profil-verteilung-1207`. Si elle n'a pas rendu : relance-la (brief = ce paragraphe + le tableau inbox/M3/20261206T222516Z-LOCAL-tableau-decoupage-profils-v2.md + décisions du 07.12).
 - Ensuite : relecture locale Opus indépendante → verrou → migration staging/prod aux créneaux (cmp) → front staging (smoke) → front prod (carte, cmp, +5) → `cle-an.sh <sha> netz:profil_verteilung_1207` → donner à la propriétaire le chemin exact de la carte pour son geste « Übernehmen » → contrôle en lecture seule après son geste (nombre d'étapes à profil/parties, cmp paie IDENTIQUE).
 
 **À suivre (non bloquant) — constats RX-P2 du lot 2** (détail : DECISIONS-M40, dernière section) :
@@ -68,12 +68,12 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 
 Lot 3 en cours (§ 1). Ensuite : les constats à suivre du § 1 (lot correctif local Opus → relecture → bancs → pose), puis les tickets ci-dessous.
 
-9. **Après les lots** : la propriétaire saisit le tableau v2 À L'ÉCRAN (rien en dur) :
-   - Urlaub, étapes 1 et 3 : VW + TL ;
-   - Rechnung schreiben (Baustellenende 3, Storno 4, Vom Einsatz 4) : LN + PM ;
-   - « Konto in der App einrichten » → Administrator ;
-   - « Schaden oder Mangel dokumentieren » → VW (Unterkunft-Problem#3).
-   M3 ne clique jamais sous le compte d'une personne : elle donne le chemin exact à l'écran.
+Le tableau v2 ne se saisit plus étape par étape : il passe par la carte du lot 3, en un geste de la propriétaire. Contenu attendu de la proposition, en plus du tableau v2 :
+- Urlaub, étapes 1 et 3 : VW + TL (parties) ;
+- Rechnung schreiben (Baustellenende 3, Storno 4, Vom Einsatz 4) : LN + PM (parties) ;
+- Neueinstellung : étape « Konto in der App einrichten » → Administrator ;
+- Problem in der Unterkunft · 3 : « Schaden oder Mangel dokumentieren » → VW.
+Ce que la carte ne peut pas appliquer est listé « nicht anwendbar » : M3 donne à la propriétaire le chemin exact à l'écran pour ces lignes. M3 ne clique jamais sous le compte d'une personne.
 
 **Tickets de suivi (non bloquants)**
 - Team & Rollen : `setKontenFehler("")` quand la liste sort du cache ; garde de clé à la réception de loadKonten.
@@ -87,6 +87,8 @@ Lot 3 en cours (§ 1). Ensuite : les constats à suivre du § 1 (lot correctif l
 - Argent ≤ 1 et paie ≤ 1 (factures, Storno, Lexoffice, décomptes, étapes Lohn au niveau 1).
 - « Fais tout ici » : le travail se fait dans la session M3, par des agents LOCAUX Opus. Pas de fenêtre cloud neuve. Plus rien à K1, K2 ni M10. Les relectures sont locales et indépendantes.
 - « Pose le plus vite » : n'attends que ce qui est obligatoire. Les créneaux %15 ∈ [2..9] ne valent que pour les migrations (les tâches de l'app tournent toutes les 15 minutes). Le front n'a pas de créneau.
+- 07.12 : « Tu la pose et l'allume », « Fais-le vite » : une fois la relecture et les bancs verts, poser et allumer sans redemander ; allumer dès le déploiement prod et la carte vérifiée, sans attendre le contrôle +5.
+- 07.12 : « Active la Verteilung des Abläufe selon le nouveau modèle, que tous les profils reçoivent leur part » → lot 3 (§ 1).
 - KW49 n'est pas envoyée ; la Plansperre ne change pas ; pas de ModulKopf hero ; jamais « Zielbezug » ni « Hindernisse ».
 
 ## 4. Sécurité (non négociable)
