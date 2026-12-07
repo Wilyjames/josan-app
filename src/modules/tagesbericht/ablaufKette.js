@@ -16,6 +16,7 @@ import { berlinTag } from "../../lib/dates.js";
 import {
   FOLGE_KETTE, folgeSchrittCode, folgeBedingung, folgeKontextFehler, folgeDossierTeil, folgeAufgabeId,
   folgeAufgabeEntwurf, empfaengerAus, aufgabeFertig,
+  schrittMitProfil, profilEmpfaengerAus,   // PROFIL lot 1 (clé netz:profil_empfang_1206 ; AUS : jamais atteints)
 } from "./ablauf.js";
 
 export { FOLGE_KETTE };
@@ -87,6 +88,17 @@ export async function empfaengerLesen(funktion, datum) {
   return ablaufRepository.empfaenger({ funktion, datum });
 }
 
+let bancProfil = null;
+/** Bancs : poser la lecture « le profil a-t-il un membre » (fn(profil) → réponse serveur), sinon la RPC. */
+export function _bancProfilSetzen(fn) { bancProfil = typeof fn === "function" ? fn : null; }
+
+/** PROFIL lot 1 : la réponse du serveur (netz_profil_empfang) — un nombre de membres actifs, jamais un nom. */
+export async function profilEmpfangLesen(profil) {
+  if (bancProfil) return bancProfil(profil);
+  const { ablaufRepository } = await import("./ablaufRepository.js");
+  return ablaufRepository.profilEmpfang({ profil });
+}
+
 /**
  * L'EXÉCUTANT d'une étape (moteur, après le oui) : la tâche chez la personne qui porte la fonction aujourd'hui.
  * Une tâche déjà posée (relais par geste, rejeu) n'est JAMAIS réécrite : son porteur a pu avancer.
@@ -103,12 +115,14 @@ export async function folgeAusfuehren(kette, code, { person = null, drole = null
   if (da) return { ok: true, ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: id, schonDa: true, von: person } };
   const s = (kette.kontext.folge.schritte || []).find((x) => x && x.nr === nr);
   if (!s) return { ok: false, fehler: { code: "unbekannt" } };
-  const e = empfaengerAus(await empfaengerLesen(s.funktion_id, tag));
+  const e = schrittMitProfil(s)   // PROFIL lot 1 : étape à profil → la tâche du profil (ou de la Leitung s'il est vide) ; sinon la règle d'hier
+    ? profilEmpfaengerAus(await profilEmpfangLesen(s.profil), s.profil)
+    : empfaengerAus(await empfaengerLesen(s.funktion_id, tag));
   if (e.refus) return { ok: false, fehler: { code: e.refus.code, text: e.refus.text } };
   let akteurRolle = drole;
   if (!akteurRolle) { try { const { verlaufAkteur } = await import("../../lib/verlauf.js"); const a = verlaufAkteur(); akteurRolle = a && a.drole ? a.drole : null; } catch { akteurRolle = null; } }
   const entwurf = folgeAufgabeEntwurf({ kette, nr, empfaengerId: e.id, von: person, drole: akteurRolle, heute: tag,
-    vorgaengerId: nr > 1 ? folgeAufgabeId(kette.id, nr - 1) : null });
+    vorgaengerId: nr > 1 ? folgeAufgabeId(kette.id, nr - 1) : null, ...(e.rolle ? { rolle: e.rolle } : {}) });
   const t = await todoRepository.todoSpeichern(entwurf);
   return { ok: !!(t && t.id), ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: (t && t.id) || id, von: person } };
 }

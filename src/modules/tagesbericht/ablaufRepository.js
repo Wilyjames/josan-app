@@ -33,8 +33,11 @@ import {
   FOLGE_KETTE, folgeSchrittCode, ablaufRefus, ablaufPruefen, ablaufKopie, ablaufNutzlast, folgeKontextFehler,
   folgeAufgabeId, folgeAufgabeEntwurf, empfaengerAus, aufgabeFertig, weitergabePruefen, folgeLage,
   meineFolgeAufgaben, folgeNrVonAufgabe, folgeSchritt,
+  imProfilErledigt, schrittMitProfil, profilEmpfaengerAus,   // PROFIL lot 1 (clé netz:profil_empfang_1206 ; AUS : jamais atteints)
 } from "./ablauf.js";
-import { empfaengerLesen } from "./ablaufKette.js";
+import { empfaengerLesen, profilEmpfangLesen } from "./ablaufKette.js";
+import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
+import { berlinTagPlus } from "../../lib/dates.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 
 export const GELESEN_NICHT = "Abläufe konnten nicht geladen werden.";
@@ -84,6 +87,10 @@ export const ablaufRepository = Object.freeze({
   },
   /** M9 (02.12) netz-qe-saisie : la fiche Q-E écrite UNE fois par le serveur (20261202000100), au clic de la Leitung (son JWT),
    *  aucun argument. → { aufgaben, fristen, ablaeufe, ergaenzt, offen } | { fehler, code } (hier : rien) */
+  /** PROFIL lot 1 : le profil a-t-il un membre actif ? (clé AUS : 55000 au serveur) → { profil, anzahl, besetzt } — un nombre, jamais un nom */
+  profilEmpfang({ profil } = {}) {
+    return aufruf(EMPFAENGER_NICHT, (supabase) => supabase.rpc("netz_profil_empfang", { p_profil: profil || null }));
+  },
   qeAnlegen() {
     return aufruf(QE_NICHT, (supabase) => supabase.rpc("netz_qe_saisie_1202", {}));
   },
@@ -139,7 +146,7 @@ export const ablaufGesten = Object.freeze({
       const aufgabe = alle.find((t) => t && t.id === txt(aufgabeId)) || null;
       if (!aufgabe || aufgabe.refTabelle !== "ketten") return ablaufRefus("nicht_dein_schritt");
       const kette = await ketten.holen(aufgabe.refId);
-      const p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId });
+      const p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId, rollen: rollenVon(ich) });   // PROFIL lot 1 : `rollen` (lu seulement clé AN)
       if (p.refus) return p;
       const naechster = mitWeitergabe ? p.naechster : null;
       const nextId = naechster ? folgeAufgabeId(kette.id, naechster.nr) : null;
@@ -147,7 +154,9 @@ export const ablaufGesten = Object.freeze({
       // le porteur suivant AVANT toute écriture : rien n'est écrit si la fonction n'est pas couverte
       let empf = null;
       if (naechster && !schonDa) {
-        empf = empfaengerAus(await empfaengerLesen(naechster.funktion_id, heute));
+        empf = schrittMitProfil(naechster)   // PROFIL lot 1 : étape à profil → le profil (ou la Leitung s'il est vide) ; sinon la règle d'hier
+          ? profilEmpfaengerAus(await profilEmpfangLesen(naechster.profil), naechster.profil)
+          : empfaengerAus(await empfaengerLesen(naechster.funktion_id, heute));
         if (empf.refus) return empf;
       }
       const vorher = aufgabeFertig(aufgabe);
@@ -157,7 +166,7 @@ export const ablaufGesten = Object.freeze({
       }
       if (naechster && !schonDa) {
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: empf.id,
-          von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id }));
+          von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id, ...(empf.rolle ? { rolle: empf.rolle } : {}) }));
       }
       // puis le serveur inscrit le relais au dossier — SEULEMENT si l'appelant porte l'étape ce jour-là (sinon
       // refus nommé ; la tâche reste posée et « Weitergaben eintragen » de la GF reste le rattrapage)
@@ -231,10 +240,11 @@ export const ablaufGesten = Object.freeze({
   },
 
   /** Mes étapes ouvertes : la tâche, le dossier, le numéro, l'étape suivante (sans jamais nommer ses porteurs). */
-  async meine({ kontoId } = {}) {
+  async meine({ kontoId, rollen = null, heute = null } = {}) {   // PROFIL lot 1 : `rollen` (clé AN : les tâches de mon profil aussi)
     try {
       const { ketten, todos } = await tore();
-      const mein = meineFolgeAufgaben(await todosLesen(todos), kontoId);
+      const alleTodos = await todosLesen(todos);
+      const mein = meineFolgeAufgaben(alleTodos, kontoId, rollen);
       const raus = [];
       for (const aufgabe of mein) {
         const kette = await ketten.holen(aufgabe.refId);
@@ -245,7 +255,17 @@ export const ablaufGesten = Object.freeze({
         raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
           schritt, naechster: folgeSchritt(kette, nr + 1) });
       }
-      return { schritte: raus };
+      if (!profilEmpfangAn()) return { schritte: raus };   // la réponse d'hier, à l'octet
+      // PROFIL lot 1 : ce que le profil a déjà fait ces 7 derniers jours (sans nom) — « les autres la voient close »
+      const erledigt = [];
+      for (const aufgabe of imProfilErledigt(alleTodos, rollen, heute ? berlinTagPlus(heute, -7) : null)) {
+        const kette = await ketten.holen(aufgabe.refId);
+        const nr = folgeNrVonAufgabe(aufgabe);
+        const schritt = kette ? folgeSchritt(kette, nr) : null;
+        if (!schritt) continue;
+        erledigt.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name, schritt });
+      }
+      return { schritte: raus, imProfilErledigt: erledigt };
     } catch (e) { return alsFehler(e); }
   },
 });

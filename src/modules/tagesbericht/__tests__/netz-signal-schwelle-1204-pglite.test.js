@@ -104,7 +104,7 @@ const stand = async () => eins(`select (select count(*) from public.netz_signal_
   (select count(*) from public.netz_motor_aktionen)::int a`);
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261204201990_netz_schritt_ende_greffe.sql"] });   // M10-A16c (04.12, décision M10 108) : le monde du lot — 201990 (T1-greffe) repose netz_motor_aktion_anlegen après 100000 ; l'inverse de ce lot refuse désormais 55000 tant que ces lignes de l'intégration 6 sont là (prouvé par a16c-inverse-gardes-1204-pglite) (hier : toutes les migrations)
+  db = await weltAufbauen({ ohne: ["20261206120500_netz_profil_empfang.sql", "20261204201990_netz_schritt_ende_greffe.sql"] });   // M10-A16c (04.12, décision M10 108) : le monde du lot — 201990 (T1-greffe) repose netz_motor_aktion_anlegen après 100000 ; l'inverse de ce lot refuse désormais 55000 tant que ces lignes de l'intégration 6 sont là (prouvé par a16c-inverse-gardes-1204-pglite) (hier : toutes les migrations)   // PROFIL (06.12) lot 1 : + 20261206120500 (repose ticken, ausfuehren et trois corps d'Ablauf APRÈS 201950/201990 ; il en dépend, il sort avec eux — assertions inchangées)
   vol = await netzVolumen(db);
   // les départs depuis une Glocke : niveau 2 (automatique avec Einspruch) sur les signaux des propositions ouvertes ; plafond de
   // gestes large (un départ retenu ne libère pas de place pour un autre geste : la différence reste lisible) ; stufe_max 3

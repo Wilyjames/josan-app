@@ -19,6 +19,7 @@ import { tagesberichtRepository, istFehler } from "../repository.js";
 import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
 import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ankerLoesen, ankerFehlerText, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 import { tagesberichtNetzAn, zwillingLeitstandAn, qeSaisieAn } from "../schalter.js";   // M9 (01.12) : + zwillingLeitstandAn (hier : tagesberichtNetzAn seul)   // M9 (02.12) : + qeSaisieAn (hier : sans)
+import { profilEmpfangAn, ABLAUF_PROFILE } from "../profilEmpfang.js"; import { DROLE_LABEL } from "../../../lib/roles.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien de monté ; roles.js lu, jamais modifié)
 import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
 import { netzSchutzListeAn } from "../netzVorschlaege.js";   // M9 (02.12) netz-cockpit-1202 r3 : la clé de l'Einstufung (« n neue Abläufe » du Cockpit)
 import QeAnlegen from "./QeAnlegen.jsx";   // M9 (02.12) netz-qe-saisie : le bouton « Q-E anlegen » (clé netz:qe_saisie_1202 ; hier : rien)
@@ -46,7 +47,8 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [ich] = useState(() => ichVon(ichProp));
   const [netzAn] = useState(() => (netz === null ? tagesberichtNetzAn() : netz === true));   // clé AUS : rien de monté
   const [leitstandAn] = useState(() => (leitstand === null ? zwillingLeitstandAn() : leitstand === true));   // M9 (01.12) : clé AUS → rien de monté, aucune requête
-  const [qeAn] = useState(() => (qe === null ? qeSaisieAn() : qe === true));   // M9 (02.12) : clé AUS → rien de monté, aucune requête (hier : rien)
+  const [qeAn] = useState(() => (qe === null ? qeSaisieAn() : qe === true));
+  const [profilAn] = useState(() => profilEmpfangAn());   // PROFIL lot 1 : AUS → le formulaire d'hier   // M9 (02.12) : clé AUS → rien de monté, aucune requête (hier : rien)
   // M9 (02.12) netz-cockpit-1202 : clé AN + Leitung → le Cockpit en tête, l'écran d'aujourd'hui replié sous « Expertenansicht » ;
   // clé AUS : aucun état de plus n'atteint le rendu, l'onglet d'hier à l'octet (hier : sans)
   const [cockpitAn] = useState(() => leitung === true && (cockpit === null ? netzCockpitAn() : cockpit === true));
@@ -175,7 +177,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           {(modelle || []).map((m) => (
             <li key={m.id} className={m.archiviert ? "tb-ablauf-schritt tb-ablauf-schritt--storniert" : "tb-ablauf-schritt"} data-ablauf={m.id}>
               <strong className="tb-ablauf-titel">{m.name}{m.archiviert ? ` · ${tt("archiviert")}` : ""}</strong>
-              <span className="tb-ablauf-name">{(m.schritte || []).map((s) => `${s.nr}. ${fname(s.funktion_id)}`).join(" → ")}</span>
+              <span className="tb-ablauf-name">{(m.schritte || []).map((s) => `${s.nr}. ${fname(s.funktion_id)}${profilAn && s.profil ? ` (${DROLE_LABEL[s.profil] || s.profil})` : ""}`).join(" → ")}</span>
               <div className="tb-ablauf-aktion">
                 {!m.archiviert ? (
                   <label className="tb-feld">
@@ -208,6 +210,14 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                   {[{ id: "", name: tt("— wählen —") }, ...aktiveFunktionen].map((f) => <option key={f.id || "leer"} value={f.id}>{f.name}</option>)}
                 </JosanWahl>
               </label>
+              {profilAn ? (   // PROFIL lot 1 : à qui va l'étape — un profil Cockpit (tous ses membres), sinon la fonction comme hier
+                <label className="tb-feld">
+                  <span className="tb-feld-label">{tt("Profil (Cockpit)")}</span>
+                  <JosanWahl className="tb-feld-text" name={`profil-${i + 1}`} aria-label={tt("Profil (Cockpit)")} value={s.profil || ""} onChange={(e) => setzeSchritt(i, "profil", e.target.value || undefined)}>
+                    {[{ id: "", name: tt("— wie bisher: wer die Funktion trägt —") }, ...ABLAUF_PROFILE.map((p) => ({ id: p, name: DROLE_LABEL[p] || p }))].map((p) => <option key={p.id || "leer"} value={p.id}>{p.name}</option>)}
+                  </JosanWahl>
+                </label>
+              ) : null}
               <label className="tb-feld">
                 <span className="tb-feld-label">{tt("Titel")}</span>
                 <input className="tb-feld-text" type="text" maxLength={120} name={`titel-${i + 1}`} value={s.titel} onChange={(e) => setzeSchritt(i, "titel", e.target.value)} />

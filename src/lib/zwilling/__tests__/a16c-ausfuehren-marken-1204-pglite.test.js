@@ -30,7 +30,7 @@ let db;
 const eins = async (sql, p) => (await db.query(sql, p)).rows[0];
 const body = async () => (await eins("select prosrc s from pg_proc where oid = $1::regprocedure", [SIG])).s;
 
-beforeAll(async () => { db = await weltAufbauen(); }, 1_800_000);
+beforeAll(async () => { db = await weltAufbauen({ ohne: ["20261206120500_netz_profil_empfang.sql"] }); }, 1_800_000);   // PROFIL (06.12) lot 1 : sans 20261206120500 (repose ticken et ausfuehren après l'intégration 6, en dépend ; jugée par netz-profil-empfang-1206-pglite) — assertions inchangées (hier : weltAufbauen())
 afterAll(async () => { await db?.close(); });
 
 describe("décision M10 96 : netz_motor_ausfuehren porte « -- lot t6b » ET « -- lot T17 »", () => {
