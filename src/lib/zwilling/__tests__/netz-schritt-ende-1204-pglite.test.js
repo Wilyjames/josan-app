@@ -32,6 +32,7 @@ const MIG = "20261204200400_netz_schritt_ende.sql";
 const T17M = "20261204201950_netz_verantwortung_motor.sql";
 const T1G = "20261204201990_netz_schritt_ende_greffe.sql";   // M40-T1G (04.12) lot T1-greffe : 201990 exige 201950 (sa garde) — hors du monde du lot T1 avec lui (hier : —)   // M10-A16 (04.12) intégration 6 (hier : —)
 const P1 = "20261206120500_netz_profil_empfang.sql";   // PROFIL (06.12) lot 1 : repose ticken et ausfuehren après 201950/201990 — hors du monde du lot T1 avec eux (hier : —)
+const P2 = "20261207070500_netz_profil_teile.sql";   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
 const INVERSE = fs.readFileSync(path.join(process.cwd(), "supabase/rollback/20261204200400_netz_schritt_ende_inverse.sql"), "utf8");
 const EL = KONTEN.einsatzleiter.sub;
 const VW = KONTEN.teamleiter.sub;
@@ -54,7 +55,7 @@ const KORPUSSE = ["netz_motor_ticken", "netz_motor_dossiers", "tagesbericht_netz
 
 /** Un monde, le scénario joué jour par jour. */
 async function welt({ mitT1, schalter = {} }) {
-  const db = await weltAufbauen(mitT1 ? { ohne: [P1, T17M, T1G] } : { ohne: [MIG, P1, T17M, T1G] });   // PROFIL (06.12) lot 1 : + 20261206120500 (repose ticken, ausfuehren et trois corps d'Ablauf APRÈS 201950/201990 ; il en dépend, il sort avec eux — assertions inchangées)   // M10-A16 (04.12) intégration 6 : + T17M dans « ohne » (201950 repose ticken = corps 200400 + lignes « -- lot T17 » ; le monde du lot T1 s'arrête avant) (hier : {} / { ohne: [MIG] })
+  const db = await weltAufbauen(mitT1 ? { ohne: [P2, P1, T17M, T1G] } : { ohne: [MIG, P2, P1, T17M, T1G] });   // PROFIL (06.12) lot 1 : + 20261206120500 (repose ticken, ausfuehren et trois corps d'Ablauf APRÈS 201950/201990 ; il en dépend, il sort avec eux — assertions inchangées)   // M10-A16 (04.12) intégration 6 : + T17M dans « ohne » (201950 repose ticken = corps 200400 + lignes « -- lot T17 » ; le monde du lot T1 s'arrête avant) (hier : {} / { ohne: [MIG] })   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
   const Q = async (sql, p) => (await db.query(sql, p)).rows;
   const E1 = async (sql, p) => (await Q(sql, p))[0];
   const ALS = async (k, sql, p) => {

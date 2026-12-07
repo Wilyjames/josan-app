@@ -40,7 +40,7 @@ const INT7 = [
 
 // M40-P8 (06.12, réponse M10 Q3) : S80 objet stable, posée APRÈS l'int7 (elle redéfinit netz_plan_s80_fakten de 202140 et refuse
 // 42883 sans elle). Le monde B l'écarte aussi, puis la joue après l'int7. Ajout de liste : aucune assertion retirée.
-const INT7_NACH = ["20261206100000_netz_s80_objet_stable.sql", "20261206110300_netz_kunde_stufe3_rechnung.sql", "20261206120500_netz_profil_empfang.sql"];   // PROFIL (06.12) lot 1 : 20261206120500 redéfinit ticken et ausfuehren de l'int6 (201990, 201950) : rejouée après elle ; ajout de liste   // M40-W2 (06.12) : 20261206110300 redéfinit deux corps de 200310 (int6) : posée après l'int7, rejouée après elle ; ajout de liste
+const INT7_NACH = ["20261206100000_netz_s80_objet_stable.sql", "20261206110300_netz_kunde_stufe3_rechnung.sql", "20261206120500_netz_profil_empfang.sql", "20261207070500_netz_profil_teile.sql"];   // PROFIL (06.12) lot 1 : 20261206120500 redéfinit ticken et ausfuehren de l'int6 (201990, 201950) : rejouée après elle ; ajout de liste   // M40-W2 (06.12) : 20261206110300 redéfinit deux corps de 200310 (int6) : posée après l'int7, rejouée après elle ; ajout de liste   // M3-P2 (07.12) lot 2 : + 20261207070500, posée après le lot 1 — ajout de liste
 
 // D78 : posée juste après 201960, dans la même fenêtre (ordre de pose réel)
 const INT6_NACH = ["20261205101300_fuhrpark_signal_regler_nach_lot2.sql"];

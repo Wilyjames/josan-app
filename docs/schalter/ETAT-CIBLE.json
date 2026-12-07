@@ -2953,6 +2953,16 @@
    "fiche": "docs/schalter/kraftstoff-lexoffice-tick-trocken-1206.md",
    "migration": "20261206100700_kraftstoff_lexoffice_tick_trocken.sql",
    "bemerkung": "06.12 (M10-L, mission 21 pt 7, audit B2 T5) : AUS (clé absente) = kraftstoff_lexoffice_ticken comme 20261201005100 (appel de la fonction de bord dès qu une ligne wartet / fehler est échue, toutes les 5 min). AN = si les seules lignes échues sont des Testläufe re-freigegeben qui attendent la clé Lexoffice (trocken_am ; holen en mode TROCKEN ne les prend jamais) et qu aucune ligne avec POST tenté ou envoi n a bougé depuis 60 min, au plus un appel par heure (retour testlauf_wartet, rien d écrit). Inverse : supabase/rollback/20261206100700_kraftstoff_lexoffice_tick_trocken_inverse.sql (55000 sous la clé AN ; rend le corps de 005100 à l octet). RESTE AUS jusqu au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:profil_teile_1206",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-profil-teile-1206.md",
+   "migration": "20261207070500_netz_profil_teile.sql",
+   "bemerkung": "07.12 (M3-P2, lot 2 profil « parties parallèles », décisions de la propriétaire Q2 et réponses du 07.12) : AUS (clé absente, ou netz:profil_empfang_1206 AUS) = les cinq corps (tagesbericht_ablauf_schreiben, tagesbericht_ablauf_empfaenger, tagesbericht_ablauf_weitergabe_eintragen, netz_motor_ticken, netz_motor_ausfuehren) sont ceux du lot 1 plus des lignes « -- lot P2 » sans effet ; un champ « teile » est refusé (22023). AN (avec la clé du lot 1) = une étape peut porter 2 à 4 parties parallèles { profil, titel, frist_werktage } ; une tâche par partie ; l'étape suivante démarre quand toutes sont faites ; relances par partie ; garde Lohn par partie (urlaub_antrag#1 et #3 → teamleiter comme partie seulement). La migration corrige aussi deux constats du lot 1 sous sa clé (garde Lohn par identité d'étape ; profil vide → tâche et cloche au porteur Leitung). Inverse : supabase/rollback/20261207070500_netz_profil_teile_inverse.sql (55000 sous la clé AN ou tant qu'une étape porte « teile » ; rend les corps du lot 1 à l'octet). RESTE AUS jusqu'au GO M3."
   }
  ]
 }
