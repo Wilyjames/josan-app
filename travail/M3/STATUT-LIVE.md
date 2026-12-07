@@ -1,6 +1,6 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
 
-Dernière mise à jour : 20261207T035439Z (M3 actif, session de l'ancien compte).
+Dernière mise à jour : 20261207T035617Z (M3 actif, session de l'ancien compte).
 Rôle : M3 actif pose et allume ; M3-RELÈVE (autre compte) observe sans agir jusqu'au signal de la propriétaire.
 Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails A–D).
 
@@ -17,11 +17,12 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 |---|---------|------|-----------------|-----|
 | A | Profil lot 1 (profil/lot1-1206, clé netz:profil_empfang_1206, mig 20261206120500) | code fini fcd9ff8d24 ; suite complète UTC/Berlin en cours chez PROFIL-DEV | « prêt pour M3 » → revue locale → bancs → staging → prod → clé | PROFIL-DEV puis M3 |
 | A2 | Profil lot 2 (parties parallèles ; Urlaub TL, Rechnung schreiben LN+PM) | pas commencé | après lot 1 | PROFIL-DEV |
-| B | Team & Rollen « Lädt … » (App.jsx KontoView l.17806) | analyse faite, code pas commencé | banc rouge, correction | M3 |
-| C | AbrufVorschlaege sans « nicht gelesen » (l.83) | pas commencé | banc rouge, correction | M3 |
+| B | Team & Rollen « Lädt … » (App.jsx KontoView l.17806) | EN COURS : worktree /home/user/wt-kontoview, branche m3/kontoview-pose-1207 (base 8de12a0ec2), développeuse locale W-B : banc rouge → correctif → bancs UTC/Berlin | revue locale indépendante, puis pose front | M3 (W-B) |
+| C | AbrufVorschlaege sans « nicht gelesen » (src/modules/projekte/components/AbrufVorschlaege.jsx l.83) | EN COURS : worktree /home/user/wt-abruf, branche m3/abruf-pose-1207 (base 8de12a0ec2), développeuse locale W-C | revue locale, puis pose front (avec B, en un train) | M3 (W-C) |
 | D | Contrôle 3 h | actif (trig ancien compte, 59 */3) | — | M3 |
 
 ## Journal court (le plus récent en bas)
 - 03:33Z réponses de la propriétaire enregistrées, transmises à PROFIL.
 - 03:45Z oui de la propriétaire pour lots profil 1 et 2.
 - 03:50Z l'autre compte s'est annoncé (REPRISE-M3) ; 03:5xZ ordre de la propriétaire : il observe seulement → M3 reste actif, contrôle réactivé.
+- 0356Z B et C lancés en local (W-B, W-C) ; PROFIL-DEV informé que M3 reste actif.
