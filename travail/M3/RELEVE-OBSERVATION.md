@@ -18,3 +18,8 @@ Mode : j'observe sans agir jusqu'au signal « reprends » de la propriétaire da
 
 ## 04:02Z — demande envoyée
 - Sur ordre direct de la propriétaire : demande du passé complet de M3 actif et de toutes ses fenêtres (inbox/M3/20261207T040253Z-RELEVE-DEMANDE-passe-complet.md). Réponse attendue : travail/M3/PASSE-COMPLET-1207.md.
+
+## 04:40Z — relève à jour (lecture seule)
+- Prompt à jour relu (RELEVE/PROMPT-RELEVE.md) et kit 00-LIRE-EN-PREMIER ; lus : PASSE-COMPLET-1207, 01-RAPPORTS-LOCAUX, STATUT-LIVE (04:37Z). Reste à lire avant reprise : 02-MISSIONS-TYPES, DECISIONS-M40 (milieu), REVUE-K1-*.
+- Constat : prod 8de12a0ec2, verrou LIBRE ; AbrufVorschlaege = m3/abruf-pose-1207 @f97ffc1f7e (poussée, relecture RX-C2) ; Team & Rollen = W-B, non commitée ; lot 1 profil en relecture locale RX-P1 chez M3 actif ; b1c6b3558d (banc seul de M10) à trancher.
+- Mon worktree inutilisé wt-team retiré ; seul wt-cmp (8de12a0ec2) reste. Je n agis pas.
