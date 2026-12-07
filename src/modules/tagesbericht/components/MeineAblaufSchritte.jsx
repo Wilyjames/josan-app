@@ -125,7 +125,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
       ) : null}
     </section>
   );
-  if (nurSchritte) return meine;   // M3-AS ② : « Meine Aufgaben » (profil secondaire) — la section seule
+  if (nurSchritte) return netzEnde ? <>{meine}<NetzSchrittErledigt /></> : meine;   // M3-AS ② : « Meine Aufgaben » (profil secondaire) — mes étapes, et (M3 08.12) les étapes lancées par le Netz
   // M10 (03.12) zwilling-qv2-entlastung : clé AUS → `meine` (null ou la section d'hier, à l'octet) ; AN → « Mein Teil des Netzes »
   // à une place FIXE (2e enfant) : il ne se remonte pas quand les étapes arrivent (une seule lecture)
   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 AN → le cockpit en lecture (il contient « Mein Teil des Netzes »), à la même

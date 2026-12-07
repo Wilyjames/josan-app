@@ -12,6 +12,7 @@
 //  Aucune donnée de paie, aucun nom de personne ajouté (l'Anlass est déjà au dossier).
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { ohneTechnik } from "./netzCockpit.js";   // M3 08.12 (relecture) : le même nettoyage que le Cockpit
 
 export const SICHT_SCHALTER = "tagesbericht:ablauf_sicht_1207";
 
@@ -47,7 +48,7 @@ export const ANLASS_MAX = 120;
 /** L'Anlass d'une chaîne, en texte court et sans jeton technique ; rien → "". */
 export function anlassText(kette) {
   const roh = txt(kette && kette.kontext && kette.kontext.anlass);
-  const s = roh.replace(UUID, "").replace(JETON, "").replace(/\s{2,}/g, " ").replace(/[\s(:·,–-]+$/, "").trim();
+  const s = ohneTechnik(roh.replace(UUID, "").replace(JETON, ""));
   return s.length > ANLASS_MAX ? `${s.slice(0, ANLASS_MAX - 1).trimEnd()}…` : s;
 }
 

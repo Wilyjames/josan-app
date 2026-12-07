@@ -58,7 +58,7 @@ import {
   deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
-const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = lazy(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx"));   // M3-AS point 2 : chargee a la demande, seulement sous la cle
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = lazy(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx").catch(() => ({ default: () => null })));   // M3-AS point 2 : chargee a la demande, seulement sous la cle
 
 // ---------- Bericht an die Leitung (producteur — audit 23.07) ----------
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
