@@ -351,6 +351,7 @@ export async function anhangOderOhneNetz(id,f){
 //  c'est-à-dire toujours, pour un Mitarbeiter.
 //  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
 // ============================================================
+// eslint-disable-next-line no-unused-vars -- préexistant (base 4de960805e) : plus appelé, gardé tel quel (HOTFIX 07.12 : eslint 0 sur le fichier touché)
 function indexRechtRefus(e){
   return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
 }
@@ -441,12 +442,19 @@ export function dateiWarteschlangeNachholen() {
       if (dateiOhneNetz()) break;
       const e = await l.get(id).catch(() => null);
       if (!e || !e.wert) { await l.del(id).catch(() => {}); continue; }
+      if (e.verweigert) continue;   // HOTFIX 07.12.2026 (M2) : refusée définitivement — gardée sur l'appareil, plus renvoyée en boucle
       try {
         await sSet("file:" + id, e.wert);
         const kopf = await sKopf("file:" + id), da = kopf ? kopf.da : !!((await sGet("file:" + id, null)) || {}).data;
-        if (!da) break;   // pas de reçu : on garde, on repassera
+        if (!da) continue;   // pas de reçu : on garde, on repassera — HOTFIX 07.12.2026 (M2) : la suivante est tentée quand même
         await l.del(id);
-      } catch { break; }
+      } catch (err) {
+        // HOTFIX 07.12.2026 (M2) : un refus DÉFINITIF (42501 / 403, `istVerweigert`) bloquait toutes les entrées suivantes à
+        // jamais. Il marque l'entrée en échec et on passe à la suivante ; une panne réseau arrête le passage, comme avant.
+        let definitiv; try { definitiv = Speicher.istVerweigert(err) === true; } catch { definitiv = false; }
+        if (!definitiv) break;
+        await l.set(id, { ...e, verweigert: { code: String((err && (err.code || err.status)) || ""), am: new Date().toISOString() } }).catch(() => {});
+      }
     }
     return ((await l.keys().catch(() => [])) || []).map(String);
   })();
