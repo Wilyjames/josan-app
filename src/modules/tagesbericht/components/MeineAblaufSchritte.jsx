@@ -66,6 +66,8 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
     else if (mitWeitergabe && r.weitergegeben && r.eingetragen === false) {
       // la tâche est posée ; le serveur n'a pas inscrit le relais au dossier (la GF le rattrape)
       setMeldung({ fehler: false, text: tt("Erledigt und weitergegeben. Im Ablauf trägt es die Geschäftsführung nach.") });
+    } else if (r && Array.isArray(r.wartetAufTeile) && r.wartetAufTeile.length) {   // M3-P2 lot 2 : la partie est faite, d'autres parties restent (clé AUS : jamais)
+      setMeldung({ fehler: false, text: tt("Teil erledigt. Weitergegeben wird, wenn alle Teile erledigt sind.") });
     } else setMeldung({ fehler: false, text: mitWeitergabe && r.weitergegeben ? tt("Erledigt und weitergegeben.") : tt("Als erledigt gemeldet.") });
     await laden();
   };
@@ -80,7 +82,8 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
           <li key={z.aufgabe.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-aufgabe={z.aufgabe.id}>
             <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
             <strong className="tb-ablauf-titel">{z.schritt.titel}</strong>
-            {profilAn && z.aufgabe.besitzerRolle && !z.aufgabe.besitzerId ? <span className="tb-ablauf-stand" data-profil={z.aufgabe.besitzerRolle}>{tt("Für das Profil")}: {DROLE_LABEL[z.aufgabe.besitzerRolle] || z.aufgabe.besitzerRolle}{z.schritt.profil && z.schritt.profil !== z.aufgabe.besitzerRolle ? ` · ${tt("Profil ohne aktive Mitglieder")}` : ""}</span> : null}
+            {z.teil ? <span className="tb-ablauf-stand" data-teil={z.teil.k}>{tt("Teil")} {z.teil.k} {tt("von")} {z.teil.anzahl}: {z.teil.titel}{z.wartetAufTeile ? ` · ${tt("weitere Teile noch offen")}: ${z.wartetAufTeile.length}` : ""}</span> : null}{/* M3-P2 lot 2 : la partie (clé AUS : jamais) */}
+            {profilAn && z.aufgabe.besitzerRolle && !z.aufgabe.besitzerId ? <span className="tb-ablauf-stand" data-profil={z.aufgabe.besitzerRolle}>{tt("Für das Profil")}: {DROLE_LABEL[z.aufgabe.besitzerRolle] || z.aufgabe.besitzerRolle}{(z.teil ? z.teil.profil : z.schritt.profil) && (z.teil ? z.teil.profil : z.schritt.profil) !== z.aufgabe.besitzerRolle ? ` · ${tt("Profil ohne aktive Mitglieder")}` : ""}</span> : null}
             {z.aufgabe.deadline ? <span className="tb-ablauf-stand">{tt("Frist")}: {datumDe(z.aufgabe.deadline)}</span> : null}
             <div className="tb-ablauf-aktion">
               <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>

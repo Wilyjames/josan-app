@@ -19,6 +19,7 @@ import { tagesberichtRepository, istFehler } from "../repository.js";
 import { ablaufRepository as REPO, ablaufGesten as GESTEN, GELESEN_NICHT, DEMO_TEXT } from "../ablaufRepository.js";
 import { ablaufPruefen, kennungAus, schritteAusFormular, schrittFeldSetzen, ankerLoesen, ankerFehlerText, ABLAUF_MAX_SCHRITTE, FRIST_WERKTAGE_MAX } from "../ablauf.js";
 import { tagesberichtNetzAn, zwillingLeitstandAn, qeSaisieAn } from "../schalter.js";   // M9 (01.12) : + zwillingLeitstandAn (hier : tagesberichtNetzAn seul)   // M9 (02.12) : + qeSaisieAn (hier : sans)
+import { profilTeileAn, TEILE_MAX } from "../profilEmpfang.js";   // M3-P2 (07.12) lot 2 : clé netz:profil_teile_1206 (AUS : rien de monté)
 import { profilEmpfangAn, ABLAUF_PROFILE } from "../profilEmpfang.js"; import { DROLE_LABEL } from "../../../lib/roles.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien de monté ; roles.js lu, jamais modifié)
 import NetzVorschlaege from "./NetzVorschlaege.jsx";   // NETZ (clé tagesbericht:netz) : les propositions du réseau
 import { netzSchutzListeAn } from "../netzVorschlaege.js";   // M9 (02.12) netz-cockpit-1202 r3 : la clé de l'Einstufung (« n neue Abläufe » du Cockpit)
@@ -48,7 +49,8 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   const [netzAn] = useState(() => (netz === null ? tagesberichtNetzAn() : netz === true));   // clé AUS : rien de monté
   const [leitstandAn] = useState(() => (leitstand === null ? zwillingLeitstandAn() : leitstand === true));   // M9 (01.12) : clé AUS → rien de monté, aucune requête
   const [qeAn] = useState(() => (qe === null ? qeSaisieAn() : qe === true));
-  const [profilAn] = useState(() => profilEmpfangAn());   // PROFIL lot 1 : AUS → le formulaire d'hier   // M9 (02.12) : clé AUS → rien de monté, aucune requête (hier : rien)
+  const [profilAn] = useState(() => profilEmpfangAn());
+  const [teileAn] = useState(() => profilTeileAn());   // M3-P2 lot 2 : AUS → le formulaire d'avant   // PROFIL lot 1 : AUS → le formulaire d'hier   // M9 (02.12) : clé AUS → rien de monté, aucune requête (hier : rien)
   // M9 (02.12) netz-cockpit-1202 : clé AN + Leitung → le Cockpit en tête, l'écran d'aujourd'hui replié sous « Expertenansicht » ;
   // clé AUS : aucun état de plus n'atteint le rendu, l'onglet d'hier à l'octet (hier : sans)
   const [cockpitAn] = useState(() => leitung === true && (cockpit === null ? netzCockpitAn() : cockpit === true));
@@ -116,6 +118,12 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
 
   // ---- ① Vorlagen ----
   const setzeSchritt = (i, k, v) => setForm((f) => ({ ...f, schritte: f.schritte.map((s, j) => (j === i ? schrittFeldSetzen(s, k, v) : s)) }));   // R1 : changer la fonction retire l'ancre
+  // M3-P2 lot 2 : les parties parallèles d'une étape — ajouter, renommer, retirer (clé AUS : jamais appelé)
+  const setzeTeile = (i, fn) => setForm((f) => ({ ...f, schritte: f.schritte.map((s, j) => (j === i ? teileSetzen(s, fn(Array.isArray(s.teile) ? s.teile : [])) : s)) }));
+  const teilDazu = (i) => setzeTeile(i, (tt) => (tt.length ? [...tt, leerTeil(form.schritte[i])]
+    : [{ profil: form.schritte[i].profil || "", titel: form.schritte[i].titel || "", frist_werktage: form.schritte[i].frist_werktage ?? 1 }, leerTeil(form.schritte[i])]));
+  const teilFeld = (i, k, feld, wert) => setzeTeile(i, (tt) => tt.map((t, j) => (j === k ? { ...t, [feld]: wert } : t)));
+  const teilWeg = (i, k) => setzeTeile(i, (tt) => tt.filter((_, j) => j !== k));
   // E1 (28.11) : la kennung d'un NOUVEAU modèle tirée de son nom peut être celle d'un modèle existant (« Vorschuss » →
   // « vorschuss ») : le serveur répondait « Ein anderes Gerät war schneller — bitte neu laden » (PT409), sans issue.
   // Une kennung libre : le nom, puis « _2 », « _3 » … (40 signes au plus).
@@ -177,7 +185,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
           {(modelle || []).map((m) => (
             <li key={m.id} className={m.archiviert ? "tb-ablauf-schritt tb-ablauf-schritt--storniert" : "tb-ablauf-schritt"} data-ablauf={m.id}>
               <strong className="tb-ablauf-titel">{m.name}{m.archiviert ? ` · ${tt("archiviert")}` : ""}</strong>
-              <span className="tb-ablauf-name">{(m.schritte || []).map((s) => `${s.nr}. ${fname(s.funktion_id)}${profilAn && s.profil ? ` (${DROLE_LABEL[s.profil] || s.profil})` : ""}`).join(" → ")}</span>
+              <span className="tb-ablauf-name">{(m.schritte || []).map((s) => `${s.nr}. ${fname(s.funktion_id)}${profilAn && s.profil ? ` (${DROLE_LABEL[s.profil] || s.profil})` : ""}${teileAn && Array.isArray(s.teile) && s.teile.length ? ` (${s.teile.map((t) => DROLE_LABEL[t.profil] || t.profil).join(" + ")})` : ""}`).join(" → ")}</span>
               <div className="tb-ablauf-aktion">
                 {!m.archiviert ? (
                   <label className="tb-feld">
@@ -210,7 +218,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                   {[{ id: "", name: tt("— wählen —") }, ...aktiveFunktionen].map((f) => <option key={f.id || "leer"} value={f.id}>{f.name}</option>)}
                 </JosanWahl>
               </label>
-              {profilAn ? (   // PROFIL lot 1 : à qui va l'étape — un profil Cockpit (tous ses membres), sinon la fonction comme hier
+              {profilAn && !(teileAn && Array.isArray(s.teile) && s.teile.length) ? (   // PROFIL lot 1 : à qui va l'étape — un profil Cockpit (tous ses membres), sinon la fonction comme hier   // M3-P2 lot 2 : caché quand l'étape a des parties
                 <label className="tb-feld">
                   <span className="tb-feld-label">{tt("Profil (Cockpit)")}</span>
                   <JosanWahl className="tb-feld-text" name={`profil-${i + 1}`} aria-label={tt("Profil (Cockpit)")} value={s.profil || ""} onChange={(e) => setzeSchritt(i, "profil", e.target.value || undefined)}>
@@ -226,6 +234,32 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                 <span className="tb-feld-label">{tt("Frist (Werktage)")}</span>
                 <input className="tb-feld-text" type="number" min={0} max={FRIST_WERKTAGE_MAX} name={`frist-${i + 1}`} value={s.frist_werktage} onChange={(e) => setzeSchritt(i, "frist_werktage", e.target.value)} />
               </label>
+              {teileAn ? (   // M3-P2 lot 2 : parties parallèles — chacune à un profil, l'étape suivante attend TOUTES les parties
+                <div className="tb-ablauf-teile" data-anker="tagesbericht.ablauf.teile">
+                  {(Array.isArray(s.teile) ? s.teile : []).map((t, k) => (
+                    <fieldset key={k} className="tb-ablauf-schritt" data-teil={k + 1}>
+                      <legend className="tb-ablauf-name">{tt("Paralleler Teil")} {k + 1}</legend>
+                      <label className="tb-feld">
+                        <span className="tb-feld-label">{tt("Profil (Cockpit)")}</span>
+                        <JosanWahl className="tb-feld-text" name={`teil-profil-${i + 1}-${k + 1}`} aria-label={tt("Profil (Cockpit)")} value={t.profil || ""} onChange={(e) => teilFeld(i, k, "profil", e.target.value)}>
+                          {[{ id: "", name: tt("— wählen —") }, ...ABLAUF_PROFILE.map((p) => ({ id: p, name: DROLE_LABEL[p] || p }))].map((p) => <option key={p.id || "leer"} value={p.id}>{p.name}</option>)}
+                        </JosanWahl>
+                      </label>
+                      <label className="tb-feld">
+                        <span className="tb-feld-label">{tt("Titel des Teils")}</span>
+                        <input className="tb-feld-text" type="text" maxLength={120} name={`teil-titel-${i + 1}-${k + 1}`} value={t.titel || ""} onChange={(e) => teilFeld(i, k, "titel", e.target.value)} />
+                      </label>
+                      <label className="tb-feld">
+                        <span className="tb-feld-label">{tt("Frist (Werktage)")}</span>
+                        <input className="tb-feld-text" type="number" min={0} max={FRIST_WERKTAGE_MAX} name={`teil-frist-${i + 1}-${k + 1}`} value={t.frist_werktage ?? ""} onChange={(e) => teilFeld(i, k, "frist_werktage", e.target.value)} />
+                      </label>
+                      <button type="button" className="tb-knopf" data-geste="teil-weg" onClick={() => teilWeg(i, k)}>{tt("Teil entfernen")}</button>
+                    </fieldset>
+                  ))}
+                  <button type="button" className="tb-knopf" data-geste="teil-dazu" disabled={Array.isArray(s.teile) && s.teile.length >= TEILE_MAX}
+                    onClick={() => teilDazu(i)}>{Array.isArray(s.teile) && s.teile.length ? tt("Teil hinzufügen") : tt("In parallele Teile aufteilen")}</button>
+                </div>
+              ) : null}
               {s.aufgabe_id ? (   // G4 (M3 t25p) : une ancre se retire ici (Aufgabe archivée : sinon le modèle ne s'enregistre plus)
                 <p className="tb-hinweis">{tt("Mit einer Aufgabe verknüpft.")}{" "}
                   <button type="button" className="tb-knopf" data-geste="anker-loesen"
@@ -319,4 +353,19 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
       ) : null}
     </div>
   );
+}
+
+/** M3-P2 lot 2 : une partie vide (la frist de l'étape). */
+function leerTeil(s) {
+  return { profil: "", titel: "", frist_werktage: (s && s.frist_werktage) ?? 1 };
+}
+
+/** M3-P2 lot 2 : l'étape avec ses nouvelles parties. Moins de deux parties : l'étape redevient simple (la partie qui reste
+ *  rend son profil à l'étape) ; avec des parties : plus de profil à l'étape (le serveur refuse les deux). */
+function teileSetzen(s, teile) {
+  const neu = { ...s };
+  if (teile.length >= 2) { neu.teile = teile; delete neu.profil; return neu; }
+  delete neu.teile;
+  if (teile.length === 1 && teile[0].profil) neu.profil = teile[0].profil;
+  return neu;
 }

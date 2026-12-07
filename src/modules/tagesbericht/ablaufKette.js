@@ -17,6 +17,7 @@ import {
   FOLGE_KETTE, folgeSchrittCode, folgeBedingung, folgeKontextFehler, folgeDossierTeil, folgeAufgabeId,
   folgeAufgabeEntwurf, empfaengerAus, aufgabeFertig,
   schrittMitProfil, profilEmpfaengerAus,   // PROFIL lot 1 (clé netz:profil_empfang_1206 ; AUS : jamais atteints)
+  schrittTeile, teilAufgabeId, folgeSchritt,   // M3-P2 lot 2 (clé netz:profil_teile_1206 ; AUS : jamais atteints)
 } from "./ablauf.js";
 
 export { FOLGE_KETTE };
@@ -73,6 +74,8 @@ export async function folgeVorgaengerLesen(kette, schritt, { todos = null } = {}
     } catch { liste = null; }
   }
   if (!Array.isArray(liste)) return null;
+  const tt = schrittTeile(folgeSchritt(kette, nr - 1));   // M3-P2 lot 2 : l'étape d'avant à parties est faite quand TOUTES le sont (clé AUS : null)
+  if (tt) return tt.every((_, i) => aufgabeFertig(liste.find((x) => x && x.id === teilAufgabeId(kette.id, nr - 1, i + 1)) || null));
   const t = liste.find((x) => x && x.id === folgeAufgabeId(kette.id, nr - 1)) || null;
   return aufgabeFertig(t);
 }
@@ -115,6 +118,7 @@ export async function folgeAusfuehren(kette, code, { person = null, drole = null
   if (da) return { ok: true, ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: id, schonDa: true, von: person } };
   const s = (kette.kontext.folge.schritte || []).find((x) => x && x.nr === nr);
   if (!s) return { ok: false, fehler: { code: "unbekannt" } };
+  if (schrittTeile(s)) return teileAusfuehren(kette, nr, s, todos, { person, drole, tag });   // M3-P2 lot 2 : une tâche par partie (clé AUS : jamais)
   const e = schrittMitProfil(s)   // PROFIL lot 1 : étape à profil → la tâche du profil (ou de la Leitung s'il est vide) ; sinon la règle d'hier
     ? profilEmpfaengerAus(await profilEmpfangLesen(s.profil), s.profil)
     : empfaengerAus(await empfaengerLesen(s.funktion_id, tag));
@@ -122,7 +126,44 @@ export async function folgeAusfuehren(kette, code, { person = null, drole = null
   let akteurRolle = drole;
   if (!akteurRolle) { try { const { verlaufAkteur } = await import("../../lib/verlauf.js"); const a = verlaufAkteur(); akteurRolle = a && a.drole ? a.drole : null; } catch { akteurRolle = null; } }
   const entwurf = folgeAufgabeEntwurf({ kette, nr, empfaengerId: e.id, von: person, drole: akteurRolle, heute: tag,
-    vorgaengerId: nr > 1 ? folgeAufgabeId(kette.id, nr - 1) : null, ...(e.rolle ? { rolle: e.rolle } : {}) });
+    vorgaengerId: vorgaengerVon(kette, nr), ...(e.rolle ? { rolle: e.rolle } : {}) });   // M3-P2 lot 2 : vorgaengerVon (clé AUS : la tâche d'avant, comme hier)
   const t = await todoRepository.todoSpeichern(entwurf);
   return { ok: !!(t && t.id), ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: (t && t.id) || id, von: person } };
+}
+
+/**
+ * M3-P2 lot 2 : l'exécutant d'une étape à PARTIES — une tâche par partie (`…:folge_<n>:teil_<k>`), chez son profil (profil vide :
+ * le porteur de la Leitung, sinon la Geschäftsführung — netz_profil_empfang). Tous les destinataires sont lus AVANT toute
+ * écriture ; une tâche de partie déjà posée n'est jamais réécrite. → { ok, ergebnis } | { ok: false, fehler }
+ */
+async function teileAusfuehren(kette, nr, s, todos, { person, drole, tag }) {
+  const tt = schrittTeile(s);
+  const ids = tt.map((_, i) => teilAufgabeId(kette.id, nr, i + 1));
+  const fehlt = ids.map((id, i) => ({ id, k: i + 1, teil: tt[i] })).filter((x) => !todos.some((t) => t && t.id === x.id));
+  if (!fehlt.length) return { ok: true, ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: ids[0], schonDa: true, von: person } };
+  const empf = [];
+  for (const x of fehlt) {
+    const e = profilEmpfaengerAus(await profilEmpfangLesen(x.teil.profil), x.teil.profil);
+    if (e.refus) return { ok: false, fehler: { code: e.refus.code, text: e.refus.text } };
+    empf.push(e);
+  }
+  let akteurRolle = drole;
+  if (!akteurRolle) { try { const { verlaufAkteur } = await import("../../lib/verlauf.js"); const a = verlaufAkteur(); akteurRolle = a && a.drole ? a.drole : null; } catch { akteurRolle = null; } }
+  const { todoRepository } = await import("../todo/repository.js");
+  let ok = true;
+  for (const [i, x] of fehlt.entries()) {
+    const e = empf[i];
+    const t = await todoRepository.todoSpeichern(folgeAufgabeEntwurf({ kette, nr, empfaengerId: e.id, von: person, drole: akteurRolle, heute: tag,
+      vorgaengerId: vorgaengerVon(kette, nr), teil: x.k, ...(e.rolle ? { rolle: e.rolle } : {}) }));
+    ok = ok && !!(t && t.id);
+  }
+  return { ok, ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: ids[0], von: person } };
+}
+
+/** M3-P2 lot 2 : la tâche d'avant (abhaengigVon) — celle de l'étape nr − 1, ou de sa dernière partie si elle en a (clé AUS :
+ *  toujours `folgeAufgabeId(nr − 1)`, la règle d'hier). Étape 1 : null. */
+function vorgaengerVon(kette, nr) {
+  if (nr <= 1) return null;
+  const tt = schrittTeile(folgeSchritt(kette, nr - 1));
+  return tt ? teilAufgabeId(kette.id, nr - 1, tt.length) : folgeAufgabeId(kette.id, nr - 1);
 }

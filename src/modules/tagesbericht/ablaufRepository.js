@@ -34,6 +34,7 @@ import {
   folgeAufgabeId, folgeAufgabeEntwurf, empfaengerAus, aufgabeFertig, weitergabePruefen, folgeLage,
   meineFolgeAufgaben, folgeNrVonAufgabe, folgeSchritt,
   imProfilErledigt, schrittMitProfil, profilEmpfaengerAus,   // PROFIL lot 1 (clé netz:profil_empfang_1206 ; AUS : jamais atteints)
+  schrittTeile, teilAufgabeId, teilNrVonAufgabe, teileOffen,   // M3-P2 lot 2 (clé netz:profil_teile_1206 ; AUS : jamais atteints)
 } from "./ablauf.js";
 import { empfaengerLesen, profilEmpfangLesen } from "./ablaufKette.js";
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
@@ -148,12 +149,22 @@ export const ablaufGesten = Object.freeze({
       const kette = await ketten.holen(aufgabe.refId);
       const p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId, rollen: rollenVon(ich) });   // PROFIL lot 1 : `rollen` (lu seulement clé AN)
       if (p.refus) return p;
-      const naechster = mitWeitergabe ? p.naechster : null;
-      const nextId = naechster ? folgeAufgabeId(kette.id, naechster.nr) : null;
+      // M3-P2 lot 2 : une partie faite alors que d'autres parties de l'étape restent ouvertes → pas de relais (clé AUS : [])
+      const nochOffen = p.teil != null ? teileOffen(kette, p.nr, alle, aufgabe.id) : [];
+      const naechster = mitWeitergabe && !nochOffen.length ? p.naechster : null;
+      const nextTeile = naechster ? schrittTeile(naechster) : null;   // M3-P2 lot 2 : l'étape suivante à parties (clé AUS : null)
+      const nextId = naechster ? (nextTeile ? teilAufgabeId(kette.id, naechster.nr, 1) : folgeAufgabeId(kette.id, naechster.nr)) : null;   // M3-P2 lot 2 (hier : folgeAufgabeId seul)
       const schonDa = nextId ? alle.find((t) => t && t.id === nextId) || null : null;
       // le porteur suivant AVANT toute écriture : rien n'est écrit si la fonction n'est pas couverte
       let empf = null;
-      if (naechster && !schonDa) {
+      const teilEmpf = [];   // M3-P2 lot 2 : un destinataire par partie, tous lus avant d'écrire
+      if (naechster && !schonDa && nextTeile) {
+        for (const t of nextTeile) {
+          const e = profilEmpfaengerAus(await profilEmpfangLesen(t.profil), t.profil);
+          if (e.refus) return e;
+          teilEmpf.push(e);
+        }
+      } else if (naechster && !schonDa) {
         empf = schrittMitProfil(naechster)   // PROFIL lot 1 : étape à profil → le profil (ou la Leitung s'il est vide) ; sinon la règle d'hier
           ? profilEmpfaengerAus(await profilEmpfangLesen(naechster.profil), naechster.profil)
           : empfaengerAus(await empfaengerLesen(naechster.funktion_id, heute));
@@ -164,7 +175,11 @@ export const ablaufGesten = Object.freeze({
         await todos.todoStatus({ id: aufgabe.id, status: "erledigt", wer: txt(ich.name) || null,
           rolle: txt(ich.drole) || undefined, konto: txt(ich.kontoId) });
       }
-      if (naechster && !schonDa) {
+      for (const [i, e] of teilEmpf.entries()) {   // M3-P2 lot 2 : une tâche par partie de l'étape suivante
+        await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: e.id, teil: i + 1,
+          von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id, ...(e.rolle ? { rolle: e.rolle } : {}) }));
+      }
+      if (naechster && !schonDa && !nextTeile) {
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: empf.id,
           von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id, ...(empf.rolle ? { rolle: empf.rolle } : {}) }));
       }
@@ -176,7 +191,8 @@ export const ablaufGesten = Object.freeze({
         eingetragen = !istFehler(r) && !!r && r.eingetragen === naechster.nr;
       }
       return { erledigt: aufgabe.id, weitergegeben: nextId, ...(naechster ? { eingetragen } : null),
-        ...(vorher && (!naechster || schonDa) ? { unveraendert: true } : null) };
+        ...(vorher && (!naechster || schonDa) ? { unveraendert: true } : null),
+        ...(nochOffen.length ? { wartetAufTeile: nochOffen } : null) };   // M3-P2 lot 2 (clé AUS : jamais)
     } catch (e) { return alsFehler(e); }
   },
 
@@ -252,6 +268,16 @@ export const ablaufGesten = Object.freeze({
         const nr = folgeNrVonAufgabe(aufgabe);
         const schritt = folgeSchritt(kette, nr);
         if (!schritt) continue;
+        const k = teilNrVonAufgabe(aufgabe);   // M3-P2 lot 2 : la tâche d'une partie (clé AUS : null → l'entrée d'hier)
+        if (k != null) {
+          const tt = schrittTeile(schritt);
+          if (!tt || !tt[k - 1]) continue;
+          const offen = teileOffen(kette, nr, alleTodos, aufgabe.id);
+          raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
+            schritt, naechster: offen.length ? null : folgeSchritt(kette, nr + 1),
+            teil: { k, anzahl: tt.length, profil: tt[k - 1].profil, titel: tt[k - 1].titel }, ...(offen.length ? { wartetAufTeile: offen } : {}) });
+          continue;
+        }
         raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
           schritt, naechster: folgeSchritt(kette, nr + 1) });
       }

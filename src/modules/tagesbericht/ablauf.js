@@ -21,6 +21,7 @@ import { ausfuehrungsSchluessel } from "../../lib/ketten/kette.js";
 import { berlinTagPlus } from "../../lib/dates.js";
 import { feiertageRP, istWochenende } from "./logic.js";
 import { profilEmpfangAn, istAblaufProfil, LEITUNG_ROLLE } from "./profilEmpfang.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change)
+import { profilTeileAn, TEILE_MIN, TEILE_MAX } from "./profilEmpfang.js";   // M3-P2 (07.12) lot 2 : clé netz:profil_teile_1206 (AUS : rien ne change)
 
 /** Le code générique de la chaîne dans state:ketten. */
 export const FOLGE_KETTE = "funktion_folge";
@@ -58,6 +59,7 @@ export const ABLAUF_REFUS = Object.freeze({
   frist: "Die Frist ist eine ganze Zahl von Werktagen, höchstens dreißig.",
   aufgabe: "Die Aufgabe dieses Schritts ist ungültig.",
   profil: "Dieses Profil kann keinen Schritt übernehmen.",   // PROFIL lot 1 (clé AN seulement)
+  teile: "Die Teile eines Schritts sind ungültig: zwei bis vier, jedes mit einem anderen Profil, einem Titel und einer Frist – und dann kein Profil am Schritt selbst.",   // M3-P2 lot 2 (clé AN seulement)
   archiviert: "Dieser Ablauf ist archiviert.",
   ohne_anlass: "Ohne Anlass wird keine Kette gestartet.",
   rekursion: "Eine Aufgabe aus einer Kette startet keine weitere Kette.",
@@ -98,7 +100,7 @@ export function ablaufPruefen(modell, { funktionen = null } = {}) {
     const s = ss[i];
     const nr = i + 1;
     if (!istObjekt(s)) return ablaufRefus("unbekanntes_feld", { nr });
-    if (Object.keys(s).some((k) => !SCHRITT_FELDER.includes(k) && !(k === "profil" && profilEmpfangAn()))) return ablaufRefus("unbekanntes_feld", { nr });   // PROFIL lot 1 : `profil` seulement clé AN (hier : SCHRITT_FELDER seul)
+    if (Object.keys(s).some((k) => !SCHRITT_FELDER.includes(k) && !(k === "profil" && profilEmpfangAn()) && !(k === "teile" && profilTeileAn()))) return ablaufRefus("unbekanntes_feld", { nr });   // PROFIL lot 1 : `profil` seulement clé AN (hier : SCHRITT_FELDER seul)   // M3-P2 lot 2 : `teile` seulement clé AN
     if (s.nr !== nr) return ablaufRefus("reihenfolge", { nr });
     if (fk) {
       const f = fk.get(txt(s.funktion_id));
@@ -109,8 +111,37 @@ export function ablaufPruefen(modell, { funktionen = null } = {}) {
     if (!ganz(s.frist_werktage) || s.frist_werktage < 0 || s.frist_werktage > FRIST_WERKTAGE_MAX) return ablaufRefus("frist", { nr });
     if (s.aufgabe_id != null && !UUID_RE.test(txt(s.aufgabe_id))) return ablaufRefus("aufgabe", { nr });
     if (s.profil != null && !istAblaufProfil(s.profil)) return ablaufRefus("profil", { nr });   // PROFIL lot 1 (clé AUS : déjà refusé plus haut, champ inconnu)
+    if (s.teile != null && !teileGueltig(s)) return ablaufRefus("teile", { nr });   // M3-P2 lot 2 (clé AUS : déjà refusé plus haut, champ inconnu)
   }
   return { ok: true };
+}
+
+/** M3-P2 lot 2 : les parties d'une étape sont-elles recevables ? (la règle du serveur, netz_teile_pruefen) */
+const TEIL_FELDER = Object.freeze(["profil", "titel", "frist_werktage"]);
+function teileGueltig(s) {
+  const tt = s.teile;
+  if (!Array.isArray(tt) || tt.length < TEILE_MIN || tt.length > TEILE_MAX || s.profil != null) return false;
+  const gesehen = new Set();
+  for (const t of tt) {
+    if (!istObjekt(t) || Object.keys(t).some((k) => !TEIL_FELDER.includes(k))) return false;
+    if (!istAblaufProfil(t.profil) || gesehen.has(t.profil)) return false;
+    gesehen.add(t.profil);
+    if (typeof t.titel !== "string" || txt(t.titel).length < 1 || txt(t.titel).length > 120) return false;
+    if (!ganz(t.frist_werktage) || t.frist_werktage < 0 || t.frist_werktage > FRIST_WERKTAGE_MAX) return false;
+  }
+  return true;
+}
+
+/** M3-P2 lot 2 : `{ teile }` si la clé est AN et que l'étape porte des parties ; sinon `{}` (la forme d'avant). Fristen : nombres. */
+export function teileFeld(s) {
+  if (!s || !profilTeileAn() || !Array.isArray(s.teile) || !s.teile.length) return {};
+  return { teile: s.teile.map((t) => ({ profil: txt(t && t.profil), titel: txt(t && t.titel),
+    frist_werktage: Number.isFinite(Number(t && t.frist_werktage)) ? Number(t.frist_werktage) : 0 })) };
+}
+
+/** M3-P2 lot 2 : les parties d'une étape (copie figée ou modèle), ou null (clé AUS, étape sans parties). */
+export function schrittTeile(s) {
+  return s && profilTeileAn() && Array.isArray(s.teile) && s.teile.length ? s.teile : null;
 }
 
 /** PROFIL lot 1 : `{ profil }` si la clé est AN et que l'étape porte un profil de la liste ; sinon `{}` (la forme d'hier). */
@@ -130,6 +161,7 @@ export function ablaufNutzlast(modell) {
       // l'ancre n'est envoyée que si l'étape en porte une : un modèle sans ancre part exactement comme avant
       ...(s && txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
       ...profilFeld(s),   // PROFIL lot 1 : clé AUS ou sans profil → rien (hier : —)
+      ...teileFeld(s),   // M3-P2 lot 2 : clé AUS ou sans parties → rien
     })),
   };
 }
@@ -144,6 +176,7 @@ export function schritteAusFormular(schritte) {
     frist_werktage: Number(s && s.frist_werktage),
     ...(s && txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
     ...profilFeld(s),   // PROFIL lot 1 (hier : —)
+    ...teileFeld(s),   // M3-P2 lot 2
   }));
 }
 
@@ -194,6 +227,7 @@ export function ablaufKopie(modell, funktionen = null) {
       titel: txt(s.titel), frist_werktage: Number(s.frist_werktage) || 0,
       ...(txt(s.aufgabe_id) ? { aufgabe_id: txt(s.aufgabe_id) } : {}),
       ...profilFeld(s),   // PROFIL lot 1 : la copie figée garde le profil (hier : —)
+      ...(teileFeld(s).teile ? { teile: Object.freeze(teileFeld(s).teile.map((t) => Object.freeze(t))) } : {}),   // M3-P2 lot 2 : la copie figée garde les parties
     }))),
   });
 }
@@ -234,10 +268,32 @@ export function folgeSchritt(kette, nr) {
   return ss.find((s) => s && s.nr === Number(nr)) || null;
 }
 
-/** Le numéro d'étape d'une tâche de chaîne (« kette:<dossier>:folge_<n> »), ou null. */
+/** Le numéro d'étape d'une tâche de chaîne (« kette:<dossier>:folge_<n> »), ou null.
+ *  M3-P2 lot 2 (clé AN) : aussi « …:folge_<n>:teil_<k> » (la tâche d'une partie). Clé AUS : la règle d'hier. */
 export function folgeNrVonAufgabe(aufgabe) {
-  const m = /:folge_(\d+)$/.exec(txt(aufgabe && aufgabe.id));
+  const m = (profilTeileAn() ? /:folge_(\d+)(?::teil_\d+)?$/ : /:folge_(\d+)$/).exec(txt(aufgabe && aufgabe.id));
   return m ? Number(m[1]) : null;
+}
+
+/** M3-P2 lot 2 : l'id de la tâche de la partie k de l'étape nr. */
+export const teilAufgabeId = (ketteId, nr, k) => `${folgeAufgabeId(ketteId, nr)}:teil_${Number(k)}`;
+
+/** M3-P2 lot 2 : le numéro de partie d'une tâche (« …:folge_<n>:teil_<k> »), ou null (clé AUS : toujours null). */
+export function teilNrVonAufgabe(aufgabe) {
+  if (!profilTeileAn()) return null;
+  const m = /:folge_\d+:teil_(\d+)$/.exec(txt(aufgabe && aufgabe.id));
+  return m ? Number(m[1]) : null;
+}
+
+/** M3-P2 lot 2 : les parties de l'étape nr encore ouvertes (numéros), hors `ohneId` (la tâche qu'on vient de faire). */
+export function teileOffen(kette, nr, todos, ohneId = null) {
+  const tt = schrittTeile(folgeSchritt(kette, nr));
+  if (!tt) return [];
+  const nachId = new Map(liste(todos).filter(Boolean).map((t) => [t.id, t]));
+  return tt.map((_, i) => i + 1).filter((k) => {
+    const id = teilAufgabeId(kette.id, nr, k);
+    return id !== txt(ohneId) && !aufgabeFertig(nachId.get(id));
+  });
 }
 
 /** Ce jour est-il ouvré (lundi–vendredi, hors fériés RP) ? */
@@ -281,12 +337,16 @@ export function empfaengerAus(antwort) {
  * (la GF au départ, la personne qui relaie ensuite) ; `vorgaengerId` : la tâche de l'étape d'avant
  * (`abhaengigVon` : la tâche ne se déclare pas faite tant que la précédente est ouverte).
  */
-export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole = null, heute, vorgaengerId = null, rolle = null }) {   // PROFIL lot 1 : `rolle` (tâche du profil) ; null = la tâche d'hier
-  const s = folgeSchritt(kette, nr);
-  if (!s) return null;
+export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole = null, heute, vorgaengerId = null, rolle = null, teil = null }) {   // PROFIL lot 1 : `rolle` (tâche du profil) ; null = la tâche d'hier   // M3-P2 lot 2 : `teil` (k) ; null = la tâche d'avant
+  const s0 = folgeSchritt(kette, nr);
+  if (!s0) return null;
+  const tt = teil != null ? schrittTeile(s0) : null;   // M3-P2 lot 2 : la partie k (clé AN) — sinon l'étape d'avant
+  const t = tt ? tt[Number(teil) - 1] : null;
+  if (teil != null && !t) return null;
+  const s = t ? { titel: t.titel, frist_werktage: t.frist_werktage } : s0;
   const modell = (kette.kontext.folge.modell || {});
   const entwurf = {
-    id: folgeAufgabeId(kette.id, nr),
+    id: t ? teilAufgabeId(kette.id, nr, teil) : folgeAufgabeId(kette.id, nr),
     titel: s.titel,
     besitzerId: rolle ? null : txt(empfaengerId),   // PROFIL lot 1 : une tâche de profil n'a pas de personne (hier : txt(empfaengerId))
     besitzerRolle: rolle ? txt(rolle) : null,   // PROFIL lot 1 (hier : null)
@@ -300,7 +360,7 @@ export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole
     deadline: werktagePlus(heute, s.frist_werktage),
     abhaengigVon: txt(vorgaengerId) || null,
     // un texte, jamais un lien (P5) : le nom de la chaîne et le numéro d'étape
-    beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}`,
+    beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}${t ? ` · Teil ${Number(teil)}/${tt.length}` : ""}`,   // M3-P2 lot 2 (hier : sans « · Teil »)
   };
   return Object.fromEntries(FOLGE_AUFGABE_FELDER.map((k) => [k, entwurf[k]]));
 }
@@ -337,7 +397,10 @@ export function imProfilErledigt(todos, rollen, seit) {
  */
 export function profilEmpfaengerAus(antwort, profil) {
   if (!istObjekt(antwort) || typeof antwort.fehler === "string" || antwort.profil !== profil || typeof antwort.anzahl !== "number") return ablaufRefus("empfaenger_ungelesen");
-  return antwort.anzahl > 0 ? { rolle: profil } : { rolle: LEITUNG_ROLLE, ohneMitglied: true };
+  if (antwort.anzahl > 0) return { rolle: profil };
+  // M3-P2 (07.12), constat (b) : profil vide → la MÊME personne que la cloche du moteur, le porteur de la fonction Leitung
+  // (`leitung`, rendu par le serveur) ; le rôle Geschäftsführung seulement sans porteur (hier : toujours le rôle chefin)
+  return UUID_RE.test(txt(antwort.leitung)) ? { id: txt(antwort.leitung), ohneMitglied: true } : { rolle: LEITUNG_ROLLE, ohneMitglied: true };
 }
 
 /** PROFIL lot 1 : l'étape va-t-elle à un profil ? (clé AN et profil de la liste) */
@@ -354,6 +417,26 @@ export function folgeLage(kette, todos) {
   const nachId = new Map(liste(todos).filter(Boolean).map((t) => [t.id, t]));
   let vorFertig = true;
   return ss.map((s) => {
+    const tt = schrittTeile(s);   // M3-P2 lot 2 : étape à parties → sa lage est celle de TOUTES ses parties (clé AUS : null)
+    if (tt) {
+      const teile = tt.map((p, i) => {
+        const a = nachId.get(teilAufgabeId(kette.id, s.nr, i + 1)) || null;
+        return { k: i + 1, profil: p.profil, titel: p.titel, aufgabe: a,
+          stand: a ? (FERTIG.includes(a.status) ? "erledigt" : ABGEBROCHEN.includes(a.status) ? "storniert" : "offen") : null };
+      });
+      const da = teile.filter((x) => x.aufgabe);
+      const st0 = (liste(kette.schritte).find((x) => x && x.code === folgeSchrittCode(s.nr)) || {}).stand || null;
+      let stand0;
+      if (da.length === teile.length && teile.every((x) => x.stand === "erledigt")) stand0 = "erledigt";
+      else if (da.length && da.every((x) => x.stand === "storniert")) stand0 = "storniert";
+      else if (da.length) stand0 = "offen";
+      else stand0 = vorFertig ? "wartet" : "spaeter";
+      const a0 = da.length ? da[0].aufgabe : null;
+      vorFertig = stand0 === "erledigt";
+      return { nr: s.nr, funktion_id: s.funktion_id, funktion_name: s.funktion_name, titel: s.titel,
+        frist_werktage: s.frist_werktage, stand: stand0, aufgabe: a0, dossierStand: st0,
+        nachziehen: !!a0 && st0 !== "erledigt", teile };
+    }
     const t = nachId.get(folgeAufgabeId(kette.id, s.nr)) || null;
     const st = (liste(kette.schritte).find((x) => x && x.code === folgeSchrittCode(s.nr)) || {}).stand || null;
     let stand;
@@ -377,11 +460,14 @@ export function weitergabePruefen({ kette, aufgabe, kontoId, rollen = null }) { 
   if (!kette) return ablaufRefus("kette_unbekannt");
   if (kette.abgebrochen) return ablaufRefus("kette_abgebrochen");
   const nr = folgeNrVonAufgabe(aufgabe);
-  if (nr == null || !folgeSchritt(kette, nr) || txt(aufgabe.id) !== folgeAufgabeId(kette.id, nr)) return ablaufRefus("nicht_dein_schritt");
+  const teil = teilNrVonAufgabe(aufgabe);   // M3-P2 lot 2 : la tâche d'une partie (clé AUS : null)
+  const tt = teil != null ? schrittTeile(folgeSchritt(kette, nr)) : null;
+  if (teil != null && (!tt || teil < 1 || teil > tt.length || txt(aufgabe.id) !== teilAufgabeId(kette.id, nr, teil))) return ablaufRefus("nicht_dein_schritt");
+  if (nr == null || !folgeSchritt(kette, nr) || (teil == null && txt(aufgabe.id) !== folgeAufgabeId(kette.id, nr))) return ablaufRefus("nicht_dein_schritt");   // M3-P2 lot 2 (hier : sans « teil == null && »)
   if (!txt(kontoId) || (txt(aufgabe.besitzerId) !== txt(kontoId)
     && !(profilEmpfangAn() && istProfilAufgabeVon(aufgabe, liste(rollen).map(txt))))) return ablaufRefus("nicht_dein_schritt");   // PROFIL lot 1 : ou membre du profil (hier : la personne seule)
   if (ABGEBROCHEN.includes(aufgabe.status)) return ablaufRefus("nicht_dein_schritt");
-  return { nr, naechster: folgeSchritt(kette, nr + 1) };
+  return { nr, naechster: folgeSchritt(kette, nr + 1), ...(teil != null ? { teil } : {}) };   // M3-P2 lot 2 (hier : { nr, naechster })
 }
 
 /** Le libellé du geste, ‹Funktion› remplacée (le nom de la fonction suivante ; sans suivante : « Erledigt melden »). */

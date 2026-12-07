@@ -31,3 +31,18 @@ export function rollenVon(ich) {
   const r = ich && Array.isArray(ich.rollen) ? ich.rollen : [ich && ich.drole];
   return [...new Set(r.map((x) => (x == null ? "" : String(x).trim())).filter(Boolean))];
 }
+
+// ============================================================
+//  M3-P2 (07.12) — LOT 2 « PARTIES PARALLÈLES » : clé netz:profil_teile_1206 (read_from ; absente = AUS). Serveur : 20261207070500.
+//  Décision de la propriétaire (Q2) : une étape peut se partager en 2 à 4 PARTIES parallèles, chacune à un profil Cockpit ;
+//  l'étape suivante ne démarre que quand TOUTES sont faites. Elle n'agit que si la clé du lot 1 est AN aussi.
+//  Clé AUS : profilTeileAn() est faux et AUCUNE forme ne change.
+// ============================================================
+export const TEILE_SCHALTER = "netz:profil_teile_1206";
+export const TEILE_MIN = 2;
+export const TEILE_MAX = 4;
+
+/** La clé du lot 2 (ET celle du lot 1). Carte illisible : faux (AUS). */
+export function profilTeileAn() {
+  try { return profilEmpfangAn() && schalterAn(TEILE_SCHALTER) === true; } catch { return false; }
+}

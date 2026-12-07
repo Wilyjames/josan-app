@@ -42,7 +42,7 @@ export function einsetzen(text, block) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const db = await weltAufbauen({ ohne: [P1_MIGRATION] });
+  const db = await weltAufbauen({ ohne: [P1_MIGRATION, "20261207070500_netz_profil_teile.sql"] });   // M3-P2 (07.12) : le lot 2 dépend du lot 1 (hier : [P1_MIGRATION])
   const { neu, alt } = await p1Bloecke(db);
   fs.writeFileSync(MIG, einsetzen(fs.readFileSync(MIG, "utf8"), neu));
   fs.writeFileSync(INV, einsetzen(fs.readFileSync(INV, "utf8"), alt));
