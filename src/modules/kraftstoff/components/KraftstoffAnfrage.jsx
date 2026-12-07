@@ -26,6 +26,7 @@ import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } fro
 // AdressenErfassen.jsx (einsatzsteuerung) ; on la COMPOSE, pas on la refait.
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
+import { adressPruefer, zielUebernehmen } from "../adressPruefung.js";   // HOTFIX TANK 07.12 : adresse de la Baustelle
 import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
 // ORDRE DE PROPRIETAIRE (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
 // repository (même clé de cache que le Leitstand, aucune seconde autorité),
@@ -276,12 +277,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       } catch { /* hors-ligne : pas de suggestions */ }
     }, 500);
   };
-  const feldPruefen = async (key, adresse) => {
-    if (!clean(adresse)) { setAdressStatus((s) => ({ ...s, [key]: "leer" })); return; }
-    setAdressStatus((s) => ({ ...s, [key]: "prueft" }));
-    const r = await adressePruefen(adresse);
-    setAdressStatus((s) => ({ ...s, [key]: adresseBlockiert(r) ? r.status : (r.status === "geprueft" ? "geprueft" : "ungeprueft") }));
-  };
+  // HOTFIX TANK 07.12 (adressPruefung.js) : seule la DERNIÈRE vérification d'un champ écrit son statut.
+  const pruefer = useMemo(() => adressPruefer({ pruefen: adressePruefen, blockiert: adresseBlockiert, setStatus: setAdressStatus }), []);
+  const feldPruefen = (key, adresse) => pruefer.pruefen(key, adresse);
+  const zielGeste = (v) => zielUebernehmen({ patch, pruefer }, v);
   // Simple fonction de rendu (pas un composant : l'état vit au parent).
   const adrChip = (k) => {
     const st = adressStatus[k];
@@ -813,11 +812,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <input {...bezug("kfa-2").feld} data-anker="kraftstoff.besonderheit-ziel" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
                 placeholder={tt("Wohin ging die Fahrt?")}
                 onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
-                  setAdressStatus((s) => ({ ...s, ziel: null })); }}
+                  pruefer.zuruecksetzen("ziel"); }}
                 onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("besonderheit-ziel")(e); }}
                 onKeyDown={adrAbgeschlossen("besonderheit-ziel")} />
               <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["besonderheit-ziel"] || 0} tt={tt}
-                suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
+                suchen={adresseSuchen} onUebernehmen={(a) => zielGeste({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
             </>
           )}
         </div>
@@ -849,11 +848,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <input {...bezug("kfa-4").feld} data-anker="kraftstoff.ziel-adresse" className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
             placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
             onChange={(e) => { patch({ zielAdresse: e.target.value, zielQuelle: ZIEL_QUELLE.manuell }); adresseTippen(e.target.value);
-              setAdressStatus((s) => ({ ...s, ziel: null })); }}
+              pruefer.zuruecksetzen("ziel"); }}
             onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("schicht-ziel")(e); }}
             onKeyDown={adrAbgeschlossen("schicht-ziel")} />
           <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["schicht-ziel"] || 0} tt={tt}
-            suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
+            suchen={adresseSuchen} onUebernehmen={(a) => zielGeste({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.manuell })} />
           {/* Ordre de Proprietaire, 23.10 (§0 bis point 7, A3) : « ca doit proposer
               le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
               remplissage silencieux — comme le bouton « Adresse aus dem
@@ -862,17 +861,22 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <TreffpunktUebernehmenKnopf
               vorschlag={treffpunktVorschlag({ baustelle: entwurf.schichtInfo.baustelle,
                 schichten, aktuelleAdresse: entwurf.zielAdresse })}
-              onUebernehmen={(a) => patch({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.treffpunkt })} />
+              onUebernehmen={(a) => zielGeste({ zielAdresse: a, zielQuelle: ZIEL_QUELLE.treffpunkt })} />
           )}
           {!entwurf.besonderheit && entwurf.schichtId && (
             <ZielQuelleMarke quelle={entwurf.zielQuelle}
               tpRoh={(schichten.find((x) => x.schichtId === entwurf.schichtId) || {}).tp || ""}
               lauf={tpLauf && tpLauf.schichtId === entwurf.schichtId ? tpLauf : null} />
           )}
+          {!entwurf.besonderheit && entwurf.schichtId && entwurf.zielQuelle === ZIEL_QUELLE.baustelle && !clean(entwurf.zielAdresse) && (
+            <div className="hint" data-anker="kraftstoff.baustelle-ohne-adresse">   {/* HOTFIX TANK 07.12 : le nom du chantier n'est pas une adresse */}
+              <KfIc n="warn" />{tt("Für diese Baustelle ist keine vollständige Adresse hinterlegt — bitte Straße + Ort eintragen.")}
+            </div>
+          )}
           {!entwurf.besonderheit && entwurf.schichtId && (
             <ZielBehaltenHinweis entwurf={entwurf}
               schicht={schichten.find((x) => x.schichtId === entwurf.schichtId) || null}
-              onUebernehmen={(v) => patch({ ...v, zielBehalten: false })} />
+              onUebernehmen={(v) => zielGeste({ ...v, zielBehalten: false })} />
           )}
           <div className="hint">{tt("Vorausgefüllt aus dem Treffpunkt der Schicht (Wochenplan), sonst aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht, sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
