@@ -19,3 +19,7 @@
 
 ## Pose prévue (W-B + W-C ensemble)
 Train front m3/<nom>-pose-1207 = 8de12a0ec2 + W-C + W-B (+ b1c6b3558d de M10, commit de banc seul, à prendre ou déclarer inutile) ; aucune migration, aucune clé. dg-m8 staging puis prod, cmp paie IDENTIQUE, smoke, err24, journal CMP-PAIE-1122, verrou.
+
+## W-C 2e commit f97ffc1f7e + RX-C2 : GO
+- Miroir gardé ({ doks, gefallen }) + avis « veraltet » ; sans miroir → avis « unbekannt » ; LeseFehlerHinweis (role=alert) avec « Erneut laden » (refetch), cible 44 px par CSS locale `.abv-nicht-gelesen`. Banc 10 cas : rouge 6/10 sur 8de12a0ec2, vert 10/10. 166 fichiers (1869 tests) verts UTC et Berlin.
+- RX-C2 : GO ; 16 fichiers / 745 tests verts UTC et Berlin (dont les 7 bancs LeseFehlerHinweis). Mineurs acceptés : « veraltet » teste doks.length et non ce qui est affiché ; commentaire l.17-19 périmé.

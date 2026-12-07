@@ -455,3 +455,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## 20261207T042237Z — M3 : lot 1 profil, relecture lancée sans attendre la fin de la suite complète
 - Question de la propriétaire : « le lot 1 ne va pas en production ? ». La suite complète de PROFIL (12 tranches de ~40 min) laisse ~6 h. Code final fcd9ff8d24 ; les 20 fichiers qui touchent les 5 fonctions sont verts.
 - Décision : relecture locale indépendante (RX-P1) MAINTENANT, avec ses propres bancs ciblés UTC/Berlin ; pose dès GO : migration 20261206120500 staging puis prod (clé AUS = md5 identique annoncé), cmp, puis clé netz:profil_empfang_1206 (oui déjà donné). La suite complète continue en parallèle ; un rouge causé par le lot → clé laissée/remise AUS (inverse disponible).
+
+## 20261207T044009Z — M3 : AbrufVorschlaege f97ffc1f7e prêt pour la pose
+- Relectures locales : RX-C GO (a6802e915c), RX-C2 GO (f97ffc1f7e ; 16 fichiers / 745 tests verts UTC et Berlin).
+- Remarques mineures RX-C2 acceptées sans nouveau commit : avis « veraltet » possible au-dessus d'un bloc sans proposition (miroir sans LN pour ce Los ; texte vrai, rien d'écrit) ; un commentaire d'en-tête périmé (l.17-19). À reprendre au prochain passage sur ce fichier.
+- Pose : avec Team & Rollen (W-B) en un seul front, dès que W-B est relu.
