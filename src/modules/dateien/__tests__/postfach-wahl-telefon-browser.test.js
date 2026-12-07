@@ -77,3 +77,38 @@ describe("HF-PW · le sélecteur « Baustelle » du Postfach garde sa valeur dan
     }, 240000);
   }
 });
+
+// Relecture M3 (07.12) — NON-RÉGRESSION, pas un rouge : la valeur COURTE (une ligne) du même sélecteur, et les autres
+// JosanWahl .jw.inp de l'écran (panneau « Dokument hinzufügen » : Baustelle (Name) l.~555, A-Nummer, …), rendus avec
+// updateWeek câblé. Mesuré AVANT le correctif sur bdf5f78bde : 44 px, texte à 12 / 13 px du haut / du bas — déjà
+// juste, ce cas ne peut donc pas être rouge avant ; il garde que le correctif ne les rapetisse ni ne les décentre.
+const KNOEPFE = () => [...document.querySelectorAll("[data-anker=postfach] .jw.inp")].filter((j) => j.getBoundingClientRect().height > 0).map((j) => {
+  const k = j.querySelector(".jw-knopf"), v = j.querySelector(".jw-wert"), kb = k.getBoundingClientRect();
+  const rg = document.createRange(); rg.selectNodeContents(v); const z = [...rg.getClientRects()].filter((b) => b.height > 0);
+  const top = Math.min(...z.map((b) => b.top)), bot = Math.max(...z.map((b) => b.bottom));
+  return { lbl: ((j.closest("label") || {}).textContent || j.className).trim().slice(0, 24), h: kb.height, zeilen: z.length, oben: top - kb.top, unten: kb.bottom - bot };
+});
+describe("HF-PW · valeur courte et autres sélecteurs de l'écran : ≥ 44 px, texte centré (390 / 412, clair / sombre)", () => {
+  for (const width of [390, 412]) for (const theme of ["light", "dark"]) {
+    it(`${width} px · ${theme}`, async () => {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const fehler = []; page.on("pageerror", (e) => fehler.push(String(e)));
+      await page.route("**/*", (q) => { const u = new URL(q.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return q.continue(); fremd.push(u.href); return q.abort(); });
+      await page.goto(`${basis}${SEITE}?theme=${theme}&kurz=1&schreiben=1`);
+      await page.waitForSelector(".rf-dispo-postfach .plan-toolbar .jw-knopf", { timeout: 90000 });
+      await page.evaluate(() => document.fonts && document.fonts.ready);
+      const m = await page.evaluate(KNOEPFE);
+      await page.close();
+      expect(fehler).toEqual([]);
+      expect(m.length, "le sélecteur « Baustelle » + ceux du panneau d'ajout").toBeGreaterThanOrEqual(3);
+      expect(m.map((x) => x.lbl).join(" | ")).toMatch(/Baustelle \(Name\)/);
+      for (const x of m) {
+        const info = JSON.stringify(x);
+        expect(x.zeilen, "une ligne · " + info).toBe(1);
+        expect(x.h, "cible ≥ 44 px · " + info).toBeGreaterThanOrEqual(43.5);
+        expect(Math.abs(x.oben - x.unten), "texte centré (écart ≤ 2 px) · " + info).toBeLessThanOrEqual(2);
+      }
+      expect(fremd).toEqual([]);
+    }, 240000);
+  }
+});
