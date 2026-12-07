@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 08:58Z (M3, session de ce compte)
+## 1. ÉTAT AU 07.12.2026 09:07Z (M3, session de ce compte)
 
 **Prod**
 - Front **bdf5f78bde** (branche m3/profil-pose-1207 : lot 1 profil, posé 07:54Z), par-dessus ea13d86761 (Team & Rollen, 06:25Z).
@@ -46,7 +46,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 - Comparaison de la paie attendue, IDENTIQUE : prod md5 **f967c8e801d148708ddd17603f71d7be** (40 lignes), staging **988ef55748b3807d45e0c23e0e834bbb** (14 lignes). Référence REF = 9686091ea6.
 
 **Lot 2 profil (parties parallèles) — EN COURS. Le oui de la propriétaire est donné : « Tu la pose et l'allume ».**
-- Branche **m3/profil-lot2-1207**, poussée, tête **17eee09985** à 08:24Z (base bdf5f78bde = la prod exacte). Elle peut avancer : relis toujours `git ls-remote`.
+- Branche **m3/profil-lot2-1207**, poussée, tête **d8679bfcaa** à 09:07Z (base bdf5f78bde = la prod exacte). Elle peut avancer : relis toujours `git ls-remote`.
 - Migration **supabase/migrations/20261207070500_netz_profil_teile.sql**, inverse supabase/rollback/20261207070500_netz_profil_teile_inverse.sql.
 - Générateur scripts/profil-lot2-gen.mjs. Clé **netz:profil_teile_1206** (absente = AUS). Fiche docs/schalter/netz-profil-teile-1206.md.
 - Le lot corrige aussi les deux constats du lot 1 :
