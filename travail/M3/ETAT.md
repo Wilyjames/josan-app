@@ -131,3 +131,4 @@ Hors zone : la règle reste « on règle, on ne recale pas » ; un fichier hors 
 - Prod front ad752bd529 (15:24Z) ; projekte:ln_abruf_vorschlag_1204 AN (15:28Z) ; verrou LIBRE. Jumeau v5, testmodus false (read only).
 - P8 et RC archivés (travail fini).
 - En cours : RK (session neuve) relit kunde-stufe3 72fa5a97c8 ; W2 mission 4 (rouges Offenbach, m40w2/offenbach-rouges-1206) ; W3 (session neuve) hotfix menu Zwilling en haut (m40w3/menu-zwilling-oben-1206, clé ui:zwilling_menue_oben_1206).
+- 07.12 06:50Z contrôle 3 h M3 : prod ea13d86761, verrou LIBRE, jumeau v5/testmodus false, migration 20261206110300 ; branches m3/b-pose-1207 ea13d86761, m3/profil-pose-1207 bdf5f78bde, profil/lot1-1206 fcd9ff8d24.
