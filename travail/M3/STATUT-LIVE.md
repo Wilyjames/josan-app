@@ -1,6 +1,6 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
 
-Dernière mise à jour : 20261207T042237Z (M3 actif, session de l'ancien compte).
+Dernière mise à jour : 20261207T043738Z (M3 actif, session de l'ancien compte).
 Rôle : M3 actif pose et allume ; M3-RELÈVE (autre compte) observe sans agir jusqu'au signal de la propriétaire.
 Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails A–D). Kit de la relève : travail/M3/RELEVE/00-LIRE-EN-PREMIER.md. Au signal, M3 actif écrit inbox/RELEVE/<date>-M3-BASCULE.md.
 
@@ -18,7 +18,7 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 | A | Profil lot 1 (profil/lot1-1206, clé netz:profil_empfang_1206, mig 20261206120500) | code fini fcd9ff8d24 ; suite UTC 2/6 tranches faites (rouges préexistants selon PROFIL), 3/6 en cours, Berlin à faire (inbox/M3/20261207T035659Z-PROFIL-STATUT-EXACT-lots-1-2.md) | « prêt pour M3 » → revue locale → bancs → staging → prod → clé | PROFIL-DEV puis M3 |
 | A2 | Profil lot 2 (parties parallèles ; Urlaub TL, Rechnung schreiben LN+PM) | plan écrit, code pas commencé | après lot 1 | PROFIL-DEV |
 | B | Team & Rollen « Lädt … » (App.jsx KontoView l.17806) | EN COURS : worktree /home/user/wt-kontoview, branche m3/kontoview-pose-1207 (base 8de12a0ec2), développeuse locale W-B : banc rouge → correctif → bancs UTC/Berlin | revue locale indépendante, puis pose front | M3 (W-B) |
-| C | AbrufVorschlaege sans « nicht gelesen » (src/modules/projekte/components/AbrufVorschlaege.jsx l.83) | W-C a6802e915c (poussée, pas en prod) : relecture RX-C GO ; 2e commit en cours (miroir gardé + avis « veraltet », bouton « Erneut laden ») | revue locale, puis pose front (avec B, en un train) | M3 (W-C) |
+| C | AbrufVorschlaege sans « nicht gelesen » (src/modules/projekte/components/AbrufVorschlaege.jsx l.83) | W-C f97ffc1f7e (poussée, pas en prod) : miroir gardé + avis « veraltet », bouton « Erneut laden » ; 166 fichiers verts UTC+Berlin ; 1re relecture GO, 2e relecture (RX-C2) en cours | revue locale, puis pose front (avec B, en un train) | M3 (W-C) |
 | D | Contrôle 3 h | actif (trig ancien compte, 59 */3) | — | M3 |
 
 ## Journal court (le plus récent en bas)
@@ -30,3 +30,4 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 0414Z C fini (a6802e915c, poussé) ; relecture RX-C lancée. PASSE-COMPLET-1207.md livré à la relève (inbox/RELEVE/).
 - 0419Z RX-C : GO sur a6802e915c ; M3 retient 2 remarques (miroir, Erneut laden) → 2e commit W-C. Kit relève écrit (travail/M3/RELEVE/).
 - 0422Z lot 1 profil : relecture locale RX-P1 lancée sur fcd9ff8d24 sans attendre la fin de la suite (décision M3, DECISIONS-M40) ; pose dès GO.
+- 0437Z C : 2e commit f97ffc1f7e poussé, relecture RX-C2 lancée. Prompt de la relève mis à jour (travail/M3/RELEVE/PROMPT-RELEVE.md).
