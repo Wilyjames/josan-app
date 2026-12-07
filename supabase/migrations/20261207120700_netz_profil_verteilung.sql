@@ -28,7 +28,7 @@
 --    rien d'anwendbar, AUCUNE version n'est écrite (deux clics = une seule version utile) ; après l'écriture le serveur
 --    rejuge et exige que chaque élément appliqué soit « schon » (sinon tout est annulé) ;
 --  · trace : netz_profil_verteilung_versionen (qui, quand, éléments, modèles avant / après, état lu) ;
---  · « Zurücknehmen » : la dernière version appliquée ; refuse si un modèle touché a changé depuis (PT409) ; rend les
+--  · « Zurücknehmen » : la dernière version appliquée ET non reprise (les versions se reprennent en pile : v2, puis v1) ; refuse si un modèle touché a changé depuis (PT409) ; rend les
 --    modèles d'avant par la même porte et VÉRIFIE l'égalité à l'octet (sinon tout est annulé).
 -- 0 DELETE. Aucune donnée de paie lue ni écrite. Aucun niveau du moteur touché (netz_motor_stufe / netz_motor_schutz).
 -- Inverse : supabase/rollback/20261207120700_netz_profil_verteilung_inverse.sql (jamais joué d'office ; 55000 sous la clé AN
@@ -469,6 +469,7 @@ as $$
   {"id": "schritt:tank_beleg_fehlt#3", "ablauf_id": "tank_beleg_fehlt", "nr": 3, "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen", "vorschlag": "KS", "profil": "kraftstoff", "grund": "lohn", "text": "Lohn-Schritt: Kraftstoff steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn."}
  ],
  "hinweise": [
+  {"id": "hinweis:material_verlust_schutz", "ablauf_id": "material_verlust", "nr": 5, "titel": "Materialbestellung für den Ersatz auslösen", "text": "Tableau v2: Material nicht erhalten · 5 → Materialwirtschaft, mit der Notiz „heute QM, Schutz Lohn → Schutz Geld“. Diese Verteilung setzt nur das Profil; die Einstufung (Schutzklasse) des Schritts ändert sie nicht — das bleibt eine Entscheidung im Cockpit (Einstufung)."},
   {"id": "hinweis:sicherungsplan_nicht_blockierend", "ablauf_id": "neue_baustelle", "nr": 2, "titel": "Sicherungspläne erstellen und Baustelle koordinieren", "text": "Tableau v2: „Sicherungsplan blockiert die Planung nicht“ — das ist eine Abhängigkeit der Kette, kein Profil. Diese Verteilung setzt nur das Profil EL (neue_baustelle#2, sicherungsplan#3–4) ; die Abhängigkeit selbst ändert sie nicht."}
  ]
 }$liste$::jsonb;
@@ -632,7 +633,7 @@ begin
     'nicht_anwendbar', coalesce(c -> 'nicht_anwendbar', '[]'::jsonb), 'hinweise', coalesce(c -> 'hinweise', '[]'::jsonb),
     'zaehler', jsonb_build_object(
       'ablaeufe', jsonb_array_length(c -> 'ablaeufe'),
-      'profil', (select count(*) from jsonb_array_elements(v_el) x where x -> 'nachher' ? 'profil'),
+      'profil', (select count(*) from jsonb_array_elements(v_el) x where x ->> 'art' = 'schritt' and x -> 'nachher' ? 'profil'),
       'teile', (select count(*) from jsonb_array_elements(v_el) x where x -> 'nachher' ? 'teile'),
       'neu', (select count(*) from jsonb_array_elements(v_el) x where x ->> 'art' = 'neu'),
       'anwendbar', (select count(*) from jsonb_array_elements(v_el) x where x ->> 'zustand' = 'anwendbar'),
@@ -644,7 +645,7 @@ begin
         'anzahl', jsonb_array_length(v.elemente), 'ablaeufe', (select count(*) from jsonb_object_keys(v.nachher)),
         'geaendert_am', v.geaendert_am, 'von_ich', v.geaendert_von is not distinct from v_wer, 'zurueck_auf', v.zurueck_auf,
         'gilt', v.art = 'anwenden' and not exists (select 1 from public.netz_profil_verteilung_versionen r where r.zurueck_auf = v.version),
-        'zuruecknehmbar', coalesce(v.version = v_letzte and v_letzte = (select max(w.version) from public.netz_profil_verteilung_versionen w where w.art = 'anwenden'), false))
+        'zuruecknehmbar', coalesce(v.version = v_letzte, false))
         order by v.version desc)
       from (select * from public.netz_profil_verteilung_versionen order by version desc limit 20) v), '[]'::jsonb));
 end;
@@ -678,6 +679,10 @@ declare
   v_neu_ohne jsonb;
 begin
   perform pg_advisory_xact_lock(hashtext('netz_profil_verteilung'));   -- deux clics en même temps : l'un après l'autre
+  -- les lignes des Abläufe de la proposition sont verrouillées AVANT le jugement : aucune écriture ne passe entre les deux
+  perform 1 from public.tagesbericht_ablaeufe x
+   where x.id in (select b ->> 'id' from jsonb_array_elements(public.netz_profil_verteilung_liste() -> 'ablaeufe') b)
+   order by x.id for update;
   z := public.netz_profil_verteilung_zustand();
   select coalesce(jsonb_agg(y order by o), '[]'::jsonb) into v_wahl
     from jsonb_array_elements(z -> 'elemente') with ordinality q(y, o) where y ->> 'zustand' = 'anwendbar';
@@ -696,6 +701,10 @@ begin
 
   for v_id in select x from jsonb_array_elements_text(v_ids) x loop
     select * into a from public.tagesbericht_ablaeufe x where x.id = v_id for update;
+    -- ceinture : le modèle écrit est celui qui a été jugé (même version), sinon rien
+    if exists (select 1 from jsonb_array_elements(v_wahl) y where y ->> 'ablauf_id' = v_id and (y ->> '_av')::int is distinct from a.version) then
+      raise exception 'Inzwischen geändert — bitte den Vorschlag neu lesen' using errcode = 'PT409';
+    end if;
     select coalesce(jsonb_agg(case when w.y is null then s else (s - 'profil' - 'teile') || (w.y -> 'nachher') end order by o), '[]'::jsonb)
       into v_schritte
       from jsonb_array_elements(a.schritte) with ordinality q(s, o)
@@ -760,10 +769,13 @@ begin
   if exists (select 1 from public.netz_profil_verteilung_versionen x where x.zurueck_auf = p_version) then
     raise exception 'Diese Version ist schon zurückgenommen' using errcode = '22023';
   end if;
-  if exists (select 1 from public.netz_profil_verteilung_versionen x where x.art = 'anwenden' and x.version > p_version) then
+  if exists (select 1 from public.netz_profil_verteilung_versionen x where x.art = 'anwenden' and x.version > p_version
+              and not exists (select 1 from public.netz_profil_verteilung_versionen y where y.zurueck_auf = x.version)) then
     raise exception 'Nur die letzte übernommene Version lässt sich zurücknehmen' using errcode = '22023';
   end if;
   select coalesce(jsonb_agg(x order by x), '[]'::jsonb) into v_ids from jsonb_object_keys(v.nachher) x;
+  -- les lignes touchées sont verrouillées AVANT la comparaison : aucune écriture ne passe entre les deux
+  perform 1 from public.tagesbericht_ablaeufe x where x.id in (select jsonb_array_elements_text(v_ids)) order by x.id for update;
   -- ce qui a été appliqué doit valoir encore tel quel : sinon quelqu'un a changé depuis
   if public.netz_profil_verteilung_abbild(v_ids) is distinct from v.nachher then
     raise exception 'Inzwischen geändert — diese Version lässt sich nicht mehr im Ganzen zurücknehmen' using errcode = 'PT409';

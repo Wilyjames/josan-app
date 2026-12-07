@@ -29,7 +29,7 @@ const lesung = ({ zustand = "anwendbar", versionen = [] } = {}) => {
     vorher: null, nachher: { profil: n.profil }, zustand, grund: null }))]);
   const z = (w) => elemente.filter((e) => e.zustand === w).length;
   return { an: true, stand: STAND, elemente, nicht_anwendbar: V.nicht_anwendbar, hinweise: V.hinweise, versionen,
-    zaehler: { ablaeufe: 53, profil: 214, teile: 29, neu: 1, anwendbar: z("anwendbar"), schon: z("schon"), gesperrt: 0, nicht_anwendbar: 9 } };
+    zaehler: { ablaeufe: 53, profil: 213, teile: 29, neu: 1, anwendbar: z("anwendbar"), schon: z("schon"), gesperrt: 0, nicht_anwendbar: 9 } };
 };
 const KARTE = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" };
 const attr = (r, a, w) => r.finde((k) => k.props && (w === undefined ? k.props[a] !== undefined : k.props[a] === w));
@@ -102,6 +102,8 @@ describe("② la carte", () => {
     expect(lohn).toHaveLength(1);
     expect(r.text(lohn[0])).toContain("was zum Lohn geht, bleibt beim Lohn");
     expect(r.text(attr(r, "data-profil-verteilung", "hinweise")[0])).toContain("Abhängigkeit");
+    expect(r.text(attr(r, "data-profil-verteilung", "hinweise")[0])).toContain("Schutz Lohn → Schutz Geld");
+    expect(r.text(attr(r, "data-profil-verteilung-zahl", "profil")[0])).toBe("213 Schritte mit Profil");
     const vor = rufe(p);
     await geste(r, "uebernehmen").props.onClick(); r = await m.neu();
     expect(p.uebernehmen).toHaveBeenCalledTimes(1);

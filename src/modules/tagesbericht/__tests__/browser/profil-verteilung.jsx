@@ -26,7 +26,7 @@ const lesen = () => {
   ...(a.neu || []).map((n) => ({ id: `neu:${a.id}#${n.nach_nr + 1}`, art: "neu", ablauf_id: a.id, ablauf_name: a.name, nr: n.nach_nr + 1, titel: n.titel,
     vorher: null, nachher: { profil: n.profil }, zustand: zu, grund: null }))]);
   return { an: true, stand: zustand.stand, elemente, nicht_anwendbar: V.nicht_anwendbar, hinweise: V.hinweise, versionen: zustand.versionen.slice().reverse(),
-    zaehler: { ablaeufe: 53, profil: 214, teile: 29, neu: 1, anwendbar: zustand.angewendet ? 0 : 243, schon: zustand.angewendet ? 243 : 0, gesperrt: 0, nicht_anwendbar: 9 } };
+    zaehler: { ablaeufe: 53, profil: 213, teile: 29, neu: 1, anwendbar: zustand.angewendet ? 0 : 243, schon: zustand.angewendet ? 243 : 0, gesperrt: 0, nicht_anwendbar: 9 } };
 };
 window.__rufe = [];
 _bancProfilVerteilungClientSetzen({ rpc: async (n, a) => {

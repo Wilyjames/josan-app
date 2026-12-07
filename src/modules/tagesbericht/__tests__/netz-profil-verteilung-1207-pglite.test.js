@@ -196,7 +196,7 @@ describe("③ clé AN : la Leitung lit la proposition", () => {
     const nicht = el.filter((e) => e.zustand !== "anwendbar");
     zeigen(`[P3] lecture : ${el.length} éléments ; zaehler ${J(lesung.zaehler)} ; non applicables vivants ${J(nicht.map((e) => `${e.id}:${e.grund}`))}`);
     expect(nicht).toEqual([]);
-    expect(lesung.zaehler).toMatchObject({ ablaeufe: 53, profil: 214, teile: 29, neu: 1, anwendbar: 243, schon: 0, gesperrt: 0, nicht_anwendbar: 9 });
+    expect(lesung.zaehler).toMatchObject({ ablaeufe: 53, profil: 213, teile: 29, neu: 1, anwendbar: 243, schon: 0, gesperrt: 0, nicht_anwendbar: 9 });
     expect(lesung.nicht_anwendbar.map((x) => x.id)).toEqual(VORSCHLAG.nicht_anwendbar.map((x) => x.id));
     for (const e of el) expect(e.vorher, e.id).toEqual(e.art === "neu" ? null : {});
     expect(lesung.versionen).toEqual([]);
@@ -350,5 +350,52 @@ describe("⑨ inverse", () => {
       expect((await H.eins("select count(*)::int n from public.netz_profil_verteilung_versionen")).n).toBe(4);
       expect((await H.eins(KOERPER)).r).toBe((await HB.eins(KOERPER)).r);
     } finally { await W.exec("rollback"); }
+  });
+});
+
+describe("⑩ versions en pile (relecture RX-P3, B1)", () => {
+  it("v1 parties AUS (214), v2 parties AN (29) ; reprise de v2 puis de v1 → modèles de départ ; l'inverse passe ensuite", async () => {
+    const start = (await H.eins(MODELLE_MD5)).r;
+    expect(start).toBe(vorher);
+    await H.schalter({ [CLE]: "an", [CLE1]: "an" }); await H.ohne(CLE2);
+    let l = await H.als("chefin", LESEN);
+    expect(l.hinweise.map((h) => h.id)).toContain("hinweis:material_verlust_schutz");
+    expect(l.zaehler).toMatchObject({ profil: 213, teile: 29, neu: 1, anwendbar: 214 });
+    const v1 = await H.als("chefin", UEB, [l.stand]);
+    expect(v1).toMatchObject({ angewendet: 214 });
+    const nach1 = (await H.eins(MODELLE_MD5)).r;
+    await H.schalter({ [CLE2]: "an" });
+    l = await H.als("chefin", LESEN);
+    expect(l.zaehler).toMatchObject({ anwendbar: 29, schon: 214 });
+    expect(l.versionen.find((v) => v.version === v1.version)).toMatchObject({ gilt: true, zuruecknehmbar: true });
+    const v2 = await H.als("chefin", UEB, [l.stand]);
+    expect(v2).toMatchObject({ version: v1.version + 1, angewendet: 29 });
+    l = await H.als("chefin", LESEN);
+    expect(l.versionen.filter((v) => v.zuruecknehmbar).map((v) => v.version)).toEqual([v2.version]);
+    expect(await H.als("chefin", ZUR, [v1.version])).toMatch(/^22023 .*letzte/);
+    expect(await H.als("chefin", ZUR, [v2.version])).toMatchObject({ zurueck_auf: v2.version, zurueckgenommen: 29 });
+    expect((await H.eins(MODELLE_MD5)).r).toBe(nach1);
+    l = await H.als("chefin", LESEN);
+    expect(l.versionen.filter((v) => v.zuruecknehmbar).map((v) => v.version)).toEqual([v1.version]);
+    expect(await H.als("chefin", ZUR, [v1.version])).toMatchObject({ zurueck_auf: v1.version, zurueckgenommen: 214 });
+    expect((await H.eins(MODELLE_MD5)).r).toBe(start);
+    l = await H.als("chefin", LESEN);
+    expect(l.versionen.filter((v) => v.zuruecknehmbar)).toEqual([]);
+    await H.ohne(CLE);
+    await W.exec("begin");
+    try {
+      await W.exec(INV);
+      expect((await H.eins("select count(*)::int n from pg_proc where proname like 'netz_profil_verteilung%'")).n).toBe(0);
+    } finally { await W.exec("rollback"); }
+    zeigen(`[P3] B1 pile v${v1.version} (214) + v${v2.version} (29), reprises v${v2.version} puis v${v1.version} : modèles ${(await H.eins(MODELLE_MD5)).r} = départ ${start}`);
+  });
+  it("verrou avant le jugement : les lignes des Abläufe sont prises (for update) avant le juge, dans les deux gestes", () => {
+    const corps = (n) => { const i = MIG.indexOf(`create or replace function public.${n}(`); return MIG.slice(i, MIG.indexOf("$$;", MIG.indexOf("as $$", i) + 5)); };
+    const u = corps("netz_profil_verteilung_uebernehmen");
+    expect(u.indexOf("for update;")).toBeGreaterThan(0);
+    expect(u.indexOf("for update;")).toBeLessThan(u.indexOf("z := public.netz_profil_verteilung_zustand()"));
+    expect(u).toMatch(/_av'\)::int is distinct from a\.version/);
+    const z = corps("netz_profil_verteilung_zurueck");
+    expect(z.indexOf("for update;")).toBeLessThan(z.indexOf("public.netz_profil_verteilung_abbild(v_ids) is distinct from v.nachher"));
   });
 });

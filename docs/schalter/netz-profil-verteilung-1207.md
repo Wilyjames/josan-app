@@ -12,7 +12,7 @@ Darum wie die Verteilung T16: ein fester Vorschlag, den die Geschäftsführung l
 mit Spur und Zurücknehmen.
 
 ## Der Vorschlag (Tableau v2 + Entscheidungen vom 07.12)
-- 53 Abläufe, 251 Schritte: **213 Schritte mit Profil**, **29 Schritte mit parallelen Teilen**, **1 neuer Schritt**
+- 53 Abläufe, 251 Schritte: **213 Schritte mit Profil** (der Zähler der Karte zählt den neuen Schritt nicht mit), **29 Schritte mit parallelen Teilen**, **1 neuer Schritt**
   (Neueinstellung · 6 « Konto in der App einrichten » → Administrator, Funktion `buchhaltung`, Frist 2) — zusammen 243 Elemente.
 - Entscheidungen 07.12: Urlaub 1 und 3 = Verwaltung + Teamleiter (Teile); « Rechnung schreiben » (Baustellenende 3, Storno 4,
   Vom Einsatz 4) = LN-Management + Projektmanager (Teile); Unterkunft-Problem 3 « Schaden oder Mangel dokumentieren » → Verwaltung.
@@ -24,6 +24,8 @@ mit Spur und Zurücknehmen.
   - Lohn-Wache (Profil nicht auf der festen Liste): Krankmeldung 1 (TL + VW + EL), Austritt 1 (LB + VW), Austritt 7 (VW),
     Monatsabschluss 1 (LB + EL + LN), Neueinstellung 2 (VW), Projekt-Controlling 2 (LB + EL), Tankbeleg fehlt 3 (KS);
   - Vier Augen: Sicherungsplan 1 und 2 (ein Profil kann « eine andere Person » nicht ausdrücken; bleiben bei ihren Funktionen).
+  - Hinweis: Material nicht erhalten · 5 trägt im Tableau die Notiz « Schutz Lohn → Schutz Geld » — diese Verteilung setzt nur das
+    Profil (Materialwirtschaft), die Einstufung bleibt eine Entscheidung im Cockpit.
   - Hinweis: « Sicherungsplan blockiert die Planung nicht » ist eine Abhängigkeit, kein Profil — diese Verteilung ändert sie nicht.
 
 ## AUS (fehlt, « aus », « AN », « true », leer, Leser defekt)
@@ -47,7 +49,7 @@ Weg am Bildschirm: **Digitaler Zwilling › Abläufe › Cockpit › Karte « Pr
 - Laufende Abläufe behalten ihre Kopie; neue Abläufe starten mit den Profilen.
 
 ## Zurück
-1. In der Karte bei der letzten Version « Zurücknehmen » (Schlüssel noch AN): die Modelle sind wieder Byte für Byte wie vorher
+1. In der Karte bei der letzten noch geltenden Version « Zurücknehmen » (Versionen werden wie ein Stapel zurückgenommen: v2, dann v1) (Schlüssel noch AN): die Modelle sind wieder Byte für Byte wie vorher
    (der Server prüft das selbst, sonst bricht er ab). Hat jemand ein berührtes Modell inzwischen geändert → PT409, dann von Hand.
 2. Schlüssel `netz:profil_verteilung_1207` AUS → Karte weg, Funktionen 55000.
 3. Nur falls nötig: die Inverse (55000, solange der Schlüssel AN ist oder eine übernommene Version gilt). Die Tabelle mit ihrer

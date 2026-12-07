@@ -364,6 +364,7 @@
   {"id": "schritt:tank_beleg_fehlt#3", "ablauf_id": "tank_beleg_fehlt", "nr": 3, "titel": "Belegverlust erfassen oder Rückzahlung und Lohnabzug vorschlagen", "vorschlag": "KS", "profil": "kraftstoff", "grund": "lohn", "text": "Lohn-Schritt: Kraftstoff steht nicht auf der festen Liste der Lohn-Wache — was zum Lohn geht, bleibt beim Lohn."}
  ],
  "hinweise": [
+  {"id": "hinweis:material_verlust_schutz", "ablauf_id": "material_verlust", "nr": 5, "titel": "Materialbestellung für den Ersatz auslösen", "text": "Tableau v2: Material nicht erhalten · 5 → Materialwirtschaft, mit der Notiz „heute QM, Schutz Lohn → Schutz Geld“. Diese Verteilung setzt nur das Profil; die Einstufung (Schutzklasse) des Schritts ändert sie nicht — das bleibt eine Entscheidung im Cockpit (Einstufung)."},
   {"id": "hinweis:sicherungsplan_nicht_blockierend", "ablauf_id": "neue_baustelle", "nr": 2, "titel": "Sicherungspläne erstellen und Baustelle koordinieren", "text": "Tableau v2: „Sicherungsplan blockiert die Planung nicht“ — das ist eine Abhängigkeit der Kette, kein Profil. Diese Verteilung setzt nur das Profil EL (neue_baustelle#2, sicherungsplan#3–4) ; die Abhängigkeit selbst ändert sie nicht."}
  ]
 }
