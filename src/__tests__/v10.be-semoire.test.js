@@ -1223,7 +1223,9 @@ describe("⑩ la semence Kraftstoff porte son justificatif, et la garde est exig
     //  qu avant, pas moins — aucune mise a vide, aucun seuil relache.
     // ------------------------------------------------------------
     expect(ANFRAGE, "les pieces sont enregistrees AVANT l envoi de l Anfrage")
-      .toMatch(/await saveFile\([^)]*\);[\s\S]{0,300}await kraftstoff\.einreichen\(\{/);
+      // HOTFIX TANKBELEG 07.12 (H4) : les pieces passent par `dateienAblegen` (le motif de fotoAnhang :
+      // reseau faible → file hors ligne des fichiers) — toujours AVANT `einreichen`, sous les memes ids.
+      .toMatch(/await dateienAblegen\(dateiIds, dateien\);[\s\S]{0,600}await kraftstoff\.einreichen\(\{/);
     expect(ANFRAGE, "et leurs ids ne sont plus frappes a chaque tentative")
       .toMatch(/const dateiIds = dateien\.map\(\(_, i\) => `file-\$\{ruf\}-\$\{i\}`\);/);
   });

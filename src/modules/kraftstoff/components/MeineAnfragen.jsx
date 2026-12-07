@@ -4,14 +4,14 @@
 //  la transaction (photo + montant saisi + OCR-Vorschlag lazy).
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { dateienVorbereiten, ablehnungText, auswahlLauf, belegSendenGesperrt, dateienAblegen, VORBEREITUNG_TEXT, BELEG_WARTET_TEXT, BELEG_OHNE_NETZ_TEXT } from "../belegAuswahl.js";   // HOTFIX TANKBELEG 07.12 (H1/H2/H4)
 // 23.10.2026 · Wortlaut de Proprietaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
@@ -43,6 +43,16 @@ const BEWEGUNG_LABEL = {
   auszahlung: "Auszahlung",
 };
 
+// HOTFIX TANKBELEG 07.12 (H4) : le motif de fuhrpark/fotoAnhang.js — la première coupure (réseau faible,
+// navigator.onLine encore vrai) bascule dans la file hors ligne des fichiers, les suivants y vont
+// directement. Le Tankbeleg ne part jamais sans ses pièces : sans file (démo, poste seul), on le dit.
+async function belegDateienAblegen(ids, fotos, toast) {
+  const r = await dateienAblegen(ids, fotos);
+  if (r.ohneNetz) throw new Error(tt(BELEG_OHNE_NETZ_TEXT));
+  if (r.wartend) toast && toast(tt(BELEG_WARTET_TEXT), "warn");
+  return r;
+}
+
 export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
   // Wortlaut 47.2 : PLUSIEURS tickets par demande (Multitank) — chaque
   // photo est lue par l'OCR, la somme fait le Vorschlag.
@@ -53,6 +63,8 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
   const [ungelesen, setUngelesen] = useState([]); // fichiers dont AUCUN montant n'a pu être lu
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [vorbereitung, setVorbereitung] = useState(0);   // HOTFIX TANKBELEG 07.12 (H1) : sélections encore en préparation
+  const fotosJetzt = useRef(fotos); useEffect(() => { fotosJetzt.current = fotos; }, [fotos]);
   const [gesendet, setGesendet] = useState(false);
   const ref = useRef();
   // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
@@ -106,13 +118,18 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
     const files = [...(ev.target.files || [])];
     ev.target.value = "";
     if (!files.length) return;
+    // HOTFIX TANKBELEG 07.12 : (H2) chaque fichier seul, le refusé nommé (tt) ;
+    // (H1) l'envoi attend, et l'ajout part de l'état COURANT (plus `fotos` périmé).
+    setVorbereitung((n) => n + 1);
     try {
-      const neue = [];
-      for (const f of files) neue.push(await prepFile(f, 1600));
-      const alle = [...fotos, ...neue];
+      const { neue, abgelehnt } = await dateienVorbereiten(files);
+      if (abgelehnt.length) toast && toast(ablehnungText(abgelehnt, tt), "err");
+      if (!neue.length) return;
+      setFotos((alt) => [...alt, ...neue]);
+      const alle = [...fotosJetzt.current, ...neue]; fotosJetzt.current = alle;   // la liste que l'OCR lit : celle d'APRÈS l'ajout, même si deux sélections se chevauchent
       // BUGS-947 S149-1 : d autres fichiers sont un autre envoi.
       dateiIdsRef.current = null;
-      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]);
+      setOcr(null); setTickets([]); setUngelesen([]);
       // ============================================================
       //  BUGS-947 S148-7 — LA LECTURE QUI REVIENT EN DERNIER GAGNAIT.
       //
@@ -126,11 +143,12 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
       //  Un compteur de course : seule la derniere lancee a le droit d ecrire.
       // ============================================================
       lesen(alle);
-    } catch (err) { toast && toast(err.message, "err"); }
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
 
   const senden = async () => {
     if (!fotos.length) { toast && toast(tt("Zuerst den Beleg anhängen"), "warn"); return; }   // Audit 10.11.2026 (tank-fuhrpark M1) : pas de Tankbeleg sans pièce
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
@@ -152,7 +170,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
       // Tous les tickets sont sauvés — le premier porte l'id historique,
       // les suivants voyagent dans dateiIds (multi-PDF du Bloc 4.2).
       const ids = dateiIds(fotos.length);
-      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+      await belegDateienAblegen(ids, fotos, toast);   // HOTFIX TANKBELEG 07.12 (H4)
       const r = await onEinreichen({
         transaktionId: anfrage.transaktion.id,
         dateiId: ids[0] || null, dateiIds: ids.slice(1),
@@ -223,9 +241,9 @@ export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
              illisible se dit ici, sinon la somme passe pour complète. */}
         {!ocrLaeuft && ungelesen.length > 0 && (
           <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
-        <button className="btn-prim kf-beleg-send" disabled={sendeKnopfGesperrt({ busy, gesendet, fotos, betrag })}
+        <button className="btn-prim kf-beleg-send" disabled={sendeKnopfGesperrt({ busy, gesendet, fotos, betrag }) || vorbereitung > 0}
           title={!fotos.length ? tt("Zuerst den Beleg anhängen") : !String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : undefined} onClick={senden}>
-          {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
+          {busy ? tt("Wird gesendet …") : vorbereitung ? tt(VORBEREITUNG_TEXT) : tt("Beleg senden")}
         </button>
       </div>
       {/* Bloc 16 : les champs lus, ticket par ticket — l'incertain se dit
@@ -276,6 +294,9 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   const [ungelesen, setUngelesen] = useState([]);
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [vorbereitung, setVorbereitung] = useState(0);   // HOTFIX TANKBELEG 07.12 (H1) : sélections encore en préparation
+  const fotosJetzt = useRef(fotos); useEffect(() => { fotosJetzt.current = fotos; }, [fotos]);
+  const lauf = useRef(null); if (lauf.current == null) lauf.current = auswahlLauf();
   const ref = useRef();
   // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
   const ocrLauf = useRef(0);
@@ -319,30 +340,36 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
     const files = [...(ev.target.files || [])];
     ev.target.value = "";
     if (!files.length) return;
+    setVorbereitung((n) => n + 1);   // HOTFIX TANKBELEG 07.12 (H1/H2) : même geste que BelegUpload
+    const ticket = lauf.current.ticket();
     try {
-      const neue = [];
-      for (const f of files) neue.push(await prepFile(f, 1600));
-      const alle = [...fotos, ...neue];
+      const { neue, abgelehnt } = await dateienVorbereiten(files);
+      if (abgelehnt.length) toast && toast(ablehnungText(abgelehnt, tt), "err");
+      if (!neue.length || !lauf.current.gueltig(ticket)) return;   // formulaire déjà refermé : rien n'y retombe
+      setFotos((alt) => [...alt, ...neue]);
+      const alle = [...fotosJetzt.current, ...neue]; fotosJetzt.current = alle;   // la liste que l'OCR lit : celle d'APRÈS l'ajout, même si deux sélections se chevauchent
       // BUGS-947 S148-5 : d autres fichiers sont un autre envoi.
       dateiIdsRef.current = null;
-      setFotos(alle); lesen(alle);
-    } catch (err) { toast && toast(err.message, "err"); }
+      lesen(alle);
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
 
   const zuruecksetzen = () => {
+    lauf.current.neuerEntwurf();
     dateiIdsRef.current = null;
     setOffen(false); setFotos([]); setBetrag("");
     setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(false);
   };
 
   const senden = async () => {
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     if (!fotos.length) { toast && toast(tt("Beleg oder PDF hinzufügen"), "warn"); return; }
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
     try {
       const ids = dateiIds(fotos.length);
-      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+      await belegDateienAblegen(ids, fotos, toast);   // HOTFIX TANKBELEG 07.12 (H4)
       const r = await onErgaenzen({
         transaktionId: anfrage.transaktion.id,
         dateiId: ids[0], dateiIds: ids.slice(1), clientRequestId: "ks-ergaenzen:" + ids.join("+"), // 27.10.2026 (défaut 2) : la clef d'envoi suit les ids gardés d'un essai à l'autre
@@ -392,11 +419,11 @@ export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
             manque, et le nomme DEUX FOIS (infobulle et ligne visible). Deux
             manques possibles, deux phrases : l'homme ne doit pas deviner
             lequel des deux champs le retient. */}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()}
+        <button className="btn-prim kf-beleg-send" disabled={belegSendenGesperrt({ busy, fotos, betrag, vorbereitung })}
           title={!fotos.length ? tt("Zuerst den Beleg anhängen")
             : (!String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : "")}
           onClick={senden}>
-          {busy ? tt("Wird nachgereicht …") : tt("Nachreichen")}
+          {busy ? tt("Wird nachgereicht …") : vorbereitung ? tt(VORBEREITUNG_TEXT) : tt("Nachreichen")}
         </button>
         <button className="linkbtn" disabled={busy} onClick={zuruecksetzen}>{tt("Abbrechen")}</button>
       </div>

@@ -331,7 +331,8 @@ describe("S148-5 / S149-1 — les octets du Beleg se rejouent", () => {
     expect((SRC.match(/const dateiIdsRef = useRef\(null\);/g) || []).length,
       "BelegUpload et BelegNachreichen").toBe(2);
     expect((SRC.match(/const ids = dateiIds\(fotos\.length\);/g) || []).length).toBe(2);
-    expect((SRC.match(/for \(let i = 0; i < fotos\.length; i\+\+\) await saveFile\(ids\[i\], fotos\[i\]\);/g) || []).length).toBe(2);
+    // HOTFIX TANKBELEG 07.12 (H4) : les memes ids gardes partent par `belegDateienAblegen` (file hors ligne sur reseau faible).
+    expect((SRC.match(/await belegDateienAblegen\(ids, fotos, toast\);/g) || []).length).toBe(2);
   });
 
   it("l id ne se reutilise QUE pour le meme nombre de pieces", () => {
