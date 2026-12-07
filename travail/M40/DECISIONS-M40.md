@@ -466,3 +466,9 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - RX-B : doutes de l auteure 1 et 2 acceptables, à suivre en ticket : setKontenFehler("") quand la liste sort du cache ; garde de clé à la réception de loadKonten.
 - Lot 1 profil (fcd9ff8d24) : RX-P1 GO. À trancher avant la clé AN : garde Lohn positionnelle (netz_profil_lohn_erlaubt teste ablauf#nr:profil, pas le contenu de l étape) ; repli « profil vide » : tâche → chefin (client) mais cloche → porteur Leitung (serveur). ORAKEL-2026-11-30.json modifié par le commit fcd9ff8d24 (artefact de banc) : retiré dans la branche de pose.
 - Rouge hérité confirmé sur 8de12a0ec2 nue : r34-lese-aufrufe-pglite ② (UTC et Berlin).
+
+## 20261207T074054Z — M3 : lot 2 profil lancé (ordre de la propriétaire « Ouvre une nouvelle fenêtre et tu commences »)
+- Fenêtre cloud neuve de ce compte, Opus : M3-P2 (session_016ocQJb38CEh8k9x8LpSSzS), branche m3/profil-lot2-1207 depuis bdf5f78bde, plan § 7 de la passation PROFIL ; aucun accès prod/staging, M3 seule poseuse ; rapports inbox/M3/*-P2-*.
+- Constat (a) : la garde Lohn testera l identité de l étape, plus sa position (même liste fermée).
+- Constat (b), décision M3 : repli « profil sans membre actif » = tâche ET cloche au porteur de la fonction Leitung (comme le palier 3 du moteur), chefin seulement sans porteur.
+- Lancé en parallèle de la pose du lot 1 (clé netz:profil_empfang_1206 AUS), qui continue.
