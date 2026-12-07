@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 08:24Z (M3, session de ce compte)
+## 1. ÉTAT AU 07.12.2026 08:58Z (M3, session de ce compte)
 
 **Prod**
 - Front **bdf5f78bde** (branche m3/profil-pose-1207 : lot 1 profil, posé 07:54Z), par-dessus ea13d86761 (Team & Rollen, 06:25Z).
@@ -61,11 +61,16 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
   - relance une développeuse locale Opus pour finir les bancs (UTC puis Berlin ; rouge → rejoué seul → comparé à bdf5f78bde nue ; bancs des autres lots : ajouts de liste seulement) ;
   - puis une relectrice locale Opus neuve sur la tête finale.
 
+**HOTFIX URGENT (propriétaire, 07.12 ~08:55Z, capture téléphone) — PRIORITAIRE, avant le lot 2**
+- Défaut : Disposition › Baustellen-Postfach, sélecteur « 🗂 Baustelle » (JosanWahl dans BaustellenPostfach.jsx l.~1228) : au téléphone, la valeur longue sort de sa case (1re ligne sur l'étiquette, fin sous le cadre). Piste : src/styles/refonte/basis.js l.~100 (valeur qui passe à la ligne au téléphone) + hauteur/interligne fixe de la case dans cette barre.
+- Correctrice LOCALE Opus HF-PW, worktree /home/user/wt-hf, branche **m3/hotfix-postfach-wahl-1207** depuis bdf5f78bde : banc navigateur rouge → vert (390/412 px, clair/sombre, 1280 inchangé), correction limitée à l'écran, UTC + Berlin, captures dans le scratchpad. Si elle n'a pas rendu : relance-la avec le même brief.
+- Pose : relecture locale indépendante rapide → front seul (sans migration) staging puis prod avec dg-m8 (base bdf5f78bde), smoke. Ensuite le lot 2 doit contenir ce hotfix : fusionne la tête du hotfix dans m3/profil-lot2-1207 (ou une branche de pose m3/profil2-pose-1207 = lot 2 + hotfix), bancs du lot 2 refaits sur la fusion, base de dg-m8 = la prod du moment.
+
 **Contrôles actifs**
 - « Contrôle M3 3 h », **trig_0181XLrT6hKFtLKD7vv4XBxQ**, cron `7 */3 * * *`, dans la session session_016ocQJZ2aQQLDAnb5h5vWs1. À couper à la reprise ; sinon la propriétaire le coupe dans l'app.
 - L'ancien contrôle trig_01ULZPefHYKZayBeCwHTFd9p est introuvable de ce compte ; d'après son compte, il est suspendu.
 
-## 2. RESTE À FAIRE (dans l'ordre) — poser ET allumer le lot 2
+## 2. RESTE À FAIRE (dans l'ordre) — d'abord le HOTFIX (§ 1), puis poser ET allumer le lot 2
 
 1. **GO.** Il faut les bancs UTC et Berlin verts (rouges préexistants prouvés sur bdf5f78bde nue) et le GO de la relectrice sur la tête finale <SHA>. Un NON se corrige, puis le delta est relu.
 2. **Verrou.** Dans VERROU-POSE.md, écris « PRIS — M3, <date -u> : lot 2 profil <SHA> », pousse et vérifie.

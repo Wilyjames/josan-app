@@ -42,3 +42,4 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 07:42Z contre-ordre de la propriétaire « fais tout ici » : fenêtre cloud M3-P2 arrêtée et archivée (rien poussé) ; lot 2 confié à une développeuse LOCALE Opus dans la session M3, worktree /home/user/wt-p2, branche m3/profil-lot2-1207 (même brief, (a) et (b) inclus).
 - 08:02Z LOT 1 PROFIL EN PROD : migration 07:47Z, front bdf5f78bde 07:54Z, clé netz:profil_empfang_1206 AN 07:59Z ; cmp IDENTIQUE partout, carte inchangée, smoke 0/0, err24 0. Verrou LIBRE. Lot 2 : M3-P2 locale en cours.
 - 08:24Z prompt de reprise tenu à jour : travail/M3/PROMPT-REPRISE-M3.md (remplace PROMPT-REPRISE-M3-1207-0730).
+- 08:56Z HOTFIX urgent (propriétaire) : sélecteur Baustelle du Baustellen-Postfach qui déborde au téléphone ; correctrice locale HF-PW sur m3/hotfix-postfach-wahl-1207 (base bdf5f78bde). Lot 2 : bancs et relecture en cours.
