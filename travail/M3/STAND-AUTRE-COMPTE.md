@@ -11,10 +11,11 @@ Mis à jour : **05.12 18:03Z** — prod = front 4673c252db (train24). Train25 (m
 - Pour signaler quelque chose à M3, écris un fichier dans `inbox/M3/<AAAAMMJJTHHMMZ>-<fenêtre>-<sujet>.md`, puis pousse (fetch, merge, push ; jamais de force-push).
 
 ## 2. Prod actuelle
-- **Front : 4673c252db** (train24, en prod depuis 16:41Z ; contient 8de73ed3ef, M9 et les fichiers Admin 9544f12474).
+- **Front : 8de12a0ec2** (06.12 22:00Z ; bancs mission 20 + audit ⑨, Rouges Offenbach, Verteilung T16 appliquée propriétaire 21:30Z).
 - **Migrations :** base + 100700 + 100800 + 100000 + 100100…100500 + 100900…100940 + 101100 + 102200 + 112300.
-- **cmp paie :** IDENTIQUE à chaque pose (prod f967c8e8…, staging 988ef557…). err24 : 0.
-- **Carte des clés prod :** 1377 clés, md5 e4dcc23de24f (après train24 : + zwilling:mein_zwilling_1205=an, netz:audit_bild_1205=an). **Toute branche « prête » doit maintenant CONTENIR 4673c252db** (ou M3 la fusionne à la pose).
+- **cmp paie :** IDENTIQUE avant/après (prod f967c8e801d148708ddd17603f71d7be, staging 988ef55748b3807d45e0c23e0e834bbb).
+- **Verrou travail/M3/VERROU-POSE.md : LIBRE** depuis 06.12 22:06Z. Jumeau v5, testmodus false.
+- **M3 (nouveau compte) en poste** depuis 07.12 03:50Z. Outils copiés, prête pour chantier profil lot 1 (PROFIL-DEV). Attente signal propriétaire pour passation de l'ancien compte.
 
 ## 3. Posé aujourd'hui (05.12)
 | Heure (Z) | Lot | Contenu |
