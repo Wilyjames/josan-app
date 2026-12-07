@@ -36,13 +36,15 @@
 -- ① l'interrupteur (la clé du lot ET celle du lot 1) -------------------------------------------------------------------------
 create or replace function public.netz_teile_an()
 returns boolean
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  select coalesce((select value ->> 'netz:profil_teile_1206' from public.app_config where key = 'read_from'), '') = 'an'
+begin
+  return coalesce((select value ->> 'netz:profil_teile_1206' from public.app_config where key = 'read_from'), '') = 'an'
      and public.netz_profil_empfang_an();
+end;
 $$;
 revoke all on function public.netz_teile_an() from public, anon, authenticated;
 grant execute on function public.netz_teile_an() to service_role;
@@ -64,16 +66,18 @@ grant execute on function public.netz_teile_abdruck(jsonb) to service_role;
 --   sous son empreinte à n'importe quelle place de l'Ablauf (une étape déplacée reste une étape Lohn). Jamais une paie lue.
 create or replace function public.netz_teile_lohn_schritt(p_ablauf text, p_nr int, p_s jsonb)
 returns boolean
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  select public.netz_verteilung_lohn_funktion(p_s ->> 'funktion_id')
+begin
+  return public.netz_verteilung_lohn_funktion(p_s ->> 'funktion_id')
       or exists (select 1 from public.netz_schutz_klassen k
                   where k.art = 'schritt' and k.kategorie = 'paie'
                     and (k.element = p_ablauf || '#' || p_nr::text
                          or (k.element like p_ablauf || '#%' and k.fingerabdruck = public.netz_teile_abdruck(p_s))));
+end;
 $$;
 revoke all on function public.netz_teile_lohn_schritt(text, int, jsonb) from public, anon, authenticated;
 grant execute on function public.netz_teile_lohn_schritt(text, int, jsonb) to service_role;
@@ -294,15 +298,17 @@ grant execute on function public.netz_teile_pruefen(text, int, jsonb, text) to s
 -- ⑩ un compte porte-t-il une PARTIE de l'étape (copie figée ou modèle) par son profil ? clé AUS : false
 create or replace function public.netz_teile_traegt(p_schritt jsonb, p_profil_id uuid)
 returns boolean
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  select public.netz_teile_an()
+begin
+  return public.netz_teile_an()
      and p_profil_id is not null and jsonb_typeof(p_schritt) = 'object' and jsonb_typeof(p_schritt -> 'teile') = 'array'
      and exists (select 1 from jsonb_array_elements(p_schritt -> 'teile') t
                   where jsonb_typeof(t -> 'profil') = 'string' and p_profil_id = any (public.netz_profil_mitglieder(t ->> 'profil')));
+end;
 $$;
 revoke all on function public.netz_teile_traegt(jsonb, uuid) from public, anon, authenticated;
 grant execute on function public.netz_teile_traegt(jsonb, uuid) to service_role;
