@@ -180,3 +180,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Ordre de la propriétaire : reprise de M3 par un autre compte. Passation : travail/M3/PASSATION-1207.md (état, décisions, à-faire A–D, outils). Outils : travail/M3/outils-1205 + outils-1207.
 - Réponses de la propriétaire 03:33Z : Team & Rollen OUI, argent ≤1, Abruf OUI, 4 points profil (voir DECISIONS-M40). Team & Rollen et Abruf : pas commencés.
 - L'ancien M3 ne pose plus rien ; il désactive son déclencheur quand la reprise est écrite au bus.
+
+## 03:53Z (07.12) — REPRISE M3 (nouveau compte)
+- Note de reprise : inbox/M3/20261207T035014Z-REPRISE-M3.md (corrigée, de6437b939). Précisions de l ancien M3 (20261207T035132Z) lues ; tous les fichiers de la passation relus (fins comprises).
+- wt-cmp : worktree propre repositionné sur 8de12a0ec2 (ancien HEAD afd5b1e51c du 05.12), npm ci en cours ; jeton présent dans l environnement (jamais imprimé). Jumeau : lecture read only dès npm ci fini.
+- Contrôle toutes les 3 h créé (prochain 06:51Z). L ancien M3 peut couper le sien.
