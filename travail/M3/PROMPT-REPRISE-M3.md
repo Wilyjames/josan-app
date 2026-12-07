@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 10:56Z
+## 1. ÉTAT AU 07.12.2026 10:57Z
 
 **Prod**
 - Front **4de960805e** (branche m3/profil2-pose-1207 = lot 2 profil d8679bfcaa + hotfix Postfach 08ca96387d), posé 09:48Z, par-dessus 08ca96387d (hotfix, 09:40Z) et bdf5f78bde (lot 1 profil, 07:54Z).
@@ -49,7 +49,16 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 **LOT 3 « Profil-Verteilung v2 » — EN COURS (ordre de la propriétaire 09:5xZ : « que tous les profils reçoivent leur part d'Ablauf »)**
 - Principe (DECISIONS-M40, dernière section) : proposition v2 appliquée EN UN GESTE par la propriétaire (carte Cockpit, comme la Verteilung T16), versionnée, annulable ; clé **netz:profil_verteilung_1207** ; la migration ne modifie aucun modèle.
 - Développeuse locale Opus **M3-P3** lancée à 09:55Z, worktree /home/user/wt-p3, branche **m3/profil-verteilung-1207** depuis 4de960805e ; à 10:56Z : 5 commits poussés (tête **9bdfc74958** — le dernier ajoute 20261207120700 aux listes de migrations des bancs voisins, aucune assertion changée ; : proposition profilVerteilungV2.json 53 Abläufe / ~9 « nicht anwendbar », migration **20261207120700** + inverse, carte Cockpit, fiche, bancs) ; bancs voisins de M3-P3 en cours (Berlin et UTC, sous flock) ; **relecture RX-P3 en cours** (locale Opus, worktree /home/user/wt-rx3 sur bda1661b56, relit le delta jusqu'à la tête ; lecture seule). Aucun rapport final reçu à 10:56Z. Verrou LIBRE (rien posé du lot 3). Vérifie la tête avec `git ls-remote origin refs/heads/m3/profil-verteilung-1207`. Si elle n'a pas rendu : relance-la (brief = ce paragraphe + le tableau inbox/M3/20261206T222516Z-LOCAL-tableau-decoupage-profils-v2.md + décisions du 07.12).
-- Ensuite : relecture locale Opus indépendante → verrou → migration staging/prod aux créneaux (cmp) → front staging (smoke) → front prod (carte, cmp, +5) → `cle-an.sh <sha> netz:profil_verteilung_1207` → donner à la propriétaire le chemin exact de la carte pour son geste « Übernehmen » → contrôle en lecture seule après son geste (nombre d'étapes à profil/parties, cmp paie IDENTIQUE).
+- **P3 PRÊT 9bdfc74958** (rapport M3-P3) :
+  - proposition : 53 Abläufe, 243 éléments applicables (214 à profil dont l'étape neuve « Konto in der App einrichten » Neueinstellung #6 → Administrator, 29 à parties) ;
+  - 9 « nicht anwendbar » : 7 garde Lohn (Krankmeldung 1, Austritt 1 et 7, Monatsabschluss 1, Neueinstellung 2, Projekt-Controlling 2, Tankbeleg fehlt 3), 2 quatre yeux (Sicherungsplan 1 et 2) ;
+  - migration **20261207120700** sans écriture de modèle, inverse qui refuse tant qu'une version n'est pas reprise ; fonctions lesen / uebernehmen(p_stand) / zurueck, Leitung seule (42501), clé AUS 55000, état périmé PT409, une étape posée à la main reste « belegt » ;
+  - md5 AUS serveur 0950f40f…, niveaux inchangés 81ff328d… (432 gestes Lohn/Geld ≤ 1) ;
+  - bancs 205 fichiers : Berlin 205/205, UTC 202 → les 2 rouges causés par la migration sont corrigés par ajout de liste ; le 3e est un seuil de temps T16 sous charge, vert sur la base nue ;
+  - captures relues par M3 : OK.
+- **Chemin pour la propriétaire** (après pose et clé AN) : Digitaler Zwilling › Abläufe › Cockpit › carte « Profil-Verteilung (v2) » › « Vorschlag lesen » › « Übernehmen (243) ». Annuler : « Zurücknehmen » sur la dernière version, puis clé AUS, puis l'inverse si besoin. Après « Übernehmen », le « Zurücksetzen » de T16 répond PT409 sur les Abläufe touchés : reprendre ici d'abord.
+- Relecture RX-P3 en cours (worktree /home/user/wt-rx3).
+- Ensuite : GO de RX-P3 → verrou → migration staging/prod aux créneaux (cmp) → front staging (smoke) → front prod (carte, cmp, +5) → `cle-an.sh <sha> netz:profil_verteilung_1207` → donner à la propriétaire le chemin exact de la carte pour son geste « Übernehmen » → contrôle en lecture seule après son geste (nombre d'étapes à profil/parties, cmp paie IDENTIQUE).
 
 **À suivre (non bloquant) — constats RX-P2 du lot 2** (détail : DECISIONS-M40, dernière section) :
 - étape Lohn déplacée ET renommée échappe à la garde ;

@@ -52,3 +52,4 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 09:56Z lot 3 Profil-Verteilung v2 lancé (M3-P3 locale, m3/profil-verteilung-1207 depuis 4de960805e) : proposition appliquée en un geste par la propriétaire, clé netz:profil_verteilung_1207.
 - 10:19Z lot 3 : m3/profil-verteilung-1207 bda1661b56 poussée (proposition, migration 20261207120700, carte, fiche, bancs) ; bancs en cours ; relecture RX-P3 lancée.
 - 10:56Z lot 3 : tête 9bdfc74958 (listes de migrations des bancs voisins) ; bancs M3-P3 et relecture RX-P3 en cours ; verrou LIBRE.
+- 10:57Z lot 3 : P3 PRÊT 9bdfc74958 (243 applicables, 9 nicht anwendbar, Berlin 205/205, UTC rouges expliqués) ; captures relues M3 OK ; RX-P3 en cours.
