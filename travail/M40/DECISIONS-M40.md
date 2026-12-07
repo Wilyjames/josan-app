@@ -472,3 +472,4 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Constat (a) : la garde Lohn testera l identité de l étape, plus sa position (même liste fermée).
 - Constat (b), décision M3 : repli « profil sans membre actif » = tâche ET cloche au porteur de la fonction Leitung (comme le palier 3 du moteur), chefin seulement sans porteur.
 - Lancé en parallèle de la pose du lot 1 (clé netz:profil_empfang_1206 AUS), qui continue.
+- 07:42Z contre-ordre de la propriétaire « fais tout ici » : fenêtre cloud M3-P2 arrêtée et archivée (rien poussé) ; lot 2 confié à une développeuse LOCALE Opus dans la session M3, worktree /home/user/wt-p2, branche m3/profil-lot2-1207 (même brief, (a) et (b) inclus).
