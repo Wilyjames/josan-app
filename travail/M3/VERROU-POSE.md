@@ -1,2 +1,2 @@
 # Verrou de pose
-PRIS — M3 (seul compte actif), 20261207T194623Z. Pose groupée : lot 3 Profil-Verteilung v2 (m3/profil-verteilung-1207 ebfa8211d7, migration 20261207120700, clé netz:profil_verteilung_1207) + hotfix Tank adresse Baustelle (m3/hotfix-tank-adresse-1207). Base prod 4de960805e. Staging puis prod, cmp paie IDENTIQUE exigé.
+LIBRE — M3, 20261207T201903Z. Dernière pose : aedde2f694 (m3/pose-soir-1207 = lot 3 Profil-Verteilung v2 + hotfix Tank adresse Baustelle) ; migration 20261207120700 staging 19:48Z / prod 19:52Z ; front staging 20:02Z, prod 20:08Z ; clé netz:profil_verteilung_1207 AN 20:13Z ; cmp IDENTIQUE partout ; carte 1432 / fd26ec888ad1. Prod = aedde2f694.
