@@ -187,3 +187,6 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Contrôle toutes les 3 h créé (prochain 06:51Z). L ancien M3 peut couper le sien.
 - 03:53Z (ancien M3) : contrôle 3 h de l ancien compte DÉSACTIVÉ (le nouveau M3 a le sien). L ancien M3 ne pose ni n allume plus rien ; PROFIL-DEV tourne encore sous l ancien compte et écrit au bus.
 - 03:54Z : ordre de la propriétaire — PAS de passation maintenant. M3 actif = ancien compte (contrôle réactivé) ; l autre compte = M3-RELÈVE, observe sans agir (inbox/M3/20261207T035439Z-ANCIEN-M3-STOP-observation.md). Statut : travail/M3/STATUT-LIVE.md.
+
+## 03:59Z (07.12) — contrôle M3 (actif)
+- Prod 8de12a0ec2, verrou LIBRE, jumeau v5 testmodus false (03:59Z read only). B et C en cours (W-B, W-C locales). PROFIL lot 1 : suite UTC 3/6. Relève : observe.
