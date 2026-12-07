@@ -277,8 +277,12 @@ describe("S145-1 / S148-6 — un octet qu on ne peut pas lire se DIT", () => {
   it("S145-1 : DateiLink ne gele plus la decision", () => {
     const SRC = K("DateiLink.jsx");
     expect(SRC, "il y avait un `finally`, pas de `catch`").toMatch(/\} catch \(e\) \{/);
-    expect(SRC, "un refus de lecture debloque la decision, comme un fichier absent")
-      .toMatch(/catch \(e\) \{[\s\S]{0,700}?onOpened && onOpened\(null\);[\s\S]{0,120}?setBild\(\{ fehlt: true/);
+    // HOTFIX 07.12.2026 (M1) : le refus de lecture se DIT et ne gele plus le clic (le suivant relit), mais il ne leve
+    // plus la garde — une piece jamais vue ne vaut pas « geoeffnet ». Seul le VRAI absent la leve. Joue :
+    // src/modules/kraftstoff/__tests__/hotfix-tankbeleg-datei-1207.test.js (M1).
+    expect(SRC, "un refus de lecture se dit (« spaeter erneut oeffnen »)")
+      .toMatch(/catch \(e\) \{[\s\S]{0,900}?setBild\(\{ fehlt: true, spaeter: true/);
+    expect(SRC, "et le clic suivant relit").toMatch(/if \(bild && !bild\.spaeter\) \{ setBild\(null\); return; \}/);
     expect(SRC, "et l attente s eteint toujours").toMatch(/\} finally \{ setLaedt\(false\); \}/);
   });
 

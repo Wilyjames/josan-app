@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben, sDateiMeta } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js"; import { tagAbsageAn, tagAbsageFehler, abgesagtSchreiben, fahrtenAbgesagtDer, absageText } from "./tagAbsage.js";   // T45.2 : le refus d'un jour, avec son motif (AUS kraftstoff:tag_absage_grund_1119)
 import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, schichtBelegtDurch, korrekturAn, korrigierbar, korrekturAnwenden, KORREKTUR_AUS_TEXT, KORREKTUR_ZU_SPAET_TEXT, SCHICHT_BELEGT_TEXT } from "./anfrageKorrektur.js"; // HOTFIX TANK 13.11 (B)(C), interrupteur kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen, chatZuruecknehmenKnopfAn, chatGlockeNachZuruecknehmen, chatZuruecknehmenGehalten } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
@@ -3660,8 +3660,13 @@ export async function lohnabzugZielMonat(monat, maId) {
 const LOHN_FREIGABE_KEY_KS = "state:lohnfreigabe";   // = lohn/repository.js#LOHN_FREIGABE_KEY (pas d'import : la paie importe déjà la moitié de la maison)
 
 async function belegShasLesen(ids) {
-  const aus = [];
-  for (const id of [...new Set((ids || []).map((x) => clean(x)).filter(Boolean))]) {
+  const aus = []; const liste = [...new Set((ids || []).map((x) => clean(x)).filter(Boolean))];
+  // HOTFIX 07.12.2026 (H3) : l'empreinte posée au dépôt (saveFile) se lit dans les MÉTADONNÉES, sans les octets (sDateiMeta) ;
+  // le binaire entier (getFile, jusqu'à 3,4 Mo) seulement quand elles ne disent rien (démo, hôte sans meta, pièce en file, fichier d'avant K0).
+  let meta = null; if (liste.length) { try { meta = await sDateiMeta(liste.map((id) => "file:" + id)); } catch { meta = null; } }
+  for (const id of liste) {
+    const vonMeta = meta && meta["file:" + id] && clean(meta["file:" + id].sha256);
+    if (vonMeta) { aus.push(String(vonMeta).toLowerCase()); continue; }
     try {
       const f = await getFile(id);
       const h = (f && clean(f.sha256)) || (f && f.data ? await sha256VonDatenUrl(f.data) : null);

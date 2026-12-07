@@ -5,7 +5,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { getFile } from "../../../lib/files.js";
+import { getFileStand } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 
 export default function DateiLink({ dateiId, name, onOpened }) {
@@ -14,10 +14,14 @@ export default function DateiLink({ dateiId, name, onOpened }) {
   if (!dateiId) return null;
 
   const oeffnen = async () => {
-    if (bild) { setBild(null); return; }
+    if (bild && !bild.spaeter) { setBild(null); return; }   // HOTFIX 07.12.2026 (M1) : après une lecture en échec, le clic RELIT
     setLaedt(true);
     try {
-      const f = await getFile(dateiId);
+      // HOTFIX 07.12.2026 (M1) — UNE LECTURE EN ÉCHEC N'EST PAS UNE PIÈCE VUE. Seul le VRAI absent (le serveur a
+      // répondu : rien) lève la garde « Beleg zuerst öffnen » ; la lecture tombée (« nicht_lesbar », getFileStand)
+      // et le magasin qui lève (refus de droits, réseau) disent « später erneut öffnen » et ne comptent PAS comme ouverts.
+      const { datei: f, stand } = (await getFileStand(dateiId)) || {};
+      if (stand === "nicht_lesbar") { setBild({ fehlt: true, spaeter: true, name: name || "Datei" }); return; }
       // Audit 23.07 : fichier introuvable → on DÉBLOQUE quand même la décision
       // (onOpened), sinon l'Anfrage restait indécidable à vie (Annehmen/
       // Ablehnen gelés derrière « Beleg zuerst öffnen »). Même patron que
@@ -36,12 +40,12 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       // qui refuse (hors ligne, droit retire) rejetait dans le vide : aucun
       // mot a l ecran, et — bien pire — la decision restait GELEE derriere
       // « Beleg zuerst oeffnen », exactement le blocage que la note de
-      // l audit 23.07 juste au-dessus existe pour empecher. Un refus de
-      // lecture vaut donc ce que vaut un fichier introuvable : on debloque
-      // la decision, et on dit pourquoi.
+      // l audit 23.07 juste au-dessus existe pour empecher.
+      // HOTFIX 07.12.2026 (M1) : le refus se DIT toujours, mais il ne leve plus
+      // la garde — une piece jamais vue ne vaut pas « geoeffnet ». La decision
+      // n est pas gelee pour autant : le clic suivant relit.
       console.warn("[kraftstoff] Datei nicht lesbar: " + dateiId, e);
-      onOpened && onOpened(null);
-      setBild({ fehlt: true, name: name || "Datei" });
+      setBild({ fehlt: true, spaeter: true, name: name || "Datei" });
     } finally { setLaedt(false); }
   };
 
@@ -53,7 +57,8 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       {/* 05.09.2026, vague PREMIUM — le rouge du fichier disparu etait ecrit
            dans le JSX ; il vient maintenant de la palette, avec sa version
            sombre (un rouge de plein jour sur du charbon ne se lit pas). */}
-      {bild && bild.fehlt && <em className="fns kf-datei-fehlt"> ⚠ {tt("Datei nicht mehr vorhanden — Entscheidung trotzdem möglich.")}</em>}
+      {bild && bild.spaeter && <em className="fns kf-datei-fehlt"> ⚠ {tt("Datei gerade nicht lesbar (noch nicht hochgeladen oder keine Verbindung) — bitte später erneut öffnen.")}</em>}
+      {bild && bild.fehlt && !bild.spaeter && <em className="fns kf-datei-fehlt"> ⚠ {tt("Datei nicht mehr vorhanden — Entscheidung trotzdem möglich.")}</em>}
       {bild && !bild.fehlt && <DateiVorschau file={bild} name={name} onClose={() => setBild(null)} />}
     </span>
   );
