@@ -1,0 +1,23 @@
+{
+ "basis": "4de960805e",
+ "md5": {
+  "leitung_tab:ohne_t16": "ce30fd8c889fbac96ba44f64c3fa0aae",
+  "leitung_cockpit:ohne_t16": "2c899c8e48170371d752e4926eb78906",
+  "leitung_cockpit_voll:ohne_t16": "518d41366a6982522370ecae8c40c176",
+  "buero_cockpit_voll:ohne_t16": "485d98be99417077a204f913704bb792",
+  "leitung_tab:mit_t16": "ce30fd8c889fbac96ba44f64c3fa0aae",
+  "leitung_cockpit:mit_t16": "c5f6f49f5407a15b31c4f0a96c2ddefb",
+  "leitung_cockpit_voll:mit_t16": "5646f812fb4967d63f6d838cca014ef6",
+  "buero_cockpit_voll:mit_t16": "485d98be99417077a204f913704bb792"
+ },
+ "laenge": {
+  "leitung_tab:ohne_t16": 11697,
+  "leitung_cockpit:ohne_t16": 23386,
+  "leitung_cockpit_voll:ohne_t16": 25671,
+  "buero_cockpit_voll:ohne_t16": 21591,
+  "leitung_tab:mit_t16": 11697,
+  "leitung_cockpit:mit_t16": 25352,
+  "leitung_cockpit_voll:mit_t16": 27637,
+  "buero_cockpit_voll:mit_t16": 21591
+ }
+}

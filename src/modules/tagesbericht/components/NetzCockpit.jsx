@@ -41,6 +41,7 @@ import FunktionReglerKarte from "./FunktionReglerKarte.jsx"; import { funktionRe
 import KetteFusionKarte from "./KetteFusionKarte.jsx"; import { ketteFusionHier } from "../zwillingKetteFusion.js";   // M10 (04.12) lot T12 zwilling-kette-fusion (clé zwilling:kette_fusion_1204 AUS : jamais monté)
 import EskalationVerantwortungKarte from "./EskalationVerantwortungKarte.jsx"; import { zwillingVerantwortungAn } from "../zwillingEskalationVerantwortung.js";   // M10-A13 (04.12) lot T17 (clé zwilling:eskalation_verantwortung_1204 AUS : jamais monté)
 import VerteilungKarte from "./VerteilungKarte.jsx"; import { verteilungHier } from "../zwillingVerteilung.js";   // M10-A4 (04.12) lot T16 zwilling-verteilung (clé AUS : jamais monté)
+import ProfilVerteilungKarte from "./ProfilVerteilungKarte.jsx"; import { profilVerteilungHier } from "../profilVerteilung.js";   // M3-P3 (07.12) lot 3 profil « Profil-Verteilung (v2) » (clé netz:profil_verteilung_1207 AUS : jamais monté)
 import Stufe3VorschlagKarte from "./Stufe3VorschlagKarte.jsx"; import { stufe3VorschlagAn, stufe3VorschlagDarf } from "../stufe3Vorschlag.js";   // M10-A3 (04.12) lot T14 : « Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204 AUS : jamais monté)
 import SignalKanalKarte from "./SignalKanalKarte.jsx"; import { signalKanalAn } from "../zwillingSignalKanal.js";   // M10-A14 (04.12) lot t6b Kanal und Ruhezeiten (clé netz:signal_kanal_1204 AUS : jamais monté)
 
@@ -434,6 +435,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       {ketteFusionHier(an, ich && ich.drole) ? <KetteFusionKarte modelle={modelle} laufend={laufendFehler ? null : laufend} /> : null}{/* M10 (04.12) lot T12 : clé zwilling:kette_fusion_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && zwillingRejeuReglageAn() && zwillingVerantwortungAn() ? <EskalationVerantwortungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A13 (04.12) lot T17 : clés zwilling:eskalation_1204 + zwilling:eskalation_verantwortung_1204, Leitung seule (AUS : rien) */}
       {verteilungHier(an, ich && ich.drole) ? <VerteilungKarte modelle={modelle} funktionen={funktionen} /> : null}{/* M10-A4 (04.12) lot T16 : clé zwilling:verteilung_1204, droit de la Steuerung, rôle Leitung (AUS : rien) */}
+      {profilVerteilungHier(an, ich && ich.drole) ? <ProfilVerteilungKarte /> : null}{/* M3-P3 (07.12) lot 3 profil : clé netz:profil_verteilung_1207, droit de la Steuerung, rôle Leitung (AUS : rien) */}
       {an.steuerung === true && stufe3VorschlagDarf(ich && ich.drole) && stufe3VorschlagAn() ? <Stufe3VorschlagKarte modelle={modelle} /> : null}{/* M10-A3 (04.12) lot T14 : clé netz:stufe3_vorschlag_1204, Leitung seule (AUS : rien) */}
       {an.steuerung === true && rejeuReglageDarf(ich && ich.drole) && signalKanalAn() ? <SignalKanalKarte /> : null}{/* M10-A14 (04.12) lot t6b : clé netz:signal_kanal_1204, Leitung seule (AUS : rien) */}
 

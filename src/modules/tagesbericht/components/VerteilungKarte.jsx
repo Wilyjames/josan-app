@@ -233,3 +233,5 @@ export default function VerteilungKarte({ modelle = [], funktionen = [], repo = 
     </div>
   );
 }
+// M3-P3 (07.12) lot 3 profil : le style T16 repris tel quel par la carte « Profil-Verteilung (v2) » (aucun changement de cette carte).
+export { S as VERTEILUNG_STIL, Chevron as VerteilungChevron };
