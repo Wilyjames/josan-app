@@ -38,6 +38,7 @@ import {
 } from "./ablauf.js";
 import { empfaengerLesen, profilEmpfangLesen } from "./ablaufKette.js";
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
+import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
 import { berlinTagPlus } from "../../lib/dates.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 
@@ -171,17 +172,18 @@ export const ablaufGesten = Object.freeze({
         if (empf.refus) return empf;
       }
       const vorher = aufgabeFertig(aufgabe);
+      const alsRolle = ablaufSichtAn() ? meldeRolle(aufgabe, ich, rollenVon(ich)) : txt(ich.drole);   // M3-AS : le profil du compte qui porte la tâche (AUS : le profil courant, hier)
       if (!vorher) {
         await todos.todoStatus({ id: aufgabe.id, status: "erledigt", wer: txt(ich.name) || null,
-          rolle: txt(ich.drole) || undefined, konto: txt(ich.kontoId) });
+          rolle: alsRolle || undefined, konto: txt(ich.kontoId) });
       }
       for (const [i, e] of teilEmpf.entries()) {   // M3-P2 lot 2 : une tâche par partie de l'étape suivante
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: e.id, teil: i + 1,
-          von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id, ...(e.rolle ? { rolle: e.rolle } : {}) }));
+          von: txt(ich.name) || null, drole: alsRolle || null, heute, vorgaengerId: aufgabe.id, ...(e.rolle ? { rolle: e.rolle } : {}) }));
       }
       if (naechster && !schonDa && !nextTeile) {
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: empf.id,
-          von: txt(ich.name) || null, drole: txt(ich.drole) || null, heute, vorgaengerId: aufgabe.id, ...(empf.rolle ? { rolle: empf.rolle } : {}) }));
+          von: txt(ich.name) || null, drole: alsRolle || null, heute, vorgaengerId: aufgabe.id, ...(empf.rolle ? { rolle: empf.rolle } : {}) }));
       }
       // puis le serveur inscrit le relais au dossier — SEULEMENT si l'appelant porte l'étape ce jour-là (sinon
       // refus nommé ; la tâche reste posée et « Weitergaben eintragen » de la GF reste le rattrapage)
@@ -268,6 +270,7 @@ export const ablaufGesten = Object.freeze({
         const nr = folgeNrVonAufgabe(aufgabe);
         const schritt = folgeSchritt(kette, nr);
         if (!schritt) continue;
+        const sicht = ablaufSichtAn() ? { anlass: anlassText(kette) } : null;   // M3-AS : l'Anlass de la chaîne (AUS : null → l'entrée d'hier)
         const k = teilNrVonAufgabe(aufgabe);   // M3-P2 lot 2 : la tâche d'une partie (clé AUS : null → l'entrée d'hier)
         if (k != null) {
           const tt = schrittTeile(schritt);
@@ -275,11 +278,11 @@ export const ablaufGesten = Object.freeze({
           const offen = teileOffen(kette, nr, alleTodos, aufgabe.id);
           raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
             schritt, naechster: offen.length ? null : folgeSchritt(kette, nr + 1),
-            teil: { k, anzahl: tt.length, profil: tt[k - 1].profil, titel: tt[k - 1].titel }, ...(offen.length ? { wartetAufTeile: offen } : {}) });
+            teil: { k, anzahl: tt.length, profil: tt[k - 1].profil, titel: tt[k - 1].titel }, ...(offen.length ? { wartetAufTeile: offen } : {}), ...sicht });
           continue;
         }
         raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
-          schritt, naechster: folgeSchritt(kette, nr + 1) });
+          schritt, naechster: folgeSchritt(kette, nr + 1), ...sicht });
       }
       if (!profilEmpfangAn()) return { schritte: raus };   // la réponse d'hier, à l'octet
       // PROFIL lot 1 : ce que le profil a déjà fait ces 7 derniers jours (sans nom) — « les autres la voient close »

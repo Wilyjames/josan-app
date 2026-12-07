@@ -22,6 +22,7 @@ import { berlinTagPlus } from "../../lib/dates.js";
 import { feiertageRP, istWochenende } from "./logic.js";
 import { profilEmpfangAn, istAblaufProfil, LEITUNG_ROLLE } from "./profilEmpfang.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change)
 import { profilTeileAn, TEILE_MIN, TEILE_MAX } from "./profilEmpfang.js";   // M3-P2 (07.12) lot 2 : clé netz:profil_teile_1206 (AUS : rien ne change)
+import { beschreibungZusatz } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : "" — la tâche d'hier)
 
 /** Le code générique de la chaîne dans state:ketten. */
 export const FOLGE_KETTE = "funktion_folge";
@@ -360,7 +361,7 @@ export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole
     deadline: werktagePlus(heute, s.frist_werktage),
     abhaengigVon: txt(vorgaengerId) || null,
     // un texte, jamais un lien (P5) : le nom de la chaîne et le numéro d'étape
-    beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}${t ? ` · Teil ${Number(teil)}/${tt.length}` : ""}`,   // M3-P2 lot 2 (hier : sans « · Teil »)
+    beschreibung: `${txt(modell.name)} · ${nr}/${liste(kette.kontext.folge.schritte).length}${t ? ` · Teil ${Number(teil)}/${tt.length}` : ""}${beschreibungZusatz(kette, { funktion_id: s0.funktion_id, profil: t ? t.profil : (rolle || s0.profil) })}`,   // M3-P2 lot 2 (hier : sans « · Teil »)   // M3-AS (07.12) : « · Anlass: … · Wo? … » sous tagesbericht:ablauf_sicht_1207 (AUS : "")
   };
   return Object.fromEntries(FOLGE_AUFGABE_FELDER.map((k) => [k, entwurf[k]]));
 }

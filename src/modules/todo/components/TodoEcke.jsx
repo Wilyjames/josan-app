@@ -14,7 +14,7 @@
 // ============================================================
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { vorratRuheVorschlaege } from "../../tagesbericht/vorratRuhe.js";   // C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : la même liste)
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { lazy, Suspense } from "react"; import { todoAblaufZeigen } from "../../tagesbericht/ablaufSicht.js"; import { tagesberichtAblaufAn } from "../../tagesbericht/schalter.js";   // M3-AS (07.12) point 2 : cle tagesbericht:ablauf_sicht_1207 (AUS : rien de monte, rien de charge) ; sur une ligne existante (le banc tb-ersatz garde le nombre de lignes)
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
 import { frage } from "../../../lib/frage.js";
@@ -58,7 +58,7 @@ import {
   deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
-const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = lazy(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx"));   // M3-AS point 2 : chargee a la demande, seulement sous la cle
 
 // ---------- Bericht an die Leitung (producteur — audit 23.07) ----------
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
@@ -744,7 +744,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
 // ============================================================
 //  Écran
 // ============================================================
-export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null, tagesberichtHaupt = false, onGoto = null }) { const tbErsatz = useBerichtErsatz(tagesberichtHaupt, onGoto);   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile ; A-ersatz : tagesberichtHaupt / onGoto posés par la coque (docs/tagesbericht/AERSATZ-APP-PATCH.md), absents = aucun remplacement
+export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null, tagesberichtHaupt = false, onGoto = null }) { const tbErsatz = useBerichtErsatz(tagesberichtHaupt, onGoto); const ablaufHier = todoAblaufZeigen({ haupt: tagesberichtHaupt, ablaufAn: tagesberichtAblaufAn() });   /* M3-AS point 2 : profil secondaire -> "Meine Ablauf-Schritte" ici (AUS : faux) */   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile ; A-ersatz : tagesberichtHaupt / onGoto posés par la coque (docs/tagesbericht/AERSATZ-APP-PATCH.md), absents = aucun remplacement
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
@@ -832,7 +832,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             </div>}
           {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm(true)}>＋ {tt("Aufgabe")}</button>}
         </div>
-        <div className="sec-b">
+        <div className="sec-b">{ablaufHier ? <Suspense fallback={null}><MeineAblaufSchritte nurSchritte /></Suspense> : null}{/* M3-AS point 2 : mes etapes de chaine (tous mes profils) ; sans etape : rien */}
           {/* Wortlaut 18.07 : « un bereich où les profils organisent leur journée
               de travail .. un autre où ils fixent les Frist à leur aufgabe reçue
               et s'organisent jusqu'à erledigen la tâche ». */}
