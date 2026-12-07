@@ -156,3 +156,20 @@ describe("clé AN", () => {
     expect(html.endsWith("</section>")).toBe(true);
   });
 });
+
+// M3 08.12 — retouches de la relecture (avant allumage)
+import { readFileSync as lis1208 } from "node:fs";
+import { fileURLToPath as pfad1208 } from "node:url";
+describe("M3 08.12 — relecture : barrière, nettoyage, étapes Netz", () => {
+  const src = (p) => lis1208(pfad1208(new URL(p, import.meta.url)), "utf8");
+  it("① TodoEcke : un chunk qui échoue ne fait pas tomber « Meine Aufgaben »", () => {
+    expect(src("../../todo/components/TodoEcke.jsx")).toMatch(/import\("\.\.\/\.\.\/tagesbericht\/components\/MeineAblaufSchritte\.jsx"\)\.catch\(\(\) => \(\{ default: \(\) => null \}\)\)/);
+  });
+  it("② l'Anlass passe par le nettoyage du Cockpit (préfixe technique retiré)", () => {
+    expect(anlassText({ kontext: { anlass: "starten:S08 Urlaubsantrag KW 50" } })).toBe("Urlaubsantrag KW 50");
+    expect(anlassText({ kontext: { anlass: "" } })).toBe("");
+  });
+  it("③ « Meine Aufgaben » (nurSchritte) monte aussi les étapes lancées par le Netz quand la greffe est AN", () => {
+    expect(src("../components/MeineAblaufSchritte.jsx")).toMatch(/if \(nurSchritte\) return netzEnde \? <>\{meine\}<NetzSchrittErledigt \/><\/> : meine;/);
+  });
+});
