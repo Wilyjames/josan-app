@@ -111,7 +111,7 @@ const zu = (id) => q(`update public.netz_motor_vorgaenge set stand = 'geschlosse
   where id = $1 and stand = 'offen'`, [id, GF]);
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: ["20261207070500_netz_profil_teile.sql", "20261206120500_netz_profil_empfang.sql"] });   // PROFIL (06.12) lot 1 : sans 20261206120500 (repose ticken et ausfuehren après l'intégration 6, en dépend ; jugée par netz-profil-empfang-1206-pglite) — assertions inchangées (hier : weltAufbauen())   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
+  db = await weltAufbauen({ ohne: ["20261207210500_netz_schritt_profil.sql", "20261207070500_netz_profil_teile.sql", "20261206120500_netz_profil_empfang.sql"] });   // PROFIL (06.12) lot 1 : sans 20261206120500 (repose ticken et ausfuehren après l'intégration 6, en dépend ; jugée par netz-profil-empfang-1206-pglite) — assertions inchangées (hier : weltAufbauen())   // M3-P2 (07.12) lot 2 : + 20261207070500 (repose les cinq corps du lot 1 et en dépend) — ajout de liste
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await heute(berlinHeute());
