@@ -1,2 +1,2 @@
 # Verrou de pose
-LIBRE — M3, 20261207T201903Z. Dernière pose : aedde2f694 (m3/pose-soir-1207 = lot 3 Profil-Verteilung v2 + hotfix Tank adresse Baustelle) ; migration 20261207120700 staging 19:48Z / prod 19:52Z ; front staging 20:02Z, prod 20:08Z ; clé netz:profil_verteilung_1207 AN 20:13Z ; cmp IDENTIQUE partout ; carte 1432 / fd26ec888ad1. Prod = aedde2f694.
+PRIS — M3, 20261207T222950Z. Pose Tank : m3/pose-tank-1207 f198caa10f = prod aedde2f694 + choix de Schicht (15fb32723a) + Tankbelege écran (6d20665f10) + Tankbelege fichiers (c541acde49). Front seul, sans migration ni clé. Relectures GO ×3, bancs 3242/3242 UTC et Berlin.
