@@ -21,7 +21,8 @@ Die App von gestern, **Byte für Byte**:
   Die Funktion bleibt Pflicht (Zwilling, Einstufung, Lohn-Richter lesen sie weiter).
 - **Lohn-Wache** « was zum Lohn geht, bleibt beim Lohn »: ein Lohn-Schritt (Lohn-Funktion oder Einstufung « paie ») darf nur
   an « Lohnbuchhaltung » oder an einen Eintrag der festen Liste `netz_profil_lohn_erlaubt` (Tabelle v2) gehen; sonst 22023.
-  Urlaubsantrag 1 und 3 → Teamleiter: **nicht** in der Liste (offener Punkt § 7.1).
+  Urlaubsantrag 1 und 3: Verwaltung bleibt (Antwort der Eigentümerin 07.12: VW **+** TL). Die Teamleiter-Hälfte ist ein
+  paralleler Teil (Los 2) und steht hier **nicht** in der Liste.
 - **Weitergeben / Start einer Kette**: ein Schritt mit Profil wird eine Aufgabe des **Profils** (`besitzerRolle`, ohne Person).
   Jedes Mitglied sieht sie in « Meine Ablauf-Schritte »; wer sie zuerst erledigt, schließt sie für alle; die anderen sehen sie
   unter « Vom Profil erledigt » (7 Tage, ohne Namen). Profil ohne aktives Mitglied → Aufgabe an die Geschäftsführung (Leitung).

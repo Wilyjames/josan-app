@@ -73,8 +73,8 @@ revoke all on function public.netz_profil_mitglieder(text) from public, anon, au
 grant execute on function public.netz_profil_mitglieder(text) to service_role;
 
 -- ④ GARDE LOHN : les seuls déplacements d'une étape Lohn vers un autre profil que « lohn », validés par la propriétaire
---   (tableau v2, 06.12). Urlaubsantrag 1 et 3 → Teamleiter : HORS liste tant que le point ouvert § 7.1 n'est pas tranché.
---   Les étapes en parallèle (★, lot 2) n'y sont pas.
+--   (tableau v2, 06.12 ; réponses du 07.12 : Urlaub 1 et 3 = Verwaltung + Teamleiter — la Verwaltung reste ; la partie
+--   Teamleiter est une partie parallèle du lot 2, elle n'entre pas ici). Les étapes en parallèle (★, lot 2) n'y sont pas.
 create or replace function public.netz_profil_lohn_erlaubt(p_ablauf text, p_nr int, p_profil text)
 returns boolean
 language sql
@@ -88,7 +88,9 @@ as $$
            'monatsabschluss_lohn#3:kraftstoff',   -- Rückzahlungen und Lohnabzüge aus Tank melden → KS
            'monatsabschluss_lohn#6:master',       -- Lohnzahlungen anweisen und abgleichen → AD
            'monatsabschluss_lohn#7:verwaltung',   -- Lohnjournal an den Steuerberater → VW
+           'urlaub_antrag#1:verwaltung',          -- Antrag prüfen und vorlegen → VW (réponse du 07.12 : la Verwaltung reste)
            'urlaub_antrag#2:einsatzleiter',       -- mit dem Wochenplan abgleichen, Ersatz → EL
+           'urlaub_antrag#3:verwaltung',          -- Entscheidung eintragen, informieren → VW (réponse du 07.12)
            'vorschuss#2:master',                  -- auszahlen → AD
            'neueinstellung#3:verwaltung'          -- PSA bestellen → VW (correction du 06.12)
          ]::text[]);

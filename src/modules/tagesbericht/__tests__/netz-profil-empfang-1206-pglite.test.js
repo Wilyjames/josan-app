@@ -237,11 +237,13 @@ describe("③–⑥ clé AN", () => {
     await HW.q(`insert into public.netz_schutz_klassen (art, element, kategorie, grund, fingerabdruck)
       values ('schritt', 'urlaub_antrag#1', 'paie', 'banc P1', md5('banc'))
       on conflict (art, element) do update set kategorie = 'paie'`);
-    expect(await prodSchreiben("urlaub_antrag", { 1: "teamleiter" })).toMatch(/^22023 .*bleibt beim Lohn/);   // § 7.1 ouvert : hors liste
+    expect(await prodSchreiben("urlaub_antrag", { 1: "teamleiter" })).toMatch(/^22023 .*bleibt beim Lohn/);   // réponse du 07.12 : VW + TL = parties parallèles (lot 2) ; seul, TL reste hors liste
+    expect((await prodSchreiben("urlaub_antrag", { 1: "verwaltung" })).schritte[0].profil).toBe("verwaltung");   // réponse du 07.12 : la Verwaltung reste
     expect((await prodSchreiben("urlaub_antrag", { 1: "lohn" })).schritte[0].profil).toBe("lohn");
     // la liste fermée elle-même
     const erlaubt = await HW.roh("select array_agg(x order by x) r from unnest(array['monatsabschluss_lohn#2:lnb','urlaub_antrag#1:teamleiter','urlaub_antrag#3:teamleiter','vorschuss#2:master','urlaub_antrag#2:einsatzleiter']) x where public.netz_profil_lohn_erlaubt(split_part(x, '#', 1), split_part(split_part(x, '#', 2), ':', 1)::int, split_part(x, ':', 2))");
     expect(erlaubt).toEqual(["monatsabschluss_lohn#2:lnb", "urlaub_antrag#2:einsatzleiter", "vorschuss#2:master"]);
+    expect(await HW.roh("select public.netz_profil_lohn_erlaubt('urlaub_antrag', 3, 'verwaltung') r")).toBe(true);
   });
 
   it("④ membres : comptes Disposition actifs, drole ou droles ; la RPC ne rend qu'un nombre", async () => {
