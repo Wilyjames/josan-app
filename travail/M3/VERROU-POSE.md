@@ -1,2 +1,2 @@
 # Verrou de pose
-LIBRE — M3, 20261207T080241Z. Dernier lot : lot 1 profil bdf5f78bde (migration 20261206120500 07:47Z, front 07:54Z, clé netz:profil_empfang_1206 AN 07:59Z, cmp IDENTIQUE). Prod = bdf5f78bde.
+PRIS — M3, 20261207T092346Z : hotfix Postfach (m3/hotfix-postfach-wahl-1207) puis lot 2 profil d8679bfcaa (migration 20261207070500 + front, clé netz:profil_teile_1206).
