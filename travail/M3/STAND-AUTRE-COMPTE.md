@@ -169,3 +169,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 ## 22:06Z — contrôle M3
 - Prod 8de12a0ec2 (22:00Z, bancs seuls mission 20 + audit ⑨). Rouges Offenbach en prod 19:10Z. Verteilung T16 appliquée par la propriétaire 21:30Z (v1, 31 éléments). Fenêtre locale LOCAL-Z : 1 Einstufung (fahrzeug_bedarf → frei), carte Stufe 3 déjà réglée (Lohn 32 / Geld 127 au niveau 1). Jumeau v5, testmodus false. cmp IDENTIQUE partout. Verrou LIBRE ; aucun agent actif.
 - Ouvert : question argent (≤1 ou niveau 3) posée à la propriétaire ; 6 étapes en retard signalées ; défaut AbrufVorschlaege « nicht gelesen » (remarque RW, non lancé).
+
+## 01:00Z (07.12) — contrôle M3
+- Prod inchangée : front 8de12a0ec2 ; jumeau v5, werte->'testmodus' = false (lecture read only 00:59Z). Verrou LIBRE.
+- PROFIL-DEV : lot 1 sur profil/lot1-1206 (d60aa6d649 au 23:27Z) ; 27 échecs de bancs antérieurs corrigés par listes (ohne/NACH/INT7_NACH/INVENTAIRE, assertions inchangées) ; netz-echt-alles ⑦ rouge aussi sur 8de12a0ec2 (antérieur, dépend de la date) ; suite complète UTC puis Berlin en cours. Pas encore « prêt pour M3 ».
+- Ouvert à la propriétaire : 4 points du tableau v2, argent ≤1, accord Team & Rollen, défaut AbrufVorschlaege.
