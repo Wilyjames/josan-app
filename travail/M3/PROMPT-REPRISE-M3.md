@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 10:57Z
+## 1. ÉTAT AU 07.12.2026 11:03Z
 
 **Prod**
 - Front **4de960805e** (branche m3/profil2-pose-1207 = lot 2 profil d8679bfcaa + hotfix Postfach 08ca96387d), posé 09:48Z, par-dessus 08ca96387d (hotfix, 09:40Z) et bdf5f78bde (lot 1 profil, 07:54Z).
@@ -45,6 +45,15 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 - Verrou : **LIBRE**.
 - Comparaison de la paie attendue, IDENTIQUE : prod md5 **f967c8e801d148708ddd17603f71d7be** (40 lignes), staging **988ef55748b3807d45e0c23e0e834bbb** (14 lignes). REF = 9686091ea6.
 - Aucune pose en cours (verrou LIBRE). Lots profil 1 et 2 : POSÉS et ALLUMÉS. Hotfix Postfach : POSÉ.
+
+**HOTFIX TANK (propriétaire, ~11:30Z) — PRIORITAIRE**
+- Signalement mot pour mot : « Hotfix tank l'adresse ne marche pas lorsqu'on met l'adresse du Baustelle ».
+- Écran probable : KraftstoffAnfrage.jsx (zielQuelle baustelle, « Adresse der Baustelle übernehmen », validation Nominatim Bloc 17, schaetzeRoute de km.js).
+- Correctrice locale Opus **HF-TA**, worktree /home/user/wt-hft, branche **m3/hotfix-tank-adresse-1207** depuis 4de960805e :
+  - banc rouge, puis correction ciblée, aucun montant changé pour une adresse qui marchait ;
+  - bancs kraftstoff en UTC et en Berlin.
+  Si elle n'a pas rendu, relance-la avec ce paragraphe.
+- Pose : relecture rapide → front seul (sans migration), staging puis prod avec dg-m8 (base = la prod du moment), puis smoke. Si le lot 3 est posé avant, sa branche de pose doit contenir ce hotfix (et inversement).
 
 **LOT 3 « Profil-Verteilung v2 » — EN COURS (ordre de la propriétaire 09:5xZ : « que tous les profils reçoivent leur part d'Ablauf »)**
 - Principe (DECISIONS-M40, dernière section) : proposition v2 appliquée EN UN GESTE par la propriétaire (carte Cockpit, comme la Verteilung T16), versionnée, annulable ; clé **netz:profil_verteilung_1207** ; la migration ne modifie aucun modèle.
