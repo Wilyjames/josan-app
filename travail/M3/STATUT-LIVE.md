@@ -50,3 +50,4 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 09:45Z HOTFIX Postfach EN PROD (08ca96387d, 09:40Z, cmp IDENTIQUE, +5 propre). Lot 2 : migration posée, front staging OK, front prod en cours.
 - 09:53Z LOT 2 PROFIL EN PROD (4de960805e = lot 2 + hotfix) et clé netz:profil_teile_1206 AN 09:48Z ; cmp IDENTIQUE partout, carte 1431 / ad6634162b5c, smoke 0/0, +5 propre. Verrou LIBRE.
 - 09:56Z lot 3 Profil-Verteilung v2 lancé (M3-P3 locale, m3/profil-verteilung-1207 depuis 4de960805e) : proposition appliquée en un geste par la propriétaire, clé netz:profil_verteilung_1207.
+- 10:19Z lot 3 : m3/profil-verteilung-1207 bda1661b56 poussée (proposition, migration 20261207120700, carte, fiche, bancs) ; bancs en cours ; relecture RX-P3 lancée.

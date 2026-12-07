@@ -35,7 +35,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 09:59Z
+## 1. ÉTAT AU 07.12.2026 10:19Z
 
 **Prod**
 - Front **4de960805e** (branche m3/profil2-pose-1207 = lot 2 profil d8679bfcaa + hotfix Postfach 08ca96387d), posé 09:48Z, par-dessus 08ca96387d (hotfix, 09:40Z) et bdf5f78bde (lot 1 profil, 07:54Z).
@@ -48,7 +48,7 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
 
 **LOT 3 « Profil-Verteilung v2 » — EN COURS (ordre de la propriétaire 09:5xZ : « que tous les profils reçoivent leur part d'Ablauf »)**
 - Principe (DECISIONS-M40, dernière section) : proposition v2 appliquée EN UN GESTE par la propriétaire (carte Cockpit, comme la Verteilung T16), versionnée, annulable ; clé **netz:profil_verteilung_1207** ; la migration ne modifie aucun modèle.
-- Développeuse locale Opus **M3-P3** lancée à 09:55Z, worktree /home/user/wt-p3, branche **m3/profil-verteilung-1207** depuis 4de960805e ; à 09:59Z : en lecture et en conception, aucun commit, branche pas encore poussée. Vérifie avec `git ls-remote origin refs/heads/m3/profil-verteilung-1207`. Si elle n'a pas rendu : relance-la (brief = ce paragraphe + le tableau inbox/M3/20261206T222516Z-LOCAL-tableau-decoupage-profils-v2.md + décisions du 07.12).
+- Développeuse locale Opus **M3-P3** lancée à 09:55Z, worktree /home/user/wt-p3, branche **m3/profil-verteilung-1207** depuis 4de960805e ; à 10:19Z : 4 commits poussés (tête **bda1661b56** : proposition profilVerteilungV2.json 53 Abläufe / ~9 « nicht anwendbar », migration **20261207120700** + inverse, carte Cockpit, fiche, bancs) ; bancs UTC/Berlin en cours ; **relecture RX-P3 lancée** (locale Opus, worktree /home/user/wt-rx3, lecture seule). Vérifie la tête avec `git ls-remote origin refs/heads/m3/profil-verteilung-1207`. Si elle n'a pas rendu : relance-la (brief = ce paragraphe + le tableau inbox/M3/20261206T222516Z-LOCAL-tableau-decoupage-profils-v2.md + décisions du 07.12).
 - Ensuite : relecture locale Opus indépendante → verrou → migration staging/prod aux créneaux (cmp) → front staging (smoke) → front prod (carte, cmp, +5) → `cle-an.sh <sha> netz:profil_verteilung_1207` → donner à la propriétaire le chemin exact de la carte pour son geste « Übernehmen » → contrôle en lecture seule après son geste (nombre d'étapes à profil/parties, cmp paie IDENTIQUE).
 
 **À suivre (non bloquant) — constats RX-P2 du lot 2** (détail : DECISIONS-M40, dernière section) :
