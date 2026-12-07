@@ -17,12 +17,17 @@
 //  `null`, l'écran exact de « rien à proposer ». Elle devient une erreur de la requête, et l'écran le DIT (« … nicht gelesen »,
 //  hint, role="status") — sans bouton, rien n'est écrit. `null` ne reste que pour une lecture RÉUSSIE sans rien à proposer,
 //  et pendant le chargement. Banc : modules/projekte/__tests__/abruf-vorschlaege-nicht-gelesen-1207.
+//  07.12.2026 · M3 (W-C), relecture M3 : le MIROIR n'est pas perdu — tombée avec un miroir non vide, la lecture rend
+//  `{ doks, gefallen }` : les propositions du miroir restent visibles, l'avis dit « nicht neu gelesen — … veraltet » (même
+//  texte quand une relecture tombe après un succès) ; sans rien d'affichable : « … nicht gelesen — … unbekannt ». L'avis est
+//  la forme G6 de la maison (LeseFehlerHinweis, role="alert", « Erneut laden » → q.refetch(), cible 44 px).
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGetStand } from "../../../lib/storage.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10), comme ProjekteBereich
 import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, posNr, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
 
 const OHNE = [];
@@ -70,6 +75,9 @@ const CSS = `
 .abv-fuss .abv-hinweis{flex:1 1 220px;margin:0;font-size:var(--fs-sm,13px);color:var(--tx-muted)}
 .abv-fuss button{min-height:44px;margin-left:auto}
 .shell .abv .abv-fuss .btn-ghost{min-height:44px}
+.abv-nicht-gelesen .lese-fehler{margin:0}
+.abv-nicht-gelesen button{min-height:44px}
+.shell .abv .abv-nicht-gelesen .btn-ghost.sm{min-height:44px}
 @media (min-width:720px){
   .abv-zeile{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
   .abv-menge{text-align:right}
@@ -77,11 +85,13 @@ const CSS = `
 }
 `;
 
-/** 07.12.2026 · M3 (W-C) : la lecture qui dit si elle est tombée (F27, `sGetStand`) — tombée, c'est une erreur, jamais `[]`. */
+/** 07.12.2026 · M3 (W-C) : la lecture qui dit si elle est tombée (F27, `sGetStand`) — tombée sans rien, c'est une erreur,
+ *  jamais `[]` ; tombée avec un miroir non vide : `{ doks, gefallen }` (le miroir reste visible, marqué). */
 async function dokumenteLesen() {
   const { wert, gefallen } = await sGetStand("state:dokumente", []);
-  if (gefallen) throw new Error("state:dokumente nicht gelesen (" + gefallen + ")");
-  return wert;
+  if (!gefallen) return wert;
+  if (Array.isArray(wert) && wert.length) return { doks: wert, gefallen };
+  throw new Error("state:dokumente nicht gelesen (" + gefallen + ")");
 }
 
 /** Les LN freigegeben du projet, proposés au Los `losId` ; « Übernehmen » = la porte existante (onLos). */
@@ -89,17 +99,24 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, on
   // lu SOUS la clé seulement (le composant n'est monté qu'AN) ; la Leitung lit state:dokumente sous RLS (banc D1 ⑦)
   const q = useQuery({ queryKey: ["ln-abruf-dokumente"], queryFn: dokumenteLesen });
   const [wahl, setWahl] = useState({}); const [laeuft, setLaeuft] = useState("");
-  const doks = Array.isArray(q.data) ? q.data : OHNE;
+  const roh = q.data;   // un tableau (lecture réussie) ou `{ doks, gefallen }` (miroir d'une lecture tombée)
+  const doks = Array.isArray(roh) ? roh : (roh && Array.isArray(roh.doks) ? roh.doks : OHNE);
   const liste = abrufVorschlaegeFuerProjekt(projekt, doks).filter((v) => !v.losId || v.losId === losId);   // mémoïsé (mêmes objets → aucun calcul)
   const abw = abrufAbweichungen(projekt, doks).filter((a) => a.losId === losId);   // LN modifié / retiré après la confirmation : signalé, rien n'est écrit
-  const nichtGelesen = !!q.isError;   // 07.12.2026 · M3 (W-C) : lecture tombée ≠ rien à proposer
+  const nichtGelesen = !!q.isError || !!(roh && !Array.isArray(roh) && roh.gefallen);   // 07.12.2026 · M3 (W-C) : lecture tombée ≠ rien à proposer
+  const veraltet = nichtGelesen && doks.length > 0;   // ce qui est montré vient d'une lecture d'avant (miroir, ou succès précédent)
   if (!nichtGelesen && !liste.length && !abw.length) return null;
   const pos = (Array.isArray(positionen) ? positionen : OHNE).filter(Boolean);
   const kurz = (nr) => { const p = pos.find((x) => x.nr === nr); return p ? `${nr} · ${p.kurztext}` : nr; };   // libellé du LV (D9)
   return (
     <section className="abv" data-testid="lv-abruf-vorschlaege-bereich" aria-label={tt("Abruf-Vorschläge aus freigegebenen LN")}>
       <style>{CSS}</style>
-      {nichtGelesen && <p className="hint" role="status" data-testid="lv-abruf-nicht-gelesen">{tt("Die freigegebenen LN wurden hier nicht gelesen — ob es Abruf-Vorschläge gibt, ist unbekannt.")}</p>}
+      {nichtGelesen && (
+        <div className="abv-nicht-gelesen" data-testid="lv-abruf-nicht-gelesen">
+          <LeseFehlerHinweis fehler className="hint" onErneut={() => q.refetch()}
+            text={veraltet ? tt("Die freigegebenen LN wurden hier nicht neu gelesen — die Vorschläge können veraltet sein.") : tt("Die freigegebenen LN wurden hier nicht gelesen — ob es Abruf-Vorschläge gibt, ist unbekannt.")} />
+        </div>
+      )}
       {abw.map((a) => <div key={a.ln} className="hint abv-abw" role="status" data-testid="lv-abruf-abweichung"><LinienIcon name="alert" size={16} /><span><b>{a.ln}</b>: {tt(a.text)}</span></div>)}
       {liste.length > 0 && (
         <ul className="abv-liste" data-testid="lv-abruf-vorschlaege">
