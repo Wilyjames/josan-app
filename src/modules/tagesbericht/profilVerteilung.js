@@ -1,9 +1,10 @@
 // ============================================================
-//  ZWILLING · « PROFIL-VERTEILUNG (v2) » — LA CLÉ, LES TEXTES, LES TROIS APPELS (M3-P3, 07.12, lot 3 profil).
+//  ZWILLING · « PROFIL-VERTEILUNG (v3) » — LA CLÉ, LES TEXTES, LES TROIS APPELS (M3-P3, 07.12, lot 3 profil ; M3-V3, 08.12 : v3).
 //  Clé read_from `netz:profil_verteilung_1207` (serveur ET client, en plus de `tagesbericht:netz`) ; serveur 20261207120700
 //  (chaque fonction lève 55000 tant qu'elle n'est pas « an »). Seul « an » allume ; absente, « aus », « AN », carte illisible
 //  ou lecteur en panne : faux — l'écran d'hier, octet pour octet, aucun appel.
-//  La PROPOSITION est celle du serveur (src/modules/tagesbericht/profilVerteilungV2.json recopiée dans la migration) : fermée,
+//  La PROPOSITION est celle du serveur (v3 : src/modules/tagesbericht/profilVerteilungV3.json recopiée dans 20261208000700 — un
+//  delta après la v2 appliquée, profilVerteilungV2.json / 20261207120700) : fermée,
 //  jugée élément par élément (anwendbar, schon, gesperrt, nicht_anwendbar). Le client ne juge rien et n'ajoute rien.
 //   · lesen()        → netz_profil_verteilung_lesen        : éléments, avant → après, compteurs, nicht anwendbar, versions
 //   · uebernehmen()  → netz_profil_verteilung_uebernehmen  : le SEUL geste qui écrit (Leitung), idempotent
@@ -27,14 +28,14 @@ export function profilVerteilungAn() {
 export function profilVerteilungHier(an, drole) { return !!an && an.steuerung === true && profilVerteilungAn() && verteilungDarf(drole); }
 
 export const PROFIL_VERTEILUNG_TEXT = Object.freeze({
-  titel: "Profil-Verteilung (v2)",
-  was: "Der Vorschlag nach dem Tableau v2: jeder Schritt jedes Ablaufs erhält sein Cockpit-Profil oder parallele Teile. Der Zwilling ändert nichts — nur du übernimmst, in einem Schritt; Zurücknehmen bleibt möglich.",
+  titel: "Profil-Verteilung (v3)",
+  was: "Der Vorschlag v3 nach der Prüfung der 53 Abläufe: einzelne Schritte bekommen nach der Verteilung v2 ein anderes Profil oder parallele Teile. Der Zwilling ändert nichts — nur du übernimmst, in einem Schritt; Zurücknehmen bleibt möglich (erst v3, dann v2).",
   lesen: "Vorschlag lesen",
   zu: "Schließen",
   nicht_gelesen: "nicht gelesen",
   server_aus: "Die Profil-Verteilung ist auf dem Server ausgeschaltet.",
   konflikt: "Inzwischen geändert — bitte den Vorschlag neu lesen.",
-  schutz: "Die Liste ist fest. Der Server prüft jeden Schritt: was zum Lohn geht, bleibt beim Lohn; ein von Hand gesetztes Profil wird nicht überschrieben.",
+  schutz: "Die Liste ist fest. Der Server prüft jeden Schritt: was zum Lohn geht, bleibt beim Lohn; ein Schritt wird nur umgestellt, wenn er noch so ist, wie v2 ihn gesetzt hat — von Hand Geändertes wird nicht überschrieben.",
   uebernehmen: "Übernehmen",
   nichts: "Nichts mehr zu übernehmen — alles ist schon so.",
   zurueck: "Zurücknehmen",
@@ -53,6 +54,7 @@ const GRUND = Object.freeze({
   geaendert: "Der Schritt wurde inzwischen geändert — nicht gefunden.",
   mehrdeutig: "Mehrere gleiche Schritte im Ablauf — nicht eindeutig.",
   belegt: "Hat schon ein von Hand gesetztes Profil oder Teile — wird nicht überschrieben.",
+  anders: "Der Schritt ist nicht mehr so, wie die Verteilung v2 ihn gesetzt hat — wird nicht überschrieben.",
   profil_aus: "Profile sind ausgeschaltet (netz:profil_empfang_1206).",
   teile_aus: "Parallele Teile sind ausgeschaltet (netz:profil_teile_1206).",
   ziel_fehlt: "Die Funktion des neuen Schritts fehlt.",

@@ -43,7 +43,7 @@ describe("Profil-Verteilung (v2) — AUS", () => {
       for (const n of ["leitung_cockpit", "leitung_cockpit_voll"]) {
         const h = FAELLE[n](an);
         expect(h.match(/data-cockpit="profil-verteilung"/g), `${n}:${t}`).toHaveLength(1);
-        expect(h).toContain("Profil-Verteilung (v2)");
+        expect(h).toContain("Profil-Verteilung (v3)");   // M3-V3 (08.12) : la carte porte la proposition v3 (hier : « (v2) ») — même assertion, nouveau titre
         expect(h).toContain('data-profil-verteilung-geste="lesen"');
         expect(h).not.toContain('data-profil-verteilung="liste"');
         expect(h).not.toContain('data-profil-verteilung-geste="uebernehmen"');

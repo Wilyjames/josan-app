@@ -1,5 +1,5 @@
 // ============================================================
-//  ZWILLING · « PROFIL-VERTEILUNG (v2) » DANS LE COCKPIT (M3-P3, 07.12, lot 3 profil ; clé netz:profil_verteilung_1207).
+//  ZWILLING · « PROFIL-VERTEILUNG (v3) » DANS LE COCKPIT (M3-P3, 07.12, lot 3 profil ; M3-V3, 08.12 : v3 ; clé netz:profil_verteilung_1207).
 //  Monté par NetzCockpit (UNE ligne) pour la Leitung seulement (profilVerteilungHier : clé, Steuerung, rôle) — même place et
 //  même style que la Verteilung T16 (VerteilungKarte : ses styles sont repris tels quels).
 //  Repliée : un titre, une phrase, « Vorschlag lesen » — AUCUN appel avant ce clic.
@@ -67,6 +67,7 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
         <span style={S.zeileText}>
           <span style={S.zeileKopf}>{e.nr ? `${e.nr}. ` : ""}{e.titel}{e.art === "neu" ? ` · ${tt("neuer Schritt")}` : ""}</span>
           <span style={S.zeileMeta}>{tt(profilVerteilungZiel(e.vorher))} → {tt(profilVerteilungZiel(e.nachher))}{ZUSTAND[e.zustand] ? ` · ${tt(ZUSTAND[e.zustand])}` : ""}</span>
+          {typeof e.warum === "string" && e.warum ? <span className="tb-hinweis" style={S.muted} data-profil-verteilung-warum="">{tt(e.warum)}</span> : null}
           {e.zustand === "gesperrt" || e.zustand === "nicht_anwendbar" ? <span className="tb-hinweis" style={S.muted} data-profil-verteilung-bleibt="">{tt(profilVerteilungGrund(e))}</span> : null}
         </span>
       </div>
