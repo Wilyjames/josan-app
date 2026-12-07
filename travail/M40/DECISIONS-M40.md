@@ -480,3 +480,8 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 ## 20261207T095333Z — M3 : lot 2 profil posé et allumé
 - Ordre de la propriétaire « Tu la pose et l allume », « fais le vite ». Clé allumée dès le déploiement prod et la carte vérifiée (sans attendre +5, qui est resté propre).
 - Constats RX-P2 à suivre (non bloquants) : (1) étape Lohn déplacée ET renommée échappe à la garde ; like avec _ joker (plus strict seulement) ; (2) netz_profil_empfang rend l uuid du porteur Leitung à un compte Büro (à écrire dans la fiche) ; (3) mention « Profil ohne aktive Mitglieder » plus affichée ; (4) l inverse ne voit pas les chaînes en cours (state:ketten, tâches :teil_k) — terminer les chaînes à parties avant d éteindre ; (5) deux dernières parties simultanées : relais rattrapé par le moteur ; (6) parties erledigt+storniert mélangées : étape reste offen ; (7) ETAT-CIBLE lot 1 marque encore AUS.
+
+## 20261207T095658Z — M3 : lot 3 « Profil-Verteilung v2 » (ordre de la propriétaire : « active la Verteilung des Abläufe selon le nouveau modèle, que tous les profils reçoivent leur part »)
+- « Rien en dur » + « jamais sous le compte d une personne » : pas de migration qui réécrit les modèles. Proposition v2 (tableau LOCAL-Z + décisions du 07.12) lue puis appliquée EN UN GESTE par la propriétaire dans le Cockpit (carte « Profil-Verteilung (v2) », comme la Verteilung T16), versionnée, annulable ; clé netz:profil_verteilung_1207.
+- Lignes sans correspondance ou refusées par les gardes : non forcées, listées « nicht anwendbar ».
+- Développeuse locale Opus M3-P3, branche m3/profil-verteilung-1207 depuis la prod 4de960805e ; puis relecture locale, bancs, pose, clé AN, puis le geste de la propriétaire (chemin exact donné).
