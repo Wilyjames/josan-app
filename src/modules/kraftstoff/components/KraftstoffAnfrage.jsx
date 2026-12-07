@@ -46,7 +46,7 @@ import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js";
+import { bestaetigungsZiel, nichtBestaetigtText } from "../bestaetigungsZiel.js"; import { gewaehlteSchichtFehler, zeitraumBasis } from "../schichtWahl.js";   // HOTFIX 07.12 (étape ①)
 import { kmOffenText } from "../kmOffen.js";
 import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 import { istOffline } from "../freigabeQuittung.js";
@@ -369,7 +369,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // Abweichung sur ce faux. La discipline est celle de la Wochenschätzung
   // (`bereit` exige la lecture, hooks.js) ; la porte vit dans vorschlagRegel.js.
   const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
-  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0; const gewaehlteSchicht = schichten.find((x) => x.schichtId === entwurf.schichtId) || null; const fahrten = !entwurf.besonderheit && gewaehlteSchicht ? fahrtenBis(schichten, gewaehlteSchicht, entwurf.bisSchichtId, entwurf.wegeJe || {}) : []; const mehrfach = wegeSumme(fahrten) > 1; // cs4n
+  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0; const gewaehlteSchicht = schichten.find((x) => x.schichtId === entwurf.schichtId) || null; const zeitraum = zeitraumBasis(schichten, gewaehlteSchicht, sperrtSchicht); /* HOTFIX 07.12 : « Gilt bis » sans jour non confirmé ni déjà demandé */ const fahrten = !entwurf.besonderheit && gewaehlteSchicht ? fahrtenBis(zeitraum, gewaehlteSchicht, entwurf.bisSchichtId, entwurf.wegeJe || {}) : []; const mehrfach = wegeSumme(fahrten) > 1; // cs4n
   const betragJeFahrt = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
     verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data }); const vorschlag = mehrfach ? betragFuerFahrten(betragJeFahrt, fahrten) : betragJeFahrt; // cs4n : 1 trajet × N
 
@@ -446,7 +446,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
 
   const weiter = () => {
     const f = stufeFehler(schritt, entwurf);
-    if (f) { setFehler(schritt === 1 && !entwurf.schichtId && abgelehnt ? tt(NICHT_BESTAETIGT_FEHLER) : f); return; }
+    if (f) { setFehler(schritt === 1 && !entwurf.schichtId && abgelehnt ? tt(nichtBestaetigtText(schichten.find((x) => x.schichtId === abgelehnt))) : f); return; }
+    { const g = schritt === 1 && !korrektur ? gewaehlteSchichtFehler(entwurf, schichten, { laedt: schichtenLaedt }) : null; if (g) { setFehler(tt(g)); return; } }   // HOTFIX 07.12 : la Schicht CHOISIE doit être dans la liste et confirmée — sinon l'envoi renvoyait à ① et « Weiter » repassait (boucle)
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
   };
@@ -460,8 +461,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // porte qui n'avait pas de serrure.
   const bestaetigungFehlt = (s) => {
     if (s.bestaetigt) { setAbgelehnt(null); return false; }
-    setAbgelehnt(s.schichtId); setFehler(tt(NICHT_BESTAETIGT_FEHLER));
-    toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
+    setAbgelehnt(s.schichtId); setFehler(tt(nichtBestaetigtText(s)));   // HOTFIX 07.12 : passée → « nur die Einsatzleitung », pas une impasse
+    toast && toast(tt(s.selbstBestaetigbar === false ? "Schicht vorbei — Bestätigung nur durch die Einsatzleitung" : "Schicht zuerst bestätigen (Meine Schichten)"), "warn");
     return true;
   };
 
@@ -774,7 +775,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 );
               })()}
             </div>
-            {entwurf.schichtId && gewaehlteSchicht && <FahrtenWahl tage={tageDerSchicht(schichten, gewaehlteSchicht)} bisSchichtId={entwurf.bisSchichtId} wegeJe={entwurf.wegeJe || {}} betragJeFahrt={betragJeFahrt} onChange={patch} />}{/* cs4n · Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
+            {entwurf.schichtId && gewaehlteSchicht && <FahrtenWahl tage={tageDerSchicht(zeitraum, gewaehlteSchicht)} bisSchichtId={entwurf.bisSchichtId} wegeJe={entwurf.wegeJe || {}} betragJeFahrt={betragJeFahrt} onChange={patch} />}{/* cs4n · Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
             {entwurf.schichtId && schichten.length > 1 && (
               <div className="kfs-list" style={{ marginTop: 6 }}>
                 <label className="lbl">{tt("Diese Fahrt/Tankfüllung diente auch (optional):")}</label>

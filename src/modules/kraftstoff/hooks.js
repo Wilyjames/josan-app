@@ -18,7 +18,7 @@ import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
 import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
-import { wochenStatus } from "../bestaetigung/logic.js";
+import { wochenStatus, selbstAntwortErlaubt } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
 // distances, le lit du soir et le seuil ; chacun par la porte de son module.
 import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
@@ -389,6 +389,8 @@ export function useMeineSchichten(name, sd) {
             tp: e.tp || "",
             // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
             bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
+            // HOTFIX 07.12 : passée, une Schicht ne se confirme plus que par l'Einsatzleitung — l'écran le dit.
+            selbstBestaetigbar: selbstAntwortErlaubt(e, week.monday),
           });
         }
       }
