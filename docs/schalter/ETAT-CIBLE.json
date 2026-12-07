@@ -2956,6 +2956,16 @@
   },
   {
    "quelle": "read_from",
+   "cle": "netz:profil_empfang_1206",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-profil-empfang-1206.md",
+   "migration": "20261206120500_netz_profil_empfang.sql",
+   "bemerkung": "06.12 (PROFIL-DEV, lot 1 profil « destinataires par profil Cockpit » ; ligne manquante inscrite par M3-P2 le 07.12, le banc T12 la réclamait) : AUS (clé absente) = les fonctions netz_profil_* rendent null / false / l'entrée telle quelle, netz_profil_empfang répond 55000 ; les cinq corps redéfinis sont ceux d'hier plus des lignes « -- lot P1 » sans effet ; un champ « profil » est refusé (22023). AN = une étape peut porter un profil Cockpit (tous ses membres actifs) ; garde Lohn ; moteur paliers 1–2 aux membres. Inverse : supabase/rollback/20261206120500_netz_profil_empfang_inverse.sql (55000 sous la clé AN ou tant qu'une étape porte « profil »). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
    "cle": "netz:profil_teile_1206",
    "prod": null,
    "staging": null,
