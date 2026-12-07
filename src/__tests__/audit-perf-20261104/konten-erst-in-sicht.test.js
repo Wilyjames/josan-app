@@ -12,7 +12,7 @@ const ANKER = new URL("../../components/SichtAnker.jsx", import.meta.url);
 describe("AUD-D01-G1-012 · comptes lus à l'entrée en vue de TEAM & ROLLEN", () => {
   it("KontoView ne lit plus la liste au montage", () => {
     expect(APP).not.toContain("useEffect(()=>{if(isAdmin||kontenLesen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);");
-    expect(APP).toContain("const kontenAnfordern=useCallback(()=>{if(kontenAngefragt.current||!(isAdmin||kontenLesen))return;kontenAngefragt.current=true;const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();},[]);");
+    expect(APP).toContain("kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);");
   });
   it("les deux blocs TEAM & ROLLEN portent l'ancre", () => {
     expect(APP).toContain('<SichtAnker onSicht={kontenAnfordern}/><div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>');
