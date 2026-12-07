@@ -12,11 +12,16 @@
 //  bouton dit le nombre réellement repris (« 2 von 3 übernehmen »). CSS locale au composant : elle n'existe que sous la clé AN.
 //  Cibles : `.shell .rf-qm-projekte .btn-ghost` (36 px) et `… .inp` (38 px) compactent l'écran Projekte sur bureau ; les deux
 //  règles `.shell .abv …` ci-dessous gardent 44 px aux seules cibles de ce bloc.
+//  07.12.2026 · M3 (W-C) — « échec ≠ absence » (S32 ; même famille que n°57 / n°165 / n°339). Une lecture TOMBÉE de
+//  state:dokumente (réseau, session morte : sGet rend alors le miroir ou le repli `[]`, et ne le dit qu'à `sGetStand`) rendait
+//  `null`, l'écran exact de « rien à proposer ». Elle devient une erreur de la requête, et l'écran le DIT (« … nicht gelesen »,
+//  hint, role="status") — sans bouton, rien n'est écrit. `null` ne reste que pour une lecture RÉUSSIE sans rien à proposer,
+//  et pendant le chargement. Banc : modules/projekte/__tests__/abruf-vorschlaege-nicht-gelesen-1207.
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGetStand } from "../../../lib/storage.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, posNr, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
 
@@ -72,20 +77,29 @@ const CSS = `
 }
 `;
 
+/** 07.12.2026 · M3 (W-C) : la lecture qui dit si elle est tombée (F27, `sGetStand`) — tombée, c'est une erreur, jamais `[]`. */
+async function dokumenteLesen() {
+  const { wert, gefallen } = await sGetStand("state:dokumente", []);
+  if (gefallen) throw new Error("state:dokumente nicht gelesen (" + gefallen + ")");
+  return wert;
+}
+
 /** Les LN freigegeben du projet, proposés au Los `losId` ; « Übernehmen » = la porte existante (onLos). */
 export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, onLos }) {
   // lu SOUS la clé seulement (le composant n'est monté qu'AN) ; la Leitung lit state:dokumente sous RLS (banc D1 ⑦)
-  const q = useQuery({ queryKey: ["ln-abruf-dokumente"], queryFn: () => sGet("state:dokumente", []) });
+  const q = useQuery({ queryKey: ["ln-abruf-dokumente"], queryFn: dokumenteLesen });
   const [wahl, setWahl] = useState({}); const [laeuft, setLaeuft] = useState("");
   const doks = Array.isArray(q.data) ? q.data : OHNE;
   const liste = abrufVorschlaegeFuerProjekt(projekt, doks).filter((v) => !v.losId || v.losId === losId);   // mémoïsé (mêmes objets → aucun calcul)
   const abw = abrufAbweichungen(projekt, doks).filter((a) => a.losId === losId);   // LN modifié / retiré après la confirmation : signalé, rien n'est écrit
-  if (!liste.length && !abw.length) return null;
+  const nichtGelesen = !!q.isError;   // 07.12.2026 · M3 (W-C) : lecture tombée ≠ rien à proposer
+  if (!nichtGelesen && !liste.length && !abw.length) return null;
   const pos = (Array.isArray(positionen) ? positionen : OHNE).filter(Boolean);
   const kurz = (nr) => { const p = pos.find((x) => x.nr === nr); return p ? `${nr} · ${p.kurztext}` : nr; };   // libellé du LV (D9)
   return (
     <section className="abv" data-testid="lv-abruf-vorschlaege-bereich" aria-label={tt("Abruf-Vorschläge aus freigegebenen LN")}>
       <style>{CSS}</style>
+      {nichtGelesen && <p className="hint" role="status" data-testid="lv-abruf-nicht-gelesen">{tt("Die freigegebenen LN wurden hier nicht gelesen — ob es Abruf-Vorschläge gibt, ist unbekannt.")}</p>}
       {abw.map((a) => <div key={a.ln} className="hint abv-abw" role="status" data-testid="lv-abruf-abweichung"><LinienIcon name="alert" size={16} /><span><b>{a.ln}</b>: {tt(a.text)}</span></div>)}
       {liste.length > 0 && (
         <ul className="abv-liste" data-testid="lv-abruf-vorschlaege">
