@@ -240,3 +240,5 @@ Une ligne par point. Identifiant M40 adopté (proposé par M10 dans GRAND-CHANTI
 - 20261206T220600Z M3 : m20 en prod (8de12a0ec2, cmp IDENTIQUE). Verrou LIBRE. LOCAL-Z fini (1 Einstufung).
 
 - 20261207T010000Z M3 : contrôle — prod 8de12a0ec2, jumeau v5 testmodus false, verrou LIBRE. PROFIL lot 1 en bancs complets (UTC/Berlin), pas encore prêt.
+
+- 20261207T033453Z M3 : PASSATION-1207 écrite (reprise par un autre compte). Prod 8de12a0ec2, verrou LIBRE.

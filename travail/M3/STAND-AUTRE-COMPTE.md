@@ -174,3 +174,8 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 - Prod inchangée : front 8de12a0ec2 ; jumeau v5, werte->'testmodus' = false (lecture read only 00:59Z). Verrou LIBRE.
 - PROFIL-DEV : lot 1 sur profil/lot1-1206 (d60aa6d649 au 23:27Z) ; 27 échecs de bancs antérieurs corrigés par listes (ohne/NACH/INT7_NACH/INVENTAIRE, assertions inchangées) ; netz-echt-alles ⑦ rouge aussi sur 8de12a0ec2 (antérieur, dépend de la date) ; suite complète UTC puis Berlin en cours. Pas encore « prêt pour M3 ».
 - Ouvert à la propriétaire : 4 points du tableau v2, argent ≤1, accord Team & Rollen, défaut AbrufVorschlaege.
+
+## 03:34Z (07.12) — PASSATION à un autre compte
+- Ordre de la propriétaire : reprise de M3 par un autre compte. Passation : travail/M3/PASSATION-1207.md (état, décisions, à-faire A–D, outils). Outils : travail/M3/outils-1205 + outils-1207.
+- Réponses de la propriétaire 03:33Z : Team & Rollen OUI, argent ≤1, Abruf OUI, 4 points profil (voir DECISIONS-M40). Team & Rollen et Abruf : pas commencés.
+- L'ancien M3 ne pose plus rien ; il désactive son déclencheur quand la reprise est écrite au bus.
