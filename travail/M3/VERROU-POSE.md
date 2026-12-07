@@ -1,2 +1,2 @@
 # Verrou de pose
-LIBRE — M3, 20261207T063045Z. Dernier lot : B ea13d86761 (prod 06:25Z, cmp IDENTIQUE). Prod = ea13d86761.
+PRIS — M3, 20261207T073627Z : lot 1 profil bdf5f78bde (migration 20261206120500 + front, clé netz:profil_empfang_1206 AUS).
