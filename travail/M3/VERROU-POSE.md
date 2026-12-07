@@ -1,2 +1,2 @@
 # Verrou de pose
-PRIS — M3, 20261207T230756Z. Pose socle du jumeau : m3/pose-socle-1208 9bb3ea307a = f198caa10f + serveur 27308a39eb (migration 20261207210500, clé netz:schritt_profil_1207) + écran 5cc9e6143e (clé tagesbericht:ablauf_sicht_1207). Migration d'abord (inerte clé AUS).
+LIBRE — M3, 20261207T233345Z. Dernière pose : 426dd05961 (m3/pose-socle-1208 = f198caa10f + socle serveur 27308a39eb + socle écran 5cc9e6143e/04911fc375) ; migration 20261207210500 staging 23:08Z / prod 23:17Z ; front staging 23:21Z, prod 23:25Z ; clés netz:schritt_profil_1207 et tagesbericht:ablauf_sicht_1207 AN 23:30Z ; cmp IDENTIQUE partout ; carte 1434 d9607986a453 ; smoke 0/0 ; +5 propre. Prod = 426dd05961.
