@@ -18,6 +18,7 @@ import { ablaufGesten as GESTEN } from "../ablaufRepository.js";
 import { weitergebenText, ERLEDIGT_LABEL } from "../ablauf.js";
 import NetzQvLesen from "./NetzQvLesen.jsx"; import { qvLesenHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung : « Mein Teil des Netzes » (clé AUS : jamais monté)
 import NetzCockpitLesen from "./NetzCockpitLesen.jsx"; import { cockpitAlleHier } from "../cockpitAlle.js";   // M10-A10 (04.12) T11 : « das Cockpit für alle », en lecture (clé netz:cockpit_alle_1204 AUS : jamais monté)
+import { profilTeileAn } from "../profilEmpfang.js";   // M3-P2 (07.12) lot 2 : clé netz:profil_teile_1206 (AUS : rien ne change)
 import { profilEmpfangAn, rollenVon } from "../profilEmpfang.js"; import { DROLE_LABEL } from "../../../lib/roles.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change ; roles.js lu, jamais modifié)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M40-T1G (04.12) lot T1-greffe : « Vom Netz gestartete Schritte » + « Erledigt » (clé zwilling:schritt_ende_1204 AUS : jamais monté)
 
@@ -40,6 +41,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const [alle] = useState(() => cockpitAlleHier(ich.drole));   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 ET profil Büro hors Leitung (le serveur filtre)
   const [netzEnde] = useState(() => zwillingSchrittEndeAn());
   const [profilAn] = useState(() => profilEmpfangAn());   // PROFIL lot 1 : AUS → l'appel et le rendu d'hier
+  const [teileAn] = useState(() => profilTeileAn());   // M3-P2 lot 2 : AUS → le rendu d'avant
   const [imProfil, setImProfil] = useState([]);   // M40-T1G (04.12) lot T1-greffe : clés tagesbericht:netz ET zwilling:schritt_ende_1204
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : null));
   const [meineGelesen, setMeineGelesen] = useState(() => Array.isArray(start));   // T11 : « Wartet auf dich » n'affiche un nombre que si mes étapes ont vraiment été lues
@@ -66,7 +68,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
     else if (mitWeitergabe && r.weitergegeben && r.eingetragen === false) {
       // la tâche est posée ; le serveur n'a pas inscrit le relais au dossier (la GF le rattrape)
       setMeldung({ fehler: false, text: tt("Erledigt und weitergegeben. Im Ablauf trägt es die Geschäftsführung nach.") });
-    } else if (r && Array.isArray(r.wartetAufTeile) && r.wartetAufTeile.length) {   // M3-P2 lot 2 : la partie est faite, d'autres parties restent (clé AUS : jamais)
+    } else if (teileAn && r && Array.isArray(r.wartetAufTeile) && r.wartetAufTeile.length) {   // M3-P2 lot 2 : la partie est faite, d'autres parties restent (clé AUS : jamais)
       setMeldung({ fehler: false, text: tt("Teil erledigt. Weitergegeben wird, wenn alle Teile erledigt sind.") });
     } else setMeldung({ fehler: false, text: mitWeitergabe && r.weitergegeben ? tt("Erledigt und weitergegeben.") : tt("Als erledigt gemeldet.") });
     await laden();
@@ -82,8 +84,8 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
           <li key={z.aufgabe.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-aufgabe={z.aufgabe.id}>
             <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
             <strong className="tb-ablauf-titel">{z.schritt.titel}</strong>
-            {z.teil ? <span className="tb-ablauf-stand" data-teil={z.teil.k}>{tt("Teil")} {z.teil.k} {tt("von")} {z.teil.anzahl}: {z.teil.titel}{z.wartetAufTeile ? ` · ${tt("weitere Teile noch offen")}: ${z.wartetAufTeile.length}` : ""}</span> : null}{/* M3-P2 lot 2 : la partie (clé AUS : jamais) */}
-            {profilAn && z.aufgabe.besitzerRolle && !z.aufgabe.besitzerId ? <span className="tb-ablauf-stand" data-profil={z.aufgabe.besitzerRolle}>{tt("Für das Profil")}: {DROLE_LABEL[z.aufgabe.besitzerRolle] || z.aufgabe.besitzerRolle}{(z.teil ? z.teil.profil : z.schritt.profil) && (z.teil ? z.teil.profil : z.schritt.profil) !== z.aufgabe.besitzerRolle ? ` · ${tt("Profil ohne aktive Mitglieder")}` : ""}</span> : null}
+            {teileAn && z.teil ? <span className="tb-ablauf-stand" data-teil={z.teil.k}>{tt("Teil")} {z.teil.k} {tt("von")} {z.teil.anzahl}: {z.teil.titel}{z.wartetAufTeile ? ` · ${tt("weitere Teile noch offen")}: ${z.wartetAufTeile.length}` : ""}</span> : null}{/* M3-P2 lot 2 : la partie (clé AUS : jamais) */}
+            {profilAn && z.aufgabe.besitzerRolle && !z.aufgabe.besitzerId ? <span className="tb-ablauf-stand" data-profil={z.aufgabe.besitzerRolle}>{tt("Für das Profil")}: {DROLE_LABEL[z.aufgabe.besitzerRolle] || z.aufgabe.besitzerRolle}{(teileAn && z.teil ? z.teil.profil : z.schritt.profil) && (teileAn && z.teil ? z.teil.profil : z.schritt.profil) !== z.aufgabe.besitzerRolle ? ` · ${tt("Profil ohne aktive Mitglieder")}` : ""}</span> : null}
             {z.aufgabe.deadline ? <span className="tb-ablauf-stand">{tt("Frist")}: {datumDe(z.aufgabe.deadline)}</span> : null}
             <div className="tb-ablauf-aktion">
               <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>

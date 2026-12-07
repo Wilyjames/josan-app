@@ -37,6 +37,8 @@ const HEUTE = "2026-12-07";   // un lundi
 const AKT = ["starten", "schliessen", "weitergeben", "erinnern"];
 const ELEMENTE = PROD.flatMap((a) => [{ a: a.id, n: null }, ...a.schritte.map((s, i) => ({ a: a.id, n: s.nr ?? i + 1 }))]);
 const sub = (k) => KONTEN[k].sub;
+/** Les md5 imprimés ; P2_MD5=<fichier> : aussi écrits dans ce fichier (le rapport de pose les recopie). */
+const zeigen = (z) => { console.log(z); if (process.env.P2_MD5) fs.appendFileSync(process.env.P2_MD5, `${z}\n`); };
 const md5 = (x) => crypto.createHash("md5").update(typeof x === "string" ? x : J(x)).digest("hex");
 const neutral = (x) => J(x).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>")
   .replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}(:\d{2})?)?/g, "<zeit>");
@@ -208,7 +210,7 @@ describe("② clés AUS = l'arbre d'avant à l'octet", () => {
     aus = await batterie(W);
     expect(aus).toEqual(base);
     expect(md5(aus)).toBe(md5(base));
-    console.log(`[P2] md5 batterie AUS = ${md5(aus)} (sans migration : ${md5(base)})`);
+    zeigen(`[P2] md5 batterie AUS = ${md5(aus)} (sans migration : ${md5(base)})`);
     expect(aus.schreiben_teile).toMatch(/^22023 .*„teile“/);
     expect(aus.schreiben_profil).toMatch(/^22023 .*„profil“/);
     expect(aus.empf_teil).toMatch(/^42501 /);
@@ -390,7 +392,7 @@ describe("③–⑩ clés AN", () => {
     const r = await batterie(W);
     expect(r.stufen).toEqual(base.stufen);
     expect(r.schutz).toEqual(base.schutz);
-    console.log(`[P2] md5 niveaux (catalogue × 4 actions) AUS = ${md5(base.stufen)} · AN avec parties = ${md5(r.stufen)} ; schutz ${md5(base.schutz)} = ${md5(r.schutz)}`);
+    zeigen(`[P2] md5 niveaux (catalogue × 4 actions) AUS = ${md5(base.stufen)} · AN avec parties = ${md5(r.stufen)} ; schutz ${md5(base.schutz)} = ${md5(r.schutz)}`);
     const paie = ELEMENTE.flatMap((e, i) => AKT.map((k, j) => ({ e, k, s: r.stufen[i * 4 + j] }))).filter((x) => x.s.r && ["paie", "geld"].includes(x.s.r.schutz));
     for (const x of paie) expect(x.s.r.stufe, J(x)).toBeLessThanOrEqual(1);
   });

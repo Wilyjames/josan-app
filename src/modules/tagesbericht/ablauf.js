@@ -342,7 +342,7 @@ export function folgeAufgabeEntwurf({ kette, nr, empfaengerId, von = null, drole
   if (!s0) return null;
   const tt = teil != null ? schrittTeile(s0) : null;   // M3-P2 lot 2 : la partie k (clé AN) — sinon l'étape d'avant
   const t = tt ? tt[Number(teil) - 1] : null;
-  if (teil != null && !t) return null;
+  if (tt && !t) return null;   // une partie qui n'existe pas (clé AUS ou étape sans parties : `teil` ignoré, la tâche d'avant)
   const s = t ? { titel: t.titel, frist_werktage: t.frist_werktage } : s0;
   const modell = (kette.kontext.folge.modell || {});
   const entwurf = {
