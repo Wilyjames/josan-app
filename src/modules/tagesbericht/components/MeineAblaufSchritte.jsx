@@ -20,8 +20,12 @@ import NetzQvLesen from "./NetzQvLesen.jsx"; import { qvLesenHier } from "../zwi
 import NetzCockpitLesen from "./NetzCockpitLesen.jsx"; import { cockpitAlleHier } from "../cockpitAlle.js";   // M10-A10 (04.12) T11 : « das Cockpit für alle », en lecture (clé netz:cockpit_alle_1204 AUS : jamais monté)
 import { profilTeileAn } from "../profilEmpfang.js";   // M3-P2 (07.12) lot 2 : clé netz:profil_teile_1206 (AUS : rien ne change)
 import { profilEmpfangAn, rollenVon } from "../profilEmpfang.js"; import { DROLE_LABEL } from "../../../lib/roles.js";   // PROFIL lot 1 (06.12) : clé netz:profil_empfang_1206 (AUS : rien ne change ; roles.js lu, jamais modifié)
+import { ablaufSichtAn, sitzungsIch, woText } from "../ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M40-T1G (04.12) lot T1-greffe : « Vom Netz gestartete Schritte » + « Erledigt » (clé zwilling:schritt_ende_1204 AUS : jamais monté)
 
+/** M3-AS ④ : l'écran métier d'une étape (fonction, sinon le profil qui la porte) ; inconnu → "". */
+const woVon = (z) => woText({ funktion_id: z.schritt && z.schritt.funktion_id,
+  profil: (z.teil && z.teil.profil) || (z.aufgabe && z.aufgabe.besitzerRolle) || (z.schritt && z.schritt.profil) });
 const datumDe = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(String(iso || "")) ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "");
 
 function ichVon(ich) {
@@ -29,12 +33,14 @@ function ichVon(ich) {
   let kontoId, a;
   try { kontoId = kontoAktuell() || ""; } catch { kontoId = ""; }
   try { a = verlaufAkteur(); } catch { a = null; }
+  if (ablaufSichtAn()) return sitzungsIch(kontoId, a);   // M3-AS ① : tous les profils du compte (drole + droles)
   return { kontoId, name: (a && a.name) || "", drole: (a && a.drole) || "" };
 }
 
-/** @param {{ heute?: string, gesten?: object, ich?: { kontoId, name, drole }, start?: Array }} props
- *   `start` : les étapes d'ouverture (bancs, rendu serveur) ; sinon lues par `gesten.meine`. */
-export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN, ich: ichProp = null, start = null } = {}) {
+/** @param {{ heute?: string, gesten?: object, ich?: { kontoId, name, drole }, start?: Array, nurSchritte?: boolean }} props
+ *   `start` : les étapes d'ouverture (bancs, rendu serveur) ; sinon lues par `gesten.meine`.
+ *   `nurSchritte` (M3-AS, « Meine Aufgaben ») : la section seule, rien d'autre de monté. */
+export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN, ich: ichProp = null, start = null, nurSchritte = false } = {}) {
   const heute = heuteProp || heuteIso();
   const [ich] = useState(() => ichVon(ichProp));
   const [qv] = useState(() => qvLesenHier(ich.drole));   // M10 (03.12) : clé zwilling:qv2_entlastung_1203 ET profil Büro hors Leitung (le serveur filtre)
@@ -42,6 +48,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const [netzEnde] = useState(() => zwillingSchrittEndeAn());
   const [profilAn] = useState(() => profilEmpfangAn());   // PROFIL lot 1 : AUS → l'appel et le rendu d'hier
   const [teileAn] = useState(() => profilTeileAn());   // M3-P2 lot 2 : AUS → le rendu d'avant
+  const [sichtAn] = useState(() => ablaufSichtAn());   // M3-AS : AUS → le rendu d'avant
   const [imProfil, setImProfil] = useState([]);   // M40-T1G (04.12) lot T1-greffe : clés tagesbericht:netz ET zwilling:schritt_ende_1204
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : null));
   const [meineGelesen, setMeineGelesen] = useState(() => Array.isArray(start));   // T11 : « Wartet auf dich » n'affiche un nombre que si mes étapes ont vraiment été lues
@@ -87,6 +94,8 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
             {teileAn && z.teil ? <span className="tb-ablauf-stand" data-teil={z.teil.k}>{tt("Teil")} {z.teil.k} {tt("von")} {z.teil.anzahl}: {z.teil.titel}{z.wartetAufTeile ? ` · ${tt("weitere Teile noch offen")}: ${z.wartetAufTeile.length}` : ""}</span> : null}{/* M3-P2 lot 2 : la partie (clé AUS : jamais) */}
             {profilAn && z.aufgabe.besitzerRolle && !z.aufgabe.besitzerId ? <span className="tb-ablauf-stand" data-profil={z.aufgabe.besitzerRolle}>{tt("Für das Profil")}: {DROLE_LABEL[z.aufgabe.besitzerRolle] || z.aufgabe.besitzerRolle}{(teileAn && z.teil ? z.teil.profil : z.schritt.profil) && (teileAn && z.teil ? z.teil.profil : z.schritt.profil) !== z.aufgabe.besitzerRolle ? ` · ${tt("Profil ohne aktive Mitglieder")}` : ""}</span> : null}
             {z.aufgabe.deadline ? <span className="tb-ablauf-stand">{tt("Frist")}: {datumDe(z.aufgabe.deadline)}</span> : null}
+            {sichtAn && z.anlass ? <span className="tb-ablauf-stand" data-sicht="anlass">{tt("Anlass")}: {z.anlass}</span> : null}{/* M3-AS ③ : de quoi il s'agit (clé AUS : jamais) */}
+            {sichtAn && woVon(z) ? <span className="tb-ablauf-stand" data-sicht="wo">{tt("Wo?")} {woVon(z)}</span> : null}{/* M3-AS ④ : un TEXTE, jamais un lien (P5) */}
             <div className="tb-ablauf-aktion">
               <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>
                 {tt(ERLEDIGT_LABEL)}
@@ -116,6 +125,7 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
       ) : null}
     </section>
   );
+  if (nurSchritte) return meine;   // M3-AS ② : « Meine Aufgaben » (profil secondaire) — la section seule
   // M10 (03.12) zwilling-qv2-entlastung : clé AUS → `meine` (null ou la section d'hier, à l'octet) ; AN → « Mein Teil des Netzes »
   // à une place FIXE (2e enfant) : il ne se remonte pas quand les étapes arrivent (une seule lecture)
   // M10-A10 (04.12) T11 : clé netz:cockpit_alle_1204 AN → le cockpit en lecture (il contient « Mein Teil des Netzes »), à la même
