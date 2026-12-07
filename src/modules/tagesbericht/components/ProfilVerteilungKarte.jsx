@@ -58,6 +58,7 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
   const hinweise = gelesen && Array.isArray(lesung.hinweise) ? lesung.hinweise : [];
   const versionen = gelesen && Array.isArray(lesung.versionen) ? lesung.versionen : [];
   const anwendbar = Number(z.anwendbar) || 0;
+  const namen = new Map(gruppen.map((g) => [g.id, g.name]));
   const umschalten = (id, o) => setAuf((x) => { const n = new Set(x); if (o) n.add(id); else n.delete(id); return n; });
   const zeile = (e, key) => (
     <li key={key} style={S.zeile} data-profil-verteilung-zeile={e.id} data-zustand={e.zustand || ""} data-grund={e.grund || ""}>
@@ -99,7 +100,7 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
                 <summary style={S.summary}>
                   <span style={{ ...S.chevron, transform: istAuf ? "rotate(90deg)" : "none" }}><Chevron size={18} /></span>
                   <h4 style={S.h4}>{g.name}</h4>
-                  <span className="pa2-chip" style={S.zahlChip}>{n} / {g.elemente.length}</span>
+                  <span className="pa2-chip" style={{ ...S.zahlChip, whiteSpace: "nowrap", flex: "0 0 auto" }}>{n} / {g.elemente.length}</span>
                 </summary>
                 <ul style={S.liste}>{g.elemente.map((e) => zeile(e, e.id))}</ul>
               </details>
@@ -110,12 +111,12 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
               <summary style={S.summary}>
                 <span style={{ ...S.chevron, transform: auf.has("::nicht") ? "rotate(90deg)" : "none" }}><Chevron size={18} /></span>
                 <h4 style={S.h4}>{tt(T.nicht_anwendbar)}</h4>
-                <span className="pa2-chip" style={S.zahlChip}>{fest.length + lebend.length}</span>
+                <span className="pa2-chip" style={{ ...S.zahlChip, whiteSpace: "nowrap", flex: "0 0 auto" }}>{fest.length + lebend.length}</span>
               </summary>
               <ul style={S.liste}>
-                {fest.map((e) => zeile({ ...e, titel: `${e.titel} (${e.vorschlag})`, ablauf_name: undefined, zustand: "nicht_anwendbar", vorher: null,
+                {fest.map((e) => zeile({ ...e, nr: null, titel: `${namen.get(e.ablauf_id) || e.ablauf_id} · ${e.nr}. ${e.titel} (${e.vorschlag})`, zustand: "nicht_anwendbar", vorher: null,
                   nachher: e.teile ? { teile: e.teile } : { profil: e.profil } }, `fest:${e.id}`))}
-                {lebend.map((e) => zeile(e, `lebend:${e.id}`))}
+                {lebend.map((e) => zeile({ ...e, nr: null, titel: `${e.ablauf_name || e.ablauf_id} · ${e.nr}. ${e.titel}` }, `lebend:${e.id}`))}
               </ul>
             </details>
           ) : null}
