@@ -476,3 +476,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 
 ## 20261207T080241Z — M3 : clé netz:profil_empfang_1206 allumée (ordre de la propriétaire « La clef doit etre allumé »)
 - L ordre prime sur « allumer seulement après (a) et (b) ». Risque mesuré : AN, rien ne change tant qu aucun profil n est saisi à l écran sur une étape ; la garde Lohn (liste fermée) reste active. (a) garde positionnelle et (b) repli profil vide : corrigés dans le lot 2 (M3-P2 locale, m3/profil-lot2-1207). Inverse : retirer les profils à l écran, puis clé AUS.
+
+## 20261207T095333Z — M3 : lot 2 profil posé et allumé
+- Ordre de la propriétaire « Tu la pose et l allume », « fais le vite ». Clé allumée dès le déploiement prod et la carte vérifiée (sans attendre +5, qui est resté propre).
+- Constats RX-P2 à suivre (non bloquants) : (1) étape Lohn déplacée ET renommée échappe à la garde ; like avec _ joker (plus strict seulement) ; (2) netz_profil_empfang rend l uuid du porteur Leitung à un compte Büro (à écrire dans la fiche) ; (3) mention « Profil ohne aktive Mitglieder » plus affichée ; (4) l inverse ne voit pas les chaînes en cours (state:ketten, tâches :teil_k) — terminer les chaînes à parties avant d éteindre ; (5) deux dernières parties simultanées : relais rattrapé par le moteur ; (6) parties erledigt+storniert mélangées : étape reste offen ; (7) ETAT-CIBLE lot 1 marque encore AUS.

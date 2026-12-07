@@ -1722,3 +1722,10 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 ## Hotfix Postfach — sélecteur « Baustelle » au téléphone (HF-PW 08ca96387d) — 07.12 (M3)
 - Ordre de la propriétaire « Hotfix urgent » (capture). Cause : postfachTelefon.js figeait .jw.inp à 44 px (hauteur et interligne) alors que basis.js fait passer la valeur à la ligne au téléphone. Correctif limité à postfachTelefon.js ; banc navigateur 4/6 rouge sur bdf5f78bde → 10/10 vert ; 85 fichiers UTC/Berlin 1199/1200 (TÉMOIN postfach-breite rouge aussi sur la base nue). Captures relues par M3.
 - Front staging 09:35:27–09:35:54Z (après limite Cloudflare 971), cmp 988ef557… IDENTIQUE, smoke 0/0 ; prod 09:39:41–09:40:24Z, carte 1430 / 9a1cabc0e0fb INCHANGÉE, cmp f967c8e8… IDENTIQUE (9686091ea6→ et bdf5f78bde→08ca96387d), +5 notifications [], err24 0.
+
+## Lot 2 profil (parties parallèles, M3-P2 d8679bfcaa) + netz:profil_teile_1206 — 07.12 (M3)
+- M3-P2 : 157 fichiers UTC/Berlin 2348 tests, seul rouge netz-echt-alles ⑦ (préexistant sur bdf5f78bde nue). RX-P2 GO d8679bfcaa (constats à suivre seulement). Prod read only avant pose : 0 étape à profil sur 251.
+- Migration 20261207070500 : staging 09:23:56Z, cmp 988ef557… IDENTIQUE ; prod 09:32:08Z, cmp AVANT et APRÈS f967c8e8… IDENTIQUE.
+- Branche de pose m3/profil2-pose-1207 @4de960805e = d8679bfcaa + hotfix 08ca96387d ; bancs ciblés 8 fichiers 165/165 UTC et Berlin.
+- Front staging 09:42:44–09:43:21Z, cmp IDENTIQUE, smoke 0/0 ; prod 09:47:35–09:48:15Z, carte 1430 / 9a1cabc0e0fb INCHANGÉE, cmp f967c8e8… IDENTIQUE, +5 notifications [], err24 3 × « Hook ran successfully » (info).
+- Clé netz:profil_teile_1206 AN staging 09:48:17Z / prod 09:48:18Z (ordre de la propriétaire « Tu la pose et l'allume ») ; cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE ; smoke 0/0. Carte après : 1431 / ad6634162b5c.

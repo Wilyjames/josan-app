@@ -35,75 +35,34 @@ Ce fichier est sur le bus : branche **coord/bus-1111** du dépôt GitHub **Wilyj
    - Le contrôle de la M3 précédente doit être coupé (id au § 1). S'il n'est pas dans ton compte, note-le : la propriétaire le coupe dans l'app. Jamais deux poseuses.
 7. **Ce fichier.** Mets-le à jour à CHAQUE changement d'état (§ 1 et § 2), commit signé M3, push vérifié.
 
-## 1. ÉTAT AU 07.12.2026 09:45Z (M3, session de ce compte)
+## 1. ÉTAT AU 07.12.2026 09:53Z
 
 **Prod**
-- Front **bdf5f78bde** (branche m3/profil-pose-1207 : lot 1 profil, posé 07:54Z), par-dessus ea13d86761 (Team & Rollen, 06:25Z).
-- Dernière migration **20261206120500** (lot 1 profil, prod 07:47:18Z). Jumeau v5, testmodus false.
-- Clé **netz:profil_empfang_1206 AN** depuis 07:59:12Z, sur ordre de la propriétaire (« La clef doit être allumée »).
-- Carte des clés prod : **1430 clés, md5 9a1cabc0e0fb** (08:23Z, après l'allumage).
-- Verrou : **LIBRE** (commit bus 7658fbede2).
-- Comparaison de la paie attendue, IDENTIQUE : prod md5 **f967c8e801d148708ddd17603f71d7be** (40 lignes), staging **988ef55748b3807d45e0c23e0e834bbb** (14 lignes). Référence REF = 9686091ea6.
+- Front **4de960805e** (branche m3/profil2-pose-1207 = lot 2 profil d8679bfcaa + hotfix Postfach 08ca96387d), posé 09:48Z, par-dessus 08ca96387d (hotfix, 09:40Z) et bdf5f78bde (lot 1 profil, 07:54Z).
+- Dernière migration **20261207070500** (lot 2, prod 09:32:08Z). Jumeau v5, testmodus false.
+- Clés AN : **netz:profil_empfang_1206** (07:59Z) et **netz:profil_teile_1206** (09:48Z), sur ordre de la propriétaire.
+- Carte des clés prod : **1431 clés, md5 ad6634162b5c** (09:53Z).
+- Verrou : **LIBRE**.
+- Comparaison de la paie attendue, IDENTIQUE : prod md5 **f967c8e801d148708ddd17603f71d7be** (40 lignes), staging **988ef55748b3807d45e0c23e0e834bbb** (14 lignes). REF = 9686091ea6.
+- Aucun lot en cours de pose. Lots profil 1 et 2 : FINIS. Hotfix Postfach : FINI.
 
-**Lot 2 profil (parties parallèles) — EN COURS. Le oui de la propriétaire est donné : « Tu la pose et l'allume ».**
-- Branche **m3/profil-lot2-1207**, poussée, tête **d8679bfcaa** à 09:07Z (base bdf5f78bde = la prod exacte). Elle peut avancer : relis toujours `git ls-remote`.
-- Migration **supabase/migrations/20261207070500_netz_profil_teile.sql**, inverse supabase/rollback/20261207070500_netz_profil_teile_inverse.sql.
-- Générateur scripts/profil-lot2-gen.mjs. Clé **netz:profil_teile_1206** (absente = AUS). Fiche docs/schalter/netz-profil-teile-1206.md.
-- Le lot corrige aussi les deux constats du lot 1 :
-  - (a) la garde Lohn teste l'identité de l'étape, plus sa position ;
-  - (b) repli « profil sans membre actif » : la tâche ET la cloche vont au porteur de la fonction Leitung, et à chefin seulement s'il n'y a aucun porteur (décision M3).
-- **P2 PRÊT d8679bfcaa** (rapport M3-P2 09:1xZ) : 157 fichiers UTC et Berlin 2348 tests, seul rouge netz-echt-alles ⑦ (préexistant, prouvé sur bdf5f78bde nue) ; md5 AUS serveur 145f706d…, client 31c624a4… (= base), lot 1 4ba71450… ; niveaux stufe 834a5858…, schutz bab83e0c… inchangés ; (a) identité = Ablauf + md5(funktion_id|titel) ; (b) netz_profil_empfang rend l'id du porteur Leitung. Limites : le moteur sonne toutes les parties, même faites ; le jumeau compte une étape à parties comme UNE étape ; Steuerung/Verteilung reconstruisent probablement sans parties. Éteindre : retirer les parties à l'écran → clé AUS → inverse (refuse 55000 sinon). En attente : verdict RX-P2 (relu sur 17eee09985 + delta jusqu'à d8679bfcaa).
-- Pose du lot 2 APRÈS le hotfix : branche m3/profil2-pose-1207 = d8679bfcaa + hotfix (fusion sans conflit attendue, fichiers disjoints), bancs ciblés refaits sur la fusion, base de dg-m8 = la prod du moment (tête du hotfix).
-- Commits faits : 540395b259 (code), ae3fd68e89 (banc serveur), b4da82d988 (banc client), 35772f796b (fiche + listes), 17eee09985 (plpgsql, listes).
-- En cours dans la session M3 (agents LOCAUX, qui meurent avec elle) :
-  - **M3-P2** (développeuse Opus, worktree /home/user/wt-p2) : bancs voisins TZ=UTC, puis Europe/Berlin.
-  - **RX-P2** (relectrice indépendante Opus, worktree /home/user/wt-rx2 sur 17eee09985) : verdict GO ou NON attendu.
-- Si tu reprends sans leurs rapports :
-  - lis inbox/M3/*-P2-* et le journal de la branche ;
-  - relance une développeuse locale Opus pour finir les bancs (UTC puis Berlin ; rouge → rejoué seul → comparé à bdf5f78bde nue ; bancs des autres lots : ajouts de liste seulement) ;
-  - puis une relectrice locale Opus neuve sur la tête finale.
-
-**POSE EN COURS (verrou PRIS par M3 09:23Z : hotfix + lot 2)**
-- Fait : RX-P2 **GO** d8679bfcaa ; prod read only 0 étape à profil (sur 251) ; HF OK **08ca96387d** (banc 1 ligne ≥ 44 px ajouté) ; migration lot 2 **20261207070500 staging 09:23:56Z** (cmp 988ef557… IDENTIQUE) et **prod 09:32:08Z** (cmp AVANT et APRÈS f967c8e8… IDENTIQUE) → dernière migration prod = 20261207070500.
-- Branche de pose du lot 2 **m3/profil2-pose-1207 @4de960805e** = d8679bfcaa + hotfix 08ca96387d (fusion sans conflit, poussée) ; bancs ciblés 8 fichiers 165/165 UTC et Berlin.
-- **HOTFIX EN PROD** : front 08ca96387d staging 09:35Z, prod 09:39:41–09:40:24Z ; carte 1430 / 9a1cabc0e0fb INCHANGÉE ; cmp IDENTIQUE ; +5 propre, err24 0 ; smoke 0/0. Prod = 08ca96387d.
-- Lot 2 : front staging 4de960805e 09:42:44–09:43:21Z, cmp IDENTIQUE, smoke 0/0. **En cours : front prod 4de960805e** (journal /home/user/pose/dg-production-p2-1207.txt ; s'il s'est arrêté avant « DEPLOY », relance la même commande).
-- Reste, dans l'ordre : smoke staging hotfix → carte prod → front hotfix prod (`dg-m8.sh production hf-1207 m3/hotfix-postfach-wahl-1207 08ca96387d bdf5f78bde <carte>`) → front lot 2 staging (`dg-m8.sh staging p2-1207 m3/profil2-pose-1207 4de960805e 08ca96387d`) → smoke → carte → front lot 2 prod (même chose en production avec la carte) → `cle-an.sh 4de960805e netz:profil_teile_1206` → smoke + err24 → clôture (journal, EN-PROD, STATUT-LIVE, DECISIONS, verrou LIBRE, ce fichier).
-
-**HOTFIX URGENT (propriétaire, 07.12 ~08:55Z, capture téléphone) — PRIORITAIRE, avant le lot 2**
-- Défaut : Disposition › Baustellen-Postfach, sélecteur « 🗂 Baustelle » (JosanWahl dans BaustellenPostfach.jsx l.~1228) : au téléphone, la valeur longue sort de sa case (1re ligne sur l'étiquette, fin sous le cadre). Piste : src/styles/refonte/basis.js l.~100 (valeur qui passe à la ligne au téléphone) + hauteur/interligne fixe de la case dans cette barre.
-- **HF PRÊT 5d670fb1a2** (poussé) : cause = src/modules/dateien/postfachTelefon.js l.62-69 fige .jw.inp à height/line-height 44 px (≤ 480 px) contre basis.js (valeur à la ligne) ; correctif dans postfachTelefon.js seul (.jw.inp min-height 44, interligne normal) ; banc postfach-wahl-telefon-browser 4/6 rouge sur bdf5f78bde → 6/6 vert ; 85 fichiers UTC et Berlin 1199/1200 (seul rouge postfach-breite TÉMOIN, rouge aussi sur bdf5f78bde nue) ; captures relues par M3 : OK. Dernier point en cours : hauteur ≥ 44 px d'un sélecteur à UNE ligne au téléphone (mesure demandée à HF-PW). Puis pose front.
-- Correctrice LOCALE Opus HF-PW, worktree /home/user/wt-hf, branche **m3/hotfix-postfach-wahl-1207** depuis bdf5f78bde : banc navigateur rouge → vert (390/412 px, clair/sombre, 1280 inchangé), correction limitée à l'écran, UTC + Berlin, captures dans le scratchpad. Si elle n'a pas rendu : relance-la avec le même brief.
-- Pose : relecture locale indépendante rapide → front seul (sans migration) staging puis prod avec dg-m8 (base bdf5f78bde), smoke. Ensuite le lot 2 doit contenir ce hotfix : fusionne la tête du hotfix dans m3/profil-lot2-1207 (ou une branche de pose m3/profil2-pose-1207 = lot 2 + hotfix), bancs du lot 2 refaits sur la fusion, base de dg-m8 = la prod du moment.
+**À suivre (non bloquant) — constats RX-P2 du lot 2** (détail : DECISIONS-M40, dernière section) :
+- étape Lohn déplacée ET renommée échappe à la garde ;
+- uuid du porteur Leitung rendu à un compte Büro (à écrire dans la fiche) ;
+- mention « Profil ohne aktive Mitglieder » plus affichée ;
+- l'inverse ne voit pas les chaînes en cours : avant d'éteindre, terminer les chaînes à parties ;
+- deux dernières parties simultanées ;
+- parties erledigt+storniert mélangées ;
+- ETAT-CIBLE du lot 1 marque encore AUS.
 
 **Contrôles actifs**
 - « Contrôle M3 3 h », **trig_0181XLrT6hKFtLKD7vv4XBxQ**, cron `7 */3 * * *`, dans la session session_016ocQJZ2aQQLDAnb5h5vWs1. À couper à la reprise ; sinon la propriétaire le coupe dans l'app.
 - L'ancien contrôle trig_01ULZPefHYKZayBeCwHTFd9p est introuvable de ce compte ; d'après son compte, il est suspendu.
 
-## 2. RESTE À FAIRE (dans l'ordre) — d'abord le HOTFIX (§ 1), puis poser ET allumer le lot 2
+## 2. RESTE À FAIRE
 
-1. **GO.** Il faut les bancs UTC et Berlin verts (rouges préexistants prouvés sur bdf5f78bde nue) et le GO de la relectrice sur la tête finale <SHA>. Un NON se corrige, puis le delta est relu.
-2. **Verrou.** Dans VERROU-POSE.md, écris « PRIS — M3, <date -u> : lot 2 profil <SHA> », pousse et vérifie.
-3. **Migration staging**, à une minute %15 ∈ [2..9], avec la garde dans la même commande :
-   ```
-   m=$((10#$(date -u +%M) % 15)); date -u +%TZ; [ $m -ge 2 ] && [ $m -le 9 ] && { echo 20261207070500_netz_profil_teile.sql > /home/user/pose/p2-mig.txt; cd <wt de SHA> && WT=<wt de SHA> bash /home/user/m3outils/pose-sure.sh staging /home/user/pose/p2-mig.txt; }
-   ```
-   Le worktree se crée avec `git worktree add --detach /home/user/wt-p2pose <SHA>` puis `ln -s /home/user/wt-cmp/node_modules`.
-   Ensuite, dans wt-cmp : `node scripts/daten/cmp-paie-nov.mjs bdf5f78bde <SHA> --monde staging --monat 2026-11` → IDENTIQUE 988ef557….
-4. **Migration prod** au créneau suivant, même commande avec `production`. Comparaison de la paie AVANT et APRÈS → IDENTIQUE f967c8e8….
-5. **Front staging :**
-   `cd /home/user && export npm_config_yes=true POSE_DIR=/home/user/pose CMP_WT=/home/user/wt-cmp REF=9686091ea6 && bash /home/user/bus/travail/M8/outils-pose/dg-m8.sh staging p2-1207 m3/profil-lot2-1207 <SHA> bdf5f78bde`
-   Puis `cd /home/user/m3outils && node smoke.cjs` → 0 pageerror, 0 overflow (iPhone 12, Pixel 5).
-6. **Front prod**, en fond (~10 min) :
-   - carte d'abord : `cd /home/user/bus && REPO=/home/user/wt-cmp node outils/m4/carte-md5.mjs production /home/user/pose/carte-avant-p2-1207.json` ;
-   - puis `bash /home/user/bus/travail/M8/outils-pose/dg-m8.sh production p2-1207 m3/profil-lot2-1207 <SHA> bdf5f78bde /home/user/pose/carte-avant-p2-1207.json`.
-   - Attendu : carte INCHANGÉE, comparaison IDENTIQUE, +5 propre, err24 0.
-7. **Allumer** (ordre de la propriétaire) : `bash /home/user/m3outils/cle-an.sh <SHA> netz:profil_teile_1206` (en fond). Attendu : staging puis prod « an », paie IDENTIQUE dans les deux. Puis smoke et `REPO=/home/user/wt-cmp node /home/user/bus/outils/m4/err24.mjs production 0.1`.
-8. **Clôture.**
-   - Une section dans CMP-PAIE-1122.md, une ligne dans travail/M40/EN-PROD.md, une ligne dans STATUT-LIVE, une décision dans DECISIONS-M40.
-   - Verrou LIBRE, push vérifié.
-   - Mets à jour CE fichier : la prod devient <SHA>, la nouvelle carte, le lot 2 posé.
-   - Retire les worktrees finis (propres et poussés).
+Aucune pose en cours. Prochaines choses possibles : les constats à suivre du § 1 (lot correctif local Opus → relecture → bancs → pose), puis les tickets ci-dessous.
+
 9. **Après les lots** : la propriétaire saisit le tableau v2 À L'ÉCRAN (rien en dur) :
    - Urlaub, étapes 1 et 3 : VW + TL ;
    - Rechnung schreiben (Baustellenende 3, Storno 4, Vom Einsatz 4) : LN + PM ;
