@@ -473,3 +473,6 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - Constat (b), décision M3 : repli « profil sans membre actif » = tâche ET cloche au porteur de la fonction Leitung (comme le palier 3 du moteur), chefin seulement sans porteur.
 - Lancé en parallèle de la pose du lot 1 (clé netz:profil_empfang_1206 AUS), qui continue.
 - 07:42Z contre-ordre de la propriétaire « fais tout ici » : fenêtre cloud M3-P2 arrêtée et archivée (rien poussé) ; lot 2 confié à une développeuse LOCALE Opus dans la session M3, worktree /home/user/wt-p2, branche m3/profil-lot2-1207 (même brief, (a) et (b) inclus).
+
+## 20261207T080241Z — M3 : clé netz:profil_empfang_1206 allumée (ordre de la propriétaire « La clef doit etre allumé »)
+- L ordre prime sur « allumer seulement après (a) et (b) ». Risque mesuré : AN, rien ne change tant qu aucun profil n est saisi à l écran sur une étape ; la garde Lohn (liste fermée) reste active. (a) garde positionnelle et (b) repli profil vide : corrigés dans le lot 2 (M3-P2 locale, m3/profil-lot2-1207). Inverse : retirer les profils à l écran, puis clé AUS.

@@ -40,3 +40,4 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 07:36Z lot 1 profil : 3 rouges rejoués seuls — R2 vert seul (vitesse sous charge), ③ vert, ⑦ rouge identique sur prod nue (préexistant). VERROU PRIS.
 - 07:40Z lot 1 : migration staging 07:36:46Z, cmp staging IDENTIQUE 988ef557… ; cmp prod AVANT IDENTIQUE f967c8e8… ; migration prod au créneau 07:47Z (en fond). Lot 2 : fenêtre M3-P2 lancée (m3/profil-lot2-1207, constats (a)(b) inclus).
 - 07:42Z contre-ordre de la propriétaire « fais tout ici » : fenêtre cloud M3-P2 arrêtée et archivée (rien poussé) ; lot 2 confié à une développeuse LOCALE Opus dans la session M3, worktree /home/user/wt-p2, branche m3/profil-lot2-1207 (même brief, (a) et (b) inclus).
+- 08:02Z LOT 1 PROFIL EN PROD : migration 07:47Z, front bdf5f78bde 07:54Z, clé netz:profil_empfang_1206 AN 07:59Z ; cmp IDENTIQUE partout, carte inchangée, smoke 0/0, err24 0. Verrou LIBRE. Lot 2 : M3-P2 locale en cours.
