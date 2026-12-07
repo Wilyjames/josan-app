@@ -191,3 +191,4 @@ zwilling:schritt_steuerung_1204 : **à allumer juste après la pose de l'int6** 
 ## 03:59Z (07.12) — contrôle M3 (actif)
 - Prod 8de12a0ec2, verrou LIBRE, jumeau v5 testmodus false (03:59Z read only). B et C en cours (W-B, W-C locales). PROFIL lot 1 : suite UTC 3/6. Relève : observe.
 - 04:49Z (07.12) — REPRISE : signal « Reprend » de la propriétaire ; M3 = ex-relève (nouveau compte). L ancien M3 est prié de couper son contrôle et de basculer (inbox/M3/20261207T044909Z-RELEVE-REPRISE.md). Ceci remplace mes lignes de 03:53Z.
+- 07:30Z (07.12) — REPRISE M3 dans ce compte (prompt 0730) : verrou LIBRE, prod ea13d86761, mig 20261206110300, jumeau v5 testmodus false. Je pose le lot 1 profil (bdf5f78bde, clé AUS). L'autre compte ne pose plus et coupe son contrôle (inbox/M3/20261207T073021Z-REPRISE-M3.md).
