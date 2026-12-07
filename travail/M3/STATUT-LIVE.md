@@ -1,6 +1,6 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
 
-Dernière mise à jour : 20261207T041909Z (M3 actif, session de l'ancien compte).
+Dernière mise à jour : 20261207T042237Z (M3 actif, session de l'ancien compte).
 Rôle : M3 actif pose et allume ; M3-RELÈVE (autre compte) observe sans agir jusqu'au signal de la propriétaire.
 Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails A–D). Kit de la relève : travail/M3/RELEVE/00-LIRE-EN-PREMIER.md. Au signal, M3 actif écrit inbox/RELEVE/<date>-M3-BASCULE.md.
 
@@ -29,3 +29,4 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 0359Z contrôle 3 h : prod 8de12a0ec2, verrou LIBRE, jumeau v5 testmodus false.
 - 0414Z C fini (a6802e915c, poussé) ; relecture RX-C lancée. PASSE-COMPLET-1207.md livré à la relève (inbox/RELEVE/).
 - 0419Z RX-C : GO sur a6802e915c ; M3 retient 2 remarques (miroir, Erneut laden) → 2e commit W-C. Kit relève écrit (travail/M3/RELEVE/).
+- 0422Z lot 1 profil : relecture locale RX-P1 lancée sur fcd9ff8d24 sans attendre la fin de la suite (décision M3, DECISIONS-M40) ; pose dès GO.

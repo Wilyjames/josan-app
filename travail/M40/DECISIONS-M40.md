@@ -451,3 +451,7 @@ La prod 20261205100000 (train19) redéfinit material_bestand_ticken, créée par
 - M3 ACTIF = la session de l'ancien compte (session_01XpNVG3S11oJHMXCCZp8mCX), seule poseuse. Son contrôle 3 h est RÉACTIVÉ.
 - L'autre compte = **M3-RELÈVE** : il s'apprête (bus, outils, wt-cmp) et OBSERVE. Il ne pose rien, n'allume rien, ne crée ni ne modifie de branche ni de code, ne répond pas à PROFIL-DEV, ne lance aucun agent. Il ne prend la passation qu'au signal de la propriétaire.
 - Statut à jour pour la relève : travail/M3/STATUT-LIVE.md, tenu par M3 après chaque étape.
+
+## 20261207T042237Z — M3 : lot 1 profil, relecture lancée sans attendre la fin de la suite complète
+- Question de la propriétaire : « le lot 1 ne va pas en production ? ». La suite complète de PROFIL (12 tranches de ~40 min) laisse ~6 h. Code final fcd9ff8d24 ; les 20 fichiers qui touchent les 5 fonctions sont verts.
+- Décision : relecture locale indépendante (RX-P1) MAINTENANT, avec ses propres bancs ciblés UTC/Berlin ; pose dès GO : migration 20261206120500 staging puis prod (clé AUS = md5 identique annoncé), cmp, puis clé netz:profil_empfang_1206 (oui déjà donné). La suite complète continue en parallèle ; un rouge causé par le lot → clé laissée/remise AUS (inverse disponible).
