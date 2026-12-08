@@ -164,7 +164,7 @@ async function geklingelt(db, palier, nr, vorher = null) {
 
 let W; let B; let HW; let HB; let aus; let base;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql"] }), weltAufbauen({ ohne: [P2_MIGRATION, "20261207210500_netz_schritt_profil.sql", "20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql"] })]);   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste ; W aussi : la liste fermée du lot 2 est comptée ici (9 / 11), la v3 l'élargit (banc netz-profil-verteilung-v3-1208)
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261208023000_netz_dossier_profil_aktuell.sql", "20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql"] }), weltAufbauen({ ohne: ["20261208023000_netz_dossier_profil_aktuell.sql", P2_MIGRATION, "20261207210500_netz_schritt_profil.sql", "20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql"] })]);   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste ; W aussi : la liste fermée du lot 2 est comptée ici (9 / 11), la v3 l'élargit (banc netz-profil-verteilung-v3-1208)   // lot DP (08.12) : + 20261208023000 (repose deux corps du lot 2 et netz_motor_dossiers, exige les lots 1 et 2) — ajout de liste
   await seed(W); await seed(B);
   HW = helfer(W); HB = helfer(B);
 }, 240_000);

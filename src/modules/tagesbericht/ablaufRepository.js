@@ -37,6 +37,8 @@ import {
   schrittTeile, teilAufgabeId, teilNrVonAufgabe, teileOffen,   // M3-P2 lot 2 (clé netz:profil_teile_1206 ; AUS : jamais atteints)
 } from "./ablauf.js";
 import { empfaengerLesen, profilEmpfangLesen } from "./ablaufKette.js";
+import { ketteAktuell, dossierModellLesen } from "./ablaufKette.js";   // lot DP (08.12) : clé netz:dossier_profil_aktuell_1208 (AUS : jamais atteints)
+import { dossierProfilAn, ketteMitModell } from "./dossierProfil.js";   // lot DP
 import { profilEmpfangAn, rollenVon } from "./profilEmpfang.js";
 import { ablaufSichtAn, anlassText, meldeRolle } from "./ablaufSicht.js";   // M3-AS (07.12) : clé tagesbericht:ablauf_sicht_1207 (AUS : rien ne change)
 import { berlinTagPlus } from "../../lib/dates.js";
@@ -93,6 +95,10 @@ export const ablaufRepository = Object.freeze({
   profilEmpfang({ profil } = {}) {
     return aufruf(EMPFAENGER_NICHT, (supabase) => supabase.rpc("netz_profil_empfang", { p_profil: profil || null }));
   },
+  /** lot DP : ce que le modèle à jour ajoute aux étapes figées (un dossier, ou tous : null). Clé AUS : 55000 au serveur (jamais appelé). */
+  dossierProfil({ ketteId = null } = {}) {
+    return aufruf(GELESEN_NICHT, (supabase) => supabase.rpc("netz_dossier_profil_lesen", { p_kette_id: ketteId || null }));
+  },
   qeAnlegen() {
     return aufruf(QE_NICHT, (supabase) => supabase.rpc("netz_qe_saisie_1202", {}));
   },
@@ -147,7 +153,7 @@ export const ablaufGesten = Object.freeze({
       const alle = await todosLesen(todos);
       const aufgabe = alle.find((t) => t && t.id === txt(aufgabeId)) || null;
       if (!aufgabe || aufgabe.refTabelle !== "ketten") return ablaufRefus("nicht_dein_schritt");
-      const kette = await ketten.holen(aufgabe.refId);
+      const kette = await ketteAktuell(await ketten.holen(aufgabe.refId));   // lot DP : étape figée sans profil ni parties → ceux du modèle à jour (clé AUS : le dossier tel quel ; hier : await ketten.holen(…))
       const p = weitergabePruefen({ kette, aufgabe, kontoId: ich.kontoId, rollen: rollenVon(ich) });   // PROFIL lot 1 : `rollen` (lu seulement clé AN)
       if (p.refus) return p;
       // M3-P2 lot 2 : une partie faite alors que d'autres parties de l'étape restent ouvertes → pas de relais (clé AUS : [])
@@ -215,7 +221,7 @@ export const ablaufGesten = Object.freeze({
   async nachziehen({ ketteId } = {}) {
     try {
       const { ketten, todos } = await tore();
-      const kette = await ketten.holen(ketteId);
+      const kette = await ketteAktuell(await ketten.holen(ketteId));   // lot DP (clé AUS : le dossier tel quel ; hier : await ketten.holen(ketteId))
       if (!kette) return ablaufRefus("kette_unbekannt");
       if (kette.abgebrochen) return ablaufRefus("kette_abgebrochen");
       const lage = folgeLage(kette, await todosLesen(todos));
@@ -252,7 +258,9 @@ export const ablaufGesten = Object.freeze({
       const { ketten, todos } = await tore();
       const [alle, ts] = await Promise.all([ketten.liste(), todosLesen(todos)]);
       if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };
+      const dm = dossierProfilAn() ? await dossierModellLesen(null) : null;   // lot DP : une lecture pour tous les dossiers (clé AUS : null → ketteMitModell rend le dossier tel quel)
       return { ketten: (Array.isArray(alle) ? alle : []).filter((k) => k && k.kette === FOLGE_KETTE)
+        .map((k) => ketteMitModell(k, dm))   // lot DP (hier : —)
         .map((k) => ({ kette: k, lage: folgeLage(k, ts) })) };
     } catch (e) { return alsFehler(e); }
   },
@@ -264,8 +272,9 @@ export const ablaufGesten = Object.freeze({
       const alleTodos = await todosLesen(todos);
       const mein = meineFolgeAufgaben(alleTodos, kontoId, rollen);
       const raus = [];
+      const dm = dossierProfilAn() && mein.length ? await dossierModellLesen(null) : null;   // lot DP : une lecture pour tous mes dossiers (clé AUS : null)
       for (const aufgabe of mein) {
-        const kette = await ketten.holen(aufgabe.refId);
+        const kette = ketteMitModell(await ketten.holen(aufgabe.refId), dm);   // lot DP (clé AUS : le dossier tel quel ; hier : await ketten.holen(aufgabe.refId))
         if (!kette || kette.abgebrochen) continue;
         const nr = folgeNrVonAufgabe(aufgabe);
         const schritt = folgeSchritt(kette, nr);

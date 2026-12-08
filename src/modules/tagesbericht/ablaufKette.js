@@ -19,6 +19,7 @@ import {
   schrittMitProfil, profilEmpfaengerAus,   // PROFIL lot 1 (clé netz:profil_empfang_1206 ; AUS : jamais atteints)
   schrittTeile, teilAufgabeId, folgeSchritt,   // M3-P2 lot 2 (clé netz:profil_teile_1206 ; AUS : jamais atteints)
 } from "./ablauf.js";
+import { dossierProfilAn, ketteMitModell } from "./dossierProfil.js";   // lot DP (08.12) : clé netz:dossier_profil_aktuell_1208 (AUS : rien ne change)
 
 export { FOLGE_KETTE };
 export const ABLAUF_SCHALTER = "tagesbericht:ablauf";
@@ -74,6 +75,7 @@ export async function folgeVorgaengerLesen(kette, schritt, { todos = null } = {}
     } catch { liste = null; }
   }
   if (!Array.isArray(liste)) return null;
+  kette = await ketteAktuell(kette);   // lot DP : l'étape d'avant telle que le modèle à jour la complète (clé AUS : le même dossier)
   const tt = schrittTeile(folgeSchritt(kette, nr - 1));   // M3-P2 lot 2 : l'étape d'avant à parties est faite quand TOUTES le sont (clé AUS : null)
   if (tt) return tt.every((_, i) => aufgabeFertig(liste.find((x) => x && x.id === teilAufgabeId(kette.id, nr - 1, i + 1)) || null));
   const t = liste.find((x) => x && x.id === folgeAufgabeId(kette.id, nr - 1)) || null;
@@ -87,8 +89,13 @@ export function _bancEmpfaengerSetzen(fn) { bancEmpfaenger = typeof fn === "func
 /** La réponse du serveur : qui porte `funktion` le `datum` (tagesbericht_ablauf_empfaenger, règle de D1 côté serveur). */
 export async function empfaengerLesen(funktion, datum) {
   if (bancEmpfaenger) return bancEmpfaenger(funktion, datum);
+  return (await ablaufRepoLaden()).empfaenger({ funktion, datum });   // lot DP : le chargement partagé (hier : son propre import, le même module)
+}
+
+/** lot DP : LE chargement (unique) du dépôt des Abläufe — le même module qu'hier, un seul import dynamique pour les lectures d'ici. */
+async function ablaufRepoLaden() {
   const { ablaufRepository } = await import("./ablaufRepository.js");
-  return ablaufRepository.empfaenger({ funktion, datum });
+  return ablaufRepository;
 }
 
 let bancProfil = null;
@@ -98,8 +105,25 @@ export function _bancProfilSetzen(fn) { bancProfil = typeof fn === "function" ? 
 /** PROFIL lot 1 : la réponse du serveur (netz_profil_empfang) — un nombre de membres actifs, jamais un nom. */
 export async function profilEmpfangLesen(profil) {
   if (bancProfil) return bancProfil(profil);
-  const { ablaufRepository } = await import("./ablaufRepository.js");
-  return ablaufRepository.profilEmpfang({ profil });
+  return (await ablaufRepoLaden()).profilEmpfang({ profil });   // lot DP : le chargement partagé (hier : son propre import, le même module)
+}
+
+let bancDossier = null;
+/** lot DP : bancs — poser la lecture « ce que le modèle à jour ajoute aux dossiers » (fn(ketteId|null) → réponse serveur). */
+export function _bancDossierSetzen(fn) { bancDossier = typeof fn === "function" ? fn : null; }
+
+/** lot DP : la réponse du serveur (netz_dossier_profil_lesen) pour un dossier, ou pour tous (null). Clé AUS : jamais appelée. */
+export async function dossierModellLesen(ketteId) {
+  try {
+    if (bancDossier) return await bancDossier(ketteId == null ? null : ketteId);
+    return await (await ablaufRepoLaden()).dossierProfil({ ketteId });
+  } catch { return { fehler: "Ablauf nicht lesbar." }; }   // lecture tombée : le dossier tel quel (jamais une exception)
+}
+
+/** lot DP : le dossier lu avec le modèle à jour (clé netz:dossier_profil_aktuell_1208). Clé AUS, lecture tombée : le dossier tel quel. */
+export async function ketteAktuell(kette) {
+  if (!kette || !dossierProfilAn()) return kette;
+  return ketteMitModell(kette, await dossierModellLesen(kette.id));
 }
 
 /**
@@ -116,6 +140,7 @@ export async function folgeAusfuehren(kette, code, { person = null, drole = null
   const id = folgeAufgabeId(kette.id, nr);
   const da = todos.find((t) => t && t.id === id) || null;
   if (da) return { ok: true, ergebnis: { tor: "todoRepository.todoSpeichern", aufgabe: id, schonDa: true, von: person } };
+  kette = await ketteAktuell(kette);   // lot DP : une étape figée sans profil ni parties prend ceux du modèle à jour (clé AUS : le même dossier)
   const s = (kette.kontext.folge.schritte || []).find((x) => x && x.nr === nr);
   if (!s) return { ok: false, fehler: { code: "unbekannt" } };
   if (schrittTeile(s)) return teileAusfuehren(kette, nr, s, todos, { person, drole, tag });   // M3-P2 lot 2 : une tâche par partie (clé AUS : jamais)
