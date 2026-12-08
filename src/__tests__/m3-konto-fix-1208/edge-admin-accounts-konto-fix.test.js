@@ -2,7 +2,7 @@
 //  M3 konto-fix 1208 — admin-accounts : le compte trouve sa fiche CÔTÉ SERVEUR.
 //   B1  réinvitation à l'adresse corrigée : le compte neuf est relié (mitarbeiter_uuid),
 //       l'ancien compte jamais ouvert est retiré ; 23505 → 409 akte_hat_konto ;
-//   B3  kontoUmhaengen accepte un compte Disposition (double casquette) ;
+//   L16 A.2 kontoUmhaengen refuse toujours un compte Disposition (« Verknüpfen » non livré) ;
 //   G3  pas d'invitation sur une fiche sortie / désactivée ;
 //   G4  pas de réactivation d'un compte dont la fiche est sortie ;
 //   G6  le 409 konto_besteht nomme Umhängen / Aktivieren ;
@@ -85,15 +85,13 @@ describe("G4 · réactivation", () => {
   });
 });
 
-describe("B3 / G10 · kontoUmhaengen", () => {
-  it("un compte Disposition se relie à une fiche libre (mitarbeiter_uuid posé)", async () => {
+describe("L16 A.2 / G10 · kontoUmhaengen", () => {
+  it("un compte Disposition ne se relie PAS (L16 A.2 tient, arbitrage M3 08.12 : « Verknüpfen » non livré)", async () => {
     const fichen = { "akte-5": F(5) };
     const w = welt({ fichen, profiles: [{ id: DISPO, email: "d@x.invalid", role: "disposition", drole: "plan", aktiv: true, mitarbeiter_id: null }] });
     const r = await rufen(w, { action: "kontoUmhaengen", userId: DISPO, mitarbeiter_id: "akte-5" });
-    expect(r.status).toBe(200);
-    expect(r.body.verknuepft).toBe(true);
-    const p = w.profiles.find((x) => x.id === DISPO);
-    expect([p.role, p.drole, p.mitarbeiter_uuid]).toEqual(["disposition", "plan", fichen["akte-5"].id]);
+    expect([r.status, r.body.grund]).toEqual([409, "kein_ma_konto"]);
+    expect(w.profiles.find((x) => x.id === DISPO).mitarbeiter_id).toBeNull();
   });
   it("fiche cible sortie → 409 akte_ausgetreten, rien n'est écrit", async () => {
     const w = welt({ fichen: { "akte-6": F(6, { aktiv: false }) },

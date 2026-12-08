@@ -2,11 +2,9 @@
 //  M3 konto-fix 1208 — en base (PGlite, chaîne complète des migrations).
 //   B1  ① le défaut : profil neuf écrit AVANT le retrait de l'ancien → uuid NULL
 //          pour toujours ; dans l'ordre corrigé (retrait d'abord) → relié ;
-//       ② la réparation 20261208005100 : relie le compte resté NULL, ne touche ni
+//       ② la réparation 20261208026000 : relie le compte resté NULL, ne touche ni
 //          une fiche visée par deux comptes, ni une fiche morte, ni un compte Dispo ;
 //          rejouée : rien de plus ; l'inverse ne défait que ses paires.
-//   B3  ③ glocke_empfaenger('ma:<id>') trouve le compte relié par uuid seul
-//          (20261208005200) ; l'inverse rend le corps r35 (rouge témoin).
 //  Données inventées.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -16,8 +14,7 @@ import { DECOR, SEED, migrationsListe, spielen, ohneSupabaseExtension } from "..
 import fs from "node:fs";
 import path from "node:path";
 
-const REP = "20261208005100_konto_verknuepfung_reparieren.sql";
-const GLO = "20261208005200_glocke_ma_auch_uuid.sql";
+const REP = "20261208026000_konto_verknuepfung_reparieren.sql";
 const inverse = (f) => fs.readFileSync(path.join(process.cwd(), "supabase", "rollback", f.replace(/\.sql$/, "_inverse.sql")), "utf8");
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -61,7 +58,7 @@ describe("B1 · l'ordre de l'invitation", () => {
   });
 });
 
-describe("B1 · ② la réparation 20261208005100", () => {
+describe("B1 · ② la réparation 20261208026000", () => {
   it("relie le compte resté NULL ; laisse doublons, fiche morte, Dispo et sans id", async () => {
     await konto(21, "kf4"); await konto(22, "kf4");      // deux comptes sur une fiche
     await q("update public.profiles set mitarbeiter_uuid = null where id = $1", [U(21)]);
@@ -97,23 +94,5 @@ describe("B1 · ② la réparation 20261208005100", () => {
     const sans = (t) => t.replace(/--[^\n]*/g, "");
     expect(sans(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", REP), "utf8"))).not.toMatch(/\bdelete\b/i);
     expect(sans(inverse(REP))).not.toMatch(/\bdelete\b/i);
-  });
-});
-
-describe("B3 · ③ glocke_empfaenger('ma:<id>') et le compte relié par uuid", () => {
-  it("un compte Disposition relié à kf5 par uuid seul reçoit la cloche de kf5", async () => {
-    // le compte Dispo ne porte PAS l'id KV : seulement l'uuid (relié par « Umhängen » vers une autre graphie, ou à la main)
-    await q("update public.profiles set mitarbeiter_id = null, mitarbeiter_uuid = $2, aktiv = true where id = $1", [U(24), await ma("kf5")]);
-    expect(await link(24)).toBe(await ma("kf5"));
-    const ids = async () => (await q("select public.glocke_empfaenger('ma:kf5') as id")).map((r) => r.id);
-    expect(await ids()).toContain(U(24));
-    // témoin rouge : le corps d'avant (r35, l'inverse) ne le trouvait pas
-    await db.exec(ohneSupabaseExtension(inverse(GLO)));
-    expect(await ids()).not.toContain(U(24));
-    await spielen(db, GLO);
-    expect(await ids()).toContain(U(24));
-    // la branche par id KV reste : le compte Mitarbeiter de kf1 est toujours trouvé
-    expect((await q("select public.glocke_empfaenger('ma:kf1') as id")).map((r) => r.id)).toContain(U(2));
-    expect(await q("select public.glocke_empfaenger('ma:') as id")).toEqual([]);
   });
 });

@@ -9,14 +9,11 @@
 //     « Einladen » → 409 konto_besteht, sans chemin de retour. Un compte dont
 //     l'id ne désigne AUCUNE fiche vivante se rattache désormais par e-mail,
 //     marqué `verwaist` : l'écran propose de l'umhängen ICI et de le réactiver.
-//   · B3/G5 — un compte Disposition qui porte la même e-mail qu'une fiche
-//     (double casquette) n'apparaissait pas : « Einladen » → 409. Il se
-//     rattache par e-mail, état « Dispo-Konto », et peut être relié à la fiche
-//     (kontoUmhaengen, autorisé pour role=disposition côté serveur).
-//  B2 est un défaut (impasse) : sans clé. B3/G5 renverse la règle L16 A.2
-//  (« un compte Dispo ne s'attache pas à un employé », banc l16-a2) : sous la clé.
+//  B2 est un défaut (impasse) : sans clé. Un compte Disposition ne se rattache
+//  JAMAIS à une fiche (règle L16 A.2, banc l16-a2) : le « Verknüpfen » Dispo
+//  (B3/G5) n'est PAS livré (arbitrage M3 du 08.12).
 //
-//  CLÉ `verwaltung:konto_fix_1208` (AUS par défaut) — B3/G5 et les AVERTISSEMENTS neufs :
+//  CLÉ `verwaltung:konto_fix_1208` (livrée AN, la clé reste le retour arrière) — les AVERTISSEMENTS neufs :
 //   · G11 « ⚠ nicht verknüpft » : compte Mitarbeiter sans mitarbeiter_uuid ;
 //   · G7  changer l'e-mail d'une fiche dont le compte n'y tient QUE par l'e-mail ;
 //   · C7  l'e-mail saisie est déjà celle d'une autre fiche ;
@@ -39,28 +36,21 @@ export const lebendeIds = (mitarbeiter) => new Set((Array.isArray(mitarbeiter) ?
 
 /** Le rattachement PAR E-MAIL qui s'ajoute à celui d'hier (`accOf`, compte Mitarbeiter
  *  sans id) : un compte Mitarbeiter dont l'id ne désigne aucune fiche vivante (B2,
- *  sans clé) ; sous la clé, un compte Disposition sans fiche (B3/G5 — la règle L16
- *  A.2 « un compte Dispo ne s'attache pas à un employé » reste la règle AUS).
+ *  sans clé). Jamais un compte Disposition (L16 A.2).
  *  `mitarbeiter` : les fiches, ou déjà leur `lebendeIds`. */
 export function kontoFixPerMail(p, m, mitarbeiter) {
   if (!p || !m || !mailGleich(p.email, m.email)) return false;
   const pid = txt(p.mitarbeiter_id);
   const lebend = mitarbeiter instanceof Set ? mitarbeiter : lebendeIds(mitarbeiter);
-  if (p.role === "mitarbeiter") return !!pid && !lebend.has(pid);
-  return p.role === "disposition" && !pid && kontoFixAn();
+  return p.role === "mitarbeiter" && !!pid && !lebend.has(pid);
 }
 
 /** Le compte tient-il à une fiche SUPPRIMÉE (rattaché ici par e-mail) ? */
 export const kontoVerwaist = (a, m, lebend) => !!(a && a.role === "mitarbeiter" && txt(a.mitarbeiter_id)
   && txt(a.mitarbeiter_id) !== txt(m && m.id) && !lebend.has(txt(a.mitarbeiter_id)));
 
-/** Compte Disposition rattaché à la fiche (par id ou par e-mail). */
-export const dispoKonto = (a) => !!(a && a.role === "disposition");
-/** Le compte Disposition n'est pas encore relié à CETTE fiche (seulement par e-mail). */
-export const dispoNurPerMail = (a, m) => dispoKonto(a) && txt(a.mitarbeiter_id) !== txt(m && m.id);
-
-/** G11 : compte Mitarbeiter (ou Dispo relié) sans lien serveur. */
-export const nichtVerknuepft = (a) => !!(a && (a.role === "mitarbeiter" || txt(a.mitarbeiter_id)) && !txt(a.mitarbeiter_uuid));
+/** G11 : compte Mitarbeiter sans lien serveur (un compte Dispo n'en porte jamais : L16 A.2). */
+export const nichtVerknuepft = (a) => !!(a && a.role === "mitarbeiter" && !txt(a.mitarbeiter_uuid));
 
 /** G7 + C7 : les avertissements avant d'enregistrer une nouvelle e-mail.
  *  `[]` = rien à dire. */

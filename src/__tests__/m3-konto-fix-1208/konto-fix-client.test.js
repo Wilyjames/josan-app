@@ -2,13 +2,16 @@
 //  M3 konto-fix 1208 — côté client.
 //   B2  `accOf` (la VRAIE ligne des Stammdaten) : le compte d'un sorti (id d'une fiche
 //       supprimée) se retrouve sur la fiche neuve de même e-mail ; un compte lié à une
-//       autre fiche VIVANTE, non ; un compte Dispo : seulement sous la clé (B3/G5) ;
+//       autre fiche VIVANTE, non ; un compte Dispo : JAMAIS, clé AUS comme AN
+//       (L16 A.2 ; « Verknüpfen » Dispo non livré, arbitrage M3 08.12) ;
+//   CLÉ AN (l'état livré) : G11 / G7 / C7 / C6 vérifiés clé allumée ;
 //   G7/C7/G11 : les avertissements (purs) ;
 //   B4  weltFuerMa : la case de l'HOMONYME (autre maId) n'est pas la sienne ;
 //   G1/G2/B4 : App.jsx porte la maId de la fiche trouvée (lignes autorisées).
 //  Données inventées.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import { zeile, ausfuehren } from "../u-app1-1111/_app.js";
 import { mailGleich, kontoDerAdresse } from "../../modules/verwaltung/einladung.js";
 import * as K from "../../modules/stammdaten/kontoFix1208.js";
@@ -41,10 +44,15 @@ describe("B2 · Wiedereintritt : le compte d'une fiche supprimée", () => {
     expect(accOf([ohne], FICHEN)(NEU)).toBe(ohne);
     expect(K.kontoVerwaist(lie, NEU, K.lebendeIds(FICHEN))).toBe(false);
   });
-  it("compte Dispo de même e-mail : AUS → pas rattaché (règle L16 A.2)", () => {
+  it("compte Dispo de même e-mail : jamais rattaché, clé AUS comme AN (règle L16 A.2)", () => {
     const d = { id: "d1", role: "disposition", drole: "plan", email: "probe@x.invalid", mitarbeiter_id: null };
-    expect(K.kontoFixAn()).toBe(false);
-    expect(accOf([d], FICHEN)(NEU) || null).toBeNull();
+    try {
+      for (const an of [false, true]) {
+        _readFromFuerBank(an ? { [K.KONTO_FIX_1208]: "an" } : {});
+        expect(K.kontoFixAn()).toBe(an);
+        expect(accOf([d], FICHEN)(NEU) || null).toBeNull();
+      }
+    } finally { _readFromFuerBank({}); }
   });
 });
 
@@ -97,4 +105,26 @@ describe("G1 · G2 · B4 — App.jsx (lignes autorisées)", () => {
     expect(APP[21285]).toContain('a.drole==="mitarbeiter"&&a.maId');
   });
   it("quelle() lit toujours une seule ligne accOf", () => { expect(quelle().split("\n").filter((l) => l.includes("const accOf=(m)=>kontoDerAdresse(")).length).toBe(1); });
+});
+
+describe("CLÉ AN (l'état livré) — les écrans de la clé", () => {
+  afterEach(() => _readFromFuerBank({}));
+  const SCHIRM = readFileSync("src/modules/stammdaten/StammdatenSchirm.jsx", "utf8");
+  it("la clé s'allume par read_from = « an », seulement", () => {
+    _readFromFuerBank({ [K.KONTO_FIX_1208]: "an" }); expect(K.kontoFixAn()).toBe(true);
+    _readFromFuerBank({ [K.KONTO_FIX_1208]: "AN" }); expect(K.kontoFixAn()).toBe(false);
+  });
+  it("AN · B2 inchangé : le compte d'une fiche supprimée se retrouve, Dispo jamais", () => {
+    _readFromFuerBank({ [K.KONTO_FIX_1208]: "an" });
+    const alt = { id: "k1", role: "mitarbeiter", mitarbeiter_id: "geloescht-9", email: "probe@x.invalid" };
+    expect(accOf([alt], FICHEN)(NEU)).toBe(alt);
+    expect(K.kontoFixPerMail({ role: "disposition", email: "probe@x.invalid", mitarbeiter_id: null }, NEU, FICHEN)).toBe(false);
+  });
+  it("AN · G11 / G7 / C7 / C6 sont branchés sous kontoFixAn() ; aucun « Verknüpfen » Dispo à l'écran", () => {
+    expect(SCHIRM).toContain('{kontoFixAn()&&!verwaist&&nichtVerknuepft(a)&&<span className="fns" data-anker="stammdaten.konto-nicht-verknuepft"');
+    expect(SCHIRM).toMatch(/kontoFixAn\(\)\?tt\("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest\. Das Konto hängt an dieser Personalakte \(nicht am Namen\)/);
+    expect(SCHIRM).toContain("emailWarnungen(");
+    expect(SCHIRM).not.toContain("konto-verknuepfen");
+    expect(SCHIRM).not.toContain('st:"dispo"');
+  });
 });

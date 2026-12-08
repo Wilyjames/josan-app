@@ -1173,11 +1173,8 @@ const behandeln = async (req: Request): Promise<Response> => {
         .select("id,role,email,mitarbeiter_id,mitarbeiter_uuid").eq("id", userId).maybeSingle();
       if (kontoFehler) return json(dbFehlerAntwort("kontoUmhaengen/konto", kontoFehler), 500);
       if (!konto) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
-      // M3 konto-fix 1208 (B3) : un compte Disposition qui PORTE une fiche (double casquette)
-      // se relie aussi — sans lui, le serveur ne le reliait à rien (cloche ma:, eigene_mitarbeiter_id).
-      // Les gardes restent : fiche libre, état d'avant, G38 en base.
-      if (konto.role !== "mitarbeiter" && konto.role !== "disposition")
-        return json({ error: "Nur ein Mitarbeiter- oder Dispositions-Konto wird einer Personalakte zugeordnet.",
+      if (konto.role !== "mitarbeiter")
+        return json({ error: "Nur ein Mitarbeiter-Konto wird umgehängt — ein Dispositions-Zugang hängt an keiner Personalakte.",
           grund: "kein_ma_konto" }, 409);
       const vorher = String(konto.mitarbeiter_id ?? "").trim();
       if (vorher === ziel) return json({ error: "Das Konto hängt bereits an dieser Personalakte.", grund: "gleiche_akte" }, 409);

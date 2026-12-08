@@ -19,7 +19,7 @@
 --   paires { profil, akte } posées — l'inverse ne défait QUE celles-ci.
 -- IDEMPOTENTE : un second passage ne trouve plus rien (uuid posés) et n'écrit
 --   aucune ligne de journal.
--- INVERSE : supabase/rollback/20261208005100_konto_verknuepfung_reparieren_inverse.sql
+-- INVERSE : supabase/rollback/20261208026000_konto_verknuepfung_reparieren_inverse.sql
 -- Banc : src/__tests__/m3-konto-fix-1208/konto-verknuepfung-reparieren-pglite.test.js
 -- =============================================================================
 do $rep$

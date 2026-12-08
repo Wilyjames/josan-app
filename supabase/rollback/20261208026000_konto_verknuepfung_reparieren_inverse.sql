@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261208005100_konto_verknuepfung_reparieren.sql — JAMAIS JOUÉ D'OFFICE (à la main).
+-- INVERSE de 20261208026000_konto_verknuepfung_reparieren.sql — JAMAIS JOUÉ D'OFFICE (à la main).
 -- Remet mitarbeiter_uuid à NULL pour les SEULES paires { profil, akte } que la
 -- réparation a posées (event_log, quelle_key m3_konto_fix_1208_reparatur), et
 -- seulement si le lien vaut encore la valeur posée (un lien changé depuis — Umhängen,

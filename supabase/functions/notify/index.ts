@@ -476,24 +476,10 @@ const behandeln = async (req: Request): Promise<Response> => {
     } else {
       return json({ error: "an: unbekanntes Format" }, 400);
     }
-    const { data: empfaengerKv, error: eErr } = await q;
+    const { data: empfaenger, error: eErr } = await q;
     if (eErr) {   // AUD-BACK-G6-026
       console.error("notify profiles:", eErr.message);
       return json({ error: "Empfänger konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
-    }
-    // M3 konto-fix 1208 (B3) : « ma:<id> » vise aussi le compte relié à la fiche par
-    // son uuid (profiles.mitarbeiter_uuid = ma_von_source(<id>)) — même règle que
-    // glocke_empfaenger (20261208005200). Sans lui, un compte Disposition qui porte
-    // une fiche ne recevait aucune cloche adressée à sa fiche. Lecture en échec : la
-    // liste par id KV, comme avant.
-    const empfaenger = [...(empfaengerKv || [])];
-    if (an.startsWith("ma:") && an.slice(3) && an.slice(3) !== "*") {
-      const { data: akteUuid } = await admin.rpc("ma_von_source", { p_key: an.slice(3) });
-      if (typeof akteUuid === "string" && UUID_RE.test(akteUuid)) {
-        const { data: perUuid, error: uErr } = await admin.from("profiles").select("id").eq("aktiv", true).eq("mitarbeiter_uuid", akteUuid);
-        if (uErr) console.error("notify profiles/uuid:", uErr.message);
-        for (const p of perUuid || []) if (p && !empfaenger.some((e) => e.id === p.id)) empfaenger.push(p);
-      }
     }
 
     // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.

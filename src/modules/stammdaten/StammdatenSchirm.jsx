@@ -19,7 +19,7 @@ import FicheLueckenHinweis from "./FicheLueckenHinweis.jsx";
 import GeduldigesFeld from "../../components/GeduldigesFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import { KOMBINATIONEN_STANDARD, kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationGrund, kombinationKollisionEreignis, kombinationenVon, standardFunktion } from "../../lib/funktionen.js";
-import KontoUmhaengen from "./KontoUmhaengen.jsx"; import { kontoUmhaengenAusfuehren, zielZustand } from "./kontoUmhaengen.js"; import { dispoKonto, dispoNurPerMail, emailWarnungen, kontoFixAn, kontoFixPerMail, kontoVerwaist, lebendeIds, nichtVerknuepft } from "./kontoFix1208.js";   // M3 konto-fix 1208 (B2 · B3 · G3 · G4 · G5 ; G7 · G11 · C6 · C7 sous verwaltung:konto_fix_1208)
+import KontoUmhaengen from "./KontoUmhaengen.jsx"; import { kontoUmhaengenAusfuehren, zielZustand } from "./kontoUmhaengen.js"; import { emailWarnungen, kontoFixAn, kontoFixPerMail, kontoVerwaist, lebendeIds, nichtVerknuepft } from "./kontoFix1208.js";   // M3 konto-fix 1208 (B2 · B3 · G3 · G4 · G5 ; G7 · G11 · C6 · C7 sous verwaltung:konto_fix_1208)
 import ModuleJeProfil from "../rechte/ModuleJeProfil.jsx";
 import { NUR_SUIVI_ROLLEN } from "../lohn/rechte.js";
 import { PSA, PSA_BASE, SAFE, SAFE_BASE } from "../../lib/psa.js";
@@ -601,7 +601,6 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     if(kontenFehler||konten===null)return{st:"unbekannt",wort:kontenFehler||tt("Wird geladen …")};
     const a=accOf(m);
     if(!a&&zielZustand(m,heuteIso()))return{st:"ausgetreten",wort:tt("Einladen"),titel:tt("Die Personalakte ist deaktiviert oder ausgetreten — sie erhält kein Konto.")};   // M3 konto-fix 1208 (G3) : le serveur refuse aussi (akte_ausgetreten)
-    if(a&&dispoKonto(a))return{st:"dispo",wort:tt("Dispo-Konto"),acc:a};   // M3 konto-fix 1208 (G5)
     if(!a){const dop=mailAndererTraeger(m,sd.mitarbeiter);return dop?{st:"doppelt",wort:tt("Einladen"),titel:`${tt("Diese E-Mail steht auch bei")} ${dop.name||"—"} — ${tt("ein Konto gehört zu genau einem Mitarbeiter. Bitte die doppelte E-Mail korrigieren.")}`}:{st:"einladbar",wort:tt("Einladen")};}
     if(a.aktiv===false)return{st:"gesperrt",wort:"⛔",acc:a};
     if(a.confirmed)return{st:"aktiv",wort:tt("✓ Aktiv"),acc:a};
@@ -627,9 +626,9 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       details:tt("Die Person kann sich danach wieder anmelden — mit ihren bisherigen Rechten."),okLabel:tt("Aktivieren")}))return;
     setBusyK(a.email);try{await callAdmin({action:"setActive",userId:a.id,aktiv:true});toast&&toast(tt("Zugang aktiviert ✓"));await loadKonten();}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  // M3 konto-fix 1208 (B2 · B3) — le compte rattaché par e-mail (fiche supprimée, ou Dispo sans fiche) se RELIE à cette fiche.
+  // M3 konto-fix 1208 (B2) — le compte rattaché par e-mail (fiche supprimée) se RELIE à cette fiche.
   const kontoHierher=async(a,m)=>{setBusyK(a.email);
-    try{await kontoUmhaengenAusfuehren({konto:a,von:{id:a.mitarbeiter_id||"",name:a.mitarbeiter_id?tt("gelöschte Personalakte"):tt("keine Personalakte")},ziel:m,callAdmin,frage,toast,nachher:loadKonten,heute:heuteIso()});}
+    try{await kontoUmhaengenAusfuehren({konto:a,von:{id:a.mitarbeiter_id||"",name:tt("gelöschte Personalakte")},ziel:m,callAdmin,frage,toast,nachher:loadKonten,heute:heuteIso()});}
     finally{setBusyK("");}};
   // Ceux à qui il reste quelque chose à envoyer : jamais un compte actif,
   // jamais un compte désactivé (le rouvrir est un autre geste), jamais un
@@ -1178,10 +1177,6 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             // à côté de l'état qui le réclame — et il reste ouvert au profil
             // qui invite, puisque c'est le même geste.
             const verwaist=kontoVerwaist(a,m,lebend);   // M3 konto-fix 1208 (B2)
-            if(stand.st==="dispo")return(<span className="konto-st" title={tt("Zugang der Disposition mit derselben E-Mail")}>{stand.wort}
-              {isAdmin&&dispoNurPerMail(a,m)&&<button className="linkbtn" data-anker="stammdaten.konto-verknuepfen" disabled={busyK===a.email||!!sammelLauf}
-                title={tt("Dieses Dispositions-Konto mit dieser Personalakte verknüpfen")} onClick={()=>kontoHierher(a,m)}>{tt("Verknüpfen")}</button>}
-              {kontoFixAn()&&!dispoNurPerMail(a,m)&&nichtVerknuepft(a)&&<span className="fns" data-anker="stammdaten.konto-nicht-verknuepft" title={tt("Am Server ist dieses Konto mit keiner Personalakte verknüpft (Glocke, eigene Daten).")}> ⚠ {tt("nicht verknüpft")}</span>}</span>);
             return(<span className="konto-st" title={verwaist?tt("Dieses Konto hängt noch an einer gelöschten Personalakte (gleiche E-Mail)."):undefined}>{stand.wort}
               {kontoFixAn()&&!verwaist&&nichtVerknuepft(a)&&<span className="fns" data-anker="stammdaten.konto-nicht-verknuepft" title={tt("Am Server ist dieses Konto mit keiner Personalakte verknüpft (Glocke, eigene Daten).")}> ⚠ {tt("nicht verknüpft")}</span>}
               {isAdmin&&verwaist&&<button className="linkbtn" data-anker="stammdaten.konto-hierher" disabled={busyK===a.email||!!sammelLauf}
