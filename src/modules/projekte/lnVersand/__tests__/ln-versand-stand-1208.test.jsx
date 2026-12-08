@@ -10,7 +10,7 @@ import process from "node:process";
 import { renderToStaticMarkup } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { versandStand, versandStandAn, isoKw, VERSAND_STAND_SCHALTER } from "../lnVersandStand.js";
-import { StandListe } from "../LnVersandStandListe.jsx";
+import { StandListe } from "../LnVersandSchirm.jsx";
 
 afterEach(() => schalterLeserSetzen(null));
 const BUERO = [{ id: "proj-a", titel: "Projekt Nord" }, { id: "proj-b", titel: "Projekt Süd" }];

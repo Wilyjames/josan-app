@@ -7,6 +7,7 @@
 //  Le banc ln-struktur-c fige le md5 des résultats (= les fichiers livrés par A) et vérifie que chaque ajout porte la garde.
 //  Généré depuis le diff (A → C) ; à régénérer si C change ces fichiers.
 // ============================================================
+import { vorLn1208 } from "./_ln-offenbach-1208.js";   // M3-LN (08.12) : les deux lignes de ln:offenbach_signal_1208 retirées d'abord (exactes, _ln-offenbach-1208.js)
 import { vorM13 } from "./_ln-format-m13.js";   // M13 format LN 04.12, décision M3
 const ohne = (s, paare, wo) => {
   for (const [jetzt, vorher] of paare) {
@@ -111,6 +112,6 @@ export const PAARE_C_BOX = Object.freeze([
  ]
 ]);
 /** La vue d'avant C, à l'octet. */
-export const lmvVorC = (vue) => ohne(vorM13(vue), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
+export const lmvVorC = (vue) => ohne(vorM13(vorLn1208(vue)), PAARE_C, "vue");   // M13 format LN 04.12, décision M3 : le format de M13 défait d'abord (paires exactes, _ln-format-m13.js)
 /** BoxKarte d'avant C, à l'octet. */
 export const boxVorC = (box) => ohne(vorM13(box), PAARE_C_BOX, "BoxKarte");   // M13 format LN 04.12, décision M3 : idem

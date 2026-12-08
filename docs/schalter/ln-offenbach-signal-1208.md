@@ -40,7 +40,7 @@ M3-LN, 08.12.2026 (branche `m3/ln-offenbach-signal-1208`, base production c7856f
 5. **Circuit d'envoi visible** (client) : Projekte › LN-Versand › onglet « Verlauf », section « Stand je KW (versendet · Fehler ·
    wartet) » : par KW et par projet Büro, chaque LN avec son état — versendet (date), Fehler (code), läuft, wartet
    (« freigegeben, geht beim nächsten Termin raus » / « noch nicht freigegeben ») — lu dans ln_mail_versand / ln_mail_versand_ln
-   (RLS : lnb, chefin, master) et les documents. `lnVersandStand.js` (pur), `LnVersandStandListe.jsx` (classes .lnv-* de la
+   (RLS : lnb, chefin, master) et les documents. `lnVersandStand.js` (pur), `LnVersandStandListe` dans `LnVersandSchirm.jsx` (classes .lnv-* de la
    carte, aucune couleur en dur). Captures 440 / 1280, clair / sombre : scène
    `src/modules/projekte/__tests__/browser/ln-versand-stand-1208.(html|jsx)`.
 
