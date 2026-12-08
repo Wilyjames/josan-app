@@ -43,6 +43,8 @@ export function tauschSchichten({ weeks, me, heute = heuteIso() }) {
     const montag = berlinTag(week.monday);
     for (const e of weekEinsaetze(week)) {
       if (!gleicherName(e.name, me.name) || !schichtFindetStatt(e)) continue;
+      const zeile = week.blocks && week.blocks[e.block] && (week.blocks[e.block].pers || [])[e.pi];
+      if (zeile && zeile.ausKopie) continue;   // revue (réserve 4) : la rangée « verlassen » (weltFuerMa, planSenden.js) — retiré de la case après l'envoi, lecture seule : rien à échanger
       const datum = berlinTagPlus(montag, e.tag);
       if (!datum || datum < heute) continue;
       const dd = dayDate(week.monday, e.tag);

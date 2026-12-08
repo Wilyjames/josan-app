@@ -50,6 +50,16 @@ describe("B2 — les Schichten proposées à l'échange", () => {
     expect(h).not.toContain("Diese Woche keine eingeplanten Schichten.");
     expect(h).not.toContain("Keine kommenden Schichten");
   });
+  it("revue (réserve 4) : la rangée « verlassen » (ausKopie, retiré après l'envoi, lecture seule) n'est pas proposée", () => {
+    const w = woche("KW51", "2026-12-13T23:00:00.000Z", [1]);
+    w.blocks[0].pers = [{ perDay: Array(7).fill(null).map(() => ({})) }, { ...w.blocks[0].pers[0], ausKopie: true }];
+    expect(tauschSchichten({ weeks: [w], me: ME, heute: "2026-12-08" })).toEqual([]);
+    expect(tauschSchichten({ weeks: [W1], me: ME, heute: "2026-12-08" })).toHaveLength(1);   // témoin : la ligne ordinaire reste
+  });
+  it("revue (réserve 1) : le bouton juge aussi la date (antragFehler reçoit { heute })", () => {
+    const src = readFileSync(new URL("../../modules/antraege/components/MaSonstigeAntraege.jsx", import.meta.url), "utf8");
+    expect(src).toContain("antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt }, { heute: heuteIso() })");
+  });
   it("App.jsx (MaAntraege) passe les semaines du Mitarbeiter", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toMatch(/<MaSonstigeAntraege me=\{me\}[\s\S]{0,200}?weeks=\{data\.weeks\|\|\[\]\}/);

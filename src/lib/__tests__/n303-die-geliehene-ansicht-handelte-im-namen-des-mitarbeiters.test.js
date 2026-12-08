@@ -222,7 +222,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     // desormais exactement cela, par les positions.
     {
       const dep = APP.slice(APP.indexOf("const submit=async(typ,payload)=>{"));
-      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis();");
+      // ma-audit-fix-1208 (revue, réserve 5) : la serrure rend maintenant un verdict (`sperrHinweis(),{ok:false}`) ; même place, même règle.
+      const iSerrure = dep.indexOf("if(nurLesen)return sperrHinweis(),{ok:false};");
       const iTry = dep.indexOf("try{");
       expect(iSerrure, "la serrure du depot a disparu").toBeGreaterThan(0);
       expect(iSerrure, "la serrure passe APRES le try : le fichier, le journal et la cloche seraient deja partis")

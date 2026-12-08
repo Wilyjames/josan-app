@@ -7,6 +7,7 @@
 //  ROUGE sur c7856fce90, VERT après correctif. Fenêtre simulée.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { ziehenZumAktualisierenInstallieren } from "../../modules/pwa/ziehenZumAktualisieren.js";
 import { aktivitaetBewachen, aktivitaetVergessen } from "../../modules/pwa/neue-version.js";
 
@@ -48,5 +49,12 @@ describe("G7 — le glissé ne recharge pas pendant un choix de photo", () => {
     w.feuern("input", { target: { tagName: "TEXTAREA", value: "Gerüst fehlt an Achse 4", isConnected: true }, isTrusted: true });
     ziehen(w);
     expect(neuladen).not.toHaveBeenCalled();
+  });
+});
+
+describe("CONFORT 4 (clé ma:audit_fix_1208) — les mots de la pastille", () => {
+  it("passent par tt() sous la clé seulement ; AUS : le mot d'hier (aucun dictionnaire, allemand seul)", () => {
+    const src = readFileSync(new URL("../../modules/pwa/ziehenZumAktualisieren.js", import.meta.url), "utf8");
+    expect(src).toMatch(/const wort = \(s\) => \(typeof tt === "function" && typeof auditFix1208An === "function" && auditFix1208An\(\) \? tt\(s\) : s\);/);
   });
 });

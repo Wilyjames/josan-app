@@ -27,7 +27,7 @@ export default function MaAuNachreichen({ antrag, name, setAntraege, toast, nurL
     try {
       const vorbereitet = await prepFile(datei, 1400);
       let fileId = uid();
-      if (auditFix1208An()) fileId = await saveFile(fileId, vorbereitet, { einmal: true });   // CONFORT 3 : le même contenu renvoyé (second essai après une panne) reprend son id — pas de fichier orphelin
+      if (auditFix1208An()) fileId = await saveFile(fileId, vorbereitet, { einmal: true, nurIn: "state:antraege" });   // CONFORT 3 : le même contenu renvoyé (second essai après une panne) reprend son id — pas de fichier orphelin
       else await saveFile(fileId, vorbereitet);
       const tor = await abwesenheitTor.auNachreichen({
         id: antrag.id, fileId, fname: vorbereitet.name, akteur: name, schreibe: setAntraege,

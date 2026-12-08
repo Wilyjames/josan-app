@@ -67,8 +67,8 @@ describe("G1 — un échec ne ferme pas la feuille", () => {
     expect(await w.submit("urlaub", { von: "2026-12-01" })).toEqual({ ok: false, fehler: "01.12. — belegt" });
     w = welt({ abwesenheitDatumFehler: () => "kaputt" });
     expect(await w.submit("urlaub", { von: "61005-02-20" })).toEqual({ ok: false, fehler: "kaputt" });
-    w = welt({ nurLesen: true });   // la serrure n°303 reste la première ligne, telle quelle : elle ne rend pas de oui
-    expect(Fix.meldungAngenommen(await w.submit("urlaub", { von: "2026-12-01" }))).toBe(false);
+    w = welt({ nurLesen: true });   // la serrure n°303 reste la première ligne ; revue (réserve 5) : elle rend {ok:false}
+    expect(await w.submit("urlaub", { von: "2026-12-01" })).toEqual({ ok: false });
     expect(w.d.sperrHinweis).toHaveBeenCalled();
   });
   it("succès : verdict ok:true ; un rejeu du même brouillon (déjà déposé) : ok:true, rien n'est réécrit", async () => {

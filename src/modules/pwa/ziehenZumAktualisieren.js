@@ -16,8 +16,9 @@
 //  cloche, le plan, tout se relit.
 // ============================================================
 import { saisieLaeuftIrgendwo } from "./neue-version.js";   // ma-audit-fix-1208 G7 : la même garde que la mise à jour à l'ouverture (entwurf tapé, Datei-/Kamerawahl offen) — la main seule ne retient pas
-import { tt } from "../../i18n.js";   // CONFORT 4 : les mots de la pastille passent par tt() comme le reste de l'app
-const wort = (s) => (typeof tt === "function" ? tt(s) : s);   // un banc qui colle les sources sans leurs imports (rev-pwa) garde le mot allemand
+import { tt } from "../../i18n.js";   // CONFORT 4 (clé ma:audit_fix_1208, AUS) : les mots de la pastille passent par tt() comme le reste de l'app — allemand seul, tt() est une identité, aucun dictionnaire
+import { auditFix1208An } from "../ma/auditFix1208.js";
+const wort = (s) => (typeof tt === "function" && typeof auditFix1208An === "function" && auditFix1208An() ? tt(s) : s);   // AUS : le mot d'hier, tel quel ; un banc qui colle les sources sans leurs imports (rev-pwa) garde le mot allemand
 
 export const SEUIL_PX = 90;
 export const MAX_PX = 140;

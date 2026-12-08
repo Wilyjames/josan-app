@@ -267,7 +267,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
   // `antragStellen` appelle la même règle AVEC `schichtRef` : l'écran était
   // plus strict que lui. Depuis la décision 37, les deux exigent la Schicht,
   // et cette ligne reste ce qui les fait dire la même chose au même instant.
-  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt });
+  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt }, { heute: heuteIso() });   // revue (réserve 1) : la garde des dates passées (B2) aussi au bouton
   return (
     <div>
       {!fixTyp &&

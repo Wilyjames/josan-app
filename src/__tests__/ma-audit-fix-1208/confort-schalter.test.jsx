@@ -71,6 +71,7 @@ describe("CONFORT 2 — un jour lisible dans les cloches du bureau", () => {
   });
   it("MaAuNachreichen passe par le même mot", () => {
     const src = readFileSync(new URL("../../modules/abwesenheit/components/MaAuNachreichen.jsx", import.meta.url), "utf8");
+    expect(src).toContain('saveFile(fileId, vorbereitet, { einmal: true, nurIn: "state:antraege" })');   // revue (réserve 2)
     expect(src).toMatch(/glockenTag\(antrag\.von\)/);
   });
 });
@@ -80,11 +81,12 @@ describe("CONFORT 3 — le même contenu n'entre qu'une fois", () => {
     EIN();
     let w = submitWelt();
     await w.submit("urlaub", { von: "2026-12-20", fileAtt: { ...DATEI }, entwurfId: "a3" });
-    expect(w.d.saveFile).toHaveBeenCalledWith("f-neu", expect.any(Object), { einmal: true });
+    expect(w.d.saveFile).toHaveBeenCalledWith("f-neu", expect.any(Object), { einmal: true, nurIn: "state:antraege" });   // revue (réserve 2) : la reprise ne vise qu'une pièce déjà désignée par state:antraege
     expect(w.d.abwesenheitTor.erfassen.mock.calls[0][0].neu.fileId).toBe("f-alt");
     w = submitWelt();
     await w.submit("sonstige", { grund: "x", fileAtt: { ...DATEI }, entwurfId: "a4" });
     expect(w.d.abwesenheitTor.erfassen.mock.calls[0][0].neu.fileId).toBe("f-alt");
+    expect(w.d.anhangOderOhneNetz).toHaveBeenCalledWith(expect.any(String), expect.any(Object), { einmal: true, nurIn: "state:antraege" });
     schalter.clear();
     w = submitWelt();
     await w.submit("urlaub", { von: "2026-12-20", fileAtt: { ...DATEI }, entwurfId: "a5" });

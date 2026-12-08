@@ -15,7 +15,8 @@ Unter `"an"`:
 - **G13** — QR eines Fahrzeugs: Fuhrpark nicht lesbar oder Liste leer → Meldung statt Stille.
 - **CONFORT 1** — Ablehnung der Antrags-Pforte steht im Formular (`#wferr`, Tag nachmelden, Reklamieren).
 - **CONFORT 2** — Glocken im Büro (neuer Antrag, AU nachgereicht) zeigen `TT.MM.JJJJ` statt ISO.
-- **CONFORT 3** — Anhänge per `saveFile(…, { einmal: true })`: derselbe Inhalt wird nicht zweimal abgelegt.
+- **CONFORT 3** — Anhänge per `saveFile(…, { einmal: true, nurIn: "state:antraege" })`: derselbe Inhalt wird nicht zweimal abgelegt; wiederverwendet wird nur eine Datei, die `state:antraege` schon nennt.
+- **CONFORT 4** — „Zum Aktualisieren ziehen“: die fünf Wörter der Anzeige laufen über `tt()` (App nur Deutsch, `tt()` = Identität, kein Wörterbuch); AUS: die Wörter von gestern, unverändert.
 - **CONFORT 5** — Urlaubs-Vorlage nicht lesbar → Meldung im Formular.
 - **CONFORT 6** — Check-in (Anträge): Doppeltipp = ein Schreiben.
 - **CONFORT 7** — „Änderung beantragen“: keine Fehlermeldung vor der ersten Eingabe.

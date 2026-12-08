@@ -19661,7 +19661,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
     // portes touchent de l'argent (Vorschuss, Kraftstoff). La garde est ICI,
     // avant le fichier, le journal ET la notification : un dépôt à moitié
     // fait laisserait une trace sans demande.
-    if(nurLesen)return sperrHinweis();   // ma-audit-fix-1208 B1/G1 : la porte rend un VERDICT ({ok}) ; la feuille ne se ferme que sur un oui explicite (ici : rien rendu = pas de oui)
+    if(nurLesen)return sperrHinweis(),{ok:false};   // ma-audit-fix-1208 B1/G1 : la porte rend un VERDICT ({ok}) ; la feuille ne se ferme que sur un oui explicite (revue, réserve 5 : la lecture seule rend {ok:false})
     // 05.09.2026 · S23 (KONF2) — LA FORME DE LA PÉRIODE, AVANT TOUT LE RESTE.
     // Mesuré à l'écran : un Urlaubsantrag pour le 05.10.2026 est entré sous
     // « 61005-02-20 » (le champ date de Chrome, clavier allemand, avale la
@@ -19682,7 +19682,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
       {typ,name,von:payload.von,bis:payload.bis||payload.von});
     if(konflikt){const t=ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt));toast(t,"err");return{ok:false,fehler:t};}
     let geschrieben=false;try{
-      let auOhneNetz=false,dokOhneNetz=false;if(payload.fileAtt){const fid0=uid(),ein=auditFix1208An();let fid=fid0;if(ANHANG_OHNE_NETZ_TYPEN.includes(typ)){const an=await anhangOderOhneNetz(fid0,payload.fileAtt,...(ein?[{einmal:true}]:[]));if(an.gespeichert)fid=an.id||fid0;else if(typ==="krank")auOhneNetz=true;else dokOhneNetz=true;}else fid=ein?await saveFile(fid0,payload.fileAtt,{einmal:true}):(await saveFile(fid0,payload.fileAtt),fid0);   // K1-OFFLINE 02-H3 : sans réseau, la Krankmeldung part sans la photo, et le dit (lib/files.js, fin)   /* ma-audit-fix-1208 G2 : Sonstige et Vorschuss partent aussi sans le document hors réseau (et le disent) ; CONFORT 3 (clé) : le même contenu n'entre qu'une fois (saveFile einmal) */
+      let auOhneNetz=false,dokOhneNetz=false;if(payload.fileAtt){const fid0=uid(),ein=auditFix1208An();let fid=fid0;if(ANHANG_OHNE_NETZ_TYPEN.includes(typ)){const an=await anhangOderOhneNetz(fid0,payload.fileAtt,...(ein?[{einmal:true,nurIn:"state:antraege"}]:[]));if(an.gespeichert)fid=an.id||fid0;else if(typ==="krank")auOhneNetz=true;else dokOhneNetz=true;}else fid=ein?await saveFile(fid0,payload.fileAtt,{einmal:true,nurIn:"state:antraege"}):(await saveFile(fid0,payload.fileAtt),fid0);   // K1-OFFLINE 02-H3 : sans réseau, la Krankmeldung part sans la photo, et le dit (lib/files.js, fin)   /* ma-audit-fix-1208 G2 : Sonstige et Vorschuss partent aussi sans le document hors réseau (et le disent) ; CONFORT 3 (clé) : le même contenu n'entre qu'une fois (saveFile einmal) */
         if(!auOhneNetz&&!dokOhneNetz){payload.fileId=fid;payload.fname=payload.fileAtt.name;}delete payload.fileAtt;}
       // ============================================================
       //  05.09.2026 · S37 — LE FUNKLOCH ET LE DOUBLE DÉPÔT.
