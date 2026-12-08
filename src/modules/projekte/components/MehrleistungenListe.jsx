@@ -10,7 +10,8 @@ import { useState } from "react";
 import { tagDe, mengeDe } from "../trackerDaten.js";
 import { nachtragTerrainAn, offeneMehrleistungen, nachtragAusMehrleistung, MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 
-const repo = async () => (await import("../nachtragTerrainRepository.js")).nachtragTerrainRepository;
+import { nachtragTerrainRepository } from "../nachtragTerrainRepository.js";
+const repo = async () => nachtragTerrainRepository; // statique : un chunk lazy de plus dépasserait MAX_ASSETS 140
 
 export default function MehrleistungenListe(props) {
   if (!nachtragTerrainAn() || !props.projekt) return null;

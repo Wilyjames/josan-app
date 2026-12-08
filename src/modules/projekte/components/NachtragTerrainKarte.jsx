@@ -17,7 +17,8 @@ import { nachtragNachweis } from "../nachtrag.js";
 import { nachtragTerrainAn, darfNachweisTerrain } from "../nachtragTerrain.js";
 
 const liste = (txt) => String(txt || "").split(",").map((x) => x.trim()).filter(Boolean);
-const repo = async () => (await import("../nachtragTerrainRepository.js")).nachtragTerrainRepository;
+import { nachtragTerrainRepository } from "../nachtragTerrainRepository.js";
+const repo = async () => nachtragTerrainRepository; // statique : un chunk lazy de plus dépasserait MAX_ASSETS 140
 const datum = (ts) => { try { return new Date(ts).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin" }); } catch { return ""; } };
 
 export default function NachtragTerrainKarte(props) {

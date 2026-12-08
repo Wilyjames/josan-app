@@ -22,7 +22,8 @@ import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx";
 
 const ML_STATUS_WORT = { gemeldet: "gemeldet — wartet auf den Projektmanager", uebernommen: "als Nachtrag erfasst" };
 const neueCrid = () => "ml-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);   // un geste = une Mehrleistung (double tap, rejeu)
-const repo = async () => (await import("../nachtragTerrainRepository.js")).nachtragTerrainRepository;
+import { nachtragTerrainRepository } from "../nachtragTerrainRepository.js";
+const repo = async () => nachtragTerrainRepository; // statique : un chunk lazy de plus dépasserait MAX_ASSETS 140
 const projekteRepo = async () => (await import("../repository.js")).projekteRepository;
 
 export default function MehrleistungMelden({ block, d, drole, tt = (x) => x, toast = null }) {
