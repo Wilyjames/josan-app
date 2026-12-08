@@ -79,3 +79,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
   1. Correctif ln-digital après revue : (b) abgeleitet sous une 2e clé ln:abgeleitet_zaehlt_nicht_1208 ; migration renumérotée 20261208025500 ; app_state_ma_json ; neuZuordnen ; puce/Wahl LNView ; pose : ln_ma_digital=aus AVANT la migration, hors heures.
   2. Revue indépendante m3/zwilling-ma-erweitert-1208 (66fd618c47) : AUS=base, droits, faux positifs « Ablauf nicht hinterlegt », build ≤140, CSS sombre.
   Revue ln-digital : pose AUS GO sous conditions C1-C3 ; AN NON avant séparation de (b).
+
+- 2026-12-08T08:36:09Z ORDRE PROPRIÉTAIRE : rien livré éteint, tout allumé avec vérifications (bancs AN UTC+Berlin, CSS AN, comptage à blanc, cmp paie AN identique). Les refusées restent AUS. Règle : scratchpad/regle-allumage.md. EF : md5 prod ticken/ausfuehren = 070500 (vérifié).
