@@ -2152,11 +2152,11 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           // La porte a reposé UNE case dans le magasin ; l'écran reprend ce
           // qu'il porte VRAIMENT, parce que `melden` peut avoir reconduit un
           // motif que l'appelant ne connaissait pas.
-          try{const frisch=(await sGet("state:anwesen",{}))||{};setAnwesenS(frisch||{});}
+          try{const frisch=(await sGet("state:anwesen",{}))||{};if(frischGelesen("state:anwesen"))setAnwesenS(frisch||{});}   /* M3 audit-fix 08.12 (28) : lecture tombée (repli {}) → l'écran garde ce qu'il porte */
           catch{/* l'optimisme du dessus reste, et le cycle de relecture rattrape */}
           return true;})
         .catch(async(e)=>{
-          try{const frisch=(await sGet("state:anwesen",{}))||{};setAnwesenS(frisch||{});}
+          try{const frisch=(await sGet("state:anwesen",{}))||{};if(frischGelesen("state:anwesen"))setAnwesenS(frisch||{});}
           catch{/* le message d'origine reste le vrai */}
           toast(tt(schreibFehlerText(e)),"err");
           throw e;});
@@ -5204,12 +5204,12 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     //  (UnbestaetigtBoard l.130), pas une copie : un rôle n'est jamais un
     //  auteur (n°159), et `logEreignis` le regarde une seconde fois.
     // ------------------------------------------------------------
-    const tauschErfasstVon=akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition";
+    const tauschErfasstVon=akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition";   /* M3 audit-fix 08.12 (4)(5) : le PLAN d'abord (4e argument : la case doit porter le demandeur, sinon refus), la file attendue (planBestaetigungTuer), un échec LÈVE — la confirmation ne s'écrit qu'ensuite ; refus prouvé du serveur, ou confirmation refusée : la case reprend son état d'avant (S028-5 tenu : jamais un échange montré sans sa confirmation) */const planTuer=planBestaetigungTuer({fertig:props.wocheFertig,ausstehend:ausstehendeSchreibungen,text:schreibFehlerText});const planSeit=planTuer.marke();let planEcht=null,planDavor=null;props.updateWeek(r.weekTag,w=>{const pz=(((w.blocks||[])[r.block]||{}).pers||[])[r.pi];const pc=pz&&pz.perDay?pz.perDay[r.tag]:null;planDavor=pc?{g:pc.gemeldet,m:pc.maId,hatM:"maId" in pc}:null;planEcht=tauschImPlan(w,r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId});});const planZurueck=()=>{if(planDavor)props.updateWeek(r.weekTag,w=>{const pz=(((w.blocks||[])[r.block]||{}).pers||[])[r.pi];const pc=pz&&pz.perDay?pz.perDay[r.tag]:null;if(!pc||pc.gemeldet!==ma.name)return;pc.gemeldet=planDavor.g;if(planDavor.hatM)pc.maId=planDavor.m;else delete pc.maId;});};const planGeschrieben=await planTuer.warten(r.weekTag,planSeit);if(!planEcht||!planEcht.ok)throw new Error(TAUSCH_REFUS_TEXT[planEcht&&planEcht.grund]||"Diese Schicht steht nicht mehr an ihrer Stelle im Plan");if(!planGeschrieben.ok){if(planGeschrieben.hart)planZurueck();throw new Error((planGeschrieben.refus&&planGeschrieben.refus.text)||"Der Server hat das Speichern nicht bestätigt. Bitte den Plan neu laden und prüfen.");}
     await bestaetigungRepository.antwort({
       tag:r.weekTag, name:ma.name, maId:ma.id||null, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),   /* QCM 30.10.2026 · E1 : die Antwort trägt die Kennung, nicht nur den Namen — zwei Gleichnamige schrieben sonst eine Id (ereignisse.js:388) */
       status:"bestaetigt", snap:verdikt.snap, quelle:"tausch",
       grund:tauschGrund, stellvertretend:true, erfasstVon:tauschErfasstVon,
-    });props.updateWeek(r.weekTag,w=>{tauschImPlan(w,r,ma.name);});};
+    }).catch(e=>{planZurueck();throw e;});};
   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
   const bandUnten=bandInDerReihe(telefonHoch,view);
@@ -12223,13 +12223,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         abwesender:nmw,baustelle:clean(b.titles&&b.titles[ersatzKette.d])||clean((b.titles||[]).find(Boolean)),
         datum:isoDay(dd),funktion:clean(pd.funktion)};
       const darfEingeplant=({name,maId,funktion})=>{
-        const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m&&((maId&&m.id===maId)||clean(m.name)===clean(name)));
+        const alle=data.stammdaten.mitarbeiter||[];const ma=(maId&&alle.find(m=>m&&m.id===maId))||alle.find(m=>m&&clean(m.name)===clean(name))||null;   /* M3 audit-fix 08.12 (7) : le maId d'abord, le nom seulement en repli */
         return ma?tuer(ma,dd,clean(funktion)).erlaubt:null;};
       return(<div className="modal-bg no-print" data-anker="kette.fenster" onClick={e=>e.target===e.currentTarget&&setErsatzKette(null)}>
         <div className="modal modal-weit" {...dialogA11y(tt("Ersatzkette"))}><div className="modal-b">
-          <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n);return a&&a===z?a.id:null;}} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} zwilling={{weeks:data&&data.weeks,sd:data&&data.stammdaten,verf,antraege,qualis}/* SMART CH9 (12.11.) : le remplaçant simulé avant le oui, AUS smart.zwilling_woche */} verfuegbarGelesen={verf!=null} meldung={(n)=>{const id=maByName(data.stammdaten,n)?.id;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
+          <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n);return a&&a===z?a.id:null;}} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} zwilling={{weeks:data&&data.weeks,sd:data&&data.stammdaten,verf,antraege,qualis}/* SMART CH9 (12.11.) : le remplaçant simulé avant le oui, AUS smart.zwilling_woche */} verfuegbarGelesen={verf!=null} meldung={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n),id=a&&a===z?a.id:null;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
             drole={drole} darfEingeplant={darfEingeplant} toast={toast}
-            onWoche={(wo)=>updateWeek(weekTag,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
+            onWoche={(wo,z)=>updateWeek(weekTag,(w)=>{if(z&&typeof z.uebernehmen==="function")z.uebernehmen(w);})}/* M3 audit-fix 08.12 (6) : SEULE la case {block,tag,pi} du geste (ErsatzKetteHost → planErsatz.ersatzZelleUebernehmen), jamais tous les blocs */
             onSchliessen={()=>setErsatzKette(null)}/>
         </div></div></div>);})()}
     {zDetail&&(()=>{const b=week.blocks[zDetail.bi];const D=b&&b.days&&b.days[zDetail.d];
@@ -17801,8 +17801,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(error)throw await adminAntwortFehler(error);
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
-  const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
-    catch(e){setKonten(k=>k||[]);setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")));toast&&toast(e.message,"warn");}};
+  const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});if(kontenJetzt.current&&kontenJetzt.current.schl!==kontenSchl)return;setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
+    catch(e){if(kontenJetzt.current&&kontenJetzt.current.schl!==kontenSchl)return;setKonten(k=>k||[]);const kt=klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));setKontenFehler(kt);toast&&toast(kt,"warn");}};   /* M3 audit-fix 08.12 (17) : la réponse d'une AUTRE clé (profil changé entre-temps) ne se pose pas ; le toast dit le Klartext, jamais e.message */
   const kontenAngefragt=useRef("");const kontenGesehen=useRef(false);const kontenJetzt=useRef(null);kontenJetzt.current={darf:isAdmin||kontenLesen,schl:kontenSchl,laden:loadKonten};const kontenAnfordern=useCallback(()=>{kontenGesehen.current=true;const j=kontenJetzt.current;if(!j.darf||kontenAngefragt.current===j.schl)return;kontenAngefragt.current=j.schl;const c=kontenAusCache(j.schl);if(c)setKonten(c);else{setKonten(null);j.laden();}},[]);useEffect(()=>{if(!(isAdmin||kontenLesen))kontenGesehen.current=false;else if(kontenGesehen.current)kontenAnfordern();},[kontenSchl,isAdmin,kontenLesen,kontenAnfordern]);   /* 04.11.2026 · AUD-D01-G1-012 (2e moitié) : la liste se lit quand TEAM & ROLLEN arrive à l'écran (SichtAnker), plus au montage de Mein Konto — cache 60 s inchangé */   /* POSE-1207 (07.12.2026) : le rappel lit droit, clé et lecteur À JOUR (kontenJetzt, posé à chaque rendu) ; « déjà demandé » vaut pour UNE clé (drole|mode) — changement de profil sans remontage : la liste de la nouvelle clé se lit (bloc déjà vu : tout de suite ; bloc nouveau : à l'entrée en vue), plus de « Lädt … » sans fin ni liste d'un autre profil */
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   // 09.10.2026 : « la recherche même dans l'Einladung » — les Zugänge de la

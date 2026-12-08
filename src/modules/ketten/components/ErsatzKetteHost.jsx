@@ -27,7 +27,7 @@ import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenhe
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
 import { sGet } from "../../../lib/storage.js";
 import { gleicherName } from "../../../lib/format.js";
-import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { ersatzZelleUebernehmen } from "../../../lib/ketten/planErsatz.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
 // 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
 //  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
@@ -196,7 +196,7 @@ export default function ErsatzKetteHost({
     verrou.an = true; verrou.gesten += 1; setLaeuft(true);   // n°229a : compteur lu seulement sous la clé ketten:spaete_lesung_verworfen_1121
     // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
     try { return await fn(...a); }
-    catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
+    catch (e) { return sag({ refus: { code: "tor_fehler", text: fehlerKlartext(e) || FEHLER_WORT.unbekannt } }); }   // M3 audit-fix 08.12 (20) : le Klartext de la maison (réseau, droit, délai…), jamais l'exception brute
     finally { verrou.an = false; setLaeuft(false); }
   } : null);
 
@@ -205,7 +205,14 @@ export default function ErsatzKetteHost({
   const nachGeste = async (r) => {
     if (!sag(r)) { if (r && r.kette) setKette(r.kette); return false; }
     if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
-    if (r && r.woche && typeof onWoche === "function") onWoche(r.woche);
+    // M3 audit-fix 08.12 (6) : l'hôte reçoit, avec la semaine, de quoi poser SA case seulement ({block,tag,pi} du dossier,
+    // les champs `nachher` du geste) — jamais toute la semaine par-dessus une saisie locale pas encore partie.
+    if (r && r.woche && typeof onWoche === "function") {
+      const k = (r.kette && r.kette.kontext) || kontextVomAufrufer || {};
+      const ort = { block: k.block, tag: k.tag, pi: k.pi };
+      const nachher = (r.ergebnis && r.ergebnis.nachher) || null;
+      onWoche(r.woche, { ort, nachher, uebernehmen: (w) => ersatzZelleUebernehmen(w, r.woche, ort, nachher) });
+    }
     return true;
   };
 
