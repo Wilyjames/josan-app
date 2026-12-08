@@ -14,7 +14,7 @@
 // ============================================================
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { TodoIc } from "../todoIkon.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js"; import { tagesberichtAn, TAGESBERICHT_ANSICHT } from "../../tagesbericht/schalter.js"; import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen) ; A-ersatz (fiche TB.2 FICHE 1) : la clé du module (déjà dans la coque) ; le dépôt et la règle du module se chargent À LA DEMANDE, seulement sous la clé
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { vorratRuheVorschlaege } from "../../tagesbericht/vorratRuhe.js";   // C4 (26.11, tagesbericht:vorrat_ruhe ; AUS : la même liste)
-import { tt } from "../../../i18n.js"; import { lazy, Suspense } from "react"; import { todoAblaufZeigen } from "../../tagesbericht/ablaufSicht.js"; import { tagesberichtAblaufAn } from "../../tagesbericht/schalter.js";   // M3-AS (07.12) point 2 : cle tagesbericht:ablauf_sicht_1207 (AUS : rien de monte, rien de charge) ; sur une ligne existante (le banc tb-ersatz garde le nombre de lignes)
+import { tt } from "../../../i18n.js"; import { Suspense } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { todoAblaufZeigen } from "../../tagesbericht/ablaufSicht.js"; import { tagesberichtAblaufAn } from "../../tagesbericht/schalter.js";   // M3-AS (07.12) point 2 : cle tagesbericht:ablauf_sicht_1207 (AUS : rien de monte, rien de charge) ; sur une ligne existante (le banc tb-ersatz garde le nombre de lignes)
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
 import { frage } from "../../../lib/frage.js";
@@ -58,7 +58,7 @@ import {
   deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
-const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = lazy(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx").catch(() => ({ default: () => null })));   // M3-AS point 2 : chargee a la demande, seulement sous la cle
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r); const MeineAblaufSchritte = faul(() => import("../../tagesbericht/components/MeineAblaufSchritte.jsx").catch(() => ({ default: () => null })), { still: true });   /* M3 dispo-verw-fix-1208 (audit2-f2) : faul() au lieu d'un lazy nu — même repli (module introuvable : rien), rien pendant le chargement */   // M3-AS point 2 : chargee a la demande, seulement sous la cle
 
 // ---------- Bericht an die Leitung (producteur — audit 23.07) ----------
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque

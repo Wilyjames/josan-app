@@ -173,10 +173,9 @@ export const ablaufGesten = Object.freeze({
       }
       const vorher = aufgabeFertig(aufgabe);
       const alsRolle = ablaufSichtAn() ? meldeRolle(aufgabe, ich, rollenVon(ich)) : txt(ich.drole);   // M3-AS : le profil du compte qui porte la tâche (AUS : le profil courant, hier)
-      if (!vorher) {
-        await todos.todoStatus({ id: aufgabe.id, status: "erledigt", wer: txt(ich.name) || null,
-          rolle: alsRolle || undefined, konto: txt(ich.kontoId) });
-      }
+      // M3 audit-fix 08.12 (10) : l'étape SUIVANTE se pose d'abord, la mienne se ferme ensuite. Dans l'ordre d'hier, un
+      // échec entre les deux laissait ma tâche « erledigt » et aucune suivante — plus de bouton pour reprendre. Ici, un
+      // échec laisse ma tâche ouverte : le même geste se rejoue (la suivante déjà posée est reconnue, `schonDa`).
       for (const [i, e] of teilEmpf.entries()) {   // M3-P2 lot 2 : une tâche par partie de l'étape suivante
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: e.id, teil: i + 1,
           von: txt(ich.name) || null, drole: alsRolle || null, heute, vorgaengerId: aufgabe.id, ...(e.rolle ? { rolle: e.rolle } : {}) }));
@@ -184,6 +183,10 @@ export const ablaufGesten = Object.freeze({
       if (naechster && !schonDa && !nextTeile) {
         await todos.todoSpeichern(folgeAufgabeEntwurf({ kette, nr: naechster.nr, empfaengerId: empf.id,
           von: txt(ich.name) || null, drole: alsRolle || null, heute, vorgaengerId: aufgabe.id, ...(empf.rolle ? { rolle: empf.rolle } : {}) }));
+      }
+      if (!vorher) {
+        await todos.todoStatus({ id: aufgabe.id, status: "erledigt", wer: txt(ich.name) || null,
+          rolle: alsRolle || undefined, konto: txt(ich.kontoId) });
       }
       // puis le serveur inscrit le relais au dossier — SEULEMENT si l'appelant porte l'étape ce jour-là (sinon
       // refus nommé ; la tâche reste posée et « Weitergaben eintragen » de la GF reste le rattrapage)
@@ -262,6 +265,7 @@ export const ablaufGesten = Object.freeze({
     try {
       const { ketten, todos } = await tore();
       const alleTodos = await todosLesen(todos);
+      if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };   // M3 audit-fix 08.12 (9) : une lecture tombée n'est pas « aucune étape »
       const mein = meineFolgeAufgaben(alleTodos, kontoId, rollen);
       const raus = [];
       for (const aufgabe of mein) {
@@ -284,6 +288,7 @@ export const ablaufGesten = Object.freeze({
         raus.push({ aufgabe, nr, anzahl: kette.kontext.folge.schritte.length, name: kette.kontext.folge.modell.name,
           schritt, naechster: folgeSchritt(kette, nr + 1), ...sicht });
       }
+      if (leseFehlerFuer(LISTE_QUELLEN)) return { fehler: GELESEN_NICHT };   // M3 audit-fix 08.12 (9) : state:ketten tombé pendant la boucle (holen) — pas une liste tronquée
       if (!profilEmpfangAn()) return { schritte: raus };   // la réponse d'hier, à l'octet
       // PROFIL lot 1 : ce que le profil a déjà fait ces 7 derniers jours (sans nom) — « les autres la voient close »
       const erledigt = [];

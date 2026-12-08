@@ -12,13 +12,15 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
-import { istFehler } from "../repository.js";
+import { istFehler } from "../repository.js"; import { berlinTag } from "../../../lib/dates.js"; import { frage } from "../../../lib/frage.js"; import { auditFix1208An } from "../auditFix1208.js";   // M3 audit-fix 08.12 (24)
 import { VERTEILUNG_STIL as S, VerteilungChevron as Chevron } from "./VerteilungKarte.jsx";
 import { PROFIL_VERTEILUNG_TEXT as T, profilVerteilungRepository, profilVerteilungGrund, profilVerteilungZiel,
   profilVerteilungGruppen } from "../profilVerteilung.js";
 
 const ZAEHLER = Object.freeze([["ablaeufe", "Abläufe"], ["profil", "Schritte mit Profil"], ["teile", "Schritte mit Teilen"], ["neu", "neuer Schritt"],
   ["anwendbar", "anwendbar"], ["schon", "schon so"], ["nicht_anwendbar", "nicht anwendbar"]]);
+/** M3 audit-fix 08.12 (24) : l'instant du serveur (UTC) → le JOUR de Berlin, TT.MM.JJJJ (hier : les 10 premiers caractères UTC). */
+const datumBerlin = (iso) => { const t = iso ? berlinTag(iso) : ""; return /^\d{4}-\d{2}-\d{2}$/.test(t) ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}` : ""; };
 const ZUSTAND = Object.freeze({ schon: "schon so", gesperrt: "gesperrt", nicht_anwendbar: "nicht anwendbar" });
 
 /** @param {{ repo?: object }} props  `repo` : bancs (sinon profilVerteilungRepository). */
@@ -37,6 +39,8 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
   };
   const fehlerText = (r, generisch) => (r && r.fehler && r.fehler !== "x" ? r.fehler : generisch);
   const uebernehmen = async () => {
+    // M3 audit-fix 08.12 (24) : clé netz:audit_fix_1208 AN → une confirmation avant l'écriture (AUS : le geste d'hier, un clic)
+    if (auditFix1208An() && !(await frage({ titel: tt(T.uebernehmen), text: `${anwendbar} ${tt("Schritte")} — ${tt("jetzt übernehmen?")}`, okLabel: tt(T.uebernehmen) }))) return;
     setLaeuft(true);
     const r = await Promise.resolve().then(() => repo.uebernehmen({ stand: lesung.stand })).catch(() => ({ fehler: "x", code: null }));
     if (istFehler(r) || !r || typeof r !== "object") { setMeldung({ text: fehlerText(r, "Nicht übernommen — bitte erneut versuchen."), fehler: true }); setLaeuft(false); return; }
@@ -139,7 +143,7 @@ export default function ProfilVerteilungKarte({ repo = profilVerteilungRepositor
                 {versionen.map((v) => (
                   <li key={v.version} style={S.versionZeile} data-profil-verteilung-version={v.version} data-gilt={v.gilt === true ? "ja" : "nein"}>
                     <p style={{ ...S.versionText, margin: 0 }}><span style={S.zeileKopf}>{tt("Version")} {v.version}</span>
-                      <span style={S.zeileMeta}>{v.art === "zurueck" ? `${tt("zurückgenommen")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Schritte")} · ${v.ablaeufe} ${tt("Abläufe")}`} · {String(v.geaendert_am || "").slice(0, 10)}</span></p>
+                      <span style={S.zeileMeta}>{v.art === "zurueck" ? `${tt("zurückgenommen")}: ${tt("Version")} ${v.zurueck_auf}` : `${v.anzahl} ${tt("Schritte")} · ${v.ablaeufe} ${tt("Abläufe")}`} · {datumBerlin(v.geaendert_am)}</span></p>
                     {v.zuruecknehmbar === true ? <button type="button" className="tb-knopf" style={S.knopf} disabled={laeuft} data-profil-verteilung-geste="zurueck"
                       onClick={() => zurueck(v.version)}><LinienIcon name="zurueck" size={18} />{tt(T.zurueck)}</button> : null}
                   </li>

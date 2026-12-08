@@ -16,7 +16,7 @@ import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftTex
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
-import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js";
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // M3 audit-fix 08.12 (16)
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
@@ -2095,6 +2095,17 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
             <div className="skel skel-z mittel" />
             <div className="skel skel-z kurz" />
           </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  // M3 audit-fix 08.12 (16) : les coûts NON lus ne sont pas « 0 € » — l'erreur et « Erneut laden », aucun chiffre.
+  if (st.fehler) return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-b" data-anker="statistik.nicht-gelesen">
+          <LeseFehlerHinweis fehler onErneut={st.refresh} text={tt("Die Kosten konnten nicht gelesen werden — die Zahlen fehlen, sie sind nicht 0 €.")} />
         </div>
       </section>
     </div>

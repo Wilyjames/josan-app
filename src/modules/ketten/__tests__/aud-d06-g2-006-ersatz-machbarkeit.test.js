@@ -42,7 +42,8 @@ describe("AUD-D06-G2-006 — l'Ersatz lit la Machbarkeit du Planungsassistent", 
     const bloc = APP.slice(APP.indexOf("{ersatzKette&&(()=>{"), APP.indexOf("{zDetail&&(()=>{const b=week.blocks[zDetail.bi];"));
     expect(bloc).toContain("befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)}");
     expect(bloc).toContain("verfuegbarGelesen={verf!=null}");
-    expect(bloc).toMatch(/meldung=\{\(n\)=>\{const id=maByName\(data\.stammdaten,n\)\?\.id;return \(id&&verf&&verf\[id\]&&verf\[id\]\[isoDay\(dd\)\]\)\|\|null;\}\}/);
+    // M3 dispo-verw-fix-1208 (08.12, constat 7) : l'id se résout UNIQUE (deux homonymes : aucune déclaration, jamais celle du premier) — même lecture de state:verf
+    expect(bloc).toMatch(/meldung=\{\(n\)=>\{const sd=data\.stammdaten,a=maByName\(sd,n\),z=maByName\(\{mitarbeiter:\[\.\.\.\(\(sd&&sd\.mitarbeiter\)\|\|\[\]\)\]\.reverse\(\)\},n\),id=a&&a===z\?a\.id:null;return \(id&&verf&&verf\[id\]&&verf\[id\]\[isoDay\(dd\)\]\)\|\|null;\}\}/);
     expect(APP).toContain("const befundFor=(bi,d,bAddr,fnFest=\"\")=>{const fn=clean(fnFest)||clean(assistFn[`${bi}_${d}`])||offeneFunktion(bi,d);");
   });
 });

@@ -217,7 +217,7 @@ function FristNachholen({ thema, vorgaenger, heute }) {
       const u = await fristUmziehen({ alt: String(vorgaenger.id), neu: String(thema.id), ab: thema.gueltig_ab, heute });
       if (u && u.fehler) setFehler(String(u.fehler));
       fristenNeuLaden();
-    } finally {
+    } catch { setFehler(tt("Frist nicht übertragen — bitte erneut versuchen.")); } finally {   // M3 audit-fix 08.12 (22) : une exception se dit
       setLaeuft(false);
     }
   }

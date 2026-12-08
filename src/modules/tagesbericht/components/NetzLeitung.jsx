@@ -62,8 +62,8 @@ export default function NetzLeitung({ modelle = [], funktionen = [], repo = LREP
       setMeldung({ fehler: true, text: tt(f.text) });
       return;
     }
-    await laden();
-    setMeldung({ fehler: false, text: tt(ENTSCHEIDUNG_OK[wahl]) });
+    const neuGelesen = await laden();   // M3 audit-fix 08.12 (25) : une relecture tombée ne se cache plus sous « gespeichert »
+    setMeldung({ fehler: !neuGelesen, text: neuGelesen ? tt(ENTSCHEIDUNG_OK[wahl]) : `${tt(ENTSCHEIDUNG_OK[wahl])} ${tt("Die Liste wurde aber nicht neu gelesen — bitte „Erneut laden“.")}` });
   };
   const neuLaden = async () => {
     setLaeuft(true); setMeldung(null);

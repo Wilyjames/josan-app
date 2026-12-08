@@ -53,7 +53,7 @@ describe("X04 · le Tausch de la Disposition demande le mois AVANT d écrire", (
   it("① la fonction est bien celle qui écrit les deux fois", () => {
     expect(K, "tauschAnwenden introuvable").toBeTruthy();
     expect(K).toContain("bestaetigungRepository.antwort(");
-    expect(K).toContain("tauschImPlan(w,r,ma.name)");
+    expect(K).toContain("tauschImPlan(w,r,ma.name,{maId:ma.id,vonName:a.name,vonMaId:a.mitarbeiterId})");   // M3 dispo-verw-fix-1208 (08.12, constat 4) : l'écriture réelle passe le 4e argument
   });
 
   it("② elle demande la clôture centrale à l autorité unique de la maison", () => {

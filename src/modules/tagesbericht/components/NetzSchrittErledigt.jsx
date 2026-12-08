@@ -7,7 +7,7 @@
 //  (55000 clé serveur éteinte, réseau) : « nicht gelesen », jamais « rien à faire ». Un refus du serveur est dit en mots.
 //  Libellés (D9) : le nom de l'Ablauf du Stamm ; sans source, l'identifiant tel quel. Styles : classes existantes (tb-ablauf…).
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { meineNetzSchritte, schrittErledigt } from "../zwillingSchrittEnde.js";
 
@@ -29,6 +29,7 @@ export default function NetzSchrittErledigt({ lesen = meineNetzSchritte, erledig
   const [schritte, setSchritte] = useState(() => (Array.isArray(start) ? start : undefined));
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const verrou = useRef(false);   // M3 audit-fix 08.12 (18) : `laeuft` ne change qu'au rendu suivant — deux taps du même rendu passaient tous deux
 
   const holen = async () => {
     let r;
@@ -45,14 +46,20 @@ export default function NetzSchrittErledigt({ lesen = meineNetzSchritte, erledig
   }, [lesen, start]);
 
   const erledigt = async (z) => {
+    if (verrou.current) return;
+    verrou.current = true;
     setLaeuft(true);
     setMeldung(null);
-    let r;
-    try { r = await erledigen(z.vorgang); } catch { r = { fehler: "x", code: null }; }
-    if (!r || r.fehler !== undefined) setMeldung({ fehler: true, text: refusText(r) });
-    else setMeldung({ fehler: false, text: r.stand && r.stand !== "offen" ? "Als erledigt eingetragen." : "Gespeichert." });
-    setSchritte(await holen());
-    setLaeuft(false);
+    try {
+      let r;
+      try { r = await erledigen(z.vorgang); } catch { r = { fehler: "x", code: null }; }
+      if (!r || r.fehler !== undefined) setMeldung({ fehler: true, text: refusText(r) });
+      else setMeldung({ fehler: false, text: r.stand && r.stand !== "offen" ? "Als erledigt eingetragen." : "Gespeichert." });
+      setSchritte(await holen());   // relire après CHAQUE geste, refus compris (holen ne lève pas)
+    } finally {
+      verrou.current = false;
+      setLaeuft(false);
+    }
   };
 
   if (Array.isArray(schritte) && !schritte.length && !meldung) return null;
