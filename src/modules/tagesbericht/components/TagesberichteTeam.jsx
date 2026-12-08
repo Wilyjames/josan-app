@@ -82,6 +82,7 @@ const NUR_LESEN_REITER = Object.freeze(["cockpit", "lesen"]);
 import { kontenNamenLesen, namenMitProfil } from "../kontenNamen.js";
 // M8 heute (HOTFIX 27.11) : la carte « Heute » en tête du Cockpit et « Weiter » dans Lesen, sous tagesbericht:design SEULEMENT.
 import HeuteKarte, { heuteListe, ersterUngelesen, naechsterNach } from "./HeuteKarte.jsx";
+import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 /** n° 12 : la bande dit « Nur lesen » sous le titre des onglets où l'Admin n'écrit rien (copie gelée, la même à chaque
  *  rendu) ; sinon la liste REÇUE, le même objet. */
 const MIT_NUR_LESEN = new WeakMap();
@@ -395,7 +396,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
   const liestPerson = reiter === "lesen" && !!leser.profil;
 
   return (
-    <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined} {...(designAn() ? schrift.attribute : {})}>
+    <div className="tb-modul" data-anker="tagesbericht.team" data-design={designAn() ? "ja" : undefined} {...(designAn() ? schrift.attribute : {})} {...breitAttr()}>
       {!bandAn && !liestPerson && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.team.titel">
           <strong>{tt(zwillingAn() ? ZWILLING_TITEL : "Tagesberichte · Team")}</strong>{designAn() ? null : <> · <span className="tb-leitsatz">{tt(LEITSATZ)}</span></>}
@@ -483,6 +484,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
       {/* n° 12 (M9) : la source du repère « Nur lesen » vit dans la MÊME case (clé design seulement ; elle ne rend rien) */}
       {designAn() && dialogAn() ? <><AdminLeseQuelle onStand={setAdminLiest} />{!liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}</>
         : designAn() && !liestPerson ? <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p> : null}
+      {breitStil()}
     </div>
   );
 }

@@ -112,6 +112,15 @@ export const MEIN_PROFIL_SCHRITTE_SCHALTER = "zwilling:mein_profil_schritte_1208
 export function meinProfilSchritteAn() {
   try { return schalterAn(MEIN_PROFIL_SCHRITTE_SCHALTER) === true; } catch { return false; }
 }
+/** M3 hotfix (08.12) — « Mein digitaler Zwilling · Fokus » : clé `zwilling:mein_fokus_1208` (serveur ET client ; seule la
+ *  valeur exacte « an » allume, toute erreur = AUS). AN : le serveur ne rend plus, sous « Vom Netz gestartete Schritte », que les
+ *  étapes des fonctions DU JOUR de la personne (titulaire ou remplaçant D1), de son profil ou de ses parties (20261208034000) ;
+ *  l'écran prend toute la largeur, compte ce qu'il liste (tuiles), cartes par Vorgang triées par Frist. AUS : l'écran d'avant.
+ *  Fiche : docs/schalter/zwilling-mein-fokus-1208.md. */
+export const MEIN_FOKUS_SCHALTER = "zwilling:mein_fokus_1208";
+export function meinFokusAn() {
+  try { return schalterAn(MEIN_FOKUS_SCHALTER) === true; } catch { return false; }
+}
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */
 export function tagesberichtAn() {

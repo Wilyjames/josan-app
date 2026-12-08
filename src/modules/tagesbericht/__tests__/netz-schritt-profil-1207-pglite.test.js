@@ -34,7 +34,7 @@ const neutral = (x) => J(x).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
   .replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}(:\d{2})?)?/g, "<zeit>").replace(/:\d{13}\b/g, ":<ms>");
 /** Les md5 imprimés ; SP_MD5=<fichier> : aussi écrits dans ce fichier (le rapport de pose les recopie). */
 const zeigen = (z) => { console.log(z); if (process.env.SP_MD5) fs.appendFileSync(process.env.SP_MD5, `${z}\n`); };
-const ohneSP = (s) => s.split("\n").filter((l) => !l.includes("-- lot SP")).join("\n");
+const ohneSP = (s) => s.split("\n").filter((l) => !l.includes("-- lot SP") && !l.includes("-- lot MF")).join("\n");   // M3 hotfix 08.12 : + les lignes « -- lot MF » (20261208034000, clé zwilling:mein_fokus_1208 AUS, sans effet)
 const FUNKTIONEN = ["netz_schritt_erledigt(uuid)", "netz_schritt_ende_meine()"];
 const KOERPER = `select coalesce(jsonb_object_agg(p.oid::regprocedure::text, p.prosrc), '{}'::jsonb) r from pg_proc p
   where p.oid in (${FUNKTIONEN.map((f) => `'public.${f}'::regprocedure`).join(", ")})`;
@@ -138,7 +138,7 @@ async function batterie(db, tag) {
 let W; let B; let H; let HB;
 const AN_WELT = () => (process.env.SP_BASIS ? B : W);
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [MIGRATION, "20261208010500_netz_ende_fakten.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql"] })]);   // M3-NE (08.12) : 20261208010500 exige 20261207210500 — hors du monde B avec elle (ajout de liste)
+  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [MIGRATION, "20261208010500_netz_ende_fakten.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql", "20261208034000_zwilling_mein_fokus.sql"] })]);   // M3-NE (08.12) : 20261208010500 exige 20261207210500 — hors du monde B avec elle (ajout de liste)
   await seed(W); await seed(B);
   H = helfer(W); HB = helfer(B);
 }, 900_000);
