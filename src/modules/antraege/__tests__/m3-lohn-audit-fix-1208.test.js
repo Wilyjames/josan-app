@@ -1,5 +1,5 @@
 // ============================================================
-//  M3 · 08.12.2026 — AUDIT LOHN, CÔTÉ VORSCHUSS (n°1, 2, 16, 22, 27).
+//  M3 · 08.12.2026 — AUDIT LOHN, CÔTÉ VORSCHUSS (n°1, 2, 16, 22, 27) — n°2 : le mois du Ausweg passe par `lohnabzugZielMonat` même sous AUS.
 //  Rien ici ne touche un montant : on mesure le MOIS choisi, les refus, et
 //  l'échéance de la tranche suivante. Semis au préfixe de banc, aucun nom réel.
 // ============================================================
@@ -65,11 +65,30 @@ describe("n°2 — échéance dans un mois clos : l'écran propose le mois suiva
     expect(r.geschlossenVon).toBe("2026-09");
     expect(r.abzuege.map((z) => [z.monat, z.betrag])).toEqual([["2026-10", 300]]);
   });
+  it("AUS : le mois du Ausweg passe par `lohnabzugZielMonat` — un mois suivant « freigegeben » pour cet homme est sauté", async () => {
+    const g = await genehmigt();
+    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "P-GF", rolle: "chefin" });
+    await sSet("state:lohnfreigabe", { [`2026-10|${MA.id}`]: { status: "freigegeben" } });
+    const r = await abzugBestaetigenMitAusweg({ l: { id: g.id },
+      bestaetigen: ({ monat = null, ...rest } = {}) => repo.vorschussAbziehen({ ...rest, monat, ausweg: !!monat, abgezogenVon: "P-LOHN" }),
+      fragen: () => true });
+    expect(r.abzuege.map((z) => [z.monat, z.betrag])).toEqual([["2026-11", 300]]);
+  });
+  it("AUS : le Ausweg n'écrit jamais dans un mois libéré — Freigaben illisibles ou douze mois libérés : refus", async () => {
+    const g = await genehmigt();
+    const frei = {}; for (let m = 10; m <= 21; m++) { const y = 2026 + Math.floor((m - 1) / 12); frei[`${y}-${String(((m - 1) % 12) + 1).padStart(2, "0")}|${MA.id}`] = { status: "freigegeben" }; }
+    frei[`2027-10|${MA.id}`] = { status: "freigegeben" };
+    await sSet("state:lohnfreigabe", frei);
+    await expect(repo.vorschussAbziehen({ id: g.id, monat: "2026-10", ausweg: true, abgezogenVon: "P-LOHN" })).rejects.toThrow(/bereits freigegeben/);
+    const n = await repo.vorschussAbziehen({ id: g.id, monat: "2026-10", abgezogenVon: "P-LOHN" });   // sans Ausweg, AUS : le mois demandé tel quel (comportement d'avant)
+    expect(n.abzuege.map((z) => z.monat)).toEqual(["2026-10"]);
+  });
   it("l'écran Lohnabzüge passe la coupe du Vorschuss par `abzugBestaetigenMitAusweg`, plafond pris sur le mois réservé", () => {
     const src = readFileSync(new URL("../../lohn/components/LohnabzuegeTab.jsx", import.meta.url), "utf8");
     const abziehen = src.slice(src.indexOf("const abziehen = async"), src.indexOf("const wirklich ="));
     expect(abziehen).toMatch(/abzugBestaetigenMitAusweg\(/);
     expect(abziehen).toMatch(/verfuegbarFuer\(a\.name, zielMonat \|\| /);
+    expect(abziehen).toMatch(/monat: zielMonat, ausweg: !!zielMonat,/);
   });
 });
 

@@ -41,7 +41,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 import { KLAERUNG_QK, klaerungRepository } from "../ln/klaerung.js";
 import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../ln/lnMonatSperre.js";
 import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
-// M3 08.12 (audit Lohn n°5) : `lohnKlaerungRepository` n'est plus appelé d'ici (mois clos → cloche dispo:lohn seule) — ligne gardée
+import { tagDeutsch } from "../zeitbefund/zeitTag.js";   // M3 08.12 (audit Lohn n°5) : mois clos → plus de `lohnKlaerungRepository.anlegen` (la Klärung refuse un cas neuf dans un mois CLOS, L08) ; la cloche dispo:lohn seule (jour, ziel lohnauto/monat) + Verlauf ; l'Ist ne bouge pas
 import { cbarKlasse, naechsteAktion, ohneEmoji, startZeit, wochenBlickTage } from "./maPlanLogik.js";
 import { MaErinnerungen, MaFreieTage, MaIcon, MaTreffpunkt } from "./maPlanSchirm.jsx";
 import { MaWocheKalender } from "./maWocheKalender.jsx";
@@ -158,7 +158,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
     // la saisie ordinaire (le verrou du dépôt de paie reste derrière).
-    try{const lesung=mon?abschlussRepository.istGeschlossen(mon):null;zu=!!(mon&&await ((await import("../lohn/auditFix1208.js")).auditFix1208An()?lesung:Promise.race([lesung,new Promise(r=>setTimeout(()=>r(false),800))])));}   /* P002-7 : hors ligne 7 s · M3 08.12 (n°28, lohn:audit_fix_1208) : AN, plus de course de 800 ms qui rend « ouvert » un mois clos */
+    try{zu=!!(mon&&await Promise.race([abschlussRepository.istGeschlossen(mon),new Promise(r=>setTimeout(()=>r(false),800))]));}   /* P002-7 : hors ligne cette lecture durait 7 s avant tout retour à l écran */
     catch(err){console.warn("[ma] Abschluss-Stand",err);}
     if(zu){
       const a=await frage({titel:tt("Monat abgeschlossen — Korrektur anfragen?"),
@@ -167,13 +167,13 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
         okLabel:tt("Korrektur anfragen")});
       if(!a||!a.ok)return false;
-      // M3 08.12 (n°5) : la Klärung refuse un cas neuf dans un mois CLOS (L08)
-      // → la cloche dispo:lohn seule ; l'Ist ne bouge pas
-      try{
+      try{const tagIso=isoDay(dd)||String(dd||e.date||"").slice(0,10);
         await notificationsRepository.sende({an:"dispo:lohn",typ:"lohn_klaerung",
           prioritaet:"wichtig",id:`ist-nach-abschluss:${e.id}`,
           titel:"Ist-Zeit nach Monatsabschluss",
-          text:`${name} · ${monthLabel(mon)} · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohn"}});
+          text:`${name} · ${tagDeutsch(tagIso)} (${monthLabel(mon)}) · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohnauto",tab:"monat",monat:mon}});
+        logEreignis({domaene:"lohn",aktion:"ist_korrektur_nach_abschluss",akteur:name,ref:{monat:mon,schicht:e.id,tag:tagIso||null,baustelle:e.baustelle||null,name},
+          nachher:`${von}–${bis}`,grund:a.text,details:{was:"ist_zeit",planMin:e.net}}).catch(err=>console.warn("[ma] Ist-Korrektur-Verlauf",err));
         toast(tt("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet."));
       }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;

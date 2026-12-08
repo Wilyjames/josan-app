@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat } from "./schalter.js"; import { vorschussZielMonat, vorschussMonatZu, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
+import { stornoGleicherMonat } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -829,7 +829,7 @@ const kv = {
   //  de S19 : « un message générique qui ne nomme pas le droit »).
   // ============================================================
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null }) {
+    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null, ausweg = false }) {   // M3 08.12 (n°2) : `ausweg` = le mois vient de « Auf <Folgemonat> buchen? »
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -840,12 +840,12 @@ const kv = {
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
-    const lohnMonat = await vorschussZielMonat(String(monat || faellig || jetztIso).slice(0, 7), a.mitarbeiterId);   // M3 08.12 (n°16, lohn:audit_fix_1208) : AN, un mois « freigegeben » pour cet homme est sauté ; AUS : tel quel
+    const lohnMonat = await vorschussZielMonat(String(monat || faellig || jetztIso).slice(0, 7), a.mitarbeiterId, { ausweg: !!(ausweg && monat) });   // M3 08.12 (n°2 hors clé : mois du Ausweg ; n°16 sous lohn:audit_fix_1208) : un mois « freigegeben » pour cet homme est sauté ; AUS hors Ausweg : tel quel
     // ⑥ le mois de paie ARRÊTÉ ne reçoit plus d'argent retiré.
     if (/^\d{4}-\d{2}$/.test(lohnMonat)) {
-      let zu;
-      zu = await vorschussMonatZu(lohnMonat, abschlussRepository);   // M3 08.12 (n°27) : AUS = `istGeschlossen`, le doute ne fabrique pas un refus ;
-      // AN (+ lohn:sperre_failclosed) : un verrou illisible lève « Sperrstand nicht lesbar », jamais « abgeschlossen »
+      let zu; await vorschussSperrstandPruefen(lohnMonat, abschlussRepository);   // M3 08.12 (n°27, clé + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », jamais « abgeschlossen »
+      try { zu = await abschlussRepository.istGeschlossen(lohnMonat); }
+      catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
       if (zu) throw new Error(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
     }
     // L'historique des coupes déjà faites — c'est lui qui interdit la seconde

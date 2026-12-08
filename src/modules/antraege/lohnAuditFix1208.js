@@ -1,21 +1,48 @@
 // ============================================================
-//  M3 · 08.12.2026 — AUDIT LOHN, LES GARDES DU VORSCHUSS (n°16, 22, 27).
+//  M3 · 08.12.2026 — AUDIT LOHN, LES GARDES DU VORSCHUSS (n°2, 16, 22, 27).
 //  Posées ici et appelées en UNE ligne depuis repository.js : les numéros de
-//  ligne que le Gate Sweep cite dans ce fichier ne bougent pas.
-//  Sous AUS `lohn:audit_fix_1208` : exactement la lecture d'avant.
+//  ligne que le Gate Sweep cite dans ce fichier ne bougent pas. Le verrou du
+//  mois (`abschlussRepository.istGeschlossen`) reste écrit DANS la porte.
+//  Sous AUS `lohn:audit_fix_1208` : exactement la lecture d'avant, sauf le
+//  mois choisi par l'issue « Auf <Folgemonat> buchen? » (n°2, chemin neuf).
 // ============================================================
-import { auditFix1208An, monatZuGelesen } from "../lohn/auditFix1208.js";
+import { auditFix1208An } from "../lohn/auditFix1208.js";
+import { lohnabzugZielMonat } from "../kraftstoff/repository.js";   // import statique : kraftstoff n'importe pas antraege (pas de cycle)
+import { sGetStand } from "../../lib/storage.js";
+import { sperreFailClosedAn, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";
 
-/** n°16 — le mois de la coupe passe par `lohnabzugZielMonat` (règle du 10.11 : une paie « freigegeben » ne change
- *  plus → premier mois non libéré pour cet homme). AUS, mois non daté, sans maId, ou lecture tombée : le mois tel quel. */
-export async function vorschussZielMonat(lohnMonat, maId) {
-  if (!auditFix1208An() || !/^\d{4}-\d{2}$/.test(String(lohnMonat || "")) || !maId) return lohnMonat;
-  try { const { lohnabzugZielMonat } = await import("../kraftstoff/repository.js"); return (await lohnabzugZielMonat(lohnMonat, maId)) || lohnMonat; }
+const LOHN_FREIGABE_KEY_V = "state:lohnfreigabe";   // = lohn/repository.js#LOHN_FREIGABE_KEY (même clé que kraftstoff)
+
+/** Le mois de la coupe passe par `lohnabzugZielMonat` (règle du 10.11 : une paie « freigegeben » ne change plus →
+ *  premier mois non libéré pour cet homme).
+ *  - n°2 (hors clé) : le mois vient de l'issue « Auf <Folgemonat> buchen? » (`ausweg`). Chemin neuf : il n'écrit
+ *    JAMAIS dans un mois libéré. Sans maId, Freigaben illisibles, ou mois d'arrivée encore libéré : refus.
+ *  - n°16 (clé) : le mois d'échéance ; AUS, mois non daté, sans maId, ou lecture tombée : le mois tel quel. */
+export async function vorschussZielMonat(lohnMonat, maId, { ausweg = false } = {}) {
+  const ym = String(lohnMonat || "");
+  if (!/^\d{4}-\d{2}$/.test(ym)) return lohnMonat;
+  if (ausweg) {
+    if (!maId) throw new Error(`Abzug auf ${ym} nicht möglich — Vorschuss ohne Mitarbeiter-Zuordnung, Lohnfreigabe nicht prüfbar`);
+    const ziel = (await lohnabzugZielMonat(ym, maId)) || ym;
+    const { wert, gefallen } = await sGetStand(LOHN_FREIGABE_KEY_V, {});
+    if (gefallen) throw new Error(`Lohnfreigaben nicht lesbar (${ziel}) — bitte neu laden`);
+    const f = (wert || {})[`${ziel}|${String(maId).trim()}`];
+    if (f && f.status === "freigegeben") throw new Error(`Lohn ${ziel} ist bereits freigegeben — Abzug nicht gebucht`);
+    return ziel;
+  }
+  if (!auditFix1208An() || !maId) return lohnMonat;
+  try { return (await lohnabzugZielMonat(ym, maId)) || lohnMonat; }
   catch { return lohnMonat; }   // le doute ne reporte pas
 }
 
-/** n°27 — voir `monatZuGelesen` (lohn/auditFix1208.js). */
-export const vorschussMonatZu = (lohnMonat, abschlussRepository) => monatZuGelesen(lohnMonat, abschlussRepository, "Vorschuss-Abzug");
+/** n°27 (clé + `lohn:sperre_failclosed`) — un verrou ILLISIBLE lève « Sperrstand nicht lesbar », jamais
+ *  « abgeschlossen » (que l'écran prendrait pour une invitation à reporter). Sinon rien : la porte lit
+ *  ensuite `abschlussRepository.istGeschlossen` comme avant. */
+export async function vorschussSperrstandPruefen(lohnMonat, abschlussRepository) {
+  if (!auditFix1208An() || !sperreFailClosedAn() || typeof abschlussRepository.sperrStand !== "function") return;
+  let stand; try { stand = await abschlussRepository.sperrStand(lohnMonat); } catch { stand = "unbekannt"; }
+  if (stand === "unbekannt") throw sperreUnbekanntFehler("Vorschuss-Abzug", lohnMonat);
+}
 
 /** n°22 — un Vorschuss déjà coupé ne part pas à la corbeille : la paie (`uebersicht` filtre `geloescht`) ne verrait plus la coupe. */
 export function loeschSperre(abzuege) {

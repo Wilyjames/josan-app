@@ -3,9 +3,9 @@
 //
 //  read_from["lohn:audit_fix_1208"] === "an" allume les correctifs du circuit
 //  Lohn qui changent un comportement visible sans être un bug franc (n°16, 18,
-//  21, 22, 27, 28, 29-33). Absent / toute autre valeur = AUS : le comportement
+//  22, 27, 29-33 ; n°21 et 28 retirés). Absent / toute autre valeur = AUS : le comportement
 //  d'avant, mot pour mot. Aucun calcul de paie ne passe par cette clé : elle
-//  choisit un mois ouvert, débloque ou ajoute un refus, ou répare un texte.
+//  choisit un mois ouvert, ajoute un refus, ou répare un texte.
 //  Fiche : docs/schalter/lohn-audit-fix-1208.md
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";

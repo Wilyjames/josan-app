@@ -27,7 +27,7 @@ import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import {
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
-import { heuteMonat, berlinTag } from "../../lib/dates.js"; import { auditFix1208An } from "../lohn/auditFix1208.js";   // M3 08.12 audit Lohn n°21
+import { heuteMonat, berlinTag } from "../../lib/dates.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { glockeErledigtRaeumtAn, glockeIdWennAn } from "../notifications/erledigtRaeumt.js";   /* n°1061-a */
 // 04.09.2026 — LA RÉVISION D'UNE DÉCISION TRANCHÉE (audit ENTSCHEIDUNGEN-OHNE-
@@ -141,8 +141,8 @@ const norm = (s) => {   // T40 e5 : le corps est dans fuelreqRein.js ; le nom lo
 export const LOHNABZUG_STATUS = ["vorgeschlagen", "bestaetigt", "abgelehnt"];
 
 /** Mois de paie « AAAA-MM » — celui d'aujourd'hui par défaut. */
-const monatKey = (d = new Date()) => (auditFix1208An() ? String(berlinTag(d) || "").slice(0, 7) || `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}` :   // M3 08.12 (audit Lohn n°21, lohn:audit_fix_1208) : le mois de BERLIN, pas celui de l'horloge de l'appareil
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
+const monatKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 
 /** Le mois de paie SUIVANT — « 2026-09 » → « 2026-10 », « 2026-12 » →
  *  « 2027-01 ». Rend "" si on ne lui donne pas un mois : un refus n'invente
@@ -2097,11 +2097,11 @@ const kv = {
     const alt = (S.lohnabzuege || []).find((l) => l.id === id);
     if (!alt) throw new Error("Lohnabzug nicht gefunden");
     if (alt.status !== "vorgeschlagen") throw new Error("Lohnabzug bereits bearbeitet");
-    // 17.09.2026 (Gate Sweep ④), revu M3 08.12 (audit Lohn n°3) — le refus N'EXIGE PLUS un mois ouvert. Refuser
-    // n'écrit rien dans la paie (aucune bewegung, aucune ligne confirmée : la dette reste) ; le verrou bloquait la
-    // seule issue d'une proposition faite avant la clôture, qui restait « vorgeschlagen » pour toujours.
-    // (La confirmation, elle, garde son verrou et son issue « Folgemonat » : lohn/abzugFolgeMonat.js.)
-    // (ligne gardée : les numéros de ligne cités plus bas ne bougent pas)
+    // 17.09.2026 (Gate Sweep ④) — et le mois de la retenue : refuser un abzug
+    // referme un compte de paie pour `alt.monat`. Sa sœur `lohnabzugBestaetigen`
+    // demande déjà ce verrou ; refuser d'un côté ce qu'on laisse entrer de
+    // l'autre ne protège rien.
+    await monatsTor(String(alt.monat || "").slice(0, 7));
     const neu = { ...alt, status: "abgelehnt", abgelehntGrund: clean(grund) || null,
       bestaetigtVon: bearbeiter || null, bestaetigtAm: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S,
@@ -2494,7 +2494,7 @@ const kv = {
   async lohnabzuege(monat = null) {
     const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     return (S.lohnabzuege || [])
-      .filter((l) => !monat || l.monat === monat || (auditFix1208An() && String(l.monat || "").slice(0, 7) === String(monat).slice(0, 7)))   // M3 08.12 (audit n°21, clé) : « 2026-11-15 » appartient au mois 2026-11
+      .filter((l) => !monat || l.monat === monat)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   },
 

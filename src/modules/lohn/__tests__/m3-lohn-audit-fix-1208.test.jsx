@@ -1,6 +1,6 @@
 // ============================================================
-//  M3 · 08.12.2026 — AUDIT LOHN, CÔTÉ ÉCRANS ET PORTES (n°3, 4, 5, 10-13,
-//  18, 21, 27-33). Aucun montant de paie n'est calculé ici : on mesure les
+//  M3 · 08.12.2026 — AUDIT LOHN, CÔTÉ ÉCRANS ET PORTES (n°4, 5, 10-13,
+//  18, 27, 29-33 ; n°3, 21 et 28 retirés après revue : leurs bancs gardent l'ancien comportement). Aucun montant de paie n'est calculé ici : on mesure les
 //  refus, les mois choisis, les gardes et les textes. Semis de banc, aucun nom réel.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -38,17 +38,14 @@ beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k
 afterEach(() => { karte({}); });
 
 // ------------------------------------------------------------
-describe("n°3 — refuser une retenue carburant après la clôture", () => {
-  it("le refus passe sur un mois clos ; la confirmation garde son verrou", async () => {
+describe("Gate Sweep ④ — le refus d'une retenue carburant garde son verrou de mois (n°3 retiré)", () => {
+  it("refuser sur un mois clos est refusé comme avant ; la confirmation garde aussi son verrou", async () => {
     await sSet("state:fuelreq", { lohnabzuege: [
-      { id: "la-1", maId: MA.id, maName: MA.name, betrag: 12.5, monat: "2026-10", status: "vorgeschlagen", grund: "Differenz", createdAt: "2026-10-20T10:00:00.000Z" },
-      { id: "la-2", maId: MA.id, maName: MA.name, betrag: 7, monat: "2026-10", status: "vorgeschlagen", grund: "Differenz", createdAt: "2026-10-21T10:00:00.000Z" }] });
+      { id: "la-1", maId: MA.id, maName: MA.name, betrag: 12.5, monat: "2026-10", status: "vorgeschlagen", grund: "Differenz", createdAt: "2026-10-20T10:00:00.000Z" }] });
     await zu("2026-10");
-    const r = await kraftstoffRepository.lohnabzugAblehnen({ id: "la-1", grund: "falsche Person", bearbeiter: "P-LOHN" });
-    expect(r === undefined || r === null || typeof r === "object").toBe(true);
-    const liste = await kraftstoffRepository.lohnabzuege();
-    expect(liste.find((l) => l.id === "la-1").status).toBe("abgelehnt");
-    await expect(kraftstoffRepository.lohnabzugBestaetigen({ id: "la-2", bearbeiter: "P-LOHN" })).rejects.toThrow(/2026-10 ist abgeschlossen/);
+    await expect(kraftstoffRepository.lohnabzugAblehnen({ id: "la-1", grund: "falsche Person", bearbeiter: "P-LOHN" })).rejects.toThrow(/2026-10 ist abgeschlossen/);
+    await expect(kraftstoffRepository.lohnabzugBestaetigen({ id: "la-1", bearbeiter: "P-LOHN" })).rejects.toThrow(/2026-10 ist abgeschlossen/);
+    expect((await kraftstoffRepository.lohnabzuege()).find((l) => l.id === "la-1").status).toBe("vorgeschlagen");
   });
 });
 
@@ -77,7 +74,7 @@ describe("n°4 — Fuhrpark-Abzug sur un mois clos : l'issue « Folgemonat »", 
 });
 
 // ------------------------------------------------------------
-describe("n°5 / n°28 — correction d'Ist demandée par le Mitarbeiter après la clôture", () => {
+describe("n°5 — correction d'Ist demandée par le Mitarbeiter après la clôture", () => {
   it("la porte de la Klärung refuse tout cas neuf dans un mois clos (le chemin d'avant ne pouvait pas aboutir)", async () => {
     await zu("2026-10");
     await expect(lohnKlaerungRepository.anlegen({ name: MA.name, monat: "2026-10", schicht: "s1", grund: "Ist" }, MA.name)).rejects.toThrow(/geschlossen/);
@@ -89,12 +86,18 @@ describe("n°5 / n°28 — correction d'Ist demandée par le Mitarbeiter après 
     expect(zweig).toMatch(/an:"dispo:lohn"/);
     expect(zweig).toMatch(/deine Ist-Zeit bleibt unverändert/);
     const glocke = zweig.slice(zweig.indexOf("notificationsRepository.sende("));
-    expect(glocke.slice(0, glocke.indexOf("});"))).not.toMatch(/titel:tt\(/);   // la cloche au Lohn reste en allemand nu (NotificationCenter traduit au rendu)
+    const ruf = glocke.slice(0, glocke.indexOf("});"));
+    expect(ruf).not.toMatch(/titel:tt\(/);   // la cloche au Lohn reste en allemand nu (NotificationCenter traduit au rendu)
+    expect(ruf).toMatch(/\$\{tagDeutsch\(tagIso\)\}/);   // le jour, pas seulement le mois
+    expect(ruf).toMatch(/ziel:\{view:"lohnauto",tab:"monat",monat:mon\}/);
+    expect(zweig).toMatch(/logEreignis\(\{domaene:"lohn",aktion:"ist_korrektur_nach_abschluss"/);
   });
-  it("n°28 : sous la clé, plus de course de 800 ms qui rend « ouvert » un mois clos", () => {
+  it("n°28 retiré : la course de 800 ms reste (hors ligne la page attendrait ~7 s), sans import dynamique", () => {
     const src = quelle("../../ma/MaPlan.jsx");
     const zeile = src.split("\n").find((z) => z.includes("abschlussRepository.istGeschlossen(mon)"));
-    expect(zeile).toMatch(/auditFix1208An\(\)\?lesung:Promise\.race/);
+    expect(zeile).toMatch(/await Promise\.race\(\[abschlussRepository\.istGeschlossen\(mon\),new Promise\(r=>setTimeout\(\(\)=>r\(false\),800\)\)\]\)/);
+    expect(zeile).not.toMatch(/import\(/);
+    expect(src).not.toMatch(/auditFix1208/);   // plus d'import dynamique neuf (MAX_ASSETS) : MaPlan ne lit plus la clé
   });
 });
 
@@ -182,18 +185,15 @@ describe("n°18 — plafond : repli sur maId (clé)", () => {
 });
 
 // ------------------------------------------------------------
-describe("n°21 — le mois d'une retenue carburant (clé)", () => {
-  it("lohnabzuege(mois) : AUS la clé exacte seule ; AN aussi une ligne datée au jour", async () => {
+describe("n°21 retiré — le mois d'une retenue carburant reste celui d'avant (entrée de la paie)", () => {
+  it("lohnabzuege(mois) : la clé exacte seule, clé d'audit AN ou AUS", async () => {
     await sSet("state:fuelreq", { lohnabzuege: [
       { id: "a", maId: MA.id, betrag: 1, monat: "2026-11", status: "bestaetigt" },
       { id: "b", maId: MA.id, betrag: 2, monat: "2026-11-15", status: "bestaetigt" }] });
     expect((await kraftstoffRepository.lohnabzuege("2026-11")).map((l) => l.id).sort()).toEqual(["a"]);
     karte({ [AUDIT_FIX_1208_SCHALTER]: "an" });
-    expect((await kraftstoffRepository.lohnabzuege("2026-11")).map((l) => l.id).sort()).toEqual(["a", "b"]);
-  });
-  it("monatKey : sous la clé, le mois de Berlin", () => {
-    const src = quelle("../../kraftstoff/repository.js");
-    expect(src).toMatch(/const monatKey = \(d = new Date\(\)\) => \(auditFix1208An\(\) \? String\(berlinTag\(d\)/);
+    expect((await kraftstoffRepository.lohnabzuege("2026-11")).map((l) => l.id).sort()).toEqual(["a"]);
+    expect(quelle("../../kraftstoff/repository.js")).not.toMatch(/auditFix1208/);
   });
 });
 
