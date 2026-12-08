@@ -17,7 +17,7 @@
 import { berlinDatum } from "../../../lib/dates.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { abwesenheitWirkung, nachrichtEinfuegen } from "../../abwesenheit/wirkung.js";   // u-app1-d : setStatus pose le refus par nachrichtEinfuegen (P095-F2)
+import { abwesenheitWirkung, nachrichtEinfuegen, maVonAntrag } from "../../abwesenheit/wirkung.js";   // u-app1-d : setStatus pose le refus par nachrichtEinfuegen (P095-F2)
 import { frischerWert } from "../../../lib/bugs947/frischerWert.js";
 
 const SRC = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -61,6 +61,9 @@ async function ablehnen({ dazwischen = null } = {}) {
     berlinDatum,   // LOT C 11.11 (P095-F4) : le message de refus dit la date à l'allemande
     nachrichtEinfuegen,   // LOT C 11.11 (P095-F2) : le refus se pose par sa clef dérivée (la vraie fonction du module)
     maByName: (sd, n) => (sd.mitarbeiter || []).find((m) => m.name === n) || null,
+    // ma-audit-fix-1208 G3/G4 : le refus se retrouve d'abord par la maId (maVonAntrag, la vraie fonction) et sonne la cloche
+    // du Mitarbeiter (notificationsRepository.sende) — la cloche n'écrit pas state:msgs : le compte de ce banc ne bouge pas.
+    maVonAntrag, notificationsRepository: { sende: async () => {} },
   };
   const namen = Object.keys(stubs);
   const setStatus = new Function(...namen,
