@@ -38,7 +38,7 @@ const ANSCHALTEN = `import("/src/data/backendFlag.js").then((m) => m._readFromFu
 let server, browser, basis;
 beforeAll(async () => {
   server = await createServer({ root: WURZEL, configFile: path.join(WURZEL, "vite.config.js"), logLevel: "error",
-    server: { port: 0, host: "127.0.0.1", hmr: false }, optimizeDeps: { noDiscovery: false } });
+    server: { port: 0, host: "127.0.0.1", hmr: false, watch: null }, optimizeDeps: { noDiscovery: false } });
   await server.listen();
   basis = "http://127.0.0.1:" + server.httpServer.address().port;
   browser = await chromium.launch({ args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
