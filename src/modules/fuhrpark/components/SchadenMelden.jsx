@@ -14,6 +14,8 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { auditFix1208An } from "../auditFix1208.js";   // AUDIT 08.12 (C3, clé fuhrpark:audit_fix_1208)
 import { schadenJedesFahrzeugAn, schadenHandfahrtAn, genutzteFahrzeuge, schadenFehler, SCHADEN_ARTEN, SCHADEN_ART_WORT, SCHADEN_TEXTE, SCHADEN_MAX_TAGE, unfallVerletztHinweis } from "../schadenMelden.js"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn } from "../../../data/backendFlag.js";   // audit L6 (30.11) · C35 : le blessé est renvoyé au Verbandbuch (AUS fuhrpark:unfall_verletzt_hinweis_1130 : rien)
 
+/** AUDIT 08.12 (G5) : la clef d'UNE déclaration, gardée d'un essai à l'autre. */
+function neuerSchadenRuf() { return "fz-schaden-" + ((typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); }
 const lokal = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 16); };
 
 export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrten = [], me = {}, toast, an, nurLesen = false }) {
@@ -38,7 +40,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
     if (fotoPrep) { setFehler(tt("Foto wird vorbereitet … bitte kurz warten")); return; }
     const f = schadenFehler({ art, beschreibung: text, zeitpunkt: zp.toISOString(), spaetGrund: spaet, fahrzeugId: fzId, genutzt });
     if (f) { setFehler(tt(f)); return; }
-    lauf.current = true; if (!rufRef.current) rufRef.current = "fz-schaden-" + ((typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+    lauf.current = true; if (!rufRef.current) rufRef.current = neuerSchadenRuf();
     setBusy(true); setFehler("");
     try {
       const fa = foto ? await fotosAblegen([foto], `Schaden-${fzId}`) : { ids: [], ohneNetz: false };

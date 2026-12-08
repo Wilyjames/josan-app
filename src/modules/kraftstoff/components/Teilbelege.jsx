@@ -10,7 +10,7 @@
 //  Classes existantes de la maison seulement (aucune feuille neuve) ; aucun uuid affiché ; aucune <select> native.
 //  Logique : ../mehrereBelege.js ; portes : repository.js (fin de fichier).
 // ============================================================
-import { Children, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -78,8 +78,8 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
   const idsRef = useRef(null);   // les ids des fichiers, gardés jusqu'au succès (même règle que BelegNachreichen, S148-5)
   const ids = (n) => { if (idsRef.current && idsRef.current.length === n) return idsRef.current; idsRef.current = Array.from({ length: n }, () => uid()); return idsRef.current; };
   const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G10) : l'envoi attend la préparation
-  const fotosRef = useRef([]); fotosRef.current = fotos;   // G11 : la liste à jour (deux choix rapprochés ne s'écrasent plus)
-  const sperre = useRef(null); if (!sperre.current) sperre.current = einmalig();   // G11 : double appui
+  const fotosRef = useRef([]); useEffect(() => { fotosRef.current = fotos; }, [fotos]);   // G11 : la liste à jour (deux choix rapprochés ne s'écrasent plus)
+  const sperre = useRef(einmalig());   // G11 : double appui
   const lesen = (liste) => {
     const n = ++ocrLauf.current;
     setOcr(null); setTickets([]); setUngelesen([]);
@@ -107,7 +107,7 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     if (!sperre.current.nehmen()) return;   // G11 : le second appui ne renvoie pas
     if (b === 0 && auditFix1208An()) {   // C7 : un ticket à 0 € se confirme (comme le premier Beleg, TankBlattBeleg)
-      let ja = false; try { ja = await frage({ titel: tt("Beleg mit 0 € senden?"), text: tt("Nur, wenn es ein weiteres Foto desselben Tickets ist."), okLabel: tt("Ja, 0 € senden"), gefahr: false }); } catch { ja = false; }
+      const ja = await frage({ titel: tt("Beleg mit 0 € senden?"), text: tt("Nur, wenn es ein weiteres Foto desselben Tickets ist."), okLabel: tt("Ja, 0 € senden"), gefahr: false }).catch(() => false);
       if (!ja) { sperre.current.geben(); return; }
     }
     setBusy(true);

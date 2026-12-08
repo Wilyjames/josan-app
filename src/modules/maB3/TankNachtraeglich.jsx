@@ -35,7 +35,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
   const idsRef = useRef(null);
   const ids = () => { if (!idsRef.current || idsRef.current.length !== fotos.length) idsRef.current = fotos.map(() => uid()); return idsRef.current; };
   const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G9) : l'envoi attend la préparation
-  const sperre = useRef(null); if (!sperre.current) sperre.current = einmalig();
+  const sperre = useRef(einmalig());
   const waehlen = async (ev) => {
     const files = [...(ev.target.files || [])]; ev.target.value = "";
     if (!files.length) return;

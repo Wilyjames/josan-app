@@ -30,12 +30,12 @@ function useLohnEntscheidungen(abzug) {
   const [liste, setListe] = useState([]);
   const [stand, setStand] = useState(0);
   useEffect(() => {
-    if (!offen) { setListe([]); return undefined; }
+    if (!offen) return undefined;
     let aktiv = true;
     lohnEntscheidungenLesen().then((x) => { if (aktiv) setListe(x); }).catch(() => {});
     return () => { aktiv = false; };
   }, [offen, abzug && abzug.id, stand]);
-  return [liste, () => setStand((n) => n + 1)];
+  return [offen ? liste : [], () => setStand((n) => n + 1)];
 }
 
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : NaN; };

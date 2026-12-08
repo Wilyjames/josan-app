@@ -1015,7 +1015,7 @@ const kv = {
           antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT, kennzeichen: fz.kennzeichen || null,
           erledigtAm: jetztIso } });
       if (a.maId) fzAnfrageAntworten(a.id, (antwortId) => fpMelden({ an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
-        id: antwortId, titel: neu.entscheidung === "bewilligt" ? "Fahrzeug-Anfrage bewilligt" : neu.entscheidung === "abgelehnt" ? "Fahrzeug-Anfrage abgelehnt" : "Fahrzeug-Anfrage beantwortet",
+        id: antwortId, titel: "Fahrzeug-Anfrage beantwortet",
         text: `${fz.kennzeichen || "Das Fahrzeug"} — ${FZ_ANFRAGE_FAHRZEUG_ENTFERNT}`,
         ziel: { tab: "profil" } }));
     }

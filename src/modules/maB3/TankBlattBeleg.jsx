@@ -11,7 +11,7 @@
 //  (kraftstoff/components/MeineAnfragen.jsx), même clef d'envoi gardée d'un essai à l'autre. La saisie du MA fait foi ;
 //  le montant lu (OCR) n'est qu'un Vorschlag. Banc : src/modules/maB3/__tests__/tank-senden-palette.test.jsx.
 // ============================================================
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // n°189 (AUS)
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
@@ -46,8 +46,8 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
   const ocrLauf = useRef(0);
   const dateiIdsRef = useRef(null);
   const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G10) : fichiers en préparation — l'envoi attend
-  const fotosRef = useRef([]); fotosRef.current = fotos;   // G9 : la liste à jour, pas celle du rendu où le choix a commencé
-  const sperre = useRef(null); if (!sperre.current) sperre.current = einmalig();   // G10 : un seul envoi à la fois, même sur double appui
+  const fotosRef = useRef([]); useEffect(() => { fotosRef.current = fotos; }, [fotos]);   // G9 : la liste à jour, pas celle du rendu où le choix a commencé
+  const sperre = useRef(einmalig());   // G10 : un seul envoi à la fois, même sur double appui
   const dateiIds = (anzahl) => {   // gardés d'un essai à l'autre : un double clic ou un essai rejoué rend le même envoi
     const g = dateiIdsRef.current;
     if (g && g.length === anzahl) return g;

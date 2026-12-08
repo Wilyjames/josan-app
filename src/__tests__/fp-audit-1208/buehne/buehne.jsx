@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- scène de banc, jamais servie par l app */
 // ============================================================
 //  AUDIT 08.12.2026 — LA SCÈNE DES BANCS ET DES CAPTURES (fp-audit-1208).
 //  Monte les VRAIS composants touchés, avec la vraie feuille de style de la

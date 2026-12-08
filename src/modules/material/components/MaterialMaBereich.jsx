@@ -93,6 +93,9 @@ function meineBaustellen(weeks, maName) {
 //  matériel, le rendre, accepter ou REFUSER une remise sont des actes qui
 //  chargent ou déchargent une personne : ils ne naissent que d'elle. Restent
 //  lus : ce qu'elle détient, ses QR, son Verlauf, ses remises en attente.
+/** AUDIT 08.12 (G7) : l'id d'une photo d'Übergabe (gardé par carte d'un essai à l'autre). */
+function neueUebergabeFotoId() { return "matan-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); }
+
 export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId: openIdRoh, openEinheit=null, onOpenConsumed, updateWeek, nurLesen = false, startScan = false }) {
   const mat = useMaterial();
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
@@ -152,7 +155,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   // second clic pendant l'envoi : plus de seconde confirmation), et la photo garde
   // son id d'un essai à l'autre (un essai rejoué ne pose pas un second fichier).
   const kartenLauf = useRef(new Set()); const [kartenBusy, setKartenBusy] = useState({}); const kartenFotoIds = useRef({});
-  const fotoIdFuer = (id) => kartenFotoIds.current[id] || (kartenFotoIds.current[id] = "matan-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
+  const fotoIdFuer = (id) => kartenFotoIds.current[id] || (kartenFotoIds.current[id] = neueUebergabeFotoId());
   const karteGeste = async (id, fn) => {
     if (kartenLauf.current.has(id)) return;
     kartenLauf.current.add(id); setKartenBusy((x) => ({ ...x, [id]: true }));

@@ -18,12 +18,12 @@ import { uebernahmeStatusSperre } from "./logic.js";
 export { uebernahmeStatusSperre };
 export const RUECKGABE_FREMD_TEXT = "Nur der aktuelle Fahrer oder der Fuhrpark darf die Rückgabe unterschreiben";   // = repository.js#protokollAnlegen (Q58)
 
+function istFuhrparkRolle(rolle) { try { return schreibRollen("fuhrpark", null).includes(clean(rolle)); } catch { return false; } }
 /** Le refus de la porte pour une Rückgabe signée par `maId` (null = permise). */
 export function rueckgabeFremdSperre(fahrzeug, { maId = null, rolle = null } = {}) {
   const halter = clean(fahrzeug && fahrzeug.mitarbeiterId);
   if (!halter) return null;
-  let fuhrpark = false; try { fuhrpark = schreibRollen("fuhrpark", null).includes(clean(rolle)); } catch { fuhrpark = false; }
-  if (fuhrpark) return null;
+  if (istFuhrparkRolle(rolle)) return null;
   return clean(maId) === halter ? null : RUECKGABE_FREMD_TEXT;
 }
 

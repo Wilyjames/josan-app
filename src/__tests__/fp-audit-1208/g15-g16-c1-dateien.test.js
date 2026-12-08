@@ -66,7 +66,7 @@ describe("G15 — la cloche « Lohnabzug » du MA mène à sa carte (clé fuhrpa
   it("AN : ziel = profil", async () => { karte["fuhrpark:audit_fix_1208"] = "an"; expect((await vorschlag()).ziel).toEqual({ tab: "profil" }); });
   it("AUS : ziel d'hier (antr)", async () => { expect((await vorschlag()).ziel).toEqual({ tab: "antr" }); });
   it("meineAbzugMeldungen : une ligne par retenue, la plus récente", async () => {
-    const { meineAbzugMeldungen } = await import("../../modules/fuhrpark/components/MeineAbzuege.jsx");
+    const { meineAbzugMeldungen } = await import("../../modules/fuhrpark/meineAbzuege.js");
     const l = meineAbzugMeldungen([
       { id: "fp-lohnabzug-ma:x1", typ: "fuhrpark_lohnabzug", titel: "Bußgeld: Abzug vom Lohn vorgeschlagen", text: "30,00 €", created_at: "2026-12-01T08:00:00Z" },
       { id: "fp-lohnabzug-ma:x1", typ: "fuhrpark_lohnabzug", titel: "Bußgeld: vom Lohn abgezogen", text: "30,00 € — Lohn 2026-12", created_at: "2026-12-02T08:00:00Z" },
