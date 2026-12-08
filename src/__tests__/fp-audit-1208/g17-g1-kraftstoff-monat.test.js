@@ -54,7 +54,7 @@ describe("G17 — Rückzahlung après la clôture du mois de la demande", () => 
   });
   it("« fehlendes Geld » se constate encore après la clôture", async () => {
     const { tx } = await novemberAnfrage(); dezember();
-    const b = await kraftstoffRepository.vorschussFehlend({ transaktionId: tx.id, grund: "nie abgerechnet" }, "KF");
+    const b = await kraftstoffRepository.vorschussFehlend({ transaktionId: tx.id, grund: "nie abgerechnet" }, "KF", "kraftstoff");
     expect(b && b.betrag).toBeLessThan(0);
   });
 });
@@ -62,7 +62,7 @@ describe("G17 — Rückzahlung après la clôture du mois de la demande", () => 
 describe("G1 — retenue Kraftstoff proposée directement sur le premier mois ouvert", () => {
   it("mois demandé clos : la proposition passe sur le suivant", async () => {
     const { tx } = await novemberAnfrage();
-    await kraftstoffRepository.vorschussFehlend({ transaktionId: tx.id, grund: "nie abgerechnet" }, "KF");
+    await kraftstoffRepository.vorschussFehlend({ transaktionId: tx.id, grund: "nie abgerechnet" }, "KF", "kraftstoff");
     dezember();
     const r = await kraftstoffRepository.lohnabzugVorschlagen({ maId: MA.id, maName: MA.name, monat: "2026-11", bearbeiter: "KF" });
     expect(r.monat).toBe("2026-12");
