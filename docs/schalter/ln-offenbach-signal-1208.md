@@ -44,31 +44,82 @@ M3-LN, 08.12.2026 (branche `m3/ln-offenbach-signal-1208`, base production c7856f
    carte, aucune couleur en dur). Captures 440 / 1280, clair / sombre : scène
    `src/modules/projekte/__tests__/browser/ln-versand-stand-1208.(html|jsx)`.
 
-## Préparé en PROPOSITION (validation de la propriétaire)
+## Liens du Netz R39 / S109 — décidé et ALLUMABLE (règle d'allumage du 08.12)
 
-- `src/lib/zwilling/drahtLnOffenbach1208.js` : **R39** `glocke:ln_ruecklauf_bestaetigt` *meldet* `ln_anforderung#3` (jumeau de R03)
-  et **S109** *startet* `einsatz_zur_rechnung` (jumeau de S41). « offen » jusqu'au « Ja » de la Leitung
-  (`tagesbericht_draht_entscheidungen`, plafond 1) ; niveau ≤ 1 : proposer, la GF décide ; aucun `schutz` des étapes
-  contourné (einsatz_zur_rechnung#4 « kunde », #8 « unumkehrbar »).
-- **Non encore accroché** (fichier neuf, importé par aucun fichier) : il reste à poser, avec la porte visuelle des écrans
-  « Verbindungen » / propositions, une ligne dans `supabase/functions/netz-vorschlaege/index.ts` (catalogue :
-  `drahtKatalogLnOffenbach(…, lnOffenbachSchalter(karte))`) et dans `netzVerbindungen.js` / `netzVorschlaege.js` (textes),
-  puis **redéployer netz-vorschlaege**. La ligne actuelle du catalogue est figée par `t15bis-accroches.test.js` : la
-  changer demande d'ajuster cette assertion avec son lot.
-- `katalog.js` ENDE_FAKT `"ln_anforderung#3": "glocke:ln_ruecklauf_bestaetigt"` (et sa copie `netz_schritt_ende_katalog`) :
-  seulement après le « Ja » à R39 (la règle n'y admet qu'un lien `meldet` validé).
+Vorschlag retenu (M3-LN, règle « plus rien n'est livré avec la clé éteinte ») : les deux liens sont **accrochés sous la
+même clé**, pas laissés « à décider » :
+
+- `src/lib/zwilling/drahtLnOffenbach1208.js` : **R39** `glocke:ln_ruecklauf_bestaetigt` *meldet* `ln_anforderung#3` (jumeau
+  de R03) et **S109** *startet* `einsatz_zur_rechnung` (jumeau de S41).
+- Accroches : `supabase/functions/netz-vorschlaege/index.ts` (même lecture de la carte, `drahtKatalogLnOffenbach(…,
+  lnOffenbach)` à l'extérieur du catalogue), `netzVerbindungen.js` (écran « Verbindungen »), `netzVorschlaege.js` (le
+  « wenn » des propositions). AUS = le même objet qu'hier. `LAUF_VERSION` = `netz-vorschlaege 2026-12-08.1`.
+- Sécurité inchangée : sous AN, les deux liens apparaissent **« offen »** ; rien ne démarre tant que la Leitung n'a pas
+  dit « Ja » dans « Verbindungen » (`tagesbericht_draht_entscheidungen`, plafond stufe 1 = proposer ; la GF décide la
+  proposition). Les `schutz` des étapes restent (einsatz_zur_rechnung#4 « kunde », #8 « unumkehrbar »).
+- **netz-vorschlaege est à REDÉPLOYER** pour que le serveur propose R39 / S109 (témoin : `LAUF_VERSION`). Sans
+  redéploiement, la clé AN allume tout le reste ; seuls ces deux liens attendent.
+- `katalog.js` ENDE_FAKT `"ln_anforderung#3": "glocke:ln_ruecklauf_bestaetigt"` (et `netz_schritt_ende_katalog`) : non
+  posé — la règle n'y admet qu'un lien `meldet` déjà validé (« Ja » à R39) ; c'est un geste après la décision de la
+  Leitung, pas une clé.
 
 ## Mise en service
 
 - **ln-mail n'est PAS à redéployer** : aucune ligne de la fonction de bord ne change ; tout est dans la base.
-- Poser la migration (staging d'abord), puis `read_from["ln:offenbach_signal_1208"] = "an"`.
-- Inverse : `supabase/rollback/20261208003400_ln_offenbach_signal_inverse.sql` (refuse 55000 sous la clé ; retire le job
-  pg_cron, 2 déclencheurs et 7 fonctions ; les cloches émises restent ; aucun DELETE).
+- **netz-vorschlaege EST à redéployer** (R39 / S109) : `npx supabase functions deploy netz-vorschlaege --project-ref <ref> --use-api`.
+- Poser la migration 20261208003400 (staging d'abord).
+
+### Allumer (SQL)
+
+```sql
+update public.app_config set value = value || '{"ln:offenbach_signal_1208":"an"}'::jsonb where key = 'read_from';
+-- le filet « LN der KW » exige aussi ln:projekt_buero_1203 = "an" (déjà AN en prod au 08.12, lu par M3 01:56Z)
+```
+
+### Éteindre (SQL)
+
+```sql
+update public.app_config set value = value - 'ln:offenbach_signal_1208' where key = 'read_from';
+-- puis, seulement si l'on veut retirer le code : supabase/rollback/20261208003400_ln_offenbach_signal_inverse.sql
+-- (refuse 55000 tant que la clé est AN ; retire le job pg_cron, 2 déclencheurs, 7 fonctions ; les cloches émises restent ; aucun DELETE)
+```
+
+### Compte à blanc en prod (lecture seule, des nombres seulement — à lancer par M3, je n'ai aucun accès prod)
+
+Ce que l'allumage changerait **au premier passage** (rien n'est écrit par ces requêtes) :
+
+```sql
+-- 1) retours en attente : AUCUNE cloche rétroactive (le déclencheur ne voit que les INSERT/UPDATE futurs) — pour mémoire :
+select count(*) as ruecklauf_offen from public.ln_mail_eingang where status not in ('bestaetigt','verworfen');
+-- 2) cloches « LN der KW … » du premier lundi (ou d'un appel manuel) : nombre de Kästen Büro de la KW passée sans LN,
+--    chacune × destinataires de dispo:lnb + dispo:chefin (glocke_empfaenger, master compris) ;
+--    la fonction elle-même n'est appelable qu'AN, d'où ce comptage par sa sous-requête (lecture seule) :
+with p as (select (date_trunc('week', now() at time zone 'Europe/Berlin')::date - 7) as montag)
+select count(*) as kaesten_ohne_ln,
+       (select count(*) from public.glocke_empfaenger('dispo:lnb')) as empf_lnb,
+       (select count(*) from public.glocke_empfaenger('dispo:chefin')) as empf_chefin
+from p, public.ln_offenbach_ln_fehlt_kaesten(p.montag,
+  (select value::jsonb from public.app_state where key = 'state:projekte'),
+  (select value::jsonb from public.app_state where key = 'state:dokumente'));
+-- 3) tâches / Abläufe démarrés : 0 (R39 / S109 « offen » tant que la Leitung n'a pas dit « Ja »)
+-- 4) lignes de paie : 0 (aucune table de paie lue ni écrite)
+```
+
+(`state:projekte` / `state:dokumente` : les clés que lit `ln_offenbach_ln_fehlt_pruefen` (migration, l. 282 / 286) ;
+la fonction `_kaesten` est en lecture seule et n'exige pas la clé.)
+
+### Paie
+
+Aucun montant de paie ne change sous AN : aucune table ni fonction de paie n'est lue ou écrite (cloches, déclencheurs
+sur ln_mail_eingang, droit d'import Rechnungsausgang pour lnb — facture sortante, pas paie —, écran Stand, liens Netz
+plafonnés à stufe 1).
 
 ## Bancs
 
 - `src/modules/projekte/lnVersand/__tests__/ln-offenbach-signal-1208-pglite.test.js` (serveur ; monde avec / sans la migration).
-- `src/lib/zwilling/__tests__/ln-offenbach-draht-1208.test.js` (liens proposés, noyau netzLauf).
+- `src/lib/zwilling/__tests__/ln-offenbach-draht-1208.test.js` (liens R39 / S109, noyau netzLauf, accroches edge / Verbindungen / textes AUS et AN).
+- voisins ajustés : `t15bis-accroches.test.js` (la ligne du catalogue avec l'enveloppe), `netz-t2-starter-1204.test.js` (LAUF_VERSION) ;
+  `docs/schalter/ETAT-CIBLE.json` (+ la clé, banc t12).
 - `src/modules/ln/__tests__/ln-offenbach-rechnungsausgang-1208.test.jsx` (import pour lnb, montage).
 - `src/modules/projekte/lnVersand/__tests__/ln-versand-stand-1208.test.jsx` (Stand je KW).
 
