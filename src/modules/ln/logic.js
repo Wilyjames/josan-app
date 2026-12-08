@@ -24,7 +24,7 @@ import { weekEinsaetze, buildAbsences, isAbsent } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { isX, clean, gleicherName, splitUhrzeit } from "../../lib/format.js";
-import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js"; import { meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaIdRein.js"; import { lnRecZaehltNicht, abgeleitetZaehlt } from "./digitalOhneDokument.js";   /* M3 08.12 : « digital » sans document (ln:digital_ohne_dokument_zaehlt_nicht_1208) */   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
+import { istStorniert } from "../../lib/istStorniert.js"; import { lnDigitalHinweisAn } from "../../lib/dokument/lnL1Schalter.js"; import { meineZelleImTeam, lnZustaendigPerson } from "../../lib/sakraMaIdRein.js"; import { lnRecZaehltNicht } from "./digitalOhneDokument.js";   /* M3 08.12 : « digital » sans document (ln:digital_ohne_dokument_zaehlt_nicht_1208) */   /* P75 · QCM D6 */   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
@@ -236,7 +236,7 @@ export const LN_STATUS_META = {
 /** Un Leistungsnachweis EXISTE pour la Schicht (516) : accepté comme fichier,
  *  ou dérivé du plan et rangé (signé ou à signer). « Ohne LN » ne compte
  *  plus une Schicht dont le document est né. */
-export const lnVorhanden = (status) => status === "akzeptiert" || (status === "abgeleitet" && abgeleitetZaehlt()) || status === "unterschrieben";   // M3 08.12 : sous ln:abgeleitet_zaehlt_nicht_1208 (AUS), un LNW du plan NON signé n'est pas un LN
+export const lnVorhanden = (status) => status === "akzeptiert" || status === "abgeleitet" || status === "unterschrieben";
 export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.angefordert).farbe;
 
 // ------------------------------------------------------------

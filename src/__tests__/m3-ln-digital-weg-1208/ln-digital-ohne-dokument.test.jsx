@@ -17,7 +17,6 @@ import { Karte, Plan } from "../../modules/maDesign2/plan/Plan.jsx";
 import { lnDigitalAnSetzen } from "../../modules/maDesign2/plan/lnDigitalAn.js";
 import { planPalette, PALETTE_ICH } from "../../modules/maDesign2/seedPalette.plan.js";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { abgeleiteteSid } from "../../lib/schichtId.js";
 import { mapStatus, lnVorhanden, deckenderLn, lnRecMitInhalt, lnKey } from "../../modules/ln/logic.js";
 import { dossierStatusVonRec } from "../../modules/ln/dossier.js";
 import { lnEinreichungen } from "../../modules/ln/lnTafelStand.js";
@@ -25,9 +24,10 @@ import { lnAnfrageErfuellt } from "../../modules/ln/anfrageErfuellt.js";
 import { ausKlassisch } from "../../modules/ln/postfachAdapter.js";
 import { lnManagementListe } from "../../modules/ln/management.js";
 import * as dod from "../../modules/ln/digitalOhneDokument.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 
-const { lnDigitalOhneDokumentSetzen, lnAbgeleitetZaehltNichtSetzen, LN_DIGITAL_OHNE_DOKUMENT_SCHALTER, LN_ABGELEITET_ZAEHLT_NICHT_SCHALTER } = dod;
-afterEach(() => { lnDigitalOhneDokumentSetzen(null); lnAbgeleitetZaehltNichtSetzen(null); lnDigitalAnSetzen(null); });
+const { lnDigitalOhneDokumentSetzen, LN_DIGITAL_OHNE_DOKUMENT_SCHALTER } = dod;
+afterEach(() => { lnDigitalOhneDokumentSetzen(null); lnDigitalAnSetzen(null); });
 
 const TAG = "28.12-03.01.27";
 const K = (d) => lnKey(TAG, 0, d);
@@ -35,19 +35,23 @@ const DIGITAL = { st: "digital", wer: "MA-1", quelle: "mitarbeiter", ts: "2026-1
 const MIT_DATEI = { ...DIGITAL, fileId: "f-1", fname: "LN.pdf" };
 const HUELLE = { st: "", wer: "MA-1", quelle: "mitarbeiter", ts: "2026-12-30T08:00:00.000Z", korrektur_1208: { st_vorher: "digital", quelle_vorher: "mitarbeiter", ts: "2026-12-08T03:00:00Z", migration: "20261208025500" } };
 const beide = (fn) => { lnDigitalOhneDokumentSetzen(false); const aus = fn(); lnDigitalOhneDokumentSetzen(true); const an = fn(); lnDigitalOhneDokumentSetzen(null); return { aus, an }; };
-// (b) la SECONDE clé, séparée (décision M3) : le LNW du plan non signé
-const beideB = (fn) => { lnAbgeleitetZaehltNichtSetzen(false); const aus = fn(); lnAbgeleitetZaehltNichtSetzen(true); const an = fn(); lnAbgeleitetZaehltNichtSetzen(null); return { aus, an }; };   // chaque aide rend la carte (AUS) : pas de fuite d'un test à l'autre
 
 describe("1208 · la clé", () => {
-  it("le nom des deux clés, et AUS par défaut (carte vide)", () => {
+  it("le nom de la clé, AUS sur carte vide, AN quand read_from porte « an » (état livré)", () => {
     expect(LN_DIGITAL_OHNE_DOKUMENT_SCHALTER).toBe("ln:digital_ohne_dokument_zaehlt_nicht_1208");
-    expect(LN_ABGELEITET_ZAEHLT_NICHT_SCHALTER).toBe("ln:abgeleitet_zaehlt_nicht_1208");
     expect(dod.lnDigitalOhneDokumentAn()).toBe(false);
-    expect(dod.lnAbgeleitetZaehltNichtAn()).toBe(false);
+    schalterLeserSetzen(() => ({ "ln:digital_ohne_dokument_zaehlt_nicht_1208": "an" }));
+    try {
+      expect(dod.lnDigitalOhneDokumentAn()).toBe(true);
+      expect(mapStatus(DIGITAL)).toBe("angefordert");
+      expect(mapStatus(MIT_DATEI)).toBe("eingereicht");
+    } finally { schalterLeserSetzen(null); }
+    schalterLeserSetzen(() => ({ "ln:digital_ohne_dokument_zaehlt_nicht_1208": "aus" }));
+    try { expect(dod.lnDigitalOhneDokumentAn()).toBe(false); } finally { schalterLeserSetzen(null); }
   });
-  it("les deux clés sont indépendantes : (a) seule ne touche pas « abgeleitet », (b) seule ne touche pas « digital »", () => {
+  it("le LNW du plan non signé (« abgeleitet ») n'est PAS touché : la clé AN le compte toujours", () => {
     expect(beide(() => lnVorhanden("abgeleitet"))).toEqual({ aus: true, an: true });
-    expect(beideB(() => mapStatus(DIGITAL))).toEqual({ aus: "eingereicht", an: "eingereicht" });
+    expect(dod.LN_ABGELEITET_ZAEHLT_NICHT_SCHALTER).toBeUndefined();   // point (b) retiré de la branche
   });
 });
 
@@ -86,11 +90,7 @@ describe("1208 · « digital » sans document ne compte plus (sous AN)", () => {
     expect(beide(() => ausKlassisch({ [K(2)]: DIGITAL }).eintraege.length)).toEqual({ aus: 1, an: 0 });
     expect(beide(() => ausKlassisch({ [K(2)]: HUELLE }).eintraege.length)).toEqual({ aus: 0, an: 0 });
   });
-  it("lnVorhanden (clé b) : un LNW du plan NON signé (abgeleitet) n'est plus un LN ; signé ou accepté le reste", () => {
-    expect(beideB(() => lnVorhanden("abgeleitet"))).toEqual({ aus: true, an: false });
-    expect(beideB(() => lnVorhanden("unterschrieben"))).toEqual({ aus: true, an: true });
-    expect(beideB(() => lnVorhanden("akzeptiert"))).toEqual({ aus: true, an: true });
-  });
+
 });
 
 // Le LN-Management (KPI « Ohne LN ») sur un vrai gabarit de semaine.
@@ -110,14 +110,7 @@ describe("1208 · LN-Management : ces journées redeviennent « LN fehlt »", ()
     expect(r.aus).toEqual(["eingereicht", true]);
     expect(r.an).toEqual(["angefordert", true]);
   });
-  it("LNW du plan à signer (Entwurf vide), clé b : plus compté ; signé : compté", () => {
-    const dok = (unterschriften) => [{ id: "d1", vorlage: "LNW-FWD", zustand: unterschriften.length ? "unterschrieben" : "Entwurf", version: 1, erstelltAm: "2026-12-29", sids: [abgeleiteteSid(TAG, 0, 1), abgeleiteteSid(TAG, 0, 2)], unterschriften, zuErgaenzen: [] }];
-    const leer = beideB(() => { const e = tag(lnManagementListe(semaine(), {}, null, dok([])), 2); return [e.lnStatus, e.needsLn]; });
-    expect(leer.aus).toEqual(["abgeleitet", false]);
-    expect(leer.an).toEqual(["abgeleitet", true]);
-    const sig = beideB(() => tag(lnManagementListe(semaine(), {}, null, dok([{ id: "z1" }])), 2).needsLn);
-    expect(sig).toEqual({ aus: false, an: false });
-  });
+
 });
 
 // ---- Le bouton côté Mitarbeiter : retiré, même si la porte serveur disait oui ----
