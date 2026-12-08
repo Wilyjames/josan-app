@@ -26,6 +26,7 @@ import { teilannahmeFehltAn } from "../repository.js";   // BA-05 : la case « D
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, meinMaterialOhneUnterwegs, istAblehnungsGegenbuchung, maVerlaufWort, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle, matQrKennung, matDeepZiel, MAT_QR_ERSETZT, mengenJeEinheit, stueckGanzFehler, normName } from "../logic.js"; import { nichtGesendetIds, nichtGesendetHinweisIds, NICHT_GESENDET_WORT, maRueckgabeAnzeige, ohneUngesendete, mitGeparkten, ausstehendeRueckgaben } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (G13 Material, C8)
 import MaterialFotoAnhang from "./MaterialFotoAnhang.jsx"; import VerlustMaMelden from "./VerlustMaMelden.jsx";   // H-MAT volet MA : rien sans les deux clés
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -147,6 +148,16 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const [aktiv, setAktiv] = useState(null); // artikel
   const [aktivEinheit, setAktivEinheit] = useState(null);
   const [uebergabeDetails, setUebergabeDetails] = useState({});
+  // AUDIT 08.12 (G7) : une carte d'Übergabe, UN geste à la fois (double appui,
+  // second clic pendant l'envoi : plus de seconde confirmation), et la photo garde
+  // son id d'un essai à l'autre (un essai rejoué ne pose pas un second fichier).
+  const kartenLauf = useRef(new Set()); const [kartenBusy, setKartenBusy] = useState({}); const kartenFotoIds = useRef({});
+  const fotoIdFuer = (id) => kartenFotoIds.current[id] || (kartenFotoIds.current[id] = "matan-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
+  const karteGeste = async (id, fn) => {
+    if (kartenLauf.current.has(id)) return;
+    kartenLauf.current.add(id); setKartenBusy((x) => ({ ...x, [id]: true }));
+    try { await fn(); } finally { kartenLauf.current.delete(id); setKartenBusy((x) => { const n = { ...x }; delete n[id]; return n; }); }
+  };
   // Bloc 22 : une Übergabe déjà répondue (abgelehnt), storniert ou
   // fehlgeschlagen ne se représente plus au Mitarbeiter.
   // n°311 : ni une remise dont la marchandise est DÉJÀ RENTRÉE au Lager —
@@ -180,6 +191,15 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       + `\n${tt("Ausgabe in Prüfung")} · ${tt("Quelle")}: ${von}`;
   };
 
+  // AUDIT 08.12 (G13, partie Material — clé fuhrpark:audit_fix_1208) : un QR scanné
+  // alors que le Material est chargé mais VIDE (ou illisible) restait sans réponse :
+  // rien ne s'ouvrait, rien ne se disait, et le lien restait pendu. Il se dit et se rend.
+  const g13An = auditFix1208An();
+  useEffect(() => {
+    if (!g13An || !openId || mat.laedt || inventar.length) return;
+    toast && toast(tt(mat.fehler ? "Material konnte nicht geladen werden — QR bitte später erneut scannen" : "Artikel nicht gefunden (QR veraltet?)"), "warn");
+    onOpenConsumed && onOpenConsumed();
+  }, [g13An, openId, mat.laedt, mat.fehler, inventar.length, toast, onOpenConsumed]);
   useEffect(() => {
     if (!openId || !inventar.length) return;
     const ziel = matDeepZiel(openId, inventar), a = ziel.artikel;   // K4-QR-NEU : un QR renouvelé rend l'ancien caduc
@@ -244,8 +264,8 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             {["defekt","beschaedigt"].includes(uebergabeDetails[b.id]?.zustand)&&
               <label className="lbl">{tt("Mängel beschreiben (Pflicht)")}
                 <textarea className="inp ta" rows={3} value={uebergabeDetails[b.id]?.maengel||""} placeholder={tt("Mängel beschreiben (Pflicht)")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),maengel:e.target.value}}))}/></label>}
-            <MaterialFotoAnhang foto={uebergabeDetails[b.id]?.foto||null} nurLesen={nurLesen} onFehler={(m)=>toast&&toast(m,"err")}
-              onFoto={(pf)=>{setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));if(pf)toast&&toast(tt("Foto/Dokument angehängt ✓"));}} />
+            <MaterialFotoAnhang foto={uebergabeDetails[b.id]?.foto||null} nurLesen={nurLesen} onFehler={(m)=>toast&&toast(m,"err")} vorbereitung={!!uebergabeDetails[b.id]?.vorbereitung} onVorbereitung={(v)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),vorbereitung:v}}))}
+              onFoto={(pf)=>{delete kartenFotoIds.current[b.id];setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));if(pf)toast&&toast(tt("Foto/Dokument angehängt ✓"));}} />
             {/* Bloc 21 : les TROIS issues du destinataire — tout, partie, rien. */}
             {uebergabeDetails[b.id]?.teil&&<div className="ma-mat-handover-info">
               {/* n°312 : on ne peut recevoir que ce qui est là, et il ne
@@ -315,17 +335,17 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   déjà traduite visiblement active tant que la photo n'est pas
                   ouverte, puisqu'elle dit déjà quoi faire. Elle se décide au
                   même endroit. */}
-              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="voll"
-                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
+              <button className="ma-mat-return" disabled={nurLesen||!!kartenBusy[b.id]||!!uebergabeDetails[b.id]?.vorbereitung||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="voll"
+                title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>karteGeste(b.id,async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
                 if(!await frage({titel:tt("Material geprüft und ALLES erhalten?"),gefahr:false,okLabel:tt("Ja, alles erhalten")}))return;
-                try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
+                try{let fotoId=null;if(d.foto){fotoId=fotoIdFuer(b.id);await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
-                  toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
+                  toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}})}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
                 ?<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teil" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
-                :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={async()=>{
+                :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen||!!kartenBusy[b.id]||!!uebergabeDetails[b.id]?.vorbereitung} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>karteGeste(b.id,async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{}; if(!clean(d.notiz)){toast&&toast(tt(MA_GRUND_PFLICHT),"err");return;} /* BA-05 · DÉCISION M1 (12.11.2026, option B) : le motif se dit AVANT l'envoi, par issue, même hors ligne — la dette ci-dessous est tranchée. */
                   // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
@@ -350,7 +370,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   // comme MA_ANSICHT_SPERRWORT dans roles.js, et le compte du
                   // banc n291 ⑨ se révise alors expressément, pas en silence.
                   // Le verrou du magasin reste l'autorité dans les deux cas.
-                  try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
+                  try{let fotoId=null;if(d.foto){fotoId=fotoIdFuer(b.id);await saveFile(fotoId,d.foto);}
                     await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten,restFehlt:!!d.restFehlt});   /* BA-05 · la case ; sous AUS la porte ne la lit pas */
                     // 06.09.2026 · S42, 2e CONFIRMATION — LA TEILANNAHME N'A PAS
                     // DE FEUILLE : ce toast est LA SEULE phrase que l'homme lit
@@ -363,10 +383,10 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     const strittigAuf=transferQuelle(b, bewegungen);
                     toast&&toast(strittigAuf
                       ?`${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
-                      :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
-              <button className="btn-ghost sm" disabled={nurLesen}
+                      :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}})}>◐ {tt("Teilannahme bestätigen")}</button>}
+              <button className="btn-ghost sm" disabled={nurLesen||!!kartenBusy[b.id]||!!uebergabeDetails[b.id]?.vorbereitung}
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt(MA_GRUND_PFLICHT)}
-                onClick={async()=>{
+                onClick={()=>karteGeste(b.id,async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
                 // n°291 : le motif est Pflicht (repository l. 338) — on le dit
@@ -386,7 +406,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                 // collés l'un à l'autre) : seule la DESTINATION était fausse.
                 if(!await frage({titel:tt("Material wirklich KOMPLETT ablehnen?"),gefahr:false,
                   okLabel:tt("Ja, komplett ablehnen"),details:wohinStrittig(b)||tt("Es geht zurück ins Lager.")}))return;
-                try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
+                try{let fotoId=null;if(d.foto){fotoId=fotoIdFuer(b.id);await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
                   // 06.09.2026 · S42, 2e CONFIRMATION — LA FEUILLE DIT OÙ, LE
                   // TOAST NE LE DISAIT PAS. La feuille du refus nomme A depuis
@@ -396,7 +416,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   const strittigAuf=transferQuelle(b, bewegungen);
                   toast&&toast(strittigAuf
                     ?`${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
-                    :tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}}}>✗ {tt("Ablehnen")}</button>
+                    :tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}})}>✗ {tt("Ablehnen")}</button>
             </div>
           </article>;})}</div></div></section>}
 
@@ -505,7 +525,10 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const [foto, setFoto] = useState(null); const fotoRef = useRef(null);   // V-15 (11.11) : le champ fichier natif (anglais) se cache derrière un bouton de la maison
   const [notiz, setNotiz] = useState("");
   const [zustand, setZustand] = useState("einsatzbereit");
-  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.561
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);
+  // AUDIT 08.12 (G8) : un geste à la fois (serrure synchrone, l'état `busy` arrive après le rendu) et un
+  // `clientRequestId` gardé d'un essai à l'autre : un essai rejoué après une réponse perdue ne pose pas une 2e sortie.
+  const buchLauf = useRef(false); const buchRuf = useRef(null); const rueckFotoId = useRef(null);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.561
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const meineDavon = mein.filter((m) => m.artikelId === artikel.id);
   // DÉCISION 08.08 — le second scan de la MÊME unité est refusé, et il l'est
@@ -546,6 +569,9 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
 
   const buchen = async (typ) => {
     if (nurLesen) return toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+    if (buchLauf.current) return;
+    buchLauf.current = true;
+    if (!buchRuf.current) buchRuf.current = "mat-ma-" + ((typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
     setBusy(true);
     try {
       if (typ === "nehmen") {
@@ -553,21 +579,23 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         // planification du MA (pas de chantier fantôme par faute de frappe).
         await mat.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe", einheitNr,
           gueltigeBaustellen: baustellen.length ? baustellen : undefined,
-          baustelle, menge, wer: maName, empfaenger: maName, empfaengerId: maId, zustand, notiz });
+          baustelle, menge, wer: maName, empfaenger: maName, empfaengerId: maId, zustand, notiz, clientRequestId: buchRuf.current });
         const mengeFuerPlan=einheitNr?1:Number(menge); // BA-05 · E1 : le porteur de ce rappel (l.478) convertit lui-même en TOTAL par planMengeNachEntnahme (juge du gel, audit ba-16 du 12.11) — d'ici part la quantité prise
         if(vorgabe&&vorgabe.wi!=null&&vorgabe.bi!=null&&vorgabe.mi!=null&&normName(baustelle)===normName(vorgabe.baustelle)&&onPlanMengeAendern&&mengeFuerPlan!==Number(vorgabe.menge))onPlanMengeAendern(vorgabe,mengeFuerPlan); // BA-05 · E1 : seulement sur la Baustelle de la vorgabe
         toast && toast("✓ " + tt("Mitgenommen") + " · " + menge);
       } else {
         if (!foto) throw new Error("Foto der Rückgabe ist Pflicht");
         const pf = await prepFile(foto, 1600);
-        const fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matfoto-" + Date.now();
+        const fotoId = rueckFotoId.current || (rueckFotoId.current = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matfoto-" + Date.now());   // G8 : le même fichier d'un essai à l'autre
         await saveFile(fotoId, pf);
         const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
           fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
         if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
+      buchRuf.current = null; rueckFotoId.current = null;
       onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }
+    buchLauf.current = false;
     setBusy(false);
   };
 
