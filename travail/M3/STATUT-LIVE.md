@@ -85,3 +85,10 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 2026-12-08T08:42:09Z ORDRE PROPRIÉTAIRE : revue indépendante SUPPRIMÉE (gaspillage). Pose dès que les portes automatiques passent : build ≤140, bancs AN UTC+Berlin, CSS, cmp paie AN identique, staging+smoke. Revues en cours arrêtées (zwma, dispo, modA). Machine saturée (4 cœurs, charge 23, 62 bancs en file) : moins d'agents en parallèle.
 
 - 2026-12-08T08:53:15Z ALLUMÉ staging+prod : netz:lese_reprise_einmal_1123, perf:sichtbar_ruhe, perf:smart_ruhe_lesen_1119, perf:ma_katalog_marke_sofort. cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. modA P1 corrigé par M3 (7048c97925, id trace « - »).
+
+## 08.12 09:46Z — train-1208c2 EN PROD (4068f9bf5b)
+- migrations 013200, 026000, 026100, 120000 : staging 09:24Z, prod 09:32Z.
+- front staging 09:36Z, prod 09:45Z ; carte INCHANGÉE ; smoke 0 erreur ; cmp paie IDENTIQUE (staging 988ef557…, prod f967c8e8…).
+- clés AN (staging+prod, cmp IDENTIQUE) : pflichten:audit_fix_modA_1208, netz:audit_fix_1208, doku:fix_gros2_1208, fuhrpark:audit_fix_1208, app:fix_tranche1/3/4_1208, projekte:fix_gros3_1208, glocke:noetig_1208 (cloche GF/TL/admin : badge max 1251→2, 165→2, 106→3 au comptage à blanc).
+- EN ATTENTE : edges admin-accounts + ln-mail (déploiement refusé par le garde-fou de permission → propriétaire) ; donc verwaltung:konto_fix_1208 et ln:audit_fix_1208 restent AUS.
+- train-1208d assemblé (f9dc165daf) : bancs en cours.
