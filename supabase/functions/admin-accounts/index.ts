@@ -232,6 +232,35 @@ export const AKTE_HAT_KONTO_ANTWORT = { error: "Diese Personalakte hat bereits e
 export function istAkteHatKonto(fehler: { code?: unknown; hint?: unknown } | null | undefined): boolean {
   return !!fehler && String(fehler.code ?? "") === "23505" && String(fehler.hint ?? "") === "akte_hat_konto";
 }
+// M3 · konto-fix 1208 (G3 · G4 · G10) — UNE FICHE SORTIE NE REÇOIT PAS D'ACCÈS.
+// Même règle que la base (s2_profil_ausgetreten, 20261103180310) : fiche vivante,
+// et `aktiv = false` OU `austritt` avant aujourd'hui (Europe/Berlin ; le jour de
+// sortie est encore un jour de travail). L'invitation, la réactivation et
+// « Umhängen » vers une telle fiche ouvraient un compte que la tâche de nuit
+// (s2-profil-austritt) refermait le lendemain. Une fiche inconnue de la base
+// (pas encore reflétée) ou illisible ne bloque pas : comme avant.
+export const AKTE_AUSGETRETEN_ANTWORT = { error: "Diese Personalakte ist deaktiviert oder ausgetreten — erst die Personalakte wieder aktivieren, dann das Konto.", grund: "akte_ausgetreten" };
+export function berlinHeute(jetzt: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
+}
+export function ficheAusgetreten(m: { aktiv?: unknown; austritt?: unknown; deleted_at?: unknown } | null | undefined, heute: string): boolean {
+  if (!m || m.deleted_at) return false;
+  const aus = String(m.austritt ?? "").slice(0, 10);
+  return m.aktiv === false || (/^\d{4}-\d{2}-\d{2}$/.test(aus) && aus < heute);
+}
+// deno-lint-ignore no-explicit-any
+async function akteAusgetreten(admin: any, ref: unknown, uuid: unknown = null): Promise<boolean> {
+  let id = typeof uuid === "string" && uuid ? uuid : "";
+  const key = String(ref ?? "").trim();
+  if (!id && key) {
+    const { data } = await admin.rpc("ma_von_source", { p_key: key });
+    if (typeof data === "string" && data) id = data;
+  }
+  if (!id) return false;
+  const { data: m, error } = await admin.from("mitarbeiter").select("id,aktiv,austritt,deleted_at").eq("id", id).maybeSingle();
+  if (error) { rohImProtokoll("akte/ausgetreten", error); return false; }
+  return ficheAusgetreten(m, berlinHeute());
+}
 // AUS-03 (audit serveur 11.11.2026) : le texte brut d'Auth / de Postgres
 // (`error.message`, `roh`) partait encore au client par quelques sorties
 // restées hors S-EDGE-10. Il va au journal du serveur ; la réponse porte un
@@ -642,6 +671,10 @@ const behandeln = async (req: Request): Promise<Response> => {
         }
       }
 
+      // M3 konto-fix 1208 (G3) : une fiche sortie ou désactivée ne reçoit pas de compte.
+      if (role === "mitarbeiter" && mitarbeiter_id && await akteAusgetreten(admin, mitarbeiter_id))
+        return json(AKTE_AUSGETRETEN_ANTWORT, 409);
+
       // 01.10.2026 · Wortlaut 310 et 334, décision Q-310 — L'INVITATION DE TEST
       // NE FAIT SORTIR AUCUN COURRIEL, ET SEULEMENT SUR LE STAGING.
       //
@@ -703,14 +736,48 @@ const behandeln = async (req: Request): Promise<Response> => {
             return json({ error: "Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.",
               grund: "versand_limit" }, 429);
           if (istDoppelt)
-            return json({ error: "Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen.",
-              grund: "konto_besteht" }, 409);
+            return json({ error: "Für diese E-Mail besteht schon ein Konto. Eine zweite Einladung legt keines an: Ist es deaktiviert oder hängt es an einer anderen (oder gelöschten) Personalakte, bitte in der Kontenliste „Umhängen“ bzw. „Aktivieren“ verwenden; wartet es noch auf die erste Anmeldung, „Erneut senden“.",
+              grund: "konto_besteht" }, 409);   // M3 konto-fix 1208 (G6) : « erneut senden » seul menait dans l'impasse (compte d'un sorti, Wiedereintritt)
           return json({ error: "Der Anmeldedienst hat die Einladung abgelehnt — bitte die E-Mail-Adresse prüfen und später erneut versuchen (Details im Server-Protokoll).",
             grund: "unbekannt" }, 400);
         }
         inv = gesendet;
       }
 
+      // ============================================================
+      //  27.10.2026 · r33 — L'ADRESSE CORRIGÉE NE LAISSE PLUS UN SECOND
+      //  COMPTE SUR LA MÊME FICHE.
+      //
+      //  Une invitation partie à une adresse mal tapée reste un compte
+      //  NON confirmé, lié à la fiche. Quand la Verwaltung corrige l'e-mail
+      //  et invite à nouveau, la fiche portait DEUX comptes — et l'ancien,
+      //  jamais réclamé, restait une porte ouverte sur la fiche pour qui
+      //  lirait un jour ce courriel égaré. On retire donc ici les comptes de
+      //  la MÊME fiche, d'une AUTRE adresse, JAMAIS confirmés. Un compte
+      //  confirmé n'est jamais touché : il appartient à quelqu'un qui s'est
+      //  déjà connecté, et le retirer est le geste `delete` (Master/Chefin).
+      //
+      //  M3 konto-fix 1208 (B1) — CE RETRAIT PASSE AVANT L'ÉCRITURE DU PROFIL.
+      //  Il venait après : le déclencheur trg_06 (profil_mitarbeiter_ziel) voyait
+      //  encore l'ancien compte sur la fiche et laissait mitarbeiter_uuid NULL, et
+      //  rien ne le reposait ensuite (supprimer un profil ne relance pas le lien).
+      //  Le compte de l'adresse corrigée n'était jamais relié côté serveur.
+      //  Le nouvel utilisateur Auth existe déjà (son id est exclu ci-dessous).
+      // ============================================================
+      let ersetzt = 0;
+      if (role === "mitarbeiter" && mitarbeiter_id) {
+        const { data: alte } = await admin.from("profiles").select("id,email")
+          .eq("mitarbeiter_id", mitarbeiter_id).neq("id", inv!.user.id);
+        for (const alt of alte || []) {
+          if (normalizeEmail(alt.email) === email) continue;
+          const { data: au } = await admin.auth.admin.getUserById(alt.id);
+          if (!au?.user || au.user.email_confirmed_at || au.user.last_sign_in_at) continue;
+          const { error: pWeg } = await admin.from("profiles").delete().eq("id", alt.id);
+          if (pWeg) continue;
+          await admin.auth.admin.deleteUser(alt.id);
+          ersetzt++;
+        }
+      }
       // Crée/actualise la ligne profiles (rôle porté par le compte)
       // S-EDGE-07 (11.11.2026) — UN COMPTE MITARBEITER NE PORTE PAS DE PROFIL
       // DISPO. `drole` s'écrivait tel quel, quel que soit `role` : la porte
@@ -744,6 +811,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (pErr) {
         rohImProtokoll("invite/profil", pErr);
         const { error: wegFehler } = await admin.auth.admin.deleteUser(inv!.user.id);
+        // M3 konto-fix 1208 (B1) : un 23505 (index unique, garde G38) est un MOTIF —
+        // la fiche a déjà un compte — pas un « profil abgelehnt » muet. Le compte neuf est repris de même.
+        if (String((pErr as { code?: unknown }).code ?? "") === "23505" && !wegFehler)
+          return json({ ...AKTE_HAT_KONTO_ANTWORT, zurueckgenommen: true }, 409);
         // T23 : le texte brut de Postgres / d'Auth reste au journal du serveur.
         console.error("admin-accounts: invite/profil", String(pErr.message || ""), wegFehler ? String(wegFehler.message || "") : "");
         if (wegFehler)
@@ -751,33 +822,6 @@ const behandeln = async (req: Request): Promise<Response> => {
             grund: "konto_ohne_profil", userId: inv!.user.id }, 500);
         return json({ error: "Das Profil wurde abgelehnt — die Einladung ist zurückgenommen (Details im Server-Protokoll).",
           grund: "profil_abgelehnt", zurueckgenommen: true }, 400);
-      }
-      // ============================================================
-      //  27.10.2026 · r33 — L'ADRESSE CORRIGÉE NE LAISSE PLUS UN SECOND
-      //  COMPTE SUR LA MÊME FICHE.
-      //
-      //  Une invitation partie à une adresse mal tapée reste un compte
-      //  NON confirmé, lié à la fiche. Quand la Verwaltung corrige l'e-mail
-      //  et invite à nouveau, la fiche portait DEUX comptes — et l'ancien,
-      //  jamais réclamé, restait une porte ouverte sur la fiche pour qui
-      //  lirait un jour ce courriel égaré. On retire donc ici les comptes de
-      //  la MÊME fiche, d'une AUTRE adresse, JAMAIS confirmés. Un compte
-      //  confirmé n'est jamais touché : il appartient à quelqu'un qui s'est
-      //  déjà connecté, et le retirer est le geste `delete` (Master/Chefin).
-      // ============================================================
-      let ersetzt = 0;
-      if (role === "mitarbeiter" && mitarbeiter_id) {
-        const { data: alte } = await admin.from("profiles").select("id,email")
-          .eq("mitarbeiter_id", mitarbeiter_id).neq("id", inv!.user.id);
-        for (const alt of alte || []) {
-          if (normalizeEmail(alt.email) === email) continue;
-          const { data: au } = await admin.auth.admin.getUserById(alt.id);
-          if (!au?.user || au.user.email_confirmed_at || au.user.last_sign_in_at) continue;
-          const { error: pWeg } = await admin.from("profiles").delete().eq("id", alt.id);
-          if (pWeg) continue;
-          await admin.auth.admin.deleteUser(alt.id);
-          ersetzt++;
-        }
       }
       const recipientDomain = email.split("@")[1];
       console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id, ersetzt });
@@ -1032,7 +1076,12 @@ const behandeln = async (req: Request): Promise<Response> => {
       // AUD-D01-G1-005 (04.11.2026) : un id inconnu répondait 200 {ok:true}
       // (update sur zéro ligne) et l'écran annonçait un succès. On rend les
       // lignes écrites ; aucune → 404, comme setRole.
-      const { data: vorKonto } = await admin.from("profiles").select("aktiv,email").eq("id", userId).maybeSingle();
+      const { data: vorKonto } = await admin.from("profiles").select("aktiv,email,mitarbeiter_id,mitarbeiter_uuid").eq("id", userId).maybeSingle();
+      // M3 konto-fix 1208 (G4) : réactiver le compte d'une fiche sortie le rouvrait
+      // jusqu'à la tâche de nuit s2. Les comptes de test sont exclus comme en base.
+      if (aktiv === true && vorKonto && !String(vorKonto.email || "").toLowerCase().endsWith("@josan-test.invalid")
+        && await akteAusgetreten(admin, vorKonto.mitarbeiter_id, vorKonto.mitarbeiter_uuid))
+        return json(AKTE_AUSGETRETEN_ANTWORT, 409);
       const { data: geschrieben, error } = await admin.from("profiles").update({ aktiv: aktiv === true }).eq("id", userId).select("id");
       if (istAkteHatKonto(error)) return json(AKTE_HAT_KONTO_ANTWORT, 409);   // G38 : refus de la garde 429880
       if (error) return json(dbFehlerAntwort("setActive", error), 500);
@@ -1124,8 +1173,11 @@ const behandeln = async (req: Request): Promise<Response> => {
         .select("id,role,email,mitarbeiter_id,mitarbeiter_uuid").eq("id", userId).maybeSingle();
       if (kontoFehler) return json(dbFehlerAntwort("kontoUmhaengen/konto", kontoFehler), 500);
       if (!konto) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
-      if (konto.role !== "mitarbeiter")
-        return json({ error: "Nur ein Mitarbeiter-Konto wird umgehängt — ein Dispositions-Zugang hängt an keiner Personalakte.",
+      // M3 konto-fix 1208 (B3) : un compte Disposition qui PORTE une fiche (double casquette)
+      // se relie aussi — sans lui, le serveur ne le reliait à rien (cloche ma:, eigene_mitarbeiter_id).
+      // Les gardes restent : fiche libre, état d'avant, G38 en base.
+      if (konto.role !== "mitarbeiter" && konto.role !== "disposition")
+        return json({ error: "Nur ein Mitarbeiter- oder Dispositions-Konto wird einer Personalakte zugeordnet.",
           grund: "kein_ma_konto" }, 409);
       const vorher = String(konto.mitarbeiter_id ?? "").trim();
       if (vorher === ziel) return json({ error: "Das Konto hängt bereits an dieser Personalakte.", grund: "gleiche_akte" }, 409);
@@ -1147,6 +1199,9 @@ const behandeln = async (req: Request): Promise<Response> => {
       if ((anderePerId || []).length || anderePerUuid.length)
         return json({ error: "Diese Personalakte hat bereits ein Konto — erst jenes Konto lösen oder löschen.",
           grund: "akte_hat_konto" }, 409);
+      // M3 konto-fix 1208 (G10) : comme l'invitation, pas de compte sur une fiche sortie.
+      if (await akteAusgetreten(admin, ziel, typeof zielUuid === "string" ? zielUuid : null))
+        return json(AKTE_AUSGETRETEN_ANTWORT, 409);
       const { data: geschrieben, error: schreibFehler } = await admin.from("profiles")
         .update({ mitarbeiter_id: ziel }).eq("id", userId).select("id,mitarbeiter_uuid");
       if (istAkteHatKonto(schreibFehler)) return json(AKTE_HAT_KONTO_ANTWORT, 409);   // G38 : refus de la garde 429880

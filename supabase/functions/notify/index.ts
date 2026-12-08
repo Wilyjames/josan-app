@@ -472,14 +472,32 @@ const behandeln = async (req: Request): Promise<Response> => {
       // Jeder Profilname hat diese Form ; der Client prüft dasselbe Token
       // (notifyForm.js DROLE_TOKEN), mit demselben Wort.
       if (!/^[A-Za-z0-9_-]{1,60}$/.test(drole)) return json({ error: "an: unbekanntes Format" }, 400);
-      q = q.eq("role", "disposition").or(`drole.eq.${drole},droles.cs.{${drole}}`);
+      // M3 konto-fix 1208 (C1) : les MÊMES comptes que glocke_empfaenger('dispo:<p>')
+      // (r35, 20261029180800) : un compte non-Mitarbeiter dont drole = <p> ou master,
+      // OU qui porte <p> ou master dans droles (un compte MA aux droles {plan} reçoit
+      // « dispo:plan », décision du 22.10). Hier : role = disposition et sans master.
+      q = q.or(`and(or(role.is.null,role.neq.mitarbeiter),drole.in.(${drole},master)),droles.cs.{${drole}},droles.cs.{master}`);
     } else {
       return json({ error: "an: unbekanntes Format" }, 400);
     }
-    const { data: empfaenger, error: eErr } = await q;
+    const { data: empfaengerKv, error: eErr } = await q;
     if (eErr) {   // AUD-BACK-G6-026
       console.error("notify profiles:", eErr.message);
       return json({ error: "Empfänger konnten nicht gelesen werden (Details im Server-Protokoll)." }, 500);
+    }
+    // M3 konto-fix 1208 (B3) : « ma:<id> » vise aussi le compte relié à la fiche par
+    // son uuid (profiles.mitarbeiter_uuid = ma_von_source(<id>)) — même règle que
+    // glocke_empfaenger (20261208005200). Sans lui, un compte Disposition qui porte
+    // une fiche ne recevait aucune cloche adressée à sa fiche. Lecture en échec : la
+    // liste par id KV, comme avant.
+    const empfaenger: { id: string }[] = [...(empfaengerKv || [])];
+    if (an.startsWith("ma:") && an.slice(3) && an.slice(3) !== "*") {
+      const { data: akteUuid } = await admin.rpc("ma_von_source", { p_key: an.slice(3) });
+      if (typeof akteUuid === "string" && UUID_RE.test(akteUuid)) {
+        const { data: perUuid, error: uErr } = await admin.from("profiles").select("id").eq("aktiv", true).eq("mitarbeiter_uuid", akteUuid);
+        if (uErr) console.error("notify profiles/uuid:", uErr.message);
+        for (const p of perUuid || []) if (p && !empfaenger.some((e) => e.id === p.id)) empfaenger.push(p);
+      }
     }
 
     // 06.11.2026 (relecture P2C, MJ3) : nur die Disposition plant (sichtbarAb) ; jeder andere : sofort.
