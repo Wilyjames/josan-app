@@ -42,7 +42,7 @@
 //  arrive de l'appelant, et `null` y veut dire « pas lu », jamais « vide ».
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnRecLeer } from "./logic.js";
+import { lnRecLeer } from "./logic.js"; import { lnRecZaehltNicht } from "./digitalOhneDokument.js";   // M3 08.12
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -205,6 +205,7 @@ export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
     const rec = lnState[key];
     if (!rec || typeof rec !== "object") { unlesbar += 1; continue; }
     if (lnRecLeer(rec)) continue;   // 05.11.2026 : la coquille gardée n'est ni un dossier ni une pièce illisible
+    if (lnRecZaehltNicht(rec)) continue;   // M3 08.12 : « digital » sans document (AN) et la coquille 1208 ne sont pas un dossier reçu
     const s = klassischSchluessel(key);
     if (!s) { unlesbar += 1; continue; }
     if (s.art === "box") { boxen += 1; continue; }

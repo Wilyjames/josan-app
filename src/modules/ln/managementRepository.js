@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { tagNachweisbar } from "../../lib/tagMarken.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js"; import { lnRecZaehltNicht, lnDigitalOhneDokumentAn, istDigitalOhneDokument } from "./digitalOhneDokument.js";   // M3 08.12 (revue) : Neu zuordnen
 import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 · tour 3 : le verrou de la case RE
 import { torWache } from "../../lib/torwache.js"; import { schalterAn } from "../../data/backendFlag.js";   // AUDIT ba-13 : interrupteurs ln.als_erhalten_p062, ln.box_manuell_nur_ln
 import { logEreignis as logEreignisLib, verlaufListe, verlaufListeGezielt, EVENTLOG_KEY } from "../../lib/verlauf.js";
@@ -641,10 +641,10 @@ const _lnManagementRepositoryRoh = {
       || (await lnLohnMonatFuer(zielMonat, zielKey));
     const ln = await sGet(LN_KEY, {});
     if (!(vonKey in ln) && ln[zielKey] && ln[zielKey].umgehaengtVon === vonKey) return { ln, rec: ln[zielKey], unveraendert: true }; // R3.5.1 : le 2ᵉ clic trouve le LN déjà déplacé — rien n'est réécrit (gate-sweep DOUBLE CLICK)
-    const neu = { ...ln }; if (ln[zielKey] && ["hochgeladen", "digital", "geprueft", "whatsapp", "excel"].includes(ln[zielKey].st)) throw new Error(ttFor("de", "Am Ziel liegt bereits ein Leistungsnachweis — zuerst dort entfernen oder die Entscheidung zurücknehmen"));   // MOD-LN 1111 · 4 : le Nachweis du jour cible (déposé ou accepté) disparaissait sans corbeille ni trace
+    const neu = { ...ln }; if (ln[zielKey] && ["hochgeladen", "digital", "geprueft", "whatsapp", "excel"].includes(ln[zielKey].st) && !lnRecZaehltNicht(ln[zielKey])) throw new Error(ttFor("de", "Am Ziel liegt bereits ein Leistungsnachweis — zuerst dort entfernen oder die Entscheidung zurücknehmen"));   // MOD-LN 1111 · 4 : le Nachweis du jour cible (déposé ou accepté) disparaissait sans corbeille ni trace
     const moved = {
       ...(rec || {}),
-      st: rec && rec.st === "digital" ? "digital" : "hochgeladen",   // AUDIT ba-13 ln-06 : « whatsapp » est une décision, elle ne suit pas le LN sur un autre chantier
+      st: rec && rec.st === "digital" ? (lnDigitalOhneDokumentAn() ? (istDigitalOhneDokument(rec) ? "" : "hochgeladen") : "digital") : "hochgeladen",   // AUDIT ba-13 ln-06 : « whatsapp » est une décision, elle ne suit pas le LN sur un autre chantier ; M3 08.12 (clé ln:digital_ohne_dokument_zaehlt_nicht_1208, AUS = hier) : « digital » ne se recopie plus — avec pièce « hochgeladen », sans pièce « fehlt »
       pruefer: undefined, pruefTs: undefined,
       umgehaengtVon: vonKey, umgehaengtVonBaustelle: vonBaustelle || "",
       umgehaengtAm: new Date().toISOString(),

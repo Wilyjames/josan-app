@@ -6,22 +6,15 @@
 // Schicht ne le fait pas (Beginn / Ende inversés) ou qui dépasse la borne plausible. Attendu : l'app
 // demande (« So speichern? »), elle ne bloque pas — la même règle `istRueckfrage` que Zeiterfassung.jsx.
 import { describe, it, expect } from "vitest";
-import { APP, zeile, zeileNr, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
+import { APP, zeileNr, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
 import { istRueckfrage } from "../../modules/zeitbefund/zeiterfassung.js";
 
-describe("u-app1-d · P002-4 — « digital erfasst ✓ » seulement si la porte l'admet", () => {
-  const z = zeile('{tt("digital erfasst ✓")}</button>');
-  it("le bouton est derrière lnDigitalOk", () => {
-    const vor = z.slice(0, z.indexOf('{tt("digital erfasst ✓")}</button>'));
-    const knopf = vor.lastIndexOf("<button");
-    expect(vor.slice(knopf - "{lnDigitalOk&&".length, knopf)).toBe("{lnDigitalOk&&");
-    expect(z).toContain('{tt("digital erfasst ✓")}</button>}</>}');
-  });
-  it("lnDigitalOk vient de useLnDigitalAn (la question de la porte, partagée avec le Plan maDesign2), appelé sans condition", () => {
-    expect(zeile("const lnDigitalOk=useLnDigitalAn();")).toContain("const[lnForm,setLnForm]=useState(null);const lnDigitalOk=useLnDigitalAn();");
-  });
-  it("le hook vient du module, importé une fois", () => {
-    expect(APP.filter((l) => l.includes('import { useLnDigitalAn } from "../modules/maDesign2/plan/lnDigitalAn.js";')).length).toBe(1);
+describe("u-app1-d · P002-4 — M3 08.12 : « digital erfasst ✓ » retiré (ordre de la propriétaire : digital n'existe plus)", () => {
+  it("l'ancien MaPlan n'offre plus le bouton, et n'écrit plus « digital »", () => {
+    const tout = APP.join("\n");
+    expect(tout).not.toContain('{tt("digital erfasst ✓")}</button>');
+    expect(tout).not.toContain("lnDigitalOk&&<button");
+    expect(tout).not.toContain('[key]:{st:"digital"');
   });
 });
 

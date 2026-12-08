@@ -112,13 +112,7 @@ export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwes
     .catch((err) => { console.warn("[ma] Sakra-Meldung", err); nichtGespeichert(err); });
 }
 
-/** LN « digital erfasst ✓ ». */
-export async function lnDigital({ key, dd, name, werId = null, setLnState, toast }) {   // M3 GROS-3 n°2 : `werId` (le maId) — sous ln:audit_fix_1208 AN, la remise nomme la personne, pas seulement le nom
-  const mk = dd ? monthKey(dd) : null;
-  const zu = mk && await abschlussRepository.istGeschlossen(mk).catch(() => false);
-  const r = await rueckmeldung(setLnState((p) => ({ ...(p || {}), [key]: { st: "digital", wer: name, ...(lnAuditFixAn() && werId ? { werId: String(werId) } : {}), quelle: "mitarbeiter", ts: jetzt() } })), "state:ln");   // W1-f : refusé → silence (le refus a déjà sa phrase) ; en file → WARTET_TEXT
-  if (r.ok && r.wartet) toast(tt(WARTET_TEXT)); else if (r.ok && zu) toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mk))}`);
-}
+// M3 08.12 (ordre de la propriétaire) : le geste « digital erfasst ✓ » (lnDigital) est retiré — digital n'existe plus.
 
 /** LN entfernen (Wort LÖSCHEN, wie MaPlan). */
 export async function lnEntfernen({ e, d, dd, key, rec, lnState, setLnState, name, toast }) {

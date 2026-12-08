@@ -14449,7 +14449,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
         .catch(e=>console.warn("[ln] verlauf",e));
     }catch(e){console.warn("[ln] verlauf",e);}
   };
-  const LN_STATI=[["","fehlt"],["hochgeladen","hochgeladen"],["digital","digital erfasst"],["whatsapp","per WhatsApp erhalten"],["geprueft","geprüft ✓"],["abgelehnt","abgelehnt"]];
+  const LN_STATI=[["","fehlt"],["hochgeladen","hochgeladen"],["whatsapp","per WhatsApp erhalten"],["geprueft","geprüft ✓"],["abgelehnt","abgelehnt"]];   // M3 08.12 (ordre de la propriétaire) : « digital erfasst » n'est plus un statut à poser — digital n'existe plus
   // ============================================================
   //  04.09.2026 — ENTSCHEIDUNGEN-OHNE-RÜCKWEG, §10 : DEUX CHEMINS POUR LA
   //  MÊME DÉCISION, DONT UN MUET.
@@ -14599,7 +14599,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     off.forEach(r=>{const ziele=r.sak?[r.sak]:[...new Set(r.team.map(e=>e.name))];
       ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
-          text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen oder „digital erfasst“ markieren.`,ts:now,rd:true,rm:false});});});
+          text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen.`,ts:now,rd:true,rm:false});});});
     setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else toast(ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
   // 24.09.2026 — un rec SANS statut (st "") est un LN manquant, comme le dit
   // mapStatus (« angefordert ») : c'est l'état que laisse la reprise d'un LN
@@ -14609,7 +14609,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip red">{tt("fehlt")}</span>;
     if(rec.st==="geprueft")return<span className="wchip green">{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
     if(rec.st==="abgelehnt")return<span className="wchip red">{tt("abgelehnt")}</span>;
-    if(rec.st==="digital")return<span className="wchip blue">{tt("digital erfasst")}</span>;
+    if(rec.st==="digital")return<span className="wchip blue">{tt("digital erfasst (alt)")}</span>;   // M3 08.12 (revue) : le mot même que l'option grisée du choix de statut
     if(rec.st==="whatsapp")return<span className="wchip green">{tt("✓ per WhatsApp erhalten")}</span>;
     if(rec.st==="excel")return<span className="wchip green">{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
     return<span className="wchip amber">{tt("hochgeladen")}</span>;};
@@ -14661,7 +14661,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
               <JosanWahl className="inp cell ln-st" style={{width:"auto",marginRight:6}} value={r.rec&&r.rec.st!=="excel"?r.rec.st:(r.rec?"whatsapp":"")}
                 onChange={e=>setStatus(r,e.target.value)} disabled={nurLesen}
                 title={nurLesen?tt(lesegrund(r)):tt("Status wählen")}>
-                {LN_STATI.filter(([v])=>!(ft3()&&v==="hochgeladen"&&!(r.rec&&(r.rec.fileId||r.rec.st==="hochgeladen")))).map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
+                {r.rec&&r.rec.st==="digital"&&<option value="digital" disabled>{tt("digital erfasst (alt)")}</option>/* M3 08.12 (revue) : un rec « digital » d'avant se LIT (grisé, non sélectionnable), comme la puce */}{LN_STATI.filter(([v])=>!(ft3()&&v==="hochgeladen"&&!(r.rec&&(r.rec.fileId||r.rec.st==="hochgeladen")))).map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
             {/* BOUTON ③ */}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&lnDarf&&
               <button className="linkbtn" style={{marginLeft:4,color:"var(--st-ok)"}} disabled={nurLesen}
