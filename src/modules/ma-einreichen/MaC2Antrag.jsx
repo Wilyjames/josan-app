@@ -58,9 +58,9 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
 
   const onAktion = ({ a }) => { if (a === "w-sheetx" || a === "w-sheet" || a === "hintergrund") { if (rueckAn) zuRueck(); else onClose && onClose(); } if (a === "w-sheet") zurueckMelden(); };   // A2-ma-20
   const onSenden = async (form, { ohneDatei = false } = {}) => {
-    formRef.current = form; setAnhangFehlt(false);
+    formRef.current = form; if (anhangFehlt) setAnhangFehlt(false);
     setFehler(""); setFeld([]);
-    const { von, bis, detail, betrag, datei } = antragWerte(typ, form);
+    const { von, bis, detail, betrag, datei: gewaehlt } = antragWerte(typ, form); const datei = ohneDatei ? null : gewaehlt;   // G2 : « Ohne Anhang senden » renvoie la même demande sans la pièce
     if (typ === "krank" && !von) return refuse(tt("Bitte Datum wählen."), "wf-von");
     const dFehler = abwesenheitDatumFehler({ typ, von, bis: bis || von });
     if (dFehler) return refuse(datumFehlerWort(dFehler), dFehler.feld === "bis" ? "wf-bis" : "wf-von");
@@ -72,7 +72,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     if (sendetRef.current) return;
     sendetRef.current = true; setBusy(true);
     let fileAtt;
-    if (antragMitDatei(typ) && datei && !ohneDatei) {
+    if (antragMitDatei(typ) && datei) {
       try { fileAtt = await prepFile(datei, 1400); }
       catch (err) { sendetRef.current = false; setBusy(false); setAnhangFehlt(true); return setFehler(klartextBreit(err.message)); }
     }
@@ -85,7 +85,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
       detail: typ === "krank" ? krankDetail(von, bis, detail)   // n°156b : dates DE sous la clé einreichen:krank_datum_de_1121 (AUS = la forme ISO d'hier)
         : detail || ANTRAG_LABEL[typ],
     });
-    if (!meldungAngenommen(verdikt)) { if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(verdikt)))); sendetRef.current = false; setBusy(false); return; }   // G1 : la porte a refusé — la feuille reste (CONFORT 1, clé : le motif dans #wferr ; AUS : le toast de la porte)
+    if (verdikt !== undefined && !meldungAngenommen(verdikt)) { if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(verdikt)))); sendetRef.current = false; setBusy(false); return; }   // G1 : la porte a refusé — la feuille reste (CONFORT 1, clé : le motif dans #wferr ; AUS : le toast de la porte) — une porte muette (undefined, contrat d'avant) n'est pas un refus
     // T01 : la Krankmeldung partie, la case la lie à SA déclaration (best-effort : la Krankmeldung ne tombe jamais pour le lien).
     if (unfallAn && unfall.an && unfall.id) { try { await arbeitsunfallRepository.krankVerknuepfen(unfall.id, entwurfId); } catch (e) { console.warn("[arbeitsunfall] Krankmeldung verknüpfen", e); } }
     } catch (err) { setFehler(klartextBreit(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")))); }

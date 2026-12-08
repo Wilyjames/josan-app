@@ -35,7 +35,6 @@ import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.j
 import { abschlussRepository } from "../abschluss/repository.js";
 import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
-import { tauschVergangenFehler } from "./logic.js";
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
   // 05.09.2026 · S10 — le geste répété reconnu sans `id` (voir timeline.js).
@@ -362,8 +361,6 @@ const kv = {
     // ------------------------------------------------------------
     const heuteSchon = offenerVorschussAmTag(S.antraege, a, jetzt());
     if (heuteSchon) throw new Error(vorschussHeuteSchonText(heuteSchon));
-    const vergangen = tauschVergangenFehler(a, berlinTag(jetzt()));   // ma-audit-fix-1208 B2 : la porte rejuge « Schicht passée » (après le rejeu par id : un dépôt déjà fait reste rendu tel quel)
-    if (vergangen) throw new Error(vergangen);
     // ------------------------------------------------------------
     //  03.09.2026 — DEUX DEMANDES CROISÉES SUR LA MÊME SCHICHT.
     //

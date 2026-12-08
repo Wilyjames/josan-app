@@ -14,6 +14,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MaSonstigeAntraege from "../../modules/antraege/components/MaSonstigeAntraege.jsx";
 import { antragFehler } from "../../modules/antraege/logic.js";
+import { tauschSchichten } from "../../modules/antraege/tauschSchichten.js";
 
 beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-07T23:30:00Z")); });
 afterAll(() => { vi.useRealTimers(); });
@@ -36,20 +37,27 @@ const html = (p) => renderToStaticMarkup(createElement(QueryClientProvider, { cl
   createElement(MaSonstigeAntraege, { me: ME, mitarbeiter: [ME, KOLLEGE], toast: () => {}, ansicht: "tausch", week: W0, ...p })));
 
 describe("B2 — les Schichten proposées à l'échange", () => {
-  it("N, N+1, N+2 ; à partir d'aujourd'hui (Berlin) ; pas N+3", () => {
-    const h = html({ weeks: WEEKS });
-    expect(h).toContain("BS-KW50-2"); expect(h).toContain("BS-KW51-1"); expect(h).toContain("BS-KW52-3");
-    expect(h).not.toContain("BS-KW50-0");   // lundi 07.12 : déjà passé (à Berlin on est mardi)
-    expect(h).not.toContain("BS-KW53-0");
+  it("tauschSchichten : N, N+1, N+2 ; à partir d'aujourd'hui (Berlin) ; pas N+3 ; clés uniques par semaine", () => {
+    const l = tauschSchichten({ weeks: WEEKS, me: ME, heute: "2026-12-08" });
+    expect(l.map((x) => x.datum)).toEqual(["2026-12-09", "2026-12-15", "2026-12-24"]);
+    expect(l.map((x) => x.weekTag)).toEqual(["KW50", "KW51", "KW52"]);
+    expect(new Set(l.map((x) => x.key)).size).toBe(3);
+    expect(l[0]).toMatchObject({ block: 0, tag: 2, baustelle: "BS-KW50-2" });
+  });
+  it("à l'écran : un MA sans Schicht CETTE semaine mais avec une la semaine prochaine n'est plus renvoyé à « Diese Woche keine … »", () => {
+    const leer = woche("KW50", "2026-12-06T23:00:00.000Z", []);
+    const h = html({ week: leer, weeks: [leer, W1] });
+    expect(h).not.toContain("Diese Woche keine eingeplanten Schichten.");
+    expect(h).not.toContain("Keine kommenden Schichten");
   });
   it("App.jsx (MaAntraege) passe les semaines du Mitarbeiter", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(app).toMatch(/<MaSonstigeAntraege me=\{me\}[^>]*weeks=\{data\.weeks\|\|\[\]\}/);
+    expect(app).toMatch(/<MaSonstigeAntraege me=\{me\}[\s\S]{0,200}?weeks=\{data\.weeks\|\|\[\]\}/);
   });
-  it("la règle du dépôt refuse une Schicht passée (jour de Berlin), accepte aujourd'hui", () => {
+  it("la règle du dépôt (avec `heute`) refuse une Schicht passée (jour de Berlin), accepte aujourd'hui", () => {
     const a = { typ: "tausch", grund: "Arzt", zielMitarbeiterId: "ma-2", mitarbeiterId: "ma-1", schichtRef: { weekTag: "KW50", block: 0, tag: 0, datum: "2026-12-07" } };
     expect(antragFehler(a, { heute: "2026-12-08" })).toMatch(/Vergangenheit/);
     expect(antragFehler({ ...a, schichtRef: { ...a.schichtRef, tag: 1, datum: "2026-12-08" } }, { heute: "2026-12-08" })).toBeNull();
-    expect(antragFehler(a)).toBeNull();   // sans `heute` : la règle de forme d'hier
+    expect(antragFehler(a)).toBeNull();   // sans `heute` : la règle de forme d'hier (le magasin et ses bancs ne changent pas)
   });
 });

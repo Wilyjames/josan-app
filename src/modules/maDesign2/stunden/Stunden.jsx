@@ -11,7 +11,7 @@
 //  Was die Maquette zeigt und der Server nicht liefert, oder was einen neuen
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { sitzungsMaIdFuer } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 CONFORT 8 (clé) import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
+import { useEffect, useMemo, useState } from "react"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
 import { useBreit } from "../breit.js";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
@@ -344,7 +344,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
             {onUrlaub && <button className="mx-btn line full" data-anker="ma-stunden-urlaub" onClick={onUrlaub}>{SONNE}{tt("Urlaub beantragen")}</button>}
             {meldungAn && <button className="mx-btn line full" data-anker="ma-stunden-nachmelden-knopf" onClick={() => setMeldung({ typ: "nachmelden" })}>{KAL}{tt("Tag nachmelden")}</button>}
           </div>
-          {meldungAn && <MeineMeldungen antraege={meineA} name={name} maId={sitzungsMaIdFuer(name)} />}{buerotage}
+          {meldungAn && <MeineMeldungen antraege={meineA} name={name} />}{buerotage}
         </section>
   );
   return (

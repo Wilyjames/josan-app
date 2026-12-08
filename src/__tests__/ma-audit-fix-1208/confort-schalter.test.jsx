@@ -94,10 +94,12 @@ describe("CONFORT 3 — le même contenu n'entre qu'une fois", () => {
 });
 
 describe("CONFORT 6 — Check-in : un appui, une écriture", () => {
-  it("le bouton « Ich bin vor Ort » passe par le verrou par Schicht (clé)", () => {
+  it("« Ich bin vor Ort » (bouton et statut) passe par le verrou par Schicht (clé) ; AUS : l'appel d'hier", () => {
     const src = readFileSync(new URL("../../modules/antraege/components/MaSonstigeAntraege.jsx", import.meta.url), "utf8");
-    expect(src).toMatch(/if \(unterwegs\.current\.has\(s\.ref\)\) return;/);
-    expect(src).toMatch(/onClick=\{\(\) => \{ if \(nurLesen \|\| tagFehler\) return; statusGeste\(s, "vorort"\); \}\}/);
+    const check = src.slice(src.indexOf("  const check = async (s) => {"), src.indexOf("  const checkRoh = async (s) => {"));
+    expect(check).toMatch(/if \(!auditFix1208An\(\)\) return checkRoh\(s\);/);
+    expect(check).toMatch(/if \(unterwegs\.current\.has\(s\.ref\)\) return false;/);
+    expect(check).toMatch(/finally \{ unterwegs\.current\.delete\(s\.ref\); \}/);
   });
 });
 
@@ -108,14 +110,14 @@ describe("CONFORT 7 — pas de reproche avant la saisie", () => {
     EIN();
     const st = {}; flach(MaUrlaubAenderung, props, st);
     st.slots[0] = true;   // offen
-    expect(markup(flach(MaUrlaubAenderung, props, st))).not.toContain("Grund ist Pflicht");
+    expect(markup(flach(MaUrlaubAenderung, props, st))).not.toContain('data-anker="ma-urlaub-aenderung-fehler"');
     const el = flach(MaUrlaubAenderung, props, st);
     el.props.children.find((c) => c && c.props && c.props.role === "group").props.onChange();
-    expect(markup(flach(MaUrlaubAenderung, props, st))).toContain("Grund ist Pflicht");
+    expect(markup(flach(MaUrlaubAenderung, props, st))).toContain('data-anker="ma-urlaub-aenderung-fehler"');
   });
   it("clé AUS : comme hier", () => {
     const st = {}; flach(MaUrlaubAenderung, props, st); st.slots[0] = true;
-    expect(markup(flach(MaUrlaubAenderung, props, st))).toContain("Grund ist Pflicht");
+    expect(markup(flach(MaUrlaubAenderung, props, st))).toContain('data-anker="ma-urlaub-aenderung-fehler"');
   });
 });
 

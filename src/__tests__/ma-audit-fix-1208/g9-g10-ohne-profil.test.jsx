@@ -1,8 +1,9 @@
 // ============================================================
-//  ma-audit-fix-1208 · G9 + G10 — SANS FICHE (`me` absent : Stammdaten pas encore lues, fiche renommée).
-//   · G9 : MaPlan « Problem melden » — le texte tapé, le bouton pressé, et RIEN : ni message ni avertissement.
-//   · G10 : MaSonstigeAntraege (Tausch / Vorschuss) — `me.id` lu sans garde : l'écran tombait (TypeError).
-//  ROUGE sur c7856fce90, VERT après correctif. Le geste de MaPlan est exécuté tel qu'il est écrit. Données inventées.
+//  ma-audit-fix-1208 · G9 — SANS FICHE (`me` absent : Stammdaten pas encore lues, fiche renommée).
+//  MaPlan « Problem melden » : le texte tapé, le bouton pressé, et RIEN — ni message ni avertissement.
+//  (G10, MaSonstigeAntraege sans fiche : NON REPRODUIT — l'écran se garde déjà en tête, « Kein Mitarbeiter. » ;
+//   le témoin ci-dessous le fixe, aucun correctif.)
+//  ROUGE sur c7856fce90 (G9), VERT après correctif. Le geste de MaPlan est exécuté tel qu'il est écrit. Données inventées.
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
@@ -26,12 +27,12 @@ describe("G9 — Problem melden sans fiche", () => {
   });
 });
 
-describe("G10 — Tausch / Vorschuss sans fiche", () => {
+describe("G10 (témoin, non reproduit) — Tausch / Vorschuss sans fiche", () => {
   for (const ansicht of ["tausch", "vorschuss"]) {
-    it(ansicht + " : l'écran ne tombe pas, il dit pourquoi", () => {
+    it(ansicht + " : l'écran ne tombe pas (garde existante)", () => {
       const h = renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() },
         createElement(MaSonstigeAntraege, { me: null, mitarbeiter: [], toast: () => {}, ansicht, week: null, weeks: [] })));
-      expect(h).toContain("Profil nicht gefunden");
+      expect(h).toContain("Kein Mitarbeiter.");
     });
   }
 });

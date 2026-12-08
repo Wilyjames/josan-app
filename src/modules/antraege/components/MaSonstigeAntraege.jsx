@@ -20,7 +20,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
-import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), G10 (sans fiche), CONFORT 6 (clé)
+import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
@@ -62,7 +62,16 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
     return r;
   };
+  // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un « vor Ort » court pour CETTE Schicht, le second ne part pas
+  // (même règle que Heute, maHeute/checkin.js `UNTERWEGS`) ; AUS : comme avant.
+  const unterwegs = useRef(new Set());
   const check = async (s) => {
+    if (!auditFix1208An()) return checkRoh(s);
+    if (unterwegs.current.has(s.ref)) return false;
+    unterwegs.current.add(s.ref);
+    try { return await checkRoh(s); } finally { unterwegs.current.delete(s.ref); }
+  };
+  const checkRoh = async (s) => {
     try {
       await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle, mitarbeiterName: me.name });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
@@ -70,18 +79,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     await melden(s, "vorort");
     return true;
   };
-  // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un geste court pour CETTE Schicht, le second ne part pas
-  // (même règle que Heute, maHeute/checkin.js `UNTERWEGS`) ; AUS : comme avant.
-  const unterwegs = useRef(new Set());
   const statusGeste = async (s, key) => {
-    if (auditFix1208An()) {
-      if (unterwegs.current.has(s.ref)) return;
-      unterwegs.current.add(s.ref);
-      try { return await statusGesteRoh(s, key); } finally { unterwegs.current.delete(s.ref); }
-    }
-    return statusGesteRoh(s, key);
-  };
-  const statusGesteRoh = async (s, key) => {
     if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
     const r = await melden(s, key);
     const st = CHECKIN_STATUS.find((x) => x.key === key);
@@ -117,7 +115,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
                     {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
                       style={{ flex: "1 1 150px", whiteSpace: "nowrap", width: "auto", minWidth: 0 }}
                       title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
-                      onClick={() => { if (nurLesen || tagFehler) return; statusGeste(s, "vorort"); }}>📍 {tt("Ich bin vor Ort")}</button>}
+                      onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
                     {zeigeStatus && neben.map((st) => (
                       <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
                         aria-pressed={akt === st.key} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}
@@ -224,7 +222,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
       })
       .sort((a, b) => a.tag - b.tag);
   }, [week, weeks, me, heute]);
-  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;
+  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;   // B2 : la liste ne porte que des Schichten d'aujourd'hui ou après — une Schicht passée (minuit franchi) n'est plus choisie ; la règle de forme `antragFehler(…, { heute })` le dit aussi
   const stellen = async () => {
     // S10 — la première serrure : tant que l'envoi n'est pas revenu, l'écran
     // n'émet plus. Un second clic ne fabrique rien du tout.
@@ -269,7 +267,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
   // `antragStellen` appelle la même règle AVEC `schichtRef` : l'écran était
   // plus strict que lui. Depuis la décision 37, les deux exigent la Schicht,
   // et cette ligne reste ce qui les fait dire la même chose au même instant.
-  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt }, { heute });   // B2 : la garde « Schicht passée »
+  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt });
   return (
     <div>
       {!fixTyp &&
@@ -462,7 +460,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Zuerst sagt dein Kollege zu, dann entscheidet die Einsatzleitung.")}</div>
-          {me ? <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} weeks={weeks} nurLesen={nurLesen} /> : <div className="hint" data-anker="ma-antrag-ohne-profil">{tt("Profil nicht gefunden")}</div>}</div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} weeks={weeks} nurLesen={nurLesen} /></div>
       </section>}
 
       {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes
@@ -507,7 +505,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.")}</div>
-          {me ? <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" nurLesen={nurLesen} /> : <div className="hint" data-anker="ma-antrag-ohne-profil">{tt("Profil nicht gefunden")}</div>}</div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" nurLesen={nurLesen} /></div>
       </section>}
 
       {meine.length > 0 &&

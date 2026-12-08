@@ -7,7 +7,7 @@
 // ============================================================
 import { klartextBreit } from "../../lib/klartextBreit.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import DatumFeld from "../../components/DatumFeld.jsx";   // 37 (ba-21) : le champ de date de la maison (agenten-datumfeld ③)
-import { fmtH } from "../../lib/format.js"; import { prepFile } from "../../lib/files.js"; import { meldungAngenommen, meldungFehler, auditFix1208An } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 B1/G1
+import { fmtH } from "../../lib/format.js"; import { prepFile } from "../../lib/files.js"; import { meldungAngenommen, meldungFehler, auditFix1208An, sitzungsMaIdFuer } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 B1/G1
 import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, ZEIT_MELDUNG_META } from "./logic.js";
 
 const neueId = () => "a" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
@@ -66,8 +66,8 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, fremd = null, sa
 }
 
 /** « Meine Meldungen » : ce que le Mitarbeiter a déposé, et où cela en est. */
-export function MeineMeldungen({ antraege, name, maId = null }) {
-  const l = meineZeitMeldungen(antraege, name, maId);
+export function MeineMeldungen({ antraege, name, maId }) {   // CONFORT 8 (clé) : sans `maId` donné, la fiche de la session (sitzungsMaIdFuer ; AUS : null = le nom, comme hier)
+  const l = meineZeitMeldungen(antraege, name, maId === undefined ? sitzungsMaIdFuer(name) : maId);
   if (!l.length) return null;
   return (
     <section className="mx-card" data-anker="ma-stunden-meldungen">

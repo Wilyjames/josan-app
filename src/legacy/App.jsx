@@ -19661,7 +19661,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
     // portes touchent de l'argent (Vorschuss, Kraftstoff). La garde est ICI,
     // avant le fichier, le journal ET la notification : un dépôt à moitié
     // fait laisserait une trace sans demande.
-    if(nurLesen){sperrHinweis();return{ok:false,fehler:tt(MA_ANSICHT_SPERRWORT)};}   // ma-audit-fix-1208 B1/G1 : la porte rend un VERDICT ({ok}) ; la feuille ne se ferme que sur ok
+    if(nurLesen)return sperrHinweis();   // ma-audit-fix-1208 B1/G1 : la porte rend un VERDICT ({ok}) ; la feuille ne se ferme que sur un oui explicite (ici : rien rendu = pas de oui)
     // 05.09.2026 · S23 (KONF2) — LA FORME DE LA PÉRIODE, AVANT TOUT LE RESTE.
     // Mesuré à l'écran : un Urlaubsantrag pour le 05.10.2026 est entré sous
     // « 61005-02-20 » (le champ date de Chrome, clavier allemand, avale la
@@ -19725,8 +19725,8 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
       if(tor.konflikt)
         {const t=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt));toast(t,"err");return{ok:false,fehler:t};} if(tor.vorschussHeute){const t=tt(vorschussHeuteSchonText({...tor.vorschussHeute,createdAt:tor.vorschussHeute.createdAt||tor.vorschussHeute.erstellt}));toast(t,"err");return{ok:false,fehler:t};}   /* AUDIT2-1113 A2-ma-03 : 2e Vorschuss du jour, la feuille reste ouverte */
       if(!tor.ok){toast(tt("Nicht gespeichert"),"err");return{ok:false,fehler:tt("Nicht gespeichert")};}if(tor.doppelt){setModal(null);return{ok:true,doppelt:true};}   /* ma-audit-fix-1208 G1 : un refus ne ferme plus la feuille */
-      geschrieben=true;setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
-      // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
+      setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
+      geschrieben=true;      // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
       logEreignis({domaene:"antraege",aktion:"antrag_eingereicht",
         akteur:name,rolle:"mitarbeiter",nachher:"eingereicht",
@@ -19751,7 +19751,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
         sonstige:["dispo:teamleiter"],nachmeldung:["dispo:einsatzleiter"],reklamation:["dispo:lohn"]};   /* T05 : = ZEIT_MELDUNG_ZIELE (modules/zeitMeldung/logic.js) */
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
-        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};
+        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};const glockeNz=auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:dokOhneNetz?ANHANG_OHNE_NETZ_GLOCKE:"";   /* G2 : le mot « sans document » de la cloche */
       const glocken=[];for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...antragGlockeAuch(typ,payload)]))   /* R10 nuit 21.11 (antraege/logic.js) */   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
         glocken.push({
           an,
@@ -19759,8 +19759,8 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
           id:antragGlockenId(antragId,an.split(":")[1]),
           titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
           text:name+(payload.von?` · ab ${glockenTag(payload.von)}`:"")+(payload.bis?` bis ${glockenTag(payload.bis)}`:"")
-            +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:dokOhneNetz?ANHANG_OHNE_NETZ_GLOCKE:""),
-          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz){toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");return{ok:true};}if(dokOhneNetz){toast(tt(ANHANG_OHNE_NETZ_TEXT),"warn");return{ok:true};}
+            +(payload.grund?` — ${payload.grund}`:"")+glockeNz,
+          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn"),{ok:true};if(dokOhneNetz)return toast(tt(ANHANG_OHNE_NETZ_TEXT),"warn"),{ok:true};
       toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */return{ok:true};
     }catch(err){toast(err.message,"err");return{ok:geschrieben,fehler:err.message};}};
   const bd=geburtstagHeute(me?.geburtstag);
@@ -20344,7 +20344,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   // attribué reste affiché.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   useEffect(()=>{
-    // ma-audit-fix-1208 G13 (clé ma:audit_fix_1208) : une liste illisible ou vide ne laisse plus le QR sans un mot (fzQrUrteil ; AUS = la règle d'hier, à l'identique)
+    if(!fzDeepId||fp.laedt||nurLesen)return;   // ma-audit-fix-1208 G13 (clé ma:audit_fix_1208) : une liste illisible ou vide ne laisse plus le QR sans un mot (fzQrUrteil ; AUS = la règle d'hier, à l'identique)
     const u=fzQrUrteil({fzDeepId,fp,nurLesen});
     if(u.tun==="oeffnen")setSheetFz(u.fahrzeug);
     else if(u.tun==="fehlt"||u.tun==="lesefehler")toast&&toast(tt(u.text),"err");
