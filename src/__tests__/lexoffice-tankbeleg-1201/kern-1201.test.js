@@ -279,7 +279,10 @@ describe("index.ts : la colle mince", () => {
     expect(src).toContain("functions deploy lexoffice-tankbeleg --project-ref <ref du monde> --no-verify-jwt --use-api");
     expect(src).toContain('Deno.env.get("LEXOFFICE_API_KEY")');
     expect(src).toMatch(/gleich\(req\.headers\.get\("authorization"\) \|\| "", `Bearer \$\{key\}`\)/);
-    expect(src).not.toMatch(/Access-Control-Allow-Origin/);
+    // M3 08.12 kraftstoff:lexoffice_streng_1208 : CORS pour la seule action « pruefen » sous la clé AN (banc
+    // src/__tests__/lexoffice-streng-1208/edge-streng-1208.test.js : AUS = 401 / 405 sans CORS) ; hier : aucun
+    expect(src.match(/Access-Control-Allow-Origin/g)).toHaveLength(1);
+    expect(src).toContain('return new Response("Unauthorized", { status: 401 });');
     expect(src).toMatch(/npx supabase functions deploy lexoffice-tankbeleg --project-ref .* --use-api/);
     for (const l of src.split("\n").filter((x) => /console\.log/.test(x))) expect(l).not.toMatch(/LEXOFFICE_API_KEY|env\.|kontakt|name/i);
     expect(src).not.toMatch(/api\.lexoffice\.io/);

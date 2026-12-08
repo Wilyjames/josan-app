@@ -16,6 +16,11 @@
 //   M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS = le passage d'hier) : AN → avant tout POST, recherche d'un voucher
 //   déjà présent (même montant, ±1 jour) ; corps {"aktion":"abgleichen"} = Abgleich à blanc (jamais de POST). Migration
 //   20261208032000. Même déploiement (--no-verify-jwt). Fiche docs/schalter/kraftstoff-lexoffice-schon-da-1208.md.
+//   M3 08.12 kraftstoff:lexoffice_streng_1208 (effective avec la clé schon-da ; AUS = le 401 d'hier pour tout appel sans
+//   la clé de la plateforme) : AN → le NAVIGATEUR appelle {"aktion":"pruefen","beleg_id",…} avec le jeton de l'utilisateur
+//   juste avant la Freigabe (CORS pour cette action seule) ; jeton vérifié ici (auth.getUser), droit jugé par la RPC
+//   kraftstoff_lexoffice_streng_auftrag appelée AVEC ce jeton (SUPABASE_ANON_KEY de la plateforme) ; « Doch senden »
+//   ignoré. Migration 20261208033000. Fiche docs/schalter/kraftstoff-lexoffice-streng-1208.md.
 //
 // SECRETS DE LA FONCTION (Dashboard → Edge Functions → Secrets ; la PROPRIÉTAIRE seule) :
 //   LEXOFFICE_API_KEY     — absente ou vide = la clé saisie dans l'app (M9 02.12, 20261202000700, clé
@@ -31,6 +36,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { lauf, modus, schluesselAufloesen } from "./kern.js";
 import { mitZuschnitt, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208
+import { strengAn, bearerToken, pruefenAnfrage, vorabLauf, neuerTakt } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -40,10 +46,79 @@ function gleich(a: string, b: string): boolean {
   return d === 0;
 }
 
+// M3 08.12 streng : l'en-tête CORS de l'action « pruefen » (le navigateur) — jamais posé sous AUS.
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type", "Access-Control-Max-Age": "600" };
+async function strengLesen(url: string, key: string): Promise<boolean> {
+  if (!url || !key) return false;
+  try {
+    const sb = createClient(url, key, { auth: { persistSession: false } });
+    const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+    return strengAn(rf ? rf.value : null);
+  } catch { return false; }
+}
+const envLexoffice = () => ({
+  LEXOFFICE_API_KEY: Deno.env.get("LEXOFFICE_API_KEY") || "",
+  LEXOFFICE_MODUS: Deno.env.get("LEXOFFICE_MODUS") || "",
+  LEXOFFICE_CATEGORY_ID: Deno.env.get("LEXOFFICE_CATEGORY_ID") || "",
+});
+/** L'action « pruefen » (navigateur, jeton de l'utilisateur) — appelée seulement sous la clé streng AN. */
+async function pruefen(req: Request, body: unknown, url: string, key: string): Promise<Response> {
+  const antwort = (status: number, b: unknown) => Response.json(b, { status, headers: CORS });
+  const anon = Deno.env.get("SUPABASE_ANON_KEY") || "";
+  if (!anon) return antwort(500, { fehler: "env fehlt" });
+  const sb = createClient(url, key, { auth: { persistSession: false } });
+  try {
+    const env = await schluesselAufloesen(envLexoffice(), async () => {
+      const { data, error } = await sb.rpc("lexoffice_api_schluessel_lesen");
+      if (error) throw error;
+      return typeof data === "string" ? data : "";
+    });
+    const r = await pruefenAnfrage({
+      token: bearerToken(req.headers.get("authorization")), body, env, fetch,
+      nutzer: async (token: string) => {
+        const { data, error } = await sb.auth.getUser(token);
+        if (error || !data || !data.user) return null;
+        return { id: data.user.id };
+      },
+      auftrag: async (token: string, belegId: string, teilId: string | null) => {
+        const ich = createClient(url, anon, { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
+        const { data, error } = await ich.rpc("kraftstoff_lexoffice_streng_auftrag", { p_beleg_id: belegId, p_teil_id: teilId });
+        if (error) throw error;
+        return data;
+      },
+      melden: async (id: number, treffer: Record<string, unknown> | null) => {
+        const { data, error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: treffer, p_quelle: "abgleich" });
+        if (error) throw error;
+        return data;
+      },
+      protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
+    });
+    return antwort(r.status, r.body);
+  } catch {
+    console.log(JSON.stringify({ fn: "lexoffice-tankbeleg", aktion: "pruefen", fehler: "lauf" }));
+    return antwort(500, { fehler: "lauf" });
+  }
+}
+
 Deno.serve(async (req: Request) => {
+  // M3 08.12 streng : le pré-vol CORS du navigateur, sous la clé seulement (AUS : le 405 d'hier)
+  if (req.method === "OPTIONS" && await strengLesen(Deno.env.get("SUPABASE_URL") || "", Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "")) {
+    return new Response(null, { status: 204, headers: CORS });
+  }
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  if (!key || !gleich(req.headers.get("authorization") || "", `Bearer ${key}`)) return new Response("Unauthorized", { status: 401 });
+  if (!key || !gleich(req.headers.get("authorization") || "", `Bearer ${key}`)) {
+    // M3 08.12 streng : SEULE l'action « pruefen », sous la clé AN, est servie avec le jeton d'un utilisateur ; tout le
+    // reste : le 401 d'hier, à l'octet.
+    if (key) {
+      let b: unknown = null;
+      try { b = await req.json(); } catch { b = null; }
+      const u = Deno.env.get("SUPABASE_URL") || "";
+      if (b && typeof b === "object" && (b as { aktion?: unknown }).aktion === "pruefen" && await strengLesen(u, key)) return pruefen(req, b, u, key);
+    }
+    return new Response("Unauthorized", { status: 401 });
+  }
   const url = Deno.env.get("SUPABASE_URL") || "";
   if (!url) return Response.json({ fehler: "env fehlt" }, { status: 500 });
   let menge: unknown = 10;
@@ -67,11 +142,13 @@ Deno.serve(async (req: Request) => {
     // l'original ; carte illisible = AUS (la pièce d'hier)
     let zAn = false;
     let sAn = false;   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 — lue dans la MÊME lecture de read_from ; illisible = AUS
+    let stAn = false;   // M3 08.12 kraftstoff:lexoffice_streng_1208 — même lecture ; illisible = AUS
     try {
       const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
       zAn = zuschnittAn(rf ? rf.value : null);
       sAn = schonDaAn(rf ? rf.value : null);
-    } catch { zAn = false; sAn = false; }
+      stAn = strengAn(rf ? rf.value : null);
+    } catch { zAn = false; sAn = false; stAn = false; }
     // M3 08.12 schon-da : le Abgleich À BLANC (RPC kraftstoff_lexoffice_abgleichen → pg_net → ici). Jamais un POST
     // chez Lexware, jamais holen : il marque seulement (kraftstoff_lexoffice_schon_da_melden, quelle « abgleich »).
     if (aktion === "abgleichen" && sAn) {   // AUS : le corps est ignoré, le passage d'hier
@@ -103,7 +180,26 @@ Deno.serve(async (req: Request) => {
       }
       try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
     };
+    // M3 08.12 streng, 2e ordre « EN AMONT » (AUS : rien, le passage d'hier) : avant l'envoi, les unités en attente jamais
+    // vérifiées le sont, au même métronome que le passage (2 req/s, budget partagé) ; jamais un POST.
+    const takt = neuerTakt();
+    let vorab: Record<string, unknown> | null = null;
+    if (stAn) {
+      try {
+        const { data: offen, error: fehlerVorab } = await sb.rpc("kraftstoff_lexoffice_vorab_holen", { p_menge: 20 });
+        if (fehlerVorab) throw fehlerVorab;
+        if (Array.isArray(offen) && offen.length) {
+          vorab = await vorabLauf({ auftraege: offen, env, fetch, takt,
+            melden: async (id: number, treffer: Record<string, unknown> | null) => {
+              const { error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: treffer, p_quelle: "abgleich" });
+              if (error) throw error;
+            },
+            protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)) });
+        }
+      } catch { vorab = { aktion: "vorab", fehler: 1 }; }   // l'envoi suit : il cherche de toute façon avant chaque POST
+    }
     const r = await lauf({
+      ...(stAn ? { takt } : {}),
       menge, env, fetch,
       holen: async (n: number) => {
         // p_modus (20261201005140) : en mode TROCKEN, holen ne prend jamais une ligne déjà passée en trocken puis
@@ -117,7 +213,8 @@ Deno.serve(async (req: Request) => {
             { p_ids: zeilen.map((z: { id?: unknown }) => z.id) });
           if (fehlerDoch) throw fehlerDoch;
           const d = doch && typeof doch === "object" ? doch as Record<string, unknown> : {};
-          return zeilen.map((z: { id?: unknown }) => ({ ...z, doch_senden: d[String(z.id)] === true }));
+          // M3 08.12 streng (AUS : le drapeau d'hier) : AN → « Doch senden » ignoré, la recherche vaut pour toutes les lignes
+          return zeilen.map((z: { id?: unknown }) => ({ ...z, doch_senden: !stAn && d[String(z.id)] === true }));
         }
         return zeilen;
       },
@@ -138,7 +235,7 @@ Deno.serve(async (req: Request) => {
       protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
       schonDaPruefen: sAn,   // M3 08.12 schon-da (AUS : false, le passage d'hier)
     });
-    return Response.json(r);
+    return Response.json(vorab ? { ...r, vorab } : r);
   } catch (e) {
     const status = e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code).replace(/[^A-Za-z0-9]/g, "").slice(0, 10) : "";
     console.log(JSON.stringify({ fn: "lexoffice-tankbeleg", fehler: "lauf", code: status }));

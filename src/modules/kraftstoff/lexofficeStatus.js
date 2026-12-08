@@ -93,7 +93,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
         .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund"
-          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "") + schonDaSpalten()).order("eingereiht_am", { ascending: false }).limit(2000);   // schonDaSpalten : M3 08.12 (AUS : "")
+          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "") + schonDaSpalten() + strengSpalten()).order("eingereiht_am", { ascending: false }).limit(2000);   // schonDaSpalten : M3 08.12 (AUS : "")
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       melden(stand.karte);   // M10-L 06.12 (B2 T2) : les cartes abonnées (clé kraftstoff:lexoffice_status_frisch_1206 AN) ; AUS : personne n'est abonné
@@ -549,3 +549,114 @@ export function schonDaZaehlen(karte) {
   }
   return z;
 }
+
+// ============================================================
+//  M3 (08.12.2026) — « à l'envoi du Tankbeleg ça doit prüfen si le même Tankbeleg est déjà à Lexoffice, sinon ça doit
+//  refuser ». Clé kraftstoff:lexoffice_streng_1208 (CLIENT ET SERVEUR : migration 20261208033000, edge lexoffice-tankbeleg),
+//  effective SEULEMENT avec kraftstoff:lexoffice_schon_da_1208. AUS : rien de ce qui suit n'est appelé (la Freigabe et
+//  « Doch senden » d'hier). AN :
+//   · « Freigabe bestätigen » (et la reprise d'une unité SANS voucher) demande d'abord, de façon synchrone, à la fonction
+//     de bord (action « pruefen », jeton de l'utilisateur) si le même Beleg est déjà chez Lexware ; trouvé → REFUS
+//     « Dieser Tankbeleg ist bereits in Lexoffice (Nr …, Datum, Betrag) — nicht gesendet » (la ligne passe
+//     bereits_in_lexoffice) ; Lexware injoignable, réponse illisible, délai → REFUS « Prüfung bei Lexoffice nicht möglich —
+//     später erneut ». JAMAIS une Freigabe non vérifiée ;
+//   · « Doch senden » disparaît (le serveur le refuse aussi, 55000) ; « Als erledigt markieren » reste.
+//  Fiche : docs/schalter/kraftstoff-lexoffice-streng-1208.md
+// ============================================================
+export const LEXOFFICE_STRENG_SCHALTER = "kraftstoff:lexoffice_streng_1208";
+export function lexofficeStrengAn() { try { return lexofficeSchonDaAn() && schalterAn(LEXOFFICE_STRENG_SCHALTER) === true; } catch { return false; } }
+export const STRENG_FRIST_MS = 30_000;
+export const STRENG_NICHT_MOEGLICH = "Prüfung bei Lexoffice nicht möglich — später erneut. Nicht gesendet.";
+/** La vérification précède-t-elle cette confirmation ? (une Freigabe, ou une reprise SANS voucher : rien ne sera créé sinon) */
+export function strengPruefungNoetig(z) {
+  return !!z && !z.lexoffice_voucher_id && (z.status === "wartet_freigabe" || erneutFreigebbar(z));
+}
+/** « Dieser Tankbeleg ist bereits in Lexoffice (Nr …, JJ.MM.AAAA, 0,00 €) — nicht gesendet ». */
+export function strengSchonDaText(t) {
+  const betrag = t && t.betrag != null && Number.isFinite(Number(t.betrag)) ? euro(Number(t.betrag)) : null;
+  const teile = [t && t.nummer ? "Nr " + t.nummer : "ohne Nummer", datumIso(t && t.datum), betrag].filter(Boolean);
+  return "Dieser Tankbeleg ist bereits in Lexoffice (" + teile.join(", ") + ") — nicht gesendet";
+}
+/** La réponse de la fonction de bord (data, ou le statut HTTP d'un refus) → { ok } ou { ok: false, text, treffer? }. Pure. */
+export function strengAntwort(data, status = 200) {
+  if (status === 403) return { ok: false, text: "Keine Berechtigung — nur der Kraftstoff-Manager (oder die Leitung) gibt an Lexoffice frei. Nicht gesendet." };
+  if (status !== 200 || !data || typeof data !== "object") return { ok: false, text: STRENG_NICHT_MOEGLICH };
+  if (data.schon_da === true) return { ok: false, text: strengSchonDaText(data), treffer: data };
+  if (data.schon_da === false) return { ok: true };
+  return { ok: false, text: STRENG_NICHT_MOEGLICH };
+}
+/** L'appel synchrone (une unité) ; ne JETTE jamais : tout échec est un refus. Trouvé → le cache prend « bereits ». */
+export async function lexofficeVorabPruefen(belegId, teilId = null, { betrag = null, frist = STRENG_FRIST_MS, vorab = false } = {}) {
+  let r;
+  try {
+    const { supabase } = await import("../../supabase.js");
+    let uhr = null;
+    const zeit = new Promise((_, nein) => { uhr = setTimeout(() => nein(new Error("zeit")), frist); });
+    let res;
+    try {
+      res = await Promise.race([supabase.functions.invoke("lexoffice-tankbeleg",
+        { body: { aktion: "pruefen", beleg_id: belegId, teil_id: teilId || null, ...(betrag != null ? { betrag } : {}), ...(vorab ? { vorab: true } : {}) } }), zeit]);
+    } finally { clearTimeout(uhr); }
+    const { data, error } = res || {};
+    const status = error ? Number((error.context && error.context.status) || 0) : 200;
+    r = strengAntwort(error ? null : data, status);
+  } catch { r = { ok: false, text: STRENG_NICHT_MOEGLICH }; }
+  if (r.treffer && stand) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const t = r.treffer;
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: "bereits_in_lexoffice", schon_da_nummer: t.nummer || null,
+        schon_da_datum: t.datum || null, schon_da_betrag: t.betrag || null, schon_da_anzahl: t.anzahl || 1, erledigt_am: null } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return r;
+}
+
+// ------------------------------------------------------------
+//  M3 08.12 streng, 2e ordre de la propriétaire : « la Prüfung Lexoffice doit se faire EN AMONT, et lorsqu'un Beleg est
+//  déjà dans Lexoffice il ne doit plus pouvoir être envoyé ». AN : dès qu'une unité en attente s'affiche (Leitstand,
+//  Prüfung, après un Abgleich : chaque relecture), la vérification est faite d'avance — au plus UNE fois par unité tant que
+//  rien ne change (client : id + aktualisiert_am ; serveur : abgleich_am ≥ aktualisiert_am, la fonction de bord n'appelle
+//  alors pas Lexware), une demande toutes les 500 ms au plus (2 req/s). Trouvé → la pastille « Bereits in Lexoffice »
+//  tout de suite, plus aucun bouton d'envoi. AUS : rien (strengSpalten = "", rien n'est planifié).
+// ------------------------------------------------------------
+export function strengSpalten() { return lexofficeStrengAn() ? ",aktualisiert_am" : ""; }
+const VORAB_STATUS = new Set(["wartet_freigabe", "trocken", "wartet", "fehler"]);
+/** L'unité attend-elle sa vérification d'avance ? (miroir de kraftstoff_lexoffice_vorab_holen) */
+export function vorabNoetig(z, jetzt = Date.now()) {
+  if (!z || !VORAB_STATUS.has(z.status) || z.lexoffice_voucher_id || z.post_versucht || z.zurueckgezogen_am || z.doch_senden || imBail(z, jetzt)) return false;
+  if (!z.abgleich_am) return true;
+  const a = Date.parse(z.abgleich_am); const u = Date.parse(z.aktualisiert_am || "");
+  return Number.isFinite(a) && Number.isFinite(u) && a < u;
+}
+/** Déjà dans Lexoffice : jamais (ré)envoyée sous la clé. */
+export function strengGesperrt(z) { return !!z && (z.status === "bereits_in_lexoffice" || z.status === "gesendet"); }
+export const VORAB_ABSTAND_MS = 500;
+const vorabGesehen = new Set();
+let vorabKette = Promise.resolve();
+let vorabLetzt = -Infinity;
+/** Met en file les unités à vérifier d'avance ; `nachher(r)` après un Treffer (la carte a pris « bereits »). Rend le
+ *  nombre mis en file. Une erreur (Lexoffice injoignable) ne marque rien : la Freigabe vérifiera de toute façon. */
+export function lexofficeVorabPlanen(zeilen, nachher = null, { warte = (ms) => new Promise((r) => setTimeout(r, ms)), jetzt = () => Date.now() } = {}) {
+  if (!lexofficeStrengAn()) return 0;
+  let n = 0;
+  for (const z of zeilen || []) {
+    if (!vorabNoetig(z, jetzt())) continue;
+    const k = String(z.id != null ? z.id : z.beleg_id + "/" + (z.teil_id || "")) + "|" + String(z.aktualisiert_am || "");
+    if (vorabGesehen.has(k)) continue;
+    vorabGesehen.add(k); n += 1;
+    vorabKette = vorabKette.then(async () => {
+      const w = vorabLetzt + VORAB_ABSTAND_MS - jetzt();
+      if (w > 0) await warte(w);
+      vorabLetzt = jetzt();
+      const r = await lexofficeVorabPruefen(z.beleg_id, z.teil_id || null, { vorab: true });
+      if (r.treffer && nachher) nachher(r);
+    }).catch(() => {});
+  }
+  return n;
+}
+/** Banc : attendre la file / l'oublier. */
+export function lexofficeVorabFertig() { return vorabKette; }
+export function lexofficeVorabLeeren() { vorabGesehen.clear(); vorabKette = Promise.resolve(); vorabLetzt = -Infinity; }
