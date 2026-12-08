@@ -5,12 +5,12 @@
 //   ① son propre compte : le serveur refuse (42501) → le Haken ne s'offre pas ;
 //   ② une fin passée : le serveur refuse (22023) → elle ne part pas, le champ
 //      porte `min` = aujourd'hui à Berlin ; la fin « jour J » = 23:59:59 Berlin ;
-//   ③ un compte deactivé : le serveur n'applique pas la ligne → l'écran le dit ;
+//   ③ un compte désactivé : le serveur n'applique pas la ligne → l'écran le dit (donner à l'avance reste possible) ;
 //   ④ les dates affichées : le jour de Berlin, pas celui du poste ;
 //   ⑤ un double appui ne part qu'une fois.
 //  CAS INVENTÉS.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, afterAll } from "vitest";
 import { createElement, Children, isValidElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import RechteJeKonto from "../RechteJeKonto.jsx";
@@ -27,6 +27,11 @@ const KONTEN = [{ id: ICH, email: "leitung@firma.test", drole: "einsatzleiter", 
   { id: K, email: "kraft1@firma.test", drole: "kraftstoff", aktiv: true },
   { id: "00000000-0000-4000-8000-0000000000e5", email: "alt@firma.test", drole: "kraftstoff", aktiv: false }];
 
+// Revue modC : le poste du banc est mis HORS de Berlin (UTC), pour que le défaut de fuseau sorte rouge
+// sur la base même sur une machine réglée en CET ; rendu à la fin (pool « forks » : ce processus seul).
+const TZ_AVANT = process.env.TZ;
+process.env.TZ = "UTC";
+afterAll(() => { if (TZ_AVANT === undefined) delete process.env.TZ; else process.env.TZ = TZ_AVANT; });
 afterEach(() => { setRechteZeilen(null); _readFromFuerBank(null); setJeKontoSchalterLeser(null); });
 const ein = () => { _readFromFuerBank({ [JE_KONTO_SCHALTER]: "ein" }); setJeKontoSchalterLeser(readFromKarte); setRechteZeilen([{ rolle: "administrator", permission: RECHT }]); };
 const sammle = (n, aus = []) => { if (Array.isArray(n)) n.forEach((x) => sammle(x, aus)); else if (isValidElement(n)) { aus.push(n); Children.forEach(n.props.children, (c) => sammle(c, aus)); } return aus; };
@@ -66,11 +71,12 @@ describe("audit modC · RechteJeKonto propose ce que le serveur accepte", () => 
     expect(jeKontoBisIso("2026-02-31", jetzt).fehler).toBeTruthy();
   });
 
-  it("③ un compte deactivé : l'écran dit que le droit ne s'applique pas, n'en donne pas", () => {
+  it("③ un compte désactivé : l'écran dit que le droit ne s'applique pas encore ; le donner à l'avance reste possible (le serveur l'accepte)", () => {
     ein();
     const b = baum({ kontenStart: KONTEN, wahlStart: KONTEN[2].id, ichStart: ICH });
     expect(b.some((e) => e.props["data-anker"] === "rechte.je-konto.deaktiviert")).toBe(true);
-    expect(haken(b).props.disabled).toBe(true);
+    expect(haken(b).props.disabled).toBe(false);
+    expect(b.some((e) => e.props["data-anker"] === "je-konto.bis." + RECHT)).toBe(true);
     // une ligne active : on peut toujours la finir
     const b2 = baum({ kontenStart: KONTEN, wahlStart: KONTEN[2].id, ichStart: ICH, zeilenStart: [{ konto: KONTEN[2].id, recht: RECHT, gegeben_am: "2026-11-12T10:00:00Z", bis: null }] });
     expect(haken(b2).props).toMatchObject({ checked: true, disabled: false });

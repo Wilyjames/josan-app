@@ -40,6 +40,7 @@ import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js
 import { sichtKapitelAlle as sichtKapitel, imMenue, menueSchluessel } from "./kapitel/register.js";   // imMenue : audit modC 08.12, un chapitre seulement sur une vue du menu VIVANT
 // T46 · 12.11.2026, phase 2 : l'anneau PAR MODULE, derrière son interrupteur,
 // éteint. Éteint, `modulRinge` rend une liste vide et la page ne change pas.
+import { useRechteStand } from "../../lib/rechteLive.js";
 import { phase2Aktiv, modulRinge } from "../tutorial-integriert/phase2.js";
 import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
@@ -78,6 +79,7 @@ function aktuelleSicht() {
 export default function TutorialHost({ session, demoOn, data, offen, sicht = null, sprache = "de", bereit = true, onOeffnen, onSchliessen, toast }) {
   const auftrag = useMemo(() => tutorialAuftrag(), []);
   const profil = (auftrag && auftrag.profil) || profilVon(session);
+  useRechteStand();   // revue modC : l'hôte rend de nouveau quand role_permissions arrive ou change
   const menue = menueSchluessel(profil);   // audit modC 08.12 : la matrice retire une vue → son chapitre ne s'offre plus
   const kapitel = useMemo(() => imMenue(profil, kapitelFuer(profil), menue), [profil, menue]);
   // Wortlaut 360 : l'Administrator et la Geschäftsführung ont tous les droits ;

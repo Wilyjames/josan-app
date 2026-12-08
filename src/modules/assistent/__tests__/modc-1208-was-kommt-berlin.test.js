@@ -2,11 +2,17 @@
 //  M3 · 08.12.2026 · audit modC — « Was kommt diese Woche? » compte au jour de
 //  BERLIN. À 00:30 à Berlin (23:30 UTC la veille), une Frist d'hier est
 //  « Schon fällig », pas « dans les 7 prochains jours » — et le jour J+7 de
-//  Berlin n'entre pas. Avant : le jour du POSTE (rouge sous TZ=UTC).
+//  Berlin n'entre pas. Avant : le jour du POSTE (rouge : le banc se met en UTC).
 //  CAS INVENTÉS.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterAll } from "vitest";
 import * as D from "../dimensionen.js";
+
+// Revue modC : le poste du banc est mis HORS de Berlin (UTC), pour que le défaut de fuseau sorte rouge
+// sur la base même sur une machine réglée en CET ; rendu à la fin (pool « forks » : ce processus seul).
+const TZ_AVANT = process.env.TZ;
+process.env.TZ = "UTC";
+afterAll(() => { if (TZ_AVANT === undefined) delete process.env.TZ; else process.env.TZ = TZ_AVANT; });
 
 const welt = (jetzt, tage) => ({
   jetzt,

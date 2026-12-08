@@ -97,7 +97,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
       await zeilenLesen();
       jeKontoLesen().catch(() => {});   // l'onglet de la direction : relit aussi ses propres lignes
     } catch (err) { toast(tt(err && err.message) || tt("Nicht möglich"), "err"); }
-    imFlug.current = false;
+    finally { imFlug.current = false; }
     setLaeuft("");
   };
 
@@ -111,7 +111,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
         </JosanWahl></label>
       {(fehler || (!supabase && !kontenStart)) && <div className="hint" role="note" data-anker="rechte.je-konto.fehler">{fehler || tt("Konten nicht lesbar (keine Verbindung).")}</div>}
       {selbst && <div className="hint" role="note" data-anker="rechte.je-konto.selbst">{tt("Ein Recht für sich selbst geben geht nicht — das entscheidet eine andere Person mit dem Recht „Rechte ändern“.")}</div>}
-      {deaktiviert && <div className="hint" role="note" data-anker="rechte.je-konto.deaktiviert">{tt("Dieses Konto ist deaktiviert: ein Recht wirkt erst wieder, wenn das Konto aktiv ist.")}</div>}
+      {deaktiviert && <div className="hint" role="note" data-anker="rechte.je-konto.deaktiviert">{tt("Dieses Konto ist deaktiviert: ein Recht lässt sich schon geben, es wirkt aber erst, wenn das Konto wieder aktiv ist.")}</div>}
       {person && <ul className="kf-liste ganz" style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {JE_KONTO_GEBBAR.map((recht) => {
           const vomProfil = !!person.drole && rollenMitRecht(recht).includes(person.drole);
@@ -121,10 +121,10 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
             <li key={recht} className="kf-item" data-anker={"rechte.je-konto." + recht} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <label className="chk" style={{ minWidth: 0 }}>
                 <input type="checkbox" data-anker={"je-konto." + recht} checked={an}
-                  disabled={!darf || vomProfil || laeuft === recht || (!an && (selbst || deaktiviert))} onChange={(ev) => umschalten(recht, ev.target.checked)} />
+                  disabled={!darf || vomProfil || laeuft === recht || (!an && selbst)} onChange={(ev) => umschalten(recht, ev.target.checked)} />
                 <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                   <b>{tt(label(recht))}</b>{" — "}{vomProfil ? tt("vom Profil") : tt("nur für diese Person")}</span></label>
-              {!vomProfil && !aktiv(z) && !selbst && !deaktiviert && <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              {!vomProfil && !aktiv(z) && !selbst && <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 <label className="lbl" style={{ margin: 0 }}>{tt("Bis (freiwillig)")}{" "}
                   <DatumFeld className="inp" data-anker={"je-konto.bis." + recht} value={bis[recht] || ""} min={jeKontoBisMin()}
                     onChange={(ev) => setBis((m) => ({ ...m, [recht]: ev.target.value }))} /></label>

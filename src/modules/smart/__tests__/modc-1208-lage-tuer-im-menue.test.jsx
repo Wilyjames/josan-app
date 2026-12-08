@@ -18,7 +18,7 @@ import { lageSichtErlaubt } from "../lageTuer.js";
 
 const JETZT = "2026-11-12T08:00:00.000Z";
 afterEach(() => { _readFromFuerBank({}); setRechteZeilen(null); });
-const ENTWURF = { id: "auf-1", titel: "Entwurf: Erinnern", stufe: STUFE.VORBEREITEN, stand: "offen", zeit: "2026-11-10T07:00:00.000Z", person: "Eva" };
+const ENTWURF = { id: "auf-1", titel: "Entwurf: Erinnern", stufe: STUFE.VORBEREITEN, stand: "offen", zeit: "2026-11-10T07:00:00.000Z", person: "Person A" };
 const rendu = () => renderToStaticMarkup(createElement(Lage, {
   lage: lageFuer("einsatzleiter", null, { jetzt: JETZT, quellen: { auftraege: [ENTWURF] } }),
   drole: "einsatzleiter", jetzt: JETZT, relaisLaden: () => null, radarLaden: () => [], onGehZu: () => {},
