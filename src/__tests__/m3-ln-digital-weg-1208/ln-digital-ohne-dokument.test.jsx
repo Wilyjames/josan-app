@@ -34,9 +34,9 @@ const K = (d) => lnKey(TAG, 0, d);
 const DIGITAL = { st: "digital", wer: "MA-1", quelle: "mitarbeiter", ts: "2026-12-30T08:00:00.000Z", zeitraum: { von: "2026-12-28", bis: "2027-01-03" } };
 const MIT_DATEI = { ...DIGITAL, fileId: "f-1", fname: "LN.pdf" };
 const HUELLE = { st: "", wer: "MA-1", quelle: "mitarbeiter", ts: "2026-12-30T08:00:00.000Z", korrektur_1208: { st_vorher: "digital", quelle_vorher: "mitarbeiter", ts: "2026-12-08T03:00:00Z", migration: "20261208025500" } };
-const beide = (fn) => { lnDigitalOhneDokumentSetzen(false); const aus = fn(); lnDigitalOhneDokumentSetzen(true); const an = fn(); return { aus, an }; };
+const beide = (fn) => { lnDigitalOhneDokumentSetzen(false); const aus = fn(); lnDigitalOhneDokumentSetzen(true); const an = fn(); lnDigitalOhneDokumentSetzen(null); return { aus, an }; };
 // (b) la SECONDE clé, séparée (décision M3) : le LNW du plan non signé
-const beideB = (fn) => { lnAbgeleitetZaehltNichtSetzen(false); const aus = fn(); lnAbgeleitetZaehltNichtSetzen(true); const an = fn(); return { aus, an }; };
+const beideB = (fn) => { lnAbgeleitetZaehltNichtSetzen(false); const aus = fn(); lnAbgeleitetZaehltNichtSetzen(true); const an = fn(); lnAbgeleitetZaehltNichtSetzen(null); return { aus, an }; };   // chaque aide rend la carte (AUS) : pas de fuite d'un test à l'autre
 
 describe("1208 · la clé", () => {
   it("le nom des deux clés, et AUS par défaut (carte vide)", () => {

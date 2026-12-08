@@ -87,11 +87,12 @@ describe("1208 · migration de correction « digital » sans document", () => {
 
   it("② une cloche par Baustelle et KW, au LN-Management", async () => {
     const g = await glocken();
-    expect(g.map((x) => x.quelle_id)).toEqual([`ln-digital-1208:${W1}|0`, `ln-digital-1208:${W2}|2`, `ln-digital-1208:${W3}|1`]);
+    // ordre de la requête (order by quelle_id, texte) : « 02.11… » < « 07.12… » < « 28.12… »
+    expect(g.map((x) => x.quelle_id)).toEqual([`ln-digital-1208:${W1}|0`, `ln-digital-1208:${W3}|1`, `ln-digital-1208:${W2}|2`]);
     expect(g.every((x) => x.titel === "LN fehlt — digital ohne Dokument zurückgesetzt" && x.typ === "ln_digital_zurueckgesetzt")).toBe(true);
     expect(g[0].text).toContain("Baustelle Nord · KW 45");
-    expect(g[1].text).toContain("Baustelle Süd · KW 53");
-    expect(g[2].text).toContain("Kasten 1 · KW 50");   // plan illisible : le Kasten, sans erreur
+    expect(g[2].text).toContain("Baustelle Süd · KW 53");
+    expect(g[1].text).toContain("Kasten 1 · KW 50");   // plan illisible : le Kasten, sans erreur
   });
 
   it("③ rejouée : rien ne bouge", async () => {
