@@ -15,7 +15,7 @@
 // ============================================================
 import { gleicherName } from "../../lib/format.js";
 import { schalterAn } from "../../data/backendFlag.js";
-import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
+import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js"; import { auditFix1208An } from "./auditFix1208.js";
 
 /** M1.ba-03 · L11 (audit M2 lohn.md, MAJEURE), interrupteur AUS : le Vorschuss au format ANCIEN
  *  (`status: "abgezogen"`, `abzugMonat`/`abzugBetrag`, sans `abzuege[]`) que la paie retient
@@ -34,11 +34,15 @@ const monatVon = (x) => String(x || "").slice(0, 7);
  *  de paie de cet homme n'existe pas ce mois-là (« une ignorance n'est pas une limite »).
  *  `vorschuesse` : les Anträge (typ « vorschuss », `abzuege: [{ monat, betrag }]`) ;
  *  `kraftstoff` : les Lohnabzüge carburant (`status`, `maName`, `monat`, `betrag`). */
-export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [], fuhrpark = [] } = {}) {
+export function abzugVerfuegbar({ name, monat, zeilen = [], vorschuesse = [], kraftstoff = [], fuhrpark = [], maId = null } = {}) {
   const m = monatVon(monat);
   if (!m) return null;
   // n°321 : la ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
-  const r = (zeilen || []).find((x) => x && gleicherName(x.name, name));
+  // M3 08.12 (audit Lohn n°18, lohn:audit_fix_1208, AUS) : nom introuvable (cellule écrite autrement) → repli sur `maId` ;
+  // sans lui, `null` = AUCUN plafond. Ne calcule rien de neuf : retrouve la ligne que la paie paie.
+  const mid = String(maId == null ? "" : maId).trim();
+  const r = (zeilen || []).find((x) => x && gleicherName(x.name, name))
+    || (mid && auditFix1208An() ? (zeilen || []).find((x) => x && String(x.maId == null ? "" : x.maId).trim() === mid) : undefined);
   if (!r) return null;
   const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
   let schon = 0;

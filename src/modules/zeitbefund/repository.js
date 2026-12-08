@@ -43,7 +43,7 @@
 //  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
 //  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, namensSchluessel } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
@@ -548,7 +548,7 @@ const _roh = {
       try {
         await notificationsRepository.sende({
           an: "dispo:lohn", typ: "ist_nach_abrechnung", prioritaet: "wichtig",
-          id: "ist-nach-abrechnung:" + id,
+          id: "ist-nach-abrechnung:" + id, ...(auditFix1208An() && /^\d{4}-\d{2}/.test(String(tag || "")) ? { ziel: { view: "lohnauto", tab: "monat", monat: String(tag).slice(0, 7) } } : {}),   // M3 08.12 (audit Lohn n°32, lohn:audit_fix_1208) : la cloche mène au Lohn-Monat du jour corrigé (avant : aucun ziel, le clic ne menait nulle part)
           titel: tt("Ist-Zeit nach der Abrechnung geändert — bitte prüfen"),
           text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
         });

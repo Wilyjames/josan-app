@@ -418,6 +418,8 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
     const liste = q.data || [];
     return {
       laedt: q.isLoading,
+      // M3 08.12 (audit Lohn n°13) : une lecture tombée n'est pas « aucune retenue » — l'écran le dit en rouge.
+      fehler: q.isError ? (q.error || new Error("Lesefehler")) : null,
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
@@ -439,7 +441,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       },
       refresh,
     };
-  }, [q.data, q.isLoading, bearbeiter, rolle]);
+  }, [q.data, q.isLoading, q.isError, q.error, bearbeiter, rolle]);
 }
 
 // ============================================================
