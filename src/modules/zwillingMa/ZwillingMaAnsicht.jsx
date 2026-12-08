@@ -112,7 +112,7 @@ export function ZwillingMaDarstellung({ kette, sicht = "ma", titel, satz, onGest
   return (
     <div className="zwma" data-anker={sicht === "ma" ? "zwilling-ma.mein-stand" : "zwilling-ma.fiche"} data-sicht={sicht}>
       <header className="zwma-kopf">
-        <h2>{titel}</h2>
+        {titel ? <h2>{titel}</h2> : null}
         {satz ? <p>{tt(satz)}</p> : null}
       </header>
       <ul className="zwma-chips" aria-label={tt("Überblick")}>
@@ -138,12 +138,12 @@ export function ZwillingMaDarstellung({ kette, sicht = "ma", titel, satz, onGest
 }
 
 /** Porte 1 : le Mitarbeiter (son app ; jamais en vue empruntée — l'hôte ne monte pas la ligne sous nurLesen). */
-export function MeinStand({ daten, meId, name, onZu = null, quellenOverride = null, jetzt = null }) {
+export function MeinStand({ daten, meId, name, onZu = null, quellenOverride = null, jetzt = null, titel = null }) {   // titel : null dans la feuille (elle porte déjà « Mein Stand »)
   const ma = useMemo(() => ({ id: meId, name }), [meId, name]);
   const gelesen = useZwillingQuellen({ sicht: "ma", ma, daten, jetzt });
   const quellen = quellenOverride || gelesen;
   const kette = useMemo(() => ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen }), [ma, quellen]);
-  return <ZwillingMaDarstellung kette={kette} sicht="ma" titel={tt("Mein Stand")}
+  return <ZwillingMaDarstellung kette={kette} sicht="ma" titel={titel}
     satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
     onGeste={(z) => { if (onZu) onZu(); geheZu(z); }} />;
 }

@@ -26,7 +26,7 @@ let inhalt;
 if (v === "menu") inhalt = <div className="app-bg"><div className="maapp"><div className="macontent" data-ma-tab="heute">
   <Sheet titel="MA Eins" onZu={nichts}><MeinStandZeile Ic={Ic} onOeffnen={nichts} /></Sheet></div></div></div>;
 else if (v === "ma") inhalt = <div className="app-bg"><div className="maapp"><div className="macontent" data-ma-tab="heute">
-  <Sheet titel="Mein Stand" onZu={nichts}><ZwillingMaDarstellung sicht="ma" titel="Mein Stand" satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
+  <Sheet titel="Mein Stand" onZu={nichts}><ZwillingMaDarstellung sicht="ma" titel={null} satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
     kette={ketteBauen({ ma: MA, heute: "2026-12-08", sicht: "ma", quellen: QUELLEN_SZENE("ma") })} onGeste={nichts} /></Sheet></div></div></div>;
 else inhalt = <div className="app-bg" style={{ padding: 16 }}><table style={{ width: "100%", borderCollapse: "collapse" }}><tbody><tr><td>
   <ZwillingMaDarstellung sicht="buero" titel="Zwilling · MA Eins" satz="Die ganze Kette Modul → Mitarbeiter: wer handeln muss, seit wann, was blockiert — und wo die Kette bricht."
