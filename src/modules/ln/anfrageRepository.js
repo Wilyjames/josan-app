@@ -148,7 +148,7 @@ const _lnAnfrageRepositoryRoh = {
     return liste.filter((a) => a.status === "offen" && !lnAnfrageErfuellt(a, ln)   // NUIT 1121 : il a livré APRÈS la demande — sa carte n'est plus « offen » (anfrageErfuellt.js)
       // n°321 : une réclamation qu'on ne rattache pas est une réclamation que
       // son destinataire ne voit jamais.
-      && (a.empfaenger || []).some((e) => (e.id && e.id === maId) || (e.name && gleicherName(e.name, name))));
+      && (a.empfaenger || []).some((e) => (e && e.id && maId ? e.id === maId : !!(e && e.name && gleicherName(e.name, name)))));   // M3 AUDIT C16 (08.12) : un destinataire qui porte une id se reconnaît à son id — son homonyme (autre id) ne voit plus la demande ; le nom ne décide que sans id
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

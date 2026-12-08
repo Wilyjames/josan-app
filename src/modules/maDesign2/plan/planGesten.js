@@ -21,7 +21,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { statusMelden as statusMeldenEcht } from "../../antraege/checkinStatus.js";
 import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { abZeit } from "../../maHeute/logic.js";
-import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js";
+import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.js"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 GROS-3 n°2
 import { dateiEntfernen } from "../../../lib/files.js"; import { anwesenGehoertZu } from "../../zeitbefund/adapter.js";   // AUDIT A1 : la présence suit la personne (lecture seule)
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
@@ -113,10 +113,10 @@ export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwes
 }
 
 /** LN « digital erfasst ✓ ». */
-export async function lnDigital({ key, dd, name, setLnState, toast }) {
+export async function lnDigital({ key, dd, name, werId = null, setLnState, toast }) {   // M3 GROS-3 n°2 : `werId` (le maId) — sous ln:audit_fix_1208 AN, la remise nomme la personne, pas seulement le nom
   const mk = dd ? monthKey(dd) : null;
   const zu = mk && await abschlussRepository.istGeschlossen(mk).catch(() => false);
-  const r = await rueckmeldung(setLnState((p) => ({ ...(p || {}), [key]: { st: "digital", wer: name, quelle: "mitarbeiter", ts: jetzt() } })), "state:ln");   // W1-f : refusé → silence (le refus a déjà sa phrase) ; en file → WARTET_TEXT
+  const r = await rueckmeldung(setLnState((p) => ({ ...(p || {}), [key]: { st: "digital", wer: name, ...(lnAuditFixAn() && werId ? { werId: String(werId) } : {}), quelle: "mitarbeiter", ts: jetzt() } })), "state:ln");   // W1-f : refusé → silence (le refus a déjà sa phrase) ; en file → WARTET_TEXT
   if (r.ok && r.wartet) toast(tt(WARTET_TEXT)); else if (r.ok && zu) toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mk))}`);
 }
 

@@ -76,7 +76,7 @@ async function kontext(sb: SB) {
 }
 function projektSicht(p: Obj, e: Obj | undefined) {
   const anrs = Array.isArray(p.anrs) ? p.anrs.map((a: unknown) => String(a).trim()).filter(Boolean) : [];
-  return { key: String(p.id), name: String(p.titel || ""), anrs, unterschriftVorFreigabe: p.unterschrift_vor_freigabe !== false,
+  return { key: String(p.id), name: String(p.titel || ""), anrs, unterschriftVorFreigabe: p.unterschrift_vor_freigabe !== false, lnBuchstabe: String(p.ln_buchstabe || ""),   // M3 AUDIT C1 : le message « ohne Nummer » dit la bonne cause
     anummer: anrs.join(", ") || String(p.pnr || ""), baustelle: Array.isArray(p.baustellen) ? p.baustellen.join(", ") : "",
     einstellungen: e ? { zustaendig: e.zustaendig, vertretung: e.vertretung, empfaenger: { an: e.an, cc: e.cc, bcc: e.bcc },
       betreff: e.betreff, text: e.text, aktiv: e.aktiv === true } : { aktiv: false }, plan: { ...(e && e.plan) } };
@@ -124,10 +124,10 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
   const nrSchluessel = `nummer|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
   if (!v.ok && v.grund === "ohne_nummer") {
     await sb.rpc("ln_mail_glocke", { p_art: "fehler", p_schluessel: nrSchluessel, p_titel: "LN ohne Nummer — nicht gesendet",
-      p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${v.ohneNummer.length} freigegebene LN ohne Nummer (F/K/L/M) — nichts wurde gesendet. Bitte im Projekt den LN-Buchstaben (F/K/L/M) setzen.`,
+      p_text: `${ctx.projekt.name} · ${ctx.periode.zeitraum}: ${K.ohneNummerMeldung({ buchstabe: ctx.projekt.lnBuchstabe, anzahl: v.ohneNummer.length })}`,   // M3 AUDIT C1
       p_daten: { projekt: ctx.projekt.key, periode: ctx.periode.schluessel, lns: v.ohneNummer.slice(0, 50) } });
     log({ ereignis: "versand", ok: false, grund: "ohne_nummer", lns: v.ohneNummer.length });
-    return { ok: false, grund: "ohne_nummer", ohne_nummer: v.ohneNummer.length };
+    return { ok: false, grund: "ohne_nummer", ohne_nummer: v.ohneNummer.length, meldung: K.ohneNummerMeldung({ buchstabe: ctx.projekt.lnBuchstabe, anzahl: v.ohneNummer.length }) };   // M3 AUDIT C1
   }
   if (!v.ok && v.grund === "ohne_signatur") {   // M10-C5 C1-D2 (clé ln:mail_signatur_pflicht_1204)
     const sgSchluessel = `signatur|${ctx.projekt.key}:${ctx.periode.schluessel}`.replace(/[^A-Za-z0-9_.:|-]/g, "_").slice(0, 200);
@@ -446,7 +446,7 @@ Deno.serve(async (req: Request) => {
         const v = K.versandVorbereiten({ projekt, global, absender: abs, lns: lns.filter((l: Obj) => !l.versand), periode, ich, firma: global.firma, nummer: NUMMER, textOverride: b.text ?? null, regeln: r1204 });
         return antworten({ ok: true, periode, lns: lns.map((l: Obj) => ({ id: l.id, nummer: l.nummer, freigegeben: l.freigegeben, versand: l.versand })),
           vorschau: v.ok ? { absender: v.auftrag.absender, betreff: v.auftrag.betreff, text: v.auftrag.text, empfaenger: v.auftrag.empfaenger, anzahl: v.auftrag.lns.length } : null,
-          grund: v.ok ? null : v.grund, meldung: v.ok ? null : MELDUNG[v.grund] || null, eingerichtet: bereit, abgewiesen });
+          grund: v.ok ? null : v.grund, meldung: v.ok ? null : v.grund === "ohne_nummer" ? K.ohneNummerMeldung({ buchstabe: projekt.lnBuchstabe, anzahl: (v.ohneNummer || []).length }) : MELDUNG[v.grund] || null, eingerichtet: bereit, abgewiesen });   // M3 AUDIT C1
       }
       if (!bereit) return antworten({ ok: false, grund: "nicht_eingerichtet", meldung: MELDUNG.nicht_eingerichtet });
       if (aktion === "erneut" && String(b.grund || "").trim().length < 3) return antworten({ ok: false, grund: "grund_fehlt" }, 400);
@@ -456,7 +456,7 @@ Deno.serve(async (req: Request) => {
       const auswahl = aktion === "erneut" ? lns.filter((l: Obj) => l.freigegeben) : lns.filter((l: Obj) => l.freigegeben && !l.versand);
       const r = await versenden(sb, env, { projekt, global, abs, periode, lns: auswahl, art: aktion === "erneut" ? "erneut" : "manuell",
         grund: aktion === "erneut" ? String(b.grund).trim().slice(0, 500) : null, ich, von: uid, text: b.text ?? null, r1204 });
-      return antworten({ ...r, meldung: r.ok ? null : MELDUNG[String(r.grund)] || null });
+      return antworten({ ...r, meldung: r.ok ? null : (r as Obj).meldung || MELDUNG[String(r.grund)] || null });   // M3 AUDIT C1 : un refus qui porte sa phrase la garde
     }
     return antworten({ ok: false, grund: "aktion" }, 400);
   } catch (e) {

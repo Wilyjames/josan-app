@@ -75,7 +75,7 @@ export default function LnStrukturSicht({
   seg, wocheTag = "", file, liste = [], arbeit = [], boxArbeit = [], boxen = [], boxBilanz = {}, karte, boxKarte, fokusKey = "",
   anfragen = null, zurueck = null, zurueckDossiers = null, postfachGelesen = true, postfachFehler = "", onSeg = null,
   klaerungen = null /* { n, knoten } */, pruefHilfe = null, postfach = null,
-  andereWochen = null, planLuecken = null, menage = null, onAnmahnen = null,
+  andereWochen = null, planLuecken = null, menage = null, onAnmahnen = null, anmahnenGesperrt = false,
 }) {
   const f = file || LEER;
   // les fichiers déjà dans la file (cartes, envois de MA, retours signés) : l'Eingang du Postfach ne les remontre pas
@@ -145,7 +145,7 @@ export default function LnStrukturSicht({
     return (<>
       <LnSec n="🔎" t={`Fehlend · ${wocheTag}`} anker="ln.struktur.fehlend"
         actions={<>{typeof onAnmahnen === "function" &&
-          <button type="button" className="btn-dark no-print" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}><LnIkon name="uhr" />{tt("Fehlende anmahnen")}</button>}
+          <button type="button" className="btn-dark no-print" data-anker="ln.kopf-anmahnen" disabled={!!anmahnenGesperrt} title={anmahnenGesperrt ? tt("Keine Berechtigung") : undefined} onClick={onAnmahnen}><LnIkon name="uhr" />{tt("Fehlende anmahnen")}</button>}
           <span className="conf-pill">{boxBilanz.komplett || 0}/{boxBilanz.gesamt || 0} {tt("Boxen komplett")}</span></>}
         sub="Je Baustelle der Leistungszeitraum ohne Leistungsnachweis. Anfordern, erinnern oder einen erhaltenen Nachweis zuordnen. Die Tage ohne LN öffnen ihre Karte.">
         {ohneLn.length
