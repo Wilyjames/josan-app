@@ -35,7 +35,7 @@ describe("Schichten (zu bestätigen, bestätigt, Tausch, Ersatz)", () => {
   it("à confirmer : le MA est dran, geste vers le Plan", () => {
     const k = bauen({ schichten: ok({ faellige: [{ id: "s1", datum: "2026-12-09", baustelle: "B1" }], geaenderte: [], abgelehnte: [], bestaetigt: 2 }) });
     const f = faden(k, "schicht:s1");
-    expect(f).toMatchObject({ am: "ma", wer: "Du", zustand: "zu bestätigen", geste: { ziel: { tab: "plan" } } });
+    expect(f).toMatchObject({ am: "ma", wer: "Du", zustand: "zu bestätigen", seit: null, geste: { ziel: { tab: "plan" } } });   // le jour de la Schicht (à venir) n'est pas un « seit »
     expect(faden(k, "schicht-ok")).toMatchObject({ erledigt: true, detail: "2" });
   });
   it("semaine non libérée : bloqué, la Dispo est dran, aucun geste", () => {
@@ -156,7 +156,7 @@ describe("Fuhrpark (Fahrzeug, Panne, Bußgeld, Einbehalt)", () => {
 describe("Material, Unterkunft, Netz, Glocken, Dokumente", () => {
   it("Material : Übergabe à accepter, matériel chez lui, Verlust", () => {
     const k = bauen({ material: ok({ uebergaben: 2, halte: [{ artikelId: "x" }], verluste: [{ id: "v", typ: "verlust", artikel: "Helm", abzug: { status: "vorgeschlagen", betrag: 15 } }] }) });
-    expect(faden(k, "mat-uebergabe")).toMatchObject({ am: "ma", detail: "2" });
+    expect(faden(k, "mat-uebergabe")).toMatchObject({ am: "ma", detail: "2 Übergaben" });
     expect(faden(k, "mat-bei-dir")).toMatchObject({ erledigt: true });
     expect(faden(k, "mat-verlust:v")).toMatchObject({ am: "buero", betrag: "15,00 €" });
   });

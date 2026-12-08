@@ -29,9 +29,7 @@ import { offeneUebergaben } from "../ma-design/kopfLogik.js";
 import { unterkunftRepository, unterkunftVertragRepository } from "../unterkunft/repository.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
-import { ablaufGesten } from "../tagesbericht/ablaufRepository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
-import { dokumenteZurUnterschrift, ZU_ART } from "../../lib/sakra-mappe.js";
 import { istPerson } from "./kette.js";
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
@@ -90,7 +88,9 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     ? ((Array.isArray(konten) ? konten : []).find((k) => k && clean(k.mitarbeiter_id) === maId) || null)
     : null;
   const netzKonto = buero ? (kontoMa && kontoMa.id) || "" : (() => { try { return kontoAktuell() || ""; } catch { return ""; } })();
-  const netzQ = useQuery({ queryKey: ["zwilling-ma", "netz", netzKonto], queryFn: () => ablaufGesten.meine({ kontoId: netzKonto, heute }), enabled: !!netzKonto });
+  const netzQ = useQuery({ queryKey: ["zwilling-ma", "netz", netzKonto], queryFn: async () => (await import("../tagesbericht/ablaufRepository.js")).ablaufGesten.meine({ kontoId: netzKonto, heute }), enabled: !!netzKonto });
+  // sakra-mappe vit dans SON chunk (App.jsx le charge à la demande) : on le prend là, sans chunk neuf.
+  const mappeQ = useQuery({ queryKey: ["zwilling-ma", "sakra-mappe-modul"], queryFn: () => import("../../lib/sakra-mappe.js"), enabled: !buero, staleTime: Infinity });
   const abQ = useQuery({ queryKey: ["zwilling-ma", "ablaeufe"], queryFn: async () => {
     const { ablaufRepository } = await import("../tagesbericht/ablaufRepository.js");
     return ablaufRepository.lesen();
@@ -199,8 +199,11 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     if (buero) q.dokumente = nein("Die Dokumente eines Mitarbeiters liest nur seine App");
     else {
       const treffer = qc.getQueriesData({ queryKey: [...DOKUMENTE_QK, "ma"] }).map(([, v]) => v).find((v) => v && Array.isArray(v.liste));
+      const M = mappeQ.data;
       if (!treffer || !weeks) q.dokumente = nein("Dokumente noch nicht geladen — „Heute“ öffnen");
+      else if (!M) q.dokumente = mappeQ.isError ? nein(fehlerText(mappeQ.error)) : undefined;
       else {
+        const { dokumenteZurUnterschrift, ZU_ART } = M;
         const zu = dokumenteZurUnterschrift(daten, treffer.liste, { name, maId });
         q.dokumente = zu && zu.gemessen ? { ok: true, daten: {
           zuUnterschreiben: zu.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN || (Array.isArray(d.fuerMich) && d.fuerMich.length && !d.fertig)),
@@ -218,7 +221,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weeks, woche, best, lnQ.status, lnQ.data, altQ.status, altQ.data, istQ.status, istQ.data, sonstQ.status, sonstQ.data, lnaQ.status, lnaQ.data,
     kfQ.status, kfQ.data, fzQ.status, fzQ.data, matQ.status, matQ.data, ukQ.status, ukQ.data, ukvQ.status, ukvQ.data, glQ.status, glQ.data,
-    netzQ.status, netzQ.data, abQ.status, abQ.data, monateQ.status, monateQ.data, konten, maId, name, heute, buero, netzKonto]);
+    netzQ.status, netzQ.data, mappeQ.data, mappeQ.isError, abQ.status, abQ.data, monateQ.status, monateQ.data, konten, maId, name, heute, buero, netzKonto]);
 }
 
 /** Le nom de la fiche par l'id (jamais par le nom : homonymes). */

@@ -1,15 +1,15 @@
 // ============================================================
 //  M3 · 08.12.2026 — LES DEUX PORTES DU JUMEAU ÉTENDU (zwilling:ma_erweitert_1208), statiques et minuscules.
-//  La vue elle-même (ZwillingMaAnsicht.jsx : lectures, chaîne, rendu) est chargée À LA DEMANDE, au premier clic —
-//  un seul chunk pour les deux portes. Clé AUS : les deux portes rendent null (rien chargé, rien lu).
+//  La vue (ZwillingMaAnsicht.jsx) n'est MONTÉE qu'au clic ; clé AUS : les deux portes rendent null (rien monté, rien lu).
 // ============================================================
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import { tt } from "../../i18n.js";
 import { maErweitertAn } from "./schalter.js";
 
-const Ansicht = lazy(() => import("./ZwillingMaAnsicht.jsx").then((m) => ({ default: m.MeinStand })));
-const Fiche = lazy(() => import("./ZwillingMaAnsicht.jsx").then((m) => ({ default: m.ZwillingMaFiche })));
-const Laedt = () => <p role="status" style={{ margin: "8px 0" }}>{tt("Wird geladen …")}</p>;
+// Import STATIQUE (aucun chunk neuf : la borne MAX_ASSETS 140 du service worker est atteinte — un chunk de plus = 141,
+// build refusé). Les modules lourds déjà découpés (sakra-mappe, ablaufRepository, abschluss) restent chargés à la demande
+// par quellen.js, dans LEURS chunks existants.
+import { MeinStand as Ansicht, ZwillingMaFiche as Fiche } from "./ZwillingMaAnsicht.jsx";
 
 /** Une ligne du menu de l'avatar (mx-row, comme « Deine Lage »). Jamais en vue empruntée. */
 export function MeinStandZeile({ nurLesen = false, onOeffnen, Ic = null }) {
@@ -26,7 +26,7 @@ export function MeinStandZeile({ nurLesen = false, onOeffnen, Ic = null }) {
 /** Le contenu de la feuille « Mein Stand ». */
 export function MeinStandInhalt(props) {
   if (!maErweitertAn()) return null;
-  return <Suspense fallback={<Laedt />}><Ansicht {...props} /></Suspense>;
+  return <Ansicht {...props} />;
 }
 
 /** Le bouton « Zwilling » d'une ligne de la liste du personnel (tiroir 🔗), et la fiche qu'il ouvre. */
@@ -38,7 +38,7 @@ export function ZwillingKnopf({ maId, welt, profil }) {
       <button type="button" className="btn" aria-expanded={offen} onClick={() => setOffen((x) => !x)}>
         {offen ? tt("Zwilling schließen") : tt("Zwilling öffnen")}
       </button>
-      {offen ? <div style={{ marginTop: 8 }}><Suspense fallback={<Laedt />}><Fiche maId={maId} welt={welt} profil={profil} /></Suspense></div> : null}
+      {offen ? <div style={{ marginTop: 8 }}><Fiche maId={maId} welt={welt} profil={profil} /></div> : null}
     </div>
   );
 }

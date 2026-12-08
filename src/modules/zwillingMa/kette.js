@@ -118,15 +118,15 @@ function schichtenFaeden(d, { sicht, ma }) {
   const gesperrt = !!d.gesperrt;
   for (const e of liste(d.faellige)) out.push(faden({ id: `schicht:${e.id || e.key || det(e)}`, bereich: "schichten",
     titel: "Schicht bestätigen", detail: det(e), zustand: gesperrt ? "wartet auf Freigabe" : "zu bestätigen",
-    ton: gesperrt ? "blau" : "orange", am: gesperrt ? "buero" : "ma", wer: gesperrt ? WER.dispo : WER.ma, seit: e.seit || e.datum,
+    ton: gesperrt ? "blau" : "orange", am: gesperrt ? "buero" : "ma", wer: gesperrt ? WER.dispo : WER.ma, seit: e.seit || null,
     blockiert: gesperrt, grund: gesperrt ? "Die Woche ist noch nicht freigegeben." : null,
     geste: gesperrt ? null : { text: "Wochenplan bestätigen", ziel: ziel(sicht, "plan", "unbest") } }));
   for (const e of liste(d.geaenderte)) out.push(faden({ id: `schicht-neu:${e.id || det(e)}`, bereich: "schichten",
     titel: "Geänderte Schicht bestätigen", detail: det(e), zustand: "geändert", ton: "orange", am: "ma", wer: WER.ma,
-    seit: e.seit || e.datum, geste: { text: "Wochenplan bestätigen", ziel: ziel(sicht, "plan", "unbest") } }));
+    seit: e.seit || null, geste: { text: "Wochenplan bestätigen", ziel: ziel(sicht, "plan", "unbest") } }));
   for (const e of liste(d.abgelehnte)) out.push(faden({ id: `schicht-ab:${e.id || det(e)}`, bereich: "schichten",
     titel: "Schicht abgelehnt", detail: det(e), zustand: "abgelehnt — die Dispo plant neu", ton: "rot", am: "buero", wer: WER.dispo,
-    seit: e.seit || e.datum, geste: { text: sicht === "ma" ? "Im Plan ansehen" : "Unbestätigte Schichten öffnen", ziel: ziel(sicht, "plan", "unbest") } }));
+    seit: e.seit || null, geste: { text: sicht === "ma" ? "Im Plan ansehen" : "Unbestätigte Schichten öffnen", ziel: ziel(sicht, "plan", "unbest") } }));
   const n = Number(d.bestaetigt) || 0;
   if (n > 0) out.push(faden({ id: "schicht-ok", bereich: "schichten", titel: "Bestätigte Schichten", detail: `${n}`,
     zustand: "bestätigt", ton: "gruen", erledigt: true }));
@@ -317,7 +317,7 @@ function fuhrparkFaeden(d, { sicht }) {
 function materialFaeden(d, { sicht }) {
   const out = [];
   const n = Number(d.uebergaben) || 0;
-  if (n > 0) out.push(faden({ id: "mat-uebergabe", bereich: "material", titel: "Material-Übergabe annehmen", detail: `${n}`,
+  if (n > 0) out.push(faden({ id: "mat-uebergabe", bereich: "material", titel: "Material-Übergabe annehmen", detail: `${n} ${n === 1 ? "Übergabe" : "Übergaben"}`,
     zustand: "wartet auf deine Annahme", ton: "orange", am: "ma", wer: WER.ma, geste: { text: "Übergabe annehmen", ziel: ziel(sicht, "material", "material") } }));
   const h = liste(d.halte);
   if (h.length) out.push(faden({ id: "mat-bei-dir", bereich: "material", titel: "Material bei dir", detail: `${h.length} ${h.length === 1 ? "Position" : "Positionen"}`,
