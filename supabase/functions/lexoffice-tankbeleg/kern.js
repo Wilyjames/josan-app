@@ -191,7 +191,7 @@ async function koerperLesen(res) {
 
 /** Le métronome d'un passage (doc #api-rate-limits : 2 requêtes/s) : deux appels sont toujours espacés d'au moins
  *  PAUSE_MS, à travers TOUS les auftraege d'un même passage. `jetzt` et `warte` sont injectables (banc). */
-export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promise((r) => setTimeout(r, ms)), budgetMs = LAUF_BUDGET_MS } = {}) {
+export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promise((r) => setTimeout(r, ms)), budgetMs = LAUF_BUDGET_MS, pauseMs = PAUSE_MS } = {}) {   // pauseMs : M3 08.12 schon-da (le Abgleich à blanc va à 1 req/s ; défaut = PAUSE_MS, hier)
   let naechst = -Infinity;
   const start = jetzt();
   return {
@@ -201,7 +201,7 @@ export function neuerTakt({ jetzt = () => Date.now(), warte = (ms) => new Promis
     async vor() {
       const w = naechst - jetzt();
       if (w > 0) await warte(w);
-      naechst = jetzt() + PAUSE_MS;
+      naechst = jetzt() + pauseMs;
     },
   };
 }
@@ -229,7 +229,7 @@ export function adoptionVergleich(treffer, daten) {
  * passage (2 req/s).
  * Rend { ergebnis: 'gesendet'|'trocken'|'fehler', klasse?, fehler?, voucher_id, hochgeladen: {<id>: …} (les NOUVELLES) }.
  */
-export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => null, protokoll = () => {}, takt = neuerTakt(), zeitlimitMs = ZEITLIMIT_MS }) {
+export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => null, protokoll = () => {}, takt = neuerTakt(), zeitlimitMs = ZEITLIMIT_MS, schonDa = null }) {   // schonDa : M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : null, hier)
   const key = String((env && env.LEXOFFICE_API_KEY) || "").trim();
   const md = modus(env);
   const ids = [...new Set((Array.isArray(auftrag.datei_ids) ? auftrag.datei_ids : []).map(String).filter(Boolean))];
@@ -310,6 +310,21 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
     }
   }
 
+  // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : schonDa null, rien de ce bloc) : avant tout POST, le même
+  // montant (au cent) à ±1 jour déjà chez Lexware (téléversé à la main, autre numéro) → AUCUN voucher, la ligne devient
+  // « bereits_in_lexoffice » ; « Doch senden » (doch_senden) passe outre. Liste mise en cache pour le passage.
+  if (!voucherId && schonDa && auftrag.doch_senden !== true) {
+    const p = await schonDa.pruefen({ betrag: daten.totalGrossAmount, datum: daten.voucherDate, nummer: daten.voucherNumber, name: daten.contactName });
+    if (p.fehler) {
+      protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "schon_da", klasse: p.klasse });
+      return aus({ ergebnis: "fehler", klasse: p.klasse, fehler: p.fehler });
+    }
+    if (p.treffer.length) {
+      protokoll({ fn: "lexoffice-tankbeleg", modus: "echt", nummer: auftrag.voucher_nummer, schritt: "schon_da", treffer: p.treffer.length });
+      return aus({ ergebnis: "bereits_in_lexoffice", schon_da: schonDaMeldung(p.treffer) });
+    }
+  }
+
   // ④ création, une seule fois.
   if (!voucherId) {
     const { res, k } = await rufe(`${LEXWARE_BASIS}/v1/vouchers`, { method: "POST", headers: koepfe(key, true), body: voucherJson(daten) });
@@ -333,15 +348,22 @@ export async function verarbeiten({ auftrag, env, fetch: f, laden = async () => 
 
 /** UN PASSAGE : réclame, traite, rend compte. `holen(n)` / `ergebnis(id, r)` / `laden(id)` sont la colle SQL
  *  (index.ts). Rend des NOMBRES seulement. */
-export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, protokoll = () => {}, takt = neuerTakt() }) {
+export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, protokoll = () => {}, takt = neuerTakt(), schonDaPruefen = false }) {
   const n = Math.min(Math.max(Math.trunc(Number(menge)) || 10, 1), 50);
   const auftraege = (await holen(n)) || [];
   const zaehler = { geholt: auftraege.length, gesendet: 0, trocken: 0, fehler: 0, modus: modus(env), version: FUNKTION_VERSION };
+  // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : schonDaPruefen false → schonDa null, le passage d'hier)
+  let schonDa = null;
+  if (schonDaPruefen && modus(env) === "echt") {
+    schonDa = neueSchonDaSuche({ key: String(env.LEXOFFICE_API_KEY || "").trim(), fetch: f, takt });
+    await schonDa.vorladen(auftraege.filter((a) => a && !a.lexoffice_voucher_id && a.doch_senden !== true).map((a) => a.beleg_datum));
+  }
   for (const a of auftraege) {
-    const r = await verarbeiten({ auftrag: a, env, fetch: f, laden, protokoll, takt });
+    const r = await verarbeiten({ auftrag: a, env, fetch: f, laden, protokoll, takt, ...(schonDa ? { schonDa } : {}) });
     await ergebnis(a.id != null ? a.id : a.beleg_id, r);   // l'unité Lexoffice (Beleg ou Teil) : la clé de la ligne de suivi
     zaehler[r.ergebnis] = (zaehler[r.ergebnis] || 0) + 1;
   }
+  if (schonDa) zaehler.schon_da_abrufe = schonDa.abrufe;   // M3 08.12 schon-da (AUS : jamais posé)
   return zaehler;
 }
 
@@ -367,4 +389,213 @@ export function mitZuschnitt(laden, an) {
     const z = await laden(String(id) + ZUSCHNITT_SUFFIX);
     return z && typeof z.data === "string" ? z : laden(id);
   };
+}
+
+// ============================================================
+//  M3 (08.12.2026) — « les Tankbeleg qui sont déjà dans Lexoffice doivent être signalés dans l'app ». Clé
+//  kraftstoff:lexoffice_schon_da_1208 (read_from, lue par index.ts dans la MÊME lecture que la clé Zuschnitt).
+//  AUS : rien de ce qui suit n'est appelé (verarbeiten reçoit schonDa null, lauf schonDaPruefen false).
+//  AN, mode réel seulement (TROCKEN : aucun appel réseau, comme hier) :
+//   · AVANT de créer un voucher, GET /v1/voucherlist?voucherType=purchaseinvoice,purchasecreditnote&voucherStatus=any
+//     &voucherDateFrom=<date − 3 j>&voucherDateTo=<date + 3 j> (pages de 250, 8 au plus) ; un voucher du MÊME montant
+//     (totalAmount, au cent) daté à ±1 jour = « déjà dans Lexoffice » (téléversé à la main, autre numéro) → AUCUN POST,
+//     la ligne devient « bereits_in_lexoffice » (numéro, date, montant trouvés ; jamais le nom). Exclus : les vouchers
+//     annulés (voided) et ceux d'UN AUTRE Tankbeleg de l'app (numéro TB-… différent : deux pleins de 50 € le même jour
+//     sont deux Belege). Le nom (contactName) n'est qu'un indice (name_gleich), jamais exigé : la pièce manuelle porte
+//     la station, l'app le nom de la personne ;
+//   · la liste est mise en CACHE pour le passage (une fenêtre couvrant tous les auftraege si l'écart ≤ 45 jours) ; le
+//     métronome du passage (2 req/s) vaut aussi pour ces appels ;
+//   · une erreur de la recherche n'envoie RIEN : « suche:… », passagère (401/403 : schluessel), reprise par le backoff ;
+//   · abgleichLauf : le ABGLEICH À BLANC demandé par le Büro (bouton « Mit Lexoffice abgleichen ») — même recherche,
+//     jamais un POST ; il ne fait que marquer (melden).
+//  JS pur, testable (src/__tests__/lexoffice-schon-da-1208/).
+// ============================================================
+export const SCHON_DA_SCHALTER = "kraftstoff:lexoffice_schon_da_1208";
+export const SCHON_DA_FENSTER_TAGE = 3;      // la requête : date ± 3 jours
+export const SCHON_DA_TOLERANZ_TAGE = 1;     // le rapprochement : date ± 1 jour
+export const SCHON_DA_SEITE = 250;           // doc voucherlist : size ≤ 250
+export const SCHON_DA_SEITEN_MAX = 8;
+export const SCHON_DA_SPANNE_MAX = 45;       // au-delà, une fenêtre par date (toujours en cache)
+export const SCHON_DA_TYPEN = "purchaseinvoice,purchasecreditnote";
+export const ABGLEICH_PAUSE_MS = 1000;       // le Abgleich à blanc : 1 req/s (il peut croiser un passage d'envoi)
+
+/** La carte read_from (objet, ou texte JSON) → la clé schon-da est-elle « an » ? */
+export function schonDaAn(readFrom) {
+  let k = readFrom;
+  if (typeof k === "string") { try { k = JSON.parse(k); } catch { k = null; } }
+  return !!k && typeof k === "object" && k[SCHON_DA_SCHALTER] === "an";
+}
+
+const TAG_MS = 86_400_000;
+/** 'yyyy-MM-dd' (ou le début d'un horodatage Lexware « 2026-12-07T00:00:00.000+01:00 ») → n° de jour UTC ; null sinon. */
+export function tagNummer(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+  if (!m) return null;
+  const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const d = new Date(t);
+  if (d.getUTCFullYear() !== Number(m[1]) || d.getUTCMonth() !== Number(m[2]) - 1 || d.getUTCDate() !== Number(m[3])) return null;
+  return Math.round(t / TAG_MS);
+}
+export function tagIso(nr) { return new Date(nr * TAG_MS).toISOString().slice(0, 10); }
+
+/** Un montant (nombre ou texte) → centimes arrondis ; null si illisible. */
+export function centRund(x) {
+  if (x == null || x === "") return null;
+  const n = typeof x === "number" ? x : Number(String(x).trim());
+  return Number.isFinite(n) ? Math.round(n * 100) : null;
+}
+
+/** Nom → forme comparable (minuscules, sans accents, lettres et chiffres). */
+export function nameForm(s) {
+  return String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+/** Deux noms « semblables » : égaux une fois normalisés, ou l'un contient l'autre (≥ 4 signes). */
+export function nameAehnlich(a, b) {
+  const x = nameForm(a); const y = nameForm(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [k, l] = x.length <= y.length ? [x, y] : [y, x];
+  return k.length >= 4 && l.includes(k);
+}
+/** Le numéro trouvé chez Lexware (texte libre) → signes sûrs, 40 au plus ; null si vide. */
+export function nummerSicher(s) {
+  const t = String(s == null ? "" : s).replace(/[^A-Za-z0-9 _./#-]/g, "").trim().slice(0, 40).trim();
+  return t || null;
+}
+const TB_NUMMER = /^TB-[0-9a-f]{10,16}$/i;
+
+/**
+ * PUR : les vouchers de la liste qui sont « déjà ce Beleg » — même montant au cent, date à ±1 jour, ni annulé, ni un
+ * AUTRE Tankbeleg de l'app. Triés : son propre numéro d'abord, puis nom semblable, puis l'écart de date, puis le numéro.
+ * Rend [{ voucher_id, nummer, datum, betrag, tage, name_gleich, eigen, typ }] — jamais le nom trouvé.
+ */
+export function schonDaTreffer(liste, { betrag, datum, nummer = null, name = null } = {}) {
+  const ct = centRund(betrag);
+  const tag = tagNummer(datum);
+  if (ct == null || ct <= 0 || tag == null) return [];
+  const out = [];
+  for (const v of Array.isArray(liste) ? liste : []) {
+    if (!v || typeof v !== "object") continue;
+    if (String(v.voucherStatus || "").toLowerCase() === "voided") continue;
+    const typ = String(v.voucherType || "");
+    if (typ && typ !== "purchaseinvoice" && typ !== "purchasecreditnote") continue;
+    const nr = typeof v.voucherNumber === "string" ? v.voucherNumber.trim() : "";
+    const eigen = !!nummer && nr === nummer;
+    if (!eigen && TB_NUMMER.test(nr)) continue;   // un autre Tankbeleg envoyé par l'app : pas un doublon de celui-ci
+    if (centRund(v.totalAmount) !== ct) continue;
+    const t = tagNummer(v.voucherDate);
+    if (t == null || Math.abs(t - tag) > SCHON_DA_TOLERANZ_TAGE) continue;
+    out.push({ voucher_id: typeof v.id === "string" && UUID_RE.test(v.id) ? v.id.toLowerCase() : null, nummer: nummerSicher(nr),
+      datum: tagIso(t), betrag: zwei(ct), tage: Math.abs(t - tag),
+      name_gleich: name && typeof v.contactName === "string" ? nameAehnlich(name, v.contactName) : null, eigen, typ: typ || null });
+  }
+  return out.sort((a, b) => (Number(b.eigen) - Number(a.eigen)) || (Number(b.name_gleich === true) - Number(a.name_gleich === true))
+    || (a.tage - b.tage) || String(a.nummer || "").localeCompare(String(b.nummer || "")));
+}
+
+/** Ce que le serveur reçoit (kraftstoff_lexoffice_schon_da_melden) : le meilleur voucher et le nombre de candidats. */
+export function schonDaMeldung(treffer) {
+  const t = treffer[0];
+  return { voucher_id: t.voucher_id, nummer: t.nummer, datum: t.datum, betrag: t.betrag, name_gleich: t.name_gleich,
+    eigen: t.eigen, anzahl: Math.min(treffer.length, 99) };
+}
+
+/** Un appel Lexware sous le métronome et le délai du passage (même forme que `rufe` de verarbeiten). */
+async function rufeLexware(f, takt, zeitlimitMs, url, init) {
+  if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return { res: "zeit", k: null };
+  await takt.vor();
+  if (takt.zeitFuer && !takt.zeitFuer(zeitlimitMs)) return { res: "zeit", k: null };
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  let uhr = null;
+  const frist = new Promise((_, nein) => { uhr = setTimeout(() => { if (ac) ac.abort(); nein(new Error("zeit")); }, zeitlimitMs); });
+  try {
+    const res = await Promise.race([f(url, ac ? { ...init, signal: ac.signal } : init), frist]);
+    const k = await Promise.race([koerperLesen(res), frist]);
+    return { res, k };
+  } catch { return { res: null, k: null }; }
+  finally { clearTimeout(uhr); }
+}
+
+/** La recherche d'un passage, avec son cache de fenêtres { von, bis, liste }. */
+export function neueSchonDaSuche({ key, fetch: f, takt = neuerTakt(), zeitlimitMs = ZEITLIMIT_MS, seitenMax = SCHON_DA_SEITEN_MAX }) {
+  const fenster = [];
+  let abrufe = 0;
+  const fehlerVon = (res, k) => {
+    if (res === "zeit") return { fehler: "suche:zeit", klasse: "voruebergehend" };
+    const status = res ? res.status : null;
+    const kl = fehlerKlasse(status);
+    // le contenu du Beleg n'y est pour rien : jamais « dauerhaft » (rien ne part, la ligne reviendra)
+    return { fehler: "suche:" + fehlerText(status, k, key), klasse: kl === "dauerhaft" ? "voruebergehend" : kl };
+  };
+  async function holen(von, bis) {
+    const liste = [];
+    for (let seite = 0; ; seite++) {
+      if (seite >= seitenMax) return { fehler: "suche:umfang", klasse: "voruebergehend" };
+      const q = new URLSearchParams({ voucherType: SCHON_DA_TYPEN, voucherStatus: "any", voucherDateFrom: von, voucherDateTo: bis,
+        page: String(seite), size: String(SCHON_DA_SEITE) });
+      abrufe += 1;
+      const { res, k } = await rufeLexware(f, takt, zeitlimitMs, `${LEXWARE_BASIS}/v1/voucherlist?${q.toString()}`, { method: "GET", headers: koepfe(key, false) });
+      if (!res || res === "zeit" || !res.ok) return fehlerVon(res, k);
+      const c = k && Array.isArray(k.content) ? k.content : null;
+      if (!c) return { fehler: "suche:antwort", klasse: "voruebergehend" };
+      liste.push(...c);
+      // la fin : « last » de Lexware d'abord, sinon totalPages, sinon une page incomplète
+      const tp = k.totalPages == null ? NaN : Number(k.totalPages);
+      const letzte = typeof k.last === "boolean" ? k.last : Number.isFinite(tp) ? seite + 1 >= tp : c.length < SCHON_DA_SEITE;
+      if (letzte) break;
+    }
+    const w = { von, bis, liste };
+    fenster.push(w);
+    return w;
+  }
+  return {
+    get abrufe() { return abrufe; },
+    /** Une fenêtre unique pour toutes les dates du passage (si l'écart le permet) ; une erreur ici ne coûte rien. */
+    async vorladen(daten) {
+      const t = (daten || []).map(tagNummer).filter((x) => x != null);
+      if (!t.length) return;
+      const min = Math.min(...t); const max = Math.max(...t);
+      if (max - min > SCHON_DA_SPANNE_MAX) return;
+      await holen(tagIso(min - SCHON_DA_FENSTER_TAGE), tagIso(max + SCHON_DA_FENSTER_TAGE));
+    },
+    /** { treffer: [...] } ou { fehler, klasse }. */
+    async pruefen({ betrag, datum, nummer = null, name = null }) {
+      const tag = tagNummer(datum);
+      if (tag == null) return { treffer: [] };
+      const von = tagIso(tag - SCHON_DA_FENSTER_TAGE); const bis = tagIso(tag + SCHON_DA_FENSTER_TAGE);
+      let w = fenster.find((x) => x.von <= von && x.bis >= bis);
+      if (!w) { const r = await holen(von, bis); if (r.fehler) return r; w = r; }
+      return { treffer: schonDaTreffer(w.liste, { betrag, datum, nummer, name }) };
+    },
+  };
+}
+
+/**
+ * LE ABGLEICH À BLANC (bouton « Mit Lexoffice abgleichen », action « abgleichen » de index.ts) : pour chaque ligne en
+ * attente rendue par kraftstoff_lexoffice_abgleich_holen, la même recherche ; `melden(id, meldung | null)` marque la ligne.
+ * JAMAIS un POST. Rend des NOMBRES seulement.
+ */
+export async function abgleichLauf({ auftraege, env, fetch: f, melden, protokoll = () => {}, takt = neuerTakt({ pauseMs: ABGLEICH_PAUSE_MS }) }) {
+  const liste = Array.isArray(auftraege) ? auftraege : [];
+  const z = { aktion: "abgleichen", modus: modus(env), offen: liste.length, geprueft: 0, treffer: 0, ohne: 0, fehler: 0, abrufe: 0, version: FUNKTION_VERSION };
+  if (z.modus === "trocken") return z;   // pas de clé Lexoffice : on ne peut rien comparer, rien n'est marqué
+  const suche = neueSchonDaSuche({ key: String(env.LEXOFFICE_API_KEY || "").trim(), fetch: f, takt });
+  await suche.vorladen(liste.map((a) => a && a.beleg_datum));
+  for (const a of liste) {
+    if (!a || a.id == null) continue;
+    if (takt.zeitFuer && !takt.zeitFuer(ZEITLIMIT_MS)) break;   // budget du passage : le reste attend le prochain clic
+    const p = await suche.pruefen({ betrag: a.betrag, datum: a.beleg_datum, nummer: a.voucher_nummer, name: a.kontakt_name });
+    if (p.fehler) {
+      z.fehler += 1;
+      protokoll({ fn: "lexoffice-tankbeleg", aktion: "abgleichen", nummer: a.voucher_nummer, klasse: p.klasse });
+      if (p.klasse === "schluessel") break;
+      continue;
+    }
+    await melden(a.id, p.treffer.length ? schonDaMeldung(p.treffer) : null);
+    z.geprueft += 1;
+    if (p.treffer.length) z.treffer += 1; else z.ohne += 1;
+  }
+  z.offen = liste.length - z.geprueft;
+  z.abrufe = suche.abrufe;
+  return z;
 }

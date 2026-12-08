@@ -93,7 +93,7 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
         .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund"
-          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "")).order("eingereiht_am", { ascending: false }).limit(2000);
+          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "") + schonDaSpalten()).order("eingereiht_am", { ascending: false }).limit(2000);   // schonDaSpalten : M3 08.12 (AUS : "")
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       melden(stand.karte);   // M10-L 06.12 (B2 T2) : les cartes abonnées (clé kraftstoff:lexoffice_status_frisch_1206 AN) ; AUS : personne n'est abonné
@@ -411,4 +411,141 @@ export function lexofficeFokusBeobachten() {
 export function lexofficeVersandLeeren() {
   erzwungenAm = -Infinity; versandBeobachter.clear();
   if (versandUhr) { clearInterval(versandUhr); versandUhr = null; }
+}
+
+// ============================================================
+//  M3 (08.12.2026) — « les Tankbeleg qui sont déjà dans Lexoffice doivent être signalés dans l'app ».
+//  Clé kraftstoff:lexoffice_schon_da_1208 (CLIENT ET SERVEUR : migration 20261208032000, edge lexoffice-tankbeleg).
+//  AUS : rien de ce qui suit n'est appelé — la lecture (schonDaSpalten = "") et l'écran d'hier, à l'octet. AN :
+//   · une unité ENVOYÉE (status gesendet, ou un voucher posé) : la pastille verte « In Lexoffice ✓ (TB-…, JJ.MM.AAAA) »
+//     (date d'envoi, Berlin ; sinon la date du Beleg) remplace tout bouton de Freigabe ; la reprise explicite (« Erneut »)
+//     d'une unité qui a déjà un voucher avertit « bereits in Lexoffice » ;
+//   · « bereits_in_lexoffice » (la fonction de bord a trouvé le même montant à ±1 jour, rien créé) : « Bereits in
+//     Lexoffice (Nr …) — nicht erneut gesendet », actions « Doch senden » (kraftstoff_lexoffice_doch_senden) et « Als
+//     erledigt markieren » (kraftstoff_lexoffice_erledigt) ; erledigt → vert ;
+//   · Abgleich à blanc sans résultat : « Mit Lexoffice abgeglichen: nicht vorhanden (HH:MM) ».
+//  Fiche : docs/schalter/kraftstoff-lexoffice-schon-da-1208.md
+// ============================================================
+export const LEXOFFICE_SCHON_DA_SCHALTER = "kraftstoff:lexoffice_schon_da_1208";
+export function lexofficeSchonDaAn() { try { return schalterAn(LEXOFFICE_SCHON_DA_SCHALTER) === true; } catch { return false; } }
+const SCHON_DA_SPALTEN = ",voucher_nummer,schon_da_voucher_id,schon_da_nummer,schon_da_datum,schon_da_betrag,schon_da_name_gleich,schon_da_anzahl,schon_da_am,doch_senden,erledigt_am,abgleich_am,abgleich_treffer";
+/** Les colonnes lues en plus sous la clé (AUS : rien) ; gesendet_am une seule fois (déjà là sous la clé Versand). */
+export function schonDaSpalten() {
+  if (!lexofficeSchonDaAn()) return "";
+  return SCHON_DA_SPALTEN + (lexofficeVersandAn() ? "" : ",gesendet_am");
+}
+
+const datumIso = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : null; };
+const TAG_BERLIN = (() => { try { return new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" }); } catch { return null; } })();
+/** Un horodatage → le jour de Berlin « JJ.MM.AAAA » ; null si illisible. */
+export function tagBerlin(ts) {
+  const t = Date.parse(ts || "");
+  if (!Number.isFinite(t) || !TAG_BERLIN) return null;
+  return TAG_BERLIN.format(new Date(t));
+}
+/** L'unité est dans Lexoffice par l'app : envoyée, ou un voucher posé (même si une pièce reste à monter). */
+export function imLexoffice(z) { return !!z && (z.status === "gesendet" || !!z.lexoffice_voucher_id); }
+/** « In Lexoffice ✓ (TB-…, JJ.MM.AAAA) ». */
+export function imLexofficeText(z) {
+  const teile = [z && z.voucher_nummer ? String(z.voucher_nummer) : null, tagBerlin(z && z.gesendet_am) || datumIso(z && z.beleg_datum)].filter(Boolean);
+  return "In Lexoffice ✓" + (teile.length ? " (" + teile.join(", ") + ")" : "");
+}
+/** « Bereits in Lexoffice (Nr … · JJ.MM.AAAA · 0,00 €) — nicht erneut gesendet » (erledigt : « — als erledigt markiert ✓ »). */
+export function schonDaText(z) {
+  const betrag = z && z.schon_da_betrag != null && Number.isFinite(Number(z.schon_da_betrag)) ? euro(Number(z.schon_da_betrag)) : null;
+  const teile = [z && z.schon_da_nummer ? "Nr " + z.schon_da_nummer : "ohne Nummer", datumIso(z && z.schon_da_datum), betrag].filter(Boolean);
+  return "Bereits in Lexoffice (" + teile.join(" · ") + ") — " + (z && z.erledigt_am ? "als erledigt markiert ✓" : "nicht erneut gesendet");
+}
+/** « Doch senden » / « Als erledigt markieren » possibles (le serveur juge à nouveau, 55000). */
+export function schonDaOffen(z) {
+  return !!z && z.status === "bereits_in_lexoffice" && !z.erledigt_am && !z.zurueckgezogen_am && !imBail(z);
+}
+const ABGLEICHBAR = new Set(["wartet_freigabe", "trocken", "wartet", "fehler"]);
+/** L'affichage sous la clé : `basis` = lexofficeAnzeige ou lexofficeVersandAnzeige (selon la clé Versand). Pure. */
+export function lexofficeSchonDaAnzeige(z, basis = lexofficeAnzeige, jetzt = Date.now()) {
+  if (!z || typeof z !== "object") return null;
+  if (z.status === "bereits_in_lexoffice") {
+    const n = Number(z.schon_da_anzahl || 0);
+    return { text: schonDaText(z), farbe: z.erledigt_am ? "gruen" : "orange", abweichung: null, geaendert: null,
+      zurueckgezogen: z.zurueckgezogen_am ? "Nicht mehr angenommen — in Lexoffice prüfen" : null, schonDa: true,
+      mehrere: n > 1 ? n + " passende Belege in Lexoffice" : null };
+  }
+  const a = basis(z, jetzt);
+  if (!a) return a;
+  if (imLexoffice(z)) {
+    const hinweis = z.doch_senden ? "Trotz Treffer in Lexoffice gesendet" : null;
+    // envoyée par l'app, rien à vérifier : LA pastille verte (le texte d'avant est remplacé)
+    if (z.status === "gesendet" && !z.adoptiert_am) return { ...a, text: imLexofficeText(z), farbe: "gruen", imLexoffice: true, hinweis };
+    // un voucher existe mais il reste à vérifier ou à finir : l'état d'avant, et la pastille à côté
+    return { ...a, imLexofficeChip: imLexofficeText(z), hinweis };
+  }
+  if (z.abgleich_am && z.abgleich_treffer === false && ABGLEICHBAR.has(z.status))
+    return { ...a, abgleich: "Mit Lexoffice abgeglichen: nicht vorhanden (" + tsLabel(z.abgleich_am) + ")" };
+  return a;
+}
+
+async function schonDaRpc(name, belegId, teilId) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc(name, { p_beleg_id: belegId, p_teil_id: teilId });
+  if (error) throw new Error(error.message || "Nicht möglich");
+  return data;
+}
+/** « Doch senden » : passer outre le Treffer — la ligne repart (wartet), la fonction de bord ne cherche plus. */
+export async function lexofficeDochSenden(belegId, teilId = null) {
+  const data = await schonDaRpc("kraftstoff_lexoffice_doch_senden", belegId, teilId);
+  if (stand && data && data.status) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status, doch_senden: true } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return data;
+}
+/** « Als erledigt markieren » : le Beleg est déjà chez Lexware ; rien ne partira. */
+export async function lexofficeErledigt(belegId, teilId = null) {
+  const data = await schonDaRpc("kraftstoff_lexoffice_erledigt", belegId, teilId);
+  if (stand && data) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, erledigt_am: data.erledigt_am || new Date().toISOString() } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return data;
+}
+/** « Mit Lexoffice abgleichen » (Büro) : la fonction de bord compare À BLANC ; rend { status, offen }. */
+export async function lexofficeAbgleichen() {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_abgleichen");
+  if (error) throw new Error(error.message || "Abgleich nicht möglich");
+  return data || {};
+}
+const ABGLEICH_TEXT = {
+  aufgerufen: "Abgleich gestartet — das Ergebnis erscheint in etwa einer Minute an den Belegen. Es wird nichts gesendet.",
+  nichts: "Keine wartenden Belege zum Abgleichen.",
+  laeuft: "Ein Abgleich läuft bereits — bitte in zwei Minuten erneut.",
+  url_fehlt: "Abgleich nicht eingerichtet (Adresse der Funktion fehlt).",
+  pg_net_fehlt: "Abgleich nicht eingerichtet (pg_net fehlt).",
+  schluessel_fehlt: "Abgleich nicht eingerichtet (Schlüssel der Funktion fehlt).",
+  uhr_fehlt: "Abgleich nicht eingerichtet.",
+};
+/** La réponse de kraftstoff_lexoffice_abgleichen → une phrase. */
+export function abgleichText(r) {
+  const s = r && typeof r === "object" ? String(r.status || "") : "";
+  const t = ABGLEICH_TEXT[s] || "Abgleich: " + (s || "unbekannt");
+  return s === "aufgerufen" && Number(r.offen) > 0 ? t.replace("Abgleich gestartet", `Abgleich gestartet (${Number(r.offen)} ${Number(r.offen) === 1 ? "Beleg" : "Belege"})`) : t;
+}
+/** Les nombres du Leitstand : en Lexoffice par l'app, déjà là (à décider / erledigt), en attente. */
+export function schonDaZaehlen(karte) {
+  const z = { gesendet: 0, bereits: 0, erledigt: 0, wartend: 0 };
+  for (const zeilen of karte ? karte.values() : []) for (const x of zeilen || []) {
+    if (!x) continue;
+    if (x.status === "bereits_in_lexoffice") { if (x.erledigt_am) z.erledigt += 1; else z.bereits += 1; }
+    else if (imLexoffice(x)) z.gesendet += 1;
+    else if (ABGLEICHBAR.has(x.status) && !x.zurueckgezogen_am) z.wartend += 1;
+  }
+  return z;
 }

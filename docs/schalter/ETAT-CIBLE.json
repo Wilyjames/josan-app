@@ -2993,6 +2993,16 @@
    "fiche": "docs/schalter/glocke-push-noetig-1208.md",
    "migration": "20261208030000_glocke_push_noetig.sql",
    "bemerkung": "08.12 (M3 glocke-push 1208, ordre du propriétaire « GF, Teamleiter et admin ne reçoivent que le vraiment nécessaire ») : AUS (clé absente) = push_faellige_beanspruchen comme 20261107120200 (mêmes lignes prises, rien d écrit en plus). AN = avant la prise, les lignes dispo / dispo:<profil> / konto: qu un compte portant un profil de Leitung (master/chefin/teamleiter) ne garde pas, jugé par la Leitung (tronc, ③ sur ses propres adresses, ⑤, konto: seulement kritisch/wichtig/échéance/catégorie ≠ betrieb/mention), sont closes push_ergebnis = nicht_noetig (push_gesendet_am posé) : pas de push, la ligne reste à la cloche. Comptes sans Leitung, ma: : inchangés. La cloche des trois profils applique la même règle aux lignes konto: (avec glocke:noetig_1208 AN). Aucune fonction de bord touchée. Comptage à blanc : docs/schalter/glocke-push-noetig-1208-zaehlen.sql. Inverse : supabase/rollback/20261208030000_glocke_push_noetig_inverse.sql (55000 sous la clé AN ; rend le corps de 120200 à l octet). Livrée pour AN en prod après le comptage à blanc."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "kraftstoff:lexoffice_schon_da_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/kraftstoff-lexoffice-schon-da-1208.md",
+   "migration": "20261208032000_kraftstoff_lexoffice_schon_da.sql",
+   "bemerkung": "08.12 (M3, ordre de la propriétaire « quand un Beleg est déjà dans Lexoffice ça doit être signalé ») : clé lue par le client (lexofficeStatus.js), par la fonction de bord lexoffice-tankbeleg (index.ts, même lecture de read_from que la clé Zuschnitt) et par les fonctions NEUVES de 20261208032000 (aucune fonction existante redéfinie). AUS (clé absente) = écran, lecture et passage d hier ; les fonctions neuves rendent 55000 / [] / {}. AN = pastille « In Lexoffice ✓ (TB-…, date) » à la place de la Freigabe ; avant tout POST, recherche voucherlist (purchaseinvoice/purchasecreditnote, date ±3 j, cache par passage, 2 req/s) d un voucher du même montant au cent à ±1 jour (ni voided, ni un autre TB-…) → statut bereits_in_lexoffice, rien créé, actions Doch senden / Als erledigt markieren ; bouton Büro « Mit Lexoffice abgleichen » (à blanc, pg_net → edge {aktion: abgleichen}, jamais un POST). Comptage à blanc : docs/schalter/kraftstoff-lexoffice-schon-da-1208-zaehlen.sql. Inverse : supabase/rollback/20261208032000_kraftstoff_lexoffice_schon_da_inverse.sql (55000 sous la clé AN ; bereits → wartet_freigabe). Livrée pour AN après déploiement edge + migration et le comptage à blanc."
   }
  ]
 }

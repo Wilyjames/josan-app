@@ -26,6 +26,7 @@ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2
 import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegAblehnen.jsx"; import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen (AUS : aucun bouton ; la trace n'existe qu'après un refus)
 import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn, lexofficeName } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
 import { ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import { belegZuschnittAn, pruefStandLesen, pruefStandMerken } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 (AUS : rien de monté)
+import LexofficeAbgleich from "./LexofficeAbgleich.jsx"; import { lexofficeSchonDaAn, darfFreigeben } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de monté)
 import LexofficeSchluessel from "./LexofficeSchluessel.jsx"; import { lexofficeSchluesselAn } from "../lexofficeSchluessel.js";   // M9 (02.12) lexoffice-schluessel-app : lexoffice:schluessel_app_1202, GF / Admin (hier : rien de monté)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -656,7 +657,8 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
       </div>
     </section>
-    {lexofficeSchluesselAn() && istAdmin(drole) && <LexofficeSchluessel toast={toast} />}{/* M9 (02.12) lexoffice-schluessel-app : la clé API saisie dans l'app (hier : rien ; AUS = rien de rendu) */}
+    {lexofficeSchluesselAn() && istAdmin(drole) && <LexofficeSchluessel toast={toast} />}
+    {lexofficeStatusAn() && lexofficeSchonDaAn() && darfFreigeben(drole, (lt && lt.schreibRechte) || null) && <LexofficeAbgleich toast={toast} />}{/* M3 08.12 kraftstoff:lexoffice_schon_da_1208 : « Mit Lexoffice abgleichen » (AUS : rien de monté) */}{/* M9 (02.12) lexoffice-schluessel-app : la clé API saisie dans l'app (hier : rien ; AUS = rien de rendu) */}
   </>);
 }
 import { TeilbelegePruefung, TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)

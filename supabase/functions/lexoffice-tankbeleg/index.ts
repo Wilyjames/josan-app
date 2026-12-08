@@ -13,6 +13,9 @@
 //   -- secret au Vault (nom lexoffice_tankbeleg_schluessel) = la valeur de SUPABASE_SERVICE_ROLE_KEY de la plateforme
 //   -- le job pg_cron « kraftstoff-lexoffice » (*/5) est posé par 20261201005110
 //   -- allumer (absente = AUS) : read_from["kraftstoff:lexoffice_1201"] = "an"
+//   M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS = le passage d'hier) : AN → avant tout POST, recherche d'un voucher
+//   déjà présent (même montant, ±1 jour) ; corps {"aktion":"abgleichen"} = Abgleich à blanc (jamais de POST). Migration
+//   20261208032000. Même déploiement (--no-verify-jwt). Fiche docs/schalter/kraftstoff-lexoffice-schon-da-1208.md.
 //
 // SECRETS DE LA FONCTION (Dashboard → Edge Functions → Secrets ; la PROPRIÉTAIRE seule) :
 //   LEXOFFICE_API_KEY     — absente ou vide = la clé saisie dans l'app (M9 02.12, 20261202000700, clé
@@ -27,6 +30,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { lauf, modus, schluesselAufloesen } from "./kern.js";
 import { mitZuschnitt, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
+import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -43,7 +47,8 @@ Deno.serve(async (req: Request) => {
   const url = Deno.env.get("SUPABASE_URL") || "";
   if (!url) return Response.json({ fehler: "env fehlt" }, { status: 500 });
   let menge: unknown = 10;
-  try { const b = await req.json(); if (b && typeof b === "object") menge = (b as { menge?: unknown }).menge ?? 10; } catch { /* corps vide */ }
+  let aktion: unknown = null;   // M3 08.12 schon-da : « abgleichen » (Abgleich à blanc demandé par le Büro) ; absent = le passage d'hier
+  try { const b = await req.json(); if (b && typeof b === "object") { menge = (b as { menge?: unknown }).menge ?? 10; aktion = (b as { aktion?: unknown }).aktion ?? null; } } catch { /* corps vide */ }
   const sb = createClient(url, key, { auth: { persistSession: false } });
   const envRoh = {
     LEXOFFICE_API_KEY: Deno.env.get("LEXOFFICE_API_KEY") || "",
@@ -61,10 +66,27 @@ Deno.serve(async (req: Request) => {
     // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 : AN → la pièce rognée (file:<id>-zuschnitt) part à la place de
     // l'original ; carte illisible = AUS (la pièce d'hier)
     let zAn = false;
+    let sAn = false;   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 — lue dans la MÊME lecture de read_from ; illisible = AUS
     try {
       const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
       zAn = zuschnittAn(rf ? rf.value : null);
-    } catch { zAn = false; }
+      sAn = schonDaAn(rf ? rf.value : null);
+    } catch { zAn = false; sAn = false; }
+    // M3 08.12 schon-da : le Abgleich À BLANC (RPC kraftstoff_lexoffice_abgleichen → pg_net → ici). Jamais un POST
+    // chez Lexware, jamais holen : il marque seulement (kraftstoff_lexoffice_schon_da_melden, quelle « abgleich »).
+    if (aktion === "abgleichen" && sAn) {   // AUS : le corps est ignoré, le passage d'hier
+      const { data: zeilen, error: fehlerHolen } = await sb.rpc("kraftstoff_lexoffice_abgleich_holen", { p_menge: 200 });
+      if (fehlerHolen) throw fehlerHolen;
+      const r = await abgleichLauf({
+        auftraege: Array.isArray(zeilen) ? zeilen : [], env, fetch,
+        melden: async (id: number, treffer: Record<string, unknown> | null) => {
+          const { error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: treffer, p_quelle: "abgleich" });
+          if (error) throw error;
+        },
+        protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
+      });
+      return Response.json(r);
+    }
     // la pièce : app_state 'file:<id>' ({ name, type, data }) ; sinon le bucket privé kv-dateien (même nom d'objet).
     // Pour un Zuschnitt (streng) : une erreur de lecture LÈVE (reprise), seule l'absence rend null.
     const ladenRoh = async (id: string) => {
@@ -88,9 +110,23 @@ Deno.serve(async (req: Request) => {
         // re-freigegeben (elle attend la clé) et ne pose pas le drapeau « POST tenté ».
         const { data, error } = await sb.rpc("kraftstoff_lexoffice_holen", { p_menge: n, p_modus: modus(env) });
         if (error) throw error;
-        return Array.isArray(data) ? data : [];
+        const zeilen = Array.isArray(data) ? data : [];
+        // M3 08.12 schon-da (AUS : rien) : le drapeau « Doch senden » des lignes réclamées (holen ne le rend pas)
+        if (sAn && zeilen.length) {
+          const { data: doch, error: fehlerDoch } = await sb.rpc("kraftstoff_lexoffice_schon_da_flags",
+            { p_ids: zeilen.map((z: { id?: unknown }) => z.id) });
+          if (fehlerDoch) throw fehlerDoch;
+          const d = doch && typeof doch === "object" ? doch as Record<string, unknown> : {};
+          return zeilen.map((z: { id?: unknown }) => ({ ...z, doch_senden: d[String(z.id)] === true }));
+        }
+        return zeilen;
       },
       ergebnis: async (id: number, e: Record<string, unknown>) => {
+        if (e.ergebnis === "bereits_in_lexoffice") {   // M3 08.12 schon-da : aucun voucher créé, la ligne est marquée
+          const { error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: e.schon_da ?? null, p_quelle: "versand" });
+          if (error) throw error;
+          return;
+        }
         const { error } = await sb.rpc("kraftstoff_lexoffice_ergebnis", {
           p_id: id, p_ergebnis: e.ergebnis, p_klasse: e.klasse ?? null, p_fehler: e.fehler ?? null,
           p_voucher_id: e.voucher_id ?? null, p_hochgeladen: e.hochgeladen ?? {},
@@ -100,6 +136,7 @@ Deno.serve(async (req: Request) => {
       },
       laden: mitZuschnitt(ladenRoh, zAn),
       protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
+      schonDaPruefen: sAn,   // M3 08.12 schon-da (AUS : false, le passage d'hier)
     });
     return Response.json(r);
   } catch (e) {
