@@ -40,6 +40,12 @@ insert into public.app_config (key, value) values ('read_from', '{"zwilling:mein
 update public.app_config set value = value - 'zwilling:mein_profil_schritte_1208' where key = 'read_from';
 ```
 
+## Zählung Prod (08.12, nur Lesen)
+30 offene Ketten-Schritte; ihre eingefrorenen Kopien tragen **noch kein** `profil` (Ketten vor der Profil-Verteilung geöffnet; 17
+davon Lohn/Geld) → beim Allumage **0** zusätzliche Zeilen in « Meine Schritte ». Neue Ketten aus den verteilten Vorlagen tragen das
+Profil und erscheinen dann bei jedem aktiven Mitglied. Der Block « Vom Netz gestartete Schritte » zeigt dieselbe Liste wie
+« Meine Ablauf-Schritte » (`netz_schritt_ende_meine`, Profil inklusive) — keine neue Berechtigung.
+
 ## Zurück
 Schlüssel AUS (sofort). Inverse nur falls nötig (55000 solange AN; vor der Inverse von 021000).
 
