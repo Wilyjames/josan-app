@@ -5,7 +5,7 @@
 //  le droit reçoit 42501 et ne voit RIEN ici, pas même le cadre.
 //  Export PDF : la maison (lib/export/pdf.js#erzeugePremiumPdf), paysage.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";   // useRef : audit modA 08.12, la garde du geste est synchrone (deux taps dans le même tour = un appel)
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { nkNachBearbeitung } from "../nkAuto.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
@@ -14,7 +14,7 @@ import { verbandbuchPdf } from "../verbandbuchPdf.js"; import DatumFeld from "..
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
   const [fehler, setFehler] = useState(null);
-  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const geste = async (r, bg) => { if (busy || !r || !r.id) return; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
+  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
   useEffect(() => {
     let lebt = true;
     arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) setListe(l); },

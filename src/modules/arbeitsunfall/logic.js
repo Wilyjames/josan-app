@@ -70,8 +70,11 @@ export function unfallGlocken(r) {
 }
 
 /** La trace du Verlauf : le fait, sans rien de médical. */
+//  audit modA 08.12 : l'id de la trace est celle de la déclaration. Le rejeu (file hors ligne, `online` et l'ouverture
+//  de la feuille en même temps, réponse perdue) rend la déclaration DÉJÀ posée (20261113432240 l.163) et rappelait
+//  logEreignis : une seconde ligne « arbeitsunfall_gemeldet » pour un seul accident. Le Verlauf est idempotent par id.
 export function unfallSpur(r) {
-  return { domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
+  return { ...(r && r.id ? { id: "arbeitsunfall_gemeldet:" + r.id } : {}), domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
     ref: { arbeitsunfallId: r && r.id, mitarbeiterId: r && r.ma_id }, details: r && r.baustelle ? "Baustelle: " + r.baustelle : null };
 }
 
