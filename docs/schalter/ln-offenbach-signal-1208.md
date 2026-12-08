@@ -35,6 +35,13 @@ M3-LN, 08.12.2026 (branche `m3/ln-offenbach-signal-1208`, base production c7856f
    `ln-offenbach-ln-fehlt` `'30 5 * * 1'` (UTC : 06:30 Berlin en hiver, 07:30 en été — avant l'envoi ln-mail de 08:00), posé
    par la migration si pg_cron existe ; retiré par l'inverse. Lecture seule de `plan_wochen` / `plan_bloecke` / `schichten`.
 
+5. **Circuit d'envoi visible** (client) : Projekte › LN-Versand › onglet « Verlauf », section « Stand je KW (versendet · Fehler ·
+   wartet) » : par KW et par projet Büro, chaque LN avec son état — versendet (date), Fehler (code), läuft, wartet
+   (« freigegeben, geht beim nächsten Termin raus » / « noch nicht freigegeben ») — lu dans ln_mail_versand / ln_mail_versand_ln
+   (RLS : lnb, chefin, master) et les documents. `lnVersandStand.js` (pur), `LnVersandStandListe.jsx` (classes .lnv-* de la
+   carte, aucune couleur en dur). Captures 440 / 1280, clair / sombre : scène
+   `src/modules/projekte/__tests__/browser/ln-versand-stand-1208.(html|jsx)`.
+
 ## Préparé en PROPOSITION (validation de la propriétaire)
 
 - `src/lib/zwilling/drahtLnOffenbach1208.js` : **R39** `glocke:ln_ruecklauf_bestaetigt` *meldet* `ln_anforderung#3` (jumeau de R03)
@@ -61,5 +68,6 @@ M3-LN, 08.12.2026 (branche `m3/ln-offenbach-signal-1208`, base production c7856f
 - `src/modules/projekte/lnVersand/__tests__/ln-offenbach-signal-1208-pglite.test.js` (serveur ; monde avec / sans la migration).
 - `src/lib/zwilling/__tests__/ln-offenbach-draht-1208.test.js` (liens proposés, noyau netzLauf).
 - `src/modules/ln/__tests__/ln-offenbach-rechnungsausgang-1208.test.jsx` (import pour lnb, montage).
+- `src/modules/projekte/lnVersand/__tests__/ln-versand-stand-1208.test.jsx` (Stand je KW).
 
 Paie : aucun lien. Aucune donnée réelle, aucun nom.

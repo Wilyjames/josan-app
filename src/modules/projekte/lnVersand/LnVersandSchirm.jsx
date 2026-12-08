@@ -13,6 +13,7 @@ import { versandTextAn, versandTextFeld, versandSpurAn, versandSpur } from "./ln
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
 import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import LnVersandStandListe from "./LnVersandStandListe.jsx"; import { versandStandAn } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
 import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
@@ -345,6 +346,7 @@ function Verlauf({ d, buero, scope, darfSenden, akteur, laden, sag }) {
         <span className="lnv-abschnitt">{tt("Rückläufe (unterschrieben?)")}</span>
         <div className="lnv-liste">{eingang.map((e) => <Ruecklauf key={e.id} e={e} darf={darfSenden} onOk={bestaetigen} onWeg={async () => { await eingangErledigen(e.id, "verworfen"); await laden(); }} lns={d.versandLn} />)}</div>
       </>}
+      {versandStandAn() && <LnVersandStandListe d={d} buero={scope === "*" ? buero : buero.filter((p) => String(p.id) === String(scope))} />}
       <span className="lnv-abschnitt">{tt("Versendet")}</span>
       {versand.length === 0 && <p className="pa2-hinweis">{tt("Noch kein Versand.")}</p>}
       {versand.length > 0 && <div className="lnv-liste">{versand.map((v) => {
