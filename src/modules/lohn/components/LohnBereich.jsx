@@ -20,7 +20,7 @@ import { klickZeile } from "../../gemeinsam/barrierefrei.js"; import { meldeLohn
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { dateiAusgeben } from "../../../lib/dateiAusgabe.js";   // MOBIL-B (30.11.2026) : la porte de sortie commune — même Blob (mêmes octets), même nom ; seule la livraison change
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext, monatGeteiltProps } from "./monatGeteilt.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // P28 (lohn:monat_geteilt) ; P32 (lohn:segment_merken)
-import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import LohnPostfach from "./LohnPostfach.jsx"; import { lohnPostfachAn } from "../lohnPostfach.js"; import { readFromKarte, schalterAn } from "../../../data/backendFlag.js"; import { FIX_GROS1, ausgabeGelungen, monatNachbarn, einmal, imFilet } from "../../../lib/fixGros1.js";   /* gros-1 (08.12) : read_from["stamm:fix_gros1_1208"], AUS = comme avant */ // M2.reste-non-fait 12.11 : Wortlaut 525 Lohn-Postfach, AUS postfach:lohn (collé)
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Proprietaire 09.11.2026)
 import { clean, euroTausend as euro, fmtH, rund2 } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -90,7 +90,7 @@ import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from ".
 import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js"; import { ruecknahmeVorabSperre } from "../freigabeVorab.js"; import { vmaRechtText } from "../repository.js"; import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js";   // M1.ba-03b : le refus de la porte dit AVANT le clic
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
-import { darfLohn } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
+import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
@@ -183,7 +183,7 @@ function ladeCsv(name, text) {
   // MOBIL-B (30.11.2026) : le MÊME Blob, livré par la porte de sortie commune
   // (lib/dateiAusgabe.js) — au bureau, le lien `download` d'hier, synchrone ;
   // au téléphone, la fenêtre de partage. Trois lignes de commentaire : aucune ligne ne se décale.
-  dateiAusgeben({ blob, name }).catch(() => {});
+  return dateiAusgeben({ blob, name }).catch((e) => ({ fehler: e }));   // gros-1 n°6 : la promesse revient à l'appelant (AUS : ignorée, comme avant)
 }
 
 // ============================================================
@@ -783,7 +783,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Nachweis (`NachweisTab`) : le nom de session passe devant, et le nom du
   // service reste le dernier recours quand aucune personne n'est nommée.
   const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
-  const [freigabeWartet, setFreigabeWartet] = useState({}); const freigeben = async (name, auszahlung = null, A = null) => {
+  const [freigabeWartet, setFreigabeWartet] = useState({}); const [gesteZustand] = useState(() => ({})); const wartKey = (name, A = null) => (schalterAn(FIX_GROS1) ? maIdVon(name, A) : name);   /* gros-1 n°16/18 */ const freigeben = async (name, auszahlung = null, A = null) => {
+    { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "freigeben", () => freigeben(name, auszahlung, A)); if (g) return g; }   // gros-1 n°18 : un geste à la fois
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
@@ -809,10 +810,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // déjà (`res`, celui-là même que `lohnBlockerVon` lit pour la clôture),
       // la porte ne les recalcule pas. `res` et non `resA` : les Abzüge
       // n'entrent pas dans la question « cette ligne dit-elle un euro vrai ».
-      if (istOhneNetz()) { setFreigabeWartet((w) => ({ ...w, [name]: true })); toast && toast(tt(FREIGABE_OHNE_NETZ_TEXT), "warn"); } await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name, A), name,   // P058-5 : hors ligne, le geste est DIT avant l'attente, et la ligne montre « ⏳ wird gesendet »
+      if (istOhneNetz()) { setFreigabeWartet((w) => ({ ...w, [wartKey(name, A)]: true })); toast && toast(tt(FREIGABE_OHNE_NETZ_TEXT), "warn"); } await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name, A), name,   // P058-5 : hors ligne, le geste est DIT avant l'attente, et la ligne montre « ⏳ wird gesendet »
         akteur: freigabeAkteur(), drole, schreibRechte, stammdaten: sd, lohnRes: res });
-      setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); toast && toast(tt("Lohn freigegeben"));
-    } catch (e) { setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
+      setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); toast && toast(tt("Lohn freigegeben"));
+    } catch (e) { setFreigabeWartet((w) => (w[wartKey(name, A)] ? { ...w, [wartKey(name, A)]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
   const freigabeZurueck = async (name, A = null) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
@@ -857,7 +858,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     console.warn("[lohn] Export", e);
     toast && toast(tt("Export fehlgeschlagen"), "err");
   };
-  const csv = async () => { if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
+  const csv = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "csv", () => csv()); if (g) return g; }   /* gros-1 n°18 */ if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
     const datei = lohnDateiname("Lohn", "monat", mk);
     // Décision 27 : le tri, le total refait et la mention — CHAQUE porte pose
@@ -866,7 +867,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     // Décision 28 : le texte est fabriqué UNE fois — il part dans le fichier et
     // sert d'empreinte à la pièce. Deux fabrications donneraient deux vérités.
     const inhalt = csvMonat(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport });
-    ladeCsv(datei, inhalt);
+    const ausg = ladeCsv(datei, inhalt); if (schalterAn(FIX_GROS1) && !(await ausgabeGelungen(ausg, exportFehler))) return;   // gros-1 n°6 : AN = la trace après la sortie
     exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Lohn-CSV exportiert"));
@@ -883,6 +884,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
   const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; }   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
+   { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "datev", () => datev()); if (g) return g; }   // gros-1 n°18
    if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(datevPrueflingeZeilen(sd, auswahl.rows), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevOhnePnrListe(resA, sd, { istFrei: istFreiFuerExport }), { frage, toast }))) return;   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei · LOT K 3 : und jede Zeile, die trotzdem ohne Nummer hinausginge, wird vorher genannt (datevOhnePnr.js)
@@ -912,12 +914,12 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // « lohn_cent » à chaque export, pour un écart qui est la règle même.
       for (const A of auswahl.rows)
         meldeLohnDivergenz({ name: A.name, monat: mk, brutto: A.brutto,
-          zeilen: jeMann[A.name] || [], quelle: "csvDatev" });
+          zeilen: (schalterAn(FIX_GROS1) ? datevZeilen({ ...resA, rows: [A] }, sd, { istFrei: istFreiFuerExport }) : jeMann[A.name]) || [], quelle: "csvDatev" });   // gros-1 n°15 : AN = les lignes de CETTE ligne, pas celles de l'homonyme
     } catch { /* témoin */ }
     const datei = lohnDateiname("DATEV_Lohn", "monat", mk);
     // Décision 28 : une seule fabrication — le fichier et son empreinte.
     const inhalt = csvDatev(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport });
-    ladeCsv(datei, inhalt);
+    const ausg = ladeCsv(datei, inhalt); if (schalterAn(FIX_GROS1) && !(await ausgabeGelungen(ausg, exportFehler))) return;   // gros-1 n°6 : AN = la trace après la sortie
     exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("DATEV-Export erstellt"));
@@ -935,7 +937,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  échoue laisse la carte à `null`, et le fichier écrit « unbekannt »
   //  plutôt qu'un « nein » qui retiendrait un salaire en silence.
   // ============================================================
-  const gesamt = async () => { if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
+  const gesamt = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "gesamt", () => gesamt()); if (g) return g; }   /* gros-1 n°18 */ if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
     let abgerechnet = null;
     try {
@@ -948,7 +950,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const datei = lohnDateiname("Lohn", "gesamt", mk, erstellt);
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
     const inhalt = csvLohnGesamt(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport, abgerechnet });
-    ladeCsv(datei, inhalt);
+    const ausg = ladeCsv(datei, inhalt); if (schalterAn(FIX_GROS1) && !(await ausgabeGelungen(ausg, exportFehler))) return;   // gros-1 n°6 : AN = la trace après la sortie
     exportSpur("gesamt", { modul: "Lohn-Monat", monat: mk, datei, erstellt,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Gesamt-Datei exportiert (Lohn und Abgerechnet)"));
@@ -963,7 +965,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"),
     tt("Abw. bez."), tt("Brutto"), tt("Abzüge"), tt("Auszahlung €")], geldKopf = [tt("AZK-Geld"), tt("Ausgleich"), tt("VMA")];   // D5 (17.11.2026) : colonnes sous clé, voir ../monatExportSpalten.js
   const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
-  const pdf = async () => {
+  const pdf = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "pdf", () => pdf()); if (g) return g; }   // gros-1 n°18
+    if (schalterAn(FIX_GROS1) && !(await abweichungFreigeben())) return;   // gros-1 n°3 : AN = AUD-D16-G5-001 aussi au PDF
     try {
       // Décision 27 : le document imprimé ne dit pas sept personnes au-dessus
       // d'un tableau qui en porte trois. Les KPI, la table ET le pied lisent
@@ -1009,7 +1012,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
-  const excel = async () => {
+  const excel = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "excel", () => excel()); if (g) return g; }   // gros-1 n°18
+    if (schalterAn(FIX_GROS1) && !(await abweichungFreigeben())) return;   // gros-1 n°3 : AN = AUD-D16-G5-001 aussi à l'Excel
     try {
       // Décision 27 : mêmes lignes, même total refait, même mention que le PDF
       // — les deux documents premium sortent du même geste, et se lisent.
@@ -1086,6 +1090,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 en donner un exige deux clés neuves au dictionnaire, et
                 `i18n.auto.js` ne s'écrit pas depuis une vague de correction
                 (dette nommée dans S20.fix.json, six langues). */}
+            {schalterAn(FIX_GROS1) && mi < 0 ? (() => { const nb = monatNachbarn(monate, mk); return (   /* gros-1 n°10 : AN = un mois hors de la barre (lien) garde ses deux flèches, vers le mois offert le plus proche */
+            <div className="mp">
+              <button title={nb.vor ? monthLabel(nb.vor) : undefined} aria-label={nb.vor ? monthLabel(nb.vor) : undefined}
+                onClick={() => nb.vor && setMk(nb.vor)} disabled={!nb.vor}>‹</button>
+              <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
+              <button title={nb.nach ? monthLabel(nb.nach) : undefined} aria-label={nb.nach ? monthLabel(nb.nach) : undefined}
+                onClick={() => nb.nach && setMk(nb.nach)} disabled={!nb.nach}>›</button>
+            </div>); })() : <>
             <div className="mp">
               <button title={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}
                 aria-label={mi > 0 ? monthLabel(monate[mi - 1]) : undefined}
@@ -1094,7 +1106,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <button title={mi >= 0 && mi < monate.length - 1 ? monthLabel(monate[mi + 1]) : undefined}
                 aria-label={mi >= 0 && mi < monate.length - 1 ? monthLabel(monate[mi + 1]) : undefined}
                 onClick={() => setMk(monate[Math.min(monate.length - 1, mi + 1)])} disabled={mi < 0 || mi >= monate.length - 1}>›</button>
-            </div>
+            </div></>}
             {/* 04.09.2026 (décision C5) — QUATRE FICHIERS QUI SORTENT DE LA
                 MAISON. Un export de paie nomme chaque homme, son Brutto, sa
                 Steuerklasse et son IBAN de fait : il appartient au domaine
@@ -1229,7 +1241,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name, A), A)}
                       dokSperre={sperrGruende(A.name, A)}
                       darfFreigeben={darfFreigeben}
-                      onFreigeben={() => freigeben(A.name, A.auszahlung, A)} wartet={!!freigabeWartet[A.name]}
+                      onFreigeben={() => freigeben(A.name, A.auszahlung, A)} wartet={!!freigabeWartet[wartKey(A.name, A)]}
                       onFreigabeZurueck={() => freigabeZurueck(A.name, A)} vorab={lohnZeileVorab(sd, A, { monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen"), faelle: klaerQ.data || [], ohneSatz: A.ohneSatz })} vorabZurueck={ruecknahmeVorabSperre({ monat: mk, monatZu: !!(abschlussSatz && abschlussSatz.status === "geschlossen") })}
                       onToggle={() => setOpen({ ...open, [lohnZeileAnzeigeKey(sd, A)]: !open[lohnZeileAnzeigeKey(sd, A)] })} />
                   ))}
@@ -1333,7 +1345,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {kats && kats.Feiertag > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>🎌 {kats.Feiertag} {tt("Feiertag")}</span>}
           {/* n°224 : l'argent des catégories payées, nommé à côté des jours —
               c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
-          {(A.ausgleich || A.ausgleichAzkEuro) ? <span className="wchip" data-testid="lohn-ausgleich-chip" style={{ marginLeft: 6 }} title={`${tt("Ausgleich")} ${A.ausgleichMonat || ""}: ${tt("bereits ausgezahlt")} ${eur(A.ausgleichBereitsAusgezahlt || 0)} · ${tt("neu")} ${eur(A.ausgleichNeu || 0)}${A.ausgleichAzkEuro ? ` · ${tt("AZK-Aufbau bereits ausgezahlt")} ${A.ausgleichAzkStunden} h −${eur(A.ausgleichAzkEuro)} (1012)` : ""}${A.ausgleichOffen ? ` · ${tt("offen (nicht verrechnet, Brutto nie < 0)")} −${eur(A.ausgleichOffen)}` : ""}`}>{tt("Ausgleich Vormonat")} {A.ausgleich > 0 ? "+" : ""}{eur(A.ausgleich || 0)}{A.ausgleichOffen ? ` · ${tt("offen")} −${eur(A.ausgleichOffen)}` : ""}</span> : null}{+A.azkAufbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-einbehalten-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau: im Monat einbehalten, im Folgemonat ausgezahlt (Lohnart 1009)")}>{tt("AZK einbehalten")} −{eur(A.azkAufbauEuro)}</span>}{+A.azkVormonatEuro > 0 && <span className="wchip" data-testid="lohn-azk-vormonat-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau des Vormonats, jetzt ausgezahlt (Lohnart 1008)")}>{tt("AZK Vormonat")} {eur(A.azkVormonatEuro)}</span>}{+A.azkAbbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-abbau-chip" style={{ marginLeft: 6 }} title={tt("AZK-Abbau aus dem Saldo bezahlt (Lohnart 1007)")}>{tt("AZK Abbau")} {eur(A.azkAbbauEuro)}</span>}{A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}{+A.mindest > 0 && <span className="wchip" data-testid="lohn-aufstockung-chip" style={{ marginLeft: 6 }} title={tt("Mindestvergütung 8 h (Aufstockung)")}>{tt("Aufstockung 8 h")} {eur(A.mindest)}</span>}{Object.values(A.katJe || {}).some((k) => k && k.bezahlt === false && +k.stunden > 0) && sd && !String(((maByName(sd, A.name) || {}).vertrag) || "").trim()
+          {(A.ausgleich || A.ausgleichAzkEuro) ? <span className="wchip" data-testid="lohn-ausgleich-chip" style={{ marginLeft: 6 }} title={`${tt("Ausgleich")} ${A.ausgleichMonat || ""}: ${tt("bereits ausgezahlt")} ${eur(A.ausgleichBereitsAusgezahlt || 0)} · ${tt("neu")} ${eur(A.ausgleichNeu || 0)}${A.ausgleichAzkEuro ? ` · ${tt("AZK-Aufbau bereits ausgezahlt")} ${A.ausgleichAzkStunden} h −${eur(A.ausgleichAzkEuro)} (1012)` : ""}${A.ausgleichOffen ? ` · ${tt("offen (nicht verrechnet, Brutto nie < 0)")} −${eur(A.ausgleichOffen)}` : ""}`}>{tt("Ausgleich Vormonat")} {A.ausgleich > 0 ? "+" : ""}{eur(A.ausgleich || 0)}{A.ausgleichOffen ? ` · ${tt("offen")} −${eur(A.ausgleichOffen)}` : ""}</span> : null}{+A.azkAufbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-einbehalten-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau: im Monat einbehalten, im Folgemonat ausgezahlt (Lohnart 1009)")}>{tt("AZK einbehalten")} −{eur(A.azkAufbauEuro)}</span>}{+A.azkVormonatEuro > 0 && <span className="wchip" data-testid="lohn-azk-vormonat-chip" style={{ marginLeft: 6 }} title={tt("AZK-Aufbau des Vormonats, jetzt ausgezahlt (Lohnart 1008)")}>{tt("AZK Vormonat")} {eur(A.azkVormonatEuro)}</span>}{+A.azkAbbauEuro > 0 && <span className="wchip" data-testid="lohn-azk-abbau-chip" style={{ marginLeft: 6 }} title={tt("AZK-Abbau aus dem Saldo bezahlt (Lohnart 1007)")}>{tt("AZK Abbau")} {eur(A.azkAbbauEuro)}</span>}{A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}{+A.mindest > 0 && <span className="wchip" data-testid="lohn-aufstockung-chip" style={{ marginLeft: 6 }} title={tt("Mindestvergütung 8 h (Aufstockung)")}>{tt("Aufstockung 8 h")} {eur(A.mindest)}</span>}{Object.values(A.katJe || {}).some((k) => k && k.bezahlt === false && +k.stunden > 0) && sd && !String((((schalterAn(FIX_GROS1) && A.maId && (sd.mitarbeiter || []).find((m) => m && m.id === A.maId)) || maByName(sd, A.name) || {}).vertrag) || "").trim()
             && <span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{ marginLeft: 6, color: AMBER_LESBAR }} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>
               ⚠ {Object.values(A.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0).map((k) => tt(k.kuerzel || "")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}{/* AUD-D16-G5-015 (04.11.2026) : le 0,00 € d'un Krank sans contrat se DIT ; aucun montant ne change */}{/* 04.11.2026 · AUD-D16-G5-003 : Grundlohn + Zuschläge + Abw. bez. + Aufstockung = Brutto — la part du plancher se voit à l'écran comme au PDF/Excel/DATEV (aufstockungSpalte.js) */}{A.azkAuszahlung > 0 && <span className="wchip" data-testid="lohn-azk-bezahlt-chip" style={{ marginLeft: 6 }}>{tt("AZK bez.")} {eur(A.azkAuszahlung)}</span>}{/* B-13 (K1E-17) */}
         </td>
@@ -1463,7 +1475,8 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
 // ============================================================
 //  2) MITARBEITER-VERLAUF (base d'export §24)
 // ============================================================
-function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null, sonderfaelle = undefined }) {
+const verlaufCsvFilet = { an: false };   // gros-1 n°5 : la marque du rappel intérieur (synchrone)
+function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null, sonderfaelle = undefined, drole = null }) {
   // Bloc 11 : la recherche globale filtre le sélecteur du Verlauf. Le nom
   // EFFECTIF est dérivé au rendu (pas de setState dans un effet) : si la
   // recherche exclut le nom choisi, le premier de la liste filtrée prend.
@@ -1599,6 +1612,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   const istFreiMonat = (monat) => istFreigegeben(freigabenQ.data || {}, monat, lohnVerlaufFreigabeId(sd, verlaufWahl));
 
   const csv = () => {
+    if (imFilet(verlaufCsvFilet, schalterAn(FIX_GROS1), () => csv(), verlaufExportFehler)) return;   // gros-1 n°5 : AN = le filet de S165-6 aussi ici
     // « Deux mois du même homme sortent sous un seul nom de fichier »
     // (02.09.2026, agents). Le nom se fabriquait à la main — hors de la porte
     // des noms du n°241 — et portait `periode`, le MODE d'affichage
@@ -1640,13 +1654,15 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
     const datei = lohnDateiname(`Verlauf_${name}`, "monat", spanne);
     // Décision 28 : une seule fabrication — le fichier et son empreinte.
     const inhalt = csvVerlauf(verlauf, { istFreiMonat });
-    ladeCsv(datei, inhalt);
+    const ausg = ladeCsv(datei, inhalt); const verlaufSpur = () => {   // gros-1 n°6 : AN = la trace après la sortie
     // n°378 : le meme temoin qu'au Lohn-Monat. Ce fichier-ci nomme UN homme :
     // `ref` le porte, sinon la ligne ne dirait pas de qui la paie est sortie.
     exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: spanne,
       datei, zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("Verlauf-CSV exportiert"));
+    }; if (schalterAn(FIX_GROS1)) { ausgabeGelungen(ausg, verlaufExportFehler).then((ok) => { if (ok) verlaufSpur(); }); return; } verlaufSpur();
   };
+  function verlaufExportFehler(e) { console.warn("[lohn] Verlauf-Export", e); toast && toast(tt("Export fehlgeschlagen"), "err"); }
   // Bloc 29 (Wortlaut 50) : « ce PDF doit utiliser CE template » — le
   // téléchargement du Lohn d'un Mitarbeiter rend la Vorlage stricte
   // (Vorlage_Nachweis_leer.pdf), UNE page par mois tenu, chaîne AZK incluse.
@@ -1785,9 +1801,10 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
             <JosanWahl className="inp w-text" value={verlaufWert} onChange={(e) => setName(e.target.value)}>
               {verlaufOptionen.map((o) => <option key={o.wert} value={o.wert}>{o.name}</option>)}
             </JosanWahl>
+            {schalterAn(FIX_GROS1) && !darfLohn("lohn_export", drole || "", (sd && sd.schreibrechte) || null) ? <span className="hint">{tt("Export nur für die Lohnbuchhaltung")}</span> : <>{/* gros-1 n°4 : AN = la même garde lohn_export qu'au Lohn-Monat */}
             <button className="btn" onClick={pdf} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
             <button className="btn-ghost" onClick={pdfUebersicht} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("Übersicht")}</button>
-            <button className="btn" onClick={csv}>{tt("CSV")}</button>
+            <button className="btn" onClick={csv}>{tt("CSV")}</button></>}
           </div>
         </div>
         <div className="sec-b">
@@ -1915,6 +1932,11 @@ const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
 // Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
+/** gros-1 n°14 (08.12) : AUS → les enfants tels quels (même HTML) ; AN → le fieldset de lecture des Zuschlag-Sätze. */
+function KondGarde({ an, darf, text, children }) {
+  if (!an) return children;
+  return <fieldset className="zs-lesend" disabled={!darf} style={ZS_FS}>{!darf && <div className="hint">{text}</div>}{children}</fieldset>;
+}
 function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const formMarke = useWurzelMarke("data-rf-form", stFormKette); /* M3 11.11 PR-verw-l-06 */ const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
@@ -1956,12 +1978,13 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // Schreibpfad est retiré ; les taux se changent sous « Stundenlöhne »
   // (vue `loehne`), avec « gültig ab » (KonditionenGueltigAb). Ici : lecture.
   const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || [];
+  const fixK = schalterAn(FIX_GROS1); const darfK = darfLohn("lohn", drole || "", (sd && sd.schreibrechte) || null); const kondText = rechtEntzogenText("lohn", (sd && sd.schreibrechte) || null); const regelVon = (f, r, i) => { const L = ((f && f.zuschlaege) || {}).regeln || []; return (r && r.id ? L.find((x) => x && x.id === r.id) : L[i]) || {}; };   // gros-1 n°7 : le témoin APRÈS l'écriture relue (geprueftSchreiben), sous AN
   // n°292 (Wortlaut 159 ④) : toute écriture de la liste GÈLE d'abord les
   // numéros de Lohnart. Après ce passage, chaque règle porte le sien —
   // désactiver, supprimer ou réordonner ne déplace plus personne.
   const setRegel = (i, patch) => {
     const arr = mitFestenLohnarten(regeln).map((r, j) => (j === i ? { ...r, ...patch } : r));
-    setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });
+    return setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });   // gros-1 n°7
   };
   const kollisionen = lohnartKollisionen(regeln);
   // Décision 30 (05.09) : le jeton se pose sur les RÈGLES en litige, pas sur
@@ -1974,7 +1997,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // setPausenregel : la globale PAUSENREGEL (netMinutes) doit suivre IMMÉDIATEMENT,
   // comme le fait l'éditeur Stammdaten legacy — sinon Lohn-Monat/exports calculent
   // les Netto-Stunden avec l'ancienne règle jusqu'au prochain rechargement.
-  const pauseSchreiben = (arr) => { setStammdaten({ ...sd, pausenregel: arr }); setPausenregel(arr); };
+  const pauseSchreiben = (arr) => { const zusage = setStammdaten({ ...sd, pausenregel: arr }); setPausenregel(arr); return zusage; };   // gros-1 n°7 : la promesse revient (AUS : ignorée)
   const setPause = (i, key, v) => {
     const arr = pausen.map((p, j) => (j === i ? { ...p, [key]: v === "" ? "" : +v } : p));
     pauseSchreiben(arr);
@@ -2047,7 +2070,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   const setAbsenzRegel = (vertragId, katId, bezahlt) => {
     const A = { ...(sd.absenzRegeln || {}) };
     A[vertragId] = { ...(A[vertragId] || {}), [katId]: bezahlt };
-    setStammdaten({ ...sd, absenzRegeln: A });
+    return setStammdaten({ ...sd, absenzRegeln: A });   // gros-1 n°7 : la promesse revient (AUS : ignorée)
   };
   // 27.10.2026 · R3.2 F1 : l'option « Urlaubsentgelt 13 Wochen » — la règle
   // d'abord, le témoin ensuite (S164-5).
@@ -2061,7 +2084,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   const absenzStandard = (vertragId) => {
     const A = { ...(sd.absenzRegeln || {}) };
     delete A[vertragId];
-    setStammdaten({ ...sd, absenzRegeln: A });
+    return setStammdaten({ ...sd, absenzRegeln: A });   // gros-1 n°7
   };
 
   // DÉCISION PROPRIETAIRE 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
@@ -2248,6 +2271,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           absence avec son traitement (payé / non payé) selon la Vertragsart ».
           Chaque rangée porte le nom avec sa Vertragsart à côté ; la case d'une
           absence donnée se vise par son `data-lbl`. */}
+      <KondGarde an={fixK} darf={darfK} text={kondText}>{/* gros-1 n°14 : AN = Absenzen et Regeln en lecture sans le droit « lohn » */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🏖")}</span>
           <span className="sec-t">{tt("ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)")}</span></div>
@@ -2284,6 +2308,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                           //  est PAYÉ — des euros, pas un affichage.
                           const vorher = absenzBezahlt(sd, { vertrag: v.id }, z.id)
                             ? "bezahlt" : "unbezahlt";
+                          if (fixK) { const an = e.target.checked; geprueftSchreiben(setAbsenzRegel(v.id, z.id, an), (f) => ((f.absenzRegeln || {})[v.id] || {})[z.id] === an, { toast, was: tt("Absenzen"), ok: () => journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name }, vorher, an ? "bezahlt" : "unbezahlt") }); return; }   // gros-1 n°7
                           setAbsenzRegel(v.id, z.id, e.target.checked);
                           journal("absenz_regel_geaendert", { vertragsart: v.label, kategorie: z.name },
                             vorher, e.target.checked ? "bezahlt" : "unbezahlt");
@@ -2292,6 +2317,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   <td className="no-print">{abweichend &&
                     <button className="linkbtn" onClick={() => {
                       // S164-5, même geste : la règle d'abord, le témoin ensuite.
+                      if (fixK) { geprueftSchreiben(absenzStandard(v.id), (f) => !(f.absenzRegeln || {})[v.id], { toast, was: tt("Standard"), ok: () => journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard") }); return; }   // gros-1 n°7
                       absenzStandard(v.id);
                       journal("absenz_regeln_standard", { vertragsart: v.label }, "abweichend", "Standard");
                     }}>{tt("Standard")}</button>}</td>
@@ -2378,6 +2404,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           <div className="hint">{tt("Ausfall (bezahlt) zählt die geplanten Stunden; storniert und Ausfall (unbezahlt/offen) zählen nicht.")}</div>
         </div>
       </section>
+      </KondGarde>
 
       {/* Stundensätze je Funktion */}
       <section className="sec">
@@ -2438,6 +2465,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             <tbody>{regeln.map((r, i) => (
               <tr key={r.id || i}>
                 <td data-lbl={tt("Aktiv")}><input type="checkbox" checked={!!r.aktiv} onChange={(e) => {
+                  if (fixK) { const an = e.target.checked; geprueftSchreiben(setRegel(i, { aktiv: an }), (f) => !!regelVon(f, r, i).aktiv === an, { toast, was: tt("Aktiv"), ok: () => journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" }, r.aktiv ? "an" : "aus", an ? "an" : "aus") }); return; }   // gros-1 n°7
                   journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "aktiv" },
                     r.aktiv ? "an" : "aus", e.target.checked ? "an" : "aus");
                   setRegel(i, { aktiv: e.target.checked });
@@ -2495,6 +2523,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   aria-label={tt("gültig ab")}
                   title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
                   onChange={(e) => {
+                    if (fixK) { const w = e.target.value; const vorher = gueltigAbVon(r); geprueftSchreiben(setRegel(i, { gueltigAb: w }), (f) => (regelVon(f, r, i).gueltigAb || "") === (w || ""), { toast, was: tt("gültig ab"), ok: () => journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "gültig ab" }, vorher, w) }); return; }   // gros-1 n°7
                     journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "gültig ab" },
                       gueltigAbVon(r), e.target.value);
                     setRegel(i, { gueltigAb: e.target.value });
@@ -2560,6 +2589,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       </section></fieldset>
 
       {/* Pausenregeln */}
+      <KondGarde an={fixK} darf={darfK} text={kondText}>{/* gros-1 n°14 */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("⏸")}</span>
           <span className="sec-t">{tt("PAUSENREGELN")}</span></div>
@@ -2578,17 +2608,20 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                   {...spur(`p|${i}|min`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
                   onChange={(e) => setPause(i, "min", e.target.value)} /></td>
                 <td className="r"><button className="btn ghost sm" onClick={() => {
+                  if (fixK) { const arr = pausen.filter((_, j) => j !== i); geprueftSchreiben(delPause(i), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—") }); return; }   // gros-1 n°7
                   journal("pausenregel_stufe_entfernt", { stufe: String(i + 1) }, `${p.h}h → ${p.min}min`, "—");
                   delPause(i);
                 }}>✕</button></td>
               </tr>
             ))}</tbody></table></div>
           <button className="btn" onClick={() => {
+            if (fixK) { const arr = [...pausen, { h: 0, min: 0 }]; geprueftSchreiben(addPause(), (f) => JSON.stringify(f.pausenregel || null) === JSON.stringify(arr), { toast, was: tt("PAUSENREGELN"), ok: () => journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min") }); return; }   // gros-1 n°7
             journal("pausenregel_stufe_hinzugefuegt", { stufe: String(pausen.length + 1) }, "—", "0h → 0min");
             addPause();
           }}>{tt("+ Stufe hinzufügen")}</button>
         </div>
       </section>
+      </KondGarde>
     </div>
   );
 }
