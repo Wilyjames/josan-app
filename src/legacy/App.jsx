@@ -1243,7 +1243,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     if(account.role==="disposition"){
     // 14.10.2026 · URGENCE — entré par « Mitarbeiter » : SA fiche, et rien d'autre ; sans fiche, la porte le refuse.
     if(kontoWelt===WELT_MA){const z=maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
-      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name,maId:account.mitarbeiter_id||null});setScreen("ma");routedRef.current=true;}
+      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name,maId:(eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})||{}).id||null});setScreen("ma");routedRef.current=true;}
       else if(z.ziel==="verweigert"&&onWeltVerweigert){routedRef.current=true;onWeltVerweigert(z.grund);}
       return;}
     let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
@@ -1285,7 +1285,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const ziel=maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,
         email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
       if(ziel.ziel!=="ma")return; // on retrouve le nom une fois les données chargées
-      setSession({role:"ma",name:ziel.name,maId:account.mitarbeiter_id||null});setScreen("ma");routedRef.current=true;
+      setSession({role:"ma",name:ziel.name,maId:(eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})||{}).id||null});setScreen("ma");routedRef.current=true;   /* M3 konto-fix 1208 (G1) : la maId de la fiche TROUVÉE (id, sinon e-mail — eigeneAkte), plus l id brut du compte : un compte relié par e-mail (ou dont l id désigne une fiche supprimée) avait maId null */
     }
   },[account,data]);
 
@@ -3289,7 +3289,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data,{notfallkontakt:darfNotfallkontaktLesen(session?.drole)});toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
-    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null} konto={account||null} maId={session.maId||null}
+    {screen==="ma"&&data&&<MA {...shared} name={(((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&session.maId&&x.id===session.maId)||{}).name||session.name/* M3 konto-fix 1208 (G2) : le nom ACTUEL de la fiche de la session (renommée depuis l entrée) */} kontoId={(account&&account.id)||null} konto={account||null} maId={session.maId||null}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
       onProfilwahl={null/* 14.10.2026 · URGENCE : un monde par session — d'ici, aucun passage vers la Disposition */}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
@@ -19534,7 +19534,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   durchfuehrung=null,conf2=null,befund=null, // 22.10, ordre de Proprietaire (volet 3) : la carte des Befunds descend chez le Mitarbeiter — son miroir lit par elle, jamais par un 2e arbitre
   // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
   // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
-  mutiereStammdaten=null,onProfilwahl=null,kontoId=null,konto=null}){ const data=useMemo(()=>weltFuerMa(weltRoh,name,waState),[weltRoh,name,waState]);const maLnOffen=useMaLnOffen({data,name,antraege,maId:(!viewAs&&(maId||(konto&&konto.mitarbeiter_id)))||""}); // n°487 : kontoId = profiles.id — et 24.10, ordre de Proprietaire : TOUT le portail du Mitarbeiter lit le monde par weltFuerMa — une semaine A VENIR non envoyee a lui (state:wa) n'existe pas pour lui : ni plan, ni Bestaetigung, ni .ics, ni fil de Schicht. Tout commence par « Plan an alle senden ».
+  mutiereStammdaten=null,onProfilwahl=null,kontoId=null,konto=null}){ const data=useMemo(()=>weltFuerMa(weltRoh,name,waState,undefined,(!viewAs&&maId)||null/* M3 konto-fix 1208 (B4) : la maId de la session dès le 1er rendu ; vue empruntée : le nom */),[weltRoh,name,waState,viewAs,maId]);const maLnOffen=useMaLnOffen({data,name,antraege,maId:(!viewAs&&(maId||(konto&&konto.mitarbeiter_id)))||""}); // n°487 : kontoId = profiles.id — et 24.10, ordre de Proprietaire : TOUT le portail du Mitarbeiter lit le monde par weltFuerMa — une semaine A VENIR non envoyee a lui (state:wa) n'existe pas pour lui : ni plan, ni Bestaetigung, ni .ics, ni fil de Schicht. Tout commence par « Plan an alle senden ».
   // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
   // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
@@ -19582,7 +19582,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait (n°450).
-  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:maByName(data.stammdaten,name)?.id}),[data,name]);const maDokQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id}}),frisch:m.maKatalogFrisch()}))});const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||maDokQ.data;   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien
+  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:((!viewAs&&maId)||maByName(data.stammdaten,name)?.id)}),[data,name,maId,viewAs]);const maDokQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:((!viewAs&&maId)||maByName(data.stammdaten,name)?.id)}}),frisch:m.maKatalogFrisch()}))});const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:((!viewAs&&maId)||maByName(data.stammdaten,name)?.id)},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||maDokQ.data;   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien   /* M3 konto-fix 1208 (B4) : SA fiche par la maId de la session (homonymes) ; vue empruntée : le nom, comme hier */
   // L6 (01.10.2026) : la Mappe du jour vient de la lecture fraiche, sinon de la copie de l appareil, et le dit.
   const maAnzeige=anzeigeDokumente({live:maDokDaten?maDokDaten.liste:undefined,frisch:maDokDaten?maDokDaten.frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});
   const maDokumente=maAnzeige.dokumente;
@@ -21278,12 +21278,12 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Proprieta
           <span className="fns">{r.n} {tt("Einsätze")}</span>
           <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
     </Sec>
-    <Sec n="☑" t="BESTÄTIGTE BÜROTAGE" sub="Deine bestätigten Bürotage — nur deine eigenen, nur das Datum."><div data-testid="ma-buerotage">{(()=>{const tage=eigeneBueroTage({buero:bueroU,maId:(maByName(sd,name)||{}).id});return tage.length?tage.map(t=>(<div key={t} className="drow"><span className="grow b">{dateLabel(new Date(t+"T06:00:00"))}</span></div>)):<Empty>{tt("Noch keine bestätigten Bürotage.")}</Empty>;})()}</div></Sec><Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
+    <Sec n="☑" t="BESTÄTIGTE BÜROTAGE" sub="Deine bestätigten Bürotage — nur deine eigenen, nur das Datum."><div data-testid="ma-buerotage">{(()=>{const tage=eigeneBueroTage({buero:bueroU,maId:((((a)=>a&&a.drole==="mitarbeiter"&&a.maId&&((sd&&sd.mitarbeiter)||[]).find(x=>x&&x.id===a.maId))(verlaufAkteur())||maByName(sd,name))||{}).id})/* M3 konto-fix 1208 (B4) : la maId de la session Mitarbeiter (homonymes) */;return tage.length?tage.map(t=>(<div key={t} className="drow"><span className="grow b">{dateLabel(new Date(t+"T06:00:00"))}</span></div>)):<Empty>{tt("Noch keine bestätigten Bürotage.")}</Empty>;})()}</div></Sec><Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
       <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
       <Spark values={proWoche.map(r=>r.net)} color={C.prim} h={56}/>
       <div className="spark-legend"><span>{proWoche[0]?.tag||""}</span><span>{proWoche[proWoche.length-1]?.tag||""}</span></div></Sec>
     <Sec n="U" t="URLAUB & STUNDENKONTO">
-      {(()=>{const ma=maByName(sd,name);
+      {(()=>{const ma=(((a)=>a&&a.drole==="mitarbeiter"&&a.maId&&((sd&&sd.mitarbeiter)||[]).find(x=>x&&x.id===a.maId))(verlaufAkteur())||maByName(sd,name));/* M3 konto-fix 1208 (B4) */
         // AUDIT 06.08 (JOSAN-P1-040) — ce bloc REFAISAIT tout le calcul des
         // congés, et se trompait sur les quatre paramètres :
         //  · le droit venait de `ma.urlaubTage || sd.urlaubTage || 25`, un

@@ -45,7 +45,12 @@ const auferstehung = async (schalter) => {
 };
 
 let vorher;
-beforeAll(async () => { await W.aufbauen(START()); }, 600000);
+beforeAll(async () => {
+  await W.aufbauen(START());
+  // M3 konto-fix 1208 : 20261208026100 (C5) redéfinit glocke_senden APRÈS n°1064 ; ce banc juge le corps
+  // n°1064 lui-même : il est rejoué ici (même méthode que les tests ci-dessous).
+  await spielen(MIG);
+}, 600000);
 afterAll(async () => { await W.abbauen(); });
 
 describe("n°1064 · glocke_senden ne ressuscite plus une cloche retirée (clé glocke:keine_auferstehung_1064)", () => {
