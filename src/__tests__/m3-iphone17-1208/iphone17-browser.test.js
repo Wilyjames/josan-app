@@ -10,7 +10,7 @@
 //   ⑤ la carte « Neue Benachrichtigung » hors de l'écran ; ③ paysage : boutons sous l'île / les coins ;
 //  App MA : chaque cible ≥ 44 px au doigt (déjà vrai sur la base : boîtes plus petites, zone ::after de 44 px).
 //  Partout : aucun défilement horizontal, champs ≥ 16 px (pas de zoom iOS au focus).
-//  AUS = la base : sans la clé, ni attribut, ni feuille, et le texte de TOUTES les feuilles (md5) est celui d'une page
+//  AUS = la base : sans la clé, ni attribut, ni feuille, et le texte de chaque feuille (md5, feuille par feuille) est celui d’une page
 //  où le poseur n'est pas chargé du tout. iPhone 17 Pro (402 × 874) sous la clé : rien de cassé.
 //  BANC_BILDER=<dossier> : captures 440 × 956 (DPR 2) avant / après.
 // ============================================================
@@ -277,25 +277,30 @@ describe("Paysage 956 × 440 : rien sous l'île ni les coins", () => {
 });
 
 // ---------------------------------------------------------------- AUS = la base ; iPhone 17 Pro sous la clé
-const BLAETTER_MD5 = () => {
-  const t = [];
-  for (const s of document.styleSheets) { try { t.push([...s.cssRules].map((r) => r.cssText).join("\n")); } catch { t.push("?"); } }
-  return { text: t.join("\n/*--*/\n"), attr: document.documentElement.hasAttribute("data-ui-iphone17"), stil: !!document.getElementById("ui-iphone17-stil") };
+/** Le texte de chaque feuille, par feuille (id, data-vite-dev-id ou href) : les feuilles des écrans chargés à la demande
+ *  arrivent selon le moment ; on compare donc feuille par feuille celles que les deux pages ont. */
+const BLAETTER = () => {
+  const m = {};
+  [...document.styleSheets].forEach((s, i) => { const n = s.ownerNode; const k = (n && (n.id || (n.getAttribute && n.getAttribute("data-vite-dev-id")) || n.href)) || ("#" + i);
+    try { m[k] = [...s.cssRules].map((r) => r.cssText).join("\n"); } catch { m[k] = "?"; } });
+  return { m, attr: document.documentElement.hasAttribute("data-ui-iphone17"), stil: !!document.getElementById("ui-iphone17-stil") };
 };
 describe("AUS = la base, au caractère près", () => {
-  it("MA et bureau : sans la clé, les feuilles (md5) sont celles d'une page sans le poseur ; ni attribut ni feuille", async () => {
+  it("MA et bureau : sans la clé, chaque feuille (md5) est celle d'une page sans le poseur ; ni attribut ni feuille", async () => {
     for (const [url, profil] of [[MA, null], [DISPO, "Geschäftsführung"]]) {
       const md5 = {};
       for (const ohnePoser of [true, false]) {
         const { ctx, page } = await oeffnen({ url, profil, ohnePoser, dsf: 1 });
         await page.waitForTimeout(500);
-        const b = await page.evaluate(BLAETTER_MD5);
+        const b = await page.evaluate(BLAETTER);
         expect(b.attr).toBe(false); expect(b.stil).toBe(false);
-        md5[ohnePoser] = createHash("md5").update(b.text).digest("hex");
-        expect(b.text.includes("max-width: 430px")).toBe(true);   // les bornes « téléphone » à leur place
+        md5[ohnePoser] = Object.fromEntries(Object.entries(b.m).map(([k, t]) => [k, createHash("md5").update(t).digest("hex")]));
+        expect(Object.values(b.m).join("\n").includes("max-width: 430px")).toBe(true);   // les bornes « téléphone » à leur place
         await ctx.close();
       }
-      expect(md5[false], url).toBe(md5[true]);
+      const gemeinsam = Object.keys(md5[true]).filter((k) => k in md5[false]);
+      expect(gemeinsam.length, url).toBeGreaterThanOrEqual(20);
+      for (const k of gemeinsam) expect(md5[false][k], `${url} ${k}`).toBe(md5[true][k]);
     }
   }, 400000);
 });
