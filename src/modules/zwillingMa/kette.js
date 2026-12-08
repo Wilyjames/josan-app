@@ -433,6 +433,7 @@ export function bruecheFinden({ ma, quellen = {}, heute }) {
   // ③ Une étape d'Ablauf sans destinataire : le modèle du fil ouvert a une étape sans profil.
   const ab = L("ablaeufe");
   if (ab.lesbar) {
+    const tr = L("traeger");   // le porteur des fonctions (illisible : aucune rupture « fonction » n'est fabriquée)
     const modelle = new Map(liste(ab.daten).filter((a) => a && a.id).map((a) => [a.id, a]));
     const aktiv = aktiveSorten(quellen, ma);
     const gesehen = new Set();
@@ -444,15 +445,22 @@ export function bruecheFinden({ ma, quellen = {}, heute }) {
       if (!m) { out.push(bruch("orange", `ablauf-fehlt:${id}`, "netz", `Für „${sorte}“ ist kein Ablauf hinterlegt (${id}): niemand wird schrittweise geführt.`)); continue; }
       for (const s of liste(m.schritte)) {
         const teile = liste(s.teile);
-        const ohne = !txt(s.profil) && !teile.some((t) => t && txt(t.profil));
-        if (ohne) out.push(bruch("orange", `schritt-ohne-profil:${id}:${s.nr}`, "netz", `Ablauf „${txt(m.name) || id}“, Schritt ${s.nr} („${txt(s.titel)}“) hat kein Empfänger-Profil: die Aufgabe kommt bei niemandem an.`));
+        // Un destinataire : un profil (étape ou partie), ou une FONCTION (funktion_id) — celle-ci arrive à son porteur.
+        const funktionen = [txt(s.funktion_id), ...teile.map((t) => txt(t && t.funktion_id))].filter(Boolean);
+        const ohne = !txt(s.profil) && !teile.some((t) => t && txt(t.profil)) && !funktionen.length;
+        if (ohne) { out.push(bruch("orange", `schritt-ohne-profil:${id}:${s.nr}`, "netz", `Ablauf „${txt(m.name) || id}“, Schritt ${s.nr} („${txt(s.titel)}“) hat kein Empfänger-Profil: die Aufgabe kommt bei niemandem an.`)); continue; }
+        // Une étape par fonction n'est une rupture que si la fonction n'a AUCUN porteur sur la période lue (source lue).
+        if (tr.lesbar && !txt(s.profil) && !teile.some((t) => t && txt(t.profil))) {
+          const mit = new Set(liste(tr.daten && tr.daten.mitTraeger));
+          if (!funktionen.some((f) => mit.has(f))) out.push(bruch("orange", `schritt-funktion-ohne-traeger:${id}:${s.nr}`, "netz", `Ablauf „${txt(m.name) || id}“, Schritt ${s.nr} („${txt(s.titel)}“) geht an eine Funktion, die diese Woche niemand trägt: die Aufgabe kommt bei niemandem an.`));
+        }
       }
     }
   }
   const nz = L("netz");
   if (nz.lesbar) for (const s of liste(nz.daten && nz.daten.schritte)) {
     const sch = s && s.schritt;
-    if (sch && !txt(sch.profil) && !liste(sch.teile).length && !(s.aufgabe && txt(s.aufgabe.kontoId || s.aufgabe.an)))
+    if (sch && !txt(sch.profil) && !liste(sch.teile).length && !(s.aufgabe && txt(s.aufgabe.besitzerId || s.aufgabe.besitzerRolle)) && !txt(sch.funktion_id))
       out.push(bruch("rot", `netz-ohne:${s.aufgabe && s.aufgabe.id}`, "netz", `Offener Ablauf-Schritt „${txt(sch.titel)}“ ohne Empfänger.`));
   }
 
@@ -603,7 +611,7 @@ function abschluss({ bereich, titel, lesbar, grund, faeden, teil = null }) {
 
 /** Les besoins de lecture (pour le rapport et l'écran du bureau) : la source, et ce qu'il faudrait. */
 export const LESEBEDARF = Object.freeze({
-  netz: "Mitarbeiter-Konten lesen keine Ablauf-Aufgaben (tagesbericht_* antwortet 42501): ein Leserecht auf die eigenen Ablauf-Schritte fehlt.",
+  netz: "Mitarbeiter-Konten lesen keine Ablauf-Aufgaben (state:koordination und state:ketten kommen leer zurück, null statt 42501): ein Leserecht auf die eigenen Ablauf-Schritte fehlt.",
   fuhrpark_bussgeld: "Die Mitarbeiter-Sicht von state:fuhrpark enthält nur eigene Pannen und Fahrzeug-Anfragen, keine Bußgelder und keinen vorgeschlagenen Lohnabzug.",
   unterkunft_kaution: "Die Kaution steht am Mietvertrag (state:unterkunft_vertraege), den ein Mitarbeiter nicht liest.",
   konten: "Die Kontenliste (admin-accounts list) lesen nur Administrator und Zugangs-Leser.",

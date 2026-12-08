@@ -1,6 +1,7 @@
 // ============================================================
-//  M3 · 08.12.2026 — LA VUE DU JUMEAU ÉTENDU (zwilling:ma_erweitert_1208), chargée À LA DEMANDE (un seul chunk) par
-//  ses deux portes :
+//  M3 · 08.12.2026 — LA VUE DU JUMEAU ÉTENDU (zwilling:ma_erweitert_1208), importée STATIQUEMENT (bundle de démarrage,
+//  +14 Ko gzip : un chunk de plus dépasserait MAX_ASSETS 140) par ses deux portes ; son import("../../supabase.js")
+//  vise un chunk existant :
 //   · MeinStand        — le Mitarbeiter lui-même (menu de l'avatar, MaKopfTor) : lecture seule, ses fils seulement ;
 //   · ZwillingMaFiche  — Leitung / Dispo / Verwaltung (liste du personnel, tiroir 🔗) : les fils ET les ruptures.
 //  Rien n'écrit : chaque « geste » est un LIEN vers l'écran qui le permet (l'adresse ; la coque juge le droit).

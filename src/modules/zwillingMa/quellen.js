@@ -11,7 +11,7 @@
 import { useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { sGet, kontoAktuell } from "../../lib/storage.js";
-import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
+import { dayDate, isoDay, heuteIso, berlinTagPlus } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { clean } from "../../lib/format.js";
 import { useBestaetigung } from "../bestaetigung/hooks.js";
@@ -45,6 +45,36 @@ export function ausQuery(q, map = (x) => x) {
   } catch (e) { return { ok: false, grund: fehlerText(e) }; }
 }
 const nein = (grund) => ({ ok: false, grund });
+
+/** Les deux clés que lit ablaufGesten.meine. Pour un compte MA, le serveur rend NULL (pas 42501 : vérifié en
+ *  staging) — et sGet en ferait une liste vide, donc « Nichts offen ». Une clé absente côté MA = non lisible. */
+export const NETZ_QUELLEN = Object.freeze(["state:koordination", "state:ketten"]);
+export const NETZ_NICHT_LESBAR = "Ablauf-Aufgaben sind für Mitarbeiter-Konten nicht lesbar (state:koordination / state:ketten)";
+const NICHT_DA = Symbol("nicht-da");
+/** La lecture « Abläufe » : côté MA, on vérifie d'abord que les deux clés se lisent (une valeur nulle = refus
+ *  silencieux du serveur) ; sinon { fehler } → « nicht lesbar », jamais une liste vide. Au bureau (Leitung),
+ *  une clé absente est vraiment vide : on lit comme avant. */
+export async function netzLesen({ kontoId, heute, buero = false, lesen = sGet, meine = null } = {}) {
+  if (!buero) {
+    for (const k of NETZ_QUELLEN) {
+      let v;
+      try { v = await lesen(k, NICHT_DA); } catch { v = NICHT_DA; }
+      if (v === NICHT_DA || v == null) return { fehler: NETZ_NICHT_LESBAR };
+    }
+  }
+  const m = meine || (async (a) => (await import("../tagesbericht/ablaufRepository.js")).ablaufGesten.meine(a));
+  return m({ kontoId, heute });
+}
+
+/** Les fonctions qui ont un porteur (haupt ou remplaçant, sans konflikt) au moins un jour de la période lue. */
+export function traegerAusPlan(p) {
+  const tage = p && Array.isArray(p.tage) ? p.tage : [];
+  const mit = new Set();
+  for (const t of tage) if (t && clean(t.funktion_id) && clean(t.traeger) && t.art !== "ungedeckt" && t.konflikt !== true) mit.add(clean(t.funktion_id));
+  const bekannt = new Set([...(p && Array.isArray(p.funktionen) ? p.funktionen : []).map((f) => clean(f && f.id)).filter(Boolean),
+    ...tage.map((t) => clean(t && t.funktion_id)).filter(Boolean)]);
+  return { mitTraeger: [...mit], bekannt: [...bekannt] };
+}
 
 /** La semaine qui contient `heute` (ou null). */
 export function wocheVon(weeks, heute) {
@@ -88,12 +118,18 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     ? ((Array.isArray(konten) ? konten : []).find((k) => k && clean(k.mitarbeiter_id) === maId) || null)
     : null;
   const netzKonto = buero ? (kontoMa && kontoMa.id) || "" : (() => { try { return kontoAktuell() || ""; } catch { return ""; } })();
-  const netzQ = useQuery({ queryKey: ["zwilling-ma", "netz", netzKonto], queryFn: async () => (await import("../tagesbericht/ablaufRepository.js")).ablaufGesten.meine({ kontoId: netzKonto, heute }), enabled: !!netzKonto });
+  const netzQ = useQuery({ queryKey: ["zwilling-ma", "netz", netzKonto, buero ? "buero" : "ma"], queryFn: () => netzLesen({ kontoId: netzKonto, heute, buero }), enabled: !!netzKonto });
   // sakra-mappe vit dans SON chunk (App.jsx le charge à la demande) : on le prend là, sans chunk neuf.
   const mappeQ = useQuery({ queryKey: ["zwilling-ma", "sakra-mappe-modul"], queryFn: () => import("../../lib/sakra-mappe.js"), enabled: !buero, staleTime: Infinity });
   const abQ = useQuery({ queryKey: ["zwilling-ma", "ablaeufe"], queryFn: async () => {
     const { ablaufRepository } = await import("../tagesbericht/ablaufRepository.js");
     return ablaufRepository.lesen();
+  }, enabled: buero });
+  // Le porteur des fonctions (Vertretungsplan de la Leitung, porte existante) : une étape d'Ablauf adressée à une
+  // FONCTION (funktion_id) arrive à son porteur — ce n'est pas une rupture. Sept jours à partir d'aujourd'hui.
+  const trQ = useQuery({ queryKey: ["zwilling-ma", "traeger", heute], queryFn: async () => {
+    const { vertretungRepository } = await import("../tagesbericht/repository.js");
+    return vertretungRepository.planLesen({ von: heute, bis: berlinTagPlus(heute, 6) });
   }, enabled: buero });
   const monateQ = useQuery({ queryKey: ["zwilling-ma", "monate", heute.slice(0, 7)], queryFn: async () => {
     const { abschlussRepository } = await import("../abschluss/repository.js");
@@ -216,12 +252,13 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
       q.stammdaten = daten && daten.stammdaten && Array.isArray(daten.stammdaten.mitarbeiter) ? { ok: true, daten: daten.stammdaten.mitarbeiter } : nein("Stammdaten nicht geladen");
       q.ablaeufe = ausQuery(abQ, (l) => (Array.isArray(l) ? l : (l && Array.isArray(l.ablaeufe) ? l.ablaeufe : [])));
       q.monate = ausQuery(monateQ);
+      q.traeger = ausQuery(trQ, traegerAusPlan);
     }
     return q;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [weeks, woche, best, lnQ.status, lnQ.data, altQ.status, altQ.data, istQ.status, istQ.data, sonstQ.status, sonstQ.data, lnaQ.status, lnaQ.data,
     kfQ.status, kfQ.data, fzQ.status, fzQ.data, matQ.status, matQ.data, ukQ.status, ukQ.data, ukvQ.status, ukvQ.data, glQ.status, glQ.data,
-    netzQ.status, netzQ.data, mappeQ.data, mappeQ.isError, abQ.status, abQ.data, monateQ.status, monateQ.data, konten, maId, name, heute, buero, netzKonto]);
+    netzQ.status, netzQ.data, mappeQ.data, mappeQ.isError, abQ.status, abQ.data, trQ.status, trQ.data, monateQ.status, monateQ.data, konten, maId, name, heute, buero, netzKonto]);
 }
 
 /** Le nom de la fiche par l'id (jamais par le nom : homonymes). */

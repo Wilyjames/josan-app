@@ -221,13 +221,37 @@ describe("Ruptures de chaîne (bureau)", () => {
   });
   it("étape sans destinataire dans l'Ablauf du fil ouvert ; Ablauf absent", () => {
     const antraege = ok({ alt: [{ id: "u", typ: "urlaub", status: "beantragt", von: "2026-12-20" }, { id: "k", typ: "krank", status: "beantragt", von: "2026-12-07" }], sonstige: [] });
-    const ablaeufe = ok([{ id: "urlaub_antrag", name: "Urlaubsantrag", schritte: [{ nr: 1, titel: "Erfassen", funktion_id: "verwaltung" }, { nr: 2, titel: "Prüfen", profil: "verwaltung" }, { nr: 3, titel: "Teile", teile: [{ profil: "lohn" }] }] }]);
+    const ablaeufe = ok([{ id: "urlaub_antrag", name: "Urlaubsantrag", schritte: [{ nr: 1, titel: "Erfassen", funktion_id: "verwaltung" }, { nr: 2, titel: "Prüfen", profil: "verwaltung" }, { nr: 3, titel: "Teile", teile: [{ profil: "lohn" }] }, { nr: 4, titel: "Ablegen" }] }]);
     const l = brueche({ antraege, ablaeufe });
-    expect(ids(l)).toEqual(["orange:schritt-ohne-profil:urlaub_antrag:1", "orange:ablauf-fehlt:abwesenheit_ersatz"]);
+    // n°1 passe par une FONCTION : pas « kein Empfänger-Profil » (faux positif vu en prod : abwesenheit_ersatz n°1, tank_beleg_fehlt n°3)
+    expect(ids(l)).toEqual(["orange:schritt-ohne-profil:urlaub_antrag:4", "orange:ablauf-fehlt:abwesenheit_ersatz"]);
     expect(aktiveSorten({ antraege }, MA)).toEqual(["urlaub", "krank"]);
   });
-  it("étape ouverte sans aucun destinataire : rouge", () => {
+  it("étape par fonction : porteur lu → aucune rupture ; aucun porteur de la semaine → orange ; porteur illisible → rien d'inventé", () => {
+    const antraege = ok({ alt: [{ id: "u", typ: "urlaub", status: "beantragt", von: "2026-12-20" }], sonstige: [] });
+    const ablaeufe = ok([{ id: "urlaub_antrag", name: "Urlaubsantrag", schritte: [{ nr: 1, titel: "Erfassen", funktion_id: "verwaltung" }, { nr: 2, titel: "Teil", teile: [{ funktion_id: "lohnbuero" }] }] }]);
+    const mit = brueche({ antraege, ablaeufe, traeger: ok({ mitTraeger: ["verwaltung", "lohnbuero"] }) }).filter((b) => b.id.startsWith("schritt"));
+    expect(mit).toEqual([]);
+    const ohne = brueche({ antraege, ablaeufe, traeger: ok({ mitTraeger: ["verwaltung"] }) }).filter((b) => b.id.startsWith("schritt"));
+    expect(ids(ohne)).toEqual(["orange:schritt-funktion-ohne-traeger:urlaub_antrag:2"]);
+    expect(brueche({ antraege, ablaeufe, traeger: fehl("42501") }).filter((b) => b.id.startsWith("schritt"))).toEqual([]);
+  });
+  it("traegerAusPlan : haupt/vertretung portent, ungedeckt et konflikt non", async () => {
+    const { traegerAusPlan } = await import("../quellen.js");
+    const r = traegerAusPlan({ funktionen: [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }], tage: [
+      { datum: "2026-12-08", funktion_id: "a", art: "haupt", traeger: "p1" },
+      { datum: "2026-12-08", funktion_id: "b", art: "ungedeckt", traeger: null },
+      { datum: "2026-12-08", funktion_id: "c", art: "haupt", traeger: "p2", konflikt: true },
+      { datum: "2026-12-09", funktion_id: "d", art: "vertretung", traeger: "p3", rang: 1 }] });
+    expect(r.mitTraeger.sort()).toEqual(["a", "d"]);
+    expect(r.bekannt.sort()).toEqual(["a", "b", "c", "d"]);
+  });
+  it("étape ouverte sans aucun destinataire : rouge ; besitzerId (le vrai champ) ou une fonction suffisent", () => {
     expect(ids(brueche({ netz: ok({ schritte: [{ aufgabe: { id: "x" }, schritt: { titel: "Prüfen" } }] }) }))).toEqual(["rot:netz-ohne:x"]);
+    expect(ids(brueche({ netz: ok({ schritte: [{ aufgabe: { id: "x", kontoId: "k1", an: "k1" }, schritt: { titel: "Prüfen" } }] }) }))).toEqual(["rot:netz-ohne:x"]);   // champs inexistants
+    expect(brueche({ netz: ok({ schritte: [{ aufgabe: { id: "x", besitzerId: "k1" }, schritt: { titel: "Prüfen" } }] }) })).toEqual([]);
+    expect(brueche({ netz: ok({ schritte: [{ aufgabe: { id: "x", besitzerRolle: "verwaltung" }, schritt: { titel: "Prüfen" } }] }) })).toEqual([]);
+    expect(brueche({ netz: ok({ schritte: [{ aufgabe: { id: "x" }, schritt: { titel: "Prüfen", funktion_id: "verwaltung" } }] }) })).toEqual([]);
   });
   it("demande bloquée sur un mois clos : rouge (Antrag et Nachmeldung non marquée)", () => {
     const l = brueche({ monate: ok({ geschlossen: ["2026-11"] }),

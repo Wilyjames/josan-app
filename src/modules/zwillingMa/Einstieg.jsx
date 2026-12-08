@@ -1,6 +1,6 @@
 // ============================================================
 //  M3 · 08.12.2026 — LES DEUX PORTES DU JUMEAU ÉTENDU (zwilling:ma_erweitert_1208), statiques et minuscules.
-//  La vue (ZwillingMaAnsicht.jsx) n'est MONTÉE qu'au clic ; clé AUS : les deux portes rendent null (rien monté, rien lu).
+//  La vue (ZwillingMaAnsicht.jsx) est importée statiquement (+14 Ko gzip au démarrage) mais n'est MONTÉE qu'au clic ; clé AUS : les deux portes rendent null (rien monté, rien lu).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../i18n.js";
@@ -8,7 +8,7 @@ import { maErweitertAn } from "./schalter.js";
 
 // Import STATIQUE (aucun chunk neuf : la borne MAX_ASSETS 140 du service worker est atteinte — un chunk de plus = 141,
 // build refusé). Les modules lourds déjà découpés (sakra-mappe, ablaufRepository, abschluss) restent chargés à la demande
-// par quellen.js, dans LEURS chunks existants.
+// par quellen.js, dans LEURS chunks existants (avec tagesbericht/repository.js pour le porteur des fonctions).
 import { MeinStand as Ansicht, ZwillingMaFiche as Fiche } from "./ZwillingMaAnsicht.jsx";
 
 /** Une ligne du menu de l'avatar (mx-row, comme « Deine Lage »). Jamais en vue empruntée. */
