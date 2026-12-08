@@ -58,6 +58,7 @@ import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
 import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
+import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
 import { stammVorladen } from "./stammVorladen.js";
 import { standardRollen } from "../../lib/rechteKatalog.js";
 import { supabase } from "../../supabase.js";
@@ -190,7 +191,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       okLabel:tt("Regel ändern")}))return;
     try{
       const res=await dokumentRegelSetzen(r,{drole,stammdaten:sd,
-        schreiben:async(sdNeu)=>{setStammdaten(sdNeu);return true;}});
+        schreiben:async(sdNeu)=>{if(stammSchalterAn(FIX_GROS1))return (await geprueftSchreiben(setStammdaten(sdNeu),(f)=>dokumentRegel(f)===r))!=="verloren";/* gros-1 n°9 : AN = la Sperrregel relue avant « neu gesperrt » */setStammdaten(sdNeu);return true;}});
       if(res.neuGesperrt.length)
         toast(`${res.neuGesperrt.length} ${tt("Mitarbeiter neu gesperrt")}`,"warn");
     }catch(e){toast(tt(e&&e.message)||tt("Nicht möglich"),"err");}
@@ -327,7 +328,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     const alt=aktuell[f];const wert=f==="tel"?normTel(v):v;
     if((alt??"")===(wert??""))return;
     try{await mitarbeiterSchreiben(fr=>({...fr,mitarbeiter:(fr.mitarbeiter||[]).map(x=>
-      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),"err");return;}
+      x&&x.id===id?{...x,[f]:wert}:x)}));}catch(e){toast(tt(schreibFehlerText(e)),"err");return false;}
     // U4.3 · UNE ADRESSE QUI CHANGE PERIME SES DISTANCES.
     // Tant que la matrice etait vide, ca ne se voyait pas. Maintenant qu'elle
     // se remplit, une adresse modifiee laisserait derriere elle des trajets
@@ -357,7 +358,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     {const a0=alt==null||alt===""?"—":String(alt);const b0=wert==null||wert===""?"—":String(wert);
       if(a0!==b0)logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_geaendert",
         ref:id||"",vorher:a0,nachher:b0,
-        details:{feld:f,name:aktuell.name||""}}).catch(()=>{});}};
+        details:{feld:f,name:aktuell.name||""}}).catch(()=>{});}return true;};
   // 17.09.2026 — UN VERROU ANTI DOUBLE-CLIC A ETE POSE ICI, PUIS RETIRE.
   // Le constat etait juste sur le fond (deux clics rapides creent deux fiches
   // vides, tracees deux fois, indiscernables a l'ecran), mais il venait d'une
@@ -527,7 +528,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")
         .then(()=>sGet("state:qualis",null))
         .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})
-        .catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};
+        .catch((e)=>{console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message);if(stammSchalterAn(FIX_GROS1))toast(tt(kaskadeFehlerText(e)),"err");});}};   // gros-1 n°2 : AN = l échec de la cascade se DIT
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);
@@ -803,7 +804,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),instagram:v}})}/></label>
         <label className="lbl">TikTok<StammTextFeld className="inp" wert={sd.social?.tiktok||""} placeholder="https://tiktok.com/@…"
           onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:v}})}/></label></fieldset></Sec>
-    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sprung="regeln" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">
+    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sprung="regeln" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">{/* gros-1 n°30 (08.12) : ce fieldset est TOUJOURS désactivé — les gestionnaires d écriture ci-dessous ne partent jamais (code mort, gardé tel quel) ; seul Lohn › Konditionen écrit la Pausenregel */}
       {/* 03.09 (16 h) : les deux `pauseSpur(…)` portaient « pausenregel
           geaendert » ; la clé souligné existait déjà (module Konditionen).
           Le balayage lit désormais `spur`/`pauseSpur`. */}
@@ -858,7 +859,14 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
               <td data-lbl={tt("Bezeichnung")}><input className="inp cell" value={f.name||""} placeholder={tt("Bezeichnung")}
                 onChange={e=>schreib({...f,name:e.target.value})}/></td>
               <td data-lbl={tt("Herkunft")}><span className="fns">{kollision?tt("Code ist schon vergeben"):gueltig?tt("aktiv"):tt("unvollständig — wirkt noch nicht")}</span></td>
-              <td data-lbl={tt("Entfernen")}><button className="edp-del" title={tt("Funktion entfernen")} onClick={()=>{
+              <td data-lbl={tt("Entfernen")}><button className="edp-del" title={tt("Funktion entfernen")} onClick={async()=>{
+                if(stammSchalterAn(FIX_GROS1)){const n=schichtenMitFunktion(data&&data.weeks,f.code,funktionsCode);/* gros-1 n°12 : AN = une question qui nomme le code et ses Schichten, le catalogue et le journal APRÈS l écriture relue */
+                  if(!(await frage({titel:tt("Funktion entfernen?"),text:`${f.code||""} ${f.kuerzel||""}`.trim()||tt("Funktion"),gefahr:true,okLabel:tt("Entfernen"),
+                    details:`${n} ${tt("Schicht(en) im Plan tragen diese Funktion.")} ${tt("Ohne Code wird sie aus importierten Plänen entfernt.")}`})))return;
+                  const nr=arr.filter((_,j)=>j!==i);const codes=(l)=>JSON.stringify((l||[]).map(x=>String((x&&x.code)||"")));
+                  const st=await geprueftSchreiben(setStammdaten({...sd,funktionen:nr}),(fr)=>codes(fr.funktionen)===codes(nr),{toast,was:tt("Funktion entfernen")});
+                  if(st==="verloren")return;setEigeneFunktionen(nr);
+                  logEreignis({domaene:"stammdaten",aktion:"funktion_entfernt",ref:String(f.code||""),vorher:`${f.code||""} ${f.kuerzel||""}`,nachher:"—"}).catch(()=>{});return;}
                 const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,funktionen:nr});setEigeneFunktionen(nr);
                 logEreignis({domaene:"stammdaten",aktion:"funktion_entfernt",ref:String(f.code||""),
                   vorher:`${f.code||""} ${f.kuerzel||""}`,nachher:"—"}).catch(()=>{});}}>{tt("×")}</button></td></tr>);})}
@@ -1067,9 +1075,14 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     {darfRegelnAendern&&<Sec n="📅" t="Vorschau — Horizont"
       sub="Wie weit nach vorn sucht die Vorschau nach Nachweisen, die vor einer geplanten Schicht ablaufen?">
       <label className="lbl">{tt(VORSCHAU_HORIZONT_LABEL)}
-        <input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
+        {stammSchalterAn(FIX_GROS1)?<GeduldigesFeld className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX} ankerName="stamm-vorschau-horizont" value={vorschauHorizont(sd)}
+          pruefen={(v)=>zahlUrteil(v,{min:VORSCHAU_HORIZONT_MIN,max:VORSCHAU_HORIZONT_MAX,ganz:true})}
+          onCommit={(v)=>{const w=zahlWert(v);const n=w===""?VORSCHAU_HORIZONT_STANDARD:Math.trunc(w);const vorher=vorschauHorizont(sd);if(n===vorher)return;/* gros-1 n°31 : AN = une écriture à la sortie, relue, puis le Verlauf */
+            geprueftSchreiben(setStammdaten({...sd,vorschauHorizontTage:n}),(f)=>vorschauHorizont(f)===n,{toast,was:tt(VORSCHAU_HORIZONT_LABEL),
+              ok:()=>logEreignis({domaene:"stammdaten",aktion:"regeln_geaendert",ref:"vorschauHorizontTage",vorher:String(vorher),nachher:String(n),details:{feld:"vorschauHorizontTage"}}).catch(()=>{})});}}/>
+        :<input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
           value={vorschauHorizont(sd)}
-          onChange={(e)=>{const s=String(e.target.value).trim();if(s===""){setStammdaten({...sd,vorschauHorizontTage:VORSCHAU_HORIZONT_STANDARD});return;}const n=Math.trunc(+s);if(!Number.isFinite(n)||n<VORSCHAU_HORIZONT_MIN||n>VORSCHAU_HORIZONT_MAX)return;setStammdaten({...sd,vorschauHorizontTage:n});}}/>
+          onChange={(e)=>{const s=String(e.target.value).trim();if(s===""){setStammdaten({...sd,vorschauHorizontTage:VORSCHAU_HORIZONT_STANDARD});return;}const n=Math.trunc(+s);if(!Number.isFinite(n)||n<VORSCHAU_HORIZONT_MIN||n>VORSCHAU_HORIZONT_MAX)return;setStammdaten({...sd,vorschauHorizontTage:n});}}/>}
       </label></Sec>}
     {/* 03.09.2026 — LA PORTE DE LA CLAUSE DU WORTLAUT (§14.2 ; voir
         `rechteSetzen` en tête de ce composant). Treize domaines, la même
@@ -1157,7 +1170,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
-            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Proprietaire) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
+            pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{if(stammSchalterAn(FIX_GROS1)){upd(m.id,"urlaubTage",zahlWert(v)).then((ok)=>{if(ok===false)return;urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>{console.warn("[urlaub] Konto",e);toast(`${tt("Urlaubskonto nicht aktualisiert")}: ${(e&&e.message)||e}`,"err");});});return;}/* gros-1 n°13 : AN = la fiche d abord, le compte ensuite */upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Proprietaire) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);if(stand.st==="ausgetreten")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);   /* M3 konto-fix 1208 (G3) */
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
