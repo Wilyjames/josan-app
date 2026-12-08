@@ -55,7 +55,7 @@ export const UK_FREIGABE_RETRAIT = Object.freeze({
 // neuf, et on aurait bati une cloche qu'on apprend a ne plus lire.
 export const ukSucheId = (ref) => `${UK_SUCHE_PRAEFIX}${clean(ref)}`;
 export const ukFreigabeId = (ref) => `${UK_FREIGABE_PRAEFIX}${clean(ref)}`;
-import { planKreisAn } from "./planKreisSchalter.js";   // 08.12 · D5 (unterkunft:plan_kreis_1208)
+import { planKreisAn } from "./planKreisSchalter.js"; import { heuteIso } from "../../lib/dates.js";   // 08.12 · D5 (unterkunft:plan_kreis_1208)
 
 const iVon = (s) => UNTERKUNFT_SCHRITTE.indexOf(clean(s));
 const I_GEBUCHT = UNTERKUNFT_SCHRITTE.indexOf("gebucht");
@@ -233,13 +233,13 @@ function maIdDesDossiers(e, mitarbeiter) {
 
 /** @returns {{ lot, sollIds, ohneKonto }} — `ohneKonto` : les `ref` des
  *  dossiers dont la personne n'a pu etre nommee par un identifiant. */
-export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x, kreis = planKreisAn() } = {}) {
+export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x, kreis = planKreisAn(), heute = heuteIso() } = {}) {
   const lot = [], sollIds = [], ohneKonto = [];
   for (const e of entscheidungen || []) {
     const h = freigabeHinweis(e, { tt });
     if (!h) continue;
     const maId = maIdDesDossiers(e, mitarbeiter);
-    if (!maId) { ohneKonto.push(h.ref); if (kreis === true) { const o = ohneKontoHinweis(e, h, { tt }); if (!sollIds.includes(o.id)) { lot.push(o); sollIds.push(o.id); } } continue; }   // 08.12 · D5 (clé unterkunft:plan_kreis_1208, AUS) : le silence devient un avis à qui place — fin du fichier
+    if (!maId) { ohneKonto.push(h.ref); if (kreis === true && ohneKontoNochAktuell(e, heute)) { const o = ohneKontoHinweis(e, h, { tt }); if (!sollIds.includes(o.id)) { lot.push(o); sollIds.push(o.id); } } continue; }   // 08.12 · D5 (clé unterkunft:plan_kreis_1208, AUS) : le silence devient un avis à qui place — fin du fichier
     if (sollIds.includes(h.id)) continue;
     lot.push({ ...h, an: "ma:" + maId });
     sollIds.push(h.id);
@@ -340,4 +340,13 @@ function ohneKontoHinweis(e, h, { tt = (x) => x } = {}) {
       + tt("die Person erhält keine Nachricht, bis sie in den Stammdaten eindeutig zugeordnet ist"),
     ziel: { view: "unterkunft" },
   };
+}
+
+/** Revue (2) : seul un dossier encore vivant dans le temps — son dernier jour
+ *  (`bis`, sinon `von`) est aujourd'hui ou après (Berlin) — sonne chez qui
+ *  place ; un dossier historique ne donne pas une cloche permanente. */
+export function ohneKontoNochAktuell(e, heute) {
+  const ende = clean(e && e.bis).slice(0, 10) || clean(e && e.von).slice(0, 10);
+  const h = clean(heute).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(ende) && !!h && ende >= h;
 }

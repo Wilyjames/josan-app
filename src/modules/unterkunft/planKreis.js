@@ -59,8 +59,9 @@ export function planEintraegeKreis(weeks = [], mitarbeiter = [], ab = "") {
           const name = pd && (pd.abgerechnet || pd.gemeldet);
           if (!name) continue;
           const m = (je[titel] = je[titel] || new Map());
-          const e = m.get(name) || { name, start: startVon(name), tage: [] };
+          const e = m.get(name) || { name, start: startVon(name), tage: [], maId: "" };
           if (iso && !e.tage.includes(iso)) e.tage.push(iso);
+          if (!e.maId) e.maId = clean(pd.abgerechnet ? pd.abMaId : pd.maId);   // revue (7) : l'identifiant de la cellule (effektiveZelle), le premier non vide
           m.set(name, e);
         }
       }
@@ -69,10 +70,14 @@ export function planEintraegeKreis(weeks = [], mitarbeiter = [], ab = "") {
   return { eintraege, kastenAdr };
 }
 
-/** L'homme dort-il quelque part CHACUN de ses jours ? Sans jour, non. */
-export function belegtAnAllenTagen(unterkuenfte, name, tage) {
+/** L'homme dort-il quelque part CHACUN de ses jours ? Sans jour, non. Une
+ *  Belegung le trouve par son nom (la règle de `maUnterkunftAm`) ou, s'il en
+ *  porte un, par l'identifiant de la cellule du plan (revue (7) : une Belegung
+ *  qui ne porte que `maId` ne répondait jamais au nom). */
+export function belegtAnAllenTagen(unterkuenfte, name, tage, maId = "") {
   const t = Array.isArray(tage) ? tage.filter(Boolean) : [];
-  return t.length > 0 && t.every((x) => !!maUnterkunftAm(unterkuenfte, name, x));
+  const id = clean(maId);
+  return t.length > 0 && t.every((x) => !!maUnterkunftAm(unterkuenfte, name, x) || (!!id && !!maUnterkunftAm(unterkuenfte, id, x)));
 }
 
 /** `bedarfGlocken` sous la clé (D2 + D3) : mêmes ids, mêmes lecteurs, même
@@ -86,7 +91,7 @@ export function bedarfGlockenKreis({ weeks = [], mitarbeiter = [], buch = {}, zu
       eintraege: eintraege[baustelle] || [],
       baustellenAdr: einsatzAdresse(kastenAdr[baustelle] || "", buch || {}, baustelle) || "",
       zuordnungen, unterkuenfte, regeln });
-    const belegt = b.mitBedarf.filter((p) => belegtAnAllenTagen(unterkuenfte, p.name, p.tage)).length;
+    const belegt = b.mitBedarf.filter((p) => belegtAnAllenTagen(unterkuenfte, p.name, p.tage, p.maId)).length;
     const vorgesehen = Math.max(b.gedeckt, belegt);
     const fehlt = Math.max(0, b.mitBedarf.length - vorgesehen);
     if (!(fehlt > 0)) continue;
@@ -122,7 +127,7 @@ export function bedarfFolgeDossiers({ weeks = [], marken = [], dossiers = [], un
       const rest = bedarfRest(bekannt, ref, bs, a, { mitZurueckgenommen: true });
       if (!rest) continue;
       const tage = a.tage.filter((t) => rest.von <= t && t <= rest.bis);
-      if (!tage.length || belegtAnAllenTagen(unterkuenfte, name, tage)) continue;
+      if (!tage.length || belegtAnAllenTagen(unterkuenfte, name, tage, ref.maId)) continue;
       const d = bedarfDossierVomPlan({ maId: ref.maId, name, baustelle: bs, tag: rest.von,
         tage, nachtSchicht: a.nachtSchicht, akteur });
       if (!d) continue;

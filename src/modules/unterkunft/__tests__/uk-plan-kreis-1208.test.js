@@ -95,6 +95,17 @@ describe("D1 · le dossier ne couvrait qu'une semaine", () => {
   });
 });
 
+describe("revue (7) · une Belegung qui ne porte que maId", () => {
+  it("trouve l'homme par l'identifiant de la cellule (abgerechnet → abMaId, sinon maId) ; un autre identifiant non", () => {
+    const LEUTE = [{ id: "m2", name: "Bert Fern", start: "Musterplatz 1, 10178 Berlin" }];
+    const weeks = [{ monday: W1, blocks: [kasten({ titel: "BS-Belegt", name: "Bert Fern", maId: "m2" })] }];
+    const lauf = (uk) => bedarfGlockenKreis({ weeks, mitarbeiter: LEUTE, buch: { "BS-Belegt": "Ring 9, 50667 Köln" }, unterkuenfte: uk, regeln: { bedarfAbStufe: "fern" }, heute: "2026-11-01" }).lot.length;
+    expect(planEintraegeKreis(weeks, LEUTE, "2026-11-01").eintraege["BS-Belegt"][0].maId).toBe("m2");
+    expect(lauf([{ id: "u1", belegungen: [{ maId: "m2", von: W1, bis: "2026-11-30" }] }])).toBe(0);
+    expect(lauf([{ id: "u1", belegungen: [{ maId: "m9", von: W1, bis: "2026-11-30" }] }])).toBe(2);
+  });
+});
+
 describe("D2 + D3 · la cloche « Unterkunft-Bedarf offen » lit la Belegung et le Kasten", () => {
   const HEUTE = "2026-11-01";
   const LEUTE = [{ id: "m1", name: "Anna Fern", start: "Musterplatz 1, 10178 Berlin" }, { id: "m2", name: "Bert Fern", start: "Musterplatz 1, 10178 Berlin" }];
@@ -153,7 +164,7 @@ describe("D5 · « Unterkunft freigegeben » sans identifiant", () => {
 
   it("sous la clé (vert) : qui place est prévenu, sous le préfixe de la famille ; le MA ne reçoit qu'avec un identifiant", () => {
     AN();
-    const r = freigabeGlocken({ entscheidungen: [E(), E({ id: "d2", mitarbeiterId: "m10", mitarbeiterName: "Tobi Test" })], mitarbeiter: LEUTE });
+    const r = freigabeGlocken({ entscheidungen: [E(), E({ id: "d2", mitarbeiterId: "m10", mitarbeiterName: "Tobi Test" })], mitarbeiter: LEUTE, heute: "2026-11-01" });
     expect(r.lot.map((n) => [n.an, n.id, n.typ])).toEqual([
       ["dispo:unterkunft", "uk-freigabe:ohne-id:d1", "unterkunft_freigegeben"],
       ["ma:m10", "uk-freigabe:d2", "unterkunft_freigegeben"],
@@ -163,6 +174,16 @@ describe("D5 · « Unterkunft freigegeben » sans identifiant", () => {
     expect(r.sollIds).toEqual(["uk-freigabe:ohne-id:d1", "uk-freigabe:d2"]);
     expect(r.ohneKonto).toEqual(["d1"]);
     expect(r.lot.some((n) => /^ma:[^m]/.test(n.an) || n.an === "ma:Ohne Konto")).toBe(false);
+  });
+
+  it("revue (2) : un dossier historique (bis, sinon von, avant aujourd'hui) ne sonne pas — rouge sans la borne, vert avec", () => {
+    AN();
+    const alt = E({ id: "d3", von: "2026-01-05", bis: "2026-01-09" });
+    const offen = E({ id: "d4", von: "2099-01-05", bis: "" });
+    const r = freigabeGlocken({ entscheidungen: [alt, E(), offen], mitarbeiter: LEUTE, heute: "2026-11-04" });
+    expect(r.lot.map((n) => n.id)).toEqual(["uk-freigabe:ohne-id:d1", "uk-freigabe:ohne-id:d4"]);
+    expect(r.ohneKonto).toEqual(["d3", "d1", "d4"]);
+    expect(freigabeGlocken({ entscheidungen: [E()], mitarbeiter: LEUTE, heute: "2026-11-07" }).lot).toEqual([]);   // bis = 06.11 : passé
   });
 
   it("AUS à l'octet : sans clé, la sortie est celle de kreis:false", () => {
