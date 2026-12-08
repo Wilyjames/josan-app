@@ -92,3 +92,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - clés AN (staging+prod, cmp IDENTIQUE) : pflichten:audit_fix_modA_1208, netz:audit_fix_1208, doku:fix_gros2_1208, fuhrpark:audit_fix_1208, app:fix_tranche1/3/4_1208, projekte:fix_gros3_1208, glocke:noetig_1208 (cloche GF/TL/admin : badge max 1251→2, 165→2, 106→3 au comptage à blanc).
 - EN ATTENTE : edges admin-accounts + ln-mail (déploiement refusé par le garde-fou de permission → propriétaire) ; donc verwaltung:konto_fix_1208 et ln:audit_fix_1208 restent AUS.
 - train-1208d assemblé (f9dc165daf) : bancs en cours.
+
+## 08.12 10:06Z — edges admin-accounts + ln-mail déployées (accord explicite de la propriétaire), staging puis prod ; clés verwaltung:konto_fix_1208 et ln:audit_fix_1208 AN ; cmp paie IDENTIQUE ; smoke 0 erreur. Train-1208c : 11/11 clés AN.
