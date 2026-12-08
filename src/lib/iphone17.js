@@ -11,8 +11,8 @@
 //   ② La barre du haut du bureau (.mainbar) ignorait env(safe-area-inset-top) : app installée (écran d'accueil,
 //      barre d'état translucide), le menu, la cloche et la recherche passaient sous la Dynamic Island.
 //   ③ Paysage : env(safe-area-inset-left/right) ignorés (app MA et bureau) — boutons sous l'île et les coins arrondis.
-//   ④ App MA : cibles tactiles < 44 px (Team : Chats / Für dich 40, « Ich bin da » / « Chat » 37, « Einschalten » 32,
-//      « Später » 28 ; chat : Emoji / Anhängen / Kamera 40 de large, « Reagieren » 28 ; feuille : « Schließen » 34).
+//   (App MA : les boutons dessinés sous 44 px — Team, chat, « Schließen » — ont déjà leur zone de toucher 44 × 44
+//    (::after) : mesurés au doigt, aucun défaut ; rien n'est changé là.)
 //   ⑤ Téléphone (≤ 620 px, donc aussi l'iPhone 17 Pro) : la carte « Neue Benachrichtigung » du bureau sortait par le haut
 //      de l'écran (bloc conteneur = .mainbar) — invisible.
 //  AUS (absente, « aus », toute autre valeur, carte illisible) : rien n'est posé — ni attribut, ni feuille, ni copie.
@@ -32,8 +32,6 @@ export function iphone17An() {
 }
 
 const H = `html[${IPHONE17_ATTR}]`;
-/** Hit area 44 × 44 autour d'une petite icône, sans déplacer un pixel du dessin (le motif de dateien/postfachTelefon.js). */
-const FLAECHE = (sel) => `${sel}{position:relative}${sel}::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}`;
 
 export const IPHONE17_CSS = `
 /* ② la barre du haut du bureau sous la Dynamic Island (app installée) — 8 px = son rembourrage d'aujourd'hui jusqu'à 1023 px */
@@ -55,16 +53,6 @@ ${H} .mainbar .nbell-ruf{top:calc(100% + var(--sp-2));bottom:auto}
 /* ③ paysage : l'île et les coins arrondis (env() vaut 0 en portrait et sur tout écran sans encoche : aucun effet) */
 ${H} .app-bg{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 ${H} .jd-knopf,${H} .mx-team-fab,${H} .chat-fab{margin-right:env(safe-area-inset-right,0px)}
-/* ④ cibles tactiles de l'app MA (téléphone) */
-@media (max-width:1023px){
-${H} .maapp .mx-tseg>button{min-height:44px}
-${H} .maapp .mx-acts .mx-btn{min-height:44px}
-${H} .maapp .mx-team-push .mx-btn{min-height:44px}
-${H} .maapp .mx-team-push .mx-ib0{min-width:44px;min-height:44px}
-${H} .maapp .mx-x{min-width:44px}
-${H} .maapp .mx-wa-comp .mx-ib0{min-width:44px}
-${FLAECHE(`${H} .maapp .rk-plus`)}
-}
 `;
 
 // ---- ① le pont 431–440 px : les bornes « téléphone » déplacées de 430 à 440 px ----

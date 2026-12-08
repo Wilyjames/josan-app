@@ -8,7 +8,7 @@
 //   ① 440 px : le bouton J (« Josan öffnen ») est sous la barre du bas (le doigt ne l'atteint pas), dans la zone de la
 //      barre d'accueil ; la Lage laisse 64 px vides à droite ; ② la barre du haut du bureau sous la Dynamic Island ;
 //   ⑤ la carte « Neue Benachrichtigung » hors de l'écran ; ③ paysage : boutons sous l'île / les coins ;
-//   ④ cibles tactiles < 44 px de l'app MA (Team, chat, feuille du profil).
+//  App MA : chaque cible ≥ 44 px au doigt (déjà vrai sur la base : boîtes plus petites, zone ::after de 44 px).
 //  Partout : aucun défilement horizontal, champs ≥ 16 px (pas de zoom iOS au focus).
 //  AUS = la base : sans la clé, ni attribut, ni feuille, et le texte de TOUTES les feuilles (md5) est celui d'une page
 //  où le poseur n'est pas chargé du tout. iPhone 17 Pro (402 × 874) sous la clé : rien de cassé.
@@ -197,14 +197,12 @@ describe("App MA à 440 × 956 : Team, chat, Kraftstoff ①②, profil", () => {
   const R = {};
   beforeAll(async () => { R[false] = await maRunde(false); R[true] = await maRunde(true); }, 600000);
   const schlecht = (o) => [...o.team.ziele, ...o.chat.ziele, ...o.profil.ziele].filter((z) => !z.ok);
-  it("constat AUS (rouge sur la base) : des cibles < 44 px (Team, chat, Schließen)", () => {
-    const s = schlecht(R[false]).map((z) => z.n);
-    expect(s.length).toBeGreaterThanOrEqual(5);
-  });
-  it("AN : chaque cible mesurée ≥ 44 × 44 (boîte ou zone de toucher)", () => {
-    expect(schlecht(R[true])).toEqual([]);
-    expect(R[true].team.ziele.length).toBeGreaterThan(0);
-    expect(R[true].chat.ziele.length).toBeGreaterThan(0);
+  it("AUS et AN : chaque cible ≥ 44 × 44 au doigt (boîte, ou zone de toucher ::after déjà posée par la maison)", () => {
+    for (const an of [false, true]) {
+      expect(schlecht(R[an])).toEqual([]);
+      expect(R[an].team.ziele.length).toBeGreaterThan(0);
+      expect(R[an].chat.ziele.length).toBeGreaterThan(0);
+    }
   });
   it("AUS et AN : aucun défilement horizontal, champs ≥ 16 px (Kraftstoff ②, chat), aucune erreur", () => {
     for (const an of [false, true]) {
@@ -260,7 +258,7 @@ describe("AUS = la base, au caractère près", () => {
         const b = await page.evaluate(BLAETTER_MD5);
         expect(b.attr).toBe(false); expect(b.stil).toBe(false);
         md5[ohnePoser] = createHash("md5").update(b.text).digest("hex");
-        if (!ohnePoser) expect(b.text.includes("max-width: 440px")).toBe(false);
+        expect(b.text.includes("max-width: 430px")).toBe(true);   // les bornes « téléphone » à leur place
         await ctx.close();
       }
       expect(md5[false], url).toBe(md5[true]);
