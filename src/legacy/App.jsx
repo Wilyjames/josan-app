@@ -169,7 +169,7 @@ import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf f
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
-  from "../lib/planungsVorschlaege.js";
+  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js";   // AUDIT PLANUNG 08.12 (P1)
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
@@ -7976,9 +7976,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     if(monatSperrt(d))return;
     const b=week.blocks[bi];
     let pi=b.pers.findIndex(p=>{const pd=p.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
-    if(pi<0){mut(w=>{w.blocks[bi].pers.push(leereZeile());});
+    if(pi<0){if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}mut(w=>{w.blocks[bi].pers.push(leereZeile());});   /* AUDIT PLANUNG 08.12 (P2) : en Zwilling, la ligne neuve entrait dans le VRAI plan */
       pi=b.pers.length;} // index de la ligne fraîchement ajoutée
-    setP(bi,pi,d,"gemeldet",n);
+    if(setP(bi,pi,d,"gemeldet",n)!==true)return;   /* AUDIT PLANUNG 08.12 (P2) : refusé (porte, doublon, Zwilling) → pas de « vorschlag_angenommen » au Verlauf */
     // U7.2 · LE BAREME QUI A PRODUIT CE CLASSEMENT EST ENREGISTRE AVEC LUI.
     //
     // C'est ICI que la question se pose, pas dans l'optimiseur : cliquer
@@ -8020,19 +8020,19 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     if(monatSperrt(d))return;
     const b=week.blocks[bi];if(!b)return;
     // Chaque `zeileRef` inconnu reçoit UNE ligne, au premier passage.
-    const zeilen=new Map();
-    v.aenderungen.forEach(a=>{
-      let pi=a.pi;
-      if(a.neueZeile||pi==null){
-        const ref=a.zeileRef||`${a.bi}_${a.d}_${a.feld}`;
-        if(zeilen.has(ref))pi=zeilen.get(ref);
-        else{
-          // La ligne ouverte du jour d'abord — comme « 1-Klick einplanen ».
-          let frei=b.pers.findIndex((pp,j)=>{const pd=pp.perDay[d];
-            return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet)&&![...zeilen.values()].includes(j);});
-          if(frei<0){mut(w=>{w.blocks[bi].pers.push(leereZeile());});frei=b.pers.length+zeilen.size;}
-          zeilen.set(ref,frei);pi=frei;}}
-      setP(bi,pi,d,a.feld,a.wert);});
+    // AUDIT PLANUNG 08.12 (P1) : la résolution vit dans `vorschlagZeilen` (pure) —
+    // une ligne ouverte déjà visée par la même proposition n'est plus reprise
+    // (« Stammteam übernehmen » posait B PAR-DESSUS A), et seules les lignes
+    // réellement créées décalent l'index (hier : `b.pers.length+zeilen.size`,
+    // une ligne qui n'existait pas). La ligne ouverte du jour d'abord — comme
+    // « 1-Klick einplanen ». En Zwilling, une ligne neuve n'entre pas dans le
+    // vrai plan : le geste est fermé, comme Team vom Vortag.
+    // Banc : src/__tests__/planung-audit-1208/p1-vorschlag-zeilen.test.js
+    // (le corps de cette fonction y est rejoué sur un plan en mémoire).
+    const plan=vorschlagZeilen(b.pers,d,v.aenderungen);
+    if(plan.neueZeilen&&sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}
+    if(plan.neueZeilen)mut(w=>{for(let i=0;i<plan.neueZeilen;i++)w.blocks[bi].pers.push(leereZeile());});
+    plan.schritte.forEach(x=>{setP(bi,x.pi,d,x.feld,x.wert);});
     // La trace, AU CLIC et jamais à la lecture : elle garde la BASE de la
     // proposition (« 7 von 9 Wochen »), parce que rejouer le style
     // d'aujourd'hui dans six mois répondrait à une question qu'on n'a pas
