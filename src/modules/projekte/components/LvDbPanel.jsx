@@ -17,10 +17,10 @@ import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragMindestMenge } from "../lvLose.js";
 import { schreibGeste } from "../eingabe.js";
-import { lvDbAn, lvJsonLesen, lvDbVorschau, lvDbAnwenden, gNummerFehler, losGNummer, lvSuche, mitLvText, aufmassUeberSoll, ntBerechnen, ntAusLv, ntFreigabeOffen, VERTRAG_FELDER } from "../lvDb.js";
+import { premiumAn, mengeDe } from "../projektPremium.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   /* M3 HOTFIX 08.12 premium : la tuile d'icône du titre et « 30.000 », AN seulement */ import { lvDbAn, lvJsonLesen, lvDbVorschau, lvDbAnwenden, gNummerFehler, losGNummer, lvSuche, mitLvText, aufmassUeberSoll, ntBerechnen, ntAusLv, ntFreigabeOffen, VERTRAG_FELDER } from "../lvDb.js";
 
 const LV_QK = ["projekte", "lv-rechnungen"];   // la même requête que LvLosePanel (même clé, même forme) : un seul chargement
-const de = (x) => String(Math.round((+x || 0) * 1000) / 1000).replace(".", ",");
+const de = (x) => (premiumAn() ? mengeDe(x) : String(Math.round((+x || 0) * 1000) / 1000).replace(".", ","));   // M3 HOTFIX 08.12 premium (3) : AN → « 30.000 » (milliers groupés) ; AUS = hier
 const LABEL = { auftraggeber: "Auftraggeber", auftraggeberStelle: "Stelle (z. B. RB Mitte)", auftraggeberAdresse: "Anschrift Auftraggeber",
   vergabeNr: "Vergabenummer", vergabeart: "Vergabeart", lvBezeichnung: "LV-Bezeichnung" };
 const ZEILE = { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" };
@@ -42,7 +42,7 @@ function Panel({ projekt, darf = false, darfNachtrag = false, akteur = null, toa
   const speichern = (patch) => schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast);
   return (
     <section className="sec" data-testid="lvdb">
-      <div className="sec-h"><span className="sec-t">{tt("LV EINSTELLEN")}</span></div>
+      <div className="sec-h">{premiumAn() && <span className="sec-n">{secIkone("📑")}</span>}<span className="sec-t">{tt("LV EINSTELLEN")}</span></div>
       <div className="sec-b">
         <Stammdaten projekt={projekt} darf={darf} speichern={speichern} />
         {darf && <Import projekt={projekt} speichern={speichern} melde={melde} />}

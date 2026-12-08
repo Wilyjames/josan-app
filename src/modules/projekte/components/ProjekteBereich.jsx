@@ -11,7 +11,7 @@
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
 import { Fragment, Suspense, useEffect, useMemo, useRef, useState } from "react"; import { lnVersandEinstieg, LnVersandSchirm } from "../lnVersand/lnVersandEinstieg.js";   /* M12 (03.12) OF-2, clé ln:mail_ms_1203 */ import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */ import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
-import { useQuery } from "@tanstack/react-query"; import { fixGros3An } from "../../../lib/fixGros31208.js";   /* M3 08.12 gros-3 n°28/29/31 (projekte:fix_gros3_1208, AUS = comme avant) */
+import { useQuery } from "@tanstack/react-query"; import { premiumAn, mitLvBudget, LV_QK as PJP_LV_QK, PROJEKT_PREMIUM_CSS, lvDatenLaden, pjpZahlen } from "../projektPremium.js"; import { PjpKarte, PjpKacheln } from "../projektPremiumKarten.jsx";   /* M3 HOTFIX 08.12 projekte:premium_1208 (AUS = rien) */ import { fixGros3An } from "../../../lib/fixGros31208.js";   /* M3 08.12 gros-3 n°28/29/31 (projekte:fix_gros3_1208, AUS = comme avant) */
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
@@ -165,7 +165,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     projekte: await projekteRepository.liste(),
     nachtraege: await projekteRepository.nachtraege(),
     kataloge: await projekteRepository.kataloge(),
-  }) });
+  }) }); const prem = premiumAn(); const pjpLv = useQuery({ queryKey: PJP_LV_QK, queryFn: lvDatenLaden, enabled: prem }); const pjpLvDaten = (prem && pjpLv.data) || null;   /* M3 HOTFIX 08.12 (premium) : AUS = requête éteinte, rien de rendu */
   const projekte = useMemo(() => (q.data && q.data.projekte) || [], [q.data]);
   const nachtraege = useMemo(() => (q.data && q.data.nachtraege) || [], [q.data]);
   const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
@@ -201,8 +201,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // n°114 : le cadre du jour, avenants accordés compris — pas celui du
   // premier jour. Sans eux, l'écran criait « dépassé » sur un projet que le
   // client venait justement d'élargir.
-  const stand = useMemo(() => projekt ? budgetStand(projekt, ist, projektNachtraege) : null,
-    [projekt, ist, projektNachtraege]);
+  const stand = useMemo(() => projekt ? budgetStand(prem ? mitLvBudget(projekt) : projekt, ist, projektNachtraege) : null,
+    [projekt, ist, projektNachtraege, prem]);   /* premium (1) : AN → le cadre d'un projet à LV = Σ Preis × Menge LV */
   // 04.09.2026, ronde « formatage » : le Soll de la Maßnahme en heures — la
   // somme des heures commandées par fonction. `null` quand RIEN n'est saisi :
   // l'écran écrit alors « — ». « 0,0 h » affirmerait qu'on a commandé zéro
@@ -218,8 +218,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // la barre — là où on lit déjà le budget — et non dans une liste dont chaque
   // ligne porte un bouton « Als Nachtrag erfassen ».
   const budgetWarnung = useMemo(() => projekt
-    ? budgetHinweis({ projekt, ist, nachtraege: projektNachtraege }) : null,
-    [projekt, ist, projektNachtraege]);
+    ? budgetHinweis({ projekt: prem ? mitLvBudget(projekt) : projekt, ist, nachtraege: projektNachtraege }) : null,
+    [projekt, ist, projektNachtraege, prem]);
   const vorschlaege = useMemo(() => unbekannteNummern({ weeks, projekte }), [weeks, projekte]);
   // n°108 : le REGISTRE — toutes les Baustellen classées Kunde → Nummern.
   const register = useMemo(() => baustellenRegister({ weeks }), [weeks]);
@@ -429,7 +429,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   // ============ ÉTAGE 1 — les cartes projets ============
   const pjListe = lnVersandEinstieg(PJ_BEREICHE, PJ_REITER_LABEL, drole); /* M12 (03.12) OF-2 (AUS = mêmes listes) */ useModulBandMelden("projekte", enteteModellAn() ? { bereiche: pjListe.bereiche, aktiv: bereichVonSeg(pjListe.bereiche, pjSeg, "projekte"), onWahl: (x) => { setOffenId(null); setAufgeklappt(null); setPjSeg(x); } } : null);   /* n°1055 : sous AN, les Bereiche passent dans la bande du Ressort */ if (!projekt) { const pjGruppe = bereichVonSeg(pjListe.bereiche, pjSeg, "projekte"); const archivIds = new Set(projekte.filter((p) => p.archiviert).map((p) => p.id)); const offenAlle = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)); const nOffen = offenAlle.filter((n) => !archivIds.has(n.projektId)).length; const nOffenArchiv = offenAlle.length - nOffen;   /* revue 11.11 (P-18, TRANCHÉ) : le Kopf compte les Nachträge des projets de la LISTE ; ceux des projets archivés restent dits (« … im Archiv »), jamais tus */ const nOhne = darfProjekt ? vorschlaege.length : 0; return (
-    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}>{enteteModellAn() ? null : <><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}${nOffenArchiv ? ` (+${nOffenArchiv} ${tt("im Archiv")})` : ""}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={pjListe.bereiche} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={pjListe.reiter} /></>}{suchKopf}
+    <div className={"kf-lt stk rf-qm-projekte" + (prem ? " pjp" : "")} data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}>{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}{enteteModellAn() ? null : <><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}${nOffenArchiv ? ` (+${nOffenArchiv} ${tt("im Archiv")})` : ""}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfProjekt && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={pjListe.bereiche} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={pjListe.reiter} /></>}{suchKopf}
       <section className="sec" data-pj-haupt="liste">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t" data-pj-karte={pjGruppe}>{pjGruppe === "projekte" ? <>{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</> : tt((pjListe.bereiche.find((b) => b.id === pjGruppe) || {}).titel || "Projekte").toUpperCase()}</span>{pjGruppe === "projekte" && projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}><LinienIcon name="box" size={16} />{tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
@@ -508,7 +508,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <JosanWahl className="inp" lesen value={pjKunde} onChange={(e) => setPjKunde(e.target.value)} data-testid="pj-kunde-filter">
                 <option value="">{tt("Alle Kunden")}</option>{[...new Set(projekte.map((p) => p.kunde).filter(Boolean))].sort().map((k) => <option key={k} value={k}>{k}</option>)}</JosanWahl></label>
           </>}<details className="pj-hilfe"><summary className="pj-hilfe-k"><LinienIcon name="info" size={16} />{tt("So funktioniert's")}</summary><div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div></details></div>
-          <div className="kf-liste pj-abstand pj-zeilen" data-pj-teil="projekte">
+          {prem ? <ul className="pjp-raster" data-pj-teil="projekte" data-testid="pjp-raster">{projekte.filter((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)).map((p) => { const pIst = projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) }); const z = pjpZahlen({ p, ist: pIst, nachtraege, lvDaten: pjpLvDaten, heute: berlinTag(new Date()) }); return { p, z, pStand: { ...z.stand, quote: z.stand.gesamt ? z.abgerufen.wert / z.stand.gesamt : null }, offenN: z.nt.nOffen, abwH: z.h.soll == null ? null : z.h.ist - z.h.soll }; }).sort(PJ_SORT[pjSort] || (() => 0)).map(({ p, z }) => <PjpKarte key={p.id} p={p} z={z} onOeffnen={setOffenId} planLaedt={planLaedt} planLaedtText={tt(PLAN_LAEDT_TEXT)} />)} {projekte.length > 0 && !projekte.some((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)) && <li className="pjp-leer"><b>{tt("Kein Projekt für diesen Filter.")}</b>{tt("Filter „Kunde“ zurücksetzen oder das Archiv anzeigen.")}</li>} </ul> : <div className="kf-liste pj-abstand pj-zeilen" data-pj-teil="projekte">
           {projekte.filter((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)).map((p) => {
             // AUDIT 06.08 (JOSAN-P1-031) — la liste applique `mitIstKorrektur` comme la vue ouverte (n°109(a)) ;
             // AUD-D14-004 : l'Ist s'arrête à aujourd'hui ; audit 11.11 : plan + projet + catalogue + jour inchangés → pas de recalcul (logic.js, projektIstGemerkt)
@@ -554,7 +554,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <span className="pj-zeile-chevron" aria-hidden="true"><LinienIcon name="chevron" size={18} /></span>
               </div>))}
           {projekte.length > 0 && !projekte.some((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)) && <div className="hint">{tt("Kein Projekt für diesen Filter.")}</div>}
-          </div>
+          </div>}
           {/* 17.09.2026 — ces vignettes se rendaient pour TOUT LE MONDE et le
               droit ne vivait que dans le `onClick` : un profil sans le domaine
               `nachtrag` voyait un bouton ordinaire, le pressait, et rien ne se
@@ -667,7 +667,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
      (`hoch474-projekte`, 4 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk rf-qm-projekte" data-anker="projekte">{suchKopf}
+    <div className={"kf-lt stk rf-qm-projekte" + (prem ? " pjp" : "")} data-anker="projekte">{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t" data-anker="projekte.titel">{projekt.titel || projekt.pnr}</span>
@@ -711,7 +711,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               Budget · Soll · Ist · Abweichung — étiquette en petites
               capitales, chiffre tabulaire en dessous. La jauge illustre ; ce
               sont ces quatre nombres qu'on relit. */}
-          <div className="pj-kennzahlen pj-abstand" data-anker="projekte.kennzahlen"><style>{PROJEKT_DETAIL_CSS}</style>{/* M12 hotfix 04.12 : tuiles égales ; les notes DANS leur tuile (présentation seule) */}
+          {prem ? (() => { const z = pjpZahlen({ p: projekt, ist, nachtraege: projektNachtraege, lvDaten: pjpLvDaten, heute: berlinTag(new Date()) }); return <div className="pj-abstand" data-anker="projekte.kennzahlen"><style>{PROJEKT_DETAIL_CSS}</style><PjpKacheln projekt={projekt} stand={z.stand} lv={z.lv} abgerufen={z.abgerufen} nt={z.nt} h={z.h} verbraucht={stand.verbraucht} ohnePreis={!!(stand.gesamt && stand.ohnePreis)} /></div>; })() : <><div className="pj-kennzahlen pj-abstand" data-anker="projekte.kennzahlen"><style>{PROJEKT_DETAIL_CSS}</style>{/* M12 hotfix 04.12 : tuiles égales ; les notes DANS leur tuile (présentation seule) */}
             <MetaZahl label={tt("Budget")} wert={stand.gesamt ? euro(stand.gesamt) : "—"}
               titel={stand.nachtrag ? `${euro(stand.basis)} + ${euro(stand.nachtrag)}` : undefined} hinweis={!stand.gesamt ? tt("Kein Budget gesetzt") : null} />
             <MetaZahl label={tt("Soll")} wert={sollGesamtH != null ? stunden(sollGesamtH) : "—"} />
@@ -722,7 +722,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <MetaZahl label={tt("Verbraucht")} wert={euro(stand.verbraucht)} titel={(projekt.lose || []).length ? tt("Aus dem Plan (Stunden × Preis). Das LV unten zieht nur LN + bestätigte Rechnung ab — zwei Rechnungen, zwei Zahlen.") : undefined} hinweis={stand.gesamt && stand.ohnePreis ? tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar") : null} hinweisAnker="projekte.budget.ohne-preis" />{/* audit 10.11 (ln m3) */}
             <MetaZahl label={tt("Rest")} wert={stand.gesamt ? euro(stand.rest) : "—"} />
           </div>
-          {stand.gesamt && !stand.ohnePreis ? <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div> : null}
+          {stand.gesamt && !stand.ohnePreis ? <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div> : null}</>}
           {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
               Elle informe ; elle ne propose plus de facturer un avenant.
               (Décision Proprietaire du 13.08, en jouant S-100.) */}
