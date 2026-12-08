@@ -140,7 +140,7 @@ const EMPF = "select public.tagesbericht_ablauf_empfaenger($1, $2::date) r";
 const DOSS = "select public.netz_motor_dossiers() r";
 const vorgaenge = async (H, tag) => (await H.q(`select ablauf_id || '#' || nr || '|' || anlass || '|' || stand || '|' || herkunft z from public.netz_motor_vorgaenge
   where anlass like $1 order by ablauf_id, anlass, nr`, [`${tag}\\_%`])).map((x) => x.z);
-const rohState = async (H) => (await H.q("select key, value from public.app_state where key in ('state:ketten', 'state:koordination') order by key")).map((x) => md5(x.value));
+const rohState = async (H) => (await H.q("select key, value from public.app_state where key in ('state:ketten', 'state:koordination') order by key")).map((x) => md5(neutral(x.value)));   // horodatages neutralisés (geaendertAm, am)
 
 /** La batterie : les mêmes gestes dans un monde ; tout ce qui est observable (ids neutralisés). */
 async function batterie(db, tag) {
@@ -186,9 +186,12 @@ describe("① le fichier", () => {
     for (const [i, b] of basis.entries()) { expect(ohneDP(neu[i])).toBe(b); expect(INV).toContain(b); }
     expect(MIG.split("\n").filter((l) => l.includes("-- lot DP") && !l.startsWith("--")).length).toBe(4);
     expect(INV).not.toContain("-- lot DP");
+    // le code PROPRE au lot (aides + lignes « -- lot DP ») n'écrit rien ; les corps repris restent ceux d'avant (vérifié ci-dessus)
+    const eigen = `${MIG.slice(0, MIG.indexOf("-- >>> lot DP"))}\n${MIG.split("\n").filter((l) => l.includes("-- lot DP")).join("\n")}`;
+    expect(eigen.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\b|\btruncate\b|\bupdate\s+public\b|\binsert\s+into\b/i);
     for (const t of [MIG, INV]) {
       const code = t.replace(/--[^\n]*/g, "");
-      expect(code).not.toMatch(/\bdelete\b|\btruncate\b|\bupdate\s+public\b|\binsert\s+into\b/i);
+      expect(code).not.toMatch(/\bdelete\b|\btruncate\b/i);
       expect(code).not.toMatch(/lohn_(abrechnung|daten|monat)|stundenzettel|brutto|netto|zeitbefund|urlaub_|abwesenheit/i);
     }
     expect(MIG.replace(/--[^\n]*/g, "")).not.toMatch(/\bdrop\b/i);

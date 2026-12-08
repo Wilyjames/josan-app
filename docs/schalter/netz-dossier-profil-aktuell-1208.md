@@ -40,12 +40,31 @@ Client ruft `netz_dossier_profil_lesen` nie auf.
 ## Grenzen
 - Die Vorgänge, die vor dem Einschalten schon einen Schritt zu früh geöffnet wurden (Prod 08.12: alle 30 offenen
   `herkunft = 'dossier'`), bleiben offen und eskalieren ab ihrer Frist weiter; sie werden nicht umgeschrieben. Ab dem Einschalten
-  öffnet der Motor keinen neuen Vorgang zu früh. Eine Korrektur dieser 30 bräuchte eine Zeile in Phase ⓕ von
-  `netz_motor_ticken` — erst nach der Pose der Entdopplung, eigener Auftrag.
+  öffnet der Motor keinen neuen Vorgang zu früh. Entscheidung (M3, 08.12): trotzdem AN liefern — für diese 30 ist es nicht
+  schlechter als heute, für jeden neuen Schritt richtig. Eine Korrektur der 30 bräuchte eine Zeile in Phase ⓕ von
+  `netz_motor_ticken`; diese Funktion gehört zuerst Los EF und der Entdopplung — Vorschlag: eigener Auftrag nach deren Pose.
 - Archivierte Vorlage: keine Ergänzung (wie vorher).
 - Wird die Vorlage während eines laufenden Ablaufs erneut geändert, gilt bei jeder Weitergabe die dann aktuelle Vorlage.
 
+## Einschalten (Lieferzustand: AN, Regel der Eigentümerin vom 08.12)
+Nach der Pose der Migration (und nach Los EF `20261208010500` und der Entdopplung, falls deren Reihenfolge so gilt):
+```sql
+update public.app_config set value = value || '{"netz:dossier_profil_aktuell_1208": "an"}'::jsonb where key = 'read_from';
+```
+Prüfen (nur lesen): `select public.netz_dossier_profil_an();` → `true`. Lohn: kein Lohnbetrag ändert sich — der Los liest und
+schreibt keine Lohndaten; er ändert nur, **wer** die Aufgabe eines Ablaufschritts bekommt (Lohn-Wache wie bei einem neuen Ablauf).
+
+## Was das Einschalten in Prod ändert (Zählung 08.12, nur gelesen, nur Zahlen)
+30 offene Abläufe; 142 eingefrorene Schritte ohne Profil/Teile, davon 129 eindeutig erkannt, 13 nicht erkannt, 0 mehrdeutig;
+Lohn-Wache lehnt 0 ab. Bei **allen 30** ändert sich der Empfänger des **nächsten** Schritts: fuhrpark 13, verwaltung 9,
+einsatzleiter 6, lnb 2. Mindestens ein kommender Schritt ändert sich: fuhrpark 18, lohn 16, einsatzleiter 15, verwaltung 14,
+master 7, lnb 2, kraftstoff 2, statistiker 1, projektmanager 1. Motor: 30 Abläufe haben einen gesetzten Schritt mit noch offener
+Aufgabe; die 30 offenen `dossier`-Vorgänge liegen alle einen Schritt voraus (siehe Grenzen). Keine Zeile wird geschrieben.
+
 ## Zurück
+```sql
+update public.app_config set value = value - 'netz:dossier_profil_aktuell_1208' where key = 'read_from';
+```
 1. Schlüssel `netz:dossier_profil_aktuell_1208` AUS → vorher (sofort; Aufgaben, die schon an ein Profil oder an Teile gingen,
    bleiben Aufgaben des Profils).
 2. Nur falls nötig: die Inverse (55000 solange AN) — **vor** den Inversen von Los 2 und Los 1.
