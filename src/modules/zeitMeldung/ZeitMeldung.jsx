@@ -7,7 +7,7 @@
 // ============================================================
 import { klartextBreit } from "../../lib/klartextBreit.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import DatumFeld from "../../components/DatumFeld.jsx";   // 37 (ba-21) : le champ de date de la maison (agenten-datumfeld ③)
-import { fmtH } from "../../lib/format.js";
+import { fmtH } from "../../lib/format.js"; import { prepFile } from "../../lib/files.js"; import { meldungAngenommen, meldungFehler, auditFix1208An } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 B1/G1
 import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, ZEIT_MELDUNG_META } from "./logic.js";
 
 const neueId = () => "a" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
@@ -22,7 +22,7 @@ export function NachmeldenForm({ heuteIso, vorschlag = null, monatZu = () => fal
     const e = nachmeldungFehler(f, heuteIso); setFehler(e ? tt(e) : "");
     if (e || sendet.current || !onMeldung) return;
     sendet.current = true; setBusy(true);
-    try { await onMeldung(NACHMELDUNG, nachmeldungPayload(f, { monatZu: !!monatZu(f.datum), entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
+    try { const v = await onMeldung(NACHMELDUNG, nachmeldungPayload(f, { monatZu: !!monatZu(f.datum), entwurfId: entwurf.current, jetzt: new Date().toISOString() })); if (meldungAngenommen(v)) { onFertig && onFertig(); } else if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(v)))); }   // G1 : la feuille ne se ferme que sur un oui de la porte ; CONFORT 1 (clé) : le refus se lit ici
     catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };
@@ -48,8 +48,9 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, fremd = null, sa
     const e = reklamationFehler(f); setFehler(e ? tt(e) : "");
     if (e || sendet.current || !onMeldung) return;
     sendet.current = true; setBusy(true);
-    const fileAtt = datei.current && datei.current.files && datei.current.files[0] ? datei.current.files[0] : null;
-    try { await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, fremd, sakraMaId, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
+    const roh = datei.current && datei.current.files && datei.current.files[0] ? datei.current.files[0] : null;
+    try { const fileAtt = roh ? await prepFile(roh, 1400) : null;   // B1 : le File brut n'a pas de `data` — saveFile levait « Datei ist leer » et la Reklamation était perdue
+      const v = await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, fremd, sakraMaId, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); if (meldungAngenommen(v)) { onFertig && onFertig(); } else if (auditFix1208An()) setFehler(klartextBreit(tt(meldungFehler(v)))); }
     catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };

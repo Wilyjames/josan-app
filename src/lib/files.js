@@ -331,8 +331,8 @@ export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (ke
 /** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
  *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
  *  autre échec lève, comme `saveFile`. */
-export async function anhangOderOhneNetz(id,f){
-  try{await saveFile(id,f);return{gespeichert:true};}
+export async function anhangOderOhneNetz(id,f,{einmal=false}={}){   // ma-audit-fix-1208 CONFORT 3 : `einmal` (dépôt sans doublon, dateiAblegen) rend l'id sous laquelle le contenu est au magasin ; sans lui, rien ne change
+  try{if(einmal)return{gespeichert:true,id:await saveFile(id,f,{einmal:true})};await saveFile(id,f);return{gespeichert:true};}
   catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
 }
 // ============================================================

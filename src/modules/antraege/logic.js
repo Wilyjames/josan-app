@@ -451,8 +451,17 @@ export function schichtBenannt(ref) {
   return !!(r && r.weekTag && r.block != null && r.tag != null);
 }
 
-/** null = valide, sinon message d'erreur. */
-export function antragFehler(a) {
+/** ma-audit-fix-1208 B2 — un Tausch ne vise pas une Schicht déjà passée (jour de Berlin `heute`, "AAAA-MM-JJ").
+ *  null = rien à redire (autre type, Schicht sans date, ou pas de `heute`). Pure. */
+export const TAUSCH_VERGANGEN_TEXT = "Diese Schicht liegt in der Vergangenheit — ein Tausch ist nicht mehr möglich";
+export function tauschVergangenFehler(a, heute) {
+  const x = a || {}; const d = String((x.schichtRef && x.schichtRef.datum) || "").slice(0, 10);
+  if (x.typ !== "tausch" || !heute || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+  return d < String(heute).slice(0, 10) ? TAUSCH_VERGANGEN_TEXT : null;
+}
+
+/** null = valide, sinon message d'erreur. `heute` (facultatif, jour de Berlin) : la garde « date passée » du Tausch (B2). */
+export function antragFehler(a, { heute = null } = {}) {
   const x = a || {};
   if (!ANTRAG_TYP.includes(x.typ)) return "Art wählen (Tausch/Vorschuss)";
   if (x.typ === "vorschuss") {
@@ -498,6 +507,8 @@ export function antragFehler(a) {
   if (x.typ === "tausch") {
     if (!clean(x.grund) || !schichtBenannt(x.schichtRef)) return "Grund und Schicht angeben";
     if (!x.zielMitarbeiterId) return "Ohne benannten Kollegen lässt sich der Tausch nicht eintragen";
+    const vergangen = tauschVergangenFehler(x, heute);
+    if (vergangen) return vergangen;
   }
   return null;
 }

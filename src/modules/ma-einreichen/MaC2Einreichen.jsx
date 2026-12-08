@@ -168,7 +168,7 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
   );
 }
 
-export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", zusatz = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", zusatz = null, nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -252,7 +252,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </p>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>{nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
             <button className="mx-btn gold mx-c2-gefahr" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -266,7 +266,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
   );
 }
 
-export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", textAnfang = "" }) {   /* T44.9 P57 A ⑥ : textAnfang = le sujet pre-rempli par « Änderung melden » ; vide = le formulaire d'aujourd'hui */ useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", textAnfang = "", nachFehler = null }) {   /* T44.9 P57 A ⑥ : textAnfang = le sujet pre-rempli par « Änderung melden » ; vide = le formulaire d'aujourd'hui */ useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -330,7 +330,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </label>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>{nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
             <button className="mx-btn gold mx-c2-body" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -403,7 +403,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
   );
 }
 
-export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", nachFehler = null }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -480,7 +480,7 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
             </p>
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>{nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
             <button className="mx-btn gold mx-c2-lila" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
