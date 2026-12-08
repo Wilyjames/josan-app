@@ -23,6 +23,7 @@ import { josanSchalterAn, JOSAN_SCHALTER } from "./josanSchalter.js";
 import { kompassFuerProfil } from "../../lib/kompass.js";
 import { FRAGEN } from "../../lib/assistent/faktenraum.js";
 import { ttFor } from "../../i18n.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
 export const DIMENSIONEN_SCHALTER = JOSAN_SCHALTER.DIMENSIONEN;
 export const dimensionenAn = () => josanSchalterAn(DIMENSIONEN_SCHALTER);
@@ -41,8 +42,8 @@ export function wasKommtFrage(text) {
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}/;
-const tagIso = (d) => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
-const plusTage = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+// audit modC 08.12 : « heute » est le jour de BERLIN (les Fristen sont des jours de Berlin) — avant : le jour du poste,
+// un poste hors de Berlin (ou à minuit en UTC) comptait la Frist d'hier dans « les 7 prochains jours ».
 const datumWort = (iso) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
 
 /**
@@ -60,8 +61,8 @@ export function wasKommtAntwort({ profil = null, welt = null, aufschuebe = null,
   if (!k || !k.gelesen) {
     return { sprache, art: "antwort", gesten: [], saetze: [satz(t("Die Aufgaben sind hier nicht gelesen: ich sage nichts über die Fristen dieser Woche."), { grenze: true })] };
   }
-  const heute = tagIso(nun);
-  const bis = tagIso(plusTage(nun, 7));
+  const heute = berlinTag(nun);
+  const bis = berlinTagPlus(heute, 7);
   const mitFrist = k.aufgaben.filter((a) => ISO.test(txt(a.frist)));
   const woche = mitFrist.filter((a) => { const f = txt(a.frist).slice(0, 10); return f >= heute && f < bis; })
     .sort((x, y) => txt(x.frist).localeCompare(txt(y.frist)));
