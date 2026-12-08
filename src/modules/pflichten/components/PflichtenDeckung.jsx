@@ -158,7 +158,7 @@ export default function PflichtenDeckung({
   // ne disparaît pas derrière un résumé »). AN : le résultat connu le plus grave passe avant l'inconnue ; le compte
   // « nicht bewertet » reste dit sur la ligne de périmètre, juste en dessous.
   const bekanntVorUnbekannt = (() => { try { return schalterAn("pflichten:audit_fix_modA_1208"); } catch { return false; } })();
-  const kopfStufe = score.blockierend.anzahl ? "sperrend"
+  const kopfStufe = score.blockierend && score.blockierend.anzahl ? "sperrend"
     : bekanntVorUnbekannt && teilweise ? "teilweise"
       : score.unbekannt ? "unbekannt" : teilweise ? "teilweise" : "gedeckt";
 
