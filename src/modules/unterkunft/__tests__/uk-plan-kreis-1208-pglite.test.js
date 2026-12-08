@@ -12,7 +12,7 @@
 //   AUS À L'OCTET : avec la migration et la clé AUS, le meneur rend le même compte et les cloches restent
 //    identiques ligne pour ligne (created_at compris) ; _uk_bedarf_soll_wahl(false, …) = _uk_bedarf_soll(…).
 //   INVERSE : remet le corps F1 (md5 prosrc d'avant), retire les fonctions neuves ; la migration se rejoue.
-//  MUTANT : UKK_MUTANT=1 (la migration neuve n'est pas jouée) → les « vert » tombent.
+//  MUTANT : UKK_MUTANT=1 (la migration neuve n'est pas jouée) → les « vert » tombent ; UKK_MUTANT=4 (borne plan_wochen.monday ôtée) → revue (4) tombe.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -164,6 +164,35 @@ describe("1208 · uk_bedarf_fuehren lit l'Einsatztabelle (clé unterkunft:plan_k
     expect(r.map((x) => x.t)).toEqual(j);
   });
 
+  it("revue (7) : une Belegung qui ne porte QUE maId trouve l'homme par l'identifiant de la cellule — parité JS ↔ SQL", async () => {
+    const mitId = (k) => ({ a: "", t: tage(() => k), d: tage(() => null), p: [tage(() => ["SIPO", "Berta Fern", "", "", "m1", ""])] });
+    const W = [woche("w-id", M1, [mitId("BS Belegt")])];
+    const nurId = [{ id: "u1", belegungen: [{ id: "b9", maId: "m1", von: HEUTE, bis: plus(M1, 20) }] }];
+    const fremd = [{ id: "u1", belegungen: [{ id: "b9", maId: "m7", von: HEUTE, bis: plus(M1, 20) }] }];
+    for (const [uk, n] of [[nurId, 0], [fremd, 2], [[], 2]]) {
+      const r = await q("select o_text t from public._uk_bedarf_soll_kreis($1::jsonb, $2::jsonb, '[]'::jsonb, $3::jsonb, $4::date, $5::jsonb)",
+        [JSON.stringify(W), JSON.stringify(SD), JSON.stringify(REGELN), HEUTE, JSON.stringify(uk)]).catch((e) => [{ t: String(e.message) }]);
+      const j = bedarfGlockenKreis({ weeks: W.map(unpackWeek), mitarbeiter: SD.mitarbeiter, buch: SD.baustellenAdr, zuordnungen: [],
+        unterkuenfte: uk, regeln: REGELN, heute: HEUTE }).lot.map((x) => x.text);
+      expect(j.length, JSON.stringify(uk)).toBe(n);
+      expect(r.map((x) => x.t).sort()).toEqual(j.sort());
+    }
+  });
+
+  it("revue (4) : la semaine des tables déjà finie n'est même pas lue (borne sur plan_wochen.monday)", async () => {
+    await q("insert into public.plan_wochen (tag, monday, kopf) values ('w-alt-1208', $1, '{}'::jsonb)", [plus(M0, -14)]);
+    await q("insert into public.app_state (key, value, version) values ('plan:week:w-alt-1208', '{illisible', 1)");   // lue, elle ferait sortir le meneur en « illisible »
+    if (process.env.UKK_MUTANT === "4") {   // la borne retirée : rouge attendu
+      const d = (await q("select pg_get_functiondef('public.uk_bedarf_fuehren()'::regprocedure) d"))[0].d;
+      const n = d.replace("and (pw.monday is null or pw.monday + 6 >= v_heute)", ""); expect(n).not.toBe(d); await db.exec(n);
+    }
+    await schluessel(true);
+    const r = await fuehren();
+    await schluessel(false);
+    expect(r).not.toHaveProperty("fehler");
+    expect(r).toMatchObject({ wochen: 2 });
+  });
+
   it("l'adresse complète : Kasten, puis carnet, puis ce qu'on a — cas par cas", async () => {
     const t = async (k, bs) => (await q("select public._uk_js_einsatz_adresse($1, $2::jsonb, $3) r", [k, JSON.stringify(SD.baustellenAdr), bs]).catch(() => [{ r: "?" }]))[0].r;
     const { einsatzAdresse } = await import("../kwBelegung.js");
@@ -175,7 +204,7 @@ describe("1208 · uk_bedarf_fuehren lit l'Einsatztabelle (clé unterkunft:plan_k
 
   it("droits : les fonctions neuves ne s'exécutent par personne ; uk_bedarf_fuehren garde sa fiche", async () => {
     for (const sig of ["public._uk_bedarf_soll_kreis(jsonb,jsonb,jsonb,jsonb,date,jsonb)", "public._uk_bedarf_soll_wahl(boolean,jsonb,jsonb,jsonb,jsonb,date,jsonb)",
-      "public._uk_js_einsatz_adresse(text,jsonb,text)", "public._uk_js_adr_komplett(text)", "public._uk_js_belegt_am(jsonb,text,text)", "public.uk_bedarf_fuehren()"]) {
+      "public._uk_js_einsatz_adresse(text,jsonb,text)", "public._uk_js_adr_komplett(text)", "public.uk_bedarf_fuehren()"]) {
       const r = (await q(`select has_function_privilege('authenticated', '${sig}', 'execute') a, has_function_privilege('anon', '${sig}', 'execute') n,
         has_function_privilege('service_role', '${sig}', 'execute') s, p.proconfig::text c from pg_proc p where p.oid = '${sig}'::regprocedure`).catch(() => [null]))[0];
       expect(r, sig).toMatchObject({ a: false, n: false, s: false });

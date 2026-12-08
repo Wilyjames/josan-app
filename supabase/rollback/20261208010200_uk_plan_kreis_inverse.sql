@@ -120,6 +120,6 @@ revoke all on function public.uk_bedarf_fuehren() from public, anon, authenticat
 
 drop function if exists public._uk_bedarf_soll_wahl(boolean, jsonb, jsonb, jsonb, jsonb, date, jsonb);
 drop function if exists public._uk_bedarf_soll_kreis(jsonb, jsonb, jsonb, jsonb, date, jsonb);
-drop function if exists public._uk_js_belegt_am(jsonb, text, text);
+drop function if exists public._uk_js_belegt_am(jsonb, text, text);   -- posée par une version d'avant revue de la migration (jamais en prod) : rien si absente
 drop function if exists public._uk_js_einsatz_adresse(text, jsonb, text);
 drop function if exists public._uk_js_adr_komplett(text);

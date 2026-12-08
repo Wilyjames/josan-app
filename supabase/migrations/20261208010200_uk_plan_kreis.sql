@@ -53,23 +53,6 @@ begin
   return case when v_kasten <> '' then v_kasten else v_reg end;
 end $$;
 
--- logic.js#maUnterkunftAm (par le nom de la cellule) : une Belegung de n'importe quelle maison qui couvre le jour
-create or replace function public._uk_js_belegt_am(p_uk jsonb, p_name text, p_tag text)
-returns boolean language sql immutable set search_path = '' as $$
-  select public._uk_js_clean(p_name) <> '' and exists (
-    select 1
-      from jsonb_array_elements(case when jsonb_typeof(p_uk) = 'array' then p_uk else '[]'::jsonb end) u(x),
-           jsonb_array_elements(case when jsonb_typeof(u.x -> 'belegungen') = 'array' then u.x -> 'belegungen' else '[]'::jsonb end) bb(y)
-     where jsonb_typeof(u.x) = 'object' and jsonb_typeof(bb.y) = 'object'
-       and ((jsonb_typeof(bb.y -> 'maId') = 'string' and bb.y ->> 'maId' = p_name)
-            or lower(public._uk_js_clean(case when jsonb_typeof(bb.y -> 'name') in ('string', 'number', 'boolean') then bb.y ->> 'name' else '' end))
-               = lower(public._uk_js_clean(p_name)))
-       and jsonb_typeof(bb.y -> 'von') = 'string' and bb.y ->> 'von' <> ''
-       and p_tag collate "C" >= (bb.y ->> 'von') collate "C"
-       and (not public._uk_js_wahr(bb.y -> 'bis')
-            or (jsonb_typeof(bb.y -> 'bis') = 'string' and p_tag collate "C" <= (bb.y ->> 'bis') collate "C")));
-$$;
-
 -- LA RÈGLE SOUS LA CLÉ : le corps de _uk_bedarf_soll (20261111305000), plus les lignes « KREIS ».
 create or replace function public._uk_bedarf_soll_kreis(p_wochen jsonb, p_sd jsonb, p_zuordnungen jsonb, p_regeln jsonb, p_heute date, p_unterkuenfte jsonb)
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb, o_baustelle text)
@@ -103,13 +86,29 @@ declare
   v_stufe   text;
   v_e       jsonb := '{}'::jsonb;   -- KREIS : { baustelle : { name : [jours] } } — planKreis.js#planEintraegeKreis
   v_k       jsonb := '{}'::jsonb;   -- KREIS D3 : { baustelle : adresse du Kasten } (la première non vide d'un jour compté)
-  v_uk      jsonb := case when jsonb_typeof(p_unterkuenfte) = 'array' then p_unterkuenfte else '[]'::jsonb end;
+  -- KREIS D2 (revue (3)) : les Belegungen NORMALISÉES UNE FOIS par appel — (lower(clean(name)), maId si texte,
+  -- von, bis ('' = ouverte ; null = « vraie » mais pas du texte : ne couvre rien, comme deckt en JS)
+  v_b_name  text[];
+  v_b_id    text[];
+  v_b_von   text[];
+  v_b_bis   text[];
+  v_ids     jsonb := '{}'::jsonb;   -- KREIS (revue (7)) : { baustelle : { name : maId de la cellule (le premier non vide) } }
+  v_mid     text;
   v_bel     int;
   v_vorg    float8;
   v_tage    jsonb;
   v_n       text;
   v_drole   text;
 begin
+  select coalesce(array_agg(lower(public._uk_js_clean(case when jsonb_typeof(bb.y -> 'name') in ('string', 'number', 'boolean') then bb.y ->> 'name' else '' end)) order by u.n, bb.k), '{}'),
+         coalesce(array_agg(case when jsonb_typeof(bb.y -> 'maId') = 'string' then bb.y ->> 'maId' end order by u.n, bb.k), '{}'),
+         coalesce(array_agg(bb.y ->> 'von' order by u.n, bb.k), '{}'),
+         coalesce(array_agg(case when not public._uk_js_wahr(bb.y -> 'bis') then '' when jsonb_typeof(bb.y -> 'bis') = 'string' then bb.y ->> 'bis' end order by u.n, bb.k), '{}')
+    into v_b_name, v_b_id, v_b_von, v_b_bis
+    from jsonb_array_elements(case when jsonb_typeof(p_unterkuenfte) = 'array' then p_unterkuenfte else '[]'::jsonb end) with ordinality u(x, n),
+         jsonb_array_elements(case when jsonb_typeof(u.x -> 'belegungen') = 'array' then u.x -> 'belegungen' else '[]'::jsonb end) with ordinality bb(y, k)
+   where jsonb_typeof(u.x) = 'object' and jsonb_typeof(bb.y) = 'object'
+     and jsonb_typeof(bb.y -> 'von') = 'string' and bb.y ->> 'von' <> '';
   -- planEintraegeAb(weeks, mitarbeiter, heute)
   for w in select x from jsonb_array_elements(case when jsonb_typeof(p_wochen) = 'array' then p_wochen else '[]'::jsonb end) x loop
     continue when jsonb_typeof(w) <> 'object';
@@ -139,6 +138,11 @@ begin
           v_tage := coalesce(v_e -> v_titel -> v_name, '[]'::jsonb);
           if v_iso <> '' and not (v_tage @> jsonb_build_array(v_iso)) then v_tage := v_tage || jsonb_build_array(v_iso); end if;
           v_e := v_e || jsonb_build_object(v_titel, coalesce(v_e -> v_titel, '{}'::jsonb) || jsonb_build_object(v_name, v_tage));
+          if public._uk_js_clean(v_ids -> v_titel ->> v_name) = '' then   -- KREIS (7) : abgerechnet → abMaId (5), sinon maId (4)
+            v_mid := public._uk_js_clean(case when jsonb_typeof(r -> d -> (case when public._uk_js_text(r -> d -> 2) <> '' then 5 else 4 end)) in ('string', 'number', 'boolean')
+                                              then r -> d ->> (case when public._uk_js_text(r -> d -> 2) <> '' then 5 else 4 end) else '' end);
+            v_ids := v_ids || jsonb_build_object(v_titel, coalesce(v_ids -> v_titel, '{}'::jsonb) || jsonb_build_object(v_name, v_mid));
+          end if;
         end loop;
       end loop;
     end loop;
@@ -164,10 +168,17 @@ begin
       if v_stufe = 'fern' or (v_stufe = 'mittel' and v_mittel) then
         v_mit := v_mit + 1;
         -- KREIS D2 : logé CHACUN de ses jours (planKreis.js#belegtAnAllenTagen) ; sans jour, non
+        -- KREIS D2 : logé chaque jour — par le nom (maUnterkunftAm) ou par l'identifiant de la cellule (revue (7)) ; jointure sur les tableaux normalisés
         v_tage := v_e -> v_bs -> v_n;
+        v_mid := public._uk_js_clean(v_ids -> v_bs ->> v_n);
         if jsonb_typeof(v_tage) = 'array' and jsonb_array_length(v_tage) > 0
            and not exists (select 1 from jsonb_array_elements_text(v_tage) t(x)
-                            where not public._uk_js_belegt_am(v_uk, v_n, t.x)) then
+                            where not exists (
+                              select 1 from unnest(v_b_name, v_b_id, v_b_von, v_b_bis) bl(nm, id, vo, bi)
+                               where (id = v_n or nm = lower(public._uk_js_clean(v_n))
+                                      or (v_mid <> '' and (id = v_mid or nm = lower(v_mid))))
+                                 and t.x collate "C" >= vo collate "C"
+                                 and (bi = '' or t.x collate "C" <= bi collate "C"))) then
           v_bel := v_bel + 1;
         end if;
       end if;
@@ -287,6 +298,7 @@ begin
   if v_kreis then
     for v_tag in select pw.tag from public.plan_wochen pw
                   where pw.kopf is not null and pw.deleted_at is null and not (pw.tag = any (v_gelesen))
+                    and (pw.monday is null or pw.monday + 6 >= v_heute)   -- revue (4) : la borne d'abord (plan_wochen_monday_idx)
                   order by pw.monday nulls last, pw.tag collate "C" loop
       select s.value into v_roh from public.app_state s where s.key = 'plan:week:' || v_tag;
       continue when v_roh is null;
@@ -367,7 +379,6 @@ end $function$;
 
 revoke execute on function public._uk_js_adr_komplett(text) from public, anon, authenticated, service_role;
 revoke execute on function public._uk_js_einsatz_adresse(text, jsonb, text) from public, anon, authenticated, service_role;
-revoke execute on function public._uk_js_belegt_am(jsonb, text, text) from public, anon, authenticated, service_role;
 revoke execute on function public._uk_bedarf_soll_kreis(jsonb, jsonb, jsonb, jsonb, date, jsonb) from public, anon, authenticated, service_role;
 revoke execute on function public._uk_bedarf_soll_wahl(boolean, jsonb, jsonb, jsonb, jsonb, date, jsonb) from public, anon, authenticated, service_role;
 revoke all on function public.uk_bedarf_fuehren() from public, anon, authenticated, service_role;
