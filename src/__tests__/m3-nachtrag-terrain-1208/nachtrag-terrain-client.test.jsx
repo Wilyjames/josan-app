@@ -145,6 +145,9 @@ describe("④ AN : les trois pas du terrain", () => {
     expect(rendre(h(K, { n: s, drole: "einsatzleiter", mitNachweis: true }))).toContain("projekte.mehrleistung-bestaetigt");
     expect(rendre(h(K, { n: { ...s, mehrleistungBestaetigt: undefined }, drole: "lnb", mitNachweis: true }))).toContain("projekte.nachtrag-terrain-nachweis-oeffnen");
     expect(rendre(h(K, { n: { ...s, mehrleistungBestaetigt: undefined }, drole: "teamleiter", mitNachweis: true }))).not.toContain("projekte.mehrleistung-bestaetigen");
+    // 3b ne se montre que sur un Nachtrag repris d'une Mehrleistung (clientRequestId « ml:… ») ; ailleurs, la carte du PM ne dit rien
+    expect(rendre(h(K, { n: { ...s, mehrleistungBestaetigt: undefined }, drole: "projektmanager" }))).toBe("");
+    expect(rendre(h(K, { n: { ...s, mehrleistungBestaetigt: undefined, clientRequestId: "ml:m1" }, drole: "einsatzleiter" }))).toContain("projekte.mehrleistung-bestaetigen");
   });
   it("un autre profil (Teamleiter) est refusé aux trois portes", async () => {
     setVerlaufAkteur({ drole: "teamleiter", name: "TL (erfunden)" });

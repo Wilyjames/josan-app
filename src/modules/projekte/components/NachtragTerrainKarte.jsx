@@ -34,6 +34,8 @@ function Karte({ n, drole, toast = null, tt = (x) => x, mitNachweis = false, ohn
   const melde = (t, art) => { setHinweis({ t, art: art || "ok" }); if (toast) toast(t, art); };
   const nw = nachtragNachweis(n);
   const best = n.mehrleistungBestaetigt;
+  const ausMehrleistung = !!best || /^ml:/.test(String(n.clientRequestId || ""));   // 3b ne concerne que le Nachtrag repris d'une Mehrleistung (MehrleistungenListe : clientRequestId « ml:<id> »)
+  if (!ausMehrleistung && !mitNachweis) return null;
   const bestaetigen = async () => {
     try { const a = verlaufAkteur() || {}; await (await repo()).mehrleistungBestaetigen(n.id, a, { rolle: a.drole || drole || "" }); melde(tt("Mehrleistung bestätigt ✓")); }
     catch (e) { melde(e.message, "err"); }
@@ -54,10 +56,10 @@ function Karte({ n, drole, toast = null, tt = (x) => x, mitNachweis = false, ohn
   return (
     <div className="pj-abstand" data-anker="projekte.nachtrag-terrain" data-id={n.id}>
       <div className="kf-lt-akt">{/* une rangée qui passe à la ligne (comme NachtragNachweis / PN-08) : rien ne se chevauche à 440 px */}
-        {best
+        {ausMehrleistung && (best
           ? <span className="fns" data-anker="projekte.mehrleistung-bestaetigt">✓ {tt("Mehrleistung bestätigt")}{best.von ? ` · ${best.von}` : ""}{best.ts ? ` · ${datum(best.ts)}` : ""}</span>
-          : <span className="fns">{tt("Mehrleistung noch nicht bestätigt")}</span>}
-        {darf && !best && <button type="button" className="btn-ghost sm" data-anker="projekte.mehrleistung-bestaetigen" onClick={bestaetigen}>✓ {tt("Mehrleistung bestätigen")}</button>}
+          : <span className="fns">{tt("Mehrleistung noch nicht bestätigt")}</span>)}
+        {ausMehrleistung && darf && !best && <button type="button" className="btn-ghost sm" data-anker="projekte.mehrleistung-bestaetigen" onClick={bestaetigen}>✓ {tt("Mehrleistung bestätigen")}</button>}
         {mitNachweis && !ohneZaehler && <span className="fns" data-anker="projekte.nachtrag-terrain-nachweis">📎 {tt("Nachweis")}: {nw.dateien.length} {tt("Anlage(n)")} · {nw.einsaetze.length} {tt("Einsatz/Einsätze")} · {nw.lnIds.length} {tt("Leistungsnachweis(e)")}</span>}
         {mitNachweis && darf && !offen && <button type="button" className="btn-ghost sm" data-anker="projekte.nachtrag-terrain-nachweis-oeffnen" onClick={() => setOffen(true)}>📎 {tt("LN / Nachweis beifügen")}</button>}
       </div>
