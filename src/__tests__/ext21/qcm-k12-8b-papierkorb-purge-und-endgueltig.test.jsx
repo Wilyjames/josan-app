@@ -311,7 +311,9 @@ describe("⑥ Vor der Tat steht das getippte Wort", () => {
     const block = QUELLE.slice(QUELLE.indexOf("async function endgueltigLoeschen"));
     expect(block).toContain('wort: "LÖSCHEN"');
     expect(block).toContain("gefahr: true");
-    expect(block).toMatch(/kein(en)? Weg zurück/);
+    // AUDIT-FIX modB 08.12 (B01) : la phrase vit dans logic.js (PAPIERKORB_ENDGUELTIG_DETAILS) — la porte archive désormais
+    expect(block).toContain("PAPIERKORB_ENDGUELTIG_DETAILS");
+    expect(readFileSync("src/modules/papierkorb/logic.js", "utf8")).toMatch(/PAPIERKORB_ENDGUELTIG_DETAILS = "[^"]*kein(en)? Weg zurück/);
     // Nichts wird ohne das Ja getan.
     expect(block).toMatch(/if \(!ja\) return;/);
   });

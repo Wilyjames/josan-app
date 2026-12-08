@@ -38,7 +38,7 @@ import { schalterAn } from "../../../data/backendFlag.js";
  *  read_from["ma:nur_ansicht_ohne_tuer"] = "an" (data/backendFlag.js#schalterAn). Absent = AUS = l'écran d'aujourd'hui. */
 export const NUR_ANSICHT_OHNE_TUER = "ma:nur_ansicht_ohne_tuer";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { isoDay } from "../../../lib/dates.js";
+import { isoDay, berlinTag } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, nkStatus, nkSichtbarFuer,
@@ -67,7 +67,8 @@ export default function MaAbweichungMelden({
 }) {
   const qc = useQueryClient();
   const name = txt(me && me.name);
-  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
+  const maId = txt(me && me.id);   // AUDIT-FIX modB 08.12 (B11) : l'id avant le nom
+  const heute = berlinTag(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()) || isoDay(new Date());   // AUDIT-FIX modB 08.12 (B12) : le jour de Berlin, pas celui de l'appareil
 
   const [offen, setOffen] = useState(!!palette);
   const [titel, setTitel] = useState("");
@@ -97,7 +98,7 @@ export default function MaAbweichungMelden({
     [gelesen, frage.data, name],
   );
 
-  const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute), [weeks, name, heute]);
+  const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute, maId), [weeks, name, heute, maId]);
   const orte = useMemo(() => baustellenListe(weeks), [weeks]);
   const ortWert = ort === null ? vorschlag : ort;
   const kannSenden = !!txt(titel) && !!txt(ortWert) && !!txt(wann) && !nurLesen;

@@ -132,13 +132,22 @@ export function globalRechnenNetz(verlauf, a, { takt = 15, gesamt = 1, fortschri
   const ergebnis = (async () => {
     await ruhe();   // le clic se dessine d'abord (bouton occupé, barre à 0 %)
     if (ab) throw { abgebrochen: true };
-    const s = mitWorker ? sitzungFuer(verlauf) : null;
+    let s = mitWorker ? sitzungFuer(verlauf) : null;
     if (!s) return aufFaden();
+    // AUDIT-FIX modB 08.12 (B04) : les calculs d'UNE session passent l'un après l'autre. Avant, un second appel renvoyait le
+    // verlauf (le Worker le remettait à null) et écrasait `onmessage` : la réponse du premier était jetée, sa promesse restait ouverte.
+    const vorher = s.kette || Promise.resolve();
+    let frei = () => {};
+    s.kette = new Promise((r) => { frei = r; });
+    await vorher;
+    if (ab) { frei(); throw { abgebrochen: true }; }
+    if (sitzung !== s) { frei(); s = sitzungFuer(verlauf); if (!s) return aufFaden(); const v2 = s.kette || Promise.resolve(); s.kette = new Promise((r) => { frei = r; }); await v2; if (ab || sitzung !== s) { frei(); throw { abgebrochen: true }; } }   // revue M3 : re-vérifié après l attente ; la session est morte entre-temps (Abbrechen, panne) : une neuve
     try {
       if (!s.bereit) {
         if (!(await senden(s, () => !ab && sitzung === s, ruhe))) throw { abgebrochen: true };
         s.bereit = true;
       }
+      if (ab) throw { abgebrochen: true };   // B04 : un « Abbrechen » pendant l'envoi ne lance pas le calcul
       const wert = await new Promise((resolve, reject) => {
         s.id += 1; const id = s.id;
         abweisen = reject;
@@ -157,9 +166,9 @@ export function globalRechnenNetz(verlauf, a, { takt = 15, gesamt = 1, fortschri
       return { wert, ms: Math.round(jetzt() - t0), worker: true };
     } catch (e) {
       if (ab || (e && e.abgebrochen)) throw { abgebrochen: true };
-      globalRechnerSchliessen();   // Worker refusé (CSP, vieux navigateur), en panne, Änderung non copiable : le même calcul sur le fil
+      if (sitzung === s) globalRechnerSchliessen();   // Worker refusé (CSP, vieux navigateur), en panne, Änderung non copiable : le même calcul sur le fil
       return aufFaden();
-    }
+    } finally { abweisen = null; frei(); }
   })();
-  return { ergebnis, abbrechen: () => { ab = true; if (lokal) lokal.abbrechen(); else { if (sitzung && sitzung.verlauf === verlauf) globalRechnerSchliessen(); if (abweisen) abweisen({ abgebrochen: true }); } } };
+  return { ergebnis, abbrechen: () => { ab = true; if (lokal) lokal.abbrechen(); else if (abweisen) { if (sitzung && sitzung.verlauf === verlauf) globalRechnerSchliessen(); abweisen({ abgebrochen: true }); } } };   // B04 : seul l'appel qui CALCULE tue le Worker (un appel encore en file ne tue pas celui d'un autre)
 }

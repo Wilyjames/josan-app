@@ -314,13 +314,17 @@ export function blasen(msgs, { istMein = () => false, jetzt = Date.now() } = {})
 
 /** Fälligkeit der Maquette → Tag (JJJJ-MM-TT) relativ zu jetzt. */
 export function faelligAus(due, jetzt = Date.now()) {
-  const d = new Date(jetzt);
-  const plus = (n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x.getFullYear() + "-" + zwei(x.getMonth() + 1) + "-" + zwei(x.getDate()); };
+  // AUDIT-FIX modB 08.12 (B09) : le jour de BERLIN (lib/dates.js), pas celui de l'appareil — à 00:30 à Berlin un poste en UTC est encore la veille.
+  const t = berlinTeile(new Date(jetzt)) || berlinTeile(new Date());
+  const heute = t.jahr + "-" + zwei(t.monat) + "-" + zwei(t.tag);
+  const wt = new Date(Date.UTC(t.jahr, t.monat - 1, t.tag)).getUTCDay();
+  const plus = (n) => berlinTagPlus(heute, n);
   if (due === "Morgen") return plus(1);
-  if (due === "Freitag") return plus(((5 - d.getDay()) + 7) % 7);
-  if (due === "Nächste Woche") return plus(((8 - d.getDay()) % 7) || 7);
+  if (due === "Freitag") return plus(((5 - wt) + 7) % 7);
+  if (due === "Nächste Woche") return plus(((8 - wt) % 7) || 7);
   return plus(0);
 }
+import { berlinTeile, berlinTagPlus } from "../../../lib/dates.js";
 
 /** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
 /** 09.11 · Vollbild ⑥ (capture de prod de Proprietaire : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier

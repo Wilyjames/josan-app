@@ -32,6 +32,6 @@ describe("carte Diagnose « Fehler · SQLSTATE »", () => {
   it("③ DiagnoseView monte la carte", () => {
     const s = readFileSync("src/modules/diagnose/components/DiagnoseView.jsx", "utf8");
     expect(s).toContain('import ClientFehlerTafel from "./ClientFehlerTafel.jsx";');
-    expect(s).toMatch(/<WarteschlangeTafel \/><ClientFehlerTafel \/>/);
+    expect(s).toMatch(/<WarteschlangeTafel \/><ClientFehlerTafel( darf=\{[^}]+\)\})? \/>/);   // AUDIT-FIX modB 08.12 (B05) : la carte reçoit le miroir de config.write
   });
 });
