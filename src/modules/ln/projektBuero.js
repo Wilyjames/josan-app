@@ -11,7 +11,7 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { gehoertZuProjekt } from "../projekte/logic.js";
 import { einsatzAusKasten } from "../projekte/einsatzProjekt.js";
-import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js"; import { bueroDurchLnProjekt } from "./lnBuero1204.js";   // M10-C5 D-C2-5 (clé ln:freigabe_buero_lnprojekt_1204, AUS)
+import { BUERO_ZONE_ID, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js"; import { bueroDurchLnProjekt } from "./lnBuero1204.js"; import { lnAuditFixAn } from "./auditFix1208.js";   // M10-C5 D-C2-5 (clé ln:freigabe_buero_lnprojekt_1204, AUS)
 
 export const LN_PROJEKT_BUERO_SCHALTER = "ln:projekt_buero_1203";
 let ERZWUNGEN;   // undefined = la carte read_from ; true/false = forcé par un banc
@@ -118,7 +118,35 @@ export function lnwBueroWahl({ kopf = null, einsaetze = null } = {}, projekte, {
   if (kand.length === 1) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: kand[0], mehrere: [] };
   const gewaehlt = txt(projektId) ? kand.find((p) => txt(p.id) === txt(projektId)) : null;
   if (gewaehlt) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: gewaehlt, mehrere: [] };
+  const eindeutig = bueroProjektEindeutig(kand, ziele);   // M3 AUDIT C25 (08.12, ordre de la propriétaire : la naissance est AUTOMATIQUE)
+  if (eindeutig) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: eindeutig, mehrere: [] };
   return { variante: null, projekt: null, mehrere: kand };
+}
+
+/** M3 AUDIT C25 (08.12.2026) — PLUSIEURS PROJETS BÜRO RÉPONDENT : LA RÈGLE DÉTERMINISTE, SANS GESTE.
+ *  Le Kasten / la Baustelle d'abord (la tête `ziele[0]`), puis ses Einsätze ; à chaque étage, l'identifiant le plus
+ *  fort d'abord, dans l'ordre même de `gehoertZuProjekt` : PNR, puis A-Nummer, puis le nom de Baustelle rattaché.
+ *  Le premier étage où UN SEUL candidat répond décide. Deux projets qui portent le même identifiant au même étage
+ *  restent ambigus (null) : on ne devine pas, le LN-Manager rattache (projektId). Ordre des candidats indifférent. */
+export function bueroProjektEindeutig(kandidaten, ziele) {
+  const kand = (Array.isArray(kandidaten) ? kandidaten : []).filter(istObjekt);
+  if (!kand.length) return null;
+  const z = (Array.isArray(ziele) ? ziele : []).filter(istObjekt);
+  const low = (v) => txt(v).toLowerCase();
+  const stufen = [
+    (p, e) => !!low(p.pnr) && low(e.pnr) === low(p.pnr),
+    (p, e) => !!low(e.anr) && (Array.isArray(p.anrs) ? p.anrs : []).map(low).includes(low(e.anr)),
+    (p, e) => !!low(e.baustelle) && (Array.isArray(p.baustellen) ? p.baustellen : []).map(low).includes(low(e.baustelle)),
+  ];
+  for (const gruppe of [z.slice(0, 1), z.slice(1)]) {
+    if (!gruppe.length) continue;
+    for (const passt of stufen) {
+      const treffer = kand.filter((p) => gruppe.some((e) => passt(p, e)));
+      if (treffer.length === 1) return treffer[0];
+      if (treffer.length > 1) break;   // ambigu à cet étage : l'étage plus faible ne départage pas un plus fort
+    }
+  }
+  return null;
 }
 
 /** Le refus « plusieurs projets Büro » d'une préparation, avec le choix à offrir. */
@@ -134,9 +162,10 @@ const feldWert = (dok, name) => {
 
 /** La variante d'un document rangé : FIGÉE (`dok.variante`, posée à la signature bureau) d'abord ; sinon
  *  recalculée depuis les projets (un seul projet Büro répond : la variante ; plusieurs ou aucun : null). */
-export function lnwVarianteFuerDokument(dok, projekte, { an = lnProjektBueroAn() } = {}) {
+export function lnwVarianteFuerDokument(dok, projekte, { an = lnProjektBueroAn(), auditFix = lnAuditFixAn() } = {}) {
   if (!istObjekt(dok)) return null;
   if (txt(dok.variante)) return txt(dok.variante);
+  if (an && auditFix && txt(dok.lnProjekt)) return LNW_VARIANTE_INFRAGO_BUERO;   // M3 AUDIT C14 (clé ln:audit_fix_1208) : le projet posé à la naissance fait foi avant tout recalcul
   return lnwBueroWahl({ kopf: dokumentZiel(dok) }, projekte, { an }).variante;
 }
 
@@ -149,6 +178,8 @@ function dokumentZiel(dok) {
 /** Le projet Büro UNIQUE d'un document ou d'un dossier, ou null (aucun, plusieurs, AUS). */
 export function bueroProjektFuerDokument(dok, projekte, { an = lnProjektBueroAn() } = {}) {
   if (!istObjekt(dok)) return null;
+  const lnp = an && Array.isArray(projekte) ? txt(dok.lnProjekt) : "";   // M3 AUDIT C25/C1 : le projet posé sur le LN (choix du LN-Manager ou règle C25) d'abord — sinon un LN choisi parmi plusieurs ne tirait jamais son numéro
+  if (lnp) { const p = projekte.find((x) => istBueroProjekt(x) && txt(x.id) === lnp); if (p) return p; }
   return lnwBueroWahl({ kopf: dokumentZiel(dok) }, projekte, { an }).projekt;
 }
 
