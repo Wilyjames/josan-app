@@ -1,2 +1,2 @@
 # Verrou de pose
-LIBRE — M3, 20261207T233345Z. Dernière pose : 426dd05961 (m3/pose-socle-1208 = f198caa10f + socle serveur 27308a39eb + socle écran 5cc9e6143e/04911fc375) ; migration 20261207210500 staging 23:08Z / prod 23:17Z ; front staging 23:21Z, prod 23:25Z ; clés netz:schritt_profil_1207 et tagesbericht:ablauf_sicht_1207 AN 23:30Z ; cmp IDENTIQUE partout ; carte 1434 d9607986a453 ; smoke 0/0 ; +5 propre. Prod = 426dd05961.
+PRIS — M3, 20261208T000529Z. Pose Profil-Verteilung v3 : m3/profil-verteilung-v3-1208 c7856fce90 (base 426dd05961) ; migrations 20261208000500 (garde Lohn +3) et 20261208000700 (liste v3), clé netz:profil_verteilung_1207 déjà AN ; RX GO.
