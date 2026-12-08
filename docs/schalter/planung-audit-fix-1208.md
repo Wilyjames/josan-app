@@ -1,6 +1,6 @@
 # Schalter `planung:audit_fix_1208` — corrections visibles de l'audit Planung (08.12.2026)
 
-Branche `m3/planung-audit-fix-1208`. Client seul, aucune migration. Standard AUS (clé absente) ; seule la valeur `"an"` allume.
+Branche `m3/planung-audit-fix-1208`. Client seul, aucune migration. État livré : AN (règle de la propriétaire du 08.12). La clé reste le bouton de retour ; absente ou toute autre valeur que `"an"` : l'app d'avant.
 Code : `src/modules/einsatzsteuerung/auditFix1208.js` (interrupteur, `uhrzeitWieFeld`, verrou `ukElLaeuft`), `src/legacy/App.jsx` (PlanEdit, Cockpit).
 Bancs : `src/__tests__/planung-audit-1208/`.
 
@@ -31,3 +31,13 @@ update public.app_config set value = value || '{"planung:audit_fix_1208": "an"}'
 ```
 ## Rücksprung
 Eintrag entfernen (la carte se relit toutes les 5 minutes).
+
+## Ce que l'allumage change sur les données réelles (comptage à blanc, prod, lecture seule, 08.12)
+- Aucune donnée n'est réécrite à l'allumage : chaque point agit au prochain geste ou à l'affichage.
+- #5 : cases nommées sur un jour désactivé (copie KV, 19 semaines) : 0 — l'allumage ne fait apparaître ni disparaître personne.
+- Homonymes (même nom, deux fiches) : 0 groupe — B1 reste latent.
+- Aucune cloche ni tâche n'est créée par l'allumage.
+
+## Paie
+Aucun montant ne change sous AN : aucun point n'écrit `ist`, `conf2`, un taux ou une Schicht comptée. #5 vide des cases d'un jour
+que `weekEinsaetze` ne compte déjà plus (jour non planifié) ; #13 ne fait que cacher une estimation à qui n'a pas le droit.
