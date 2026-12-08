@@ -169,7 +169,7 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
   });
 
   it("⑪ le montage réel du Mitarbeiter, lui, déconnecte pour de bon — et NE passe PAS le drapeau", () => {
-    const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    const i = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={');   // M3 train-1208c : konto-fix G2 (l.3292) nomme la fiche ACTUELLE de session.maId avant le repli session.name — ancre sans le nom
     expect(i).toBeGreaterThan(0);
     const montage = bisElementende(APP, i);
     expect(montage).toMatch(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/);

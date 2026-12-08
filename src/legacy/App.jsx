@@ -17632,8 +17632,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     </>}
   </div>);
 }
-
-// ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ---------- const FIX4=()=>{try{return schalterAn("app:fix_tranche4_1208");}catch{return false;}};import { useLeseFehler as useLeseFehlerFix4 } from "../lib/leseFehlerHook.js";   /* M3 08.12 · read_from["app:fix_tranche4_1208"]="an" (AUS = l'app d'avant ; fiche docs/schalter/app-fix-tranche4-1208.md) */
+const FIX4=()=>{try{return schalterAn("app:fix_tranche4_1208");}catch{return false;}};import { useLeseFehler as useLeseFehlerFix4 } from "../lib/leseFehlerHook.js";   /* M3 08.12 · read_from["app:fix_tranche4_1208"]="an" (AUS = l'app d'avant ; fiche docs/schalter/app-fix-tranche4-1208.md) */
+// ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
 function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
   const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */

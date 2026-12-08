@@ -352,7 +352,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑱ LE MONTAGE — seul le montage `viewAs` porte le drapeau", () => {
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
-    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={session.name}');
+    const k = APP.indexOf('{screen==="ma"&&data&&<MA {...shared} name={');   // M3 train-1208c : konto-fix G2 (l.3292) nomme la fiche ACTUELLE de session.maId avant le repli session.name — ancre sans le nom
     expect(k).toBeGreaterThan(0);
     expect(bisElementende(APP, k)).not.toMatch(/\bviewAs\b/);
   });
