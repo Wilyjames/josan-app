@@ -8,6 +8,35 @@ modifié** (`src/lib/lohn.js` et `src/modules/lohn/logic.js` intacts).
 App.jsx n'est touché QUE dans la tranche 11250-16950, ligne par ligne (aucune ligne insérée ni retirée : les
 bancs qui citent App.jsx par numéro de ligne restent justes). Le reste du fichier est identique à la base.
 
+## État livré : AN (règle d'allumage de la propriétaire, 08.12)
+
+La clé reste le bouton de retour ; l'état livré est `"an"`. Preuves sous AN : bancs
+`src/__tests__/m3-fix-tranche3-1208/` (UTC et Europe/Berlin), CSS sous AN (440/1280, clair/sombre),
+paie : `src/lib/lohn.js` et `src/modules/lohn/logic.js` intacts — le calcul (Lohn-Monat, DATEV, export) ne change
+pas. Seul effet sur un document de paie : le bulletin PDF / Wochen-Verlauf d'un homme qui a un HOMONYME ne porte
+plus les Schichten de l'autre (B2, voulu) ; pour tout nom sans homonyme, bulletin identique à l'octet (banc md5).
+
+### Comptage à blanc (lecture seule, comptes seulement — à jouer par la coordination)
+
+L'allumage n'écrit rien par lui-même (aucune migration, aucun balayage) : il change des gestes. Ce qui dit son
+effet sur les données réelles : le nombre de noms partagés (B2, n°12, 14, 18, 19) et de LN « hochgeladen » sans
+fichier (n°46).
+
+```sql
+with ma as (
+  select lower(regexp_replace(btrim(m->>'name'),'\s+',' ','g')) as n
+  from public.app_state s, jsonb_array_elements(coalesce(s.value->'mitarbeiter','[]'::jsonb)) m
+  where s.key='app:stammdaten'),
+g as (select n, count(*) c from ma where n<>'' group by n),
+ln as (select v from public.app_state s, jsonb_each(coalesce(s.value,'{}'::jsonb)) e(k,v)
+       where s.key='state:ln' and jsonb_typeof(s.value)='object')
+select (select count(*) from ma) as mitarbeiter,
+       (select count(*) from g where c>1) as homonym_gruppen,
+       (select coalesce(sum(c),0) from g where c>1) as homonym_fiches,
+       (select count(*) from ln where v->>'st'='hochgeladen' and coalesce(v->>'fileId','')='') as ln_hochgeladen_ohne_datei,
+       (select count(*) from ln) as ln_eintraege
+```
+
 ## Valeurs
 
 | valeur | effet |
