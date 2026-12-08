@@ -47,13 +47,38 @@ export function c2Eintrag(v, eintraege) {
 //   material   → l'entrée de prod « material » (fil Materialwirtschaft)
 //   unterkunft, fahrzeug → onglet Profil (MaUnterkunftPanel, MaFahrzeugPanel « Panne melden »)
 //   abweichung → onglet Heute (MaAbweichungMelden)
-export function c2ProblemZiel(k, eintraege) {
+export function c2ProblemZiel(k, eintraege, { anker = false } = {}) {   // ma-audit-fix-1208 G6 : `anker` (sous la clé ma:audit_fix_1208) — l'onglet ET l'endroit du geste
   const e = (id) => (eintraege || []).find((x) => x.id === id) || null;
   const p = e("problem");
   if (k === "baustelle") return p;
   if (k === "material") return e("material");
   const tab = k === "abweichung" ? "heute" : (k === "unterkunft" || k === "fahrzeug") ? "profil" : null;
-  return tab && p ? { ...p, formular: { tab } } : null;
+  if (!tab || !p) return null;
+  return anker && PROBLEM_ANKER[k] ? { ...p, formular: { tab, anker: PROBLEM_ANKER[k] } } : { ...p, formular: { tab } };
+}
+
+// ma-audit-fix-1208 · G6 — « Problem melden › Fahrzeug / Unterkunft » ouvrait l'onglet Profil EN HAUT : le geste (Panne melden,
+// Schaden melden, Unterkunft melden) était plus bas, ou absent (pas de véhicule, pas de logement), et rien ne le disait. Sous la
+// clé, l'onglet s'ouvre puis la page défile jusqu'au GESTE s'il existe, sinon jusqu'à la SECTION (qui dit pourquoi il n'y en a pas :
+// « kein Fahrzeug », « keine Unterkunft zugeordnet »). Les ancres sont celles que le Profil pose déjà ; ProfilMaquette n'est pas touché.
+export const PROBLEM_ANKER = Object.freeze({
+  fahrzeug: Object.freeze(["fuhrpark-panne-melden-ma", "fuhrpark-schaden-melden-ma"]),
+  unterkunft: Object.freeze(["ma-unterkunft-problem", "mitarbeiter-unterkunft"]),
+});
+/** Attend que l'onglet ait peint, puis fait défiler jusqu'à la première ancre présente (dans l'ordre). Rend une promesse : l'ancre trouvée, ou null. */
+export function ankerAnsteuern(anker, { doc = typeof document === "undefined" ? null : document, versuche = 20, takt = 150, warte = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const liste = Array.isArray(anker) ? anker : [anker];
+  if (!doc || !liste.length) return Promise.resolve(null);
+  return (async () => {
+    for (let i = 0; i < versuche; i++) {
+      for (const a of liste) {
+        const el = doc.querySelector('[data-anker="' + String(a).replace(/"/g, "") + '"]');
+        if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch { /* vieux navigateur */ } return a; }
+      }
+      await warte(takt);
+    }
+    return null;
+  })();
 }
 
 // Les catégories de « Problem melden » (libellés de FORMS.problem, team.html).

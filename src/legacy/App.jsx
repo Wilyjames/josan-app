@@ -385,7 +385,7 @@ import NotificationBell from "../modules/notifications/components/NotificationBe
 // la personne EFFECTIVE et par identifiant. La garde n'est pas retirée, elle
 // est remplacée par plus fin ; la fonction reste exportée pour ses autres
 // lecteurs et pour son banc.
-import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { maVonAntrag } from "../modules/abwesenheit/wirkung.js"; import { auditFix1208An, glockenTag, ANHANG_OHNE_NETZ_TYPEN, ANHANG_OHNE_NETZ_TEXT, ANHANG_OHNE_NETZ_GLOCKE } from "../modules/ma/auditFix1208.js"; import { istEntscheidGlockeNach } from "../modules/zeitbefund/istAbweichungGlocke.js";   /* n°227a */ import BearbeitetGerade from "../modules/dispoteam/components/BearbeitetGerade.jsx";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx")); import "../modules/dispoteam/komm/kommRahmen.css"; import "../modules/dispoteam/komm/kommAudio.css"; import "../modules/dispoteam/komm/kommAnhang.css"; import "../modules/chat/components/geburtstagKarte.css"; import "../modules/dispoteam/komm/kommRubriken.css"; import "../modules/dispoteam/komm/kommZiele.css"; import "../modules/dispoteam/komm/blasenMenue.css";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id="josan-app-stil">) et la cascade changerait
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { maVonAntrag } from "../modules/abwesenheit/wirkung.js"; import { auditFix1208An, glockenTag, ANHANG_OHNE_NETZ_TYPEN, ANHANG_OHNE_NETZ_TEXT, ANHANG_OHNE_NETZ_GLOCKE, fzQrUrteil, VORLAGE_LESEFEHLER } from "../modules/ma/auditFix1208.js"; import { istEntscheidGlockeNach } from "../modules/zeitbefund/istAbweichungGlocke.js";   /* n°227a */ import BearbeitetGerade from "../modules/dispoteam/components/BearbeitetGerade.jsx";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx")); import "../modules/dispoteam/komm/kommRahmen.css"; import "../modules/dispoteam/komm/kommAudio.css"; import "../modules/dispoteam/komm/kommAnhang.css"; import "../modules/chat/components/geburtstagKarte.css"; import "../modules/dispoteam/komm/kommRubriken.css"; import "../modules/dispoteam/komm/kommZiele.css"; import "../modules/dispoteam/komm/blasenMenue.css";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id="josan-app-stil">) et la cascade changerait
 // 05.09.2026 · S23 (KONF2) — `abwesenheitDatumFehler` et son mot entrent AVANT
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
@@ -20344,12 +20344,12 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   // attribué reste affiché.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   useEffect(()=>{
-    if(!fzDeepId||fp.laedt||nurLesen)return;
-    const f=(fp.fahrzeuge||[]).find(x=>x.id===fzDeepId);
-    if(f)setSheetFz(f);
-    else if(fp.fahrzeuge&&fp.fahrzeuge.length)toast&&toast(tt("Fahrzeug nicht gefunden"),"err");
-    if(fp.fahrzeuge&&fp.fahrzeuge.length)onFzConsumed&&onFzConsumed();
-  },[fzDeepId,fp.laedt,fp.fahrzeuge]);
+    // ma-audit-fix-1208 G13 (clé ma:audit_fix_1208) : une liste illisible ou vide ne laisse plus le QR sans un mot (fzQrUrteil ; AUS = la règle d'hier, à l'identique)
+    const u=fzQrUrteil({fzDeepId,fp,nurLesen});
+    if(u.tun==="oeffnen")setSheetFz(u.fahrzeug);
+    else if(u.tun==="fehlt"||u.tun==="lesefehler")toast&&toast(tt(u.text),"err");
+    if(u.tun==="oeffnen"||u.tun==="fehlt"||u.tun==="lesefehler")onFzConsumed&&onFzConsumed();
+  },[fzDeepId,fp.laedt,fp.fahrzeuge,fp.fehler,fp.geladen]);
   const meins=(meinFahrzeug(fp,me&&{id:me.id,name:me.name})||{}).fahrzeug||null; // ABW-FUHRPARK-03 : le miroir d abord, puis l Ubernahme signee
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DU SIGNALEMENT DE PANNE.
   // UN geste = UNE clef : elle se frappe quand la boite a dit oui, elle sert a
@@ -21990,7 +21990,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
             Verwaltung — le MA la télécharge (1), la remplit (2), la
             re-téléverse ci-dessous (3), envoie (4) et suit le statut (5). */}
         {vorlage&&<button type="button" className="linkbtn no-print" style={{marginBottom:6}}
-          onClick={async()=>{const f=await getFile(vorlage.fileId);
+          onClick={async()=>{let f;try{f=await getFile(vorlage.fileId);}catch(e){if(!auditFix1208An())throw e;return setFehler(tt(VORLAGE_LESEFEHLER));}   /* ma-audit-fix-1208 CONFORT 5 (clé) : une lecture tombée se DIT dans la feuille (AUS : l'exception d'hier) */
             if(!f)return setFehler(tt("Datei nicht gefunden"));
             downloadDataUrl(vorlage.fname||"Urlaubsantrag-Vorlage",f.data);}}>
           📥 {tt("Offizielle Vorlage herunterladen")} ({vorlage.fname})</button>}

@@ -70,7 +70,18 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     await melden(s, "vorort");
     return true;
   };
+  // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un geste court pour CETTE Schicht, le second ne part pas
+  // (même règle que Heute, maHeute/checkin.js `UNTERWEGS`) ; AUS : comme avant.
+  const unterwegs = useRef(new Set());
   const statusGeste = async (s, key) => {
+    if (auditFix1208An()) {
+      if (unterwegs.current.has(s.ref)) return;
+      unterwegs.current.add(s.ref);
+      try { return await statusGesteRoh(s, key); } finally { unterwegs.current.delete(s.ref); }
+    }
+    return statusGesteRoh(s, key);
+  };
+  const statusGesteRoh = async (s, key) => {
     if (key === "vorort") { await check(s); return; }   // check dit déjà « Check-in gespeichert »
     const r = await melden(s, key);
     const st = CHECKIN_STATUS.find((x) => x.key === key);
@@ -106,7 +117,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
                     {!done && <button className="checkin-btn no-print" disabled={nurLesen || !!tagFehler}
                       style={{ flex: "1 1 150px", whiteSpace: "nowrap", width: "auto", minWidth: 0 }}
                       title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : (tagFehler ? tt(tagFehler) : undefined)}
-                      onClick={() => { if (nurLesen || tagFehler) return; check(s); }}>📍 {tt("Ich bin vor Ort")}</button>}
+                      onClick={() => { if (nurLesen || tagFehler) return; statusGeste(s, "vorort"); }}>📍 {tt("Ich bin vor Ort")}</button>}
                     {zeigeStatus && neben.map((st) => (
                       <button key={st.key} type="button" className={akt === st.key ? "btn-prim sm" : "btn-ghost sm"}
                         aria-pressed={akt === st.key} style={{ width: "auto", flex: "0 0 auto", whiteSpace: "nowrap" }}

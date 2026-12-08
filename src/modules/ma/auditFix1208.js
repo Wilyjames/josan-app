@@ -11,6 +11,8 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { berlinDatum } from "../../lib/dates.js";
+import { clean, gleicherName } from "../../lib/format.js";
+import { verlaufAkteur } from "../../lib/akteurKarte.js";
 
 export const AUDIT_FIX_1208 = "ma:audit_fix_1208";
 export function auditFix1208An() { try { return schalterAn(AUDIT_FIX_1208) === true; } catch { return false; } }
@@ -53,7 +55,15 @@ export function fzQrUrteil({ fzDeepId, fp, nurLesen = false, an = auditFix1208An
   if (liste.length) return { tun: "fehlt", text: FZ_QR_LEER };
   if (!an) return { tun: "warten" };
   if (fp.fehler || fp.lesefehler) return { tun: "lesefehler", text: FZ_QR_LESEFEHLER };
+  if (fp.geladen === false) return { tun: "warten" };   // pas encore de réponse : le lien attend
   return { tun: "fehlt", text: FZ_QR_LEER };
+}
+
+// ---------- CONFORT 8 : « Meine Meldungen » par la fiche ----------
+/** L'identifiant de la fiche de la session Mitarbeiter, si elle porte ce nom ; null sinon (ou clé AUS). */
+export function sitzungsMaIdFuer(name, an = auditFix1208An()) {
+  if (!an) return null;
+  try { const a = verlaufAkteur(); return a && String(a.drole || "") === "mitarbeiter" && clean(a.maId || "") && gleicherName(a.name, name) ? clean(a.maId) : null; } catch { return null; }
 }
 
 // ---------- CONFORT 5 : la Vorlage Urlaub ----------

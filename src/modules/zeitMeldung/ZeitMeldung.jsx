@@ -66,8 +66,8 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, fremd = null, sa
 }
 
 /** « Meine Meldungen » : ce que le Mitarbeiter a déposé, et où cela en est. */
-export function MeineMeldungen({ antraege, name }) {
-  const l = meineZeitMeldungen(antraege, name);
+export function MeineMeldungen({ antraege, name, maId = null }) {
+  const l = meineZeitMeldungen(antraege, name, maId);
   if (!l.length) return null;
   return (
     <section className="mx-card" data-anker="ma-stunden-meldungen">
