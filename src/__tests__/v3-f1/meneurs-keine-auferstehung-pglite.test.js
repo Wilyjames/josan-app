@@ -77,7 +77,8 @@ beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   const alle = migrationsListe();
-  for (const f of alle) if (f !== MIG) await spielen(db, f);
+  const NACH = ["20261208010200_uk_plan_kreis.sql"];   // 08.12 (M3 · uk-plan-kreis) : redéfinit uk_bedarf_fuehren À PARTIR du corps F1 — joué APRÈS MIG, sinon le « sans 192000 » porterait déjà F1
+  for (const f of alle) if (f !== MIG && !NACH.includes(f)) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await q("insert into auth.users (id, email) values ($1, 'kf@f1.test'), ($2, 'ma@f1.test'), ($3, 'uk@f1.test'), ($4, 'el@f1.test')", [KF, MA, UK, EL]);
@@ -94,7 +95,7 @@ beforeAll(async () => {
   rot.ksErst = await fuehren("ks"); rot.ukErst = await fuehren("uk");
   rot.ks = await szenario("ks"); rot.uk = await szenario("uk");
   rot.mitMig = alle.includes(MIG);
-  if (rot.mitMig) { await spielen(db, MIG); await spielen(db, MIG); }   // rejouable
+  if (rot.mitMig) { await spielen(db, MIG); await spielen(db, MIG); for (const f of NACH) if (alle.includes(f)) await spielen(db, f); }   // rejouable ; puis ce qui vient après F1 (clé 1208 AUS : même conduite)
   gruen.ks = await szenario("ks"); gruen.uk = await szenario("uk");
 }, 600_000);
 afterAll(async () => { if (db) await db.close(); });
