@@ -117,7 +117,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
               {foto && <small data-anker="arbeitsunfall.foto-name">{foto.name}</small>}</label>}
           </div>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="au-err" role="alert" hidden={!fehler}>{fehler ? tt(fehler.text) : ""}</p>
+            {fehler ? <p className="mx-sd-warn sm" id="au-err" role="alert">{tt(fehler.text)}</p> : null}{/* audit modA 08.12 : `hidden` perdait contre le display de .mx-sd-warn (pastille vide) */}
             <button className="mx-btn gold mx-c2-gefahr" type="button" data-anker="arbeitsunfall.senden" disabled={busy} onClick={senden}>
               {busy ? tt("Wird gesendet …") : tt("Unfall melden")}</button>
           </div>

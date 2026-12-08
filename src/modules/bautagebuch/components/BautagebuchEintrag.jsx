@@ -171,7 +171,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
               <button type="button" className="mx-lnk" onClick={ps.add}>＋ {tt("Person")}</button></div>
           </div>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="bt-err" role="alert" hidden={!fehler}>{fehler ? tt(fehler) : ""}</p>
+            {fehler ? <p className="mx-sd-warn sm" id="bt-err" role="alert">{tt(fehler)}</p> : null}{/* audit modA 08.12 : `hidden` perdait contre le display de .mx-sd-warn — une pastille rouge vide à côté du bouton (capture 440 px) */}
             <button className="mx-btn gold" type="button" disabled={busy || !!lesFehler} onClick={speichern}>
               {busy ? tt("Wird gespeichert …") : tt("Bautagebuch speichern")}</button>
           </div>
