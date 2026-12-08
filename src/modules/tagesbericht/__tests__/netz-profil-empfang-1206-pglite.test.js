@@ -148,7 +148,7 @@ async function geklingelt(db, palier, nr) {
 
 let W; let B; let HW; let aus; let base;
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen({ ohne: [P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] }), weltAufbauen({ ohne: [P1_MIGRATION, P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] })]);   // M3-P2 (07.12) : le lot 2 (20261207070500) repose les cinq corps après le lot 1 — hors du monde du lot 1 (hier : sans « ohne ») ; M3-P3 : + le lot 3 (hier : sans P3_MIGRATION)
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261208023000_netz_dossier_profil_aktuell.sql", P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] }), weltAufbauen({ ohne: ["20261208023000_netz_dossier_profil_aktuell.sql", P1_MIGRATION, P2_MIGRATION, P3_MIGRATION, SP_MIGRATION, ...V3_MIGRATIONEN] })]);   // M3-P2 (07.12) : le lot 2 (20261207070500) repose les cinq corps après le lot 1 — hors du monde du lot 1 (hier : sans « ohne ») ; M3-P3 : + le lot 3 (hier : sans P3_MIGRATION)   // lot DP (08.12) : + 20261208023000 (repose deux corps du lot 2 et netz_motor_dossiers, exige les lots 1 et 2) — ajout de liste
   await seed(W); await seed(B);
   HW = helfer(W);
 }, 240_000);
