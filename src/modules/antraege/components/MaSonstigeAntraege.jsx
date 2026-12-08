@@ -20,7 +20,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
-import { useSonstigeAntraege } from "../hooks.js";
+import { useSonstigeAntraege } from "../hooks.js"; import { tauschSchichten } from "../tauschSchichten.js"; import { heuteIso } from "../../../lib/dates.js"; import { auditFix1208An } from "../../ma/auditFix1208.js";   // ma-audit-fix-1208 : B2 (N, N+1, N+2, dès aujourd'hui), CONFORT 6 (clé)
 import {
   ANTRAG_TYP, typInfo, statusInfo, antragFehler, antraegeVon,
   schichtStartIso, puenktlichkeitInfo, schonEingecheckt, schichtFindetStatt, checkinTagFehler, checkinRef, vorschussAbzugText,
@@ -62,7 +62,16 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     if (r.ok && r.zeile) setStatus((alt) => ({ ...alt, [s.ref]: r.zeile }));
     return r;
   };
+  // ma-audit-fix-1208 CONFORT 6 (clé) : double appui — tant qu'un « vor Ort » court pour CETTE Schicht, le second ne part pas
+  // (même règle que Heute, maHeute/checkin.js `UNTERWEGS`) ; AUS : comme avant.
+  const unterwegs = useRef(new Set());
   const check = async (s) => {
+    if (!auditFix1208An()) return checkRoh(s);
+    if (unterwegs.current.has(s.ref)) return false;
+    unterwegs.current.add(s.ref);
+    try { return await checkRoh(s); } finally { unterwegs.current.delete(s.ref); }
+  };
+  const checkRoh = async (s) => {
     try {
       await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle, mitarbeiterName: me.name });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
@@ -130,7 +139,7 @@ const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "", schi
 // fixTyp : rend le formulaire pour UN seul type (Tausch OU Vorschuss) — les deux
 // sont désormais découplés en sections distinctes (Wortlaut 19.07 : « chez les MA
 // Tausch et Vorschuss doivent être décollés »).
-function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = false }) {
+function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, nurLesen = false }) {   // B2 : `weeks` = les semaines du MA (N, N+1, N+2 en sont tirées) ; sans elles, la semaine `week` comme avant
   const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
   const [datei, setDatei] = useState(null);
   const fRef = useRef();
@@ -192,7 +201,9 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   //
   // On réutilise le même relevé que le Check-in (`weekEinsaetze` filtré sur
   // son nom) : une seule façon de lire « mes Schichten de la semaine ».
+  const heute = heuteIso();
   const meineSchichten = useMemo(() => {
+    if (weeks) return tauschSchichten({ weeks, me, heute });   // B2
     if (!week || !me) return [];
     return weekEinsaetze(week)
       // n°244 : on n'échange pas un jour qui n'a lieu pour personne — même
@@ -210,8 +221,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
         };
       })
       .sort((a, b) => a.tag - b.tag);
-  }, [week, me]);
-  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;
+  }, [week, weeks, me, heute]);
+  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;   // B2 : la liste ne porte que des Schichten d'aujourd'hui ou après — une Schicht passée (minuit franchi) n'est plus choisie ; la règle de forme `antragFehler(…, { heute })` le dit aussi
   const stellen = async () => {
     // S10 — la première serrure : tant que l'envoi n'est pas revenu, l'écran
     // n'émet plus. Un second clic ne fabrique rien du tout.
@@ -256,7 +267,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
   // `antragStellen` appelle la même règle AVEC `schichtRef` : l'écran était
   // plus strict que lui. Depuis la décision 37, les deux exigent la Schicht,
   // et cette ligne reste ce qui les fait dire la même chose au même instant.
-  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt });
+  const fehler = antragFehler({ ...f, mitarbeiterId: me.id, schichtRef: gewaehlt }, { heute: heuteIso() });   // revue (réserve 1) : la garde des dates passées (B2) aussi au bouton
   return (
     <div>
       {!fixTyp &&
@@ -285,7 +296,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
               {meineSchichten.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
             </JosanWahl>
             {!meineSchichten.length &&
-              <span className="fns">{tt("Diese Woche keine eingeplanten Schichten.")}</span>}
+              <span className="fns">{tt(weeks ? "Keine kommenden Schichten in den nächsten drei Wochen." : "Diese Woche keine eingeplanten Schichten.")}</span>}
           </label>}
         {f.typ === "tausch" &&
           <label className="lbl">{tt("Tausch mit")} *
@@ -337,7 +348,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
 //  de Check-in : le Check-in dit « je suis SUR PLACE », un fait de présence
 //  que seule sa présence peut créer. Ses demandes déjà déposées, elles,
 //  restent listées et lues.
-export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, onZurueck, ansicht = "checkin", nurLesen = false }) {
+export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks = null, toast, onZurueck, ansicht = "checkin", nurLesen = false }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id)
     .filter((a) => ansicht === "tausch" || ansicht === "vorschuss" ? a.typ === ansicht : false), [sa.antraege, me, ansicht]);
@@ -449,7 +460,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           {onZurueck && <span className="sec-act no-print"><button className="btn-ghost sm" onClick={onZurueck}>← {tt("Zurück")}</button></span>}
         </div>
         <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Zuerst sagt dein Kollege zu, dann entscheidet die Einsatzleitung.")}</div>
-          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} nurLesen={nurLesen} /></div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} weeks={weeks} nurLesen={nurLesen} /></div>
       </section>}
 
       {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes

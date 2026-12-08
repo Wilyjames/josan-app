@@ -15,7 +15,10 @@
 //  Le geste recharge la page : la session reste (elle est au magasin), et la
 //  cloche, le plan, tout se relit.
 // ============================================================
-import { eingabeLaeuft, eingabeImDom } from "./neue-version.js";
+import { saisieLaeuftIrgendwo } from "./neue-version.js";   // ma-audit-fix-1208 G7 : la même garde que la mise à jour à l'ouverture (entwurf tapé, Datei-/Kamerawahl offen) — la main seule ne retient pas
+import { tt } from "../../i18n.js";   // CONFORT 4 (clé ma:audit_fix_1208, AUS) : les mots de la pastille passent par tt() comme le reste de l'app — allemand seul, tt() est une identité, aucun dictionnaire
+import { auditFix1208An } from "../ma/auditFix1208.js";
+const wort = (s) => (typeof tt === "function" && typeof auditFix1208An === "function" && auditFix1208An() ? tt(s) : s);   // AUS : le mot d'hier, tel quel ; un banc qui colle les sources sans leurs imports (rev-pwa) garde le mot allemand
 
 export const SEUIL_PX = 90;
 export const MAX_PX = 140;
@@ -42,10 +45,10 @@ export function obenAngekommen(ziel, dokument = typeof document === "undefined" 
 
 /** Ce que le geste fera au relâcher (pur, pour le banc). */
 export function ziehenUrteil({ weg, online = true, eingabe = false, quer = 0 }) {
-  if (!(weg >= SEUIL_PX) || Math.abs(quer) > weg) return { tun: "nichts", text: "Zum Aktualisieren ziehen" };
-  if (eingabe) return { tun: "nichts", text: "Eingabe läuft — erst speichern" };
-  if (!online) return { tun: "nichts", text: "Offline — Aktualisieren nicht möglich" };
-  return { tun: "neuladen", text: "Loslassen zum Aktualisieren" };
+  if (!(weg >= SEUIL_PX) || Math.abs(quer) > weg) return { tun: "nichts", text: wort("Zum Aktualisieren ziehen") };
+  if (eingabe) return { tun: "nichts", text: wort("Eingabe läuft — erst speichern") };
+  if (!online) return { tun: "nichts", text: wort("Offline — Aktualisieren nicht möglich") };
+  return { tun: "neuladen", text: wort("Loslassen zum Aktualisieren") };
 }
 
 let installiert = false;
@@ -72,7 +75,7 @@ export function ziehenZumAktualisierenInstallieren({ w = typeof window === "unde
   };
   const verbergen = () => { if (pille) { pille.remove(); pille = null; } };
   const urteil = () => ziehenUrteil({ weg, quer, online: w.navigator ? w.navigator.onLine !== false : true,
-    eingabe: eingabeLaeuft() || eingabeImDom(d) });
+    eingabe: saisieLaeuftIrgendwo(d, { ohneHand: true }) });
   const an = (e) => {
     if (!e.touches || e.touches.length !== 1) { start = null; return; }
     start = obenAngekommen(e.target, d) ? e.touches[0].clientY : null;
@@ -88,7 +91,7 @@ export function ziehenZumAktualisierenInstallieren({ w = typeof window === "unde
     if (start == null) return;
     const u = urteil();
     start = null; weg = 0;
-    if (u.tun === "neuladen") { zeigen("Wird aktualisiert …", 1); neuladen(); return; }
+    if (u.tun === "neuladen") { zeigen(wort("Wird aktualisiert …"), 1); neuladen(); return; }
     verbergen();
   };
   w.addEventListener("touchstart", an, { passive: true });

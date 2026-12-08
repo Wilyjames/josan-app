@@ -8,17 +8,18 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
-import { gespraechTerminMaZeigen, gespraechTermineLesen, gespraechTerminText } from "../gespraechTermin.js";
+import { gespraechTerminMaZeigen, gespraechTermineLesen, gespraechTerminText, istUnlesbar, GESPRAECH_UNLESBAR_TEXT } from "../gespraechTermin.js";   // ma-audit-fix-1208 G5 : « illisible » se dit
+const Unlesbar = () => <div className="hint" data-anker="ma-gespraech-termin-unlesbar">📅 {tt(GESPRAECH_UNLESBAR_TEXT)}</div>;
 
 function Zeile({ antrag }) {
-  const [t, setT] = useState(null);
+  const [t, setT] = useState(null); const [unlesbar, setUnlesbar] = useState(false);
   useEffect(() => {
     let lebt = true;
-    gespraechTermineLesen().then((l) => { if (lebt) setT((l || []).find((x) => x && x.antrag_id === String(antrag.id).trim()) || null); });
+    gespraechTermineLesen().then((l) => { if (lebt) { setUnlesbar(istUnlesbar(l)); setT((l || []).find((x) => x && x.antrag_id === String(antrag.id).trim()) || null); } });
     return () => { lebt = false; };
   }, [antrag.id]);
   const text = gespraechTerminText(t, berlinZeit);
-  if (!text) return null;
+  if (!text) return unlesbar ? <Unlesbar /> : null;
   return <div className="hint" data-anker="ma-gespraech-termin"><b>📅 {tt("Gesprächstermin")}:</b> {text}{t.abgesagt ? " · " + tt("abgesagt") : ""}</div>;
 }
 
@@ -39,10 +40,10 @@ function Zeile2({ antrag }) {
   const [t, setT] = useState(null);
   const [runde, setRunde] = useState(0);
   const [laeuft, setLaeuft] = useState(false);
-  const [fehler, setFehler] = useState("");
+  const [fehler, setFehler] = useState(""); const [unlesbar, setUnlesbar] = useState(false);
   useEffect(() => {
     let lebt = true;
-    gespraechTermine2Lesen().then((l) => { if (lebt) setT((l || []).find((x) => x && x.antrag_id === String(antrag.id).trim()) || null); });
+    gespraechTermine2Lesen().then((l) => { if (lebt) { setUnlesbar(istUnlesbar(l)); if (!istUnlesbar(l) || !t) setT((l || []).find((x) => x && x.antrag_id === String(antrag.id).trim()) || null); } });   // G5 : une relecture tombée ne fait pas disparaître le Termin déjà lu
     return () => { lebt = false; };
   }, [antrag.id, runde]);
   const bestaetigen = useCallback(async () => {
@@ -53,7 +54,7 @@ function Zeile2({ antrag }) {
     setRunde((n) => n + 1);
   }, [t]);
   const text = gespraechTerminText(t, berlinZeit);
-  if (!text) return null;
+  if (!text) return unlesbar ? <Unlesbar /> : null;
   const z = gespraechTerminZustand(t);
   return (<div className="hint" data-anker="ma-gespraech-termin" data-zustand={z.abgesagt ? "abgesagt" : z.bestaetigt ? "bestaetigt" : "offen"}>
     <b>📅 {tt("Gesprächstermin")}:</b> {text} · {gespraechZustandText(t)}

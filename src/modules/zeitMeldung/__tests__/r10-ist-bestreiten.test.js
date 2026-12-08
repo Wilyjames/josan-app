@@ -133,7 +133,7 @@ async function glocken(typ, payload = {}) {
   const gesendet = [];
   const notificationsRepository = { sende: async (n) => { gesendet.push(n); return n; }, sendeAlle: async (l) => { for (const n of l || []) gesendet.push(n); return l; } };
   const S = { ...antraegeLogic, ...einreichenZiel, typ, name: "Test Person", antragId: "r10-a1", payload: { von: "2026-11-03", ...payload },
-    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository, luAn, LU_SCHALTER, tt: (s) => s, console: { ...console, warn: () => {} } };
+    auOhneNetz: false, KRANK_AU_OHNE_NETZ_GLOCKE, notificationsRepository, luAn, LU_SCHALTER, dokOhneNetz: false, ANHANG_OHNE_NETZ_GLOCKE: "", glockenTag: (x) => x,   /* ma-audit-fix-1208 : le bloc lit aussi le jour lisible (CONFORT 2, clé AUS = le texte tel quel) et le mot « sans document » (G2) */ tt: (s) => s, console: { ...console, warn: () => {} } };
   await new Function("S", "with(S){" + glockenBlock() + "}")(S);
   await new Promise((res) => setTimeout(res, 0));
   return gesendet.map((n) => n.an).sort();

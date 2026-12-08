@@ -148,7 +148,7 @@ describe("S37 · le trou de réseau ne fabrique ni deux demandes ni une fausse h
     expect(APP, "le dépôt le REPREND au lieu d'en forger un neuf").toMatch(
       /const antragId=payload\.entwurfId\|\|\("a"\+Date\.now\(\)\);/);
     expect(APP, "et un id déjà déposé n'écrit pas de seconde ligne").toMatch(
-      /if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return;\}/);
+      /if\(antraege\.some\(x=>x&&x\.id===antragId\)\)\{setModal\(null\);return\{ok:true,doppelt:true\};\}/);   // ma-audit-fix-1208 (B1/G1) : la porte rend un verdict ; le rejeu reste un succès sans seconde ligne
   });
 
   it("⑫ l'heure est celle du GESTE, pas celle de l'écriture", () => {

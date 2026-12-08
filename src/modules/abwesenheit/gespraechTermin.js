@@ -181,16 +181,23 @@ export async function gespraechTerminMaVersuch(antrag, { client = bancClient, fr
 
 let termineMerk = null;
 /** Les Gesprächstermine de la session (MA demandeur ou décideur), lus au plus une fois par minute ; [] si la porte refuse. */
+// ma-audit-fix-1208 G5 — « ILLISIBLE » N'EST PAS « AUCUN TERMIN ». Une lecture refusée rendait [] — la ligne se taisait comme
+// s'il n'y avait rien — et ce [] restait en mémoire une minute. Elle rend désormais une liste VIDE MARQUÉE (`unlesbar: true`,
+// les appelants qui font `(l || []).find` ne voient pas de différence) et n'est PAS gardée : la lecture suivante réessaie.
+export function unlesbareListe() { const l = []; Object.defineProperty(l, "unlesbar", { value: true }); return l; }
+export const istUnlesbar = (l) => !!(l && l.unlesbar === true);
+export const GESPRAECH_UNLESBAR_TEXT = "Gesprächstermin konnte nicht gelesen werden — bitte später erneut öffnen.";
 export function gespraechTermineLesen({ client = bancClient, jetzt = Date.now() } = {}) {
   if (termineMerk && jetzt - termineMerk.am < 60000) return termineMerk.p;
   const p = (async () => {
     try {
       const sb = client || (await import("../../supabase.js")).supabase;
       const { data, error } = await sb.rpc("gespraech_termine_lesen");
-      return !error && Array.isArray(data) ? data : [];
-    } catch { return []; }
+      return !error && Array.isArray(data) ? data : unlesbareListe();
+    } catch { return unlesbareListe(); }
   })();
-  termineMerk = { am: jetzt, p };
+  const merk = { am: jetzt, p }; termineMerk = merk;
+  p.then((l) => { if (istUnlesbar(l) && termineMerk === merk) termineMerk = null; });
   return p;
 }
 /** Oublie la lecture (après une pose, et pour le banc). */
@@ -281,10 +288,11 @@ export function gespraechTermine2Lesen({ client = bancClient, jetzt = Date.now()
     try {
       const sb = client || (await import("../../supabase.js")).supabase;
       const { data, error } = await sb.rpc("gespraech_termine_lesen_2");
-      return !error && Array.isArray(data) ? data : [];
-    } catch { return []; }
+      return !error && Array.isArray(data) ? data : unlesbareListe();
+    } catch { return unlesbareListe(); }
   })();
-  termine2Merk = { am: jetzt, p };
+  const merk = { am: jetzt, p }; termine2Merk = merk;
+  p.then((l) => { if (istUnlesbar(l) && termine2Merk === merk) termine2Merk = null; });   // G5 : un échec n'est pas gardé
   return p;
 }
 /** Oublie les deux lectures (après une écriture, et pour le banc). */
@@ -304,10 +312,10 @@ async function gespraechRpc(fn, args, client) {
   try {
     const sb = client || bancClient || (await import("../../supabase.js")).supabase;
     const { data, error } = await sb.rpc(fn, args);
-    if (error) { console.warn("[gespraech] " + fn, error && error.message); return { ok: false, fehler: gespraechTerminFehlerText(error), code: error.code || null }; }
+    if (error) { console.warn("[gespraech] " + fn, error && error.message); gespraechTermine2Vergessen(); return { ok: false, fehler: gespraechTerminFehlerText(error), code: error.code || null }; }   // ma-audit-fix-1208 G5 : sur refus (PT409 : le Termin a changé), la relecture doit LIRE — pas la minute gardée
     gespraechTermine2Vergessen();
     return { ok: true, data };
-  } catch (e) { console.warn("[gespraech] " + fn, e); return { ok: false, fehler: gespraechTerminFehlerText(null), code: null }; }
+  } catch (e) { console.warn("[gespraech] " + fn, e); gespraechTermine2Vergessen(); return { ok: false, fehler: gespraechTerminFehlerText(null), code: null }; }
 }
 
 /** Le décideur déplace : la saisie de la boîte (lokal, bis, ort) → { ok, data: version } | { ok: false, fehler }. */

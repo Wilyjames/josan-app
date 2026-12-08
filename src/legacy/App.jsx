@@ -385,7 +385,7 @@ import NotificationBell from "../modules/notifications/components/NotificationBe
 // la personne EFFECTIVE et par identifiant. La garde n'est pas retirée, elle
 // est remplacée par plus fin ; la fonction reste exportée pour ses autres
 // lecteurs et pour son banc.
-import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { istEntscheidGlockeNach } from "../modules/zeitbefund/istAbweichungGlocke.js";   /* n°227a */ import BearbeitetGerade from "../modules/dispoteam/components/BearbeitetGerade.jsx";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx")); import "../modules/dispoteam/komm/kommRahmen.css"; import "../modules/dispoteam/komm/kommAudio.css"; import "../modules/dispoteam/komm/kommAnhang.css"; import "../modules/chat/components/geburtstagKarte.css"; import "../modules/dispoteam/komm/kommRubriken.css"; import "../modules/dispoteam/komm/kommZiele.css"; import "../modules/dispoteam/komm/blasenMenue.css";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id="josan-app-stil">) et la cascade changerait
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js"; import { maVonAntrag } from "../modules/abwesenheit/wirkung.js"; import { auditFix1208An, glockenTag, ANHANG_OHNE_NETZ_TYPEN, ANHANG_OHNE_NETZ_TEXT, ANHANG_OHNE_NETZ_GLOCKE, fzQrUrteil, VORLAGE_LESEFEHLER } from "../modules/ma/auditFix1208.js"; import { istEntscheidGlockeNach } from "../modules/zeitbefund/istAbweichungGlocke.js";   /* n°227a */ import BearbeitetGerade from "../modules/dispoteam/components/BearbeitetGerade.jsx";   /* F4 (11.11.2026, lot E) */ import { dispoNachrichtenRepository } from "../modules/dispoteam/repository.js"; import { usePostfachUngelesen } from "../modules/dispoteam/komm/postfachZahl.js"; import { dispoTeamOeffnen } from "../modules/dispoteam/logic.js"; import DispoTeamKopf from "../modules/dispoteam/components/DispoTeamKopf.jsx"; const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx")); import "../modules/dispoteam/komm/kommRahmen.css"; import "../modules/dispoteam/komm/kommAudio.css"; import "../modules/dispoteam/komm/kommAnhang.css"; import "../modules/chat/components/geburtstagKarte.css"; import "../modules/dispoteam/komm/kommRubriken.css"; import "../modules/dispoteam/komm/kommZiele.css"; import "../modules/dispoteam/komm/blasenMenue.css";   // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code) se charge à la demande, préchargé au repos (lib/faulVorladen.js, FAUL_ZIELE) ; ses feuilles restent ICI, dans la feuille du démarrage et dans le même ordre : chargées avec l'écran, elles passeraient APRÈS la feuille de l'app (<style id="josan-app-stil">) et la cascade changerait
 // 05.09.2026 · S23 (KONF2) — `abwesenheitDatumFehler` et son mot entrent AVANT
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
@@ -13451,11 +13451,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
       dateien:a.fileId?[a.fileId]:null}).catch(e=>console.warn("[antraege] Verlauf",e));
     // n°214 : le motif part chez le DEMANDEUR, pas seulement au journal —
     // meme doctrine que lnNotify pour le LN refuse.
-    if(status==="abgelehnt"&&a){const m=(ft3()&&a.maId&&maVonId(data&&data.stammdaten,a.maId))||maByName(data&&data.stammdaten,a.name);
+    if(status==="abgelehnt"&&a){const m=maVonAntrag(a,data&&data.stammdaten);   /* ma-audit-fix-1208 G4 : par maId d'abord (comme wirkung.js), le nom en repli — couvre aussi la recherche par maId de la tranche 3 (ft3), sans clé */
       if(m){const L=m.sprache||"de";
         const msgA={id:"abw:"+a.id+":abgelehnt:"+(((tor.antraege||[]).find(x=>x&&x.id===a.id)||{}).entschieden||""),maId:m.id,name:a.name,from:"dispo",topic:"antrag",   /* P095-F2 : clef dérivée de l Antrag et de sa décision — posé une fois, reposé une seule fois sur la liste fraîche si setMsgs rend false */
           text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von?String(a.von).slice(0,10).split("-").reverse().join("."):""}${a.bis&&a.bis!==a.von?" → "+String(a.bis).slice(0,10).split("-").reverse().join("."):""}${grund?`: ${grund}`:""}`,
-          ts:new Date().toISOString(),rd:true,rm:false};Promise.resolve(setMsgs(alt=>nachrichtEinfuegen(alt||msgs||[],msgA))).then(ok=>ok===false?setMsgs(alt=>nachrichtEinfuegen(alt||[],msgA)):ok).catch(e=>{if(ft3()){console.warn("[antraege] Ablehnung an den Antragsteller",e);toast(tt("Nachricht an den Antragsteller nicht gespeichert"),"warn");}});}}
+          ts:new Date().toISOString(),rd:true,rm:false};Promise.resolve(setMsgs(alt=>nachrichtEinfuegen(alt||msgs||[],msgA))).then(ok=>ok===false?setMsgs(alt=>nachrichtEinfuegen(alt||[],msgA)):ok).catch(e=>{if(ft3()){console.warn("[antraege] Ablehnung an den Antragsteller",e);toast(tt("Nachricht an den Antragsteller nicht gespeichert"),"warn");}});notificationsRepository.sende({an:"ma:"+m.id,typ:"antrag_entschieden",prioritaet:"wichtig",id:msgA.id,titel:msgA.text.split(" · ")[0],text:msgA.text,ziel:{tab:"antr"}}).catch(()=>{});}}   /* ma-audit-fix-1208 G3 : le refus SONNE aussi (cloche + push), comme les autres décisions (wirkung.js, AUD-D06-G2-004) */
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -19661,7 +19661,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
     // portes touchent de l'argent (Vorschuss, Kraftstoff). La garde est ICI,
     // avant le fichier, le journal ET la notification : un dépôt à moitié
     // fait laisserait une trace sans demande.
-    if(nurLesen)return sperrHinweis();
+    if(nurLesen)return sperrHinweis(),{ok:false};   // ma-audit-fix-1208 B1/G1 : la porte rend un VERDICT ({ok}) ; la feuille ne se ferme que sur un oui explicite (revue, réserve 5 : la lecture seule rend {ok:false})
     // 05.09.2026 · S23 (KONF2) — LA FORME DE LA PÉRIODE, AVANT TOUT LE RESTE.
     // Mesuré à l'écran : un Urlaubsantrag pour le 05.10.2026 est entré sous
     // « 61005-02-20 » (le champ date de Chrome, clavier allemand, avale la
@@ -19669,7 +19669,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
     // journal, quatre cloches, accord, compteur. Le refus tombe ici, avant le
     // fichier joint, et le modal reste OUVERT (n°124).
     const dFehler=abwesenheitDatumFehler({typ,von:payload.von,bis:payload.bis||payload.von});
-    if(dFehler)return toast(datumFehlerWort(dFehler),"err");
+    if(dFehler){const t=datumFehlerWort(dFehler);toast(t,"err");return{ok:false,fehler:t};}
     // 05.09.2026 · S25 — LA MÊME RÈGLE, LA PORTE DU TÉLÉPHONE. S36 a posé la
     // garde du chevauchement sur la saisie BUREAU ; le dépôt du Mitarbeiter,
     // lui, n'en avait aucune — et c'est par là que S25 fait entrer sa seconde
@@ -19680,10 +19680,10 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
     // la période en conflit nommée.
     const konflikt=abwesenheitUeberschneidung(antraege,
       {typ,name,von:payload.von,bis:payload.bis||payload.von});
-    if(konflikt)return toast(ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt)),"err");
-    try{
-      let auOhneNetz=false;if(payload.fileAtt){const fid=uid();if(typ==="krank")auOhneNetz=!(await anhangOderOhneNetz(fid,payload.fileAtt)).gespeichert;else await saveFile(fid,payload.fileAtt);   // K1-OFFLINE 02-H3 : sans réseau, la Krankmeldung part sans la photo, et le dit (lib/files.js, fin)
-        if(!auOhneNetz){payload.fileId=fid;payload.fname=payload.fileAtt.name;}delete payload.fileAtt;}
+    if(konflikt){const t=ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt));toast(t,"err");return{ok:false,fehler:t};}
+    let geschrieben=false;try{
+      let auOhneNetz=false,dokOhneNetz=false;if(payload.fileAtt){const fid0=uid(),ein=auditFix1208An();let fid=fid0;if(ANHANG_OHNE_NETZ_TYPEN.includes(typ)){const an=await anhangOderOhneNetz(fid0,payload.fileAtt,...(ein?[{einmal:true,nurIn:"state:antraege"}]:[]));if(an.gespeichert)fid=an.id||fid0;else if(typ==="krank")auOhneNetz=true;else dokOhneNetz=true;}else fid=ein?await saveFile(fid0,payload.fileAtt,{einmal:true,nurIn:"state:antraege"}):(await saveFile(fid0,payload.fileAtt),fid0);   // K1-OFFLINE 02-H3 : sans réseau, la Krankmeldung part sans la photo, et le dit (lib/files.js, fin)   /* ma-audit-fix-1208 G2 : Sonstige et Vorschuss partent aussi sans le document hors réseau (et le disent) ; CONFORT 3 (clé) : le même contenu n'entre qu'une fois (saveFile einmal) */
+        if(!auOhneNetz&&!dokOhneNetz){payload.fileId=fid;payload.fname=payload.fileAtt.name;}delete payload.fileAtt;}
       // ============================================================
       //  05.09.2026 · S37 — LE FUNKLOCH ET LE DOUBLE DÉPÔT.
       //
@@ -19706,7 +19706,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
       const antragId=payload.entwurfId||("a"+Date.now());
       const erstelltIso=payload.erstellt||new Date().toISOString();
       delete payload.entwurfId;delete payload.erstellt;
-      if(antraege.some(x=>x&&x.id===antragId)){setModal(null);return;}
+      if(antraege.some(x=>x&&x.id===antragId)){setModal(null);return{ok:true,doppelt:true};}
       // 05.09.2026 · S36, 3e ouverture — LA GARDE DÉFINITIVE EST DANS LA PORTE.
       // La garde du haut prévient TÔT (avant le fichier, le journal, la cloche),
       // sur la liste du rendu. La porte, elle, relit l'état des absences JUSTE
@@ -19720,13 +19720,13 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
       const neu=antragMitMaId({id:antragId,typ,name,status:"eingereicht",erstellt:erstelltIso,...payload},me);   // HF 22.11 : sous antraege:ma_antrag_maid_1122, le dépôt porte maId (antraege_eigen_strikt)
       const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});
       // S23 (KONF2) : le dernier mot de la porte sur la forme de la période.
-      if(tor.datumFehler)return toast(datumFehlerWort(tor.datumFehler),"err");
+      if(tor.datumFehler){const t=datumFehlerWort(tor.datumFehler);toast(t,"err");return{ok:false,fehler:t};}
       // n°124 : le refus se lit là où le geste a eu lieu — le modal reste OUVERT.
       if(tor.konflikt)
-        return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err"); if(tor.vorschussHeute)return toast(tt(vorschussHeuteSchonText({...tor.vorschussHeute,createdAt:tor.vorschussHeute.createdAt||tor.vorschussHeute.erstellt})),"err");   /* AUDIT2-1113 A2-ma-03 : 2e Vorschuss du jour, la feuille reste ouverte */
-      if(!tor.ok){toast(tt("Nicht gespeichert"),"err");if(!FIX4())setModal(null);return;}if(tor.doppelt){setModal(null);return;}
+        {const t=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt));toast(t,"err");return{ok:false,fehler:t};} if(tor.vorschussHeute){const t=tt(vorschussHeuteSchonText({...tor.vorschussHeute,createdAt:tor.vorschussHeute.createdAt||tor.vorschussHeute.erstellt}));toast(t,"err");return{ok:false,fehler:t};}   /* AUDIT2-1113 A2-ma-03 : 2e Vorschuss du jour, la feuille reste ouverte */
+      if(!tor.ok){toast(tt("Nicht gespeichert"),"err");if(!FIX4())setModal(null);return{ok:false,fehler:tt("Nicht gespeichert")};}if(tor.doppelt){setModal(null);return{ok:true,doppelt:true};}   /* ma-audit-fix-1208 G1 : un refus ne ferme plus la feuille */
       setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
-      // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
+      geschrieben=true;      // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
       logEreignis({domaene:"antraege",aktion:"antrag_eingereicht",
         akteur:name,rolle:"mitarbeiter",nachher:"eingereicht",
@@ -19751,18 +19751,18 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
         sonstige:["dispo:teamleiter"],nachmeldung:["dispo:einsatzleiter"],reklamation:["dispo:lohn"]};   /* T05 : = ZEIT_MELDUNG_ZIELE (modules/zeitMeldung/logic.js) */
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
-        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};
+        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"};const glockeNz=auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:dokOhneNetz?ANHANG_OHNE_NETZ_GLOCKE:"";   /* G2 : le mot « sans document » de la cloche */
       const glocken=[];for(const an of new Set([...antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d),...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...antragGlockeAuch(typ,payload)]))   /* R10 nuit 21.11 (antraege/logic.js) */   /* P005-02 (11.11.2026) : la règle de la maison (décision du 09.11, comme antraege/repository.js) ; aucun destinataire d avant n est retiré */
         glocken.push({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
           id:antragGlockenId(antragId,an.split(":")[1]),
           titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
-          text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
-            +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
-          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
-      toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(FIX4()?tt(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"):(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet")));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */
-    }catch(err){toast(err.message,"err");}};
+          text:name+(payload.von?` · ab ${glockenTag(payload.von)}`:"")+(payload.bis?` bis ${glockenTag(payload.bis)}`:"")
+            +(payload.grund?` — ${payload.grund}`:"")+glockeNz,
+          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn"),{ok:true};if(dokOhneNetz)return toast(tt(ANHANG_OHNE_NETZ_TEXT),"warn"),{ok:true};
+      toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(FIX4()?tt(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"):(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet")));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */return{ok:true};
+    }catch(err){toast(err.message,"err");return{ok:geschrieben,fehler:err.message};}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
   const bdNeu=!!bdId&&!(msgs||[]).some(m=>m.id===bdId);
@@ -20344,12 +20344,12 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   // attribué reste affiché.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   useEffect(()=>{
-    if(!fzDeepId||fp.laedt||nurLesen)return;
-    const f=(fp.fahrzeuge||[]).find(x=>x.id===fzDeepId);
-    if(f)setSheetFz(f);
-    else if(fp.fahrzeuge&&fp.fahrzeuge.length)toast&&toast(tt("Fahrzeug nicht gefunden"),"err");
-    if(fp.fahrzeuge&&fp.fahrzeuge.length)onFzConsumed&&onFzConsumed();
-  },[fzDeepId,fp.laedt,fp.fahrzeuge]);
+    if(!fzDeepId||fp.laedt||nurLesen)return;   // ma-audit-fix-1208 G13 (clé ma:audit_fix_1208) : une liste illisible ou vide ne laisse plus le QR sans un mot (fzQrUrteil ; AUS = la règle d'hier, à l'identique)
+    const u=fzQrUrteil({fzDeepId,fp,nurLesen});
+    if(u.tun==="oeffnen")setSheetFz(u.fahrzeug);
+    else if(u.tun==="fehlt"||u.tun==="lesefehler")toast&&toast(tt(u.text),"err");
+    if(u.tun==="oeffnen"||u.tun==="fehlt"||u.tun==="lesefehler")onFzConsumed&&onFzConsumed();
+  },[fzDeepId,fp.laedt,fp.fahrzeuge,fp.fehler,fp.geladen]);
   const meins=(meinFahrzeug(fp,me&&{id:me.id,name:me.name})||{}).fahrzeug||null; // ABW-FUHRPARK-03 : le miroir d abord, puis l Ubernahme signee
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DU SIGNALEMENT DE PANNE.
   // UN geste = UNE clef : elle se frappe quand la boite a dit oui, elle sert a
@@ -21504,7 +21504,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
   // même écran ; le Check-in reste une action autonome.
   if(["tausch","vorschuss","checkin"].includes(bereich)){const twi=weekIndexForDate(data,today0());
     return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter} nurLesen={nurLesen}
-      week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>zurueckZuTeam&&onTeam?onTeam():setBereich(null)}/>;}
+      week={twi>=0?data.weeks[twi]:null} weeks={data.weeks||[]} toast={toast} ansicht={bereich} onZurueck={()=>zurueckZuTeam&&onTeam?onTeam():setBereich(null)}/>;}
   return(<div data-anker="ma-antr">
     <div className="antr-btns four antr-separated">
       <button className="kf-entry" data-anker="ma-antrag-kraftstoff" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
@@ -21990,7 +21990,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
             Verwaltung — le MA la télécharge (1), la remplit (2), la
             re-téléverse ci-dessous (3), envoie (4) et suit le statut (5). */}
         {vorlage&&<button type="button" className="linkbtn no-print" style={{marginBottom:6}}
-          onClick={async()=>{const f=await getFile(vorlage.fileId);
+          onClick={async()=>{let f;try{f=await getFile(vorlage.fileId);}catch(e){if(!auditFix1208An())throw e;return setFehler(tt(VORLAGE_LESEFEHLER));}   /* ma-audit-fix-1208 CONFORT 5 (clé) : une lecture tombée se DIT dans la feuille (AUS : l'exception d'hier) */
             if(!f)return setFehler(tt("Datei nicht gefunden"));
             downloadDataUrl(vorlage.fname||"Urlaubsantrag-Vorlage",f.data);}}>
           📥 {tt("Offizielle Vorlage herunterladen")} ({vorlage.fname})</button>}
