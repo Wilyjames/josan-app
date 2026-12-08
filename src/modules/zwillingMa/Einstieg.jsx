@@ -15,11 +15,11 @@ const Laedt = () => <p role="status" style={{ margin: "8px 0" }}>{tt("Wird gelad
 export function MeinStandZeile({ nurLesen = false, onOeffnen, Ic = null }) {
   if (!maErweitertAn() || nurLesen) return null;
   return (
-    <button type="button" className="mx-row" data-anker="ma-kopf-mein-stand" onClick={onOeffnen}>
+    <div className="mx-rows" data-anker="ma-kopf-mein-stand-zeile"><button type="button" className="mx-row" data-anker="ma-kopf-mein-stand" onClick={onOeffnen}>
       <span className="mx-ri" aria-hidden="true">{Ic ? <Ic n="inbox" /> : null}</span>
       <span className="mx-tx"><b>{tt("Mein Stand")}</b><small>{tt("Was läuft, wer dran ist")}</small></span>
       {Ic ? <Ic n="chev" /> : null}
-    </button>
+    </button></div>
   );
 }
 
