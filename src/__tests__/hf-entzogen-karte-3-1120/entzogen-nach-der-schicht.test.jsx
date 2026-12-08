@@ -129,7 +129,7 @@ describe("sous AN : une Schicht confirmée NON retirée → section et LN comme 
     expect(html).toContain("Zeiten erfassen");
     expect(karteLn(html)).toBe(true);
     expect(html).toContain(">hochladen</button>");
-    expect(html).toContain("digital ✓");
+    expect(html).not.toContain("digital ✓");   // M3 08.12 : « digital ✓ » retiré (ordre de la propriétaire), même porte « oui »
     expect(satz(html)).toBe(0);
   });
 });
