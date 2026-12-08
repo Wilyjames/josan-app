@@ -2,12 +2,12 @@
 // Rendu serveur (pas de DOM dans ce banc) : on lit ce que le PREMIER rendu pose.
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import StammMaZeile from "../../modules/stammdaten/StammMaZeile.jsx";
+import StammMaZeile, { stammKartenModus, STAMM_KARTEN_MEDIA, STAMM_ZEILE_HOEHE } from "../../modules/stammdaten/StammMaZeile.jsx";
 import { stammMaZeileSofort, _stammMaZeileVergessen, STAMM_MA_SOFORT, stammMaZeilenAn } from "../../modules/stammdaten/stammMaZeilenSchalter.js";
 
 const LEUTE = Array.from({ length: 60 }, (_, i) => ({ id: "m" + i, name: "Person " + i }));
-const Tafel = ({ an, leute = LEUTE }) => (<table><tbody>{leute.map((m, i) => (
-  <StammMaZeile key={m.id} rang={i} id={m.id} an={an}>{[<tr key={m.id} data-ma-id={m.id}><td><input defaultValue={m.name} /></td></tr>, null]}</StammMaZeile>))}</tbody></table>);
+const Tafel = ({ an, karten = false, leute = LEUTE }) => (<table><tbody>{leute.map((m, i) => (
+  <StammMaZeile key={m.id} rang={i} id={m.id} an={an} karten={karten}>{[<tr key={m.id} data-ma-id={m.id}><td><input defaultValue={m.name} /></td></tr>, null]}</StammMaZeile>))}</tbody></table>);
 const zahl = (html, was) => html.split(was).length - 1;
 
 let echtIO;
@@ -43,5 +43,26 @@ describe("lenteur-1118 · Stammdaten › Mitarbeiter, lignes paresseuses", () =>
   it("⑦ sans IntersectionObserver (vieux navigateur, bancs) : tout est posé", () => {
     globalThis.IntersectionObserver = undefined;
     expect(zahl(renderToStaticMarkup(<Tafel an />), "data-ma-id=")).toBe(60);
+  });
+  // 08.12.2026 · allumage : sous 620 px la ligne est une carte de ~914 px, un gabarit y faussait les sauts.
+  it("⑧ allumée en mode carte (≤ 620 px) : les 60 lignes posées, même HTML que la clé éteinte", () => {
+    const h = renderToStaticMarkup(<Tafel an karten />);
+    expect(zahl(h, "data-ma-id=")).toBe(60); expect(zahl(h, "data-platzhalter")).toBe(0);
+    expect(h).toBe(renderToStaticMarkup(<Tafel an={false} />));
+  });
+  it("⑨ allumée sur grand écran : le gabarit réserve la vraie hauteur d'une ligne (72 px)", () => {
+    const h = renderToStaticMarkup(<Tafel an />);
+    expect(STAMM_ZEILE_HOEHE).toBe(72); expect(h).toContain("height:72px"); expect(h).not.toContain("height:54px");
+  });
+  it("⑩ stammKartenModus suit matchMedia (faux sans matchMedia ou s'il jette)", () => {
+    const echt = globalThis.matchMedia;
+    try {
+      const gefragt = [];
+      globalThis.matchMedia = (q) => { gefragt.push(q); return { matches: true }; };
+      expect(stammKartenModus()).toBe(true); expect(gefragt).toEqual([STAMM_KARTEN_MEDIA]);
+      globalThis.matchMedia = () => ({ matches: false }); expect(stammKartenModus()).toBe(false);
+      globalThis.matchMedia = () => { throw new Error("kaputt"); }; expect(stammKartenModus()).toBe(false);
+      globalThis.matchMedia = undefined; expect(stammKartenModus()).toBe(false);
+    } finally { globalThis.matchMedia = echt; }
   });
 });

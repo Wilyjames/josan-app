@@ -26,9 +26,19 @@ import { useState } from "react";
 import SichtbarZeilen from "../../components/SichtbarZeilen.jsx";
 import { STAMM_MA_SOFORT, stammMaZeilenAn, stammMaZeileNimmSofort } from "./stammMaZeilenSchalter.js";
 
-export default function StammMaZeile({ rang, id, spalten = 10, an = stammMaZeilenAn(), children }) {
+// 08.12.2026 · ALLUMAGE (M3) — sous 620 px (`.tbl.tbl-karten`), une ligne est une carte
+// de ~914 px : un gabarit de 54 px y décalait tout saut « aller à la ligne N » de
+// plusieurs fiches. En mode carte, rien n'est différé (même DOM que la clé éteinte) ;
+// sur grand écran, le gabarit réserve la vraie hauteur d'une ligne (72 px).
+export const STAMM_KARTEN_MEDIA = "(max-width:620px)";
+export const STAMM_ZEILE_HOEHE = 72;
+export function stammKartenModus() {
+  try { return typeof matchMedia === "function" && !!matchMedia(STAMM_KARTEN_MEDIA).matches; } catch { return false; }
+}
+
+export default function StammMaZeile({ rang, id, spalten = 10, an = stammMaZeilenAn(), karten = stammKartenModus(), children }) {
   // décidé UNE fois, au montage : une ligne posée ne redevient jamais un gabarit (ni perte de saisie, ni de focus)
-  const [gleich] = useState(() => !an || rang < STAMM_MA_SOFORT || stammMaZeileNimmSofort(id));
+  const [gleich] = useState(() => !an || karten || rang < STAMM_MA_SOFORT || stammMaZeileNimmSofort(id));
   if (gleich) return children;
-  return <SichtbarZeilen spalten={spalten} hoehe={54} vorlauf={600}>{children}</SichtbarZeilen>;
+  return <SichtbarZeilen spalten={spalten} hoehe={STAMM_ZEILE_HOEHE} vorlauf={600}>{children}</SichtbarZeilen>;
 }
