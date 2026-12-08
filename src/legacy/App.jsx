@@ -169,7 +169,7 @@ import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf f
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
-  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js";   // AUDIT PLANUNG 08.12 (P1)
+  from "../lib/planungsVorschlaege.js"; import { vorschlagZeilen } from "../modules/einsatzsteuerung/vorschlagZeilen.js"; import { auditFix1208An, uhrzeitWieFeld, ukElLaeuft } from "../modules/einsatzsteuerung/auditFix1208.js";   // AUDIT PLANUNG 08.12 (P1 ; clé planung:audit_fix_1208, AUS)
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE, LAGE_RANG, optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
@@ -6442,7 +6442,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
           {/* 05.09 (design premium) : le refus portait son rouge EN LIGNE — donc
               sans pendant sombre (#A2332F sur charbon ≈ 3:1). `.linkbtn.gefahr`
               porte les deux thèmes. */}
-          <button className="linkbtn gefahr" onClick={async()=>{const dA=e?dayDate(e.monday,e.tag):null;const mkA=dA?monthKey(dA):null;if(mkA&&await abschlussRepository.istGeschlossen(mkA)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
+          <button className="linkbtn gefahr" {...(auditFix1208An()?{disabled:!(r.von&&r.bis)||(!e&&(kastenKarte()||{}).ist_ohne_schicht_zu==="ein")}:{})} onClick={async()=>{if(auditFix1208An()&&(!(r.von&&r.bis)||(!e&&(kastenKarte()||{}).ist_ohne_schicht_zu==="ein")))return;/* AUDIT PLANUNG 08.12 (#9, clé planung:audit_fix_1208) : les mêmes gardes que « bestätigen » */const dA=e?dayDate(e.monday,e.tag):null;const mkA=dA?monthKey(dA):null;if(mkA&&await abschlussRepository.istGeschlossen(mkA)){await frage({titel:tt("Monat abgeschlossen: keine Änderung mehr möglich."),text:`${e?e.name:id} · ${r.von||"—"}–${r.bis||"—"}`,gefahr:false,okLabel:tt("Schließen")});return;}
             const a=await frage({titel:tt("Ist-Zeiten ablehnen?"),
               text:`${e?e.name:id} · ${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`,
               details:tt("Die gemeldeten Zeiten zählen dann nicht für den Lohn. Der Mitarbeiter wird benachrichtigt."),
@@ -7151,7 +7151,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const maNames=baustellenPersonal(data.stammdaten.mitarbeiter).map(m=>m.name);   // EXT-15 : Büro-Personal steht nicht zur Wochenplan-Auswahl (bestehende Einsätze bleiben sichtbar)
   const kundenStamm=useMemo(()=>[...new Set((data.stammdaten.kunden||[]).map(clean).filter(Boolean))],[data.stammdaten.kunden]);
   const kundeMerken=(v)=>{const n=clean(v);if(!n||kundenStamm.some(k=>k.toLowerCase()===n.toLowerCase())||!setStammdaten)return;
-    setStammdaten({...data.stammdaten,kunden:[...kundenStamm,n]});toast&&toast(`✓ ${n} · ${tt("Kunde zu Stammdaten hinzugefügt")}`);};
+    if(auditFix1208An()&&mutiereStammdaten){mutiereStammdaten(sd=>{const ks=[...new Set(((sd&&sd.kunden)||[]).map(clean).filter(Boolean))];return ks.some(k=>k.toLowerCase()===n.toLowerCase())?sd:{...sd,kunden:[...ks,n]};}).then(()=>{toast&&toast(`✓ ${n} · ${tt("Kunde zu Stammdaten hinzugefügt")}`);},e=>{toast&&toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});return;}   /* AUDIT PLANUNG 08.12 (#12, clé planung:audit_fix_1208) : la liste des clients se modifie sur la lecture fraîche, plus sur l'objet affiché */ setStammdaten({...data.stammdaten,kunden:[...kundenStamm,n]});toast&&toast(`✓ ${n} · ${tt("Kunde zu Stammdaten hinzugefügt")}`);};
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const arbzg=useMemo(()=>arbzgMapGeregelt(week),[week]);
   // Gemeinsame Material-Stammdaten/QR-Quelle: Planung, Bestand und Scanner
@@ -7527,7 +7527,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const fuelreqQ=useQuery({queryKey:["ln","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,null)});
   const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList()});
   const fuelreq=fuelreqQ.data||null;
-  const tbZuordnung=tbZuordnungQ.data||{};const planLeseFehler=[["Unterkünfte",ukQ],["Unterkunft-Verträge",ukVertragQ],["Distanzen",distQ],["Barem",baremQ],["Fälle",faedenQ],["Unterkunft-Zuordnungen",ukZuordQ],["Fahrgemeinschaften",fgQ],["Fahrgemeinschaft-Vorschläge",fgVorQ],["Tankanfragen",fuelreqQ],["Tankbeleg-Zuordnung",tbZuordnungQ]].filter(([,q])=>q&&q.isError).map(([n])=>n);   // Wagon e ① : une lecture tombée se dit (bandeau), au lieu d'une liste vide muette
+  const tbZuordnung=tbZuordnungQ.data||{};const planLeseFehler=[["Unterkünfte",ukQ],["Unterkunft-Verträge",ukVertragQ],["Distanzen",distQ],["Barem",baremQ],["Fälle",faedenQ],["Unterkunft-Zuordnungen",ukZuordQ],["Fahrgemeinschaften",fgQ],["Fahrgemeinschaft-Vorschläge",fgVorQ],["Tankanfragen",fuelreqQ],["Tankbeleg-Zuordnung",tbZuordnungQ],...(auditFix1208An()?[["Unterkunft-Regeln",ukRegelnQ],["Kraftstoff",ukTankQ],["Unterkunft-Entscheidungsregeln",ukEntRegelnQ],["Unterkunft nötig (EL)",ukElMarkenQ],["Unterkunft-Dossier (EL)",ukElDossierQ],["Ersatzketten",kettenOffenQ]]:[])].filter(([,q])=>q&&q.isError).map(([n])=>n);if(auditFix1208An()&&monatZuUngelesen)planLeseFehler.push("Monatsabschluss");   // Wagon e ① : une lecture tombée se dit (bandeau), au lieu d'une liste vide muette
   const tankbelegeAlle=useMemo(()=>tankbelegDateien(fuelreq,data.stammdaten,tbZuordnung),[fuelreq,data.stammdaten,tbZuordnung]);
   // Wortlaut 18.07 §111 : les Tankbelege des Besondere Fahrten non rattachables
   // sont PAUSCHALISÉS — leur coût est réparti à parts égales sur TOUS les
@@ -7589,17 +7589,17 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  La phrase du refus est CELLE de `tagRuecknahme` (n°326 : une seule
   //  autorité de mot pour un seul fait), et elle NOMME le mois.
   // ============================================================
-  const[monatZu,setMonatZu]=useState({});
+  const[monatZu,setMonatZu]=useState({});const[monatZuUngelesen,setMonatZuUngelesen]=useState(false);   // AUDIT PLANUNG 08.12 (#18, clé) : la lecture des clôtures tombée se dit au bandeau
   useEffect(()=>{let abgebrochen=false;
     (async()=>{
       if(!week||!week.monday)return;
       const monate=[...new Set([0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}).filter(Boolean))];
-      const dd7=dayDate(week.monday,7);const mk7=dd7?monthKey(dd7):null;if(mk7&&!monate.includes(mk7))monate.push(mk7);const stand={};
+      const dd7=dayDate(week.monday,7);const mk7=dd7?monthKey(dd7):null;if(mk7&&!monate.includes(mk7))monate.push(mk7);const stand={};const gelesenM=new Set();
       for(const m of monate){
-        try{stand[m]=!!(await abschlussRepository.istGeschlossen(m));}
+        try{stand[m]=!!(await abschlussRepository.istGeschlossen(m));gelesenM.add(m);}
         catch(e){console.warn("[plan] Abschluss-Stand",e);stand[m]=false;}
       }
-      if(!abgebrochen)setMonatZu(stand);
+      if(!abgebrochen)setMonatZu(stand);if(!abgebrochen)setMonatZuUngelesen(monate.some(m=>!gelesenM.has(m)));
     })();
     return()=>{abgebrochen=true;};
   },[week&&week.tag]);
@@ -7633,7 +7633,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
     const istAbwesend=(name,id,isoTag)=>{
       if(!isoTag)return null;
-      const a=isAbsent(abs,name,new Date(isoTag+"T12:00:00"));   // FAUTE A.l-woche : même clé que tous les lecteurs de buildAbsences (nom nettoyé ; normalisée n°321 avec l-woche)
+      const a=isAbsent(abs,name,new Date(isoTag+"T12:00:00"))||(()=>{const m=id&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===id);return m&&m.name&&m.name!==name?isAbsent(abs,m.name,new Date(isoTag+"T12:00:00")):null;})();   /* AUDIT PLANUNG 08.12 (B2) : la case au maId sous un nom ≠ fiche — l'absence se lit aussi au nom de la FICHE */   // FAUTE A.l-woche : même clé que tous les lecteurs de buildAbsences (nom nettoyé ; normalisée n°321 avec l-woche)
       if(a)return a;
       const v=id&&verf&&verf[id]&&verf[id][isoTag];
       return v==="nein"?"nicht verfügbar":null;
@@ -7707,11 +7707,11 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             // qu'on puisse dire qui l'a decide n'est pas defendable devant la
             // personne qu'il declasse ». On ne contourne pas ce refus.
             baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
-              wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
+              wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),abIso:isoDay(new Date())},drole||"dispo")
               // 01.10.2026 · clause 306 ② : le geste DIT ce qu il a fait.
               .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
                 else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[v]),"ok");})
-              .catch(err=>console.warn("[barem]",err));};
+              .catch(err=>{console.warn("[barem]",err);if(auditFix1208An())toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");});};   // AUDIT PLANUNG 08.12 (#32, clé) : l'échec se dit
   const[baremOffen,setBaremOffen]=useState(false);
   const[adrOffen,setAdrOffen]=useState(false);
   // 16.10.2026, ordre de Proprietaire — LE ZWILLING : le Planungsassistent
@@ -7978,7 +7978,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     let pi=b.pers.findIndex(p=>{const pd=p.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
     if(pi<0){if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}mut(w=>{w.blocks[bi].pers.push(leereZeile());});   /* AUDIT PLANUNG 08.12 (P2) : en Zwilling, la ligne neuve entrait dans le VRAI plan */
       pi=b.pers.length;} // index de la ligne fraîchement ajoutée
-    if(setP(bi,pi,d,"gemeldet",n)!==true)return;   /* AUDIT PLANUNG 08.12 (P2) : refusé (porte, doublon, Zwilling) → pas de « vorschlag_angenommen » au Verlauf */
+    if(setP(bi,pi,d,"gemeldet",n)!==true){if(pi===b.pers.length&&!(()=>{const kz=kontingentZelle({week,bi,pi,d,feld:"gemeldet",wert:n,sd:data.stammdaten,drole,tt});return !kz.erlaubt&&kz.freigabeMoeglich;})())mut(w=>{const p=w.blocks[bi].pers;const z=p[pi];if(p.length-1===pi&&z&&(z.perDay||[]).every(c=>!clean(c&&c.gemeldet)&&!clean(c&&c.abgerechnet)&&!clean(c&&c.funktion)))p.pop();});return;}   /* AUDIT PLANUNG 08.12 (P2) : refusé (porte, doublon, ArbZG) → pas de « vorschlag_angenommen » au Verlauf, et la ligne vide poussée pour lui repart (S13 : un refus ne laisse rien) — sauf la question Kontingent ouverte, qui la remplira */
     // U7.2 · LE BAREME QUI A PRODUIT CE CLASSEMENT EST ENREGISTRE AVEC LUI.
     //
     // C'est ICI que la question se pose, pas dans l'optimiseur : cliquer
@@ -7997,7 +7997,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // n°159 : l'acteur de session dit QUI ; `details.wer` garde le rôle qui a décidé.
     logEreignis({domaene:"einsatzsteuerung",aktion:"vorschlag_angenommen",
       ref:`${week.tag}:${bi}:${d}`,
-      details:vorschlagFestschreiben({wer:drole||"dispo",wann:isoDay(new Date()),
+      details:vorschlagFestschreiben({wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),wann:isoDay(new Date()),
         strategie,gewichte,kandidat:n})});};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — UNE PROPOSITION SE POSE PAR LA MÊME
@@ -8037,7 +8037,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // proposition (« 7 von 9 Wochen »), parce que rejouer le style
     // d'aujourd'hui dans six mois répondrait à une question qu'on n'a pas
     // posée (même doctrine que `vorschlag_angenommen` pour le barème).
-    vorschlagUebernommen(v,{wer:drole||"dispo",weekTag:week.tag});};
+    vorschlagUebernommen(v,{wer:((auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"dispo"),weekTag:week.tag});};   /* AUDIT PLANUNG 08.12 (#14, clé) : la personne signe, le rôle en repli */
   /** Les fonctions OUVERTES du jour — le filtre du panneau. `offeneFunktion`
    *  ne rend que la première ; le filtre les veut toutes. */
   const offeneFunktionen=(bi,d)=>{const b=week.blocks[bi];if(!b)return[];
@@ -8136,7 +8136,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const kastenAngelegt=(idx,d)=>{logEreignis({domaene:"plan",aktion:"kasten_angelegt",ref:week.tag,
     vorher:null,nachher:`Kasten ${idx+1}`,
     details:{woche:week.tag,block:idx,...(d===undefined?{}:{tag:d})}}).catch(()=>{});};
-  const addB=()=>{if(nurLesen)return;if(wocheSperrt())return;   // r35 W1
+  const addB=()=>{if(nurLesen)return;if(auditFix1208An()?([0,1,2,3,4,5,6].every(tagGesperrt)&&monatSperrt(0)):wocheSperrt())return;   // r35 W1 · AUDIT PLANUNG 08.12 (#17, clé) : un Kasten neuf est vide — refusé seulement si les SEPT jours sont clos
     // Verrou synchrone (cf. `addLaeuft`, l. ~3263) : le second tap du
     // double-clic voit `true` et repart, il ne crée pas de Kasten jumeau.
     if(addLaeuft.current)return;if(!doppelklick.frei("addB:"+week.tag))return;addLaeuft.current=true;   // K4-PLUS : addLaeuft allein hielt keinen zweiten Klick (im finally sofort gelöst) — die Sperre hält, solange die Woche schreibt, plus 800 ms
@@ -8769,7 +8769,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const titelSitzt=(bi,e)=>{
     const eintrag=namensWache.current.blur(bi,e.target.value,{woche:week&&week.tag,block:bi});
     if(!eintrag||nurLesen)return;
-    logEreignis(eintrag).catch(()=>{});const umzug=setStammdaten&&darfBaustellenAdresseBearbeiten(drole)&&adresseNachUmbenennen({adrBuch:data.stammdaten&&data.stammdaten.baustellenAdr,alt:eintrag.vorher,neu:eintrag.nachher,weeks:data.weeks,wocheTag:week&&week.tag,bi});if(umzug){const fb0=(data.stammdaten&&data.stammdaten.baustellenAdrFelder)||{},ka=adressSchluessel(data.stammdaten,umzug.alt),kn=adressSchluessel({...data.stammdaten,baustellenAdr:umzug.adrBuch},umzug.neu),mitFeldern=!!fb0[ka]&&!fb0[kn]&&ka!==kn,fb={...fb0};if(mitFeldern){fb[kn]=fb0[ka];if(!umzug.kopiert)delete fb[ka];}   /* aup-pj-01 (A.chef-lib b067ba4b55) : lat/lon/geprueft suivent le nom, avec le texte — même garde W3 */ setStammdaten({...data.stammdaten,baustellenAdr:umzug.adrBuch,...(mitFeldern?{baustellenAdrFelder:fb}:{})});logEreignis({domaene:"stammdaten",aktion:umzug.kopiert?"baustellen_adresse_kopiert":"baustellen_adresse_verschoben",ref:umzug.neu,vorher:umzug.alt,nachher:umzug.neu,details:{adresse:umzug.adresse}}).catch(()=>{});}};   // W1-h 06-H1 : l'adresse suit le nom au blur
+    logEreignis(eintrag).catch(()=>{});const umzug=setStammdaten&&darfBaustellenAdresseBearbeiten(drole)&&adresseNachUmbenennen({adrBuch:data.stammdaten&&data.stammdaten.baustellenAdr,alt:eintrag.vorher,neu:eintrag.nachher,weeks:data.weeks,wocheTag:week&&week.tag,bi});if(umzug){const fb0=(data.stammdaten&&data.stammdaten.baustellenAdrFelder)||{},ka=adressSchluessel(data.stammdaten,umzug.alt),kn=adressSchluessel({...data.stammdaten,baustellenAdr:umzug.adrBuch},umzug.neu),mitFeldern=!!fb0[ka]&&!fb0[kn]&&ka!==kn,fb={...fb0};if(mitFeldern){fb[kn]=fb0[ka];if(!umzug.kopiert)delete fb[ka];}   /* aup-pj-01 (A.chef-lib b067ba4b55) : lat/lon/geprueft suivent le nom, avec le texte — même garde W3 */ if(auditFix1208An()&&mutiereStammdaten)mutiereStammdaten(sd=>{const u=adresseNachUmbenennen({adrBuch:sd&&sd.baustellenAdr,alt:eintrag.vorher,neu:eintrag.nachher,weeks:data.weeks,wocheTag:week&&week.tag,bi});if(!u)return sd;const f0=(sd&&sd.baustellenAdrFelder)||{},a1=adressSchluessel(sd,u.alt),n1=adressSchluessel({...sd,baustellenAdr:u.adrBuch},u.neu),mf=!!f0[a1]&&!f0[n1]&&a1!==n1,f1={...f0};if(mf){f1[n1]=f0[a1];if(!u.kopiert)delete f1[a1];}return{...sd,baustellenAdr:u.adrBuch,...(mf?{baustellenAdrFelder:f1}:{})};}).catch(e=>{toast&&toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});else /* AUDIT PLANUNG 08.12 (#12) : même geste, sur la lecture fraîche (clé AN) */ setStammdaten({...data.stammdaten,baustellenAdr:umzug.adrBuch,...(mitFeldern?{baustellenAdrFelder:fb}:{})});logEreignis({domaene:"stammdaten",aktion:umzug.kopiert?"baustellen_adresse_kopiert":"baustellen_adresse_verschoben",ref:umzug.neu,vorher:umzug.alt,nachher:umzug.neu,details:{adresse:umzug.adresse}}).catch(()=>{});}};   // W1-h 06-H1 : l'adresse suit le nom au blur
   const setAddr=(bi,v)=>{if(kastenSperrt(bi))return;   // r35 W1
     const alt=week&&week.blocks[bi]&&week.blocks[bi].addr;
     mut(w=>{w.blocks[bi].addr=v;});
@@ -8834,7 +8834,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     if(tagGeplant(D)){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete D.marken;b.titles[d]="";
       // 02.09.2026 — les 245 : le matériel du jour désactivé part avec lui
       // (même geste que `delSchichtAusfuehren`, même prédicat).
-      b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d));}
+      b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d));if(auditFix1208An())(b.pers||[]).forEach(p=>{if(p&&p.perDay&&p.perDay[d])Object.assign(p.perDay[d],leereZelle());});}   /* AUDIT PLANUNG 08.12 (#5, clé planung:audit_fix_1208) : « werden von diesem Tag entfernt » et la cloche « Aus Schicht entfernt » sont vrais — les cases du jour se vident comme dans delSchichtAusfuehren */
     // Wortlaut 374 : la réactivation pose la marque, pas « 07:00-15:00 ».
     else{markeSetzen(D,"geplant",true);b.titles[d]=b.titles.find(Boolean)||"";
       // n°400 : le repli de nom pose par `setTitle` (l.2797) quand le Kasten
@@ -9489,7 +9489,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     }catch(e){console.warn("[plan] zeile-reindex",e);
       toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}})();
   };
-  const addP=(bi,d)=>{
+  const addP=(bi,d)=>{if(auditFix1208An()){if(monatSperrt(d))return;if(sim&&!simAus.current){toast(tt("Im Zwilling nicht möglich — erst übernehmen oder verwerfen."),"warn");return;}}   // AUDIT PLANUNG 08.12 (#30, clé) : le mois clos et le Zwilling, comme einplanen
     const pi=(week&&week.blocks[bi]&&week.blocks[bi].pers.length)||0;
     mut(w=>{const row=leereZeile();
       row.perDay[d]=leereZelle();w.blocks[bi].pers.push(row);});
@@ -9607,7 +9607,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     aktionen:[...((s&&s.aktionen)||[]),a],
     angelegtAm:(s&&s.angelegtAm)||isoDay(new Date()),
     gueltigBis:(s&&s.gueltigBis)||isoDay(new Date(Date.now()+7*86400000)),
-    wer:(s&&s.wer)||drole||"",
+    wer:(s&&s.wer)||(auditFix1208An()&&akteurPerson(verlaufAkteur()))||drole||"",
   }));
   // 03.09.2026, agents R8/A6 — LES DEUX REGISTRES DE DÉDOUBLONNAGE SE VIDENT.
   // Mesuré à l'écran : Anna posée lundi sur la cellule (notif « Neue Schicht
@@ -10021,7 +10021,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               {o.name}: {o.menge}{o.ueberfaellig?" ⏰":""}{o.inPruefung>0?" ⏳":""}</span>))}
           </div></div>);})()}
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(tagGeplant(D));
-        return<button key={d} data-anker="kasten.tag" data-datum={isoDay(dayDate(week.monday,d))} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
+        return<button key={d} data-anker="kasten.tag" data-datum={isoDay(dayDate(week.monday,d))} className={"daychip"+(on?" on":"")} disabled={nurLesen&&auditFix1208An()} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {/* Wortlaut 424 : « n oublie pas les outils de duplication ,et tt ce que
           je t ai demander..qui doit etre dans le baustellekasten..fruhschicht ,
           spaet usw ». Les outils de la ligne (clause 374 : Früh, Spät, Nacht,
@@ -10091,7 +10091,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               const leute=b.pers.map((pp,pi)=>({pd:pp.perDay[d],pi}))
                 .filter(x=>x.pd&&clean(x.pd.gemeldet||x.pd.abgerechnet));
               if(!leute.length)return null;
-              const zeitOk=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
+              const zeitOk=auditFix1208An()?uhrzeitWieFeld(D.uhrzeit):!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);   /* AUDIT PLANUNG 08.12 (#16, clé) : le juge du champ */
               const personen=leute.map(({pd,pi})=>{const nmw=effektiveZelle(pd).name;   // W5 (clause 241 ①) : la personne EFFECTIVE de la ligne.
                 return{name:nmw,funktion:pd.funktion,zweitfunktion:pd.zweitfunktion||"",
                   bestaetigt:best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)==="gruen",
@@ -10186,7 +10186,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 elle peut être CLOSE. Elle n'apparaît qu'une fois le jour
                 passé : avant, « incomplet » ne veut rien dire. */}
             {(()=>{
-              if(!dd||dd>new Date())return null;
+              if(!dd||(auditFix1208An()?!(isoDay(dd)<heuteIso()):dd>new Date()))return null;   /* AUDIT PLANUNG 08.12 (#28, clé) : « une fois le jour passé », au jour de Berlin */
               const leute=b.pers.map(pp=>pp.perDay[d])
                 .filter(pd=>pd&&clean(pd.gemeldet||pd.abgerechnet));
               if(!leute.length)return null;
@@ -10200,7 +10200,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               // Schicht, pas d'une seule. Deux hommes dehors dont un seul a
               // déclaré ses heures, c'est une Schicht dont les heures réelles
               // sont incomplètes — la paie du second vaudrait 0.
-              const formatOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|[\'′])?)\s*\)?\s*$/i,""));   // hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » (lib/ohnePauseSchicht.js) n'est pas une faute de format
+              const formatOk=auditFix1208An()?(!!clean(D.uhrzeit)&&uhrzeitWieFeld(D.uhrzeit)):/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(String(D.uhrzeit||"").replace(/[\s(,/]+(?:ohne\s*pause|p(?:ause)?\s*[:=]?\s*0+\s*(?:min\.?|[\'′])?)\s*\)?\s*$/i,""));   // hotfix 13.11 (décision M4 (b)) : le marqueur « ohne Pause / P0 » (lib/ohnePauseSchicht.js) n'est pas une faute de format
               const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;
               const istAlleErfasst=b.pers.every((pp,pi)=>{
                 const pd=pp.perDay[d];
@@ -10452,7 +10452,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                     {`${dz.zahl} km${dz.geschaetzt?" ~":""}`}</em>;})()}
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
                 {satz>0&&(!stammSchalterAn("plan:kandidat_lohn_nur_recht")||rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]))&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:kvFarbe(C.slate),fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}   {/* lohn-02 (audit ba-17, 12.11) : sous AN plan:kandidat_lohn_nur_recht, le €/h du candidat suit la garde de G40 ; AUS = aujourd'hui. Fiche docs/schalter/plan-kandidat_lohn_nur_recht.md */}
-                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} {tt("h/W")}</em>
+                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[auditFix1208An()?nK:n]||0)]}}>{fmtH(weekH[auditFix1208An()?nK:n]||0)} {tt("h/W")}</em>{/* AUDIT PLANUNG 08.12 (#4, clé planung:audit_fix_1208) : weekAuslastung est indexée par namensSchluessel — la pastille disait 0:00 h/W pour tous */}
                 <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("h/M")}{wl<20?" 🌱":""}</em>
                 {/* D1 BASCULEE — l etoile ne pese PLUS dans le classement.
                     La laisser telle quelle ferait croire au planificateur
@@ -10531,7 +10531,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   // `teamKost` juste au-dessus. Un total SEMAINE affiche a cote
                   // d'un taux BLOC serait le « total non comparable » que U0.3
                   // refuse : deux nombres cote a cote qu'on croit du meme monde.
-                  const tk=tagesKosten(b,d,dd);
+                  if(stammSchalterAn("plan:kandidat_lohn_nur_recht")&&!rechtOderStandard("sonder.plan_lohnschaetzung",drole||"",["master","chefin"]))return null;const tk=tagesKosten(b,d,dd);   /* AUDIT PLANUNG 08.12 (#13) : le coût 🧮 porte une brique Lohn — même garde G40 que €/h et « Team /h » (clé existante plan:kandidat_lohn_nur_recht) */
                   if(!tk)return null;
                   const k=tk.kosten;
                   const kraft=(k.posten||[]).find(x=>x&&x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]);
@@ -10847,7 +10847,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
                     logement ferme proprement la période d'un autre (déménagé). */}
-                <td className="c">{(()=>{/* SIM5 t9 24.10 · Proprietaire : « c'est l'Einsatzleiter qui indique EN COCHANT "Unterkunft" qui a droit à l'Unterkunft ou pas — une simple case à cocher, comme celle pour "auto" ». UNE case par (personne, chantier) — la marque porte `title`, jamais le jour (elMarke.js). UNE case, UN FAIT : elle se montre cochée dès que le DROIT existe — que l'Einsatzleiter l'ait dit ou que le manager l'ait freigegeben (`elBerechtigt`, la seule réponse) ; sans quoi l'écran peignait le rouge avec la case décochée. Cocher pose le dossier A15 du train 8 : le manager le répertorie dans sa console. Décocher un homme DÉJÀ LOGÉ demande la question de la maison, clôt le dossier et prévient qui place (elPrime.js). */const uk9=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;const ma9=effektiveZelle(pd).maId||(maByName(data.stammdaten,nmw)||{}).id||null;if(!nmw||!title)return null;return<label className="k2-marke" title={tt("Unterkunft nötig — die Einsatzleitung entscheidet")}><input type="checkbox" data-anker="wochenplan.unterkunft-berechtigt" data-tag={dd?isoDay(dd):""} data-kasten={bi} data-zeile={pi} data-ma={effektiveZelle(pd).maId||""} data-baustelle={title} aria-label={tt("Unterkunft nötig — die Einsatzleitung entscheidet")} checked={elBerechtigt({marken:elMarken,dossiers:ukDossiers,maRef:{maId:ma9,name:nmw},baustelle:title})} disabled={nurLesen} onChange={async e=>{try{if(monatSperrt(d))return;const akteur=DROLE_LABEL[drole]||"Einsatzplanung";const r=await elMarkeSchalten({markeRepo:unterkunftElMarkeRepository,entscheidungRepo:unterkunftEntscheidungRepository,maId:ma9,name:nmw,baustelle:title,gesetzt:e.target.checked,logiert:!!uk9,akteur,dossier:bedarfDossierVomPlan({maId:ma9,name:nmw,baustelle:title,tag:isoDay(dd),akteur,...bedarfTageImKasten({block:b,monday:week.monday,name:nmw,baustelle:title})}),fragen:()=>frage({titel:tt("Unterkunft abwählen?"),text:tt("Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt."),okLabel:tt("Abwählen und Dossier schließen"),gefahr:true})});if(r.status==="abgebrochen"||r.status==="leer"||r.status==="nichts")return;toast(r.status==="abgewaehlt"?tt("Unterkunft-EL-Marke entfernt"):tt("Unterkunft-EL-Marke gesetzt ✓"),r.status==="abgewaehlt"?"info":"ok");}catch(err){toast(err.message,"err");}}}/>🏠</label>;})()}{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
+                <td className="c">{(()=>{/* SIM5 t9 24.10 · Proprietaire : « c'est l'Einsatzleiter qui indique EN COCHANT "Unterkunft" qui a droit à l'Unterkunft ou pas — une simple case à cocher, comme celle pour "auto" ». UNE case par (personne, chantier) — la marque porte `title`, jamais le jour (elMarke.js). UNE case, UN FAIT : elle se montre cochée dès que le DROIT existe — que l'Einsatzleiter l'ait dit ou que le manager l'ait freigegeben (`elBerechtigt`, la seule réponse) ; sans quoi l'écran peignait le rouge avec la case décochée. Cocher pose le dossier A15 du train 8 : le manager le répertorie dans sa console. Décocher un homme DÉJÀ LOGÉ demande la question de la maison, clôt le dossier et prévient qui place (elPrime.js). */const uk9=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;const ma9=effektiveZelle(pd).maId||(maByName(data.stammdaten,nmw)||{}).id||null;if(!nmw||!title)return null;return<label className="k2-marke" title={tt("Unterkunft nötig — die Einsatzleitung entscheidet")}><input type="checkbox" data-anker="wochenplan.unterkunft-berechtigt" data-tag={dd?isoDay(dd):""} data-kasten={bi} data-zeile={pi} data-ma={effektiveZelle(pd).maId||""} data-baustelle={title} aria-label={tt("Unterkunft nötig — die Einsatzleitung entscheidet")} checked={elBerechtigt({marken:elMarken,dossiers:ukDossiers,maRef:{maId:ma9,name:nmw},baustelle:title})} disabled={nurLesen} onChange={async e=>{const lk9=`${ma9||nmw}|${title}`;if(auditFix1208An()){if(ukElLaeuft.has(lk9))return;ukElLaeuft.add(lk9);}/* AUDIT PLANUNG 08.12 (#20, #14, clé) : un geste à la fois ; la personne signe */try{if(monatSperrt(d))return;const akteur=(auditFix1208An()&&akteurPerson(verlaufAkteur()))||DROLE_LABEL[drole]||"Einsatzplanung";const r=await elMarkeSchalten({markeRepo:unterkunftElMarkeRepository,entscheidungRepo:unterkunftEntscheidungRepository,maId:ma9,name:nmw,baustelle:title,gesetzt:e.target.checked,logiert:!!uk9,akteur,dossier:bedarfDossierVomPlan({maId:ma9,name:nmw,baustelle:title,tag:isoDay(dd),akteur,...bedarfTageImKasten({block:b,monday:week.monday,name:nmw,baustelle:title})}),fragen:()=>frage({titel:tt("Unterkunft abwählen?"),text:tt("Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt."),okLabel:tt("Abwählen und Dossier schließen"),gefahr:true})});if(r.status==="abgebrochen"||r.status==="leer"||r.status==="nichts")return;toast(r.status==="abgewaehlt"?tt("Unterkunft-EL-Marke entfernt"):tt("Unterkunft-EL-Marke gesetzt ✓"),r.status==="abgewaehlt"?"info":"ok");}catch(err){toast(err.message,"err");}finally{ukElLaeuft.delete(lk9);}}}/>🏠</label>;})()}{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
                   // Konzept 07.08 §7 : QUATRE états, pas deux — vorhanden ·
                   // fehlt (loin, sans lit) · Prüfung (adresse inconnue) ·
                   // nicht notwendig (habite à côté).
@@ -11068,11 +11068,11 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             <JosanWahl className="k2-in st-sel" disabled={nurLesen} value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
               {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</JosanWahl>
             {statusWirkung(D.status).pending&&<span className="wchip red">{tt("Entscheidung offen: bezahlt / unbezahlt?")}</span>}
-            <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>{tt("Kritisch")}</label>
+            <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>{tt("Kritisch")}</label>
             <span className="k2-flags">
-              <label className="k2-chk"><input type="checkbox" checked={isX(D.ln)} onChange={e=>setDay(bi,d,"ln",e.target.checked?"X":"")}/>LN</label>
-              <label className="k2-chk"><input type="checkbox" checked={isX(D.re)} onChange={e=>setDay(bi,d,"re",e.target.checked?"X":"")}/>RE</label>
-              <label className="k2-chk"><input type="checkbox" checked={isX(D.lo)} onChange={e=>setDay(bi,d,"lo",e.target.checked?"X":"")}/>LO</label></span></div>
+              <label className="k2-chk"><input type="checkbox" checked={isX(D.ln)} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"ln",e.target.checked?"X":"")}/>LN</label>
+              <label className="k2-chk"><input type="checkbox" checked={isX(D.re)} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"re",e.target.checked?"X":"")}/>RE</label>
+              <label className="k2-chk"><input type="checkbox" checked={isX(D.lo)} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"lo",e.target.checked?"X":"")}/>LO</label></span></div>
         </div>);})}
       {/* ⛽ Kraftstoff & Tankbelege DU chantier (dossier chantier) — Wortlaut :
           la consommation genehmigt + les Tankbelege rattachés sont visibles ICI,
@@ -11144,7 +11144,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi,tuerFuerName)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week,toast)}><LinienIcon name="doc" size={18}/><span>{tt("Plan als PDF")}</span></button>
-      {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}><LinienIcon name="chart" size={18}/><span>{tt("Excel (Baukasten)")}</span></button>}
+      {!nurLesen&&<button className="btn-ghost" onClick={async()=>{if(!auditFix1208An()){const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);return;}try{const {exportBaukastenExcel}=await import("../lib/excel.js");await exportBaukastenExcel(data,toast);}catch(e){toast((e&&e.message)||tt("Export fehlgeschlagen"),"err");}}}><LinienIcon name="chart" size={18}/><span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt("Leute bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><DatumFeld className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         {/* n°131 : trois issues, trois messages. « existiert schon » était

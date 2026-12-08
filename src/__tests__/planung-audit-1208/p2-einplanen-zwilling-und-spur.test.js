@@ -17,15 +17,15 @@ function koerper() {
   expect(b).toBeGreaterThan(a);
   return src.slice(a + start.length, b).replace(/\};\s*$/, "");
 }
-function einplanen({ week, sim = null, setPAntwort = true }) {
+function einplanen({ week, sim = null, setPAntwort = true, kontingent = { erlaubt: true } }) {
   let stand = JSON.parse(JSON.stringify(week));
   const spur = [], toasts = [];
   const f = new Function("bi", "d", "n", "nurLesen", "monatSperrt", "week", "mut", "setP", "clean", "leereZeile",
-    "sim", "simAus", "toast", "tt", "logEreignis", "vorschlagFestschreiben", "drole", "isoDay", "strategie", "gewichte", koerper());
+    "sim", "simAus", "toast", "tt", "logEreignis", "vorschlagFestschreiben", "drole", "isoDay", "strategie", "gewichte", "kontingentZelle", "data", koerper());
   const mut = (fn) => { const w = JSON.parse(JSON.stringify(stand)); fn(w); stand = w; };
   const setP = () => setPAntwort;
   f(0, 0, "Anna A", false, () => false, week, mut, setP, clean, leereZeile, sim, { current: false },
-    (t) => toasts.push(t), (x) => x, (e) => { spur.push(e); return Promise.resolve(); }, (x) => x, "dispo", () => "2026-12-08", "AUSGEWOGEN", {});
+    (t) => toasts.push(t), (x) => x, (e) => { spur.push(e); return Promise.resolve(); }, (x) => x, "dispo", () => "2026-12-08", "AUSGEWOGEN", {}, () => kontingent, { stammdaten: { mitarbeiter: [] } });
   return { stand, spur, toasts };
 }
 const week = { tag: "07.12-13.12.26", monday: "2026-12-06T23:00:00.000Z", blocks: [{ titles: ["X"], days: [{}], pers: [] }] };
@@ -37,9 +37,14 @@ describe("P2 · einplanen respecte la simulation et ne trace que ce qui est pos�
     expect(r.toasts.join(" ")).toMatch(/Zwilling/);
     expect(r.spur).toEqual([]);
   });
-  it("setP refuse : aucune ligne « vorschlag_angenommen » au Verlauf", () => {
+  it("setP refuse : aucune ligne « vorschlag_angenommen » au Verlauf, et la ligne vide poussée repart", () => {
     const r = einplanen({ week, setPAntwort: false });
     expect(r.spur.filter((e) => e && e.aktion === "vorschlag_angenommen")).toEqual([]);
+    expect(r.stand.blocks[0].pers.length, "un refus laissait une ligne vide dans le Kasten").toBe(0);
+  });
+  it("question Kontingent ouverte (Freigabe possible) : la ligne reste pour la réponse", () => {
+    const r = einplanen({ week, setPAntwort: false, kontingent: { erlaubt: false, freigabeMoeglich: true } });
+    expect(r.stand.blocks[0].pers.length).toBe(1);
   });
   it("setP accepte : la trace part, comme avant", () => {
     const r = einplanen({ week, setPAntwort: true });
