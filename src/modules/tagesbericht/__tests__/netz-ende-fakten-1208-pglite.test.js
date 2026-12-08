@@ -102,8 +102,8 @@ const neuVorgang = async (db, ablauf, nr, anlass, signal) => (await helfer(db).e
   (ablauf_id, nr, anlass, signal, herkunft, funktion_id, traeger, frist, eroeffnet_am)
   values ($1, $2, $3, $4, 'motor', 'verwaltung', $5, current_date + 5, now() - interval '1 hour' + make_interval(secs => $6)) returning id`,
 [ablauf, nr, anlass, signal, sub("verwaltung"), (ZAEHLER += 1)])).id;
-const glocke = (db, typ, quelle, weg = false, an = "verwaltung") => helfer(db).q(`insert into public.notifications (empfaenger_id, typ, titel, text, quelle_id, zurueckgezogen_am)
-  values ($1, $2, 't', 't', $3, case when $4 then now() end)`, [sub(an), typ, quelle, weg]);
+const glocke = (db, typ, quelle, weg = false, an = "verwaltung", vorher = false) => helfer(db).q(`insert into public.notifications (empfaenger_id, typ, titel, text, quelle_id, zurueckgezogen_am, created_at)
+  values ($1, $2, 't', 't', $3, case when $4 then now() end, case when $5 then now() - interval '1 day' else now() end)`, [sub(an), typ, quelle, weg, vorher]);
 const standVon = async (H, id) => (await H.eins("select stand || '|' || coalesce(grund, '-') r from public.netz_motor_vorgaenge where id = $1", [id])).r;
 const folge = async (H, ablauf, anlass, nr) => Number((await H.eins("select count(*)::int r from public.netz_motor_vorgaenge where ablauf_id = $1 and anlass = $2 and nr = $3", [ablauf, anlass, nr])).r);
 
@@ -114,6 +114,7 @@ async function batterie(db, tag) {
     st: [`tausch_offen:${tag}a1`, "regel:tausch_offen"],
     st_fremd: [`tausch_offen:${tag}a2`, "regel:tausch_offen"],
     tb: [`tankbeleg_verloren_gemeldet:ks-verlust:${tag}k1`, "glocke:tankbeleg_verloren_gemeldet"],
+    tb_alt: [`tankbeleg_verloren_gemeldet:ks-verlust:${tag}k2`, "glocke:tankbeleg_verloren_gemeldet"],
     up1: [`unterkunft_problem:uk-problem:${tag}p1:unterkunft`, "glocke:unterkunft_problem"],
     up4: [`unterkunft_problem:uk-problem:${tag}p4:unterkunft`, "glocke:unterkunft_problem"],
     up1_fremd: [`unterkunft_problem:uk-problem:${tag}p5:unterkunft`, "glocke:unterkunft_problem"],
@@ -123,6 +124,7 @@ async function batterie(db, tag) {
   v.st = await neuVorgang(db, "schicht_tausch", 1, ...A.st);
   v.st_fremd = await neuVorgang(db, "schicht_tausch", 1, ...A.st_fremd);
   v.tb = await neuVorgang(db, "tank_beleg_fehlt", 1, ...A.tb);
+  v.tb_alt = await neuVorgang(db, "tank_beleg_fehlt", 1, ...A.tb_alt);
   v.up1 = await neuVorgang(db, "unterkunft_problem", 1, ...A.up1);
   v.up4 = await neuVorgang(db, "unterkunft_problem", 4, ...A.up4);
   v.up1_fremd = await neuVorgang(db, "unterkunft_problem", 1, ...A.up1_fremd);
@@ -132,6 +134,8 @@ async function batterie(db, tag) {
   await glocke(db, "tausch_umgesetzt", `tausch-fertig:${tag}a1:ma-x2`);
   await glocke(db, "tankbeleg_verloren_gemeldet", `ks-verlust:${tag}k1`);
   await glocke(db, "tankbeleg_mahnung", `ks-beleg-mahnung:${tag}k1:3`);
+  await glocke(db, "tankbeleg_verloren_gemeldet", `ks-verlust:${tag}k2`);
+  await glocke(db, "tankbeleg_mahnung", `ks-beleg-mahnung:${tag}k2:3`, false, "verwaltung", true);   // relance émise AVANT l'ouverture de l'étape
   for (const p of ["p1", "p5", "p6"]) await glocke(db, "unterkunft_problem", `uk-problem:${tag}${p}:unterkunft`);
   await glocke(db, "nachricht_x", `uk-problem:${tag}p6:unterkunft`, false, "chefin");   // même objet, autre type : un autre départ (destinataire distinct : quelle_id unique par destinataire)
   await glocke(db, "unterkunft_problem_status", `uk-problem-status:${tag}p1:in_bearbeitung`);
@@ -206,7 +210,7 @@ describe("① le fichier", () => {
       expect(alt[s], s).toBeUndefined();
       expect(e.quelle, s).toMatch(/^glocke:[a-z_]+$/);
       expect(e.wenn).toBe("da");
-      expect(Object.keys(e.bezug).sort()).toEqual(["art", "nach", "signal", "von"]);
+      expect(Object.keys(e.bezug).filter((x) => x !== "seit_eroeffnung").sort()).toEqual(["art", "nach", "signal", "von"]);
     }
   });
 });
@@ -234,6 +238,7 @@ describe("② clé AUS = l'arbre d'avant à l'octet", () => {
       expect(a.r.stand.st).toBe("offen|-");
       expect(a.r.schluss.st).toEqual([]);
       expect(a.r.schluss.tb).toEqual([]);
+      expect(a.r.schluss.tb_alt).toEqual([]);
       expect(a.r.schluss.up1).toEqual([]);
       expect(a.r.schluss.up4.map((z) => z.split("|")[0])).toEqual(["signal_weg"]);
       expect(a.r.erinnern_an).toEqual([sub("teamleiter"), sub("kraftstoff")].sort());
@@ -262,6 +267,10 @@ describe("③ ④ clé AN", () => {
     expect(a.r.schluss.tb).toEqual(["fakt_da|vorgeschlagen|1"]);
     expect(a.r.stand.tb).toBe("offen|-");
     expect(a.r.folge.tb2).toBe(0);
+  });
+  it("③ tank_beleg_fehlt#1 : une relance émise AVANT l'ouverture de l'étape ne la ferme pas (seulement depuis eroeffnet_am)", () => {
+    expect(a.r.schluss.tb_alt).toEqual([]);
+    expect(a.r.stand.tb_alt).toBe("offen|-");
   });
   it("③ unterkunft_problem#1 ← unterkunft_problem_status : fermeture sur le fait ; statut d'un autre cas, autre départ : rien", () => {
     expect(a.r.schluss.up1.map((z) => z.split("|")[0])).toEqual(["fakt_da"]);

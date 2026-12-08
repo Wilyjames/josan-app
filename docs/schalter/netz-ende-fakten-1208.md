@@ -26,7 +26,7 @@ Migration gleich, für fehlend, « aus », « AN », « true ». md5: siehe Beri
 | Schritt | Fakt (existiert im Code) | Start mit bekanntem Objekt | Zuordnung (aus dem Code des Senders) |
 |---|---|---|---|
 | `schicht_tausch#1` | `glocke:tausch_umgesetzt` (antraege/repository.js, Tausch umsetzen) | `regel:tausch_offen` (Objekt = Antrag-Id, 20261204200220) | `tausch-fertig:<Antrag>:` (Präfix, eine Glocke je MA) |
-| `tank_beleg_fehlt#1` | `glocke:tankbeleg_mahnung` (Server, 20261130161000) | `glocke:tankbeleg_verloren_gemeldet` (`ks-verlust:<Anfrage>`) | `ks-beleg-mahnung:<Anfrage>:` (Präfix) |
+| `tank_beleg_fehlt#1` | `glocke:tankbeleg_mahnung` (Server, 20261130161000) | `glocke:tankbeleg_verloren_gemeldet` (`ks-verlust:<Anfrage>`) | `ks-beleg-mahnung:<Anfrage>:` (Präfix) — nur eine Mahnung, die **nach** der Eröffnung des Schritts entstand (`created_at >= eroeffnet_am`); eine frühere schließt « anmahnen » nicht |
 | `unterkunft_problem#1` | `glocke:unterkunft_problem_status` (Übernehmen) | `glocke:unterkunft_problem` (`uk-problem:<id>:<rolle>`) | `uk-problem-status:<id>:in_bearbeitung` |
 | `unterkunft_problem#4` | `glocke:unterkunft_problem_erledigt` (Erledigen) | dito | `uk-problem-antwort:<id>` |
 
@@ -41,7 +41,7 @@ Migration gleich, für fehlend, « aus », « AN », « true ». md5: siehe Beri
 ### Erinnerungen ohne erledigte Teile
 `netz_ende_teile_offen(vorgang, palier, tag, liste)` nach `netz_teile_empfaenger` an drei Stellen (Ticken: simulierte Erinnerung
 und Zählung vor dem Klingeln; Ausführen: Erinnerung). Nur Stufen 1–2, nur Los 2 AN. Kein Teil erledigt, oder alle erledigt: die
-Liste von vorher. Sonst: die Mitglieder der **offenen** Teile (Profil leer: die Leitung, wie Los 2). Start und Weitergabe
+Liste von vorher. Sonst: die Mitglieder der **offenen** Teile (gültiges Profil ohne Mitglied: die Leitung, wie Los 2). Start und Weitergabe
 (neuer Vorgang, noch kein Teil erledigt) unverändert.
 
 ## NICHT verdrahtet (kein Objekt-Bezug im Code — nichts erfunden)
@@ -53,7 +53,9 @@ Liste von vorher. Sonst: die Mitglieder der **offenen** Teile (Profil leer: die 
 - `tankbeleg#2` ← `tankbeleg_geprueft`: `tankbeleg` startet am Server nie (`regel:kraftstoff_offen` wird nur im Browser berechnet;
   `T2_REGELN` = `tausch_offen`). Die Glocke `tankbeleg-pruefung:<Beleg>` (nur unter `kraftstoff:pruefung_glocke_immer`; mit
   Korrektur heißt sie `tankbeleg_korrektur`) nennt den Beleg, nicht die Anfrage.
-- `unterkunft_problem#1` ← « problem übernommen »: verdrahtet (oben). Die Glocken gehen nur, wenn der MA bekannt ist (`p.maId`).
+- **Grenze der Unterkunft-Fakten** (`unterkunft_problem#1` und `#4`): die Glocken `unterkunft_problem_status` und
+  `unterkunft_problem_erledigt` gehen nur an den MA, wenn er bekannt ist (`p.maId`). Ohne `p.maId` keine Glocke → der Schritt
+  schließt nicht auf den Fakt; der Knopf « Erledigt » bleibt der Weg (und wird darum behalten).
 
 ## Vorschläge (nicht gebaut, Entscheidung der Inhaberin)
 1. **B02** (`glocke:tausch_umgesetzt` → `schicht_tausch`, « beendet », in `draht-entscheidungen-20261128.json` mit « ja »,

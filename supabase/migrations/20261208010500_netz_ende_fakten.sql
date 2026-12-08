@@ -18,6 +18,7 @@
 --   tank_beleg_fehlt#1     ← glocke:tankbeleg_mahnung           départ glocke:tankbeleg_verloren_gemeldet (« ks-verlust:<A> »,
 --                              kraftstoff/maNachtraeglich.js) → « ks-beleg-mahnung:<A>:… » (20261130161000 : clé sur
 --                              l'Anfrage quand aucun Beleg « fehlt » n'existe ; clé sur le Beleg : non relié, reste ouverte)
+--                              — seule une Mahnung NÉE depuis l'ouverture de l'étape compte (created_at >= eroeffnet_am)
 --   unterkunft_problem#1   ← glocke:unterkunft_problem_status   départ glocke:unterkunft_problem (« uk-problem:<id>:<rôle> »,
 --                              unterkunft/problemFall.js) → « uk-problem-status:<id>:in_bearbeitung » (Übernehmen)
 --   unterkunft_problem#4   ← glocke:unterkunft_problem_erledigt même départ → « uk-problem-antwort:<id> » (Erledigen)
@@ -70,7 +71,8 @@ grant execute on function public.netz_ende_fakten_an() to service_role;
 -- ② les faits de fin neufs (IMMUABLE ; même forme que netz_schritt_ende_katalog + `bezug`) -------------------------------------
 --   bezug.signal : le seul départ dont l'objet est relu ; bezug.von : l'objet du départ (regex ancrée, groupe 1 = l'id commun) ;
 --   bezug.nach : l'objet attendu de la Glocke de fin ; bezug.art : « gleich » (égal) ou « beginnt » (préfixe : une cloche par
---   destinataire, adresse en fin d'id).
+--   destinataire, adresse en fin d'id) ; bezug.seit_eroeffnung (facultatif, « <ablauf>#<nr> ») : seule une Glocke NÉE depuis
+--   l'ouverture de l'étape suivie ouverte (created_at >= eroeffnet_am) compte — une relance antérieure ne ferme pas « anmahnen ».
 create or replace function public.netz_ende_fakten_katalog()
 returns jsonb
 language sql
@@ -82,7 +84,7 @@ as $$
     "schicht_tausch#1": {"quelle": "glocke:tausch_umgesetzt", "wenn": "da",
       "bezug": {"signal": "regel:tausch_offen", "von": "^([A-Za-z0-9_.-]{1,80})$", "nach": "tausch-fertig:\\1:", "art": "beginnt"}},
     "tank_beleg_fehlt#1": {"quelle": "glocke:tankbeleg_mahnung", "wenn": "da",
-      "bezug": {"signal": "glocke:tankbeleg_verloren_gemeldet", "von": "^ks-verlust:([A-Za-z0-9_.-]{1,80})$", "nach": "ks-beleg-mahnung:\\1:", "art": "beginnt"}},
+      "bezug": {"signal": "glocke:tankbeleg_verloren_gemeldet", "von": "^ks-verlust:([A-Za-z0-9_.-]{1,80})$", "nach": "ks-beleg-mahnung:\\1:", "art": "beginnt", "seit_eroeffnung": "tank_beleg_fehlt#1"}},
     "unterkunft_problem#1": {"quelle": "glocke:unterkunft_problem_status", "wenn": "da",
       "bezug": {"signal": "glocke:unterkunft_problem", "von": "^uk-problem:([A-Za-z0-9_.-]{1,80}):[a-z_]{1,40}$", "nach": "uk-problem-status:\\1:in_bearbeitung", "art": "gleich"}},
     "unterkunft_problem#4": {"quelle": "glocke:unterkunft_problem_erledigt", "wenn": "da",
@@ -110,6 +112,7 @@ declare
   v_soll text;
   v_gleich boolean;
   v_map jsonb;
+  v_ab timestamptz;
 begin
   if not public.netz_ende_fakten_an() or jsonb_typeof(b) is distinct from 'object'
      or coalesce(p_ende ->> 'quelle', '') !~ '^glocke:[a-z][a-z0-9_]{0,60}$' or p_signal is null or p_signal is distinct from (b ->> 'signal') then
@@ -122,6 +125,19 @@ begin
   v_soll := regexp_replace(v_obj, b ->> 'von', b ->> 'nach');
   v_gleich := (b ->> 'art') = 'gleich';
   v_typ := substr(p_ende ->> 'quelle', 8);
+  if (b ->> 'seit_eroeffnung') is not null then
+    -- l'étape suivie ouverte de ce modèle, de ce rang et de cet Anlass (une seule ouverte à la fois) ; introuvable : null
+    select max(x.eroeffnet_am) into v_ab from public.netz_motor_vorgaenge x
+     where x.ablauf_id = split_part(b ->> 'seit_eroeffnung', '#', 1) and x.nr::text = split_part(b ->> 'seit_eroeffnung', '#', 2)
+       and x.anlass = p_anlass and x.stand = 'offen';
+    if v_ab is null or to_regclass('public.notifications') is null then
+      return null;
+    end if;
+    return exists (select 1 from public.notifications n
+                    where n.typ = v_typ and n.zurueckgezogen_am is null and n.created_at >= v_ab
+                      and case when v_gleich then left(regexp_replace(coalesce(n.quelle_id, n.ref_id::text, ''), '[^A-Za-z0-9_:./-]', '_', 'g'), 120) = v_soll
+                               else starts_with(left(regexp_replace(coalesce(n.quelle_id, n.ref_id::text, ''), '[^A-Za-z0-9_:./-]', '_', 'g'), 120), v_soll) end);
+  end if;
   v_map := p_lage #> array['glocken', v_typ];
   if jsonb_typeof(v_map) = 'object' then
     return case when v_gleich then v_map ? v_soll else exists (select 1 from jsonb_object_keys(v_map) k where starts_with(k, v_soll)) end;
@@ -140,7 +156,7 @@ grant execute on function public.netz_ende_fakten_da(jsonb, text, text, jsonb) t
 
 -- ④ les destinataires d'une RELANCE d'étape à parties, sans les parties déjà faites. p_vorab = la liste déjà calculée
 --   (netz_teile_empfaenger) ; clé AUS, lot 2 AUS, palier 3/4, Vorgang inconnu, étape sans parties, aucune partie faite,
---   ou plus aucune partie ouverte : p_vorab tel quel. Sinon : les membres des parties OUVERTES (profil vide : la Leitung,
+--   ou plus aucune partie ouverte : p_vorab tel quel. Sinon : les membres des parties OUVERTES (profil valide sans membre : la Leitung,
 --   comme netz_teile_empfaenger). Partie = son rang dans `teile` (1…8), comme netz_schritt_profil_rolle.
 create or replace function public.netz_ende_teile_offen(p_vorgang uuid, p_palier int, p_tag date, p_vorab uuid[])
 returns uuid[]
