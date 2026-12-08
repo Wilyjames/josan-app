@@ -69,7 +69,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import LnIkon, { mitQuelleIkon } from "./LnIkon.jsx"; import { LAGE_ROT, LAGE_AMBER, kernLage, aktZeile } from "../postfachKarte.jsx"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";   // M13 (04.12) format LN : LnIkon, les icônes du module à la place des emoji (règle 9)
 import { clean } from "../../../lib/format.js"; import "../lnPostfachBreite.css";   // 17.11 : rangée de filtres pleine largeur au bureau (LN-Management)
 import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
-import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
+import { dateLabel, revDate, isoDay } from "../../../lib/dates.js"; import { berlinTag, berlinZeit } from "../../../lib/dates.js";   // M3 GROS-3 n°16/17
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — MEME le
 // SCAN d un Nachweis papier. La regle coute ici quelque chose, et Proprietaire l a
@@ -89,7 +89,7 @@ import {
   deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN, quelleStandWort,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
-  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
+  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, mitarbeiterWahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund, dossierHerkunft,
 } from "../postfach.js";
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_POSTFACH_KEY } from "../postfachRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js"; import { LN_EINHEIT_REGEL } from "../logic.js";   // AUD-D08-422
@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
-import { archivRecht, archivGeste } from "../auditFix1208.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
+import { archivRecht, archivGeste, lnAuditFixAn } from "../auditFix1208.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -242,7 +242,7 @@ export default function LnPostfach({
 
   const gefiltert = useMemo(() => filtern(lesung.dossiers, {
     suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis,
-    nurNichtZugeordnet: nurOffen, ...(maFilter.nurMa ? { eingang: EINGANG_MITARBEITER, maStatus: maFilter.status, mitarbeiter: maFilter.person, baustelle: maFilter.baustelle } : {}),
+    nurNichtZugeordnet: nurOffen, ...(maFilter.nurMa ? { eingang: EINGANG_MITARBEITER, maStatus: maFilter.status, mitarbeiter: maFilter.person, baustelle: maFilter.baustelle } : {}), mitarbeiterNachSchluessel: lnAuditFixAn(),
   }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen, maFilter]);
   // Le COMPTE se lit sur la lecture entière, pas sur la liste filtrée : une
   // file dont le nombre change quand on l ouvre ne dit plus combien il en
@@ -280,7 +280,7 @@ export default function LnPostfach({
   const erwartungen = useMemo(() => {
     const e = rechnung.erwartungen;
     if (!Array.isArray(e)) return null;
-    const k = clean(baustelleKey); const kw = !clean(von) && !clean(bis) && week && week.monday ? kwSpanneVonTag(isoDay(new Date(week.monday))) : null;   // AUD-D08-408 : sans bornes, la semaine affichée (plus 23.09→21.12 sous « KW 45 »)
+    const k = clean(baustelleKey); const kw = !clean(von) && !clean(bis) && week && week.monday ? kwSpanneVonTag(berlinTag(week.monday)) : null;   // AUD-D08-408 : sans bornes, la semaine affichée (plus 23.09→21.12 sous « KW 45 »)
     return e.filter((x) => (!k || clean(x.baustelleKey) === k) && (!kw || (x.datum >= kw.von && x.datum <= kw.bis))
       && (!clean(von) || x.datum >= clean(von)) && (!clean(bis) || x.datum <= clean(bis)));
   }, [rechnung.erwartungen, baustelleKey, von, bis, week]);
@@ -453,7 +453,7 @@ export default function LnPostfach({
    *  quand elle est posée. Sans borne, aucune semaine n'est désignée, et la
    *  clôture refuse plutôt que de fermer une semaine choisie au hasard. */
   const kwDerAnsicht = () => {
-    const k = kwVonIso(clean(von));
+    const k = kwVonIso(clean(von)) || (lnAuditFixAn() && !clean(von) && !clean(bis) && week && week.monday ? kwVonIso(berlinTag(week.monday)) : null);   // M3 GROS-3 n°15 (clé) : sans borne, la semaine affichée (celle que la Deckung montre) se clôt
     return k ? k.schluessel : "";
   };
   const kwStand = useMemo(() => {
@@ -661,8 +661,8 @@ export default function LnPostfach({
             <LnIkon name="dokument" />{tt("Öffnen")}
           </button>
           <button type="button" className={d.aktion && d.aktion.code === AKTION.ZUORDNEN ? "btn-dark" : "btn-ghost"} data-anker="ln-postfach.zuordnen"
-            disabled={!rechte.zuordnen.darf || laeuft}
-            title={rechte.zuordnen.darf ? tt("Baustelle und Leistungszeitraum bestätigen") : rechtGrund("zuordnen")}
+            disabled={!rechte.zuordnen.darf || laeuft || (lnAuditFixAn() && !d.dokumentId)}
+            title={rechte.zuordnen.darf ? (lnAuditFixAn() && !d.dokumentId ? tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.") : tt("Baustelle und Leistungszeitraum bestätigen")) : rechtGrund("zuordnen")}
             onClick={() => (offen ? setZuordnenFuer("") : zuordnenOeffnen(d))}>
             <LnIkon name="eingang" />{tt("Zuordnen")}
           </button>
@@ -902,7 +902,7 @@ export default function LnPostfach({
           data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} /> <MaEingangFilter dossiers={lesung.dossiers} wert={maFilter} setWert={setMaFilter} eingebettet={!!clean(baustelleKey)} />
       </div>)}
 
-      {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}{qrHinweis && <div className="lnp-refus" role="status" data-testid="ln-qr-hinweis">{qrHinweis}</div>}{qrBestaetigen && <div className="lnp-akt" data-testid="ln-qr-bestaetigen"><button type="button" className="btn-prim" disabled={laeuft} onClick={async () => { if (await mitPorte(() => dokumentAblage.zustand(qrBestaetigen, "unterschrieben", { von: wer, grund: LN_QR_TEXT.grund }), LN_QR_TEXT.bestaetigt)) setQrBestaetigen(""); }}>{LN_QR_TEXT.bestaetigen}</button></div>}
+      {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}{qrHinweis && <div className="lnp-refus" role="status" data-testid="ln-qr-hinweis">{lnAuditFixAn() ? tt(qrHinweis) : qrHinweis}</div>}{qrBestaetigen && <div className="lnp-akt" data-testid="ln-qr-bestaetigen"><button type="button" className="btn-prim" disabled={laeuft} onClick={async () => { if (await mitPorte(() => dokumentAblage.zustand(qrBestaetigen, "unterschrieben", { von: wer, grund: LN_QR_TEXT.grund }), LN_QR_TEXT.bestaetigt)) setQrBestaetigen(""); }}>{lnAuditFixAn() ? tt(LN_QR_TEXT.bestaetigen) : LN_QR_TEXT.bestaetigen}</button></div>}
 
       {/* Le dépôt d'un scan qui n'a pas encore de document. */}
       <div className="lnp-akt" data-anker="ln-postfach.neu">
@@ -963,7 +963,7 @@ export default function LnPostfach({
               <span className="mono">{a.erwartung.datum ? dateLabel(revDate(a.erwartung.datum)) : ""}</span>
               <span className="fns">{clean(a.erwartung.baustelle) || a.erwartung.baustelleKey || tt("Ohne Baustelle")}</span>
               <span className="fns">{tt(a.text)} — {tt(a.aktion.text)}</span>
-              <span className="fns">{tt("Zuständig")}: {tt(DROLE_LABEL[a.verantwortlich.profil] || "nicht benannt")} — {tt(KEINE_PERSON)}</span>
+              <span className="fns">{tt("Zuständig")}: {tt(DROLE_LABEL[a.verantwortlich && a.verantwortlich.profil] || "nicht benannt")} — {tt(KEINE_PERSON)}</span>
               <span className="fns">{tt(KEINE_FRIST)}</span>
             </div>))}
           {/* §12 — LA PASSERELLE DU FLUX CLASSIQUE, EN CHIFFRES. Elle dit ce qui
@@ -1228,7 +1228,7 @@ export default function LnPostfach({
  *  « modèle InfraGO, support papier ». */
 /** L'heure d'un geste de signature, à l'heure de Berlin (celle du chantier). */
 function signZeit(z) {
-  const d = new Date(clean(z));
+  const d = new Date(clean(z)); if (lnAuditFixAn()) return isNaN(d) ? "" : berlinZeit(clean(z));   // M3 GROS-3 n°17 (clé) : une seule autorité d'affichage
   return isNaN(d) ? "" : d.toLocaleString("de-DE", {
     timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
@@ -1268,7 +1268,7 @@ function standFarbe(stand) {
 // ============================================================
 function MaEingangFilter({ dossiers, wert, setWert, eingebettet }) {
   const ma = useMemo(() => (Array.isArray(dossiers) ? dossiers : []).filter(vonMitarbeiter), [dossiers]);
-  const personen = useMemo(() => mitarbeiterAuswahl(ma), [ma]);
+  const personen = useMemo(() => (lnAuditFixAn() ? mitarbeiterWahl(ma) : mitarbeiterAuswahl(ma).map((n) => ({ wert: n, label: n }))), [ma]);   // M3 GROS-3 n°2 (clé) : AN, une option par PERSONNE (id), les homonymes distingués
   const baustellen = useMemo(() => baustellenAuswahl(ma), [ma]);
   // Chaque statut dit SON nombre : un « 0 » se lit comme zéro mesuré, et une
   // option sans résultat reste à sa place, grisée (S38), au lieu de répondre
@@ -1291,7 +1291,7 @@ function MaEingangFilter({ dossiers, wert, setWert, eingebettet }) {
       <JosanWahl className="inp" value={wert.person} aria-label={tt("Mitarbeiter")} disabled={zu}
         data-anker="ln-postfach.filter-ma-person" onChange={setze("person")}>
         <option value="">{tt("Alle Mitarbeiter")}</option>
-        {personen.map((n) => <option key={n} value={n}>{n}</option>)}
+        {personen.map((p) => <option key={p.wert} value={p.wert}>{p.label}</option>)}
       </JosanWahl>
       <JosanWahl className="inp" value={wert.baustelle} aria-label={tt("Baustelle")} disabled={zu || eingebettet}
         data-anker="ln-postfach.filter-ma-baustelle" onChange={setze("baustelle")}>
