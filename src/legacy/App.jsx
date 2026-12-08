@@ -14609,7 +14609,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip red">{tt("fehlt")}</span>;
     if(rec.st==="geprueft")return<span className="wchip green">{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
     if(rec.st==="abgelehnt")return<span className="wchip red">{tt("abgelehnt")}</span>;
-    if(rec.st==="digital")return<span className="wchip blue">{tt("digital erfasst")}</span>;
+    if(rec.st==="digital")return<span className="wchip blue">{tt("digital erfasst (alt)")}</span>;   // M3 08.12 (revue) : le mot même que l'option grisée du choix de statut
     if(rec.st==="whatsapp")return<span className="wchip green">{tt("✓ per WhatsApp erhalten")}</span>;
     if(rec.st==="excel")return<span className="wchip green">{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
     return<span className="wchip amber">{tt("hochgeladen")}</span>;};
@@ -14661,7 +14661,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
               <JosanWahl className="inp cell ln-st" style={{width:"auto",marginRight:6}} value={r.rec&&r.rec.st!=="excel"?r.rec.st:(r.rec?"whatsapp":"")}
                 onChange={e=>setStatus(r,e.target.value)} disabled={nurLesen}
                 title={nurLesen?tt(lesegrund(r)):tt("Status wählen")}>
-                {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
+                {r.rec&&r.rec.st==="digital"&&<option value="digital" disabled>{tt("digital erfasst (alt)")}</option>/* M3 08.12 (revue) : un rec « digital » d'avant se LIT (grisé, non sélectionnable), comme la puce */}{LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
             {/* BOUTON ③ */}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&lnDarf&&
               <button className="linkbtn" style={{marginLeft:4,color:"var(--st-ok)"}} disabled={nurLesen}

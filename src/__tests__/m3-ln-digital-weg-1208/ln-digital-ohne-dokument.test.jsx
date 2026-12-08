@@ -157,5 +157,8 @@ describe("1208 · côté Mitarbeiter, plus aucun bouton « digital »", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(app).not.toContain('["digital","digital erfasst"]');
     expect(app).not.toContain("oder „digital erfasst“ markieren");
+    // revue : un rec « digital » d'avant se LIT de façon cohérente — la puce et l'option grisée (non sélectionnable) disent la même chose
+    expect(app).toContain('<span className="wchip blue">{tt("digital erfasst (alt)")}</span>');
+    expect(app).toContain('{r.rec&&r.rec.st==="digital"&&<option value="digital" disabled>{tt("digital erfasst (alt)")}</option>');
   });
 });
