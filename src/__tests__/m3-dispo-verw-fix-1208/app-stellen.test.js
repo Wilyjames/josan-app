@@ -130,7 +130,8 @@ describe("(17) KontoView : la réponse d'une autre clé ne se pose pas ; pas de 
 
 describe("(28) la relecture de state:anwesen ne pose pas un repli", () => {
   it("l.2155 et l.2159 : setAnwesenS seulement si la lecture a abouti (frischGelesen)", () => {
-    const l = Z.filter((z) => z.includes('const frisch=(await sGet("state:anwesen",{}))||{};'));
+    // les deux lignes du lot (2155, 2159 : la porte zeitbefund) — deux autres lignes semblables vivent HORS de l'arbitrage (rapport)
+    const l = Z.slice(2150, 2162).filter((z) => z.includes('const frisch=(await sGet("state:anwesen",{}))||{};'));
     expect(l.length).toBe(2);
     for (const z of l) expect(z).toContain('if(frischGelesen("state:anwesen"))setAnwesenS(frisch||{});');
   });

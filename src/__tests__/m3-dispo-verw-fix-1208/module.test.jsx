@@ -53,6 +53,7 @@ describe("(6) ersatzZelleUebernehmen : la case du geste, rien d'autre", () => {
 
 describe("(11) Aufgaben non lues ≠ « Keine Aufgabe. »", () => {
   it("TeamAufgaben : leseFehler → « nicht gelesen » + « Erneut laden », jamais « Keine Aufgabe. »", async () => {
+    vi.doMock("../../lib/leseFehlerHook.js", () => ({ useLeseFehler: () => null, quelleNeuLaden: async () => {} }));   // miniHooks n'a pas useSyncExternalStore
     const { default: TeamAufgaben } = await import("../../modules/todo/components/TeamAufgaben.jsx");
     const refresh = vi.fn(async () => {});
     const useTodos = () => ({ laedt: false, leseFehler: true, alleTodos: [], refresh, todoSpeichern: vi.fn() });
@@ -151,9 +152,9 @@ describe("(18) NetzSchrittErledigt : un seul geste à la fois, et la relecture",
 describe("(19)(20)(22) aucun mot brut à l'écran", () => {
   for (const an of [false, true]) it(`(19) MeinZwilling, clé netz:audit_fix_1208 ${an ? "AN" : "AUS"} : ${an ? "ni mot brut, « Erneut laden » relit" : "la ligne d'hier"}`, async () => {
     const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
-    schalterLeserSetzen(() => (an ? { "netz:audit_fix_1208": "an" } : {}));
     try {
       const { default: MZ } = await import("../../modules/tagesbericht/components/MeinZwilling.jsx");
+      schalterLeserSetzen(() => (an ? { "netz:audit_fix_1208": "an" } : {}));   // APRÈS l'import : backendFlag pose son lecteur au chargement
       let n = 0;
       const lesen = async () => { n += 1; return { fehler: "PGRST301 roh" }; };
       const b = await bild(<MZ lesen={lesen} ich={{ kontoId: "u", name: "Person", drole: "verwaltung" }} heute="2026-12-08" />);
@@ -224,9 +225,9 @@ describe("(27) ersatzListe : les Ersatzleute se comptent par id", () => {
   it("deux homonymes distincts = deux personnes ; une personne sur deux jours = une", async () => {
     const { ersatzListe } = await import("../../modules/einsatzsteuerung/ersatzListe.js");
     const zelle = (gm, ab, abMaId) => ({ gemeldet: gm, abgerechnet: ab, abMaId, von: "07:00", bis: "15:00" });
-    const week = { tag: "2026-W50", monday: "2026-12-07", blocks: [{ titles: ["B"], days: [{}, {}], pers: [
-      { perDay: [zelle("Person X", "Person Gleich", "ma-1"), zelle("Person X", "Person Gleich", "ma-1")] },
-      { perDay: [zelle("Person Y", "Person Gleich", "ma-2")] }] }] };
+    const week = { tag: "2026-W50", monday: "2026-12-07", blocks: [{ titles: ["Baustelle Muster", "Baustelle Muster"], days: [{ uhrzeit: "07:00-15:00" }, { uhrzeit: "07:00-15:00" }], pers: [
+      { perDay: [{ funktion: "MO", ...zelle("Person X", "Person Gleich", "ma-1") }, { funktion: "MO", ...zelle("Person X", "Person Gleich", "ma-1") }] },
+      { perDay: [{ funktion: "MO", ...zelle("Person Y", "Person Gleich", "ma-2") }, {}] }] }] };
     const l = ersatzListe(week);
     expect(l.anzahl).toBe(3);
     expect(l.leute).toBe(2);
