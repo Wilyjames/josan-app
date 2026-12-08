@@ -41,8 +41,12 @@ const kunde = (typ = LNW_INFRAGO) => normKunde({ name: "P-Kunde", lnwTyp: typ, v
 const vorbereiten = (extra = {}, typ = LNW_INFRAGO) => { const es = einsaetze(); return lnwVorbereiten({ kunde: kunde(typ), einsaetze: es, ist: istAlle(es), kopf: KOPF, material: [], akte: "AKTE-P", heute: "2026-06-20", ...extra }); };
 const zonenIds = (g, d = null) => zonenVon(g, d).filter((z) => !z.papier).map((z) => z.id);   // les zones signées dans l'app (la Blockschrift reste une case papier)
 
-beforeEach(() => setPausenregel(PAUSE_DEF()));
-afterEach(() => lnProjektBueroSetzen(null));
+// M3 AUDIT C25 (08.12.2026, allumage) — motif : ce banc décrit la règle OF-1 d'avant C25 (« plusieurs projets Büro : jamais de choix
+// automatique »). Sous ln:audit_fix_1208 AN (l'état livré), C25 choisit par la règle déterministe (ordre de la propriétaire) :
+// prouvé AN par src/__tests__/m3-ln-audit-1208/c25-*. Ici la clé est donc posée AUS, explicitement ; rien d'autre ne change.
+const AF1208 = await import("../auditFix1208.js");
+beforeEach(() => { setPausenregel(PAUSE_DEF()); AF1208.lnAuditFixSetzen(false); });
+afterEach(() => { lnProjektBueroSetzen(null); AF1208.lnAuditFixSetzen(null); });
 
 describe("OF-1 ⓪ neueVersion d'un LN Büro", () => {
   it("la variante reste ; signatures et Freigabe ne suivent pas (à re-signer avant la Freigabe)", () => {

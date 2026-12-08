@@ -108,7 +108,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
   const tun = useCallback(async (fn, ok) => {
     if (sperre.current) return; sperre.current = true; setLaeuft(true);
     try { const r = await fn(); if (toast) toast(ok(r)); setNachlauf((n) => n + 1); }
-    catch (e) { if (toast) toast(fehlerKlartext(e) || tt("Nicht gespeichert")); } finally { sperre.current = false; setLaeuft(false); }
+    catch (e) { if (toast) toast(tt(fehlerKlartext(e) || "Nicht gespeichert"), "err"); } finally { sperre.current = false; setLaeuft(false); }   // audit modA 08.12 : un refus (Erinnern, Zurückziehen) s'affichait comme un succès (toast sans « err »)
   }, [toast]);
   const erinnern = (ids) => tun(() => repo.erinnern(ids), (n) => (n === 0 ? tt("Keine neue Erinnerung – vor weniger als 10 Minuten schon erinnert oder ohne Konto") : tt("Erinnerung gesendet") + (Number(n) ? " · " + n : "")));
   const zurueck = async (id) => { if (!await frage({ titel: tt("Anforderung zurückziehen?"), text: tt("Die Empfänger sehen sie danach nicht mehr als offen."), okLabel: tt("Zurückziehen"), gefahr: true })) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };

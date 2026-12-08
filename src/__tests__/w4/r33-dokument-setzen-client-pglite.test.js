@@ -175,7 +175,8 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
   it("⑥ ablage.js : chaque écriture de state:dokumente nomme son document par nurDok", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../../lib/dokument/ablage.js"), "utf8");
     const sites = src.split("\n").filter((l) => /sSet\(DOKUMENTE_KEY/.test(l));
-    expect(sites.length).toBe(24);   // R34 · 27.10.2026 : + kontrolleErfassen (la saisie de la Kontrolle), même forme · P75 QCM D4 ③ (14.11.2026, réécriture déclarée) : + ketteArchivieren (la chaîne d un LN archivée avec lui, sous ln:folge_ln), même forme
+    // M3 AUDIT C1 (08.12.2026, réécriture déclarée) : + nachfuehren/c1Nach (le numéro d'un LN Büro né sans lui, posé sur place), même forme — motif : le compte fige les sites déclarés, la règle (nurDok partout) reste vérifiée ligne à ligne ci-dessous
+    expect(sites.length).toBe(25);   // R34 · 27.10.2026 : + kontrolleErfassen (la saisie de la Kontrolle), même forme · P75 QCM D4 ③ (14.11.2026, réécriture déclarée) : + ketteArchivieren (la chaîne d un LN archivée avec lui, sous ln:folge_ln), même forme
     // 28.10.2026 · R3.5.5 (EXT-25 Nachtrag2, Koordinator #34 18:50Z) : `nurDok` porte en plus la marque `ohneGeste`
     // (naissance du planFolger, refusée → pas de file) ; le document reste nommé par nurDok, partout.
     for (const l of sites) expect(l, l.trim()).toMatch(/sSet\(DOKUMENTE_KEY, setze\(liste, ([\w.]+)\), nurDok\(\1(, ohneGeste)?\)\);/);

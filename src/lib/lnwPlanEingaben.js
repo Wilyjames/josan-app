@@ -333,7 +333,8 @@ export function lnwPlanFassung(data, gruppe) {
   if (!g) return { grundlage: null, vorbereitungen: [], uebersprungen: ["kein_kasten"] };
   if (lnwMitIstzeiten(g.kp.kunde)) return { grundlage: g, vorbereitungen: [], uebersprungen: ["lnw_mit_istzeiten"] };
   const bp = data && Array.isArray(data.bueroProjekte) ? data.bueroProjekte : null;   // OF-1 (ln:projekt_buero_1203) : posée par le planFolger sous AN seulement
-  const r = lnwVorbereiten(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
+  const bpId = bp && String((data && data.bueroProjektId) || "").trim();   // M3 AUDIT C25 : le choix du LN-Manager (le projet posé sur un LN de la grappe), transmis par le planFolger ; absent = la règle déterministe
+  const r = lnwVorbereiten(bp ? { ...lnwPlanVorbereitenArgs(g, g.kp.kunde), projekte: bp, ...(bpId ? { bueroProjektId: bpId } : {}) } : lnwPlanVorbereitenArgs(g, g.kp.kunde));
   const uebersprungen = r && r.refus ? ["lnw_" + (r.refus.code || "refus")] : [];
   const vorbereitungen = (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])
     .filter((v) => v && v.entwurf)

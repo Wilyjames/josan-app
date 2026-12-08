@@ -453,7 +453,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
                   setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                 }}>{tt("hochladen")}</button>
                 {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={nurLesen ? lesenGrund(nurLesen) : tt("digital erfasst ✓")}
-                  onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital ✓")}</button>}
+                  onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, werId: k.me && k.me.id, setLnState, toast })}>{tt("digital ✓")}</button>}
               </>
             )}
             </span>
@@ -729,7 +729,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                       const i2 = dd ? isoDay(dd) : isoDay(new Date());
                       setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                     }}>{tt("hochladen")}</button>
-                    {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnDigital({ key, dd, name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>}
+                    {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnDigital({ key, dd, name, werId: me && me.id, setLnState, toast })}>{tt("digital erfasst ✓")}</button>}
                   </>
                 )}
               </div>

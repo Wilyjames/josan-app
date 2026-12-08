@@ -14,7 +14,7 @@ import * as Fix from "../../modules/ma/auditFix1208.js";
 
 function welt(p = {}) {
   const d = {
-    nurLesen: false, sperrHinweis: vi.fn(), toast: vi.fn(), tt: (x) => x, MA_ANSICHT_SPERRWORT: "Nur Ansicht",
+    nurLesen: false, sperrHinweis: vi.fn(), toast: vi.fn(), tt: (x) => x, MA_ANSICHT_SPERRWORT: "Nur Ansicht", FIX4: () => true,   // fusion train-1208c : app:fix_tranche4_1208 AN (livrée allumée) — le refus garde la feuille ouverte
     abwesenheitDatumFehler: () => null, datumFehlerWort: (x) => String(x),
     abwesenheitUeberschneidung: () => null, ueberschneidungZeitraum: () => "", ueberschneidungWort: () => "",
     antraege: [], name: "MA-TEST", me: { id: "ma-1", name: "MA-TEST" }, viewAs: true,

@@ -44,7 +44,7 @@ const markup = (el) => renderToStaticMarkup(el);
 
 function submitWelt(p = {}) {
   const d = {
-    nurLesen: false, sperrHinweis: vi.fn(), toast: vi.fn(), tt: (x) => x, MA_ANSICHT_SPERRWORT: "Nur Ansicht",
+    nurLesen: false, sperrHinweis: vi.fn(), toast: vi.fn(), tt: (x) => x, MA_ANSICHT_SPERRWORT: "Nur Ansicht", FIX4: () => true,   // fusion train-1208c : app:fix_tranche4_1208 AN (livrée allumée) — le refus garde la feuille ouverte
     abwesenheitDatumFehler: () => null, datumFehlerWort: String, abwesenheitUeberschneidung: () => null, ueberschneidungZeitraum: () => "", ueberschneidungWort: () => "",
     antraege: [], name: "MA-TEST", me: { id: "ma-1" }, viewAs: true, uid: () => "f-neu",
     anhangOderOhneNetz: vi.fn(async (id, f, o) => ({ gespeichert: true, ...(o && o.einmal ? { id: "f-alt" } : {}) })), saveFile: vi.fn(async (id, f, o) => (o && o.einmal ? "f-alt" : id)),

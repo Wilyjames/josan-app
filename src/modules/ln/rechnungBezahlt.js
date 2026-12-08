@@ -18,11 +18,19 @@
 //     inerte sous AN (aucune donnée retirée).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { lnAuditFixAn } from "./auditFix1208.js";   // M3 AUDIT C23
 
 export const RECHNUNG_BEZAHLT_SCHALTER = "rechnung:bezahlt_1130";
 export const BEZAHLT_OHNE_ZUORDNUNG = "Für diese Rechnung gibt es keine bestätigte Zuordnung";
 export const BEZAHLT_DATUM_UNLESBAR = "Zahlungseingang: bitte ein gültiges Datum wählen";
 export const BEZAHLT_AUS = "Der Zahlungseingang ist nicht eingeschaltet";
+export const BEZAHLT_DATUM_ZUKUNFT = "Zahlungseingang: das Datum liegt in der Zukunft";
+/** M3 AUDIT C23 : le jour de Berlin (AAAA-MM-JJ) d'un instant ISO. */
+export function berlinHeute(jetzt = new Date().toISOString()) {
+  const d = new Date(jetzt);
+  if (Number.isNaN(d.getTime())) return "9999-12-31";
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
 
 export function rechnungBezahltAn() {
   try { return schalterAn(RECHNUNG_BEZAHLT_SCHALTER) === true; } catch { return false; }
@@ -55,6 +63,7 @@ export function bezahltAnwenden(zuordnung, { nr, datum, akteur = "", jetzt = new
   const k = nrSchluessel(nr);
   const t = bezahltTag(datum);
   if (txt(datum) && !t) throw new Error(BEZAHLT_DATUM_UNLESBAR);
+  if (t && lnAuditFixAn() && t > berlinHeute(jetzt)) throw new Error(BEZAHLT_DATUM_ZUKUNFT);   // M3 AUDIT C23 (clé ln:audit_fix_1208) : un Zahlungseingang ne se date pas dans le futur
   const neu = { ...(zuordnung || {}) };
   let n = 0;
   for (const [key, z] of Object.entries(neu)) {

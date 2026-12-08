@@ -91,7 +91,7 @@ describe("MA-C2 · Einreichen sur la palette", () => {
     expect(i).toBeGreaterThan(0);
     expect(zeilen[i]).toBe('      setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));');
     // la ligne d'avant porte les refus de la porte (!ok, doppelt) : ils sortent AVANT l'annonce
-    expect(zeilen[i - 1]).toMatch(/if\(!tor\.ok\)\{toast\([^;]*\);return\{ok:false,[^;]*;\}if\(tor\.doppelt\)\{setModal\(null\);return\{ok:true,doppelt:true\};\}/);   // ma-audit-fix-1208 (G1) : la porte rend un verdict ; le refus sort toujours AVANT l'annonce
+    expect(zeilen[i - 1]).toMatch(/if\(!tor\.ok\)\{toast\([^;]*\);(if\(!FIX4\(\)\)setModal\(null\);)?return\{ok:false,[^;]*;\}if\(tor\.doppelt\)\{setModal\(null\);return\{ok:true,doppelt:true\};\}/);   // ma-audit-fix-1208 (G1) : la porte rend un verdict ; le refus sort toujours AVANT l'annonce ; fusion train-1208c : la tranche 4 (FIX4) décide de la fermeture
     expect(zeilen.slice(i - 4, i).join("\n")).toMatch(/if\(tor\.konflikt\)/);
     expect(app.split("teamServer.eingangMelden(").length - 1).toBe(1); // un seul appel, aucun chemin parallèle
     // m1 (0huc) : sous viewAs, aucun appel (la RPC n'accepte qu'une session MA) ; viewAs est un prop de MA

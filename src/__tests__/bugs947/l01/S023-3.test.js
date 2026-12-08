@@ -15,10 +15,10 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("S023-3 · un Antrag non enregistre fermait la boite en silence", () => {
   it("le refus se DIT, et il est distingue du doublon", () => {
     expect(APP).not.toContain("      if(!tor.ok||tor.doppelt){setModal(null);return;}");
-    // ma-audit-fix-1208 (G1, M3 08.12.2026) — BANC ADAPTÉ SUR SON MOTIF, SA RÈGLE GARDÉE : le refus se dit toujours (toast) et
-    // reste distinct du doublon. Ce qui change est exactement le défaut G1 : le refus FERMAIT la feuille (setModal(null)) ; il
-    // rend désormais un verdict { ok:false } et la feuille reste ouverte. Le doublon, lui, ferme toujours.
-    expect(APP).toContain("      if(!tor.ok){toast(tt(\"Nicht gespeichert\"),\"err\");return{ok:false,fehler:tt(\"Nicht gespeichert\")};}if(tor.doppelt){setModal(null);return{ok:true,doppelt:true};}");
+    // ma-audit-fix-1208 (G1, M3 08.12.2026) + tranche 4 (app:fix_tranche4_1208, n°30) — BANC ADAPTÉ SUR SON MOTIF, SA RÈGLE GARDÉE :
+    // le refus se dit toujours (toast) et reste distinct du doublon. La feuille : AUS de la tranche 4 = setModal(null) comme ici,
+    // AN = elle reste ouverte (règle n°124) ; dans les deux cas la porte rend un verdict { ok:false } (G1). Le doublon ferme toujours.
+    expect(APP).toContain("      if(!tor.ok){toast(tt(\"Nicht gespeichert\"),\"err\");if(!FIX4())setModal(null);return{ok:false,fehler:tt(\"Nicht gespeichert\")};}if(tor.doppelt){setModal(null);return{ok:true,doppelt:true};}");
   });
 
   it("le libelle est deja employe ailleurs dans ce fichier — aucun texte neuf", () => {

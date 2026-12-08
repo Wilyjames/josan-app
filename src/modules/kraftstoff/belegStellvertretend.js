@@ -149,7 +149,7 @@ const dateiBytes = (data) => { const i = String(data || "").indexOf(";base64,");
 /** LE GESTE. `aktion` : "hochladen" (transaction sans Beleg), "ersetzen" (Beleg eingereicht : le nouveau fichier
  *  prend la place, l'ancien reste dans `ersetzteDateien`), "entfernen" (archiver, avec motif). `repo` = kraftstoffRepository. */
 export async function belegStellvertretend({ repo, aktion = "hochladen", file = null, transaktion, maId,
-  eingang, begruendung, eingangAm = null, belegDatum = null, belegBetrag = null, liter = null, abweichungGrund = null, akteurName = "" }) {
+  eingang, begruendung, eingangAm = null, belegDatum = null, belegBetrag = null, liter = null, abweichungGrund = null, akteurName = "", versuch = null }) {
   if (!belegStellvertretendAn()) throw new Error("Stellvertretendes Hochladen ist nicht eingeschaltet");
   // AVANT toute écriture (fichier, protocole, state:fuelreq) : sans montant > 0, pas de dépôt — sinon fausse dette.
   const betrag = aktion === "entfernen" ? null : betragZahl(belegBetrag);
@@ -166,14 +166,22 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
     if (!sha256) throw new Error("SHA-256 nicht berechenbar — Browser ohne WebCrypto");
     groesse = dateiBytes(datei.data);
     dateiId = "ksv-" + sha256.slice(0, 16) + "-" + Date.now().toString(36);
+    // AUDIT 08.12 (G12) : `versuch` (un objet gardé par le dialogue, useRef) se souvient du fichier et de la
+    // ligne de protocole d'un essai tombé APRÈS eux : l'essai suivant, pour la même pièce et les mêmes
+    // données, les reprend — plus de seconde ligne de protocole ni de second fichier, et le même
+    // clientRequestId (« ksv:<protocole> ») rend l'écriture du magasin idempotente.
+    if (versuch && versuch.sha256 === sha256 && versuch.signatur === versuchSignatur({ aktion, transaktionId, betrag, eingang, begruendung, eingangAm, belegDatum, liter, abweichungGrund }) && versuch.dateiId) dateiId = versuch.dateiId;
     if (aktion === "hochladen") await einreichVorpruefen({ repo, transaktionId, maId, dateiId, sha256, belegBetrag: betrag }); await saveFile(dateiId, datei);   // M9 (30.11) : le mois clos (monatsTor) et le doublon (doppelTor) de belegEinreichen jugés AVANT le fichier et le protocole (hier : jugés après, 1 fichier + 1 ligne de protocole orphelins)
   }
-  const prot = await protokollieren({
+  const signatur = versuchSignatur({ aktion, transaktionId, betrag, eingang, begruendung, eingangAm, belegDatum, liter, abweichungGrund });
+  const wieder = versuch && versuch.prot && versuch.signatur === signatur && versuch.sha256 === sha256 ? versuch.prot : null;
+  const prot = wieder || await protokollieren({
     p_aktion: aktion, p_transaktion_id: transaktionId, p_datei_id: dateiId, p_datei_name: datei ? datei.name : null,
     p_datei_groesse: groesse, p_sha256: sha256, p_eingang: eingang, p_begruendung: begruendung, p_eingang_am: eingangAm || null,
     p_beleg_datum: belegDatum || null, p_beleg_betrag: betrag, p_liter: liter === "" ? null : liter,
     p_abweichung_grund: abweichungGrund || null,
   });
+  if (versuch && typeof versuch === "object") Object.assign(versuch, { signatur, sha256, dateiId, prot });   // G12 : un essai tombé après ce point sera repris tel quel
   const marke = { protokollId: prot.id, am: prot.am, rolle: prot.rolle || null, eingang, begruendung: String(begruendung).trim(),
     eingangAm: eingangAm || null, abweichung: !!prot.abweichung, abweichungGrund: prot.abweichung ? String(abweichungGrund || "").trim() : null,
     akteur: akteurName || null };
@@ -191,8 +199,11 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
     await logEreignis({ domaene: "kraftstoff", aktion: "tankbeleg_stellvertretend_" + aktion, ref: transaktionId,
       grund: String(begruendung).trim(), details: { protokoll: prot.id, mitarbeiter: prot.mitarbeiterId || maId, eingang, datei: dateiId, sha256, abweichung: !!prot.abweichung } });
   } catch { /* le protocole serveur fait foi */ }
+  if (versuch && typeof versuch === "object") for (const k of Object.keys(versuch)) delete versuch[k];   // G12 : réussi — le prochain dépôt repart à neuf
   return { protokoll: prot, dateiId, marke };
 }
+/** AUDIT 08.12 (G12) : ce qui fait « le même essai » (hors fichier, comparé par SHA-256). */
+function versuchSignatur(x) { return JSON.stringify([x.aktion, x.transaktionId, x.betrag, x.eingang, String(x.begruendung || "").trim(), x.eingangAm || null, x.belegDatum || null, x.liter === "" ? null : (x.liter ?? null), x.abweichungGrund || null]); }
 export { instantTag };   // M3 c3ox (29.11) : le jour de Berlin réutilisé par BelegStellvertretend.jsx (l.81) et KraftstoffDossier.jsx (l.46)
 
 // ============================================================

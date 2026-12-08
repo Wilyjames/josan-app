@@ -86,7 +86,16 @@ export function eintragFormen(f) {
 export function personalAusSchicht(schicht, ich) {
   const out = [];
   if (ich && clean(ich.name)) out.push({ name: clean(ich.name), funktion: clean(schicht && schicht.funktion) });
-  for (const t of (schicht && schicht.team) || []) if (clean(t.name) && !out.some((p) => p.name === clean(t.name))) out.push({ name: clean(t.name), funktion: clean(t.funktion) });
+  // audit modA 08.12 — HOMONYMES : l'id avant le nom. Deux collègues du même nom (deux Einsätze, deux ids) sont deux
+  // personnes ; le dédoublonnage par nom en effaçait un du Personal. Sans id (appelant ancien) : la règle d'avant.
+  const ids = new Set();
+  for (const t of (schicht && schicht.team) || []) {
+    if (!clean(t && t.name)) continue;
+    const id = t.id == null ? "" : String(t.id);
+    if (id ? ids.has(id) : out.some((p) => p.name === clean(t.name))) continue;
+    if (id) ids.add(id);
+    out.push({ name: clean(t.name), funktion: clean(t.funktion) });
+  }
   return out;
 }
 

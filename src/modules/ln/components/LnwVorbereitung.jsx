@@ -34,7 +34,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
 // ============================================================
-import { MEHRERE_BUERO_CODE } from "../projektBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useState } from "react";
+import { lnAuditFixAn } from "../auditFix1208.js"; import { MEHRERE_BUERO_CODE } from "../projektBuero.js"; /* OF-1 (03.12, AUS) */ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   // W5 (b) 12.11 : le verbe unique sous ln:ordre_unterschrift (même ligne : fichier zeilenneutral)
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -225,7 +225,7 @@ export default function LnwVorbereitung({
 
   /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
   const senden = (dok, v = null) => mitLauf(async () => {
-    if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }
+    if (lnAuditFixAn() && v) setRefusBei(v.periode.von); if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }   // M3 AUDIT C18 (clé ln:audit_fix_1208) : AN, le refus « kein Empfänger » se dit dans la carte de CETTE période — il restait sur celle d'un refus précédent, ou nulle part
     const offen = offenePflicht(dok); if (v) setRefusBei(v.periode.von);
     if (offen.length) {
       setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);

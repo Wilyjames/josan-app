@@ -146,7 +146,8 @@ describe("④ les appelants", () => {
   it("planFolger et LnwTab passent lnNummerZuordnen: lnNummerNachGeburt à côté de lnNummerHolen", () => {
     for (const f of ["src/lib/dokument/planFolger.js", "src/modules/ln/components/LnwTab.jsx"]) {
       const s = readFileSync(f, "utf8");
-      expect(s, f).toMatch(/lnNummerHolen: \(\) => lnNummerFuerGeburt\([^\n]*\), lnNummerZuordnen: lnNummerNachGeburt \}/);
+      // M3 AUDIT C1 (08.12) — motif : la règle est « lnNummerZuordnen à côté de lnNummerHolen » ; le planFolger passe désormais le document (`(dok) =>`) pour tirer le numéro de SON projet. Seule la forme de la signature s'élargit.
+      expect(s, f).toMatch(/lnNummerHolen: \((?:dok)?\) => lnNummerFuerGeburt\([^\n]*\), lnNummerZuordnen: lnNummerNachGeburt \}/);
       expect(s, f).toMatch(/import \{ lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt \} from/);
     }
   });

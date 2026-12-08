@@ -338,7 +338,7 @@ export default function LnwTab({
         ...entwurf,
         akte: entwurf.akte || (akte && akte.nummer) || null,
         baustellen: kaestenDerGruppe, von: akteur,
-        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
+        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt", ...(gab && gab.variante === LNW_VARIANTE_INFRAGO_BUERO ? { lnNummerHolen: (dok) => lnNummerFuerGeburt({ projekt: bueroProjektFuerDokument(dok && dok.lnProjekt ? dok : entwurf, bueroProjekte), jahr: lnNummerJahr(entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}),   /* OF-1 : le numéro, à la naissance seule (AUS : rien) */
       });
       frisch();
       return r;

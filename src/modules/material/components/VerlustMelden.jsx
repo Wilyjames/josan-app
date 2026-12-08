@@ -48,6 +48,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
   const [feststellung, setFeststellung] = useState(clean(vg.feststellungsDatum) || heute), [vermutet, setVermutet] = useState("");
   const [grund, setGrund] = useState(clean(vg.grund)), [empf, setEmpf] = useState(null), [foto, setFoto] = useState(null);
   const [fehler, setFehler] = useState(""), [busy, setBusy] = useState(false), [erfolg, setErfolg] = useState("");
+  const [vorbereitung, setVorbereitung] = useState(false);   // AUDIT 08.12 (G6) : l'envoi attend la photo en préparation
   const [verschuldet, setVerschuldet] = useState(false); const verschuldetFrage = verlustVerschuldetAn();   // C14 (vague 2)
   const baustellen = useMemo(() => verlustBaustellen({ bewegungen, weeks, verluste }), [bewegungen, weeks, verluste]);
   const artikel = inventar.find((a) => a.id === artikelId) || null;
@@ -59,6 +60,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
 
   const senden = async () => {
     if (busy) return;
+    if (vorbereitung) { setFehler(tt("Datei wird vorbereitet …")); return; }   // G6
     const f = weg === "ausgabe" ? (!clean(grund) ? VERLUST_TEXTE.grundPflicht : null)
       : verlustNachtraeglichFehler({ artikel, baustelle: bs, menge, grund, imLager: lage.imLager, feststellung, vermutet, heute });
     if (f) { setFehler(tt(f)); return; }
@@ -111,10 +113,10 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           <label className="lbl">{tt("Grund des Verlusts (Pflicht)")}<textarea className="inp ta" rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-anker="material-verlust-grund" /></label>
           <label className="lbl">{tt("Empfänger (optional)")}<input className="inp" value={empfName} onChange={(e) => setEmpf(e.target.value)} placeholder={vorschlag ? vorschlag.name : ""} /></label>
           {verschuldetFrage && clean(empfName) && <label className="lbl" data-anker="material-verlust-verschuldet"><input type="checkbox" checked={verschuldet} onChange={(e) => setVerschuldet(e.target.checked)} /> {tt("Verschuldet — an die Verwaltung zur Entscheidung (mit Wert, kein automatischer Lohnabzug)")}</label>}
-          <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} />
+          <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} vorbereitung={vorbereitung} onVorbereitung={setVorbereitung} />
           {erfolg && <div className="hint" role="status" data-anker="material-verlust-erfolg">{erfolg}</div>}
           {fehler && <div className="hint rot" role="alert" data-anker="material-verlust-fehler">{fehler}</div>}
-          <button type="button" className="btn-prim" disabled={busy} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
+          <button type="button" className="btn-prim" disabled={busy || vorbereitung} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
           {meineVerluste.length > 0 && <div className="hint" data-anker="material-verlust-liste"><b>{tt("Zuletzt nachträglich gemeldet")}</b>
             {meineVerluste.map((v) => <div key={v.id}>{v.artikel} · {v.baustelle} · {v.menge} — {v.grund}
               <button type="button" className="linkbtn" data-anker="material-verlust-storno" onClick={() => stornieren(v)}>{tt("Stornieren")}</button></div>)}</div>}

@@ -251,7 +251,7 @@ export function ausKlassisch(lnState, { kaesten = null, tafel = null } = {}) {
       zeitraum: rec.zeitraum && txt(rec.zeitraum.von) && txt(rec.zeitraum.bis)
         ? { von: txt(rec.zeitraum.von), bis: txt(rec.zeitraum.bis) } : null,
       empfangAm: txt(rec.ts) || null,
-      wer: txt(rec.wer) || null,
+      wer: txt(rec.wer) || null, ...(txt(rec.werId) ? { werId: txt(rec.werId) } : {}),   // M3 GROS-3 n°2 : l'id de qui a remis (absent = comme hier)
       quelle: txt(rec.quelle) || null,
       motiv: null, grund: null,
       ablehnungen: Number(rec.anzahlAblehnungen) > 0 ? Number(rec.anzahlAblehnungen) : 0,

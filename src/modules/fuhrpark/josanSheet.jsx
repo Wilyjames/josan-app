@@ -21,7 +21,10 @@ import { dialogA11y } from "../../lib/dialogFokus.js";
 import { klartextBreit } from "../../lib/klartextBreit.js";
 import SignaturPad from "../../components/SignaturPad.jsx";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
+import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (C4, clé fuhrpark:audit_fix_1208)
+import { fuehrerscheinSperrGrund, fuehrerscheinSperreHinweis } from "./logic.js";
 import { laufendePeriodeDesFahrers, fuehrerscheinStatus, fuehrerscheinSperre, letztesProtokoll, tuevSperrGrund, protokollFehler, protokollZuordnungMeldung } from "./logic.js";
+import { uebernahmeStatusSperre, rueckgabeFremdSperre, startArtFuer } from "./qrSperren.js";   // AUDIT 08.12 (G2, G3)
 import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "./protokollZeit.js";
 import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "./fotoAnhang.js";
 import { zeitText } from "./fahrzeugAkte.js";
@@ -48,7 +51,7 @@ function Kreuz({ checked, onChange, children, name, anker }) {
 export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
   josanStil();
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
-  const [art, setArt] = useState(letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme");
+  const [art, setArt] = useState(() => startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle }));   // AUDIT 08.12 (G3)
   const zugeordnet = (() => {
     const z = laufendePeriodeDesFahrers(fp.zuordnungen, fahrzeug, heuteIso());
     const id = (z && z.mitarbeiterId) || fahrzeug.mitarbeiterId || null;
@@ -85,7 +88,10 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
   // Übernahme : le MA reçoit (empfangende Person), le Fuhrpark remet. Rückgabe : l'inverse.
   const pflicht = pflichtBestaetigungen(art);
   const allesBestaetigt = pflicht.every((k) => f.bestaetigt[k] === true);
-  const gesperrt = (uebernahme && !!tuevSperre) || (uebernahme && (ma || maName) && !fs.fahrbereit);
+  // AUDIT 08.12 (G2, G3) : Werkstatt / stillgelegt et la Rückgabe d'un autre — la porte les refuse ; dits et fermés ici, avant la signature.
+  const statusSperre = uebernahme ? uebernahmeStatusSperre(fahrzeug) : null;
+  const rueckSperre = !uebernahme ? rueckgabeFremdSperre(fahrzeug, { maId: ma && ma.id, rolle }) : null;
+  const gesperrt = !!statusSperre || !!rueckSperre || (uebernahme && !!tuevSperre) || (uebernahme && (ma || maName) && !fs.fahrbereit);
 
   const formular = () => ({ ...f, version: FORMULAR_VERSION, empfaenger: uebernahme ? (ma?.name || maName) : (f.uebergeber || null), uebergeber: uebernahme ? f.uebergeber : (ma?.name || maName) });
 
@@ -93,6 +99,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
     if (laeuft.current) return;
     laeuft.current = true; setBusy(true); setFehler("");
     try {
+      if (statusSperre) throw new Error(statusSperre); if (rueckSperre) throw new Error(rueckSperre);   // G2/G3
       const fF = formularFehler(art, formular());
       if (fF) throw new Error(fF);
       if (!clean(tank)) throw new Error("Tankstand / Ladestand ankreuzen");
@@ -137,7 +144,11 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
             <button type="button" className={!uebernahme ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>{fzI("↩")}{tt("Rückgabe")}</button>
           </div>
           {uebernahme && tuevSperre && <div className="okrow warte">{fzI("⛔")}<span><b>{tt(tuevSperre.wort)} {tuevSperre.datum}</b> — {tt(tuevSperre.hinweis)}</span></div>}
-          {uebernahme && (ma || maName) && fuehrerscheinSperre(fs) && <div className="okrow warte">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(fs.label)}</b> — {tt("Übernahme nicht möglich")}</span></div>}
+          {(statusSperre || rueckSperre) && <div className="okrow warte" data-anker="fuhrpark-protokoll-sperre">{fzI("⛔")}<span><b>{tt(statusSperre || rueckSperre)}</b></span></div>}
+          {uebernahme && (ma || maName) && fuehrerscheinSperre(fs) && (auditFix1208An()
+            ? (() => { const sp = fuehrerscheinSperre(fs); const g = fuehrerscheinSperrGrund(fsAkte);   // C4 (clé) : le motif et sa date, comme la feuille Fuhrpark — et quoi faire
+              return <div className="okrow warte" data-anker="jf-fuehrerschein-sperre">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(g ? g.wort : sp.grund)}{g && g.datum ? " " + g.datum : ""}</b> — {tt("Übernahme nicht möglich")} · {tt(fuehrerscheinSperreHinweis(sp, selbst))}</span></div>; })()
+            : <div className="okrow warte">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(fs.label)}</b> — {tt("Übernahme nicht möglich")}</span></div>)}
 
           <section className="jf-ab"><h4>1 {ABSCHNITT_1.titel}</h4>
             {zeile(ABSCHNITT_1.datum, zeitAn ? <><input className="inp" type="datetime-local" value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
@@ -200,7 +211,7 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           <p className="jf-fuss">{FUSS} · {FORMULAR_VERSION}</p>
           {fehler && <div className="hint rot fp-form-fehler">{fzI("✕")}{fehler}</div>}
           <div className="kf-lt-akt">
-            <button type="button" className="btn-prim btn-prim-breit" data-anker="jf-unterschreiben" disabled={busy || !allesBestaetigt || !!gesperrt} title={uebernahme && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}` : gesperrt ? tt(fs.label) : !allesBestaetigt ? tt("Erst die Bestätigungen in Abschnitt 6 ankreuzen — dann unterschreiben.") : ""} onClick={speichern}>
+            <button type="button" className="btn-prim btn-prim-breit" data-anker="jf-unterschreiben" disabled={busy || !allesBestaetigt || !!gesperrt} title={statusSperre || rueckSperre ? tt(statusSperre || rueckSperre) : uebernahme && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}` : gesperrt ? tt(fs.label) : !allesBestaetigt ? tt("Erst die Bestätigungen in Abschnitt 6 ankreuzen — dann unterschreiben.") : ""} onClick={speichern}>
               {fzI("✓")}{uebernahme ? tt("Übergabe verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
             <button type="button" className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
           </div>

@@ -10,7 +10,7 @@ import { BACKUP_KEYS } from "../../lib/backup.js";
 import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
 import { MERK_KEY } from "../../lib/navigation/merkliste.js";
 import { weekEinsaetzeGemerkt } from "../../lib/weekEinsaetzeCache.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; const SCHICHTEN_MERK = new WeakMap();   // 05.11.2026 · PERF Diagnose : l'auto-contrôle se recalcule à CHAQUE source arrivée (≈ 10 fois à l'ouverture) — les Schichten de toutes les semaines ne se déplient qu'une fois par plan
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 
 // ============================================================
@@ -515,7 +515,7 @@ export function divergenzFuerDiagnose(marken) {
   return {
     offen: true,
     anzahl: offen.length,
-    seit: clean(aelteste.gesetzt_am).slice(0, 10),
+    seit: (() => { const g = clean(aelteste.gesetzt_am); return /^\d{4}-\d{2}-\d{2}$/.test(g) ? g : (berlinTag(g) || g.slice(0, 10)); })(),   // AUDIT-FIX modB 08.12 (B08) : le jour de Berlin, pas celui d'UTC (23:30Z = lendemain à Berlin)
     geste: clean(aelteste.geste),
     wer: clean(aelteste.wer),
     grund: clean(aelteste.grund).replace(/^Le werksreset n.a pas atteint les tables\s*:\s*/i, "Der Werksreset hat die Tabellen nicht erreicht: ").replace(/^La restauration n.a pas atteint les tables\s*:\s*/i, "Die Wiederherstellung hat die Tabellen nicht erreicht: "),   // 11.11.2026 : les deux motifs français que le client écrivait (demo/global.js, lib/backup.js) se lisent en allemand, comme celui de la cascade (lib/diagnose.js, AUD-D19-G1-003)

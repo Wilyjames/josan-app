@@ -414,10 +414,12 @@ export function postfachEreignisse(week, bi, stellungnahmen = [], nks = []) {   
 
 /** Équipe (dédupliquée) de la Baustelle sur toute la semaine — pour la
  *  communication (contacts) et l'en-tête du dossier. */
-export function postfachTeam(week, bi, einsaetze) {
+export function postfachTeam(week, bi, einsaetze, { nachId = false } = {}) {
   const seen = new Map();
   for (const e of einsaetze || []) {
     if (e.block !== bi || !e.name) continue;
+    // M3 fix-gros2 n°10 (08.12, sous read_from doku:fix_gros2_1208) : deux homonymes = deux personnes, par leur maId.
+    if (nachId) { const k = e.maId ? "id:" + e.maId : "n:" + e.name; if (!seen.has(k)) seen.set(k, { name: e.name, funktion: e.funktion || "", maId: e.maId || "" }); continue; }
     if (!seen.has(e.name)) seen.set(e.name, { name: e.name, funktion: e.funktion || "" });
   }
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));

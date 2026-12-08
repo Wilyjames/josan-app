@@ -211,3 +211,25 @@ export function planLage(week, { block, tag, pi } = {}) {
     funktion: txt(pd.funktion),
   };
 }
+
+/**
+ * M3 audit-fix 08.12 (6) — CE QUE LA CHAÎNE REND À L'ÉCRAN : SA case, rien d'autre.
+ *
+ * La porte écrit la semaine au serveur, puis rend la semaine fusionnée. L'hôte (App.jsx, Ersatzkette) recopiait
+ * TOUS les blocs de cette réponse dans la semaine de l'écran : une saisie locale pas encore partie (un autre Kasten,
+ * une autre case) était écrasée, puis la file réécrivait la semaine sans elle. Ici, seule la case `{block,tag,pi}`
+ * change, et seulement les champs que le geste a posés (`nachher` : `{ abgerechnet, abMaId }`, ou la colonne d'une
+ * ancienne étape) ; sans `nachher`, la case entière de la réponse. Mutation EN PLACE de `w` (le mutateur d'updateWeek).
+ * → true si la case a été posée, false sinon (case introuvable d'un côté ou de l'autre : rien ne bouge).
+ */
+export function ersatzZelleUebernehmen(w, wo, { block, tag, pi } = {}, nachher = null) {
+  const quelle = wo ? zelleVon(wo, { block, tag, pi }) : null;
+  const ziel = w ? zelleVon(w, { block, tag, pi }) : null;
+  if (!quelle || !ziel) return false;
+  const felder = nachher && typeof nachher === "object" && Object.keys(nachher).length ? Object.keys(nachher) : Object.keys({ ...ziel, ...quelle });
+  for (const k of felder) {
+    if (quelle[k] === undefined) delete ziel[k];
+    else ziel[k] = JSON.parse(JSON.stringify(quelle[k]));
+  }
+  return true;
+}

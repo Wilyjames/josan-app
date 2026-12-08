@@ -44,7 +44,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { unterGeste, dateienGeste } from "./schirmRegeln.js";   // PR-gf-c-05 (rev-koordination 1111) : un geste par élément
 import { isoDay } from "../../lib/dates.js"; import { faktenVerlaufLauf } from "./faktenVerlauf.js";   // GF-21 · K23.7 : le journal des faits, en fichier PUR — rien n'est inséré ici, les numéros de ce fichier sont cités par les registres
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // M3 audit-fix 08.12 (11)
 // 11.11.2026 · R6 — la cloche de la pièce nachgereicht suit le droit
 // `berichte_lesen` ; l'aligner sur la cloche du rapport enlève une cloche à un
 // profil : interrupteur, AUS par défaut (docs/schalter/koordination-anhang-glocke-wie-bericht.md).
@@ -239,7 +239,10 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
       // 01.10.2026 · S4 — les reports et les refus motivés voyagent avec le
       // reste. Sans eux, le Kompass redemanderait chaque matin ce qu'on a
       // accepté de repousser hier, et le refus d'avant-hier serait muet.
-      entscheidungAufschuebe: S.entscheidungAufschuebe };
+      entscheidungAufschuebe: S.entscheidungAufschuebe,
+      // M3 audit-fix 08.12 (11) : `sGet` ne lève jamais — une lecture tombée rend le repli (aucune tâche). Le dire : « nicht
+      // gelesen » n'est pas « keine Aufgabe ».
+      leseFehler: !!leseFehlerFuer(KOORD_KEY) };
   },
 
   // ---------- TODOS ----------

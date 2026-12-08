@@ -54,16 +54,18 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
   const [meineGelesen, setMeineGelesen] = useState(() => Array.isArray(start));   // T11 : « Wartet auf dich » n'affiche un nombre que si mes étapes ont vraiment été lues
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [leseFehler, setLeseFehler] = useState(false);   // M3 audit-fix 08.12 (9) : mes étapes NON lues ≠ aucune étape
 
   const heuteP = profilAn ? heute : null;   // PROFIL lot 1 : clé AUS → aucune dépendance de plus (le rechargement d'hier)
   const holen = useCallback(() => gesten.meine(profilAn ? { kontoId: ich.kontoId, rollen: rollenVon(ich), heute: heuteP } : { kontoId: ich.kontoId }), [gesten, ich, profilAn, heuteP]);   // PROFIL lot 1 (hier : { kontoId } seul)
-  const uebernehmen = useCallback((r) => { setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); if (profilAn) setImProfil(r && Array.isArray(r.imProfilErledigt) ? r.imProfilErledigt : []); }, [profilAn]);   // PROFIL lot 1 : useCallback (profilAn est constant : l'effet ne se rejoue pas)   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
+  const uebernehmen = useCallback((r) => { setLeseFehler(!r || (r.fehler !== undefined && !Array.isArray(r.schritte))); setMeineGelesen(!!r && Array.isArray(r.schritte)); setSchritte(r && Array.isArray(r.schritte) ? r.schritte : []); if (profilAn) setImProfil(r && Array.isArray(r.imProfilErledigt) ? r.imProfilErledigt : []); }, [profilAn]);   // PROFIL lot 1 : useCallback (profilAn est constant : l'effet ne se rejoue pas)   // T11 : meineGelesen n'est lu que sous la clé AN (AUS : le rendu d'hier)
   useEffect(() => {
     let lebt = true;
-    Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => { if (lebt) setSchritte([]); });
+    Promise.resolve().then(holen).then((r) => { if (lebt) uebernehmen(r); }, () => { if (lebt) { setSchritte([]); setMeineGelesen(false); setLeseFehler(true); } });   // M3 audit-fix 08.12 (9) : une lecture tombée se dit
     return () => { lebt = false; };
   }, [holen, uebernehmen]);
-  const laden = async () => uebernehmen(await holen());
+  const laden = async () => { let r; try { r = await holen(); } catch { r = null; } uebernehmen(r); };   // M3 audit-fix 08.12 (9) : un rejet = « nicht gelesen », jamais une exception muette
+  const erneut = async () => { setLaeuft(true); try { await laden(); } finally { setLaeuft(false); } };
 
   const melden = async (z, mitWeitergabe) => {
     setLaeuft(true);
@@ -81,13 +83,19 @@ export default function MeineAblaufSchritte({ heute: heuteProp, gesten = GESTEN,
     await laden();
   };
 
-  const leer = !schritte || (!schritte.length && !meldung && !(profilAn && imProfil.length));   // PROFIL lot 1 : AUS → la condition d'hier   // M10 (03.12) : la condition d'hier, nommée (hier : return null en ligne)
+  const leer = !leseFehler && (!schritte || (!schritte.length && !meldung && !(profilAn && imProfil.length)));   // PROFIL lot 1 : AUS → la condition d'hier   // M10 (03.12) : la condition d'hier, nommée (hier : return null en ligne)
   const meine = leer ? null : (
     <section className="tb-ablauf" data-anker="tagesbericht.ablauf.meine" aria-label={tt("Meine Ablauf-Schritte")}>
       <div className="tb-ablauf-kopf"><h3>{tt("Meine Ablauf-Schritte")}</h3></div>
       {meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
+      {leseFehler ? (
+        <div className="tb-ablauf-aktion" data-anker="tagesbericht.ablauf.meine-fehler">
+          <p className="tb-fehler" role="alert" data-ablauf-meine="nicht-gelesen">{tt("Meine Ablauf-Schritte wurden nicht gelesen.")}</p>
+          <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erneut-laden-meine" onClick={erneut}>{tt("Erneut laden")}</button>
+        </div>
+      ) : null}
       <ul className="tb-ablauf-schritte">
-        {schritte.map((z) => (
+        {(schritte || []).map((z) => (
           <li key={z.aufgabe.id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-aufgabe={z.aufgabe.id}>
             <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
             <strong className="tb-ablauf-titel">{z.schritt.titel}</strong>

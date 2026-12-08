@@ -28,7 +28,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MEM, setDemo } from "../../../lib/storage.js";
+import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { kraftstoffRepository } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
@@ -122,12 +122,14 @@ describe("ARGENT — un mois arrêté ne se laisse plus écrire par les portes a
     expect((await kraftstoffRepository.uebersicht(ANNA.id)).saldo,
       "40 € justifiés contre 50 € envoyés : 10 € de dette").toBe(-10);
 
+    // AUDIT 08.12.2026 (G1) : proposée pour un mois arrêté, la retenue part DIRECTEMENT sur le premier mois ouvert
+    // (hier : refus) — le travail que la paie reçoit est exécutable. On la retire ensuite pour la suite du banc.
     await zu();
-    await expect(kraftstoffRepository.lohnabzugVorschlagen({
-      maId: ANNA.id, maName: ANNA.name, monat: MONAT, bearbeiter: "Kraftstoff" }),
-      "proposer pour un mois arrêté fabrique un travail que la paie ne peut plus exécuter")
-      .rejects.toThrow(new RegExp(MONAT));
+    const umgeleitet = await kraftstoffRepository.lohnabzugVorschlagen({
+      maId: ANNA.id, maName: ANNA.name, monat: MONAT, bearbeiter: "Kraftstoff" });
+    expect(umgeleitet.monat, "le mois arrêté n'est pas celui de la retenue").not.toBe(MONAT);
     await auf();
+    await sSet("state:fuelreq", { ...(await sGet("state:fuelreq", {})), lohnabzuege: [] });
 
     const v = await kraftstoffRepository.lohnabzugVorschlagen({
       maId: ANNA.id, maName: ANNA.name, monat: MONAT, bearbeiter: "Kraftstoff" });

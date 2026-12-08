@@ -25,12 +25,14 @@
 //  argument) — un banc le joue sans navigateur.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
+import { fehlerKlartext } from "../../lib/fehlerKlartext.js";
 
 export const TOAST_RUECKGAENGIG_SCHALTER = "ui:toast_rueckgaengig";
 export const RUECKGAENGIG_MS = 8000;
 export const RUECKGAENGIG_LABEL = "Rückgängig";
 export const GEAENDERT_TEXT = "Inzwischen geändert — nichts zurückgenommen.";
 export const ABGELAUFEN_TEXT = "Zu spät — die Rücknahme ist abgelaufen.";
+export const FEHLER_TEXT = "Rücknahme nicht möglich — bitte den Stand prüfen.";   // AUDIT-FIX modB 08.12 (B03)
 
 /** Le seul lecteur de l'interrupteur (standard AUS). `an` force la valeur (bancs). */
 export function toastRueckgaengigAn({ an } = {}) {
@@ -74,6 +76,6 @@ export async function angebotAnnehmen({ angebot = null, standJetzt = undefined, 
     if (String(jetztStand) !== angebot.stand) return { status: "geaendert", text: GEAENDERT_TEXT };
   }
   try { await angebot.zurueck(); }
-  catch (e) { return { status: "fehler", text: (e && e.message) || GEAENDERT_TEXT }; }
+  catch (e) { const k = e && e.message ? fehlerKlartext(e) : ""; return { status: "fehler", text: k || FEHLER_TEXT }; }   // AUDIT-FIX modB 08.12 (B03) : un refus n'est pas « inzwischen geändert » ; le message passe en clair
   return { status: "zurueck", was: angebot.was };
 }

@@ -64,6 +64,7 @@ async function ablehnen({ dazwischen = null } = {}) {
     // ma-audit-fix-1208 G3/G4 : le refus se retrouve d'abord par la maId (maVonAntrag, la vraie fonction) et sonne la cloche
     // du Mitarbeiter (notificationsRepository.sende) — la cloche n'écrit pas state:msgs : le compte de ce banc ne bouge pas.
     maVonAntrag, notificationsRepository: { sende: async () => {} },
+    ft3: () => false,   // M3 08.12 : app:fix_tranche3_1208 AUS (le refus de setMsgs se tait, comme hier) ; la recherche par maId est celle de G4
   };
   const namen = Object.keys(stubs);
   const setStatus = new Function(...namen,

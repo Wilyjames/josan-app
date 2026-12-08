@@ -193,7 +193,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_zugeordnet: "Leistungsnachweis zugeordnet",
   ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
   ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
-  ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
+  ausgangsdokument_angenommen: "Leistungsnachweis angenommen", ln_nummer_nachgezogen: "LN-Nummer nachgezogen",   // M3 AUDIT C1 (08.12)
   ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert", ln_korrektur_grundliste_geaendert: "Korrektur-Gründe als Auswahlliste umgestellt",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».

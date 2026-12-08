@@ -16,6 +16,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 import { kraftstoffRepository } from "../repository.js";
+import { auditFix1208An } from "../../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C6, clé fuhrpark:audit_fix_1208)
 import { useWochenPrognose, useWochenBuch, WOCHEN_BUCH_QK } from "../hooks.js";
 import { wochenTage, VERBRAUCH_SCHWELLE_STANDARD } from "../verbrauchSchaetzung.js";
 import {
@@ -86,7 +87,7 @@ function BegruendungFeld({ si, buch, drole, schreibRechte, wer, werId, toast }) 
       await kraftstoffRepository.wochenBegruendungSpeichern({ weekTag: si.weekTag, text, akteur: wer, akteurId: werId, rolle: drole, schreibRechte });
       await qc.invalidateQueries({ queryKey: WOCHEN_BUCH_QK });
       if (toast) toast(tt("Begründung gespeichert"));
-    } catch (e) { if (toast) toast(tt(e.message || "Fehler")); } finally { setLaeuft(false); }
+    } catch (e) { if (toast) toast(tt(e.message || "Fehler"), auditFix1208An() ? "err" : undefined); } finally { setLaeuft(false); }   // C6 (clé) : un refus se lit comme un refus
   };
   return (
     <div className="kfv-schwelle" data-anker="kraftstoff.prognose-begruendung">
@@ -106,7 +107,8 @@ function KlasseWahl({ a, drole, schreibRechte, wer, werId, toast }) {
     try {
       await kraftstoffRepository.ausgabeKlassieren({ anfrageId: a.id, typ, akteur: wer, akteurId: werId, rolle: drole, schreibRechte });
       await qc.invalidateQueries({ queryKey: WOCHEN_BUCH_QK });
-    } catch (e) { if (toast) toast(tt(e.message || "Fehler")); }
+      if (toast && auditFix1208An()) toast(tt("Zugeordnet"));   // C6 (clé) : le geste se confirme
+    } catch (e) { if (toast) toast(tt(e.message || "Fehler"), auditFix1208An() ? "err" : undefined); }
   };
   return (
     <JosanWahl className="inp sm" value="" aria-label={tt("Zuordnen")} onChange={(e) => e.target.value && setzen(e.target.value)}>

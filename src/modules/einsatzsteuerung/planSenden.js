@@ -238,9 +238,15 @@ export function zelleBestaetigbar(arg) {
   const am = planAm((((block && block.days) || [])[d] || {}).stand);
   return !am || !(amVergleich(am, gesendet) > 0);
 }
-export function weltFuerMa(data, name, waState, heute) {
+export function weltFuerMa(data, name, waState, heute, maId = sitzungsMaId()) {   //  M3 konto-fix 1208 (B4) : + maId (défaut : celle de la session Mitarbeiter)
   if (!data || !Array.isArray(data.weeks) || !name) return data;
   const k = namensSchluessel(name);
+  //  M3 konto-fix 1208 (B4) — HOMONYMES. La case se choisissait au NOM seul : deux
+  //  fiches « même nom » voyaient chacune les Schichten de l'autre. Une case qui
+  //  porte la maId d'une AUTRE fiche (gemeldet → maId, abgerechnet → abMaId) n'est
+  //  plus la sienne. Sans maId (vue empruntée, case sans maId) : le nom, comme hier.
+  const ich = String(maId == null ? "" : maId).trim();
+  const fremd = (z, n) => { if (!ich) return false; const id = String((n === z.gemeldet ? z.maId : z.abMaId) || "").trim(); return !!id && id !== ich; };
   const h = heute || heuteIso();
   const ws = waState || {};
   const nurEigeneKopie = kopieNurEigeneAn();   //  P3 P92 : STANDARD AUS
@@ -258,7 +264,9 @@ export function weltFuerMa(data, name, waState, heute) {
         let pGeaendert = false;
         const perDay = p.perDay.map((z, d) => {
           if (!z) return z;
-          const zellName = [z.gemeldet, z.abgerechnet].find((n) => n && namensSchluessel(n) === k);
+          const namen = [z.gemeldet, z.abgerechnet].filter((n) => n && namensSchluessel(n) === k);
+          const zellName = namen.find((n) => !fremd(z, n));
+          if (!zellName && namen.length) { pGeaendert = true; return {}; }   //  M3 konto-fix 1208 (B4) : la case de l'HOMONYME n'existe pas pour lui
           if (!zellName) return z;
           const u = zellUrteil({ week: w, block: b, d, zellName, waState: ws, heute: h, bi, pi });
           //  07.11 (train 24) : visible ne veut pas dire confirmable.
