@@ -19,6 +19,14 @@ Aucun DELETE, aucune table, aucune paie, aucun droit neuf.
 | **D5** freigegeben sans id | dossier sans identifiant résolu : `console.warn` seul | `dispo:unterkunft` reçoit « Unterkunft freigegeben — Mitarbeiter-ID fehlt » (id `uk-freigabe:ohne-id:<ref>`, retiré par le balayage existant de la famille). Le MA ne reçoit toujours qu'avec un identifiant. |
 | **S1** index serveur | le meneur ne lit que `plan:index` | il lit aussi les tags de `plan_wochen` (kopf posé, non supprimée, par lundi) que l'index ne nomme pas — comme `listWeeks` en mode `tables` — chacun par sa copie `plan:week:<tag>`, même borne. |
 
+## Revue indépendante (GO pose AUS) — corrections avant l'allumage
+
+- (2) D5 ne sonne que pour un dossier encore actuel : `bis` (sinon `von`) ≥ aujourd'hui (Berlin) — `ohneKontoNochAktuell`.
+- (3) Serveur D2 : les Belegungen sont normalisées UNE fois par appel (tableaux nom/maId/von/bis), puis jointure ; plus de re-dépliage par homme et par jour (`_uk_js_belegt_am` retirée).
+- (4) S1 : `and (pw.monday is null or pw.monday + 6 >= v_heute)` — les semaines finies des tables ne sont pas lues (index `plan_wochen_monday_idx`).
+- (5) Comptage à blanc avant allumage : `scripts/unterkunft-plan-kreis-1208-trocken.mjs` (SQL d'export `begin transaction read only … rollback`, puis comptage local par les fonctions du client ; sortie : nombres seulement — dossiers de suite D1, cases EL concernées, dossiers D5 tous / qui sonneraient).
+- (7) Une Belegung qui ne porte que `maId` trouve l'homme par l'identifiant de sa cellule du plan (abgerechnet → `abMaId`, sinon `maId`) ; JS et SQL, parité au banc.
+
 ## Revérifié / écarté
 
 - D5 : la base n'émet **pas** à `ma:<Nom>` (`freigabeGlocken` résout le nom par un homonyme unique, sinon `ohneKonto`) ; `freigabeHinweis` porte bien `ma:<Nom>` mais n'est posté par personne. Défaut réel = le silence ; corrigé.
