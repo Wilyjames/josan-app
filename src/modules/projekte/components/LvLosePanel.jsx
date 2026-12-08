@@ -22,7 +22,7 @@ import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./Tra
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js"; import { lvSummeKopf } from "../trackerSchalter1204.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
-import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx";   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
+import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx"; import LvDbPanel from "./LvDbPanel.jsx"; import { lvDbAn } from "../lvDb.js";   /* M3 LV DB (08.12) */   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -182,8 +182,9 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag, an = false, t
 /** M11 (NACHTRAG-MODELL-1203) : l'enveloppe. Clé AN + projet du modèle → les vues du modèle SEULES ; sinon l'écran d'hier,
  *  inchangé. Le test vit ici, avant tout hook de l'écran d'hier (règle des hooks). */
 export default function LvLosePanel(props) {
-  if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(props && props.projekt)) return <NachtragModellPanel {...props} />;
-  return <LvLosePanelHeute {...props} />;
+  const lvDb = lvDbAn() ? <LvDbPanel {...props} /> : null;   // M3 LV DB (08.12) : sous projekte:lv_db_1208 seulement, « LV einstellen » sous le panneau ; AUS = null, rien d'autre ne bouge
+  if (schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(props && props.projekt)) return lvDb ? <><NachtragModellPanel {...props} />{lvDb}</> : <NachtragModellPanel {...props} />;
+  return lvDb ? <><LvLosePanelHeute {...props} />{lvDb}</> : <LvLosePanelHeute {...props} />;
 }
 
 function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null, reiterStart = "cockpit", antragStart = null, darfLeitung = false }) {

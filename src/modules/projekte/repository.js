@@ -22,7 +22,7 @@ import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 import { notificationsRepository } from "../notifications/repository.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
-import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";   // LOT G 3 (11.11.2026)
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
@@ -664,7 +664,7 @@ const _projekteRepositoryRoh = {
         // c'est ce que l'alarme du LV compte une fois le Nachtrag genehmigt (lvLose.js, nachtragMengenDesLos).
         ...(Array.isArray(positionen) && positionen.length ? { positionen: positionen
           .map((p) => ({ nr: clean(p && p.nr), kurztext: clean(p && p.kurztext), einheit: clean(p && p.einheit),
-            preis: Math.round((+(p && p.preis) || 0) * 100) / 100, menge: +(p && p.menge) || 0 }))
+            preis: Math.round((+(p && p.preis) || 0) * 100) / 100, menge: +(p && p.menge) || 0, ...(p && p.neu === true && lvDbAn() ? { neu: true, preisFreigabe: "offen" } : {}) }))   // M3 LV DB (08.12) : sous projekte:lv_db_1208 seulement, une Nachtragsposition hors LV garde sa marque « EP zur Freigabe »
           .filter((p) => p.nr && p.menge > 0) } : {}),
         status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
