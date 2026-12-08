@@ -1081,10 +1081,6 @@ export default function BaustellenPostfach(props) {
   const delLn = async () => {
     if (nichtSchreiben() || !kasten) return;
     if (fix && delLnLaeuft.current) return;
-    if (fix) delLnLaeuft.current = true;
-    try { await delLnInnen(); } finally { if (fix) delLnLaeuft.current = false; }
-  };
-  const delLnInnen = async () => {
     const cur = await sGet("state:ln", {});
     const prefix = `${kasten.weekTag}|${kasten.bi}|`;
     const zuLoeschen = Object.keys(cur).filter((k) => k.indexOf(prefix) === 0 && cur[k] && cur[k].fileId);
@@ -1098,6 +1094,7 @@ export default function BaustellenPostfach(props) {
     });
     if (!a || !a.ok) return;
     let entfernt = 0;   // M3 fix-gros2 n°23 : ce qui est DÉJÀ parti au Papierkorb, à dire si la suite cède
+    if (fix) { if (delLnLaeuft.current) return; delLnLaeuft.current = true; }
     try {
       for (const k of zuLoeschen) {
         await lnManagementRepository.dateiLoeschen({ key: k, rec: cur[k], akteur, baustelle: kasten.title, art: "ln", grund: (a.text || "").trim() });
@@ -1110,7 +1107,7 @@ export default function BaustellenPostfach(props) {
     } catch (e) {
       if (fix && entfernt) { if (setLnState) setLnState(await sGet("state:ln", {}).catch(() => cur)); toast && toast(`${tt("Löschen fehlgeschlagen")} — ${entfernt}/${zuLoeschen.length} ${tt("LN-Datei(en) bereits im Papierkorb, die LN-Haken bleiben.")}${e && e.message ? ` ${e.message}` : ""}`, "err"); return; }
       toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
-    }
+    } finally { delLnLaeuft.current = false; }
   };
 
   // 04.09.2026, ronde des audits · A2-12 — DE L'ARGENT, SOUS UN TITRE SEUL.

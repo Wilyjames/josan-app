@@ -397,6 +397,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   //  lieu.
   // ------------------------------------------------------------
   const standSetzen = async (d, status) => {
+    if (fix && dz.statusUngelesen) { toast && toast(tt("Stand nicht gelesen — erst neu laden, sonst würde ein unbekannter Stand überschrieben."), "warn"); return; }   // M3 fix-gros2 n°14
     try {
       const r = await dz.bearbStatusSetzen(d.id, status, akteur);
       if (!r) {
@@ -716,7 +717,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           mais un controle pose sur une piece absente est un
                           controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
-                        disabled={!!dz.papierkorb || !darfDateien || (fix && !!dz.statusUngelesen)}
+                        disabled={!!dz.papierkorb || !darfDateien}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}

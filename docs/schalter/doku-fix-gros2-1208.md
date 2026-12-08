@@ -40,7 +40,7 @@ Lecteur : `src/lib/fixGros2.js` (`fixGros2An()` = `schalterAn("doku:fix_gros2_12
 | 29 | DV | feux et barres KPI en jetons `var(--st-*)` (plus de plaque claire en sombre) |
 | 30 | DV | trace d'un backup refusé qui cède : le refus est quand même dit |
 | 31 | DV | toast d'erreur sans message : « Fehlgeschlagen » |
-| 14 | DC | Stand non lu : le sélecteur est grisé |
+| 14 | DC | Stand non lu : le changement est refusé avec un mot (rien n'écrase un état inconnu) |
 | 32 | DC | dates du centre et du Lösch-Protokoll au fuseau de Berlin, Stichtag = `heuteIso()` |
 | 33 | DC | Lösch-Protokoll illisible : `LeseFehlerHinweis`, plus une section absente |
 | 35 | DC | barres KPI en jetons `var(--st-*)` |

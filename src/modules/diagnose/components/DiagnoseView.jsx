@@ -889,6 +889,7 @@ export default function DiagnoseView(props) {
      question (le mot à frapper, la date de la photo, le rechargement dit). */
   const monatBackupLaden = async () => {
     if (!vorMonat) return;
+    if (nl) return;   // M3 fix-gros2 n°11 : en lecture seule, la photo du mois n'est de toute façon pas lisible (backup:* au seul Administrator)
     if (!await frage({ titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?"),
       gefahr: true,
       text: tt("Stand vom") + " "
@@ -1403,7 +1404,7 @@ export default function DiagnoseView(props) {
           {vorWh && <button className="btn-ghost" disabled={bkBusy || nl} onClick={wiederherstellungRueckgaengig}>
             ↩ {tt("Letzte Wiederherstellung rückgängig")}</button>}
           {/* 05.09.2026, S13 — le mois de paie rouvert a désormais son retour. */}
-          {vorMonat && <button data-anker="master-backup-mois-reouvert" className="btn-ghost" disabled={bkBusy || nl} onClick={monatBackupLaden}>
+          {vorMonat && <button data-anker="master-backup-mois-reouvert" className="btn-ghost" disabled={bkBusy} onClick={monatBackupLaden}>
             ↶ {tt("Stand vor Monats-Wiedereröffnung wiederherstellen")}</button>}
         </div>
         {/* ============================================================
