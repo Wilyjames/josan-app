@@ -236,7 +236,7 @@ export const LN_STATUS_META = {
 /** Un Leistungsnachweis EXISTE pour la Schicht (516) : accepté comme fichier,
  *  ou dérivé du plan et rangé (signé ou à signer). « Ohne LN » ne compte
  *  plus une Schicht dont le document est né. */
-export const lnVorhanden = (status) => status === "akzeptiert" || (status === "abgeleitet" && abgeleitetZaehlt()) || status === "unterschrieben";   // M3 08.12 : sous AN, un LNW du plan NON signé n'est pas un LN
+export const lnVorhanden = (status) => status === "akzeptiert" || (status === "abgeleitet" && abgeleitetZaehlt()) || status === "unterschrieben";   // M3 08.12 : sous ln:abgeleitet_zaehlt_nicht_1208 (AUS), un LNW du plan NON signé n'est pas un LN
 export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.angefordert).farbe;
 
 // ------------------------------------------------------------

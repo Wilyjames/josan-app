@@ -16,23 +16,26 @@
 //       NON signé (`abgeleitet`, « Zur Unterschrift ») : lnVorhanden le
 //       comptait comme LN existant — un Entwurf vide.
 //
-//  Sous read_from["ln:digital_ohne_dokument_zaehlt_nicht_1208"] = "an"
-//  (seul « an » allume ; absent, autre valeur, carte illisible : AUS = hier),
-//  ni (a) ni (b) ne comptent : ces journées redeviennent « LN fehlt ».
-//  Un « digital » qui porte un fichier (fileId ou dateien) reste une pièce ;
-//  un LNW signé (`unterschrieben`) ou accepté reste un LN.
+//  DEUX CLÉS SÉPARÉES (décision M3 après revue : (b) dépasse l'ordre) —
+//  seul « an » allume ; absent, autre valeur, carte illisible : AUS = hier :
+//   · (a) read_from["ln:digital_ohne_dokument_zaehlt_nicht_1208"] : un
+//     « digital » SANS fichier ne compte plus (journée « LN fehlt ») ; un
+//     « digital » qui porte un fichier (fileId ou dateien) reste une pièce.
+//     Fiche : docs/schalter/ln-digital-ohne-dokument-zaehlt-nicht-1208.md ;
+//   · (b) read_from["ln:abgeleitet_zaehlt_nicht_1208"] : un LNW du plan NON
+//     signé (`abgeleitet`) n'est plus « LN vorhanden » ; signé
+//     (`unterschrieben`) ou accepté, il le reste.
+//     Fiche : docs/schalter/ln-abgeleitet-zaehlt-nicht-1208.md.
 //
-//  La coquille laissée par la migration 20261208001000 (`st: ""` +
+//  La coquille laissée par la migration 20261208025500 (`st: ""` +
 //  `korrektur_1208`, sans fichier) se lit TOUJOURS comme l'absence de rec :
 //  elle ne porte que la trace de la correction.
-//  Fiche : docs/schalter/ln-digital-ohne-dokument-zaehlt-nicht-1208.md.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 
 export const LN_DIGITAL_OHNE_DOKUMENT_SCHALTER = "ln:digital_ohne_dokument_zaehlt_nicht_1208";
 /** Le champ de trace posé par la migration de correction. */
 export const KORREKTUR_FELD = "korrektur_1208";
-export const DIGITAL_ZURUECKGESETZT_TITEL = "LN fehlt — digital ohne Dokument zurückgesetzt";
 
 let ERZWUNGEN;   // undefined = la carte ; true/false = forcé par un banc
 /** Banc seulement : true/false force, null rend la main à la carte read_from. */
@@ -55,49 +58,17 @@ export const istKorrekturHuelle = (rec) => istObjekt(rec) && istObjekt(rec[KORRE
 /** Le rec ne compte pas comme LN (lu comme absent) : coquille 1208 toujours, « digital » sans fichier sous AN. */
 export const lnRecZaehltNicht = (rec) => istKorrekturHuelle(rec) || (istDigitalOhneDokument(rec) && lnDigitalOhneDokumentAn());
 
-/** Le statut « abgeleitet » (LNW du plan non signé) vaut-il LN existant ? Oui sous AUS seulement. */
-export const abgeleitetZaehlt = () => !lnDigitalOhneDokumentAn();
-
-/** La KW ISO du lundi d'une clé de semaine « dd.mm-dd.mm.yy » (null si illisible). */
-export function kwVonWeekTag(tag) {
-  const m = /^(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})$/.exec(txt(tag));
-  if (!m) return null;
-  const sonntag = new Date(Date.UTC(2000 + Number(m[5]), Number(m[4]) - 1, Number(m[3])));
-  const montag = new Date(sonntag.getTime() - 6 * 86400000);
-  const d = new Date(Date.UTC(montag.getUTCFullYear(), montag.getUTCMonth(), montag.getUTCDate() + 3));
-  const jahr = d.getUTCFullYear();
-  const erste = new Date(Date.UTC(jahr, 0, 4));
-  return 1 + Math.round(((d - erste) / 86400000 - 3 + ((erste.getUTCDay() + 6) % 7)) / 7);
+/** (b) La clé SÉPARÉE du LNW du plan non signé. */
+export const LN_ABGELEITET_ZAEHLT_NICHT_SCHALTER = "ln:abgeleitet_zaehlt_nicht_1208";
+let ERZWUNGEN_B;   // undefined = la carte ; true/false = forcé par un banc
+/** Banc seulement : true/false force, null rend la main à la carte read_from. */
+export function lnAbgeleitetZaehltNichtSetzen(an) { ERZWUNGEN_B = an == null ? undefined : !!an; }
+export function lnAbgeleitetZaehltNichtAn() {
+  if (ERZWUNGEN_B !== undefined) return ERZWUNGEN_B;
+  try { return schalterAn(LN_ABGELEITET_ZAEHLT_NICHT_SCHALTER) === true; } catch { return false; }
 }
+/** Le statut « abgeleitet » (LNW du plan non signé) vaut-il LN existant ? Oui sauf sous (b). */
+export const abgeleitetZaehlt = () => !lnAbgeleitetZaehltNichtAn();
 
-/**
- *  La liste du LN-Management : par Baustelle et KW, les journées remises à
- *  « fehlt » (coquilles 1208) — et, sous AN, les « digital » sans fichier pas
- *  encore corrigés. `baustelleVon(tag, bi)` nomme le chantier (le plan) ;
- *  à défaut, le champ `baustelle` de l'entrée, sinon « Kasten <bi> ».
- */
-export function digitalZurueckgesetztListe(lnState, { baustelleVon = null } = {}) {
-  if (!istObjekt(lnState)) return [];
-  const gruppen = new Map();
-  for (const [k, rec] of Object.entries(lnState)) {
-    const teile = String(k).split("|");
-    if (teile.length !== 3 || !/^\d+$/.test(teile[2])) continue;
-    const huelle = istKorrekturHuelle(rec);
-    if (!huelle && !(istDigitalOhneDokument(rec) && lnDigitalOhneDokumentAn())) continue;
-    const [tag, bi] = teile;
-    const id = `${tag}|${bi}`;
-    let g = gruppen.get(id);
-    if (!g) {
-      let name;
-      try { name = txt(typeof baustelleVon === "function" ? baustelleVon(tag, Number(bi)) : ""); } catch { name = ""; }
-      g = { id, tag, bi: Number(bi), kw: kwVonWeekTag(tag), baustelle: name || txt(rec.baustelle) || `Kasten ${bi}`, tage: [], korrigiert: 0, offen: 0 };
-      gruppen.set(id, g);
-    }
-    g.tage.push(Number(teile[2]));
-    if (huelle) g.korrigiert += 1; else g.offen += 1;
-  }
-  return [...gruppen.values()]
-    .map((g) => ({ ...g, tage: g.tage.sort((a, b) => a - b),
-      titel: DIGITAL_ZURUECKGESETZT_TITEL, text: `${g.baustelle} · KW ${g.kw == null ? "?" : g.kw}` }))
-    .sort((a, b) => a.tag.localeCompare(b.tag) || a.bi - b.bi);
-}
+// La liste « digital zurückgesetzt » (code mort après revue) est retirée : le LN-Management reçoit la cloche de la
+// migration 20261208025500 (« LN fehlt — digital ohne Dokument zurückgesetzt », par Baustelle et KW, ziel view ln).
