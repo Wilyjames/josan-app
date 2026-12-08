@@ -23,6 +23,8 @@ const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);
 const SP = lies("supabase/migrations/20261207210500_netz_schritt_profil.sql");
+const MIG2 = lies("supabase/migrations/20261208034100_zwilling_mein_fokus_profil_aktiv.sql");
+const INV2 = lies("supabase/rollback/20261208034100_zwilling_mein_fokus_profil_aktiv_inverse.sql");
 const sub = (k) => KONTEN[k].sub;
 const md5 = (x) => crypto.createHash("md5").update(x).digest("hex");
 const ohneMF = (s) => s.split("\n").filter((l) => !l.includes("-- lot MF")).join("\n");
@@ -206,11 +208,40 @@ describe("③ clé AN", () => {
   });
 });
 
+describe("⑤ 20261208034100 : le profil ACTIF seulement (les profils secondaires `droles` ne font plus recevoir)", () => {
+  it("un compte membre par droles voyait l'étape d'un autre profil ; sous la clé, seul le profil actif la reçoit ; fonction inchangée", async () => {
+    await H.schalter({ [CLE]: "an" });
+    await H.q(`insert into public.tagesbericht_ablaeufe (id, name, version, schritte) values ('mf_fp_profil', 'Ablauf mf_fp_profil', 1, $1) on conflict do nothing`,
+      [J([{ nr: 1, funktion_id: "einsatzleitung", titel: "TÜV terminieren", frist_werktage: 2, profil: "fuhrpark" }])]);
+    await H.q("update public.profiles set droles = array['statistiker', 'fuhrpark', 'kraftstoff', 'material'] where id = $1", [sub("statistiker")]);
+    const id = (await H.eins(`insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, signal, herkunft, funktion_id, traeger, frist, eroeffnet_am)
+      values ('mf_fp_profil', 1, 'mf2', null, 'motor', 'einsatzleitung', $1, current_date + 1, now()) returning id`, [sub("einsatzleiter")])).id;
+    // le défaut : membre du profil « fuhrpark » par droles
+    expect((await H.eins("select public.netz_schritt_profil_offen($1, 'mf_fp_profil', 1, $2) r", [id, sub("statistiker")])).r).toBe(true);
+    expect(await ids("statistiker")).not.toContain(id);
+    expect(await ids("fuhrpark")).toContain(id);       // profil actif
+    expect(await ids("einsatzleiter")).toContain(id);  // porteur du jour de la fonction
+    await H.ohne(CLE);
+    expect(await ids("statistiker")).toContain(id);    // AUS : la liste d'avant (membre par droles)
+    // l'inverse : 55000 sous la clé ; puis le corps de 034000 ; rejouable ; la migration se repose
+    await H.schalter({ [CLE]: "an" });
+    await expect(W.exec(INV2)).rejects.toMatchObject({ code: "55000" });
+    await H.ohne(CLE);
+    await W.exec(INV2);
+    expect(md5((await H.eins("select prosrc r from pg_proc where oid = 'public.netz_schritt_fokus_meine(uuid)'::regprocedure")).r)).toBe(md5(prosrc(MIG, "netz_schritt_fokus_meine")));
+    await W.exec(INV2);
+    await W.exec(MIG2); await W.exec(MIG2);
+    expect(md5((await H.eins("select prosrc r from pg_proc where oid = 'public.netz_schritt_fokus_meine(uuid)'::regprocedure")).r)).toBe(md5(prosrc(MIG2, "netz_schritt_fokus_meine")));
+    expect(MIG2.replace(/--[^\n]*/g, "")).not.toMatch(/\bdelete\b|\bdrop\b|\btruncate\b/i);
+  });
+});
+
 describe("④ inverse", () => {
   it("55000 sous la clé AN ; clé éteinte : les corps de 20261207210500, les aides retirées ; la migration se rejoue", async () => {
     await H.schalter({ [CLE]: "an" });
     await expect(W.exec(INV)).rejects.toMatchObject({ code: "55000" });
     await H.ohne(CLE);
+    await W.exec(INV2);   // ordre de retour : 034100 d'abord
     await W.exec(INV);
     const k = (await H.eins(KOERPER)).r;
     expect(k["netz_schritt_erledigt(uuid)"]).toBe(prosrc(SP, "netz_schritt_erledigt"));
@@ -219,6 +250,7 @@ describe("④ inverse", () => {
     await W.exec(INV);   // rejouable
     await W.exec(MIG);   // la migration se repose
     await W.exec(MIG);   // et se rejoue
+    await W.exec(MIG2);
     expect(md5((await H.eins(KOERPER)).r["netz_schritt_ende_meine()"])).toBe(md5(prosrc(MIG, "netz_schritt_ende_meine")));
   });
 });

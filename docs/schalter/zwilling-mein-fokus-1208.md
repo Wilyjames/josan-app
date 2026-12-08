@@ -37,3 +37,13 @@ insert into public.app_config (key, value) values ('read_from', '{"zwilling:mein
 update public.app_config set value = value - 'zwilling:mein_fokus_1208' where key = 'read_from';
 ```
 Comptage à blanc : `zaehlen.sql` (lecture seule, comptes par profil avant / après). Keine Lohn-Tabelle gelesen, kein Betrag geändert.
+
+## Nachtrag 08.12 — `20261208034100` (gleicher Schlüssel): nur das AKTIVE Profil
+Prod-Zählung: alle offenen Vorgänge haben « eingefrorener Träger = heutiger Träger » — die Ursache der Aufnahme ist also
+**nicht** der eingefrorene Träger. Der Code hat **keinen** Rückfall auf Master/GF (D1: Inhaber, sonst Vertretung, sonst
+niemand). Zweiter Weg von `netz_schritt_ende_meine`: das **Profil** des Schritts (Los SP); Mitglied ist jedes aktive
+Dispo-Konto, dessen `drole` **oder `droles`** (Nebenprofile) das Profil enthält. Ein Büro-Konto mit vielen Nebenprofilen
+bekommt so die Schritte von Fuhrpark, Kraftstoff, Material, LNB …
+Unter AN zählt im Zwilling nur noch das **aktive** Profil (`drole`); Funktionsweg (heutiger Träger) unverändert. Glocken,
+« Erledigt »-Recht, Aufgaben: unverändert. Diagnose: `porteur.sql` (Weg je Konto-Profil, Träger je Funktion, Nebenprofile).
+Inverse: `supabase/rollback/20261208034100_zwilling_mein_fokus_profil_aktiv_inverse.sql` — Rückbau-Reihenfolge: zuerst 034100, dann 034000.
