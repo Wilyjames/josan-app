@@ -19,6 +19,7 @@ import { buehneStarten } from "./buehne/buehne.mjs";
 
 let b = null;
 beforeAll(async () => { b = await buehneStarten(); if (b.grund) console.warn("banc muet : " + b.grund); }, 300000);
+it("la scène se construit (un échec de build n'est pas un banc muet)", () => { expect(String((b && b.grund) || "")).not.toMatch(/^build/); });
 afterAll(async () => { if (b && b.schliessen) await b.schliessen(); });
 
 const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4nGO4cuUKAwMDA5gGAEQnBkXgjYqMAAAAAElFTkSuQmCC", "base64");
