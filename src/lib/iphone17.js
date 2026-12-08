@@ -15,6 +15,8 @@
 //    (::after) : mesurés au doigt, aucun défaut ; rien n'est changé là.)
 //   ⑤ Téléphone (≤ 620 px, donc aussi l'iPhone 17 Pro) : la carte « Neue Benachrichtigung » du bureau sortait par le haut
 //      de l'écran (bloc conteneur = .mainbar) — invisible.
+//   ⑥ Thème sombre : la carte « Wird geladen … » (écrans chargés à la demande : Koordination, Josan-Assistent…) restait
+//      blanche, texte à 2,9:1.
 //  AUS (absente, « aus », toute autre valeur, carte illisible) : rien n'est posé — ni attribut, ni feuille, ni copie.
 //  Ce fichier ne touche à aucun calcul ; il ne lit que la carte des clés.
 // ============================================================
@@ -50,6 +52,11 @@ ${H} nav.mobbar>button[data-view]:nth-of-type(3):not([aria-current=page]){displa
 @media (max-width:620px){
 ${H} .mainbar .nbell-ruf{top:calc(100% + var(--sp-2));bottom:auto}
 }
+/* ⑥ thème sombre : la carte d'attente « Wird geladen … » (.skel-karte, fond C.card = blanc écrit en dur dans
+   styles.js) restait BLANCHE, son texte gris clair à 2,9:1. Elle prend la surface des cartes voisines (--flaeche) et le
+   texte discret de la maison (--tx-muted) : 6,4:1. */
+${H}[data-theme=dark] .skel-karte{background:var(--flaeche)}
+${H}[data-theme=dark] .skel-lade .fns{color:var(--tx-muted)}
 /* ③ paysage : l'île et les coins arrondis (env() vaut 0 en portrait et sur tout écran sans encoche : aucun effet) */
 ${H} .app-bg{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 ${H} .jd-knopf,${H} .mx-team-fab,${H} .chat-fab{margin-right:env(safe-area-inset-right,0px)}

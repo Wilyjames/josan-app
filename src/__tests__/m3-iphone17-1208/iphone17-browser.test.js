@@ -163,6 +163,40 @@ describe("Bureau · Wochenplan et Kraftstoff à 440 × 956 sous la clé", () => 
   }, 400000);
 });
 
+// ---------------------------------------------------------------- ⑥ « Wird geladen … » en sombre ; Teamleiter › Lage
+const SKEL_KONTRAST = () => {
+  const d = document.createElement("div"); d.id = "skel-probe";
+  d.innerHTML = '<div class="skel-karte skel-lade" aria-busy="true"><div class="skel skel-z lang"></div><span class="fns">Wird geladen …</span></div>';
+  document.querySelector(".content").prepend(d);
+  const s = d.querySelector(".fns"); const rgb = (x) => x.match(/[\d.]+/g).map(Number);
+  const L = (c) => { const [r, g, b] = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const a = L(rgb(getComputedStyle(s).color)), c = L(rgb(getComputedStyle(s.parentElement).backgroundColor));
+  d.remove();
+  return (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+};
+describe("⑥ Thème sombre : la carte « Wird geladen … » lisible (≥ 4,5:1) ; Teamleiter › Lage pleine largeur", () => {
+  it("constat AUS 2,9:1 en sombre ; AN ≥ 4,5:1 ; clair inchangé ; Teamleiter : 64 px vides AUS, pleine largeur AN", async () => {
+    const k = {}, tl = {};
+    for (const an of [false, true]) {
+      const { ctx, page } = await oeffnen({ url: DISPO, profil: "Teamleiter", an, dsf: 1 });
+      for (const dunkel of [false, true]) {
+        await page.evaluate((d) => document.documentElement.setAttribute("data-theme", d ? "dark" : "light"), dunkel);
+        await page.waitForTimeout(200);
+        k[`${an}-${dunkel}`] = await page.evaluate(SKEL_KONTRAST);
+      }
+      tl[an] = await page.evaluate(() => { const r = document.querySelector(".sx-raster"); return r ? Math.round(r.getBoundingClientRect().right) : null; });
+      await bild(page, `teamleiter-lage-dunkel-440-${an ? "nachher" : "vorher"}`);
+      await ctx.close();
+    }
+    expect(k["false-true"], "constat AUS sombre").toBeLessThan(4.5);
+    expect(k["true-true"], "AN sombre").toBeGreaterThanOrEqual(4.5);
+    expect(k["true-false"]).toBeCloseTo(k["false-false"], 5);
+    expect(k["true-false"]).toBeGreaterThanOrEqual(4.5);
+    expect(tl[false], "constat AUS").toBeLessThanOrEqual(370);
+    expect(tl[true], "AN").toBeGreaterThanOrEqual(420);
+  }, 400000);
+});
+
 // ---------------------------------------------------------------- l'app du Mitarbeiter
 const MA_ZIELE = ".maapp .mx-tseg>button, .maapp .mx-acts .mx-btn, .maapp .mx-team-push button, .maapp .mx-wa-comp .mx-ib0, .maapp .rk-plus, .maapp .mx-x";
 
