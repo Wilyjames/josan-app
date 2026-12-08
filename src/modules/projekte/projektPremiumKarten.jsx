@@ -9,7 +9,10 @@
 import { tt } from "../../i18n.js";
 import { euro, prozent } from "../../lib/format.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
-import { stundenDe, stundenZahl } from "./projektPremium.js";
+import { useQuery } from "@tanstack/react-query";
+import { stundenDe, stundenZahl, LV_QK, lvDatenLaden, pjpZahlen } from "./projektPremium.js";
+import { projektIstGemerkt } from "./logic.js";
+import { berlinTag } from "../../lib/dates.js";
 
 const pct = (q) => (q == null ? "—" : prozent(q * 100));
 const breite = (q) => Math.min(100, Math.max(0, Math.round((q || 0) * 100)));
@@ -112,4 +115,31 @@ export function PjpKacheln({ projekt, stand, lv, abgerufen, nt, h, verbraucht, o
       </div>
     </div>
   );
+}
+
+/** La lecture LV (registre des factures, validations) : la requête de LvLosePanel, même clé, même forme. */
+function useLvDaten() { const q = useQuery({ queryKey: LV_QK, queryFn: lvDatenLaden }); return q.data || null; }
+
+/** La liste (AN) : une carte par projet, triée par `sortFn` (le tri de l'écran, sur les mêmes champs). */
+export function PjpListe({ projekte = [], alle = 0, weeks = [], kataloge = {}, nachtraege = [], sortFn = null, onOeffnen, planLaedt = false, planLaedtText = "" }) {
+  const lvDaten = useLvDaten();
+  const heute = berlinTag(new Date());
+  const zeilen = projekte.map((p) => {
+    const ist = projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute });
+    const z = pjpZahlen({ p, ist, nachtraege, lvDaten, heute });
+    return { p, z, pStand: { ...z.stand, quote: z.stand.gesamt ? z.abgerufen.wert / z.stand.gesamt : null }, offenN: z.nt.nOffen, abwH: z.h.soll == null ? null : z.h.ist - z.h.soll };
+  }).sort(sortFn || (() => 0));
+  return (
+    <ul className="pjp-raster" data-pj-teil="projekte" data-testid="pjp-raster">
+      {zeilen.map(({ p, z }) => <PjpKarte key={p.id} p={p} z={z} onOeffnen={onOeffnen} planLaedt={planLaedt} planLaedtText={planLaedtText} />)}
+      {alle > 0 && !zeilen.length && <li className="pjp-leer"><b>{tt("Kein Projekt für diesen Filter.")}</b>{tt("Filter „Kunde“ zurücksetzen oder das Archiv anzeigen.")}</li>}
+    </ul>
+  );
+}
+
+/** Les tuiles du détail (AN), avec la lecture LV. */
+export function PjpDetailKacheln({ projekt, ist, nachtraege = [], verbraucht = 0, ohnePreis = false }) {
+  const lvDaten = useLvDaten();
+  const z = pjpZahlen({ p: projekt, ist, nachtraege, lvDaten, heute: berlinTag(new Date()) });
+  return <PjpKacheln projekt={projekt} stand={z.stand} lv={z.lv} abgerufen={z.abgerufen} nt={z.nt} h={z.h} verbraucht={verbraucht} ohnePreis={ohnePreis} />;
 }
