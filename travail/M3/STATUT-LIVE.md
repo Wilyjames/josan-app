@@ -106,3 +106,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 ## 08.12 12:14Z — EN PROD : projlv 78d753d8b2 (clé projekte:lv_db_1208 AN) puis train-1208f 494e532fb8 (rognage libre 8 poignées + 4 Ecken, une seule passe, statut Lexoffice frais ; clé kraftstoff:lexoffice_status_frisch_1208 AN). cmp IDENTIQUE, smoke 0. Disque plein 11:57Z → nettoyage worktrees fusionnés. Import des 4 LV en prod : SQL prêt (scratchpad/lv-db-prod), refusé par le garde-fou → accord de la propriétaire attendu.
 
 ## 08.12 12:44Z — lexda 4e584ef31b EN PROD : migration 032000 (staging+prod 12:32Z), edge lexoffice-tankbeleg (--no-verify-jwt) staging+prod, front prod 12:43Z, clé kraftstoff:lexoffice_schon_da_1208 AN, cmp IDENTIQUE, smoke 0. Comptage : 10 paires app même montant ±1 j (exclues par règle TB-).
+
+## 08.12 13:16Z — 4 LV DB 2027 écrits en prod (accord explicite de la propriétaire) : state:projekte v9→v10, 4×17 positions, LV netto 732.600 / 732.900 ×3, Sh2 umsetzen 1→4 € (Kaiserlei, Ledermuseum, Marktplatz) ; log_event + verlauf posés ; cmp paie IDENTIQUE. Consigne propriétaire : tout ce qui doit aller en prod y va, sans question.
