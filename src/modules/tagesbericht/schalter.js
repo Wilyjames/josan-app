@@ -103,6 +103,15 @@ export const MEIN_ZWILLING_PREMIUM_SCHALTER = "ui:mein_zwilling_premium_1205";
 export function meinZwillingPremiumAn() {
   try { return schalterAn(MEIN_ZWILLING_PREMIUM_SCHALTER) === true; } catch { return false; }
 }
+/** M3-DF (08.12) — « Mein digitaler Zwilling » : les étapes reçues par un PROFIL ou une PARTIE (lots 1 et 2), clé
+ *  `zwilling:mein_profil_schritte_1208` (serveur ET client ; seule la valeur exacte « an » allume, toute erreur = AUS).
+ *  AN : le serveur ajoute à « Meine Schritte » les étapes de mon profil / de mes parties (20261208021500) ; l'écran les montre
+ *  aussi sans fonction ce jour, et monte le bloc « Vom Netz gestartete Schritte » (étapes du moteur, profil compris) sous
+ *  `zwilling:schritt_ende_1204`. AUS : l'écran d'hier. Fiche : docs/schalter/zwilling-mein-profil-schritte-1208.md. */
+export const MEIN_PROFIL_SCHRITTE_SCHALTER = "zwilling:mein_profil_schritte_1208";
+export function meinProfilSchritteAn() {
+  try { return schalterAn(MEIN_PROFIL_SCHRITTE_SCHALTER) === true; } catch { return false; }
+}
 
 /** Le module est-il allumé ? Sans carte (démo sans carte, banc, carte pas encore lue, lecteur en panne) : éteint. */
 export function tagesberichtAn() {

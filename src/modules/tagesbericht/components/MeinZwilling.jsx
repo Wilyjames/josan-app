@@ -20,8 +20,10 @@ import { ablaufGesten } from "../ablaufRepository.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { VORRAT_STANDARD } from "../vorrat.js";
-import { meinZwillingPremiumAn } from "../schalter.js";
-import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
+import { meinZwillingPremiumAn, meinProfilSchritteAn } from "../schalter.js";
+import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";
+import { viaText } from "../meinZwillingTag.js";   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
+import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
 
 export const MZ_TITEL = "Mein digitaler Zwilling";
 export const MZ_SATZ = "Was heute über deine Funktionen bei dir liegt.";
@@ -52,8 +54,10 @@ const Leer = ({ text }) => <p className="tb-hinweis">{tt(text)}</p>;
 
 /** @param {{ lesen?: Function, gesten?: object, uebernehmen?: Function, ich?: object, heute?: string, start?: object }} props
  *  `lesen`, `gesten`, `uebernehmen` : les portes (bancs, scène) ; sinon les vraies. `start` : la première réponse. */
-export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null } = {}) {
+export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebernehmen = null, ich: ichProp = null, heute: heuteProp = null, start = null, netzLesen = undefined } = {}) {
   const heute = heuteProp || heuteIso();
+  const profilAn = meinProfilSchritteAn();   // M3-DF (08.12) : AUS → false, l'écran d'hier
+  const netzBlock = profilAn && zwillingSchrittEndeAn() ? <NetzSchrittErledigt {...(netzLesen ? { lesen: netzLesen } : {})} /> : null;   // M3-DF : les étapes du moteur (profil compris, netz:schritt_profil_1207) ; AUS : rien
   const [ich] = useState(() => ichProp || ichVon());
   const [daten, setDaten] = useState(start);
   const [meldung, setMeldung] = useState(null);
@@ -109,7 +113,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     if (!daten) return <MeinZwillingPremiumHinweis titel={MZ_TITEL} satz={MZ_SATZ} heute={heute} kind={<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>} />;
     if (istFehler(daten)) return <MeinZwillingPremiumHinweis titel={MZ_TITEL} satz={MZ_SATZ} heute={heute} kind={<p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten.fehler ? `(${daten.fehler})` : ""}</p>} />;
     return <MeinZwillingPremium daten={{ ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) }} heute={heute} titel={MZ_TITEL} satz={MZ_SATZ}
-      leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} />;
+      leerText={MZ_LEER} meldung={meldung} laeuft={laeuft} melden={melden} quittieren={quittieren} {...(profilAn ? { profilSchritte: true, extra: netzBlock } : {})} />;
   }
   if (!daten) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p></div>;
   if (istFehler(daten)) return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling">{kopf(null)}<p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten.fehler ? `(${daten.fehler})` : ""}</p></div>;
@@ -122,9 +126,9 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
   const ichVertrete = liste(v.ich_vertrete);
   const michVertreten = liste(v.mich_vertreten);
 
-  if (!funktionen.length) {
+  if (!funktionen.length && !(profilAn && schritte.length)) {   // M3-DF : clé AN, une étape de mon profil = pas l'état vide
     return <div className="tb-modul tb-mz" data-design="ja" data-anker="mein-zwilling" data-leer="ja">{kopf(funktionen)}<section className="tb-ablauf tb-mz-leer" data-anker="mein-zwilling.leer" aria-label={tt("Heute nichts für dich")}>
-      <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section></div>;
+      <div className="tb-ablauf-kopf"><h3>{tt("Heute nichts für dich")}</h3></div><p className="tb-hinweis">{tt(MZ_LEER)}</p></section>{netzBlock}</div>;
   }
 
   return (
@@ -141,7 +145,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
                   <li key={z.aufgabe_id} className="tb-ablauf-schritt tb-ablauf-schritt--offen" data-aufgabe={z.aufgabe_id}>
                     <span className="tb-ablauf-name">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
                     <strong className="tb-ablauf-titel">{z.titel}</strong>
-                    <span className="tb-mz-meta">{z.funktion}{z.frist ? ` · ${tt("Frist")} ${datumDe(z.frist)}` : ""}</span>
+                    <span className="tb-mz-meta">{z.funktion}{viaText(z)}{z.frist ? ` · ${tt("Frist")} ${datumDe(z.frist)}` : ""}</span>
                     <div className="tb-ablauf-aktion">
                       <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>{tt(ERLEDIGT_LABEL)}</button>
                       {z.naechster ? (
@@ -210,6 +214,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
           )}
         </Karte>
       </div>
+      {netzBlock}
     </div>
   );
 }
