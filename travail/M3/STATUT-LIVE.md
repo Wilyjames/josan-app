@@ -112,3 +112,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 ## 08.12 14:47Z — EN PROD : train-1208g 7303dd4c80 (LN Offenbach, migration 003400, edge netz-vorschlaege --no-verify-jwt, clé ln:offenbach_signal_1208 AN) ; train-1208h 95042441e2 (Lexoffice strict : migration 033000, edge lexoffice-tankbeleg, clé kraftstoff:lexoffice_streng_1208 AN). Clés B2 ics, B5 lohn:gruppe_maid (cmp simulé AN IDENTIQUE avant), B6 kv_spiegel.azkeinstellungen (angleichen + parité 0) AN. B8/B9 : cmp avec variable réellement prise IDENTIQUE prod+staging 11/12 → build-schalter au train-1208i. Tout cmp IDENTIQUE.
 
 ## 08.12 15:36Z — train-1208j 451a354ba1 EN PROD : pleine largeur Zwilling/Tagesbericht (borne 1200 px design3 du 26.11, pas une régression du jour), Mein Zwilling fokus + voie profil = profil actif (034000, 034100), Projekte premium, B8/B9 build (VITE_LOHN_REVUE_LIB, VITE_DATUM_STRENG). Clés zwilling:mein_fokus_1208 et projekte:premium_1208 AN. cmp IDENTIQUE, smoke 0.
+
+## 08.12 16:02Z — migration 034200 (compteur Meine Schritte = profil actif, clé zwilling:mein_fokus_1208 déjà AN) posée staging+prod, cmp IDENTIQUE.
