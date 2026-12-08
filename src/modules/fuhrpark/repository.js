@@ -44,7 +44,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
 } from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js"; import { panneStatusBekannt, reparaturFreigabeFehler, reparaturFreigabeFelder, reparaturFreigabeSpur, reparaturFreigabeMelden } from "./reparaturFreigabe.js";   // GF-11 (09-H2)
-import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgeld.js";   // T07 — derrière fuhrpark:bussgeld_abzug
+import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis, abzugSperrt } from "./bussgeld.js"; import { lohnEntscheidungenLesen } from "./lohnEntscheidung.js";   // AUDIT 08.12 (B1) : la décision du Lohn, lue   // T07 — derrière fuhrpark:bussgeld_abzug
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -635,7 +635,7 @@ const kv = {
     // T07 — l'heure de l'infraction et le conducteur CONFIRMÉ par le bureau
     // (la proposition de `fahrerZurTatzeit` n'est qu'une aide à la saisie).
     // AUS : aucun champ en plus, l'Ereignis s'écrit comme avant.
-    if (bgAn && abzugArtFuerEreignis(ereignis)) {
+    if (bgAn && (abzugArtFuerEreignis(ereignis) || abzugArtFuerEreignis(eVorher ? { ...eVorher, ...ereignis, schadenArt: eVorher.schadenArt } : null))) {   // AUDIT 08.12 (B2) : l'Unfall déclaré par le MA garde sa `schadenArt` sur l'Ereignis rangé
       if (ereignis.typ === "bussgeld") felder.uhrzeit = clean(ereignis.uhrzeit) || null;
       if (ereignis.fahrerMaId !== undefined) {
         felder.fahrerMaId = clean(ereignis.fahrerMaId) || null;
@@ -646,7 +646,7 @@ const kv = {
     }
     const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
     // T07 : une retenue proposée fige le conducteur et le montant — on retire d'abord la proposition.
-    if (bgAn && alt && alt.abzug && alt.abzug.status === "vorgeschlagen"
+    if (bgAn && alt && alt.abzug && alt.abzug.status === "vorgeschlagen" && abzugSperrt(alt.abzug, await lohnEntscheidungenLesen())   // AUDIT 08.12 (B1) : un refus du Lohn rouvre l'Ereignis
       && (String(felder.fahrerMaId === undefined ? alt.fahrerMaId : felder.fahrerMaId) !== String(alt.fahrerMaId) || +felder.kosten !== +alt.kosten || felder.typ !== alt.typ))
       throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen, dann Fahrer, Typ oder Betrag ändern");
     // BUGS-947 S138-6 — ET LE MOIS D OU IL VIENT. La garde ne lisait que la
@@ -725,7 +725,7 @@ const kv = {
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
     const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
     if (!alt) return { id, schon: true };
-    if (alt.abzug && alt.abzug.status === "vorgeschlagen" && bussgeldAbzugAn())   // T07 : la proposition au Lohn ne disparaît pas avec l'Ereignis
+    if (alt.abzug && alt.abzug.status === "vorgeschlagen" && bussgeldAbzugAn() && abzugSperrt(alt.abzug, await lohnEntscheidungenLesen()))   // T07 : la proposition au Lohn ne disparaît pas avec l'Ereignis · AUDIT 08.12 (B1) : refusée par le Lohn, elle ne retient plus rien
       throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen");
     await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
@@ -1562,7 +1562,10 @@ const kv = {
     // 17.09.2026 (Gate Sweep (4)) — le statut d'une panne porte ses FRAIS
     // (`kosten` dans le patch, remontes a la Leitung) : ils tombent dans le
     // mois de l'evenement, et un mois clos ne les reprend plus.
-    await monatsWache(alt.datum || alt.ts, "Pannen-Status setzen");
+    // AUDIT 08.12 (B3) : le mois jugé est celui du COÛT (date de facture si donnée,
+    // sinon aujourd'hui), plus celui de la panne — une panne déclarée dans un
+    // mois clos (fuhrpark:schaden_monat_zu_warnung_1121) restait figée à jamais.
+    await monatsWache(String((patch && patch.rechnungDatum) || heuteIso()).slice(0, 10), "Pannen-Status setzen");
     const status = patch?.panneStatus;
     if (status && !panneStatusBekannt(status, PANNE_STATUS)) throw new Error("Unbekannter Status"); const rfR = reparaturFreigabeFehler(alt, patch); if (rfR) throw new Error(rfR);   // GF-11 (09-H2) : Freigabe nur mit Recht, „Erledigt“ erst danach (AUS : comme avant)
     // BA-05 / R-06 : `panneStatusSetzen({ kosten: -7 })` passait — même règle que l'Ereignis (logic.js:676).
