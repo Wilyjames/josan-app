@@ -10,7 +10,8 @@
 //   ② le compte passe sur la nouvelle fiche — mitarbeiter_id seul ; ni rôle,
 //      ni droit, ni Auth ne bougent ; le lien v2 suit (déclencheur simulé) ;
 //   ③ refus si la fiche cible a déjà un compte (par id KV ou par uuid) ;
-//   ④ refus : compte Dispo, même fiche, état d'avant périmé, id inconnu ;
+//   ④ refus : même fiche, état d'avant périmé, id inconnu (le compte Dispo est
+//      accepté depuis M3 konto-fix 1208, B3 — double casquette) ;
 //   ⑤ trace SERVEUR au Verlauf (konto_umgehaengt, avant → après, sans secret),
 //      et le code a son libellé allemand.
 // ============================================================
@@ -192,9 +193,18 @@ describe("D9 · ③ die Zielakte hat schon ein Konto", () => {
   });
 });
 
+describe("D9 · ④ M3 konto-fix 1208 (B3) : un Dispositions-Zugang wird verknüpft", () => {
+  it("DISPO2 → n01 : 200, nur mitarbeiter_id, Rolle bleibt", async () => {
+    const w = neueWelt();
+    const r = await rufe(w, "JWT-ADMIN", UMH({ userId: DISPO2, vorher_mitarbeiter_id: "" }));
+    expect(r.status).toBe(200);
+    const p = w.profiles.find((x) => x.id === DISPO2);
+    expect([p.role, p.drole, p.mitarbeiter_id]).toEqual(["disposition", "lohn", "n01"]);
+  });
+});
+
 describe("D9 · ④ die übrigen Refus", () => {
   const FAELLE = [
-    ["Dispositions-Zugang", { userId: DISPO2, vorher_mitarbeiter_id: "" }, 409, "kein_ma_konto"],
     ["gleiche Akte", { mitarbeiter_id: "m01" }, 409, "gleiche_akte"],
     ["veraltetes Vorher", { vorher_mitarbeiter_id: "m02" }, 409, "veraltet"],
     ["unbekannte userId", { userId: UNBEKANNT }, 404, "kein_konto"],
