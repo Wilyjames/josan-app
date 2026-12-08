@@ -62,6 +62,13 @@ function StandZelle({ r, busy, bgAm, setBgAm, geste }) {
           <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bg-erstattet" onClick={() => geste(r, "erstattet")}>{tt("BG-Unfallanzeige erstattet")}</button>
           <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bg-nicht-noetig" onClick={() => geste(r, "nicht_noetig")}>{tt("Keine BG-Anzeige nötig (AU ≤ 3 Tage)")}</button>
         </>}
+        {/* audit modA 08.12 — L'IMPASSE « nicht nötig ». Une AU d'abord courte puis prolongée au-delà de trois jours rend la
+            BG-Unfallanzeige obligatoire (§ 193 SGB VII) ; la porte (20261130160200) accepte erstattet après nicht_noetig,
+            l'écran n'en offrait plus aucun geste. Même porte, même date, même suite (NK). */}
+        {r && r.arbeitsunfaehig === true && r.bg_anzeige === "nicht_noetig" && <>
+          <label className="hint">{tt("Unfallanzeige am")} <DatumFeld value={(bgAm && bgAm[id]) || ""} onChange={(e) => setBgAm((m) => ({ ...m, [id]: e.target.value }))} /></label>
+          <button type="button" className="btn-ghost sm" disabled={zuBusy} data-anker="verbandbuch.bg-doch-erstattet" onClick={() => geste(r, "erstattet")}>{tt("BG-Unfallanzeige doch erstattet (AU länger als 3 Tage)")}</button>
+        </>}
       </div>
     </td>
   );
