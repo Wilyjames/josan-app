@@ -138,7 +138,7 @@ async function batterie(db, tag) {
 let W; let B; let H; let HB;
 const AN_WELT = () => (process.env.SP_BASIS ? B : W);
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [MIGRATION, "20261208010500_netz_ende_fakten.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql", "20261208034000_zwilling_mein_fokus.sql"] })]);   // M3-NE (08.12) : 20261208010500 exige 20261207210500 — hors du monde B avec elle (ajout de liste)
+  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [MIGRATION, "20261208010500_netz_ende_fakten.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql", "20261208034000_zwilling_mein_fokus.sql", "20261208034100_zwilling_mein_fokus_profil_aktiv.sql"] })]);   // M3-NE (08.12) : 20261208010500 exige 20261207210500 — hors du monde B avec elle (ajout de liste)
   await seed(W); await seed(B);
   H = helfer(W); HB = helfer(B);
 }, 900_000);
