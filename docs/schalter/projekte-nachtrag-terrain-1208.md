@@ -15,7 +15,7 @@ genannte Prod-Überschreibung ist in den Migrationen nicht sichtbar. **In Prod (
 `role_permissions` gibt `schreiben.nachtrag` bereits an einsatzleiter (neben administrator, geschaeftsfuehrung,
 teamleiter, projektmanager). Das enge Recht `nachtrag_nachweis` ändert für die EL in Prod also nichts; es dient vor
 allem lnb (ln_manager). Die Garde `trg_18n` lässt jeden mit `schreiben.nachtrag` unberührt durch (Bank ⑤:
-EL mit breitem Recht schreibt Betrag, Status, Geburt, Entfernen, Übernahme — AN wie AUS, mit und ohne Migration).
+EL mit breitem Recht schreibt Betrag, Geburt, Nachweis, Übernahme; Entfernen wird wie beim PM beurteilt (Listen-Wache) — AN wie AUS, mit und ohne Migration).
 
 ## Das neue Recht (eng)
 `schreiben.nachtrag_nachweis` — « Nachtrag-Nachweis & Mehrleistung (Einsatz) ».

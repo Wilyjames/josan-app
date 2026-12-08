@@ -150,7 +150,7 @@ describe("④ AUS = la base : le droit étroit seul n'écrit rien", () => {
 });
 
 describe("⑤ état prod : l'EL porte AUSSI schreiben.nachtrag (role_permissions) — trg_18n ne le restreint pas", () => {
-  it("EL au droit large : montant, statut, naissance, retrait, reprise de Mehrleistung passent comme pour le PM, AN comme AUS", async () => {
+  it("EL au droit large : montant, naissance, Nachweis, reprise de Mehrleistung passent ; retrait jugé comme pour le PM, AN comme AUS", async () => {
     await q("insert into public.role_permissions (rolle, permission) values ('einsatzleiter', 'schreiben.nachtrag') on conflict do nothing");
     try {
       expect((await als("einsatzleiter", () => q("select public.hat_recht('schreiben.nachtrag') h")))[0].h).toBe(true);
@@ -158,7 +158,13 @@ describe("⑤ état prod : l'EL porte AUSSI schreiben.nachtrag (role_permissions
         await schalter(an); await setzen(db, KN, [nt()]); await setzen(db, KM, [ml()]);
         expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }] })])), `montant · ${an}`).toBeNull();
         expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }] }), nt({ id: "n2", nr: "N-2", status: "entwurf" })])), `naissance · ${an}`).toBeNull();
-        expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }] })])), `retrait · ${an}`).toBeNull();
+        // retrait : la Listen-Wache (28.10) le refuse à TOUS — l'EL au droit large doit être jugé exactement comme le PM.
+        const zwei = (await lesen(db, KN)).value, eins = [zwei[0]], code = (r) => (r ? r.code : null);
+        const rEl = code(await fehler(schreibeAls("einsatzleiter", KN, eins)));
+        await setzen(db, KN, zwei);
+        const rPm = code(await fehler(schreibeAls("projektmanager", KN, eins)));
+        expect(rEl, `retrait · ${an} : EL comme PM`).toBe(rPm);
+        await setzen(db, KN, eins);
         expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }], lnIds: ["LN-1"], dateien: [] })])), `Nachweis · ${an}`).toBeNull();
         if (!OHNE) expect(await fehler(schreibeAls("einsatzleiter", KM, [ml({ status: "uebernommen", nachtragId: "n1", nachtragNr: "N-1" })])), `reprise · ${an}`).toBeNull();
         expect((await lesen(db, KN)).value[0]).toMatchObject({ betrag: 500, lnIds: ["LN-1"] });
