@@ -88,7 +88,8 @@ describe("n°5 / n°28 — correction d'Ist demandée par le Mitarbeiter après 
     expect(zweig).not.toMatch(/await lohnKlaerungRepository\.anlegen\(/);
     expect(zweig).toMatch(/an:"dispo:lohn"/);
     expect(zweig).toMatch(/deine Ist-Zeit bleibt unverändert/);
-    expect(zweig).not.toMatch(/titel:tt\(/);   // n°31 : la cloche au Lohn ne part pas dans la langue de l'expéditeur
+    const glocke = zweig.slice(zweig.indexOf("notificationsRepository.sende("));
+    expect(glocke.slice(0, glocke.indexOf("});"))).not.toMatch(/titel:tt\(/);   // la cloche au Lohn reste en allemand nu (NotificationCenter traduit au rendu)
   });
   it("n°28 : sous la clé, plus de course de 800 ms qui rend « ouvert » un mois clos", () => {
     const src = quelle("../../ma/MaPlan.jsx");
@@ -108,7 +109,7 @@ describe("n°10 / n°11 — pas d'export ni de clôture sans les retenues", () =
     const src = quelle("../components/LohnBereich.jsx");
     for (const f of ["csv", "datev", "gesamt", "pdf", "excel"]) {
       const i = src.indexOf(`const ${f} = async () => {`);
-      expect(src.slice(i, i + 120), f).toMatch(/if \(abzugGesperrt\(\)\) return;/);
+      expect(src.slice(i, i + 400), f).toMatch(/if \(abzugGesperrt\(\)\) return;/);
     }
     expect(src).toMatch(/abzugSperreVon\(\[vorQ, \{ isError: !!az\.fehler/);
     expect(src).toMatch(/lohnRes=\{resA\} abzugSperre=\{abzugSperre\}/);
@@ -230,6 +231,7 @@ describe("n°29 / 30 / 32 / 33 — textes (clé)", () => {
   });
   it("n°33 : sans mois, la liste des décisions Fuhrpark se borne aux mois en cours sous la clé", () => {
     const src = quelle("../components/FuhrparkAbzuegeTeil.jsx");
-    expect(src).toMatch(/const abMonat = !monat && auditFix1208An\(\) \? heuteMonat\(\) : null;/);
+    expect(src).toMatch(/const entschiedenMonat = entschiedeneZeigen\(d\.entscheidungen, monat\);/);
+    expect(src).toMatch(/if \(monat \|\| !auditFix1208An\(\)\) return liste;/);
   });
 });

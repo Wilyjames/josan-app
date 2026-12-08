@@ -158,7 +158,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
     // la saisie ordinaire (le verrou du dépôt de paie reste derrière).
-    try{const lesung=mon?abschlussRepository.istGeschlossen(mon):null;zu=!!(mon&&await ((await import("../lohn/auditFix1208.js")).auditFix1208An()?lesung:Promise.race([lesung,new Promise(r=>setTimeout(()=>r(false),800))])));}   /* P002-7 : hors ligne cette lecture durait 7 s avant tout retour à l écran · M3 08.12 (audit Lohn n°28, lohn:audit_fix_1208) : AN, plus de délai de 800 ms qui fait passer un mois clos pour ouvert */
+    try{const lesung=mon?abschlussRepository.istGeschlossen(mon):null;zu=!!(mon&&await ((await import("../lohn/auditFix1208.js")).auditFix1208An()?lesung:Promise.race([lesung,new Promise(r=>setTimeout(()=>r(false),800))])));}   /* P002-7 : hors ligne 7 s · M3 08.12 (n°28, lohn:audit_fix_1208) : AN, plus de course de 800 ms qui rend « ouvert » un mois clos */
     catch(err){console.warn("[ma] Abschluss-Stand",err);}
     if(zu){
       const a=await frage({titel:tt("Monat abgeschlossen — Korrektur anfragen?"),
@@ -167,16 +167,15 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
         okLabel:tt("Korrektur anfragen")});
       if(!a||!a.ok)return false;
-      // M3 08.12 (audit Lohn n°5) : `lohnKlaerungRepository.anlegen` refuse tout cas neuf dans un mois CLOS (L08, monatVerriegelt) —
-      // et `state:lohnklaerung` n'est pas écrit par un Mitarbeiter : la demande échouait toujours, la cloche ne partait jamais.
-      // Le canal que le Mitarbeiter peut écrire : la cloche `dispo:lohn`, seule, avec tout ce qu'il faut pour trancher. L'Ist ne bouge pas.
+      // M3 08.12 (n°5) : la Klärung refuse un cas neuf dans un mois CLOS (L08)
+      // → la cloche dispo:lohn seule ; l'Ist ne bouge pas
       try{
         await notificationsRepository.sende({an:"dispo:lohn",typ:"lohn_klaerung",
           prioritaet:"wichtig",id:`ist-nach-abschluss:${e.id}`,
           titel:"Ist-Zeit nach Monatsabschluss",
           text:`${name} · ${monthLabel(mon)} · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohn"}});
         toast(tt("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet."));
-      }catch(err){console.warn("[ma] Korrektur-Glocke",err);toast(tt("Korrektur NICHT gemeldet — bitte erneut versuchen oder die Lohnabteilung direkt ansprechen."),"err");return false;}
+      }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.

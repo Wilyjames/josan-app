@@ -14,8 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { euroTausend as euro, clean } from "../../../lib/format.js";
-import { berlinDatum, monthLabel, heuteMonat } from "../../../lib/dates.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import { auditFix1208An } from "../auditFix1208.js";   // M3 08.12 audit Lohn (n°4, 29, 33)
-const monatText = (m) => (/^\d{4}-\d{2}$/.test(String(m || "")) ? monthLabel(m) : String(m || ""));   // n°29 : un mois se lit par son nom
+import { berlinDatum, monthLabel, heuteMonat } from "../../../lib/dates.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import { auditFix1208An } from "../auditFix1208.js"; const monatText = (m) => (/^\d{4}-\d{2}$/.test(String(m || "")) ? monthLabel(m) : String(m || ""));   // M3 08.12 audit Lohn (n°4, 29, 33)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
@@ -40,10 +39,8 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
       gefahr: true, okLabel: tt("Abziehen") });
     if (!ja) return;
     setBusy(true);
-    try { const r = await abzugBestaetigenMitAusweg({ l: v, bestaetigen: ({ monat: folge = null } = {}) => fuhrparkAbzugRepository.bestaetigen({ id: v.id, monat: folge || monat || v.monat, ...recht }),   // M3 08.12 (audit Lohn n°4) : mois clos → « auf <Folgemonat> buchen? », plus de cul-de-sac
-        fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${monatText(folge)} ${tt("buchen?")}`, text: `${v.maName || v.maId} · ${euro(v.betrag)} · ${v.grund}`, details: `${monatText(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${monatText(folge)} ${tt("abgezogen")}.`, gefahr: true, okLabel: `${tt("Auf")} ${monatText(folge)} ${tt("buchen")}` }) });
-      if (!r) { setBusy(false); return; }
-      toast && toast((r.geschlossenVon ? `${monatText(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${monatText(r.monat)} · ` : "") + "✓ " + tt("Abgezogen") + ` · ${euro(r.betrag)} · ${auditFix1208An() ? monatText(r.monat) : r.monat}` + glockeHinweis(r), r.geschlossenVon ? "warn" : undefined); await neu();
+    try { const r = await abzugBestaetigenMitAusweg({ l: v, bestaetigen: ({ monat: folge = null } = {}) => fuhrparkAbzugRepository.bestaetigen({ id: v.id, monat: folge || monat || v.monat, ...recht }), fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${monatText(folge)} ${tt("buchen?")}`, text: `${v.maName || v.maId} · ${euro(v.betrag)} · ${v.grund}`, details: `${monatText(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${monatText(folge)} ${tt("abgezogen")}.`, gefahr: true, okLabel: `${tt("Auf")} ${monatText(folge)} ${tt("buchen")}` }) });   // M3 08.12 (audit Lohn n°4) : mois clos → « auf <Folgemonat> buchen? », plus de cul-de-sac
+      if (!r) { setBusy(false); return; } toast && toast((r.geschlossenVon ? `${monatText(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${monatText(r.monat)} · ` : "") + "✓ " + tt("Abgezogen") + ` · ${euro(r.betrag)} · ${auditFix1208An() ? monatText(r.monat) : r.monat}` + glockeHinweis(r), r.geschlossenVon ? "warn" : undefined); await neu();
     } catch (e) { toast && toast(tt(e && e.message ? e.message : "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
@@ -57,12 +54,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
     } catch (e) { toast && toast(tt(e && e.message ? e.message : "Nicht gespeichert"), "err"); }
     setBusy(false);
   };
-  // M3 08.12 (audit Lohn n°33, lohn:audit_fix_1208) : l'onglet Abzüge ne reçoit pas de mois (LohnBereich) — « entschiedenMonat »
-  // listait alors TOUTES les décisions depuis T07, sans ordre. AN : sans mois, celles des Lohn-Monate en cours et à venir, les plus récentes d'abord.
-  const abMonat = !monat && auditFix1208An() ? heuteMonat() : null;
-  const entschiedenMonat = (d.entscheidungen || []).filter((x) => !monat || String(x.monat || "").slice(0, 7) === String(monat).slice(0, 7))
-    .filter((x) => !abMonat || String(x.monat || "").slice(0, 7) >= abMonat)
-    .sort((a, b) => (abMonat ? String(b.entschiedenAm || "").localeCompare(String(a.entschiedenAm || "")) : 0));
+  const entschiedenMonat = entschiedeneZeigen(d.entscheidungen, monat);   // M3 08.12 (audit Lohn n°33, lohn:audit_fix_1208) : voir fin de fichier
   return (
     <section className="sec" data-anker="lohn-abzuege-fuhrpark-decide">
       <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
@@ -71,8 +63,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
         <div className="hint">{tt("Bußgelder und Selbstbeteiligungen, die der Fuhrpark zum Abzug vorschlägt. Erst deine Bestätigung zieht ab; lehnst du ab, wird nichts abgezogen.")}</div>
         {!darfAbzug && rechtText && <div className="hint">{rechtText}</div>}
         {q.isLoading && <div className="skel-karte" aria-busy="true"><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div>}
-        {!q.isLoading && q.isError && <div className="hint rot" role="alert" data-testid="lohn-abzuege-fuhrpark-lesefehler">{tt("Fuhrpark-Abzüge nicht geladen — Seite neu laden.")}</div>}{/* M3 08.12 (audit Lohn n°13) : la lecture tombée se dit */}
-        {!q.isLoading && !q.isError && !d.offen.length && <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
+        {!q.isLoading && q.isError && <div className="hint rot" role="alert" data-testid="lohn-abzuege-fuhrpark-lesefehler">{tt("Fuhrpark-Abzüge nicht geladen — Seite neu laden.")}</div>}{/* M3 08.12 (audit Lohn n°13) : la lecture tombée se dit */}{!q.isLoading && !q.isError && !d.offen.length && <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {d.offen.map((v) => (
           <div key={v.id} className="kf-item orange" data-testid="fuhrpark-abzug-offen" data-id={v.id}>
             <div className="kf-item-h">
@@ -101,4 +92,15 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
       {ansicht.datei && <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </section>
   );
+}
+
+/** M3 08.12 (audit Lohn n°33) — l'onglet Abzüge ne reçoit pas de mois (LohnBereich) : « entschiedenMonat » listait alors TOUTES
+ *  les décisions depuis T07, sans ordre. Sous `lohn:audit_fix_1208` : sans mois, celles des Lohn-Monate en cours et à venir,
+ *  les plus récentes d'abord. AUS ou avec un mois : la liste d'avant. */
+function entschiedeneZeigen(entscheidungen, monat) {
+  const liste = (entscheidungen || []).filter((x) => !monat || String(x.monat || "").slice(0, 7) === String(monat).slice(0, 7));
+  if (monat || !auditFix1208An()) return liste;
+  const ab = heuteMonat();
+  return liste.filter((x) => String(x.monat || "").slice(0, 7) >= ab)
+    .sort((a, b) => String(b.entschiedenAm || "").localeCompare(String(a.entschiedenAm || "")));
 }

@@ -82,9 +82,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     const ja = await frage({
       titel: tt("Abzug vom Lohn bestätigen?"),
       text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`,
-      details: auditFix1208An() && l.monat   // M3 08.12 (audit n°30, lohn:audit_fix_1208) : la retenue va dans le Lohn de SON mois (l.monat), pas « le prochain »
-        ? `${tt("Der Betrag wird mit dem Lohn")} ${anzeigeDatum(l.monat)} ${tt("abgezogen (ist dieser Lohn schon freigegeben oder der Monat abgeschlossen: im nächsten offenen Monat) und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt.")}`
-        : tt("Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt."),
+      details: auditFix1208An() && l.monat ? `${tt("Der Betrag wird mit dem Lohn")} ${anzeigeDatum(l.monat)} ${tt("abgezogen (ist dieser Lohn schon freigegeben oder der Monat abgeschlossen: im nächsten offenen Monat) und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt.")}` : tt("Der Betrag wird vom nächsten Lohn abgezogen und das Kraftstoff-Konto des Mitarbeiters auf null gesetzt. Der Mitarbeiter wird benachrichtigt."),   // M3 08.12 (audit n°30, lohn:audit_fix_1208) : la retenue va dans le Lohn de SON mois (l.monat), pas « le prochain »
       gefahr: true,
       okLabel: tt("Abzug bestätigen"),
     });
@@ -366,10 +364,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       // Il le nommait déjà à la porte de RETOUR (`abzugStornieren`, juste en
       // dessous) : la coupe elle-même partait anonyme, et le repository ne
       // pouvait donc refuser personne. Même domaine que le retour (« abschluss »).
-      // M3 08.12 (audit Lohn n°2) : l'échéance tombe dans un mois CLOS → la porte refuse ; on demande « auf <Folgemonat> buchen? »
-      // (même issue que la coupe carburant, abzugFolgeMonat.js) et le plafond se reprend sur le mois réservé.
-      const gekuerzt = await abzugBestaetigenMitAusweg({ l: a, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen")}.`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }),
-        bestaetigen: ({ monat: zielMonat = null } = {}) => sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter, monat: zielMonat,
+      const gekuerzt = await abzugBestaetigenMitAusweg({ l: a, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen")}.`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }), bestaetigen: async ({ monat: zielMonat = null } = {}) => { const antwort = await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter, monat: zielMonat,   // M3 08.12 (audit Lohn n°2) : échéance dans un mois CLOS → « auf <Folgemonat> buchen? » (comme la coupe carburant, abzugFolgeMonat.js), plafond repris sur le mois réservé
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
         aenderungsGrund: extra.aenderungsGrund || "",
         // 05.09.2026 · S19 — le rôle NE SUFFIT PAS : la porte doit juger avec la
@@ -392,8 +387,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         //  seul euro.
         // ============================================================
         verfuegbar: verfuegbarFuer(a.name, zielMonat || a.abzugFaellig
-          || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt), a.mitarbeiterId || null) }) });
-      if (!gekuerzt) { setBusyId(null); return; }   // n°2 : « nein » au report — rien n'est écrit
+          || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt), a.mitarbeiterId || null) }); return antwort; } }); if (!gekuerzt) { setBusyId(null); return; }   // n°2 : « nein » au report — rien n'est écrit
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.
@@ -644,10 +638,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         {az.laedt && <div className="skel-karte" aria-busy="true">
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
-        {/* M3 08.12 (audit Lohn n°13) : lecture tombée → le dire, jamais « Kein Abzug vorgeschlagen ». */}
-        {!az.laedt && az.fehler &&
-          <div className="hint rot" role="alert" data-testid="lohn-abzuege-kraftstoff-lesefehler">{tt("Kraftstoff-Abzüge nicht geladen — Seite neu laden.")}</div>}
-        {!az.laedt && !az.fehler && !az.liste.length &&
+        {!az.laedt && az.fehler && <div className="hint rot" role="alert" data-testid="lohn-abzuege-kraftstoff-lesefehler">{tt("Kraftstoff-Abzüge nicht geladen — Seite neu laden.")}</div>}{!az.laedt && !az.fehler && !az.liste.length &&   /* M3 08.12 (audit Lohn n°13) : lecture tombée → le dire, jamais « Kein Abzug vorgeschlagen » */
           <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {/* Bloc 11 : recherche globale par Mitarbeiter. */}
         {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (

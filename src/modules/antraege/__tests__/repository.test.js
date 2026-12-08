@@ -166,7 +166,7 @@ describe("§7 · Vorschuss coupé en plusieurs fois", () => {
   it("le solde se prend le mois SUIVANT, et là seulement l'Antrag se ferme", async () => {
     const a = await genehmigt(300);
     const m1 = a.abzugFaellig.slice(0, 7);
-    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    const m2 = (([j, m]) => (m === 12 ? `${j + 1}-01` : `${j}-${String(m + 1).padStart(2, "0")}`))(m1.split("-").map(Number));   // M3 08.12 : en décembre, « 2026-13 » n'est pas le mois suivant (le banc ne passait que parce que la porte acceptait ce mois inexistant)
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn",
       monat: m1, betrag: 100, aenderungsGrund: "Teilzahlung" });
     const fertig = await sonstigeAntraegeRepository.vorschussAbziehen({
@@ -191,7 +191,7 @@ describe("§7 · Vorschuss coupé en plusieurs fois", () => {
   it("une fois tout pris, il n'y a plus rien à prendre", async () => {
     const a = await genehmigt(300);
     const m1 = a.abzugFaellig.slice(0, 7);
-    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    const m2 = (([j, m]) => (m === 12 ? `${j + 1}-01` : `${j}-${String(m + 1).padStart(2, "0")}`))(m1.split("-").map(Number));   // M3 08.12 : en décembre, « 2026-13 » n'est pas le mois suivant (le banc ne passait que parce que la porte acceptait ce mois inexistant)
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn", monat: m1 });
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id,
       abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01 : un Vorschuss déjà retenu se dit « bereits … abgezogen », pas « ohne Genehmigung »

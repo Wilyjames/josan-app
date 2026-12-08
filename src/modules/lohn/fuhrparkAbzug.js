@@ -27,7 +27,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { lohnabzugZielMonat } from "../kraftstoff/repository.js";
-import { darfLohn } from "./rechte.js"; import { auditFix1208An } from "./auditFix1208.js"; import { sperreFailClosedAn, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";   // M3 08.12 n°27
+import { darfLohn } from "./rechte.js"; import { monatZuGelesen } from "./auditFix1208.js";   // M3 08.12 n°27
 import { bussgeldAbzugAn, offeneFuhrparkAbzuege, bestaetigteFuhrparkAbzuege, ABZUG_ARTEN } from "../fuhrpark/bussgeld.js"; import { mitGlocke, glockeDetails } from "./abzugGlocke.js";   // n°238 : la cloche dite (clé AUS)
 
 export const LOHNABZUG_FUHRPARK_KEY = "state:lohnabzug_fuhrpark";
@@ -46,12 +46,7 @@ function rechtFehler(rolle, schreibRechte) {
 async function monatOffen(monat, maId) {
   const ziel = await lohnabzugZielMonat(monat, maId);   // décision du propriétaire 10.11 : une paie « freigegeben » ne change jamais → mois suivant
   let zu;
-  // M3 08.12 (audit Lohn n°27, lohn:audit_fix_1208 + lohn:sperre_failclosed) : verrou illisible ≠ mois clos — refus distinct, pas d'issue « Folgemonat ».
-  if (auditFix1208An() && sperreFailClosedAn() && typeof abschlussRepository.sperrStand === "function") {
-    let stand; try { stand = await abschlussRepository.sperrStand(ziel); } catch { stand = "unbekannt"; }
-    if (stand === "unbekannt") throw sperreUnbekanntFehler("Fuhrpark-Abzug", ziel);
-    zu = stand === "zu";
-  } else try { zu = !!(await abschlussRepository.istGeschlossen(ziel)); } catch { zu = false; }
+  zu = await monatZuGelesen(ziel, abschlussRepository, "Fuhrpark-Abzug");   // M3 08.12 (n°27) : AUS = istGeschlossen, le doute = ouvert ; AN (+ lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », pas d'issue « Folgemonat »
   if (zu) throw new Error(`Monat ${ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen`);
   return ziel;
 }

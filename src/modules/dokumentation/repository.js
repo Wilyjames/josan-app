@@ -732,9 +732,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
       res = rechne(m);
       let ks = [];
       let ksFehlt = false; try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; ksFehlt = true; }
-      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa, sd }));   // lohn:gruppe_maid_1122 (M3.w12b) : AUS sans effet
-      const nichtGelesen = [...(ksFehlt ? ["Kraftstoff"] : []), ...(fpaFehlt ? ["Fuhrpark"] : [])];   // M3 08.12 (audit Lohn n°12) : le livre DIT ce qu'il n'a pas pu lire
-      if (res && nichtGelesen.length) res = { ...res, abzuegeNichtGelesen: nichtGelesen };
+      res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m, fuhrpark: fpa, sd })); const nichtGelesen = [...(ksFehlt ? ["Kraftstoff"] : []), ...(fpaFehlt ? ["Fuhrpark"] : [])]; if (res && nichtGelesen.length) res = { ...res, abzuegeNichtGelesen: nichtGelesen };   // lohn:gruppe_maid_1122 (M3.w12b) : AUS sans effet · M3 08.12 (audit Lohn n°12) : le livre DIT ce qu'il n'a pas pu lire
     } catch (e) { console.warn("[dokumentation] Lohn-Monat", m, e); }
     if (res) monate[m] = res;
     const j = Number(m.slice(0, 4)), mo = Number(m.slice(5, 7));

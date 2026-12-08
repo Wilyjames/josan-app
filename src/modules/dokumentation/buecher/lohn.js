@@ -80,8 +80,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       const bueroStd = rund2(summe(bu, (b) => b.stunden));
       const frei = !!(fr && FREIGEGEBEN.test(String(fr.status)));
       const brutto = Number(A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto) || 0;
-      const abzuege = rund2(summe(A.abzugPositionen || A.abzuege || [], (x) => x.betrag));
-      const abzNichtGelesen = (((welt.monate || {})[monat] || {}).abzuegeNichtGelesen) || null;   // M3 08.12 (audit Lohn n°12) : une lecture tombée ne s'écrit pas « 0,00 € »
+      const abzuege = rund2(summe(A.abzugPositionen || A.abzuege || [], (x) => x.betrag)); const abzNichtGelesen = (((welt.monate || {})[monat] || {}).abzuegeNichtGelesen) || null;   // M3 08.12 (audit Lohn n°12) : une lecture tombée ne s'écrit pas « 0,00 € »
       // ------------------------------------------------------------
       //  16.10.2026 · BUGS-947 S113-1 — UNE SEMAINE PORTAIT LES CHIFFRES DU
       //  MOIS. `A` est la ligne MENSUELLE du moteur de paie, et ses totaux
@@ -198,13 +197,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
     { label: "Klärungsfälle offen", wert: klaerung.filter((k) => monate.includes(clean(k.monat)) && !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length },
     { label: "Monate abgeschlossen", wert: `${monate.filter((m) => abschluss[m] && abschluss[m].status === "geschlossen").length} von ${monate.length}` },
   ];
-  const abzLuecken = monate.filter((m) => ((welt.monate || {})[m] || {}).abzuegeNichtGelesen);   // M3 08.12 (audit Lohn n°12)
-  if (mitBetraegen && abzLuecken.length) {
-    buch.hinweise.push(`Abzüge nicht gelesen (${abzLuecken.map(monatLabelDe).join(", ")}): Kraftstoff- oder Fuhrpark-Abzüge konnten beim Erstellen nicht gelesen werden — die Abzüge und die Auszahlung dieser Monate sind unvollständig.`);
-    for (const m of abzLuecken) auff.push(auffaelligkeit({ regel: "Abzüge nicht gelesen", objekt: monatLabelDe(m), tag: `${m}-01`, seit: `${m}-01`, text: `Nicht gelesen: ${welt.monate[m].abzuegeNichtGelesen.join(", ")}.` }));
-    const k = buch.kennzahlen.find((x) => x.label === "Abzüge"); if (k) k.sub = "unvollständig — nicht gelesen";
-  }
-  if (!mitBetraegen) buch.hinweise.push("Fassung ohne Beträge (Entscheidung ③ vom 12.09.2026): Stunden, Status und Fälle; die Beträge stehen in der Fassung für Geschäftsführung und Administrator.");
+  abzLueckenMelden({ buch, welt, monate, auff, mitBetraegen }); if (!mitBetraegen) buch.hinweise.push("Fassung ohne Beträge (Entscheidung ③ vom 12.09.2026): Stunden, Status und Fälle; die Beträge stehen in der Fassung für Geschäftsführung und Administrator.");
   const offenKlaerungAm = (tag) => klaerung.filter((k) => k && tagVon(k.frageTs || k.ts || k.createdAt) <= tag && !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length;
   buch.eroeffnung = [
     { posten: "Klärungsfälle offen", anfang: offenKlaerungAm(spanne.von), ende: offenKlaerungAm(spanne.bis) },
@@ -215,4 +208,15 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: LOHN_DOMAENEN, aktionName });
   buch.anlagen = [];
   return { buch, maskieren: [] };
+}
+
+/** M3 08.12 (audit Lohn n°12) — un mois dont les retenues n'ont pas pu être lues (lohnMonateLesen : `abzuegeNichtGelesen`) le DIT :
+ *  hinweis, Auffälligkeit, Kennzahl « unvollständig ». En fin de fichier : les lignes citées au-dessus ne bougent pas. */
+function abzLueckenMelden({ buch, welt, monate, auff, mitBetraegen }) {
+  const abzLuecken = monate.filter((m) => ((welt.monate || {})[m] || {}).abzuegeNichtGelesen);   // M3 08.12 (audit Lohn n°12)
+  if (mitBetraegen && abzLuecken.length) {
+    buch.hinweise.push(`Abzüge nicht gelesen (${abzLuecken.map(monatLabelDe).join(", ")}): Kraftstoff- oder Fuhrpark-Abzüge konnten beim Erstellen nicht gelesen werden — die Abzüge und die Auszahlung dieser Monate sind unvollständig.`);
+    for (const m of abzLuecken) auff.push(auffaelligkeit({ regel: "Abzüge nicht gelesen", objekt: monatLabelDe(m), tag: `${m}-01`, seit: `${m}-01`, text: `Nicht gelesen: ${welt.monate[m].abzuegeNichtGelesen.join(", ")}.` }));
+    const k = buch.kennzahlen.find((x) => x.label === "Abzüge"); if (k) k.sub = "unvollständig — nicht gelesen";
+  }
 }

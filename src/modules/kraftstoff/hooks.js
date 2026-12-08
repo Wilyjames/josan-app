@@ -417,9 +417,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
     };
     const liste = q.data || [];
     return {
-      laedt: q.isLoading,
-      // M3 08.12 (audit Lohn n°13) : une lecture tombée n'est pas « aucune retenue » — l'écran le dit en rouge.
-      fehler: q.isError ? (q.error || new Error("Lesefehler")) : null,
+      laedt: q.isLoading, fehler: q.isError ? (q.error || new Error("Lesefehler")) : null,   // M3 08.12 (audit Lohn n°13) : une lecture tombée n'est pas « aucune retenue »
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {

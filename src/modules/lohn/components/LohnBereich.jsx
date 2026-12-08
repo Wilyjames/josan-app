@@ -509,11 +509,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
       antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
     [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
-  );
-  // M3 08.12 (audit Lohn n°10/11) : tant qu'une des trois lectures de retenues court ou est tombée, `resA` porte des retenues
-  // VIDES — pas d'export (csv, datev, gesamt, pdf, excel) ni de clôture. Modèle : azkSperre. Rien n'est calculé ici.
-  const abzugSperre = abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]);
-  const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };
+  ); const abzugSperre = abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
   // Le 3ᵉ argument est la date du jour : c'est ici qu'on connaît le calendrier,
@@ -886,7 +882,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
-  const datev = async () => { if (abzugGesperrt()) return; if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; }   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
+  const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; } if (abzugGesperrt()) return;   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
    if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(datevPrueflingeZeilen(sd, auswahl.rows), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevOhnePnrListe(resA, sd, { istFrei: istFreiFuerExport }), { frage, toast }))) return;   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei · LOT K 3 : und jede Zeile, die trotzdem ohne Nummer hinausginge, wird vorher genannt (datevOhnePnr.js)
