@@ -257,6 +257,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                     </fieldset>
                   ))}
                   <button type="button" className="tb-knopf" data-geste="teil-dazu" disabled={Array.isArray(s.teile) && s.teile.length >= TEILE_MAX}
+                    title={Array.isArray(s.teile) && s.teile.length >= TEILE_MAX ? `${tt("Maximal")} ${TEILE_MAX} ${tt("Teile")}` : ""}
                     onClick={() => teilDazu(i)}>{Array.isArray(s.teile) && s.teile.length ? tt("Teil hinzufügen") : tt("In parallele Teile aufteilen")}</button>
                 </div>
               ) : null}

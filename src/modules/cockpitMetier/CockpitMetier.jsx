@@ -21,7 +21,7 @@ function fristText(iso) {
 }
 
 /** La vue pure (bancs) : `kennzahlen` et `aufgaben` déjà calculés. */
-export function CockpitMetierAnsicht({ kennzahlen, aufgaben, onGehZu }) {
+export function CockpitMetierAnsicht({ kennzahlen, aufgaben, onGehZu, nichtGelesen = false }) {
   const liste = Array.isArray(aufgaben) ? aufgaben : null;
   return (
     <div data-anker="lage.cockpit-metier" data-nur-lesen="1">
@@ -43,7 +43,7 @@ export function CockpitMetierAnsicht({ kennzahlen, aufgaben, onGehZu }) {
       <div data-anker="lage.cockpit-metier.aufgaben">
         <div className="kl">{tt("Fällige Aufgaben")}{liste ? ` · ${liste.length}` : ""}</div>
         {liste === null
-          ? <div className="empty">{tt("Aufgaben nicht geladen")}</div>
+          ? <div className="empty">{tt(nichtGelesen ? "Aufgaben nicht gelesen" : "Aufgaben nicht geladen")}</div>
           : liste.length === 0
             ? <div className="empty">{tt("Keine fälligen Aufgaben")}</div>
             : liste.slice(0, MAX_AUFGABEN).map((a) => (
@@ -62,9 +62,9 @@ function CockpitMetierInnen({ drole, kontoId, welt, onGehZu }) {
   const td = useMeineTodos(wer);
   const kennzahlen = useMemo(() => metierKennzahlen(drole, welt), [drole, welt]);
   const heute = isoDay(new Date());
-  const aufgaben = useMemo(() => (td.laedt ? null : faelligeAufgaben(td.alleTodos, { rolle: drole, id: kontoId || null, heute })),
-    [td.laedt, td.alleTodos, drole, kontoId, heute]);
-  return <CockpitMetierAnsicht kennzahlen={kennzahlen} aufgaben={aufgaben} onGehZu={onGehZu} />;
+  const aufgaben = useMemo(() => (td.laedt || td.leseFehler ? null : faelligeAufgaben(td.alleTodos, { rolle: drole, id: kontoId || null, heute })),   // M3 audit-fix 08.12 (11) : non lues → « nicht geladen », jamais « keine fälligen »
+    [td.laedt, td.leseFehler, td.alleTodos, drole, kontoId, heute]);
+  return <CockpitMetierAnsicht kennzahlen={kennzahlen} aufgaben={aufgaben} onGehZu={onGehZu} nichtGelesen={!td.laedt && !!td.leseFehler} />;
 }
 
 /** Le point d'entrée (App.jsx, sous la Lage). Interrupteur AUS ou autre
