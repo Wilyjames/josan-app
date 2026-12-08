@@ -22,7 +22,7 @@ import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./Tra
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js"; import { lvSummeKopf } from "../trackerSchalter1204.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
-import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx"; import LvDbPanel from "./LvDbPanel.jsx"; import { lvDbAn } from "../lvDb.js";   /* M3 LV DB (08.12) */   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
+import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx"; import LvDbPanel from "./LvDbPanel.jsx"; import { lvDbAn } from "../lvDb.js"; import { premiumAn, mengeDe } from "../projektPremium.js";   /* M3 LV DB (08.12) */   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -32,7 +32,7 @@ const KURZ = { nachtrag: "Rest ≤ 25 % der Gesamtmenge", erschoepft: "ausgesch�
 const deTag = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join(".") : "");
 const ENG = { padding: "8px 4px", whiteSpace: "normal" };
 const CHIP = { ok: "grau", ohne_lv: "grau", nachtrag: "orange", erschoepft: "rot", ueber: "rot" };
-const de = (x) => String(Math.round((+x || 0) * 1000) / 1000).replace(".", ",");
+const de = (x) => (premiumAn() ? mengeDe(x) : String(Math.round((+x || 0) * 1000) / 1000).replace(".", ","));   // M3 HOTFIX 08.12 premium (3) : AN → « 30.000 » (milliers groupés) ; AUS = hier
 const pct = (q) => (q == null ? "—" : `${Math.round(q * 100)}\u00a0%`);
 
 function Balken({ label, wert, soll, stufe, testid, an = false }) {
