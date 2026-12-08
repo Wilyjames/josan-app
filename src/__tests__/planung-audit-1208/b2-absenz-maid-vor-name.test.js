@@ -17,7 +17,7 @@ describe("B2 · le conflit absence ↔ Schicht confirmée lit la maId de la case
     expect(e && e.maId).toBe("ma-1");
     const status = new Map([[e.id, { st: "bestaetigt" }]]);
     const maIdNachName = (n) => (n === "Jan Muster" ? "ma-1" : null);
-    const abwesend = (name, id, tag) => (id === "ma-1" && tag === "2026-12-07" ? "Urlaub" : "");
+    const abwesend = (name, id, tag) => (id === "ma-1" && /^2026-12-0[67]$/.test(String(tag)) ? "Urlaub" : "");   // le jour se lit au fuseau de la machine (isoDay) : Berlin 07.12, UTC 06.12
     const k = abwesenheitsKonflikte(week, status, abwesend, maIdNachName);
     expect(k.length).toBe(1);
     expect(k[0].maId).toBe("ma-1");

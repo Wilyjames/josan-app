@@ -12,7 +12,7 @@ function koerper(start, ende) {
   const src = appAllein();
   const a = src.indexOf(start); expect(a, start).toBeGreaterThan(0);
   const b = src.indexOf(ende, a); expect(b, ende).toBeGreaterThan(a);
-  return src.slice(a + start.length, b).replace(/\};\s*$/, "");
+  return src.slice(a + start.length, b).replace(/\};(?:\s*\/\*[\s\S]*?\*\/)?\s*$/, "");
 }
 const zelle = (funktion = "", gemeldet = "") => ({ funktion, gemeldet, abgerechnet: "", auto: "" });
 const zeile = (z) => { const r = leereZeile(); r.perDay[0] = z; return r; };
@@ -26,13 +26,13 @@ function anwenden(v, week, { sim = null, vz = null } = {}) {
   const toasts = [], fehler = [];
   const body = koerper("const vorschlagAnwenden=(v)=>{", "  /** Les fonctions OUVERTES du jour");
   const f = new Function("v", "nurLesen", "monatSperrt", "week", "mut", "setP", "clean", "vorschlagUebernommen", "drole",
-    "sim", "simAus", "toast", "tt", "leereZeile", "vorschlagZeilen", body);
+    "sim", "simAus", "toast", "tt", "leereZeile", "vorschlagZeilen", "auditFix1208An", "akteurPerson", "verlaufAkteur", body);
   const mut = (fn) => { const w = JSON.parse(JSON.stringify(stand)); try { fn(w); stand = w; } catch (e) { fehler.push(e); } };
   const setP = (bi, pi, d, feld, wert) => {
     if (sim) return false;
     mut((w) => { Object.assign(w.blocks[bi].pers[pi].perDay[d], { [feld]: wert }); }); return true; };
   f(v, false, () => false, week, mut, setP, clean, () => {}, "dispo", sim, { current: false },
-    (t) => toasts.push(t), (x) => x, leereZeile, vz);
+    (t) => toasts.push(t), (x) => x, leereZeile, vz, () => true, () => "Person", () => ({}));
   return { stand, toasts, fehler };
 }
 

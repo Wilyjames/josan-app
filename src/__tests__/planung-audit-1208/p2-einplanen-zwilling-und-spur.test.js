@@ -21,11 +21,11 @@ function einplanen({ week, sim = null, setPAntwort = true, kontingent = { erlaub
   let stand = JSON.parse(JSON.stringify(week));
   const spur = [], toasts = [];
   const f = new Function("bi", "d", "n", "nurLesen", "monatSperrt", "week", "mut", "setP", "clean", "leereZeile",
-    "sim", "simAus", "toast", "tt", "logEreignis", "vorschlagFestschreiben", "drole", "isoDay", "strategie", "gewichte", "kontingentZelle", "data", koerper());
+    "sim", "simAus", "toast", "tt", "logEreignis", "vorschlagFestschreiben", "drole", "isoDay", "strategie", "gewichte", "kontingentZelle", "data", "auditFix1208An", "akteurPerson", "verlaufAkteur", koerper());
   const mut = (fn) => { const w = JSON.parse(JSON.stringify(stand)); fn(w); stand = w; };
   const setP = () => setPAntwort;
   f(0, 0, "Anna A", false, () => false, week, mut, setP, clean, leereZeile, sim, { current: false },
-    (t) => toasts.push(t), (x) => x, (e) => { spur.push(e); return Promise.resolve(); }, (x) => x, "dispo", () => "2026-12-08", "AUSGEWOGEN", {}, () => kontingent, { stammdaten: { mitarbeiter: [] } });
+    (t) => toasts.push(t), (x) => x, (e) => { spur.push(e); return Promise.resolve(); }, (x) => x, "dispo", () => "2026-12-08", "AUSGEWOGEN", {}, () => kontingent, { stammdaten: { mitarbeiter: [] } }, () => true, () => "Person", () => ({}));
   return { stand, spur, toasts };
 }
 const week = { tag: "07.12-13.12.26", monday: "2026-12-06T23:00:00.000Z", blocks: [{ titles: ["X"], days: [{}], pers: [] }] };
