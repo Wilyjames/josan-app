@@ -14,6 +14,8 @@ import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, 
   lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen, lexofficeFrischAn, lexofficeAbonnieren, lexofficeVeraltet, lexofficeSignatur, lexofficeGesehen, lexofficeUnterwegs,
   LEXOFFICE_FRISCH_MS } from "../lexofficeStatus.js";   // M10-L 06.12 (B2 T2) : clé kraftstoff:lexoffice_status_frisch_1206
+import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
+import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";
 
 //  M9 (02.12) css-hotfix P2b : quand il y a PLUSIEURS unités (Teile), chacune est UN groupe inline-flex — sa pastille,
 //  ses pastilles secondaires (préfixées « Teil n: ») et son bouton (aria-label « Teil n: … », libellé visible d'hier) — qui ne se mêle jamais à la ligne du Teil voisin ;
@@ -27,6 +29,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   const [frage, setFrage] = useState(startFrage ? 0 : -1);
   const [felder, setFelder] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [zuschnitt, setZuschnitt] = useState(null);   // M3 08.12 : { i, ids, n } — les pièces de l'unité i à rogner avant la Freigabe (AUS : toujours null)
   useEffect(() => {
     let lebt = true;
     lexofficeZeilenLaden().then((k) => { if (lebt) setKarte(k); }).catch(() => {});
@@ -52,12 +55,37 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   }, [unterwegs]);
   const mehrere = zeilen.length > 1 || zeilen.some((z) => z.teil_id);
   const darfRolle = darfFreigeben(drole, schreibRechte);
-  const oeffnen = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
+  const oeffnenRoh = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
+  //  M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 — AN : une Freigabe (ou une reprise) d'une unité dont une pièce n'est
+  //  pas encore rognée ouvre d'abord le rognage, pièce après pièce ; le formulaire vient ensuite. AUS : le geste d'hier.
+  const sendet = (z) => !!z && (z.status === "wartet_freigabe" || erneutFreigebbar(z));
+  const zuschnittZuerst = async (i) => {
+    const fehlt = await zuschnittFehlend(zeilen[i] && zeilen[i].datei_ids);
+    if (fehlt.length) { setZuschnitt({ i, ids: fehlt, n: fehlt.length }); return true; }
+    return false;
+  };
+  const oeffnen = (i) => {
+    if (!belegZuschnittAn() || !sendet(zeilen[i])) { oeffnenRoh(i); return; }
+    setBusy(true);
+    zuschnittZuerst(i).then((offen) => { if (!offen) oeffnenRoh(i); }).catch(() => {}).finally(() => setBusy(false));
+  };
+  const zuschnittWeiter = () => {
+    const z = zuschnitt;
+    if (!z) return;
+    const rest = z.ids.slice(1);
+    if (rest.length) { setZuschnitt({ ...z, ids: rest }); return; }
+    setZuschnitt(null); oeffnenRoh(z.i);
+  };
   const tun = async (z) => {
     const w = felder || vorgaben(z, name);
     const mitFeldern = bearbeitbar(z);   // N4 : un voucher existe (ou cause passagère) → ni Bezeichnung ni Betrag
     const fehler = mitFeldern ? (bezeichnungFehler(w.bezeichnung) || betragFehler(w.betrag)) : null;
     if (fehler) { if (toast) toast(tt(fehler)); return; }
+    // M3 08.12 HOTFIX : AN, rien ne part tant qu'une pièce de l'unité n'est pas rognée (re-vérifié au clic de confirmation)
+    if (belegZuschnittAn() && sendet(z)) {
+      const i = zeilen.indexOf(z);
+      if (await zuschnittZuerst(i < 0 ? 0 : i)) { if (toast) toast(tt("Zuerst den Beleg zuschneiden")); return; }
+    }
     setBusy(true);
     try {
       const aend = mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };
@@ -108,9 +136,12 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       </span>}
     </Fragment>);
   });
-  if (!huelle) return teile;
+  const dialog = zuschnitt ? <BelegZuschnittDialog key={zuschnitt.ids[0]} dateiId={zuschnitt.ids[0]} toast={toast}
+    schritt={zuschnitt.n > 1 ? `${zuschnitt.n - zuschnitt.ids.length + 1} / ${zuschnitt.n}` : ""}
+    onFertig={zuschnittWeiter} onAbbrechen={() => setZuschnitt(null)} /> : null;   // M3 08.12 HOTFIX (AUS : jamais monté)
+  if (!huelle) return dialog ? <>{teile}{dialog}</> : teile;
   if (!teile.some(Boolean)) return null;
-  return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}</div>;
+  return <div className="hint" data-anker="kraftstoff.lexoffice-zeile">Lexoffice:{teile}{dialog}</div>;
 }
 
 //  M9 (02.12) css-feinschliff P3 — le formulaire de confirmation (styles en ligne, aucune règle neuve) : l'encadré d'information

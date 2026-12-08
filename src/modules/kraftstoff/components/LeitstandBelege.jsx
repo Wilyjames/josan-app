@@ -6,7 +6,7 @@
 //  OCR côte à côte (écart surligné — le gestionnaire tranche),
 //  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { Fragment, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx"; /* MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus */ import { schalterAn } from "../../../data/backendFlag.js";   // BA-05 : kraftstoff:konto_verwaist_1119 (AUS)
 import { euro, tsLabel } from "../../../lib/format.js";
 import { datumDe, nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
@@ -25,6 +25,7 @@ import { StellvertretendZeile, StellvertretendKontrolle } from "./BelegStellvert
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) */ 
 import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegAblehnen.jsx"; import { BelegTeilannahmeKnopf } from "./BelegTeilannahme.jsx";   // M3 28.11 : kraftstoff:beleg_ablehnen (AUS : aucun bouton ; la trace n'existe qu'après un refus)
 import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn, lexofficeName } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
+import { ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import { belegZuschnittAn } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 (AUS : rien de monté)
 import LexofficeSchluessel from "./LexofficeSchluessel.jsx"; import { lexofficeSchluesselAn } from "../lexofficeSchluessel.js";   // M9 (02.12) lexoffice-schluessel-app : lexoffice:schluessel_app_1202, GF / Admin (hier : rien de monté)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -170,6 +171,9 @@ function BelegPruefung({ a, belegPruefen, belegAblehnen = null, belegTeilAnnehme
           // Le « — » de l'OCR dit qu'on n'a rien LU, pas qu'on n'a rien REÇU.
           if (!dateien.length)
             return <span className="kf-chip orange">⚠ {tt("Kein Beleg-Foto — nur die Angabe des Mitarbeiters")}</span>;
+          if (belegZuschnittAn())   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 : ✂ à côté de chaque pièce (AUS : la ligne d'hier, plus bas)
+            return dateien.map((id, i) => <Fragment key={id}><DateiLink dateiId={id}
+              name={`${tt("Beleg")} ${i + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} /><ZuschnittKnopf dateiId={id} nummer={i + 1} darf={darf} toast={toast} /></Fragment>);
           return dateien.map((id, i) => <DateiLink key={id} dateiId={id}
             name={`${tt("Beleg")} ${i + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} />);
         })()}
