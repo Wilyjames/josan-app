@@ -291,7 +291,6 @@ begin
 
   if v_mzp and public.tagesbericht_ablauf_an() then v_schritte := v_schritte || public.tagesbericht_mein_zwilling_profil_schritte(ich, v_meine); end if;   -- lot MZP : + les étapes reçues par MON profil / MES parties (sans fonction ce jour aussi)
   if public.netz_frist_mindest_an() then v_schritte := public.tagesbericht_mein_zwilling_fristen(v_schritte); end if;   -- lot MZP : la Frist effective (clé netz:frist_mindest_1208 ; AUS : la deadline d'hier)
-
   -- ③ Meine Aufträge : la règle G1 d'aujourd'hui (tagesbericht_auftrag_sicht), le titre de la tâche du même id
   if cardinality(v_meine) > 0 and public.tagesbericht_auftrag_an() then
     select coalesce(jsonb_agg(public.tagesbericht_auftrag_json(s.auftrag_id, s.als, ich)

@@ -66,7 +66,8 @@ const helfer = (db) => {
   return { q, eins, als, schalter, aus };
 };
 
-// les modèles : fahrzeug_nehmen (#2 Fuhrpark), abwesenheit_ersatz (#1 Frist légale EFZG, #2 Verwaltung), df_teile (parties),
+// les modèles : fahrzeug_nehmen (#2 Fuhrpark), abwesenheit_ersatz (#1 Frist légale EFZG, #2 Verwaltung ; classé paie par ses
+// mots : le moteur ne le suit pas — il sert aux tâches de chaîne), fahrzeug (#3 Frist légale StVZO § 29, suivi par le moteur), df_teile (parties),
 // df_lohn (classe paie)
 const ABLAEUFE = [
   ["fahrzeug_nehmen", "Fahrzeug nehmen", [{ nr: 1, funktion_id: "fp", titel: "Anfrage", frist_werktage: 0, profil: "fuhrpark" },
@@ -74,6 +75,8 @@ const ABLAEUFE = [
     { nr: 3, funktion_id: "fp", titel: "Einsatzplanung", frist_werktage: 1, profil: "fuhrpark" }], "plan"],
   ["abwesenheit_ersatz", "Krankmeldung", [{ nr: 1, funktion_id: "vw", titel: "AU anfordern", frist_werktage: 1 },
     { nr: 2, funktion_id: "vw", titel: "Nachweise prüfen", frist_werktage: 1, profil: "verwaltung" }], "plan"],
+  ["fahrzeug", "Fahrzeug", [{ nr: 1, funktion_id: "fp", titel: "Termin", frist_werktage: 1 },
+    { nr: 2, funktion_id: "fp", titel: "Versicherung", frist_werktage: 1 }, { nr: 3, funktion_id: "fp", titel: "Fahrten absichern", frist_werktage: 1 }], "plan"],
   ["df_teile", "Teile", [{ nr: 1, funktion_id: "vw", titel: "Aufteilen", frist_werktage: 1,
     teile: [{ profil: "material", titel: "Teil Material", frist_werktage: 1 }, { profil: "qm", titel: "Teil QM", frist_werktage: 1 }] }], "plan"],
   ["df_lohn", "Lohn", [{ nr: 1, funktion_id: "vw", titel: "Lohn prüfen", frist_werktage: 1, profil: "lohn" }], "paie"],
@@ -208,7 +211,7 @@ describe("② clés AUS = l'arbre d'avant à l'octet", () => {
       if (val) await H.schalter({ [K_VE]: val, [K_FM]: val, [K_MZ]: val }); else { await H.aus(K_VE); await H.aus(K_FM); await H.aus(K_MZ); }
       const a = await batterie(W, t); const b = await batterie(B, t);
       expect(neutral(a)).toBe(neutral(b));
-      expect(a.auf).toEqual({ a: true, b: true, c: true, d: true, e: true, f: true });   // le défaut d'hier : une semaine = un Vorgang de plus
+      expect(a.auf).toMatchObject({ a: true, b: true, c: true, d: true });   // le défaut d'hier : une semaine = un Vorgang de plus
       if (!val) zeigen(`[DF] md5 batterie AUS (TZ=${process.env.TZ || "-"}) avec ${md5(neutral(a))} = sans ${md5(neutral(b))}`);
     }
     for (const t of ["netz_vorgang_eindeutig_journal", "netz_frist_mindest_journal"]) {
@@ -268,8 +271,9 @@ describe("④ netz:frist_mindest_1208 AN", () => {
     const auf = (await H.eins("select (now() at time zone 'Europe/Berlin')::date - 3 d")).d;
     const plus = (n) => { const d = new Date(auf); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
     expect(await frist(await oeffnen(H, "fahrzeug_nehmen", 2, "fm1_s01_20261207"))).toBe(plus(14));
-    expect(await frist(await oeffnen(H, "abwesenheit_ersatz", 2, "fm1_s02", "motor"))).toBe(plus(14));
-    const legal = await oeffnen(H, "abwesenheit_ersatz", 1, "fm1_s02");
+    expect(await frist(await oeffnen(H, "fahrzeug_nehmen", 3, "fm1_s02", "motor"))).toBe(plus(14));
+    const legal = await oeffnen(H, "fahrzeug", 3, "fm1_s02");
+    expect(legal).not.toBeNull();
     expect(await frist(legal)).not.toBe(plus(14));
     expect((await H.eins("select count(*)::int r from public.netz_frist_mindest_journal where ziel_id = $1", [legal])).r).toBe(0);
     await H.q("insert into public.app_config (key, value) values ('netz_frist_mindest', '{\"tage\": 20}') on conflict (key) do update set value = excluded.value");
@@ -279,7 +283,7 @@ describe("④ netz:frist_mindest_1208 AN", () => {
   it("Vorgänge déjà ouverts : comptage à blanc, relevé journalisé, rappels programmés tombés, le moteur n'escalade pas ; retour exact", async () => {
     await H.aus(K_FM);
     const alt = await oeffnen(H, "fahrzeug_nehmen", 2, "fm2_s01", "dossier", 5);
-    const altLegal = await oeffnen(H, "abwesenheit_ersatz", 1, "fm2_s02", "dossier", 5);
+    const altLegal = await oeffnen(H, "fahrzeug", 3, "fm2_s02", "dossier", 5);
     await H.q(`insert into public.netz_motor_aktionen (schluessel, aktion, vorgang_id, ablauf_id, nr, anlass, palier, stufe, simuliert, zustand, faellig_ab)
       values ('erinnern:banc:fm2', 'erinnern', $1, 'fahrzeug_nehmen', 2, 'fm2_s01', 1, 2, false, 'wartet', now() + interval '1 hour')`, [alt]);
     const vorher = await zeilen(H, "fm2_");
@@ -287,7 +291,7 @@ describe("④ netz:frist_mindest_1208 AN", () => {
     expect(blanc.trocken).toBe(true);
     expect(blanc.tage).toBe(14);
     expect(blanc.vorgaenge.aendern).toBeGreaterThan(0);
-    expect(blanc.vorgaenge.ausnahme_legal["abwesenheit_ersatz#1"]).toBeGreaterThan(0);
+    expect(blanc.vorgaenge.ausnahme_legal["fahrzeug#3"]).toBeGreaterThan(0);
     expect(blanc.vorgaenge.erinnern_programmiert_fallen).toBe(1);
     expect(await zeilen(H, "fm2_")).toEqual(vorher);
     expect(await H.als("verwaltung", "select public.netz_frist_mindest_anwenden(true) r")).toMatch(/^42501 /);

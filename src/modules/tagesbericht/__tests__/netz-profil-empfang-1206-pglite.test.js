@@ -24,7 +24,7 @@ import { P1_FUNKTIONEN, P1_ZEILEN, mitP1Zeilen } from "./_profil-empfang-zeilen.
 import { p1Bloecke, P1_MIGRATION } from "../../../../scripts/profil-lot1-gen.mjs";
 const P2_MIGRATION = "20261207070500_netz_profil_teile.sql";   // M3-P2 (07.12) : lot 2, posé après (hier : —)
 const P3_MIGRATION = "20261207120700_netz_profil_verteilung.sql";   // M3-P3 (07.12) : lot 3 (fonctions netz_profil_verteilung_*), posé après — hors du monde du lot 1 (hier : —)
-const V3_MIGRATIONEN = ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql"];   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste (hier : —)
+const V3_MIGRATIONEN = ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql", "20261208021500_zwilling_mein_profil_schritte.sql"];   // M3-DF (08.12) : + 20261208021500 (exige les lots 1 et 2) — ajout de liste   // M3-V3 (08.12) : + 20261208000500 et 20261208000700 (garde Lohn + Profil-Verteilung v3, exigent les lots 2 et 3) — ajout de liste (hier : —)
 const SP_MIGRATION = "20261207210500_netz_schritt_profil.sql";   // M3-NS (07.12) : étape du moteur à profil, exige le lot 2 — hors du monde du lot 1 (hier : —)
 
 const J = (x) => JSON.stringify(x);
