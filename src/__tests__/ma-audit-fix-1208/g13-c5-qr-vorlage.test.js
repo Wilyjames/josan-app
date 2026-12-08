@@ -42,7 +42,7 @@ const VORLAGE = ausschnitt("{vorlage&&<button type=\"button\" className=\"linkbt
 describe("CONFORT 5 — la Vorlage illisible se dit", () => {
   it("clé EIN : getFile lève → le motif dans la feuille, pas de rejet", async () => {
     const d = { getFile: vi.fn(async () => { throw new Error("offline"); }), vorlage: { fileId: "v1", fname: "V.pdf" }, setFehler: vi.fn(), tt: (x) => x,
-      downloadDataUrl: vi.fn(), auditFix1208An: () => true, VORLAGE_LESEFEHLER: Fix.VORLAGE_LESEFEHLER };
+      downloadDataUrl: vi.fn(), auditFix1208An: () => true, maAuditFix1208An: () => true, VORLAGE_LESEFEHLER: Fix.VORLAGE_LESEFEHLER };
     await auswerten(VORLAGE, d)();   // ne rejette pas
     expect(d.setFehler).toHaveBeenCalledWith(Fix.VORLAGE_LESEFEHLER);
   });

@@ -27,7 +27,7 @@ function welt(p = {}) {
     KRANK_AU_OHNE_NETZ_GLOCKE: " · AU fehlt", KRANK_AU_OHNE_NETZ_TEXT: "AU ohne Netz",
     notificationsRepository: { sendeAlle: vi.fn(async () => {}) },
     wartetInSchlange: () => false, WARTET_TEXT: "wartet",
-    ...Fix, auditFix1208An: () => false,
+    ...Fix, auditFix1208An: () => false, maAuditFix1208An: () => false,   // M3 train-1208d : import MA renommé dans App.jsx (doublon avec planung)
     ...p,
   };
   return { d, submit: submitAusApp(d) };

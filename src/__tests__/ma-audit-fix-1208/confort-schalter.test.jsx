@@ -52,7 +52,7 @@ function submitWelt(p = {}) {
     vorschussHeuteSchonText: () => "", teamServer: {}, EINGANG_ART: {}, logEreignis: vi.fn(async () => {}), luAn: () => false, LU_SCHALTER: {},
     antragGlockenEmpfaenger: () => [], antragGlockeAuch: () => [], antragGlockenId: (a, b) => a + b, KRANK_AU_OHNE_NETZ_GLOCKE: "", KRANK_AU_OHNE_NETZ_TEXT: "",
     notificationsRepository: { sendeAlle: vi.fn(async () => {}) }, wartetInSchlange: () => false, WARTET_TEXT: "",
-    ...Fix, ...p,
+    ...Fix, maAuditFix1208An: Fix.auditFix1208An, ...p,   // M3 train-1208d : import MA renommé dans App.jsx
   };
   return { d, submit: submitAusApp(d) };
 }
