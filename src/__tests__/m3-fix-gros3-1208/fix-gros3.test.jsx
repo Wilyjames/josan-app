@@ -97,11 +97,12 @@ describe("n°7 / n°8 — Audit-Parcours", () => {
   };
   it("n°8 AUS : le champ libre d'hier ; EIN : le choix dans l'annuaire", () => {
     const aus = rendre(5);
-    expect(aus).toMatch(/<input class="amp-inp" value="" data-anker="parcours\.korrektur\.verantwortlich"/);
+    expect(aus).toContain('data-anker="parcours.korrektur.zuweisen"');
+    expect(aus).toMatch(/<input[^>]*data-anker="parcours\.korrektur\.verantwortlich"/);
     _readFromFuerBank(EIN);
     const ein = rendre(5);
     expect(ein).toContain('data-anker="parcours.korrektur.zuweisen"');
-    expect(ein).not.toMatch(/<input class="amp-inp" value="" data-anker="parcours\.korrektur\.verantwortlich"/);
+    expect(ein).not.toMatch(/<input[^>]*data-anker="parcours\.korrektur\.verantwortlich"/);
     expect(ein).toContain("— Person wählen —");
   });
   it("n°7 : le pas ⑥ lit le cadre enregistré (rahmen6) sous la clé", () => {
