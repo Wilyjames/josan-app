@@ -95,8 +95,17 @@ const DISPO_MESSEN = () => {
   const hit = jr && document.elementFromPoint(jr.left + jr.width / 2, jr.top + jr.height / 2);
   const kopf = [...document.querySelectorAll(".mainbar button")].filter((b) => R(b).width > 0).map((b) => Math.round(R(b).top));
   const raster = R(document.querySelector(".sx-raster"));
-  const ruf = R(document.querySelector(".nbell-ruf"));
-  const mob = [...document.querySelectorAll("nav.mobbar>button")].filter((b) => R(b).width > 0).map((b) => ({ t: b.textContent.trim(), r: R(b).right, l: R(b).left, zeilen: Math.round(R(b.querySelector("span") || b).height) }));
+  // B4 : la carte « Neue Benachrichtigung » est FORCÉE (elle n'apparaît qu'à l'arrivée d'une notification) — même
+  // élément, même place que celle de NotificationBell (.mainbar .nbell-wrap > .nbell-ruf).
+  if (!document.querySelector(".mainbar .nbell-ruf")) {
+    const wrap = document.querySelector(".mainbar .nbell-wrap");
+    if (wrap) { const k = document.createElement("div"); k.className = "nbell-ruf"; k.setAttribute("data-banc", "1"); k.innerHTML = "<div><b>NEUE BENACHRICHTIGUNG</b><div>Banc</div></div>"; wrap.appendChild(k); }
+  }
+  const ruf = R(document.querySelector(".mainbar .nbell-ruf"));
+  /** Nombre de lignes du libellé : les rectangles du texte, comptés par hauteur distincte. */
+  const zeilen = (b) => { const sp = b.querySelector("span") || b; const rg = document.createRange(); rg.selectNodeContents(sp);
+    return new Set([...rg.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size; };
+  const mob = [...document.querySelectorAll("nav.mobbar>button")].filter((b) => R(b).width > 0).map((b) => ({ t: b.textContent.trim(), r: R(b).right, l: R(b).left, zeilen: zeilen(b) }));
   return { innerHeight, j: jr && { top: jr.top, bottom: jr.bottom, left: jr.left }, jErreicht: !!(hit && j.contains(hit)), kopfOben: Math.min(...kopf),
     rasterRechts: raster ? Math.round(raster.right) : null, ruf: ruf ? { top: Math.round(ruf.top), bottom: Math.round(ruf.bottom) } : null, mob };
 };
@@ -120,7 +129,9 @@ describe("Bureau · Lage à 440 × 956 (Pro Max, portrait, app installée)", () 
     expect(a.j.bottom).toBeGreaterThan(a.innerHeight - HOCH.bottom);
     expect(a.kopfOben).toBeLessThan(HOCH.top);
     expect(a.rasterRechts).toBeLessThanOrEqual(370);
-    if (a.ruf) expect(a.ruf.top).toBeLessThan(0);
+    expect(a.ruf, "carte forcée").not.toBe(null);
+    expect(a.ruf.top).toBeLessThan(0);
+    expect(a.mob.some((b) => b.zeilen > 1), "un libellé de la barre du bas sur deux lignes " + JSON.stringify(a.mob)).toBe(true);
   });
 
   it("AN : J atteint au doigt, au-dessus de la barre d'accueil, sur aucune entrée de la barre", () => {
@@ -133,11 +144,13 @@ describe("Bureau · Lage à 440 × 956 (Pro Max, portrait, app installée)", () 
     const a = R[true];
     expect(a.kopfOben).toBeGreaterThanOrEqual(HOCH.top);
     expect(a.rasterRechts).toBeGreaterThanOrEqual(420);
-    if (a.ruf) { expect(a.ruf.top).toBeGreaterThanOrEqual(HOCH.top); expect(a.ruf.bottom).toBeLessThanOrEqual(a.innerHeight); }
+    expect(a.ruf, "carte forcée").not.toBe(null);
+    expect(a.ruf.top).toBeGreaterThanOrEqual(HOCH.top); expect(a.ruf.bottom).toBeLessThanOrEqual(a.innerHeight);
   });
   it("AN : la barre du bas garde deux entrées + Mehr (comme à 430 px), libellés sur une ligne", () => {
     const a = R[true];
     expect(a.mob.map((b) => b.t).length, JSON.stringify(a.mob)).toBe(3);
+    for (const b of a.mob) expect(b.zeilen, `${b.t} sur une ligne`).toBe(1);
   });
   it("AUS et AN : aucun défilement horizontal, aucun champ < 16 px, aucune erreur", () => {
     for (const an of [false, true]) { const a = R[an]; expect(a.sw).toBeLessThanOrEqual(a.cw); expect(a.klein).toEqual([]); expect(a.fehler).toEqual([]); }

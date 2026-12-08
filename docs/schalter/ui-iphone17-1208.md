@@ -4,6 +4,12 @@ Clé client seule (pas dans ETAT-CIBLE). Lue par `src/lib/iphone17.js` (`iphone1
 `src/lib/iphone17Start.js` (importé par `src/main.jsx`, même motif que `styles/responsiveGesamtStart.js`). Livrée **AUS**.
 Indépendante de `ui:responsive_gesamt` (qui reste AUS). Demande : propriétaire, 08.12 (« optimiser l'app pour l'iPhone 17 Pro Max ») → M3-UI.
 
+**Portée réelle de la clé AN** (pas seulement l'iPhone 17) :
+- **431–440 px** (iPhone 16/17 Pro Max, tout écran de cette largeur) : le rendu « téléphone » des règles ≤ 430 px, la barre du bas à 2 entrées + Mehr + J ;
+- **tous les téléphones ≤ 620 px** (donc aussi le 17 Pro, 402 px) : `.mainbar` + `safe-area-inset-top` (0 sans encoche ou dans Safari en onglet : rien ne bouge), carte « Neue Benachrichtigung » sous la barre ;
+- **paysage d'un appareil à encoche / île** (env(safe-area-inset-left/right) > 0) : contenu et boutons flottants entre les zones sûres ; ailleurs ces valeurs valent 0 ;
+- **thème sombre, tous les écrans, toutes largeurs** : la carte d'attente `.skel-karte` (« Wird geladen … ») prend `--flaeche` / `--tx-muted`.
+
 | Mesuré à 440 × 956 (DPR 3, zones sûres 62/34) | AUS (base) | AN |
 |---|---|---|
 | Bureau · bouton J « Josan öffnen » | sous la barre du bas, le doigt ne l'atteint pas ; bas à 940 px (barre d'accueil) | dans la barre, à droite, atteint (comme ≤ 430 px) |
@@ -15,7 +21,7 @@ Indépendante de `ui:responsive_gesamt` (qui reste AUS). Demande : propriétaire
 | Thème sombre · carte « Wird geladen … » (Koordination, Josan-Assistent…) | carte blanche (C.card en dur), texte 2,9:1 | --flaeche / --tx-muted : 6,3:1 ; clair inchangé (5,8:1) |
 | Paysage 956 × 440 (île à gauche ou à droite) | boutons à 26 px / 938 px du bord, sous l'île et les coins | contenu entre les zones sûres |
 
-**Comment.** ① Chaque `@media (max-width:430px)` des feuilles de la maison (87 règles) dit `max-width: 440px`, et chaque
+**Comment.** ① Chaque `@media (max-width:430px)` des feuilles de la maison (82 règles, plus 7 `min-width:431px`) dit `max-width: 440px`, et chaque
 `min-width:431px` dit `min-width: 441px` — sur la règle même (CSSOM), à sa place dans la cascade, y compris les feuilles posées
 plus tard (observateur de `<head>`). ②–③, ⑥ une feuille `#ui-iphone17-stil`, chaque règle sous `html[data-ui-iphone17]`.
 **AUS** : rien n'est posé — ni attribut, ni feuille, ni borne déplacée (banc : md5 du texte de toutes les feuilles = page sans poseur).
@@ -26,8 +32,8 @@ Mesuré, non corrigé : l'anniversaire du MA (`.bday-banner`) double la zone sû
 `.mx-top` est collant et a besoin de sa zone sûre une fois la bannière défilée ; pas de correctif CSS sans état « collé ».
 
 **Allumer** (avec l'accord de la propriétaire).
-`update public.app_config set value = value || '{"ui:iphone17_1208":"an"}'::jsonb where key = 'read_from';`
+`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"ui:iphone17_1208":"an"}'::jsonb where key = 'read_from';`
 **Contrôle.** iPhone 17 Pro Max, app installée : bureau, Lage — le J dans la barre du bas, la cloche sous l’île ; paysage — rien sous l’île.
-**Zurück.** `update public.app_config set value = value - 'ui:iphone17_1208' where key = 'read_from';` (effet au rechargement).
+**Zurück.** `update public.app_config set value = coalesce(value, '{}'::jsonb) - 'ui:iphone17_1208' where key = 'read_from';` (effet au rechargement).
 
 **Banc.** `src/__tests__/m3-iphone17-1208/iphone17-browser.test.js` (Chromium, app de démo ; constat AUS rouge, AN vert ; AUS = base md5 ; 17 Pro).

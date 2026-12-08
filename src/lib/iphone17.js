@@ -3,7 +3,8 @@
 //  Fiche : docs/schalter/ui-iphone17-1208.md. Banc : src/__tests__/m3-iphone17-1208/.
 //
 //  Mesuré (Chromium, 440×956 DPR 3, insets de l'iPhone simulés, app de démo ?demo=ma / ?dev=dispo) :
-//   ① 440 px > 430 px : les 82 règles « téléphone » de la maison (@media (max-width:430px)) ne s'appliquent PAS
+//   ① 440 px > 430 px : les 82 règles « téléphone » des feuilles de la maison (@media (max-width:430px) ; plus 7
+//      `min-width:431px`) ne s'appliquent PAS
 //      à l'iPhone 16/17 Pro Max (440 px CSS). Le bouton J (« Josan öffnen ») flotte alors SOUS la barre du bas
 //      (aucun doigt ne l'atteint) et dans la zone de la barre d'accueil ; la Lage réserve 64 px vides à droite.
 //      Sous la clé : la borne de ces règles passe de 430 à 440 px (et `min-width:431px` à 441 px), sur la règle même,
@@ -36,10 +37,16 @@ export function iphone17An() {
 const H = `html[${IPHONE17_ATTR}]`;
 
 export const IPHONE17_CSS = `
-/* ② la barre du haut du bureau sous la Dynamic Island (app installée) — 8 px = son rembourrage d'aujourd'hui jusqu'à 1023 px */
-@media (max-width:1023px){
+/* ② la barre du haut du bureau (.mainbar) sous la Dynamic Island (app installée), au téléphone (≤ 620 px).
+   Son rembourrage d'aujourd'hui, mesuré : 8 px jusqu'à 560 px, 10 px de 561 à 620 px ; on y ajoute la zone sûre (0 sans
+   encoche : rien ne bouge). Au-delà de 620 px, la règle de refonte/kopf.js (.shell .main>.mainbar) l'emporte : non touché. */
+@media (max-width:560px){
 ${H} .mainbar{padding-top:calc(8px + env(safe-area-inset-top,0px))}
 ${H} .demoact .mainbar{padding-top:8px}
+}
+@media (min-width:561px) and (max-width:620px){
+${H} .mainbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+${H} .demoact .mainbar{padding-top:10px}
 }
 /* ①bis 431–440 px : la barre du bas garde, comme à 430 px, deux entrées + « Mehr » + le bouton J (le choix des entrées est
    fait en JS à « max-width:430px », App.jsx : à 440 px il en vient trois, libellés coupés au milieu du mot) — la 3e se
@@ -119,16 +126,32 @@ function stilEinsetzen(doc) {
   return true;
 }
 
-/** Les feuilles posées plus tard (écrans chargés à la demande, feuilles dont le texte change) : traitées à leur arrivée. */
+/** Une mutation touche-t-elle une feuille ? (<style>/<link> ajouté, ou texte d'un <style> changé) */
+function betrifftBlatt(m) {
+  const blatt = (k) => !!k && (k.tagName === "STYLE" || k.tagName === "LINK");
+  if (m.type === "characterData") return !!m.target && blatt(m.target.parentNode);
+  if (blatt(m.target)) return true;
+  for (const k of m.addedNodes || []) if (blatt(k) || (k && k.querySelector && k.querySelector("style,link[rel~=stylesheet]"))) return true;
+  return false;
+}
+
+/** Les feuilles posées plus tard — dans <head> (écrans chargés à la demande) ou dans <body> (les <style> que React rend
+ *  avec un écran), et les feuilles dont le texte change : traitées à leur arrivée. Toute la page est observée, mais une
+ *  mutation qui ne touche aucune feuille ne coûte qu'un test. */
 function beobachten(doc, win) {
-  if (doc.__iphone17Beo || !win || typeof win.MutationObserver !== "function" || !doc.head) return;
+  if (doc.__iphone17Beo || !win || typeof win.MutationObserver !== "function" || !doc.documentElement) return;
   let geplant = false;
   const lauf = () => { geplant = false; try { alleBlaetterVerschieben(doc); } catch { /* jamais jeter */ } };
   const beo = new win.MutationObserver((muts) => {
-    for (const m of muts) for (const k of m.addedNodes || []) if (k && k.tagName === "LINK" && k.addEventListener) k.addEventListener("load", lauf);
-    if (!geplant) { geplant = true; (win.queueMicrotask || ((f) => win.setTimeout(f, 0)))(lauf); }
+    let treffer = false;
+    for (const m of muts) {
+      if (!betrifftBlatt(m)) continue;
+      treffer = true;
+      for (const k of m.addedNodes || []) if (k && k.tagName === "LINK" && k.addEventListener) k.addEventListener("load", lauf);
+    }
+    if (treffer && !geplant) { geplant = true; (win.queueMicrotask || ((f) => win.setTimeout(f, 0)))(lauf); }
   });
-  beo.observe(doc.head, { childList: true, subtree: true, characterData: true });
+  beo.observe(doc.documentElement, { childList: true, subtree: true, characterData: true });
   doc.__iphone17Beo = beo;
 }
 
