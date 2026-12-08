@@ -12,7 +12,8 @@
 //  Ledermuseum L, Marktplatz M), jamais imposée : rien n'est écrit sans « Buchstabe speichern ». L'écran appelant
 //  (ProjekteBereich) n'est pas touché : la liste des projets vient du cache PROJEKTE_QK.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 AUDIT C20/C21
 import { tt } from "../../../i18n.js";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M9, 04.12)
 import { LN_MODUS_INFRAGO_BUERO, unterschriftVorFreigabe } from "../../ln/projektBuero.js";
@@ -33,19 +34,33 @@ export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
   const vorschlag = buchstabeVorschlag(projekt);
   const [entwurf, setEntwurf] = useState(gespeichert || vorschlag);
   const [fehler, setFehler] = useState("");
-  const speichern = () => {
+  // M3 AUDIT C20 (clé ln:audit_fix_1208) : AN, la lettre ENREGISTRÉE (rechargée, posée ailleurs, refusée par le serveur)
+  // revient dans le champ tant que personne n'y tape — le brouillon initial ne suivait jamais la donnée.
+  const getippt = useRef(false);
+  useEffect(() => { if (lnAuditFixAn() && !getippt.current) setEntwurf(gespeichert || vorschlag); }, [gespeichert, vorschlag]);
+  const speichern = async () => {
     const b = entwurf.trim().toUpperCase();
     const g = buchstabeGueltig(b, projekteListe(projekte), projekt.id);
     if (!g.ok) { setFehler(g.grund === "doppelt" ? tt("Dieser Buchstabe gehört schon einem anderen Büro-Projekt.") : tt("Ein Großbuchstabe A–Z.")); return; }
     setFehler("");
-    setzen({ [LN_BUCHSTABE_FELD]: b || null });
+    if (!lnAuditFixAn()) { setzen({ [LN_BUCHSTABE_FELD]: b || null }); return; }
+    // M3 AUDIT C21 (clé ln:audit_fix_1208) : AN, l'écriture est ATTENDUE et son refus (doublon jugé au serveur, 23505 ;
+    // droit ; réseau) se dit sous le champ, au lieu d'un silence.
+    try {
+      const r = await setzen({ [LN_BUCHSTABE_FELD]: b || null });
+      if (r && r.refus) { setFehler(tt(String(r.refus.text || r.refus.code || "Nicht gespeichert."))); return; }
+      getippt.current = false;
+    } catch (e) {
+      const t = String((e && e.message) || e);
+      setFehler(/23505|unique|doppel/i.test(t) ? tt("Dieser Buchstabe gehört schon einem anderen Büro-Projekt.") : `${tt("Nicht gespeichert")}: ${t}`);
+    }
   };
   return (
     <div className="no-print pj-ln-buchst">{/* M12 hotfix 04.12 : libellé .lbl au-dessus, champ 44 px, bouton sur la ligne de base */}
       <label className="pj-ln-feld" htmlFor={"pj-ln-buchstabe-" + projekt.id}><span className="lbl">{tt("LN-Buchstabe (Nummer z. B. F-2026-0001)")}</span></label>
       <div className="pj-ln-zeile"><input id={"pj-ln-buchstabe-" + projekt.id} className="inp" value={entwurf} maxLength={1} disabled={!darf} aria-label={tt("LN-Buchstabe")}
           style={{ width: "3.5em", textAlign: "center" }}
-          onChange={(e) => { setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} />
+          onChange={(e) => { getippt.current = true; setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} />
       {darf && <><button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} title={(entwurf || "") === gespeichert ? tt("Keine Änderung zu speichern") : undefined} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}</div>
       {!gespeichert && vorschlag && <p className="pa2-hinweis">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
       {fehler && <p className="pa2-hinweis" role="alert">{fehler}</p>}

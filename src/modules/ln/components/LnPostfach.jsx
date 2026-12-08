@@ -77,7 +77,7 @@ import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // convertit en PDF d abord. L autorite est celle des quatre chemins.
 import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js"; import { DIGITAL_HINWEIS } from "../logic.js"; import { lnDigitalHinweisAn } from "../../../lib/dokument/lnL1Schalter.js"; import { lnFotosAlsPdf, lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js";   // P75 · QCM D6, D9
 import { schreibFehlerText } from "../../../lib/storage.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
+import { archivRecht, archivGeste } from "../auditFix1208.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -163,7 +163,7 @@ export default function LnPostfach({
   // 01.10.2026 · L3b (§10, §11) — LES DROITS, GESTE PAR GESTE, LUS DANS LA
   // MATRICE QUE LES PORTES LISENT. Chaque bouton prend le sien ; le motif du
   // refus vient de la même lecture, et il est le même partout (S38).
-  const rechte = useMemo(() => postfachRechte(drole, schreibRechte), [drole, schreibRechte]);
+  const rechte = useMemo(() => { const r = postfachRechte(drole, schreibRechte); return r && r.archivieren ? { ...r, archivieren: archivRecht(r.archivieren, drole, schreibRechte, { darf: darfSchreiben }) } : r; }, [drole, schreibRechte]);   // M3 AUDIT C6 (clé ln:audit_fix_1208) : AN, « Archivieren » suit aussi le droit étroit dokument_archivieren ; AUS = hier
   const darfOrdnen = rechte.zuordnen.darf;
   const rechtGrund = (g) => tt(rechte[g].grund || "");
   // QUI AGIT A UN NOM. Le libellé d'un profil n'est pas une personne : la
@@ -426,7 +426,7 @@ export default function LnPostfach({
     return k && clean(k.kunde) ? clean(k.kunde) : null;
   };
 
-  const papierAnlegen = async (datei) => { if (lnProjektBueroAn()) { const q = await lnQrRueckgabeVersuchen({ datei, dokumente: dokQ.data || [], ablage: dokumentAblage, von: wer }); setQrHinweis(q.art === "version_abweichend" ? q.text : ""); if (q.art === "treffer") { if (melde(q.r, LN_QR_TEXT.angehaengt)) { setQrBestaetigen(q.dokument.id); setNeuOffen(false); } return; } }   /* OF-1 : un QR « JOSAN-LN » lu rattache le retour à SON LN (porte existante) ; sinon, ou version abweichende, la Zuordnung manuelle d'aujourd'hui */
+  const papierAnlegen = async (datei) => { if (laeuft) return; if (lnProjektBueroAn()) { let q = null; setLaeuft(true); try { q = await lnQrRueckgabeVersuchen({ datei, dokumente: dokQ.data || [], ablage: dokumentAblage, von: wer }); } catch (e) { setFehler(schreibFehlerText(e)); return; } finally { setLaeuft(false); } setQrHinweis(q.art === "version_abweichend" ? q.text : ""); if (q.art === "treffer") { if (melde(q.r, LN_QR_TEXT.angehaengt)) { setQrBestaetigen(q.dokument.id); setNeuOffen(false); } return; } }   /* M3 AUDIT C9 : le retour QR passe sous la MÊME garde que mitPorte (un seul geste à la fois, l'erreur dite à l'écran, jamais une promesse rejetée muette) */   /* OF-1 : un QR « JOSAN-LN » lu rattache le retour à SON LN (porte existante) ; sinon, ou version abweichende, la Zuordnung manuelle d'aujourd'hui */
     const ok = await mitPorte(() => dokumentAblage.papierLnAnlegen({
       datei, herkunft: clean(neuHerkunft), empfangAm: new Date().toISOString(),
       // AUCUN MODÈLE DEVINÉ, AUCUNE PÉRIODE DEVINÉE : le scan entre « nicht
@@ -496,9 +496,9 @@ export default function LnPostfach({
     }), "Priorität gesetzt");
     if (ok) { setPrioFuer(""); setPrioGrund(""); }
   };
-  const archivieren = (d) => d.dokumentId && mitPorte(() => dokumentAblage.zustand(d.dokumentId, Z_ARCHIVIERT, {
-    von: wer, grund: tt("Nach Abschluss und Bearbeitung archiviert"),
-  }), "Leistungsnachweis archiviert"); const ANNAHME_ZURUECK_TEXT = "Die Annahme mit einem Grund zurücknehmen — der Leistungsnachweis ist dann wieder zu prüfen.";   /* AUD-D08-403 (04.11.2026) : les deux gestes à motif obligatoire */ const mitGrund = async (titel, text) => { const a = await frage({ titel: tt(titel), text: tt(text), okLabel: tt(titel), eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } }); return a && a.ok && clean(a.text) ? clean(a.text) : ""; }; const annahmeZuruecknehmen = async (d) => { const g = await mitGrund("Annahme zurücknehmen", ANNAHME_ZURUECK_TEXT); if (g) mitPorte(() => dokumentAblage.akzeptanzZuruecknehmen(d.dokumentId, { von: wer, grund: g }), "Annahme zurückgenommen"); }; const archivierenMitGrund = async (d) => { const g = await mitGrund("Archivieren", ARCHIV_OHNE_ZUORDNUNG_TEXT); if (g && d.dokumentId) mitPorte(() => dokumentAblage.archivieren(d.dokumentId, { von: wer, grund: g }), "Leistungsnachweis archiviert"); };
+  const archivieren = (d) => d.dokumentId && mitPorte(() => archivGeste(dokumentAblage, d.dokumentId, {
+    von: wer, grund: tt("Nach Abschluss und Bearbeitung archiviert"), zustandArchiviert: Z_ARCHIVIERT,
+  }), "Leistungsnachweis archiviert");   // M3 AUDIT C5 (clé ln:audit_fix_1208) : AN, la porte étroite `archivieren` ; AUS, `zustand` comme hier const ANNAHME_ZURUECK_TEXT = "Die Annahme mit einem Grund zurücknehmen — der Leistungsnachweis ist dann wieder zu prüfen.";   /* AUD-D08-403 (04.11.2026) : les deux gestes à motif obligatoire */ const mitGrund = async (titel, text) => { const a = await frage({ titel: tt(titel), text: tt(text), okLabel: tt(titel), eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } }); return a && a.ok && clean(a.text) ? clean(a.text) : ""; }; const annahmeZuruecknehmen = async (d) => { const g = await mitGrund("Annahme zurücknehmen", ANNAHME_ZURUECK_TEXT); if (g) mitPorte(() => dokumentAblage.akzeptanzZuruecknehmen(d.dokumentId, { von: wer, grund: g }), "Annahme zurückgenommen"); }; const archivierenMitGrund = async (d) => { const g = await mitGrund("Archivieren", ARCHIV_OHNE_ZUORDNUNG_TEXT); if (g && d.dokumentId) mitPorte(() => dokumentAblage.archivieren(d.dokumentId, { von: wer, grund: g }), "Leistungsnachweis archiviert"); };
 
   /** La demande préparée (§9), composée dans la langue du lecteur à partir de
    *  la référence et des manques précis. Elle reste éditable ; rien ne part
@@ -701,6 +701,7 @@ export default function LnPostfach({
           {/* §10 — L'ARCHIVAGE EST UNE PROPOSITION. Le bouton ne s'ouvre qu'une
               fois le dossier accepté, sa semaine close et sa file vide ; sinon
               il reste là, grisé, et dit ce qui l'empêche. Rien ne s'efface. */}{/* 04.11.2026 · AUD-D08-403 — aucune impasse : l'acceptation se reprend avec un motif ; une pièce sans Leistungszeitraum (aucune semaine) s'archive avec un motif */}{d.dokumentId && d.kontrolle.stand === KONTROLLE_ANGENOMMEN && <button type="button" className="btn-ghost" data-anker="ln-postfach.annahme-zurueck" disabled={!rechte.korrektur.darf || laeuft} title={rechte.korrektur.darf ? tt(ANNAHME_ZURUECK_TEXT) : rechtGrund("korrektur")} onClick={() => annahmeZuruecknehmen(d)}>↺ {tt("Annahme zurücknehmen")}</button>}
+          {d.dokumentId && (() => { const dk = (dokQ.data || []).find((x) => x && x.id === d.dokumentId); return nummerZiehenMoeglich(dk) ? <button type="button" className="btn-ghost" data-anker="ln-postfach.nummer-ziehen" disabled={!rechte.korrektur.darf || laeuft} title={rechte.korrektur.darf ? tt(NUMMER_ZIEHEN_TEXT.titel) : rechtGrund("korrektur")} onClick={() => mitPorte(() => lnNummerZiehen({ dokumentId: d.dokumentId, ablage: dokumentAblage, bueroProjekte, von: wer }), NUMMER_ZIEHEN_TEXT.gezogen)}>№ {tt(NUMMER_ZIEHEN_TEXT.knopf)}</button> : null; })()}{/* M3 AUDIT C1 (08.12) : un LN Büro né sans numéro le tire ici (porte nachfuehren, droit « dateien ») — sans lui, ln:mail_nummer_pflicht_1204 bloque l'envoi de toute la période */}
           <button type="button" className="btn-ghost" data-anker="ln-postfach.archivieren"
             disabled={!rechte.archivieren.darf || laeuft || (archiv.vorgeschlagen !== true && archiv.ohneZuordnung !== true)}
             title={!rechte.archivieren.darf ? rechtGrund("archivieren") : archiv.ohneZuordnung === true ? tt(ARCHIV_OHNE_ZUORDNUNG_TEXT)

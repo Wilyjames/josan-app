@@ -309,6 +309,9 @@ const _lnRepositoryRoh = {
     // R3.3 — die Sperre VOR der Server-RPC, nicht erst im Magasin.
     const schon = ((await kv.list()) || {})[args && args.key];
     if (schon && LN_AKZEPTIERT_ST.includes(schon.st)) throw new Error(LN_SCHON_AKZEPTIERT);
+    // M3 AUDIT C15 (08.12) : le verdict du format AVANT la RPC — un non-PDF passait au serveur (ln_einreichen écrivait un
+    // Nachweis) puis seulement le KV le refusait (`kv.einreichen`, même contrôle) : les deux côtés divergeaient.
+    await nurPdfAblagePruefen((Array.isArray(args.dateien) && args.dateien.length ? args.dateien.filter((d) => d && d.fileId) : [{ fileId: args.fileId, fname: args.fname || "" }]).filter((d) => d && d.fileId), (id) => sGet("file:" + id, null));
     if (dualSchreiben())
       await (async () => {
         const lnId = args.lnId || await lnIdFinden(args.key);

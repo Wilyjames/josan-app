@@ -15,7 +15,7 @@
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { lnAuditFixAn } from "../../ln/auditFix1208.js";   // M3 AUDIT C22
 import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen, fotoAnMangel } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -29,15 +29,15 @@ const LEERE_KRAFT = () => Object.fromEntries(KRAEFTE_SPALTEN.map((s) => [s.feld,
 const naechsteId = (maengel) => `M${maengel.reduce((m, x) => Math.max(m, Number(String(x.id || "").replace(/\D/g, "")) || 0), 0) + 1}`;
 
 function FotoVorschau({ id }) {
-  const [url, setUrl] = useState(null);
+  const [url, setUrl] = useState(null); const [kaputt, setKaputt] = useState(false);   // M3 AUDIT C22 (clé ln:audit_fix_1208) : AN, une photo illisible (introuvable, réseau) le DIT au lieu d'un libellé muet
   useEffect(() => {
     let lebt = true;
-    dateiFuerAnsicht(id).then((f) => { if (lebt) setUrl(f && f.data ? f.data : null); }).catch(() => {});
+    dateiFuerAnsicht(id).then((f) => { if (lebt) { setUrl(f && f.data ? f.data : null); setKaputt(!(f && f.data)); } }).catch(() => { if (lebt) setKaputt(true); });
     return () => { lebt = false; };
   }, [id]);
   return url
     ? <img src={url} alt={tt("Foto zum Mangel")} width={72} height={72} />
-    : <span className="kvb-e-grund">{tt("Foto")} {id}</span>;
+    : <span className="kvb-e-grund">{tt("Foto")} {id}{kaputt && lnAuditFixAn() ? ` — ${tt("nicht ladbar")}` : ""}</span>;
 }
 
 export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast }) {

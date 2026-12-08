@@ -39,7 +39,7 @@ import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } f
 import { ausstehendeSchreibungen, gelesenVersion, kontoAktuell } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 (NOTFALL Prod) : la lecture par les portes serveur compte comme fraîche — sinon chaque geste en ligne partait en file
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { useVolleVersionsKette } from "../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
-import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
+import { gabaritFuerDokument } from "../lib/dokument/gabarite.js"; import { lnAuditFixAn } from "../modules/ln/auditFix1208.js"; import { lnwVarianteFuerDokument } from "../modules/ln/projektBuero.js";   // M3 AUDIT C13
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
 import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib/dokument/teilen.js";
@@ -133,7 +133,7 @@ export default function MaDokument({
   const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.
-  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]); const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
+  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument, lnAuditFixAn() ? { variante: lnwVarianteFuerDokument(dokument, null) } : undefined) : null), [dokument]);   // M3 AUDIT C13 (clé ln:audit_fix_1208) : AN, un LN Büro (lnProjekt, C14) se montre et se signe sur SON gabarit Büro, comme au bureau ; AUS = hier const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
   // Les Schichten du document : c'est sur elles que se juge la zone d'une SA
   // ou d'une Sakra (Wortlaut 245 : le nom EFFECTIF de la ligne). `null` quand
   // le plan n'a pas été lu — et une zone de fonction se refuse alors, elle ne
