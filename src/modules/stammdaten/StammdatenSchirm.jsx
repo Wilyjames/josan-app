@@ -1212,7 +1212,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           <td data-anker="verwaltung-stamm-mitarbeiter-entfernen"><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf||!personalaktenDarf} title={!maDarf||!personalaktenDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
-              <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole}/>
+              <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole} maId={m.id||""}/>
             </td></tr>):null]}</StammMaZeile>))}</tbody></table></div>
       {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
