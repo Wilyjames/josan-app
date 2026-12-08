@@ -52,11 +52,11 @@ describe("la clé", () => {
     expect((NEU.match(/app:fix_tranche1_1208"\)/g) || []).length).toBe(1);
     expect(ALT).not.toContain("tranche1Fix");
   });
-  it("toutes les lectures de la clé sont dans la tranche (lignes 1 à 5650 d'hier, + 3 lignes insérées)", () => {
+  it("toutes les lectures de la clé sont dans la tranche (lignes 1 à 5650 ; aucune ligne insérée)", () => {
     const zeilen = NEU.split("\n");
     const treffer = zeilen.map((z, i) => (z.includes("tranche1Fix") ? i + 1 : 0)).filter(Boolean);
     expect(treffer.length).toBeGreaterThan(10);
-    expect(Math.max(...treffer)).toBeLessThanOrEqual(5653);
+    expect(Math.max(...treffer)).toBeLessThanOrEqual(5650);
   });
 });
 
@@ -202,10 +202,38 @@ describe("l.1349 · la maId du journal ne se devine plus par un nom à deux fich
 });
 
 // ------------------------------------------------------------
+//  n°20 et n°23 — joués sous AN.
+// ------------------------------------------------------------
+function unreadSzene(quelle, drole) {
+  const [SRC, fix] = QUELLEN[quelle];
+  const anfang = quelle === "alt" ? "const unread=" : "const unreadThemen=";
+  const koerper = zwischen(SRC, anfang, ".length;") + ".length;";
+  const deps = { tranche1Fix: fix, themenVon: (d) => (d === "lohn" ? ["lohn"] : []), drole, topics: ["allgemein", "problem", "lohn"],
+    msgs: [{ from: "ma", rd: false, topic: "lohn" }, { from: "ma", rd: false, topic: "allgemein" }],
+    postUngelesen: 0, msgTopic: (m) => m.topic || "allgemein", vorStichtag: () => false };
+  return new Function(...Object.keys(deps), `"use strict"; ${koerper} return unread;`)(...Object.values(deps));
+}
+function bereitSzene(quelle) {
+  const [SRC, fix] = QUELLEN[quelle];
+  const ausdruck = zwischen(SRC, "bereit={!!session&&", "}/>}").slice("bereit={".length);
+  const deps = { tranche1Fix: fix, gleicherName, session: { role: "ma", name: "Max Muster", maId: "m-2" },
+    data: { stammdaten: { mitarbeiter: [{ id: "m-1", name: "Max Muster", setupOk: false }, { id: "m-2", name: "Max Muster", setupOk: true }] } } };
+  return new Function(...Object.keys(deps), `"use strict"; return (${ausdruck});`)(...Object.values(deps));
+}
+describe("n°20 · profil inconnu : le compteur Nachrichten ne compte plus les messages Lohn (AN)", () => {
+  it("AUS = hier : tous les thèmes comptent (2)", () => { expect(unreadSzene("aus", "inconnu")).toBe(2); expect(unreadSzene("alt", "inconnu")).toBe(2); });
+  it("AN : les thèmes du profil seulement (0 pour un profil inconnu)", () => { expect(unreadSzene("an", "inconnu")).toBe(0); });
+});
+describe("n°23 · TutorialHost « bereit » : la fiche de la session, pas l'homonyme (AN)", () => {
+  it("AUS = hier : l'homonyme sans setupOk bloque (false)", () => { expect(bereitSzene("aus")).toBe(false); expect(bereitSzene("alt")).toBe(false); });
+  it("AN : la fiche m-2 (setupOk) → prêt", () => { expect(bereitSzene("an")).toBe(true); });
+});
+
+// ------------------------------------------------------------
 //  n°5 — « Abmelden » de la barre du haut.
 // ------------------------------------------------------------
 describe("n°5 · la barre du haut pose la question du tiroir", () => {
-  const quelle = zwischen(NEU, "async function abmeldenGefragt(onHome){", "\nfunction WarteschlangeFuss(");
+  const quelle = zwischen(NEU, "async function abmeldenGefragt(onHome){", "function WarteschlangeFuss(");
   const bauen = (n, antwort) => {
     const log = [];
     const fn = new Function("ausstehendeSchreibungen", "frage", "tt", `"use strict"; ${quelle}; return abmeldenGefragt;`)(
@@ -224,7 +252,8 @@ describe("n°5 · la barre du haut pose la question du tiroir", () => {
     const b = bauen(1, true); let weg = 0; await b.fn(() => weg++);
     expect(weg).toBe(1);
   });
-  it("AUS : le bouton appelle onHome directement, comme hier", () => {
+  it("App.jsx garde ses 22520 lignes ; AUS : le bouton appelle onHome directement, comme hier", () => {
+    expect(NEU.split("\n").length).toBe(ALT.split("\n").length);
     expect(NEU).toContain('onClick={tranche1Fix()?()=>abmeldenGefragt(onHome):onHome}>{I.logout}');
     expect(ALT).toContain('onClick={onHome}>{I.logout}');
   });
@@ -235,7 +264,7 @@ describe("n°5 · la barre du haut pose la question du tiroir", () => {
 // ------------------------------------------------------------
 describe("lectures de la source (AUS = expression d'hier)", () => {
   it("n°6 · import Dispo : AN = seules les semaines importées, sans Stammdaten", () => {
-    expect(NEU).toContain('await persistAll(nd,(typeof tranche1Fix==="function"&&tranche1Fix())?{tags:[...ersetzt,...neu],stammdaten:false}:undefined);');
+    expect(NEU).toContain('setData(nd);if((typeof tranche1Fix==="function"&&tranche1Fix()))await persistAll({...nd},{tags:[...ersetzt,...neu],stammdaten:false});else await persistAll(nd);');
     const d = { weeks: [{ tag: "A" }, { tag: "B" }, { tag: "C" }] };
     expect(persistTeile(d, { tags: ["B"], stammdaten: false })).toEqual({ wochen: [{ tag: "B" }], stammdaten: false });
     expect(persistTeile(d, undefined)).toEqual(persistTeile(d));
@@ -271,7 +300,7 @@ describe("md5 AUS / hier", () => {
       abw: abwSzene(q), akteur: [akteurMaId(q, { mitarbeiter: ZWEI }), akteurMaId(q, { mitarbeiter: [ZWEI[1]] })],
     });
     const alt = md5(await jouer("alt")), aus = md5(await jouer("aus")), an = md5(await jouer("an"));
-    console.log(`[m3-fix-tranche1-1208] md5 hier=${alt} AUS=${aus} AN=${an}`);
+    process.stdout.write(`[m3-fix-tranche1-1208] md5 hier=${alt} AUS=${aus} AN=${an}\n`);
     expect(aus).toBe(alt);
     expect(an).not.toBe(alt);
   });

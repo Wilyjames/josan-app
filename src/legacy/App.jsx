@@ -2917,7 +2917,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // « Le classeur ne touche jamais au personnel »). Les Stammdaten sortent
       // donc de l'import telles qu'elles y sont entrées.
       const nd={weeks:neueListe,stammdaten:data.stammdaten};
-      setData(nd);await persistAll(nd,(typeof tranche1Fix==="function"&&tranche1Fix())?{tags:[...ersetzt,...neu],stammdaten:false}:undefined);   /* app:fix_tranche1_1208 (n°6) : AN = l index + les semaines importées ; le personnel n est jamais touché par ce classeur */
+      setData(nd);if((typeof tranche1Fix==="function"&&tranche1Fix()))await persistAll({...nd},{tags:[...ersetzt,...neu],stammdaten:false});else await persistAll(nd);   /* app:fix_tranche1_1208 (n°6) : AN = l index + les semaines importées ; le personnel n est jamais touché par ce classeur */
       const st=(v.ergebnis&&v.ergebnis.statistik)||{};
       logEreignis({domaene:"stammdaten",aktion:"excel_importiert",ref:v.datei,
         vorher:String(alteWochen.length),nachher:String(nd.weeks.length),
@@ -3826,10 +3826,7 @@ export const EIGENE_VERLAUF_DOMAENEN={
   verwaltung:["verwaltung","antraege","dateien","stammdaten"],   // AV-18 : le journal montre aussi les gestes Stammdaten (lecture déjà permise au serveur) ; le retrait d'un MA s'y tait, il recopie le Stundenlohn — verlauf/sicht.js ⑤
 };
 
-async function abmeldenGefragt(onHome){let offen=0;try{offen=ausstehendeSchreibungen().length;}catch(e){console.warn("[warteschlange] Abmelden",e);}   /* app:fix_tranche1_1208 (n°5) : la barre du haut pose la question du tiroir (WarteschlangeFuss.abmelden) */
-  if(offen>0&&!await frage({titel:tt("Abmelden, obwohl noch etwas wartet?"),gefahr:true,text:`${offen} ${offen===1?tt("Änderung wartet"):tt("Änderungen warten")} — ${tt("sie bleiben auf diesem Gerät und gehören deinem Konto. Sie werden erst gesendet, wenn du dich wieder anmeldest.")}`,okLabel:tt("Trotzdem abmelden")}))return;
-  onHome&&onHome();}
-function WarteschlangeFuss({onHome,toast}){
+async function abmeldenGefragt(onHome){let offen=0;try{offen=ausstehendeSchreibungen().length;}catch(e){console.warn("[warteschlange] Abmelden",e);}   /* app:fix_tranche1_1208 (n°5) : la barre du haut pose la question du tiroir (WarteschlangeFuss.abmelden) */if(offen>0&&!await frage({titel:tt("Abmelden, obwohl noch etwas wartet?"),gefahr:true,text:`${offen} ${offen===1?tt("Änderung wartet"):tt("Änderungen warten")} — ${tt("sie bleiben auf diesem Gerät und gehören deinem Konto. Sie werden erst gesendet, wenn du dich wieder anmeldest.")}`,okLabel:tt("Trotzdem abmelden")}))return;onHome&&onHome();}function WarteschlangeFuss({onHome,toast}){
   const[offen,setOffen]=useState(0);
   const[,setZurueck]=useState(0);   // le compte « verweigert » ne s'affiche plus (30.10, #43)
   const[fremd,setFremd]=useState([]);
