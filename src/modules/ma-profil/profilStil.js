@@ -151,4 +151,7 @@ export const PROFIL_STIL = `
   .maapp .mx-prof-page :is(#pf-pw,#pf-notf) .mx-pfs-b>:not(label.mx-fld){grid-column:1 / -1}
   }
 }
+/* AUDIT 08.12 (c, clé fuhrpark:audit_fix_1208) — « Schaden / Panne / Unfall » : en sombre, le choix (.mx-btn.pri = --mx-nacht)
+   se fondait dans les autres. Même bascule que .mx-pres (ma-app.js) : le choix prend --mx-auf-nacht, son texte --mx-nacht. */
+[data-theme="dark"] .maapp .mx-fg-a.fp1208-art>.mx-btn.pri{background:var(--mx-auf-nacht);color:var(--mx-nacht)}
 `;

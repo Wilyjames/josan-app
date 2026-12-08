@@ -127,6 +127,60 @@ describe("G2 — la feuille du PV dit « stillgelegt » avant la signature", () 
   }, 60000);
 });
 
+// ---------- défauts CSS vus aux captures (M3, 08.12 ; clé fuhrpark:audit_fix_1208) ----------
+const lum = (rgb) => { const [r, g, bl] = rgb.match(/[\d.]+/g).slice(0, 3).map((v) => { const c = +v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+const kontrast = (a, c) => { const [x, y] = [lum(a), lum(c)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+describe("CSS (a) (b) (c) — sous la clé", () => {
+  it("(a) Notfall « Getankt am » : l'input natif est transparent sous le calque (un seul texte lisible)", async () => {
+    if (b.grund) return;
+    for (const dunkel of [false, true]) {
+      const s = await b.seite("notfall", { an: true, dunkel });
+      const farbe = await s.page.locator(".mx-sheet.on .datum-feld input[type=date]").first().evaluate((el) => getComputedStyle(el).color);
+      await s.ctx.close();
+      expect(farbe, dunkel ? "sombre" : "clair").toBe("rgba(0, 0, 0, 0)");
+    }
+  }, 60000);
+
+  it("(b) Verlust à 1280 : le champ date va sous son libellé, aligné sur son voisin « Menge »", async () => {
+    if (b.grund) return;
+    const s = await b.seite("verlust", { breite: 1280, hoehe: 900, an: true });
+    const m = await s.page.locator(".datum-feld").first().evaluate((el) => {
+      const l = el.closest("label").getBoundingClientRect(), d = el.getBoundingClientRect();
+      const n = document.querySelector("[data-anker='ma-material-verlust-menge']").getBoundingClientRect();
+      return { links: Math.abs(d.left - n.left), breite: Math.abs(d.width - n.width), oben: d.top - l.top };
+    });
+    await s.ctx.close();
+    expect(m.links).toBeLessThanOrEqual(2);
+    expect(m.breite).toBeLessThanOrEqual(2);
+    expect(m.oben).toBeGreaterThan(8);   // une ligne de libellé au-dessus
+  }, 60000);
+
+  it("(c) sombre : le bouton choisi (Schaden / Panne / Unfall) se distingue des autres, ≥ 3:1", async () => {
+    if (b.grund) return;
+    const s = await b.seite("schaden", { an: true, dunkel: true });
+    await s.page.locator("[data-anker='fuhrpark-schaden-melden-ma']").click();
+    const f = await s.page.locator("[role=radiogroup] .mx-btn").evaluateAll((els) => els.map((el) => ({ an: el.getAttribute("aria-pressed") === "true", bg: getComputedStyle(el).backgroundColor, tx: getComputedStyle(el).color })));
+    await s.ctx.close();
+    const an = f.find((x) => x.an), aus = f.filter((x) => !x.an);
+    expect(an && aus.length).toBeTruthy();
+    for (const x of aus) expect(kontrast(an.bg, x.bg), `${an.bg} / ${x.bg}`).toBeGreaterThanOrEqual(3);
+    expect(kontrast(an.bg, an.tx), "texte du choix").toBeGreaterThanOrEqual(4.5);
+  }, 60000);
+
+  it("clé AUS : rien ne change (le défaut d'avant reste, (a) et (c))", async () => {
+    if (b.grund) return;
+    const s = await b.seite("notfall", { an: false });
+    const farbe = await s.page.locator(".mx-sheet.on .datum-feld input[type=date]").first().evaluate((el) => getComputedStyle(el).color);
+    await s.ctx.close();
+    expect(farbe).not.toBe("rgba(0, 0, 0, 0)");
+    const t = await b.seite("schaden", { an: false, dunkel: true });
+    await t.page.locator("[data-anker='fuhrpark-schaden-melden-ma']").click();
+    const kl = await t.page.locator("[role=radiogroup]").getAttribute("class");
+    await t.ctx.close();
+    expect(kl).not.toContain("fp1208-art");
+  }, 60000);
+});
+
 // ---------- captures CSS (règle de la propriétaire, 08.12) ----------
 const BILDER = process.env.BANC_BILDER || "";
 describe.skipIf(!BILDER)("captures 440 / 1280 px, clair / sombre (clé AN)", () => {

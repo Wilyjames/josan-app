@@ -63,7 +63,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
           <JosanWahl className="mx-inp2" value={fzId} onChange={(e) => setFz(e.target.value)}>
             {liste.map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name].filter(Boolean).join(" · ") || f.id}</option>)}
           </JosanWahl></label>
-        <div className="mx-fg-a" role="radiogroup" aria-label={tt("Art")}>
+        <div className={"mx-fg-a" + (auditFix1208An() ? " fp1208-art" : "")} role="radiogroup" aria-label={tt("Art")}>
           {SCHADEN_ARTEN.map((a) => <button key={a} type="button" className={"mx-btn " + (a === art ? "pri" : "line")} aria-pressed={a === art} onClick={() => setArt(a)}>{tt(SCHADEN_ART_WORT[a])}</button>)}
         </div>
         {verletztHinweis && <p className="mx-hint2" role="note" data-anker="fuhrpark-unfall-verletzt">{tt(verletztHinweis)}</p>}

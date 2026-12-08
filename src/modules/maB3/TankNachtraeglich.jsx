@@ -9,7 +9,7 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt } from "../../i18n.js";
-import DatumFeld from "../../components/DatumFeld.jsx";
+import DatumFeld from "../../components/DatumFeld.jsx"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (a) : clé fuhrpark:audit_fix_1208
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
@@ -80,7 +80,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
         </label>
         <label className="mx-fld">{tt("Betrag €")}<input inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} data-t04="betrag" /></label>
         <label className="mx-fld">{tt("Liter")}<input inputMode="decimal" value={liter} onChange={(e) => setLiter(e.target.value)} data-t04="liter" /></label>
-        <label className="mx-fld">{tt("Getankt am")}<DatumFeld value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
+        <label className="mx-fld">{tt("Getankt am")}<DatumFeld className={auditFix1208An() ? "fp1208-datum" : undefined} value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
         <label className="mx-fld">{tt("Grund der Fahrt (Pflicht)")}
           <JosanWahl className="mx-inp2" value={motiv} data-t04="motiv" aria-label={tt("Grund der Fahrt (Pflicht)")} platzhalter={tt("Bitte wählen")} onChange={(e) => setMotiv(e.target.value)}>
             <option value="">{tt("Bitte wählen")}</option>

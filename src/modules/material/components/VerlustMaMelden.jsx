@@ -90,7 +90,7 @@ export function VerlustMaBlatt({ maName, maId = null, weeks = [], toast, onClose
                 : [...inventar].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
             </JosanWahl></label>
           <label className="lbl">{tt("Menge")} *<input className="inp" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} data-anker="ma-material-verlust-menge" /></label>
-          <label className="lbl">{tt("Datum der Feststellung")}<DatumFeld className="inp" max={heute} value={feststellung} onChange={(e) => setFeststellung(e.target.value)} /></label>
+          <label className="lbl">{tt("Datum der Feststellung")}<DatumFeld className="inp" style={c8 ? { display: "flex", width: "100%" } : undefined} max={heute} value={feststellung} onChange={(e) => setFeststellung(e.target.value)} /></label>
           <label className="lbl">{tt("Grund des Verlusts (Pflicht)")}<textarea className="inp ta" rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-anker="ma-material-verlust-grund" /></label>
           <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} vorbereitung={vorbereitung} onVorbereitung={setVorbereitung} />
           {erfolg && <div className="hint" role="status" data-anker="ma-material-verlust-erfolg">{erfolg}</div>}
