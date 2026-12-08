@@ -33,6 +33,7 @@ import { ausfallSzenario, ereignisSzenario, mehrSzenario, ereignisListe, WAS_WAE
 import { wasWaereKomplettAn, komplettDraehte, ausfallKomplett, ereignisKomplett, mehrKomplett, KOMPLETT_TEXT as KT } from "../wasWaereKomplett.js";   // M10 (04.12) lot T9 : clé zwilling:was_waere_komplett_1204 (AUS : jamais appelé)
 import LernKarte from "./LernKarte.jsx";   // M10 (03.12) zwilling-lernen (clé zwilling:lernen_1203 AUS : jamais monté)
 import NetzRegelTest from "./NetzRegelTest.jsx"; import { zwillingRejeuReglageAn, rejeuReglageDarf } from "../rejeuReglageDienst.js";   // M10 (03.12) lot R zwilling-rejeu-reglage (clé AUS : rien monté)
+import { vorschlagEindeutigAn, brauchtFuhrpark, fuhrparkLesen, protokollIndex, kontextText, nameErlaubt, wartenGruppieren, alleText, EINDEUTIG_TEXT as ET } from "../vorschlagEindeutig.js";   // M3 (08.12) : clé netz:vorschlag_eindeutig_1208 (AUS : rien lu, rien regroupé)
 import { cockpitSicht, ohneTechnik, erfolgText, wasText, nichtExaktText, neueText, COCKPIT_TEXT as T, STUFEN, STUFEN_KLAR, WIE_PUNKTE, KNOPF_TEXT, FRAGE } from "../netzCockpit.js";
 import EntlastungKarte from "./EntlastungKarte.jsx"; import { entlastungHier } from "../zwillingQv2.js";   // M10 (03.12) zwilling-qv2-entlastung (clé AUS : jamais monté)
 import NetzPauseFragtKarte from "./NetzPauseFragtKarte.jsx"; import { pauseFragtAn } from "../pauseFragt.js";   // M10-A10 (04.12) T11 : la vraie pause « fragt vorher » (clé netz:pause_fragt_1204 AUS : jamais monté)
@@ -133,6 +134,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   // undefined = pas encore arrivée (aucune carte) ; null = illisible (« nicht gelesen ») ; sinon la réponse.
   const [messung, setMessung] = useState(() => (start && typeof start === "object" && "messung" in start ? start.messung : undefined));
   const [meldung, setMeldung] = useState(null);
+  const eindeutig = vorschlagEindeutigAn();   // M3 (08.12) : seul « an » allume
+  const [fuhrpark, setFuhrpark] = useState(() => (start && typeof start === "object" && "fuhrpark" in start ? start.fuhrpark : null));   // M3 (08.12) : state:fuhrpark, lu seulement clé AN et s'il y a un protocole à dire
   const [laeuft, setLaeuft] = useState(false);
   const [frage, setFrage] = useState(null);   // { art, … } : la confirmation ouverte
   const [wie, setWie] = useState(false);
@@ -157,11 +160,12 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       else neu[k] = r[i];
     });
     setDaten(neu); setFehler(f);
+    if (eindeutig && brauchtFuhrpark(neu.vorschlaege)) fuhrparkLesen().then(setFuhrpark);   // M3 (08.12) : APRÈS la lecture groupée, non attendue (clé AUS : aucune lecture)
     if (an.messung === true && an.leitung === true) {   // M-2 (5) : APRÈS la lecture groupée, non attendue (clé AUS : aucune lecture)
       Promise.resolve().then(() => messungRepo.lesen(30)).catch(() => ({ fehler: "x", code: null }))
         .then((m) => setMessung(istFehler(m) ? null : m));
     }
-  }, [an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, an.messung, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo, messungRepo]);
+  }, [eindeutig, an.netz, an.leitung, an.echt, an.steuerung, an.einstufung, an.automatik, an.messung, netzRepo, leitungRepo, steuerungRepo, einstufungRepo, automatikRepo, messungRepo]);
   useEffect(() => {
     if (start) return undefined;
     let lebt = true;
@@ -171,9 +175,15 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
 
   const [uhr] = useState(() => Date.now());   // l'heure du montage (rendu pur) ; `jetzt` (bancs) prime
   const heute = berlinTag(new Date(jetzt !== null && Number.isFinite(Number(jetzt)) ? Number(jetzt) : uhr));
-  const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute,
+  const drole = ich && ich.drole;
+  const kontext = useMemo(() => {   // M3 (08.12) : clé AN et protocoles lus seulement ; sinon null (la carte d'hier)
+    if (!eindeutig || !fuhrpark) return null;
+    const ix = protokollIndex(fuhrpark, { mitName: nameErlaubt(drole) });
+    return (v) => kontextText(v, ix);
+  }, [eindeutig, fuhrpark, drole]);
+  const sicht = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
-    fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler]);
+    fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]);
 
   // r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant ne font qu'UN appel) ; « läuft »
   // levé seulement APRÈS les relectures ; la carte disparaît dès que le serveur a répondu oui (r1 : setLaeuft(false) dans le
@@ -211,6 +221,19 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       return r && r.nachtragen ? { ...r, fehlerText: `${NACHTRAGEN_TEXT}. Bitte „${NACHTRAGEN_KNOPF}“.` } : r;   // r3 : démarré, décision pas écrite — jamais relancé
     }, antwort(k, "ja"), { karte: k.key })
     : motor(k.ref, "ja", antwort(k, "ja"), k.key));
+  // M3 (08.12) : « Alle vermerken » — la MÊME porte que « Ja » (annehmen), une décision par proposition, une à la fois ;
+  // au premier refus on s'arrête, le reste reste ouvert et le dit
+  const alle = (g) => nach(async () => {
+    let ok = 0;
+    for (const x of g.karten) {
+      let r;
+      try { r = await annehmen({ vorschlag: x.roh, modelle, funktionen, ich, gesten, repo: netzRepo }); } catch { r = null; }
+      if (!r || r.refus || istFehler(r)) break;
+      ok += 1;
+      setWeg((w) => new Set([...w, x.key]));
+    }
+    return ok === g.karten.length ? { alle: ok } : { fehler: "x", fehlerText: alleText(ok, g.karten.length) };
+  }, (r) => ({ text: tt(alleText(r.alle, r.alle)), fehler: false }));
   const nein = (k) => (k.quelle === "vorschlag"
     ? nach(() => verwerfen({ vorschlag: k.roh, repo: netzRepo }), antwort(k, "nein"), { karte: k.key })
     : motor(k.ref, "nein", antwort(k, "nein"), k.key));
@@ -270,6 +293,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const status = sicht.status;
   const laufendAn = status === "auto" || status === "fragt";
   const warten = sicht.warten.filter((k) => !weg.has(k.key));   // r2 (B2) : la carte traitée disparaît tout de suite
+  const eintraege = eindeutig ? wartenGruppieren(warten) : warten;   // M3 (08.12) : clé AN — n cartes du même Ablauf et de la même étape → une (AUS : la liste d'hier)
   const fortsetzenAn = an.fortsetzen === true;
   const li = netzLinienAn();   // M9 (05.12) lot E
   const neuText = an.steuerung === true && an.einstufung === true && daten && daten.einstufung ? neueText(daten.einstufung.anzahl_offen) : "";
@@ -287,6 +311,34 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
     <div style={{ ...S.bereich, padding: "var(--sp-3) var(--sp-4)" }} data-cockpit={d} data-leer="">
       <p style={{ ...S.text, fontWeight: li ? "var(--fw-text)" : 700 }}><span aria-hidden="true">{netzIc(ic, li)}</span> {tt(titel)} ({n}) · <span style={{ fontWeight: 400 }}>{li ? ohneEmoji(tt(text)) : tt(text)}</span></p>
     </div>);
+
+  // M3 (08.12) : la carte « n × … » (clé netz:vorschlag_eindeutig_1208 AN seulement) — la liste repliable, chaque ligne avec
+  // son contexte et ses propres Ja / Nein (les mêmes gestes que la carte seule) ; « Alle vermerken » en bas
+  const gruppeKarte = (g) => (
+    <li key={g.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle="vorschlag" data-cockpit-gruppe={g.karten.length}>
+      <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(g.ic, li, { solo: true })}</span><p style={S.satz}>{g.satz}</p></div>
+      {g.karten[0].anlass ? <p style={S.text}>{tt("Anlass")}: {g.karten[0].anlass}</p> : null}
+      {stufeChip(g.stufe)}
+      <details data-cockpit-gruppe-liste="" style={{ minWidth: 0 }}>
+        <summary className="tb-hinweis" style={{ ...S.text, fontWeight: 700, cursor: "pointer", paddingBlock: "var(--sp-2)" }}>{tt(ET.liste_auf)} ({g.karten.length})</summary>
+        <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", minWidth: 0, borderTop: "1px solid var(--linie)" }}>
+          {g.karten.map((x, i) => (
+            <li key={x.key} style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-2)", borderBottom: "1px solid var(--linie)" }} data-cockpit-gruppe-zeile="">
+              <p style={S.text}>{i + 1}. {x.kontext || tt(ET.ohne_kontext)}</p>
+              <div style={S.knoepfe}>
+                <button type="button" className="tb-knopf-prim" disabled={laeuft || x.jaGesperrt} data-cockpit-geste="ja" onClick={() => ja(x)}>{netzIc("✅ ", li)}{tt(T.ja)}</button>
+                <button type="button" className="tb-knopf" disabled={laeuft} data-cockpit-geste="nein" onClick={() => nein(x)}>{netzIc("✋ ", li)}{tt(T.nein)}</button>
+              </div>
+            </li>))}
+        </ol>
+      </details>
+      <p style={S.text}>{netzIc("✅ ", li)}{tt(ET.alle_folge)}<br />{netzIc("✋ ", li)}{tt(g.neinFolge)}</p>
+      {g.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(g.gesperrtText)}</p> : null}
+      <div style={{ ...S.knoepfe, ...S.unten }}>
+        <button type="button" className="tb-knopf-prim" style={{ ...S.jaNein, whiteSpace: "normal" }} disabled={laeuft || g.jaGesperrt} data-cockpit-geste="alle"
+          onClick={() => alle(g)}>{netzIc("✅ ", li)}{tt(ET.alle)} ({g.karten.length})</button>
+      </div>
+    </li>);
 
   return (
     <section aria-label={tt(T.titel)} data-anker="tagesbericht.netz.cockpit" style={S.wurzel}>
@@ -331,10 +383,11 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.warten_was)}</p>
           {warten.length ? (
             <ul style={S.raster}>
-              {warten.map((k) => { const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
+              {eintraege.map((k) => { if (k.gruppe) return gruppeKarte(k); const nach = k.quelle === "vorschlag" && gestartetOhneEntscheidung(k.roh && k.roh.id); return (   // r3 : démarré, décision pas écrite
                 <li key={k.key} style={{ ...S.karte, ...S.spalte }} data-cockpit-karte="warten" data-quelle={k.quelle}>
                   <div style={S.zeile}><span aria-hidden="true" style={S.ic}>{netzIc(k.ic, li, { solo: true })}</span><p style={S.satz}>{k.satz}</p></div>
                   {k.anlass ? <p style={S.text}>{tt("Anlass")}: {k.anlass}</p> : null}
+                  {k.kontext ? <p style={{ ...S.text, fontWeight: 700 }} data-cockpit-kontext="">{k.kontext}</p> : null}{/* M3 (08.12) : clé AN seulement (AUS : jamais de kontext) */}
                   {stufeChip(k.stufe)}
                   <p style={S.text}>{netzIc("✅ ", li)}{tt(k.jaFolge)}<br />{netzIc("✋ ", li)}{tt(k.neinFolge)}</p>
                   {k.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(k.gesperrtText)}</p> : null}
