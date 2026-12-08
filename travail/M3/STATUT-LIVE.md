@@ -83,3 +83,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 2026-12-08T08:36:09Z ORDRE PROPRIÉTAIRE : rien livré éteint, tout allumé avec vérifications (bancs AN UTC+Berlin, CSS AN, comptage à blanc, cmp paie AN identique). Les refusées restent AUS. Règle : scratchpad/regle-allumage.md. EF : md5 prod ticken/ausfuehren = 070500 (vérifié).
 
 - 2026-12-08T08:42:09Z ORDRE PROPRIÉTAIRE : revue indépendante SUPPRIMÉE (gaspillage). Pose dès que les portes automatiques passent : build ≤140, bancs AN UTC+Berlin, CSS, cmp paie AN identique, staging+smoke. Revues en cours arrêtées (zwma, dispo, modA). Machine saturée (4 cœurs, charge 23, 62 bancs en file) : moins d'agents en parallèle.
+
+- 2026-12-08T08:53:15Z ALLUMÉ staging+prod : netz:lese_reprise_einmal_1123, perf:sichtbar_ruhe, perf:smart_ruhe_lesen_1119, perf:ma_katalog_marke_sofort. cmp staging 988ef557… IDENTIQUE, prod f967c8e8… IDENTIQUE. modA P1 corrigé par M3 (7048c97925, id trace « - »).
