@@ -203,10 +203,12 @@ const MA_ZIELE = ".maapp .mx-tseg>button, .maapp .mx-acts .mx-btn, .maapp .mx-te
 async function maRunde(an) {
   const { ctx, page } = await oeffnen({ url: MA, an });
   const out = {};
-  await page.locator("[data-anker=ma-tab-chat]").click(); await page.waitForTimeout(1200);
+  await page.locator("[data-anker=ma-tab-chat]").click();
+  await page.waitForSelector(".maapp .mx-tseg>button", { timeout: 60000 }); await page.waitForTimeout(800);
   out.team = await page.evaluate(ALLGEMEIN, MA_ZIELE);
   await bild(page, `ma-team-440-${an ? "nachher" : "vorher"}`);
-  await page.locator(".maapp .mx-trow, .maapp button").filter({ hasText: "Kaiserslautern Hbf · 07.12" }).first().click(); await page.waitForTimeout(1500);
+  await page.locator(".maapp .mx-trow, .maapp button").filter({ hasText: "Kaiserslautern Hbf · 07.12" }).first().click();
+  await page.waitForSelector(".maapp .mx-wa-comp .mx-ib0", { timeout: 60000 }); await page.waitForTimeout(800);
   out.chat = await page.evaluate(ALLGEMEIN, MA_ZIELE);
   await bild(page, `ma-chat-440-${an ? "nachher" : "vorher"}`);
   await page.locator("[data-anker=ma-tab-tank]").click(); await page.waitForTimeout(1000);
@@ -313,7 +315,8 @@ describe("iPhone 17 Pro (402 × 874) sous la clé : rien de cassé", () => {
     expect(a.mob.length).toBe(3); expect(a.sw).toBeLessThanOrEqual(a.cw);
     await ctx.close();
     ({ ctx, page } = await oeffnen({ url: MA, an: true, w: 402, h: 874 }));
-    await page.locator("[data-anker=ma-tab-chat]").click(); await page.waitForTimeout(1200);
+    await page.locator("[data-anker=ma-tab-chat]").click();
+    await page.waitForSelector(".maapp .mx-tseg>button", { timeout: 60000 }); await page.waitForTimeout(800);
     const m = await page.evaluate(ALLGEMEIN, MA_ZIELE);
     expect(m.ziele.filter((z) => !z.ok)).toEqual([]); expect(m.sw).toBeLessThanOrEqual(m.cw);
     await ctx.close();
