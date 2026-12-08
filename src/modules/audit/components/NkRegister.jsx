@@ -44,7 +44,7 @@ import {
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 import { stilEinsetzen as nkInfoZielStil } from "./nkInfoZielStil.js";   // M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ », posée dans <head> (aucun fichier de plus dans dist/assets)
-import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS)
+import { nkVerantwortlichArg } from "../../../lib/audit/nkMassnahmeMa.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   // L7 v2 (C38) : la cloche au Mitarbeiter responsable (clé AUS) · M3 08.12 gros-3 n°6/n°44 (projekte:fix_gros3_1208, AUS = comme avant)
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
@@ -514,7 +514,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           : null}
         {!geschlossen
           ? <Geste anker="nk.geste.schliessen" wort="Dossier schließen"
-            titel={tt("Schließen — nur mit bestätigter Wirksamkeit. Eine gemeldete Korrektur reicht nicht.")}
+            titel={tt(fixGros3An() ? "Schließen — mit bestätigter Wirksamkeit; fehlt ein Schritt, nur mit begründeter Ausnahme. Eine gemeldete Korrektur reicht nicht." : "Schließen — nur mit bestätigter Wirksamkeit. Eine gemeldete Korrektur reicht nicht.")}
             bereich={NK_BEREICH.abschluss} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("schliessen")} />
           : <Geste anker="nk.geste.wiedereroeffnen" wort="Wieder öffnen"
@@ -657,13 +657,13 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     );
   }
 
-  if (geste === "massnahme") {
+  if (geste === "massnahme") { const perId = fixGros3An() && (mitarbeiter || []).length > 0, vId = perId ? verantwortlichNachId(mitarbeiter, verantwortlich) : null;   // gros-3 n°6 : sous la clé, l'option porte l'ID (deux homonymes restent deux personnes)
     return (
       <PanelRahmen anker="nk.panel.massnahme" titel="Maßnahme hinzufügen" senden="Maßnahme festhalten"
         busy={busy} onAbbrechen={onAbbrechen}
-        kannSenden={!!eins.trim() && !!verantwortlich.trim() && !!frist}
+        kannSenden={!!eins.trim() && (perId ? !!vId : !!verantwortlich.trim()) && !!frist}
         grund="Maßnahme, Verantwortlicher oder Frist fehlt."
-        onSenden={() => onPorte("massnahmeHinzufuegen", {
+        onSenden={() => onPorte("massnahmeHinzufuegen", perId ? { id, art, text: eins, verantwortlich: vId ? vId.name : "", frist, ...(vId ? { verantwortlichId: vId.verantwortlichId } : {}) } : {
           id, art, text: eins, verantwortlich, frist, ...nkVerantwortlichArg(mitarbeiter, verantwortlich),   // L7 v2 (C38) : AUS = {}
         })}>
         <Feld label="Art" anker="nk.panel.art">
@@ -677,7 +677,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
         <Feld label="Verantwortlich" anker="nk.panel.verantwortlich">
           {(mitarbeiter || []).length ? <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>   {/* 04.11.2026 · AUD-D15-007 : une PERSONNE de l'annuaire, plus un texte libre */}
             <option value="">{tt("— Person wählen —")}</option>
-            {(mitarbeiter || []).filter((m) => m && m.name).map((m) => <option key={m.id || m.name} value={m.name}>{m.name}</option>)}
+            {(mitarbeiter || []).filter((m) => m && m.name && (!perId || m.id)).map((m) => <option key={m.id || m.name} value={perId ? m.id : m.name}>{m.name}</option>)}
           </JosanWahl> : <input className="nk-inp" type="text" value={verantwortlich}
             onChange={(e) => setVerantwortlich(e.target.value)} />}   {/* annuaire non lu : la saisie reste possible */}
         </Feld>
@@ -803,7 +803,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
         grund="Begründung der Ausnahme fehlt."
         onSenden={() => onPorte("schliessen", { id, text: eins, ausnahme: offen.length ? begruendung : "" })}>
         <p className="nk-panel-hinweis">
-          {tt("Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
+          {tt(fixGros3An() ? "Geschlossen wird mit bestätigter Wirksamkeit. Fehlt ein Schritt, schließt nur eine begründete Ausnahme." : "Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
         </p>
         {offen.length
           ? <p className="nk-panel-hinweis" data-anker="nk.panel.schliessen-offen">
