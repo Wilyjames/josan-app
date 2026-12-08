@@ -48,6 +48,11 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   const [busy, setBusy] = useState(false);
   const [fertig, setFertig] = useState(false);
   const laeuft = useRef(false);
+  // audit modA 08.12 — LA LECTURE QUI ÉCHOUE N'EST PAS UNE JOURNÉE VIDE. Seul le Funkloch garde le formulaire vide
+  // (le brouillon part à la reconnexion) ; tout autre refus de `schichtLesen` se dit, et l'envoi attend une relecture
+  // réussie : sinon le formulaire vide remplaçait, champ par champ, l'entrée déjà écrite (par lui ou l'Einsatzleitung).
+  const [lesFehler, setLesFehler] = useState("");
+  const [lesRunde, setLesRunde] = useState(0);
   const patch = (p) => { setF((x) => ({ ...x, ...p })); setFehler(""); };
 
   useEffect(() => {
@@ -56,9 +61,10 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
     let lebt = true;
     // l'entrée déjà écrite (par lui ou par l'Einsatzleitung) : on la complète, on n'en crée pas une seconde
     if (!ausstehend().some((x) => ortSchluessel(x) === k))
-      bautagebuchRepository.schichtLesen(ort).then((e) => { if (lebt && e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } }).catch(() => { /* hors ligne : le formulaire vide */ });
+      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); if (e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } })
+        .catch((e) => { if (lebt && !(e && e.ohneNetz)) setLesFehler(klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar"))); /* hors ligne : le formulaire vide */ });
     return () => { lebt = false; ab(); };
-  }, [k]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [k, lesRunde]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const fotoNehmen = async (dateien) => {
     const liste = [...(dateien || [])].slice(0, Math.max(0, FOTOS_JE_EINTRAG_SAKRA - f.fotos.length));
@@ -77,7 +83,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   };
 
   const speichern = async () => {
-    if (laeuft.current) return;
+    if (laeuft.current || lesFehler) return;
     const eintrag = eintragFormen(f);
     const fe = eintragFehler(eintrag);
     if (fe) return setFehler(fe);
@@ -119,6 +125,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
         ) : (<>
           <div className="mx-sh-b">
             {wartet && <p className="mx-info"><span>{tt(OHNE_NETZ_TEXT)}</span></p>}
+            {lesFehler && <p className="mx-sd-warn sm" role="alert" data-anker="bautagebuch.lesefehler">{tt("Der Eintrag dieses Tages konnte nicht gelesen werden — erst nach dem Lesen kann gespeichert werden.")} {lesFehler} <button type="button" className="mx-lnk" onClick={() => setLesRunde((n) => n + 1)}>{tt("Erneut versuchen")}</button></p>}
             {abg && <p className="mx-sd-warn sm" role="alert">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-lnk" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}
             <div className="mx-fld"><span>{tt("Wetter")}</span>
               <div className="mx-seg" role="radiogroup" aria-label={tt("Wetter")}>
@@ -165,7 +172,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
           </div>
           <div className="mx-sh-f">
             <p className="mx-sd-warn sm" id="bt-err" role="alert" hidden={!fehler}>{fehler ? tt(fehler) : ""}</p>
-            <button className="mx-btn gold" type="button" disabled={busy} onClick={speichern}>
+            <button className="mx-btn gold" type="button" disabled={busy || !!lesFehler} onClick={speichern}>
               {busy ? tt("Wird gespeichert …") : tt("Bautagebuch speichern")}</button>
           </div>
         </>)}

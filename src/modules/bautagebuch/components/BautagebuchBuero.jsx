@@ -26,7 +26,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
     const k = `${von}|${bis}`;
     bautagebuchRepository.liste(String(von).slice(0, 10), String(bis).slice(0, 10))
       .then((l) => { if (lebt) setStand({ k, liste: l, fehler: "" }); })
-      .catch((e) => { if (lebt) setStand({ k, liste: [], fehler: klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar")) }); });
+      .catch((e) => { if (lebt) setStand({ k, liste: [], fehler: klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar")), verboten: !!(e && e.code === "42501") }); });   // audit modA 08.12 : sans baustellen.write la porte refuse (42501) — l'écran se tait, comme eintraegeFuerDoku et le Verbandbuch, au lieu d'un « Keine Berechtigung » rouge
     return () => { lebt = false; };
   }, [ein, von, bis]);
   const aktuell = stand.k === `${von}|${bis}`;
@@ -34,7 +34,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
   const fehler = fehlerGeste || (aktuell ? stand.fehler : "");
   const setListe = (fn) => setStand((st) => ({ ...st, liste: fn(st.liste) }));
 
-  if (!ein) return null;
+  if (!ein || (aktuell && stand.verboten)) return null;
   const umschalten = async (e, k, frei) => {
     setBusy(e.id + k); setFehler("");
     try {
