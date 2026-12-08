@@ -14449,7 +14449,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
         .catch(e=>console.warn("[ln] verlauf",e));
     }catch(e){console.warn("[ln] verlauf",e);}
   };
-  const LN_STATI=[["","fehlt"],["hochgeladen","hochgeladen"],["digital","digital erfasst"],["whatsapp","per WhatsApp erhalten"],["geprueft","geprüft ✓"],["abgelehnt","abgelehnt"]];
+  const LN_STATI=[["","fehlt"],["hochgeladen","hochgeladen"],["whatsapp","per WhatsApp erhalten"],["geprueft","geprüft ✓"],["abgelehnt","abgelehnt"]];   // M3 08.12 (ordre de la propriétaire) : « digital erfasst » n'est plus un statut à poser — digital n'existe plus
   // ============================================================
   //  04.09.2026 — ENTSCHEIDUNGEN-OHNE-RÜCKWEG, §10 : DEUX CHEMINS POUR LA
   //  MÊME DÉCISION, DONT UN MUET.
@@ -14599,7 +14599,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     off.forEach(r=>{const ziele=r.sak?[r.sak]:[...new Set(r.team.map(e=>e.name))];
       ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
-          text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen oder „digital erfasst“ markieren.`,ts:now,rd:true,rm:false});});});
+          text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen.`,ts:now,rd:true,rm:false});});});
     setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(`${add.length} Erinnerung(en) gesendet`);};
   // 24.09.2026 — un rec SANS statut (st "") est un LN manquant, comme le dit
   // mapStatus (« angefordert ») : c'est l'état que laisse la reprise d'un LN

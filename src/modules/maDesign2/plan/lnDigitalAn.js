@@ -5,32 +5,16 @@
 //  Une seule question pour tout l'écran (toutes les cartes et le panneau partagent la réponse, gardée 60 s, « non »
 //  compris) ; tant qu'elle n'a pas répondu, le bouton n'est pas offert. Banc : mod-rev-ma-design-1111/ln-digital-an.test.jsx.
 // ============================================================
-import { useEffect, useState } from "react";
 import { lnMaDigitalErlaubt } from "../../ln/maDigital.js";
 
-const DAUER = 60 * 1000;
-let stand = null; // { p: Promise<boolean>, wert: boolean | null, bis }
 
-function fragen(frage, jetzt) {
-  if (stand && stand.bis > jetzt) return stand.p;
-  const s = { wert: null, bis: jetzt + DAUER };
-  s.p = Promise.resolve().then(() => frage()).then((w) => w === true, () => false).then((w) => { s.wert = w; return w; });
-  stand = s;
-  return s.p;
-}
-
-/** Le bouton LN « digital » est-il offert ? false tant que la porte n'a pas dit oui. */
+/** Le bouton LN « digital » est-il offert ? JAMAIS (M3 08.12, ordre de la propriétaire : « digital n'existe plus »).
+ *  Le hook garde sa forme (MaPlan l'appelle encore) mais ne demande plus rien au serveur. */
+// eslint-disable-next-line no-unused-vars
 export function useLnDigitalAn(frage = lnMaDigitalErlaubt) {
-  const [an, setAn] = useState(() => !!(stand && stand.bis > Date.now() && stand.wert === true));
-  useEffect(() => {
-    let lebt = true;
-    fragen(frage, Date.now()).then((w) => { if (lebt) setAn(w); });
-    return () => { lebt = false; };
-  }, [frage]);
-  return an;
+  return false;
 }
 
-/** Pour les bancs : poser (ou effacer, null) la réponse partagée. */
-export function lnDigitalAnSetzen(wert) {
-  stand = wert == null ? null : { p: Promise.resolve(!!wert), wert: !!wert, bis: Date.now() + DAUER };
-}
+/** Pour les bancs d'hier : sans effet (M3 08.12) — même « oui » forcé, le bouton n'existe plus. */
+// eslint-disable-next-line no-unused-vars
+export function lnDigitalAnSetzen(wert) {}
