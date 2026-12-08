@@ -7,6 +7,7 @@
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { tagDe, mengeDe } from "../trackerDaten.js";
 import { nachtragTerrainAn, offeneMehrleistungen, nachtragAusMehrleistung, MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 
 const repo = async () => (await import("../nachtragTerrainRepository.js")).nachtragTerrainRepository;
@@ -36,7 +37,7 @@ function Liste({ projekt, darfNachtrag = false, akteur, toast = null, tt = (x) =
       <div className="kf-item-h"><b className="kf-item-t">{tt("Gemeldete Mehrleistungen")} ({offen.length})</b></div>
       {offen.map((m) => (
         <div key={m.id} className="kf-item-z" data-id={m.id}>
-          <span className="fns">{m.tag || ""} · {m.baustelle || m.pnr || m.anr} · <b>{m.menge} {m.einheit}</b> · {m.beschreibung}{(m.fotoIds || []).length ? ` · 📷 ${m.fotoIds.length}` : ""}{m.gemeldetVon ? ` · ${m.gemeldetVon}` : ""}</span>
+          <span className="fns">{tagDe(m.tag)} · {m.baustelle || m.pnr || m.anr} · <b>{mengeDe(m.menge)} {m.einheit}</b> · {m.beschreibung}{(m.fotoIds || []).length ? ` · 📷 ${m.fotoIds.length}` : ""}{m.gemeldetVon ? ` · ${m.gemeldetVon}` : ""}</span>
           {darfNachtrag && <button type="button" className="btn-ghost sm" disabled={laeuft === m.id} data-anker="projekte.mehrleistung-erfassen"
             onClick={() => erfassen(m)}>{laeuft === m.id ? "⏳" : tt("Als Nachtrag erfassen")}</button>}
         </div>
