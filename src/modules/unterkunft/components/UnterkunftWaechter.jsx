@@ -57,7 +57,7 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
 import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
-import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js";
+import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js"; import { planKreisAn, bedarfGlockenKreis, bedarfFolgeDossiers } from "../planKreis.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js"; import { bedarfMelden } from "../planBedarf.js";   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) : D1 · D2 · D3
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
 import { REGELN_STANDARD } from "../logic.js";
@@ -246,7 +246,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       }
       if (regeln && unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_BEDARF)) {
-        const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
+        const b = planKreisAn() ? bedarfGlockenKreis({ weeks, mitarbeiter, buch: baustellenAdr || {}, zuordnungen, unterkuenfte, regeln, heute, tt })   // 08.12 · D2 + D3 sous la clé (planKreis.js)
+          : bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
           regeln, heute, tt });
         await tore.bedarf.lauf(sollSignatur(b.lot, b.sollIds), async () => {
@@ -290,6 +291,36 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       });
     })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
   }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
+
+  // ============================================================
+  //  08.12.2026 · M3 · D1 — LES SÉJOURS PLANIFIÉS APRÈS LA CASE COCHÉE.
+  //  Clé `unterkunft:plan_kreis_1208` (AUS : la lecture n'est pas même
+  //  lancée, rien ne part). La case de l'Einsatzleiter vaut pour le couple
+  //  (personne, chantier) ; le dossier, lui, ne couvrait que la semaine du
+  //  clic. Les jours planifiés qu'aucune décision — reprises comprises — ne
+  //  couvre partent au manager par la porte existante (`bedarfMelden`), un
+  //  par un ; un refus (droit, mois clos, doublon) est dit en console et le
+  //  même dossier n'est pas retenté dans cette session.
+  // ============================================================
+  const kreis = planKreisAn();
+  const qEm = useQuery({ queryKey: UK_EL_MARKE_QK, enabled: !!aktiv && kreis,
+    queryFn: () => unterkunftElMarkeRepository.liste() });
+  const folgeVersucht = useRef(new Set());
+  useEffect(() => {
+    if (!aktiv || !kreis) return;
+    if (!qEnt.isSuccess || !qEm.isSuccess || !qU.isSuccess || !Array.isArray(weeks)) return;
+    const neu = bedarfFolgeDossiers({ weeks, marken: qEm.data, dossiers: qEnt.data,
+      unterkuenfte: Array.isArray(qU.data) ? qU.data : [], heute: heuteIso() })
+      .filter((d) => !folgeVersucht.current.has(`${d.mitarbeiterId || d.mitarbeiterName}@${d.baustelle}@${d.von}`));
+    if (!neu.length) return;
+    (async () => {
+      for (const d of neu) {
+        folgeVersucht.current.add(`${d.mitarbeiterId || d.mitarbeiterName}@${d.baustelle}@${d.von}`);
+        try { await bedarfMelden({ repo: unterkunftEntscheidungRepository, dossier: d, kreis: true }); }
+        catch (e) { console.warn("[unterkunft] Folge-Dossier", e); }
+      }
+    })();
+  }, [aktiv, kreis, weeks, qEnt.isSuccess, qEnt.data, qEm.isSuccess, qEm.data, qU.isSuccess, qU.data]);
 
   return null;
 }

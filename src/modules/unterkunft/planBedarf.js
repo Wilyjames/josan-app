@@ -31,6 +31,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { niemandVorOrt, effektiveZelle } from "../../lib/woche.js";
 import { tageInFolge, istNachtschicht } from "./entscheidung.js";
 import { PLAN_FREIGABE_SCHRITT, sucheOffen } from "./planFreigabe.js";
+import { planKreisAn } from "./planKreisSchalter.js";
 
 /** Qui signe quand l'écran ne nomme personne — le même repli que
  *  l'affectation manuelle de la cellule 🏠 (`tagSetzen`, App.jsx). */
@@ -129,11 +130,116 @@ export function bedarfKnopfZeigen({ stufe = null, uh = null, nurLesen = false, n
 
 /** LE CLIC : regarder d'abord, écrire ensuite, par la porte EXISTANTE.
  *  @returns {Promise<{status:"leer"|"laeuft"|"angelegt", eintrag:object|null}>} */
-export async function bedarfMelden({ repo, dossier, akteur = "" } = {}) {
+export async function bedarfMelden({ repo, dossier, akteur = "", kreis = planKreisAn() } = {}) {
   if (!dossier) return { status: "leer", eintrag: null };
+  if (kreis === true) return bedarfMeldenKreis({ repo, dossier, akteur });   // 08.12 · clé unterkunft:plan_kreis_1208 (AUS) — fin du fichier
   const alle = await repo.liste();
   const da = bedarfDejaOffen(alle, { maId: dossier.mitarbeiterId, name: dossier.mitarbeiterName }, dossier.baustelle);
   if (da) return { status: "laeuft", eintrag: da };
   const eintrag = await repo.entscheidungFesthalten(dossier, clean(akteur) || dossier.entschiedenVon);
+  return { status: "angelegt", eintrag };
+}
+
+// ============================================================
+//  08.12.2026 · M3 · D1 — LE DOSSIER NE COUVRAIT QU'UNE SEMAINE.
+//  Clé `unterkunft:plan_kreis_1208` (AUS = tout ce qui précède, à l'octet).
+//
+//  Mesuré dans le code de la base : le dossier A15 naît des jours du SEUL
+//  Kasten cliqué (`bedarfTageImKasten`, une semaine), et le second clic — ou la
+//  case de l'Einsatzleiter, déjà cochée pour le couple (personne, chantier)
+//  la semaine suivante — tombe sur `bedarfDejaOffen` : « läuft ». La semaine
+//  suivante n'arrivait jamais chez le manager.
+//
+//  SOUS LA CLÉ : un dossier ne « court » que pour les JOURS qu'il couvre. Les
+//  jours du séjour qu'aucune décision ne couvre encore partent au manager
+//  comme un dossier de SUITE, par la MÊME porte (`entscheidungFesthalten`) —
+//  aucune porte d'écriture neuve, l'historique du premier dossier intact, et
+//  un dossier déjà réservé (`gebucht`) n'est jamais étiré en silence sur des
+//  nuits que la réservation ne couvre pas. Le verrou du mois clos reste celui
+//  du dossier neuf (son `von`).
+// ============================================================
+const tagNachIso = (t) => {
+  const d = new Date(`${clean(t).slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  d.setDate(d.getDate() + 1);
+  return isoDay(d);
+};
+const tagVorIso = (t) => {
+  const d = new Date(`${clean(t).slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  d.setDate(d.getDate() - 1);
+  return isoDay(d);
+};
+
+/** LES SÉJOURS D'UN HOMME SUR UN CHANTIER, TOUTES SEMAINES LUES : les jours de
+ *  `bedarfTageImKasten` Kasten par Kasten, à partir de `ab`, coupés par
+ *  `tageInFolge` (un trou coupe le séjour). La nuit se lit comme dans un
+ *  Kasten : `true` si une Schicht l'est, `false` si une est de jour et
+ *  aucune de nuit, sinon `null`.
+ *  @returns {Array<{von:string,bis:string,tage:string[],nachtSchicht:boolean|null}>} */
+export function bedarfAufenthalte({ weeks = [], name = "", baustelle = "", ab = "" } = {}) {
+  const tage = new Set();
+  const nacht = {};
+  for (const w of Array.isArray(weeks) ? weeks : []) {
+    for (const b of (w && Array.isArray(w.blocks) ? w.blocks : [])) {
+      const r = bedarfTageImKasten({ block: b, monday: w.monday, name, baustelle });
+      for (const t of r.tage) {
+        if (ab && t < ab) continue;
+        tage.add(t);
+        if (r.nachtSchicht === true) nacht[t] = true;
+        else if (r.nachtSchicht === false && nacht[t] == null) nacht[t] = false;
+      }
+    }
+  }
+  return tageInFolge([...tage]).bloecke.map((bl) => {
+    const drin = [...tage].filter((t) => bl.von <= t && t <= bl.bis).sort();
+    const n = drin.map((t) => nacht[t]);
+    return { von: bl.von, bis: bl.bis, tage: drin,
+      nachtSchicht: n.includes(true) ? true : (n.includes(false) ? false : null) };
+  });
+}
+
+/** CE QU'AUCUNE DÉCISION NE COUVRE ENCORE d'un séjour `[von, bis]` : la
+ *  première suite de jours libre, en tête du séjour, ou `null` si tout est
+ *  couvert. Une décision (même personne — `gleicherMann` —, même chantier)
+ *  couvre ses jours `[von, bis]` (`bis` vide = ouverte). `mitZurueckgenommen`
+ *  compte aussi les décisions reprises : le veilleur ne repose pas ce qu'une
+ *  personne a retiré ; le clic, lui, est un geste neuf et ne les compte pas. */
+export function bedarfRest(dossiers, maRef, baustelle, { von = "", bis = "" } = {}, { mitZurueckgenommen = false } = {}) {
+  const bs = clean(baustelle);
+  let ab = clean(von).slice(0, 10);
+  const ende = clean(bis).slice(0, 10) || ab;
+  if (!bs || !/^\d{4}-\d{2}-\d{2}$/.test(ab)) return null;
+  const da = (Array.isArray(dossiers) ? dossiers : []).filter((e) => e
+    && (mitZurueckgenommen || !e.zurueckgenommen)
+    && gleicherName(e.baustelle, bs) && gleicherMann(e, maRef)
+    && /^\d{4}-\d{2}-\d{2}$/.test(clean(e.von).slice(0, 10)));
+  const deckt = (e, t) => clean(e.von).slice(0, 10) <= t && (!clean(e.bis) || clean(e.bis).slice(0, 10) >= t);
+  for (let i = 0; i < 400; i += 1) {   // borne : un séjour ne dure pas plus d'un an
+    if (ab > ende) return null;
+    const d = da.find((e) => deckt(e, ab));
+    if (!d) break;
+    if (!clean(d.bis)) return null;
+    ab = tagNachIso(d.bis);
+    if (!ab) return null;
+  }
+  if (ab > ende) return null;
+  const naechster = da.map((e) => clean(e.von).slice(0, 10)).filter((t) => t > ab && t <= ende).sort()[0];
+  return { von: ab, bis: naechster ? tagVorIso(naechster) : ende };
+}
+
+/** LE CLIC SOUS LA CLÉ : « läuft » seulement si les jours demandés sont déjà
+ *  couverts ; sinon le reste part, par la porte existante. */
+export async function bedarfMeldenKreis({ repo, dossier, akteur = "" } = {}) {
+  if (!dossier) return { status: "leer", eintrag: null };
+  const alle = await repo.liste();
+  const ref = { maId: dossier.mitarbeiterId, name: dossier.mitarbeiterName };
+  const rest = bedarfRest(alle, ref, dossier.baustelle, dossier);
+  if (!rest) {
+    const da = bedarfDejaOffen(alle, ref, dossier.baustelle);
+    return { status: "laeuft", eintrag: da };
+  }
+  const neu = { ...dossier, von: rest.von, bis: rest.bis };
+  const eintrag = await repo.entscheidungFesthalten(neu, clean(akteur) || dossier.entschiedenVon);
   return { status: "angelegt", eintrag };
 }

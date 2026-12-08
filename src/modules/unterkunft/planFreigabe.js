@@ -55,6 +55,7 @@ export const UK_FREIGABE_RETRAIT = Object.freeze({
 // neuf, et on aurait bati une cloche qu'on apprend a ne plus lire.
 export const ukSucheId = (ref) => `${UK_SUCHE_PRAEFIX}${clean(ref)}`;
 export const ukFreigabeId = (ref) => `${UK_FREIGABE_PRAEFIX}${clean(ref)}`;
+import { planKreisAn } from "./planKreisSchalter.js";   // 08.12 · D5 (unterkunft:plan_kreis_1208)
 
 const iVon = (s) => UNTERKUNFT_SCHRITTE.indexOf(clean(s));
 const I_GEBUCHT = UNTERKUNFT_SCHRITTE.indexOf("gebucht");
@@ -232,13 +233,13 @@ function maIdDesDossiers(e, mitarbeiter) {
 
 /** @returns {{ lot, sollIds, ohneKonto }} — `ohneKonto` : les `ref` des
  *  dossiers dont la personne n'a pu etre nommee par un identifiant. */
-export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x } = {}) {
+export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x, kreis = planKreisAn() } = {}) {
   const lot = [], sollIds = [], ohneKonto = [];
   for (const e of entscheidungen || []) {
     const h = freigabeHinweis(e, { tt });
     if (!h) continue;
     const maId = maIdDesDossiers(e, mitarbeiter);
-    if (!maId) { ohneKonto.push(h.ref); continue; }
+    if (!maId) { ohneKonto.push(h.ref); if (kreis === true) { const o = ohneKontoHinweis(e, h, { tt }); if (!sollIds.includes(o.id)) { lot.push(o); sollIds.push(o.id); } } continue; }   // 08.12 · D5 (clé unterkunft:plan_kreis_1208, AUS) : le silence devient un avis à qui place — fin du fichier
     if (sollIds.includes(h.id)) continue;
     lot.push({ ...h, an: "ma:" + maId });
     sollIds.push(h.id);
@@ -310,5 +311,33 @@ export function sucheStart(eintrag, { ort = "", personen = 1 } = {}) {
     // l'arrivée au départ (la couverture d'une Belegung est inclusive).
     belegung: anreise ? { maId: clean(e.mitarbeiterId) || null, name: clean(e.mitarbeiterName),
       von: anreise, bis: abreise } : null,
+  };
+}
+
+// ============================================================
+//  08.12.2026 · M3 · D5 — « UNTERKUNFT FREIGEGEBEN » SANS IDENTIFIANT.
+//  Clé `unterkunft:plan_kreis_1208` (AUS = la base : le dossier sans
+//  identifiant résolu n'allait qu'à `console.warn`, l'homme n'apprenait rien
+//  et personne ne le savait). Revérifié dans la base : le veilleur n'émet
+//  PAS à `ma:<Nom>` (`freigabeGlocken` résout le nom par un seul homonyme,
+//  sinon rien) — l'avis au MA ne part donc qu'avec un identifiant, et c'est
+//  bien. Ce qui manquait : que QUELQU'UN l'apprenne. Sous la clé, qui place
+//  (`dispo:unterkunft`, le lecteur de la tâche) reçoit « Mitarbeiter-ID
+//  fehlt », sous le préfixe de la famille : le balayage existant
+//  (`raeumeAuf`, UK_FREIGABE_PRAEFIX) le retire dès que l'identifiant est là
+//  ou que la décision est reprise.
+// ============================================================
+export const ukFreigabeOhneIdId = (ref) => `${UK_FREIGABE_PRAEFIX}ohne-id:${clean(ref)}`;
+
+function ohneKontoHinweis(e, h, { tt = (x) => x } = {}) {
+  const wer = clean(e && e.mitarbeiterName) || "?";
+  return {
+    id: ukFreigabeOhneIdId(h.ref), ref: h.ref,
+    an: "dispo:" + UK_SUCHE_LESER[0],
+    typ: UK_FREIGABE_TYP, prioritaet: "warnung",
+    titel: tt("Unterkunft freigegeben — Mitarbeiter-ID fehlt"),
+    text: `${wer} · ${clean(e && e.baustelle)} · ${h.text} — `
+      + tt("die Person erhält keine Nachricht, bis sie in den Stammdaten eindeutig zugeordnet ist"),
+    ziel: { view: "unterkunft" },
   };
 }
