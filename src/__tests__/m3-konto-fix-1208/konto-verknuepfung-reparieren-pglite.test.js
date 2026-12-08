@@ -102,7 +102,9 @@ describe("B1 · ② la réparation 20261208005100", () => {
 
 describe("B3 · ③ glocke_empfaenger('ma:<id>') et le compte relié par uuid", () => {
   it("un compte Disposition relié à kf5 par uuid seul reçoit la cloche de kf5", async () => {
-    await q("update public.profiles set mitarbeiter_uuid = $2, aktiv = true where id = $1", [U(24), await ma("kf5")]);
+    // le compte Dispo ne porte PAS l'id KV : seulement l'uuid (relié par « Umhängen » vers une autre graphie, ou à la main)
+    await q("update public.profiles set mitarbeiter_id = null, mitarbeiter_uuid = $2, aktiv = true where id = $1", [U(24), await ma("kf5")]);
+    expect(await link(24)).toBe(await ma("kf5"));
     const ids = async () => (await q("select public.glocke_empfaenger('ma:kf5') as id")).map((r) => r.id);
     expect(await ids()).toContain(U(24));
     // témoin rouge : le corps d'avant (r35, l'inverse) ne le trouvait pas

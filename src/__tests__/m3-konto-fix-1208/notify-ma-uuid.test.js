@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const TS = readFileSync(new URL("../../../supabase/functions/notify/index.ts", import.meta.url), "utf8");
-const bloc = TS.match(/ {4}const \{ data: empfaengerKv, error: eErr \} = await q;[\s\S]*?\n {4}\}\n(?= {4}\/\/ 06\.11\.2026)/);
+const bloc = TS.match(/ {4}const \{ data: empfaengerKv, error: eErr \} = await q;[\s\S]*?\n {4}\}\n(?=\n {4}\/\/ 06\.11\.2026)/);
 const uuidSrc = TS.match(/const UUID_RE = .*;/);
 const AKTE = "f0000000-0000-4000-8000-000000000001";
 const DISPO = "66666666-6666-4666-8666-666666666666";
