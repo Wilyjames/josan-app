@@ -220,7 +220,7 @@ export const massnahmeVorschlag = (l) => `Nachweis „${txt(l && l.wort)}“ fü
  *     clef d'envoi `ruf` : un second départ du même clic ne pose pas deux
  *     mesures. Les refus du registre (sans nom, sans délai, droit) remontent
  *     tels quels. */
-export async function korrekturZuweisen({ register, mappe, luecke, nks = null, text = "", verantwortlich = "", frist = "", ruf = null }) {
+export async function korrekturZuweisen({ register, mappe, luecke, nks = null, text = "", verantwortlich = "", frist = "", ruf = null, verantwortlichId = null }) {   // M3 08.12 gros-3 n°8 : l'ID du responsable (seulement sous projekte:fix_gros3_1208)
   const l = luecke || {};
   const ref = lueckeRef(mappe.id, l.aNummer, l.glied);
   let nk = korrekturFuer(nks, ref);
@@ -237,7 +237,7 @@ export async function korrekturZuweisen({ register, mappe, luecke, nks = null, t
     return { art: "massnahme", unveraendert: true, nichtkonformitaet: nk };
   }
   return register.massnahmeHinzufuegen({
-    id: nk.id, art: "korrektur", text: txt(text) || massnahmeVorschlag(l), verantwortlich, frist, clientRequestId: ruf,
+    id: nk.id, art: "korrektur", text: txt(text) || massnahmeVorschlag(l), verantwortlich, frist, clientRequestId: ruf, ...(verantwortlichId ? { verantwortlichId } : {}),
   });
 }
 

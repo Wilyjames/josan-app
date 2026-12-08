@@ -36,7 +36,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import { anzeigeTag, berlinTag, berlinZeit } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { fixGros3An, verantwortlichNachId } from "../../../lib/fixGros31208.js";   /* M3 08.12 gros-3 n°7/n°8 (projekte:fix_gros3_1208, AUS = comme avant) */
 import { MAILLON_STAND, luecken, mappeFuerPaket } from "../../../lib/audit/auditMappe.js";
 import { DB_ANFORDERUNGEN } from "../../../lib/audit/db-anforderungen.js";
 import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
@@ -90,7 +90,7 @@ const rahmenAusMappe = (m) => ({
 });
 const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36);
 
-export default function AuditParcours({ drole = "", schreibRechte = null, onGehZu = null, Klassisch = null, heute = null, anfangsSchritt = null }) {
+export default function AuditParcours({ drole = "", schreibRechte = null, onGehZu = null, Klassisch = null, heute = null, anfangsSchritt = null, mitarbeiter = null }) {
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
@@ -128,7 +128,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
   const baustellen = useMemo(() => parcoursBaustellen(projekte, quellen), [projekte, quellen]);
   const kunden = useMemo(() => [...new Set((baustellen || []).map((b) => b.kunde).filter(Boolean))].sort(), [baustellen]);
 
-  const rahmen = rahmenForm || (mappe ? rahmenAusMappe(mappe) : leerRahmen());
+  const rahmen = rahmenForm || (mappe ? rahmenAusMappe(mappe) : leerRahmen()); const rahmen6 = fixGros3An() && mappe ? rahmenAusMappe(mappe) : rahmen;   // gros-3 n°7 : la Prüfmappe dit le cadre ENREGISTRÉ, jamais une saisie non sauvée
   const artWort = AUDIT_ARTEN[rahmen.art] || "";
   const titelEffektiv = mappe ? mappe.titel : (titelBeruehrt ? titel : titelVorschlag({ artWort, von: rahmen.von, bis: rahmen.bis, kunde: rahmen.kunde }));
   const verkehrt = !!(rahmen.von && rahmen.bis && rahmen.von > rahmen.bis);
@@ -214,7 +214,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
   // ⑤ — une correction par manque, par les portes du registre.
   const zuweisen = async (l) => {
     const ref = lueckeRef(mappe.id, l.aNummer, l.glied);
-    const f = { text: massnahmeVorschlag(l), verantwortlich: "", frist: "", ...(zuweisung[ref] || {}) };
+    const f0 = { text: massnahmeVorschlag(l), verantwortlich: "", frist: "", ...(zuweisung[ref] || {}) }; const vId = fixGros3An() && (mitarbeiter || []).length ? verantwortlichNachId(mitarbeiter, f0.verantwortlich) : null; const f = vId ? { ...f0, verantwortlich: vId.name, verantwortlichId: vId.verantwortlichId } : f0;   // gros-3 n°8 : sous la clé, la personne de l'annuaire (par ID)
     const r = await tun(() => korrekturZuweisen({
       register: REGISTER, mappe, luecke: l, nks, ...f,
       ruf: (rufe.current[ref] = rufe.current[ref] || neuerRuf()),
@@ -585,7 +585,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
                               <input className="amp-inp" value={f.text} onChange={(e) => setF("text", e.target.value)} />
                             </label>
                             <label className="amp-feld"><span>{tt("Verantwortlich")}</span>
-                              <input className="amp-inp" value={f.verantwortlich} data-anker="parcours.korrektur.verantwortlich" onChange={(e) => setF("verantwortlich", e.target.value)} />
+                              {fixGros3An() && (mitarbeiter || []).length ? <JosanWahl className="amp-inp" value={f.verantwortlich} data-anker="parcours.korrektur.verantwortlich" onChange={(e) => setF("verantwortlich", e.target.value)}><option value="">{tt("— Person wählen —")}</option>{(mitarbeiter || []).filter((m) => m && m.id && m.name).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl> : <input className="amp-inp" value={f.verantwortlich} data-anker="parcours.korrektur.verantwortlich" onChange={(e) => setF("verantwortlich", e.target.value)} />}
                             </label>
                             <label className="amp-feld"><span>{tt("Frist")}</span>
                               <DatumFeld className="amp-inp" value={f.frist} onChange={(e) => setF("frist", e.target.value)} />
@@ -656,9 +656,9 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
               <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">6</span>{tt("Prüfmappe")}</h4>
               <dl className="amp-liste" data-anker="parcours.pruefmappe.kopf">
                 <div className="amp-zeile"><dt className="amp-feld">{tt("Titel")}</dt><dd className="amp-satz">{mappe.titel}</dd></div>
-                <div className="amp-zeile"><dt className="amp-feld">{tt("Art des Audits")}</dt><dd className="amp-satz">{artWort ? tt(artWort) : "—"}</dd></div>
-                <div className="amp-zeile"><dt className="amp-feld">{tt("Zeitraum")}</dt><dd className="amp-satz">{rahmen.von || rahmen.bis ? `${rahmen.von ? anzeigeTag(rahmen.von) : "…"} – ${rahmen.bis ? anzeigeTag(rahmen.bis) : "…"}` : "—"}</dd></div>
-                <div className="amp-zeile"><dt className="amp-feld">{tt("Anforderungen der DB")}</dt><dd className="amp-satz">{rahmen.anforderungen.length ? rahmen.anforderungen.join(", ") : tt("alle")}</dd></div>
+                <div className="amp-zeile"><dt className="amp-feld">{tt("Art des Audits")}</dt><dd className="amp-satz">{AUDIT_ARTEN[rahmen6.art] ? tt(AUDIT_ARTEN[rahmen6.art]) : "—"}</dd></div>
+                <div className="amp-zeile"><dt className="amp-feld">{tt("Zeitraum")}</dt><dd className="amp-satz">{rahmen6.von || rahmen6.bis ? `${rahmen6.von ? anzeigeTag(rahmen6.von) : "…"} – ${rahmen6.bis ? anzeigeTag(rahmen6.bis) : "…"}` : "—"}</dd></div>
+                <div className="amp-zeile"><dt className="amp-feld">{tt("Anforderungen der DB")}</dt><dd className="amp-satz">{rahmen6.anforderungen.length ? rahmen6.anforderungen.join(", ") : tt("alle")}</dd></div>
                 <div className="amp-zeile"><dt className="amp-feld">{tt("Baustellen")}</dt><dd className="amp-satz">{mappe.baustellen.map((b) => b.aNummer).join(", ")}</dd></div>
               </dl>
               {paket
