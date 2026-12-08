@@ -3003,6 +3003,16 @@
    "fiche": "docs/schalter/kraftstoff-lexoffice-schon-da-1208.md",
    "migration": "20261208032000_kraftstoff_lexoffice_schon_da.sql",
    "bemerkung": "08.12 (M3, ordre de la propriétaire « quand un Beleg est déjà dans Lexoffice ça doit être signalé ») : clé lue par le client (lexofficeStatus.js), par la fonction de bord lexoffice-tankbeleg (index.ts, même lecture de read_from que la clé Zuschnitt) et par les fonctions NEUVES de 20261208032000 (aucune fonction existante redéfinie). AUS (clé absente) = écran, lecture et passage d hier ; les fonctions neuves rendent 55000 / [] / {}. AN = pastille « In Lexoffice ✓ (TB-…, date) » à la place de la Freigabe ; avant tout POST, recherche voucherlist (purchaseinvoice/purchasecreditnote, date ±3 j, cache par passage, 2 req/s) d un voucher du même montant au cent à ±1 jour (ni voided, ni un autre TB-…) → statut bereits_in_lexoffice, rien créé, actions Doch senden / Als erledigt markieren ; bouton Büro « Mit Lexoffice abgleichen » (à blanc, pg_net → edge {aktion: abgleichen}, jamais un POST). Comptage à blanc : docs/schalter/kraftstoff-lexoffice-schon-da-1208-zaehlen.sql. Inverse : supabase/rollback/20261208032000_kraftstoff_lexoffice_schon_da_inverse.sql (55000 sous la clé AN ; bereits → wartet_freigabe). Livrée pour AN après déploiement edge + migration et le comptage à blanc."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "ln:offenbach_signal_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/ln-offenbach-signal-1208.md",
+   "migration": "20261208003400_ln_offenbach_signal.sql",
+   "bemerkung": "08.12 (M3-LN, lot ln-offenbach-signal, audits du 07.12) : clé serveur ET client. AUS (clé absente) = les déclencheurs de ln_mail_eingang ne font rien, ln_offenbach_ln_fehlt_pruefen rend {aus}, l'import Rechnungsausgang reste réservé à lohn, LN-Versand sans « Stand je KW », le catalogue netz-vorschlaege d'hier (même objet). AN = Glocke « Rücklauf eingegangen — zuordnen » (dispo:lnb) à l'arrivée d'un retour, retirée à la confirmation / au rejet ; Glocke ln_ruecklauf_bestaetigt (fait du Netz) ; liens proposés R39 / S109 (stufe ≤ 1, « offen » jusqu'au « Ja ») ; Glocke « LN der KW n noch nicht erzeugt » (lnb + chefin, pg_cron lundi 05:30 UTC, exige aussi ln:projekt_buero_1203) ; import Rechnungsausgang pour lnb dans LN-Management ; Stand je KW. Aucune paie, aucun DELETE. Inverse : supabase/rollback/20261208003400_ln_offenbach_signal_inverse.sql (55000 sous la clé AN). Règle d'allumage 08.12 : livrée allumable ; geste d'allumage par M3 (fiche)."
   }
  ]
 }

@@ -19,7 +19,8 @@ import { kennungAus } from "./ablauf.js";
 import { DRAHT_VORSCHLAEGE, DRAHT_QE_1202, DRAHT_QE_SCHALTER, T2_SCHALTER, DRAHT_T45_1204, DRAHT_T45_SCHALTER } from "../../lib/zwilling/drahtVorschlaege.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // M9 (02.12) : liens QE derrière netz:draht_qe_1202 (hier : DRAHT_VORSCHLAEGE seul) ; M10 (04.12) : + T2_SCHALTER (lot T2), + DRAHT_T45_* (lots T4b + T5)
 import { gleichlaufSignalWegAn, mitGleichlaufSignalWeg } from "./zwillingGleichlaufSignalWeg.js";
 import { t15Schalter, t15Draht, t15FristText, T15_FAKT } from "../../lib/zwilling/drahtT15.js";   // M10-A16b (04.12) intégration 6, lot T15 : le lien S103 (hier : —)   // M10 (04.12) lot G3 (hier : sans)
-import { t15bisSchalter, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";   // M40-P8 (06.12) lot T15-bis : les textes de S104–S108 sous netz:signale_server_plan_1204 (hier : —)
+import { t15bisSchalter, t15bisDraht } from "../../lib/zwilling/drahtT15bis.js";
+import { lnOffenbachSchalter, lnOffenbachDraht } from "../../lib/zwilling/drahtLnOffenbach1208.js";   // M3-LN (08.12) : les textes de R39 + S109 sous ln:offenbach_signal_1208 (hier : —)   // M40-P8 (06.12) lot T15-bis : les textes de S104–S108 sous netz:signale_server_plan_1204 (hier : —)
 import { regelVon } from "../../lib/entscheidungen.js";
 import { AUFGABEN_KETTE_TEXT } from "../ketten/aufgabenKetteText.js";   // M40-P8 (06.12) netz-libelles-alt ③ : le titre d'une chaîne (déjà importé par zwillingKetteFusion.js)   // M40-P8 (06.12) netz-libelles-alt ② : le texte d'une règle (le titre de la décision que l'app montre déjà) ; déjà importé par vorrat.js, aucun cycle
 import { zwillingSchrittEndeAn, mitSchrittEnde } from "./zwillingSchrittEnde.js";   // M10 (04.12) lot T1 (hier : sans)
@@ -266,7 +267,7 @@ export function vorschlagText(v, { modelle = [], funktionen = [] } = {}) {
   else { ereignis = lesbar(typ); art = "Vorgang"; }
   const woche = sorte === "glocke" ? wochenText(objekt) : "";
   const quelle = `${QUELLE_TEXT[sorte] || lesbar(sorte) || "Quelle"}${ereignis ? ` · ${ereignis}` : ""}`;
-  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id)) || t15Draht(txt(v && v.draht_id), netzT15Schalter()) || t15bisDraht(txt(v && v.draht_id), netzT15bisSchalter());   // M40-P8 (06.12) lot T15-bis : S104–S108 seulement sous leur clé (hier : —)   // M10-A16b lot T15 : S103 seulement sous sa clé (hier : sans)   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
+  const d = DRAHT.get(txt(v && v.draht_id)) || (netzDrahtQeAn() ? DRAHT_QE.get(txt(v && v.draht_id)) : undefined) || drahtT45(txt(v && v.draht_id)) || t15Draht(txt(v && v.draht_id), netzT15Schalter()) || t15bisDraht(txt(v && v.draht_id), netzT15bisSchalter()) || lnOffenbachDraht(txt(v && v.draht_id), netzLnOffenbachSchalter());   // M3-LN (08.12) : R39 + S109 seulement sous leur clé   // M40-P8 (06.12) lot T15-bis : S104–S108 seulement sous leur clé (hier : —)   // M10-A16b lot T15 : S103 seulement sous sa clé (hier : sans)   // M9 (02.12) : un lien QE seulement clé AN (hier : DRAHT seul) ; M10 (04.12) : S100–S102 seulement sous leur clé
   return Object.freeze({ titel, anlass: woche ? `${art}, ${woche}` : art, anlassRoh: txt(v && v.anlass), quelle, wenn: d ? wennText(d.wenn) : "", art: tun,
     vorlageFehlt: tun === "starten" && (!m || !!m.archiviert || !!m.archiviert_am) });
 }
@@ -558,6 +559,10 @@ export function netzT15Schalter() {
  *  que le serveur) ; toute erreur = AUS (hier : —). */
 export function netzT15bisSchalter() {
   return t15bisSchalter((k) => schalterAn(k) === true);
+}
+/** M3-LN (08.12) : true|false pour ln:offenbach_signal_1208, lu par `schalterAn` ; toute erreur = AUS (hier : —). */
+export function netzLnOffenbachSchalter() {
+  return lnOffenbachSchalter((k) => schalterAn(k) === true);
 }
 function drahtT45(id) {
   if (!DRAHT_T45.has(id)) return undefined;

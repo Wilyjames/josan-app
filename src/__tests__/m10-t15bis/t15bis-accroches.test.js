@@ -77,7 +77,7 @@ describe("③ l'edge netz-vorschlaege", () => {
     expect(src).toMatch(/import \{ t15bisSchalter, drahtKatalogT15bis \} from "\.\.\/\.\.\/\.\.\/src\/lib\/zwilling\/drahtT15bis\.js";/);
     const i = (re) => src.search(re);
     expect(i(/const t15bis = t15bisSchalter\(karte\);/)).toBeGreaterThan(i(/const karte = await karteLesen\(sb\);/));
-    expect(src).toMatch(/vorschlaege: drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), t2 \}\);/);
+    expect(src).toMatch(/vorschlaege: drahtKatalogLnOffenbach\(drahtKatalogT15bis\(drahtKatalogT15\(drahtKatalog\(qeAn, t2, t45\), t15\), t15bis\), lnOffenbach\), t2 \}\);/);   // M3-LN (08.12) : + l\'enveloppe R39 + S109 (même objet AUS) (hier : …, t15bis), t2 });)
     expect(src.match(/karteLesen\(sb\)/g)).toHaveLength(1);
     expect(src.match(/const t15bis = /g)).toHaveLength(1);
     expect(src).not.toMatch(/tagesbericht_netz_ereignisse_plan/);   // aucun appel de groupe ajouté pour T15-bis
@@ -91,6 +91,6 @@ describe("③ l'edge netz-vorschlaege", () => {
     const an = drahtKatalogT15bis(drahtKatalogT15(DV.drahtKatalog(false), null), t15bisSchalter({ [CLE]: "an" }));
     expect(an.slice(-IDS.length).map((d) => d.id)).toEqual(IDS);
     expect(Object.values(T15BIS_FAKTEN).every((f) => an.some((d) => d.von === `ereignis:${f}`))).toBe(true);
-    expect(NL.LAUF_VERSION).toBe("netz-vorschlaege 2026-12-06.1");
+    expect(NL.LAUF_VERSION).toBe("netz-vorschlaege 2026-12-08.1")   /* M3-LN (08.12) : témoin du redéploiement (R39 + S109) (hier : 2026-12-06.1) */;
   });
 });
