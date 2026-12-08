@@ -96,9 +96,10 @@ const semaine = () => ({
 });
 describe("1208 · LN-Management : ces journées redeviennent « LN fehlt »", () => {
   const tag = (liste, d) => liste.find((e) => e.d === d) || {};
-  it("« digital » sans fichier : needsLn false (AUS) → true (AN)", () => {
+  // un dépôt non accepté reste dans la file (needsLn) des deux côtés ; ce qui change, c'est qu'il n'est plus « eingereicht »
+  it("« digital » sans fichier : « eingereicht » (AUS) → « angefordert » (AN)", () => {
     const r = beide(() => { const e = tag(lnManagementListe(semaine(), { [K(2)]: DIGITAL }), 2); return [e.lnStatus, e.needsLn]; });
-    expect(r.aus).toEqual(["eingereicht", false]);
+    expect(r.aus).toEqual(["eingereicht", true]);
     expect(r.an).toEqual(["angefordert", true]);
   });
   it("LNW du plan à signer (Entwurf vide) : plus compté ; signé : compté", () => {
