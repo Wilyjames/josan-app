@@ -52,7 +52,7 @@ export const ZWMA_CSS = `
 .zwma-raster{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:900px){.zwma-raster{grid-template-columns:1fr 1fr}}
 `;
-export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? document : null) {
+export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? document : null) { // eslint-disable-line react-refresh/only-export-components
   if (!doc || !doc.head || !doc.createElement) return false;
   if (doc.getElementById && doc.getElementById("zwma-stil")) return false;
   const st = doc.createElement("style");
@@ -63,7 +63,7 @@ export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? docume
 }
 
 /** Ouvre l'écran du geste : un onglet MA (/ma/<tab>) ou une vue du bureau ; la coque relit l'adresse (popstate) et juge. */
-export function geheZu(ziel, fenster = typeof window !== "undefined" ? window : null) {
+export function geheZu(ziel, fenster = typeof window !== "undefined" ? window : null) { // eslint-disable-line react-refresh/only-export-components
   if (!ziel || !fenster) return false;
   const pfad = ziel.tab ? maAdresseBauen(ziel.tab) : ziel.view ? adresseBauen({ view: ziel.view }) : null;
   if (!pfad) return false;

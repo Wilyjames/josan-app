@@ -587,7 +587,8 @@ export function ketteBauen({ ma, heute, sicht = "ma", quellen = {} } = {}) {
 const RETENUE_IDS = /^(kf-abzug|vorschuss|bussgeld|mat-verlust):/;
 function ohneFremdeBetraege(f) {
   if (!f.betrag || RETENUE_IDS.test(f.id)) return f;
-  const { betrag: _b, ...rest } = f;
+  const rest = { ...f };
+  delete rest.betrag;
   return rest;
 }
 
