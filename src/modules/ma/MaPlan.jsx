@@ -41,7 +41,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 import { KLAERUNG_QK, klaerungRepository } from "../ln/klaerung.js";
 import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../ln/lnMonatSperre.js";
 import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
-import { lohnKlaerungRepository } from "../lohn/klaerung.js";
+// M3 08.12 (audit Lohn n°5) : `lohnKlaerungRepository` n'est plus appelé d'ici (mois clos → cloche dispo:lohn seule) — ligne gardée
 import { cbarKlasse, naechsteAktion, ohneEmoji, startZeit, wochenBlickTage } from "./maPlanLogik.js";
 import { MaErinnerungen, MaFreieTage, MaIcon, MaTreffpunkt } from "./maPlanSchirm.jsx";
 import { MaWocheKalender } from "./maWocheKalender.jsx";
@@ -176,7 +176,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
           titel:"Ist-Zeit nach Monatsabschluss",
           text:`${name} · ${monthLabel(mon)} · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohn"}});
         toast(tt("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet."));
-      }catch(err){toast(tt("Korrektur NICHT gemeldet — bitte erneut versuchen oder die Lohnabteilung direkt ansprechen."),"err");return false;}
+      }catch(err){console.warn("[ma] Korrektur-Glocke",err);toast(tt("Korrektur NICHT gemeldet — bitte erneut versuchen oder die Lohnabteilung direkt ansprechen."),"err");return false;}
       return;
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.

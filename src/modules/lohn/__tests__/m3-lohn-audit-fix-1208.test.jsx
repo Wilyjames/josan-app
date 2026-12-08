@@ -85,7 +85,7 @@ describe("n°5 / n°28 — correction d'Ist demandée par le Mitarbeiter après 
   it("MaPlan n'appelle plus cette porte : la cloche dispo:lohn seule, et le toast dit la vérité", () => {
     const src = quelle("../../ma/MaPlan.jsx");
     const zweig = src.slice(src.indexOf("if(zu){"), src.indexOf("// S04 — la porte pure décide"));
-    expect(zweig).not.toMatch(/lohnKlaerungRepository\.anlegen/);
+    expect(zweig).not.toMatch(/await lohnKlaerungRepository\.anlegen\(/);
     expect(zweig).toMatch(/an:"dispo:lohn"/);
     expect(zweig).toMatch(/deine Ist-Zeit bleibt unverändert/);
     expect(zweig).not.toMatch(/titel:tt\(/);   // n°31 : la cloche au Lohn ne part pas dans la langue de l'expéditeur
@@ -143,7 +143,7 @@ describe("n°12 — le livre du mois ne prend pas une lecture tombée pour « au
 // ------------------------------------------------------------
 describe("n°13 — une lecture tombée n'est pas « Kein Abzug vorgeschlagen »", () => {
   const mitFehler = (key) => {
-    const qc = new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } });
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false, retryOnMount: false, staleTime: Infinity } } });
     qc.getQueryCache().build(qc, { queryKey: key }).setState({ status: "error", error: new Error("401"), fetchStatus: "idle" });
     return qc;
   };

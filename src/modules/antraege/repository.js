@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09) import { auditFix1208An } from "../lohn/auditFix1208.js"; import { sperreFailClosedAn, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";   // M3 08.12 audit Lohn (n°16, 22, 27)
+import { stornoGleicherMonat } from "./schalter.js"; import { auditFix1208An } from "../lohn/auditFix1208.js"; import { sperreFailClosedAn, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,

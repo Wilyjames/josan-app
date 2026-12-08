@@ -157,9 +157,13 @@ describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne mo
     const bloc = APP.slice(APP.indexOf("const saveIst=async(e,dd,von,bis)=>"),
       APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 3300);
     // LOT C 11.11 (P002-7) : la lecture est toujours faite et attendue, mais 800 ms au plus (hors ligne elle durait 7 s).
-    expect(bloc).toMatch(/await Promise\.race\(\[abschlussRepository\.istGeschlossen\(mon\),new Promise\(r=>setTimeout\(\(\)=>r\(false\),800\)\)\]\)/);
+    // M3 08.12 (audit Lohn n°28) : la lecture est nommée `lesung` ; la course de 800 ms reste le chemin AUS de lohn:audit_fix_1208.
+    expect(bloc).toMatch(/const lesung=mon\?abschlussRepository\.istGeschlossen\(mon\):null/);
+    expect(bloc).toMatch(/Promise\.race\(\[lesung,new Promise\(r=>setTimeout\(\(\)=>r\(false\),800\)\)\]\)/);
     expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
-    expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);
+    // M3 08.12 (audit Lohn n°5) : la porte de la Klärung refuse tout cas neuf dans un mois CLOS (L08) — l'aiguillage
+    // passe par la cloche `dispo:lohn` seule, que le Mitarbeiter peut écrire (banc src/modules/lohn/__tests__/m3-lohn-audit-fix-1208).
+    expect(bloc).toMatch(/await notificationsRepository\.sende\(\{an:"dispo:lohn",typ:"lohn_klaerung"/);
     // …et l'écriture ordinaire n'a lieu QUE si le mois est ouvert (return avant).
     // 16.10.2026 · BUGS-947 · L01 — CETTE MESURE CITAIT DEUX FORMES, ET LES
     // DEUX ONT DERIVE : la sortie du chemin ferme etait cherchee comme
@@ -171,7 +175,7 @@ describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne mo
     // l'ecriture ordinaire. On le derive des deux reperes qui le portent
     // vraiment — l'ouverture du cas de Klaerung, et l'ecriture de l'Ist —
     // sans rien dire de leur orthographe.
-    const iKlaerung = bloc.indexOf("lohnKlaerungRepository.anlegen(");
+    const iKlaerung = bloc.indexOf('an:"dispo:lohn",typ:"lohn_klaerung"');   // M3 08.12 n°5 : le repère du chemin fermé
     const iSortie = bloc.indexOf("return;", iKlaerung);
     const iSchreiben = bloc.search(/setIst\(/);
     expect(iKlaerung, "le mois clos n'ouvre plus de cas de Klärung").toBeGreaterThan(-1);
