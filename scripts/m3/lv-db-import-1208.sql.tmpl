@@ -1,0 +1,109 @@
+-- =============================================================================
+-- 08.12.2026 · M3 — LV DB : les 4 LV « josan-lv/1 » (G011513010…013, Vergabe 26FEI88159) dans state:projekte.
+-- GÉNÉRÉ par scripts/m3/lv-db-sql.mjs à partir de scripts/m3/lv-db-import-1208.sql.tmpl — ne pas éditer à la main.
+--
+-- La valeur nouvelle vient de scripts/m3/lv-db-laden.mjs (les fonctions de l'écran : lvJsonLesen,
+-- lvDbVorschau, lvDbAnwenden de src/modules/projekte/lvDb.js, enveloppe de projekteRepository.aendern).
+-- Ce bloc fait ce que fait l'écriture de l'app (supabase.js#set, CAS) :
+--   UPDATE app_state SET value = <JSON.stringify>, version = version + 1, updated_at = now()
+--   WHERE key = 'state:projekte' AND version = <version lue>
+-- … sous SELECT … FOR UPDATE, et refuse (raise : rien n'est changé) si la version, ou le md5 de la valeur
+-- (colonne text), n'est plus celle à partir de laquelle la nouvelle valeur a été calculée.
+-- Les déclencheurs d'app_state (miroirs, kv_zeilen sous schreib_zeile.projekte, Realtime) suivent comme
+-- pour une écriture de l'app. JAMAIS de DELETE ; aucun projet ni Los n'est retiré.
+-- Traces (best-effort, n'annulent jamais l'écriture) :
+--   · event_log via public.log_event('projekte.lv_db_import_1208', …) ;
+--   · la ligne de Verlauf que l'app pose (aendern → logEreignis domaene projekte, aktion projekt_geaendert,
+--     ref { projektId, felder: [vertrag, lose] }), une par projet, seulement si le journal est en table
+--     (read_from.verlauf ∈ tables|dual) et allumé (read_from["verlauf:ganz"] ≠ "aus") — comme l'app.
+-- Anzahl : __ANZAHL__ · G-Nummern : __G_NUMMERN_TEXT__ · version lue : __VERSION__
+-- =============================================================================
+do $lvdb1208$
+declare
+  v_row      record;
+  v_typ      text;
+  v_version  bigint := __VERSION__;
+  v_md5_alt  text   := '__MD5_EIN__';
+  v_md5_neu  text   := '__MD5_NEU__';
+  v_neu      text   := __NEU_JSON__;
+  v_meta     jsonb  := __META_JSON__::jsonb;
+  v_n        int;
+  v_karte    jsonb;
+  v_pid      text;
+  v_ts       text := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
+begin
+  if md5(v_neu) <> v_md5_neu then
+    raise exception 'lv_db_import_1208 : la valeur injectée est abîmée (md5) — rien n''est changé';
+  end if;
+  if jsonb_typeof(v_neu::jsonb) <> 'array' then
+    raise exception 'lv_db_import_1208 : la valeur nouvelle n''est pas un tableau — rien n''est changé';
+  end if;
+
+  select key, value, version into v_row from public.app_state where key = 'state:projekte' for update;
+  if not found then
+    raise exception 'lv_db_import_1208 : state:projekte absent — rien n''est changé';
+  end if;
+  if v_row.version is distinct from v_version then
+    raise exception 'lv_db_import_1208 : state:projekte est en version % (lue : %) — quelqu''un a écrit entre-temps, rien n''est changé ; relire et rejouer le script', v_row.version, v_version using errcode = 'P0001';
+  end if;
+
+  v_typ := pg_typeof(v_row.value)::text;   -- app_state.value est text en prod (baseline 20260717000000) ; jsonb toléré
+  if v_typ not in ('text', 'jsonb', 'json') then
+    raise exception 'lv_db_import_1208 : app_state.value de type % inattendu — rien n''est changé', v_typ;
+  end if;
+  if v_typ = 'text' and md5(v_row.value::text) <> v_md5_alt then
+    raise exception 'lv_db_import_1208 : la valeur en base n''est pas celle lue par le script (md5) — rien n''est changé' using errcode = 'P0001';
+  end if;
+  if jsonb_array_length(v_neu::jsonb) <> jsonb_array_length(v_row.value::jsonb) then
+    raise exception 'lv_db_import_1208 : nombre de projets différent — rien n''est changé';
+  end if;
+
+  execute format('update public.app_state set value = $1::%s, version = coalesce(version, 0) + 1, updated_at = now() '
+                 'where key = ''state:projekte'' and version is not distinct from $2', v_typ)
+    using v_neu, v_version;
+  get diagnostics v_n = row_count;
+  if v_n <> 1 then
+    raise exception 'lv_db_import_1208 : % ligne(s) écrite(s) au lieu d''une — rien n''est changé', v_n using errcode = 'P0001';
+  end if;
+  raise notice 'lv_db_import_1208 : state:projekte version % → %, % LV (%)', v_version, v_version + 1, v_meta -> 'anzahl', v_meta -> 'g_nummern';
+
+  -- trace au journal standard (event_log), best-effort
+  if to_regprocedure('public.log_event(text,text,uuid,jsonb,text)') is not null then
+    begin
+      perform public.log_event('projekte.lv_db_import_1208', 'app_state', null,
+        jsonb_build_object('anzahl', v_meta -> 'anzahl', 'g_nummern', v_meta -> 'g_nummern',
+                           'key', 'state:projekte', 'projekte', v_meta -> 'projekte',
+                           'version_vorher', v_version, 'version_nachher', v_version + 1),
+        'lv-db-import:1208');
+    exception when others then
+      raise notice 'lv_db_import_1208 : trace event_log non posée (%)', sqlerrm;
+    end;
+  else
+    raise notice 'lv_db_import_1208 : public.log_event absent — trace sautée';
+  end if;
+
+  -- la ligne de Verlauf de projekteRepository.aendern (logEreignis « projekt_geaendert »), comme verlauf_anhaengen la pose
+  begin
+    select c.value::jsonb into v_karte from public.app_config c where c.key = 'read_from';
+    v_karte := coalesce(v_karte, '{}'::jsonb);
+    if coalesce(v_karte ->> 'verlauf:ganz', '') = 'aus' then
+      raise notice 'lv_db_import_1208 : Verlauf éteint (verlauf:ganz = aus) — comme l''app, aucune ligne';
+    elsif coalesce(v_karte ->> 'verlauf', '') not in ('tables', 'dual') then
+      raise notice 'lv_db_import_1208 : Verlauf au KV (read_from.verlauf = %) — ligne non posée (l''app l''écrirait dans state:eventlog)', coalesce(v_karte ->> 'verlauf', 'kv');
+    else
+      for v_pid in select jsonb_array_elements_text(v_meta -> 'projekte') loop
+        insert into public.event_idempotenz (idempotenz_key) values ('verlauf:lvdb1208-' || v_pid) on conflict do nothing;
+        if found then
+          insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, payload, demo, idempotenz_key, quelle_key)
+          values (now(), 'projekte.projekt_geaendert', 'projekte', 'projekt_geaendert', null, 'M3 · LV-DB-Import 1208', null,
+                  jsonb_build_object('projektId', v_pid, 'felder', jsonb_build_array('vertrag', 'lose'))::text,
+                  jsonb_build_object('id', 'lvdb1208-' || v_pid, 'akteur_client', 'M3 · LV-DB-Import 1208', 'ts_client', v_ts),
+                  false, 'verlauf:lvdb1208-' || v_pid, 'verlauf');
+        end if;
+      end loop;
+    end if;
+  exception when others then
+    raise notice 'lv_db_import_1208 : ligne de Verlauf non posée (%)', sqlerrm;
+  end;
+end
+$lvdb1208$;
