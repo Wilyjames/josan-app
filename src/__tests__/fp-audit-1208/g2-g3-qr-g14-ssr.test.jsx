@@ -62,7 +62,7 @@ describe("G3 — QR scanné par un autre que le conducteur courant", () => {
 
 describe("G14 — la ligne de l'Ereignis montre la déclaration du MA (clé fuhrpark:audit_fix_1208)", () => {
   it("la ligne d'angaben rend sorte, moment, lieu et motif tardif", async () => {
-    const { SchadenAngabenZeile } = await import("../../modules/fuhrpark/components/SchadenAngaben.jsx");
+    const { SchadenAngabenZeile } = await import("../../modules/fuhrpark/components/BussgeldTeil.jsx");
     const h = renderToStaticMarkup(<SchadenAngabenZeile e={{ id: "e1", schadenArt: "unfall", zeitpunkt: "2026-12-01T09:30:00.000Z", ort: "Parkplatz Lager", spaetGrund: "Urlaub" }} />);
     expect(h).toMatch(/Unfall/); expect(h).toMatch(/Parkplatz Lager/); expect(h).toMatch(/Urlaub/); expect(h).toMatch(/10:30/);
   });

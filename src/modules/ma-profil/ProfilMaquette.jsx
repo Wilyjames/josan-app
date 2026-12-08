@@ -61,9 +61,7 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
-import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208
-import MeineAbzuege from "../fuhrpark/components/MeineAbzuege.jsx";
-import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
+import { PROFIL_STIL } from "./profilStil.js"; import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   /* AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208 */ import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden, { MeineAbzuege } from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -380,10 +378,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
   const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const panneMelden = async (fz) => {
-    if (nurLesen) return sperrHinweis(); const foto = panneFoto;   // BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne
-    if (panneFotoPrep) { toast(tt("Foto wird vorbereitet … bitte kurz warten"), "warn"); return; }   // AUDIT 08.12 (G4) : la panne ne part plus sans la photo en cours
-    if (panneLauf.current) return; panneLauf.current = true;   // G4 : double appui — une seule boîte, un seul envoi
-    try {
+    if (nurLesen) return sperrHinweis(); const foto = panneFoto; /* BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne */ if (panneFotoPrep) { toast(tt("Foto wird vorbereitet … bitte kurz warten"), "warn"); return; } if (panneLauf.current) return; panneLauf.current = true; try {   // AUDIT 08.12 (G4) : la panne ne part plus sans la photo en cours ; double appui — une seule boîte, un seul envoi
     panneRufRef.current = null;
     const a = await frage({ titel: tt("Panne melden"), gefahr: false,
       text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
@@ -394,8 +389,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })(); const fa = foto ? await fotosAblegen([foto], `Panne-${fz.kennzeichen || fz.id}`) : { ids: [], ohneNetz: false };
       await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) }); panneRufRef.current = null; setPanneFoto(null);
       const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0, fotoWartet: !!fa.wartend }); toast(tt(q.text), q.art);
-    } catch (e) { toast(tt(e.message), "err"); }
-    } finally { panneLauf.current = false; }
+    } catch (e) { toast(tt(e.message), "err"); } } finally { panneLauf.current = false; }
   };
   const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
   const anfrageSenden = async () => {
@@ -820,8 +814,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(auditFix1208An() ? (x.art || "Panne") : "Panne")}{auditFix1208An() && x.datum ? " · " + dateLabel(x.datum) : ""}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
               {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(auditFix1208An() && x.entscheidung ? x.entscheidung : x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
             </div>
-          : null}
-        {!fp.laedt && !fp.fehler && auditFix1208An() && <MeineAbzuege maId={me.id} />}{/* AUDIT 08.12 (G15, clé) : SA retenue Fuhrpark, statut et montant, lecture seule */}
+          : null}{!fp.laedt && !fp.fehler && auditFix1208An() && <MeineAbzuege maId={me.id} />}{/* AUDIT 08.12 (G15, clé) : SA retenue Fuhrpark, statut et montant, lecture seule */}
       </div>
     </section>);
   const sUnterk = (

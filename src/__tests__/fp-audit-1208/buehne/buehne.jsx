@@ -21,11 +21,9 @@ import TankBlattBeleg from "../../../modules/maB3/TankBlattBeleg.jsx";
 import { TankBlattNotfall } from "../../../modules/maB3/TankNachtraeglich.jsx";
 import { TeilUpload } from "../../../modules/kraftstoff/components/Teilbelege.jsx";
 import { VerlustMaBlatt } from "../../../modules/material/components/VerlustMaMelden.jsx";
-import { BussgeldZeileTeil } from "../../../modules/fuhrpark/components/BussgeldTeil.jsx";
-import { SchadenAngabenZeile } from "../../../modules/fuhrpark/components/SchadenAngaben.jsx";
-import SchadenMelden from "../../../modules/fuhrpark/components/SchadenMelden.jsx";
+import { BussgeldZeileTeil, SchadenAngabenZeile } from "../../../modules/fuhrpark/components/BussgeldTeil.jsx";
+import SchadenMelden, { MeineAbzuege } from "../../../modules/fuhrpark/components/SchadenMelden.jsx";
 import FahrzeugProtokollSheet from "../../../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx";
-import MeineAbzuege from "../../../modules/fuhrpark/components/MeineAbzuege.jsx";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { PROFIL_STIL } from "../../../modules/ma-profil/profilStil.js";
 

@@ -82,24 +82,14 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
 
   const alleAutoUebernehmen = async () => {
     if (!gruppen.auto.length) return;
-    if (auditFix1208An()) {   // C5 (clé) : un refus n'arrête plus le lot, et le compte dit ce qui est fait et ce qui ne l'est pas
-      setBusy(true);
-      let ok = 0; const fehl = [];
-      for (const t of gruppen.auto) {
-        if (!t.autoKey) continue;
-        try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)")); ok++; }
-        catch (e) { fehl.push((e && e.message) || "Fehler"); }
-      }
-      if (fehl.length) toast && toast(`${ok} ${tt("von")} ${ok + fehl.length} ${tt("Tankbelege automatisch zugeordnet")} — ${fehl.length} ${tt("nicht")}: ${[...new Set(fehl)].join(" · ")}`, "err");
-      else toast && toast(`✓ ${ok} ${tt("Tankbelege automatisch zugeordnet")}`);
-      setBusy(false);
-      return;
-    }
+    // AUDIT 08.12 (C5, clé fuhrpark:audit_fix_1208) : un refus n'arrête plus le lot, et le compte dit ce qui est fait et ce qui ne l'est pas.
+    const c5 = auditFix1208An(); let ok = 0; const fehl = [];
     setBusy(true);
     try {
       for (const t of gruppen.auto)
-        if (t.autoKey) await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)"));
-      toast && toast(`✓ ${gruppen.auto.length} ${tt("Tankbelege automatisch zugeordnet")}`);
+        if (t.autoKey) { try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)")); ok++; } catch (e) { if (!c5) throw e; fehl.push((e && e.message) || "Fehler"); } }
+      if (fehl.length) toast && toast(`${ok} ${tt("von")} ${ok + fehl.length} ${tt("Tankbelege automatisch zugeordnet")} — ${fehl.length} ${tt("nicht")}: ${[...new Set(fehl)].join(" · ")}`, "err");
+      else toast && toast(`✓ ${c5 ? ok : gruppen.auto.length} ${tt("Tankbelege automatisch zugeordnet")}`);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };

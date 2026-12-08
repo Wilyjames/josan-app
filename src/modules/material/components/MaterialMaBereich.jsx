@@ -158,6 +158,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const fotoIdFuer = (id) => kartenFotoIds.current[id] || (kartenFotoIds.current[id] = neueUebergabeFotoId());
   const karteGeste = async (id, fn) => {
     if (kartenLauf.current.has(id)) return;
+    if (uebergabeDetails[id]?.vorbereitung) { toast && toast(tt("Foto wird vorbereitet … bitte kurz warten"), "warn"); return; }   // G6 : la remise attend la photo en préparation
     kartenLauf.current.add(id); setKartenBusy((x) => ({ ...x, [id]: true }));
     try { await fn(); } finally { kartenLauf.current.delete(id); setKartenBusy((x) => { const n = { ...x }; delete n[id]; return n; }); }
   };
@@ -338,7 +339,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   déjà traduite visiblement active tant que la photo n'est pas
                   ouverte, puisqu'elle dit déjà quoi faire. Elle se décide au
                   même endroit. */}
-              <button className="ma-mat-return" disabled={nurLesen||!!kartenBusy[b.id]||!!uebergabeDetails[b.id]?.vorbereitung||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="voll"
+              <button className="ma-mat-return" disabled={nurLesen||(!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft)} aria-busy={!!kartenBusy[b.id]||undefined} data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="voll"
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>karteGeste(b.id,async()=>{
                 if(nurLesen)return;
                 const d=uebergabeDetails[b.id]||{};
@@ -348,7 +349,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}})}>✓ {tt("Alles annehmen")}</button>
               {!uebergabeDetails[b.id]?.teil
                 ?<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teil" disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
-                :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen||!!kartenBusy[b.id]||!!uebergabeDetails[b.id]?.vorbereitung} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>karteGeste(b.id,async()=>{
+                :<button className="btn-ghost sm" data-anker="material-ma-uebergabe-bestaetigen" data-id={b.id} data-wert="teilweise" disabled={nurLesen} aria-busy={!!kartenBusy[b.id]||undefined} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onClick={()=>karteGeste(b.id,async()=>{
                   if(nurLesen)return;
                   const d=uebergabeDetails[b.id]||{}; if(!clean(d.notiz)){toast&&toast(tt(MA_GRUND_PFLICHT),"err");return;} /* BA-05 · DÉCISION M1 (12.11.2026, option B) : le motif se dit AVANT l'envoi, par issue, même hors ligne — la dette ci-dessous est tranchée. */
                   // DETTE (17.09.2026) — CORRECTIF DE BALAYAGE RETIRÉ ICI.
@@ -387,7 +388,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     toast&&toast(strittigAuf
                       ?`${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}`
                       :tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}})}>◐ {tt("Teilannahme bestätigen")}</button>}
-              <button className="btn-ghost sm" disabled={nurLesen||!!kartenBusy[b.id]||!!uebergabeDetails[b.id]?.vorbereitung}
+              <button className="btn-ghost sm" disabled={nurLesen} aria-busy={!!kartenBusy[b.id]||undefined}
                 title={nurLesen?tt(MA_ANSICHT_SPERRWORT):clean(uebergabeDetails[b.id]?.notiz)?undefined:tt(MA_GRUND_PFLICHT)}
                 onClick={()=>karteGeste(b.id,async()=>{
                 if(nurLesen)return;

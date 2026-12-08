@@ -76,8 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
-import { auditFix1208An } from "../auditFix1208.js"; import { SchadenAngabenZeile } from "./SchadenAngaben.jsx";   // AUDIT 08.12 (G14, G16) : clé fuhrpark:audit_fix_1208
-import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
+import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
@@ -1270,8 +1269,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
   const [postfach, setPostfach] = useState(null);
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
   const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen");
-  const beantworten = async (a, entscheidung = null) => {
-    // AUDIT 08.12 (G16, clé fuhrpark:audit_fix_1208) : « bewilligt » / « abgelehnt », réponse OBLIGATOIRE.
+  const beantworten = async (a, entscheidung = null) => {   // AUDIT 08.12 (G16, clé fuhrpark:audit_fix_1208) : « bewilligt » / « abgelehnt », réponse OBLIGATOIRE
     // La réponse part chez le Mitarbeiter : annuler la boîte n'envoie RIEN.
     // Un `window.prompt` annulé rendait `null`, que le `|| ""` transformait en
     // réponse vide — la demande était close sans qu'un mot lui soit dit.
@@ -1279,8 +1277,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
       titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
       details: a.grund || a.text || undefined,   // R33 : die Anfrage trägt `grund` (repository.js#fahrzeugAnfrageStellen), nie `text`
       eingabe: { label: entscheidung ? tt("Antwort an den Mitarbeiter (Pflicht)") : "Antwort an den Mitarbeiter", mehrzeilig: true, ...(entscheidung ? { pflicht: true } : {}) },
-      okLabel: entscheidung === "bewilligt" ? tt("Bewilligen") : entscheidung === "abgelehnt" ? tt("Ablehnen") : tt("Antworten & erledigen"),
-      ...(entscheidung === "abgelehnt" ? { gefahr: true } : {}),
+      okLabel: entscheidung === "bewilligt" ? tt("Bewilligen") : entscheidung === "abgelehnt" ? tt("Ablehnen") : tt("Antworten & erledigen"), ...(entscheidung === "abgelehnt" ? { gefahr: true } : {}),
     });
     if (!r.ok) return;
     const antwort = r.text;

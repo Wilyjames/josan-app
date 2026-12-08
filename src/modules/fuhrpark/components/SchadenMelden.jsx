@@ -11,7 +11,8 @@ import { queryClient } from "../../../data/queryClient.js";
 import { fuhrparkRepository } from "../repository.js";
 import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "../fotoAnhang.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { auditFix1208An } from "../auditFix1208.js";   // AUDIT 08.12 (C3, clé fuhrpark:audit_fix_1208)
+import { auditFix1208An } from "../auditFix1208.js";
+import { useNotifications } from "../../notifications/hooks.js"; import { berlinDatum } from "../../../lib/dates.js"; import { meineAbzugMeldungen } from "../meineAbzuege.js";   // AUDIT 08.12 (G15)   // AUDIT 08.12 (C3, clé fuhrpark:audit_fix_1208)
 import { schadenJedesFahrzeugAn, schadenHandfahrtAn, genutzteFahrzeuge, schadenFehler, SCHADEN_ARTEN, SCHADEN_ART_WORT, SCHADEN_TEXTE, SCHADEN_MAX_TAGE, unfallVerletztHinweis } from "../schadenMelden.js"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn } from "../../../data/backendFlag.js";   // audit L6 (30.11) · C35 : le blessé est renvoyé au Verbandbuch (AUS fuhrpark:unfall_verletzt_hinweis_1130 : rien)
 
 /** AUDIT 08.12 (G5) : la clef d'UNE déclaration, gardée d'un essai à l'autre. */
@@ -81,4 +82,26 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
         {liste.length > 0 && <button type="button" className="mx-btn pri" disabled={busy || fotoPrep || !clean(text)} data-anker="fuhrpark-schaden-senden" onClick={senden}>{tt("Melden")}</button>}
       </div>
     </div>);
+}
+
+// ============================================================
+//  AUDIT 08.12.2026 (G15) — LA RETENUE FUHRPARK, LUE PAR LE MA LUI-MÊME.
+//  Les cloches « Lohnabzug » (Bußgeld, Selbstbeteiligung) visaient l'onglet
+//  Anträge, où rien ne les montre. Le MA ne lit ni l'Ereignis (il n'en est
+//  pas le déclarant) ni la clé de paie (lohn.select seul) : ce qu'il lit, ce
+//  sont SES avis — un par retenue (même id d'avis du « vorgeschlagen » à la
+//  décision), qui portent le statut et le montant. On les montre ici, en
+//  lecture seule, dans la carte « Mein Fahrzeug ». Sous la clé
+//  fuhrpark:audit_fix_1208 (ProfilMaquette ne monte ce bloc qu'allumée).
+// ============================================================
+export function MeineAbzuege({ maId }) {
+  const g = useNotifications({ art: "ma", id: maId || null });
+  const liste = meineAbzugMeldungen(g.list);
+  if (!maId || !liste.length) return null;
+  return (
+    <div className="mx-prof-meld" data-anker="fuhrpark-meine-abzuege-ma">
+      <div className="lbl">{tt("Lohnabzüge aus dem Fuhrpark")}</div>
+      {liste.map((x) => <div key={x.id} className="hint" data-id={x.id}><b>{tt(x.titel)}</b>{x.text ? " · " + x.text : ""}{x.zeit ? " · " + berlinDatum(x.zeit) : ""}</div>)}
+    </div>
+  );
 }

@@ -1,4 +1,4 @@
-// AUDIT 08.12.2026 (G15) — la lecture pure des avis « Lohnabzug » d'un MA (affichés par components/MeineAbzuege.jsx).
+// AUDIT 08.12.2026 (G15) — la lecture pure des avis « Lohnabzug » d'un MA (affichés par components/SchadenMelden.jsx (MeineAbzuege)).
 export const ABZUG_GLOCKE_TYP = "fuhrpark_lohnabzug";
 
 /** Les avis de retenue d'UN MA, un par retenue (le plus récent), du plus récent au plus ancien. */

@@ -38,18 +38,13 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
   const sperre = useRef(einmalig());
   const waehlen = async (ev) => {
     const files = [...(ev.target.files || [])]; ev.target.value = "";
-    if (!files.length) return;
-    // AUDIT 08.12 (G9) : un fichier refusé ne fait plus tomber les autres ; il se nomme.
-    setVorbereitung((n) => n + 1);
-    try {
-      const { ok, abgelehnt } = await dateienVorbereiten(files, (f) => prepFile(f, 1600));
-      if (ok.length) { idsRef.current = null; setFotos((alt) => [...alt, ...ok]); }
-      if (abgelehnt.length) toast && toast(abgelehntText(abgelehnt, tt), "err");
-    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
+    if (!files.length) return; setVorbereitung((n) => n + 1);   // AUDIT 08.12 (G9) : chaque fichier seul — un refus ne fait plus tomber les autres, il se nomme ; l'envoi attend la préparation
+    try { const { ok, abgelehnt } = await dateienVorbereiten(files, (f) => prepFile(f, 1600)); if (ok.length) { idsRef.current = null; setFotos((alt) => [...alt, ...ok]); } if (abgelehnt.length) throw new Error(abgelehntText(abgelehnt, tt)); }
+    catch (err) { toast && toast(err.message, "err"); } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
-  const fehler = vorbereitung > 0 ? VORBEREITUNG_TEXT : notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);
+  const fehler = notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);
   const senden = async () => {
-    if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+    if (fehler) { toast && toast(tt(fehler), "warn"); return; } if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // G9
     if (!sperre.current.nehmen()) return;   // AUDIT 08.12 (G9) : double appui
     setBusy(true);
     try {
@@ -92,11 +87,11 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
             {FAHRT_MOTIVE.map((m) => <option key={m.id} value={m.id}>{tt(m.wort)}</option>)}
           </JosanWahl></label>
         <label className="mx-fld">{tt("Was ist passiert? (Pflicht)")}<textarea rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-t04="grund" /></label>
-        {fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}
+        {fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}{vorbereitung > 0 && <p className="mx-nk-h" data-t04="vorbereitung">{tt(VORBEREITUNG_TEXT)}</p>}
       </div>
       <div className="mx-sh-f">
         <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>
-        <button type="button" className="mx-btn gold" data-a="tkNotfallSenden" disabled={busy || !!fehler} title={busy ? tt("Wird gerade gesendet") : fehler ? tt(fehler) : undefined} onClick={senden}>{busy ? tt("Wird gesendet …") : tt("Senden")}</button>
+        <button type="button" className="mx-btn gold" data-a="tkNotfallSenden" disabled={busy || !!fehler} title={busy ? tt("Wird gerade gesendet") : fehler ? tt(fehler) : undefined} onClick={senden} {...(vorbereitung > 0 && !busy ? { disabled: true, title: tt(VORBEREITUNG_TEXT) } : {})}>{busy ? tt("Wird gesendet …") : vorbereitung > 0 ? tt(VORBEREITUNG_TEXT) : tt("Senden")}</button>
       </div>
     </>
   );
