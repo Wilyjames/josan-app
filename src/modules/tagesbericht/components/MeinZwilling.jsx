@@ -20,7 +20,7 @@ import { ablaufGesten } from "../ablaufRepository.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import { tagesberichtRepository, istFehler } from "../repository.js";
 import { VORRAT_STANDARD } from "../vorrat.js";
-import { meinZwillingPremiumAn, meinProfilSchritteAn } from "../schalter.js";
+import { meinZwillingPremiumAn, meinProfilSchritteAn, meinFokusAn } from "../schalter.js"; import MeinZwillingFokus from "./MeinZwillingFokus.jsx";   // M3 hotfix 08.12 : sous zwilling:mein_fokus_1208 (AUS : jamais rendu) — import statique, même paquet
 import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";
 import { viaText } from "../meinZwillingTag.js";   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
@@ -117,6 +117,11 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
       <button type="button" className="tb-knopf" disabled={laeuft} data-geste="mz-erneut-laden" onClick={async () => { setLaeuft(true); try { await laden(); } finally { setLaeuft(false); } }}>{tt("Erneut laden")}</button>
     </div>
   );
+  if (meinFokusAn()) {   // M3 hotfix 08.12, clé zwilling:mein_fokus_1208 : toute la largeur, ce qui est listé est compté, cartes par Vorgang (AUS : la suite, à l'octet)
+    return <MeinZwillingFokus daten={daten} fehlerKnoten={nichtGelesen} heute={heute} titel={MZ_TITEL} satz={MZ_SATZ} leerText={MZ_LEER} meldung={meldung} laeuft={laeuft}
+      melden={melden} quittieren={quittieren} {...(daten && !istFehler(daten) ? { daten: { ...daten, signale: liste(daten.signale).map((g) => ({ ...g, text: signalText(g.typ) })) } } : {})}
+      {...(netzLesen ? { netzLesen } : {})} />;
+  }
   if (meinZwillingPremiumAn()) {   // hotfix 05.12, clé ui:mein_zwilling_premium_1205 : le rendu seul change (mêmes données, mêmes gestes)
     if (!daten) return <MeinZwillingPremiumHinweis titel={MZ_TITEL} satz={MZ_SATZ} heute={heute} kind={<p className="tb-hinweis" role="status">{tt("Wird geladen …")}</p>} />;
     if (istFehler(daten)) return <MeinZwillingPremiumHinweis titel={MZ_TITEL} satz={MZ_SATZ} heute={heute} kind={<>{nichtGelesen}</>} />;

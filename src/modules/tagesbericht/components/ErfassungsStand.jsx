@@ -36,6 +36,7 @@ import { STAND_ANSICHT, tagesberichtDesignAn, tagesberichtStandSiebenAn, tagesbe
 //  (AUS : l'attribut absent, les octets d'hier) — les règles .tb-modul[data-design] la touchent comme l'onglet du Team.
 const designAn = () => { try { return tagesberichtDesignAn() === true; } catch { return false; } };
 import { STAND_ZEITRAEUME, erinnerungText, offenText, standListe, tagKurz, zeitraumFuer, standZeitraumLabel, standVormonat } from "../erinnerung.js";   // M9 (30.11) : + standZeitraumLabel (hier : sans) ; M9 (01.12) : + standVormonat
+import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 
 export const STAND_LEITSATZ = "Wer ist mit dem Tagesbericht nicht auf dem Laufenden?";
 export const GRUND_HEUTE = "Heute schon erinnert";
@@ -158,7 +159,7 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
   const leer = !laedt && !fehler && stand && !verzug.length && !aktuell.length;
   const zeilenProps = { ich, vorschau, onVorschau, onSenden, onAbbrechen, onNachtragen, laeuft, meldung };
   return (
-    <div className="tb-modul tb-stand" data-anker="tagesbericht.stand" data-design={designAn() ? "ja" : undefined}>
+    <div className="tb-modul tb-stand" data-anker="tagesbericht.stand" data-design={designAn() ? "ja" : undefined} {...breitAttr()}>
       {!bandAn && (
         <p className="tb-kopf-unter" data-anker="tagesbericht.stand.titel">
           <strong>{tt("Tagesbericht · Stand")}</strong> · <span className="tb-leitsatz">{tt(STAND_LEITSATZ)}</span>
@@ -178,6 +179,7 @@ export function ErfassungsStandAnsicht({ art = "woche", onArt = () => {}, stand 
       {leer && <p className="tb-hinweis">{tt("Im Zeitraum ist niemand zugeordnet.")}</p>}
       <Gruppe id="stand-verzug" titel="Nicht auf dem Laufenden" zeilen={verzug} {...zeilenProps} />
       <Gruppe id="stand-aktuell" titel="Auf dem Laufenden" zeilen={aktuell} {...zeilenProps} />
+      {breitStil()}
     </div>
   );
 }

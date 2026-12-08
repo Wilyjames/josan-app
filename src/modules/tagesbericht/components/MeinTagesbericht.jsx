@@ -90,6 +90,7 @@ import MiniWoche from "./MiniWoche.jsx";
 import { useSchrift } from "./SchriftWahl.jsx";   // M9 schrift2 : la paire vit dans chaque Kasten (ThemaKarte)
 // DESIGN TB.2 n° 15 / 16 : les cases de la colonne de contexte que TagEditor remplit par un portail (clé design, vue Tag).
 import { KontextFachContext } from "../kontextFach.js";
+import { breitAttr, breitStil } from "../bueroBreite.jsx";   // M3 hotfix 08.12 : toute la largeur sous zwilling:mein_fokus_1208 (AUS : {} / null)
 
 const SPEICHER_KEY = "tagesbericht:ansicht";
 const REITER_TEXT = { jahr: "Jahr", monat: "Monat", kw: "KW", tag: "Tag" };
@@ -413,7 +414,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
     const unten = uebergabe ? nachPanel.slice(0, -1) : nachPanel;
     // NIT1 (L4) / NIT-C (L5/L6) : posés un par un ({oben[0]}, {unten[0]}{unten[1]}), jamais en tableau sans key
     return (
-      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} data-tagkopf={designFrueh && !fehler ? "ja" : undefined} {...schrift.attribute}>
+      <div className="tb-modul" data-design="ja" data-band={bandDa ? "ja" : undefined} data-tagkopf={designFrueh && !fehler ? "ja" : undefined} {...schrift.attribute} {...breitAttr()}>
         {/* 2e passe (n° 8) : vue Tag, sa saisie, clé design — la date et ses flèches ‹ › vivent dans l'en-tête du jour
           (TagEditor) : data-tagkopf, posé ICI selon la vue, fait taire la barre de période d'au-dessus (hier : :has dans la
           feuille). La barre reste MONTÉE (même charpente d'enfants pour Tag, KW, Monat, Jahr : R1) ; en cas d'erreur de
@@ -490,6 +491,7 @@ export default function MeinTagesbericht({ profil = null, nurLesen = false, name
           <div data-zwei="fuss" data-anker="tagesbericht.kontext-fuss">{hinweisTeil}</div>
         </div>
         <p className="tb-leitsatz tb-leitsatz-fuss">{tt(LEITSATZ)}</p>
+        {breitStil()}
       </div>
     );
   }

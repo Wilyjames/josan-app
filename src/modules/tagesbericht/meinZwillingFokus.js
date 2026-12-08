@@ -1,0 +1,75 @@
+// « Mein digitaler Zwilling · Fokus » (hotfix M3 08.12, clé zwilling:mein_fokus_1208) : la logique pure de l'écran
+// (statut de Frist, éléments à plat triés par Frist, compteurs = la liste, groupes par Vorgang). Rendu : components/MeinZwillingFokus.jsx.
+import { tt } from "../../i18n.js";
+import { viaText } from "./meinZwillingTag.js";
+
+export const liste = (v) => (Array.isArray(v) ? v : []);
+export const iso = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x || "")) ? String(x).slice(0, 10) : "");
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const tagNr = (d) => { const [j, m, t] = d.split("-").map(Number); return Date.UTC(j, m - 1, t) / 86400000; };
+export const kurz = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`;
+export const wochentag = (d) => { const [j, m, t] = d.split("-").map(Number); return WT[new Date(Date.UTC(j, m - 1, t)).getUTCDay()]; };
+
+/** Le statut de Frist d'une date ISO par rapport au jour du serveur : ueberfaellig | heute | woche | spaeter | ohne. */
+export function fristStatus(frist, heute) {
+  const f = iso(frist); const h = iso(heute);
+  if (!f || !h) return "ohne";
+  const d = tagNr(f) - tagNr(h);
+  if (d < 0) return "ueberfaellig";
+  if (d === 0) return "heute";
+  const [j, m, t] = h.split("-").map(Number);
+  const isoWt = (new Date(Date.UTC(j, m - 1, t)).getUTCDay() + 6) % 7;   // 0 = lundi
+  return d <= 6 - isoWt ? "woche" : "spaeter";
+}
+
+export const BADGE = {
+  ueberfaellig: (f) => `${tt("Überfällig")} · ${kurz(f)}`,
+  heute: () => tt("Heute fällig"),
+  woche: (f) => `${tt(wochentag(f))} ${kurz(f)}`,
+  spaeter: (f) => `${tt(wochentag(f))} ${kurz(f)}`,
+  ohne: () => tt("Ohne Frist"),
+};
+
+/** Tous les éléments à faire, à plat, dans un même format ; les étapes du moteur déjà listées par la lecture du jumeau
+ *  (même Ablauf, même n°, même titre) ne sont pas répétées. */
+export function fokusEintraege({ schritte = [], netz = [], auftraege = [] } = {}, heute = "") {
+  const aus = [];
+  const gesehen = new Set();
+  for (const z of liste(schritte)) {
+    gesehen.add(`${z.name}|${z.nr}|${z.titel}`);
+    aus.push({ key: `a:${z.aufgabe_id}`, art: "schritt", z, vorgang: z.name || tt("Ablauf"), nr: z.nr, anzahl: z.anzahl, titel: z.titel,
+      frist: iso(z.frist), meta: `${z.funktion || ""}${viaText(z)}` });
+  }
+  for (const z of liste(netz)) {
+    const name = z.name || z.ablauf;
+    if (gesehen.has(`${name}|${z.nr}|${z.titel}`)) continue;
+    aus.push({ key: `n:${z.vorgang}`, art: "netz", z, vorgang: name, nr: z.nr, anzahl: z.anzahl, titel: z.titel || "",
+      frist: iso(z.frist), meta: `${z.funktion || ""}${z.via === "profil" ? ` · ${tt("über Profil")}` : ""}` });
+  }
+  for (const a of liste(auftraege)) {
+    if (a.empfang && a.empfang.art) continue;
+    aus.push({ key: `t:${a.id}`, art: "auftrag", z: a, vorgang: tt("Auftrag"), titel: a.titel || tt("Auftrag"), frist: iso(a.frist),
+      meta: `${a.funktion || ""}${a.als === "vertretung" ? ` · ${tt("in Vertretung")}` : ""}` });
+  }
+  for (const e of aus) e.status = fristStatus(e.frist, heute);
+  const rang = (e) => (e.frist ? tagNr(e.frist) : Number.MAX_SAFE_INTEGER);
+  aus.sort((a, b) => rang(a) - rang(b) || String(a.vorgang).localeCompare(String(b.vorgang), "de") || String(a.titel).localeCompare(String(b.titel), "de"));
+  return aus;
+}
+
+/** Les compteurs de la tête : ce qui est listé, rien d'autre. */
+export function fokusZahlen(eintraege) {
+  const n = (s) => eintraege.filter((e) => s.includes(e.status)).length;
+  return { offen: eintraege.length, ueberfaellig: n(["ueberfaellig"]), heute: n(["heute"]), woche: n(["heute", "woche"]) };
+}
+
+/** Les cartes par Vorgang, dans l'ordre de la première Frist. */
+export function fokusGruppen(eintraege) {
+  const m = new Map();
+  for (const e of eintraege) {
+    const k = `${e.art === "auftrag" ? "t" : "v"}:${e.vorgang}`;
+    if (!m.has(k)) m.set(k, { key: k, vorgang: e.vorgang, art: e.art, eintraege: [] });
+    m.get(k).eintraege.push(e);
+  }
+  return [...m.values()];
+}
