@@ -1609,7 +1609,8 @@ const kv = {
     // (`bewegungStornieren`) demande déjà ce verrou ; l'aller le devait aussi.
     // Après le droit et après l'idempotence (K035) : une porte qui juge le
     // magasin avant le droit a déjà ouvert.
-    await monatsTor(a ? monatDerAnfrage(a) : monatAus(tx.createdAt)); const rest = rund2(-rueckforderungBetrag(a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
+    // AUDIT 08.12 (G17) : le mois jugé est celui de l ÉCRITURE (aujourd hui, Berlin), plus celui de la demande — une avance d un mois clos se constate encore.
+    await monatsTor(String(berlinTag(jetzt) || jetzt).slice(0, 7)); const rest = rund2(-rueckforderungBetrag(a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
     const bewegung = { id: uid(), maId, betrag: rest, grund: "storno_vorschuss",
       refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
@@ -1961,13 +1962,13 @@ const kv = {
     // confirmation, elle, refusera. Le refus arrive donc là où il se comprend.
     // S52 (05.09.2026) : le refus du mois clos nomme le mois SUIVANT — la
     // retenue n'oblige personne à rouvrir une clôture pour être portée.
-    const abzugMonat = String(monat || monatKey()).slice(0, 7);
+    const abzugMonat = await ersterNichtGeschlossenerMonat(String(monat || monatKey()).slice(0, 7));   // AUDIT 08.12 (G1) : directement le premier mois ouvert (la paie libérée, elle, se juge à la confirmation)
     const weiter = folgeMonat(abzugMonat);
     await monatsTor(abzugMonat, weiter ? `den Abzug auf ${weiter} buchen` : "");
     const jetzt = new Date().toISOString();
     const neu = {
       id: uid(), maId, maName: maName || null,
-      betrag: schuld, monat: monat || monatKey(),
+      betrag: schuld, monat: abzugMonat,   // AUDIT 08.12 (G1) : le mois ouvert retenu
       grund: clean(grund) || "Tankbeleg-Differenz",
       status: "vorgeschlagen",
       // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
@@ -2964,7 +2965,7 @@ const _kraftstoffRepositoryRoh = {
     // a une demande : si elle manque, on ne devine pas son mois, on refuse.
     const aRueck = (S.anfragen || []).find((x) => x.id === anfrageId) || null;
     if (!aRueck) throw new Error("Anfrage nicht gefunden"); if (rgAn && !istGenehmigt(aRueck.status)) throw new Error(RUECKZAHLUNG_NUR_GENEHMIGT_TEXT + " (Status " + (aRueck.status || "–") + ")");   // D4 (e4rr) sous EIN : l écran ne propose que les Anfragen genehmigt ; la porte et le serveur (trg_12) aussi
-    await monatsTor(monatDerAnfrage(aRueck));
+    await monatsTor(String(berlinTag(new Date().toISOString()) || "").slice(0, 7));   // AUDIT 08.12 (G17) : le mois de la RÉCLAMATION (aujourd'hui), plus celui de la demande — une Anfrage d'un mois clos se réclame encore
     const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
       betrag: Math.round((+betrag || 0) * 100) / 100, grund: grund || null,
       status: "offen", createdAt: new Date().toISOString(), wer: bearbeiter || null };
@@ -3004,8 +3005,11 @@ const _kraftstoffRepositoryRoh = {
     //  de figer. Le module l'annonçait de lui-même (l.199-205) : « les portes
     //  anciennes restent à câbler ». Celle-ci l'est.
     // ------------------------------------------------------------
-    const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null;
-    await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt));
+    // AUDIT 08.12 (G17) : « zurückgezahlt » (l'argent est rendu) ne touche aucun mois — plus de contrôle ;
+    // `mitLohn` pose sa ligne dans le PREMIER mois ouvert (`rueckzahlungsLohnzeile`). Les autres quittances (une
+    // « Aufrechnung » sans ligne de paie, « fehlendes Geld gebucht ») gardent la garde d'hier : le mois de la demande.
+    const zurueckgezahlt = (clean(art) || "zurückgezahlt") === "zurückgezahlt";
+    if (!mitLohn && !zurueckgezahlt) { const aRz = (S.anfragen || []).find((x) => x.id === alt.anfrageId) || null; await monatsTor(aRz ? monatDerAnfrage(aRz) : monatAus(alt.createdAt)); }
     // 11.11.2026 (M1.c-kraft, M3) : l'avance déjà portée au compte comme « fehlendes Geld » (dette, qui ira à un Lohnabzug)
     // ne se reprend pas une seconde fois sur la paie. La quittance sans paie reste ouverte ; l'autre chemin : défaire
     // d'abord l'écriture (`bewegungStornieren`).
@@ -3614,7 +3618,7 @@ async function rueckzahlungsLohnzeile(rz, bearbeiter) {
   // `lohnabzugBestaetigen`, pas pour cette sœur : la ligne tombait dans le mois courant même libéré pour cet homme.
   // Même report (`lohnabzugZielMonat`), même alerte au Lohn. Et le mois est celui de BERLIN, plus le mois UTC.
   const gewuenscht = String(berlinTag(jetzt) || jetzt).slice(0, 7);
-  const monat = await lohnabzugZielMonat(gewuenscht, rz.maId);
+  const monat = await ersterOffenerLohnMonat(gewuenscht, rz.maId);   // AUDIT 08.12 (G17) : premier mois ni libéré ni clos
   await monatsTor(monat);
   return { id: uid(), maId: rz.maId, maName: rz.maName || null, betrag: rund2(rz.betrag), monat, ...(monat !== gewuenscht ? { verschobenVon: gewuenscht } : {}),
     grund: "Rückzahlung Kraftstoff" + (clean(rz.grund) ? " · " + clean(rz.grund) : ""),
@@ -3656,6 +3660,28 @@ export async function lohnabzugZielMonat(monat, maId) {
   let ziel = ym;
   for (let i = 0; i < 12 && frei(ziel); i++) ziel = naechsterMonat(ziel);
   return ziel;
+}
+/** AUDIT 08.12 (G1, G17) — le PREMIER mois de paie ouvert pour cet homme à
+ *  partir de `monat` : ni libéré (`lohnabzugZielMonat`), ni clos (Abschluss).
+ *  12 pas au plus ; lecture du mois illisible : on s'arrête là (la porte jugera). */
+/** AUDIT 08.12 (G1) — le premier mois NON CLOS (Abschluss) à partir de `monat`, 12 pas au plus. */
+export async function ersterNichtGeschlossenerMonat(monat) {
+  let m = String(monat || "").slice(0, 7);
+  for (let i = 0; i < 12 && /^\d{4}-\d{2}$/.test(m); i++) {
+    let zu; try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return m; }
+    if (!zu) return m;
+    m = naechsterMonat(m);
+  }
+  return m;
+}
+export async function ersterOffenerLohnMonat(monat, maId) {
+  let m = await lohnabzugZielMonat(monat, maId);
+  for (let i = 0; i < 12 && /^\d{4}-\d{2}$/.test(String(m || "")); i++) {
+    let zu; try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return m; }
+    if (!zu) return m;
+    m = await lohnabzugZielMonat(naechsterMonat(m), maId);
+  }
+  return m;
 }
 const LOHN_FREIGABE_KEY_KS = "state:lohnfreigabe";   // = lohn/repository.js#LOHN_FREIGABE_KEY (pas d'import : la paie importe déjà la moitié de la maison)
 

@@ -19,7 +19,10 @@ import { heuteIso, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js";
-import { bussgeldAbzugAn, abzugArtFuerEreignis, abzugVorschlagFehler, abzugVorschlagSatz, ABZUG_ARTEN } from "./bussgeld.js";
+import { bussgeldAbzugAn, abzugArtFuerEreignis, abzugVorschlagFehler, abzugVorschlagSatz, ABZUG_ARTEN, lohnEntscheidungFuer } from "./bussgeld.js";
+import { lohnEntscheidungenLesen } from "./lohnEntscheidung.js";   // AUDIT 08.12 (B1) : la décision du Lohn, en lecture seule
+import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (G15) : la cloche du MA mène à sa carte « Mein Fahrzeug » (clé)
+const maAbzugZiel = () => (auditFix1208An() ? { tab: "profil" } : { tab: "antr" });
 
 const FUHRPARK_KEY = "state:fuhrpark";   // = repository.js#FUHRPARK_KEY
 const LEER = { fahrzeuge: [], ereignisse: [] };
@@ -45,6 +48,21 @@ async function monatsWache(monat, was) {
   try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return; }
   if (zu) throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);
 }
+const naechsterMonatFp = (ym) => { const [y, m] = String(ym).split("-").map(Number); return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); };
+/** AUDIT 08.12 (G1) — le PREMIER mois ouvert à partir du mois demandé (12 au
+ *  plus) : une retenue proposée sur un mois clos part directement sur le
+ *  suivant ouvert, au lieu d'un refus. Lecture illisible : le mois demandé. */
+async function ersterOffenerMonat(monat) {
+  let m = String(monat || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(m)) return m;
+  for (let i = 0; i < 12; i++) {
+    let zu;
+    try { zu = !!(await abschlussRepository.istGeschlossen(m)); } catch { return m; }
+    if (!zu) return m;
+    m = naechsterMonatFp(m);
+  }
+  return m;
+}
 
 const _roh = {
   // ---------- T07 — Lohnabzug VORSCHLAGEN (le Lohn décide) ----------
@@ -59,9 +77,10 @@ const _roh = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
     if (!e) throw new Error("Ereignis nicht gefunden");
-    const f = abzugVorschlagFehler(e, { betrag, grund });
+    const entscheidungen = e.abzug && e.abzug.status === "vorgeschlagen" ? await lohnEntscheidungenLesen([e.abzug.id]) : [];   // B1 : un refus du Lohn rouvre l'Ereignis
+    const f = abzugVorschlagFehler(e, { betrag, grund, entscheidungen });
     if (f) throw new Error(f);
-    const abzugMonat = String(monat || heuteIso()).slice(0, 7);
+    const abzugMonat = await ersterOffenerMonat(String(monat || heuteIso()).slice(0, 7));   // G1 : directement le premier mois ouvert
     await monatsWache(abzugMonat, "Lohnabzug für diesen Monat vorschlagen");
     const art = abzugArtFuerEreignis(e);
     const fz = (S.fahrzeuge || []).find((x) => x && x.id === e.fahrzeugId) || {};
@@ -77,7 +96,7 @@ const _roh = {
     await fpMelden({ an: "ma:" + satz.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + satz.id,
       titel: `${ABZUG_ARTEN[art]}: Abzug vom Lohn vorgeschlagen`,
       text: `${euro(satz.betrag)} — ${satz.grund}. Der Beleg liegt bei. Die Lohnbuchhaltung prüft; du wirst informiert.`,
-      dateiId: satz.dateiId, dateien: satz.dateiId ? [satz.dateiId] : undefined, ziel: { tab: "antr" } });
+      dateiId: satz.dateiId, dateien: satz.dateiId ? [satz.dateiId] : undefined, ziel: maAbzugZiel() });
     await spure({ aktion: "fuhrpark_lohnabzug_vorgeschlagen", ref: e.id, vorher: null, nachher: "vorgeschlagen",
       dateien: satz.dateiId ? [satz.dateiId] : undefined,
       details: { art, mitarbeiter: satz.maName || satz.maId, betrag: euro(satz.betrag), monat: satz.monat, grund: satz.grund, wer: bearbeiter || null } });
@@ -94,11 +113,17 @@ const _roh = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
     if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
+    // AUDIT 08.12 (B1) : la décision du Lohn fait foi — une retenue confirmée
+    // est dans la paie, un refus est déjà dit au MA. On ne retire plus rien.
+    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen([e.abzug.id]));
+    if (entschieden) throw new Error(entschieden.status === "bestaetigt"
+      ? `Die Lohnbuchhaltung hat den Abzug bereits bestätigt (Lohn ${entschieden.monat || "—"}) — Zurückziehen nicht mehr möglich`
+      : "Die Lohnbuchhaltung hat den Abzug bereits abgelehnt — es gibt nichts zurückzuziehen");
     const neu = { ...e, abzug: { ...e.abzug, status: "zurueckgezogen", zurueckgezogenVon: bearbeiter || null,
       zurueckgezogenAm: new Date().toISOString(), zurueckGrund: clean(grund) } };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) }); if (glockeZurueckAn()) imHintergrund(() => nachUnterwegs("fp-lohnabzug:" + e.abzug.id).then(() => notificationsRepository.zurueckziehen("fp-lohnabzug:" + e.abzug.id)), "[fuhrpark] notification zurückziehen");   // NUIT 21.11 (n°91) : la cloche « Lohnabzug prüfen » du Lohn part avec la proposition retirée
     await fpMelden({ an: "ma:" + e.abzug.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + e.abzug.id,
-      titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: { tab: "antr" } });
+      titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: maAbzugZiel() });
     await spure({ aktion: "fuhrpark_lohnabzug_zurueckgezogen", ref: e.id, grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen",
       details: { mitarbeiter: e.abzug.maName || e.abzug.maId, betrag: euro(e.abzug.betrag), wer: bearbeiter || null } });
     return neu;
