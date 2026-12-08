@@ -68,7 +68,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
-  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);/* P002-4 (décision n° 5) : « digital erfasst ✓ » seulement si la porte serveur l admet — même question que le Plan maDesign2 */const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
+  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);/* M3 08.12 : plus de « digital erfasst ✓ » (ordre de la propriétaire) — ni question à la porte serveur, ni bouton */const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
