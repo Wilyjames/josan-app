@@ -186,7 +186,7 @@ export function wasText(status) {
 }
 
 /** Une proposition du réseau (tagesbericht_netz_vorschlaege_lesen) → une carte « Wartet auf dich ». */
-export function vorschlagKarte(v, { modelle = [], funktionen = [] } = {}) {
+export function vorschlagKarte(v, { modelle = [], funktionen = [], kontext = "" } = {}) {   // M3 (08.12) : + kontext (netz:vorschlag_eindeutig_1208 AN seulement ; AUS : jamais passé, la carte d'hier)
   const t = vorschlagText(v, { modelle, funktionen });
   const name = ablaufName(v.ablauf_id, modelle);
   const s = schritt(v.ablauf_id, v.nr, modelle);
@@ -198,7 +198,8 @@ export function vorschlagKarte(v, { modelle = [], funktionen = [] } = {}) {
   else { satz = gross(`${zit(name)} prüfen`); jaFolge = VERMERKT_FOLGE; }
   return Object.freeze({ key: `v:${txt(v.id)}`, quelle: "vorschlag", roh: v, ic: t.art === "starten" ? "🚀" : t.art === "beenden" ? "🏁" : "✔️",
     satz: ohneTechnik(satz), ablauf: ohneTechnik(name), anlass: ohneTechnik(t.anlass), jaFolge, neinFolge: COCKPIT_TEXT.nein_folge,
-    stufe: "fragt", jaGesperrt: !!t.vorlageFehlt, gesperrtText: t.vorlageFehlt ? COCKPIT_TEXT.vorlage_fehlt : "" });
+    stufe: "fragt", jaGesperrt: !!t.vorlageFehlt, gesperrtText: t.vorlageFehlt ? COCKPIT_TEXT.vorlage_fehlt : "",
+    ...(ohneTechnik(kontext) ? { kontext: ohneTechnik(kontext) } : {}) });
 }
 
 /** Une proposition du moteur (netz_leitung_lesen.offen) → une carte « Wartet auf dich ». */
@@ -309,11 +310,11 @@ export function statusAus({ echt = null, leitung = null, versionen = null } = {}
 }
 
 /** Tout le Cockpit, en mots. */
-export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null, echt = null, versionen = null, modelle = [], funktionen = [], heute = "", fehler = [], automatik = null } = {}) {
+export function cockpitSicht({ laufend = [], vorschlaege = null, leitung = null, echt = null, versionen = null, modelle = [], funktionen = [], heute = "", fehler = [], automatik = null, kontext = null } = {}) {   // M3 (08.12) : + kontext (v → texte ; netz:vorschlag_eindeutig_1208 AN seulement)
   const status = statusAus({ echt, leitung, versionen });
   const testmodus = status === "test" || status === "pausiert" || (istObj(leitung) && leitung.testmodus === true);
   const warten = [
-    ...liste(vorschlaege).filter((v) => istObj(v) && txt(v.id)).map((v) => vorschlagKarte(v, { modelle, funktionen })),
+    ...liste(vorschlaege).filter((v) => istObj(v) && txt(v.id)).map((v) => vorschlagKarte(v, { modelle, funktionen, ...(typeof kontext === "function" ? { kontext: kontext(v) } : {}) })),
     ...liste(leitung && leitung.offen).filter((a) => istObj(a) && /^pt_[0-9a-f]{12}$/.test(txt(a.ref))).map((a) => motorKarte(a, { modelle, funktionen, testmodus })),
   ];
   const laufen = liste(laufend).map(laufKarte).filter(Boolean);

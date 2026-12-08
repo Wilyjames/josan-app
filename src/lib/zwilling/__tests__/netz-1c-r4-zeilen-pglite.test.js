@@ -67,7 +67,11 @@ describe("R4 · chaque ligne du noyau passe le contrôle de la base", () => {
     expect(lauf.zaehler.abgewiesen).toBe(0);
     const r = await schreiben(lauf.zeilen, lauf.zaehler);
     expect(r.ungueltig).toBe(0);
-    expect(r.neu + r.schon_da).toBe(lauf.zeilen.length);
+    // M3 (08.12) 20261208014700 : une Glocke fz_protokoll ne vaut que pour l'Ablauf du TYPE du protocole ; ce monde n'a aucun
+    // protocole dans state:fuhrpark → ses lignes R17 / R18 sont « unpassend » (comptées, jamais écrites) (hier : neu + schon_da seuls)
+    const fz = lauf.zeilen.filter((z) => z.quelle === "glocke:fz_protokoll" && ["fahrzeug_nehmen", "fahrzeug_rueckgabe"].includes(z.ablauf_id)).length;
+    expect(r.unpassend || 0).toBe(fz);
+    expect(r.neu + r.schon_da + (r.unpassend || 0)).toBe(lauf.zeilen.length);
   });
 
   it("② la cause : l'id d'objet d'une Glocke ; assaini, il est stable et passe", () => {

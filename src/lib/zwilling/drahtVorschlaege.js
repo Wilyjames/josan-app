@@ -374,3 +374,11 @@ function antragArtKatalog(basis) {
   T2_ANTRAG_KATALOG.set(basis, neu);
   return neu;
 }
+
+/** M3 (08.12) · R17 / R18 — LE TYPE DU PROTOCOLE ROUTE LA GLOCKE fz_protokoll (capture de la propriétaire : la même carte dix
+ *  fois). La Glocke ne porte pas le type ; la porte serveur qui écrit les propositions (tagesbericht_netz_vorschlaege_schreiben,
+ *  20261208014700) le lit dans le protocole et applique CETTE table : Übernahme → fahrzeug_nehmen (R17), Rückgabe →
+ *  fahrzeug_rueckgabe (R18) ; la Glocke jumelle « fz-protokoll-ma:<id> » vaut la primaire « fz-protokoll:<id> » (une
+ *  proposition par protocole). Miroir exact du SQL : banc netz-vorschlag-eindeutig-1208-pglite. Les objets du catalogue ne
+ *  changent pas (même `wenn`, même `id`). */
+export const FZ_PROTOKOLL_ART = Object.freeze({ fahrzeug_nehmen: "uebernahme", fahrzeug_rueckgabe: "rueckgabe" });
