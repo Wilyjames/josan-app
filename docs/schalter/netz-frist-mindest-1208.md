@@ -75,8 +75,28 @@ Werktage) lösen Erinnerung → Vertretung → Leitung → GF und « Aufgabe esk
   Überfällig: 19 → 1. « Aufgabe eskaliert » für Ketten-Aufgaben heute fällig: 60 → **22** (nur die gesetzlichen, je Poseur + GF).
   « Aufgabe überfällig / heute fällig »: 28 → 10.
 
-## Reihenfolge (Vorschlag)
-Pose → Schlüssel AN → `anwenden(true)` lesen → `anwenden(false)`.
+## Lieferzustand: AN (Regel der Eigentümerin vom 08.12)
+Entschieden (statt « nach Entscheidung »): N = 14; die drei Grenzfälle oben werden **verlängert** (keine gesetzliche Frist);
+die Liste der gesetzlichen Schritte ist die obige. **Lohn**: kein Lohnbetrag ändert sich unter AN — es ändern sich nur Fristen
+und Erinnerungen von Ablauf-Schritten; keine Lohn-Tabelle wird gelesen, keine Lohnberechnung berührt; die Lohn-Schritte mit
+gesetzlicher Fälligkeit (Monatsabschluss #1, #5, #6, #7) bleiben unverändert.
+
+```sql
+-- Allumage (Prod, nach 20261208021000 und NACH dem Bereinigen von netz:vorgang_eindeutig_1208)
+insert into public.app_config (key, value) values ('netz_frist_mindest', '{"tage": 14}'::jsonb)
+  on conflict (key) do nothing;
+insert into public.app_config (key, value) values ('read_from', '{"netz:frist_mindest_1208": "an"}'::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value;
+select public.netz_frist_mindest_anwenden(true);    -- Zählung: vorgaenge.aendern = 34 (nach Bereinigen), erinnern 5; aufgaben.aendern = 19
+select public.netz_frist_mindest_anwenden(false);   -- hebt an und journalisiert
+```
+```sql
+-- Retour (Reihenfolge wichtig: zuerst AUS, dann zurück)
+update public.app_config set value = value - 'netz:frist_mindest_1208' where key = 'read_from';
+select public.netz_frist_mindest_zurueck();
+```
+N ändern ohne Code: `update public.app_config set value = jsonb_set(value, '{tage}', '21') where key = 'netz_frist_mindest';`
+(wirkt auf neue Vorgänge und auf die Ketten-Aufgaben sofort; für schon offene Vorgänge erneut `anwenden(false)`).
 
 ## Zurück
 1. Schlüssel AUS → Ketten-Aufgaben und neue Vorgänge wie vorher (sofort). 2. `netz_frist_mindest_zurueck()` → Fristen und

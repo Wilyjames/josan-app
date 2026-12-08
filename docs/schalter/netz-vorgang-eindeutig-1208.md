@@ -36,8 +36,22 @@ ohne Wirkung (Bank: `prosrc` ohne die Zeile = Basis; Batterie mit = ohne Migrati
 LN 2, Kraftstoff 2, Material 1, Teile LN+QM 1: **0**. Kein Doppel in anderer Form (die « plan_ »-Subjekte decken sich nicht mit
 den Personen-Subjekten).
 
-## Reihenfolge (Vorschlag)
-Pose → Schlüssel AN → `bereinigen(true)` lesen → `bereinigen(false)`.
+## Lieferzustand: AN (Regel der Eigentümerin vom 08.12 — nichts wird ausgeschaltet geliefert)
+Reihenfolge der Pose: **vor** `netz:frist_mindest_1208` (so werden nur die 34 bleibenden Vorgänge angehoben).
+
+```sql
+-- Allumage (Prod, nach der Pose von 20261208020500)
+insert into public.app_config (key, value) values ('read_from', '{"netz:vorgang_eindeutig_1208": "an"}'::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value;
+select public.netz_vorgang_eindeutig_bereinigen(true);    -- Zählung: erwartet zu_schliessen = 4 (fuhrpark)
+select public.netz_vorgang_eindeutig_bereinigen(false);   -- schließt und journalisiert; die Antwort trägt « lauf »
+```
+```sql
+-- Retour
+select public.netz_vorgang_eindeutig_zurueck(null);       -- öffnet genau die journalisierten Zeilen wieder
+update public.app_config set value = value - 'netz:vorgang_eindeutig_1208' where key = 'read_from';
+```
+Lohn: keine Lohn-Tabelle gelesen, kein Betrag berührt (nur `stand`/`grund` von Motor-Vorgängen).
 
 ## Zurück
 1. `zurueck(<lauf>)` falls nötig. 2. Schlüssel AUS → Öffnen wie vorher. 3. Inverse nur falls nötig (55000 solange AN): öffnet die

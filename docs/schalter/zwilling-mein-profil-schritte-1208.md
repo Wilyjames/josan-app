@@ -29,6 +29,17 @@ Bildschirme, kein neuer Block, kein neuer Aufruf).
 ## Grenzen
 - Der Träger der Funktion eines Schritts **mit Teilen** sieht ihn weiterhin nicht in « Meine Schritte » (nicht in diesem Los).
 
+## Lieferzustand: AN (Regel der Eigentümerin vom 08.12)
+Server und Client lesen denselben Schlüssel in `read_from`; `zwilling:schritt_ende_1204` und `netz:schritt_profil_1207` sind in
+Prod schon AN (Block der Motor-Schritte). Lohn/Geld-Schritte erscheinen nicht; kein Lohnbetrag gelesen oder geändert.
+```sql
+-- Allumage
+insert into public.app_config (key, value) values ('read_from', '{"zwilling:mein_profil_schritte_1208": "an"}'::jsonb)
+  on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- Retour
+update public.app_config set value = value - 'zwilling:mein_profil_schritte_1208' where key = 'read_from';
+```
+
 ## Zurück
 Schlüssel AUS (sofort). Inverse nur falls nötig (55000 solange AN; vor der Inverse von 021000).
 
