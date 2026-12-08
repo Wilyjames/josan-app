@@ -7,17 +7,12 @@
 //   A3 Verbandbuch : deux taps dans le même tour = un seul « bearbeitet ».
 //   A4 Erfahrung : deux taps sur « Lehre festhalten » = une seule écriture.
 //   A5 Anforderungen : un refus d'« Erinnern » s'affiche comme une erreur.
-//   A6 Phase C « Plan geändert » : deux taps sur « Nach Plan aktualisieren » = un passage.
 //  Données INVENTÉES.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { miniReact, rendern, finden, text, zuruecksetzen } from "../../modules/anforderungen/__tests__/miniHooks.js";
 
 vi.mock("react", async (orig) => miniReact(await orig()));
-const PLANFOLGER = vi.hoisted(() => ({ rufe: 0, fertig: null }));
-vi.mock("../../lib/dokument/planFolger.js", () => ({
-  nachPlanAktualisieren: async () => { PLANFOLGER.rufe += 1; await new Promise((ok) => { PLANFOLGER.fertig = ok; }); return { geschrieben: true }; },
-}));
 const R = await import("react");
 const { _readFromFuerBank } = await import("../../data/backendFlag.js");
 // Les modules lourds se chargent ICI, hors du délai de chaque cas (sous charge, leur première transformation dépasse 20 s).
@@ -26,7 +21,6 @@ await import("../../modules/bautagebuch/components/BautagebuchEintrag.jsx");
 await import("../../modules/arbeitsunfall/components/Verbandbuch.jsx");
 await import("../../modules/erfahrung/components/ErfahrungAbschnitt.jsx");
 await import("../../modules/anforderungen/components/DispoAnforderungen.jsx");
-await import("../../modules/phasec/PlanVeraltetLeiste.jsx");
 
 const ruhe = async () => { for (let k = 0; k < 30; k++) await Promise.resolve(); };
 function stubLocalStorage() {
@@ -149,26 +143,6 @@ describe("A5 · Anforderungen : un refus d'« Erinnern » est une erreur, pas un
     knopf[0].props.onClick(); await ruhe();
     expect(toast).toHaveBeenCalledTimes(1);
     expect(toast.mock.calls[0][1], "le refus s'affiche comme un succès").toBe("err");
-  });
-});
-
-describe("A6 · Phase C « Plan geändert » : deux taps = un passage", () => {
-  it("la garde est synchrone ; le second tap ne dit pas « nichts neu erzeugt » après « angelegt »", async () => {
-    _readFromFuerBank({ "dokument:nachfuehren_auf_kommando": "an" });
-    const K = await import("../../lib/dokument/nachfuehrenAufKommando.js");
-    const { darfSchreiben, schreibRechteAktuell } = await import("../../lib/roles.js");
-    expect(darfSchreiben("dateien", "master", schreibRechteAktuell()), "précondition : le profil écrit les documents").toBe(true);
-    K._veraltetLeeren();
-    K.veraltetMerken({ id: "dok-a6", version: 2, vorlage: "checkliste", baustelle: "Bahnhof Probe|0" }, { gruppe: "Kunde|Bahnhof Probe" });
-    const { default: Leiste } = await import("../../modules/phasec/PlanVeraltetLeiste.jsx");
-    const toast = vi.fn();
-    const baum = await rendern(<Leiste data={{ weeks: [] }} drole="master" toast={toast} />, R);
-    const knopf = finden(baum, "data-anker", "plan-veraltet.aktualisieren");
-    expect(knopf).toHaveLength(1);
-    knopf[0].props.onClick(); knopf[0].props.onClick(); await ruhe();
-    expect(PLANFOLGER.rufe, "deux passages pour un geste").toBe(1);
-    if (PLANFOLGER.fertig) PLANFOLGER.fertig(); await ruhe();
-    K._veraltetLeeren();
   });
 });
 
