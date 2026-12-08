@@ -14,6 +14,8 @@ import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, 
   lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen, lexofficeFrischAn, lexofficeAbonnieren, lexofficeVeraltet, lexofficeSignatur, lexofficeGesehen, lexofficeUnterwegs,
   LEXOFFICE_FRISCH_MS } from "../lexofficeStatus.js";   // M10-L 06.12 (B2 T2) : clé kraftstoff:lexoffice_status_frisch_1206
+import { lexofficeVersandAn, lexofficeVersandAnzeige, lexofficeVersandOffen, lexofficeVersandAuffrischen, lexofficeVersandBeobachten,
+  lexofficeFokusBeobachten } from "../lexofficeStatus.js";   // M3 08.12 (2e passage) : kraftstoff:lexoffice_status_frisch_1208 (ou la clé Zuschnitt)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";
 
@@ -30,11 +32,12 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   const [felder, setFelder] = useState(null);
   const [busy, setBusy] = useState(false);
   const [zuschnitt, setZuschnitt] = useState(null);   // M3 08.12 : { i, ids, n } — les pièces de l'unité i à rogner avant la Freigabe (AUS : toujours null)
+  const versand = lexofficeVersandAn();   // M3 08.12 (2e passage) — AUS : false, les effets ci-dessous ne font rien de neuf
   useEffect(() => {
     let lebt = true;
-    lexofficeZeilenLaden().then((k) => { if (lebt) setKarte(k); }).catch(() => {});
+    (versand ? lexofficeVersandAuffrischen() : lexofficeZeilenLaden()).then((k) => { if (lebt) setKarte(k); }).catch(() => {});
     return () => { lebt = false; };
-  }, []);
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps -- au montage seulement, comme hier
   // M10-L 06.12 (B2 T2), clé kraftstoff:lexoffice_status_frisch_1206 — AUS : ces deux effets ne font rien (le cache d'hier).
   // AN : abonnée aux relectures ; un Beleg changé depuis la dernière vue (Prüfung, refus, réouverture…) périme le cache.
   const frisch = lexofficeFrischAn();
@@ -46,6 +49,12 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     if (lexofficeGesehen(belegId, signatur)) lexofficeVeraltet().catch(() => {});
     return () => { lebt = false; ab(); };
   }, [frisch, belegId, signatur]);
+  useEffect(() => {   // M3 08.12 (2e passage) : sous 1208 sans 1206, la carte reçoit aussi chaque relecture
+    if (frisch || !versand) return undefined;
+    let lebt = true;
+    const ab = lexofficeAbonnieren((k) => { if (lebt) setKarte(k); });
+    return () => { lebt = false; ab(); };
+  }, [frisch, versand]);
   const zeilen = (karte && karte.get(belegId)) || [];
   const unterwegs = frisch && lexofficeUnterwegs(zeilen);   // en route (wartet, bail) : relecture au plus une fois par minute
   useEffect(() => {
@@ -53,15 +62,23 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const t = setInterval(() => { lexofficeZeilenLaden().catch(() => {}); }, LEXOFFICE_FRISCH_MS);
     return () => clearInterval(t);
   }, [unterwegs]);
+  //  M3 08.12 (2e passage) : une unité en route → la page relit toutes les 20 s (une minuterie pour toutes les cartes) ;
+  //  une carte avec une ligne de suivi → relecture au retour sur l'onglet
+  const versandOffen = versand && lexofficeVersandOffen(zeilen);
+  useEffect(() => (versandOffen ? lexofficeVersandBeobachten() : undefined), [versandOffen]);
+  const fokus = versand && zeilen.length > 0;
+  useEffect(() => (fokus ? lexofficeFokusBeobachten() : undefined), [fokus]);
   const mehrere = zeilen.length > 1 || zeilen.some((z) => z.teil_id);
   const darfRolle = darfFreigeben(drole, schreibRechte);
   const oeffnenRoh = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
   //  M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 — AN : une Freigabe (ou une reprise) d'une unité dont une pièce n'est
   //  pas encore rognée ouvre d'abord le rognage, pièce après pièce ; le formulaire vient ensuite. AUS : le geste d'hier.
   const sendet = (z) => !!z && (z.status === "wartet_freigabe" || erneutFreigebbar(z));
-  const zuschnittZuerst = async (i) => {
+  //  08.12 (2e passage) : `senden` = la ligne dont la Freigabe a déjà été CONFIRMÉE — une fois la dernière pièce rognée, elle
+  //  part sans redemander (Bezeichnung / Betrag saisis gardés) ; sinon on revient au formulaire, tel qu'il était.
+  const zuschnittZuerst = async (i, senden = null) => {
     const fehlt = await zuschnittFehlend(zeilen[i] && zeilen[i].datei_ids);
-    if (fehlt.length) { setZuschnitt({ i, ids: fehlt, n: fehlt.length }); return true; }
+    if (fehlt.length) { setZuschnitt({ i, ids: fehlt, n: fehlt.length, senden }); return true; }
     return false;
   };
   const oeffnen = (i) => {
@@ -74,7 +91,12 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     if (!z) return;
     const rest = z.ids.slice(1);
     if (rest.length) { setZuschnitt({ ...z, ids: rest }); return; }
-    setZuschnitt(null); oeffnenRoh(z.i);
+    setZuschnitt(null);
+    if (z.senden) {   // déjà confirmée : elle part, rien n'est redemandé (la ligne relue entre-temps, si le cache a changé)
+      tun(zeilen.find((x) => (x.teil_id || null) === (z.senden.teil_id || null)) || z.senden);
+      return;
+    }
+    if (frage !== z.i) oeffnenRoh(z.i);         // sinon le formulaire, ou celui qui était ouvert, tel quel
   };
   const tun = async (z) => {
     const w = felder || vorgaben(z, name);
@@ -84,7 +106,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     // M3 08.12 HOTFIX : AN, rien ne part tant qu'une pièce de l'unité n'est pas rognée (re-vérifié au clic de confirmation)
     if (belegZuschnittAn() && sendet(z)) {
       const i = zeilen.indexOf(z);
-      if (await zuschnittZuerst(i < 0 ? 0 : i)) { if (toast) toast(tt("Zuerst den Beleg zuschneiden")); return; }
+      if (await zuschnittZuerst(i < 0 ? 0 : i, z)) { if (toast) toast(tt("Zuerst den Beleg zuschneiden — danach wird gesendet")); return; }
     }
     setBusy(true);
     try {
@@ -94,6 +116,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       else await lexofficeBearbeiten(belegId, z.teil_id || null, aend);
       setKarte(lexofficeKarte());
       if (frisch) lexofficeVeraltet().catch(() => {});   // M10-L 06.12 (B2 T2) : la ligne entière (Betrag / Bezeichnung saisis, statut)
+      else if (versand) lexofficeVeraltet().catch(() => {});   // M3 08.12 (2e passage) : « wartet auf Versand », puis la suite
       setFrage(-1); setFelder(null);
       if (toast) toast("✓ " + tt(z.status === "wartet_freigabe" || erneutFreigebbar(z) ? "An Lexoffice freigegeben" : "Angaben für Lexoffice korrigiert"));
     } catch (e) {
@@ -101,7 +124,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     } finally { setBusy(false); }
   };
   const teile = zeilen.map((z, i) => {
-    const a = lexofficeAnzeige(z);
+    const a = versand ? lexofficeVersandAnzeige(z) : lexofficeAnzeige(z);
     if (!a) return null;
     const erneut = erneutFreigebbar(z);
     const darf = darfRolle && (bearbeitbar(z) || erneut);
@@ -111,11 +134,13 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const weicht = w && bearbeitbar(z) && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
     const knopf = tt(erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren");
     const kern = (<>
-      {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe}>{vor}{tt(a.text)}</span>
+      {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe} style={versand ? GRUND : undefined}>{vor}{tt(a.text)}</span>
       {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{vor + tt(a.geaendert)}</span></>}
       {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{vor + tt(a.abweichung)}</span></>}
       {a.zurueckgezogen && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-zurueckgezogen">{vor + tt(a.zurueckgezogen)}</span></>}
       {a.vorgefunden && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-vorgefunden">{vor + tt(a.vorgefunden)}</span></>}
+      {a.grund && <>{" "}<span className={"kf-chip " + (a.farbe === "rot" ? "rot" : "orange")} role="status" data-anker="kraftstoff.lexoffice-fehler"
+        style={GRUND}>{vor + tt("Grund") + ": " + a.grund}</span></>}
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-freigeben" disabled={busy}
         aria-label={vor ? vor + knopf : undefined} onClick={() => oeffnen(i)}>{knopf}</button></>}
     </>);
@@ -153,3 +178,4 @@ const FORM_INFO_IN_HINT = Object.freeze({ margin: 0, flex: "1 1 100%", minWidth:
 const FORM_BEZEICHNUNG = Object.freeze({ flex: "2 1 16rem" });
 const FORM_BETRAG = Object.freeze({ flex: "1 1 8rem" });
 const FORM_KNOPF = Object.freeze({ alignSelf: "flex-end" });
+const GRUND = Object.freeze({ display: "inline-block", whiteSpace: "normal", maxWidth: "100%", overflowWrap: "anywhere" });   // M3 08.12 : un texte long (motif, heure) passe à la ligne EN BLOC (AUS : aucun style posé)

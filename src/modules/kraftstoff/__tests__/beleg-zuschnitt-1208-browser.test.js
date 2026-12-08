@@ -62,7 +62,7 @@ const karte = (page, belegName) => page.locator(".kf-item", { hasText: belegName
 const pdfLesen = async (dataUrl) => PDFDocument.load(Buffer.from(String(dataUrl).split(",")[1], "base64"));
 const dialogBereit = async (page) => { await page.locator("[data-anker='kraftstoff.zuschnitt-rahmen']").waitFor({ timeout: 60000 }); };
 const ziehen = async (page, griff, dx, dy) => {
-  const h = page.locator(`[data-anker='kraftstoff.zuschnitt-rahmen'] [data-griff='${griff}']`);
+  const h = page.locator(`[data-anker='kraftstoff.zuschnitt-flaeche'] [data-griff='${griff}']`);
   const b = await h.boundingBox();
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
   await page.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, { steps: 5 }); await page.mouse.up();

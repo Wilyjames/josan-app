@@ -66,7 +66,7 @@ describe("② géométrie", () => {
     expect(Z.rahmenZiehen(r, "nw", -0.5, -0.5)).toEqual({ x: 0, y: 0, w: 0.7, h: 0.7 });
     expect(Z.rahmenZiehen(r, "ne", -0.9, 0)).toEqual({ x: 0.2, y: 0.2, w: Z.RAHMEN_MIN, h: 0.5 });
     expect(Z.rahmenZiehen(r, "mitte", 0.9, 0.9)).toEqual({ x: 0.5, y: 0.5, w: 0.5, h: 0.5 });
-    expect(Z.rahmenNormal({ x: -1, y: 2, w: 3, h: 0 })).toEqual({ x: 0, y: 0.95, w: 1, h: Z.RAHMEN_MIN });
+    expect(Z.rahmenNormal({ x: -1, y: 2, w: 3, h: 0 })).toEqual({ x: 0, y: 1 - Z.RAHMEN_MIN, w: 1, h: Z.RAHMEN_MIN });
   });
   it("rotation : le même morceau reste encadré ; quatre quarts de tour = identité", () => {
     const r = { x: 0.1, y: 0.2, w: 0.3, h: 0.4 };

@@ -10,7 +10,7 @@
 import { schalterAn } from "../../data/backendFlag.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { euro } from "../../lib/format.js";   // M9 (03.12) n286 ⑬ : le montant passe par le formateur de la maison (cent arrondi, milliers)
+import { euro, tsLabel } from "../../lib/format.js";   // M9 (03.12) n286 ⑬ : le montant passe par le formateur de la maison (cent arrondi, milliers)
 
 export const LEXOFFICE_STATUS_SCHALTER = "kraftstoff:lexoffice_status_1201";
 export function lexofficeStatusAn() { try { return schalterAn(LEXOFFICE_STATUS_SCHALTER) === true; } catch { return false; } }
@@ -92,7 +92,8 @@ export async function lexofficeZeilenLaden({ jetzt = Date.now() } = {}) {
     try {
       const { supabase } = await import("../../supabase.js");
       const { data, error } = await supabase.from("kraftstoff_lexoffice_belege")
-        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund").order("eingereiht_am", { ascending: false }).limit(2000);
+        .select("id,beleg_id,teil_id,status,betrag_gesendet,betrag_aktuell,beleg_datum,datei_ids,bezeichnung,betrag_manuell,lexoffice_voucher_id,zurueckgezogen_am,post_versucht,trocken_am,letzter_fehler,lease_bis,adoptiert_am,betrag_lexoffice,name_abweichend,pruefen_grund"
+          + (lexofficeVersandAn() ? VERSAND_SPALTEN : "")).order("eingereiht_am", { ascending: false }).limit(2000);
       if (error) return stand ? stand.karte : new Map();
       stand = { am: jetzt, karte: karteBauen(data) };
       melden(stand.karte);   // M10-L 06.12 (B2 T2) : les cartes abonnées (clé kraftstoff:lexoffice_status_frisch_1206 AN) ; AUS : personne n'est abonné
@@ -285,3 +286,129 @@ export function lexofficeUnterwegs(zeilen, jetzt = Date.now()) {
 
 /** Banc seulement : oublie abonnés et signatures. */
 export function lexofficeFrischLeeren() { abonnenten.clear(); gesehen.clear(); }
+
+// ============================================================
+//  M3 (08.12.2026, 2e passage) — « l'envoi à Lexoffice écrit "wird gesendet" mais ça ne marche pas ? ». Vérifié en prod :
+//  le serveur envoie (cron toutes les 5 min : ligne freigegeben 11:28Z, gesendet 11:30:06Z, voucher créé chez Lexware).
+//  C'était l'ÉCRAN : sans kraftstoff:lexoffice_status_frisch_1206 (AUS), la carte lit le cache au montage et ne le relit
+//  plus ; après la Freigabe, la pastille garde « wird gesendet » pour toujours.
+//  Clé CLIENT kraftstoff:lexoffice_status_frisch_1208 (défaut AUS) — allumée AUSSI par kraftstoff:beleg_zuschneiden_1208
+//  (le circuit Zuschnitt → Freigabe → Versand, AN en prod). Les deux AUS : rien de ce qui suit n'est appelé (l'écran
+//  d'hier, la lecture d'hier à l'octet). AN :
+//   · la lecture prend aussi freigegeben_am, gesendet_am, naechster_versuch, versuche ;
+//   · après la Freigabe : « Freigegeben — wartet auf Versand (alle 5 Min.), ca. HH:MM » (le prochain passage du cron) ;
+//     tenue par le worker : « Wird gerade an Lexoffice gesendet … » ; puis « an Lexoffice gesendet ✓ (HH:MM) » ;
+//   · relecture toutes les 20 s tant qu'une unité est en route (wartet, bail, fehler) — UNE pour toute la page, rien
+//     quand l'onglet est caché — et au retour sur l'onglet (focus / visibilitychange), au montage de la carte ;
+//   · fehler / aufgegeben : le motif en clair (letzter_fehler traduit, code entre parenthèses), le prochain essai.
+//  Fiche : docs/schalter/kraftstoff-lexoffice-status-frisch-1208.md
+// ============================================================
+export const LEXOFFICE_VERSAND_SCHALTER = "kraftstoff:lexoffice_status_frisch_1208";
+const ZUSCHNITT_SCHALTER_1208 = "kraftstoff:beleg_zuschneiden_1208";   // = BELEG_ZUSCHNITT_SCHALTER (belegZuschnitt.js), sans l'importer ici
+export function lexofficeVersandAn() {
+  try { return schalterAn(LEXOFFICE_VERSAND_SCHALTER) === true || schalterAn(ZUSCHNITT_SCHALTER_1208) === true; } catch { return false; }
+}
+const VERSAND_SPALTEN = ",freigegeben_am,gesendet_am,naechster_versuch,versuche";
+export const VERSAND_TAKT_MS = 20_000;
+export const CRON_MINUTEN = 5;
+const ABSTAND_MS = 4_000;   // focus + visibilitychange arrivent ensemble : une relecture
+
+const zeit = (v) => { const t = Date.parse(v || ""); return Number.isFinite(t) ? t : null; };
+/** Le prochain passage du cron (toutes les CRON_MINUTEN, sur l'horloge) au plus tôt après la Freigabe / le prochain
+ *  essai prévu / maintenant. */
+export function naechsterLauf(z, jetzt = Date.now()) {
+  const takt = CRON_MINUTEN * 60_000;
+  const ab = Math.max(jetzt, zeit(z && z.naechster_versuch) || 0, zeit(z && z.freigegeben_am) || 0);
+  return Math.ceil(ab / takt) * takt;
+}
+const uhr = (ms) => tsLabel(new Date(ms).toISOString());
+
+const KLARTEXT = [
+  [/^datei:fehlt/, "Beleg-Datei fehlt"],
+  [/^datei:nicht_lesbar/, "Beleg-Datei gerade nicht lesbar"],
+  [/^datei:typ/, "Dateityp wird von Lexoffice nicht angenommen"],
+  [/^datei:zu_gross/, "Datei zu groß für Lexoffice (höchstens 5 MB)"],
+  [/^daten:name_fehlt/, "Bezeichnung fehlt"],
+  [/^daten:betrag_ungueltig/, "Betrag ungültig"],
+  [/^[a-z]+:(401|403):/, "Lexoffice lehnt den Zugang ab — API-Schlüssel prüfen"],
+  [/^[a-z]+:429:/, "Lexoffice: zu viele Anfragen"],
+  [/^[a-z]+:(zeit$|408:)/, "Zeitüberschreitung bei Lexoffice"],
+  [/^[a-z]+:netz:/, "Keine Verbindung zu Lexoffice"],
+  [/^[a-z]+:5\d\d:/, "Lexoffice gerade nicht erreichbar"],
+  [/^voucher:(400|406|422):/, "Lexoffice lehnt den Beleg ab"],
+  [/^suche:mehrdeutig/, "Mehrere passende Belege in Lexoffice gefunden"],
+  [/^lauf:abgebrochen/, "Versand abgebrochen"],
+  [/^ergebnis:unvollstaendig/, "Versand unvollständig"],
+];
+/** letzter_fehler → une phrase allemande, le code d'origine entre parenthèses (le support le retrouve) ; null = rien. */
+export function fehlerKlartext(code) {
+  const c = String(code == null ? "" : code).trim();
+  if (!c) return null;
+  const roh = c.length > 120 ? c.slice(0, 119) + "…" : c;
+  const t = KLARTEXT.find(([re]) => re.test(c));
+  return t ? `${t[1]} (${roh})` : roh;
+}
+
+/** lexofficeAnzeige + le temps du Versand et le motif d'une erreur (clé AN seulement). Pure (jetzt injectable). */
+export function lexofficeVersandAnzeige(z, jetzt = Date.now()) {
+  const a = lexofficeAnzeige(z);
+  if (!a) return a;
+  if (z.adoptiert_am && z.status !== "fehler" && z.status !== "aufgegeben") return a;   // « In Lexoffice vorgefunden » : tel quel
+  if (z.status === "wartet" && !z.trocken_am) {
+    if (imBail(z, jetzt)) return { ...a, text: "Wird gerade an Lexoffice gesendet …", versand: "laeuft" };
+    return { ...a, text: "Freigegeben — wartet auf Versand (alle 5 Min.), ca. " + uhr(naechsterLauf(z, jetzt)), versand: "wartet" };
+  }
+  if (z.status === "gesendet") return { ...a, text: "an Lexoffice gesendet ✓" + (zeit(z.gesendet_am) ? " (" + tsLabel(z.gesendet_am) + ")" : ""), versand: "gesendet" };
+  if (z.status === "fehler")
+    return { ...a, text: "Fehler, wird wiederholt" + (imBail(z, jetzt) ? " — läuft gerade" : " — nächster Versuch ca. " + uhr(naechsterLauf(z, jetzt))),
+      grund: fehlerKlartext(z.letzter_fehler), versand: "fehler" };
+  if (z.status === "aufgegeben") return { ...a, grund: fehlerKlartext(z.letzter_fehler), versand: "aufgegeben" };
+  return a;
+}
+
+/** Une unité dont l'état peut encore changer sans geste humain : la page relit. */
+export function lexofficeVersandOffen(zeilen, jetzt = Date.now()) {
+  return (zeilen || []).some((z) => !!z && ((z.status === "wartet" && !z.trocken_am) || z.status === "fehler" || imBail(z, jetzt)));
+}
+
+let erzwungenAm = -Infinity;
+/** Relecture forcée, partagée : une en cours sert tout le monde ; au plus une toutes les ABSTAND_MS. */
+export function lexofficeVersandAuffrischen({ jetzt = Date.now(), abstand = ABSTAND_MS } = {}) {
+  if (laufend) return laufend;
+  if (stand && jetzt - erzwungenAm < abstand) return Promise.resolve(stand.karte);
+  erzwungenAm = jetzt;
+  if (stand) stand = { ...stand, am: -Infinity };
+  return lexofficeZeilenLaden({ jetzt });
+}
+
+const versandBeobachter = new Set();
+let versandUhr = null;
+const verborgen = () => typeof document !== "undefined" && !!document.hidden;
+/** Une carte dont une unité est en route s'inscrit ; UNE minuterie (VERSAND_TAKT_MS) pour toute la page. */
+export function lexofficeVersandBeobachten(wer) {
+  const t = wer || {};
+  versandBeobachter.add(t);
+  if (!versandUhr && typeof setInterval === "function")
+    versandUhr = setInterval(() => { if (!verborgen()) lexofficeVersandAuffrischen().catch(() => {}); }, VERSAND_TAKT_MS);
+  return () => {
+    versandBeobachter.delete(t);
+    if (!versandBeobachter.size && versandUhr) { clearInterval(versandUhr); versandUhr = null; }
+  };
+}
+let fokusZahl = 0;
+const fokusRuf = () => { if (!verborgen()) lexofficeVersandAuffrischen().catch(() => {}); };
+/** Retour sur l'onglet / la fenêtre : une relecture (compteur : un seul écouteur pour toutes les cartes). */
+export function lexofficeFokusBeobachten() {
+  if (typeof window === "undefined" || typeof document === "undefined") return () => {};
+  if (fokusZahl++ === 0) { window.addEventListener("focus", fokusRuf); document.addEventListener("visibilitychange", fokusRuf); }
+  let weg = false;
+  return () => {
+    if (weg) return; weg = true;
+    if (--fokusZahl === 0) { window.removeEventListener("focus", fokusRuf); document.removeEventListener("visibilitychange", fokusRuf); }
+  };
+}
+/** Banc seulement. */
+export function lexofficeVersandLeeren() {
+  erzwungenAm = -Infinity; versandBeobachter.clear();
+  if (versandUhr) { clearInterval(versandUhr); versandUhr = null; }
+}

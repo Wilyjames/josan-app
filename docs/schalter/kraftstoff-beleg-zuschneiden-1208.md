@@ -34,12 +34,30 @@ Gelesen von: `src/modules/kraftstoff/belegZuschnitt.js` (`belegZuschnittAn`), be
 `components/BelegZuschnitt.jsx` (Dialog, Knopf); Edge: `supabase/functions/lexoffice-tankbeleg/index.ts` +
 `kern.js` (`zuschnittAn`, `mitZuschnitt`).
 
+## 2. Durchgang (08.12, Rückmeldung der Inhaberin) — Branche `m3/tankbeleg-flex-1208`
+« la fonction crop n'est pas flexible.. le Bereich de l'Auswahl doit être flexible et lorsqu'on a fini on ne doit pas refaire
+une Prüfung déjà faite.. »
+- **Rahmen frei:** 8 Griffe (4 Ecken + 4 Kantenmitten), jeder einzeln; innen ziehen = verschieben; außerhalb ziehen = neuer
+  Rahmen; kein festes Seitenverhältnis; Minimum 2 % (statt 5 %); bis genau an den Bildrand; Pointer Events (Finger, Stift,
+  Maus), `touch-action: none` auf der ganzen Zone; Ziele 44 px, Marken leicht (Punkt / kurzer Strich); Pfeiltasten
+  (Shift = 5×). „Automatisch“ / „Ganze Seite“ sind nur Startpunkte.
+- **Modus „4 Ecken (schräg)“:** vier freie Ecken (nur konvex), beim Speichern perspektivisch gerade gerückt (Homographie,
+  Canvas, keine Abhängigkeit). Drehen dreht die Ecken mit.
+- **Eine Passe:** der Zuschnitt-Dialog zeigt die ganze Datei → zählt in der Prüfung als „geöffnet“ (ebenso das Öffnen des
+  zugeschnittenen PDFs); was die Prüfung schon hat (gesehene Dateien, offene Korrektur, Betrag) bleibt beim Neu-Einhängen
+  der Karte erhalten. Freigabe: bereits zugeschnittene Dateien öffnen keinen Zuschnitt; fehlt bei „Freigabe bestätigen“
+  doch ein Zuschnitt, geht die Freigabe nach dem letzten „Als PDF speichern“ **ohne erneute Bestätigung** los (Bezeichnung /
+  Betrag bleiben); sonst zurück ins Formular, unverändert.
+- **Status:** siehe `kraftstoff-lexoffice-status-frisch-1208.md` (mit diesem Schlüssel aktiv).
+- AUS: unverändert gestern, Byte für Byte.
+
 ## Grenzen
 - Der Schutz vor dem Senden sitzt im Client (Freigabe-Knopf). Eine Freigabe aus einem alten Client (vor dem Deploy) geht
   mit dem Original; die Edge nimmt den Zuschnitt, sobald er existiert.
 - Bereits freigegebene Zeilen (`wartet`, `gesendet`) werden nicht erneut gesendet; ein späterer Zuschnitt ändert in
   Lexoffice nichts.
-- Rechteck-Zuschnitt (vier Ecken eines Rechtecks), keine perspektivische Entzerrung.
+- (2. Durchgang 08.12) Perspektivische Entzerrung nur im Modus „4 Ecken“ (Canvas, bilinear; Quelle auf 2400 px
+  begrenzt). Kein Zoom / Pinch.
 
 ## Bänke (DATEN ERFUNDEN)
 - `src/modules/kraftstoff/__tests__/beleg-zuschnitt-1208.test.jsx` (Node): AUS byte-gleich; AN = AUS + nur die ✂-Gruppen;

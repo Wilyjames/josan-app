@@ -30,7 +30,7 @@ export function zuschnittId(id) { return String(id || "") + ZUSCHNITT_SUFFIX; }
 export function istZuschnittId(id) { return String(id || "").endsWith(ZUSCHNITT_SUFFIX); }
 
 // ---------- géométrie pure (coordonnées normalisées 0..1 de l'image TOURNÉE) ----------
-export const RAHMEN_MIN = 0.05;
+export const RAHMEN_MIN = 0.02;   // 08.12 (2e passage) : « le Bereich doit être flexible » — 2 % du côté, plus 5 %
 export const GANZ = Object.freeze({ x: 0, y: 0, w: 1, h: 1 });
 const klemm = (v, a, b) => Math.min(b, Math.max(a, v));
 const r4 = (v) => Math.round(v * 10000) / 10000;
@@ -43,17 +43,106 @@ export function rahmenNormal(r) {
   return { x: r4(x), y: r4(y), w: r4(w), h: r4(h) };
 }
 
-/** Tirer une poignée (nw, ne, sw, se) ou le cadre entier (mitte) de (dx, dy), en fraction de l'image. Le coin opposé
- *  reste en place ; le cadre ne sort jamais de l'image et ne passe jamais sous RAHMEN_MIN. */
+/** Tirer une poignée — quatre coins (nw, ne, sw, se) et quatre bords (n, e, s, w) — ou le cadre entier (mitte) de
+ *  (dx, dy), en fraction de l'image. Un coin bouge ses deux côtés, un bord le sien seul ; le côté opposé reste en place ;
+ *  aucune proportion imposée ; le cadre ne sort jamais de l'image et ne passe jamais sous RAHMEN_MIN. */
+export const GRIFFE = Object.freeze(["nw", "n", "ne", "e", "se", "s", "sw", "w"]);
 export function rahmenZiehen(r, griff, dx, dy) {
   const a = rahmenNormal(r);
   if (griff === "mitte") return rahmenNormal({ ...a, x: a.x + dx, y: a.y + dy });
+  const g = String(griff || "");
   let l = a.x, t = a.y, rr = a.x + a.w, b = a.y + a.h;
-  if (griff === "nw" || griff === "sw") l = klemm(l + dx, 0, rr - RAHMEN_MIN);
-  if (griff === "ne" || griff === "se") rr = klemm(rr + dx, l + RAHMEN_MIN, 1);
-  if (griff === "nw" || griff === "ne") t = klemm(t + dy, 0, b - RAHMEN_MIN);
-  if (griff === "sw" || griff === "se") b = klemm(b + dy, t + RAHMEN_MIN, 1);
+  if (g.endsWith("w")) l = klemm(l + dx, 0, rr - RAHMEN_MIN);
+  if (g.endsWith("e")) rr = klemm(rr + dx, l + RAHMEN_MIN, 1);
+  if (g.startsWith("n")) t = klemm(t + dy, 0, b - RAHMEN_MIN);
+  if (g.startsWith("s")) b = klemm(b + dy, t + RAHMEN_MIN, 1);
   return rahmenNormal({ x: l, y: t, w: rr - l, h: b - t });
+}
+
+/** Un cadre NEUF tiré à la main hors du cadre courant : de (ax, ay) à (bx, by), dans n'importe quel sens. */
+export function rahmenAufziehen(ax, ay, bx, by) {
+  const x0 = klemm(Math.min(ax, bx), 0, 1), x1 = klemm(Math.max(ax, bx), 0, 1);
+  const y0 = klemm(Math.min(ay, by), 0, 1), y1 = klemm(Math.max(ay, by), 0, 1);
+  return rahmenNormal({ x: Math.min(x0, 1 - RAHMEN_MIN), y: Math.min(y0, 1 - RAHMEN_MIN), w: Math.max(RAHMEN_MIN, x1 - x0), h: Math.max(RAHMEN_MIN, y1 - y0) });
+}
+
+// ---------- mode « 4 Ecken » : un quadrilatère libre, redressé en perspective (canvas seul, aucune dépendance) ----------
+//  ecken = [[x, y] × 4] normalisés, dans l'ordre haut-gauche, haut-droit, bas-droit, bas-gauche.
+export function eckenAusRahmen(r) {
+  const a = rahmenNormal(r);
+  return [[a.x, a.y], [a.x + a.w, a.y], [a.x + a.w, a.y + a.h], [a.x, a.y + a.h]].map(([x, y]) => [r4(x), r4(y)]);
+}
+/** Le cadre englobant d'un quadrilatère (retour au mode rectangle). */
+export function rahmenAusEcken(e) {
+  const xs = e.map((p) => p[0]), ys = e.map((p) => p[1]);
+  return rahmenNormal({ x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) });
+}
+/** Convexe, dans le sens des aiguilles d'une montre (écran : y vers le bas), et pas trop petit. */
+export function eckenGueltig(e) {
+  if (!Array.isArray(e) || e.length !== 4 || e.some((p) => !Array.isArray(p) || !Number.isFinite(p[0]) || !Number.isFinite(p[1]))) return false;
+  let flaeche = 0;
+  for (let i = 0; i < 4; i++) {
+    const [ax, ay] = e[i], [bx, by] = e[(i + 1) % 4], [cx, cy] = e[(i + 2) % 4];
+    if ((bx - ax) * (cy - by) - (by - ay) * (cx - bx) <= 0) return false;
+    flaeche += ax * by - bx * ay;
+  }
+  return flaeche / 2 >= RAHMEN_MIN * RAHMEN_MIN;
+}
+/** Tirer un coin (0..3) ou le tout (« mitte ») ; un geste qui rendrait la forme croisée ou concave est refusé. */
+export function eckeZiehen(e, griff, dx, dy) {
+  if (griff === "mitte") {
+    const xs = e.map((p) => p[0]), ys = e.map((p) => p[1]);
+    const ddx = klemm(dx, -Math.min(...xs), 1 - Math.max(...xs)), ddy = klemm(dy, -Math.min(...ys), 1 - Math.max(...ys));
+    return e.map(([x, y]) => [r4(x + ddx), r4(y + ddy)]);
+  }
+  const i = Number(griff);
+  if (!(i >= 0 && i <= 3)) return e;
+  const neu = e.map((p, j) => (j === i ? [r4(klemm(p[0] + dx, 0, 1)), r4(klemm(p[1] + dy, 0, 1))] : p));
+  return eckenGueltig(neu) ? neu : e;
+}
+/** Quart de tour horaire : (x, y) → (1 − y, x) ; l'ancien bas-gauche devient le haut-gauche. */
+export function eckenDrehen(e) {
+  const p = e.map(([x, y]) => [r4(1 - y), r4(x)]);
+  return [p[3], p[0], p[1], p[2]];
+}
+/** Le carré unité → le quadrilatère (homographie, Heckbert) : (u, v) ∈ [0,1]² → (x, y). Pure. */
+export function quadAbbildung(e) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = e;
+  const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  let g = 0, h = 0;
+  if (Math.abs(sx) > 1e-12 || Math.abs(sy) > 1e-12) {
+    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, n = dx1 * dy2 - dx2 * dy1;
+    g = (sx * dy2 - dx2 * sy) / n; h = (dx1 * sy - sx * dy1) / n;
+  }
+  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, f = y3 - y0 + h * y3;
+  return (u, v) => { const w = g * u + h * v + 1; return [(a * u + b * v + x0) / w, (d * u + f * v + y0) / w]; };
+}
+/** La taille (px) du ticket redressé : le plus long des deux côtés opposés. */
+export function eckenMass(e, breite, hoehe) {
+  const l = (p, q) => Math.hypot((p[0] - q[0]) * breite, (p[1] - q[1]) * hoehe);
+  return [Math.max(1, Math.round(Math.max(l(e[0], e[1]), l(e[3], e[2])))), Math.max(1, Math.round(Math.max(l(e[0], e[3]), l(e[1], e[2]))))];
+}
+/** Redresse : pour chaque pixel de sortie (ow × oh), l'échantillon bilinéaire de la source (RGBA, sw × sh). Pure. */
+export function entzerren(quelle, sw, sh, e, ow, oh) {
+  const aus = new Uint8ClampedArray(ow * oh * 4);
+  const abb = quadAbbildung(e);
+  for (let y = 0; y < oh; y++) {
+    const v = (y + 0.5) / oh;
+    for (let x = 0; x < ow; x++) {
+      const [qx, qy] = abb((x + 0.5) / ow, v);
+      const fx = klemm(qx * sw - 0.5, 0, sw - 1), fy = klemm(qy * sh - 0.5, 0, sh - 1);
+      const x0 = Math.floor(fx), y0 = Math.floor(fy), x1 = Math.min(sw - 1, x0 + 1), y1 = Math.min(sh - 1, y0 + 1);
+      const tx = fx - x0, ty = fy - y0;
+      const i00 = (y0 * sw + x0) * 4, i10 = (y0 * sw + x1) * 4, i01 = (y1 * sw + x0) * 4, i11 = (y1 * sw + x1) * 4, o = (y * ow + x) * 4;
+      for (let k = 0; k < 3; k++) {
+        const oben = quelle[i00 + k] + (quelle[i10 + k] - quelle[i00 + k]) * tx;
+        const unten = quelle[i01 + k] + (quelle[i11 + k] - quelle[i01 + k]) * tx;
+        aus[o + k] = oben + (unten - oben) * ty;
+      }
+      aus[o + 3] = 255;
+    }
+  }
+  return aus;
 }
 
 /** L'image tourne de 90° dans le sens horaire : le cadre suit (le même morceau de ticket reste encadré). */
@@ -210,9 +299,30 @@ export async function seiteAutoRahmen(seite) {
   } catch { return { ...GANZ }; }
 }
 
-/** La page tournée, rognée : JPEG (au plus AUSGABE_KANTE de côté). */
-export async function seiteSchneiden(seite, rahmen) {
+/** La page tournée, rognée : JPEG (au plus AUSGABE_KANTE de côté). Avec `ecken` (mode « 4 Ecken », quadrilatère
+ *  valide) : la zone est redressée en perspective vers un rectangle. */
+export const QUELLE_KANTE = 2400;   // la source du redressement, réduite : une photo de 12 Mpx ne tient pas 48 Mo en RGBA
+export async function seiteSchneiden(seite, rahmen, ecken = null) {
   const img = await bildLaden(seite.src);
+  if (ecken && eckenGueltig(ecken)) {
+    const sq = Math.min(1, QUELLE_KANTE / Math.max(seite.breite, seite.hoehe));
+    const q = leinwand(seite.breite * sq, seite.hoehe * sq);
+    try {
+      const qctx = q.getContext("2d");
+      qctx.fillStyle = "#fff"; qctx.fillRect(0, 0, q.width, q.height);
+      qctx.drawImage(img, 0, 0, q.width, q.height);
+      const roh = qctx.getImageData(0, 0, q.width, q.height).data;
+      const [mw, mh] = eckenMass(ecken, q.width, q.height);
+      const s = Math.min(1, AUSGABE_KANTE / Math.max(mw, mh));
+      const ow = Math.max(1, Math.round(mw * s)), oh = Math.max(1, Math.round(mh * s));
+      const c = leinwand(ow, oh);
+      try {
+        const ctx = c.getContext("2d");
+        ctx.putImageData(new ImageData(entzerren(roh, q.width, q.height, ecken, ow, oh), ow, oh), 0, 0);
+        return { src: c.toDataURL("image/jpeg", 0.85), breite: c.width, hoehe: c.height };
+      } finally { freigeben(c); }
+    } finally { freigeben(q); }
+  }
   const p = pixelRahmen(rahmen, seite.breite, seite.hoehe);
   const s = Math.min(1, AUSGABE_KANTE / Math.max(p.w, p.h));
   const c = leinwand(p.w * s, p.h * s);
@@ -255,3 +365,19 @@ export async function zuschnittSpeichern(origId, { name, pdf, seiten = 1, wer = 
   bekannt.add(String(origId));
   return zid;
 }
+
+// ---------- 08.12 (2e passage) — « on ne doit pas refaire une Prüfung déjà faite » ----------
+//  AN seulement : ce que la Prüfung d'un Beleg a déjà acquis (pièces vues — ouvertes OU montrées entières dans le
+//  rognage —, la correction en cours) survit au remontage de la carte (rognage, relecture du Leitstand, autre onglet) :
+//  après « Als PDF speichern », on revient où l'on était, les cases cochées restent cochées. Mémoire de la page.
+const pruefStaende = new Map();   // belegId → { gesehen: string[], korrektur: string, korrOffen: boolean }
+export function pruefStandLesen(belegId) {
+  const s = pruefStaende.get(String(belegId || ""));
+  return { gesehen: s ? [...s.gesehen] : [], korrektur: s ? s.korrektur : "", korrOffen: s ? s.korrOffen : false };
+}
+export function pruefStandMerken(belegId, { gesehen = [], korrektur = "", korrOffen = false } = {}) {
+  if (!belegId) return;
+  pruefStaende.set(String(belegId), { gesehen: [...new Set([...gesehen].map(String))], korrektur: String(korrektur || ""), korrOffen: !!korrOffen });
+}
+/** Banc seulement. */
+export function pruefStandVergessen() { pruefStaende.clear(); }
