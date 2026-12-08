@@ -1,7 +1,7 @@
 // ============================================================
 //  M3 · NACHTRAG TERRAIN (08.12.2026) — LES PORTES DES TROIS PAS DU TERRAIN.
 //  Sous read_from["projekte:nachtrag_terrain_1208"] = "an" ; AUS : chaque porte refuse,
-//  rien ne s'écrit (le serveur refuse aussi : 20261208010200_nachtrag_terrain_nachweis.sql).
+//  rien ne s'écrit (le serveur refuse aussi : 20261208011700_nachtrag_terrain_nachweis.sql).
 //
 //   · mehrleistungMelden     (pas 1a) — droit `nachtrag_nachweis` OU `nachtrag` ;
 //   · nachtragNachweisErgaenzen (pas 3a) — même droit ; l'union, jamais un retrait ;

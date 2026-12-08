@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261208010200_nachtrag_terrain_nachweis.sql — M3 · NACHTRAG TERRAIN (08.12.2026)
+-- 20261208011700_nachtrag_terrain_nachweis.sql — M3 · NACHTRAG TERRAIN (08.12.2026)
 -- AUDIT-CIRCUITS-1207 §C « Nachtrag terrain » : l'Ablauf « nachtrag » confie au terrain
 --   1a « Mehrleistung melden (Menge, Fotos) » (einsatzleiter), 3a « LN + Nachweise beifügen » (lnb)
 --   et 3b « Mehrleistung bestätigen » (einsatzleiter). Ni l'un ni l'autre n'écrit le domaine
@@ -37,7 +37,7 @@
 -- DONNÉES : aucun DELETE, aucun DROP de table, aucun TRUNCATE. Rejouable (on conflict, create or replace).
 -- FICHE : docs/schalter/projekte-nachtrag-terrain-1208.md
 -- BANC : src/__tests__/m3-nachtrag-terrain-1208/nachtrag-terrain-server-pglite.test.js (NT_TERRAIN_OHNE=1 → rouge)
--- INVERSE : supabase/rollback/20261208010200_nachtrag_terrain_nachweis_inverse.sql (refuse tant que la clé est « an »).
+-- INVERSE : supabase/rollback/20261208011700_nachtrag_terrain_nachweis_inverse.sql (refuse tant que la clé est « an »).
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------

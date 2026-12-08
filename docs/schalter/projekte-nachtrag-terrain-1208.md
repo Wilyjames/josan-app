@@ -1,8 +1,8 @@
 # Schalter `projekte:nachtrag_terrain_1208` — Mehrleistung melden, Nachweis beifügen, Mehrleistung bestätigen (Einsatz)
 
 08.12.2026, M3 (AUDIT-CIRCUITS-1207 §C « Nachtrag terrain »), Branche `m3/nachtrag-terrain-1208`.
-Migration `20261208010200_nachtrag_terrain_nachweis.sql`, Inverse
-`supabase/rollback/20261208010200_nachtrag_terrain_nachweis_inverse.sql` (nie automatisch).
+Migration `20261208011700_nachtrag_terrain_nachweis.sql`, Inverse
+`supabase/rollback/20261208011700_nachtrag_terrain_nachweis_inverse.sql` (nie automatisch).
 Standard AUS (Schlüssel fehlt). EIN Schlüssel (`read_from`) für Bildschirm UND Server; nur `"an"` schaltet ein.
 
 ## Befund
@@ -11,7 +11,11 @@ Der Ablauf « nachtrag » gibt dem Einsatz drei Schritte: 1a « Mehrleistung mel
 die Einsatzleitung hat weder die Ansicht « projekte » noch den Bereich `nachtrag` (master, chefin, projektmanager);
 `NachtragNachweis` (PN-08) verlangt `nachtrag` und `projekte:nachtrag_zahlung`. In den Migrationen trägt die Rolle
 einsatzleiter **kein** Recht `nachtrag*` (Q11 hat ihr `nachtrag_entscheiden` genommen). Die in `nachtragAutor.js`
-genannte Prod-Überschreibung (`app:stammdaten`) ist in den Migrationen nicht sichtbar — nicht geprüft (kein Prod-Zugriff).
+genannte Prod-Überschreibung ist in den Migrationen nicht sichtbar. **In Prod (von M3 lesend geprüft, 08.12.2026):**
+`role_permissions` gibt `schreiben.nachtrag` bereits an einsatzleiter (neben administrator, geschaeftsfuehrung,
+teamleiter, projektmanager). Das enge Recht `nachtrag_nachweis` ändert für die EL in Prod also nichts; es dient vor
+allem lnb (ln_manager). Die Garde `trg_18n` lässt jeden mit `schreiben.nachtrag` unberührt durch (Bank ⑤:
+EL mit breitem Recht schreibt Betrag, Status, Geburt, Entfernen, Übernahme — AN wie AUS, mit und ohne Migration).
 
 ## Das neue Recht (eng)
 `schreiben.nachtrag_nachweis` — « Nachtrag-Nachweis & Mehrleistung (Einsatz) ».
@@ -70,4 +74,5 @@ nichts abgeschnitten oder überlagert, Kontrast ≥ 5,5:1. Keine neue Klasse, ke
 ## Offen
 - Die Ansicht « projekte » bleibt dem Einsatzleiter verschlossen: 3a/3b macht er im Kasten (Mehrleistungen mit Nachtrag).
 - Das Ablauf-Motiv (Netz/Ablaufvorlage « nachtrag ») liest die neuen Einträge noch nicht als Schritt-Ereignis.
-- Prod-Überschreibung `nachtrag` für EL (nachtragAutor.js): vor dem Einschalten in `app:stammdaten` prüfen.
+- EL hat in Prod bereits `schreiben.nachtrag` (geprüft, s. Befund): kein Rückschritt, das enge Recht zählt dort nur für lnb.
+- Version: ursprünglich 20261208010200 — in Prod/Staging schon von `20261208010200_uk_plan_kreis.sql` belegt, daher 20261208011700.

@@ -1,6 +1,6 @@
 // ============================================================
 //  M3 · NACHTRAG TERRAIN (08.12.2026) — banc SERVEUR (PGlite, toutes les migrations).
-//  20261208010200_nachtrag_terrain_nachweis.sql : le droit étroit schreiben.nachtrag_nachweis
+//  20261208011700_nachtrag_terrain_nachweis.sql : le droit étroit schreiben.nachtrag_nachweis
 //  (einsatzleiter, lnb ; master, chefin), la garde trg_18n_nachtrag_terrain et l'exemption
 //  étroite de trg_18_pj02. Sous read_from projekte:nachtrag_terrain_1208 = an :
 //   · EL/lnb ajoutent des Nachweise et confirment la Mehrleistung d'un Nachtrag existant ;
@@ -14,7 +14,7 @@ import process from "node:process";
 import { setzen, lesen, U } from "../w4/_ma-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
 
-const MIGRATION = "20261208010200_nachtrag_terrain_nachweis.sql";
+const MIGRATION = "20261208011700_nachtrag_terrain_nachweis.sql";
 const OHNE = process.env.NT_TERRAIN_OHNE === "1";
 const KN = "state:nachtraege", KM = "state:mehrleistungen", S = "projekte:nachtrag_terrain_1208";
 
@@ -146,5 +146,25 @@ describe("④ AUS = la base : le droit étroit seul n'écrit rien", () => {
     expect((await lesen(db, KN)).value).toEqual([nt()]);
     expect((await lesen(db, KM)).value).toEqual([]);
     expect(await fehler(schreibeAls("projektmanager", KN, [nt({ lnIds: ["LN-1"] })]))).toBeNull();
+  });
+});
+
+describe("⑤ état prod : l'EL porte AUSSI schreiben.nachtrag (role_permissions) — trg_18n ne le restreint pas", () => {
+  it("EL au droit large : montant, statut, naissance, retrait, reprise de Mehrleistung passent comme pour le PM, AN comme AUS", async () => {
+    await q("insert into public.role_permissions (rolle, permission) values ('einsatzleiter', 'schreiben.nachtrag') on conflict do nothing");
+    try {
+      expect((await als("einsatzleiter", () => q("select public.hat_recht('schreiben.nachtrag') h")))[0].h).toBe(true);
+      for (const an of [true, false]) {
+        await schalter(an); await setzen(db, KN, [nt()]); await setzen(db, KM, [ml()]);
+        expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }] })])), `montant · ${an}`).toBeNull();
+        expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }] }), nt({ id: "n2", nr: "N-2", status: "entwurf" })])), `naissance · ${an}`).toBeNull();
+        expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }] })])), `retrait · ${an}`).toBeNull();
+        expect(await fehler(schreibeAls("einsatzleiter", KN, [nt({ betrag: 500, positionen: [{ nr: "1", menge: 2, preis: 250 }], lnIds: ["LN-1"], dateien: [] })])), `Nachweis · ${an}`).toBeNull();
+        if (!OHNE) expect(await fehler(schreibeAls("einsatzleiter", KM, [ml({ status: "uebernommen", nachtragId: "n1", nachtragNr: "N-1" })])), `reprise · ${an}`).toBeNull();
+        expect((await lesen(db, KN)).value[0]).toMatchObject({ betrag: 500, lnIds: ["LN-1"] });
+      }
+    } finally {
+      await q("delete from public.role_permissions where rolle = 'einsatzleiter' and permission = 'schreiben.nachtrag'");
+    }
   });
 });

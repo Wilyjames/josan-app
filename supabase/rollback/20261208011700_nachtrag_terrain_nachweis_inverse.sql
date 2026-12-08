@@ -1,5 +1,5 @@
 -- =============================================================================
--- INVERSE de 20261208010200_nachtrag_terrain_nachweis.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
+-- INVERSE de 20261208011700_nachtrag_terrain_nachweis.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- REFUSE (55000) tant que projekte:nachtrag_terrain_1208 est « an » (éteindre D'ABORD).
 -- AUCUN DELETE, AUCUN DROP de table : le retour à la base se fait par le comportement.
 --  · trg_18_pj02 : le corps de 20261108209810 À L'IDENTIQUE (sans l'exemption « M3 1208 ») ;
@@ -14,7 +14,7 @@
 do $inv$
 begin
   if coalesce((select value ->> 'projekte:nachtrag_terrain_1208' from public.app_config where key = 'read_from'), '') = 'an' then
-    raise exception 'Inverse 20261208010200 refusé : projekte:nachtrag_terrain_1208 est an' using errcode = '55000';
+    raise exception 'Inverse 20261208011700 refusé : projekte:nachtrag_terrain_1208 est an' using errcode = '55000';
   end if;
 end
 $inv$;
@@ -73,7 +73,7 @@ stable
 security definer
 set search_path = ''
 as $function$
-  select false   -- inverse 20261208010200 : la clé ne s'allume plus au serveur ; trg_18n refuse le droit étroit seul
+  select false   -- inverse 20261208011700 : la clé ne s'allume plus au serveur ; trg_18n refuse le droit étroit seul
 $function$;
 revoke all on function public.nachtrag_terrain_an() from public, anon, authenticated;
 
