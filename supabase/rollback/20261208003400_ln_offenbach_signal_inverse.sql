@@ -1,7 +1,7 @@
 -- =============================================================================
 -- INVERSE de 20261208003400_ln_offenbach_signal.sql — JAMAIS JOUÉ D'OFFICE.
 -- Refuse 55000 tant que read_from["ln:offenbach_signal_1208"] = "an" (éteindre d'abord, sans rien toucher).
--- Retire le job pg_cron « ln-offenbach-ln-fehlt » (s'il existe), les deux déclencheurs et les cinq fonctions ; aucune
+-- Retire le job pg_cron « ln-offenbach-ln-fehlt » (s'il existe), les deux déclencheurs et les sept fonctions ; aucune
 -- donnée touchée (les cloches déjà émises restent, aucun DELETE). Après : ln_mail_eingang se comporte comme la base.
 -- Rejouable.
 -- =============================================================================
@@ -21,5 +21,7 @@ drop trigger if exists trg_ln_mail_eingang_signal_upd on public.ln_mail_eingang;
 drop function if exists public.ln_mail_eingang_signal_trg();
 drop function if exists public.ln_offenbach_ln_fehlt_ticken();
 drop function if exists public.ln_offenbach_ln_fehlt_pruefen(date);
+drop function if exists public.ln_offenbach_ln_fehlt_kaesten(date, jsonb, jsonb);
+drop function if exists public.ln_offenbach_js_clean(jsonb);
 drop function if exists public.ln_offenbach_signal_glocke(text, text, text, text, text, text, jsonb);
 drop function if exists public.ln_offenbach_signal_an();

@@ -22,18 +22,20 @@ M3-LN, 08.12.2026 (branche `m3/ln-offenbach-signal-1208`, base production c7856f
    à `ln_manager` (20260912160000, instantané des droits de production) et l'écriture de `state:rechnreg` avec ce droit
    (20261103180000).
 
-4. **Filet « LN der KW noch nicht erzeugt »** (serveur ; demande M3 du 08.12 — la naissance automatique des LN Büro est le lot
-   `m3/ln-audit-fix-1208`, non touché ici). `ln_offenbach_ln_fehlt_pruefen(p_heute)` : pour chaque projet « Infrago Büro »
-   actif (`state:projekte`, `ln_modus = infrago_buero`, non archivé), chaque Kasten de la semaine ÉCOULÉE qui lui appartient
-   (règle de `gehoertZuProjekt` : Projekt-Nr. du jour, A-Nr. dans `anrs`, titre du jour dans `baustellen`) et dont un jour
-   planifié (heure, client ou A-Nr., ou marque « geplant » ; statut Ausfall / storniert / abgesagt exclu) n'a aucun LN né
-   (`state:dokumente` : `LNW-*` hors `LNW-PAPIER`, `lnProjekt` = le projet, `zeitraum.von` = ce jour, ni archivé ni effacé)
-   → cloche `ln_kw_fehlt` « LN der KW <n> noch nicht erzeugt » (`wichtig`, ziel LN-Management) vers **dispo:lnb et
-   dispo:chefin**, texte « <Projekt> · KW <n>/<année> · <Baustelle> · <k> Tag(e) ohne LN ». Une par Kasten et par KW
-   (quelle `ln-kw-fehlt:<projet>:<AAAA-Wnn>:b<bloc>`) ; relancée : rien de neuf ; un LN né depuis : retirée au passage
-   suivant (jamais effacée). Exige aussi `ln:projekt_buero_1203 = "an"`. Tic `ln_offenbach_ln_fehlt_ticken()`, job pg_cron
+4. **Filet « LN der KW noch nicht erzeugt »** (serveur ; demande M3 du 08.12, corrigé après la revue du 08.12 — la naissance
+   automatique des LN Büro est le lot `m3/ln-audit-fix-1208`, non touché ici). `ln_offenbach_ln_fehlt_kaesten` reprend la
+   règle du jour du CLIENT : planifié (`tagGeplant`, marque « geplant » objet/tableau, true/1/"1"/"x"/"X"/nombre 1), une
+   personne posée (`tagBesetzt` : gemeldet ou abgerechnet non vide), dû (`needsLn` : seul Storniert dispense, un Ausfall reste
+   dû), appartenance `gehoertZuProjekt` (clean + minuscules : Projekt-Nr., A-Nr., titre du jour). Un jour est couvert par un LN
+   né (`LNW-*` hors Papier, `lnProjekt`, ni archivé ni effacé) si `zeitraum.von ≤ jour ≤ coalesce(zeitraum.bis, von)` et,
+   quand `zeitraum.einsatzTage` existe, si le jour y figure. `ln_offenbach_ln_fehlt_pruefen` : pour la semaine écoulée, une
+   cloche `ln_kw_fehlt` « LN der KW <n> noch nicht erzeugt » (KW sans zéro, `wichtig`, ziel LN-Management) vers **dispo:lnb et
+   dispo:chefin**, texte « <Projekt> · KW <n>/<année> · <Baustelle> · <k> Tag(e) ohne LN », une par Kasten et par KW ; à chaque
+   passage, la KW écoulée et les 6 d'avant sont rejugées et les cloches ouvertes désormais couvertes sont retirées (jamais
+   effacées). Exige aussi `ln:projekt_buero_1203 = "an"`. Tic `ln_offenbach_ln_fehlt_ticken()`, job pg_cron
    `ln-offenbach-ln-fehlt` `'30 5 * * 1'` (UTC : 06:30 Berlin en hiver, 07:30 en été — avant l'envoi ln-mail de 08:00), posé
-   par la migration si pg_cron existe ; retiré par l'inverse. Lecture seule de `plan_wochen` / `plan_bloecke` / `schichten`.
+   si pg_cron existe ; retiré par l'inverse. Lecture seule de `plan_wochen` (kopf non nul) / `plan_bloecke` / `schichten` /
+   `schicht_zeilen`. La cloche d'arrivée d'un retour ne cite jamais le nom de la pièce (« Anhang ohne Nummer »).
 
 5. **Circuit d'envoi visible** (client) : Projekte › LN-Versand › onglet « Verlauf », section « Stand je KW (versendet · Fehler ·
    wartet) » : par KW et par projet Büro, chaque LN avec son état — versendet (date), Fehler (code), läuft, wartet
@@ -61,7 +63,7 @@ M3-LN, 08.12.2026 (branche `m3/ln-offenbach-signal-1208`, base production c7856f
 - **ln-mail n'est PAS à redéployer** : aucune ligne de la fonction de bord ne change ; tout est dans la base.
 - Poser la migration (staging d'abord), puis `read_from["ln:offenbach_signal_1208"] = "an"`.
 - Inverse : `supabase/rollback/20261208003400_ln_offenbach_signal_inverse.sql` (refuse 55000 sous la clé ; retire le job
-  pg_cron, 2 déclencheurs et 5 fonctions ; les cloches émises restent ; aucun DELETE).
+  pg_cron, 2 déclencheurs et 7 fonctions ; les cloches émises restent ; aucun DELETE).
 
 ## Bancs
 

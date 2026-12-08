@@ -108,7 +108,8 @@ describe("② AN : la cloche de l'arrivée", () => {
       return glocken(W);
     });
     expect(g.length).toBe(2);
-    expect(g[0].text).toContain("scan.pdf");
+    expect(g[0].text).toContain("Anhang ohne Nummer");   // revue 08.12 (5) : jamais le nom de la pièce
+    expect(g[0].text).not.toContain("scan.pdf");
     expect(g[0].text).toContain("bitte zuordnen");
     expect(g[0].text).toContain("Absender unbekannt");
     expect(g[0].text).not.toMatch(/@/);
@@ -201,11 +202,11 @@ describe("⑤ l'inverse", () => {
     expect(r.code).toBe("55000");
     expect(r.n).toBe(2);
   });
-  it("clé AUS : les deux déclencheurs et les cinq fonctions tombent ; clé AN ensuite : rien ne sonne (= base) ; rejouable", async () => {
+  it("clé AUS : les deux déclencheurs et les sept fonctions tombent ; clé AN ensuite : rien ne sonne (= base) ; rejouable", async () => {
     const r = await probe(W, async () => {
       await W.exec(INV()); await W.exec(INV());
       const n = (await q(W, "select count(*)::int n from pg_trigger where tgname like 'trg_ln_mail_eingang_signal%'"))[0].n;
-      const f = (await q(W, "select count(*)::int n from pg_proc where proname in ('ln_offenbach_signal_an', 'ln_offenbach_signal_glocke', 'ln_mail_eingang_signal_trg', 'ln_offenbach_ln_fehlt_pruefen', 'ln_offenbach_ln_fehlt_ticken')"))[0].n;
+      const f = (await q(W, "select count(*)::int n from pg_proc where proname in ('ln_offenbach_signal_an', 'ln_offenbach_signal_glocke', 'ln_mail_eingang_signal_trg', 'ln_offenbach_ln_fehlt_pruefen', 'ln_offenbach_ln_fehlt_ticken', 'ln_offenbach_ln_fehlt_kaesten', 'ln_offenbach_js_clean')"))[0].n;
       await karte(W, { [SCHALTER]: "an" });
       const a = await ablegen(W, "g-1");
       await erledigen(W, a, "bestaetigt", "lnf1");
@@ -227,58 +228,89 @@ describe("⑥ la migration", () => {
 });
 
 describe("⑦ le filet « LN der KW noch nicht erzeugt »", () => {
+  // DONNÉES FICTIVES (revue 08.12 (6)) : aucun vrai numéro de projet, chantier ni client.
   const J = (x) => JSON.stringify(x);
-  // une journée compacte (packWeek) : 0 uhrzeit · 1 kunde · 2 anr · 6 status · 10 Projekt-Nr.
-  const tag = (pnr, status = "") => ["07:00-16:00", "Infrago", "", "", "", "", status, "", "", "", pnr, "", ""];
+  // une journée compacte (packWeek) : 0 uhrzeit · 1 kunde · 2 anr · 6 status · 10 Projekt-Nr. ; une ligne d'Einsatz : [funktion, gemeldet, abgerechnet, auto]
+  const tag = (pnr, status = "") => ["07:00-16:00", "Musterkunde", "", "", "", "", status, "", "", "", pnr, "", ""];
   const leer = () => ["", "", "", "", "", "", "", "", "", "", "", "", ""];
-  const kasten = (titel, d) => ({ a: "Teststraße 1", rn: "", t: Array.from({ length: 7 }, () => titel), d, p: [], m: [] });
-  const WOCHE = { tag: "14.12-20.12.26", monday: "2026-12-14", blocks: [
-    kasten("Bf Frankfurt Mühlberg", [tag(""), tag("G011513010"), tag("G011513010"), tag("G011513010", "Ausfall"), leer(), leer(), leer()]),
-    kasten("OFF Kaiserlei", [tag("G011513011"), leer(), leer(), leer(), leer(), leer(), leer()]),
-    kasten("Standardbaustelle", [tag("P-STD"), leer(), leer(), leer(), leer(), leer(), leer()]),
-    kasten("Altprojekt", [tag("G0-ALT"), leer(), leer(), leer(), leer(), leer(), leer()]),
+  const kasten = (titel, d, besetzt) => ({ a: "Musterweg 1", rn: "", t: Array.from({ length: 7 }, () => titel), d,
+    p: [Array.from({ length: 7 }, (_, i) => (besetzt.includes(i) ? ["SiPo", "ma-fiktiv-1", "", false] : ["", "", "", false]))], m: [] });
+  const P = (id, titel, pnr, mehr = {}) => ({ id, titel, kunde: "Musterkunde", pnr, anrs: [], ln_modus: "infrago_buero", ...mehr });
+  const PROJEKTE = [P("proj-a", "Projekt Nord", "P-900001", { baustellen: ["Baustelle Alpha"] }), P("proj-b", "Projekt Süd", "P-900002"),
+    P("proj-c", "Projekt West", "P-900003", { ln_modus: " infrago_buero " }),
+    P("standard-1", "Standardprojekt", "P-STD", { ln_modus: null }), P("alt-1", "Altprojekt", "P-ALT", { archiviert: true })];
+  // KW 51 : Kasten 0 (Alpha, projet A par le titre le lundi, par la Projekt-Nr. ensuite) : Mo–Mi besetzt, Do Ausfall besetzt (dû),
+  // Fr Storniert besetzt (dispensé), Sa planifié SANS personne (ne compte pas) ; Kasten 1 projet B ; 2 Standard ; 3 archivé ; 4 projet C.
+  const KW51 = { tag: "14.12-20.12.26", monday: "2026-12-14", blocks: [
+    kasten("Baustelle Alpha", [tag(""), tag("P-900001"), tag("P-900001"), tag("P-900001", "Ausfall"), tag("P-900001", " storniert "), tag("P-900001"), leer()], [0, 1, 2, 3, 4]),
+    kasten("Ort Beta", [tag("P-900002"), leer(), leer(), leer(), leer(), leer(), leer()], [0]),
+    kasten("Ort Gamma", [tag("P-STD"), leer(), leer(), leer(), leer(), leer(), leer()], [0]),
+    kasten("Ort Delta", [tag("P-ALT"), leer(), leer(), leer(), leer(), leer(), leer()], [0]),
+    kasten("Ort Epsilon", [tag("P-900003"), leer(), leer(), leer(), leer(), leer(), leer()], [0]),
   ] };
-  const P = (id, titel, pnr, mehr = {}) => ({ id, titel, kunde: "Infrago", pnr, anrs: [], ln_modus: "infrago_buero", ...mehr });
-  const PROJEKTE = [P("offenbach-g011513010", "BS FFM Mühlberg", "G011513010", { baustellen: ["Bf Frankfurt Mühlberg"] }), P("offenbach-g011513011", "BS OFF Kaiserlei", "G011513011"),
-    P("standard-1", "Standardprojekt", "P-STD", { ln_modus: null }), P("alt-1", "Altprojekt", "G0-ALT", { archiviert: true })];
-  const ln = (id, tag, projekt, mehr = {}) => ({ id, vorlage: "LNW-INFRAGO", version: 1, variante: "infrago_buero", lnProjekt: projekt, zeitraum: { von: tag }, zustand: "Entwurf", ...mehr });
-  const DOKS = [ln("lnf1", "2026-12-14", "offenbach-g011513010"), ln("lnf2", "2026-12-15", "offenbach-g011513010"), ln("lnk1", "2026-12-14", "offenbach-g011513011"),
-    ln("lnf3x", "2026-12-16", "offenbach-g011513010", { zustand: "archiviert" }), ln("lnfp", "2026-12-16", "offenbach-g011513010", { vorlage: "LNW-PAPIER" })];
+  const KW1 = { tag: "04.01-10.01.27", monday: "2027-01-04", blocks: [kasten("Ort Zeta", [tag("P-900002"), leer(), leer(), leer(), leer(), leer(), leer()], [0])] };
+  const ln = (id, projekt, von, bis, mehr = {}) => ({ id, vorlage: "LNW-INFRAGO", version: 1, variante: "infrago_buero", lnProjekt: projekt,
+    zeitraum: { von, ...(bis ? { bis } : {}) }, zustand: "Entwurf", ...mehr });
+  const DOKS = [
+    // projet A : un LN HEBDOMADAIRE (von 14 bis 20) dont les einsatzTage couvrent Mo, Di — Mi et Do (Ausfall) restent dus
+    ln("lna-w", "proj-a", "2026-12-14", "2026-12-20", { zeitraum: { von: "2026-12-14", bis: "2026-12-20", einsatzTage: ["2026-12-14", "2026-12-15"] } }),
+    ln("lna-x", "proj-a", "2026-12-16", null, { zustand: "archiviert" }), ln("lna-p", "proj-a", "2026-12-16", null, { vorlage: "LNW-PAPIER" }),
+    // projet B : un LN À CHEVAL sur deux semaines (10.12 → 16.12) couvre le lundi 14
+    ln("lnb-2", "proj-b", "2026-12-10", "2026-12-16"),
+  ];
   const setzen = (db, key, wert) => q(db, "insert into public.app_state (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value", [key, J(wert)]);
-  async function welt(db, karteWerte) {
+  async function welt(db, karteWerte, wochen = [KW51], doks = DOKS) {
     await karte(db, karteWerte);
     await setzen(db, "state:projekte", PROJEKTE);
-    await setzen(db, "state:dokumente", DOKS);
-    const r = await als(db, "chefin", async () => (await q(db, "select public.plan_woche_schreiben($1, $2::jsonb, null) r", [WOCHE.tag, J(WOCHE)]))[0].r);
-    expect(r && r.ok !== false, J(r)).toBe(true);
+    await setzen(db, "state:dokumente", doks);
+    for (const w of wochen) {
+      const r = await als(db, "chefin", async () => (await q(db, "select public.plan_woche_schreiben($1, $2::jsonb, null) r", [w.tag, J(w)]))[0].r);
+      expect(r && r.ok !== false, J(r)).toBe(true);
+    }
   }
   const pruefen = async (db, heute = "2026-12-21") => (await q(db, "select public.ln_offenbach_ln_fehlt_pruefen($1::date) r", [heute]))[0].r;
   const fehlt = (db) => q(db, `select n.typ, n.an, n.titel, n.text, n.prioritaet::text p, n.quelle_id, n.ziel, n.zurueckgezogen_am is not null weg, p.drole
     from public.notifications n join public.profiles p on p.id = n.empfaenger_id where n.typ = 'ln_kw_fehlt' order by n.quelle_id, p.drole`);
   const AN = { [SCHALTER]: "an", "ln:projekt_buero_1203": "an" };
 
-  it("lundi 21.12 : le Kasten du projet Büro au jour sans LN né → LN-Management ET Leitung, projet + KW + chantier nommés", async () => {
+  it("lundi 21.12 : LN hebdomadaire (einsatzTage) et LN à cheval couvrent ; le jour dû restant → LN-Management ET Leitung, projet + KW + chantier", async () => {
     const r = await probe(W, async () => { await welt(W, AN); return { r: await pruefen(W), g: await fehlt(W) }; });
-    expect(r.r).toMatchObject({ kw: "2026-W51", kaesten: 1 });
-    expect(r.g.map((x) => [x.drole, x.an])).toEqual([["chefin", "dispo:chefin"], ["lnb", "dispo:lnb"], ["master", "dispo:lnb"]]);
-    for (const x of r.g) {
-      expect(x).toMatchObject({ titel: "LN der KW 51 noch nicht erzeugt", p: "wichtig", quelle_id: "ln-kw-fehlt:offenbach-g011513010:2026-W51:b0", weg: false });
-      expect(x.text).toBe("BS FFM Mühlberg · KW 51/2026 · Bf Frankfurt Mühlberg · 1 Tag ohne LN");
+    expect(r.r).toMatchObject({ kw: "2026-W51", kaesten: 2 });
+    expect([...new Set(r.g.map((x) => x.quelle_id))]).toEqual(["ln-kw-fehlt:proj-a:2026-W51:b0", "ln-kw-fehlt:proj-c:2026-W51:b4"]);
+    const a = r.g.filter((x) => x.quelle_id.includes("proj-a"));
+    expect(a.map((x) => [x.drole, x.an])).toEqual([["chefin", "dispo:chefin"], ["lnb", "dispo:lnb"], ["master", "dispo:lnb"]]);
+    for (const x of a) {
+      expect(x).toMatchObject({ titel: "LN der KW 51 noch nicht erzeugt", p: "wichtig", weg: false });
+      // Mi (hors einsatzTage) et Do (Ausfall : dû) ; Fr Storniert dispensé ; Sa sans personne ne compte pas
+      expect(x.text).toBe("Projekt Nord · KW 51/2026 · Baustelle Alpha · 2 Tage ohne LN");
       expect(x.ziel).toEqual({ view: "ln" });
     }
   });
-  it("relancé : aucune cloche neuve ; un LN né depuis : la cloche de cette KW est retirée (jamais effacée)", async () => {
+  it("le LN hebdomadaire SANS einsatzTage couvre toute la semaine : plus rien pour le projet A", async () => {
+    const r = await probe(W, async () => {
+      await welt(W, AN, [KW51], [ln("lna-v", "proj-a", "2026-12-14", "2026-12-20"), ...DOKS.slice(1)]);
+      await pruefen(W); return fehlt(W);
+    });
+    expect(r.filter((x) => x.quelle_id.includes("proj-a"))).toEqual([]);
+  });
+  it("KW à un chiffre : « LN der KW 1 », sans zéro devant ; la clé garde AAAA-Wnn", async () => {
+    const g = await probe(W, async () => { await welt(W, AN, [KW1], []); await pruefen(W, "2027-01-11"); return fehlt(W); });
+    expect(g.length).toBe(3);
+    expect(g[0]).toMatchObject({ titel: "LN der KW 1 noch nicht erzeugt", quelle_id: "ln-kw-fehlt:proj-b:2027-W01:b0" });
+    expect(g[0].text).toBe("Projekt Süd · KW 1/2027 · Ort Zeta · 1 Tag ohne LN");
+  });
+  it("relancé : rien de neuf ; la semaine suivante, les LN nés depuis retirent les cloches de la KW d'avant (jamais effacées)", async () => {
     const r = await probe(W, async () => {
       await welt(W, AN);
       await pruefen(W);
       const zwei = await pruefen(W);
-      await setzen(W, "state:dokumente", [...DOKS, ln("lnf3", "2026-12-16", "offenbach-g011513010")]);
-      const drei = await pruefen(W);
-      return { zwei, drei, g: await fehlt(W) };
+      await setzen(W, "state:dokumente", [...DOKS, ln("lna-3", "proj-a", "2026-12-16", "2026-12-17"), ln("lnc-1", "proj-c", "2026-12-14")]);
+      const naechste = await pruefen(W, "2026-12-28");   // le passage suivant : KW 52 jugée, KW 51 rejugée
+      return { zwei, naechste, g: await fehlt(W) };
     });
-    expect(r.zwei).toMatchObject({ kaesten: 1, glocken: 0, zurueckgezogen: 0 });
-    expect(r.drei).toMatchObject({ kaesten: 0, glocken: 0, zurueckgezogen: 3 });
-    expect(r.g.length).toBe(3);
+    expect(r.zwei).toMatchObject({ kaesten: 2, glocken: 0, zurueckgezogen: 0 });
+    expect(r.naechste).toMatchObject({ kw: "2026-W52", kaesten: 0, glocken: 0, zurueckgezogen: 6 });
+    expect(r.g.length).toBe(6);
     expect(r.g.every((x) => x.weg)).toBe(true);
   });
   for (const [name, werte] of [["clé absente", { "ln:projekt_buero_1203": "an" }], ["clé « AN »", { [SCHALTER]: "AN", "ln:projekt_buero_1203": "an" }],
