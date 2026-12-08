@@ -180,6 +180,25 @@ export function anschlaegeFuer(store, tokens = [], now = new Date()) {
   return alleAnschlaege(store).filter((a) => istGueltig(a, now) && sichtbarFuer(a, tokens));
 }
 
+/** M3 fix-gros2 (08.12.2026) · BLOQUANT 1 — LES AUSHÄNGE DU DOSSIER D'UN CHANTIER.
+ *  Le Baustellen-Postfach montrait les cinq derniers Aushänge de TOUTE la maison,
+ *  sans la Zielgruppe : un profil y lisait ce que le Brett lui cache. Ici, la même
+ *  règle que le Brett (`anschlaegeFuer`) et, quand l'Aushang nomme une Baustelle
+ *  (`baustelleKey`, sinon `baustelle` = titre), seulement CE chantier. Un Aushang
+ *  sans Baustelle vaut pour toute la maison : il reste, s'il est destiné au lecteur.
+ *  Fuite entre profils : corrigée SANS interrupteur. */
+export function anschlaegeFuerBaustelle(store, tokens = [], baustelle = null, now = new Date()) {
+  const key = clean(baustelle && baustelle.key);
+  const titel = clean(baustelle && baustelle.title).toLowerCase();
+  return anschlaegeFuer(store, tokens, now).filter((a) => {
+    const ak = clean(a.baustelleKey);
+    const at = clean(a.baustelle).toLowerCase();
+    if (ak) return !!key && ak === key;
+    if (at) return !!titel && at === titel;
+    return true;
+  });
+}
+
 // ------------------------------------------------------------
 //  Accusés de lecture
 // ------------------------------------------------------------

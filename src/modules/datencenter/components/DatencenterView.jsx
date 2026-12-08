@@ -55,7 +55,7 @@ import { geraeteTextIndex, textFuerEintraege } from "../textExtraktion.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { ortMelden } from "../../../lib/navigation/ort.js";
 import { empreinte } from "../../../lib/navigation/adresse.js";
-import { isoDay } from "../../../lib/dates.js"; import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // T39 : la boîte par domaine, AUS par défaut ; J1 (14.11) : les fenêtres se disent fenêtres, sous ui:barrierefrei
+import { isoDay, heuteIso } from "../../../lib/dates.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   /* M3 fix-gros2 (08.12) */ import DomaenenPostfach from "../../postfachDomaenen/DomaenenPostfach.jsx"; import { schalterAn } from "../../../data/backendFlag.js"; import { POSTFACH_SCHALTER } from "../../postfachDomaenen/logik.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // T39 : la boîte par domaine, AUS par défaut ; J1 (14.11) : les fenêtres se disent fenêtres, sous ui:barrierefrei
 
 /** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
  *  tout le centre (« le chargement se paie avant la montre »). */
@@ -65,7 +65,7 @@ const datumLabel = (iso) => {
   if (!iso) return "—";
   const d = new Date(iso);
   return isNaN(d.getTime()) ? "—"
-    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit", ...(fixGros2An() ? { timeZone: "Europe/Berlin" } : {}) });   // M3 fix-gros2 n°32 : le jour de Berlin, pas celui de l'appareil
 };
 
 /** Un onglet de regard. `anker` est posé tel quel en `data-anker`. */
@@ -88,6 +88,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Datencenter");
+  const fix = fixGros2An();   // M3 fix-gros2 (08.12) : read_from["doku:fix_gros2_1208"] — AUS = l'écran d'avant
   // R3.3 — WER NICHT SCHREIBT, SIEHT KEINE SCHREIBKNÖPFE. Die Porte (Wache
   // « dateien ») lehnt ab ; die Ansicht bot Stand, Prüfen, Bearbeiten, 🗑 …
   // trotzdem an, und jeder Klick endete in « Keine Berechtigung » — nach
@@ -106,9 +107,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // tout de suite. 11.11 rev gardée : magasin en panne = protocole vide, pas une
   // promesse rejetée sans témoin ; rien après le démontage.
   const [protokoll, setProtokoll] = useState(() => loeschProtokollGemerkt() || []);
+  const [protokollFehler, setProtokollFehler] = useState(false);   // M3 fix-gros2 n°33 : une lecture tombée n'est pas « aucune suppression » (affiché sous l'interrupteur)
   useEffect(() => {
     let lebt = true;
-    const lesen = (frisch) => loeschProtokollLesen(frisch).then((p) => { if (lebt) setProtokoll(Array.isArray(p) ? p : []); }, () => {});
+    const lesen = (frisch) => loeschProtokollLesen(frisch).then((p) => { if (lebt) { setProtokoll(Array.isArray(p) ? p : []); setProtokollFehler(false); } }, () => { if (lebt) setProtokollFehler(true); });
     lesen(false);
     const ab = aufSchreiben((k) => { if (k === BAUSTELLE_DELETE_AUDIT_KEY) lesen(true); });
     return () => { lebt = false; try { ab && ab(); } catch { /* déjà libéré */ } };
@@ -163,6 +165,13 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const [ficheZuordnen, setFicheZuordnen] = useState(null);
   // Rouvrir un Zeiger clos : un clic, une question avec motif, la porte du registre (droit « dateien »).
   const zeigerAufmachen = async (z) => {
+    if (fix) {   // M3 fix-gros2 n°37 : une porte qui lève ne laisse plus une promesse rejetée sans témoin
+      let r;
+      try { r = await zeigerWiederOeffnenAusfuehren({ id: z.id, von: akteur }); }
+      catch (e) { toast && toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return; }
+      if (r && r.text && toast) toast(r.text, r.ton);
+      return;
+    }
     const r = await zeigerWiederOeffnenAusfuehren({ id: z.id, von: akteur });
     if (r.text && toast) toast(r.text, r.ton);
   };
@@ -236,9 +245,9 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     if (!ansicht || !lz.lesung) return null;
     const e = eintragZurZeile(eintraege, ansicht.dok.id);
     const anforderungen = e ? abgedeckteAnforderungen({ eintraege, stand: lz.lesung.stand,
-      verwaltung: dz.quellen ? dz.quellen.verwaltung : null, stammdaten, eintrag: e, stichtag: isoDay(new Date()) }) : null;
+      verwaltung: dz.quellen ? dz.quellen.verwaltung : null, stammdaten, eintrag: e, stichtag: fix ? heuteIso() : isoDay(new Date()) }) : null;
     return ficheAus({ eintraege, zeilenId: ansicht.dok.id, quellen: dz.quellen || {}, zeigerAlle: lz.zeiger, anforderungen });
-  }, [ansicht, lz.lesung, lz.zeiger, eintraege, dz.quellen, stammdaten]);
+  }, [ansicht, lz.lesung, lz.zeiger, eintraege, dz.quellen, stammdaten, fix]);
 
   // L'ADRESSE (clause 407, N1) : le regard et la fiche ouverte s'écrivent
   // dans le chemin (`/datencenter/dc-dossiers`, `/datencenter/dc-dok-…`),
@@ -507,16 +516,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           {/* Posteingang : Bearbeitungsstand — Konzept aus dem früheren
               „Eingang", der hier aufgegangen ist. */}
           <div className="kpis vw-abstand dz-kpis">
-            <div className="kpi"><div className="ka" style={{ background: C.blue }} />
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-info)" : C.blue }} />
               <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.neu}</div></div>
               <div className="kl">{tt("Neu")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.amber }} />
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-warn)" : C.amber }} />
               <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.in_bearbeitung}</div></div>
               <div className="kl">{tt("In Bearbeitung")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.green }} />
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-ok)" : C.green }} />
               <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.bearbeitet}</div></div>
               <div className="kl">{tt("Bearbeitet")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.slate }} />
+            <div className="kpi"><div className="ka" style={{ background: fix ? "var(--st-neutral)" : C.slate }} />
               <div className="kpi-row"><div className="kv">{dz.statusUngelesen ? "–" : dz.bilanz.archiviert}</div></div>
               <div className="kl">{tt("Archiviert")}</div></div>
           </div>
@@ -707,7 +716,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           mais un controle pose sur une piece absente est un
                           controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
-                        disabled={!!dz.papierkorb || !darfDateien}
+                        disabled={!!dz.papierkorb || !darfDateien || (fix && !!dz.statusUngelesen)}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
@@ -818,7 +827,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           toast={toast} />}
 
       {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
-      <div data-anker={DC_PAKET_TOR}><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
+      <div data-anker={DC_PAKET_TOR}><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={fix ? akteur : akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
+      {fix && protokollFehler && !protokoll.length &&
+        <LeseFehlerHinweis fehler className="hint" onErneut={() => loeschProtokollLesen(true).then((p) => { setProtokoll(Array.isArray(p) ? p : []); setProtokollFehler(false); })}
+          text={tt("Das Lösch-Protokoll konnte nicht gelesen werden — keine Einträge heißt hier nicht „keine Löschung“.")} />}
       {protokoll.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
@@ -833,7 +845,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 {[...protokoll].reverse().map((p) => (
                   <tr key={p.id}>
                     <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
-                      { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
+                      { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit", ...(fix ? { timeZone: "Europe/Berlin" } : {}) }) : "—"}</td>
                     <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
                     <td data-l={tt("Wer")}>{werWort(p.wer)}</td>
                     <td data-l={tt("Grund")}>{p.grund || "—"}</td>
