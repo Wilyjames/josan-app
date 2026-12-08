@@ -50,6 +50,18 @@ Lecteur : `src/lib/fixGros2.js` (`fixGros2An()` = `schalterAn("doku:fix_gros2_12
 AUS (absent, Standard, Prod) : les quatre écrans rendent l'app d'avant octet pour octet
 (banc `src/__tests__/m3-fix-gros2-1208/aus-md5.test.jsx`, mêmes md5 sur b27562e58a et sur la branche).
 
+## État livré : AN (règle de la propriétaire, 08.12)
+
+La livraison se pose ET s'allume. La clé reste le bouton de retour.
+Vérifications sous AN :
+- bancs AN (`an-statisch.test.jsx`, 11 tests, + `b1-aushaenge-zielgruppe.test.jsx`) verts en UTC et en Europe/Berlin ;
+- captures CSS de DA, BP, DV, DC sous AN, 440 et 1280 px, clair et sombre : aucun débordement horizontal (scrollWidth = largeur),
+  feux et puces de DiagnoseView sombres en sombre (plus de plaque claire), avis « homonymes » et lecture tombée lisibles ;
+- ce que l'allumage change aux données : RIEN. Tous les points sous la clé sont des gestes et des lectures d'écran ;
+  aucune ligne réécrite, aucune cloche, aucune tâche, aucune migration. Le seul effet réseau : `state:finanzen` n'est
+  plus lu dans le Baustellen-Postfach par un profil sans montants (une lecture de moins) ;
+- paie : aucun calcul touché (lohn.js et lohn/logic.js intacts ; `maByName` est seulement lu, comme avant).
+
 ## Allumer / éteindre
 
 ```sql
