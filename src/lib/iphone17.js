@@ -1,5 +1,5 @@
 // ============================================================
-//  M3-UI · 08.12.2026 — L'IPHONE 17 (PRO MAX), clé client `ui:iphone17_1208` (Standard AUS).
+//  M3-UI · 08.12.2026 — L'IPHONE 17 (PRO MAX), clé client `ui:iphone17_1208`, livrée pour être allumée (règle du 08.12) ; absente ou « aus » = le rendu d'hier.
 //  Fiche : docs/schalter/ui-iphone17-1208.md. Banc : src/__tests__/m3-iphone17-1208/.
 //
 //  Mesuré (Chromium, 440×956 DPR 3, insets de l'iPhone simulés, app de démo ?demo=ma / ?dev=dispo) :
