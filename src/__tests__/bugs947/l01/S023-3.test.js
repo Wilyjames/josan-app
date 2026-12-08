@@ -15,7 +15,8 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("S023-3 · un Antrag non enregistre fermait la boite en silence", () => {
   it("le refus se DIT, et il est distingue du doublon", () => {
     expect(APP).not.toContain("      if(!tor.ok||tor.doppelt){setModal(null);return;}");
-    expect(APP).toContain("      if(!tor.ok){toast(tt(\"Nicht gespeichert\"),\"err\");setModal(null);return;}if(tor.doppelt){setModal(null);return;}");
+    // M3 08.12 (app:fix_tranche4_1208, n°30) : AUS = setModal(null) comme ici ; AN = le modal reste ouvert (règle n°124)
+    expect(APP).toContain("      if(!tor.ok){toast(tt(\"Nicht gespeichert\"),\"err\");if(!FIX4())setModal(null);return;}if(tor.doppelt){setModal(null);return;}");
   });
 
   it("le libelle est deja employe ailleurs dans ce fichier — aucun texte neuf", () => {
