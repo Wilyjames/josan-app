@@ -74,7 +74,7 @@ export function unfallGlocken(r) {
 //  de la feuille en même temps, réponse perdue) rend la déclaration DÉJÀ posée (20261113432240 l.163) et rappelait
 //  logEreignis : une seconde ligne « arbeitsunfall_gemeldet » pour un seul accident. Le Verlauf est idempotent par id.
 export function unfallSpur(r) {
-  return { ...(r && r.id ? { id: "arbeitsunfall_gemeldet:" + r.id } : {}), domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
+  return { ...(r && r.id ? { id: "arbeitsunfall_gemeldet-" + r.id } : {}), domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet", akteur: (r && r.ma_name) || null, rolle: "mitarbeiter",
     ref: { arbeitsunfallId: r && r.id, mitarbeiterId: r && r.ma_id }, details: r && r.baustelle ? "Baustelle: " + r.baustelle : null };
 }
 

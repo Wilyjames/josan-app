@@ -29,7 +29,8 @@ describe("B1 · Arbeitsunfall : une déclaration, une ligne au Verlauf", () => {
   it("l'id de la trace est celui de la déclaration — le même au rejeu", () => {
     const r = { id: "00000000-0000-4000-8000-0000000000b1", ma_name: "Person Probe", ma_id: "ma-1", baustelle: "Bahnhof Probe" };
     const a = unfallSpur(r), b = unfallSpur({ ...r });
-    expect(a.id, "sans id fixe, logEreignis en frappe un neuf à chaque rejeu").toBe("arbeitsunfall_gemeldet:" + r.id);
+    expect(a.id, "sans id fixe, logEreignis en frappe un neuf à chaque rejeu").toBe("arbeitsunfall_gemeldet-" + r.id);
+    expect(a.id, "porte serveur verlauf_anhaengen : ^[A-Za-z0-9_-]{4,64}$ (u1_eventlog_v2 l.113)").toMatch(/^[A-Za-z0-9_-]{4,64}$/);
     expect(b.id).toBe(a.id);
     expect(a).toMatchObject({ domaene: "arbeitsunfall", aktion: "arbeitsunfall_gemeldet" });
     expect(JSON.stringify(a), "rien de médical dans la trace").not.toMatch(/Hand|hergang|koerperteil/i);
