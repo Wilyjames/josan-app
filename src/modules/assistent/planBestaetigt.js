@@ -117,6 +117,22 @@ export function planBestaetigungFuer(h) {
 }
 
 /**
+ *  M3 dispo-verw-fix-1208 (08.12.2026) — LE TAUSCH APRÈS L'ÉCRITURE DU PLAN : la confirmation peut-elle suivre ?
+ *  `erg` = ce que `warten` a rendu. Oui si le serveur a confirmé, ou si le plan est seulement EN FILE (hors ligne :
+ *  refus `wartet_auf_verbindung`, ou la semaine dans `ausstehend()`) — la confirmation s'écrit alors sans attendre
+ *  le serveur, comme avant le lot. Non sur tout autre échec (refus prouvé, délai, file muette) : l'appelant remet la
+ *  case. Un refus PROUVÉ l'emporte sur la file. Ne lève jamais.
+ */
+export function tauschPlanWeiter(erg, tag, ausstehend = null) {
+  try {
+    if (erg && erg.ok === true) return true;
+    if (!erg || erg.hart) return false;
+    if (erg.refus && erg.refus.code === PLAN_BESTAETIGT_REFUS.wartet.code) return true;
+    return typeof ausstehend === "function" && (ausstehend() || []).some((x) => x && x.key === "plan:week:" + tag);
+  } catch { return false; }
+}
+
+/**
  *  APRÈS UN REFUS DU SERVEUR : l'écran ne garde pas ce que la base n'a pas.
  *  La cellule reprend son état EXACT d'avant (`davor` : `[champ, présent, valeur]` —
  *  un champ absent redevient absent), seulement si elle porte encore ce que la

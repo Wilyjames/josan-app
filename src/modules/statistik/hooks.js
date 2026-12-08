@@ -244,7 +244,7 @@ export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "u
     return {
       laedt: q.isLoading,
       // M3 audit-fix 08.12 (16) : une lecture tombée rendait LEER — l'écran affichait 0 € comme un vrai total. L'erreur se dit.
-      fehler: q.isError ? (q.error || true) : null,
+      fehler: q.isError && !q.data ? (q.error || true) : null,   // M3 (08.12) : des données déjà en cache restent à l'écran ; seule une lecture sans rien la remplace
       zuordnungen: daten.zuordnungen,
       eigeneKosten: daten.eigeneKosten,
       papierkorb: daten.papierkorb || [],

@@ -125,7 +125,9 @@ describe("(15) checkinAbgleich : la référence du téléphone et celle de l'éc
 
 describe("(16) Statistik : une lecture tombée n'est pas 0 €", () => {
   it("useStatistik expose `fehler` ; StatistikBereich le dit avant tout chiffre", () => {
-    expect(quelle("src/modules/statistik/hooks.js")).toContain("fehler: q.isError ? (q.error || true) : null,");
+    // M3 (08.12) : une erreur de relecture avec des données en cache n'efface pas l'écran — seule une lecture SANS données le remplace
+    expect(quelle("src/modules/statistik/hooks.js")).toContain("fehler: q.isError && !q.data ? (q.error || true) : null,");
+    expect(quelle("src/modules/statistik/hooks.js")).not.toContain("fehler: q.isError ? (q.error || true) : null,");
     const s = quelle("src/modules/statistik/components/StatistikBereich.jsx");
     const i = s.indexOf("if (st.fehler) return (");
     expect(i).toBeGreaterThan(s.indexOf("if (st.laedt) return ("));

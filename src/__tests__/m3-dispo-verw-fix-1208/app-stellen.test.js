@@ -43,7 +43,7 @@ describe("(4)+(5) tauschAnwenden : plan d'abord, attendu, refus levé, puis la c
   it("(5) ordre : plan → attente de la file (warten) → refus levé → confirmation", () => {
     const iPlan = TAUSCH.indexOf("planEcht=tauschImPlan(");
     const iWarten = TAUSCH.indexOf("await planTuer.warten(r.weekTag,planSeit)");
-    const iThrow = TAUSCH.indexOf("if(!planGeschrieben.ok)");
+    const iThrow = TAUSCH.indexOf("if(!tauschPlanWeiter(planGeschrieben,r.weekTag,ausstehendeSchreibungen)){planZurueck();throw new Error(");
     const iMagasin = TAUSCH.indexOf("await bestaetigungRepository.antwort({");
     expect(iPlan).toBeGreaterThan(0);
     expect(iWarten).toBeGreaterThan(iPlan);
@@ -53,6 +53,48 @@ describe("(4)+(5) tauschAnwenden : plan d'abord, attendu, refus levé, puis la c
     expect(TAUSCH.indexOf("planTuer.marke()"), "la marque se prend AVANT l'écriture").toBeLessThan(iPlan);
     // plus aucune écriture du plan APRÈS la confirmation (l'ordre d'hier, S028-5)
     expect(TAUSCH.slice(iMagasin)).not.toContain("tauschImPlan(");
+  });
+  it("(5) hors ligne : plan seulement EN FILE → la confirmation suit ; tout autre échec → la case est remise, puis l'erreur", () => {
+    expect(APP).toContain('import { planSchreibGemeldet, planBestaetigungTuer, tauschPlanWeiter } from "../modules/assistent/planBestaetigt.js";');
+    const iThrow = TAUSCH.indexOf("if(!tauschPlanWeiter(planGeschrieben,r.weekTag,ausstehendeSchreibungen)){planZurueck();throw new Error(");
+    expect(iThrow, "la remise n'attend plus un refus prouvé").toBeGreaterThan(0);
+    expect(TAUSCH).not.toContain("if(planGeschrieben.hart)planZurueck();");
+    expect(TAUSCH).not.toContain("S028-5 tenu");
+  });
+  it("(5) hors ligne, EXÉCUTÉ : la file rend « wartet », le Tausch continue ; délai sans file ou refus prouvé : il s'arrête", async () => {
+    const { planBestaetigungTuer, planSchreibGemeldet, tauschPlanWeiter, PLAN_BESTAETIGT_REFUS } = await import("../../modules/assistent/planBestaetigt.js");
+    const tag = "2026-W50";
+    let file = [];
+    const tuer = planBestaetigungTuer({ fertig: async () => true, ausstehend: () => file, text: () => "" });
+    // hors ligne : l'écriture tombe sur le réseau, la semaine attend dans la file de l'appareil
+    let seit = tuer.marke();
+    file = [{ key: "plan:week:" + tag }];
+    planSchreibGemeldet(tag, Object.assign(new TypeError("Failed to fetch"), {}), null);
+    let erg = await tuer.warten(tag, seit);
+    expect(erg.ok).toBe(false);
+    expect(erg.refus.code).toBe(PLAN_BESTAETIGT_REFUS.wartet.code);
+    expect(tauschPlanWeiter(erg, tag, () => file), "hors ligne : la confirmation s'écrit").toBe(true);
+    // file pas encore annoncée (« nicht bestätigt ») mais la semaine est dans la file : continue aussi
+    expect(tauschPlanWeiter({ ok: false, refus: PLAN_BESTAETIGT_REFUS.nicht_bestaetigt, hart: false }, tag, () => file)).toBe(true);
+    // délai sans file : arrêt (l'appelant remet la case)
+    file = [];
+    seit = tuer.marke();
+    planSchreibGemeldet(tag, Object.assign(new Error("frist"), { frist: true }), null);
+    erg = await tuer.warten(tag, seit);
+    expect(erg.refus.code).toBe(PLAN_BESTAETIGT_REFUS.nicht_bestaetigt.code);
+    expect(tauschPlanWeiter(erg, tag, () => file)).toBe(false);
+    // refus prouvé : arrêt, même si une autre écriture de la semaine attend
+    seit = tuer.marke();
+    planSchreibGemeldet(tag, Object.assign(new Error("Plansperre"), { code: "nicht_planbar" }), null);
+    erg = await tuer.warten(tag, seit);
+    expect(erg.hart).toBe(true);
+    expect(tauschPlanWeiter(erg, tag, () => [{ key: "plan:week:" + tag }])).toBe(false);
+    // confirmé : continue ; rien rendu ou file illisible : arrêt, sans lever
+    seit = tuer.marke();
+    planSchreibGemeldet(tag, null, { gespeichert: true });
+    expect(tauschPlanWeiter(await tuer.warten(tag, seit), tag, () => [])).toBe(true);
+    expect(tauschPlanWeiter(null, tag, () => [])).toBe(false);
+    expect(tauschPlanWeiter({ ok: false, refus: PLAN_BESTAETIGT_REFUS.nicht_bestaetigt }, tag, () => { throw new Error("x"); })).toBe(false);
   });
   it("(5) le nombre de lignes d'App.jsx est gardé (aucune insertion)", () => {
     expect(Z.length).toBe(22521);   // awk NR = 22520 (la dernière ligne finit par \n)
