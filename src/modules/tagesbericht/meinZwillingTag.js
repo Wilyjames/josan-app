@@ -11,3 +11,6 @@ export function tagLang(iso) {
   const wt = new Date(Date.UTC(j, mo - 1, t)).getUTCDay();
   return `${tt(WOCHENTAG[wt])}, ${t}. ${tt(MONAT[mo - 1])} ${j}`;
 }
+/** M3-DF (08.12) : « · über Profil » / « · Teil k/n » pour une étape reçue par un profil ou une partie (clé
+ *  zwilling:mein_profil_schritte_1208 ; AUS : le serveur ne rend jamais `via`, la chaîne est vide). */
+export const viaText = (z) => (z && z.via === "teil" ? ` · ${tt("Teil")} ${z.teil}/${z.teile_anzahl}` : z && z.via === "profil" ? ` · ${tt("über Profil")}` : "");

@@ -175,7 +175,7 @@ async function batterie(db, tag) {
 let W; let B; let H; let HB;
 const AN_WELT = () => (process.env.EF_BASIS ? B : W);
 beforeAll(async () => {
-  [W, B] = await Promise.all([weltAufbauen(), weltAufbauen({ ohne: [MIGRATION] })]);
+  [W, B] = await Promise.all([weltAufbauen({ ohne: ["20261208022000_netz_dossier_frist_vorgaenger.sql"] }), weltAufbauen({ ohne: [MIGRATION, "20261208022000_netz_dossier_frist_vorgaenger.sql"] })]);   // M3-DF (08.12) : 022000 repose ticken sur ce lot (il l'exige)
   await seed(W); await seed(B);
   H = helfer(W); HB = helfer(B);
 }, 900_000);

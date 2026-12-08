@@ -13,7 +13,7 @@
 import { tt } from "../../../i18n.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
-import { tagLang } from "../meinZwillingTag.js";
+import { tagLang, viaText } from "../meinZwillingTag.js";
 
 export const MZP_RUHE_TITEL = "Heute liegt nichts bei dir";
 export const MZP_RUHE_SATZ = "Keine offenen Schritte, Aufträge oder Signale für deine Funktionen.";
@@ -106,7 +106,7 @@ export function MeinZwillingPremiumHinweis({ titel = TITEL_STD, satz = SATZ_STD,
 /** @param {{ daten: object, heute: string, titel: string, satz: string, leerText: string, meldung: object|null,
  *  laeuft: boolean, melden: Function, quittieren: Function }} props */
 export default function MeinZwillingPremium({ daten: datenProp = null, heute = "", titel = TITEL_STD, satz = SATZ_STD, leerText = LEER_STD,
-  meldung = null, laeuft = false, melden = nichts, quittieren = nichts } = {}) {
+  meldung = null, laeuft = false, melden = nichts, quittieren = nichts, profilSchritte = false, extra = null } = {}) {   // M3-DF : profilSchritte / extra sous zwilling:mein_profil_schritte_1208 (AUS : false / null, le rendu d'hier)
   const daten = datenProp && typeof datenProp === "object" ? datenProp : {};   // garde : sans réponse, l'état « sans fonction » propre
   const tag = daten.heute || heute;
   const funktionen = liste(daten.funktionen);
@@ -119,7 +119,7 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
   const kopf = <Kopf funktionen={funktionen} heute={tag} titel={titel} satz={satz} />;
   const hinweis = meldung ? <p className={meldung.fehler ? "tb-fehler" : "tb-hinweis"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null;
 
-  if (!funktionen.length) {
+  if (!funktionen.length && !(profilSchritte && schritte.length)) {
     return (
       <div {...WURZEL} data-leer="ja">
         {kopf}
@@ -127,6 +127,7 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
           <span className="tb-mzp-ikon"><StartIcon name="kreishaken" groesse={28} /></span>
           <div className="tb-mzp-ruhe-text"><h3>{tt("Heute nichts für dich")}</h3><p>{tt(leerText)}</p></div>
         </section>
+        {extra}
       </div>
     );
   }
@@ -154,6 +155,7 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
             </div>
           ) : null}
         </section>
+        {extra}
       </div>
     );
   }
@@ -177,7 +179,7 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
                   <li key={z.aufgabe_id} className="tb-mzp-eintrag" data-aufgabe={z.aufgabe_id}>
                     <span className="tb-mz-meta">{z.name} · {tt("Schritt")} {z.nr} {tt("von")} {z.anzahl}</span>
                     <strong className="tb-mzp-titel">{z.titel}</strong>
-                    <span className="tb-mz-meta">{z.funktion}{z.frist ? ` · ${tt("Frist")} ${datumDe(z.frist)}` : ""}</span>
+                    <span className="tb-mz-meta">{z.funktion}{viaText(z)}{z.frist ? ` · ${tt("Frist")} ${datumDe(z.frist)}` : ""}</span>
                     <div className="tb-mzp-aktion">
                       <button type="button" className="tb-knopf" disabled={laeuft} data-geste="erledigt" onClick={() => melden(z, false)}>{tt(ERLEDIGT_LABEL)}</button>
                       {z.naechster ? (
@@ -229,6 +231,7 @@ export default function MeinZwillingPremium({ daten: datenProp = null, heute = "
         ) : null}
       </div>
       {leer.length ? <p className="tb-mzp-ruhig" data-anker="mein-zwilling.ruhig">{tt("Ruhig:")} {leer.join(" · ")}</p> : null}
+      {extra}
     </div>
   );
 }
