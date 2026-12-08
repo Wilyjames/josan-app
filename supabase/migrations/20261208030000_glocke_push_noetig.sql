@@ -13,9 +13,14 @@
 --                                      absente, autre valeur, carte illisible : AUS).
 --  ② glocke_noetig_kategorie(typ)   — MIROIR de noetigKategorie (mêmes motifs, texte identique : le banc le vérifie).
 --  ③ glocke_ist_noetig(an, typ, prioritaet, deadline, drole) — MIROIR de istNoetig (règles ②–⑤ de glockeNoetig.js).
---  ④ glocke_push_noetig(empfaenger, an, typ, prioritaet, deadline) — pour le COMPTE : la ligne reste « à pousser » si
---     un seul des profils du compte (drole + droles) qui la VOIT la garde. Ne se ferme que si TOUS ceux qui la voient
---     sont master/chefin/teamleiter ET la cachent. Adresse konto:/ma:/autre, compte sans profil Dispo : à pousser.
+--  ④ glocke_konto_noetig(typ, prioritaet, deadline) — ②' (miroir de kontoNoetig) : l'adresse PERSONNELLE ne sonne que
+--     kritisch/wichtig, avec échéance, catégorie ≠ betrieb, ou une mention nominative (…erwaehnung).
+--     glocke_push_noetig(empfaenger, an, typ, prioritaet, deadline) — miroir de glockePushNoetig : un compte qui porte
+--     un profil de Leitung (master/chefin/teamleiter) est jugé PAR LA LEITUNG, ses autres profils (einsatzleiter…) ne
+--     gardent plus une ligne : konto: → ②' ; dispo → le tronc d'un de ses profils de Leitung ; dispo:<un de ses
+--     profils> → ③ ; dispo:<autre> → ⑤ (master). Compte sans profil de Leitung, ma:, global : à pousser (inchangé).
+--     (Correctif du 08.12 après le comptage à blanc prod : GF = chefin + einsatzleiter, 214 → 214 avec la première
+--     règle « un seul profil qui garde suffit » ; ses pushes passaient par einsatzleiter et par konto:.)
 --  ⑤ push_faellige_beanspruchen(int) — le corps de 20261107120200 À L'OCTET, plus UN bloc sous la clé : AVANT la prise,
 --     les lignes que la prise prendrait et que ④ ferme reçoivent push_gesendet_am = now(), push_ergebnis =
 --     'nicht_noetig' (la même clôture que « veraltet »/« ohne_abo » du tic). Elles restent à la cloche (rien d'effacé).
@@ -26,6 +31,7 @@
 --  · ⑥ (un sujet = une entrée) : la ligne la plus RÉCENTE d'un sujet est celle qui reste à la cloche — c'est celle qui
 --    part au téléphone. Rien à couper.
 --  · le filtre d'affichage wirdGeliefert (zielErreichbar, tâches Dispo cachées à la Lohnbuchhaltung) : inchangé.
+--  La cloche suit ②' sous la même clé (glockeSelect : glocke:noetig_1208 AN ET glocke:push_noetig_1208 AN).
 --
 -- GARDE (avant toute écriture) : 42883 si push_faellige_beanspruchen(int) manque ; 55000 si son corps n'est ni celui de
 --  20261107120200 (md5(prosrc) 4573c724f592aa36fa0517a2c2a09ea0) ni celui que pose ce fichier (rejouable, md5 dans le banc).
@@ -41,7 +47,7 @@ begin
     raise exception '20261208030000 : push_faellige_beanspruchen(int) does not exist' using errcode = '42883';
   end if;
   select md5(p.prosrc) into v_md5 from pg_proc p where p.oid = to_regprocedure('public.push_faellige_beanspruchen(integer)');
-  if v_md5 not in ('4573c724f592aa36fa0517a2c2a09ea0', '97d9adb8b645f8f6553a4209fc3465b5') then
+  if v_md5 not in ('4573c724f592aa36fa0517a2c2a09ea0', 'e062571db7241c95323708903df96079') then
     raise exception '20261208030000 : push_faellige_beanspruchen porte un corps inconnu (md5 %) — ni celui de 20261107120200 ni celui de ce fichier ; rien n''est écrit', v_md5 using errcode = '55000';
   end if;
 end
@@ -111,7 +117,22 @@ $$;
 comment on function public.glocke_ist_noetig(text, text, text, timestamptz, text) is
   'M3 08.12.2026 : miroir SQL de istNoetig (glockeNoetig.js, règles ②–⑤) pour UN profil Dispo. Autre profil : vrai.';
 
--- ④ la règle du COMPTE ------------------------------------------------------------------------------------------------
+-- ④ ②' l'adresse PERSONNELLE sous la clé (miroir de kontoNoetig) : kritisch/wichtig, échéance, catégorie ≠ betrieb,
+--    ou une MENTION nominative (…erwaehnung). Une pure info ne sonne plus.
+create or replace function public.glocke_konto_noetig(p_typ text, p_prioritaet text, p_deadline timestamptz)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select lower(coalesce(p_prioritaet, '')) in ('kritisch', 'wichtig', 'hoch') or p_deadline is not null
+      or public.glocke_noetig_kategorie(p_typ) <> 'betrieb' or lower(coalesce(p_typ, '')) ~ 'erwaehnung'
+$$;
+comment on function public.glocke_konto_noetig(text, text, timestamptz) is
+  'M3 08.12.2026 : miroir SQL de kontoNoetig (glockeNoetig.js) — l''adresse personnelle d''un compte de Leitung sous glocke:push_noetig_1208.';
+
+-- ④ la règle du COMPTE (miroir de glockePushNoetig) — un compte qui porte un profil de Leitung est jugé par la Leitung
+--    (comptage à blanc prod 08.12 : GF = chefin + einsatzleiter, 214 → 214 avec « un profil qui garde suffit »).
 create or replace function public.glocke_push_noetig(p_empfaenger uuid, p_an text, p_typ text, p_prioritaet text, p_deadline timestamptz)
 returns boolean
 language sql
@@ -124,20 +145,26 @@ as $$
       from public.profiles p,
            unnest(array[case when coalesce(p.role::text, '') = 'mitarbeiter' then null else p.drole end] || coalesce(p.droles, '{}')) as t(d)
      where p.id = p_empfaenger and d is not null and d <> ''
-  ), sieht as (      -- ceux qui VOIENT la ligne (passtZuWho : master voit tout dispo:*, les autres dispo et dispo:<soi>)
-    select d from profil
-     where p_an = 'dispo' or (p_an like 'dispo:%' and (p_an = 'dispo:' || d or d = 'master'))
+  ), leitung as (
+    select d from profil where d in ('master', 'chefin', 'teamleiter')
   )
   select case
-    when p_an is null or not (p_an = 'dispo' or p_an like 'dispo:%') then true   -- konto:, ma:, global… : inchangé
-    when not exists (select 1 from sieht) then true                              -- personne ne la voit : inchangé (prudence)
-    else exists (select 1 from sieht where public.glocke_ist_noetig(p_an, p_typ, p_prioritaet, p_deadline, d))
+    when not exists (select 1 from leitung) then true                                        -- pas de Leitung : inchangé
+    when coalesce(p_an, '') like 'konto:%' then public.glocke_konto_noetig(p_typ, p_prioritaet, p_deadline)   -- ②'
+    when p_an = 'dispo' then exists (select 1 from leitung l                                 -- ④ le tronc de la Leitung
+                                      where public.glocke_ist_noetig(p_an, p_typ, p_prioritaet, p_deadline, l.d))
+    when p_an like 'dispo:%' then case
+      when exists (select 1 from profil where d = substr(p_an, 7)) then                     -- ③ ses propres adresses
+        lower(coalesce(p_prioritaet, '')) in ('kritisch', 'wichtig', 'hoch') or p_deadline is not null
+        or public.glocke_noetig_kategorie(p_typ) <> 'betrieb'
+      else not exists (select 1 from leitung where d = 'master') end                        -- ⑤
+    else true                                                                                -- ma:, global, sans adresse
   end
 $$;
 revoke all on function public.glocke_push_noetig(uuid, text, text, text, timestamptz) from public, anon, authenticated;
 comment on function public.glocke_push_noetig(uuid, text, text, text, timestamptz) is
-  'M3 08.12.2026 : faux seulement si TOUS les profils du compte qui voient la ligne sont master/chefin/teamleiter et la cachent '
-  '(glocke_ist_noetig). Lu par push_faellige_beanspruchen sous la clé glocke:push_noetig_1208.';
+  'M3 08.12.2026 : miroir de glockePushNoetig (glockeNoetig.js). Compte sans profil de Leitung : vrai. Sinon jugé par la '
+  'Leitung (konto: ②'', dispo : tronc, dispo:<ses profils> : ③, autres : ⑤). Lu par push_faellige_beanspruchen sous glocke:push_noetig_1208.';
 
 -- ⑤ la prise : le corps de 20261107120200, plus le bloc sous la clé -----------------------------------------------------
 create or replace function public.push_faellige_beanspruchen(p_limit int default 100)
@@ -200,7 +227,7 @@ begin
        set push_gesendet_am = now(), push_beansprucht_bis = null, push_ergebnis = 'nicht_noetig'
      where n.push_gesendet_am is null
        and n.empfaenger_id is not null
-       and (n.an = 'dispo' or n.an like 'dispo:%')
+       and (n.an = 'dispo' or n.an like 'dispo:%' or n.an like 'konto:%')
        and (n.gelesen_am is null or n.prioritaet::text = 'kritisch')
        and n.bestaetigt_am is null
        and n.abgelehnt_am is null

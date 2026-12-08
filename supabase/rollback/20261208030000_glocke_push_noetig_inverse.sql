@@ -3,9 +3,9 @@
 -- GARDE, avant toute écriture :
 --  · 55000 tant que read_from["glocke:push_noetig_1208"] = "an" (l'éteindre d'abord : c'est le retour immédiat) ;
 --  · 55000 si le corps en place de push_faellige_beanspruchen n'est ni celui que pose 20261208030000
---    (md5 97d9adb8b645f8f6553a4209fc3465b5) ni celui que cet inverse rend (md5 4573c724f592aa36fa0517a2c2a09ea0, rejouable).
+--    (md5 e062571db7241c95323708903df96079) ni celui que cet inverse rend (md5 4573c724f592aa36fa0517a2c2a09ea0, rejouable).
 -- Sinon : rend à push_faellige_beanspruchen le corps de 20261107120200 À L'OCTET (prosrc identique), droits réémis à
---  l'identique, puis retire les quatre fonctions du lot. Les lignes déjà closes « nicht_noetig » restent closes (leur
+--  l'identique, puis retire les cinq fonctions du lot. Les lignes déjà closes « nicht_noetig » restent closes (leur
 --  heure est passée : la prise ne prend que ce qui a moins de 6 heures) et restent à la cloche. Rejouable.
 -- =============================================================================
 do $inv$
@@ -26,7 +26,7 @@ begin
     raise exception 'inverse 20261208030000 : push_faellige_beanspruchen(int) absente — rien n''est écrit' using errcode = '55000';
   end if;
   select md5(p.prosrc) into v_md5 from pg_proc p where p.oid = to_regprocedure('public.push_faellige_beanspruchen(integer)');
-  if v_md5 not in ('97d9adb8b645f8f6553a4209fc3465b5', '4573c724f592aa36fa0517a2c2a09ea0') then
+  if v_md5 not in ('e062571db7241c95323708903df96079', '4573c724f592aa36fa0517a2c2a09ea0') then
     raise exception 'inverse 20261208030000 : push_faellige_beanspruchen ne porte pas la marque du lot (md5 %) — rien n''est écrit', v_md5 using errcode = '55000';
   end if;
   -- le corps de 20261107120200, à l'octet
@@ -130,6 +130,7 @@ $ddl$;
   execute 'revoke execute on function public.push_faellige_beanspruchen(int) from public, anon, authenticated';
   execute 'grant execute on function public.push_faellige_beanspruchen(int) to service_role';
   drop function if exists public.glocke_push_noetig(uuid, text, text, text, timestamptz);
+  drop function if exists public.glocke_konto_noetig(text, text, timestamptz);
   drop function if exists public.glocke_ist_noetig(text, text, text, timestamptz, text);
   drop function if exists public.glocke_noetig_kategorie(text);
   drop function if exists public.glocke_push_noetig_an();

@@ -37,27 +37,21 @@ with zeilen as (
     from public.profiles p,
          unnest(array[case when coalesce(p.role::text, '') = 'mitarbeiter' then null else p.drole end] || coalesce(p.droles, '{}')) as x(d)
    where d is not null and d <> ''
-), sieht as (    -- ceux qui VOIENT la ligne
-  select k.id, pr.d
-    from kat k join profil pr on pr.id = k.empfaenger_id
-   where k.an = 'dispo' or (k.an like 'dispo:%' and (k.an = 'dispo:' || pr.d or pr.d = 'master'))
-), urteil as (   -- = glocke_ist_noetig, puis « un seul profil qui la garde suffit »
-  select s.id, bool_or(case
-      when s.d not in ('master', 'chefin', 'teamleiter') then true
-      when k.an like 'konto:%' then true
-      when k.an = 'dispo:' || s.d then k.p in ('kritisch', 'wichtig', 'hoch') or k.deadline is not null or k.k <> 'betrieb'
-      when k.an = 'dispo' then case s.d
-        when 'chefin' then k.k in ('entscheidung', 'eskalation') or (k.k = 'recht' and k.p = 'kritisch')
-        when 'teamleiter' then k.k in ('aufgabe', 'eskalation') or (k.k = 'recht' and k.p = 'kritisch')
-        else k.k = 'technik' end
-      else false end) as noetig
-    from sieht s join kat k on k.id = s.id
-   group by s.id
-), bewertet as (  -- = glocke_push_noetig
-  select k.*, case when not (k.an = 'dispo' or k.an like 'dispo:%') then true
-                   when u.id is null then true
-                   else u.noetig end as bleibt
-    from kat k left join urteil u on u.id = k.id
+), leit as (     -- par compte : ses profils de Leitung (l) et tous ses profils (alle)
+  select id, array_agg(d) filter (where d in ('master', 'chefin', 'teamleiter')) as l, array_agg(d) as alle
+    from profil group by id
+), bewertet as (  -- = glocke_push_noetig (règle du compte, jugé par la Leitung)
+  select k.*, case
+    when lt.l is null then true
+    when k.an like 'konto:%' then k.p in ('kritisch', 'wichtig', 'hoch') or k.deadline is not null or k.k <> 'betrieb' or k.t ~ 'erwaehnung'
+    when k.an = 'dispo' then ('master' = any (lt.l) and k.k = 'technik')
+                          or ('chefin' = any (lt.l) and (k.k in ('entscheidung', 'eskalation') or (k.k = 'recht' and k.p = 'kritisch')))
+                          or ('teamleiter' = any (lt.l) and (k.k in ('aufgabe', 'eskalation') or (k.k = 'recht' and k.p = 'kritisch')))
+    when k.an like 'dispo:%' then case
+      when substr(k.an, 7) = any (lt.alle) then k.p in ('kritisch', 'wichtig', 'hoch') or k.deadline is not null or k.k <> 'betrieb'
+      else not ('master' = any (lt.l)) end
+    else true end as bleibt
+    from kat k left join leit lt on lt.id = k.empfaenger_id
 ), mit_profil as (
   select b.*, case when p.role::text = 'mitarbeiter' then 'mitarbeiter' else coalesce(nullif(p.drole, ''), '(ohne)') end
               || case when cardinality(coalesce(p.droles, '{}')) > 0 then ' +' || array_to_string(p.droles, ',') else '' end as profil

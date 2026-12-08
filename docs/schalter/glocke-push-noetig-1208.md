@@ -14,7 +14,7 @@ La clé de lecture `glocke:noetig_1208` (fiche `glocke-noetig-1208.md`) trie la 
 ## AUS / AN
 | AUS | AN |
 |---|---|
-| `push_faellige_beanspruchen` = le corps de `20261107120200` plus un bloc qui ne s'exécute pas. Mêmes lignes prises, mêmes colonnes rendues, aucune écriture de plus (banc : la prise rend exactement le témoin). | Avant la prise, chaque ligne que la prise prendrait, adressée `dispo` ou `dispo:<profil>`, que la cloche cache à **tous** les profils du compte qui la voient, est close : `push_ergebnis = 'nicht_noetig'`, `push_gesendet_am = now()` (la même clôture que `veraltet` / `ohne_abo`). Pas de push. La ligne reste à la cloche, rien n'est effacé ni retiré. |
+| `push_faellige_beanspruchen` = le corps de `20261107120200` plus un bloc qui ne s'exécute pas. Mêmes lignes prises, mêmes colonnes rendues, aucune écriture de plus (banc : la prise rend exactement le témoin). | Avant la prise, chaque ligne que la prise prendrait, adressée `dispo`, `dispo:<profil>` ou `konto:`, que la règle du compte (ci-dessous) ne garde pas, est close : `push_ergebnis = 'nicht_noetig'`, `push_gesendet_am = now()` (la même clôture que `veraltet` / `ohne_abo`). Pas de push. La ligne reste à la cloche, rien n'est effacé ni retiré. |
 
 On n'arrête PAS d'écrire les lignes : la cloche (clé de lecture) fait le tri de la liste ; ici on ne coupe que le push des lignes que la cloche cache.
 
@@ -25,7 +25,16 @@ On n'arrête PAS d'écrire les lignes : la cloche (clé de lecture) fait le tri 
   - `dispo:<son profil>` : kritisch/wichtig, échéance, ou catégorie ≠ betrieb ;
   - `dispo` (tronc commun) : GF = entscheidung/eskalation/recht kritisch ; Teamleiter = aufgabe/eskalation/recht kritisch ; Administrator = technik ;
   - `dispo:<autre profil>` chez l'Administrator : non.
-- `glocke_push_noetig(compte, …)` : la règle du COMPTE. Les profils du compte = `drole` (hors Mitarbeiter) + `droles`. Ceux qui VOIENT la ligne = comme `passtZuWho` (master voit tout `dispo:*`, les autres `dispo` et `dispo:<soi>`). La ligne part si un seul d'entre eux la garde ; un profil hors des trois la garde toujours. Personne ne la voit, compte sans profil Dispo, adresse `konto:`/`ma:`/autre : elle part (inchangé).
+- `glocke_konto_noetig(typ, prioritaet, deadline)` = `kontoNoetig` (②') : l'adresse personnelle ne sonne que kritisch/wichtig, avec échéance, catégorie ≠ betrieb, ou une mention nominative (`…erwaehnung`).
+- `glocke_push_noetig(compte, …)` = `glockePushNoetig` : la règle du COMPTE. Profils du compte = `drole` (hors Mitarbeiter) + `droles`.
+  - aucun profil de Leitung (master/chefin/teamleiter) : le push part (inchangé) ;
+  - sinon le compte est jugé PAR LA LEITUNG, ses autres profils (einsatzleiter…) ne « gardent » plus rien :
+    `konto:` → ②' ; `dispo` → la règle du tronc d'un de ses profils de Leitung ; `dispo:<un de ses profils>` → ③ ; `dispo:<autre>` → ⑤ (master) ;
+  - `ma:`, `global`, sans adresse : inchangé.
+
+**Correctif du 08.12 (commit 2)** : la première règle (« la ligne part si un seul profil du compte qui la voit la garde ») laissait la GF à 214 → 214 pushes sur 7 jours en prod. Son compte porte `chefin` ET `einsatzleiter` : le profil einsatzleiter gardait tout le tronc et ses adresses, et `konto:` passait d'office. Décomposition : `glocke-push-noetig-1208-zerlegen.sql`.
+
+**La cloche** suit ②' sous la même clé : `glockeSelect` applique `kontoNoetig` aux lignes `konto:` des trois profils quand `glocke:noetig_1208` ET `glocke:push_noetig_1208` sont AN. Clé push AUS : la cloche de `glocke:noetig_1208` à l'octet (banc `glocke-konto-streng-lesen.test.js`). Limite : la cloche suit le profil ACTIF ; si la GF travaille dans son profil einsatzleiter, sa cloche n'est pas triée (comme hier).
 
 Pas repris (prudence : on pousse plus, jamais moins que la cloche ne montre) :
 - ① de la cloche (« à partir du 08.12 ») : la prise ne prend que ce qui a moins de 6 heures, sans objet ;
@@ -39,9 +48,11 @@ Aucune donnée de paie lue, aucun calcul touché (`lohn.js`, `lohn/logic.js` int
 ## Comptage à blanc (avant d'allumer)
 `docs/schalter/glocke-push-noetig-1208-zaehlen.sql` : `begin transaction read only … rollback`, comptes seulement, aucun nom. Rend, pour les 7 derniers jours, par profil : comptes, pushes partis aujourd'hui (`push_ergebnis = 'gesendet'`), pushes qui partiraient sous AN, différence. Tourne AVANT la pose (règle recopiée en ligne) ; le banc prouve qu'il dit la même chose que la fonction.
 
+`docs/schalter/glocke-push-noetig-1208-zerlegen.sql` : la même chose pour les comptes de la GF, par forme d'adresse × catégorie × priorité, puis les 30 typ les plus fréquents.
+
 ## Pose
 1. Vérifier le corps en place : `select md5(prosrc) from pg_proc where oid = to_regprocedure('public.push_faellige_beanspruchen(integer)');` attendu `4573c724f592aa36fa0517a2c2a09ea0` (20261107120200). Autre valeur : la migration refuse (55000), ne rien forcer, demander à M3.
-2. Poser `20261208030000_glocke_push_noetig.sql`. Corps d'après : md5 `97d9adb8b645f8f6553a4209fc3465b5`.
+2. Poser `20261208030000_glocke_push_noetig.sql`. Corps d'après : md5 `e062571db7241c95323708903df96079`.
 
 ## SQL d'allumage
 ```sql

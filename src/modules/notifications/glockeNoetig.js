@@ -84,12 +84,40 @@ const TRONC = {
   master: (n, k) => k === "technik",
 };
 
-/** L'avis est-il NÉCESSAIRE à ce profil (règles ②–⑤, sans la date ni le dédoublonnage) ? Pure. */
-export function istNoetig(n, who) {
+// ------------------------------------------------------------
+//  08.12.2026 · glocke:push_noetig_1208 (clé SERVEUR, lue aussi ici). Comptage à blanc prod : la GF (compte
+//  chefin + einsatzleiter) recevait 214 pushes / 7 j, 214 sous la règle du compte « un profil qui garde suffit ».
+//  Clé AN :
+//   · l'adresse PERSONNELLE ne passe plus d'office (② devient ②') : seulement kritisch/wichtig, échéance,
+//     catégorie ≠ betrieb, ou une MENTION nominative (`…erwaehnung`). Une pure info ne sonne plus ;
+//   · pour le push, un compte qui porte un profil de Leitung (master/chefin/teamleiter) est jugé par la
+//     Leitung : ses autres profils (einsatzleiter…) ne « gardent » plus une ligne (glockePushNoetig).
+//  Miroir SQL : glocke_konto_noetig / glocke_push_noetig (20261208030000), banc m3-glocke-push-1208.
+// ------------------------------------------------------------
+export const GLOCKE_PUSH_NOETIG_SCHALTER = "glocke:push_noetig_1208";
+export const RE_PERSOENLICH = /erwaehnung/;
+/** La clé serveur est-elle allumée ? (`streng` forcé pour les bancs ; illisible : AUS.) */
+export function kontoStrengAn({ streng } = {}) {
+  if (streng !== undefined) return streng === true;
+  try { return schalterAn(GLOCKE_PUSH_NOETIG_SCHALTER) === true; } catch { return false; }
+}
+/** ③ : ce qui mérite d'être porté par une adresse propre (profil ou compte). Pure. */
+export function eigenNoetig(n) {
+  return wichtigOderMehr(n) || !!(n && n.deadline) || noetigKategorie(n) !== "betrieb";
+}
+/** ②' : l'adresse personnelle, clé push AN. Pure. */
+export function kontoNoetig(n) {
+  return eigenNoetig(n) || RE_PERSOENLICH.test(String((n && n.typ) || "").toLowerCase());
+}
+
+/** L'avis est-il NÉCESSAIRE à ce profil (règles ②–⑤, sans la date ni le dédoublonnage) ? Pure.
+ *  `kontoStreng` (clé glocke:push_noetig_1208) : ②' au lieu de ②. */
+export function istNoetig(n, who, { kontoStreng = false } = {}) {
   if (!n || !noetigRolle(who)) return true;
   const drole = who.drole || "master";
   const an = String(n.an || "");
-  if (an.startsWith("konto:")) return true;                                       // ②
+  if (an.startsWith("konto:")) return kontoStreng ? kontoNoetig(n) : true;          // ② / ②'
+
   const k = noetigKategorie(n);
   if (an === "dispo:" + drole)                                                    // ③
     return wichtigOderMehr(n) || !!n.deadline || k !== "betrieb";
@@ -114,9 +142,9 @@ export function noetigSchluessel(n) {
 }
 
 /** La liste NÉCESSAIRE, ordre d'origine gardé ; la plus récente de chaque sujet reste. Pure. */
-export function glockeNoetig(list, who) {
+export function glockeNoetig(list, who, { kontoStreng = false } = {}) {
   if (!Array.isArray(list) || !noetigRolle(who)) return list;
-  const behalten = list.filter((n) => n && istNoetig(n, who) && !vorNoetigAb(n));
+  const behalten = list.filter((n) => n && istNoetig(n, who, { kontoStreng }) && !vorNoetigAb(n));
   const juengste = new Map();
   for (const n of behalten) {
     const k = noetigSchluessel(n);
@@ -133,14 +161,41 @@ export function glockeNoetig(list, who) {
 //  tri du nécessaire ; une fonction STABLE par profil (TanStack ne relance `select` que si elle change).
 // ------------------------------------------------------------
 const selectJeRolle = new Map();
-export function glockeSelect(who, { an } = {}) {
+export function glockeSelect(who, { an, streng } = {}) {
   if (!noetigRolle(who) || !glockeNoetigAn({ an })) return alsGelesenVorStichtag;
   const drole = who.drole || "master";
-  let f = selectJeRolle.get(drole);
+  const kontoStreng = kontoStrengAn({ streng });
+  const schluessel = kontoStreng ? drole + "|konto" : drole;
+  let f = selectJeRolle.get(schluessel);
   if (!f) {
     const wer = { art: "dispo", drole };
-    f = (list) => glockeNoetig(alsGelesenVorStichtag(list), wer);
-    selectJeRolle.set(drole, f);
+    f = (list) => glockeNoetig(alsGelesenVorStichtag(list), wer, { kontoStreng });
+    selectJeRolle.set(schluessel, f);
   }
   return f;
+}
+
+// ------------------------------------------------------------
+//  LE PUSH (clé glocke:push_noetig_1208) — la règle du COMPTE, référence JS de glocke_push_noetig (SQL).
+//  `profile` = les profils Dispo du compte (drole hors Mitarbeiter + droles).
+//   · aucun profil de Leitung : le push part (inchangé) ;
+//   · konto:<id> : ②' (kontoNoetig) ;
+//   · dispo : la règle du tronc d'au moins un profil de Leitung du compte ;
+//   · dispo:<p>, p profil du compte : ③ si p est de Leitung (istNoetig), ③ aussi sinon (eigenNoetig) ;
+//   · dispo:<autre> : non si le compte est master (⑤), sinon inchangé ;
+//   · ma:, global, sans adresse : inchangé.
+// ------------------------------------------------------------
+export function glockePushNoetig(n, profile) {
+  const p = [...new Set((profile || []).filter(Boolean))];
+  const leitung = p.filter((d) => NOETIG_ROLLEN.includes(d));
+  if (!n || !leitung.length) return true;
+  const an = String(n.an || "");
+  if (an.startsWith("konto:")) return kontoNoetig(n);
+  if (an === "dispo") return leitung.some((d) => istNoetig(n, { art: "dispo", drole: d }));
+  if (an.startsWith("dispo:")) {
+    const ziel = an.slice(6);
+    if (p.includes(ziel)) return eigenNoetig(n);
+    return !leitung.includes("master");
+  }
+  return true;
 }

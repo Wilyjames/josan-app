@@ -6,7 +6,7 @@
 //   ① témoin (monde SANS 20261208030000) : md5 du corps d'hier, ce que la prise rend (le « hier ») ;
 //   ② JS = SQL sur une table commune : noetigKategorie = glocke_noetig_kategorie, istNoetig = glocke_ist_noetig
 //      (tous les typ littéraux de src/ + les motifs, × adresses × priorités × échéance × profils), motifs recopiés à la
-//      lettre ; glocke_push_noetig = la règle du COMPTE recalculée en JS (passtZuWho + istNoetig) ;
+//      lettre ; glocke_konto_noetig = kontoNoetig ; glocke_push_noetig = glockePushNoetig (le compte jugé par la Leitung) ;
 //   ③ posée, clé absente / « aus » / carte illisible : la prise rend EXACTEMENT le témoin, rien n'est écrit en plus ;
 //   ④ clé AN : la prise rend le témoin moins ce que la cloche cache ; ces lignes sont closes « nicht_noetig », restent à la
 //      cloche ; konto: et les autres profils : inchangés ; GF / Teamleiter / Admin perdent chacun quelque chose ;
@@ -20,18 +20,19 @@ import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
 import {
-  istNoetig, noetigKategorie, RE_ESKALATION, RE_RESULTAT, RE_ENTSCHEIDUNG, RE_RECHT, RE_AUFGABE, RE_TECHNIK,
+  istNoetig, noetigKategorie, kontoNoetig, glockePushNoetig, RE_ESKALATION, RE_RESULTAT, RE_ENTSCHEIDUNG, RE_RECHT, RE_AUFGABE,
+  RE_TECHNIK, RE_PERSOENLICH,
 } from "../../modules/notifications/glockeNoetig.js";
-import { passtZuWho } from "../../modules/notifications/logic.js";
 
 const MIG_F = "20261208030000_glocke_push_noetig.sql";
 const lies = (...p) => { const f = path.join(process.cwd(), ...p); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
 const MIG = lies("supabase", "migrations", MIG_F);
 const INV = lies("supabase", "rollback", MIG_F.replace(".sql", "_inverse.sql"));
 const ZAEHLEN = lies("docs", "schalter", "glocke-push-noetig-1208-zaehlen.sql");
+const ZERLEGEN = lies("docs", "schalter", "glocke-push-noetig-1208-zerlegen.sql");
 const NEU = "glocke:push_noetig_1208";
 const MD5_HIER = "4573c724f592aa36fa0517a2c2a09ea0";   // 20261107120200
-const MD5_NEU = "97d9adb8b645f8f6553a4209fc3465b5";    // 20261208030000
+const MD5_NEU = "e062571db7241c95323708903df96079";    // 20261208030000
 const SIG = "public.push_faellige_beanspruchen(integer)";
 
 let db;
@@ -47,19 +48,14 @@ const md5 = async () => (await eins(`select md5(p.prosrc) m from pg_proc p where
 const KOMBI = {
   chefin_fuhrpark: { sub: "00000000-0000-4000-8000-000012080001", drole: "chefin", droles: ["fuhrpark"] },
   tl_master: { sub: "00000000-0000-4000-8000-000012080002", drole: "teamleiter", droles: ["master"] },
+  gf_el: { sub: "00000000-0000-4000-8000-000012080003", drole: "chefin", droles: ["chefin", "einsatzleiter"] },   // la forme du compte de la GF en prod
 };
 const MIT_ABO = { master: KONTEN.master, chefin: KONTEN.chefin, teamleiter: KONTEN.teamleiter, fuhrpark: KONTEN.fuhrpark, ma: KONTEN.ma, ...KOMBI };
 const profileVon = (k) => [...new Set([k.role === "mitarbeiter" ? null : k.drole, ...(k.droles || [])].filter(Boolean))];
 const KONTO_NACH_SUB = Object.fromEntries(Object.entries(MIT_ABO).map(([name, k]) => [k.sub, { name, role: k.role || "disposition", profile: profileVon(k) }]));
 
-/** La règle du COMPTE, en JS : la ligne part si un seul profil qui la voit (passtZuWho) la garde (istNoetig). */
-function pushJs(n, profile) {
-  const an = String(n.an || "");
-  if (!(an === "dispo" || an.startsWith("dispo:"))) return true;
-  const sieht = profile.filter((d) => passtZuWho(n, { art: "dispo", drole: d }));
-  if (!sieht.length) return true;
-  return sieht.some((d) => istNoetig(n, { art: "dispo", drole: d }));
-}
+/** La règle du COMPTE, en JS : glockePushNoetig (glockeNoetig.js), la référence de glocke_push_noetig. */
+const pushJs = (n, profile) => glockePushNoetig(n, profile);
 
 // ---- la table commune ----
 const ADRESSEN = ["dispo", "dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:fuhrpark", "dispo:verwaltung", "konto:00000000-0000-4000-8000-000000000001", "ma:*", "global", ""];
@@ -98,8 +94,8 @@ beforeAll(async () => {
   }
   // les avis : envoyés par la Verwaltung, par la vraie porte (glocke_senden → glocke_empfaenger → une ligne par compte)
   const liste = [];
-  const ADR = ["dispo", "dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:fuhrpark", "konto:" + KONTEN.chefin.sub];
-  const TYP = ["schicht_kritisch", "urlaub_freigabe", "urlaub_genehmigt", "ln_eskalation", "arbeitsunfall", "aufgabe_neu", "backup_fehlt", "nachricht"];
+  const ADR = ["dispo", "dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:fuhrpark", "dispo:einsatzleiter", "konto:" + KONTEN.chefin.sub, "konto:" + KOMBI.gf_el.sub];
+  const TYP = ["schicht_kritisch", "urlaub_freigabe", "urlaub_genehmigt", "ln_eskalation", "arbeitsunfall", "aufgabe_neu", "backup_fehlt", "nachricht", "dispo_erwaehnung", "dispo_nachricht"];
   let i = 0;
   for (const an of ADR) for (const typ of TYP) for (const prioritaet of ["info", "kritisch"]) for (const dl of [null, "2026-12-20T10:00:00Z"]) {
     i += 1;
@@ -137,7 +133,7 @@ describe("① témoin : le corps de 20261107120200", () => {
     expect(HIER.length).toBeGreaterThan(200);
     const parKonto = {};
     for (const j of HIER) parKonto[KONTO_NACH_SUB[j.empfaenger_id]?.name || "?"] = (parKonto[KONTO_NACH_SUB[j.empfaenger_id]?.name || "?"] || 0) + 1;
-    for (const name of ["master", "chefin", "teamleiter", "fuhrpark", "chefin_fuhrpark", "tl_master"]) expect(parKonto[name], name).toBeGreaterThan(0);
+    for (const name of ["master", "chefin", "teamleiter", "fuhrpark", "chefin_fuhrpark", "tl_master", "gf_el"]) expect(parKonto[name], name).toBeGreaterThan(0);
     expect((await eins("select count(*)::int n from public.notifications where push_ergebnis = 'nicht_noetig'")).n).toBe(0);
   });
 });
@@ -170,8 +166,10 @@ describe("20261208030000 posée", () => {
     for (const re of [RE_ESKALATION, RE_RESULTAT, RE_ENTSCHEIDUNG, RE_RECHT, RE_AUFGABE, RE_TECHNIK]) {
       expect(MIG.includes(`'${re.source}'`), re.source).toBe(true);
       expect(ZAEHLEN.includes(`'${re.source}'`), re.source).toBe(true);
+      expect(ZERLEGEN.includes(`'${re.source}'`), re.source).toBe(true);
       expect(re.flags, "aucun drapeau (i, g…) : le SQL lit lower(typ)").toBe("");
     }
+    for (const t of [MIG, ZAEHLEN, ZERLEGEN]) expect(t.includes(`~ '${RE_PERSOENLICH.source}'`)).toBe(true);
   });
 
   it("② JS = SQL : noetigKategorie et istNoetig sur la table commune", async () => {
@@ -188,6 +186,9 @@ describe("20261208030000 posée", () => {
     expect(sql.length).toBe(fall.length * PROFILE.length);
     const abw = sql.filter((r) => r.x !== istNoetig(fall[r.i], { art: "dispo", drole: r.drole || undefined })).slice(0, 10).map((r) => ({ ...fall[r.i], drole: r.drole }));
     expect(abw, "istNoetig ≠ glocke_ist_noetig").toEqual([]);
+    const ko = await q(`select f.i, public.glocke_konto_noetig(f.typ, f.prioritaet, f.deadline) x
+      from jsonb_to_recordset($1::jsonb) as f(i int, typ text, prioritaet text, deadline timestamptz)`, [JSON.stringify(fall.map((f, i) => ({ i, ...f })))]);
+    expect(ko.filter((r) => r.x !== kontoNoetig(fall[r.i])).slice(0, 10).map((r) => fall[r.i]), "kontoNoetig ≠ glocke_konto_noetig").toEqual([]);
     // la table n'est pas triviale : chaque profil des trois garde ET cache
     for (const d of ["master", "chefin", "teamleiter"]) {
       const v = sql.filter((r) => r.drole === d).map((r) => r.x);
@@ -196,9 +197,9 @@ describe("20261208030000 posée", () => {
   }, 300_000);
 
   it("② JS = SQL : glocke_push_noetig (le compte : tous ses profils qui voient la ligne)", async () => {
-    const T = ["schicht_kritisch", "urlaub_freigabe", "urlaub_genehmigt", "ln_eskalation", "arbeitsunfall", "aufgabe_neu", "backup_fehlt", "nachricht", "dokument_ablauf"];
+    const T = ["schicht_kritisch", "urlaub_freigabe", "urlaub_genehmigt", "ln_eskalation", "arbeitsunfall", "aufgabe_neu", "backup_fehlt", "nachricht", "dokument_ablauf", "dispo_erwaehnung", "dispo_nachricht", "tagesbericht_braucht_gf"];
     const fall = [];
-    for (const typ of T) for (const an of ADRESSEN) for (const prioritaet of ["info", "wichtig", "kritisch"]) for (const deadline of [null, "2026-12-20T10:00:00Z"]) fall.push({ typ, an, prioritaet, deadline });
+    for (const typ of T) for (const an of [...ADRESSEN, "dispo:einsatzleiter", "dispo:unbekannt"]) for (const prioritaet of ["info", "wichtig", "kritisch"]) for (const deadline of [null, "2026-12-20T10:00:00Z"]) fall.push({ typ, an, prioritaet, deadline });
     const subs = Object.keys(KONTO_NACH_SUB);
     const sql = await q(`select f.i, s.sub::text sub, public.glocke_push_noetig(s.sub, f.an, f.typ, f.prioritaet, f.deadline) x
       from jsonb_to_recordset($1::jsonb) as f(i int, an text, typ text, prioritaet text, deadline timestamptz), unnest($2::uuid[]) s(sub)`,
@@ -274,17 +275,23 @@ describe("20261208030000 posée", () => {
     expect(r.extra.zeilen, "rien d'effacé ni retiré").toBe((await eins("select count(*)::int n from public.notifications where quelle_id like 'gp-%' and zurueckgezogen_am is null")).n);
     // qui perd quoi
     const weniger = (name) => geschlossen.filter((id) => KONTO_NACH_SUB[HIER.find((j) => j.id === id).empfaenger_id].name === name).length;
-    for (const name of ["master", "chefin", "teamleiter", "chefin_fuhrpark", "tl_master"]) expect(weniger(name), name).toBeGreaterThan(0);
+    for (const name of ["master", "chefin", "teamleiter", "chefin_fuhrpark", "tl_master", "gf_el"]) expect(weniger(name), name).toBeGreaterThan(0);
     expect(weniger("fuhrpark"), "un autre profil : inchangé").toBe(0);
     expect(weniger("ma"), "salarié : inchangé").toBe(0);
-    // konto: (adresse personnelle) part toujours ; kritisch eskalation du tronc part chez la GF et le Teamleiter
+    // konto: (adresse personnelle) : ②' ; kritisch eskalation du tronc part chez la GF et le Teamleiter
     const gen = new Set(r.genommen.map((j) => j.id));
     for (const j of HIER) {
       const z = info[j.id];
-      if (z.an.startsWith("konto:")) expect(gen.has(j.id), "konto").toBe(true);
+      const wer = KONTO_NACH_SUB[j.empfaenger_id].name;
+      if (z.an.startsWith("konto:")) expect(gen.has(j.id), "konto " + z.typ + " " + z.prioritaet).toBe(z.typ === "dispo_erwaehnung" || z.prioritaet !== "info" || !!z.deadline || !["nachricht", "dispo_nachricht", "schicht_kritisch", "urlaub_genehmigt"].includes(z.typ));
+      // le compte de la GF (chefin + einsatzleiter) : jugé par la Leitung
+      if (wer === "gf_el" && z.an === "dispo" && z.typ === "dispo_nachricht") expect(gen.has(j.id)).toBe(false);
+      if (wer === "gf_el" && z.an === "dispo:einsatzleiter" && z.prioritaet === "info" && !z.deadline && z.typ === "schicht_kritisch") expect(gen.has(j.id)).toBe(false);
+      if (wer === "gf_el" && z.an === "dispo:einsatzleiter" && z.prioritaet === "kritisch") expect(gen.has(j.id)).toBe(true);
+      if (wer === "gf_el" && z.an.startsWith("konto:") && z.typ === "dispo_erwaehnung") expect(gen.has(j.id)).toBe(true);
       if (z.an === "dispo" && z.typ === "ln_eskalation" && ["chefin", "teamleiter"].includes(KONTO_NACH_SUB[j.empfaenger_id].name)) expect(gen.has(j.id)).toBe(true);
       if (z.an === "dispo" && z.typ === "schicht_kritisch" && ["master", "chefin", "teamleiter"].includes(KONTO_NACH_SUB[j.empfaenger_id].name)) expect(gen.has(j.id)).toBe(false);
-      if (z.an === "dispo:fuhrpark" && KONTO_NACH_SUB[j.empfaenger_id].name === "chefin_fuhrpark") expect(gen.has(j.id), "son profil Fuhrpark la voit").toBe(true);
+      if (z.an === "dispo:fuhrpark" && wer === "chefin_fuhrpark") expect(gen.has(j.id), "son adresse Fuhrpark : ③").toBe(z.prioritaet !== "info" || !!z.deadline || !["nachricht", "dispo_nachricht", "schicht_kritisch", "urlaub_genehmigt", "dispo_erwaehnung"].includes(z.typ));
     }
   });
 
@@ -308,6 +315,17 @@ describe("20261208030000 posée", () => {
     expect(tab.find((x) => x.profil === "chefin +fuhrpark"), "comptes à plusieurs profils nommés à part").toBeTruthy();
     expect(JSON.stringify(tab)).not.toMatch(/@|Arndt|Baum/);   // aucun nom, aucune adresse
     expect(await ex("select 1"), "la transaction du comptage est fermée").toBe("ok");
+    // la décomposition de la GF : même total que la fonction, pour les comptes qui portent chefin
+    const zr = (await db.exec(ZERLEGEN)).filter((x) => x.fields && x.fields.some((f) => f.name === "weniger")).pop().rows
+      .map((x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typeof v === "bigint" ? Number(v) : v])));
+    const gz = zr.find((x) => x.form === "ZUSAMMEN");
+    const e3 = await eins(`select count(*)::int heute, count(*) filter (where public.glocke_push_noetig(n.empfaenger_id, n.an, n.typ, n.prioritaet::text, n.deadline))::int an
+      from public.notifications n join public.profiles p on p.id = n.empfaenger_id
+      where n.push_ergebnis = 'gesendet' and n.typ is distinct from 'push_probe' and p.role::text <> 'mitarbeiter' and (p.drole = 'chefin' or 'chefin' = any (coalesce(p.droles, '{}')))`);
+    expect([gz.pushes_heute, gz.unter_an]).toEqual([e3.heute, e3.an]);
+    expect(gz.konten).toBe(3);   // chefin, chefin_fuhrpark, gf_el
+    expect(zr.some((x) => x.form === "konto:" && x.kategorie === "*")).toBe(true);
+    expect(JSON.stringify(zr)).not.toMatch(/@|[0-9a-f]{8}-[0-9a-f]{4}/);   // ni adresse ni id de compte
   });
 
   it("⑥ inverse : 55000 sous la clé AN ; puis le corps d'hier à l'octet, fonctions retirées, rejouable", async () => {
@@ -318,7 +336,7 @@ describe("20261208030000 posée", () => {
     await ohneSchalter(NEU);
     expect(await ex(INV)).toBe("ok");
     expect(await md5()).toBe(MD5_HIER);
-    for (const f of ["glocke_push_noetig_an()", "glocke_noetig_kategorie(text)", "glocke_ist_noetig(text,text,text,timestamptz,text)", "glocke_push_noetig(uuid,text,text,text,timestamptz)"]) {
+    for (const f of ["glocke_push_noetig_an()", "glocke_noetig_kategorie(text)", "glocke_konto_noetig(text,text,timestamptz)", "glocke_ist_noetig(text,text,text,timestamptz,text)", "glocke_push_noetig(uuid,text,text,text,timestamptz)"]) {
       expect((await eins("select to_regprocedure($1) r", ["public." + f])).r, f).toBeNull();
     }
     expect((await eins("select has_function_privilege('service_role', $1, 'execute') x", [SIG])).x).toBe(true);
