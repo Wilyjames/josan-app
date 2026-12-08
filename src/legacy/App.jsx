@@ -17024,6 +17024,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const fuelMissing=useMemo(()=>[...new Set(pe.filter(e=>e.auto&&e.wirk.fuel).map(e=>e.wi))].map(wi=>data.weeks[wi]).filter(w=>w&&!fuelwk[w.tag]),[pe,fuelwk,data]);
   const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}setBusyFuel(true);const acc={...fuelwk};   // 03.11.2026 : la porte de state:fuelwk (20261103160000)
     try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);}
+    catch(e){if(!FIX4())throw e;console.warn("[kraftstoff] computeFuel",e);if(Object.keys(acc).length>Object.keys(fuelwk||{}).length)setFuelwk(acc);toast&&toast(tt("Kraftstoff-Berechnung abgebrochen — die bereits berechneten Wochen sind gespeichert, die übrigen nicht."),"err");}   /* app:fix_tranche4_1208 (n°14) ; AUS = le rejet d'hier */
     finally{setBusyFuel(false);}};
   // ------------------------------------------------------------
   //  19.08 · DEFAUT n°273 — LA TROISIEME PORTE N'AVAIT PAS DE JOURNAL.
@@ -17152,7 +17153,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     if(mode==="monat")return monthKey(d)===selM;
     const i=weekIndexForDate(data,d);return i>=0&&data.weeks[i].tag===selW;};
   // Kostenmodell (Pauschalen) + gedeckte Ist-Ausgaben
-  const KM=useMemo(()=>kostenmodellRechnen(F,pe,mode,sd),[F,pe,mode]);
+  const KM=useMemo(()=>kostenmodellRechnen(F,pe,mode,sd),[FIX4()?fin:F,pe,mode,sd]);   // app:fix_tranche4_1208 (n°40)
   const gedeckt=(a)=>(F.kostenmodell||[]).some(km=>km.kat===a.typ&&(!km.funktion||km.funktion===a.funktion));
   const ausP=F.ausgaben.map(a=>{
     if(a.monatlich)return monatlicheAusgabeZaehlt(a,mode,selM,(data.weeks.find(x=>x.tag===selW)||{}).monday)?{...a,eff:(+a.betrag||0)*(mode==="monat"?1:12/52)}:null;
@@ -17276,7 +17277,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         :<JosanWahl className="inp" style={{maxWidth:225}} value={selW} onChange={e=>setSelW(e.target.value)}>
            {weekTags.map(t=><option key={t} value={t}>{t}</option>)}</JosanWahl>}
     </div>
-    {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.")}</div>}
+    {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>{tt(FIX4()?"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.":"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.")}</div>}
     {tab==="baustellen"&&(()=>{
       const regRows=((rechnreg&&rechnreg.rows)||[]).filter(r=>!isRegStorno(r.status));
       const regByNr={};regRows.forEach(r=>{regByNr[r.nr]=r;});
@@ -17345,6 +17346,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           if((m.baustelle===r.title)||(m.anr&&anrArr.includes(clean(m.anr))))q.push({von:m.von,bis:m.bis});
         return q;};
       const setKasten=(r,nr)=>{const altNr=clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||"");if(!updateWeek)return false;
+        if(FIX4()){const w0=data.weeks[r.wi];if(w0&&abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet){toast(tt("Woche abgerechnet — die Rechnungs-Nr. kann hier nicht geändert werden."),"err");return false;}}   /* app:fix_tranche4_1208 (n°3) : même verrou que reSync/propagateNr */
         if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return false;}
         updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});
         reSync(r,reQuellen(r,{nr}));
@@ -17403,7 +17405,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         {rowsB.length>0&&<FilterSuche label={tt("Baustelle suchen")} platzhalter={tt("Baustelle, Kunde, A-Nr. …")} wert={bstSuche} setzen={setBstSuche}/>}<div className="fin-bst-liste">{rowsB.filter(bstTrifft).map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
-          const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(x.anr))||(F.reglinks[x.nr]===r.title)):[];
+          const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(FIX4()?clean(x.anr):x.anr))||(F.reglinks[x.nr]===r.title)):[];
           const manuelle=F.rechnungen.filter(x=>(x.baustelle===r.title)||(x.anr&&anrArr.includes(clean(x.anr))));
           const kastenStorno=kastenNr?stornoNr(kastenNr):null;
           // n°274 : la meme facture posee sur un AUTRE chantier. La carte annonce
@@ -17445,13 +17447,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <div className="bst-r" data-anker="statistiker-finanzen-rechnung" data-id={r.wi+"_"+r.bi}>
               <span className="fns b">{tt("1 · Automatisch:")}</span>
               <span className="fns">{tt("Rechnungs-Nr. (Kasten)")}</span>
-              <input className="inp cell" style={{width:130}} defaultValue={kastenNr} placeholder={tt("z. B. 26001")}
+              <input key={FIX4()?"kn:"+kastenNr:undefined} className="inp cell" style={{width:130}} defaultValue={kastenNr} placeholder={tt("z. B. 26001")}
                 onBlur={e=>{const v=clean(e.target.value);if(v===kastenNr)return;
                   // n°82 : on n'annonce le succès que s'il a eu lieu. Et si le
                   // refus tombe, le champ REVIENT à sa valeur réelle — le
                   // laisser afficher un numéro non enregistré appuyait le
                   // mensonge à l'écran, longtemps après le toast.
-                  if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");
+                  if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:(FIX4()?tt("Rechnungs-Nr. entfernt"):"Rechnungs-Nr. entfernt"));
                   else e.target.value=kastenNr;}}/>
               {kastenStorno?<span className="wchip red">{tt("⚠ Nr.")} {kastenNr} {tt("STORNIERT (")}{kastenStorno.status}{tt(") — bitte ändern")}</span>
                 :reg?<span className="wchip green">
@@ -17481,7 +17483,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               {manuelle.map(m=><span key={m.id} className={"wchip "+(stornoNr(m.nr)?"red":m.bezahlt?"green":"amber")}>
                 {tt("Nr.")} {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?tt("⚠ STORNIERT — ändern"):(m.bezahlt?tt("bezahlt"):tt("offen"))}
                 <button className="linkbtn" style={{marginLeft:6,fontSize:"var(--fs-xxs)"}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?tt("→ offen"):tt("→ bezahlt")}</button>
-                <button className="edp-del" style={{fontSize:"var(--fs-sm)"}} onClick={()=>{
+                <button className="edp-del" style={{fontSize:"var(--fs-sm)"}} onClick={async()=>{if(FIX4()&&!(await frage({titel:tt("Erfasste Rechnung entfernen?"),gefahr:true,text:`${tt("Nr.")} ${m.nr||"—"} · ${euro(m.betrag)}`,okLabel:tt("Entfernen")})))return;   /* app:fix_tranche4_1208 (n°10) */
                   const neu=F.rechnungen.filter(x=>x.id!==m.id);
                   setFin({...F,rechnungen:neu});
                   // n°93 : retirer une facture rend le « ohne RE » — sinon la
@@ -17527,7 +17529,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       {!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
-    <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt 2025).`:"Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält."}>
+    <Sec n="M" t="Monat für Monat" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}).`:`Vorjahresdaten erscheinen automatisch, wenn das Register ${FIX4()&&selM?(+String(selM).slice(0,4)-1):2025}-Rechnungen enthält.`}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Netto-h")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th></tr></thead>
         <tbody>{Object.entries(proMonat).sort((a,b)=>a[0].localeCompare(b[0])).map(([mk,o])=>(
@@ -17545,7 +17547,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <div className="hint" data-testid="finanzen-rentabilitaet-in-der-statistik" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}><span style={{flex:1}}>{tt("Gewinn und Marge je Baustelle, Kunde und Zeitraum rechnet nur die Statistik (Rentabilität je Baustelle) — mit allen Kosten: Lohn, Kraftstoff, Material, Unterkunft, Kfz, Pauschalen.")}</span>
       {kannStatistik&&<button className="btn-ghost sm" style={{flex:"0 0 auto"}} onClick={()=>goto("rentab")}>{tt("Zur Statistik")}</button>}</div>
     <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
-      sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab Daten).`}>
+      sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab ${FIX4()?"Stammdaten":"Daten"}).`}>
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">h</th><th className="r">{tt("Selbst €/h → Ziel")}</th></tr></thead>
         <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>);})}</tbody></table></div></Sec>
     <Sec n="KD" t={`Pro Kunde · ${label.toUpperCase()}`} sub="Kunde je Einsatztag aus dem Wochenplan. Anteil = Abhängigkeit vom Kunden.">
@@ -17562,7 +17564,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         </div>);})()}</Sec>
     </>}
     {tab==="bericht"&&<>
-    <Sec n="📄" t={`MONATSBERICHT ${monthLabel(selM).toUpperCase()}`} sub="Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden.">
+    <Sec n="📄" t={FIX4()&&mode==="woche"?`WOCHENBERICHT ${String(label).toUpperCase()}`:`MONATSBERICHT ${monthLabel(selM).toUpperCase()}`} sub="Automatisch formuliert aus den Zahlen — kopieren, drucken oder an die Chefin senden.">
       <pre className="wa-msg" style={{whiteSpace:"pre-wrap"}}>{bericht}</pre>
       <div className="rowbtns" style={{marginTop:10}}>
         <button className="btn-dark" onClick={copyB}>{tt("Kopieren")}</button>
@@ -17598,7 +17600,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <span className="grow"/>
           <span className="fns">{label}{tt(": eingerechnet")} {z?euro(z.soll):"–"}{istA?` · Ist ${euro(istA)}`:""}</span>
           {z&&istA>z.soll*1.2&&<span className="wchip red">{tt("zu niedrig")}</span>}
-          <button className="edp-del" onClick={()=>setFin({...F,kostenmodell:F.kostenmodell.filter(x=>x.id!==km.id)})}>{tt("×")}</button></div>);})
+          <button className="edp-del" onClick={async()=>{if(FIX4()&&!(await frage({titel:tt("Pauschale entfernen?"),gefahr:true,text:`${km.kat}${km.funktion?" · "+km.funktion:""} · ${euro(km.betrag)}`,okLabel:tt("Entfernen")})))return;setFin({...F,kostenmodell:F.kostenmodell.filter(x=>x.id!==km.id)});}}>{tt("×")}</button></div>);})
         :<Empty>{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SI · 35 € · €/Monat je MA“.")}</Empty>}
     </Sec>
     <Sec n="−€" t="Ausgaben (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
@@ -17634,6 +17636,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
 }
 
 // ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
+const FIX4=()=>{try{return schalterAn("app:fix_tranche4_1208");}catch{return false;}};import { useLeseFehler as useLeseFehlerFix4 } from "../lib/leseFehlerHook.js";   /* M3 08.12 · read_from["app:fix_tranche4_1208"]="an" (AUS = l'app d'avant ; fiche docs/schalter/app-fix-tranche4-1208.md) */
 function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
   const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
@@ -17661,7 +17664,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");setZVorschau({...ff,name:ff.name||q.name});}}>👁 {tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.ausDokument?tt("Dokumente & Befähigungen"):(q.von||"")}</span>
-        {!q.ausDokument&&<button className="edp-del" onClick={async()=>{const ma=((sd&&sd.mitarbeiter)||[]).find(m=>m.id===maId);if(!await frage({titel:tt("Nachweis löschen?"),gefahr:true,text:(q.name||"")+(ma?" — "+ma.name:""),okLabel:tt("Löschen")}))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt",ref:{id:q.id,maId},vorher:{name:q.name||"",ablauf:q.ablauf||""},nachher:null}).catch(()=>{});}}>{tt("×")}</button>}</div>);})   /* Wagon e ④ : une question, puis une trace (domaine stammdaten) */
+        {!q.ausDokument&&<button className="edp-del" onClick={async()=>{const ma=((sd&&sd.mitarbeiter)||[]).find(m=>m.id===maId);if(!await frage({titel:tt("Nachweis löschen?"),gefahr:true,text:(q.name||"")+(ma?" — "+ma.name:""),okLabel:tt("Löschen")}))return;setQualis(qualisOhne(qualis,q.id));logEreignis({domaene:"stammdaten",aktion:"nachweis_entfernt",ref:{id:q.id,maId},vorher:{name:q.name||"",ablauf:q.ablauf||""},nachher:null}).catch(e=>{try{if(FIX4()){console.warn("[verlauf]",e);if(toast)toast(tt("Verlauf konnte nicht geschrieben werden."),"warn");}}catch{/* hors App */}});}}>{tt("×")}</button>}</div>);})   /* Wagon e ④ : une question, puis une trace (domaine stammdaten) */
       :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}{zVorschau&&<DateiVorschau file={zVorschau} name={zVorschau.name} onClose={()=>setZVorschau(null)}/>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
@@ -17771,9 +17774,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
    const[bump,setBump]=useState(0);const[kNameHinweis,setKNameHinweis]=useState("");const nameRef=useRef(null);   /* T44 konto:name_leer_hinweis : le message qui RESTE sous les yeux, et le champ a atteindre. Pose sur une ligne existante — App.jsx ne gagne aucune ligne. */
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");setPStartPlan(mp[START_PLAN_FELD]===true);
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kLeer=nameLeerUrteil(kName);if(kLeer.leer){setKNameHinweis(kLeer.hinweis);if(kLeer.fokus&&nameRef.current)nameRef.current.focus();if(kLeer.glocke)toast&&toast(tt(kLeer.glocke),"warn");return;}setKNameHinweis("");const kFehler=kName.length>80?"Name zu lang (höchstens 80 Zeichen)":(kTel&&(!/^[+0-9 /()-]*$/.test(kTel)||normTel(kTel).length<6||normTel(kTel).length>15))?"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit · P070-08 : un téléphone a 6 à 15 chiffres (normTel) — « 123 » n'est pas un numéro
-    const kBasis={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kNeu=qcmP1SchirmAn()?startWahlSetzen(kBasis,em,startPlanDa&&pStartPlan):kBasis;   /* T44 41 P47 — AUS : la carte du profil telle qu'avant ; le champ n'est ni pose ni retire */   /* QCM F15 : le haken est posé ou RETIRÉ par startWahlSetzen (modules/schale/startWahl.js) */const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
-    Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kLeer=nameLeerUrteil(kName);if(kLeer.leer){setKNameHinweis(kLeer.hinweis);if(kLeer.fokus&&nameRef.current)nameRef.current.focus();if(kLeer.glocke)toast&&toast(tt(kLeer.glocke),"warn");return;}setKNameHinweis("");const kFehler=kName.length>80?"Name zu lang (höchstens 80 Zeichen)":(kTel&&(!/^[+0-9 /()-]*$/.test(kTel)||normTel(kTel).length<6||normTel(kTel).length>15))?"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567":(pGeb&&String(pGeb)>(FIX4()?isoDay(new Date()):new Date().toISOString().slice(0,10)))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit · P070-08 : un téléphone a 6 à 15 chiffres (normTel) — « 123 » n'est pas un numéro
+    const kBasis={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kNeu=qcmP1SchirmAn()?startWahlSetzen(kBasis,em,startPlanDa&&pStartPlan):kBasis;   /* T44 41 P47 — AUS : la carte du profil telle qu'avant ; le champ n'est ni pose ni retire */   /* QCM F15 : le haken est posé ou RETIRÉ par startWahlSetzen (modules/schale/startWahl.js) */const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);if(FIX4()&&!setDispoProfiles&&!kGleich){toast&&toast(tt("Nicht gespeichert — bitte erneut versuchen."),"err");return;}   // app:fix_tranche4_1208 (n°44)
+    Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));},e=>{if(!FIX4())throw e;console.warn("[konto] saveInfo",e);toast&&toast(tt("Nicht gespeichert — bitte erneut versuchen."),"err");});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
     catch{toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
@@ -17812,7 +17815,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const kontoPasst=(p)=>maPasst({email:p.email,name:droleListe(p).map(d=>tt(DROLE_LABEL[d]||d)).join(" ")},kontoSuche);
   const roleKontenGefiltert=roleKonten.filter(kontoPasst);
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
-  const inviteRole=async()=>{if(!String(nrEmail||"").trim())return toast&&toast("E-Mail eingeben","warn");
+  const inviteRole=async()=>{if(!String(nrEmail||"").trim())return toast&&toast(FIX4()?tt("E-Mail eingeben"):"E-Mail eingeben","warn");
     const ziel=nrEmail.trim();
     setBusyK("role");try{const result=await callAdmin({action:"invite",email:ziel,role:"disposition",drole:nrRole,redirectTo:location.origin});
       // n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app :
@@ -17853,7 +17856,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   //
   // (Le commentaire est ICI et non dans le corps : le banc n°127 lit ce corps
   // par le texte, et une glose au milieu le tronquait.)
-  const toggleActive=async(p)=>{setBusyK(p.id);
+  const toggleActive=async(p)=>{if(FIX4()&&p&&p.aktiv!==false&&!(await frage({titel:tt("Zugang deaktivieren?"),text:(p&&p.email)||"",details:tt("Die Person kann sich danach nicht mehr anmelden, bis der Zugang wieder aktiviert wird."),gefahr:true,okLabel:tt("Deaktivieren")})))return;setBusyK(p.id);   /* app:fix_tranche4_1208 (n°11) */
     const an=p.aktiv===false;
     try{await callAdmin({action:"setActive",userId:p.id,aktiv:an});
       /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
@@ -17873,7 +17876,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       toast&&toast(tt("Zugang gelöscht"));
       meldeZugangEntzug(p.id,dispoName(p.email,{[String(p.email||"").toLowerCase()]:{name:p.name}},null),verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
+  const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast(FIX4()?tt("Noch kein Konto — zuerst einladen."):"Noch kein Konto — zuerst einladen.","warn");return;}
     // 04.09.2026, règle (1) — A1-39. Le geste coupe IMMÉDIATEMENT l'accès de
     // quelqu'un : son ancien mot de passe ne vaut plus rien à la seconde même.
     // Il ne peut pas partir d'un doigt qui glisse.
@@ -18103,7 +18106,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             </div></td>
             <td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td>
             <td style={{whiteSpace:"nowrap"}}>
-              <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button>
+              <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>{FIX4()?tt("Reset"):"Reset"}</button>
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
               {!mine(p)&&<button className="linkbtn del" style={{color:"var(--st-gefahr)",marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
@@ -19724,7 +19727,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
       // n°124 : le refus se lit là où le geste a eu lieu — le modal reste OUVERT.
       if(tor.konflikt)
         return toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err"); if(tor.vorschussHeute)return toast(tt(vorschussHeuteSchonText({...tor.vorschussHeute,createdAt:tor.vorschussHeute.createdAt||tor.vorschussHeute.erstellt})),"err");   /* AUDIT2-1113 A2-ma-03 : 2e Vorschuss du jour, la feuille reste ouverte */
-      if(!tor.ok){toast(tt("Nicht gespeichert"),"err");setModal(null);return;}if(tor.doppelt){setModal(null);return;}
+      if(!tor.ok){toast(tt("Nicht gespeichert"),"err");if(!FIX4())setModal(null);return;}if(tor.doppelt){setModal(null);return;}
       setModal(null);if(!viewAs)teamServer.eingangMelden(antragId,EINGANG_ART[typ]||typ,antragId).catch(e=>console.warn("[eingang]",e));
       // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
       // utilisateur, rôle, entité, documents joints).
@@ -19761,7 +19764,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
           ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
-      toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */
+      toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(FIX4()?tt(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"):(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet")));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */
     }catch(err){toast(err.message,"err");}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;
@@ -21404,7 +21407,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,start=null,view
   },[seg,msgs.length,quittiert]);
   const sendDispo=()=>{if(nurLesen)return sperrHinweis();
     const t=clean(txt);if(!t||!me)return;
-    setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true}]);
+    {const neuM={id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(FIX4()?(p=>[...(p||[]),neuM]):[...msgs,neuM]);}   // app:fix_tranche4_1208 (n°41) : AN = écriture fonctionnelle
     // Tout le reste de cet écran passe par `tt()` ; cette phrase-ci était la
     // seule en dur, et elle tombe à l'instant précis où l'app confirme un
     // envoi. Le nom du sujet reste celui que le sélecteur vient d'afficher —
@@ -21480,11 +21483,11 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
   const sakra=istLnPflichtig(data,name);
   // Reclamations de LN ouvertes qui me concernent (Sakra, ou toute l'equipe).
-  const[lnAnfragen,setLnAnfragen]=useState([]);
+  const[lnAnfragen,setLnAnfragen]=useState([]);const[lnAnfrFehler0,setLnAnfrFehler]=useState(false);const lfLn=useLeseFehlerFix4(FIX4()?"state:lnanfragen":null);const lnAnfrFehler=lnAnfrFehler0||!!lfLn;const[lnAnfrNeu,setLnAnfrNeu]=useState(0);   // app:fix_tranche4_1208 (n°7)
   useEffect(()=>{let ab=false;
     lnAnfrageRepository.fuerMitarbeiter(me&&me.id,name)
-      .then(r=>{if(!ab)setLnAnfragen(r||[]);}).catch(()=>{});
-    return()=>{ab=true;};},[me,name,bereich]);
+      .then(r=>{if(!ab){setLnAnfragen(r||[]);if(FIX4())setLnAnfrFehler(false);}}).catch(e=>{if(!ab&&FIX4()){console.warn("[ma-antraege] ln-anfragen",e);setLnAnfrFehler(true);}});
+    return()=>{ab=true;};},[me,name,bereich,lnAnfrNeu]);
   // Notification LN/Kraftstoff cliquée (ziel.bereich) → ouvre directement le Fall.
   useEffect(()=>{if(oeffne&&oeffne.bereich)setBereich(oeffne.bereich);
     if(oeffne&&oeffne.modal)setModal(oeffne.modal);},[oeffne]);
@@ -21528,6 +21531,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
     {/* Wortlaut 24.07 (16) : une reclamation de LN est une ANFRAGE — elle
         apparait ici, a cote des autres demandes, avec un acces direct au depot. */}
+    {FIX4()&&lnAnfrFehler&&!lnAnfragen.length&&<LeseFehlerHinweis fehler className="hint" onErneut={()=>setLnAnfrNeu(n=>n+1)} text={tt("Die Leistungsnachweis-Anfragen konnten nicht geladen werden — offene Anfragen sind also nicht ausgeschlossen.")}/>}
     {lnAnfragen.length>0&&<div className="antr-list" data-testid="antr-ln-anfragen">{lnAnfragen.map(a=>(
       <div key={a.id} className="antr-item" style={{cursor:"pointer"}} onClick={()=>setBereich("ln")}>
         <span className="antrag-ic sm" style={{background:C.amber}}>📄</span>
@@ -21873,7 +21877,8 @@ function FirstLogin({me,sd,setStammdaten,toast}){
   const[gb,setGb]=useState(me.geburtstag||"");
   const patch=(extra)=>setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,...extra,setupOk:true}:m)});
   const save=()=>{
-    patch({notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
+    const zusage=patch({notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
+    if(FIX4())return rueckmeldung(zusage,"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Willkommen an Bord! Profil eingerichtet ✓"));},e=>{console.warn("[first-login]",e);toast(tt("Profil nicht gespeichert — bitte erneut versuchen."),"err");});   // app:fix_tranche4_1208 (n°12) : le verdict, comme MaProfil
     toast(tt("Willkommen an Bord! Profil eingerichtet ✓"));};
   const vor=(me.name||"").split(" ")[0];
   return(<div className="modal-bg fl-bg"><div className="fl-card">
@@ -21963,7 +21968,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
     if((typ==="krank"||typ==="urlaub"||typ==="sonstige")&&f){
       try{fileAtt=await prepFile(f,1400);}
       catch(err){sendetRef.current=false;setBusy(false);return setFehler(klartextBreit(err.message));}}
-    await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,
+    try{await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,
       von:typ==="tausch"?undefined:(von||undefined),bis:typ==="tausch"?undefined:(bis||von||undefined),
       art:typ==="urlaub"?art:undefined,
       betrag:betrag?+betrag:undefined,fileAtt,
@@ -21975,7 +21980,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
       detail:typ==="urlaub"?`${art}${detail?" – "+detail:""}`
         :typ==="krank"?`Krank ${von}${bis&&bis!==von?" – "+bis:""}${detail?" · "+detail:""}`
         :typ==="tausch"?`Tausch: ${von}${detail?" — "+detail:""}`
-        :detail||M.label});
+        :detail||M.label});}catch(err){if(!FIX4())throw err;sendetRef.current=false;setBusy(false);return setFehler(klartextBreit((err&&err.message)||String(err)));}   // app:fix_tranche4_1208 (n°43) : un rejet ne laisse plus le bouton bloqué
     // Le verrou se relâche APRÈS l'aller-retour : sur un dépôt accepté le
     // modal est déjà fermé (il n'y a plus d'écran à rouvrir), sur un refus
     // (chevauchement S25, vue empruntée n°303) l'homme doit pouvoir corriger
@@ -22285,7 +22290,7 @@ function austrittGesperrteMelden(gesperrt,m,toast){
     logEreignis({domaene:"plan",aktion:"aus_schicht_behalten",ref:e.weekTag,
       vorher:e.name,nachher:e.name,grund:monatsSperrSatz(String((e&&e.datum)||"").slice(0,7)),
       details:{woche:e.weekTag,block:e.block,tag:e.tag,datum:e.datum,
-        baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
+        baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(e=>{try{if(FIX4()){console.warn("[verlauf]",e);if(toast)toast(tt("Verlauf konnte nicht geschrieben werden."),"warn");}}catch{/* hors App */}});
 }
 
 // ============================================================
@@ -22459,7 +22464,7 @@ function planHinweiseMelden(hinweise,tag,toast){
   if(toast)toast(liste.map(planHinweisSatz).join(" · "),"err");
   for(const c of liste)
     logEreignis({domaene:"plan",aktion:"plan_halb_gespeichert",ref:tag,
-      grund:c,details:{tag,hinweis:c}}).catch(()=>{});
+      grund:c,details:{tag,hinweis:c}}).catch(e=>{try{if(FIX4()){console.warn("[verlauf]",e);if(toast)toast(tt("Verlauf konnte nicht geschrieben werden."),"warn");}}catch{/* hors App */}});
   return liste;
 }
 
