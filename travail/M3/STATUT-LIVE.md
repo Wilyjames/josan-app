@@ -81,3 +81,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
   Revue ln-digital : pose AUS GO sous conditions C1-C3 ; AN NON avant séparation de (b).
 
 - 2026-12-08T08:36:09Z ORDRE PROPRIÉTAIRE : rien livré éteint, tout allumé avec vérifications (bancs AN UTC+Berlin, CSS AN, comptage à blanc, cmp paie AN identique). Les refusées restent AUS. Règle : scratchpad/regle-allumage.md. EF : md5 prod ticken/ausfuehren = 070500 (vérifié).
+
+- 2026-12-08T08:42:09Z ORDRE PROPRIÉTAIRE : revue indépendante SUPPRIMÉE (gaspillage). Pose dès que les portes automatiques passent : build ≤140, bancs AN UTC+Berlin, CSS, cmp paie AN identique, staging+smoke. Revues en cours arrêtées (zwma, dispo, modA). Machine saturée (4 cœurs, charge 23, 62 bancs en file) : moins d'agents en parallèle.
