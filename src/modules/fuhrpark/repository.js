@@ -44,7 +44,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
 } from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js"; import { panneStatusBekannt, reparaturFreigabeFehler, reparaturFreigabeFelder, reparaturFreigabeSpur, reparaturFreigabeMelden } from "./reparaturFreigabe.js";   // GF-11 (09-H2)
-import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis, abzugSperrt } from "./bussgeld.js"; import { lohnEntscheidungenLesen } from "./lohnEntscheidung.js";   // AUDIT 08.12 (B1) : la décision du Lohn, lue   // T07 — derrière fuhrpark:bussgeld_abzug
+import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis, abzugSperrt } from "./bussgeld.js"; import { lohnEntscheidungenLesen } from "./lohnEntscheidung.js"; import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (B1) : la décision du Lohn, lue   // T07 — derrière fuhrpark:bussgeld_abzug
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -772,7 +772,7 @@ const kv = {
     const vId = clean(k.versicherungId) || null;
     const vOk = vId && (S.versicherungen || []).some((v) => v && v.id === vId
       && (v.fahrzeugId || null) === felder.fahrzeugId);
-    if (vOk) felder.versicherungId = vId;
+    if (vOk) felder.versicherungId = vId; if (auditFix1208An() && felder.ereignisId && !(S.ereignisse || []).some((e) => e && e.id === felder.ereignisId && (e.fahrzeugId || null) === felder.fahrzeugId)) felder.ereignisId = null;   // AUDIT gros-1 n°1 (clé fuhrpark:audit_fix_1208) : le lien à l'Ereignis, même règle — gardé seulement s'il désigne un Ereignis RÉEL du MÊME véhicule (sinon le coût de B « absorbait » la Panne de A, et le coût de A ne comptait plus)
     const alt = k.id && S.kfzKosten.find((x) => x.id === k.id);
     // BUGS-947 S138-6 — ET LE MOIS D OU ELLE VIENT. Meme reproche que pour
     // l Ereignis : une ligne d argent d un mois arrete se laissait corriger,

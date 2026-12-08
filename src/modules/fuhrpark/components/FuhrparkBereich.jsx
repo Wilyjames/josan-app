@@ -33,10 +33,10 @@ import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
-import { dateLabel, isoDay, dayDate, heuteIso, monthKey } from "../../../lib/dates.js";
+import { dateLabel, isoDay, dayDate, heuteIso, berlinTag, monthKey as monthKeyLokal } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js"; import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js"; import { kfGeldMaske } from "../kfGeld.js";
 import { allEinsaetze } from "../../../lib/woche.js";
-import { prepFile, saveFile, getFile } from "../../../lib/files.js"; import { protokollBefund } from "../fotoAnhang.js";   // BA-05 terrain (12.11) : Zustand · Mängel · Fotos au bureau
+import { prepFile, saveFile, getFile, dateiEntfernen } from "../../../lib/files.js"; import { protokollBefund } from "../fotoAnhang.js";   // BA-05 terrain (12.11) : Zustand · Mängel · Fotos au bureau
 import {
   verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, tuevAmpelFarbe, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
@@ -84,7 +84,7 @@ import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, 
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import ListenFilter from "../../gemeinsam/ListenFilter.jsx"; import { listePasst } from "../../gemeinsam/modulSuche.js"; import { useFuhrparkFilter } from "../suche/useFuhrparkFilter.js"; import { fahrzeugFelder, postfachFelder, ereignisFelder, protokollFelder, fuehrerscheinFelder, versicherungFelder, kostenFelder, fahrtenFelder } from "../suche/listenFelder.js"; import { rufSchluessel } from "../rufSchluessel.js"; import { stilEinsetzen as fuhrparkZieleStil } from "./fuhrparkZieleStil.js";   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : zone de 44 px du sélecteur des Fahrten en tactile, posée dans <head> — aucun fichier de plus dans dist/assets, et le fichier garde ses 2377 lignes (banc lauf4-fuhrpark-suche ⑤) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le véhicule (AUS smart.verbunden_alle)
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
-const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+const tagLbl = (iso) => (iso ? dateLabel(auditFix1208An() ? nurTagDatum(iso) : new Date(iso)) : "—"); const NUR_TAG = /^\d{4}-\d{2}-\d{2}$/; const nurTagDatum = (iso) => { const s = String(iso).trim(); return NUR_TAG.test(s) ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), 12) : new Date(iso); }; const heuteTag = () => (auditFix1208An() ? heuteIso() : isoDay(new Date())); const tagAus = (x) => (auditFix1208An() && NUR_TAG.test(String(x || "").trim()) ? String(x).trim() : isoDay(new Date(x))); const monthKey = (d) => (auditFix1208An() && d instanceof Date && !isNaN(d) ? berlinTag(d).slice(0, 7) : monthKeyLokal(d));   // AUDIT gros-1 08.12 (clé fuhrpark:audit_fix_1208) — n°21 : « AAAA-MM-JJ » seul se lit à MIDI local, pas à minuit UTC (la veille à l'ouest de Greenwich) ; n°20 : « aujourd'hui » = le jour de Berlin, une date seule se garde telle quelle ; n°19 : le mois d'un instant = le mois de Berlin (seul appelant : effizienzMonat). Clé AUS : l'écran d'hier.
 // ============================================================
 //  BUGS-947 S136-7 — UN POINT MILLIER N EST PAS UN POINT DECIMAL.
 //
@@ -481,7 +481,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // BUGS-947 S136-3 : le mois etait frappe DANS le memo et absent de ses
   // dependances — une session laissee ouverte par-dessus le 1er du mois gardait
   // les chiffres de l ancien mois jusqu a ce qu une autre source bouge. Le mois
-  // est calcule dehors (en heure de Berlin, n°252) et compte dans les deps.
+  // est calcule dehors (en heure de Berlin sous la clé : `monthKey` du module, gros-1 n°19) et compte dans les deps.
   const effizienzMonat = monthKey(new Date());
   const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
@@ -702,7 +702,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   // Formulaire « Neue Periode » (saisie rapide von→bis, Wortlaut §126).
   const [periodeOffen, setPeriodeOffen] = useState(false);
   const [pMa, setPMa] = useState("");
-  const [pVon, setPVon] = useState(isoDay(new Date()));
+  const [pVon, setPVon] = useState(heuteTag);
   const [pBis, setPBis] = useState("");
   const [editId, setEditId] = useState(null);   // période en cours d'édition
   const [eVon, setEVon] = useState("");
@@ -820,8 +820,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     setBusy(false);
   };
 
-  const editStart = (z) => { setEditId(z.id); setEVon(isoDay(new Date(z.von))); setEBis(z.bis ? isoDay(new Date(z.bis)) : ""); };
-  const editSpeichern = async (z) => {
+  const editStart = (z) => { setEditId(z.id); setEVon(tagAus(z.von)); setEBis(z.bis ? tagAus(z.bis) : ""); };
+  const editSpeichern = async (z) => { if (auditFix1208An()) { const von = eVon || tagAus(z.von), bis = eBis || null; if (fsRefusZeitraum(z.mitarbeiterId, von, bis)) return; const fehler = zuordnungPeriodeFehler({ mitarbeiterId: z.mitarbeiterId, von, bis, fahrzeugId: f.id, id: z.id, zuordnungen }); if (fehler) return toast && toast(tt(fehler), "err"); }   // AUDIT gros-1 n°26 (clé) : ✎ rejoue avant l'aller-retour les contrôles de la création que la porte refait (permis sur la période, créneau pris, la période exclue d'elle-même) ; le TÜV reste à la porte (elle ne juge que l'ALLONGEMENT : rendre la voiture passe)
     setBusy(true);
     try {
       await periodeBearbeiten({ id: z.id, von: eVon, bis: eBis });
@@ -1231,16 +1231,16 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Unterschrift nicht gefunden"), "err"); }
   }; const oeffnenPdf = async (p) => { const lies = async (id) => { try { const d = id ? await getFile(id) : null; return d && d.data ? d.data : null; } catch { return null; } }; try { const fo = p.formular || {}; const [unterschrift, unterschriftFirma, skizze, ...fotos] = await Promise.all([lies(p.unterschriftId), lies(fo.unterschriftUebergeberId), lies(fo.skizzeId), ...(p.fotoIds || []).map(lies)]); const name = await josanPdfLaden(p, (fp.fahrzeuge || []).find((f) => f.id === p.fahrzeugId) || null, { logo: JOSAN_LOGO, unterschrift, unterschriftFirma, skizze, fotos: fotos.filter(Boolean) }); toast && toast(fz4Toast("✓", name)); } catch (err) { toast && toast(tt((err && err.message) || "PDF konnte nicht erstellt werden"), "err"); } };   /* HF 18.11 (AN fuhrpark:protokoll_josan_formular) : le PDF du formulaire Josan */ const fotoOeffnen = async (p, id, i) => { try { const f = await getFile(id); if (f && f.data) setVorschau({ ...f, name: `Foto ${i + 1} · ${p.kennzeichen} · ${p.maName}` }); else toast && toast(tt("Foto nicht gefunden"), "err"); } catch (err) { toast && toast(tt(err && err.message ? err.message : "Foto nicht gefunden"), "err"); } };
   const treffer = [...(fp.protokolle || [])].filter((p) => listePasst(protokollFelder(p, fp), q)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))); const liste = treffer.slice(0, 60); const weitere = treffer.length - liste.length;   // REV-FUHRPARK 4 (11.11.2026, n°11) : au-delà de 60, les plus anciens tombaient sans un mot
-  if (!liste.length) return null;
+  const c1208 = auditFix1208An(); if (!liste.length && !(c1208 && (fp.protokolle || []).length)) return null;   // AUDIT gros-1 n°24 (clé) : une recherche sans procès-verbal le dit au lieu d'effacer la section ; le compteur compte les résultats
   return (
     <section className="sec" data-anker="fp.protokolle">
-      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("📝")}</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({c1208 ? treffer.length : fp.protokolle.length})</span></div>
       {/* 05.09.2026, vague PREMIUM (loi II) — NEUF COLONNES SUR UN TELEPHONE.
           Le proces-verbal signe est ce qu on relit le plus souvent depuis le
           parking : sous 620 px chaque ligne devient une carte nommee, par la
           meme enveloppe `.table-scroll.tbl-karten` que le reste de la maison.
           Au bureau, rien ne change. */}
-      <div className="sec-b"><div className="table-scroll tbl-karten"><table className="tbl">
+      <div className="sec-b">{!liste.length && <p className="hint" data-anker="fp.protokolle-keine-treffer">{tt("Keine Protokolle zu dieser Suche.")}</p>}<div className="table-scroll tbl-karten" hidden={!liste.length || undefined}><table className="tbl">
         <thead><tr><th>{tt("Datum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Art")}</th><th>{tt("Mitarbeiter")}</th><th className="r">km</th><th>{tt("Tank")}</th><th>{tt("Ort")}</th><th /><th className="no-print" /></tr></thead>
         <tbody>{liste.map((p) => (<tr key={p.id} data-fuhrpark-key={p.id}>
           <td className="fns" data-l={tt("Datum")} style={{ whiteSpace: "nowrap" }}>{dateLabel(new Date(p.ts))}</td>
@@ -1255,7 +1255,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
             {darfWiderrufen && !p.widerrufen && <button className="linkbtn"
               title={tt("Dieses Protokoll war ein Irrtum — es bleibt stehen, die Zuordnung wird zurückgesetzt")}
               onClick={() => widerrufen(p)} data-anker="fuhrpark.fuhrpark.protokoll-widerrufen">{fzI("↩")}{tt("Widerrufen")}</button>}</td>
-        </tr>))}</tbody></table></div>{weitere > 0 && <p className="hint" data-anker="fp.protokolle-weitere">{tt(weitere === 1 ? "1 weiteres, älteres Protokoll ist hier nicht aufgeführt — mit der Suche eingrenzen." : `${weitere} weitere, ältere Protokolle sind hier nicht aufgeführt — mit der Suche eingrenzen.`)}</p>}
+        </tr>))}</tbody></table></div>{weitere > 0 && <p className="hint" data-anker="fp.protokolle-weitere">{weitere === 1 ? tt("1 weiteres, älteres Protokoll ist hier nicht aufgeführt — mit der Suche eingrenzen.") : ttSatz(`${weitere} weitere, ältere Protokolle sind hier nicht aufgeführt — mit der Suche eingrenzen.`)}</p>}
         {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       </div>
     </section>
@@ -1276,7 +1276,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     const r = await frage({
       titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
       details: a.grund || a.text || undefined,   // R33 : die Anfrage trägt `grund` (repository.js#fahrzeugAnfrageStellen), nie `text`
-      eingabe: { label: entscheidung ? tt("Antwort an den Mitarbeiter (Pflicht)") : "Antwort an den Mitarbeiter", mehrzeilig: true, ...(entscheidung ? { pflicht: true } : {}) },
+      eingabe: { label: entscheidung ? tt("Antwort an den Mitarbeiter (Pflicht)") : tt("Antwort an den Mitarbeiter"), mehrzeilig: true, ...(entscheidung ? { pflicht: true } : {}) },
       okLabel: entscheidung === "bewilligt" ? tt("Bewilligen") : entscheidung === "abgelehnt" ? tt("Ablehnen") : tt("Antworten & erledigen"), ...(entscheidung === "abgelehnt" ? { gefahr: true } : {}),
     });
     if (!r.ok) return;
@@ -1340,7 +1340,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                 {sperre && <div className="kf-abl">{fzI("⛔")}{tt(sperre)}</div>}
                 {!sperre && warnung && <div className="kf-abl kf-hinweis">{fz4I("⚠")}{tt(warnung)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Protokoll unterschreiben")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} {...(auditFix1208An() && sperre ? { disabled: true, title: tt(sperre) } : {})} onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Protokoll unterschreiben")}</button>
                   <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-papier-hochladen" data-id={f.id} onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>{fzI("📥")}{tt("Papier-Protokoll hochladen")}</button>
                   {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}
@@ -1424,10 +1424,10 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   const [edit, setAdacEdit] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, null); // edit = {id, adac, adacNummer, adacBis}
   const [postfach, setPostfach] = useState(null);
   const adacGilt = (f) => !!f.adac && !(f.adacBis && String(f.adacBis).slice(0, 10) < heuteIso()); const mit = (fp.fahrzeuge || []).filter(adacGilt).length;   // P029-4 : un ADAC expiré n'est pas une protection
-  const speichern = async () => {
+  const adacLaeuft = useRef(false); const [adacBusy, setAdacBusy] = useState(false); const speichern = async () => { const an = auditFix1208An(); if (an) { if (adacLaeuft.current) return; adacLaeuft.current = true; setAdacBusy(true); }   // AUDIT gros-1 n°23 (clé) : un double appui n'envoie qu'une écriture
     const f = fp.fahrzeuge.find((x) => x.id === edit.id);
     try { await fp.speichern({ ...f, ...edit, vorher: { ...f, ...(edit.vorher || {}) } }); toast && toast(fz4Toast("✓", tt("ADAC gespeichert"))); setAdacEdit(null); }   // REV-FUHRPARK 11 (P069-09) : seuls les champs ADAC touchés s'écrivent
-    catch (e) { toast && toast(tt(e.message), "err"); }
+    catch (e) { toast && toast(tt(e.message), "err"); } if (an) { adacLaeuft.current = false; setAdacBusy(false); }
   };
   return (<>
     <section className="sec">
@@ -1455,7 +1455,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
                     <label className="lbl">{tt("ADAC gültig bis (optional)")}
                       <DatumFeld className="inp" value={edit.adacBis || ""} onChange={(e) => setAdacEdit({ ...edit, adacBis: e.target.value })} /></label>
                     <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                      <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+                      <button className="btn-prim fp-einst-btn" disabled={adacBusy} data-anker="fuhrpark-adac-speichern" onClick={speichern}>{tt("Speichern")}</button>
                       <button className="btn-ghost sm" onClick={() => setAdacEdit(null)}>{tt("Abbrechen")}</button></div>
                   </div>
                 : <div className="kf-lt-akt no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
@@ -1672,7 +1672,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
 // ============================================================
 function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" }) { const bgAn = bussgeldAbzugAn(); const rfAn = gf11ReparaturFreigabeAn();   /* GF-11 */   // T07 : mitarbeiter/akteur ne servent qu'au Bußgeld (interrupteur)
   const fileRef = useRef(null);
-  const [form, setForm] = useState(null);
+  const [form, setForm] = useState(null); const anhangRef = useRef(null), anhangGesendet = useRef(false); const anhangId = () => (anhangRef.current = anhangRef.current || ("file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)));   // AUDIT gros-1 n°8 (clé) : l'Anhang d'un formulaire garde son id jusqu'à la réussite ; formulaire quitté sans envoi : le fichier posé est retiré ; un envoi tenté (la porte a peut-être écrit) le garde — un fichier en trop vaut mieux qu'une ligne qui nomme un fichier effacé
   const [busy, setBusy] = useState(false);
   const [fzFilter, setFzFilter] = useState("");
   const list = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge, fzFilter || null),
@@ -1687,11 +1687,11 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
-  const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;
+  const formSchluessel = form ? (form.id || "neu") : null; useEffect(() => { if (!auditFix1208An()) return; rufRef.current = null; const id = anhangRef.current; anhangRef.current = null; if (id && !anhangGesendet.current) dateiEntfernen(id).catch(() => {}); anhangGesendet.current = false; }, [formSchluessel]); const speichern = async () => { if (!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.kosten)))) return;   // AUDIT gros-1 n°11 (clé) : clef d'envoi et Anhang appartiennent à UN formulaire — l'ouvrir, en changer ou le fermer les rend
     try {
-      await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
+      if (anhangRef.current && form.dateiId === anhangRef.current) anhangGesendet.current = true; await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
       toast && toast(fz4Toast("✓", tt("Ereignis gespeichert")));
-      rufRef.current = null;
+      rufRef.current = null; anhangRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1727,7 +1727,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
     setBusy(true);
     try {
       const prep = await prepFile(f);
-      const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      const dateiId = auditFix1208An() ? anhangId() : "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       await saveFile(dateiId, prep);
       // BUGS-947 S135-2 : `form` etait capture AVANT les deux attentes ; tout ce
       // que l homme tapait pendant la compression et le depot etait reecrit par
@@ -1772,7 +1772,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
     if (!Number.isFinite(k) || k < 0) { toast && toast(tt("Bitte Betrag angeben."), "err"); return; } if (!await plausibelBestaetigt(kostenPlausibelFrage(k))) return;
     return panneAktion(e.id, { panneStatus: "geschaetzt", kosten: k });
   };
-  const rechnungAnhaengen = async (e) => {
+  const rechnungIds = useRef({}); const rechnungAnhaengen = async (e) => {   // AUDIT gros-1 n°8 (clé) : la Rechnung d'une Panne garde son id d'un essai refusé au suivant
     const input = document.createElement("input");
     input.type = "file"; input.accept = "image/*,application/pdf";
     input.onchange = async () => {
@@ -1780,9 +1780,9 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
       setBusy(true);
       try {
         const prep = await prepFile(f);
-        const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        const neu = () => "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); const dateiId = auditFix1208An() ? (rechnungIds.current[e.id] = rechnungIds.current[e.id] || neu()) : neu();
         await saveFile(dateiId, prep);
-        await fp.panneStatusSetzen({ id: e.id, rechnungDateiId: dateiId, rechnungDateiName: prep.name });
+        await fp.panneStatusSetzen({ id: e.id, rechnungDateiId: dateiId, rechnungDateiName: prep.name }); delete rechnungIds.current[e.id];
         toast && toast(fz4Toast("✓", tt("Rechnung angehängt") + ": " + prep.name));
       } catch (err) { toast && toast(tt(err.message), "err"); }
       setBusy(false);
@@ -1796,7 +1796,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
         <span className="sec-t">{tt("EREIGNISSE")} ({fp.ereignisse.length})</span>
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ fahrzeugId: (fp.fahrzeuge[0] || {}).id || "", typ: "panne", datum: isoDay(new Date()), beschreibung: "", kosten: "", dateiId: null, fname: null })}>{!lot3An() ? <>＋ {tt("Ereignis")}</> : <>{fzI("＋")}{tt("Ereignis")}</>}</button>}
+          onClick={() => setForm({ fahrzeugId: (fp.fahrzeuge[0] || {}).id || "", typ: "panne", datum: heuteTag(), beschreibung: "", kosten: "", dateiId: null, fname: null })}>{!lot3An() ? <>＋ {tt("Ereignis")}</> : <>{fzI("＋")}{tt("Ereignis")}</>}</button>}
       </div>
       <div className="sec-b">
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
@@ -1903,7 +1903,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
 // ============================================================
 function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(() => { fuhrparkZieleStil(); }, []);   /* M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx) */ const kfMaske = kfGeldMaske(drole); const euroKf = kfMaske ? () => BETRAG_VERDECKT : euro;   // P023-D1 / S-FLOTTE-03c : interrupteur AUS « kraftstoff:geld_einsatzleitung_maske » ; AN, un profil sans la vue des montants (règle du Postfach) lit « ••• »
   const [periode, setPeriode] = useState("monat");
-  const [anker, setAnker] = useState(isoDay(new Date()));
+  const [anker, setAnker] = useState(heuteTag);
 
   const einsaetze = useMemo(() => {
     if (!data || !data.weeks || !data.weeks.length) return [];
@@ -2007,7 +2007,7 @@ function FahrtenTab({ fp, mitarbeiter, data, drole = "" }) { useInsertionEffect(
 // ============================================================
 //  ⑦ Versicherungsverträge
 // ============================================================
-function VersicherungTab({ fp, toast }) {
+function versicherungStatusFarbe(s) { const t = String(s == null ? "" : s).trim().toLowerCase(); if (!t || t === "aktiv") return "gruen"; return /(gekündigt|gekuendigt|abgelaufen|beendet|storniert|inaktiv|ruht|ruhend|gesperrt)/.test(t) ? "rot" : "grau"; }   /* AUDIT gros-1 n°22 (clé) : la puce du statut (texte libre) suit le mot */ function VersicherungTab({ fp, toast }) {
   const [form,setForm]=useState(null);
   const vsRef=useFormularSichtbar(!!form);
   const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
@@ -2019,7 +2019,7 @@ function VersicherungTab({ fp, toast }) {
   // la MEME clef, et la porte rend la police deja ecrite. Elle retombe au
   // SUCCES, la ou le formulaire se vide — un contrat suivant (changement
   // d'assureur) est donc un envoi neuf, et reste un second contrat.
-  const vsRufRef=useRef(null);
+  const vsRufRef=useRef(null); const vsSchluessel=form?(form.id||"neu"):null; useEffect(()=>{if(auditFix1208An())vsRufRef.current=null;},[vsSchluessel]);   // AUDIT gros-1 n°11 (clé) : une clef par formulaire ouvert
   const vsRuf=()=>(vsRufRef.current=vsRufRef.current
     ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
   const speichern=async()=>{if(!await plausibelBestaetigt(kostenPlausibelFrage(zahl(form.beitrag))||kostenPlausibelFrage(zahl(form.beitragBisJanuar))))return;try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast(fz4Toast("✓", tt("Versicherung gespeichert")));}catch(e){toast&&toast(tt(e.message),"err");}};
@@ -2063,7 +2063,7 @@ function VersicherungTab({ fp, toast }) {
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
+        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className={"kf-chip "+(auditFix1208An()?versicherungStatusFarbe(v.status):"gruen")}>{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>{fzI("✎", { allein: true })}</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>{fz4I("🗑", { allein: true })}</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -2097,7 +2097,7 @@ function KfzKostenTab({ fp, toast }) {
   };
   // 04.09.2026 (règle 1) — audit A2-16 : une position de COÛT s'effaçait sur un
   // titre seul. Le montant part avec elle de toutes les additions du parc.
-  const loeschen = async (p) => {
+  const kkSchluessel = form ? (form.id || "neu") : null; useEffect(() => { if (auditFix1208An()) rufRef.current = null; }, [kkSchluessel]); const loeschen = async (p) => {   // AUDIT gros-1 n°11 (clé) : une clef par formulaire ouvert
     const fz = (fp.fahrzeuge || []).find((x) => x.id === p.fahrzeugId) || null;
     // 23.09.2026 (Gate Sweep ⑤) — le MOTIF, que la porte exige depuis le 17.09.
     const a = await frage({
@@ -2129,7 +2129,7 @@ function KfzKostenTab({ fp, toast }) {
             rien demandé, et ce montant remonte tel quel au Statistiker et à la
             Verwaltung. Le vide d'abord, comme la boîte Fahrzeug anfragen. */}
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()) })}>{!lot3An() ? <>＋ {tt("Kfz-Kosten")}</> : <>{fzI("＋")}{tt("Kfz-Kosten")}</>}</button>}
+          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: "", bezeichnung: "", betrag: "", datum: heuteTag() })}>{!lot3An() ? <>＋ {tt("Kfz-Kosten")}</> : <>{fzI("＋")}{tt("Kfz-Kosten")}</>}</button>}
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Kfz-Steuer, Versicherung, Leasing und Reparaturen — fließen in die Statistik (Statistiker) und sind für die Verwaltung sichtbar.")}</div>
@@ -2149,7 +2149,7 @@ function KfzKostenTab({ fp, toast }) {
                   {KFZ_KOSTEN_ART.map((a) => <option key={a} value={a}>{tt(kfzKostenArtLabel(a))}</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Fahrzeug")}
-                <JosanWahl className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                <JosanWahl className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value, ...(auditFix1208An() && e.target.value !== (form.fahrzeugId || "") ? { ereignisId: null } : {}) })}>{/* AUDIT gros-1 n°1 (clé) : l'Ereignis d'un autre véhicule ne suit pas le changement */}
                   <option value="">{tt("— kein Fahrzeug (Flotte) —")}</option>
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
                 </JosanWahl></label>
