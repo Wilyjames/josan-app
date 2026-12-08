@@ -16,15 +16,17 @@
 //  · La personne est prévenue (recht_geaendert à konto:<id>).
 //  DATEN : aucune ; tout vient du serveur.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : aucun input de date nu
 import { rollenMitRecht, JE_KONTO_GEBBAR, jeKontoGeben, jeKontoBeenden, jeKontoLesen } from "../../lib/rechte.js";
 import { rechteKatalog } from "../../lib/rechteKatalog.js";
+import { berlinDatum } from "../../lib/dates.js";
+import { jeKontoBisIso, jeKontoBisMin } from "./jeKontoBis.js";   // audit modC 08.12 : la fin à Berlin, jamais une fin passée proposée
 
 const GRUND_MAX = 200;
 const aktiv = (z) => !!z && (z.bis == null || Date.parse(z.bis) > Date.now());
-const datum = (iso) => { try { return new Date(iso).toLocaleDateString("de-DE"); } catch { return String(iso || ""); } };
+const datum = (iso) => (iso ? berlinDatum(iso) : "");   // audit modC 08.12 : le jour de BERLIN, pas celui du poste
 const kontoLabel = (k) => `${k.email || k.id}${k.drole ? " · " + (DROLE_LABEL[k.drole] || k.drole) : ""}${k.aktiv === false ? " (deaktiviert)" : ""}`;
 
 async function standardMelden(n) {
@@ -35,7 +37,7 @@ async function standardMelden(n) {
 }
 
 // `kontenStart` / `zeilenStart` / `wahlStart` : vorbelegt (Bank ohne DOM) ; die Lesung beim Öffnen ersetzt sie.
-export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => s, darf = true, melden = standardMelden, kontenStart = null, zeilenStart = [], wahlStart = "" }) {
+export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => s, darf = true, melden = standardMelden, kontenStart = null, zeilenStart = [], wahlStart = "", ichStart = null }) {
   const [konten, setKonten] = useState(kontenStart);       // null = lädt ; [] = keine
   const [fehler, setFehler] = useState("");
   const [zeilen, setZeilen] = useState(zeilenStart);
@@ -43,6 +45,8 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
   const [bis, setBis] = useState({});
   const [grund, setGrund] = useState({});
   const [laeuft, setLaeuft] = useState("");
+  const imFlug = useRef(false);   // audit modC 08.12 : un double appui ne part pas deux fois
+  const [ich, setIch] = useState(ichStart);   // audit modC 08.12 : le serveur refuse « sich selbst geben » (42501)
 
   const zeilenLesen = useCallback(async () => {
     if (!supabase) return;
@@ -60,6 +64,10 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
     }, () => { if (!weg) { setKonten([]); setFehler(tt("Konten nicht lesbar.")); } });
     Promise.resolve(supabase.from("rechte_je_konto").select("konto, recht, gegeben_am, bis, grund"))
       .then(({ data, error }) => { if (!weg && !error && Array.isArray(data)) setZeilen(data); }, () => {});
+    try {
+      Promise.resolve(supabase.auth && supabase.auth.getSession && supabase.auth.getSession())
+        .then((r) => { const id = r && r.data && r.data.session && r.data.session.user && r.data.session.user.id; if (!weg && id) setIch(String(id)); }, () => {});
+    } catch { /* sans auth : rien */ }
     return () => { weg = true; };
   }, [supabase, tt]);
 
@@ -67,13 +75,19 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
   const katalog = rechteKatalog();
   const label = (recht) => ((katalog.find((e) => e.recht === recht) || {}).label) || recht;
 
+  const selbst = !!person && !!ich && String(person.id) === String(ich);
+  const deaktiviert = !!person && person.aktiv === false;
+
   const umschalten = async (recht, an) => {
-    if (!person || !supabase) return;
+    if (!person || !supabase || imFlug.current) return;
+    if (an && selbst) { toast(tt("Ein Recht für sich selbst geben geht nicht."), "err"); return; }
+    const ende = an ? jeKontoBisIso(bis[recht]) : { iso: null };
+    if (ende.fehler) { toast(tt(ende.fehler), "err"); return; }
+    imFlug.current = true;
     setLaeuft(recht);
     try {
       if (an) {
-        const b = bis[recht] ? new Date(`${bis[recht]}T23:59:59`).toISOString() : null;
-        await jeKontoGeben(supabase, { konto: person.id, recht, bis: b, grund: (grund[recht] || "").trim().slice(0, GRUND_MAX) || null });
+        await jeKontoGeben(supabase, { konto: person.id, recht, bis: ende.iso, grund: (grund[recht] || "").trim().slice(0, GRUND_MAX) || null });
       } else {
         await jeKontoBeenden(supabase, { konto: person.id, recht });
       }
@@ -83,6 +97,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
       await zeilenLesen();
       jeKontoLesen().catch(() => {});   // l'onglet de la direction : relit aussi ses propres lignes
     } catch (err) { toast(tt(err && err.message) || tt("Nicht möglich"), "err"); }
+    imFlug.current = false;
     setLaeuft("");
   };
 
@@ -95,6 +110,8 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
           {(konten || []).map((k) => <option key={k.id} value={k.id}>{kontoLabel(k)}</option>)}
         </JosanWahl></label>
       {(fehler || (!supabase && !kontenStart)) && <div className="hint" role="note" data-anker="rechte.je-konto.fehler">{fehler || tt("Konten nicht lesbar (keine Verbindung).")}</div>}
+      {selbst && <div className="hint" role="note" data-anker="rechte.je-konto.selbst">{tt("Ein Recht für sich selbst geben geht nicht — das entscheidet eine andere Person mit dem Recht „Rechte ändern“.")}</div>}
+      {deaktiviert && <div className="hint" role="note" data-anker="rechte.je-konto.deaktiviert">{tt("Dieses Konto ist deaktiviert: ein Recht wirkt erst wieder, wenn das Konto aktiv ist.")}</div>}
       {person && <ul className="kf-liste ganz" style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {JE_KONTO_GEBBAR.map((recht) => {
           const vomProfil = !!person.drole && rollenMitRecht(recht).includes(person.drole);
@@ -104,12 +121,12 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
             <li key={recht} className="kf-item" data-anker={"rechte.je-konto." + recht} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <label className="chk" style={{ minWidth: 0 }}>
                 <input type="checkbox" data-anker={"je-konto." + recht} checked={an}
-                  disabled={!darf || vomProfil || laeuft === recht} onChange={(ev) => umschalten(recht, ev.target.checked)} />
+                  disabled={!darf || vomProfil || laeuft === recht || (!an && (selbst || deaktiviert))} onChange={(ev) => umschalten(recht, ev.target.checked)} />
                 <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                   <b>{tt(label(recht))}</b>{" — "}{vomProfil ? tt("vom Profil") : tt("nur für diese Person")}</span></label>
-              {!vomProfil && !aktiv(z) && <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+              {!vomProfil && !aktiv(z) && !selbst && !deaktiviert && <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 <label className="lbl" style={{ margin: 0 }}>{tt("Bis (freiwillig)")}{" "}
-                  <DatumFeld className="inp" data-anker={"je-konto.bis." + recht} value={bis[recht] || ""}
+                  <DatumFeld className="inp" data-anker={"je-konto.bis." + recht} value={bis[recht] || ""} min={jeKontoBisMin()}
                     onChange={(ev) => setBis((m) => ({ ...m, [recht]: ev.target.value }))} /></label>
                 <input className="inp" type="text" data-anker={"je-konto.grund." + recht} maxLength={GRUND_MAX} placeholder={tt("Grund (kurz)")}
                   value={grund[recht] || ""} onChange={(ev) => setGrund((m) => ({ ...m, [recht]: ev.target.value }))} style={{ flex: "1 1 160px", minWidth: 0 }} />
