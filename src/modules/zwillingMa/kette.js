@@ -368,7 +368,7 @@ function netzFaeden(d, { sicht }) {
 
 // ---------------------------------------------------------------- Glocken
 function glockenFaeden(d, { sicht }) {
-  const ung = liste(d).filter((n) => n && !n.gelesen && !n.read);
+  const ung = liste(d).filter((n) => n && !n.gelesen_am && !n.gelesen && !n.read);
   if (!ung.length) return [];
   const alt = ung.map((n) => tagVon(n.seit || n.createdAt || n.ts)).filter(Boolean).sort()[0] || null;
   return [faden({ id: "glocken", bereich: "glocken", titel: "Ungelesene Benachrichtigungen", detail: `${ung.length}`,

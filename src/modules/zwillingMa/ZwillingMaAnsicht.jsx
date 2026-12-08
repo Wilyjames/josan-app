@@ -1,0 +1,187 @@
+// ============================================================
+//  M3 · 08.12.2026 — LA VUE DU JUMEAU ÉTENDU (zwilling:ma_erweitert_1208), chargée À LA DEMANDE (un seul chunk) par
+//  ses deux portes :
+//   · MeinStand        — le Mitarbeiter lui-même (menu de l'avatar, MaKopfTor) : lecture seule, ses fils seulement ;
+//   · ZwillingMaFiche  — Leitung / Dispo / Verwaltung (liste du personnel, tiroir 🔗) : les fils ET les ruptures.
+//  Rien n'écrit : chaque « geste » est un LIEN vers l'écran qui le permet (l'adresse ; la coque juge le droit).
+//  Styles : une feuille LOCALE (préfixe zwma-), posée au montage, faite des jetons de la maison (--flaeche, --tinte,
+//  --linie, --st-*), clair et sombre par les mêmes jetons ; aucune couleur en dur.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../i18n.js";
+import { heuteIso } from "../../lib/dates.js";
+import { adresseBauen, maAdresseBauen } from "../../lib/navigation/adresse.js";
+import { kontenAusCache, kontenMerken } from "../../lib/kontenCache.js";
+import { ketteBauen } from "./kette.js";
+import { useZwillingQuellen, maAusStamm } from "./quellen.js";
+
+export const ZWMA_CSS = `
+.zwma{color:var(--tinte);min-width:0;max-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.zwma *{box-sizing:border-box}
+.zwma-kopf h2{margin:0;font-size:1.15rem;line-height:1.3}
+.zwma-kopf p{margin:4px 0 0;color:var(--tx-muted,var(--tinte));font-size:.88rem;line-height:1.4}
+.zwma-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.zwma-chip{font-size:.8rem;line-height:1.2;padding:4px 10px;border-radius:999px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);white-space:nowrap}
+.zwma-ton-rot{background:var(--st-gefahr-fl);color:var(--st-gefahr);border-color:var(--st-gefahr)}
+.zwma-ton-orange{background:var(--st-warn-fl);color:var(--st-warn);border-color:var(--st-warn)}
+.zwma-ton-blau{background:var(--st-info-fl);color:var(--st-info);border-color:var(--st-info)}
+.zwma-ton-gruen{background:var(--st-ok-fl);color:var(--st-ok);border-color:var(--st-ok)}
+.zwma-ton-grau{background:var(--st-neutral-fl);color:var(--tinte);border-color:var(--linie)}
+.zwma-karte{border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);padding:10px 12px;min-width:0}
+.zwma-karte h3{margin:0;font-size:.98rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.zwma-zahl{font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--st-neutral-fl);color:var(--tinte)}
+.zwma-leise{color:var(--tx-muted,var(--tinte));font-size:.85rem;margin:6px 0 0;line-height:1.4}
+.zwma-nicht{color:var(--st-warn);font-size:.85rem;margin:6px 0 0;font-weight:600}
+.zwma-liste{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.zwma-faden{border-top:1px solid var(--linie-weich,var(--linie));padding-top:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.zwma-faden:first-child{border-top:0;padding-top:0}
+.zwma-zeile{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.zwma-zeile b{font-size:.92rem;line-height:1.3}
+.zwma-zeile small{display:block;color:var(--tx-muted,var(--tinte));font-size:.8rem;line-height:1.3}
+.zwma-pill{flex:0 0 auto;max-width:55%;font-size:.75rem;line-height:1.25;padding:3px 8px;border-radius:8px;border:1px solid var(--linie);text-align:right}
+.zwma-wer{font-size:.8rem;line-height:1.35;color:var(--tinte)}
+.zwma-wer em{font-style:normal;font-weight:600}
+.zwma-grund{font-size:.8rem;line-height:1.35;color:var(--st-gefahr)}
+.zwma-geste{align-self:flex-start;font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;min-height:36px;border-radius:8px;border:1px solid var(--akzent);background:var(--akzent-weich,var(--flaeche));color:var(--akzent-tx,var(--tinte));cursor:pointer}
+.zwma-geste:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:2px}
+.zwma-betrag{font-size:.8rem;font-weight:600}
+.zwma details{margin-top:8px}
+.zwma summary{cursor:pointer;font-size:.82rem;color:var(--tx-muted,var(--tinte))}
+.zwma-bruch{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid;font-size:.86rem;line-height:1.4}
+.zwma-bruch b{flex:0 0 auto;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.zwma-raster{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:900px){.zwma-raster{grid-template-columns:1fr 1fr}}
+`;
+export function zwmaStilEinsetzen(doc = typeof document !== "undefined" ? document : null) {
+  if (!doc || !doc.head || !doc.createElement) return false;
+  if (doc.getElementById && doc.getElementById("zwma-stil")) return false;
+  const st = doc.createElement("style");
+  st.id = "zwma-stil";
+  st.textContent = ZWMA_CSS;
+  doc.head.appendChild(st);
+  return true;
+}
+
+/** Ouvre l'écran du geste : un onglet MA (/ma/<tab>) ou une vue du bureau ; la coque relit l'adresse (popstate) et juge. */
+export function geheZu(ziel, fenster = typeof window !== "undefined" ? window : null) {
+  if (!ziel || !fenster) return false;
+  const pfad = ziel.tab ? maAdresseBauen(ziel.tab) : ziel.view ? adresseBauen({ view: ziel.view }) : null;
+  if (!pfad) return false;
+  try { fenster.history.pushState(fenster.history.state, "", pfad); } catch { /* la coque lit quand même */ }
+  try { fenster.dispatchEvent(new fenster.PopStateEvent("popstate", { state: null })); } catch { return false; }
+  return true;
+}
+
+const datumKurz = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.` : "");
+
+function FadenZeile({ f, sicht, onGeste }) {
+  const wer = f.am === "ma" ? (sicht === "ma" ? tt("Du bist dran") : `${tt("Am Zug")}: ${tt("Mitarbeiter")}`) : f.wer ? `${tt("Am Zug")}: ${tt(f.wer)}` : null;
+  return (
+    <li className="zwma-faden" data-faden={f.id} data-am={f.am || ""}>
+      <div className="zwma-zeile">
+        <span style={{ minWidth: 0 }}><b>{tt(f.titel)}</b>{f.detail ? <small>{f.detail}</small> : null}</span>
+        <span className={`zwma-pill zwma-ton-${f.ton}`}>{tt(f.zustand)}</span>
+      </div>
+      {wer || f.seit ? <span className="zwma-wer">{wer ? <em>{wer}</em> : null}{f.seit ? `${wer ? " · " : ""}${tt("seit")} ${datumKurz(f.seit)}` : ""}</span> : null}
+      {f.betrag ? <span className="zwma-betrag">{tt("Einbehalt")}: {f.betrag}</span> : null}
+      {f.blockiert || f.grund ? <span className="zwma-grund">{f.blockiert ? `${tt("Blockiert")}: ` : ""}{tt(f.grund || "")}</span> : null}
+      {f.geste && f.geste.ziel ? <button type="button" className="zwma-geste" onClick={() => onGeste(f.geste.ziel)}>{tt(f.geste.text)} →</button> : null}
+    </li>
+  );
+}
+
+function BereichKarte({ b, sicht, onGeste }) {
+  const offen = b.faeden.filter((f) => !f.erledigt);
+  const zu = b.faeden.filter((f) => f.erledigt);
+  return (
+    <section className="zwma-karte" data-bereich={b.bereich} data-lesbar={b.lesbar ? "ja" : "nein"} aria-label={tt(b.titel)}>
+      <h3>{tt(b.titel)}{b.lesbar ? <span className="zwma-zahl">{offen.length} {tt("offen")}</span> : null}</h3>
+      {!b.lesbar ? <p className="zwma-nicht" role="status">{tt("nicht lesbar")} — {tt(b.grund || "")}</p>
+        : !b.faeden.length ? <p className="zwma-leise">{tt("Nichts offen.")}</p> : null}
+      {b.teil ? <p className="zwma-nicht">{tt(b.teil)}</p> : null}
+      {offen.length ? <ul className="zwma-liste">{offen.map((f) => <FadenZeile key={f.id} f={f} sicht={sicht} onGeste={onGeste} />)}</ul> : null}
+      {zu.length ? <details><summary>{tt("Erledigt")} ({zu.length})</summary><ul className="zwma-liste">{zu.map((f) => <FadenZeile key={f.id} f={f} sicht={sicht} onGeste={onGeste} />)}</ul></details> : null}
+    </section>
+  );
+}
+
+/** Le rendu, à partir d'une chaîne déjà assemblée (bancs : sans lecture). */
+export function ZwillingMaDarstellung({ kette, sicht = "ma", titel, satz, onGeste = geheZu }) {
+  useEffect(() => { zwmaStilEinsetzen(); }, []);
+  const z = kette.zusammenfassung;
+  return (
+    <div className="zwma" data-anker={sicht === "ma" ? "zwilling-ma.mein-stand" : "zwilling-ma.fiche"} data-sicht={sicht}>
+      <header className="zwma-kopf">
+        <h2>{titel}</h2>
+        {satz ? <p>{tt(satz)}</p> : null}
+      </header>
+      <ul className="zwma-chips" aria-label={tt("Überblick")}>
+        <li className={`zwma-chip ${z.beiDir ? "zwma-ton-orange" : ""}`}>{z.beiDir} {tt(sicht === "ma" ? "bei dir" : "beim Mitarbeiter")}</li>
+        <li className="zwma-chip">{z.beimBuero} {tt("beim Büro")}</li>
+        {z.blockiert ? <li className="zwma-chip zwma-ton-rot">{z.blockiert} {tt("blockiert")}</li> : null}
+        {z.nichtLesbar.length ? <li className="zwma-chip zwma-ton-grau">{z.nichtLesbar.length} {tt("nicht lesbar")}</li> : null}
+        {sicht === "buero" ? <li className={`zwma-chip ${z.rot ? "zwma-ton-rot" : z.orange ? "zwma-ton-orange" : "zwma-ton-gruen"}`}>{z.rot + z.orange} {tt("Kettenbrüche")}</li> : null}
+      </ul>
+      {sicht === "buero" ? (
+        <section className="zwma-karte" data-bereich="brueche" aria-label={tt("Kettenbrüche")}>
+          <h3>{tt("Kettenbrüche")}<span className="zwma-zahl">{kette.brueche.length}</span></h3>
+          {!kette.brueche.length ? <p className="zwma-leise">{tt("Kein Kettenbruch in den lesbaren Quellen.")}</p> : (
+            <ul className="zwma-liste">{kette.brueche.map((b) => (
+              <li key={b.id} className={`zwma-bruch zwma-ton-${b.stufe}`} data-bruch={b.id} data-stufe={b.stufe}><b>{b.stufe === "rot" ? tt("Rot") : tt("Orange")}</b><span>{b.satz}</span></li>
+            ))}</ul>)}
+        </section>) : null}
+      <div className="zwma-raster">
+        {kette.bereiche.map((b) => <BereichKarte key={b.bereich} b={b} sicht={sicht} onGeste={onGeste} />)}
+      </div>
+    </div>
+  );
+}
+
+/** Porte 1 : le Mitarbeiter (son app ; jamais en vue empruntée — l'hôte ne monte pas la ligne sous nurLesen). */
+export function MeinStand({ daten, meId, name, onZu = null, quellenOverride = null, jetzt = null }) {
+  const ma = useMemo(() => ({ id: meId, name }), [meId, name]);
+  const gelesen = useZwillingQuellen({ sicht: "ma", ma, daten, jetzt });
+  const quellen = quellenOverride || gelesen;
+  const kette = useMemo(() => ketteBauen({ ma, heute: heuteIso(), sicht: "ma", quellen }), [ma, quellen]);
+  return <ZwillingMaDarstellung kette={kette} sicht="ma" titel={tt("Mein Stand")}
+    satz="Alles, was gerade über dich läuft: wer dran ist, seit wann, und der nächste Schritt."
+    onGeste={(z) => { if (onZu) onZu(); geheZu(z); }} />;
+}
+
+/** La liste des comptes : celle que l'écran des Stammdaten a déjà lue (60 s), sinon la porte existante admin-accounts. */
+function useKonten(drole, aktiv = true) {
+  const schl = `${drole || ""}|live`;
+  const [konten, setKonten] = useState(() => kontenAusCache(schl));
+  useEffect(() => {
+    if (konten || !aktiv) return undefined;
+    let lebt = true;
+    (async () => {
+      try {
+        const { supabase } = await import("../../supabase.js");
+        if (!supabase || !supabase.functions) throw new Error("Kein Konten-Server");
+        const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
+        if (!lebt) return;
+        if (error || !data || !Array.isArray(data.profiles)) setKonten({ fehler: "Kontenliste für dieses Profil nicht lesbar" });
+        else setKonten(kontenMerken(schl, data.profiles));
+      } catch { if (lebt) setKonten({ fehler: "Kontenliste für dieses Profil nicht lesbar" }); }
+    })();
+    return () => { lebt = false; };
+  }, [schl, aktiv]); // eslint-disable-line react-hooks/exhaustive-deps
+  return konten;
+}
+
+/** Porte 2 : le bureau (Leitung, Dispo, Verwaltung), depuis la liste du personnel. */
+export function ZwillingMaFiche({ maId, welt, profil = "", quellenOverride = null, kontenOverride = undefined, jetzt = null }) {
+  const daten = useMemo(() => ({ weeks: welt && welt.weeks, stammdaten: welt && welt.stammdaten }), [welt]);
+  const fiche = maAusStamm(daten.stammdaten, maId);
+  const ma = useMemo(() => ({ id: maId, name: (fiche && fiche.name) || "", email: (fiche && fiche.email) || "" }), [maId, fiche]);
+  const gelesenKonten = useKonten(profil, kontenOverride === undefined);
+  const konten = kontenOverride !== undefined ? kontenOverride : gelesenKonten;
+  const gelesen = useZwillingQuellen({ sicht: "buero", ma, daten, konten, jetzt });
+  const quellen = quellenOverride || gelesen;
+  const kette = useMemo(() => ketteBauen({ ma, heute: heuteIso(), sicht: "buero", quellen }), [ma, quellen]);
+  return <ZwillingMaDarstellung kette={kette} sicht="buero" titel={`${tt("Zwilling")} · ${ma.name || tt("Mitarbeiter")}`}
+    satz="Die ganze Kette Modul → Mitarbeiter: wer handeln muss, seit wann, was blockiert — und wo die Kette bricht." />;
+}
+
+export default MeinStand;
