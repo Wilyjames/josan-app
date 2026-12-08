@@ -472,11 +472,7 @@ const behandeln = async (req: Request): Promise<Response> => {
       // Jeder Profilname hat diese Form ; der Client prüft dasselbe Token
       // (notifyForm.js DROLE_TOKEN), mit demselben Wort.
       if (!/^[A-Za-z0-9_-]{1,60}$/.test(drole)) return json({ error: "an: unbekanntes Format" }, 400);
-      // M3 konto-fix 1208 (C1) : les MÊMES comptes que glocke_empfaenger('dispo:<p>')
-      // (r35, 20261029180800) : un compte non-Mitarbeiter dont drole = <p> ou master,
-      // OU qui porte <p> ou master dans droles (un compte MA aux droles {plan} reçoit
-      // « dispo:plan », décision du 22.10). Hier : role = disposition et sans master.
-      q = q.or(`and(or(role.is.null,role.neq.mitarbeiter),drole.in.(${drole},master)),droles.cs.{${drole}},droles.cs.{master}`);
+      q = q.eq("role", "disposition").or(`drole.eq.${drole},droles.cs.{${drole}}`);
     } else {
       return json({ error: "an: unbekanntes Format" }, 400);
     }
@@ -490,7 +486,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     // glocke_empfaenger (20261208005200). Sans lui, un compte Disposition qui porte
     // une fiche ne recevait aucune cloche adressée à sa fiche. Lecture en échec : la
     // liste par id KV, comme avant.
-    const empfaenger: { id: string }[] = [...(empfaengerKv || [])];
+    const empfaenger = [...(empfaengerKv || [])];
     if (an.startsWith("ma:") && an.slice(3) && an.slice(3) !== "*") {
       const { data: akteUuid } = await admin.rpc("ma_von_source", { p_key: an.slice(3) });
       if (typeof akteUuid === "string" && UUID_RE.test(akteUuid)) {
