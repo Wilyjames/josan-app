@@ -38,7 +38,7 @@ export function abwesenheitsKonflikte(week, statusMap, istAbwesend, maId, grenze
       if (!tagIso) continue;                                    // jour illisible : on ne touche pas
       if (typeof grenze.geschlossen !== "function" || grenze.geschlossen(tagIso.slice(0, 7))) continue; // mois clos (fail-closed)
     }
-    const id = maId ? maId(e.name) : null;
+    const id = (e.maId != null && String(e.maId).trim()) || (maId ? maId(e.name) : null);   // AUDIT PLANUNG 08.12 (B2) : la maId de la case d'abord, le nom ensuite (nom de cellule ≠ fiche : le conflit se perdait)
     const grund = istAbwesend(e.name, id, tagIso);
     if (!grund) continue;
     out.push({
