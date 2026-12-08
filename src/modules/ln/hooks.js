@@ -41,7 +41,7 @@ import { sakraKanalMitglieder, istKanalRolle,
   kanalSichtFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js"; import { zuruecknehmenAn, darfZuruecknehmen } from "./kanalRepository.js";   // T49
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
+import { DROLE_LABEL, darfSchreiben } from "../../lib/roles.js"; import { rechnungZuordnenMitPlan, rechnungImPlanSetzen, tagDerBox, schonZugeordnetAuf } from "./rechnungInsPlan.js";
 
 /** Ce qui reste à faire en LN pour CE salarié — le même compte que la
  *  bilan de son écran Anträge (lnOffenFuerMa). `null` tant que rien n'est lu. */
@@ -1222,40 +1222,40 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // BUGS-947 S158-4 : effacer les coches RE avant que la porte n'accepte
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
-      try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage });
+      let bezahltWeg = null; try {   // M3 AUDIT C23 (clé ln:audit_fix_1208) : AN, la porte rend le Zahlungseingang retiré avec la Zuordnung — l'écran le dit
+        bezahltWeg = ((await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage })) || {}).bezahltEntfernt || null;
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;
       }
-      setRechnung(e, "", false);
+      try { wocheUebernehmen(e, await rechnungImPlanSetzen(e, "", false)); } catch (err) { zuordnungQ.refetch(); verlaufQ.refetch(); toast && toast(`${tt("Zuordnung aufgehoben, aber der Plan wurde nicht gespeichert:")} ${String((err && err.message) || err)}`, "err"); return; }   // M3 AUDIT C11 (08.12) : le plan s'écrit ATTENDU par la porte de l'attribution (rechnungImPlanSetzen) — `setRechnung` partait sans attente ni contrôle, et un plan refusé gardait les coches RE pendant que l'écran disait « aufgehoben »
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(tt("Rechnungs-Zuordnung aufgehoben"));
+      toast && toast(bezahltWeg ? `${tt("Rechnungs-Zuordnung aufgehoben")} · ${tt("Zahlungseingang entfernt")}: ${bezahltWeg}` : tt("Rechnungs-Zuordnung aufgehoben"));
     };
     // Rechnung sur un LEISTUNGSZEITRAUM (Wortlaut §88) : la Nr (reprise de
     // l'Ausgangstabelle) est posée sur TOUTES les Baustellen dont un jour tombe
     // dans [vonD,bisD]. Pose rechnr + RE sur chaque Baustelle (updateWeek).
     const rechnungZeitraumZuordnen = async (nr, betrag, vonD, bisD) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn"); return 0; }
-      const ziele = baustellenImZeitraum(week, vonD, bisD);
+      let ziele = baustellenImZeitraum(week, vonD, bisD); let ohneLn = new Set();   // M3 AUDIT C10 (clé ln:audit_fix_1208) : AN, la porte rend les Kästen sans LN accepté — ni Nr ni RE pour eux
       if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
       try {
-        await rechnungRepository.zeitraumZuordnen({
+        ohneLn = new Set(((await rechnungRepository.zeitraumZuordnen({
           keys: ziele.map((o) => o.key), nr, betrag,
           von: iso(dayDate(week.monday, Math.min(vonD, bisD))),
           bis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
           baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
-        });
+        })) || {}).ohneLn || []);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
-      if (uw) uw(w, (ww) => {
+      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
           if (!b) return;
@@ -1266,7 +1266,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}`);
+      toast && (ohneTitel.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}`);
       return ziele.length;
     };
     // Rechnung par A-NUMMER (Wortlaut §139 : « chaque zuordnung rechnung … doit
@@ -1278,7 +1278,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const rechnungAnrZuordnen = async (nr, betrag, anr, vonD = null, bisD = null) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn"); return 0; }
       if (!anr || !String(anr).trim()) { toast && toast(tt("Bitte eine A-Nummer wählen"), "warn"); return 0; }
-      const ziele = baustellenNachAnr(week, anr, vonD, bisD);
+      let ziele = baustellenNachAnr(week, anr, vonD, bisD); let ohneLn = new Set();   // M3 AUDIT C10 (clé ln:audit_fix_1208)
       if (!ziele.length) { toast && toast(tt("Keine Baustelle mit dieser A-Nummer"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
@@ -1286,17 +1286,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const hatZr = vonD != null && bisD != null;
       // BUGS-947 S158-4 : la porte d'abord, le plan ensuite.
       try {
-        await rechnungRepository.zeitraumZuordnen({
+        ohneLn = new Set(((await rechnungRepository.zeitraumZuordnen({
           keys: ziele.map((o) => o.key), nr, betrag, anr: String(anr).trim(),
           von: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
           bis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
           baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
-        });
+        })) || {}).ohneLn || []);
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return 0;
       }
-      if (uw) uw(w, (ww) => {
+      const ohneTitel = ziele.filter((o) => ohneLn.has(o.key)).map((o) => o.title); ziele = ziele.filter((o) => !ohneLn.has(o.key)); if (uw) uw(w, (ww) => {
         ziele.forEach((o) => {
           const b = ww.blocks[o.bi];
           if (!b) return;
@@ -1306,7 +1306,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓`);
+      toast && (ohneTitel.length ? (m) => toast(m, "warn") : (m) => toast(m))(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓${ohneTitel.length ? ` · ${tt("ohne akzeptierten LN, nicht zugeordnet")}: ${ohneTitel.join(", ")}` : ""}`);
       return ziele.length;
     };
 
