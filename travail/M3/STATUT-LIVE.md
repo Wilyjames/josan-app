@@ -102,3 +102,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - train-1208e (rognage Tankbeleg, aa6e8f8918) en cours ; edge lexoffice-tankbeleg : attend l'accord de la propriétaire.
 
 ## 08.12 11:00Z — train-1208e EN PROD (aa6e8f8918) : rognage Tankbeleg avant Lexoffice ; edge lexoffice-tankbeleg (--no-verify-jwt) staging+prod 10:54Z, accord de la propriétaire ; clé kraftstoff:beleg_zuschneiden_1208 AN ; cmp IDENTIQUE ; smoke 0.
+
+## 08.12 12:14Z — EN PROD : projlv 78d753d8b2 (clé projekte:lv_db_1208 AN) puis train-1208f 494e532fb8 (rognage libre 8 poignées + 4 Ecken, une seule passe, statut Lexoffice frais ; clé kraftstoff:lexoffice_status_frisch_1208 AN). cmp IDENTIQUE, smoke 0. Disque plein 11:57Z → nettoyage worktrees fusionnés. Import des 4 LV en prod : SQL prêt (scratchpad/lv-db-prod), refusé par le garde-fou → accord de la propriétaire attendu.
