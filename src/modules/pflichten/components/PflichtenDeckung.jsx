@@ -152,6 +152,15 @@ export default function PflichtenDeckung({
       .find((e) => score.je[e] > 0) || false;
   }, [score]);
   const offen = useMemo(() => offeneEntscheidungen(ergebnis), [ergebnis]);
+  // audit modA 08.12 (clé `pflichten:audit_fix_modA_1208`, AUS par défaut) — UNE LIGNE ROUGE CONNUE NE SE CACHE PAS
+  // DERRIÈRE UNE INCONNUE. AUS : une seule obligation « nicht bewertet » peignait la pastille du haut en bleu
+  // « nicht bewertet », même quand une autre ligne, juste en dessous, était « Nachweis fehlt » (le §5 : « une exigence
+  // ne disparaît pas derrière un résumé »). AN : le résultat connu le plus grave passe avant l'inconnue ; le compte
+  // « nicht bewertet » reste dit sur la ligne de périmètre, juste en dessous.
+  const bekanntVorUnbekannt = (() => { try { return schalterAn("pflichten:audit_fix_modA_1208"); } catch { return false; } })();
+  const kopfStufe = score.blockierend.anzahl ? "sperrend"
+    : bekanntVorUnbekannt && teilweise ? "teilweise"
+      : score.unbekannt ? "unbekannt" : teilweise ? "teilweise" : "gedeckt";
 
   // Les limites, dédoublonnées par (motif, source) : une même source muette
   // nommée par trois familles reste UNE limite.
@@ -181,12 +190,12 @@ export default function PflichtenDeckung({
           <b className="kf-item-t">🛡 {tt("Pflichten und Deckung")}{zr ? " · " + zr : ""}</b>
           {score.gemessen && !score.umfang.pflichten && schalterAn("pflichten:umfang0_ohne_plakette") ? null /* D2, INTERRUPTEUR AUS par défaut (docs/schalter/pflichten-umfang0-ohne-plakette.md) : aucune obligation, aucune pastille */ : score.gemessen
             ? (
-              <span className={"kf-chip " + (score.blockierend.anzahl ? "rot"
-                : score.unbekannt ? "blau" : teilweise ? FARBE[teilweise] : "gruen")}>
-                {score.blockierend.anzahl
+              <span className={"kf-chip " + (kopfStufe === "sperrend" ? "rot"
+                : kopfStufe === "unbekannt" ? "blau" : kopfStufe === "teilweise" ? FARBE[teilweise] : "gruen")}>
+                {kopfStufe === "sperrend"
                   ? tt("sperrende Pflicht offen")
-                  : score.unbekannt ? tt("nicht bewertet")
-                    : teilweise ? tt(PASTILLE[teilweise]) : tt("gedeckt")}
+                  : kopfStufe === "unbekannt" ? tt("nicht bewertet")
+                    : kopfStufe === "teilweise" ? tt(PASTILLE[teilweise]) : tt("gedeckt")}
               </span>)
             : <span className="kf-chip blau">{tt("nicht gemessen")}</span>}
         </div>
