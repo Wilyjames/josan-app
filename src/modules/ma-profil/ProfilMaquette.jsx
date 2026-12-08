@@ -61,7 +61,8 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
-import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C1, C2, G16) : clé fuhrpark:audit_fix_1208
+import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C1, C2, G15, G16) : clé fuhrpark:audit_fix_1208
+import MeineAbzuege from "../fuhrpark/components/MeineAbzuege.jsx";
 import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
@@ -820,6 +821,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(auditFix1208An() && x.entscheidung ? x.entscheidung : x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
             </div>
           : null}
+        {!fp.laedt && !fp.fehler && auditFix1208An() && <MeineAbzuege maId={me.id} />}{/* AUDIT 08.12 (G15, clé) : SA retenue Fuhrpark, statut et montant, lecture seule */}
       </div>
     </section>);
   const sUnterk = (

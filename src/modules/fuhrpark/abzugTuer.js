@@ -21,6 +21,8 @@ import { abschlussRepository } from "../abschluss/repository.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js";
 import { bussgeldAbzugAn, abzugArtFuerEreignis, abzugVorschlagFehler, abzugVorschlagSatz, ABZUG_ARTEN, lohnEntscheidungFuer } from "./bussgeld.js";
 import { lohnEntscheidungenLesen } from "./lohnEntscheidung.js";   // AUDIT 08.12 (B1) : la décision du Lohn, en lecture seule
+import { auditFix1208An } from "./auditFix1208.js";   // AUDIT 08.12 (G15) : la cloche du MA mène à sa carte « Mein Fahrzeug » (clé)
+const maAbzugZiel = () => (auditFix1208An() ? { tab: "profil" } : { tab: "antr" });
 
 const FUHRPARK_KEY = "state:fuhrpark";   // = repository.js#FUHRPARK_KEY
 const LEER = { fahrzeuge: [], ereignisse: [] };
@@ -94,7 +96,7 @@ const _roh = {
     await fpMelden({ an: "ma:" + satz.maId, typ: "fuhrpark_lohnabzug", prioritaet: "wichtig", id: "fp-lohnabzug-ma:" + satz.id,
       titel: `${ABZUG_ARTEN[art]}: Abzug vom Lohn vorgeschlagen`,
       text: `${euro(satz.betrag)} — ${satz.grund}. Der Beleg liegt bei. Die Lohnbuchhaltung prüft; du wirst informiert.`,
-      dateiId: satz.dateiId, dateien: satz.dateiId ? [satz.dateiId] : undefined, ziel: { tab: "antr" } });
+      dateiId: satz.dateiId, dateien: satz.dateiId ? [satz.dateiId] : undefined, ziel: maAbzugZiel() });
     await spure({ aktion: "fuhrpark_lohnabzug_vorgeschlagen", ref: e.id, vorher: null, nachher: "vorgeschlagen",
       dateien: satz.dateiId ? [satz.dateiId] : undefined,
       details: { art, mitarbeiter: satz.maName || satz.maId, betrag: euro(satz.betrag), monat: satz.monat, grund: satz.grund, wer: bearbeiter || null } });
@@ -121,7 +123,7 @@ const _roh = {
       zurueckgezogenAm: new Date().toISOString(), zurueckGrund: clean(grund) } };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((x) => (x.id === e.id ? neu : x)) }); if (glockeZurueckAn()) imHintergrund(() => nachUnterwegs("fp-lohnabzug:" + e.abzug.id).then(() => notificationsRepository.zurueckziehen("fp-lohnabzug:" + e.abzug.id)), "[fuhrpark] notification zurückziehen");   // NUIT 21.11 (n°91) : la cloche « Lohnabzug prüfen » du Lohn part avec la proposition retirée
     await fpMelden({ an: "ma:" + e.abzug.maId, typ: "fuhrpark_lohnabzug", prioritaet: "normal", id: "fp-lohnabzug-ma:" + e.abzug.id,
-      titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: { tab: "antr" } });
+      titel: "Lohnabzug zurückgezogen", text: `${euro(e.abzug.betrag)} — ${e.abzug.grund}: es wird nichts abgezogen (${clean(grund)}).`, ziel: maAbzugZiel() });
     await spure({ aktion: "fuhrpark_lohnabzug_zurueckgezogen", ref: e.id, grund: clean(grund), vorher: "vorgeschlagen", nachher: "zurueckgezogen",
       details: { mitarbeiter: e.abzug.maName || e.abzug.maId, betrag: euro(e.abzug.betrag), wer: bearbeiter || null } });
     return neu;
