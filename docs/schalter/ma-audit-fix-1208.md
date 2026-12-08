@@ -6,8 +6,8 @@ Echte Fehler (B1, B2, G1, G2, G3, G4, G5, G7, G9, G10) sind **ohne** Schalter be
 
 | Wert | Verhalten |
 |---|---|
-| fehlt / alles außer `"an"` (**Standard: AUS**) | wie bisher |
-| `"an"` | siehe Liste unten |
+| fehlt / alles außer `"an"` | wie bisher (Rückweg) |
+| `"an"` (**Lieferzustand**, Regel der Inhaberin vom 08.12: nichts wird ausgeschaltet geliefert) | siehe Liste unten |
 
 Unter `"an"`:
 
@@ -25,6 +25,19 @@ Unter `"an"`:
 - **CONFORT 10** — Zurück-Taste des Telefons schließt das Antragsformular (MaC2Antrag).
 
 Kein Recht, kein Server, keine Lohnberechnung berührt.
+
+## Prüfungen unter AN (08.12)
+
+- **Bänke AN**, UTC und Europe/Berlin: dieselbe Auswahl wie AUS, mit der Karte `{"ma:audit_fix_1208":"an"}` zu Beginn jeder Datei.
+- **CSS AN**: betroffene Bildschirme bei 440 und 1280 px, hell und dunkel; kein waagrechtes Scrollen.
+- **Lohn**: kein Punkt unter dem Schalter liest oder schreibt Lohn, Ist-Zeiten, Abwesenheits-Konten oder `zeitbefund`/`abrechnung`. Unter AN ändert sich kein Lohnbetrag.
+- **Leerzählung (was das Umlegen an Daten ändert)**: das Umlegen selbst schreibt **nichts**: keine Migration, kein Nachtrag, keine Glocke, keine Aufgabe. Es wirkt nur auf neue Gesten (neuer Antrag, neues Hochladen, neuer Rückzug). Zu erwartende Mengen, nur lesend und nur Zählungen:
+
+```sql
+-- offene Anträge, deren nächste Geste die neuen Wege nimmt (nur Anzahl)
+select count(*) from jsonb_array_elements(coalesce((select value from public.app_state where key = 'state:antraege'), '[]'::jsonb)) a
+ where a->>'status' = 'eingereicht';
+```
 
 ## Umlegen (Staging zuerst)
 

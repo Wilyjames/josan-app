@@ -5,7 +5,7 @@
 //   · les vrais défauts (B1, B2, G1-G5, G7, G9, G10) passent SANS clé ;
 //   · ce qui change un comportement visible sans être une pure réparation
 //     (G6, G13, CONFORT 1-10) passe sous read_from["ma:audit_fix_1208"] = "an",
-//     STANDARD AUS : absent ou toute autre valeur → l'écran d'hier.
+//     absent ou toute autre valeur → l'écran d'hier (le retour arrière) ; LIVRÉE ALLUMÉE (règle de la propriétaire, 08.12).
 //  Fiche : docs/schalter/ma-audit-fix-1208.md
 //  Rien ici n'écrit ; ce sont des règles pures et des mots.
 // ============================================================
