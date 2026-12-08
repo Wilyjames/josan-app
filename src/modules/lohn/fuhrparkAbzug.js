@@ -27,7 +27,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { lohnabzugZielMonat } from "../kraftstoff/repository.js";
-import { darfLohn } from "./rechte.js"; import { monatZuGelesen } from "./auditFix1208.js";   // M3 08.12 n°27
+import { darfLohn } from "./rechte.js"; import { auditFix1208An, monatZuGelesen } from "./auditFix1208.js";   // M3 08.12 n°27
 import { bussgeldAbzugAn, offeneFuhrparkAbzuege, bestaetigteFuhrparkAbzuege, ABZUG_ARTEN } from "../fuhrpark/bussgeld.js"; import { mitGlocke, glockeDetails } from "./abzugGlocke.js";   // n°238 : la cloche dite (clé AUS)
 
 export const LOHNABZUG_FUHRPARK_KEY = "state:lohnabzug_fuhrpark";
@@ -46,7 +46,7 @@ function rechtFehler(rolle, schreibRechte) {
 async function monatOffen(monat, maId) {
   const ziel = await lohnabzugZielMonat(monat, maId);   // décision du propriétaire 10.11 : une paie « freigegeben » ne change jamais → mois suivant
   let zu;
-  zu = await monatZuGelesen(ziel, abschlussRepository, "Fuhrpark-Abzug");   // M3 08.12 (n°27) : AUS = istGeschlossen, le doute = ouvert ; AN (+ lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », pas d'issue « Folgemonat »
+  try { zu = auditFix1208An() ? await monatZuGelesen(ziel, abschlussRepository, "Fuhrpark-Abzug") : !!(await abschlussRepository.istGeschlossen(ziel)); } catch (e) { if (e && e.sperreUnbekannt) throw e; zu = false; }   // M3 08.12 (n°27, lohn:audit_fix_1208 + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », pas d'issue « Folgemonat » ; AUS : la ligne d'avant
   if (zu) throw new Error(`Monat ${ziel} ist abgeschlossen — Abzug in einem offenen Monat buchen`);
   return ziel;
 }
