@@ -11,6 +11,8 @@
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { heuteIso } from "../../../lib/dates.js";
+import { clean } from "../../../lib/format.js";
+import { tagDe, mengeDe } from "../trackerDaten.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { fotosVorbereiten, fotosAblegen, FZ_FOTO_OHNE_NETZ_TEXT } from "../../fuhrpark/fotoAnhang.js";
 import { einsatzAusKasten, einsatzProjektLos } from "../einsatzProjekt.js";
@@ -32,7 +34,7 @@ export default function MehrleistungMelden({ block, d, drole, tt = (x) => x, toa
 function MehrleistungKnopf({ block, d, drole, tt, toast }) {
   const [offen, setOffen] = useState(false);
   return (
-    <span className="ml-tuer" data-anker="kasten.mehrleistung">
+    <span className="ml-tuer" data-anker="kasten.mehrleistung" style={offen ? { flex: "1 1 100%", minWidth: 0 } : undefined}>{/* ouvert : toute la rangée des numéros du Kasten (.k2-rech est une rangée flex), pas une colonne au milieu */}
       <button type="button" className="wchip" data-anker="kasten.mehrleistung-melden" aria-expanded={offen}
         title={tt("Mehrleistung melden (Menge, Fotos) — der Projektmanager macht daraus einen Nachtrag")}
         onClick={() => setOffen((o) => !o)}>＋ {tt("Mehrleistung")}</button>
@@ -77,31 +79,36 @@ function MehrleistungPanel({ block, d, drole, tt, toast, zu }) {
   };
   const hier = mehrleistungenDesEinsatzes(ml.data, einsatz, projektId);
   const nachtraege = Array.isArray(nt.data) ? nt.data : [];
+  const titelProjekt = r.projekt ? clean(r.projekt.titel || r.projekt.pnr) : "";
+  const feld = (label, kind, breit = false) => (
+    <div className={"kauf-feld" + (breit ? " breit" : "")}><div className="kauf-lbl"><span>{label}</span></div><div className="kauf-wert">{kind}</div></div>);
+  // La forme : la grille du Kasten (KastenAuftrag : .kauf-grid / .kauf-feld, deux colonnes au bureau, une sous 600 px), les gestes
+  // en rangée (.kf-lt-akt) comme la carte du Nachtrag. Aucune classe ni couleur neuve.
   return (
-    <div className="kf-lt-akt ml-panel" data-anker="kasten.mehrleistung-panel" role="group" aria-label={tt("Mehrleistung melden")}>
-      <b>{tt("Mehrleistung melden")} · {einsatz.baustelle}{r.projekt ? ` · ${r.projekt.titel || r.projekt.pnr || ""}` : ""}</b>
-      <label className="lbl">{tt("Datum")}
-        <input className="inp" type="date" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} /></label>
-      <label className="lbl">{tt("Menge")}
-        <input className="inp w-kurz" inputMode="decimal" value={form.menge} data-anker="kasten.mehrleistung-menge"
-          onChange={(e) => setForm({ ...form, menge: e.target.value })} /></label>
-      <label className="lbl">{tt("Einheit")}
-        <input className="inp w-kurz" value={form.einheit} data-anker="kasten.mehrleistung-einheit"
-          onChange={(e) => setForm({ ...form, einheit: e.target.value })} /></label>
-      <label className="lbl">{tt("Beschreibung")}
-        <input className="inp" value={form.beschreibung} data-anker="kasten.mehrleistung-beschreibung"
-          onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>
-      <label className="btn-ghost sm">📷 {tt("Fotos")} ({fotos.length}/{MEHRLEISTUNG_FOTOS_MAX})
-        <input type="file" accept="image/*" capture="environment" multiple hidden onChange={fotoWahl} /></label>
-      <button type="button" className="btn-ghost sm" onClick={zu}>{tt("Abbrechen")}</button>
-      <button type="button" className="btn-dark sm" disabled={laeuft} data-anker="kasten.mehrleistung-senden" onClick={senden}>
-        {laeuft ? "⏳" : tt("Mehrleistung melden")}</button>
-      {hinweis && <span className="fns" role="status" data-anker="kasten.mehrleistung-hinweis" data-art={hinweis.art}>{hinweis.t}</span>}
-      {hier.length > 0 && <ul className="ml-liste" data-anker="kasten.mehrleistung-liste">
+    <div className="kauf-b ml-panel" data-anker="kasten.mehrleistung-panel" role="group" aria-label={tt("Mehrleistung melden")}>
+      <div className="kauf-lbl"><span>{tt("Mehrleistung melden")} · {einsatz.baustelle}{titelProjekt && titelProjekt !== clean(einsatz.baustelle) ? ` · ${titelProjekt}` : ""}</span></div>
+      <div className="kauf-grid pj-abstand">
+        {feld(tt("Datum"), <input className="inp" type="date" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} />)}
+        {feld(tt("Menge"), <input className="inp" inputMode="decimal" value={form.menge} data-anker="kasten.mehrleistung-menge"
+          onChange={(e) => setForm({ ...form, menge: e.target.value })} />)}
+        {feld(tt("Einheit"), <input className="inp" value={form.einheit} data-anker="kasten.mehrleistung-einheit"
+          onChange={(e) => setForm({ ...form, einheit: e.target.value })} />)}
+        {feld(tt("Fotos"), <label className="btn-ghost sm">📷 {tt("Fotos")} ({fotos.length}/{MEHRLEISTUNG_FOTOS_MAX})
+          <input type="file" accept="image/*" capture="environment" multiple hidden onChange={fotoWahl} /></label>)}
+        {feld(tt("Beschreibung"), <input className="inp" value={form.beschreibung} data-anker="kasten.mehrleistung-beschreibung"
+          onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} />, true)}
+      </div>
+      <div className="kf-lt-akt pj-abstand">
+        <button type="button" className="btn-ghost sm" onClick={zu}>{tt("Abbrechen")}</button>
+        <button type="button" className="btn-dark sm" disabled={laeuft} data-anker="kasten.mehrleistung-senden" onClick={senden}>
+          {laeuft ? "⏳" : tt("Mehrleistung melden")}</button>
+        {hinweis && <span className="fns" role="status" data-anker="kasten.mehrleistung-hinweis" data-art={hinweis.art}>{hinweis.t}</span>}
+      </div>
+      {hier.length > 0 && <ul className="kf-liste pj-abstand" data-anker="kasten.mehrleistung-liste">
         {hier.map((m) => {
           const n = m.nachtragId ? nachtraege.find((x) => x && x.id === m.nachtragId) : null;
           return <li key={m.id} data-id={m.id} data-status={m.status}>
-            <span className="fns">{m.tag || ""} · {m.menge} {m.einheit} · {m.beschreibung} — {tt(ML_STATUS_WORT[m.status] || m.status)}{m.nachtragNr ? ` (${m.nachtragNr})` : ""}</span>
+            <span className="fns">{tagDe(m.tag)} · {mengeDe(m.menge)} {m.einheit} · {m.beschreibung} — {tt(ML_STATUS_WORT[m.status] || m.status)}{m.nachtragNr ? ` (${m.nachtragNr})` : ""}</span>
             {n && <NachtragTerrainKarte n={n} drole={drole} toast={toast} tt={tt} mitNachweis />}
           </li>;
         })}
