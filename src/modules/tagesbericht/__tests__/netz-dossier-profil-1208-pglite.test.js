@@ -320,6 +320,8 @@ describe("⑦ inverse", () => {
     await W.exec(INV);
     const k = (await H.eins(KOERPER)).r; const kb = (await HB.eins(KOERPER)).r;
     for (const f of FUNKTIONEN) expect(k[f], f).toBe(kb[f]);
-    expect(Number((await H.eins("select count(*)::int r from pg_proc where proname like 'netz_dossier_%'")).r)).toBe(0);
+    const NAMEN = "select coalesce(string_agg(proname, ',' order by proname), '') r from pg_proc where proname like 'netz_dossier_%'";   // MOTIF train-1208d : 20261208022000 (lot DF) pose aussi netz_dossier_berlin_tag / _frist_ab / _vorgaenger_lage — on compare au monde sans le lot (hier : count = 0)
+    expect((await H.eins(NAMEN)).r).toBe((await HB.eins(NAMEN)).r);
+    expect((await H.eins(NAMEN)).r.split(",").filter((n) => ["netz_dossier_folge", "netz_dossier_folge_mit", "netz_dossier_naechste_darf", "netz_dossier_profil_an", "netz_dossier_profil_lesen", "netz_dossier_stand", "netz_dossier_todos"].includes(n))).toEqual([]);
   });
 });
