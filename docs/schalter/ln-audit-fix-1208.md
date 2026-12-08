@@ -21,10 +21,11 @@ L'app d'avant, à l'identique, pour tous les constats ci-dessous.
 | C22 | Kontrolle, photo d'un Mangel | une photo illisible le dit |
 | C23 | Zahlungseingang | pas de date future ; « Zuordnung aufheben » dit (écran + Verlauf) le Zahlungseingang retiré |
 | C24 | cloche « Unterschrift fehlt » | la cible porte `dokumentId` (l'ouverture directe demande App.jsx, hors lot) |
+| C25 | plusieurs projets Büro répondent | la règle déterministe (PNR, puis A-Nummer, puis nom de Baustelle) choisit sans geste, et le planFolger reprend le choix du LN-Manager posé sur un LN de la grappe ; AUS = le refus « Mehrere Büro-Projekte: bitte zuordnen » d'hier (08.12, coordinatrice : changement de comportement, pas un bug) |
 
 ## Sans la clé (vrais bugs)
 C1 (numéro du LN Büro, bouton « Nummer ziehen », message de l'Edge), C7 (R9 lit les LN acceptés au Postfach ; migration
-20261208120000), C9, C11, C12, C15, C16, C25 (règle déterministe du projet Büro, choix du LN-Manager transmis au planFolger).
+20261208120000), C9, C11, C12, C15, C16.
 
 ## Preuve
 `src/__tests__/m3-ln-audit-1208/`.

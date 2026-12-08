@@ -56,7 +56,7 @@ function speicher() {
 }
 afterEach(() => { vi.unstubAllGlobals(); });
 
-async function welt({ zuteilen = null } = {}) {
+async function welt({ zuteilen = null, auditFix = true } = {}) {
   speicher();
   vi.resetModules();
   const PF_ = await import("../../lib/dokument/planFolger.js");
@@ -64,6 +64,7 @@ async function welt({ zuteilen = null } = {}) {
   const PB = await import("../../modules/ln/projektBuero.js");
   const BR = await import("../../modules/ln/lnNummerBruecke.js");
   PB.lnProjektBueroSetzen(true);
+  const AF = await import("../../modules/ln/auditFix1208.js"); AF.lnAuditFixSetzen(auditFix);   // C25 vit sous ln:audit_fix_1208 : ces bancs sont AN
   const zaehler = new Map();
   BR.lnNummerZuteilerSetzen(zuteilen || (async (projektKey) => { const n = (zaehler.get(projektKey) || 0) + 1; zaehler.set(projektKey, n); return { ok: true, n }; }));
   BR.lnNummerZuordnerSetzen(async () => ({ ok: true }));
@@ -89,6 +90,14 @@ describe("C25 : 4 projets Büro, chaque Kasten planifié fait naître SON LN num
     w.PB.lnProjektBueroSetzen(null); w.BR.lnNummerZuteilerSetzen(null); w.BR.lnNummerZuordnerSetzen(null);
   }, 120000);
 
+  it("AUS (ln:audit_fix_1208) : plusieurs projets Büro = le refus d'hier, aucune règle C25", async () => {
+    const PB = await import("../../modules/ln/projektBuero.js");
+    const a = { id: "a", pnr: "G1", anrs: ["X"], ln_modus: PB.LN_MODUS_INFRAGO_BUERO }, b = { id: "b", anrs: ["X"], ln_modus: PB.LN_MODUS_INFRAGO_BUERO };
+    const kopf = { pnr: "G1", anr: "X", baustelle: "Bau" };
+    const aus = PB.lnwBueroWahl({ kopf }, [a, b], { an: true, auditFix: false });
+    expect(aus.variante).toBeNull(); expect(aus.mehrere.map((p) => p.id)).toEqual(["a", "b"]);
+    expect(PB.lnwBueroWahl({ kopf }, [a, b], { an: true, auditFix: true }).projekt.id).toBe("a");
+  });
   it("règle pure : PNR avant A-Nummer avant nom ; ambiguïté au même étage = null (on ne devine pas)", async () => {
     const PB = await import("../../modules/ln/projektBuero.js");
     const a = { id: "a", pnr: "G1", anrs: ["X"] }, b = { id: "b", anrs: ["X"], baustellen: ["Bau"] };

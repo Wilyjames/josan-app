@@ -19,6 +19,7 @@ import process from "node:process";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { lnProjektBueroSetzen } from "../projektBuero.js";   // M3 AUDIT C1 (08.12) : le monde « LN Büro sans numéro » (ancre ln-postfach.nummer-ziehen)
 
 vi.mock("../../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -133,6 +134,9 @@ const ANDERE_LESUNG = new Set([
   "ln-postfach.deckung", "ln-postfach.deckung-quote", "ln-postfach.erwartung",
   "ln-postfach.ueberschneidung", "ln-postfach.kw-schliessen",
   "ln-postfach.quellen",
+  // M3 AUDIT C1 (08.12.2026) — « Nummer ziehen » : seulement sous ln:projekt_buero_1203 AN, sur un LN Büro (lnProjekt)
+  // né sans numéro ; rendu plus bas, dans le monde qui le porte.
+  "ln-postfach.nummer-ziehen",
   // 01.10.2026 · L3b — la référence de la décision 30 (lecture par période),
   // la tâche d'une prestation confirmée sans LN et la passerelle classique
   // (« Zu tun » sur un autre monde), les gestes du radar (« Deckung »).
@@ -206,6 +210,8 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
       // AUD-D08-403/405 (04.11.2026) : un dépôt papier qui dit sa Herkunft, accepté (« Annahme zurücknehmen »).
       rendre({ sichtAnfang: "zeitraum" }, [{ ...DOK, eingang: { am: "2026-09-30T06:00:00.000Z", quelle: "Post Muster" },
         entscheidungen: [{ art: "angenommen", am: "2026-09-30T10:00:00.000Z", von: "Muster Manager", version: 1, grund: "", beweise: ["rueckgabe:dokr-r1"] }] }]),
+      // M3 AUDIT C1 (08.12.2026) : un LN Büro (lnProjekt) né sans numéro, sous ln:projekt_buero_1203 AN → « Nummer ziehen ».
+      (() => { lnProjektBueroSetzen(true); try { return rendre({ sichtAnfang: "zeitraum" }, [{ ...DOK, lnProjekt: "p-muster" }]); } finally { lnProjektBueroSetzen(null); } })(),
     ];
     const nichtGemessen = [...ANDERE_LESUNG].filter(
       (a) => !welten.some((h) => h.includes(`data-anker="${a}"`)));

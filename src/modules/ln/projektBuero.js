@@ -108,7 +108,7 @@ const zielAus = (e) => ({ pnr: txt(e.pnr), anr: txt(e.anr), baustelle: txt(e.bau
  *   · un seul projet Büro répond → variante "infrago_buero", projekt ;
  *   · plusieurs → JAMAIS de choix ici : `mehrere` les nomme (sauf `projektId` = le choix du LN-Manager parmi eux) ;
  *   · aucun, AUS, liste absente → { variante: null, projekt: null, mehrere: [] }. */
-export function lnwBueroWahl({ kopf = null, einsaetze = null } = {}, projekte, { an = lnProjektBueroAn(), projektId = null } = {}) {
+export function lnwBueroWahl({ kopf = null, einsaetze = null } = {}, projekte, { an = lnProjektBueroAn(), projektId = null, auditFix = lnAuditFixAn() } = {}) {
   const leer = { variante: null, projekt: null, mehrere: [] };
   if (!an || !Array.isArray(projekte) || !projekte.length) return leer;
   const ziele = [kopf, ...(Array.isArray(einsaetze) ? einsaetze : [])].filter(istObjekt).map(zielAus);
@@ -118,7 +118,7 @@ export function lnwBueroWahl({ kopf = null, einsaetze = null } = {}, projekte, {
   if (kand.length === 1) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: kand[0], mehrere: [] };
   const gewaehlt = txt(projektId) ? kand.find((p) => txt(p.id) === txt(projektId)) : null;
   if (gewaehlt) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: gewaehlt, mehrere: [] };
-  const eindeutig = bueroProjektEindeutig(kand, ziele);   // M3 AUDIT C25 (08.12, ordre de la propriétaire : la naissance est AUTOMATIQUE)
+  const eindeutig = auditFix ? bueroProjektEindeutig(kand, ziele) : null;   // M3 AUDIT C25 (08.12, ordre de la propriétaire : la naissance est AUTOMATIQUE) — sous ln:audit_fix_1208 : AUS, plusieurs projets = le refus d'hier
   if (eindeutig) return { variante: LNW_VARIANTE_INFRAGO_BUERO, projekt: eindeutig, mehrere: [] };
   return { variante: null, projekt: null, mehrere: kand };
 }

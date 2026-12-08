@@ -2,7 +2,7 @@
 //  M3 · AUDIT LN (08.12.2026) — LA CLÉ DES CORRECTIFS VISIBLES : `ln:audit_fix_1208`.
 //  AUS par défaut : absente, autre valeur ou carte illisible = l'app d'avant, à l'identique. Seul "an" allume.
 //  Fiche : docs/schalter/ln-audit-fix-1208.md (la liste des constats qu'elle porte).
-//  Les vrais bugs (C1, C7, C9, C11, C12, C16, C25) passent SANS elle.
+//  Les vrais bugs (C1, C7, C9, C11, C12, C16) passent SANS elle ; C25 (plusieurs projets Büro) vit sous elle.
 //
 //  CE FICHIER EST PUR, sauf la lecture de la carte : ni React, ni réseau, ni donnée de paie.
 // ============================================================

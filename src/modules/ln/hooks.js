@@ -1223,7 +1223,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
       let bezahltWeg = null; try {   // M3 AUDIT C23 (clé ln:audit_fix_1208) : AN, la porte rend le Zahlungseingang retiré avec la Zuordnung — l'écran le dit
-        bezahltWeg = ((await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage })) || {}).bezahltEntfernt || null;
+        const aufg = await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage }); bezahltWeg = (aufg && aufg.bezahltEntfernt) || null;
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;
