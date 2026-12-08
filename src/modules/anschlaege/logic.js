@@ -11,7 +11,7 @@
 //  Testable sans React ni base.
 // ============================================================
 import { clean, slug, emLow } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js"; import { gesehenGueltig } from "./versionSigniert.js";   // n°94 : la signature-objet se juge par la version vue
+import { berlinTag } from "../../lib/dates.js"; import { gesehenGueltig } from "./versionSigniert.js";   // n°94 : la signature-objet se juge par la version vue
 // S62 (05.09) — le libellé allemand d'un profil de bureau, et le prénom dont
 // l'écran fabrique sa clé de signature. Deux constantes pures : `roles.js` ne
 // tire que `format.js`, il n'entre donc aucune base ni aucun React ici.
@@ -136,7 +136,7 @@ export function anschlagZiel(payload = {}, ergebnis = null) {
 // ------------------------------------------------------------
 /** Le JOUR (YYYY-MM-DD) d'un `gueltigBis`, ou `null` s'il est illisible. */
 export function gueltigBisTag(bis) {
-  if (bis instanceof Date) return isNaN(bis.getTime()) ? null : isoDay(bis);
+  if (bis instanceof Date) return isNaN(bis.getTime()) ? null : berlinTag(bis);   // audit modA 08.12 : le jour de Berlin, pas celui de l'appareil
   const s = clean(bis);
   if (!s) return null;
   const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);           // 2026-12-31[T…]
@@ -160,9 +160,11 @@ export function istGueltig(anschlag, now = new Date()) {
   if (!bis) return true;
   const tag = gueltigBisTag(bis);
   if (!tag) return true; // illisible → on ne retire RIEN de la vue en silence
-  const heute = new Date(now); heute.setHours(0, 0, 0, 0);
-  const d = new Date(tag + "T23:59:59");
-  return !isNaN(d.getTime()) && d.getTime() >= heute.getTime();
+  // audit modA 08.12 — LE JOUR DE BERLIN. « minuit local » et « 23:59:59 local » suivaient le fuseau de
+  // l'APPAREIL : un téléphone resté à l'heure d'ailleurs (ou un banc en UTC) gardait l'avis en vigueur une
+  // heure de trop, ou le retirait trop tôt. Deux jours ISO se comparent comme deux chaînes.
+  const heute = berlinTag(now);
+  return !heute || tag >= heute;
 }
 
 // ------------------------------------------------------------
@@ -652,7 +654,7 @@ export function kurzTitel(text) {
  *  la VEILLE. Illisible → les dix premiers signes, comme avant. */
 export function tagLokal(iso) {
   const s = String(iso || "");   // un jour nu reste ce jour ; rien ne devient « 1970 »
-  return (s.length > 10 && isoDay(new Date(s))) || s.slice(0, 10);
+  return (s.length > 10 && berlinTag(s)) || s.slice(0, 10);   // audit modA 08.12 : le jour de Berlin (lib/dates.js), pas celui de l'appareil
 }
 
 /** Combien de Mitarbeiter VISÉS ont valablement signé ? Le numérateur comptait

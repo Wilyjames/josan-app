@@ -282,13 +282,17 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const akteLaeuft = useRef(false);
   // A3-lib-08 (13.11) — « EIN MENSCH ENTSCHEIDET », ET IL A ENFIN UN GESTE. Le dossier choisi prend la grappe,
   // les autres la rendent ; l'écriture passe par la porte du registre (droit « projekte », trace au Verlauf avec son motif).
+  const waehlenLaeuft = useRef(false);   // audit modA 08.12 : comme `akteAnlegen` — deux taps du même tour écrivaient deux fois le registre (et deux traces « Akte gewählt »)
   const akteWaehlen = (g, nr) => {
+    if (waehlenLaeuft.current) return;
+    waehlenLaeuft.current = true;
     const sag = (text, art) => { if (toast) toast(text, art); };
     aktenRepository.lesen()
       .then((reg) => { const r = akteZuordnen(reg, g, nr); if (!r.ok) throw new Error(r.grund);
         return aktenRepository.setzen(r.register, { drole, schreibRechte, akteur, grund: `Akte ${nr} gewählt (mehrere Akten berührt)` }); })
       .then(() => sag(`${tt("Akte gewählt")}: ${nr}`))
-      .catch((e) => sag(tt(e && e.message ? e.message : "Unbekannter Fehler"), "warn"));
+      .catch((e) => sag(tt(e && e.message ? e.message : "Unbekannter Fehler"), "warn"))
+      .finally(() => { waehlenLaeuft.current = false; });
   };
   const akteAnlegen = (g) => {
     if (akteLaeuft.current) return;

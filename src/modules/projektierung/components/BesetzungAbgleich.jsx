@@ -40,7 +40,7 @@ const WANN = (n) => (n === 0 ? tt("heute") : n === 1 ? tt("morgen") : n === 2 ? 
  * @param {Function} [p.onOeffnen]   ouvre la Projektierung d'un dossier (id)
  * @param {Function} [p.vorschlag]   (schicht) → les postes du plan et la proposition (Baustein 4) ; absent = comme avant
  */
-export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler = false, ohneRegister = false, oeffneZiel, onOeffnen, vorschlag = null }) {
+export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler = false, ohneRegister = false, hausFehlt = false, oeffneZiel, onOeffnen, vorschlag = null }) {
   const z = (gesamt && gesamt.zaehler) || { geprueft: 0, passt: 0, abweichung: 0, nichtBesetzt: 0, offen: 0 };
   const schichten = (gesamt && gesamt.schichten) || [];
   return (
@@ -54,6 +54,7 @@ export function BesetzungAbgleichAnsicht({ gesamt = null, laedt = false, fehler 
           </div>
         </div>
         {fehler && <div className="hint" data-anker="projektierung-abgleich-fehler"><span className="pj-achtung">{tt("Nicht alle Dossiers konnten gelesen werden.")}</span>{" "}{tt("Die betroffenen Schichten sind hier nicht geprüft.")}</div>}
+        {hausFehlt && <div className="hint" data-anker="projektierung-abgleich-haus-fehlt"><span className="pj-achtung">{tt("Die Rechenregeln des Hauses konnten nicht gelesen werden.")}</span>{" "}{tt("Geprüft wurde mit den Standardwerten.")}</div>}{/* audit modA 08.12 */}
         {ohneRegister && schichten.length > 0 && <div className="hint" data-anker="projektierung-abgleich-ohne-register">{tt("Die Nachweise der Mitarbeiter (Personal → Dokumente & Befähigungen) sind hier noch nicht geladen: Geprüft sind Anzahl und Funktionen, die Qualifikationen noch nicht.")}</div>}
         {schichten.length > 0 && <ul className="pj-abgleich-liste">
           {schichten.map((s) => (
@@ -124,7 +125,7 @@ function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, o
         const [{ projektierungRepository }, { abgleichLaden, abgleichRechnen }] = await Promise.all([import("../repository.js"), import("../besetzungAbgleichLaden.js")]);
         const r = await abgleichLaden(kandidaten, projektierungRepository);
         if (lebt) setGelesen({ schluessel, ...r, rechnen: abgleichRechnen });
-      } catch { if (lebt) setGelesen({ schluessel, dossiers: [], haus: {}, fehlend: kandidaten.length, rechnen: null }); }
+      } catch { if (lebt) setGelesen({ schluessel, dossiers: [], haus: {}, fehlend: kandidaten.length, hausFehlt: false, rechnen: null }); }
     })();
     return () => { lebt = false; };
     // `kandidaten` est porté par `schluessel` : la liste ne se recharge que si elle change vraiment.
@@ -137,7 +138,7 @@ function Abgleich({ weeks, eintraege, qualis = null, heute = null, oeffneZiel, o
     if (!bereit || !gelesen.rechnen) return null;
     return abgleichGesamt(gelesen.rechnen({ dossiers: gelesen.dossiers, haus: gelesen.haus, weeks, qualis: register, heute: tag }));
   }, [schluessel, bereit, gelesen, weeks, register, tag]);
-  const ansicht = <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
+  const ansicht = <BesetzungAbgleichAnsicht gesamt={gesamt} laedt={Boolean(schluessel) && !bereit} fehler={bereit && gelesen.fehlend > 0} hausFehlt={bereit && gelesen.hausFehlt === true} ohneRegister={!register} oeffneZiel={oeffneZiel} onOeffnen={onOeffnen} vorschlag={vorschlag} />;
   // Baustein 5 : « Heute zu tun » lit le même verdict, sans le recalculer. Sans `onErgebnis` : l'écran d'avant, sans un hook de plus.
   return onErgebnis ? <><ErgebnisMelder gesamt={gesamt} onErgebnis={onErgebnis} />{ansicht}</> : ansicht;
 }

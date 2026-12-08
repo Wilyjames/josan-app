@@ -43,7 +43,7 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useId, useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useId, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./erfahrungWahl.css";   // M9 (29.11) : « Gilt für » et « Quelle », une option par ligne aussi au téléphone
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -223,7 +223,10 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   const [abgewaehlt, setAbgewaehlt] = useState({});   // mod-erfahrung 5 : was der Mensch AUSGESCHLOSSEN hat, nach Identität der Quelle (nicht nach Rang — die Liste wird neu gelesen und verschiebt sich)
   const [refus, setRefus] = useState("");
   const [laeuft, setLaeuft] = useState(false), uid = useId();   // mod-erfahrung 3 : mehrere Karten auf EINEM Schirm (ein Fall je Person) — jede mit eigenen ids
+  const imFlug = useRef(false);   // audit modA 08.12 : la garde est SYNCHRONE — deux taps dans le même tour lisaient `laeuft` faux tous les deux ; le second recevait « Diese Lehre gibt es schon » juste après « Lehre festgehalten »
   const speichern = async () => {
+    if (imFlug.current) return;
+    imFlug.current = true;
     setLaeuft(true);
     try {
       const quelle = quelleAusAuswahl(kandidaten, abgewaehlt);
@@ -239,7 +242,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
     } catch (e) { setRefus(klartextBreit((e && e.message) || "Aktion fehlgeschlagen")); }
-    finally { setLaeuft(false); }
+    finally { imFlug.current = false; setLaeuft(false); }
   };
   // r3638 · K1-BAU-MATUX : `eingebettet` — dasselbe Formular, ohne eigenes Aufklappen
   // (die kompakte Zeile der Karte klappt es schon auf).

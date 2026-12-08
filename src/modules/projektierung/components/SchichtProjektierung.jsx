@@ -64,7 +64,8 @@ async function kontrollieren(id, eingabe) {
   const haus = r && !r.fehler && r.werte ? r.werte : {};
   const w = detailWoche({ ...eingabe, mat: materialAmTag(eingabe.planMaterial, eingabe.datum) });
   if (!w) return { fehler: "datum_unbekannt" };
-  return { kontrolle: schichtKontrolle({ dossier: d.dossier, schicht: w.schicht, weeks: w.weeks, qualis: eingabe.qualis, haus, heute: eingabe.heute }) };
+  return { kontrolle: schichtKontrolle({ dossier: d.dossier, schicht: w.schicht, weeks: w.weeks, qualis: eingabe.qualis, haus, heute: eingabe.heute }),
+    hausFehlt: !r || !!r.fehler || r.frisch === false };   // audit modA 08.12 : les réglages non lus se disent (le calcul garde les valeurs par défaut)
 }
 
 const URTEIL_CHIP = { entspricht: "kf-chip gruen", abweichung: "kf-chip orange", offen: "kf-chip grau" };
@@ -107,7 +108,7 @@ function Kontrolle({ id, version, eingabe }) {
   const q = useQuery({ queryKey: ["projektierung", "kontrolle", schluessel], queryFn: () => kontrollieren(id, eingabe), enabled: Boolean(id), staleTime: EINE_MINUTE });
   if (q.isLoading) return <div className="fns">{tt(kontrolleSatz({ code: "wird_geprueft" }))}</div>;
   if (!q.isSuccess || !q.data || q.data.fehler) return <div className="fns">{tt(kontrolleSatz({ code: (q.data && q.data.fehler) || "dossier_nicht_gelesen" }))}</div>;
-  return <KontrolleBlock kontrolle={q.data.kontrolle} />;
+  return <>{q.data.hausFehlt && <div className="fns" data-anker="projektierung.kontrolle.haus-fehlt"><span className="pj-achtung">{tt("Die Rechenregeln des Hauses konnten nicht gelesen werden.")}</span>{" "}{tt("Geprüft wurde mit den Standardwerten.")}</div>}<KontrolleBlock kontrolle={q.data.kontrolle} /></>;
 }
 
 /** Le jour de la Schicht, à partir de la clé de la Baustelle (`<weekTag>|<bi>`) et de l'index du jour. */
