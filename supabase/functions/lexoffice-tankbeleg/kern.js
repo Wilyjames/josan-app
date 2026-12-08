@@ -599,3 +599,87 @@ export async function abgleichLauf({ auftraege, env, fetch: f, melden, protokoll
   z.abrufe = suche.abrufe;
   return z;
 }
+
+// ============================================================
+//  M3 (08.12.2026) — « à l'envoi du Tankbeleg ça doit prüfen si le même Tankbeleg est déjà à Lexoffice, sinon ça doit
+//  refuser ». Clé kraftstoff:lexoffice_streng_1208 (read_from), effective SEULEMENT avec kraftstoff:lexoffice_schon_da_1208
+//  (strengAn). AUS : rien de ce qui suit n'est appelé (index.ts : le 401 d'hier pour tout appel sans la clé de la
+//  plateforme ; le drapeau « Doch senden » lu comme hier).
+//  AN :
+//   · action {"aktion":"pruefen","beleg_id","teil_id"?,"betrag"?} appelée PAR LE NAVIGATEUR (jeton de l'utilisateur) juste
+//     avant la Freigabe : jeton vérifié (auth.getUser), droit jugé par le SERVEUR (RPC kraftstoff_lexoffice_streng_auftrag,
+//     exécutée AVEC le jeton de l'utilisateur : clé, compte, kraftstoff.bearbeiten ou sonder.vollzugriff), puis la même
+//     recherche voucherlist que le passage d'envoi (même montant au cent, ±1 jour) ;
+//     treffer → la ligne est marquée bereits_in_lexoffice (melden, quelle « abgleich ») et la réponse dit schon_da ;
+//     Lexware injoignable / en erreur → 502 : le client REFUSE (jamais un envoi non vérifié) ;
+//   · « Doch senden » ignoré par le passage d'envoi (index.ts) : la recherche avant le POST vaut pour toutes les lignes.
+//  Rend { status, body } — jamais le nom, jamais la clé. JS pur, banc src/__tests__/lexoffice-streng-1208/.
+// ============================================================
+export const STRENG_SCHALTER = "kraftstoff:lexoffice_streng_1208";
+export const STRENG_ZEITLIMIT_MS = 20_000;
+/** La carte read_from → le mode strict est-il effectif (les DEUX clés « an ») ? */
+export function strengAn(readFrom) {
+  let k = readFrom;
+  if (typeof k === "string") { try { k = JSON.parse(k); } catch { k = null; } }
+  return schonDaAn(k) && !!k && typeof k === "object" && k[STRENG_SCHALTER] === "an";
+}
+/** « Authorization: Bearer <jeton> » → le jeton ; "" sinon. */
+export function bearerToken(kopf) {
+  const m = /^Bearer\s+(\S+)\s*$/i.exec(String(kopf || ""));
+  return m ? m[1] : "";
+}
+const ID_RE = /^[A-Za-z0-9_.:-]{1,120}$/;
+/** Le code SQL d'une erreur PostgREST → le statut HTTP de la réponse. */
+function torStatus(e) {
+  const c = e && typeof e === "object" ? String(e.code || "") : "";
+  if (c === "42501") return 403;
+  if (c === "55000") return 409;
+  if (c === "22023") return 404;
+  if (c === "PGRST301" || c === "PGRST302" || c === "PGRST303") return 401;
+  return 500;
+}
+
+/**
+ * L'action « pruefen » (une unité, synchrone). Dépendances injectées (index.ts / banc) :
+ *   nutzer(token)            → { id } ou null (auth.getUser) ;
+ *   auftrag(token, b, t)     → la ligne (RPC kraftstoff_lexoffice_streng_auftrag AVEC le jeton ; lève { code }) ;
+ *   melden(id, meldung)      → marque bereits_in_lexoffice (service_role) ;
+ *   env, fetch, takt.
+ */
+export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftrag, melden, protokoll = () => {},
+  takt = neuerTakt(), zeitlimitMs = STRENG_ZEITLIMIT_MS }) {
+  if (!token) return { status: 401, body: { fehler: "jwt_fehlt" } };
+  let u = null;
+  try { u = await nutzer(token); } catch { u = null; }
+  if (!u || !u.id) return { status: 401, body: { fehler: "jwt_ungueltig" } };
+  const b = body && typeof body === "object" ? body : {};
+  const belegId = typeof b.beleg_id === "string" && ID_RE.test(b.beleg_id) ? b.beleg_id : null;
+  const teilId = b.teil_id == null || b.teil_id === "" ? null : typeof b.teil_id === "string" && ID_RE.test(b.teil_id) ? b.teil_id : undefined;
+  if (!belegId || teilId === undefined) return { status: 400, body: { fehler: "eingabe" } };
+  let a;
+  try { a = await auftrag(token, belegId, teilId); } catch (e) {
+    const st = torStatus(e);
+    return { status: st, body: { fehler: st === 403 ? "recht" : st === 409 ? "aus" : st === 404 ? "unbekannt" : st === 401 ? "jwt_ungueltig" : "auftrag" } };
+  }
+  if (!a || typeof a !== "object" || a.id == null) return { status: 404, body: { fehler: "unbekannt" } };
+  if (a.hat_voucher === true) return { status: 200, body: { schon_da: false, eigener_voucher: true } };   // le passage n'en créera pas un second
+  const md = modus(env);
+  if (md !== "echt") return { status: 200, body: { schon_da: false, geprueft: false, modus: md } };   // TROCKEN : rien ne part chez Lexware
+  const ct = b.betrag != null && b.betrag !== "" ? centRund(b.betrag) : null;
+  const betrag = ct != null && ct > 0 ? zwei(ct) : a.betrag;
+  const suche = neueSchonDaSuche({ key: String(env.LEXOFFICE_API_KEY || "").trim(), fetch: f, takt, zeitlimitMs });
+  const p = await suche.pruefen({ betrag, datum: a.beleg_datum, nummer: a.voucher_nummer || null, name: a.kontakt_name || null });
+  if (p.fehler) {
+    protokoll({ fn: "lexoffice-tankbeleg", aktion: "pruefen", nummer: a.voucher_nummer || null, klasse: p.klasse });
+    return { status: 502, body: { fehler: "lexoffice", klasse: p.klasse } };
+  }
+  if (!p.treffer.length) {
+    protokoll({ fn: "lexoffice-tankbeleg", aktion: "pruefen", nummer: a.voucher_nummer || null, treffer: 0 });
+    return { status: 200, body: { schon_da: false, geprueft: true } };
+  }
+  const m = schonDaMeldung(p.treffer);
+  let markiert = false;
+  try { markiert = (await melden(a.id, m)) === "bereits_in_lexoffice"; } catch { markiert = false; }
+  protokoll({ fn: "lexoffice-tankbeleg", aktion: "pruefen", nummer: a.voucher_nummer || null, treffer: p.treffer.length, markiert });
+  return { status: 200, body: { schon_da: true, nummer: m.nummer, datum: m.datum, betrag: m.betrag, anzahl: m.anzahl, markiert } };
+}

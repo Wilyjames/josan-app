@@ -549,3 +549,67 @@ export function schonDaZaehlen(karte) {
   }
   return z;
 }
+
+// ============================================================
+//  M3 (08.12.2026) — « à l'envoi du Tankbeleg ça doit prüfen si le même Tankbeleg est déjà à Lexoffice, sinon ça doit
+//  refuser ». Clé kraftstoff:lexoffice_streng_1208 (CLIENT ET SERVEUR : migration 20261208033000, edge lexoffice-tankbeleg),
+//  effective SEULEMENT avec kraftstoff:lexoffice_schon_da_1208. AUS : rien de ce qui suit n'est appelé (la Freigabe et
+//  « Doch senden » d'hier). AN :
+//   · « Freigabe bestätigen » (et la reprise d'une unité SANS voucher) demande d'abord, de façon synchrone, à la fonction
+//     de bord (action « pruefen », jeton de l'utilisateur) si le même Beleg est déjà chez Lexware ; trouvé → REFUS
+//     « Dieser Tankbeleg ist bereits in Lexoffice (Nr …, Datum, Betrag) — nicht gesendet » (la ligne passe
+//     bereits_in_lexoffice) ; Lexware injoignable, réponse illisible, délai → REFUS « Prüfung bei Lexoffice nicht möglich —
+//     später erneut ». JAMAIS une Freigabe non vérifiée ;
+//   · « Doch senden » disparaît (le serveur le refuse aussi, 55000) ; « Als erledigt markieren » reste.
+//  Fiche : docs/schalter/kraftstoff-lexoffice-streng-1208.md
+// ============================================================
+export const LEXOFFICE_STRENG_SCHALTER = "kraftstoff:lexoffice_streng_1208";
+export function lexofficeStrengAn() { try { return lexofficeSchonDaAn() && schalterAn(LEXOFFICE_STRENG_SCHALTER) === true; } catch { return false; } }
+export const STRENG_FRIST_MS = 30_000;
+export const STRENG_NICHT_MOEGLICH = "Prüfung bei Lexoffice nicht möglich — später erneut. Nicht gesendet.";
+/** La vérification précède-t-elle cette confirmation ? (une Freigabe, ou une reprise SANS voucher : rien ne sera créé sinon) */
+export function strengPruefungNoetig(z) {
+  return !!z && !z.lexoffice_voucher_id && (z.status === "wartet_freigabe" || erneutFreigebbar(z));
+}
+/** « Dieser Tankbeleg ist bereits in Lexoffice (Nr …, JJ.MM.AAAA, 0,00 €) — nicht gesendet ». */
+export function strengSchonDaText(t) {
+  const betrag = t && t.betrag != null && Number.isFinite(Number(t.betrag)) ? euro(Number(t.betrag)) : null;
+  const teile = [t && t.nummer ? "Nr " + t.nummer : "ohne Nummer", datumIso(t && t.datum), betrag].filter(Boolean);
+  return "Dieser Tankbeleg ist bereits in Lexoffice (" + teile.join(", ") + ") — nicht gesendet";
+}
+/** La réponse de la fonction de bord (data, ou le statut HTTP d'un refus) → { ok } ou { ok: false, text, treffer? }. Pure. */
+export function strengAntwort(data, status = 200) {
+  if (status === 403) return { ok: false, text: "Keine Berechtigung — nur der Kraftstoff-Manager (oder die Leitung) gibt an Lexoffice frei. Nicht gesendet." };
+  if (status !== 200 || !data || typeof data !== "object") return { ok: false, text: STRENG_NICHT_MOEGLICH };
+  if (data.schon_da === true) return { ok: false, text: strengSchonDaText(data), treffer: data };
+  if (data.schon_da === false) return { ok: true };
+  return { ok: false, text: STRENG_NICHT_MOEGLICH };
+}
+/** L'appel synchrone (une unité) ; ne JETTE jamais : tout échec est un refus. Trouvé → le cache prend « bereits ». */
+export async function lexofficeVorabPruefen(belegId, teilId = null, { betrag = null, frist = STRENG_FRIST_MS } = {}) {
+  let r;
+  try {
+    const { supabase } = await import("../../supabase.js");
+    let uhr = null;
+    const zeit = new Promise((_, nein) => { uhr = setTimeout(() => nein(new Error("zeit")), frist); });
+    let res;
+    try {
+      res = await Promise.race([supabase.functions.invoke("lexoffice-tankbeleg",
+        { body: { aktion: "pruefen", beleg_id: belegId, teil_id: teilId || null, ...(betrag != null ? { betrag } : {}) } }), zeit]);
+    } finally { clearTimeout(uhr); }
+    const { data, error } = res || {};
+    const status = error ? Number((error.context && error.context.status) || 0) : 200;
+    r = strengAntwort(error ? null : data, status);
+  } catch { r = { ok: false, text: STRENG_NICHT_MOEGLICH }; }
+  if (r.treffer && stand) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const t = r.treffer;
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: "bereits_in_lexoffice", schon_da_nummer: t.nummer || null,
+        schon_da_datum: t.datum || null, schon_da_betrag: t.betrag || null, schon_da_anzahl: t.anzahl || 1, erledigt_am: null } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return r;
+}

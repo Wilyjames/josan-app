@@ -18,6 +18,7 @@ import { lexofficeVersandAn, lexofficeVersandAnzeige, lexofficeVersandOffen, lex
   lexofficeFokusBeobachten } from "../lexofficeStatus.js";   // M3 08.12 (2e passage) : kraftstoff:lexoffice_status_frisch_1208 (ou la clé Zuschnitt)
 import { lexofficeSchonDaAn, lexofficeSchonDaAnzeige, schonDaOffen, imLexoffice, imLexofficeText, lexofficeDochSenden,
   lexofficeErledigt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de ceci n'est appelé)
+import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";
 
@@ -36,6 +37,8 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   const [zuschnitt, setZuschnitt] = useState(null);   // M3 08.12 : { i, ids, n } — les pièces de l'unité i à rogner avant la Freigabe (AUS : toujours null)
   const versand = lexofficeVersandAn();   // M3 08.12 (2e passage) — AUS : false, les effets ci-dessous ne font rien de neuf
   const schonDa = lexofficeSchonDaAn();   // M3 08.12 schon-da — AUS : false, l'écran d'hier
+  const streng = lexofficeStrengAn();   // M3 08.12 streng — AUS : false (vérification avant la Freigabe, plus de « Doch senden »)
+  const [ablehnung, setAblehnung] = useState(null);   // M3 08.12 streng : { teil, text } — le refus affiché à côté de l'unité (AUS : toujours null)
   useEffect(() => {
     let lebt = true;
     (versand ? lexofficeVersandAuffrischen() : lexofficeZeilenLaden()).then((k) => { if (lebt) setKarte(k); }).catch(() => {});
@@ -76,7 +79,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   const oeffnenRoh = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
   //  M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 — AN : une Freigabe (ou une reprise) d'une unité dont une pièce n'est
   //  pas encore rognée ouvre d'abord le rognage, pièce après pièce ; le formulaire vient ensuite. AUS : le geste d'hier.
-  const sendet = (z) => !!z && (z.status === "wartet_freigabe" || erneutFreigebbar(z) || (schonDa && schonDaOffen(z)));   // schonDa : « Doch senden » rogne aussi d'abord
+  const sendet = (z) => !!z && (z.status === "wartet_freigabe" || erneutFreigebbar(z) || (schonDa && !streng && schonDaOffen(z)));   // schonDa : « Doch senden » rogne aussi d'abord
   //  08.12 (2e passage) : `senden` = la ligne dont la Freigabe a déjà été CONFIRMÉE — une fois la dernière pièce rognée, elle
   //  part sans redemander (Bezeichnung / Betrag saisis gardés) ; sinon on revient au formulaire, tel qu'il était.
   const zuschnittZuerst = async (i, senden = null) => {
@@ -112,9 +115,20 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       if (await zuschnittZuerst(i < 0 ? 0 : i, z)) { if (toast) toast(tt("Zuerst den Beleg zuschneiden — danach wird gesendet")); return; }
     }
     setBusy(true);
-    const doch = schonDa && schonDaOffen(z);   // M3 08.12 schon-da : « Doch senden » (AUS : false)
+    const doch = schonDa && !streng && schonDaOffen(z);   // M3 08.12 schon-da : « Doch senden » (AUS : false ; streng : jamais)
     try {
       const aend = mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };
+      // M3 08.12 streng (AUS : rien) : AVANT la Freigabe, Lexoffice est interrogé ; trouvé ou injoignable → REFUS, rien ne part
+      if (streng && !doch && strengPruefungNoetig(z)) {
+        setAblehnung(null);
+        const p = await lexofficeVorabPruefen(belegId, z.teil_id || null, { betrag: mitFeldern ? betragLesen(w.betrag) : null });
+        if (!p.ok) {
+          setAblehnung({ teil: z.teil_id || null, text: p.text });
+          if (p.treffer) { setKarte(lexofficeKarte()); setFrage(-1); setFelder(null); lexofficeVeraltet().catch(() => {}); }
+          if (toast) toast(tt(p.text));
+          return;
+        }
+      }
       if (doch) await lexofficeDochSenden(belegId, z.teil_id || null);
       else if (z.status === "wartet_freigabe") await lexofficeFreigeben(belegId, z.teil_id || null, aend);
       else if (erneutFreigebbar(z)) await lexofficeErneutFreigeben(belegId, z.teil_id || null, aend);
@@ -144,8 +158,10 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const a = schonDa ? lexofficeSchonDaAnzeige(z, versand ? lexofficeVersandAnzeige : lexofficeAnzeige) : versand ? lexofficeVersandAnzeige(z) : lexofficeAnzeige(z);
     if (!a) return null;
     const erneut = erneutFreigebbar(z);
-    const doch = schonDa && darfRolle && schonDaOffen(z);   // AUS : false
+    const erledigbar = schonDa && darfRolle && schonDaOffen(z);   // AUS : false — « Als erledigt markieren » (reste sous streng)
+    const doch = erledigbar && !streng;   // AUS : false ; streng : plus de « Doch senden »
     const darf = darfRolle && (bearbeitbar(z) || erneut || doch);
+    const abgelehnt = streng && ablehnung && (ablehnung.teil || null) === (z.teil_id || null) ? ablehnung.text : null;   // M3 08.12 streng (AUS : null)
     const freigabe = z.status === "wartet_freigabe" || erneut;
     const vor = mehrere ? tt("Teil") + " " + (i + 1) + ": " : "";
     const w = frage === i ? (felder || vorgaben(z, name)) : null;
@@ -166,7 +182,8 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       {a.abgleich && <>{" "}<span className="kf-chip grau" data-anker="kraftstoff.lexoffice-abgleich" style={GRUND}>{vor + tt(a.abgleich)}</span></>}
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker={doch ? "kraftstoff.lexoffice-doch-senden" : "kraftstoff.lexoffice-freigeben"} disabled={busy}
         aria-label={vor ? vor + knopf : undefined} onClick={() => oeffnen(i)}>{knopf}</button></>}
-      {doch && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-erledigt" disabled={busy}
+      {abgelehnt && <>{" "}<span className="kf-chip rot" role="alert" data-anker="kraftstoff.lexoffice-streng-abgelehnt" style={GRUND}>{vor + tt(abgelehnt)}</span></>}
+      {erledigbar && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-erledigt" disabled={busy}
         aria-label={vor ? vor + tt("Als erledigt markieren") : undefined} onClick={() => erledigen(z)}>✓ {tt("Als erledigt markieren")}</button></>}
     </>);
     return (<Fragment key={i}>
