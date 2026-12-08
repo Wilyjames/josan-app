@@ -73,11 +73,12 @@ const PRUEFEN = (sel) => {
   const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
   const r = el.getBoundingClientRect();
   return { da: true, kontrast: (a + 0.05) / (b + 0.05), breite: r.width, rechts: r.right, sichtbar: r.width > 0 && r.height > 0,
-    ueberlauf: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    ueberlauf: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    leereFehlerPille: [...document.querySelectorAll("#bt-err")].some((p) => { const b = p.getBoundingClientRect(); return b.width > 0 && b.height > 0 && !p.textContent.trim(); }) };
 };
 
 async function szene(name, { breite, thema, inhalt, ma = false, sel }) {
-  const p = await C.seite(inhalt ? "" : skript, { breite, hoehe: 900, css: [css, BUERO_ECRANS_CSS, ma ? MA_APP_CSS + MA_CSS : "", PJ_CSS].join("\n") });
+  const p = await C.seite(inhalt ? ";" : skript, { breite, hoehe: 900, css: [css, BUERO_ECRANS_CSS, ma ? MA_APP_CSS + MA_CSS : "", PJ_CSS].join("\n") });
   await p.evaluate(([t, h]) => { document.documentElement.setAttribute("data-theme", t); if (h) document.getElementById("wurzel").innerHTML = h; }, [thema, inhalt || ""]);
   await p.waitForSelector(sel, { timeout: 10000 });
   await p.waitForTimeout(100);
@@ -95,6 +96,7 @@ describe("CSS des écrans touchés par l'audit modA", () => {
       const m = await szene("bautagebuch-lesefehler", { breite, thema, ma: true, sel: '[data-anker="bautagebuch.lesefehler"]' });
       expect(m.sichtbar).toBe(true); expect(m.ueberlauf, "défilement horizontal").toBeLessThanOrEqual(0);
       expect(m.rechts).toBeLessThanOrEqual(breite); expect(m.kontrast).toBeGreaterThanOrEqual(4.5);
+      expect(m.leereFehlerPille, "une pastille d'erreur vide reste peinte au pied de la feuille").toBe(false);
     }, 60000);
     for (const [name, sel] of [["projektierung-liste", '[data-anker="projektierung-liste-nicht-gelesen"]'],
       ["projektierung-abgleich", '[data-anker="projektierung-abgleich-haus-fehlt"] .pj-achtung'],
