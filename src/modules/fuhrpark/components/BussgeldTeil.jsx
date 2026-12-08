@@ -33,7 +33,7 @@ function useLohnEntscheidungen(abzug) {
   useEffect(() => {
     if (!offen) return undefined;
     let aktiv = true;
-    lohnEntscheidungenLesen().then((x) => { if (aktiv) setListe(x); }).catch(() => {});
+    lohnEntscheidungenLesen([abzug.id]).then((x) => { if (aktiv) setListe(x); }).catch(() => {});
     return () => { aktiv = false; };
   }, [offen, abzug && abzug.id, stand]);
   return [offen ? liste : [], () => setStand((n) => n + 1)];
@@ -127,7 +127,7 @@ export function BussgeldZeileTeil({ e, fp, toast, akteur = "" }) {
         <span className="kf-chip orange" data-testid="bussgeld-abzug-status">{fzI("⏳")}{tt("Lohnabzug vorgeschlagen")} · {euro(a.betrag)} · {tt("Lohnbuchhaltung entscheidet")}</span>
         <button className="linkbtn" disabled={busy} onClick={zurueck}>{fzI("↩")}{tt("Zurückziehen")}</button></>}
       {realStatus === "bestaetigt" && entscheidung &&
-        <span className="kf-chip gruen" data-testid="bussgeld-abzug-status">{fzI("✓")}{tt("Vom Lohn abgezogen")} · {euro(entscheidung.betrag)} · {tt("Lohn")} {entscheidung.monat || "—"}</span>}
+        <span className="kf-chip gruen" data-testid="bussgeld-abzug-status">{fzI("✓")}{tt("Vom Lohn abgezogen")} · {euro(a.betrag)} · {tt("Lohn")} {entscheidung.monat || "—"}</span>}
       {realStatus === "abgelehnt" && entscheidung &&
         <span className="kf-chip grau" data-testid="bussgeld-abzug-status">{fzI("✕")}{tt("Lohnabzug abgelehnt")}{entscheidung.abgelehntGrund ? ": " + entscheidung.abgelehntGrund : ""}</span>}
       {!gesperrt && e.fahrerMaId && <>

@@ -646,7 +646,7 @@ const kv = {
     }
     const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
     // T07 : une retenue proposée fige le conducteur et le montant — on retire d'abord la proposition.
-    if (bgAn && alt && alt.abzug && alt.abzug.status === "vorgeschlagen" && abzugSperrt(alt.abzug, await lohnEntscheidungenLesen())   // AUDIT 08.12 (B1) : un refus du Lohn rouvre l'Ereignis
+    if (bgAn && alt && alt.abzug && alt.abzug.status === "vorgeschlagen" && abzugSperrt(alt.abzug, await lohnEntscheidungenLesen([alt.abzug.id]))   // AUDIT 08.12 (B1) : un refus du Lohn rouvre l'Ereignis
       && (String(felder.fahrerMaId === undefined ? alt.fahrerMaId : felder.fahrerMaId) !== String(alt.fahrerMaId) || +felder.kosten !== +alt.kosten || felder.typ !== alt.typ))
       throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen, dann Fahrer, Typ oder Betrag ändern");
     // BUGS-947 S138-6 — ET LE MOIS D OU IL VIENT. La garde ne lisait que la
@@ -725,7 +725,7 @@ const kv = {
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
     const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
     if (!alt) return { id, schon: true };
-    if (alt.abzug && alt.abzug.status === "vorgeschlagen" && bussgeldAbzugAn() && abzugSperrt(alt.abzug, await lohnEntscheidungenLesen()))   // T07 : la proposition au Lohn ne disparaît pas avec l'Ereignis · AUDIT 08.12 (B1) : refusée par le Lohn, elle ne retient plus rien
+    if (alt.abzug && alt.abzug.status === "vorgeschlagen" && bussgeldAbzugAn() && abzugSperrt(alt.abzug, await lohnEntscheidungenLesen([alt.abzug.id])))   // T07 : la proposition au Lohn ne disparaît pas avec l'Ereignis · AUDIT 08.12 (B1) : refusée par le Lohn, elle ne retient plus rien
       throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen");
     await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });

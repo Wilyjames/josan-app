@@ -77,7 +77,7 @@ const _roh = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const e = (S.ereignisse || []).find((x) => x && x.id === ereignisId);
     if (!e) throw new Error("Ereignis nicht gefunden");
-    const entscheidungen = e.abzug && e.abzug.status === "vorgeschlagen" ? await lohnEntscheidungenLesen() : [];   // B1 : un refus du Lohn rouvre l'Ereignis
+    const entscheidungen = e.abzug && e.abzug.status === "vorgeschlagen" ? await lohnEntscheidungenLesen([e.abzug.id]) : [];   // B1 : un refus du Lohn rouvre l'Ereignis
     const f = abzugVorschlagFehler(e, { betrag, grund, entscheidungen });
     if (f) throw new Error(f);
     const abzugMonat = await ersterOffenerMonat(String(monat || heuteIso()).slice(0, 7));   // G1 : directement le premier mois ouvert
@@ -115,7 +115,7 @@ const _roh = {
     if (!e || !e.abzug || e.abzug.status !== "vorgeschlagen") return e || null;
     // AUDIT 08.12 (B1) : la décision du Lohn fait foi — une retenue confirmée
     // est dans la paie, un refus est déjà dit au MA. On ne retire plus rien.
-    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen());
+    const entschieden = lohnEntscheidungFuer(e.abzug, await lohnEntscheidungenLesen([e.abzug.id]));
     if (entschieden) throw new Error(entschieden.status === "bestaetigt"
       ? `Die Lohnbuchhaltung hat den Abzug bereits bestätigt (Lohn ${entschieden.monat || "—"}) — Zurückziehen nicht mehr möglich`
       : "Die Lohnbuchhaltung hat den Abzug bereits abgelehnt — es gibt nichts zurückzuziehen");
