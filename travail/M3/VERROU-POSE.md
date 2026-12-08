@@ -1,2 +1,2 @@
 # Verrou de pose
-PRIS — M3, 20261208T000529Z. Pose Profil-Verteilung v3 : m3/profil-verteilung-v3-1208 c7856fce90 (base 426dd05961) ; migrations 20261208000500 (garde Lohn +3) et 20261208000700 (liste v3), clé netz:profil_verteilung_1207 déjà AN ; RX GO.
+LIBRE — M3, 20261208T003026Z. Dernière pose : c7856fce90 (Profil-Verteilung v3) ; migrations 20261208000500 + 20261208000700 staging 00:05Z / prod 00:17Z ; front staging 00:21Z, prod 00:25Z ; clé netz:profil_verteilung_1207 déjà AN ; cmp IDENTIQUE partout ; carte 1434 d9607986a453 inchangée ; smoke 0/0 ; +5 propre. Prod = c7856fce90. Geste « Übernehmen (19) » à faire par la propriétaire. material_verlust#4 reste à lohn (gesperrt, décision M3 : pas de 4e entrée à la garde Lohn sans la propriétaire).

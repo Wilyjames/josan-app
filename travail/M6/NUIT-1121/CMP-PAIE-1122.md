@@ -1732,3 +1732,4 @@ netz_schutz_klassen(+_verlauf) classe system (werksreset débloqué) ; 6 select 
 - 2026-12-07T20:19Z M3 pose aedde2f694 (lot 3 + hotfix Tank) : prod f967c8e801d148708ddd17603f71d7be IDENTIQUE, staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE ; clé netz:profil_verteilung_1207 AN : IDENTIQUE.
 - 2026-12-07T22:45Z M3 pose f198caa10f (Tank) : prod f967c8e801d148708ddd17603f71d7be IDENTIQUE, staging 988ef55748b3807d45e0c23e0e834bbb IDENTIQUE.
 - 2026-12-07T23:33Z M3 pose 426dd05961 (socle) + clés netz:schritt_profil_1207, tagesbericht:ablauf_sicht_1207 AN : prod f967c8e8… IDENTIQUE, staging 988ef557… IDENTIQUE.
+- 2026-12-08T00:30Z M3 pose c7856fce90 (v3) : prod f967c8e8… IDENTIQUE, staging 988ef557… IDENTIQUE.
