@@ -91,7 +91,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     } catch (err) { setFehler(klartextBreit(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")))); }
     sendetRef.current = false; setBusy(false);
   };
-  const ohneAnhang = anhangFehlt && formRef.current ? <button type="button" className="mx-btn line" data-anker="antrag.ohne-anhang" disabled={busy} onClick={() => onSenden(formRef.current, { ohneDatei: true })}>{tt(OHNE_ANHANG_SENDEN)}</button> : null;
+  const ohneAnhang = anhangFehlt && formRef.current ? <button type="button" className="mx-btn line full" data-anker="antrag.ohne-anhang" disabled={busy} onClick={() => onSenden(formRef.current, { ohneDatei: true })}>{tt(OHNE_ANHANG_SENDEN)}</button> : null;
   const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} textAnfang={textAnfang} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} nachFehler={ohneAnhang} /></div>;
   return blatt;
 }

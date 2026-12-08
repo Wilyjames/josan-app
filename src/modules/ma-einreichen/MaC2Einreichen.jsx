@@ -250,9 +250,10 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                 Nach Bestätigung im Plan als abwesend. Die AU kannst du auch später nachreichen.
               </span>
             </p>
+            {nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>{nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-gefahr" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -328,9 +329,10 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                 <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2Z" /></svg>
               </span>}
             </label>
+            {nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>{nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-body" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
@@ -478,9 +480,10 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
                 Genehmigt wird der Vorschuss am 15. vom Lohn abgezogen. Pro Tag ist ein offener Vorschuss-Antrag möglich.
               </span>
             </p>
+            {nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
           </form>
           <div className="mx-sh-f">
-            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>{nachFehler /* ma-audit-fix-1208 G2 : « Ohne Anhang senden » (MaC2Antrag) ; sinon rien */}
+            <p className="mx-sd-warn sm" id="wferr" role="alert" hidden={!fehler}>{fehler}</p>
             <button className="mx-btn gold mx-c2-lila" type="submit" form="wform" disabled={busy}>
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" />
