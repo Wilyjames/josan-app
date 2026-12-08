@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
+import { stornoGleicherMonat } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -829,7 +829,7 @@ const kv = {
   //  de S19 : « un message générique qui ne nomme pas le droit »).
   // ============================================================
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null }) {
+    aenderungsGrund = "", verfuegbar = null, rolle = null, schreibRechte = null, ausweg = false }) {   // M3 08.12 (n°2) : `ausweg` = le mois vient de « Auf <Folgemonat> buchen? »
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -840,10 +840,10 @@ const kv = {
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
-    const lohnMonat = String(monat || faellig || jetztIso).slice(0, 7);
+    const lohnMonat = await vorschussZielMonat(String(monat || faellig || jetztIso).slice(0, 7), a.mitarbeiterId, { ausweg: !!(ausweg && monat) });   // M3 08.12 (n°2 hors clé : mois du Ausweg ; n°16 sous lohn:audit_fix_1208) : un mois « freigegeben » pour cet homme est sauté ; AUS hors Ausweg : tel quel
     // ⑥ le mois de paie ARRÊTÉ ne reçoit plus d'argent retiré.
     if (/^\d{4}-\d{2}$/.test(lohnMonat)) {
-      let zu;
+      let zu; await vorschussSperrstandPruefen(lohnMonat, abschlussRepository);   // M3 08.12 (n°27, clé + lohn:sperre_failclosed) : verrou illisible → « Sperrstand nicht lesbar », jamais « abgeschlossen »
       try { zu = await abschlussRepository.istGeschlossen(lohnMonat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
       if (zu) throw new Error(`Monat ${lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
@@ -897,7 +897,7 @@ const kv = {
       // Sans ce deplacement il resterait « ueberfaellig » pour toujours, et
       // l ecran reclamerait chaque jour une coupe que le mois ne peut pas
       // porter.
-      abzugFaellig: (kappe.gekappt && !nachher.vollstaendig)
+      abzugFaellig: !nachher.vollstaendig   // M3 08.12 (audit Lohn n°1) : aussi la coupe PARTIELLE voulue — sinon la tranche suivante, sans mois nommé, butait sur « bereits im Lohn … abgezogen »
         ? naechsteFaelligkeit(lohnMonat) : faellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
@@ -1255,7 +1255,7 @@ const kv = {
     // partout ») ; l'aller le taisait, et le décideur qui voyait disparaître
     // une demande de Vorschuss pendant son examen ne savait pas pourquoi.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const jetztIso = jetzt();
+    const jetztIso = jetzt(); loeschSperre(abzuegeVon(alt));   // M3 08.12 (n°22, lohn:audit_fix_1208) : AN, un Vorschuss déjà coupé ne part pas à la corbeille
     await sSet(SONSTIGE_KEY, { ...S,
       antraege: S.antraege.map((x) => (x.id === id && !x.geloescht
         ? { ...x, geloescht: true, deletedAt: jetztIso, updatedAt: jetztIso, loeschGrund: clean(grund) }

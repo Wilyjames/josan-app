@@ -41,7 +41,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 import { KLAERUNG_QK, klaerungRepository } from "../ln/klaerung.js";
 import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../ln/lnMonatSperre.js";
 import { lnKey, lnRecMitInhalt } from "../ln/logic.js";
-import { lohnKlaerungRepository } from "../lohn/klaerung.js";
+import { tagDeutsch } from "../zeitbefund/zeitTag.js";   // M3 08.12 (audit Lohn n°5) : mois clos → plus de `lohnKlaerungRepository.anlegen` (la Klärung refuse un cas neuf dans un mois CLOS, L08) ; la cloche dispo:lohn seule (jour, ziel lohnauto/monat) + Verlauf ; l'Ist ne bouge pas
 import { cbarKlasse, naechsteAktion, ohneEmoji, startZeit, wochenBlickTage } from "./maPlanLogik.js";
 import { MaErinnerungen, MaFreieTage, MaIcon, MaTreffpunkt } from "./maPlanSchirm.jsx";
 import { MaWocheKalender } from "./maWocheKalender.jsx";
@@ -167,14 +167,14 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
         eingabe:{label:tt("Grund (Pflicht)"),pflicht:true,mehrzeilig:true},
         okLabel:tt("Korrektur anfragen")});
       if(!a||!a.ok)return false;
-      try{
-        await lohnKlaerungRepository.anlegen({name,monat:mon,schicht:e.id,
-          grund:`${tt("Ist-Zeit-Korrektur nach Monatsabschluss")} · ${von}–${bis} (${tt("geplant")} ${fmtH(e.net)} h) — ${a.text}`},name);
+      try{const tagIso=isoDay(dd)||String(dd||e.date||"").slice(0,10);
         await notificationsRepository.sende({an:"dispo:lohn",typ:"lohn_klaerung",
           prioritaet:"wichtig",id:`ist-nach-abschluss:${e.id}`,
-          titel:tt("Ist-Zeit nach Monatsabschluss"),
-          text:`${name} · ${monthLabel(mon)} — ${a.text}`,ziel:{view:"lohn"}});
-        toast(tt("Korrektur angefragt — die Lohnabteilung meldet sich."));
+          titel:"Ist-Zeit nach Monatsabschluss",
+          text:`${name} · ${tagDeutsch(tagIso)} (${monthLabel(mon)}) · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohnauto",tab:"monat",monat:mon}});
+        logEreignis({domaene:"lohn",aktion:"ist_korrektur_nach_abschluss",akteur:name,ref:{monat:mon,schicht:e.id,tag:tagIso||null,baustelle:e.baustelle||null,name},
+          nachher:`${von}–${bis}`,grund:a.text,details:{was:"ist_zeit",planMin:e.net}}).catch(err=>console.warn("[ma] Ist-Korrektur-Verlauf",err));
+        toast(tt("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet."));
       }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;
     }

@@ -107,7 +107,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // 05.11.2026 · LN-ABGLEICH : ein Monat der Liste « nach der alten Regel ausgezahlt » (`bezahltAlt`, sd.bereitsAusgezahltAlt)
   // photographiert beim ERSTEN Schließen « bereits ausgezahlt » = Brutto alt (`ausgleichEigen` = lohnAusgleichBauer(...).eigen(monat)),
   // sonst ginge der Ausgleich alt → neu mit der Photo verloren (lohnAusgleich.js#abschlussVorher).
-  ausgleichEigen = null, bezahltAlt = null }) {
+  ausgleichEigen = null, bezahltAlt = null, abzugSperre = null }) {   // M3 08.12 (audit Lohn n°11) : `abzugSperre` = { art, text, detail } tant que les retenues du mois ne sont pas lues (lohn/abzugSperre.js) — la photo partirait sans elles ; null = rien ne change
   const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
   const [grundSatz, setGrundSatz] = useState(null); const grund = feldFuerMonat(grundSatz, monat, ""); const setGrund = (wert) => setGrundSatz({ monat, wert });   // 11.11.2026 · mod-abschluss F5 : le motif et le formulaire appartiennent à LEUR mois (le panneau n'est pas remonté quand on change de mois)
   const [offenSatz, setOffenSatz] = useState(null); const oeffnenOffen = feldFuerMonat(offenSatz, monat, false); const setOeffnenOffen = (wert) => setOffenSatz({ monat, wert }); const geste = useRef(false);   // rev 11.11 : un double tap ne pose pas deux questions (busy ne tombe qu'APRÈS la question)
@@ -178,7 +178,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   //  ouverts. Sans `eingabe`, `frage()` rend un BOOLÉEN — d'où `if (!ja)`.
   // ============================================================
   const schliessen = async (erzwungen) => {
-    if (monatLaeuftNoch(monat, heuteIso())) { toast && toast(`${tt("Monat schließen")} — ${tt("erst nach dem Monatsende möglich")}`, "err"); return; }   // AUD-D16-G5-002 : la porte du geste, pas seulement le bouton
+    if (monatLaeuftNoch(monat, heuteIso())) { toast && toast(`${tt("Monat schließen")} — ${tt("erst nach dem Monatsende möglich")}`, "err"); return; } if (abzugSperre) { toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return; }   // AUD-D16-G5-002 : la porte du geste, pas seulement le bouton · M3 08.12 n°11 : pas de photo sans les retenues
     const altStand = abschlussVorher({ monat, abschluss: ab, bezahltAlt, eigen: ausgleichEigen });   // LN-ABGLEICH 05.11.2026 : erster Abschluss eines Monats « alte Regel » → bereits ausgezahlt = Brutto alt ; ohne Stand : verweigert, mit Grund
     if (altStand.sperre) { toast && toast(tt(altStand.sperre), "err"); return; }
     const offen = (pruefung && pruefung.offenGesamt) || 0;
@@ -331,13 +331,13 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             {darfSchliessen && !nurZustand && !monatLaeuftNoch(monat, heuteIso()) && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit
-                  ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => nurEinmal(geste, () => schliessen(false))}>
+                  ? <button className="btn-prim" disabled={busy || !!abzugSperre} title={abzugSperre ? tt(abzugSperre.text) : undefined} data-anker="lohn-abschluss-schliessen" onClick={() => nurEinmal(geste, () => schliessen(false))}>
                     🔒 {tt("Monat schließen")}</button>
-                  : <button className="btn-ghost" disabled={busy} data-anker="lohn-abschluss-erzwungen" onClick={() => nurEinmal(geste, () => schliessen(true))}
-                    title={tt("Der Monat wird geschlossen, obwohl noch Punkte offen sind. Das wird festgehalten.")}>
+                  : <button className="btn-ghost" disabled={busy || !!abzugSperre} data-anker="lohn-abschluss-erzwungen" onClick={() => nurEinmal(geste, () => schliessen(true))}
+                    title={abzugSperre ? tt(abzugSperre.text) : tt("Der Monat wird geschlossen, obwohl noch Punkte offen sind. Das wird festgehalten.")}>
                     🔒 {tt("Trotzdem schließen")}</button>}
-                {pruefung && !pruefung.bereit &&
-                  <span className="fns">{tt("Die offenen Punkte werden im Abschluss vermerkt.")}</span>}
+                {pruefung && !pruefung.bereit && !abzugSperre &&
+                  <span className="fns">{tt("Die offenen Punkte werden im Abschluss vermerkt.")}</span>}{abzugSperre && <span className={abzugSperre.art === "fehler" ? "hint rot" : "fns"} role={abzugSperre.art === "fehler" ? "alert" : undefined} data-testid="lohn-abschluss-abzug-sperre">{tt(abzugSperre.text)}</span>}{/* M3 08.12 n°11 */}
               </div>
             )}
             {/* 05.09.2026, S79 — ON NE FERME PAS UN MOIS SANS SA PHOTO. Ici les

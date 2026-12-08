@@ -129,7 +129,7 @@ import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
-import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon } from "../abzugSperre.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
 import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
 
@@ -509,7 +509,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     () => mitAbzuegen(res, abzuegeJeMitarbeiter({
       antraege: ((vorQ.data || {}).antraege) || [], kraftstoff: az.liste || [], monat: mk, fuhrpark: fpAbzListe || [], sd })),   // lohn:gruppe_maid_1122 (M3.w12b) : `sd` — sous AN, les retenues d'un nom partagé suivent la fiche ; AUS : sans effet
     [res, vorQ.data, az.liste, mk, fpAbzListe, sd]
-  );
+  ); const abzugSperre = abzugSperreVon([vorQ, { isError: !!az.fehler, error: az.fehler, isLoading: !!az.laedt }, fpAbzugAn ? fpAbzQ : null]); const abzugGesperrt = () => { if (!abzugSperre) return false; toast && toast(tt(abzugSperre.text) + (abzugSperre.detail ? ` (${abzugSperre.detail})` : ""), abzugSperre.art === "fehler" ? "err" : undefined); return true; };   // M3 08.12 (audit Lohn n°10/11) : une lecture de retenues qui court ou est tombée → `resA` sans retenues : ni export ni clôture (modèle azkSperre ; rien n'est calculé ici)
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
   // Le 3ᵉ argument est la date du jour : c'est ici qu'on connaît le calendrier,
@@ -858,7 +858,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     console.warn("[lohn] Export", e);
     toast && toast(tt("Export fehlgeschlagen"), "err");
   };
-  const csv = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "csv", () => csv()); if (g) return g; }   /* gros-1 n°18 */ if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
+  const csv = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "csv", () => csv()); if (g) return g; }   /* gros-1 n°18 */ if (abzugGesperrt()) return; if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001 · M3 08.12 n°10
    try {
     const datei = lohnDateiname("Lohn", "monat", mk);
     // Décision 27 : le tri, le total refait et la mention — CHAQUE porte pose
@@ -883,7 +883,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
-  const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; }   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
+  const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; } if (abzugGesperrt()) return;   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
    { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "datev", () => datev()); if (g) return g; }   // gros-1 n°18
    if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
@@ -937,7 +937,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  échoue laisse la carte à `null`, et le fichier écrit « unbekannt »
   //  plutôt qu'un « nein » qui retiendrait un salaire en silence.
   // ============================================================
-  const gesamt = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "gesamt", () => gesamt()); if (g) return g; }   /* gros-1 n°18 */ if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
+  const gesamt = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "gesamt", () => gesamt()); if (g) return g; }   /* gros-1 n°18 */ if (abzugGesperrt()) return; if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001 · M3 08.12 n°10
    try {
     let abgerechnet = null;
     try {
@@ -965,7 +965,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"),
     tt("Abw. bez."), tt("Brutto"), tt("Abzüge"), tt("Auszahlung €")], geldKopf = [tt("AZK-Geld"), tt("Ausgleich"), tt("VMA")];   // D5 (17.11.2026) : colonnes sous clé, voir ../monatExportSpalten.js
   const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
-  const pdf = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "pdf", () => pdf()); if (g) return g; }   // gros-1 n°18
+  const pdf = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "pdf", () => pdf()); if (g) return g; } if (abzugGesperrt()) return;   // gros-1 n°18 · M3 08.12 n°10
     if (schalterAn(FIX_GROS1) && !(await abweichungFreigeben())) return;   // gros-1 n°3 : AN = AUD-D16-G5-001 aussi au PDF
     try {
       // Décision 27 : le document imprimé ne dit pas sept personnes au-dessus
@@ -1012,7 +1012,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       toast && toast(tt("PDF exportiert"));
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
-  const excel = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "excel", () => excel()); if (g) return g; }   // gros-1 n°18
+  const excel = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "excel", () => excel()); if (g) return g; } if (abzugGesperrt()) return;   // gros-1 n°18 · M3 08.12 n°10
     if (schalterAn(FIX_GROS1) && !(await abweichungFreigeben())) return;   // gros-1 n°3 : AN = AUD-D16-G5-001 aussi à l'Excel
     try {
       // Décision 27 : mêmes lignes, même total refait, même mention que le PDF
@@ -1126,7 +1126,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <button className="btn" onClick={pdf} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
               <button className="btn" onClick={excel} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
               <button className="btn" onClick={csv} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : ""}>{tt("CSV")}</button>
-              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : azkSperre ? tt(azkSperre.text) : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>{azkSperre && azkSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-azk-datev-sperre" style={{ marginLeft: 6 }}>{tt("DATEV gesperrt: AZK-Kette nicht geladen")}</span>}{/* B-13 Folge r363.6 */}
+              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : azkSperre ? tt(azkSperre.text) : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>{azkSperre && azkSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-azk-datev-sperre" style={{ marginLeft: 6 }}>{tt("DATEV gesperrt: AZK-Kette nicht geladen")}</span>}{abzugSperre && abzugSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-abzug-export-sperre" title={tt(abzugSperre.text)} style={{ marginLeft: 6 }}>{tt("Export gesperrt: Abzüge nicht geladen")}</span>}{/* M3 08.12 n°10 */}{/* B-13 Folge r363.6 */}
               {/* Décision 42 : le troisième fichier, à côté des deux autres,
                   jamais à leur place. */}
               <button className="btn" onClick={gesamt} disabled={nurLesen} data-anker="lohn.export-gesamt" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Lohn-CSV und die Spalte Abgerechnet in einer Datei, mit Erstellungsdatum im Namen — ersetzt keine der beiden anderen Dateien")}>{tt("Gesamt")}</button>
@@ -1317,7 +1317,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />{/* M3.w11d · lohn:gruppe_maid_1122 : AN seulement, ce qui n'est à personne ; AUS : rien */}<AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} drole={drole} toast={toast} urlaubKonto={(vwQ.data && vwQ.data.urlaubKonto) || null} />{/* QCM B5 · 12.11 : le compte Urlaub de la Verwaltung (vwQ, l.439, même clé que useVerwaltung — aucune requête de plus) */}<AzkMonatsentscheid monat={mk} sd={sd} einsaetze={einsaetze} kategorienJeMaFuer={kategorienJeMaFuer} ist={ist} befund={befund} darf={darfFreigeben} monatZu={!!(abschlussSatz && abschlussSatz.status === "geschlossen")} toast={toast} />{/* 05.11.2026 · AZK-Monatsentscheid des Lohnmanagers (Recht « lohn ») */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-          lohnRes={resA} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={lohnkostenRechnen} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
+          lohnRes={resA} abzugSperre={abzugSperre} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={lohnkostenRechnen} ausgleichEigen={ausgleichEigen} bezahltAlt={ausgleichFuer.bezahltAlt}
           schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>
   );

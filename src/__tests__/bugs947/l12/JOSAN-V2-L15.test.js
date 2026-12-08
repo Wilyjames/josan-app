@@ -75,7 +75,7 @@ describe("JOSAN-V2-L15 · ce que la porte a VRAIMENT pris", () => {
   it("③ sans montant ni plafond, c'est tout le RESTE — pas le soll", async () => {
     const a = await genehmigt(800);
     const m1 = a.abzugFaellig.slice(0, 7);
-    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    const m2 = (([j, m]) => (m === 12 ? `${j + 1}-01` : `${j}-${String(m + 1).padStart(2, "0")}`))(m1.split("-").map(Number));   // M3 08.12 : en décembre, « 2026-13 » n'est pas le mois suivant (le banc ne passait que parce que la porte acceptait ce mois inexistant)
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn",
       monat: m1, betrag: 200, aenderungsGrund: "Teilzahlung" });
     const fertig = await sonstigeAntraegeRepository.vorschussAbziehen({
