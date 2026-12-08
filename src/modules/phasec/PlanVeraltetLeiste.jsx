@@ -5,7 +5,7 @@
 //  « Nach Plan aktualisieren » : le geste de la personne, la même porte (`nachfuehren`), le droit `dateien`, la trace
 //  à son nom. Un bouton désactivé dit pourquoi (title + ligne visible, garde S38). AUS : ne rend rien.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { nachfuehrenAufKommandoAn, veraltetListe, veraltetAbonnieren } from "../../lib/dokument/nachfuehrenAufKommando.js";
 import { dokumentAblage } from "../../lib/dokument/ablage.js";
@@ -30,12 +30,14 @@ export default function PlanVeraltetLeiste({ data, drole = "", wer = "", toast =
   const [liste, setListe] = useState(() => veraltetListe());
   const [laeuft, setLaeuft] = useState("");
   const [alle, setAlle] = useState(false);
+  const imFlug = useRef(false);   // audit modA 08.12 : garde SYNCHRONE — deux taps du même tour lisaient `laeuft` vide tous deux ; le second disait « nichts neu erzeugt » juste après « Neue Version … angelegt »
   useEffect(() => veraltetAbonnieren(() => setListe(veraltetListe())), []);
   if (!nachfuehrenAufKommandoAn() || !liste.length) return null;
   const darf = darfSchreiben("dateien", drole, schreibRechteAktuell());
   const sag = (t, art) => { if (typeof toast === "function") toast(t, art); };
   const aktualisieren = async (m) => {
-    if (!darf || laeuft) return;
+    if (!darf || laeuft || imFlug.current) return;
+    imFlug.current = true;
     setLaeuft(m.kette);
     try {
       const { nachPlanAktualisieren } = await import("../../lib/dokument/planFolger.js");
@@ -46,7 +48,7 @@ export default function PlanVeraltetLeiste({ data, drole = "", wer = "", toast =
       else if (r.geschrieben) sag(tt("Neue Version nach dem aktuellen Plan angelegt."));
       else sag(tt("Keine Änderung gegenüber der letzten Version — nichts neu erzeugt."));
     } catch (e) { sag(tt("Nicht aktualisiert") + ": " + String((e && e.message) || e), "err"); }
-    finally { setLaeuft(""); }
+    finally { imFlug.current = false; setLaeuft(""); }
   };
   const grund = !darf ? tt("Kein Schreibrecht für Dokumente (dateien).") : laeuft ? tt("Wird aktualisiert …") : "";
   // 04.12 · hotfix (ordre de la propriétaire) : la carte vit EN BAS du Postfach ; liste compacte, bouton secondaire
