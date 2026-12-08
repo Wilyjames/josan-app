@@ -32,7 +32,7 @@ bleiben wie sie sind.
 - **Projekte → Nachträge** (Projektmanager): Block « Gemeldete Mehrleistungen » → « Als Nachtrag erfassen »
   (Nachtrag « erfasst », Betrag 0 €, Menge/Einheit/Fotos übernommen; den Betrag setzt der PM wie immer). Die
   Mehrleistung wird « uebernommen » (mit Nachtrag-Nr.).
-- **Karte des Nachtrags**: « Mehrleistung bestätigen » (einmal, `mehrleistungBestaetigt`) und « LN / Nachweis
+- **Karte des Nachtrags**: « Mehrleistung bestätigen » (nur an einem Nachtrag aus einer Mehrleistung, einmal, `mehrleistungBestaetigt`) und « LN / Nachweis
   beifügen » (LN-IDs, Einsätze, Anlagen — nur ergänzen). Glocke `mehrleistung_bestaetigt` an den PM.
 
 ## Server (Garde)
@@ -57,6 +57,15 @@ alles = Basis); kein DELETE — Katalog-, role_permissions- und Matrixzeilen ble
 ## Bänke
 - `src/__tests__/m3-nachtrag-terrain-1208/nachtrag-terrain-client.test.jsx` (rot auf c7856fce90).
 - `src/__tests__/m3-nachtrag-terrain-1208/nachtrag-terrain-server-pglite.test.js` (`NT_TERRAIN_OHNE=1` → rot).
+
+- `src/modules/projekte/__tests__/nachtrag-kette-ln-bis-alarm-1208.test.jsx` — Kette nt_v12 von Anfang bis Ende:
+  LN-Mengen → Alarm-Zentrale (Vorschlag R zum LV-Preis des Loses, ohne Aufschlag) → NT-Antrag → Register NT-010-001
+  (Beantragt, « nachfassen ») → genehmigt (Menge + Budget auf den Cent, Alarm weg) → NachtragModellPanel.
+
+## CSS-Kontrolle (Playwright, 440 px und 1280 px, hell und dunkel)
+Kasten (Einsatzleitung): `.kauf-grid`/`.kauf-feld` wie KastenAuftrag, offen über die ganze Zeile `.k2-rech`.
+Projekte → Nachträge (PM, LN-Management): Karte in `.kf-lt-akt`-Zeilen wie PN-08. Kein waagrechtes Scrollen,
+nichts abgeschnitten oder überlagert, Kontrast ≥ 5,5:1. Keine neue Klasse, keine feste Farbe.
 
 ## Offen
 - Die Ansicht « projekte » bleibt dem Einsatzleiter verschlossen: 3a/3b macht er im Kasten (Mehrleistungen mit Nachtrag).
