@@ -156,7 +156,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
-  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null);   // BA-05 terrain (12.11, geste 2)
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null); const [panneFotoPrep, setPanneFotoPrep] = useState(false); const panneLauf = useRef(false);   // AUDIT 08.12 (G4) : photo en préparation, un envoi à la fois   // BA-05 terrain (12.11, geste 2)
   const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), pwSendetRef = useRef(false);
   const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
   const fp = useFuhrpark();
@@ -380,6 +380,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const panneMelden = async (fz) => {
     if (nurLesen) return sperrHinweis(); const foto = panneFoto;   // BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne
+    if (panneFotoPrep) { toast(tt("Foto wird vorbereitet … bitte kurz warten"), "warn"); return; }   // AUDIT 08.12 (G4) : la panne ne part plus sans la photo en cours
+    if (panneLauf.current) return; panneLauf.current = true;   // G4 : double appui — une seule boîte, un seul envoi
+    try {
     panneRufRef.current = null;
     const a = await frage({ titel: tt("Panne melden"), gefahr: false,
       text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
@@ -391,6 +394,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) }); panneRufRef.current = null; setPanneFoto(null);
       const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0, fotoWartet: !!fa.wartend }); toast(tt(q.text), q.art);
     } catch (e) { toast(tt(e.message), "err"); }
+    } finally { panneLauf.current = false; }
   };
   const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
   const anfrageSenden = async () => {
@@ -781,7 +785,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
             <div className="mx-fg-a">
               {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
-              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFotoPrep ? tt("Foto wird vorbereitet …") : panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" hidden disabled={panneFotoPrep} onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; setPanneFotoPrep(true); try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } finally { setPanneFotoPrep(false); } }} /></label>}
             </div>
           </> : <>
             <div className="mx-none">— kein Fahrzeug —</div>
