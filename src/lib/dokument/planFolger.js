@@ -80,7 +80,7 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 // routine que l'écran (LnwTab) appelle aussi : une seule fassung, plus deux
 // chemins qui se remplaçaient l'un l'autre à chaque passage. Les helpers qui
 // vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
-import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
+import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerNachzugNoetig } from "./lnNummerNachzug.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
 export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
 import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
@@ -263,7 +263,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
     if (anlass === "laden") auftrag = { ...auftrag, nurGeburt: true };
     const bestellt = auftrag.bestellt === true; if (bestellt) { auftrag = { ...auftrag }; delete auftrag.bestellt; }   /* HF18 : un LN COMMANDÉ au Kasten peut naître (ln:bestellung_gebiert) */ if (nurAufKommando && !bestellt) auftrag = { ...auftrag, keineGeburt: true };   // HOTFIX LN-ZEITRAUM : interrupteur EIN — aucune naissance sans commande
-    const p = await holePruefer();
+    const p = await holePruefer(); if (p && typeof auftrag.lnNummerHolen === "function" && typeof p.letzte === "function") { const l0 = p.letzte(auftrag); if (l0 && lnNummerNachzugNoetig(l0)) { const r0 = await ablage.nachfuehren({ ...auftrag, nurGeburt: true, keineGeburt: true, ohneGeste: !geste }, { gebuendelt: true }); if (r0 && r0.lnNummerNachgezogen) { pruefer = undefined; return r0; } } }   // M3 AUDIT C1 (08.12) : une chaîne Büro SANS numéro n'est pas « inchangée » — le passage la fait tirer (sur place, jamais une version ni une naissance), même quand le plan n'a pas bougé
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
     if (p && typeof p.letzte === "function") {
@@ -305,7 +305,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
-      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...((lnVorbereitetNurAufWunsch() && lnBestellungGebiert()) || ab.buero ? { bestellt: true } : {}), ...(ab.buero ? { lnNummerHolen: () => lnNummerFuerGeburt({ projekt: ab.bueroProjekt, jahr: lnNummerJahr(v.entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}) }, planStaende); }   /* OF-1 : un LN Büro est « commandé » d'office (naît même sous ln:auf_kommando) */   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
+      try { r = await fuehreNach({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN, ...((lnVorbereitetNurAufWunsch() && lnBestellungGebiert()) || ab.buero ? { bestellt: true } : {}), ...(ab.buero ? { lnNummerHolen: (dok) => lnNummerFuerGeburt({ projekt: ((dok && dok.lnProjekt && Array.isArray(data.bueroProjekte)) ? data.bueroProjekte.find((x) => x && String(x.id) === String(dok.lnProjekt)) : null) || ab.bueroProjekt, jahr: lnNummerJahr(v.entwurf) }), lnNummerZuordnen: lnNummerNachGeburt } : {}) }, planStaende); }   /* OF-1 : un LN Büro est « commandé » d'office (naît même sous ln:auf_kommando) */   // HF18 : sous ln:vorbereitet_nur_auf_wunsch, un ordre LN n'existe QUE pour une grappe commandée
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
