@@ -33,7 +33,7 @@ Catégories (`noetigKategorie`, lues sur le `typ`, la première qui correspond g
 - betrieb : tout le reste.
 
 ## Limites (dites)
-- Règle de LECTURE seulement : le serveur écrit toujours les mêmes lignes, et le push du téléphone part comme hier. Couper l'émission (`glocke_senden`, `glocke_empfaenger`) serait une migration à part ; elle n'est pas faite ici.
+- Règle de LECTURE seulement : le serveur écrit toujours les mêmes lignes, et le push du téléphone part comme hier. Couper l'émission (`glocke_senden`, `glocke_empfaenger`) serait une migration à part ; elle n'est pas faite ici. Le PUSH suit la même règle sous la clé serveur `glocke:push_noetig_1208` (fiche `glocke-push-noetig-1208.md`, migration 20261208030000) ; les lignes, elles, s'écrivent toujours.
 - « Alle als gelesen » marque, comme hier, toutes les lignes du profil, y compris les lignes cachées.
 - Le badge et le panneau lisent la même liste : un seul chiffre partout, y compris pour le Dispo-Team (Mitteilungen) de ces profils.
 

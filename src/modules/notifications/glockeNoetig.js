@@ -55,12 +55,12 @@ export function noetigRolle(who) {
 //  LES CATÉGORIES — lues sur le `typ` (aucun émetteur n'est changé). L'ordre compte : la première gagne.
 //  Un RÉSULTAT (« …_entschieden », « …_genehmigt », « …_freigegeben »…) n'est pas une décision à prendre.
 // ------------------------------------------------------------
-const RE_ESKALATION = /eskal|braucht_gf/;
-const RE_RESULTAT = /(entschieden|genehmigt|freigegeben|geprueft|korrigiert|zurueckgenommen|zurueckgezogen|wiederhergestellt|erledigt|abgelehnt$|angenommen|storniert|beendet|bezahlt|_zurueck$)/;
-const RE_ENTSCHEIDUNG = /(freigabe|genehmig|entscheiden|entscheidung|antrag_neu|rueckfrage|stellungnahme_offen|stellungnahme_ohne_antwort|kette_freigabe_noetig|unterschrift_angefordert|lohnabzug|vorschuss|nachtrag_eingereicht|kaution|ausnahme|machbarkeit|^urlaub$|kraftstoff_anfrage$)/;
-const RE_RECHT = /(arbeitsunfall|unfall|notfall|vertrag_endet|vertrag_abgelaufen|dokument_ablauf|tuev|fuehrerschein|unterweisung|au_fehlt|bussgeld|versicherung|frist)/;
-const RE_AUFGABE = /(^aufgabe_|^ziel_|team_anforderung)/;
-const RE_TECHNIK = /(backup|werksreset|recht_geaendert|schalter|push_fehlt|konto|dashboards_zurueckgesetzt|assistent_wache|kv_spiegel|fehler|^err$|daten_unvollstaendig|verlauf_richtiggestellt|protokolle_geloescht|regelwerk|woerterbuch)/;
+export const RE_ESKALATION = /eskal|braucht_gf/;
+export const RE_RESULTAT = /(entschieden|genehmigt|freigegeben|geprueft|korrigiert|zurueckgenommen|zurueckgezogen|wiederhergestellt|erledigt|abgelehnt$|angenommen|storniert|beendet|bezahlt|_zurueck$)/;
+export const RE_ENTSCHEIDUNG = /(freigabe|genehmig|entscheiden|entscheidung|antrag_neu|rueckfrage|stellungnahme_offen|stellungnahme_ohne_antwort|kette_freigabe_noetig|unterschrift_angefordert|lohnabzug|vorschuss|nachtrag_eingereicht|kaution|ausnahme|machbarkeit|^urlaub$|kraftstoff_anfrage$)/;
+export const RE_RECHT = /(arbeitsunfall|unfall|notfall|vertrag_endet|vertrag_abgelaufen|dokument_ablauf|tuev|fuehrerschein|unterweisung|au_fehlt|bussgeld|versicherung|frist)/;
+export const RE_AUFGABE = /(^aufgabe_|^ziel_|team_anforderung)/;
+export const RE_TECHNIK = /(backup|werksreset|recht_geaendert|schalter|push_fehlt|konto|dashboards_zurueckgesetzt|assistent_wache|kv_spiegel|fehler|^err$|daten_unvollstaendig|verlauf_richtiggestellt|protokolle_geloescht|regelwerk|woerterbuch)/;
 
 /** La catégorie d'un avis : eskalation | entscheidung | recht | aufgabe | technik | betrieb. Pure. */
 export function noetigKategorie(n) {
