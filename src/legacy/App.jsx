@@ -17023,8 +17023,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const[busyFuel,setBusyFuel]=useState(false);
   const fuelMissing=useMemo(()=>[...new Set(pe.filter(e=>e.auto&&e.wirk.fuel).map(e=>e.wi))].map(wi=>data.weeks[wi]).filter(w=>w&&!fuelwk[w.tag]),[pe,fuelwk,data]);
   const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;if(!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)){toast&&toast(tt("Kraftstoff-Woche: nur mit Schreibrecht Kraftstoff"),"err");return;}setBusyFuel(true);const acc={...fuelwk};   // 03.11.2026 : la porte de state:fuelwk (20261103160000)
-    try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);}
-    catch(e){if(!FIX4())throw e;console.warn("[kraftstoff] computeFuel",e);if(Object.keys(acc).length>Object.keys(fuelwk||{}).length)setFuelwk(acc);toast&&toast(tt("Kraftstoff-Berechnung abgebrochen — die bereits berechneten Wochen sind gespeichert, die übrigen nicht."),"err");}   /* app:fix_tranche4_1208 (n°14) ; AUS = le rejet d'hier */
+    try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);} catch(e){if(!FIX4())throw e;console.warn("[kraftstoff] computeFuel",e);if(Object.keys(acc).length>Object.keys(fuelwk||{}).length)setFuelwk(acc);toast&&toast(tt("Kraftstoff-Berechnung abgebrochen — die bereits berechneten Wochen sind gespeichert, die übrigen nicht."),"err");}   /* app:fix_tranche4_1208 (n°14) ; AUS = le rejet d'hier */
     finally{setBusyFuel(false);}};
   // ------------------------------------------------------------
   //  19.08 · DEFAUT n°273 — LA TROISIEME PORTE N'AVAIT PAS DE JOURNAL.
@@ -17345,8 +17344,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         for(const m of (rechnungen||F.rechnungen))
           if((m.baustelle===r.title)||(m.anr&&anrArr.includes(clean(m.anr))))q.push({von:m.von,bis:m.bis});
         return q;};
-      const setKasten=(r,nr)=>{const altNr=clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||"");if(!updateWeek)return false;
-        if(FIX4()){const w0=data.weeks[r.wi];if(w0&&abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet){toast(tt("Woche abgerechnet — die Rechnungs-Nr. kann hier nicht geändert werden."),"err");return false;}}   /* app:fix_tranche4_1208 (n°3) : même verrou que reSync/propagateNr */
+      const setKasten=(r,nr)=>{const altNr=clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||"");if(!updateWeek)return false; if(FIX4()){const w0=data.weeks[r.wi];if(w0&&abschluss&&abschluss[w0.tag]&&abschluss[w0.tag].abgerechnet){toast(tt("Woche abgerechnet — die Rechnungs-Nr. kann hier nicht geändert werden."),"err");return false;}}   /* app:fix_tranche4_1208 (n°3) : même verrou que reSync/propagateNr */
         if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return false;}
         updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});
         reSync(r,reQuellen(r,{nr}));
@@ -17635,8 +17633,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   </div>);
 }
 
-// ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ----------
-const FIX4=()=>{try{return schalterAn("app:fix_tranche4_1208");}catch{return false;}};import { useLeseFehler as useLeseFehlerFix4 } from "../lib/leseFehlerHook.js";   /* M3 08.12 · read_from["app:fix_tranche4_1208"]="an" (AUS = l'app d'avant ; fiche docs/schalter/app-fix-tranche4-1208.md) */
+// ---------- STAMMDATEN (+ Zugriff/Rollen · Stundenlöhne je MA/Funktion) ---------- const FIX4=()=>{try{return schalterAn("app:fix_tranche4_1208");}catch{return false;}};import { useLeseFehler as useLeseFehlerFix4 } from "../lib/leseFehlerHook.js";   /* M3 08.12 · read_from["app:fix_tranche4_1208"]="an" (AUS = l'app d'avant ; fiche docs/schalter/app-fix-tranche4-1208.md) */
 function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
   const[zVorschau,setZVorschau]=useState(null);/* 23.10 · Wortlaut : le bouton disait « ansehen » et TELECHARGEAIT */
@@ -21530,8 +21527,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
       <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
     {/* Wortlaut 24.07 (16) : une reclamation de LN est une ANFRAGE — elle
-        apparait ici, a cote des autres demandes, avec un acces direct au depot. */}
-    {FIX4()&&lnAnfrFehler&&!lnAnfragen.length&&<LeseFehlerHinweis fehler className="hint" onErneut={()=>setLnAnfrNeu(n=>n+1)} text={tt("Die Leistungsnachweis-Anfragen konnten nicht geladen werden — offene Anfragen sind also nicht ausgeschlossen.")}/>}
+        apparait ici, a cote des autres demandes, avec un acces direct au depot. */} {FIX4()&&lnAnfrFehler&&!lnAnfragen.length&&<LeseFehlerHinweis fehler className="hint" onErneut={()=>setLnAnfrNeu(n=>n+1)} text={tt("Die Leistungsnachweis-Anfragen konnten nicht geladen werden — offene Anfragen sind also nicht ausgeschlossen.")}/>}
     {lnAnfragen.length>0&&<div className="antr-list" data-testid="antr-ln-anfragen">{lnAnfragen.map(a=>(
       <div key={a.id} className="antr-item" style={{cursor:"pointer"}} onClick={()=>setBereich("ln")}>
         <span className="antrag-ic sm" style={{background:C.amber}}>📄</span>
@@ -21877,8 +21873,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
   const[gb,setGb]=useState(me.geburtstag||"");
   const patch=(extra)=>setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,...extra,setupOk:true}:m)});
   const save=()=>{
-    const zusage=patch({notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
-    if(FIX4())return rueckmeldung(zusage,"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Willkommen an Bord! Profil eingerichtet ✓"));},e=>{console.warn("[first-login]",e);toast(tt("Profil nicht gespeichert — bitte erneut versuchen."),"err");});   // app:fix_tranche4_1208 (n°12) : le verdict, comme MaProfil
+    const zusage=patch({notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""}); if(FIX4())return rueckmeldung(zusage,"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Willkommen an Bord! Profil eingerichtet ✓"));},e=>{console.warn("[first-login]",e);toast(tt("Profil nicht gespeichert — bitte erneut versuchen."),"err");});   // app:fix_tranche4_1208 (n°12) : le verdict, comme MaProfil
     toast(tt("Willkommen an Bord! Profil eingerichtet ✓"));};
   const vor=(me.name||"").split(" ")[0];
   return(<div className="modal-bg fl-bg"><div className="fl-card">
