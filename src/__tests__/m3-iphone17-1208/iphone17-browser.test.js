@@ -131,7 +131,7 @@ describe("Bureau · Lage à 440 × 956 (Pro Max, portrait, app installée)", () 
     expect(a.rasterRechts).toBeLessThanOrEqual(370);
     expect(a.ruf, "carte forcée").not.toBe(null);
     expect(a.ruf.top).toBeLessThan(0);
-    expect(a.mob.some((b) => b.zeilen > 1), "un libellé de la barre du bas sur deux lignes " + JSON.stringify(a.mob)).toBe(true);
+    expect(a.mob.length, "AUS : 3 entrées + Mehr, sans place pour J " + JSON.stringify(a.mob)).toBe(4);
   });
 
   it("AN : J atteint au doigt, au-dessus de la barre d'accueil, sur aucune entrée de la barre", () => {

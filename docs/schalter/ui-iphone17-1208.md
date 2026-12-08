@@ -16,7 +16,7 @@ Indépendante de `ui:responsive_gesamt` (qui reste AUS). Demande : propriétaire
 | Bureau · Lage | 64 px vides à droite (place du J flottant), carte 356 px | pleine largeur (420 px) |
 | Bureau · barre du haut (app installée) | menu, cloche, recherche à 8 px du haut, sous la Dynamic Island | sous l'île (8 px + safe-area-inset-top) |
 | Bureau · carte « Neue Benachrichtigung » (≤ 620 px, aussi le 17 Pro) | hors de l'écran (top −100 px) | sous la barre du haut |
-| Bureau · barre du bas 431–440 px | 3 entrées + Mehr, libellés coupés au milieu du mot | 2 entrées + Mehr + J (comme ≤ 430 px) |
+| Bureau · barre du bas 431–440 px | 3 entrées + Mehr (110 px, une ligne), aucune place pour J | 2 entrées + Mehr + J (comme ≤ 430 px ; 3 entrées + J feraient 97 px, libellés coupés) — libellés sur une ligne |
 | Bureau · Teamleiter › Lage (clair et sombre) | carte « Heute im Einsatz » 356 px, ~64 px vides à droite | pleine largeur (même cause : borne 431 px) |
 | Thème sombre · carte « Wird geladen … » (Koordination, Josan-Assistent…) | carte blanche (C.card en dur), texte 2,9:1 | --flaeche / --tx-muted : 6,3:1 ; clair inchangé (5,8:1) |
 | Paysage 956 × 440 (île à gauche ou à droite) | boutons à 26 px / 938 px du bord, sous l'île et les coins | contenu entre les zones sûres |

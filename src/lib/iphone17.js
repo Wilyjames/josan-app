@@ -49,8 +49,8 @@ ${H} .mainbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 ${H} .demoact .mainbar{padding-top:10px}
 }
 /* ①bis 431–440 px : la barre du bas garde, comme à 430 px, deux entrées + « Mehr » + le bouton J (le choix des entrées est
-   fait en JS à « max-width:430px », App.jsx : à 440 px il en vient trois, libellés coupés au milieu du mot) — la 3e se
-   retire, jamais la vue ouverte (elle vient toujours en premier, lib/menue.js mobbarAnsichten). */
+   fait en JS à « max-width:430px », App.jsx : à 440 px il en vient trois ; avec J dans la barre (①), chacune n'aurait
+   plus que 97 px et les libellés se couperaient au milieu du mot) — la 3e se retire, jamais la vue ouverte (elle vient toujours en premier, lib/menue.js mobbarAnsichten). */
 @media (min-width:431px) and (max-width:440px){
 ${H} nav.mobbar>button[data-view]:nth-of-type(3):not([aria-current=page]){display:none}
 }
