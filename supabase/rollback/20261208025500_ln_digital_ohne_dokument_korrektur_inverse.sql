@@ -1,7 +1,7 @@
 -- =============================================================================
--- INVERSE de 20261208001000_ln_digital_ohne_dokument_korrektur.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
+-- INVERSE de 20261208025500_ln_digital_ohne_dokument_korrektur.sql — JAMAIS JOUÉ D'OFFICE (acte de M3, à la main).
 -- Rend « digital » aux entrées de state:ln que la correction a remises à « fehlt » ET qui n'ont pas changé depuis
--- (st toujours "", toujours sans fichier, trace korrektur_1208 posée par 20261208001000) : st = st_vorher, trace retirée.
+-- (st toujours "", toujours sans fichier, trace korrektur_1208 posée par 20261208025500) : st = st_vorher, trace retirée.
 -- Une journée où un vrai LN a été déposé depuis n'est PAS touchée (elle ne porte plus la coquille).
 -- Les cloches « ln-digital-1208:* » encore actives sont retirées (zurueckgezogen_am), jamais effacées. 0 DELETE.
 -- IDEMPOTENT : rejoué, il ne trouve plus de coquille.
@@ -15,12 +15,12 @@ declare
 begin
   select key, value, version into v_row from public.app_state where key = 'state:ln' for update;
   if not found then return; end if;
-  begin v_alt := v_row.value::jsonb; exception when others then raise notice 'inverse 20261208001000 : state:ln illisible'; return; end;
+  begin v_alt := v_row.value::jsonb; exception when others then raise notice 'inverse 20261208025500 : state:ln illisible'; return; end;
   if jsonb_typeof(v_alt) <> 'object' then return; end if;
 
   select count(*) into v_n from jsonb_each(v_alt) x
    where jsonb_typeof(x.value) = 'object'
-     and x.value -> 'korrektur_1208' ->> 'migration' = '20261208001000'
+     and x.value -> 'korrektur_1208' ->> 'migration' = '20261208025500'
      and coalesce(x.value ->> 'st', '') = ''
      and coalesce(trim(x.value ->> 'fileId'), '') = ''
      and (jsonb_typeof(x.value -> 'dateien') is distinct from 'array' or jsonb_array_length(x.value -> 'dateien') = 0);
@@ -28,7 +28,7 @@ begin
   if v_n > 0 then
     select jsonb_object_agg(x.key, case
              when jsonb_typeof(x.value) = 'object'
-              and x.value -> 'korrektur_1208' ->> 'migration' = '20261208001000'
+              and x.value -> 'korrektur_1208' ->> 'migration' = '20261208025500'
               and coalesce(x.value ->> 'st', '') = ''
               and coalesce(trim(x.value ->> 'fileId'), '') = ''
               and (jsonb_typeof(x.value -> 'dateien') is distinct from 'array' or jsonb_array_length(x.value -> 'dateien') = 0)
@@ -39,10 +39,10 @@ begin
        set value = v_neu::text, version = coalesce(version, 0) + 1, updated_at = now()
      where key = 'state:ln' and version is not distinct from v_row.version;
     if not found then
-      raise exception 'inverse 20261208001000 : state:ln a changé pendant l''inverse — rejouer' using errcode = 'P0001';
+      raise exception 'inverse 20261208025500 : state:ln a changé pendant l''inverse — rejouer' using errcode = 'P0001';
     end if;
   end if;
-  raise notice 'inverse 20261208001000 : % entrée(s) rendue(s) à « digital »', v_n;
+  raise notice 'inverse 20261208025500 : % entrée(s) rendue(s) à « digital »', v_n;
 
   if to_regclass('public.notifications') is not null then
     perform set_config('josan.intern', 'on', true);
