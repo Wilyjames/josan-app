@@ -28,7 +28,7 @@ function herunterladen({ dateiname, inhalt }) {
   } catch (e) { console.warn("[diagnose] export", e); }
 }
 
-function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Diagnose se redessine à chaque source arrivée)
+function TafelInhalt({ nurLesen = false }) {   // M3 fix-gros2 n°11 (08.12) : `nurLesen` (booléen, memo reste stable) grise le rejeu seul ; sans prop : memo, comme GateSweepTafel (la vue Diagnose se redessine à chaque source arrivée)
   const [stand, setStand] = useState(0);
   const [laeuft, setLaeuft] = useState(null);
   const [meldung, setMeldung] = useState(null);   // relecture : un rejeu qui n'a rien envoyé est DIT
@@ -66,7 +66,7 @@ function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Dia
                   <td><code>{z.grund || "—"}</code>{z.quelle === "ausstand:schreiben" && String(z.grund || "").includes("spur_zu_gross") && <> {tt("zu groß, um die Kollegen-Version zu sichern")}</>}</td>
                   <td>{z.groesse == null ? "—" : z.groesse}</td>
                   <td>{z.wiederherstellbar && (
-                    <button type="button" className="btn klein" disabled={laeuft !== null} title={laeuft !== null ? tt("Eine Wiederherstellung läuft gerade.") : ""} onClick={() => rejeu(z.key)}>{tt("Wiederherstellen")}</button>
+                    <button type="button" className="btn klein" disabled={laeuft !== null || nurLesen} title={laeuft !== null ? tt("Eine Wiederherstellung läuft gerade.") : ""} onClick={() => rejeu(z.key)}>{tt("Wiederherstellen")}</button>
                   )}</td>
                 </tr>
               ))}
@@ -78,4 +78,4 @@ function TafelInhalt() {   // sans prop : memo, comme GateSweepTafel (la vue Dia
   );
 }
 const TafelGemerkt = memo(TafelInhalt);
-export default function WarteschlangeTafel() { return <TafelGemerkt />; }
+export default function WarteschlangeTafel({ nurLesen = false }) { return <TafelGemerkt nurLesen={!!nurLesen} />; }
