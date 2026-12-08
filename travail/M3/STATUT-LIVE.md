@@ -74,3 +74,8 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 05:22Z EN PROD : Unterkunft ↔ Einsatztabelle (m3/unterkunft-plan-1208 @de68a37eea). Migration 20261208010200 posée staging 04:50Z / prod 05:02Z ; front staging (smoke 0 erreur) puis prod 05:07Z ; revue Opus GO (points 2/3/4/5/7 corrigés). Comptage à blanc en prod (lecture seule, export effacé) : 1 dossier de suite, 0 cloche D5. Clé unterkunft:plan_kreis_1208 AN 05:15Z. cmp IDENTIQUE partout (prod f967c8e8…, staging 988ef557…). Reste D4 (compteur du menu, App.jsx). Note : l'i18n est allemand seulement depuis le 26.10 (décision propriétaire). MAX_ASSETS = 140, la borne est atteinte : à traiter au train suivant.
 
 - 2026-12-08T06:55:26Z PROD train-1208b b27562e58a (B+C+UK) : staging+smoke OK, carte inchangée, cmp prod IDENTIQUE f967c8e8…, 0 erreur 0.1 h. En cours : dédoublonnage Vorgänge + Frist mindest 14 j (m3/fuhrpark-dedup-frist-1208), contrôle profil par profil.
+
+- 2026-12-08T07:03:45Z FILE D'ATTENTE (20 agents max atteints) :
+  1. Correctif ln-digital après revue : (b) abgeleitet sous une 2e clé ln:abgeleitet_zaehlt_nicht_1208 ; migration renumérotée 20261208025500 ; app_state_ma_json ; neuZuordnen ; puce/Wahl LNView ; pose : ln_ma_digital=aus AVANT la migration, hors heures.
+  2. Revue indépendante m3/zwilling-ma-erweitert-1208 (66fd618c47) : AUS=base, droits, faux positifs « Ablauf nicht hinterlegt », build ≤140, CSS sombre.
+  Revue ln-digital : pose AUS GO sous conditions C1-C3 ; AN NON avant séparation de (b).
