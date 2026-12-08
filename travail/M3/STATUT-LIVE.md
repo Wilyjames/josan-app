@@ -100,3 +100,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - front prod 10:41Z, carte INCHANGÉE, smoke 0, cmp IDENTIQUE.
 - clés AN (cmp IDENTIQUE) : lohn:audit_fix_1208 (seule d'abord), ma:audit_fix_1208, stamm:fix_gros1_1208, ln:digital_ohne_dokument_zaehlt_nicht_1208, netz:ende_fakten/vorgang_eindeutig/frist_mindest/dossier_profil_aktuell/vorschlag_eindeutig_1208, zwilling:mein_profil_schritte/ma_erweitert_1208, projekte:nachtrag_terrain_1208, ui:iphone17_1208, glocke:push_noetig_1208 (GF 214→146 pushes/7 j), perf:stamm_ma_zeilen (A5).
 - train-1208e (rognage Tankbeleg, aa6e8f8918) en cours ; edge lexoffice-tankbeleg : attend l'accord de la propriétaire.
+
+## 08.12 11:00Z — train-1208e EN PROD (aa6e8f8918) : rognage Tankbeleg avant Lexoffice ; edge lexoffice-tankbeleg (--no-verify-jwt) staging+prod 10:54Z, accord de la propriétaire ; clé kraftstoff:beleg_zuschneiden_1208 AN ; cmp IDENTIQUE ; smoke 0.
