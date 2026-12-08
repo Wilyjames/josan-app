@@ -19,7 +19,9 @@ describe("AUD-D08-408 · la Deckung compte ce qu'elle montre", () => {
   });
   it("l'écran borne la liste à la KW de l'en-tête sans bornes saisies, et écrit les dates TT.MM.JJJJ", () => {
     const s = readFileSync("src/modules/ln/components/LnPostfach.jsx", "utf8");
-    expect(s).toContain("kwSpanneVonTag(isoDay(new Date(week.monday)))");
+    // M3 GROS-3 n°16 (08.12.2026) — motif : la KW de l'en-tête se lit au jour de BERLIN (berlinTag) ; isoDay lisait l'horloge locale
+    // et glissait d'un jour hors du fuseau. La règle (sans bornes, la KW de l'en-tête) reste.
+    expect(s).toContain("kwSpanneVonTag(berlinTag(week.monday))");
     expect(s).toContain('<span className="mono">{dateLabel(revDate(e.datum))}</span>');
     expect(s).not.toContain('<span className="mono">{e.datum}</span>');
     expect(s).toContain("{tt(\"unbestätigt — nicht gezählt\")}");

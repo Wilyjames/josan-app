@@ -623,7 +623,7 @@ function dossierAusKlassisch(e) {
     // pas l'appartenance, et l'écart avec le nom déposé se lit à côté.
     zugeordnet: !!(e.kastenKey && zeitraum),
     empfangAm: e.empfangAm,
-    eingang: { art: "klassisch", am: e.empfangAm, von: e.wer, quelle: e.quelle },
+    eingang: { art: "klassisch", am: e.empfangAm, von: e.wer, quelle: e.quelle, ...(e.werId ? { vonId: e.werId } : {}) },   // M3 GROS-3 n°2 : l'id de la personne quand la remise le porte
     // R3.5.1 · L-B2 : la provenance que la tafel affiche, par sa fonction.
     herkunftText: quelleText(e.quelle),
     zustand: null,
@@ -1065,6 +1065,25 @@ export function mitarbeiterAuswahl(dossiers) {
     .map((d) => txt(d.eingang.von)).filter(Boolean);
   return [...new Set(namen)].sort((a, b) => a.localeCompare(b, "de"));
 }
+/** M3 GROS-3 n°2 (08.12.2026, clé ln:audit_fix_1208) — LA PERSONNE, PAS LE NOM. La clé d'un Mitarbeiter qui a remis
+ *  un LN : son id (`eingang.vonId`, posé par la remise depuis le 08.12) ou, pour une remise plus ancienne qui n'en
+ *  porte pas, son nom. Deux homonymes avec id sont deux options ; le libellé les distingue (« Name (2) »). */
+export const maSchluessel = (d) => {
+  const e = d && d.eingang; const id = e && txt(e.vonId);
+  return id ? "id:" + id : (e && txt(e.von)) || "";
+};
+export function mitarbeiterWahl(dossiers) {
+  const m = new Map();
+  for (const d of (Array.isArray(dossiers) ? dossiers : []).filter(vonMitarbeiter)) {
+    const k = maSchluessel(d); const name = txt(d.eingang.von);
+    if (k && name && !m.has(k)) m.set(k, { wert: k, name });
+  }
+  const liste = [...m.values()].sort((a, b) => a.name.localeCompare(b.name, "de") || a.wert.localeCompare(b.wert));
+  const zahl = new Map(); for (const p of liste) zahl.set(p.name, (zahl.get(p.name) || 0) + 1);
+  const lauf = new Map();
+  return liste.map((p) => { if (zahl.get(p.name) < 2) return { wert: p.wert, label: p.name };
+    const i = (lauf.get(p.name) || 0) + 1; lauf.set(p.name, i); return { wert: p.wert, label: `${p.name} (${i})` }; });
+}
 /** Les chantiers des dossiers donnés, `{ key, titel }`, triés par titre. */
 export function baustellenAuswahl(dossiers) {
   const m = new Map();
@@ -1097,7 +1116,7 @@ export function filtern(dossiers, f = {}) {
     if (txt(f.aktion) && d.aktion.code !== txt(f.aktion)) return false;
     if (txt(f.eingang) === EINGANG_MITARBEITER && !vonMitarbeiter(d)) return false;
     if (txt(f.maStatus) && !maStatusTrifft(d, f.maStatus)) return false;
-    if (txt(f.mitarbeiter) && txt(d.eingang && d.eingang.von) !== txt(f.mitarbeiter)) return false;
+    if (txt(f.mitarbeiter) && (f.mitarbeiterNachSchluessel ? maSchluessel(d) : txt(d.eingang && d.eingang.von)) !== txt(f.mitarbeiter)) return false;   // M3 GROS-3 n°2 (clé) : AN, la personne (id) ; AUS, le nom comme hier
     if (f.nurNichtZugeordnet && d.baustelleKey && d.zeitraumBestaetigt) return false;
     if (txt(f.von) || txt(f.bis)) {
       if (!d.zeitraumBestaetigt) return false;

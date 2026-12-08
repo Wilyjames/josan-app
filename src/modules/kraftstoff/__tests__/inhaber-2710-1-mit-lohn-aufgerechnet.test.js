@@ -104,13 +104,14 @@ describe("Inhaber 27.10 (1) — „mit Lohn aufgerechnet“ ist eine Lohnzeile",
     expect(await lohnVon()).toBe(50);
   });
 
-  it("abgeschlossener Lohnmonat : die Aufrechnung wird abgelehnt, nichts geschrieben", async () => {
+  // AUDIT 08.12.2026 (G17) : hier refusée, l'Aufrechnung d'un mois clos pose sa ligne dans le PREMIER mois ouvert.
+  it("abgeschlossener Lohnmonat : die Lohnzeile geht in den ersten offenen Monat (G17, 08.12)", async () => {
     const r = await offeneRueckzahlung();
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
-    await expect(kraftstoffRepository.rueckzahlungErledigen({ id: r.id,
-      art: "mit Lohn aufgerechnet", mitLohn: true, ...KF })).rejects.toThrow(/abgeschlossen/);
-    expect(((await S()).lohnabzuege || [])).toHaveLength(0);
-    expect(((await S()).rueckzahlungen || [])[0].status).toBe("offen");
+    const neu = await kraftstoffRepository.rueckzahlungErledigen({ id: r.id, art: "mit Lohn aufgerechnet", mitLohn: true, ...KF });
+    expect(neu.status).toBe("erledigt");
+    const l = ((await S()).lohnabzuege || []).find((x) => x.id === neu.lohnabzugId);
+    expect(l && l.monat).not.toBe(MONAT);
   });
 
   it("der Knopf „Mit Lohn aufgerechnet“ sagt es der Tür", () => {

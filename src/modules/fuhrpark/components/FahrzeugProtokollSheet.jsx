@@ -20,6 +20,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { FUHRPARK_KEY } from "../repository.js"; import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "../protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
 import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
+import { uebernahmeStatusSperre, rueckgabeFremdSperre, startArtFuer } from "../qrSperren.js";   // AUDIT 08.12 (G2, G3) : les refus de la porte, dits avant la signature
 import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
 import { lesbar } from "../../../lib/farbeLesbar.js"; import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT, fotoWartetZusatz } from "../fotoAnhang.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // BA-05 terrain (12.11) : les photos de l'état
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
@@ -36,7 +37,7 @@ const FsIc = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="1.125em" h
 
 export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, palette = false }) {   // palette : monté dans l'app MA (.maapp) — onglets en icônes au trait (FIX-TANK, décision A 17:31Z) ; la Dispo garde ➡ / ↩
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
-  const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
+  const startArt = startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle });   // AUDIT 08.12 (G3) : la Rückgabe d'un autre n'est plus proposée d'office
   const [art, setArt] = useState(startArt);
   // AUD-D10-309 (04.11.2026) — LE CONDUCTEUR AFFECTÉ EST DÉJÀ CONNU. Le champ
   // s'ouvrait vide, en texte libre ; un nom mal tapé partait avec maId = null.
@@ -83,6 +84,9 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   // dépassé — c'est même le seul geste qui sort la voiture de la circulation
   // (doctrine n°331 ⑦, inchangée).
   const tuevSperre = tuevSperrGrund(fahrzeug);
+  // AUDIT 08.12 (G2, G3) : Werkstatt / stillgelegt (Übernahme) et Rückgabe d'un autre — refusés par la porte, dits ici.
+  const statusSperre = art === "uebernahme" ? uebernahmeStatusSperre(fahrzeug) : null;
+  const rueckSperre = art === "rueckgabe" ? rueckgabeFremdSperre(fahrzeug, { maId: ma && ma.id, rolle }) : null;
 
   // n°420 (K-0263, mesuré en production) : deux clics dans le MÊME tour de
   // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
@@ -94,6 +98,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
     setBusy(true);
     setFehler("");
     try {
+      if (statusSperre) throw new Error(statusSperre); if (rueckSperre) throw new Error(rueckSperre);   // G2/G3 : AVANT la signature déposée
       if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht"); const vorab = protokollFehler({ fahrzeugId: fahrzeug.id, maName: ma?.name || maName, art, km, zustand, bedingungenOk, schaedenUebernahme: schaeden, unterschriftId: "vorab" }, fp.protokolle); if (vorab) throw new Error(vorab);   // REV-FUHRPARK 1 (11.11.2026, n°9) : la porte refusait APRÈS `saveFile` — chaque essai refusé (km manquant, compteur qui recule) laissait une signature PNG orpheline de plus
       if (zeitAn && zeitLokal && !zeitIso) throw new Error("Ungültiger Zeitpunkt für das Protokoll");
       const zFehler = zeitIso ? protokollZeitFehler({ fahrzeugId: fahrzeug.id, art, maId: ma?.id || null, maName: ma?.name || maName, km, zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund }, fp.protokolle) : null;
@@ -149,6 +154,10 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               <div className="okrow warte" style={{ gridColumn: "1 / -1" }}>
                 {fzI("⛔")}<span><b>{tt(tuevSperre.wort)} {tuevSperre.datum}</b>
                   {" — " + tt(tuevSperre.hinweis)}</span></div>
+            )}
+            {(statusSperre || rueckSperre) && (
+              <div className="okrow warte" style={{ gridColumn: "1 / -1" }} data-anker="fuhrpark-protokoll-sperre">
+                {fzI("⛔")}<span><b>{tt(statusSperre || rueckSperre)}</b></span></div>
             )}
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
               <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
@@ -235,8 +244,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                   l'avait déjà écrit : « le Speichern du protocole de remise vit
                   seul au bas d'un bottom-sheet, pleine largeur y est la bonne
                   réponse ». Elle est donc dite, au lieu d'être héritée. */}
-              <button className="btn-prim btn-prim-breit" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)}
-                title={art === "uebernahme" && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}`
+              <button className="btn-prim btn-prim-breit" disabled={busy || !!statusSperre || !!rueckSperre || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)}
+                title={statusSperre || rueckSperre ? tt(statusSperre || rueckSperre) : art === "uebernahme" && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}`
                   : (art === "uebernahme" && (ma || maName) && !fs.fahrbereit ? (() => {
                     const sp = fuehrerscheinSperre(fs);
                     const g = fuehrerscheinSperrGrund(fsAkte);

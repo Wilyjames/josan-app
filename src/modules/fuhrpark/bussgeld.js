@@ -48,6 +48,9 @@ export function abzugArtFuerEreignis(e) {
   const t = String((e && e.typ) || "");
   if (t === EREIGNIS_TYP_BUSSGELD) return "bussgeld";
   if (t === "unfall") return "unfall_selbstbeteiligung";
+  // AUDIT 08.12 (B2) : l'accident DÉCLARÉ par le MA (schadenMelden) s'écrit
+  // `typ: "panne"` + `schadenArt: "unfall"` — c'est un Unfall, avec sa Selbstbeteiligung.
+  if (t === "panne" && String((e && e.schadenArt) || "") === "unfall") return "unfall_selbstbeteiligung";
   return null;
 }
 
@@ -134,17 +137,55 @@ export function fahrerZurTatzeit({ zuordnungen = [], protokolle = [], plan = [] 
 }
 
 export const FAHRER_QUELLE_TEXT = Object.freeze({
-  protokoll: "Übernahme-Protokoll", zuordnung: "Zuordnung", plan: "Plan",
+  protokoll: "Übernahme-Protokoll", zuordnung: "Zuordnung", plan: "Plan", meldung: "Meldung des Mitarbeiters",
 });
 
+/** AUDIT 08.12 (B2) — le conducteur PROPOSÉ pour un Ereignis : l'accident
+ *  déclaré par le MA (typ panne + schadenArt unfall) nomme son déclarant
+ *  (`meldungMaId`) — c'est lui qui conduisait ; sinon `fahrerZurTatzeit`.
+ *  Toujours une proposition : le bureau confirme. */
+export function fahrerVorschlagFuerEreignis(quellen, e) {
+  const x = e || {};
+  if (String(x.typ || "") === "panne" && String(x.schadenArt || "") === "unfall" && clean(x.meldungMaId))
+    return { maId: clean(x.meldungMaId), name: clean(x.meldungVon) || clean(x.meldungMaId), quelle: "meldung", ref: x.id || null, hinweis: null };
+  return fahrerZurTatzeit(quellen || {}, x.fahrzeugId, x.datum, x.uhrzeit);
+}
+
+// ============================================================
+//  AUDIT 08.12 (B1) — LA DÉCISION DU LOHN, LUE PAR LE FUHRPARK.
+//  La proposition vit sur l'Ereignis (`abzug.status` reste « vorgeschlagen »),
+//  la décision dans state:lohnabzug_fuhrpark (écrite par le Lohn seul). Le
+//  statut RÉEL se lit des deux : une décision écrite fait foi. Lecture seule ;
+//  aucun calcul de paie ne passe par ici.
+// ============================================================
+/** La décision du Lohn sur CETTE proposition (même id), ou null. */
+export function lohnEntscheidungFuer(abzug, entscheidungen) {
+  if (!abzug || !abzug.id) return null;
+  return (entscheidungen || []).find((d) => d && d.id === abzug.id && (d.status === "bestaetigt" || d.status === "abgelehnt")) || null;
+}
+/** « vorgeschlagen » | « bestaetigt » | « abgelehnt » | « zurueckgezogen » | null. */
+export function abzugStatusReal(abzug, entscheidungen) {
+  if (!abzug) return null;
+  if (abzug.status !== "vorgeschlagen") return abzug.status || null;
+  const d = lohnEntscheidungFuer(abzug, entscheidungen);
+  return d ? d.status : "vorgeschlagen";
+}
+/** La retenue fige-t-elle l'Ereignis ? Ouverte ou confirmée : oui ; refusée ou retirée : non. */
+export function abzugSperrt(abzug, entscheidungen) {
+  const s = abzugStatusReal(abzug, entscheidungen);
+  return s === "vorgeschlagen" || s === "bestaetigt";
+}
+
 /** Peut-on PROPOSER une retenue sur cet Ereignis ? (message ou null) */
-export function abzugVorschlagFehler(e, { betrag, grund } = {}) {
+export function abzugVorschlagFehler(e, { betrag, grund, entscheidungen } = {}) {
   const x = e || {};
   const art = abzugArtFuerEreignis(x);
   if (!art) return "Nur bei Bußgeld oder Unfall";
   if (!clean(x.fahrerMaId)) return "Fahrer zuerst bestätigen";
   if (!x.dateiId) return "Beleg (Bescheid / Rechnung) zuerst anhängen — der Mitarbeiter erhält ihn mit";
-  if (x.abzug && x.abzug.status === "vorgeschlagen") return "Lohnabzug bereits vorgeschlagen";
+  const realStatus = abzugStatusReal(x.abzug, entscheidungen);   // AUDIT 08.12 (B1) : un refus du Lohn rouvre ; une confirmation ferme
+  if (realStatus === "bestaetigt") return "Lohnabzug bereits von der Lohnbuchhaltung bestätigt";
+  if (realStatus === "vorgeschlagen") return "Lohnabzug bereits vorgeschlagen";
   const b = +betrag;
   if (!(b > 0)) return "Betrag ist Pflicht";
   if (art === "bussgeld" && b > (+x.kosten || 0) + 1e-9) return "Abzug kann nicht höher sein als das Bußgeld";

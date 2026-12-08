@@ -24,7 +24,7 @@
 //  le DROIT que `nurMaster` contrôle, et il ne se confond pas avec un nom.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { DIAG_BACKFILL_TABLES_AN } from "../../../lib/diagBackfillSchalter.js"; import { backfillInPhasenGeschuetzt } from "../backfill.js";   // audit2 perf P2 : 0,2 kB + sa logique pure, statiques dans le chunk de l'écran
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { fixGros2An } from "../../../lib/fixGros2.js";   // M3 fix-gros2 (08.12)
 // 03.09.2026, agents — l'horodatage de la trace vient désormais du formateur
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement »).
@@ -91,7 +91,7 @@ import SystemLupe from "./SystemLupe.jsx";
 // blocs BF et BE) doivent EXISTER et se LIRE À L'ÉCRAN, par le Master. Ils
 // sont produits au banc et déposés dans src/diagnose/*.json ; ces deux
 // sections les affichent, sans rien recalculer.
-import GateSweepTafel from "./GateSweepTafel.jsx"; import WarteschlangeTafel from "./WarteschlangeTafel.jsx"; import ClientFehlerTafel from "./ClientFehlerTafel.jsx";   // H2-bis · 6
+import GateSweepTafel from "./GateSweepTafel.jsx"; import WarteschlangeTafel from "./WarteschlangeTafel.jsx"; import ClientFehlerTafel from "./ClientFehlerTafel.jsx"; import { darfUebersicht } from "../clientFehler.js";   // H2-bis · 6
 // 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
 //  la surface qui le montre lisent un seul fichier, jamais deux vérités.
 import { useRegister } from "../registerLaden.js";   // PERF 03.11.2026 : le registre du Gate Sweep (2,7 Mo) se lit à la demande, plus dans le JavaScript de l'écran
@@ -109,7 +109,13 @@ const AMPEL = {
   warn: { farbe: C.amber, soft: C.amberSoft, ic: "🟠", label: "Achtung", klasse: "ampel-amber" },
   kritisch: { farbe: C.red, soft: C.redSoft, ic: "🔴", label: "Kritisch", klasse: "ampel-rot" },
 };
-const ampel = (s) => AMPEL[s] || AMPEL.ok;
+// M3 fix-gros2 n°29 (08.12, sous read_from doku:fix_gros2_1208) : bordure et fond doux en jetons de thème — en sombre, plus de plaque claire.
+const AMPEL_JETON = {
+  ok: { ...AMPEL.ok, farbe: "var(--st-ok)", soft: "var(--st-ok-fl)" },
+  warn: { ...AMPEL.warn, farbe: "var(--st-warn)", soft: "var(--st-warn-fl)" },
+  kritisch: { ...AMPEL.kritisch, farbe: "var(--st-gefahr)", soft: "var(--st-gefahr-fl)" },
+};
+const ampel = (s) => (fixGros2An() ? (AMPEL_JETON[s] || AMPEL_JETON.ok) : (AMPEL[s] || AMPEL.ok));
 
 // 03.09.2026, agents — « DEUX AUTORITÉS POUR UN SEUL FAIT », la faute du n°319
 // à l'identique. Ce fichier déclarait ici une `tsLabel` PRIVÉE qui masquait
@@ -192,7 +198,7 @@ const REPARATUREN = {
   },
 };
 
-function AutoPruefung({ befunde, toast, kontenGrund = null }) {
+function AutoPruefung({ befunde, toast, kontenGrund = null, nurLesen = false }) {   // M3 fix-gros2 n°11 : `nurLesen` grise la réparation seule
   const [detail, setDetail] = useState(null);
   const [repariert, setRepariert] = useState("");
   if (!befunde) return null;
@@ -274,7 +280,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
                     <button type="button" className="btn-ghost sm no-print"
                       data-anker="dg.reparieren"
                       data-testid={"dg-reparieren-" + b.pruefung}
-                      disabled={repariert === b.pruefung}
+                      disabled={repariert === b.pruefung || nurLesen}
                       title={tt(REPARATUREN[b.pruefung].titel)}
                       onClick={() => reparieren(b)}>
                       {repariert === b.pruefung ? tt("läuft …") : tt("Jetzt reparieren")}
@@ -314,6 +320,8 @@ function AutoPruefung({ befunde, toast, kontenGrund = null }) {
 
 export default function DiagnoseView(props) {
   const { gate: GATE_SWEEP } = useRegister();   // null tant qu'il n'est pas lu : ⑥ reste « nicht geprüft »
+  const fix = fixGros2An();   // M3 fix-gros2 (08.12) : read_from["doku:fix_gros2_1208"] — AUS = l'écran d'avant
+  const nl = fix && !!props.nurLesen;   // n°11 : sous l'interrupteur, le fieldset ne grise plus TOUT — chaque geste d'écriture porte `nl`
   const [resetAudit,setResetAudit]=useState([]);
   const [resetBackup,setResetBackup]=useState(null);
   // L'etat d'AVANT la derniere restauration — tant qu'il existe, le retour est
@@ -665,6 +673,9 @@ export default function DiagnoseView(props) {
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
     const pruef = wert === "tables" && !rfPruef ? await rfPruefen() : rfPruef; const nichtBereit = pruef && (pruef.bereit?.[domain] === false   // M1.ba-08 (30 #11) : sans « Bereitschaft prüfen » préalable, la prüfung part d elle-même avant « tables »
       || (brauchtRolle && pruef.jwt && !pruef.jwt.hookAktiv)); if (wert === "kv" && kvKopieAus(rfMap, domain) && !await frage({ titel: tt("ACHTUNG — die KV-Kopie dieses Bereichs ist abgeschaltet"), text: tt("Seit dem Abschalten wird der KV nicht mehr geschrieben. Zurück auf KV zeigt dem ganzen Team den alten Stand — kein sofortiger Rollback."), okLabel: tt("Trotzdem auf KV") })) return;   // M1.ba-08 (30 #1) : la copie KV éteinte rend le retour sur KV périmé — il se dit et se confirme
+    if (fix && wert === "tables" && !pruef   // M3 fix-gros2 n°13 : une prüfung qui n'a pas abouti n'est pas « bereit »
+      && !await frage({ titel: tt("ACHTUNG — die Bereitschaft konnte nicht geprüft werden"),
+        text: tt("Ob alle Konten diesen Bereich lesen können, ist unbekannt."), okLabel: tt("Trotzdem umstellen") })) return;
     if (wert === "tables" && nichtBereit
       && !await frage({ titel: tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit"),
         text: tt("Einige Konten würden leere Listen sehen."), okLabel: tt("Trotzdem umstellen") })) return;
@@ -722,6 +733,11 @@ export default function DiagnoseView(props) {
     catch (e) { toast && toast(tt("Backup fehlgeschlagen") + ": " + e.message, "err"); }
     finally { setBkBusy(false); }
   };
+  // M3 fix-gros2 n°30 : la trace du refus qui cède ne doit pas taire le refus lui-même (rejet sans preneur).
+  const spurSicher = async (args) => {
+    if (!fix) return backupAbgelehnt(args);
+    try { await backupAbgelehnt(args); } catch (e) { console.warn("[diagnose] backupAbgelehnt", e); }
+  };
   const backupLaden = (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = ""; // permet de recharger le même fichier
@@ -733,7 +749,7 @@ export default function DiagnoseView(props) {
       catch {
         // 05.09.2026, S93 — même un fichier ILLISIBLE laisse sa ligne : c'est
         // toujours quelqu'un qui a présenté quelque chose à la porte d'entrée.
-        await backupAbgelehnt({ grund: "Datei ist kein gültiges JSON.", datei: f.name, wer: adminName() });
+        await spurSicher({ grund: "Datei ist kein gültiges JSON.", datei: f.name, wer: adminName() });
         toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return;
       }
       // 04.09.2026, ronde ABC — LA PORTE MANUELLE PÈSE CE QU'ON LUI DONNE.
@@ -749,7 +765,7 @@ export default function DiagnoseView(props) {
       // d'impact). La trace n'écrit AUCUNE donnée de la maison : la cellule
       // « Speicher : 0 écriture pendant les 3 refus » reste vraie.
       if (fehler) {
-        await backupAbgelehnt({ grund: fehler, datei: f.name, wer: adminName(), obj });
+        await spurSicher({ grund: fehler, datei: f.name, wer: adminName(), obj });
         toast && toast(tt(fehler), "err"); return;
       }
       if (!await frage({ titel: tt("Backup wiederherstellen?"),
@@ -795,7 +811,7 @@ export default function DiagnoseView(props) {
       titel: tt("Alle operativen Tabellen, Protokolle und Verläufe wirklich leeren?"),
       details: tt("Einsatzplanung, Stammdaten, Einstellungen, Fahrzeuge und Material-Inventar bleiben erhalten.")
         + "\n" + tt("Vorher wird automatisch ein Backup erstellt."),
-      eingabe: { label: "Grund für die globale Zurücksetzung (Pflicht)", pflicht: true, mehrzeilig: true },
+      eingabe: { label: tt("Grund für die globale Zurücksetzung (Pflicht)"), pflicht: true, mehrzeilig: true },
       wort: tt("ZURÜCKSETZEN"), okLabel: tt("Zurücksetzen"),
     });
     if (!a.ok) return;
@@ -873,6 +889,7 @@ export default function DiagnoseView(props) {
      question (le mot à frapper, la date de la photo, le rechargement dit). */
   const monatBackupLaden = async () => {
     if (!vorMonat) return;
+    if (nl) return;   // M3 fix-gros2 n°11 : en lecture seule, la photo du mois n'est de toute façon pas lisible (backup:* au seul Administrator)
     if (!await frage({ titel: tt("Stand vor der Wiedereröffnung des Monats wiederherstellen?"),
       gefahr: true,
       text: tt("Stand vom") + " "
@@ -884,7 +901,7 @@ export default function DiagnoseView(props) {
       wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
-      const vorMonat = await vorMonatVoll(); if (!vorMonat) return;   /* SAUVEGARDE-PERF : sous EIN, la photo entière se lit ici ; AUS, c'est la même */ const r = await wiederherstellenMitRueckfrage(() => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole }), { tt, ohne: () => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole, ohneRueckweg: true }) }); if (!r) { toast && toast(tt(OHNE_RUECKWEG_NICHTS), "warn"); return; } if (r.rueckwegVerloren) toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");   // H3 : idem, et la perte se dit
+      const vorMonat = await vorMonatVoll(); if (!vorMonat) { if (fix) toast && toast(tt("Backup nicht lesbar"), "err"); return; }   /* M3 fix-gros2 n°12 */   /* SAUVEGARDE-PERF : sous EIN, la photo entière se lit ici ; AUS, c'est la même */ const r = await wiederherstellenMitRueckfrage(() => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole }), { tt, ohne: () => backupWiederherstellen(vorMonat, { wer: adminName(), rolle: props.drole, ohneRueckweg: true }) }); if (!r) { toast && toast(tt(OHNE_RUECKWEG_NICHTS), "warn"); return; } if (r.rueckwegVerloren) toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");   // H3 : idem, et la perte se dit
       toast && toast("✓ " + tt("Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …")
         + " (" + r.geschrieben + " " + tt("Einträge") + ")");
       if (r.uebersprungen && r.uebersprungen.length) {   // r35 : la part n'écrase pas la valeur entière
@@ -907,7 +924,7 @@ export default function DiagnoseView(props) {
     const a = await frage({
       titel: tt("Alle System- und Materialprotokolle endgültig leeren?"),
       details: tt("Vorher wird automatisch ein Backup erstellt."),
-      eingabe: { label: "Grund (Pflicht)", pflicht: true, mehrzeilig: true },
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       // n145 : la boite nomme l acte qu elle confirme — ce bouton VIDE, il ne supprime pas un enregistrement.
       okLabel: tt("Endgültig leeren"),
       wort: tt("LÖSCHEN"),
@@ -1014,7 +1031,7 @@ export default function DiagnoseView(props) {
         toast && toast(tt("Globale Demo AN — Momentaufnahme erstellt") + ` (${r.kopiert})`);
       }
       setBump((b) => b + 1);
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(fix ? tt((e && e.message) || "Fehlgeschlagen") : e.message, "err"); }   // M3 fix-gros2 n°31
     setBusy6(false);
   };
   const resetStarten = async () => {
@@ -1075,14 +1092,14 @@ export default function DiagnoseView(props) {
       const zeile = werksresetToastZeile(photo, seit);
       const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art); setH3Hinweis(nichtGelesenHinweis(r));   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
       setBump((b) => b + 1);
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(fix ? tt((e && e.message) || "Fehlgeschlagen") : e.message, "err"); }   // M3 fix-gros2 n°31
     setBusy6(false);
   };
 
   return (
-    <fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
+    <fieldset className="diagnose" disabled={fix ? false : !!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>   {/* W4 · 27.10.2026 : QM lit System-Health (Inhaber « alle Menüs »), chaque geste grisé */}
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
+      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} kontenGrund={kontenGrund} nurLesen={nl} /><DivergenzAufheben marken={divergenzRoh} supabase={supabase} frage={frage} toast={toast} wer={adminName()} nurLesen={!!props.nurLesen} nachher={() => setBump((b) => b + 1)} />{/* M1.ba-08 (Audit K4 30 #6) : le geste que « Ein Mensch hebt sie mit einem Grund auf » promettait */}
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
@@ -1091,7 +1108,7 @@ export default function DiagnoseView(props) {
           <div className="drow">
             <span className="b w150">🧪 {tt("Globale Demo")}</span>
             <span className="grow fns">{tt("Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück.")}</span>
-            <button data-anker={demoAn ? "master-demo-globale-off" : "master-demo-globale-on"} className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6} onClick={demoSchalten}>
+            <button data-anker={demoAn ? "master-demo-globale-off" : "master-demo-globale-on"} className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6 || nl} onClick={demoSchalten}>
               {demoAn ? tt("Demo AUSSCHALTEN") : tt("Demo einschalten")}</button>
           </div>
           <div className="drow">
@@ -1127,7 +1144,7 @@ export default function DiagnoseView(props) {
                 compte ses appels un par un pour surveiller les surfaces qu'il
                 sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
             <span className="grow fns">{tt("Werksreset: alle Bewegungsdaten weg (auch echte), Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
-            <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
+            <button className="btn-mini red" disabled={busy6 || demoAn || nl} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
               onClick={resetStarten}>{tt("Werksreset ausführen")}</button>{h3Hinweis && <div className="hint rot" role="alert" data-anker="diagnose.werksreset.nicht-gelesen">⚠ {h3Hinweis.text}</div>}
           </div>
         </div>
@@ -1160,7 +1177,7 @@ export default function DiagnoseView(props) {
 
       {/* (a) Fehler / Bugs */}
       <Sec n="🐛" t="FEHLER & BUGS" sub="window.onerror + unbehandelte Promise-Ablehnungen. Live erfasst, gekappt auf die letzten Einträge."
-        actions={fehler.length > 0 && <button className="linkbtn" onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
+        actions={fehler.length > 0 && <button className="linkbtn" disabled={nl || undefined} onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
         {nurFehler.length === 0
           ? <Empty>{tt("Keine Fehler erfasst — sauber. 🎉")}</Empty>
           : <>
@@ -1199,11 +1216,11 @@ export default function DiagnoseView(props) {
 
       {/* (c) + (d) Speicher & Synchro côte à côte */}
       <div className="dg-cards">
-        <StatusKarte stufe={serverSpeicher.status === "fehler" ? STUFE.WARN : STUFE.OK}
+        <StatusKarte stufe={fix ? schlimmsteStufe([serverSpeicher.status === "fehler" ? STUFE.WARN : STUFE.OK, speicher.stufe]) : (serverSpeicher.status === "fehler" ? STUFE.WARN : STUFE.OK)}
           ic="💾" titel="Supabase-Speicher"
-          wert={serverSpeicher.status === "laedt" ? "Wird geladen …"
-            : serverSpeicher.status === "fehler" ? "Nicht verfügbar"
-              : `${fmtBytes(serverSpeicher.daten.dokumentBytes)} Dokumente`}
+          wert={serverSpeicher.status === "laedt" ? tt("Wird geladen …")
+            : serverSpeicher.status === "fehler" ? tt("Nicht verfügbar")
+              : `${fmtBytes(serverSpeicher.daten.dokumentBytes)} ${tt("Dokumente")}`}
           hint={serverSpeicher.status === "fehler" ? serverSpeicher.fehler
             : "Live vom Server — der lokale Browser-Cache wird getrennt ausgewiesen."}>
           {serverSpeicher.daten && <>
@@ -1237,7 +1254,7 @@ export default function DiagnoseView(props) {
           {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print dg-tools">
-            <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
+            <button className="btn-ghost sm" disabled={bfBusy || nl} onClick={backfillStarten}>
               🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phasen 1–6)")}</button>
           </div>
           {bfErgebnis && <div className="fns dg-mono">
@@ -1250,10 +1267,10 @@ export default function DiagnoseView(props) {
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
               🩺 {tt("Bereitschaft prüfen")}</button>
-            <button className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(false)}>
+            <button className="btn-ghost sm" disabled={rfBusy || nl} onClick={() => rollenV2(false)}>
               🔎 {tt("v2-Rollen simulieren")}</button>
             {rvPlan && rvPlan.simulation && rvPlan.geaendert > 0 &&
-              <button data-anker="master-v2-rollen" className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(true)}>
+              <button data-anker="master-v2-rollen" className="btn-ghost sm" disabled={rfBusy || nl} onClick={() => rollenV2(true)}>
                 ✅ {tt("v2-Rollen jetzt setzen")} ({rvPlan.geaendert})</button>}
           </div>
           {rvPlan && <div className="fns dg-mono">
@@ -1292,10 +1309,10 @@ export default function DiagnoseView(props) {
             <div key={d} className="fns dg-bereit">
               <span className="dg-mono-k">{d}</span>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "kv" ? " dg-an" : "")}
-                disabled={rfBusy}
+                disabled={rfBusy || nl}
                 onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "tables" ? " dg-an" : "")}
-                disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
+                disabled={rfBusy || rfVeraltet(d) || nl} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
                 onClick={() => rfSetzen(d, "tables")}>{wirksameLesequelle(rfMap, d) === "tables" ? "✓ " : ""}{tt("Tables")}</button><span className="dg-mono-z leise" data-testid={"dg-lesequelle-" + d}>{wirksameLesequelle(rfMap, d) === "dual" ? "✓ dual · " : ""}{tt(lesequelleHinweis(rfMap, d))}</span>{/* M1.ba-08 (30 #2) : ce qui VAUT, même sans valeur posée */}
               {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
@@ -1303,7 +1320,7 @@ export default function DiagnoseView(props) {
           {rfMap && <div className="fns dg-mono leise">
             {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV ist ein sofortiger Rollback — außer die KV-Kopie des Bereichs ist abgeschaltet (<Bereich>:kv = aus): dann wäre der KV veraltet.")}</div>}
           <div className="fns dg-bereit">
-            <button className="btn-ghost sm" disabled={rfBusy} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
+            <button className="btn-ghost sm" disabled={rfBusy || nl} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
           </div>
           {sdAbgleich && <div className="fns dg-mono leise">
             {["verwaltung", "lohn"].map((d) => `${d}: ${Object.entries(sdAbgleich[d] || {}).map(([k, n]) => `${k} ${n}`).join(", ") || "—"}`).join(" · ")}</div>}
@@ -1314,9 +1331,9 @@ export default function DiagnoseView(props) {
       <Sec n="📋" t="ZUSAMMENFASSUNG FEHLER-JOURNAL" sub={`Kompakte Übersicht des Ereignis-Journals (max. ${DIAG_MAX} Einträge).`}>
         <div className="kpis">
           <Kpi l="Einträge gesamt" v={zus.gesamt} c="var(--tinte)" />
-          <Kpi l="Fehler" v={zus.fehler} c={zus.fehler > 0 ? C.red : C.green} />
-          <Kpi l="Warnungen" v={zus.warnungen} c={zus.warnungen > 0 ? C.amber : C.green} />
-          <Kpi l="Letztes Ereignis" v={tsOderStrich(zus.letzterTs)} c={C.slate} />
+          <Kpi l="Fehler" v={zus.fehler} c={zus.fehler > 0 ? (fix ? "var(--st-gefahr)" : C.red) : (fix ? "var(--st-ok)" : C.green)} />
+          <Kpi l="Warnungen" v={zus.warnungen} c={zus.warnungen > 0 ? (fix ? "var(--st-warn)" : C.amber) : (fix ? "var(--st-ok)" : C.green)} />
+          <Kpi l="Letztes Ereignis" v={tsOderStrich(zus.letzterTs)} c={fix ? "var(--st-neutral)" : C.slate} />
         </div>
         {Object.keys(zus.nachKategorie).length > 0 && (
           <div className="dg-kats">
@@ -1352,7 +1369,7 @@ export default function DiagnoseView(props) {
           recalculés dans le navigateur. Leur place est celle de SystemLupe :
           sous la Diagnose que seul le master ouvre, et sans une seule
           écriture. */}
-      <GateSweepTafel /><WarteschlangeTafel /><ClientFehlerTafel />{/* 30.11 Client-Fehler-Zähler : lecture à la demande (rpc client_fehler_uebersicht) */}
+      <GateSweepTafel /><WarteschlangeTafel nurLesen={nl} /><ClientFehlerTafel darf={darfUebersicht(props.drole)} />{/* 30.11 Client-Fehler-Zähler : lecture à la demande (rpc client_fehler_uebersicht) */}
 
       {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
       <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
@@ -1374,17 +1391,17 @@ export default function DiagnoseView(props) {
               relevé pris 1,8 s après le clic ne pouvait rien conclure. Le
               libellé DIT que ça travaille — le silence prenait la forme d'un
               bouton mort. */}
-          <button data-anker="master-backup-herunterladen" className="btn-prim" disabled={bkBusy} onClick={backupSpeichern}>
+          <button data-anker="master-backup-herunterladen" className="btn-prim" disabled={bkBusy || nl} onClick={backupSpeichern}>
             {bkBusy ? `⏳ ${tt("Backup wird erstellt …")}` : `⬇ ${tt("Backup herunterladen")}`}</button>
           <label data-anker="master-backup-restaurer" className={"btn-ghost dg-datei-btn" + (bkBusy ? " disabled" : "")}>
             ♻ {tt("Aus Datei wiederherstellen")}
-            <input type="file" accept="application/json,.json" className="dg-datei-in" disabled={bkBusy} onChange={backupLaden} />
+            <input type="file" accept="application/json,.json" className="dg-datei-in" disabled={bkBusy || nl} onChange={backupLaden} />
           </label>
-          {resetBackup && <button className="btn-ghost" data-anker="master-backup-rueckgaengig" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
+          {resetBackup && <button className="btn-ghost" data-anker="master-backup-rueckgaengig" disabled={bkBusy || nl} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
           {/* 04.09.2026 — LE RETOUR D'UNE RESTAURATION. Elle ecrasait toute
               l'application et rechargeait la page : la mauvaise photo, le
               mauvais jour, et il n'existait plus aucun chemin en arriere. */}
-          {vorWh && <button className="btn-ghost" disabled={bkBusy} onClick={wiederherstellungRueckgaengig}>
+          {vorWh && <button className="btn-ghost" disabled={bkBusy || nl} onClick={wiederherstellungRueckgaengig}>
             ↩ {tt("Letzte Wiederherstellung rückgängig")}</button>}
           {/* 05.09.2026, S13 — le mois de paie rouvert a désormais son retour. */}
           {vorMonat && <button data-anker="master-backup-mois-reouvert" className="btn-ghost" disabled={bkBusy} onClick={monatBackupLaden}>
@@ -1471,7 +1488,7 @@ export default function DiagnoseView(props) {
               <span>→ {tt("Speicherplatz freigeben und dieselbe Datei erneut einlesen — die Wiederherstellung wird vollständig wiederholt.")}</span>
             </div>
             <div className="kf-lt-akt">
-              <button className="linkbtn no-print"
+              <button className="linkbtn no-print" disabled={nl || undefined}
                 onClick={() => abbruchQuittieren(wiederherstellungAbbruchQuittieren, { fertig: () => setWhAbbruch(null), melden: (m) => toast && toast(tt(m), "err") })}>
                 {tt("Zur Kenntnis genommen")}
               </button>
@@ -1496,9 +1513,9 @@ export default function DiagnoseView(props) {
         sub="Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einstellungen, Dispo-Profile, Fahrzeuge, Material-Inventar und QR-Einstellungen bleiben erhalten. Vorher wird automatisch ein Wiederherstellungs-Backup erstellt.">
         <div className="mat-admin-danger">
           <div className="kf-lt-akt dg-tools">
-            <button data-anker="master-dashboards-zuruecksetzen" className="btn-mini red" disabled={bkBusy} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
-            <button data-anker="master-baustellen-waisen" className="btn-mini red" disabled={bkBusy} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
-            <button data-anker="master-protokolle-leeren" className="btn-mini red" disabled={bkBusy} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
+            <button data-anker="master-dashboards-zuruecksetzen" className="btn-mini red" disabled={bkBusy || nl} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
+            <button data-anker="master-baustellen-waisen" className="btn-mini red" disabled={bkBusy || nl} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
+            <button data-anker="master-protokolle-leeren" className="btn-mini red" disabled={bkBusy || nl} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
             <span className="fns">{tt("Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup wiederherstellen.")}</span>
           </div>
           {resetAudit.length>0&&<details className="hint dg-teil"><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>

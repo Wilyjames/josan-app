@@ -4,7 +4,7 @@
 //  aucun bouton, aucune liste ; une marque n'existe que si un dépôt stellvertretend a eu lieu).
 //  Logique pure et porte : ../belegStellvertretend.js. Protocole serveur : 20261127140000.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "./belegDatei.css";   // le complément « (mind. … Zeichen) » du libellé Begründung (comme Ablehnen/Teilannahme)
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV1 04.12 : LinienIcon = l icône de la marque (porte visuelle B2) ; HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
@@ -34,6 +34,7 @@ const leer = (a) => ({ datei: null, maId: (a && (a.maId || (a.transaktion && a.t
 export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false, repo, wer = "", toast = () => {}, onClose = () => {}, onFertig = () => {} }) {
   const [f, setF] = useState(() => leer(a));
   const [busy, setBusy] = useState(false);
+  const lauf = useRef(false); const versuch = useRef({});   // AUDIT 08.12 (G12) : un envoi à la fois ; l'essai rejoué reprend fichier et protocole
   const [gezeigt, setGezeigt] = useState(false);
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e && e.target ? (e.target.type === "checkbox" ? e.target.checked : e.target.type === "file" ? (e.target.files && e.target.files[0]) || null : e.target.value) : e }));
   const karten = optionen.length ? optionen : [a].filter(Boolean);
@@ -49,15 +50,16 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
 
   async function bestaetigen() {
     setGezeigt(true);
-    if (fehler.length || busy) return;
+    if (fehler.length || busy || lauf.current) return;
+    lauf.current = true;
     setBusy(true);
     try {
       await belegStellvertretend({ repo, aktion: ersetzen ? "ersetzen" : "hochladen", file: f.datei, transaktion: gewaehlt.transaktion, anfrage: gewaehlt,
         maId: f.maId, eingang: f.eingang, begruendung: f.begruendung, eingangAm: f.eingangAm || null, belegDatum: f.belegDatum || null,
-        belegBetrag: f.belegBetrag, liter: f.liter, abweichungGrund: plausi.abweichung ? f.abweichungGrund : null, akteurName: wer });
+        belegBetrag: f.belegBetrag, liter: f.liter, abweichungGrund: plausi.abweichung ? f.abweichungGrund : null, akteurName: wer, versuch: versuch.current });
       toast(tt(ersetzen ? "Tankbeleg ersetzt — alte Datei archiviert, Protokoll geschrieben" : "Tankbeleg im Auftrag hochgeladen — Protokoll geschrieben"));
       onFertig();
-    } catch (e) { toast(String((e && e.message) || e)); } finally { setBusy(false); }
+    } catch (e) { toast(String((e && e.message) || e)); } finally { lauf.current = false; setBusy(false); }
   }
 
   return (

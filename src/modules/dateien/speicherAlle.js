@@ -25,3 +25,12 @@ export async function alleUploadsFreigeben({ garde, lnAll, auAlt, lohnD, vollzug
   const lnFrei = lnAll.filter((x) => !x.rec.fileId || weg.has(x.rec.fileId)).map((x) => x.k);   // succès complet : toutes, comme avant
   return { lnFrei, auFrei, lohnFrei, fehler };
 }
+
+// AUDIT-FIX modB 08.12.2026 · B06 — « Dateien freigeben » d'UNE semaine : le même chemin que le geste de masse.
+// Avant, `freigebenWoche` (SpeicherView) effaçait en boucle puis marquait TOUTE la semaine ; au premier échec rien n'était
+// marqué, et les LN déjà vidés gardaient un fileId vers un binaire effacé. Ici : on ne marque que ce qui est VRAIMENT parti.
+/** @returns {Promise<{ lnFrei: string[], fehler: unknown }>} */
+export async function lnWocheFreigeben({ garde, list, entfernen }) {
+  const { lnFrei, fehler } = await alleUploadsFreigeben({ garde, lnAll: list, auAlt: [], lohnD: [], vollzugriff: false, entfernen });
+  return { lnFrei, fehler };
+}

@@ -24,7 +24,7 @@ import { frage } from "../../../lib/frage.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 // `isoDay` (BUGS-947 S154-5) : retrouver l'index du jour d'une période stockée.
-import { DAYS_S, dateLabel, isoDay, monthKey } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, isoDay, monthKey } from "../../../lib/dates.js"; import { heuteIso, berlinZeit, berlinDatum } from "../../../lib/dates.js"; import { lnAuditFixAn } from "../auditFix1208.js";   // M3 GROS-3 (08.12) : n°19/20/22 l'heure de Berlin ; les gestes sous ln:audit_fix_1208
 import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMonatSperre.js";   // R3.5.1 L-B1
 // 23.10.2026 · Wortlaut de Proprietaire — le bouton disait `öffnen` et TELECHARGEAIT.
 // Or ce clic-la GARDE la decision qui met une journee de travail en paiement :
@@ -180,7 +180,7 @@ export default function LnManagementView(props) {
   const boxMonatZu = useGeschlosseneMonate(boxen.flatMap(boxMonate));
   const boxZuGrund = (b) => lnLohnWirkungText(ersterZuMonat(boxMonate(b), boxMonatZu)); const reMonat = (e) => (e && e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : lnMonatAusKey(e && e.key)); const reMonatZu = useGeschlosseneMonate((mgmt.liste || []).filter((e) => e && e.needsRe).map(reMonat)); const reZuText = (e) => { const m = reMonat(e); return m && reMonatZu[m] ? `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : ""; };   // M1.ba-03b : « RE setzen » dit le refus de la porte (hooks.js reSetzen → lnMonatVerriegeltFuer) AVANT le clic
   // HOTFIX 21.11 (propriétaire : « le sakra canal est maintenant dans Team ») : l'onglet renvoie au fil Sakra du Team bureau (KommTeam, même règle sakraImTeam).
-  const sakraTeamDa = sakraImTeam({ drole: drole || "", schreibRechte: (data && data.stammdaten && data.stammdaten.schreibrechte) || null });   const lnPapierAn = lnPapierDarf(drole || null); const [p3Dialog, setP3Dialog] = useState(null);   /* HOTFIX LN-PAPIER phase 3 : le dialogue du Leistungszeitraum */ const [lnArtKarte, setLnArtKarte] = useState(null); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) setLnArtKarte(lnArtKarteAus(s)); }).catch(() => {}); return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
+  const sakraTeamDa = sakraImTeam({ drole: drole || "", schreibRechte: (data && data.stammdaten && data.stammdaten.schreibrechte) || null });   const lnPapierAn = lnPapierDarf(drole || null); const [p3Dialog, setP3Dialog] = useState(null);   /* HOTFIX LN-PAPIER phase 3 : le dialogue du Leistungszeitraum */ const [lnArtKarte, setLnArtKarte] = useState(null); const [lnLeseFehler, setLnLeseFehler] = useState(false); useEffect(() => { if (!lnPapierAn) return; let weg = false; sGet("state:ln", {}).then((s) => { if (!weg) { setLnArtKarte(lnArtKarteAus(s)); setLnLeseFehler(false); } }).catch(() => { if (!weg && lnAuditFixAn()) setLnLeseFehler(true); });   /* M3 GROS-3 n°23 (clé) : l'échec de lecture se dit */ return () => { weg = true; }; }, [lnPapierAn, week && week.tag]);   // HOTFIX LN-PAPIER 12.11 (AN) : le choix du LN par Schicht (écran 07)
 
   // États d'interaction (panneaux inline)
   const [ablehnZiel, setAblehnZiel] = useState(null);   // key ciblée
@@ -204,8 +204,8 @@ export default function LnManagementView(props) {
   // (`lnEntscheider`, managementRepository.js) — jamais une copie.
   // R3.3 (c) — « RE setzen ✓ » nur, wer `ln` schreibt (role_permissions).
   const darfLnSchreiben = darfSchreiben("ln", drole || null,
-    (data.stammdaten && data.stammdaten.schreibrechte) || null);
-  const profilAn = lnOrdreProfilAn(); const zeigLn = !profilAn || darfLnSchreiben; const zeigDateien = !profilAn || darfSchreiben("dateien", drole || null, (data.stammdaten && data.stammdaten.schreibrechte) || null);   // LN-ORDRE W4a : sous AN, un geste dont la porte refuserait le profil n'est plus offert (porte : managementRepository.js wache) ; à AUS, comme hier
+    (data && data.stammdaten && data.stammdaten.schreibrechte) || null); const lnSchreibTor = !lnAuditFixAn() || darfLnSchreiben;   // M3 GROS-3 n°24 (garde data) ; n°4/5 (clé ln:audit_fix_1208) : AN, les gestes Tankbeleg et « Fehlende anmahnen » suivent le droit « ln » que la porte juge
+  const profilAn = lnOrdreProfilAn(); const zeigLn = !profilAn || darfLnSchreiben; const zeigDateien = !profilAn || darfSchreiben("dateien", drole || null, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);   // LN-ORDRE W4a : sous AN, un geste dont la porte refuserait le profil n'est plus offert (porte : managementRepository.js wache) ; à AUS, comme hier
   const darfEntscheidungZurueck = lnEntscheider(
     (data.stammdaten && data.stammdaten.schreibrechte) || null).includes(drole || "");
   // ============================================================
@@ -393,7 +393,7 @@ export default function LnManagementView(props) {
   const lnGegenstand = (e) => {
     const zr = e.rec && e.rec.zeitraum;
     const periode = zr && zr.von
-      ? `${zr.von} → ${zr.bis || zr.von}`
+      ? (lnAuditFixAn() ? `${berlinDatum(zr.von)} → ${berlinDatum(zr.bis || zr.von)}` : `${zr.von} → ${zr.bis || zr.von}`)   // M3 GROS-3 n°22 (clé) : la période en date allemande, plus en ISO brut
       : `${tt(DAYS_S[e.d])} ${e.dd ? dateLabel(e.dd) : ""}`.trim();
     return [e.title, periode, e.sakra || (e.rec && e.rec.wer) || (e.team || []).join(", ")]
       .filter(Boolean).join(" · ");
@@ -454,7 +454,7 @@ export default function LnManagementView(props) {
     setAblehnZiel(null); setNote("");
   };
   const zuordnenStart = (e) => {
-    const ziele = reZuordnungZiele(week, e, lnState, data.stammdaten);
+    const ziele = reZuordnungZiele(week, e, lnState, data && data.stammdaten);
     setZuordZiel(e.key); setZielKey(ziele[0] ? ziele[0].key : "");
   };
   // ============================================================
@@ -469,7 +469,7 @@ export default function LnManagementView(props) {
   //  panneau ouvert — ce qui a été saisi attend visiblement son second essai.
   // ============================================================
   const zuordnenSenden = async (e) => {
-    const ziele = reZuordnungZiele(week, e, lnState, data.stammdaten);
+    const ziele = reZuordnungZiele(week, e, lnState, data && data.stammdaten);
     const ziel = ziele.find((z) => z.key === zielKey);
     if (!ziel) return toast && toast(tt("Bitte ein Ziel wählen"), "warn");
     try { await mgmt.neuZuordnen(e, ziel); }
@@ -558,7 +558,7 @@ export default function LnManagementView(props) {
   const BoxCard = (box, kompakt = false) => boxKarte(box, { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt });
 
   return (
-    <div className="ln-mgmt rf-ln" data-anker="ln" data-ln-css={lnOrdreCssAn() ? "an" : undefined}> {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} {strukturAn ? <LnStrukturKopf wocheTag={week && week.tag} zahlen={strukturZahlen} laedt={!!mgmt.zaehlerLaedt} seg={seg} onWahl={setSeg} da={strukturDa} band={lnBandAn} /> : <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} laedt={!!mgmt.zaehlerLaedt} mitRe={kopfAn} />}
+    <div className="ln-mgmt rf-ln" data-anker="ln" data-ln-css={lnOrdreCssAn() ? "an" : undefined}>{lnLeseFehler && <div className="fns" role="alert" data-anker="ln.lnart-nicht-lesbar">{tt("Status nicht lesbar")}</div>} {/* 03.11.2026 · der Kopf (LnKopf.jsx) ; die Reihenfolge der Blöcke setzt styles.js (.ln-mgmt > order) */} {strukturAn ? <LnStrukturKopf wocheTag={week && week.tag} zahlen={strukturZahlen} laedt={!!mgmt.zaehlerLaedt} seg={seg} onWahl={setSeg} da={strukturDa} band={lnBandAn} /> : <LnKopf wocheTag={week && week.tag} bilanz={bilanz} boxBilanz={boxBilanz} zuPruefen={arZp.hier} onSchritt={setSeg} onAnmahnen={() => mgmt.anmahnen()} anmahnenGesperrt={!lnSchreibTor} laedt={!!mgmt.zaehlerLaedt} mitRe={kopfAn} />}
       {ansicht.datei &&
         <LnDateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} toast={props.toast} setLnState={setLnState} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
@@ -653,13 +653,13 @@ export default function LnManagementView(props) {
             onClick={() => setSeg("dossier")}>{tt("LN-Dossier")}</button>}
           {klassisch && <button className={seg === "klassisch" ? "on" : ""} data-gruppe="zuordnung" data-ordre="mehr" onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
         </div>
-        {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
+        {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" disabled={!lnSchreibTor} title={lnSchreibTor ? undefined : tt("Keine Berechtigung")} onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
         {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}
         {/* T44 · P74 (verdict M6 g8ar) : AUS ou mauvais profil = ce panneau n est pas monte — rien a l ecran, et la liste des documents n est meme pas lue. */}
         {seg === "zeitraum" && menageSichtbar(drole, (data.stammdaten && data.stammdaten.schreibrechte) || null) && <LnMenagePanel akteur={akteur} toast={toast} />}
         {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("Tage komplett")}</div>}
       </div>} {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec premium n="⇄" t={`Leistungsnachweise · Ausgabe · Eingang · Bearbeitung · Zuordnung · ${week.tag}`} anker="ln.ausgabe-rueckgabe" rf="rf-ln-ausgabe-rueckgabe" sub="Vier Menüs: was an die Mitarbeiter ausgegeben ist (vorbereitet in der App oder Papier), was zurückgekommen ist, die Bearbeitung (zu prüfen, angenommen, abgelehnt) und die Zuordnung zum Leistungszeitraum. Jede Zeile öffnet ihre Dateien und klappt alle Werkzeuge der Box auf."> {/* 02.11.2026 · LN-Zentrale (LnZentrale.jsx) : die Werkzeuge sind BoxCard und EintragCard dieses Schirms, unverändert. */} <LnZentrale boxen={boxen} lnState={lnState} nav={arNav} onKw={arOnKw} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} boxKarte={(box) => BoxCard(box)} schichtKarten={(box) => (mgmt.liste || []).filter((e) => e.bi === box.bi && (["eingereicht", "abgelehnt"].includes(e.lnStatus) || (e.lnStatus === "akzeptiert" && lnRecAkzeptiert(e.rec)))).map((e) => EintragCard(e))} /> <details className="ln-done" style={{ marginTop: 12 }}><summary className="fns">{tt("Wochenübersicht Ausgabe ↔ Rückgabe (alle Baustellen, nach KW)")}</summary> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={lnArWorte(arNav.filter)} status={LN_AR_STAND} /> </details> </Sec>}
-      {strukturAn && <LnStrukturSicht seg={seg} wocheTag={week.tag} file={strukturFile} onAnmahnen={() => mgmt.anmahnen()} liste={mgmt.liste || []} arbeit={arbeit} boxArbeit={boxArbeit} boxen={boxen} boxBilanz={boxBilanz} karte={(e) => EintragCard(e)} boxKarte={(box) => BoxCard(box, true)} fokusKey={fokusKey}   /* LN-STRUKTUR C : les quatre sous-onglets neufs (pruefen, fehlend, re, entscheidungen) — les mêmes cartes et panneaux qu'hier, rangés */
+      {strukturAn && <LnStrukturSicht seg={seg} wocheTag={week.tag} file={strukturFile} onAnmahnen={() => mgmt.anmahnen()} anmahnenGesperrt={!lnSchreibTor} liste={mgmt.liste || []} arbeit={arbeit} boxArbeit={boxArbeit} boxen={boxen} boxBilanz={boxBilanz} karte={(e) => EintragCard(e)} boxKarte={(box) => BoxCard(box, true)} fokusKey={fokusKey}   /* LN-STRUKTUR C : les quatre sous-onglets neufs (pruefen, fehlend, re, entscheidungen) — les mêmes cartes et panneaux qu'hier, rangés */
         anfragen={(liste) => <MaAnfragen nav={arNav} anfragen={liste} titel="Neue LN von Mitarbeitern" einheit={["Nachweis", "Nachweise"]} leer="Kein neuer Leistungsnachweis von Mitarbeitern offen." />}
         zurueck={(liste) => <Sec n="↩" t="Zurückgemeldete Leistungsnachweise" anker="ln.zurueckgemeldet" sub="Vom Empfänger unterschrieben und zurückgegeben. Öffnen, prüfen und annehmen oder eine Korrektur anfordern.">{lnDossiers.fehler ? <div className="k2-empty" data-anker="ln.zurueckgemeldet.refus"><span>{lnDossiers.fehler}</span></div> : <LnNachweisListe dossiers={liste} anker="ln.zurueckgemeldet" />}</Sec>} zurueckDossiers={zurueck} postfachGelesen={!!lnDossiers.lesung} postfachFehler={lnDossiers.fehler || ""} onSeg={setSeg}
         klaerungen={klaerNachzuegler.length > 0 ? { n: klaerNachzuegler.length, knoten: klaerNachzuegler.map((e) => EintragCard(e)) } : null}
@@ -698,7 +698,7 @@ export default function LnManagementView(props) {
           <LnwTab data={data} week={week} ist={props.ist} befund={props.befund} akteur={akteur} anwesen={props.anwesen != null ? props.anwesen : undefined} antraege={Array.isArray(props.antraege) ? props.antraege : undefined}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
-            darfSchreiben={darfSchreiben("dateien", drole)}
+            darfSchreiben={lnAuditFixAn() ? darfSchreiben("dateien", drole || null, (data && data.stammdaten && data.stammdaten.schreibrechte) || null) : darfSchreiben("dateien", drole)}
             /* 30.09.2026 · P5 (Wortlaut 251) — le rôle et les droits d'écriture
                descendent, pour que l'onglet lise LUI-MÊME le domaine
                « dokument-senden » : l'envoi est ouvert aux quatorze profils,
@@ -771,7 +771,7 @@ export default function LnManagementView(props) {
               tient, et quatre silences donnent « nicht gemessen ».
               ============================================================ */}
           <div data-anker="ln-praesenz-zeit">
-            <Zeiterfassung week={week} sicht="ln" heute={isoDay(new Date())} drole={drole}
+            <Zeiterfassung week={week} sicht="ln" heute={heuteIso()} drole={drole}
               schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
               anwesen={props.anwesen != null ? props.anwesen : null}
               ist={props.ist != null ? props.ist : null}
@@ -815,7 +815,7 @@ export default function LnManagementView(props) {
           LN comme une autre, pas un droit à part. */}
       {seg === "tankbelege" &&
         <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} week={week} toast={toast}
-          darfFreigeben={darfEntscheidungZurueck} />}
+          darfFreigeben={darfEntscheidungZurueck} darfLn={lnSchreibTor} />}
 
       {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
       {/* 14.10.2026, ANC3 — LE FIL DU SAKRA-KANAL PORTE LE NOM DE SON LECTEUR.
@@ -867,8 +867,8 @@ export default function LnManagementView(props) {
         <Sec n="💾" t="EMPFANGENE DATEIEN — BEARBEITEN & LÖSCHEN"
           sub="Leistungsnachweise und vom Kraftstoff übergebene Tankbelege. „Löschen“ entfernt nur die Datei — Status, Namen und Nachweise bleiben erhalten.">
           <h4 className="ln-h4">{tt("LEISTUNGSNACHWEISE")}</h4>
-          {mgmt.liste.filter((e) => e.fileId).length
-            ? mgmt.liste.filter((e) => e.fileId).map((e) => (
+          {(mgmt.liste || []).filter((e) => e.fileId).length
+            ? (mgmt.liste || []).filter((e) => e.fileId).map((e) => (
               <div key={e.key} className="drow">
                 <span className="b w150">{e.title}</span>
                 <span>{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
@@ -901,9 +901,9 @@ export default function LnManagementView(props) {
               rétention posée par la porte serait invisible : un fichier gardé
               que personne ne voit est un fichier détruit, en plus lent.
               ============================================================ */}
-          {mgmt.liste.filter((e) => e.rec && e.rec.dateiPapierkorb).length > 0 && <>
+          {(mgmt.liste || []).filter((e) => e.rec && e.rec.dateiPapierkorb).length > 0 && <>
             <h4 className="ln-h4">🗑 {tt("PAPIERKORB")}</h4>
-            {mgmt.liste.filter((e) => e.rec && e.rec.dateiPapierkorb).map((e) => (
+            {(mgmt.liste || []).filter((e) => e.rec && e.rec.dateiPapierkorb).map((e) => (
               <div key={"korb-" + e.key} className="drow">
                 <span className="b w150">{e.title}</span>
                 <span>{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
@@ -928,7 +928,7 @@ export default function LnManagementView(props) {
                 <span className="grow fns">{tt("Beleg")} {euroOderStrich(b.belegBetrag)} · {tt(b.status)}</span>
                 <button className="linkbtn"
                   onClick={() => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"))}>👁 {tt("öffnen")}</button>
-                <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
+                <button className="linkbtn del" disabled={!lnSchreibTor} title={lnSchreibTor ? undefined : tt("Keine Berechtigung")} onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
               </div>))
             : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Keine Tankbelege mit Datei.")}</div></LeerOderFehlerSchalter>}{(mgmt.tankbelegeImKorb || []).map((b) => (<div key={"korb-" + b.id} className="drow" data-anker="ln.ln-management.tankbeleg-im-papierkorb"><span className="b w150">{b.maName || b.name || ""}</span><span className="grow fns">📎 {b.dateiPapierkorb.fname || tt("Datei")}{b.dateiPapierkorb.grund ? ` · „${b.dateiPapierkorb.grund}“` : ""}{b.dateiPapierkorb.von ? ` · ${b.dateiPapierkorb.von}` : ""} · {tt("im Papierkorb")}</span><button className="linkbtn" data-anker="ln.ln-management.tankbeleg-datei-wiederherstellen" onClick={() => mgmt.tankbelegDateiWiederherstellen(b)}>↩ {tt("Wiederherstellen")}</button></div>))}{/* AB-122 (M1.ba-03) : le retour de la pièce retirée */}
         </Sec>}
@@ -943,7 +943,7 @@ export default function LnManagementView(props) {
                 const d = v.details || {};
                 const bau = d.baustelle || d.zielBaustelle || "";
                 const extra = [
-                  d.wer && `Sakra: ${d.wer}`,
+                  d.wer && `${lnAuditFixAn() ? tt("Sakra") : "Sakra"}: ${d.wer}`,
                   d.grundId && `${tt("Grund")}: ${tt(grundLabel(d.grundId))}`,
                   // Cahier §1 : le Verlauf porte « le motif, lorsqu'il est
                   // obligatoire ». Quatre portes de cet écran l'exigent
@@ -955,12 +955,12 @@ export default function LnManagementView(props) {
                   !d.grundId && v.grund && `${tt("Grund")}: ${v.grund}`,
                   d.note && `„${d.note}“`,
                   d.vonBaustelle && d.zielBaustelle && `${d.vonBaustelle} → ${d.zielBaustelle}`,
-                  d.anzahl && v.aktion === "ln_abgelehnt" && `${d.anzahl}× abgelehnt`,
+                  d.anzahl && v.aktion === "ln_abgelehnt" && `${d.anzahl}× ${lnAuditFixAn() ? tt("abgelehnt") : "abgelehnt"}`,
                   // n°198 : une relance GROUPEE doit dire ce qu elle a couvert.
                   d.sammel && d.anzahl && `${d.anzahl}×`,
                   d.sammel && (d.baustellen || []).length && (d.baustellen || []).join(", "),
                   d.sammel && (d.empfaenger || []).length && `→ ${(d.empfaenger || []).join(", ")}`,
-                  d.art === "tankbeleg" && "Tankbeleg",
+                  d.art === "tankbeleg" && (lnAuditFixAn() ? tt("Tankbeleg") : "Tankbeleg"),
                   // 28.10.2026 · EXT-05b — « nach Abschluss zugeordnet » (Inhaber).
                   verlaufVermerk(d),
                 ].filter(Boolean).join(" · ");
@@ -971,7 +971,7 @@ export default function LnManagementView(props) {
                       <b>{tt(m.label)}</b>{bau ? ` · ${bau}` : ""}
                       {extra && <div className="fns">{extra}</div>}
                     </div>
-                    <span className="fns">{v.akteur} · {v.ts ? new Date(v.ts).toLocaleString(activeLocale()) : ""}</span>
+                    <span className="fns">{v.akteur} · {v.ts ? (lnAuditFixAn() ? berlinZeit(v.ts) : new Date(v.ts).toLocaleString(activeLocale())) : ""}</span>
                   </div>);
               })}</div>
             : <LeerOderFehlerSchalter quelle={LN_KEY}><div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div></LeerOderFehlerSchalter>}
@@ -1024,7 +1024,7 @@ export default function LnManagementView(props) {
 //    · ZEITRAUM  — tous les Kästen d'un Leistungszeitraum von→bis (§131) ;
 //    · A-NUMMER  — tous les Kästen portant l'A-Nummer, éventuellement ∩ Zeitraum (§139).
 // ============================================================
-function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, toast, darfFreigeben = false }) {
+function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, toast, darfFreigeben = false, darfLn = true }) {   // M3 GROS-3 n°4 (clé ln:audit_fix_1208) : `darfLn` faux = gestes grisés, avec le motif ; AUS = true, comme hier
   const [pickFor, setPickFor] = useState(null);   // belegId ciblé
   const [modus, setModus] = useState("manuell");  // manuell | zeitraum | anr
   const [pickKey, setPickKey] = useState("");
@@ -1032,7 +1032,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
   const [tbAnrImZeitraum, setTbAnrImZeitraum] = useState(false);
   const [tbVon, setTbVon] = useState(null);
   const [tbBis, setTbBis] = useState(null);
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(""); const [tbLaeuft, setTbLaeuft] = useState(false); const lnMotiv = darfLn ? undefined : tt("Keine Berechtigung");   // M3 GROS-3 n°26 (clé) : « Zuordnen » occupé tant que la porte travaille
   const offen = tankbelege.filter((b) => !b.zugeordnet); const vorschlaegeOffen = lnStrukturAn() ? tankbelegeTeilen(tankbelege).vorschlaege : [];   // LN-STRUKTUR C-2 (M3 03.12) : un Vorschlag attend une décision — il est « à faire », pas erledigt
   const proKasten = tankbelegeProKasten(lnStrukturAn() ? tankbelege.filter((b) => !vorschlaegeOffen.includes(b)) : tankbelege);
   const kastenTitel = (key) => (kaesten.find((k) => k.key === key) || {}).title || "";
@@ -1159,7 +1159,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
       <textarea className="inp" rows={2} placeholder={tt("Erklärende Notiz (z. B. „Diesel Materialfahrt Lager → Baustelle“)")}
         value={note} onChange={(ev) => setNote(ev.target.value)} />
       <div className="rowbtns">
-        <button className="btn-mini" onClick={() => senden(b)}>{tt("Zuordnen")}</button>
+        <button className="btn-mini" disabled={!darfLn || tbLaeuft} title={lnMotiv} onClick={async () => { if (!lnAuditFixAn()) return senden(b); if (tbLaeuft) return; setTbLaeuft(true); try { await senden(b); } finally { setTbLaeuft(false); } }}>{tt("Zuordnen")}</button>
         <button className="linkbtn" onClick={() => setPickFor(null)}>{tt("Abbrechen")}</button>
       </div>
     </div>);
@@ -1183,10 +1183,10 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         </div>}
       {b.zugeordnet && b.note && <div className="ln-card-z">„{b.note}“</div>}
       <div className="ln-card-actions no-print" data-anker="ln.ln-management.tankbeleg-karte" data-ln-management-key={b.belegId}>
-        <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : <><LnIkon name="baustelle" />{tt("Baustellenkasten zuordnen")}</>}</button>
-        {b.zugeordnet && <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben" data-ln-management-key={b.belegId}>✕ {tt("Zuordnung aufheben")}</button>}
+        <button className="btn-mini" disabled={!darfLn} title={lnMotiv} onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : <><LnIkon name="baustelle" />{tt("Baustellenkasten zuordnen")}</>}</button>
+        {b.zugeordnet && <button className="linkbtn del" disabled={!darfLn} title={lnMotiv} onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben" data-ln-management-key={b.belegId}>✕ {tt("Zuordnung aufheben")}</button>}
         <button className="linkbtn" onClick={() => oeffnen(b)}><LnIkon name="auge" />{tt("öffnen")}</button>
-        <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}><LnIkon name="loeschen" />{tt("Datei löschen")}</button>
+        <button className="linkbtn del" disabled={!darfLn} title={lnMotiv} onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}><LnIkon name="loeschen" />{tt("Datei löschen")}</button>
       </div>
       {PickPanel(b)}
     </div>);
@@ -1204,7 +1204,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         {offen.length
           ? offen.map((b) => Row(b))
           : <div className="okrow">✓ <span>{tt("Alle Tankbelege sind einem Baustellenkasten zugeordnet.")}</span></div>}
-        {lnStrukturAn() && vorschlaegeOffen.map((b) => (<div key={b.belegId} className="drow" data-anker="ln.struktur.tankbeleg-vorschlag" data-ln-management-key={b.belegId}><span className="b w150"><LnIkon name="tank" />{b.maName}</span><span>{eur(b.belegBetrag)}</span><span className="grow fns"><LnIkon name="baustelle" />{kastenTitel(b.baustelleKey) || b.baustelle || ""}</span><span className="wchip amber">{tt("Vorschlag — noch nicht freigegeben")}</span><button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>{darfFreigeben && <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}{darfFreigeben && <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">✕ {tt("verwerfen")}</button>}{PickPanel(b)}</div>))}
+        {lnStrukturAn() && vorschlaegeOffen.map((b) => (<div key={b.belegId} className="drow" data-anker="ln.struktur.tankbeleg-vorschlag" data-ln-management-key={b.belegId}><span className="b w150"><LnIkon name="tank" />{b.maName}</span><span>{eur(b.belegBetrag)}</span><span className="grow fns"><LnIkon name="baustelle" />{kastenTitel(b.baustelleKey) || b.baustelle || ""}</span><span className="wchip amber">{tt("Vorschlag — noch nicht freigegeben")}</span><button className="linkbtn" disabled={!darfLn} title={lnMotiv} onClick={() => start(b)}>✎ {tt("ändern")}</button>{darfFreigeben && <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}{darfFreigeben && <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">✕ {tt("verwerfen")}</button>}{PickPanel(b)}</div>))}
       </Sec>
 
       {proKasten.length > 0 &&
@@ -1231,13 +1231,13 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                       (managementRepository.js), rien ne les appelait. */}
                   {b.vorschlagOffen &&
                     <span className="wchip amber">{tt("Vorschlag — noch nicht freigegeben")}</span>}
-                  <button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>
+                  <button className="linkbtn" disabled={!darfLn} title={lnMotiv} onClick={() => start(b)}>✎ {tt("ändern")}</button>
                   <button className="linkbtn" onClick={() => oeffnen(b)}><LnIkon name="auge" />{tt("öffnen")}</button>
                   {b.vorschlagOffen && darfFreigeben &&
                     <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}
                   {b.vorschlagOffen && darfFreigeben &&
                     <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">✕ {tt("verwerfen")}</button>}
-                  <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben">✕ {tt("aufheben")}</button>
+                  <button className="linkbtn del" disabled={!darfLn} title={lnMotiv} onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben">✕ {tt("aufheben")}</button>
                 </div>))}
               {g.belege.map((b) => <div key={b.belegId + "-p"}>{PickPanel(b)}</div>)}
             </div>))}
@@ -1261,7 +1261,7 @@ function LnPapierZeitraumDialog({ dialog, onClose, onWaehlen }) {
   return (
     <div className="modal-bg" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal" data-anker="ln.papier.zeitraum" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>📎 {tt(LN_PAPIER_DIALOG_TITEL)}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-h"><b>📎 {tt(LN_PAPIER_DIALOG_TITEL)}</b><button className="m-x" aria-label={lnAuditFixAn() ? tt("Schließen") : "Schließen"} onClick={onClose}>{lnAuditFixAn() ? "×" : tt("×")}</button></div>
         <div className="modal-b">
           <div className="fns">{(dialog.box && dialog.box.title) || ""}</div>
           <label className="lbl">{tt("von")}<DatumFeld className="inp" data-anker="ln.papier.zeitraum.von" value={von} onChange={(e) => setVon(e.target.value)} /></label>

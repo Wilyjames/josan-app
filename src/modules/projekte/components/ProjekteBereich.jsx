@@ -10,8 +10,8 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, Suspense, useEffect, useMemo, useState } from "react"; import { lnVersandEinstieg, LnVersandSchirm } from "../lnVersand/lnVersandEinstieg.js";   /* M12 (03.12) OF-2, clé ln:mail_ms_1203 */ import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */ import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
-import { useQuery } from "@tanstack/react-query";
+import { Fragment, Suspense, useEffect, useMemo, useRef, useState } from "react"; import { lnVersandEinstieg, LnVersandSchirm } from "../lnVersand/lnVersandEinstieg.js";   /* M12 (03.12) OF-2, clé ln:mail_ms_1203 */ import { planLaedtNoch, aufPlanLadestand, PLAN_LAEDT_TEXT } from "../../../lib/ladeplan.js";   /* BA-04 · G23 : la lib L-REFUS-8 lue à l'écran */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */ import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
+import { useQuery } from "@tanstack/react-query"; import { fixGros3An } from "../../../lib/fixGros31208.js";   /* M3 08.12 gros-3 n°28/29/31 (projekte:fix_gros3_1208, AUS = comme avant) */
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
@@ -352,7 +352,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         : tt("Nachtrag erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
-  const statusSetzen = async (n, status) => {
+  const ntLaeuft = useRef({}); const statusSetzenEinmal = async (n, s) => { if (!fixGros3An()) return statusSetzen(n, s); if (ntLaeuft.current[n.id]) return; ntLaeuft.current[n.id] = true; try { await statusSetzen(n, s); } finally { delete ntLaeuft.current[n.id]; } };   /* gros-3 n°29 : un pas par Nachtrag à la fois (double appui) */ const statusSetzen = async (n, status) => {
     // §14.1 : l'écran ne fait que proposer les pas possibles — la commande
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
@@ -472,7 +472,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <ZahlFeld className="inp" geld min={0} value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
             <div className="fakt">
               <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
-              <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
+              <button className="btn-dark" onClick={() => anlegen(null)} {...(fixGros3An() && !form.titel.trim() && !form.pnr.trim() ? { disabled: true, title: tt("Titel oder Projekt-Nr angeben") } : {})}>{tt("Anlegen")}</button>
             </div>
           </div>}
           {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
@@ -887,17 +887,17 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <div key={c} className="pj-sm-spalte" data-fn={c} data-leer={(projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && (korr == null || korr === "") && !planIst.stunden[c] ? "1" : undefined}>
                   <span className="pj-sm-kopf">{c}</span>
                   <label className="pj-sm-zelle" data-zeile="soll"><span className="pj-sm-mlbl">{tt("Soll (h)")}</span><TarifFeld className="inp cell w-menge" disabled={!darfProjekt}
-                    aria-label={`${c} · ${tt("Soll (h)")}`} defaultValue={(projekt.sollStunden || {})[c] ?? ""}
-                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></label>
+                    aria-label={`${c} · ${tt("Soll (h)")}`} defaultValue={(projekt.sollStunden || {})[c] ?? ""} onFocus={fixGros3An() ? fokusMerken("soll.h." + c) : undefined}
+                    onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.h." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></label>
                   <label className="pj-sm-zelle" data-zeile="preis"><span className="pj-sm-mlbl">{tt("Preis €/h")}</span><TarifFeld className="inp cell w-betrag" disabled={!darfProjekt}
-                    aria-label={`${c} · ${tt("Preis €/h")}`} defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : ""}
-                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></label>
+                    aria-label={`${c} · ${tt("Preis €/h")}`} defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? kommaText(katalog[c]) : ""} onFocus={fixGros3An() ? fokusMerken("soll.p." + c) : undefined}
+                    onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.p." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></label>
                   <label className="pj-sm-zelle" data-zeile="ist"><span className="pj-sm-mlbl">{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
                     className={"inp cell w-menge" + (ueber ? " ueber" : "") + (korr != null && korr !== "" ? " korr" : "")}
                     disabled={!darfProjekt} aria-label={`${c} · ${tt("Ist (h)")}`}
                     defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : ""}
-                    title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")}
-                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
+                    title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")} onFocus={fixGros3An() ? fokusMerken("soll.i." + c) : undefined}
+                    onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.i." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
                 </div>);
             })}
           </div></div>{CODES.some((c) => (projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && !planIst.stunden[c]) && <button type="button" className="btn-ghost sm pj-sm-mehr no-print" aria-expanded={sollAlle} onClick={() => setSollAlle((x) => !x)}><LinienIcon name="plus" size={16} />{tt(sollAlle ? "Nur belegte Funktionen" : "Funktion")}</button>}
@@ -1118,10 +1118,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       onChange={(e) => setEntscheidGrund((g) => ({ ...g, [n.id]: e.target.value }))} />
                   </label>
                 )}
-                <div className={"kf-lt-akt no-print pj-nt-akt" + (ntMehr[n.id] ? " mehr-offen" : "")}>{darfSchreiben && naechste.filter((s) => s === naechste.find((x) => NT_PRIMAER.includes(x))).map((s) => <button key={s} className="btn-dark sm pj-nt-primaer" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}><LinienIcon name={AKTION_ICON[s] || "check"} size={16} />{tt(AKTION_LABEL[s] || s)}</button>)}
+                <div className={"kf-lt-akt no-print pj-nt-akt" + (ntMehr[n.id] ? " mehr-offen" : "")}>{darfSchreiben && naechste.filter((s) => s === naechste.find((x) => NT_PRIMAER.includes(x))).map((s) => <button key={s} className="btn-dark sm pj-nt-primaer" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzenEinmal(n, s)}><LinienIcon name={AKTION_ICON[s] || "check"} size={16} />{tt(AKTION_LABEL[s] || s)}</button>)}
                   <span className="pj-nt-sek"><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.filter((s) => s !== naechste.find((x) => NT_PRIMAER.includes(x))).map((s) => (
-                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}><LinienIcon name={AKTION_ICON[s] || "punkt"} size={16} />{tt(AKTION_LABEL[s] || s)}</button>))}</span><button type="button" className="btn-ghost sm pj-nt-mehr" aria-expanded={!!ntMehr[n.id]} aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")} onClick={() => setNtMehr((m) => ({ ...m, [n.id]: !m[n.id] }))}>…</button>
+                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzenEinmal(n, s)}><LinienIcon name={AKTION_ICON[s] || "punkt"} size={16} />{tt(AKTION_LABEL[s] || s)}</button>))}</span><button type="button" className="btn-ghost sm pj-nt-mehr" aria-expanded={!!ntMehr[n.id]} aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")} onClick={() => setNtMehr((m) => ({ ...m, [n.id]: !m[n.id] }))}>…</button>
                 </div>{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-07 (K21.17 b) : Zahlungseingang, AUS = rien */}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{/* PN-08 (K21.13) : Nachweis, AUS = rien */}{/* AUD-D14-005 (05.11.2026) : erfasst/Prüfung — modifier (fin du fichier) */}
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}

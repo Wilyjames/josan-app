@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 // (`bilanz`, par jour) et les Boxen (`boxBilanz`). Chaque nombre dit désormais
 // ce qu'il compte : « Rückgaben zu prüfen », « Tage … komplett », « Boxen komplett ».
 
-export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen, laedt = false, mitRe = false }) {   /* LN-ORDRE W1 (12.11) : `mitRe` — sous AN de ln:ordre_kopf les tuiles disparaissent, la tête dit aussi « ohne RE » */   // AUD-D08-410 (05.11.2026, lot E1) : `laedt` — tant que la Dokumentenablage (LN dérivés du plan) se lit, aucun compte (mesuré : « 9 Schichten ohne LN » puis 5 sans geste)
+export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuPruefen = 0, onSchritt, onAnmahnen, anmahnenGesperrt = false, laedt = false, mitRe = false }) {   /* LN-ORDRE W1 (12.11) : `mitRe` — sous AN de ln:ordre_kopf les tuiles disparaissent, la tête dit aussi « ohne RE » */   // AUD-D08-410 (05.11.2026, lot E1) : `laedt` — tant que la Dokumentenablage (LN dérivés du plan) se lit, aucun compte (mesuré : « 9 Schichten ohne LN » puis 5 sans geste)
   const ohneLn = bilanz.ohneLn || 0; const ohneRe = mitRe ? bilanz.ohneRe || 0 : 0;
   const gesamt = bilanz.gesamt || 0;
   const komplett = bilanz.komplett || 0;
@@ -45,7 +45,7 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
         </div>
         <div className="ln-kopf-aktionen no-print">
           {schritt && <button type="button" className="btn-dark" data-anker="ln.kopf-schritt" onClick={() => onSchritt && onSchritt(schritt.seg)}>{schritt.text} →</button>}
-          {typeof onAnmahnen === "function" && <button type="button" className="btn-ghost" data-anker="ln.kopf-anmahnen" onClick={onAnmahnen}>{tt("Fehlende anmahnen")}</button>}
+          {typeof onAnmahnen === "function" && <button type="button" className="btn-ghost" data-anker="ln.kopf-anmahnen" disabled={!!anmahnenGesperrt} title={anmahnenGesperrt ? tt("Keine Berechtigung") : undefined} onClick={onAnmahnen}>{tt("Fehlende anmahnen")}</button>}
         </div>
       </div>
     </header>);

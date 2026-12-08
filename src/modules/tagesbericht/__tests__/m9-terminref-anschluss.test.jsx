@@ -62,7 +62,10 @@ describe("M9 · termin_ref branché dans « Termin senden »", async () => {
   it("③ source : la ligne du patch mot pour mot", () => {
     const src = readFileSync(fileURLToPath(new URL("../components/ZielgespraechTermin.jsx", import.meta.url)), "utf8");
     expect(src).toContain('import { zielgespraechRepository } from "../zielgespraechRepository.js";\nimport { zielgespraechNeuLaden } from "../zielgespraechHooks.js";');
-    expect(src).toContain('    if (r && r.ok) { await zielgespraechRepository.terminRefSchreiben(g, r.id); zielgespraechNeuLaden(); setM({ text: tt("Termin im Chat vorgeschlagen"), fehler: false }); setOffen(false); setId(terminId()); }');
+    // M3 dispo-verw-fix-1208 (08.12, constat 22) : la ligne devient un bloc — même appel, même ordre (vorschlagen → terminRef → neu laden),
+    // et l'inscription au Gespräch est désormais VÉRIFIÉE avant de dire « vorgeschlagen » ; une exception se dit (try/finally).
+    expect(src).toContain('      if (r && r.ok) {\n        let ref = null;\n        try { ref = await zielgespraechRepository.terminRefSchreiben(g, r.id); } catch { ref = { fehler: true }; }\n        zielgespraechNeuLaden(); setOffen(false); setId(terminId());');
+    expect(src).toContain('} catch { setM({ text: tt("Termin nicht gesendet"), fehler: true }); } finally { setLaeuft(false); }');
     expect(src.match(/terminRefSchreiben\(/g)).toHaveLength(1);
   });
 });

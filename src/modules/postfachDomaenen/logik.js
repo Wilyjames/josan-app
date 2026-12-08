@@ -16,7 +16,7 @@
 //  (absent ou toute autre valeur) : rien n'est monté, rien n'est lu, l'app
 //  est celle d'aujourd'hui. A l'allume après la preuve.
 // ============================================================
-import { isoWeek, berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { isoWeek, isoJahr, berlinTag, berlinTageDiff } from "../../lib/dates.js";
 
 export const POSTFACH_SCHALTER = "postfach:domaenen";
 
@@ -106,7 +106,7 @@ export function dringlichkeit(e, jetzt) {
   if (diff == null) return "spaeter";
   if (e.frist && diff < 0) return "ueberfaellig";
   if (diff <= 0) return "heute";
-  if (isoWeek(bezug) === isoWeek(jetzt) && berlinTag(bezug).slice(0, 4) === heute.slice(0, 4)) return "diese_woche";
+  if (isoWeek(bezug) === isoWeek(jetzt) && isoJahr(bezug) === isoJahr(jetzt)) return "diese_woche";   // AUDIT-FIX modB 08.12 (B02) : l'année ISO, pas l'année civile (29.12 et 01.01 dans la même KW 53)
   return "spaeter";
 }
 

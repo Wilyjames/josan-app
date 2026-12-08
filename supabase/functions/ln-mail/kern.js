@@ -315,3 +315,16 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
     text: (r1204.baustelle ? variablenFuellenOhneLuecke : variablenFuellen)(textOverride != null && txt(textOverride) ? textOverride : vorlage.text, werte),
     lns: sortiert, schluessel: inhaltSchluessel(projekt.key, periode.schluessel, sortiert) } };
 }
+
+// ---------------------------------------------------------------- M3 AUDIT C1 (08.12.2026) : le refus « ohne_nummer » qui dit QUOI faire
+/** Le texte du refus « LN ohne Nummer » (réponse de l'Edge et cloche du LN-Management). Deux causes, deux gestes :
+ *  le projet n'a pas de LN-Buchstabe → le poser, puis « Nummer ziehen » ; il en a un → le LN est né sans numéro
+ *  (lettre posée après, panne du tirage) → « Nummer ziehen » dans le LN-Postfach. `anzahl` = LN bloquants. */
+export function ohneNummerMeldung({ buchstabe = "", anzahl = 0 } = {}) {
+  const n = Number(anzahl) || 0;
+  const wie = n === 1 ? "1 freigegebener LN hat" : `${n} freigegebene LN haben`;
+  const kopf = `Nicht gesendet: ${wie} keine Nummer (F/K/L/M) — ohne Nummer geht für diesen Zeitraum nichts hinaus.`;
+  return txt(buchstabe)
+    ? `${kopf} Bitte im LN-Postfach beim betroffenen LN « Nummer ziehen », dann erneut senden.`
+    : `${kopf} Bitte im Projekt den LN-Buchstaben setzen, dann im LN-Postfach « Nummer ziehen » und erneut senden.`;
+}

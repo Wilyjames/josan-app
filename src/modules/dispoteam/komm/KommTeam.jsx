@@ -36,7 +36,7 @@ import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
 import { dispoGruppeRepository, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
 import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { teamServer } from "../../chat/teamRechte.js";
-import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
+import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../../chat/alleKanal.js"; import { alleTestkontoAn, alleTestkontoSperre, alleSendeFehler } from "../../chat/alleTestkonto.js";   /* 18.11 HOTFIX Alle/Testkonto (team:alle_testkonto_hinweis, AUS) */ import GeburtstagKarte from "../../chat/components/GeburtstagKarte.jsx"; import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag as berlinTagKurz, schonGratuliert, feierTexte } from "../../chat/geburtstagFeier.js"; import { glueckwunschSelbstAn, vorschlag as gebVorschlag, andereVorschlaege, fokusAmEnde, vorschlaegeZeigen } from "../../chat/geburtstagSelbst.js";   /* 19.11 HOTFIX (Proprietaire) : le vœu s'écrit soi-même (chat:glueckwunsch_selbst_1119, AUS) */
 import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand, darfBestaetigungVerlangen } from "../../chat/gruppen.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notifications/push.js";
 import { useNotifications } from "../../notifications/hooks.js";
@@ -58,7 +58,7 @@ import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js"; import { dmTerminFaden } from "../../tagesbericht/zielgespraechTermin.js";   // Termin du Zielgespräch (k97p R5, clé tagesbericht:zielgespraech_termin ; AUS : rien lu)
 import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { fixGros3An, postMaFinden, kontoSchluessel, blasenName } from "../../../lib/fixGros31208.js";   /* M3 08.12 : projekte:fix_gros3_1208 (AUS = comme avant), même ligne */
 import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const DispoFaden = faul(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden })), { still: true }); const GruppeBearbeiten = faul(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten })), { still: true }); const DispoGruppeProfil = faul(() => import("./DispoGruppeProfil.jsx"), { still: true });   /* KOMM-12 : le groupe Dispo n'a pas de liste de membres — sa composition EST le rôle ; sa fenêtre est donc la sienne */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
@@ -320,7 +320,7 @@ function blaseDaten(m, { mein, ich, kollege, mitglieder, profile, nurLesen = fal
   return {
     id: m.id, ts: m.ts, art: m.art, dringend: !!m.dringend, zurueckgezogen: !!m.zurueckgezogen, roh: m,
     text: m.art === "audio" ? (m.audio ? "" : "🎤 " + tt("Sprachnachricht")) : (m.titel && m.text && m.titel !== m.text ? m.titel + " — " + m.text : (m.titel || m.text || "")),
-    name: String(name).split(" ")[0] || name, rolle: drole ? DROLE_LABEL[drole] || drole : "", nc: nameFarbe(schl), ac: avatarFarbe(schl), ini: initialen(name),
+    name: blasenName(name, mitglieder), rolle: drole ? DROLE_LABEL[drole] || drole : "", nc: nameFarbe(schl), ac: avatarFarbe(schl), ini: initialen(name),
     // KOMM-DESIGN-6 : l'échéance comme la palette (« Freitag », « Morgen »… — fristTag, comme aufgPanel)
     due: m.faellig ? fristTag(m.faellig) : m.sichtbarAb && m.art === "erinnerung" ? fristTag(m.sichtbarAb) : "",
     verweis: m.verweis || null, datei,
@@ -428,10 +428,10 @@ const MARKE_KEY = "komm.team.ungelesen-markiert";
 const WAND_KEY = "komm.team.wand";
 // 09.11 · KOMM-12 (Proprietaire) : un fond PAR conversation, de CET appareil ; sans choix, le fond général (Einstellungen)
 const FADEN_WAND_KEY = "komm.team.wand.faden";
-function fadenWandLesen() { try { const o = JSON.parse(window.localStorage.getItem(FADEN_WAND_KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } }
-function wandLesen() { try { const w = window.localStorage.getItem(WAND_KEY); return WALLS.includes(w) ? w : WALLS[0]; } catch { return WALLS[0]; } }
-function markeLesen() { try { const a = JSON.parse(window.localStorage.getItem(MARKE_KEY) || "[]"); return new Set(Array.isArray(a) ? a.map(String) : []); } catch { return new Set(); } }
-function markeSchreiben(s) { try { window.localStorage.setItem(MARKE_KEY, JSON.stringify([...s])); } catch { /* stockage indisponible : la marque vit pour la séance */ } }
+function fadenWandLesen(k = FADEN_WAND_KEY) { try { const o = JSON.parse(window.localStorage.getItem(k) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } }
+function wandLesen(k = WAND_KEY) { try { const w = window.localStorage.getItem(k); return WALLS.includes(w) ? w : WALLS[0]; } catch { return WALLS[0]; } }
+function markeLesen(k = MARKE_KEY) { try { const a = JSON.parse(window.localStorage.getItem(k) || "[]"); return new Set(Array.isArray(a) ? a.map(String) : []); } catch { return new Set(); } }
+function markeSchreiben(s, k = MARKE_KEY) { try { window.localStorage.setItem(k, JSON.stringify([...s])); } catch { /* stockage indisponible : la marque vit pour la séance */ } }
  /** rev P067-1 : die Props des Schwarzen Bretts, wenn App sie nicht reicht — dieselbe Regel wie MsgsView (App.jsx:13765) : Name nie die Adresse, Rechte = stammdaten.schreibrechte. */ function antrSchalterEin() { try { return schalterAn(ANTR_SCHALTER); } catch { return false; } } function antrSchalterWert() { try { const k = readFromKarte(); return k && typeof k === "object" && typeof k[ANTR_SCHALTER] === "string" ? k[ANTR_SCHALTER] : ""; } catch { return ""; } }   /* 12.11 Anträge « eigene » */ function brettPropsEigen({ ich, dispoProfiles, data, mitarbeiter, toast }) { const drole = (ich && ich.drole) || "", n = (ich && ich.name) || "", rechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null; const dl = dispoLeser({ email: (ich && ich.email) || "", name: n, drole }, { dispoProfile: dispoProfiles }); const ma = (data && data.stammdaten && data.stammdaten.mitarbeiter) || mitarbeiter || []; return { leser: { istDispo: true, drole, id: dl.id, frueher: dl.frueher, name: (n && !/\S+@\S+/.test(n) ? n : "") || DROLE_LABEL[drole] || "Disposition", schreibRechte: rechte }, darfVerwalten: darfSchreiben("anschlaege", drole, rechte), gesamtMitarbeiter: ma.length, toast, empfaengerQuellen: { mitarbeiter: ma, droles: ["master", ...DROLE_ORDER], istSakra: (m) => isSakraFn(m && m.funktion), dispoProfile: dispoProfiles } }; }
 export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDispoProfiles = null, dispoMsgs, praesenz, onListe = () => {}, toast, go, data = null, showroom = null, darfTodos = false, aufgabenIch = null, mitarbeiter = [], start = "", glockeWer = null, antraege = null, ichAkte = null, panelStart = "chats", week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null, brettProps: brettPropsApp = null, fokusKonvId = null, onFokusVerbraucht = null }) {   // postIch : l'identité Dispo (dispoIch) avec laquelle on répond à un fil MA → Abteilung, comme l'ancien écran
   const rahmen = useRef(null); useEffect(() => () => ENTWURF.clear(), []); const alleTkAn = alleTestkontoAn(); const alleTk = alleTestkontoSperre({ an: alleTkAn, email: ich && ich.email });   /* 18.11 HOTFIX Alle/Testkonto */ const alleSehen = (() => { try { return karteAn(ALLE_SEHEN_SCHALTER); } catch { return false; } })(); const antrLeser = alleSehen && !antraegeHeuteSichtbar(ansichten);   /* 17.11 komm:alle_sehen : un profil sans « antr » LIT (tausch entier, urlaub en dates) et ne décide rien */ const antrSicht = antraegeSichtbar(ansichten, antrSchalterEin()) || alleSehen; const eigenAntr = { maId: (ichAkte && ichAkte.id) || "", name: (ichAkte && ichAkte.name) || (ich && ich.name) || "" }; const antraegeHier = antrLeser ? antraegeFuerAlle(antraege, (a) => (antraegeEigene([a], eigenAntr) || []).length > 0) : antraegeNurEigene(ansichten, antrSchalterWert()) ? antraegeEigene(antraege, eigenAntr) : antraege;   /* 12.11 : sous « eigene », un profil sans « antr » ne voit que ses demandes */ const brettProps = useMemo(() => brettPropsApp || brettPropsEigen({ ich, dispoProfiles, data, mitarbeiter, toast }), [brettPropsApp, ich, dispoProfiles, data, mitarbeiter, toast]);   // rev P067-1 : ohne Props von App baut Team den Leser selbst (Regel von App.jsx:13765)
@@ -454,8 +454,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [rechts, setRechts] = useState("");
   const [menue, setMenue] = useState(null);   // { art: "links" | "zeile", anker, z }
   // « Als ungelesen markieren » (chatMenu) : une marque de CET appareil, comme la palette (c.markUnread) — levée à l'ouverture du fil.
-  const [marke, setMarke] = useState(() => markeLesen());
-  const markeSetzen = (id, an) => setMarke((alt) => { const n = new Set(alt); if (an) n.add(id); else n.delete(id); markeSchreiben(n); return n; });
+  const kontoK = (k) => kontoSchluessel(k, ich && ich.kontoId); const [marke, setMarke] = useState(() => markeLesen(kontoK(MARKE_KEY)));   // gros-3 n°33 : sous la clé, les marques et les fonds de CE compte
+  const markeSetzen = (id, an) => setMarke((alt) => { const n = new Set(alt); if (an) n.add(id); else n.delete(id); markeSchreiben(n, kontoK(MARKE_KEY)); return n; });
   const [spaeter, setSpaeter] = useState(false);
   // KOMM-DESIGN-10 · le bloc du haut, masqué par défaut, mémorisé par appareil (kommAnsicht.js KOPF_KEY).
   // HOTFIX 11.11 (ordre de Proprietaire, « ça s'ouvre avec les menus cachés », en montrant la barre de rubriques) : au bureau et sur
@@ -521,11 +521,11 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [anfLesung, setAnfLesung] = useState(null);
   useEffect(() => { let lebt = true; anforderungenRepository.lesen().then((d) => { if (lebt) setAnfLesung(d || null); }, () => {}); return () => { lebt = false; }; }, []);
   // B14 : le Chat-Hintergrund de CET appareil (store.set('wall') de la palette), le 1er par défaut ; posé sur le fil par --wallc.
-  const [wand, setWandRoh] = useState(() => wandLesen());
-  const [fadenWand, setFadenWandRoh] = useState(() => fadenWandLesen());
+  const [wand, setWandRoh] = useState(() => wandLesen(kontoK(WAND_KEY)));
+  const [fadenWand, setFadenWandRoh] = useState(() => fadenWandLesen(kontoK(FADEN_WAND_KEY)));
   const setFadenWand = (id, w) => setFadenWandRoh((o) => { const n = { ...o }; if (w && WALLS.includes(w)) n[id] = w; else delete n[id];
-    try { window.localStorage.setItem(FADEN_WAND_KEY, JSON.stringify(n)); } catch { /* stockage indisponible : le fond vit pour la séance */ } return n; });
-  const setWand = (w) => { setWandRoh(w); try { window.localStorage.setItem(WAND_KEY, w); } catch { /* stockage indisponible : le fond vit pour la séance */ } };
+    try { window.localStorage.setItem(kontoK(FADEN_WAND_KEY), JSON.stringify(n)); } catch { /* stockage indisponible : le fond vit pour la séance */ } return n; });
+  const setWand = (w) => { setWandRoh(w); try { window.localStorage.setItem(kontoK(WAND_KEY), w); } catch { /* stockage indisponible : le fond vit pour la séance */ } };
   const wandJetzt = (cur && WALLS.includes(fadenWand[cur]) && fadenWand[cur]) || wand;
   const brett = useAnschlaege(useMemo(() => ({ istDispo: true, drole: ich.drole }), [ich.drole]));   const sakraHier = sakraImTeam({ drole: ich.drole, schreibRechte: (data && data.stammdaten && data.stammdaten.schreibrechte) || null, nurLesen: !!nurLesen }); const [sakraStand, setSakraStand] = useState(null); const sakra = sakraHier ? sakraStand : null; const sakraRahmen = useRef(null); const sakraZahl = sakraStand && Array.isArray(sakraStand.nachrichten) ? sakraStand.nachrichten.length : 0; useEffect(() => { if (cur !== FIX.sakra) return undefined; const f = requestAnimationFrame(() => { const m = sakraRahmen.current && sakraRahmen.current.querySelector(".mx-msgs"); if (m) m.scrollTop = m.scrollHeight; }); return () => cancelAnimationFrame(f); }, [cur, sakraZahl]);   /* nav37b : à l'ouverture et à chaque message, le fil va au dernier (la saisie ne le cache plus) */   // HOTFIX 13.11 : le Sakra-Kanal (rôles du domaine « sakra »)
   const [eingaenge, setEingaenge] = useState(null);
@@ -637,7 +637,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
   const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
   const stummZeilen = useMemo(() => new Set([...(gruppe.stumm ? [FIX.team] : []), ...personen.filter((k) => k.email && k.id && stummDm && stummDm.has(String(k.id))).map((k) => "dm:" + k.email)]), [gruppe.stumm, personen, stummDm]);
-  const postMa = postFaden ? maVerz.find((m) => (postFaden.maId && m.id === postFaden.maId) || (postFaden.wer && m.name === postFaden.wer)) || (postFaden.wer ? { id: postFaden.maId || postFaden.wer, name: postFaden.wer } : null) : null;   // 09.11 KOMM-12 : le Mitarbeiter du fil Postfach (gestes de l'en-tête)
+  const postMa = postFaden ? (fixGros3An() ? postMaFinden(maVerz, postFaden) : maVerz.find((m) => (postFaden.maId && m.id === postFaden.maId) || (postFaden.wer && m.name === postFaden.wer))) || (postFaden.wer ? { id: postFaden.maId || postFaden.wer, name: postFaden.wer } : null) : null;   // 09.11 KOMM-12 : le Mitarbeiter du fil Postfach (gestes de l'en-tête)
   const maOffen = maIdAus(cur) && Array.isArray(msgs) ? maVerz.find((m) => m.id === maIdAus(cur)) || ((maFaeden || []).find((f) => f.ma.id === maIdAus(cur)) || {}).ma || null : null;   // 09.11 KOMM-12 : le Mitarbeiter du fil ouvert
   const zeile = mitFoto(zeilenAlle.find((z) => z.id === cur) || (kollege ? { id: cur, art: "dm", titel: wer(kollege), farbe: avatarFarbe(kollege.email), ini: initialen(wer(kollege)) } : null))
     || (maOffen ? { id: cur, maId: maOffen.id, art: "ma", titel: maOffen.name || maOffen.id, farbe: avatarFarbe(maOffen.id), ini: initialen(maOffen.name || "") } : null);
@@ -814,7 +814,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     catch (e) { if (toast) toast(tt((e && e.message) || fehler), "err"); return false; }
     finally { setBusy(false); }
   };  // 10.11 KOMM-12 : le vœu d'anniversaire — la même porte que la saisie du fil Alle (team_alle_senden), id stable.
-  const gebTag = berlinTag();
+  const gebTag = berlinTagKurz();   /* gros-3 n°39 : le jour AAAAMMJJ de geburtstagFeier, pas lib/dates.berlinTag */
   const gebGesendet = (p) => !!ichK && schonGratuliert(alleZ.nachrichten, glueckwunschId(p, gebTag, ichK)); const gebAktiv = () => (gebSelbst && gebEntw && !schonGratuliert(alleZ.nachrichten, gebEntw.id) ? gebEntw : null); const gebSchreiben = (p) => { const v = gebVorschlag(p, gebTag, ichK); setGebEntw((x) => ({ ma: p.ma, id: glueckwunschId(p, gebTag, ichK), andere: andereVorschlaege(p, v.index), vorlage: { text: v.text, n: ((x && x.vorlage && x.vorlage.n) || 0) + 1 } })); }; const gebVorschlagNehmen = (t) => setGebEntw((x) => (x ? { ...x, vorlage: { text: t, n: x.vorlage.n + 1 } } : x));   /* 19.11 HOTFIX : le clic n'envoie RIEN, il remplit la saisie */
   const gratulieren = nurLesen || !alleZ.darfSchreiben || !ichK || alleTk ? null : (p) => {
     if (gebSelbst) { gebSchreiben(p); return; } if (gebBusy) return;
@@ -870,7 +870,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       let dateiId = null, dateiName = null;
       if (datei) {
         const { prepFile, saveFile } = await import("../../../lib/files.js");
-        const pf = await prepFile(datei, 1600); dateiId = neueId(); await saveFile(dateiId, pf); dateiName = pf.name || datei.name;
+        const pf = await prepFile(datei, 1600); dateiId = fixGros3An() ? eingabe.id + "-datei" : neueId(); await saveFile(dateiId, pf); dateiName = pf.name || datei.name;
       }
       const r = await dispoNachrichtenRepository.senden({ ...eingabe, dateiId, dateiName }); dmSendeId.current.id = null;
       if (r && r.aufgabeFehler && toast) toast(tt("Nachricht gesendet — die Aufgabe wurde nicht angelegt"), "warn");
@@ -964,7 +964,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     : wie === "bestaetigen"
     ? mit(async () => { await gruppenServer.bestaetigen(m.id); await gOeffnen(gId); await gLaden(); }, "Nicht bestätigt")
     : mit(async () => {   // AUDIT-1111 komm D1 : comme l'ancien écran (DispoTeamPanel.jsx:489), le todo « dm-aufg-<id> » se ferme aussi ; un refus du todo n'empêche pas le geste d'hier (aucun refus ajouté)
-      const tid = m && m.aufgabe && m.aufgabe.id;
+      const tid = m && m.aufgabe && m.aufgabe.id; if (fixGros3An()) { const r = await dispoNachrichtenRepository.aufgabeErledigt(m.id, { email: ich.email, id: ich.kontoId }); if (tid && r && r.gesetzt) { try { await koordinationRepository.todoStatus({ id: tid, status: "erledigt", wer: ich.name || null, rolle: ich.drole || null }); nachGesteFrisch(["koordination"]); } catch (e) { console.warn("[team] Aufgabe-Todo", e); } } return r; }   /* gros-3 n°11 : le todo se ferme APRÈS le message (projekte:fix_gros3_1208) */
       if (tid) { try { await koordinationRepository.todoStatus({ id: tid, status: "erledigt", wer: ich.name || null, rolle: ich.drole || null }); nachGesteFrisch(["koordination"]); } catch (e) { console.warn("[team] Aufgabe-Todo", e); } }   // Lot 1061-b (AUS : rien)
       return dispoNachrichtenRepository.aufgabeErledigt(m.id, { email: ich.email, id: ich.kontoId });
     }, "Nicht erledigt"));
@@ -993,7 +993,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     } else if (z.id.startsWith("ma:")) {   // AUDIT-1111 komm D2 : comme MaFaden à l'ouverture
       if (!setMsgs || !Array.isArray(msgs)) return;
       const n = maGelesen(msgs, maIdAus(z.id), themen);
-      if (n !== msgs) await setMsgs(n);
+      if (n !== msgs) await (fixGros3An() ? setMsgs((alt) => maGelesen(Array.isArray(alt) ? alt : [], maIdAus(z.id), themen)) : setMsgs(n));   /* gros-3 n°12 : sous la clé, la quittance s'applique à la liste FRAÎCHE (setMsgs relit en cas de collision) */
     } else if (z.id.startsWith("bs:")) {   // AUDIT-1111 komm D2 : comme DispoFaden à l'ouverture (même lecteur, même canal)
       const k = z.id.slice(3);
       await chatRepository.alsGelesen(k, lesId, { kanal: dispoKanal(ich.drole) });
@@ -1015,7 +1015,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       for (const z of offen) if (!z.id.startsWith("ma:")) await gelesenSetzen(z);
       // AUDIT-1111 komm D2 : les fils « ma: » partagent UNE liste (state:msgs) — une seule écriture pour tous, sinon la 2e efface la 1re.
       const ma = offen.filter((z) => z.id.startsWith("ma:"));
-      if (ma.length && setMsgs && Array.isArray(msgs)) { let n = msgs; for (const z of ma) n = maGelesen(n, maIdAus(z.id), themen); if (n !== msgs) await setMsgs(n); }
+      if (ma.length && setMsgs && Array.isArray(msgs)) { let n = msgs; for (const z of ma) n = maGelesen(n, maIdAus(z.id), themen); if (n !== msgs) await (fixGros3An() ? setMsgs((alt) => { let x = Array.isArray(alt) ? alt : []; for (const z of ma) x = maGelesen(x, maIdAus(z.id), themen); return x; }) : setMsgs(n)); }
     }, "Nicht gespeichert");
     else if (toast) toast(tt("Keine ungelesenen Chats"), "info");
   };
@@ -1142,7 +1142,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   let links;
   if (panel === "aufg") links = <AufgabenPanel todos={todos} ich={{ ...(aufgabenIch || {}), drole: ich.drole || "" }} jetzt={jetzt} darfModul={darfTodos} go={go} nurLesen={!!nurLesen} toast={toast} />;
   else if (panel === "outbox") links = <AnforderungenPanel lesung={anfLesung} ansicht={anforderungenAnsicht} busy={busy || !!nurLesen} onVerwalten={() => setPanel("outboxVerwalten")}
-    onErinnern={(ids) => mit(async () => { const n = await anforderungenRepository.erinnern(ids); setAnfLesung(await anforderungenRepository.lesen()); if (toast) toast(tt(erinnertSatz(n)), erinnertSatz(n) === ERINNERT_KEINE ? "warn" : undefined); }, "Nicht gesendet")} />;
+    onErinnern={(ids) => mit(async () => { const n = await anforderungenRepository.erinnern(ids); if (fixGros3An()) { try { setAnfLesung(await anforderungenRepository.lesen()); } catch (e) { console.warn("[komm] Anforderungen relesen", e); } } else setAnfLesung(await anforderungenRepository.lesen());   /* gros-3 n°40 : les rappels partis ne se disent plus « Nicht gesendet » si seule la relecture échoue */ if (toast) toast(tt(erinnertSatz(n)), erinnertSatz(n) === ERINNERT_KEINE ? "warn" : undefined); }, "Nicht gesendet")} />;
   else if (panel === "outboxVerwalten") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => setPanel("outbox")}><Ic n="back" /></button><h1>{tt("Anforderungen")}</h1></div>
     <div className="list"><Suspense fallback={null}><DispoAnforderungen toast={toast} nurLesen={!!nurLesen} mitarbeiter={mitarbeiter} /></Suspense></div></>;
   else if (panel === "outboxNeu") links = <><div className="lh sub"><button className="ib" aria-label={tt("Zurück")} onClick={() => { setPanel("chats"); if (zeile) setAnsicht("thread"); }}><Ic n="back" /></button><h1>{tt("Neue Anforderung")}</h1></div>
@@ -1246,7 +1246,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
               porte container-type, qui deviendrait le bloc conteneur de leur position:fixed. */}
           {(gVerw || dgVerw || alleVerw || weiter || info) && !nurLesen && createPortal(<Suspense fallback={null}>
             {info ? <NachrichtenInfo {...info} onZu={() => setInfo(null)} />
-            : weiter ? <WeiterleitenDialog text={weiter} ziele={weiterZiele(zeilenAlle, { alleDarf: !!alleZ.darfSchreiben }).map((z) => ({ id: z.id, titel: z.titel }))} onSenden={weiterSenden} onZu={() => setWeiter("")} />   /* KOMM-12 ④ : la fenêtre « Weiterleiten » passe par le MÊME portail unique (banc n301) */
+            : weiter ? <WeiterleitenDialog text={weiter} ziele={weiterZiele(zeilenAlle, { alleDarf: !!alleZ.darfSchreiben && !(alleTk && fixGros3An()) }).map((z) => ({ id: z.id, titel: z.titel }))} onSenden={weiterSenden} onZu={() => setWeiter("")} />   /* KOMM-12 ④ : la fenêtre « Weiterleiten » passe par le MÊME portail unique (banc n301) */
             : gVerw && gId && gOffen && gOffen.id === gId && gOffen.verwalter
               ? <GruppeBearbeiten server={gruppenServer} tt={tt} toast={toast} gruppe={gOffen} onZu={() => { setGVerw(false); gOeffnen(gId); gLaden(); }} />
               : dgVerw && cur === FIX.team && gruppe.profil && gruppe.profil.darfVerwalten

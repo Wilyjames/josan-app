@@ -9,16 +9,16 @@
 // ============================================================
 import { memo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { UEBERSICHT_TAGE, uebersichtLaden } from "../clientFehler.js";
+import { UEBERSICHT_TAGE, uebersichtLaden, UEBERSICHT_NICHT_ERLAUBT, uebersichtFehlerText } from "../clientFehler.js";   // AUDIT-FIX modB 08.12 (B05)
 
-function TafelInhalt() {
+function TafelInhalt({ darf = true }) {   // AUDIT-FIX modB 08.12 (B05) : `darf` = miroir de config.write (DiagnoseView) ; sans lui, rien n'est offert
   const [zeilen, setZeilen] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState(null);
   const laden = async () => {
     setLaeuft(true); setFehler(null);
     try { setZeilen(await uebersichtLaden()); }
-    catch (e) { setFehler(String((e && (e.code || e.message)) || e)); }
+    catch (e) { setFehler(uebersichtFehlerText(e)); }   // B05 : une phrase, pas « 42501 »
     finally { setLaeuft(false); }
   };
   return (
@@ -29,9 +29,10 @@ function TafelInhalt() {
       <div className="sec-b">
         <div className="kf-item-z">
           <span>{UEBERSICHT_TAGE} × {tt("Tag")}</span>
-          <button type="button" className="btn klein" disabled={laeuft} onClick={laden}>{tt("Laden")}</button>
+          {darf ? <button type="button" className="btn klein" disabled={laeuft} onClick={laden}>{tt("Laden")}</button>
+            : <span className="hint">{tt(UEBERSICHT_NICHT_ERLAUBT)}</span>}
         </div>
-        {fehler && <div className="hint" role="alert">⚠ <code>{fehler}</code></div>}
+        {fehler && <div className="hint" role="alert">⚠ {tt(fehler)}</div>}
         {zeilen && zeilen.length === 0 && <div className="hint">{tt("Keine Einträge")}</div>}
         {zeilen && zeilen.length > 0 && (
           <table className="dg-log klein">

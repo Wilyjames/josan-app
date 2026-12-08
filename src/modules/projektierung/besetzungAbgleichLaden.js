@@ -13,7 +13,7 @@ import { besetzungAbgleich } from "./besetzungAbgleich.js";
  * Les dossiers des candidats et les réglages de la maison.
  * @param {Array<{id:string}>} kandidaten  rendus par `abgleichKandidaten()`
  * @param {object} repo                    `projektierungRepository` (laden, regelwerkLesen)
- * @returns {Promise<{dossiers:Array<object>, haus:object, fehlend:number}>}
+ * @returns {Promise<{dossiers:Array<object>, haus:object, fehlend:number, hausFehlt:boolean}>}
  */
 export async function abgleichLaden(kandidaten, repo) {
   const liste = Array.isArray(kandidaten) ? kandidaten : [];
@@ -22,7 +22,9 @@ export async function abgleichLaden(kandidaten, repo) {
     repo.regelwerkLesen().catch(() => null),
   ]);
   const dossiers = gelesen.filter((d) => d && !d.fehler && d.dossier).map((d) => d.dossier);
-  return { dossiers, haus: r && !r.fehler && r.werte ? r.werte : {}, fehlend: liste.length - dossiers.length };
+  // audit modA 08.12 : des réglages de la maison NON LUS ne sont pas « aucun réglage » — le calcul garde les valeurs
+  // par défaut (comme avant), mais `hausFehlt` le dit à l'écran au lieu de le taire.
+  return { dossiers, haus: r && !r.fehler && r.werte ? r.werte : {}, fehlend: liste.length - dossiers.length, hausFehlt: !r || !!r.fehler || r.frisch === false };
 }
 
 /**

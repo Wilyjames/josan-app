@@ -68,7 +68,12 @@ export function ersatzZeilen(week) {
  *  Ersatzleute (einer kann an vier Tagen einspringen). */
 export function ersatzListe(week) {
   const zeilen = ersatzZeilen(week);
-  const leute = new Set(zeilen.map((z) => putz(z.abgerechnet).toLowerCase()));
+  // M3 audit-fix 08.12 (27) : deux homonymes sont deux personnes — l'id d'abord ; une case sans id prend l'id que le même
+  // nom porte ailleurs dans la semaine (s'il n'y en a qu'un), sinon le nom en repli.
+  const idsVon = new Map();
+  for (const z of zeilen) if (putz(z.maId)) { const n = putz(z.abgerechnet).toLowerCase(); idsVon.set(n, new Set([...(idsVon.get(n) || []), putz(z.maId)])); }
+  const kopf = (z) => { if (putz(z.maId)) return "id:" + putz(z.maId); const ids = idsVon.get(putz(z.abgerechnet).toLowerCase()); return ids && ids.size === 1 ? "id:" + [...ids][0] : "n:" + putz(z.abgerechnet).toLowerCase(); };
+  const leute = new Set(zeilen.map(kopf));
   const fuer = new Set(zeilen.map((z) => putz(z.gemeldet).toLowerCase()));
   return { zeilen, anzahl: zeilen.length, leute: leute.size, fuer: fuer.size };
 }

@@ -14,7 +14,7 @@ import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { uid } from "../../../lib/format.js";
+import { uid } from "../../../lib/format.js"; import { BERLIN_TZ } from "../../../lib/dates.js";   // audit modA 08.12 : le jour de publication est celui de Berlin
 import { useAnschlaege } from "../hooks.js";
 import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { NUR_BESETZTE_ROLLEN_SCHALTER } from "../logic.js"; import { aushangAnforderungAn, aushangAnforderungBezug } from "../anforderungAusAushang.js";   // F3 C48 (30.11) : l'Anforderung part d'un Aushang · AUDIT2-1113 A2-gestes-10 ; T28 (12.11) : la panne n'est pas « rien »
 
@@ -457,7 +457,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <button className="linkbtn" onClick={() => oeffnenDatei(a)}>📎 {a.dateiName}</button>
                     )}
                     <div className="an-item-f">
-                      <span className="fns">{autorAnzeige(a.von, a.vonRolle)}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
+                      <span className="fns">{autorAnzeige(a.von, a.vonRolle)}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", timeZone: BERLIN_TZ }) : ""}</span>
                       <span className="grow" />
                       {/* n°54 : le ratio ne compte QUE les Mitarbeiter, comme
                           son total. Les lectures de la Disposition existent

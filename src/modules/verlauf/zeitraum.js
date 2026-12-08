@@ -110,3 +110,17 @@ export function mitKorrekturenDerSpanne(liste, spaete = []) {
   if (!dazu.length) return mitKorrekturen(eigen);
   return mitKorrekturen([...eigen, ...dazu]).slice(0, eigen.length);
 }
+
+// ============================================================
+//  AUDIT-FIX modB 08.12.2026 · B13 — LES CHAMPS DE PÉRIODE S'OUVRENT SUR LE JOUR DE BERLIN.
+//  Avant : `new Date()` et ses champs LOCAUX (VerlaufView) — à 00:30 à Berlin un poste en UTC ouvrait sur la veille,
+//  le 01.01 sur l'année d'avant. Le jour vient de `berlinTag` ; la Date LOCALE de ce jour (midi) sert ensuite
+//  aux formateurs locaux existants (isoWochenWert, mois, année), qui rendent alors le calendrier de Berlin.
+// ============================================================
+import { berlinTag } from "../../lib/dates.js";
+export function verlaufHeuteFelder(nun = Date.now()) {
+  const tag = berlinTag(new Date(nun));
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tag || "");
+  const d = m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(nun);
+  return { tag: isoDay(d), woche: isoWochenWert(d), monat: isoDay(d).slice(0, 7), jahr: String(d.getFullYear()) };
+}

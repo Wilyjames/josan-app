@@ -366,12 +366,14 @@ const _bestaetigungRepositoryRoh = {
     // magasin de lecture n'a jamais eu. La même question, posée d'abord.
     const gFehlerVorab = ablehnungGrundFehler(args || {});
     if (gFehlerVorab) throw new Error(tt(gFehlerVorab)); const gesteKey = args && args.schichtKey; args = await planTor(args);   // CONF2-1 (21.11) : la réponse s'écrit sous la clé DU MOMENT — introuvable ou ambiguë : refus, rien d'écrit (planTor.js)
+    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { try { if (e && typeof e === "object" && args && typeof args.schichtKey === "string" && args.schichtKey) { e.schichtKey = args.schichtKey; e.gesteSchichtKey = gesteKey; } } catch { /* n°235 : erreur figée */ } gehalteneAntwortMelden(e, args, melde, schichtDatumText); gehalteneGlockeErledigen(e, args, schichtGlockenErledigen); ohneNetzGehaltenMerken("schicht", args, args.gesteTs || null, vorTor); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
+    // M3 audit-fix 08.12 (14) : le magasin de LECTURE (KV) d'abord, la RPC ensuite. Dans l'ordre d'hier, une RPC passée puis
+    // un KV refusé laissait au serveur une réponse que l'écran ne lit jamais ; ici un KV refusé lève AVANT la RPC.
     if (dualSchreiben())
       await (async () => {
         const zid = args.zuweisungId || await zuweisungIdFinden(args);
         return rpcAntwort({ ...args, zuweisungId: zid });
       })().catch((e) => console.error("[bestaetigung] RPC", e));
-    const vorTor = ohneNetzVorher(); const res = await kv.antwort(args).catch((e) => { try { if (e && typeof e === "object" && args && typeof args.schichtKey === "string" && args.schichtKey) { e.schichtKey = args.schichtKey; e.gesteSchichtKey = gesteKey; } } catch { /* n°235 : erreur figée */ } gehalteneAntwortMelden(e, args, melde, schichtDatumText); gehalteneGlockeErledigen(e, args, schichtGlockenErledigen); ohneNetzGehaltenMerken("schicht", args, args.gesteTs || null, vorTor); throw e; }); ohneNetzMerken("schicht", args, res && res.ts, vorTor);   // CONF2-1 (b) : partie en file hors ligne, la réponse est notée — elle repassera par la porte (conf2RejeuTor.js)
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)

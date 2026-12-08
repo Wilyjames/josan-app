@@ -42,7 +42,7 @@ async function fahre({ an = false, heute = false, mitarbeiter = [], name, abM = 
   const toasts = []; const geschrieben = [];
   const lohnAb = { [mk]: abM };
   const deps = {
-    schalterAn: (k) => an && k === KEY,
+    schalterAn: (k) => an && k === KEY, ft3: () => false,   // M3 08.12 : app:fix_tranche3_1208 AUS
     kastenKarte: () => (an ? { [KEY]: "an" } : {}),
     sd: { mitarbeiter }, abM, lohnAb, mk,
     setLohnAb: (x) => geschrieben.push(x),

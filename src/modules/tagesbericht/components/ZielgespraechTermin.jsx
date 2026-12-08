@@ -33,11 +33,20 @@ export default function ZielgespraechTermin({ g, heute }) {
     );
   }
   const senden = async () => {
+    if (laeuft) return;
     setLaeuft(true);
-    const r = await terminVorschlagen({ personId: g.profil_id, datum, zeit: zeit || "", ort, id });
-    setLaeuft(false);
-    if (r && r.ok) { await zielgespraechRepository.terminRefSchreiben(g, r.id); zielgespraechNeuLaden(); setM({ text: tt("Termin im Chat vorgeschlagen"), fehler: false }); setOffen(false); setId(terminId()); }
-    else setM({ text: (r && r.fehler) || tt("Termin nicht gesendet"), fehler: true });
+    // M3 audit-fix 08.12 (22) : une exception (réseau) ne reste plus muette, le bouton se rend toujours, et l'inscription
+    // du Termin au Gespräch (terminRefSchreiben) se vérifie avant de dire « vorgeschlagen ».
+    try {
+      const r = await terminVorschlagen({ personId: g.profil_id, datum, zeit: zeit || "", ort, id });
+      if (r && r.ok) {
+        let ref = null;
+        try { ref = await zielgespraechRepository.terminRefSchreiben(g, r.id); } catch { ref = { fehler: true }; }
+        zielgespraechNeuLaden(); setOffen(false); setId(terminId());
+        setM(ref && ref.fehler ? { text: tt("Termin im Chat vorgeschlagen — am Gespräch aber nicht vermerkt. Bitte neu laden und prüfen."), fehler: true }
+          : { text: tt("Termin im Chat vorgeschlagen"), fehler: false });
+      } else setM({ text: (r && r.fehler) || tt("Termin nicht gesendet"), fehler: true });
+    } catch { setM({ text: tt("Termin nicht gesendet"), fehler: true }); } finally { setLaeuft(false); }
   };
   return (
     <div className="tb-zg-teil" id={basis} role="group" aria-labelledby={basis + "-t"}>

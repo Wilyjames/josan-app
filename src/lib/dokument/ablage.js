@@ -658,7 +658,7 @@ const _ablageRoh = {
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
-    const nein = wache("nachfuehren");
+    const nein = wache("nachfuehren"); const c1Args = arguments[0] || {}; const c1Nach = async (dok, antwort) => { const mit = await lnNummerNachzug(dok, c1Args.lnNummerHolen); if (!mit) return antwort; await sSet(DOKUMENTE_KEY, setze(liste, mit), nurDok(mit, ohneGeste)); schnappMerken(setze(liste, mit)); invalidierenOderMerken(gebuendelt); dokumentSpur("ln_nummer_nachgezogen", mit, { nummer: mit.lnNummer, projekt: mit.lnProjekt || null }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null); if (typeof c1Args.lnNummerZuordnen === "function") { const z = c1Args.lnNummerZuordnen; void Promise.resolve().then(() => z(mit)).catch(() => {}); } return { ...antwort, dokument: mit, lnNummerNachgezogen: mit.lnNummer }; };   // M3 AUDIT C1 (08.12) : un LN Büro né SANS numéro le tire au prochain passage (chaîne inchangée : la fiche reçoit son numéro sur place ; version neuve : plus bas) — jamais un second
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
     const liste = (gebuendelt && liesSchnappschuss()) || await lies();   // R3.5.5 : im Durchgang der Schnappschuss (CAS schützt)
@@ -673,7 +673,7 @@ const _ablageRoh = {
       .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407 (04.11.2026) : l'identité suit les Schichten, pas la position du Kasten
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
       .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
-    const letzte0 = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null; const d4 = lnFolgeLnAn() && istLnwVorlage(vorlage) ? folgeLnPlan(kandidaten, { tabellen, sids, ohneGeste }) : { art: "normal" }; if (d4.art === "archiviert" || d4.art === "eingefroren") return { art: "unveraendert", dokument: d4.dokument, [d4.art]: true }; if (d4.art === "folge") { tabellen = d4.tabellen; sids = d4.sids; } const letzte = d4.art === "folge" ? d4.basis : letzte0;   // P75 · QCM D4 (folgeLn.js, AN ln:folge_ln ; AUS : d4 = normal, la base d'hier) : signierte Fassung eingefroren, neue Tage in den Folge-LN, archivierte Kette ohne Geste nicht nachgeführt   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
+    const letzte0 = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null; const d4 = lnFolgeLnAn() && istLnwVorlage(vorlage) ? folgeLnPlan(kandidaten, { tabellen, sids, ohneGeste }) : { art: "normal" }; if (d4.art === "archiviert" || d4.art === "eingefroren") return c1Nach(d4.dokument, { art: "unveraendert", dokument: d4.dokument, [d4.art]: true }); if (d4.art === "folge") { tabellen = d4.tabellen; sids = d4.sids; } const letzte = d4.art === "folge" ? d4.basis : letzte0;   // P75 · QCM D4 (folgeLn.js, AN ln:folge_ln ; AUS : d4 = normal, la base d'hier) : signierte Fassung eingefroren, neue Tage in den Folge-LN, archivierte Kette ohne Geste nicht nachgeführt   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
     const jetzt = String(am || "").trim() || new Date().toISOString(); if (!letzte && arguments[0] && arguments[0].keineGeburt === true) return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };   /* HOTFIX LN-ZEITRAUM 11.11 · P3 P74 : sur la même ligne (ablage.js est cité par numéro de ligne) */ // : interrupteur « sur commande » EIN — le Wochenplan ne fait rien naître (planFolger.js#planFolgerAufKommando)
     if (!letzte) {
       const dok = neuesDokument({
@@ -690,8 +690,8 @@ const _ablageRoh = {
     // champ que `normDokument` complète ne doit pas passer pour un changement.
     zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
-    if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return { art: "unveraendert", dokument: letzte }; if (nurGeburt) return { art: "unveraendert", gehalten: true, dokument: letzte };   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
-    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn(),
+    if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return c1Nach(letzte, { art: "unveraendert", dokument: letzte }); if (nurGeburt) return c1Nach(letzte, { art: "unveraendert", gehalten: true, dokument: letzte });   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
+    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() && !(lnAuditFixAn() && String(letzte.lnProjekt || "").trim()),   /* M3 AUDIT C17 (clé ln:audit_fix_1208) : AN, un LN Büro (lnProjekt) ne reprend pas la Freigabe de vN — elle porte le PDF de vN (nachher.dateiId), que ln_mail_lns enverrait pour vN+1 */
       nurBeiAenderung: { akte: nummer, zeitraum } });   // DOK-SCHLANK B : la seconde serrure (objekt.js#neueVersion) — le contenu doit AVOIR changé
     // La seconde serrure dit la MÊME chose que la première, et de la même
     // façon : « unveraendert », pas un refus. Deux serrures qui donneraient
@@ -700,18 +700,18 @@ const _ablageRoh = {
     // refus là où il attend un non-événement. Retirer l'une OU l'autre laisse
     // donc le comportement intact ; il faut retirer les DEUX pour refaire
     // naître les 674 versions vides.
-    if (r.refus && r.refus.code === "inhalt_unveraendert") return { art: "unveraendert", dokument: letzte };
+    if (r.refus && r.refus.code === "inhalt_unveraendert") return c1Nach(letzte, { art: "unveraendert", dokument: letzte });
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}),
-      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) };   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
+      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) }; const c1Neu = await lnNummerNachzug(neu, c1Args.lnNummerHolen); if (c1Neu) neu.lnNummer = c1Neu.lnNummer;   // M3 AUDIT C1 : la version neuve d'un LN Büro sans numéro le tire (jamais un second : lnNummerNoetig)   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // l-revue-b (11.11.2026), sœur de P020-F2 : une VERSION née sans geste est signée de la machine, pas de la personne connectée
     await vorgaengerAuslagern(letzte, setze(liste, neu));   // DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
-    return { art: "neue_version", dokument: neu };
+    if (c1Neu && typeof c1Args.lnNummerZuordnen === "function") { const z = c1Args.lnNummerZuordnen; void Promise.resolve().then(() => z(neu)).catch(() => {}); } return { art: "neue_version", dokument: neu };   // M3 AUDIT C1 : le numéro tiré s'inscrit au journal, sans l'attendre
   },
 
   /** Range une fiche déjà composée (mise à jour d'un brouillon vivant). Refuse
@@ -1696,7 +1696,7 @@ const _ablageRoh = {
 
   /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage) */
-  async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null } = {}) {
+  async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null, lnNummerHolen = null } = {}) {   // M3 AUDIT C1 : `lnNummerHolen` (facultatif) — la version neuve d'un LN Büro sans numéro le tire
     const nein = wache("versionAnlegen");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1711,8 +1711,8 @@ const _ablageRoh = {
       return { refus: refus("schon_nachfolger", { id: alt.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
     }
     const jetzt = new Date().toISOString();
-    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() });   // P76 · QCM K10.16b (AUS : la reprise d'hier)
-    if (r.refus) return r;
+    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() && !(lnAuditFixAn() && String(alt.lnProjekt || "").trim()) });   /* M3 AUDIT C17 (clé ln:audit_fix_1208) */   // P76 · QCM K10.16b (AUS : la reprise d'hier)
+    if (r.refus) return r; { const m = await lnNummerNachzug(r.dokument, lnNummerHolen); if (m) r.dokument.lnNummer = m.lnNummer; }   // M3 AUDIT C1
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
@@ -2639,4 +2639,4 @@ function rueckmeldungUrheber(alt, d, von) {
 // Import placé ici : les imports ESM sont remontés, leur place dans le fichier ne change rien.
 import { strengAktiv } from "./schonUnterwegsStreng.js";
 // Import placé ici, comme son frère : P52(2) = A18, la demande « feld » sous « dateien » (exemption nommée).
-import { feldRechtAktiv, istEmpfaengerDesDokuments } from "./korrekturFeldRecht.js";
+import { feldRechtAktiv, istEmpfaengerDesDokuments } from "./korrekturFeldRecht.js"; import { lnNummerNachzug } from "./lnNummerNachzug.js"; import { lnAuditFixAn } from "../../modules/ln/auditFix1208.js";   // M3 AUDIT C17   // M3 AUDIT C1 (08.12) : le numéro d'un LN Büro né sans lui

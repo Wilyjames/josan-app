@@ -16,6 +16,7 @@
 //  fait lever — rien ne s'affaiblit en silence. Absent du texte (toutes les paires à 0) : le texte n'est pas ce fichier.
 //  Généré depuis le diff 5a569445de → m13/ln-format-1204 ; à régénérer si ces fichiers changent encore.
 // ============================================================
+import { vorGros3 } from "./_ln-gros3-1208.js";   // M3 gros-3 (08.12) : la couche la plus récente se défait en premier
 export const PAARE_M13 = Object.freeze({
  "LnManagementView.jsx": [
   [
@@ -291,6 +292,7 @@ export const PAARE_M13 = Object.freeze({
 
 /** Le texte sans le format LN de M13 (les trois fichiers, ou leur concaténation). */
 export function vorM13(s) {
+  s = vorGros3(s);   // M3 gros-3 (08.12) : les correctifs de la vue LN d'abord défaits (paires exactes, _ln-gros3-1208.js)
   for (const [datei, paare] of Object.entries(PAARE_M13)) {
     const anzahl = paare.map(([jetzt]) => s.split(jetzt).length - 1);
     if (anzahl.every((n) => n === 0)) continue;

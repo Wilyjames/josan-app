@@ -161,3 +161,13 @@ export function papierkorbBueroGesperrt(roh, drole) {
 export function papierkorbBueroVerweigert(e) {
   return !!e && (e.hint === "ln:projekt_buero_1203" || String(e.message || "").includes("ln_projekt_buero_verweigert"));
 }
+
+// ============================================================
+//  AUDIT-FIX modB 08.12.2026 · B01 — CE QUE L'ÉCRAN DIT DE LA SUPPRESSION DÉFINITIVE.
+//  Depuis 20261111302000 (PK-7, décision n° 23 « on archive, jamais de DELETE »), les deux portes
+//  (`papierkorb_endgueltig_archivieren`, et `papierkorb_leeren` en repli) copient la ligne ENTIÈRE dans
+//  `papierkorb_verfallen` avant de la retirer. L'écran disait encore « dieser Griff schreibt keine Sicherung » :
+//  faux. Les deux phrases vivent ici (un composant n'exporte que des composants).
+// ============================================================
+export const PAPIERKORB_HINWEIS = "Gelöschte Einträge liegen hier zuerst. Nach 30 Tagen holt sie ein täglicher Lauf heraus und legt sie vorher in eine Sicherung. Der Administrator kann einen Eintrag ausdrücklich endgültig löschen — auch dann wird er vorher im Archiv gesichert, ist hier aber nicht mehr wiederherstellbar.";
+export const PAPIERKORB_ENDGUELTIG_DETAILS = "Dieser Eintrag verlässt den Papierkorb sofort. Er wird vorher vollständig im Archiv gesichert, kann hier aber nicht mehr wiederhergestellt werden — aus dem Papierkorb gibt es keinen Weg zurück.";
