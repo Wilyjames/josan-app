@@ -17,17 +17,17 @@ import { baustelleDesTages } from "../../modules/audit/maMeldung.js";
 const MONTAG = new Date(2026, 11, 7);   // Mo 07.12.2026 (lokal, wie der Plan)
 const zelle = (name, maId) => ({ perDay: { 0: { gemeldet: name, maId } } });
 const WOCHE = { monday: MONTAG, blocks: [
-  { titles: ["Bahnhof Nord"], days: { 0: { uhrzeit: "07:00-16:00" } }, pers: [zelle("Ivan P.", "ma-1")] },
-  { titles: ["Brücke Süd"], days: { 0: { uhrzeit: "07:00-16:00" } }, pers: [zelle("Ivan P.", "ma-2")] },
+  { titles: ["Bahnhof Nord"], days: { 0: { uhrzeit: "07:00-16:00" } }, pers: [zelle("MA-Homonym", "ma-1")] },
+  { titles: ["Brücke Süd"], days: { 0: { uhrzeit: "07:00-16:00" } }, pers: [zelle("MA-Homonym", "ma-2")] },
 ] };
 
 describe("B11 · die Id vor dem Namen", () => {
   it("ma-2 bekommt SEINE Baustelle, nicht die des gleichnamigen ma-1", () => {
-    expect(baustelleDesTages([WOCHE], "Ivan P.", "2026-12-07", "ma-2")).toBe("Brücke Süd");
-    expect(baustelleDesTages([WOCHE], "Ivan P.", "2026-12-07", "ma-1")).toBe("Bahnhof Nord");
+    expect(baustelleDesTages([WOCHE], "MA-Homonym", "2026-12-07", "ma-2")).toBe("Brücke Süd");
+    expect(baustelleDesTages([WOCHE], "MA-Homonym", "2026-12-07", "ma-1")).toBe("Bahnhof Nord");
   });
   it("ohne Id (alte Aufrufer) : wie bisher über den Namen", () => {
-    expect(baustelleDesTages([WOCHE], "Ivan P.", "2026-12-07")).toBe("Bahnhof Nord");
+    expect(baustelleDesTages([WOCHE], "MA-Homonym", "2026-12-07")).toBe("Bahnhof Nord");
   });
   it("das Formular reicht me.id weiter", () => {
     const s = readFileSync("src/modules/audit/components/MaAbweichungMelden.jsx", "utf8");

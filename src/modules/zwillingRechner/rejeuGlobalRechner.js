@@ -141,7 +141,7 @@ export function globalRechnenNetz(verlauf, a, { takt = 15, gesamt = 1, fortschri
     s.kette = new Promise((r) => { frei = r; });
     await vorher;
     if (ab) { frei(); throw { abgebrochen: true }; }
-    if (sitzung !== s) { frei(); s = sitzungFuer(verlauf); if (!s) return aufFaden(); const v2 = s.kette || Promise.resolve(); s.kette = new Promise((r) => { frei = r; }); await v2; }   // la session est morte entre-temps (Abbrechen, panne) : une neuve
+    if (sitzung !== s) { frei(); s = sitzungFuer(verlauf); if (!s) return aufFaden(); const v2 = s.kette || Promise.resolve(); s.kette = new Promise((r) => { frei = r; }); await v2; if (ab || sitzung !== s) { frei(); throw { abgebrochen: true }; } }   // revue M3 : re-vérifié après l attente ; la session est morte entre-temps (Abbrechen, panne) : une neuve
     try {
       if (!s.bereit) {
         if (!(await senden(s, () => !ab && sitzung === s, ruhe))) throw { abgebrochen: true };
