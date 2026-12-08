@@ -26,6 +26,8 @@
 //  le VRAI hook et le VRAI écran (rendu serveur), un `fetch` de banc, les faux
 //  timers de vitest. Aucun réseau. DONNÉES INVENTÉES.
 // ============================================================
+// MOTIF ALLUMAGE 08.12.2026 (M3) : `netz:lese_reprise_einmal_1123` (A1) est AN en prod — un GET répondu 503 ne part plus
+// que 2 fois (0 s, +1 s) : le squelette ne dure plus 7 s / 14 s mais ~1 s / ~2 s. Ce banc pose A1 AN et décrit cela.
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
 import { Buffer } from "node:buffer";
 import { createElement } from "react";
@@ -37,7 +39,7 @@ const LS = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, 
 const json = (body, status) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 let antwort = () => json({ message: "bank" }, 503);
-let ST; let RS; let QC; let QO; let VB; let KARTE; let verlauf; let schalter = {};
+let ST; let RS; let QC; let QO; let VB; let KARTE; let LR; let verlauf; let schalter = {};
 
 beforeAll(async () => {
   vi.stubGlobal("localStorage", LS);
@@ -66,10 +68,12 @@ beforeAll(async () => {
   VB = (await import("../../modules/verwaltung/components/VerwaltungBereich.jsx")).default;
   KARTE = await import("../../lib/schalterKarte.js");
   ST = await import("../../lib/storage.js");
+  await import("../../data/backendFlag.js");   // il pose SON lecteur d'A1 : on pose le nôtre après lui (beforeEach)
+  LR = await import("../../data/leseReprise.js");
   verlauf = await import("../../lib/verlauf.js");
   verlauf.setVerlaufAkteur({ name: "Verwaltung", rolle: "verwaltung", drole: "verwaltung" });
 }, 120000);
-afterAll(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+afterAll(() => { LR._leseRepriseFuerBank(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 
 let ab = null; let t0 = 0;
 beforeEach(() => {
@@ -77,6 +81,7 @@ beforeEach(() => {
   // chaque test part d'une maison qui n'a rien lu (ni valeur, ni version, ni miroir)
   for (const k of Object.keys(ST.MEM)) delete ST.MEM[k]; ST.kontoWerteVergessen(); ST.spiegelVergessen();
   KARTE.schalterLeserSetzen(() => schalter);
+  LR._leseRepriseFuerBank(); LR.leseRepriseSchalterSetzen((k) => k === LR.LESE_REPRISE_SCHALTER);   // A1 AN, comme en prod
   vi.useFakeTimers(); t0 = Date.now();
 });
 // Les reprises encore en vol (postgrest-js, partagées en vol par supabase.js) finissent AVANT que
@@ -127,7 +132,7 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
     }, 60000);
   }
 
-  it("déjà lue une fois (miroir, version connue) : erreur en ≤ 3 s ; le miroir, rendu à 14 s, prend sa place", async () => {
+  it("déjà lue une fois (miroir, version connue) : en ≤ 3 s l'écran sort du squelette ; le miroir (rendu vers 2 s sous A1) est à l'écran, sans erreur", async () => {
     schalter = { "personal:lese_reprise_1122": "an" };
     antwort = (url) => (url.includes("state%3Averwaltung")
       ? json({ value: JSON.stringify({ dokumentTypen: [{ id: "t-m", name: "BANC-Spiegel", kategorie: "schein" }] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
@@ -139,10 +144,9 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
     t0 = Date.now(); oeffnen();
     const aus = await bisAusDemSkelett(3000);
     expect(aus).not.toBeNull(); expect(aus).toBeLessThanOrEqual(3000);
-    expect(erneutKnopf(schirm())).toBe(true);
-    await vi.advanceTimersByTimeAsync(12000);
+    await vi.advanceTimersByTimeAsync(3000 - (Date.now() - t0));
     const h = schirm();
-    expect(erneutKnopf(h), "le dernier état connu a remplacé l'erreur").toBe(false);
+    expect(erneutKnopf(h), "à 3 s, le dernier état connu est là, pas l'erreur").toBe(false);
     expect(h).toContain("BANC-Spiegel");
   }, 60000);
 
@@ -163,8 +167,8 @@ describe("n°145 · AN : la lecture tombe → l'erreur se dit en ≤ 3 s, avec �
   }, 60000);
 });
 
-describe("n°145 · AUS : l'écran d'aujourd'hui, à l'identique", () => {
-  it("MESURE · déjà lue une fois (version connue) : la tête de version PUIS la lecture sont rejouées — 14 s de squelette", async () => {
+describe("n°145 · AUS (personal:lese_reprise_1122), A1 AN : une seule reprise par lecture", () => {
+  it("MESURE · déjà lue une fois (version connue) : la tête de version PUIS la lecture, une reprise chacune — 2,25 s de squelette (14 s avant A1)", async () => {
     antwort = (url) => (url.includes("state%3Averwaltung")
       ? json({ value: JSON.stringify({ dokumentTypen: [] }), version: 5, updated_at: "2026-11-22T00:00:00Z" }, 200)
       : json(null, 200));
@@ -174,19 +178,19 @@ describe("n°145 · AUS : l'écran d'aujourd'hui, à l'identique", () => {
     antwort = () => json({ message: "bank" }, 503);
     t0 = Date.now(); oeffnen();
     const aus = await bisAusDemSkelett(20000);
-    expect(aus, "ms de squelette, lecture déjà faite une fois").toBe(14000);
+    expect(aus, "ms de squelette, lecture déjà faite une fois").toBe(2250);
   }, 60000);
 
   for (const wert of [undefined, "aus", true, "ein"]) {
-    it(`clé ${JSON.stringify(wert)} : 503 → squelette jusqu'à 7 s, puis aucun bouton`, async () => {
+    it(`clé ${JSON.stringify(wert)} : 503 → squelette ~1 s (7 s avant A1), puis aucun bouton`, async () => {
       schalter = wert === undefined ? {} : { "personal:lese_reprise_1122": wert };
       antwort = () => json({ message: "bank" }, 503);
       oeffnen();
-      await vi.advanceTimersByTimeAsync(3000);
-      expect(imSkelett(schirm()), "à 3 s : encore le squelette").toBe(true);
-      await vi.advanceTimersByTimeAsync(4500);
+      await vi.advanceTimersByTimeAsync(500);
+      expect(imSkelett(schirm()), "à 0,5 s : encore le squelette").toBe(true);
+      await vi.advanceTimersByTimeAsync(1500);
       const h = schirm();
-      expect(imSkelett(h), "à 7,5 s : sorti").toBe(false);
+      expect(imSkelett(h), "à 2 s : sorti").toBe(false);
       expect(erneutKnopf(h), "aucun « Erneut versuchen »").toBe(false);
     }, 60000);
   }
