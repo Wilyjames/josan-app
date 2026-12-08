@@ -180,3 +180,29 @@ describe("C1 : un LN Büro né SANS numéro le reçoit, jamais un second", () =>
     expect(K.ohneNummerMeldung({ anzahl: 1 })).toContain("F/K/L/M");
   });
 });
+
+describe("C25 sous AN (l'état livré) : l'écran du LN-Manager", () => {
+  it("la règle tranche → aucune question ; vraie ambiguïté (même A-Nummer) → « Mehrere Büro-Projekte: bitte zuordnen » et un bouton par projet", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const PB = await import("../../modules/ln/projektBuero.js");
+    const AF = await import("../../modules/ln/auditFix1208.js");
+    const { default: LnwVorbereitung } = await import("../../modules/ln/components/LnwVorbereitung.jsx");
+    PB.lnProjektBueroSetzen(true); AF.lnAuditFixSetzen(true);
+    try {
+      const KOPF = { baustelle: "P-Musterhalt", anr: "A-999001", pnr: "P-2026-77", auftraggeber: "P-Muster Bahn GmbH" };
+      const einsatz = (tag) => ({ id: "E-" + tag, name: "P-Sakra Muster", funktion: "150 SA", zweitfunktion: "", status: "", weekTag: "15.06-21.06.26", block: 0, tag, sid: "s-" + tag,
+        datum: "2026-06-1" + (5 + tag), von: "06:00", bis: "14:30", uhrzeit: "06:00-14:30", baustelle: "P-Musterhalt", kunde: "InfraGO", anr: "A-999001" });
+      const html = (bp) => renderToStaticMarkup(createElement(LnwVorbereitung, { stammdaten: { mitarbeiter: [{ id: "m1", name: "P-Sakra Muster" }], kundenStammdaten: [{ name: "InfraGO" }] },
+        kundeName: "InfraGO", ist: null, kopf: KOPF, einsaetze: [einsatz(0), einsatz(1)], dokumente: [], darfSchreiben: true, sakra: "P-Sakra Muster",
+        onEntwurfAnlegen: () => null, onSenden: () => null, bueroProjekte: bp }));
+      const M = PB.LN_MODUS_INFRAGO_BUERO;
+      const entschieden = html([{ id: "p-a", name: "P-A", anrs: ["A-999001"], ln_modus: M }, { id: "p-b", name: "P-B", baustellen: ["P-Musterhalt"], ln_modus: M }]);
+      expect(entschieden).not.toContain("Mehrere Büro-Projekte: bitte zuordnen");
+      const zweifel = html([{ id: "p-a", name: "P-A", anrs: ["A-999001"], ln_modus: M }, { id: "p-c", name: "P-C", anrs: ["A-999001"], ln_modus: M }]);
+      expect(zweifel).toContain("Mehrere Büro-Projekte: bitte zuordnen");
+      expect(zweifel).toContain('data-testid="lnwv-buero-wahl-p-a"');
+      expect(zweifel).toContain('data-testid="lnwv-buero-wahl-p-c"');
+    } finally { PB.lnProjektBueroSetzen(null); AF.lnAuditFixSetzen(null); }
+  });
+});

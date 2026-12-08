@@ -3,7 +3,7 @@
 //  ln:vorbereitet_nur_auf_wunsch / ln:auf_kommando), ⑤ la VRAIE porte `dokumentAblage.freigeben` refuse un LN Büro
 //  sans la signature du bureau. Clé ln:projekt_buero_1203 ; AUS = aujourd'hui. Magasin en mémoire, fixtures P-.
 // ============================================================
-import { describe, it, expect, afterEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { emptyBlock } from "../../woche.js";
 import { checklisteGrappen } from "../../checkliste.js";
 
@@ -48,7 +48,12 @@ function speicher() {
     },
   });
 }
-afterEach(() => { vi.unstubAllGlobals(); });
+// M3 AUDIT C25 (08.12.2026, allumage) — motif : ce banc décrit la règle OF-1 d'avant C25 (« plusieurs projets Büro : jamais de choix
+// automatique »). Sous ln:audit_fix_1208 AN (l'état livré), C25 choisit par la règle déterministe (ordre de la propriétaire) :
+// prouvé AN par src/__tests__/m3-ln-audit-1208/c25-*. Ici la clé est donc posée AUS, explicitement ; rien d'autre ne change.
+const AF1208 = await import("../../../modules/ln/auditFix1208.js");
+beforeEach(() => { AF1208.lnAuditFixSetzen(false); });
+afterEach(() => { vi.unstubAllGlobals(); AF1208.lnAuditFixSetzen(null); });
 
 async function module() {
   const PF = await import("../planFolger.js");

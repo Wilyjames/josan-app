@@ -17,8 +17,10 @@ const AF = await import("../../modules/ln/auditFix1208.js");
 afterEach(() => { AF.lnAuditFixSetzen(null); });
 
 describe("la clé ln:audit_fix_1208", () => {
-  it("AUS par défaut ; seul le forçage du banc ou « an » allume", () => {
-    expect(AF.lnAuditFixAn()).toBe(false);
+  it("la carte décide (sans carte : AUS) ; le forçage du banc l'emporte", async () => {
+    const { readFromKarte } = await import("../../data/backendFlag.js");   // 08.12 (allumage) : la suite se joue aussi carte AN
+    expect(AF.lnAuditFixAn()).toBe((readFromKarte() || {})["ln:audit_fix_1208"] === "an");
+    AF.lnAuditFixSetzen(false); expect(AF.lnAuditFixAn()).toBe(false);
     AF.lnAuditFixSetzen(true); expect(AF.lnAuditFixAn()).toBe(true);
     expect(SRC("docs/schalter/ln-audit-fix-1208.md")).toContain("ln:audit_fix_1208");
   });
@@ -145,6 +147,7 @@ describe("C23 : Zahlungseingang", () => {
     const B = await import("../../modules/ln/rechnungBezahlt.js");
     const z = { k1: { nr: "R-1", bestaetigt: true } };
     const jetzt = "2026-12-08T10:00:00Z";
+    AF.lnAuditFixSetzen(false);   // AUS forcé : la suite se joue aussi carte AN (allumage 08.12)
     expect(B.bezahltAnwenden(z, { nr: "R-1", datum: "2026-12-09", jetzt }).datum).toBe("2026-12-09");
     AF.lnAuditFixSetzen(true);
     expect(() => B.bezahltAnwenden(z, { nr: "R-1", datum: "2026-12-09", jetzt })).toThrow(B.BEZAHLT_DATUM_ZUKUNFT);
@@ -161,6 +164,7 @@ describe("C24 : la cloche « Unterschrift fehlt » nomme le document (AN)", () =
   it("AUS : { tab: heute } ; AN : + dokumentId", async () => {
     const U = await import("../../modules/ln/unterschriftAnfordern.js");
     const arg = { empfaenger: [{ an: "ma:m1", name: "P-Sakra" }], dossier: { id: "dos-1", dokumentId: "dok-1", wurzel: "dok-0", version: 2 }, text: "t", dokument: { id: "dok-1", wurzel: "dok-0" } };
+    AF.lnAuditFixSetzen(false);   // AUS forcé : la suite se joue aussi carte AN (allumage 08.12)
     expect(U.unterschriftGlocken(arg)[0].ziel).toEqual({ tab: "heute" });
     AF.lnAuditFixSetzen(true);
     expect(U.unterschriftGlocken(arg)[0].ziel).toEqual({ tab: "heute", dokumentId: "dok-1", wurzel: "dok-0" });
