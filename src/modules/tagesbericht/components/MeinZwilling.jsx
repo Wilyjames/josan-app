@@ -11,7 +11,7 @@
 //  Jamais : réglages, Tagesberichte, données d'autres personnes, argent, paie (le serveur ne les rend pas).
 //  Sans fonction ce jour : UN état vide propre. Lecture en échec : « nicht gelesen », jamais une liste vide inventée.
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react"; import { auditFix1208An } from "../auditFix1208.js";   // M3 audit-fix 08.12 (19)
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { kontoAktuell } from "../../../lib/storage.js";
@@ -105,8 +105,9 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     </header>
   );
 
-  // M3 audit-fix 08.12 (19) : « nicht gelesen » sans le mot brut du serveur, et un geste pour relire
-  const nichtGelesen = (
+  // M3 audit-fix 08.12 (19) : clé netz:audit_fix_1208 AN → « nicht gelesen » sans le mot brut du serveur, et un geste pour
+  // relire ; AUS → la ligne d'hier, à l'octet (mein-zwilling-premium-aus-1205 épingle ce rendu).
+  const nichtGelesen = !auditFix1208An() ? <p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)} {daten && daten.fehler ? `(${daten.fehler})` : ""}</p> : (
     <div className="tb-ablauf-aktion" data-anker="mein-zwilling.nicht-gelesen">
       <p className="tb-fehler" role="alert">{tt(MZ_NICHT_GELESEN)}</p>
       <button type="button" className="tb-knopf" disabled={laeuft} data-geste="mz-erneut-laden" onClick={async () => { setLaeuft(true); try { await laden(); } finally { setLaeuft(false); } }}>{tt("Erneut laden")}</button>

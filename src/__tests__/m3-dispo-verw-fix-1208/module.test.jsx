@@ -149,19 +149,27 @@ describe("(18) NetzSchrittErledigt : un seul geste à la fois, et la relecture",
 });
 
 describe("(19)(20)(22) aucun mot brut à l'écran", () => {
-  it("(19) MeinZwilling : plus de « (daten.fehler) », un « Erneut laden »", () => {
-    const s = quelle("src/modules/tagesbericht/components/MeinZwilling.jsx");
-    expect(s).not.toContain("`(${daten.fehler})`");
-    expect(s).toContain('data-geste="mz-erneut-laden"');
+  for (const an of [false, true]) it(`(19) MeinZwilling, clé netz:audit_fix_1208 ${an ? "AN" : "AUS"} : ${an ? "ni mot brut, « Erneut laden » relit" : "la ligne d'hier"}`, async () => {
+    const { schalterLeserSetzen } = await import("../../lib/schalterKarte.js");
+    schalterLeserSetzen(() => (an ? { "netz:audit_fix_1208": "an" } : {}));
+    try {
+      const { default: MZ } = await import("../../modules/tagesbericht/components/MeinZwilling.jsx");
+      let n = 0;
+      const lesen = async () => { n += 1; return { fehler: "PGRST301 roh" }; };
+      const b = await bild(<MZ lesen={lesen} ich={{ kontoId: "u", name: "Person", drole: "verwaltung" }} heute="2026-12-08" />);
+      expect(M.text(b).includes("PGRST301 roh")).toBe(!an);
+      const knopf = M.finden(b, "data-geste", "mz-erneut-laden");
+      expect(knopf).toHaveLength(an ? 1 : 0);
+      if (an) { const vor = n; await knopf[0].props.onClick(); expect(n).toBe(vor + 1); }
+    } finally { schalterLeserSetzen(null); }
   });
   it("(20) ErsatzKetteHost : l'exception passe par fehlerKlartext", () => {
     const s = quelle("src/modules/ketten/components/ErsatzKetteHost.jsx");
     expect(s).not.toContain('text: String((e && e.message) || e)');
     expect(s).toContain('text: fehlerKlartext(e) || FEHLER_WORT.unbekannt');
   });
-  it("(22) Fristen : ni le mot brut du serveur ni une exception muette", () => {
+  it("(22) Fristen : une exception ne reste plus muette (le refus du serveur garde sa phrase, fristen-nachholen)", () => {
     const s = quelle("src/modules/tagesbericht/components/Fristen.jsx");
-    expect(s).not.toContain("setFehler(String(u.fehler))");
     expect(s).toMatch(/\} catch \{ setFehler\(tt\("Frist nicht übertragen — bitte erneut versuchen\."\)\); \} finally \{/);
   });
   it("(22) ZielgespraechTermin : try/finally, et l'inscription au Gespräch est vérifiée", () => {
