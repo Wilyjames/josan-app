@@ -76,6 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
+import { auditFix1208An } from "../auditFix1208.js"; import { SchadenAngabenZeile } from "./SchadenAngaben.jsx";   // AUDIT 08.12 (G14, G16) : clé fuhrpark:audit_fix_1208
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
@@ -1269,19 +1270,21 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
   const [postfach, setPostfach] = useState(null);
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
   const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen");
-  const beantworten = async (a) => {
+  const beantworten = async (a, entscheidung = null) => {
+    // AUDIT 08.12 (G16, clé fuhrpark:audit_fix_1208) : « bewilligt » / « abgelehnt », réponse OBLIGATOIRE.
     // La réponse part chez le Mitarbeiter : annuler la boîte n'envoie RIEN.
     // Un `window.prompt` annulé rendait `null`, que le `|| ""` transformait en
     // réponse vide — la demande était close sans qu'un mot lui soit dit.
     const r = await frage({
       titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
       details: a.grund || a.text || undefined,   // R33 : die Anfrage trägt `grund` (repository.js#fahrzeugAnfrageStellen), nie `text`
-      eingabe: { label: "Antwort an den Mitarbeiter", mehrzeilig: true },
-      okLabel: tt("Antworten & erledigen"),
+      eingabe: { label: entscheidung ? tt("Antwort an den Mitarbeiter (Pflicht)") : "Antwort an den Mitarbeiter", mehrzeilig: true, ...(entscheidung ? { pflicht: true } : {}) },
+      okLabel: entscheidung === "bewilligt" ? tt("Bewilligen") : entscheidung === "abgelehnt" ? tt("Ablehnen") : tt("Antworten & erledigen"),
+      ...(entscheidung === "abgelehnt" ? { gefahr: true } : {}),
     });
     if (!r.ok) return;
     const antwort = r.text;
-    try { await fp.fahrzeugAnfrageErledigen({ id: a.id, antwort });
+    try { await fp.fahrzeugAnfrageErledigen({ id: a.id, antwort, ...(entscheidung ? { entscheidung } : {}) });
       toast && toast(fz4Toast("✓", tt("Anfrage beantwortet — der Mitarbeiter wurde benachrichtigt"))); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1309,7 +1312,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                   ne s'affiche : c'est la demande d'un véhicule en général. */}
               {a.kennzeichen && <span className="kf-chip grau"><LinienIcon name="auto" size={16} className="zeile-ic" /> {a.kennzeichen}</span>}
               <span className="kf-chip grau">{fzI("📅")}{dateLabel(new Date(a.createdAt))}</span>
-              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>{fzI("✓")}{tt("Beantworten")}</button><AnfrageZuordnen fp={fp} anfrage={a} akteur={akteur} toast={toast} /></div>   {/* FZ-02 (09-K5) : AUS = rien */}
+              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a, auditFix1208An() ? "bewilligt" : null)}>{fzI("✓")}{tt(auditFix1208An() ? "Bewilligen" : "Beantworten")}</button>{auditFix1208An() && <button className="btn-ghost sm no-print" data-anker="fuhrpark-anfrage-ablehnen" data-id={a.id} onClick={() => beantworten(a, "abgelehnt")}>{fzI("✕")}{tt("Ablehnen")}</button>}<AnfrageZuordnen fp={fp} anfrage={a} akteur={akteur} toast={toast} /></div>   {/* FZ-02 (09-K5) : AUS = rien */}
             <div className="kf-item-g">{a.grund}</div>
           </div>
         ))}
@@ -1857,7 +1860,7 @@ function EreignisseTab({ fp, toast, mitarbeiter = [], akteur = "", drole = "" })
                   <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>{fzI("✎", { allein: true })}</button>
                   <button className="linkbtn no-print" data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>{fz4I("🗑", { allein: true })}</button>
                 </div>
-                <div className="kf-item-g">{e.beschreibung}</div>{bgAn && <BussgeldZeileTeil e={e} fp={fp} toast={toast} akteur={akteur} />}
+                <div className="kf-item-g">{e.beschreibung}</div>{auditFix1208An() && (e.schadenArt || e.zeitpunkt || e.ort || e.spaetGrund) && <SchadenAngabenZeile e={e} />}{bgAn && <BussgeldZeileTeil e={e} fp={fp} toast={toast} akteur={akteur} />}
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
                     Reparaturkosten → Rechnung an die LEITUNG → erledigt. */}
                 {e.typ === "panne" && e.panneStatus && (() => {

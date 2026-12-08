@@ -15,6 +15,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9)
 import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js"; import { mitVorbehalt } from "../kraftstoff/offlineVorbehalt.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast · n°189 (AUS) : mitVorbehalt
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
@@ -33,14 +34,23 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
   const [busy, setBusy] = useState(false);
   const idsRef = useRef(null);
   const ids = () => { if (!idsRef.current || idsRef.current.length !== fotos.length) idsRef.current = fotos.map(() => uid()); return idsRef.current; };
+  const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G9) : l'envoi attend la préparation
+  const sperre = useRef(null); if (!sperre.current) sperre.current = einmalig();
   const waehlen = async (ev) => {
     const files = [...(ev.target.files || [])]; ev.target.value = "";
-    try { const neue = []; for (const f of files) neue.push(await prepFile(f, 1600)); idsRef.current = null; setFotos((alt) => [...alt, ...neue]); }
-    catch (err) { toast && toast(err.message, "err"); }
+    if (!files.length) return;
+    // AUDIT 08.12 (G9) : un fichier refusé ne fait plus tomber les autres ; il se nomme.
+    setVorbereitung((n) => n + 1);
+    try {
+      const { ok, abgelehnt } = await dateienVorbereiten(files, (f) => prepFile(f, 1600));
+      if (ok.length) { idsRef.current = null; setFotos((alt) => [...alt, ...ok]); }
+      if (abgelehnt.length) toast && toast(abgelehntText(abgelehnt, tt), "err");
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
-  const fehler = notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);
+  const fehler = vorbereitung > 0 ? VORBEREITUNG_TEXT : notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);
   const senden = async () => {
     if (fehler) { toast && toast(tt(fehler), "warn"); return; }
+    if (!sperre.current.nehmen()) return;   // AUDIT 08.12 (G9) : double appui
     setBusy(true);
     try {
       const d = ids();
@@ -51,6 +61,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
       onFertig && onFertig();
       onClose && onClose();
     } catch (err) { toast && toast(...tankFehlerMeldung(err, { uebersetzt: true })); }
+    sperre.current.geben();
     setBusy(false);
   };
   return (

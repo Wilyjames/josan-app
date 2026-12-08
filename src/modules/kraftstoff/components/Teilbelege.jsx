@@ -19,6 +19,8 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx";
 import DateiLink from "./DateiLink.jsx";
 import { tankFehlerMeldung } from "../tankFehlerText.js";
+import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9–G11)
+import { auditFix1208An } from "../../fuhrpark/auditFix1208.js"; import { frage } from "../../../lib/frage.js";   // AUDIT 08.12 (C7, clé fuhrpark:audit_fix_1208)
 import { ABLEHNUNG_GRUENDE, KOMMENTAR_MIN, ablehnungFehler } from "../belegAblehnen.js";
 import { hatTeile, offenBetrag, freigegebenVon, summeGeprueft, teilWartet, abschliessbar, mehrereBelegeAn, UEBERZOGEN_TEXT } from "../mehrereBelege.js";
 import { BelegAblehnenKnopf } from "./BelegAblehnen.jsx";
@@ -75,24 +77,39 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
   const ocrLauf = useRef(0);
   const idsRef = useRef(null);   // les ids des fichiers, gardés jusqu'au succès (même règle que BelegNachreichen, S148-5)
   const ids = (n) => { if (idsRef.current && idsRef.current.length === n) return idsRef.current; idsRef.current = Array.from({ length: n }, () => uid()); return idsRef.current; };
+  const [vorbereitung, setVorbereitung] = useState(0);   // AUDIT 08.12 (G10) : l'envoi attend la préparation
+  const fotosRef = useRef([]); fotosRef.current = fotos;   // G11 : la liste à jour (deux choix rapprochés ne s'écrasent plus)
+  const sperre = useRef(null); if (!sperre.current) sperre.current = einmalig();   // G11 : double appui
   const lesen = (liste) => {
     const n = ++ocrLauf.current;
     setOcr(null); setTickets([]); setUngelesen([]);
     if (!liste.length) { setOcrLaeuft(false); return; }
     setOcrLaeuft(true);
-    erkenneDateien(liste).then((r) => { if (n !== ocrLauf.current) return; setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
+    erkenneDateien(liste).then((r) => { if (n !== ocrLauf.current) return; setOcr(r.summe); setTickets(r.tickets || []); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); })
+      .catch(() => { if (n === ocrLauf.current) setOcrLaeuft(false); });   // AUDIT 08.12 (G11) : une lecture tombée ne laisse plus « wird gelesen … » pour toujours
   };
   const waehlen = async (ev) => {
     const files = [...(ev.target.files || [])]; ev.target.value = "";
     if (!files.length) return;
-    try { const neue = []; for (const f of files) neue.push(await prepFile(f, 1600)); const alle = [...fotos, ...neue]; idsRef.current = null; setFotos(alle); lesen(alle); }
-    catch (err) { toast && toast(err.message, "err"); }
+    // AUDIT 08.12 (G9) : un fichier refusé ne fait plus tomber les autres ; il se nomme.
+    setVorbereitung((n) => n + 1);
+    try {
+      const { ok, abgelehnt } = await dateienVorbereiten(files, (f) => prepFile(f, 1600));
+      if (ok.length) { const alle = [...fotosRef.current, ...ok]; fotosRef.current = alle; idsRef.current = null; setFotos(alle); lesen(alle); }
+      if (abgelehnt.length) toast && toast(abgelehntText(abgelehnt, tt), "err");
+    } finally { setVorbereitung((n) => Math.max(0, n - 1)); }
   };
   const zurueck = () => { idsRef.current = null; setOffen(false); setFotos([]); setBetrag(""); setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(false); };
   const senden = async () => {
+    if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // G10
     if (!fotos.length) { toast && toast(tt("Zuerst den Beleg anhängen"), "warn"); return; }
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
+    if (!sperre.current.nehmen()) return;   // G11 : le second appui ne renvoie pas
+    if (b === 0 && auditFix1208An()) {   // C7 : un ticket à 0 € se confirme (comme le premier Beleg, TankBlattBeleg)
+      let ja = false; try { ja = await frage({ titel: tt("Beleg mit 0 € senden?"), text: tt("Nur, wenn es ein weiteres Foto desselben Tickets ist."), okLabel: tt("Ja, 0 € senden"), gefahr: false }); } catch { ja = false; }
+      if (!ja) { sperre.current.geben(); return; }
+    }
     setBusy(true);
     try {
       const d = ids(fotos.length);
@@ -102,6 +119,7 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
       toast && toast(r && r.ueberzogen ? `${tt("Tankbeleg gesendet")} — ⚠️ ${tt(UEBERZOGEN_TEXT)}` : tt("Tankbeleg gesendet — danke!"), r && r.ueberzogen ? "warn" : undefined);
       zurueck();
     } catch (err) { toast && toast(...tankFehlerMeldung(err)); }
+    sperre.current.geben();
     setBusy(false);
   };
   if (!offen)
@@ -112,7 +130,7 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
       <div className="kf-beleg-row">
         {fotos.map((f, i) => (
           <span key={i} className="kfs-upok">📷 {f.name}
-            <button className="linkbtn del" onClick={() => { const rest = fotos.filter((_, j) => j !== i); idsRef.current = null; setFotos(rest); lesen(rest); }}>✕</button></span>))}
+            <button className="linkbtn del" onClick={() => { const rest = fotosRef.current.filter((_, j) => j !== i); fotosRef.current = rest; idsRef.current = null; setFotos(rest); lesen(rest); }}>✕</button></span>))}
         <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg oder PDF hinzufügen")}</button>
         <input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={waehlen} />
       </div>
@@ -121,9 +139,9 @@ export function TeilUpload({ anfrage, onTeilHinzufuegen, toast, startOffen = fal
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}</span>}
         {!ocrLaeuft && ungelesen.length > 0 && <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()}
-          title={!fotos.length ? tt("Zuerst den Beleg anhängen") : (!String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : "")} onClick={senden}>
-          {busy ? tt("Wird gesendet …") : tt("Beleg senden")}</button>
+        <button className="btn-prim kf-beleg-send" disabled={busy || vorbereitung > 0 || !fotos.length || !String(betrag).trim()}
+          title={vorbereitung > 0 ? tt(VORBEREITUNG_TEXT) : !fotos.length ? tt("Zuerst den Beleg anhängen") : (!String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : "")} onClick={senden}>
+          {busy ? tt("Wird gesendet …") : vorbereitung > 0 ? tt(VORBEREITUNG_TEXT) : tt("Beleg senden")}</button>
         <button className="linkbtn" disabled={busy} onClick={zurueck}>{tt("Abbrechen")}</button>
       </div>
       <div className="hint">{tt("Deine Eingabe zählt — der erkannte Betrag ist nur ein Vorschlag für die Prüfung.")}</div>

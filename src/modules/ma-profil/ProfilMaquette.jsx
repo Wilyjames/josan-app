@@ -61,6 +61,7 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js"; import { textTag } from "../../lib/datumKlartext1121.js";   // n°211 (clé AUS)
+import { auditFix1208An } from "../fuhrpark/auditFix1208.js";   // AUDIT 08.12 (C1, C2, G16) : clé fuhrpark:audit_fix_1208
 import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
 import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
 
@@ -791,7 +792,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {tt("Welches Fahrzeug? (optional)")}
             <JosanWahl id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
               <option value="">— egal —</option>
-              {(fp.fahrzeuge || []).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
+              {(fp.fahrzeuge || []).filter((f) => f && (!auditFix1208An() || f.status !== "stillgelegt")).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
                 .map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name, f.modell].filter(Boolean).join(" · ") || f.id}</option>)}
             </JosanWahl>
           </label>
@@ -811,8 +812,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
           ? <div className="mx-prof-meld" data-anker="fuhrpark-meine-meldungen-ma">
               <div className="lbl">{tt("Meine Meldungen")}</div>
-              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt("Panne")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
-              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
+              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(auditFix1208An() ? (x.art || "Panne") : "Panne")}{auditFix1208An() && x.datum ? " · " + dateLabel(x.datum) : ""}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(auditFix1208An() && x.entscheidung ? x.entscheidung : x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
             </div>
           : null}
       </div>

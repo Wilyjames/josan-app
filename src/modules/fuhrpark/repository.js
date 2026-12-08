@@ -1015,7 +1015,7 @@ const kv = {
           antwort: FZ_ANFRAGE_FAHRZEUG_ENTFERNT, kennzeichen: fz.kennzeichen || null,
           erledigtAm: jetztIso } });
       if (a.maId) fzAnfrageAntworten(a.id, (antwortId) => fpMelden({ an: "ma:" + a.maId, typ: "fz_anfrage", prioritaet: "normal",
-        id: antwortId, titel: "Fahrzeug-Anfrage beantwortet",
+        id: antwortId, titel: neu.entscheidung === "bewilligt" ? "Fahrzeug-Anfrage bewilligt" : neu.entscheidung === "abgelehnt" ? "Fahrzeug-Anfrage abgelehnt" : "Fahrzeug-Anfrage beantwortet",
         text: `${fz.kennzeichen || "Das Fahrzeug"} — ${FZ_ANFRAGE_FAHRZEUG_ENTFERNT}`,
         ziel: { tab: "profil" } }));
     }
@@ -1256,7 +1256,7 @@ const kv = {
         + `${neu.maName} — ${neu.grund.slice(0, 90)}`, ziel: { view: "fzprotokoll" } });
     return neu;
   },
-  async fahrzeugAnfrageErledigen({ id, antwort, rolle = null, schreibRechte = null }) {
+  async fahrzeugAnfrageErledigen({ id, antwort, entscheidung = null, rolle = null, schreibRechte = null }) {
     // K035 : RÉPONDRE à la demande est un geste de Fuhrpark ; la POSER
     // (`fahrzeugAnfrageStellen`, juste au-dessus) est le geste du Mitarbeiter
     // et reste SANS garde — un homme qui demande une voiture n'a aucun droit
@@ -1271,8 +1271,12 @@ const kv = {
     // second clic la rend telle quelle (pas de nouveau erledigtAm, pas de
     // seconde ligne, pas de seconde cloche chez l'homme). Une AUTRE reponse
     // sur une demande close reste une vraie correction et passe.
-    if (alt.status === "erledigt" && (alt.antwort || null) === (clean(antwort) || null)) return alt;
-    const neu = { ...alt, status: "erledigt", antwort: clean(antwort) || null, erledigtAm: new Date().toISOString() };
+    // AUDIT 08.12 (G16) : `entscheidung` (« bewilligt » | « abgelehnt », écran sous fuhrpark:audit_fix_1208)
+    // exige une réponse écrite. Sans `entscheidung` : la porte d'hier, mot pour mot.
+    if (entscheidung != null && entscheidung !== "bewilligt" && entscheidung !== "abgelehnt") throw new Error("Entscheidung unbekannt");
+    if (entscheidung != null && !clean(antwort)) throw new Error("Antwort ist Pflicht");
+    if (alt.status === "erledigt" && (alt.antwort || null) === (clean(antwort) || null) && (alt.entscheidung || null) === (entscheidung || null)) return alt;
+    const neu = { ...alt, status: "erledigt", antwort: clean(antwort) || null, erledigtAm: new Date().toISOString(), ...(entscheidung ? { entscheidung } : {}) };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: S.fahrzeugAnfragen.map((a) => (a.id === id ? neu : a)) });
     // 03.09.2026 — dette des écritures muettes (n°158) : clore la demande d'un
     // Mitarbeiter est une DÉCISION, et sa réponse lui est notifiée. Ce qui part
@@ -1280,9 +1284,9 @@ const kv = {
     await spure({ aktion: "fahrzeug_anfrage_erledigt", ref: id,
       vorher: alt.status || null, nachher: neu.status,
       details: { maId: neu.maId, maName: neu.maName, grund: neu.grund || null,
-        antwort: neu.antwort, erledigtAm: neu.erledigtAm } });
+        antwort: neu.antwort, erledigtAm: neu.erledigtAm, ...(neu.entscheidung ? { entscheidung: neu.entscheidung } : {}) } });
     if (neu.maId) fzAnfrageAntworten(id, (antwortId) => fpMelden({ an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
-      id: antwortId, titel: "Fahrzeug-Anfrage beantwortet",
+      id: antwortId, titel: neu.entscheidung === "bewilligt" ? "Fahrzeug-Anfrage bewilligt" : neu.entscheidung === "abgelehnt" ? "Fahrzeug-Anfrage abgelehnt" : "Fahrzeug-Anfrage beantwortet",
       text: neu.antwort || "Deine Fahrzeug-Anfrage wurde bearbeitet.", ziel: { tab: "profil" } }));
     return neu;
   },
