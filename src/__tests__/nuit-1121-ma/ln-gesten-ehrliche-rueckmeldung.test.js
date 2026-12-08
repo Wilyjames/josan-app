@@ -17,21 +17,16 @@ vi.mock("../../lib/schrumpfRefus.js", async (orig) => ({ ...(await orig()), entf
 vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: (e) => { verlauf.push(e); return Promise.resolve(); } }));
 vi.mock("../../modules/abschluss/repository.js", () => ({ abschlussRepository: { istGeschlossen: async () => ZU } }));
 
-const { lnDigital, lnEntfernen } = await import("../../modules/maDesign2/plan/planGesten.js");
+const { lnEntfernen, lnDigital: lnDigitalWeg } = await import("../../modules/maDesign2/plan/planGesten.js");   // M3 08.12 : lnDigital retiré (ordre de la propriétaire)
 const { WARTET_TEXT } = await import("../../lib/ehrlicheRueckmeldung.js");
 const { _readFromFuerBank } = await import("../../data/backendFlag.js");
 const SCHALTER = "ln:gesten_ehrlich_1121";   // condition de M6 (n°69) : la part VERLAUF sous clé, AUS par défaut ; les toasts restent sans clé
-const { lnLohnWirkungText, lnNachAbschlussText } = await import("../../modules/ln/lnMonatSperre.js");
+const { lnNachAbschlussText } = await import("../../modules/ln/lnMonatSperre.js");
 
 const KEY = "09.11-15.11.26|0|2", DD = new Date(2026, 10, 11, 12), MK = "2026-11";
 const REC = { st: "digital", wer: "MA-13", quelle: "mitarbeiter" };
 beforeEach(() => { WARTET = false; ZU = false; verlauf.length = 0; _readFromFuerBank(null); });
 
-async function digital(urteil) {
-  const avis = []; let geschrieben = null;
-  await lnDigital({ key: KEY, dd: DD, name: "MA-13", toast: (t, a) => avis.push([String(t), a || ""]), setLnState: (f) => { geschrieben = f({}); return urteil; } });
-  return { avis, geschrieben };
-}
 async function entfernen(urteil) {
   const avis = []; let geschrieben = null;
   await lnEntfernen({ e: { baustelle: "BS-01" }, d: 2, dd: DD, key: KEY, rec: REC, lnState: { [KEY]: REC }, name: "MA-13",
@@ -42,15 +37,11 @@ async function entfernen(urteil) {
 describe("nuit 1121 · LN digital / LN entfernen — le geste attend le verdict", () => {
   it("témoin : écrit (true ou setter sans verdict) → les phrases d'avant, les mêmes octets dans state:ln", async () => {
     for (const u of [Promise.resolve(true), undefined]) {
-      const a = await digital(u);
-      expect(a.avis).toEqual([]);                                   // mois ouvert : « digital » ne disait rien, la pastille suffit
-      expect(a.geschrieben[KEY]).toMatchObject({ st: "digital", wer: "MA-13", quelle: "mitarbeiter" });
       const b = await entfernen(u);
       expect(b.avis).toEqual([["LN entfernt", ""]]);
       expect(b.geschrieben).toEqual({ autre: 1 });
     }
     ZU = true;
-    expect((await digital(Promise.resolve(true))).avis).toEqual([[`digital erfasst ✓ · ${lnLohnWirkungText(MK)}`, ""]]);
     expect((await entfernen(Promise.resolve(true))).avis).toEqual([[`LN entfernt · ${lnNachAbschlussText(MK)}`, ""]]);
     expect(verlauf.map((v) => v.aktion)).toEqual(["ln_entfernt"]);
   });
@@ -76,20 +67,18 @@ describe("nuit 1121 · LN digital / LN entfernen — le geste attend le verdict"
       expect(verlauf.map((v) => v.aktion)).toEqual(["ln_entfernt"]);
     }
   });
-  it("ROUGE sur la base : « digital » REFUSÉ (false), mois clos → pas de « digital erfasst ✓ »", async () => {
-    ZU = true;
-    expect((await digital(Promise.resolve(false))).avis).toEqual([]);
+  it("M3 08.12 : le geste « digital » n'existe plus", () => {
+    expect(lnDigitalWeg).toBeUndefined();
   });
   it("ROUGE sur la base : en file hors ligne → « Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist. » pour les deux gestes", async () => {
     WARTET = true;
-    expect((await digital(Promise.resolve(true))).avis).toEqual([[WARTET_TEXT, ""]]);
     expect((await entfernen(Promise.resolve(true))).avis).toEqual([[WARTET_TEXT, ""]]);
   });
   it("l'écran est MONTÉ : Plan.jsx appelle les deux gestes de planGesten.js, et MaPlan rend Plan (MQ2.plan)", () => {
     const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
     const plan = lies("../../modules/maDesign2/plan/Plan.jsx");
-    expect(plan).toMatch(/import \{[^}]*\blnDigital\b[^}]*\blnEntfernen\b[^}]*\} from "\.\/planGesten\.js"/);
-    expect(plan.match(/lnDigital\(\{/g).length).toBe(2);
+    expect(plan).toMatch(/import \{[^}]*\blnEntfernen\b[^}]*\} from "\.\/planGesten\.js"/);
+    expect(plan).not.toMatch(/lnDigital\(\{/);
     expect(plan.match(/lnEntfernen\(\{/g).length).toBe(1);
     expect(lies("../../modules/maDesign2/mq.js")).toMatch(/plan: true/);
     expect(lies("../../modules/ma/MaPlan.jsx")).toContain("return(MQ2.plan?<Plan k={{");

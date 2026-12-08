@@ -42,9 +42,9 @@ describe("revue 11.11 · Plan : le LN « digital » n'est offert que si la porte
       expect(panneau()).not.toContain(">digital erfasst ✓<");
     }
   });
-  it("la porte a dit oui : la carte et le panneau l'offrent", () => {
+  it("M3 08.12 (ordre de la propriétaire : « digital n'existe plus ») : même la porte « oui », rien n'est offert", () => {
     lnDigitalAnSetzen(true);
-    expect(karte()).toContain(">digital ✓<");
-    expect(panneau()).toContain(">digital erfasst ✓<");
+    expect(karte()).not.toContain(">digital ✓<");
+    expect(panneau()).not.toContain(">digital erfasst ✓<");
   });
 });

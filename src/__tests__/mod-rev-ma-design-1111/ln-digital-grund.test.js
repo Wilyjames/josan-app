@@ -21,19 +21,16 @@ const knoepfe = (nurLesen) => {
   return { digital: (/<button[^>]*aria-label="digital erfasst ✓"[^>]*>/.exec(html) || [""])[0], hoch: (/<button[^>]*data-anker="mitarbeiter-ln"[^>]*>/.exec(html) || [""])[0] };
 };
 
-describe("revue 11.11 · Plan : « digital ✓ » désactivé dit pourquoi", () => {
-  // la porte serveur admet « digital » (décision ln n° 5) : le bouton est offert ; sinon il est absent (ln-digital-an.test.jsx)
+describe("revue 11.11 · Plan : « hochladen » désactivé dit pourquoi ; « digital ✓ » n'existe plus (M3 08.12)", () => {
   beforeAll(() => lnDigitalAnSetzen(true)); afterAll(() => lnDigitalAnSetzen(null));
-  it("nurLesen : désactivé, avec le motif de lecture seule (le même que « hochladen »)", () => {
+  it("nurLesen : « hochladen » porte le motif de lecture seule ; aucun bouton « digital »", () => {
     const { digital, hoch } = knoepfe(true);
-    expect(digital).toContain("disabled");
-    expect(digital).toContain(`title="${MA_ANSICHT_SPERRWORT}"`);
+    expect(digital).toBe("");
     expect(hoch).toContain(`title="${MA_ANSICHT_SPERRWORT}"`);
   });
-  it("libre : actif, l'infobulle dit ce que fait le bouton", () => {
-    const { digital } = knoepfe(false);
-    expect(digital).not.toBe("");
-    expect(digital).not.toContain("disabled");
-    expect(digital).toContain('title="digital erfasst ✓"');
+  it("libre : aucun bouton « digital », « hochladen » reste", () => {
+    const { digital, hoch } = knoepfe(false);
+    expect(digital).toBe("");
+    expect(hoch).not.toBe("");
   });
 });

@@ -151,11 +151,11 @@ function upLn() {
   if (a < 0) return "";
   return APP.slice(a, APP.indexOf("setLnForm(null);};", a));
 }
-/** Les deux boutons « hochladen » / « digital erfasst ✓ » de la carte du Mitarbeiter. */
+/** Le bouton « hochladen » de la carte du Mitarbeiter (« digital erfasst ✓ » est retiré : M3 08.12, ordre de la propriétaire). */
 function maKnoepfe() {
   const i = APP.indexOf("setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});");
   if (i < 0) return "";
-  return APP.slice(APP.lastIndexOf("<button", i), APP.indexOf("{tt(\"digital erfasst ✓\")}</button>", i));
+  return APP.slice(APP.lastIndexOf("<button", i), APP.indexOf("{tt(\"hochladen\")}</button>", i));
 }
 
 // App.jsx ne se monte pas ici : la mesure lit la source, comme S158-4 et
@@ -173,12 +173,12 @@ describe("R3.5.1 · L-B1-neu — la carte du Mitarbeiter dépose toujours, et le
     expect(k).toMatch(/toast\(lnZuM\?`\$\{tt\("LN hochgeladen"\)\} · \$\{tt\(lnLohnWirkungText\(lnZuM\)\)\}`:tt\("LN hochgeladen — Danke!"\)\)/);
   });
 
-  it("« hochladen » et « digital erfasst » ne sont jamais fermés par le mois clos", () => {
+  it("« hochladen » n'est jamais fermé par le mois clos ; « digital erfasst » n'existe plus (M3 08.12)", () => {
     const k = maKnoepfe();
     expect(k).not.toBe("");
     expect(k).not.toMatch(/lnZuGrund\?\{disabled:true/);
-    expect(k, "« digital erfasst » ne refuse plus le mois clos").not.toContain("Monat abgeschlossen: keine Änderung mehr möglich.");
-    expect(k).toContain("lnLohnWirkungText(mkL)");
+    expect(k).not.toContain("Monat abgeschlossen: keine Änderung mehr möglich.");
+    expect(APP).not.toContain("{tt(\"digital erfasst ✓\")}</button>");
   });
 
   it("le LN d'un mois clos porte le mot, chez le Mitarbeiter et sur la tafel (lnb/lohn)", () => {
