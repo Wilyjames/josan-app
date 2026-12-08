@@ -26,6 +26,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { lauf, modus, schluesselAufloesen } from "./kern.js";
+import { mitZuschnitt, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -57,6 +58,29 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return typeof data === "string" ? data : "";
     });
+    // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 : AN → la pièce rognée (file:<id>-zuschnitt) part à la place de
+    // l'original ; carte illisible = AUS (la pièce d'hier)
+    let zAn = false;
+    try {
+      const { data: rf } = await sb.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      zAn = zuschnittAn(rf ? rf.value : null);
+    } catch { zAn = false; }
+    // la pièce : app_state 'file:<id>' ({ name, type, data }) ; sinon le bucket privé kv-dateien (même nom d'objet).
+    // Pour un Zuschnitt (streng) : une erreur de lecture LÈVE (reprise), seule l'absence rend null.
+    const ladenRoh = async (id: string) => {
+      const streng = id.endsWith(ZUSCHNITT_SUFFIX);
+      const { data, error } = await sb.from("app_state").select("value").eq("key", "file:" + id).maybeSingle();
+      if (streng && error) throw error;
+      let o: { data?: string } | null = null;
+      try { o = data && data.value ? JSON.parse(data.value) : null; } catch { o = null; }
+      if (o && typeof o.data === "string") return o;
+      const { data: blob, error: fehlerBlob } = await sb.storage.from("kv-dateien").download("file:" + id);
+      if (!blob) {
+        if (streng && fehlerBlob && !/not.?found|404|400/i.test(String((fehlerBlob as { message?: unknown }).message || "") + String((fehlerBlob as { statusCode?: unknown }).statusCode || ""))) throw fehlerBlob;
+        return null;
+      }
+      try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
+    };
     const r = await lauf({
       menge, env, fetch,
       holen: async (n: number) => {
@@ -74,16 +98,7 @@ Deno.serve(async (req: Request) => {
         });
         if (error) throw error;
       },
-      // la pièce : app_state 'file:<id>' ({ name, type, data }) ; sinon le bucket privé kv-dateien (même nom d'objet)
-      laden: async (id: string) => {
-        const { data } = await sb.from("app_state").select("value").eq("key", "file:" + id).maybeSingle();
-        let o: { data?: string } | null = null;
-        try { o = data && data.value ? JSON.parse(data.value) : null; } catch { o = null; }
-        if (o && typeof o.data === "string") return o;
-        const { data: blob } = await sb.storage.from("kv-dateien").download("file:" + id);
-        if (!blob) return null;
-        try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
-      },
+      laden: mitZuschnitt(ladenRoh, zAn),
       protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
     });
     return Response.json(r);

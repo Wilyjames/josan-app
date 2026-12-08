@@ -344,3 +344,27 @@ export async function lauf({ menge = 10, holen, ergebnis, laden, env, fetch: f, 
   }
   return zaehler;
 }
+
+// ============================================================
+//  M3 (08.12.2026) HOTFIX — clé kraftstoff:beleg_zuschneiden_1208 (read_from, lue par index.ts une fois par passage).
+//  AN : pour chaque pièce, le PDF ROGNÉ déposé par le Leitstand sous `file:<id>-zuschnitt` part à la place de l'original
+//  (l'original reste au magasin, datei_ids et `hochgeladen` gardent l'id d'origine). Pas de Zuschnitt : l'original, comme
+//  hier. Une lecture du Zuschnitt qui LÈVE lève (« datei:nicht_lesbar », reprise) : jamais l'original à sa place par erreur
+//  de réseau. AUS : `laden` tel quel. Miroir client : src/modules/kraftstoff/belegZuschnitt.js (ZUSCHNITT_SUFFIX).
+// ============================================================
+export const ZUSCHNITT_SCHALTER = "kraftstoff:beleg_zuschneiden_1208";
+export const ZUSCHNITT_SUFFIX = "-zuschnitt";
+/** La carte read_from (objet, ou texte JSON) → la clé est-elle « an » ? */
+export function zuschnittAn(readFrom) {
+  let k = readFrom;
+  if (typeof k === "string") { try { k = JSON.parse(k); } catch { k = null; } }
+  return !!k && typeof k === "object" && k[ZUSCHNITT_SCHALTER] === "an";
+}
+/** `laden(id)` → la pièce rognée si la clé est AN et qu'elle existe, sinon l'original. */
+export function mitZuschnitt(laden, an) {
+  if (!an) return laden;
+  return async (id) => {
+    const z = await laden(String(id) + ZUSCHNITT_SUFFIX);
+    return z && typeof z.data === "string" ? z : laden(id);
+  };
+}
