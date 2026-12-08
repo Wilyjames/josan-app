@@ -24,7 +24,7 @@ const CLE = "netz:profil_verteilung_1207";
 const CLE1 = "netz:profil_empfang_1206";
 const CLE2 = "netz:profil_teile_1206";
 const MIGRATION = "20261207120700_netz_profil_verteilung.sql";
-const V3_MIGRATIONEN = ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql", "20261208010500_netz_ende_fakten.sql"];   // M3-V3 (08.12) : la v3 redéfinit la liste et le juge, posée après — hors du monde de la v2 (hier : sans « ohne ») ; ajout de liste   // M3-NE (08.12) : + 20261208010500 (faits de fin, repose ticken et ausfuehren après 20261207070500 et exige 20261207210500) — ajout de liste
+const V3_MIGRATIONEN = ["20261208000500_netz_teile_lohn_darf_audit.sql", "20261208000700_netz_profil_verteilung_v3.sql", "20261208010500_netz_ende_fakten.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql"];   // M3-V3 (08.12) : la v3 redéfinit la liste et le juge, posée après — hors du monde de la v2 (hier : sans « ohne ») ; ajout de liste   // M3-NE (08.12) : + 20261208010500 (faits de fin, repose ticken et ausfuehren après 20261207070500 et exige 20261207210500) — ajout de liste
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);

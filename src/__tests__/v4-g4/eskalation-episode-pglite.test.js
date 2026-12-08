@@ -53,7 +53,7 @@ const attr = async () => eins(db, "select prosecdef, proconfig::text cfg, proacl
 
 const rot = {}, gruen = {};
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG, "20261208021000_netz_frist_mindest.sql", "20261208021500_zwilling_mein_profil_schritte.sql"] });   // M3-DF (08.12) : 021000 repose aufgabe_eskalation_soll de ce corps (+ lignes « -- lot FM ») — hors de ce monde ; ajout de liste
+  db = await weltAufbauen({ ohne: [MIG, "20261208021000_netz_frist_mindest.sql", "20261208022000_netz_dossier_frist_vorgaenger.sql", "20261208021500_zwilling_mein_profil_schritte.sql"] });   // M3-DF (08.12) : 021000 repose aufgabe_eskalation_soll de ce corps (+ lignes « -- lot FM ») — hors de ce monde ; ajout de liste
   await db.exec(`insert into public.app_config (key, value) values ('read_from', '{}'::jsonb) on conflict (key) do nothing;
     update public.app_config set value = value || '{"koordination:eskalation_server_1130":"an"}'::jsonb where key = 'read_from'`);
   await schalter(ESKALATION_AB_UEBERGABE_SCHALTER, true);

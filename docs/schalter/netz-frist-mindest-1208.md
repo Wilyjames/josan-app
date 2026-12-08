@@ -34,6 +34,13 @@ Werktage) lösen Erinnerung → Vertretung → Leitung → GF und « Aufgabe esk
    - `notify_auto_taeglich_soll`: « Aufgabe überfällig / heute fällig » zur effektiven Frist.
    - « Mein digitaler Zwilling » zeigt die effektive Frist (Los `zwilling:mein_profil_schritte_1208`, Migration 021500).
    Noch die **rohe** `deadline` zeigen: die Koordinations-Listen im Browser (nur Anzeige, keine Glocke).
+3. **Dossier-Vorgänge eine Stufe voraus** (Migration `20261208022000_netz_dossier_frist_vorgaenger.sql`, gleicher Schlüssel,
+   nach 20261208010500 und 021000, vor 20261208023000). In Phase ⓕ von `netz_motor_ticken` (Rumpf von 010500 **am Byte** mit
+   seinen Zeilen « -- lot EF » + drei Zeilen « -- lot DF »), nur **gelesen**, nichts geschrieben: ein Vorgang herkunft
+   `dossier`, nr > 1, dessen Aufgabe des **vorigen** Schritts (`…:folge_<n-1>` oder ihre `:teil_<k>`) noch **offen** ist,
+   eskaliert nicht (keine Erinnerung, Vertretung, Leitung, GF). Sind alle zu, gilt als Frist: Werktage des Schritts ab dem
+   Berliner Tag des Schließens (`erledigtAm`, sonst `updatedAt`), dann die Mindest-Frist (14 T) — die Stufen laufen ab dort.
+   Gesetzlicher Schritt oder Aufgabe nicht gefunden: Frist der Tabelle wie gestern. AUS: v_df bleibt null (Bank: am Byte).
 
 ## Lohn, Geld, gesetzliche Fristen
 - Lohn- und Geld-Schritte erhalten die effektive Frist wie alle; ihre **Stufe** (`netz_motor_stufe`) und ihre **Wache**
@@ -74,6 +81,9 @@ Werktage) lösen Erinnerung → Vertretung → Leitung → GF und « Aufgabe esk
   projekt_controlling #1); **11 gesetzlich unverändert** (abwesenheit_ersatz #1 Krankmeldung 9, monatsabschluss_lohn #1 2).
   Überfällig: 19 → 1. « Aufgabe eskaliert » für Ketten-Aufgaben heute fällig: 60 → **22** (nur die gesetzlichen, je Poseur + GF).
   « Aufgabe überfällig / heute fällig »: 28 → 10.
+- **Dossier-Vorgänge voraus** (022000): 30 offen, nr > 1 (fahrzeug_nehmen #2 13, abwesenheit_ersatz #2 9, fahrzeug_schaden #2 5,
+  monatsabschluss_lohn #2 2, projekt_controlling #2 1); vorige Aufgabe gefunden 30, **offen 30 → keine Eskalation**; zu 0;
+  nicht gefunden 0; keiner gesetzlich. Lohn #2: es fällt nur eine Erinnerung weg, kein Betrag, keine Lohn-Tabelle.
 
 ## Lieferzustand: AN (Regel der Eigentümerin vom 08.12)
 Entschieden (statt « nach Entscheidung »): N = 14; die drei Grenzfälle oben werden **verlängert** (keine gesetzliche Frist);
@@ -100,7 +110,7 @@ N ändern ohne Code: `update public.app_config set value = jsonb_set(value, '{ta
 
 ## Zurück
 1. Schlüssel AUS → Ketten-Aufgaben und neue Vorgänge wie vorher (sofort). 2. `netz_frist_mindest_zurueck()` → Fristen und
-Erinnerungen wie vorher. 3. Inverse nur falls nötig (55000 solange AN; nach der Inverse von 021500).
+Erinnerungen wie vorher. 3. Inverse nur falls nötig (55000 solange AN; zuerst die von 022000 (stellt ticken von 010500 her), dann 021500, dann 021000).
 
 ## Bank
-`src/modules/tagesbericht/__tests__/netz-vorgang-frist-1208-pglite.test.js` (② AUS = Basis, ④ AN, ⑥ Inverse).
+`src/modules/tagesbericht/__tests__/netz-vorgang-frist-1208-pglite.test.js` (② AUS = Basis, ④ AN, ⑦ Dossier voraus, ⑥ Inverse).

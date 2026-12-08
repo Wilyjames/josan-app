@@ -14,6 +14,8 @@
 //   ⑤ zwilling:mein_profil_schritte_1208 AN : le membre du profil (sans la fonction) voit l'étape ; le membre d'une partie voit
 //      SA partie ; Frist effective rendue ; paie / geld jamais ; clé AUS : rien de plus ;
 //   ⑥ inverses : 55000 sous la clé ; puis les corps d'avant.
+//   ⑦ 20261208022000 (clé netz:frist_mindest_1208) : un suivi « dossier » dont la tâche de l'étape précédente est ouverte
+//      n'escalade pas ; fermée, sa Frist part de la fermeture (+ Frist minimale) ; Frist légale et tâche introuvable : comme hier.
 //  DONNÉES INVENTÉES (comptes de banc _welt.js, sujets « s01 »…), aucune personne réelle, aucune donnée de paie.
 // ============================================================
 import fs from "node:fs";
@@ -27,7 +29,8 @@ const J = (x) => JSON.stringify(x);
 const M_VE = "20261208020500_netz_vorgang_eindeutig.sql";
 const M_FM = "20261208021000_netz_frist_mindest.sql";
 const M_MZ = "20261208021500_zwilling_mein_profil_schritte.sql";
-const LOT = [M_VE, M_FM, M_MZ];
+const M_DF = "20261208022000_netz_dossier_frist_vorgaenger.sql";   // la phase ⓕ : le suivi « dossier » en avance d'une étape
+const LOT = [M_VE, M_FM, M_MZ, M_DF];
 const K_VE = "netz:vorgang_eindeutig_1208";
 const K_FM = "netz:frist_mindest_1208";
 const K_MZ = "zwilling:mein_profil_schritte_1208";
@@ -42,7 +45,7 @@ const zeigen = (z) => { console.log(z); if (process.env.DF_MD5) fs.appendFileSyn
 const ohne = (s, tag) => s.split("\n").filter((l) => !l.includes(`-- lot ${tag}`)).join("\n");
 const KORPUS = { VE: ["netz_motor_vorgang_oeffnen(text,integer,text,text,text,uuid)"],
   FM: ["aufgabe_eskalation_soll(timestamp with time zone)", "notify_auto_taeglich_soll(date)"],
-  MZP: ["tagesbericht_mein_zwilling_lesen()"] };
+  MZP: ["tagesbericht_mein_zwilling_lesen()"], DF: ["netz_motor_ticken()"] };
 const KOERPER = (fs_) => `select coalesce(jsonb_object_agg(p.oid::regprocedure::text, p.prosrc), '{}'::jsonb) r from pg_proc p
   where p.oid in (${fs_.map((f) => `'public.${f}'::regprocedure`).join(", ")})`;
 const nurName = (f) => f.replace(/\(.*$/, "");
@@ -171,17 +174,21 @@ describe("① les fichiers", () => {
       VE: [lies("supabase/migrations/20261202000520_netz_echt_alles.sql"), "create or replace function public.netz_motor_vorgang_oeffnen", "grant execute on function public.netz_motor_vorgang_oeffnen(text, int, text, text, text, uuid) to service_role;"],
       FM1: [lies("supabase/migrations/20261130198200_g4_eskalation_episode.sql"), "create or replace function public.aufgabe_eskalation_soll", "revoke all on function public.aufgabe_eskalation_soll(timestamptz) from public, anon, authenticated, service_role;"],
       FM2: [lies("supabase/migrations/20261130132000_l7_rappels_vertagung_aushang.sql"), "create or replace function public.notify_auto_taeglich_soll", "revoke all on function public.notify_auto_taeglich_soll(date) from public, anon, authenticated;"],
+      DF: [lies("supabase/migrations/20261208010500_netz_ende_fakten.sql"), "create or replace function public.netz_motor_ticken()", "\n$$;"],
       MZP: [lies("supabase/migrations/20261205112300_tagesbericht_mein_zwilling.sql"), "create or replace function public.tagesbericht_mein_zwilling_lesen", "grant execute on function public.tagesbericht_mein_zwilling_lesen() to authenticated, service_role;"],
     };
     const stueck = (s, a, e) => { const i = s.indexOf(a); const j = s.indexOf(e, i) + e.length; expect(i).toBeGreaterThan(-1); return s.slice(i, j); };
-    const paare = [["VE", M_VE, "VE"], ["FM1", M_FM, "FM"], ["FM2", M_FM, "FM"], ["MZP", M_MZ, "MZP"]];
+    const paare = [["VE", M_VE, "VE"], ["FM1", M_FM, "FM"], ["FM2", M_FM, "FM"], ["MZP", M_MZ, "MZP"], ["DF", M_DF, "DF"]];
     for (const [b, m, t] of paare) {
       const [src, a, e] = BASIS[b];
       const base = stueck(src, a, e);
       expect(ohne(stueck(mig(m), a, e), t), b).toBe(base);
       expect(inv(m), b).toContain(base);
     }
-    expect(mig(M_VE).split("\n").filter((l) => l.includes("-- lot VE")).length).toBe(3);   // deux lignes d'en-tête + la ligne
+    expect(mig(M_VE).split("\n").filter((l) => l.includes("-- lot VE")).length).toBe(3);
+    expect(mig(M_DF).split("\n").filter((l) => l.includes("-- lot DF")).length).toBe(6);   // trois d'en-tête + trois lignes
+    expect(mig(M_DF).split("\n").filter((l) => l.includes("-- lot EF")).length).toBe(6);   // les cinq lignes du lot EF gardées + une d'en-tête
+    expect(M_DF < "20261208023000").toBe(true);   // deux lignes d'en-tête + la ligne
     for (const m of LOT) {
       for (const t of [mig(m), inv(m)]) {
         const code = t.replace(/--[^\n]*/g, "");
@@ -195,9 +202,9 @@ describe("① les fichiers", () => {
 
 describe("② clés AUS = l'arbre d'avant à l'octet", () => {
   it("prosrc sans les lignes = la base ; droits identiques", async () => {
-    const alle = [...KORPUS.VE, ...KORPUS.FM, ...KORPUS.MZP];
+    const alle = [...KORPUS.VE, ...KORPUS.FM, ...KORPUS.MZP, ...KORPUS.DF];
     const k = (await H.eins(KOERPER(alle))).r; const kb = (await HB.eins(KOERPER(alle))).r;
-    const sans = (f) => ohne(ohne(ohne(k[f] || k[Object.keys(k).find((x) => nurName(x) === nurName(f))], "VE"), "FM"), "MZP");
+    const sans = (f) => ohne(ohne(ohne(ohne(k[f] || k[Object.keys(k).find((x) => nurName(x) === nurName(f))], "VE"), "FM"), "MZP"), "DF");
     const base = (f) => kb[f] || kb[Object.keys(kb).find((x) => nurName(x) === nurName(f))];
     for (const f of alle) expect(sans(f), f).toBe(base(f));
     const RECHTE = `select jsonb_agg(jsonb_build_object('f', f, 'r', r, 'e', has_function_privilege(r, ('public.' || f)::regprocedure, 'execute')) order by f, r) r
@@ -365,17 +372,73 @@ describe("⑤ zwilling:mein_profil_schritte_1208", () => {
   });
 });
 
+describe("⑦ 20261208022000 : le suivi « dossier » en avance d'une étape", () => {
+  it("tâche précédente ouverte → pas d'escalade ; fermée → Frist depuis la fermeture ; légale et introuvable : comme hier", async () => {
+    await H.aus(K_VE); await H.aus(K_FM);
+    // fahrzeug_nehmen#2 « s01_20261130 » : la tâche folge_1 (seed) est OUVERTE ; ouvert il y a 30 jours → Frist dépassée
+    const v = await oeffnen(H, "fahrzeug_nehmen", 2, "s01_20261130", "dossier", 30);
+    expect(v).not.toBeNull();
+    await H.q("update public.netz_motor_vorgaenge set frist = $2::date where id = $1", [v, tag(-20)]);   // Frist du modèle (jour de banc) → dépassée de 20 jours
+    const ab = (sql, p) => H.eins(sql, p).then((x) => x.r);
+    const lage = await ab("select public.netz_dossier_vorgaenger_lage() r");
+    expect(lage["kette:funktion_folge:fahrzeug_nehmen:s01_20261130:folge_1"]).toMatchObject({ s: "zugewiesen", zu: null });
+    const FA = "select public.netz_dossier_frist_ab($1, $2, $3, $4, $5::date, $6::jsonb)::text r";
+    expect(await ab(FA, ["fahrzeug_nehmen", 2, "s01_20261130", "dossier", tag(-20), J(lage)])).toBeNull();
+    expect(await ab(FA, ["fahrzeug_nehmen", 2, "s01_20261130", "motor", tag(-20), J(lage)])).toBe(tag(-20));
+    expect(await ab(FA, ["fahrzeug_nehmen", 1, "s01_20261130", "dossier", tag(-20), J(lage)])).toBe(tag(-20));
+    expect(await ab(FA, ["fahrzeug_nehmen", 2, "inconnu", "dossier", tag(-20), J(lage)])).toBe(tag(-20));
+    // parties : une ouverte → null ; toutes fermées → depuis la plus tardive
+    const teile = { "kette:funktion_folge:df_teile:s03:folge_1:teil_1": { s: "zugewiesen", zu: null }, "kette:funktion_folge:df_teile:s03:folge_1:teil_2": { s: "erledigt", zu: tag(-1) } };
+    expect(await ab(FA, ["df_teile", 2, "s03", "dossier", tag(-20), J(teile)])).toBeNull();
+    teile["kette:funktion_folge:df_teile:s03:folge_1:teil_1"] = { s: "erledigt", zu: tag(-25) };
+    expect(await ab(FA, ["df_teile", 2, "s03", "dossier", tag(-20), J(teile)])).toBe(tag(13));
+    // fermée il y a 25 jours : max(fermeture + 1 jour ouvré, fermeture + 14) = il y a 11 jours ; Frist légale (fahrzeug#3) : comme hier
+    const zu = { "kette:funktion_folge:fahrzeug_nehmen:s01_20261130:folge_1": { s: "erledigt", zu: tag(-25) }, "kette:funktion_folge:fahrzeug:s09:folge_2": { s: "zugewiesen", zu: null } };
+    expect(await ab(FA, ["fahrzeug_nehmen", 2, "s01_20261130", "dossier", tag(-20), J(zu)])).toBe(tag(-11));
+    expect(await ab(FA, ["fahrzeug", 3, "s09", "dossier", tag(-20), J(zu)])).toBe(tag(-20));
+    // le moteur (transaction annulée) : AUS → le suivi escalade ; AN → aucune Erinnerung sur lui ; tâche fermée hier → toujours rien
+    const erinn = `select count(*)::int r from public.netz_motor_aktionen where vorgang_id = $1 and aktion = 'erinnern'`;
+    const lauf = async () => {
+      await W.exec("begin");
+      try {
+        let r; let n = 0;
+        do { r = (await H.eins("select public.netz_motor_ticken() r")).r; n += 1; } while (r?.lauf === "teil" && n < 200);
+        if (process.env.DF_DEBUG) zeigen(`[DF] ⑦ ticken ${J(r)} ${J(await H.q("select aktion, zustand, palier, stufe from public.netz_motor_aktionen where vorgang_id = $1", [v]))} ${J(await H.q("select frist::text, eroeffnet_am::text, herkunft, stand from public.netz_motor_vorgaenge where id = $1", [v]))}`);
+        return await ab(erinn, [v]);
+      } finally { await W.exec("rollback"); }
+    };
+    const ausN = await lauf();
+    zeigen(`[DF] ⑦ suivi dossier en avance : Erinnerungen AUS ${ausN}`);
+    expect(ausN).toBeGreaterThan(0);
+    await H.schalter({ [K_FM]: "an" });
+    expect(await lauf()).toBe(0);
+    const koord = (await H.eins("select value r from public.app_state where key = 'state:koordination'")).r;
+    const setz = (todos) => H.q("update public.app_state set value = $1 where key = 'state:koordination'", [J({ ...(typeof koord === "string" ? JSON.parse(koord) : koord), todos })]);
+    const alt = (typeof koord === "string" ? JSON.parse(koord) : koord).todos;
+    const zuAm = (iso) => alt.map((t) => (t.id === "kette:funktion_folge:fahrzeug_nehmen:s01_20261130:folge_1" ? { ...t, status: "erledigt", erledigtAm: iso } : t));
+    try {
+      await setz(zuAm(new Date(Date.now() - 864e5).toISOString()));
+      expect(await lauf()).toBe(0);
+      await setz(zuAm(new Date(Date.now() - 25 * 864e5).toISOString()));
+      expect(await lauf()).toBeGreaterThan(0);
+    } finally { await setz(alt); }
+    // aucune écriture du lot : la Frist de la table est restée
+    expect(await ab("select count(*)::int r from public.netz_motor_vorgaenge where id = $1 and stand = 'offen'", [v])).toBe(1);
+    await H.aus(K_FM);
+  });
+});
+
 describe("⑥ inverses", () => {
   it("55000 sous la clé ; puis les corps d'avant, les aides retirées", async () => {
-    for (const [m, k] of [[M_MZ, K_MZ], [M_FM, K_FM], [M_VE, K_VE]]) {
+    for (const [m, k] of [[M_DF, K_FM], [M_MZ, K_MZ], [M_FM, K_FM], [M_VE, K_VE]]) {
       await H.schalter({ [k]: "an" });
       await expect(W.exec(inv(m))).rejects.toMatchObject({ code: "55000" });
       await H.aus(k);
     }
-    for (const m of [M_MZ, M_FM, M_VE]) await W.exec(inv(m));
-    const alle = [...KORPUS.VE, ...KORPUS.FM, ...KORPUS.MZP];
+    for (const m of [M_DF, M_MZ, M_FM, M_VE]) await W.exec(inv(m));
+    const alle = [...KORPUS.VE, ...KORPUS.FM, ...KORPUS.MZP, ...KORPUS.DF];
     expect((await H.eins(KOERPER(alle))).r).toEqual((await HB.eins(KOERPER(alle))).r);
-    for (const f of ["netz_vorgang_eindeutig_an()", "netz_frist_mindest_an()", "tagesbericht_mein_profil_schritte_an()"]) {
+    for (const f of ["netz_vorgang_eindeutig_an()", "netz_frist_mindest_an()", "tagesbericht_mein_profil_schritte_an()", "netz_dossier_vorgaenger_lage()"]) {
       expect((await H.eins(`select to_regprocedure('public.${f}') is null r`)).r, f).toBe(true);
     }
     expect((await H.eins("select count(*)::int r from pg_trigger where tgname = 'netz_frist_mindest'")).r).toBe(0);
