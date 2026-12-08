@@ -47,3 +47,9 @@ bekommt so die Schritte von Fuhrpark, Kraftstoff, Material, LNB …
 Unter AN zählt im Zwilling nur noch das **aktive** Profil (`drole`); Funktionsweg (heutiger Träger) unverändert. Glocken,
 « Erledigt »-Recht, Aufgaben: unverändert. Diagnose: `porteur.sql` (Weg je Konto-Profil, Träger je Funktion, Nebenprofile).
 Inverse: `supabase/rollback/20261208034100_zwilling_mein_fokus_profil_aktiv_inverse.sql` — Rückbau-Reihenfolge: zuerst 034100, dann 034000.
+
+## Nachtrag 2 — `20261208034200` (gleicher Schlüssel): « Meine Schritte » ebenso
+`tagesbericht_mein_zwilling_profil_schritte` (Profil-/Teil-Weg von « Meine Schritte ») zählt unter AN nur noch das
+**aktive** Profil (`drole`), wie die Liste der Motor-Schritte. Funktionsweg unverändert (Inhaber oder D1-Vertretung des
+Tages = die Funktions-Etiketten im Kopf). AUS: Rumpf von `20261208021500` + 4 Zeilen « -- lot MZF » ohne Wirkung.
+Inverse: `supabase/rollback/20261208034200_zwilling_meine_schritte_profil_aktiv_inverse.sql` (zuerst 034200, dann 034100, dann 034000).
