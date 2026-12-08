@@ -61,6 +61,7 @@ async function ablehnen({ dazwischen = null } = {}) {
     berlinDatum,   // LOT C 11.11 (P095-F4) : le message de refus dit la date à l'allemande
     nachrichtEinfuegen,   // LOT C 11.11 (P095-F2) : le refus se pose par sa clef dérivée (la vraie fonction du module)
     maByName: (sd, n) => (sd.mitarbeiter || []).find((m) => m.name === n) || null,
+    ft3: () => false, maVonId: () => null,   // M3 08.12 : app:fix_tranche3_1208 AUS (la ligne d hier)
   };
   const namen = Object.keys(stubs);
   const setStatus = new Function(...namen,
