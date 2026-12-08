@@ -16,7 +16,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { wKey } from "./logic.js";
-import { gleicherName } from "../../lib/format.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js";
 
 export const A22_SCHALTER = "ma:homonym_kein_namensrueckfall";
 
@@ -57,6 +57,12 @@ export function wKeySuchen(karte, tag, name, maId) {
   const hat = (k) => Object.prototype.hasOwnProperty.call(karte, k);
   for (const k of wKeysLesen(tag, name, maId)) if (hat(k)) return k;
   if (!homonymKeinNamensrueckfallAn()) return null;
+  // AUDIT PLANUNG 08.12 (B1) : maId CONNUE → pas de balayage par le nom, comme le lecteur pur
+  // (lib/wochenEintrag.js, wochenEintragSchluessel). Le balayage rendait l'entrée « <tag>_<maId> »
+  // d'une HOMONYME : la réponse de la seconde s'écrivait chez la première (et le serveur refuse au
+  // compte Mitarbeiter ce « fremder Eintrag » : la seconde ne pouvait plus confirmer du tout).
+  const id = maIdText(maId);
+  if (id) { const klein = `${tag}_${namensSchluessel(id)}`; return hat(klein) ? klein : null; }
   const praefix = `${tag}_`;
   for (const k of Object.keys(karte)) {
     if (!k.startsWith(praefix)) continue;
