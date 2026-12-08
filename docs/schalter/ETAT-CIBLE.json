@@ -2983,6 +2983,16 @@
    "fiche": "docs/schalter/netz-profil-verteilung-1207.md",
    "migration": "20261207120700_netz_profil_verteilung.sql",
    "bemerkung": "07.12 (M3-P3, lot 3 profil « Profil-Verteilung v2 », ordre de la propriétaire « que tous les profils reçoivent leur part d'Ablauf ») : clé serveur ET client. AUS (clé absente) = les fonctions netz_profil_verteilung_* lèvent 55000 avant toute lecture ; aucun corps existant redéfini ; la carte n'est pas montée (Cockpit d'hier à l'octet). AN = carte Cockpit « Profil-Verteilung (v2) » (Leitung + Steuerung) : « Vorschlag lesen » (proposition fermée = src/modules/tagesbericht/profilVerteilungV2.json recopiée dans la migration), « Übernehmen » (un geste de la Leitung, par la porte tagesbericht_ablauf_schreiben, gardes Lohn / liste fermée des lots 1 et 2, idempotent, version tracée), « Zurücknehmen » (dernière version, modèles rendus à l'octet). La migration n'écrit aucun modèle. Exige netz:profil_empfang_1206 (et netz:profil_teile_1206 pour les étapes à parties). Inverse : supabase/rollback/20261207120700_netz_profil_verteilung_inverse.sql (55000 sous la clé AN ou tant qu'une version appliquée n'est pas reprise). RESTE AUS jusqu'au GO M3."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "glocke:push_noetig_1208",
+   "prod": "an",
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/glocke-push-noetig-1208.md",
+   "migration": "20261208030000_glocke_push_noetig.sql",
+   "bemerkung": "08.12 (M3 glocke-push 1208, ordre du propriétaire « GF, Teamleiter et admin ne reçoivent que le vraiment nécessaire ») : AUS (clé absente) = push_faellige_beanspruchen comme 20261107120200 (mêmes lignes prises, rien d écrit en plus). AN = avant la prise, les lignes dispo / dispo:<profil> / konto: qu un compte portant un profil de Leitung (master/chefin/teamleiter) ne garde pas, jugé par la Leitung (tronc, ③ sur ses propres adresses, ⑤, konto: seulement kritisch/wichtig/échéance/catégorie ≠ betrieb/mention), sont closes push_ergebnis = nicht_noetig (push_gesendet_am posé) : pas de push, la ligne reste à la cloche. Comptes sans Leitung, ma: : inchangés. La cloche des trois profils applique la même règle aux lignes konto: (avec glocke:noetig_1208 AN). Aucune fonction de bord touchée. Comptage à blanc : docs/schalter/glocke-push-noetig-1208-zaehlen.sql. Inverse : supabase/rollback/20261208030000_glocke_push_noetig_inverse.sql (55000 sous la clé AN ; rend le corps de 120200 à l octet). Livrée pour AN en prod après le comptage à blanc."
   }
  ]
 }
