@@ -2,9 +2,10 @@
 //  M3 (08.12.2026) — « à l'envoi du Tankbeleg ça doit prüfen si le même Tankbeleg est déjà à Lexoffice, sinon ça doit
 //  refuser » (kraftstoff:lexoffice_streng_1208, avec kraftstoff:lexoffice_schon_da_1208).
 //  Chromium, le VRAI LeitstandBelege (scène buehne-schon-da ?streng=1, supabase.js doublé, fonction de bord doublée) :
-//   ① « Freigabe bestätigen » : F trouvé → REFUS affiché, AUCUNE Freigabe, la ligne « bereits » ; G absent → la Freigabe
-//      part ; H Lexoffice en panne → REFUS « nicht möglich », aucune Freigabe ; B « bereits » : plus de « Doch senden »,
-//      « Als erledigt markieren » reste ; pas de défilement horizontal à 440 px ;
+//   ① EN AMONT : à l'affichage, F (déjà chez Lexware) est vérifiée d'avance → « Bereits in Lexoffice » sans aucun bouton
+//      d'envoi ; « Freigabe bestätigen » : I trouvé à la confirmation → REFUS affiché, AUCUNE Freigabe ; G absent → la
+//      Freigabe part ; H Lexoffice en panne → REFUS « nicht möglich », aucune Freigabe ; B « bereits » : plus de
+//      « Doch senden », « Als erledigt markieren » reste ; A gesendet : aucun bouton ; pas de défilement à 440 px ;
 //   ② AUS (streng absente) : aucune vérification, « Doch senden » d'hier ;
 //   ③ BANC_BILDER=<dossier> : captures 440 / 1280, clair / sombre (deviceScaleFactor 1). DONNÉES INVENTÉES.
 // ============================================================
@@ -64,7 +65,8 @@ async function bestaetigen(k) {
   await k.locator("[data-anker='kraftstoff.lexoffice-freigeben']").first().click();
   await k.locator("[data-anker='kraftstoff.lexoffice-freigeben'][data-wert='bestaetigen']").click();
 }
-const SCHON_DA = "Dieser Tankbeleg ist bereits in Lexoffice (Nr RE-2026-0815, 04.12.2026, 52,40 €) — nicht gesendet";
+const SCHON_DA = "Dieser Tankbeleg ist bereits in Lexoffice (Nr RE-2026-0815, 04.12.2026, 33,50 €) — nicht gesendet";
+const vorabFertig = (page) => page.waitForFunction(() => (window.__invoke || []).filter((r) => r.body.vorab).length >= 4, null, { timeout: 30000 });
 const NICHT = "Prüfung bei Lexoffice nicht möglich — später erneut. Nicht gesendet.";
 
 describe("streng · Chromium", () => {
@@ -74,13 +76,20 @@ describe("streng · Chromium", () => {
     const b = karte(page, "Probe Fahrer B");
     expect(await b.locator("[data-anker='kraftstoff.lexoffice-doch-senden']").count()).toBe(0);
     expect(await b.locator("[data-anker='kraftstoff.lexoffice-erledigt']").count()).toBe(1);
+    await vorabFertig(page);
     const f = karte(page, "Probe Fahrer F");
-    await bestaetigen(f);
-    await expect(f.locator("[data-anker='kraftstoff.lexoffice-streng-abgelehnt']").innerText()).resolves.toBe(SCHON_DA);
-    await f.locator("[data-anker='kraftstoff.lexoffice-status']", { hasText: "Bereits in Lexoffice (Nr RE-2026-0815" }).waitFor({ timeout: 10000 });
-    expect(await f.locator("[data-anker='kraftstoff.lexoffice-freigabe-frage']").count()).toBe(0);
+    await f.locator("[data-anker='kraftstoff.lexoffice-status']", { hasText: "Bereits in Lexoffice (Nr RE-2026-0815 · 04.12.2026 · 52,40 €)" }).waitFor({ timeout: 10000 });
+    expect(await f.locator("[data-anker='kraftstoff.lexoffice-freigeben']").count()).toBe(0);
     expect(await f.locator("[data-anker='kraftstoff.lexoffice-doch-senden']").count()).toBe(0);
     expect(await f.locator("[data-anker='kraftstoff.lexoffice-erledigt']").count()).toBe(1);
+    expect(await karte(page, "Probe Fahrer A").locator("button").filter({ hasText: /freigeben|senden/i }).count()).toBe(0);
+    const i9 = karte(page, "Probe Fahrer I");
+    await bestaetigen(i9);
+    await expect(i9.locator("[data-anker='kraftstoff.lexoffice-streng-abgelehnt']").innerText()).resolves.toBe(SCHON_DA);
+    await i9.locator("[data-anker='kraftstoff.lexoffice-status']", { hasText: "Bereits in Lexoffice (Nr RE-2026-0815" }).waitFor({ timeout: 10000 });
+    expect(await i9.locator("[data-anker='kraftstoff.lexoffice-freigabe-frage']").count()).toBe(0);
+    expect(await i9.locator("[data-anker='kraftstoff.lexoffice-freigeben']").count()).toBe(0);
+    expect(await i9.locator("[data-anker='kraftstoff.lexoffice-erledigt']").count()).toBe(1);
     expect(await rpcs(page)).toEqual([]);
     const g = karte(page, "Probe Fahrer G");
     await bestaetigen(g);
@@ -91,7 +100,8 @@ describe("streng · Chromium", () => {
     await expect(h.locator("[data-anker='kraftstoff.lexoffice-streng-abgelehnt']").innerText()).resolves.toBe(NICHT);
     expect(await h.locator("[data-anker='kraftstoff.lexoffice-freigabe-frage']").count()).toBe(1);   // le formulaire reste : « später erneut »
     expect(await rpcs(page)).toEqual(["kraftstoff_lexoffice_freigeben"]);
-    expect(await invokes(page)).toEqual(["pruefen:bl-f", "pruefen:bl-g", "pruefen:bl-h"]);
+    expect(await page.evaluate(() => window.__invoke.filter((r) => r.body.vorab).map((r) => r.body.beleg_id).sort())).toEqual(["bl-d", "bl-f", "bl-g", "bl-h", "bl-i"].filter((b) => b !== "bl-d"));
+    expect(await page.evaluate(() => window.__invoke.filter((r) => !r.body.vorab).map((r) => r.body.beleg_id))).toEqual(["bl-i", "bl-g", "bl-h"]);
     expect(await page.evaluate(() => window.__toasts.slice())).toEqual([SCHON_DA, "✓ An Lexoffice freigegeben", NICHT]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect(fehler).toEqual([]);
@@ -116,13 +126,15 @@ describe("streng · Chromium", () => {
     for (const breite of [440, 1280]) for (const dunkel of [false, true]) {
       const t = `${breite}-${dunkel ? "dunkel" : "hell"}`;
       const { page, ctx, fehler } = await oeffnen({ breite, dunkel });
-      const f = karte(page, "Probe Fahrer F"); const h = karte(page, "Probe Fahrer H");
+      await vorabFertig(page);
+      const f = karte(page, "Probe Fahrer I"); const h = karte(page, "Probe Fahrer H");
       await bestaetigen(f);
       await f.locator("[data-anker='kraftstoff.lexoffice-streng-abgelehnt']").waitFor({ timeout: 10000 });
       await bestaetigen(h);
       await h.locator("[data-anker='kraftstoff.lexoffice-streng-abgelehnt']").waitFor({ timeout: 10000 });
       await page.screenshot({ path: path.join(BILDER, `streng-${t}.png`), fullPage: true });
       await f.screenshot({ path: path.join(BILDER, `streng-gefunden-${t}.png`) });
+      await karte(page, "Probe Fahrer F").screenshot({ path: path.join(BILDER, `streng-vorab-${t}.png`) });
       await h.screenshot({ path: path.join(BILDER, `streng-nicht-moeglich-${t}.png`) });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       expect(fehler).toEqual([]);

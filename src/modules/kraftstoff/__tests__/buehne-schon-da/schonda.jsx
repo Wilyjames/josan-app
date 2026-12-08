@@ -18,7 +18,8 @@ import LeitstandBelege from "../../components/LeitstandBelege.jsx";
 
 setDemo(true);
 const q = new URLSearchParams(location.search);
-const streng = q.get("streng") === "1";   // M3 08.12 kraftstoff:lexoffice_streng_1208 : trois Belege de plus (F trouvé, G absent, H Lexoffice en panne)
+const streng = q.get("streng") === "1";   // M3 08.12 kraftstoff:lexoffice_streng_1208 : quatre Belege de plus — F trouvé d'avance (EN AMONT),
+//   G absent, H Lexoffice en panne, I absent d'avance puis trouvé à la confirmation
 _readFromFuerBank({ "kraftstoff:lexoffice_status_1201": "an", ...(q.get("an") === "1" ? { "kraftstoff:lexoffice_schon_da_1208": "an" } : {}),
   ...(streng ? { "kraftstoff:lexoffice_streng_1208": "an" } : {}) });
 document.documentElement.dataset.theme = q.get("dunkel") === "1" ? "dark" : "light";
@@ -32,7 +33,7 @@ const anfrage = (id, betrag, x = {}) => ({ id: "an-" + id, maId: "ma-" + id, nam
   beleg: { id: "bl-" + id, transaktionId: "tx-" + id, status: "geprueft", betragGesendet: 80, belegBetrag: betrag, geprueftAm: "2026-12-04T09:00:00Z", dateien: ["d-" + id], verbuchtDifferenz: betrag - 80 }, ...x });
 const LT = {
   anfragen: [anfrage("a", 35), anfrage("b", 48.3), anfrage("c", 20), anfrage("d", 60), anfrage("e", 15),
-    ...(streng ? [anfrage("f", 52.4), anfrage("g", 41), anfrage("h", 27.9)] : [])],
+    ...(streng ? [anfrage("f", 52.4), anfrage("g", 41), anfrage("h", 27.9), anfrage("i", 33.5)] : [])],
   bewegungen: [], konten: {}, chats: [], belegverluste: [],
   belegPruefen: () => {}, belegAblehnen: () => {}, pruefungWiederOeffnen: () => {}, chatSenden: () => {},
 };
@@ -50,12 +51,15 @@ if (streng) {
   window.__lexZeilen.push(
     basis(6, { k: "f", b: "52.40", z: { status: "wartet_freigabe", voucher_nummer: "TB-5f6a7b8c9d" } }),
     basis(7, { k: "g", b: "41.00", z: { status: "wartet_freigabe", voucher_nummer: "TB-6a7b8c9d0e" } }),
-    basis(8, { k: "h", b: "27.90", z: { status: "wartet_freigabe", voucher_nummer: "TB-7b8c9d0e1f" } }));
+    basis(8, { k: "h", b: "27.90", z: { status: "wartet_freigabe", voucher_nummer: "TB-7b8c9d0e1f" } }),
+    basis(9, { k: "i", b: "33.50", z: { status: "wartet_freigabe", voucher_nummer: "TB-8c9d0e1f2a" } }));
   // la réponse de la fonction de bord (action « pruefen »), par Beleg
   window.__pruefAntwort = {
     "bl-f": { data: { schon_da: true, nummer: "RE-2026-0815", datum: "2026-12-04", betrag: "52.40", anzahl: 1, markiert: true }, error: null },
     "bl-g": { data: { schon_da: false, geprueft: true }, error: null },
     "bl-h": { status: 502 },
+    "bl-i": { vorab: { data: { schon_da: false, geprueft: true }, error: null },
+      freigabe: { data: { schon_da: true, nummer: "RE-2026-0815", datum: "2026-12-04", betrag: "33.50", anzahl: 1, markiert: true }, error: null } },
   };
 }
 

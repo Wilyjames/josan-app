@@ -7,7 +7,9 @@
 //   ② pruefen (noyau) : trouvé → schon_da + melden, AUCUN POST ; pas trouvé → schon_da false ; Lexware en panne / injoignable
 //      → 502 ; jeton absent / invalide → 401 ; sans droit → 403 ; clé serveur AUS → 409 ; TROCKEN → geprueft false ;
 //      voucher de l'app déjà posé → rien à chercher ; le montant saisi est celui cherché ;
+//   ②b EN AMONT (vorab) : unité vérifiée et inchangée → aucun appel ; bereits / gesendet → schon_da sans recherche ;
 //   ③ index.ts AN : le navigateur (jeton) → 200/401/403/502, CORS, pré-vol 204 ; « Doch senden » ignoré par le passage ;
+//      le passage vérifie d'avance les unités jamais vérifiées (vorab_holen), jamais un POST ;
 //   ④ index.ts AUS : le 401 / 405 d'hier à l'octet, aucun appel Lexware, aucune lecture d'utilisateur ; « Doch senden »
 //      d'hier (pas de recherche).
 //  DONNÉES INVENTÉES.
@@ -80,7 +82,7 @@ describe("② pruefen (noyau)", () => {
   it("pas trouvé (autre montant, voided, autre TB-…) → schon_da false, rien marqué", async () => {
     const { r, gemeldet, fake } = await pruefe({ fake: fauxLexware({ liste: [v({ totalAmount: 48.31 }), v({ voucherStatus: "voided" }), v({ voucherNumber: "TB-bbbbbbbbbb" })] }) });
     expect(r).toEqual({ status: 200, body: { schon_da: false, geprueft: true } });
-    expect(gemeldet).toEqual([]); expect(fake.posts()).toBe(0);
+    expect(gemeldet).toEqual([[7, null]]); expect(fake.posts()).toBe(0);   // « nicht vorhanden » noté (abgleich_am) : pas redemandé
   });
   it("le montant SAISI dans la confirmation est celui cherché", async () => {
     const fake = fauxLexware({ liste: [v({ totalAmount: 50 })] });
@@ -106,6 +108,26 @@ describe("② pruefen (noyau)", () => {
     expect((await pruefe({ fake, body: { aktion: "pruefen", beleg_id: "a b" } })).r.status).toBe(400);
     expect(fake.rufe).toEqual([]);
   });
+  it("EN AMONT (vorab) : déjà vérifiée et inchangée → AUCUN appel Lexware ; changée → recherche ; non abgleichbar → rien", async () => {
+    const fake = fauxLexware({ liste: [v()] });
+    const vb = { aktion: "pruefen", beleg_id: "kfb-1", vorab: true };
+    expect((await pruefe({ fake, body: vb, auftrag: async () => ({ ...AUFTRAG, geprueft_aktuell: true, abgleichbar: true }) })).r.body)
+      .toEqual({ schon_da: false, vorab: true, uebersprungen: true });
+    expect((await pruefe({ fake, body: vb, auftrag: async () => ({ ...AUFTRAG, geprueft_aktuell: false, abgleichbar: false }) })).r.body.uebersprungen).toBe(true);
+    expect(fake.rufe).toEqual([]);
+    const { r, gemeldet } = await pruefe({ fake, body: vb, auftrag: async () => ({ ...AUFTRAG, geprueft_aktuell: false, abgleichbar: true }) });
+    expect(r.body.schon_da).toBe(true); expect(gemeldet).toHaveLength(1);
+    // la confirmation (sans vorab) cherche TOUJOURS, même une unité déjà vérifiée
+    expect((await pruefe({ fake, auftrag: async () => ({ ...AUFTRAG, geprueft_aktuell: true, abgleichbar: true }) })).r.body.schon_da).toBe(true);
+  });
+  it("bereits_in_lexoffice / gesendet → schon_da sans recherche (jamais libérée)", async () => {
+    const fake = fauxLexware({ liste: [] });
+    const b = await pruefe({ fake, auftrag: async () => ({ ...AUFTRAG, status: "bereits_in_lexoffice", schon_da_nummer: "RE-9", schon_da_datum: "2026-12-03", schon_da_betrag: 48.3 }) });
+    expect(b.r.body).toEqual({ schon_da: true, nummer: "RE-9", datum: "2026-12-03", betrag: "48.3", anzahl: 1, markiert: true, bereits: true });
+    const g = await pruefe({ fake, auftrag: async () => ({ ...AUFTRAG, status: "gesendet", hat_voucher: true }) });
+    expect(g.r.body).toMatchObject({ schon_da: true, nummer: "TB-aaaaaaaaaa", gesendet: true });
+    expect(fake.rufe).toEqual([]); expect(b.gemeldet).toEqual([]);
+  });
   it("TROCKEN : rien n'est cherché (rien ne partira chez Lexware) ; voucher de l'app posé : rien à chercher", async () => {
     const fake = fauxLexware({ liste: [v()] });
     expect((await pruefe({ fake, env: {} })).r).toEqual({ status: 200, body: { schon_da: false, geprueft: false, modus: "trocken" } });
@@ -127,7 +149,7 @@ async function handler(welt) {
     welt.createClient, welt.Deno, welt.fake.f, { log: (x) => welt.log.push(x) }, ...namen.map((n) => KERN[n]));
 }
 /** Un faux Supabase : read_from, jetons, droits (RPC streng_auftrag AVEC le jeton), la file du passage. */
-function neueWelt({ readFrom = {}, fake = fauxLexware(), env = { LEXOFFICE_API_KEY: KEY }, zeilen = [], doch = {} } = {}) {
+function neueWelt({ readFrom = {}, fake = fauxLexware(), env = { LEXOFFICE_API_KEY: KEY }, zeilen = [], doch = {}, vorabZeilen = [] } = {}) {
   const w = { fake, log: [], rpc: [], users: 0, readFromLesen: 0 };
   w.Deno = { env: { get: (k) => ({ SUPABASE_URL: "https://x.supabase.co", SUPABASE_SERVICE_ROLE_KEY: SERVICE, SUPABASE_ANON_KEY: ANON, ...env })[k] } };
   w.createClient = (url, key, opt = {}) => {
@@ -146,8 +168,9 @@ function neueWelt({ readFrom = {}, fake = fauxLexware(), env = { LEXOFFICE_API_K
           if (jeton === "jwt-ma") return { data: null, error: { code: "42501", message: "Keine Berechtigung" } };
           return { data: { ...AUFTRAG }, error: null };
         }
-        if (name === "kraftstoff_lexoffice_schon_da_melden") return { data: "bereits_in_lexoffice", error: null };
+        if (name === "kraftstoff_lexoffice_schon_da_melden") { (w.gemeldet = w.gemeldet || []).push([args.p_id, args.p_treffer, args.p_quelle]); return { data: "bereits_in_lexoffice", error: null }; }
         if (name === "kraftstoff_lexoffice_holen") return { data: zeilen, error: null };
+        if (name === "kraftstoff_lexoffice_vorab_holen") return { data: vorabZeilen, error: null };
         if (name === "kraftstoff_lexoffice_schon_da_flags") return { data: doch, error: null };
         if (name === "kraftstoff_lexoffice_ergebnis") { w.ergebnis = args; return { data: null, error: null }; }
         return { data: null, error: null };
@@ -209,6 +232,28 @@ describe("③ index.ts — clé AN", () => {
     expect(r.status).toBe(200);
     expect(w.fake.listen()).toEqual([]);
     expect(w.fake.posts()).toBe(1);
+  });
+});
+
+describe("③b index.ts — EN AMONT : le passage vérifie d'avance les unités jamais vérifiées", () => {
+  const vz = [{ id: 11, voucher_nummer: "TB-dddddddddd", betrag: "48.30", beleg_datum: "2026-12-04", kontakt_name: "X" },
+    { id: 12, voucher_nummer: "TB-eeeeeeeeee", betrag: "12.00", beleg_datum: "2026-12-04", kontakt_name: "Y" }];
+  it("AN : vorab_holen puis la recherche (une liste pour tous), Treffer marqué, absent noté ; aucun POST ; puis le passage", async () => {
+    const w = neueWelt({ readFrom: AN, fake: fauxLexware({ liste: [v()] }), vorabZeilen: vz });
+    const r = await (await handler(w))(anfrage("Bearer " + SERVICE, {}));
+    const j = await r.json();
+    expect(j.vorab).toMatchObject({ aktion: "vorab", geprueft: 2, treffer: 1, ohne: 1 });
+    expect(w.gemeldet.map((x) => [x[0], x[1] && x[1].nummer, x[2]])).toEqual([[11, "RE-2026-77", "abgleich"], [12, null, "abgleich"]]);
+    expect(w.fake.listen()).toHaveLength(1); expect(w.fake.posts()).toBe(0);
+    expect(w.rpc.map((x) => x.name).slice(0, 2)).toEqual(["kraftstoff_lexoffice_vorab_holen", "kraftstoff_lexoffice_schon_da_melden"]);
+    expect(w.rpc.map((x) => x.name)).toContain("kraftstoff_lexoffice_holen");
+  });
+  it("AUS (schon-da seule) : pas de vorab_holen, la réponse d'hier", async () => {
+    const w = neueWelt({ readFrom: { "kraftstoff:lexoffice_schon_da_1208": "an" }, fake: fauxLexware({ liste: [v()] }), vorabZeilen: vz });
+    const j = await (await (await handler(w))(anfrage("Bearer " + SERVICE, {}))).json();
+    expect(j.vorab).toBeUndefined();
+    expect(w.rpc.map((x) => x.name)).not.toContain("kraftstoff_lexoffice_vorab_holen");
+    expect(w.fake.rufe).toEqual([]);
   });
 });
 

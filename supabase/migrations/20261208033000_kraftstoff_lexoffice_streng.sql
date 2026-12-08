@@ -14,7 +14,13 @@
 --      (action « pruefen ») AVEC LE JETON de l'utilisateur : c'est elle qui juge le droit (42501 → 403) ;
 --   ③ kraftstoff_lexoffice_doch_senden — redéfinie : AN → 55000 (« Doch senden » n'existe plus) ;
 --   ④ kraftstoff_lexoffice_schon_da_melden — redéfinie : AN → une ligne « doch senden » réclamée par le passage peut être
---      marquée (la fonction de bord ignore ce drapeau sous AN), et le drapeau retombe.
+--      marquée (la fonction de bord ignore ce drapeau sous AN), et le drapeau retombe ;
+--   ⑤ (2e ordre, « la Prüfung doit se faire EN AMONT … il ne doit plus pouvoir être envoyé ») :
+--      · kraftstoff_lexoffice_freigeben — redéfinie (corps de 20261201005130 + une garde) : AN → 55000 pour une unité
+--        bereits_in_lexoffice ou gesendet (erneut_freigeben les refuse déjà : trocken / aufgegeben seuls) ;
+--      · kraftstoff_lexoffice_vorab_holen(menge) — service_role : les unités en attente JAMAIS vérifiées (ou changées
+--        depuis : abgleich_am < aktualisiert_am), pour la vérification d'avance du passage (fonction de bord) ;
+--      · streng_auftrag rend aussi « geprueft_aktuell » (déjà vérifiée, rien n'a changé) et le Treffer stocké.
 -- PAIE : aucun lien.
 -- Bancs : src/__tests__/lexoffice-streng-1208/ ; fiche docs/schalter/kraftstoff-lexoffice-streng-1208.md
 -- Inverse : supabase/rollback/20261208033000_kraftstoff_lexoffice_streng_inverse.sql (jamais jouée d'office).
@@ -57,7 +63,10 @@ begin
     'hat_voucher', r.lexoffice_voucher_id is not null,
     'betrag', coalesce(r.betrag_manuell, case when r.status = 'wartet_freigabe' then r.betrag_aktuell else r.betrag_gesendet end, r.betrag_aktuell),
     'beleg_datum', to_char(r.beleg_datum, 'YYYY-MM-DD'),
-    'kontakt_name', coalesce(r.bezeichnung, public.kraftstoff_lexoffice_name(r.beleg_id)));
+    'kontakt_name', coalesce(r.bezeichnung, public.kraftstoff_lexoffice_name(r.beleg_id)),
+    'geprueft_aktuell', r.abgleich_am is not null and r.abgleich_am >= r.aktualisiert_am,
+    'abgleichbar', public.kraftstoff_lexoffice_abgleichbar(r),
+    'schon_da_nummer', r.schon_da_nummer, 'schon_da_datum', to_char(r.schon_da_datum, 'YYYY-MM-DD'), 'schon_da_betrag', r.schon_da_betrag);
 end;
 $$;
 revoke all on function public.kraftstoff_lexoffice_streng_auftrag(text, text) from public, anon, service_role;
@@ -161,3 +170,73 @@ end;
 $$;
 revoke all on function public.kraftstoff_lexoffice_schon_da_melden(bigint, jsonb, text) from public, anon, authenticated;
 grant execute on function public.kraftstoff_lexoffice_schon_da_melden(bigint, jsonb, text) to service_role;
+
+-- ⑤ Freigabe (corps de 20261201005130 + la garde streng) ---------------------------------
+create or replace function public.kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text default null,
+  p_bezeichnung text default null, p_betrag numeric default null)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_id bigint := public.kraftstoff_lexoffice_tor(p_beleg_id, p_teil_id);
+  r public.kraftstoff_lexoffice_belege;
+begin
+  select * into r from public.kraftstoff_lexoffice_belege b where b.id = v_id for update;
+  if r.status = 'verworfen' then
+    raise exception using errcode = '55000', message = 'Nicht mehr angenommen — dieser Tankbeleg wird nicht an Lexoffice gesendet';
+  end if;
+  -- M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien) : un Beleg déjà dans Lexoffice (trouvé, ou envoyé par l'app)
+  -- n'est JAMAIS libéré à nouveau — refus explicite (hier : l'état rendu, « schon »)
+  if r.status in ('bereits_in_lexoffice', 'gesendet') and public.kraftstoff_lexoffice_streng_an() then
+    raise exception using errcode = '55000', message = 'Dieser Tankbeleg ist bereits in Lexoffice — er wird nicht (erneut) gesendet';
+  end if;
+  if r.status <> 'wartet_freigabe' then
+    -- déjà libérée : rend l'état, jamais un second envoi ; des valeurs jointes ne passent plus
+    return jsonb_build_object('beleg_id', r.beleg_id, 'teil_id', r.teil_id, 'status', r.status, 'schon', true);
+  end if;
+  if p_bezeichnung is not null or p_betrag is not null then
+    perform public.kraftstoff_lexoffice_werte_setzen(v_id, p_bezeichnung, p_betrag, auth.uid());
+  end if;
+  update public.kraftstoff_lexoffice_belege
+     set status = 'wartet', betrag_gesendet = betrag_aktuell, freigegeben_von = auth.uid(), freigegeben_am = now(),
+         naechster_versuch = now(), aktualisiert_am = now()
+   where id = v_id;
+  return jsonb_build_object('beleg_id', r.beleg_id, 'teil_id', r.teil_id, 'status', 'wartet', 'schon', false);
+end;
+$$;
+revoke all on function public.kraftstoff_lexoffice_freigeben(text, text, text, numeric) from public, anon, service_role;
+grant execute on function public.kraftstoff_lexoffice_freigeben(text, text, text, numeric) to authenticated;
+
+-- ⑤ la vérification d'avance : les unités en attente jamais vérifiées (ou changées depuis) -------
+create or replace function public.kraftstoff_lexoffice_vorab_holen(p_menge int default 20)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v jsonb;
+begin
+  if not (public.kraftstoff_lexoffice_an() and public.kraftstoff_lexoffice_streng_an()) then
+    return '[]'::jsonb;
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', x.id, 'voucher_nummer', x.voucher_nummer,
+           'betrag', coalesce(x.betrag_manuell, case when x.status = 'wartet_freigabe' then x.betrag_aktuell else x.betrag_gesendet end, x.betrag_aktuell),
+           'beleg_datum', to_char(x.beleg_datum, 'YYYY-MM-DD'),
+           'kontakt_name', coalesce(x.bezeichnung, public.kraftstoff_lexoffice_name(x.beleg_id))) order by x.eingereiht_am, x.id), '[]'::jsonb)
+    into v
+    from (select b.* from public.kraftstoff_lexoffice_belege b
+           where public.kraftstoff_lexoffice_abgleichbar(b)
+             and (b.abgleich_am is null or b.abgleich_am < b.aktualisiert_am)
+           order by b.eingereiht_am, b.id
+           limit least(greatest(coalesce(p_menge, 20), 1), 100)) x;
+  return v;
+end;
+$$;
+revoke all on function public.kraftstoff_lexoffice_vorab_holen(int) from public, anon, authenticated;
+grant execute on function public.kraftstoff_lexoffice_vorab_holen(int) to service_role;

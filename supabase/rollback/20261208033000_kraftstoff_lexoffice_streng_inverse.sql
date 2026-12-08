@@ -3,8 +3,8 @@
 -- JAMAIS JOUÉE D'OFFICE (acte de M3, à la main).
 -- AVANT : la clé kraftstoff:lexoffice_streng_1208 AUS (client et fonction de bord la lisent).
 -- REFUSE (55000) tant que read_from["kraftstoff:lexoffice_streng_1208"] = "an" (éteindre d'abord).
--- Rend kraftstoff_lexoffice_doch_senden et kraftstoff_lexoffice_schon_da_melden de 20261208032000 à l'octet, retire les
--- deux fonctions neuves. Aucune donnée touchée. Rejouable.
+-- Rend kraftstoff_lexoffice_doch_senden et kraftstoff_lexoffice_schon_da_melden de 20261208032000 et
+-- kraftstoff_lexoffice_freigeben de 20261201005130 à l'octet, retire les trois fonctions neuves. Aucune donnée touchée. Rejouable.
 -- =============================================================================
 do $inv$
 begin
@@ -104,5 +104,40 @@ $$;
 revoke all on function public.kraftstoff_lexoffice_schon_da_melden(bigint, jsonb, text) from public, anon, authenticated;
 grant execute on function public.kraftstoff_lexoffice_schon_da_melden(bigint, jsonb, text) to service_role;
 
+-- la Freigabe de 20261201005130
+create or replace function public.kraftstoff_lexoffice_freigeben(p_beleg_id text, p_teil_id text default null,
+  p_bezeichnung text default null, p_betrag numeric default null)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_id bigint := public.kraftstoff_lexoffice_tor(p_beleg_id, p_teil_id);
+  r public.kraftstoff_lexoffice_belege;
+begin
+  select * into r from public.kraftstoff_lexoffice_belege b where b.id = v_id for update;
+  if r.status = 'verworfen' then
+    raise exception using errcode = '55000', message = 'Nicht mehr angenommen — dieser Tankbeleg wird nicht an Lexoffice gesendet';
+  end if;
+  if r.status <> 'wartet_freigabe' then
+    -- déjà libérée : rend l'état, jamais un second envoi ; des valeurs jointes ne passent plus
+    return jsonb_build_object('beleg_id', r.beleg_id, 'teil_id', r.teil_id, 'status', r.status, 'schon', true);
+  end if;
+  if p_bezeichnung is not null or p_betrag is not null then
+    perform public.kraftstoff_lexoffice_werte_setzen(v_id, p_bezeichnung, p_betrag, auth.uid());
+  end if;
+  update public.kraftstoff_lexoffice_belege
+     set status = 'wartet', betrag_gesendet = betrag_aktuell, freigegeben_von = auth.uid(), freigegeben_am = now(),
+         naechster_versuch = now(), aktualisiert_am = now()
+   where id = v_id;
+  return jsonb_build_object('beleg_id', r.beleg_id, 'teil_id', r.teil_id, 'status', 'wartet', 'schon', false);
+end;
+$$;
+revoke all on function public.kraftstoff_lexoffice_freigeben(text, text, text, numeric) from public, anon, service_role;
+grant execute on function public.kraftstoff_lexoffice_freigeben(text, text, text, numeric) to authenticated;
+
+drop function if exists public.kraftstoff_lexoffice_vorab_holen(int);
 drop function if exists public.kraftstoff_lexoffice_streng_auftrag(text, text);
 drop function if exists public.kraftstoff_lexoffice_streng_an();

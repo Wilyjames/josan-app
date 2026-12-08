@@ -24,6 +24,20 @@ prüfen si le même Tankbeleg est déjà à Lexoffice, sinon ça doit refuser »
    im Versandlauf (Suche vor dem POST für alle Zeilen; `schon_da_melden` darf solche Zeilen markieren, das Flag fällt).
    „Als erledigt markieren“ bleibt.
 3. Die Suche des Versandlaufs vor dem POST bleibt (doppelte Sicherung).
+4. **EN AMONT (2. Anweisung der Inhaberin, 08.12: « la Prüfung Lexoffice doit se faire EN AMONT, et lorsqu'un Beleg est
+   déjà dans Lexoffice il ne doit plus pouvoir être envoyé »)**:
+   - Sobald eine wartende Einheit (Zeile entsteht mit der Prüfung „geprüft“) im Leitstand / an der Prüfung angezeigt wird
+     (jede Neulesung, also auch nach einem Abgleich), prüft der Client sie VORAB (`{"aktion":"pruefen","vorab":true}`):
+     höchstens einmal je Einheit, solange sich nichts ändert (Client: id + `aktualisiert_am`; Server: `abgleich_am ≥
+     aktualisiert_am` → die Edge ruft Lexware gar nicht), eine Anfrage je 500 ms (2/s), nur für Kraftstoff/GF/Admin.
+     „Nicht vorhanden“ wird notiert (`abgleich_am`); Treffer → sofort „Bereits in Lexoffice …“, kein Sende-Knopf.
+   - Der Versandlauf (Cron) prüft zusätzlich vor dem Senden die noch nie geprüften Einheiten
+     (`kraftstoff_lexoffice_vorab_holen`, 20 je Lauf, gleicher Takt 2 req/s, nie ein POST). Hinweis: der Cron ruft die Edge
+     nur, wenn etwas zu senden ist (`ticken` unverändert) — die Vorabprüfung hängt sonst an der Anzeige.
+   - `bereits_in_lexoffice` / `gesendet` können NIE mehr gesendet werden: Knopf weg; `kraftstoff_lexoffice_freigeben` → 55000
+     (AUS: Zustand zurück, wie gestern); `erneut_freigeben` → 55000 (schon bisher); Edge `pruefen` → schon_da; kein
+     „Doch senden“. Ausnahme bleibt: „Erneut“ einer Einheit MIT App-Voucher (aufgegeben, Anhang fehlt) lädt nur Anhänge
+     nach, legt keinen zweiten Beleg an.
 
 ## AUS
 Eine der beiden Schlüssel fehlt: Client = Bildschirm/Gesten von `schon_da_1208` (bzw. davor), Byte für Byte; Edge = 401
@@ -33,13 +47,14 @@ der Migration).
 
 ## Objekte
 - Migration `supabase/migrations/20261208033000_kraftstoff_lexoffice_streng.sql`: neu `kraftstoff_lexoffice_streng_an()`,
-  `kraftstoff_lexoffice_streng_auftrag(text,text)` (authenticated); neu definiert `kraftstoff_lexoffice_doch_senden`,
-  `kraftstoff_lexoffice_schon_da_melden` (nur eine Streng-Verzweigung). Inverse
-  `supabase/rollback/20261208033000_kraftstoff_lexoffice_streng_inverse.sql` (55000 bei AN; Körper von 032000 Byte für Byte).
-- Edge `supabase/functions/lexoffice-tankbeleg/` (`kern.js`: `strengAn`, `pruefenAnfrage`; `index.ts`: Aktion `pruefen`,
+  `kraftstoff_lexoffice_streng_auftrag(text,text)` (authenticated), `kraftstoff_lexoffice_vorab_holen(int)` (service_role);
+  neu definiert `kraftstoff_lexoffice_doch_senden`, `kraftstoff_lexoffice_schon_da_melden`, `kraftstoff_lexoffice_freigeben`
+  (je nur eine Streng-Verzweigung). Inverse `supabase/rollback/20261208033000_kraftstoff_lexoffice_streng_inverse.sql`
+  (55000 bei AN; Körper von 032000 / 005130 Byte für Byte).
+- Edge `supabase/functions/lexoffice-tankbeleg/` (`kern.js`: `strengAn`, `pruefenAnfrage`, `vorabLauf`; `index.ts`: Aktion `pruefen` (+ `vorab`), Vorabprüfung im Lauf,
   OPTIONS 204 + CORS nur unter AN). Deploy weiter `--no-verify-jwt` (die Funktion prüft den Jeton selbst);
   braucht `SUPABASE_ANON_KEY` (Standard-Secret der Plattform).
-- Client `src/modules/kraftstoff/lexofficeStatus.js` (`lexofficeStrengAn`, `lexofficeVorabPruefen`, `strengAntwort`),
+- Client `src/modules/kraftstoff/lexofficeStatus.js` (`lexofficeStrengAn`, `lexofficeVorabPruefen`, `strengAntwort`, `lexofficeVorabPlanen`, `strengGesperrt`),
   `components/LexofficeStatus.jsx`. Keine Verbindung zur Lohnabrechnung (kein Lohnbetrag ändert sich).
 
 ## Bänke (DATEN ERFUNDEN)

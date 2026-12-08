@@ -36,7 +36,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { lauf, modus, schluesselAufloesen } from "./kern.js";
 import { mitZuschnitt, zuschnittAn, ZUSCHNITT_SUFFIX } from "./kern.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { abgleichLauf, schonDaAn } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208
-import { strengAn, bearerToken, pruefenAnfrage } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
+import { strengAn, bearerToken, pruefenAnfrage, vorabLauf, neuerTakt } from "./kern.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208
 
 /** Comparaison en temps constant (comme netz-vorschlaege). */
 function gleich(a: string, b: string): boolean {
@@ -87,7 +87,7 @@ async function pruefen(req: Request, body: unknown, url: string, key: string): P
         if (error) throw error;
         return data;
       },
-      melden: async (id: number, treffer: Record<string, unknown>) => {
+      melden: async (id: number, treffer: Record<string, unknown> | null) => {
         const { data, error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: treffer, p_quelle: "abgleich" });
         if (error) throw error;
         return data;
@@ -180,7 +180,26 @@ Deno.serve(async (req: Request) => {
       }
       try { const s = JSON.parse(await blob.text()); return s && typeof s.data === "string" ? s : null; } catch { return null; }
     };
+    // M3 08.12 streng, 2e ordre « EN AMONT » (AUS : rien, le passage d'hier) : avant l'envoi, les unités en attente jamais
+    // vérifiées le sont, au même métronome que le passage (2 req/s, budget partagé) ; jamais un POST.
+    const takt = neuerTakt();
+    let vorab: Record<string, unknown> | null = null;
+    if (stAn) {
+      try {
+        const { data: offen, error: fehlerVorab } = await sb.rpc("kraftstoff_lexoffice_vorab_holen", { p_menge: 20 });
+        if (fehlerVorab) throw fehlerVorab;
+        if (Array.isArray(offen) && offen.length) {
+          vorab = await vorabLauf({ auftraege: offen, env, fetch, takt,
+            melden: async (id: number, treffer: Record<string, unknown> | null) => {
+              const { error } = await sb.rpc("kraftstoff_lexoffice_schon_da_melden", { p_id: id, p_treffer: treffer, p_quelle: "abgleich" });
+              if (error) throw error;
+            },
+            protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)) });
+        }
+      } catch { vorab = { aktion: "vorab", fehler: 1 }; }   // l'envoi suit : il cherche de toute façon avant chaque POST
+    }
     const r = await lauf({
+      ...(stAn ? { takt } : {}),
       menge, env, fetch,
       holen: async (n: number) => {
         // p_modus (20261201005140) : en mode TROCKEN, holen ne prend jamais une ligne déjà passée en trocken puis
@@ -216,7 +235,7 @@ Deno.serve(async (req: Request) => {
       protokoll: (eintrag: Record<string, unknown>) => console.log(JSON.stringify(eintrag)),
       schonDaPruefen: sAn,   // M3 08.12 schon-da (AUS : false, le passage d'hier)
     });
-    return Response.json(r);
+    return Response.json(vorab ? { ...r, vorab } : r);
   } catch (e) {
     const status = e && typeof e === "object" && "code" in e ? String((e as { code?: unknown }).code).replace(/[^A-Za-z0-9]/g, "").slice(0, 10) : "";
     console.log(JSON.stringify({ fn: "lexoffice-tankbeleg", fehler: "lauf", code: status }));

@@ -18,7 +18,7 @@ import { lexofficeVersandAn, lexofficeVersandAnzeige, lexofficeVersandOffen, lex
   lexofficeFokusBeobachten } from "../lexofficeStatus.js";   // M3 08.12 (2e passage) : kraftstoff:lexoffice_status_frisch_1208 (ou la clé Zuschnitt)
 import { lexofficeSchonDaAn, lexofficeSchonDaAnzeige, schonDaOffen, imLexoffice, imLexofficeText, lexofficeDochSenden,
   lexofficeErledigt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de ceci n'est appelé)
-import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
+import { lexofficeStrengAn, strengPruefungNoetig, lexofficeVorabPruefen, lexofficeVorabPlanen, strengGesperrt } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_streng_1208 (AUS : rien)
 import { belegZuschnittAn, zuschnittFehlend } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208
 import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";
 
@@ -76,6 +76,14 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
   useEffect(() => (fokus ? lexofficeFokusBeobachten() : undefined), [fokus]);
   const mehrere = zeilen.length > 1 || zeilen.some((z) => z.teil_id);
   const darfRolle = darfFreigeben(drole, schreibRechte);
+  //  M3 08.12 streng, 2e ordre « EN AMONT » (AUS : rien) : chaque unité en attente affichée est vérifiée d'avance (une fois
+  //  tant que rien ne change, file commune, 2 req/s) ; trouvé → la carte prend « bereits » sans attendre un clic.
+  useEffect(() => {
+    if (!streng || !darfRolle || !zeilen.length) return undefined;
+    let lebt = true;
+    lexofficeVorabPlanen(zeilen, () => { if (lebt) setKarte(lexofficeKarte()); lexofficeVeraltet().catch(() => {}); });
+    return () => { lebt = false; };
+  }, [streng, darfRolle, zeilen]);
   const oeffnenRoh = (i) => { setFelder(vorgaben(zeilen[i], name)); setFrage(i); };
   //  M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 — AN : une Freigabe (ou une reprise) d'une unité dont une pièce n'est
   //  pas encore rognée ouvre d'abord le rognage, pièce après pièce ; le formulaire vient ensuite. AUS : le geste d'hier.
@@ -160,7 +168,8 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const erneut = erneutFreigebbar(z);
     const erledigbar = schonDa && darfRolle && schonDaOffen(z);   // AUS : false — « Als erledigt markieren » (reste sous streng)
     const doch = erledigbar && !streng;   // AUS : false ; streng : plus de « Doch senden »
-    const darf = darfRolle && (bearbeitbar(z) || erneut || doch);
+    const gesperrt = streng && strengGesperrt(z);   // M3 08.12 streng (AUS : false) : déjà dans Lexoffice → plus jamais envoyée
+    const darf = darfRolle && !gesperrt && (bearbeitbar(z) || erneut || doch);
     const abgelehnt = streng && ablehnung && (ablehnung.teil || null) === (z.teil_id || null) ? ablehnung.text : null;   // M3 08.12 streng (AUS : null)
     const freigabe = z.status === "wartet_freigabe" || erneut;
     const vor = mehrere ? tt("Teil") + " " + (i + 1) + ": " : "";

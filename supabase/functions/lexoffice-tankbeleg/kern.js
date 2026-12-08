@@ -612,7 +612,11 @@ export async function abgleichLauf({ auftraege, env, fetch: f, melden, protokoll
 //     recherche voucherlist que le passage d'envoi (même montant au cent, ±1 jour) ;
 //     treffer → la ligne est marquée bereits_in_lexoffice (melden, quelle « abgleich ») et la réponse dit schon_da ;
 //     Lexware injoignable / en erreur → 502 : le client REFUSE (jamais un envoi non vérifié) ;
-//   · « Doch senden » ignoré par le passage d'envoi (index.ts) : la recherche avant le POST vaut pour toutes les lignes.
+//   · « Doch senden » ignoré par le passage d'envoi (index.ts) : la recherche avant le POST vaut pour toutes les lignes ;
+//   · (2e ordre, « EN AMONT ») {"vorab":true} : la vérification d'avance demandée par le Leitstand dès qu'une unité
+//     s'affiche — une unité déjà vérifiée et inchangée (geprueft_aktuell) n'appelle PAS Lexware ; « pas trouvé » est noté
+//     (melden null → abgleich_am) pour ne plus être redemandé ; vorabLauf fait de même pour le passage (cron) ;
+//   · une unité bereits_in_lexoffice ou gesendet → toujours « schon_da » (jamais libérée).
 //  Rend { status, body } — jamais le nom, jamais la clé. JS pur, banc src/__tests__/lexoffice-streng-1208/.
 // ============================================================
 export const STRENG_SCHALTER = "kraftstoff:lexoffice_streng_1208";
@@ -662,6 +666,13 @@ export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftr
     return { status: st, body: { fehler: st === 403 ? "recht" : st === 409 ? "aus" : st === 404 ? "unbekannt" : st === 401 ? "jwt_ungueltig" : "auftrag" } };
   }
   if (!a || typeof a !== "object" || a.id == null) return { status: 404, body: { fehler: "unbekannt" } };
+  // déjà dans Lexoffice : jamais (ré)envoyée, aucune recherche
+  if (a.status === "bereits_in_lexoffice") return { status: 200, body: { schon_da: true, nummer: a.schon_da_nummer || null, datum: a.schon_da_datum || null,
+    betrag: a.schon_da_betrag != null ? String(a.schon_da_betrag) : null, anzahl: 1, markiert: true, bereits: true } };
+  if (a.status === "gesendet") return { status: 200, body: { schon_da: true, nummer: a.voucher_nummer || null, datum: a.beleg_datum || null,
+    betrag: a.betrag != null ? String(a.betrag) : null, anzahl: 1, markiert: true, gesendet: true } };
+  const vorab = b.vorab === true;
+  if (vorab && (a.geprueft_aktuell === true || a.abgleichbar === false)) return { status: 200, body: { schon_da: false, vorab: true, uebersprungen: true } };
   if (a.hat_voucher === true) return { status: 200, body: { schon_da: false, eigener_voucher: true } };   // le passage n'en créera pas un second
   const md = modus(env);
   if (md !== "echt") return { status: 200, body: { schon_da: false, geprueft: false, modus: md } };   // TROCKEN : rien ne part chez Lexware
@@ -674,6 +685,7 @@ export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftr
     return { status: 502, body: { fehler: "lexoffice", klasse: p.klasse } };
   }
   if (!p.treffer.length) {
+    try { await melden(a.id, null); } catch { /* noter « nicht vorhanden » n'est qu'un confort : la réponse reste juste */ }
     protokoll({ fn: "lexoffice-tankbeleg", aktion: "pruefen", nummer: a.voucher_nummer || null, treffer: 0 });
     return { status: 200, body: { schon_da: false, geprueft: true } };
   }
@@ -682,4 +694,12 @@ export async function pruefenAnfrage({ token, body, env, fetch: f, nutzer, auftr
   try { markiert = (await melden(a.id, m)) === "bereits_in_lexoffice"; } catch { markiert = false; }
   protokoll({ fn: "lexoffice-tankbeleg", aktion: "pruefen", nummer: a.voucher_nummer || null, treffer: p.treffer.length, markiert });
   return { status: 200, body: { schon_da: true, nummer: m.nummer, datum: m.datum, betrag: m.betrag, anzahl: m.anzahl, markiert } };
+}
+
+/** (2e ordre) LA VÉRIFICATION D'AVANCE du passage (cron, clé streng AN) : les unités jamais vérifiées
+ *  (kraftstoff_lexoffice_vorab_holen), même recherche que le Abgleich, au métronome DU PASSAGE (2 req/s, budget
+ *  partagé) ; jamais un POST. */
+export async function vorabLauf({ auftraege, env, fetch: f, melden, protokoll = () => {}, takt }) {
+  const r = await abgleichLauf({ auftraege, env, fetch: f, melden, protokoll, takt });
+  return { ...r, aktion: "vorab" };
 }

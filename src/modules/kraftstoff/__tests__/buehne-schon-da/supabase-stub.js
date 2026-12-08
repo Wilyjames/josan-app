@@ -15,7 +15,8 @@ export const supabase = {
   // M3 08.12 streng : la fonction de bord (action « pruefen ») — window.__pruefAntwort[beleg_id] ; noté dans window.__invoke
   functions: { invoke: async (name, { body } = {}) => {
     (window.__invoke = window.__invoke || []).push({ name, body });
-    const a = (window.__pruefAntwort || {})[body && body.beleg_id];
+    const e = (window.__pruefAntwort || {})[body && body.beleg_id];
+    const a = e && (e.vorab || e.freigabe) ? (body.vorab ? e.vorab : e.freigabe) : e;   // { vorab, freigabe } : la réponse selon le moment
     if (a && a.status) return { data: null, error: Object.assign(new Error("non-2xx"), { context: new Response("{}", { status: a.status }) }) };
     if (a && a.data && a.data.schon_da) {
       const z = (window.__lexZeilen || []).find((x) => x.beleg_id === body.beleg_id);

@@ -8,5 +8,9 @@ select
   count(*) filter (where status in ('trocken', 'aufgegeben') and lexoffice_voucher_id is null)                     as reprises_sans_voucher,
   count(*) filter (where status = 'bereits_in_lexoffice' and erledigt_am is null and zurueckgezogen_am is null)  as doch_senden_retire,
   count(*) filter (where doch_senden and lexoffice_voucher_id is null and status in ('wartet', 'fehler'))         as doch_en_file_recherche,
+  count(*) filter (where status = 'gesendet')                                                                      as gesendet_bloque,
+  count(*) filter (where lexoffice_voucher_id is null and not post_versucht and not doch_senden and zurueckgezogen_am is null
+                     and (lease_bis is null or lease_bis <= now()) and status in ('wartet_freigabe', 'trocken', 'wartet', 'fehler')
+                     and (abgleich_am is null or abgleich_am < aktualisiert_am))                                    as vorab_a_verifier,
   count(*)                                                                                                          as total
 from public.kraftstoff_lexoffice_belege;

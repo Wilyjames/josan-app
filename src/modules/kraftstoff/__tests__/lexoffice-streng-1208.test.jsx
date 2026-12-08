@@ -4,6 +4,8 @@
 //   ① clé : les DEUX ; quelles confirmations vérifient ;
 //   ② la vérification (functions.invoke doublé) : trouvé → refus + la ligne « bereits » ; pas trouvé → ok ; Lexoffice en
 //      panne (502), délai, exception, réponse illisible → refus « nicht möglich » ; 403 → refus « Keine Berechtigung » ;
+//   ②b EN AMONT : lecture (+ aktualisiert_am sous AN seulement), quelles unités, une fois par unité tant que rien ne change,
+//      500 ms entre deux demandes, Treffer → la carte « bereits » ; bereits / gesendet : aucun bouton d'envoi ;
 //   ③ la pastille : AN = plus de « Doch senden », « Als erledigt markieren » reste ; AUS (streng absente) = l'écran
 //      schon-da d'hier, à l'octet (même rendu que la clé streng seule, sans schon-da = l'écran d'avant schon-da).
 //  DONNÉES INVENTÉES.
@@ -37,7 +39,7 @@ beforeEach(() => {
   for (const k of Object.keys(karte)) delete karte[k];
   zeilen = ZEILEN.map((z) => ({ ...z })); from.mockClear(); rpc.mockClear(); invoke.mockReset();
   invoke.mockImplementation(async () => ({ data: { schon_da: false, geprueft: true }, error: null }));
-  L.lexofficeCacheLeeren(); L.lexofficeVersandLeeren(); L.lexofficeFrischLeeren();
+  L.lexofficeCacheLeeren(); L.lexofficeVersandLeeren(); L.lexofficeFrischLeeren(); L.lexofficeVorabLeeren();
 });
 const an = () => { karte[STATUS] = "an"; karte[SCHON] = "an"; karte[STRENG] = "an"; };
 const pastille = (belegId, x = {}) => renderToStaticMarkup(<LexofficeStatus belegId={belegId} drole="kraftstoff" {...x} />);
@@ -90,6 +92,63 @@ describe("② la vérification", () => {
     expect((await L.lexofficeVorabPruefen("b-frei")).text).toMatch(/^Keine Berechtigung/);
     expect(L.STRENG_NICHT_MOEGLICH).toBe("Prüfung bei Lexoffice nicht möglich — später erneut. Nicht gesendet.");
     expect(L.lexofficeKarte().get("b-frei")[0].status).toBe("wartet_freigabe");
+  });
+});
+
+describe("②b EN AMONT", () => {
+  it("lecture : + aktualisiert_am sous AN seulement", async () => {
+    karte[STATUS] = "an"; karte[SCHON] = "an";
+    expect(L.strengSpalten()).toBe("");
+    karte[STRENG] = "an";
+    expect(L.strengSpalten()).toBe(",aktualisiert_am");
+  });
+  it("quelles unités : en attente, sans voucher ni bail ni POST tenté, jamais vérifiées ou changées depuis", () => {
+    const j = Date.parse("2026-12-08T12:00:00Z");
+    const z = (x) => ({ id: 1, status: "wartet_freigabe", ...x });
+    expect(L.vorabNoetig(z({}), j)).toBe(true);
+    expect(L.vorabNoetig(z({ abgleich_am: "2026-12-08T10:00:00Z", aktualisiert_am: "2026-12-08T10:00:00Z" }), j)).toBe(false);
+    expect(L.vorabNoetig(z({ abgleich_am: "2026-12-08T10:00:00Z", aktualisiert_am: "2026-12-08T11:00:00Z" }), j)).toBe(true);
+    for (const x of [{ status: "bereits_in_lexoffice" }, { status: "gesendet" }, { status: "aufgegeben" }, { lexoffice_voucher_id: "v" }, { post_versucht: true },
+      { zurueckgezogen_am: "2026-12-08T10:00:00Z" }, { doch_senden: true }, { lease_bis: "2026-12-08T12:05:00Z" }]) expect(L.vorabNoetig(z(x), j), JSON.stringify(x)).toBe(false);
+    expect(["bereits_in_lexoffice", "gesendet", "wartet_freigabe"].map((st) => L.strengGesperrt({ status: st }))).toEqual([true, true, false]);
+  });
+  it("une fois par unité tant que rien ne change ; 500 ms entre deux demandes ; Treffer → « bereits » + rappel ; AUS : rien", async () => {
+    karte[STATUS] = "an"; karte[SCHON] = "an";
+    await L.lexofficeZeilenLaden();
+    expect(L.lexofficeVorabPlanen(ZEILEN)).toBe(0);
+    karte[STRENG] = "an";
+    let t = 0; const pausen = [];
+    const uhr = { jetzt: () => t, warte: async (ms) => { pausen.push(ms); t += ms; } };
+    invoke.mockImplementation(async (_n, { body }) => (body.beleg_id === "b-frei"
+      ? { data: { schon_da: true, nummer: "RE-1", datum: "2026-12-06", betrag: "60.00", anzahl: 1, markiert: true }, error: null }
+      : { data: { schon_da: false, geprueft: true }, error: null }));
+    const treffer = [];
+    expect(L.lexofficeVorabPlanen(ZEILEN, (r) => treffer.push(r.treffer.nummer), uhr)).toBe(2);   // b-frei, b-tr (b-da bereits, b-auf voucher)
+    await L.lexofficeVorabFertig();
+    expect(invoke.mock.calls.map((c) => c[1].body)).toEqual([
+      { aktion: "pruefen", beleg_id: "b-frei", teil_id: null, vorab: true }, { aktion: "pruefen", beleg_id: "b-tr", teil_id: null, vorab: true }]);
+    expect(pausen).toEqual([500]);
+    expect(treffer).toEqual(["RE-1"]);
+    expect(L.lexofficeKarte().get("b-frei")[0].status).toBe("bereits_in_lexoffice");
+    expect(L.lexofficeVorabPlanen(ZEILEN, null, uhr)).toBe(0);   // déjà demandées
+    expect(L.lexofficeVorabPlanen([{ ...ZEILEN[2], aktualisiert_am: "2026-12-08T13:00:00Z" }], null, uhr)).toBe(1);   // changée
+    await L.lexofficeVorabFertig();
+    invoke.mockRejectedValueOnce(new Error("netz"));
+    expect(L.lexofficeVorabPlanen([{ ...ZEILEN[1], id: 99, beleg_id: "b-x" }], null, uhr)).toBe(1);
+    await L.lexofficeVorabFertig();   // une erreur ne casse pas la file
+  });
+  it("AN : bereits / gesendet → aucun bouton d'envoi ; Lohn ne déclenche aucune vérification", async () => {
+    an();
+    zeilen.push({ id: 8, beleg_id: "b-ges", status: "gesendet", voucher_nummer: "TB-7777777777", lexoffice_voucher_id: "0b7c1e2a-1111-4222-8333-444455556666",
+      adoptiert_am: "2026-12-08T10:00:00Z", beleg_datum: "2026-12-02", betrag_gesendet: "15.00", betrag_aktuell: "15.00", datei_ids: ["d8"] });
+    await L.lexofficeZeilenLaden();
+    for (const b of ["b-da", "b-ges"]) {
+      const h = pastille(b, { startFrage: true });
+      expect(h, b).not.toContain('data-anker="kraftstoff.lexoffice-freigeben"');
+      expect(h, b).not.toContain("Doch senden");
+    }
+    pastille("b-frei", { drole: "lohn" });
+    expect(invoke).not.toHaveBeenCalled();
   });
 });
 
