@@ -90,7 +90,8 @@ describe("Tankanfragen · ce qui NE bouge pas, et sa raison", () => {
     const vue = APP.slice(APP.indexOf("function KraftstoffFuelView(props){"));
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
     //  « aucun droit neuf » vaut désormais pour le STANDARD : le Inhaber règle le reste dans l'app.
-    expect(vue.slice(0, 600), "`kann` de la vue est lisible").toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
+    // 10.12 — bd391de374 (constat n°8, app:fix_tranche3_1208, AUS = null comme hier) : sous AN, `kann` lit AUSSI la surcharge de la maison (stammdaten.schreibrechte), comme le Leitstand. Les deux droits et le STANDARD (null → Schreibmatrix) ne bougent pas : la réserve vaut pour le standard.
+    expect(vue.slice(0, 600), "`kann` de la vue est lisible").toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",ft3()?((props.data.stammdaten||{}).schreibrechte||null):null)&&darfSchreiben("dateien",drole||"",ft3()?((props.data.stammdaten||{}).schreibrechte||null):null);');
     const kann = ALLE_PROFILE.filter((p) => darfSchreiben("tankbeleg_zuordnung", p, null) && darfSchreiben("dateien", p, null));
     expect(kann.sort()).toEqual(["chefin", "kraftstoff", "lnb", "master"]);
     expect(kann, "le QM ne gagne aucun droit de geste").not.toContain("qm");
