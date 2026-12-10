@@ -270,6 +270,10 @@ describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern k
     const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(APP).toMatch(/view==="diagnose"&&drole!=="master"&&rechtOderStandard\("ansicht\.diagnose",drole,\["master","qm"\]\)&&<DiagnoseView \{\.\.\.props\} week=\{week\} drole=\{drole\} nurLesen\/>/);
     const DV = fs.readFileSync(new URL("../../modules/diagnose/components/DiagnoseView.jsx", import.meta.url), "utf8");
-    expect(DV).toMatch(/<fieldset className="diagnose" disabled=\{!!props\.nurLesen\}/);
+    // fix-gros2 (9ad1e3aad1, 08.12, read_from doku:fix_gros2_1208) : AUS = le fieldset grise TOUT comme avant ;
+    // AN = le fieldset s'ouvre, et chaque geste d'écriture porte `nl` (= nurLesen) — QM reste sans geste d'écriture.
+    expect(DV).toMatch(/<fieldset className="diagnose" disabled=\{fix \? false : !!props\.nurLesen\}/);
+    expect(DV).toMatch(/const nl = fix && !!props\.nurLesen;/);
+    expect((DV.match(/disabled=\{[^}]*\bnl\b[^}]*\}/g) || []).length).toBeGreaterThanOrEqual(10);
   });
 });
