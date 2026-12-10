@@ -321,7 +321,7 @@ function AutoPruefung({ befunde, toast, kontenGrund = null, nurLesen = false }) 
 export default function DiagnoseView(props) {
   const { gate: GATE_SWEEP } = useRegister();   // null tant qu'il n'est pas lu : ⑥ reste « nicht geprüft »
   const fix = fixGros2An();   // M3 fix-gros2 (08.12) : read_from["doku:fix_gros2_1208"] — AUS = l'écran d'avant
-  const nl = fix && !!props.nurLesen;   // n°11 : sous l'interrupteur, le fieldset ne grise plus TOUT — chaque geste d'écriture porte `nl`
+  const nl = fix && !!props.nurLesen; const nlGrund = nl ? tt("Nur Ansicht — ändern kann hier nur der Administrator") : undefined;   // n°11 : sous l'interrupteur, le fieldset ne grise plus TOUT — chaque geste d'écriture porte `nl`
   const [resetAudit,setResetAudit]=useState([]);
   const [resetBackup,setResetBackup]=useState(null);
   // L'etat d'AVANT la derniere restauration — tant qu'il existe, le retour est
@@ -1108,7 +1108,7 @@ export default function DiagnoseView(props) {
           <div className="drow">
             <span className="b w150">🧪 {tt("Globale Demo")}</span>
             <span className="grow fns">{tt("Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück.")}</span>
-            <button data-anker={demoAn ? "master-demo-globale-off" : "master-demo-globale-on"} className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6 || nl} onClick={demoSchalten}>
+            <button data-anker={demoAn ? "master-demo-globale-off" : "master-demo-globale-on"} className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6 || nl} title={nlGrund} onClick={demoSchalten}>
               {demoAn ? tt("Demo AUSSCHALTEN") : tt("Demo einschalten")}</button>
           </div>
           <div className="drow">
@@ -1177,7 +1177,7 @@ export default function DiagnoseView(props) {
 
       {/* (a) Fehler / Bugs */}
       <Sec n="🐛" t="FEHLER & BUGS" sub="window.onerror + unbehandelte Promise-Ablehnungen. Live erfasst, gekappt auf die letzten Einträge."
-        actions={fehler.length > 0 && <button className="linkbtn" disabled={nl || undefined} onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
+        actions={fehler.length > 0 && <button className="linkbtn" disabled={nl || undefined} title={nlGrund} onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
         {nurFehler.length === 0
           ? <Empty>{tt("Keine Fehler erfasst — sauber. 🎉")}</Empty>
           : <>
@@ -1254,7 +1254,7 @@ export default function DiagnoseView(props) {
           {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print dg-tools">
-            <button className="btn-ghost sm" disabled={bfBusy || nl} onClick={backfillStarten}>
+            <button className="btn-ghost sm" disabled={bfBusy || nl} title={nlGrund} onClick={backfillStarten}>
               🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phasen 1–6)")}</button>
           </div>
           {bfErgebnis && <div className="fns dg-mono">
@@ -1267,10 +1267,10 @@ export default function DiagnoseView(props) {
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
               🩺 {tt("Bereitschaft prüfen")}</button>
-            <button className="btn-ghost sm" disabled={rfBusy || nl} onClick={() => rollenV2(false)}>
+            <button className="btn-ghost sm" disabled={rfBusy || nl} title={nlGrund} onClick={() => rollenV2(false)}>
               🔎 {tt("v2-Rollen simulieren")}</button>
             {rvPlan && rvPlan.simulation && rvPlan.geaendert > 0 &&
-              <button data-anker="master-v2-rollen" className="btn-ghost sm" disabled={rfBusy || nl} onClick={() => rollenV2(true)}>
+              <button data-anker="master-v2-rollen" className="btn-ghost sm" disabled={rfBusy || nl} title={nlGrund} onClick={() => rollenV2(true)}>
                 ✅ {tt("v2-Rollen jetzt setzen")} ({rvPlan.geaendert})</button>}
           </div>
           {rvPlan && <div className="fns dg-mono">
@@ -1309,7 +1309,7 @@ export default function DiagnoseView(props) {
             <div key={d} className="fns dg-bereit">
               <span className="dg-mono-k">{d}</span>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "kv" ? " dg-an" : "")}
-                disabled={rfBusy || nl}
+                disabled={rfBusy || nl} title={nlGrund}
                 onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
               <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d) || nl} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
@@ -1320,7 +1320,7 @@ export default function DiagnoseView(props) {
           {rfMap && <div className="fns dg-mono leise">
             {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV ist ein sofortiger Rollback — außer die KV-Kopie des Bereichs ist abgeschaltet (<Bereich>:kv = aus): dann wäre der KV veraltet.")}</div>}
           <div className="fns dg-bereit">
-            <button className="btn-ghost sm" disabled={rfBusy || nl} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
+            <button className="btn-ghost sm" disabled={rfBusy || nl} title={nlGrund} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
           </div>
           {sdAbgleich && <div className="fns dg-mono leise">
             {["verwaltung", "lohn"].map((d) => `${d}: ${Object.entries(sdAbgleich[d] || {}).map(([k, n]) => `${k} ${n}`).join(", ") || "—"}`).join(" · ")}</div>}
@@ -1391,17 +1391,17 @@ export default function DiagnoseView(props) {
               relevé pris 1,8 s après le clic ne pouvait rien conclure. Le
               libellé DIT que ça travaille — le silence prenait la forme d'un
               bouton mort. */}
-          <button data-anker="master-backup-herunterladen" className="btn-prim" disabled={bkBusy || nl} onClick={backupSpeichern}>
+          <button data-anker="master-backup-herunterladen" className="btn-prim" disabled={bkBusy || nl} title={nlGrund} onClick={backupSpeichern}>
             {bkBusy ? `⏳ ${tt("Backup wird erstellt …")}` : `⬇ ${tt("Backup herunterladen")}`}</button>
           <label data-anker="master-backup-restaurer" className={"btn-ghost dg-datei-btn" + (bkBusy ? " disabled" : "")}>
             ♻ {tt("Aus Datei wiederherstellen")}
             <input type="file" accept="application/json,.json" className="dg-datei-in" disabled={bkBusy || nl} onChange={backupLaden} />
           </label>
-          {resetBackup && <button className="btn-ghost" data-anker="master-backup-rueckgaengig" disabled={bkBusy || nl} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
+          {resetBackup && <button className="btn-ghost" data-anker="master-backup-rueckgaengig" disabled={bkBusy || nl} title={nlGrund} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
           {/* 04.09.2026 — LE RETOUR D'UNE RESTAURATION. Elle ecrasait toute
               l'application et rechargeait la page : la mauvaise photo, le
               mauvais jour, et il n'existait plus aucun chemin en arriere. */}
-          {vorWh && <button className="btn-ghost" disabled={bkBusy || nl} onClick={wiederherstellungRueckgaengig}>
+          {vorWh && <button className="btn-ghost" disabled={bkBusy || nl} title={nlGrund} onClick={wiederherstellungRueckgaengig}>
             ↩ {tt("Letzte Wiederherstellung rückgängig")}</button>}
           {/* 05.09.2026, S13 — le mois de paie rouvert a désormais son retour. */}
           {vorMonat && <button data-anker="master-backup-mois-reouvert" className="btn-ghost" disabled={bkBusy} onClick={monatBackupLaden}>
@@ -1488,7 +1488,7 @@ export default function DiagnoseView(props) {
               <span>→ {tt("Speicherplatz freigeben und dieselbe Datei erneut einlesen — die Wiederherstellung wird vollständig wiederholt.")}</span>
             </div>
             <div className="kf-lt-akt">
-              <button className="linkbtn no-print" disabled={nl || undefined}
+              <button className="linkbtn no-print" disabled={nl || undefined} title={nlGrund}
                 onClick={() => abbruchQuittieren(wiederherstellungAbbruchQuittieren, { fertig: () => setWhAbbruch(null), melden: (m) => toast && toast(tt(m), "err") })}>
                 {tt("Zur Kenntnis genommen")}
               </button>
@@ -1513,9 +1513,9 @@ export default function DiagnoseView(props) {
         sub="Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einstellungen, Dispo-Profile, Fahrzeuge, Material-Inventar und QR-Einstellungen bleiben erhalten. Vorher wird automatisch ein Wiederherstellungs-Backup erstellt.">
         <div className="mat-admin-danger">
           <div className="kf-lt-akt dg-tools">
-            <button data-anker="master-dashboards-zuruecksetzen" className="btn-mini red" disabled={bkBusy || nl} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
-            <button data-anker="master-baustellen-waisen" className="btn-mini red" disabled={bkBusy || nl} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
-            <button data-anker="master-protokolle-leeren" className="btn-mini red" disabled={bkBusy || nl} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
+            <button data-anker="master-dashboards-zuruecksetzen" className="btn-mini red" disabled={bkBusy || nl} title={nlGrund} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
+            <button data-anker="master-baustellen-waisen" className="btn-mini red" disabled={bkBusy || nl} title={nlGrund} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
+            <button data-anker="master-protokolle-leeren" className="btn-mini red" disabled={bkBusy || nl} title={nlGrund} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
             <span className="fns">{tt("Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup wiederherstellen.")}</span>
           </div>
           {resetAudit.length>0&&<details className="hint dg-teil"><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>

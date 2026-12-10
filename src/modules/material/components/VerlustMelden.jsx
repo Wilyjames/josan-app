@@ -116,7 +116,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
           <MaterialFotoAnhang foto={foto} onFoto={setFoto} onFehler={(m) => setFehler(tt(m))} vorbereitung={vorbereitung} onVorbereitung={setVorbereitung} />
           {erfolg && <div className="hint" role="status" data-anker="material-verlust-erfolg">{erfolg}</div>}
           {fehler && <div className="hint rot" role="alert" data-anker="material-verlust-fehler">{fehler}</div>}
-          <button type="button" className="btn-prim" disabled={busy || vorbereitung} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
+          <button type="button" className="btn-prim" disabled={busy || vorbereitung} title={vorbereitung ? tt("Datei wird vorbereitet …") : undefined} data-anker="material-verlust-senden" onClick={senden}>{tt("Verlust buchen")}</button>
           {meineVerluste.length > 0 && <div className="hint" data-anker="material-verlust-liste"><b>{tt("Zuletzt nachträglich gemeldet")}</b>
             {meineVerluste.map((v) => <div key={v.id}>{v.artikel} · {v.baustelle} · {v.menge} — {v.grund}
               <button type="button" className="linkbtn" data-anker="material-verlust-storno" onClick={() => stornieren(v)}>{tt("Stornieren")}</button></div>)}</div>}

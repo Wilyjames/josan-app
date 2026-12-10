@@ -280,7 +280,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
                       <span className="tb-mzf-frist" data-status={e.status}>{BADGE[e.status](e.frist)}</span>
                       <div className="tb-mzf-aktion">
                         {e.art === "auftrag" ? (
-                          <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
+                          <button type="button" className="tb-mzf-knopf" disabled={laeuft || netzLaeuft} data-geste="uebernehmen" onClick={() => quittieren(e.z)}>{tt("Übernehmen")}</button>
                         ) : (
                           <button type="button" className="tb-mzf-knopf" disabled={sperre} data-geste={e.art === "netz" ? "netz-erledigt" : "erledigt"} aria-label={`${tt(e.art === "netz" ? "Erledigt" : ERLEDIGT_LABEL)}: ${e.titel}`}
                             onClick={() => (e.art === "netz" ? netzErledigt(e.z) : melden(e.z, false))}>
@@ -291,7 +291,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
                           <details className="tb-mzf-menue">
                             <summary aria-label={tt("Weitere Aktionen")} title={tt("Weitere Aktionen")}>⋯</summary>
                             <div role="menu">
-                              <button type="button" role="menuitem" disabled={sperre} data-geste="weitergeben" onClick={() => melden(e.z, true)}>
+                              <button type="button" role="menuitem" disabled={laeuft || netzLaeuft} data-geste="weitergeben" onClick={() => melden(e.z, true)}>
                                 {weitergebenText({ funktion_name: e.z.naechster.name, funktion_id: e.z.naechster.funktion_id })}
                               </button>
                             </div>
