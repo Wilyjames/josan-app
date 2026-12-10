@@ -175,9 +175,12 @@ describe("R16 · A1+A5 — le meme vide est refuse par le reseau comme par l'ecr
 // ------------------------------------------------------------
 describe("R16 · A12 — la validite d'un Aushang, et ce qu'une date illisible ne fait PAS", () => {
   it("le dernier jour compte jusqu'a minuit ; le lendemain, l'annonce sort de la vue", () => {
+    // audit modA 08.12 (f59761e959) : le minuit qui compte est celui de BERLIN, plus celui de l'appareil. Les instants
+    // sont donc écrits en UTC (hiver : Berlin = UTC+1) : 31.12 23:00 et 01.01 00:01 à Berlin, quel que soit TZ.
     const a = { gueltigBis: "2026-12-31" };
-    expect(istGueltig(a, new Date(2026, 11, 31, 23, 0))).toBe(true);
-    expect(istGueltig(a, new Date(2027, 0, 1, 0, 1))).toBe(false);
+    expect(istGueltig(a, new Date(Date.UTC(2026, 11, 31, 22, 0)))).toBe(true);    // 31.12 23:00 Berlin
+    expect(istGueltig(a, new Date(Date.UTC(2026, 11, 31, 22, 59)))).toBe(true);   // 31.12 23:59 Berlin
+    expect(istGueltig(a, new Date(Date.UTC(2026, 11, 31, 23, 1)))).toBe(false);   // 01.01 00:01 Berlin
   });
 
   it("un horodatage COMPLET en gueltigBis ne fait plus disparaitre l'annonce en silence (restauration, import)", () => {
