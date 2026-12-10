@@ -168,7 +168,10 @@ describe("renvoi (c) · state:qualis est relu apres le retrait d'un Mitarbeiter"
     expect(APP).not.toContain('.then(()=>sGet("state:qualis",[]))');
     expect(APP).toContain(".then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})");
     // Le `catch` reste : une lecture qui echoue ne doit pas casser l'ecran.
-    expect(APP).toContain('.catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};');
+    // 08.12.2026 (gros-1 n°2, commit 1304bed6b9) : le catch garde son
+    // avertissement et, sous read_from["stamm:fix_gros1_1208"] (AN), DIT
+    // l'echec par un toast. Il attrape toujours : l'ecran ne casse pas.
+    expect(APP).toContain('.catch((e)=>{console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message);if(stammSchalterAn(FIX_GROS1))toast(tt(kaskadeFehlerText(e)),"err");});}};');
   });
 });
 
