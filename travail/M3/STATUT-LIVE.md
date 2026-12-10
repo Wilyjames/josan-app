@@ -114,3 +114,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 ## 08.12 15:36Z — train-1208j 451a354ba1 EN PROD : pleine largeur Zwilling/Tagesbericht (borne 1200 px design3 du 26.11, pas une régression du jour), Mein Zwilling fokus + voie profil = profil actif (034000, 034100), Projekte premium, B8/B9 build (VITE_LOHN_REVUE_LIB, VITE_DATUM_STRENG). Clés zwilling:mein_fokus_1208 et projekte:premium_1208 AN. cmp IDENTIQUE, smoke 0.
 
 ## 08.12 16:02Z — migration 034200 (compteur Meine Schritte = profil actif, clé zwilling:mein_fokus_1208 déjà AN) posée staging+prod, cmp IDENTIQUE.
+
+- 20261210T1037Z M3 : glocke-1210 en prod (63b6914040, clé glocke:union_nur_offen_1210 AN staging+prod, cmp paie IDENTIQUE) — la cloche fermée de l Administrator ne lit plus le Postfach général (~1,5 Mo).
