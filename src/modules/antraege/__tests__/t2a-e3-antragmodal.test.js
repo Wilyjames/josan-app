@@ -22,6 +22,17 @@ const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
 const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
 const ligne = (n) => APP[n - 1];
 const hash = (a, b) => createHash("sha256").update(APP.slice(a - 1, b).join("\n")).digest("hex").slice(0, 16);
+// fix-app4 1208 (6528f3dd26, app:fix_tranche4_1208 n°43) : l'envoi est enveloppé d'un try/catch qui, AUS (`!FIX4()`), relance
+// l'erreur telle quelle — les contrôles et l'envoi sont ceux d'avant. On retire exactement cette paire avant l'empreinte.
+const OHNE_FIX4 = [
+  ["    try{await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,", "    await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,"],
+  ["        :detail||M.label});}catch(err){if(!FIX4())throw err;sendetRef.current=false;setBusy(false);return setFehler(klartextBreit((err&&err.message)||String(err)));}   // app:fix_tranche4_1208 (n°43) : un rejet ne laisse plus le bouton bloqué", "        :detail||M.label});"],
+];
+const hashOhneFix4 = (a, b) => {
+  let z = APP.slice(a - 1, b).join("\n");
+  for (const [neu, alt] of OHNE_FIX4) { expect(z.split(neu).length - 1, neu).toBe(1); z = z.replace(neu, alt); }
+  return createHash("sha256").update(z).digest("hex").slice(0, 16);
+};
 
 describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien décider", () => {
   it("① le destinataire vient de la table de routage, le décideur de ENTSCHEID_RECHT", () => {
@@ -88,7 +99,7 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
 
   it("⑤ ok() — contrôles et envoi — est octet pour octet celui de fa50f0de3", () => {
     expect(ligne(21936)).toBe("  const ok=async()=>{");
-    expect(hash(21936, 21983)).toBe("65d49cb2a877af16"); // T44-I1 16.11 : la ligne 21965 enveloppe setFehler(err.message) dans klartextBreit (AUS = identité) — l'empreinte d'avant était 236ca5f40acad580 // audit 10.11 Urlaub m2 : la ligne 21946 pose frage() pour un Urlaub qui commence dans le passé (remplacée, pas insérée) — l'ancienne empreinte était 4538fbff0a1a61f2
+    expect(hashOhneFix4(21936, 21983)).toBe("65d49cb2a877af16"); // T44-I1 16.11 : la ligne 21965 enveloppe setFehler(err.message) dans klartextBreit (AUS = identité) — l'empreinte d'avant était 236ca5f40acad580 // audit 10.11 Urlaub m2 : la ligne 21946 pose frage() pour un Urlaub qui commence dans le passé (remplacée, pas insérée) — l'ancienne empreinte était 4538fbff0a1a61f2
     // A 08.11 : seule la ligne 21935 a changé depuis fa50f0de3 — 2c (d1a68e6253, recette APRÈS-A) y ajoute
     // la fermeture de la feuille par Échap (un useEffect keydown → onClose), rien sur les contrôles ni l'envoi.
     // L'empreinte suit cette ligne, toujours exacte ; ok() (21936-21983) reste celle de fa50f0de3.
