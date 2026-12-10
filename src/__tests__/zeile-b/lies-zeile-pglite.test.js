@@ -281,7 +281,8 @@ describe("K1-BAU-ZEILE-B · Lesen aus den Zeilen", { timeout: 300000 }, () => {
     expect(U.BF.backendFuer("chat"), "backendFuer unverändert").toBe("tables");
     const dv = fs.readFileSync(path.join(process.cwd(), "src", "modules", "diagnose", "components", "DiagnoseView.jsx"), "utf8");
     expect(dv).toMatch(/if \(wert === "tables" && rfVeraltet\(domain\)\) \{ toast/);
-    expect(dv).toMatch(/disabled=\{rfBusy \|\| rfVeraltet\(d\)\}/);
+    // fix-gros2 (9ad1e3aad1, 08.12) : le geste porte aussi `nl` (nurLesen sous doku:fix_gros2_1208) — la Weiche veraltet reste gesperrt
+    expect(dv).toMatch(/disabled=\{rfBusy \|\| rfVeraltet\(d\) \|\| nl\}/);
     expect(dv).toContain("veraltet — würde leer lesen");
     U.BF._readFromFuerBank({});
   });
