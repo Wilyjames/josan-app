@@ -135,7 +135,7 @@ describe("doppelrolle · App.jsx est câblé sur la règle, pas sur une copie", 
     expect(APP).toContain('onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null}');
     // La vue salarié n'offre plus « Profil wechseln » vers la Disposition.
     expect(APP).not.toContain('onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}');
-    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}[\s\S]{0,240}?onProfilwahl=\{null/);
+    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}(?:(?!\/>\})[\s\S]){0,600}?onProfilwahl=\{null/);   // 10.12 : 00452f902d (konto-fix 1208 G2) allonge `name=` (nom actuel de la fiche) — même montage (pas de `/>}` entre les deux), même fait
     expect(APP).toContain('data-anker="ma-profilwahl"');
   });
   it("④ sa vue salarié s'ouvre en ÉCRITURE : jamais par `viewAsMa`, qui n'écrit rien", () => {
