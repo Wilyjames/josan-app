@@ -35,7 +35,7 @@ export default function MehrleistungMelden({ block, d, drole, tt = (x) => x, toa
 function MehrleistungKnopf({ block, d, drole, tt, toast }) {
   const [offen, setOffen] = useState(false);
   return (
-    <span className="ml-tuer" data-anker="kasten.mehrleistung" style={offen ? { flex: "1 1 100%", minWidth: 0 } : undefined}>{/* ouvert : toute la rangée des numéros du Kasten (.k2-rech est une rangée flex), pas une colonne au milieu */}
+    <span data-anker="kasten.mehrleistung" style={offen ? { flex: "1 1 100%", minWidth: 0 } : undefined}>{/* ouvert : toute la rangée des numéros du Kasten (.k2-rech est une rangée flex), pas une colonne au milieu */}
       <button type="button" className="wchip" data-anker="kasten.mehrleistung-melden" aria-expanded={offen}
         title={tt("Mehrleistung melden (Menge, Fotos) — der Projektmanager macht daraus einen Nachtrag")}
         onClick={() => setOffen((o) => !o)}>＋ {tt("Mehrleistung")}</button>

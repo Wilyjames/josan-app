@@ -115,9 +115,14 @@ describe("① chaque classe du contrat §4 est déclarée", () => {
     const da = (k) => { if (!vu.has(k)) vu.set(k, new RegExp("\\." + k.replace(/-/g, "\\-") + "(?![\\w-])").test(nuApp)); return vu.get(k); };
     for (const f of ecrans) {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
+      // 10.12 : comme design.klassen-existieren (`re.test(src)`), un écran qui pose SA feuille en <style> (MeinZwillingFokus.jsx,
+      // préfixe tb-mzf-, const CSS rendue avec lui sous zwilling:mein_fokus_1208) définit ses classes dans son propre fichier.
+      // Seule une RÈGLE `.classe` hors commentaire compte (className="tb-…" n'a pas de point) : une classe sans règle reste rouge.
+      const nuSrc = ohneKommentare(src);
+      const ici = (k) => new RegExp("\\." + k.replace(/-/g, "\\-") + "(?![\\w-])").test(nuSrc);
       for (const m of src.matchAll(/["'`]([^"'`]*\btb-[^"'`]*)["'`]/g)) {
         for (const k of m[1].split(/[\s{}$]+/)) {
-          if (/^tb-[a-z0-9-]*[a-z0-9]$/.test(k) && !/^tb-(tag|thema|zeit)-/.test(k) && !da(k)) manquent.push(f + " : " + k);
+          if (/^tb-[a-z0-9-]*[a-z0-9]$/.test(k) && !/^tb-(tag|thema|zeit)-/.test(k) && !da(k) && !ici(k)) manquent.push(f + " : " + k);
         }
       }
     }

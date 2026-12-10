@@ -56,7 +56,10 @@ const KASKADE_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/components/
 // Décision 118 de M10 (05.12, D45 ; suite de B1 e10ca498d1) : la feuille du board « Unbestätigt », posée en <style> par
 // boardStilEinsetzen() au premier montage de UnbestaetigtBoard.jsx — absente de `css`, lue ici comme PW_STIL. Elle définit .ub-ic et .ub-nw.
 import { BOARD_CSS } from "../modules/bestaetigung/boardStil.js";
-const STYLE = BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// 10.12 (M3 HOTFIX 08.12 projekte:premium_1208) : la feuille `pjp-*` des cartes Projekte, posée en <style> par ProjekteBereich.jsx
+// (`{prem && <style>{PROJEKT_PREMIUM_CSS}</style>}`, racine `.pjp`) — absente de `css`, lue ici comme BOARD_CSS. Une classe qu'elle ne définit pas reste rouge.
+import { PROJEKT_PREMIUM_CSS } from "../modules/projekte/projektPremium.js";
+const STYLE = PROJEKT_PREMIUM_CSS + BOARD_CSS + css + PW_STIL + SUIVI_STIL + LN_DREH_STIL + MA_CABLAGE_CSS + PROJEKT_DETAIL_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + KASKADE_CSS + FAHRZEUG_AKTE_CSS + JOSAN_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
