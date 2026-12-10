@@ -66,6 +66,11 @@ const ERLAUBT = {
   "src/modules/einsatzsteuerung/components/NachweisPanel.jsx": [2, AUTRE_SENS],
   "src/modules/einsatzsteuerung/ersatzListe.js": [1, "le compteur « für N Kollegen » de la phrase au-dessus de la liste (ersatzSatz) : COMBIEN de personnes planifiées ont été remplacées. Un dénombrement pour une phrase, rien d'autre n'en dépend"],
   "src/modules/einsatzsteuerung/logic.js": [1, "la personne de la colonne gemeldet quand on ÉCRIT cette colonne"],
+  //  Entrée du 10.12 (rot-g ; M3 konto-fix 1208 B4, 00452f902d) : weltFuerMa, `fremd` (planSenden.js:249) lit
+  //  `n === z.gemeldet ? z.maId : z.abMaId` — l'appariement nom → maId de la MÊME colonne (gemeldet ↔ maId,
+  //  abgerechnet ↔ abMaId) pour écarter la case d'un HOMONYME. Le nom `n` vient de [gemeldet, abgerechnet] (l.267),
+  //  les deux colonnes sont lues à égalité : aucune indication n'est fondée sur « gemeldet » seul.
+  "src/modules/einsatzsteuerung/planSenden.js": [1, "weltFuerMa/fremd : quelle maId va avec quel nom (gemeldet → maId, abgerechnet → abMaId) — identité de la case, pas une indication"],
   "src/modules/einsatzsteuerung/saat.js": [1, "semis de démonstration"],
   //  Entrée du 15.11 (ee0ba7a072, GF-21 K23.7) : faktenVerlauf.js:49 lit `alt.gemeldet`,
   //  la LISTE DATÉE des signalements d'un fait (tableau de dates, l.41) — rien de la cellule du plan.
