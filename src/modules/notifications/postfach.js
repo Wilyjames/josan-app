@@ -54,7 +54,7 @@ import { DISPO_ALLOW, DROLE_IC, DROLE_LABEL } from "../../lib/roles.js";
 import { istDispoZiel, wendeStatusAn, wirdGeliefert, SIEHT_ALLE_DISPO } from "./logic.js";
 import { KV_NOTIF_V2_KEY, KV_STATUS_KEY, notificationsRepository } from "./repository.js";
 import { kvAus } from "../../data/backendFlag.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { schalterAn } from "../../lib/schalterKarte.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions) · M3 10.12 : schalterAn pour la clé glocke:union_nur_offen_1210
 
 /** Le Postfach GÉNÉRAL de l'app : l'union de toutes les boîtes. Ce n'est pas
  *  une adresse — aucun émetteur ne peut y écrire — c'est une vue. */
@@ -304,7 +304,7 @@ export function usePostfach(who, { offen = true } = {}) {   // EXT-04 : la cloch
   const q = useQuery({
     queryKey: POSTFACH_UNION_QK,
     queryFn: postfachUnionRoh,
-    enabled: alles,
+    enabled: alles && (offen || !glockeUnionNurOffenAn()),   // M3 10.12 (clé glocke:union_nur_offen_1210) : cloche FERMÉE, l'union (~1,5 Mo) n'est plus lue ; AUS : comme avant
     staleTime: UNION_FRISCH_MS,
   });
   const roh = alles && q.data && Array.isArray(q.data.v2) ? q.data : null;
@@ -322,4 +322,19 @@ export function usePostfach(who, { offen = true } = {}) {   // EXT-04 : la cloch
       gewaehlt, { fremd: true }) : null,
     laedt: fremd && q.isLoading,
   };
+}
+
+// ------------------------------------------------------------
+//  M3 · 10.12.2026 — LA CLOCHE FERMÉE NE LIT PLUS LE POSTFACH GÉNÉRAL.
+//  Propriétaire : « l'app plante, on ne peut plus changer de menu » ; « allège la cloche ». Mesuré (prod, lecture seule,
+//  compte de test master) : l'union de l'Administrator = glocke_meldungen sans filtre ≈ 1,5 Mo, relue dans l'en-tête de
+//  CHAQUE écran (staleTime 20 s, et à chaque invalidation ["postfach","union"]), cloche fermée ou non — et, regroupée avec
+//  les sentinelles du même tour (tabelleMeldungen, lot.alle), elle leur imposait aussi la lecture totale.
+//  Or, cloche fermée, rien n'en est montré : `liste` vaut null (la boîte est la sienne) et `boxen` ne sert qu'au panneau
+//  ouvert (PostfachWahl). Sous la clé : l'union n'est lue qu'à l'ouverture du panneau. Aucun hook ajouté ni retiré.
+//  Clé AUS (absente, « aus ») : la lecture d'avant, à l'identique.
+// ------------------------------------------------------------
+export const GLOCKE_UNION_NUR_OFFEN_SCHALTER = "glocke:union_nur_offen_1210";
+export function glockeUnionNurOffenAn() {
+  try { return schalterAn(GLOCKE_UNION_NUR_OFFEN_SCHALTER) === true; } catch { return false; }
 }
