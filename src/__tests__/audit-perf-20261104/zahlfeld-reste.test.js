@@ -44,7 +44,10 @@ describe("App.jsx — les champs décimaux restants passent par ZahlFeld", () =>
     ['tt("Szenario Kraftstoffpreis €/l")', '<ZahlFeld className="inp" punktIstDezimal nachkomma={3} min="0" style={{width:120}}'],
     ['feld:"ab Std."', '<ZahlFeld className="inp pause-in" punktIstDezimal min="0" value={r.h}'],
     ['aria-label={tt("€ pro Stunde")}', '<ZahlFeld className="inp cell lohn" punktIstDezimal min="0" aria-label={tt("€ pro Stunde")}'],
-    ['value={r.proz}', '<ZahlFeld className="inp cell lohn" punktIstDezimal value={r.proz}'],
+    // 08.12.2026 (bd391de374, app:fix_tranche3_1208) : le champ % garde ZahlFeld + punktIstDezimal ; sa valeur
+    // passe par une prop étalée (clé AN : defaultValue + key "zp3|…" ; clé AUS : `value:r.proz` comme avant).
+    ['key={ft3()?"zp3|"+r.proz', '<ZahlFeld className="inp cell lohn" punktIstDezimal key={ft3()?"zp3|"+r.proz:undefined} {...(ft3()?{defaultValue:r.proz,'],
+    ['key={ft3()?"zp3|"+r.proz', ':{value:r.proz,...spur(`zr|${r.id||i}|proz`'],
   ];
   for (const [nadel, soll] of faelle) it(nadel, () => {
     const l = zeile(nadel);
