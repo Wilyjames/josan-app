@@ -7527,7 +7527,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const fuelreqQ=useQuery({queryKey:["ln","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,null)});
   const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList()});
   const fuelreq=fuelreqQ.data||null;
-  const tbZuordnung=tbZuordnungQ.data||{};const planLeseFehler=[["Unterkünfte",ukQ],["Unterkunft-Verträge",ukVertragQ],["Distanzen",distQ],["Barem",baremQ],["Fälle",faedenQ],["Unterkunft-Zuordnungen",ukZuordQ],["Fahrgemeinschaften",fgQ],["Fahrgemeinschaft-Vorschläge",fgVorQ],["Tankanfragen",fuelreqQ],["Tankbeleg-Zuordnung",tbZuordnungQ],...(auditFix1208An()?[["Unterkunft-Regeln",ukRegelnQ],["Kraftstoff",ukTankQ],["Unterkunft-Entscheidungsregeln",ukEntRegelnQ],["Unterkunft nötig (EL)",ukElMarkenQ],["Unterkunft-Dossier (EL)",ukElDossierQ],["Ersatzketten",kettenOffenQ]]:[])].filter(([,q])=>q&&q.isError).map(([n])=>n);if(auditFix1208An()&&monatZuUngelesen)planLeseFehler.push("Monatsabschluss");   // Wagon e ① : une lecture tombée se dit (bandeau), au lieu d'une liste vide muette
+  const tbZuordnung=tbZuordnungQ.data||{};const planLeseFehler=[["Unterkünfte",ukQ],["Unterkunft-Verträge",ukVertragQ],["Distanzen",distQ],["Barem",baremQ],["Fälle",faedenQ],["Unterkunft-Zuordnungen",ukZuordQ],["Fahrgemeinschaften",fgQ],["Fahrgemeinschaft-Vorschläge",fgVorQ],["Tankanfragen",fuelreqQ],["Tankbeleg-Zuordnung",tbZuordnungQ],...(auditFix1208An()?[["Unterkunft-Regeln",ukRegelnQ],["Kraftstoff",ukTankQ],["Unterkunft-Entscheidungsregeln",ukEntRegelnQ],["Unterkunft nötig (EL)",ukElMarkenQ],["Unterkunft-Dossier (EL)",ukElDossierQ],["Ersatzketten",kettenOffenQ]]:[])].filter(([,q])=>q&&q.isError).map(([n])=>n);   // Wagon e ① : une lecture tombée se dit (bandeau), au lieu d'une liste vide muette
   const tankbelegeAlle=useMemo(()=>tankbelegDateien(fuelreq,data.stammdaten,tbZuordnung),[fuelreq,data.stammdaten,tbZuordnung]);
   // Wortlaut 18.07 §111 : les Tankbelege des Besondere Fahrten non rattachables
   // sont PAUSCHALISÉS — leur coût est réparti à parts égales sur TOUS les
@@ -7589,7 +7589,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  La phrase du refus est CELLE de `tagRuecknahme` (n°326 : une seule
   //  autorité de mot pour un seul fait), et elle NOMME le mois.
   // ============================================================
-  const[monatZu,setMonatZu]=useState({});const[monatZuUngelesen,setMonatZuUngelesen]=useState(false);   // AUDIT PLANUNG 08.12 (#18, clé) : la lecture des clôtures tombée se dit au bandeau
+  const[monatZu,setMonatZu]=useState({});const[monatZuUngelesen,setMonatZuUngelesen]=useState(false);if(auditFix1208An()&&monatZuUngelesen)planLeseFehler.push("Monatsabschluss");   /* M3 10.12 : déplacé ici depuis la déclaration de planLeseFehler — lu avant sa déclaration, il plantait le rendu (TDZ) dès planung:audit_fix_1208 an */   // AUDIT PLANUNG 08.12 (#18, clé) : la lecture des clôtures tombée se dit au bandeau
   useEffect(()=>{let abgebrochen=false;
     (async()=>{
       if(!week||!week.monday)return;
