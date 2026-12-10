@@ -858,7 +858,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <KfIc n="back" />{tt("Adresse aus dem Profil übernehmen")}
             </button>}
           {startAbweichungAn() && startWeichtAb(entwurf.startAdresse, me && me.start) && (
-            <div className="kf-start-abw" data-anker="kraftstoff.start-abweichung" style={{ marginTop: 8 }}>
+            <div data-anker="kraftstoff.start-abweichung" style={{ marginTop: 8 }}>
               <div className="hint orange">{tt("Dein Start weicht von deiner Wohnadresse ab. Warum?")}</div>
               <div className="kfs-motive" role="radiogroup" aria-label={tt("Grund für abweichenden Start")}>
                 {START_ABWEICHUNG_ARTEN.map((a) => {
