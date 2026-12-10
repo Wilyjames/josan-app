@@ -81,8 +81,19 @@ describe("03-H2 / 03-K5 — Ist-Meldung und Bestätigung", () => {
     const w = s.indexOf("await rueckmeldung(setIst(");
     expect(w).toBeGreaterThan(-1);
     expect(s).toMatch(/if\(r&&!r\.ok\)return false;/);   // AUDIT2-1113 PATCH-A2-ma-19 (OUI M1 08:29Z) : la porte refuse → saveIst le dit (false), rien d'autre ne part
-    expect(w).toBeLessThan(s.indexOf("logEreignis("));
-    expect(w).toBeLessThan(s.indexOf("ist_abweichung"));
+    // 08.12.2026 (audit Lohn, b5aedc6454) : un mois CLOS prend une autre voie, AVANT l'écriture — la Korrektur
+    // part à la Lohnabteilung (cloche + Verlauf `ist_korrektur_nach_abschluss`), l'Ist n'est PAS écrite, et la
+    // voie se ferme par `return;`. L'ordre « setIst d'abord » se mesure donc sur la voie qui écrit, après elle.
+    const zu = s.indexOf("if(zu){"), weiter = s.indexOf("// S04 — la porte pure décide");
+    expect(zu).toBeGreaterThan(-1);
+    expect(weiter).toBeGreaterThan(zu);
+    const zuZweig = s.slice(zu, weiter);
+    expect(zuZweig, "la voie du mois clos n'écrit pas l'Ist").not.toMatch(/setIst\(/);
+    expect(zuZweig.trimEnd()).toMatch(/return;\s*\}$/);
+    const schreibt = s.slice(weiter);
+    expect(w).toBeGreaterThan(weiter);
+    expect(w).toBeLessThan(weiter + schreibt.indexOf("logEreignis("));
+    expect(w).toBeLessThan(weiter + schreibt.indexOf("ist_abweichung"));
     expect(s).toMatch(/toast\(st==="ok"\?\(r&&r\.wartet\?tt\(WARTET_TEXT\)/);   // le mot lit toujours le verdict `st` (garde l16-a2)
     expect(s.match(/r&&r\.wartet\?tt\(WARTET_TEXT\)/g)).toHaveLength(2);
   });
