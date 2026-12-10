@@ -130,3 +130,10 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - debac63750 (m3/glocke-leicht-1210) : départ ≠ Wohnadresse (me.start) → Unterkunft | Sonstiges (+ Grund obligatoire) ; visible au LN-Manager (chip 📍 Tankbelege) et au Leitstand (point de départ). Clé kraftstoff:start_abweichung_grund_1210.
 - Staging 16:52Z, prod 17:02Z (index-BRrkcHqI.js), paie IDENTIQUE. Clé allumée 17:03Z, paie IDENTIQUE. Comptage prod : 108/143 MA ont une Wohnadresse. Captures AN/AUS (compte MA de test staging) : bloc présent sous AN, écran d'hier sous AUS, aucun débordement.
 - Bancs : 7/7 UTC+Berlin ; 211 bancs liés : 5 reds causés → réparés (paires exactes _ln-start-abw-1210.js) ; restent 5 reds préexistants.
+
+## 10.12 19:05Z — lot « rouges » en prod (M3)
+- 23c7378bac (m3/glocke-leicht-1210) = fusion m3/rot-{a,b,c,d}-1210 + 50cab60456. 58 fichiers rouges repérés (3/8 de la suite) : 54 vrais rouges, 4 flaky. A/C/D : épinglages de bancs périmés, aucun code produit. B : 6 fichiers produit (JosanWahl au lieu de <select> natif dans AbrufVorschlaege/LvDbPanel, DatumFeld dans MehrleistungMelden, CSS .tb-ablauf-teile sous netz:profil_teile_1206, klartextBreit sur 5 .message, ml-tuer retirée).
+- Rejeu fusionné : A+C+D 649/649 UTC ; Berlin 647/649 (t18 lent sous charge, vert seul) ; B+t18 223/223 UTC et Berlin.
+- Staging 18:52Z, prod 18:58Z (index-D4MJjwY2.js), paie IDENTIQUE, smoke 0 erreur, 0 client_fehler.
+- En cours : shards 2..8/8 de la suite pour le reste des rouges.
+- Disque : quota plein à ~18h40 ; retirés wt-dg-{glocke,hotfix,retour,tdz}-1210 (worktrees de pose finis) + bundles locaux du scratchpad.
