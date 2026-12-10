@@ -8,7 +8,9 @@ const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8
 describe("A.u-app2 · App.jsx:7636 — istAbwesend passe par isAbsent", () => {
   it("plus de lecture directe abs.get(`${name}|${isoTag}`)", () => {
     expect(APP).not.toMatch(/const a=abs\.get\(`\$\{name\}\|\$\{isoTag\}`\);/);
-    expect(APP).toMatch(/const a=isAbsent\(abs,name,new Date\(isoTag\+"T12:00:00"\)\);/);
+    // 10.12 — fb5a30d51f (M3-PLAN, B2) : la lecture par isAbsent reste la PREMIÈRE ; un repli relit au nom de la
+    // fiche (id), lui aussi par isAbsent — aucune clé écrite à la main ne revient.
+    expect(APP).toMatch(/const a=isAbsent\(abs,name,new Date\(isoTag\+"T12:00:00"\)\)(;|\|\|\(\(\)=>\{const m=id&&[^\n]*isAbsent\(abs,m\.name,new Date\(isoTag\+"T12:00:00"\)\))/);
   });
   it("isAbsent retrouve le jour ISO depuis midi local, et un nom à espaces en trop", () => {
     const abs = new Map([["Max Muster|2026-11-12", "Urlaub"]]);

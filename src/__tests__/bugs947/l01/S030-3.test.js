@@ -55,7 +55,8 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     expect(APP).toContain('const siehtLeitstand=ansichtenVon(drole||"").includes("fuel")');
     // et le droit d AGIR, lui, n a pas bouge d un profil.
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
-    expect(APP).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
+    // 10.12 — bd391de374 (constat n°8, app:fix_tranche3_1208, AUS = null comme hier) : sous AN, `kann` lit AUSSI la surcharge de la maison (stammdaten.schreibrechte), comme le Leitstand. Les deux droits et le STANDARD (null → Schreibmatrix) ne bougent pas : la réserve vaut pour le standard.
+    expect(APP).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",ft3()?((props.data.stammdaten||{}).schreibrechte||null):null)&&darfSchreiben("dateien",drole||"",ft3()?((props.data.stammdaten||{}).schreibrechte||null):null);');
   });
 
   it("FuelSec lit bien anfragen pour ses deux calculs", () => {

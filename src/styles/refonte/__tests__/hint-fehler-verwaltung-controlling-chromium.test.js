@@ -31,14 +31,20 @@ import { chromiumOeffnen } from "../../../__tests__/mod-gemeinsam-1111/_chromium
 
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const zeile = (rel, n) => lies(rel).split("\n")[n - 1] || "";
+/** La SEULE ligne qui porte `marke` : { n (1-basé), text } — une citation ancrée sur une marque, pas sur un numéro. */
+const zeileMit = (rel, marke) => {
+  const z = lies(rel).split("\n"); const t = z.map((x, i) => (x.includes(marke) ? i : -1)).filter((i) => i >= 0);
+  if (t.length !== 1) throw new Error(`${rel} : « ${marke} » ${t.length} fois (attendu : 1)`);
+  return { n: t[0] + 1, text: z[t[0]] };
+};
 const BILDER = process.env.BANC_BILDER || "";
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf)}";   // comme index.html:43 : la police de l'application
 const SCHRIFT_HOST = "http://banc-schrift.invalid";
 const INTER = lies("public/fonts/inter.css").replace(/url\('\/fonts\//g, `url('${SCHRIFT_HOST}/fonts/`);
 
 // Le balisage EXACT des lignes citées (la garde ③ vérifie que le source le porte toujours) ; textes inventés.
-// System-Health : DiagnoseView.jsx:1083 (fieldset.diagnose, son style en ligne), :1087 (section.sec), :1090 (.sec-b),
-// :1131 (.drow > … .hint.rot). La note voisine : une .hint dans la même .sec-b.
+// System-Health : DiagnoseView.jsx (ancré sur les marques, 10.12 : l. 1100) fieldset.diagnose, son style en ligne, section.sec (dg.master-schalter), .sec-b,
+// .drow > … .hint.rot (diagnose.werksreset.nicht-gelesen). La note voisine : une .hint dans la même .sec-b.
 const DIAGNOSE = `<fieldset class="diagnose" style="border:0;padding:0;margin:0;min-width:0"><section class="sec" data-anker="dg.master-schalter">
   <div class="sec-h"><span class="sec-n">🎛</span><span class="sec-t">MASTER-SCHALTER</span></div>
   <div class="sec-b"><div class="drow"><span class="b w150">🏭 Werksreset</span><span class="grow fns">Werksreset: Probe.</span>
@@ -217,10 +223,19 @@ const regeln = (feuille) => [...feuille.replace(/\/\*[\s\S]*?\*\//g, "").matchAl
 
 describe("③ garde statique", () => {
   it("les lignes citées portent toujours le balisage reproduit", () => {
-    expect(zeile("src/modules/diagnose/components/DiagnoseView.jsx", 1083)).toContain('<fieldset className="diagnose" disabled={!!props.nurLesen} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>');
-    expect(zeile("src/modules/diagnose/components/DiagnoseView.jsx", 1087)).toContain('<section className="sec" data-anker="dg.master-schalter">');
-    expect(zeile("src/modules/diagnose/components/DiagnoseView.jsx", 1090).trim()).toBe('<div className="sec-b">');
-    expect(zeile("src/modules/diagnose/components/DiagnoseView.jsx", 1131)).toContain('<div className="hint rot" role="alert" data-anker="diagnose.werksreset.nicht-gelesen">⚠ {h3Hinweis.text}</div>');
+    // 10.12 (rot-d) — DiagnoseView a bougé (9ad1e3aad1 fix-gros2 : l. 1083 → 1099, puis a84f48f628 : → 1100) :
+    // les citations s'ancrent sur leurs marques (le fieldset, l'ancre de section, l'ancre de l'erreur), plus sur un numéro.
+    // 9ad1e3aad1 (doku:fix_gros2_1208) : `disabled={fix ? false : !!props.nurLesen}` — AUS = l'attribut d'hier ; la scène
+    // reproduit le cas non grisé (aucun attribut disabled rendu), le même dans les deux états.
+    const DV = "src/modules/diagnose/components/DiagnoseView.jsx";
+    const fs0 = zeileMit(DV, '<fieldset className="diagnose" disabled={');
+    expect(fs0.text).toMatch(/<fieldset className="diagnose" disabled=\{(?:fix \? false : )?!!props\.nurLesen\} style=\{\{ border: 0, padding: 0, margin: 0, minWidth: 0 \}\}>/);
+    const sec = zeileMit(DV, '<section className="sec" data-anker="dg.master-schalter">');
+    expect(sec.n - fs0.n, "la section suit le fieldset de près (premier enfant de section)").toBeLessThan(8);
+    expect(zeile(DV, sec.n + 3).trim()).toBe('<div className="sec-b">');
+    const err = zeileMit(DV, 'data-anker="diagnose.werksreset.nicht-gelesen"');
+    expect(err.text).toContain('<div className="hint rot" role="alert" data-anker="diagnose.werksreset.nicht-gelesen">⚠ {h3Hinweis.text}</div>');
+    expect(err.n).toBeGreaterThan(sec.n);
     expect(zeile("src/legacy/App.jsx", 882)).toMatch(/^function Sec\(\{.*<section className=\{"sec"/);
     expect(zeile("src/legacy/App.jsx", 885)).toContain('<div className="sec-b">{children}</div></section>');
     expect(zeile("src/legacy/App.jsx", 17975)).toContain('<div className="konto-schirm rf-verwaltung-konto" data-anker="konto.schirm">');

@@ -281,7 +281,8 @@ describe("n°195 · KETTE — la fiche de paie et le DATEV se refont à la main"
   it("⑱ ⭐ les CINQ sites de paie lisent la valeur payée dans le source", () => {
     for (const [quoi, motif] of [
       ["fiche de paie · total", "neth+=L.net;"],
-      ["fiche de paie · plage", 'const uz=(L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—");'],
+      // 10.12 — bd391de374 (B1, XSS du bulletin, sans clé) : la plage passe par esc() ; elle lit toujours L.von/L.bis (payé).
+      ["fiche de paie · plage", 'const uz=esc((L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—"));'],
       ["fiche de paie · ligne", '+uz+"</td><td class=r>"+hF(L.net)+"</td>'],
       // 01.10.2026 · I1 (update 10) : ce site n'ADDITIONNE plus les minutes, il
       // LIT la somme que l'agrégateur a déjà faite ligne par ligne. La

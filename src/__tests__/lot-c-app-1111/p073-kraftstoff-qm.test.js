@@ -6,6 +6,7 @@ import { describe, it, expect, vi } from "vitest";
 import { APP, jsxElement, jsxAusfuehren, klammerAb, ausfuehren } from "./_app.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { monthKey } from "../../lib/dates.js";
+import { ft3Monat } from "../../lib/fixTranche3_1208.js";
 
 const knopf = (drole, busyW = "") => jsxAusfuehren(jsxElement("button", 'data-anker="kraftstoff-auswertung-berechnen"', { nurKopf: true }),
   { tt: (x) => x, busyW, r: { tag: "KW46-26" }, drole, sd: { schreibrechte: null }, darfSchreiben, calc: () => {} });
@@ -33,12 +34,14 @@ describe("LOT C · P073-F7 — le Monats-Bericht s'ouvre sur le mois courant", (
   // la ligne de KraftstoffView : la première `selM` après l'en-tête du composant (l'autre est celle de Kosten & Erlöse, déjà juste)
   const ab = APP.findIndex((l) => l.startsWith("function KraftstoffView("));
   const z = APP.slice(ab, ab + 12).find((l) => l.includes("const[selM,setSelM]=useState("));
-  const start = (months) => { const arg = klammerAb(z, z.indexOf("useState(") + "useState".length).slice(1, -1); const v = ausfuehren(`return (${arg});`, { months, monthKey }); return typeof v === "function" ? v() : v; };
-  it("le 11.11.2026, avec des semaines jusqu'en janvier 2027 : « 2026-11 »", () => {
+  // 10.12 — bd391de374 (n°29, app:fix_tranche3_1208) : le mois courant se lit par ft3Monat(ft3()) — AUS = monthKey(new Date())
+  // comme hier, AN = le mois de Berlin. Le banc joue les DEUX chemins avec la vraie fonction.
+  const start = (months, an = false) => { const arg = klammerAb(z, z.indexOf("useState(") + "useState".length).slice(1, -1); const v = ausfuehren(`return (${arg});`, { months, monthKey, ft3Monat, ft3: () => an }); return typeof v === "function" ? v() : v; };
+  for (const an of [false, true]) it(`le 11.11.2026, avec des semaines jusqu'en janvier 2027 : « 2026-11 » (fix_tranche3 ${an ? "AN" : "AUS"})`, () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-11-11T10:00:00Z"));
-    expect(start(["2026-09", "2026-10", "2026-11", "2026-12", "2027-01"])).toBe("2026-11");
-    expect(start(["2026-08", "2026-09"])).toBe("2026-09");   // le mois courant n'a pas de semaine : le dernier connu (inchangé)
-    expect(start([])).toBe("2026-11");
+    expect(start(["2026-09", "2026-10", "2026-11", "2026-12", "2027-01"], an)).toBe("2026-11");
+    expect(start(["2026-08", "2026-09"], an)).toBe("2026-09");   // le mois courant n'a pas de semaine : le dernier connu (inchangé)
+    expect(start([], an)).toBe("2026-11");
     vi.useRealTimers();
   });
 });

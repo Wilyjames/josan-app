@@ -112,7 +112,7 @@ describe("EXT-28 D2 · Ansichten an einDokument", () => {
     expect(zeilen("src/styles.js")).toBe(21441);   // rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
     expect(zeilen("src/lib/roles.js")).toBe(1901);
     expect(zeilen("src/components/MaDokument.jsx")).toBe(514);   // R3 (#36) : 508 → 514. Les 6 lignes sont le crochet `useVolleVersionsKette` et son motif, posés par `54f1fe00d` (DOK-SCHLANK A+C) sur cette branche même — son propre apport, pas un glissement venu d'ailleurs : `6d694684f` = 508, `54f1fe00d` = 514. La garde continue son travail à 514.
-    expect(zeilen("src/modules/dateien/components/DokumentAnsicht.jsx")).toBe(1824);
+    expect(zeilen("src/modules/dateien/components/DokumentAnsicht.jsx")).toBe(1828);   // 10.12 : 1824 → 1828 par 9ad1e3aad1 (M3 fix-gros2 08.12, doku:fix_gros2_1208 AUS) — quatre lignes délibérées : `const fix`, `eigene` (n°19), le toast `r.hinweis` (n°3), le titre « Empfänger werden gelesen » (n°17) ; 9ad1e3aad1^ = 1824
     expect(fs.readFileSync("src/components/MaDokument.jsx", "utf8")).toMatch(/useEinDokument\(clean\(id\), alle\)/);
     expect(fs.readFileSync("src/modules/dateien/components/DokumentAnsicht.jsx", "utf8")).toMatch(/useEinDokument\(dokumentVomHost && dokumentVomHost\.id, dokumentVomHost\)/);
   });
