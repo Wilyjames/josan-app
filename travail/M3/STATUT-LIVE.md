@@ -118,3 +118,10 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - 20261210T1037Z M3 : glocke-1210 en prod (63b6914040, clé glocke:union_nur_offen_1210 AN staging+prod, cmp paie IDENTIQUE) — la cloche fermée de l Administrator ne lit plus le Postfach général (~1,5 Mo).
 
 - 20261210T1333Z M3 : hotfix-1210 en prod (463fb86661) — clés ui:toast_ohne_doppel_1210, sync:server_gewonnen_neu_lesen_1210, planung:audit_fix_1208 AN (staging+prod, comptage à blanc, cmp paie IDENTIQUE). Revue audits 30.11–10.12 : 351 clés des commits audit/fix, toutes AN sauf les 2 refusées (netz:qe_saisie_1202, netz:testmodus_1201) et projekte:nachtrag_teilbetrag_1204 (retirée le 05.12, couverte par B3). Suite complète des bancs lancée sur la prod.
+
+## 10.12 14:52Z — incident Disposition (M3)
+- 13:12Z M3 allume planung:audit_fix_1208 → rendu du Wochenplan planté pour einsatzleiter (ReferenceError « before initialization », 5 client_fehler 13:26–13:55Z). Cause : App.jsx lisait monatZuUngelesen avant son useState (TDZ). Le comptage à blanc ne couvrait que les données, pas le rendu.
+- 14:13Z clé aus (prod + staging). Retour front 63b6914040 posé 14:07Z staging / 14:15Z prod (inutile : le front n'était pas la cause).
+- Fix 99ee1a73f5 (m3/glocke-leicht-1210) : lecture déplacée après la déclaration + banc audit-fix-1208-tdz-1210 (rouge sur l'ancien code). Rejeu prod en lecture : témoin non corrigé = même plantage ; corrigé = rendu OK AN et AUS, CSS identique.
+- Posé staging 14:35Z, prod 14:46Z (index-BkDSsXPD.js), paie IDENTIQUE. Clé ré-allumée 14:47Z, paie IDENTIQUE. 0 client_fehler depuis 14:13Z.
+- Règle ajoutée pour M3 : avant tout allumage, rejouer le RENDU des écrans touchés clé AN et AUS (captures), pas seulement le comptage.
