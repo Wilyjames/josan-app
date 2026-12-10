@@ -63,7 +63,9 @@ describe("Q27 · la date de bascule de l'Ist-Zeit est DECLAREE", () => {
 describe("Q27 · le chip du Kasten applique la bascule", () => {
   it("② l'ancien controle de format survit, et il ne SUFFIT plus apres la bascule", () => {
     // L'ancienne regle, mot pour mot — elle reste le controle des jours anterieurs.
-    expect(APP).toContain("const formatOk=/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(String(D.uhrzeit||\"\").replace(/[\\s(,/]+(?:ohne\\s*pause|p(?:ause)?\\s*[:=]?\\s*0+\\s*(?:min\\.?|[\\'′])?)\\s*\\)?\\s*$/i,\"\"));");   // hotfix 13.11 lohn ohne Pause, décision M4 (b) …hzvj : épingle réécrite DÉCLARÉE (le juge lit l heure sans le marqueur « ohne Pause / P0 »)
+    // audit planung 08.12 (fb5a30d51f, AUS planung:audit_fix_1208) : AN lit l'heure comme le champ (uhrzeitWieFeld) ;
+    // AUS garde l'ancienne regle mot pour mot, epinglee ci-dessous derriere le ternaire.
+    expect(APP).toContain("const formatOk=auditFix1208An()?(!!clean(D.uhrzeit)&&uhrzeitWieFeld(D.uhrzeit)):/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(String(D.uhrzeit||\"\").replace(/[\\s(,/]+(?:ohne\\s*pause|p(?:ause)?\\s*[:=]?\\s*0+\\s*(?:min\\.?|[\\'′])?)\\s*\\)?\\s*$/i,\"\"));");   // hotfix 13.11 lohn ohne Pause, décision M4 (b) …hzvj : épingle réécrite DÉCLARÉE (le juge lit l heure sans le marqueur « ohne Pause / P0 »)
     // La bascule elle-meme, par la date du jour de la Schicht.
     expect(APP).toContain("const istPflicht=!!dd&&isoDay(dd)>=ISTZEIT_PFLICHT_AB;");
     // Et la composition : avant, le format seul ; a partir de la bascule, les deux.
