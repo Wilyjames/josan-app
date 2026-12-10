@@ -30,7 +30,11 @@ const ABLAUF_MIGRATION = "20261125270000_tagesbericht_ablauf.sql";
 const NETZ_MIGRATION = /^(2026112[89]9\d{5}|202612\d{8})_netz_/;   // M3 train62 (hier : /^2026112[89]9\d{5}_netz_/) : les migrations Netz du 1201 (moteur, Leitstand) exigent aussi l'Ablauf
 // M10-A16c (intégration 6) : migrations hors « _netz_ » qui REDÉFINISSENT une fonction du Netz et le refusent tout haut s'il manque
 // (20261204200120 : tagesbericht_netz_ereignisse_fuhrpark de 20261129901500, garde 42883) — laissées dehors avec le Netz (hier : jouées)
-const NETZ_ABHAENGIG = ["20261204200120_fuhrpark_adac_frist.sql"];
+// rot-c (10.12) : les migrations du 08.12 hors « _netz_ » qui EXIGENT le Netz et le refusent tout haut (garde P0001 « … posée(s) avant ») —
+// 003400 (LN Offenbach ④ : netz_plan_js_wahr de 20261204202100), 021500 (Mein Zwilling, Profil : 20261208021000 netz_frist_mindest),
+// 034000 (Mein Fokus : 20261207210500) et 034100 (qui exige 034000) — dehors avec le Netz (hier : jouées, avant qu'elles existent)
+const NETZ_ABHAENGIG = ["20261204200120_fuhrpark_adac_frist.sql", "20261208003400_ln_offenbach_signal.sql", "20261208021500_zwilling_mein_profil_schritte.sql",
+  "20261208034000_zwilling_mein_fokus.sql", "20261208034100_zwilling_mein_fokus_profil_aktiv.sql"];
 export async function weltAufbauen({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
