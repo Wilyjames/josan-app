@@ -116,3 +116,5 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 ## 08.12 16:02Z — migration 034200 (compteur Meine Schritte = profil actif, clé zwilling:mein_fokus_1208 déjà AN) posée staging+prod, cmp IDENTIQUE.
 
 - 20261210T1037Z M3 : glocke-1210 en prod (63b6914040, clé glocke:union_nur_offen_1210 AN staging+prod, cmp paie IDENTIQUE) — la cloche fermée de l Administrator ne lit plus le Postfach général (~1,5 Mo).
+
+- 20261210T1333Z M3 : hotfix-1210 en prod (463fb86661) — clés ui:toast_ohne_doppel_1210, sync:server_gewonnen_neu_lesen_1210, planung:audit_fix_1208 AN (staging+prod, comptage à blanc, cmp paie IDENTIQUE). Revue audits 30.11–10.12 : 351 clés des commits audit/fix, toutes AN sauf les 2 refusées (netz:qe_saisie_1202, netz:testmodus_1201) et projekte:nachtrag_teilbetrag_1204 (retirée le 05.12, couverte par B3). Suite complète des bancs lancée sur la prod.
