@@ -41,6 +41,10 @@ const I4320 = lies("rollback", "20261201005120_kraftstoff_lexoffice_bearbeiten_i
 const I4330 = lies("rollback", "20261201005130_kraftstoff_lexoffice_rueckzug_inverse.sql");
 const I4340 = lies("rollback", "20261201005140_kraftstoff_lexoffice_revue_inverse.sql");
 const I4350 = lies("rollback", "20261201005150_kraftstoff_lexoffice_uebernahme_inverse.sql");
+// rot-f 10.12 : les lots du 08.12 posés APRÈS celui-ci tiennent à la table (abgleichbar prend une ligne de
+// kraftstoff_lexoffice_belege) : le retrait complet passe d'abord par leurs inverses, dans l'ordre inverse de pose.
+const I4833 = lies("rollback", "20261208033000_kraftstoff_lexoffice_streng_inverse.sql");
+const I4832 = lies("rollback", "20261208032000_kraftstoff_lexoffice_schon_da_inverse.sql");
 const CLE = "kraftstoff:lexoffice_1201";
 const Q = "state:fuelreq";
 const nr = (id, n = 10) => "TB-" + crypto.createHash("sha256").update(id, "utf8").digest("hex").slice(0, n);
@@ -925,21 +929,35 @@ describe("lexoffice · (6) droits", () => {
       has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('authenticated', p.oid, 'execute') auth,
       has_function_privilege('service_role', p.oid, 'execute') srv
       from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname like 'kraftstoff\\_lexoffice\\_%' order by 1`);
-    expect(fns.map((x) => x.sig)).toEqual([
+    // 08.12.2026 — deux lots posés après celui-ci ajoutent leurs fonctions, chacune definer + search_path '' :
+    //  20261208032000 (kraftstoff:lexoffice_schon_da_1208) : abgleichbar, schon_da_an (personne), schon_da_melden,
+    //    schon_da_flags, abgleich_holen (le moteur, service_role), doch_senden, erledigt, abgleichen (l'écran, jugés au
+    //    serveur par kraftstoff_lexoffice_tor ou le droit Kraftstoff/Leitung) ;
+    //  20261208033000 (kraftstoff:lexoffice_streng_1208) : streng_an (personne), vorab_holen (service_role),
+    //    streng_auftrag (l'écran, jugé par kraftstoff_lexoffice_tor).
+    const NEU_1208 = ["kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_abgleichbar(kraftstoff_lexoffice_belege)",
+      "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
+      "kraftstoff_lexoffice_schon_da_an()", "kraftstoff_lexoffice_schon_da_flags(bigint[])", "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)",
+      "kraftstoff_lexoffice_streng_an()", "kraftstoff_lexoffice_streng_auftrag(text,text)", "kraftstoff_lexoffice_vorab_holen(integer)"];
+    const AUTH_1208 = ["kraftstoff_lexoffice_doch_senden(text,text)", "kraftstoff_lexoffice_erledigt(text,text)",
+      "kraftstoff_lexoffice_abgleichen()", "kraftstoff_lexoffice_streng_auftrag(text,text)"];
+    const SRV_1208 = ["kraftstoff_lexoffice_abgleich_holen(integer)", "kraftstoff_lexoffice_schon_da_flags(bigint[])",
+      "kraftstoff_lexoffice_schon_da_melden(bigint,jsonb,text)", "kraftstoff_lexoffice_vorab_holen(integer)"];
+    expect(fns.map((x) => x.sig).sort()).toEqual([...NEU_1208,
       "kraftstoff_lexoffice_an()", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)", "kraftstoff_lexoffice_betrag_folgen(text,text,text)", "kraftstoff_lexoffice_dateien(jsonb)", "kraftstoff_lexoffice_datum(text,timestamp with time zone)", "kraftstoff_lexoffice_einreihen()",
       "kraftstoff_lexoffice_eintragen(text,text,text,text,text,text[])",
       "kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb,jsonb)", "kraftstoff_lexoffice_erneut_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_erneut_moeglich(text)",
       "kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_holen(integer,text)", "kraftstoff_lexoffice_korrigierbar(text)",
       "kraftstoff_lexoffice_name(text)", "kraftstoff_lexoffice_nummer(text,integer)", "kraftstoff_lexoffice_ticken()",
-      "kraftstoff_lexoffice_tor(text,text)", "kraftstoff_lexoffice_werte_setzen(bigint,text,numeric,uuid)", "kraftstoff_lexoffice_zurueckziehen(text,text)"]);
+      "kraftstoff_lexoffice_tor(text,text)", "kraftstoff_lexoffice_werte_setzen(bigint,text,numeric,uuid)", "kraftstoff_lexoffice_zurueckziehen(text,text)"].sort());
     for (const x of fns) {
       expect(x.anon, x.sig).toBe(false);
       expect(x.auth, x.sig).toBe(["kraftstoff_lexoffice_freigeben(text,text,text,numeric)", "kraftstoff_lexoffice_bearbeiten(text,text,text,numeric)",
-        "kraftstoff_lexoffice_erneut_freigeben(text,text,text,numeric)"].includes(x.sig));
+        "kraftstoff_lexoffice_erneut_freigeben(text,text,text,numeric)", ...AUTH_1208].includes(x.sig));
       expect(x.prosecdef, x.sig).toBe(true);
       expect(x.proconfig, x.sig).toEqual(['search_path=""']);
     }
-    expect(fns.filter((x) => x.srv).map((x) => x.sig)).toEqual(["kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb,jsonb)", "kraftstoff_lexoffice_holen(integer,text)"]);
+    expect(fns.filter((x) => x.srv).map((x) => x.sig).sort()).toEqual(["kraftstoff_lexoffice_ergebnis(bigint,text,text,text,text,jsonb,jsonb)", "kraftstoff_lexoffice_holen(integer,text)", ...SRV_1208].sort());
     expect(await als("anon", "select public.kraftstoff_lexoffice_holen(1) r")).toMatch(/^42501/);
     expect(await als("chefin", "select public.kraftstoff_lexoffice_holen(1) r")).toMatch(/^42501/);
   });
@@ -971,7 +989,8 @@ describe("lexoffice · (7) inverse", () => {
     await ex("rollback");
     expect(await ex(I4320)).toBe("55000");   // des valeurs modifiées existent
     expect(await ex(I43)).toBe("55000");   // la table porte la mémoire de ce qui est parti
-    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4350 + " " + I4340 + " " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
+    expect(I4833 && I4832, "les inverses des lots du 08.12 sont dans l'arbre").toBeTruthy();
+    expect(await ex("begin; set local josan.lexoffice_inverse_erlaubt = 'ja'; " + I4833 + " " + I4832 + " " + I4350 + " " + I4340 + " " + I4330 + " " + I4320 + " " + I43 + " commit;")).toBe(null);
     expect((await eins("select to_regclass('public.kraftstoff_lexoffice_belege') r")).r).toBe(null);
     expect(await q("select tgname from pg_trigger where tgname = 'trg_96_kraftstoff_lexoffice'")).toEqual([]);
     await pruefen("nach-inverse");   // le miroir vit sans le déclencheur
