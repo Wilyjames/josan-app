@@ -171,7 +171,9 @@ describe("③ l'écran de la Sakra", () => {
   });
   it("la zone du client dans la liste des zones route vers le même geste (une sonde par ancre, L5 gardé)", () => {
     const src = lies("src/modules/dateien/components/DokumentAnsicht.jsx");
-    expect(src).toContain('onClick={() => (kundenDirekt ? bauueberwacherLassen() : mitLauf(async () => { melde(await onKundenModus(z)); }))}');
+    // 10.12 — 9ad1e3aad1 (M3 fix-gros2 n°19, doku:fix_gros2_1208, AUS = bauueberwacherLassen(null, null) = l'appel d'hier) :
+    // le bouton passe la zone CLIQUÉE au même geste ; la route (Bauüberwacher direct, sinon le mode client) ne change pas.
+    expect(src).toContain('onClick={() => (kundenDirekt ? bauueberwacherLassen(null, fix ? z : null) : mitLauf(async () => { melde(await onKundenModus(z)); }))}');
   });
 });
 
