@@ -257,6 +257,14 @@ const DYNAMISCHE_STELLEN = [
   "modules/datencenter/zurueckstellung.js  k",
   "modules/datencenter/zurueckstellung.js  zurueckKey(",
   "modules/diagnose/components/DiagnoseView.jsx  k",
+  // 10.12.2026 (rot-b ; M3 gros-3 n°33, 13d3a44576, projekte:fix_gros3_1208) : les fonds et les marques de Team PAR COMPTE.
+  //  `kontoK(x)` = kontoSchluessel(x, ich.kontoId) (lib/fixGros31208.js) vaut « <x>:<kontoId> » sous la clé, sinon <x> tel quel ;
+  //  x n'est jamais que WAND_KEY « komm.team.wand », FADEN_WAND_KEY « komm.team.wand.faden » ou MARKE_KEY
+  //  « komm.team.ungelesen-markiert » — tous sous les préfixes admis « komm.team.wand » / « komm.team.ungelesen-markiert ».
+  //  `k` est le paramètre de wandLesen / fadenWandLesen / markeLesen / markeSchreiben, que seuls ces trois noms (ou leur kontoK) remplissent — lu, sain.
+  "modules/dispoteam/komm/KommTeam.jsx  k",
+  "modules/dispoteam/komm/KommTeam.jsx  kontoK(FADEN_WAND_KEY",
+  "modules/dispoteam/komm/KommTeam.jsx  kontoK(WAND_KEY",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.
   "modules/kraftstoff/components/TransaktionsChat.jsx  gelesenKey(von",
