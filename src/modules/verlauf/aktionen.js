@@ -609,6 +609,7 @@ export const AKTION_LABEL = {
   // Marek) PUIS la décision (akteur Nadine, `kontrolle_bestaetigt`). La
   // seconde existait ; la première n'était émise nulle part.
   ist_gemeldet: "Ist-Zeit gemeldet",
+  ist_korrektur_nach_abschluss: "Korrektur der Ist-Zeit nach Monatsabschluss angefragt",   // rot-h (10.12, k1676 ②) : ma/MaPlan.jsx (audit Lohn 1208 b5aedc6454) — la demande du salarié, Ist inchangée ; mots de l'écran (« Korrektur anfragen », « Ist-Zeit nach Monatsabschluss »)
   // S01 (05.09.2026) — la NAISSANCE d'un Kasten se lit comme sa duplication
   // et comme sa suppression. Sans ce libellé, le Verlauf rendrait la clef nue.
   kasten_angelegt: "Kasten angelegt",
@@ -729,6 +730,7 @@ export const AKTION_LABEL = {
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst", nachtrag_nachweis_ergaenzt: "Nachweis am Nachtrag ergänzt",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös · PN-08 (15.11.2026 · k1676 ②, VERDICT M4 51mr) : son frère, le Nachweis qui se complète APRES la saisie — émetteur projekte/repository.js:913 (nachtragNachweisSetzen), même porte torWache "nachtrag", même interrupteur projekte:nachtrag_zahlung (AUS) ; ni statut, ni montant, ni Erlös ne bougent. Wortlaut REPRIS, rien d'inventé : le moule est celui de son frère ci-contre (« <Chose> zum Nachtrag <participe> »), « Nachweis am Nachtrag » est la phrase que la porte elle-même dit en refusant (« Nachweis am Nachtrag ist noch nicht freigeschaltet », repository.js:900), « Nachweis » est à l'écran (NachtragNachweis.jsx:51) et dans AKTION_LABEL (nachweis_archiviert, l.730), « ergänzt » est à l'écran (« Deine Angaben wurden ergänzt. »). REMPLACER JAMAIS INSERER (l.1368)
   nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
+  mehrleistung_gemeldet: "Mehrleistung gemeldet", mehrleistung_bestaetigt: "Mehrleistung bestätigt", mehrleistung_uebernommen: "Mehrleistung als Nachtrag erfasst",   // rot-h (10.12, k1676 ②) : projekte/nachtragTerrainRepository.js (M3-NT 1b269350b1, AUS projekte:nachtrag_terrain_1208) — mots de l'écran (MehrleistungMelden.jsx, NachtragTerrainKarte.jsx)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
