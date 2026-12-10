@@ -17068,7 +17068,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         ?rechnungRepository.bestaetigen({key,nr,betrag,akteur,baustelle:z.title,manuell:true,...zr})
         // 23.09.2026 (Gate Sweep ⑤) — cascade du geste Statistik : son motif
         // est ce geste lui-même (même forme que l'Austritt, « Austritt »).
-        :rechnungRepository.aufheben({key,akteur,baustelle:z.title,grund:"In der Statistik manuell entfernt",...(schalterAn("ln:rechnung_aufheben_nr_1206")&&clean(z.altNr||"")?{nr:clean(z.altNr)}:{})});   /* M10-L 06.12 (B2 T1) : AN = la Nr. retirée part (Verlauf + motif) ; AUS = l'appel d'hier */
+        :rechnungRepository.aufheben({key,akteur,baustelle:z.title,grund:"In der Statistik manuell entfernt",...((()=>{try{return schalterAn("ln:rechnung_aufheben_nr_1206");}catch{return false;}})()&&clean(z.altNr||"")?{nr:clean(z.altNr)}:{})});   /* M10-L 06.12 (B2 T1) : AN = la Nr. retirée part (Verlauf + motif) ; AUS = l'appel d'hier · rot-g 10.12 : la clé lue sous try/catch, comme chaque schalterAn d'App.jsx (banc t41 ④) — une carte illisible vaut AUS */
       // n°82 : ne jamais annoncer ce qui n'a pas eu lieu. Le rattachement est
       // deja ecrit ; si le journal echoue, on le DIT au lieu de se taire.
       p.catch(e=>{console.warn("[statistik] Zuordnungs-Audit",e);

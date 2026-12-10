@@ -25,8 +25,10 @@ grund:"In der Statistik manuell entfernt"});
 Après :
 
 ```js
-grund:"In der Statistik manuell entfernt",...(schalterAn("ln:rechnung_aufheben_nr_1206")&&clean(z.altNr||"")?{nr:clean(z.altNr)}:{})});   /* M10-L 06.12 (B2 T1) : AN = la Nr. retirée part (Verlauf + motif) ; AUS = l'appel d'hier */
+grund:"In der Statistik manuell entfernt",...((()=>{try{return schalterAn("ln:rechnung_aufheben_nr_1206");}catch{return false;}})()&&clean(z.altNr||"")?{nr:clean(z.altNr)}:{})});   /* M10-L 06.12 (B2 T1) : AN = la Nr. retirée part (Verlauf + motif) ; AUS = l'appel d'hier · rot-g 10.12 : la clé lue sous try/catch, comme chaque schalterAn d'App.jsx (banc t41 ④) — une carte illisible vaut AUS */
 ```
+
+(rot-g, 10.12 : l'« après » suit la ligne vivante — la lecture de la clé passe sous try/catch, banc t41 ④ ; l'« avant » ne change pas.)
 
 ## Ligne 17347
 
