@@ -9,6 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
+import { startAbweichungText } from "./startAbweichung.js";   // HOTFIX 10.12
 import { clean, euro } from "../../lib/format.js"; import { mitVollHinweis } from "./k3Hinweise.js";   // KS-08 · 10-K4 (fichier à part : logic.js est cité par ligne)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
@@ -769,7 +770,7 @@ export function ocrFelderAusText(text) {
 export function routenPunkte(entwurf) {
   const e = entwurf || {};
   const pts = [];
-  if (clean(e.startAdresse)) pts.push({ art: "start", adresse: clean(e.startAdresse) });
+  if (clean(e.startAdresse)) { const sa = startAbweichungText(e); pts.push(sa ? { art: "start", adresse: clean(e.startAdresse), grund: `${tt("Start ≠ Wohnadresse")}: ${tt(sa)}` } : { art: "start", adresse: clean(e.startAdresse) }); }   // HOTFIX 10.12 : le Grund d'un départ ≠ Wohnadresse (clé kraftstoff:start_abweichung_grund_1210)
   for (const u of e.umwege || [])
     if (umwegGueltig(u)) pts.push({ art: "umweg", adresse: clean(u.adresse), grund: clean(u.grund) });
   if (clean(e.zielAdresse)) pts.push({ art: "ziel", adresse: clean(e.zielAdresse) });

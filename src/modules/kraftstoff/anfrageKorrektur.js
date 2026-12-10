@@ -29,6 +29,7 @@ const TOT = ["abgelehnt", "storniert", "verworfen", "zurueckgezogen"];
 export const KORRIGIERBARE_FELDER = [
   "fahrzeugId", "fahrzeugTyp", "privatFahrzeug",
   "startAdresse", "zielAdresse", "hinRueck", "umwege", "baustellen",
+  "startAbweichung",   // HOTFIX 10.12 : le Grund d'un départ ≠ Wohnadresse se corrige avec le départ
   "kmEinfach", "kmBerechnet", "fahrten", "kmJeFahrt", "betragJeFahrt", "betragVorschlag",
   "grund", "besonderheitGrund", "motiv",
   "dateiId", "dateiIds", "dateiName", "dateiNamen",
@@ -112,6 +113,7 @@ export function entwurfAusAnfrage(a) {
     fahrzeugTyp: a.fahrzeugTyp || "auto",
     privatFahrzeug: a.privatFahrzeug || "",
     startAdresse: a.startAdresse || "",
+    ...(a.startAbweichung ? { startAbweichung: { art: a.startAbweichung.art, grund: a.startAbweichung.grund || "" } } : {}),   // HOTFIX 10.12
     zielAdresse: a.zielAdresse || "",
     hinRueck: a.hinRueck !== false,
     umwege: (Array.isArray(a.umwege) ? a.umwege : []).map((u) => ({ adresse: u.adresse || "", grund: u.grund || "", km: u.km == null ? null : u.km })),

@@ -928,6 +928,7 @@ export default function LnManagementView(props) {
                     JavaScript, donc « 7.35 € » au point là où toute la maison
                     écrit « 7,35 € » (c'est le n°90, sur un montant cette fois). */}
                 <span className="grow fns">{tt("Beleg")} {euroOderStrich(b.belegBetrag)} · {tt(b.status)}</span>
+                {b.startAbweichung && <span className="wchip amber" data-anker="ln.tankbeleg.start-abweichung" title={`${tt("Start")}: ${b.startAbweichung.startAdresse}${b.startAbweichung.wohnadresse ? " · " + tt("Wohnadresse") + ": " + b.startAbweichung.wohnadresse : ""}`}>📍 {tt("Start ≠ Wohnadresse")}: {tt(b.startAbweichung.text)}</span>}
                 <button className="linkbtn"
                   onClick={() => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"))}>👁 {tt("öffnen")}</button>
                 <button className="linkbtn del" disabled={!lnSchreibTor} title={lnSchreibTor ? undefined : tt("Keine Berechtigung")} onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
@@ -1179,6 +1180,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
           : <span className="wchip amber">{tt("ohne Kasten")}</span>}
       </div>
       {b.fahrt && <div className="ln-card-g">{b.fahrt}</div>}
+      {b.startAbweichung && <div className="ln-card-g" data-anker="ln.tankbeleg.start-abweichung-detail">📍 {tt("Start ≠ Wohnadresse")}: <b>{tt(b.startAbweichung.text)}</b> — {b.startAbweichung.startAdresse}{b.startAbweichung.wohnadresse ? ` (${tt("Wohnadresse")}: ${b.startAbweichung.wohnadresse})` : ""}</div>}
       {b.zugeordnet && b.ziele && b.ziele.length > 1 &&
         <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {b.ziele.map((z) => <span key={z.baustelleKey} className="wchip blue">{z.baustelle}</span>)}
@@ -1224,6 +1226,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                   <span className="b w150"><LnIkon name="tank" />{b.maName}</span>
                   <span>{eur(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "„" + b.note + "“" : b.fahrt || ""}</span>
+                  {b.startAbweichung && <span className="wchip amber" data-anker="ln.tankbeleg.start-abweichung" title={`${tt("Start")}: ${b.startAbweichung.startAdresse}${b.startAbweichung.wohnadresse ? " · " + tt("Wohnadresse") + ": " + b.startAbweichung.wohnadresse : ""}`}>📍 {tt("Start ≠ Wohnadresse")}: {tt(b.startAbweichung.text)}</span>}
                   {/* 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung),
                       fiche d'Abbildung `lnb-tankbeleg` : une proposition
                       MACHINE (b.vorschlagOffen, management.js) se lisait

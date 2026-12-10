@@ -41,7 +41,7 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE PROPRIETAIRE (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
-import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
+import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js"; import { startVorschlag } from "../startVorschlag.js"; import { startAbweichungAn, startWeichtAb, startAbweichungFuerAnfrage, START_ABWEICHUNG_ARTEN } from "../startAbweichung.js"; import { netzGesperrt } from "../../../lib/demoWeltNetz.js"; // V-12 / V-13
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
 import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
@@ -448,7 +448,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   }, [schritt, entwurf.fahrzeugId, entwurf.tuevGemeldet, tuevSperre && tuevSperre.datum]);
 
   const weiter = () => {
-    const f = stufeFehler(schritt, entwurf);
+    const f = stufeFehler(schritt, entwurf, me && me.start);
     if (f) { setFehler(schritt === 1 && !entwurf.schichtId && abgelehnt ? tt(nichtBestaetigtText(schichten.find((x) => x.schichtId === abgelehnt))) : f); return; }
     { const g = schritt === 1 && !korrektur ? gewaehlteSchichtFehler(entwurf, schichten, { laedt: schichtenLaedt }) : null; if (g) { setFehler(tt(g)); return; } }   // HOTFIX 07.12 : la Schicht CHOISIE doit être dans la liste et confirmée — sinon l'envoi renvoyait à ① et « Weiter » repassait (boucle)
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
@@ -533,7 +533,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   const senden = async () => {
     if (vorbereitung > 0) { toast && toast(tt(VORBEREITUNG_TEXT), "warn"); return; }   // HOTFIX TANKBELEG 07.12 (H1)
     for (let s = 1; s <= 4; s++) {
-      const f = stufeFehler(s, entwurf);
+      const f = stufeFehler(s, entwurf, me && me.start);
       if (f) { setFehler(f); setSchritt(s); return; }
     }
     // DÉCISION n°11 : la porte du véhicule, relue À L'ENVOI et pas seulement
@@ -654,6 +654,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         // l emporte : l ecran efface deja l un quand on saisit l autre.
         privatFahrzeug: entwurf.fahrzeugId ? null : (clean(entwurf.privatFahrzeug) || null),
         startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
+        ...(startAbweichungFuerAnfrage(entwurf, me && me.start) ? { startAbweichung: startAbweichungFuerAnfrage(entwurf, me && me.start) } : {}),   // HOTFIX 10.12 : départ ≠ Wohnadresse → Unterkunft | Sonstiges + Grund (AUS : rien)
         hinRueck: entwurf.hinRueck,
         umwege: (route ? route.umwege : entwurf.umwege).map((u) => ({ adresse: clean(u.adresse), grund: clean(u.grund), km: u.km == null ? null : u.km })),
         // Multi-Baustelle : chantier primaire (trajet) + Baustellen supplémentaires servies.
@@ -856,6 +857,32 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: startVorschlag(me) })}>
               <KfIc n="back" />{tt("Adresse aus dem Profil übernehmen")}
             </button>}
+          {startAbweichungAn() && startWeichtAb(entwurf.startAdresse, me && me.start) && (
+            <div className="kf-start-abw" data-anker="kraftstoff.start-abweichung" style={{ marginTop: 8 }}>
+              <div className="hint orange">{tt("Dein Start weicht von deiner Wohnadresse ab. Warum?")}</div>
+              <div className="kfs-motive" role="radiogroup" aria-label={tt("Grund für abweichenden Start")}>
+                {START_ABWEICHUNG_ARTEN.map((a) => {
+                  const aktiv = (entwurf.startAbweichung || {}).art === a.id;
+                  return (
+                    <button key={a.id} type="button" role="radio" aria-checked={aktiv} data-anker={"kraftstoff.start-abweichung-" + a.id}
+                      className={"kfs-motiv" + (aktiv ? " on" : "")}
+                      onClick={() => patch({ startAbweichung: { ...(entwurf.startAbweichung || {}), art: a.id } })}>
+                      {tt(a.label)}
+                    </button>);
+                })}
+              </div>
+              {(entwurf.startAbweichung || {}).art && (
+                <>
+                  <label className="lbl" style={{ marginTop: 8 }}>
+                    {(entwurf.startAbweichung || {}).art === "sonstiges" ? tt("Grund (Pflicht)") : tt("Name der Unterkunft / Hinweis (optional)")}
+                  </label>
+                  <input className="inp" data-anker="kraftstoff.start-abweichung-grund" value={(entwurf.startAbweichung || {}).grund || ""}
+                    placeholder={(entwurf.startAbweichung || {}).art === "sonstiges" ? tt("z. B. bei Familie übernachtet") : tt("z. B. Pension Rhein, Zimmer 4")}
+                    onChange={(e) => patch({ startAbweichung: { ...(entwurf.startAbweichung || {}), grund: e.target.value } })} />
+                </>
+              )}
+            </div>
+          )}
           {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
                complète ICI (prérempli depuis la Schicht), Straße + Ort Pflicht. */}
           <label className="lbl" {...bezug("kfa-4").lbl} style={{ marginTop: 8 }}>{tt("Ziel-Adresse (Straße + Ort)")}{adrChip("ziel")}</label>

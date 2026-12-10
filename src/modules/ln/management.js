@@ -35,7 +35,7 @@ import { sidFuer } from "../../lib/schichtId.js";
 // compte-t-elle déjà, ou attend-elle encore une libération humaine ? »
 // (Wortlaut 25.07, §34). Une seconde lecture recopiée ici aurait fini par
 // diverger au premier champ ajouté au sidecar `state:tankbelegzuordnung`.
-import { istZuordnungFreigegeben } from "../kraftstoff/logic.js";
+import { istZuordnungFreigegeben } from "../kraftstoff/logic.js"; import { startAbweichungText } from "../kraftstoff/startAbweichung.js";   // HOTFIX 10.12
 import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 // n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
@@ -931,6 +931,8 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
         belegBetrag: b.belegBetrag, betragGesendet: b.betragGesendet,
         status: b.status || "eingereicht", createdAt: b.createdAt || "",
         fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
+        // HOTFIX 10.12 : départ ≠ Wohnadresse — le LN-Manager voit l'adresse et le Grund (clé kraftstoff:start_abweichung_grund_1210 ; AUS : "")
+        startAbweichung: startAbweichungText(anf) ? { text: startAbweichungText(anf), startAdresse: (anf && anf.startAdresse) || "", wohnadresse: (anf && anf.startAbweichung && anf.startAbweichung.wohnadresse) || "" } : null,
         // Attribution à un/des Baustellenkasten (Wortlaut §94 : plusieurs Tankbelege
         // → un même Kasten, avec note ; §131/§139 : un Tankbeleg peut couvrir
         // plusieurs Kästen par Leistungszeitraum ou par A-Nummer).
