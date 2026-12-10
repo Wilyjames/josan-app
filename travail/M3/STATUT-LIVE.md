@@ -125,3 +125,8 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Fix 99ee1a73f5 (m3/glocke-leicht-1210) : lecture déplacée après la déclaration + banc audit-fix-1208-tdz-1210 (rouge sur l'ancien code). Rejeu prod en lecture : témoin non corrigé = même plantage ; corrigé = rendu OK AN et AUS, CSS identique.
 - Posé staging 14:35Z, prod 14:46Z (index-BkDSsXPD.js), paie IDENTIQUE. Clé ré-allumée 14:47Z, paie IDENTIQUE. 0 client_fehler depuis 14:13Z.
 - Règle ajoutée pour M3 : avant tout allumage, rejouer le RENDU des écrans touchés clé AN et AUS (captures), pas seulement le comptage.
+
+## 10.12 17:10Z — hotfix Kraftstoff « Start ≠ Wohnadresse » (M3)
+- debac63750 (m3/glocke-leicht-1210) : départ ≠ Wohnadresse (me.start) → Unterkunft | Sonstiges (+ Grund obligatoire) ; visible au LN-Manager (chip 📍 Tankbelege) et au Leitstand (point de départ). Clé kraftstoff:start_abweichung_grund_1210.
+- Staging 16:52Z, prod 17:02Z (index-BRrkcHqI.js), paie IDENTIQUE. Clé allumée 17:03Z, paie IDENTIQUE. Comptage prod : 108/143 MA ont une Wohnadresse. Captures AN/AUS (compte MA de test staging) : bloc présent sous AN, écran d'hier sous AUS, aucun débordement.
+- Bancs : 7/7 UTC+Berlin ; 211 bancs liés : 5 reds causés → réparés (paires exactes _ln-start-abw-1210.js) ; restent 5 reds préexistants.
