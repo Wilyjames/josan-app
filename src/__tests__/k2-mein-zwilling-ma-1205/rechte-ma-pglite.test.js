@@ -86,9 +86,13 @@ beforeAll(async () => {
   ];
   await q(`insert into public.app_state (key, value, version) values ('state:ketten', $1, 1), ('state:koordination', $2, 1)
     on conflict (key) do update set value = excluded.value`, [J([D1, D2, D3, D4]), J({ todos })]);
+  // rot-f 10.12 : l'Auftrag naît le jour figé H (08:00 Berlin), pas à `now()`. tagesbericht_auftrag_sicht ne montre
+  // qu'un Auftrag créé au plus tard ce jour-là (erstellt_am::date <= heute) : avec `now()` et heute figé au 09.12, le
+  // banc rougissait dès le 10.12 (horloge réelle après le jour figé) — la règle G1 n'a pas bougé.
+  const am = `${H} 08:00:00 Europe/Berlin`;
   await q(`insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am) values
-    ('tba-cccccccc-0001', 'lager', 'material', now() + interval '2 days', now()),
-    ('tba-dddddddd-0001', 'fp', 'fuhrpark', now() + interval '2 days', now())`);
+    ('tba-cccccccc-0001', 'lager', 'material', $1::timestamptz + interval '2 days', $1::timestamptz),
+    ('tba-dddddddd-0001', 'fp', 'fuhrpark', $1::timestamptz + interval '2 days', $1::timestamptz)`, [am]);
   await q(`insert into public.tagesbericht_signale (typ, funktion_id, aktiv) values
     ('lager_bestand_niedrig', 'lager', true), ('lager_lohn_frage', 'lager', true), ('lager_kasse', 'lager', true),
     ('fp_tuev_faellig', 'fp', true)`);
