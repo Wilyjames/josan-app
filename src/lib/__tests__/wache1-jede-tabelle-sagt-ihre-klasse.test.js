@@ -93,6 +93,10 @@ const SPAETER_KLASSIERT = Object.freeze({
   // · 03.12 (M13) : créées par 20261202000480 (posée, sans classe → werksreset_tabellen 23514) ; classées par une migration NEUVE
   netz_schutz_klassen: "20261203004130_netz_schutz_klassen_klasse.sql",
   netz_schutz_klassen_verlauf: "20261203004130_netz_schutz_klassen_klasse.sql",
+  // · 10.12 (rot-e) : créées par 20261207210500 / 20261208020500 / 20261208021000 (posées, sans classe → werksreset 23514) ; classées par une migration NEUVE
+  netz_schritt_teile_erledigt: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  netz_vorgang_eindeutig_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
+  netz_frist_mindest_journal: "20261210100000_klassen_nachtrag_1207_1208.sql",
 });
 
 /** Les tables nées après la photographie de masse : celles dont la classe ne
