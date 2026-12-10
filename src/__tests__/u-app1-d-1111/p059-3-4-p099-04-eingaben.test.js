@@ -7,10 +7,13 @@
 import { describe, it, expect } from "vitest";
 import { block, zeile, ausfuehren } from "../lot-c-app-1111/_app.js";
 
-function setter(name, kopf, ende, sd) {
+// rot-e 10.12 : setVolumen lit ft3() (app:fix_tranche3_1208, 08.12) — clé ALLUMÉE, le refus se DIT
+// en plus (une frage « Volumen nicht gespeichert ») ; clé ÉTEINTE, refus muet comme hier. Dans les deux
+// cas rien ne s'écrit : le banc injecte ft3 et joue P059-4 sur les deux chemins.
+function setter(name, kopf, ende, sd, ft3An = true) {
   const code = block(`const ${name}=(${kopf})=>{if(lohnSperre)return;`, ende);
   const w = { geschrieben: [], fragen: [] };
-  w.fn = ausfuehren(`${code}\nreturn ${name};`, { lohnSperre: false, sd, setStammdaten: (x) => w.geschrieben.push(x), frage: (o) => { w.fragen.push(o); return Promise.resolve(true); }, tt: (x) => x });
+  w.fn = ausfuehren(`${code}\nreturn ${name};`, { lohnSperre: false, sd, setStammdaten: (x) => w.geschrieben.push(x), frage: (o) => { w.fragen.push(o); return Promise.resolve(true); }, tt: (x) => x, ft3: () => ft3An });
   return w;
 }
 describe("u-app1-d · P059-3 — un Funktionszusatz négatif se refuse", () => {
@@ -28,12 +31,13 @@ describe("u-app1-d · P059-3 — un Funktionszusatz négatif se refuse", () => {
     expect(w.fragen).toEqual([]);
   });
 });
-describe("u-app1-d · P059-4 — un Vertragsvolumen ≤ 0 ne s'écrit pas", () => {
-  const neu = () => setter("setVolumen", "id,v", "setStammdaten({...sd,vertragStunden:V});};", { vertragStunden: { vollzeit_168: 168 } });
-  for (const v of ["-40", "0", "abc"]) it(`« ${v} » : rien d'écrit`, () => { const w = neu(); w.fn("vollzeit_168", v); expect(w.geschrieben).toEqual([]); });
+for (const ft3An of [true, false]) describe(`u-app1-d · P059-4 — un Vertragsvolumen ≤ 0 ne s'écrit pas (app:fix_tranche3_1208 ${ft3An ? "AN" : "AUS"})`, () => {
+  const neu = () => setter("setVolumen", "id,v", "setStammdaten({...sd,vertragStunden:V});};", { vertragStunden: { vollzeit_168: 168 } }, ft3An);
+  for (const v of ["-40", "0", "abc"]) it(`« ${v} » : rien d'écrit`, () => { const w = neu(); w.fn("vollzeit_168", v); expect(w.geschrieben).toEqual([]); expect(w.fragen.length).toBe(ft3An ? 1 : 0); });
   it("160 et vide s'écrivent comme avant", () => {
     const w = neu(); w.fn("vollzeit_168", "160"); w.fn("vollzeit_168", "");
     expect(w.geschrieben.map((s) => s.vertragStunden)).toEqual([{ vollzeit_168: 160 }, {}]);
+    expect(w.fragen).toEqual([]);
   });
 });
 describe("u-app1-d · P099-04 — un code déjà pris par une ligne d'avant se dit", () => {
