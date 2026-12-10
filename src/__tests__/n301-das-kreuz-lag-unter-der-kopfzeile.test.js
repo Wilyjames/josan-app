@@ -455,9 +455,20 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect((hw.match(/createPortal\(/g) || []).length, "Hinweis.jsx : un seul appel").toBe(1);
       expect(hw, "Hinweis.jsx : le portail vise le corps").toContain("document.body);");
     }
+    //  08.12.2026 · M3 HOTFIX TANKBELEG ZUSCHNEIDEN (9970261ab6 ; clé kraftstoff:beleg_zuschneiden_1208, le parent ne monte rien
+    //  sous AUS) — `modules/kraftstoff/components/BelegZuschnitt.jsx` : la boîte de rognage d'une pièce de Tankbeleg (.modal)
+    //  est ouverte DEPUIS une ligne « Lexoffice: » (.hint) ou une carte ; même raison que BildZuschnitt : sur place elle
+    //  hériterait la police et le contexte d'empilement de la ligne (coupée par son cadre). Elle va au corps, une seule fois,
+    //  et elle le dit ; sans DOM (rendu serveur des bancs), en place. Rangé ici le 10.12 (rot-b).
+    {
+      const bz = readFileSync(join(RACINE, "modules", "kraftstoff", "components", "BelegZuschnitt.jsx"), "utf8");
+      expect((bz.match(/createPortal\(/g) || []).length, "BelegZuschnitt.jsx : un seul appel").toBe(1);
+      expect(bz, "BelegZuschnitt.jsx : le portail vise le corps").toContain("createPortal(el, document.body) : el;");
+      expect(bz, "BelegZuschnitt.jsx : et il dit pourquoi").toContain("au corps du document : monté sous une ligne");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
