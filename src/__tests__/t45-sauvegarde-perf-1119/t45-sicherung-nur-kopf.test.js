@@ -116,7 +116,8 @@ describe("SAUVEGARDE-PERF · perf:sicherung_nur_kopf_1119 — la carte Datensich
     const VUE = readFileSync(new URL("../../modules/diagnose/components/DiagnoseView.jsx", import.meta.url), "utf8");
     expect(VUE).toContain("if (sicherungNurKopfAn()) letztesResetBackupKopf().then(setResetBackup).catch(()=>{}); else letztesResetBackup().then(setResetBackup).catch(()=>{});");
     expect(VUE).toContain("if (sicherungNurKopfAn()) vorMonatOeffnenBackupKopf().then(setVorMonat).catch(()=>{}); else vorMonatOeffnenBackup().then(setVorMonat).catch(()=>{});");
-    expect(VUE).toContain("const vorMonat = await vorMonatVoll(); if (!vorMonat) return;");
+    // rot-g 10.12 (PIN) : fix-gros2 n°12 (9ad1e3aad1, doku:fix_gros2_1208) dit « Backup nicht lesbar » avant de sortir — la photo entière se lit toujours au clic.
+    expect(VUE).toContain('const vorMonat = await vorMonatVoll(); if (!vorMonat) { if (fix) toast && toast(tt("Backup nicht lesbar"), "err"); return; }');
     expect(VUE).toContain("const vorMonatVoll = () => vorMonatOeffnenBackupVoll(vorMonat);");
     expect(VUE).toContain('from "../../../lib/perf/sicherungKopf.js"');
   });
