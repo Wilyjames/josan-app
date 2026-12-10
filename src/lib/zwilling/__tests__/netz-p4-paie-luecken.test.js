@@ -103,6 +103,11 @@ describe("③ la proposition des liens de paie : ≤ 1, jamais appliquée", () =
 
 /** M9 04.12 : retire l'opérande littéral d'un `~` / `~*` / `!~` (un motif qu'on REFUSE, pas un champ qu'on lit). */
 const ohneRefusMotiv = (code) => code.replace(/!?~\*?\s*'(?:[^']|'')*'/g, "~ ''");
+// rot-e (10.12) : le libellé d'une étape (`"titel": "…"`, texte d'écran du modèle d'Ablauf, ex. « Kfz-Kosten des Fahrzeugs
+// erfassen », « Tankbeleg prüfen (Betrag, OCR, …) » dans 20261207120700_netz_profil_verteilung.sql) n'est pas une lecture de
+// montant : c'est une phrase posée telle quelle, aucune colonne ni clé n'est lue. Seule la VALEUR d'une clé JSON « titel » est
+// vidée ; une clé `"betrag": …`, un `->> 'kosten'`, un `.kosten` restent attrapés (témoins plus bas).
+const ohneTitel = (code) => code.replace(/"titel":\s*"(?:[^"\\]|\\.)*"/g, '"titel": ""');
 
 describe("④ aucun champ montant n'est lu", () => {
   const MONTANT = /\b(betrag\w*|netto|brutto|summe|gehalt|stundensatz|stundenlohn|lohnsatz|zuschlag\w*|abzug_?betrag|preis|kosten)\b/i;
@@ -114,6 +119,10 @@ describe("④ aucun champ montant n'est lu", () => {
     //  M9 04.12 : le motif d'un REFUS (opérande d'un `~` / `~*`, ex. F1-bis de M14 qui refuse les mots de paie) n'est pas une lecture.
     expect(ohneRefusMotiv(sqlCode("select 1 where v_k ~ '(lohn|gehalt|payroll)'")).match(MONTANT)).toBe(null);
     expect(ohneRefusMotiv(sqlCode("select a.daten ->> 'gehalt' from t where v ~* '(x)'")).match(MONTANT)).not.toBe(null);
+    //  rot-e 10.12 : le libellé d'étape n'est pas une lecture ; une clé ou une colonne montant, si.
+    expect(ohneTitel(`'[{"nr": 4, "titel": "Kfz-Kosten des Fahrzeugs erfassen", "profil": "fuhrpark"}]'::jsonb`).match(MONTANT)).toBe(null);
+    expect(ohneTitel(`'[{"nr": 4, "titel": "x", "kosten": 12}]'::jsonb`).match(MONTANT)).not.toBe(null);
+    expect(ohneTitel(sqlCode("select s ->> 'kosten', '{\"titel\": \"Kosten\"}' from t")).match(MONTANT)).not.toBe(null);
   });
   it("le noyau et l'edge (code, sans les commentaires)", () => {
     for (const p of ["src/lib/zwilling/netzLauf.js", "src/lib/zwilling/verdrahtungKern.js", "src/lib/zwilling/netzBasis.js",
@@ -123,7 +132,7 @@ describe("④ aucun champ montant n'est lu", () => {
   });
   it("toutes les migrations netz et leurs inverses (code, sans les commentaires)", () => {
     expect(NETZ_SQL.length).toBeGreaterThan(20);
-    for (const p of NETZ_SQL) expect(ohneRefusMotiv(sqlCode(lies(p))).match(MONTANT), p).toBe(null);
+    for (const p of NETZ_SQL) expect(ohneTitel(ohneRefusMotiv(sqlCode(lies(p)))).match(MONTANT), p).toBe(null);
   });
   it("les documents P4 ne portent aucun montant chiffré", () => {
     for (const p of ["docs/netz/PAIE-LIENS-INVENTAR.md", "docs/netz/S11-AUSLAGEN-KONZEPT.md", VORSCHLAG_PFAD]) {
