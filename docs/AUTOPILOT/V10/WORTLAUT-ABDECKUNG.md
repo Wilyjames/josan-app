@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-12-05 04:05.
+Compile le 2026-12-11 00:31.
 
 ## Le compte
 
@@ -36,7 +36,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-bautagebuch, cockpitMetier, kennzahlenSchirm, konto, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, postfachDomaenen, zeitMeldung, zwillingRechner
+bautagebuch, cockpitMetier, kennzahlenSchirm, konto, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, postfachDomaenen, zeitMeldung, zwillingMa, zwillingRechner
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
@@ -375,7 +375,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 216 | UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA | code | METHODE-v10 | 1 | — |
 | 217 | LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX | code | — | 3 | — |
 | 218 | LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept | code | — | 1 | — |
-| 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 115 | — |
+| 219 | LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE | code | — | 116 | — |
 | 220 | ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS | code | — | 14 | — |
 | 221 | LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES. | code | — | 1 | — |
 | 222 | LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART | code | — | 20 | — |
@@ -397,7 +397,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 238 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR PROPRIETAIRE. Ce qu'il ordonne | code | — | 12 | — |
 | 239 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET | code | — | 7 | — |
 | 240 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS | code | — | 4 | — |
-| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 44 | — |
+| 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | code | — | 45 | — |
 | 242 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la | code | — | 2 | — |
 | 243 | LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de | code | — | 6 | — |
 | 244 | LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST | code | — | 1 | — |
@@ -610,7 +610,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | code | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | code | — | 4 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | code | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 77 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | code | — | 82 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | code | — | 8 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | Revier seul | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | code | — | 3 | — |
