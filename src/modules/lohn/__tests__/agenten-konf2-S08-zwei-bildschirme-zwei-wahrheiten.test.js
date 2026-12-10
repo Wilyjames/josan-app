@@ -166,7 +166,8 @@ describe("KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la m
 describe("KONF2 · S08 ③ SONDE — `ecran_manquant:true` est démenti par la source", () => {
   it("tr.lm-row ET tr.lm-det existent dans LES DEUX vues du Lohn-Monat", () => {
     expect(APP).toContain('<tr className="lm-row" onClick={()=>setOpen(');
-    expect(APP).toMatch(/v\.rows\.sort\([\s\S]{0,80}?<tr key=\{i\} className="lm-det">/);
+    // fix tranche3 (bd391de374, AUS app:fix_tranche3_1208) : AN trie une COPIE des lignes (ft3), AUS trie v.rows comme avant
+    expect(APP).toMatch(/\(ft3\(\)\?\[\.\.\.v\.rows\]:v\.rows\)\.sort\([\s\S]{0,80}?<tr key=\{i\} className="lm-det">/);
     expect(BEREICH).toContain('<tr className="lm-row"');
     expect(BEREICH).toContain('<tr key={i} className="lm-det">');
   });
