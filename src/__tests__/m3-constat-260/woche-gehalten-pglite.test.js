@@ -25,6 +25,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { weltAufbauen, KONTEN } from "../m2-s-droits/_welt.js";
+import { berlinTag, weekTagFor } from "../../lib/dates.js";
 
 vi.mock("@supabase/supabase-js", async () => {
   const m = globalThis.__m260Rest || (globalThis.__m260Rest = await import("../w4/_pglite-rest.js"));
@@ -116,12 +117,17 @@ afterAll(async () => {
   if (G && G.schliessen) await Promise.race([G.schliessen().catch(() => {}), ruhe(3000)]);
 });
 
-const TAG = "07.12-13.12.26";
+// rot-c (10.12) : la semaine du banc était FIXE (07.12–13.12.26, écrite le 22.11, quinze jours d'avance). Depuis le 09.12 ses
+// Schichten sont passées (selbstAntwortErlaubt : la fin de Schicht, client ET serveur, à l'heure réelle) : « Ganze Woche
+// bestätigen » n'en confirmait plus qu'une. La semaine est désormais celle qui commence DANS DEUX SEMAINES (lundi, Berlin) —
+// toujours à venir, comme au jour où le banc a été écrit ; son libellé par weekTagFor (le format de l'app).
+const MONDAY = (() => { const t = new Date(`${berlinTag(new Date())}T12:00:00Z`); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7) + 14); return t.toISOString().slice(0, 10); })();
+const TAG = weekTagFor(MONDAY);
 const WARTET = "Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist.";
 const TAGE = [2, 3, 4];   // la semaine d'Anna : mercredi, jeudi, vendredi (bloc 0, ligne 1) ; Bernd : mercredi (ligne 0)
 const SK = TAGE.map((d) => `b0:t${d}:p1`);
 const tagZelle = { uhrzeit: "07:00-15:00", kunde: "ERFUNDEN-NORD" };
-const WEEK = { tag: TAG, monday: "2026-12-07", blocks: [{ titles: [], days: Array.from({ length: 7 }, (_, d) => (TAGE.includes(d) ? { ...tagZelle } : {})),
+const WEEK = { tag: TAG, monday: MONDAY, blocks: [{ titles: [], days: Array.from({ length: 7 }, (_, d) => (TAGE.includes(d) ? { ...tagZelle } : {})),
   pers: [{ perDay: { 2: { gemeldet: BERND.name, maId: BERND.maId } } },
     { perDay: Object.fromEntries(TAGE.map((d) => [d, { gemeldet: ANNA.name, maId: ANNA.maId }])) }] }] };
 const istAnna = (k) => k.startsWith(TAG + "_") && (k.toLowerCase().includes(ANNA.name.toLowerCase()) || k.includes(ANNA.maId));
