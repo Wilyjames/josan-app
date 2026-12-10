@@ -126,7 +126,10 @@ describe("AUD-D17-008 · une collision ne relit plus toutes les requêtes", () =
     expect(inv.alle).toBe(false);
     // AUD (train 8, 04.11.2026) : la carte régénérée (scripts/echtzeit-karte.mjs) connaît maintenant aussi les lecteurs Anträge et Verwaltung de la marque ; la garantie reste : seulement les lecteurs, jamais tout.
     expect(inv.queryKeys).toContainEqual(["unterkunft"]);
-    expect(inv.queryKeys.length).toBeLessThan(5);
+    // rot-g 10.12 (carte régénérée) : + ["zwilling-ma"] — « Mein digitaler Zwilling » (a6333d31d4, 08.12, zwillingMa/quellen.js)
+    // importe unterkunft/repository.js pour ses lectures locales ; un lecteur NOMMÉ de plus, toujours pas la relecture totale.
+    expect(inv.alle).toBe(false);
+    expect(inv.queryKeys.length).toBeLessThan(6);
   });
 });
 

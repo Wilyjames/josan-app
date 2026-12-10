@@ -26,7 +26,11 @@ describe("Carte echtzeit · chat:bilanz sans [fin]", () => {
 
   it("② deux noms seulement : ln:papier_haken_ln_1128 et lohn:urlaub_mois_clos_fige_1128 dans la carte", () => {
     expect(Array.isArray(ECHTZEIT_KARTE["ln:papier_haken_ln_1128"])).toBe(true);
-    expect(ECHTZEIT_KARTE["lohn:urlaub_mois_clos_fige_1128"]).toEqual([["abschluss"], ["durchfuehrung"]]);
+    // rot-g 10.12 (PIN, carte régénérée) : ["durchfuehrung"] n'était qu'un écho de la fenêtre de 400 caractères après
+    // `queryFn` dans PraesenzKontrolle.jsx (la queryFn y est `durchfuehrungRepository.list()`, abschlussRepository traînait
+    // dans la fenêtre). M3 audit-fix 08.12 (13) (3aab8f456e) a allongé les lignes : la fenêtre ne l'attrape plus. Le lecteur
+    // réel de la clé, ["abschluss"], reste ; la clé reste hors d'OHNE_LESER.
+    expect(ECHTZEIT_KARTE["lohn:urlaub_mois_clos_fige_1128"]).toEqual([["abschluss"]]);
     expect(ECHTZEIT_OHNE_LESER).not.toContain("lohn:urlaub_mois_clos_fige_1128");
   });
 
