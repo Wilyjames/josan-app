@@ -401,6 +401,11 @@ describe("⑦ 20261208022000 : le suivi « dossier » en avance d'une étape", (
     const lauf = async () => {
       await W.exec("begin");
       try {
+        // rot-c (10.12) : le passage d'essai part au jour RÉEL (an_seit = maintenant, premier passage dans la transaction) ; son jour
+        // de modèle doit être le jour ouvré SUIVANT le jour réel — la situation du banc écrit le 08.12 (HEUTE = 09.12). Le HEUTE fixe
+        // tombait derrière le jour réel dès le 10.12 (0 jour ouvré écoulé : aucun rappel, clé AUS ou AN). Annulé avec la transaction.
+        await W.exec(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
+          as $$ select public.netz_motor_werktage_plus(date '${ECHT}', 1) $$`);
         let r; let n = 0;
         do { r = (await H.eins("select public.netz_motor_ticken() r")).r; n += 1; } while (r?.lauf === "teil" && n < 200);
         if (process.env.DF_DEBUG) zeigen(`[DF] ⑦ ticken ${J(r)} ${J(await H.q("select aktion, zustand, palier, stufe from public.netz_motor_aktionen where vorgang_id = $1", [v]))} ${J(await H.q("select frist::text, eroeffnet_am::text, herkunft, stand from public.netz_motor_vorgaenge where id = $1", [v]))}`);

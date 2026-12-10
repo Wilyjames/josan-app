@@ -21,7 +21,7 @@ import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { basisAufbauen, als, code } from "../droits-fuites/_basis.js";
 import { unpackWeek, problemSchichten } from "../../lib/woche.js";
-import { T15BIS_LOT, T15BIS_MIGRATIONEN, T15BIS_NEU } from "./_t15bis.js";   // M40-T15C : le lot a plusieurs migrations (une par règle) — le monde SANS les retire toutes, l'inverse se joue à rebours
+import { T15BIS_LOT, T15BIS_MIGRATIONEN, T15BIS_NEU, T15BIS_ABHAENGIG, abhaengigNeu } from "./_t15bis.js";   // M40-T15C : le lot a plusieurs migrations (une par règle) — le monde SANS les retire toutes, l'inverse se joue à rebours
 
 const SCHLUESSEL = "netz:signale_server_plan_1204";
 const MIGRATION = "20261204202100_netz_signale_server_plan.sql";
@@ -74,9 +74,10 @@ const lesen = async (wtag) => als(db, SCHREIBER, async () => (await q("select pu
 const browser = (woche) => { const w = unpackWeek(woche); return problemSchichten(w).map((b) => ({ block: b.block, tag: b.tag, sid: w.blocks[b.block].days[b.tag].sid })); };
 const server = async (woche) => (await q("select public.netz_plan_schicht_problem($1::jsonb) r", [J(woche)]))[0].r;
 const ID = /^[A-Za-z0-9_.-]{1,71}$/;
+const ABH_NEU = abhaengigNeu((f) => fs.readFileSync(path.join(process.cwd(), f), "utf8"));   // rot-c : fonctions des migrations postérieures qui exigent le lot
 const proc = async () => (await q(`select md5(string_agg(p.oid::regprocedure::text || coalesce(p.prosrc, '') || coalesce(array_to_string(p.proconfig, ','), '')
   || coalesce(p.proacl::text, '') || p.provolatile::text || p.prosecdef::text, '|' order by p.oid::regprocedure::text)) m
-  from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...T15BIS_NEU, GRUPPE, "tagesbericht_heute"]]))[0].m;   // tagesbericht_heute : réécrite par ce banc (jour fixé)
+  from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...T15BIS_NEU, GRUPPE, "tagesbericht_heute", ...ABH_NEU]]))[0].m;   // rot-c : hors les fonctions des migrations qui exigent le lot   // tagesbericht_heute : réécrite par ce banc (jour fixé)
 const stand = async () => J((await q(`select (select md5(string_agg(key || coalesce(value::text, ''), '|' order by key)) from public.app_state) s,
   (select md5(string_agg(key || value::text, '|' order by key)) from public.app_config) c,
   (select md5(string_agg(s.id::text || coalesce(s.roh::text, ''), '|' order by s.id)) from public.schichten s) p,
@@ -99,14 +100,14 @@ describe("T15-bis ⓪ rouge avant · AUS = hier à l'octet", () => {
     expect(da).toBe(true);
     const m = async (d, extra = []) => (await d.query(`select md5(string_agg(p.oid::regprocedure::text || coalesce(p.prosrc, '') || coalesce(array_to_string(p.proconfig, ','), '')
       || coalesce(p.proacl::text, '') || p.provolatile::text || p.prosecdef::text, '|' order by p.oid::regprocedure::text)) m
-      from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...T15BIS_NEU, GRUPPE, ...extra]])).rows[0].m;
+      from pg_proc p where p.pronamespace = 'public'::regnamespace and not (p.proname = any ($1))`, [[...T15BIS_NEU, GRUPPE, ...ABH_NEU, ...extra]])).rows[0].m;
     // state:eventlog_stand.stand = l'heure où le monde a été construit (seule valeur horodatée ; les deux mondes ne naissent pas à la même seconde)
     const s2 = async (d) => J((await d.query(`select (select md5(string_agg(key || coalesce(case when key = 'state:eventlog_stand' and jsonb_typeof(value::jsonb) = 'object'
       then (value::jsonb - 'stand')::text else value::text end, ''), '|' order by key)) from public.app_state) s,
       (select md5(string_agg(key || value::text, '|' order by key)) from public.app_config) c`)).rows[0]);
     const g = async (d) => (await d.query(`select p.prosrc s, coalesce(p.proacl::text, '') a, array_to_string(p.proconfig, ',') c, p.provolatile v, p.prosecdef d, pg_get_functiondef(p.oid) f
       from pg_proc p where p.oid = 'public.tagesbericht_netz_ereignisse_plan()'::regprocedure`)).rows[0];
-    const ohne = await basisAufbauen({ ohne: T15BIS_MIGRATIONEN });
+    const ohne = await basisAufbauen({ ohne: [...T15BIS_MIGRATIONEN, ...T15BIS_ABHAENGIG] });   // rot-c : sans le lot, ses dépendantes (garde P0001) ne se posent pas
     try {
       HIER = { m: await m(ohne), g: await g(ohne), mh: await m(ohne, ["tagesbericht_heute"]), s: await s2(ohne) };   // AVANT l'essai clé AN ci-dessous
       expect(await code(ohne.query("select public.netz_plan_schicht_problem('{}'::jsonb)"))).toBe("42883");

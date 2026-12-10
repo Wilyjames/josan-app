@@ -29,6 +29,15 @@ export const T15BIS_MIGRATIONEN = T15BIS_LOT.map((x) => x.migration);
 export const T15BIS_NEU = T15BIS_LOT.flatMap((x) => x.neu);
 export const T15BIS_STABIL = T15BIS_LOT.flatMap((x) => x.stabil);
 
+// rot-c (10.12) : les migrations POSTÉRIEURES, hors du lot, qui EXIGENT le lot et le refusent tout haut sans lui (garde P0001
+// « … posée(s) avant ») — elles n'auraient pas pu être posées dans le monde « SANS le lot » : ce monde les laisse dehors aussi,
+// et leurs fonctions (lues dans le fichier) ne comptent pas dans « le reste du monde = hier ».
+//   20261208003400 (LN Offenbach, filet ④) : netz_plan_js_wahr / netz_plan_js_clean de 20261204202100.
+export const T15BIS_ABHAENGIG = Object.freeze(["20261208003400_ln_offenbach_signal.sql"]);
+/** Les fonctions publiques posées par les migrations de T15BIS_ABHAENGIG ; `lesen(f)` lit un fichier du dépôt. */
+export const abhaengigNeu = (lesen) => [...new Set(T15BIS_ABHAENGIG.flatMap((f) =>
+  [...lesen(`supabase/migrations/${f}`).matchAll(/create or replace function public\.([a-z0-9_]+)\(/g)].map((m) => m[1])))];
+
 /** Le texte entre `as $$` et `$$;` de la PREMIÈRE définition de `public.<name>(` dans un fichier de migration (= prosrc). */
 export function koerperAus(sql, name) {
   const a = sql.indexOf(`create or replace function public.${name}(`);
