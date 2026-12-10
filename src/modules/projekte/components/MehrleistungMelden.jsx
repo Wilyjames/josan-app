@@ -23,6 +23,7 @@ import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx";
 const ML_STATUS_WORT = { gemeldet: "gemeldet — wartet auf den Projektmanager", uebernommen: "als Nachtrag erfasst" };
 const neueCrid = () => "ml-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);   // un geste = une Mehrleistung (double tap, rejeu)
 import { nachtragTerrainRepository } from "../nachtragTerrainRepository.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";   // 10.12 : la maison n affiche jamais « tt.mm.jjjj » (agenten-datumfeld)
 const repo = async () => nachtragTerrainRepository; // statique : un chunk lazy de plus dépasserait MAX_ASSETS 140
 const projekteRepo = async () => (await import("../repository.js")).projekteRepository;
 
@@ -89,7 +90,7 @@ function MehrleistungPanel({ block, d, drole, tt, toast, zu }) {
     <div className="kauf-b ml-panel" data-anker="kasten.mehrleistung-panel" role="group" aria-label={tt("Mehrleistung melden")}>
       <div className="kauf-lbl"><span>{tt("Mehrleistung melden")} · {einsatz.baustelle}{titelProjekt && titelProjekt !== clean(einsatz.baustelle) ? ` · ${titelProjekt}` : ""}</span></div>
       <div className="kauf-grid pj-abstand">
-        {feld(tt("Datum"), <input className="inp" type="date" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} />)}
+        {feld(tt("Datum"), <DatumFeld className="inp" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} />)}
         {feld(tt("Menge"), <input className="inp" inputMode="decimal" value={form.menge} data-anker="kasten.mehrleistung-menge"
           onChange={(e) => setForm({ ...form, menge: e.target.value })} />)}
         {feld(tt("Einheit"), <input className="inp" value={form.einheit} data-anker="kasten.mehrleistung-einheit"
