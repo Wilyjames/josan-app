@@ -163,6 +163,7 @@ const ETRANGERS = new Set([
   "features",       // GeoJSON du géocodeur photon
   "address",        // réponse Nominatim `addressdetails=1` (lib/geo.js#adresseAusNominatim, ced4a6a73)
   "user_metadata",  // session Supabase
+  "addedNodes",     // MutationRecord.addedNodes du DOM (NodeList) — lib/iphone17.js lit les mutations de son MutationObserver (10.12)
   "children",       // Element.children du DOM (HTMLCollection) — tutorial/hostGesten.js cherche le <summary> d'un <details>
   "andereFunktionen", // forme d'ENTRÉE de l'Excel Stundenzettel (kopf : funktionen, andereFunktionen…), contrat écrit à
                       // lohn/stundenzettelRegel.js#stundenzettelPruefen (en-tête) : l'objet vient de la feuille lue, pas de la maison

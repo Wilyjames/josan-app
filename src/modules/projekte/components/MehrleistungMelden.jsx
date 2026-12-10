@@ -23,6 +23,7 @@ import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx";
 const ML_STATUS_WORT = { gemeldet: "gemeldet — wartet auf den Projektmanager", uebernommen: "als Nachtrag erfasst" };
 const neueCrid = () => "ml-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);   // un geste = une Mehrleistung (double tap, rejeu)
 import { nachtragTerrainRepository } from "../nachtragTerrainRepository.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";   // 10.12 : la maison n affiche jamais « tt.mm.jjjj » (agenten-datumfeld)
 const repo = async () => nachtragTerrainRepository; // statique : un chunk lazy de plus dépasserait MAX_ASSETS 140
 const projekteRepo = async () => (await import("../repository.js")).projekteRepository;
 
@@ -35,7 +36,7 @@ export default function MehrleistungMelden({ block, d, drole, tt = (x) => x, toa
 function MehrleistungKnopf({ block, d, drole, tt, toast }) {
   const [offen, setOffen] = useState(false);
   return (
-    <span className="ml-tuer" data-anker="kasten.mehrleistung" style={offen ? { flex: "1 1 100%", minWidth: 0 } : undefined}>{/* ouvert : toute la rangée des numéros du Kasten (.k2-rech est une rangée flex), pas une colonne au milieu */}
+    <span data-anker="kasten.mehrleistung" style={offen ? { flex: "1 1 100%", minWidth: 0 } : undefined}>{/* ouvert : toute la rangée des numéros du Kasten (.k2-rech est une rangée flex), pas une colonne au milieu */}
       <button type="button" className="wchip" data-anker="kasten.mehrleistung-melden" aria-expanded={offen}
         title={tt("Mehrleistung melden (Menge, Fotos) — der Projektmanager macht daraus einen Nachtrag")}
         onClick={() => setOffen((o) => !o)}>＋ {tt("Mehrleistung")}</button>
@@ -89,7 +90,7 @@ function MehrleistungPanel({ block, d, drole, tt, toast, zu }) {
     <div className="kauf-b ml-panel" data-anker="kasten.mehrleistung-panel" role="group" aria-label={tt("Mehrleistung melden")}>
       <div className="kauf-lbl"><span>{tt("Mehrleistung melden")} · {einsatz.baustelle}{titelProjekt && titelProjekt !== clean(einsatz.baustelle) ? ` · ${titelProjekt}` : ""}</span></div>
       <div className="kauf-grid pj-abstand">
-        {feld(tt("Datum"), <input className="inp" type="date" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} />)}
+        {feld(tt("Datum"), <DatumFeld className="inp" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} />)}
         {feld(tt("Menge"), <input className="inp" inputMode="decimal" value={form.menge} data-anker="kasten.mehrleistung-menge"
           onChange={(e) => setForm({ ...form, menge: e.target.value })} />)}
         {feld(tt("Einheit"), <input className="inp" value={form.einheit} data-anker="kasten.mehrleistung-einheit"

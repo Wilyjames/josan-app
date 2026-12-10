@@ -29,6 +29,7 @@ import { sGetStand } from "../../../lib/storage.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10), comme ProjekteBereich
 import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, posNr, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (10.12)
 
 const OHNE = [];
 const zahlText = (n) => String(n).replace(".", ",");
@@ -138,11 +139,11 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, on
                         <span className="abv-menge">{tt(QUELLE_TEXT[z.quelle] || z.quelle)}: <b className="tnum">{zahlText(z.menge)}</b></span>
                         {!z.position && (
                           <div className="abv-wahl">
-                            <select className="inp" aria-label={`${tt("Position wählen")} ${v.ln}`} value={gewaehlt}
+                            <JosanWahl className="inp" aria-label={`${tt("Position wählen")} ${v.ln}`} value={gewaehlt}
                               onChange={(e) => setWahl((alt) => ({ ...alt, [v.ln]: { ...(alt[v.ln] || {}), [i]: e.target.value } }))}>
                               <option value="">{tt("zuzuordnen")}</option>
                               {pos.map((p) => <option key={p.nr} value={p.nr}>{kurz(p.nr)}</option>)}
-                            </select>
+                            </JosanWahl>
                             {gewaehlt && <span className="abv-gewaehlt" data-testid={`lv-abruf-gewaehlt-${v.ln}-${i}`}>→ {kurz(gewaehlt)}</span>}
                           </div>
                         )}

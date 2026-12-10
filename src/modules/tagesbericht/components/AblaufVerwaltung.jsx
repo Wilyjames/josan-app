@@ -31,6 +31,11 @@ import { netzCockpitAn, netzLeitungAn, netzSteuerungAn, netzEchtAnzeigeAn, netzE
 const STAND_TEXT = Object.freeze({
   erledigt: "Erledigt", offen: "Offen", wartet: "Wartet auf Weitergabe", spaeter: "Später", storniert: "Storniert",
 });
+// 10.12 (design.klassen-existieren) : .tb-ablauf-teile était posée sans règle — les parties parallèles collaient au formulaire de l'étape.
+// Feuille propre, rendue avec le bloc (clé netz:profil_teile_1206 AN seulement ; AUS : rien de rendu, la feuille du module intacte).
+// Jetons de la maison (--sp-*, --linie-stark, --tap), donc clair ET sombre.
+const TEILE_CSS = ".tb-ablauf-teile{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding-inline-start:var(--sp-3);border-inline-start:2px dashed var(--linie-stark)}"
+  + ".tb-ablauf-teile>.tb-knopf{align-self:flex-start;min-height:var(--tap);min-width:var(--tap)}";
 const leerSchritt = () => ({ funktion_id: "", titel: "", frist_werktage: 2 });
 const leerModell = () => ({ id: "", name: "", version: null, archiviert: false, schritte: [leerSchritt()], neu: true });
 
@@ -235,7 +240,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
                 <input className="tb-feld-text" type="number" min={0} max={FRIST_WERKTAGE_MAX} name={`frist-${i + 1}`} value={s.frist_werktage} onChange={(e) => setzeSchritt(i, "frist_werktage", e.target.value)} />
               </label>
               {teileAn ? (   // M3-P2 lot 2 : parties parallèles — chacune à un profil, l'étape suivante attend TOUTES les parties
-                <div className="tb-ablauf-teile" data-anker="tagesbericht.ablauf.teile">
+                <div className="tb-ablauf-teile" data-anker="tagesbericht.ablauf.teile"><style>{TEILE_CSS}</style>
                   {(Array.isArray(s.teile) ? s.teile : []).map((t, k) => (
                     <fieldset key={k} className="tb-ablauf-schritt" data-teil={k + 1}>
                       <legend className="tb-ablauf-name">{tt("Paralleler Teil")} {k + 1}</legend>

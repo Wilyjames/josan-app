@@ -109,6 +109,11 @@ describe("ZWILLING · Verteilung übernehmen — Chromium, 390/1280 × clair/som
         return m;
       };
       const zeit = async (klick, warten) => {
+        // 10.12 (rot-b) : le geste se mesure du clic à la réponse, pas le trajet du robot jusqu'au bouton. Sous html{scroll-behavior:smooth}
+        // (styles.js, 512abf73d8), page.click défilait en douceur jusqu'au bouton (≈ 940 px à 390 px de large) et le chronomètre comptait
+        // ≈ 900 ms de défilement avant le premier événement click (sonde : click DOM à 907 ms, « Zurücksetzen » à 964 ms, soit ~60 ms d'app).
+        // Le bouton est donc amené à l'écran AVANT le chrono, d'un coup, comme la personne le voit avant de toucher.
+        await page.$eval(klick, (e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
         const t = await page.evaluate(() => performance.now());
         await page.click(klick); await page.waitForSelector(warten);
         return Math.round((await page.evaluate(() => performance.now())) - t);

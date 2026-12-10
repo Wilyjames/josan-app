@@ -52,7 +52,18 @@ const VUES_DISPO = new Set([
   ...[...APP.matchAll(/\[\s*"([a-z0-9_]+)"\s*,\s*"[^"]+"\s*,\s*I\./g)].map((m) => m[1]),
 ]);
 
+// 10.12 : les onglets INTERNES d'une vue Disposition qu'une cible peut nommer (`ziel: { view, tab }`), lus dans le composant
+// qui les rend. lohnauto → LohnBereich (App.jsx : `tabZiel={tabFuer(tabZiel,"lohnauto")}`, LohnBereich : `setSeg(tabZiel.tab)`,
+// rendu `seg === "x"`). Une vue absente de cette table, ou un onglet que son composant ne rend pas, reste rouge.
+const LOHN = SOURCES.find((x) => x.chemin === "modules/lohn/components/LohnBereich.jsx").texte;
+const SOUS_ONGLETS = { lohnauto: new Set([...LOHN.matchAll(/\bseg\s*===\s*"([a-z0-9_]+)"/g)].map((m) => m[1])) };
+
 describe("le banc voit bien les deux mondes", () => {
+  it("10.12 · les onglets internes de lohnauto sont lus (sinon toute cible { view, tab } rougirait)", () => {
+    expect(SOUS_ONGLETS.lohnauto.has("monat")).toBe(true);
+    expect(SOUS_ONGLETS.lohnauto.has("konditionen")).toBe(true);
+    expect(SOUS_ONGLETS.lohnauto.has("unbest")).toBe(false);
+  });
   it("les onglets Mitarbeiter et les vues Disposition sont trouvés", () => {
     expect(ONGLETS_MA.size, "aucun onglet trouvé : le motif a changé").toBeGreaterThan(4);
     expect(VUES_DISPO.size, "aucune vue trouvée : le motif a changé").toBeGreaterThan(10);
@@ -65,6 +76,14 @@ describe("chaque cible de notification mène quelque part", () => {
     const fantomes = [];
     for (const { chemin, texte } of SOURCES) {
       for (const m of texte.matchAll(/ziel:\s*\{[^}]*\btab:\s*"([a-z0-9_]+)"/g)) {
+        // 10.12 : une cible qui nomme AUSSI une vue Disposition (`{ view: "lohnauto", tab: "monat" }`, App.jsx go() → tabZielFuer)
+        // ouvre l'onglet INTERNE de cette vue, pas un onglet Mitarbeiter : on la juge contre les onglets de CETTE vue.
+        const vue = (m[0].match(/\bview:\s*"([a-z0-9_]+)"/) || [])[1];
+        if (vue) {
+          if (!(SOUS_ONGLETS[vue] && SOUS_ONGLETS[vue].has(m[1])))
+            fantomes.push(`view "${vue}" tab "${m[1]}" — émis par ${chemin}`);
+          continue;
+        }
         if (!ONGLETS_MA.has(m[1]))
           fantomes.push(`tab "${m[1]}" — émis par ${chemin}`);
       }
