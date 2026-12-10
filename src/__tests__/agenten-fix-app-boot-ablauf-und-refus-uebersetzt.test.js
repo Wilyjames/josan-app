@@ -116,7 +116,7 @@ describe("K-1729 réparé (moitié App.jsx) — `rechteSetzen` traduit son motif
 
   
   it("le point unique porte le branchement dans le fichier livré", () => {
-    expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\)/);
+    expect(APP).toMatch(/setToasts\(t=>toastHinzu\(t,\{id,msg:toastText\(msg\),type\}\)\)/);   // M3 10.12 (ui:toast_ohne_doppel_1210) : toastHinzu = [...t, neu] sous AUS, même point unique
     expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
   });
 });

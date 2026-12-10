@@ -192,6 +192,8 @@ export function aufLeseFehler(f) { HOERER.add(f); return () => HOERER.delete(f);
  *  Zustand UND Abfragen). Ohne sie entscheidet `danach` allein. */
 let relesen = null;
 export function leseFehlerRelesenSetzen(fn) { relesen = typeof fn === "function" ? fn : null; }
+/** M3 10.12 (sync:server_gewonnen_neu_lesen_1210) : remet l'état de l'écran sur ces clés (la même relecture ciblée). */
+export function zustandNeuLesen(keys) { if (!relesen) return Promise.resolve(false); return Promise.resolve().then(() => relesen(keys)).then(() => true, () => false); }
 
 /** `storage.js` setzt hier `sGet` ein (kein Importkreis). */
 export function leseFehlerLeserSetzen(fn) { leser = typeof fn === "function" ? fn : null; }

@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon, tagNurMitPersonen, tagMitPersonenSichtbarAn } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
+import { toastHinzu } from "../lib/toastOhneDoppel.js"; import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS, uebPostenFuer } from "../lib/aenderungUebertragen.js"; import { planRtLesungAnwendbar } from "../lib/planRtLesung.js";   /* M10-P (06.12, mission 21 pts 1-2, oui de principe M3 06:00Z ; clés planung:rt_lesefehler_behalten_1206 et planung:uebertragen_material_index_1206, AUS = hier) */
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js"; import { abgelehntZeile, refusGlockeMsgsAn } from "../modules/ma/abgelehntZeile.js";   /* n°234 (M8 nuit 21.11) : ma:refus_glocke_msgs_1121 (AUS) — le refus par la cloche (MA › onEntscheidung) écrit au fil la même ligne que la carte (MaPlan) */
@@ -1195,7 +1195,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  Un `msg` qui ne serait pas une chaîne (un nœud React) passe tel quel.
   // ============================================================
   const toast=useCallback((msg,type="ok")=>{const id=uid();
-    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>[...t,{id,msg:toastText(msg),type}]);   // 04.11.2026 · AUD-D09-304 (lot perf-transverse) : un geste qui REPART (« ⏳ … wird gebucht ») retire d'abord les messages du geste d'avant — « ◐ 0 Ausgabe(n) gebucht · 1 abgelehnt » restait > 2 s au-dessus de la nouvelle Buchung, déjà en base
+    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>toastHinzu(t,{id,msg:toastText(msg),type}));   // 04.11.2026 · AUD-D09-304 (lot perf-transverse) : un geste qui REPART (« ⏳ … wird gebucht ») retire d'abord les messages du geste d'avant — « ◐ 0 Ausgabe(n) gebucht · 1 abgelehnt » restait > 2 s au-dessus de la nouvelle Buchung, déjà en base
     setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),TOAST_MS[type]||TOAST_MS.ok);},[]);
 
   // Auto-connexion via le compte Supabase (login email/mot de passe).

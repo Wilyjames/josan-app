@@ -82,7 +82,7 @@ describe("G7 ④ die zentrale Stelle : toastText", () => {
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
     expect(app).toMatch(/import \{ fehlerKlartext \} from "\.\.\/lib\/fehlerKlartext\.js";/);
-    expect(app).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\)/);
-    expect((app.match(/setToasts\(t=>\[\.\.\.t,/g) || []).length).toBe(1);
+    expect(app).toMatch(/setToasts\(t=>toastHinzu\(t,\{id,msg:toastText\(msg\),type\}\)\)/);   // M3 10.12 : toastHinzu (AUS = [...t, neu])
+    expect((app.match(/setToasts\(t=>(?:\[\.\.\.t,|toastHinzu\(t,)/g) || []).length).toBe(1);
   });
 });

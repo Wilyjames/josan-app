@@ -2475,7 +2475,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   nachKollision.delete(key);MEM[key]=wert;memVersion.set(key,versionen.get(key).v);spiegel(key,json);
   sitzungWiederDa();
   ausstandErledigt(key,eintrag.json);basisVergessen(key);rejeuMelden(key,json);   // K1-OFFLINE G36 (Befund 4) : passée par l'envoi conditionnel (`h.durch`), la semaine rejoint AUSSI les tables
-  meldeSchreiben(key);
+  meldeSchreiben(key);if(konflikte.length&&!meinsGewinnt)serverGewonnenNeuLesen(key);   // M3 10.12 : clé sync:server_gewonnen_neu_lesen_1210 (AUS : rien)
   if(!imVerlauf&&!schonDa)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
 }
@@ -2706,7 +2706,7 @@ let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schrei
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { mitKvSperre } from "./kvSperre.js"; import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen, zustandNeuLesen } from "./leseFehler.js"; import { schalterAn as gewonnenSchalterAn } from "./schalterKarte.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // I3 : « Erneut laden » d'une FAMILLE relit par prefixe (clef « plan:week:* »), pas par clef unique   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 // PR-off-l-01 (complément, 11.11.2026, M2.p-off-l : « rejeu séquentiel, 2 requêtes par entrée », 500 entrées ≈ 100 s
 // à 100 ms d'aller-retour) — la quittance (« cette saisie est-elle déjà arrivée ? ») ne change pas : c'est la garantie
 // qu'une saisie arrivée ne repart pas. Elle est seulement DEMANDÉE D'AVANCE, QUITTUNG_PARALLEL à la fois, pendant que
@@ -3577,4 +3577,23 @@ export function ausstandSaisieFuerTor(rohKey){
   const key=echteKey(rohKey);const id=kontoAngleichen();const e=ausstandLesen()[key];
   if(!e||(e.konto&&id&&e.konto!==id)||typeof e.json!=="string")return null;
   return e.json;
+}
+
+// ============================================================
+//  M3 · 10.12.2026 — LE SERVEUR A GAGNÉ : L'ÉCRAN REPREND LE STAND ENREGISTRÉ (clé sync:server_gewonnen_neu_lesen_1210).
+//  Prod, 10.12 12:25Z : une saisie en file de « plan:week:07.12-13.12.26 », sans état de départ, a été fusionnée et le
+//  SERVEUR a gagné (« (ganz, ohne Ausgangsstand) »). Le magasin portait alors la version du serveur (MEM), mais l'écran
+//  gardait la sienne : la relecture saute une clé que la page vient elle-même d'écrire. « Plan senden » comparait l'écran
+//  au serveur et refusait — « 3 Schichten sind auf dem Server noch nicht gespeichert », à chaque clic.
+//  Sous la clé : la marque d'écriture de la page est oubliée et la clé est relue (la même relecture ciblée que n°460 ③ :
+//  état React ET requêtes). La version perdue reste sur l'appareil (ausstand:ueberschrieben), comme avant. AUS : rien.
+// ============================================================
+export const SERVER_GEWONNEN_SCHALTER="sync:server_gewonnen_neu_lesen_1210";
+export function serverGewonnenNeuLesenAn(){try{return gewonnenSchalterAn(SERVER_GEWONNEN_SCHALTER)===true;}catch{return false;}}
+function serverGewonnenNeuLesen(key){
+  if(!serverGewonnenNeuLesenAn())return false;
+  try{schreibMarkeVergessen(key);}catch{/* la relecture décide */}
+  setTimeout(()=>{zustandNeuLesen([key]).catch(()=>{});},0);
+  console.info("[storage]",key,"— Server hat gewonnen: das Schirm liest den gespeicherten Stand neu");
+  return true;
 }

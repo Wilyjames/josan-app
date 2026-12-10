@@ -75,7 +75,7 @@ describe("restes du lot g3 (Kraftstoff-Liste)", () => {
 
 describe("AUD-D09-304 · le « ⏳ » d'un nouveau geste retire le message du geste d'avant", () => {
   it("toast : un message « ⏳ » remplace la pile", () => {
-    expect(APP).toContain('    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>[...t,{id,msg:toastText(msg),type}]);');
+    expect(APP).toContain('    if(typeof msg==="string"&&msg.startsWith("⏳"))setToasts([]);setToasts(t=>toastHinzu(t,{id,msg:toastText(msg),type}));');   // M3 10.12 : toastHinzu (ui:toast_ohne_doppel_1210 ; AUS = [...t, neu])
   });
 });
 
