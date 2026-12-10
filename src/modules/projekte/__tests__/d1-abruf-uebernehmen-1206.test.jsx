@@ -10,6 +10,10 @@ import { miniReact, rendern, finden, text, zuruecksetzen } from "../../anforderu
 let DOKS = [];
 vi.mock("react", async (orig) => miniReact(await orig()));
 vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()), useQuery: () => ({ data: DOKS }) }));
+vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {   // 10.12 (Wortlaut 459) : le <select> natif est devenu JosanWahl — réduite à son contrat (value, onChange, aria-label), comme le banc du lot S
+  const { createElement } = await import("react");
+  return { default: (p) => createElement("josan-wahl", p, p.children) };
+});
 vi.mock("../../gemeinsam/LinienIcon.jsx", () => ({ default: (p) => ({ type: "icon-temoin", props: p }) }));
 const R = await import("react");
 const { default: AbrufVorschlaege } = await import("../components/AbrufVorschlaege.jsx");

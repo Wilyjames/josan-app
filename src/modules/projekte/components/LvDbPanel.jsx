@@ -17,6 +17,7 @@ import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragMindestMenge } from "../lvLose.js";
 import { schreibGeste } from "../eingabe.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (10.12)
 import { premiumAn, mengeDe } from "../projektPremium.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   /* M3 HOTFIX 08.12 premium : la tuile d'icône du titre et « 30.000 », AN seulement */ import { lvDbAn, lvJsonLesen, lvDbVorschau, lvDbAnwenden, gNummerFehler, losGNummer, lvSuche, mitLvText, aufmassUeberSoll, ntBerechnen, ntAusLv, ntFreigabeOffen, VERTRAG_FELDER } from "../lvDb.js";
 
 const LV_QK = ["projekte", "lv-rechnungen"];   // la même requête que LvLosePanel (même clé, même forme) : un seul chargement
@@ -129,7 +130,7 @@ function Import({ projekt, speichern, melde }) {
             onChange={(e) => { dateien(e.target.files); e.target.value = ""; }} />
         </label>
         <label><span className="lbl">{tt("… oder JSON einfügen (ein LV oder eine Liste)")}</span>
-          <textarea className="inp" rows={4} value={text} data-testid="lvdb-text" style={{ width: "100%", fontFamily: "monospace", fontSize: 12 }}
+          <textarea className="inp" rows={4} value={text} data-testid="lvdb-text" style={{ width: "100%", fontFamily: "var(--jf-mono)", fontSize: "var(--fs-xs)" }}
             onChange={(e) => { setText(e.target.value); setGelesen(null); }} /></label>
         <div style={ZEILE}><button type="button" className="btn-ghost sm" style={{ minHeight: 44 }} disabled={!clean(text)} data-testid="lvdb-pruefen" onClick={() => pruefen(text)}>{tt("Prüfen")}</button></div>
         {gelesen && gelesen.fehler.length > 0 && (
@@ -147,11 +148,11 @@ function Import({ projekt, speichern, melde }) {
                 </div>
                 {ohneG.length > 0 && (l.art === "neu" || zuordnung[l.gNummer]) && (
                   <label className="fns" style={{ ...ZEILE, marginTop: 4 }}>{tt("Los zuordnen")}
-                    <select className="inp" value={zuordnung[l.gNummer] || "neu"} data-testid={`lvdb-zuordnung-${l.gNummer}`}
+                    <JosanWahl className="inp" value={zuordnung[l.gNummer] || "neu"} data-testid={`lvdb-zuordnung-${l.gNummer}`}
                       onChange={(e) => setZuordnung({ ...zuordnung, [l.gNummer]: e.target.value })}>
                       <option value="neu">{tt("neuen Los anlegen")}</option>
                       {ohneG.map((x) => <option key={x.id} value={x.id}>{x.kurz || x.projektNr} {x.titel || ""}</option>)}
-                    </select>
+                    </JosanWahl>
                   </label>
                 )}
                 {l.art !== "neu" && <div className="fns">{l.neuePositionen} {tt("neu")} · {l.geaendert.length} {tt("Änderungen")}{l.ohneLv.length ? ` · ${tt("bleiben (nicht im LV)")}: ${l.ohneLv.join(", ")}` : ""}</div>}
