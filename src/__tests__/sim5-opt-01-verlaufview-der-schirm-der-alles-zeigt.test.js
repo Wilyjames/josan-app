@@ -120,7 +120,8 @@ describe("② à l'ouverture, aucune période n'est posée — la borne serait I
     }
     // Les champs ne sont semés qu'À L'INTÉRIEUR de l'effet, donc après la lecture.
     expect(EFFET, "le semis des champs vit dans l'effet, APRÈS la lecture")
-      .toContain("setFTag((v) => v || isoDay(d))");
+      .toContain("setFTag((v) => v || hf.tag)");   // rot-g 10.12 (PIN) : audit-fix modB B13 (ca7f274b13) sème le jour de BERLIN (verlaufHeuteFelder), plus isoDay(d) de l'appareil — même semis, même place, sans écraser un choix
+    expect(EFFET, "le jour semé est calculé dans l'effet, après la lecture").toContain("const hf = verlaufHeuteFelder(nun)");
     const iLecture = EFFET.indexOf("await Promise.all(");
     expect(EFFET.indexOf("setFTag("), "et il vient bien après").toBeGreaterThan(iLecture);
   });
