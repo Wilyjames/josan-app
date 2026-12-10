@@ -18,6 +18,7 @@ import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragMindestMenge } from "../lvLose.js";
 import { schreibGeste } from "../eingabe.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (10.12)
+import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
 import { premiumAn, mengeDe } from "../projektPremium.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   /* M3 HOTFIX 08.12 premium : la tuile d'icône du titre et « 30.000 », AN seulement */ import { lvDbAn, lvJsonLesen, lvDbVorschau, lvDbAnwenden, gNummerFehler, losGNummer, lvSuche, mitLvText, aufmassUeberSoll, ntBerechnen, ntAusLv, ntFreigabeOffen, VERTRAG_FELDER } from "../lvDb.js";
 
 const LV_QK = ["projekte", "lv-rechnungen"];   // la même requête que LvLosePanel (même clé, même forme) : un seul chargement
@@ -108,7 +109,7 @@ function Import({ projekt, speichern, melde }) {
       for (const f of fs) { const roh = JSON.parse(await f.text()); (Array.isArray(roh) ? roh : [roh]).forEach((d) => docs.push(d)); }
       const t = JSON.stringify(docs.length === 1 ? docs[0] : docs, null, 1);
       setText(t); pruefen(t);
-    } catch (e) { setGelesen({ docs: [], fehler: [`${tt("Kein gültiges JSON")}: ${String((e && e.message) || e)}`] }); }
+    } catch (e) { setGelesen({ docs: [], fehler: [`${tt("Kein gültiges JSON")}: ${klartextBreit(String((e && e.message) || e))}`] }); }
   };
   const vorschau = gelesen && !gelesen.fehler.length ? lvDbVorschau(projekt, gelesen.docs, { zuordnung }) : null;
   const ohneG = (projekt.lose || []).filter((l) => l && !losGNummer(l));

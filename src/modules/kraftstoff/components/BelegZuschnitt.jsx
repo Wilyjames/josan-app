@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
+import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
 import { getFileStand } from "../../../lib/files.js";
 import DateiLink from "./DateiLink.jsx";
 import { quelleSeiten, seiteDrehen, seiteAutoRahmen, seiteSchneiden, pdfAusSeiten, zuschnittSpeichern, rahmenZiehen,
@@ -132,7 +133,7 @@ export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = n
         for (const q of roh) fertig.push({ quelle: q, drehung: 0, ansicht: q, rahmen: await seiteAutoRahmen(q) });
         if (lebt) { setDatei(f); setSeiten(fertig); if (gesehenRuf.current) gesehenRuf.current(dateiId); }
       } catch (e) {
-        if (lebt) setFehler(String((e && e.message) || tt(ZUSCHNITT_UNLESBAR)));
+        if (lebt) setFehler(klartextBreit(String((e && e.message) || tt(ZUSCHNITT_UNLESBAR))));
       } finally { if (lebt) setBusy(false); }
     })();
     return () => { lebt = false; };
@@ -146,7 +147,7 @@ export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = n
     try {
       const g = drehungWeiter(s.drehung);
       setze({ drehung: g, ansicht: await seiteDrehen(s.quelle, g), rahmen: rahmenDrehen(s.rahmen), ecken: s.ecken ? eckenDrehen(s.ecken) : null });
-    } catch (e) { setFehler(String((e && e.message) || "")); } finally { setBusy(false); }
+    } catch (e) { setFehler(klartextBreit(String((e && e.message) || ""))); } finally { setBusy(false); }
   };
   // « Automatisch » / « Ganze Seite » : un point de départ, tout reste réglable ; en mode « 4 Ecken », les coins du cadre trouvé
   const rahmenSetzen = (r) => setze({ rahmen: r, ecken: s && s.ecken ? eckenAusRahmen(r) : null });
@@ -163,7 +164,7 @@ export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = n
       if (toast) toast("✓ " + tt("Beleg zugeschnitten und als PDF gespeichert"));
       if (onFertig) onFertig(zid);
     } catch (e) {
-      setFehler(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
+      setFehler(tt("Nicht möglich") + " — " + klartextBreit(String((e && e.message) || "")));
     } finally { setBusy(false); }
   };
 

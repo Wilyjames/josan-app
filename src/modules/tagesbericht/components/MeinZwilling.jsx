@@ -24,6 +24,7 @@ import { meinZwillingPremiumAn, meinProfilSchritteAn, meinFokusAn } from "../sch
 import MeinZwillingPremium, { MeinZwillingPremiumHinweis } from "./MeinZwillingPremium.jsx";
 import { viaText } from "../meinZwillingTag.js";   // M3-DF (08.12)   // hotfix 05.12 : rendu sous ui:mein_zwilling_premium_1205 (AUS : jamais rendu)
 import NetzSchrittErledigt from "./NetzSchrittErledigt.jsx"; import { zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";   // M3-DF (08.12) : sous zwilling:mein_profil_schritte_1208 (AUS : jamais monté) — import statique, déjà dans le même paquet (MeineAblaufSchritte)
+import { klartextBreit } from "../../../lib/klartextBreit.js";   // I1 (10.12) : AUS = le texte d'hier
 
 export const MZ_TITEL = "Mein digitaler Zwilling";
 export const MZ_SATZ = "Was heute über deine Funktionen bei dir liegt.";
@@ -72,7 +73,7 @@ export default function MeinZwilling({ lesen = null, gesten = ablaufGesten, uebe
     if (start) return undefined;
     let lebt = true;
     Promise.resolve().then(holen).then((r) => { if (lebt) setDaten(r || { fehler: MZ_NICHT_GELESEN }); },
-      (e) => { if (lebt) setDaten({ fehler: String((e && e.message) || e) }); });
+      (e) => { if (lebt) setDaten({ fehler: klartextBreit(String((e && e.message) || e)) }); });
     return () => { lebt = false; };
   }, [holen, start]);
 
