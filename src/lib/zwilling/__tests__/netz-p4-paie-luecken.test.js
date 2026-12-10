@@ -106,7 +106,7 @@ const ohneRefusMotiv = (code) => code.replace(/!?~\*?\s*'(?:[^']|'')*'/g, "~ ''"
 // rot-e (10.12) : le libellé d'une étape (`"titel": "…"`, texte d'écran du modèle d'Ablauf, ex. « Kfz-Kosten des Fahrzeugs
 // erfassen », « Tankbeleg prüfen (Betrag, OCR, …) » dans 20261207120700_netz_profil_verteilung.sql) n'est pas une lecture de
 // montant : c'est une phrase posée telle quelle, aucune colonne ni clé n'est lue. Seule la VALEUR d'une clé JSON « titel » est
-// vidée ; une clé `"betrag": …`, un `->> 'kosten'`, un `.kosten` restent attrapés (témoins plus bas).
+// vidée ; une clé `"betrag": …` ou un `->> 'kosten'` restent attrapés (témoins plus bas).
 const ohneTitel = (code) => code.replace(/"titel":\s*"(?:[^"\\]|\\.)*"/g, '"titel": ""');
 
 describe("④ aucun champ montant n'est lu", () => {
