@@ -94,11 +94,14 @@ describe("AUS — rien, à l'octet", () => {
   });
 });
 
-describe("LohnBereich : le signal posé dans le Lohn-Monat (ligne remplacée, 2807 lignes)", () => {
+//  rot-g 10.12 (PIN) : 2807 → 2840. Les 33 lignes de plus viennent de gros-1 (1304bed6b9, 08.12, constats de l'audit
+//  gros-1 sous read_from["stamm:fix_gros1_1208"]), ajout délibéré qui ne touche ni la ligne du signal ni son import.
+//  Le signal, lui, reste posé à la place d'une ligne (aucun commit depuis 3efcec9684 n'insère de ligne pour lui).
+describe("LohnBereich : le signal posé dans le Lohn-Monat (ligne remplacée, 2807 lignes ; 2840 depuis gros-1 1304bed6b9)", () => {
   const src = readFileSync(new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
   it("monté avec les données du mois, sans ligne insérée", () => {
     expect(src).toContain("<LohnUngeklaertSignal sd={sd} monat={mk} antraege={antraegeQ.data} einsaetze={einsaetze} res={resA} konfig={konfig} statusMap={statusMap} />");
     expect(src).toContain('import LohnUngeklaertSignal from "./LohnUngeklaertSignal.jsx";');
-    expect(src.split("\n").length - 1).toBe(2807);
+    expect(src.split("\n").length - 1).toBe(2840);
   });
 });
