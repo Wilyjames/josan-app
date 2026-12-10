@@ -26,13 +26,21 @@ import process from "node:process";
 import { leereZelle, leereZeile } from "../modules/einsatzsteuerung/logic.js";
 
 const APP = readFileSync(join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
-const addP = APP.slice(APP.indexOf("const addP="), APP.indexOf("const addP=") + 200);
+// 08.12 (AUDIT PLANUNG #30) : addP a gagné en tête une garde auditFix1208An
+// (mois clos, Zwilling) qui ne fait que RETOURNER tôt ; la ligne posée reste la
+// même sur les deux chemins. La tranche va donc jusqu'à la fin de la fonction
+// (« \n  };») au lieu de 200 caractères fixes.
+const ADDP_DEBUT = APP.indexOf("const addP=");
+const addP = APP.slice(ADDP_DEBUT, APP.indexOf("\n  };", ADDP_DEBUT) + 5);
 
 describe("Q25 — le poste ouvert n'hérite plus d'une fonction", () => {
   it("① « + Mitarbeiter » pose une cellule VIDE, sans fonction pré-choisie", () => {
     expect(addP).toMatch(/row\.perDay\[d\]\s*=\s*leereZelle\(\)/);
     expect(addP).not.toMatch(/funktion\s*:/);
     expect(addP).not.toMatch(/FUNKTIONEN\[0\]/);
+    // La garde AN ne pose rien : une seule écriture de cellule, après elle.
+    expect(addP.match(/row\.perDay\[d\]\s*=/g)).toHaveLength(1);
+    expect(addP.length).toBeLessThan(1200);
   });
 
   it("② nulle part ailleurs le CODE ne rattrape le pré-choix par la bande", () => {
