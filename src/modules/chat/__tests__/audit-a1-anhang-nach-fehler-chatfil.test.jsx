@@ -35,7 +35,7 @@ vi.mock("../components/ChatUmfrage.jsx", () => ({ UmfrageKarte: () => null, Umfr
 vi.mock("../maKanaele/MaTodoKarten.jsx", () => ({ default: () => null }));
 vi.mock("../../../components/DateiVorschau.jsx", () => ({ default: () => null }));
 const hochgeladen = [];
-vi.mock("../../../lib/files.js", () => ({ prepFile: async (f) => ({ name: f.name }), saveFile: async (id, pf) => { hochgeladen.push(pf.name); } }));
+vi.mock("../../../lib/files.js", async (orig) => ({ ...(await orig()), prepFile: async (f) => ({ name: f.name }), saveFile: async (id, pf) => { hochgeladen.push(pf.name); } }));
 
 const { ChatFil } = await import("../components/MaChatSchichten.jsx");
 const AKTIV = { art: "abteilung", konvId: "a_lohn_ma-27", abteilung: { id: "lohn", label: "Lohn" }, schicht: null, archiviert: false };
