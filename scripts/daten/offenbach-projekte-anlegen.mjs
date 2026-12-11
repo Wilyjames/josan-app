@@ -42,6 +42,8 @@
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --soll --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --baustellen [--akteur=<uuid> --anwenden]
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --baustellen --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
+//    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --ln-setup [--akteur=<uuid> --anwenden]
+//    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --ln-setup --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
 //
 //  --soll (04.12.2026) : REMPLIT LE BLOC SOLL des 4 projets EXISTANTS depuis le
 //  LV ci-dessous, sous la forme exacte qu'écrit l'écran (ProjekteBereich.jsx :
@@ -59,6 +61,9 @@
 //  --baustellen (11.12.2026) : rattache les noms de Baustelle (projekt.baustellen,
 //  lu par gehoertZuProjekt) aux 4 projets ; même patron (photo
 //  `backup:offenbach-projekte-baustellen:<ts>`, CAS, trace, retour). Voir plus bas.
+//  --ln-setup (11.12.2026) : la lettre de LN (ln_buchstabe F/K/L/M, unique parmi
+//  les projets Büro) et nachtragModell: true ; même patron (photo
+//  `backup:offenbach-projekte-ln-setup:<ts>`, CAS, trace, retour). Voir plus bas.
 //  Codes : 0 plan imprimé / écrit / rien à faire ; 1 le monde a bougé ou une
 //  écriture a échoué ; 2 arguments, accès ou données en cause, rien n'est touché.
 // ============================================================
@@ -459,6 +464,170 @@ async function baustellenSetzen(p, e, { jetzt }) {
   if (plan.stop.length) refus(`ATTENTION : ${plan.stop.length} projet(s) arrêté(s) (ambiguïté), voir plus haut.`, 0);
 }
 
+// ============================================================
+//  --ln-setup (11.12.2026) : LA LETTRE DE LN ET LE NACHTRAG-MODELL DES 4 PROJETS.
+//  Ordre de la propriétaire : 010 Mühlberg → « F », 011 Kaiserlei → « K »,
+//  012 Ledermuseum → « L », 013 Marktplatz → « M » (champ `ln_buchstabe`,
+//  LN_BUCHSTABE_FELD de src/modules/ln/lnNummerKern.js, lu par
+//  lnNummerBruecke / ProjektLnModus), et `nachtragModell: true` (lu par
+//  modellProjekt, src/modules/projekte/nachtragModell.js:83).
+//  RÈGLE DU NUMÉRO (20261203004300) : la lettre est UNIQUE parmi les projets
+//  Büro (ln_modus « infrago_buero »), ARCHIVÉS COMPRIS (garde trg_18e,
+//  23505 ; buchstabeGueltig côté écran) : sinon deux LN porteraient le même
+//  « F-2026-0001 ». Une lettre déjà portée par un AUTRE projet Büro ARRÊTE ce
+//  projet ; une lettre DIFFÉRENTE déjà posée sur le projet l'ARRÊTE aussi (des
+//  numéros ont pu partir avec elle : on n'écrase jamais). Le projet doit être
+//  Büro (ln_nummer_ziehen exige ln_modus = infrago_buero, sinon P0002).
+//  LE COMPTEUR : ln_nummer_zaehler (projekt_key = id du projet, jahr) naît au
+//  premier tirage (insert … on conflict do update) : AUCUNE ligne
+//  d'initialisation n'est nécessaire, ni par lettre ni par projet ; l'outil
+//  ne l'écrit pas et se contente de lire ce qui y est (information).
+//  Seuls `ln_buchstabe` et `nachtragModell` changent. Même patron que
+//  --baustellen (photo `backup:offenbach-projekte-ln-setup:<ts>`, CAS, trace,
+//  retour --ln-setup --wiederherstellen=<ts>).
+// ============================================================
+export const WERKZEUG_LN_SETUP = "offenbach-projekte-ln-setup";
+export const PHOTO_PREFIX_LN_SETUP = `backup:${WERKZEUG_LN_SETUP}:`;
+export const LN_BUCHSTABEN = Object.freeze({ G011513010: "F", G011513011: "K", G011513012: "L", G011513013: "M" });
+const LN_FELD = "ln_buchstabe";
+const NT_FELD = "nachtragModell";
+const BUERO = "infrago_buero";
+
+/** PUR : le plan --ln-setup contre la liste du monde.
+ *  { aendern: [{pnr, id, alt, neu, buchstabe, felder}], schon: [{pnr, id, buchstabe}], stop: [text], info: [text] } */
+export function lnSetupPlan(liste, ziel = LN_BUCHSTABEN) {
+  const alle = (Array.isArray(liste) ? liste : []).filter((x) => x && typeof x === "object");
+  const aendern = [], schon = [], stop = [], info = [];
+  const gewollt = new Map();   // lettre → pnr (deux projets de l'ordre avec la même lettre : refus)
+  for (const [pnr, b] of Object.entries(ziel)) {
+    if (!/^[A-Z]$/.test(String(b))) { stop.push(`${pnr} : lettre « ${b} » hors forme (une majuscule A–Z) — non touché`); continue; }
+    if (gewollt.has(b)) stop.push(`${pnr} : la lettre « ${b} » est aussi voulue pour ${gewollt.get(b)} — non touché`);
+    else gewollt.set(b, pnr);
+  }
+  for (const p of PROJEKTE) {
+    const b = ziel[p.pnr];
+    if (stop.some((s) => s.startsWith(`${p.pnr} :`))) continue;
+    const treffer = alle.filter((x) => x.id === projektId(p.pnr) || norm(x.pnr) === norm(p.pnr));
+    if (treffer.length !== 1) { stop.push(`${p.pnr} : ${treffer.length ? `${treffer.length} projets répondent à cet id / numéro (${treffer.map((x) => x.id).join(", ")})` : "projet absent"} — non touché`); continue; }
+    const ist = treffer[0];
+    if (ist.ln_modus !== BUERO) { stop.push(`${p.pnr} (${ist.id}) : ln_modus ${JSON.stringify(ist.ln_modus ?? null)} et non « ${BUERO} » — ln_nummer_ziehen refuserait (P0002) ; projet NON touché`); continue; }
+    const da = ist[LN_FELD];
+    if (da != null && da !== "" && da !== b) { stop.push(`${p.pnr} (${ist.id}) : porte déjà la lettre ${JSON.stringify(da)} (≠ « ${b} ») — des numéros ont pu partir avec elle ; projet NON touché`); continue; }
+    const andere = alle.filter((x) => x !== ist && x.ln_modus === BUERO && x[LN_FELD] === b);
+    if (andere.length) { stop.push(`${p.pnr} (${ist.id}) : la lettre « ${b} » est déjà celle de ${andere.map((x) => `${x.id}${x.titel ? ` « ${x.titel} »` : ""}${x.archiviert ? " (archivé)" : ""}`).join(", ")} (projet Büro : doublon refusé par trg_18e, 23505) — projet NON touché`); continue; }
+    const nichtBuero = alle.filter((x) => x !== ist && x.ln_modus !== BUERO && x[LN_FELD] === b);
+    if (nichtBuero.length) info.push(`${p.pnr} : « ${b} » est aussi sur ${nichtBuero.map((x) => x.id).join(", ")} (pas Büro : ni numéro ni conflit pour ln_nummer_ziehen / trg_18e)`);
+    const felder = [];
+    if (da !== b) felder.push(LN_FELD);
+    if (ist[NT_FELD] !== true) felder.push(NT_FELD);
+    if (!felder.length) { schon.push({ pnr: p.pnr, id: ist.id, buchstabe: b }); continue; }
+    const neu = { ...ist, [LN_FELD]: b, [NT_FELD]: true };
+    aendern.push({ pnr: p.pnr, id: ist.id, alt: ist, neu, buchstabe: b, felder });
+  }
+  return { aendern, schon, stop, info };
+}
+
+const lnText = (x) => `${LN_FELD} ${JSON.stringify((x && x[LN_FELD]) ?? null)}, ${NT_FELD} ${JSON.stringify((x && x[NT_FELD]) ?? null)}`;
+
+/** Le compteur des 4 projets (lecture seule, information : aucune ligne n'est à créer). */
+async function zaehlerLesen(p, ids) {
+  if (!ids.length) return [];
+  const da = await p.lesen("select to_regclass('public.ln_nummer_zaehler') is not null as da");
+  if (!da[0] || da[0].da !== true) { console.log("  i ln_nummer_zaehler absent de ce monde (migration 20261203004300 non posée) : aucun tirage possible ici"); return []; }
+  return p.lesen(`select projekt_key, jahr, n from public.ln_nummer_zaehler where projekt_key in (${ids.map((i) => lit(i)).join(", ")}) order by projekt_key, jahr`);
+}
+
+async function lnSetupWiederherstellen(p, e) {
+  const photoKey = `${PHOTO_PREFIX_LN_SETUP}${e.zurueck}`;
+  const photo = await photoLesen(p, photoKey);
+  if (photo.werkzeug !== WERKZEUG_LN_SETUP || !Array.isArray(photo.vorher) || !Array.isArray(photo.nachher)) refus(`REFUS : ${photoKey} n'est pas une photo de ${WERKZEUG_LN_SETUP}.`);
+  const kv = await kvLesen(p, KEY);
+  const liste = (kv && Array.isArray(kv.value)) ? kv.value : [];
+  const zurueck = [], geaendert = [];
+  for (const v of photo.vorher) {
+    const n = photo.nachher.find((x) => x.id === v.id);
+    const ist = liste.find((x) => x && x.id === v.id);
+    if (!ist || !n) { geaendert.push(`${v.id} (absent)`); continue; }
+    if (JSON.stringify(ist) === JSON.stringify(v)) continue;
+    if (JSON.stringify(ist) !== JSON.stringify(n)) { geaendert.push(v.id); continue; }
+    zurueck.push({ ist, vorher: v });
+  }
+  console.log(`\nRETOUR LN-SETUP depuis ${photoKey} (monde « ${e.weltKurz} ») :`);
+  for (const z of zurueck) console.log(`  ↶ ${z.ist.pnr} : ${lnText(z.ist)}  →  ${lnText(z.vorher)}`);
+  for (const id of geaendert) console.log(`  ! ${id} a changé depuis l'écriture : l'outil ne le remet pas`);
+  if (geaendert.length) refus("REFUS : un projet a été modifié depuis (Leitung ?) ; le retour écraserait ce travail. Rien n'est écrit.");
+  if (!zurueck.length) refus("Rien à remettre : le monde est déjà à la photo.", 0);
+  const z = await zaehlerLesen(p, zurueck.map((x) => x.ist.id));
+  if (z.length) console.log(`  ATTENTION : des numéros ont déjà été tirés (${z.map((r) => `${r.projekt_key} ${r.jahr} → ${r.n}`).join(" ; ")}) ; retirer la lettre ne les efface pas (le compteur ne descend jamais).`);
+  if (!e.anwenden) refus("\nRien n'a été écrit. Ajouter --akteur=<uuid> --anwenden pour appliquer le retour.", 0);
+  const akteur = await akteurPruefen(p, e.akteur);
+  const spur = spurBauen({ werkzeug: WERKZEUG_LN_SETUP, domaene: "projekte", aktion: "projekt_geaendert",
+    ref: { photo: photoKey, ids: zurueck.map((x) => x.ist.id), felder: [LN_FELD, NT_FELD] },
+    details: `Retour de ${WERKZEUG_LN_SETUP} : LN-Buchstabe et Nachtrag-Modell de ${zurueck.length} projet(s) Offenbach remis à la photo`, grund: "Retour à la photo (--ln-setup --wiederherstellen)" });
+  await spurProbe(p, akteur, spur);
+  const aend = [...zurueck.map((x) => ({ teil: "", id: x.ist.id, alt: x.ist, neu: JSON.stringify(x.vorher) })), ...waechterVon(zurueck.map((x) => x.ist))];
+  for (const a of aend) a.basis_v = kv.version;
+  await doAusfuehren(p, doBlock(akteur, [kvCas(kv.version), tuerAufruf("kv_zeilen_setzen", KEY, aend, null, KEY)]));
+  const nach = await kvLesen(p, KEY);
+  const falsch = zurueck.filter((x) => JSON.stringify(((nach && nach.value) || []).find((y) => y && y.id === x.ist.id)) !== JSON.stringify(x.vorher));
+  if (falsch.length) refus(`ÉCHEC : ${falsch.length} projet(s) pas à la photo après le retour.`, 1);
+  console.log(`  · LN-Buchstabe / Nachtrag-Modell de ${zurueck.length} projet(s) remis par kv_zeilen_setzen (relu)`);
+  const f = await spurSchreiben(p, akteur, spur, { weltKurz: e.weltKurz, ts: e.zurueck, werkzeug: WERKZEUG_LN_SETUP, photoKey });
+  if (f) refus(`ÉCHEC : le retour EST fait, mais sa trace au Verlauf manque (${f}).`, 1);
+  console.log("Retour fait.");
+}
+
+async function lnSetzen(p, e, { jetzt }) {
+  if (e.zurueck) return lnSetupWiederherstellen(p, e);
+  const ts = zeitstempel();
+  const jetztIso = jetzt().toISOString();
+  const kv = await kvLesen(p, KEY);
+  if (!kv) refus(`REFUS : ${KEY} absent de ce monde — les projets n'existent pas. Rien n'est touché.`);
+  if (!Array.isArray(kv.value)) refus(`REFUS : ${KEY} n'est pas une liste. Rien n'est touché.`);
+  const plan = lnSetupPlan(kv.value);
+
+  console.log(`\nMONDE « ${e.weltKurz} » : ${KEY} version ${kv.version}, ${kv.value.length} projet(s) — mode --ln-setup`);
+  console.log("  Lettres voulues (LN « <Lettre>-<AAAA>-<NNNN> ») et Nachtrag-Modell :");
+  for (const p0 of PROJEKTE) console.log(`    ${p0.pnr} « ${titelVon(p0)} » → ${LN_FELD} « ${LN_BUCHSTABEN[p0.pnr]} », ${NT_FELD} true`);
+  for (const a of plan.aendern) {
+    console.log(`  ~ ${a.pnr} (${a.id})`);
+    console.log(`      ${lnText(a.alt)} → ${lnText(a.neu)} (change : ${a.felder.join(", ")})`);
+  }
+  for (const s of plan.schon) console.log(`  = ${s.pnr} (${s.id}) : ${LN_FELD} déjà « ${s.buchstabe} » et ${NT_FELD} déjà true, rien à faire`);
+  for (const s of plan.info) console.log(`  i ${s}`);
+  for (const s of plan.stop) console.log(`  ! STOP ${s}`);
+  const ids = [...plan.aendern, ...plan.schon].map((x) => x.id);
+  const z = await zaehlerLesen(p, ids);
+  console.log(`  Compteur ln_nummer_zaehler (par projet et par année, né au premier tirage, AUCUNE ligne à créer) : ${z.length ? z.map((r) => `${r.projekt_key} ${r.jahr} → ${r.n}`).join(" ; ") : "aucune ligne (le premier LN de chaque projet sera <Lettre>-<AAAA>-0001)"}`);
+  console.log("  Rien d'autre ne change (titre, Kunde, pnr, ln_modus, Los, SOLL, Baustellen, autres champs).");
+  if (!plan.aendern.length) refus(plan.stop.length ? "\nREFUS : rien d'écrivable (projets arrêtés ci-dessus). Aucune écriture." : "\nRien à faire : lettres et Nachtrag-Modell des 4 projets déjà posés. Aucune écriture.", plan.stop.length ? 2 : 0);
+  if (!e.anwenden) refus(`\nRien n'a été écrit (${plan.aendern.length} projet(s) à régler${plan.stop.length ? `, ${plan.stop.length} arrêté(s)` : ""}). Ajouter --akteur=<uuid> --anwenden pour appliquer.`, 0);
+
+  const akteur = await akteurPruefen(p, e.akteur);
+  const photoKey = `${PHOTO_PREFIX_LN_SETUP}${ts}`;
+  const spur = spurBauen({ werkzeug: WERKZEUG_LN_SETUP, domaene: "projekte", aktion: "projekt_geaendert",
+    ref: { photo: photoKey, ids: plan.aendern.map((a) => a.id), pnr: plan.aendern.map((a) => a.pnr), felder: [LN_FELD, NT_FELD] },
+    details: `LN-Buchstabe und Nachtrag-Modell von ${plan.aendern.length} Offenbach-Projekt(en) gesetzt (${plan.aendern.map((a) => `${a.pnr} → ${a.buchstabe}`).join(" ; ")}) ; photo ${photoKey}`,
+    grund: "Ordre de la propriétaire : lettres F/K/L/M et Nachtrag-Modell des 4 chantiers Offenbach" });
+  await spurProbe(p, akteur, spur);
+  const datei = sicherungSchreiben(`OFFENBACH-LN-SETUP-SAUVEGARDE-${e.weltKurz}-${ts}.json`, { am: jetztIso, welt: e.weltKurz, key: KEY, kv });
+  console.log(`  sauvegarde fichier : ${datei}`);
+  await photoSchreiben(p, photoKey, { am: jetztIso, welt: e.weltKurz, werkzeug: WERKZEUG_LN_SETUP, key: KEY, version: kv.version,
+    vorher: plan.aendern.map((a) => a.alt), nachher: plan.aendern.map((a) => a.neu) });
+  const aend = [...plan.aendern.map((a) => ({ teil: "", id: a.id, alt: a.alt, neu: JSON.stringify(a.neu) })), ...waechterVon(plan.aendern.map((a) => a.alt))];
+  for (const a of aend) a.basis_v = kv.version;
+  await doAusfuehren(p, doBlock(akteur, [kvCas(kv.version), tuerAufruf("kv_zeilen_setzen", KEY, aend, null, KEY)]));
+
+  const nach = await kvLesen(p, KEY);
+  const falsch = plan.aendern.filter((a) => { const x = ((nach && nach.value) || []).find((y) => y && y.id === a.id); return !x || x[LN_FELD] !== a.buchstabe || x[NT_FELD] !== true; });
+  if (falsch.length) refus(`ÉCHEC : ${falsch.length} projet(s) n'ont pas la lettre / le Nachtrag-Modell attendus à la relecture.`, 1);
+  console.log(`  · LN-Buchstabe et Nachtrag-Modell de ${plan.aendern.length} projet(s) écrits par kv_zeilen_setzen (KV relu)`);
+  const f = await spurSchreiben(p, akteur, spur, { weltKurz: e.weltKurz, ts, werkzeug: WERKZEUG_LN_SETUP, photoKey });
+  console.log(`\nFait. Retour possible : node scripts/daten/${WERKZEUG}.mjs --welt=${e.weltKurz} --ln-setup --wiederherstellen=${ts} --akteur=${akteur} --anwenden`);
+  if (f) refus(`ÉCHEC : lettres et Nachtrag-Modell SONT écrits, mais la trace au Verlauf manque (${f}).`, 1);
+  if (plan.stop.length) refus(`ATTENTION : ${plan.stop.length} projet(s) arrêté(s), voir plus haut.`, 0);
+}
+
 const UNTERSCHIED = (e) => ({ teil: "", id: e.id, alt: null, neu: JSON.stringify(e) });
 
 async function wiederherstellen(p, e) {
@@ -497,7 +666,8 @@ async function wiederherstellen(p, e) {
 export async function main(argv, { sql = null, jetzt = () => new Date() } = {}) {
   const e = eingangPruefen(argv);
   const p = porteOeffnen(e.welt, sql);
-  if (e.hatFlag("baustellen") && e.hatFlag("soll")) refus("REFUS : --baustellen et --soll sont deux gestes séparés. Rien n'est touché.");
+  if (["baustellen", "soll", "ln-setup"].filter((m) => e.hatFlag(m)).length > 1) refus("REFUS : --baustellen, --soll et --ln-setup sont des gestes séparés. Rien n'est touché.");
+  if (e.hatFlag("ln-setup")) return lnSetzen(p, e, { jetzt });
   if (e.hatFlag("baustellen")) return baustellenSetzen(p, e, { jetzt });
   if (e.hatFlag("soll")) return sollFuellen(p, e, { jetzt });
   if (e.zurueck) return wiederherstellen(p, e);
