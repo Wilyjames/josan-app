@@ -92,6 +92,10 @@ describe("N2 ② · un brouillon d'un autre profil n'est jamais lu et est effac�
 });
 
 describe("N2 ① (TB.2) · seule la déconnexion VOULUE purge ; une session expirée garde les brouillons", () => {
+  // rot-j 10.12 : la garde balaie à l'heure du système (entwuerfeAufraeumen, jetzt = Date.now()) — les brouillons du banc
+  //  datent de JETZT (25.11) ; depuis le 09.12 les 14 jours les emportaient : bombe de date. L'horloge est figée à JETZT.
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(JETZT); });
+  afterEach(() => { vi.useRealTimers(); });
   const client = () => {
     const hoerer = [];
     return { hoerer, supabase: { auth: { onAuthStateChange: (f) => { hoerer.push(f); return { data: { subscription: { unsubscribe() {} } } }; } } } };
