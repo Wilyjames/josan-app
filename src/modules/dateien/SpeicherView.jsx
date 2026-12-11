@@ -6,7 +6,7 @@
 // lu à l'évaluation du module). App.jsx importe cet écran à la l.14839 et réexporte ce qu'il faut à la l.14840.
 // ============================================================
 import React from "react";
-import { C } from "../../styles.js";
+import { C } from "../../styles.js"; import { klartextBreit } from "../../lib/klartextBreit.js";   /* M3 11.12 : B07 message brut → texte clair (fehler:klartext_breit), même ligne pour ne pas décaler le fichier */
 import { QUALIS_UNGELESEN_TEXT, qualisMitDatei } from "../../lib/qualisStand.js";
 import { dateiEntfernen, getFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js";
@@ -58,7 +58,7 @@ export function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLo
         const b=Math.round(f.data.length*0.75);m[fid]=b;tot+=b;n++;
         if(!bekannt.has(fid)){sonstige++;sonstigeB+=b;}}
       m.__tot=tot;m.__n=n;m.__sonstige=sonstige;m.__sonstigeB=sonstigeB;setSizes(m);}
-    catch(e){toast(tt("Nicht gelesen")+": "+((e&&e.message)||String(e)),"err");}   /* AUDIT-FIX modB 08.12 (B07) : une lecture qui tombe se dit (avant : rejet muet) */
+    catch(e){toast(tt("Nicht gelesen")+": "+klartextBreit((e&&e.message)||String(e)),"err");}   /* AUDIT-FIX modB 08.12 (B07) : une lecture qui tombe se dit (avant : rejet muet) */
     finally{setBusy(false);}};
   const fmtB=(b)=>b>1048576?String((b/1048576).toFixed(1)).replace(".",",")+" MB":Math.round(b/1024)+" KB";
   const freigebenWoche=async(tag)=>{const list=wochenLN[tag]||[];

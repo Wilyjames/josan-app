@@ -6,8 +6,10 @@
 export const MODB1208_SPEICHER_TEXT = [
   { neu: "import { alleUploadsFreigeben, lnWocheFreigeben } from \"./speicherAlle.js\";",
     alt: "import { alleUploadsFreigeben } from \"./speicherAlle.js\";", anzahl: 1 },
-  { neu: "\n    catch(e){toast(tt(\"Nicht gelesen\")+\": \"+((e&&e.message)||String(e)),\"err\");}   /* AUDIT-FIX modB 08.12 (B07) : une lecture qui tombe se dit (avant : rejet muet) */",
+  { neu: "\n    catch(e){toast(tt(\"Nicht gelesen\")+\": \"+klartextBreit((e&&e.message)||String(e)),\"err\");}   /* AUDIT-FIX modB 08.12 (B07) : une lecture qui tombe se dit (avant : rejet muet) */",
     alt: "", anzahl: 1 },
   { neu: "    const ns={};const ts=new Date().toISOString();\n    const {lnFrei,fehler}=await lnWocheFreigeben({garde:lnFreigabeDateien(lnState,list.map(x=>x.k)),list,entfernen:dateiEntfernen});   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste — AUDIT-FIX modB 08.12 (B06) : seul ce qui est VRAIMENT parti est marqué */\n    for(const x of list)if(lnFrei.includes(x.k))ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:ts};",
     alt: "    const ns={};let fehler=null;\n    try{for(const id of lnFreigabeDateien(lnState,list.map(x=>x.k)).entfernen)await dateiEntfernen(id);   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste */\n      for(const x of list)ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}catch(e){fehler=e;}", anzahl: 1 },
+{ neu: "import { C } from \"../../styles.js\"; import { klartextBreit } from \"../../lib/klartextBreit.js\";   /* M3 11.12 : B07 message brut → texte clair (fehler:klartext_breit), même ligne pour ne pas décaler le fichier */",
+    alt: "import { C } from \"../../styles.js\";", anzahl: 1 },   // M3 11.12 : import du texte clair, posé sur la ligne de styles.js
 ];
