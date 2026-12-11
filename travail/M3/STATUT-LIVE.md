@@ -137,3 +137,13 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Staging 18:52Z, prod 18:58Z (index-D4MJjwY2.js), paie IDENTIQUE, smoke 0 erreur, 0 client_fehler.
 - En cours : shards 2..8/8 de la suite pour le reste des rouges.
 - Disque : quota plein à ~18h40 ; retirés wt-dg-{glocke,hotfix,retour,tdz}-1210 (worktrees de pose finis) + bundles locaux du scratchpad.
+
+## 11.12 01:45Z — lot rouges 2 en prod + migrations + inventaire des clés (M3)
+- Front c40bf39c7f (m3/glocke-leicht-1210) en prod 01:31Z→01:37Z, bundle index-Dl-B1bMg.js ; staging 01:27Z, smoke 0 erreur ; carte INCHANGÉE ; paie IDENTIQUE (prod f967c8…, staging 988ef5…) ; 0 client_fehler_takt depuis.
+- Migrations posées staging puis prod (créneaux %15) :
+  - 20261210100000 klassen_nachtrag (3 tables sans classe → Werksreset refusait) — prod 21:38Z.
+  - 20261210110700 glocke_noetig_anon_zu (anon pouvait exécuter 3 fonctions glocke) — prod 23:47Z, vérifié anon=false.
+  - 20261210110000 mehrleistungen_lese_rest (state:mehrleistungen fermé à la Dispo sous lesbar_ohne_else=ein alors que nachtrag_terrain AN) — prod 00:34Z.
+- Groupes rot-e…k fusionnés : ~110 bancs rouges réparés (pins, bombes de date, régressions produit : backup mehrleistungen, S38 titres, libellés Verlauf, euro(), invalidations query, try/catch schalterAn, gleicherName).
+- Vérif 92 fichiers : 91/92 UTC et Berlin ; reste lauf4/liens ④⑩ (4 fiches LAUF 4 à écrire pour nachtragTerrainRepository) — confié (m3/rot-l-1211).
+- Inventaire clés c40bf39c7f vs carte prod : 34 non-AN, toutes C (refus propriétaire / verdicts antérieurs), sauf perf:huelle_leitstand_1123 (interrupteur de build, déjà AN : dg-m8 lancé avec PERF_HUELLE_LEITSTAND_1123=an). Rien d'autre à allumer.
