@@ -172,7 +172,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
           </div>
           <div className="mx-sh-f">
             {fehler ? <p className="mx-sd-warn sm" id="bt-err" role="alert">{tt(fehler)}</p> : null}{/* audit modA 08.12 : `hidden` perdait contre le display de .mx-sd-warn — une pastille rouge vide à côté du bouton (capture 440 px) */}
-            <button className="mx-btn gold" type="button" disabled={busy || !!lesFehler} onClick={speichern}>
+            <button className="mx-btn gold" type="button" disabled={busy || !!lesFehler} title={lesFehler ? tt("Der Eintrag dieses Tages konnte nicht gelesen werden — erst nach dem Lesen kann gespeichert werden.") : undefined} onClick={speichern}>
               {busy ? tt("Wird gespeichert …") : tt("Bautagebuch speichern")}</button>
           </div>
         </>)}

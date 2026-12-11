@@ -79,7 +79,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], fahrte
       </>}
       <div className="mx-fg-a">
         <button type="button" className="mx-btn line" disabled={busy} onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
-        {liste.length > 0 && <button type="button" className="mx-btn pri" disabled={busy || fotoPrep || !clean(text)} data-anker="fuhrpark-schaden-senden" onClick={senden}>{tt("Melden")}</button>}
+        {liste.length > 0 && <button type="button" className="mx-btn pri" disabled={busy || fotoPrep || !clean(text)} title={fotoPrep ? tt("Foto wird vorbereitet … bitte kurz warten") : undefined} data-anker="fuhrpark-schaden-senden" onClick={senden}>{tt("Melden")}</button>}
       </div>
     </div>);
 }

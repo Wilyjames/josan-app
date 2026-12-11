@@ -10021,7 +10021,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               {o.name}: {o.menge}{o.ueberfaellig?" ⏰":""}{o.inPruefung>0?" ⏳":""}</span>))}
           </div></div>);})()}
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(tagGeplant(D));
-        return<button key={d} data-anker="kasten.tag" data-datum={isoDay(dayDate(week.monday,d))} className={"daychip"+(on?" on":"")} disabled={nurLesen&&auditFix1208An()} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
+        return<button key={d} data-anker="kasten.tag" data-datum={isoDay(dayDate(week.monday,d))} className={"daychip"+(on?" on":"")} disabled={nurLesen&&auditFix1208An()} title={nurLesen&&auditFix1208An()?tt(NUR_LESEN_PLAN):undefined} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {/* Wortlaut 424 : « n oublie pas les outils de duplication ,et tt ce que
           je t ai demander..qui doit etre dans le baustellekasten..fruhschicht ,
           spaet usw ». Les outils de la ligne (clause 374 : Früh, Spät, Nacht,

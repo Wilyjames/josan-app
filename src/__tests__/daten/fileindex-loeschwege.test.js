@@ -84,7 +84,13 @@ describe("Teil 2 · kein Löschweg ohne seine Index-Zeile", () => {
     expect(hilfe, "die Hilfe darf nur durch die übergebene Tür löschen").not.toMatch(/\bimport\b|sSet\(/);
     // … und der Schirm übergibt ihr `dateiEntfernen` selbst.
     expect(app).toMatch(/await alleUploadsFreigeben\(\{[^}]*entfernen:\s*dateiEntfernen\s*\}\)/);
-    const tore = (app.match(/await dateiEntfernen\(/g) || []).length
+    // 08.12.2026 (audit-fix modB B06, 1d17790896) : « Dateien freigeben » d'UNE semaine (SpeicherView) ne boucle
+    // plus lui-même — il passe par `lnWocheFreigeben` de la même aide, en lui donnant `dateiEntfernen`. Le chemin
+    // reste, sa porte reste : il se compte à l'appel (l'aide n'a d'autre voie que la porte reçue, voir plus haut).
+    const woche = app.match(/await lnWocheFreigeben\(\{[^}]*entfernen:\s*dateiEntfernen\s*\}\)/g) || [];
+    expect(woche.length, "la semaine passe la porte à l'aide").toBe(1);
+    expect(hilfe, "lnWocheFreigeben rejoint les boucles de l'aide").toMatch(/export async function lnWocheFreigeben\(\{ garde, list, entfernen \}\) \{\n\s*const \{ lnFrei, fehler \} = await alleUploadsFreigeben\(\{[^}]*\bentfernen \}\);/);
+    const tore = (app.match(/await dateiEntfernen\(/g) || []).length + woche.length
       + (hilfe.match(/await entfernen\(/g) || []).length;
     expect(tore, "acht Löschwege, acht Türen").toBe(8);
   });

@@ -1749,7 +1749,7 @@ export default function DokumentAnsicht({
         <ol className="dka-versionen" data-testid="dka-versionen">
           {(kette.length ? kette : [d]).map((v, _i, alle) => (   /* P80/G18 (21-F7) : « gilt », Rettungsfassung, et le predecesseur par id */
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
-              <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)} disabled={fix && typeof onVersion !== "function" ? true : undefined}
+              <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)} disabled={fix && typeof onVersion !== "function" ? true : undefined} title={fix && typeof onVersion !== "function" ? tt("Andere Versionen lassen sich hier nicht öffnen") : undefined}
                 data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version + (alle.filter((x) => x.version === v.version).length > 1 ? "-" + v.id : "")}>
                 <b>{tt("Version")} {v.version}</b>{alle.length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) === v && <span className="wchip green" data-testid="dka-version-gilt">{tt("gilt")}</span>}{alle.filter((x) => x.version === v.version).length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) !== v && <span className="dka-e-grund" data-testid="dka-version-rettung">{tt("Rettungsfassung")}</span>}
                 <span className={"wchip " + chipVon(v.zustand)}>{tt(v.zustand)}</span>

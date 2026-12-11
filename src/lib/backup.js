@@ -280,6 +280,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   // Konzept Statistik 07.08 : décisions suivies (§K) et seuils réglables (§H).
   "state:statistik_entscheidungen", "state:statistik_wirtschaftregeln",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
+  "state:mehrleistungen",   // 10.12.2026 (rot-f) : les Mehrleistungen du terrain (1b269350b1, projekte:nachtrag_terrain_1208) entrent dans la photo
   // n°370 (28.08) — LES TAUX HORAIRES ONT DÉMÉNAGÉ, LA SAUVEGARDE SUIT.
   //  `loehne`, `zuschlaege` et `funktionsZusaetze` ont quitté `app:stammdaten`
   //  pour `state:lohnsaetze`, du bon côté de la serrure de la paie. Sans cette

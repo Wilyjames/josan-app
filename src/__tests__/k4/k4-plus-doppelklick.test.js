@@ -56,7 +56,10 @@ async function sperreFuer() {
 }
 
 // ---------- ① ② Kasten anlegen (PlanEdit) ----------
-async function planGesten() {
+// rot-f 10.12 : addB lit auditFix1208An() (planung:audit_fix, AUDIT PLANUNG 08.12 #17) — AN : refusé seulement si les
+// SEPT jours sont clos (tagGesperrt) et le mois aussi ; AUS : wocheSperrt() comme hier. Rien n'est clos ici : les deux
+// chemins laissent passer le geste, et la Sperre du double clic se joue sur les deux (`fix` = la valeur de la clé).
+async function planGesten(fix = false) {
   const sperre = await sperreFuer();
   const stand = { week: { tag: "26.10-01.11.26", blocks: [emptyBlock()] }, spur: [], offen: [], schreib: schreibungen() };
   const mut = (fn) => { const w = klon(stand.week); fn(w); stand.week = w; };
@@ -65,9 +68,11 @@ async function planGesten() {
   const koerperD = schnitt("const addForDay=(d)=>{", "\n  const startResize=");
   // Ein « Render » : die Handler werden aus dem AKTUELLEN Zustand gebaut.
   const render = () => new Function("week", "mut", "emptyBlock", "markeSetzen", "nurLesen", "wocheSperrt", "monatSperrt", "addLaeuft",
+    "auditFix1208An", "tagGesperrt",
     "kastenAngelegt", "openKasten", "doppelklick", "wocheFertig",
     `${koerperB};\n${koerperD};\nreturn { addB, addForDay };`)(
     stand.week, mut, emptyBlock, markeSetzen, false, () => false, () => false, addLaeuft,
+    () => fix, () => false,
     (idx) => stand.spur.push(["kasten_angelegt", idx]), (idx) => stand.offen.push(idx), sperre, () => stand.schreib.neu());
   return { stand, render };
 }
@@ -98,15 +103,15 @@ beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-10-29T10:
 afterEach(() => { vi.useRealTimers(); });
 const doppelklick = async (render, arg) => { render()(arg); await vi.advanceTimersByTimeAsync(120); render()(arg); };
 
-describe("K4-PLUS ① « + Baustelle » (addB)", () => {
+for (const fix of [false, true]) describe(`K4-PLUS ① « + Baustelle » (addB) · planung:audit_fix ${fix ? "AN" : "AUS"}`, () => {
   it("(a) Doppelklick → EIN neuer Kasten, EINE Spur", async () => {
-    const { stand, render } = await planGesten();
+    const { stand, render } = await planGesten(fix);
     await doppelklick(() => render().addB);
     expect(stand.week.blocks).toHaveLength(2);
     expect(stand.spur).toHaveLength(1);
   });
   it("(b) zwei gewollte Klicks mit 1,5 s Abstand → zwei Kästen", async () => {
-    const { stand, render } = await planGesten();
+    const { stand, render } = await planGesten(fix);
     render().addB(); await vi.advanceTimersByTimeAsync(10); stand.schreib.alleBestaetigen(); await vi.advanceTimersByTimeAsync(1500); render().addB();
     expect(stand.week.blocks).toHaveLength(3);
   });
@@ -161,6 +166,7 @@ describe("K4-PLUS ④ « + Zuschlag-Regel »", () => {
 // ---------- (c) langsames Netz, (d) Frist — je Geste ----------
 const GESTEN = [
   ["① addB", planGesten, (g) => g.render().addB(), (st) => st.week.blocks.length - 1],
+  ["① addB (audit_fix AN)", () => planGesten(true), (g) => g.render().addB(), (st) => st.week.blocks.length - 1],
   ["② addForDay", planGesten, (g) => g.render().addForDay(2), (st) => st.week.blocks.length - 1],
   ["③ + Material", materialGeste, (g) => g.render()(), (st) => st.week.blocks[0].mat.length],
   ["④ + Zuschlag-Regel", zuschlagGeste, (g) => g.render()(), (st) => st.sd.zuschlaege.regeln.length],

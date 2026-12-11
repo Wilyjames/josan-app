@@ -91,6 +91,25 @@ export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schlues
 export const KASKADE_GEDECKT = [{ datei: "src/modules/material/repository.js", methode: "mitarbeiterEntfernt",
   schluessel: "state:material", bereich: "verwaltung", aufrufer: "src/modules/verwaltung/repository.js",
   aufruf: "materialRepository.mitarbeiterEntfernt(", seit: "27.10.2026 (R33, Koordinator Variante A)" }];
+/** 10.12.2026 (rot-f) — UNE PORTE JUGÉE MÉTHODE PAR MÉTHODE, déclarée et VÉRIFIÉE.
+ *  `nachtragTerrainRepository` (1b269350b1, projekte:nachtrag_terrain_1208, migration 20261208011700)
+ *  ne passe ni par `seriellesRepository({ wache })` ni par `mitWache(…)` : chaque méthode s'ouvre sur
+ *  `pruefen(wacheX, "methode")`, avec `wacheVoll = torWache("nachtrag")` et `wacheTerrain` = le circuit
+ *  complet, sinon `torWache(NACHWEIS_BEREICH)` (« nachtrag_nachweis »). La grammaire ci-dessous ne lit pas
+ *  cette forme : le fichier tombait dans `offen` et emportait ses deux clés — dont `state:nachtraege`,
+ *  semée depuis le 16.10. La déclaration sort le fichier de `offen` pour ses clés, et n'entre que si
+ *  CHAQUE `beleg` est dans le fichier ET que le fichier compte EXACTEMENT `schreibt` appels `sSet(` :
+ *  une écriture ajoutée sans sa ligne ici rouvre la porte, une garde retirée fait tomber la déclaration. */
+export const TOR_JE_METHODE = [{ datei: "src/modules/projekte/nachtragTerrainRepository.js", schreibt: 4,
+  beleg: ['const wacheEng = torWache(NACHWEIS_BEREICH);', 'const wacheVoll = torWache("nachtrag");',
+    'if (wacheVoll.still(porte) === null) return null;\n  return wacheEng(porte);',
+    'const f = wache(porte);\n  if (f) throw new Error(f);'],
+  schluessel: {
+    "state:mehrleistungen": { bereiche: ["nachtrag", "nachtrag_nachweis"],
+      methoden: ['pruefen(wacheTerrain, "mehrleistungMelden")', 'pruefen(wacheVoll, "mehrleistungUebernehmen")'] },
+    "state:nachtraege": { bereiche: ["nachtrag", "nachtrag_nachweis"],
+      methoden: ['pruefen(wacheTerrain, "nachtragNachweisErgaenzen")', 'pruefen(wacheTerrain, "mehrleistungBestaetigen")'] },
+  } }];
 const SCHREIB_PRIMITIVE = /\b(?:sSet|schreibe|setzeRoh)\s*\(\s*("(?:demo:)?(?:state|app):[A-Za-z0-9_]+"|[A-Z][A-Z0-9_]*)\s*,/g;
 const KEY_KONSTANTE = /(?:export\s+)?const\s+([A-Z][A-Z0-9_]*)\s*=\s*"((?:demo:)?(?:state|app):[A-Za-z0-9_]+)"/g;
 const IMPORT_SATZ = /import\s*\{([^}]*)\}\s*from\s*"([^"]+)"/g;
@@ -441,6 +460,21 @@ export function matrixAusDemCode(root) {
     if (rest.length) ausnahmen.set(g.schluessel, new Set(rest));
     else ausnahmen.delete(g.schluessel);
     perKey.get(g.schluessel).add(g.bereich);
+  }
+
+  for (const t of TOR_JE_METHODE) {
+    const roh = quelle.get(t.datei);
+    if (!roh || (roh.match(/\bsSet\(/g) || []).length !== t.schreibt) continue;
+    const alleMethoden = Object.values(t.schluessel).flatMap((x) => x.methoden);
+    if (![...t.beleg, ...alleMethoden].every((b) => roh.includes(b))) continue;
+    for (const [k, { bereiche }] of Object.entries(t.schluessel)) {
+      const o = offen.get(k);
+      if (!o || !o.has(t.datei)) continue;
+      o.delete(t.datei);
+      if (!o.size) offen.delete(k);
+      if (!perKey.has(k)) perKey.set(k, new Set());
+      bereiche.forEach((b) => perKey.get(k).add(b));
+    }
   }
 
   const paare = [];

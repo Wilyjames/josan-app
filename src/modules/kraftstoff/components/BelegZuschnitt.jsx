@@ -192,7 +192,7 @@ export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = n
           </div>}
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap", marginTop: 12 }}>
             <button type="button" className="btn-ghost" disabled={busy && !!s} onClick={onAbbrechen}>{tt("Abbrechen")}</button>
-            <button type="button" className="btn-prim" style={{ marginTop: 0 }} data-anker="kraftstoff.zuschnitt-speichern" disabled={busy || !s} onClick={speichern}>
+            <button type="button" className="btn-prim" style={{ marginTop: 0 }} data-anker="kraftstoff.zuschnitt-speichern" disabled={busy || !s} title={!s ? (fehler || tt("Beleg wird geladen …")) : undefined} onClick={speichern}>
               {busy && s ? tt("Wird gespeichert …") : "✂ " + tt("Als PDF speichern")}</button>
           </div>
         </div>

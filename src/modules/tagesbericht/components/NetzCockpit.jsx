@@ -326,7 +326,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
             <li key={x.key} style={{ display: "grid", gap: "var(--sp-2)", minWidth: 0, paddingBlock: "var(--sp-2)", borderBottom: "1px solid var(--linie)" }} data-cockpit-gruppe-zeile="">
               <p style={S.text}>{i + 1}. {x.kontext || tt(ET.ohne_kontext)}</p>
               <div style={S.knoepfe}>
-                <button type="button" className="tb-knopf-prim" disabled={laeuft || x.jaGesperrt} data-cockpit-geste="ja" onClick={() => ja(x)}>{netzIc("✅ ", li)}{tt(T.ja)}</button>
+                <button type="button" className="tb-knopf-prim" disabled={laeuft || x.jaGesperrt} title={knopfGrundAn() && x.jaGesperrt ? tt(x.gesperrtText) : undefined} data-cockpit-geste="ja" onClick={() => ja(x)}>{netzIc("✅ ", li)}{tt(T.ja)}</button>
                 <button type="button" className="tb-knopf" disabled={laeuft} data-cockpit-geste="nein" onClick={() => nein(x)}>{netzIc("✋ ", li)}{tt(T.nein)}</button>
               </div>
             </li>))}
@@ -335,7 +335,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       <p style={S.text}>{netzIc("✅ ", li)}{tt(ET.alle_folge)}<br />{netzIc("✋ ", li)}{tt(g.neinFolge)}</p>
       {g.jaGesperrt ? <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }}>{tt(g.gesperrtText)}</p> : null}
       <div style={{ ...S.knoepfe, ...S.unten }}>
-        <button type="button" className="tb-knopf-prim" style={{ ...S.jaNein, whiteSpace: "normal" }} disabled={laeuft || g.jaGesperrt} data-cockpit-geste="alle"
+        <button type="button" className="tb-knopf-prim" style={{ ...S.jaNein, whiteSpace: "normal" }} disabled={laeuft || g.jaGesperrt} title={knopfGrundAn() && g.jaGesperrt ? tt(g.gesperrtText) : undefined} data-cockpit-geste="alle"
           onClick={() => alle(g)}>{netzIc("✅ ", li)}{tt(ET.alle)} ({g.karten.length})</button>
       </div>
     </li>);
