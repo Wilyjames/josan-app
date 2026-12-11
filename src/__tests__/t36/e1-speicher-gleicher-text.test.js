@@ -6,10 +6,11 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { analyse, APP_DATEI } from "./_analyse.js";
+import { MODB1208_SPEICHER_TEXT } from "./_1208-speicher.js";   // rot-n 11.12 : B06/B07 (1d17790896) ramenés à leur forme d'avant, delta nommé
 
 const MODUL = "src/modules/dateien/SpeicherView.jsx";
 const FIX = new URL("./fixtures/speicher-e1.json", import.meta.url);
-const a = analyse("SpeicherView", MODUL);
+const a = analyse("SpeicherView", MODUL, [], MODB1208_SPEICHER_TEXT);
 if (process.env.T36_FIXTURE === "schreiben") writeFileSync(FIX, JSON.stringify({ sha: a.sha, zeilen: a.text.split("\n").length, aufloesung: a.aufloesung }, null, 1) + "\n");
 const soll = JSON.parse(readFileSync(FIX, "utf8"));
 

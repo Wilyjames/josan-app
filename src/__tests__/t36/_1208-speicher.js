@@ -1,0 +1,13 @@
+// rot-n 11.12 — LE CORRECTIF DU 08.12 POSÉ DANS SpeicherView.jsx APRÈS L'ÉPINGLAGE de speicher-e1.json (bf3d9a1ad9) :
+//  · AUDIT-FIX modB B06/B07 (1d17790896) — la semaine ne marque que les LN vraiment effacés (lnWocheFreigeben,
+//    import + 3 lignes) ; une mesure qui tombe se dit (catch ajouté).
+// Comme _1208-maplan.js : E1 ramène ces endroits, et SEULEMENT eux, à leur forme d'avant, puis juge le reste octet pour
+// octet contre la fixture — speicher-e1.json n'est PAS régénérée. Chacun doit se trouver exactement 1 fois.
+export const MODB1208_SPEICHER_TEXT = [
+  { neu: "import { alleUploadsFreigeben, lnWocheFreigeben } from \"./speicherAlle.js\";",
+    alt: "import { alleUploadsFreigeben } from \"./speicherAlle.js\";", anzahl: 1 },
+  { neu: "\n    catch(e){toast(tt(\"Nicht gelesen\")+\": \"+((e&&e.message)||String(e)),\"err\");}   /* AUDIT-FIX modB 08.12 (B07) : une lecture qui tombe se dit (avant : rejet muet) */",
+    alt: "", anzahl: 1 },
+  { neu: "    const ns={};const ts=new Date().toISOString();\n    const {lnFrei,fehler}=await lnWocheFreigeben({garde:lnFreigabeDateien(lnState,list.map(x=>x.k)),list,entfernen:dateiEntfernen});   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste — AUDIT-FIX modB 08.12 (B06) : seul ce qui est VRAIMENT parti est marqué */\n    for(const x of list)if(lnFrei.includes(x.k))ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:ts};",
+    alt: "    const ns={};let fehler=null;\n    try{for(const id of lnFreigabeDateien(lnState,list.map(x=>x.k)).entfernen)await dateiEntfernen(id);   /* doku-d123 D-1 : un binaire partagé (perf-0311) par un autre LN reste */\n      for(const x of list)ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}catch(e){fehler=e;}", anzahl: 1 },
+];
