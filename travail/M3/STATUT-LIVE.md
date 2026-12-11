@@ -1,4 +1,5 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
+- 18:03Z KW51 posée en prod (28 Kästen/132 Schichten, 5 fiches), cmp IDENTIQUE, 0 erreur client.
 
 Dernière mise à jour : 20261207T063045Z (M3, ex-relève).
 Rôle : M3 = ex-relève (nouveau compte) pose et allume depuis le signal « Reprend » de la propriétaire (04:49Z). L ancien compte est prié de couper son contrôle et de basculer.
