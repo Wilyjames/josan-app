@@ -10,9 +10,9 @@ export const NOMS4_BASIS = "e27d61b295";   // rejeu M3.noms : la base du lot est
 const MOT = /(PROPRIETAIRE|Proprietaire|proprietaire)/;
 const echappe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-export function noms4Rueck(datei) {
-  const diff = execFileSync("git", ["diff", "-U0", NOMS4_BASIS, "--", datei], { encoding: "utf8", maxBuffer: 1 << 24 });
-  const text = readFileSync(datei, "utf8");
+export function noms4Rueck(datei, rev = null) {   // rot-j 10.12 : `rev` = lire le fichier tel qu'il était à ce commit (lignes que des correctifs postérieurs ont ramenées par leur propre liste)
+  const diff = execFileSync("git", ["diff", "-U0", NOMS4_BASIS, ...(rev ? [rev] : []), "--", datei], { encoding: "utf8", maxBuffer: 1 << 24 });
+  const text = rev ? execFileSync("git", ["show", `${rev}:${datei}`], { encoding: "utf8", maxBuffer: 1 << 26 }) : readFileSync(datei, "utf8");
   const out = []; let minus = [], plus = [];
   const flush = () => {
     if (minus.length === plus.length) for (let i = 0; i < plus.length; i++) {
