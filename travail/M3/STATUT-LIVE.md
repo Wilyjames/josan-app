@@ -153,3 +153,9 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Suite complète repassée par huitièmes (2..8 en entier) : groupes rot-l…p fusionnés (tests seuls, sauf texte clair des toasts Urlaubskonto/Nicht gelesen). Tête m3/glocke-leicht-1210 = merge rot-p (tests seuls, pas de redéploiement nécessaire).
 - Restent rouges hors cadre, par conception : bancs « TZ=Europe/Berlin attendu » lancés en UTC (lauf4/banc-*, p72), garde p015 hors lanceur-sur.sh, verw-c-sondes sans dist construit.
 - Clés : inventaire 11.12 = tout AN sauf refus propriétaire et verdicts C antérieurs.
+
+## 11.12 11:40Z — hotfix design LN + Kraftstoff en prod, clés AN (M3)
+- Prod b971fece78 (index-Dc7qieOR.js) 11:33Z ; paie IDENTIQUE ; carte INCHANGÉE.
+- Clés AN staging+prod 11:34Z : ln:design_1211 (Postfach Eingang compact, puces Baustelle regroupées par libellé normalisé à l'affichage, un seul niveau de carte), kraftstoff:design_1211 (Leitstand + écrans MA : montants, cartes, étiquettes). AUS = rendu d'hier octet pour octet (bancs ln-design-1211, kf-design-1211). Fiches docs/schalter/ln-design-1211.md, kraftstoff-design-1211.md. Paie IDENTIQUE après allumage.
+- Aussi en prod depuis 08:34Z : 763a0a09fc double clic Mehrleistungen (übernehmen idempotent / refus 2e Nachtrag ; Nachweis inchangé = pas d'écriture).
+- Suite complète : 8 huitièmes repassés ; derniers rouges corrigés (022ed682ee) ; bancs « cadre » verts dans leur cadre (Berlin, lanceur-sur.sh, SONDES_DIST).
