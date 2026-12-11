@@ -167,9 +167,13 @@ describe("① les quatre oublis d'etat neufs sont un MECANISME, pas une symetrie
     // Distinction qui compte : ils ne jettent aucun travail. Le refus qui en
     // jetterait, lui, parle (`Nicht gespeichert`), et les deux refus qui
     // doivent laisser le modal OUVERT le laissent ouvert.
-    expect(APP).toContain("if(antraege.some(x=>x&&x.id===antragId)){setModal(null);return;}");
-    expect(APP).toContain("if(!tor.ok){toast(tt(\"Nicht gespeichert\"),\"err\");setModal(null);return;}");
-    const l = (APP.match(/^.*if\(tor\.datumFehler\)return toast.*$/m) || [""])[0];
+    // ma-audit-fix-1208 (f62359f0df, B1/G1) : submit rend désormais un verdict
+    // ({ok,doppelt} / {ok:false,fehler}) — l'idempotence ferme toujours le modal,
+    // le refus parle toujours ; sous FIX4 (G1, clé) il laisse la feuille OUVERTE,
+    // AUS il la ferme comme avant.
+    expect(APP).toContain("if(antraege.some(x=>x&&x.id===antragId)){setModal(null);return{ok:true,doppelt:true};}");
+    expect(APP).toContain("if(!tor.ok){toast(tt(\"Nicht gespeichert\"),\"err\");if(!FIX4())setModal(null);return{ok:false,fehler:tt(\"Nicht gespeichert\")};}");
+    const l = (APP.match(/^.*if\(tor\.datumFehler\)\{const t=datumFehlerWort\(tor\.datumFehler\);toast\(t,"err"\);return\{ok:false,fehler:t\};\}.*$/m) || [""])[0];
     expect(l).not.toBe("");
     expect(l).not.toContain("setModal(null)");   // n°124 : le modal reste ouvert
     const k = (APP.match(/^.*if\(tor\.konflikt\)$/m) || [""])[0];
