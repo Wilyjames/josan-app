@@ -71,6 +71,18 @@ Kasten (Einsatzleitung): `.kauf-grid`/`.kauf-feld` wie KastenAuftrag, offen übe
 Projekte → Nachträge (PM, LN-Management): Karte in `.kf-lt-akt`-Zeilen wie PN-08. Kein waagrechtes Scrollen,
 nichts abgeschnitten oder überlagert, Kontrast ≥ 5,5:1. Keine neue Klasse, keine feste Farbe.
 
+## Nachträge
+- **11.12.2026, rot-q (M3, Branche `m3/rot-q-1211`) — Doppelklick ohne zweite Spur.** `nachtragTerrainRepository.js`:
+  `mehrleistungUebernehmen` mit demselben Nachtrag schreibt weder neu noch eine zweite Verlaufszeile
+  (`schonVorhanden`); mit einem ANDEREN Nachtrag wird verweigert, der Text sagt warum (« Diese Mehrleistung ist schon in
+  den Nachtrag N-… übernommen — sie kann nicht in einen zweiten Nachtrag übernommen werden »), die erste Verknüpfung
+  bleibt. `nachtragNachweisErgaenzen` ohne neues Stück (gleiche Eingabe oder Teil des Vorhandenen): kein Schreiben,
+  keine Verlaufszeile, Antwort `unveraendert` (die Karte sagt « Keine Änderung — dieser Nachweis ist schon
+  beigefügt. »); mit neuem Stück wie bisher (Vereinigung, eine Zeile). AUS unverändert (jede Pforte verweigert vor
+  jedem Lesen). Kein Betrag, kein Status, kein Server, keine Migration berührt.
+  Bank: `src/modules/projekte/__tests__/mehrleistung-doppelklick-1211.test.js` (rot auf 589f294c12).
+  LAUF-4-Fiches (`scripts/v10/lauf4/kontrollen.mjs`) nachgezogen: doppel/idempotenz/cas der beiden Pforten, Zeilen.
+
 ## Offen
 - Die Ansicht « projekte » bleibt dem Einsatzleiter verschlossen: 3a/3b macht er im Kasten (Mehrleistungen mit Nachtrag).
 - Das Ablauf-Motiv (Netz/Ablaufvorlage « nachtrag ») liest die neuen Einträge noch nicht als Schritt-Ereignis.
