@@ -3017,7 +3017,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -3337,7 +3337,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1640"
+     "quelle": "src/modules/kraftstoff/repository.js:1641"
     }
    },
    "erwartet": {
@@ -3602,7 +3602,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2513"
+     "quelle": "src/modules/kraftstoff/repository.js:2514"
     }
    },
    "erwartet": {
@@ -3651,7 +3651,7 @@
     "anker": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:591 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -3774,7 +3774,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2305"
+     "quelle": "src/modules/kraftstoff/repository.js:2306"
     }
    },
    "erwartet": {
@@ -3909,7 +3909,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3998,7 +3998,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -4034,7 +4034,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1865"
+     "quelle": "src/modules/kraftstoff/repository.js:1866"
     }
    },
    "erwartet": {
@@ -4083,7 +4083,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -4169,7 +4169,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -4256,7 +4256,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -4343,7 +4343,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:361 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -4760,7 +4760,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -4796,7 +4796,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2571"
+     "quelle": "src/modules/kraftstoff/repository.js:2572"
     }
    },
    "erwartet": {
@@ -5018,7 +5018,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -5057,7 +5057,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2239"
+     "quelle": "src/modules/kraftstoff/repository.js:2240"
     }
    },
    "erwartet": {
@@ -5106,7 +5106,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -5455,7 +5455,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:531 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -7286,7 +7286,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -7628,7 +7628,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -7716,7 +7716,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -7974,7 +7974,7 @@
     "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2218 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:2241 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -9383,7 +9383,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -10353,7 +10353,7 @@
     "anker": [
      "fuhrpark-bussgeld-abzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/BussgeldTeil.jsx:112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugTuer.abzugVorschlagen : ansicht « fzereignis », chemin « Fuhrpark › Ereignisse › ligne de l'Ereignis Bußgeld › 💶 Lohnabzug vorschlagen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/BussgeldTeil.jsx:140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkAbzugTuer.abzugVorschlagen : ansicht « fzereignis », chemin « Fuhrpark › Ereignisse › ligne de l'Ereignis Bußgeld › 💶 Lohnabzug vorschlagen »"
    }
   },
   {
@@ -10849,7 +10849,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -10920,7 +10920,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -10986,7 +10986,7 @@
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -11077,7 +11077,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -11212,7 +11212,7 @@
     "anker": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -11420,7 +11420,7 @@
     "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:645 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:659 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -12621,7 +12621,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -13503,7 +13503,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -14340,7 +14340,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -18356,7 +18356,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/fuhrpark/repository.js:1437"
+    "quelle": "src/modules/fuhrpark/repository.js:1441"
    },
    "lesen": [
     {
@@ -18379,7 +18379,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/fuhrpark/repository.js:1437"
+     "quelle": "src/modules/fuhrpark/repository.js:1441"
     }
    ],
    "deckt": [
@@ -18671,7 +18671,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -18740,7 +18740,7 @@
     "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:361 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -19015,7 +19015,7 @@
     "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:414 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -19151,7 +19151,7 @@
     "anker": [
      "kraftstoff-postfach-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1453 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1491 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektLoeschen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-entfernen"
@@ -19730,7 +19730,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -19798,7 +19798,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -20337,7 +20337,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -20406,7 +20406,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -21153,7 +21153,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:122 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -23496,7 +23496,7 @@
     "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:520 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:531 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"

@@ -1137,7 +1137,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:701"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:703"
      },
      {
       "was": "état final",
@@ -1174,7 +1174,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:701"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:703"
      },
      "endzustand": "la file state:warueck porte les deux retours (Mitarbeiter 2 et Mitarbeiter 7) : la seconde écriture, rejouée par sSeriell sur l'état frais, relit la file avant d'y ajouter le sien"
     }
@@ -1490,7 +1490,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:erinner",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:767"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:769"
      },
      {
       "was": "état final",
@@ -1527,7 +1527,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:erinner",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:767"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:769"
      },
      "endzustand": "state:erinner porte un cran pour Mitarbeiter 2, Mitarbeiter 7 et Mitarbeiter 4 : la seconde mutation, rejouée sur l'état frais, relit state:erinner avant d'y ajouter le sien"
     }
@@ -1820,7 +1820,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:planungsfaelle",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:940"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:942"
      },
      {
       "was": "état final",
@@ -1857,7 +1857,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:planungsfaelle",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:940"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:942"
      },
      "endzustand": "le cas est entschieden une seule fois (auteur et heure du premier) ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà tranché et le rend"
     }
@@ -2702,7 +2702,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2784,7 +2784,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2890,7 +2890,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:662 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -8612,7 +8612,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1664"
+      "clefQuelle": "src/modules/koordination/repository.js:1667"
      },
      {
       "was": "état final",
@@ -8649,7 +8649,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1664"
+      "clefQuelle": "src/modules/koordination/repository.js:1667"
      },
      "endzustand": "les deux pièces sont sur le rapport, datées et signées chacune par sa main (le second ajout, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, huit cloches, rien de perdu"
     }
@@ -8951,7 +8951,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1543"
+      "clefQuelle": "src/modules/koordination/repository.js:1546"
      },
      {
       "was": "état final",
@@ -8988,7 +8988,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1543"
+      "clefQuelle": "src/modules/koordination/repository.js:1546"
      },
      "endzustand": "bearbeitungsHistorie porte neu→in_bearbeitung puis in_bearbeitung→erledigt (la seconde est rejouée sur l'état frais, son « von » est in_bearbeitung) ; statut final erledigt ; leseHistorie porte les deux lecteurs ; gelesenAm/gelesenVon du premier conservés ; une seule cloche bericht_gelesen"
     }
@@ -9286,7 +9286,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:849"
+      "clefQuelle": "src/modules/koordination/repository.js:852"
      },
      {
       "was": "état final",
@@ -9323,7 +9323,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:849"
+      "clefQuelle": "src/modules/koordination/repository.js:852"
      },
      "endzustand": "les deux messages sont dans le fil dans l'ordre d'écriture (le second, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, rien de perdu"
     }
@@ -9635,7 +9635,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2044"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2045"
      },
      {
       "was": "état final",
@@ -9674,7 +9674,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2044"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2045"
      },
      "endzustand": "le konto revient à zéro une seule fois (50 €) ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut bestaetigt"
     }
@@ -9773,7 +9773,7 @@
     "anker": [
      "dokument.archivieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1130 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
    }
   },
   {
@@ -9926,7 +9926,7 @@
     "anker": [
      "dokument.archivieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1130 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
    },
    "nach": [
     "2026-11-29|master|ohne-grund|dokumentAblage.archivieren#kontrolle"
@@ -10003,7 +10003,7 @@
     "anker": [
      "dokument.archivieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1130 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
    },
    "nach": [
     "2026-11-29|master|passage|dokumentAblage.archivieren#kontrolle"
@@ -10105,7 +10105,7 @@
     "anker": [
      "dokument.archivieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1130 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
    },
    "nach": [
     "2026-11-29|master|passage|dokumentAblage.archivieren#kontrolle"
@@ -10259,7 +10259,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.exportieren : ansicht « aucune », chemin « Dokument-Ansicht › PDF erzeugen (onExport reste câblé mais le bouton dokument.pdf montre PDF herunterladen) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.exportieren : ansicht « aucune », chemin « Dokument-Ansicht › PDF erzeugen (onExport reste câblé mais le bouton dokument.pdf montre PDF herunterladen) »"
    }
   },
   {
@@ -10334,7 +10334,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.exportieren : ansicht « aucune », chemin « Dokument-Ansicht › PDF erzeugen (onExport reste câblé mais le bouton dokument.pdf montre PDF herunterladen) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.exportieren : ansicht « aucune », chemin « Dokument-Ansicht › PDF erzeugen (onExport reste câblé mais le bouton dokument.pdf montre PDF herunterladen) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.exportieren#kontrolle"
@@ -10432,7 +10432,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.exportieren : ansicht « aucune », chemin « Dokument-Ansicht › PDF erzeugen (onExport reste câblé mais le bouton dokument.pdf montre PDF herunterladen) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.exportieren : ansicht « aucune », chemin « Dokument-Ansicht › PDF erzeugen (onExport reste câblé mais le bouton dokument.pdf montre PDF herunterladen) »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.exportieren#kontrolle"
@@ -10495,7 +10495,7 @@
     "anker": [
      "dokument.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1095 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r8",
@@ -10628,7 +10628,7 @@
     "anker": [
      "dokument.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1095 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r8",
@@ -10710,7 +10710,7 @@
     "anker": [
      "dokument.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1095 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r8",
@@ -10812,7 +10812,7 @@
     "anker": [
      "dokument.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1095 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.freigeben : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r8",
@@ -10977,7 +10977,7 @@
     "anker": [
      "dokument.whatsapp"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10",
@@ -11054,7 +11054,7 @@
     "anker": [
      "dokument.whatsapp"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10",
@@ -11155,7 +11155,7 @@
     "anker": [
      "dokument.whatsapp"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10",
@@ -11312,7 +11312,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10"
@@ -11402,7 +11402,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10"
@@ -11477,7 +11477,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10"
@@ -11557,7 +11557,7 @@
     "anker": [
      "dokument.korrektur-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r12",
@@ -11700,7 +11700,7 @@
     "anker": [
      "dokument.korrektur-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r12",
@@ -11783,7 +11783,7 @@
     "anker": [
      "dokument.korrektur-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r12",
@@ -11887,7 +11887,7 @@
     "anker": [
      "dokument.korrektur-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r12",
@@ -12039,7 +12039,7 @@
     "anker": [
      "dokument.rueckgabe-waehlen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1736 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
    }
   },
   {
@@ -12119,7 +12119,7 @@
     "anker": [
      "dokument.rueckgabe-waehlen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1736 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.rueckgabe#kontrolle"
@@ -12222,7 +12222,7 @@
     "anker": [
      "dokument.rueckgabe-waehlen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1736 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.rueckgabe#kontrolle"
@@ -12391,7 +12391,7 @@
     "anker": [
      "dokument.app-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1144 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r14"
@@ -12478,7 +12478,7 @@
     "anker": [
      "dokument.app-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1144 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r14"
@@ -12588,7 +12588,7 @@
     "anker": [
      "dokument.app-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1144 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r14"
@@ -12655,7 +12655,7 @@
     "anker": [
      "dokument.neue-version"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1169 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -12800,7 +12800,7 @@
     "anker": [
      "dokument.neue-version"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1169 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -12880,7 +12880,7 @@
     "anker": [
      "dokument.neue-version"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1169 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -12985,7 +12985,7 @@
     "anker": [
      "dokument.neue-version"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1169 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -13052,7 +13052,7 @@
     "anker": [
      "dokument.versenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -13198,7 +13198,7 @@
     "anker": [
      "dokument.versenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -13279,7 +13279,7 @@
     "anker": [
      "dokument.versenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -13381,7 +13381,7 @@
     "anker": [
      "dokument.versenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -22682,7 +22682,7 @@
     "anker": [
      "dokument.pdf"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1121 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1124 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.heruntergeladen : ansicht « aucune », chemin « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10"
@@ -24556,7 +24556,7 @@
     "anker": [
      "dokument.archivieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1130 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.archivieren : ansicht « plan », chemin « Akte › Dokument-Ansicht › Archivieren »"
    },
    "nach": [
     "2026-11-29|master|rechte-entzug|dokument_archivieren|gf#kontrolle"
@@ -24741,7 +24741,7 @@
     "anker": [
      "dokument.whatsapp"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1134 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1137 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geteilt : ansicht « plan », chemin « Akte › Dokument-Ansicht › Per WhatsApp »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r10",
@@ -24837,7 +24837,7 @@
     "anker": [
      "dokument.app-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1140 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1144 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versenden : ansicht « plan », chemin « Akte › Dokument-Ansicht › In der App senden »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r14"
@@ -26074,7 +26074,7 @@
     "anker": [
      "dokument.zurueck-an-manager"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
    },
    "funktion": [
     "U|ma-dokument|mad-r3",
@@ -27116,7 +27116,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:911"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:913"
      },
      {
       "was": "état final",
@@ -27153,7 +27153,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:911"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:913"
      },
      "endzustand": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
     }
@@ -31416,7 +31416,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1700"
+      "clefQuelle": "src/modules/koordination/repository.js:1703"
      },
      {
       "was": "état final",
@@ -31453,7 +31453,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1700"
+      "clefQuelle": "src/modules/koordination/repository.js:1703"
      },
      "endzustand": "la pièce est archivée une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, retrouve la pièce déjà archivée et rend le rapport sans écrire : une ligne de Verlauf ; le binaire reste au Datencenter"
     }
@@ -31674,7 +31674,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:906"
+      "clefQuelle": "src/modules/koordination/repository.js:909"
      },
      {
       "was": "état final",
@@ -31713,7 +31713,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:906"
+      "clefQuelle": "src/modules/koordination/repository.js:909"
      },
      "endzustand": "la tâche est supprimée une seule fois (motif du premier clic au Verlauf) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la tâche et est refusée"
     }
@@ -31840,7 +31840,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:2158"
+      "quelle": "src/modules/kraftstoff/repository.js:2159"
      },
      "gelesen": "une seule contre-écriture au konto, une seule paire de cloches, une seule ligne lohnabzug_storniert ; le second appel lit le statut storniert"
     },
@@ -32103,7 +32103,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2474"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2475"
      },
      {
       "was": "état final",
@@ -32142,7 +32142,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2474"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2475"
      },
      "endzustand": "la créance est rouverte une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut offen"
     }
@@ -32339,7 +32339,7 @@
     "anker": [
      "dokument.zurueck-an-manager"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
    },
    "funktion": [
     "U|ma-dokument|mad-r3",
@@ -32431,7 +32431,7 @@
     "anker": [
      "dokument.zurueck-an-manager"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
    },
    "funktion": [
     "U|ma-dokument|mad-r3",
@@ -32512,7 +32512,7 @@
     "anker": [
      "dokument.zurueck-an-manager"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
    },
    "funktion": [
     "U|ma-dokument|mad-r3",
@@ -33578,7 +33578,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -35423,7 +35423,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -35582,7 +35582,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -35668,7 +35668,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -35774,7 +35774,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung »"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -38816,7 +38816,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -40992,7 +40992,7 @@
     "anker": [
      "dokument.rueckgabe-waehlen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1736 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.rueckgabe#kontrolle"
@@ -42465,7 +42465,7 @@
     "anker": [
      "dokument.zurueck-an-manager"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.anManagerZurueck : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › An den LN-Manager zurück »"
    },
    "funktion": [
     "U|ma-dokument|mad-r3",
@@ -42740,7 +42740,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -43074,7 +43074,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1392 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -43284,7 +43284,7 @@
     "anker": [
      "dokument.korrektur-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1109 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1112 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.korrekturAnfordern : ansicht « plan », chemin « Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern) »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r12",
@@ -43353,7 +43353,7 @@
     "anker": [
      "dokument.neue-version"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1169 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.versionAnlegen : ansicht « plan », chemin « Akte › Dokument-Ansicht › Neue Version anlegen »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
@@ -43421,7 +43421,7 @@
     "anker": [
      "dokument.versenden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1156 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zustand : ansicht « plan », chemin « Akte › Dokument-Ansicht › Als gesendet markieren »"
    },
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"

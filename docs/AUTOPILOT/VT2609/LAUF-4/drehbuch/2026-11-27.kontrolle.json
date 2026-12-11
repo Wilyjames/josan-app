@@ -386,7 +386,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -665,7 +665,7 @@
     "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:467 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -2658,7 +2658,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1512"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1516"
      },
      {
       "was": "état final",
@@ -2695,7 +2695,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1512"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1516"
      },
      "endzustand": "les deux pannes (Reifendruck, Motorkontrollleuchte) sont au dossier du véhicule, chacune en panneStatus gemeldet : la seconde écriture, rejouée sur l'état frais, s'ajoute ; deux lignes panne_gemeldet"
     }
@@ -3000,7 +3000,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1094"
+      "clefQuelle": "src/modules/koordination/repository.js:1097"
      },
      {
       "was": "état final",
@@ -3039,7 +3039,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1094"
+      "clefQuelle": "src/modules/koordination/repository.js:1097"
      },
      "endzustand": "le Ziel est gemeldet une seule fois (note et auteur du premier) ; la seconde écriture, rejouée sur l'état frais, voit le Ziel déjà gemeldet et est refusée"
     }
@@ -3343,7 +3343,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1194"
+      "clefQuelle": "src/modules/koordination/repository.js:1197"
      },
      {
       "was": "état final",
@@ -3380,7 +3380,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1194"
+      "clefQuelle": "src/modules/koordination/repository.js:1197"
      },
      "endzustand": "le dernier verdict l'emporte : statut final verfehlt (entschiedenAm/Von de la seconde), mais erreichtAm/erreichtVon de la première atteinte restent sur le Ziel (le passé ne se réécrit pas, S74) ; deux lignes de Verlauf (offen→erreicht, erreicht→verfehlt), une cloche ziel_bewertet remplacée par son id fixe"
     }
@@ -3579,7 +3579,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3660,7 +3660,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3713,7 +3713,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:4129"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:4160"
      },
      {
       "was": "état final",
@@ -3752,7 +3752,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:4129"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:4160"
      },
      "endzustand": "le Beleg du premier onglet (250 €) tient seul, la différence de 50 € est portée une fois au konto ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -3773,7 +3773,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3944,7 +3944,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -4025,7 +4025,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -4130,7 +4130,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -4604,7 +4604,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -4749,7 +4749,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -4821,7 +4821,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -4920,7 +4920,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -5089,7 +5089,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1390 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -5166,7 +5166,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1390 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -5265,7 +5265,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1390 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -5334,7 +5334,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5479,7 +5479,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5556,7 +5556,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5655,7 +5655,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5812,7 +5812,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1500 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -5889,7 +5889,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1500 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -5987,7 +5987,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1500 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -7533,7 +7533,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -7624,7 +7624,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -7738,7 +7738,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -11749,7 +11749,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    }
   },
   {
@@ -11892,7 +11892,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|ohne-g0|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -11978,7 +11978,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -12084,7 +12084,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
@@ -14327,7 +14327,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -14403,7 +14403,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1390 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -14476,7 +14476,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -14558,7 +14558,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1500 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -14651,7 +14651,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -18007,7 +18007,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1259"
+      "clefQuelle": "src/modules/koordination/repository.js:1262"
      },
      {
       "was": "état final",
@@ -18044,7 +18044,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1259"
+      "clefQuelle": "src/modules/koordination/repository.js:1262"
      },
      "endzustand": "le Ziel est supprimé une seule fois (motif du premier clic) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus le Ziel et ne laisse que la ligne {unbekannt: true} ; rien d'autre ne change"
     }
@@ -19784,7 +19784,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    }
   },
   {
@@ -19923,7 +19923,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -20005,7 +20005,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
@@ -20106,7 +20106,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
@@ -25296,7 +25296,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
@@ -25801,7 +25801,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -25871,7 +25871,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:486 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -26118,7 +26118,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -26264,7 +26264,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
