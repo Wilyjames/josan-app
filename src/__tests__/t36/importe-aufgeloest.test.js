@@ -15,8 +15,11 @@ const DATEIEN = execFileSync("git", ["ls-files", "src"], { cwd: WURZEL, encoding
 const ENDUNGEN = ["", ".js", ".jsx", ".mjs", ".ts", ".tsx", "/index.js", "/index.jsx", "/index.ts"];
 const gibt = (abs) => ENDUNGEN.some((e) => existsSync(abs + e) && statSync(abs + e).isFile());
 
-export function relativeImporte(src) {
-  const ast = parse(src, { sourceType: "module", plugins: ["jsx", "typescript"] });
+// Le greffon « typescript » seulement pour .ts/.tsx : sous lui, Babel applique la règle TS « export { X } avant
+// l'import de X = non défini » — or en JavaScript (ESM) les imports sont hissés et `export { X }; import { X } …`
+// est valide (nachtragTerrainRepository.js, 1b269350b1). Un .js se lit comme du JavaScript, pas comme du TS.
+export function relativeImporte(src, datei = "") {
+  const ast = parse(src, { sourceType: "module", plugins: /\.tsx?$/.test(datei) ? ["jsx", "typescript"] : ["jsx"] });
   const out = [];
   const lauf = (n) => {
     if (!n || typeof n.type !== "string") return;
@@ -45,7 +48,7 @@ describe("T36 · imports relatifs résolus (statiques et import())", () => {
   it("aucun import relatif non résolu dans src (hors bancs)", () => {
     expect(DATEIEN.length).toBeGreaterThan(50);
     const fehlt = [];
-    for (const f of DATEIEN) for (const { spec, zeile } of relativeImporte(readFileSync(path.join(WURZEL, f), "utf8")))
+    for (const f of DATEIEN) for (const { spec, zeile } of relativeImporte(readFileSync(path.join(WURZEL, f), "utf8"), f))
       if (!gibt(path.resolve(WURZEL, path.dirname(f), spec.split("?")[0]))) fehlt.push(`${f}:${zeile} ${spec}`);
     expect(fehlt).toEqual([]);
   });

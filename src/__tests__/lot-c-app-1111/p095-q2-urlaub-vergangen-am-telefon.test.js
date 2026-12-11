@@ -4,12 +4,13 @@ import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
 import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../../modules/abwesenheit/arbeitStattUrlaub.js";
 import { isoDay } from "../../lib/dates.js";
+import { ft3Heute } from "../../lib/fixTranche3_1208.js";   // M3 08.12 tranche3 n°29 : « aujourd'hui » passe par ft3Heute(ft3()) — AUS = isoDay(new Date()), comme hier
 
 const code = zeile("if(teDatum){toast(datumFehlerWort(teDatum),\"err\");return;}");
 async function tor({ teTyp, teVon, antwort }) {
   const fragen = [];
   const weiter = await ausfuehren(`return (async()=>{${code}\nreturn "weiter";})();`, { teDatum: null, teTyp, teVon, toast: () => {}, datumFehlerWort: (x) => x, tt: (x) => x,
-    urlaubImVergangenen, URLAUB_VERGANGEN_TEXT, isoDay, frage: async (f) => { fragen.push(f); return antwort; } });
+    urlaubImVergangenen, URLAUB_VERGANGEN_TEXT, isoDay, ft3Heute, ft3: () => false, frage: async (f) => { fragen.push(f); return antwort; } });
   return { weiter: weiter === "weiter", fragen };
 }
 describe("LOT C · P095-Q2 — « ☎ Erfassen » demande avant d'écrire un Urlaub passé", () => {
