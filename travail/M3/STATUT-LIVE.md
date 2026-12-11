@@ -147,3 +147,9 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Groupes rot-e…k fusionnés : ~110 bancs rouges réparés (pins, bombes de date, régressions produit : backup mehrleistungen, S38 titres, libellés Verlauf, euro(), invalidations query, try/catch schalterAn, gleicherName).
 - Vérif 92 fichiers : 91/92 UTC et Berlin ; reste lauf4/liens ④⑩ (4 fiches LAUF 4 à écrire pour nachtragTerrainRepository) — confié (m3/rot-l-1211).
 - Inventaire clés c40bf39c7f vs carte prod : 34 non-AN, toutes C (refus propriétaire / verdicts antérieurs), sauf perf:huelle_leitstand_1123 (interrupteur de build, déjà AN : dg-m8 lancé avec PERF_HUELLE_LEITSTAND_1123=an). Rien d'autre à allumer.
+
+## 11.12 05:30Z — fin du tour des rouges (M3)
+- Prod : 5c473d1e04 (index-o0-_GLYi.js) depuis 05:02Z, paie IDENTIQUE, carte INCHANGÉE, 0 client_fehler. Avant : f3e9795535 (02:25Z, chaîne LAUF 4 + gate-sweep 619 portes).
+- Suite complète repassée par huitièmes (2..8 en entier) : groupes rot-l…p fusionnés (tests seuls, sauf texte clair des toasts Urlaubskonto/Nicht gelesen). Tête m3/glocke-leicht-1210 = merge rot-p (tests seuls, pas de redéploiement nécessaire).
+- Restent rouges hors cadre, par conception : bancs « TZ=Europe/Berlin attendu » lancés en UTC (lauf4/banc-*, p72), garde p015 hors lanceur-sur.sh, verw-c-sondes sans dist construit.
+- Clés : inventaire 11.12 = tout AN sauf refus propriétaire et verdicts C antérieurs.
