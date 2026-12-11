@@ -23378,7 +23378,7 @@
      "filter": {
       "key": "eq.state:nachtraege"
      },
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:100"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:104"
     }
    },
    "erwartet": {
@@ -23441,7 +23441,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "l'état ne double pas : le second appel fait l'union (nachweisVereinen, src/modules/projekte/nachtragTerrain.js:129-137), retrouve la même clé de LN et rend la même liste ; MAIS il réécrit le Nachtrag (l.100) et trace une seconde ligne nachtrag_nachweis_ergaenzt (l.102) : la porte n'a pas de clé de rejeu"
+     "gelesen": "rien ne double et rien ne se réécrit : le second appel fait l'union (nachweisVereinen, l.98 ; src/modules/projekte/nachtragTerrain.js:129-137), la compare au Nachweis déjà là et, sans rien de neuf, rend le Nachtrag avec unveraendert, sans sSet ni ligne nachtrag_nachweis_ergaenzt (l.99, l.106 ; rot-q 11.12.2026, avant, il réécrivait le Nachtrag et retraçait)"
     },
     {
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
@@ -23450,8 +23450,8 @@
      "zeile": "src/modules/projekte/nachtragTerrainRepository.js:93",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "rejouée avec les mêmes pièces, la porte rend le même Nachweis (l'union ne garde qu'un exemplaire par clé, dateiId ou nom, nachtragTerrain.js:126,133) ; une ligne nachtrag_nachweis_ergaenzt de plus à chaque appel (l.102)",
-     "quelle": "src/modules/projekte/nachtragTerrain.js:133"
+     "gelesen": "rejouée avec les mêmes pièces (ou une partie de ce qui est déjà là), la porte rend le Nachtrag tel quel avec unveraendert : ni écriture ni ligne nachtrag_nachweis_ergaenzt (l.99, l.106) ; une pièce neuve s'unit, s'écrit et trace une ligne, comme avant (l.100-107)",
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:99"
     },
     {
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
@@ -23461,7 +23461,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachtrag_nachweis_ergaenzt",
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:102"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:107"
     },
     {
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
@@ -23470,7 +23470,7 @@
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "G0 : joindre un Nachweis ne demande aucun motif ; la porte ne prend que l'id, les pièces et l'acteur (l.88)"
+     "erwartung": "G0 : joindre un Nachweis ne demande aucun motif ; la porte ne prend que l'id, les pièces et l'acteur (l.90)"
     },
     {
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
@@ -23479,7 +23479,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : la porte n'envoie aucun avis (aucun appel glocke dans son corps, l.88-107) ; le Projektmanager voit le Nachweis à la carte du Nachtrag, sans cloche"
+     "erwartung": "N0 : la porte n'envoie aucun avis (aucun appel glocke dans son corps, l.90-112) ; le Projektmanager voit le Nachweis à la carte du Nachtrag, sans cloche"
     },
     {
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
@@ -23488,7 +23488,7 @@
      "grund": "W1",
      "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
      "ergebnis": "ok",
-     "erwartung": "W1 contredit par la source : pruefen(wacheTerrain, \"nachtragNachweisErgaenzen\") (l.89) juge le droit AVANT toute lecture ; un profil réel sans « nachtrag » ni « nachtrag_nachweis » (p.ex. statistiker) est refusé par torWache(\"nachtrag_nachweis\") (l.27) : « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Nachtrag-Nachweis & Mehrleistung (Einsatz)“ nicht schreiben » (src/lib/torwache.js:80) ; rien n'est écrit"
+     "erwartung": "W1 contredit par la source : pruefen(wacheTerrain, \"nachtragNachweisErgaenzen\") (l.91) juge le droit AVANT toute lecture ; un profil réel sans « nachtrag » ni « nachtrag_nachweis » (p.ex. statistiker) est refusé par torWache(\"nachtrag_nachweis\") (l.27) : « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Nachtrag-Nachweis & Mehrleistung (Einsatz)“ nicht schreiben » (src/lib/torwache.js:80) ; rien n'est écrit"
     },
     {
      "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
@@ -23560,11 +23560,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:100"
+      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:104"
      },
      {
       "was": "état final",
-      "wert": "les deux onglets joignent le même LN : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.91-93), fait l'union avec ce que le premier a écrit (l.96) ; le Nachtrag porte UNE fois 23.11-29.11.26|2|3 dans lnIds, rien n'est perdu ni doublé"
+      "wert": "les deux onglets joignent le même LN : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.93-95), fait l'union avec ce que le premier a écrit (l.98), n'y trouve rien de neuf et rend sans écrire ni tracer (l.99, l.106) ; le Nachtrag porte UNE fois 23.11-29.11.26|2|3 dans lnIds, une seule ligne nachtrag_nachweis_ergaenzt, rien n'est perdu ni doublé"
      }
     ]
    },
@@ -23597,9 +23597,9 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:100"
+      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:104"
      },
-     "endzustand": "les deux onglets joignent le même LN : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.91-93), fait l'union avec ce que le premier a écrit (l.96) ; le Nachtrag porte UNE fois 23.11-29.11.26|2|3 dans lnIds, rien n'est perdu ni doublé"
+     "endzustand": "les deux onglets joignent le même LN : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.93-95), fait l'union avec ce que le premier a écrit (l.98), n'y trouve rien de neuf et rend sans écrire ni tracer (l.99, l.106) ; le Nachtrag porte UNE fois 23.11-29.11.26|2|3 dans lnIds, une seule ligne nachtrag_nachweis_ergaenzt, rien n'est perdu ni doublé"
     }
    ],
    "deckt": [
@@ -31439,7 +31439,7 @@
      "filter": {
       "key": "eq.state:mehrleistungen"
      },
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:79"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:80"
     }
    },
    "erwartet": {
@@ -31502,7 +31502,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "une seule écriture : le second appel relit la Mehrleistung dans la file (l.71-73), la trouve déjà liée au même Nachtrag et la rend sans sSet (l.75) ; MAIS la ligne mehrleistung_uebernommen est écrite une seconde fois (l.81, hors de la condition)"
+     "gelesen": "une seule écriture, une seule ligne mehrleistung_uebernommen : le second appel relit la Mehrleistung dans la file (l.71-73), la trouve déjà liée au même Nachtrag (l.75) et la rend avec schonVorhanden (l.82), sans sSet ni trace (rot-q 11.12.2026 ; avant, la ligne s'écrivait une seconde fois, hors de la condition)"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungUebernehmen",
@@ -31511,7 +31511,7 @@
      "zeile": "src/modules/projekte/nachtragTerrainRepository.js:73",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "rejouée avec le même nachtragId, la porte rend la Mehrleistung déjà liée sans la réécrire (l.75), et trace une ligne mehrleistung_uebernommen de plus (l.81) ; rejouée avec un AUTRE nachtragId, elle relie la Mehrleistung au nouveau Nachtrag (l.76-79) : aucun contrôle du statut « uebernommen »",
+     "gelesen": "rejouée avec le même nachtragId, la porte rend la Mehrleistung déjà liée, avec schonVorhanden, sans la réécrire ni la retracer (l.75, l.82) ; rejouée avec un AUTRE nachtragId, elle refuse avant toute écriture : « Diese Mehrleistung ist schon in den Nachtrag {Nr} übernommen, sie kann nicht in einen zweiten Nachtrag übernommen werden » (l.76) ; le lien au premier Nachtrag reste (rot-q 11.12.2026)",
      "quelle": "src/modules/projekte/nachtragTerrainRepository.js:75"
     },
     {
@@ -31522,7 +31522,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "mehrleistung_uebernommen",
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:81"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:83"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungUebernehmen",
@@ -31540,7 +31540,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "N0 : la porte n'envoie aucun avis (aucun appel glocke dans son corps, l.67-85) ; l'Einsatzleitung qui a déclaré la Mehrleistung n'en reçoit aucun de ce geste"
+     "erwartung": "N0 : la porte n'envoie aucun avis (aucun appel glocke dans son corps, l.67-87) ; l'Einsatzleitung qui a déclaré la Mehrleistung n'en reçoit aucun de ce geste"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungUebernehmen",
@@ -31578,7 +31578,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Projektmanagement : la reprise d'une Mehrleistung « gemeldet » dans un Nachtrag par le Projektmanager : statut « uebernommen », nachtragId, nachtragNr, uebernommenVon, uebernommenTs dans state:mehrleistungen (src/modules/projekte/nachtragTerrainRepository.js:76-79) ; le Nachtrag lui-même est saisi juste avant par projekteRepository.nachtragErfassen (MehrleistungenListe.jsx:30-31) (nachtragTerrainRepository.mehrleistungUebernehmen), passage du geste",
+   "text": "Projektmanagement : la reprise d'une Mehrleistung « gemeldet » dans un Nachtrag par le Projektmanager : statut « uebernommen », nachtragId, nachtragNr, uebernommenVon, uebernommenTs dans state:mehrleistungen (src/modules/projekte/nachtragTerrainRepository.js:77-80) ; le Nachtrag lui-même est saisi juste avant par projekteRepository.nachtragErfassen (MehrleistungenListe.jsx:30-31) (nachtragTerrainRepository.mehrleistungUebernehmen), passage du geste",
    "rezept": {
     "schirm": "projekte",
     "anker": [
@@ -31619,11 +31619,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:mehrleistungen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:79"
+      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:80"
      },
      {
       "was": "état final",
-      "wert": "une seule liaison de la Mehrleistung à N-001 (celle du premier onglet, uebernommenVon/uebernommenTs) : le second, rejoué dans la file de state:mehrleistungen sur l'état frais (l.71-73), la trouve liée au même Nachtrag et rend sans écrire (l.75) ; deux lignes mehrleistung_uebernommen au Verlauf (l.81)"
+      "wert": "une seule liaison de la Mehrleistung à N-001 (celle du premier onglet, uebernommenVon/uebernommenTs) : le second, rejoué dans la file de state:mehrleistungen sur l'état frais (l.71-73), la trouve liée au même Nachtrag et rend sans écrire ni tracer (l.75, l.82) ; une seule ligne mehrleistung_uebernommen au Verlauf (l.83)"
      }
     ]
    },
@@ -31656,9 +31656,9 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:mehrleistungen",
-      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:79"
+      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:80"
      },
-     "endzustand": "une seule liaison de la Mehrleistung à N-001 (celle du premier onglet, uebernommenVon/uebernommenTs) : le second, rejoué dans la file de state:mehrleistungen sur l'état frais (l.71-73), la trouve liée au même Nachtrag et rend sans écrire (l.75) ; deux lignes mehrleistung_uebernommen au Verlauf (l.81)"
+     "endzustand": "une seule liaison de la Mehrleistung à N-001 (celle du premier onglet, uebernommenVon/uebernommenTs) : le second, rejoué dans la file de state:mehrleistungen sur l'état frais (l.71-73), la trouve liée au même Nachtrag et rend sans écrire ni tracer (l.75, l.82) ; une seule ligne mehrleistung_uebernommen au Verlauf (l.83)"
     }
    ],
    "deckt": [
@@ -31858,7 +31858,7 @@
      "filter": {
       "key": "eq.state:nachtraege"
      },
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:100"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:104"
     }
    },
    "erwartet": {
@@ -37173,7 +37173,7 @@
      "filter": {
       "key": "eq.state:mehrleistungen"
      },
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:79"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:80"
     }
    },
    "erwartet": {

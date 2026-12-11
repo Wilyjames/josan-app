@@ -14497,8 +14497,8 @@
    },
    "erwartet": {
     "ergebnis": "ok",
-    "zaehlt": "aucun verrou de mois : pruefen (l.111, corps l.34-38) ne juge que l'interrupteur et le droit, et la porte n'écrit que mehrleistungBestaetigt { von, rolle, ts } (l.118), ni date de prestation ni montant. Le 03.12, après la clôture de novembre, confirmer la Mehrleistung d'un Nachtrag de novembre (N-002, saisi le 26.11) passe : le Nachtrag relu porte mehrleistungBestaetigt",
-    "quelle": "src/modules/projekte/nachtragTerrainRepository.js:111"
+    "zaehlt": "aucun verrou de mois : pruefen (l.116, corps l.34-38) ne juge que l'interrupteur et le droit, et la porte n'écrit que mehrleistungBestaetigt { von, rolle, ts } (l.123), ni date de prestation ni montant. Le 03.12, après la clôture de novembre, confirmer la Mehrleistung d'un Nachtrag de novembre (N-002, saisi le 26.11) passe : le Nachtrag relu porte mehrleistungBestaetigt",
+    "quelle": "src/modules/projekte/nachtragTerrainRepository.js:116"
    },
    "lesen": [
     {
@@ -14643,8 +14643,8 @@
    },
    "erwartet": {
     "ergebnis": "ok",
-    "zaehlt": "aucun verrou de mois : pruefen (l.89, corps l.34-38) ne juge que l'interrupteur et le droit ; la porte n'écrit que dateien, einsaetze et lnIds du Nachtrag (l.96), ni date de prestation ni montant. Le 03.12, après la clôture de novembre, joindre la pièce PDF du LN de B03 du 26.11 passe : le Nachtrag relu la porte dans dateien",
-    "quelle": "src/modules/projekte/nachtragTerrainRepository.js:89"
+    "zaehlt": "aucun verrou de mois : pruefen (l.91, corps l.34-38) ne juge que l'interrupteur et le droit ; la porte n'écrit que dateien, einsaetze et lnIds du Nachtrag (l.98), ni date de prestation ni montant. Le 03.12, après la clôture de novembre, joindre la pièce PDF du LN de B03 du 26.11 passe : le Nachtrag relu la porte dans dateien",
+    "quelle": "src/modules/projekte/nachtragTerrainRepository.js:91"
    },
    "lesen": [
     {
@@ -21626,7 +21626,7 @@
    },
    "erwartet": {
     "ergebnis": "ok",
-    "zaehlt": "aucun verrou de mois : pruefen (l.68, corps l.34-38) ne juge que l'interrupteur et le droit ; la porte n'écrit que le statut et le lien au Nachtrag (l.76-77), ni date de prestation ni montant. Le 03.12, après la clôture de novembre, la Mehrleistung datée du 28.11 est reprise : relue « uebernommen », liée à N-001",
+    "zaehlt": "aucun verrou de mois : pruefen (l.68, corps l.34-38) ne juge que l'interrupteur et le droit ; la porte n'écrit que le statut et le lien au Nachtrag (l.77-78), ni date de prestation ni montant. Le 03.12, après la clôture de novembre, la Mehrleistung datée du 28.11 est reprise : relue « uebernommen », liée à N-001",
     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:68"
    },
    "lesen": [

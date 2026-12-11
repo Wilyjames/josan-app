@@ -20228,7 +20228,7 @@
      "filter": {
       "key": "eq.state:nachtraege"
      },
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:120"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:125"
     }
    },
    "erwartet": {
@@ -20291,7 +20291,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "une seule confirmation, une seule ligne mehrleistung_bestaetigt, une seule cloche ml-best:<id> : le second appel relit le Nachtrag dans la file (sSeriell, l.113-115), le trouve déjà confirmé (l.117) et le rend sans écrire, sans trace ni cloche (l.122)"
+     "gelesen": "une seule confirmation, une seule ligne mehrleistung_bestaetigt, une seule cloche ml-best:<id> : le second appel relit le Nachtrag dans la file (sSeriell, l.118-120), le trouve déjà confirmé (l.122) et le rend sans écrire, sans trace ni cloche (l.127)"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20300,8 +20300,8 @@
      "zeile": "src/modules/projekte/nachtragTerrainRepository.js:115",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "gelesen": "rejouée sur le même Nachtrag, la porte trouve mehrleistungBestaetigt déjà posé et le rend tel quel (l.117, l.122) : la première main, le premier rôle et la première heure restent ; rien n'est réécrit",
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:117"
+     "gelesen": "rejouée sur le même Nachtrag, la porte trouve mehrleistungBestaetigt déjà posé et le rend tel quel (l.122, l.127) : la première main, le premier rôle et la première heure restent ; rien n'est réécrit",
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:122"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20311,7 +20311,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "mehrleistung_bestaetigt",
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:123"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:128"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20331,7 +20331,7 @@
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "G0 : confirmer ne demande aucun motif ; la porte ne prend que l'id du Nachtrag, l'acteur et son rôle (l.110)"
+     "erwartung": "G0 : confirmer ne demande aucun motif ; la porte ne prend que l'id du Nachtrag, l'acteur et son rôle (l.115)"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20340,7 +20340,7 @@
      "grund": "W1",
      "bedeutung": "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
      "ergebnis": "ok",
-     "erwartung": "W1 contredit par la source : pruefen(wacheTerrain, \"mehrleistungBestaetigen\") (l.111) juge le droit AVANT toute lecture ; un profil réel sans « nachtrag » ni « nachtrag_nachweis » (p.ex. statistiker) est refusé par torWache(\"nachtrag_nachweis\") (l.27) : « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Nachtrag-Nachweis & Mehrleistung (Einsatz)“ nicht schreiben » (src/lib/torwache.js:80) ; rien n'est écrit"
+     "erwartung": "W1 contredit par la source : pruefen(wacheTerrain, \"mehrleistungBestaetigen\") (l.116) juge le droit AVANT toute lecture ; un profil réel sans « nachtrag » ni « nachtrag_nachweis » (p.ex. statistiker) est refusé par torWache(\"nachtrag_nachweis\") (l.27) : « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Nachtrag-Nachweis & Mehrleistung (Einsatz)“ nicht schreiben » (src/lib/torwache.js:80) ; rien n'est écrit"
     },
     {
      "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
@@ -20369,7 +20369,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Einsatzleitung : la confirmation de l'Einsatzleitung qu'une Mehrleistung reprise dans un Nachtrag a bien été faite : le champ mehrleistungBestaetigt { von, rolle, ts } du Nachtrag dans state:nachtraege (src/modules/projekte/nachtragTerrainRepository.js:118), posé une seule fois ; ni montant, ni statut, ni décision (nachtragTerrainRepository.mehrleistungBestaetigen), passage du geste",
+   "text": "Einsatzleitung : la confirmation de l'Einsatzleitung qu'une Mehrleistung reprise dans un Nachtrag a bien été faite : le champ mehrleistungBestaetigt { von, rolle, ts } du Nachtrag dans state:nachtraege (src/modules/projekte/nachtragTerrainRepository.js:123), posé une seule fois ; ni montant, ni statut, ni décision (nachtragTerrainRepository.mehrleistungBestaetigen), passage du geste",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -20408,11 +20408,11 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:120"
+      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:125"
      },
      {
       "was": "état final",
-      "wert": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.113-115), la trouve posée et rend sans écrire (l.117, l.122) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
+      "wert": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.118-120), la trouve posée et rend sans écrire (l.122, l.127) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
      }
     ]
    },
@@ -20445,9 +20445,9 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:120"
+      "clefQuelle": "src/modules/projekte/nachtragTerrainRepository.js:125"
      },
-     "endzustand": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.113-115), la trouve posée et rend sans écrire (l.117, l.122) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
+     "endzustand": "le Nachtrag garde la confirmation du premier onglet (von, rolle, ts) : le second, rejoué dans la file de state:nachtraege sur l'état frais (l.118-120), la trouve posée et rend sans écrire (l.122, l.127) ; une seule ligne mehrleistung_bestaetigt, une seule cloche"
     }
    ],
    "deckt": [
@@ -22982,7 +22982,7 @@
      "filter": {
       "key": "eq.state:nachtraege"
      },
-     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:120"
+     "quelle": "src/modules/projekte/nachtragTerrainRepository.js:125"
     }
    },
    "erwartet": {
