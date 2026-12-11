@@ -4,14 +4,15 @@ import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { startadressenMutation, startadressenAnzahl } from "../../modules/schale/startadressen.js";
 
-const code = block("onSpeichern={async(maWerte,bauWerte)=>{", 'toast(`${biOffen.length} ${tt("Baustellen-Adressen unterwegs")}`,"info");}}');
+// bd391de374 (app:fix_tranche3_1208) : la ligne finit désormais par le toast « Monat gesperrt » sous ft3() — ft3 injecté AUS (la base).
+const code = block("onSpeichern={async(maWerte,bauWerte)=>{", 'toast(`${bi.length-biOffen.length} ${tt("Baustellen-Adressen nicht gespeichert — Monat gesperrt")}`,"warn");}}');
 const koerper = code.slice(code.indexOf("onSpeichern={") + "onSpeichern={".length, code.lastIndexOf("}}") + 1);
 
 async function speichern(maWerte, frisch) {
   const toasts = [];
   const fn = ausfuehren(`return (${koerper});`, { startadressenAnzahl, startadressenMutation, tt: (x) => x, toast: (t, a) => toasts.push([t, a]),
     mutiereStammdaten: async (mutation) => mutation(frisch), schreibFehlerText: (e) => String(e), clean: (s) => String(s || "").trim(),
-    week: { blocks: [] }, tagGeplant: () => false, tagGesperrt: () => false, mut: () => {}, setAdrOffen: () => {} });
+    ft3: () => false, week: { blocks: [] }, tagGeplant: () => false, tagGesperrt: () => false, mut: () => {}, setAdrOffen: () => {} });
   await fn(maWerte, {});
   return toasts;
 }
