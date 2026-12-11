@@ -31,11 +31,15 @@ const T6ABIS = ["20261204202210_netz_signal_regler_waechter_tage", "202612042022
 const NEU = [...T15BIS, ...T6ABIS];
 // M40-P8 (06.12, réponse M10 Q3) : posée APRÈS l'int7, elle redéfinit netz_plan_s80_fakten (202140). Elle fait partie de la chaîne
 // jouée ici : absente du monde SANS, inverse jouée EN PREMIER à rebours, rejouée EN DERNIER. Les 7 et leurs exigences ne changent pas.
-const APRES_I7 = ["20261206100000_netz_s80_objet_stable"];
+// rot-m (11.12, PIN) : 20261208003400 (LN Offenbach ④) exige netz_plan_js_wahr de 202100 (garde P0001 « doit être posée avant ») :
+// un monde SANS la chaîne ne peut pas la poser. Elle est donc traitée comme 100000 : absente du monde SANS, inverse jouée EN
+// PREMIER à rebours (refuse 55000 sous sa clé ln:offenbach_signal_1208), rejouée EN DERNIER. Les 7 et leurs exigences ne changent pas.
+const APRES_I7 = ["20261206100000_netz_s80_objet_stable", "20261208003400_ln_offenbach_signal"];
 const CHAINE = [...NEU, ...APRES_I7];
 const CLE = Object.fromEntries([...T15BIS.map((m) => [m, "netz:signale_server_plan_1204"]),
   [T6ABIS[0], "zwilling:signal_regler_1204"], [T6ABIS[1], "netz:material_lage_1204"]]);
 CLE[APRES_I7[0]] = "netz:signale_server_plan_1204";   // M40-P8 (06.12) : l'inverse de 20261206100000 refuse sous la même clé
+CLE[APRES_I7[1]] = "ln:offenbach_signal_1208";   // rot-m (11.12) : l'inverse de 20261208003400 refuse sous sa propre clé
 const MIG = (m) => `supabase/migrations/${m}.sql`;
 const INV = (m) => `supabase/rollback/${m}_inverse.sql`;
 // 201910 : blob 11a631ab65 de l'int6 (= int5 finale) ; l'ancienne (a35f9cdcdb) ne doit pas revenir
