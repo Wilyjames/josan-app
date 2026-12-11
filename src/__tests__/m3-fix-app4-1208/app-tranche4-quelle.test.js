@@ -222,7 +222,9 @@ describe("n°25 · un Verlauf non écrit se dit (AN), silence d'hier (AUS)", () 
 
 describe("n°30 / n°41 / n°43 / n°44 / n°39 / n°40 · gestes", () => {
   it("n°30 : sur !tor.ok le modal reste ouvert sous AN", () => {
-    expect(APP).toContain('if(!tor.ok){toast(tt("Nicht gespeichert"),"err");if(!FIX4())setModal(null);return;}');
+    // ma-audit-fix-1208 G1 : le refus rend en plus {ok:false,fehler} à la feuille (qui le dit) — la porte n°30 est intacte :
+    // AN, le modal reste ouvert ; AUS, il se ferme comme hier.
+    expect(APP).toContain('if(!tor.ok){toast(tt("Nicht gespeichert"),"err");if(!FIX4())setModal(null);return{ok:false,fehler:tt("Nicht gespeichert")};}');
   });
   it("n°41 : AN écrit par fonction (un message arrivé entre-temps reste) ; AUS = le tableau d'hier", () => {
     const src = ausdruck("setMsgs(FIX4()?", "setMsgs(".length);
