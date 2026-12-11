@@ -23,11 +23,13 @@ describe("LOT C · P015-F1 — un refus de la porte se dit", () => {
   });
 });
 describe("LOT C · P095-F2 — le message de refus survit à une collision", () => {
-  const code = block("if(status===\"abgelehnt\"&&a){const m=maByName(data&&data.stammdaten,a.name);", "ts:new Date().toISOString(),rd:true,rm:false}");
+  // f62359f0df (ma-audit-fix-1208 G4) : la fiche se trouve par maVonAntrag (maId d'abord, nom en repli), le refus sonne aussi (G3, notificationsRepository.sende) ;
+  // bd391de374 : l'échec du message se dit sous ft3 — injectés : maVonAntrag au même rôle que maByName, ft3 AUS, sende sans effet.
+  const code = block("if(status===\"abgelehnt\"&&a){const m=maVonAntrag(a,data&&data.stammdaten);", "ts:new Date().toISOString(),rd:true,rm:false}");
   async function ablehnen({ erstesOk }) {
     let liste = [{ id: "alt-1", text: "déjà là" }]; let rufe = 0;
     const setMsgs = (f) => { rufe++; if (rufe === 1 && !erstesOk) { f(liste); return Promise.resolve(false); } liste = f(rufe === 1 ? liste : [...liste, { id: "fremd-2", text: "arrivé entre-temps" }]); return Promise.resolve(true); };
-    ausfuehren(code, { status: "abgelehnt", a: { id: "a1", name: "Test Person", von: "2026-11-20", bis: "2026-11-24" }, data: { stammdaten: {} }, maByName: () => ({ id: "m1", sprache: "de" }),
+    ausfuehren(code, { status: "abgelehnt", a: { id: "a1", name: "Test Person", von: "2026-11-20", bis: "2026-11-24" }, data: { stammdaten: {} }, maVonAntrag: () => ({ id: "m1", sprache: "de" }), ft3: () => false, toast: () => {}, tt: (x) => x, notificationsRepository: { sende: async () => {} },
       tor: { antraege: [{ id: "a1", entschieden: "2026-11-11T09:00:00.000Z" }] }, msgs: [], grund: "Besetzung", ttFor: (_l, x) => x, berlinDatum, nachrichtEinfuegen, setMsgs, uid: () => "zufall" });
     await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, 0));
     return { liste, rufe };
