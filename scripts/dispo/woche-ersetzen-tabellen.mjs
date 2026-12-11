@@ -80,7 +80,7 @@ import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
 //  blanc AVANT, trace APRÈS, sinon fichier de secours et rc 1.
 import { verlaufAnhaengen, verlaufPorte, verlaufProbe, akteurPruefen, Ende as RahmenEnde } from "../reparatur/_rahmen.mjs";
 import { secoursSchreiben } from "../lib/verlaufSecours.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen, namenTabellenAusZeilen, IMPORT_KONFIG_SQL } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen, namenTabellenAusZeilen, IMPORT_KONFIG_SQL, READ_FROM_SQL, gProjektnrAusReadFrom, DISPO_G_PROJEKTNR_KEY } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
 import { uid, clean } from "../../src/lib/format.js";
@@ -225,7 +225,11 @@ async function main() {
   const montagIso = `20${m[3]}-${m[2]}-${m[1]}`;
   const sonntag = new Date(Date.UTC(+`20${m[3]}`, +m[2] - 1, +m[1] + 6)).toISOString().slice(0, 10);
 
-  const lese = dispoLesen(wb, { von: montagIso, bis: sonntag });
+  //  dispo:g_projektnr_1211 : l'interrupteur du MONDE VISÉ (app_config.read_from,
+  //  lecture seule) — AN, « Infrago G011513011 » remplit `pnr` du jour.
+  const gProjektnr = gProjektnrAusReadFrom(await sql(welt, READ_FROM_SQL));
+  console.log(`${DISPO_G_PROJEKTNR_KEY} : ${gProjektnr ? "an" : "aus"}`);
+  const lese = dispoLesen(wb, { von: montagIso, bis: sonntag, gProjektnr });
   const wochen = (lese.wochen || []).filter((w) => w.montag === montagIso);
   if (wochen.length !== 1) { console.error(`REFUS : le classeur rend ${wochen.length} onglet(s) pour le lundi ${montagIso}. Rien n'est touché.`); process.exit(2); }
   const ausKlassor = wochen[0];
