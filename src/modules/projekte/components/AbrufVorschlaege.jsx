@@ -24,6 +24,7 @@
 // ============================================================
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
 import { sGetStand } from "../../../lib/storage.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
@@ -158,7 +159,13 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, on
                     onClick={async () => {
                       if (!abruf || laeuft) return;
                       setLaeuft(v.ln);
-                      try { await onLos(abrufHinzufuegen(abruf)); } finally { setLaeuft(""); }
+                      try { await onLos(abrufHinzufuegen(abruf)); } finally {
+                        setLaeuft("");
+                        // 11.12.2026 · rot-i (n°39, banc interaktion.invalidation-clefs) : la racine propre de D1 n'avait AUCUNE
+                        // invalidation ciblée. Après « Übernehmen », les LN sont relus tout de suite (pas dans 30 s) : un LN retiré
+                        // ou refait entre-temps est signalé (abrufAbweichungen) sur la donnée fraîche. Lecture seule, rien d'écrit.
+                        queryClient.invalidateQueries({ queryKey: ["ln-abruf-dokumente"] });
+                      }
                     }}>{uebernehmenText(n)}</button>
                 </div>
               </li>
