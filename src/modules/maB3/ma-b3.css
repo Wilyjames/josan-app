@@ -106,6 +106,12 @@
 .maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 /* NUIT 21.11 n°190 (kraftstoff:beleg_verlust_warnung_1121) : la case « Ich habe verstanden … » — cible du pouce --mx-ziel (44 px) portée par une classe, pas de px dans le JSX (banc responsive) */
 .maapp .mx-tk-verlust-haken{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);cursor:pointer}
+/* AUDIT 08.12 (a, clé fuhrpark:audit_fix_1208) — Notfall-Tankung « Getankt am » : `.maapp .mx-fld input` repeignait
+   l'encre de l'input natif de DatumFeld (la règle de la maison la rend transparente sous le calque) : le gabarit du
+   navigateur et le calque « Datum wählen » se superposaient. Ici seulement : l'input redevient transparent, lisible au focus. */
+.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]{color:transparent;caret-color:transparent}
+.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]:focus{color:var(--tinte);caret-color:auto}
+
 /* 18.11.2026 · HOTFIX DESIGN (propriétaire, capture de l'écran Tank au téléphone) — « Ohne Anfrage getankt? »
    (TankMa.jsx, `mx-btn line mx-hcta`, data-a="tkNotfall") n'est plus un 2e bloc BLANC dans le héros sombre .mx-tkh :
    un bouton « ghost » du langage des tuiles .mx-hst (fond à peine clair, bord fin clair, texte clair) et une pompe
@@ -116,9 +122,3 @@
 .maapp .mx-tkh .mx-btn.line.mx-hcta:active{transform:scale(.98)}
 .maapp .mx-tkh .mx-btn.line.mx-hcta:focus-visible{outline:calc(var(--sp-1) / 2) solid var(--mx-gold);outline-offset:calc(var(--sp-1) / 2)}
 .maapp .mx-tkh .mx-btn.line.mx-hcta::before{content:"";flex:none;width:calc(var(--sp-4) + var(--sp-1));height:calc(var(--sp-4) + var(--sp-1));background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18%27/%3E%3Cpath d=%27M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5%27/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18%27/%3E%3Cpath d=%27M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5%27/%3E%3C/svg%3E") center / contain no-repeat}
-
-/* AUDIT 08.12 (a, clé fuhrpark:audit_fix_1208) — Notfall-Tankung « Getankt am » : `.maapp .mx-fld input` repeignait
-   l'encre de l'input natif de DatumFeld (la règle de la maison la rend transparente sous le calque) : le gabarit du
-   navigateur et le calque « Datum wählen » se superposaient. Ici seulement : l'input redevient transparent, lisible au focus. */
-.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]{color:transparent;caret-color:transparent}
-.maapp .mx-fld .datum-feld.fp1208-datum input[type=date]:focus{color:var(--tinte);caret-color:auto}
