@@ -50,7 +50,7 @@ import { bestaetigungsZiel, nichtBestaetigtText } from "../bestaetigungsZiel.js"
 import { kmOffenText } from "../kmOffen.js";
 import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 import { istOffline } from "../freigabeQuittung.js";
-import { IC } from "../../ma-design/icons.jsx";
+import { IC } from "../../ma-design/icons.jsx"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
 const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
 
@@ -695,7 +695,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   }, [me && me.start]);
 
   return (
-    <div className="kfs">
+    <div className="kfs" {...kfDesignAttr()}>
       {/* ---- Tête premium : progression 5 étapes ---- */}
       <div className="kfs-head no-print">
         {SCHRITTE.map((s, i) => {
@@ -1064,7 +1064,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               {routenPunkte(entwurf).map((p, i) => (
                 <div key={i} className={"kf-pt " + p.art}>
                   <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-                  <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                  <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
                 </div>
               ))}
               {entwurf.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}

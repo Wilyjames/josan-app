@@ -41,7 +41,7 @@ import { gleicherName } from "../../../lib/format.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
 import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
 import { antwortLage } from "../../../lib/antwortzeit.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { kfDesignAn } from "../kfDesign1211.js"; // AUD-D10-301 (04.11.2026)
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -327,7 +327,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         {routenPunkte(a).map((p, i) => (
           <div key={i} className={"kf-pt " + p.art}>
             <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-            <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+            <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
           </div>
         ))}
         {a.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}

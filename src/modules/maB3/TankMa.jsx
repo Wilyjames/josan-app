@@ -23,7 +23,7 @@ import TankBlattFil from "./TankBlattFil.jsx";
 import TankBelegAkte from "./TankBelegAkte.jsx"; import { markeText } from "../kraftstoff/belegStellvertretend.js";   // M3 27.11 : la marque « im Auftrag » sur SA transaction (rien sans marque)
 import { letzteAblehnung } from "../kraftstoff/belegAblehnen.js";   // M3 28.11 : « abgelehnt: <Grund> » sur SA transaction (rien sans refus)
 import { TankBlattNotfall, TankMaAktionen } from "./TankNachtraeglich.jsx"; import { nachtraeglichAn } from "../kraftstoff/maNachtraeglich.js";   // T04 (12.11) : derrière read_from["kraftstoff:ma_nachtraeglich"] = "ein", AUS = rien de monté
-import { korrekturAn, korrigierbar } from "../kraftstoff/anfrageKorrektur.js"; import "./ma-b3.css";   // HOTFIX TANK (C) 13.11 : derrière read_from["kraftstoff:anfrage_korrektur"] = "ein", AUS = rien de neuf
+import { korrekturAn, korrigierbar } from "../kraftstoff/anfrageKorrektur.js"; import "./ma-b3.css"; import { kfDesignAttr } from "../kraftstoff/kfDesign1211.js"; import "../kraftstoff/kf-design-1211.css"; /* HOTFIX 11.12 kraftstoff:design_1211 */   // HOTFIX TANK (C) 13.11 : derrière read_from["kraftstoff:anfrage_korrektur"] = "ein", AUS = rien de neuf
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
 const tagKurz = (a) => {
@@ -301,7 +301,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
         </section>
   );
   return (
-    <div>
+    <div {...kfDesignAttr()}>
       {mitKopf && (
       <header className="mx-top">
         <span className="mx-hi">

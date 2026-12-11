@@ -446,7 +446,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
-    <div className="kf-liste">
+    <div className="kf-liste" {...kfDesignAttr()}>
       {/* ---- Mon saldo (dérivé des bewegungen, §2.3) ---- */}
       <div className={"kf-saldo" + (saldo < 0 ? " neg" : "")}>
         <div className="kf-saldo-l">
@@ -534,7 +534,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
               {routenPunkte(a).map((p, i) => (
                 <div key={i} className={"kf-pt " + p.art}>
                   <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
-                  <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                  <span>{p.adresse}{p.grund ? (kfDesignAn() ? <em>{p.grund}</em> : <em> — {p.grund}</em>) : null}</span>
                 </div>
               ))}
             </div>
@@ -608,7 +608,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
     </div>
   );
 }
-import { TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)
+import { TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css"; /* HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut) */   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)
 
 //  M9 (02.12) css-feinschliff P4 — LA PASTILLE BLEUE EN THÈME SOMBRE. `.kf-chip.blau` prend --st-info-fl, qui vaut #16212E en
 //  sombre (styles.js, non modifiable ici) : posée sur la carte #151B24, la pastille n'a plus de fond visible (un trou plus sombre
