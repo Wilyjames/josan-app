@@ -113,7 +113,8 @@ describe("inventaire : chaque correctif de la fiche a sa branche AN dans la tran
     "n°5": 'sGet("state:lohnabschluss",null)', "n°6": "(ft3()||!abM[id])&&!darfLohn", "n°7": "ft3()&&v.maId&&maVonId(sd,v.maId)",
     "n°8": "ft3()?((props.data.stammdaten||{}).schreibrechte||null):null", "n°11": '"opt:"+week.tag', "n°12": "ft3()?maEindeutig(data.stammdaten,n2)",
     "n°14": "const id3=clean(x.abgerechnet)?(x.abMaId||null)", "n°15": "ft3()&&z.e&&z.e.maId", "n°16": "if(ft3()){try{best.refresh();}",
-    "n°17": "Sendezeit nicht gespeichert — dein Profil", "n°18": "value={ft3()?m.id:m.name}", "n°19": "ft3()&&a.maId&&maVonId",
+    "n°17": "Sendezeit nicht gespeichert — dein Profil", "n°18": "value={ft3()?m.id:m.name}", "n°19": "if(status===\"abgelehnt\"&&a){const m=maVonAntrag(a,data&&data.stammdaten);",   // rot-i 11.12 : f62359f0df (ma-audit-fix-1208 G4) — par maId d'abord SANS clé (maVonAntrag, wirkung.js), plus seulement sous ft3 ; testé plus bas
+   
     "n°20": "Nachricht an den Antragsteller nicht gespeichert", "n°21": 'r.grund!=="kein_text"', "n°22": "Erfasst — Folgeschritte nicht vollständig",
     "n°24": 'key={ft3()?"zn3|"+r.name:undefined}', "n°25": 'if(ft3()&&ok!==false)journal("steuerklasse_geaendert"', "n°26": "ft3()?geplanteSchicht(x):x.wirk.zaehlt",
     "n°27": "if(ft3()&&!doppelklick.frei(dk3))", "n°28": "Baustellen-Adressen nicht gespeichert — Monat gesperrt", "n°29": "ft3Heute(ft3())",
@@ -123,6 +124,12 @@ describe("inventaire : chaque correctif de la fiche a sa branche AN dans la tran
     "n°44": 'console.warn("[plan] Kunde",e);if(ft3()', "n°45": "(ft3()?[...v.rows]:v.rows).sort(", "n°46": 'v==="hochgeladen"&&!(r.rec&&',
   };
   for (const [n, s] of Object.entries(SITES)) it(n, () => { expect(T.includes(s), s).toBe(true); });
+  it("n°19 : la fiche du refus se trouve par maId d'abord (homonymes), le nom en repli", async () => {
+    const { maVonAntrag } = await import("../../modules/abwesenheit/wirkung.js");
+    const sd = { mitarbeiter: [{ id: "m1", name: "Anna Muster" }, { id: "m2", name: "Anna Muster" }, { id: "m3", name: "Bert Beispiel" }] };
+    expect(maVonAntrag({ maId: "m2", name: "Anna Muster" }, sd).id).toBe("m2");
+    expect(maVonAntrag({ name: "Bert Beispiel" }, sd).id).toBe("m3");
+  });
   it("n°29 : plus aucun « aujourd'hui » de l'appareil aux sites cités", () => {
     expect(T.split("ft3Heute(ft3())").length - 1).toBeGreaterThanOrEqual(15);
     expect(T.split("ft3Monat(ft3())").length - 1).toBe(4);
