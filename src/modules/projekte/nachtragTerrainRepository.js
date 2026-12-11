@@ -67,17 +67,19 @@ export const nachtragTerrainRepository = {
   async mehrleistungUebernehmen(id, { nachtragId, nachtragNr = "" } = {}, akteur) {
     pruefen(wacheVoll, "mehrleistungUebernehmen");
     if (!clean(nachtragId)) throw new Error("Nachtrag fehlt");
-    let m = null;
+    let m = null, schon = false;
     await sSeriell(MEHRLEISTUNG_KEY, async () => {
       const alle = await sGet(MEHRLEISTUNG_KEY, []);
       const i = (alle || []).findIndex((x) => x && x.id === id);
       if (i < 0) throw new Error("Mehrleistung nicht gefunden");
-      if (alle[i].nachtragId === nachtragId) { m = alle[i]; return; }
+      if (alle[i].nachtragId === clean(nachtragId)) { m = alle[i]; schon = true; return; }   // rot-q 11.12 : même Nachtrag = rien à refaire (double clic, rejeu), ni écriture ni trace
+      if (alle[i].nachtragId || alle[i].status === "uebernommen") throw new Error(`Diese Mehrleistung ist schon in den Nachtrag ${clean(alle[i].nachtragNr || alle[i].nachtragId) || "eines anderen Vorgangs"} übernommen — sie kann nicht in einen zweiten Nachtrag übernommen werden`);   // rot-q 11.12 : une Mehrleistung reprise ne se relie pas à un AUTRE Nachtrag (le refus dit pourquoi)
       m = { ...alle[i], status: "uebernommen", nachtragId: clean(nachtragId), nachtragNr: clean(nachtragNr),
         uebernommenVon: akteurPerson(akteur), uebernommenTs: new Date().toISOString() };
       const kopie = [...alle]; kopie[i] = m;
       await sSet(MEHRLEISTUNG_KEY, kopie);
     });
+    if (schon) return { ...m, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "mehrleistung_uebernommen", akteur,
       ref: { mehrleistungId: id, nachtragId: m.nachtragId, nr: m.nachtragNr, projektId: m.projektId } });
     await invalidiere();
@@ -87,18 +89,21 @@ export const nachtragTerrainRepository = {
   /** Pas 3a — joindre LN, Einsätze, pièces : l'union avec ce qui est déjà là. */
   async nachtragNachweisErgaenzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
     pruefen(wacheTerrain, "nachtragNachweisErgaenzen");
-    let n = null, alt = null;
+    let n = null, alt = null, gleich = false;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
       const i = (alle || []).findIndex((x) => x && x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       alt = alle[i];
-      n = { ...alt, ...nachweisVereinen(alt, { dateien, einsaetze, lnIds }) };
+      const vereint = nachweisVereinen(alt, { dateien, einsaetze, lnIds });
+      if (JSON.stringify(vereint) === JSON.stringify(nachweisVereinen(alt, {}))) { n = { ...alt, unveraendert: true }; gleich = true; return; }   // rot-q 11.12 : rien de neuf = ni écriture ni trace
+      n = { ...alt, ...vereint };
       const f = nachweisAenderungFehler(alt, n);
       if (f) throw new Error(f);
       const kopie = [...alle]; kopie[i] = n;
       await sSet(NACHTRAG_KEY, kopie);
     });
+    if (gleich) return n;
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis_ergaenzt", akteur,
       ref: { nachtragId: id, nr: n.nr, projektId: n.projektId },
       details: { dateien: n.dateien.length, einsaetze: n.einsaetze.length, lnIds: n.lnIds.length, terrain: true } });

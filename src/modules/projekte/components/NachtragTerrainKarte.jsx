@@ -50,8 +50,8 @@ function Karte({ n, drole, toast = null, tt = (x) => x, mitNachweis = false, ohn
   };
   const speichern = async () => {
     try {
-      await (await repo()).nachtragNachweisErgaenzen({ id: n.id, dateien: form.dateien, einsaetze: liste(form.einsaetze), lnIds: liste(form.lnIds) }, verlaufAkteur());
-      setOffen(false); setForm({ einsaetze: "", lnIds: "", dateien: [] }); melde(tt("Nachweis gespeichert ✓"));
+      const r = await (await repo()).nachtragNachweisErgaenzen({ id: n.id, dateien: form.dateien, einsaetze: liste(form.einsaetze), lnIds: liste(form.lnIds) }, verlaufAkteur());
+      setOffen(false); setForm({ einsaetze: "", lnIds: "", dateien: [] }); melde(r && r.unveraendert ? tt("Keine Änderung — dieser Nachweis ist schon beigefügt.") : tt("Nachweis gespeichert ✓"));   // rot-q 11.12 : rien de neuf = rien d'écrit, et l'écran le dit
     } catch (e) { melde(e.message, "err"); }
   };
   return (
