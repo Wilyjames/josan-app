@@ -12,7 +12,8 @@ import { waMaIdEinzeln } from "../../modules/einsatzsteuerung/planSenden.js";
 const code = zeile("const gesendet=()=>");
 function gesendet({ drole, darfConf = false, schreibrechte = null }) {
   const rufe = [];
-  ausfuehren(`${code}\ngesendet();`, { data: { stammdaten: { schreibrechte } }, darfConf, darfSchreiben, drole, waState: { alt: "x" }, curKey: "KW46|Person", waMaIdEinzeln, week: null, eins: [], cur: "Person", setWaState: (x) => rufe.push(x), mae: false });   // D5 (39) : la ligne lit l interrupteur mae:client du composant ; AUS = la marque du 38
+  ausfuehren(`${code}\ngesendet();`, { data: { stammdaten: { schreibrechte } }, darfConf, darfSchreiben, drole, waState: { alt: "x" }, curKey: "KW46|Person", waMaIdEinzeln, week: null, eins: [], cur: "Person", setWaState: (x) => rufe.push(x), mae: false,
+    ft3: () => false, toast: () => {}, tt: (x) => x });   // rot-m 11.12 : la garde lit ft3() (app:fix_tranche3_1208, bd391de374 : AN = un avis, jamais une écriture) — injectée AUS = la garde d'avant ; toast/tt pour la branche AN   // D5 (39) : la ligne lit l interrupteur mae:client du composant ; AUS = la marque du 38
   return rufe;
 }
 describe("LOT C · P077-1 — la marque « gesendet » ne part qu'avec le droit de l'écrire", () => {
