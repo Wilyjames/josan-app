@@ -220,7 +220,10 @@ async function maRunde(an) {
   await page.waitForSelector(".maapp .mx-tseg>button", { timeout: 60000 }); await page.waitForTimeout(800);
   out.team = await page.evaluate(ALLGEMEIN, MA_ZIELE);
   await bild(page, `ma-team-440-${an ? "nachher" : "vorher"}`);
-  await page.locator(".maapp .mx-trow, .maapp button").filter({ hasText: "Kaiserslautern Hbf · 07.12" }).first().click();
+  // Bombe de date (PIN 11.12) : le fil « Kaiserslautern Hbf · 07.12 » du monde de démo (jours relatifs à aujourd'hui) est passé
+  // dans « Archiviert » dès que sa journée est finie ; le banc ouvre le PREMIER fil de chantier non archivé de la liste
+  // (« Heute » en tête) — le même écran de chat, les mêmes cibles mesurées.
+  await page.locator('.maapp button.mx-trow[data-v^="bau:"]').first().click();
   await page.waitForSelector(".maapp .mx-wa-comp .mx-ib0", { timeout: 60000 }); await page.waitForTimeout(800);
   out.chat = await page.evaluate(ALLGEMEIN, MA_ZIELE);
   await bild(page, `ma-chat-440-${an ? "nachher" : "vorher"}`);
