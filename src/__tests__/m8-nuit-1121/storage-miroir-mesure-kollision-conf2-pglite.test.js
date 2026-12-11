@@ -106,7 +106,9 @@ afterAll(async () => {
   if (G && G.schliessen) await Promise.race([G.schliessen().catch(() => {}), ruhe(3000)]);
 });
 
-const TAG = "07.12-13.12.26";
+// PIN 11.12 : la semaine du banc (07.12-13.12.26, future le 21.11) est passée — conf2_vorbei_garde (serveur, now())
+// refusait alors la réponse du MA : bombe de date. Même semaine-type (lundi → dimanche, décembre), loin devant.
+const TAG = "01.12-07.12.36";
 const WKEY = `${TAG}_${ANNA.name.toLowerCase()}`;   // la clé de ligne telle que la porte l'écrit (wKey)
 const CONF2 = () => ({ [WKEY]: { schichten: { "b0:t2:p1": { st: "offen" }, "b0:t3:p1": { st: "offen" } } }, [`${TAG}_${BERND.name}`]: { schichten: { "b0:t2:p0": { st: "offen" } } } });
 const status = (w) => { const k = Object.keys(w || {}).find((x) => x === WKEY); return Object.fromEntries(Object.entries((k && w[k].schichten) || {}).map(([s, e]) => [s, e && e.st])); };
