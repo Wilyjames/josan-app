@@ -32,8 +32,9 @@ it("② « ohne Strich » unter den Pad, nicht in den Kopf", () => {
 });
 
 it("③ App.jsx : Konto an MA, MaDokument unterschreibt mit `maUnterschreiber`", () => {
+  // name= : konto-fix 1208 G2 (00452f902d) — le nom ACTUEL de la fiche de session, repli session.name ; konto/kontoId inchangés.
   const src = fs.readFileSync("src/legacy/App.jsx", "utf8");
-  expect(src).toMatch(/<MA \{\.\.\.shared\} name=\{session\.name\} kontoId=\{\(account&&account\.id\)\|\|null\} konto=\{account\|\|null\}/);
+  expect(src).toMatch(/<MA \{\.\.\.shared\} name=\{\(\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x&&session\.maId&&x\.id===session\.maId\)\|\|\{\}\)\.name\|\|session\.name\/\*[^*]*\*\/\} kontoId=\{\(account&&account\.id\)\|\|null\} konto=\{account\|\|null\}/);
   expect(src).toMatch(/const maUnterschreiber=useMemo\(\(\)=>unterschriftPerson\(maPerson,\{konto,/);
   expect(src).toMatch(/<MaDokument id=\{maDokId\} dokumente=\{maDokumente\} data=\{data\} person=\{maUnterschreiber\}/);
   expect(src).toMatch(/<UnterschriftNachgesendetHinweis ohneAkte=\{kontoOhneAkte\(/);
@@ -43,5 +44,5 @@ it("④ Zeilen-Invarianten", () => {
   expect({
     app: zeilen("src/legacy/App.jsx"), styles: zeilen("src/styles.js"), roles: zeilen("src/lib/roles.js"),
     ma: zeilen("src/components/MaDokument.jsx"), dka: zeilen("src/modules/dateien/components/DokumentAnsicht.jsx"),
-  }).toEqual({ app: 22520, styles: 21441, roles: 1901, ma: 514, dka: 1824 });   // rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
+  }).toEqual({ app: 22520, styles: 21441, roles: 1901, ma: 514, dka: 1828 });   // dka : 1824 + 4 lignes de fix-gros2 (9ad1e3aad1, doku:fix_gros2_1208) ; rouges-1202 : 21 440 + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
 });
