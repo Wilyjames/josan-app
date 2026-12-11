@@ -1,4 +1,5 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
+- 22:31Z Projets Offenbach reliés à leurs Baustellen (prod), KW51 146/180 Einsätze sur projet, cmp IDENTIQUE.
 - 18:03Z KW51 posée en prod (28 Kästen/132 Schichten, 5 fiches), cmp IDENTIQUE, 0 erreur client.
 
 Dernière mise à jour : 20261207T063045Z (M3, ex-relève).
