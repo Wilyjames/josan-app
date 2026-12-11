@@ -17,7 +17,7 @@
 //     (neu) » hors LV (EP saisi, marqué « zur Freigabe »).
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { clean, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, zahlAusDe } from "../../lib/format.js";
 
 export const LV_DB_SCHALTER = "projekte:lv_db_1208";
 export const lvDbAn = () => { try { return schalterAn(LV_DB_SCHALTER) === true; } catch { return false; } };
@@ -285,7 +285,7 @@ export function ntBerechnen(stand, zeilen) {
 }
 
 const deZahl = (x) => String(R3(x)).replace(".", ",");
-const deEuro = (x) => `${(Math.round((+x || 0) * 100) / 100).toFixed(2).replace(".", ",")} €`;
+const deEuro = (x) => euro(+x || 0);   // n°91 : le montant passe par euro() de la maison (au centime, « 1.234,50 € »), plus composé à la main
 
 /** Le Nachtrag pour projekteRepository.nachtragErfassen (le circuit d'aujourd'hui : erfasst → Prüfung → …). */
 export function ntAusLv({ projektId, los, berechnung, betreff = "", begruendung = "", clientRequestId = "" }) {
