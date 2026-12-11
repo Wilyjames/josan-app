@@ -119,7 +119,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    }
   },
   {
@@ -250,7 +250,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    }
   },
   {
@@ -2122,7 +2122,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2293,7 +2293,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2381,7 +2381,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2490,7 +2490,7 @@
     "anker": [
      "mitarbeiter-vorschuss"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:316 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragStellen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -2639,7 +2639,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -2718,7 +2718,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -2820,7 +2820,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinBuchen : ansicht « ma », chemin « Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort » »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -7502,7 +7502,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1117 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7596,7 +7596,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1117 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7714,7 +7714,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1117 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -7858,7 +7858,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -7926,7 +7926,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -8026,7 +8026,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -8174,7 +8174,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8250,7 +8250,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8350,7 +8350,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8840,7 +8840,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -8987,7 +8987,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -9074,7 +9074,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -9182,7 +9182,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -12136,7 +12136,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1368"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1372"
      },
      {
       "was": "état final",
@@ -12173,7 +12173,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:1368"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:1372"
      },
      "endzustand": "deux procès-verbaux au dossier du véhicule (Übernahme puis Rückgabe), kilométrage croissant (52000 puis 52010), véhicule libre (mitarbeiterId vide) ; la Rückgabe, rejouée sur l'état frais, voit m04 comme conducteur courant et passe"
     }
@@ -12880,7 +12880,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1601"
+      "clefQuelle": "src/modules/koordination/repository.js:1604"
      },
      {
       "was": "état final",
@@ -12917,7 +12917,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1601"
+      "clefQuelle": "src/modules/koordination/repository.js:1604"
      },
      "endzustand": "leseHistorie porte les deux lecteurs (Teamleitung puis Geschäftsführung) ; gelesenAm/gelesenVon du premier conservés ; statut gelesen ; une seule cloche bericht_gelesen (la seconde, rejouée sur l'état frais, n'est plus un premier regard) ; deux lignes de Verlauf"
     }
@@ -13591,7 +13591,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1385"
+      "clefQuelle": "src/modules/koordination/repository.js:1388"
      },
      {
       "was": "état final",
@@ -13628,7 +13628,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1385"
+      "clefQuelle": "src/modules/koordination/repository.js:1388"
      },
      "endzustand": "les deux rapports (Einsatzleitung et Lohn) sont dans state:koordination ; la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes bericht_erstellt, six cloches bericht_gemeldet, rien de perdu"
     }
@@ -13929,7 +13929,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:655"
+      "clefQuelle": "src/modules/koordination/repository.js:658"
      },
      {
       "was": "état final",
@@ -13966,7 +13966,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:655"
+      "clefQuelle": "src/modules/koordination/repository.js:658"
      },
      "endzustand": "la seconde Frist (02.12) est rejouée sur l'état frais vorgeschlagen et remplace la première ; organisationDeadline finale 02.12 ; statusVerlauf n'a qu'une ligne offen→in_arbeit ; deux lignes de Verlauf et deux cloches chez le Teamleiter"
     }
@@ -14264,7 +14264,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:811"
+      "clefQuelle": "src/modules/koordination/repository.js:814"
      },
      {
       "was": "état final",
@@ -14301,7 +14301,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:811"
+      "clefQuelle": "src/modules/koordination/repository.js:814"
      },
      "endzustand": "l'organisation est akzeptiert une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, voit l'acceptation datée et rend la tâche sans écrire : une ligne de Verlauf, une cloche"
     }
@@ -14628,7 +14628,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:394"
+      "clefQuelle": "src/modules/koordination/repository.js:397"
      },
      {
       "was": "état final",
@@ -14665,7 +14665,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:394"
+      "clefQuelle": "src/modules/koordination/repository.js:397"
      },
      "endzustand": "les deux tâches (Einsatzleitung et Lohn) sont dans state:koordination : la seconde, rejouée sur l'état frais, s'ajoute après la première ; deux lignes aufgabe_angelegt, deux cloches aufgabe_zugewiesen, rien de perdu"
     }
@@ -14972,7 +14972,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1014"
+      "clefQuelle": "src/modules/koordination/repository.js:1017"
      },
      {
       "was": "état final",
@@ -15009,7 +15009,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1014"
+      "clefQuelle": "src/modules/koordination/repository.js:1017"
      },
      "endzustand": "les deux Ziele sont dans state:koordination (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes ziel_angelegt, une cloche ziel_zugewiesen chez le LN-Management et une chez l'Einsatzleitung, rien de perdu"
     }
@@ -15550,7 +15550,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15696,7 +15696,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15777,7 +15777,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15883,7 +15883,7 @@
     "anker": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:364 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -15982,7 +15982,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16144,7 +16144,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16244,7 +16244,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16369,7 +16369,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16657,7 +16657,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2571"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2572"
      },
      {
       "was": "état final",
@@ -16704,7 +16704,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2571"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2572"
      },
      "endzustand": "deux relances réelles : la seconde (autre onglet, Geschäftsführung, autre clef d'envoi), relue sur l'état frais, monte d'un cran de plus (stufe 3) avec sa ligne tankbeleg_erinnert ; rien n'est perdu, et un rappel réel n'est jamais avalé (la règle « même jour à Berlin » de la première garde est retirée)"
     }
@@ -16899,7 +16899,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -16974,7 +16974,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17073,7 +17073,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.alsGelesen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal (ouverture du fil) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal"
@@ -17226,7 +17226,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17306,7 +17306,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17408,7 +17408,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -17568,7 +17568,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17651,7 +17651,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -17758,7 +17758,7 @@
     "anker": [
      "teamleiter-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-sakra-kanal",
@@ -19138,7 +19138,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:221"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:223"
      },
      {
       "was": "état final",
@@ -19175,7 +19175,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:221"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:223"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux Zuordnungen (B01 avec RE-VT2609-9001 et B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -19371,7 +19371,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -19459,7 +19459,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -19513,7 +19513,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:274"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:282"
      },
      {
       "was": "état final",
@@ -19550,7 +19550,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:274"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:282"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux lots (B01 avec RE-VT2609-9001, B02 avec RE-VT2609-9002) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter ses clés"
     }
@@ -19571,7 +19571,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -23451,7 +23451,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23531,7 +23531,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -23639,7 +23639,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -28264,7 +28264,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -28357,7 +28357,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -28439,7 +28439,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -30854,7 +30854,7 @@
     "anker": [
      "projektierung-liste-neu-aufbauen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
    }
   },
   {
@@ -30929,7 +30929,7 @@
     "anker": [
      "projektierung-liste-neu-aufbauen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.indexNeuAufbauen#kontrolle"
@@ -31027,7 +31027,7 @@
     "anker": [
      "projektierung-liste-neu-aufbauen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.indexNeuAufbauen#kontrolle"
@@ -31636,7 +31636,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:648 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    }
   },
   {
@@ -31750,7 +31750,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:648 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle"
@@ -31899,7 +31899,7 @@
     "anker": [
      "projektierung-datei"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:647 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/ProjektierungBereich.jsx:648 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.speichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Sicherungsplan lesen (PDF) (le bouton ouvre le champ de fichier « projektierung-datei » ; le dossier se range dès que le plan est lu, puis à chaque changement : aucun bouton « Speichern » ; src/modules/projektierung/components/ProjektierungBereich.jsx:287) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.speichern#kontrolle"
@@ -40505,7 +40505,7 @@
     "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:88 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:97 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -42372,7 +42372,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -42453,7 +42453,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -42884,7 +42884,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1117 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -48126,7 +48126,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -49132,7 +49132,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Anfrage bereits bearbeitet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1629"
+      "quelle": "src/modules/kraftstoff/repository.js:1630"
      },
      "gelesen": "un seul refus : une seule cloche au Mitarbeiter, une seule ligne anfrage_abgelehnt au Verlauf ; le second appel lit le statut abgelehnt et s'arrête"
     },
@@ -49223,7 +49223,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1640"
+     "quelle": "src/modules/kraftstoff/repository.js:1641"
     }
    },
    "erwartet": {
@@ -49314,13 +49314,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Anfrage bereits bearbeitet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1629",
+    "quelle": "src/modules/kraftstoff/repository.js:1630",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1640"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1641"
      },
      {
       "was": "état final",
@@ -49354,12 +49354,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Anfrage bereits bearbeitet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1629",
+     "quelle": "src/modules/kraftstoff/repository.js:1630",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1640"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1641"
      },
      "endzustand": "l'Anfrage est abgelehnt une seule fois, avec le grund et le bearbeiter du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut abgelehnt"
     }
@@ -49548,7 +49548,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -49919,7 +49919,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1788"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1789"
      },
      {
       "was": "état final",
@@ -49956,7 +49956,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1788"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1789"
      },
      "endzustand": "les deux corrections sont tracées l'une sous l'autre dans revisionen (300 vers 250, puis 250 vers 270) et le dernier montant l'emporte : la seconde écriture, rejouée sur l'état frais après la collision, part du montant du premier onglet"
     }
@@ -51295,7 +51295,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:298"
+    "quelle": "src/modules/ln/rechnungRepository.js:306"
    },
    "lesen": [
     {
@@ -51317,7 +51317,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:298"
+     "quelle": "src/modules/ln/rechnungRepository.js:306"
     }
    ],
    "deckt": [
@@ -51634,7 +51634,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:323"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:331"
      },
      {
       "was": "état final",
@@ -51671,7 +51671,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:323"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:331"
      },
      "endzustand": "le sidecar rechnungzuordnung porte les deux refus (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant d'ajouter sa clé"
     }
@@ -51730,7 +51730,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:364"
+    "quelle": "src/modules/ln/rechnungRepository.js:372"
    },
    "lesen": [
     {
@@ -51752,7 +51752,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:364"
+     "quelle": "src/modules/ln/rechnungRepository.js:372"
     }
    ],
    "deckt": [
@@ -51771,7 +51771,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -51871,7 +51871,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à détacher deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
-     "quelle": "src/modules/ln/rechnungRepository.js:364"
+     "quelle": "src/modules/ln/rechnungRepository.js:372"
     },
     {
      "porte": "rechnungRepository.aufheben",
@@ -51923,7 +51923,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52009,7 +52009,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52053,7 +52053,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:375"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:383"
      },
      {
       "was": "état final",
@@ -52090,7 +52090,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:375"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:383"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux clés (B01 et B02) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -52111,7 +52111,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.aufheben : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung aufheben »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52151,7 +52151,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:397"
+    "quelle": "src/modules/ln/rechnungRepository.js:405"
    },
    "lesen": [
     {
@@ -52173,7 +52173,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:397"
+     "quelle": "src/modules/ln/rechnungRepository.js:405"
     }
    ],
    "deckt": [
@@ -52192,7 +52192,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52346,7 +52346,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52435,7 +52435,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -52480,7 +52480,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:408"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:416"
      },
      {
       "was": "état final",
@@ -52517,7 +52517,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:408"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:416"
      },
      "endzustand": "les deux clés (B01 et B02) portent leur état d'avant : la seconde écriture, sérialisée, relit la carte fraîche (l.398) avant de reposer sa clé, aucune des deux ne perd l'autre"
     }
@@ -52538,7 +52538,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zuruecksetzen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnung (manuell / Leistungszeitraum / A-Nummer) › le plan refuse : l'état d'avant revient »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -55192,7 +55192,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55367,7 +55367,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55455,7 +55455,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -55563,7 +55563,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1405 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -59201,7 +59201,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:122 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -59346,7 +59346,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:122 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -59427,7 +59427,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:122 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -59528,7 +59528,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:122 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -66598,7 +66598,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1697"
+      "quelle": "src/modules/kraftstoff/repository.js:1698"
      },
      "gelesen": "une seule réouverture : une seule ligne revisionen[], une seule cloche au Mitarbeiter, une seule ligne anfrage_wieder_geoeffnet ; le second appel lit le statut eingereicht"
     },
@@ -66778,13 +66778,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1697",
+    "quelle": "src/modules/kraftstoff/repository.js:1698",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1711"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1712"
      },
      {
       "was": "état final",
@@ -66818,12 +66818,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1697",
+     "quelle": "src/modules/kraftstoff/repository.js:1698",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1711"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1712"
      },
      "endzustand": "l'Anfrage est rouverte une seule fois (eingereicht, une ligne de revisionen) ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -67137,7 +67137,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:rechnungzuordnung",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:350"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:358"
      },
      {
       "was": "état final",
@@ -67174,7 +67174,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:rechnungzuordnung",
-      "clefQuelle": "src/modules/ln/rechnungRepository.js:350"
+      "clefQuelle": "src/modules/ln/rechnungRepository.js:358"
      },
      "endzustand": "le sidecar rechnungzuordnung a perdu les deux traces abgelehnt (B02 et B03) : la seconde écriture, rejouée sur l'état frais, relit la carte avant de retirer sa clé"
     }
@@ -71980,7 +71980,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1117 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -72081,7 +72081,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -72261,7 +72261,7 @@
     "anker": [
      "teamleiter-praesenz-kontrolle"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:720 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kontrolleRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-praesenz-kontrolle",
@@ -72882,7 +72882,7 @@
     "anker": [
      "lnb-sakra-kanal"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:835 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:837 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.pinnen : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal › 📌 épingler »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
@@ -73740,7 +73740,7 @@
     "anker": [
      "projektierung-liste-neu-aufbauen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/DossierListe.jsx:133 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.indexNeuAufbauen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Projektierungen › Liste neu aufbauen (src/modules/projektierung/components/ProjektierungBereich.jsx:700) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|projektierungRepository.indexNeuAufbauen#kontrolle"
@@ -74918,7 +74918,7 @@
     "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:333 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -75153,7 +75153,7 @@
     "anker": [
      "material-verlust-storno"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/VerlustMelden.jsx:122 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustNachtraeglichStornieren : ansicht « matverfolgung », chemin « QR-Verfolgung › ⚠ Verlust melden › Zuletzt nachträglich gemeldet › Stornieren »"
    },
    "funktion": [
     "BE|material|material-verlust-melden"
@@ -76002,7 +76002,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1111 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -76346,7 +76346,7 @@
     "anker": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"

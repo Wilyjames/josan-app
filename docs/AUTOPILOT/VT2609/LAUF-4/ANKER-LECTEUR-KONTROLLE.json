@@ -2363,10 +2363,10 @@
    "proposition": "resolu",
    "vocabulaire": "ancre-construite",
    "preuveGebaut": {
-    "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:1021",
+    "ort": "src/modules/stammdaten/StammdatenSchirm.jsx:1041",
     "praefix": "verwaltung.dokumentregel."
    },
-   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/modules/stammdaten/StammdatenSchirm.jsx:1017 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel. M9 (01.12) : la même ligne est descendue à :1021 (4dac4b7904 L8 v2 C50 +3, 66905c4814 F4 C50 +1) (hier : :1017)."
+   "motif": "LA PREUVE EST LA VARIABLE, LUE : `r` parcourt DOKUMENT_REGELN, une LISTE LITTÉRALE à deux valeurs (src/modules/verwaltung/logic.js:260 : [\"nur_abgelaufen\", \"auch_fehlend\"]) ; src/modules/stammdaten/StammdatenSchirm.jsx:1017 rend data-anker={\"verwaltung.dokumentregel.\"+r} sur chaque radio de la Sperrregel (onChange dokRegelWechseln(r) → dokumentRegelSetzen). L'eingabe des gestes porte regel « auch_fehlend », d'où la forme complète. Remap relu le 05.11.2026 de master-sperrregel. M9 (01.12) : la même ligne est descendue à :1021 (4dac4b7904 L8 v2 C50 +3, 66905c4814 F4 C50 +1) (hier : :1017). rot-i (11.12) : la même ligne, mot pour mot, est descendue à :1041 (konto-fix 1208 12ffd8151a/160b8f0046/01af1c32c9, gros-1 1304bed6b9, fusion train-1208d) (hier : :1021)."
   },
   "entscheidungen": {
    "proposition": "resolu",

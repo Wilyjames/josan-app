@@ -593,7 +593,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -735,7 +735,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -822,7 +822,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -924,7 +924,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -4749,7 +4749,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
@@ -4835,7 +4835,7 @@
     "anker": [
      "stammdaten.funktionen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1236 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen »"
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
@@ -6352,7 +6352,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -8139,7 +8139,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -8300,7 +8300,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
@@ -8441,7 +8441,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -8565,7 +8565,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -8818,7 +8818,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
@@ -8942,7 +8942,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -9032,7 +9032,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -9114,7 +9114,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -9754,7 +9754,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
@@ -9837,7 +9837,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",

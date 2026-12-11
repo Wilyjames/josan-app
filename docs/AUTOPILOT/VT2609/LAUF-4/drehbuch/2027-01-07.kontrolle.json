@@ -70,7 +70,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1499 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -146,7 +146,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1501 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -222,7 +222,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1500 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -564,7 +564,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -711,7 +711,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
@@ -786,7 +786,7 @@
     "anker": [
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1180 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
+    "quelle": "ancre relevée dans le code : src/modules/stammdaten/StammdatenSchirm.jsx:1212 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
@@ -1352,7 +1352,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1390 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"

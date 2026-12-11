@@ -8,7 +8,7 @@
 //  on lit le dépôt sous la même clé. Aucune lecture de paie : rien de lohn/, ni Abrechnung, ni Zeitbefund.
 //  Chaque source rend une Lesung (kette.js) : { ok:true, daten } | { ok:false, grund } | undefined (pas lue).
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { sGet, kontoAktuell } from "../../lib/storage.js";
 import { dayDate, isoDay, heuteIso, berlinTagPlus } from "../../lib/dates.js";
@@ -94,6 +94,10 @@ const vorTagen = (heute, n) => { const d = new Date(heute + "T12:00:00"); d.setD
  */
 export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined, jetzt = null }) {
   const qc = useQueryClient();
+  // 11.12.2026 · rot-i (n°39, banc interaktion.invalidation-clefs) : la racine « zwilling-ma » n'avait AUCUNE invalidation
+  // ciblée — « Mein Stand » / la fiche Zwilling rouverts dans les 30 s (staleTime) montraient les Anträge, l'Ist, le Netz
+  // d'avant. À la fermeture, ses lectures sont marquées périmées (sans relecture) ; la prochaine ouverture relit.
+  useEffect(() => () => { qc.invalidateQueries({ queryKey: ["zwilling-ma"], refetchType: "none" }); }, [qc]);
   const maId = clean(ma && ma.id), name = clean(ma && ma.name);
   const heute = (jetzt && isoDay(jetzt)) || heuteIso();
   const buero = sicht === "buero";

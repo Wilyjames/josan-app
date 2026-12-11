@@ -149,9 +149,12 @@ describe("HF11 ④ l'Einsatzleitung voit le statut sans recharger", () => {
 });
 
 describe("HF11 · les fichiers gardent leurs lignes", () => {
-  it("Plan.jsx 847, planGesten.js 181, ma-app.js 1871", () => {
-    expect(PLAN.split("\n").length - 1).toBe(847);
-    expect(GESTEN.split("\n").length - 1).toBe(181);
+  // 08.12 · 1e26debdf9 (LN : bouton « digital » retiré côté MA, clé
+  // ln:digital_ohne_dokument_zaehlt_nicht_1208) : Plan.jsx 847 → 844 et
+  // planGesten.js 181 → 175, retrait délibéré hors HF11.
+  it("Plan.jsx 844, planGesten.js 175, ma-app.js 1871", () => {
+    expect(PLAN.split("\n").length - 1).toBe(844);
+    expect(GESTEN.split("\n").length - 1).toBe(175);
     expect(CSS.split("\n").length - 1).toBe(1871);
   });
 });

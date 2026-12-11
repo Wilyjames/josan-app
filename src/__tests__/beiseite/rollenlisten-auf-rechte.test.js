@@ -32,7 +32,11 @@ describe("① Tankbeleg zuordnen / aufheben (App.jsx, KraftstoffFuelView `kann`)
   const kann = (d) => darfSchreiben("tankbeleg_zuordnung", d, null) && darfSchreiben("dateien", d, null);
   it("keine feste Liste ; beide Rechte über darfSchreiben (Standard = Schreibmatrix = Katalog)", () => {
     expect(APP).not.toContain('const kann=["master","chefin","kraftstoff"].includes(drole||"");');
-    expect(APP).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
+    // ft3 (fix_tranche3) : la 3e place de darfSchreiben reçoit la Schreibmatrix
+    // des Stammdaten quand le drapeau est AN ; AUS → null, exactement comme avant.
+    // La propriété (aucune liste figée, les deux droits via darfSchreiben) est intacte.
+    const SR = 'ft3()?((props.data.stammdaten||{}).schreibrechte||null):null';
+    expect(APP).toContain(`const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",${SR})&&darfSchreiben("dateien",drole||"",${SR});`);
   });
   it("ohne Tabelle : der Standard der Schreibmatrix — master, chefin, kraftstoff UND lnb (wie in Prod)", () => {
     for (const [d, soll] of [["master", true], ["chefin", true], ["kraftstoff", true], ["lnb", true], ["qm", false], ["fuhrpark", false], ["verwaltung", false]])
