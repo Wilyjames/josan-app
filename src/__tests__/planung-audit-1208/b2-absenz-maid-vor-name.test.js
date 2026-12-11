@@ -31,6 +31,6 @@ describe("B2 · l'hôte (App.jsx) lit l'absence aussi au nom de la fiche du maId
     const a = src.indexOf("const istAbwesend=(name,id,isoTag)=>{");
     expect(a).toBeGreaterThan(0);
     const k = src.slice(a, src.indexOf("rueckRepository.abwesenheitAbgleichen", a));
-    expect(k).toMatch(/x\.id===id\);return m&&m\.name&&m\.name!==name\?isAbsent\(abs,m\.name,/);
+    expect(k).toMatch(/x\.id===id\);return m&&m\.name&&!gleicherName\(m\.name,name\)\?isAbsent\(abs,m\.name,/);   // M3 11.12 : 0bea69d248 (rot-h) compare les noms par gleicherName au lieu de !== ; même règle : l id d abord, le nom de la fiche seulement s il diffère (PIN)
   });
 });
