@@ -114,9 +114,13 @@ beforeAll(async () => {
   ];
   await q(`insert into public.app_state (key, value, version) values ('state:ketten', $1, 1), ('state:koordination', $2, 1)
     on conflict (key) do update set value = excluded.value`, [J([D1, D2, D3, D4, D5, D6]), J({ todos })]);
+  // rot-i 11.12 : les Aufträge naissent le jour FIGÉ (H, 08:00 Berlin), pas à now() — tagesbericht_auftrag_sicht ne garde
+  // que erstellt_am (Berlin) <= tagesbericht_heute() : avec now(), le banc tombait dès le 10.12 (bombe à retardement du
+  // décor du 05.12, rien de changé au serveur). La règle de quittung (now() >= erstellt_am + N h) ne joue pour aucun
+  // compte lu ici : fp/vw titulaires (haupt), Material remplaçant DU JOUR (zu_vertreten), QM sans fonction ce jour.
   await q(`insert into public.tagesbericht_auftraege (id, funktion_id, rolle, frist, erstellt_am) values
-    ('tba-aaaaaaaa-0001', 'fp', 'fuhrpark', now() + interval '2 days', now()),
-    ('tba-bbbbbbbb-0001', 'vw', 'verwaltung', now() + interval '2 days', now())`);
+    ('tba-aaaaaaaa-0001', 'fp', 'fuhrpark', (($1::date + 2) + time '08:00') at time zone 'Europe/Berlin', ($1::date + time '08:00') at time zone 'Europe/Berlin'),
+    ('tba-bbbbbbbb-0001', 'vw', 'verwaltung', (($1::date + 2) + time '08:00') at time zone 'Europe/Berlin', ($1::date + time '08:00') at time zone 'Europe/Berlin')`, [H]);
   await q(`insert into public.tagesbericht_signale (typ, funktion_id, aktiv) values
     ('fp_tuev_faellig', 'fp', true), ('fp_lohn_abweichung', 'fp', true), ('fp_kosten_signal', 'fp', true),
     ('fp_alt', 'fp', false), ('vw_akte_offen', 'vw', true)`);
