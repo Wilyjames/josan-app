@@ -7633,7 +7633,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
     const istAbwesend=(name,id,isoTag)=>{
       if(!isoTag)return null;
-      const a=isAbsent(abs,name,new Date(isoTag+"T12:00:00"))||(()=>{const m=id&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===id);return m&&m.name&&m.name!==name?isAbsent(abs,m.name,new Date(isoTag+"T12:00:00")):null;})();   /* AUDIT PLANUNG 08.12 (B2) : la case au maId sous un nom ≠ fiche — l'absence se lit aussi au nom de la FICHE */   // FAUTE A.l-woche : même clé que tous les lecteurs de buildAbsences (nom nettoyé ; normalisée n°321 avec l-woche)
+      const a=isAbsent(abs,name,new Date(isoTag+"T12:00:00"))||(()=>{const m=id&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x&&x.id===id);return m&&m.name&&!gleicherName(m.name,name)?isAbsent(abs,m.name,new Date(isoTag+"T12:00:00")):null;})();   /* AUDIT PLANUNG 08.12 (B2) : la case au maId sous un nom ≠ fiche — l'absence se lit aussi au nom de la FICHE */   // FAUTE A.l-woche : même clé que tous les lecteurs de buildAbsences (nom nettoyé ; normalisée n°321 avec l-woche)
       if(a)return a;
       const v=id&&verf&&verf[id]&&verf[id][isoTag];
       return v==="nein"?"nicht verfügbar":null;

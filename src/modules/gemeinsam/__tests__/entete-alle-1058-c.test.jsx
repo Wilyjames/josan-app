@@ -39,6 +39,10 @@ function ohne1058c(rel, s) {
   if (rel.endsWith("Lage.jsx")) {
     s = s.replace(/import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*\n/, "");
     s = s.replace('{enteteVueAn("lage") ? null : <><header ', "<header ").replace("</header></>}", "</header>");
+    // audit modC (08.12, acb10eb60a) : « Wartet auf dein Ja » n'ouvre l'assistant que s'il est au menu vivant — pas de 1058-c : retiré aussi (paires exactes).
+    s = s.replace('\nimport { lageSichtErlaubt } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)\n', "\n");
+    s = s.replace('{geh ? <StartIcon name="rechts" className="sx-chevron" groesse={18} /> : null}', '<StartIcon name="rechts" className="sx-chevron" groesse={18} />');
+    s = s.replace('onGehZu={lageSichtErlaubt(drole, "assistent") ? onGehZu : null} />', "onGehZu={onGehZu} />");
     // M3 c3ox (29.11) : le jour de Berlin de « seit » (l.139) et son helper en fin de fichier ne sont pas de 1058-c : retirés aussi.
     s = s.replace(/anzeigeTag\(c3oxUtc\(e\.seit\)\) \/\* M3 c3ox \(29\.11\)[^\n]*?\*\//, "anzeigeTag(String(e.seit).slice(0, 10))");
     s = s.replace(/\n\n\/\/ M3 c3ox \(29\.11\) : un instant SANS fuseau[^\n]*\nfunction c3oxUtc\(x\) \{[^\n]*\}\n$/, "\n");

@@ -171,7 +171,7 @@ export function BelegZuschnittDialog({ dateiId, name = "", schritt = "", wer = n
   const el = (
     <div className="modal-bg" role="dialog" aria-modal="true" aria-labelledby="kzs-titel" data-anker="kraftstoff.zuschnitt-dialog"
       onKeyDown={(e) => { if (e.key === "Escape" && !busy && onAbbrechen) onAbbrechen(); }}>
-      <div className="modal" style={{ maxWidth: 760 }}>
+      <div className="modal mittel">
         <div className="modal-h"><h3 id="kzs-titel" style={{ margin: 0 }}>✂ {tt("Beleg zuschneiden")}{schritt ? " · " + schritt : ""}</h3></div>
         <div className="modal-b" style={{ paddingLeft: 12, paddingRight: 12 }}>
           <p className="hint" style={{ marginTop: 0 }}>{tt(s && s.ecken ? "Jede Ecke einzeln auf die Ecke des Belegs ziehen — schräg fotografierte Belege werden gerade gerückt. Gespeichert wird ein PDF; das Original bleibt erhalten." : "Ecken und Kanten frei ziehen, innen verschieben, außerhalb neu aufziehen. Gespeichert wird ein PDF; das Original bleibt erhalten. An Lexoffice geht nur das zugeschnittene PDF.")}</p>

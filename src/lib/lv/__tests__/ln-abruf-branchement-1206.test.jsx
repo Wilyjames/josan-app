@@ -53,7 +53,8 @@ for (const modellAn of [false, true]) {
       expect(h).toContain('data-testid="lv-abruf-vorschlag-X-2026-0101"');
       expect(h).toContain("01.01.0010 · [h] Einsatz Sicherungsaufsicht");
       expect(h).toContain("Vorschlag aus dem freigegebenen LN");
-      expect(h).toMatch(/<select[^>]*aria-label="Position wählen X-2026-0101"/);   // la ligne de la lettre K attend une position
+      // 10.12 rot-b (8a682d4e53, Wortlaut 459) : le <select> natif est devenu JosanWahl (bouton listbox) — la ligne de la lettre K attend toujours une position
+      expect(h).toMatch(/<button type="button" class="jw-knopf" aria-label="Position wählen X-2026-0101" aria-haspopup="listbox"[^>]*><span class="jw-wert" title="zuzuordnen">zuzuordnen<\/span>/);
       expect(h).toContain('data-testid="lv-abruf-uebernehmen-X-2026-0101"');
       expect(h).not.toContain("Person A");   // aucun nom à l'écran
       expect(h).not.toContain("Person B");
