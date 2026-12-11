@@ -40,6 +40,8 @@
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --soll [--akteur=<uuid> --anwenden]
 //    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --soll --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
+//    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --baustellen [--akteur=<uuid> --anwenden]
+//    node scripts/daten/offenbach-projekte-anlegen.mjs --welt=prod --baustellen --wiederherstellen=<ts> [--akteur=<uuid> --anwenden]
 //
 //  --soll (04.12.2026) : REMPLIT LE BLOC SOLL des 4 projets EXISTANTS depuis le
 //  LV ci-dessous, sous la forme exacte qu'écrit l'écran (ProjekteBereich.jsx :
@@ -54,6 +56,9 @@
 //  fonction : elles restent au LV / Nachtrag-Modell (l'outil les liste).
 //  Même patron : photo `backup:offenbach-projekte-soll:<ts>`, CAS (version KV
 //  + alt par ligne + Wächter), trace Verlauf, retour --soll --wiederherstellen.
+//  --baustellen (11.12.2026) : rattache les noms de Baustelle (projekt.baustellen,
+//  lu par gehoertZuProjekt) aux 4 projets ; même patron (photo
+//  `backup:offenbach-projekte-baustellen:<ts>`, CAS, trace, retour). Voir plus bas.
 //  Codes : 0 plan imprimé / écrit / rien à faire ; 1 le monde a bougé ou une
 //  écriture a échoué ; 2 arguments, accès ou données en cause, rien n'est touché.
 // ============================================================
@@ -320,6 +325,140 @@ async function sollFuellen(p, e, { jetzt }) {
   if (plan.stop.length) refus(`ATTENTION : ${plan.stop.length} projet(s) arrêté(s) (valeur déjà saisie), voir plus haut.`, 0);
 }
 
+// ============================================================
+//  --baustellen (11.12.2026) : LES NOMS DE BAUSTELLE DES 4 PROJETS EXISTANTS.
+//  `projekt.baustellen` (liste de noms) est ce que lit gehoertZuProjekt
+//  (projekte/logic.js, n°112) : un Einsatz dont la Baustelle porte ce nom
+//  (sans casse) appartient au projet, même sans Projekt-Nr. Le Kasten du
+//  Koordinator intitulé « Offenbach » est facturé sur le Los 011 (Kaiserlei).
+//  Fusion : les noms déjà là restent, les manquants s'ajoutent (sans doublon,
+//  sans casse) ; un nom déjà rattaché à un AUTRE projet actif ARRÊTE ce
+//  projet (on ne devine pas). Seul `baustellen` change. Même patron que --soll.
+// ============================================================
+export const WERKZEUG_BAUSTELLEN = "offenbach-projekte-baustellen";
+export const PHOTO_PREFIX_BAUSTELLEN = `backup:${WERKZEUG_BAUSTELLEN}:`;
+export const BAUSTELLEN = Object.freeze({
+  G011513010: Object.freeze(["Mühlberg"]),
+  G011513011: Object.freeze(["Kaiserlei", "Offenbach"]),
+  G011513012: Object.freeze(["Ledermuseum"]),
+  G011513013: Object.freeze(["Marktplatz"]),
+});
+
+/** PUR : le plan --baustellen contre la liste du monde.
+ *  { aendern: [{pnr, id, alt, neu, vorher, dazu}], schon: [{pnr, id, baustellen}], stop: [text] } */
+export function baustellenPlan(liste, ziel = BAUSTELLEN) {
+  const alle = (Array.isArray(liste) ? liste : []).filter((x) => x && typeof x === "object");
+  const aktiv = alle.filter((x) => !x.archiviert && !x.geloescht);
+  const aendern = [], schon = [], stop = [];
+  for (const p of PROJEKTE) {
+    const treffer = alle.filter((x) => x.id === projektId(p.pnr) || norm(x.pnr) === norm(p.pnr));
+    if (treffer.length !== 1) { stop.push(`${p.pnr} : ${treffer.length ? `${treffer.length} projets répondent à cet id / numéro (${treffer.map((x) => x.id).join(", ")})` : "projet absent"} — non touché`); continue; }
+    const ist = treffer[0];
+    if (ist.baustellen != null && !Array.isArray(ist.baustellen)) { stop.push(`${p.pnr} (${ist.id}) : baustellen n'est pas une liste (${JSON.stringify(ist.baustellen)}) — projet NON touché`); continue; }
+    const vorher = Array.isArray(ist.baustellen) ? ist.baustellen : [];
+    const da = new Set(vorher.map(norm).filter(Boolean));
+    const dazu = [];
+    for (const name of ziel[p.pnr] || []) if (!da.has(norm(name))) { da.add(norm(name)); dazu.push(name); }
+    const konflikt = [];
+    for (const name of ziel[p.pnr] || []) {
+      const andere = aktiv.filter((x) => x !== ist && Array.isArray(x.baustellen) && x.baustellen.some((n) => norm(n) === norm(name)));
+      if (andere.length) konflikt.push(`« ${name} » est déjà rattaché à ${andere.map((x) => `${x.id}${x.titel ? ` « ${x.titel} »` : ""}`).join(", ")}`);
+    }
+    if (konflikt.length) { stop.push(`${p.pnr} (${ist.id}) : ambiguïté — ${konflikt.join(" ; ")} — projet NON touché`); continue; }
+    if (!dazu.length) { schon.push({ pnr: p.pnr, id: ist.id, baustellen: vorher }); continue; }
+    const neu = { ...ist, baustellen: [...vorher, ...dazu] };
+    aendern.push({ pnr: p.pnr, id: ist.id, alt: ist, neu, vorher, dazu });
+  }
+  return { aendern, schon, stop };
+}
+
+const bstText = (x) => JSON.stringify(Array.isArray(x && x.baustellen) ? x.baustellen : ((x && x.baustellen) ?? null));
+
+async function baustellenWiederherstellen(p, e) {
+  const photoKey = `${PHOTO_PREFIX_BAUSTELLEN}${e.zurueck}`;
+  const photo = await photoLesen(p, photoKey);
+  if (photo.werkzeug !== WERKZEUG_BAUSTELLEN || !Array.isArray(photo.vorher) || !Array.isArray(photo.nachher)) refus(`REFUS : ${photoKey} n'est pas une photo de ${WERKZEUG_BAUSTELLEN}.`);
+  const kv = await kvLesen(p, KEY);
+  const liste = (kv && Array.isArray(kv.value)) ? kv.value : [];
+  const zurueck = [], geaendert = [];
+  for (const v of photo.vorher) {
+    const n = photo.nachher.find((x) => x.id === v.id);
+    const ist = liste.find((x) => x && x.id === v.id);
+    if (!ist || !n) { geaendert.push(`${v.id} (absent)`); continue; }
+    if (JSON.stringify(ist) === JSON.stringify(v)) continue;
+    if (JSON.stringify(ist) !== JSON.stringify(n)) { geaendert.push(v.id); continue; }
+    zurueck.push({ ist, vorher: v });
+  }
+  console.log(`\nRETOUR BAUSTELLEN depuis ${photoKey} (monde « ${e.weltKurz} ») :`);
+  for (const z of zurueck) console.log(`  ↶ ${z.ist.pnr} : baustellen ${bstText(z.ist)}  →  ${bstText(z.vorher)}`);
+  for (const id of geaendert) console.log(`  ! ${id} a changé depuis l'écriture : l'outil ne le remet pas`);
+  if (geaendert.length) refus("REFUS : un projet a été modifié depuis (Leitung ?) ; le retour écraserait ce travail. Rien n'est écrit.");
+  if (!zurueck.length) refus("Rien à remettre : le monde est déjà à la photo.", 0);
+  if (!e.anwenden) refus("\nRien n'a été écrit. Ajouter --akteur=<uuid> --anwenden pour appliquer le retour.", 0);
+  const akteur = await akteurPruefen(p, e.akteur);
+  const spur = spurBauen({ werkzeug: WERKZEUG_BAUSTELLEN, domaene: "projekte", aktion: "projekt_geaendert",
+    ref: { photo: photoKey, ids: zurueck.map((z) => z.ist.id), felder: ["baustellen"] },
+    details: `Retour de ${WERKZEUG_BAUSTELLEN} : Baustellen de ${zurueck.length} projet(s) Offenbach remises à la photo`, grund: "Retour à la photo (--baustellen --wiederherstellen)" });
+  await spurProbe(p, akteur, spur);
+  const aend = [...zurueck.map((z) => ({ teil: "", id: z.ist.id, alt: z.ist, neu: JSON.stringify(z.vorher) })), ...waechterVon(zurueck.map((z) => z.ist))];
+  for (const a of aend) a.basis_v = kv.version;
+  await doAusfuehren(p, doBlock(akteur, [kvCas(kv.version), tuerAufruf("kv_zeilen_setzen", KEY, aend, null, KEY)]));
+  const nach = await kvLesen(p, KEY);
+  const falsch = zurueck.filter((z) => JSON.stringify(((nach && nach.value) || []).find((x) => x && x.id === z.ist.id)) !== JSON.stringify(z.vorher));
+  if (falsch.length) refus(`ÉCHEC : ${falsch.length} projet(s) pas à la photo après le retour.`, 1);
+  console.log(`  · Baustellen de ${zurueck.length} projet(s) remises par kv_zeilen_setzen (relu)`);
+  const f = await spurSchreiben(p, akteur, spur, { weltKurz: e.weltKurz, ts: e.zurueck, werkzeug: WERKZEUG_BAUSTELLEN, photoKey });
+  if (f) refus(`ÉCHEC : le retour EST fait, mais sa trace au Verlauf manque (${f}).`, 1);
+  console.log("Retour fait.");
+}
+
+async function baustellenSetzen(p, e, { jetzt }) {
+  if (e.zurueck) return baustellenWiederherstellen(p, e);
+  const ts = zeitstempel();
+  const jetztIso = jetzt().toISOString();
+  const kv = await kvLesen(p, KEY);
+  if (!kv) refus(`REFUS : ${KEY} absent de ce monde — les projets n'existent pas. Rien n'est touché.`);
+  if (!Array.isArray(kv.value)) refus(`REFUS : ${KEY} n'est pas une liste. Rien n'est touché.`);
+  const plan = baustellenPlan(kv.value);
+
+  console.log(`\nMONDE « ${e.weltKurz} » : ${KEY} version ${kv.version}, ${kv.value.length} projet(s) — mode --baustellen`);
+  console.log("  Noms de Baustelle voulus (gehoertZuProjekt : Einsatz.baustelle, sans casse) :");
+  for (const p of PROJEKTE) console.log(`    ${p.pnr} « ${titelVon(p)} » → ${JSON.stringify(BAUSTELLEN[p.pnr])}`);
+  for (const a of plan.aendern) {
+    console.log(`  ~ ${a.pnr} (${a.id})`);
+    console.log(`      baustellen : ${JSON.stringify(a.vorher)} → ${JSON.stringify(a.neu.baustellen)} (ajout ${JSON.stringify(a.dazu)})`);
+  }
+  for (const s of plan.schon) console.log(`  = ${s.pnr} (${s.id}) : baustellen déjà ${JSON.stringify(s.baustellen)}, rien à faire`);
+  for (const s of plan.stop) console.log(`  ! STOP ${s}`);
+  console.log("  Rien d'autre ne change (titre, Kunde, pnr, Los, SOLL, autres champs).");
+  if (!plan.aendern.length) refus(plan.stop.length ? "\nREFUS : rien d'écrivable (projets arrêtés ci-dessus). Aucune écriture." : "\nRien à faire : les Baustellen des 4 projets sont déjà rattachées. Aucune écriture.", plan.stop.length ? 2 : 0);
+  if (!e.anwenden) refus(`\nRien n'a été écrit (${plan.aendern.length} projet(s) à compléter${plan.stop.length ? `, ${plan.stop.length} arrêté(s)` : ""}). Ajouter --akteur=<uuid> --anwenden pour appliquer.`, 0);
+
+  const akteur = await akteurPruefen(p, e.akteur);
+  const photoKey = `${PHOTO_PREFIX_BAUSTELLEN}${ts}`;
+  const spur = spurBauen({ werkzeug: WERKZEUG_BAUSTELLEN, domaene: "projekte", aktion: "projekt_geaendert",
+    ref: { photo: photoKey, ids: plan.aendern.map((a) => a.id), pnr: plan.aendern.map((a) => a.pnr), felder: ["baustellen"] },
+    details: `Baustellen de ${plan.aendern.length} projet(s) Offenbach rattachées (${plan.aendern.map((a) => `${a.pnr} + ${a.dazu.join(", ")}`).join(" ; ")}) ; photo ${photoKey}`,
+    grund: "Rattachement des Kästen du plan aux 4 chantiers Offenbach par nom de Baustelle" });
+  await spurProbe(p, akteur, spur);
+  const datei = sicherungSchreiben(`OFFENBACH-BAUSTELLEN-SAUVEGARDE-${e.weltKurz}-${ts}.json`, { am: jetztIso, welt: e.weltKurz, key: KEY, kv });
+  console.log(`  sauvegarde fichier : ${datei}`);
+  await photoSchreiben(p, photoKey, { am: jetztIso, welt: e.weltKurz, werkzeug: WERKZEUG_BAUSTELLEN, key: KEY, version: kv.version,
+    vorher: plan.aendern.map((a) => a.alt), nachher: plan.aendern.map((a) => a.neu) });
+  const aend = [...plan.aendern.map((a) => ({ teil: "", id: a.id, alt: a.alt, neu: JSON.stringify(a.neu) })), ...waechterVon(plan.aendern.map((a) => a.alt))];
+  for (const a of aend) a.basis_v = kv.version;
+  await doAusfuehren(p, doBlock(akteur, [kvCas(kv.version), tuerAufruf("kv_zeilen_setzen", KEY, aend, null, KEY)]));
+
+  const nach = await kvLesen(p, KEY);
+  const falsch = plan.aendern.filter((a) => { const x = ((nach && nach.value) || []).find((y) => y && y.id === a.id); return !x || JSON.stringify(x.baustellen) !== JSON.stringify(a.neu.baustellen); });
+  if (falsch.length) refus(`ÉCHEC : ${falsch.length} projet(s) n'ont pas les Baustellen attendues à la relecture.`, 1);
+  console.log(`  · Baustellen de ${plan.aendern.length} projet(s) écrites par kv_zeilen_setzen (KV relu)`);
+  const f = await spurSchreiben(p, akteur, spur, { weltKurz: e.weltKurz, ts, werkzeug: WERKZEUG_BAUSTELLEN, photoKey });
+  console.log(`\nFait. Retour possible : node scripts/daten/${WERKZEUG}.mjs --welt=${e.weltKurz} --baustellen --wiederherstellen=${ts} --akteur=${akteur} --anwenden`);
+  if (f) refus(`ÉCHEC : les Baustellen SONT écrites, mais la trace au Verlauf manque (${f}).`, 1);
+  if (plan.stop.length) refus(`ATTENTION : ${plan.stop.length} projet(s) arrêté(s) (ambiguïté), voir plus haut.`, 0);
+}
+
 const UNTERSCHIED = (e) => ({ teil: "", id: e.id, alt: null, neu: JSON.stringify(e) });
 
 async function wiederherstellen(p, e) {
@@ -358,6 +497,8 @@ async function wiederherstellen(p, e) {
 export async function main(argv, { sql = null, jetzt = () => new Date() } = {}) {
   const e = eingangPruefen(argv);
   const p = porteOeffnen(e.welt, sql);
+  if (e.hatFlag("baustellen") && e.hatFlag("soll")) refus("REFUS : --baustellen et --soll sont deux gestes séparés. Rien n'est touché.");
+  if (e.hatFlag("baustellen")) return baustellenSetzen(p, e, { jetzt });
   if (e.hatFlag("soll")) return sollFuellen(p, e, { jetzt });
   if (e.zurueck) return wiederherstellen(p, e);
   const mitUpva = e.hatFlag("mit-upva");
