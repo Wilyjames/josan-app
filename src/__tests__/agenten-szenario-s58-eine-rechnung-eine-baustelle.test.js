@@ -169,8 +169,17 @@ describe("S58 · une facture, deux chantiers — la maison le NOMME là où on l
     expect(bandeQuelle, "le seul refus est celui du mois clos, et il dit pourquoi")
       .toContain("monatUrteil(dd0)");
     // La seule porte qui refuse un numéro reste celle du storno.
-    const setKasten = APP.slice(APP.indexOf("const setKasten=(r,nr)=>{"));
-    expect(setKasten.slice(0, 400), "seul le storno refuse une Rechnungs-Nr.")
+    // 12.08 (app:fix_tranche4_1208 n°3) : un verrou FIX4 « Woche abgerechnet »
+    // s'est glissé en tête de setKasten. Il ne juge pas le NUMÉRO mais la
+    // SEMAINE (même verrou que reSync/propagateNr) — on borne donc la fenêtre au
+    // corps de setKasten et on vérifie que ses refus sont exactement ces deux-là.
+    const setKasten0 = APP.slice(APP.indexOf("const setKasten=(r,nr)=>{"));
+    const setKasten = setKasten0.slice(0, setKasten0.indexOf("return true;};"));
+    expect(setKasten, "seul le storno refuse une Rechnungs-Nr.")
       .toContain("ist storniert — kann nicht zugeordnet werden");
+    const refus = setKasten.match(/toast\([^;]*?,"err"\);return false;/g) || [];
+    expect(refus.length, "deux refus : le storno (numéro) et la semaine abgerechnet (verrou FIX4)").toBe(2);
+    expect(refus.filter((t) => !/ist storniert/.test(t)).join(""), "l'autre refus porte sur la SEMAINE, pas sur le numéro")
+      .toContain("Woche abgerechnet");
   });
 });
