@@ -12,9 +12,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1047)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1048)",
    "tor": "backup.dashboardsZuruecksetzen",
-   "torOrt": "src/lib/backup.js:1047",
+   "torOrt": "src/lib/backup.js:1048",
    "eingabe": {
     "wer": "Inhaber",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
@@ -88,9 +88,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1327)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1328)",
    "tor": "backup.adminProtokolleLoeschen",
-   "torOrt": "src/lib/backup.js:1327",
+   "torOrt": "src/lib/backup.js:1328",
    "eingabe": {
     "wer": "Inhaber",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
@@ -510,9 +510,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1742)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1760)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/fuhrpark/repository.js:1742",
+   "torOrt": "src/modules/fuhrpark/repository.js:1760",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Verwaltung"
@@ -974,9 +974,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1771)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1789)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1771",
+   "torOrt": "src/modules/fuhrpark/repository.js:1789",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai : période saisie par erreur",
@@ -1285,9 +1285,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1655)",
+   "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1656)",
    "tor": "backup.backupWiederherstellen",
-   "torOrt": "src/lib/backup.js:1655",
+   "torOrt": "src/lib/backup.js:1656",
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Inhaber\", keys: { … } }",
     "optionen": {

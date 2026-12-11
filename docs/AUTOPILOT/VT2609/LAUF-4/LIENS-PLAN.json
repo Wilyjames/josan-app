@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-11T00:06:35.366Z",
+ "erzeugtAm": "2026-12-11T01:42:44.044Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 8101
+   "gestes": 8118
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 6855,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 8101,
-  "gestesPorteurs": 6048,
-  "liensOuverts": 6803,
+  "gestes": 8118,
+  "gestesPorteurs": 6064,
+  "liensOuverts": 6855,
   "liensFermes": 973,
-  "liensSansGeste": 52,
-  "portesSansGeste": 4,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 619,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 14159,
+  "lectures": 14187,
   "ancresIntrouvables": 212
  },
  "parJour": {
@@ -20906,6 +20906,27 @@
      ]
     },
     {
+     "id": "2026-11-27|einsatzleiter|ohne-v1|nachtragTerrainRepository.mehrleistungMelden#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungMelden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-27|einsatzleiter|passage|distanzRepository.setzen#kontrolle",
      "tor": "distanzRepository.setzen",
      "akteur": "einsatzleiter",
@@ -20957,6 +20978,27 @@
       "lien:koordinationRepository.zielRueckmelden>tabelle:papierkorb",
       "lien:koordinationRepository.zielRueckmelden>tabelle:rechte_katalog",
       "lien:koordinationRepository.zielRueckmelden>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-27|einsatzleiter|passage|nachtragTerrainRepository.mehrleistungMelden#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungMelden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions"
      ]
     },
     {
@@ -21321,6 +21363,27 @@
       "lien:materialRepository.verbrauchZuruecknehmen>tabelle:papierkorb",
       "lien:materialRepository.verbrauchZuruecknehmen>tabelle:rechte_katalog",
       "lien:materialRepository.verbrauchZuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|veraltet|nachtragTerrainRepository.mehrleistungMelden#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungMelden",
+     "akteur": "gf",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions"
      ]
     },
     {
@@ -30145,6 +30208,20 @@
     "materialRepository.verbrauchZuruecknehmen>tabelle:papierkorb",
     "materialRepository.verbrauchZuruecknehmen>tabelle:rechte_katalog",
     "materialRepository.verbrauchZuruecknehmen>tabelle:role_permissions",
+    "nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
+    "nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions",
     "nichtkonformitaetenRepository.sofortmassnahme>kv:state:eventlog",
     "nichtkonformitaetenRepository.sofortmassnahme>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.sofortmassnahme>kv:state:notifv2",
@@ -34601,6 +34678,43 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|nachtragTerrainRepository.mehrleistungUebernehmen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungUebernehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|nachtragTerrainRepository.nachtragNachweisErgaenzen#kontrolle",
+     "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|notationRepository.ereignisEntscheiden#kontrolle",
      "tor": "notationRepository.ereignisEntscheiden",
      "akteur": "gf",
@@ -35957,6 +36071,25 @@
      ]
     },
     {
+     "id": "2026-11-28|lnb|ohne-v1|nachtragTerrainRepository.nachtragNachweisErgaenzen#kontrolle",
+     "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
      "tor": "aktenRepository.konsolidieren",
      "akteur": "lnb",
@@ -36259,6 +36392,25 @@
      "akteur": "lnb",
      "deckt": [
       "lien:lnPostfachRepository.prioritaetSetzen>kv:state:ln_postfach"
+     ]
+    },
+    {
+     "id": "2026-11-28|lnb|passage|nachtragTerrainRepository.nachtragNachweisErgaenzen#kontrolle",
+     "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions"
      ]
     },
     {
@@ -38371,6 +38523,24 @@
      ]
     },
     {
+     "id": "2026-11-28|projektmanager|ohne-v1|nachtragTerrainRepository.mehrleistungUebernehmen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungUebernehmen",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
      "tor": "aktenRepository.setzen",
      "akteur": "projektmanager",
@@ -38386,6 +38556,24 @@
       "lien:aktenRepository.setzen>tabelle:papierkorb",
       "lien:aktenRepository.setzen>tabelle:rechte_katalog",
       "lien:aktenRepository.setzen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-28|projektmanager|passage|nachtragTerrainRepository.mehrleistungUebernehmen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungUebernehmen",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -45825,6 +46013,29 @@
     "materialRepository.verbrauchsartSetzen>tabelle:papierkorb",
     "materialRepository.verbrauchsartSetzen>tabelle:rechte_katalog",
     "materialRepository.verbrauchsartSetzen>tabelle:role_permissions",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions",
     "notationRepository.bewertungHinzufuegen>kv:state:eventlog",
     "notationRepository.bewertungHinzufuegen>kv:state:notation",
     "notationRepository.bewertungHinzufuegen>lokal:verlauf:offen",
@@ -47585,6 +47796,28 @@
      ]
     },
     {
+     "id": "2026-11-29|einsatzleiter|ohne-v1|nachtragTerrainRepository.mehrleistungBestaetigen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-11-29|einsatzleiter|ohne-v1|notationRepository.bewertungZuruecknehmen#kontrolle",
      "tor": "notationRepository.bewertungZuruecknehmen",
      "akteur": "einsatzleiter",
@@ -48093,6 +48326,28 @@
       "lien:lohnKlaerungRepository.antworten>tabelle:papierkorb",
       "lien:lohnKlaerungRepository.antworten>tabelle:rechte_katalog",
       "lien:lohnKlaerungRepository.antworten>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-29|einsatzleiter|passage|nachtragTerrainRepository.mehrleistungBestaetigen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions"
      ]
     },
     {
@@ -50337,6 +50592,28 @@
       "lien:lohnKlaerungRepository.verwerfenZuruecknehmen>tabelle:papierkorb",
       "lien:lohnKlaerungRepository.verwerfenZuruecknehmen>tabelle:rechte_katalog",
       "lien:lohnKlaerungRepository.verwerfenZuruecknehmen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-29|gf|veraltet|nachtragTerrainRepository.mehrleistungBestaetigen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions"
      ]
     },
     {
@@ -59669,6 +59946,21 @@
     "materialRepository.bewegungBuchen>tabelle:papierkorb",
     "materialRepository.bewegungBuchen>tabelle:rechte_katalog",
     "materialRepository.bewegungBuchen>tabelle:role_permissions",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions",
     "nichtkonformitaetenRepository.bewerten>kv:state:eventlog",
     "nichtkonformitaetenRepository.bewerten>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.bewerten>kv:state:notifv2",
@@ -86870,6 +87162,49 @@
      ]
     },
     {
+     "id": "2026-12-03|einsatzleiter|monat-zu|nachtragTerrainRepository.mehrleistungBestaetigen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungBestaetigen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|einsatzleiter|monat-zu|nachtragTerrainRepository.mehrleistungMelden#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungMelden",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-03|einsatzleiter|monat-zu|notationRepository.bewertungZuruecknehmen#kontrolle",
      "tor": "notationRepository.bewertungZuruecknehmen",
      "akteur": "einsatzleiter",
@@ -89383,6 +89718,25 @@
      ]
     },
     {
+     "id": "2026-12-03|lnb|monat-zu|nachtragTerrainRepository.nachtragNachweisErgaenzen#kontrolle",
+     "tor": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
+     "akteur": "lnb",
+     "deckt": [
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
      "tor": "rechnungRepository.ablehnen",
      "akteur": "lnb",
@@ -91562,6 +91916,24 @@
       "lien:sonstigeAntraegeRepository.checkinKorrigieren>tabelle:papierkorb",
       "lien:sonstigeAntraegeRepository.checkinKorrigieren>tabelle:rechte_katalog",
       "lien:sonstigeAntraegeRepository.checkinKorrigieren>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|projektmanager|monat-zu|nachtragTerrainRepository.mehrleistungUebernehmen#kontrolle",
+     "tor": "nachtragTerrainRepository.mehrleistungUebernehmen",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
+      "lien:nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions"
      ]
     },
     {
@@ -97921,6 +98293,58 @@
     "materialRepository.verlustNachtraeglichStornieren>tabelle:papierkorb",
     "materialRepository.verlustNachtraeglichStornieren>tabelle:rechte_katalog",
     "materialRepository.verlustNachtraeglichStornieren>tabelle:role_permissions",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions",
+    "nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
+    "nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
+    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:eventlog",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:notifv2",
@@ -146145,100 +146569,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "nachtragTerrainRepository.mehrleistungBestaetigen",
-   "modul": "projekte",
-   "datei": "src/modules/projekte/nachtragTerrainRepository.js",
-   "zeile": 110,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:eventlog",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:nachtraege",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>kv:state:notifv2",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.rueckzug",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:josan.glocke.warteschlange",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:boot_auto_neu_laden",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:v2:schalter_gemerkt",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>lokal:verlauf:offen",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:app_state",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:event_log",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:kv_dateien_stand",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:notifications",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:papierkorb",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:rechte_katalog",
-    "nachtragTerrainRepository.mehrleistungBestaetigen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "nachtragTerrainRepository.mehrleistungMelden",
-   "modul": "projekte",
-   "datei": "src/modules/projekte/nachtragTerrainRepository.js",
-   "zeile": 46,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "nachtragTerrainRepository.mehrleistungMelden>kv:state:eventlog",
-    "nachtragTerrainRepository.mehrleistungMelden>kv:state:notifv2",
-    "nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.rueckzug",
-    "nachtragTerrainRepository.mehrleistungMelden>lokal:josan.glocke.warteschlange",
-    "nachtragTerrainRepository.mehrleistungMelden>lokal:v2:boot_auto_neu_laden",
-    "nachtragTerrainRepository.mehrleistungMelden>lokal:v2:schalter_gemerkt",
-    "nachtragTerrainRepository.mehrleistungMelden>lokal:verlauf:offen",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:app_state",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:event_log",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:kv_dateien_stand",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:notifications",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:papierkorb",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:rechte_katalog",
-    "nachtragTerrainRepository.mehrleistungMelden>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "nachtragTerrainRepository.mehrleistungUebernehmen",
-   "modul": "projekte",
-   "datei": "src/modules/projekte/nachtragTerrainRepository.js",
-   "zeile": 67,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "nachtragTerrainRepository.mehrleistungUebernehmen>kv:state:eventlog",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:boot_auto_neu_laden",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:v2:schalter_gemerkt",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>lokal:verlauf:offen",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:app_state",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:event_log",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:kv_dateien_stand",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:notifications",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:papierkorb",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:rechte_katalog",
-    "nachtragTerrainRepository.mehrleistungUebernehmen>tabelle:role_permissions"
-   ]
-  },
-  {
-   "porte": "nachtragTerrainRepository.nachtragNachweisErgaenzen",
-   "modul": "projekte",
-   "datei": "src/modules/projekte/nachtragTerrainRepository.js",
-   "zeile": 88,
-   "profile": [],
-   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
-   "liens": [
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:eventlog",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>kv:state:nachtraege",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:boot_auto_neu_laden",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:v2:schalter_gemerkt",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>lokal:verlauf:offen",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:app_state",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:event_log",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:kv_dateien_stand",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:notifications",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:papierkorb",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:rechte_katalog",
-    "nachtragTerrainRepository.nachtragNachweisErgaenzen>tabelle:role_permissions"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
