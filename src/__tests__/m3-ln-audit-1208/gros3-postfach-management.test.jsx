@@ -72,9 +72,17 @@ describe("n°2 · le filtre Mitarbeiter : la personne, pas le nom", () => {
     expect(PF.filtern(liste, { mitarbeiter: "P-Eva Beispiel", mitarbeiterNachSchluessel: true }).map((x) => x.id)).toEqual(["c"]);
   });
   it("l'id voyage : la remise « digital » le pose sous AN seulement, l'adaptateur et le dossier le portent", () => {
+    // PIN 10.12 : le geste « digital ✓ » (lnDigital) a été retiré côté MA par l'ordre de la propriétaire (1e26debdf9,
+    // 08.12 03:22, fusionné en 5ed56c4de7 après ce banc) — plus aucun geste MA n'écrit de remise « digital », donc
+    // aucun werId n'est posé, ni sous AUS ni sous AN (la propriété « AN seulement » tient a fortiori).
     const g = SRC("src/modules/maDesign2/plan/planGesten.js");
-    expect(g).toContain('...(lnAuditFixAn() && werId ? { werId: String(werId) } : {})');
-    expect(SRC("src/modules/maDesign2/plan/Plan.jsx").match(/werId: (k\.)?me && (k\.)?me\.id/g)).toHaveLength(2);
+    expect(g).not.toMatch(/export\s+(async\s+)?function\s+lnDigital\b/);
+    expect(g).not.toMatch(/st:\s*"digital"/);
+    expect(g).not.toMatch(/werId/);
+    const plan = SRC("src/modules/maDesign2/plan/Plan.jsx");
+    expect(plan).not.toMatch(/lnDigital\s*\(/);
+    expect(plan).not.toMatch(/st:\s*"digital"/);
+    expect(plan).not.toMatch(/werId/);
     expect(SRC("src/modules/ln/postfachAdapter.js")).toContain("...(txt(rec.werId) ? { werId: txt(rec.werId) } : {})");
     expect(SRC("src/modules/ln/postfach.js")).toContain("...(e.werId ? { vonId: e.werId } : {})");
   });
