@@ -1,4 +1,5 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
+- 23:53Z dispo:g_projektnr_1211 AN prod (c09a5b870c) ; KW51 réimportée, pnr G0115130xx sur les 4 projets ; Testmail LN OK.
 - 22:31Z Projets Offenbach reliés à leurs Baustellen (prod), KW51 146/180 Einsätze sur projet, cmp IDENTIQUE.
 - 18:03Z KW51 posée en prod (28 Kästen/132 Schichten, 5 fiches), cmp IDENTIQUE, 0 erreur client.
 
