@@ -110,7 +110,7 @@ export function modellRegister(lose = [], nachtraege = [], param = {}, heute = "
         position: "", kurztext: txt(n.betreff) || "?", einheit: "", imLv: false, preisCt: 0, preis: 0, preisFix: false, mengeBeantragt: 0, betragBeantragtCt: 0,
         mengeGenehmigt: null, mengeFehlt: false, betragGenehmigtCt: 0, bruttoCt: 0, betragApp: num(n.betrag),
         beantragtAm: beantragtAm ? beantragtAm.slice(0, 10) : null, genehmigtAm: gAm ? gAm.slice(0, 10) : null,
-        alterTage, ueberfaellig: alterTage !== null && alterTage > P.nachfassenTage, bemerkung: txt(n.begruendung) });
+        alterTage, ueberfaellig: alterTage !== null && alterTage > P.nachfassenTage, bemerkung: txt(n.begruendung), ...(n.auto ? { auto: txt(n.auto) } : {}) });   // projekte:ln_stand_massgeblich_1211 : un Entwurf CALCULÉ (lnStandMassgeblich.js) se dit
     }
     gueltig.forEach((p, j) => {
       const nr = nrKey(p.nr);
@@ -129,7 +129,7 @@ export function modellRegister(lose = [], nachtraege = [], param = {}, heute = "
         mengeBeantragt, betragBeantragtCt: betragCt(preisRoh, mengeBeantragt),
         mengeGenehmigt: mg, mengeFehlt: genehmigt && mg == null, betragGenehmigtCt, bruttoCt: brutto(betragGenehmigtCt, P.mwst),
         beantragtAm: beantragtAm ? beantragtAm.slice(0, 10) : null, genehmigtAm: gAm ? gAm.slice(0, 10) : null,
-        alterTage, ueberfaellig: alterTage !== null && alterTage > P.nachfassenTage, bemerkung: txt(n.begruendung) });
+        alterTage, ueberfaellig: alterTage !== null && alterTage > P.nachfassenTage, bemerkung: txt(n.begruendung), ...(n.auto ? { auto: txt(n.auto) } : {}) });
     });
   }
   return zeilen;
@@ -196,7 +196,10 @@ export function modellHandlung(z) {
   return HANDLUNG.NICHTS;
 }
 
-export function modellLos(los, { rang = 0, register = [], param = {}, heute = "" } = {}) {
+// projekte:ln_stand_massgeblich_1211 (AUS : `lnVerbrauch` absent, le calcul d'hier à l'opération près) — `lnVerbrauch` = { mengen: {nr: q},
+//  lnNummern, letzterTag } (lnStandMassgeblich.js#lnVerbrauch) : la consommation d'une position = les LN ENVOYÉS (ils font foi) + les LN
+//  payés d'une LN-Nr. sans LN envoyé ; Rest, statut, Reichweite et NT-Vorschlag la suivent. L'argent (payé, offen) reste celui des factures.
+export function modellLos(los, { rang = 0, register = [], param = {}, heute = "", lnVerbrauch = null } = {}) {
   const P = modellParameter(param); const L = los || {};
   const heuteTag = tagNr(txt(heute)); const beginn = tagNr(P.beginn), ende = tagNr(P.ende);
   const ln = modellLn(L, P, heute);
@@ -206,10 +209,14 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
   const lnDaten = bezahlt.map((x) => tagNr(x.datum)).filter((t) => t !== null);
   const zahlDaten = bezahlt.map((x) => tagNr(x.bezahltAm)).filter((t) => t !== null);
   const daten = lnDaten.length ? lnDaten : zahlDaten;
+  const lnV = lnVerbrauch && typeof lnVerbrauch === "object" ? lnVerbrauch : null; const lnTag = lnV ? tagNr(txt(lnV.letzterTag)) : null;   // ln_stand_massgeblich_1211
+  if (lnTag !== null) daten.push(lnTag);
   const letzterTag = daten.length ? Math.max(...daten) : null;
   const monateAbStart = letzterTag === null ? 0 : Math.max(1, beginn === null ? 1 : (letzterTag - beginn) / MOIS);
   const restMonate = ende === null || heuteTag === null ? 0 : Math.max(0, (ende - heuteTag) / MOIS);   // D8 : depuis heute
   const summe = (gruppe, nr) => gruppe.reduce((s, x) => s + (x.mengen[nr] || 0), 0);
+  const lnSchon = lnV ? new Set((lnV.lnNummern || []).map(schluessel)) : null;   // ln_stand_massgeblich_1211 : une LN-Nr. envoyée ne compte qu'une fois, par son LN
+  const ohneLn = (gruppe) => (lnSchon ? gruppe.filter((x) => !lnSchon.has(schluessel(x.ln))) : gruppe);
   const regPos = (nr, st) => reg.filter((r) => r.position === nr && r.status === st);
 
   const positionen = (L.positionen || []).filter(Boolean).map((p, zeile) => {
@@ -219,12 +226,13 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
     const gesamt = mengeLV + mengeNT;
     const lvBetragCt = betragCt(preisRoh, mengeLV);
     const betragGesamtCt = lvBetragCt + gen.reduce((s, r) => s + r.betragGenehmigtCt, 0);   // D11 : NT au prix figé
-    const mengeBezahlt = summe(bezahlt, nr), rest = gesamt - mengeBezahlt;
+    const mengeBezahlt = summe(bezahlt, nr);
+    const mengeVerbraucht = lnV ? summe(ohneLn(bezahlt), nr) + (+((lnV.mengen || {})[nr]) || 0) : mengeBezahlt, rest = gesamt - mengeVerbraucht;
     const betragBezahltCt = betragCt(preisRoh, mengeBezahlt);
     const restAnteil = gesamt === 0 ? 0 : rest / gesamt;
     const status = statusVon(restAnteil, gesamt, P);                                     // D9 : gesamt 0 → « – »
-    const inOffenenRE = summe(offen, nr);
-    const verbrauch = monateAbStart > 0 ? mengeBezahlt / monateAbStart : 0;
+    const inOffenenRE = summe(ohneLn(offen), nr);
+    const verbrauch = monateAbStart > 0 ? mengeVerbraucht / monateAbStart : 0;
     const reichweite = verbrauch > 0 ? rest / verbrauch : null;
     const erschoepftAm = verbrauch > 0 && heuteTag !== null ? isoVonTag(heuteTag + Math.floor(reichweite * MOIS + 1e-9)) : null;   // D8
     const ntSchwelle = istAlarm(status) ? Math.max(0, aufrunden(gesamt * P.ziel - rest)) : 0;            // R
@@ -238,6 +246,7 @@ export function modellLos(los, { rang = 0, register = [], param = {}, heute = ""
       ntBeantragt: bea.reduce((s, r) => s + r.mengeBeantragt, 0), ntUeberfaellig: bea.some((r) => r.ueberfaellig),
       verbrauch, reichweite, erschoepftAm, erschoepftVorEnde: erschoepftAm !== null && ende !== null && tagNr(erschoepftAm) < ende,
       ohneMenge: !(gesamt > 0) };
+    if (lnV) Object.assign(z, { mengeLn: +((lnV.mengen || {})[nr]) || 0, mengeVerbraucht, lnMassgeblich: true });   // ln_stand_massgeblich_1211 (AN seulement : AUS, l'objet d'hier)
     z.handlung = modellHandlung(z);
     return z;
   });
@@ -324,11 +333,11 @@ export function modellMonate(lose, { param = {}, heute = "" } = {}) {
  * Tout le modèle d'un projet (forme neutre de trackerDaten.trackerProjekt) : { param, lose, cockpit, monate, register }.
  * `nachtraege` = les Nachträge de l'app (tous ; filtrés par ref lv:<losId> des Lose de CE projet).
  */
-export function nachtragModell(projekt, { nachtraege = [], param = {}, heute = "" } = {}) {
+export function nachtragModell(projekt, { nachtraege = [], param = {}, heute = "", lnVerbrauch = null } = {}) {   // lnVerbrauch : { [losId]: … } (ln_stand_massgeblich_1211 ; AUS absent)
   const P = { ...modellParameter(param), auftraggeber: txt(param && param.auftraggeber) };
   const lose = (projekt && Array.isArray(projekt.lose) ? projekt.lose : []).filter(Boolean);
   const register = modellRegister(lose, nachtraege, P, heute);
-  const ml = lose.map((l, rang) => modellLos(l, { rang, register, param: P, heute }));
+  const ml = lose.map((l, rang) => modellLos(l, { rang, register, param: P, heute, ...(lnVerbrauch ? { lnVerbrauch: lnVerbrauch[l.id] || { mengen: {}, lnNummern: [], letzterTag: null } } : {}) }));
   const s = (f) => ml.reduce((a, x) => a + f(x.kpi), 0);
   const budgetCt = s((k) => k.budgetCt), restCt = s((k) => k.restCt);
   const restAnteil = budgetCt === 0 ? 0 : restCt / budgetCt;
@@ -345,11 +354,11 @@ export function nachtragModell(projekt, { nachtraege = [], param = {}, heute = "
  * paiement, clés de position sans point final) et les Parameter W6 (seuils, TVA, dates = Zeitraum du projet).
  * D2 : mengeNT (manuelle) et ntManuellNetto que pose le pont ne sont PAS lus ici. `daten` = { reg, zuordnung, nachtraege }.
  */
-export function modellStand(projekt, daten = {}, { heute = "" } = {}) {
+export function modellStand(projekt, daten = {}, { heute = "", lnVerbrauch = null } = {}) {   // lnVerbrauch : ln_stand_massgeblich_1211 (AUS absent)
   const tp = trackerParam(projekt); const w = w6Parameter(projekt || {});
   const t = (projekt && projekt.tracker) || {};
   const param = { ...tp, auftraggeber: w.auftraggeber, nachfassenTage: t.nachfassenTage };
-  const stand = nachtragModell(trackerProjekt(projekt, { reg: daten.reg || [], zuordnung: daten.zuordnung || {} }, tp), { nachtraege: daten.nachtraege || [], param, heute });
+  const stand = nachtragModell(trackerProjekt(projekt, { reg: daten.reg || [], zuordnung: daten.zuordnung || {} }, tp), { nachtraege: daten.nachtraege || [], param, heute, ...(lnVerbrauch ? { lnVerbrauch } : {}) });
   return { ...stand, vertrag: { auftraggeber: w.auftraggeber, vergabeNr: w.vergabeNr, massnahme: w.massnahme } };
 }
 

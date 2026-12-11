@@ -122,7 +122,11 @@ export function losStand(los, ctx = {}) {
   const bestaetigt = bestaetigteRechnungsNr(ctx.zuordnung);
   const abrufe = (los.abrufe || []).map((a) => ({ ...a, ...abrufStatus(a, { geschrieben, bestaetigt }) }));
   const ist = {}, offen = {};
-  abrufe.forEach((a) => Object.entries(a.mengen || {}).forEach(([nr, m]) => {
+  // projekte:ln_stand_massgeblich_1211 (AUS : ctx.lnVerbrauch absent, la boucle d'hier) — une LN-Nr. dont le LN ENVOYÉ fait foi compte par
+  // ses quantités (lnStandMassgeblich.js#lnVerbrauch), une seule fois : l'Abruf de la même LN-Nr. ne fait plus que rapprocher.
+  const lnV = ctx.lnVerbrauch && ctx.lnVerbrauch[los.id] ? ctx.lnVerbrauch[los.id] : null; const lnSchon = lnV ? new Set((lnV.lnNummern || []).map(schluessel)) : null;
+  if (lnV) Object.entries(lnV.mengen || {}).forEach(([nr, m]) => { const k = nrKey(nr); ist[k] = R3((ist[k] || 0) + num(m)); });
+  abrufe.forEach((a) => (lnSchon && lnSchon.has(schluessel(a.ln)) ? [] : Object.entries(a.mengen || {})).forEach(([nr, m]) => {
     const k = nrKey(nr), ziel = a.gezaehlt ? ist : offen;
     ziel[k] = R3((ziel[k] || 0) + num(m));
   }));

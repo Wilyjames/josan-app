@@ -34,6 +34,7 @@ import TrackerAntrag from "./TrackerAntrag.jsx";
 import TrackerLv from "./TrackerLv.jsx";
 import TrackerParameter from "./TrackerParameter.jsx";
 import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx";
+import LnStandKarte from "./LnStandKarte.jsx"; import { useLnStandDaten, lnStandFuer } from "../useLnStand.js"; import { lnStandProjekt, modellStandLn } from "../lnStandMassgeblich.js";   // projekte:ln_stand_massgeblich_1211 (AUS : requête fermée, modellStand d'hier)
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const LEER = { reg: [], zuordnung: {}, nachtraege: [] };
@@ -124,6 +125,7 @@ function Register({ stand, projekt, extras = null }) {
             <td className="r tnum nm-mehr-sp" data-lbl={tt("Preis €")}>{euro(z.preis)}<div className="fns" data-testid="nm-preis-art">{tt(z.preisFix ? "fest (beim Beantragen)" : "LV-Preis (vorläufig)")}</div></td>
             <td className="r tnum" data-lbl={tt("Menge beantragt")}>{menge(z.mengeBeantragt)}</td><td className="r tnum" data-lbl={tt("Betrag beantragt netto")}>{ctEuro(z.betragBeantragtCt)}</td><td className="tnum nm-mehr-sp" data-lbl={tt("beantragt am")}>{tag(z.beantragtAm)}</td>
             <td data-lbl={tt("Status")}><span className={"kf-chip " + (STATUS_CHIP[z.status] || "grau")}>{tt(z.status)}</span>
+              {z.auto && <div><span className="kf-chip grau" data-testid="nm-auto" title={tt("Aus gesendeten LN berechnet, noch nicht gespeichert")}>{tt("automatisch aus LN")}</span></div>}{/* ln_stand_massgeblich_1211 : AUS, jamais de z.auto */}
               {z.ueberfaellig && <div><span className="kf-chip rot" data-testid="nm-ueberfaellig">{tt("nachfassen")} ({z.alterTage} {tt("Tage")} &gt; {tage})</span></div>}</td>
             <td className={"r tnum" + (z.mengeFehlt ? " trk-rot" : "")} data-lbl={tt("Menge genehmigt")}>{z.status === MODELL_STATUS.GENEHMIGT ? (z.mengeFehlt ? tt("fehlt") : menge(z.mengeGenehmigt)) : ""}</td>
             <td className="r tnum" data-lbl={tt("Betrag genehmigt netto")}>{ctEuro(z.betragGenehmigtCt)}</td><td className="r tnum nm-mehr-sp" data-lbl={tt("Budget-Wirkung brutto")}>{ctEuro(z.bruttoCt)}</td><td className="nm-mehr-sp" data-lbl={tt("Bemerkung")}>{z.bemerkung}</td>
@@ -148,9 +150,10 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
   const q = useQuery({ queryKey: LV_QK, queryFn: lvRechnungenLesen });
   const heute = heuteIso();
   const daten = q.data || LEER;
+  const lnDaten = useLnStandDaten(lnStandProjekt(projekt)); const lnRecs = useMemo(() => lnStandFuer(projekt, lnDaten), [projekt, lnDaten]);   // ln_stand_massgeblich_1211 : AUS → null
   const stand = useMemo(() => {
-    try { return fuerSchirm(modellStand(projekt, daten, { heute })); } catch (e) { return { fehler: String((e && e.message) || e) }; }   // un calcul qui casse ne fait pas tomber l'écran
-  }, [projekt, daten, heute]);
+    try { return fuerSchirm(lnRecs ? modellStandLn(projekt, daten, { heute, records: lnRecs }) : modellStand(projekt, daten, { heute })); } catch (e) { return { fehler: String((e && e.message) || e) }; }   // un calcul qui casse ne fait pas tomber l'écran
+  }, [projekt, daten, heute, lnRecs]);
   const [ansicht, setAnsicht] = useState(ansichtStart);
   const [antragLos, setAntragLos] = useState(null);
   const [grund, setGrund] = useState({});        // id du Nachtrag → motif saisi
@@ -257,6 +260,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
 
         {ok && ansicht === "cockpit" && <>
           <TrackerCockpit projekt={projekt} stand={stand} bloecke={lose.map((t) => t.alarm)} onLos={(id) => setAnsicht(`los:${id}`)} />
+          {stand.lnStand && <LnStandKarte lnStand={stand.lnStand} versandGelesen={!lnDaten || lnDaten.versandGelesen !== false} />}
           <div className="fns" data-testid="nm-cockpit-register">
             {tt("Nachträge")}: {tt("Entwürfe")} {c.entwuerfe} · {tt("beantragt offen")} {c.beantragtOffen} · <span className={c.ueberfaellig > 0 ? "trk-rot" : undefined} data-testid="nm-cockpit-ueberfaellig">{tt("überfällig")} (&gt; {stand.param.nachfassenTage} {tt("Tage")}) {c.ueberfaellig}</span> · {tt("genehmigt")} {c.genehmigt} · {tt("abgelehnt")} {c.abgelehnt}{c.ohnePosition > 0 && <> · <span className="trk-rot" data-testid="nm-cockpit-ohne-position">⚠ {tt("ohne Position")} {c.ohnePosition}</span></>}
           </div>
@@ -326,6 +330,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
           <div key={t.losId} data-testid={`nm-los-${t.losId}`}>
             {(t.bestellNr || (t.zeitraum && t.zeitraum.von)) && <div className="fns">{t.bestellNr ? `${tt("Bestell-Nr.")} ${t.bestellNr}` : ""}{t.bestellNr && t.zeitraum && t.zeitraum.von ? " · " : ""}{t.zeitraum && t.zeitraum.von ? `${tt("Zeitraum")} ${tag(t.zeitraum.von)} – ${tag(t.zeitraum.bis)}` : ""}</div>}
             <TrackerLos los={(projekt.lose || []).find((l) => l && l.id === t.losId) || {}} t={t} rang={i} param={stand.param} darf={darf} onSpeichern={speichern} />
+            {stand.lnStand && <LnStandKarte lnStand={stand.lnStand} losId={t.losId} positionen={((projekt.lose || []).find((l) => l && l.id === t.losId) || {}).positionen} versandGelesen={!lnDaten || lnDaten.versandGelesen !== false} />}
             {t.ln.some((x) => x.bezahltZukunft) && <div className="hint" data-testid="nm-zahlung-zukunft">⚠ {tt("Zahlungsdatum in der Zukunft")}: {t.ln.filter((x) => x.bezahltZukunft).map((x) => `${x.ln || x.rechnungNr} (${tag(x.bezahltAm)})`).join(", ")} — {tt("zählt als bezahlt, wie im Modell")}</div>}
             {darf && (() => { const appLos = (projekt.lose || []).find((l) => l && l.id === t.losId) || {}; const ohneRe = (appLos.abrufe || []).map((a, j) => [a, j]).filter(([a]) => a && !a.rechnungNr); return (
               <div data-testid="nm-ln-erfassung">
