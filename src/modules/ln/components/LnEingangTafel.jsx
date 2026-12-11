@@ -41,6 +41,7 @@ import {
   kwVonDossier, kwsVonDossier, gruppenNachBaustelleUndZeitraum, gruppenNachZeitraum,
   LN_EINGANG_QUELLE, LN_EINGANG_ZUSTAND, QUELLE_UNBEKANNT,
 } from "../eingangNavigation.js";
+import { lnDesign1211An, optionenBuendeln, gebuendeltPasst } from "../lnDesign1211.js"; import "../lnDesign1211.css";   // M3 HOTFIX 11.12 (clé ln:design_1211, AUS : rien ne change)
 
 // Die Einordnung einer EINZELNEN Zustandsliste : dieselbe reine Funktion wie
 // die der ganzen Tafel — importiert, nicht nachgebaut.
@@ -136,7 +137,7 @@ function ZustandsListe({ liste, achse }) {
     () => (liste.anzahl ? gruppierenFuerListe(liste.dossiers, achse) : null),
     [liste.dossiers, liste.anzahl, achse]);
   return (
-    <section className="lnp-gruppe" data-testid="ln-eingang-zustand" data-zustand={liste.zustand}>
+    <section className={"lnp-gruppe" + (!liste.anzahl && lnDesign1211An() ? " lnd-leer" : "")} data-testid="ln-eingang-zustand" data-zustand={liste.zustand}>
       <div className="lnp-g-kopf" data-testid="ln-eingang-zustand-kopf">
         <b>{liste.ic} {tt(liste.label)}</b>
         <span className="lnp-zahl"><b>{liste.anzahl}</b>{tt("Nachweise")}</span>
@@ -274,7 +275,7 @@ function NachZeitraum({ gruppen }) {
 const PRUEFER = Object.freeze({
   zustand: (d, w) => eingangsZustand(d) === String(w),
   quelle: (d, w) => quelleVonDossier(d) === String(w),
-  baustelle: (d, w) => { const x = baustelleIdent(d); return !!x && x.ident === String(w); },
+  baustelle: (d, w) => { const x = baustelleIdent(d); const g = gebuendeltPasst(w, x, d && d.baustelleKey); if (g !== null) return g; return !!x && x.ident === String(w); },
 });
 const SUCH_FELDER = [eingangSuchHeu];
 const EINHEIT = ["Nachweis", "Nachweise"];
@@ -380,11 +381,11 @@ export default function LnEingangTafel({
         .map((q) => ({ wert: q, label: tt(quelleMetaVon(q).label), anzahl: quellen[q] })) },
   ];
   if (!(vorFilter && vorFilter.baustelleKey)) {
-    filter.push({ id: "baustelle", label: tt("Baustelle"), mehrfach: true, optionen: baustellenOptionen(basis) });
+    filter.push({ id: "baustelle", label: tt("Baustelle"), mehrfach: true, optionen: lnDesign1211An() ? optionenBuendeln(baustellenOptionen(basis)) : baustellenOptionen(basis) });
   }
 
   return (<OeffnenKtx.Provider value={onOeffnen}>
-    <div className="lnp-liste" data-testid="ln-eingang">
+    <div className={"lnp-liste" + (lnDesign1211An() ? " ln-d1211" : "")} data-testid="ln-eingang">
 
       <ModulNavigation nav={n}
         suche={tt("Baustelle, Person, Kunde, Nummer, Datei oder KW suchen")}
