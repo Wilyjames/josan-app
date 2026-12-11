@@ -21,16 +21,18 @@ describe("P058-5 · la règle", () => {
   });
 });
 
+// PIN 11.12 : gros-1 1304bed6b9 (stamm:fix_gros1_1208) clé l'attente par wartKey(name, A) — AUS = name, AN = maId ; même câblage.
 describe("P058-5 · l'écran", () => {
   const B = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
   it("le toast et l'état partent AVANT l'attente de la porte, et l'état retombe après (succès ou refus)", () => {
     const z = B.split("\n").find((l) => l.includes("istOhneNetz()"));
     expect(z.indexOf("toast(tt(FREIGABE_OHNE_NETZ_TEXT)")).toBeLessThan(z.indexOf("await lohnRepository.freigeben("));
     expect(z.indexOf("setFreigabeWartet(")).toBeLessThan(z.indexOf("await lohnRepository.freigeben("));
-    expect((B.match(/setFreigabeWartet\(\(w\) => \(w\[name\] \? \{ \.\.\.w, \[name\]: false \} : w\)\)/g) || [])).toHaveLength(2);
+    expect((B.match(/setFreigabeWartet\(\(w\) => \(w\[wartKey\(name, A\)\] \? \{ \.\.\.w, \[wartKey\(name, A\)\]: false \} : w\)\)/g) || [])).toHaveLength(2);
   });
   it("la ligne reçoit l'attente, ferme son bouton et change son texte", () => {
-    expect(B).toContain("wartet={!!freigabeWartet[A.name]}");
+    expect(B).toContain("wartet={!!freigabeWartet[wartKey(A.name, A)]}");
+    expect(B).toContain("const wartKey = (name, A = null) => (schalterAn(FIX_GROS1) ? maIdVon(name, A) : name);");   // AUS = la clé par nom d'avant
     expect(B).toContain("disabled={gesperrt || wartet}");
     expect(B).toContain("{freigabeKnopfText(wartet, tt)}</button>);");
   });
