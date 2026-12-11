@@ -12,6 +12,13 @@ export const STAMM_PIN_1208 = "67598e5919";
 export const nomsDerRueckgabe = (modul) => { const heute = new Set(noms4Rueck(modul).map((e) => e.neu));
   const rueck = KONTO_GROS1_1208_STAMM_TEXT.map((e) => e.alt).join("\n");
   return noms4Rueck(modul, STAMM_PIN_1208).filter((e) => !heute.has(e.neu) && rueck.includes(e.neu)).map((e) => ({ ...e, anzahl: 1 })); };
+// M3 hotfix 11.12 — « Eintritt » (stammdaten:eintritt_fix_1211, AUS) : l'import et la cellule ramenés à leur forme d'avant.
+export const EINTRITT_FIX_1211_STAMM_TEXT = [
+  { neu: "import { eintrittFehler, eintrittFixAn, eintrittInFrappe, eintrittMax } from \"./eintritt.js\"; import EintrittFeld from \"./EintrittFeld.jsx\";   // hotfix 11.12 : stammdaten:eintritt_fix_1211 (AUS)",
+    alt: "import { eintrittFehler, eintrittInFrappe, eintrittMax } from \"./eintritt.js\";", anzahl: 1 },
+  { neu: "{eintrittFixAn()?<td data-lbl={tt(\"Eintritt\")} data-anker=\"stamm.ma-eintritt\"><EintrittFeld className=\"inp cell\" disabled={!maDarf} wert={m.eintritt} heute={heuteIso()} melden={fe=>toast(tt(fe),\"err\")} schreiben={v=>upd(m.id,\"eintritt\",v)}/></td>/* hotfix 11.12 : stammdaten:eintritt_fix_1211 — brouillon local, l année tapée n est plus effacée (EintrittFeld.jsx) */:<td data-lbl={tt(\"Eintritt\")} data-anker=\"stamm.ma-eintritt\"><DatumFeld className=\"inp cell\" disabled={!maDarf} value={m.eintritt||\"\"} max={eintrittMax(heuteIso())} onChange={e=>{const v=e.target.value;if(eintrittInFrappe(v))return;const fe=eintrittFehler(v,heuteIso());if(fe){toast(tt(fe),\"err\");return;}upd(m.id,\"eintritt\",v);}}/></td>}",
+    alt: "<td data-lbl={tt(\"Eintritt\")} data-anker=\"stamm.ma-eintritt\"><DatumFeld className=\"inp cell\" disabled={!maDarf} value={m.eintritt||\"\"} max={eintrittMax(heuteIso())} onChange={e=>{const v=e.target.value;if(eintrittInFrappe(v))return;const fe=eintrittFehler(v,heuteIso());if(fe){toast(tt(fe),\"err\");return;}upd(m.id,\"eintritt\",v);}}/></td>", anzahl: 1 },
+];
 export const KONTO_GROS1_1208_STAMM_TEXT = [
   { neu: "import KontoUmhaengen from \"./KontoUmhaengen.jsx\"; import { kontoUmhaengenAusfuehren, zielZustand } from \"./kontoUmhaengen.js\"; import { emailWarnungen, kontoFixAn, kontoFixPerMail, kontoVerwaist, lebendeIds, nichtVerknuepft } from \"./kontoFix1208.js\";   // M3 konto-fix 1208 (B2 · B3 · G3 · G4 · G5 ; G7 · G11 · C6 · C7 sous verwaltung:konto_fix_1208)",
     alt: "import KontoUmhaengen from \"./KontoUmhaengen.jsx\";", anzahl: 1 },
@@ -53,4 +60,5 @@ export const KONTO_GROS1_1208_STAMM_TEXT = [
     alt: "              <VerbundenTiroir name={clean(m.name)} welt={verbundenWelt} profil={drole}/>", anzahl: 1 },
   { neu: "      {(isAdmin||darfEinladen)&&<div className=\"hint\" style={{marginTop:8}}>{kontoFixAn()?tt(\"„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Das Konto hängt an dieser Personalakte (nicht am Namen); ein späterer Namenswechsel ändert nichts. Hängt ein Konto nur über die E-Mail an der Akte, zeigt die Liste es an — dann „Umhängen“ bzw. „Verknüpfen“.\"):tt(\"„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.\")}",
     alt: "      {(isAdmin||darfEinladen)&&<div className=\"hint\" style={{marginTop:8}}>{tt(\"„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.\")}", anzahl: 1 },
+  ...EINTRITT_FIX_1211_STAMM_TEXT,
 ];
