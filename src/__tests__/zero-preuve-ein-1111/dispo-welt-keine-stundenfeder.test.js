@@ -156,7 +156,9 @@ describe("④ PlanEdit (le seul hôte visible) et le chargement ne posent rien p
     expect(app).toMatch(/const dupB=async\(bi\)=>\{[\s\S]{0,3000}?\n {4}if\(nurLesen\)return;/);
     expect(app).toMatch(/const zeileVerschiebenTun=\(bi,richtung\)=>\{if\(nurLesen\)return;/);
     // l'effet automatique abwesenheitAbgleichen (conf2) se tait en lecture
-    expect(app).toMatch(/useEffect\(\(\)=>\{\s*if\(nurLesen\|\|!week\|\|!week\.tag\|\|best\.laedt\)return;[\s\S]{0,700}rueckRepository\.abwesenheitAbgleichen/);
+    // (la fenêtre 700 → 1000 : AUDIT PLANUNG 08.12 B2, fb5a30d51f, a ajouté dans istAbwesend la relecture au nom de la
+    //  fiche, 758 caractères mesurés le 11.12 ; la garde nurLesen reste la PREMIÈRE instruction du même effet)
+    expect(app).toMatch(/useEffect\(\(\)=>\{\s*if\(nurLesen\|\|!week\|\|!week\.tag\|\|best\.laedt\)return;[\s\S]{0,1000}rueckRepository\.abwesenheitAbgleichen/);
     // « Plan senden » (state:wa) et la Saat (state:ist)
     expect(app).toContain("{!nurLesen&&<PlanSendenZeile ");
     expect(app).toContain('{saatSichtbar(drole)&&<DispoFalte k="saat"');
