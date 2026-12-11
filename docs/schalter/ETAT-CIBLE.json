@@ -3023,6 +3023,96 @@
    "fiche": "docs/schalter/kraftstoff-lexoffice-streng-1208.md",
    "migration": "20261208033000_kraftstoff_lexoffice_streng.sql",
    "bemerkung": "08.12 (M3, ordre de la propriétaire « à l envoi du Tankbeleg ça doit prüfen si le même Tankbeleg est déjà à Lexoffice, sinon ça doit refuser ») : effective seulement avec kraftstoff:lexoffice_schon_da_1208. Lue par le client (lexofficeStatus.js lexofficeStrengAn, LexofficeStatus.jsx), par l edge lexoffice-tankbeleg (index.ts, kern.js strengAn ; action pruefen avec le jeton de l utilisateur, CORS sous AN seulement) et par 20261208033000 (streng_an, streng_auftrag ; doch_senden et schon_da_melden redéfinies avec une seule branche streng). AN = avant « Freigabe bestätigen » vérification synchrone Lexware (même montant au cent, ±1 jour) ; trouvé ou Lexware injoignable → refus, rien n est libéré ; « Doch senden » retiré (55000) ; « Als erledigt markieren » reste ; la recherche avant POST du passage reste. 2e ordre « EN AMONT » : vérification d avance de chaque unité en attente dès l affichage (une fois tant que rien ne change, 2 req/s, edge {vorab:true}) et dans le passage (kraftstoff_lexoffice_vorab_holen) ; bereits_in_lexoffice / gesendet jamais envoyées : kraftstoff_lexoffice_freigeben redéfinie (55000 sous AN), erneut refuse déjà. AUS = écran, edge (401/405) et SQL de 032000. Comptage à blanc : docs/schalter/kraftstoff-lexoffice-streng-1208-zaehlen.sql. Inverse : supabase/rollback/20261208033000_kraftstoff_lexoffice_streng_inverse.sql (55000 sous la clé AN). Livrée pour AN après schon_da AN, migration, edge, client."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:schritt_profil_1207",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-schritt-profil-1207.md",
+   "migration": "20261207210500_netz_schritt_profil.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261207210500_netz_schritt_profil.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Prod schon AN » (citée par zwilling-mein-profil-schritte-1208.md) — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "unterkunft:plan_kreis_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/unterkunft-plan-kreis-1208.md",
+   "migration": "20261208010200_uk_plan_kreis.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208010200_uk_plan_kreis.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « État livré ÉTEINT » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:ende_fakten_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-ende-fakten-1208.md",
+   "migration": "20261208010500_netz_ende_fakten.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208010500_netz_ende_fakten.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Lieferzustand = AN » (règle de la propriétaire 08.12) — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "projekte:nachtrag_terrain_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/projekte-nachtrag-terrain-1208.md",
+   "migration": "20261208011700_nachtrag_terrain_nachweis.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208011700_nachtrag_terrain_nachweis.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Standard AUS (Schlüssel fehlt) » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:vorgang_eindeutig_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-vorgang-eindeutig-1208.md",
+   "migration": "20261208020500_netz_vorgang_eindeutig.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208020500_netz_vorgang_eindeutig.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Lieferzustand: AN » (règle de la propriétaire 08.12) — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:frist_mindest_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-frist-mindest-1208.md",
+   "migration": "20261208021000_netz_frist_mindest.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208021000_netz_frist_mindest.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Lieferzustand: AN » (règle de la propriétaire 08.12) — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "zwilling:mein_profil_schritte_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/zwilling-mein-profil-schritte-1208.md",
+   "migration": "20261208021500_zwilling_mein_profil_schritte.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208021500_zwilling_mein_profil_schritte.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Lieferzustand: AN » (règle de la propriétaire 08.12) — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "netz:dossier_profil_aktuell_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/netz-dossier-profil-aktuell-1208.md",
+   "migration": "20261208023000_netz_dossier_profil_aktuell.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208023000_netz_dossier_profil_aktuell.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Lieferzustand: AN » (règle de la propriétaire 08.12) — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
+  },
+  {
+   "quelle": "read_from",
+   "cle": "verwaltung:konto_fix_1208",
+   "prod": null,
+   "staging": null,
+   "valeur_ein": "an",
+   "fiche": "docs/schalter/verwaltung-konto-fix-1208.md",
+   "migration": "20261208026100_glocke_umleitung_konto_inaktiv.sql",
+   "bemerkung": "11.12 (rot-i, couverture T12) : garde lue par 20261208026100_glocke_umleitung_konto_inaktiv.sql, entrée ajoutée à l'état du dépôt (null = clé absente = AUS), selon la règle du fichier (valeurs de départ = défaut du dépôt ; statut NON TENU). État annoncé par la fiche : « Mit Schalter (\"an\", Lieferzustand) » — non vérifié en prod (aucun accès) ; une bascule par A = une ligne changée ici."
   }
  ]
 }
