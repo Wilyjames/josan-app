@@ -4,11 +4,11 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 32,
+  "admin_fest": 36,
   "empfaenger": 66,
-  "kein_recht": 38,
+  "kein_recht": 44,
   "standardliste": 33,
-  "zuordnung": 22
+  "zuordnung": 24
  },
  "stellen": [
   {
@@ -2877,6 +2877,149 @@
    "einordnung": "kein_recht",
    "recht": "—",
    "notiz": "05.12.2026 · int5 lots T4b + T5b (20261204200150) : nom du GROUPE d'événements D2 « material » (suffixe de tagesbericht_netz_ereignisse_material, appelé par la fonction edge), homonyme du rôle material — ne décide d'aucun accès (même nature que « fuhrpark », « rechnung »… de NETZ_EREIGNIS_GRUPPEN, domaines) ; kein_recht"
+  },
+  {
+   "sig": "src/modules/notifications/glockeNoetig.js#konstante#NOETIG_ROLLEN = [\"master\", \"chefin\", \"teamleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/notifications/glockeNoetig.js:41",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : glocke:noetig_1208 (63e8d56782) / glocke:push_noetig_1208 (f791aa55b3, bfb6a55060), clés read_from (AUS = hier) : les trois profils nommés par la propriétaire (Administrator, Geschäftsführung, Teamleiter) voient dans LEUR cloche, et reçoivent en push, seulement le nécessaire — filtre d'affichage de ses propres notifications (miroir JS ↔ SQL glocke_ist_noetig / glocke_push_noetig, motifs recopiés à la lettre), ne décide d'aucun accès ni d'aucune écriture, ne montre rien de plus à personne (même nature que VORSCHLAG_ROLLEN) ; kein_recht. Un passage à role_permissions devrait changer JS et SQL ensemble : lot à part. Aucun droit changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/profilEmpfang.js#einzelkonstante#LEITUNG_ROLLE = \"chefin\"#1",
+   "art": "einzelkonstante",
+   "ort": "src/modules/tagesbericht/profilEmpfang.js:25",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : PROFIL lots 1/2 (b3fce323fb ; 20261207070500 netz_teile_leitung) : une étape dont le profil n'a aucun membre actif va à la Leitung = Geschäftsführung (chefin), jamais perdue — décision de la propriétaire (Q1, 06.12). Rolle = Entscheider laut Eigentümerin, comme aufgabe_eskalation_soll (décision M3 du 04.12) ; destinataire, ne donne aucun droit de lecture ni d'écriture. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/profilEmpfang.js#konstante#ABLAUF_PROFILE = [\"einsatzleiter\", \"teamleiter\", \"lnb\", \"kraftstoff\", \"unterkunft\", \"fahrgemeinschaft\", \"fuhrpark\", \"material\", \"verwaltung\", \"lohn\", \"projektmanager\", \"qm\", \"statistiker\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/tagesbericht/profilEmpfang.js:21",
+   "rollen": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "fuhrpark",
+    "material",
+    "verwaltung",
+    "lohn",
+    "projektmanager",
+    "qm",
+    "statistiker",
+    "master"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : PROFIL lot 1 (b3fce323fb, clé netz:profil_empfang_1206, serveur 20261206120500 netz_profil_liste) : la liste FERMÉE des profils Cockpit auxquels une étape d'Ablauf peut être ATTRIBUÉE (besitzerRolle) — la cible d'une tâche, pas une autorisation (même nature que TEAM_ABTEILUNGEN) ; zuordnung. Aucun droit changé."
+  },
+  {
+   "sig": "src/modules/notifications/glockeNoetig.js#verwendung#NOETIG_ROLLEN.includes(who.drole || \"master\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/notifications/glockeNoetig.js:51",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : glocke:noetig_1208 (63e8d56782) / glocke:push_noetig_1208 (f791aa55b3, bfb6a55060), clés read_from (AUS = hier) : les trois profils nommés par la propriétaire (Administrator, Geschäftsführung, Teamleiter) voient dans LEUR cloche, et reçoivent en push, seulement le nécessaire — filtre d'affichage de ses propres notifications (miroir JS ↔ SQL glocke_ist_noetig / glocke_push_noetig, motifs recopiés à la lettre), ne décide d'aucun accès ni d'aucune écriture, ne montre rien de plus à personne (même nature que VORSCHLAG_ROLLEN) ; kein_recht. Un passage à role_permissions devrait changer JS et SQL ensemble : lot à part. Aucun droit changé."
+  },
+  {
+   "sig": "src/modules/notifications/glockeNoetig.js#verwendung#NOETIG_ROLLEN.includes(d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/notifications/glockeNoetig.js:190",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : glocke:noetig_1208 (63e8d56782) / glocke:push_noetig_1208 (f791aa55b3, bfb6a55060), clés read_from (AUS = hier) : les trois profils nommés par la propriétaire (Administrator, Geschäftsführung, Teamleiter) voient dans LEUR cloche, et reçoivent en push, seulement le nécessaire — filtre d'affichage de ses propres notifications (miroir JS ↔ SQL glocke_ist_noetig / glocke_push_noetig, motifs recopiés à la lettre), ne décide d'aucun accès ni d'aucune écriture, ne montre rien de plus à personne (même nature que VORSCHLAG_ROLLEN) ; kein_recht. Un passage à role_permissions devrait changer JS et SQL ensemble : lot à part. Aucun droit changé."
+  },
+  {
+   "sig": "src/modules/tagesbericht/profilEmpfang.js#verwendung#ABLAUF_PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/profilEmpfang.js:27",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : PROFIL lot 1 (b3fce323fb, clé netz:profil_empfang_1206, serveur 20261206120500 netz_profil_liste) : la liste FERMÉE des profils Cockpit auxquels une étape d'Ablauf peut être ATTRIBUÉE (besitzerRolle) — la cible d'une tâche, pas une autorisation (même nature que TEAM_ABTEILUNGEN) ; zuordnung. Aucun droit changé."
+  },
+  {
+   "sig": "sql:funktion:glocke_ist_noetig#from (select coalesce(nullif(p_drole, ''), 'master') as d, coalesce(p_an, '') as a,#1",
+   "art": "sql",
+   "ort": "sql:funktion:glocke_ist_noetig(p_an text, p_typ text, p_prioritaet text, p_deadline timestamp with time zone, p_drole text):12",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : glocke:noetig_1208 (63e8d56782) / glocke:push_noetig_1208 (f791aa55b3, bfb6a55060), clés read_from (AUS = hier) : les trois profils nommés par la propriétaire (Administrator, Geschäftsführung, Teamleiter) voient dans LEUR cloche, et reçoivent en push, seulement le nécessaire — filtre d'affichage de ses propres notifications (miroir JS ↔ SQL glocke_ist_noetig / glocke_push_noetig, motifs recopiés à la lettre), ne décide d'aucun accès ni d'aucune écriture, ne montre rien de plus à personne (même nature que VORSCHLAG_ROLLEN) ; kein_recht. Un passage à role_permissions devrait changer JS et SQL ensemble : lot à part. Aucun droit changé."
+  },
+  {
+   "sig": "sql:funktion:glocke_push_noetig#select d from profil where d in ('master', 'chefin', 'teamleiter')#1",
+   "art": "sql",
+   "ort": "sql:funktion:glocke_push_noetig(p_empfaenger uuid, p_an text, p_typ text, p_prioritaet text, p_deadline timestamp with time zone):8",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : glocke:noetig_1208 (63e8d56782) / glocke:push_noetig_1208 (f791aa55b3, bfb6a55060), clés read_from (AUS = hier) : les trois profils nommés par la propriétaire (Administrator, Geschäftsführung, Teamleiter) voient dans LEUR cloche, et reçoivent en push, seulement le nécessaire — filtre d'affichage de ses propres notifications (miroir JS ↔ SQL glocke_ist_noetig / glocke_push_noetig, motifs recopiés à la lettre), ne décide d'aucun accès ni d'aucune écriture, ne montre rien de plus à personne (même nature que VORSCHLAG_ROLLEN) ; kein_recht. Un passage à role_permissions devrait changer JS et SQL ensemble : lot à part. Aucun droit changé."
+  },
+  {
+   "sig": "sql:funktion:netz_frist_mindest_gf#and (p.drole = 'chefin' or 'chefin' = any (coalesce(p.droles, '{}'::text[])))) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_frist_mindest_gf():8",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : 20261208020500 / 20261208021000 (clés netz:vorgang_eindeutig_1208 / netz:frist_mindest_1208) : garde des gestes « nur die Geschäftsführung » (chefin actif ; service_role / session directe = motor ; sinon 42501), fonction réservée à service_role (revoke public, anon, authenticated) et appelée par les gestes security definer — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin, comme tagesbericht_dialog_gf (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé."
+  },
+  {
+   "sig": "sql:funktion:netz_teile_leitung#and (p.drole = 'chefin' or 'chefin' = any (coalesce(p.droles, '{}'::text[])))), '{}'::uuid[]);#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_teile_leitung(p_tag date):11",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : PROFIL lots 1/2 (b3fce323fb ; 20261207070500 netz_teile_leitung) : une étape dont le profil n'a aucun membre actif va à la Leitung = Geschäftsführung (chefin), jamais perdue — décision de la propriétaire (Q1, 06.12). Rolle = Entscheider laut Eigentümerin, comme aufgabe_eskalation_soll (décision M3 du 04.12) ; destinataire, ne donne aucun droit de lecture ni d'écriture. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé."
+  },
+  {
+   "sig": "sql:funktion:netz_verteilung_zustand#v_zu := 'gesperrt'; v_gr := 'lohn';#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_verteilung_zustand():136",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : 20261204201980 (netz_verteilung_paie_vorsicht) : 'lohn' est ici le CODE DE MOTIF (v_gr) d'une étape classée « paie » laissée à son porteur (gesperrt) — homonyme du rôle lohn, ne décide d'aucun accès ; kein_recht. Aucun droit changé."
+  },
+  {
+   "sig": "sql:funktion:netz_vorgang_eindeutig_gf#and (p.drole = 'chefin' or 'chefin' = any (coalesce(p.droles, '{}'::text[])))) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:netz_vorgang_eindeutig_gf():8",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : 20261208020500 / 20261208021000 (clés netz:vorgang_eindeutig_1208 / netz:frist_mindest_1208) : garde des gestes « nur die Geschäftsführung » (chefin actif ; service_role / session directe = motor ; sinon 42501), fonction réservée à service_role (revoke public, anon, authenticated) et appelée par les gestes security definer — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin, comme tagesbericht_dialog_gf (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé."
   }
  ],
  "nachtraege": [
@@ -3023,6 +3166,12 @@
    "basis": "m10/rollen-inventar-int5-1205 (base prod m3/train20-1205 c64e02ad4e)",
    "stellen": 3,
    "grund": "Rouge hérité de la prod (int5 08fbe1140e) signalé par M40-NZ, demande M3 11:37Z : netz_cockpit_teil ×2 (copie du juge Q-V de netz_leitstand, admin_fest comme lui, décision M3 du 04.12) et NETZ_EREIGNIS_GRUPPE_MATERIAL (nom de groupe d'événements, kein_recht) ; aucun droit changé, rien d'élargi ; admin_fest 30 → 32, kein_recht 37 → 38"
+  },
+  {
+   "am": "2026-12-11",
+   "basis": "m3/rot-n-1211 (base m3/glocke-leicht-1210 54e8fb8b47 ; prod f3e9795535)",
+   "stellen": 12,
+   "grund": "Places nées du 04.12 au 08.12 (netz_verteilung_paie_vorsicht, PROFIL lots 1/2, glocke:noetig/push_noetig 1208, netz vorgang_eindeutig / frist_mindest 1208) : 6 kein_recht (filtre de sa propre cloche ×5 JS+SQL, code de motif 'lohn'), 2 zuordnung (ABLAUF_PROFILE), 4 admin_fest (Leitung destinataire ×2, gardes GF ×2, comme les décisions M3 du 04.12) ; aucun droit changé, rien d'élargi ; admin_fest 32 → 36, kein_recht 38 → 44, zuordnung 22 → 24"
   }
  ]
 }
