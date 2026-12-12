@@ -27,6 +27,7 @@ import { BelegAblehnenKnopf, AblehnungHinweis, AblehnungVerlauf } from "./BelegA
 import LexofficeStatus from "./LexofficeStatus.jsx"; import { lexofficeStatusAn, lexofficeName } from "../lexofficeStatus.js";   // M9 (01.12) lexoffice-tankbeleg : kraftstoff:lexoffice_status_1201 (AUS : rien de monté)
 import { ZuschnittKnopf } from "./BelegZuschnitt.jsx"; import { belegZuschnittAn, pruefStandLesen, pruefStandMerken } from "../belegZuschnitt.js";   // M3 08.12 HOTFIX kraftstoff:beleg_zuschneiden_1208 (AUS : rien de monté)
 import LexofficeAbgleich from "./LexofficeAbgleich.jsx"; import { lexofficeSchonDaAn, darfFreigeben } from "../lexofficeStatus.js";   // M3 08.12 kraftstoff:lexoffice_schon_da_1208 (AUS : rien de monté)
+import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l'onglet Lexoffice (AUS : jamais monté)
 import LexofficeSchluessel from "./LexofficeSchluessel.jsx"; import { lexofficeSchluesselAn } from "../lexofficeSchluessel.js";   // M9 (02.12) lexoffice-schluessel-app : lexoffice:schluessel_app_1202, GF / Admin (hier : rien de monté)
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
@@ -238,7 +239,7 @@ function BelegPruefung({ a, belegPruefen, belegAblehnen = null, belegTeilAnnehme
 }
 
 // ---------- Une transaction dans la file ----------
-function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeiter = [] }) {   // mitarbeiter : M9 lexoffice-tankbeleg (D7, le nom par défaut)
+function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeiter = [], onLexoffice = null }) {   // mitarbeiter : M9 lexoffice-tankbeleg (D7, le nom par défaut)
   const tage = belegFehltSeitTagen(a);
   // 04.09.2026 (ronde 7) — le droit se lit dans la matrice, jamais dans une
   // liste recopiée à l'écran : réviser une décision de carburant est un acte
@@ -397,13 +398,13 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust, mitarbeit
       {phase === "beleg_erhalten" && a.beleg && hatTeile(a.beleg) && <TeilbelegePruefung a={a} belegTeilPruefen={lt.belegTeilPruefen || null} belegTeilAblehnen={lt.belegTeilAblehnen || null} belegAbschliessen={lt.belegAbschliessen || null} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}{/* M9 (01.12) kraftstoff-mehrere-belege (hier : Prüfung je Teilbeleg ; sans Teile : la Prüfung d'aujourd'hui) */}{phase === "beleg_erhalten" && a.beleg && !hatTeile(a.beleg) &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} belegAblehnen={lt.belegAblehnen || null} belegTeilAnnehmen={lt.belegTeilAnnehmen || null} toast={toast}
           drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
-      {lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && <LexofficeStatus huelle belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg, revue M3 D2 : Teil geprüft avant la clôture, Prüfung rouverte, Beleg refusé — la ligne Lexoffice dès qu'un suivi existe (AUS : rien) */}
+      {lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && onLexoffice && <LexofficeVerweis huelle belegId={a.beleg.id} onOeffnen={onLexoffice} />}{lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && !onLexoffice && <LexofficeStatus huelle belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg, revue M3 D2 : Teil geprüft avant la clôture, Prüfung rouverte, Beleg refusé — la ligne Lexoffice dès qu'un suivi existe (AUS : rien) */}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
           {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
           {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
-          {lexofficeStatusAn() && <LexofficeStatus belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
+          {lexofficeStatusAn() && onLexoffice && <LexofficeVerweis belegId={a.beleg.id} onOeffnen={onLexoffice} />}{lexofficeStatusAn() && !onLexoffice && <LexofficeStatus belegId={a.beleg.id} beleg={a.beleg} name={lexofficeName(a, mitarbeiter)} drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} toast={toast} />}{/* M9 (01.12) lexoffice-tankbeleg : la pastille « an Lexoffice gesendet » … (hier : rien ; AUS = rien de rendu) */}
           {/* 04.09.2026 — LA PRÜFUNG SE ROUVRE. « Der Tankbeleg ist bereits
               geprüft » fermait tout : le montant contrôlé fixe ce qui compte,
               et une erreur de lecture restait acquise — `freigabeKorrigieren`
@@ -434,7 +435,7 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [] }) {
+export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null, drole, mitarbeiter = [], onLexoffice = null }) {   // onLexoffice : M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : jamais passé)
   const phasen = nachPhasen(lt.anfragen);
   const salden = saldenListe((() => { try { return schalterAn("kraftstoff:konto_verwaist_1119") === true; } catch { return false; } })() ? { ...lt, mitarbeiter } : lt);   // BA-05 (clé kraftstoff:konto_verwaist_1119, AUS = sans Stammdaten, comme avant) · INVARIANTS l.173 : le nom vient des Stammdaten, l'orphelin est dit
   const [verlaufVon, setVerlaufVon] = useState(null);
@@ -493,7 +494,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
             {liste.length
               ? <div className={"kf-liste" + (liste.some((a) => a.beleg && hatTeile(a.beleg)) ? " ganz" : "")}>{liste.map((a) => (
                   <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast}
-                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} />
+                    drole={drole} verlust={a.transaktion ? verlustVon.get(a.transaktion.id) : null} mitarbeiter={mitarbeiter} onLexoffice={onLexoffice} />
                 ))}</div>
               : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
           </div>
@@ -657,8 +658,8 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
       </div>
     </section>
-    {lexofficeSchluesselAn() && istAdmin(drole) && <LexofficeSchluessel toast={toast} />}
-    {lexofficeStatusAn() && lexofficeSchonDaAn() && darfFreigeben(drole, (lt && lt.schreibRechte) || null) && <LexofficeAbgleich toast={toast} />}{/* M3 08.12 kraftstoff:lexoffice_schon_da_1208 : « Mit Lexoffice abgleichen » (AUS : rien de monté) */}{/* M9 (02.12) lexoffice-schluessel-app : la clé API saisie dans l'app (hier : rien ; AUS = rien de rendu) */}
+    {!onLexoffice && lexofficeSchluesselAn() && istAdmin(drole) && <LexofficeSchluessel toast={toast} />}
+    {!onLexoffice && lexofficeStatusAn() && lexofficeSchonDaAn() && darfFreigeben(drole, (lt && lt.schreibRechte) || null) && <LexofficeAbgleich toast={toast} />}{/* M3 08.12 kraftstoff:lexoffice_schon_da_1208 : « Mit Lexoffice abgleichen » (AUS : rien de monté) */}{/* M9 (02.12) lexoffice-schluessel-app : la clé API saisie dans l'app (hier : rien ; AUS = rien de rendu) */}
   </>);
 }
 import { TeilbelegePruefung, TeilbelegeMa } from "./Teilbelege.jsx"; import { hatTeile } from "../mehrereBelege.js";   // M9 (01.12) kraftstoff-mehrere-belege (hier : clé kraftstoff:mehrere_belege_1201, AUS)
