@@ -170,3 +170,9 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Confirmations : 10 semaines complètes, 1 partielle (1 Schicht encore ouverte), 1 « unsicher » (pendeln = orange, semaine non verte : voulu), 22 sans réponse encore.
 - client_fehler_zaehler 12.12 : seulement « netz » ; aucun refus sur les RPC de Bestätigung. Aucun bug trouvé, aucun code modifié.
 - Vorschau « Fristen laufen ab » : par profil (master/chefin tout ; autres selon leur matrice) — conforme.
+
+## 12.12 22:02Z — projekte:soll_lv_gruppen_1212 EN PROD, clé AN
+- Soll de toutes les fonctions dérivé du LV pour les projets nachtragModell (pools 01.01 / 01.02 partagés, Zulage 03.02.0010, 0 h hors LV) ; saisie explicite prioritaire ; rien écrit en base.
+- Branche m3/projekt-soll-lv-1212 (7517e28f03, 3919ca1456) + 1eaa838f80 (commentaire, liste fermée ln-abruf ⑧). Bancs projekte+lv 196 fichiers verts UTC+Berlin.
+- Pose staging + prod @1eaa838f80 (bundle index-krKTTD_B), smoke 0 erreur, carte inchangée, cmp paie IDENTIQUE ×4 ; clé AN staging+prod, cmp IDENTIQUE.
+- Contrôle données prod (lecture) : 4 projets → Soll gesamt 22500 h chacun, aucune fonction sans Soll ; aucun Nachtrag existant (pas de conflit st:/sp:).
