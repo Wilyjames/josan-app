@@ -17,6 +17,7 @@
 // ============================================================
 import { normDokument, inhaltSpur } from "./objekt.js";
 import { quittungenUebernehmen } from "./quittung.js";
+import { bueroKopfUebernehmen } from "./lnBueroKopf1212.js";   // 12.12 (ln:buero_kopf_1212, AUS)
 import { dokumentLetzterStand, letzterStandInhalt, STAND_AKTION } from "../lnwStand.js";
 
 // DOK-SCHLANK B : l'empreinte vit dans objekt.js#inhaltSpur — UNE seule, que
@@ -77,11 +78,13 @@ export function fassungInhaltlichVeraltet({ dokument = null, entwurf = null, zei
   const ohne = Array.isArray(ohneSpalten) ? ohneSpalten : [];
   const norm = normDokument(dokument);
   const letzte = norm && ohne.length ? normDokument({ ...norm, tabellen: ohneSpaltenIn(norm.tabellen, ohne) }) : norm;
-  const zuErgaenzen = quittungenUebernehmen(letzte && letzte.zuErgaenzen, r.inhalt.zuErgaenzen);
+  const zuErgaenzen0 = quittungenUebernehmen(letzte && letzte.zuErgaenzen, r.inhalt.zuErgaenzen);
+  // 12.12 (ln:buero_kopf_1212, AUS = les mêmes objets) : le même comparatif que la porte — la tête du LN Büro y passe aussi.
+  const { felder, zuErgaenzen } = bueroKopfUebernehmen(letzte, { felder: r.inhalt.felder, tabellen: r.inhalt.tabellen, zuErgaenzen: zuErgaenzen0 });
   const gleich = fassungKandidatGleich(letzte, {
     akte: akte || (entwurf && entwurf.akte) || null,
     zeitraum: (entwurf && entwurf.zeitraum) || null,
-    felder: r.inhalt.felder, tabellen: ohneSpaltenIn(r.inhalt.tabellen, ohne), zuErgaenzen,
+    felder, tabellen: ohneSpaltenIn(r.inhalt.tabellen, ohne), zuErgaenzen,
   });
   return gleich ? { ...aus, inhalt: null, veraltet: false } : { ...aus, inhalt: r.inhalt, veraltet: true };
 }

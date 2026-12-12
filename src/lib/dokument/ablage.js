@@ -679,7 +679,7 @@ const _ablageRoh = {
       const dok = neuesDokument({
         id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
-      }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon; if (arguments[0] && String(arguments[0].lnProjekt || "").trim()) { dok.lnProjekt = String(arguments[0].lnProjekt).trim(); if (typeof arguments[0].lnSchicht === "string") dok.lnSchicht = arguments[0].lnSchicht.trim(); } if (arguments[0] && typeof arguments[0].lnNummerHolen === "function") { const n = String((await arguments[0].lnNummerHolen()) || "").trim(); if (n) dok.lnNummer = n; }   /* OF-1 (ln:projekt_buero_1203) : le numéro du LN Büro, attribué au serveur à la NAISSANCE seule ; absent = aujourd'hui */   // P75 · QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung (AUS : d4 = normal, rien)
+      }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon; if (arguments[0] && String(arguments[0].lnProjekt || "").trim()) { dok.lnProjekt = String(arguments[0].lnProjekt).trim(); if (typeof arguments[0].lnSchicht === "string") dok.lnSchicht = arguments[0].lnSchicht.trim(); } if (arguments[0] && typeof arguments[0].lnNummerHolen === "function") { const n = String((await arguments[0].lnNummerHolen()) || "").trim(); if (n) dok.lnNummer = n; } bueroKopfAmDokument(dok);   /* 12.12 (ln:buero_kopf_1212, AUS = rien) : le LN Büro naît avec sa tête — LN-Nr et Projekt-Nr sur chaque Blatt */   /* OF-1 (ln:projekt_buero_1203) : le numéro du LN Büro, attribué au serveur à la NAISSANCE seule ; absent = aujourd'hui */   // P75 · QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung (AUS : d4 = normal, rien)
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste)); if (dok.lnNummer && arguments[0] && typeof arguments[0].lnNummerZuordnen === "function") { const zuordnen = arguments[0].lnNummerZuordnen; void Promise.resolve().then(() => zuordnen(dok)).catch(() => { /* jamais bloquant : le numéro reste « perdu » au journal */ }); }   /* OF-1 (04.12, trous acceptés) : la naissance RÉUSSIE inscrit son LN au journal du numéro — sans l attendre (revue M3 train2 : un RPC lent ne retarde ni le cliché, ni l invalidation, ni la trace) */
       schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
       invalidierenOderMerken(gebuendelt);
@@ -688,7 +688,7 @@ const _ablageRoh = {
     }
     // Le contenu se compare sous la MÊME forme normale des deux côtés : un
     // champ que `normDokument` complète ne doit pas passer pour un changement.
-    zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
+    zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); ({ felder, zuErgaenzen } = bueroKopfUebernehmen(letzte, { felder, tabellen, zuErgaenzen }));   /* 12.12 (ln:buero_kopf_1212, AUS = les mêmes objets) : la tête du LN Büro (numéro, corrections à la main) passe sur la fassung recomposée */ // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
     if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return c1Nach(letzte, { art: "unveraendert", dokument: letzte }); if (nurGeburt) return c1Nach(letzte, { art: "unveraendert", gehalten: true, dokument: letzte });   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
     const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() && !(lnAuditFixAn() && String(letzte.lnProjekt || "").trim()),   /* M3 AUDIT C17 (clé ln:audit_fix_1208) : AN, un LN Büro (lnProjekt) ne reprend pas la Freigabe de vN — elle porte le PDF de vN (nachher.dateiId), que ln_mail_lns enverrait pour vN+1 */
@@ -705,7 +705,7 @@ const _ablageRoh = {
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
     const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}),
-      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) }; const c1Neu = await lnNummerNachzug(neu, c1Args.lnNummerHolen); if (c1Neu) neu.lnNummer = c1Neu.lnNummer;   // M3 AUDIT C1 : la version neuve d'un LN Büro sans numéro le tire (jamais un second : lnNummerNoetig)   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
+      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) }; const c1Neu = await lnNummerNachzug(neu, c1Args.lnNummerHolen); if (c1Neu) { neu.lnNummer = c1Neu.lnNummer; bueroKopfAmDokument(neu); }   /* 12.12 (ln:buero_kopf_1212) */   // M3 AUDIT C1 : la version neuve d'un LN Büro sans numéro le tire (jamais un second : lnNummerNoetig)   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
@@ -2439,7 +2439,7 @@ export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = nul
     .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
     .pop() || null;
   if (!letzte) return null;
-  zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
+  zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); ({ felder, zuErgaenzen } = bueroKopfUebernehmen(letzte, { felder, tabellen, zuErgaenzen }));   /* 12.12 (ln:buero_kopf_1212, AUS = les mêmes objets) : la tête du LN Büro (numéro, corrections à la main) passe sur la fassung recomposée */ // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
   // R35 : même comparatif que la porte et que la signature (fassungInhalt.js#fassungKandidatGleich).
   return fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) ? { art: "unveraendert", dokument: letzte } : null;
 }
@@ -2639,4 +2639,4 @@ function rueckmeldungUrheber(alt, d, von) {
 // Import placé ici : les imports ESM sont remontés, leur place dans le fichier ne change rien.
 import { strengAktiv } from "./schonUnterwegsStreng.js";
 // Import placé ici, comme son frère : P52(2) = A18, la demande « feld » sous « dateien » (exemption nommée).
-import { feldRechtAktiv, istEmpfaengerDesDokuments } from "./korrekturFeldRecht.js"; import { lnNummerNachzug } from "./lnNummerNachzug.js"; import { lnAuditFixAn } from "../../modules/ln/auditFix1208.js";   // M3 AUDIT C17   // M3 AUDIT C1 (08.12) : le numéro d'un LN Büro né sans lui
+import { bueroKopfUebernehmen, bueroKopfAmDokument } from "./lnBueroKopf1212.js"; /* 12.12 (ln:buero_kopf_1212, AUS) */ import { feldRechtAktiv, istEmpfaengerDesDokuments } from "./korrekturFeldRecht.js"; import { lnNummerNachzug } from "./lnNummerNachzug.js"; import { lnAuditFixAn } from "../../modules/ln/auditFix1208.js";   // M3 AUDIT C17   // M3 AUDIT C1 (08.12) : le numéro d'un LN Büro né sans lui
