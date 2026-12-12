@@ -180,8 +180,7 @@ export default function LnPostfach({
     try { qc.invalidateQueries({ queryKey: LN_POSTFACH_QK }); } catch { /* hors React */ }
   };
 
-  const p12 = lnPostfachDesign1212An();   // M3 12.12 (clé ln:postfach_design_1212) ; AUS : false, rien ne change
-  const [sicht, setSicht] = useState(
+  const p12 = lnPostfachDesign1212An(); const [sicht, setSicht] = useState(   // M3 12.12 : p12 = clé ln:postfach_design_1212 (AUS : false, rien ne change)
     SICHTEN.includes(sichtAnfang) || (p12 && sichtAnfang === SICHT_PROJEKTE) ? sichtAnfang : SICHT_ZUTUN);
   const [achse, setAchse] = useState(
     ACHSEN.includes(achseAnfang) ? achseAnfang : ACHSE_WOCHE);
@@ -239,12 +238,7 @@ export default function LnPostfach({
 
   const lesungBasis = useMemo(
     () => (clean(baustelleKey) ? fuerBaustelle(lesungAlle, baustelleKey) : lesungAlle),
-    [lesungAlle, baustelleKey]);
-  // M3 12.12 (clé ln:postfach_design_1212) : les LN de projets Büro vivent dans l'onglet « Projekte » seul ;
-  // les quatre autres lectures lisent la lecture SANS eux (lnProjektPostfach.js). AUS : `teilung` null.
-  const teilung = useMemo(() => (p12 && lesungBasis ? projektTeilen(lesungBasis, { weeks: data && Array.isArray(data.weeks) ? data.weeks : null, bueroProjekte }) : null),
-    [p12, lesungBasis, data, bueroProjekte]);
-  const lesung = teilung ? teilung.ohne : lesungBasis;
+    [lesungAlle, baustelleKey]); const teilung = useMemo(() => (p12 && lesungBasis ? projektTeilen(lesungBasis, { weeks: data && Array.isArray(data.weeks) ? data.weeks : null, bueroProjekte }) : null), [p12, lesungBasis, data, bueroProjekte]); const lesung = teilung ? teilung.ohne : lesungBasis;   // M3 12.12 (clé ln:postfach_design_1212) : les LN de projets Büro vivent dans l'onglet « Projekte » seul ; les quatre autres lectures lisent la lecture SANS eux (lnProjektPostfach.js). AUS : `teilung` null
 
   const gefiltert = useMemo(() => filtern(lesung.dossiers, {
     suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis,
@@ -334,8 +328,7 @@ export default function LnPostfach({
   const uebergang = useMemo(() => uebergangsTabelle(lesung), [lesung]);
   const fehltAufgaben = useMemo(() => (aufgabenAlle.aufgaben || [])
     .filter((a) => a.ref.art === "erwartung" && a.erwartung
-      && (!clean(baustelleKey) || clean(a.erwartung.baustelleKey) === clean(baustelleKey))
-      && (!teilung || !teilung.schluessel.has(clean(a.erwartung.baustelleKey)))),   // M3 12.12 : une attente de Kasten de projet reste à l'onglet « Projekte »
+      && (!clean(baustelleKey) || clean(a.erwartung.baustelleKey) === clean(baustelleKey)) && (!teilung || !teilung.schluessel.has(clean(a.erwartung.baustelleKey)))),   // M3 12.12 : une attente de Kasten de projet reste à l'onglet « Projekte »
   [aufgabenAlle, baustelleKey, teilung]);
 
   const dossierVon = (id) => (teilung ? lesungBasis : lesung).dossiers.find((d) => d.id === id) || null;   // M3 12.12 : un LN de projet s'ouvre aussi
@@ -543,12 +536,7 @@ export default function LnPostfach({
       <span className="lnp-zahl"><b>{z.gemessen ? z.nichtZugeordnet : "—"}</b>{tt("nicht zugeordnet")}</span>
       <span className="lnp-hinweis">
         {tt("Unterschrieben, erhalten und angenommen überschneiden sich — sie werden nicht addiert.")}
-      </span>
-      {teilung && teilung.projekt.length > 0 && sicht !== SICHT_PROJEKTE
-        ? <button type="button" className="p12-projekt-link" data-testid="ln-postfach.projekt-link" onClick={() => setSicht(SICHT_PROJEKTE)}
-          title={tt("Die Leistungsnachweise der Büro-Projekte stehen getrennt im Reiter „Projekte“.")}>
-          <b>{teilung.projekt.length}</b>{tt("Projekt-LN")} <span aria-hidden="true">→</span> {tt("Projekte")}</button>
-        : null}
+      </span>{teilung && teilung.projekt.length > 0 && sicht !== SICHT_PROJEKTE ? <button type="button" className="p12-projekt-link" data-testid="ln-postfach.projekt-link" onClick={() => setSicht(SICHT_PROJEKTE)} title={tt("Die Leistungsnachweise der Büro-Projekte stehen getrennt im Reiter „Projekte“.")}><b>{teilung.projekt.length}</b>{tt("Projekt-LN")} <span aria-hidden="true">→</span> {tt("Projekte")}</button> : null}{/* M3 12.12 : la seule trace des LN de projets dans les autres onglets */}
     </div>);
 
   // ------------------------------------------------------------
