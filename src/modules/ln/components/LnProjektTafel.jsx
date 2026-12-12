@@ -72,28 +72,43 @@ export default function LnProjektTafel({ dossiers = [], kaesten = null, bueroPro
             <div className="p12-pk-stand">
               {PROJEKT_ZUSTAND_REIHE.filter((k) => g.zaehler[k] > 0).map((k) => <ZustandMarke key={k} z={k} n={g.zaehler[k]} />)}
             </div>
-            {g.wochen.map((w) => (
+            {g.wochen.map((w) => ({ ...w, dossiers: w.dossiers.filter((d) => projektZustand(d) !== "archiviert") })).filter((w) => w.dossiers.length).map((w) => (
               <div className="p12-woche" key={w.schluessel || "ohne"} data-testid="ln-projekt-woche" data-kw={w.schluessel || ""}>
                 <div className="p12-wk"><b>{kwText(w.schluessel)}</b><span>{w.dossiers.length} {tt(w.dossiers.length === 1 ? "Nachweis" : "Nachweise")}</span></div>
-                <ul className="p12-pliste">
-                  {w.dossiers.map((d) => {
-                    const nr = lnNummerVon(d);
-                    const z = projektZustand(d);
-                    const auf = gewaehlt === d.id;
-                    return (
-                      <li className={"p12-prow" + (auf ? " p12-auf" : "")} key={d.id} data-testid="ln-projekt-zeile" data-dossier={d.id} data-pz={z}>
-                        <span className={"p12-lnnr" + (nr ? "" : " p12-ohne")} data-testid="ln-projekt-lnnummer">{nr || tt("ohne Nummer")}</span>
-                        <span className="p12-site">{d.baustelle || tt("Ohne Baustelle")}</span>
-                        <span className="p12-zeit"><LnIkon name="kalender" />{zeitVon(d)}</span>
-                        <ZustandMarke z={z} />
-                        {typeof onOeffnen === "function"
-                          ? <button type="button" className="btn-mini p12-akt" aria-expanded={auf} data-testid="ln-projekt-oeffnen" onClick={() => onOeffnen(d.id)}>{tt(auf ? "Schließen" : "Öffnen")}</button>
-                          : null}
-                      </li>);
-                  }).flatMap((li, i) => (gewaehlt && w.dossiers[i].id === gewaehlt && typeof detail === "function"
-                    ? [li, <li className="p12-detail" key={gewaehlt + "-detail"} data-testid="ln-projekt-detail">{detail(w.dossiers[i])}</li>] : [li]))}
-                </ul>
+                <Reihen dossiers={w.dossiers} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} />
               </div>))}
+            {(() => {
+              // Les LN archivés : repliés par défaut, en bas du projet (ils ne sont plus du travail).
+              const archiv = g.wochen.flatMap((w) => w.dossiers).filter((d) => projektZustand(d) === "archiviert");
+              return archiv.length ? (
+                <details className="p12-archiv" data-testid="ln-projekt-archiv" open={archiv.some((d) => d.id === gewaehlt) || undefined}>
+                  <summary><span>{tt("Archiviert")}</span><b>{archiv.length}</b></summary>
+                  <Reihen dossiers={archiv} gewaehlt={gewaehlt} onOeffnen={onOeffnen} detail={detail} />
+                </details>) : null;
+            })()}
           </section>))}
     </div>);
+}
+
+/** Les lignes d'une liste de LN de projet (numéro, site, période, zustand, action) ; la ligne ouverte porte
+ *  sa carte complète du Postfach juste dessous. */
+function Reihen({ dossiers, gewaehlt = "", onOeffnen = null, detail = null }) {
+  const out = [];
+  for (const d of dossiers) {
+    const nr = lnNummerVon(d);
+    const z = projektZustand(d);
+    const auf = gewaehlt === d.id;
+    out.push(
+      <li className={"p12-prow" + (auf ? " p12-auf" : "")} key={d.id} data-testid="ln-projekt-zeile" data-dossier={d.id} data-pz={z}>
+        <span className={"p12-lnnr" + (nr ? "" : " p12-ohne")} data-testid="ln-projekt-lnnummer">{nr || tt("ohne Nummer")}</span>
+        <span className="p12-site" title={d.baustelle || undefined}>{d.baustelle || tt("Ohne Baustelle")}</span>
+        <span className="p12-zeit"><LnIkon name="kalender" /><span>{zeitVon(d)}</span></span>
+        <ZustandMarke z={z} />
+        {typeof onOeffnen === "function"
+          ? <button type="button" className="btn-mini p12-akt" aria-expanded={auf} data-testid="ln-projekt-oeffnen" onClick={() => onOeffnen(d.id)}>{tt(auf ? "Schließen" : "Öffnen")}</button>
+          : null}
+      </li>);
+    if (auf && typeof detail === "function") out.push(<li className="p12-detail" key={d.id + "-detail"} data-testid="ln-projekt-detail">{detail(d)}</li>);
+  }
+  return <ul className="p12-pliste">{out}</ul>;
 }

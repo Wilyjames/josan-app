@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON, ARCHIV_OHNE_ZUORDNUNG_TEXT,
 } from "../postfachFile.js";
-import { archivRecht, archivGeste, lnAuditFixAn } from "../auditFix1208.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { lnPostfachDesign1212An } from "../lnPostfachDesign1212.js"; import { projektTeilen } from "../lnProjektPostfach.js"; import LnProjektTafel from "./LnProjektTafel.jsx";   /* M3 12.12 (clé ln:postfach_design_1212, AUS : rien ne change) */ import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
+import { archivRecht, archivGeste, lnAuditFixAn } from "../auditFix1208.js"; import { nummerZiehenMoeglich, lnNummerZiehen, NUMMER_ZIEHEN_TEXT } from "../lnNummerZiehen.js";   /* M3 AUDIT 08.12 : C5/C6 (clé ln:audit_fix_1208), C1 (« Nummer ziehen ») */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { lnOrdreZutunAn, lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../lnOrdre.js";   /* LN-ORDRE W3 (12.11) : « Prüfen » depuis la lecture Eingang */ import { lnKorrekturGrundListe, grundListeSetzen, grundListeTor } from "../korrekturGrund.js"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import { zurUnterschriftMelden } from "../zurUnterschrift.js"; import LnEingangTafel from "./LnEingangTafel.jsx"; import { lnPostfachDesign1212An, lnNummerVon } from "../lnPostfachDesign1212.js"; import { projektTeilen } from "../lnProjektPostfach.js"; import LnProjektTafel from "./LnProjektTafel.jsx";   /* M3 12.12 (clé ln:postfach_design_1212, AUS : rien ne change) */ import { ohneDateien } from "../lnStruktur.js"; /* M9 (03.12) LN-STRUKTUR C */   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -561,7 +561,7 @@ export default function LnPostfach({
           <span className="fns">{clean(d.kunde) || tt("Kunde unbekannt")}</span>
           <span className="grow" />
           <span className="mono lnp-nr">
-            {d.nummer ? d.nummer : tt("ohne Nummer")}
+            {p12 && lnNummerVon(d) ? lnNummerVon(d) : d.nummer ? d.nummer : tt("ohne Nummer")}{/* M3 12.12 (clé) : le numéro de LN, lu comme la ligne */}
             {d.version ? ` · v${d.version}` : ""}
           </span>
         </div>

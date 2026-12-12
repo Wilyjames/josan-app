@@ -50,6 +50,7 @@ const { baustelleIdent, eingangsZustand, eingangOffen, eingangsListen, gruppenNa
 const { LN_POSTFACH_DESIGN_1212, lnPostfachDesign1212An, istVorbereitet, lnNummerVon, projektRepere, dossiersAnreichern, pnrAusPlan } = await import("../lnPostfachDesign1212.js");
 const { projektTeilen, istProjektLn, projektZustand, projektGruppen } = await import("../lnProjektPostfach.js");
 const { welt } = await import("./_ln-postfach-1212-welt.js");
+const { default: LnProjektTafel } = await import("../components/LnProjektTafel.jsx");
 
 const W = welt({ vorlage: LNW_VORLAGE_ID("InfraGO") });
 const karte = (k) => schalterLeserSetzen(() => k);
@@ -131,7 +132,7 @@ describe("ln:postfach_design_1212 · ② AN : les racines, les onglets, la ligne
     expect(html).not.toContain("⏳ Eingegangen");   // plus d'emoji dans les titres de section
   });
   it("la feuille : chaque sélecteur passe par .ln-p1212 ; ni la feuille commune ni styles.js ne sont touchés", () => {
-    const css = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnPostfachDesign1212.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const css = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnPostfachDesign1212.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/@keyframes [\w-]+ \{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g, "");
     const sel = [];
     const re = /([^{}]+)\{/g; let m;
     const teile = (s) => { const out = []; let tiefe = 0, cur = ""; for (const c of s) { if (c === "(") tiefe += 1; if (c === ")") tiefe -= 1; if (c === "," && !tiefe) { out.push(cur); cur = ""; } else cur += c; } out.push(cur); return out.map((x) => x.trim()).filter(Boolean); };
@@ -278,3 +279,53 @@ describe("ln:postfach_design_1212 · ⑥ les LN de projets, à part", () => {
     expect(nord.zaehler.versendet).toBe(1);
   });
 });
+
+describe("ln:postfach_design_1212 · ⑦ hotfix 12.12 (capture 28) : colonne de 930 px, numéro cohérent, archivés repliés", () => {
+  const CSS = () => fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnPostfachDesign1212.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  it("la feuille suit la COLONNE (container queries), sans marge négative ni action positionnée", () => {
+    const css = CSS();
+    expect(css).toMatch(/container: p12-lnp \/ inline-size/);
+    expect(css).toMatch(/container: p12-col \/ inline-size/);
+    expect(css).toMatch(/@container p12-col \(max-width: 1100px\)/);
+    expect(css).toMatch(/@container p12-col \(max-width: 720px\)/);
+    expect(css).not.toMatch(/margin[^;{}]*:\s*-\d|margin[^;{}]*\s-\d/);
+    // la ligne de projet : des zones de grille, l'action n'est jamais en position absolue
+    expect(css).toMatch(/grid-template-areas: "nr site zeit zst akt"/);
+    expect(css).toMatch(/grid-template-areas: "nr site zeit zeit" ". . zst akt"/);
+    expect(css).toMatch(/\.p12-prow > \* \{ min-width: 0; \}/);
+    const akt = css.match(/\.p12-prow > \.p12-akt \{[^}]*\}/g) || [];
+    for (const r of akt) expect(r).not.toMatch(/position:\s*absolute/);
+    // la règle des lignes de projet ne dépend plus de la fenêtre
+    for (const m of css.matchAll(/@media[^{]*\{([\s\S]*?)\n\}/g)) expect(m[1], m[0].slice(0, 40)).not.toContain(".p12-prow");
+    // un conteneur de requête est étiré (sinon il retombe à 0 px dans la grille « start » de la maison)
+    expect(css).toMatch(/\.p12-projekte, \.ln-p1212\.ln-p1212\[data-testid="ln-eingang"\] \{[^}]*width: 100%/);
+  });
+  it("la carte ouverte lit le numéro comme la ligne (lnNummerVon), plus « ohne Nummer » sous AN", () => {
+    const jsx = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/components/LnPostfach.jsx"), "utf8");
+    expect(jsx).toContain('{p12 && lnNummerVon(d) ? lnNummerVon(d) : d.nummer ? d.nummer : tt("ohne Nummer")}');
+    karte(AN);
+    const d = rechnung().lesung.dossiers.find((x) => x.id === "dok-p-1");
+    expect(d.nummer).toBe(null);            // le champ d'en-tête est vide…
+    expect(lnNummerVon(d)).toBe("K-2026-0012");   // …le numéro du LN est là, et la carte le montre
+  });
+  it("les LN archivés d'un projet : repliés par défaut, hors des semaines", () => {
+    karte(AN);
+    const arch = (i) => ({ id: "arch-" + i, herkunft: "dokument", zustand: "archiviert", lnProjekt: "prj-1", lnNummer: "K-2026-000" + i,
+      baustelle: "P-Hafenkante", zeitraum: { von: "2026-11-2" + i, bis: "2026-11-2" + i }, zeitraumBestaetigt: true, kontrolle: { stand: "offen" } });
+    const offen = { id: "offen-1", herkunft: "dokument", zustand: "zu ergänzen", lnProjekt: "prj-1", lnNummer: "K-2026-0009",
+      baustelle: "P-Hafenkante", zeitraum: { von: "2026-12-14", bis: "2026-12-18" }, zeitraumBestaetigt: true, kontrolle: { stand: "offen" } };
+    const html = renderToStaticMarkup(createElement(LnProjektTafel, { dossiers: [offen, arch(1), arch(2)], bueroProjekte: W.PROJEKTE, onOeffnen: () => {} }));
+    expect(html).toMatch(/<details class="p12-archiv" data-testid="ln-projekt-archiv"><summary>/);   // sans « open »
+    const archivTeil = html.slice(html.indexOf('data-testid="ln-projekt-archiv"'));
+    expect(archivTeil).toContain('data-dossier="arch-1"');
+    expect(archivTeil).toContain('data-dossier="arch-2"');
+    const wochenTeil = html.slice(0, html.indexOf('data-testid="ln-projekt-archiv"'));
+    expect(wochenTeil).not.toContain("arch-");
+    expect(wochenTeil).toContain('data-dossier="offen-1"');
+    // ouvert si le LN choisi est archivé
+    const auf = renderToStaticMarkup(createElement(LnProjektTafel, { dossiers: [offen, arch(1)], bueroProjekte: W.PROJEKTE, gewaehlt: "arch-1", onOeffnen: () => {}, detail: () => "DETAIL" }));
+    expect(auf).toMatch(/<details class="p12-archiv" data-testid="ln-projekt-archiv" open="">/);
+    expect(auf).toContain("DETAIL");
+  });
+});
+
