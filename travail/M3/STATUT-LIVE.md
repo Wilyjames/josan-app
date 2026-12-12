@@ -1,4 +1,5 @@
 # STATUT LIVE de M3 — pour la relève (tenu à jour par M3 actif)
+- 03:33Z prod b88932a8d1 : onglet Lexoffice Kraftstoff, clé AN, cmp IDENTIQUE.
 - 02:47Z prod a90f299e51 : Ersatzliste masquée, Postfach LN premium + onglet Projekte, LN envoyé fait foi — 3 clés AN, cmp IDENTIQUE.
 - 23:53Z dispo:g_projektnr_1211 AN prod (c09a5b870c) ; KW51 réimportée, pnr G0115130xx sur les 4 projets ; Testmail LN OK.
 - 22:31Z Projets Offenbach reliés à leurs Baustellen (prod), KW51 146/180 Einsätze sur projet, cmp IDENTIQUE.
