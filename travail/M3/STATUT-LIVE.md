@@ -164,3 +164,9 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Clés AN staging+prod 11:34Z : ln:design_1211 (Postfach Eingang compact, puces Baustelle regroupées par libellé normalisé à l'affichage, un seul niveau de carte), kraftstoff:design_1211 (Leitstand + écrans MA : montants, cartes, étiquettes). AUS = rendu d'hier octet pour octet (bancs ln-design-1211, kf-design-1211). Fiches docs/schalter/ln-design-1211.md, kraftstoff-design-1211.md. Paie IDENTIQUE après allumage.
 - Aussi en prod depuis 08:34Z : 763a0a09fc double clic Mehrleistungen (übernehmen idempotent / refus 2e Nachtrag ; Nachweis inchangé = pas d'écriture).
 - Suite complète : 8 huitièmes repassés ; derniers rouges corrigés (022ed682ee) ; bancs « cadre » verts dans leur cadre (Berlin, lanceur-sur.sh, SONDES_DIST).
+
+## 12.12 ~21:00Z — Audit envoi + Bestätigung KW51 (lecture seule prod)
+- Plan senden unique 18:45:15Z : 34/34 personnes couvertes (state:wa), 28 avec compte app ont leur notification ; 6 sans compte app (WhatsApp seulement).
+- Confirmations : 10 semaines complètes, 1 partielle (1 Schicht encore ouverte), 1 « unsicher » (pendeln = orange, semaine non verte : voulu), 22 sans réponse encore.
+- client_fehler_zaehler 12.12 : seulement « netz » ; aucun refus sur les RPC de Bestätigung. Aucun bug trouvé, aucun code modifié.
+- Vorschau « Fristen laufen ab » : par profil (master/chefin tout ; autres selon leur matrice) — conforme.
