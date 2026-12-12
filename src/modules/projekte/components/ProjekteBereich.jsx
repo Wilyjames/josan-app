@@ -211,7 +211,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     const v = Object.values((projekt && projekt.sollStunden) || {}).filter((x) => x != null && x !== "");
     return v.length ? v.reduce((s, x) => s + (+x || 0), 0) : null;
   }, [projekt]);
-  const sollLv = useMemo(() => projekt && sollLvGruppenAn() ? sollLvGruppen(projekt, { codes: CODES }) : null, [projekt]); /* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : null) */ const kandidaten = useMemo(() => projekt && !modell
+  const sollLv = useMemo(() => projekt && sollLvGruppenAn() ? sollLvGruppen(projekt, { codes: FUNKTIONEN.map(fnCode) }) : null, [projekt]); /* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : null) */ const kandidaten = useMemo(() => projekt && !modell
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
     [projekt, ist, katalog, nachtraege, modell]);
   // n°116 : le budget se PILOTE, il ne se facture pas. L'alerte vit à côté de
