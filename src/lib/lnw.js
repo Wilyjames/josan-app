@@ -111,6 +111,7 @@ import { funktionsCode } from "./funktionen.js"; import { gsmrJeSakraZeile } fro
 import { lnwBueroWahl, mehrereBueroRefus, lnSchichtAus } from "../modules/ln/projektBuero.js"; import { lnwGabaritVariante } from "./lnwInfragoBuero.js"; import { LN_PROJEKT_FELD, LN_SCHICHT_FELD } from "../modules/ln/lnNummerKern.js";   // OF-1 (03.12, ln:projekt_buero_1203, AUS)
 import { lnwPauseDeklariertAn, lnwPauseEntscheid, LNW_PAUSE_TEXT } from "./lnwPauseDeklariert.js";   // n°723 (zeit:lnw_pause_deklariert_1122, AUS)
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
+import { lnBueroKopfAn, bueroKopfFuellen } from "./dokument/lnBueroKopf1212.js";   // 12.12 (ln:buero_kopf_1212, AUS) : la tête d'un LN Büro — Projekt-Nr sur chaque Blatt, `anr` remplacé
 import {
   LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon,
   PERIODE_STANDARD, periodizitaetFuer, rollenCodeFuer, ausfallEntscheidung, refusKunde,
@@ -997,7 +998,8 @@ export function lnwVorbereiten({
     vorbereitungen.push({ periode: p, ...r });
   }
   if (buero && buero.variante) {
-    const lnProjekt = String((buero.projekt && buero.projekt.id) || "").trim(); /* OF-1 : le projet (rec.lnProjekt) et l'équipe (rec.lnSchicht, M3) du LN Büro sur le LN lui-même, lus par OF-2 */ const schicht = (v) => lnSchichtAus(alle, { von: v.periode && v.periode.von, bis: v.periode && v.periode.bis, tage: v.periode && v.periode.einsatzTage }); return { vorbereitungen: vorbereitungen.map((v) => ({ ...v, gabarit: lnwGabaritVariante(v.gabarit, buero.variante), ...(lnProjekt && v.entwurf ? { entwurf: { ...v.entwurf, [LN_PROJEKT_FELD]: lnProjekt, [LN_SCHICHT_FELD]: schicht(v) } } : {}) })), perioden, periodizitaet, refus: null, buero };
+    const kopfAn = lnBueroKopfAn(), pnr1212 = txt(kopf && kopf.pnr) || alle.map((e) => txt(e && e.pnr)).find(Boolean) || txt(buero.projekt && buero.projekt.pnr); const kopf1212 = (e) => (kopfAn && txt(e.vorlage) === "LNW-INFRAGO" ? bueroKopfFuellen(e, { pnr: pnr1212 }) : {});   // 12.12 (ln:buero_kopf_1212) : la Projekt-Nr (la tête du plan, ses jours, sinon le projet Büro) sur chaque Blatt ; `anr` et b<n>_projektNr quittent zuErgaenzen. AUS : {} (rien)
+    const lnProjekt = String((buero.projekt && buero.projekt.id) || "").trim(); /* OF-1 : le projet (rec.lnProjekt) et l'équipe (rec.lnSchicht, M3) du LN Büro sur le LN lui-même, lus par OF-2 */ const schicht = (v) => lnSchichtAus(alle, { von: v.periode && v.periode.von, bis: v.periode && v.periode.bis, tage: v.periode && v.periode.einsatzTage }); return { vorbereitungen: vorbereitungen.map((v) => ({ ...v, gabarit: lnwGabaritVariante(v.gabarit, buero.variante), ...(lnProjekt && v.entwurf ? { entwurf: { ...v.entwurf, [LN_PROJEKT_FELD]: lnProjekt, [LN_SCHICHT_FELD]: schicht(v), ...kopf1212(v.entwurf) } } : {}) })), perioden, periodizitaet, refus: null, buero };
   }
   return { vorbereitungen, perioden, periodizitaet, refus: null };
 }
