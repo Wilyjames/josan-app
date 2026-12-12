@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js";   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import { sollLvGruppenAn, sollLvGruppen, sollGesamtLv } from "../sollLvGruppen1212.js"; import SollLvMatrix from "./SollLvMatrix.jsx";   /* 12.12 · projekte:soll_lv_gruppen_1212 */   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
 import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -207,11 +207,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // somme des heures commandées par fonction. `null` quand RIEN n'est saisi :
   // l'écran écrit alors « — ». « 0,0 h » affirmerait qu'on a commandé zéro
   // heure, ce qui n'est pas la même chose que « on ne sait pas encore ».
-  const sollGesamtH = useMemo(() => {
+  const sollGesamtH = useMemo(() => { const lvSoll = sollGesamtLv(projekt); if (lvSoll !== undefined) return lvSoll;   /* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : undefined, hier) */
     const v = Object.values((projekt && projekt.sollStunden) || {}).filter((x) => x != null && x !== "");
     return v.length ? v.reduce((s, x) => s + (+x || 0), 0) : null;
   }, [projekt]);
-  const kandidaten = useMemo(() => projekt && !modell
+  const sollLv = useMemo(() => projekt && sollLvGruppenAn() ? sollLvGruppen(projekt, { codes: CODES }) : null, [projekt]); /* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : null) */ const kandidaten = useMemo(() => projekt && !modell
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
     [projekt, ist, katalog, nachtraege, modell]);
   // n°116 : le budget se PILOTE, il ne se facture pas. L'alerte vit à côté de
@@ -521,8 +521,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))
               .reduce((s, n) => s + (n.betrag || 0), 0);
             // Le Soll (heures commandées) et l'écart : `null` sans Soll saisi — « — », jamais « 0,0 h ».
-            const sollH = Object.values(p.sollStunden || {}).reduce((s, v) => s + (+v || 0), 0);
-            const hatSoll = Object.values(p.sollStunden || {}).some((v) => v != null && v !== "");
+            const lvSoll = sollGesamtLv(p); /* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : undefined, hier) */ const sollH = lvSoll !== undefined ? lvSoll : Object.values(p.sollStunden || {}).reduce((s, v) => s + (+v || 0), 0);
+            const hatSoll = lvSoll !== undefined || Object.values(p.sollStunden || {}).some((v) => v != null && v !== "");
             const abwH = hatSoll ? pIst.gesamtStunden - sollH : null;
             return { p, pIst, pStand, offenN, genehmigtEur, sollH, hatSoll, abwH };
           }).sort(PJ_SORT[pjSort] || (() => 0)).map(({ p, pIst, pStand, offenN, genehmigtEur, sollH, hatSoll, abwH }) => (
@@ -876,7 +876,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               de place (conteneur, pas l'écran), chaque fonction devient une carte avec ses trois champs étiquetés.
               Mise en forme seule : mêmes champs, mêmes valeurs, mêmes écritures (sollSetzen), mêmes classes de largeur
               nommées (w-menge / w-betrag, que la feuille étire à la colonne). Feuille : styles/projektFormat.js. */}
-          <div className={"pj-sm" + (sollAlle ? " alle" : "")} data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
+          {sollLv ? <SollLvMatrix lv={sollLv} projekt={projekt} katalog={katalog} planIst={planIst} ist={ist} darf={darfProjekt} sollSetzen={sollSetzen} /> : <><div className={"pj-sm" + (sollAlle ? " alle" : "")} data-pj-soll="matrix"><div className="pj-sm-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion")}>
             <div className="pj-sm-spalte pj-sm-legende" aria-hidden="true"><span className="pj-sm-kopf" /><span className="pj-sm-lbl">{tt("Soll (h)")}</span><span className="pj-sm-lbl">{tt("Preis €/h")}</span><span className="pj-sm-lbl" title={darfProjekt ? tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch") : undefined}>{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span></div>
             {CODES.map((c) => {
               // n°109 : le IST est ÉDITABLE — le plan propose (filigrane), la réalité corrige ; champ vidé = retour à
@@ -900,7 +900,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     onBlur={(e) => { if (fixGros3An() && !feldGeaendert("soll.i." + c, e)) return; const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></label>
                 </div>);
             })}
-          </div></div>{CODES.some((c) => (projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && !planIst.stunden[c]) && <button type="button" className="btn-ghost sm pj-sm-mehr no-print" aria-expanded={sollAlle} onClick={() => setSollAlle((x) => !x)}><LinienIcon name="plus" size={16} />{tt(sollAlle ? "Nur belegte Funktionen" : "Funktion")}</button>}
+          </div></div>{CODES.some((c) => (projekt.sollStunden || {})[c] == null && (projekt.preise || {})[c] == null && !planIst.stunden[c]) && <button type="button" className="btn-ghost sm pj-sm-mehr no-print" aria-expanded={sollAlle} onClick={() => setSollAlle((x) => !x)}><LinienIcon name="plus" size={16} />{tt(sollAlle ? "Nur belegte Funktionen" : "Funktion")}</button>}</>}{/* 12.12 · projekte:soll_lv_gruppen_1212 (AUS : la grille d'hier) */}
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
               <input className="inp" disabled={!darfProjekt} onFocus={fokusMerken("soll.material")}
@@ -965,8 +965,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             les candidats ci-dessous, elles ne les remplacent pas. */}
         {(() => {
           const erk = nachtragErkennen({
-            plan: { stunden: Object.values(projekt.sollStunden || {})
-              .reduce((s, v) => s + (+v || 0), 0),
+            plan: { stunden: sollGesamtLv(projekt) ?? Object.values(projekt.sollStunden || {})
+              .reduce((s, v) => s + (+v || 0), 0),   /* 12.12 · soll_lv_gruppen_1212 : AN → le Soll effectif (pools une fois) */
             bisDatum: (projekt.zeitraum && projekt.zeitraum.bis) || "" },
             ist: { stunden: ist.gesamtStunden,
               bisDatum: istRand.bisDatum,
