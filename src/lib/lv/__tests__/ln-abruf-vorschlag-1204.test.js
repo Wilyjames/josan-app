@@ -312,6 +312,7 @@ describe("⑧ D38 · coût : mémoïsé, < 1 s sur le plus gros projet du banc, 
       "src/modules/projekte/components/AbrufVorschlaege.jsx",
       "src/modules/projekte/components/LvLosePanel.jsx",
       "src/modules/projekte/components/NachtragModellPanel.jsx",
+      "src/modules/projekte/lnStandMassgeblich.js",   // 11.12 · projekte:ln_stand_massgeblich_1211 (096738aaf0) : la table 102 lue pour la consommation des LN ENVOYÉS — appelée seulement sous sa clé (lnStandMassgeblichAn), aucun calcul AUS
     ]);
     const nutzer = execSync("git grep -l AbrufVorschlaege -- src", { encoding: "utf8" }).trim().split("\n").filter(Boolean)
       .filter((f) => !/__tests__\//.test(f) && f !== "src/modules/projekte/components/AbrufVorschlaege.jsx").sort();

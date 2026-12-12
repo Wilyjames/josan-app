@@ -22,7 +22,7 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { nachtragTerrainAn } from "../nachtragTerrain.js"; import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx"; import MehrleistungenListe from "./MehrleistungenListe.jsx"; /* M3 · NACHTRAG TERRAIN (08.12.2026), projekte:nachtrag_terrain_1208 (AUS : rien) */ import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast, nachtragNaechste, NACHTRAG_ZAHLUNG_SCHALTER } from "../nachtrag.js"; import NachtragZahlung from "./NachtragZahlung.jsx"; import NachtragNachweis from "./NachtragNachweis.jsx";   /* PN-07, PN-08 */ import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
+} from "../logic.js"; import { nachtragTerrainAn } from "../nachtragTerrain.js"; import NachtragTerrainKarte from "./NachtragTerrainKarte.jsx"; import MehrleistungenListe from "./MehrleistungenListe.jsx"; /* M3 · NACHTRAG TERRAIN (08.12.2026), projekte:nachtrag_terrain_1208 (AUS : rien) */ import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { lnIst, lnIstListe, lnStandLesenSicher } from "../useLnStand.js"; import { lnStandMassgeblichAn } from "../lnStandMassgeblich.js";   /* projekte:ln_stand_massgeblich_1211 */ import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast, nachtragNaechste, NACHTRAG_ZAHLUNG_SCHALTER } from "../nachtrag.js"; import NachtragZahlung from "./NachtragZahlung.jsx"; import NachtragNachweis from "./NachtragNachweis.jsx";   /* PN-07, PN-08 */ import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js"; import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js"; /* T51-W1 */   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
@@ -164,7 +164,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const q = useQuery({ queryKey: PROJEKTE_QK, queryFn: async () => ({
     projekte: await projekteRepository.liste(),
     nachtraege: await projekteRepository.nachtraege(),
-    kataloge: await projekteRepository.kataloge(),
+    kataloge: await projekteRepository.kataloge(), ...(lnStandMassgeblichAn() ? { lnStand: await lnStandLesenSicher() } : {}),   /* projekte:ln_stand_massgeblich_1211 (AUS : l'objet d'hier) */
   }) }); const prem = premiumAn();   /* M3 HOTFIX 08.12 (premium) : AUCUN hook neuf ici (les bancs « flach » indexent les useState de cet écran) ; la lecture LV vit dans PjpListe / PjpDetailKacheln */
   const projekte = useMemo(() => (q.data && q.data.projekte) || [], [q.data]);
   const nachtraege = useMemo(() => (q.data && q.data.nachtraege) || [], [q.data]);
@@ -190,8 +190,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   const projekt = projekte.find((p) => p.id === offenId) || null; const modell = schalterAn(NACHTRAG_MODELL_SCHALTER) && modellProjekt(projekt);   /* M11 : projet du modèle → ni Kandidaten, ni forecast, ni nachtragErkennen, ni registre T51 (aucune donnée supprimée) */
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
-  const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog, heute: berlinTag(new Date()) }) : null,
-    [weeks, projekt, katalog]);
+  const planIst = useMemo(() => projekt ? lnIst(projektIst({ weeks, projekt, katalogKunde: katalog, heute: berlinTag(new Date()) }), q.data && q.data.lnStand, { weeks, projekt, katalogKunde: katalog, heute: berlinTag(new Date()) }) : null,   /* ln_stand_massgeblich_1211 : AUS → projektIst tel quel */
+    [weeks, projekt, katalog, q.data]);
   // n°109 : le plan propose, la réalité corrige — tout ce qui chiffre
   // (budget, candidats, en-têtes) suit la valeur CORRIGÉE.
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
@@ -512,7 +512,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {projekte.filter((p) => (zeigeArchiv || !p.archiviert) && (!pjKunde || p.kunde === pjKunde)).map((p) => {
             // AUDIT 06.08 (JOSAN-P1-031) — la liste applique `mitIstKorrektur` comme la vue ouverte (n°109(a)) ;
             // AUD-D14-004 : l'Ist s'arrête à aujourd'hui ; audit 11.11 : plan + projet + catalogue + jour inchangés → pas de recalcul (logic.js, projektIstGemerkt)
-            const pIst = projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) });
+            const pIst = lnIstListe(projektIstGemerkt({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) }), q.data && q.data.lnStand, { weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, heute: berlinTag(new Date()) });   /* ln_stand_massgeblich_1211 : AUS → tel quel */
             // n°114 : la LISTE lit le même cadre que la vue ouverte (avenants compris).
             const pStand = budgetStand(p, pIst, nachtraege.filter((n) => n.projektId === p.id));
             // BUGS-947 · JOSAN-V2-L16 (C-SUR) — « pruefung » est compté ouvert (erfasst → pruefung → eingereicht).

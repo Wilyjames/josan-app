@@ -45,7 +45,7 @@
 // ============================================================
 import { dokumentFeld } from "../objekt.js";
 import { kundenBlockschrift } from "../pdf.js";
-import { TAGE_HINWEIS, LNW_LEGENDE } from "../../lnwVordruck.js";
+import { TAGE_HINWEIS, LNW_LEGENDE, INFRAGO_LEGENDE_KORREKTUR } from "../../lnwVordruck.js";
 import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 // 02.10.2026 — où se pose chaque trait : la MÊME table que l'écran du mode
 // client lit, dans un fichier sans dépendance (voir son en-tête).
@@ -300,7 +300,7 @@ export async function lnwFuellen({ pdf, leer, fonts, G, D, protokoll }, art) {
   // formulaire n'imprime pas (la commande de matériel, un jour qui déborde).
   // Les avertissements de la maison y vont aussi ; la légende et les jours de
   // la semaine, non : le formulaire les imprime lui-même.
-  const gedruckt = new Set([TAGE_HINWEIS, ...Object.values(LNW_LEGENDE).map((l) => l.join(" · "))]);
+  const gedruckt = new Set([TAGE_HINWEIS, ...Object.values(LNW_LEGENDE).map((l) => l.join(" · ")), ...Object.values(LNW_LEGENDE).map((l) => l.map((x) => INFRAGO_LEGENDE_KORREKTUR[x] || x).join(" · "))]);   // 12.12 : la légende K / L corrigée (clé ln_stand_massgeblich_1211) reste celle que le formulaire imprime lui-même
   const abschnitte = (G.abschnitte || []).filter((a) => a
     && ((a.art === "tabelle" && !/^blatt\d+$/.test(String(a.tabelle || "")))
       || (a.art === "hinweis" && !gedruckt.has(String(a.text || "")))));

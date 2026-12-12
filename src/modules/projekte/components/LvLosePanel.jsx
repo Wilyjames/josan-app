@@ -22,7 +22,7 @@ import TrackerCockpit from "./TrackerCockpit.jsx"; import TrackerLos from "./Tra
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js"; import { lvSummeKopf } from "../trackerSchalter1204.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
-import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx"; import LvDbPanel from "./LvDbPanel.jsx"; import { lvDbAn } from "../lvDb.js"; import { premiumAn, mengeDe } from "../projektPremium.js";   /* M3 LV DB (08.12) */   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
+import { schalterAn } from "../../../data/backendFlag.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import NachtragModellPanel, { ModellSchalter, LvImportFeld } from "./NachtragModellPanel.jsx"; import LnStandKarte from "./LnStandKarte.jsx"; import { useLnStandDaten, lnStandFuer } from "../useLnStand.js"; import { lnStandProjekt, lnVerbrauch, verbrauchKurz, lnStandUebersicht } from "../lnStandMassgeblich.js"; import LvDbPanel from "./LvDbPanel.jsx"; import { lvDbAn } from "../lvDb.js"; import { premiumAn, mengeDe } from "../projektPremium.js";   /* M3 LV DB (08.12) */   // M11 (03.12) : NACHTRAG-MODELL-1203, clé AUS = rien
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -193,7 +193,8 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
     const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
     return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
-  const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an }), [projekt, q.data, an]);   // T51 W6 : AN → seuil des Parameter du Tracker
+  const lnDaten = useLnStandDaten(lnStandProjekt(projekt)); const lnRecs = useMemo(() => lnStandFuer(projekt, lnDaten), [projekt, lnDaten]); const lnUe = useMemo(() => (lnRecs ? lnStandUebersicht(projekt, lnRecs) : null), [projekt, lnRecs]);   // projekte:ln_stand_massgeblich_1211 (AUS : null)
+  const an = trackerAn(); const stand = useMemo(() => projektLvStand(projekt, { ...(q.data || { reg: [], zuordnung: {} }), trackerAn: an, ...(lnRecs ? { lnVerbrauch: verbrauchKurz(lnVerbrauch(projekt, lnRecs)) } : {}) }), [projekt, q.data, an, lnRecs]);   // T51 W6 : AN → seuil des Parameter du Tracker · ln_stand_massgeblich_1211 : AN → les LN envoyés font foi
   const [reiter, setReiter] = useState(reiterStart);   // T51 W2b : onglets, AN seulement
   const [antragLos, setAntragLos] = useState(antragStart);
   const tBloecke = useMemo(() => { if (!an || !stand) return []; try { return alarmZentrale(projekt, { ...(q.data || {}), heute: heuteIso() }); } catch { return []; } }, [an, stand, projekt, q.data]);   // F6 (ba-14) : Handlungsbedarf par Los dans le Cockpit   // T51 W5 (ba-01) : le Los du NT-Antrag, AN seulement
@@ -243,6 +244,7 @@ function LvLosePanelHeute({ projekt = {}, darf = false, darfNachtrag = false, ak
         {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
         {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(kopf ? kopf.nach : stand.nachAbrechnung)} / {euro(kopf ? kopf.soll : stand.soll)} · {tt("Rest")} {euro(kopf ? kopf.rest : stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
+        {lnUe && <LnStandKarte lnStand={lnUe} versandGelesen={!lnDaten || lnDaten.versandGelesen !== false} />}{lnUe && Object.keys(lnUe.jeLos).map((id) => <LnStandKarte key={id} lnStand={lnUe} losId={id} positionen={((projekt.lose || []).find((l) => l && l.id === id) || {}).positionen} />)}{/* ln_stand_massgeblich_1211 (AUS : null) */}
         {an && stand && (
           <div className="trk-reiter no-print" role="tablist" aria-label={tt("Nachtrag-Tracker")} data-testid="trk-reiter">
             {[["cockpit", tt("Cockpit")], ...stand.lose.map((s) => [`los:${s.id}`, ((projekt.lose || []).find((l) => l.id === s.id) || {}).kurz || s.projektNr || s.id]), ["alarm", tt("Alarm-Zentrale")], ["lose", tt("LV & Lose")], ["parameter", tt("Parameter")], ["lv", tt("LV")]].map(([id, wort]) => (
