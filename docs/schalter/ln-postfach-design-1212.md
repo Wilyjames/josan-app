@@ -22,6 +22,13 @@ Clé lue par `schalterAn` (`src/lib/schalterKarte.js`) dans `src/modules/ln/lnPo
 - Contenu : en-tête (comptes par zustand), puis une carte par projet (titre, Projekt-Nr, LN-Serie, client, sites, compte, pastilles par zustand), puis par KW (la plus récente d'abord), une ligne par LN : numéro, site, période, zustand du parcours Büro (Vorbereitet · zu ergänzen / Ausgefüllt · zur Unterschrift / Büro unterschrieben · zu versenden / Freigegeben · zur Unterschrift / Versendet · wartet auf Unterschrift / Unterschrieben · zu prüfen / In Korrektur / Abgelehnt / Akzeptiert / Archiviert), « Öffnen » déplie la ligne complète du Postfach (tous ses gestes) sous la ligne.
 - Écran Projekte (`src/modules/projekte`) : `AkteAnsicht` n'a qu'un résumé LN (complet / jours sans LN) et `LnVersandSchirm` liste des envois (périodes de mail), pas les LN un par un — aucune seconde liste de LN à aligner ; l'onglet Projekte du Postfach est la seule liste.
 
+## AN — correctif « capture 28 » (colonne de ~930 px à côté du panneau de droite)
+- La mise en page suit la COLONNE, pas l'écran : `container: p12-lnp` sur la racine `.lnp`, `container: p12-col` sur Projekte et la tafel Eingang ; plus aucune media query sur les lignes (seule reste celle du padding mobile et de la feuille d'aperçu).
+- Ligne de projet en zones de grille : ≥1100 px une ligne (numéro · site · période · zustand · action) ; 720–1100 deux lignes (numéro + site + période, puis zustand + action alignés à droite) ; <720 en pile. `min-width:0` sur chaque enfant, ellipses, aucune marge négative, l'action n'est jamais positionnée.
+- L'aperçu s'ouvre en volet qui glisse par-dessus (position fixe, droite) : la liste garde toute sa colonne.
+- La carte dépliée lit le numéro F/K/L/M-2026-… comme la ligne (`lnNummerVon`), plus de « ohne Nummer ».
+- LN archivés repliés par projet (`<details>` « Archiviert n »), ouverts seulement si le LN choisi est archivé.
+
 ## AUS
 Le Postfach et la tafel d'hier à l'octet (cinq empreintes au banc, UTC et Berlin) ; `postfachLesen` ne pose aucun champ ; les feuilles sont chargées mais aucune règle ne s'applique ; « projekte » demandé à l'ouverture retombe sur « Zu tun ».
 Allumage : `value || jsonb_build_object('ln:postfach_design_1212','an')`. Retour : `'aus'` (ou retirer la clé). Paie : rien (aucun fichier lohn, aucun calcul).
