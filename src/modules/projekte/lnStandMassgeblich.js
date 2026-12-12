@@ -43,7 +43,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { versionsOrdnung } from "../../lib/dokument/objekt.js";
 import { zahlVon } from "../../lib/lnwMaterial.js";
-import { lnZeilenAusDokument, abrufVorschlag, personSchluessel, GRUND_TEXT } from "../../lib/lv/lnAbrufTabelle.js";
+import { lnZeilenAusDokument, abrufVorschlag, personSchluessel, GRUND_TEXT, QUELLE_TEXT as ABRUF_QUELLE } from "../../lib/lv/lnAbrufTabelle.js";
 import { modellStand } from "./nachtragModell.js";
 
 export const LN_STAND_MASSGEBLICH_SCHALTER = "projekte:ln_stand_massgeblich_1211";
@@ -126,7 +126,7 @@ export function massgeblicheLn(projekt, daten = {}) {
     const r = { ln, schluessel: `${ln || wurzel}@v${version}`, wurzel, dokId: txt(wahl.id), version, quelle: g.quelle, am: g.am,
       zeitraum: wahl.zeitraum && typeof wahl.zeitraum === "object" ? { von: txt(wahl.zeitraum.von).slice(0, 10), bis: txt(wahl.zeitraum.bis).slice(0, 10) } : null,
       sids: Array.isArray(wahl.sids) ? wahl.sids.map(txt).filter(Boolean) : [], baustelle: txt(wahl.baustelle) || null,
-      zeilen: lnZeilenAusDokument(wahl) };
+      zeilen: lnZeilenAusDokument(wahl, { material: true }) };
     const k = ln ? `ln:${lnKey(ln)}` : `w:${wurzel}`;
     const da = aus.get(k);
     if (!da || version > da.version || (version === da.version && txt(r.am) > txt(da.am))) aus.set(k, r);   // deux chaînes, même LN-Nr. : la plus récente
@@ -318,7 +318,9 @@ export function lnVerbrauch(projekt, records = []) {
   for (const r of Array.isArray(records) ? records : []) {
     const los = losFuerLn(projekt, r);
     if (!los) { ohneLos.push({ ln: r.ln, schluessel: r.schluessel }); continue; }
-    const z = abrufVorschlag(r.zeilen, los.positionen || []);
+    // la MÊME table 102 que la proposition D1 (sous la clé : K = BüP → 01.02, NZ → 0030, FZ → 0050) + le matériel que le LN porte.
+    // ZSS : 1 par personne et par jour d'Einsatz, quelle que soit la durée (décision 113 ; propriétaire 12.12 : > 10 h = toujours 1).
+    const z = abrufVorschlag(r.zeilen, los.positionen || [], { material: true });
     const mengen = {}, mehrleistung = [], ungeklaert = [];
     for (const x of z) {
       if (x.position) { const k = nrKey(x.position); mengen[k] = R3((mengen[k] || 0) + (+x.menge || 0)); continue; }
@@ -395,7 +397,7 @@ export function autoNachtraege(projekt, verbrauch, { soll = {}, verbraucht = {},
       aus.push({ id: `${AUTO_MARKE}:${los.id}:ml:${k}`, projektId: projekt.id, ref: `lv:${los.id}`, typ: "budget", status: "erfasst", auto: AUTO_MARKE,
         betreff: `Mehrleistung laut LN · ${wer} · ${String(menge).replace(".", ",")} ${g.quelle === "zss" ? "Tg." : "h"}`,
         begruendung: `${g.text} — automatisch aus ${g.belege.join(", ")}`,
-        positionen: g.kandidat ? [{ nr: nrKey(g.kandidat), kurztext: g.text, einheit: g.quelle === "zss" ? "Tg." : "h", preis: 0, menge }] : [],
+        positionen: g.kandidat ? [{ nr: nrKey(g.kandidat), kurztext: `${ABRUF_QUELLE[g.quelle] || g.quelle} · ${g.text}`, einheit: g.quelle === "zss" ? "Tg." : "h", preis: 0, menge }] : [],
         betrag: 0, menge, einheit: g.quelle === "zss" ? "Tg." : "h", lnBelege: g.belege, ohnePreis: true });
     }
   }

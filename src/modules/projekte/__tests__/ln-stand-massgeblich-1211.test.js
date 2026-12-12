@@ -17,6 +17,7 @@ import {
   projektIstLnStand, lnVerbrauch, verbrauchKurz, autoNachtraege, modellStandLn, lnAbgleich, AUTO_MARKE,
 } from "../lnStandMassgeblich.js";
 import { lnIst, lnIstListe } from "../useLnStand.js";
+import { abrufVorschlag, lnZeilenAusDokument, MATERIAL_TABELLE } from "../../../lib/lv/lnAbrufTabelle.js";
 
 const T = { ln: "", lo: "", re: "", kritisch: "", tp: "", ap: "", shareId: "", sap: "" };
 const leerTag = { uhrzeit: "", kunde: "", anr: "", status: "", pnr: "", ...T };
@@ -238,5 +239,85 @@ describe("le périmètre : projet non Büro, clé AUS, paie", () => {
       const imports = src.split("\n").filter((l) => /^import /.test(l)).join("\n");
       expect(imports, f).not.toMatch(/lohn|Lohn|zeiterfassung|lohnsaetze/);
     }
+  });
+});
+
+describe("la table 102, compléments opt-in : contrat (nuit, Feiertage), matériel — vides = la règle d'hier", () => {
+  const LV2 = [...LV, { nr: "01.01.0030", preis: 3, mengeLV: 50 }, { nr: "01.01.0050", preis: 4, mengeLV: 50 }, { nr: "01.02.0030", preis: 3, mengeLV: 50 }, { nr: "01.02.0050", preis: 4, mengeLV: 50 },
+    { nr: "03.01.0020", preis: 1, mengeLV: 500 }, { nr: "03.02.0020", preis: 2, mengeLV: 100 }, { nr: "03.02.0010", preis: 9, mengeLV: 50 }];
+  const zeile = (x) => ({ name: "Ada Erfunden", tag: "MO", datum: "9.", datumIso: "2026-11-09", von: "18:00", bis: "04:00", taetigkeit: "C", svs: "9,5", nz: "6", fz: null, ...x });
+  const mengen = (zs, opt) => Object.fromEntries(abrufVorschlag(zs, LV2, opt).filter((x) => x.position).map((x) => [x.position, x.menge]));
+  const offen = (zs, opt) => abrufVorschlag(zs, LV2, opt).filter((x) => !x.position).map((x) => x.grund);
+  it("AUS : NZ et FZ du LN restent « zuzuordnen » (proposition D1 d'hier) ; l'option matériel sans colonnes matériel ne change rien", () => {
+    const zs = [zeile(), zeile({ name: "Bo Erfunden", taetigkeit: "F", fz: "2" })];
+    expect(offen(zs, {})).toEqual(expect.arrayContaining(["nacht", "feiertag"]));
+    expect(abrufVorschlag(zs, LV2, { material: true })).toEqual(abrufVorschlag(zs, LV2));
+    expect(mengen(zs, {})["01.01.0030"]).toBeUndefined();
+  });
+  it("AN : le LN fait foi — NZ → <groupe>.0030, FZ → <groupe>.0050 (fenêtre et fériés Hessen de l'app), M garde sa règle, dimanche par le jour", () => {
+    _readFromFuerBank({ [LN_STAND_MASSGEBLICH_SCHALTER]: "an" });
+    const zs = [zeile(), zeile({ name: "Bo Erfunden", taetigkeit: "F", von: "07:00", bis: "15:00", svs: "7,5", nz: null, fz: "7,5" }),
+      zeile({ name: "Max Erder", taetigkeit: "M", nz: "4" })];
+    const m = mengen(zs, {});
+    expect(m["01.01.0030"]).toBe(6);
+    expect(m["01.02.0050"]).toBe(7.5);
+    expect(m["01.01.0050"]).toBeUndefined();
+    expect(offen(zs, {})).not.toContain("nacht");
+    expect(offen(zs, {})).not.toContain("feiertag");
+    expect(abrufVorschlag(zs, LV2).filter((x) => x.grund === "bahnerder_stunden").map((x) => x.quelle).sort()).toEqual(["nacht", "stunden"]);
+    const so = mengen([zeile({ tag: "SO", von: "07:00", bis: "15:00", svs: "7,5", nz: null })], {});
+    expect(so["01.01.0040"]).toBe(7.5);
+  });
+  it("ZSS : 1 par personne et par jour, même au-delà de 10 h (propriétaire 12.12), M compris", () => {
+    const zs = [zeile({ von: "06:00", bis: "18:30", svs: "12" }), zeile({ name: "Max Erder", taetigkeit: "M", von: "06:00", bis: "21:00", svs: "14" })];
+    const m = mengen(zs, { vertrag: { nachtVon: "", nachtBis: "" }, material: true });
+    expect([m["01.01.0020"], m["03.02.0010"]]).toEqual([1, 1]);
+    const d = dok({ zustand: "gesendet", tabellen: { blatt1: [z("Ada Erfunden", "MO", "9.", "C", "12")] } });
+    expect(lnVerbrauch(projekt(), massgeblicheLn(projekt(), daten([d]))).jeLos["los-of"].mengen["01.01.0020"]).toBe(1);
+  });
+  it("matériel du LN (colonnes EG / Sh2 de la ligne Sakra) → 03.02.0020 / 03.01.0020 ; 03.01.0010 (aufstellen) reste à affecter ; sans l'option : hier", () => {
+    expect(MATERIAL_TABELLE).toEqual({ eg: "03.02.0020", sh2: "03.01.0020" });
+    const dk = { tabellen: { blatt1: [{ name: "Ada Erfunden", tag: "MO", datumLang: "9.", taetigkeit: "C", svs: "8", eg: "2", sh2: "6", gsmr: "1" }, { name: "Ada Erfunden", tag: "DI", datumLang: "10.", taetigkeit: "C", svs: "8", eg: "2", sh2: "6" }] } };
+    expect(lnZeilenAusDokument(dk)[0]).not.toHaveProperty("eg");
+    const zs = lnZeilenAusDokument(dk, { material: true });
+    const m = mengen(zs, { material: true });
+    expect([m["03.02.0020"], m["03.01.0020"]]).toEqual([4, 12]);
+    expect(offen(zs, { material: true })).toContain("material_aufstellen");
+    expect(abrufVorschlag(zs, LV2)).toEqual(abrufVorschlag(lnZeilenAusDokument(dk), LV2));
+  });
+});
+
+describe("lettres K = BüP (Bahnübergangsposten) et L = HIBüP (Bahnübergangshilfsposten) — propriétaire 12.12, sous la clé seulement", async () => {
+  const { lnwGabarit, lnwLegende, LNW_LEGENDE, INFRAGO_K_ALT, INFRAGO_K_BUEP, INFRAGO_L_ALT, INFRAGO_L_BUEP } = await import("../../../lib/lnwVordruck.js");
+  const { LNW_INFRAGO, LNW_FWD } = await import("../../../lib/kunden.js");
+  const kZeile = [{ name: "Kai Erfunden", tag: "SO", datum: "15.", von: "07:00", bis: "15:00", taetigkeit: "K", svs: "7,5" }, { name: "Lu Erfunden", tag: "SO", datum: "15.", von: "07:00", bis: "15:00", taetigkeit: "L", svs: "7,5" }];
+  const hinweise = () => lnwGabarit(LNW_INFRAGO, { blaetter: [] }).gabarit.abschnitte.filter((a) => a.art === "hinweis").map((a) => a.text).join("\n");
+  it("AUS : K reste « à clarifier », la légende d'hier à l'octet", () => {
+    const v = abrufVorschlag(kZeile, LV);
+    expect(v.filter((x) => x.grund === "buchstabe_k")).toHaveLength(1);
+    expect(lnwLegende(LNW_INFRAGO)).toBe(LNW_LEGENDE[LNW_INFRAGO]);
+    expect(hinweise()).toContain(INFRAGO_K_ALT);
+    expect(hinweise()).not.toContain(INFRAGO_K_BUEP);
+    expect(hinweise()).toContain(INFRAGO_L_ALT);
+    expect(hinweise()).not.toContain(INFRAGO_L_BUEP);
+  });
+  it("AN : K → Sicherungspersonal 01.02 (heures, ZSS, Sonntag), comme L ; légende K et L corrigées, FWD intact", () => {
+    _readFromFuerBank({ [LN_STAND_MASSGEBLICH_SCHALTER]: "an" });
+    const LVK = [...LV, { nr: "01.02.0040", preis: 5, mengeLV: 10 }];
+    const m = Object.fromEntries(abrufVorschlag(kZeile, LVK).filter((x) => x.position).map((x) => [x.position, x.menge]));
+    expect(m).toMatchObject({ "01.02.0010": 15, "01.02.0020": 2, "01.02.0040": 15 });
+    expect(abrufVorschlag(kZeile, LVK).filter((x) => x.grund === "buchstabe_k")).toEqual([]);
+    expect(lnwLegende(LNW_INFRAGO)).toContain(INFRAGO_K_BUEP);
+    expect(lnwLegende(LNW_INFRAGO)).toContain(INFRAGO_L_BUEP);
+    expect(lnwLegende(LNW_INFRAGO)).not.toContain(INFRAGO_L_ALT);
+    expect(lnwLegende(LNW_INFRAGO)).toHaveLength(LNW_LEGENDE[LNW_INFRAGO].length);
+    expect(lnwLegende(LNW_INFRAGO)).not.toContain(INFRAGO_K_ALT);
+    expect(lnwLegende(LNW_FWD)).toBe(LNW_LEGENDE[LNW_FWD]);
+    expect(hinweise()).toContain(INFRAGO_K_BUEP);
+    expect(hinweise()).toContain(INFRAGO_L_BUEP);
+  });
+  it("PDF sur le formulaire original : la légende (ancienne comme corrigée) n'est pas recopiée en annexe — le formulaire l'imprime", () => {
+    const src = readFileSync(new URL("../../../lib/dokument/original/lnw.js", import.meta.url), "utf8");
+    expect(src).toMatch(/INFRAGO_LEGENDE_KORREKTUR\[x\] \|\| x/);
   });
 });

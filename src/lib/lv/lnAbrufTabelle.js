@@ -16,7 +16,8 @@
 //  (colonnes InfraGO `taetigkeit`, `tag`, `von`, `bis`, `svs`, `nz`, `fz` remplies par la Vorbereitung, lnw.js#lnwStunden) et n'en
 //  recalcule aucune. Règle de la maison : quand une donnée manque, la ligne reste « zuzuordnen » (à affecter), JAMAIS devinée :
 //    · nuit (0030) et jour férié (0050) : la fenêtre « Nachtarbeit » et le calendrier du contrat manquent (pt 102 a) ;
-//    · lettre K (BüP = Bauüberwacher, signataire côté DB : à vérifier sur le papier, pt 102 b) ;
+//    · lettre K (pt 102 b) — 12.12.2026, réponse de la propriétaire : K = « BüP (Bahnübergangsposten) », un Sicherungs-/Absperrposten ;
+//      sous la clé projekte:ln_stand_massgeblich_1211 K → groupe 01.02 (K_BUEP_GRUPPE) et n'est plus « à clarifier » ; AUS : hier ;
 //    · lettres D, H, P, Q, U, V, W : aucune position dans ce LV (Nachtrag possible) ;
 //    · lettre absente ou inconnue, jour de semaine absent, heures absentes, nom absent (ZSS), position absente du LV du Los ;
 //    · dimanche d'une Schicht qui passe minuit (la part du dimanche n'est pas écrite sur le LN).
@@ -46,11 +47,15 @@ export const ABRUF_TABELLE = Object.freeze({
   O: gruppe("01.01"),   // SAS (Sicherungs- und Aufsichtskraft)
   A: gruppe("01.02"),   // Sipo (Sicherungsposten)
   F: gruppe("01.02"),   // HIB
-  L: gruppe("01.02"),   // HIBüP
+  L: gruppe("01.02"),   // HIBüP (12.12 : Bahnübergangshilfsposten, libellé corrigé sous ln_stand_massgeblich_1211 ; table inchangée)
   M: Object.freeze({ stunden: null, zss: "03.02.0010", nacht: null, sonntag: null, feiertag: null }),   // Bahnerder : la Zulage seule
 });
 /** pt 102 b : à vérifier sur le formulaire papier — tant que ce n'est pas fait, « zuzuordnen ». */
 export const BUCHSTABE_ZU_KLAEREN = Object.freeze(["K"]);
+/** 12.12 · K = BüP (Bahnübergangsposten) → Sicherungspersonal 01.02, sous la clé projekte:ln_stand_massgeblich_1211 seulement. */
+export const K_BUEP_GRUPPE = gruppe("01.02");
+export const K_BUEP_SCHALTER = "projekte:ln_stand_massgeblich_1211";
+export const kBuepAn = () => { try { return schalterAn(K_BUEP_SCHALTER) === true; } catch { return false; } };
 /** pt 102 : aucune position dans ce LV. */
 export const BUCHSTABE_OHNE_POSITION = Object.freeze(["D", "H", "P", "Q", "U", "V", "W"]);
 /** pt 102 a : sans la fenêtre « Nachtarbeit » ni le calendrier du contrat, 0030 et 0050 ne se proposent pas. */
@@ -69,8 +74,21 @@ export const GRUND_TEXT = Object.freeze({
   sonntag_mitternacht: "Sonntag in einer Schicht über Mitternacht: Anteil nicht auf dem LN",
   nicht_im_lv: "Position fehlt im LV des Loses",
   bahnerder_stunden: "Bahnerder: Stunden ohne Position in der Tabelle (zur Information; Zulage 03.02.0010 je Person und Tag)",
+  material_aufstellen: "Sh2 aufstellen / umsetzen / außer Betrieb: Vorgang nicht auf dem LN (nur Stück je Tag)",   // 11.12 · ln_stand_massgeblich_1211
 });
-export const QUELLE_TEXT = Object.freeze({ stunden: "Einsatzstunden", zss: "Zulage je Person und Einsatztag", nacht: "Nachtarbeit", sonntag: "Sonntag", feiertag: "Feiertag" });
+export const QUELLE_TEXT = Object.freeze({ stunden: "Einsatzstunden", zss: "Zulage je Person und Einsatztag", nacht: "Nachtarbeit", sonntag: "Sonntag", feiertag: "Feiertag", material: "Material je Tag" });
+
+// ---- 11.12/12.12.2026 · projekte:ln_stand_massgeblich_1211 — compléments de la MÊME table (aucune seconde table) ----------
+//  Clé AUS : la proposition D1 et ses bancs, à l'octet.
+//  ① Clé AN (propriétaire 12.12) : la fenêtre Nachtarbeit = celle de l'app, le calendrier = les jours fériés posés dans l'app ; le LN
+//    InfraGO porte déjà ces heures (colonnes NZ / FZ, lnw.js#lnwStunden) et il FAIT FOI : NZ → <groupe>.0030, FZ → <groupe>.0050
+//    du groupe de la lettre (M garde sa règle : heures « bahnerder_stunden », pour information). Dimanche : toujours le jour (0040).
+//  ② Clé AN : K = « BüP (Bahnübergangsposten) » → groupe 01.02 (voir K_BUEP_GRUPPE).
+//  ③ OPT-IN (`optionen.material`, la consommation des LN envoyés seulement) — les colonnes matériel InfraGO que le LN porte (ligne
+//    de la Sakra, une valeur par jour, lnwMaterial.js) : EG (Erdungsgarnitur, Stück am Tag) → 03.02.0020 (Erdungsvorrichtung, d) ;
+//    Sh2 (Stück am Tag) → 03.01.0020 (Sh2 vorhalten, d : Stück × Tag) ; 03.01.0010 (aufstellen, St), 03.01.0030 (umsetzen),
+//    03.01.0040 (außer Betrieb) et 03.02.0030 (Erdungsseil) ne sont PAS sur le LN : jamais devinés. GSM-R : aucune position.
+export const MATERIAL_TABELLE = Object.freeze({ eg: "03.02.0020", sh2: "03.01.0020" });
 
 const uhr = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
 /** Une Schicht passe-t-elle minuit ? null = on ne sait pas (heure absente ou illisible). */
@@ -83,14 +101,14 @@ const stundenVon = (v) => { const n = zahlVon(v); return n == null ? null : n; }
  *  qui suit chaque jour. Lit les cellules telles quelles (corrections comprises : elles sont écrites dans la cellule).
  *  → [{ name, tag, datum, von, bis, taetigkeit, svs, nz, fz }]
  */
-export function lnZeilenAusDokument(dok) {
+export function lnZeilenAusDokument(dok, { material = false } = {}) {   // material : 11.12 · ln_stand_massgeblich_1211 (colonnes EG / Sh2 / GSM-R) ; sans : hier
   const T = dok && typeof dok === "object" && dok.tabellen && typeof dok.tabellen === "object" ? dok.tabellen : {};
   const namen = Object.keys(T).filter((k) => /^blatt\d+$/.test(k)).sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
   const aus = [];
   for (const k of namen) for (const r of Array.isArray(T[k]) ? T[k] : []) {
     if (!r || typeof r !== "object" || r.leer === true) continue;
     aus.push({ name: txt(r.name), tag: txt(r.tag), datum: txt(r.datumLang || r.datum), von: txt(r.von), bis: txt(r.bis),
-      taetigkeit: txt(r.taetigkeit), svs: r.svs ?? null, nz: r.nz ?? null, fz: r.fz ?? null });
+      taetigkeit: txt(r.taetigkeit), svs: r.svs ?? null, nz: r.nz ?? null, fz: r.fz ?? null, ...(material ? { eg: r.eg ?? null, sh2: r.sh2 ?? null, gsmr: r.gsmr ?? null } : {}) });
   }
   return aus;
 }
@@ -108,8 +126,11 @@ function lvSet(lv) {
  *  la table la connaît, la position `kandidat`. Quantités ≥ 0, arrondies au centième ; une ligne à 0 n'est pas rendue.
  *  Ordre : les positions (ordre du LV), puis les « zuzuordnen » (ordre des motifs).
  */
-export function abrufVorschlag(lnZeilen, lv = null) {
+export function abrufVorschlag(lnZeilen, lv = null, optionen = null) {   // optionen : { material } — 11.12 · ln_stand_massgeblich_1211 ; absent = hier
   const imLv = lvSet(lv);
+  const opt = optionen && typeof optionen === "object" ? optionen : null;
+  const kBuep = kBuepAn();   // 12.12 · clé ln_stand_massgeblich_1211 : K = BüP → 01.02, NZ → 0030, FZ → 0050 ; AUS : « zuzuordnen » comme hier
+  const tabelle = (b) => ABRUF_TABELLE[b] || (kBuep && b === "K" ? K_BUEP_GRUPPE : undefined);
   const sicher = new Map();      // position → { menge, quelle, buchstaben:Set }
   const offen = new Map();       // grund|quelle|kandidat|buchstabe → { … }
   const zssTage = new Map();     // position → Set("name|datum") — M (03.02.0010) seulement, comme hier
@@ -129,6 +150,8 @@ export function abrufVorschlag(lnZeilen, lv = null) {
   for (const z of Array.isArray(lnZeilen) ? lnZeilen : []) {
     if (!z || typeof z !== "object" || z.leer === true) continue;
     const b = txt(z.taetigkeit).toUpperCase();
+    if (opt && opt.material) for (const [spalte, pos] of Object.entries(MATERIAL_TABELLE)) { const m = stundenVon(z[spalte]); if (m > 0) plus(pos, "material", m, b || "Material"); }
+    if (opt && opt.material && stundenVon(z.sh2) > 0) zu("material_aufstellen", "material", 0, null, "03.01.0010");
     const h = stundenVon(z.svs);
     const hatZeiten = !!(txt(z.von) || txt(z.bis));
     if (h == null || !(h > 0)) {                       // pas d'heures : une Ausfall (rien), ou des heures qui manquent
@@ -136,7 +159,7 @@ export function abrufVorschlag(lnZeilen, lv = null) {
       continue;
     }
     const nz = stundenVon(z.nz) || 0, fz = stundenVon(z.fz) || 0;
-    const t = ABRUF_TABELLE[b];
+    const t = tabelle(b);
     if (!t) {                                          // pas de position pour cette lettre : toute la ligne reste à affecter
       const grund = BUCHSTABE_ZU_KLAEREN.includes(b) ? "buchstabe_k" : BUCHSTABE_OHNE_POSITION.includes(b) ? "ohne_position" : "buchstabe_fehlt";
       zu(grund, "stunden", h, b || null);   // la ligne entière : la Zulage suivra la position que la Leitung donnera
@@ -169,8 +192,9 @@ export function abrufVorschlag(lnZeilen, lv = null) {
     else if (mitternacht === true && (wt === "SO" || wt === "SA")) zu("sonntag_mitternacht", "sonntag", h, b, t.sonntag);
     else if (wt === "SO") plus(t.sonntag, "sonntag", h, b);
     // ④ nuit (0030) et jour férié (0050) : les heures que le LN porte, à affecter faute de la source du contrat (pt 102 a)
-    if (nz > 0) zu("nacht", "nacht", nz, b, t.nacht);
-    if (fz > 0) zu("feiertag", "feiertag", fz, b, t.feiertag);
+    //    12.12 · clé ln_stand_massgeblich_1211 AN : le LN fait foi — NZ et FZ (fenêtre et fériés de l'app) vont à 0030 / 0050
+    if (nz > 0) { if (kBuep) plus(t.nacht, "nacht", nz, b); else zu("nacht", "nacht", nz, b, t.nacht); }
+    if (fz > 0) { if (kBuep) plus(t.feiertag, "feiertag", fz, b); else zu("feiertag", "feiertag", fz, b, t.feiertag); }
   }
   // ② bis (décision 113 a) : la ZSS du jour va au groupe qui a le plus d'heures ; égalité → 01.01 (Sicherungsaufsicht)
   const VORRANG = ABRUF_TABELLE.C.zss;

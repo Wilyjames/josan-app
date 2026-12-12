@@ -76,6 +76,7 @@
 // ============================================================
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon, refusKunde } from "./kunden.js";
 import { AUFTRAGNEHMER, ZEILEN_PRO_BLATT } from "./lnwMaterial.js";
+import { schalterAn as schalterKarteAn } from "./schalterKarte.js";   // 12.12 · projekte:ln_stand_massgeblich_1211 (lettre K, légende)
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -373,6 +374,22 @@ export const LNW_ZEILEN_PRO_BLATT = {
 export const LNW_LEGENDE = {
   [LNW_FWD]: FWD_LEGENDE, [LNW_FSG]: FWD_LEGENDE, [LNW_INFRAGO]: INFRAGO_LEGENDE,
 };
+/** 12.12.2026 · réponse de la propriétaire : sur le LN InfraGO, K = « BüP (Bahnübergangsposten) », pas Bauüberwacher. Sous la clé
+ *  `projekte:ln_stand_massgeblich_1211` seulement ; AUS : la légende d'hier, à l'octet. L suit (« HIBüP (Bahnübergangshilfsposten) »). */
+export const INFRAGO_K_ALT = "K : BüP (Bauüberwacher)";
+export const INFRAGO_K_BUEP = "K : BüP (Bahnübergangsposten)";
+/** 12.12 (même clé) : L = « HIBüP (Bahnübergangshilfsposten) », terme DB ; la table reste 01.02. */
+export const INFRAGO_L_ALT = "L : HIBüP (Hilfsbauüberwacher)";
+export const INFRAGO_L_BUEP = "L : HIBüP (Bahnübergangshilfsposten)";
+/** Les libellés corrigés sous la clé : ancien → nouveau. */
+export const INFRAGO_LEGENDE_KORREKTUR = Object.freeze({ [INFRAGO_K_ALT]: INFRAGO_K_BUEP, [INFRAGO_L_ALT]: INFRAGO_L_BUEP });
+export const K_BUEP_SCHALTER = "projekte:ln_stand_massgeblich_1211";
+export const kBuepAn = () => { try { return schalterKarteAn(K_BUEP_SCHALTER) === true; } catch { return false; } };
+/** La légende d'un modèle telle qu'elle s'imprime (gabarit de la maison). */
+export function lnwLegende(t) {
+  const l = LNW_LEGENDE[t] || [];
+  return t === LNW_INFRAGO && kBuepAn() ? l.map((x) => INFRAGO_LEGENDE_KORREKTUR[x] || x) : l;
+}
 /** 30.09.2026 · L3 (Wortlaut 266, §4) — LES ZONES DE SIGNATURE PAR MODÈLE, au
  *  même rang que les colonnes, les champs de tête et la légende. Le
  *  Leistungsnachweis-Postfach juge la complétude « selon le contrat InfraGO /
@@ -516,7 +533,7 @@ export function lnwGabarit(typ, { blaetter = [], vorlageVersion = null, material
   if (!istFwd) abschnitte.push({ art: "hinweis", text: INFRAGO_BUERO_HINWEIS });
   abschnitte.push({ art: "hinweis", text: MATERIAL_HINWEIS });
   abschnitte.push({ art: "hinweis", text: TAGE_HINWEIS });
-  abschnitte.push({ art: "hinweis", text: (LNW_LEGENDE[t] || []).join(" · ") });
+  abschnitte.push({ art: "hinweis", text: lnwLegende(t).join(" · ") });   // 12.12 : K sous ln_stand_massgeblich_1211 (AUS : LNW_LEGENDE[t], hier)
   if (ueberlauf.length) abschnitte.push({ art: "hinweis", text: UEBERLAUF_HINWEIS(ueberlauf.map(datum)) });
   if (material != null) {
     abschnitte.push({

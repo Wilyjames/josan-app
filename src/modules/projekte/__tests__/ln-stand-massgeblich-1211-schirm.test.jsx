@@ -62,11 +62,12 @@ describe("AN : les LN envoyés font foi à l'écran", () => {
   it("Nachtrag-Modell : trace au Cockpit et au Los, Entwürfe calculés au registre (Mehrmenge chiffrée + ohne Position)", () => {
     _readFromFuerBank({ [LN_STAND_MASSGEBLICH_SCHALTER]: "an", [NACHTRAG_MODELL_SCHALTER]: "an" });
     const c = rendern(projekt());
-    expect(c).toContain("Stand laut gesendeten LN (maßgeblich)");
-    expect(c).toContain("F-2026-0007 · v1 · als versendet markiert 10.11.2026");
+    expect(c).toContain("Stand laut gesendeten LN");
+    expect(c).toMatch(/F-2026-0007<\/span><span class="lnst-ver"[^>]*>v1<\/span><span class="lnst-wie">als versendet markiert · 10\.11\.2026/);
     const l = rendern(projekt(), { ansichtStart: "los:los-of" });
     expect(l).toContain('data-testid="ln-stand-los-los-of"');
     expect(l).toContain("verbraucht laut LN");
+    expect(l).toMatch(/01\.02\.0010<\/span>.*?<b>12<\/b><span> \/ 10 h<\/span><span class="lnst-mehr">\+2 über Soll/);   // 12 h HIB pour un Soll de 10
     expect(l).toContain("Abruf weicht vom gesendeten LN ab");   // l'Abruf saisi (8) rapproche : le LN (12) compte
     const n = rendern(projekt(), { ansichtStart: "nachtraege" });
     expect((n.match(/data-testid="nm-auto"/g) || []).length).toBe(2);
@@ -78,7 +79,7 @@ describe("AN : les LN envoyés font foi à l'écran", () => {
   it("écran d'hier (modèle AUS) : la trace et la consommation par le LN", () => {
     _readFromFuerBank({ [LN_STAND_MASSGEBLICH_SCHALTER]: "an" });
     const h = rendern(projekt(), { reiterStart: "lose" });
-    expect(h).toContain("Stand laut gesendeten LN (maßgeblich)");
+    expect(h).toContain("Stand laut gesendeten LN");
     expect(h).toContain('data-testid="ln-stand-los-los-of"');
   });
   it("projet non Büro : l'écran d'hier", () => {
