@@ -39,9 +39,11 @@ import {
   eingangSuchHeu, eingangsZustand, zustandMetaVon, baustelleIdent,
   quelleVonDossier, quelleGeerbt, quelleMetaVon,
   kwVonDossier, kwsVonDossier, gruppenNachBaustelleUndZeitraum, gruppenNachZeitraum,
-  LN_EINGANG_QUELLE, LN_EINGANG_ZUSTAND, QUELLE_UNBEKANNT,
+  LN_EINGANG_QUELLE, QUELLE_UNBEKANNT,
 } from "../eingangNavigation.js";
 import { lnDesign1211An, optionenBuendeln, gebuendeltPasst } from "../lnDesign1211.js"; import "../lnDesign1211.css";   // M3 HOTFIX 11.12 (clé ln:design_1211, AUS : rien ne change)
+import { lnPostfachDesign1212An, lnNummerVon } from "../lnPostfachDesign1212.js"; import { eingangZustaende } from "../eingangNavigation.js"; import LnIkon from "./LnIkon.jsx"; import "../lnPostfachDesign1212.css";   // M3 12.12 (clé ln:postfach_design_1212, AUS : rien ne change)
+const d1211An = () => lnDesign1211An() || lnPostfachDesign1212An();   // M3 12.12 : la clé 1212 reprend la langue de 1211
 
 // Die Einordnung einer EINZELNEN Zustandsliste : dieselbe reine Funktion wie
 // die der ganzen Tafel — importiert, nicht nachgebaut.
@@ -69,6 +71,7 @@ function QuelleMarke({ dossier }) {
 /** Eine Zeile der Eingangstafel : was es ist, woher es kommt, für wen und
  *  für wann. Die Entscheidungen bleiben im Postfach — diese Tafel ordnet ein. */
 function Zeile({ dossier: d, mitZustand = false }) {
+  if (lnPostfachDesign1212An()) return <Zeile1212 dossier={d} mitZustand={mitZustand} />;   // M3 12.12
   const oeffnen = useContext(OeffnenKtx);   // LN-ORDRE W3 : sous AN, le Postfach passe `onOeffnen` — la ligne mène au dossier, la décision reste au Postfach
   const kw = kwVonDossier(d);
   const zm = mitZustand ? zustandMetaVon(eingangsZustand(d)) : null;
@@ -94,14 +97,59 @@ function Zeile({ dossier: d, mitZustand = false }) {
     </li>);
 }
 
+// ------------------------------------------------------------
+//  M3 12.12 (clé ln:postfach_design_1212) — LA LIGNE, EN COLONNES : numéro de LN, période, KW, zustand en
+//  tête ; source, personne, A-Nr / Projekt-Nr, client en second ; le fichier en troisième, discret ; l'action
+//  alignée à droite. Mêmes données que la ligne d'hier, rien n'est calculé ici.
+// ------------------------------------------------------------
+const QUELLE_IKON_1212 = { sakra: "person", mitarbeiter: "team", buero: "archiv", digital: "stift", unbekannt: "frage" };
+const kurzDatum = (iso) => { const d = revDate(iso); return d ? dateLabel(d) : String(iso || ""); };
+function Zeile1212({ dossier: d, mitZustand = false }) {
+  const oeffnen = useContext(OeffnenKtx);
+  const kw = kwVonDossier(d);
+  const zst = eingangsZustand(d);
+  const zm = zustandMetaVon(zst);
+  const q = quelleVonDossier(d);
+  const qm = quelleMetaVon(q);
+  const datei = (Array.isArray(d.dateien) ? d.dateien : []).map((x) => x && x.fname).filter(Boolean)[0] || null;
+  const person = (d.eingang && d.eingang.von) || null;
+  const nr = lnNummerVon(d);
+  const zeit = d.zeitraumBestaetigt && d.zeitraum
+    ? (d.zeitraum.von === d.zeitraum.bis ? kurzDatum(d.zeitraum.von) : `${kurzDatum(d.zeitraum.von)} – ${kurzDatum(d.zeitraum.bis)}`)
+    : null;
+  const ort = d.anr || (d.pnr ? `${tt("Projekt")} ${d.pnr}` : null);
+  return (
+    <li className="lnp-zeile p12-zeile" data-testid="ln-eingang-zeile" data-dossier={d.id} data-zustand={zst}>
+      <span className="lnp-titel p12-titel">{d.baustelle || tt("Ohne Baustelle")}</span>
+      <div className="p12-z1">
+        {nr ? <span className="p12-lnnr" data-testid="ln-eingang-lnnummer">{nr}</span> : null}
+        <span className={"p12-zeit" + (zeit ? "" : " p12-offen")}><LnIkon name="kalender" />{zeit || tt("Leistungszeitraum ungeklärt")}</span>
+        {kw ? <span className="p12-kw" title={kw.nachEmpfang ? tt("nach Empfangsdatum") : undefined}>{kwText(kw.schluessel)}{kw.nachEmpfang ? " *" : ""}</span> : null}
+        {mitZustand ? <span className="p12-zustand" data-testid="ln-eingang-zeile-zustand" data-zustand={zst}>{tt(zm.label)}</span> : null}
+      </div>
+      <div className="p12-z2" data-testid="ln-eingang-zeile-meta">
+        <span className="p12-quelle" data-testid="ln-eingang-quelle" data-quelle={q}><LnIkon name={QUELLE_IKON_1212[q] || "frage"} />{tt(qm.label)}{quelleGeerbt(d) ? ` (${tt("aus der Altlesung")})` : ""}</span>
+        {person ? <span className="p12-person">{person}</span> : null}
+        {ort ? <span className="p12-ort">{ort}</span> : null}
+        {d.kunde ? <span className="p12-kunde">{d.kunde}</span> : null}
+        {!nr && d.nummer ? <span className="p12-ort">{tt("Nr.")} {d.nummer}</span> : null}
+      </div>
+      {datei ? <div className="p12-datei" title={datei}><LnIkon name="anhang" /><span>{datei}</span></div> : null}
+      {typeof oeffnen === "function"
+        ? <button type="button" className="btn-mini p12-akt" data-testid="ln-eingang-pruefen" onClick={() => oeffnen(d.id)}>{tt(zst === "vorbereitet" ? "Öffnen" : "Prüfen")}</button>
+        : null}
+    </li>);
+}
+
 /** Eine Baustelle, darin ihre Perioden. Die Perioden kommen von
  *  `nachZeitraum` des Postfachs : dieselbe Einordnung wie überall. */
 function BaustellenGruppe({ gruppe, mitZustand = false }) {
   return (
     <div className="lnp-gruppe" data-testid="ln-eingang-baustelle" data-ident={gruppe.ident}>
       <div className="lnp-g-kopf" data-testid="ln-eingang-baustelle-kopf">
-        <b>{gruppe.baustelle}</b>
+        {lnPostfachDesign1212An() ? <span className="p12-bs-ic"><LnIkon name="baustelle" /></span> : null}<b>{gruppe.baustelle}</b>
         {gruppe.anr ? <span className="lnp-nr">{gruppe.anr}</span> : null}
+        {lnPostfachDesign1212An() && !gruppe.anr && gruppe.dossiers && gruppe.dossiers[0] && gruppe.dossiers[0].pnr ? <span className="lnp-nr p12-pnr">{tt("Projekt")} {gruppe.dossiers[0].pnr}</span> : null}
         <span className="lnp-zahl"><b>{gruppe.anzahl}</b>{tt("Nachweise")}</span>
         {gruppe.identSatz ? <span className="lnp-hinweis">{tt(gruppe.identSatz)}</span> : null}
       </div>
@@ -137,9 +185,9 @@ function ZustandsListe({ liste, achse }) {
     () => (liste.anzahl ? gruppierenFuerListe(liste.dossiers, achse) : null),
     [liste.dossiers, liste.anzahl, achse]);
   return (
-    <section className={"lnp-gruppe" + (!liste.anzahl && lnDesign1211An() ? " lnd-leer" : "")} data-testid="ln-eingang-zustand" data-zustand={liste.zustand}>
+    <section className={"lnp-gruppe" + (!liste.anzahl && d1211An() ? " lnd-leer" : "")} data-testid="ln-eingang-zustand" data-zustand={liste.zustand}>
       <div className="lnp-g-kopf" data-testid="ln-eingang-zustand-kopf">
-        <b>{liste.ic} {tt(liste.label)}</b>
+        {lnPostfachDesign1212An() ? <b><span className="p12-dot" aria-hidden="true" />{tt(liste.label)}</b> : <b>{liste.ic} {tt(liste.label)}</b>}
         <span className="lnp-zahl"><b>{liste.anzahl}</b>{tt("Nachweise")}</span>
         {/* DER SATZ STEHT SICHTBAR DA, nicht in einem `title` : genau dieser
             Fehlschluss („verschickt“ als „akzeptiert“ gelesen) ist der Grund
@@ -375,17 +423,17 @@ export default function LnEingangTafel({
 
   const filter = [
     { id: "zustand", label: tt("Zustand"), mehrfach: true,
-      optionen: LN_EINGANG_ZUSTAND.map((z) => ({ wert: z, label: tt(zustandMetaVon(z).label), anzahl: listen.zaehler[z] })) },
+      optionen: eingangZustaende().map((z) => ({ wert: z, label: tt(zustandMetaVon(z).label), anzahl: listen.zaehler[z] })) },
     { id: "quelle", label: tt("Quelle"), mehrfach: true,
       optionen: [...LN_EINGANG_QUELLE, QUELLE_UNBEKANNT]
         .map((q) => ({ wert: q, label: tt(quelleMetaVon(q).label), anzahl: quellen[q] })) },
   ];
   if (!(vorFilter && vorFilter.baustelleKey)) {
-    filter.push({ id: "baustelle", label: tt("Baustelle"), mehrfach: true, optionen: lnDesign1211An() ? optionenBuendeln(baustellenOptionen(basis)) : baustellenOptionen(basis) });
+    filter.push({ id: "baustelle", label: tt("Baustelle"), mehrfach: true, optionen: d1211An() ? optionenBuendeln(baustellenOptionen(basis)) : baustellenOptionen(basis) });
   }
 
   return (<OeffnenKtx.Provider value={onOeffnen}>
-    <div className={"lnp-liste" + (lnDesign1211An() ? " ln-d1211" : "")} data-testid="ln-eingang">
+    <div className={"lnp-liste" + (lnPostfachDesign1212An() ? " ln-d1211 ln-p1212" : lnDesign1211An() ? " ln-d1211" : "")} data-testid="ln-eingang">
 
       <ModulNavigation nav={n}
         suche={tt("Baustelle, Person, Kunde, Nummer, Datei oder KW suchen")}

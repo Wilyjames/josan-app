@@ -51,7 +51,7 @@ import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.j
 import { INFRAGO_BUERO_UNTERSCHRIFTEN, LNW_VARIANTE_INFRAGO_BUERO } from "../../lib/lnwInfragoBuero.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
 import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js"; import { klassischPlanWoche, ohneZuordnungGemessen } from "./kompassWoche.js"; import { lnPostfachTafelAn, lnPapierPruefenAn } from "../../lib/dokument/lnL2Schalter.js"; // P3 P77, P76 (T41)
-import { ausKlassisch, klassischLesung, TAFEL_AKZEPTIERT } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
+import { ausKlassisch, klassischLesung, TAFEL_AKZEPTIERT } from "./postfachAdapter.js"; import { dossiersAnreichern } from "./lnPostfachDesign1212.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -797,6 +797,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
     d.aktion = naechsteAktion(d);
     d.verantwortlich = d.aktion.besitzer;
   }
+  dossiersAnreichern(dossiers, { weeks, dokumente });   // M3 12.12 (clé ln:postfach_design_1212) : AUS, rien n'est touché
 
   dossiers.sort((a, b) => String(a.zeitraum ? a.zeitraum.von : (a.empfangAm || ""))
     .localeCompare(String(b.zeitraum ? b.zeitraum.von : (b.empfangAm || "")))
