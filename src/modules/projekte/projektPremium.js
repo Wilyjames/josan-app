@@ -22,6 +22,7 @@ import { budgetStand, NACHTRAG_KEY } from "./logic.js";
 import { projektLvStand } from "./lvLose.js";
 import { sGet } from "../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../ln/rechnungRepository.js";
+import { sollGesamtLv } from "./sollLvGruppen1212.js";   // 12.12 · projekte:soll_lv_gruppen_1212
 
 export const PREMIUM_SCHALTER = "projekte:premium_1208";
 export const premiumAn = () => { try { return schalterAn(PREMIUM_SCHALTER) === true; } catch { return false; } };
@@ -118,6 +119,7 @@ export function nachtragSummen(nachtraege, projektId) {
 
 /** Le Soll en heures d'un projet : la somme des heures par fonction, null quand rien n'est saisi. */
 export function sollStundenVon(projekt) {
+  const lvSoll = sollGesamtLv(projekt); if (lvSoll !== undefined) return lvSoll;   // 12.12 · projekte:soll_lv_gruppen_1212 (AUS / projet non visé : undefined, hier)
   const v = Object.values((projekt && projekt.sollStunden) || {}).filter((x) => x != null && x !== "");
   return v.length ? v.reduce((s, x) => s + num(x), 0) : null;
 }

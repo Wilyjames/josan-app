@@ -25,7 +25,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
-import { nachtragErloesCt } from "./nachtrag.js";
+import { nachtragErloesCt } from "./nachtrag.js"; import { sollLvGruppenAn, sollLvGruppen, sollKandidatenLv } from "./sollLvGruppen1212.js";   // 12.12 · projekte:soll_lv_gruppen_1212
 
 export const PROJEKTE_KEY = "state:projekte";
 export const NACHTRAG_KEY = "state:nachtraege";
@@ -432,7 +432,9 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   };
 
   // 1 · Heures au-delà du Soll, code par code — et fonctions HORS devis.
-  const soll = (projekt.sollStunden || {});
+  const sollLv = sollLvGruppenAn() ? sollLvGruppen(projekt) : null;   // projekte:soll_lv_gruppen_1212 (AUS / projet non visé : null, la boucle d'hier)
+  if (sollLv) for (const k of sollKandidatenLv(sollLv, ist, { preisVon: (c) => preisVon(projekt, katalogKunde, c), zahlDe })) mach(...k);
+  const soll = sollLv ? {} : (projekt.sollStunden || {});
   const sollDa = Object.values(soll).some((v) => v !== "" && v != null);
   for (const [code, h] of Object.entries(ist.stunden || {})) {
     const s = soll[code];
