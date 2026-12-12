@@ -14,7 +14,8 @@ import { dokumentAblage } from "../../../lib/dokument/ablage.js";
 import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste native   // règles pures (src/ n'atteint rien hors de src/)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { versandStandAn, versandStand, versandStandDokumente } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
-import { einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
+import LnVersandVorschauVoll from "./LnVersandVorschauVoll.jsx";   // M3 (12.12) : la Vorschau = l'e-mail entier, pièces jointes comprises (clé ln:versand_vorschau_voll_1212, AUS = hier)
+import { vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -133,7 +134,7 @@ export default function LnVersandSchirm({ projekte = [], drole = "", akteur = ""
       {!d && !fehler && <p className="pa2-hinweis">{tt("Wird geladen …")}</p>}
       {d && reiter === "absender" && <Absender d={d} scope={scope} aktuell={aktuell} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} laden={laden} />}
       {d && reiter === "empfaenger" && <Empfaenger key={scope} scope={scope} aktuell={aktuell} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
-      {d && reiter === "nachricht" && <Nachricht key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
+      {d && reiter === "nachricht" && <Nachricht key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} toast={toast} />}
       {d && reiter === "zeitplan" && <Zeitplan key={scope} scope={scope} aktuell={aktuell} global={einst.global} darf={darfSchreiben} laeuft={laeuft} schreiben={schreiben} />}
       {d && reiter === "verlauf" && <Verlauf d={d} buero={buero} scope={scope} darfSenden={darfSenden} akteur={akteur} laden={laden} sag={sag} />}
       </div>
@@ -218,7 +219,7 @@ function Empfaenger({ scope, aktuell, darf, laeuft, schreiben }) {
   );
 }
 
-function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
+function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben, toast }) {
   const [betreff, setBetreff] = useState(aktuell.betreff || "");
   const [text, setText] = useState(aktuell.text || "");
   const [feld, setFeld] = useState("text");
@@ -244,12 +245,14 @@ function Nachricht({ scope, aktuell, global, darf, laeuft, schreiben }) {
       {darf && <div className="lnv-vars" aria-label={tt("Variablen einfügen")}>{K.VARIABLEN.map((v) => <button key={v} className="btn-ghost sm" onClick={() => einfuegen(v)}>{`{${v}}`}</button>)}</div>}
       <p className="pa2-hinweis">{tt("Variablen werden beim Versand gefüllt. Keine Personennamen. Der Betreff erhält immer die LN-Nummern, z. B. [LN F-2026-0001]. Leer = Standard.")}</p>
       {/* Revue M10-C2 (V-C2-1) : UN seul aperçu — celui du LN réel remplace l'aperçu d'exemple tant que le texte ne change pas */}
+      {vorschau && vorschauVollAn() ? <><span className="lnv-abschnitt">{tt("Vorschau mit echtem LN")}</span><LnVersandVorschauVoll vorschau={vorschau} toast={toast} /></> : <>
       <span className="lnv-abschnitt">{echt ? tt("Vorschau mit echtem LN") : tt("Vorschau")}</span>
       {echt
         ? <div className="lnv-vorschau" data-anker="ln-versand.vorschau" data-echt="ja"><strong>{echt.betreff}</strong>{"\n\n"}{echt.text}{Array.isArray(vorschau.abgewiesen) && vorschau.abgewiesen.length ? `\n\n${tt("Nicht versendet (A-Nummer mehrdeutig oder andere Variante):")} ${vorschau.abgewiesen.map((x) => x.nummer || x.id).join(", ")}` : ""}</div>
         : <div className="lnv-vorschau" data-anker="ln-versand.vorschau"><strong>{lokal.betreff}</strong>{"\n\n"}{lokal.text}</div>}
       {vorschau && vorschau.laedt && <p className="pa2-hinweis">{tt("Wird geladen …")}</p>}
       {vorschau && !vorschau.laedt && !vorschau.vorschau && <p className="pa2-hinweis">{vorschau.meldung || tt("Keine Vorschau möglich.")}</p>}
+      </>}
       <div className="lnv-fuss">
         {darf && <button className="btn-prim" disabled={laeuft} onClick={() => schreiben(() => einstellungenSpeichern(scope, { betreff: betreff.trim() || null, text: text.trim() || null }), "Standardnachricht gespeichert.")}>{tt("Speichern")}</button>}
         {scope !== "*" && <button className="btn-ghost sm" onClick={echteVorschau}>{tt("Vorschau mit echtem LN")}</button>}

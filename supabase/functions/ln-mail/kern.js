@@ -29,6 +29,9 @@ export { FUNKTION_VERSION, SCHALTER, ZEITZONE, TEIL_MAX_B64, ANHANG_MAX_BYTES, T
 // M10-C5 (04.12) : réponses de la propriétaire D-C3-5/6/10, chacune sous sa clé AUS (règles pures, src/…/lnMailRegeln1204.js)
 import { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnMailRegeln1204.js";
 export { regeln1204, lnsOhneNummer, lnsOhneSignatur, baustelleAusLns, variablenFuellenOhneLuecke, NUMMER_PFLICHT_SCHALTER, BAUSTELLE_SCHALTER, VERLAUF_SCHALTER, SIGNATUR_PFLICHT_SCHALTER, REGELN_SCHALTER };
+// M3 (12.12) : les pièces jointes d'un envoi, une seule fonction pour l'envoi et la Vorschau (clé ln:versand_vorschau_voll_1212 côté réponse)
+import { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER } from "../../../src/modules/projekte/lnVersand/lnVersandAnhaenge.js";
+export { anhangName, anhangListe, vorschauAufteilen, versandReihenfolge, NICHT_GRUENDE, VORSCHAU_VOLL_SCHALTER };
 const txt = (v) => (v == null ? "" : String(v).trim());
 
 // ---------------------------------------------------------------- règle d'or + idempotence
@@ -158,12 +161,8 @@ export function pdfAusDatei(o) {
   const bytes = Math.floor(b64.length * 3 / 4) - (b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0);
   return { base64: b64, bytes };
 }
-/** Nom de pièce : « F-2026-0001.pdf » (numéro) sinon « LN-<id court>.pdf » ; jamais un nom de personne. */
-export function anhangName(ln) {
-  const n = txt(ln && ln.nummer);
-  if (/^[A-Z]-\d{4}-\d{4,}$/.test(n)) return `${n}.pdf`;
-  return `LN-${txt(ln && ln.id).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) || "x"}.pdf`;
-}
+/** Nom de pièce, liste des pièces d'un envoi, Vorschau complète : src/…/lnVersandAnhaenge.js (M3 12.12, clé
+ *  ln:versand_vorschau_voll_1212) — UNE fonction pour l'envoi (index.ts versenden) et pour la Vorschau. */
 
 // ---------------------------------------------------------------- retours (Mail.Read)
 /** Les numéros « [LN F-2026-0001] » d'un objet (parse injecté = lnNummerParse de M9). */
@@ -308,7 +307,7 @@ export function versandVorbereiten({ projekt, global, absender, lns, periode, ic
     Zeitraum: periode.zeitraum, KW: periode.kw, Firma: firma };
   const vorlage = { betreff: txt(einst.betreff) || txt(global && global.betreff) || STANDARD_BETREFF,
     text: txt(einst.text) || txt(global && global.text) || STANDARD_TEXT };
-  const sortiert = [...senden].sort((a, b) => txt(a.nummer || a.id).localeCompare(txt(b.nummer || b.id)));
+  const sortiert = versandReihenfolge(senden);   // M3 12.12 : l'ordre partagé avec la Vorschau (lnVersandAnhaenge.js)
   return { ok: true, abgelehnt, auftrag: {
     absender: ab.adresse, absender_grund: ab.grund, empfaenger: emp,
     betreff: betreffBauen(vorlage.betreff, werte, sortiert.map((l) => l.nummer), nummer.betreff),

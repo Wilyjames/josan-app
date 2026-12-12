@@ -108,15 +108,23 @@ async function lnsDerPeriode(sb: SB, projekt: Obj, periode: Obj, bueroSichten: O
     ...(r1204.baustelle ? { baustelle: r.baustelle || null } : {}) }));   // M10-C5 D-C3-6 (clé ln:mail_baustelle_1204) : Baustelle saisie par l'Einsatzleiter
 }
 
+/** M10-C5 C1-D2 : les ids des LN signés par le bureau (zone ln_management), lus au serveur ; null = lecture refusée.
+ *  Partagé par l'envoi et (M3 12.12, clé ln:versand_vorschau_voll_1212) par la Vorschau complète. */
+async function signiertLesen(sb: SB, lns: Obj[]): Promise<string[] | null> {
+  const ids = lns.map((l: Obj) => String(l.id));
+  const { data: sig, error: se } = ids.length ? await sb.rpc("ln_mail_buero_signiert", { p_dok_ids: ids }) : { data: [], error: null };
+  if (se) return null;
+  return (sig || []).map((x: unknown) => String(typeof x === "object" && x ? Object.values(x as Obj)[0] : x));
+}
+
 /** Envoie un lot (règle d'or rejugée par le SQL à l'ouverture ET juste avant /sendMail ; jamais de double envoi). */
 async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs: Obj[]; periode: Obj; lns: Obj[];
   art: string; grund?: string | null; ich?: string | null; von?: string | null; text?: string | null; r1204?: Obj }) {
   let r1204 = ctx.r1204 || {};
   if (r1204.signaturPflicht) {   // M10-C5 C1-D2 : les LN signés par le bureau (zone ln_management), lus au serveur
-    const ids = ctx.lns.map((l: Obj) => String(l.id));
-    const { data: sig, error: se } = ids.length ? await sb.rpc("ln_mail_buero_signiert", { p_dok_ids: ids }) : { data: [], error: null };
-    if (se) return { ok: false, grund: "db" };
-    r1204 = { ...r1204, signiert: (sig || []).map((x: unknown) => String(typeof x === "object" && x ? Object.values(x as Obj)[0] : x)) };
+    const sig = await signiertLesen(sb, ctx.lns);
+    if (!sig) return { ok: false, grund: "db" };
+    r1204 = { ...r1204, signiert: sig };
   }
   const v = K.versandVorbereiten({ projekt: ctx.projekt, global: ctx.global, absender: ctx.abs, lns: ctx.lns, periode: ctx.periode,
     ich: ctx.ich || null, firma: ctx.global.firma, nummer: NUMMER, textOverride: ctx.text ?? null, regeln: r1204 });
@@ -156,14 +164,14 @@ async function versenden(sb: SB, env: Obj, ctx: { projekt: Obj; global: Obj; abs
     p_message_id: r.message_id || null, p_internet_message_id: r.internet_message_id || null,
     p_conversation_id: r.conversation_id || null, p_fehler: r.fehler || null }); };
   const anhaenge = [];
-  for (const l of a.lns) {
+  for (const l of K.anhangListe(a.lns)) {   // M3 12.12 : LA liste des pièces, la même que montre la Vorschau complète
     const pdf = K.pdfAusDatei(await dateiLaden(sb, l.datei_id));
     if (!pdf || pdf.bytes > K.ANHANG_MAX_BYTES) {
       await fertig(false, { fehler: pdf ? "anhang_zu_gross" : "pdf_fehlt" });
       await glocke(`PDF ${pdf ? "zu groß" : "fehlt"}.`);
       return { ok: false, grund: "pdf", versand_id: b.id };
     }
-    anhaenge.push({ name: K.anhangName(l), base64: pdf.base64 });
+    anhaenge.push({ name: l.name, base64: pdf.base64 });
   }
   const t = await K.graphToken(env, fetch);
   if (!t.ok) { await fertig(false, { fehler: t.fehler }); if (r1204.mailRegeln && t.fehler !== "nicht_eingerichtet") await glocke(`Anmeldung bei Microsoft fehlgeschlagen (${t.fehler}). Im LN-Versand « Erneut senden ».`); return { ok: false, grund: t.fehler === "nicht_eingerichtet" ? "nicht_eingerichtet" : "token", versand_id: b.id }; }
@@ -442,6 +450,22 @@ Deno.serve(async (req: Request) => {
       const periode = b.tag ? K.periodeVonTag(tag, plan.periode) : K.periodeFuer(tag, plan.periode);
       const abgewiesen: Obj[] = [];
       const lns = await lnsDerPeriode(sb, projekt, periode, buero.map((x) => projektSicht(x, proEinst.get(String(x.id)) as Obj | undefined)), abgewiesen, r1204);
+      if (aktion === "vorschau" && sw[K.VORSCHAU_VOLL_SCHALTER] === "an") {   // M3 12.12 (clé ln:versand_vorschau_voll_1212) : l'e-mail ENTIER — AUS = la branche d'hier, ci-dessous, à l'octet
+        const offen = lns.filter((l: Obj) => !l.versand);
+        let regeln = r1204;
+        if (r1204.signaturPflicht) {   // comme versenden : les signatures du bureau, sinon la Vorschau promettrait un envoi refusé
+          const sig = await signiertLesen(sb, offen.filter((l: Obj) => l.freigegeben));
+          if (sig) regeln = { ...r1204, signiert: sig };
+        }
+        const v = K.versandVorbereiten({ projekt, global, absender: abs, lns: offen, periode, ich, firma: global.firma, nummer: NUMMER, textOverride: b.text ?? null, regeln });
+        const teile = K.vorschauAufteilen({ lns, auftragLns: v.ok ? v.auftrag.lns : null, grund: v.ok ? null : v.grund,
+          ohneNummer: v.ohneNummer || [], ohneSignatur: v.ohneSignatur || [], abgewiesen });
+        return antworten({ ok: true, voll: true, periode, lns: lns.map((l: Obj) => ({ id: l.id, nummer: l.nummer, freigegeben: l.freigegeben, versand: l.versand })),
+          vorschau: v.ok ? { absender: v.auftrag.absender, absender_grund: v.auftrag.absender_grund, betreff: v.auftrag.betreff, text: v.auftrag.text,
+            empfaenger: v.auftrag.empfaenger, anzahl: v.auftrag.lns.length, anhaenge: teile.anhaenge } : null,
+          nicht_gesendet: teile.nicht,
+          grund: v.ok ? null : v.grund, meldung: v.ok ? null : v.grund === "ohne_nummer" ? K.ohneNummerMeldung({ buchstabe: projekt.lnBuchstabe, anzahl: (v.ohneNummer || []).length }) : MELDUNG[v.grund] || null, eingerichtet: bereit, abgewiesen });
+      }
       if (aktion === "vorschau") {
         const v = K.versandVorbereiten({ projekt, global, absender: abs, lns: lns.filter((l: Obj) => !l.versand), periode, ich, firma: global.firma, nummer: NUMMER, textOverride: b.text ?? null, regeln: r1204 });
         return antworten({ ok: true, periode, lns: lns.map((l: Obj) => ({ id: l.id, nummer: l.nummer, freigegeben: l.freigegeben, versand: l.versand })),

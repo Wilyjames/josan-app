@@ -4,6 +4,7 @@
 //  fonction de bord ln-mail (vorschau / senden / erneut / testmail / eingang). Aucune adresse dans le code.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
+import { VORSCHAU_VOLL_SCHALTER } from "./lnVersandAnhaenge.js";
 
 export const LN_MAIL_SCHALTER = "ln:mail_ms_1203";
 let ERZWUNGEN;
@@ -23,6 +24,16 @@ export function einladungMsSetzen(an) { ERZWUNGEN_EINLADUNG = an == null ? undef
 export function einladungMsAn() {
   if (ERZWUNGEN_EINLADUNG !== undefined) return ERZWUNGEN_EINLADUNG;
   try { return schalterAn(EINLADUNG_MS_SCHALTER) === true; } catch { return false; }
+}
+
+/** M3 (12.12) : la clé ln:versand_vorschau_voll_1212 (Vorschau = l'e-mail entier, pièces jointes comprises) — AUS par défaut. */
+export { VORSCHAU_VOLL_SCHALTER };
+let ERZWUNGEN_VOLL;
+/** Test seulement. */
+export function vorschauVollSetzen(an) { ERZWUNGEN_VOLL = an == null ? undefined : !!an; }
+export function vorschauVollAn() {
+  if (ERZWUNGEN_VOLL !== undefined) return ERZWUNGEN_VOLL;
+  try { return schalterAn(VORSCHAU_VOLL_SCHALTER) === true; } catch { return false; }
 }
 
 let sbLaden = null;
