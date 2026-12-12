@@ -176,3 +176,7 @@ Référence complète : travail/M3/PASSATION-1207.md (règles, outils, détails 
 - Branche m3/projekt-soll-lv-1212 (7517e28f03, 3919ca1456) + 1eaa838f80 (commentaire, liste fermée ln-abruf ⑧). Bancs projekte+lv 196 fichiers verts UTC+Berlin.
 - Pose staging + prod @1eaa838f80 (bundle index-krKTTD_B), smoke 0 erreur, carte inchangée, cmp paie IDENTIQUE ×4 ; clé AN staging+prod, cmp IDENTIQUE.
 - Contrôle données prod (lecture) : 4 projets → Soll gesamt 22500 h chacun, aucune fonction sans Soll ; aucun Nachtrag existant (pas de conflit st:/sp:).
+
+## 12.12 22:52Z — soll_lv 1212 : fonctions maison dans la grille
+- La grille figeait la liste des codes au chargement du module (avant les Stammdaten) : les 5 fonctions maison de prod n'avaient pas de colonne. Correctif ada55a1180 (codes lus au rendu) + banc soll-lv-hausfunktionen-1212 ; projekte 194/194 UTC+Berlin.
+- Pose staging + prod @ada55a1180 (index-DqgROrvL), smoke 0, carte inchangée, cmp paie IDENTIQUE, client_fehler_takt [].
