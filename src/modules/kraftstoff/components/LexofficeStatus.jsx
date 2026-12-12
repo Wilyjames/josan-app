@@ -29,7 +29,7 @@ const GRUPPE = { display: "inline-flex", flexWrap: "wrap", alignItems: "center",
 
 //  huelle (revue M3, D2) : monté HORS de la phase « abgeschlossen » (Prüfung en cours, rouverte, refusée) — une ligne
 //  « Lexoffice: … » à part, rendue SEULEMENT s'il existe une ligne de suivi (sinon rien du tout).
-export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false, beleg = null }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
+export default function LexofficeStatus({ belegId, name = "", drole = null, schreibRechte = null, toast = null, startFrage = false, huelle = false, beleg = null, nurTeil = undefined, knoepfe = false, nachher = null }) {   // startFrage : la confirmation de la 1re unité déjà ouverte (banc, rendu serveur)
   const [karte, setKarte] = useState(() => lexofficeKarte());
   const [frage, setFrage] = useState(startFrage ? 0 : -1);
   const [felder, setFelder] = useState(null);
@@ -145,6 +145,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       if (frisch) lexofficeVeraltet().catch(() => {});   // M10-L 06.12 (B2 T2) : la ligne entière (Betrag / Bezeichnung saisis, statut)
       else if (versand) lexofficeVeraltet().catch(() => {});   // M3 08.12 (2e passage) : « wartet auf Versand », puis la suite
       setFrage(-1); setFelder(null);
+      if (nachher) nachher();   // M3 12.12 kraftstoff:lexoffice_tab_1212 : l'onglet Lexoffice relit (hier : jamais passé)
       if (toast) toast("✓ " + tt(doch ? "Wird doch an Lexoffice gesendet" : z.status === "wartet_freigabe" || erneutFreigebbar(z) ? "An Lexoffice freigegeben" : "Angaben für Lexoffice korrigiert"));
     } catch (e) {
       if (toast) toast(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
@@ -157,12 +158,14 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       await lexofficeErledigt(belegId, z.teil_id || null);
       setKarte(lexofficeKarte());
       lexofficeVeraltet().catch(() => {});
+      if (nachher) nachher();   // M3 12.12 kraftstoff:lexoffice_tab_1212 (hier : jamais passé)
       if (toast) toast("✓ " + tt("Als erledigt markiert — bereits in Lexoffice"));
     } catch (e) {
       if (toast) toast(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
     } finally { setBusy(false); }
   };
   const teile = zeilen.map((z, i) => {
+    if (nurTeil !== undefined && (z.teil_id || null) !== nurTeil) return null;   // M3 12.12 kraftstoff:lexoffice_tab_1212 : une seule unité (hier : jamais passé)
     const a = schonDa ? lexofficeSchonDaAnzeige(z, versand ? lexofficeVersandAnzeige : lexofficeAnzeige) : versand ? lexofficeVersandAnzeige(z) : lexofficeAnzeige(z);
     if (!a) return null;
     const erneut = erneutFreigebbar(z);
@@ -177,7 +180,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     const weicht = w && bearbeitbar(z) && betragLesen(w.betrag) != null && Number(z.betrag_aktuell) !== betragLesen(w.betrag);
     const knopf = tt(doch ? "Doch senden" : erneut ? "Erneut an Lexoffice freigeben" : freigabe ? "An Lexoffice freigeben" : "Angaben korrigieren");
     const schonWarnung = schonDa && erneut && imLexoffice(z);   // M3 08.12 : la reprise d'une unité qui a déjà un voucher avertit
-    const kern = (<>
+    const kern = (<>{!knoepfe && <>{/* M3 12.12 kraftstoff:lexoffice_tab_1212 : l'onglet ne prend que les gestes (hier : knoepfe faux, tout) */}
       {" "}<span className={"kf-chip " + a.farbe} data-anker="kraftstoff.lexoffice-status" data-wert={a.farbe} style={versand ? GRUND : undefined}>{vor}{tt(a.text)}</span>
       {a.geaendert && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-geaendert">{vor + tt(a.geaendert)}</span></>}
       {a.abweichung && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-betrag-abweichung">{vor + tt(a.abweichung)}</span></>}
@@ -188,7 +191,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       {a.imLexofficeChip && <>{" "}<span className="kf-chip gruen" data-anker="kraftstoff.lexoffice-im-lexoffice" style={GRUND}>{vor + tt(a.imLexofficeChip)}</span></>}
       {a.mehrere && <>{" "}<span className="kf-chip orange" data-anker="kraftstoff.lexoffice-schon-da-mehrere">{vor + tt(a.mehrere)}</span></>}
       {a.hinweis && <>{" "}<span className="kf-chip grau" data-anker="kraftstoff.lexoffice-doch-gesendet">{vor + tt(a.hinweis)}</span></>}
-      {a.abgleich && <>{" "}<span className="kf-chip grau" data-anker="kraftstoff.lexoffice-abgleich" style={GRUND}>{vor + tt(a.abgleich)}</span></>}
+      {a.abgleich && <>{" "}<span className="kf-chip grau" data-anker="kraftstoff.lexoffice-abgleich" style={GRUND}>{vor + tt(a.abgleich)}</span></>}</>}
       {darf && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker={doch ? "kraftstoff.lexoffice-doch-senden" : "kraftstoff.lexoffice-freigeben"} disabled={busy}
         aria-label={vor ? vor + knopf : undefined} onClick={() => oeffnen(i)}>{knopf}</button></>}
       {abgelehnt && <>{" "}<span className="kf-chip rot" role="alert" data-anker="kraftstoff.lexoffice-streng-abgelehnt" style={GRUND}>{vor + tt(abgelehnt)}</span></>}

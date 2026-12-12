@@ -9,7 +9,8 @@
 //  Le volet Zuordnung n'apparaît que si le legacy fournit kaesten + actions
 //  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
-import { useMemo, useState } from "react"; import { useKsAuswertung, ksAuswertungBand } from "../ksAuswertung.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { kraftstoffSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
+import { useMemo, useState } from "react"; import { useKsAuswertung, ksAuswertungBand } from "../ksAuswertung.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { kraftstoffSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { KF_BEREICHE as KF_BEREICHE_BASIS, KF_REITER_LABEL as KF_REITER_LABEL_BASIS } from "../kfBereiche.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { enteteModellAn, useModulBandMelden } from "../../gemeinsam/enteteModell.js";   // n°1055 · ui:entete_modell_1123
+import { lexofficeTabAn, KF_BEREICHE_1212, KF_REITER_LABEL_1212 } from "../lexofficeTab1212.js"; import LeitstandLexoffice from "./LeitstandLexoffice.jsx"; import { useLexofficeTabZahl } from "../lexofficeTabKarte.js";   // M3 12.12 kraftstoff:lexoffice_tab_1212 (AUS : les tables d'hier, rien de monté)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { euro as euroText } from "../../../lib/format.js";   // Q13c (04.11.2026)
 import { sGet } from "../../../lib/storage.js";
@@ -48,6 +49,10 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   // SCHREIBRECHTE des Stammdaten). Sans elle, le magasin jugeait sur la liste
   // standard : un droit retiré à l'écran des droits ne changeait rien ici.
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
+  // M3 12.12 kraftstoff:lexoffice_tab_1212 — AN : l'onglet « Lexoffice » (Bereich Belege & Geld) rassemble tout l'envoi vers
+  // Lexoffice ; les cartes Belege n'en gardent qu'un renvoi. AUS : les tables d'hier (mêmes objets), aucun onglet, rien de lu.
+  const lxTab = lexofficeTabAn(); const KF_BEREICHE = lxTab ? KF_BEREICHE_1212 : KF_BEREICHE_BASIS; const KF_REITER_LABEL = lxTab ? KF_REITER_LABEL_1212 : KF_REITER_LABEL_BASIS;
+  const [lxFokus, setLxFokus] = useState(null); const lxZahl = useLexofficeTabZahl(lxTab, lt.anfragen);
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen"); const ksA = useKsAuswertung(); const [ksGenommen, setKsGenommen] = useState(false); if (ksA && ksA.start && !ksGenommen) { setKsGenommen(true); setSeg(ksA.start); }   /* n°1058-b : l'onglet choisi depuis l'Auswertung (AUS : null, rien ne bouge) */ const suchQuellen = useMemo(() => kraftstoffSuchQuellen({ anfragen: lt.anfragen, fahrzeuge, oeffnen: (zielSeg, k) => zuSchirm("fuel", k, { extra: { seg: zielSeg }, aktuelleView: "fuel" }) }), [lt.anfragen, fahrzeuge]);   // SUCHE-MODULE L3
   // L'état de la navigation — recherche, filtres, regroupement, KW — vit
@@ -147,7 +152,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           <button className={seg === "zuordnung" ? "on" : ""} data-gruppe="belege" role="tab" aria-selected={seg === "zuordnung"}
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
         <button className={seg === "rueck" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
-          onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
+          onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>{lxTab && <button className={seg === "lexoffice" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-lexoffice" aria-selected={seg === "lexoffice"} onClick={() => { setLxFokus(null); setSeg("lexoffice"); }}>📤 {tt("Lexoffice")}{lxZahl > 0 && <i className="seg-badge">{lxZahl}</i>}</button>}
         <button className={seg === "verbrauch" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-verbrauch"
           aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
         <button className={seg === "navigation" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-navigation"
@@ -158,7 +163,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={rueckFaelle} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
-      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter}
+      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter} onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg("lexoffice"); } : null}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
           droit de bucher « fehlendes Geld » se lit dans la surcharge. */}
@@ -179,6 +184,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
       {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
         daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <KraftstoffAusgabeRueckgabe ar={ar} worteVon={kraftstoffArWorte} status={KRAFTSTOFF_AR_STAND} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
+      {seg === "lexoffice" && lxTab && <LeitstandLexoffice lt={lt} drole={drole} schreibRechte={schreibRechte} toast={toast} mitarbeiter={mitarbeiter} fokus={lxFokus} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "einstellungen" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
     </div>
   );

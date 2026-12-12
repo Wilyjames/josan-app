@@ -1,0 +1,153 @@
+/* ============================================================
+   M3 12.12 — kraftstoff:lexoffice_tab_1212 : l'onglet « Lexoffice » du Kraftstoff-Leitstand et le renvoi des cartes
+   Belege. Toutes les règles sont BORNÉES sous [data-kf-lx="1212"], attribut que seuls LeitstandLexoffice.jsx et
+   LexofficeVerweis.jsx posent — montés seulement sous la clé : sous AUS, aucune règle ici ne s'applique.
+   Langue de kraftstoff:design_1211, relevée : jetons --fs-*, --sp-*, --r-*, --rfm-* (clair ET sombre), repli sur les
+   jetons de la maison (--linie, --tinte, --tx-muted, --st-*) ; `:not(#kfl)` donne le poids d'un id (pas de !important).
+   ============================================================ */
+
+/* ---- Jetons locaux ---- */
+[data-kf-lx="1212"]:not(#kfl){--lx-karte:var(--rfm-karte,var(--flaeche,#fff));--lx-papier:var(--rfm-papier,var(--grund,#faf8f3));--lx-linie:var(--rfm-linie,var(--linie,#e6e1d6));--lx-weich:var(--rfm-weich,var(--linie,#eeeae1));--lx-tinte:var(--rfm-tinte,var(--tinte,#1c2027));--lx-leise:var(--rfm-leise,var(--tx-muted,#5f6672));--lx-gold:var(--rfm-gold,#c9a44c);--lx-link:var(--rfm-link,#8a6a1f);--lx-schatten:var(--rfm-schatten,0 1px 2px rgba(28,32,39,.04),0 14px 36px -24px rgba(28,32,39,.22));--ton:var(--lx-tinte);--ton-fl:var(--lx-papier);--ton-punkt:var(--ton)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="gold"],[data-kf-lx="1212"][data-ton="gold"]:not(#kfl){--ton:var(--lx-link);--ton-fl:color-mix(in srgb,var(--lx-gold) 16%,var(--lx-karte));--ton-punkt:var(--lx-gold)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="blau"],[data-kf-lx="1212"][data-ton="blau"]:not(#kfl){--ton:var(--rfm-info,var(--st-info,#2e5c8a));--ton-fl:var(--rfm-info-fl,var(--st-info-fl,#e7eef6));--ton-punkt:var(--ton)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="rot"],[data-kf-lx="1212"][data-ton="rot"]:not(#kfl){--ton:var(--rfm-bad,var(--st-gefahr,#8e2a2a));--ton-fl:var(--rfm-bad-fl,var(--st-gefahr-fl,#f5e5e3));--ton-punkt:var(--ton)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="orange"],[data-kf-lx="1212"][data-ton="orange"]:not(#kfl){--ton:var(--st-warn,#a2621a);--ton-fl:var(--st-warn-fl,#f8efd8);--ton-punkt:var(--ton)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="gruen"],[data-kf-lx="1212"][data-ton="gruen"]:not(#kfl){--ton:var(--rfm-ok,var(--st-ok,#2a6b45));--ton-fl:var(--rfm-ok-fl,var(--st-ok-fl,#e6f1ea));--ton-punkt:var(--ton)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="grau"],[data-kf-lx="1212"][data-ton="grau"]:not(#kfl){--ton:var(--rfm-neu,var(--lx-leise));--ton-fl:var(--rfm-neu-fl,var(--lx-papier));--ton-punkt:color-mix(in srgb,var(--lx-leise) 70%,transparent)}
+[data-kf-lx="1212"]:not(#kfl) [data-ton="alle"]{--ton:var(--lx-tinte);--ton-fl:var(--lx-papier);--ton-punkt:var(--lx-tinte)}
+
+/* ---- Le cadre ---- */
+[data-kf-lx="1212"]:not(#kfl).kflx{display:grid;gap:var(--sp-4);margin:var(--sp-3) 0 var(--sp-5);min-width:0;color:var(--lx-tinte);font-variant-numeric:tabular-nums}
+[data-kf-lx="1212"]:not(#kfl) .kflx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- En-tête : sur-titre en petites capitales, titre, phrase ; à droite le Stand et « Aktualisieren » ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp-3) var(--sp-4);padding:0 0 var(--sp-3);border-bottom:1px solid var(--lx-linie)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kopf-text{min-width:0;flex:1 1 20rem}
+[data-kf-lx="1212"]:not(#kfl) .kflx-ueber{display:block;font-size:var(--fs-3xs);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--lx-link)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-titel{margin:2px 0 0;font-size:var(--fs-3xl);font-weight:650;letter-spacing:-.015em;line-height:1.15;color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-satz{margin:var(--sp-1) 0 0;max-width:62ch;font-size:var(--fs-sm);line-height:1.5;color:var(--lx-leise)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kopf-akt{display:flex;align-items:center;gap:var(--sp-3);flex:0 0 auto}
+[data-kf-lx="1212"]:not(#kfl) .kflx-stand{font-size:var(--fs-xs);color:var(--lx-leise);white-space:nowrap}
+[data-kf-lx="1212"]:not(#kfl) .kflx-knopf{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:34px;padding:0 var(--sp-3);border:1px solid var(--rfm-knopf,var(--lx-linie));border-radius:var(--r-s);background:var(--lx-karte);color:var(--lx-tinte);font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;transition:border-color .15s,background-color .15s}
+[data-kf-lx="1212"]:not(#kfl) .kflx-knopf:hover:not(:disabled){border-color:var(--lx-gold)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-knopf:disabled{opacity:.55;cursor:default}
+[data-kf-lx="1212"]:not(#kfl) .kflx-knopf:focus-visible,[data-kf-lx="1212"]:not(#kfl) .kflx-kachel:focus-visible,[data-kf-lx="1212"]:not(#kfl) .kflx-mehr:focus-visible,[data-kf-lx="1212"]:not(#kfl) .kflx-fach-kopf:focus-visible,[data-kf-lx="1212"].kflx-verweis:not(#kfl):focus-visible{outline:2px solid var(--lx-gold);outline-offset:2px}
+
+/* ---- Les nombres par état : sept tuiles, une rangée (bureau) ; « Alle » en bandeau puis 3 × 2 (téléphone) ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-zahlen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-2)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;margin:0;padding:var(--sp-3) var(--sp-3) 10px;border:1px solid var(--lx-linie);border-radius:var(--r-m);background:var(--lx-karte);color:var(--lx-tinte);font:inherit;text-align:left;cursor:pointer;box-shadow:none;transition:border-color .15s,background-color .15s,box-shadow .15s}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel:hover{border-color:var(--ton-punkt)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel[aria-pressed="true"]{border-color:var(--ton-punkt);background:var(--ton-fl);box-shadow:inset 0 0 0 1px var(--ton-punkt)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel-n{font-size:var(--fs-3xl);font-weight:650;line-height:1.1;letter-spacing:-.02em;color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel[data-fach="fehler"]:not([data-leer]) .kflx-kachel-n{color:var(--ton)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel[data-leer] .kflx-kachel-n{color:color-mix(in srgb,var(--lx-leise) 55%,transparent)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel-t{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-size:var(--fs-xs);font-weight:600;line-height:1.3;color:var(--lx-leise);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-kf-lx="1212"]:not(#kfl) .kflx-punkt{display:inline-block;flex:0 0 auto;width:7px;height:7px;border-radius:var(--r-voll);background:var(--ton-punkt)}
+
+/* ---- Un compartiment : une carte, en-tête sur papier, registre en dessous ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-fach{min-width:0;border:1px solid var(--lx-linie);border-radius:var(--r-m);background:var(--lx-karte);box-shadow:var(--lx-schatten);overflow:hidden}
+[data-kf-lx="1212"]:not(#kfl) .kflx-fach-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--sp-2);padding:var(--sp-3) var(--sp-4);background:var(--lx-papier);border-bottom:1px solid var(--lx-weich);list-style:none}
+[data-kf-lx="1212"]:not(#kfl) summary.kflx-fach-kopf{cursor:pointer}
+[data-kf-lx="1212"]:not(#kfl) summary.kflx-fach-kopf::-webkit-details-marker{display:none}
+[data-kf-lx="1212"]:not(#kfl) summary.kflx-fach-kopf::after{content:"";order:9;width:7px;height:7px;margin:0 2px 3px var(--sp-2);border-right:1.5px solid var(--lx-leise);border-bottom:1.5px solid var(--lx-leise);transform:rotate(45deg);transition:transform .15s}
+[data-kf-lx="1212"]:not(#kfl) details.kflx-fach[open]>summary.kflx-fach-kopf::after{transform:rotate(225deg);margin-bottom:-3px}
+[data-kf-lx="1212"]:not(#kfl) details.kflx-fach:not([open])>.kflx-fach-kopf{border-bottom:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-fach-t{margin:0;font-size:var(--fs-md);font-weight:650;letter-spacing:0;color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-fach-n{min-width:1.6em;padding:0 7px;border-radius:var(--r-voll);background:var(--lx-weich);font-size:var(--fs-xs);font-weight:650;line-height:1.6;text-align:center;color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-fach-u{flex:1 1 14rem;min-width:0;font-size:var(--fs-xs);color:var(--lx-leise);text-align:right}
+[data-kf-lx="1212"]:not(#kfl) .kflx-liste{margin:0;padding:0;list-style:none}
+
+/* ---- Une ligne du registre : qui · état · montant ; détails ; gestes alignés à droite ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"kopf kopf" "info akt" "hinw akt";align-items:center;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) var(--sp-4);border-top:1px solid var(--lx-weich);outline:none;transition:background-color .2s}
+[data-kf-lx="1212"]:not(#kfl) .kflx-zeile:first-child{border-top:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-zeile[data-fokus="ja"]{background:color-mix(in srgb,var(--lx-gold) 9%,var(--lx-karte));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lx-gold) 55%,transparent)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-kopf{grid-area:kopf;display:grid;grid-template-columns:minmax(0,1fr) minmax(9.5rem,auto) minmax(6.5rem,auto);align-items:center;gap:var(--sp-1) var(--sp-4);min-width:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-wer{display:flex;flex-direction:column;gap:1px;min-width:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-name{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--sp-2);min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.35;color:var(--lx-tinte);overflow-wrap:anywhere}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-teil{padding:0 var(--sp-2);border:1px solid var(--lx-linie);border-radius:var(--r-voll);font-size:var(--fs-3xs);font-weight:650;letter-spacing:.06em;line-height:1.7;text-transform:uppercase;color:var(--lx-leise)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-sub{font-size:var(--fs-xs);line-height:1.45;color:var(--lx-leise);overflow-wrap:anywhere}
+[data-kf-lx="1212"]:not(#kfl) .kflx-badge{justify-self:end;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border-radius:var(--r-voll);background:var(--ton-fl);color:var(--ton);font-size:var(--fs-xs);font-weight:650;line-height:1.5;white-space:nowrap}
+[data-kf-lx="1212"]:not(#kfl) .kflx-badge::before{content:"";width:6px;height:6px;border-radius:var(--r-voll);background:var(--ton-punkt)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-betrag{min-width:6.5em;font-size:var(--fs-lg);font-weight:650;line-height:1.3;text-align:right;white-space:nowrap;color:var(--lx-tinte)}
+
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-info{grid-area:info;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;min-width:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-feld{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-feld[data-art="grund"]{flex:1 1 100%}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-feld dt{font-size:var(--fs-3xs);font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--lx-leise)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-feld dd{margin:0;font-size:var(--fs-sm);line-height:1.45;color:var(--lx-tinte);overflow-wrap:anywhere}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-feld[data-art="mono"] dd{font-family:var(--jf-mono,ui-monospace,monospace);font-size:var(--fs-xs);letter-spacing:0;color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-feld[data-art="grund"] dd{color:var(--rfm-bad,var(--st-gefahr));font-weight:600}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-hinweise{grid-area:hinw;display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none;min-width:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-hinweise li{display:flex;align-items:flex-start;gap:6px;font-size:var(--fs-xs);font-weight:600;line-height:1.45;color:var(--st-warn,#a2621a);overflow-wrap:anywhere}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-hinweise li svg{flex:0 0 auto;margin-top:1px}
+
+/* ---- Les gestes (boutons d'hier de LexofficeStatus) : à droite, compacts ; le geste principal en or ---- */
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt{grid-area:akt;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-2);min-width:0;align-self:end}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt:not(:has(button,[role="alert"])){display:none}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt :is(.btn-ghost,.bst-ok){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin:0;padding:0 var(--sp-3);border-radius:var(--r-s);font-size:var(--fs-sm);font-weight:600;line-height:1.2;box-shadow:none;white-space:nowrap}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt .btn-ghost{border:1px solid var(--rfm-knopf,var(--lx-linie));background:var(--lx-karte);color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt .btn-ghost:hover:not(:disabled){border-color:var(--lx-gold)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt :is(.btn-ghost[data-anker="kraftstoff.lexoffice-freigeben"],.bst-ok){border:1px solid var(--lx-gold);background:var(--lx-gold);color:var(--rfm-auf-gold,#1b2537)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt :is(.btn-ghost[data-anker="kraftstoff.lexoffice-freigeben"],.bst-ok):hover:not(:disabled){background:var(--rfm-gold-hoch,#d9b55c)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt .kf-chip{white-space:normal}
+/* le formulaire de confirmation prend toute la largeur de la ligne, sur papier */
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-zeile:has([data-anker="kraftstoff.lexoffice-freigabe-frage"]) .kflx-z-akt{grid-column:1/-1;grid-row:auto;justify-content:stretch}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt [data-anker="kraftstoff.lexoffice-freigabe-frage"]{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-2) var(--sp-3);width:100%;margin:var(--sp-1) 0 0;padding:var(--sp-3);border:1px solid var(--lx-weich);border-radius:var(--r-s);background:var(--lx-papier)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt [data-anker="kraftstoff.lexoffice-freigabe-frage"] .hint{font-size:var(--fs-sm);font-weight:600;color:var(--lx-tinte);background:none;border:0;padding:0}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt .lbl{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:var(--fs-xs);font-weight:600;color:var(--lx-leise)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt .inp{min-height:36px;border-radius:var(--r-s);font-size:var(--fs-md)}
+
+/* ---- « Alle anzeigen » ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-mehr{display:block;width:100%;margin:0;padding:10px var(--sp-4);border:0;border-top:1px solid var(--lx-weich);background:none;color:var(--lx-link);font:inherit;font-size:var(--fs-sm);font-weight:600;text-align:center;cursor:pointer}
+[data-kf-lx="1212"]:not(#kfl) .kflx-mehr:hover{background:var(--lx-papier)}
+
+/* ---- Vide, chargement ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-leer{display:grid;justify-items:center;gap:6px;padding:var(--sp-6) var(--sp-4);border:1px solid var(--lx-linie);border-radius:var(--r-m);background:var(--lx-papier);text-align:center;font-size:var(--fs-sm);line-height:1.5;color:var(--lx-leise)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-leer b{font-size:var(--fs-md);font-weight:650;color:var(--lx-tinte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-leer-ic{display:inline-grid;place-items:center;width:44px;height:44px;margin-bottom:var(--sp-1);border:1px solid var(--lx-linie);border-radius:var(--r-voll);background:var(--lx-karte);color:var(--lx-link)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-leer.kflx-leer-klein{display:flex;align-items:center;justify-items:start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);text-align:left}
+[data-kf-lx="1212"]:not(#kfl) .kflx-leer-klein .kflx-leer-ic{width:32px;height:32px;margin:0;color:var(--rfm-ok,var(--st-ok))}
+[data-kf-lx="1212"]:not(#kfl) .kflx-laedt{display:grid;gap:var(--sp-2)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-skelett{display:grid;grid-template-columns:minmax(0,1fr) 6rem 5rem;gap:var(--sp-4);align-items:center;padding:var(--sp-4);border:1px solid var(--lx-linie);border-radius:var(--r-m);background:var(--lx-karte)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-skelett i{display:block;height:12px;border-radius:var(--r-voll);background:linear-gradient(90deg,var(--lx-weich) 0%,var(--lx-papier) 50%,var(--lx-weich) 100%);background-size:200% 100%;animation:kflx-glanz 1.4s ease-in-out infinite}
+[data-kf-lx="1212"]:not(#kfl) .kflx-skelett i:first-child{max-width:16rem;height:14px}
+@keyframes kflx-glanz{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){
+[data-kf-lx="1212"]:not(#kfl) .kflx-skelett i{animation:none}
+[data-kf-lx="1212"]:not(#kfl) .kflx-zeile,[data-kf-lx="1212"]:not(#kfl) .kflx-kachel,[data-kf-lx="1212"]:not(#kfl) .kflx-knopf{transition:none}
+}
+
+/* ---- Les outils d'hier (Abgleich, API-Schlüssel), en pied ---- */
+[data-kf-lx="1212"]:not(#kfl) .kflx-werkzeuge{display:grid;gap:var(--sp-2);margin-top:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--lx-linie)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-werkzeuge-t{margin:0;font-size:var(--fs-3xs);font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--lx-leise)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-werkzeuge>.sec{margin:0}
+
+/* ---- Le renvoi d'une carte Belege : une pastille cliquable « Lexoffice · état › » ---- */
+[data-kf-lx="1212"]:not(#kfl).kflx-verweis-reihe{margin:var(--sp-1) 0 0}
+[data-kf-lx="1212"].kflx-verweis:not(#kfl){display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:26px;margin:0;padding:2px 8px 2px 9px;border:1px solid color-mix(in srgb,var(--ton) 28%,transparent);border-radius:var(--r-voll);background:var(--ton-fl);color:var(--ton);font:inherit;font-size:var(--fs-xs);font-weight:650;line-height:1.3;white-space:normal;text-align:left;vertical-align:middle;cursor:pointer;box-shadow:none;transition:border-color .15s}
+[data-kf-lx="1212"].kflx-verweis:not(#kfl):hover{border-color:var(--ton)}
+[data-kf-lx="1212"].kflx-verweis:not(#kfl) .kflx-punkt{display:inline-block;width:6px;height:6px;border-radius:var(--r-voll);background:var(--ton-punkt)}
+[data-kf-lx="1212"].kflx-verweis:not(#kfl) .kflx-verweis-pfeil{font-size:var(--fs-sm);line-height:1;opacity:.75}
+
+/* ---- Tablette ---- */
+@media (max-width:900px){
+[data-kf-lx="1212"]:not(#kfl) .kflx-zahlen{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* ---- Téléphone : une colonne ; l'état et le montant sous le nom ; les gestes pleine largeur ---- */
+@media (max-width:640px){
+[data-kf-lx="1212"]:not(#kfl) .kflx-zahlen{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel[data-ton="alle"]{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:var(--sp-2)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel{padding:10px var(--sp-3) var(--sp-2)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-kachel-n{font-size:var(--fs-2xl)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-titel{font-size:var(--fs-2xl)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-fach-u{flex-basis:100%;text-align:left}
+[data-kf-lx="1212"]:not(#kfl) .kflx-zeile{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "info" "hinw" "akt";padding:var(--sp-3)}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-kopf{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"wer betrag" "badge badge"}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-wer{grid-area:wer}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-betrag{grid-area:betrag;min-width:0}
+[data-kf-lx="1212"]:not(#kfl) .kflx-badge{grid-area:badge;justify-self:start}
+[data-kf-lx="1212"]:not(#kfl) .kflx-z-info{gap:var(--sp-2) var(--sp-4)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt{justify-content:stretch}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt :is(.btn-ghost,.bst-ok){flex:1 1 auto;min-height:var(--tap,40px)}
+[data-kf-lx="1212"]:not(#kfl).kflx .kflx-z-akt>span[data-teil]{display:flex;width:100%}
+}
