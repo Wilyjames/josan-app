@@ -11,6 +11,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
+import { spielen } from "../../../__tests__/bugs947/l15/_pglite-dekor.js";
 
 const J = (x) => JSON.stringify(x);
 const CLE = "netz:vorschlaege_folgen_1202";
@@ -19,6 +20,13 @@ const KEYS = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbe
   "netz:stufen_1201": "an", "netz:zwilling_verlauf_1201": "an", "netz:echtbetrieb_freigabe": "an", "netz:steuerung_1201": "an",
   "netz:schutz_erweitert_1202": "an", "netz:echt_anwenden_1202": "an" };
 
+// rot-nv (12.12, PIN harnais) : 20261208014700 pose l'index unique partiel tagesbericht_netz_vorschlaege_offen_eindeutig
+// (une proposition OUVERTE par tun/ablauf/nr/objet) APRÈS avoir fermé (⑥) les doublons ouverts. La fixture est l'état prod du
+// 02.12, antérieur à cet index : elle contient la Glocke fz_protokoll primaire ET sa jumelle MA du protocole x19
+// (4a9a6b12/6cb630be, d6126bfb/e39ca2ea) — un état que l'index interdit, d'où l'échec à l'insertion depuis 4130f47af5.
+// Le monde est donc celui du 02.12 (sans 014700, dont aucune migration plus tardive ne dépend) ; 014700 est rejouée à la fin
+// sur le résultat, dans l'ordre de prod. Aucune assertion d'hier touchée (hier : weltAufbauen()).
+const EINDEUTIG_1208 = "20261208014700_netz_vorschlag_eindeutig.sql";
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
@@ -29,7 +37,7 @@ const zeile = async (id) => eins("select stand, automatisch_grund, automatisch_a
 const geste = async (id) => eins("select aktion, zustand, stufe, simuliert from public.netz_motor_aktionen where schluessel = $1", ["starten:vorschlag:" + id]);
 
 beforeAll(async () => {
-  db = await weltAufbauen();
+  db = await weltAufbauen({ ohne: [EINDEUTIG_1208] });
   await q(`create or replace function public.tagesbericht_heute() returns date language sql stable set search_path = ''
     as $$ select coalesce(nullif(current_setting('tb.heute', true), ''), ((now() at time zone 'Europe/Berlin')::date)::text)::date $$`);
   await q("select set_config('tb.heute', '2026-12-02', false)");
@@ -114,6 +122,13 @@ describe("les 57 propositions ouvertes de prod (02.12, 20:18Z ; ids et ablauf_id
   it("la paie reste une proposition : aucun geste moteur sur monatsabschluss_lohn, projekt_controlling, tank_beleg_fehlt, fahrzeug_schaden", async () => {
     const n = (await eins(`select count(*)::int n from public.netz_motor_aktionen where ablauf_id in
       ('monatsabschluss_lohn', 'projekt_controlling', 'tank_beleg_fehlt', 'fahrzeug_schaden') and not simuliert`)).n;
+    expect(n).toBe(0);
+  });
+  it("20261208014700 rejouée ensuite (ordre de prod) : passe sur ce résultat, ne ferme aucune des 57 en doppelt_1208, l'index tient", async () => {
+    await spielen(db, EINDEUTIG_1208);
+    expect((await eins("select to_regclass('public.tagesbericht_netz_vorschlaege_offen_eindeutig')::text r")).r).toBe("tagesbericht_netz_vorschlaege_offen_eindeutig");
+    const n = (await eins("select count(*)::int n from public.tagesbericht_netz_vorschlaege where id = any($1::uuid[]) and automatisch_grund = 'doppelt_1208'",
+      [R.map((x) => x.id)])).n;
     expect(n).toBe(0);
   });
 });
