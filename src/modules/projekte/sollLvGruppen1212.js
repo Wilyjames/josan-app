@@ -8,7 +8,7 @@
 //  LE FAIT. Le LV « Sicherungsleistungen 2027 » (les 4 Lose d'Offenbach) chiffre des HEURES PAR GROUPE DE POSITIONS, pas par
 //  fonction : 01.01.0010 Einsatz Sicherungsaufsicht (h), 01.02.0010 Einsatz Sicherungspersonal (h), 03.02.0010 Zulage
 //  Bahnerdungsberechtigter (ZSS, une Zulage, pas d'heures). Fonction → groupe : la même affectation que la table 102 des LN
-//  (src/lib/lv/lnAbrufTabelle.js ABRUF_TABELLE ; codes de src/lib/funktionen.js) :
+//  (la table ABRUF_TABELLE de src/lib/lv (lettres des LN) ; codes de src/lib/funktionen.js) :
 //      01.01 = 150 SA (Sakra), 300 SAS          → POOL partagé (heures de la position .0010)
 //      01.02 = 100 SI, 325 BÜP, 350 HBÜP, 375 HIB → POOL partagé
 //      250 BAE                                  → la Zulage 03.02.0010 seule (aucun pool d'heures, aucun Nachtrag d'heures)
