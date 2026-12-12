@@ -120,7 +120,7 @@ export default function LeitstandLexoffice({ lt, drole = null, schreibRechte = n
       <div className="kflx-zahlen" role="group" aria-label={tt("Nach Status filtern")} data-anker="kraftstoff.lexoffice-tab-zahlen">
         <button type="button" className="kflx-kachel" data-ton="alle" aria-pressed={filter === "alle"} onClick={() => setFilter("alle")}>
           <span className="kflx-kachel-n">{daten.laedt ? "–" : daten.gesamt}</span><span className="kflx-kachel-t">{tt("Alle")}</span></button>
-        {LX_FAECHER.map((f) => <button key={f.id} type="button" className="kflx-kachel" data-ton={f.ton} data-fach={f.id} data-leer={!daten.laedt && !daten.zahlen[f.id] ? "ja" : undefined}
+        {LX_FAECHER.map((f) => <button key={f.id} type="button" className="kflx-kachel" data-ton={f.ton} data-fach={f.id} data-leer={daten.laedt || !daten.zahlen[f.id] ? "ja" : undefined}
           aria-pressed={filter === f.id} onClick={() => setFilter(filter === f.id ? "alle" : f.id)} data-anker={"kraftstoff.lexoffice-tab-zahl-" + f.id}>
           <span className="kflx-kachel-n">{daten.laedt ? "–" : daten.zahlen[f.id]}</span>
           <span className="kflx-kachel-t"><span className="kflx-punkt" data-ton={f.ton} aria-hidden="true" />{tt(f.kurz)}</span></button>)}
