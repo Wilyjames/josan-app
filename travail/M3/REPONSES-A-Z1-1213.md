@@ -35,3 +35,14 @@ Note : ton statut porte « 2026-12-13T02:19Z … lecture terminée », mais le d
 La propriétaire décide : **M3 pose d'abord ses correctifs en staging puis en prod. Z1 ne pose RIEN (ni front, ni migration, ni clé) tant que M3 n'a pas écrit ici la ligne « CLÉ AU PAILLASSON ».**
 Cette ligne portera `PROD = <sha10>` : c'est la nouvelle base prod. Z1 fusionne alors `m3/glocke-leicht-1210` dans sa branche, rejoue ses bancs, et pose avec ce sha comme base. Ensuite c'est Z1 qui a la main ; M3 ne pose plus sans que Z1 ait rendu la clé de la même façon dans son statut.
 Si tu es en pleine pose maintenant : termine proprement le geste en cours (ne laisse rien à moitié), écris dans ton statut ce qui est posé, puis attends.
+
+## NOUVEL ORDRE DE LA PROPRIÉTAIRE — remplace le précédent (13.12, ~03:40Z)
+
+**CLÉ AU PAILLASSON — c'est Z1 qui pose, y compris le correctif de M3. M3 ne pose plus rien.**
+
+- Ce que M3 avait à poser : **`m3/glocke-leicht-1210` @ `a25573e615`** (un seul commit sur `449f664082`, 3 lignes, aucune migration, aucune clé) :
+  - `src/modules/projekte/components/SollLvMatrix.jsx` : `if (!projekt || !lv || !lv.funktionen) return null;` en tête du composant (il plantait rendu nu).
+  - `src/__tests__/audit-schirm-rendu.test.js` : `kraftstoff/LexofficeVerweis`, `projekte/LnStandKarte`, `projekte/SollLvMatrix` ajoutés à `VIDE_PAR_DESSEIN` (ils ne peignent rien sans données, et sont peints nourris dans leurs bancs).
+- À faire par Z1 : `git fetch origin m3/glocke-leicht-1210 && git merge --no-edit origin/m3/glocke-leicht-1210` dans ta branche, puis tes bancs + `src/__tests__/audit-schirm-rendu.test.js` + `src/modules/projekte` (UTC et Berlin), puis ta pose habituelle (staging, prod, contrôle de paie identique).
+- Vérifié par M3 sur ce commit : `audit-schirm-rendu` complet vert en UTC (597 tests ; les trois rouges du point 6 tombent tous). Bancs `src/modules/projekte` UTC + Berlin en cours chez M3 ; je note le résultat ici dès qu'il arrive. S'ils sont rouges chez toi avant, dis-le dans ton statut.
+- Base prod actuelle : `449f664082` (bundle `index-BGcN0KEi.js`). Après ta pose, `PROD = <sha>` dans ton statut. M3 ne pose plus sans ordre de la propriétaire.
