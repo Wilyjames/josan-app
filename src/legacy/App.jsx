@@ -10782,7 +10782,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                       (`${week.tag}:${bi}:${pi}:${d}` pour les lignes fraîches,
                       `${week.tag}_${bi}_${d}_${pi}` pour la couleur de Bestätigung). L'homme et
                       le chantier restent, par commodité de lecture, jamais comme identité. */}
-                  <select className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
+                  <JosanWahl className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
                   data-kasten={bi} data-zeile={pi}
                   data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""} data-unvollstaendig={zeileUnvollstaendig(pd)?"1":undefined} title={zeileUnvollstaendig(pd)?tt(UNVOLLSTAENDIG_TEXT):undefined} style={zeileUnvollstaendig(pd)?{outline:`2px dashed ${C.amber}`}:undefined}
                   value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
@@ -10816,7 +10816,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                   {(()=>{const paare=kombiOptionen(data.stammdaten,dd);const aktuell=clean(pd.zweitfunktion)?funktionAnzeige(pd.funktion,pd.zweitfunktion):"";
                     const liste=aktuell&&!paare.some(p=>p.wert===aktuell)
                       ?[{wert:aktuell,label:kombiLabel(pd.funktion,pd.zweitfunktion,data.stammdaten,dd)},...paare]:paare;
-                    return liste.length?<optgroup label={tt("Doppelfunktionen")}>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</optgroup>:null;})()}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
+                    return liste.length?<><option key="__doppel" value="__doppelfunktionen" disabled>{tt("— Doppelfunktionen —")}</option>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</>:null;})()}</JosanWahl>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
                 {/* Wortlaut 259/372 — la fonction de LA LIGNE classe les
                     propositions des deux cellules de noms. La ligne peut
                     porter une paire (« 150 SA / 100 SI ») : `namenEintraege`

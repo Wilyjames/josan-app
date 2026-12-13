@@ -15,7 +15,7 @@ import { lektionKurz } from "../../../lib/smart/erfahrungSaetze.js";
 import { r36An } from "./schalter.js";
 import { lehrenNebenan, kundeAusWochen, BEREICH_WORT } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium, LueckePremium, VorschlagPremium, GerettetPremium, RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 

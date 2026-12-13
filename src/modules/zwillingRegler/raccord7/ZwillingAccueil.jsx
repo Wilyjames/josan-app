@@ -12,7 +12,8 @@
 //     de la Leitung restent dans la vue « Mein digitaler Zwilling » : rien n'est retiré, l'entrée du menu reste.
 //  Styles propres (préfixe zac-, jetons de l'app), clair et sombre, 390 px à 1440 px.
 // ============================================================
-import { Suspense, lazy, useMemo } from "react";
+import { Suspense, useMemo } from "react";
+import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useZwillingStand } from "../etape5/zwillingStand.js";
@@ -23,7 +24,9 @@ import { profilGewicht } from "./stimme.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremium from "../premium/GewichtPremium.jsx";   // Z1 D1 (13.12)
 
 // Même cible que la coque (App.jsx : MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js")…)) : même morceau.
-const MeinZwillingFaul = lazy(() => import("../../tagesbericht/index.js").then((m) => ({ default: m.MeinZwilling })));
+// Par faul() et non React.lazy nu (audit2 F2) : un morceau introuvable (hors ligne, après un déploiement) reste dans la
+// barrière de cette pièce, avec le rechargement du chunk, au lieu de faire tomber toute l'application.
+const MeinZwillingFaul = faul(() => import("../../tagesbericht/index.js").then((m) => ({ default: m.MeinZwilling })));
 
 const CSS = `
 .zac{display:flex;flex-direction:column;gap:14px;margin:0 0 18px;min-width:0;box-sizing:border-box}

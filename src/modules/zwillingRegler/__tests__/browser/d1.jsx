@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · D1 (13.12.2026) — SCÈNE « Zwilling premium überall » (captures AVANT/APRÈS). DONNÉES INVENTÉES, aucun réseau.
 //  Les VRAIS composants sous la VRAIE feuille de l'app. ?p=0 : clé zwilling:premium_ueberall_1213 éteinte (l'écran d'hier).
-//  ?v=ma|ma-tiroir|ma-leer|ma-platz|kompass|kompass-leer|kompass-stumm|mz|mz-leer|mz-fehler   ?dark=1
+//  ?v=ma|ma-tiroir|ma-leer|ma-platz|kompass|kompass-leer|kompass-stumm|mz|mz-leer|mz-fehler|bilanz   ?dark=1
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -12,6 +12,8 @@ import { MaZwillingDarstellung } from "../../raccord7/MaZwilling.jsx";
 import MeinZwillingPlatz from "../../../maHeute/components/MeinZwillingPlatz.jsx";
 import Kompass from "../../../../components/Kompass.jsx";
 import MeinZwilling from "../../../tagesbericht/components/MeinZwilling.jsx";
+import BilanzSchirm from "../../../smart/components/BilanzSchirm.jsx";
+import BilanzStunden from "../../r36/BilanzStunden.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -62,6 +64,13 @@ const MZ_P = { ich: { kontoId: "k1", name: "Testperson F", drole: "einsatzleiter
 if (v === "mz") inhalt = <MeinZwilling {...MZ_P} start={MZ_D} lesen={async () => MZ_D} />;
 else if (v === "mz-leer") inhalt = <MeinZwilling {...MZ_P} start={{ heute: "2026-12-13", funktionen: [], schritte: [], auftraege: [], signale: [], vertretung: {} }} lesen={async () => ({})} />;
 else if (v === "mz-fehler") inhalt = <MeinZwilling {...MZ_P} lesen={async () => ({ fehler: "PGRST116 permission denied" })} />;
+const BE = (id, text, extra = {}) => ({ id, text, wer: "Einsatzleitung", zeit: "2026-12-10T09:00:00Z", quelle: "verlauf", ...extra });
+const BILANZ = { stand: "gemessen", vollstaendig: false, zeitraum: { von: "2026-12-07", bis: "2026-12-13" },
+  angenommen: { gelesen: true, liste: [BE("a1", "Schicht ohne Besetzung"), BE("a2", "Einweisung fehlt"), BE("a3", "Tankbeleg prüfen")] },
+  verschwunden: { gelesen: true, liste: [BE("v1", "Rechnung fehlt", { grund: "quelle_stumm" })] },
+  vertagt: { gelesen: true, liste: [BE("t1", "LV-Hülle läuft aus", { danach: "noch_vertagt", grund: "Nachtrag in Prüfung" })] },
+  abgelehnt: { gelesen: true, liste: [] }, geschlossen: { gelesen: false, liste: [] } };
+if (v === "bilanz") inhalt = <section className="lage start-seite sx"><BilanzStunden an bilanz={BILANZ} vorher={[{ id: "a1" }]} /><div style={{ height: 12 }} /><BilanzSchirm bilanz={BILANZ} /></section>;
 const MA = v.startsWith("ma");
 createRoot(document.getElementById("root")).render(MA ? inhalt : (
   <div className="shell">

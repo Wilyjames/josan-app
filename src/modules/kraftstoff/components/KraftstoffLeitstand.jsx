@@ -14,7 +14,7 @@ import { lexofficeTabAn, KF_BEREICHE_1212, KF_REITER_LABEL_1212 } from "../lexof
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { euro as euroText } from "../../../lib/format.js";   // Q13c (04.11.2026)
 import { sGet } from "../../../lib/storage.js";
-import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js";
+import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; const DURCH_UNGELESEN = "Durchführung nicht gelesen — Rückzahlungsfälle unvollständig";   // N4 (13.12) : sGet ne jette pas — la Durchführung non lue se lit au Lesefehler-Stand
 import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
 import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
 import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   // BA-05 E-03 : Wortlaut 29, le panneau central de la maison
@@ -88,7 +88,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
 
   const kannZuordnen = !!(onZuordnen && onAufheben); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe (Geld/Karte) ↔ Rückgabe (Beleg/Geld zurück), je Baustelle und KW ; ein NEUER Reiter, nichts entfernt. */ const ar = useMemo(() => (lt.laedt ? null : kraftstoffAusgabeRueckgabe(lt.anfragen, { fahrzeuge })), [lt.laedt, lt.anfragen, fahrzeuge]);
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
-  const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) });
+  const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) }); const durchGelesen = !!durchQ.isSuccess && !leseFehlerFuer(DURCH_KEY), durchFehlt = !durchGelesen && (!!durchQ.isError || !!durchQ.isSuccess);   // N4 (13.12, app-B MOYEN) : lecture tombée = les cas « nicht durchgeführt » manquent — le compteur dit « — » et l'écran le dit ; en cours : aucun chiffre incomplet
   const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {
     const wk = (durchQ.data || {})[`${tag}_${name}`];
     const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];
@@ -108,7 +108,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   const offeneZuordnung = zuordnungListe ? zuordnungListe.filter((t) => t.status === "offen" || t.status === "auto").length : 0; useModulBandMelden("fuel", enteteModellAn() ? { bereiche: KF_BEREICHE, aktiv: bereichVonSeg(KF_BEREICHE, seg, "eingang"), da: (x) => x !== "zuordnung" || kannZuordnen, onWahl: setSeg, ...ksAuswertungBand(ksA, setSeg) } : null);   // n°1055 : sous AN, les Bereiche passent dans la bande du Ressort
 
   return (
-    <div className="kf-lt" data-kf-zentrale="ja" data-kf-gruppe={bereichVonSeg(KF_BEREICHE, seg, "eingang")} {...kfDesignAttr()}>{enteteModellAn() ? null : <><ModulKopf anker="kraftstoff" ueber={tt("Kraftstoff")} titel="Kraftstoff" satz={leitstandKopfSatz({ offen, belege: zuPruefen + fehlt, zuordnung: offeneZuordnung, rueck: rueckOffen }, tt)} kennzahl={{ wert: offen + zuPruefen + fehlt + offeneZuordnung + rueckOffen, label: "offen" }} aktionen={[offen > 0 && { text: `${offen} ${tt(offen === 1 ? "Anfrage prüfen" : "Anfragen prüfen")} →`, onClick: () => setSeg("anfragen"), anker: "kraftstoff.kopf-anfragen" }, (zuPruefen + fehlt) > 0 && { text: tt("Belege prüfen"), art: "ghost", onClick: () => setSeg("belege"), anker: "kraftstoff.kopf-belege" }, rueckOffen > 0 && { text: tt("Rückzahlungen"), art: "ghost", onClick: () => setSeg("rueck"), anker: "kraftstoff.kopf-rueck" }]} /><ModulBereiche anker="kraftstoff" bereiche={KF_BEREICHE} aktiv={bereichVonSeg(KF_BEREICHE, seg, "eingang")} zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }} da={(x) => x !== "zuordnung" || kannZuordnen} onWahl={setSeg} reiterLabel={KF_REITER_LABEL} /></>}<SucheKopf modulId="kraftstoff" quellen={suchQuellen} views={["fuel"]} view="fuel" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Kraftstoff durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle, Kennzeichen oder Status suchen")} kurz={tt("Kraftstoff durchsuchen")} />
+    <div className="kf-lt" data-kf-zentrale="ja" data-kf-gruppe={bereichVonSeg(KF_BEREICHE, seg, "eingang")} {...kfDesignAttr()}>{enteteModellAn() ? null : <><ModulKopf anker="kraftstoff" ueber={tt("Kraftstoff")} titel="Kraftstoff" satz={lt.gelesen === false ? "—" : leitstandKopfSatz({ offen, belege: zuPruefen + fehlt, zuordnung: offeneZuordnung, rueck: rueckOffen }, tt)} kennzahl={{ wert: lt.gelesen === false ? "—" : offen + zuPruefen + fehlt + offeneZuordnung + rueckOffen, label: "offen" }} aktionen={[offen > 0 && { text: `${offen} ${tt(offen === 1 ? "Anfrage prüfen" : "Anfragen prüfen")} →`, onClick: () => setSeg("anfragen"), anker: "kraftstoff.kopf-anfragen" }, (zuPruefen + fehlt) > 0 && { text: tt("Belege prüfen"), art: "ghost", onClick: () => setSeg("belege"), anker: "kraftstoff.kopf-belege" }, rueckOffen > 0 && { text: tt("Rückzahlungen"), art: "ghost", onClick: () => setSeg("rueck"), anker: "kraftstoff.kopf-rueck" }]} /><ModulBereiche anker="kraftstoff" bereiche={KF_BEREICHE} aktiv={bereichVonSeg(KF_BEREICHE, seg, "eingang")} zahlen={lt.gelesen === false ? {} : { eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }} da={(x) => x !== "zuordnung" || kannZuordnen} onWahl={setSeg} reiterLabel={KF_REITER_LABEL} /></>}{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}<SucheKopf modulId="kraftstoff" quellen={suchQuellen} views={["fuel"]} view="fuel" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Kraftstoff durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle, Kennzeichen oder Status suchen")} kurz={tt("Kraftstoff durchsuchen")} />
       {/* n°110 : LE GROS WARNUNG du Tankbeleg-Managers — argent versé,
           Beleg inexistant. Il crie aussi chez le Mitarbeiter. */}
       {(() => {
@@ -152,7 +152,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           <button className={seg === "zuordnung" ? "on" : ""} data-gruppe="belege" role="tab" aria-selected={seg === "zuordnung"}
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
         <button className={seg === "rueck" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
-          onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>{lxTab && <button className={seg === "lexoffice" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-lexoffice" aria-selected={seg === "lexoffice"} onClick={() => { setLxFokus(null); setSeg("lexoffice"); }}>📤 {tt("Lexoffice")}{lxZahl > 0 && <i className="seg-badge">{lxZahl}</i>}</button>}
+          onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{durchFehlt ? <i className="seg-badge" data-anker="kraftstoff.rueck-ungelesen" title={tt(DURCH_UNGELESEN)} aria-label={tt(DURCH_UNGELESEN)}>—</i> : durchGelesen && rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>{lxTab && <button className={seg === "lexoffice" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-lexoffice" aria-selected={seg === "lexoffice"} onClick={() => { setLxFokus(null); setSeg("lexoffice"); }}>📤 {tt("Lexoffice")}{lxZahl > 0 && <i className="seg-badge">{lxZahl}</i>}</button>}
         <button className={seg === "verbrauch" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-verbrauch"
           aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
         <button className={seg === "navigation" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-navigation"
@@ -160,14 +160,14 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <button className={seg === "bericht" ? "on" : ""} data-gruppe="analyse" role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} data-gruppe="einstellungen" role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
-      {seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={rueckFaelle} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
+      {seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={durchGelesen ? rueckFaelle : null} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} mitarbeiter={mitarbeiter} onLexoffice={lxTab ? (id) => { setLxFokus(id); setSeg("lexoffice"); } : null}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
           droit de bucher « fehlendes Geld » se lit dans la surcharge. */}
-      {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
+      {seg === "rueck" && durchFehlt && <div data-anker="kraftstoff.durchfuehrung-ungelesen"><LeseFehlerHinweis fehler text={tt(DURCH_UNGELESEN)} onErneut={() => durchQ.refetch()} /></div>}{seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
         drole={drole} durchfuehrungNicht={durchfuehrungNicht}
         wer={wer} schreibRechte={schreibRechte} />}
       {seg === "zuordnung" && kannZuordnen &&

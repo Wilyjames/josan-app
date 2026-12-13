@@ -7,8 +7,8 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { profilRegelkreis, gliedText } from "./profilRegelkreis.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import RegelkreisPremium from "../premium/RegelkreisPremium.jsx";   // Z1 D1 (13.12)
+import { profilRegelkreis, gliedText } from "./profilRegelkreis.js"; import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
@@ -55,13 +55,14 @@ const CSS = `
 .zpr-frei[data-art=faelle]{color:var(--tbd-muted)}
 .zpr-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}
 .zpr-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
+.zpr-gesamt{display:block;margin-top:2px;font-size:var(--tbd-t-xs);color:var(--tbd-muted);line-height:1.4}
 @media(max-width:640px){.zpr-karte{padding:var(--tbd-s4)}.zpr-kopf h2{font-size:var(--tbd-t-lg)}.zpr-last strong{font-size:var(--tbd-t-xl)}}
 @media(pointer:coarse){.zpr-aktion{min-height:var(--tap,48px)}}
 `;
 
-/** @param {{ drole: string, kompass: object, onGehZu?: Function|null }} props */
-export default function ProfilRegelkreis({ drole = "", kompass = null, onGehZu = null } = {}) {
-  const r = profilRegelkreis(drole, kompass);
+/** @param {{ drole: string, kompass: object, lesen?: object|null, onGehZu?: Function|null }} props */
+export default function ProfilRegelkreis({ drole = "", kompass = null, lesen = null, onGehZu = null } = {}) {
+  const r = profilRegelkreis(drole, kompass, lesen);
   if (!r) return null;
   const offen = r.ziele.filter((x) => x.stand === "abweichung").length;
   const geh = (a) => (onGehZu && a.aktion && a.aktion.view ? () => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : undefined);
@@ -88,8 +89,8 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, onGehZu =
             <h3>{tt("Meine Ziele")}{offen ? ` · ${offen} ${tt(offen === 1 ? "Abweichung" : "Abweichungen")}` : ""}</h3>
             <ul className="zpr-ziele">
               {r.ziele.map((x) => (
-                <li key={x.id} data-ziel={x.id} data-stand={x.stand}>
-                  <span>{tt(x.text)}</span>
+                <li key={x.id} data-ziel={x.id} data-stand={x.stand} data-quelle={x.gesamt ? "gesamt" : undefined}>
+                  <span>{tt(x.text)}{x.gesamt ? <small className="zpr-gesamt">{tt(x.stand === "nicht_gemessen" ? "Der Fall liegt bei einem anderen Profil – von hier aus nicht messbar." : "Gemessen auf der gesamten Liste – der Fall liegt bei einem anderen Profil.")}</small> : null}</span>
                   <span className="zpr-stand" data-ton={STAND[x.stand].ton}>
                     {x.stand === "abweichung" ? (x.stunden != null ? `${x.geschaetzt ? "≈ " : ""}${h(x.stunden)}` : `${x.faelle} ${tt(x.faelle === 1 ? "Fall" : "Fälle")}`) : tt(STAND[x.stand].text)}
                   </span>
@@ -114,10 +115,11 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, onGehZu =
             ) : r.alleWahr ? (
               <p className="zpr-ruhe" data-anker="zwilling.regelkreis.ruhe" role="status">{tt("Alles erledigt — dein Glied hält.")}</p>
             ) : (
-              <p className="zpr-hinweis" role="status">{tt(r.gelesen ? "Keine Aktion offen. Einige Ziele sind noch nicht gemessen." : "Deine Liste wird gelesen …")}</p>
+              <p className="zpr-hinweis" role="status">{tt(!r.gelesen ? "Deine Liste wird gelesen …" : offen ? "Keine Aktion in deiner Liste. Ein Ziel weicht ab – der Fall liegt bei einem anderen Profil." : "Keine Aktion offen. Einige Ziele sind noch nicht gemessen.")}</p>
             )}
           </section>
         </div>
+        {conceptResteAn() ? <RegelkreisFrische drole={drole} kompass={kompass} /> : null}
         {r.geschaetzt ? <p className="zpr-hinweis">{tt("„geschätzt“: eine Schicht zählt als 8 h, solange keine gemessenen Stunden vorliegen.")}</p> : null}
       </section>
     </div>

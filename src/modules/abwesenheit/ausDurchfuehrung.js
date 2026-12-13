@@ -17,7 +17,7 @@ import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../
 import { notificationsRepository } from "../notifications/repository.js";
 import { abwesenheitTor } from "./repository.js";
 
-/** Rend `{ angelegt, antrag, grund }` — `angelegt: false` quand une absence
+/** Rend `{ angelegt, antrag, grund, benachrichtigt? }` — `angelegt: false` quand une absence
  *  couvre déjà ce jour (ou que le jour n'est pas une date). */
 export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = null, baustelle = "" } = {}) {
   const t = String(tag || "").slice(0, 10);
@@ -36,14 +36,14 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
   catch (e) { console.warn("[abwesenheit] Krank aus Durchführung", e); }
   if (tor && !tor.ok && tor.konflikt) return { angelegt: false, grund: "schon erfasst" };
   const angelegt = !!(tor && tor.ok && !tor.doppelt);
-  await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung",
+  const benachrichtigt = await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung",
     prioritaet: "wichtig", id: "krank-aus-durchfuehrung:" + (angelegt ? neu.id : `${wer}:${t}`),
     titel: "Krank gemeldet (Durchführung) — Krankmeldung klären",
     text: `${wer}: ${berlinDatum(t)} — die Schicht ist als „Krank gemeldet“ nicht durchgeführt. `
       + (angelegt ? "Die Krankmeldung wartet auf Bestätigung (erst dann Lohnfortzahlung, AU anfordern)."
         : "Bitte die Krankmeldung erfassen (sie konnte nicht automatisch angelegt werden)."),
-    ziel: { view: "antr" } }).catch(() => {});
-  return { angelegt, antrag: angelegt ? neu : null };
+    ziel: { view: "antr" } }).then(() => true, (e) => { console.warn("[abwesenheit] Glocke Krank aus Durchführung", e); return false; });   // N4 (13.12, app-A MOYEN) : la cloche tombée remonte (`benachrichtigt: false`) jusqu'à l'écran qui constate
+  return { angelegt, antrag: angelegt ? neu : null, ...(benachrichtigt ? {} : { benachrichtigt: false }) };
 }
 
 /** 12.11.2026 · ba04-8 — le constat corrigé retire la Krankmeldung qu'il avait ouverte (porte

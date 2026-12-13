@@ -8,8 +8,13 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js";
-import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN } from "../vorausblick.js";
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
+import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
+import { schalterAn } from "../../../../data/backendFlag.js";
+
+/** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
+export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
+export function vbSinneAn() { try { return schalterAn(SINNE_SCHALTER) === true; } catch { return false; } }
 
 export const VB_TITEL = "Vorausblick";
 const ZEIGEN = 4;
@@ -20,38 +25,39 @@ const QUELLE_TEXT = Object.freeze({ weeks: "Wochenplan", maDokumente: "Dokumente
 const CSS = `
 .z6v{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .z6v .z6v-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:16px 20px;border-bottom:1px solid var(--linie-weich)}
-.z6v .z6v-kopf h3{display:flex;align-items:center;gap:10px;margin:0;font-size:1rem;font-weight:650;color:var(--tinte)}
+.z6v .z6v-kopf h3{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-lg);font-weight:650;color:var(--tinte)}
 .z6v .z6v-ikon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--akzent-weich);color:var(--akzent-tx)}
-.z6v .z6v-meta{font-size:.78rem;color:var(--tx-muted)}
+.z6v .z6v-meta{font-size:var(--fs-sm);color:var(--tx-muted)}
 .z6v .z6v-teil{display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-top:1px solid var(--linie-weich);min-width:0}
 .z6v .z6v-teil:first-of-type{border-top:0}
-.z6v .z6v-teil>h4{margin:0;font-size:.8rem;font-weight:650;letter-spacing:.02em;color:var(--tx-body)}
+.z6v .z6v-teil>h4{margin:0;font-size:var(--fs-md);font-weight:650;letter-spacing:.02em;color:var(--tx-body)}
 .z6v .z6v-kw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
 @media(min-width:720px){.z6v .z6v-kw{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .z6v .z6v-kachel{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche)}
-.z6v .z6v-kachel b{font-size:.78rem;font-weight:650;color:var(--tx-muted)}
-.z6v .z6v-kachel strong{font-size:1.25rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tinte)}
-.z6v .z6v-kachel span{font-size:.75rem;color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.z6v .z6v-kachel b{font-size:var(--fs-sm);font-weight:650;color:var(--tx-muted)}
+.z6v .z6v-kachel strong{font-size:var(--fs-2xl);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.z6v .z6v-kachel span{font-size:var(--fs-sm);color:var(--tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .z6v .z6v-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--st-gefahr) 35%,var(--linie-weich));background:var(--st-gefahr-fl)}
 .z6v .z6v-kachel[data-ton=gefahr] strong,.z6v .z6v-kachel[data-ton=gefahr] b{color:var(--st-gefahr)}
 .z6v .z6v-kachel[data-ton=warn]{border-color:color-mix(in oklab,var(--st-warn) 35%,var(--linie-weich));background:var(--st-warn-fl)}
 .z6v .z6v-kachel[data-ton=warn] strong,.z6v .z6v-kachel[data-ton=warn] b{color:var(--st-warn)}
 .z6v .z6v-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
-.z6v .z6v-li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--linie-weich);font-size:.88rem;color:var(--tinte);min-width:0}
+.z6v .z6v-li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:10px 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-lg);color:var(--tinte);min-width:0}
 .z6v .z6v-li:first-child{border-top:0;padding-top:0}
 .z6v .z6v-li>span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:600}
-.z6v .z6v-li>span:last-child{font-size:.8rem;color:var(--tx-muted);font-variant-numeric:tabular-nums}
-.z6v .z6v-hinweis{margin:0;font-size:.85rem;line-height:1.45;color:var(--tx-body)}
+.z6v .z6v-li>span:last-child{font-size:var(--fs-md);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.z6v .z6v-hinweis{margin:0;font-size:var(--fs-md);line-height:1.45;color:var(--tx-body)}
 .z6v .z6v-hinweis[data-ton=warn]{color:var(--st-warn)}
-.z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:.88rem;color:var(--tx-body)}
-.z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:.8rem}
+.z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:var(--fs-lg);color:var(--tx-body)}
+.z6v .z6v-schaetz{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px dashed var(--linie);font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted);white-space:nowrap}
+.z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:var(--fs-md)}
 @media(max-width:640px){.z6v .z6v-kopf,.z6v .z6v-teil{padding-inline:16px}}
 `;
 
 const kurzTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 
 /** Le calcul pur (bancs) : `q` = ce que l'hôte donne ; les deux fabriques sont celles de l'app (injectables). */
-export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date() }) {
+export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date(), lvTracker = null, lvDaten = null, zaehlen = null }) {
   const vw = (q && q.vw) || {};
   let bedarf = null, abl = null;
   try {
@@ -63,12 +69,30 @@ export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date() }
     abl = vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
       dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, jetzt });
   } catch { abl = null; }
-  return { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) };
+  const raus = { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) };
+  // Z1 fix 4 : seulement quand la fabrique les donne (clé AN) — AUS, le résultat d'hier, à la clé près.
+  if (typeof lvTracker === "function") {
+    let tr = null;
+    try { tr = lvDaten && Array.isArray(lvDaten.projekte) ? lvTracker(lvDaten.projekte, { reg: lvDaten.reg, zuordnung: lvDaten.zuordnung, nachtraege: lvDaten.nachtraege, heute: heute(jetzt) }) : null; } catch { tr = null; }
+    raus.lv = lvMitSchaetzung(lvBisEnde(tr));
+  }
+  if (typeof zaehlen === "function") raus.ungewoehnlich = ungewoehnlich(planReihe(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt), zaehlen));
+  return raus;
 }
+const heute = (jetzt) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(jetzt); } catch { return ""; } };
 
 async function echteFabriken() {
   const [{ bedarfsprognose }, { ablaufVorschau }] = await Promise.all([import("../../../../lib/bedarfsprognose.js"), import("../../../../lib/vorschauAblauf.js")]);
-  return { prognose: bedarfsprognose, vorschau: ablaufVorschau };
+  if (!vbSinneAn()) return { prognose: bedarfsprognose, vorschau: ablaufVorschau };
+  // Z1 fix 4 (clé AN) : la même lecture que la file C2 (lvCockpitLesen) et le même juge (tracker ou lvAlarme) ; le plan compté par weekEinsaetze.
+  const [{ lvCockpitLesen }, { lvAlarmeTracker }, { lvAlarme }, { trackerAn }, { weekEinsaetze }] = await Promise.all([
+    import("../../../projekte/lvCockpit.js"), import("../../../projekte/alarmZentrale.js"), import("../../../projekte/lvLose.js"),
+    import("../../../projekte/trackerEinstellungen.js"), import("../../../../lib/woche.js")]);
+  let lvDaten = null;
+  try { lvDaten = await lvCockpitLesen(); } catch { lvDaten = null; }
+  let tracker = false;
+  try { tracker = trackerAn() === true; } catch { tracker = false; }
+  return { prognose: bedarfsprognose, vorschau: ablaufVorschau, lvDaten, lvTracker: tracker ? lvAlarmeTracker : lvAlarme, zaehlen: (w) => weekEinsaetze(w).length };
 }
 
 /** @param {{ quellen?: Function|null, start?: object|null, fabriken?: Function }} props */
@@ -145,6 +169,40 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
                 </ul>
               )}
           </div>
+          {d.lv ? (
+            <div className="z6v-teil" data-teil="lv">
+              <h4>{tt("LV-Budget bis Projektende")}</h4>
+              {d.lv.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — die Projekte sind nicht geladen.")}</p>
+                : !d.lv.alarme.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Kein LV-Budget läuft vor Projektende aus.")}</p> : (
+                  <ul className="z6v-liste">
+                    {d.lv.alarme.slice(0, ZEIGEN).map((x) => (
+                      <li key={x.id} className="z6v-li" data-lv={x.id}>
+                        <span>{x.titel}{x.geschaetzt ? <span className="z6v-schaetz" title={tt("Hochrechnung bis Projektende, noch nicht gemessen")}>{tt("geschätzt")}</span> : null}</span>
+                        <span>{tt(x.prioritaet === "kritisch" ? "erschöpft" : x.geschaetzt ? "Prognose" : "Alarm")}</span>
+                      </li>
+                    ))}
+                    {d.lv.alarme.length > ZEIGEN ? <li className="z6v-li"><span>{tt("und")} {d.lv.alarme.length - ZEIGEN} {tt("weitere")}</span><span /></li> : null}
+                  </ul>
+                )}
+            </div>
+          ) : null}
+          {d.ungewoehnlich ? (
+            <div className="z6v-teil" data-teil="ungewoehnlich">
+              <h4>{tt("Ungewöhnlich im Wochenplan")}</h4>
+              {d.ungewoehnlich.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p>
+                : d.ungewoehnlich.stand === ZU_WENIG_VERLAUF ? <p className="z6v-hinweis">{tt("Zu wenig Verlauf für einen Vergleich")} ({d.ungewoehnlich.punkte} {tt("von")} {d.ungewoehnlich.mindestens} {tt("Wochen")}).</p>
+                : !d.ungewoehnlich.ausreisser.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Die geplanten Schichten liegen im üblichen Rahmen.")}</p> : (
+                  <ul className="z6v-liste">
+                    {d.ungewoehnlich.ausreisser.slice(0, ZEIGEN).map((x) => (
+                      <li key={x.titel} className="z6v-li" data-ausreisser={x.titel}>
+                        <span>{x.titel} · {x.wert} {tt(x.wert === 1 ? "Schicht" : "Schichten")}</span>
+                        <span>{tt(x.richtung === "hoch" ? "deutlich mehr als üblich" : "deutlich weniger als üblich")}{d.ungewoehnlich.roh && Number.isFinite(d.ungewoehnlich.roh.median) ? ` · ${tt("üblich")} ${Number(d.ungewoehnlich.roh.median).toLocaleString("de-DE", { maximumFractionDigits: 1 })}` : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+            </div>
+          ) : null}
         </>
       ) : null}
     </section>

@@ -18,8 +18,8 @@ import { bandStand, warumKette, fadenObjekt } from "./gesten.js";
 import { modulBandAn } from "./schalter.js";
 import { zwillingMelden } from "./zwillingStand.js";
 import { raccord7An } from "../raccord7/schalter.js";
-import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";
 import { premiumUeberallAn } from "../premium/schalter.js"; import BandPremium from "../premium/BandPremium.jsx";   // Z1 D1 (13.12)
+import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const MAX = 4;
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
@@ -53,7 +53,7 @@ const CSS = `
 .zmb-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .zmb-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .zmb-pille[data-ton=info]{background:var(--st-info-fl);color:var(--st-info)}
-.zmb-pille[data-ton=geplant]{min-height:22px;padding:0 9px;border:1px dashed var(--linie);background:transparent;color:var(--tx-body);font-size:12px;font-weight:650;white-space:nowrap}
+.zmb-pille[data-ton=geplant]{min-height:22px;padding:0 9px;border:1px dashed var(--linie);background:transparent;color:var(--tx-body);font-size:var(--fs-sm);font-weight:650;white-space:nowrap}
 .zmb-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1px solid var(--linie-weich)}
 .zmb-fall{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--linie-weich);min-width:0}
 .zmb-fall:last-child{border-bottom:0;padding-bottom:2px}
@@ -109,7 +109,7 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
   const ein = an === undefined ? modulBandAn() : !!an;
   const [alle, setAlle] = useState(false);
   const [liste, setListe] = useState(!!listeOffen);
-  const s = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]);
+  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);   // Z1 C16 : AUS → s = s0
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
   const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
   useEffect(() => {
@@ -151,10 +151,10 @@ export default function ZwillingModulBand({ view = "", drole = "", welt = null, 
                   <div className="zmb-fall-z">
                     <span className="zmb-pille" data-ton={e.nichtGemessen ? "info" : e.schwere}>{e.anzahl != null && !lohn ? e.anzahl : e.nichtGemessen ? "?" : "!"}</span>
                     <span className="zmb-fall-t">{tt(e.text)}</span>
-                    {!lohn && (e.baustelle || e.tag) ? <span className="zmb-fall-m">{[e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ")}</span> : null}
+                    {!lohn && (e.baustelle || e.tag) ? <span className="zmb-fall-m">{[e.baustelle, e.tag ? tagKurz(e.tag) : ""].filter(Boolean).join(" · ")}</span> : null}{e.imSpiel ? <span className="zmb-pille" data-ton="info" data-imspiel="">{String(e.imSpiel.h).replace(".", ",")} {tt("Std. im Spiel")}</span> : null}
                   </div>
                   <div className="zmb-fall-z">
-                    <Warum e={e} schutz={s.schutz} />
+                    {reste.an ? <BandReste e={e} schutz={s.schutz} plan={reste.plan} faelle={s.faelle} fakten={reste.fakten} go={go} jetzt={jetzt} /> : <Warum e={e} schutz={s.schutz} />}
                     {e.anker && typeof go === "function" ? <button type="button" className="zmb-k" data-geste="oeffnen" onClick={() => gehe(e)}>{tt("Öffnen")}</button> : null}
                     {objekt ? <VerbundenKnopf objekt={objekt} welt={welt} profil={drole} onGehZu={(a) => { if (typeof go === "function" && a && a.view) go(a.view, a.anker ? { anker: a.anker } : undefined); }} /> : null}
                   </div>

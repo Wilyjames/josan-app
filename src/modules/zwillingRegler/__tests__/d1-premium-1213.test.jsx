@@ -48,9 +48,10 @@ describe("① les pièces communes", () => {
   it("ZpStatus : chaque état a sa FORME (svg distinct) et sa couleur (data-stand)", async () => {
     await lade({});
     const T = await import("../premium/Teile.jsx");
-    const formen = T.ZP_STAENDE.map((s) => r(h(T.ZpStatus, { stand: s }, "x")));
-    expect(new Set(formen.map((f) => f.replace(/data-stand="[^"]*"/, ""))).size).toBe(T.ZP_STAENDE.length);
-    for (const [i, s] of T.ZP_STAENDE.entries()) expect(formen[i]).toContain(`data-stand="${s}"`);
+    const { ZP_STAENDE } = await import("../premium/zahl.js");
+    const formen = ZP_STAENDE.map((s) => r(h(T.ZpStatus, { stand: s }, "x")));
+    expect(new Set(formen.map((f) => f.replace(/data-stand="[^"]*"/, ""))).size).toBe(ZP_STAENDE.length);
+    for (const [i, s] of ZP_STAENDE.entries()) expect(formen[i]).toContain(`data-stand="${s}"`);
   });
   it("la feuille zp n'emploie que les jetons de l'app et l'échelle de police", async () => {
     const { ZP_CSS } = await import("../premium/stil.js");
@@ -418,6 +419,26 @@ describe("Mein digitaler Zwilling, vue Büro hors Fokus (tagesbericht/components
     const { default: MZ } = await import("../../tagesbericht/components/MeinZwilling.jsx");
     const html = r(h(MZ, { ...PROPS, start: D }));
     expect(html).not.toContain('data-zp="1213"');
+  });
+});
+
+describe("Bilanz der Woche (smart/components/BilanzSchirm.jsx)", () => {
+  const B = { stand: "gemessen", vollstaendig: true, zeitraum: { von: "2026-12-07", bis: "2026-12-13" },
+    angenommen: { gelesen: true, liste: [{ id: "a1", text: "Schicht ohne Besetzung" }] }, verschwunden: { gelesen: true, liste: [] },
+    vertagt: { gelesen: true, liste: [] }, abgelehnt: { gelesen: true, liste: [] }, geschlossen: { gelesen: false, liste: [] } };
+  it("AUS : l'écran d'hier (bz)", async () => {
+    await lade({});
+    const { default: BS } = await import("../../smart/components/BilanzSchirm.jsx");
+    expect(r(h(BS, { bilanz: B }))).toContain('class="bz card"');
+  });
+  it("AN : cinq tuiles (liste non lue = « nicht gemessen », jamais 0), les listes vides en UNE ligne (plus de « Nichts in diesem Zeitraum » ×3)", async () => {
+    await lade(P);
+    const { default: BS } = await import("../../smart/components/BilanzSchirm.jsx");
+    const html = r(h(BS, { bilanz: B }));
+    expect(html.match(/class="zp-zahl"/g)).toHaveLength(5);
+    expect(html).toMatch(/Mit Entscheidung geschlossen<\/span><b>nicht gemessen<\/b>/);
+    expect((html.match(/nichts in diesem Zeitraum/g) || []).length).toBe(1);
+    sauber(html);
   });
 });
 

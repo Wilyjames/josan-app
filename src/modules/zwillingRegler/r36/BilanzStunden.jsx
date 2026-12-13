@@ -7,7 +7,7 @@ import { tt } from "../../../i18n.js";
 import { r36An } from "./schalter.js";
 import { gerettet, gerettetText } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
-import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium, LueckePremium, VorschlagPremium, GerettetPremium, RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
+import { premiumUeberallAn } from "../premium/schalter.js"; import { GerettetPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 /** @param {{ bilanz?: object, vorher?: Array, an?: boolean }} p — `bilanz` : `bilanzDerWoche(...)` ; `vorher` : la photo. */
 export default function BilanzStunden({ bilanz = null, vorher = null, an = undefined }) {

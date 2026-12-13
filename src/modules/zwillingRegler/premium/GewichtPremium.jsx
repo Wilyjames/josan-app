@@ -4,7 +4,8 @@
 // Monde non déposé : « noch nicht gelesen », jamais 0.
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { Zp, ZpKarte, ZpKopf, ZpBalken, ZpLeer, ZpFuss, zpStunden } from "./Teile.jsx";
+import { Zp, ZpKarte, ZpKopf, ZpBalken, ZpLeer, ZpFuss } from "./Teile.jsx";
+import { zpStunden } from "./zahl.js";
 
 const last = (l) => (l.stunden != null ? `${l.geschaetzt ? "≈ " : ""}${zpStunden(l.stunden)} h` : `${l.faelle} ${tt(l.faelle === 1 ? "Fall" : "Fälle")}`);
 
