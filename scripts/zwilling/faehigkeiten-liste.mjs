@@ -88,8 +88,9 @@ Schirme mit den wenigsten Fähigkeiten (${min}): ${wenigste}.
 - **11 Lernen** — nur die Lektion aus der Erfahrung in der Wirkungsvorschau (Gedächtnis); dass der Zwilling seine Schwellen
   selbst korrigiert, ist auf keinem Schirm belegt.
 - **3, 4, 5, 8** — nur aus Verhalten (\`codiert: true\`, Register \`src/modules/zwillingRegler/verhalten/register.js\`), Tabelle unten.
-- **9 Handeln** — überall geplant: kein Modulschirm führt nach Autonomiestufe aus; die Stufen (\`src/lib/ketten/eineHand.js\`)
-  gelten für Ketten, Daueraufträge und Netz.
+- **9 Handeln** — nur \`ln\`: „Unterschrift anfordern“ (Regel ln_unterschrift_fehlt) läuft selbst ab Stufe 3 der Katalogzeile
+  der Aktion (ebf8ef5cfe, eine Hand, Anker art='band'), einmal, im Verlauf, mit Rückgängig — nur bei offenem LN-Postfach.
+  Sonst geplant: die beste Aktion öffnet nur ihre Stelle (\`verhalten/bandHandeln.js\`, Schalter zwilling:band_handeln_1213).
 - **12 Antworten & Üben** — überall geplant: „Frage an Josan“ steht im Josan-Knopf der App-Hülle, Üben auf einer Kopie ist
   nicht belegt.
 - Verhalten, die auf einem Schirm montiert sind, ohne dass seine Phrase sie ankündigt: ${zusatz}.

@@ -5,7 +5,8 @@
 //  la seule main (eineHandLesen) n'est lue que pour un fait qui a une écriture et un inverse ; puis l'action part une fois,
 //  au Verlauf, avec « Rückgängig ». Übung / démo / harnais : jamais.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { bandKontextAbonnieren, bandKontextStand } from "./bandKontext.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { DEMO, istGlobalDemo } from "../../../lib/storage.js";
 import { harnischOhneNetz, demoWeltOhneNetz } from "../../../lib/demoWeltNetz.js";
@@ -34,7 +35,7 @@ async function verlaufHat(schluessel) {
  * Pas d'écriture du module pour ce fait, domaine interdit, Übung, clé éteinte : null SANS aucun appel (ni seule main, ni Verlauf).
  */
 export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, uebung = bandHandelnUebung(), view = "", schutz = null,
-  fakt = null, profil = "", handlungen = BAND_HANDLUNGEN, lesen = eineHandLesen, verlauf = logEreignis, hat = verlaufHat } = {}) {
+  fakt = null, profil = "", handlungen = BAND_HANDLUNGEN, lesen = eineHandLesen, verlauf = logEreignis, hat = verlaufHat, ctx = {} } = {}) {
   if (!an || !bandAn || !fakt) return null;
   const basis = { an, bandAn, uebung, view, schutz, fakt, handlungen };
   const vorab = bandHandelnPruefen({ ...basis, hand: { an: true, kette: {} } });
@@ -43,8 +44,8 @@ export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, ue
   try { hand = await lesen(); } catch { hand = null; }
   const p = bandHandelnPruefen({ ...basis, hand });
   if (!p.darf) return null;
-  const r = await bandHandelnAusfuehren(p, { view, fakt, verlauf, verlaufHat: hat, rolle: profil });
-  return r.lief ? { text: (p.handlung && p.handlung.text) || fakt.text || "", rueckgaengig: r.rueckgaengig, pruefung: p, schluessel: r.schluessel } : null;
+  const r = await bandHandelnAusfuehren(p, { view, fakt, verlauf, verlaufHat: hat, rolle: profil, ctx });
+  return r.lief ? { text: (p.handlung && p.handlung.text) || fakt.text || "", grenze: (p.handlung && p.handlung.grenze) || "", rueckgaengig: r.rueckgaengig, pruefung: p, schluessel: r.schluessel } : null;
 }
 
 /** → null | { text, rueckgaengig } (seulement quand une action est partie seule sur cet écran). AUS : null, aucun effet. */
@@ -52,12 +53,13 @@ export function useBandHandeln({ bandAn = false, view = "", schutz = null, fakt 
   const an = bandHandelnAn();
   const [erg, setErg] = useState(null);
   const id = fakt && fakt.id;
+  const kontext = useSyncExternalStore(bandKontextAbonnieren, bandKontextStand, bandKontextStand);   // l'écran du module inscrit ses entrées : on rejuge
   useEffect(() => {
     if (!an || !bandAn || !fakt) return undefined;
     let lebt = true;
     bandHandelnLauf({ an, bandAn, view, schutz, fakt, profil }).then((r) => { if (lebt && r) setErg(r); }).catch(() => {});
     return () => { lebt = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [an, bandAn, view, schutz, id, profil]);
+  }, [an, bandAn, view, schutz, id, profil, kontext]);
   return an ? erg : null;
 }

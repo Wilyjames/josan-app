@@ -6,8 +6,11 @@
 //   ③ niveau ≥ 3 + écriture du module + inverse sûr → part UNE fois, Verlauf écrit, « Rückgängig » offert
 //   ④ sans inverse sûr → jamais seule ; domaines interdits (paie, absences, santé, accident, Lohn-Prüfassistent) → jamais
 //   ⑤ Übung / démo → jamais
-//   ⑥ l'état réel : BAND_HANDLUNGEN est vide → aucun écran ne gagne la capacité 9 ; le clic « Zuerst » n'écrit rien
+//   ⑥ l'état réel : UNE action reliée (ln_unterschrift_fehlt, écran ln) → seul ln gagne la capacité 9 ; le clic « Zuerst » n'écrit rien
+//      (tour 3, accord Z1 : l'assertion « BAND_HANDLUNGEN est vide » d'hier devient « exactement cette entrée »)
 //   ⑦ les lignes eig=true du catalogue ne sont pas touchées
+//   ⑧ l'action RÉELLE « Unterschrift anfordern » : part seule au niveau ≥ 3 (clé 'band' de la seule main), reste un clic
+//      en dessous, sans écran ouvert, sans droit, ou si la Glocke existe déjà ; Rückgängig retire ce qu'elle a posé
 //  Les « écritures du module » de ③ sont des DOUBLURES de banc : elles prouvent le mécanisme, pas un écran réel.
 // ============================================================
 import fs from "node:fs";
@@ -34,6 +37,9 @@ import {
 } from "../verhalten/bandHandeln.js";
 import { bandHandelnLauf, bandHandelnAn } from "../verhalten/useBandHandeln.js";
 import { faehigkeitenJeAnsicht } from "../verhalten/faehigkeiten.js";
+import { bandKontextSetzen, _bandKontextLeeren } from "../verhalten/bandKontext.js";
+import { LN_UNTERSCHRIFT, LN_UNTERSCHRIFT_KATALOG } from "../verhalten/bandHandlungLn.js";
+import { unterschriftAnfordern, unterschriftGlocken } from "../../ln/unterschriftAnfordern.js";
 import { ZWILLING_GESCHUETZT } from "../../../lib/entscheidungen.js";
 
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
@@ -51,7 +57,7 @@ function doublure({ ohneUmkehr = false, views = ["ln"] } = {}) {
 }
 const basis = (x = {}) => ({ an: true, bandAn: true, uebung: false, view: "ln", schutz: null, fakt: fall("ln_fehlt:a"), ...x });
 
-beforeEach(() => { KARTE.an = new Set(); _einmalJeTabVergessen(); });
+beforeEach(() => { KARTE.an = new Set(); _einmalJeTabVergessen(); _bandKontextLeeren(); });
 
 describe("① AUS = hier", () => {
   it("clé absente : la bande rend exactement la même chose qu'avec la seule clé de la bande", () => {
@@ -205,10 +211,19 @@ describe("⑤ Übung / démo → jamais", () => {
   });
 });
 
-describe("⑥ l'état réel : aucun écran ne gagne la capacité 9", () => {
-  it("BAND_HANDLUNGEN est vide ; aucune vue n'a d'action exécutable", () => {
-    expect(Object.keys(BAND_HANDLUNGEN)).toEqual([]);
-    expect(bandHandelnViews()).toEqual([]);
+describe("⑥ l'état réel : seul l'écran ln gagne la capacité 9", () => {
+  it("BAND_HANDLUNGEN = exactement « Unterschrift anfordern » ; seule la vue ln a une action exécutable", () => {
+    expect(Object.keys(BAND_HANDLUNGEN)).toEqual(["ln_unterschrift_fehlt"]);
+    expect(BAND_HANDLUNGEN.ln_unterschrift_fehlt).toBe(LN_UNTERSCHRIFT);
+    expect(bandHandelnViews()).toEqual(["ln"]);
+  });
+  it("la ligne de l'action (ebf8ef5cfe) est une « aktion » eig=false, rattachée art='band' par la migration 740200", () => {
+    const kat = JSON.parse(lies("docs/ZWILLING-1213/KATALOG-1213.json"));
+    const z = kat.find((x) => x.id === LN_UNTERSCHRIFT_KATALOG);
+    expect(z).toMatchObject({ art: "aktion", eig: false });
+    const mig = lies("supabase/migrations/20261213740200_zwilling_band_eine_hand.sql");
+    expect(mig).toMatch(/select 'band', 'ln_unterschrift_fehlt', k\.id, true/);
+    expect(mig).toMatch(/where k\.id = 'ebf8ef5cfe' and k\.herkunft is distinct from 'inhaberin'/);
   });
   it("le clic « Zuerst » de la bande n'écrit rien : il ouvre l'ancre (go)", () => {
     const band = lies("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx");
@@ -222,7 +237,7 @@ describe("⑥ l'état réel : aucun écran ne gagne la capacité 9", () => {
     anker.add("eb9e8e1432");   // la ligne du Dauerauftrag
     for (const [regel, a] of Object.entries(REGEL_AUSLOESER)) expect(anker.has(a.id), regel).toBe(false);
   });
-  it("le monde réel, clé allumée : rien ne part, aucune lecture de la seule main", async () => {
+  it("le monde réel, clé allumée, aucun écran du module ouvert : rien ne part, aucune lecture de la seule main", async () => {
     KARTE.an = new Set([MODUL_BAND_SCHALTER, BAND_HANDELN_SCHALTER]);
     const lesen = vi.fn(async () => handMit(4));
     for (const regel of Object.keys(REGEL_AUSLOESER)) {
@@ -249,3 +264,112 @@ describe("⑦ catalogue", () => {
     for (const [regel, a] of Object.entries(REGEL_AUSLOESER)) if (a.eig) expect(kat.find((z) => z.id === a.id).eig, regel).toBe(true);
   });
 });
+
+// ⑧ ---------------------------------------------------------------------------------------------------------------------
+const DOSSIER = { id: "d-1", wurzel: "w-1", version: 2, dokumentId: "dok-1", aktion: { code: "unterschrift_anfordern" } };
+const DOKUMENT = { id: "dok-1", wurzel: "w-1" };
+const EMPF = [{ an: "profil-a", name: "Sakra A" }, { an: "profil-b", name: "Sakra B" }];
+const handBand = (stufe, katalog_id = LN_UNTERSCHRIFT_KATALOG) => ({ an: true, kette: {}, modell: {}, dauerauftrag: null,
+  band: { ln_unterschrift_fehlt: { katalog_id, stufe, grenze: null } } });
+const unterschriftFall = () => fall("ln_unterschrift_fehlt:d-1", { regel: "ln_unterschrift_fehlt", text: "Unterschrift oder Seite fehlt" });
+/** Le module réel (unterschriftAnfordern, unterschriftGlocken) ; seuls la boîte aux Glocken et les destinataires sont doublés. */
+function modulDoublure({ schon = [] } = {}) {
+  const kasten = [...schon];
+  const repo = {
+    meldungenVomTyp: vi.fn(async () => kasten.slice()),
+    sende: vi.fn(async (g) => { kasten.push(g); return true; }),
+    zurueckziehenAlle: vi.fn(async (ids) => { const weg = new Set(ids); for (let i = kasten.length - 1; i >= 0; i--) if (weg.has(kasten[i].id)) kasten.splice(i, 1); return { entfernt: ids.length }; }),
+  };
+  return { kasten, repo, module: { unterschriftAnfordern, unterschriftGlocken, dokumentEmpfaenger: () => EMPF, einsaetzeDesDokuments: () => [], repo } };
+}
+const lnOffen = (x = {}) => bandKontextSetzen("ln", "ln_unterschrift_fehlt", (f) => (f.id === "ln_unterschrift_fehlt:d-1"
+  ? { dossier: DOSSIER, dokument: DOKUMENT, data: {}, text: "Leistungsnachweis: Baustelle X · v2\nUnterschrift fehlt", ...x } : null));
+
+describe("⑧ l'action réelle « Unterschrift anfordern »", () => {
+  const lauf = (m, x = {}) => bandHandelnLauf({ an: true, bandAn: true, uebung: false, view: "ln", schutz: null, fakt: unterschriftFall(),
+    verlauf: vi.fn(async () => ({})), hat: async () => false, ctx: { module: m.module }, ...x });
+
+  it("niveau 3 : part seule (les Glocken du module, ids déterministes), une ligne au Verlauf, Rückgängig les retire", async () => {
+    lnOffen();
+    const m = modulDoublure();
+    const verlauf = vi.fn(async () => ({}));
+    const erg = await lauf(m, { lesen: async () => handBand(3), verlauf });
+    expect(erg).not.toBe(null);
+    expect(erg.pruefung).toMatchObject({ darf: true, stufe: 3, katalog_id: LN_UNTERSCHRIFT_KATALOG });
+    expect(erg.grenze).toMatch(/Push-Nachricht.*nicht zurückholen/);   // accord Z1 : la limite est dite à l'écran
+    expect(m.kasten.map((g) => g.id)).toEqual(["ln-unterschrift:w-1:v2:profil-a", "ln-unterschrift:w-1:v2:profil-b"]);
+    expect(m.kasten.every((g) => g.typ === "ln_unterschrift_angefordert")).toBe(true);
+    expect(verlauf).toHaveBeenCalledWith(expect.objectContaining({ aktion: BAND_HANDELN_VERLAUF.gehandelt, details: expect.objectContaining({ katalog_id: LN_UNTERSCHRIFT_KATALOG, stufe: 3 }) }));
+    expect(await erg.rueckgaengig()).toEqual({ zurueck: true });
+    expect(m.kasten).toEqual([]);
+    expect(m.repo.zurueckziehenAlle).toHaveBeenCalledWith(["ln-unterschrift:w-1:v2:profil-a", "ln-unterschrift:w-1:v2:profil-b"]);
+    expect(await erg.rueckgaengig()).toMatchObject({ zurueck: false, grund: "schon" });
+  });
+  it("niveaux 1 et 2 : reste un clic — rien n'est envoyé", async () => {
+    for (const s of [1, 2]) {
+      _einmalJeTabVergessen(); lnOffen();
+      const m = modulDoublure();
+      expect(await lauf(m, { lesen: async () => handBand(s) })).toBe(null);
+      expect(m.repo.sende).not.toHaveBeenCalled();
+    }
+  });
+  it("le niveau est celui de la ligne de l'ACTION : une autre ligne, ou la clé 'band' absente → ohne Zeile", async () => {
+    lnOffen();
+    const m = modulDoublure();
+    expect(await lauf(m, { lesen: async () => handBand(4, "0000000000") })).toBe(null);
+    expect(await lauf(m, { lesen: async () => ({ an: true, kette: {}, modell: {} }) })).toBe(null);
+    expect(m.repo.sende).not.toHaveBeenCalled();
+  });
+  it("écran LN fermé, ou résolveur sans ce dossier (pas le droit, pas de document) : aucun appel, reste un clic", async () => {
+    const m = modulDoublure();
+    const lesen = vi.fn(async () => handBand(4));
+    expect(await lauf(m, { lesen })).toBe(null);
+    const weg = bandKontextSetzen("ln", "ln_unterschrift_fehlt", () => null);
+    expect(await lauf(m, { lesen })).toBe(null);
+    weg();
+    expect(lesen).not.toHaveBeenCalled();
+    expect(m.repo.sende).not.toHaveBeenCalled();
+  });
+  it("une Glocke de même id existe déjà (envoyée à la main) : rien ne part, rien n'est retiré", async () => {
+    lnOffen();
+    const m = modulDoublure({ schon: [{ id: "ln-unterschrift:w-1:v2:profil-b", typ: "ln_unterschrift_angefordert" }] });
+    expect(await lauf(m, { lesen: async () => handBand(4) })).toBe(null);
+    expect(m.repo.sende).not.toHaveBeenCalled();
+    expect(m.repo.zurueckziehenAlle).not.toHaveBeenCalled();
+    expect(m.kasten).toHaveLength(1);
+  });
+  it("envoi interrompu : ce qui est parti est retiré, pas de Verlauf, pas de Rückgängig", async () => {
+    lnOffen();
+    const m = modulDoublure();
+    let n = 0;
+    m.repo.sende = vi.fn(async (g) => { if (++n === 2) throw new Error("netz"); m.kasten.push(g); return true; });
+    const verlauf = vi.fn(async () => ({}));
+    expect(await lauf(m, { lesen: async () => handBand(4), verlauf })).toBe(null);
+    expect(m.kasten).toEqual([]);
+    expect(verlauf).not.toHaveBeenCalled();
+  });
+  it("une seule fois par fait (onglet), et jamais en Übung", async () => {
+    lnOffen();
+    const m = modulDoublure();
+    expect(await lauf(m, { lesen: async () => handBand(3) })).not.toBe(null);
+    expect(await lauf(m, { lesen: async () => handBand(3) })).toBe(null);
+    _einmalJeTabVergessen();
+    const m2 = modulDoublure();
+    expect(await lauf(m2, { lesen: async () => handBand(4), uebung: true })).toBe(null);
+    expect(m2.repo.sende).not.toHaveBeenCalled();
+  });
+  it("LnPostfach inscrit les entrées de SON bouton (même dossier, document, données, texte), droit « korrektur » exigé", () => {
+    const src = lies("src/modules/ln/components/LnPostfach.jsx");
+    expect(src.split("\n")).toHaveLength(1308);
+    expect(src).toContain('bandKontextSetzen("ln", "ln_unterschrift_fehlt", (fakt) =>');
+    expect(src).toContain("!rechte.korrektur.darf) return null;");
+    expect(src).toContain("x.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN");
+    expect(src).toContain("return dokument ? { dossier: d, dokument, data, text: anfrageVon(d) } : null;");
+  });
+  it("la trace « Vom Zwilling erledigt » dit la limite à côté de « Rückgängig » (accord Z1)", () => {
+    const band = lies("src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx");
+    expect(band).toContain('{h.grenze ? <span className="zmb-fall-m" data-geste="rueckgaengig-grenze" style={GRENZE_STIL}>{" "}{tt(h.grenze)}</span> : null}');
+    expect(LN_UNTERSCHRIFT.grenze).toBe("Rückgängig entfernt die Glocke in der App; eine Push-Nachricht, die schon angezeigt wurde, lässt sich nicht zurückholen.");
+  });
+});
+
