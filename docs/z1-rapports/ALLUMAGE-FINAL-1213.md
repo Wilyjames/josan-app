@@ -181,10 +181,11 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) ;
    - `20261213696150`, `20261213696200`, `20261213696300` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d) — numéros antérieurs ; à poser avec sa branche ;
    - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; contrainte des sortes corrigée en union avec 730400 (conflit trouvé par t6 69502c7702, HF3 fait foi) ;
-   - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro NON réservé par Z1 (à confirmer) ;
+   - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
+   - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — pas encore poussée.
 
-Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/18, seul rouge 730500 (search_path) ; à auditer : 730400 corrigée (union des sortes), 700000 (F2b via HF3), 730500 corrigée, 730900, 731000, 740100 ; 730600 conforme (t6, + 2328ebb9c3).
+Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/19 (Q7o edc3212fc2) : rouges 730500 (search_path) et la sorte « plan » (730400 × 700000) ; à auditer : 730400 corrigée (union des sortes), 700000 (F2b via HF3), 730500 corrigée, 730900, 731000, 740100 ; 730600 conforme (t6, + 2328ebb9c3).
 
 Toutes les clés neuves vont en pose 2, sauf la clé propre de la ligne 163 (Notation → classement des candidats, t3) : elle reste éteinte et son allumage est la décision de la propriétaire (Z1, 14:53). `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
 
