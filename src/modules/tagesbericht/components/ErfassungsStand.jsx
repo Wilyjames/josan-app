@@ -234,6 +234,6 @@ export default function ErfassungsStand({ heute: heuteVorgabe, konto = null, sta
     <ErfassungsStandAnsicht art={art} onArt={(x) => { setArt(x); setVorschau(null); setMeldung(null); }}
       stand={stand} laedt={laedt} fehler={fehler} namen={namen} ich={ich} vorschau={vorschau}
       onVorschau={(id) => { setMeldung(null); setVorschau(id); }} onSenden={senden} onAbbrechen={() => setVorschau(null)}
-      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn} vormonat={standVormonat(heute, tagesberichtStandMonatAn())} /* M9 (01.12) : + vormonat (hier : sans) */ />
+      onNachtragen={nachtragen} laeuft={laeuft} meldung={meldung} bandAn={bandAn || typeof onLage === "function" /* HF4 : la Lage premium porte le titre */} vormonat={standVormonat(heute, tagesberichtStandMonatAn())} /* M9 (01.12) : + vormonat (hier : sans) */ />
   );
 }
