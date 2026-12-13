@@ -161,7 +161,7 @@ describe("④ #55 / Mission 195 · chaque appelant reçoit les rangs 2 et 3", ()
     const fs = await import("node:fs");
     const path = await import("node:path");
     const dir = path.resolve(__dirname, "..");
-    for (const f of ["leitstand/ReglerVoll.jsx", "reglerPremium/GliederPremium.jsx", "leitstand/ProfilZieleVoll.jsx"]) {
+    for (const f of ["leitstand/ReglerF2b.jsx", "reglerPremium/GliederPremium.jsx", "leitstand/ProfilZieleVoll.jsx"]) {   // Z1 fusion HF3 F2B (13.12) : le calcul du Regler est passé de ReglerVoll à GliederVoll (ReglerF2b.jsx), que ReglerVoll monte
       const s = fs.readFileSync(path.join(dir, f), "utf8");
       expect(s, f).toMatch(/sollJeGliederVoll\([^;]*q1SollOptionen\(/);
     }
