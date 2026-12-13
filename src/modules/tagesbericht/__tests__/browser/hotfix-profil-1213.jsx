@@ -6,6 +6,8 @@
 //                Projekt-Controlling) ; APRÈS (?an=1, fix:nur_hauptprofil_1213) : plus aucune — il reste SES étapes.
 //  ?p=material : un compte Materialwirtschaft avec Fuhrpark en secondaire (Träger Fuhrpark) : APRÈS, il reçoit les étapes Fuhrpark.
 //  ?p=leer     : rien en cours (état vide).
+//  ?s=traeger : l'onglet « Träger » de la Verteilung (Fuhrpark, Kraftstoff, Unterkunft, Fahrgemeinschaft, Statistiker sans
+//                profil principal ; ?an=1 : les choix de la propriétaire saisis, sauf Unterkunft — « Ohne Hauptträger »).
 //  ?an=1 : clé serveur simulée (catalogue filtré) + zwilling:fokus_premium_1213 · ?dark=1 : sombre.
 // ============================================================
 import { createRoot } from "react-dom/client";
@@ -14,6 +16,7 @@ import { setDemo } from "../../../../lib/storage.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import MeinZwilling from "../../components/MeinZwilling.jsx";
+import { VerteilungPanel } from "../../../zwillingRegler/components/VerteilungRegler.jsx";
 
 const q = new URLSearchParams(location.search);
 const AN = q.get("an") === "1";
@@ -69,7 +72,32 @@ const DATEN = {
 const NETZ = { master: NETZ_MASTER, material: NETZ_MATERIAL, leer: [] };
 const KAT = { master: AN ? [] : KATALOG_ALT, material: AN ? KATALOG_MATERIAL : KATALOG_ALT.slice(0, 3), leer: [] };
 
-createRoot(document.getElementById("root")).render(
+const KONTEN = [["c1", "Konto Geschäftsführung 1", "chefin"], ["c2", "Konto Geschäftsführung 2", "chefin"], ["m1", "Konto Administrator 1", "master"],
+  ["m2", "Konto Administrator 2", "master"], ["e1", "Konto Einsatzleitung 1", "einsatzleiter"], ["l1", "Konto Lohn", "lohn"],
+  ["ma1", "Konto Material 1", "material"], ["ma2", "Konto Material 2", "material"], ["pm", "Konto Projekte", "projektmanager"],
+  ["v1", "Konto Verwaltung 1", "verwaltung"], ["v2", "Konto Verwaltung 2", "verwaltung"]].map(([id, name, drole]) => ({ id, name, drole }));
+const T = (profil, quelle, konten, haupt, neben, gewaehlt = []) => ({ profil, quelle, konten, ohne_haupttraeger: quelle === "ohne", haupt, neben,
+  gewaehlt: gewaehlt.map((konto) => ({ konto, am: "2026-12-13T08:00:00Z" })) });
+const TRAEGER = { darf_regeln: true, konten: KONTEN, profile: [
+  T("master", "haupt", ["m1", "m2"], 2, 1), T("chefin", "haupt", ["c1", "c2"], 2, 3), T("teamleiter", "haupt", ["e1"], 1, 2),
+  T("einsatzleiter", "haupt", ["e1"], 1, 2),
+  AN ? T("statistiker", "inhaberin", ["m2"], 0, 4, ["m2"]) : T("statistiker", "neben", ["pm"], 0, 4),
+  AN ? T("kraftstoff", "inhaberin", ["ma2", "v1"], 0, 3, ["ma2", "v1"]) : T("kraftstoff", "neben", ["ma2", "v1"], 0, 3),
+  AN ? T("fuhrpark", "inhaberin", ["ma1"], 0, 3, ["ma1"]) : T("fuhrpark", "neben", ["ma1", "ma2"], 0, 3),
+  T("verwaltung", "haupt", ["v1", "v2"], 2, 1), T("lohn", "haupt", ["l1"], 1, 2), T("material", "haupt", ["ma1", "ma2"], 2, 2),
+  T("lnb", "haupt", ["e1"], 1, 3), T("projektmanager", "haupt", ["pm"], 1, 2),
+  AN ? T("unterkunft", "ohne", [], 0, 1) : T("unterkunft", "ohne", [], 0, 1),
+  AN ? T("fahrgemeinschaft", "inhaberin", ["e1"], 0, 2, ["e1"]) : T("fahrgemeinschaft", "neben", ["e1", "v1"], 0, 2),
+  T("qm", "haupt", ["v2"], 1, 2)] };
+
+if (q.get("s") === "traeger") {
+  createRoot(document.getElementById("root")).render(
+    <VerteilungPanel start={{ zeilen: [], vertretungen: [], verlauf: [], anker: [], darf_regeln: true }} traegerAn tStart={TRAEGER}
+      tLesen={async () => TRAEGER} tSetzen={async () => ({ konten: [] })} />,
+  );
+  setTimeout(() => { const b = document.querySelector("[data-tab=traeger]"); if (b) b.click(); }, 50);
+} else {
+  createRoot(document.getElementById("root")).render(
   <div className="shell">
     <aside className="side no-print" aria-label="Menü (Attrappe)" />
     <main className="main">
@@ -81,3 +109,4 @@ createRoot(document.getElementById("root")).render(
     </main>
   </div>,
 );
+}

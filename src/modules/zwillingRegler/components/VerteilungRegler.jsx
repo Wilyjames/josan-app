@@ -18,6 +18,8 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { katalogLesen, zeileSetzen, vertretungSetzen, refusText, REFUS_SONST } from "../laden.js";
+import { nurHauptprofilAn, traegerLesen, traegerSetzen } from "../traeger.js";   // Z1 HOTFIX 2 : fix:nur_hauptprofil_1213 (AUS : pas d'onglet)
+import TraegerTab from "./TraegerTab.jsx";
 
 export const VR_TITEL = "Verteilung nach Katalog";
 export const VR_SATZ = "Wer welche Entscheidung, Aktion und Meldung der App bekommt — eine Tabelle für alle Module.";
@@ -144,7 +146,8 @@ export function VerteilungKarte({ lesen = katalogLesen, setzen = zeileSetzen, vS
 }
 
 /** Le panneau plein écran. */
-export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, schliessen = () => {}, start = null } = {}) {
+export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vSetzen = vertretungSetzen, schliessen = () => {}, start = null,
+  traegerAn = nurHauptprofilAn(), tLesen = traegerLesen, tSetzen = traegerSetzen, tStart = null } = {}) {
   const [daten, setDaten] = useState(start);
   const [tab, setTab] = useState("zeilen");
   const [meldung, setMeldung] = useState(null);
@@ -189,7 +192,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
             </ul>
           ) : null}
           <div className="zvr-tabs" role="tablist" aria-label={tt("Bereiche")}>
-            {[["zeilen", "Zeilen"], ["vertretung", "Vertretung"], ["verlauf", "Verlauf"]].map(([k, l]) => (
+            {[["zeilen", "Zeilen"], ...(traegerAn ? [["traeger", "Träger"]] : []), ["vertretung", "Vertretung"], ["verlauf", "Verlauf"]].map(([k, l]) => (
               <button key={k} type="button" role="tab" className="zvr-tab" aria-selected={tab === k} data-tab={k} onClick={() => { setTab(k); setMeldung(null); }}>{tt(l)}</button>
             ))}
           </div>
@@ -206,6 +209,7 @@ export function VerteilungPanel({ lesen = katalogLesen, setzen = zeileSetzen, vS
           {ok && tab === "zeilen" ? <Zeilen zeilen={zeilen} darf={darf} setzen={setzen} melden={setMeldung} neu={laden} /> : null}
           {ok && tab === "vertretung" ? <Vertretungen liste={daten.vertretungen || []} darf={darf} vSetzen={vSetzen} melden={setMeldung} neu={laden} /> : null}
           {ok && tab === "verlauf" ? <Verlauf liste={daten.verlauf || []} zeilen={zeilen} /> : null}
+          {ok && traegerAn && tab === "traeger" ? <TraegerTab lesen={tLesen} setzen={tSetzen} melden={setMeldung} start={tStart} /> : null}
         </div>
       </div>
     </div>
