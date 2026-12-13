@@ -5,8 +5,7 @@
 //  La règle vit dans schadenMelden.js ; la porte la rejuge.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
-import { tt } from "../../../i18n.js";
-import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fuhrparkRepository } from "../repository.js";

@@ -14,8 +14,7 @@
 //     Selbstbeteiligung d'un Unfall.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
-import { tt } from "../../../i18n.js";
-import ZeitFeld from "../../../components/ZeitFeld.jsx";
+import { tt } from "../../../i18n.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";
 import { frage } from "../../../lib/frage.js";
 import { clean, euro } from "../../../lib/format.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";

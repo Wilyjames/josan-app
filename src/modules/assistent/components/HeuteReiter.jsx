@@ -18,8 +18,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { DAUER_STAND } from "../../../lib/assistent/dauerauftraege.js";
 import { rhythmusWorte, WOCHENTAGE } from "../../../lib/assistent/heute.js";
 // Clause 459 : la liste de choix de la maison, jamais un select natif.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js";
-import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import VorbereitungenServer from "./VorbereitungenServer.jsx"; import { dauerauftragServerAn } from "../dauerauftragServer.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 const datum = (iso) => {
   const d = new Date(String(iso || ""));

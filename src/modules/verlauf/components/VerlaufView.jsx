@@ -54,8 +54,7 @@ import { aktionLabel as aktionText } from "../aktionen.js";
 // Proprietaire, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
-import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";
-import MonatFeld from "../../../components/MonatFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
+import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 // Le nom lisible d'un domaine — un code inconnu se lit quand même
 // (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.

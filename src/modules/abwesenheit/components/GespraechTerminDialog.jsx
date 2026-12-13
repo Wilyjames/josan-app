@@ -10,9 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
-import { gespraechMaEingabe } from "../gespraechTermin.js";
-import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : plus de datetime-local natif (gabarit du navigateur, pas en allemand)
-import ZeitFeld from "../../../components/ZeitFeld.jsx";
+import { gespraechMaEingabe } from "../gespraechTermin.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : plus de datetime-local natif (gabarit du navigateur, pas en allemand)
 
 const GESPRAECH_ORT_MAX = 60;   // la borne du serveur (gespraech_termin_ma_anlegen)
 

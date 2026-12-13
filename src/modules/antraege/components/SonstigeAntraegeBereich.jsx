@@ -16,7 +16,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
 import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
-import {
+import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   /* N2 13.12 : champ de la maison, plus de champ natif */ import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
   antragOffen,
   // 06.09.2026 · S30 — ⑬ l'ordre d'une liste de demandes vit dans le module,
@@ -30,7 +30,6 @@ import {
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
-import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
 import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");

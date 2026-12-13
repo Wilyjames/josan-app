@@ -17,8 +17,7 @@ import { mitPdfWorker } from "../pdfWorker.js";
 import { lfAbschnitt1An } from "../schalter.js";
 import { betraText } from "../hinweisTextBetra.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
 
 const STUFE_CHIP = { abweichung: "kf-chip orange", offen: "kf-chip grau", info: "kf-chip gruen" };
 const STUFE_WORT = { abweichung: "Abweichung", offen: "offen", info: "Hinweis" };
