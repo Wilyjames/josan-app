@@ -148,7 +148,7 @@ const CSS = [
   `${P} [data-anker="assistent.favoriten"] .ja-stumm{margin:0;padding:var(--sp-6) var(--sp-5);border:1px dashed var(--linie);border-radius:var(--r-m);background:var(--grund);font-size:var(--fs-md);font-weight:600;color:var(--tx-muted);text-align:center}`,
 
   // ---------- TÉLÉPHONE ----------
-  `@media (max-width:600px){${P} .ja-frage{max-width:92%}${P} .ja-antwort,${P} section.jab{padding:var(--sp-4);border-radius:var(--r-m)}${P} .ja-antwort .ja-kopf{font-size:var(--fs-lg)}${P} .ja-start{padding:var(--sp-5) var(--sp-4)}${P} .ja-start-t{font-size:var(--fs-lg)}${P} .jaa-zeile{padding:var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--sp-3))}${P} .jaa-zeile::before{left:var(--sp-4)}${P} .jaa-akt{flex-wrap:nowrap}${P} .jaa-btn{flex:1 1 50%;padding:0 var(--sp-3)}${P} .jar-kz{flex:1 1 100%;align-items:flex-start;margin-left:0;text-align:left}${P} [data-anker="assistent.favoriten"] .ja-zeile{padding-left:var(--sp-4)}}`,
+  `@media (max-width:37.5rem){${P} .ja-frage{max-width:92%}${P} .ja-antwort,${P} section.jab{padding:var(--sp-4);border-radius:var(--r-m)}${P} .ja-antwort .ja-kopf{font-size:var(--fs-lg)}${P} .ja-start{padding:var(--sp-5) var(--sp-4)}${P} .ja-start-t{font-size:var(--fs-lg)}${P} .jaa-zeile{padding:var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + var(--sp-3))}${P} .jaa-zeile::before{left:var(--sp-4)}${P} .jaa-akt{flex-wrap:nowrap}${P} .jaa-btn{flex:1 1 50%;padding:0 var(--sp-3)}${P} .jar-kz{flex:1 1 100%;align-items:flex-start;margin-left:0;text-align:left}${P} [data-anker="assistent.favoriten"] .ja-zeile{padding-left:var(--sp-4)}}`,
 ].join("\n");
 
 export default CSS;

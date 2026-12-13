@@ -95,7 +95,11 @@ describe("③ la feuille", () => {
     const S = await import("../premium/Stil.jsx");
     const css = S.AP_CSS;
     expect(css.length).toBeGreaterThan(1000);
-    const ohneMedia = css.replace(/@(media|container)[^{]*\{/g, "");
+    // un bloc @keyframes n'a pas de sélecteur (0%, 100%) : on le retire avant de lire les sélecteurs ;
+    // les contrôles px / couleurs / tailles plus bas lisent toujours TOUTE la feuille, keyframes compris.
+    const ohneKeyframes = css.replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
+    expect(ohneKeyframes).not.toContain("@keyframes");
+    const ohneMedia = ohneKeyframes.replace(/@(media|container)[^{]*\{/g, "");
     const regeln = ohneMedia.split("}").map((x) => x.trim()).filter((x) => x.includes("{"));
     expect(regeln.length).toBeGreaterThan(40);
     for (const regel of regeln) {
