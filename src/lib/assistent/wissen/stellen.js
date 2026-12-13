@@ -74,8 +74,8 @@ export function wissenStellen(text, kontext = null, welt = null) {
   if (d) {
     if (!darfDomain(d, kontext)) {
       return { ...kopf, frage: `wissen:${d.id}`, parameter: {},
-        refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.`,
-          ausgang: "Josan kann die Frage an das zuständige Profil weitergeben (Relais)." } };
+        // La boîte Relais, juste en dessous, propose déjà de passer la question : pas de seconde phrase.
+        refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.` } };
     }
     const a = sicher(() => d.leser(p, welt || {}), d.titel);
     return { ...kopf, frage: `wissen:${d.id}`, parameter: { absicht: absichten[0] },
