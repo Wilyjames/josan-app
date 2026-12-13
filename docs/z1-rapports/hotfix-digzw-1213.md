@@ -29,8 +29,21 @@ par défaut. Fiche : `docs/schalter/zwilling-digzw-premium-1213.md`. Clé étein
 
 ## 3. Ce qui est fait (APRÈS, clé allumée)
 
-Langage commun : `src/modules/zwillingRegler/premium/` (`Lage.jsx`, `ton.js`, `schalter.js`), fait des classes `zvh-*`
-**existantes** (jetons de l'app, clair et sombre). D1 n'avait rien poussé : D1 peut le reprendre tel quel.
+Langage commun : le **kit de D1** (`z1/d1-premium-zwilling-1213` fusionnée, `zwillingRegler/premium/Teile.jsx`, feuille `zp-`).
+Mes pièces `Zw*` (`premium/Lage.jsx`, `ton.js`) sont bâties dessus (Zp, ZpKarte, ZpKopf, ZpZahlen/ZpZahl, ZpStatus,
+ZpAktion) : un seul langage pour Digitaler Zwilling, Mein digitaler Zwilling et Regler. Conflit de fusion résolu dans
+`premium/schalter.js` (les deux clés, D1 et HF4, côte à côte).
+
+**Moniteur du bureau 2560 × 1080 (WORTLAUT 489)** — `src/modules/tagesbericht/digzwStil.js`, sous la clé seulement,
+sélecteurs d'attribut (aucune classe neuve), jetons existants, sans `ui:responsive_gesamt` ni le bloc WORTLAUT 489 :
+- la borne de 1 200 px du module tombe (toute la largeur, modules imbriqués compris : Offene Berichte, Stamm, Lernen) ;
+- ≥ 1 800 px : la Lage devient une colonne latérale **collante** — le fait, les chiffres et l'action restent à l'écran ;
+  le contenu prend le reste ;
+- ≥ 2 200 px : Übersicht en trois colonnes (Lage · Heute · Offene Punkte, puis le Team-Cockpit sur deux colonnes) ;
+  Einstellungen en trois colonnes (Lage · Stamm · Signale dépliés d'office) ;
+- à 2560 × 1080 : Kalender, Berichte, Offene Berichte, Aufträge et Einstellungen (sans les Signale) tiennent sans
+  défilement ; Lernen 1 108 px ; pour Übersicht, Vertretung, Ziele et Abläufe, l'essentiel (Lage, Heute, Offene Punkte,
+  Team-Cockpit / plan / décisions) est dans les 1 080 premiers pixels.
 - **Lage** en tête de chaque onglet : sur-titre (onglet · période), UN titre qui dit le fait, statut par **forme** et
   couleur (● in Ordnung · ▲ Achtung · ■ Handeln · ○ nicht gemessen), 4 chiffres clés au plus (2 × 2 au téléphone),
   UNE action principale.
@@ -53,8 +66,9 @@ Langage commun : `src/modules/zwillingRegler/premium/` (`Lage.jsx`, `ton.js`, `s
 | Lernen | 12 cartes sans synthèse | « 12 Vorschläge warten auf deine Entscheidung », 6 / 3 / 3 par Funktion | « Ersten Vorschlag prüfen » → focus « Als Aufgabe übernehmen » | `vorschlaege-*` |
 | Einstellungen | **5 520 px**, ~40 lignes Signale | **1 159 px** : « 3 Funktionen, alle besetzt », Signale repliés | « Neue Funktion anlegen » → focus dans « Neue Funktion » | `stamm-*` |
 
-Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`) : `<écran>-avant-1440-hell.jpg`, `<écran>-nachher-1440-hell.jpg`,
-`<écran>-nachher-390-dunkel.jpg` (réduites, haut de page) ; jeu complet 390/1440 × clair/sombre régénérable par la scène.
+Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`, réduites) : `<écran>-avant-1440-hell.jpg`, et après :
+`<écran>-nachher-2560x1080-hell.jpg`, `-1920x1080-dunkel.jpg`, `-1440-hell.jpg`, `-390-dunkel.jpg`. Jeu complet relu :
+10 onglets × 2560/1920/1440/390 × clair/sombre = 80 captures, aucun débordement (régénérable par la scène).
 
 ## 4. Rouges trouvés et corrigés en route
 
@@ -62,25 +76,36 @@ Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`) : `<écran>-avant-1440-hel
   (`weitereNamen = []`) → `onLage` compare le contenu. Trouvée par la capture, corrigée avant tout commit de l'écran.
 - `audit-schirm-rendu` : `DigZwLage.jsx` sans export par défaut → `UebersichtLage` par défaut (peint « nicht gemessen »).
 
-## 5. Ce qui reste rouge (préexistant, hors périmètre, non touché)
+## 5. Suite de Z1 (13.12, après 77a2c104a6) et ce qui reste rouge
 
-- `src/__tests__/design.klassen-existieren.test.js` : 37 classes `.z36-*` de `zwillingRegler/r36/` sans feuille ;
-- `src/__tests__/design.schrift-einheitlich.test.js` : tailles hors échelle dans `zwillingRegler/r36`, `raccord7`,
-  `etape5`, `verhalten/stil.js`, `projekte/…`.
-- Les deux sont **déjà rouges sur la base** `z1/zwilling-fusion-1213` (vérifié dans une copie de travail de la base).
-  Aucun fichier neuf de ce hotfix n'y figure. `verhalten/stil.js` (ZVH_CSS, réutilisé ici sans modification) y figure
-  déjà : le corriger appartient à son lot (fix 5).
+- Base fusionnée : `z1/zwilling-fusion-1213` @ `b38bee7dac` (conflit `premium/schalter.js` : version de la base).
+- **Abläufe** : le contenu expert du Netz (« Das Netz lernt », « Was wäre, wenn? », Entlastung, Einstellung testen,
+  Verteilung, Kette-Fusion, Signal-Kanal …) est replié sous la Lage, derrière UN bouton
+  « Das Netz lernt, Was wäre, wenn? und weitere Werkzeuge · anzeigen » (`NetzCockpit.jsx`, prop `expertenFalte` posée par
+  `AblaufVerwaltung` sous la clé seulement). AUS : aucun emplacement ajouté (le bouton prend la place de la carte « Das Netz
+  lernt » ; les 10 autres lignes reçoivent `!expertenZu &&`, toujours vrai hors clé). 2560 × 1080 : 3 656 → 2 030 px.
+- **design.schrift-einheitlich** : `projekte/*`, `StundenKette`, `ZwillingModulBand` et `verhalten/stil.js` sont déjà
+  corrigés dans la base fusionnée (rien à faire de mon côté). Restent `VerteilungRegler` et `leitstand/*`, que Z1 confie à D1 :
+  non touchés.
+- **Rouges « à l'octet » préexistants**, déjà rouges sur la base `b38bee7dac` : 20 cas dans 6 fichiers, vérifiés dans une
+  copie de travail de la base. `netz-vorschlag-eindeutig-1208`, `zwilling-rejeu-global-1204-aus`,
+  `zwilling-rejeu-reglage-1203-aus`, `zwilling-verantwortung-1204-aus`, `zwilling-verteilung-1204-aus`,
+  `lib/zwilling/zwilling-kette-fusion-1204-aus` : empreintes md5 figées sur des bases anciennes (de68a37eea, 3ae450df14,
+  4138fecc75, ecb654f141, b65216a37e). Leur cause n'est pas dans HF4 ; pas re-rendus à l'aveugle — à attribuer.
 
-## 6. Bancs (chiffres)
+## 6. Bancs (code final 52523a6e8e)
 
-- `hotfix-digzw-1213.test.jsx` (37) + tous les bancs qui citent les fichiers touchés (88 fichiers, dont `app-kopplung`,
-  `erfassungs-stand`, `tb-ersatz-bericht-tag`, `audit-schirm-rendu`) + bancs design :
-  - **UTC** : 101 fichiers, 2 252 verts, 2 rouges (les deux préexistants ci-dessus), 1 sauté (préexistant) ;
-  - **Europe/Berlin** : 100 fichiers, 2 224 verts, 2 rouges (mêmes) ; `tb-ersatz-bericht-tag` à part : 28/28 verts.
-- `hotfix-digzw-1213-browser.test.js` (Chromium, 31 cas) : **Europe/Berlin : 31/31 verts** (passe complète, code final). UTC : 28/31 à la première passe — les 3 cas Abläufe rouges (cible « Nein » au lieu de « Ja, machen », filtre d'erreurs trop large) corrigés, puis 3/3 verts en UTC.
+- 104 fichiers (`hotfix-digzw-1213` + 92 bancs citant les fichiers touchés, dont NetzCockpit/AblaufVerwaltung, + design +
+  audit) : **UTC** 2 254 verts, 21 rouges (les 20 préexistants ci-dessus + `schrift-einheitlich` : VerteilungRegler,
+  leitstand/*, chez D1) ; **Europe/Berlin** : identique.
+- `hotfix-digzw-1213-browser.test.js` (32 cas, dont le repli expert ; 10 onglets × 2560×1080/1920×1080/1440/390 × clair/sombre) :
+  **UTC 32/32, Europe/Berlin 32/32** (passes complètes sur le code final).
 
 ## 7. Commits
 
+- `160db8d91d` HF4 digzw : moniteur du bureau 2560×1080 (WORTLAUT 489) — toute la largeur, Lage en colonne latérale collante, Übersicht et Einstellungen en trois colonnes ; banc navigateur à 2560/1920/1440/390
+- `4fdb7808b2` HF4 digzw : la Lage bâtie sur le kit commun de D1 (Zp, ZpKarte, ZpKopf, ZpZahlen, ZpStatus, ZpAktion) — un seul langage pour les trois modules
+- `1e38e7390e` HF4 digzw : rapport écran par écran (avant, après, captures 1440 clair / 390 sombre), bancs UTC et Berlin
 - `9c7d942710` HF4 digzw · Abläufe : « Zu den Entscheidungen » vise « Ja, machen » ; banc navigateur : filtre d'erreurs React précis (apikey n'est pas une clé React)
 - `08f5db8252` HF4 digzw : export par défaut de DigZwLage (audit-schirm-rendu) + banc navigateur hotfix-digzw-1213-browser
 - `ca0b93bae6` HF4 digzw · Einstellungen (Signale repliés), Ziele, Aufträge : Lagen et actions ; scène ?ablauf=1
@@ -92,4 +117,5 @@ Captures (dans `docs/z1-rapports/hotfix-digzw-1213/`) : `<écran>-avant-1440-hel
 - `e7ea59bb78` HF4 digzw : fiche de la clé zwilling:digzw_premium_1213 + banc hotfix-digzw-1213 (AUS = hier, Lagen, nicht gemessen ≠ 0, actions)
 - `8a79d52147` HF4 digzw : onLage des onglets (Offene Berichte, Aufträge, Vertretung, Lernen, Ziele, Abläufe) — la Lage premium lit ce que l'écran montre ; absent : rien
 - `300c3979ba` HF4 digzw : langage commun du Zwilling (zwillingRegler/premium) + Übersicht premium sous zwilling:digzw_premium_1213 (AUS : l'écran d'hier)
-- (ce rapport et ses captures : commit suivant)
+- fusion de `z1/d1-premium-zwilling-1213` (conflit `premium/schalter.js` résolu)
+- (ce rapport : commit suivant)

@@ -21,6 +21,7 @@
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { zahlenKarte, raster } from "./zahlen.js";
+import AntwortBreit from "./AntwortBreit.jsx";   // J3 (13.12) : josan:antwort_breit_1213 — la carte sur la largeur du moniteur (AUS : <Standard … /> tel quel)
 
 export const ANTWORT_PREMIUM_SCHALTER = "josan:antwort_premium_1213";
 
@@ -72,11 +73,11 @@ export function premiumEintrag(eintrag, sprache = "de") {
 
 export default function AntwortPremium({ Standard, ...p }) {
   const neu = antwortPremiumAn() ? premiumEintrag(p.eintrag, p.sprache) : null;
-  if (!neu) return <Standard {...p} />;
+  if (!neu) return <AntwortBreit Standard={Standard} {...p} />;
   //  Les gestes repartent avec l'entrée D'ORIGINE : l'écran n'y voit aucune différence.
   const urspr = p.eintrag;
   return (
-    <Standard {...p} eintrag={neu}
+    <AntwortBreit Standard={Standard} {...p} eintrag={neu}
       onVorschlag={typeof p.onVorschlag === "function" ? (_e, v) => p.onVorschlag(urspr, v) : p.onVorschlag}
       onGeste={typeof p.onGeste === "function" ? (_e, x) => p.onGeste(urspr, x) : p.onGeste}
       onRelais={typeof p.onRelais === "function" ? (_e, r) => p.onRelais(urspr, r) : p.onRelais} />

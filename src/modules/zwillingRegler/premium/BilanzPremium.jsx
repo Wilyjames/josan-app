@@ -31,6 +31,7 @@ export default function BilanzPremium({ bilanz }) {
           {listen.map((l) => <ZpZahl key={l.id} label={tt(l.titel)} wert={l.x.gelesen ? String(l.x.liste.length) : null} ton={l.x.liste.length ? TON[l.id] : "ok"} anker="bilanz-zahl" />)}
         </ZpZahlen>
         {!bilanz.vollstaendig ? <div><ZpStatus stand="ungemessen">{tt("Nicht jede Quelle wurde gelesen: die betroffene Liste sagt es.")}</ZpStatus></div> : null}
+        <div className="zp-raster" data-drei="">   {/* 2560/1920 : les listes côte à côte */}
         {listen.filter((l) => l.x.gelesen && l.x.liste.length).map((l) => (
           <ZpAbschnitt key={l.id} titel={tt(l.titel)} zahl={l.x.liste.length} anker="bilanz-liste">
             <ZpFuss>{tt(l.hinweis)}</ZpFuss>
@@ -44,6 +45,7 @@ export default function BilanzPremium({ bilanz }) {
             </ZpListe>
           </ZpAbschnitt>
         ))}
+        </div>
         {listen.filter((l) => !l.x.gelesen).map((l) => <ZpLeer key={l.id} ungemessen titel={`${tt(l.titel)}: ${tt("nicht gemessen")}`} anker="bilanz-stumm" />)}
         {leer.length ? <ZpFuss><ZpStatus stand="ok">{leer.length}</ZpStatus> {leer.map((l) => tt(l.titel)).join(" · ")}: {tt("nichts in diesem Zeitraum.")}</ZpFuss> : null}
       </ZpKarte>

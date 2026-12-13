@@ -22,7 +22,7 @@ vi.mock("../../dispoteam/kontenLeser.js", () => ({ dispoKontenLesen: async () =>
 
 import TagesberichteTeam from "../components/TagesberichteTeam.jsx";
 import { ZwLage, ZwZahl, ZwStatus } from "../../zwillingRegler/premium/Lage.jsx";
-import { FORM, tonVon, ZAHLEN_MAX } from "../../zwillingRegler/premium/ton.js";
+import { STAND, tonVon, ZAHLEN_MAX } from "../../zwillingRegler/premium/ton.js";
 import { DIGZW_PREMIUM_SCHALTER, digzwPremiumAn } from "../../zwillingRegler/premium/schalter.js";
 import { uebersichtLage, kalenderLage, berichteLage, standLage, auftraegeLage, vertretungLage, zieleLage, lernenLage, stammLage, ablaufLage, zuAnker } from "../digzwLage.js";
 
@@ -85,7 +85,7 @@ describe("HF4 digzw · ② clé AN", () => {
     const lage = t.slice(t.indexOf("data-zw-lage"), t.indexOf("</section>", t.indexOf("data-zw-lage")));
     expect(lage).toContain("nicht gemessen");
     expect(lage).not.toMatch(/<b>0<\/b>/);
-    expect(lage).toContain(FORM.grau);
+    expect(lage).toContain('data-stand="ungemessen"');
   });
 });
 
@@ -94,27 +94,29 @@ describe("HF4 digzw · ③ le langage commun", () => {
   it("ZwZahl : null / undefined / gemessen:false → « — · nicht gemessen » ; 0 mesuré reste 0", () => {
     for (const p of [{ wert: null }, { wert: undefined }, { wert: 5, gemessen: false }]) {
       const t = html(createElement("ul", null, createElement(ZwZahl, { label: "offene Tage", ...p })));
-      expect(t).toContain("<b>—</b>");
-      expect(t).toContain("nicht gemessen");
-      expect(t).toContain('data-gemessen="nein"');
+      expect(t).toContain("<b>nicht gemessen</b>");
+      expect(t).toContain('data-ton="ungemessen"');
     }
     const null0 = html(createElement("ul", null, createElement(ZwZahl, { label: "offene Tage", wert: "0", ton: "ok" })));
     expect(null0).toContain("<b>0</b>");
     expect(null0).toContain('data-ton="ok"');
   });
   it("ZwStatus : la forme dit le ton sans la couleur", () => {
-    expect(html(createElement(ZwStatus, { ton: "rot", text: "Handeln" }))).toContain("■");
-    expect(html(createElement(ZwStatus, { ton: "orange", text: "x" }))).toContain("▲");
-    expect(html(createElement(ZwStatus, { ton: "ok", text: "x" }))).toContain("●");
-    expect(html(createElement(ZwStatus, { ton: "inconnu", text: "x" }))).toContain("○");
+    // le kit commun de D1 (ZpStatus) : une forme SVG par état — carré (gefahr), triangle (warn), disque (ok), pointillés
+    expect(html(createElement(ZwStatus, { ton: "rot", text: "Handeln" }))).toContain('data-stand="gefahr"');
+    expect(html(createElement(ZwStatus, { ton: "rot", text: "Handeln" }))).toContain("<rect");
+    expect(html(createElement(ZwStatus, { ton: "orange", text: "x" }))).toContain('data-stand="warn"');
+    expect(html(createElement(ZwStatus, { ton: "ok", text: "x" }))).toContain('data-stand="ok"');
+    expect(html(createElement(ZwStatus, { ton: "inconnu", text: "x" }))).toContain('data-stand="ungemessen"');
+    expect(Object.keys(STAND)).toEqual(["ok", "orange", "rot", "info", "grau"]);
   });
-  it("ZwLage : 4 chiffres au plus, une action principale, la feuille zvh une fois", () => {
+  it("ZwLage : le cadre commun <Zp> de D1, 4 chiffres au plus, une action principale", () => {
     const zahlen = Array.from({ length: 6 }, (_, i) => ({ key: "k" + i, label: "L" + i, wert: String(i + 1) }));
     const t = html(createElement(ZwLage, { titel: "T", zahlen, haupt: { label: "Los", onClick: () => {} } }));
-    expect(t.match(/class="zvh-zahl"/g)).toHaveLength(ZAHLEN_MAX);
-    expect(t.match(/data-haupt=""/g)).toHaveLength(1);
-    expect(t.match(/<style>/g)).toHaveLength(1);
-    expect(html(createElement(ZwLage, { titel: "T", stil: false }))).not.toContain("<style>");
+    expect(t).toContain('class="zp"');
+    expect(t).toContain('data-zw-lage=""');
+    expect(t.match(/class="zp-zahl"/g)).toHaveLength(ZAHLEN_MAX);
+    expect(t.match(/data-art="prim"/g)).toHaveLength(1);
   });
   it("tonVon", () => {
     expect(tonVon(null)).toBe(null);

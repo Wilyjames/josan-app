@@ -230,7 +230,7 @@ const vorabSatz = (roh) => { for (const [muster, satz] of VORAB) if (muster.test
 // ne sait pas qu'il faut d'abord lâcher ou supprimer l'autre compte.
 const AKTE_HAT_KONTO = "Diese Personalakte hat bereits ein aktives Konto — erst jenes Konto lösen oder löschen.";
 const HINT_SATZ = Object.freeze({ akte_hat_konto: AKTE_HAT_KONTO });
-VORAB.push([/\bakte_hat_konto\b|Personalakte hat bereits ein aktives Konto/i, AKTE_HAT_KONTO]);
+VORAB.push([/\bakte_hat_konto\b|Personalakte hat bereits ein aktives Konto/i, AKTE_HAT_KONTO]);   VORAB.push([/^\s*Dieser Tankbeleg wurde bereits eingereicht\s*$/, "Dieser Tankbeleg wurde bereits eingereicht. Ist es ein zweiter, echter Beleg, gibt ihn der Kraftstoff-Manager mit Grund frei."]);   // N1 (13.12) : le 23514 du garde trg_11_tankbeleg_doppel — avant le code (sinon « Die Eingabe ist ungültig »)
 // P101 (42) · 14.11.2026 · M6.a2-droits — un 42501 de DÉBIT n'est pas un « pas le droit ». A21 (20261113433740,
 // trg_15_a21_teamchat_garde) refuse plus de N envois du chat d'équipe en 60 s avec errcode 42501 et le message
 // « Team-Chat : zu viele Nachrichten in einer Minute (höchstens N) ». Sans ceci, codeSatz dit la phrase de droit.

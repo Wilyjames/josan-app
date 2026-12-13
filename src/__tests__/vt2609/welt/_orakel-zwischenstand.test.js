@@ -34,10 +34,20 @@ const JALONS = [phaseBis("A1"), phaseBis("A2"), DATENSATZ.baustellenEnde, DATENS
 const DEMANDE = (process.env.VT2609_BIS || "").trim();
 const DATEN = DEMANDE === "alle" ? JALONS : DEMANDE ? [DEMANDE] : [phaseBis("A1")];
 
+// rouge-t3 (13.12) : « erzeugt » ne dépend plus du fuseau de la machine. L'horloge du monde est figée au jour
+// LOCAL ; écrit tel quel, le même jour donnait …T23:00Z sous Berlin et …T00:00Z sous UTC, et un banc en UTC
+// réécrivait le fichier suivi docs/AUTOPILOT/VT2609/ORAKEL-<date>.json. Désormais : minuit de Berlin de ce jour.
+function erzeugtBerlin() {
+  const j = new Date();
+  const tag = Date.UTC(j.getFullYear(), j.getMonth(), j.getDate());
+  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(new Date(tag)));
+  return new Date(tag - h * 3600000).toISOString();
+}
+
 async function zwischenstand(bis) {
   const W = await mondeMitLohn(bis);
   const o = { _: `L'état du monde AU ${bis}, dérivé par les moteurs (jamais posé). Le monde est incomplet à cette date : ces nombres ne sont pas ceux du cahier, ils sont ce que les moteurs rendent ce jour-là.`,
-    erzeugt: new Date().toISOString(), runId: DATENSATZ.runId, bis, monate: MONATE };
+    erzeugt: erzeugtBerlin(), runId: DATENSATZ.runId, bis, monate: MONATE };
 
   // Le Lohn par Baustelle, à cette date (basis() rend une Map par nom de chantier,
   // en centimes : les mêmes lecteurs que l'oracle final).
