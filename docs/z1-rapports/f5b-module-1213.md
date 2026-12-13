@@ -116,4 +116,16 @@ Un sha par ligne, bancs UTC + Berlin verts, captures 390/1440/1920/2560 regardé
 - **fa274cb771**, **f59883f630**, **e06d4f65a4**, **cdc541b996** — ligne 7 : la matrice des douze capacités vérifiée (docs/zwilling/FAEHIGKEITEN-1213.md, `--check` au banc). Antworten = ½ sur les écrans à bande. Le plan passe à 10 capacités (Ablauf ①–④, Auffälligkeiten sur la médiane de 8 semaines). La capacité 9 « Handeln » a son mécanisme (clé zwilling:band_handeln_1213, AUS) mais 0 écran tant qu'aucune action n'est reliée.
 - **3d8eff70b4** — ligne 201 : « Was wäre wenn? » sur 56 des 63 écrans à bande, par le simulateur partagé leitstand/simulator.js (clé zwilling:was_waere_ueberall_1213, AUS). 7 écrans ne sont pas concernés : lohn×4, notation, verlauf, speicher.
 
-En cours : relier de vraies actions de bande à la seule main (règles de Z1 : écriture de module existante, inverse sûr, sans effet sur une personne, niveau ≥ 3 de la ligne du catalogue telle qu'elle est).
+## Tour 4 (13.12.2026) — vraies actions de bande sous la seule main
+
+Règles de Z1 : écriture de module existante, inverse sûr, sans effet sur une personne, niveau ≥ 3 de la ligne du catalogue telle qu'elle est, jamais une ligne eig=true, ni paie ni absence ni santé.
+- **08ce3de9e6**, **3c82422c01** (message erroné, rectifié dans **bd0eef5544**), **bd0eef5544** — ① ln_unterschrift_fehlt → ebf8ef5cfe, migration 20261213740400 (renumérotée depuis 740200, pris par HF2). Pas d'envoi si une Glocke de même id existe. La trace Rückgängig dit à l'écran qu'un push déjà affiché ne se rappelle pas.
+- **77c775af5d** — ② ln_fehlt → ba5bb34441, migration 20261213740500 (inverse sans suppression). Première demande seulement, Mahnung exclue. Relais dans useLnManagement, parce que LnManagementView est gelé octet pour octet.
+- **71d80c4b74** — porte vorhersageRepository.festhalten inscrite au Gate Sweep, chaîne LAUF 4 régénérée.
+- **498f3407a6** — lecteurs state:wa AppZwilling.jsx et planZwilling.js classés au banc b6bis.
+- **0d56792331** — fusion de la tête z1/zwilling-fusion-1213, sans rebase.
+
+Rouges préexistants, identiques à la tête de fusion :
+- 11 tests zwillingRegler dans 8 fichiers, dont modul-band ⑧ : gfcockpit passé « fait » par t2 ;
+- lauf4 kontrollen ⑦ (bestaetigungRepository.zeileEntfernt) ;
+- la fiche FAKTEN de notationRepository.faktVorschlagen (lot Q2) manque. J'ai demandé à Z1 qui l'écrit.
