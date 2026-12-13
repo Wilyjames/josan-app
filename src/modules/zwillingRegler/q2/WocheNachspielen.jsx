@@ -43,9 +43,9 @@ export default function WocheNachspielen({ zeitraum, waehlen, heute, daten, kett
     <div className="zwn" data-anker="zwilling.leitstand.woche-nachspielen">
       <style>{CSS}</style>
       <div className="zwn-zeile" role="group" aria-label={tt("Eine vergangene Woche nachspielen")}>
-        <button type="button" data-geste="frueher" disabled={!frueher} onClick={() => frueher && waehlen(frueher)}>‹ {tt("Frühere Woche")}</button>
+        <button type="button" data-geste="frueher" disabled={!frueher} title={!frueher ? tt("Im geladenen Wochenplan liegt keine frühere Woche.") : undefined} onClick={() => frueher && waehlen(frueher)}>‹ {tt("Frühere Woche")}</button>
         {frei ? <b data-woche={frei}>{tt("nachgespielt")}</b> : null}
-        <button type="button" data-geste="spaeter" disabled={!spaeter || !frei} onClick={() => spaeter && waehlen(spaeter)}>{tt("Spätere Woche")} ›</button>
+        <button type="button" data-geste="spaeter" disabled={!spaeter || !frei} title={!frei ? tt("Erst eine frühere Woche nachspielen.") : !spaeter ? tt("Im geladenen Wochenplan liegt keine spätere Woche.") : undefined} onClick={() => spaeter && waehlen(spaeter)}>{tt("Spätere Woche")} ›</button>
       </div>
       {!frueher && !frei ? <p className="zwn-zeile" style={{ margin: 0, fontSize: "var(--fs-sm)", color: "var(--tx-muted)" }}>{tt("Im geladenen Wochenplan liegt keine frühere Woche.")}</p> : null}
       {vgl ? (

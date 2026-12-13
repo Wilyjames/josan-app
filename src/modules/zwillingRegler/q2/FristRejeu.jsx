@@ -90,7 +90,7 @@ export default function FristRejeu({ art, element = "", einheit, neu = null, fri
         </ul>
       ) : null}
       <div className={premium ? "zrv-reihe" : "zrg-reihe"} style={{ justifyContent: "flex-start" }}>
-        <button type="button" className={K.knopf} data-geste="frist-durchspielen-q2" disabled={laeuft || !eingabe} onClick={spielen}>{tt(laeuft ? "Wird nachgespielt …" : "Durchspielen")}</button>
+        <button type="button" className={K.knopf} data-geste="frist-durchspielen-q2" title={!laeuft && !eingabe ? tt("Zuerst eine Frist und ihren neuen Wert wählen.") : undefined} disabled={laeuft || !eingabe} onClick={spielen}>{tt(laeuft ? "Wird nachgespielt …" : "Durchspielen")}</button>
       </div>
     </section>
   );
