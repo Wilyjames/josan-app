@@ -9,7 +9,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { istFehler, tagesberichtRepository } from "../repository.js";
+import { istFehler, tagesberichtRepository } from "../repository.js"; import { stammFuerNetzLesen } from "../netzLesenStamm.js";   // fix:netz_lesen_ohne_stamm_1213 (Z1, 13.12)
 import { netzRepository } from "../netzVorschlaege.js";
 import { qvSicht, QV_TEXT } from "../qvLesen.js";
 
@@ -38,7 +38,7 @@ export default function NetzQvLesen({ repo = netzRepository, stamm = tagesberich
     if (start) return undefined;
     let lebt = true;
     const lesen = (f) => Promise.resolve().then(f).catch(() => ({ fehler: "x", code: null }));
-    Promise.all([lesen(() => repo.leitstand()), lesen(() => stamm.stammLesen())]).then(([l, s]) => {
+    Promise.all([lesen(() => repo.leitstand()), lesen(() => stammFuerNetzLesen(stamm))]).then(([l, s]) => {
       if (!lebt) return;
       if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
       setRoh(istFehler(l) ? (String(l.code || "") === "42501" ? "verboten" : null) : l);

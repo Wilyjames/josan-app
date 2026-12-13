@@ -11,7 +11,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { istFehler, tagesberichtRepository } from "../repository.js";
+import { istFehler, tagesberichtRepository } from "../repository.js"; import { stammFuerNetzLesen } from "../netzLesenStamm.js";   // fix:netz_lesen_ohne_stamm_1213 (Z1, 13.12)
 import { cockpitAlleRepository, cockpitTeilSicht, COCKPIT_ALLE_TEXT as T } from "../cockpitAlle.js";
 
 // M10-V5 (04.12) porte visuelle : DEUX graisses (400 / --fw-text), l'échelle --t-*, les jetons --sp-* / --bd / --r-*, jamais de px
@@ -53,7 +53,7 @@ export default function NetzCockpitLesen({ meineOffen = null, repo = cockpitAlle
     if (start) return undefined;
     let lebt = true;
     const lesen = (f) => Promise.resolve().then(f).catch(() => ({ fehler: "x", code: null }));
-    Promise.all([lesen(() => repo.teil()), lesen(() => stamm.stammLesen())]).then(([c, s]) => {
+    Promise.all([lesen(() => repo.teil()), lesen(() => stammFuerNetzLesen(stamm))]).then(([c, s]) => {
       if (!lebt) return;
       if (!istFehler(s) && s && Array.isArray(s.funktionen)) setFunktionen(s.funktionen);
       setRoh(istFehler(c) ? (String(c.code || "") === "42501" ? "verboten" : null) : c);
