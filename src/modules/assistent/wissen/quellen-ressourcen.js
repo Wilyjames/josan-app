@@ -81,7 +81,7 @@ export const QUELLEN = {
     const n = await dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht", (dok) => offenePflicht(dok).length > 0, { nurZahl: true });
     return typeof n === "number" ? n : null;
   }),
-  r_dateienStatus: sicher(["postfach"], async () => {
+  r_postfachStatus: sicher(["postfach"], async () => {
     const { dateienRepository } = await import("../../dateien/repository.js");
     const s = await dateienRepository.statusList();
     if (!s || typeof s !== "object") return null;

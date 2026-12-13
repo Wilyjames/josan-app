@@ -49,7 +49,7 @@ const welt = () => ({
     r_verwaltung: { dokumentTypen: [{ id: "t1", name: "Sipo-Schein", kategorie: "schein" }, { id: "t2", name: "Aufenthaltstitel", kategorie: "aufenthalt_arbeit" }],
       maDokumente: [{ id: "d1", mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } },
         { id: "d2", mitarbeiterId: "m2", typId: "t2", ablaufAm: "2026-12-20", pruefung: { status: "geprueft" } }], maFunktionen: {} },
-    r_postfachOffen: 2, r_dateienStatus: { x: { status: "in_bearbeitung" } },
+    r_postfachOffen: 2, r_postfachStatus: { x: { status: "in_bearbeitung" } },
   },
 });
 

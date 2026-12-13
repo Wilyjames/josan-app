@@ -583,7 +583,7 @@ const PF_STATUS = { neu: "neu", in_bearbeitung: "in Bearbeitung", bearbeitet: "b
 function lesePostfach(p, welt) {
   const T = "Baustellen-Postfach"; const ziel = { view: "postfach" };
   const offenPflicht = quelleVon(welt, "r_postfachOffen");
-  const status = quelleVon(welt, "r_dateienStatus");
+  const status = quelleVon(welt, "r_postfachStatus");
   const weeks = weeksVon(welt);
   const hatPflicht = typeof offenPflicht === "number";
   const hatStatus = status && typeof status === "object";

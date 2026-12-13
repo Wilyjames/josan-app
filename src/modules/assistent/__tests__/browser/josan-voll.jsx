@@ -106,7 +106,7 @@ const WELT = {
       rueckgaben: [], nichtErhalten: [] },
     r_verwaltung: { dokumentTypen: [{ id: "t1", name: "Sipo-Schein", kategorie: "schein" }],
       maDokumente: [{ id: "d1", mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } }], maFunktionen: {} },
-    r_postfachOffen: 2, r_dateienStatus: { x: { status: "in_bearbeitung" } },
+    r_postfachOffen: 2, r_postfachStatus: { x: { status: "in_bearbeitung" } },
     // groupe kaufmaennisch (kfProjekte volontairement absent : « noch nicht gelesen »)
     kfProjektierung: [{ id: "x1", nummer: "PJ-1", zustand: "zur_pruefung", geltung: { bis: "2026-12-18" } }],
     kfAnforderungen: { anforderungen: [{ id: "a1", typ: "ln_anfordern", gesamt: 3, erledigt: 1, ueberfaellig: 1, faelligkeit: { etikett: "seit gestern" } }] },

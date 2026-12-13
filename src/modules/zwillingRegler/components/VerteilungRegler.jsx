@@ -50,7 +50,7 @@ const CSS = `
 .zvr-knopf:disabled{opacity:.5;cursor:default}
 .zvr-knopf:focus-visible,.zvr-chip:focus-visible,.zvr-tab:focus-visible,.zvr-zu:focus-visible,.zvr-suche input:focus-visible{outline:2px solid var(--tbd-ring);outline-offset:2px}
 .zvr-ueber.tb-modul[data-design]{position:fixed;inset:0;z-index:2000;display:flex;justify-content:center;align-items:stretch;max-width:none;margin:0;padding:0;background:color-mix(in oklab,var(--tbd-ink) 38%,transparent);backdrop-filter:blur(3px)}
-.zvr-panel{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;box-sizing:border-box;background:var(--tbd-bg);color:var(--tbd-ink);font-family:var(--tbd-font,inherit);box-shadow:var(--tbd-schatten-hoch);overflow:hidden}
+.zvr-panel{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;box-sizing:border-box;background:var(--tbd-bg);color:var(--tbd-ink);font-family:inherit;box-shadow:var(--tbd-schatten-hoch);overflow:hidden}
 @media(min-width:900px){.zvr-panel{height:calc(100% - 48px);margin:24px auto;border-radius:var(--tbd-r-xl);border:1px solid var(--tbd-line-weich)}}
 .zvr-kopf{display:flex;flex-direction:column;gap:var(--tbd-s3);padding:var(--tbd-s5) var(--tbd-s5) 0;border-bottom:1px solid var(--tbd-line-weich);background:var(--tbd-card)}
 .zvr-kopf-zeile{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--tbd-s3);min-width:0}

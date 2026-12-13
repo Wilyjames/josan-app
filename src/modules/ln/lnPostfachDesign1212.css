@@ -323,6 +323,8 @@
 .ln-p1212 .p12-quelle { font-weight: 600; color: var(--p12-ink); }
 .ln-p1212 .p12-quelle .ln-ikon { color: var(--p12-muted); }
 .ln-p1212 .p12-ort { font-family: var(--p12-mono); font-size: var(--fs-xs); letter-spacing: .01em; }
+/* Z1 13.12 : la personne et le client de la ligne 2 — mis en forme par `.p12-z2 > *` ; nommés ici pour exister (banc design.klassen-existieren), sans rien redessiner. */
+.ln-p1212 .p12-person, .ln-p1212 .p12-kunde { min-width: 0; }
 .ln-p1212 .p12-datei { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--fs-xs); color: var(--p12-muted); }
 .ln-p1212 .p12-datei > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .ln-p1212 .p12-datei .ln-ikon { flex: none; opacity: .7; }

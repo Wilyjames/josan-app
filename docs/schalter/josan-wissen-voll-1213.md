@@ -85,7 +85,7 @@ Fichiers : `src/lib/assistent/wissen/gruppe-ressourcen.js`, `src/modules/assiste
 | `material_ausgabe` | `matverfolgung` | `wissen.r_material` (traegerAnteile = qui tient quoi) + `file.materialRueckgabeUeberfaellig` |
 | `dokumente_ablauf` | `dokumente` | `wissen.r_verwaltung` (laeuftAbListe) |
 | `dokument_auffaelligkeiten` | `datencenter` | `file.dokumentAuffaelligkeiten` |
-| `postfach` | `postfach` | `wissen.r_postfachOffen` (offenePflicht, compteur) + `wissen.r_dateienStatus` + `data.weeks` (postfachBaustellen) |
+| `postfach` | `postfach` | `wissen.r_postfachOffen` (offenePflicht, compteur) + `wissen.r_postfachStatus` + `data.weeks` (postfachBaustellen) |
 | `pflicht_vor_einsatz` | `dokumente` | `file.pflichtVorEinsatz` |
 | `qualifikationen` | `dokumente` | `wissen.r_verwaltung` (Schein, Prüfungsnachweis) + `file.maNichtPlanbar` (nombre) |
 | `stamm_mitarbeiter` | `stamm` | `data.stammdaten.mitarbeiter` : noms et fonctions |
