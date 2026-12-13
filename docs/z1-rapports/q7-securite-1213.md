@@ -753,3 +753,30 @@ Réécritures **voulues** (relues, en exception) :
 - **Renumérotée (Z1)** : 720500 → **20261213750000**, inverse renommé de même. La règle veut un horodatage postérieur à toutes les migrations existantes (730000…740200, 731400).
   - `alter function … set search_path` ne remplace aucun corps : chaque fonction garde son dernier corps de l'arbre fusionné.
   - Registre vertretung, banc q7w et les deux épingles relues suivent le nouveau nom.
+
+## Q7x — N3 731400 (z1/n3-circuits-1213 @0daa9b9efd, `n3_krank_ausfall`) : UNE FALSIFICATION À FERMER
+
+- **Conforme** :
+  - `n3_abwesenheit_ausfall()` (déclencheur) : SECURITY DEFINER, search_path vide, EXECUTE retiré à tous.
+  - `n3_kurz_hash` : service_role seul.
+  - Clé AUS (`n3_ereignis_start_an()` = `n3:q2_reste_1213`) : la fonction rend à la première ligne, sans rien lire.
+  - Le fait ne porte ni type, ni motif, ni nom, ni maId : une référence hachée, une date, « Ausfall · fehlt von–bis ».
+  - `melder` n'est rendu par aucune lecture (`zwilling_fakten_lesen` ne le sort pas ; pas de select direct).
+  - La garde 42501 de `zwilling_ereignis_melden` sur « krankmeldung » n'est pas redéfinie.
+  - Inverse : refusé sous la clé, puis corps vide ; n'efface rien.
+  - Aucune table de paie ; AbwesenheitenView et lohn* non touchés.
+  - Banc de N3 14/14 ; q7c, q7t et q7w verts avec mes migrations, en UTC et en Berlin. vertretung rouge = artefact de registre.
+- **Écart (intégrité, sonde PGlite sur le monde q7)**.
+  - Le déclencheur identifie la personne par `coalesce(mitarbeiterId, maId)`, **ou** par le nom. La garde d'écriture des Mitarbeiter (`app_state_ma_pruefen`, porte `app_state_eigen_schreiben`) ne juge que `maId` et le nom.
+  - Sonde : ma1 écrit **sa propre** Krankmeldung (`maId` = le sien, nom = le sien) avec en plus `mitarbeiterId` = celui de ma2.
+    - L'écriture est acceptée (`{"version": 1}`).
+    - **3 faits Ausfall** naissent sur les Schichten de ma2, et la chaîne `abwesenheit_ersatz` part.
+  - Variantes refusées par la garde (42501, aucun fait) : nom d'autrui ; `maId` d'autrui. L'entrée honnête de ma1 (sans Schicht) : aucun fait.
+  - Aucune donnée ne sort, mais **un Mitarbeiter peut déclarer absent un collègue** auprès de la chaîne de remplacement.
+  - **À corriger par N3** (fichier 73xxxx, hors de ma plage). L'identité doit être celle que la garde juge :
+    - écarter l'entrée dont `maId` et `mitarbeiterId` sont tous deux présents et différents ;
+    - prendre le nom seulement quand aucun identifiant n'est présent (comme `app_state_ma_antraege_sicht`).
+  - Témoin à ajouter au banc de N3 : la variante ci-dessus, écrite par un compte Mitarbeiter, ne doit produire aucun fait.
+- **Note mineure** : une Krankmeldung émet dès « eingereicht », un Urlaub seulement à l'accord.
+  - Un fait né avant tout accord trahit donc « krank » à qui saurait qu'aucun accord n'a eu lieu.
+  - Les lecteurs des faits (einsatzleiter…) ne lisent pas `state:antraege` (0 ligne à la sonde) : risque faible, à garder en tête.
