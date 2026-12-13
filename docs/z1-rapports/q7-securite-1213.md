@@ -883,3 +883,31 @@ Réécritures **voulues** (relues, en exception) :
 - **7753802f0f** (`DeinStand.jsx`) : `sm.fahrzeug` absent (Ausfallschicht bezahlt) ne lève plus. Quand `fahrzeug` existe, la sortie est identique.
 - **Paie** : seuls `assistenten.js`, `DeinStand.jsx` et deux bancs neufs sont touchés. Ni lohn*, ni AbwesenheitenView, ni App.jsx, ni `supabase/`.
 - **Bancs** (tête 7753802f0f) : les deux bancs neufs et les voisins qui lisent assistenten et DeinStand, 13 fichiers, **691/691 en UTC et en Berlin**.
+
+## Q7ad — generalprobe n5 (rouge de PORTE-4 sur d75bacf660), rejouée sur la tête de FUSION 6ad0172098
+
+- **(c) fonctions SECURITY DEFINER exécutables par un client « sans contrôle »**. Sur d75bacf660, **3** fonctions :
+  1. `zwilling_q1_konzept_an()` (HF2 20261213740200) : **vrai trou**. Accordée à authenticated, sans contrôle ; elle ne rend que l'état d'une clé. **Corrigé** par Z1 (89ef32f351, service_role seul) : elle n'apparaît plus sur la tête de FUSION.
+  2. et 3. `zwilling_f2b_anwenden()` et `zwilling_f2b_zurueck()` (F2b 20261213700000) : **le banc retarde**.
+     - Leur première instruction est `perform public.netz_frist_mindest_gf()` (20261208021000). Elle passe service_role et un compte chefin actif (`auth.uid()`), et lève sinon.
+     - Le motif `kontrolle` du banc ne reconnaît pas ce nom, et la garde n'est pas en `*_garde`.
+     - Exécuté par q7c (Q7k) sur la tête de FUSION, 18 comptes : chefin passe ou reçoit 55000, les 17 autres reçoivent 42501. **Pas de trou.**
+  - **Aucune de ces fonctions n'est liée à une clé interdite.** Les clés interdites sont le point (d), distinct.
+- **(d) clés interdites nommées** : **ni l'une ni l'autre n'est allumée ni dépendance nouvelle.**
+  - `20261213620200 (N1) : netz:testmodus_1201`. `netz_motor_schalter` lit les trois clés du moteur comme le corps du 01.12 (20261201001000), avec un cache par instruction en plus. Elle est **service_role seul** et n'écrit aucune clé. La lecture est d'hier, pas nouvelle.
+  - `20261213731400 (N3) : rechte:gesundheit_lesen_katalog_1122`. Ce n'est **qu'un commentaire** (« n'est ni lue ni allumée »). Le banc cherche dans le texte brut.
+- **(b) inverses** :
+  - `20261213650300 (t6) : cron.unschedule(unknown) does not exist`. **De moi** : l'inverse testait `cron.job` mais pas `cron.unschedule`. La doublure de banc a `cron.job` et `cron.schedule` seuls.
+    - **Corrigé en place** (inverse jamais joué) : `to_regprocedure('cron.unschedule(text)')` est désormais exigé, comme la pose le fait pour `cron.schedule`. Sinon, avis seulement. Il n'efface toujours rien.
+  - Ce rouge masquait le suivant. Une fois levé, **`netz_verteilung_an()` ne retrouve pas son corps d'avant** :
+    - l'inverse de N1 **696000** la laisse sur le corps de 696000, qui lit `zwilling:eine_verteilung_1213` ;
+    - le corps de prod (20261204200500) lit `netz:verteilung_1204`.
+    - Après un retour complet, T16 suivrait la mauvaise clé. Pas de droit ouvert (service_role seul), mais **un retour infidèle**.
+    - **À corriger** (N1 archivé → FUSION, en place, inverse jamais joué) : l'inverse de 696000 doit re-poser le corps de 200500 pour `netz_verteilung_an()`, avec les mêmes revoke et grant.
+- **Inverse de 696300** (Q7z) : **pas encore corrigé** sur 6ad0172098. Il n'a pas la garde S-KOMM-10, et le banc N1 `reseau-n1-kanaele-konto-inaktiv` y est rouge (2).
+- **Le reste sur 6ad0172098** (+ mon inverse corrigé) : q7c, Q7t-2 et q7w **24/24 en UTC et en Berlin**. Banc `q7b-kette-woche-mahnen` vert dans les deux fuseaux.
+- **Prescriptions** (décision Z1 pour les bancs d'autrui) :
+  - (c) F2b : ajouter `netz_frist_mindest_gf\(` au motif `kontrolle` de generalprobe. C'est une garde réelle, exécutée par q7c (la même ligne est dans `_q7-migaudit.js` depuis Q7k). Ce n'est pas un affaiblissement : le nom désigne une garde vérifiée.
+  - (d) 731400 : N3 ou FUSION reformule le commentaire sans nommer la clé (rien d'autre ne change).
+  - (d) 620200 : exception motivée dans generalprobe, sur le modèle de 110700 (« lue comme le 01.12, service_role seul, jamais allumée »), à décider par Z1.
+  - (b) : FUSION corrige l'inverse de 696000 (netz_verteilung_an → corps de 200500) et celui de 696300 (corps de 670100 corrigée).
