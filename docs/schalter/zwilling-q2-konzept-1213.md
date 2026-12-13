@@ -62,13 +62,23 @@ de clôture saisie ; la règle est le mois calendaire (`abschliessbarAb`) → «
 `q2/AbschlussHindernisse.jsx` ; `abschluss/components/MonatsAbschluss.jsx` (2 lignes modifiées, 0 ajoutée). Rien sous lohn.
 Scène : `abschluss/__tests__/browser/q2-hindernisse.html?q2=1[&leer=1]`.
 
+**AN (7) — 6.V2 Datencenter / Dateien, le document reçu ferme sa demande** : au même endroit que les clés de la nuit
+21.11 (`verwaltungRepository.dokumentSpeichern`), la pièce enregistrée lit les demandes ENCORE OUVERTES (cloches
+`dokument_angefordert` et `unterlage_angefordert`), ferme celles qu'elle règle — même personne, même type, pièce neuve ou
+nouvelle date ; Datencenter : l'entrée renouvelée ou une plus ancienne du type — et écrit au Verlauf « Anforderung erfüllt »
+(`anforderung_erfuellt`) : la pièce, la personne, les demandes fermées. Pièce médicale : ni type ni id de demande (le nombre
+seul). Rien d'ouvert → rien d'écrit. Ne lève jamais. Sous Q2, ce chemin remplace l'appel des deux clés de la nuit 21.11 ;
+AUS : l'appel d'hier. Fichiers : `src/modules/zwillingRegler/q2/anforderungErfuellt.js` ; `verwaltung/repository.js`
+(2 lignes modifiées, 0 ajoutée) ; `verlauf/aktionen.js` (le libellé, 1 ligne). Pas d'écran neuf : la demande disparaît là où
+elle se lisait, la ligne se lit au Verlauf.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.

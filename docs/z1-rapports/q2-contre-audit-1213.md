@@ -155,7 +155,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 | 6.R3 | Material : besoin depuis plan et Projektierung, Mindestbestand prévu, retours | `alle-sinne-1213.test.jsx` | **PARTIEL** ; EN COURS F5b (305bbd1f09) |
 | 6.R4 | Unterkunft : comparaison Tankgeld, réservations suivent le plan, lit payé vide | `alle-sinne-1213.test.jsx`, `raccord-36-1213.test.jsx`, `f2-unterkunft-entscheidung-rezept.test.js` | **PARTIEL** ; lit vide : EN COURS F5b (51d957a251) |
 | 6.V1 | Verwaltung, Stammdaten, Pflichten : Nachweise contre plan, Eintritt/Austritt | `vorausblick-karte-1213.test.jsx` | **PARTIEL** ; Eintritt/Austritt : EN COURS F5b (6eff5746c1) |
-| 6.V2 | Datencenter, Dateien : document rattaché, demande fermée | — | **MANQUE** |
+| 6.V2 | Datencenter, Dateien : un document reçu se rattache à son objet et ferme la demande | **`src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`** 7/7 UTC et Berlin (circuit réel KV : Verwaltung, cloches, Verlauf) ; voisins (verwaltung, datencenter, verlauf, bancs citant le repository, anforderungGlocke ou AKTION_LABEL : 473 fichiers) : seuls rouges = préexistants, rouges aussi sur la base 2f2f266dcb (k1676 `zwilling_profil_traeger` sans libellé, kontoview-team-rollen navigateur ; banc-spielen exige Berlin) | **CORRIGÉ Q2** (`zwilling:q2_konzept_1213`) : la fermeture existait en silence sous deux clés de la nuit 21.11 ; sous Q2, la pièce enregistrée ferme les demandes OUVERTES qu'elle règle (Verwaltung « Dokument angefordert » et Datencenter « Unterlage angefordert »), et une ligne « Anforderung erfüllt » la rattache à la personne en nommant les demandes fermées (médical : ni type ni id, le nombre seul). Reste hors portée : le dépôt libre du Mitarbeiter (sans type) et les objets sans modèle de demande (Fahrzeug, Baustelle) |
 | 6.V3 | Audit, Kontrollen : Nichtkonformität reliée, efficacité mesurée, contrôles par risque | — | **EN COURS F5b** (314184a49d) |
 | 6.V4 | Notation : points proposés depuis les faits | `alle-sinne-1213.test.jsx` (chiffres publiés) | **MANQUE** (aucun point proposé) |
 | 6.V5 | Rechte, Konto : compte sans Personalakte, titulaire sans le droit | `profil-regelkreis-1213.test.jsx` (`konto_akte`) | **PARTIEL** — compte sans Akte ; titulaire/Vertretung sans droit : **MANQUE** |
@@ -168,7 +168,7 @@ Preuve = banc(s) lancé(s) ici, UTC puis Europe/Berlin (compteurs au §1), ou ca
 
 ## 6. Ce qui reste (manques non corrigés ici, avec la cause)
 
-Manquent partout, F5b et J2 compris : Datencenter (6.V2), Chat (6.K2), Notation (6.V4), qualification et Einweisung du
+Manquent partout, F5b et J2 compris : Chat (6.K2), Notation (6.V4), qualification et Einweisung du
 collègue dans le Tausch (6.P5), Checkliste par Schicht (6.T6),
 Behinderung → Nachtrag (6.T7), goulot par titulaire (6.A1), titulaire sans le droit (6.V5), regroupement et tri des
 notifications (6.K1), prévisions comparées au réel (5.4, 6.K5), correction automatique des seuils (5.11).

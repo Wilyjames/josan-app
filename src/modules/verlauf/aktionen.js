@@ -1192,6 +1192,7 @@ export const AKTION_LABEL = {
   // et son Unterlagenkasten (constat VT2609 n°12). Le code naît avec son
   // libellé : K-1676 ② l'a réclamé le soir même, et il avait raison.
   dokument_angefordert: "Dokument angefordert",
+  anforderung_erfuellt: "Anforderung erfüllt",   // Z1 Q2 6.V2 (13.12) : la pièce reçue ferme la demande (Verwaltung / Datencenter)
   // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
