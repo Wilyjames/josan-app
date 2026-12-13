@@ -25,7 +25,7 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
+import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
 import { relaisStellen } from "../../smart/relaisRepository.js"; import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
@@ -377,9 +377,9 @@ export default function AssistentFrage({
   // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
   // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
   // résolvent alors à cette heure-là, et non à celle de la machine.
-  const weltJetzt = () => {
-    const w = typeof welt === "function" ? welt() : welt;
-    return jetzt && w && !w.jetzt ? { ...w, jetzt } : w;
+  const wissenQ = useWissenQuellen(kontext); const weltJetzt = () => {   // JOSAN VOLL (Z1, 13.12.2026, josan:wissen_voll_1213) : AUS → {} sans appel, le monde d'hier
+    const w0 = typeof welt === "function" ? welt() : welt; const w = jetzt && w0 && !w0.jetzt ? { ...w0, jetzt } : w0; if (!wissenAn()) return w; const file = typeof fileWelt === "function" ? fileWelt() : fileWelt;
+    return { ...(w || {}), file: file || (w && w.file) || null, wissen: { ...((w && w.wissen) || {}), ...wissenQ } };   // JOSAN VOLL : + le monde de la file et ce que l'hôte a lu pour Josan
   };
   // 01.10.2026 · Wortlaut 324 et 331 (concept version 4, section 5 ①) — IL PARLE
   // LE PREMIER. À l'ouverture de son écran, l'assistant a déjà lu ce qui

@@ -348,6 +348,19 @@ export function formulieren(ergebnis, sprache = "de") {
   const a = e.antwort;
   if (!a) return { sprache: lang, art: "refus", saetze: [], gesten: [] };
 
+  //  JOSAN VOLL (Z1, 13.12.2026, clé `josan:wissen_voll_1213`) — une réponse d'un domaine de
+  //  l'app (lib/assistent/wissen). Le domaine a déjà écrit ses phrases en allemand ; ici,
+  //  seulement la mise en page : la tête, les faits en bloc, la limite, et « öffnen ».
+  if (a.art === "wissen") {
+    const q = a.titel || "Josan";
+    satz(a.kopf || "", null, "frage", !a.gemessen, { kopf: true, quelleText: q });
+    for (const z of a.zeilen || []) satz(z.text, null, "frage", false, { block: true, quelleText: q });
+    if (a.grenze) satz(a.grenze, null, "frage", true, { quelleText: q });
+    const gesten = a.ziel && a.ziel.view
+      ? [{ id: `wissen_${a.domain}`, art: "navigation", label: `${q} öffnen`, ziel: a.ziel }] : [];
+    return { sprache: lang, art: "antwort", saetze, gesten: gestenText(gesten) };
+  }
+
   // K3/fn-assistent : comparer, simuler, anomalie, procédure — lecture seule.
   if (FACH_FRAGEN.includes(a.frage)) {
     const fg = fachSaetze(a, satz, t);

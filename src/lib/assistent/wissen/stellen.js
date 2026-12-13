@@ -1,0 +1,99 @@
+// ============================================================
+//  JOSAN VOLL (Z1, 13.12.2026) — clé `josan:wissen_voll_1213`.
+//  LA PORTE DES DOMAINES. Appelée par `frageStellen` (faktenraum.js) quand
+//  aucune des familles d'hier n'a reconnu la phrase, et seulement sous la clé.
+//  Elle reconnaît le DOMAINE par ses mots (six langues), l'INTENTION
+//  (combien, ouvert, quand, où, qui, menace, heures perdues, aperçu), vérifie
+//  le droit du profil par la vue du menu, puis appelle le lecteur du domaine.
+//  Rien n'est deviné : sans domaine reconnu, Josan dit ce qu'il sait lire.
+// ============================================================
+import { ansichtenVon } from "../../roles.js";
+import { DOMAENEN as BETRIEB } from "./gruppe-betrieb.js";
+import { DOMAENEN as RESSOURCEN } from "./gruppe-ressourcen.js";
+import { DOMAENEN as KAUFMAENNISCH } from "./gruppe-kaufmaennisch.js";
+import { DOMAENEN as ZWILLING } from "./gruppe-zwilling.js";
+import { ABSICHT, absichtenAus, woerter, domainScore } from "./vertrag.js";
+import { zeitAus } from "../grammatik.js";
+
+/** Tous les domaines, dans l'ordre des groupes. Un id en double est une faute (le banc la tient). */
+export const ALLE_DOMAENEN = Object.freeze([...ZWILLING, ...BETRIEB, ...RESSOURCEN, ...KAUFMAENNISCH]);
+
+const HILFE = /\b(was kannst du|was weisst du|hilfe|help|aide|que sais tu|yardim|pomoc|ajutor)\b/;
+
+/** Le droit : la vue du domaine est-elle dans le menu vivant du profil ? */
+export function darfDomain(domain, kontext) {
+  if (!domain) return false;
+  if (!domain.ansicht) return !!(kontext && kontext.drole);
+  const ans = Array.isArray(domain.ansicht) ? domain.ansicht : [domain.ansicht];
+  let menu = [];
+  try { menu = ansichtenVon(kontext && kontext.drole) || []; } catch { menu = []; }
+  return ans.some((a) => menu.includes(a));
+}
+
+/** Les domaines que ce profil peut interroger. */
+export const domaenenFuer = (kontext) => ALLE_DOMAENEN.filter((d) => darfDomain(d, kontext));
+
+/** Le domaine le plus précis nommé par la phrase, ou null. */
+export function domainErkennen(text, domaenen = ALLE_DOMAENEN) {
+  const w = woerter(text);
+  let best = null; let score = 0;
+  for (const d of domaenen) {
+    const s = domainScore(d, w);
+    if (s > score) { score = s; best = d; }
+  }
+  return best;
+}
+
+function sicher(fn, titel) {
+  try { return fn(); } catch {
+    return { gemessen: false, kopf: `${titel}: konnte nicht gelesen werden.`, zeilen: [],
+      grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." };
+  }
+}
+
+/**
+ * La question posée à un domaine. Rend un `ergebnis` au format de `frageStellen`
+ * (erkannt, frage, antwort…) ou `null` quand la phrase ne touche aucun domaine.
+ */
+export function wissenStellen(text, kontext = null, welt = null) {
+  const n = String(text || "").toLowerCase();
+  const absichten = absichtenAus(text);
+  const kopf = { erkannt: true, spracheDerFrage: "de", fehlend: [], praezisierung: null, refus: null, verstanden: [] };
+  const erlaubt = domaenenFuer(kontext);
+  if (HILFE.test(n.normalize("NFD").replace(/[̀-ͯ]/g, ""))) {
+    return { ...kopf, frage: "wissen:hilfe", parameter: {},
+      antwort: { art: "wissen", domain: "hilfe", gemessen: true,
+        kopf: `Ich lese für dich ${erlaubt.length} Bereiche der App. Frag mich zum Beispiel:`,
+        zeilen: erlaubt.slice(0, 40).map((d) => ({ text: `${d.titel}: „${d.beispiel}“` })) } };
+  }
+  const d = domainErkennen(text);
+  const zeit = (() => { try { return zeitAus(text, welt && welt.jetzt); } catch { return null; } })();
+  const p = { text, absichten, zeit, drole: kontext && kontext.drole, person: kontext && (kontext.person || kontext.name) || null, kontext };
+  if (d) {
+    if (!darfDomain(d, kontext)) {
+      return { ...kopf, frage: `wissen:${d.id}`, parameter: {},
+        refus: { code: "kein_recht", text: `${d.titel} gehört nicht zu deinem Bereich.`,
+          ausgang: "Josan kann die Frage an das zuständige Profil weitergeben (Relais)." } };
+    }
+    const a = sicher(() => d.leser(p, welt || {}), d.titel);
+    return { ...kopf, frage: `wissen:${d.id}`, parameter: { absicht: absichten[0] },
+      antwort: { art: "wissen", domain: d.id, titel: d.titel, quelle: d.quelle, ...a } };
+  }
+  if (absichten.includes(ABSICHT.UEBERBLICK) || absichten.includes(ABSICHT.VERLUST) || absichten.includes(ABSICHT.DROHT)
+    || absichten.includes(ABSICHT.OFFEN)) {
+    // Kein Bereich genannt: der Überblick über ALLES, was dieses Profil lesen darf.
+    const zeilen = []; let nicht = 0;
+    for (const dom of erlaubt) {
+      if (dom.ueberblick === false) continue;
+      const a = sicher(() => dom.leser({ ...p, ueberblick: true }, welt || {}), dom.titel);
+      if (!a || !a.gemessen) { nicht += 1; continue; }
+      if (a.zeilen && a.zeilen.length) zeilen.push({ text: a.kopf, ziel: a.ziel || null });
+    }
+    return { ...kopf, frage: "wissen:ueberblick", parameter: { absicht: absichten[0] },
+      antwort: { art: "wissen", domain: "ueberblick", gemessen: true,
+        kopf: zeilen.length ? `Das ist gerade offen in deinem Bereich (${zeilen.length} Bereiche):` : "In deinem Bereich ist gerade nichts offen, soweit gelesen.",
+        zeilen: zeilen.slice(0, 20),
+        ...(nicht ? { grenze: `${nicht} Bereiche sind auf diesem Gerät noch nicht gelesen.` } : {}) } };
+  }
+  return null;
+}

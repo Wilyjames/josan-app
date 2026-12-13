@@ -57,7 +57,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { istBuero } from "../einsatzbereich.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen } from "./wissen/stellen.js";   // JOSAN VOLL (Z1, 13.12.2026) import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -1308,7 +1308,13 @@ export function frageStellen(text, kontext = null, welt = null) {
     ? { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart } : null;
   const motiv = frageErkennen(text);
   const erk = (gram && (!motiv || (motiv.nurWortUndDatum && gram.id !== motiv.id))) ? gram : motiv;
-  if (!erk) return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  if (!erk) {
+    //  JOSAN VOLL (Z1, 13.12.2026, clé `josan:wissen_voll_1213`) — avant le refus, les domaines
+    //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
+    const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
+    if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
+    return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
+  }
   const def = FRAGEN[erk.id];
   const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache,
     //  Une LECTURE, jamais une décision : `verstanden` se montre, il n'entre
