@@ -40,6 +40,7 @@ function Szene() {
     </div>
   );
 }
+if (q.get("offen") === "1") setTimeout(() => { document.querySelectorAll("details.ziv").forEach((d) => { d.open = true; }); }, 300);   // Q2 ligne 89 : la carte ouverte (les trois options)
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content"><Szene /></div></main></div>,
 );

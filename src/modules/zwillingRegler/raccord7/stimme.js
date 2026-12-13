@@ -22,7 +22,7 @@ import { stundenVon, profilRegelkreis, gliedText } from "../etape4/profilRegelkr
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { gleicherName } from "../../../lib/format.js";
-import { istStorniert } from "../../../lib/istStorniert.js";
+import { istStorniert } from "../../../lib/istStorniert.js"; import { q2An } from "../q2/schalter.js";   // Z1 Q2 ligne 89
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -180,6 +180,16 @@ export function einsaetzeImZeitraum(weeks, { name = "", maId = "", von = "", bis
   return out.sort((x, y) => x.datum.localeCompare(y.datum));
 }
 
+/** Z1 · Q2 ligne 89 (13.12.2026, clé zwilling:q2_konzept_1213) — maquette 5.M « trois options » : la 3e est le geste qui
+ *  existe déjà sous la demande (« → in Prüfung », statut in_pruefung) : ne rien décider encore, laisser la Disposition
+ *  régler le remplacement d'abord. Aucune heure ne s'ouvre ; la Deckung (ligne 93) dit qui pourrait remplacer. */
+export function urlaubPruefenOption(n) {
+  return { key: "pruefen", label: "In Prüfung lassen — erst den Ersatz klären", offeneStunden: 0, rot: 0,
+    punkte: [{ art: "info", text: "Noch keine Entscheidung: der Plan bleibt, der Antrag wartet" },
+      n ? { art: "info", text: "Die Einsatzleitung klärt den Ersatz für die betroffenen Schichten", zahl: n } : { art: "ok", text: "Keine geplante Schicht im Zeitraum" }],
+    betroffen: n ? [profilW("einsatzleiter", "Ersatz klären")] : [] };
+}
+
 /** Abwesenheiten · Urlaubsantrag genehmigen / ablehnen. Aucune donnée de santé (Urlaub seul), aucun nom ne sort. */
 export function urlaubImpakt({ antrag, einsaetze = [], faelle = [] } = {}) {
   const a = antrag && typeof antrag === "object" ? antrag : null;
@@ -199,6 +209,7 @@ export function urlaubImpakt({ antrag, einsaetze = [], faelle = [] } = {}) {
         profilW("lnb", "Nachweis der Woche ändert sich")] : [profilW("einsatzleiter", "Abwesenheit im Plan")] },
     { key: "abgelehnt", label: "Ablehnen", offeneStunden: 0, rot: 0,
       punkte: [{ art: "ok", text: "Der Plan bleibt, wie er ist" }], betroffen: [] },
+    ...(q2An() ? [urlaubPruefenOption(n)] : []),   // Z1 Q2 ligne 89 (5.M) : la 3e option, le geste réel « → in Prüfung » (AUS : deux options, d'hier)
   ]);
   return {
     geste: "urlaub", titel: "Was diese Entscheidung bewirkt", schichten: n, stunden: h.stunden, stundenBekannt: h.bekannt,

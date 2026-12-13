@@ -185,13 +185,23 @@ Scène `src/modules/zwillingRegler/__tests__/browser/q2-abwesenheit-ersatz.html?
 `docs/z1-rapports/captures-q2-1213/abwesenheit-ersatz-{urlaub,server,band,band-premium}-*` — relues (le refus d'avant la
 fusion ; la réponse du serveur injectée : rangs, « weitere frei », « niemand frei » ; sans débordement).
 
+**AN (15) — ligne 89 du tri de C (maquette 5.M) : l'aperçu d'une demande d'Urlaub porte TROIS options.** Aux deux
+d'hier (Genehmigen, Ablehnen), `urlaubImpakt` ajoute « In Prüfung lassen — erst den Ersatz klären » : le geste réel déjà
+sous la demande (« → in Prüfung », statut in_pruefung) — rien n'est décidé, aucune heure ne s'ouvre, l'Einsatzleitung
+clarifie le remplacement (la Deckung de la ligne 93 dit qui pourrait remplacer). Rangée par effet avec les deux autres
+(`nachWirkung`). Pas de titulaire nouveau. AUS : les deux options d'hier, à l'objet près. Fichier : `raccord7/stimme.js`
+(1 ligne modifiée — l'import —, 11 ajoutées : `urlaubPruefenOption` et son appel). LIMITE nommée : le volet « Einsatz freigeben /
+ablehnen » d'`AbwesenheitenView.jsx` (freigabeImpakt) reste non monté — fichier sous la garde de paie, non touché.
+Captures : `docs/z1-rapports/captures-q2-1213/urlaub-drei-optionen-{2560,1920,1440,390}-{hell,dunkel}.png` (carte ouverte,
+scène `q2-abwesenheit-ersatz.html?v=urlaub&offen=1`) — relues.
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-ersatz-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-band-prognose-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-woche-nachspielen-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-ersatz-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-urlaub-optionen-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
