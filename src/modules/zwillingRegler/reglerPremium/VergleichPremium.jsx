@@ -228,6 +228,7 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
   const darfPlan = q6An() && daten && daten.darf_regeln === true && P && typeof P.speichern === "function";
   const planSpeichern = async (name, w) => {
     const r = roh[name];
+    if (w.art === "neue_baustelle") { await neuSpeichern(name, w, r); return; }   // Q6 l.166, reste
     const aktionen = planAktionen(w.art, w, naechste);
     if (!r || r.fehler || !aktionen.length || !naechste) { setGespeichertText(`${name}: ${tt("In der nächsten Woche gibt es dafür keine Schicht mit Person.")}`); return; }
     setLaeuft(true);
@@ -240,6 +241,19 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
       if (!s.fehler && neu) await neu();
     } finally { setLaeuft(false); }
   };
+  // Q6 l.166, reste : « Neue Baustelle » → Entwurf ; übernommen, il ouvre le formulaire « Neues Projekt » (la personne enregistre)
+  const neuSpeichern = async (name, w, r) => {
+    if (!r || r.fehler || !naechste) { setGespeichertText(`${name}: ${tt("Der Plan der nächsten Woche ist nicht gelesen.")}`); return; }
+    setLaeuft(true);
+    try {
+      const eingaben = { woche: naechste.tag, personen: Number(w.personen), tage: Number(w.tage), stunden_je_tag: Number(w.stundenJeTag) || 8,
+        ...(w.funktion ? { funktion: String(w.funktion) } : {}), zeilen: (r.zeilen || []).slice(0, 12).map((z) => ({ key: z.key, heute: z.heute, simuliert: z.simuliert })) };
+      const s = await P.speichern({ titel: `${tt("Neue Baustelle")}: ${w.personen} × ${w.tage} ${tt(Number(w.tage) === 1 ? "Tag" : "Tage")}`, art: "neue_baustelle", modus: "entwurf", eingaben });
+      setGespeichertText(s.fehler ? `${name}: ${tt("Nicht gespeichert — bitte erneut versuchen.")}` : `${name}: ${tt("Als Entwurf gespeichert — im Reiter Szenarien „Als Projekt anlegen“.")}`);
+      if (!s.fehler && neu) await neu();
+    } finally { setLaeuft(false); }
+  };
+  const speicherbar = (w) => PLAN_ARTEN.includes(w.art) || w.art === "neue_baustelle";
   const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert" && w.art !== "einstellung" && w.art !== "ereignis" && !(w.art === "gemischt" && gemischtSchritte(w).every((x) => x.art === "einstellung"));
   const grund = !naechste && (planNoetig(a) || planNoetig(b)) ? "Der Plan der nächsten Woche ist nicht gelesen." : !bereit(a) || !bereit(b) ? "Zuerst beide Szenarien vollständig wählen." : null;
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.vergleich"><Skelett zeilen={4} /></ReglerHuelle>;
@@ -272,9 +286,9 @@ export default function VergleichPremium({ daten, P, lesen = null, neu = null })
         <section className="zpl-karte" aria-label={tt("Ergebnis nebeneinander")} data-anker="zwilling.regler.vergleich.ergebnis">
           <Teil auge="Ergebnis" titel={tt("Jede Messgröße: heute, mit A, mit B")}
             rechts={u.ohneRang ? null : nur ? <ZpStatus stand="info">{tt(nur === "A" ? "nur A" : "nur B")}</ZpStatus> : fehlt.length > 1 ? null : u.a !== u.b ? <ZpStatus stand="ok">{tt(u.a > u.b ? "A hält mehr" : "B hält mehr")}</ZpStatus> : <ZpStatus stand="info">{tt("gleichauf")}</ZpStatus>} />
-          {darfPlan && [["A", a], ["B", b]].some(([, w]) => PLAN_ARTEN.includes(w.art)) ? (
+          {darfPlan && [["A", a], ["B", b]].some(([, w]) => speicherbar(w)) ? (
             <div className="zrv-aktionen" data-anker="zwilling.regler.vergleich.plan">
-              {[["A", a], ["B", b]].filter(([, w]) => PLAN_ARTEN.includes(w.art)).map(([n, w]) => (
+              {[["A", a], ["B", b]].filter(([, w]) => speicherbar(w)).map(([n, w]) => (
                 <button key={n} type="button" className="zpl-knopf" data-geste="vergleich-plan-speichern" disabled={laeuft} onClick={() => planSpeichern(n, w)}>{tt(`${n} als Entwurf speichern`)}</button>
               ))}
               {gespeichertText ? <p className="zpl-leise" role="status">{gespeichertText}</p> : null}

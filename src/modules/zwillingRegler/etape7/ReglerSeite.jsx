@@ -397,7 +397,7 @@ function Szenarien({ daten, P, melden, neu }) {
                 {!s.angenommen_am && !s.verworfen_am ? (
                   <div className="zrg-reihe">
                     {(s.meins || darf) ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={async () => { const r = await P.verwerfen(s.id); melden(r, "Verworfen."); if (!r.fehler) await neu(); }}>{tt("Verwerfen")}</button> : null}
-                    {darf && s.modus === "entwurf" ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
+                    {darf && s.modus === "entwurf" && !q6UebernehmenArt(s.art) ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={async () => { const r = await P.annehmen(s.id); melden(r, "Übernommen — genau wie durchgespielt."); if (!r.fehler) await neu(); }}>{tt("Übernehmen")}</button> : null}
                   </div>
                 ) : null}
               </li>
@@ -512,5 +512,5 @@ export function ReglerAnsicht(props = {}) {
   return <ReglerPanel {...simAbsichtNehmen()} {...props} seite />;   /* Q6 l.87 : « Et si ? » depuis un écran ouvre « Szenarien » (AUS : {}) */
 }
 import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
-import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
+import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx"; import { simAbsichtNehmen } from "../q6/simAbsicht.js"; import { q6UebernehmenArt } from "../q6/weitere.js";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)
 import { schwellenAn } from "../q2rest/schwellenVorschlag.js"; import SchwellenVorschlaege from "../q2rest/SchwellenVorschlaege.jsx";   // N3 · Q2 reste (13.12), point 3 : « Vorgeschlagene Schwellen » (clé n3:q2_reste_1213)

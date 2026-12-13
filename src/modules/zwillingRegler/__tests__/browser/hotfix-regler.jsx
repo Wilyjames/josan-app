@@ -35,7 +35,10 @@ const HEUTE = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin"
 leitstandLeserSetzen(async () => R.leitstand(HEUTE, LEER));
 const LESEN0 = R.lesen(LEITUNG, LEER);
 // Q6 l.166 : ?pl=1 — un Entwurf « Personal fällt aus » (sorte du plan) en tête de la liste ; la Rückfrage s'ouvre
-const LESEN = q.get("pl") === "1" ? { ...LESEN0, szenarien: [{ id: "pl1", titel: "Personal fällt aus: 100 SI × 2", art: "ausfall_personal", modus: "entwurf", eingaben: {}, ergebnis: { woche: "14.12-20.12.26", zellen: 6 }, erstellt_am: new Date().toISOString(), meins: true }, ...(LESEN0.szenarien || [])] } : LESEN0;
+const LESEN1 = q.get("pl") === "1" ? { ...LESEN0, szenarien: [{ id: "pl1", titel: "Personal fällt aus: 100 SI × 2", art: "ausfall_personal", modus: "entwurf", eingaben: {}, ergebnis: { woche: "14.12-20.12.26", zellen: 6 }, erstellt_am: new Date().toISOString(), meins: true }, ...(LESEN0.szenarien || [])] } : LESEN0;
+// Q6 l.166, reste : ?nb=1 — un Entwurf « Neue Baustelle » en tête ; la Rückfrage « Als Projekt anlegen? » s'ouvre
+const NB = { art: "neue_baustelle", woche: "14.12-20.12.26", personen: 3, tage: 2, stunden_je_tag: 8, funktion: "100 SI", schichten: 6 };
+const LESEN = q.get("nb") === "1" ? { ...LESEN1, szenarien: [{ id: "nb1", titel: "Neue Baustelle: 3 × 2 Tage", art: "neue_baustelle", modus: "entwurf", eingaben: {}, ergebnis: NB, erstellt_am: new Date().toISOString(), meins: true }, ...(LESEN1.szenarien || [])] } : LESEN1;
 const AUTO = { zeilen: LEER ? [] : KATALOG.slice(0, 400).map((z, i) => ({ id: z.id, d: z.d, m: z.m, b: z.b, e: z.e, art: z.art, v: z.v,
   stufe: z.m === "lohn" ? 1 : z.art === "aktion" ? (i % 17 === 0 ? 3 : 2) : 1, grenze: z.m === "lohn" ? 1 : z.d === "geld" ? 3 : 4, gesetzt: i % 17 === 0,
   verlauf: { ausgefuehrt: i % 17 === 0 ? 34 : i % 13 === 0 ? 12 : i % 7, korrigiert: i % 11 === 0 ? 1 : 0, fehler: 0, erlaubt: i % 17 === 0 ? 4 : i % 13 === 0 ? 3 : 2 } })), darf_autonomie: LEITUNG };
@@ -44,7 +47,8 @@ const porten = {
   vorschau: async (art, e) => (art === "ereignis" ? EREIGNIS_DEMO(e) : R.vorschau(art, e)),   // Q6 l.159 : la Kette d'un événement (inventée) speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
   fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
   // Q6 l.136 : « Einstellung testen » (rejeu serveur inventé) ; vorschuss_2t refusé (messung_aus) pour montrer la raison
-  uebernehmen: async (id, ok) => (ok ? { angenommen: true, art: "ausfall_personal", woche: "14.12-20.12.26", aktionen: [] } : { rueckfrage: true, art: "ausfall_personal", woche: "14.12-20.12.26", zellen: 6 }),
+  uebernehmen: async (id, ok) => (id === "nb1" ? (ok ? { angenommen: true, ...NB } : { rueckfrage: true, titel: "Neue Baustelle", ...NB })
+    : ok ? { angenommen: true, art: "ausfall_personal", woche: "14.12-20.12.26", aktionen: [] } : { rueckfrage: true, art: "ausfall_personal", woche: "14.12-20.12.26", zellen: 6 }),
   angewendet: async () => ({}),
   hebelRejeu: async (el, w) => (el === "vorschuss_2t" ? { gemessen: false, grund: "messung_aus" }
     : { gemessen: true, quelle: "faelle", heute: { anzahl: 12, spaet: 5, quote: 58.3 }, simuliert: { anzahl: 12, spaet: Math.max(0, 6 - w), quote: Math.round(((12 - Math.max(0, 6 - w)) / 12) * 1000) / 10 } }),
@@ -109,6 +113,7 @@ if (tab === "vergleich" && q.get("gm") === "1") spaeter(() => {
   spaeter(() => klick('[data-geste="vergleich-rechnen"]'), 500);
 }, 600);
 if (tab === "szenarien" && q.get("pl") === "1") spaeter(() => klick('[data-geste="plan-uebernehmen"]'), 500);
+if (tab === "szenarien" && q.get("nb") === "1") spaeter(() => klick('[data-geste="plan-uebernehmen"]'), 500);
 // ?vs=1 : A « Personal fällt aus » 100 SI × 2, B « Baustelle fällt aus », durchgespielt → « A/B als Entwurf speichern »
 if (tab === "vergleich" && q.get("vs") === "1") spaeter(() => {
   klick('[data-szenario-seite="A"] .zrv-chip', (b) => b.textContent.startsWith("100"));
