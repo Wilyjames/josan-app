@@ -3,7 +3,7 @@
 //  Clé `zwilling:ein_zustand_1213` (celle de l'état unique). Écart Q1 (q1-kapitel-1 › #11) : sur un poste, les abonnés
 //  sont avertis à l'instant ; entre postes, il fallait attendre la relecture suivante (60 s / 120 s / 5 min).
 //  Ici : le serveur émet un signal VIDE sur le topic Broadcast privé « zwilling » après chaque écriture des tables du
-//  Zwilling (migration 20261213700000_zwilling_echtzeit.sql) ; chaque poste abonné relit aussitôt (regroupé 500 ms),
+//  Zwilling (migration 20261213730500_zwilling_echtzeit.sql) ; chaque poste abonné relit aussitôt (regroupé 500 ms),
 //  par les mêmes portes filtrées qu'avant. Le signal ne porte rien : aucune donnée ne passe par lui.
 //  Les minuteries restent le filet (canal refusé, hors ligne, démo). Clé éteinte : aucun abonnement.
 // ============================================================

@@ -1,5 +1,5 @@
 -- ============================================================
---  20261213700000 · Z1 HF1 · ligne 11 — « UN CHANGEMENT SE PROPAGE PARTOUT AU MÊME INSTANT », AUSSI ENTRE POSTES.
+--  20261213730500 · Z1 HF1 · ligne 11 — « UN CHANGEMENT SE PROPAGE PARTOUT AU MÊME INSTANT », AUSSI ENTRE POSTES.
 --
 --  MESURÉ (contre-audit Q1, q1-kapitel-1 › #11) : sur un poste, les abonnés sont avertis à l'instant ; entre postes, un
 --  changement n'arrivait qu'à la relecture suivante (file : 2 min ; catalogue et Regler : 5 min ; publication : 1 min).

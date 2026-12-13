@@ -1,7 +1,7 @@
 // ============================================================
 //  HF1 · LIGNE 11 DU TABLEAU (13.12.2026) — « UN CHANGEMENT SE PROPAGE PARTOUT AU MÊME INSTANT », AUSSI ENTRE POSTES.
 //  Écart Q1 (q1-kapitel-1 › #11) : entre postes jusqu'à ~3 min (60 s / 120 s / 5 min), pas d'abonnement temps réel.
-//  Migration 20261213700000_zwilling_echtzeit.sql, sur l'arbre ENTIER des migrations (PGlite) :
+//  Migration 20261213730500_zwilling_echtzeit.sql, sur l'arbre ENTIER des migrations (PGlite) :
 //   ① additive (aucun DELETE, aucune table touchée, realtime_thema_lesbar non réécrite) ; inverse sans effacement de données ;
 //   ② sans schéma realtime (PGlite nu) : les écritures du Zwilling passent, le signal se tait ;
 //   ③ avec un schéma realtime (simulé) : chaque écriture d'une table du Zwilling émet UN signal vide sur « zwilling »,
@@ -18,7 +18,7 @@ import { weltAufbauen, KONTEN } from "../../../__tests__/m2-s-droits/_welt.js";
 import { zwillingEchtzeit, ZWILLING_THEMA } from "../echtzeit.js";
 
 const J = (x) => JSON.stringify(x);
-const MIGRATION = "20261213700000_zwilling_echtzeit.sql";
+const MIGRATION = "20261213730500_zwilling_echtzeit.sql";
 const lies = (f) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
 const MIG = lies(`supabase/migrations/${MIGRATION}`);
 const INV = lies(`supabase/rollback/${MIGRATION.replace(".sql", "_inverse.sql")}`);

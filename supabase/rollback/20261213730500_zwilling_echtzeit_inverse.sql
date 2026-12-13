@@ -1,4 +1,4 @@
--- Inverse de 20261213700000_zwilling_echtzeit.sql (Z1 HF1 ligne 11) : retire le signal temps réel du Zwilling.
+-- Inverse de 20261213730500_zwilling_echtzeit.sql (Z1 HF1 ligne 11) : retire le signal temps réel du Zwilling.
 -- Rien d'autre ne dépend de lui : le client retombe sur ses minuteries (60 s / 120 s / 5 min).
 do $$
 begin
