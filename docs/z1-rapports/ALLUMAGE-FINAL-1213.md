@@ -245,7 +245,7 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213640800` : HF3, ligne 159 (simulation d'un événement N3) ; — **sur la fusion**
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ; — **sur la fusion**
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ; — **sur la fusion**
-   - `20261213720500` : t6 (Q7w-2, 64f51ed8eb) — vide le search_path des 11 dernières SECURITY DEFINER du 13.12 (alter seul, inverse sans effacement) ; — **attendue**
+   - `20261213750000` : t6 (ex-720500, f2bf7e6d3c ; Q7w-2 64f51ed8eb) — vide le search_path des 11 dernières SECURITY DEFINER du 13.12 (alter seul, inverse sans effacement) ; — **attendue**
    - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ; corrigée SUR PLACE par HF1 (non posée, branche z1/n4-730000-hauptprofil-1213 @28b545d0c4, à auditer) : ajout côté écriture qui met la garde profil principal au vert — t6 confirme qu'aucune règle n'était effacée ; 740300 annulée ; — **sur la fusion**
    - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ; — **sur la fusion**
    - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ; — **sur la fusion**
