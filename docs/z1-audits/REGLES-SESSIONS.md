@@ -13,3 +13,12 @@ RÈGLES ABSOLUES (de la propriétaire de Josan GmbH, via Z1, coordinatrice) :
 - Bancs : `TZ=UTC npx vitest run <fichiers> --exclude '**/*-browser.test.*' --exclude '**/browser/**'` puis `TZ=Europe/Berlin` ; tout doit être vert dans les DEUX fuseaux. Installe d'abord les dépendances (npm ci). Si la mémoire manque, réduis --maxWorkers et passe par paquets.
 - Commits petits et fréquents, pousse régulièrement (git push -u origin <ta branche>, réessaie en cas d'erreur réseau) pour que rien ne se perde si ta session s'arrête.
 - Rapport final en français simple dans un fichier docs/z1-rapports/<ta branche sans le préfixe z1/>.md poussé sur ta branche : ce qui était rouge (fichier, cause), ce que tu as corrigé (fichier:ligne, sha), ce qui reste rouge et pourquoi, résultats UTC et Berlin chiffrés. Écris aussi ce rapport en dernier message.
+- ULTRA PREMIUM (exigence de la propriétaire, 13.12) : TOUT écran créé ou modifié doit être ultra premium. Cela veut dire :
+  - hiérarchie visuelle forte et chiffres clés lisibles d'un coup d'œil ;
+  - aucune grille à trous, aucune pastille minuscule, aucune répétition creuse (« in Ordnung » ×8) ;
+  - l'action principale évidente ;
+  - un état vide et un état d'échec élégants ;
+  - 390 et 1440 px, en clair et en sombre ;
+  - seulement les jetons et classes de design existants ;
+  - captures relues par toi-même jusqu'à ce que ce soit irréprochable.
+- Distribution des tâches : seul le PROFIL PRINCIPAL (drole) d'un compte compte, jamais la somme de ses profils secondaires (voir hotfix 2, clé fix:nur_hauptprofil_1213).

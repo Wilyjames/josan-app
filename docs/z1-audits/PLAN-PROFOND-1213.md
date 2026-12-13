@@ -137,3 +137,9 @@ Aucune session ne reste sans travail.
 - **Ordre :** un hotfix va dans la voie HOTFIX, puis la PORTE le contrôle, puis il est posé en staging et en prod tout de suite, avant les autres lots.
 - **Ce qu'un hotfix doit faire :** corriger la cause exacte, pas le symptôme. Il refait l'écran en ultra premium (390 et 1440 px, clair et sombre). Il prouve sa correction par des bancs reprenant les chiffres de la capture de la propriétaire, et par des captures avant et après relues.
 - **HF1 (13.12 08:14) :** « Kette der Stunde ». Les chiffres sont faux (Durchgeführt 0 h et faux Engpass ; Nachgewiesen 0 h « ohne Verlust » ; « System in Ordnung » sans mesure) et l'écran est trop pauvre. Session « Z1 HOTFIX 1 », branche `z1/hotfix-kette-1213`, clés `fix:stundenkette_wahrheit_1213` et `zwilling:kette_premium_1213`.
+- **HF2 (13.12 08:20)** : la propriétaire, avec le profil principal Administrator, reçoit des tâches Fuhrpark, Lohn, Verwaltung et Projekt-Controlling.
+  - Cause : `zwilling_konto_profile` additionne `drole` et les 15 profils de `droles`, et `zwilling_meine_ablaeufe` donne à chacun tout le modèle de l'Ablauf.
+  - Correction : seul le profil principal compte. Un profil sans titulaire principal va aux titulaires secondaires hors direction, sinon il est marqué « ohne Hauptträger » dans l'écran de Verteilung.
+  - L'écran « Was bei dir liegt » passe en ultra premium.
+  - Session « Z1 HOTFIX 2 », branche `z1/hotfix-profil-1213`.
+- **Fin d'une session** : quand une session a rendu son travail et que la file n'a plus de tâche pour elle, Z1 l'archive.
