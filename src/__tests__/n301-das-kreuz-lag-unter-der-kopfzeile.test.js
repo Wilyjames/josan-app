@@ -466,9 +466,19 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(bz, "BelegZuschnitt.jsx : le portail vise le corps").toContain("createPortal(el, document.body) : el;");
       expect(bz, "BelegZuschnitt.jsx : et il dit pourquoi").toContain("au corps du document : monté sous une ligne");
     }
+    //  13.12.2026 · Z1 ÉTAPE 1 (clé zwilling:katalog_verteilung_1213 ; AUS : jamais monté) —
+    //  `modules/zwillingRegler/components/VerteilungRegler.jsx` : le panneau plein écran « Verteilung nach Katalog » s'ouvre
+    //  depuis « Mein digitaler Zwilling », dont le cadre porte `container-type` (bloc conteneur des `position:fixed`) : sur
+    //  place, le voile se recadrerait sur la carte. Il va au corps, après un clic, une seule fois, et il le dit.
+    {
+      const vr = readFileSync(join(RACINE, "modules", "zwillingRegler", "components", "VerteilungRegler.jsx"), "utf8");
+      expect((vr.match(/createPortal\(/g) || []).length, "VerteilungRegler.jsx : un seul appel").toBe(1);
+      expect(vr, "VerteilungRegler.jsx : le portail vise le corps, après un clic").toMatch(/\{offen && typeof document !== "undefined"\s*\? createPortal\(<VerteilungPanel [^\n]*?\/>, document\.body\) : null\}/);
+      expect(vr, "VerteilungRegler.jsx : et il dit pourquoi").toContain("LE PORTAIL (n°301)");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

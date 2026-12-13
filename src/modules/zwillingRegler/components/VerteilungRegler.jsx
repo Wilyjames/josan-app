@@ -1,6 +1,8 @@
 // ============================================================
 //  Z1 · ÉTAPE 1 (13.12.2026) — « ZWILLING · VERTEILUNG » : le réglage du catalogue (clé zwilling:katalog_verteilung_1213).
 //
+//  LE PORTAIL (n°301) : le cadre de « Mein digitaler Zwilling » porte `container-type`, bloc conteneur des position:fixed ;
+//  sur place, le voile se recadrerait sur la carte. Il va donc au corps du document, après un clic, une seule fois.
 //  Une carte dans « Mein digitaler Zwilling », pour la Geschäftsführung et le Administrator : elle ouvre un panneau plein
 //  écran (portail vers <body>, enveloppe tb-modul[data-design] : les jetons du design, clair et sombre) avec trois onglets :
 //    · Zeilen     — les 1535 lignes, recherche, filtres par sorte et par domaine (puces, aucun <select>), les profils de
