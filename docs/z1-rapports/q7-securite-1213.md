@@ -339,3 +339,28 @@ Arbre de travail = ma branche + toutes les migrations ajoutées par MESURE @22ac
 - (a) garder l'accès et ajouter une trace (table Verlauf : vorher, nachher, von, am), sans casser l'écran ;
 - (b) réserver l'écriture au serveur et à la Leitung, comme en Q7b-2 : cela casserait la mesure faite par le Träger dans son navigateur.
 Ma recommandation : (a), en 7201xx, sur ton accord.
+
+## Q7d-2 — corrections 720100 (accord Z1) et 720200 (trouvée en chemin)
+
+**20261213720100 `q7d_fakt_stunden_verlauf`** : les heures en jeu d'un fait ne se réécrivent plus sans trace.
+- L'accès reste celui de MESURE : le Träger d'un fait ouvert qu'il voit.
+- Chaque **réécriture** par `zwilling_messung_stunden_setzen` laisse une ligne dans `zwilling_fakt_stunden_verlauf` : fait, avant, après, qui, quand. La première mesure n'en laisse pas, puisque `zwilling_fakt_stunden` garde déjà von et gemessen_am. Une valeur identique n'en laisse pas non plus.
+- La table de trace : RLS, aucune policy, aucun droit direct, classe `betrieb`. Elle est créée même sans MESURE (fakt_id en texte, sans clé étrangère).
+- La fonction est redéfinie à partir du corps de 631000 (MESURE @5c6b9d4c7a) mot pour mot, plus la trace. Conditionnelle.
+- Inverse : rend le corps de 631000 ; la trace reste.
+- Banc `q7d-fakt-stunden-verlauf-pglite` (5 tests) :
+  - avec MESURE : la trace est prouvée (12.0 → 3.0, par unterkunft) ; un autre profil n'écrit rien et ne voit rien ; un Mitarbeiter reçoit 42501 ;
+  - l'inverse rejoué ne laisse plus de trace, puis la migration réappliquée la rétablit ;
+  - sans MESURE : seule la table est créée.
+- **MESURE est prévenue** : toute redéfinition future de `zwilling_messung_stunden_setzen` part de ce corps.
+
+**20261213720200 `q7d_messung_stand_verbandbuch`** : une nouvelle migration de MESURE, **631100** `zwilling_messung_stand`, datait la source « schaden » du Fuhrpark par la dernière date du Verbandbuch (déclaration, traitement, archivage).
+- Le Fuhrpark voyait donc la date bouger à chaque accident : le canal que 650200 a fermé pour les cas eux-mêmes revenait.
+- Correction : « unfall » (Verwaltung) reste comme avant ; « schaden » ne lit la date du Verbandbuch que si l'appelant porte `lesen.verbandbuch`.
+- Le corps est repris de 631100 mot pour mot, cette condition mise à part ; il reste réservé au service_role. Conditionnelle. Inverse : le corps de 631100.
+- Banc q7c ③ : la date reste celle du magasin du Fuhrpark (01.12), pas celle de l'accident (10.12) ; avec le droit accordé dans le banc, la date de l'accident revient.
+- Sans 720200, ce test est rouge : prouvé sur un arbre avec MESURE.
+
+**Bancs.**
+- Ma branche (q7d, q7c, vertretung) : 41/41 en UTC et en Berlin.
+- Arbre de travail = ma branche + MESURE @5c6b9d4c7a, N1, N3, HF4, HF2, HF5 (q7d, q7c) : 17/17 en UTC et en Berlin.

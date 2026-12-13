@@ -20,7 +20,8 @@ import fs from "node:fs";
 import { q7Welt, versuch, ALLE, U } from "./_q7.js";
 import { MIG, objekteDerMigration, inverseDerMigration, funktionUrteil, tabelleUrteil } from "./_q7-migaudit.js";
 
-const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql"];
+const FIX = ["20261213650200_q7c_messung_haerten.sql", "20261213720000_q7c_search_path_hf2_hf5.sql", "20261213720100_q7d_fakt_stunden_verlauf.sql",
+  "20261213720200_q7d_messung_stand_verbandbuch.sql"];
 const ZWEIGE = fs.readdirSync(MIG).filter((f) => /^20261213(6[2346789]|7[01])\d{4}_.*\.sql$/.test(f)).sort();
 const LISTE = [...ZWEIGE, ...FIX];
 const MESURE = ZWEIGE.some((f) => f.startsWith("20261213630300_"));
@@ -39,6 +40,8 @@ const SANTE_MOTIVEE = {
   "20261213630310_zwilling_messung_unfall_verwaltung.sql": "Verwaltung, qui tient le Verbandbuch ; nombre et date seulement",
   "20261213630300_zwilling_messung_schaden.sql": "corps remplacé par 20261213650200 (part Arbeitsunfall sous lesen.verbandbuch) — ③ l'exécute",
   "20261213650200_q7c_messung_haerten.sql": "la part Arbeitsunfall sous hat_recht_fuer(…, 'lesen.verbandbuch') — ③ l'exécute",
+  "20261213631100_zwilling_messung_stand.sql": "corps remplacé par 20261213720200 (date du Verbandbuch sous lesen.verbandbuch pour « schaden ») — ③ l'exécute",
+  "20261213720200_q7d_messung_stand_verbandbuch.sql": "« unfall » (Verwaltung) ; « schaden » sous hat_recht_fuer(…, 'lesen.verbandbuch') — ③ l'exécute",
 };
 const PAIE_SANTE_TAB = /(from|join|update|into)\s+public\.(lohn_abrechnungen|lohn_abrechnungsstand|lohn_exporte|lohn_freigaben|lohn_klaerungsfaelle|lohn_nachweis_azk|lohn_stundensaetze|lohnsatz_kv_eintraege|lohn_kv_eintraege|lohnkosten_kv_perioden|medizinisch_zugriffe|personalakte_dokumente|personalakte_kv_dokumente|arbeitsunfaelle|ma_dokumente)\b/i;
 const PAIE_KV = /'state:(lohn|lohnsaetze|lohnkosten|lohnmonat|lohnexporte|lohnfreigabe|gesundheit|medizin)\w*'/i;
@@ -193,6 +196,19 @@ describe("Q7c ③ — le Verbandbuch ne sort pas vers le Fuhrpark", () => {
     const mit = await lauf(`${unfall}; ${recht}`);
     expect(JSON.stringify(mit)).toContain("unfall:");
     expect(mit.basis).toBe(ohne.basis + 1);
+  });
+  it("la fraîcheur de « schaden » (631100) ne bouge pas avec le Verbandbuch pour le Fuhrpark ; avec le droit, si (absente : rien)", async () => {
+    const da = (await db.query(`select to_regprocedure('public.zwilling_messung_stand(text)') is not null d`)).rows[0].d;
+    if (!da) { expect(ZWEIGE.some((f) => f.startsWith("20261213631100_"))).toBe(false); return; }
+    const vorher = `insert into public.app_state (key, value, updated_at) values ('state:fuhrpark', '{"ereignisse": []}', '2026-12-01T08:00:00Z')
+        on conflict (key) do update set value = excluded.value, updated_at = excluded.updated_at;
+      insert into public.arbeitsunfaelle (id, profil, ma_id, unfall_am, gemeldet_am, baustelle, hergang, koerperteil, erste_hilfe, arbeitsunfaehig)
+        values (gen_random_uuid(), '${U.ma1}', 'q7-ma-eins', '2026-12-10T09:00:00Z', '2026-12-10T10:00:00Z', 'Q7d', 'erfunden', 'erfunden', false, false)`;
+    const stand = async (extra = "") => new Date((await alsUid("fuhrpark", `select public.zwilling_messung_stand('schaden') r`, [], vorher + extra)).r).toISOString();
+    expect(await stand()).toBe("2026-12-01T08:00:00.000Z");      // la date du magasin du Fuhrpark, pas celle de l'accident
+    const recht = `; insert into public.role_permissions (rolle, permission)
+      select r::public.rolle, 'lesen.verbandbuch' from unnest(public.rollen_von('${U.fuhrpark}')) r on conflict do nothing`;
+    expect(await stand(recht)).toBe("2026-12-10T10:00:00.000Z"); // avec le droit (accordé dans le banc) : la date revient
   });
 });
 
