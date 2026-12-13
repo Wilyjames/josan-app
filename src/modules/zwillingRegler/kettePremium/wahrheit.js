@@ -183,6 +183,49 @@ export function bilanzEinrechnen(mess, weeks = [], projekte = [], { von = null, 
   return mess;
 }
 
+/** MESURE · ligne 30 — les sous-étapes du maillon 5, dans l'ordre de lecture (du plus avancé au moins avancé). */
+export const LN_STUFEN = Object.freeze([
+  { key: "akzeptiert", label: "Rücklauf geprüft" },
+  { key: "unterschrieben", label: "Rücklauf da, zu prüfen" },
+  { key: "versendet", label: "Versendet, Rücklauf ausstehend" },
+  { key: "freigegeben", label: "Freigegeben, nicht versendet" },
+  { key: "buero", label: "Büro unterschrieben, nicht freigegeben" },
+  { key: "vorbereitet", label: "Vorbereitet" },
+  { key: "korrektur", label: "In Korrektur" },
+  { key: "abgelehnt", label: "Abgelehnt" },
+  { key: "ohne", label: "Ohne LN-Dokument" },
+]);
+export const LN_STUFEN_QUELLE = "LN-Dokumente (Freigabe, Versand, Rücklauf, Prüfung)";
+
+/**
+ * MESURE · ligne 30 (clé zwilling:messung_alles_1213) — « LN signé, libéré, envoyé, Rücklauf contrôlé » : les heures
+ * arrivées au maillon 5 (nachgewiesen ou encore en route), réparties par l'étape du LN qui couvre leur Schicht (sid),
+ * lue côté serveur (public.zwilling_messung_ln_stufen : étapes seules, aucun nom, aucun contenu).
+ * N'ajoute ni ne retire aucune heure : la somme des étapes = Ist + offen du maillon 5. `null` : rien de lu.
+ */
+export function lnStufenMessen(weeks = [], lnStufen = null, { von = null, bis = null, q = {} } = {}) {
+  if (!lnStufen || !istObjekt(lnStufen.sids) || !von || !bis) return null;
+  const je = Object.fromEntries(LN_STUFEN.map((x) => [x.key, 0]));
+  let summe = 0;
+  for (const week of weeks || []) {
+    if (!week || !Array.isArray(week.blocks)) continue;
+    for (const e of weekEinsaetze(week)) {
+      const d = dayDate(week.monday, e.tag);
+      const iso = d ? isoDay(d) : null;
+      if (!iso || iso > bis || iso < von) continue;
+      const stunden = (Number(e.net) || 0) / 60;
+      if (stunden <= 0 || istKeinName(e.name)) continue;
+      const weg = schichtWeg(e, week.tag, q);
+      if (weg[5] !== "ja" && weg[5] !== "offen") continue;
+      const sid = schichtSid(week, e);
+      const st = sid && Object.prototype.hasOwnProperty.call(je, lnStufen.sids[sid]) ? lnStufen.sids[sid] : "ohne";
+      je[st] += stunden; summe += stunden;
+    }
+  }
+  return { stufen: LN_STUFEN.map((x) => ({ ...x, stunden: R1(je[x.key]) })).filter((x) => x.stunden > 0), summe: R1(summe),
+    quelle: LN_STUFEN_QUELLE, stand: lnStufen.stand || null, dokumente: Number(lnStufen.dokumente) || 0 };
+}
+
 /**
  * Les 7 maillons, la Lücke, le goulot — sur les chiffres AFFICHÉS (arrondis une fois), qui se télescopent exactement.
  *   Ist      = heures « ja » ;  offen = heures encore en route (« noch nicht erfasst ») ; verlust = heures perdues À ce maillon.
@@ -330,5 +373,11 @@ export function ketteBerechnen(daten, faelle, heute) {
   const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: heute || null, ...q });
   if (z && messungAn() && Array.isArray(daten.projekte)) bilanzEinrechnen(mess, daten.weeks, daten.projekte, { von: z.von, bis: heute, q });   // MESURE · ligne 32
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
-  return { wahr: true, kette: ketteWahrRechnen(mess), bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
+  const kette = ketteWahrRechnen(mess);
+  if (z && messungAn() && istObjekt(daten.lnStufen)) {   // MESURE · ligne 30 : les sous-étapes du maillon 5
+    const st = lnStufenMessen(daten.weeks, daten.lnStufen, { von: z.von, bis: heute, q });
+    const g5 = kette.glieder.find((g) => g.nr === 5);
+    if (st && g5) g5.stufen = st;
+  }
+  return { wahr: true, kette, bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };
 }

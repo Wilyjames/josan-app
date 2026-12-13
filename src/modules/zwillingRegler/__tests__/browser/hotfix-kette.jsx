@@ -29,7 +29,12 @@ const daten = { weeks: W.wochen(), lnState: v === "leer" ? null : W.lnState(), s
   ...(q.get("mess") === "1" ? { projekte: [
     { id: "p1", titel: "Projekt Nord", baustellen: [W.BAUSTELLEN.A], lose: [{ positionen: [{ nr: "1", einheit: "h" }], abrufe: [{ datum: "2026-12-03", mengen: { "1": 60 } }, { datum: "2026-12-09", mengen: { "1": 40 } }] }] },
     { id: "p2", titel: "Projekt Süd", baustellen: [W.BAUSTELLEN.B], lose: [{ positionen: [{ nr: "1", einheit: "h" }], abrufe: [{ datum: "2026-12-04", mengen: { "1": 120 } }] }] },
-  ] } : {}) };
+  ],
+  // MESURE · ligne 30 (?mess=1) : l'étape du LN par Schicht (sid), comme la rend public.zwilling_messung_ln_stufen
+  lnStufen: { dokumente: 6, stand: W.JETZT, sids: Object.fromEntries([
+    ...[0, 1, 2, 3, 4].map((d) => [`${W.W49}-A-${d}`, "akzeptiert"]), ...[0, 1, 2].map((d) => [`${W.W49}-B-${d}`, "versendet"]),
+    [`${W.W49}-B-3`, "freigegeben"], ...[0, 1, 2].map((d) => [`${W.W50}-A-${d}`, "unterschrieben"]), [`${W.W49}-C-4`, "korrektur"],
+  ]) } } : {}) };
 
 createRoot(document.getElementById("root")).render(
   <div className="shell"><aside className="side no-print" aria-label="Menü (Attrappe)" /><main className="main"><div className="content">

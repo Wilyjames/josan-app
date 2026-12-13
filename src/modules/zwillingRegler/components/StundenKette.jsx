@@ -180,6 +180,13 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
           {sel.gemessen
             ? <p>{tt("Ist")}: <b>{fmt(sel.wirksam)}</b>{sel.quelle ? ` · ${tt("Quelle")}: ${tt(sel.quelle)}` : ""}{sel.nr > 1 ? ` · ${tt("Verlust")}: ${fmt(sel.verlust)}` : ""}</p>
             : <p>{tt("Dieses Glied wird hier noch nicht gemessen — es zählt weder als Verlust noch als erfüllt.")}</p>}
+          {sel.stufen ? (   /* MESURE · ligne 30 : les sous-étapes du LN (clé zwilling:messung_alles_1213) */
+            <>
+              <h4>{tt("LN-Schritte")}</h4>
+              <ul className="zsk-liste" data-anker="zwilling.stundenkette.ln_stufen">{sel.stufen.stufen.map((x) => <li key={x.key} data-stufe={x.key}><span>{tt(x.label)}</span><b>{fmt(x.stunden)}</b></li>)}</ul>
+              <p>{tt("Quelle")}: {tt(sel.stufen.quelle)}</p>
+            </>
+          ) : null}
           {sel.jeProjekt && sel.jeProjekt.length ? (
             <>
               <h4>{tt("Verlust je Baustelle")}</h4>
