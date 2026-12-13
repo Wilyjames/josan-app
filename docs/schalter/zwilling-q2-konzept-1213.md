@@ -111,13 +111,32 @@ jusqu'à trois minutes d'écart). Sans `zwilling:ein_zustand_1213`, rien ne chan
 (`zustandNurServer` ajoutée) ; `lib/entscheidungen.js` (1 ligne modifiée, 1 ajoutée) ; `zwillingZustand/laden.js` (2 lignes
 modifiées).
 
+**AN (11) — ligne 144 du tri de C : « Mein digitaler Zwilling » et le Netz-Cockpit lisent les FAITS dans la file unique**
+(avec `zwilling:ein_zustand_1213`). Règle de Z1 : ils lisent dans la file ce qu'elle porte et gardent leur propre lecture
+pour ce qu'elle ne porte pas ; aucun geste n'est retiré.
+· Mein Zwilling — une étape que la file porte (fait `netz:<Ablauf>#<n>` ↔ objet `kette:<Ablauf>:folge_<n>`) prend le titre,
+  la Frist et l'ordre de la file ; ses deux gestes (« Erledigt melden », « … weitergeben ») agissent sur le même objet. Une
+  étape que ma lecture sert sans que la file la porte (Vertretung par fonction, chaîne hors file) reste, avec ses gestes,
+  après. Une étape de la file qui n'est pas à ma fonction ce jour n'est pas ajoutée : la Lage la montre (même file, ligne
+  140). Aufträge, Signale, Vertretung : la lecture propre (`tagesbericht_mein_zwilling_lesen`), inchangée. Après un geste,
+  l'écran relit sa lecture ET la file. S'applique aux quatre rendus (Fokus, D1, Premium, classique) : la donnée change,
+  pas le dessin.
+· Netz-Cockpit — « Laufende Abläufe » : « Jetzt » d'un Ablauf que la file porte est l'étape ouverte la plus petite de la
+  file ; un Ablauf hors file (la Leitung voit tous les Abläufe, la file seulement ceux de ses profils) garde la lecture
+  d'hier. « Wartet auf dich » (propositions du Netz, validations du moteur) et « Probleme » : la lecture propre — la file
+  ne les porte pas.
+File non lue, profil hors du compte, lecture tombée : rien ne change. Pas de nouvel écran (les mêmes cartes, d'autres
+valeurs) : pas de capture. Fichiers : `zwillingRegler/q2/schlangeSchirme.js` (pur) et `q2/useSchlange.js` (neufs) ;
+`tagesbericht/components/MeinZwilling.jsx` (2 lignes modifiées, 1 ajoutée) ; `tagesbericht/components/NetzCockpit.jsx`
+(3 lignes modifiées, 0 ajoutée).
+
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
 
 **Hors clé (correction d'affichage)** : `reglerPremium/stil.js` — à 390 px, l'écart sous un chiffre (« −96 ») était coupé
 quand la marque « besser » le précédait ; il passe à la ligne.
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
+**Bancs** : `src/modules/zwillingRegler/__tests__/q2-konzept-1213.test.jsx`, `src/modules/anschlaege/__tests__/q2-aushang-schichten-gefahr-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-abwesenheit-prognose-1213.test.jsx`, `src/modules/dispoteam/__tests__/q2-nachricht-aufgabe-1213.test.js`, `src/modules/tagesbericht/__tests__/q2-ziele-des-tages-1213.test.jsx`, `src/modules/abschluss/__tests__/q2-abschluss-hindernisse-1213.test.jsx`, `src/modules/verwaltung/__tests__/q2-anforderung-erfuellt-1213.test.js`, `src/modules/notation/__tests__/q2-notation-fakten-1213.test.jsx`, `src/modules/zwillingRegler/__tests__/q2-chat-problem-1213.test.jsx`, `src/modules/zwillingZustand/__tests__/q2-eine-schlange-1213.test.jsx`, `src/modules/tagesbericht/__tests__/q2-schlange-schirme-1213.test.jsx`. Scène du Brett : `src/modules/anschlaege/__tests__/browser/q2-brett.html?q2=1&auf=1`. Scène : `hotfix-regler.html?tab=vergleich&premium=1&q2=1&nb=1`.
 Captures : `docs/z1-rapports/captures-q2-1213/` (2560×1080, 1920×1080, 1440, 390 ; clair et sombre).
 
 **Retour** : retirer la clé de `read_from`. Rien côté serveur.
