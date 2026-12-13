@@ -278,7 +278,7 @@ function Ziel({ modell, P, darf, melden, neu, zurueck, start }) {
         <div className="zrg-soll">
           <span className="zrg-meta">{tt("Soll setzen (%)")}</span>
           <input className="zrg-eingabe" type="text" inputMode="decimal" value={soll} onChange={(e) => setSoll(e.target.value.replace(/[^\d,.]/g, ""))} aria-label={tt("Soll in Prozent")} placeholder={zahl(sollWert)} />
-          <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
+          <button type="button" className="zrg-knopf" disabled={laeuft || soll === "" || !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100)} title={!laeuft && soll !== "" && !(Number(soll.replace(",", ".")) >= 0 && Number(soll.replace(",", ".")) <= 100) ? tt("Bitte einen Wert zwischen 0 und 100 % eingeben.") : undefined} onClick={() => sollSetzen(Number(soll.replace(",", ".")))}>{tt("Speichern")}</button>
           {z.soll && z.soll.herkunft === "leitung" ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => sollSetzen(null)}>{tt("Wieder ableiten")}</button> : null}
         </div>
       ) : null}
@@ -364,7 +364,7 @@ function Szenarien({ daten, P, melden, neu }) {
           </ul>
         ) : null}
         <div className="zrg-reihe">
-          <button type="button" className="zrg-knopf" disabled={laeuft || !abw.length} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
+          <button type="button" className="zrg-knopf" disabled={laeuft || !abw.length} title={!laeuft && !abw.length ? tt("Zuerst mindestens eine abwesende Person wählen.") : undefined} data-geste="ersatz-simulieren" onClick={rechnen}>{tt("Durchspielen")}</button>
           {sim ? <button type="button" className="zrg-knopf" disabled={laeuft} onClick={() => speichern("training")}>{tt("Als Übung speichern")}</button> : null}
           {sim && darf ? <button type="button" className="zrg-knopf" data-haupt="" disabled={laeuft} onClick={() => speichern("entwurf")}>{tt("Als Entwurf speichern")}</button> : null}
         </div>
@@ -438,7 +438,7 @@ function Autonomie({ P, melden, start }) {
             {darf ? (
               <ul className="zrg-chips zrg-stufen" aria-label={tt("Stufe wählen")}>
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)}
+                  <li key={n}><button type="button" className="zrg-chip" aria-pressed={z.stufe === n} disabled={laeuft === z.id || n === 5 || n > z.grenze || (n > 2 && n > z.stufe && n > z.verlauf.erlaubt)} title={laeuft === z.id ? undefined : n === 5 ? tt("Stufe 5 kommt später.") : n > z.grenze ? tt("Für diese Zeile ist die Obergrenze erreicht.") : (n > 2 && n > z.stufe && n > z.verlauf.erlaubt) ? tt("Erst nach ausreichend Verlauf auf der Stufe darunter.") : undefined}
                     onClick={() => setze(z, n)}>{n}{n === 5 ? <small>{tt("bald")}</small> : null}</button></li>
                 ))}
               </ul>
