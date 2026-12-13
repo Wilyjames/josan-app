@@ -10,6 +10,7 @@
 //   ④ #3 · la boucle agit à partir de l'écart du goulot : levier proposé, lancé, remesuré ; « wirkt » / « wirkt nicht » →
 //      levier suivant / « Lücke geschlossen ». Clé AUS : rien à l'écran.
 //   ⑤ #10 · chaque maillon agit : sans exception qui l'aide, le levier du profil qui le tient, dans une vraie vue de l'app.
+//   ⑥ #9 · des cloches de plus routées par leur ligne (clé AN) ; jamais une cloche protégée ; migration = la même table.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -300,5 +301,64 @@ describe("⑤ #10 · chaque maillon agit pour le Zwilling", () => {
     // et chaque règle d'exception (les conditions, leurs modules) : chaque option est une vraie vue (banc #10 d'hier, relancé ici)
     const { OPTIONEN } = await import("../leitstand/ausnahmen.js");
     for (const liste of Object.values(OPTIONEN)) for (const [, v] of liste) expect(ALLE.has(v), v).toBe(true);
+  });
+});
+
+describe("⑥ #9 · chaque décision aux bons profils : des cloches de plus routées par leur ligne", () => {
+  it("clé AUS : glockeZeileQ1 = glockeZeile d'hier, pour chaque type (ancré, neuf, protégé)", async () => {
+    await lade({});
+    const { glockeZeileQ1, Q1_GLOCKE_ANKER } = await import("../q1Konzept/glockeAnker.js");
+    const A = await import("../anker.js");
+    for (const t of [...Object.keys(Q1_GLOCKE_ANKER), ...Object.keys(A.GLOCKE_ANKER), ...A.GLOCKE_GESCHUETZT, "erfunden"]) expect(glockeZeileQ1(t), t).toBe(A.glockeZeile(t));
+    for (const t of Object.keys(Q1_GLOCKE_ANKER)) expect(glockeZeileQ1(t), t).toBeNull();
+  });
+
+  it("clé AN : chaque type neuf → une ligne réelle allant à un profil du bureau, jamais Lohn ; protégés et anciens inchangés", async () => {
+    await lade({ [Q1]: "an" });
+    const { glockeZeileQ1, Q1_GLOCKE_ANKER } = await import("../q1Konzept/glockeAnker.js");
+    const A = await import("../anker.js");
+    const { BUERO_PROFILE } = await import("../stand.js");
+    expect(Object.keys(Q1_GLOCKE_ANKER).length).toBe(37);
+    for (const [t, id] of Object.entries(Q1_GLOCKE_ANKER)) {
+      expect(A.GLOCKE_ANKER[t], t).toBeUndefined();
+      expect(A.GLOCKE_GESCHUETZT.includes(t) || A.GLOCKE_ZIEL_VOM_AKT.includes(t), t).toBe(false);
+      expect(t).not.toMatch(/krank|lohn|azk|kraftstoff|vorschuss|urlaub|gesund|abwesen|unfall|arzt|tank|kaution/);
+      const z = BY.get(id);
+      expect(z, t).toBeTruthy();
+      expect(z.v.some((p) => BUERO_PROFILE.includes(p)), t).toBe(true);
+      expect(z.v).not.toContain("lohn");
+      expect(glockeZeileQ1(t)).toBe(id);
+    }
+    for (const t of A.GLOCKE_GESCHUETZT) expect(glockeZeileQ1(t)).toBeNull();
+    for (const t of Object.keys(A.GLOCKE_ANKER).slice(0, 30)) expect(glockeZeileQ1(t)).toBe(A.glockeZeile(t));
+    // mesuré : les lignes réellement rattachées passent de 261 à 261 + les lignes neuves
+    const avant = new Set([...Object.values(A.REGEL_ANKER).map((a) => a.id), ...Object.values(A.MODELL_ANKER).map((a) => (typeof a === "string" ? a : a.id)),
+      ...Object.values(A.KETTEN_ANKER).map((a) => (typeof a === "string" ? a : a.id)), ...Object.values(A.GLOCKE_ANKER)]);
+    const neu = new Set(Object.values(Q1_GLOCKE_ANKER).filter((id) => !avant.has(id)));
+    expect(avant.size).toBeGreaterThanOrEqual(261);
+    expect(neu.size).toBe(22);   // mesuré : 22 lignes neuves (37 types, plusieurs types par ligne)
+  });
+
+  it("clé AN : une cloche neuve adressée au bureau part aux profils de sa ligne (même id, même texte)", async () => {
+    await lade({ [Q1]: "an" });
+    const { glockenUmleiten } = await import("../ueberall.js");
+    const n = { id: "ln-kw:1", typ: "ln_kw_geschlossen", an: "dispo:master", text: "Woche geschlossen" };
+    const lot = glockenUmleiten([n], { fe89b54d25: { profile: ["lnb"] } }, { ersetzen: true });
+    expect(lot.map((x) => x.an)).toEqual(["dispo:lnb"]);
+    expect(lot[0]).toMatchObject({ id: "ln-kw:1", text: "Woche geschlossen" });
+    await lade({});
+    const U = await import("../ueberall.js");
+    expect(U.glockenUmleiten([n], { fe89b54d25: { profile: ["lnb"] } }, { ersetzen: true })).toEqual([n]);   // clé AUS : la cloche d'hier
+  });
+
+  it("la migration 20261213740100 pose exactement les paires du client (additive : insert on conflict do nothing, aucune fonction)", async () => {
+    const { Q1_GLOCKE_ANKER } = await import("../q1Konzept/glockeAnker.js");
+    const sql = fs.readFileSync("supabase/migrations/20261213740100_zwilling_q1_glocke_anker.sql", "utf8");
+    const json = JSON.parse(sql.slice(sql.indexOf("$q1glocke$") + 10, sql.lastIndexOf("$q1glocke$")));
+    expect(Object.fromEntries(json.map((x) => [x.element, x.id]))).toEqual({ ...Q1_GLOCKE_ANKER });
+    expect(json.every((x) => x.art === "glocke" && x.sicher === true)).toBe(true);
+    expect(sql).toMatch(/on conflict \(art, element\) do nothing/);
+    expect(sql).not.toMatch(/create (or replace )?function|drop |delete |update /i);
+    expect(fs.existsSync("supabase/rollback/20261213740100_zwilling_q1_glocke_anker_inverse.sql")).toBe(true);
   });
 });
