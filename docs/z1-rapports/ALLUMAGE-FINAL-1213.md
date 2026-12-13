@@ -208,18 +208,19 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213730600` : t3, O3 part Netz (zwilling_q3_netz_wirkung, lecture seule) — 05685aedf0 ;
    - `20261213730800` : F5b, ligne 104 (team_unterweisung_offen_buero) — a0e4da709f, search_path vide ;
    - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
-   - `20261213730900` : N3, Relais de la 160 SEULEMENT s'il manque chez N1 696200 (Z1 15:01) ; sinon numéro rendu ;
    - `20261213731000` : t7, lignes 144 et 188 (Mein Zwilling lit la file par profil) — ec20346698, conforme t6 Q7q ;
    - `20261213696150`, `20261213696200`, `20261213696300` : N1 (3bda2aceb7, 83cd22e82f, a22fb1976d) — numéros antérieurs ; à poser avec sa branche ;
    - `20261213700000` : F2b (Leitstand), entre par la branche de HF3 (merge de F2b) ; merge F2b b9a169bca1 ; union des sortes et classe zwilling_prognose_woche = betrieb, corrigées sur place (non posée, décision Z1) — HF3 18656cdaeb ;
    - `20261213731200` : t2, ligne 68 (q2_frist_rejeu, lecture seule) — cb5d0b97f0, conforme t6 ef670e15c7 ;
    - `20261213731400` : N3, lignes 19 et 94 (Krankmeldung ⇒ Ausfall sans motif ⇒ remplacement, sans clé santé) — ordre de la propriétaire, pas encore poussée ;
    - `20261213736100` : HF1, ligne 13 (zwilling_profilziel_soll, search_path vide) — 594453de7d ; numéro confirmé par Z1 (15:17) ; classe tabellen_klassen « system » ajoutée par HF1 789e434a13 (fichier non posé, correction en place) ;
+   - `20261213740300` : HF1, corrige 730000 (N4) qui effaçait la règle profil principal dans zwilling_fakten_melden — à poser APRÈS 730000 et 730700 ; pas encore poussée ;
    - `20261213740100` : HF2, ligne 9 (zwilling_q1_glocke_anker : insert dans zwilling_anker, on conflict do nothing) — pas encore poussée.
 
+Audit t6 Q7s (541d5efd4b) : arbre fusionné q7c + t38r16 24/24, AUCUN rouge de sécurité ; 700000 et 730400 (HF3 18656cdaeb), 730600 (t3 c55fbaa6d9), 736100, 730500 corrigée : conformes. Hors sécurité : 6 rouges de bancs chez HF3 après le merge de F2b (signalés à HF3 et Z1). 730900 rendue par N3 (rien de commité).
 Audit t6 Q7q (ea3ef19577) : arbre fusionné q7c 18/20 ; rouges : tabellen_klassen de 736100 (HF1) et de 700000 (F2b via HF3).
 Audit t6 Q7n (a6ac8ec39b) : conformes 640700 (rendue), 696150, 696200, 696300, 730200, 730300, 730700, 730800 ; arbre fusionné q7c 17/19 (Q7o edc3212fc2) : rouges 730500 (search_path, corrigée depuis par Z1 5913c07b92, à réauditer) et la sorte « plan » (730400 × 700000) ; à auditer : 730400 corrigée (union des sortes), 700000 (F2b via HF3), 730500 corrigée, 730900, 731000, 740100 ; 730600 conforme (t6, + 2328ebb9c3).
 
-Toutes les clés neuves vont en pose 2, allumées — y compris `zwilling:notation_im_rang_1213` (ligne 163, t3 9a6851a102) : la propriétaire accorde toutes les autorisations (Z1, 15:28). Les clés interdites restent hors allumage, sauf ordre explicite de la propriétaire nommant la clé. La ligne 338 (Arbeitsunfall → GF) s'allume par `zwilling:modul_verhalten_1213`, déjà en pose 1 : son code (F5b 9752217967) arrive avec la fusion. `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
+MESURE 44-bis (0a0ff5e776, « Beauftragt » = heures planifiées) entre en pose 2 sous `zwilling:messung_alles_1213` (acceptée par Z1 15:47, demande directe de la propriétaire). Toutes les clés neuves vont en pose 2, allumées — y compris `zwilling:notation_im_rang_1213` (ligne 163, t3 9a6851a102) : la propriétaire accorde toutes les autorisations (Z1, 15:28). Les clés interdites restent hors allumage, sauf ordre explicite de la propriétaire nommant la clé. La ligne 338 (Arbeitsunfall → GF) s'allume par `zwilling:modul_verhalten_1213`, déjà en pose 1 : son code (F5b 9752217967) arrive avec la fusion. `zwilling:material_klassement_1213` est retirée (t3 f80b14ce87 : le tri passe sous `zwilling:q3_konzept_1213`).
 
 Q7c est rouge sur l'arbre fusionné tant que 730700, 730500 (corrigée) et 696150 ne sont pas versées : c'est voulu (Z1, 14:48).
