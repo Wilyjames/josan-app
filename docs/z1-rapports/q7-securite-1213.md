@@ -568,3 +568,29 @@ Méthode : chaque fonction redéfinie est comparée par script à sa **dernière
 - **t2 ligne 61** (1c8ec15506…f5ab03cf2d) et **N3 ligne 24** (65c1f92c42) : client seul, aucun fichier `supabase/`, aucun appel serveur ni stockage ajouté. Rien côté sécurité.
 - **Banc** : `ZWEIGE` couvre aussi 74xxxx (HF2 740100 annoncée) — 739e44c790.
 - **Arbre fusionné** (toutes les branches + 730300, 730700, 730800, N1 @206b83a428) : q7c 17/18. Seul rouge restant, attendu : `zwilling_echtzeit_melden` (HF1 730500, search_path encore `public, pg_temp`).
+
+## Q7o — HF3 730400, t3 730600 ; conflit de sortes F2b × HF3 (tranché par Z1)
+
+- **HF3 20261213730400 `q6_weitere_uebernehmen`** (@0c7c8d58bc) :
+  - Comparaison par script avec les derniers textes :
+    - `rechnen` = 640800 plus 2 lignes ;
+    - `uebernehmen` et `angewendet` = 640700 plus les branches des trois sortes neuves ;
+    - `annehmen` = 730300, une ligne élargie.
+  - Garde inchangée : `zwilling_regler_garde` plus Leitung. Le droit du plan n'est exigé que pour les sortes qui écrivent dans le plan ; les autres n'écrivent que la décision et le Verlauf.
+  - `zwilling_q6_ablauf_stand` : empreinte md5 des Zuordnungen et de la date des Fenster, sans nom ni motif d'absence. Avec `zwilling_q6_weitere_rechnen`, service_role seulement, search_path vide.
+  - Inverse : textes d'hier, contrainte NOT VALID, rien n'est effacé.
+  - Bancs `zwillingRegler/__tests__` avec mes migrations : 58 fichiers, 600/600 en UTC et en Berlin. **Sécurité conforme.**
+- **Conflit trouvé — la contrainte `zwilling_szenario_art_check`** : chaque migration la remplace par sa propre liste.
+  - F2b 700000 retire `plan_baustelle` et `ereignis` (HF3 640700 et 640800, posées avant elle). Une pose avec de telles lignes déjà présentes échouerait.
+  - Puis 730400 retire `plan` (F2b) : cette sorte ne peut plus être enregistrée.
+  - De plus, `ausfall_personal`, `ablauf_ausfall` et `fahrgemeinschaft` ont deux modèles : la greffe f2b:10 de F2b et les branches de HF3. Celles de HF3 passent avant.
+  - **Tranché par Z1** : HF3 fait foi pour les trois sortes en doublon. HF3 corrige 700000 sur place (non fusionnée, non posée : contrainte en union, greffe f2b:10 sans les trois sortes), et 730400 prend l'union, `plan` compris. Je réaudite à la poussée.
+- **t3 20261213730600 `q3_netz_wirkung`** (@05685aedf0 + 2328ebb9c3) :
+  - `zwilling_q3_konzept_an` : service_role seulement.
+  - `zwilling_q3_netz_wirkung` : clé, puis le droit exact de `tagesbericht_netz_vorschlaege_lesen` (SECURITY DEFINER, 42501). Elle rend seulement compte, heures, nom de Baustelle et date des propositions que l'appelant voit déjà ; ni paie, ni santé, aucune écriture.
+  - 2328ebb9c3 retire seulement le bloc « posé avant ».
+  - Inverse : drop des deux fonctions neuves. Banc de t3 avec mes migrations : 5/5 en UTC et en Berlin. **Conforme.**
+- **Banc (69502c7702)** :
+  - q7c vérifie que la contrainte finale garde chaque sorte ajoutée dans la journée. Sur l'arbre fusionné, il signale exactement `plan`.
+  - La clé `zwilling:q3_konzept_1213` est allumée dans la matrice, pour qu'un Mitarbeiter soit refusé par le droit, pas par la clé.
+- **Arbre fusionné** (toutes les branches + 730300, 730400, 730600, 730700, 730800, N1 @206b83a428) : q7c 17/19 en UTC et en Berlin. Deux rouges attendus : `zwilling_echtzeit_melden` (HF1 730500, search_path) et la sorte `plan` (HF3, correction tranchée). Ma branche : q7c 19/19.
