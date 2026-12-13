@@ -56,7 +56,28 @@ describe("① les pièces communes", () => {
   it("la feuille zp n'emploie que les jetons de l'app et l'échelle de police", async () => {
     const { ZP_CSS } = await import("../premium/stil.js");
     for (const [, v] of ZP_CSS.matchAll(/font-size:([^;}]+)/g)) expect(v).toMatch(/^(var\(--fs-[a-z0-9]+\)|38px|inherit)$/);
-    expect([...new Set(ZP_CSS.match(/#[0-9a-f]{3,8}\b/gi) || [])]).toEqual(["#000"]);   // seule l'ombre du voile ; tout le reste : jetons
+    expect([...new Set(ZP_CSS.match(/#[0-9a-f]{3,8}\b/gi) || [])]).toEqual([]);   // aucune couleur en dur : le voile prend --schleier
+  });
+  it("ZP_CSS se lit sans faute : accolades et parenthèses équilibrées, aucune déclaration coupée, aucun sélecteur répété", async () => {
+    const { ZP_CSS } = await import("../premium/stil.js");
+    const css = ZP_CSS.replace(/\/\*[\s\S]*?\*\//g, "");
+    let tiefe = 0;
+    for (const c of css) { if (c === "{") tiefe += 1; if (c === "}") tiefe -= 1; expect(tiefe).toBeGreaterThanOrEqual(0); }
+    expect(tiefe).toBe(0);
+    const bloecke = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)];
+    expect(bloecke.length).toBeGreaterThan(100);
+    for (const [, sel, body] of bloecke) {
+      expect(sel.trim(), body).not.toBe("");
+      for (const d of body.split(";").map((x) => x.trim()).filter(Boolean)) {
+        expect(d, `${sel.trim()} { ${body} }`).toMatch(/^-{0,2}[a-z][a-z0-9-]*\s*:\s*\S/);
+        expect((d.match(/\(/g) || []).length, d).toBe((d.match(/\)/g) || []).length);
+      }
+    }
+    // la règle tronquée du 13.12 (lignes 66-68) : la valeur d'un maillon n'est rouge que si le maillon perd
+    expect(css).not.toMatch(/(^|\n)\.zp-glied-wert\{color:var\(--st-gefahr\)\}/);
+    const oben = [...css.matchAll(/(?:^|\n)([^@\n{}][^{}]*)\{/g)].map((m) => m[1].trim());
+    const doppelt = oben.filter((x, i) => oben.indexOf(x) !== i && !x.startsWith("@"));
+    expect(doppelt.filter((x) => x === ".zp-kette-legende" || x.includes("zp-glied[data-stand=gefahr] .zp-kette-legende"))).toEqual([]);
   });
 });
 

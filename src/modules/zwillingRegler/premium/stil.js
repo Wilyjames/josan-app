@@ -136,8 +136,8 @@ export const ZP_CSS = `
 .zp-chip[data-ton=akzent]{border-color:transparent;background:var(--akzent-weich);color:var(--akzent-tx)}
 .zp-meldung{margin:0;padding:10px 14px;border-radius:12px;font-size:var(--fs-md);font-weight:600;background:var(--st-ok-fl);color:var(--st-ok)}
 .zp-meldung[data-fehler]{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
-.zp-schleier{position:fixed;inset:0;z-index:1200;background:color-mix(in srgb,#000 40%,transparent)}
-.zp-tiroir{container-type:inline-size;container-name:zp;box-sizing:border-box;position:fixed;z-index:1201;top:0;right:0;bottom:0;width:min(460px,100vw);display:flex;flex-direction:column;gap:18px;padding:18px 18px 28px;overflow-y:auto;overscroll-behavior:contain;background:var(--grund);color:var(--tinte);border-left:1px solid var(--linie);box-shadow:-16px 0 40px color-mix(in srgb,#000 22%,transparent)}
+.zp-schleier{position:fixed;inset:0;z-index:1200;background:var(--schleier)}
+.zp-tiroir{container-type:inline-size;container-name:zp;box-sizing:border-box;position:fixed;z-index:1201;top:0;right:0;bottom:0;width:min(460px,100vw);display:flex;flex-direction:column;gap:18px;padding:18px 18px 28px;overflow-y:auto;overscroll-behavior:contain;background:var(--grund);color:var(--tinte);border-left:1px solid var(--linie);box-shadow:-16px 0 40px color-mix(in srgb,var(--schleier) 45%,transparent)}
 .zp-tiroir *,.zp-tiroir *::before,.zp-tiroir *::after{box-sizing:border-box}
 .zp-tiroir>*{flex:none}
 .zp-tiroir-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-width:0}
