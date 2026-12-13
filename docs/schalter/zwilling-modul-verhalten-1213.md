@@ -60,9 +60,16 @@ mesuré) ; dokumentation/datencenter (document → objet) ; Krankmeldung → rem
 (Abdeckung, Ersatz nach Wirkung HF3), antr, finanzen, bilanz, cockpit par la couche App F5B (relais
 `src/modules/zwillingRegler/f5bAppHosts.js`) ; WaErinnerung HF3 en tête de WhatsAppExport. gfcockpit rendu à HF3.
 
-**Reste geplant (honnêtement non fait)** : plan (Wirkung vor dem Speichern) ; abwesenheiten (garde de paie) ; berichte
-(Ist du check-in) ; dokumentation (Leitfäden) ; notation (évaluation de personnes, laissée) ; speicher (rückgängig sans
-inverse sûr) — la part manquante est inscrite `codiert: false`.
+**AN — tour 3 (lot F5b, 13.12)** — Unterkunft : lits vides et réservations sans poste (`leerstaende`). Tagesbericht
+prérempli avec les Ist-Zeiten et le check-in. Aushang vor Schicht, avec les Unterweisungen du team-chat mesurées par la
+RPC `team_unterweisung_offen_buero()` (migration 20261213730800, sans clé propre, inverse sans DELETE). Listes rangées par
+heures en jeu (UnbestaetigtBoard l. 603, LnPostfach l. 954). Ersatz avec l'effet d'une absence (heures, LN, Fahrt, Bett ;
+aucun contenu d'absence). Plan : Ablauf ①–④ et Auffälligkeiten. Clés à part, toutes AUS : `zwilling:band_handeln_1213`
+(capacité 9, 0 action reliée à ce sha) et `zwilling:was_waere_ueberall_1213` (« Was wäre wenn? » sur 56/63 écrans).
+Matrice des capacités : `docs/zwilling/FAEHIGKEITEN-1213.md` (engendrée, `--check` au banc).
+
+**Reste geplant (honnêtement non fait)** : dokumentation (Leitfäden). plan (Wirkung vor dem Speichern), abwesenheiten,
+notation, speicher et gfcockpit sont tenus par t2 (ligne 202). La part manquante est inscrite `codiert: false`.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an"). Une migration additive (20261213710000, inverse
 `supabase/rollback/20261213710000_zwilling_vorhersage_schliessen_inverse.sql`, sans DELETE) : elle ne dépend pas de la

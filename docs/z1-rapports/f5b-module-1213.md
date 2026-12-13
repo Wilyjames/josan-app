@@ -99,9 +99,21 @@ Limites du tour 2 :
 
 C'est dit honnêtement dans le registre, avec la part manquante en `codiert: false` :
 - **plan** : « Wirkung jeder Änderung vor dem Speichern » (le Wochenplan enregistre cellule par cellule, sans aperçu).
-- **abwesenheiten** : sous la garde de la paie, consigne respectée.
-- **berichte** : le Ist du check-in dans le Tagesbericht n'est pas codé.
+- **abwesenheiten** : sous la garde de la paie, consigne respectée (entrée tenue par t2, ligne 202).
+- **berichte** : ~~le Ist du check-in n'est pas codé~~ — codé au tour 3 (b6ee6950ed).
 - **dokumentation** : les Leitfäden ne sont pas codés.
-- **notation** : c'est une évaluation de personnes, je n'y ai rien ajouté.
-- **speicher** : « rückgängig » n'a pas d'inverse sûr ici.
-- **gfcockpit** : rendu à HF3 (GfKette).
+- **notation**, **speicher**, **gfcockpit**, **plan_wirkung_vor_speichern** : tenus par t2 (ligne 202) — je n'y touche pas.
+
+## Tour 3 (13.12.2026) — lignes du tableau final de C
+
+Un sha par ligne, bancs UTC + Berlin verts, captures 390/1440/1920/2560 regardées :
+- **e533ffd3be** — ligne 120 : `leerstaende()` (lit vide, réservation sans poste) exportée de unterkunftZwilling.js, signature transmise à N4 et HF4.
+- **b6ee6950ed** — ligne 108 : Tagesbericht prérempli avec les Ist-Zeiten et le check-in (tagesberichtQuellen.js).
+- **4cc6cf1313** puis **a0e4da709f** — ligne 104 : Aushang vor Schicht, puis les Unterweisungen du team-chat mesurées par la RPC additive `team_unterweisung_offen_buero()` (migration 20261213730800, inverse qui n'efface rien ; t6 : conforme).
+- **22df5ce740**, **4b9b86aadb** — ligne 85 : listes rangées par heures en jeu (UnbestaetigtBoard, LnPostfach).
+- **9396c64ec9** — ligne 373 : l'effet d'une absence (heures, LN, Fahrt, Bett) dans l'Ersatz, sans contenu d'absence ; grille 2 colonnes pour 4 tuiles et plus sous 640 px.
+- Lignes 172 et 376 : faites par observation, acceptées par Z1 et C.
+- **fa274cb771**, **f59883f630**, **e06d4f65a4**, **cdc541b996** — ligne 7 : la matrice des douze capacités vérifiée (docs/zwilling/FAEHIGKEITEN-1213.md, `--check` au banc). Antworten = ½ sur les écrans à bande. Le plan passe à 10 capacités (Ablauf ①–④, Auffälligkeiten sur la médiane de 8 semaines). La capacité 9 « Handeln » a son mécanisme (clé zwilling:band_handeln_1213, AUS) mais 0 écran tant qu'aucune action n'est reliée.
+- **3d8eff70b4** — ligne 201 : « Was wäre wenn? » sur 56 des 63 écrans à bande, par le simulateur partagé leitstand/simulator.js (clé zwilling:was_waere_ueberall_1213, AUS). 7 écrans ne sont pas concernés : lohn×4, notation, verlauf, speicher.
+
+En cours : relier de vraies actions de bande à la seule main (règles de Z1 : écriture de module existante, inverse sûr, sans effet sur une personne, niveau ≥ 3 de la ligne du catalogue telle qu'elle est).
