@@ -31,6 +31,7 @@ import { msgsBefund } from "../verhalten/msgsZwilling.js";
 import MsgsZwillingPanel from "../verhalten/MsgsZwilling.jsx";
 import { berichteBefund, kettenBefund, aufgabeHemmnis } from "../verhalten/leitungZwilling.js";
 import { BerichteZwillingPanel, KettenZwillingPanel } from "../verhalten/LeitungZwilling.jsx";
+import { VERHALTEN } from "../verhalten/register.js";
 import { VL, LN_STATE, DIAG, MSGS, WOCHE_KOMMEND, WOCHE_LAUFEND, BERICHTE, TODOS, SZENEN_GEDAECHTNIS } from "./browser/f5b-szenen-gedaechtnis.js";
 
 // recopiés du banc modèle (modul-verhalten-f5b-1213.test.jsx) : l'importer y enregistrerait ses propres blocs.
@@ -140,7 +141,7 @@ describe("berichte et gfcockpit : la cause et la chaîne", () => {
     expect(berichteBefund({ berichte: [], todos: [] }).ruhig).toBe(true);
   });
   it("la chaîne de la semaine (Stundenkette réutilisée) : pertes par chantier, goulot en rouge, conditions de la file ; sans plan → nicht gemessen", () => {
-    const k = SZENEN_GEDAECHTNIS.gfcockpit[0];
+    const k = SZENEN_GEDAECHTNIS.cockpit_kette[0];
     const b = kettenBefund(k.daten);
     expect(b.titel).toMatch(/^22,5 h fehlen in der Kette dieser Woche — Engpass: Nachgewiesen/);
     expect(b.zeilen[0]).toMatchObject({ ton: "rot", tag: "Nachgewiesen", wer: "Baustelle West an der Autobahnausfahrt" });
@@ -149,16 +150,19 @@ describe("berichte et gfcockpit : la cause et la chaîne", () => {
     expect(kettenBefund({ week: null }).ruhigText).toMatch(/nicht gemessen/);
     expect(WOCHE_LAUFEND.blocks).toHaveLength(3);
   });
-  it("AUS : rien ; montés sur des lignes existantes de GfCockpit ; même nombre de lignes", () => {
+  it("AUS : rien ; Berichte monté sur une ligne existante de GfCockpit ; une seule chaîne sur le cockpit (GfKette de HF3) ; même nombre de lignes", () => {
     AUS_FREI(r(h(BerichteZwillingPanel, { berichte: BERICHTE, todos: TODOS })));
     AUS_FREI(r(h(KettenZwillingPanel, { week: WOCHE_LAUFEND, lnState: {} })));
     KARTE.an.add(SCHALTER);
     expect(r(h(KettenZwillingPanel, { week: null }))).toContain("nicht gemessen");
     const f = "src/modules/koordination/components/GfCockpit.jsx";
     aufBestehenderZeile(f, "<BerichteZwillingPanel berichte={ko.berichte} todos={ko.todos} oeffnen={lesen} />");
-    aufBestehenderZeile(f, "<KettenZwillingPanel week={week} lnState={lnState} welt={welt} akteur={akteur} oeffne={oeffne} istErreichbar={istErreichbar} />");
-    aufBestehenderZeile(f, 'import { BerichteZwillingPanel, KettenZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";');
-    aufBestehenderZeile(f, "week={week} lnState={lnState} />;");
+    aufBestehenderZeile(f, 'import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";');
+    // Z1 (13.12) : la chaîne n'apparaît qu'une fois sur le cockpit, par le GfKette de HF3 ; F5b n'y monte plus KettenZwillingPanel.
+    const src = fs.readFileSync(path.resolve(process.cwd(), f), "utf8");
+    expect(src).not.toMatch(/KettenZwillingPanel/);
+    expect(src).not.toMatch(/onPeriode = null, week = null, lnState = null/);
+    expect(Object.values(VERHALTEN).some((v) => (v.montiert || []).includes(f) && /leitungZwilling\.js$/.test(v.datei) && /Kette/.test(v.text))).toBe(false);
     zeilenGleich(f);
   });
 });
