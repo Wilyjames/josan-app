@@ -1,6 +1,6 @@
 # Liste d'allumage finale — prochaine pose (13.12.2026)
 
-Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @85fcd804ec, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
+Tenue par C. Présence vérifiée sur `z1/pose-candidate-1213` @5c449d7681, par `git grep` et `git ls-tree`. La liste est régénérée à chaque nouvelle tête de la candidate.
 
 Chaque clé s'allume par `read_from["<clé>"] = "an"`. Elle s'éteint par « aus » ou en retirant la ligne, ce qui rend l'écran d'hier.
 **Aucune clé interdite** (contrôle par script contre la liste des règles). Aucune clé de santé. La paie n'est pas touchée.
