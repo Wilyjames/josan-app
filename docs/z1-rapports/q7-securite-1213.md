@@ -871,3 +871,15 @@ Réécritures **voulues** (relues, en exception) :
   - `uebernehmen` et `angewendet` sont refusés en plus (0A000), sans appel serveur. Le serveur refuse de toute façon une Übung.
 - **Arbre fusionné à jour** avec 670100@140e8825ee, 731400@457ef23f5c, 740200@89ef32f351, 740400 (F5b), 730400 et 731200@d83c43827d et 750000 : q7c, Q7t-2 et q7w **24/24 en UTC et en Berlin**.
 - **Encore ouvert** : l'inverse de N1 696300, qui rend l'ancien corps de 670100 sans S-KOMM-10. Le banc N1 est rouge sur efadf5b75b (Q7aa). N1 est inactif : à confier par Z1.
+
+## Q7ac — correctifs de l'incident prod 16:58 (z1/pose-candidate-1213) : 30cba4f30a et 7753802f0f, client seul — conformes
+
+- **30cba4f30a** (`sinnBauen`, assistenten.js) : `useSinnMelden` et `sinnAbgleichen` n'appellent plus le bâtisseur sur une source `null`/`undefined`, et rattrapent son exception (avertissement console).
+  - **Aucun constat perdu quand la source est valide** : le bâtisseur est appelé à l'identique.
+  - Seuls `null` et `undefined` sont écartés. `0`, `""` et `false` passent encore.
+  - Les 7 appelants passent `null` pour « pas encore chargé ». Les 7 bâtisseurs rendaient déjà `null` sur une source absente : fahrgemeinschaft, plausibilität, material, notation, projektierung, statistik, unterkunft. Le résultat est donc identique, sans réconciliation dans les deux cas.
+  - Seules les deux lambdas qui levaient sur `null` (`m.inventar`, `a.liste`) ne sont plus appelées. C'est la cause de l'écran en erreur.
+  - Une exception sur source valide donnait l'écran en erreur, donc aucun constat non plus. Elle donne désormais aucun constat, avec un avertissement.
+- **7753802f0f** (`DeinStand.jsx`) : `sm.fahrzeug` absent (Ausfallschicht bezahlt) ne lève plus. Quand `fahrzeug` existe, la sortie est identique.
+- **Paie** : seuls `assistenten.js`, `DeinStand.jsx` et deux bancs neufs sont touchés. Ni lohn*, ni AbwesenheitenView, ni App.jsx, ni `supabase/`.
+- **Bancs** (tête 7753802f0f) : les deux bancs neufs et les voisins qui lisent assistenten et DeinStand, 13 fichiers, **691/691 en UTC et en Berlin**.
