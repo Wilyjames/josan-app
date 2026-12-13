@@ -49,7 +49,7 @@ const eins = async (db, sql) => (await db.query(sql)).rows[0].r;
 
 beforeAll(async () => {
   neu = await weltAufbauen();
-  alt = await weltAufbauen({ ohne: [MIG] });
+  alt = await weltAufbauen({ ohne: [MIG, "20261213696150_n1_verteilung_an_zurueck.sql"] });   // 696150 corrige 696000 (nom netz_verteilung_an rendu à T16) : sans 696000, sans son correctif
   await decor(neu); await decor(alt);
 }, 1_800_000);
 
