@@ -88,12 +88,12 @@ export function zeileRisiko(z, { conf2, waState, monday, jetzt = new Date() } = 
   const mo = revDate(monday);
   const vorMs = mo ? mo.getTime() : NaN;
   const offeneAbgelehnt = (z.abgelehnt || []).length;
-  if (offeneAbgelehnt) { punkte += 3; gruende.push(`hat diese Woche ${offeneAbgelehnt} Schicht(en) abgelehnt — Ersatz nötig`); }
+  if (offeneAbgelehnt) { punkte += 3; gruende.push(`hat diese Woche ${offeneAbgelehnt === 1 ? "eine Schicht" : `${offeneAbgelehnt} Schichten`} abgelehnt — Ersatz nötig`); }
   if (z.ueberfaellig) { punkte += 2; gruende.push("Frist der Bestätigung abgelaufen, keine Antwort"); }
   const wartend = [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])];
   const jetztMs = jetzt instanceof Date ? jetzt.getTime() : ms(jetzt);
   const nah = wartend.filter((e) => { const b = schichtBeginn(e, monday); return Number.isFinite(b) && b >= jetztMs && b - jetztMs <= NAH_H * 3600000; }).length;
-  if (nah) { punkte += 2; gruende.push(`${nah} Schicht(en) beginnen in weniger als 3 Tagen ohne Zusage`); }
+  if (nah) { punkte += 2; gruende.push(nah === 1 ? "eine Schicht beginnt in weniger als 3 Tagen, ohne Zusage" : `${nah} Schichten beginnen in weniger als 3 Tagen, ohne Zusage`); }
   const g = antwortGewohnheit({ conf2, waState, name: z.name, maId: z.maId, vorMs });
   if (!g.wochen) gruende.push("Keine Antworten aus früheren Wochen bekannt — die Gewohnheit wird nicht angenommen");
   else {

@@ -146,7 +146,8 @@ describe("② Bestätigung : risque d'abord, d'après les habitudes", () => {
     const gewohnheit = zeile("Person A (erfunden)", { offen: [e("a1", 0)], abgelehnt: [{ ...e("a3", 1), grund: "krank (erfunden)" }] });
     const html = mitClient(h(HookProbe, { zeilen: [gewohnheit], conf2 }));
     expect(html).toContain('data-bild="ja"');
-    expect(html).toContain("Vor Montag gemeldet");
+    expect(html).toContain("Zwilling · Vor Montag");
+    expect(html).toContain("Personen mit hohem Risiko");
     expect(html).not.toContain("krank");
     expect(html).not.toMatch(/<select|type="date"/);
     const bild = risikoBild({ zeilen: [gewohnheit], conf2, waState, monday: WOCHE.monday, jetzt: JETZT });
@@ -178,8 +179,9 @@ describe("③ Durchführung : seulement les contradictions, le lot ne prend que 
     const html = r(h(DurchfuehrungAbgleichPanel, { an: true, zeilen: [zA, zB, zC], machbar: [zA, zB, zC], ist, anwesen, darf: false, week: WOCHE, df: { busy: false } }));
     expect(html).toContain("1 Widerspruch zwischen Plan und Ist");
     expect(html).toContain("Präsenz: abwesend gemeldet");
-    expect(html).toContain("Übereinstimmende gesammelt feststellen");
+    expect(html).toContain("1 übereinstimmende feststellen");
     expect(html).toMatch(/disabled="" title="Kein Schreibrecht für die Durchführung\."/);
+    expect(html).toMatch(/<b>1<\/b><span>stimmen überein<\/span>/);
   });
 });
 
@@ -198,7 +200,8 @@ describe("④ Zeitbefund : les écarts seuls, la Freigabe proposée", () => {
     expect(a.ohneBeleg).toEqual([leer]);
     const html = r(h(ZeitbefundAbgleichPanel, { an: true, zeilen: [ok, weit, abw], darf: true, onFreigeben: () => {} }));
     expect(html).toContain("2 Abweichungen zu klären");
-    expect(html).toContain("1 zur Freigabe bereit");
+    expect(html).toMatch(/<b>1<\/b><span>zur Freigabe bereit<\/span>/);
+    expect(html).toContain("1 Ist-Zeit freigeben");
     expect(html).not.toContain("krank");
     expect(html).not.toMatch(/€|euro/i);
   });

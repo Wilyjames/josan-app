@@ -24,22 +24,22 @@ const tagVon = (d) => {
   return x && !Number.isNaN(x.getTime()) ? `${String(x.getDate()).padStart(2, "0")}.${String(x.getMonth() + 1).padStart(2, "0")}.` : "";
 };
 
-function Widersprueche({ liste, zeile }) {
+function Widersprueche({ liste, zeile, label }) {
   const [alle, setAlle] = useState(false);
   if (!liste.length) return null;
   const sicht = alle ? liste : liste.slice(0, MAX);
   return (
     <>
-      <ul className="zvh-liste" aria-label={tt("Widersprüche zwischen Plan und Ist")}>
+      <ul className="zvh-liste" aria-label={tt(label)}>
         {sicht.map((x, i) => (
-          <li key={i} className="zvh-z" data-anker="zwilling.widerspruch">
-            <span className="zvh-tag">{zeile(x.z).tag}</span>
-            <span className="zvh-was">{zeile(x.z).was}<span className="zvh-grund">{x.gruende.map((g) => tt(g)).join(" · ")}</span></span>
-            <span className="zvh-pille" data-ton="orange">{tt("Widerspruch")}</span>
+          <li key={i} className="zvh-z" data-ton="orange" data-anker="zwilling.widerspruch">
+            <span className="zvh-tag">{zeile(x.z).tag}{zeile(x.z).zeit ? <small>{zeile(x.z).zeit}</small> : null}</span>
+            <span className="zvh-was"><b>{zeile(x.z).wer}</b>{zeile(x.z).was ? ` · ${zeile(x.z).was}` : ""}</span>
+            <span className="zvh-grund">{x.gruende.map((g) => tt(g)).join(" · ")}</span>
           </li>
         ))}
       </ul>
-      {liste.length > MAX ? <button type="button" className="zvh-k" onClick={() => setAlle(!alle)} style={{ alignSelf: "flex-start" }}>{tt(alle ? "Weniger zeigen" : "Alle zeigen")}{alle ? "" : ` (${liste.length})`}</button> : null}
+      {liste.length > MAX ? <button type="button" className="zvh-k zvh-mehr" onClick={() => setAlle(!alle)}>{tt(alle ? "Weniger zeigen" : "Alle zeigen")}{alle ? "" : ` (${liste.length})`}</button> : null}
     </>
   );
 }
@@ -70,25 +70,29 @@ export function DurchfuehrungAbgleichPanel({ zeilen = [], machbar = [], ist = nu
       if (toast) toast("✓ " + tt("Übereinstimmende Schichten festgestellt") + ` (${(res && res.anzahl) || 0})` + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : "") + (res && res.geaendert && res.geaendert.length ? ` · ${tt("inzwischen anders festgestellt, nicht überschrieben")}: ${res.geaendert.map((g) => g.name).join(", ")}` : ""));
     } catch (e) { if (toast) toast(tt((e && e.message) || "Fehlgeschlagen"), "err"); }
   };
-  const zeile = (z) => ({ tag: `${tt(TAGE[z.tag] || "")} ${tagVon(z.datum)}`.trim(), was: [z.name, z.uhrzeit, z.baustelle].filter(Boolean).join(" · ") });
+  const zeile = (z) => ({ tag: `${tt(TAGE[z.tag] || "")} ${tagVon(z.datum)}`.trim(), zeit: z.uhrzeit || "", wer: z.name, was: z.baustelle || "" });
+  const w = a.widerspruch.length;
   return (
     <section className="zvh no-print" data-anker="zwilling.durchfuehrung-abgleich" aria-label={tt("Zwilling · Abgleich Plan und Ist")}>
       <style>{ZVH_CSS}</style>
       <div className="zvh-kopf">
-        <span className="zvh-marke">{tt("Zwilling")}</span>
-        <span className="zvh-titel">{a.widerspruch.length ? `${a.widerspruch.length} ${tt(a.widerspruch.length === 1 ? "Widerspruch zwischen Plan und Ist" : "Widersprüche zwischen Plan und Ist")}` : tt("Keine Widersprüche zwischen Plan und Ist")}</span>
-        {a.stimmt.length ? <span className="zvh-pille" data-ton="ok">{a.stimmt.length} {tt("stimmen überein")}</span> : null}
-        {a.ohneBeleg.length ? <span className="zvh-pille" data-ton="info">{a.ohneBeleg.length} {tt("ohne Präsenz oder Ist-Zeit")}</span> : null}
-      </div>
-      <p className="zvh-sub">{tt("Verglichen werden Präsenz, Ist-Zeit (Toleranz 15 Min.), Bestätigung und genehmigte Abwesenheit. Was übereinstimmt, wird gesammelt zur Feststellung vorgeschlagen; ohne Präsenz oder Ist-Zeit wird nichts vorgeschlagen.")}</p>
-      <Widersprueche liste={a.widerspruch} zeile={zeile} />
-      {darf || a.stimmt.length ? (
-        <div className="zvh-kopf">
-          <button type="button" className="zvh-k" data-haupt="" data-anker="zwilling.gesammelt-feststellen" disabled={!!grund} title={tt(grund)} onClick={feststellen}>
-            ✓ {tt("Übereinstimmende gesammelt feststellen")} ({a.stimmt.length})
-          </button>
+        <div className="zvh-kopf-t">
+          <span className="zvh-ueber">{tt("Zwilling · Plan gegen Ist")}</span>
+          <h3 className="zvh-titel">{w ? `${w} ${tt(w === 1 ? "Widerspruch zwischen Plan und Ist" : "Widersprüche zwischen Plan und Ist")}` : tt("Keine Widersprüche zwischen Plan und Ist")}</h3>
+          <p className="zvh-sub">{tt("Präsenz, Ist-Zeit (± 15 Min.), Bestätigung und genehmigte Abwesenheit verglichen. Ohne Präsenz oder Ist-Zeit wird nichts vorgeschlagen.")}</p>
         </div>
-      ) : null}
+        {darf || a.stimmt.length ? (
+          <button type="button" className="zvh-k" data-haupt="" data-anker="zwilling.gesammelt-feststellen" disabled={!!grund} title={tt(grund)} onClick={feststellen}>
+            ✓ {a.stimmt.length} {tt(a.stimmt.length === 1 ? "übereinstimmende feststellen" : "übereinstimmende gesammelt feststellen")}
+          </button>
+        ) : null}
+      </div>
+      <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
+        <li className="zvh-zahl" data-ton={w ? "orange" : "ok"}><b>{w}</b><span>{tt("Widersprüche")}</span></li>
+        <li className="zvh-zahl" data-ton="ok"><b>{a.stimmt.length}</b><span>{tt("stimmen überein")}</span></li>
+        <li className="zvh-zahl" data-ton="info"><b>{a.ohneBeleg.length}</b><span>{tt("ohne Präsenz oder Ist-Zeit")}</span></li>
+      </ul>
+      <Widersprueche liste={a.widerspruch} zeile={zeile} label="Widersprüche zwischen Plan und Ist" />
     </section>
   );
 }
@@ -116,22 +120,27 @@ export function ZeitbefundAbgleichPanel({ zeilen = null, darf = false, refus = "
   };
   const zeile = (z) => {
     const t = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(z.tag || ""));
-    return { tag: t ? `${t[3]}.${t[2]}.` : "", was: [z.person && z.person.name, z.plan && z.plan.von && z.plan.bis ? `${z.plan.von}–${z.plan.bis}` : "", z.baustelle].filter(Boolean).join(" · ") };
+    return { tag: t ? `${t[3]}.${t[2]}.` : "", zeit: z.plan && z.plan.von && z.plan.bis ? `${z.plan.von}–${z.plan.bis}` : "", wer: (z.person && z.person.name) || "", was: z.baustelle || "" };
   };
+  const w = a.abweichungen.length;
   return (
     <section className="zvh no-print" data-anker="zwilling.zeitbefund-abgleich" aria-label={tt("Zwilling · Zeitbefund")}>
       <style>{ZVH_CSS}</style>
       <div className="zvh-kopf">
-        <span className="zvh-marke">{tt("Zwilling")}</span>
-        <span className="zvh-titel">{a.abweichungen.length ? `${a.abweichungen.length} ${tt(a.abweichungen.length === 1 ? "Abweichung zu klären" : "Abweichungen zu klären")}` : tt("Keine Abweichung zwischen Plan, Präsenz und Ist-Zeit")}</span>
-        {a.freigeben.length ? <span className="zvh-pille" data-ton="ok">{a.freigeben.length} {tt("zur Freigabe bereit")}</span> : null}
-      </div>
-      <Widersprueche liste={a.abweichungen} zeile={zeile} />
-      <div className="zvh-kopf">
+        <div className="zvh-kopf-t">
+          <span className="zvh-ueber">{tt("Zwilling · Zeitbefund")}</span>
+          <h3 className="zvh-titel">{w ? `${w} ${tt(w === 1 ? "Abweichung zu klären" : "Abweichungen zu klären")}` : tt("Keine Abweichung zwischen Plan, Präsenz und Ist-Zeit")}</h3>
+          <p className="zvh-sub">{tt("Nur die Abweichungen erscheinen. Was mit Plan und Präsenz übereinstimmt, ist zur Freigabe vorbereitet.")}</p>
+        </div>
         <button type="button" className="zvh-k" data-haupt="" data-anker="zwilling.gesammelt-freigeben" disabled={!!grund} title={tt(grund)} onClick={freigeben}>
-          ✓ {tt("Übereinstimmende Ist-Zeiten freigeben")} ({a.freigeben.length})
+          ✓ {a.freigeben.length} {tt(a.freigeben.length === 1 ? "Ist-Zeit freigeben" : "Ist-Zeiten gesammelt freigeben")}
         </button>
       </div>
+      <ul className="zvh-zahlen" aria-label={tt("Kennzahlen")}>
+        <li className="zvh-zahl" data-ton={w ? "orange" : "ok"}><b>{w}</b><span>{tt("Abweichungen")}</span></li>
+        <li className="zvh-zahl" data-ton="ok"><b>{a.freigeben.length}</b><span>{tt("zur Freigabe bereit")}</span></li>
+      </ul>
+      <Widersprueche liste={a.abweichungen} zeile={zeile} label="Abweichungen zwischen Plan, Präsenz und Ist-Zeit" />
     </section>
   );
 }

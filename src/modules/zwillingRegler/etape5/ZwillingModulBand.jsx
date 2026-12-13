@@ -51,7 +51,7 @@ const CSS = `
 .zmb-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .zmb-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .zmb-pille[data-ton=info]{background:var(--st-info-fl);color:var(--st-info)}
-.zmb-pille[data-ton=geplant]{border:1px dashed var(--linie);background:transparent;color:var(--tx-muted);font-weight:600;white-space:nowrap}
+.zmb-pille[data-ton=geplant]{min-height:22px;padding:0 9px;border:1px dashed var(--linie);background:transparent;color:var(--tx-body);font-size:12px;font-weight:650;white-space:nowrap}
 .zmb-liste{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1px solid var(--linie-weich)}
 .zmb-fall{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--linie-weich);min-width:0}
 .zmb-fall:last-child{border-bottom:0;padding-bottom:2px}
