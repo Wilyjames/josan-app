@@ -97,3 +97,24 @@ compte de direction, choix explicite). 3. Allumer `fix:nur_hauptprofil_1213`, pu
 Reste hors de ce hotfix (signalé) : la matrice du Regler (`zwilling_regler_lesen`, voie HF3) compte encore les comptes
 par `zwilling_profil_konten` (drole + droles) — affichage seulement ; `zwilling_ablauf_kontrolle` laisse la Leitung tout
 voir (droit, inchangé).
+
+## Suite (13.12) — le profil principal partout
+
+Base : `origin/z1/zwilling-fusion-1213` fusionnée (323b43e5d2). Migration `20261213610000_zwilling_nur_hauptprofil_ueberall.sql`
+(additive, inverse dans `supabase/rollback/` qui rend les corps d'hier, rien d'effacé).
+
+- **Matrice du Regler** : `zwilling_profil_konten` suit la clé (AN : comptes résolus — choisis par la propriétaire, sinon
+  profil principal, sinon secondaire hors direction ; AUS : corps d'hier). `zwilling_regler_lesen` n'est **pas réécrite** :
+  elle lit `cardinality(zwilling_profil_konten(b))`, dans le corps 090000 comme dans celui de N1 (600300, absent de la
+  fusion) — la matrice suit donc la clé quel que soit le corps posé. Sur les comptes de prod (PGlite) : 65 → 27 comptes ;
+  le compte maître est compté une fois (master), le compte direction choisi pour Statistiker y est compté.
+- **Ablauf-Kontrolle** (corps 120000) : ce que je vois = mon profil principal ; Träger personne = son profil principal ;
+  « la Leitung voit tout » inchangé.
+- **Revue** — restent volontairement sur drole + droles (gardes de droit) : `zwilling_konto_profile` dans les gardes,
+  `zwilling_darf_regeln`, `zwilling_regler_leitung`, gestes Leitung de 110500, traces `von_profil`,
+  `zwilling_katalog_lesen.ich` (droit chefin de D1).
+- **Bancs** : `hotfix-profil-1213-ueberall-pglite.test.js` 11/11 (AUS à l'octet : matrice, Kontrolle des 20 comptes,
+  katalog_lesen, profil_konten ; AN ; inverse) ; liste b5 (24 fichiers lisant ces fonctions ou l'arbre des migrations)
+  verte après exclusion de 610000 du monde du banc 121300 ; HF2 complets 57 + 51 — UTC et Europe/Berlin.
+- **Captures** Regler (`?s=regler`) 390/1440/2560 clair/sombre avant/après : aucun débordement. À 2560, la colonne de tête
+  de l'écran HF3 est étroite (texte coupé) — mise en page HF3, non touchée ici.
