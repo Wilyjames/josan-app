@@ -19,6 +19,7 @@ import { ZWILLING_SPEICHER } from "../../../einsatzsteuerung/zwillingBlase.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { LEHREN_QK } from "../../../../lib/erfahrung/repository.js";
 import { abdeckungLeserSetzen } from "../../q3/AbdeckungSoll.jsx";
+import { bilanzPlanLeserSetzen } from "../../q3/BilanzPlan.jsx";
 
 const q = new URLSearchParams(location.search);
 setDemo(true);
@@ -27,6 +28,12 @@ const AN = q.get("an") !== "0";
 _readFromFuerBank({ ...(AN ? { "zwilling:raccord_36_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}), ...(q.get("q3") === "1" ? { "zwilling:q3_konzept_1213": "an" } : {}) });   // Q3 : ?q3=1   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 // Q3 · A1 : le Soll de « Geplant » tel que la boucle le rend (Leitung, bestätigt) — aucun réseau ; ?soll=start : lecture tombée.
+// Q3 · 138 (?q3=1) : les Schichten du plan (inventées) ; ?plan=0 : plan non lu.
+const PLAN3 = [["e1", "s-1", "2026-12-08", 7.5, "Testperson A", "Baustelle Nord"], ["e2", "s-2", "2026-12-08", 7.5, "Testperson B", "Baustelle Nord"], ["e3", "s-3", "2026-12-09", 8, "Testperson A", "Baustelle Süd"]]
+  .map(([id, sid, iso, stunden, name, baustelle]) => ({ id, sid, iso, stunden, name, baustelle, geplant: true }));
+bilanzPlanLeserSetzen(async () => (q.get("plan") === "0" ? null : PLAN3));
+const BILANZ3 = q.get("q3") === "1" ? { bilanz: { angenommen: { gelesen: true, liste: [{ id: "a", stunden: 3 }, { id: "b" }, { id: "c", baustelle: "Baustelle Nord", tag: "2026-12-08" }, { id: "d" }] } },
+  vorher: [{ id: "b", sid: "s-3", person: "Testperson A" }] } : { bilanz: { angenommen: { gelesen: true, liste: [{ id: "a" }, { id: "b" }, { id: "c" }] } }, vorher: [{ id: "a" }] };
 abdeckungLeserSetzen(async () => (q.get("soll") === "start" ? { fehler: true, code: "55000" } : { soll: [{ ziel: "glied:2", wert: 0.95, einheit: "anteil", art: "bestaetigt", stand: "2026-12-12T08:00:00Z" }] }));
 
 const SD = { mitarbeiter: [
@@ -71,7 +78,7 @@ if (v === "assistent") {
     </div>
     <RadarKurzKarte recht r={{ gelesen: true, gemessen: true, score: 78, luecken: 4, baustellen: 6, schwaechste: [{ bezeichnung: "Baustelle Ost", score: 50 }] }} onGehZu={() => {}} />
     <div style={{ height: 12 }} />
-    <BilanzStunden bilanz={{ angenommen: { gelesen: true, liste: [{ id: "a" }, { id: "b" }, { id: "c" }] } }} vorher={[{ id: "a" }]} />
+    <BilanzStunden bilanz={BILANZ3.bilanz} vorher={BILANZ3.vorher} />
   </>;
 }
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
