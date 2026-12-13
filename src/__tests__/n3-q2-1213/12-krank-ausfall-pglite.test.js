@@ -239,6 +239,13 @@ describe("⑦ t6 (Q7x) : un Mitarbeiter ne fait pas naître d'Ausfall sur les Sc
     expect(neu.map((f) => f.objekt_ref)).toEqual([kurzHash(`schicht:${W2}|0|1`)]);   // sa Schicht du jour 1, rien d'autre
   });
 
+  it("sans maId, mitarbeiterId = un collègue (la porte la laisse passer) : AUCUN fait — un Mitarbeiter n'identifie que lui-même", async () => {
+    const vorher = J(await fakten());
+    expect(await maSchreibt({ id: "k-ma-3", typ: "krank", name: "Anna Arndt", mitarbeiterId: "bernd-b", von: T2(0), bis: T2(4), status: "eingereicht" })).toBe("ok");
+    expect(await da("k-ma-3")).toBe(1);
+    expect(J(await fakten())).toBe(vorher);
+  });
+
   it("un identifiant présent : le nom ne sert plus (une absence au nom d'un collègue avec un maId sans Schicht ne touche rien)", async () => {
     const vorher = J(await fakten());
     await setzen("state:antraege", [{ id: "k-n-1", typ: "krank", name: "Bernd Baum", maId: "erf-niemand", von: T2(0), bis: T2(4), status: "genehmigt" }]);

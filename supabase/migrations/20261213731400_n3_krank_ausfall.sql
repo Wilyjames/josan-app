@@ -12,7 +12,7 @@
 --   · Urlaub et « abwesend » : à leur accord seulement (comme le pont du poste, qui émet pour TOUTE absence accordée :
 --     le fait ne permet donc pas de déduire un motif — 20261213110500 ①) ;
 -- il cherche les Schichten de la personne (la copie serveur plan:week:<semaine>, cellule du Kasten : maId / abMaId ; le
--- nom seulement si l'absence ne porte AUCUN identifiant ; maId et mitarbeiterId différents : l'absence est écartée — t6), d'aujourd'hui (Berlin) à la fin de l'absence, hors Schicht stornée, et écrit pour chacune UN fait
+-- nom seulement si l'absence ne porte AUCUN identifiant ; maId et mitarbeiterId différents : l'absence est écartée ; écrite par un Mitarbeiter : seulement à SON identifiant — t6/C), d'aujourd'hui (Berlin) à la fin de l'absence, hors Schicht stornée, et écrit pour chacune UN fait
 -- « ausfall » dans la file du Zwilling — LA MÊME LIGNE que zwilling_ausfall_melden (id ereignis:ausfall:schicht:<réf>,
 -- réf = kurzHash « schicht:<semaine>|<bloc>|<jour> », la clé t7 que le poste hache aussi sous cette clé : poste et serveur
 -- écrivent le MÊME fait, jamais deux). Puis n3_ereignis_start (20261213661000) démarre la chaîne de remplacement
@@ -79,10 +79,15 @@ declare
   v_prof text[];
   v_fehlt text;
   v_treffer boolean;
+  v_ma_ich text;
+  v_ist_ma boolean := false;
 begin
   if not public.n3_ereignis_start_an() then return null; end if;
   begin
     v_ich := auth.uid();
+    -- t6 / C (Q7x) : un Mitarbeiter qui écrit n'identifie que LUI-MÊME — l'identité de l'absence doit être la sienne
+    select p.mitarbeiter_id, (p.role::text = 'mitarbeiter') into v_ma_ich, v_ist_ma from public.profiles p where p.id = v_ich;
+    v_ist_ma := coalesce(v_ist_ma, false);
     v_heute := (now() at time zone 'Europe/Berlin')::date;
     begin
       v_neu := coalesce(nullif(regexp_replace(coalesce(new.value, ''), '(?<!\\)((?:\\\\)*)\\u0000', '\1', 'g'), ''), '[]')::jsonb;
@@ -122,6 +127,7 @@ begin
       select n.mk, n.nk, n.von, n.bis from sig n
        where n.neu and n.von is not null and n.bis is not null and n.bis >= n.von and n.bis >= v_heute
          and n.bis - n.von <= 366 and (n.mk is not null or n.nk <> '')
+         and (not v_ist_ma or (nullif(btrim(v_ma_ich), '') is not null and n.mk = btrim(v_ma_ich)))   -- t6 / C : un Mitarbeiter, son identifiant seul
          and not exists (select 1 from sig o where not o.neu and o.mk is not distinct from n.mk and o.nk = n.nk
                                                and o.von = n.von and o.bis = n.bis)
     loop
