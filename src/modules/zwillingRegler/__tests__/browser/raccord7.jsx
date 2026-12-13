@@ -18,7 +18,7 @@ const q = new URLSearchParams(location.search);
 setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const an = q.get("an") !== "0";
-_readFromFuerBank({ "entscheidungen:tausch_offen": "an", ...(an ? { "zwilling:raccord_7_1213": "an" } : {}) });
+_readFromFuerBank({ "entscheidungen:tausch_offen": "an", ...(an ? { "zwilling:raccord_7_1213": "an" } : {}), ...(q.get("prem") === "1" ? { "zwilling:premium_ueberall_1213": "an" } : {}) });   // Z1 D1 : ?prem=1
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 
 const v = q.get("v") || "lage";

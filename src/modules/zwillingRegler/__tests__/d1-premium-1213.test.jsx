@@ -142,6 +142,58 @@ describe("Mein digitaler Zwilling · Verteilung nach Katalog (VerteilungRegler.j
   });
 });
 
+describe("Lage · Mein Regelkreis (etape4/ProfilRegelkreis.jsx) et Dein Gewicht (raccord7/ZwillingAccueil.jsx)", () => {
+  const A = (regel, text, extra = {}) => ({ id: regel + (extra.n || ""), regel, text, rang: 1, aktion: { view: "plan" }, ...extra });
+  const K = { gelesen: true, stumm: [], aufgaben: [A("schicht_problem", "Schicht ohne Besetzung", { anzahl: 2 }), A("einweisung_fehlt", "Einweisung fehlt"), A("schicht_unbestaetigt", "Schicht unbestätigt", { anzahl: 3 })] };
+  it("AUS : le Regelkreis d'hier (zpr-)", async () => {
+    await lade({ "zwilling:profil_regelkreis_1213": "an" });
+    const { default: PR } = await import("../etape4/ProfilRegelkreis.jsx");
+    const html = r(h(PR, { drole: "einsatzleiter", kompass: K, onGehZu: () => {} }));
+    expect(html).toContain("zpr-karte");
+    expect(html).not.toContain("zp-");
+  });
+  it("AN : un chiffre fort, la chaîne avec SES maillons (aria-current), UNE action principale ; non lu = « nicht gemessen », jamais 0", async () => {
+    await lade({ "zwilling:profil_regelkreis_1213": "an", ...P });
+    const { default: PR } = await import("../etape4/ProfilRegelkreis.jsx");
+    const html = r(h(PR, { drole: "einsatzleiter", kompass: K, onGehZu: () => {} }));
+    expect(html).toContain('class="zp"');
+    expect(html).toMatch(/<b data-ton="gefahr">≈ 48 h<\/b>/);
+    expect(html.match(/aria-current="step"/g)).toHaveLength(3);
+    expect(html.match(/data-art="prim"/g)).toHaveLength(1);
+    expect(html).toContain("Schicht unbestätigt (3)");
+    sauber(html);
+    const leer = r(h(PR, { drole: "einsatzleiter", kompass: { gelesen: false, aufgaben: [], stumm: [] }, onGehZu: () => {} }));
+    expect(leer).toContain("nicht gemessen");
+    expect(leer).not.toMatch(/>0 h</);
+    expect(leer).not.toContain("Alles erledigt");
+  });
+  it("AN : « Alles erledigt » seulement si c'est vrai ; une condition (Kraftstoff) se dit par sa puce, pas par une chaîne", async () => {
+    await lade({ "zwilling:profil_regelkreis_1213": "an", ...P });
+    const { default: PR } = await import("../etape4/ProfilRegelkreis.jsx");
+    const k = r(h(PR, { drole: "kraftstoff", kompass: { gelesen: true, aufgaben: [], stumm: [] } }));
+    expect(k).toContain("Bedingung: Kraftstoff");
+    expect(k).not.toContain("zp-kette");
+  });
+  it("Dein Gewicht : AUS = trois tuiles d'hier ; AN = UNE part en chiffre fort, plus de « ≈ 48 h » répété ×3", async () => {
+    const W = { jetzt: "2026-12-13T08:00:00.000Z", tauschOffen: [], bestaetigungOffen: 4, problemSchichten: [] };
+    await lade({ "zwilling:raccord_7_1213": "an" });
+    let Z = await import("../raccord7/ZwillingAccueil.jsx");
+    const st = await import("../raccord7/stimme.js");
+    const g = st.profilGewicht({ profil: "einsatzleiter", welt: W });
+    expect(r(h(Z.GewichtKarte, { drole: "einsatzleiter", g }))).toContain("zac-zahlen");
+    await lade({ "zwilling:raccord_7_1213": "an", ...P });
+    Z = await import("../raccord7/ZwillingAccueil.jsx");
+    const html = r(h(Z.GewichtKarte, { drole: "einsatzleiter", g }));
+    expect(html).toContain('class="zp"');
+    expect(html).not.toContain("zac-zahlen");
+    expect((html.match(/zp-held/g) || []).length).toBe(1);
+    const nie = r(h(Z.GewichtKarte, { drole: "einsatzleiter", g: { gelesen: false, glied: "" } }));
+    expect(nie).toContain("noch nicht gelesen");
+    expect(nie).not.toMatch(/>0 ?%?</);
+    sauber(html);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");

@@ -94,8 +94,9 @@ export function ZpBalken({ anteil = null, label = "" }) {
 }
 
 /** La chaîne : glieder = [{ id, name, wert?, stand, ich? }] ; stand ∈ ok | warn | gefahr | offen | ungemessen. */
-export function ZpKette({ glieder = [], label = "" }) {
+export function ZpKette({ glieder = [], label = "", legende = "" }) {
   return (
+    <>
     <ol className="zp-kette" aria-label={label}>
       {glieder.map((g, i) => (
         <li key={g.id || i} className="zp-glied" data-stand={g.stand || "offen"} data-ich={g.ich ? "" : undefined} aria-current={g.ich ? "step" : undefined}>
@@ -105,6 +106,8 @@ export function ZpKette({ glieder = [], label = "" }) {
         </li>
       ))}
     </ol>
+    {legende ? <p className="zp-kette-legende" aria-hidden="true">{legende}</p> : null}
+    </>
   );
 }
 

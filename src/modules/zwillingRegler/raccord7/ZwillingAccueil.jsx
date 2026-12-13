@@ -20,6 +20,7 @@ import ProfilRegelkreis from "../etape4/ProfilRegelkreis.jsx";
 import { regelkreisAn } from "../etape4/profilRegelkreis.js";
 import { meinZwillingAn } from "../../tagesbericht/schalter.js";
 import { profilGewicht } from "./stimme.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import GewichtPremium from "../premium/GewichtPremium.jsx";   // Z1 D1 (13.12)
 
 // Même cible que la coque (App.jsx : MeinZwilling=faul(()=>import("../modules/tagesbericht/index.js")…)) : même morceau.
 const MeinZwillingFaul = lazy(() => import("../../tagesbericht/index.js").then((m) => ({ default: m.MeinZwilling })));
@@ -53,6 +54,7 @@ const last = (l) => (l.stunden != null ? `${l.geschaetzt ? "≈ " : ""}${h(l.stu
 
 /** Le poids du profil dans la boucle générale. `g` : profilGewicht(...). */
 export function GewichtKarte({ drole = "", g = null }) {
+  if (premiumUeberallAn()) return <GewichtPremium drole={drole} g={g} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   const x = g || { gelesen: false, glied: "" };
   return (
     <section className="zac-karte" data-anker="zwilling.accueil.gewicht" aria-labelledby="zac-titel">

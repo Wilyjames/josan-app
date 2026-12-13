@@ -26,6 +26,7 @@ export const ZP_CSS = `
 .zp-held b[data-ton=gefahr]{color:var(--st-gefahr)}
 .zp-held b[data-ton=warn]{color:var(--st-warn)}
 .zp-held b[data-ton=ok]{color:var(--st-ok)}
+.zp-held b[data-ton=akzent]{color:var(--akzent-tx)}
 .zp-held b[data-ton=ungemessen]{color:var(--tx-muted)}
 .zp-held span{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);overflow-wrap:anywhere}
 @container zp (max-width:560px){.zp-held{align-items:flex-start;text-align:left}.zp-held b{font-size:var(--fs-5xl)}.zp-titel{font-size:var(--fs-2xl)}.zp-karte{padding:16px}}
@@ -59,8 +60,12 @@ export const ZP_CSS = `
 .zp-glied[data-ich] .zp-knoten{box-shadow:0 0 0 4px color-mix(in oklab,var(--akzent) 35%,transparent)}
 .zp-glied-name{font-size:var(--fs-sm);font-weight:650;line-height:1.3;color:var(--tx-body);overflow-wrap:anywhere}
 .zp-glied[data-ich] .zp-glied-name{color:var(--tinte);font-weight:800}
+.zp-kette-legende{display:none;margin:-6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--tinte);overflow-wrap:anywhere}
+@container zp (max-width:560px){.zp-kette{overflow:visible}.zp-glied{min-width:0;padding:0 1px}.zp-glied-name,.zp-glied-wert{display:none}.zp-knoten{width:28px;height:28px}.zp-glied::before{top:13px;left:calc(-50% + 15px);right:calc(50% + 15px)}.zp-kette-legende{display:block}}
 .zp-glied-wert{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);font-variant-numeric:tabular-nums}
-.zp-glied[data-stand=gefahr] .zp-glied-wert{color:var(--st-gefahr)}
+.zp-glied[data-stand=gefahr] .zp-kette-legende{display:none;margin:-6px 0 0;font-size:var(--fs-sm);font-weight:700;color:var(--tinte);overflow-wrap:anywhere}
+@container zp (max-width:560px){.zp-kette{overflow:visible}.zp-glied{min-width:0;padding:0 1px}.zp-glied-name,.zp-glied-wert{display:none}.zp-knoten{width:28px;height:28px}.zp-glied::before{top:13px;left:calc(-50% + 15px);right:calc(50% + 15px)}.zp-kette-legende{display:block}}
+.zp-glied-wert{color:var(--st-gefahr)}
 .zp-st{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;max-width:100%;min-height:26px;padding:4px 10px 4px 7px;border-radius:13px;font-size:var(--fs-sm);font-weight:700;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;background:var(--grund);color:var(--tx-body)}
 .zp-st svg{flex:none}
 .zp-st[data-stand=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
