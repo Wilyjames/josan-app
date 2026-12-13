@@ -130,7 +130,7 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
                     ))}
                   </ul>
                   <div className="zes-reihe">
-                    <button type="button" className="zes-knopf" data-haupt="" data-geste="es-traeger-speichern" disabled={laeuft || !traegerWahl.length} onClick={() => traegerSpeichern(traegerWahl)}>{tt("Speichern")}</button>
+                    <button type="button" className="zes-knopf" data-haupt="" data-geste="es-traeger-speichern" title={!laeuft && !traegerWahl.length ? tt("Zuerst mindestens einen Träger wählen.") : undefined} disabled={laeuft || !traegerWahl.length} onClick={() => traegerSpeichern(traegerWahl)}>{tt("Speichern")}</button>
                     {s.gewaehlt.length ? <button type="button" className="zes-knopf" data-geste="es-traeger-aufheben" disabled={laeuft} onClick={() => traegerSpeichern([])}>{tt("Wahl aufheben")}</button> : null}
                     <button type="button" className="zes-knopf" disabled={laeuft} onClick={() => setTraegerWahl(null)}>{tt("Abbrechen")}</button>
                   </div>
@@ -155,7 +155,7 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
                 ))}
               </ul>
               <div className="zes-reihe">
-                <button type="button" className="zes-knopf" data-haupt="" data-geste="es-vertretung-speichern" disabled={laeuft || vWahl === (s.vertretung || null)} onClick={() => vertretungSpeichern(vWahl)}>{tt("Speichern")}</button>
+                <button type="button" className="zes-knopf" data-haupt="" data-geste="es-vertretung-speichern" title={!laeuft && vWahl === (s.vertretung || null) ? tt("Die Vertretung ist unverändert.") : undefined} disabled={laeuft || vWahl === (s.vertretung || null)} onClick={() => vertretungSpeichern(vWahl)}>{tt("Speichern")}</button>
                 <button type="button" className="zes-knopf" disabled={laeuft} onClick={() => setVWahl(undefined)}>{tt("Abbrechen")}</button>
               </div>
             </>
@@ -176,7 +176,7 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
                       <span className="zes-soll">
                         <input className="zes-eingabe" type="text" inputMode="decimal" value={soll[z.modell] || ""} placeholder={z.soll != null ? zahl(z.soll) : "90"} aria-label={`${tt("Soll in Prozent")} · ${z.name}`}
                           onChange={(e) => { const v = e.target.value.replace(/[^\d,.]/g, ""); setSoll((x) => ({ ...x, [z.modell]: v })); }} />
-                        <button type="button" className="zes-knopf" data-geste="es-soll-speichern" disabled={laeuft || neuWert == null} onClick={() => sollSpeichern(z)}>{tt("Speichern")}</button>
+                        <button type="button" className="zes-knopf" data-geste="es-soll-speichern" title={!laeuft && neuWert == null ? tt("Zuerst einen gültigen Wert eingeben.") : undefined} disabled={laeuft || neuWert == null} onClick={() => sollSpeichern(z)}>{tt("Speichern")}</button>
                       </span>
                     ) : null}
                   </li>

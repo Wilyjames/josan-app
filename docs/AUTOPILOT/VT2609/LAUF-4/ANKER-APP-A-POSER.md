@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 6 115 |
+| `data-anker="…"` littéral | 6 121 |
 | dont au schéma K16 (`data-id` à côté) | 239 |
 | `data-anker={… + …}` **cuite** | 514 |
 | `data-testid={… + …}` **cuite** | 124 |
@@ -94,8 +94,8 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 Appels :
 
 - `src/legacy/App.jsx:5744`
-- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:118`
-- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:142`
+- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:119`
+- `src/modules/zwillingRegler/verhalten/faehigkeiten.js:143`
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « unbest », avec le nom de la vue lui-meme (`data-anker="unbest"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 

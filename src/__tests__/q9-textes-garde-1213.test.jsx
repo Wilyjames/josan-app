@@ -77,7 +77,6 @@ const DRUCK = (x) => /druck|Druck|print|Print|pdf|Pdf/.test(x);
 // Exceptions nommées : un fichier entier (`stelle` absente) ou une ligne (fichier + extrait), chacune avec sa raison.
 const SCHRIFT_ERLAUBT = [
   { datei: "index.css", grund: "feuille morte du gabarit Vite : chargée nulle part (le banc le vérifie ci-dessous)" },
-  { datei: "modules/tagesbericht/components/NetzCockpit.jsx", stelle: 'fontSize: "1.5rem"', grund: "taille d'une ICÔNE (emoji `ic`), pas d'un texte ; le DOM du Netz-Cockpit est figé à l'octet par quatre bancs AUS d'autres lots (md5 de leurs bases : zwilling-kette-fusion-1204, zwilling-verantwortung-1204, zwilling-verteilung-1204, netz-vorschlag-eindeutig-1208) — à recaler par la PORTE, pas ici" },
 ];
 const schriftErlaubt = (datei, stelle) => SCHRIFT_ERLAUBT.some((x) => x.datei === datei && (!x.stelle || stelle.includes(x.stelle)));
 

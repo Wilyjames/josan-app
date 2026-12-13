@@ -142,7 +142,7 @@ describe("④ la pose", () => {
   it("posée ; rejouable ; l'inverse rend le corps d'avant (md5) ; un corps inconnu n'est pas remplacé", async () => {
     const neu = await info();
     expect(neu.m).not.toBe(ALT_MD5);
-    expect([neu.prosecdef, neu.provolatile, neu.cfg, neu.anon, neu.auth]).toEqual([true, "s", '{"search_path=public, pg_temp"}', false, true]);
+    expect([neu.prosecdef, neu.provolatile, neu.cfg, neu.anon, neu.auth]).toEqual([true, "s", '{"search_path=\\"\\""}', false, true]);   // Z1 Q7w (13.12) : 20261213750000 vide le search_path (plus strict que « public, pg_temp »)
     await db.exec(MIG);
     expect((await info()).m).toBe(neu.m);
     await db.exec(INV);

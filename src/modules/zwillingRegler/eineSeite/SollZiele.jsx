@@ -53,7 +53,7 @@ function Zeile({ id, text, unter, soll, darf, laeuft, wert, setWert, lesen, spei
         <span className="zsz-soll">
           <input className="zsz-eingabe" type="text" inputMode="decimal" value={wert || ""} placeholder={soll != null ? zahl(soll) : "0"}
             aria-label={`${tt("Soll")} · ${text}`} onChange={(e) => setWert(id, e.target.value.replace(/[^\d,.]/g, ""))} />
-          <button type="button" className="zsz-knopf" data-geste="soll-ziel-speichern" disabled={laeuft || neu == null} onClick={() => speichern(neu)}>{tt("Speichern")}</button>
+          <button type="button" className="zsz-knopf" data-geste="soll-ziel-speichern" title={!laeuft && neu == null ? tt("Zuerst einen gültigen Wert eingeben.") : undefined} disabled={laeuft || neu == null} onClick={() => speichern(neu)}>{tt("Speichern")}</button>
           {soll != null ? <button type="button" className="zsz-knopf" data-geste="soll-ziel-zurueck" disabled={laeuft} onClick={zurueck}>{tt("Zurück zum Startwert")}</button> : null}
         </span>
       ) : null}

@@ -536,3 +536,220 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
 - **t2 20261213730200** (@eb62a91b12) : identique à 628000 hors commentaires (migration et inverse). **Conforme.** Son banc doit toujours écrire comme chefin à la fusion ; transmis à t2.
 - **HF1 20261213730500** (@3b75a51151) : `search_path = public, pg_temp` toujours là (ligne 38). Transmis à HF1 directement ; j'attends son sha.
 - **Arbre fusionné** (toutes les branches + 730300 + 730700) : q7c 16/18 en UTC et en Berlin. Les 2 rouges restants sont attendus : `zwilling_echtzeit_melden` (search_path, HF1) et `netz_verteilung_an` (clé T16, N1 696150 pas encore poussée).
+
+## Q7n — N1 696150 / 696200 / 696300 (+ inverse 670100), F5b 730800, garde N3 ①, lignes client t2 61 et N3 24
+
+Méthode : chaque fonction redéfinie est comparée par script à sa **dernière** définition antérieure dans l'arbre fusionné, puis q7c (et Q7l) tourne sur l'arbre fusionné.
+
+- **N1 20261213696150** (@206b83a428) :
+  - `netz_verteilung_an()` = corps de 200500 **à l'octet**, clé `netz:verteilung_1204`.
+  - La clé de la règle unique passe sous `netz_eine_verteilung_an()`, neuve : search_path vide, service_role seulement.
+  - `netz_motor_traeger` : une seule ligne change (l'appel de garde).
+  - Q7l `netz_verteilung_an` repasse au vert. **Conforme.**
+- **N1 20261213696200** (A6) :
+  - `netz_motor_empfaenger` = 001100 plus le seul bloc A6, sous `netz:eskalation_katalog_1213`, et l'échelle d'hier si personne.
+  - `smart_relais_meine_profile` = 432290 plus le seul bloc A6 ; mêmes droits qu'en 432290 (aucun pour authenticated, comme hier).
+  - `netz_verteilung_konten` et `netz_eskalation_katalog_an` : neuves, service_role seulement, search_path vide. **Conforme.**
+- **N1 20261213696300** :
+  - `eigene_meldungs_kanaele` = 670100 plus la garde S-KOMM-10 rendue (compte désactivé et `komm:konto_inaktiv_zu` → aucun canal), et search_path vidé (déjà fait par ma 720000 sur l'arbre fusionné ; les deux concordent).
+  - L'inverse de 670100 rend le corps de 423130 (garde comprise), décision Z1 : un inverse ne pose jamais un corps plus ancien que le précédent. Aucun effacement. **Conforme.**
+  - Note de fusion : N1 modifie sur sa branche le fichier d'inverse de HF2 (`rollback/20261213670100_…`). À garder tel quel à la fusion.
+- **Bancs N1** à @206b83a428 avec mes migrations : n1-reseau-1213 (24 fichiers) 111/111 en UTC et en Berlin.
+  - Le seul rouge est `vertretung-pglite` : sa liste ne connaît pas encore mes 9 fichiers 650000–720400 (l'écart affiché est exactement ces 9 noms). La fusion unit les listes.
+- **F5b 20261213730800** (@a0e4da709f) : `team_unterweisung_offen_buero()`.
+  - SECURITY DEFINER, search_path vide, garde `auth.uid()` plus `hat_recht('schreiben.plan')` (master, chefin, einsatzleiter), sinon 42501.
+  - Rend seulement `mitarbeiter_id` et un nombre de confirmations ouvertes : aucun texte, nom de groupe ni confirmation individuelle. Ni paie ni santé.
+  - Inverse : drop de la seule fonction neuve. **Conforme.**
+  - 710000 @09a4071913 est la version déjà auditée (Q7e) : la garde reçoit search_path vide par 720300 ; `app_state_zwilling_vorhersage_wochen` n'est pas SECURITY DEFINER.
+- **N3, garde transversale ①** (@b4fc1b66c6, banc de HF2) :
+  - L'exception `DROLE_GLEICH_ERLAUBT` ne couvre que 4 noms. Dans chacun des 4 corps (660000, 660700, 660900, 661000), la **seule** comparaison `.drole =/in` est la garde de l'appelant (`p.id = auth.uid()`, ou `ich := auth.uid()` puis `p.id = ich`). Les autres `p.drole` sont des lectures.
+  - Le témoin casse si une comparaison perd son `id = appelant`. **Étroite.**
+  - Durcissement possible (non bloquant) : le témoin cherche `id = appelant` dans les 300 caractères avant, ce qui laisserait passer un alias réutilisé dans une sous-requête voisine. Mieux : exiger qu'aucun `select`/`from` ne les sépare.
+- **t2 ligne 61** (1c8ec15506…f5ab03cf2d) et **N3 ligne 24** (65c1f92c42) : client seul, aucun fichier `supabase/`, aucun appel serveur ni stockage ajouté. Rien côté sécurité.
+- **Banc** : `ZWEIGE` couvre aussi 74xxxx (HF2 740100 annoncée) — 739e44c790.
+- **Arbre fusionné** (toutes les branches + 730300, 730700, 730800, N1 @206b83a428) : q7c 17/18. Seul rouge restant, attendu : `zwilling_echtzeit_melden` (HF1 730500, search_path encore `public, pg_temp`).
+
+## Q7o — HF3 730400, t3 730600 ; conflit de sortes F2b × HF3 (tranché par Z1)
+
+- **HF3 20261213730400 `q6_weitere_uebernehmen`** (@0c7c8d58bc) :
+  - Comparaison par script avec les derniers textes :
+    - `rechnen` = 640800 plus 2 lignes ;
+    - `uebernehmen` et `angewendet` = 640700 plus les branches des trois sortes neuves ;
+    - `annehmen` = 730300, une ligne élargie.
+  - Garde inchangée : `zwilling_regler_garde` plus Leitung. Le droit du plan n'est exigé que pour les sortes qui écrivent dans le plan ; les autres n'écrivent que la décision et le Verlauf.
+  - `zwilling_q6_ablauf_stand` : empreinte md5 des Zuordnungen et de la date des Fenster, sans nom ni motif d'absence. Avec `zwilling_q6_weitere_rechnen`, service_role seulement, search_path vide.
+  - Inverse : textes d'hier, contrainte NOT VALID, rien n'est effacé.
+  - Bancs `zwillingRegler/__tests__` avec mes migrations : 58 fichiers, 600/600 en UTC et en Berlin. **Sécurité conforme.**
+- **Conflit trouvé — la contrainte `zwilling_szenario_art_check`** : chaque migration la remplace par sa propre liste.
+  - F2b 700000 retire `plan_baustelle` et `ereignis` (HF3 640700 et 640800, posées avant elle). Une pose avec de telles lignes déjà présentes échouerait.
+  - Puis 730400 retire `plan` (F2b) : cette sorte ne peut plus être enregistrée.
+  - De plus, `ausfall_personal`, `ablauf_ausfall` et `fahrgemeinschaft` ont deux modèles : la greffe f2b:10 de F2b et les branches de HF3. Celles de HF3 passent avant.
+  - **Tranché par Z1** : HF3 fait foi pour les trois sortes en doublon. HF3 corrige 700000 sur place (non fusionnée, non posée : contrainte en union, greffe f2b:10 sans les trois sortes), et 730400 prend l'union, `plan` compris. Je réaudite à la poussée.
+- **t3 20261213730600 `q3_netz_wirkung`** (@05685aedf0 + 2328ebb9c3) :
+  - `zwilling_q3_konzept_an` : service_role seulement.
+  - `zwilling_q3_netz_wirkung` : clé, puis le droit exact de `tagesbericht_netz_vorschlaege_lesen` (SECURITY DEFINER, 42501). Elle rend seulement compte, heures, nom de Baustelle et date des propositions que l'appelant voit déjà ; ni paie, ni santé, aucune écriture.
+  - 2328ebb9c3 retire seulement le bloc « posé avant ».
+  - Inverse : drop des deux fonctions neuves. Banc de t3 avec mes migrations : 5/5 en UTC et en Berlin. **Conforme.**
+- **Banc (69502c7702)** :
+  - q7c vérifie que la contrainte finale garde chaque sorte ajoutée dans la journée. Sur l'arbre fusionné, il signale exactement `plan`.
+  - La clé `zwilling:q3_konzept_1213` est allumée dans la matrice, pour qu'un Mitarbeiter soit refusé par le droit, pas par la clé.
+- **Arbre fusionné** (toutes les branches + 730300, 730400, 730600, 730700, 730800, N1 @206b83a428) : q7c 17/19 en UTC et en Berlin. Deux rouges attendus : `zwilling_echtzeit_melden` (HF1 730500, search_path) et la sorte `plan` (HF3, correction tranchée). Ma branche : q7c 19/19.
+
+## Q7p — t2 20261213731200 `q2_frist_rejeu` (@cb5d0b97f0)
+
+- `zwilling_frist_rejeu` : SECURITY DEFINER, search_path vide, authenticated.
+  - `zwilling_regler_garde` passe **avant** la clé `zwilling:q2_konzept_1213` : un Mitarbeiter reçoit 42501, pas 55000.
+  - Liste blanche des triples art / élément / unité ; valeurs entières, bornées à 365 jours ou 8760 heures.
+- `zwilling_frist_rejeu_zaehlen` : aucun droit client, lecture seule.
+  - Lit `zwilling_fakten` (faits `geschuetzt` exclus) et `nachtrag_verlauf`.
+  - Rend seulement `anzahl`, `spaet` et `quote` : aucun nom, id ni montant.
+- Remarque (non bloquante) : « entscheidung_2t » compte aussi les faits `lohn_abrechnung_ungesehen` dans un total sur 28 jours, sans personne ni montant. C'est acceptable, et noté pour que le choix soit visible.
+- Inverse : drop des deux fonctions neuves. Client : lignes modifiées seulement.
+- q7c sur l'arbre fusionné avec 731200 : aucun rouge neuf, toujours 17/19 en UTC et en Berlin (HF1 search_path ; sorte `plan`). **Conforme.**
+
+## Q7q — HF1 730500 corrigée, HF1 736100, t7 731000 ; tables sans classe (F2b 700000, HF1 736100)
+
+- **HF1 20261213730500** (@5913c07b92, z1/hf1-searchpath-1213, correction de Z1) : une seule ligne change, `search_path = ''`, corps inchangé. Le rouge q7c ① disparaît sur l'arbre fusionné. **Conforme.**
+- **HF1 20261213736100 `zwilling_profilziel_soll`** (@594453de7d) :
+  - Table neuve : RLS, aucun droit direct (pas de policy).
+  - Lecture par `zwilling_regler_garde`. Écriture réservée à la Leitung (`zwilling_regler_leitung`, sinon 42501), valeurs bornées, trace dans `zwilling_regler_verlauf`. « Retour à la valeur de départ » = `aktiv = false`, jamais un effacement.
+  - Inverse : drop des deux fonctions, la table et ses lignes restent. Bancs HF1 (hf1-zeile13 + hf1-zeile11) avec mes migrations : 19/19 en UTC et en Berlin.
+  - **Manque : la classe** (`tabellen_klassen`). Sans elle, `werksreset()` refuse pour tout profil (23514 « nicht klassierte Tabellen ») et `t38r16-klassen-in-der-migration` ③ est rouge. Constaté sur l'arbre fusionné.
+- **F2b 20261213700000 — même manque**, que je n'avais pas vu en Q7k : `zwilling_prognose_woche` n'a pas de classe. HF3 corrige 700000 sur place (arbitrage Z1) : à ajouter dans la même correction.
+- **Banc renforcé** : q7c vérifie que chaque table neuve des branches dit sa classe. Sur l'arbre fusionné, il signale exactement ces deux tables.
+- **t7 20261213731000 `q2_mein_zwilling_profil`** (@ec20346698) :
+  - `zwilling_mein_zwilling_profil_lesen` : gardes d'hier d'abord (`tagesbericht_mein_zwilling_lesen` : 42501 ou 55000), puis `zwilling_zustand_garde`, puis la clé. Elle rend des profils (Vertretung), jamais une personne ; aucune étape paie ou argent.
+  - « Übernehmen » reste jugé par Funktion (aucun droit neuf).
+  - Le miroir des Aufträge (`zwilling_mz_auftraege_spiegeln`, service_role seulement) n'écrit dans la file ni texte libre ni nom : id = md5 tronqué, titre fixe « Auftrag an <Funktion> ».
+  - Inverse : ferme les faits miroir (`offen = false`, aucun effacement) et drop les trois fonctions. Banc de t7 avec mes migrations : 6/6 en UTC et en Berlin. **Conforme.**
+- **Arbre fusionné** (toutes les branches, avec 730500 @5913c07b92, 731000, 731200, 736100) : q7c 18/20 en UTC et en Berlin. Deux rouges attendus : les deux tables sans classe (HF3 pour 700000, HF1 pour 736100) et la sorte `plan` (HF3). Ma branche : q7c 20/20 en UTC et en Berlin.
+
+## Q7r — HF1 736100 classée (@789e434a13), N4 203 suite (client)
+
+- **HF1 20261213736100** (@789e434a13) : ajout de la seule ligne `tabellen_klassen` (`zwilling_profilziel_soll` → `system`, décision Z1), bloc conditionnel sur le modèle de 500610, `on conflict do nothing`. 730500 = 5913c07b92 fusionnée (search_path vide). **Conforme.**
+- **N4 203 suite** (@48fb7ee436) : client seul. La seule lecture neuve passe par le dépôt existant (`lehrenRepository.liste`), seulement clé `zwilling:ort_im_rang_1213` allumée. Rien côté sécurité.
+- **Arbre fusionné** (avec 736100 @789e434a13), q7c et t38r16 :
+  - en UTC et en Berlin, plus que les rouges qui attendent HF3 : `zwilling_prognose_woche` sans classe (700000, `betrieb` décidé par Z1) et la sorte `plan` (contrainte en union) ;
+  - `zwilling_profilziel_soll` n'est plus signalée.
+
+## Q7s — HF3 : 700000 corrigée sur place et 730400 en union (@18656cdaeb) ; lignes client HF1 155, MESURE 49/44-bis/32-bis, t3 730600 (3e commit)
+
+- **F2b 20261213700000, corrigée par HF3** (merge b9a169bca1, puis 18656cdaeb ; arbitrage Z1) :
+  - La contrainte `zwilling_szenario_art_check` = l'union des sortes de la journée (`plan_baustelle` et `ereignis` compris : une pose avec des lignes existantes ne casse plus).
+  - Les greffes f2b:10 et f2b:11 ne traitent plus que `plan`.
+  - `zwilling_prognose_woche` reçoit sa classe `betrieb` (bloc conditionnel, `on conflict do nothing`).
+- **HF3 20261213730400** : l'union plus `neue_baustelle`. Son inverse revient à l'union de 700000 en NOT VALID, sans effacement.
+- **Bancs adaptés de F2b** (`f2b-leitstand-1213-pglite`, 3 tests) : ils suivent la décision. Les trois sortes passent par Q6 (clé éteinte : 55000), et des assertions neuves épinglent l'ordre des branches de `rechnen` (Q6 avant f2b:10). Ce n'est pas un affaiblissement : le comportement a été déplacé par arbitrage.
+- **Arbre fusionné** (toutes les branches avec les dernières corrections, 700000 et 730400 @18656cdaeb, 730500 @5913c07b92, 736100 @789e434a13) : q7c et t38r16 **24/24 en UTC et en Berlin**. Plus aucun rouge.
+- **Lignes client vérifiées** (aucun fichier `supabase/`) :
+  - HF1 155 (@22bb0a23ff) : le module de paie n'est que lu ; le fait ne porte que le code d'anomalie, les rôles et un hash ; la règle `lohn_pruefung` est protégée au serveur (050000).
+  - MESURE 49, 44-bis et 32-bis. MESURE a refusionné HF1 (fdaf832ef8) : sa copie de 730500 est maintenant la version à search_path vide, identique à 9eee633f37.
+  - t3 730600, 3e commit (c55fbaa6d9) : `auth.uid() is null → 42501` en tête, plus strict.
+
+## Q7t — règle générale : chaque fonction re-posée part du DERNIER corps (demande Z1)
+
+**Banc neuf** `q7t-reposes-dernier-corps-pglite` (12 s) :
+- Le catalogue est relevé migration par migration sur toutes celles du 13.12, dans l'ordre officiel. Une re-pose par texte comme par greffe dynamique (`execute … pg_get_functiondef`) est vue.
+- Pour chaque changement d'une fonction, les lignes **ajoutées** par le changement précédent doivent se retrouver dans le corps **final**. Une perte réparée plus loin ne compte pas.
+- Les exceptions sont relues une à une et motivées dans le banc (`RELUES`).
+- Témoin : sans 730700 dans l'arbre fusionné, le banc rend rouge `zwilling_ereignis_melden | 730000 : perd « perform public.n3_ereignis_start(v_id) »`, puis vert une fois 730700 remise.
+
+**Balayage de la pose 2** (arbre fusionné, toutes les branches et toutes les corrections du jour) : 7 changements où une ligne de la re-pose précédente disparaît.
+
+Re-poses parties d'un corps **ancien**, toutes **déjà réparées** :
+- `zwilling_szenario_annehmen` · 640700 perd le PT409 de 627100 → réparé par 730300.
+- `zwilling_ereignis_melden` · 730000 perd `n3_ereignis_start` de 661000 → réparé par 730700.
+- `netz_verteilung_an` et `netz_motor_traeger` · 696000 avait pris la garde T16 → 696150 la rend. Le banc voit ce retour comme une « perte » des lignes de 696000 : il est voulu.
+
+Réécritures **voulues** (relues, en exception) :
+- `netz_motor_stufe` · t4 122000 : la ligne de la seule main est réécrite (`zwilling_alle_sinne_tx()`, clé lue une fois par instruction).
+- `zwilling_ereignis_profile` · 110500 : la garde santé s'élargit à `ausfall`, et lnb n'est plus destinataire d'une Krankmeldung (moins de données de santé, pas plus).
+- `zwilling_szenario_annehmen` · 730300 : la trace de 640700 est remplacée par celle de 627100, qui la contient.
+
+**Aucune autre re-pose ne repart d'un corps ancien.** Le banc est vert sur ma branche et sur l'arbre fusionné, en UTC et en Berlin.
+
+**Cas signalé par FUSION (N4 730000 × `zwilling_fakten_melden` × 121300) : non reproduit.**
+- Dans toutes les branches z1/*, `zwilling_fakten_melden` n'est définie que par 050000 et 730000 (git grep) ; 121300 ne la touche ni par texte ni par greffe (vérifié au catalogue).
+- 730000 = corps de 050000 plus la seule ligne « material ».
+- La règle « profil principal » de 121300 vit dans `zwilling_verteil_profile` / `zwilling_fakten_lesen` (côté lecture), que 730000 ne redéfinit pas.
+- Si HF1 740300 ajoute la règle à l'écriture, c'est un ajout, pas la réparation d'une perte : à auditer comme tel à sa poussée.
+
+## Q7u — HF2 20261213740100 `zwilling_q1_glocke_anker` (@31c49e923c) ; corrections de bancs HF3 (2f3d83f01e)
+
+- **740100** : données seulement, 37 rattachements « glocke » dans `zwilling_anker`.
+  - Chacun n'est inséré que si sa ligne du catalogue existe ; `on conflict do nothing`, aucune ligne existante touchée.
+  - Aucune fonction, aucun droit, aucune table : `zwilling_anker` reste fermée à tout appel direct.
+  - Les 37 types sont tous hors paie, absences, santé, Kraftstoff et cloches à la personne seule (liste relue un à un ; écartés par HF2 et notés dans la migration).
+  - Inverse : `select 1`, rien n'est effacé (les rattachements restent, inertes clé `zwilling:q1_konzept_1213` éteinte).
+  - Le banc de garde de HF2 compte exactement 140 plus 37, et un témoin prouve qu'une 38e ligne le rend rouge. **Conforme.**
+- **Arbre fusionné** avec 740100 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**.
+- **HF3 2f3d83f01e** (les 6 rouges venus du merge de F2B) : aucun affaiblissement.
+  - concept-reste : vrai défaut corrigé dans le code (style F2B posé seulement sous `leitstandAn()`, feuille d'hier à l'octet clé éteinte), assertion intacte.
+  - hotfix-regler-voll ③ : toujours exacte (catalogue de 26 épinglé, chaque ligne comptée).
+  - q6-simulator ① : listes exactes, ordre d'hier gardé, aucune sorte Q6.
+  - q6-weitere : suit l'arbitrage.
+  - Aucun fichier `supabase/` touché.
+
+## Q7v — N1 20261213696400 `n1_alle_sinne_einmal` (@b369d13b2b) ; bancs N1 ; HF3 b148930b13
+
+- **696400** : `zwilling_alle_sinne_an()` garde sa signature, ses droits (service_role seul) et son search_path vide. La lecture de la clé `zwilling:alle_sinne_1213` est mise en cache pour l'instruction (variable locale à la transaction ; tampon = instant de l'instruction plus les compteurs d'écriture de `app_config`). C'est une **clé de fonction, pas une garde de droits** : le cache ne relâche aucun contrôle de l'appelant. La variable n'est pas forgeable par un client (`set_config` n'est pas une RPC exposée), et une bascule de la clé dans la transaction change le tampon. Inverse : corps de 120000. **Conforme.**
+- **Bancs N1** (39a4b0e48a, 5d40573b20, b369d13b2b) : ajouts aux listes de migrations, justifiés par l'ordre des redéfinitions. Le seul changement d'assertion : dans netz-motor (②), l'égalité du monde SANS à l'octet est gardée pour **toutes** les fonctions sauf `netz_verteilung_an()`, épinglée à part au corps exact de 200500 ; ne peuvent rester que des fonctions créées par les migrations écartées, et cela aussi est vérifié. Étroit et motivé : pas d'affaiblissement.
+- **HF3 b148930b13** (un seul simulateur) : aucun fichier `supabase/`. Le test « ce qui part au serveur : aucun nom » est gardé (sur « plan ») ; les trois sortes de Q6 n'envoient plus rien au serveur F2B (plus strict).
+- **Arbre fusionné** avec 696400 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**.
+
+## Q7w — N4 730000 corrigée en place (@28b545d0c4, z1/n4-730000-hauptprofil-1213) ; HF3 8f652f8c49
+
+- **730000** (HF1, au-dessus de N4 39f406be68) : une ligne. Dans `zwilling_fakten_melden`, `meine := public.zwilling_verteil_profile(ich)` remplace `zwilling_konto_profile(ich)`.
+  - Clé `fix:nur_hauptprofil_1213` éteinte : `zwilling_verteil_profile` rend `zwilling_konto_profile`, à l'identique (121300, l. 110-113).
+  - Allumée : le seul profil principal. Un compte à plusieurs profils ne peut donc plus signaler des faits protégés qu'au nom de son profil principal : **plus étroit**.
+  - Droits et garde inchangés. Le banc de N4 épingle la ligne et refuse tout reste de `zwilling_konto_profile(`.
+- **Ce que FUSION avait vu, précisé** : ce n'est pas une ligne perdue de 121300 (Q7t avait raison), c'est la **garde transversale de HF2** (`hotfix-profil-1213-transversal-pglite`, ①) qui interdit une distribution par tous les profils d'un compte. Constaté sur l'arbre fusionné :
+  - avec 730000 de N4 (39f406be68), le banc signale `730000 · zwilling_fakten_melden` ;
+  - avec 28b545d0c4, ce signalement disparaît.
+- **Les autres signalements de ce banc sur l'arbre fusionné** sont tous couverts par des exceptions posées sur d'autres branches, que la fusion unira :
+  - `smart_relais_meine_profile` → liste de N1 (696200) ;
+  - les 4 portes N3 → `N3_APPELANT` de N3 (b4fc1b66c6, relu en Q7n).
+  - Le fichier de banc de FUSION n'a encore ni l'une ni l'autre : à unir à la fusion.
+- **Arbre fusionné** avec 28b545d0c4 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**. **Conforme.**
+- **HF3 8f652f8c49** : aucun fichier `supabase/`, aucun appel serveur ni stockage ajouté. Les assertions retirées visent le rejeu local supprimé (décision Z1). Rien côté sécurité.
+
+## Q7w-2 — 750000 : search_path vide pour le reste du 13.12 ; exception DROLES_ERLAUBT de N1 ; HF2 740200
+
+- **Balayage de toute la journée** (254 fonctions touchées par une migration du 13.12, plus seulement les branches de q7c) : 11 fonctions SECURITY DEFINER restaient en `public, pg_temp`.
+  - Elles viennent des lots du matin : 110700, 200500, 210000, 500100–500400 et 600200.
+  - Aucune n'est reposée après 750000 dans l'arbre fusionné.
+  - Aucune ne nomme une table ou une fonction de `public` sans la qualifier : le réglage vide ne change pas leur résolution.
+  - `dokument_sperrregel()` est exécutable par authenticated sans garde visible, mais ne rend qu'une valeur de réglage. Pas d'écart.
+- **20261213750000_q7w_search_path_rest** : `alter function … set search_path = ''` sur ces 11 fonctions, chacune seulement si elle existe (`to_regprocedure`). Corps, droits et tables ne sont pas touchés.
+  - Inverse : rend `public, pg_temp`. Il n'efface rien.
+  - Banc `q7w-search-path-rest-pglite` :
+    - ① réglage vide sur chaque fonction présente ;
+    - ② aucune fonction SECURITY DEFINER touchée par une migration du 13.12 ne garde un search_path non vide ;
+    - ③ l'inverse rend `public, pg_temp` sans changer ni corps ni droits, puis la migration est réappliquée.
+  - Les 49 bancs PGlite qui exercent ces fonctions, plus vertretung (registre complété) et tout le dossier q7, ont été joués avec 750000 en UTC et en Berlin (résultat ci-dessous).
+- **Angle mort de q7t** : le banc compare les reposes **entre** migrations du 13.12. La première modification du jour d'une fonction n'est pas comparée à son histoire d'avant le 13.12.
+  - J'ai fait ce contrôle à part, sur le texte du dernier fichier d'avant le 13.12 : 18 signalements, tous des réécritures voulues. Exemple : `app_state_datei_waisen_berechnen` (500300) bâtit sur perf_timeouts, similarité 0,852.
+  - Aucune base périmée.
+- **Exception `DROLES_ERLAUBT` de N1 (b369d13b2b, `smart_relais_meine_profile`, 696200)** : **étroite et justifiée.**
+  - Clé coupée, la branche est égale à 432290 octet pour octet (432810 ne fait qu'appeler la fonction).
+  - Elle ne lit que la ligne de l'appelant (`p.id = auth.uid()`). Rien n'est distribué de nouveau.
+  - Retirer cette lecture clé coupée casserait le comportement d'hier. Recommandation : garder l'exception.
+- **HF2 740200 (97b47be4f7, `zwilling_q1_soll_garde`)** : le fond est conforme, mais il y a **un droit trop large**.
+  - `zwilling_soll_setzen` part du dernier corps (060000, seule définition à cette signature). La seule différence est le bloc sous `zwilling_q1_konzept_an()`.
+  - L'inverse est égal à 060000 au caractère près ; search_path vide ; garde en tête ; pas de table neuve.
+  - Banc de HF2 vert avec mes migrations, en UTC et en Berlin.
+  - **À corriger par HF2** (fichier 74xxxx, hors de ma plage) : `zwilling_q1_konzept_an()` est accordée à authenticated. q7c est rouge : ① « authenticated sans garde visible », ② « ma1/ma2/leer : ok ».
+    - La convention du jour (26 migrations, par exemple `zwilling_verteilung_an`) est `revoke … from public, anon, authenticated ; grant … to service_role`.
+    - Demande envoyée à HF2 ; je repasserai q7c sur son sha.
+- **Résultat des bancs avec 750000** (49 bancs + vertretung + dossier q7 ; 59 fichiers, 511 tests) :
+  - **Deux épingles du réglage « public, pg_temp » relues** : elles lisent le catalogue **après le rejeu de toutes les migrations**, et 750000 y est désormais.
+    - `perf-timeouts` ⓪ : `app_state_datei_waisen_berechnen` attend désormais `search_path=""` ; les deux autres fonctions restent inchangées.
+    - `waechter-tick-schnell` ④ : `dokument_sperrregel` attend le réglage vide **avant** le premier rejeu de 500200.
+    - C'est **plus strict**, pas affaibli : le reste de chaque test (md5, droits, inverse, rejeu) est intact.
+    - `sicherung-schlank` n'est **pas** touché : son épingle lit après un rejeu de 500100 et reste juste.
+  - Après ces deux lectures, tout est vert en UTC et en Berlin, **sauf `w4-reihenfolge-31-32`**, rouge **déjà sans 750000** (vérifié sur HEAD) :
+    - son rejeu partiel joue 600400 sans `client_fehler_zaehler` (42P01) ;
+    - c'est hors de ma plage, signalé à Z1.
+- **Renumérotée (Z1)** : 720500 → **20261213750000**, inverse renommé de même. La règle veut un horodatage postérieur à toutes les migrations existantes (730000…740200, 731400).
+  - `alter function … set search_path` ne remplace aucun corps : chaque fonction garde son dernier corps de l'arbre fusionné.
+  - Registre vertretung, banc q7w et les deux épingles relues suivent le nouveau nom.
