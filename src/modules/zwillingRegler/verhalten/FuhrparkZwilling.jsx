@@ -12,11 +12,14 @@ import { periodeGrundKlaeren } from "../../fuhrpark/periodeGrund.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { fuhrparkLage, fuhrparkBefund } from "./fuhrparkZwilling.js";
 import ZwillingBefund from "./ZwillingBefund.jsx";
+import FuhrparkGeldPanel, { FUHRPARK_GELD_VIEWS } from "./FuhrparkGeldZwilling.jsx";   // F5b geld (13.12) : Eingänge, Fahrten, Kosten je Fahrzeug
 
 const VIEWS = new Set(["fzliste", "fzzuord", "fzprotokoll", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis", "fzversicherung"]);
+const GELD_VIEWS = new Set(FUHRPARK_GELD_VIEWS);
 
 export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akteur = "", toast = null, nurLesen = false, an = undefined, heute = undefined }) {
-  const ein = (an === undefined ? modulVerhaltenAn() : !!an) && VIEWS.has(view || "fzliste");
+  const schalter = an === undefined ? modulVerhaltenAn() : !!an;
+  const ein = schalter && VIEWS.has(view || "fzliste");
   const daten = useMemo(() => {
     if (!ein || !fp || !data) return null;
     const uebernehmen = async (b, v) => {
@@ -34,6 +37,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
     try { lage = fuhrparkLage({ data, mitarbeiter: mitarbeiter || [], fp, heute: heute || heuteIso() }); } catch { lage = null; }
     return { lage, view, uebernehmen, darf: !nurLesen };
   }, [ein, fp, data, mitarbeiter, akteur, toast, nurLesen, view, heute]);
+  if (GELD_VIEWS.has(view)) return schalter ? <FuhrparkGeldPanel view={view} fp={fp} data={data} mitarbeiter={mitarbeiter} heute={heute} /> : null;
   if (!daten) return null;
   return <ZwillingBefund an rechne={rechne} daten={daten} ueber="Zwilling · Fuhrpark" anker="zwilling.fuhrpark" />;
 }
