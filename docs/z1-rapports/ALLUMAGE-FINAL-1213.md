@@ -213,12 +213,12 @@ Toutes additives, à poser avant d'allumer les clés de la pose 2, dans l'ordre 
 
 ## Groupe « candidate 76df04f499 » (décision Z1, 13.12 23:06)
 
-Allumage juste après la pose prod de 76df04f499 (en cours), contrôle de paie avant et après. Rien n'est allumé par cette session.
+**PROD = 76df04f499 depuis 23:04Z** (bus ba90a5e166 : cmp prod et staging IDENTIQUES, photo-paie inchangée, err24 0). Contrôle de paie avant et après chaque allumage. Rien n'est allumé par cette session.
 
 | Clé | Contenu | Suppose | Migrations | État |
 |---|---|---|---|---|
-| `josan:assistent_premium_1213` | écrans de l'Assistent premium (AP-A, AP-B, AP-C ; 0c48ca4dee, f858218fd1) | pose prod de 76df04f499 | aucune | à allumer après la pose |
-| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell | — | à connaître | **pas encore rendue** — à compléter au rendu |
+| `josan:assistent_premium_1213` | écrans de l'Assistent premium (AP-A, AP-B, AP-C ; 0c48ca4dee, f858218fd1) | pose prod de 76df04f499 | aucune | **AN depuis 23:19Z** (cmp IDENTIQUE, carte 1528 égale à la cible, cloches 0) |
+| `projekte:nachtrag_premium_1213` | fenêtre NM, écrans Nachtrag-Modell (onglet Los, formulaire LN à en-têtes, Cockpit/Alarm/NT-Antrag/LV harmonisés ; mise en page seule, clé AUS = rendu d'hier) | **rendue** : NM 88e6a910a9 sur `z1/nm-premium-1213` (base 2e7314f193), pas encore dans la candidate | aucune | à verser dans la candidate, puis pose prod et allumage ; fiche docs/schalter/projekte-nachtrag-premium-1213.md |
 
 ## Pose 3 — après la pose 2 (décision Z1, 13.12 22:16)
 
