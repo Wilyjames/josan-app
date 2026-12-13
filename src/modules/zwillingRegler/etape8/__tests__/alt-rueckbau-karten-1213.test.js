@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · ÉTAPE 8 COMPLÈTE (13.12.2026, clé zwilling:alt_rueckbau_1213) — BANC « L'ANCIEN SE TAIT ».
 //   ① la carte « Verteilung übernehmen » (zwilling:verteilung_1204), qui double le catalogue, se cache quand le
-//      catalogue seul distribue (rueckbau AN + catalogue AN) ; AUS : comme hier ; aucun fichier supprimé
+//      catalogue seul distribue (rueckbau AN + catalogue AN) ; AUS : comme hier ; R214 (13.12) : la carte elle-même est retirée du dépôt
 //   ② « Meine Schritte » lit zwilling_meine_ablaeufe SEUL : une étape d'hier (moteur, Netz) n'entre que si le catalogue
 //      me la donne (elle garde alors son geste) ; les Aufträge restent ; nurKatalog faux : la liste d'hier, à l'identique
 //  Données inventées.
@@ -35,9 +35,14 @@ describe("① la carte qui double le catalogue", () => {
     expect(katalogErsetzt()).toBe(true);
     expect(verteilungHier({ steuerung: true }, "chefin")).toBe(false);
   });
-  it("aucun fichier supprimé : la carte et sa logique restent dans le dépôt", () => {
-    expect(fs.existsSync("src/modules/tagesbericht/components/VerteilungKarte.jsx")).toBe(true);
-    expect(fs.readFileSync("src/modules/tagesbericht/components/NetzCockpit.jsx", "utf8")).toContain("verteilungHier(an, ich && ich.drole) ? <VerteilungKarte");
+  it("R214 (13.12.2026) : la carte est retirée du dépôt et du Cockpit ; sa logique et son style (repris par Profil-Verteilung) restent", () => {
+    expect(fs.existsSync("src/modules/tagesbericht/components/VerteilungKarte.jsx")).toBe(false);
+    const cockpit = fs.readFileSync("src/modules/tagesbericht/components/NetzCockpit.jsx", "utf8");
+    expect(cockpit).not.toMatch(/(?<!Profil)VerteilungKarte|verteilungHier/);
+    expect(cockpit).toContain("<ProfilVerteilungKarte />");
+    expect(fs.readFileSync("src/modules/tagesbericht/components/ProfilVerteilungKarte.jsx", "utf8")).toContain('from "../verteilungStil.jsx"');
+    expect(fs.existsSync("src/modules/tagesbericht/zwillingVerteilung.js")).toBe(true);
+    expect(fs.readFileSync("src/modules/tagesbericht/verteilungStil.jsx", "utf8")).toContain("export { S as VERTEILUNG_STIL, Chevron as VerteilungChevron };");
   });
 });
 
