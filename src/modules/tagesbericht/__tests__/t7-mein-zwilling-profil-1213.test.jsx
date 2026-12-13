@@ -75,11 +75,11 @@ describe("① la porte de lecture", () => {
     expect(await meinZwillingProfilLesen(r2)).toBe(kein);
     expect(r2.rufe).toEqual(["neu"]);
   });
-  it("le dépôt appelle zwilling_mein_zwilling_profil_lesen sans argument", async () => {
+  it("le dépôt appelle le miroir puis zwilling_mein_zwilling_profil_lesen, sans argument (INV 13.12 : la lecture est pure)", async () => {
     const appels = [];
     _bancClientSetzen({ rpc: async (n, a) => { appels.push([n, a]); return { data: SERVER, error: null }; } });
     expect(await tagesberichtRepository.meinZwillingProfilLesen()).toBe(SERVER);
-    expect(appels).toEqual([["zwilling_mein_zwilling_profil_lesen", {}]]);
+    expect(appels).toEqual([["zwilling_mein_zwilling_spiegeln", {}], ["zwilling_mein_zwilling_profil_lesen", {}]]);
   });
   it("le composant prend la porte sous la clé (AUS : l'appel d'hier, inchangé)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/tagesbericht/components/MeinZwilling.jsx"), "utf8");

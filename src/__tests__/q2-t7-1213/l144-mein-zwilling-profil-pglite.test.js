@@ -11,6 +11,7 @@
 //   ④ le miroir des Aufträge : ni texte libre ni nom, référence hachée, fermé après Übernehmen (jamais effacé)
 //   ⑤ la Vertretung de la file : des profils, jamais un uuid ni un nom
 //   ⑥ droits : Mitarbeiter 42501, anon sans EXECUTE ; l'inverse retire les portes, ferme les faits, n'efface rien
+//   ⑦ INV (13.12) : le miroir n'est pas idempotent → sorti de la lecture (zwilling_mein_zwilling_spiegeln) ; lecture pure
 //  DONNÉES INVENTÉES ; aucune personne réelle ; aucune table de paie lue.
 // ============================================================
 import fs from "node:fs";
@@ -46,7 +47,10 @@ async function als(k, sql, p) {
   } catch (e) { await db.exec("rollback"); return `${e.code} ${e.message}`; }
 }
 const alt = (k) => als(k, "select public.tagesbericht_mein_zwilling_lesen() r");
-const neu = (k) => als(k, "select public.zwilling_mein_zwilling_profil_lesen() r");
+// INV (13.12, décision Z1) : comme le client — le miroir (zwilling_mein_zwilling_spiegeln, même garde) puis la lecture PURE
+const lesenNur = (k) => als(k, "select public.zwilling_mein_zwilling_profil_lesen() r");
+const spiegeln = (k) => als(k, "select public.zwilling_mein_zwilling_spiegeln() r");
+const neu = async (k) => { await spiegeln(k); return lesenNur(k); };
 const schalter = (o) => q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
   on conflict (key) do update set value = public.app_config.value || excluded.value`, [J(o)]);
 const tag = (n) => { const d = new Date(`${H}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -128,7 +132,7 @@ describe("l144/188 · Mein Zwilling servi par la file (20261213731000)", () => {
     expect(code).not.toMatch(/\bcreate\s+table\b|\balter\s+table\b|\bdrop\b|\bdelete\b|\btruncate\b|40001/i);
     expect(code).not.toMatch(/tagesbericht_mein_zwilling_lesen\s*\(\s*\)\s*returns/i);   // la RPC d'hier n'est pas re-posée
     expect(code).not.toMatch(/\blohn|lohnsaetze|zeitbefund/i);
-    for (const fn of ["zwilling_q2_mz_an", "zwilling_mz_auftraege_spiegeln", "zwilling_mein_zwilling_profil_lesen"]) {
+    for (const fn of ["zwilling_q2_mz_an", "zwilling_mz_auftraege_spiegeln", "zwilling_mein_zwilling_profil_lesen", "zwilling_mein_zwilling_spiegeln"]) {
       const re = new RegExp(`function public\\.${fn}\\(\\)[\\s\\S]*?security definer set search_path = ''`);
       expect(code, fn).toMatch(re);
     }
@@ -140,6 +144,7 @@ describe("l144/188 · Mein Zwilling servi par la file (20261213731000)", () => {
   it("② clé AUS : 55000, miroir inerte, la RPC d'hier à l'octet pour chaque compte", async () => {
     for (const k of KONTEN_LESEN) {
       expect(await neu(k), k).toMatch(/^55000 /);
+      expect(await spiegeln(k), `${k} (miroir)`).toMatch(/^55000 /);
       expect(J(await alt(k)), k).toBe(J(VORHER[k]));
     }
     expect((await eins("select public.zwilling_mz_auftraege_spiegeln() n")).n).toBe(-1);
@@ -208,6 +213,29 @@ describe("l144/188 · Mein Zwilling servi par la file (20261213731000)", () => {
     expect(J(ma.vertretung) + J(vw.vertretung)).not.toMatch(/Vera|[0-9a-f]{8}-[0-9a-f]{4}-/);
   });
 
+  // INV (13.12, décision Z1) : les trois conditions d'un « miroir dérivé idempotent » ont été éprouvées ; la (1) ne tient pas
+  // (chaque passage réécrit letzte_am) : le miroir est SORTI de la lecture. ⑦ en garde la preuve et la lecture pure.
+  it("⑦ le miroir n'est PAS idempotent (2e passage : letzte_am réécrit) ; la lecture, elle, est pure (stable, zwilling_fakten intact)", async () => {
+    const zustand = async () => J(await q("select id, offen, geschlossen_am, letzte_am, titel, daten, frist, schwere, inhaber from public.zwilling_fakten order by id"));
+    expect(await spiegeln("fuhrpark")).toMatchObject({ auftraege: expect.any(Number), netz: expect.any(Number) });
+    const nach1 = await q("select id, letzte_am from public.zwilling_fakten where quelle in ('netz', 'ereignis') and offen order by id");
+    expect(nach1.length).toBeGreaterThan(0);
+    await new Promise((r) => setTimeout(r, 20));
+    await spiegeln("fuhrpark");
+    const nach2 = await q("select id, letzte_am from public.zwilling_fakten where quelle in ('netz', 'ereignis') and offen order by id");
+    expect(nach2.map((x) => x.id)).toEqual(nach1.map((x) => x.id));   // mêmes faits…
+    expect(J(nach2)).not.toBe(J(nach1));                               // …mais un nouvel horodatage : la condition (1) tombe
+    // la lecture seule : déclarée stable, et zwilling_fakten reste à l'octet après deux lectures
+    expect((await eins("select provolatile v from pg_proc where proname = 'zwilling_mein_zwilling_profil_lesen'")).v).toBe("s");
+    const vor = await zustand();
+    expect((await lesenNur("fuhrpark")).schritte).toBeTruthy();
+    await lesenNur("qm");
+    expect(await zustand()).toBe(vor);
+    // le miroir garde la porte : Mitarbeiter 42501, anon sans EXECUTE
+    expect(await spiegeln("ma")).toMatch(/^42501 /);
+    expect(await spiegeln("anon")).toMatch(/^42501 permission denied/);
+  });
+
   it("⑥ droits ; l'inverse retire les portes, ferme les faits, n'efface rien", async () => {
     expect(await neu("ma")).toMatch(/^42501 /);
     expect(await neu("anon")).toMatch(/^42501 permission denied/);
@@ -216,7 +244,7 @@ describe("l144/188 · Mein Zwilling servi par la file (20261213731000)", () => {
     await db.exec(INV);
     expect((await eins("select count(*)::int n from public.zwilling_fakten")).n).toBe(vorher);
     expect((await eins("select count(*)::int n from public.zwilling_fakten where herkunft = 'tagesbericht_auftrag' and offen")).n).toBe(0);
-    expect((await eins("select count(*)::int n from pg_proc where proname in ('zwilling_q2_mz_an', 'zwilling_mz_auftraege_spiegeln', 'zwilling_mein_zwilling_profil_lesen')")).n).toBe(0);
+    expect((await eins("select count(*)::int n from pg_proc where proname in ('zwilling_q2_mz_an', 'zwilling_mz_auftraege_spiegeln', 'zwilling_mein_zwilling_profil_lesen', 'zwilling_mein_zwilling_spiegeln')")).n).toBe(0);
     expect(J(await alt("qm"))).toBe(J(VORHER.qm));
   });
 });

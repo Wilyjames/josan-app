@@ -30,11 +30,15 @@
 --          mes profils ; des profils, jamais une personne.
 --      Pour ne retirer AUCUN geste : une étape ou un Auftrag que la RPC d'hier me donne par ma Funktion et que la file ne
 --      me sert pas reste, après, marqué ueber_funktion = true (reste nommé : découpage par fonction contre par profil).
+--      INV (13.12, décision Z1) : ③ est une lecture PURE (stable) ; elle ne miroite plus rien.
+--   ③ bis public.zwilling_mein_zwilling_spiegeln() — le miroir de la file (zwilling_netz_spiegeln + ②), sorti de la lecture
+--      parce qu'il n'est pas idempotent (letzte_am = now() à chaque passage ; banc l144 ⑦) ; mêmes gardes que ③ ; le
+--      client l'appelle juste avant la lecture.
 -- CE QU'ELLE NE FAIT PAS : aucune table, aucune colonne, aucune RLS changée ; aucune fonction existante re-posée ; aucune
 --   table de paie lue ; rien d'effacé. Garde : SECURITY DEFINER, search_path '' ; ③ = garde du module Tagesbericht
 --   (tagesbericht_konto, Büro ou Leitung) + garde de la file (zwilling_zustand_garde) ; ② sans droit pour authenticated.
 -- INVERSE : supabase/rollback/20261213731000_q2_mein_zwilling_profil_inverse.sql (ferme les faits du miroir, retire les
---   trois fonctions ; n'efface aucune ligne).
+--   quatre fonctions ; n'efface aucune ligne).
 -- =============================================================================
 
 -- ① l'interrupteur ------------------------------------------------------------------------------------------------------
@@ -93,7 +97,7 @@ grant execute on function public.zwilling_mz_auftraege_spiegeln() to service_rol
 
 -- ③ Mein Zwilling, servi par la file ------------------------------------------------------------------------------------
 create or replace function public.zwilling_mein_zwilling_profil_lesen()
-returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
   ich uuid;
   v_tag date;
@@ -133,8 +137,9 @@ begin
   v_tag := public.tagesbericht_heute();
   meine := public.zwilling_verteil_profile(ich);
   vertr := coalesce((select array_agg(e ->> 'profil') from jsonb_array_elements(public.zwilling_vertreten_von(ich, v_tag)) e), '{}'::text[]);
-  perform public.zwilling_netz_spiegeln();
-  perform public.zwilling_mz_auftraege_spiegeln();
+  -- INV (13.12, décision Z1) : la lecture est PURE (stable). Le miroir de la file (zwilling_netz_spiegeln,
+  -- zwilling_mz_auftraege_spiegeln) n'est pas idempotent (letzte_am = now() à chaque passage, faits rouverts/fermés) :
+  -- il vit dans zwilling_mein_zwilling_spiegeln(), même garde, que le client appelle juste avant cette lecture.
 
   -- l'état des chaînes et des tâches (comme hier)
   begin
@@ -255,3 +260,22 @@ end;
 $$;
 revoke all on function public.zwilling_mein_zwilling_profil_lesen() from public, anon;
 grant execute on function public.zwilling_mein_zwilling_profil_lesen() to authenticated, service_role;
+
+-- ③ bis (INV 13.12, décision Z1) : le miroir de la file, SORTI de la lecture — même garde (module Tagesbericht : 42501 ;
+-- clé mein_zwilling : 55000 ; bureau : zwilling_zustand_garde ; clé q2 : 55000), puis les deux miroirs. Volatile : il écrit
+-- (zwilling_fakten : insert/update, fermeture des faits dont la source est close). Appelé par le client avant la lecture.
+create or replace function public.zwilling_mein_zwilling_spiegeln()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  ich uuid;
+begin
+  perform public.tagesbericht_mein_zwilling_lesen();
+  ich := public.zwilling_zustand_garde();
+  if ich is null or not public.zwilling_q2_mz_an() then
+    raise exception 'Mein Zwilling aus der Schlange ist ausgeschaltet' using errcode = '55000';
+  end if;
+  return jsonb_build_object('netz', public.zwilling_netz_spiegeln(), 'auftraege', public.zwilling_mz_auftraege_spiegeln());
+end;
+$$;
+revoke all on function public.zwilling_mein_zwilling_spiegeln() from public, anon;
+grant execute on function public.zwilling_mein_zwilling_spiegeln() to authenticated, service_role;

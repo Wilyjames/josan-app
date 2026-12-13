@@ -108,7 +108,7 @@ describe("① les RPC du contrat", () => {
     for (const n of MZ) expect(migMZ, n).toContain(`create or replace function public.${n}(`);
     genannt.splice(0, genannt.length, ...genannt.filter((n) => !MZ.includes(n)));
     // Mein Zwilling servi par la file PAR PROFIL (t7, lignes 144 + 188, 20261213731000) : sa RPC, jugée à part
-    const MZP = ["zwilling_mein_zwilling_profil_lesen"];
+    const MZP = ["zwilling_mein_zwilling_profil_lesen", "zwilling_mein_zwilling_spiegeln"];   // INV (13.12) : + le miroir sorti de la lecture
     const migMZP = fs.readFileSync(path.resolve(process.cwd(), "supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql"), "utf8");
     expect(genannt.filter((n) => MZP.includes(n))).toEqual(MZP);
     for (const n of MZP) expect(migMZP, n).toContain(`create or replace function public.${n}(`);
