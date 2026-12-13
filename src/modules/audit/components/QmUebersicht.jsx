@@ -33,7 +33,7 @@
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
-import { qmLage } from "../qmLage.js";
+import { qmLage } from "../qmLage.js"; import { QmRisikoPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 //  SIM5 O1, 23.10.2026 — (9) et (12) du train 4, sous extension ecrite
 //  (8aff7d93a : ce fichier m est ouvert POUR LE SEUL bouton « Nachfassen »).
 //
@@ -343,7 +343,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
             <span>{tt("nicht gemessen")}</span>
           </div>
           : null}
-      </header>
+      </header><QmRisikoPanel welt={welt} profil={profil} oeffnen={typeof onGehZu === "function" ? () => onGehZu("abweichungen") : null} />{/* Z1 F5b (13.12) : Kontrollen nach Risiko (AUS : rien) */}
 
       {!lage
         ? <div className="qmu-stumm" data-anker="qm.ungelesen">

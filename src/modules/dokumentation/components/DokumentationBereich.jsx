@@ -35,7 +35,7 @@ import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dokumentAbschnitte } from "../../../lib/export/dokument.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { DokumentationZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx";
 import {
   PERIODEN, PERIODE_LABEL, EMPFAENGER, abteilungenFuer, periodeSpanne,
   dokuDateiname, tagLabel,
@@ -265,7 +265,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
      mais sur une enveloppe `.jt-tor`, la classe `display:contents` de la maison
      (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel. */
   return (
-    <div className="jt-tor rf-qm-doku" data-anker="dokumentation"><ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" />
+    <div className="jt-tor rf-qm-doku" data-anker="dokumentation"><ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" /><DokumentationZwilling archiv={archivFehler ? null : archiv} mitarbeiter={mitarbeiter} oeffnen={archivOeffnen} />
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{tt(DROLE_LABEL[drole] || drole)}</span>}>
