@@ -46,6 +46,8 @@ function ohne1058c(rel, s) {
     // Z1 (13.12, clé zwilling:katalog_verteilung_1213) : « Alles erledigt » vrai (portes du plan ET file du Kompass) — pas de 1058-c : retiré aussi (paires exactes).
     s = s.replace('import ProfilRegelkreis from "../../zwillingRegler/etape4/ProfilRegelkreis.jsx"; import { regelkreisAn } from "../../zwillingRegler/etape4/profilRegelkreis.js";   // Z1 étape 4 (13.12)\n', "");
     s = s.replace("      {regelkreisAn() ? <ProfilRegelkreis drole={drole} kompass={k} onGehZu={onGehZu} /> : null}{/* Z1 étape 4 (13.12) : zwilling:profil_regelkreis_1213 — AUS : rien */}\n", "");
+    s = s.replace('import AblaufKontrolle from "../../zwillingRegler/etape6/components/AblaufKontrolle.jsx";   // Z1 étape 6 (13.12) : clé zwilling:ablauf_kontrolle_1213 (AUS : rien rendu)\n', "");
+    s = s.replace("      <AblaufKontrolle />{/* Z1 étape 6 : zwilling:ablauf_kontrolle_1213 — AUS : null */}\n\n", "");
     s = s.replace('import { verteilungAn } from "../../zwillingRegler/stand.js";   // Z1 (13.12)\n', "");
     // Z1 étape 3 (13.12, clé zwilling:stundenkette_1213) : la chaîne de l'heure en tête du Leitstand — paires exactes.
     s = s.replace(/import StundenKette from "\.\.\/\.\.\/zwillingRegler\/components\/StundenKette\.jsx";[^\n]*\n/, "");
