@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-13T17:23:30.846Z",
+ "erzeugtAm": "2026-12-13T18:34:26.664Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
