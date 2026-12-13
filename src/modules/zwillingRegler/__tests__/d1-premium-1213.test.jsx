@@ -250,6 +250,41 @@ describe("Lage · Vorausblick (etape6/components/Vorausblick.jsx)", () => {
   });
 });
 
+describe("Raccords 3 et 6 (r36/*.jsx) : Wirkung, Erfahrung, Lücke, Radar, Gerettete Stunden", () => {
+  it("AUS : les cartes z36- d'hier", async () => {
+    await lade({ "zwilling:raccord_36_1213": "an" });
+    const L = await import("../r36/LehrenNebenan.jsx");
+    const R = await import("../r36/RadarKurzKarte.jsx");
+    expect(r(h(L.LehrenKarte, { r: { stand: "gelesen", treffen: [], unklar: 0 } }))).toContain("z36-karte");
+    expect(r(h(R.default, { recht: true, r: { gelesen: true, gemessen: true, score: 78, luecken: 4, schwaechste: [{ bezeichnung: "Baustelle Ost", score: 50 }] } }))).toContain("z36-karte");
+  });
+  it("AN, Wirkung : les axes « gleich für alle am Ort » dits UNE fois, pas sous chaque candidat ; le premier porte l'action principale", async () => {
+    await lade({ "zwilling:raccord_36_1213": "an", ...P });
+    const { default: WP } = await import("../premium/WirkungPremium.jsx");
+    const ort = { key: "lv", text: "LV-Rahmen fast ausgeschöpft", stand: "minus", ort: true };
+    const liste = [1, 2, 3].map((n) => ({ name: `Testperson ${n}`, rang: n, grund: "Vorne · Ort gilt für alle gleich", achsen: [{ key: "weg", text: "Kurzer Weg", stand: "plus" }, ort] }));
+    const html = r(h(WP, { liste, onEinplanen: () => {} }));
+    expect(html.match(/LV-Rahmen fast ausgeschöpft/g)).toHaveLength(1);
+    expect(html.match(/Kurzer Weg/g)).toHaveLength(3);
+    expect(html.match(/data-art="prim"/g)).toHaveLength(1);
+    expect(html).not.toContain("Ort gilt für alle gleich");
+  });
+  it("AN, Radar et Gerettete Stunden : chiffre fort ; non lu = « nicht gemessen », jamais 0 %", async () => {
+    await lade({ "zwilling:raccord_36_1213": "an", ...P });
+    const R = await import("../r36/RadarKurzKarte.jsx");
+    const html = r(h(R.default, { recht: true, r: { gelesen: true, gemessen: true, score: 78, luecken: 4, schwaechste: [{ bezeichnung: "Baustelle Ost", score: 50 }] }, onGehZu: () => {} }));
+    expect(html).toMatch(/<b data-ton="gefahr">50 %<\/b>/);
+    const nie = r(h(R.default, { recht: true, r: { gelesen: false } }));
+    expect(nie).toContain("nicht gemessen");
+    expect(nie).not.toMatch(/>0 ?%</);
+    const B = await import("../r36/BilanzStunden.jsx");
+    const g = r(h(B.default, { bilanz: { angenommen: { gelesen: false } }, vorher: null }));
+    expect(g).toContain("nicht gemessen");
+    expect(g).not.toMatch(/>0</);
+    sauber(html); sauber(g);
+  });
+});
+
 describe("④ fichiers de la coque intouchés", () => {
   it("App.jsx ne cite pas la clé ; la clé a sa fiche", () => {
     expect(lies("src/legacy/App.jsx")).not.toContain("premium_ueberall_1213");

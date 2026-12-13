@@ -7,12 +7,14 @@ import { tt } from "../../../i18n.js";
 import { r36An } from "./schalter.js";
 import { gerettet, gerettetText } from "./gedaechtnis.js";
 import { Z36_CSS } from "./stil.js";
+import { premiumUeberallAn } from "../premium/schalter.js"; import { LehrenPremium, LueckePremium, VorschlagPremium, GerettetPremium, RadarPremium } from "../premium/R36Premium.jsx";   // Z1 D1 (13.12)
 
 /** @param {{ bilanz?: object, vorher?: Array, an?: boolean }} p — `bilanz` : `bilanzDerWoche(...)` ; `vorher` : la photo. */
 export default function BilanzStunden({ bilanz = null, vorher = null, an = undefined }) {
   const ein = an === undefined ? r36An() : !!an;
   if (!ein) return null;
   const g = gerettet(bilanz, vorher);
+  if (premiumUeberallAn()) return <GerettetPremium g={g} />;   // Z1 D1 : AUS → la suite, d'hier
   const ton = !g.gemessen ? "grau" : g.stunden != null ? "ok" : "info";
   return (
     <section className="z36 z36-karte" data-anker="bilanz.gerettet" aria-label={tt("Gerettete Stunden")}>
