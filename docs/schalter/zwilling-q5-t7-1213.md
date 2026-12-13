@@ -61,4 +61,17 @@ Lue avec `schalterAn` (`src/lib/schalterKarte.js`), comme les autres clés `zwil
   appel dans `src/modules/zwillingZustand/planAenderung.js` (une ligne, sous la clé). Banc :
   `src/__tests__/q5-t7-1213/l341-plan-lv-signal.test.js`.
 
-**Retour** : clé ≠ "an". Aucune migration.
+## Ligne 348 — « annehmen » = exactement ce qui a été simulé, avec trace (concept 13.9)
+
+- Migration additive `20261213627100_q5_t7_szenario_genau.sql` (inverse `supabase/rollback/…_inverse.sql` : le corps de
+  20261213090000 à l'octet, rien d'effacé). Non appliquée nulle part.
+- AN : `zwilling_szenario_annehmen` refuse (PT409, texte « Seit dem Durchspielen hat sich die Grundlage geändert — bitte neu
+  durchspielen. ») si, depuis l'enregistrement du scénario, une Frist « schritt » d'un Ablauf touché ou une Vertretung a changé :
+  le résultat montré ne serait plus vrai. La trace `zwilling_regler_verlauf` porte en plus le résultat simulé et sa date.
+  Le rejeu des 28 derniers jours n'est pas comparé (il bouge avec le temps) ; ce sont les réglages de base qui le sont.
+- AUS : comportement d'hier. Droits : inchangés (Leitung seule ; les deux aides neuves : service seulement).
+- « annehmen » des comparaisons Personal-/Baustelle-Ausfall : lot HF3, pas ici.
+- Banc : `src/__tests__/q5-t7-1213/l348-szenario-genau-pglite.test.js`.
+
+
+**Retour** : clé ≠ "an". Une seule migration (ligne 348), additive, avec son inverse ; non appliquée.
