@@ -278,3 +278,66 @@ describe("Q10 ③ — moniteur 2560 : les deux écrans élargis, et seulement eu
     for (const t of [REFONTE_PERSONAL_CSS, MA_PREMIUM_CSS, LN_MODUL_CSS]) expect(t).not.toContain("responsive_gesamt");
   });
 });
+
+// ---------- ④ écrans neufs de la fusion 095a96c556 (+ HF2, HF5, MESURE), relus en sombre/clair 390-2560 ----------
+// Les valeurs du thème sombre sont celles écrites en dur dans la feuille (le clair passe par C).
+const SRC = lies("src/styles.js");
+const dunkel = (name) => { const m = new RegExp(`--${name}:(#[0-9A-Fa-f]{6});`).exec(SRC); return m && m[1]; };
+const AKZENT_TINTE = /--akzent-tinte:(#[0-9A-Fa-f]{6});/.exec(SRC)[1];
+
+describe("Q10 ④ — Regler/Leitstand : la marque « Engpass » (zpl-marke gefahr)", () => {
+  const STIL = lies("src/modules/zwillingRegler/premium/leitstandStil.js");
+  it("l'encre de la marque suit la carte (--tbd-card), plus un blanc fixe", () => {
+    expect(STIL).toContain(".zpl-marke[data-ton=gefahr]{background:var(--tbd-gefahr);border-color:transparent;color:var(--tbd-card,#fff)}");
+  });
+  it("tient 4,5:1 dans les deux thèmes (sombre : carte sur rouge clair ; clair : blanc sur rouge)", () => {
+    expect(kontrast(dunkel("flaeche"), dunkel("st-gefahr"))).toBeGreaterThanOrEqual(AA);
+    expect(kontrast(C.card, C.red)).toBeGreaterThanOrEqual(AA);
+  });
+  it("TÉMOIN : le blanc d'avant sur le rouge clair du sombre reste sous 3:1", () => {
+    expect(kontrast("#FFFFFF", dunkel("st-gefahr"))).toBeLessThan(3);
+  });
+});
+
+describe("Q10 ④ — Planungs-Assistent : l'onglet actif en sombre", () => {
+  it("la règle est posée sur la ligne de .w4a-seg (aucune ligne ajoutée à styles.js)", () => {
+    expect(SRC).toMatch(/^\.w4a-seg\{margin-bottom:0\}\[data-theme="dark"\] \.w4a-seg \.chip-pick\.on\{color:var\(--nacht-elfenbein\)\}/m);
+  });
+  it("--nacht-elfenbein tient 4,5:1 sur les trois arrêts du navy de .seg button.on", () => {
+    for (const stop of NAVY) expect(kontrast("#F6F0E0", stop)).toBeGreaterThanOrEqual(AA);
+  });
+  it("TÉMOIN : l'encre sombre de .chip-pick.on (#1a1206) sur le navy reste sous 1,5:1", () => {
+    for (const stop of NAVY) expect(kontrast("#1a1206", stop)).toBeLessThan(1.5);
+  });
+});
+
+describe("Q10 ④ — Tagesberichte Team : le bouton principal or (« Auftrag senden ») en sombre", () => {
+  const NETZ = lies("src/styles/refonte/tagesberichtNetz.js");
+  it("la règle d'encre est posée dans la refonte (tagesbericht.js reste à l'octet avant son bloc premium)", () => {
+    expect(NETZ).toContain("[data-theme=dark] .tb-modul[data-design] .tb-knopf.tb-knopf-prim.tb-knopf-prim{color:var(--akzent-tinte)}");
+    // la règle qu'elle corrige est toujours là, inchangée (0,5,0) : la nôtre doit la battre (0,6,0)
+    expect(lies("src/styles/tagesbericht.js")).toContain(".tb-knopf-prim{border-color:var(--tbd-or);background:var(--tbd-or);color:var(--tbd-ink);font-weight:700}");
+  });
+  it("--akzent-tinte tient 4,5:1 sur l'or des deux thèmes", () => {
+    expect(kontrast(AKZENT_TINTE, C.prim)).toBeGreaterThanOrEqual(AA);
+    expect(kontrast(AKZENT_TINTE, C.primSoft)).toBeGreaterThanOrEqual(AA);
+  });
+  it("TÉMOIN : --tbd-ink du sombre (--tinte) sur l'or reste sous 2:1", () => {
+    expect(kontrast(dunkel("tinte"), C.primSoft)).toBeLessThan(2);
+  });
+});
+
+describe("Q10 ④ — Regler › Fristen à 1440 : la colonne de droite", () => {
+  it("le héros de la colonne de droite s'empile (titre au-dessus du chiffre), comme Autonomie/Übersicht", () => {
+    const S = lies("src/modules/zwillingRegler/reglerPremium/stil.js");
+    expect(S).toContain("@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}");
+  });
+});
+
+describe("Q10 ④ — MA « Anträge & Belege » : la tuile Krankmeldung", () => {
+  it("le mot se coupe comme « Leistungs­nachweis » (trait d'union conditionnel), plus de débordement à 1440", () => {
+    const J = lies("src/modules/ma-einreichen/MaC2Einreichen.jsx");
+    expect(J).toContain("<b>Krank&shy;meldung</b>");
+    expect(J).toContain("<b>Leistungs&shy;nachweis</b>");
+  });
+});
