@@ -28,3 +28,11 @@ Nie ohne „Ja“: jeder Auftrag wartet weiter auf das Ja. Keine Lohnberechnung 
 
 ## Bank
 `src/lib/assistent/wissen/__tests__/eine-skala-1213.test.js`. Szene: `josan-voll.html?voll=1&skala=1`.
+
+## Grenze (Tabelle C, Zeile 79 — Entscheidung Z1, 13.12.2026)
+Q2 5.9 „Nach der Stufe handeln“: Bei Josan bleibt das „Ja“ immer. Die Stufe entscheidet nur, ob Josan einen Auftrag
+**nach deinem Ja ausführt** (Stufe ≥ der nötigen Stufe) oder **nur vorbereitet** (darunter). Stufe 4 „Selbst in
+Grenzen“ (ausführen ohne Ja, mit Einspruch) gilt nur für Ketten und Daueraufträge (und den Netz-Modus „Auto“), nie für
+einen Josan-Auftrag. Grund: die Garde „0 Schreiben ohne Ja“ (`handeln-mit-ja`, `nachricht-vorab-1121`,
+`plan-vorab-1121`, `a7-auftragkarte-entwurf-dl`, `eine-skala-1213`: `wartetAufJa === true`) wird nie umgangen.
+Keine Variante „Auftrag → Dauerauftrag“.
