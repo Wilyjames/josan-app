@@ -18,6 +18,8 @@ import { ZVH_CSS } from "./stil.js";
 
 const MAX = 6;
 export const ZVH_RUHIG_CSS = `
+@media(min-width:1800px){.zvh-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.zvh-liste>li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:2400px){.zvh-zahlen{max-width:none}}
 .zvh[data-ruhig]{flex-direction:row;align-items:center;gap:12px;padding:12px 16px}
 .zvh-ruhig-punkt{flex:none;width:10px;height:10px;border-radius:999px;background:var(--st-ok);box-shadow:0 0 0 4px var(--st-ok-fl)}
 .zvh[data-fehler] .zvh-ruhig-punkt{background:var(--st-warn);box-shadow:0 0 0 4px var(--st-warn-fl)}
