@@ -15,7 +15,7 @@ import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";   // Q1 #42
 import { messungAn } from "../messung/schalter.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213
 import { montagVon, montageZwischen, tagFuerMontag, sollLesen } from "../stundenKetteLaden.js";
 import { wochenZeile, ketteVoll } from "./kette.js";
-import { wahrheitAn } from "../kettePremium/wahrheit.js";
+import { wahrheitAn, nurAbschlussStatus } from "../kettePremium/wahrheit.js";
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");
@@ -98,8 +98,9 @@ export function nurIstErfasst(ist) {
 export async function wahrLesenLeitstand({ stand = null, mitIst = true } = {}) {
   const lies = stand || (await import("../../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
-  const [durch, ist, anwesen] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen")]);
-  return { durch, ist: nurIstErfasst(ist), anwesen };
+  const [durch, ist, anwesen, abschluss] = await Promise.all([eins("state:durchfuehrung"), mitIst ? eins("state:ist") : Promise.resolve(null), eins("state:anwesen"),
+    mitIst ? eins("state:monatsabschluss") : Promise.resolve(null)]);   // ligne 31 : la clôture du mois, statut seul (comme la Kette der Stunde)
+  return { durch, ist: nurIstErfasst(ist), anwesen, abschluss: nurAbschlussStatus(abschluss) };
 }
 
 /** Les Vorschuss-Anträge sans montant. */

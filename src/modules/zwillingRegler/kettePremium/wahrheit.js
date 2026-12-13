@@ -57,6 +57,25 @@ function schichtSid(week, e) {
 }
 
 /**
+ * Ligne 31 (HF1) — le maillon 6 « Ist-Zeit freigegeben », UNE règle pour la Kette der Stunde et le Leitstand :
+ *   une Schicht arrivée au maillon 5 (ja ou offen) est « ja » quand son Zeitbefund porte le statut « ok » (le statut seul,
+ *   aucune heure ni aucun montant de la paie), sinon « offen » ; jamais une perte inventée.
+ */
+export function freigabeStufe(w5, istRec) {
+  if (w5 !== "ja" && w5 !== "offen") return null;
+  const marke = istObjekt(istRec) ? txt(istRec.st != null ? istRec.st : istRec.abgleich) : "";
+  return marke === "ok" ? "ja" : "offen";
+}
+
+/** Ligne 31 : la clôture du mois, réduite au statut ({ "2026-11": "geschlossen" }) — rien d'autre n'est gardé. */
+export function nurAbschlussStatus(roh) {
+  if (!istObjekt(roh)) return null;
+  const out = {};
+  for (const [m, v] of Object.entries(roh)) if (/^\d{4}-\d{2}$/.test(txt(m)) && istObjekt(v)) out[txt(m)] = txt(v.status);
+  return out;
+}
+
+/**
  * Le chemin d'UNE Schicht à travers les maillons 1 à 5 : pour chaque maillon "ja" | "offen" | "nein" | null (déjà perdue).
  * `q` : les magasins lus ({ durch, ist, anwesen, ln }) — `null` = pas lu.
  */
@@ -93,12 +112,12 @@ export function schichtWeg(e, weekTag, q) {
  * Mesure la chaîne sur des semaines du plan, jours ÉCHUS seulement (≤ `bis`), à partir de `von` (ISO, inclus).
  * @returns { summe: { [nr]: {ja, offen, nein} }, jeBaustelle: { [bst]: { [nr]: {ja, offen, nein} } }, schichten, quellen }
  */
-export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = null, ist = null, anwesen = null, ln = null } = {}) {
+export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = null, ist = null, anwesen = null, ln = null, abschluss = null, mitFreigabe = false } = {}) {
   const q = { durch, ist, anwesen, ln };
   const leer = () => Object.fromEntries(GLIEDER.map((g) => [g.nr, { ja: 0, offen: 0, nein: 0 }]));
   const summe = leer();
   const jeBaustelle = {};
-  let schichten = 0;
+  let schichten = 0, abgeschlossen = 0;
   for (const week of weeks || []) {
     if (!week || !Array.isArray(week.blocks)) continue;
     for (const e of weekEinsaetze(week)) {
@@ -111,6 +130,10 @@ export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = nu
       const bst = txt(e.baustelle) || "—";
       const b = (jeBaustelle[bst] ||= leer());
       const weg = schichtWeg(e, week.tag, q);
+      if (mitFreigabe && istObjekt(ist)) {   // ligne 31 : le maillon 6, même règle que le Leitstand (freigabeStufe)
+        weg[6] = freigabeStufe(weg[5], ist[e.id]);
+        if (weg[6] === "ja" && istObjekt(abschluss) && abschluss[iso.slice(0, 7)] === "geschlossen") abgeschlossen += stunden;
+      }
       for (const g of GLIEDER) {
         const s = weg[g.nr];
         if (!s) continue;
@@ -121,10 +144,11 @@ export function ketteWahrMessen(weeks = [], { von = null, bis = null, durch = nu
   const quellen = {
     1: "Wochenplan (alle Schichten, auch Ausfälle)", 2: "Wochenplan (geplante Schichten)", 3: "Bestätigungen",
     4: [durch ? "Durchführung" : null, ist ? "Ist-Zeiten" : null, anwesen ? "Anwesenheit" : null, ln ? "LN" : null].filter(Boolean).join(", ") || null,
-    5: ln ? "Leistungsnachweise" : null, 6: null, 7: null,
+    5: ln ? "Leistungsnachweise" : null,
+    6: mitFreigabe && ist ? `Zeitbefund (Status der Freigabe)${istObjekt(abschluss) ? " · Monatsabschluss" : ""}` : null, 7: null,
   };
-  const gelesen = { 1: true, 2: true, 3: true, 4: !!(durch || ist || anwesen || ln), 5: !!ln, 6: false, 7: false };
-  return { summe, jeBaustelle, schichten, quellen, gelesen };
+  const gelesen = { 1: true, 2: true, 3: true, 4: !!(durch || ist || anwesen || ln), 5: !!ln, 6: !!(mitFreigabe && ist), 7: false };
+  return { summe, jeBaustelle, schichten, quellen, gelesen, ...(mitFreigabe && istObjekt(abschluss) ? { abgeschlossen } : {}) };
 }
 
 /**
@@ -169,6 +193,7 @@ export function ketteWahrRechnen(mess, vertrag = null) {
     const teile = Object.entries(jeBaustelle).map(([projekt, v]) => ({ projekt, ja: R1(Math.max(0, v[g.nr].ja)), offen: R1(v[g.nr].offen), verlust: R1(v[g.nr].nein) }))
       .filter((t) => t.ja || t.offen || t.verlust).sort((a, b) => b.verlust - a.verlust || b.offen - a.offen || b.ja - a.ja);
     return { ...g, status, gemessen, stunden: gemessen ? R1(s.ja) : null, wirksam: gemessen ? R1(s.ja) : null, offen: R1(s.offen),
+      ...(g.nr === 6 && mess.abgeschlossen != null ? { abgeschlossen: R1(mess.abgeschlossen) } : {}),
       verlust, quelle: quellen[g.nr] || null, geschaetzt: g.nr === 1 && !!beauftragt, teile, ...(g.nr === 1 && beauftragt ? { vertrag: beauftragt } : {}),
       jeProjekt: teile.filter((t) => t.verlust > 0).map((t) => ({ projekt: t.projekt, verlust: t.verlust })) };
   });
@@ -293,7 +318,8 @@ export function ketteBerechnen(daten, faelle, heute) {
   const z = zeitraum(heute);
   const mess = ketteWahrMessen(daten.weeks, { von: z ? z.von : null, bis: heute || null,
     durch: istObjekt(daten.durch) ? daten.durch : null, ist: istObjekt(daten.ist) ? daten.ist : null,
-    anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null });
+    anwesen: istObjekt(daten.anwesen) ? daten.anwesen : null, ln: istObjekt(daten.lnState) ? daten.lnState : null,
+    abschluss: istObjekt(daten.abschluss) ? daten.abschluss : null, mitFreigabe: true });   // ligne 31 : le maillon 6 lu, comme le Leitstand
   const zuk = z && Array.isArray(daten.zukunft) ? zukunftSchichten(daten.zukunft, z.zukunft) : null;
   const vertrag = z && Array.isArray(daten.projekte) ? vertragFenster(daten.weeks, daten.projekte, { von: z.von, bis: z.bis }) : null;   // ligne 26
   return { wahr: true, kette: ketteWahrRechnen(mess, vertrag), bed: bedingungenWahr(Array.isArray(faelle) ? faelle : null, zuk), zeitraum: z };

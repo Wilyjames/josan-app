@@ -6,7 +6,7 @@
 //  Lecture tombée : `null` (« nicht gemessen ») — jamais un zéro inventé. AUS : rien n'est lu.
 // ============================================================
 import { useEffect, useState } from "react";
-import { stundenKetteAn } from "./stundenKette.js"; import { wahrheitAn } from "./kettePremium/wahrheit.js";
+import { stundenKetteAn } from "./stundenKette.js"; import { wahrheitAn, nurAbschlussStatus } from "./kettePremium/wahrheit.js";
 import { isoDay, weekTagFor } from "../../lib/dates.js";
 
 export const REFUS = Object.freeze({
@@ -87,12 +87,13 @@ export async function wahrLesen(montag, heute, { stand = null } = {}) {
   const lies = stand || (await import("../../lib/storage.js")).sGetStand;
   const eins = async (k) => { try { const r = await lies(k, null); return r && !r.gefallen && r.wert && typeof r.wert === "object" ? r.wert : null; } catch { return null; } };
   const bis = new Date(`${montag}T12:00:00Z`); bis.setUTCDate(bis.getUTCDate() + 7 * 4);
-  const [durch, ist, anwesen, lnState, zukunft, projekte] = await Promise.all([
+  const [durch, ist, anwesen, lnState, zukunft, projekte, abschluss] = await Promise.all([
     eins("state:durchfuehrung"), eins("state:ist"), eins("state:anwesen"), eins("state:ln"),
     wochenImFenster(montag, bis.toISOString().slice(0, 10)).catch(() => null),
     eins("state:projekte"),   // ligne 26 : le Soll du contrat au maillon 1 (lecture tombée : null → le plan, comme avant)
+    eins("state:monatsabschluss"),   // ligne 31 : la clôture du mois, réduite au statut aussitôt (aucun chiffre de la paie gardé)
   ]);
-  return { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null };
+  return { durch, ist, anwesen, lnState, zukunft, heute, projekte: Array.isArray(projekte) ? projekte : null, abschluss: nurAbschlussStatus(abschluss) };
 }
 
 /**

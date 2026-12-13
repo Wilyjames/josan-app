@@ -23,7 +23,7 @@ import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
 import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
 import { gehoertZuProjekt } from "../../projekte/logic.js";
 import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
-import { schichtWeg } from "../kettePremium/wahrheit.js";
+import { schichtWeg, freigabeStufe } from "../kettePremium/wahrheit.js";
 import { q1KonzeptAn, gesamtAbgeleitet, verlustBudget } from "../q1Konzept/q1Konzept.js";   // Q1 (zwilling:q1_konzept_1213) : rangs 2-4 du Soll, budgets des profils ; AUS : rien
 
 const R1 = (x) => Math.round(x * 10) / 10;
@@ -115,6 +115,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
   const proj = aktiveProjekte(projekte);
   let durchGelesen = false;
   const wq = !vorschau && wahr && typeof wahr === "object" ? { durch: wahr.durch || null, ist: wahr.ist || null, anwesen: wahr.anwesen || null, ln: lnGelesen ? lnState : null } : null;
+  let abgeschlossen = 0;   // ligne 31 : heures freigegeben d'un mois clos (sous `wahr`, clôture lue)
   const beurteilt = { 4: 0, 5: 0, 6: 0 };   // heures jugées (ja ou nein) par maillon — sous `wahr`
   const alle = weekEinsaetze(week);
   for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
@@ -149,7 +150,8 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     add(3, bestaetigt ? stunden : 0, "Bestätigungen");
     if (wq) {
       const w = schichtWeg(e, week.tag || e.weekTag, wq);
-      const w6 = w[5] === "ja" || w[5] === "offen" ? (freigegeben ? "ja" : "offen") : null;
+      const w6 = freigabeStufe(w[5], istGelesen ? istState[e.id] : null);   // ligne 31 : la règle commune avec la Kette der Stunde
+      if (w6 === "ja" && wahr.abschluss && typeof wahr.abschluss === "object" && wahr.abschluss[iso.slice(0, 7)] === "geschlossen") abgeschlossen += stunden;
       const zaehle = (nr, s, quelle) => {
         add(nr, s === "ja" || s === "offen" ? stunden : 0, quelle);
         if (s === "offen") m.glieder[nr].offen += stunden;
@@ -157,7 +159,7 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
       };
       zaehle(4, w[4], "Durchführung, Ist-Zeiten, Anwesenheit, LN");
       if (lnGelesen) zaehle(5, w[5], "Leistungsnachweise");
-      if (istGelesen) zaehle(6, w6, "Zeitbefund (Status der Freigabe)");
+      if (istGelesen) zaehle(6, w6, `Zeitbefund (Status der Freigabe)${wahr.abschluss && typeof wahr.abschluss === "object" ? " · Monatsabschluss" : ""}`);
       einsaetze.push({ e, sid: sidVon(week, e), iso, stunden, projekt: schluessel, baustelle: txt(e.baustelle) || "—", geplant,
         stufen: { 2: w[2] === "ja", 3: w[3] === "ja", 4: w[4] != null && w[4] !== "nein", 5: w[5] != null && w[5] !== "nein", 6: w6 != null } });
       continue;
@@ -186,16 +188,18 @@ export function wocheMessenVoll(week, { lnState = null, istState = null, projekt
     }
     void k;
   }
-  return { jeProjekt, einsaetze };
+  return { jeProjekt, einsaetze, ...(wq && wahr.abschluss && typeof wahr.abschluss === "object" && istGelesen ? { abgeschlossen } : {}) };
 }
 
 /** Plusieurs semaines : additionnées par projet. */
 export function wochenMessenVoll(weeks = [], opt = {}) {
   const jeProjekt = {};
   const einsaetze = [];
+  let abgeschlossen = null;   // ligne 31
   for (const w of weeks || []) {
     const m = wocheMessenVoll(w, opt);
     einsaetze.push(...m.einsaetze);
+    if (m.abgeschlossen != null) abgeschlossen = (abgeschlossen || 0) + m.abgeschlossen;
     for (const [k, v] of Object.entries(m.jeProjekt)) {
       const z = (jeProjekt[k] ||= { glieder: {}, projektId: v.projektId });
       for (const [nr, g] of Object.entries(v.glieder)) {
@@ -206,7 +210,7 @@ export function wochenMessenVoll(weeks = [], opt = {}) {
       }
     }
   }
-  return { jeProjekt, einsaetze };
+  return { jeProjekt, einsaetze, ...(abgeschlossen != null ? { abgeschlossen } : {}) };
 }
 
 // ------------------------------------------------------------
@@ -285,6 +289,8 @@ export function ketteVoll(weeks, opt = {}) {
   const m = wochenMessenVoll(weeks, opt);
   const kette = ketteSumme(m.jeProjekt);
   offenAnhaengen(kette, m.jeProjekt);
+  const g6 = kette.glieder.find((g) => g.nr === 6);   // ligne 31 : les heures freigegeben d'un mois clos, comme la Kette der Stunde
+  if (g6 && m.abgeschlossen != null && g6.gemessen) g6.abgeschlossen = R1(m.abgeschlossen);
   return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen).map((g) => g.nr)) };
 }
 
