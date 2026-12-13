@@ -606,3 +606,20 @@ Méthode : chaque fonction redéfinie est comparée par script à sa **dernière
 - Remarque (non bloquante) : « entscheidung_2t » compte aussi les faits `lohn_abrechnung_ungesehen` dans un total sur 28 jours, sans personne ni montant. C'est acceptable, et noté pour que le choix soit visible.
 - Inverse : drop des deux fonctions neuves. Client : lignes modifiées seulement.
 - q7c sur l'arbre fusionné avec 731200 : aucun rouge neuf, toujours 17/19 en UTC et en Berlin (HF1 search_path ; sorte `plan`). **Conforme.**
+
+## Q7q — HF1 730500 corrigée, HF1 736100, t7 731000 ; tables sans classe (F2b 700000, HF1 736100)
+
+- **HF1 20261213730500** (@5913c07b92, z1/hf1-searchpath-1213, correction de Z1) : une seule ligne change, `search_path = ''`, corps inchangé. Le rouge q7c ① disparaît sur l'arbre fusionné. **Conforme.**
+- **HF1 20261213736100 `zwilling_profilziel_soll`** (@594453de7d) :
+  - Table neuve : RLS, aucun droit direct (pas de policy).
+  - Lecture par `zwilling_regler_garde`. Écriture réservée à la Leitung (`zwilling_regler_leitung`, sinon 42501), valeurs bornées, trace dans `zwilling_regler_verlauf`. « Retour à la valeur de départ » = `aktiv = false`, jamais un effacement.
+  - Inverse : drop des deux fonctions, la table et ses lignes restent. Bancs HF1 (hf1-zeile13 + hf1-zeile11) avec mes migrations : 19/19 en UTC et en Berlin.
+  - **Manque : la classe** (`tabellen_klassen`). Sans elle, `werksreset()` refuse pour tout profil (23514 « nicht klassierte Tabellen ») et `t38r16-klassen-in-der-migration` ③ est rouge. Constaté sur l'arbre fusionné.
+- **F2b 20261213700000 — même manque**, que je n'avais pas vu en Q7k : `zwilling_prognose_woche` n'a pas de classe. HF3 corrige 700000 sur place (arbitrage Z1) : à ajouter dans la même correction.
+- **Banc renforcé** : q7c vérifie que chaque table neuve des branches dit sa classe. Sur l'arbre fusionné, il signale exactement ces deux tables.
+- **t7 20261213731000 `q2_mein_zwilling_profil`** (@ec20346698) :
+  - `zwilling_mein_zwilling_profil_lesen` : gardes d'hier d'abord (`tagesbericht_mein_zwilling_lesen` : 42501 ou 55000), puis `zwilling_zustand_garde`, puis la clé. Elle rend des profils (Vertretung), jamais une personne ; aucune étape paie ou argent.
+  - « Übernehmen » reste jugé par Funktion (aucun droit neuf).
+  - Le miroir des Aufträge (`zwilling_mz_auftraege_spiegeln`, service_role seulement) n'écrit dans la file ni texte libre ni nom : id = md5 tronqué, titre fixe « Auftrag an <Funktion> ».
+  - Inverse : ferme les faits miroir (`offen = false`, aucun effacement) et drop les trois fonctions. Banc de t7 avec mes migrations : 6/6 en UTC et en Berlin. **Conforme.**
+- **Arbre fusionné** (toutes les branches, avec 730500 @5913c07b92, 731000, 731200, 736100) : q7c 18/20 en UTC et en Berlin. Deux rouges attendus : les deux tables sans classe (HF3 pour 700000, HF1 pour 736100) et la sorte `plan` (HF3). Ma branche : q7c 20/20 en UTC et en Berlin.

@@ -108,6 +108,17 @@ describe("Q7c ① — les objets des branches, sur le catalogue", () => {
     expect(fehler).toEqual([]);
   });
 
+  it("chaque table neuve dit sa classe (tabellen_klassen) — sinon werksreset() refuse (23514) pour tout profil", async () => {
+    const ohne = [];
+    for (const m of LISTE) {
+      for (const t of objekteDerMigration(m).tabellen) {
+        const k = (await db.query(`select klasse from public.tabellen_klassen where tabelle = $1`, [t])).rows[0];
+        if (!k) ohne.push(`${m} : ${t}`);
+      }
+    }
+    expect(ohne).toEqual([]);
+  });
+
   it("chaque inverse existe et n'efface rien", () => {
     const fehler = [];
     for (const m of LISTE) {
