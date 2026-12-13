@@ -20,9 +20,22 @@
 //   · Aucun montant, aucune Krankmeldung détaillée : la ligne vient de la liste de Heute, qui n'en porte pas.
 //  AUS : rien (Heute d'aujourd'hui au caractère près).
 // ============================================================
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { IC } from "../../ma-design/icons.jsx";
+import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
+import { schichtModell } from "../../../lib/planNachricht.js";
+import { isoDay } from "../../../lib/dates.js";
+import { ZU_ART } from "../../../lib/sakra-mappe.js";
+import { fgDerSchicht } from "../logic.js";
+import { maKette, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js";
+import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
+import { maUnterkunftAm } from "../../unterkunft/logic.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
+import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";
 
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
 export function maEinfachAn() {
@@ -78,5 +91,104 @@ export function DeinStandKarte({ jetzt = null, schicht = null, erledigt = false,
     </section>
   );
 }
+
+// ============================================================
+//  HOTFIX 5 bis (Z1, 13.12.2026, concept ch. 6 « Terrain ») — SA PROPRE CHAÎNE.
+//  Une ligne par maillon (Schicht, Fahrt, Unterkunft, Material, Dokumente), un état clair, puis UNE seule prochaine
+//  action avec son bouton. Tout est bon : une seule ligne « Alles bereit für Mo 14.12. ». Pas lu : « noch nicht bekannt ».
+//  Lectures : seulement ce que l'app du MA lit déjà pour lui (ses parts, RLS) — Plan (q.data), Fahrgemeinschaften
+//  (requête déjà posée par Heute), Fuhrpark (useFuhrpark : son véhicule, son permis), Unterkunft (UNTERKUNFT_QK, comme
+//  le Profil), la Mappe (matériel de la Schicht), la Lage (pièces qui expirent et les Schichten qu'il perdrait).
+//  Monté seulement clé allumée (MaHeute) : clé éteinte, aucune requête de plus.
+// ============================================================
+
+/** Les entrées de maKette, depuis ce que Heute a sous la main. Pur sauf les deux hooks de lecture. */
+export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe }) {
+  const fp = useFuhrpark();
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const meId = (q && q.me && q.me.id) || "";
+  const daten = q ? q.data : null;
+  const heute = isoDay(zeit);
+  let schicht, e = null;
+  if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
+  else {
+    e = (nextShifts(daten, name, zeit) || []).find((x) => x && x.start instanceof Date && isoDay(x.start) >= heute) || null;
+    // La carte du Plan (schichtModell) : qui conduit (« du », ou le collègue) et le matériel de la Schicht ce jour-là.
+    const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
+    let sm = null;
+    try { sm = woche ? schichtModell(e, { week: woche, eins: weekEinsaetze(woche), name, sd: daten.stammdaten, wochen: daten.weeks }) : null; } catch { sm = null; }
+    schicht = e ? { datum: isoDay(e.start), von: (String(e.uhrzeit || "").match(/\d{1,2}[:.]\d{2}/) || [""])[0].replace(".", ":").padStart(5, "0"),
+      ort: String(e.baustelle || "").split(" · ")[0], duFaehrst: sm ? !!sm.fahrzeug.du : !!e.auto,
+      mit: sm && sm.fahrzeug.mit && sm.fahrzeug.mit.length ? sm.fahrzeug.mit.map((x) => x.name).filter(Boolean).join(", ") : "",
+      material: sm ? (sm.material || []).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : undefined } : null;
+  }
+  const datum = schicht ? schicht.datum : heute;
+  const fgS = schicht && Array.isArray(fgListe) ? fgDerSchicht(fgListe, { maId: meId, name, datum, baustelle: e && e.baustelle }) : null;
+  const fahrt = !schicht ? null : fgListe === undefined ? undefined
+    : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: (fgS.fg && fgS.fg.fahrer && fgS.fg.fahrer.name) || "" } : null;
+  const fpGelesen = !!(fp && fp.geladen && !fp.lesefehler);
+  const fz = fpGelesen ? (meinFahrzeug(fp, meId ? { id: meId, name } : name) || {}).fahrzeug || null : undefined;
+  const fahrzeug = fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null;
+  const fsRoh = fpGelesen && fp.fuehrerscheine ? fp.fuehrerscheine[meId] : null;
+  const fuehrerschein = fpGelesen ? fuehrerscheinStatus(fsRoh, schicht ? new Date(`${datum}T12:00:00`) : zeit) : undefined;
+  const ukGelesen = ukQ.isSuccess && Array.isArray(ukQ.data);
+  const uh = ukGelesen ? (maUnterkunftAm(ukQ.data, meId || name, datum) || maUnterkunftAm(ukQ.data, name, datum)) : undefined;
+  const unterkunft = uh === undefined ? undefined : uh ? { name: (uh.unterkunft && uh.unterkunft.name) || "", bis: uh.belegung && uh.belegung.bis } : null;
+  // Le matériel : la Mappe du jour s'il s'agit de la Schicht d'aujourd'hui (attendu à recevoir), sinon la carte du Plan.
+  const ms = e && q && q.mappe ? mappeSchichtVon(q.mappe, e) : null;
+  const material = !schicht ? [] : ms && ms.material && Array.isArray(ms.material.erwartet) ? ms.material.erwartet.map((m) => ({ name: m.name, menge: m.menge })) : schicht.material;
+  const hz = lage && Array.isArray(lage.horizonte) ? lage.horizonte : [];
+  const monat = hz.find((h) => h && h.id === "monat") || null;
+  const nw = monat && monat.nachweise;
+  const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
+    schichtTage: (dd.schichten || []).map((x) => x && x.datum).filter(Boolean) })) : undefined;
+  // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
+  if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
+    ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
+  const unterschreiben = zurUnterschrift && zurUnterschrift.gemessen ? (zurUnterschrift.liste || []).filter((x) => x && x.art === ZU_ART.UNTERSCHREIBEN).length : undefined;
+  const aush = Array.isArray(aushaenge) ? aushaenge.length : undefined;
+  return { schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush }, heute };
+}
+
+const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
+
+/** La carte, pure : la chaîne calculée + la prochaine action (même forme que `jetzt` de DeinStandKarte). */
+export function DeinStandKetteKarte({ kette, jetzt = null, nurLesen = false }) {
+  if (nurLesen || !kette) return null;
+  const erst = jetzt && jetzt.verb ? (
+    <ZpErst anker="dein-stand.jetzt" ueber="Als Nächstes" titel={`${jetzt.zahl ? `${jetzt.zahl} ` : ""}${tt(jetzt.verb)}`} grund={ohneBetrag(jetzt.sub)}
+      knopf={typeof jetzt.tuer === "function" ? <ZpAktion onClick={jetzt.tuer} data-geste="dein-stand.jetzt">{tt(jetzt.knopf || "Öffnen")}</ZpAktion> : null} />) : null;
+  return (
+    <Zp anker="dein-stand" data-bereit={kette.bereit ? "ja" : "nein"}>
+      <ZpKarte anker="dein-stand.karte" label={tt("Dein Stand")}>
+        {kette.bereit ? (
+          <p className="zp-zeile-titel" data-anker="dein-stand.bereit" style={{ margin: 0, display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
+            <ZpStatus stand="ok" />{tt(kette.titel)}
+          </p>
+        ) : (
+          <>
+            <h3 className="zp-titel" data-klein="" style={{ margin: 0 }}>{tt(kette.titel)}</h3>
+            <ZpListe label={tt("Dein Stand")}>
+              {kette.glieder.map((g) => (
+                <ZpZeile key={g.id} anker={`dein-stand.${g.id}`} data-stand={g.stand}
+                  vorne={<ZpStatus stand={ZP_STAND[g.stand] || "offen"} />}
+                  titel={<>{tt(g.wort)}{STAND_WORT[g.stand] && g.stand !== "ok" && g.stand !== "ungemessen" ? <span className="zp-zeile-meta" style={{ display: "inline", marginLeft: "var(--sp-2)" }}>{tt(STAND_WORT[g.stand])}</span> : null}</>}
+                  meta={g.hinweis ? `${g.wert} — ${g.hinweis}` : g.wert} />
+              ))}
+            </ZpListe>
+          </>
+        )}
+        {erst}
+      </ZpKarte>
+    </Zp>
+  );
+}
+
+/** Le montage dans Heute (clé allumée seulement). */
+export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen }) {
+  const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
+  return <DeinStandKetteKarte kette={maKette(d)} jetzt={jetzt} nurLesen={nurLesen} />;
+}
+export { NICHT_BEKANNT };
 
 export default DeinStandKarte;   // audit-schirm-rendu : chaque écran a un composant par défaut, peint sans poison
