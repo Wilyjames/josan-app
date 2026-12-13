@@ -1602,7 +1602,7 @@ html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
 .maapp .mx-team-voll{display:none}
 @media (min-width:1024px){
   .maapp .mx-team-voll{display:inline-flex;align-items:center;gap:var(--sp-1);flex:none;height:calc(var(--sp-5) + var(--sp-1));margin:var(--sp-1) var(--sp-3) var(--sp-2) auto;padding:0 var(--sp-3);border-radius:999px;font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--mx-gold-tief);background:color-mix(in srgb,var(--mx-gold) 13%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-gold) 30%,transparent)}
-  .maapp .mx-team-voll svg{width:var(--sp-4);height:var(--sp-4);fill:currentColor;stroke:none}
+  .maapp .mx-team-voll svg{width:var(--sp-4);height:var(--sp-4);fill:currentColor;stroke:none}html:not([data-theme="dark"]) .maapp .mx-team-leiste>.mx-team-voll:not([aria-pressed="true"]){color:${C.maGoldText}}/* Q10 (13.12) : --mx-gold-tief sur ce fond or pale lisait 4,2:1 ; l or des petits libelles de la MA (C.maGoldText) 5:1 */
   /* colonne étroite (1024 à ~1180, ou fenêtre réduite) : la pastille garde son icône, le mot s'efface */
   @media (max-width:1180px){.maapp .mx-tl .mx-team-voll span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.maapp .mx-tl .mx-team-voll{padding:0;width:calc(var(--sp-5) + var(--sp-1));justify-content:center}}
   .maapp .mx-team-voll:hover{background:color-mix(in srgb,var(--mx-gold) 22%,var(--flaeche))}

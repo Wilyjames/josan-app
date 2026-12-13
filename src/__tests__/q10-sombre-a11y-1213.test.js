@@ -112,6 +112,19 @@ describe("Q10 ① — Team (bureau) : les initiales des disques de la liste des 
   });
 });
 
+describe("Q10 ① — MA › Team (clair) : la pastille « ⤢ Vollbild » de la colonne de gauche", () => {
+  const MA = lies("src/styles/ma-app.js");
+  // Son fond : color-mix(--mx-gold 13 %, --flaeche) ; --mx-gold = --akzent = C.prim en clair (mesuré : 245,240,230).
+  const grund = mischen(C.prim, "#FFFFFF", 0.13);
+  it("la règle est posée, en clair seulement, hors de l'en-tête nuit d'un fil (.mx-ch-h)", () => {
+    expect(MA).toContain('html:not([data-theme="dark"]) .maapp .mx-team-leiste>.mx-team-voll:not([aria-pressed="true"]){color:${C.maGoldText}}');
+  });
+  it("C.maGoldText tient 4,5:1 sur ce fond ; TÉMOIN : --mx-gold-tief d'avant (#8A6F31) échoue", () => {
+    expect(kontrast(C.maGoldText, grund)).toBeGreaterThanOrEqual(AA);
+    expect(kontrast("#8A6F31", grund)).toBeLessThan(AA);
+  });
+});
+
 // ---------- ② le cliquet ARIA ----------
 function jsxDateien(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
