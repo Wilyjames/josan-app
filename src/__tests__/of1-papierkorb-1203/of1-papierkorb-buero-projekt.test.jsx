@@ -91,12 +91,15 @@ describe("l'écran Papierkorb", () => {
     const r = await klick("chefin", [BUERO, NORMAL], "b1", async () => { throw Object.assign(new Error("ln_projekt_buero_verweigert: Nur die Leitung stellt den LN-Modus eines Projekts ein (b1)"), { code: "42501", hint: "ln:projekt_buero_1203" }); });
     expect(r.toasts).toEqual([[SATZ, "err"]]);
   });
-  it("projet normal : comme hier — succès, et un autre refus revient tel quel", async () => {
+  it("projet normal : comme hier — succès, et un autre refus revient en clair (fehlerKlartext)", async () => {
     setRechteZeilen([{ rolle: "geschaeftsfuehrung", permission: "sonder.vollzugriff" }, { rolle: "geschaeftsfuehrung", permission: "schreiben.dateien" }]);
     const ok = await klick("chefin", [BUERO, NORMAL], "n1", async () => ({ ok: true }));
     expect(ok.rufe).toEqual(["n1"]);
     expect(ok.toasts[0]).toEqual(["Wiederhergestellt: Projekt n1 · pr-n1", null]);
-    const nein = await klick("chefin", [BUERO, NORMAL], "n1", async () => { throw Object.assign(new Error("Papierkorb: anderer Grund"), { code: "42501" }); });
-    expect(nein.toasts).toEqual([["Papierkorb: anderer Grund", "err"]]);
+    const fehler = Object.assign(new Error("Papierkorb: anderer Grund"), { code: "42501" });
+    const nein = await klick("chefin", [BUERO, NORMAL], "n1", async () => { throw fehler; });
+    // Z1 audit-fix 13.12 (audit C) : un autre refus passe par fehlerKlartext (plus de texte brut à l'écran)
+    const { fehlerKlartext } = await import("../../lib/fehlerKlartext.js");
+    expect(nein.toasts).toEqual([[fehlerKlartext(fehler), "err"]]);
   });
 });
