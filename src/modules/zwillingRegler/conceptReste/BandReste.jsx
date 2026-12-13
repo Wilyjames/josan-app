@@ -37,7 +37,12 @@ export const ZCR_CSS = `
 .zcr-panel{flex:1 1 100%;display:flex;flex-direction:column;gap:8px;margin-top:4px;padding:10px 12px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--grund);min-width:0}
 .zcr-panel h5{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--tinte);overflow-wrap:anywhere}
 .zcr-summe{display:flex;flex-wrap:wrap;gap:6px}
-.zcr-pille{display:inline-flex;align-items:center;min-height:22px;padding:0 9px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie-weich);font-size:var(--fs-xs);font-weight:650;color:var(--tx-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zcr-zahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zcr-zahl{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--linie-weich);border-radius:10px;background:var(--flaeche);min-width:0}
+.zcr-zahl b{font-size:var(--fs-2xl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tinte)}
+.zcr-zahl span{font-size:var(--fs-xs);color:var(--tx-muted)}
+.zcr-zahl[data-ton=rot] b{color:var(--st-gefahr)}
+.zcr-pille{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;background:var(--flaeche);border:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:650;color:var(--tx-body);font-variant-numeric:tabular-nums;white-space:nowrap}
 .zcr-pille[data-ton=ok]{background:var(--st-ok-fl);border-color:transparent;color:var(--st-ok)}
 .zcr-pille[data-ton=rot]{background:var(--st-gefahr-fl);border-color:transparent;color:var(--st-gefahr)}
 .zcr-pille[data-ton=warn]{background:var(--st-warn-fl);border-color:transparent;color:var(--st-warn)}
@@ -107,10 +112,16 @@ export function ObjektFadenPanel({ faden, go = null }) {
           <span className="zcr-pille" data-ton={schicht.bestaetigt ? "ok" : "warn"}>{tt(schicht.bestaetigt ? "bestätigt" : "nicht bestätigt")}</span>
           <span className="zcr-pille" data-ton={schicht.bedingungenGruen == null ? undefined : schicht.bedingungenGruen ? "ok" : "rot"}>{schicht.bedingungenGruen == null ? tt("Bedingungen nicht gelesen") : schicht.bedingungenGruen ? tt("Bedingungen grün") : `${schicht.offen} ${tt(schicht.offen === 1 ? "Bedingung offen" : "Bedingungen offen")}`}</span>
         </> : null}
-        {gelesen.plan ? <span className="zcr-pille">{summe.schichten} {tt(summe.schichten === 1 ? "Schicht" : "Schichten")} · {fmtH(summe.stunden)}</span> : <span className="zcr-pille" data-ton="warn">{tt("Plan nicht gelesen")}</span>}
-        {summe.offen ? <span className="zcr-pille" data-ton="rot">{summe.offen} {tt("offen")}{summe.offenStunden != null ? ` · ${fmtH(summe.offenStunden)} ${tt("im Spiel")}` : ""}</span> : null}
+        {!gelesen.plan ? <span className="zcr-pille" data-ton="warn">{tt("Plan nicht gelesen")}</span> : null}
         {!gelesen.server ? <span className="zcr-pille">{tt("Ereignisse des Servers nicht gelesen")}</span> : null}
       </div>
+      {gelesen.plan ? (
+        <div className="zcr-zahlen" data-anker="zwilling.faden.zahlen">
+          <div className="zcr-zahl"><b>{summe.schichten}</b><span>{tt(summe.schichten === 1 ? "Schicht" : "Schichten")}</span></div>
+          <div className="zcr-zahl"><b>{fmtH(summe.stunden)}</b><span>{tt("geplant")}</span></div>
+          <div className="zcr-zahl" data-ton={summe.offen ? "rot" : undefined}><b>{summe.offen ? (summe.offenStunden != null ? fmtH(summe.offenStunden) : summe.offen) : "0"}</b><span>{tt(summe.offen ? (summe.offenStunden != null ? "im Spiel" : "offen") : "nichts offen")}</span></div>
+        </div>
+      ) : null}
       {eintraege.length ? (
         <ol className="zcr-liste" aria-label={tt("Faden des Objekts")}>
           {eintraege.slice(0, 40).map((z, i) => {

@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, ketteSumme, wochenMessen, bedingungenMessen, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
-import KetteReste from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
+import KetteReste, { BedingungenInOrdnung } from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const SK_TITEL = "Kette der Stunde";
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
@@ -210,13 +210,13 @@ export function StundenKetteAnsicht({ daten, faelle = [], heute, jetzt = new Dat
       {conceptResteAn() ? <KetteReste key={offen || 0} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} offen={offen} soll={soll} onGehZu={onGehZu} durchState={durchState} /> : null}
       <h4>{tt("Bedingungen")}{bedRot.length ? ` · ${bedRot.length} ${tt("offen")}` : ""}</h4>
       <ul className="zsk-bed" aria-label={tt("Bedingungen")}>
-        {bed.map((b) => (
+        {(conceptResteAn() ? bed.filter((b) => b.faelle) : bed).map((b) => (
           <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : {})}>
             <span>{tt(b.label)}<small>{tt(DROLE_LABEL[b.profil] || b.profil)}</small></span>
             <b>{!b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
           </li>
         ))}
-      </ul>
+      </ul>{conceptResteAn() ? <BedingungenInOrdnung bed={bed} /> : null}
     </section>
   );
 }

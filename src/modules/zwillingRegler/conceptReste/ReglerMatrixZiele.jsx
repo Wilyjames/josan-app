@@ -12,11 +12,12 @@ import { useConceptPlan } from "./laden.js";
 const CSS = `
 .zrz{display:flex;flex-direction:column;gap:6px;padding-top:var(--tbd-s2);border-top:1px solid var(--tbd-line-weich);min-width:0}
 .zrz-glied{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-gold-tief)}
+.zrz-herkunft{font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zrz-liste{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
-.zrz-liste li{display:flex;flex-direction:column;gap:1px;font-size:var(--tbd-t-xs);line-height:1.4;color:var(--tbd-ink);overflow-wrap:anywhere}
+.zrz-liste li{display:flex;flex-direction:column;gap:1px;font-size:var(--tbd-t-sm);line-height:1.4;color:var(--tbd-ink);overflow-wrap:anywhere}
 .zrz-liste small{color:var(--tbd-muted)}
 .zrz-liste li[data-messbar=nein]{color:var(--tbd-muted)}
-.zrz-tz{font-size:var(--tbd-t-xs);color:var(--tbd-body)}
+.zrz-tz{font-size:var(--tbd-t-sm);color:var(--tbd-body)}
 .zrz-tz b{font-variant-numeric:tabular-nums}
 `;
 
@@ -32,11 +33,12 @@ export default function ReglerMatrixZiele({ profil = "", plan = undefined, jetzt
     <div className="zrz" data-anker="zwilling.regler.ziele" data-profil={profil}>
       <style>{CSS}</style>
       <span className="zrz-glied">{tt(z.glied)}</span>
+      <span className="zrz-herkunft">{tt("Ziele")} · {tt("Startwerte Kap. 11, solange nichts festgelegt ist")}</span>
       <ul className="zrz-liste" aria-label={tt("Ziele")}>
         {z.ziele.map((x) => (
           <li key={x.id} data-ziel={x.id} data-messbar={x.messbar ? "ja" : "nein"}>
             <span>{tt(x.text)}</span>
-            <small>{tt(x.herkunft)} · {x.messbar ? `${tt("Quelle")}: ${x.quellen.map((q) => tt(q)).join(", ")}` : tt("noch nicht messbar")}</small>
+            <small>{x.messbar ? `${tt("Quelle")}: ${x.quellen.map((q) => tt(q)).join(", ")}` : tt("noch nicht messbar")}</small>
           </li>
         ))}
       </ul>
