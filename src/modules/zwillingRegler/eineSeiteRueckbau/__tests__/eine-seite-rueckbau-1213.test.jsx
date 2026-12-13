@@ -383,3 +383,93 @@ describe("⑦ le vrai panneau du Regler (Übersicht)", () => {
     expect(r.allesText()).not.toContain(ERWEITERT_TEXT.titel);
   });
 });
+
+// ---- ⑧ demande de Z1 (21:26Z) : MÊMES DROITS, profil par profil ----
+import { istProfil, istAdmin, DROLE_LABEL } from "../../../../lib/roles.js";
+import { setRechteZeilen, ROLLE_ZU_DROLE } from "../../../../lib/rechteSpeicher.js";
+import { tagesberichtNetzAn, netzSteuerungAn, netzCockpitAn, wasWaereAn, wasWaereDarf } from "../../../tagesbericht/schalter.js";
+import { funktionReglerHier } from "../../../tagesbericht/zwillingFunktionRegler.js";
+import { rejeuReglageDarf } from "../../../tagesbericht/rejeuReglageDienst.js";
+import { signalKanalAn } from "../../../tagesbericht/zwillingSignalKanal.js";
+import { pauseFragtAn } from "../../../tagesbericht/pauseFragt.js";
+
+describe("⑧ mêmes droits : qui voyait la carte au Cockpit la voit dans « Erweitert », qui ne la voyait pas ne la voit pas", () => {
+  const PROFILE = [...Object.keys(DROLE_LABEL), "mitarbeiter", ""];
+  /** Ce que le Cockpit montrait HIER (clé AUS), réécrit d'après les points de montage d'hier :
+   *  la vue Team (tagesbericht.schalter.js:tagesberichtMenue : istProfil + istLeitung = istAdmin, App.jsx:4037),
+   *  AblaufVerwaltung.jsx:346/353, NetzVorschlaege.jsx:146-147, NetzCockpit.jsx:495/503/514. */
+  const hier = (d) => {
+    const leitung = istProfil(d) && istAdmin(d) === true;
+    const netz = tagesberichtNetzAn(); const cockpit = netzCockpitAn();
+    const steuerung = netz && netzSteuerungAn();
+    const an = { steuerung, ...(netz && leitung && wasWaereAn() && wasWaereDarf(d) ? { wasWaere: true } : {}) };
+    return {
+      steuerung: leitung && steuerung,
+      verbindungen: leitung && netz,
+      funktion: leitung && cockpit && funktionReglerHier(an, d) === true,
+      kanal: leitung && cockpit && steuerung && rejeuReglageDarf(d) === true && signalKanalAn(),
+      pause: leitung && cockpit && steuerung && pauseFragtAn(),
+    };
+  };
+  /** Ce que montre RÉELLEMENT la section rendue pour ce profil. */
+  const gerendert = async (d) => {
+    abbauen();
+    ANTWORT = { netz_pause_fragt_status: { aktiv: false, pausierbar: true } };
+    const el = createElement(NetzErweitert, { ich: { drole: d }, startOffen: true, start: START });
+    let r = zeichnen(el); await ruhe(); r = zeichnen(el);
+    const da = (p) => r.finde(p).length > 0;
+    return {
+      steuerung: da((k) => k.props["data-anker"] === "tagesbericht.netz.steuerung"),
+      verbindungen: da((k) => k.props["data-anker"] === "tagesbericht.netz.verbindungen"),
+      funktion: da((k) => k.props["data-cockpit"] === "funktion-regler"),
+      kanal: da((k) => k.props["data-cockpit"] === "signal-kanal"),
+      pause: da((k) => k.props["data-cockpit"] === "pause_fragt"),
+    };
+  };
+  const pruefen = async (welt) => {
+    let gesehen = 0;
+    for (const d of PROFILE) {
+      setzen(welt.filter((k) => k !== EINE_SEITE_RUECKBAU_SCHALTER));
+      const vorher = hier(d);
+      setzen(welt);
+      const nachher = await gerendert(d);
+      expect(nachher, `profil « ${d} »`).toEqual(vorher);
+      gesehen += Object.values(vorher).filter(Boolean).length;
+    }
+    return gesehen;
+  };
+  afterEach(() => setRechteZeilen(null));
+
+  it("droits par défaut, toutes les clés : chaque profil, chaque carte", async () => {
+    expect(await pruefen(ALLE)).toBe(10);   // chefin et master : les cinq ; personne d'autre
+    setzen(ALLE);
+    for (const d of PROFILE) if (!["chefin", "master"].includes(d)) expect(Object.values(await gerendert(d)).some(Boolean), d).toBe(false);
+  });
+  it("droits réglés par la propriétaire (sonder.vollzugriff donné à l'Einsatzleitung, retiré à la Geschäftsführung) : la section suit", async () => {
+    const rolle = Object.fromEntries(Object.entries(ROLLE_ZU_DROLE).map(([r, d]) => [d, r]));
+    setRechteZeilen([{ rolle: rolle.einsatzleiter, permission: "sonder.vollzugriff" }, { rolle: rolle.master, permission: "sonder.vollzugriff" }]);
+    expect(istAdmin("einsatzleiter")).toBe(true);
+    expect(istAdmin("chefin")).toBe(false);
+    expect(await pruefen(ALLE)).toBe(10);   // einsatzleiter et master
+    setzen(ALLE);
+    expect(Object.values(await gerendert("chefin")).some(Boolean)).toBe(false);
+    expect(await gerendert("einsatzleiter")).toEqual({ steuerung: true, verbindungen: true, funktion: true, kanal: true, pause: true });
+  });
+  it("une clé de carte éteinte : la carte manque au Cockpit d'hier ET dans la section, pour chaque profil", async () => {
+    for (const aus of ["zwilling:steuerung_1201", "netz:cockpit_1202", "zwilling:was_waere_1203", "zwilling:funktion_regler_1204", "netz:signal_kanal_1204", "netz:pause_fragt_1204"])
+      await pruefen(ALLE.filter((k) => k !== aus));
+  });
+  it("le Cockpit ne retire une carte qu'à qui la retrouve au Regler ; les autres la gardent au Cockpit", async () => {
+    setzen(ALLE);
+    for (const d of PROFILE) {
+      if (!eineSeiteRueckbauAn(d)) continue;                       // carte retirée du Cockpit pour ce profil
+      const vorher = (setzen(ALLE.filter((k) => k !== EINE_SEITE_RUECKBAU_SCHALTER)), hier(d));
+      setzen(ALLE);
+      const nachher = await gerendert(d);
+      for (const k of Object.keys(vorher)) if (vorher[k]) expect(nachher[k], `${d} · ${k}`).toBe(true);
+    }
+    const rolle = Object.fromEntries(Object.entries(ROLLE_ZU_DROLE).map(([r, d]) => [d, r]));
+    setRechteZeilen([{ rolle: rolle.einsatzleiter, permission: "sonder.vollzugriff" }]);
+    expect(eineSeiteRueckbauAn("einsatzleiter")).toBe(false);       // sans entrée « Regler » : il garde ses cartes au Cockpit
+  });
+});
