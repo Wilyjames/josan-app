@@ -1,0 +1,330 @@
+// ============================================================
+//  Z1 · CORRECTIONS APRÈS L'AUDIT (13.12.2026) — LA CHAÎNE COMPLÈTE (clé zwilling:leitstand_voll_1213 ; concept ch. 3, 4, 12).
+//
+//  PUR (ni React, ni réseau, ni horloge implicite). À côté de stundenKette.js (étape 3, en prod), sans le modifier :
+//   · MAILLON 1 « Beauftragt » part de l'enveloppe commandée quand elle existe : le Soll LV des groupes de positions
+//     (projekte/sollLvGruppen1212.js), sinon les Soll par fonction saisis au projet ; la part de la semaine = jours ouvrés
+//     de la semaine dans le Zeitraum du projet (Tracker / zeitraum) — marquée « geschätzt ». Sans enveloppe ou sans
+//     Zeitraum : le plan, comme hier.
+//   · MAILLON 6 « Freigegeben » : le STATUT de Freigabe de l'Ist-Zeit de la Schicht (state:ist, marque `st` = « ok ») — le
+//     statut seul ; aucune heure, aucun montant, aucun taux de paie n'est lu. Les heures comptées sont celles du PLAN.
+//   · MAILLON 7 « Bilanz » : les heures des positions en heures du LV appelées par les LN de la semaine (Abrufe du
+//     Tracker, la même source que lvAlarmeTracker) — les quantités seules, jamais un prix.
+//   · Chaque Schicht est rangée dans son PROJET (gehoertZuProjekt : PNR, A-Nr, Baustelle rattachée), sinon son chantier.
+//   · Chaque Schicht garde le maillon où elle se perd : le clic sur un maillon montre les pertes par chantier, par profil,
+//     par règle (le fait de la file qui touche la Schicht).
+//   · Le Soll : historique hebdomadaire (zwilling_kette_woche) → Historie, valeur atteignable, proposition de resserrer un
+//     Soll tenu 4 semaines, signal « nie erreicht » ; le Soll des profils descend du Soll général.
+// ============================================================
+import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { dayDate, isoDay } from "../../../lib/dates.js";
+import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
+import { sollLvGruppen } from "../../projekte/sollLvGruppen1212.js";
+import { trackerParameter } from "../../projekte/trackerEinstellungen.js";
+import { gehoertZuProjekt } from "../../projekte/logic.js";
+import { GLIEDER, BEDINGUNGEN, STARTWERTE, ketteSumme, sollAbleiten, historienSoll, sollJeGlied } from "../stundenKette.js";
+
+const R1 = (x) => Math.round(x * 10) / 10;
+const txt = (v) => (v == null ? "" : String(v)).trim();
+const num = (v) => { const n = typeof v === "number" ? v : Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
+const LN_BELEGT = new Set(["akzeptiert", "unterschrieben", "abgeleitet"]);
+const isoOk = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || "").slice(0, 10));
+const plusTage = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const werktag = (iso) => { const w = new Date(`${iso}T12:00:00Z`).getUTCDay(); return w >= 1 && w <= 5; };
+
+/** Les projets actifs (ni supprimés, ni archivés). */
+export const aktiveProjekte = (projekte) => (Array.isArray(projekte) ? projekte : []).filter((p) => p && !p.geloescht && !p.archiviert);
+
+// ------------------------------------------------------------
+//  ① LE SOLL DU PROJET : l'enveloppe commandée, sinon rien (l'appelant garde le plan).
+// ------------------------------------------------------------
+/** → { stunden, quelle: "lv" | "projekt" } | null. */
+export function projektSoll(projekt) {
+  if (!projekt) return null;
+  let lv = null;
+  try { lv = sollLvGruppen(projekt); } catch { lv = null; }
+  if (lv && Number(lv.sollGesamt) > 0) return { stunden: R1(Number(lv.sollGesamt)), quelle: "lv" };
+  const s = projekt.sollStunden && typeof projekt.sollStunden === "object" ? Object.values(projekt.sollStunden).map(num).filter((x) => x != null && x > 0) : [];
+  if (s.length) return { stunden: R1(s.reduce((a, b) => a + b, 0)), quelle: "projekt" };
+  return null;
+}
+
+/** La part d'une semaine (lundi ISO) dans le Zeitraum du projet, en jours ouvrés. null : Zeitraum inconnu. */
+export function wochenAnteil(projekt, montag) {
+  let par = {};
+  try { par = trackerParameter(projekt) || {}; } catch { par = {}; }
+  const von = txt(par.beginn).slice(0, 10), bis = txt(par.ende).slice(0, 10);
+  if (!isoOk(von) || !isoOk(bis) || bis < von || !isoOk(montag)) return null;
+  let alle = 0;
+  for (let d = von, i = 0; d <= bis && i < 3700; d = plusTage(d, 1), i += 1) if (werktag(d)) alle += 1;
+  if (!alle) return null;
+  let woche = 0;
+  for (let i = 0; i < 5; i += 1) { const d = plusTage(montag, i); if (d >= von && d <= bis) woche += 1; }
+  return woche / alle;
+}
+
+/** Les heures du LV appelées (Abrufe des LN) dans [von, bis] : positions en heures seulement, quantités seules. */
+export function bilanzStunden(projekt, von, bis) {
+  let h = 0, gefunden = false;
+  for (const los of (projekt && Array.isArray(projekt.lose) ? projekt.lose : [])) {
+    if (!los) continue;
+    const stundenPos = new Set((los.positionen || []).filter((p) => p && /^h$|^std/i.test(txt(p.einheit))).map((p) => txt(p.nr).replace(/\.+$/, "")));
+    if (!stundenPos.size) continue;
+    gefunden = true;
+    for (const a of los.abrufe || []) {
+      const d = txt(a && a.datum).slice(0, 10);
+      if (!a || !isoOk(d) || d < von || d > bis) continue;
+      for (const [nr, m] of Object.entries(a.mengen || {})) if (stundenPos.has(txt(nr).replace(/\.+$/, ""))) h += num(m) || 0;
+    }
+  }
+  return gefunden ? R1(h) : null;
+}
+
+// ------------------------------------------------------------
+//  ② LA MESURE COMPLÈTE D'UNE SEMAINE (et la Schicht qui se perd).
+// ------------------------------------------------------------
+const sidVon = (week, e) => {
+  const b = week && Array.isArray(week.blocks) ? week.blocks[e.block] : null;
+  const d = b && b.days ? b.days[e.tag] : null;
+  return d && d.sid ? String(d.sid) : null;
+};
+
+/**
+ * @param week      une semaine du plan
+ * @param opt       { lnState, istState, projekte, bis, stand, vorschau }
+ *   vorschau : la semaine à venir — seuls les maillons 1 à 3 ont un sens (rien n'est encore dû) ; tous les jours comptent.
+ * @returns { jeProjekt: { [projekt]: messung }, einsaetze: [{ e, sid, iso, stunden, projekt, baustelle, geplant, bis }] }
+ *   `bis` : le dernier maillon atteint par la Schicht (1..7) parmi les maillons mesurés.
+ */
+export function wocheMessenVoll(week, { lnState = null, istState = null, projekte = [], bis = null, stand = null, vorschau = false } = {}) {
+  const jeProjekt = {};
+  const einsaetze = [];
+  if (!week || !Array.isArray(week.blocks)) return { jeProjekt, einsaetze };
+  const lnGelesen = !vorschau && !!(lnState && typeof lnState === "object");
+  const istGelesen = !vorschau && !!(istState && typeof istState === "object");
+  const proj = aktiveProjekte(projekte);
+  let durchGelesen = false;
+  const alle = weekEinsaetze(week);
+  for (const e of alle) if (e && (e.durchgefuehrt === true || e.konstatOffen === true)) durchGelesen = true;
+  const montag = (() => { const d = dayDate(week.monday, 0); return d ? isoDay(d) : null; })();
+  for (const e of alle) {
+    const d = dayDate(week.monday, e.tag);
+    const iso = d ? isoDay(d) : null;
+    if (!iso || (!vorschau && bis && iso > bis)) continue;
+    const stunden = (Number(e.net) || 0) / 60;
+    if (stunden <= 0 || istKeinName(e.name)) continue;
+    const p = proj.find((x) => { try { return gehoertZuProjekt(x, e); } catch { return false; } }) || null;
+    const schluessel = p ? txt(p.titel) || txt(p.id) : (txt(e.baustelle) || "—");
+    const geplant = geplanteSchicht(e);
+    const bestaetigt = geplant && !e.unbestaetigt;
+    const durch = bestaetigt && e.durchgefuehrt === true;
+    let nachgewiesen = false;
+    if (bestaetigt && lnGelesen) {
+      const rec = lnState[`${e.weekTag}|${e.block}|${e.tag}`];
+      const st = rec && typeof rec === "object" ? txt(rec.st) : "";
+      nachgewiesen = e.ln === true || LN_BELEGT.has(st);
+    }
+    let freigegeben = false;
+    if (istGelesen) {
+      const r = istState[e.id];
+      const marke = r && typeof r === "object" ? txt(r.st != null ? r.st : r.abgleich) : "";
+      freigegeben = marke === "ok";   // le statut seul
+    }
+    const m = (jeProjekt[schluessel] ||= { glieder: {}, projektId: p ? p.id : null, montag });
+    const add = (nr, h, quelle, extra = {}) => { const g = (m.glieder[nr] ||= { stunden: 0, quelle, stand, ...extra }); g.stunden += h; };
+    add(1, stunden, "Wochenplan (alle Schichten, auch Ausfälle)");
+    add(2, geplant ? stunden : 0, "Wochenplan");
+    add(3, bestaetigt ? stunden : 0, "Bestätigungen");
+    if (!vorschau) {
+      add(4, durch ? stunden : 0, "Durchführung");
+      if (lnGelesen) add(5, nachgewiesen ? stunden : 0, "Leistungsnachweise");
+      if (istGelesen) add(6, freigegeben && bestaetigt ? stunden : 0, "Zeitbefund (Status der Freigabe)");
+    }
+    einsaetze.push({ e, sid: sidVon(week, e), iso, stunden, projekt: schluessel, baustelle: txt(e.baustelle) || "—", geplant,
+      stufen: { 2: geplant, 3: bestaetigt, 4: durch, 5: nachgewiesen, 6: freigegeben && bestaetigt } });
+  }
+  if (!durchGelesen || vorschau) for (const m of Object.values(jeProjekt)) delete m.glieder[4];
+  // Maillon 1 depuis l'enveloppe commandée ; maillon 7 depuis les Abrufe du LV.
+  for (const [k, m] of Object.entries(jeProjekt)) {
+    const p = m.projektId != null ? proj.find((x) => x.id === m.projektId) : null;
+    if (!p || !montag) continue;
+    const soll = projektSoll(p);
+    const anteil = soll ? wochenAnteil(p, montag) : null;
+    if (soll && anteil != null) m.glieder[1] = { stunden: R1(soll.stunden * anteil), quelle: soll.quelle === "lv" ? "LV-Hülle, anteilig je Woche" : "Soll je Funktion (Projekt), anteilig je Woche", stand, geschaetzt: true, vertrag: true };
+    if (!vorschau) {
+      const b = bilanzStunden(p, montag, bis && bis < plusTage(montag, 6) ? bis : plusTage(montag, 6));
+      if (b != null) m.glieder[7] = { stunden: b, quelle: "LV-Tracker (Abrufe der LN, nur Mengen)", stand };
+    }
+    void k;
+  }
+  return { jeProjekt, einsaetze };
+}
+
+/** Plusieurs semaines : additionnées par projet. */
+export function wochenMessenVoll(weeks = [], opt = {}) {
+  const jeProjekt = {};
+  const einsaetze = [];
+  for (const w of weeks || []) {
+    const m = wocheMessenVoll(w, opt);
+    einsaetze.push(...m.einsaetze);
+    for (const [k, v] of Object.entries(m.jeProjekt)) {
+      const z = (jeProjekt[k] ||= { glieder: {}, projektId: v.projektId });
+      for (const [nr, g] of Object.entries(v.glieder)) {
+        const t = (z.glieder[nr] ||= { ...g, stunden: 0 });
+        t.stunden += g.stunden;
+        t.geschaetzt = t.geschaetzt || g.geschaetzt === true;
+      }
+    }
+  }
+  return { jeProjekt, einsaetze };
+}
+
+// ------------------------------------------------------------
+//  ③ LE CLIC SUR UN MAILLON : pertes par chantier (ketteSumme), par profil, par règle.
+// ------------------------------------------------------------
+const PROFIL_DER_REGEL = (() => {
+  const m = {};
+  for (const b of BEDINGUNGEN) for (const r of b.regeln) m[r] = b.profil;
+  return m;
+})();
+/** Les faits de la file qui touchent une Schicht (sid, ou chantier + jour [+ personne]). */
+function faelleDerSchicht(x, faelle) {
+  return (faelle || []).filter((f) => f && ((f.sid && x.sid && String(f.sid) === x.sid)
+    || (!f.sid && f.baustelle && f.tag && txt(f.baustelle) === x.baustelle && String(f.tag).slice(0, 10) === x.iso && (!f.person || txt(f.person) === txt(x.e.name)))));
+}
+/**
+ * Les Schichten perdues AU maillon nr (elles ont passé nr−1, pas nr), rangées par profil et par règle.
+ * @returns { stunden, jeProfil:[{profil, stunden}], jeRegel:[{regel, text, stunden}] } | null (maillon non mesuré par Schicht)
+ */
+export function verlusteJeGlied(nr, einsaetze = [], faelle = [], gemessen = new Set()) {
+  if (nr < 2 || nr > 6 || !gemessen.has(nr)) return null;
+  const vorher = [...gemessen].filter((n) => n >= 2 && n < nr).sort((a, b) => b - a)[0] || null;
+  const halter = GLIEDER[nr - 1].profil;
+  const jeProfil = new Map(), jeRegel = new Map();
+  let stunden = 0;
+  for (const x of einsaetze) {
+    const passiert = vorher == null ? true : x.stufen[vorher] === true;
+    if (!passiert || x.stufen[nr] === true) continue;
+    stunden += x.stunden;
+    const f = faelleDerSchicht(x, faelle);
+    if (!f.length) {
+      jeProfil.set(halter, (jeProfil.get(halter) || 0) + x.stunden);
+      const k = "ohne_fall"; const r = jeRegel.get(k) || { regel: k, text: "Kein Fall in der Liste", stunden: 0 }; r.stunden += x.stunden; jeRegel.set(k, r);
+      continue;
+    }
+    const teil = x.stunden / f.length;   // une heure partagée entre ses causes : jamais comptée deux fois
+    for (const fa of f) {
+      const pr = txt(fa.verantwortlich) || PROFIL_DER_REGEL[fa.regel] || halter;
+      jeProfil.set(pr, (jeProfil.get(pr) || 0) + teil);
+      const r = jeRegel.get(fa.regel) || { regel: fa.regel, text: txt(fa.text) || fa.regel, stunden: 0 }; r.stunden += teil; jeRegel.set(fa.regel, r);
+    }
+  }
+  const sortiert = (m) => [...m].map(([k, v]) => (typeof v === "number" ? { profil: k, stunden: R1(v) } : { ...v, stunden: R1(v.stunden) }))
+    .filter((v) => v.stunden > 0).sort((a, b) => b.stunden - a.stunden);
+  return { stunden: R1(stunden), jeProfil: sortiert(jeProfil), jeRegel: sortiert(jeRegel) };
+}
+
+/** Toute la chaîne d'une ou plusieurs semaines. */
+export function ketteVoll(weeks, opt = {}) {
+  const m = wochenMessenVoll(weeks, opt);
+  const kette = ketteSumme(m.jeProjekt);
+  return { kette, einsaetze: m.einsaetze, gemessen: new Set(kette.glieder.filter((g) => g.gemessen).map((g) => g.nr)) };
+}
+
+// ------------------------------------------------------------
+//  ④ LE SOLL DÉDUIT : historique, atteignable, resserrer, « nie erreicht ».
+// ------------------------------------------------------------
+/** Les parts hebdomadaires (maillon / maillon 1) depuis les lignes zwilling_kette_woche : { [nr]: [part…] } (anciennes d'abord). */
+export function anteileAusHistorie(zeilen = []) {
+  const jeWoche = new Map();
+  for (const z of Array.isArray(zeilen) ? zeilen : []) {
+    if (!z || !isoOk(z.montag)) continue;
+    const w = jeWoche.get(z.montag) || {};
+    w[Number(z.glied)] = num(z.stunden);
+    jeWoche.set(z.montag, w);
+  }
+  const out = {};
+  for (const [, w] of [...jeWoche].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const basis = w[1];
+    if (!(basis > 0)) continue;
+    for (const g of GLIEDER) if (g.nr > 1 && w[g.nr] != null) (out[g.nr] ||= []).push(Math.min(1, w[g.nr] / basis));
+  }
+  return out;
+}
+
+/** Le Soll de chaque maillon (part du maillon 1) dans l'ordre des 6 sources, avec l'historique et le contrat. */
+export function sollJeGliederVoll(serverSoll = [], anteile = {}, { vertrag = {}, gemessen = null } = {}) {
+  const leit = new Map((serverSoll || []).map((s) => [s.ziel, s]));
+  const gesamt = leit.get("gesamt");
+  const out = {};
+  for (const g of GLIEDER) {
+    if (g.nr === 1) continue;
+    const l = leit.get(`glied:${g.nr}`);
+    const s = sollAbleiten({
+      leitung: l && l.einheit === "anteil" ? { wert: Number(l.wert), stand: l.stand, bestaetigt: l.art === "bestaetigt" } : null,
+      vertrag: vertrag[g.nr] != null ? { wert: vertrag[g.nr] } : null,
+      gesamt: gesamt && g.nr >= 5 && gesamt.einheit === "anteil" ? { wert: Number(gesamt.wert), stand: gesamt.stand } : null,
+      historie: historienSoll(anteile[g.nr] || []) != null ? { wert: historienSoll(anteile[g.nr] || []) } : null,
+      start: STARTWERTE[g.nr] != null ? { wert: STARTWERTE[g.nr] } : null,
+    });
+    if (!s) continue;
+    out[g.nr] = { ...s, ...sollBewertung(anteile[g.nr] || [], s.wert), messbar: gemessen ? gemessen.has(g.nr) : true };
+  }
+  return out;
+}
+
+/**
+ * Ce que l'historique dit d'un Soll (parts 0..1, les plus récentes à la fin) :
+ *   erreichbar  : la médiane des 4 meilleures des 12 dernières semaines (historienSoll), null sans 4 semaines ;
+ *   gehalten    : le Soll tenu les 4 dernières semaines → proposition de resserrer (vers l'atteignable, au plus +2 points) ;
+ *   nieErreicht : 8 semaines ou plus, jamais atteint → signal.
+ */
+export function sollBewertung(werte = [], soll) {
+  const w = (Array.isArray(werte) ? werte : []).map(num).filter((x) => x != null).slice(-12);
+  const erreichbar = historienSoll(w);
+  const s = num(soll);
+  const gehalten = s != null && w.length >= 4 && w.slice(-4).every((x) => x >= s);
+  const nieErreicht = s != null && w.length >= 8 && w.every((x) => x < s);
+  let vorschlag = null;
+  if (gehalten && erreichbar != null && erreichbar > s) vorschlag = Math.round(Math.min(1, erreichbar, s + 0.02) * 10000) / 10000;
+  return { erreichbar, gehalten, nieErreicht, vorschlag, wochen: w.length };
+}
+
+/**
+ * Le Soll des profils, descendu du Soll général : le profil qui tient le maillon nr a pour Soll « Soll(nr) × maillon 1 » (h),
+ * son écart = ce qui manque à ce Soll ; son POIDS = sa perte / la Lücke générale. Les profils des conditions pèsent leurs
+ * heures bloquées. → { [profil]: { soll_h, ist_h, verlust_h, gewicht, glieder:[nr…] } }
+ */
+export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
+  const out = {};
+  if (!kette || !kette.glieder) return out;
+  const basis = kette.glieder[0] && kette.glieder[0].gemessen ? kette.glieder[0].wirksam : null;
+  const luecke = num(kette.luecke) || 0;
+  for (const g of kette.glieder) {
+    if (g.nr === 1 || !g.gemessen) continue;
+    const s = soll[g.nr];
+    const o = (out[g.profil] ||= { soll_h: 0, ist_h: 0, verlust_h: 0, gewicht: 0, glieder: [] });
+    o.glieder.push(g.nr);
+    if (s && basis != null) o.soll_h = R1(o.soll_h + (sollJeGlied(basis, s.wert) || 0));
+    o.ist_h = R1(o.ist_h + (g.wirksam || 0));
+    o.verlust_h = R1(o.verlust_h + (g.verlust || 0));
+  }
+  for (const b of bedingungen || []) {
+    if (!b || b.stunden == null || !(b.stunden > 0)) continue;
+    const o = (out[b.profil] ||= { soll_h: 0, ist_h: 0, verlust_h: 0, gewicht: 0, glieder: [] });
+    o.blockiert_h = R1((o.blockiert_h || 0) + b.stunden);
+  }
+  const summe = Object.values(out).reduce((s, o) => s + o.verlust_h + (o.blockiert_h || 0), 0) || luecke;
+  for (const o of Object.values(out)) o.gewicht = summe > 0 ? Math.round(((o.verlust_h + (o.blockiert_h || 0)) / summe) * 1000) / 1000 : 0;
+  return out;
+}
+
+/** Les maillons mesurés (pour la garde du Soll) : un maillon sans mesure ne reçoit pas de Soll. */
+export const messbareGlieder = (kette) => (kette && kette.glieder ? kette.glieder.filter((g) => g.gemessen).map((g) => g.nr) : []);
+
+/** La ligne à écrire dans l'historique hebdomadaire : { montag, glieder: { [nr]: stunden|null } }. */
+export function wochenZeile(montag, kette) {
+  const g = {};
+  for (const x of (kette && kette.glieder) || []) g[x.nr] = x.gemessen ? x.wirksam : null;
+  return { montag, glieder: g };
+}
