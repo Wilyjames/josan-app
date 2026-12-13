@@ -13,7 +13,16 @@ chapitres 7 et 8 (organes, raccordements, grands groupes), trouvé par le contre
   Fichiers : `src/modules/zwillingRegler/q3/` (`schalter.js`, `stil.js`) ; une ligne existante de
   `einsatzsteuerung/components/AssistentPanel.jsx` (+ l'import sur la ligne d'imports r36).
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scène : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1` (`&dark=1`).
+- **G5 (ch. 8, Kinaxis) — le plan envoyé tire les autres modules ensemble** : après un envoi RÉUSSI de « Plan an alle
+  senden », la carte « Mit dem Plan mitgezogen » relit ENSEMBLE, pour les chantiers de la semaine envoyée, ce que
+  Unterkunft (Betten fehlen), Material (nicht bereit), Fahrgemeinschaft (Fahrten neu ordnen) et Projekte (LV-Rahmen im
+  Alarm) en déduisent déjà depuis le plan (monde mesuré de la bande, même juge `ortsLage` que le Planungsassistent).
+  Source sans réponse : « nicht gemessen », jamais 0. Fuhrpark : aucune source liée au plan dans l'app → « nicht gemessen ».
+  Aucun nom de personne gardé (semaine + chantiers). Fichiers : `q3/mitziehen.js`, `q3/mitgezogenStand.js`,
+  `q3/Mitgezogen.jsx` ; deux lignes existantes de `einsatzsteuerung/components/PlanSendenKnopf.jsx` (un `.then` placé
+  AVANT celui de `planGesendetMelden`, dont la ligne reste à l'identique) + l'import.
+
+**Bancs** : `src/modules/zwillingRegler/__tests__/q3-konzept-1213.test.jsx`. Scènes : `zwillingRegler/__tests__/browser/raccord36.html?v=assistent&q3=1`, `zwillingRegler/__tests__/browser/q3.html?v=mitgezogen` (`&dark=1`, `&an=0`).
 Captures : `docs/z1-rapports/captures-q3k-1213/`.
 
 **Retour** : retirer la clé de `read_from`.

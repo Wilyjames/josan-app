@@ -64,3 +64,60 @@ describe("② l'onglet actif lisible en sombre", () => {
     expect(k("#1A1206", "#233350")).toBeLessThan(1.5);   // l'état d'avant : illisible
   });
 });
+
+describe("③ G5 — le plan envoyé tire Unterkunft, Material, Fahrgemeinschaft, Fuhrpark et Projekte ensemble", () => {
+  const WELT = {
+    unterkunftFehlt: [{ baustelle: "Baustelle Nord", sid: "s1" }, { baustelle: "Baustelle Süd", sid: "s2" }],
+    fahrtNachPlanaenderung: [],
+    lvAlarm: [{ id: "p1", name: "Baustelle Nord Los 2" }],
+    // materialNichtBereit absente : la source n'a pas répondu
+  };
+  const EINS = [{ name: "Testperson A", baustelle: "Baustelle Nord" }, { name: "Testperson B", baustelle: "baustelle nord" }, { name: "Testperson C", baustelle: "Baustelle Ost" }];
+  it("pur : chaque module dit offen / frei / nicht gemessen, jamais un zéro inventé", async () => {
+    await lade({});
+    const { mitziehen, baustellenDerSendung, MITZIEHEN } = await import("../q3/mitziehen.js");
+    expect(MITZIEHEN.map((m) => m.modul)).toEqual(["unterkunft", "material", "fahrgemeinschaft", "fuhrpark", "projekte"]);
+    const orte = baustellenDerSendung(EINS);
+    expect(orte).toEqual(["Baustelle Nord", "Baustelle Ost"]);
+    const z = Object.fromEntries(mitziehen(WELT, orte).map((x) => [x.modul, x]));
+    expect(z.unterkunft).toMatchObject({ stand: "offen", zahl: 1 });            // Nord oui, Ost non ; Süd n'est pas dans l'envoi
+    expect(z.fahrgemeinschaft).toMatchObject({ stand: "frei", zahl: 0 });
+    expect(z.material).toMatchObject({ stand: "ungemessen", zahl: null });
+    expect(z.fuhrpark).toMatchObject({ stand: "ungemessen", zahl: null });
+    expect(z.fuhrpark.text).toContain("nicht gemessen");
+    expect(z.projekte.stand).toBe("offen");                                     // Nord Los 2 ; Ost : Los non rattachable → le tout « offen », reste dit
+    expect(mitziehen(null, orte).every((x) => x.stand === "ungemessen" && x.zahl === null)).toBe(true);
+    expect(mitziehen(WELT, []).every((x) => x.stand === "ungemessen")).toBe(true);
+  });
+  it("AUS : rien n'est déposé à l'envoi, la carte ne rend rien", async () => {
+    await lade({});
+    const { sendungMelden, sendungJetzt } = await import("../q3/mitgezogenStand.js");
+    expect(sendungMelden({ tag: "KW51" }, EINS)).toBe(false);
+    expect(sendungJetzt()).toBeNull();
+    const { default: Mitgezogen } = await import("../q3/Mitgezogen.jsx");
+    expect(r(h(Mitgezogen, { weekTag: "KW51" }))).toBe("");
+  });
+  it("AN : après l'envoi de la semaine, la carte la dit — pas pour une autre semaine, aucun nom de personne", async () => {
+    await lade({ [Q3]: "an" });
+    const { zwillingMelden } = await import("../etape5/zwillingStand.js");
+    zwillingMelden({ profil: "einsatzleiter", view: "plan", welt: WELT, band: null });
+    const { sendungMelden } = await import("../q3/mitgezogenStand.js");
+    const { default: Mitgezogen } = await import("../q3/Mitgezogen.jsx");
+    expect(r(h(Mitgezogen, { weekTag: "KW51" }))).toBe("");                     // rien envoyé encore
+    expect(sendungMelden({ tag: "KW51" }, EINS, new Date("2026-12-13T08:00:00Z"))).toBe(true);
+    const html = r(h(Mitgezogen, { weekTag: "KW51" }));
+    expect(html).toContain('data-anker="zwilling.q3.mitgezogen"');
+    expect(html).toContain("Mit dem Plan mitgezogen");
+    expect(html).toContain("Gesendet für: Baustelle Nord, Baustelle Ost");
+    expect(html).toMatch(/data-modul="unterkunft" data-stand="offen"/);
+    expect(html).toMatch(/data-modul="fuhrpark" data-stand="ungemessen"/);
+    expect(html).not.toContain("Testperson");
+    expect(html).not.toMatch(/<select|type="date"/);
+    expect(r(h(Mitgezogen, { weekTag: "KW52" }))).toBe("");
+  });
+  it("l'hôte : deux lignes existantes de « Plan senden », l'envoi réussi seulement", () => {
+    const k = lies("src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx");
+    expect(k).toContain(".then((ok) => { if (ok === true) sendungMelden(week, lage.einsaetze); return ok; }).then((ok) => { if (ok === true) planGesendetMelden(week, lage.zuSenden); return ok; }).catch(");
+    expect(k).toContain('{n > 0 && <ImpaktVorschau geste="plan_senden" lage={lage} />}<Mitgezogen weekTag={week.tag} />');
+  });
+});
