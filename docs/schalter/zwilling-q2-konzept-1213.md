@@ -133,6 +133,28 @@ profil (file `zwilling_fakten`). La part « ce que la file porte d'autre » est 
 Aucun geste retiré ; pas de migration serveur. Fichiers : `zwillingRegler/q2/schlangeSchirme.js` (pur) et `q2/useSchlange.js` (neufs) ;
 `tagesbericht/components/MeinZwilling.jsx` (2 lignes modifiées, 1 ajoutée) ; `tagesbericht/components/NetzCockpit.jsx`
 (3 lignes modifiées, 0 ajoutée).
+**Suite t7 (13.12, lignes 144 + 188, ordre de la propriétaire : FAIT)** — même clé (q2_konzept + ein_zustand) : Mein Zwilling
+lit `zwilling_mein_zwilling_profil_lesen()` (migration additive `20261213731000`, numéro donné par Z1 ; inverse sans
+effacement). Même forme de réponse que la RPC d'hier ; **Schritte, Aufträge et Vertretung viennent de la file servie à mes
+profils** (la règle unique `zwilling_verteil_profile` + la Vertretung de profil, même filtre que `zwilling_fakten_lesen`) :
+· Schritte : les faits `kette_schritt_wartet` servis à moi, complétés depuis l'état (aufgabe_id, Funktion, nächster Schritt) ;
+  jamais paie/geld ; Frist effective comme hier.
+· Aufträge : miroir neuf dans la file (`quelle` ereignis, `regel` auftrag_offen) — destinataire = un profil : la ligne du
+  catalogue `7459117e5a` (« Auftrag der Leitung: Übernehmen ») restreinte au profil de l'étape (④ de 121300 : Abteilung de
+  la Funktion, sinon la besitzerRolle) ; jamais une Funktion du Tagesbericht comme destinataire, aucune table
+  fonction→profil neuve ; ni texte libre ni nom (titre « Auftrag an <Funktion> », référence = md5 tronqué) ; fermé quand il
+  est übernommen. « Übernehmen » reste jugé par Funktion (`tagesbericht_auftrag_uebernehmen`, aucun droit neuf) : un Auftrag
+  que la file me sert sans que je porte la Funktion s'affiche « Übernehmen nur durch Träger der Funktion », sans bouton.
+· Vertretung : celle de la file (`zwilling_vertretung`) — qui je couvre aujourd'hui, qui couvre mes profils ; des libellés
+  de profil, jamais une personne.
+**Reste nommé (règle Z1)** : ce que la RPC d'hier me donne par ma Funktion et que la file ne me sert pas (pas de ligne au
+catalogue, ou ligne d'un autre profil) reste affiché, marqué « über deine Funktion » — aucun geste retiré. Serveur sans la
+RPC neuve (ou clé éteinte au serveur) : la lecture d'hier. Les quatre rendus (classique, Premium, D1, Fokus) suivent la même
+règle. Fichiers : migration + inverse ; `zwillingRegler/q2/meinZwillingProfil.js` (neuf) ; `tagesbericht/repository.js` (une
+méthode) ; `MeinZwilling.jsx` (4 lignes modifiées, 0 ajoutée), `MeinZwillingPremium.jsx`, `MeinZwillingFokus.jsx`,
+`premium/MeinZwillingD1.jsx` (1 à 2 lignes modifiées, 0 ajoutée). Bancs : `src/__tests__/q2-t7-1213/l144-mein-zwilling-profil-pglite.test.js`
+(6/6), `tagesbericht/__tests__/t7-mein-zwilling-profil-1213.test.jsx` (7/7), `…-browser.test.js` (18/18 : std, Premium, D1 ;
+390, 1440, 2560 ; clair et sombre) — UTC et Berlin. Captures : `docs/z1-rapports/captures-l144-t7-1213/`.
 
 **AUS** (absente, « aus », mal écrite) : les trois sortes d'hier, au caractère près ; le Brett d'hier, au caractère près
 (aucune lecture du plan).
