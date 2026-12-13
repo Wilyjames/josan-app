@@ -172,11 +172,12 @@ Préparation seulement : rien n'est posé ni allumé par cette session.
    - `20261213691000` : HF4, `zwilling:verteilung_sofort_1213` (ligne 185) ;
    - `20261213627100` : t7, `zwilling:q5_t7_1213` — numéro antérieur, déjà fixé avant la règle ; à poser avec sa branche ;
    - `20261213730000` : N4, `zwilling:material_objekt_1213` (ligne 189) ;
-   - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000) ;
-   - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) ;
+   - `20261213730200` : t2, ligne 80 « par qui, quand » (ex-628000, renommée eb62a91b12) ;
+   - `20261213730300` : HF3, correction de 166 (annehmen sur le corps de t7 627100) — 2f3f253fb2 ;
    - `20261213730400` : HF3, reste de 166 (ablauf_ausfall, fahrgemeinschaft, neue Baustelle) ;
-   - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b) ; doit fixer search_path '' (audit t6 a7cb710e0a, Q7c) ;
-   - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — à poser APRÈS 730000 ;
-   - `20261213696150` : N1 (Q7c) — numéro antérieur, cité par Z1 ; à poser avec sa branche.
+   - `20261213730500` : HF1, ligne 11 (700000 est pris par F2b) ; renommée (3b75a51151) mais encore `search_path = public, pg_temp` : doit passer à search_path '' (audit t6 a7cb710e0a, Q7c) ;
+   - `20261213730600` : t3 (cité par t6, en attente) ;
+   - `20261213730700` : N4, rend la ligne n3_ereignis_start à zwilling_ereignis_melden, effacée par 730000 (audit t6 a7cb710e0a) — N4 40bf46ebee (corps de N3 661000 + clause material, search_path vide) — à poser APRÈS 730000 ;
+   - `20261213696150`, `20261213696200`, `20261213696300` : N1 (Q7c) — numéros antérieurs, cités par Z1 et t6 ; à poser avec sa branche.
 
 Q7c est rouge sur l'arbre fusionné tant que 730700, 730500 (corrigée) et 696150 ne sont pas versées : c'est voulu (Z1, 14:48).
