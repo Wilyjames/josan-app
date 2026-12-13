@@ -4,10 +4,8 @@
 //  fonctions et d'Abläufe, titres) ; aucun nom de personne, aucune donnée de paie.
 //   ① la clé : seul « an » (avec tagesbericht:netz) allume ; Leitung + Steuerung seulement
 //   ② la simulation est PURE : EL 38 → 27 sur les 18 étapes ; aucun Lohn touché ; un élément non « anwendbar » ne compte jamais
-//   ③ la carte : repliée = 0 appel ; « Vorschlag lesen » = 1 lecture ; seules les lignes « anwendbar » se cochent ; les autres
-//      disent leur raison (Lohn, quatre yeux) ; Durchspielen = 0 appel ; Übernehmen sans simulation / sans motif = 0 appel ;
-//      Übernehmen = EXACTEMENT 1 appel (choix, motif, stand lu, résumé de la simulation) puis 1 relecture ; changer le choix
-//      efface la simulation ; Verwerfen = 0 appel ; Zurücksetzen = 1 appel ; lecture illisible : « nicht gelesen »
+//   ③ (retiré par R214, 13.12.2026, clé zwilling:alt_rueckbau_1213 : la carte « Verteilung übernehmen » n'existe plus ;
+//      ses bancs de rendu partent avec elle ; ①, ② et ④ gardent la logique et le dépôt qui restent)
 //   ④ le dépôt : 55000 « durchspielen » / « ausgeschaltet » reconnus ; démo : aucun appel
 // ============================================================
 import fs from "node:fs";
@@ -15,9 +13,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 vi.mock("react", async (orig) => (await import("../../einsatzsteuerung/__tests__/mod-1111-mini.js")).reactMock(await orig()));
-import { createElement } from "react";
-import { zeichnen, zuruecksetzen, abbauen, ruhe } from "../../einsatzsteuerung/__tests__/mod-1111-mini.js";
-import VerteilungKarte from "../components/VerteilungKarte.jsx";
+import { zuruecksetzen, abbauen } from "../../einsatzsteuerung/__tests__/mod-1111-mini.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { VERTEILUNG_SCHALTER, VERTEILUNG_TEXT as T, verteilungAn, verteilungHier, verteilungSimulation, verteilungAnwendbar,
   verteilungGrundText } from "../zwillingVerteilung.js";
@@ -36,19 +32,6 @@ const lesung = (o = {}) => ({ an: true, heute: "2026-12-04", stand: o.stand || S
   versionen: o.versionen || [] });
 const KARTE = { "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an" };
 
-const attr = (r, a, w) => r.finde((k) => k.props && (w === undefined ? k.props[a] !== undefined : k.props[a] === w));
-const geste = (r, g) => attr(r, "data-verteilung-geste", g)[0];
-const repoMit = (o = {}) => ({
-  lesen: vi.fn(async () => (o.lesen === undefined ? lesung() : o.lesen)),
-  uebernehmen: vi.fn(async () => o.uebernehmen || { version: 1, angewendet: 35, eingestuft: 14, neu_einzustufen: 4 }),
-  zurueck: vi.fn(async () => o.zurueck || { version: 2, zurueck_auf: 1, zurueckgesetzt: 35 }),
-});
-const rufe = (p) => p.lesen.mock.calls.length + p.uebernehmen.mock.calls.length + p.zurueck.mock.calls.length;
-function montiert(repo) {
-  const el = createElement(VerteilungKarte, { modelle: MODELLE, funktionen: FUNKTIONEN, repo });
-  let r = zeichnen(el);
-  return { el, r, neu: async () => { await ruhe(); r = zeichnen(el); await ruhe(); return zeichnen(el); } };
-}
 
 beforeEach(() => { zuruecksetzen(); });
 afterEach(() => { abbauen(); schalterLeserSetzen(null); _bancVerteilungClientSetzen(null); });
@@ -109,107 +92,6 @@ describe("② la simulation (pure)", () => {
   });
 });
 
-describe("③ la carte", () => {
-  it("repliée 0 appel ; lire 1 ; cocher ; Durchspielen 0 ; Übernehmen exactement 1 puis relecture ; Zurücksetzen 1", async () => {
-    const p = repoMit();
-    const m = montiert(p);
-    expect(rufe(p)).toBe(0);
-    expect(attr(m.r, "data-verteilung", "liste")).toHaveLength(0);
-    await geste(m.r, "lesen").props.onClick();
-    let r = await m.neu();
-    expect(p.lesen).toHaveBeenCalledTimes(1);
-    expect(attr(r, "data-verteilung", "liste")).toHaveLength(1);
-    // les lignes : 42 cochables, 4 avec leur raison et sans case
-    const zeilen = attr(r, "data-verteilung-zeile");
-    expect(zeilen).toHaveLength(18 + 9 + 17 + 2);
-    expect(r.finde((k) => k.tag === "input" && k.props.type === "checkbox")).toHaveLength(42);
-    for (const [id, g] of Object.entries(SPERRE)) {
-      const z = attr(r, "data-verteilung-zeile", id)[0];
-      expect(z.props["data-grund"], id).toBe(g);
-      expect(r.text(z), id).toContain(g === "lohn" ? "Was zum Lohn geht, bleibt beim Lohn" : "Vier-Augen");
-    }
-    // Übernehmen n'existe pas avant la simulation
-    expect(geste(r, "uebernehmen")).toBeUndefined();
-    const vor = rufe(p);
-    geste(r, "durchspielen").props.onClick(); r = zeichnen(m.el);
-    expect(rufe(p)).toBe(vor);
-    expect(r.text(attr(r, "data-verteilung-satz")[0])).toContain("Einsatzleitung: 38 → 27 Schritte.");
-    expect(r.text(attr(r, "data-verteilung-netz")[0])).toContain("141 → 84");
-    // décocher une ligne : la simulation tombe, il faut rejouer
-    const box = (id) => attr(r, "data-verteilung-zeile", id)[0].kinder.find((k) => k.tag === "label").kinder.find((k) => k.tag === "input");
-    box("vertretung:qm").props.onChange(); r = zeichnen(m.el);
-    expect(attr(r, "data-verteilung", "ergebnis")).toHaveLength(0);
-    expect(geste(r, "uebernehmen")).toBeUndefined();
-    geste(r, "durchspielen").props.onClick(); r = zeichnen(m.el);
-    // sans motif : refusé, 0 appel
-    await geste(r, "uebernehmen").props.onClick(); r = zeichnen(m.el);
-    expect(p.uebernehmen).not.toHaveBeenCalled();
-    expect(r.text(attr(r, "data-verteilung-meldung")[0])).toBe(T.grund_fehlt);
-    attr(r, "data-verteilung-grund")[0].props.onChange({ target: { value: "Entlastung der Einsatzleitung" } }); r = zeichnen(m.el);
-    // « frei » : la confirmation est proposée, non cochée par défaut
-    expect(attr(r, "data-verteilung-frei")).toHaveLength(1);
-    await geste(r, "uebernehmen").props.onClick(); r = await m.neu();
-    expect(p.uebernehmen).toHaveBeenCalledTimes(1);
-    const arg = p.uebernehmen.mock.calls[0][0];
-    expect(arg.auswahl).toHaveLength(41);
-    expect(arg.auswahl).not.toContain("vertretung:qm");
-    for (const id of Object.keys(SPERRE)) expect(arg.auswahl).not.toContain(id);
-    expect(arg).toMatchObject({ grund: "Entlastung der Einsatzleitung", stand: STAND, freiBestaetigt: false });
-    expect(arg.ergebnis).toMatchObject({ art: "verteilung", stand: STAND, anzahl: 41, el_vorher: 38, el_nachher: 27 });
-    expect(p.lesen).toHaveBeenCalledTimes(2);   // relue après l'écriture
-    expect(r.text(attr(r, "data-verteilung-meldung")[0])).toContain("Übernommen (Version 1)");
-    expect(r.text(attr(r, "data-verteilung-meldung")[0])).toContain("4 Schritte bitte neu einstufen");
-    expect(p.zurueck).not.toHaveBeenCalled();
-    abbauen();
-    // Zurücksetzen : une version qui vaut, un motif, UN appel
-    const p2 = repoMit({ lesen: lesung({ versionen: [{ version: 1, art: "anwenden", anzahl: 41, grund: "x", geaendert_am: "2026-12-04T10:00:00Z", von_ich: true, gilt: true, zurueck_auf: null }] }) });
-    const m2 = montiert(p2);
-    await geste(m2.r, "lesen").props.onClick(); r = await m2.neu();
-    expect(attr(r, "data-verteilung-version", 1)[0].props["data-gilt"]).toBe("ja");
-    await geste(r, "zurueck").props.onClick(); r = zeichnen(m2.el);
-    expect(p2.zurueck).not.toHaveBeenCalled();   // sans motif
-    attr(r, "data-verteilung-grund")[0].props.onChange({ target: { value: "doch nicht" } }); r = zeichnen(m2.el);
-    await geste(r, "zurueck").props.onClick(); r = await m2.neu();
-    expect(p2.zurueck).toHaveBeenCalledTimes(1);
-    expect(p2.zurueck.mock.calls[0][0]).toEqual({ version: 1, grund: "doch nicht" });
-    expect(p2.uebernehmen).not.toHaveBeenCalled();
-    expect(r.text(attr(r, "data-verteilung-meldung")[0])).toBe(T.zurueckgesetzt);
-  });
-
-  it("Verwerfen 0 appel ; lecture illisible : « nicht gelesen », aucune liste ; refus serveur : message, rien d'autre", async () => {
-    const p = repoMit();
-    const m = montiert(p);
-    await geste(m.r, "lesen").props.onClick();
-    let r = await m.neu();
-    geste(r, "durchspielen").props.onClick(); r = zeichnen(m.el);
-    const vor = rufe(p);
-    geste(r, "verwerfen").props.onClick(); r = zeichnen(m.el);
-    expect(rufe(p)).toBe(vor);
-    expect(attr(r, "data-verteilung", "ergebnis")).toHaveLength(0);
-    expect(r.text(attr(r, "data-verteilung-meldung")[0])).toBe(T.verworfen);
-    abbauen();
-    for (const l of [{ fehler: "Keine Berechtigung", code: "42501" }, null, { an: false }]) {
-      zuruecksetzen();
-      const p2 = repoMit({ lesen: l });
-      const m2 = montiert(p2);
-      await geste(m2.r, "lesen").props.onClick(); r = await m2.neu();
-      expect(attr(r, "data-verteilung-nicht-gelesen").length, JSON.stringify(l)).toBe(1);
-      expect(attr(r, "data-verteilung", "liste")).toHaveLength(0);
-      expect(r.finde((k) => k.tag === "input")).toHaveLength(0);
-      abbauen();
-    }
-    zuruecksetzen();
-    const p3 = repoMit({ uebernehmen: { fehler: T.konflikt, code: "PT409" } });
-    const m3 = montiert(p3);
-    await geste(m3.r, "lesen").props.onClick(); r = await m3.neu();
-    geste(r, "durchspielen").props.onClick(); r = zeichnen(m3.el);
-    attr(r, "data-verteilung-grund")[0].props.onChange({ target: { value: "Entlastung" } }); r = zeichnen(m3.el);
-    await geste(r, "uebernehmen").props.onClick(); r = await m3.neu();
-    expect(p3.uebernehmen).toHaveBeenCalledTimes(1);
-    expect(p3.lesen).toHaveBeenCalledTimes(1);
-    expect(r.text(attr(r, "data-verteilung-meldung")[0])).toBe(T.konflikt);
-  });
-});
 
 describe("④ le dépôt", () => {
   it("les trois RPC et leurs paramètres ; 55000 reconnus ; jamais d'autre RPC", async () => {
