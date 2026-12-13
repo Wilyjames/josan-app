@@ -21,10 +21,10 @@ Statuts : **OK** · **PARTIEL** (manque nommé) · **MANQUE** (cause) · **RESTE
 | 178 | M3 pas de « fait » non vérifié | `docs/zwilling/MODULE-ETAPE5-1213.md` tenu par `satzStand` ; `modul-band-1213` › « la liste … ne marque « fait » aucune phrase non codée » | OK |
 | 179 | M4 fiche par clé | `docs/schalter/zwilling-alt-rueckbau-1213.md` présente | OK |
 | 180 | M4.1 table catalogue, RLS | `20261213030000` ; `katalog-verteilung-1213-pglite` (lecture directe 42501) | OK |
-| 181 | M4.1 UNE fonction de distribution serveur, avec Vertretung | `zwilling_verteilung` (030000:225, 121300:203) n'est appelée par **aucun** écran (seule mention dans src : un commentaire, `ueberall.js:12`) ; fix3 a posé une 2e règle serveur (`zwilling_glocke_ziele`) ; le banc `katalog-ueberall-1213-pglite` compare la même RÈGLE, pas la même FONCTION | **MANQUE** — écart d'audit A inchangé |
-| 182 | M4.1 les 4 mécanismes lisent cette fonction | Kompass/bande : profils bruts de `zwilling_katalog_stand`, Vertretung refaite en JS (`stand.js:71-90`) ; Meine Schritte : `zwilling_meine_ablaeufe` (règle à part, 121300:249) ; moteur du Netz : ne lit pas le catalogue | **MANQUE** — règle encore refaite en JS ; aucun lecteur de `zwilling_verteilung` |
+| 181 | M4.1 UNE fonction de distribution serveur, avec Vertretung — **CORRIGÉ** sous `zwilling:eine_verteilung_1213` (voir § suite) | `zwilling_verteilung` (030000:225, 121300:203) n'est appelée par **aucun** écran (seule mention dans src : un commentaire, `ueberall.js:12`) ; fix3 a posé une 2e règle serveur (`zwilling_glocke_ziele`) ; le banc `katalog-ueberall-1213-pglite` compare la même RÈGLE, pas la même FONCTION | **MANQUE** — écart d'audit A inchangé |
+| 182 | M4.1 les 4 mécanismes lisent cette fonction — **CORRIGÉ en partie** sous `zwilling:eine_verteilung_1213` : 3/4 (moteur du Netz : limite nommée) | Kompass/bande : profils bruts de `zwilling_katalog_stand`, Vertretung refaite en JS (`stand.js:71-90`) ; Meine Schritte : `zwilling_meine_ablaeufe` (règle à part, 121300:249) ; moteur du Netz : ne lit pas le catalogue | **MANQUE** — règle encore refaite en JS ; aucun lecteur de `zwilling_verteilung` |
 | 183 | M4.1 rattachement + rapport de couverture | `KATALOG-ABDECKUNG-1213.md:5-18` (46/46, 53/53, 2 incertains) | PARTIEL — signaux et les 132 ancres Glocke (fix3) non comptés |
-| 184 | M4.1 fin du masquage : l'étape d'argent à son titulaire | `tagesbericht_mein_zwilling_lesen` : dernière définition `20261208021500`, **aucune migration 1213 ne la touche** ; exclut toujours paie/geld (l. 109-110, 272-273) ; 121300:418 « paie et geld : jamais par le catalogue » ; aucun banc | **MANQUE** — écart d'audit A inchangé |
+| 184 | M4.1 fin du masquage : l'étape d'argent à son titulaire — **OK, prouvé** (mécanisme de 030000, banc neuf ; voir § suite) | `tagesbericht_mein_zwilling_lesen` : dernière définition `20261208021500`, **aucune migration 1213 ne la touche** ; exclut toujours paie/geld (l. 109-110, 272-273) ; 121300:418 « paie et geld : jamais par le catalogue » ; aucun banc | **MANQUE** — écart d'audit A inchangé |
 | 185 | M4.1 écran de réglage (Vorschlag, effet immédiat) | marque `VerteilungRegler.jsx:33,306,418` ; `katalog-verteilung-1213-schirm` › « … >Vorschlag< … » ; effet immédiat sur le poste qui règle (`laden.js:33-37`) | PARTIEL — les autres postes relisent en ≤ 5 min (`laden.js:12,47`), aucun abonnement |
 | 186 | M4.1 « Alles erledigt » vrai | `NetzCockpit.jsx:388` → `NetzLeerWahr` (`conceptReste/wahrheit.js:8-13`) ; `concept-reste-1213-schirm` › « rien n'attend mais un problème : plus de « Alles erledigt » » | OK sous `zwilling:concept_reste_1213` |
 | 187 | M4.1 vérification staging puis prod | local : `concept-reste-1213-rest` R9 | RESTE (confirmé : staging/prod à Z1) |
@@ -73,3 +73,23 @@ Les PARTIEL ci-dessus portent chacun leur manque nommé ; les plus petits correc
 189 (`objekt_art:"unterkunft"`), 190 (appelant de `lohnPruefKonstate` hors `src/modules/lohn/**` — sinon accord de la propriétaire), 193 (règles
 « System » depuis `client_fehler`), 195 (`vertrag`/`fristen` passés à `sollJeGliederVoll`), 210 (`{projekt, profil}` aux deux lecteurs),
 213 (setters titulaire/objectif sur l'Übersicht). Les objectifs de mesure sans source vont à la session MESURE.
+
+## Suite : les MANQUE traités (HF4, 13.12)
+
+- **184 — OK, prouvé (aucun code neuf nécessaire)** : le mécanisme existe depuis `20261213030000` (`zwilling_meine_ablaeufe`, l. 374
+  « les étapes paie / geld NE SONT PLUS MASQUÉES à leur titulaire : titre, nom de l'Ablauf, Frist ») ; audit A et le premier passage l'ont
+  manqué (ils regardaient `tagesbericht_mein_zwilling_lesen`, le chemin d'hier). Banc neuf
+  `src/modules/zwillingRegler/__tests__/katalog-geld-titulaire-1213-pglite.test.js` (clé `zwilling:katalog_verteilung_1213`) :
+  Eingangsrechnung et Tankbeleg (classés `geld`) arrivent à la Verwaltung / au Kraftstoff, titre, n°, Frist et rien d'autre ; un profil
+  hors ligne : rien ; avec `fix:nur_hauptprofil_1213` : le Träger résolu ; tables lohn* à l'octet avant/après, corps sans paie ; clé AUS
+  55000 — **5/5 UTC, 5/5 Berlin**. ⚠ À trancher par Z1 : le même mécanisme livre AUSSI les étapes `paie` (titre seul) à leur titulaire
+  (ex. `abwesenheit_ersatz`, déjà dans `katalog-verteilung-1213-pglite` ⑦) — c'est la décision de 030000, pas un changement HF4.
+- **181 / 182 — CORRIGÉ sous `zwilling:eine_verteilung_1213`** (migration `20261213690000`, fiche `docs/schalter/zwilling-eine-verteilung-1213.md`) :
+  `zwilling_katalog_stand()` livre `meine` = `zwilling_verteil_profile(moi)` (la règle unique, Träger résolu) ; `stand.js` (Kompass et
+  bande) la LIT au lieu de refaire les profils de réception avec le seul profil de session. Meine Schritte et les cloches la lisaient
+  déjà au serveur. Clé AUS : sortie à l'octet (prouvé contre le corps de 030000) ; garde HF2 respectée (ni droles, ni .drole, ni
+  hauptprofil ; appel par EXECUTE pour qu'un monde sans 121300 garde le plan d'hier). Bancs `eine-verteilung-1213-pglite` 5/5 et
+  `eine-verteilung-1213` 3/3, UTC et Berlin ; `hotfix-profil-1213-pglite` (HF2) et `katalog-verteilung-1213-pglite` verts ;
+  zwillingRegler + zwillingZustand + 45 gardes statiques de migrations : verts UTC = Berlin.
+  **Limite nommée (182 reste PARTIEL pour 1 mécanisme sur 4)** : le moteur des Abläufe du Netz distribue par Funktion et ne lit pas
+  le catalogue ; seul l'affichage de Meine Schritte le filtre (étape 8). Le brancher touche au moteur du Netz (N1 dessus).

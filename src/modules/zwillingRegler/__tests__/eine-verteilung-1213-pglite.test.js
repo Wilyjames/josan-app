@@ -107,7 +107,7 @@ describe("zwilling:eine_verteilung_1213 — la règle de distribution lue, plus 
     expect(code).not.toMatch(/\bdroles\b/);
     expect(code).not.toMatch(/\.drole\b/);
     expect(code).not.toMatch(/zwilling_hp_hauptprofil|zwilling_konto_profile/);
-    expect(code).toMatch(/zwilling_verteil_profile\(ich\)/);
+    expect(code).toMatch(/zwilling_verteil_profile\(\$1\)\)\)' into v_meine using ich/);
     expect(code).not.toMatch(/\b(delete|drop|truncate|alter table)\b/i);
   });
 

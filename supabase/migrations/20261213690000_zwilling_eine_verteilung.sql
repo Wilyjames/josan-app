@@ -31,17 +31,20 @@ returns jsonb language plpgsql stable security definer set search_path = '' as $
 declare
   ich uuid;
   v_tag date;
+  v_meine jsonb := '{}'::jsonb;
 begin
   ich := public.zwilling_buero_garde();
   v_tag := (now() at time zone 'Europe/Berlin')::date;
+  -- clé AN seulement, et par EXECUTE : clé AUS, le corps ne dépend d'aucune fonction de 121300 (même plan qu'hier)
+  if public.zwilling_eine_verteilung_an() then
+    execute 'select jsonb_build_object(''meine'', to_jsonb(public.zwilling_verteil_profile($1)))' into v_meine using ich;
+  end if;
   return jsonb_build_object(
     'zeilen', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'v', to_jsonb(k.profile)) order by k.id)
                           from public.zwilling_katalog k
                          where k.id in (select a.katalog_id from public.zwilling_anker a where a.art in ('regel', 'signal'))), '[]'::jsonb),
     'vertreten', public.zwilling_vertreten_von(ich, v_tag),
-    'gelesen_am', now())
-    || case when public.zwilling_eine_verteilung_an()
-            then jsonb_build_object('meine', to_jsonb(public.zwilling_verteil_profile(ich))) else '{}'::jsonb end;
+    'gelesen_am', now()) || v_meine;
 end;
 $$;
 revoke all on function public.zwilling_katalog_stand() from public, anon;
