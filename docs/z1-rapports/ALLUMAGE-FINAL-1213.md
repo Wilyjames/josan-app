@@ -34,7 +34,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 21 | `josan:wissen_kette_1213` | 1, 5, 8 ou 9 | — | oui (5 fichiers) | oui |  |
 | 22 | `ma:zwilling_einfach_1213` | — | — | oui (2 fichiers) | oui | côté Mitarbeiter (J2) |
 | 23 | `zwilling:concept_reste_1213` | 4, 13 ; 5 + 7 (drill premium) ; 10 (bande) | 170000 ✓ | oui (7 fichiers) | oui |  |
-| 24 | `zwilling:q6_konzept_1213` | 15 | 640100 **absente**, 640500 **absente** | oui (3 fichiers) | oui | pose 1 = tours 1 et 2 (code présent) ; le 3e tour (migrations 640100-640600) va en pose 2 |
+| 24 | `zwilling:q6_konzept_1213` | 15 | 640100 **absente**, 640700 **absente** | oui (3 fichiers) | oui | pose 1 = tours 1 et 2 (code présent) ; le 3e tour (migrations 640100-640700) va en pose 2 |
 | 28 | `zwilling:premium_ueberall_1213` | — | — | oui (12 fichiers) | oui | visuel |
 | 29 | `zwilling:digzw_premium_1213` | — | — | oui (3 fichiers) | oui | visuel |
 | 30 | `zwilling:fokus_premium_1213` | — | — | oui (2 fichiers) | oui | visuel |
@@ -64,7 +64,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 27 l | `zwilling:fristen_portee_1213` | 16 (fristen_wirken) | — | **absente** | **non** | HF4 (ligne 210) |
 | 27 k | `zwilling:q5_t7_1213` | 4 (ein_zustand) | — | **absente** | **non** | t7 (lignes Q5 : 347, puis 332-349) |
 
-Plus, en pose 2 : les migrations 640100 à 640600 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
+Plus, en pose 2 : les migrations 640100 à 640700 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
 
 ## Pose 2 — état exact sur la fusion
 
