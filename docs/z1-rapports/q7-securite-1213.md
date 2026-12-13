@@ -645,3 +645,31 @@ Méthode : chaque fonction redéfinie est comparée par script à sa **dernière
   - HF1 155 (@22bb0a23ff) : le module de paie n'est que lu ; le fait ne porte que le code d'anomalie, les rôles et un hash ; la règle `lohn_pruefung` est protégée au serveur (050000).
   - MESURE 49, 44-bis et 32-bis. MESURE a refusionné HF1 (fdaf832ef8) : sa copie de 730500 est maintenant la version à search_path vide, identique à 9eee633f37.
   - t3 730600, 3e commit (c55fbaa6d9) : `auth.uid() is null → 42501` en tête, plus strict.
+
+## Q7t — règle générale : chaque fonction re-posée part du DERNIER corps (demande Z1)
+
+**Banc neuf** `q7t-reposes-dernier-corps-pglite` (12 s) :
+- Le catalogue est relevé migration par migration sur toutes celles du 13.12, dans l'ordre officiel. Une re-pose par texte comme par greffe dynamique (`execute … pg_get_functiondef`) est vue.
+- Pour chaque changement d'une fonction, les lignes **ajoutées** par le changement précédent doivent se retrouver dans le corps **final**. Une perte réparée plus loin ne compte pas.
+- Les exceptions sont relues une à une et motivées dans le banc (`RELUES`).
+- Témoin : sans 730700 dans l'arbre fusionné, le banc rend rouge `zwilling_ereignis_melden | 730000 : perd « perform public.n3_ereignis_start(v_id) »`, puis vert une fois 730700 remise.
+
+**Balayage de la pose 2** (arbre fusionné, toutes les branches et toutes les corrections du jour) : 7 changements où une ligne de la re-pose précédente disparaît.
+
+Re-poses parties d'un corps **ancien**, toutes **déjà réparées** :
+- `zwilling_szenario_annehmen` · 640700 perd le PT409 de 627100 → réparé par 730300.
+- `zwilling_ereignis_melden` · 730000 perd `n3_ereignis_start` de 661000 → réparé par 730700.
+- `netz_verteilung_an` et `netz_motor_traeger` · 696000 avait pris la garde T16 → 696150 la rend. Le banc voit ce retour comme une « perte » des lignes de 696000 : il est voulu.
+
+Réécritures **voulues** (relues, en exception) :
+- `netz_motor_stufe` · t4 122000 : la ligne de la seule main est réécrite (`zwilling_alle_sinne_tx()`, clé lue une fois par instruction).
+- `zwilling_ereignis_profile` · 110500 : la garde santé s'élargit à `ausfall`, et lnb n'est plus destinataire d'une Krankmeldung (moins de données de santé, pas plus).
+- `zwilling_szenario_annehmen` · 730300 : la trace de 640700 est remplacée par celle de 627100, qui la contient.
+
+**Aucune autre re-pose ne repart d'un corps ancien.** Le banc est vert sur ma branche et sur l'arbre fusionné, en UTC et en Berlin.
+
+**Cas signalé par FUSION (N4 730000 × `zwilling_fakten_melden` × 121300) : non reproduit.**
+- Dans toutes les branches z1/*, `zwilling_fakten_melden` n'est définie que par 050000 et 730000 (git grep) ; 121300 ne la touche ni par texte ni par greffe (vérifié au catalogue).
+- 730000 = corps de 050000 plus la seule ligne « material ».
+- La règle « profil principal » de 121300 vit dans `zwilling_verteil_profile` / `zwilling_fakten_lesen` (côté lecture), que 730000 ne redéfinit pas.
+- Si HF1 740300 ajoute la règle à l'écriture, c'est un ajout, pas la réparation d'une perte : à auditer comme tel à sa poussée.
