@@ -4604,7 +4604,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -4749,7 +4749,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -4821,7 +4821,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -4920,7 +4920,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -5089,7 +5089,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -5166,7 +5166,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -5265,7 +5265,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -5334,7 +5334,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5479,7 +5479,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5556,7 +5556,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5655,7 +5655,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -5812,7 +5812,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -5889,7 +5889,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -5987,7 +5987,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"
@@ -14706,7 +14706,7 @@
     "anker": [
      "master-protokolle-leeren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren »"
    },
    "funktion": [
     "BE|master|master-protokolle-leeren"
@@ -14782,7 +14782,7 @@
     "anker": [
      "master-backup-mois-reouvert"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1407 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1408 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen »"
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
@@ -14855,7 +14855,7 @@
     "anker": [
      "master-dashboards-zuruecksetzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen »"
    },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
@@ -14937,7 +14937,7 @@
     "anker": [
      "master-baustellen-waisen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1517 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1518 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen »"
    },
    "funktion": [
     "BE|master|master-baustellen-waisen"

@@ -366,7 +366,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même appel décale de nouveau d'un cran : la porte n'est pas idempotente ; seul le cas sans entrée à partir de abBi n'écrit rien et rend 0",
-     "quelle": "src/modules/bestaetigung/repository.js:479"
+     "quelle": "src/modules/bestaetigung/repository.js:480"
     },
     {
      "porte": "bestaetigungRepository.bloeckeVerschieben",
@@ -376,7 +376,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_verschoben",
-     "quelle": "src/modules/bestaetigung/repository.js:420"
+     "quelle": "src/modules/bestaetigung/repository.js:421"
     },
     {
      "porte": "bestaetigungRepository.bloeckeVerschieben",
@@ -536,7 +536,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:540"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:541"
      },
      {
       "was": "état final",
@@ -573,7 +573,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:540"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:541"
      },
      "endzustand": "les deux décalages sont appliqués l'un après l'autre sur l'état frais (blocs à partir de 3, puis à partir de 5) ; sSeriell relit conf2 avant de rejouer la seconde mutation"
     }
@@ -37321,7 +37321,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/bestaetigung/repository.js:576"
+    "quelle": "src/modules/bestaetigung/repository.js:577"
    },
    "lesen": [
     {
@@ -37343,7 +37343,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/bestaetigung/repository.js:576"
+     "quelle": "src/modules/bestaetigung/repository.js:577"
     }
    ],
    "deckt": [
@@ -37478,7 +37478,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:594"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:595"
      },
      {
       "was": "état final",
@@ -37515,7 +37515,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:594"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:595"
      },
      "endzustand": "les deux rangées sont effacées de conf2 (Kasten 2 et Kasten 3) ; la seconde mutation, rejouée sur l'état frais, relit conf2 avant de réécrire"
     }
@@ -37570,7 +37570,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/bestaetigung/repository.js:444"
+    "quelle": "src/modules/bestaetigung/repository.js:445"
    },
    "lesen": [
     {
@@ -37592,7 +37592,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/bestaetigung/repository.js:444"
+     "quelle": "src/modules/bestaetigung/repository.js:445"
     }
    ],
    "deckt": [
