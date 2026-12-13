@@ -9,6 +9,7 @@
 //      les options sont classées par leur effet sur la boucle générale (écart MESURÉ au Soll, goulot double). Clé AUS : rien.
 //   ④ #3 · la boucle agit à partir de l'écart du goulot : levier proposé, lancé, remesuré ; « wirkt » / « wirkt nicht » →
 //      levier suivant / « Lücke geschlossen ». Clé AUS : rien à l'écran.
+//   ⑤ #10 · chaque maillon agit : sans exception qui l'aide, le levier du profil qui le tient, dans une vraie vue de l'app.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
@@ -245,9 +246,13 @@ describe("④ #3 · le régulateur agit à partir de l'écart, jusqu'à ce qu'il
     expect(s).toMatchObject({ stand: "wirkt", luecke: 25, start_luecke: 41 });
     s = S.schleifeSchritt(s, { kette: { engpass: null, engpassLuecke: null }, aus: [], jetzt: plus(96) });
     expect(s).toMatchObject({ stand: "geschlossen", luecke: 0 });
-    // plus aucun levier n'aide le goulot : dit, jamais inventé
-    const ohne = S.schleifeSchritt(null, { kette: LN(10), aus: ausnahmen([fall("kraftstoff_offen", "ailleurs")], { kette: LN(10) }), jetzt: T0 });
-    expect(ohne).toMatchObject({ stand: "ohne_hebel", hebel: null });
+    // aucune exception n'aide le goulot : le levier du profil qui tient le maillon (#10) ; tous essayés : « ohne_hebel », dit
+    const nurK = ausnahmen([fall("kraftstoff_offen", "ailleurs")], { kette: LN(10) });
+    const ohne = S.schleifeSchritt(null, { kette: LN(10), aus: nurK, jetzt: T0 });
+    expect(ohne).toMatchObject({ stand: "vorschlag", hebel: { regel: "glied:5", text: "LN freigeben", view: "ln" } });
+    const { HEBEL } = await import("../leitstand/ziele.js");
+    const alle = HEBEL.lnb.map((x) => `glied:5|${x.text}`);
+    expect(S.schleifeSchritt({ stand: "wirkt_nicht", glied: 5, versucht: alle }, { kette: LN(10), aus: nurK, jetzt: T0 })).toMatchObject({ stand: "ohne_hebel", hebel: null });
     // pas d'écart mesuré : rien à régler
     expect(S.schleifeSchritt(null, { kette: { engpass: null, engpassLuecke: null }, aus, jetzt: T0 }).stand).toBe("ruhig");
   });
@@ -274,5 +279,26 @@ describe("④ #3 · le régulateur agit à partir de l'écart, jusqu'à ce qu'il
       const src = fs.readFileSync(path.resolve(__dirname, "..", f), "utf8");
       expect(src, f).toMatch(/\{r\.bilanz \? <RegelSchleife kette=\{kette\} aus=\{aus\}/);   // r.bilanz n'existe que clé AN
     }
+  });
+});
+
+describe("⑤ #10 · chaque maillon agit pour le Zwilling", () => {
+  it("les 7 maillons : un levier du profil qui les tient, ligne d'action réelle allant à ce profil, ouvert dans une vraie vue", async () => {
+    await lade({ [Q1]: "an" });
+    const { DROLE_LABEL, ansichtenVon } = await import("../../../lib/roles.js");
+    const ALLE = new Set(Object.keys(DROLE_LABEL).flatMap((d) => ansichtenVon(d)));
+    const { gliedHebel, GLIED_VIEW } = await import("../q1Konzept/regelschleife.js");
+    const { GLIEDER } = await import("../stundenKette.js");
+    for (const g of GLIEDER) {
+      const x = gliedHebel(g.nr);
+      expect(x, g.label).toBeTruthy();
+      expect(ALLE.has(x.view), `${g.label} → ${x.view}`).toBe(true);
+      expect(x.view).toBe(GLIED_VIEW[g.nr]);
+      expect(BY.get(x.katalog).art, g.label).not.toBe("meldung");
+      expect(BY.get(x.katalog).v, g.label).toContain(g.profil);
+    }
+    // et chaque règle d'exception (les conditions, leurs modules) : chaque option est une vraie vue (banc #10 d'hier, relancé ici)
+    const { OPTIONEN } = await import("../leitstand/ausnahmen.js");
+    for (const liste of Object.values(OPTIONEN)) for (const [, v] of liste) expect(ALLE.has(v), v).toBe(true);
   });
 });
