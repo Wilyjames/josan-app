@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { Held, Kennzahl, Teil, Marke, Leer, Filter } from "../premium/leitstandBausteine.jsx";
 import { ReglerHuelle } from "./ZielePremium.jsx";
+import { farbeAn } from "../farbePremium.js";
 import { uebersicht, verlaufGruppen, VERLAUF_ARTEN } from "./modell.js"; import { Titulare, ZieleJeProfil } from "../conceptReste/ReglerReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C-reste (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const berlinHeute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
@@ -19,6 +20,7 @@ export function UebersichtPremium({ daten }) {
   const m = useMemo(() => daten.matrix || [], [daten]);
   const u = useMemo(() => uebersicht(m), [m]);
   const zeilen = m.filter((x) => filter === "alle" || (filter === "abwesend" ? x.abwesend : !x.vertretung));
+  const farbe = farbeAn();
   if (!m.length) {
     return <ReglerHuelle anker="zwilling.regler.premium.uebersicht"><Leer ikon="leer" titel={tt("Noch keine Einstellung zu zeigen")} text={tt("Sobald Profile Konten haben, steht hier die ganze Einstellung auf einer Seite.")} /></ReglerHuelle>;
   }
@@ -47,7 +49,8 @@ export function UebersichtPremium({ daten }) {
                 <li key={x.profil} className="zr-ue-zeile" data-matrix={x.profil} {...(x.abwesend ? { "data-abwesend": "" } : {})}>
                   <span className="zr-ue-profil"><b>{tt(profilName(x.profil))}</b>{x.abwesend ? <small><Marke ton="warn">{tt("heute abwesend")}</Marke></small> : null}</span>
                   {conceptResteAn() ? <span><span className="zr-schmal-label">{tt("Getragen von")} </span><Titulare profil={x.profil} konten={x.konten} /></span> : <span><span className="zr-schmal-label">{tt("Konten")} </span><b>{x.konten}</b></span>}
-                  <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zpl-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>
+                  {farbe ? <span className="zr-ue-vertretung"><span className="zr-schmal-label">{tt("Vertretung")}: </span>{x.vertretung ? <span className="zr-mit-vertretung">{tt(profilName(x.vertretung))}</span> : <span className="zr-ohne-vertretung">{tt("Keine Vertretung")}</span>}</span>
+                    : <span className="zr-ue-vertretung">{x.vertretung ? <><span className="zr-schmal-label">{tt("Vertretung")}: </span>{tt(profilName(x.vertretung))}</> : <span className="zpl-leise" title={tt("keine Vertretung")}><span className="zr-schmal-label">{tt("Vertretung")}: </span>—</span>}</span>}
                   <span><span className="zr-schmal-label">{tt("Fristen")} </span><b>{x.fristen}</b></span>
                   <span className="zr-ue-zeilen">
                     <span><span>{Object.entries(st).map(([s, n]) => `${tt("Stufe")} ${s}: ${n}`).join(" · ") || tt("keine Stufen")}</span><b>{x.zeilen} {tt("Zeilen")}</b></span>

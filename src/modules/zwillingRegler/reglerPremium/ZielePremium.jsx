@@ -17,6 +17,8 @@ import { ketteBerechnen, standText } from "../kettePremium/wahrheit.js";
 import { PremiumStil, Held, Teil, Balken, Marke, Trend, Aufklapper, Leer } from "../premium/leitstandBausteine.jsx";
 import { prozent, anteil, std, signiert } from "../premium/zahlen.js";
 import { REGLER_CSS } from "./stil.js";
+import { farbeAn, ZP_FARBE_TOKENS } from "../farbePremium.js";
+import { REGLER_FARBE_CSS } from "./farbeStil.js";
 import { Zp } from "../premium/Teile.jsx";
 import { ketteZiele, ablaufZiele, gesamtziel, ruhigText } from "./modell.js";
 import KettenZielBand from "./KettenZielBand.jsx";
@@ -27,7 +29,8 @@ const DETAILS_MAX = 12;   // les objectifs actifs dont on lit la tendance et le 
 
 /** Le cadre commun : la racine `.zp` du kit D1 (langage partagé avec HF4 et D1), puis `.zpl` (pièces du Leitstand/Regler). */
 export function ReglerHuelle({ children, anker }) {
-  return <Zp data-regler=""><div className="zpl" data-anker={anker}><PremiumStil /><style>{REGLER_CSS}</style>{children}</div></Zp>;
+  const farbe = farbeAn();   // Z1 FARBE-R (13.12) : zwilling:farbe_premium_1213 — AUS : ni attribut ni feuille, le rendu d'hier à l'octet
+  return <Zp data-regler=""><div className="zpl" data-anker={anker} {...(farbe ? { "data-zp-farbe": "" } : {})}><PremiumStil /><style>{REGLER_CSS}</style>{farbe ? <style>{ZP_FARBE_TOKENS + REGLER_FARBE_CSS}</style> : null}{children}</div></Zp>;
 }
 
 function ZielZeile({ z, oeffnen }) {

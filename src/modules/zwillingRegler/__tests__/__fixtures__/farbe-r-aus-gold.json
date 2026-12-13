@@ -1,0 +1,34 @@
+{
+ "ziele": {
+  "laenge": 68266,
+  "sha256": "c9e1ef8e88373e927695e8395024aa4984d16401f36dde6e07db6cb04af07ca5"
+ },
+ "glieder": {
+  "laenge": 77391,
+  "sha256": "528ac79d1c3247944858dcefb621fc6e6ec4b952848a75eddbe98399eb9a401c"
+ },
+ "fristen": {
+  "laenge": 74397,
+  "sha256": "75a612d3d5cca1238c5e84c1e09391fcf17e9a741d4b69fa3a75a564bb7509b5"
+ },
+ "szenarien": {
+  "laenge": 69705,
+  "sha256": "f20b57eefcbb4dfd0787984277d5297ebd7ec4a23aeb9793d2d132b50d15c5b8"
+ },
+ "vergleich": {
+  "laenge": 69302,
+  "sha256": "423959bad7c70626cb1b1fd1524fdc57dc80a1077b6c08ddb3408451124a1e19"
+ },
+ "autonomie": {
+  "laenge": 65159,
+  "sha256": "7406192592b693e0350ec79117e9f3cbc3357dfb7f875dc135120a0d419fb4e6"
+ },
+ "uebersicht": {
+  "laenge": 184694,
+  "sha256": "ec7cd443ccd9bd96e9328de4568f28787cfbda0f38ca1533d19b19e08917c203"
+ },
+ "verlauf": {
+  "laenge": 67620,
+  "sha256": "f03c52dbcf3d80517c6dd29cf20f1b9817c80ffe12f071f51e7eb8cc94013847"
+ }
+}

@@ -1,7 +1,7 @@
 // ============================================================
 //  Z1 · HOTFIX 3 (13.12.2026) — SCÈNE « Regler & Simulation » AVANT / APRÈS (captures). DONNÉES INVENTÉES, aucun réseau.
 //  La page du menu « Regler » (ReglerAnsicht), comme la capture de la prod, sous la VRAIE feuille de l'app.
-//  ?tab=ziele|glieder|fristen|szenarien|vergleich|autonomie|uebersicht|verlauf|ziel (les trois du Regler complet : clés de fix2 allumées) · ?premium=1 (zwilling:regler_premium_1213)
+//  ?tab=ziele|glieder|fristen|szenarien|vergleich|autonomie|uebersicht|verlauf|ziel (les trois du Regler complet : clés de fix2 allumées) · ?premium=1 (zwilling:regler_premium_1213) · ?farbe=1 (zwilling:farbe_premium_1213, FARBE-R) · ?reste=1 (Titulare)
 //  ?wahr=1 (fix:stundenkette_wahrheit_1213, HF1) · ?dark=1 · ?leer=1 (états vides) · ?fehler=1 (échec) · ?drole=lohn (sans droits)
 //  ?ab=1 (Szenarien : A et B marqués) · ?sim=1 (Szenarien : Ersatz durchgespielt ; Ziel : variante durchgespielt) · ?auf=1 (Ziele : tout déplié)
 // ============================================================
@@ -13,6 +13,7 @@ import { _readFromFuerBank } from "../../../../data/backendFlag.js";
 import { setDurchfuehrung, setBestaetigungsTor } from "../../../../lib/woche.js";
 import { ReglerAnsicht } from "../../etape7/ReglerSeite.jsx";
 import { leitstandLeserSetzen } from "../../leitstand/laden.js";
+import { _titulareSetzen } from "../../conceptReste/reglerReste.js";
 import * as K from "../hotfix-kette-1213.welt.js";
 import * as R from "../hotfix-regler-1213.welt.js";
 import KATALOG from "../../../../../docs/ZWILLING-1213/KATALOG-1213.json";
@@ -22,8 +23,12 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", "tagesbericht:design": "an",
   "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an",
-  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}) };
+  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("farbe") === "1" ? { "zwilling:farbe_premium_1213": "an" } : {}), ...(q.get("reste") === "1" ? { "zwilling:concept_reste_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}) };
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
+// ?reste=1 : qui tient chaque profil (comptes INVENTÉS du monde local ; un compte sans nom, comme le serveur l'écrit : « Ohne Namen »)
+if (q.get("reste") === "1") _titulareSetzen(R.PROFILE.map((p, i) => ({ profil: p, titulare: [
+  ...(i % 4 === 3 ? [] : [{ name: i % 3 === 0 ? "Konto Nordbaustelle-Langname (erfunden)" : `Konto ${String.fromCharCode(65 + i)} (erfunden)`, abwesend: p === "fuhrpark" }]),
+  ...(i % 5 === 1 ? [{ name: "Ohne Namen", abwesend: false }] : []), ...(i % 6 === 2 ? [{ name: `Konto ${String.fromCharCode(80 + i % 10)} (erfunden)`, abwesend: false }] : []) ] })));
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 // comme en prod (HF1) : la porte de Bestätigung branchée, et un état de Durchführung VIDE posé au démarrage
 setBestaetigungsTor(K.bestaetigungsTor());

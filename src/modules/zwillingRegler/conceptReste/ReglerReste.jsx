@@ -13,6 +13,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useTitulare, dossierLesen, dossierAlsVerlauf } from "./reglerReste.js";
 import { Wahl, VerlaufPremium } from "../reglerPremium/index.jsx";
 import ReglerMatrixZiele from "./ReglerMatrixZiele.jsx";
+import { farbeAn } from "../farbePremium.js";
 
 const profilText = (p) => tt(DROLE_LABEL[p] || p || "");
 const zeit = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
@@ -28,6 +29,8 @@ const BREIT = `
 `;
 export function ReglerBreit() { return <style>{BREIT}</style>; }
 
+/** Le serveur écrit « Ohne Namen » pour un compte sans nom (migration 20261213170000) ; l'écran dit « Konto ohne Namen ». */
+const ohneNamen = (n) => { const t = String(n == null ? "" : n).trim(); return !t || /^ohne namen?$/i.test(t); };
 /** R10 : qui tient le profil. `liste` : bancs et scènes ; sinon la lecture commune. */
 export function Titulare({ profil, konten = null, liste = undefined }) {
   const gelesen = useTitulare(liste === undefined);
@@ -37,7 +40,8 @@ export function Titulare({ profil, konten = null, liste = undefined }) {
     <span className="zrr-tit" data-anker="zwilling.regler.titulare" data-profil={profil}>
       <style>{CSS}</style>
       {z ? (z.titulare.length
-        ? z.titulare.map((x, i) => <span key={i} title={x.name} {...(x.abwesend ? { "data-abwesend": "" } : {})}>{x.name}{x.abwesend ? ` · ${tt("abwesend")}` : ""}</span>)
+        ? z.titulare.map((x, i) => { const ohne = farbeAn() && ohneNamen(x.name); const name = ohne ? tt("Konto ohne Namen") : x.name;   // Z1 FARBE-R : zwilling:farbe_premium_1213 — AUS : le nom tel que le serveur l'écrit
+          return <span key={i} title={name} {...(x.abwesend ? { "data-abwesend": "" } : {})} {...(ohne ? { "data-zp-ohne-name": "" } : {})}>{name}{x.abwesend ? ` · ${tt("abwesend")}` : ""}</span>; })
         : <em>{tt("Niemand trägt dieses Profil")}</em>)
         : t && t.fehler ? <small>{konten != null ? `${konten} ${tt(konten === 1 ? "Konto" : "Konten")} · ` : ""}{tt("Namen nicht gelesen")}</small>
           : <small>{konten != null ? `${konten} ${tt(konten === 1 ? "Konto" : "Konten")}` : "–"}</small>}
