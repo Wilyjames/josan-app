@@ -112,7 +112,7 @@ describe("② le Soll déduit", () => {
     const kette = { luecke: 30, glieder: GLIEDER.map((g, i) => ({ ...g, gemessen: i < 5, wirksam: [100, 90, 80, 80, 70][i] ?? null, verlust: [0, 10, 10, 0, 10][i] ?? 0 })) };
     const soll = { 2: { wert: 1 }, 3: { wert: 0.97 }, 4: { wert: 0.97 }, 5: { wert: 0.95 } };
     const p = profilSollAusGesamt(kette, soll, [{ profil: "qm", stunden: 10 }]);
-    expect(p.einsatzleiter.soll_h).toBeCloseTo(100 + 97 + 97, 1);
+    expect(p.einsatzleiter.soll_h).toBeCloseTo(97, 1);   // son dernier maillon (4), jamais une somme
     expect(p.einsatzleiter.verlust_h).toBe(20);
     expect(p.lnb.soll_h).toBe(95);
     const summe = Object.values(p).reduce((s, x) => s + x.gewicht, 0);

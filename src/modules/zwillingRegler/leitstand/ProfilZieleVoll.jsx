@@ -27,12 +27,14 @@ const STAND = Object.freeze({
 });
 const h = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 1 })} h`;
 const EINHEIT = { werktage: "Werktage", tage: "Tage", stunden: "Std." };
+const EINHEIT_1 = { werktage: "Werktag", tage: "Tag", stunden: "Std." };
+const einh = (s) => tt((Number(s.wert) === 1 ? EINHEIT_1 : EINHEIT)[s.einheit] || s.einheit);
 const schwelleText = (s) => {
   if (!s) return null;
-  if (s.art === "vor_woche") return `${s.wert} ${tt(EINHEIT[s.einheit] || s.einheit)} ${tt("vor Wochenbeginn")}`;
+  if (s.art === "vor_woche") return `${s.wert} ${einh(s)} ${tt("vor Wochenbeginn")}`;
   if (s.art === "wochenende") return tt("bis Wochenende");
-  if (s.art === "nach_woche") return `${s.wert} ${tt(EINHEIT[s.einheit] || s.einheit)} ${tt("nach der Woche")}`;
-  return `${tt("nach")} ${s.wert} ${tt(EINHEIT[s.einheit] || s.einheit)}`;
+  if (s.art === "nach_woche") return `${s.wert} ${einh(s)} ${tt("nach der Woche")}`;
+  return `${tt("nach")} ${s.wert} ${einh(s)}`;
 };
 
 const CSS = `
@@ -75,7 +77,7 @@ const CSS = `
 .zpv-ruhe{display:flex;align-items:center;gap:var(--tbd-s3);padding:var(--tbd-s4);border-radius:var(--tbd-r-l);background:var(--tbd-ok-fl);color:var(--tbd-ok);font-size:var(--tbd-t-sm);font-weight:600}
 .zpv-hinweis{margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted)}
 .zpv-hebel{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 10px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-xs);color:var(--tbd-body);overflow-wrap:anywhere}
+.zpv-hebel li{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:30px;padding:4px 12px;border:1px solid var(--tbd-line-weich);border-radius:999px;background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-body);overflow-wrap:anywhere}
 .zpv-hebel li[data-ohne]{border-style:dashed;color:var(--tbd-muted)}
 @media(max-width:640px){.zpv-karte{padding:var(--tbd-s4)}.zpv-last strong{font-size:var(--tbd-t-xl)}}
 @media(pointer:coarse){.zpv-aktion{min-height:var(--tap,48px)}}

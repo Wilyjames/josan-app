@@ -80,6 +80,7 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
     }
     const nach = ketteVoll([wocheOhne(ctx.week, weg)], { ...(ctx.opt || {}), vorschau: true });
     const zeilen = ketteZeilen(vor, nach);
+    if (art === "ausfall_personal") zeilen[0].simuliert = zeilen[0].heute;   // la commande reste : seule la personne manque
     if (art === "ausfall_personal") zeilen.push({ key: "offen", label: "Schichten ohne Person", einheit: "", heute: 0, simuliert: Math.max(0, zeilen[3].heute - zeilen[3].simuliert), hoeherBesser: false });
     return { art, zeilen, betroffen: [...betroffen].filter(Boolean).sort() };
   }

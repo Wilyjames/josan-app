@@ -14,7 +14,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { BUERO_PROFILE } from "../stand.js";
-import { GLIEDER, SOLL_QUELLEN } from "../stundenKette.js";
+import { GLIEDER } from "../stundenKette.js";
 import { FRISTEN_KATALOG, fristGefunden } from "./fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
@@ -24,6 +24,9 @@ import { zeitraumFenster } from "./ausnahmen.js";
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
 const zahl = (x) => (x == null ? "—" : new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(x));
 const profilName = (p) => DROLE_LABEL[p] || p;
+const QK = Object.freeze({ leitung: "von der Leitung", vertrag: "aus dem Vertrag", fristen: "aus Fristen", gesamt: "aus dem Gesamt-Soll", historie: "bester gehaltener Wert", start: "Startwert" });
+const EINZAHL = Object.freeze({ werktage: "Werktag", tage: "Tag", stunden: "Stunde" });
+const einheitText = (n, e) => tt(Number(n) === 1 ? EINZAHL[e] : (EINHEITEN.find(([k]) => k === e) || [e, e])[1]);
 const ARTEN = Object.freeze([["objektiv", "Ziel"], ["schritt", "Schritt"], ["relance", "Erinnerung"], ["vorwarnung", "Vorwarnung"], ["veraltet", "Veraltet nach"]]);
 const PORTEES = Object.freeze([["firma", "Firma"], ["projekt", "Projekt"], ["profil", "Profil"]]);
 const EINHEITEN = Object.freeze([["werktage", "Werktage"], ["tage", "Tage"], ["stunden", "Stunden"]]);
@@ -70,7 +73,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
   };
   return (
     <>
-      <p className="zrg-hinweis">{tt("Jede Frist in fünf Sorten und drei Reichweiten. Die genaueste gewinnt: Profil vor Projekt vor Firma. Ohne Einstellung gilt der Wert von gestern.")}</p>
+      <p className="zrg-hinweis">{tt("Jede Frist in fünf Sorten und drei Reichweiten. Die genaueste gewinnt: Profil vor Projekt vor Firma. Ohne Einstellung gilt der Standard.")}</p>
       <section className="zrg-block" data-anker="zwilling.regler.fristen">
         <h3>{tt("Bekannte Fristen")}</h3>
         <ul className="zrg-liste">
@@ -78,10 +81,13 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
             const eigene = liste.filter((x) => x.art === f.art && (f.element.includes("<") ? /#\d$/.test(x.element) : x.element === f.element));
             return (
               <li key={`${f.art}:${f.element}`} className="zrg-zeile" data-frist={`${f.art}:${f.element}`}>
-                <div className="zrg-oben"><span className="zrg-marke" data-ton="info">{tt(ARTEN.find(([k]) => k === f.art)[1])}</span><span className="zrg-meta">{tt(f.wo)}</span></div>
-                <h4>{f.element.includes("<") ? tt("Schritt eines Ablaufs") : f.element}</h4>
-                <span className="zrg-meta">{tt("Gestern")}: {f.hier == null ? tt("die Frist des Modells") : `${zahl(f.hier)} ${tt(EINHEITEN.find(([k]) => k === f.einheit)[1])}`}
-                  {eigene.length ? ` · ${tt("eingestellt")}: ${eigene.map((x) => `${tt(PORTEES.find(([k]) => k === x.portee)[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(profilName(x.portee_ref)) : x.portee_ref}` : ""} ${zahl(Number(x.wert))} ${tt(EINHEITEN.find(([k]) => k === x.einheit)[1])}`).join(" · ")}` : ""}</span>
+                <div className="zrg-oben"><span className="zrg-marke" data-ton="info">{tt(ARTEN.find(([k]) => k === f.art)[1])}</span><span className="zrg-meta">{tt(f.wo.split(": ")[0])}</span></div>
+                <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--tbd-s3)", minWidth: 0 }}>
+                  <h4 style={{ minWidth: 0, overflowWrap: "anywhere" }}>{tt(f.wo.split(": ").slice(1).join(": ") || f.wo)}</h4>
+                  <b style={{ whiteSpace: "nowrap", fontSize: "var(--tbd-t-lg)", fontVariantNumeric: "tabular-nums", color: eigene.length ? "var(--tbd-gold-tief)" : "var(--tbd-ink)" }}>
+                    {eigene.length ? `${zahl(Number(eigene[0].wert))} ${einheitText(eigene[0].wert, eigene[0].einheit)}` : f.hier == null ? tt("wie im Modell") : `${zahl(f.hier)} ${einheitText(f.hier, f.einheit)}`}</b>
+                </div>
+                <span className="zrg-meta">{eigene.length ? eigene.map((x) => `${tt("eingestellt")} · ${tt(PORTEES.find(([k]) => k === x.portee)[1])}${x.portee_ref ? ` ${x.portee === "profil" ? tt(profilName(x.portee_ref)) : x.portee_ref}` : ""}: ${zahl(Number(x.wert))} ${einheitText(x.wert, x.einheit)}`).join(" · ") + (f.hier != null ? ` · ${tt("Standard")} ${zahl(f.hier)} ${einheitText(f.hier, f.einheit)}` : "") : tt("Standard — noch nichts eingestellt")}</span>
                 {!f.element.includes("<") ? <div className="zrg-reihe"><button type="button" className="zrg-knopf" onClick={() => { setArt(f.art); setElement(f.element); setEinheit(f.einheit); }}>{tt("Einstellen")}</button></div> : null}
               </li>
             );
@@ -91,7 +97,7 @@ export function FristenTab({ daten, P, melden, neu, start = null }) {
       <section className="zrg-block" data-anker="zwilling.regler.frist.form">
         <h3>{tt("Frist einstellen")}</h3>
         <ul className="zrg-chips" aria-label={tt("Sorte")}>{ARTEN.map(([k, l]) => <li key={k}><button type="button" className="zrg-chip" aria-pressed={art === k} onClick={() => { setArt(k); setElement(""); }}>{tt(l)}</button></li>)}</ul>
-        {vorschlaege.length ? <ul className="zrg-chips" aria-label={tt("Element")}>{vorschlaege.map((f) => <li key={f.element}><button type="button" className="zrg-chip" aria-pressed={element === f.element} onClick={() => { setElement(f.element); setEinheit(f.einheit); }}>{f.element}</button></li>)}</ul> : null}
+        {vorschlaege.length ? <ul className="zrg-chips" aria-label={tt("Element")}>{vorschlaege.map((f) => <li key={f.element}><button type="button" className="zrg-chip" aria-pressed={element === f.element} onClick={() => { setElement(f.element); setEinheit(f.einheit); }}>{tt(f.wo.split(": ").slice(1).join(": ") || f.element)}</button></li>)}</ul> : null}
         <input className="zrg-eingabe" type="text" value={element} onChange={(e) => setElement(e.target.value)} placeholder={tt(art === "schritt" ? "Modell#Schritt, z. B. aufnahme#2" : "Element")} aria-label={tt("Element")} />
         <ul className="zrg-chips" aria-label={tt("Reichweite")}>{PORTEES.map(([k, l]) => <li key={k}><button type="button" className="zrg-chip" aria-pressed={portee === k} onClick={() => { setPortee(k); setRef(""); }}>{tt(l)}</button></li>)}</ul>
         {portee === "profil" ? <ul className="zrg-chips" aria-label={tt("Profil")}>{BUERO_PROFILE.map((p) => <li key={p}><button type="button" className="zrg-chip" aria-pressed={ref === p} onClick={() => setRef(p)}>{tt(profilName(p))}</button></li>)}</ul> : null}
@@ -130,15 +136,23 @@ export function GliederTab({ daten, lesen = null, zuFrist = () => {} }) {
             <li key={g.nr} className="zrg-zeile" data-glied={g.key}>
               <div className="zrg-oben"><span className="zrg-marke" data-ton="info">{g.nr}. {tt(g.label)}</span><span className="zrg-meta">{tt(profilName(g.profil))} · {tt(g.modul)}</span>
                 {s && s.nieErreicht ? <span className="zrg-marke" data-ton="warn">{tt("nie erreicht")}</span> : null}{s && s.vorschlag != null ? <span className="zrg-marke" data-ton="ok">{tt("enger möglich")}</span> : null}</div>
-              <span className="zrg-meta">{tt("Ist (letzte Wochen)")}: {w.length ? w.slice(-4).map(pz).join(" · ") : tt("noch kein Verlauf")}</span>
-              <span className="zrg-meta">{tt("Soll")}: {s ? `${pz(s.wert)} · ${tt(SOLL_QUELLEN.find((q) => q.key === s.quelle).label)}` : "—"} · {tt("erreichbar")}: {s && s.erreichbar != null ? pz(s.erreichbar) : tt("zu wenig Verlauf")}</span>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "var(--tbd-s2)", margin: "var(--tbd-s2) 0" }} data-kennzahlen="">
+                {[["Ist", w.length ? pz(w[w.length - 1]) : "—", "letzte Woche"], ["Soll", s ? pz(s.wert) : "—", s ? QK[s.quelle] : ""], ["Erreichbar", s && s.erreichbar != null ? pz(s.erreichbar) : "—", s && s.erreichbar != null ? "Historie" : "zu wenig Verlauf"]].map(([t, v, u]) => (
+                  <div key={t} style={{ minWidth: 0, padding: "var(--tbd-s2) var(--tbd-s3)", border: "1px solid var(--tbd-line-weich)", borderRadius: "var(--tbd-r)", background: "var(--tbd-bg)" }}>
+                    <div style={{ fontSize: "var(--tbd-t-xs)", fontWeight: 650, color: "var(--tbd-muted)" }}>{tt(t)}</div>
+                    <div style={{ fontSize: "var(--tbd-t-lg)", fontWeight: 700, color: "var(--tbd-ink)", fontVariantNumeric: "tabular-nums" }}>{v}</div>
+                    <div style={{ fontSize: 11, color: "var(--tbd-muted)", overflowWrap: "anywhere" }}>{tt(u)}</div>
+                  </div>
+                ))}
+              </div>
+              {w.length > 1 ? <span className="zrg-meta">{tt("Verlauf")}: {w.slice(-4).map(pz).join(" · ")}</span> : null}
               <ul className="zrg-ergebnis">
                 {(GLIED_PARAMETER[g.nr] || []).map((p) => {
                   const f = fristGefunden(p.art, p.element, {}, fristen);
                   return (
                     <li key={`${p.art}:${p.element}`}>
                       <span>{tt(p.text)}<br /><small className="zrg-meta">{tt("wirkt auf")}: {p.wirkt.map((n) => tt(GLIEDER[n - 1].label)).join(", ")}</small></span>
-                      <span>{f ? `${zahl(Number(f.wert))} ${tt(EINHEITEN.find(([k]) => k === f.einheit)[1])}` : `${zahl(p.hier)} ${tt(EINHEITEN.find(([k]) => k === p.einheit)[1])} (${tt("gestern")})`}
+                      <span>{f ? <b>{zahl(Number(f.wert))} {einheitText(f.wert, f.einheit)}</b> : <>{zahl(p.hier)} {einheitText(p.hier, p.einheit)} <small className="zrg-meta">({tt("Standard")})</small></>}
                         {" "}<button type="button" className="zrg-knopf" onClick={() => zuFrist({ art: p.art, element: p.element, einheit: p.einheit })}>{tt("Frist einstellen")}</button></span>
                     </li>
                   );
@@ -218,13 +232,14 @@ export function VergleichTab({ daten, P, lesen = null }) {
       {erg ? (
         <section className="zrg-block" data-anker="zwilling.regler.vergleich.ergebnis">
           <h3>{tt("Ergebnis nebeneinander")}</h3>
-          <ul className="zrg-ergebnis">
-            <li><b>{tt("Messgröße")}</b><b>{tt("Heute")} · A · B</b></li>
-            {erg.map((z) => (
-              <li key={z.key}><span>{tt(z.profil ? profilName(z.label) : z.label)}</span>
-                <span>{zahl(z.heute)} · <span className="zrg-delta" data-ton={z.besser === "a" ? "gut" : z.besser === "b" ? "schlecht" : ""}>{zahl(z.a)}</span> · <span className="zrg-delta" data-ton={z.besser === "b" ? "gut" : z.besser === "a" ? "schlecht" : ""}>{zahl(z.b)}</span></span></li>
-            ))}
-          </ul>
+          <div role="table" aria-label={tt("Ergebnis nebeneinander")} style={{ display: "grid", gridTemplateColumns: "minmax(0,1.6fr) repeat(3,minmax(0,1fr))", columnGap: "var(--tbd-s3)", rowGap: 0, minWidth: 0 }}>
+            {["Messgröße", "Heute", "A", "B"].map((x, i) => <b key={x} role="columnheader" style={{ padding: "6px 0", fontSize: "var(--tbd-t-xs)", color: "var(--tbd-muted)", textAlign: i ? "right" : "left" }}>{tt(x)}</b>)}
+            {erg.map((z) => [
+              <span key={`${z.key}:l`} role="cell" style={{ padding: "10px 0", borderTop: "1px solid var(--tbd-line-weich)", fontSize: "var(--tbd-t-sm)", overflowWrap: "anywhere" }}>{tt(z.profil ? profilName(z.label) : z.label)}</span>,
+              <span key={`${z.key}:h`} role="cell" style={{ padding: "10px 0", borderTop: "1px solid var(--tbd-line-weich)", textAlign: "right", fontVariantNumeric: "tabular-nums", color: "var(--tbd-body)" }}>{zahl(z.heute)}</span>,
+              ...["a", "b"].map((k) => <b key={`${z.key}:${k}`} role="cell" className="zrg-delta" data-ton={z.besser === k ? "gut" : z.besser && z.besser !== k ? "schlecht" : ""} style={{ padding: "10px 0", borderTop: "1px solid var(--tbd-line-weich)", textAlign: "right", fontSize: "var(--tbd-t-md)", fontVariantNumeric: "tabular-nums" }}>{zahl(z[k])}</b>),
+            ])}
+          </div>
         </section>
       ) : null}
     </>

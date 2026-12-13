@@ -16,7 +16,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { GLIEDER, SOLL_QUELLEN, bedingungenMessen, sollJeGlied, frische, frischeText } from "../stundenKette.js";
+import { SOLL_QUELLEN, bedingungenMessen, sollJeGlied, frische, frischeText } from "../stundenKette.js";
 import { REGEL_ANKER } from "../anker.js";
 import { katalogProfileFuerRegel } from "../stand.js";
 import { ketteVoll, verlusteJeGlied, anteileAusHistorie, sollJeGliederVoll, profilSollAusGesamt } from "./kette.js";
@@ -28,7 +28,6 @@ export const LS_TITEL = "Leitstand";
 const nf = (x, d = 1) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: d }).format(x);
 const fmt = (h) => (h == null ? "—" : `${nf(h)} h`);
 const pz = (a) => `${nf(a * 100)} %`;
-const QK = Object.freeze({ leitung: "Leitung", vertrag: "Vertrag", fristen: "Fristen", gesamt: "Gesamt-Soll", historie: "Historie", start: "Startwert" });
 const profilName = (p) => DROLE_LABEL[p] || p;
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
 
@@ -53,8 +52,7 @@ const CSS = `
 .zlv-kachel>small{font-size:11px;line-height:1.35;color:var(--tbd-muted);overflow-wrap:anywhere}
 .zlv-kachel[data-ton=gefahr]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}.zlv-kachel[data-ton=gefahr]>b{color:var(--tbd-gefahr)}
 .zlv-kachel[data-ton=warn]>b{color:var(--tbd-warn)}.zlv-kachel[data-ton=ok]>b{color:var(--tbd-ok)}
-.zlv-kette{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s2);margin:0;padding:0;list-style:none;min-width:0}
-@container zlv (min-width:620px){.zlv-kette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zlv-kette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2);margin:0;padding:0;list-style:none;min-width:0}
 @container zlv (min-width:860px){.zlv-kette{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container zlv (min-width:1100px){.zlv-kette{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .zlv-kette>li{display:flex;min-width:0}
@@ -69,7 +67,7 @@ const CSS = `
 .zlv-ist[data-leer]{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
 .zlv-verl{font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-gefahr);font-variant-numeric:tabular-nums}.zlv-verl[data-null]{color:var(--tbd-ok)}
 .zlv-meta{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
-.zlv-marke{display:inline-flex;align-items:center;min-height:20px;max-width:100%;padding:0 7px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:11px;font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zlv-marke{display:inline-flex;align-items:center;min-height:24px;max-width:100%;padding:0 9px;border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-card);font-size:12px;font-weight:600;color:var(--tbd-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zlv-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
 .zlv-marke[data-ton=info]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zlv-marke[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
@@ -114,7 +112,7 @@ const CSS = `
 .zlv-bed li[data-rot] b{color:var(--tbd-gefahr)}.zlv-bed li[data-leer] b{color:var(--tbd-muted);font-weight:600}
 .zlv-balken{position:relative;height:6px;border-radius:999px;background:var(--tbd-line-weich);overflow:hidden;margin-top:4px}
 .zlv-balken>i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--tbd-gold)}
-@media(max-width:640px){.zlv.tb-modul[data-design]{padding:var(--tbd-s4)}.zlv-kachel>b{font-size:var(--tbd-t-lg)}}
+@media(max-width:640px){.zlv.tb-modul[data-design]{padding:var(--tbd-s4)}.zlv-kachel>b{font-size:var(--tbd-t-lg)}.zlv-glied{padding:10px;gap:4px}.zlv-ist{font-size:var(--tbd-t-md)}}
 @media(pointer:coarse){.zlv-knopf,.zlv-feld,.zlv-zeit button{min-height:44px}}
 `;
 
@@ -168,7 +166,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
     if (anker && a.erste && a.erste.id != null) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
     if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null });
   };
-  const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0 || g.soll_h > 0).sort((a, b) => b.gewicht - a.gewicht);
+  const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
   const ZR = ZEITRAEUME.find((z) => z.key === zeitraum) || ZEITRAEUME[1];
 
   return (
@@ -190,7 +188,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
           <li key={k.key} className="zlv-kachel" data-kachel={k.key} data-ton={k.ton}>
             <span>{tt(k.titel)}</span>
             <b>{k.wert == null ? tt("nicht gemessen") : k.einheit ? fmt(k.wert) : tt(k.wert)}</b>
-            <small>{tt(k.unter)} · {tt(frischeText(f))}</small>
+            <small>{tt(k.unter)}</small>
           </li>
         ))}
       </ul>
@@ -297,7 +295,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
                 <li key={g.p} data-profil={g.p} style={{ flexDirection: "column", alignItems: "stretch" }}>
                   <span style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><span>{tt(profilName(g.p))}</span><b>{pz(g.gewicht)}</b></span>
                   <span className="zlv-balken" aria-hidden="true"><i style={{ width: `${Math.round(g.gewicht * 100)}%` }} /></span>
-                  <small className="zlv-leer">{g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)} · ` : ""}{g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}` : ""}{g.blockiert_h ? ` · ${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""}</small>
+                  <small className="zlv-leer">{[g.soll_h ? `${tt("Soll")} ${fmt(g.soll_h)}` : "", g.verlust_h ? `${tt("Verlust")} ${fmt(g.verlust_h)}` : "", g.blockiert_h ? `${tt("blockiert")} ${fmt(g.blockiert_h)}` : ""].filter(Boolean).join(" · ")}</small>
                 </li>
               ))}
             </ul>
@@ -308,7 +306,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
               const ohneRegel = b.key === "system";
               return (
                 <li key={b.key} data-bedingung={b.key} {...(b.faelle ? { "data-rot": "" } : ohneRegel ? { "data-leer": "" } : {})}>
-                  <span>{tt(b.label)}<small>{tt(profilName(b.profil))}</small></span>
+                  <span>{tt(b.label)}{tt(profilName(b.profil)) !== tt(b.label) ? <small>{tt(profilName(b.profil))}</small> : null}</span>
                   <b>{ohneRegel && !b.faelle ? tt("nicht gemessen") : !b.faelle ? tt("in Ordnung") : b.stunden != null ? `${fmt(b.stunden)} ${tt("blockiert")}` : `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}`}</b>
                 </li>
               );

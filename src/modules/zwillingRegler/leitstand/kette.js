@@ -41,7 +41,7 @@ export const aktiveProjekte = (projekte) => (Array.isArray(projekte) ? projekte 
 /** → { stunden, quelle: "lv" | "projekt" } | null. */
 export function projektSoll(projekt) {
   if (!projekt) return null;
-  let lv = null;
+  let lv;
   try { lv = sollLvGruppen(projekt); } catch { lv = null; }
   if (lv && Number(lv.sollGesamt) > 0) return { stunden: R1(Number(lv.sollGesamt)), quelle: "lv" };
   const s = projekt.sollStunden && typeof projekt.sollStunden === "object" ? Object.values(projekt.sollStunden).map(num).filter((x) => x != null && x > 0) : [];
@@ -51,7 +51,7 @@ export function projektSoll(projekt) {
 
 /** La part d'une semaine (lundi ISO) dans le Zeitraum du projet, en jours ouvrés. null : Zeitraum inconnu. */
 export function wochenAnteil(projekt, montag) {
-  let par = {};
+  let par;
   try { par = trackerParameter(projekt) || {}; } catch { par = {}; }
   const von = txt(par.beginn).slice(0, 10), bis = txt(par.ende).slice(0, 10);
   if (!isoOk(von) || !isoOk(bis) || bis < von || !isoOk(montag)) return null;
@@ -305,8 +305,9 @@ export function profilSollAusGesamt(kette, soll = {}, bedingungen = []) {
     const s = soll[g.nr];
     const o = (out[g.profil] ||= { soll_h: 0, ist_h: 0, verlust_h: 0, gewicht: 0, glieder: [] });
     o.glieder.push(g.nr);
-    if (s && basis != null) o.soll_h = R1(o.soll_h + (sollJeGlied(basis, s.wert) || 0));
-    o.ist_h = R1(o.ist_h + (g.wirksam || 0));
+    // le Soll et l'Ist du profil : ceux de son DERNIER maillon (ce qu'il doit livrer), jamais une somme de maillons
+    if (s && basis != null) o.soll_h = sollJeGlied(basis, s.wert) || 0;
+    o.ist_h = g.wirksam || 0;
     o.verlust_h = R1(o.verlust_h + (g.verlust || 0));
   }
   for (const b of bedingungen || []) {
