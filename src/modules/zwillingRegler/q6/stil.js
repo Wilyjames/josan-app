@@ -29,4 +29,10 @@ export const EINSTELLEN_CSS = `
 .zqh small{font-size:var(--tbd-t-xs);color:var(--tbd-muted);overflow-wrap:break-word}
 .zqh-fehler{color:var(--tbd-gefahr) !important}
 @container zpl (max-width:420px){.zqe-el{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "wert" "tun" "wahl"}.zqe-el-tun{padding-top:4px}}
+/* 15.14 : le titulaire nommé */
+.zqe-traeger{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--tbd-s2);margin:0;font-size:var(--tbd-t-xs);color:var(--tbd-muted);min-width:0;overflow-wrap:anywhere}
+.zqe-traeger b{font-weight:700;color:var(--tbd-ink)}
+.zqe-traeger span{padding:2px 8px;border-radius:999px;background:var(--tbd-line-weich);color:var(--tbd-ink)}
+.zqe-traeger span[data-abwesend]{color:var(--tbd-warn)}
+.zqe-traeger span[data-leer]{background:none;padding:0;color:var(--tbd-gefahr)}
 `;

@@ -43,6 +43,7 @@ export function leitstandPorten(rpc = echtesRpc) {
     ersatzOffen: () => t("zwilling_ersatz_offene", {}),   // Q6 16.3 (clé zwilling:q6_konzept_1213) : les Ausfälle ouverts, trois options chacun
     vorausblickFakten: (wochen = 8) => t("zwilling_vorausblick_fakten", { p_wochen: wochen }),   // Q6 16.6 : la prévision tirée de la file
     vorwarnungMelden: () => t("zwilling_vorwarnung_melden", {}),   // Q6 annexe 6 : un préavis avant l'écart (frist aujourd'hui / demain)
+    titulare: () => t("zwilling_q6_titulare", {}),   // Q6 15.14 : qui porte chaque profil (Leitung ; noms, absent sans motif)
     historieSchreiben: (montag, glieder) => t("zwilling_kette_woche_schreiben", { p_montag: montag, p_glieder: glieder }),
     async sollSetzen({ ziel, geste, wert = null, einheit = null, abgeleitet = null }) {
       const r = await t("zwilling_leitstand_soll_setzen", { p_ziel: ziel, p_geste: geste, p_wert: wert, p_einheit: einheit, p_abgeleitet: abgeleitet });

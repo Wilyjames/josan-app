@@ -8,7 +8,7 @@
 //   ⑤ une Schicht confirmée n'est jamais défaite : aucune option planifiée ce jour-là, rien n'est écrit
 //   ⑥ depuis un fait « ausfall » (référence hachée, aucun nom) : la case est retrouvée, les mêmes options
 //   ⑦ inverse : portes fermées, données intactes
-//  DONNÉES INVENTÉES (comptes de banc _welt.js ; noms de personnes fictifs, sans personne réelle).
+//  DONNÉES INVENTÉES (comptes de banc _welt.js ; Mitarbeiter désignés par leur rôle de banc, aucun nom de personne).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -56,32 +56,32 @@ const WOCHE = {
   tag: TAG, monday: "2026-12-13T23:00:00.000Z",
   blocks: [
     { a: "Musterstraße 1", rn: "", t: Array(7).fill("Baustelle Nord (erfunden)"), d: UHR(),
-      p: [zeile({ 1: "Ausfall Anton" }), zeile({ 1: "Belegt Berta" }), zeile({ 3: "Nein Emil", 4: "Wartet Frieda" })], m: [] },
+      p: [zeile({ 1: "MA Ausfall" }), zeile({ 1: "MA Belegt" }), zeile({ 3: "MA Nein", 4: "MA Wartet" })], m: [] },
     { a: "Musterweg 2", rn: "", t: Array(7).fill("Baustelle Süd (erfunden)"), d: UHR(),
-      p: [zeile({ 2: "Frei Hugo" })], m: [] },
+      p: [zeile({ 2: "MA Frei 1" })], m: [] },
   ],
 };
 const SIPO = ["SiPo Sicherungsposten"];
 const STAMMDATEN = { mitarbeiter: [
-  { id: "m1", name: "Ausfall Anton", funktionen: SIPO },
-  { id: "m2", name: "Belegt Berta", funktionen: SIPO },
-  { id: "m3", name: "Urlaub Dora", funktionen: SIPO },
-  { id: "m4", name: "Nein Emil", funktionen: SIPO },
-  { id: "m5", name: "Wartet Frieda", funktionen: SIPO },
-  { id: "m6", name: "Kran Gustav", funktionen: ["Kranfahrer"] },
-  { id: "m7", name: "Frei Hugo", funktionen: SIPO },
-  { id: "m8", name: "Frei Ida", funktionen: SIPO },
-  { id: "m9", name: "Frei Jonas" },
-  { id: "m10", name: "Frei Karla", funktionen: ["SiPo"] },
+  { id: "m1", name: "MA Ausfall", funktionen: SIPO },
+  { id: "m2", name: "MA Belegt", funktionen: SIPO },
+  { id: "m3", name: "MA Urlaub", funktionen: SIPO },
+  { id: "m4", name: "MA Nein", funktionen: SIPO },
+  { id: "m5", name: "MA Wartet", funktionen: SIPO },
+  { id: "m6", name: "MA Kran", funktionen: ["Kranfahrer"] },
+  { id: "m7", name: "MA Frei 1", funktionen: SIPO },
+  { id: "m8", name: "MA Frei 2", funktionen: SIPO },
+  { id: "m9", name: "MA Frei 3" },
+  { id: "m10", name: "MA Frei 4", funktionen: ["SiPo"] },
 ] };
 const CONF2 = {
-  [`${TAG}_belegt berta`]: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: "2026-12-10T08:00:00Z" } } },
-  [`${TAG}_frei hugo`]: { schichten: { "b1:t2:p0": { st: "bestaetigt", ts: "2026-12-10T08:00:00Z" } } },
-  [`${TAG}_nein emil`]: { schichten: { "b0:t3:p2": { st: "abgelehnt", ts: "2026-12-10T08:00:00Z" } } },
+  [`${TAG}_ma belegt`]: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: "2026-12-10T08:00:00Z" } } },
+  [`${TAG}_ma frei 1`]: { schichten: { "b1:t2:p0": { st: "bestaetigt", ts: "2026-12-10T08:00:00Z" } } },
+  [`${TAG}_ma nein`]: { schichten: { "b0:t3:p2": { st: "abgelehnt", ts: "2026-12-10T08:00:00Z" } } },
 };
 const ANTRAEGE = [
-  { id: "a1", typ: "urlaub", status: "genehmigt", mitarbeiterId: "m3", name: "Urlaub Dora", von: "2026-12-14", bis: "2026-12-18", grund: "privat (erfunden)" },
-  { id: "a2", typ: "krank", status: "abgelehnt", mitarbeiterId: "m8", name: "Frei Ida", von: "2026-12-15", bis: "2026-12-15" },
+  { id: "a1", typ: "urlaub", status: "genehmigt", mitarbeiterId: "m3", name: "MA Urlaub", von: "2026-12-14", bis: "2026-12-18", grund: "privat (erfunden)" },
+  { id: "a2", typ: "krank", status: "abgelehnt", mitarbeiterId: "m8", name: "MA Frei 2", von: "2026-12-15", bis: "2026-12-15" },
 ];
 const optionen = (H, a = [TAG, 0, 1, 0], k = "chefin") =>
   H.als(k, "select public.zwilling_ersatz_optionen($1, $2::int, $3::int, $4::int) r", a);
@@ -150,14 +150,14 @@ describe("④ ersatzFuer côté serveur", () => {
     expect(r.grund).toBeNull();
     expect(r.schicht).toEqual({ tag: TAG, block: 0, tagnr: 1, pi: 0, datum: "2026-12-15",
       baustelle: "Baustelle Nord (erfunden)", funktion: "SiPo", uhrzeit: "07:00-16:00", stunden: 9 });
-    // Hugo est libre ce jour mais a déjà 9 h : il passe après les trois semaines vides (ordre des Stammdaten ensuite)
-    expect(r.optionen.map((o) => o.name)).toEqual(["Frei Ida", "Frei Jonas", "Frei Karla"]);
+    // « MA Frei 1 » est libre ce jour mais a déjà 9 h : il passe après les trois semaines vides (ordre des Stammdaten ensuite)
+    expect(r.optionen.map((o) => o.name)).toEqual(["MA Frei 2", "MA Frei 3", "MA Frei 4"]);
     expect(r.weitere).toBe(1);
     expect(r.optionen[0]).toMatchObject({ rang: 1, ma_id: "m8", funktion_passt: true, schichten_beruehrt: 0,
       woche_einsaetze_vorher: 0, woche_einsaetze_danach: 1, woche_stunden_vorher: 0, woche_stunden_danach: 9 });
     expect(r.optionen[0].text).toBe("Übernimmt die Schicht (9 Std.) · keine andere Schicht wird verschoben · Woche danach 9 Std. in 1 Einsätzen");
     expect(r.ausgeschlossen).toEqual({ funktion: 1, eingeplant: 1, abwesend: 1, abgelehnt: 1, wartend: 1 });
-    expect(J(r)).not.toMatch(/privat|urlaub|krank|Urlaub Dora/);
+    expect(J(r)).not.toMatch(/privat|urlaub|krank|MA Urlaub/);
   });
 
   it("une case vide de semaine inconnue ou hors grille : nommée, sans exception", async () => {
@@ -185,7 +185,7 @@ describe("⑤ une Schicht confirmée n'est jamais défaite", () => {
       const r = await optionen(H, [TAG, 0, 1, pi]);
       const amTag = new Set(WOCHE.blocks.flatMap((b) => b.p.map((z) => z[1] && z[1][1]).filter(Boolean)));
       for (const o of r.optionen) expect(amTag.has(o.name), o.name).toBe(false);
-      expect(r.optionen.map((o) => o.name)).not.toContain("Belegt Berta");
+      expect(r.optionen.map((o) => o.name)).not.toContain("MA Belegt");
     }
     expect(await Promise.all([`plan:week:${TAG}`, "state:conf2", "state:antraege", "app:stammdaten"].map(H.kvLesen))).toEqual(vorher);
     expect((await H.q("select count(*)::int n from public.zwilling_fakten"))[0].n).toBe(faktenVorher);
@@ -202,7 +202,7 @@ describe("⑥ depuis un fait « ausfall »", () => {
     const r = await H.als("chefin", "select public.zwilling_ersatz_fuer_fakt($1) r", [`ereignis:ausfall:schicht:${ref}`]);
     expect(r.fakt).toBe(`ereignis:ausfall:schicht:${ref}`);
     expect(r.schicht).toMatchObject({ tag: TAG, block: 0, tagnr: 1, pi: 0 });
-    expect(r.optionen.map((o) => o.name)).toEqual(["Frei Ida", "Frei Jonas", "Frei Karla"]);
+    expect(r.optionen.map((o) => o.name)).toEqual(["MA Frei 2", "MA Frei 3", "MA Frei 4"]);
 
     const fremd = kurzHash("woanders|1|b9:t1:p9");
     await H.q(`insert into public.zwilling_fakten (id, quelle, herkunft, regel, objekt_art, objekt_ref, titel, frist, schwere)
@@ -223,7 +223,7 @@ describe("⑥ depuis un fait « ausfall »", () => {
     expect(Array.isArray(liste)).toBe(true);
     expect(liste.length).toBeLessThanOrEqual(5);
     const e = liste.find((x) => x.fakt === "ereignis:ausfall:schicht:ohne-frist");
-    expect(e.ergebnis.optionen.map((o) => o.name)).toEqual(["Frei Ida", "Frei Jonas", "Frei Karla"]);
+    expect(e.ergebnis.optionen.map((o) => o.name)).toEqual(["MA Frei 2", "MA Frei 3", "MA Frei 4"]);
     expect(liste.some((x) => x.fakt === "ereignis:ausfall:schicht:zu")).toBe(false);
     expect(await H.als("ma", "select public.zwilling_ersatz_offene() r")).toBe("42501");
   });

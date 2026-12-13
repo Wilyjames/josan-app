@@ -3,7 +3,7 @@
 //   ① AN : chaque Ausfall ouvert, ses trois remplaçants calculés par le serveur, leur effet, les exclusions comptées
 //      (jamais un motif), UN bouton vers le Wochenplan ; personne de libre : dit ; aucun <select>, aucune date
 //   ② AUS (absente, « aus », « AN ») : l'écran d'hier à l'octet ; la lecture n'appelle pas le serveur et ne pose pas la clé
-//  DONNÉES INVENTÉES (hotfix-regler-1213.welt.js ; noms fictifs).
+//  DONNÉES INVENTÉES (hotfix-regler-1213.welt.js ; Mitarbeiter désignés par leur rôle de banc).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createElement as h } from "react";
@@ -31,7 +31,7 @@ const opt = (rang, name) => ({ rang, name, ma_id: `m${rang}`, funktion_passt: tr
 const ERSATZ = [
   { fakt: "ereignis:ausfall:schicht:aaaa", frist: "2026-12-15", ergebnis: {
     grund: null, schicht: { tag: "kw51", block: 0, tagnr: 1, pi: 0, datum: "2026-12-15", baustelle: "Baustelle Nord (erfunden)", funktion: "SiPo", uhrzeit: "07:00-16:00", stunden: 9 },
-    optionen: [opt(1, "Frei Ida"), opt(2, "Frei Jonas"), opt(3, "Frei Karla")], weitere: 1,
+    optionen: [opt(1, "MA Frei 2"), opt(2, "MA Frei 3"), opt(3, "MA Frei 4")], weitere: 1,
     ausgeschlossen: { funktion: 1, eingeplant: 1, abwesend: 1, abgelehnt: 1, wartend: 1 } } },
   { fakt: "ereignis:ausfall:schicht:bbbb", frist: "2026-12-16", ergebnis: {
     grund: "niemand_frei", schicht: { tag: "kw51", block: 1, tagnr: 2, pi: 0, datum: "2026-12-16", baustelle: "Baustelle Süd (erfunden)", funktion: "SiPo", uhrzeit: null, stunden: null },
@@ -52,7 +52,7 @@ describe("① AN : trois options prêtes", () => {
     expect(x).toContain('data-anker="zwilling.leitstand.ersatz"');
     expect(x).toContain("Ausfall · drei Optionen bereit");
     expect(x).toContain("Baustelle Nord (erfunden) · Di 15.12. · SiPo · 07:00-16:00");
-    for (const n of ["Frei Ida", "Frei Jonas", "Frei Karla"]) expect(x).toContain(n);
+    for (const n of ["MA Frei 2", "MA Frei 3", "MA Frei 4"]) expect(x).toContain(n);
     expect(x).toContain("keine andere Schicht wird verschoben");
     expect(x).toContain("1 weitere frei · 1 schon eingeplant · 1 abwesend · 1 haben abgelehnt · 1 warten auf Bestätigung · 1 andere Funktion");
     expect(x).toContain("Niemand ist frei, ohne eine andere Schicht zu verschieben.");

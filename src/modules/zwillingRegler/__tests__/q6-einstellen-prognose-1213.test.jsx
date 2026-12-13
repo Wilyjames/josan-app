@@ -3,7 +3,7 @@
 //   ① 16.4 / 16.6 « une seule carte, du fait à la prévision » : modèle (fait = exception la plus chère ; prévision =
 //      même cause sur les Schichten planifiées de la semaine prochaine ; sans plan : « keine Prognose ») ;
 //   ② la carte dans le Leitstand premium (AN) ; AUS : aucune trace ;
-//   ③ 15.14 / 15.15 « Einstellen » : ≤ 3 éléments par profil, maillon principal = celui qui perd le plus ;
+//   ③ 15.14 / 15.15 « Einstellen » : ≤ 3 éléments par profil, maillon principal = celui qui perd le plus ; titulaire nommé (④) ;
 //   ④ l'onglet dans le Regler (AN) sans <select> ni date ; AUS : le Regler d'hier au caractère près.
 //  DONNÉES INVENTÉES (hotfix-regler-1213.welt.js).
 // ============================================================
@@ -122,6 +122,24 @@ describe("④ l'onglet « Einstellen » du Regler", () => {
     expect(n.length).toBe(15);
     for (const k of n) expect(k).toBeLessThanOrEqual(3);
     expect((x.match(/data-element="/g) || []).length).toBe(n.reduce((a, b) => a + b, 0));
+  });
+  it("15.14 : le titulaire nommé (Leitung) — noms et « abwesend » sans motif ; sans réponse : le nombre de comptes", async () => {
+    const { W } = await lade({ ...BASIS, [Q6]: "an" });
+    const E = (await import("../q6/Einstellen.jsx")).default;
+    const daten = W.lesen(true);
+    const p0 = daten.matrix[0].profil, p1 = daten.matrix[1].profil;
+    const titulare = [{ profil: p0, titulare: [{ name: "Konto A (erfunden)", abwesend: false }, { name: "Konto B (erfunden)", abwesend: true }] }, { profil: p1, titulare: [] }];
+    const mit = r(h(E, { daten, P: { autonomieLesen: async () => ({ zeilen: [] }) }, titulareStart: titulare, porten: {} }));
+    sauber(mit);
+    expect(mit).toContain('data-anker="zwilling.regler.einstellen.titulare"');
+    expect(mit).toContain("Getragen von");
+    expect(mit).toContain("Konto A (erfunden)");
+    expect(mit).toContain("Konto B (erfunden) · abwesend");
+    expect(mit).toContain("niemand — das Profil ist unbesetzt");
+    const ohne = r(h(E, { daten, P: { autonomieLesen: async () => ({ zeilen: [] }) }, porten: {} }));
+    sauber(ohne);
+    expect(ohne).not.toContain("zwilling.regler.einstellen.titulare");
+    expect(ohne).toContain(`<b>Konten</b><span>${daten.matrix[0].konten}</span>`);
   });
   it("AUS (absente, « aus », « AN ») : pas d'onglet, le Regler d'hier au caractère près", async () => {
     const ohne = await panel(BASIS);
