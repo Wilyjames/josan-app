@@ -88,7 +88,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, lesen = n
             <ul className="zpr-ziele">
               {r.ziele.map((x) => (
                 <li key={x.id} data-ziel={x.id} data-stand={x.stand} data-quelle={x.gesamt ? "gesamt" : undefined}>
-                  <span>{tt(x.text)}{x.gesamt ? <small className="zpr-gesamt">{tt("Gemessen auf der gesamten Liste – der Fall liegt bei einem anderen Profil.")}</small> : null}</span>
+                  <span>{tt(x.text)}{x.gesamt ? <small className="zpr-gesamt">{tt(x.stand === "nicht_gemessen" ? "Der Fall liegt bei einem anderen Profil – von hier aus nicht messbar." : "Gemessen auf der gesamten Liste – der Fall liegt bei einem anderen Profil.")}</small> : null}</span>
                   <span className="zpr-stand" data-ton={STAND[x.stand].ton}>
                     {x.stand === "abweichung" ? (x.stunden != null ? `${x.geschaetzt ? "≈ " : ""}${h(x.stunden)}` : `${x.faelle} ${tt(x.faelle === 1 ? "Fall" : "Fälle")}`) : tt(STAND[x.stand].text)}
                   </span>

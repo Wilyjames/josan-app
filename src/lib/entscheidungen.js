@@ -1734,12 +1734,14 @@ function mitPastille(e) { const r = e && regelVon(e.regel); return !r || r.pasti
  *  a répondu ; `faelle` / `stunden` — ce que la file ENTIÈRE en compte, en lecture seule (aucun texte, aucun nom, aucune
  *  personne : un compte et des heures). Les droits restent ceux du profil réel : une règle qu'il n'a pas le droit de
  *  voir, ou un fait de paie et d'absence hors de son écran, n'est pas compté (`gemessen: false` → « nicht gemessen »). */
+const REGELKREIS_FILE = new WeakMap();
 export function regelkreisLesen(profil, regeln, welt, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   const out = {};
   const liste = Array.isArray(regeln) ? [...new Set(regeln.map(text).filter(Boolean))] : [];
   if (!istProfil(p) || !welt || typeof welt !== "object") return out;
-  const alle = entscheidungen(welt);
+  let alle = REGELKREIS_FILE.get(welt);   // un même monde n'est jugé qu'une fois (la Lage se redessine souvent)
+  if (!alle) { alle = entscheidungen(welt); REGELKREIS_FILE.set(welt, alle); }
   const erreichbar = new Set(ansichtenVon(p));
   const kat = katalogVerteilung();
   const rueckbau = rueckbauAn();

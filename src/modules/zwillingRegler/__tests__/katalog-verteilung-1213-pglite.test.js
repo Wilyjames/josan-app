@@ -100,6 +100,7 @@ describe("③ ④ clé et droits", () => {
 describe("⑤ ⑥ réglage et Vertretung", () => {
   it("seules la Geschäftsführung et l'Administrator règlent ; chaque changement au journal", async () => {
     const H = helfer(W);
+    await W.exec(lies("supabase/migrations/20261213110000_zwilling_ausfall.sql"));   // ② a rejoué 030000 : la version d'aujourd'hui (audit A) revient, comme dans l'arbre
     await H.schalter({ [CLE]: "an" });
     expect(await H.als("lohn", "select public.zwilling_katalog_setzen('75626bf8d8', array['lohn'], null) r")).toBe("42501");
     expect(await H.als("qm", "select public.zwilling_vertretung_setzen('lohn', 'qm') r")).toBe("42501");
