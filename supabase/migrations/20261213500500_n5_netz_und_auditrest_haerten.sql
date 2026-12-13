@@ -20,6 +20,14 @@
 --    erreur). Le fichier le DIT ensuite : un NOTICE nomme chaque droit resté ouvert (à retirer alors depuis le
 --    tableau de bord, ou en vérifiant que `net` n'est pas dans les schémas exposés).
 --  ② public.audit_gs_glocke_gelesen, si elle existe (staging) : RLS activée, rien pour anon / authenticated.
+-- LIMITE DITE (docs/AUTOPILOT/PG-NET-LE-TROU-QUI-NE-SE-REFERME-PAS.md, mesuré en staging) : en prod, les droits de
+--  `net` sont accordés à PUBLIC (=U, =X) par supabase_admin, et postgres n'est ni propriétaire ni porteur de l'option
+--  de grant. Ce fichier ne retire donc RIEN en prod (Postgres l'avertit, le NOTICE ci-dessous nomme ce qui reste),
+--  et il ne touche JAMAIS à PUBLIC : retirer PUBLIC couperait aussi postgres, donc push_uhr_ticken (SECURITY DEFINER
+--  de postgres, qui atteint net.http_post par PUBLIC) — la chaîne du push s'arrêterait sans un rouge. Il ferme la
+--  porte là où les droits sont nominatifs (base neuve, PGlite) et rend l'écart visible. La vraie barrière en prod :
+--  `net` absent des schémas exposés de l'API (réglage du tableau de bord, scripts/v10/balayage/push-uhr-stellen.mjs
+--  le contrôle).
 -- REJOUABLE : oui. Sans pg_net, sans la table : rien à faire.
 -- RÜCKWEG : supabase/rollback/20261213500500_n5_netz_und_auditrest_haerten_inverse.sql (les droits d'avant ; RLS
 --  désactivée sur le reste d'audit). N'efface rien.
