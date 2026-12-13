@@ -32,7 +32,7 @@ const RECHTE = "select permission, rolle::text r from public.role_permissions or
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, "20261213200200_n3_bg_frist.sql"] });   // rouge-t4 (13.12) : 20261213200200 (N3, cloche BG) exige la table de MIG — la base est aussi sans elle (ajout à la liste, aucune assertion touchée)
   rechteVorher = await q(RECHTE);
   await spielen(db, MIG);
   await q("update public.profiles set aktiv = true where id = $1", [KONTEN.alt.sub]);   // une Verwaltung active
