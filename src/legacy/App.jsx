@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { antragGlockenEmpfaenger, antragGlockeAuch, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen, antragEntscheidetWirklich } from "../modules/antraege/logic.js";   // audit 10.11 Urlaub m4
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { antragGlockenEmpfaenger, antragGlockeAuch, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen, antragEntscheidetWirklich } from "../modules/antraege/logic.js"; import { antragZielMitGlocke, krankEmpfaengerText } from "../modules/ma-einreichen/krankEmpfaenger.js";   // audit 10.11 Urlaub m4
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -21984,7 +21984,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
   return(<div className={"modal-bg"+(typ==="urlaub"?" mx-q-ub-bg":"")} onClick={e=>e.target===e.currentTarget&&onClose()}>
     <div className={"modal"+(typ==="urlaub"?" mx-q-ub":"")} role="dialog" aria-modal="true" aria-label={tt(M.label)}>
       <div className={"modal-h"+(typ==="urlaub"?" mx-q-ub-h":"")}>{typ==="urlaub"?<span className="mx-tic mx-q-ub-ic" aria-hidden="true"><LinienIcon name="sonne" size={19}/></span>:<span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>}
-        <b>{tt(M.label)}{(z=>z.kommtAn&&<small className="antrag-an"> {tt("an")} {tt(z.kommtAn)}</small>)(antragZiel(typ))}</b><button className={"m-x"+(typ==="urlaub"?" mx-q-ub-x":"")} onClick={onClose} aria-label={tt("Schließen")}>{typ==="urlaub"?<LinienIcon name="kreuz" size={18}/>:tt("×")}</button></div>{(z=>z.kommtAn&&<div className="antrag-ziel" data-anker="antrag.ziel"><span>{tt("Kommt an")} <b>{tt(z.kommtAn)}</b></span><span>{tt("Entscheidet")} <b>{z.entscheiden.map(r=>DROLE_LABEL[r]||r).join(" · ")}</b></span></div>)(antragZiel(typ))}
+        <b>{tt(M.label)}{(z=>z.kommtAn&&<small className="antrag-an"> {tt("an")} {tt(z.kommtAn)}</small>)(antragZielMitGlocke(typ))}</b><button className={"m-x"+(typ==="urlaub"?" mx-q-ub-x":"")} onClick={onClose} aria-label={tt("Schließen")}>{typ==="urlaub"?<LinienIcon name="kreuz" size={18}/>:tt("×")}</button></div>{(z=>z.kommtAn&&<div className="antrag-ziel" data-anker="antrag.ziel"><span>{tt("Kommt an")} <b>{tt(z.kommtAn)}</b></span><span>{tt("Entscheidet")} <b>{z.entscheiden.map(r=>DROLE_LABEL[r]||r).join(" · ")}</b></span></div>)(antragZielMitGlocke(typ))}
       {typ==="urlaub"&&<>
         {/* Bloc 10 (mission 48) : la VORLAGE officielle téléversée par la
             Verwaltung — le MA la télécharge (1), la remplit (2), la
@@ -22038,7 +22038,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
         {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Arzttermin Montag")}/>
-        <div className="hint" style={{marginTop:8}}>{tt("Geht direkt an")+" "+tt(antragZiel("krank").kommtAn)+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}</div></>}
+        <div className="hint" style={{marginTop:8}}>{tt("Geht direkt an")+" "+tt(krankEmpfaengerText())+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}</div></>}
       {typ==="gespraech"&&<>
         <label className="lbl">{tt("Thema / Wunschtermin")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Gespräch über Einsatzgebiet, gern Di/Mi")}/></>}

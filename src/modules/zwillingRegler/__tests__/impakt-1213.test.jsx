@@ -213,7 +213,12 @@ describe("⑧ le rendu", () => {
   });
   it("la liste des formulaires : trois raccordés, les autres nommés", () => {
     expect(IMPAKT_FORMULARE.filter((x) => x.stand === "angebunden" && !x.schalter).length).toBe(3);   // + deux sous zwilling:raccord_7_1213 (Z1 R7)
-    expect(IMPAKT_FORMULARE.filter((x) => x.stand === "offen").length).toBeGreaterThan(3);
+    // J2 13.12 (tableau C l. 201) : trois formulaires de plus sous zwilling:impakt_mehr_1213 ; restent ouverts, nommés, les deux
+    // qui touchent la paie (AbwesenheitenView, sous la garde d'invariance ; la Präsenz, qui mène au Lohn).
+    expect(IMPAKT_FORMULARE.filter((x) => x.schalter === "zwilling:impakt_mehr_1213").map((x) => x.datei).sort()).toEqual([
+      "src/modules/einsatzsteuerung/components/SchichtDetail.jsx", "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+      "src/modules/unterkunft/components/UnterkunftBedarf.jsx"]);
+    expect(IMPAKT_FORMULARE.filter((x) => x.stand === "offen").map((x) => x.modul).sort()).toEqual(["abwesenheiten", "durchfuehrung"]);
     for (const x of IMPAKT_FORMULARE) expect(fs.existsSync(path.join(WURZEL, x.datei))).toBe(true);
   });
 });
