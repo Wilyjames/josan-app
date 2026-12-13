@@ -19,8 +19,8 @@ regler-verlauf-1213. Clés allumées dans les bancs : `zwilling:leitstand_voll_1
 `zwilling:alle_sinne_1213`, `zwilling:ein_zustand_1213` (aucune clé interdite).
 
 **Compte** (audit sur la fusion) : OK **24** · PARTIEL **41** · MANQUE **4** · HORS PORTÉE **1** (total 70).
-**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **37** · CORRIGÉ **8** (dont #56 en partie) · MANQUE **0** · HORS PORTÉE **1**
-(4 MANQUE + chantier ① : #5, #25, #55, #58 ; #56 en partie, reste compté PARTIEL → HF1).
+**Après correction sous clé** `zwilling:q1_konzept_1213` : OK **24** · PARTIEL **34** · CORRIGÉ **11** · MANQUE **0** · HORS PORTÉE **1**
+(4 MANQUE ; chantier ① : #5, #25, #55, #58 ; chantier ② : #65, #66, #70. #56 et #68 corrigés en partie, comptés PARTIEL.)
 Les quatre MANQUE : **#33** (le bilan ne referme pas la boucle), **#42** (condition Système sans règle), **#47** (le goulot ne
 fixe aucune priorité), **#57** (rang 3 du Soll — les échéances — jamais fourni). Ils sont codés sous clé dans un second temps
 (section « Les quatre MANQUE corrigés » en fin de rapport).
@@ -112,12 +112,12 @@ Ligne 19 : HORS PORTÉE confirmé (bloc b) de 050000 neutralisé, refus de `rech
 | 62 | La Leitung confirme ou remplace en un geste | q1-kapitel-4 › #62 (rendu Übernehmen / Ersetzen / Abgeleiteten Wert nehmen) ; relancés stundenkette-1213-pglite, leitstand-voll-1213-pglite | OK |
 | 63 | Resserrer après 4 semaines tenues ; « jamais atteint » avec la cause | q1-kapitel-4 › #63 (sollBewertung ; rendus « Vier Wochen gehalten … », « nie erreicht ») | PARTIEL — la cause principale n'est pas dite |
 | 64 | Soll historique = meilleur niveau, pas la moyenne | q1-kapitel-4 › #64 (0,945 > moyenne + 0,1, sous le pic isolé) | OK |
-| 65 | Aucun délai figé dans le code | q1-kapitel-4 › #65 (Frist d'étape, abfahrt, objectif agissent) | PARTIEL — avance TÜV figée à 30 j (FUHRPARK_HORIZONT_TAGE), même réglée à 60 |
-| 66 | Cinq sortes de Frist, lieu de réglage | q1-kapitel-4 › #66 (FristenTab : 5 sortes × 3 portées) | PARTIEL — « relance » et « veraltet » sans entrée au FRISTEN_KATALOG ni lecteur |
+| 65 | Aucun délai figé dans le code | q1-kapitel-4 › #65 (Frist d'étape, abfahrt, objectif agissent) | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ②) — était PARTIEL : avance TÜV figée à 30 j ; Frist « vorwarnung/fuhrpark » lue (TÜV et Führerschein) |
+| 66 | Cinq sortes de Frist, lieu de réglage | q1-kapitel-4 › #66 (FristenTab : 5 sortes × 3 portées) | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ③) — était PARTIEL : « relance/nachtrag » (Nachtrag nachfassen) et « veraltet/messung » (âge d'une mesure) connues et lues |
 | 67 | Trois portées, la plus précise l'emporte | q1-kapitel-4 › #67 (24 / 48 / 72) ; relancé regler-1213-pglite | PARTIEL — les lecteurs ne passent ni projet ni profil (seule firma agit) ; fristFuer saute projet |
-| 68 | Effet rejoué sur 4 semaines avant validation | relancés regler-1213-pglite (vorschau) ; q1-kapitel-4 › #68 | PARTIEL — l'onglet Fristen enregistre sans rejeu (rejeu seulement pour les étapes d'Ablauf) |
+| 68 | Effet rejoué sur 4 semaines avant validation | relancés regler-1213-pglite (vorschau) ; q1-kapitel-4 › #68 | CORRIGÉ en partie (sous clé, chantier ②, banc q1-fristen-1213 ④) — Schritt : rejeu serveur 4 semaines avant « Speichern » ; Ziel plan_bestaetigt / ln_3t : effet sur le Soll de la chaîne ; reste : rejeu des avances, relances et seuils (aucun historique d'alertes lisible) |
 | 69 | Origine et historique de chaque Frist | relancés regler-1213-pglite, regler-verlauf-1213 ; q1-kapitel-4 › #69 | OK (l'origine « vertrag » existe mais n'est jamais écrite) |
-| 70 | Échéance de document non réglable ; seule l'avance se règle | q1-kapitel-4 › #70 | PARTIEL — l'avance « nachweis »/« tuev » se pose mais personne ne la lit |
+| 70 | Échéance de document non réglable ; seule l'avance se règle | q1-kapitel-4 › #70 | CORRIGÉ (sous clé, chantier ②, banc q1-fristen-1213 ②) — était PARTIEL : avance « nachweis » lue par la Vorschau (avant les Stammdaten), « fuhrpark » par TÜV et Führerschein ; la validité ne se règle toujours pas |
 
 ## Où mettre ce qui manque (PARTIEL et MANQUE), par chantier
 
@@ -191,3 +191,25 @@ contrat, des échéances et du Soll général 90 %) et `profil-{390,1440}{,-dunk
 dus qu'au Versandtermin du lundi, le Soll est juste ; mais le goulot (`ketteSumme`) se calcule sur la perte brute, pas sur
 l'écart au Soll. Sous la clé, #47 réordonne donc sur un goulot qui peut ne pas être en retard. À trancher (Z1) : goulot = écart
 au Soll le plus grand.
+
+## Chantier ② « Fristen » — PARTIEL #65, #66, #68, #70 (même clé, feu vert de C ; #67 non pris : hors de la liste de C)
+
+Banc : `src/modules/zwillingRegler/__tests__/q1-fristen-1213.test.jsx` (14 tests, vert UTC et Europe/Berlin). Bancs relancés,
+120 fichiers (tout `zwillingRegler/**/__tests__`, chaque banc qui lit vorschau/fuhrpark, vorschauAblauf, nachtragModell,
+fristenWirken, stundenKette, modellVoll, design.*, q9, schalter/) : 1357 verts dans les deux fuseaux ; 2 rouges antérieurs et
+étrangers : `design.schrift-einheitlich` (ClientFehlerTafel) et `nachtrag-modell-1203-aus-md5` (« antrag » sous le Tracker :
+**même empreinte 7b13381c… sur HEAD propre**, rejoué dans un worktree — rien de ce lot n'y touche).
+
+| # | ligne du concept | preuve | statut |
+|---|---|---|---|
+| 65, 70 | Aucun délai figé ; seule l'avance d'alerte se règle | `fristenWirken.q1FristWirkt` ; `lib/vorschau/fuhrpark.js` (TÜV et horizon des Schichten du Führerschein : « vorwarnung/fuhrpark ») ; `lib/vorschauAblauf.js` (« vorwarnung/nachweis » avant `vorschauHorizontTage` des Stammdaten ; un horizon passé par l'appelant reste le sien) ; banc ② : TÜV à 45 j part avec 60, Führerschein à 53 j aussi, Nachweis 45 > 20 | CORRIGÉ |
+| 66 | Cinq sortes de Frist | `Q1_FRISTEN` + `fristenKatalog()` (onglets Fristen d'hier et premium, `fristenZeilen`) ; lecteurs : `nachtragModell.modellParameter` (« relance/nachtrag » : projet, puis Frist, puis 14 j), `stundenKette.frische` (« veraltet/messung », 24 h) ; banc ③ | CORRIGÉ |
+| 68 | Effet rejoué sur 4 semaines avant validation | `q1Konzept/FristDurchspielen.jsx` entre la valeur et « Speichern », dans les deux onglets : Schritt → `zwilling_szenario_vorschau` « frist » (rejeu serveur 28 j existant) ; Ziel plan_bestaetigt / ln_3t → `fristWirkungKette` (Soll du maillon 3 / 5 aujourd'hui, actuel contre proposé) ; autres sortes : la phrase dit qu'aucun rejeu n'existe ; banc ④ | CORRIGÉ en partie ; reste : rejeu des avances / relances / seuils sur 4 semaines (aucun historique des alertes n'est lisible) |
+
+Captures relues : `docs/z1-rapports/captures-q1/fristen-{,premium-}{schritt,ziel,vorwarnung}-{390,1440}{,-dunkel}.png` et
+`fristen-{,premium-}katalog-1440.png`, scène `hotfix-regler.html?tab=fristen&q1=1` (`&premium=1`). Aucun débordement. En mode
+« Ziel », la scène (sans serveur) journalise l'échec de connexion temps réel quand `fristWirkt` lit les Fristen
+(`zwilling:fristen_wirken_1213`, comportement d'hier) — propre à la scène.
+
+**Observé, non touché** : le texte de la règle `fahrzeug_tuev_laeuft_ab` (`lib/entscheidungen.js`) dit « in den nächsten 30 Tagen » ;
+avec une avance réglée autrement, la phrase reste à 30 (fichier sensible, laissé tel quel ; à décider).

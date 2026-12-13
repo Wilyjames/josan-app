@@ -32,6 +32,16 @@ Le Leitstand complet (`zwilling:leitstand_voll_1213`) doit être allumé pour qu
 - **Objectif du profil** : la perte permise de ses maillons en heures (« Erlaubter Verlust aus dem Gesamtziel ») ; les
   conditions : 0 h bloquée ; le Teamleiter : ses faits portant une Schicht remontent en heures.
 
+**Chantier ② « Fristen »** (PARTIEL #65, #66, #68, #70) — les Fristen réglées n'agissent que si `zwilling:fristen_wirken_1213` est
+allumée aussi :
+- **Avance d'alerte des documents** : « Vorwarnung · fuhrpark » (TÜV, et l'horizon des Schichten regardées pour le Führerschein),
+  « Vorwarnung · nachweis » (Vorschau des Nachweise, avant le réglage des Stammdaten). La validité d'un document ne se règle pas.
+- **Erinnerung** : « nachtrag » (Nachtrag sans décision à relancer ; le réglage du projet passe devant). **Veraltet nach** :
+  « messung » (âge au-delà duquel une mesure du Zwilling est « veraltet »).
+- **Avant « Speichern »** (onglets Fristen, d'hier et premium) : Schritt → rejeu serveur des 4 dernières semaines ; Ziel
+  « plan_bestaetigt » / « ln_3t » → le Soll du maillon aujourd'hui, actuel contre proposé ; autres sortes : la phrase dit
+  qu'il n'y a pas encore de rejeu.
+
 **Lectures** (clé AN seulement) : `push_erreichbarkeit` (déjà autorisée par `plan.select`) ; `ln_mail_einstellungen` (projet, actif,
 Zeitplan — lecture RLS existante `ln_mail_leser`, seulement si `ln:mail_ms_1203` est allumée). Aucune écriture, aucune
 migration, aucune donnée de paie ni de santé.
@@ -39,7 +49,7 @@ migration, aucune donnée de paie ni de santé.
 **AUS** : rien n'est lu, rien n'est rendu ; chaque fonction rend exactement ce qu'elle rendait (paramètres neufs ignorés),
 la condition System reste « nicht gemessen » (banc `q1-konzept-1213.test.jsx` ①, ⑥).
 
-**Bancs** : `src/modules/zwillingRegler/__tests__/q1-konzept-1213.test.jsx`, `q1-soll-1213.test.jsx` (UTC et Europe/Berlin) ; les bancs
+**Bancs** : `src/modules/zwillingRegler/__tests__/q1-konzept-1213.test.jsx`, `q1-soll-1213.test.jsx`, `q1-fristen-1213.test.jsx` (UTC et Europe/Berlin) ; les bancs
 `q1-kapitel-*-1213` restent les témoins de l'écart clé éteinte.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes.

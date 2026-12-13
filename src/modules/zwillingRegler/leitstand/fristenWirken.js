@@ -76,3 +76,27 @@ export const FRISTEN_KATALOG = Object.freeze([
   { art: "objektiv", element: "beleg_48h", einheit: "stunden", hier: 48, wo: "Ziel Kraftstoff: Tankbeleg geprüft" },
   { art: "objektiv", element: "nk_5t", einheit: "werktage", hier: 5, wo: "Ziel QM: Nichtkonformität bewertet" },
 ]);
+
+// ------------------------------------------------------------
+//  Z1 · HF2 · Q1 CHANTIER ② « FRISTEN » (zwilling:q1_konzept_1213, AUS par défaut) — PARTIEL #65, #66, #70.
+//  Les sortes « relance », « veraltet » et l'avance d'alerte des documents reçoivent leur Frist connue ET leur lecteur ;
+//  la valeur codée d'hier reste le Standard. Clé AUS : le catalogue et chaque lecteur d'hier, à l'identique.
+// ------------------------------------------------------------
+import { q1KonzeptAn } from "../q1Konzept/q1Konzept.js";
+
+/** Les Fristen connues ajoutées par Q1 (chacune a son lecteur dans l'app — nommé dans « wo »). */
+export const Q1_FRISTEN = Object.freeze([
+  { art: "vorwarnung", element: "nachweis", einheit: "tage", hier: 30, wo: "Vorschau: Nachweise vor Ablauf melden (ohne Einstellung: Stammdaten, sonst 30 Tage)" },
+  { art: "vorwarnung", element: "fuhrpark", einheit: "tage", hier: 30, wo: "Fuhrpark: TÜV und Führerschein vor Ablauf melden" },
+  { art: "relance", element: "nachtrag", einheit: "tage", hier: 14, wo: "Projekte: Nachtrag ohne Entscheidung nachfassen (ohne Einstellung im Projekt)" },
+  { art: "veraltet", element: "messung", einheit: "stunden", hier: 24, wo: "Zwilling: Messung gilt als veraltet" },
+]);
+
+/** Le catalogue montré par le Regler : celui d'hier, plus les Fristen de Q1 sous la clé. */
+export const fristenKatalog = () => (q1KonzeptAn() ? [...FRISTEN_KATALOG, ...Q1_FRISTEN] : FRISTEN_KATALOG);
+
+/** fristWirkt, seulement sous la clé Q1 (les lecteurs ajoutés par Q1) : AUS, la valeur d'hier telle quelle. */
+export function q1FristWirkt(art, element, hier, opt = {}) {
+  if (!q1KonzeptAn()) return hier;
+  return fristWirkt(art, element, hier, opt);
+}

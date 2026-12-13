@@ -46,7 +46,7 @@ export function fahrzeugTuevQuelle({ fahrzeuge = null, jetzt = null } = {}) {
     }
     const info = tuevWartungInfo(f.tuevBis, now);
     if (!info) { out.push({ id: txt(f.id), name, stand: "unbekannt", frist: txt(f.tuevBis) }); continue; }
-    if (info.tage > FUHRPARK_HORIZONT_TAGE) continue;
+    if (info.tage > q1FristWirkt("vorwarnung", "fuhrpark", FUHRPARK_HORIZONT_TAGE, { einheit: "tage" })) continue;   // Q1 #65/#70 (zwilling:q1_konzept_1213) : l'avance réglée ; AUS : 30 j
     out.push({ id: txt(f.id), name, stand: info.stufe, frist: txt(f.tuevBis).slice(0, 10) });
   }
   return out;
@@ -68,7 +68,7 @@ export function fuehrerscheinQuelle({
     || !fuehrerscheine || typeof fuehrerscheine !== "object") return null;
   const now = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const heute = isoDay(now);
-  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + FUHRPARK_HORIZONT_TAGE); return isoDay(d); })();
+  const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + q1FristWirkt("vorwarnung", "fuhrpark", FUHRPARK_HORIZONT_TAGE, { einheit: "tage" })); return isoDay(d); })();   // Q1 #65/#70
   const je = new Map();
   for (const e of allEinsaetze({ weeks })) {
     if (!geplanteSchicht(e)) continue;
@@ -89,3 +89,4 @@ export function fuehrerscheinQuelle({
   }
   return [...je.values()];
 }
+import { q1FristWirkt } from "../../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)

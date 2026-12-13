@@ -3,7 +3,7 @@
 //  La page du menu « Regler » (ReglerAnsicht), comme la capture de la prod, sous la VRAIE feuille de l'app.
 //  ?tab=ziele|glieder|fristen|szenarien|vergleich|autonomie|uebersicht|verlauf|ziel (les trois du Regler complet : clés de fix2 allumées) · ?premium=1 (zwilling:regler_premium_1213)
 //  ?wahr=1 (fix:stundenkette_wahrheit_1213, HF1) · ?dark=1 · ?leer=1 (états vides) · ?fehler=1 (échec) · ?drole=lohn (sans droits)
-//  ?ab=1 (Szenarien : A et B marqués) · ?sim=1 (Szenarien : Ersatz durchgespielt ; Ziel : variante durchgespielt) · ?auf=1 (Ziele : tout déplié)
+//  ?q1=1 (zwilling:q1_konzept_1213, HF2 Q1 chantier ②) · ?ab=1 (Szenarien : A et B marqués) · ?sim=1 (Szenarien : Ersatz durchgespielt ; Ziel : variante durchgespielt) · ?auf=1 (Ziele : tout déplié)
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { css } from "../../../../styles.js";
@@ -22,7 +22,7 @@ setDemo(true);
 if (q.get("dark") === "1") document.documentElement.dataset.theme = "dark";
 const karte = { "zwilling:regler_1213": "an", "zwilling:stundenkette_1213": "an", "tagesbericht:design": "an",
   "zwilling:leitstand_voll_1213": "an", "zwilling:fristen_wirken_1213": "an",
-  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an" } : {}), ...(q.get("q2") === "1" ? { "zwilling:q2_konzept_1213": "an" } : {}) };
+  ...(q.get("premium") === "1" ? { "zwilling:regler_premium_1213": "an" } : {}), ...(q.get("wahr") === "1" ? { "fix:stundenkette_wahrheit_1213": "an" } : {}), ...(q.get("q6") === "1" ? { "zwilling:q6_konzept_1213": "an" } : {}), ...(q.get("q2") === "1" ? { "zwilling:q2_konzept_1213": "an" } : {}), ...(q.get("q1") === "1" ? { "zwilling:q1_konzept_1213": "an" } : {}) };   // ?q1=1 : HF2 Q1 (Fristen de Q1, « Durchspielen »)
 schalterLeserSetzen(() => karte); _readFromFuerBank(karte);
 const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 // comme en prod (HF1) : la porte de Bestätigung branchée, et un état de Durchführung VIDE posé au démarrage
