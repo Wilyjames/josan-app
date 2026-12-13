@@ -18,3 +18,15 @@ n'affiche rien : aucun âge n'est inventé. Fichiers : `src/modules/zwillingRegl
 
 Les corrections Q6 du Regler (Soll général comme objectif, effets croisés calculés) sont sous `zwilling:regler_premium_1213`
 (voir `zwilling-regler-premium-1213.md`).
+
+**Ajouts (13.12, demande Z1 après la fusion)** — sous la même clé, côté client seulement :
+- **Carte « vom Fakt zur Prognose »** (concept 16.4 / 16.6) dans le Leitstand premium (`zwilling:leitstand_premium_1213`) :
+  le fait (exception la plus chère de la semaine), la prévision (même cause sur les Schichten planifiées de la semaine
+  prochaine, goulot du plan), les options classées avec un seul bouton principal. Sans plan pour la semaine prochaine :
+  « Keine Prognose », aucun chiffre estimé. Fichiers : `q6/prognose.js`, `q6/FaktenPrognose.jsx`.
+- **Onglet « Einstellen » du Regler** (concept 15.14 / 15.15) : une carte par profil, au plus trois éléments — Ziel (Soll du
+  maillon principal, via `sollSetzen`), Vertretung (via `vertretungSetzen`), Selbstständigkeit (état des niveaux ; le réglage
+  ligne par ligne reste dans son onglet). Fichiers : `q6/einstellen.js`, `q6/Einstellen.jsx`, `q6/stil.js` ; deux lignes
+  dans `etape7/ReglerSeite.jsx` (+ l'import en bas).
+- Banc : `src/modules/zwillingRegler/__tests__/q6-einstellen-prognose-1213.test.jsx`. Scènes : `hotfix-regler.html?tab=einstellen&premium=1&q6=1`,
+  `leitstand.html?s=leitstand&premium=1&q6=1`. Captures : `docs/z1-rapports/captures-q6-1213/` (`einstellen-*`, `fakt-prognose-*`).

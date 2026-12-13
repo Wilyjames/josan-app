@@ -130,3 +130,19 @@ Périmètre : `src/modules/zwillingRegler` (tout, dont mes 16 cas), `src/__tests
 - Banc `leitstand-premium-1213` 5/5 (modèle = chiffres d'hier ; AN monté ; maillon ouvert ; AUS au caractère près ; Leitstand
   éteint = rien). `design.klassen-existieren` lit la nouvelle feuille. zwillingRegler + design : 438/438 UTC et Berlin ;
   smart + design : 487/487 UTC et Berlin.
+
+## Suite — demande Z1 après la fusion (13.12)
+- Fusion `z1/zwilling-fusion-1213` mergée deux fois (b41169beb9, 57eaf2e554) ; conflits : `design.klassen-existieren`
+  (les deux feuilles gardées), scène leitstand (`?premium=1` et `?prem=1`), `premium/Teile.jsx` (ZpUmschalter de D1 + mon ZpAktion).
+- Deux Leitstand premium coexistent : D1 sous `zwilling:premium_ueberall_1213` (dans `LeitstandAnsicht`), le mien sous
+  `zwilling:leitstand_premium_1213` (export par défaut, prioritaire si les deux clés sont AN). À trancher par Z1.
+- D1 vérifié en capture : « Qualitätsmanagement » entier (1440/390) ; trou à 1440 sous « Gewicht der Profile » corrigé
+  (colonne de droite empilée, `data-stapel`, entre 860 et 1499 px) — ea22c9a38e.
+- `audit-gesten-und-gardes` : ③ `je_profil` est écrit par le serveur (`zwilling_vertretung_last`, migration
+  20261213090000 l. 571, rendu par `zwilling_szenario_vorschau`) → nommé dans `SERVEUR_SQL` avec sa preuve relue ;
+  ① `ZpAktion` nomme son `onClick` (le bouton porte son geste en clair). Banc 6/6.
+- Q6 côté client sous `zwilling:q6_konzept_1213` : carte « vom Fakt zur Prognose » + onglet « Einstellen » (≤ 3 par profil) ;
+  banc `q6-einstellen-prognose-1213` 6/6 ; tableau Q6 mis à jour (15.14, 15.15, 16.4, 16.6).
+- Bancs zwillingRegler + smart + design + audit : 896/897 UTC et Berlin. Le rouge : `katalog-ueberall-1213-schirm` ①,
+  **hérité de la fusion** (rouge aussi sur `origin/z1/zwilling-fusion-1213`, vérifié en worktree) : règles CSS
+  `.zvr-ueber[data-hf2]` ajoutées sans clé dans la feuille de `VerteilungRegler` (HF2) — pas touché ici.

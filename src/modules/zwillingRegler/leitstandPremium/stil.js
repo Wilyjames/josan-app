@@ -86,6 +86,20 @@ export const LEITSTAND_CSS = `
 .zls-bed-ruhig{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .zls-bed-ruhig .zp-st{font-weight:600}
 
+/* — Q6 : du fait à la prévision — */
+.zls-fp{gap:var(--tbd-s3);border-left:4px solid var(--tbd-gefahr)}
+.zls-fp-drei{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3);align-items:center;min-width:0}
+@container zpl (min-width:760px){.zls-fp-drei{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.zls-fp-optionen{grid-column:1/-1}}
+@container zpl (min-width:1300px){.zls-fp-drei{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto}.zls-fp-optionen{grid-column:auto;justify-content:flex-end}}
+.zls-fp-teil{display:flex;flex-direction:column;gap:4px;min-width:0}
+.zls-fp-teil>b{font-size:var(--tbd-t-md);font-weight:750;line-height:1.3;color:var(--tbd-ink);overflow-wrap:break-word}
+.zls-fp-teil>small{font-size:var(--tbd-t-xs);color:var(--tbd-muted);overflow-wrap:break-word}
+.zls-fp-auge{font-size:var(--tbd-t-xs);font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--tbd-gold-tief)}
+.zls-fp-zahl{font-size:var(--tbd-t-xl);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
+.zls-fp-zahl[data-ton=gefahr]{color:var(--tbd-gefahr)}.zls-fp-zahl[data-ton=ok]{color:var(--tbd-ok)}
+.zls-fp-pfeil{font-size:var(--tbd-t-xl);font-weight:700;color:var(--tbd-muted);text-align:center}
+@container zpl (max-width:759px){.zls-fp-pfeil{transform:rotate(90deg);justify-self:start}}
+
 /* — écran large : l'essentiel sous 1080 px — */
 @container zpl (min-width:1500px){.zls .zpl-held{padding:var(--tbd-s4) var(--tbd-s6)}.zls-aus>li{gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s4)}.zls-aus-optionen .zpl-knopf,.zls-aus-optionen .zp-aktion{min-height:36px}}
 

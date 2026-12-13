@@ -24,6 +24,9 @@ import { Zp, ZpStatus, ZpAktion } from "../premium/Teile.jsx";
 import { NF, std, anteil } from "../premium/zahlen.js";
 import { LEITSTAND_CSS } from "./stil.js";
 import { leitstandRechnen, heldSatz } from "./modell.js";
+import { q6An } from "../q6/schalter.js";
+import { faktenPrognose } from "../q6/prognose.js";
+import { FaktenPrognoseKarte } from "../q6/FaktenPrognose.jsx";
 
 const profilName = (p) => tt(DROLE_LABEL[p] || p);
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
@@ -129,6 +132,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
         {kacheln.map((k) => <Kennzahl key={k.key} anker={k.key} label={k.titel} ton={k.ton === "gefahr" ? "gefahr" : k.ton === "ok" ? "ok" : null}
           wert={k.wert == null ? tt("nicht gemessen") : k.einheit ? std(k.wert) : tt(k.wert)} fuss={tt(k.unter)} />)}
       </ul>
+
+      {q6An() ? <FaktenPrognoseKarte fp={faktenPrognose(daten, faelle, heute)} option={option} onGehZu={onGehZu} /> : null}{/* Q6 (16.4 / 16.6) : du fait à la prévision — AUS : rien */}
 
       <div className="zls-raster">
         <section className="zpl-karte zls-kette-karte" aria-label={tt("Die sieben Glieder")} data-anker="zwilling.leitstand.kette">
