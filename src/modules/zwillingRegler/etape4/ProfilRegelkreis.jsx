@@ -7,7 +7,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { profilRegelkreis, gliedText } from "./profilRegelkreis.js";
+import { profilRegelkreis, gliedText } from "./profilRegelkreis.js"; import RegelkreisFrische from "../conceptReste/RegelkreisFrische.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 const STAND = Object.freeze({
   erreicht: { text: "erreicht", ton: "ok" }, abweichung: { text: "Abweichung", ton: "gefahr" },
@@ -116,6 +116,7 @@ export default function ProfilRegelkreis({ drole = "", kompass = null, onGehZu =
             )}
           </section>
         </div>
+        {conceptResteAn() ? <RegelkreisFrische drole={drole} kompass={kompass} /> : null}
         {r.geschaetzt ? <p className="zpr-hinweis">{tt("„geschätzt“: eine Schicht zählt als 8 h, solange keine gemessenen Stunden vorliegen.")}</p> : null}
       </section>
     </div>

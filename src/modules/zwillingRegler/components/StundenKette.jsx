@@ -12,6 +12,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { GLIEDER, STARTWERTE, sollAbleiten, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText, useStundenKetteDaten } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, kettePremiumAn } from "../kettePremium/wahrheit.js"; import KettePremium from "../kettePremium/KettePremium.jsx";   // HF1 (13.12) : fix:stundenkette_wahrheit_1213 · zwilling:kette_premium_1213
+import KetteReste from "../conceptReste/KetteReste.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
 export const SK_TITEL = "Kette der Stunde";
 const fmt = (h) => (h == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(h)} h`);
@@ -38,13 +39,13 @@ const CSS = `
 .zsk-glied[data-engpass]{border-color:color-mix(in oklab,var(--tbd-gefahr) 55%,var(--tbd-line));background:var(--tbd-gefahr-fl)}
 .zsk-glied-kopf{display:flex;align-items:center;min-height:20px;justify-content:space-between;gap:6px;min-width:0;font-size:var(--tbd-t-xs);font-weight:650;letter-spacing:.02em;color:var(--tbd-muted)}
 .zsk-glied-kopf span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.zsk-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:11px;font-variant-numeric:tabular-nums;flex:none}
+.zsk-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:var(--fs-xs);font-variant-numeric:tabular-nums;flex:none}
 .zsk-ist{font-size:var(--tbd-t-xl);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink)}
 .zsk-ist[data-leer]{font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-muted)}
 .zsk-verlust{font-size:var(--tbd-t-xs);font-weight:650;font-variant-numeric:tabular-nums;color:var(--tbd-gefahr)}
 .zsk-verlust[data-null]{color:var(--tbd-ok)}
-.zsk-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11px;line-height:1.35;color:var(--tbd-muted)}
-.zsk-marke{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:11px;font-weight:600;color:var(--tbd-body);white-space:nowrap}
+.zsk-meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:var(--fs-xs);line-height:1.35;color:var(--tbd-muted)}
+.zsk-marke{display:inline-flex;align-items:center;min-height:20px;padding:0 7px;border-radius:999px;background:var(--tbd-card);border:1px solid var(--tbd-line-weich);font-size:var(--fs-xs);font-weight:600;color:var(--tbd-body);white-space:nowrap}
 .zsk-marke[data-ton=engpass]{background:var(--tbd-gefahr);border-color:transparent;color:#fff}
 .zsk-marke[data-ton=geschaetzt]{background:var(--tbd-info-fl);border-color:transparent;color:var(--tbd-info)}
 .zsk-marke[data-ton=veraltet]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
@@ -71,7 +72,7 @@ const CSS = `
 .zsk-bed li{display:flex;align-items:center;justify-content:space-between;gap:var(--tbd-s2);padding:var(--tbd-s2) var(--tbd-s3);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r);background:var(--tbd-bg);font-size:var(--tbd-t-sm);color:var(--tbd-ink);min-width:0}
 .zsk-bed li[data-rot]{border-color:color-mix(in oklab,var(--tbd-gefahr) 40%,var(--tbd-line-weich))}
 .zsk-bed li>span{min-width:0;display:flex;flex-direction:column}
-.zsk-bed small{font-size:11px;color:var(--tbd-muted)}
+.zsk-bed small{font-size:var(--fs-xs);color:var(--tbd-muted)}
 .zsk-bed b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .zsk-bed li[data-rot] b{color:var(--tbd-gefahr)}
 .zsk h4{margin:0;font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}
@@ -103,7 +104,7 @@ export function sollJeGlieder(serverSoll = [], historie = {}) {
 
 /** La vue pure (bancs, scène) : `daten` = { weeks, lnState, soll, stand } ; `faelle` = la file du Kompass. */
 export function StundenKetteAnsicht(p) { return kettePremiumAn() ? <KettePremium {...p} sollJeGlieder={sollJeGlieder} /> : <StundenKetteAlt {...p} />; }   // HF1 : zwilling:kette_premium_1213 (AUS : la vue d'hier)
-function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {} }) {
+function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf = false, setzen = sollSetzen, neu = () => {}, onGehZu = null, durchState = undefined }) {
   const [offen, setOffen] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -160,7 +161,7 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
                 onClick={() => { setOffen(offen === g.nr ? null : g.nr); setMeldung(null); setEntwurf(""); }}>
                 <span className="zsk-glied-kopf"><span>{tt(g.label)}</span><span className="zsk-nr">{g.nr}</span></span>
                 {g.gemessen ? <span className="zsk-ist">{fmt(g.wirksam)}</span> : <span className="zsk-ist" data-leer="">{tt(g.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen")}</span>}
-                {g.gemessen && g.nr > 1 ? <span className="zsk-verlust" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : tt("ohne Verlust")}</span> : null}
+                {g.gemessen && g.nr > 1 ? <span className="zsk-verlust" {...(g.verlust ? {} : { "data-null": "" })}>{g.verlust ? `− ${fmt(g.verlust)}` : g.offen > 0 ? `${tt("kein Verlust")} · ${fmt(g.offen)} ${tt("offen")}` : tt("ohne Verlust")}</span> : null}
                 <span className="zsk-meta">
                   {kette.engpass === g.nr ? <span className="zsk-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.geschaetzt ? <span className="zsk-marke" data-ton="geschaetzt">{tt("geschätzt")}</span> : null}
@@ -204,6 +205,7 @@ function StundenKetteAlt({ daten, faelle = [], heute, jetzt = new Date(), darf =
           {meldung ? <p className="zsk-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
         </div>
       ) : null}
+      {conceptResteAn() ? <KetteReste key={offen || 0} daten={daten} faelle={faelle} heute={heute} jetzt={jetzt} offen={offen} soll={soll} onGehZu={onGehZu} durchState={durchState} /> : null}
       <h4>{tt("Bedingungen")}{bedRot.length ? ` · ${bedRot.length} ${tt("offen")}` : ""}</h4>
       <ul className="zsk-bed" aria-label={tt("Bedingungen")}>
         {bed.map((b) => (
@@ -220,7 +222,7 @@ const R = (x) => Math.round(x * 10) / 10;
 const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); return s !== "" && Number.isFinite(n) && n >= 0 && n <= 100; };
 
 /** L'écran monté (Leitstand) : lit ses données et rend la vue. `darf` : Geschäftsführung, Administrator. */
-export default function StundenKette({ faelle = [], heute = "", darf = false, lesen = null } = {}) {
+export default function StundenKette({ faelle = [], heute = "", darf = false, lesen = null, onGehZu = null } = {}) {
   const { daten, neu } = useStundenKetteDaten(heute, lesen ? { lesen } : {});
-  return <StundenKetteAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} />;
+  return <StundenKetteAnsicht daten={daten} faelle={faelle} heute={heute} darf={darf && !!(daten && daten.soll && daten.soll.darf_regeln)} neu={neu} onGehZu={onGehZu} />;
 }

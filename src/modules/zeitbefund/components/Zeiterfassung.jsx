@@ -80,7 +80,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 import { sakraRolleKnoepfeAn, rolleKnoepfeVerstecken, durchfuehrungLesen, GRUND_NEUTRAL } from "../sakraRolleKnoepfe.js";   /* 18.11 (propriétaire via M6) : fiche du Sakra, ce que le rôle ferme se masque, clé AUS */ import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss, spaetGesperrt } from "../spaeteKorrektur.js";
 import { zfMineursAn } from "../zfMineurs.js";   // T41 · P1 P17 (ZF-m3)
-import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx";   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
+import { monatZuVorab } from "../../abschluss/monatZuKlartext.js"; import IstOhnePerson from "./IstOhnePerson.jsx"; import { ZeitbefundAbgleichPanel } from "../../zwillingRegler/verhalten/PlanIstAbgleich.jsx"; /* Z1 fix 5 (13.12) : écarts seuls + Freigabe proposée, clé zwilling:modul_verhalten_1213 (AUS : rien) */   // T41 · P1 P18 · D6 (14.11) : « Stunden ohne Person », sous read_from zeit:ist_person_zuordnen (AUS)
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -843,7 +843,7 @@ export default function Zeiterfassung({
             </p>
           ) : null;
         })()}
-      </header>
+      </header><ZeitbefundAbgleichPanel zeilen={alleZeilen} darf={darfFreigeben} refus={refusFreigeben} onFreigeben={rolleAus ? null : istFreigeben} sicht={sicht} />
 
       {/* ============================================================
           30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE

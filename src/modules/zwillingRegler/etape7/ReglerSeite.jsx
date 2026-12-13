@@ -22,6 +22,7 @@ import { tt } from "../../../i18n.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { reglerPorten, refusText, STUFEN, rejeuText, reglerAn } from "./stand.js";
+import ReglerMatrixZiele from "../conceptReste/ReglerMatrixZiele.jsx"; import { conceptResteAn } from "../conceptReste/schalter.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 import KettenZiele from "./KettenZiele.jsx";   // Z1 (13.12) : les objectifs de la chaîne de l'heure (étape 3) ; sa clé éteinte : null
 import { Wahl, ZielePremium, SzenarienPremium, AutonomiePremium, UebersichtPremium, VerlaufPremium, LadenPremium, LadenHeute, FehlerPremium, FehlerHeute } from "../reglerPremium/index.jsx";   // HOTFIX 3 (13.12) : zwilling:regler_premium_1213 (AUS : les onglets d'aujourd'hui)
 
@@ -474,6 +475,7 @@ function Uebersicht({ daten }) {
               <dt>{tt("Zeilen")}</dt><dd>{m.zeilen}</dd>
               <dt>{tt("Stufen")}</dt><dd>{m.stufen ? Object.entries(m.stufen).map(([s, n]) => `${s}: ${n}`).join(" · ") : "–"}</dd>
             </dl>
+            {conceptResteAn() ? <ReglerMatrixZiele profil={m.profil} /> : null}
           </li>
         ))}
       </ul>

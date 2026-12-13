@@ -14,7 +14,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { GLIEDER, sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
+import { sollJeGlied, frische, frischeText, SOLL_QUELLEN } from "../stundenKette.js";
 import { sollSetzen, refusText } from "../stundenKetteLaden.js";
 import { ketteBerechnen, standText, bedingungenOrdnen } from "./wahrheit.js";
 
@@ -28,12 +28,12 @@ const gueltig = (s) => { const n = Number(String(s || "").replace(",", ".")); re
 
 const CSS = `
 .zkp.tb-modul[data-design]{display:flex;flex-direction:column;gap:var(--tbd-s5);margin:0;max-width:none;min-width:0;padding:var(--tbd-s6);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-card);box-shadow:var(--tbd-schatten);container-type:inline-size;container-name:zkp;color:var(--tbd-ink);box-sizing:border-box}
-.zkp *{box-sizing:border-box}
+.zkp *{box-sizing:border-box;hyphens:manual}
 .zkp-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--tbd-s3) var(--tbd-s5);min-width:0}
 .zkp-kopf>div{min-width:0}
 .zkp-auge{margin:0 0 6px;font-size:var(--tbd-t-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tbd-gold-tief)}
 .zkp-kopf h2{margin:0;font-size:var(--tbd-t-xxl);font-weight:750;letter-spacing:-.02em;line-height:1.15;color:var(--tbd-ink)}
-.zkp-unter{margin:6px 0 0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body);max-width:62ch}
+.zkp-unter{margin:6px 0 0;font-size:var(--tbd-t-sm);line-height:1.45;color:var(--tbd-body);max-width:72ch}
 .zkp-zeit{display:flex;flex-wrap:wrap;gap:var(--tbd-s2);justify-content:flex-end}
 .zkp-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 var(--tbd-s3);border-radius:999px;border:1px solid var(--tbd-line-weich);background:var(--tbd-bg);font-size:var(--tbd-t-xs);font-weight:600;color:var(--tbd-body);white-space:nowrap;font-variant-numeric:tabular-nums}
 .zkp-chip[data-ton=warn]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
@@ -46,6 +46,7 @@ const CSS = `
 .zkp-zahl>b{font-size:var(--tbd-t-xxl);font-weight:750;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink);overflow-wrap:anywhere}
 @container zkp (min-width:760px){.zkp-zahl>b{font-size:var(--fs-5xl)}}
 .zkp-zahl>small{font-size:var(--tbd-t-xs);line-height:1.4;color:var(--tbd-body)}
+.zkp-zahl>small[data-ton=offen]{font-weight:650;color:var(--tbd-warn)}
 .zkp-zahl[data-ton=gefahr]{background:var(--tbd-gefahr-fl);border-color:color-mix(in oklab,var(--tbd-gefahr) 30%,transparent)}
 .zkp-zahl[data-ton=gefahr]>b,.zkp-zahl[data-ton=gefahr]>span{color:var(--tbd-gefahr)}
 .zkp-zahl[data-ton=ok]>b{color:var(--tbd-ok)}
@@ -86,7 +87,7 @@ const CSS = `
 .zkp-zahl2 b{font-size:var(--tbd-t-lg);font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tbd-ink);white-space:nowrap}
 @container zkp (min-width:760px){.zkp-zahl2 b{font-size:var(--tbd-t-xl)}}
 .zkp-zahl2 small{font-size:var(--tbd-t-xs);font-weight:600;font-variant-numeric:tabular-nums;color:var(--tbd-muted);white-space:nowrap}
-.zkp-zahl2 small[data-ton=gut]{color:var(--tbd-ok)}.zkp-zahl2 small[data-ton=schlecht]{color:var(--tbd-gefahr)}
+.zkp-zahl2 small[data-ton=gut]{color:var(--tbd-ok)}.zkp-zahl2 small[data-ton=schlecht]{color:var(--tbd-gefahr)}.zkp-zahl2 small[data-ton=offen]{color:var(--tbd-warn)}
 .zkp-glied[data-leer] .zkp-zahl2 b{font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-muted)}
 .zkp-balken{grid-area:balken;position:relative;display:flex;height:14px;min-width:0;border-radius:999px;background:var(--tbd-line-weich);overflow:visible}
 .zkp-balken>i{display:block;height:100%;flex:none}
@@ -97,6 +98,7 @@ const CSS = `
 .zkp-b-verlust{background:color-mix(in oklab,var(--tbd-gefahr) 35%,transparent);border-radius:0 999px 999px 0}
 .zkp-glied[data-engpass] .zkp-b-verlust{background:var(--tbd-gefahr)}
 .zkp-balken[data-leer]{background:transparent;border:1px dashed var(--tbd-line)}
+@container zkp (max-width:759px){.zkp-balken[data-leer]{display:none}}
 .zkp-soll{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--tbd-gold);box-shadow:0 0 0 2px var(--tbd-card)}
 .zkp-fuss{grid-area:fuss;display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--tbd-s3);min-width:0;font-size:var(--tbd-t-xs);line-height:1.35;color:var(--tbd-muted)}
 .zkp-marke{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;background:var(--tbd-bg);border:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-xs);font-weight:650;color:var(--tbd-body);white-space:nowrap}
@@ -115,6 +117,8 @@ const CSS = `
 .zkp-teil>b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:var(--tbd-t-xs);color:var(--tbd-body)}
 .zkp-teil>b em{font-style:normal;color:var(--tbd-gefahr)}
 .zkp-teil>.zkp-balken{grid-column:1/-1;height:8px}
+.zkp-teil .zkp-b-verlust{background:var(--tbd-gefahr)}
+@container zkp (max-width:519px){.zkp-teil{grid-template-columns:minmax(0,1fr)}.zkp-teil>span{white-space:normal}}
 .zkp-gesten{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tbd-s2)}
 .zkp-knopf{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 var(--tbd-s4);border:1px solid var(--tbd-line);border-radius:999px;background:var(--tbd-card);color:var(--tbd-ink);font:inherit;font-size:var(--tbd-t-sm);font-weight:650;cursor:pointer;white-space:nowrap}
 .zkp-knopf:hover:not(:disabled){border-color:var(--tbd-gold);background:var(--tbd-gold-blass)}
@@ -149,6 +153,22 @@ li[data-status=nicht_gemessen]>strong{font-size:var(--tbd-t-xs);font-weight:650;
 .zkp-ok small{display:block;font-weight:500;color:var(--tbd-body)}
 .zkp-ok>i{font-style:normal;font-size:var(--tbd-t-xs);font-weight:650;white-space:nowrap}
 .zkp-hinweis{margin:0;font-size:var(--tbd-t-xs);line-height:1.5;color:var(--tbd-muted)}
+.zkp-leib{display:flex;flex-direction:column;gap:var(--tbd-s5);min-width:0}
+.zkp-weg,.zkp-seite{display:flex;flex-direction:column;gap:var(--tbd-s4);min-width:0}
+@container zkp (min-width:1400px){
+.zkp-leib{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(400px,1fr);gap:var(--tbd-s6);align-items:start}
+.zkp-seite{position:sticky;top:var(--tbd-s4);padding:var(--tbd-s4) var(--tbd-s5);border:1px solid var(--tbd-line-weich);border-radius:var(--tbd-r-xl);background:var(--tbd-bg)}
+.zkp-seite .zkp-teil-kopf{flex-direction:column;align-items:flex-start;gap:4px}
+.zkp-seite .zkp-bed>li,.zkp-seite .zkp-ok{padding:var(--tbd-s2) var(--tbd-s3)}
+.zkp.tb-modul[data-design]{gap:var(--tbd-s4);padding:var(--tbd-s5) var(--tbd-s6)}
+.zkp-zahl{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px var(--tbd-s3);padding:var(--tbd-s3) var(--tbd-s4)}
+.zkp-zahl>span{flex-basis:100%}
+.zkp-glied{padding:var(--tbd-s2) var(--tbd-s5);row-gap:4px}
+.zkp-drop{min-height:16px}.zkp-drop::before{height:16px}
+.zkp-unter{margin-top:2px}
+.zkp-teile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tbd-s2) var(--tbd-s6)}
+.zkp-detail{gap:var(--tbd-s2);padding:var(--tbd-s3) var(--tbd-s5)}
+}
 @media(max-width:640px){.zkp.tb-modul[data-design]{padding:var(--tbd-s4);gap:var(--tbd-s4)}.zkp-zeit{justify-content:flex-start}.zkp-detail{padding:var(--tbd-s3) var(--tbd-s4)}}
 @media(pointer:coarse){.zkp-knopf,.zkp-feld{min-height:44px}}
 `;
@@ -282,11 +302,13 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
 
       <ul className="zkp-zahlen" aria-label={tt("Kennzahlen")}>
         <li className="zkp-zahl"><span>{tt("Beauftragt")}</span><b>{h(basis)}</b><small>{zeitraum ? `${zeitraum.kw}, ${tt("bis heute")}` : tt("im Zeitraum")}</small></li>
-        <li className="zkp-zahl"><span>{tt("Angekommen")}</span><b>{h(letzte ? letzte.wirksam : null)}</b><small>{letzte ? `${tt("bis")} „${tt(letzte.label)}“${basis ? ` · ${pz(letzte.wirksam / basis)}` : ""}` : tt("nichts gemessen")}{offenH > 0 ? ` · ${h(offenH)} ${tt("noch offen")}` : ""}</small></li>
+        <li className="zkp-zahl"><span>{tt("Angekommen")}</span><b>{h(letzte ? letzte.wirksam : null)}</b><small>{letzte ? `${tt("bis")} „${tt(letzte.label)}“${basis ? ` · ${pz(letzte.wirksam / basis)}` : ""}` : tt("nichts gemessen")}</small>{offenH > 0 ? <small data-ton="offen">+ {h(offenH)} {tt("noch nicht erfasst")}</small> : null}</li>
         <li className="zkp-zahl" data-ton={luecke > 0 ? "gefahr" : "ok"}><span>{tt("Lücke (festgestellt)")}</span><b>{h(luecke)}</b><small>{luecke > 0 && basis ? `${pz(luecke / basis)} ${tt("der beauftragten Stunden")}` : tt("Kein festgestellter Verlust")}</small></li>
         <li className="zkp-zahl" data-ton="engpass"><span>{tt("Engpass")}</span><b>{engpass ? tt(engpass.label) : tt("keiner")}</b><small>{engpass ? <><i>− {h(engpass.verlust)}</i> · {profilText(engpass.profil)}</> : tt("Kein Glied verliert Stunden")}</small></li>
       </ul>
 
+      <div className="zkp-leib">
+      <div className="zkp-weg">
       <div className="zkp-teil-kopf">
         <h3>{tt("Der Weg der Stunden")}</h3>
         <p className="zkp-legende" aria-hidden="true">
@@ -318,15 +340,15 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
                   label={`${tt(g.label)}: ${g.gemessen ? h(g.wirksam) : tt("nicht gemessen")}`} />
                 <span className="zkp-zahl2">
                   {g.gemessen ? <b>{h(g.wirksam)}</b> : <b>{tt(g.status === "nicht_erfasst" ? "noch nicht erfasst" : "nicht gemessen")}</b>}
-                  {g.gemessen && basis && g.nr > 1 ? <small {...(zuSoll != null ? { "data-ton": zuSoll >= 1 ? "gut" : "schlecht" } : {})}>{pz(g.wirksam / basis)}{sollH ? ` · ${tt("Soll")} ${pz(s.wert)}` : ""}</small> : null}
+                  {g.gemessen && basis && g.nr > 1 ? <small {...(zuSoll != null ? { "data-ton": zuSoll >= 1 ? "gut" : (g.wirksam + (g.offen || 0)) / sollH >= 1 ? "offen" : "schlecht" } : {})}>{pz(g.wirksam / basis)}{sollH ? ` · ${tt("Soll")} ${pz(s.wert)}` : ""}</small> : null}
                   {g.nr === 1 && g.gemessen ? <small>{tt("100 % · Ausgangsmenge")}</small> : null}
                   {leer && g.status === "nicht_erfasst" ? <small>{h(g.offen)} {tt("offen")}</small> : null}
                 </span>
                 <span className="zkp-fuss">
                   {istEng ? <span className="zkp-marke" data-ton="engpass">{tt("Engpass")}</span> : null}
                   {g.gemessen && g.offen > 0 ? <span className="zkp-marke" data-ton="offen">{h(g.offen)} {tt("noch nicht erfasst")}</span> : null}
-                  {leer ? <span className="zkp-marke" data-ton="leer">{tt(g.status === "nicht_erfasst" ? "Einträge stehen noch aus" : "keine Quelle")}</span> : null}
-                  {s && g.nr > 1 ? <span className="zkp-marke" {...(s.quelle === "leitung" ? { "data-ton": "leitung" } : {})}>{tt("Soll")} {pz(s.wert)}{sollH != null ? ` · ${h(sollH)}` : ""}</span> : null}
+                  {leer ? <span className="zkp-marke" data-ton="leer">{tt(g.status === "nicht_erfasst" ? "Einträge stehen noch aus" : g.status === "nicht_gelesen" ? "Quelle nicht gelesen" : "keine Quelle")}</span> : null}
+                  {s && g.nr > 1 && sollH != null ? <span className="zkp-marke" {...(s.quelle === "leitung" ? { "data-ton": "leitung" } : {})}>{tt("Soll")} {h(sollH)}{s.quelle === "leitung" ? ` · ${tt("Leitung")}` : ""}</span> : null}
                   <span>{tt(g.modul)}</span>
                 </span>
               </button>
@@ -336,6 +358,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         })}
       </ol>
       {sel ? null : <p className="zkp-hinweis">{tt("Ein Glied antippen: Verlust je Baustelle, Quelle und Soll.")}</p>}
+      </div>
+      <div className="zkp-seite">
 
       <div className="zkp-teil-kopf">
         <h3>{tt("Bedingungen")}</h3>
@@ -345,7 +369,7 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         {[...blockiert, ...ungemessen].map((b) => (
           <li key={b.key} data-bedingung={b.key} data-status={b.status}>
             <span className="zkp-ampel" aria-hidden="true" />
-            <span><b>{tt(b.label)}</b><small>{profilText(b.profil)}{b.grund ? ` · ${tt(b.grund)}` : b.status !== "nicht_gemessen" ? ` · ${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}` : ""}</small></span>
+            <span><b>{tt(b.label)}</b><small>{profilText(b.profil)}{b.grund ? ` · ${tt(b.grund)}` : b.status === "blockiert" ? ` · ${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}` : ""}</small></span>
             <strong>{b.status === "blockiert" ? `${h(b.stunden)} ${tt("blockiert")}` : b.status === "faelle" ? `${b.faelle} ${tt(b.faelle === 1 ? "Fall" : "Fälle")}` : tt("nicht gemessen")}</strong>
           </li>
         ))}
@@ -376,6 +400,8 @@ export default function KettePremium({ daten, faelle = [], heute, jetzt = new Da
         {tt(rechnung.wahr ? standText(daten.stand, jetzt) : frischeText(f))}
         {rechnung.wahr ? ` · ${tt("Lücke = beauftragt minus das letzte gemessene Glied; was noch nicht erfasst ist, zählt nicht als Verlust.")}` : ""}
       </p>
+      </div>
+      </div>
     </section>
   );
 }

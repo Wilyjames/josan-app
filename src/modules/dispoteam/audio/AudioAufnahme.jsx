@@ -16,6 +16,7 @@ import { aufnahmeErstellen, FEHLER_TEXTE, HINWEIS_STOPPT } from "./aufnahme.js";
 import { AUDIO_MAX_MS, AUDIO_MAX_TEXT, audioZuGross, dauerText } from "./vertrag.js";
 import { anmelden } from "./wiedergabe.js";
 import { audioStilEinhaengen } from "./audioStil.js";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // Q9 (13.12) : jamais « Failed to fetch » sous le micro
 
 const id = (s) => s;
 const PEGEL_BALKEN = 24;
@@ -109,7 +110,7 @@ export default function AudioAufnahme({ onAufnahme, tt = id, umgebung, onPhase }
     if (audioZuGross(ergebnis)) { setSendeFehler(AUDIO_MAX_TEXT); return; }
     busyRef.current = true; setBusy(true); setSendeFehler("");
     try { await onAufnahme(ergebnis); await ref.current.abbrechen(); setBalken([]); }
-    catch (e) { setSendeFehler((e && e.message) || "Nicht gesendet"); }
+    catch (e) { setSendeFehler(e && e.message ? fehlerKlartext(e.message) : "Nicht gesendet"); }
     finally { busyRef.current = false; setBusy(false); }
   };
   return (
