@@ -42,7 +42,10 @@ const CSS = `
 .mzw-schleier{position:fixed;inset:0;z-index:1200;background:color-mix(in srgb,#000 38%,transparent)}
 .mzw-tiroir{position:fixed;z-index:1201;top:0;right:0;bottom:0;width:min(440px,100vw);display:flex;flex-direction:column;gap:14px;padding:16px 16px 24px;overflow-y:auto;overscroll-behavior:contain;background:var(--flaeche);color:var(--tinte);border-left:1px solid var(--linie);box-shadow:-12px 0 32px color-mix(in srgb,#000 22%,transparent)}
 .mzw-tkopf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mzw-tkopf>div{min-width:0;flex:1 1 auto}
+.mzw-tkopf>.mzw-k{flex:none;white-space:nowrap}
 .mzw-tkopf h2{margin:0;font-size:18px;font-weight:700;outline:none}
+.mzw-tiroir .mzw-tkopf h2[tabindex]:focus,.mzw-tiroir .mzw-tkopf h2[tabindex]:focus-visible{outline:none;box-shadow:none}
 .mzw-tkopf p{margin:2px 0 0;font-size:12.5px;color:var(--tx-muted)}
 .mzw-teil{display:flex;flex-direction:column;gap:6px;min-width:0}
 .mzw-teil h3{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
