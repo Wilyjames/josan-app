@@ -292,7 +292,7 @@ export default function ErsatzVorbereiten({
           {vorschau.sammel.eigenesJa.map((code) => {
             const s = schritte.find((x) => x.code === code);
             return s ? (
-              <div key={code} className="kf-item-g">{wort(SCHRITT_WORT, s.label)}</div>) : null;
+              <div key={code} className="kf-item-g">{wort(SCHRITT_WORT, s.label)}{s.hand && s.hand.grund ? <span className="fns drow-sub" data-testid="kette-eine-hand">{tt(s.hand.grund)}{Number.isInteger(s.hand.stufe) ? ` · ${tt("Stufe")} ${s.hand.stufe}` : ""}</span> : null}</div>) : null;   /* Z1 fix 4 : pourquoi l'étape attend son oui (AUS : `hand` absent, la ligne d'hier) */
           })}
         </div>)}
 

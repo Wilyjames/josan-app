@@ -8,7 +8,12 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js";
-import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN } from "../vorausblick.js";
+import { abdeckung4Wochen, ablaufGegenPlan, NICHT_GEMESSEN, ZU_WENIG_VERLAUF, lvBisEnde, lvMitSchaetzung, ungewoehnlich, planReihe } from "../vorausblick.js";
+import { schalterAn } from "../../../../data/backendFlag.js";
+
+/** Z1 fix 4 : l'enveloppe LV et l'inhabituel (clé zwilling:alle_sinne_1213 ; AUS : ni lecture ni rendu de plus). */
+export const SINNE_SCHALTER = "zwilling:alle_sinne_1213";
+export function vbSinneAn() { try { return schalterAn(SINNE_SCHALTER) === true; } catch { return false; } }
 
 export const VB_TITEL = "Vorausblick";
 const ZEIGEN = 4;
@@ -43,6 +48,7 @@ const CSS = `
 .z6v .z6v-hinweis{margin:0;font-size:.85rem;line-height:1.45;color:var(--tx-body)}
 .z6v .z6v-hinweis[data-ton=warn]{color:var(--st-warn)}
 .z6v .z6v-ruhe{display:flex;align-items:center;gap:10px;margin:0;font-size:.88rem;color:var(--tx-body)}
+.z6v .z6v-schaetz{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px dashed var(--linie);font-size:.7rem;font-weight:600;color:var(--tx-muted);white-space:nowrap}
 .z6v .z6v-ruhe i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-style:normal;font-size:.8rem}
 @media(max-width:640px){.z6v .z6v-kopf,.z6v .z6v-teil{padding-inline:16px}}
 `;
@@ -50,7 +56,7 @@ const CSS = `
 const kurzTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 
 /** Le calcul pur (bancs) : `q` = ce que l'hôte donne ; les deux fabriques sont celles de l'app (injectables). */
-export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date() }) {
+export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date(), lvTracker = null, lvDaten = null, zaehlen = null }) {
   const vw = (q && q.vw) || {};
   let bedarf = null, abl = null;
   try {
@@ -62,12 +68,30 @@ export function vorausblickRechnen(q, { prognose, vorschau, jetzt = new Date() }
     abl = vorschau({ weeks: q && Array.isArray(q.weeks) ? q.weeks : null, sd: (q && q.sd) || null, maDokumente: vw.maDokumente,
       dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen, qualis: q && Array.isArray(q.qualis) ? q.qualis : null, jetzt });
   } catch { abl = null; }
-  return { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) };
+  const raus = { abdeckung: abdeckung4Wochen(bedarf), ablauf: ablaufGegenPlan(abl) };
+  // Z1 fix 4 : seulement quand la fabrique les donne (clé AN) — AUS, le résultat d'hier, à la clé près.
+  if (typeof lvTracker === "function") {
+    let tr = null;
+    try { tr = lvDaten && Array.isArray(lvDaten.projekte) ? lvTracker(lvDaten.projekte, { reg: lvDaten.reg, zuordnung: lvDaten.zuordnung, nachtraege: lvDaten.nachtraege, heute: heute(jetzt) }) : null; } catch { tr = null; }
+    raus.lv = lvMitSchaetzung(lvBisEnde(tr));
+  }
+  if (typeof zaehlen === "function") raus.ungewoehnlich = ungewoehnlich(planReihe(q && Array.isArray(q.weeks) ? q.weeks : null, heute(jetzt), zaehlen));
+  return raus;
 }
+const heute = (jetzt) => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(jetzt); } catch { return ""; } };
 
 async function echteFabriken() {
   const [{ bedarfsprognose }, { ablaufVorschau }] = await Promise.all([import("../../../../lib/bedarfsprognose.js"), import("../../../../lib/vorschauAblauf.js")]);
-  return { prognose: bedarfsprognose, vorschau: ablaufVorschau };
+  if (!vbSinneAn()) return { prognose: bedarfsprognose, vorschau: ablaufVorschau };
+  // Z1 fix 4 (clé AN) : la même lecture que la file C2 (lvCockpitLesen) et le même juge (tracker ou lvAlarme) ; le plan compté par weekEinsaetze.
+  const [{ lvCockpitLesen }, { lvAlarmeTracker }, { lvAlarme }, { trackerAn }, { weekEinsaetze }] = await Promise.all([
+    import("../../../projekte/lvCockpit.js"), import("../../../projekte/alarmZentrale.js"), import("../../../projekte/lvLose.js"),
+    import("../../../projekte/trackerEinstellungen.js"), import("../../../../lib/woche.js")]);
+  let lvDaten = null;
+  try { lvDaten = await lvCockpitLesen(); } catch { lvDaten = null; }
+  let tracker = false;
+  try { tracker = trackerAn() === true; } catch { tracker = false; }
+  return { prognose: bedarfsprognose, vorschau: ablaufVorschau, lvDaten, lvTracker: tracker ? lvAlarmeTracker : lvAlarme, zaehlen: (w) => weekEinsaetze(w).length };
 }
 
 /** @param {{ quellen?: Function|null, start?: object|null, fabriken?: Function }} props */
@@ -143,6 +167,40 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = e
                 </ul>
               )}
           </div>
+          {d.lv ? (
+            <div className="z6v-teil" data-teil="lv">
+              <h4>{tt("LV-Budget bis Projektende")}</h4>
+              {d.lv.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — die Projekte sind nicht geladen.")}</p>
+                : !d.lv.alarme.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Kein LV-Budget läuft vor Projektende aus.")}</p> : (
+                  <ul className="z6v-liste">
+                    {d.lv.alarme.slice(0, ZEIGEN).map((x) => (
+                      <li key={x.id} className="z6v-li" data-lv={x.id}>
+                        <span>{x.titel}{x.geschaetzt ? <span className="z6v-schaetz" title={tt("Hochrechnung bis Projektende, noch nicht gemessen")}>{tt("geschätzt")}</span> : null}</span>
+                        <span>{tt(x.prioritaet === "kritisch" ? "erschöpft" : x.geschaetzt ? "Prognose" : "Alarm")}</span>
+                      </li>
+                    ))}
+                    {d.lv.alarme.length > ZEIGEN ? <li className="z6v-li"><span>{tt("und")} {d.lv.alarme.length - ZEIGEN} {tt("weitere")}</span><span /></li> : null}
+                  </ul>
+                )}
+            </div>
+          ) : null}
+          {d.ungewoehnlich ? (
+            <div className="z6v-teil" data-teil="ungewoehnlich">
+              <h4>{tt("Ungewöhnlich im Wochenplan")}</h4>
+              {d.ungewoehnlich.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — der Wochenplan ist nicht geladen.")}</p>
+                : d.ungewoehnlich.stand === ZU_WENIG_VERLAUF ? <p className="z6v-hinweis">{tt("Zu wenig Verlauf für einen Vergleich")} ({d.ungewoehnlich.punkte} {tt("von")} {d.ungewoehnlich.mindestens} {tt("Wochen")}).</p>
+                : !d.ungewoehnlich.ausreisser.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Die geplanten Schichten liegen im üblichen Rahmen.")}</p> : (
+                  <ul className="z6v-liste">
+                    {d.ungewoehnlich.ausreisser.slice(0, ZEIGEN).map((x) => (
+                      <li key={x.titel} className="z6v-li" data-ausreisser={x.titel}>
+                        <span>{x.titel} · {x.wert} {tt(x.wert === 1 ? "Schicht" : "Schichten")}</span>
+                        <span>{tt(x.richtung === "hoch" ? "deutlich mehr als üblich" : "deutlich weniger als üblich")}{d.ungewoehnlich.roh && Number.isFinite(d.ungewoehnlich.roh.median) ? ` · ${tt("üblich")} ${d.ungewoehnlich.roh.median}` : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+            </div>
+          ) : null}
         </>
       ) : null}
     </section>

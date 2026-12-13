@@ -28,7 +28,7 @@ export function VorbereitungenListe({ vorbereitungen, serverListe = null, dauerL
         <ul className="jah-liste" data-anker="assistent.dauer.server-wartet">
           {warten.map((v) => (
             <li key={v.dauerauftragId + "@" + v.faelligAm} className="jah-zeile">
-              <span className="jah-satz">{v.satz}</span>
+              <span className="jah-satz">{v.satz}{v.hand && v.hand.grund ? <span className="fns drow-sub" data-testid="dauer-eine-hand">{tt(v.hand.grund)}{Number.isInteger(v.hand.stufe) ? ` · ${tt("Stufe")} ${v.hand.stufe}` : ""}</span> : null}</span>
               <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.dauer.server-ja" disabled={busy || !onJa}
                 title={!onJa ? tt("Bestätigen ist in dieser Ansicht nicht möglich.") : ""}
                 onClick={() => onJa && onJa(v)}>{tt("Ja, vorbereiten")}</button>
