@@ -151,4 +151,10 @@ Périmètre : `src/modules/zwillingRegler` (tout), `src/modules/zwillingZustand`
 ## Ce qui reste (demande du serveur ou un flux neuf, hors contre-audit)
 Fait sous `zwilling:q6_konzept_1213` (serveur, 13.12) : 15.6 (640100), 15.11 (640200), 16.3 + 16.4 (640300), 16.6 et annexe 6 (640400).
 15.14 titulaire nommé (640500).
-Reste : annexe 5 (comportements du ch. 6 encore « geplant »), annexe 8 (cartes restantes).
+Reste, et pourquoi ce n'est pas fait d'office :
+- annexe 5 : le registre (`verhalten/register.js`) ne crédite que 3 phrases d'écran sur ~70 (`etape5/modulKarte.js`) ; chaque phrase
+  annonce 1 à 3 comportements, chacun à coder ET à monter dans l'écran hôte (fichiers d'autres lots ; `AbwesenheitenView.jsx`
+  intouchable — la phrase « Abwesenheit » ne peut pas passer à « fait » ici). C'est un chantier par module, à répartir.
+- annexe 8 : la mission de l'étape 8 (`etape8/schalter.js`) pose une condition : les étapes 1 à 7 en prod, clés allumées, une
+  semaine réelle sans erreur client nouvelle, et la propriétaire prévenue AVANT tout retrait. Retirer d'autres cartes est donc
+  une décision de la propriétaire, pas un correctif.
