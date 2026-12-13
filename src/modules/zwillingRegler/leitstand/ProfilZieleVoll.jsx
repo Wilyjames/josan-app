@@ -131,12 +131,13 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
                   <span className="zpv-stand" data-ton={STAND[x.stand].ton}>
                     {x.stand === "abweichung" ? (x.stunden != null ? `${x.stundenArt === "geschaetzt" ? "≈ " : ""}${h(x.stunden)}` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`) : tt(STAND[x.stand].text)}
                   </span>
-                  {x.schwelle || x.imTakt || x.grund || x.unbekannt ? (
+                  {x.schwelle || x.imTakt || x.grund || x.unbekannt || (x.vorbehalt && x.stand !== "nicht_messbar") ? (
                     <small>
                       {x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : ""}
                       {x.imTakt ? `${x.schwelle ? " · " : ""}${x.imTakt} ${tt("im Takt")}` : ""}
                       {x.unbekannt ? ` · ${x.unbekannt} ${tt("ohne Datum")}` : ""}
                       {x.grund ? `${x.schwelle || x.imTakt ? " · " : ""}${tt(x.grund)}` : ""}
+                      {x.vorbehalt && x.stand !== "nicht_messbar" ? `${x.schwelle || x.imTakt || x.grund ? " · " : ""}${tt(x.vorbehalt)}` : ""}
                     </small>
                   ) : null}
                   {Array.isArray(x.hebel) ? <small data-hebel={x.hebel.length ? "" : "fehlt"}>{x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.")}</small> : null}{/* Q1 #22 : AUS → rien */}

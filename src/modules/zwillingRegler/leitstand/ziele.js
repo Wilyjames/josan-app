@@ -22,6 +22,7 @@ import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../
 import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
 import { q1KonzeptAn, nachEngpass } from "../q1Konzept/q1Konzept.js";   // Q1 #47 (zwilling:q1_konzept_1213) : le goulot d'abord ; AUS : rien
 import { extraZiele, messungZiel, messungFaelle, quelleZeile, nochKeineMessung, offeneGesten, MESSUNG_SCHWELLEN } from "../messung/ziele.js";   // MESURE (13.12) : clé zwilling:messung_alles_1213, seulement si ctx.messung
+import { QUELLE_ZIELE_F2B, QUELLEN_F2B, QUELLE_VORBEHALT } from "./quellenF2b.js";   // lot F2B : les objectifs restés sans source
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const isoTag = (s) => { const t = txt(s).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : null; };
@@ -50,20 +51,12 @@ export const QUELLE_ZIELE = Object.freeze({
   "lohn:vorschuss_2t": "vorschuss",
   "chefin:entscheidung_2t": "vorschuss",   // la part « Vorschuss » de l'objectif GF, en plus de ses règles
   "projektmanager:nachtrag_frueh": "lv_erschoepft",
+  ...QUELLE_ZIELE_F2B,   // lot F2B : diagnose, schalter_fiche, ausser_lv, schaden, Unterkunft ×2, wirtschaft, miete, fahrt_person
 });
 
 /** Pourquoi un objectif reste sans mesure (dit à l'écran, jamais « erreicht »). */
 export const OHNE_QUELLE = Object.freeze({
   "lohn:au_3t": "Gesundheitsdaten werden vom Zwilling nicht gelesen.",
-  "master:diagnose": "Das Diagnose-Protokoll ist für den Zwilling nicht lesbar.",
-  "master:schalter_fiche": "Die Fiches liegen nicht in der App.",
-  "projektmanager:ausser_lv": "Stunden je Funktion außerhalb des LV werden noch nicht gezählt.",
-  "fuhrpark:schaden": "Schäden und Arbeitsunfälle haben in der App keinen Bearbeitungsstand.",
-  "unterkunft:anpassung": "Buchungsänderungen nach einer Planänderung werden nicht protokolliert.",
-  "unterkunft:leer": "Belegung und Vertrag werden noch nicht gegeneinander gelesen.",
-  "statistiker:wirtschaft": "Der Stand der Wirtschaftlichkeit je Baustelle hat kein Datum.",
-  "material:miete": "Mietmaterial hat in der App kein Rückgabedatum.",
-  "fahrgemeinschaft:fahrt_person": "Die Antworten der Mitarbeiter-App je Person werden noch nicht gelesen.",
 });
 
 /** Les paires fusionnées, séparées : l'objectif d'hier → ses deux objectifs. */
@@ -229,6 +222,7 @@ export const QUELLEN_MESSEN = Object.freeze({
     for (const m of meldungen) { const id = txt(m && m.id); if (/:jetzt-erschoepft:/.test(id)) ids.add(id.replace(/:[^:]+$/, "")); }
     return { faelle: [...ids].map((id) => ({ id: `lv:${id}`, text: "LV-Position erschöpft ohne Nachtrag" })) };
   },
+  ...QUELLEN_F2B,   // lot F2B (quellenF2b.js)
 });
 
 // ------------------------------------------------------------
@@ -276,7 +270,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
     let schwelle = schwelleFuer(profil, zl.id, ctx.fristen);
     if (!schwelle && mdef && MESSUNG_SCHWELLEN[key]) schwelle = { ...MESSUNG_SCHWELLEN[key], quelle: "konzept" };
     const quelle = mdef ? null : QUELLE_ZIELE[key];
-    const basis = { id: zl.id, text: zl.text, schwelle, faelle: null, spaet: null, imTakt: null, unbekannt: 0, stunden: null, stundenArt: null, grund: null };
+    const basis = { id: zl.id, text: zl.text, schwelle, faelle: null, spaet: null, imTakt: null, unbekannt: 0, stunden: null, stundenArt: null, grund: null, vorbehalt: QUELLE_VORBEHALT[key] || null };
     if (!zl.regeln.length && !quelle && !mdef) return { ...basis, stand: "nicht_messbar", grund: OHNE_QUELLE[key] || "Für dieses Ziel gibt es in der App noch keine Quelle." };
     let faelle = [];
     let messbar = false;
@@ -299,7 +293,7 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
       messbar = true;
     }
     if (quelle) {
-      const m = QUELLEN_MESSEN[quelle] ? QUELLEN_MESSEN[quelle](quellen[quelle], { heute }) : null;
+      const m = QUELLEN_MESSEN[quelle] ? QUELLEN_MESSEN[quelle](quellen[quelle], { heute, einsaetze }) : null;
       if (m) { faelle.push(...m.faelle); messbar = true; }
       else if (!zl.regeln.length) return { ...basis, stand: "nicht_gemessen", grund: "Die Quelle ist gerade nicht gelesen." };
     }

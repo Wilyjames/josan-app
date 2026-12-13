@@ -81,7 +81,7 @@ export function fristOrt({ projekt = null, profil = null } = {}) {
 
 /** Les Fristen connues (sorte, élément, unité attendue, valeur d'hier, où elles agissent) — l'onglet « Fristen » du Regler. */
 export const FRISTEN_KATALOG = Object.freeze([
-  { art: "schritt", element: "<modell>#<nr>", einheit: "werktage", hier: null, wo: "Abläufe: Frist eines Schritts (sonst die des Modells)" },
+  { art: "schritt", element: "<modell>#<nr>", einheit: "werktage", hier: null, wo: "Abläufe: Frist eines Schritts in der App und im Netz (sonst die des Modells)" },
   { art: "vorwarnung", element: "abfahrt", einheit: "stunden", hier: 72, wo: "Entscheidungen: Dringlichkeit vor Schichtbeginn" },
   { art: "objektiv", element: "entscheidung_2t", einheit: "werktage", hier: 2, wo: "Ziel Geschäftsführung: Entscheidungen" },
   { art: "objektiv", element: "blockiert_2t", einheit: "tage", hier: 2, wo: "Ziel Teamleiter: blockierte Aufgaben" },
@@ -92,6 +92,22 @@ export const FRISTEN_KATALOG = Object.freeze([
   { art: "objektiv", element: "ruecklauf_2t", einheit: "werktage", hier: 2, wo: "Ziel LN: Rücklauf geprüft" },
   { art: "objektiv", element: "beleg_48h", einheit: "stunden", hier: 48, wo: "Ziel Kraftstoff: Tankbeleg geprüft" },
   { art: "objektiv", element: "nk_5t", einheit: "werktage", hier: 5, wo: "Ziel QM: Nichtkonformität bewertet" },
+  // lot F2B : les Fristen que le SERVEUR lit aussi (migration 20261213700000 ; clé AUS = la valeur d'hier)
+  { art: "relance", element: "netz:erinnerung", einheit: "werktage", hier: 1, wo: "Netz: Erinnerung nach Fristablauf" },
+  { art: "relance", element: "netz:vertretung", einheit: "werktage", hier: 2, wo: "Netz: an die Vertretung" },
+  { art: "relance", element: "netz:leitung", einheit: "werktage", hier: 3, wo: "Netz: an die Leitung" },
+  { art: "relance", element: "netz:gf", einheit: "werktage", hier: 5, wo: "Netz: an die Geschäftsführung" },
+  { art: "relance", element: "aufgabe_eskalation", einheit: "stunden", hier: 24, wo: "Aufgaben: „Aufgabe eskaliert“ ohne Rückmeldung" },
+  { art: "relance", element: "bestaetigung:1", einheit: "tage", hier: 1, wo: "Bestätigung: erste Erinnerung" },
+  { art: "relance", element: "bestaetigung:2", einheit: "tage", hier: 3, wo: "Bestätigung: zweite Erinnerung" },
+  { art: "relance", element: "bestaetigung_einsatzplanung:1", einheit: "tage", hier: 1, wo: "Einsatzplanung bestätigen: erste Erinnerung" },
+  { art: "relance", element: "bestaetigung_einsatzplanung:2", einheit: "tage", hier: 3, wo: "Einsatzplanung bestätigen: zweite Erinnerung" },
+  { art: "vorwarnung", element: "fahrzeug_tuev_laeuft_ab#1", einheit: "tage", hier: 60, wo: "Fuhrpark: TÜV, erste Vorwarnung" },
+  { art: "vorwarnung", element: "fahrzeug_tuev_laeuft_ab#2", einheit: "tage", hier: 30, wo: "Fuhrpark: TÜV, zweite Vorwarnung" },
+  { art: "vorwarnung", element: "fahrzeug_tuev_laeuft_ab#3", einheit: "tage", hier: 7, wo: "Fuhrpark: TÜV, letzte Vorwarnung" },
+  { art: "vorwarnung", element: "fuehrerschein_laeuft_ab#1", einheit: "tage", hier: 60, wo: "Fuhrpark: Führerschein, erste Vorwarnung" },
+  { art: "vorwarnung", element: "fuehrerschein_laeuft_ab#2", einheit: "tage", hier: 30, wo: "Fuhrpark: Führerschein, zweite Vorwarnung" },
+  { art: "vorwarnung", element: "fuehrerschein_laeuft_ab#3", einheit: "tage", hier: 7, wo: "Fuhrpark: Führerschein, letzte Vorwarnung" },
 ]);
 
 // ------------------------------------------------------------

@@ -70,9 +70,12 @@ describe("Q6 l.209 ② le contenu d'un maillon", () => {
 });
 
 describe("Q6 l.209 ③ l'onglet d'hier", () => {
-  it("GliederTab : effets mesurés et rejeu sous la clé, la liste écrite sinon", () => {
-    const s = readFileSync(new URL("../leitstand/ReglerVoll.jsx", import.meta.url), "utf8");
-    expect(s).toContain("{q6An() ? <WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /> : <small");
-    expect(s).toContain("{q6An() ? <HebelRejeu p={p} /> : null}");
+  // HF3 (13.12) : depuis la fusion F2B, GliederTab monte GliederVoll (ReglerF2b.jsx) ; la Stellschraube y reçoit les deux
+  // choses sous la clé (emplacement `mehr` de ZpZeile) ; AUS : la ligne F2B telle quelle.
+  it("GliederTab → GliederVoll : effets mesurés et rejeu sous la clé, rien sinon", () => {
+    const v = readFileSync(new URL("../leitstand/ReglerVoll.jsx", import.meta.url), "utf8");
+    expect(v).toContain("<GliederVoll {...props} parameter={GLIED_PARAMETER} />");
+    const s = readFileSync(new URL("../leitstand/ReglerF2b.jsx", import.meta.url), "utf8");
+    expect(s).toContain("mehr={q6An() ? <><WirktAuf w={wirkungGemessen(anteile, g.nr, p)} /><HebelRejeu p={p} /></> : null}");
   });
 });
