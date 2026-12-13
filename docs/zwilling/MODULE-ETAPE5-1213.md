@@ -68,12 +68,12 @@ banc `modul-band-1213` (et `modul-verhalten-1213` pour les comportements) ; capt
 | schulungen | Verwaltung & Konformität | Schulungen | Fehlende Unterweisungen als rote Bedingung vor der Schicht. | `unterweisung_vor_schicht` | fait sous zwilling:modul_verhalten_1213 | schicht | — | banc |
 | psakleidung | Verwaltung & Konformität | PSA | Fehlende Ausrüstung als Bedingung vor der Schicht. | `psa_vor_schicht` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | medizinisch | Verwaltung & Konformität | Vorsorge | Fällige Vorsorge vor der Schicht — ohne Gesundheitsangaben in der Bande. | `vorsorge_vor_schicht` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
-| datencenter | Verwaltung & Konformität | Datencenter | Ein eingegangenes Dokument hängt sich an sein Objekt und schließt die passende Anfrage. | — | geplant | — | — | banc |
+| datencenter | Verwaltung & Konformität | Datencenter | Ein eingegangenes Dokument hängt sich an sein Objekt und schließt die passende Anfrage. | `datencenter_eingang_objekt` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | auditmappe | Verwaltung & Konformität | Audit | Eine Nichtkonformität ist mit ihrer Ursache in der Kette verbunden. | `mappe_ursache` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | abweichungen | Verwaltung & Konformität | Abweichungen | Die Wirksamkeit einer Maßnahme wird gemessen: ist die Abweichung wiedergekommen? | `nk_wirksamkeit` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | qmcockpit | Verwaltung & Konformität | QM | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
 | ueberwachung | Verwaltung & Konformität | Überwachung | Kontrollen dorthin, wo das Risiko am höchsten ist. | `kontrolle_risiko` | fait sous zwilling:modul_verhalten_1213 | baustelle | — | banc |
-| dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | — | geplant | — | — | banc |
+| dokumentation | Verwaltung & Konformität | Dokumentation | Nachweise und Leitfäden an ihrem Objekt. | `dokumentation_objekt`, `dokumentation_leitfaeden` (à coder) | geplant | — | — | banc |
 | notation | Verwaltung & Konformität | Notation | Objektive Punkte aus den erfassten Fakten vorgeschlagen. | — | geplant | — | — | banc |
 | verlauf | Verwaltung & Konformität | Verlauf | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `verlauf_gedaechtnis`, `verlauf_rueckgaengig` | fait sous zwilling:modul_verhalten_1213 | — | — | banc |
 | speicher | Verwaltung & Konformität | Papierkorb | Das Gedächtnis des Zwillings: nachspielen, belegen, rückgängig machen. | `speicher_belege`, `speicher_rueckgaengig` (à coder) | geplant | — | — | banc |

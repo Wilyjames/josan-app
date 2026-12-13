@@ -62,6 +62,11 @@ export const VERHALTEN = Object.freeze({
   unterweisung_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Abgelaufene Unterweisung vor der Schicht rot; fehlende Pflichtthemen nicht gemessen (kein Katalog)" }),
   psa_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "PSA-Quittung gegen den Tag der Schicht und Lager unter Mindestbestand als Bedingung vor der Schicht" }),
   vorsorge_vor_schicht: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/personalZwilling.js", montiert: ["src/modules/verwaltung/components/VerwaltungBereich.jsx"], text: "Fällige Vorsorge gegen den Tag der Schicht, nur Datum, ohne Gesundheitsangaben" }),
+  dokumentation_objekt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/dokumentation/components/DokumentationBereich.jsx"], text: "Jede archivierte Dokumentation an ihrem Objekt (Fokus: Mitarbeiter oder Fahrzeug); ein Fokus ohne erkanntes Objekt wird gemeldet" }),
+  dokumentation_leitfaeden: Object.freeze({ codiert: false, text: "Leitfäden an ihrem Objekt (die App führt keine Leitfäden)" }),
+  datencenter_eingang_objekt: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/datencenter/components/DatencenterView.jsx"], text: "Jedes neue Dokument an seinem Objekt (Baustelle, Schicht, Mitarbeiter, Fahrzeug) und die offene Anfrage, die es erfüllt; Schließen auf Knopfdruck" }),
+  abwesenheit_ersatz: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/bestaetigung/components/UnbestaetigtBoard.jsx"], text: "Eine gemeldete Abwesenheit (Grund nie gelesen) macht die Schichten der nächsten 14 Tage frei; Ersatz mit gleicher Funktion, frei, einsetzbar vorgeschlagen — an den Einsatzleiter" }),
+  arbeitsunfall_gf_alarm: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/alarmZwilling.js", montiert: ["src/modules/koordination/components/GfCockpit.jsx"], text: "Arbeitsunfall direkt an die Geschäftsführung: Tag und Baustelle jeder Meldung der letzten 14 Tage, ohne Gesundheitsangaben" }),
   zeitbefund_abgleich: Object.freeze({ codiert: true, datei: "src/modules/zwillingRegler/verhalten/planIstAbgleich.js", montiert: ["src/modules/zeitbefund/components/Zeiterfassung.jsx"], text: "Plan, Präsenz, Check-in per Telefon, LN, Durchführung und gemeldete Stunden abgeglichen; nur Abweichungen; Freigabe vorgeschlagen" }),
 });
 
@@ -75,6 +80,8 @@ export const VERHALTEN_JE_VIEW = Object.freeze({
   // projektierung : pas de fiche dans etape5/modulKarte.js (module derrière projektierung:modul) — le comportement projektierung_bedarf reste au registre, monté sur son écran.
   material: Object.freeze(["material_bestand"]),
   fuel: Object.freeze(["kraftstoff_plan"]),
+  dokumentation: Object.freeze(["dokumentation_objekt", "dokumentation_leitfaeden"]),
+  datencenter: Object.freeze(["datencenter_eingang_objekt"]),
   ziele: Object.freeze(["ziele_ist"]),
   todos: Object.freeze(["meine_aufgaben_wirkung"]),
   kosten: Object.freeze(["kosten_je_baustelle_prognose"]),
