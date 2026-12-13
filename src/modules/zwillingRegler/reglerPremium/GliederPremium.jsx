@@ -13,20 +13,20 @@ import { berlinTag } from "../../../lib/dates.js";
 import { GLIEDER } from "../stundenKette.js";
 import { fristGefunden } from "../leitstand/fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
-import { useLeitstandDaten } from "../leitstand/laden.js";
+import { useLeitstandDaten, leitstandPorten } from "../leitstand/laden.js";
 import { GLIED_PARAMETER } from "../leitstand/ReglerVoll.jsx";
 import { Held, Teil, Balken, Marke, Trend, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { ZpKette, ZpStatus, ZpErst, ZpAktion } from "../premium/Teile.jsx";
 import { anteil, signiert, NF } from "../premium/zahlen.js";
 import { ReglerHuelle } from "./ZielePremium.jsx";
-import { gliederZiele, gliedTrend } from "./modellVoll.js";
+import { gliederZiele, gliedTrend, querWirkung, gesamtZiel } from "./modellVoll.js";
 
 const QK = Object.freeze({ leitung: "von der Leitung", vertrag: "aus dem Vertrag", fristen: "aus Fristen", gesamt: "aus dem Gesamt-Soll", historie: "bester gehaltener Wert", start: "Startwert" });
 const EINHEIT = Object.freeze({ werktage: ["Werktag", "Werktage"], tage: ["Tag", "Tage"], stunden: ["Stunde", "Stunden"] });
 const wertText = (n, e) => `${NF.format(Number(n))} ${tt((EINHEIT[e] || [e, e])[Number(n) === 1 ? 0 : 1])}`;
 const STAND_TEXT = Object.freeze({ ok: "im Soll", warn: "knapp unter Soll", gefahr: "unter Soll", ungemessen: "nicht gemessen" });
 
-function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false }) {
+function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false, quer = null }) {
   const t = gliedTrend(g.verlauf);
   const hebel = GLIED_PARAMETER[g.nr] || [];
   const leer = g.stand === "ungemessen";
@@ -55,6 +55,13 @@ function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false }) {
               {g.enger ? <Marke ton="ok">{tt("Enger möglich")}{g.vorschlag != null ? `: ${anteil(g.vorschlag)}` : ""}</Marke> : null}</div>
           ) : null}
           <div className="zrv-hebel-kopf"><b>{tt("Stellschrauben")}</b><small>{tt("Was auf dieses Glied wirkt — und auf welche Glieder danach")}</small></div>
+          {quer ? (
+            <p className="zrv-quer" data-anker="zwilling.regler.glieder.quer">
+              <b>{tt("Effekt auf die Kette")}</b>
+              <span>{tt("+1 Pkt. hier bringt")} {quer.map((q) => `${signiert(q.pkt, tt("Pkt."))} ${tt("auf")} „${tt(q.label)}“`).join(" · ")}</span>
+              <small>{tt("gerechnet aus den letzten 4 gemessenen Wochen")}</small>
+            </p>
+          ) : null}
           {hebel.length ? (
             <ul className="zrv-hebel">
               {hebel.map((p) => {
@@ -76,13 +83,49 @@ function GliedZeile({ g, offen, setOffen, fristen, zuFrist, still = false }) {
   );
 }
 
-export default function GliederPremium({ daten, lesen = null, zuFrist = () => {} }) {
+function GesamtKarte({ z, darf, porten, neu }) {
+  const [entwurf, setEntwurf] = useState("");
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState(null);
+  const n = Number(String(entwurf).replace(",", "."));
+  const gueltig = entwurf !== "" && Number.isFinite(n) && n > 0 && n <= 100;
+  const setzen = async () => {
+    setLaeuft(true); setMeldung(null);
+    try {
+      const r = await (porten || leitstandPorten()).sollSetzen({ ziel: "gesamt", geste: "ersetzen", wert: n / 100, einheit: "anteil", abgeleitet: z.soll == null ? null : { wert: z.soll, quelle: z.quelle } });
+      if (r && r.fehler) setMeldung({ fehler: true, text: tt("Das Gesamt-Soll wurde nicht gespeichert.") });
+      else { setMeldung({ fehler: false, text: tt("Gesamt-Soll gespeichert — die Glieder ab „Nachgewiesen“ leiten sich davon ab.") }); setEntwurf(""); neu(); }
+    } catch { setMeldung({ fehler: true, text: tt("Das Gesamt-Soll wurde nicht gespeichert.") }); } finally { setLaeuft(false); }
+  };
+  return (
+    <section className="zpl-karte zrv-gesamt" aria-label={tt("Gesamtziel")} data-anker="zwilling.regler.glieder.gesamt">
+      <Teil auge="Gesamtziel" titel={<>{tt("Bis")} „{tt(z.bisLabel)}“ {tt("ohne Verlust")}</>}
+        rechts={z.gapPkt == null ? <Marke>{tt("noch kein Gesamt-Soll")}</Marke> : <ZpStatus stand={z.gapPkt >= 0 ? "ok" : z.gapPkt > -5 ? "warn" : "gefahr"}>{signiert(z.gapPkt, tt("Pkt."))}</ZpStatus>} />
+      <ul className="zpl-zahlen zrv-drei">
+        <li className="zpl-zahl"><span>{tt("Ist")}</span><b>{anteil(z.ist)}</b><small>{tt("letzte Woche")}</small></li>
+        <li className="zpl-zahl"><span>{tt("Soll")}</span><b>{z.soll == null ? "—" : anteil(z.soll)}</b><small>{tt(z.soll == null ? "nicht gesetzt" : "von der Leitung")}</small></li>
+        <li className="zpl-zahl"><span>{tt("Erreichbar")}</span><b>{z.erreichbar == null ? "—" : anteil(z.erreichbar)}</b><small>{tt(z.erreichbar == null ? "erst nach 4 Wochen" : "Median der 4 besten Wochen")}</small></li>
+      </ul>
+      {darf ? (
+        <div className="zrv-wert">
+          <input className="zrv-feld" type="text" inputMode="decimal" value={entwurf} onChange={(e) => setEntwurf(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={z.erreichbar != null ? NF.format(Math.round(z.erreichbar * 1000) / 10) : tt("Wert")} aria-label={tt("Neues Gesamt-Soll in Prozent")} />
+          <span className="zpl-leise">%</span>
+          <button type="button" className="zpl-knopf" data-haupt="" data-geste="gesamt-soll" disabled={laeuft || !gueltig} onClick={setzen}>{tt("Gesamt-Soll setzen")}</button>
+        </div>
+      ) : <p className="zpl-leise">{tt("Nur die Leitung setzt das Gesamt-Soll.")}</p>}
+      {meldung ? <p className="zpl-leise" role={meldung.fehler ? "alert" : "status"} {...(meldung.fehler ? { "data-ton": "fehler" } : {})}>{meldung.text}</p> : null}
+    </section>
+  );
+}
+
+export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}, porten = null }) {
   const heute = berlinTag(new Date());
-  const { daten: ls } = useLeitstandDaten(heute, { lesen, profil: "regler" });
+  const { daten: ls, neu } = useLeitstandDaten(heute, { lesen, profil: "regler" });
   const fristen = daten && Array.isArray(daten.fristen) ? daten.fristen : [];
   const anteile = useMemo(() => anteileAusHistorie(ls && ls.historie ? ls.historie.zeilen : []), [ls]);
   const soll = useMemo(() => sollJeGliederVoll(ls && ls.soll ? ls.soll.soll : [], anteile), [ls, anteile]);
   const m = useMemo(() => gliederZiele(anteile, soll), [anteile, soll]);
+  const gz = useMemo(() => gesamtZiel(anteile, ls && ls.soll ? ls.soll.soll : []), [anteile, ls]);
   const [offen, setOffen] = useState(undefined);
   if (!ls) return <ReglerHuelle anker="zwilling.regler.premium.glieder"><Skelett zeilen={5} /></ReglerHuelle>;
   const auf = offen === undefined ? m.engpass : offen;
@@ -116,11 +159,12 @@ export default function GliederPremium({ daten, lesen = null, zuFrist = () => {}
         <ZpKette label={tt("Kette der Stunde")} legende={eng ? `${tt("Engpass")}: ${tt(eng.label)} · ${anteil(eng.ist)}` : ""}
           glieder={m.glieder.map((g) => ({ id: g.key, nr: g.nr, name: tt(g.label), wert: g.ist == null ? tt("nicht gemessen") : anteil(g.ist), stand: g.engpass ? "gefahr" : g.stand, ich: g.nr === auf }))} />
       </section> : null}
+      {gz ? <GesamtKarte z={gz} darf={!!(ls.soll && ls.soll.darf_regeln === true)} porten={porten} neu={neu} /> : null}
       <section className="zpl-karte zrv-liste" aria-label={tt("Glieder")} data-anker="zwilling.regler.glieder">
         <Teil auge="Glieder" titel={tt("Jedes Glied mit seinen Stellschrauben")}
           rechts={<p className="zpl-legende" aria-hidden="true"><span><i className="zpl-b-ist" />{tt("Ist")}</span><span><i className="zpl-l-soll" />{tt("Soll")}</span></p>} />
         <ul className="zrv-glieder">
-          {m.glieder.map((g) => <GliedZeile key={g.nr} g={g} offen={auf === g.nr} setOffen={setOffen} fristen={fristen} zuFrist={zuFrist} still={!m.gemessen} />)}
+          {m.glieder.map((g) => <GliedZeile key={g.nr} g={g} offen={auf === g.nr} setOffen={setOffen} fristen={fristen} zuFrist={zuFrist} still={!m.gemessen} quer={querWirkung(anteile, g.nr)} />)}
         </ul>
         <p className="zpl-leise">{tt("Ist und Soll als Anteil der beauftragten Stunden. Ein Glied antippen: Herkunft des Solls und jede Stellschraube.")}</p>
       </section>

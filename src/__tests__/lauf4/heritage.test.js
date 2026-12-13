@@ -82,10 +82,17 @@ function regressionGesten() {
   return out;
 }
 
+// Un dossier de lot daté `<nom>-MMJJ` créé APRÈS le relevé du 11.10.2026 ne
+// peut pas porter de banc hérité : son préfixe `n<chiffre>-` y nomme le LOT
+// (ex. `n1-reseau-1213/n1-…`, lot N1 du 13.12), pas un numéro de défaut.
+const RELEVE_MMJJ = 1011;
+const lotApresReleve = (nom) => { const m = nom.match(/-(\d{2})(\d{2})$/); return !!m && Number(m[1] + m[2]) > RELEVE_MMJJ && Number(m[1]) <= 12; };
+
 function nBaenkeAufDisk(dir = join(RACINE, "src"), acc = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.name === "node_modules") continue;
     const p = join(dir, e.name);
+    if (e.isDirectory() && lotApresReleve(e.name) && /^n\d+-/.test(e.name)) continue;
     if (e.isDirectory()) nBaenkeAufDisk(p, acc);
     else if (/^n\d+-.+\.test\.js$/.test(e.name)) acc.push(p.slice(RACINE.length + 1).split("\\").join("/"));
   }

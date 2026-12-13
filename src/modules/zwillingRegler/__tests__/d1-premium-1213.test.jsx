@@ -56,7 +56,31 @@ describe("① les pièces communes", () => {
   it("la feuille zp n'emploie que les jetons de l'app et l'échelle de police", async () => {
     const { ZP_CSS } = await import("../premium/stil.js");
     for (const [, v] of ZP_CSS.matchAll(/font-size:([^;}]+)/g)) expect(v).toMatch(/^(var\(--fs-[a-z0-9]+\)|38px|inherit)$/);
-    expect([...new Set(ZP_CSS.match(/#[0-9a-f]{3,8}\b/gi) || [])]).toEqual(["#000"]);   // seule l'ombre du voile ; tout le reste : jetons
+    expect([...new Set(ZP_CSS.match(/#[0-9a-f]{3,8}\b/gi) || [])]).toEqual([]);   // aucune couleur en dur : le voile prend --schleier
+  });
+  it("ZP_CSS se lit sans faute : accolades et parenthèses équilibrées, aucune déclaration coupée, aucun sélecteur répété", async () => {
+    const { ZP_CSS } = await import("../premium/stil.js");
+    const css = ZP_CSS.replace(/\/\*[\s\S]*?\*\//g, "");
+    let tiefe = 0;
+    for (const c of css) { if (c === "{") tiefe += 1; if (c === "}") tiefe -= 1; expect(tiefe).toBeGreaterThanOrEqual(0); }
+    expect(tiefe).toBe(0);
+    const bloecke = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)];
+    expect(bloecke.length).toBeGreaterThan(100);
+    for (const [, sel, body] of bloecke) {
+      expect(sel.trim(), body).not.toBe("");
+      for (const d of body.split(";").map((x) => x.trim()).filter(Boolean)) {
+        expect(d, `${sel.trim()} { ${body} }`).toMatch(/^-{0,2}[a-z][a-z0-9-]*\s*:\s*\S/);
+        expect((d.match(/\(/g) || []).length, d).toBe((d.match(/\)/g) || []).length);
+      }
+    }
+    // la règle tronquée du 13.12 (lignes 66-68) : la valeur d'un maillon n'est rouge que si le maillon perd
+    expect(css).not.toMatch(/(^|\n)\.zp-glied-wert\{color:var\(--st-gefahr\)\}/);
+    expect(css).toContain(".zp-glied[data-stand=ok] .zp-glied-wert{color:var(--st-ok)}");
+    expect(css).toContain(".zp-glied[data-stand=warn] .zp-glied-wert{color:var(--st-warn)}");
+    expect(css).toContain(".zp-glied[data-stand=gefahr] .zp-glied-wert{color:var(--st-gefahr)}");
+    const oben = [...css.matchAll(/(?:^|\n)([^@\n{}][^{}]*)\{/g)].map((m) => m[1].trim());
+    const doppelt = oben.filter((x, i) => oben.indexOf(x) !== i && !x.startsWith("@"));
+    expect(doppelt.filter((x) => x === ".zp-kette-legende" || x.includes("zp-glied[data-stand=gefahr] .zp-kette-legende"))).toEqual([]);
   });
 });
 
@@ -249,6 +273,25 @@ describe("Lage · Vorausblick (etape6/components/Vorausblick.jsx)", () => {
     expect(nie).toContain("Nicht gemessen");
     expect(nie).not.toMatch(/>0</);
   });
+  it("AN + zwilling:alle_sinne_1213 : l'enveloppe LV et l'inhabituel en premium ; sans eux, rien de plus", async () => {
+    await lade({ "zwilling:ablauf_kontrolle_1213": "an", "zwilling:alle_sinne_1213": "an", ...P });
+    const { default: VB } = await import("../etape6/components/Vorausblick.jsx");
+    const SINNE = { ...VOLL, lv: { stand: "gemessen", alarme: [{ id: "p1:l2", titel: "Projekt (erfunden) · Los 2: erschöpft", prioritaet: "kritisch" }, { id: "p2:l1", titel: "Projekt B (erfunden) · Los 1: Prognose", geschaetzt: true }] },
+      ungewoehnlich: { stand: "gemessen", ausreisser: [{ titel: "KW 50", wert: 48, richtung: "hoch" }], roh: { median: 20.5 } } };
+    const html = r(h(VB, { start: SINNE }));
+    sauber(html);
+    expect(html).toContain('data-anker="zwilling.vorausblick.lv"');
+    expect(html).toContain('data-lv="p1:l2"');
+    expect(html).toContain("erschöpft");
+    expect(html).toContain("Hochrechnung bis Projektende");
+    expect(html).toContain('data-anker="zwilling.vorausblick.ungewoehnlich"');
+    expect(html).toContain("deutlich mehr als üblich");
+    expect(html).toContain("üblich 20,5");
+    const kurz = r(h(VB, { start: { ...VOLL, lv: { stand: "nicht_gemessen", alarme: [] }, ungewoehnlich: { stand: "zu_wenig_verlauf", punkte: 3, mindestens: 5, ausreisser: [] } } }));
+    expect(kurz).toContain("Die Projekte sind nicht geladen.");
+    expect(kurz).toContain("Zu wenig Verlauf für einen Vergleich");
+    expect(r(h(VB, { start: VOLL }))).not.toContain("zwilling.vorausblick.lv");
+  });
 });
 
 describe("Raccords 3 et 6 (r36/*.jsx) : Wirkung, Erfahrung, Lücke, Radar, Gerettete Stunden", () => {
@@ -439,6 +482,64 @@ describe("Bilanz der Woche (smart/components/BilanzSchirm.jsx)", () => {
     expect(html).toMatch(/Mit Entscheidung geschlossen<\/span><b>nicht gemessen<\/b>/);
     expect((html.match(/nichts in diesem Zeitraum/g) || []).length).toBe(1);
     sauber(html);
+  });
+});
+
+describe("Leitstand et Mein Regelkreis complet (leitstand/Leitstand.jsx, leitstand/ProfilZieleVoll.jsx)", () => {
+  const LS = "zwilling:leitstand_voll_1213";
+  const JETZT = "2026-12-13T08:00:00.000Z";
+  const tag = (i) => ({ uhrzeit: i < 2 ? "06:00-14:00" : "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: `sid-${i}` });
+  const pers = ["Person A (erfunden)", "Person B (erfunden)"].map((n) => ({ perDay: { 0: { gemeldet: n, funktion: "150" }, 1: { gemeldet: n, funktion: "150" } } }));
+  const DATEN = { weeks: [{ tag: "KW50-erfunden", monday: "2026-12-07", blocks: [{ titles: ["Baustelle A", "Baustelle A", "", "", "", "", ""], days: Array.from({ length: 7 }, (_, i) => tag(i)), pers }] }],
+    lnState: {}, istState: {}, projekte: [], soll: { soll: [], darf_regeln: true }, historie: { zeilen: [] }, fristen: [], quellen: {}, stand: JETZT };
+  const FAELLE = [{ id: "f1", regel: "einweisung_fehlt", text: "Einweisung fehlt", sid: "sid-0", aktion: { view: "durchfuehrung" } },
+    { id: "f2", regel: "kraftstoff_offen", text: "Kraftstoff-Anfrage offen", aktion: { view: "fuel" }, anzahl: 4 }, { id: "f3", regel: "ohne_tuer", text: "Ohne Handlung" }];
+  const leit = async (karte, extra = {}) => {
+    await lade(karte);
+    const { LeitstandAnsicht } = await import("../leitstand/Leitstand.jsx");
+    return r(h(LeitstandAnsicht, { daten: DATEN, faelle: FAELLE, heute: "2026-12-10", jetzt: new Date(JETZT), darf: true, onGehZu: () => {}, porten: { autonomieMelden: async () => ({}) }, ...extra }));
+  };
+  it("AUS : le Leitstand d'hier (zlv), AN : la même chaîne en premium, mêmes gestes, une seule action principale", async () => {
+    const aus = await leit({ [LS]: "an" });
+    expect(aus).toContain('class="tb-modul zlv"');
+    expect(aus).not.toContain("zp-");
+    const an = await leit({ [LS]: "an", ...P });
+    sauber(an);
+    expect(an).not.toContain("zlv");
+    expect(an).toContain('data-anker="zwilling.leitstand"');
+    expect(an.match(/data-wahl="/g)).toHaveLength(3);
+    expect(an.match(/class="zp-glied"/g)).toHaveLength(7);
+    expect(an.match(/aria-pressed="(true|false)" aria-label="/g)).toHaveLength(7);
+    expect([...an.matchAll(/data-regel="([a-z_]+)"/g)].map((m) => m[1])).toEqual(["einweisung_fehlt", "kraftstoff_offen"]);
+    expect(an.match(/data-art="prim"/g)).toHaveLength(1);
+    expect(an).toContain("Jetzt lösen");
+  });
+  it("AN : un maillon non mesuré dit « nicht gemessen » (jamais 0) et son Soll reste désactivé avec sa raison", async () => {
+    const an = await leit({ [LS]: "an", ...P }, { offenStart: 7, faelle: [] });
+    expect(an).toContain('data-anker="zwilling.leitstand.detail"');
+    expect(an).toContain("nicht gemessen");
+    const knopf = (an.match(/<button[^>]*data-geste="soll-bestaetigen"[^>]*>/) || [""])[0];
+    expect(knopf).toContain('disabled=""');
+    expect(knopf).toContain('title="Dieses Glied wird noch nicht gemessen."');
+  });
+  it("Mein Regelkreis complet : AUS d'hier (zpv), AN premium avec seuils, poids et leviers", async () => {
+    const zr = async (karte) => {
+      await lade(karte);
+      const { ProfilZieleVollAnsicht } = await import("../leitstand/ProfilZieleVoll.jsx");
+      const { profilZieleVoll } = await import("../leitstand/ziele.js");
+      const rr = profilZieleVoll("lohn", { gelesen: true, aufgaben: [], stumm: [] }, { heute: "2026-12-14", quellen: { vorschuss: [{ id: "v", typ: "vorschuss", status: "offen", createdAt: "2026-12-14T07:00:00Z" }] }, gewicht: { gewicht: 0.2, soll_h: 100 } });
+      return r(h(ProfilZieleVollAnsicht, { drole: "lohn", r: rr }));
+    };
+    const aus = await zr({ [LS]: "an" });
+    expect(aus).toContain("tb-modul zpv");
+    const an = await zr({ [LS]: "an", ...P });
+    sauber(an);
+    expect(an).not.toContain("zpv");
+    expect(an).toContain("Gewicht im Gesamtziel");
+    expect(an).toContain("im Takt");
+    expect(an).toContain("Gesundheitsdaten werden vom Zwilling nicht gelesen.");
+    expect(an).toContain('data-katalog="33e0ec36bd"');
+    expect(an).not.toContain("Alles erledigt");
   });
 });
 

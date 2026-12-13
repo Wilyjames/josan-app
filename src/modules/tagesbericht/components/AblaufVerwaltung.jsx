@@ -349,7 +349,7 @@ export default function AblaufVerwaltung({ repo = REPO, gesten = GESTEN, stamm =
   return (
     <div className="tb-stamm" data-anker="tagesbericht.ablauf">
       <NetzCockpit modelle={modelle || []} funktionen={funktionen} laufend={laufend} laufendFehler={listeFehler || (!!lesefehler && !lesefehlerDemo)}
-        ich={ich} gesten={gesten} onNeuLaden={laden} onZahlen={onLage ? setNetzZahlen : undefined} onExperten={expertenZeigen} onHinweisWeg={hinweisWeg} expertenOffen={experten.offen}
+        ich={ich} gesten={gesten} onNeuLaden={laden} onZahlen={onLage ? setNetzZahlen : undefined} expertenFalte={!!onLage} onExperten={expertenZeigen} onHinweisWeg={hinweisWeg} expertenOffen={experten.offen}
         an={{ netz: netzAn, leitung: netzAn && netzLeitungAn(), steuerung: netzAn && netzSteuerungAn(), echt: netzAn && netzEchtAnzeigeAn(), fortsetzen: netzAn && netzEchtFortsetzenAn(), einstufung: netzAn && netzSchutzListeAn(), ...(netzAn && netzVorschlaegeFolgenAn() ? { automatik: true } : {}), ...(wasWaereHier ? { wasWaere: true } : {}), ...(netzAn && messungAn() ? { messung: true } : {}) }}
         {...(wasWaereHier ? { zuordnungen } : {})}
         start={start && start.cockpit ? start.cockpit : null} jetzt={jetzt} {...(cockpitRepos ? { netzRepo: cockpitRepos.netz, leitungRepo: cockpitRepos.leitung, steuerungRepo: cockpitRepos.steuerung } : {})} />
