@@ -111,10 +111,10 @@ export async function messen(page) {
 }
 export function urteil(m, konsole) {
   const f = [];
+  const umfeld = (re) => { const x = re.exec(m.text); return x ? x[0] + " « " + m.text.slice(Math.max(0, x.index - 70), x.index + 50).replace(/\s+/g, " ") + " »" : null; };
   if (m.debord > 0) f.push("débord " + m.debord + "px");
   if (m.raus.length) f.push("sort: " + m.raus.join(", "));
   const g = umfeld(GIFTE); if (g) f.push("poison: " + g);
-  const umfeld = (re) => { const x = re.exec(m.text); return x ? x[0] + " « " + m.text.slice(Math.max(0, x.index - 70), x.index + 50).replace(/\s+/g, " ") + " »" : null; };
   const t = umfeld(TECHNIK); if (t) f.push("technique: " + t);
   const e = umfeld(ENGLISCH); if (e) f.push("anglais: " + e);
   if (FEHLERSCHIRM.test(m.text)) f.push("écran d'erreur");
