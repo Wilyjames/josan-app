@@ -10,6 +10,12 @@ begin
   end if;
 end
 $inv_garde$;
+-- Garde sans levée : le corps n'est posé que sur la forme de 20261130161000 (colonne o_daten). Un monde de banc qui
+-- n'a pas posé 161000 garde son corps d'avant (sinon « cannot change return type »).
+do $n3ks$
+begin
+  if coalesce(pg_catalog.pg_get_function_result(to_regprocedure('public._ks_beleg_mahnungen_soll(jsonb,timestamptz)')), '') like '%o_daten%' then
+    execute $def$
 create or replace function public._ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamptz default now())
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb, o_daten jsonb)
 language plpgsql
@@ -133,7 +139,13 @@ begin
     end if;
   end loop;
 end $$;
-revoke execute on function public._ks_beleg_mahnungen_soll(jsonb, timestamptz) from public, anon, authenticated, service_role;
+$def$;
+    execute 'revoke execute on function public._ks_beleg_mahnungen_soll(jsonb, timestamptz) from public, anon, authenticated, service_role';
+  else
+    raise notice '20261213200500 (%) : _ks_beleg_mahnungen_soll sans la forme de 20261130161000 — corps laissé tel quel', 'inverse';
+  end if;
+end
+$n3ks$;
 
 
 -- ② tankbeleg_einreichen : le corps de 20261111111200, à l'octet.

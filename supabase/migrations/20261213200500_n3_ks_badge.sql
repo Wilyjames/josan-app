@@ -7,11 +7,17 @@
 -- CE QUI CHANGE, et rien d'autre : ① la ligne o_prio (étage 3) de _ks_beleg_mahnungen_soll lit la clé ; ② la priorité de
 --  la cloche « Tankbeleg eingereicht » de la RPC tankbeleg_einreichen (mode tables) lit la même clé. Clé AUS = le corps d'hier dans ses effets.
 --  Aucun délai, texte, id ni destinataire ne bouge ; aucune paie (les Lohnabzüge du Kraftstoff ne sont pas lus ici).
--- Pas de garde qui lève (un monde de banc peut rejouer 20261130161000 après). INVERSE :
+-- Pas de garde qui lève (un monde de banc peut rejouer 20261130161000 après ; sans sa forme, le ① est sauté). INVERSE :
 --  supabase/rollback/20261213200500_n3_ks_badge_inverse.sql (le corps de 20261130161000, à l'octet).
 -- Fiche : docs/schalter/fix-ks-glocken-badge-1213.md · Banc : src/__tests__/n3-circuits-1213/e-kraftstoff-n3-pglite.test.js
 -- =============================================================================
 
+-- Garde sans levée : le corps n'est posé que sur la forme de 20261130161000 (colonne o_daten). Un monde de banc qui
+-- n'a pas posé 161000 garde son corps d'avant (sinon « cannot change return type »).
+do $n3ks$
+begin
+  if coalesce(pg_catalog.pg_get_function_result(to_regprocedure('public._ks_beleg_mahnungen_soll(jsonb,timestamptz)')), '') like '%o_daten%' then
+    execute $def$
 create or replace function public._ks_beleg_mahnungen_soll(p_s jsonb, p_jetzt timestamptz default now())
 returns table (o_an text, o_quelle text, o_prio text, o_titel text, o_text text, o_ziel jsonb, o_daten jsonb)
 language plpgsql
@@ -136,7 +142,13 @@ begin
     end if;
   end loop;
 end $$;
-revoke execute on function public._ks_beleg_mahnungen_soll(jsonb, timestamptz) from public, anon, authenticated, service_role;
+$def$;
+    execute 'revoke execute on function public._ks_beleg_mahnungen_soll(jsonb, timestamptz) from public, anon, authenticated, service_role';
+  else
+    raise notice '20261213200500 (%) : _ks_beleg_mahnungen_soll sans la forme de 20261130161000 — corps laissé tel quel', 'N3';
+  end if;
+end
+$n3ks$;
 
 
 -- ② MODE TABLES : la RPC tankbeleg_einreichen (corps de 20261111111200, à l'octet sauf une ligne) — la cloche
