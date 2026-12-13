@@ -16,6 +16,9 @@ export const deTag = (iso) => { const t = isoTag(iso); return t ? `${t.slice(8, 
 /** profil:objectif → { quelle (clé dans messung.quellen ou messung.lokal), text : la source nommée à l'écran }. */
 export const MESSUNG_ZIELE = Object.freeze({
   "master:diagnose": { quelle: "diagnose", text: "Quelle: Fehlerzähler der App (gleicher Fehler ≥ 2× in 7 Tagen)" },
+  // Ligne 50 : la condition « System » dans sa propre unité (jamais en heures) — qualité des données et Lexoffice.
+  "master:datenqualitaet": { quelle: "datenqualitaet", text: "Quelle: Wochenplan, nächste 28 Tage · Einheit: Planzeilen mit Namen ohne Personen-ID" },
+  "master:lexoffice": { quelle: "lexoffice", text: "Quelle: Lexoffice-Übertragung der Tankbelege · Einheit: Belege (fehlgeschlagen, aufgegeben, über 24 h wartend)" },
   "master:schalter_fiche": { quelle: "schalter_fiche", lokal: true, text: "Quelle: Schalter-Verzeichnis der App (Fiche und Rückweg je Schalter)" },
   "lohn:au_3t": { quelle: "au_3t", text: "Quelle: Abwesenheiten (Krankmeldung ohne AU, ab 3 Tagen)" },
   "lohn:vorschuss_2t": { quelle: "vorschuss", text: "Quelle: Anträge (Vorschuss: Status und Datum)" },
@@ -36,6 +39,8 @@ export const MESSUNG_ZIELE = Object.freeze({
 
 /** Les objectifs ajoutés sous la clé (Ist « Arbeitsunfall » des lignes 276 et 324). */
 export const EXTRA_ZIELE = Object.freeze({
+  master: [{ id: "datenqualitaet", text: "Jede geplante Person mit Personen-ID im Plan", regeln: [] },
+    { id: "lexoffice", text: "Jeder Tankbeleg in Lexoffice angekommen", regeln: [] }],
   verwaltung: [{ id: "unfall", text: "Jeder Arbeitsunfall im Verbandbuch bearbeitet", regeln: [] }],
   qm: [{ id: "unfall_ursache", text: "Ursache jedes Arbeitsunfalls bewertet", regeln: [] }],
   einsatzleiter: [{ id: "notenpunkte", text: "Jeder Notenpunkt aus Fakten binnen 2 Werktagen entschieden", regeln: [] }],

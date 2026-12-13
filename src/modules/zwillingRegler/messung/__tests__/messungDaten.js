@@ -4,6 +4,8 @@ const Q = (basis, faelle, extra = {}) => ({ basis, faelle, seit: "2026-12-01", .
 export const MESSUNG = {
   gelesen: true, seit: "2026-12-13T08:00:00Z",
   quellen: {
+    datenqualitaet: Q(40, [{ id: "dq:2026-51", text: "KW 51: 2 Planzeilen mit Namen ohne Personen-ID", seit: "2026-12-10T08:00:00Z", tag: "2026-12-14" }]),
+    lexoffice: Q(12, [{ id: "lx:1", text: "Tankbeleg an Lexoffice: Übertragung fehlgeschlagen (3 Versuche)", seit: "2026-12-11T08:00:00Z" }]),
     diagnose: Q(5, [{ id: "d1", text: "Wiederholter Fehler: 3× in 7 Tagen", seit: "2026-12-12" }]),
     au_3t: Q(4, [{ id: "a1", text: "Abwesenheit ohne AU-Bescheinigung seit 5 Tagen", seit: "2026-12-08" }], { fakten: { abwesenheiten_28t: 3, tage_28t: 14 } }),
     vorschuss: Q(2, [{ id: "v1", text: "Vorschuss-Antrag", seit: "2026-12-12T08:00:00Z" }]),

@@ -445,6 +445,48 @@ describe("⑨ rattachements incertains tranchés (après 183)", () => {
   });
 });
 
+describe("⑩ ligne 50 — la condition System dans sa propre unité (Planzeilen, Belege)", () => {
+  it.runIf(hat("system_daten"))("qualité des données : lignes nommées sans identité, 28 jours, par semaine ; Lexoffice : en panne ou bloqué > 24 h ; sans nom ni montant ; droits ; inverse", async () => {
+    await schalter({ [KEY]: "an" });
+    await q("insert into public.baustellen (id, name) values ('00000000-0000-4000-8000-0000000b0050', 'Probe-Baustelle')");
+    const sch = async (id, n) => q("insert into public.schichten (id, baustelle_id, datum, source_key) values ($1, '00000000-0000-4000-8000-0000000b0050', $2, $3)", [id, tag(n), `probe50:${id.slice(-4)}`]);
+    const A = "00000000-0000-4000-8000-0000000c5001", B = "00000000-0000-4000-8000-0000000c5002", C = "00000000-0000-4000-8000-0000000c5003";
+    await sch(A, 0); await sch(B, 14); await sch(C, 40);
+    const zeile = (s, i, felder) => q(`insert into public.schicht_zeilen (schicht_id, zeilen_index, gemeldet_name, gemeldet_kv_id, abgerechnet_name, abgerechnet_kv_id)
+      values ($1, $2, $3, $4, $5, $6)`, [s, i, felder.gm ?? null, felder.gmId ?? null, felder.ab ?? null, felder.abId ?? null]);
+    await zeile(A, 0, { gm: "Anna Arndt" });                         // nommée, sans identité → cas
+    await zeile(A, 1, { gm: "Bernd Baum", gmId: "ma-b" });           // identité → bien
+    await zeile(A, 2, { gm: "N.N." });                               // place libre → pas une personne
+    await zeile(A, 3, { gm: "Carla Cord", ab: "Dora Dorn", abId: "ma-d" });   // abgerechnet prime, identifiée → bien
+    await zeile(A, 4, { gm: "Emil Eck", gmId: "ma-e", ab: "Fritz Fink" });    // abgerechnet prime, SANS identité → cas
+    await zeile(B, 0, { gm: "Gerd Gans" });                          // semaine B → cas
+    await zeile(C, 0, { gm: "Hans Hut" });                           // hors 28 jours → rien
+    const lx = (nr, status, extra = "") => q(`insert into public.kraftstoff_lexoffice_belege (beleg_id, voucher_nummer, status, beleg_datum, betrag_gesendet, versuche, eingereiht_am)
+      values ($1, $2, $3, $4, 1234, $5, now() - ($6 || ' hours')::interval)`, [`b${nr}`, `TB-${String(nr).padStart(10, "0")}`, status, tag(-3), extra.v || 0, String(extra.h || 1)]);
+    await lx(1, "fehler", { v: 3, h: 50 }); await lx(2, "aufgegeben", { v: 9, h: 80 }); await lx(3, "wartet", { h: 30 });
+    await lx(4, "wartet", { h: 2 }); await lx(5, "wartet_freigabe", { h: 90 }); await lx(6, "gesendet", { h: 90 });
+    const r = (await lesen("master")).quellen;
+    const dq = r.datenqualitaet;
+    expect(dq.basis).toBe(5);
+    expect(dq.faelle.map((f) => f.text)).toEqual([`KW ${(await q("select to_char($1::date, 'IW') r", [tag(0)]))[0].r}: 2 Planzeilen mit Namen ohne Personen-ID`,
+      `KW ${(await q("select to_char($1::date, 'IW') r", [tag(14)]))[0].r}: 1 Planzeile mit Namen ohne Personen-ID`]);
+    const lxr = r.lexoffice;
+    expect(lxr.basis).toBe(5);
+    expect(lxr.faelle.map((f) => f.text)).toEqual(["Tankbeleg an Lexoffice: Übertragung aufgegeben", "Tankbeleg an Lexoffice: Übertragung fehlgeschlagen (3 Versuche)",
+      "Tankbeleg an Lexoffice: wartet seit über 24 Stunden"]);
+    expect(J(r)).not.toMatch(NAMEN_VERBOTEN);
+    expect(J(r)).not.toMatch(/TB-|Fritz|Gerd|Emil/);
+    expect(await als("chefin", "select public.zwilling_messung_q_lexoffice('master') r")).toBe("42501");
+    expect((await lesen("chefin")).quellen).not.toHaveProperty("lexoffice");
+    await W.exec(lies("supabase/rollback/20261213631400_zwilling_messung_system_daten_inverse.sql"));
+    const nach = (await lesen("master")).quellen;
+    expect(nach).not.toHaveProperty("lexoffice");
+    expect(nach).not.toHaveProperty("datenqualitaet");
+    expect((await q("select count(*)::int r from public.kraftstoff_lexoffice_belege"))[0].r).toBe(6);
+    await W.exec(lies("supabase/migrations/20261213631400_zwilling_messung_system_daten.sql"));
+  });
+});
+
 describe("⑥ gestes", () => {
   it("le mauvais profil, un secondaire, une ref invalide : refusés", async () => {
     expect(await als("lohn", "select public.zwilling_messung_geste_setzen('belegung_angepasst', 'ereignis:planaenderung:aa') r")).toBe("42501");

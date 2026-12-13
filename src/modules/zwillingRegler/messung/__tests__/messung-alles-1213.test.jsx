@@ -85,6 +85,21 @@ describe("② AN : chaque objectif a sa source", () => {
     expect(zielVon(res, "schalter_fiche").stand).toBe("erreicht");
     expect(zielVon(res, "schalter_fiche").grund).toMatch(/Schalter-Verzeichnis/);
   });
+  it("ligne 50 Admin : la condition System dans sa propre unité — Planzeilen et Belege, jamais en heures ; vide : « Noch keine Messung », jamais « erreicht »", async () => {
+    const res = await mit("master");
+    const dq = zielVon(res, "datenqualitaet"), lx = zielVon(res, "lexoffice");
+    expect([dq.stand, dq.spaet, lx.stand, lx.spaet]).toEqual(["abweichung", 1, "abweichung", 1]);
+    expect(dq.grund).toMatch(/Einheit: Planzeilen mit Namen ohne Personen-ID/);
+    expect(lx.grund).toMatch(/Einheit: Belege/);
+    expect([dq.stunden, lx.stunden]).toEqual([null, null]);
+    const leer = await mit("master", { ...MESSUNG, quellen: { ...MESSUNG.quellen, lexoffice: { basis: 0, faelle: [], seit: "2026-12-01" } } });
+    expect(zielVon(leer, "lexoffice").stand).toBe("nicht_gemessen");
+    expect(zielVon(leer, "lexoffice").grund).toMatch(/^Noch keine Messung seit 01\.12\.2026/);
+    await lade({});
+    const { profilZieleVoll } = await import("../../leitstand/ziele.js");
+    const aus = profilZieleVoll("master", KOMPASS, { heute: HEUTE });
+    expect(aus ? aus.ziele.map((z) => z.id) : []).not.toContain("lexoffice");
+  });
   it("268 Lohn : AU 1 cas + faits d'absence 28 jours ; 241 Vorschuss : 1 cas en retard (2 Werktage)", async () => {
     const res = await mit("lohn");
     const au = zielVon(res, "au_3t");
