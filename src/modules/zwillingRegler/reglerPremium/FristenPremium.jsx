@@ -105,8 +105,8 @@ export default function FristenPremium({ daten, P, melden, neu, start = null }) 
             <div className="zrv-wert"><input className="zrv-feld" type="text" inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value.replace(/[^0-9.,]/g, ""))} placeholder={gewaehlt && gewaehlt.hier != null ? NF.format(gewaehlt.hier) : tt("Wert")} aria-label={tt("Wert")} />
               <Filter label="Einheit" wert={einheit} setzen={setEinheit} optionen={EINHEITEN.map(([k, l]) => [k, l])} /></div></div>
           <div className="zrv-aktionen">
-            <button type="button" className="zpl-knopf" disabled={laeuft || !darf || !elOk || !refOk} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
-            <button type="button" className="zpl-knopf" data-haupt="" data-geste="frist-speichern" disabled={laeuft || !!grund} onClick={() => setzen(n)}>{tt("Speichern")}</button>
+            <button type="button" className="zpl-knopf" disabled={laeuft || !darf || !elOk || !refOk} title={laeuft ? tt("Wird gespeichert …") : !darf || !elOk || !refOk ? tt(grund || "") : ""} onClick={() => setzen(null)}>{tt("Auf Standard zurück")}</button>
+            <button type="button" className="zpl-knopf" data-haupt="" data-geste="frist-speichern" disabled={laeuft || !!grund} title={laeuft ? tt("Wird gespeichert …") : grund ? tt(grund) : ""} onClick={() => setzen(n)}>{tt("Speichern")}</button>
           </div>
           {grund && !laeuft ? <p className="zpl-leise zrv-grund" role="note">{tt(grund)}</p> : <p className="zpl-leise zrv-grund">{tt("Speichern wirkt sofort und steht im Verlauf.")}</p>}
         </section>

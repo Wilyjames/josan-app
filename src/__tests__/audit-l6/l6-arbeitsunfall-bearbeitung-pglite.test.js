@@ -34,7 +34,8 @@ const heute = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/B
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  //  20261213200200 (N3, BG-Frist) exige 20261130160200 (sa garde) : hors de ce monde, comme 202220 ailleurs (Z1 13.12, PORTE-3).
+  db = await weltAufbauen({ ohne: [MIG, "20261213200200_n3_bg_frist.sql"] });
   await q("update public.profiles set aktiv = true where id = $1", [KONTEN.alt.sub]);   // une Verwaltung active
   await schalter({ "ma:arbeitsunfall": "an", "arbeitsunfall:bearbeitung_1130": "an" });
   await melden(ID(1), true);

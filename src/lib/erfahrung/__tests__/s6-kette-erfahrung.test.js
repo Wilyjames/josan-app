@@ -382,10 +382,10 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // synchrone d'affichage, aucune écriture, aucune porte de plan, de paie ou de droits ; condition vérifiée
       // juste dessous comme pour la coque et l'Akte.
       "lib/assistent/wissen/gruppe-zwilling.js",
-      // 13.12.2026 (rouge-t4, après fusion) · RACCORDEMENT 6 « une seule mémoire » (clé zwilling:raccord_36_1213) :
-      // `r36/gedaechtnis.js` n'a que des fonctions PURES (juge unique `lehrenFuer`, `baustellenDerWoche`) ;
-      // `r36/LehrenNebenan.jsx` affiche les leçons lues par la même requête que la Lage (`lehrenRepository.liste()`).
-      // Aucune écriture, aucune porte de plan, de paie ou de droits ; conditions vérifiées juste dessous.
+      // 13.12.2026 (Z1 · raccordement 6, zwilling:raccord_36_1213 ; signalé par PORTE-3) : concept ch. 7 « les leçons
+      // d'Erfahrung sont lues par la Machbarkeit, les Ketten et le Planungsassistent ». `r36/gedaechtnis.js` n'appelle que
+      // le juge PUR `lehrenFuer` ; `r36/LehrenNebenan.jsx` ne lit que `lehrenRepository.liste()` et AFFICHE (clé AUS : aucun
+      // appel). Aucune écriture, aucune porte de plan, de paie ou de droits ; le cas suivant (VERBOTEN) garde l'autre sens.
       "modules/zwillingRegler/r36/gedaechtnis.js",
       "modules/zwillingRegler/r36/LehrenNebenan.jsx",
     ]);
