@@ -5,6 +5,9 @@
 //   « Standa-rd. » coupé. Vrai navigateur, vrai CSS (PremiumStil + REGLER_CSS via ReglerHuelle), vrai Held.
 //   ① corrigé : à 1100 et 1600 px de contenu, le titre a toute la largeur de la carte, aucun mot n'est coupé ;
 //   ② témoin : sans la règle ajoutée, le titre retombe sous 150 px (le défaut de la capture).
+//   N2 13.12 : Q10 (3832c5981c) pose dans stil.js une seconde règle qui fait le même travail (REGEL_Q10) ; le témoin
+//   ne retirait que REGEL et mesurait 334 px (défaut corrigé deux fois, pas un écran faux : captures 390/1440 relues,
+//   titre 286/314 px). Le témoin retire maintenant les deux règles : le défaut doit revenir.
 //   Lancer : TZ=UTC npx vitest run <ce fichier>  (exclu des passes ordinaires par « *-browser.test.* »).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -16,7 +19,6 @@ import { Held } from "../premium/leitstandBausteine.jsx";
 import { TAGESBERICHT_CSS } from "../../../styles/tagesbericht.js";
 
 const REGEL = "@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);gap:var(--tbd-s3)}.zrv-fristen-raster>.zpl-held>.zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}";
-// Fusion 13.12 : Q10 (3832c5981c) a posé, à part, un second correctif du même défaut (empilage du Held) — le témoin retire les deux.
 const REGEL_Q10 = "@container zpl (min-width:1000px){.zrv-fristen-raster>.zpl-held{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--tbd-s4)}.zrv-fristen-raster>.zpl-held .zpl-held-zahl{align-items:flex-start;text-align:left;min-width:0}}";
 const seite = () => renderToStaticMarkup(h(ReglerHuelle, { anker: "zwilling.regler.premium.fristen" },
   h("div", { className: "zrv-fristen-raster" },
@@ -54,7 +56,8 @@ describe("⑦ Regler › Fristen : le Held de la colonne de droite", () => {
       expect(r.gebrochen).toBe(false);
     });
   }
-  it("témoin : sans la règle, le titre retombe sous 150 px (un mot par ligne)", async () => {
+  it("témoin : sans la règle (ni sa jumelle Q10), le titre retombe sous 150 px (un mot par ligne)", async () => {
+    expect(seite()).toContain(REGEL_Q10);
     const r = await messen(seite().replaceAll(REGEL, "").replaceAll(REGEL_Q10, ""), 1100);
     expect(r.titel).toBeLessThan(150);
     expect(r.zeilen).toBeGreaterThan(3);
