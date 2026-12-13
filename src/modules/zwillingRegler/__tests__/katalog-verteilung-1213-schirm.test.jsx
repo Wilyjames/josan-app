@@ -127,8 +127,21 @@ describe("④ le panneau de réglage", () => {
     const html = r(h(VerteilungPanel, { start: START }));
     expect(html).toContain("1535");
     expect(html).toContain("Ändern");
-    expect(html).toContain("Von der Geschäftsführung gewählt");
+    expect(html).toContain("Entscheidung der Inhaberin");   // correctif 13.12 (audit A) : la marque sur chaque ligne
+    expect(html).toContain(">Vorschlag<");
     expect(html).not.toMatch(/<select|type="date"/);
+  });
+  it("correctif 13.12 (audit A) : une ligne « Entscheidung der Inhaberin » ne s'ouvre que pour la Geschäftsführung", async () => {
+    await lade({ [CLE]: "an" });
+    const { VerteilungPanel } = await import("../components/VerteilungRegler.jsx");
+    const zeile = (html, id) => html.slice(html.indexOf(`data-zeile="${id}"`), html.indexOf("</li>", html.indexOf('data-geste="zeile-aendern"', html.indexOf(`data-zeile="${id}"`))));
+    const eig = START.zeilen.find((z) => z.herkunft === "inhaberin").id;
+    const vor = START.zeilen.find((z) => z.herkunft === "vorschlag").id;
+    const admin = r(h(VerteilungPanel, { start: { ...START, ich: ["master"] } }));
+    expect(zeile(admin, eig)).toMatch(/data-geste="zeile-aendern" disabled="" title="Entscheidung der Inhaberin: nur die Geschäftsführung kann diese Zeile ändern\."/);
+    expect(zeile(admin, vor)).not.toContain("disabled");
+    const chefin = r(h(VerteilungPanel, { start: { ...START, ich: ["chefin"] } }));
+    expect(zeile(chefin, eig)).not.toContain("disabled");
   });
   it("lecture seule sans le droit : aucun « Ändern »", async () => {
     await lade({ [CLE]: "an" });

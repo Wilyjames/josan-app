@@ -6,7 +6,7 @@
 //  Rien ne part d'ici sans la fonction de bord, qui ne prend QUE des LN freigegeben (règle d'or au serveur).
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="time" natif
 import { hatRecht } from "../../../lib/rechte.js";
 import { istAdmin } from "../../../lib/roles.js";
 import { versandTextAn, versandTextFeld, versandSpurAn, versandSpur } from "./lnVersandText.js";   // M10-C5 D-C3-9 (clé ln:versand_text_1204, AUS)
@@ -15,7 +15,7 @@ import * as K from "./lnMailRegeln.js"; import JosanWahl from "../../gemeinsam/J
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { versandStandAn, versandStand, versandStandDokumente } from "./lnVersandStand.js";   // M3-LN (08.12) : « Stand je KW » sous ln:offenbach_signal_1208 (AUS = hier)
 import LnVersandVorschauVoll from "./LnVersandVorschauVoll.jsx";   // M3 (12.12) : la Vorschau = l'e-mail entier, pièces jointes comprises (clé ln:versand_vorschau_voll_1212, AUS = hier)
-import { vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
+import { vorschauVollAn, einladungMsAn, lnMailLaden, absenderAnlegen, absenderAendern, einstellungenSpeichern, lnMailAufruf, eingangErledigen, eingangDatei } from "./lnVersandDaten.js";
 
 const REITER = [["absender", "Absender"], ["empfaenger", "Empfänger"], ["nachricht", "Standardnachricht"], ["zeitplan", "Zeitplan"], ["verlauf", "Verlauf"]];
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];

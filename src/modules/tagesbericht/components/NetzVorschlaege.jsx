@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import { netzRepository as REPO, vorschlagText, annehmen, verwerfen, standText, NETZ_GELESEN_NICHT,
   nachAlter, erstelltTag, naechsterAltWechsel, NETZ_ECHT_TEXT_LEITUNG, NETZ_ECHT_TEXT_BUERO, NETZ_ECHT_ALLES_TEXT_LEITUNG, NETZ_ECHT_ALLES_TEXT_BUERO, gestartetOhneEntscheidung, NACHTRAGEN_TEXT, NACHTRAGEN_KNOPF } from "../netzVorschlaege.js";
-import NetzVerbindungen from "./NetzVerbindungen.jsx"; import NetzSteuerung from "./NetzSteuerung.jsx"; import { netzSteuerungAn } from "../schalter.js"; import NetzLeitung from "./NetzLeitung.jsx"; import { netzLeitungAn } from "../schalter.js"; import { netzEchtAnzeigeAn } from "../schalter.js"; import { netzEchtAllesAnzeigeAn } from "../schalter.js";   // M9 (02.12) netz-echt-anwenden : le texte suit l'état effectif du réseau (clé netz:echt_anwenden_1202) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201) (hier : sans) ; M9 (30.11) : « Verbindungen (Stufe) », la GF décide des liens ici (Leitung seule ; 42501 au serveur)
+import NetzVerbindungen from "./NetzVerbindungen.jsx"; import NetzSteuerung from "./NetzSteuerung.jsx"; import { netzSteuerungAn } from "../schalter.js"; import NetzLeitung from "./NetzLeitung.jsx"; import { netzLeitungAn } from "../schalter.js"; import { netzEchtAnzeigeAn } from "../schalter.js"; import { netzEchtAllesAnzeigeAn } from "../schalter.js";   // M9 (02.12) netz-echt-anwenden : le texte suit l'état effectif du réseau (clé netz:echt_anwenden_1202) (hier : sans)   // M9 (01.12) netz-leitung-entscheid : « Entscheidungen des Motors » (clé client netz:leitung_bildschirm_1201) (hier : sans) ; M9 (30.11) : « Verbindungen (Stufe) », la GF décide des liens ici (Leitung seule ; 42501 au serveur) import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";   // N1 (13.12)
 
 const ART_TEXT = Object.freeze({ starten: "Start", melden: "Schritt", beenden: "Ende" });
 const datumDe = (iso) => { const s = /^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? erstelltTag(iso) : ""; return s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : ""; };   // le jour de BERLIN (00:30 à Berlin = 23:30Z la veille)
@@ -89,7 +89,7 @@ export default function NetzVorschlaege({ darfEntscheiden = false, modelle = [],
     setLaeuft(true); setMeldung(null);
     let r;
     try {
-      try { r = await fn(); } catch (e) { r = { fehler: (e && e.message) || "Nicht gespeichert — bitte erneut versuchen." }; }
+      try { r = await fn(); } catch (e) { r = { fehler: (e && e.message && fehlerKlartext(e)) || "Nicht gespeichert — bitte erneut versuchen." }; }   // N1 : jamais le texte technique brut
       const t = refusText(r);
       setMeldung(t ? { fehler: true, text: tt(t) } : { fehler: false, text: tt(ok) });
       if (r && r.gestartet && typeof onGestartet === "function") { try { await onGestartet(); } catch { /* la liste des Abläufe se relit à part */ } }

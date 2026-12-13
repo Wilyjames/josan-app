@@ -4,11 +4,11 @@
  "auftrag": "#36 6494173344",
  "zaehler": {
   "tor": 58,
-  "admin_fest": 36,
+  "admin_fest": 49,
   "empfaenger": 66,
-  "kein_recht": 44,
+  "kein_recht": 47,
   "standardliste": 33,
-  "zuordnung": 24
+  "zuordnung": 33
  },
  "stellen": [
   {
@@ -3020,6 +3020,296 @@
    "einordnung": "admin_fest",
    "recht": "—",
    "notiz": "11.12.2026 · rot-n (base m3/glocke-leicht-1210 54e8fb8b47, prod f3e9795535) : 20261208020500 / 20261208021000 (clés netz:vorgang_eindeutig_1208 / netz:frist_mindest_1208) : garde des gestes « nur die Geschäftsführung » (chefin actif ; service_role / session directe = motor ; sinon 42501), fonction réservée à service_role (revoke public, anon, authenticated) et appelée par les gestes security definer — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin, comme tagesbericht_dialog_gf (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé."
+  },
+  {
+   "sig": "src/modules/smart/components/Lage.jsx#vergleich#drole === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/smart/components/Lage.jsx:432",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : chaîne de l'heure (clé zwilling:stundenkette_1213, AUS : rien) affichée en tête du Leitstand pour Geschäftsführung et Administrator seulement — Rolle = Entscheider laut Eigentümerin, comme les décisions M3 du 04.12. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/smart/components/Lage.jsx#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/smart/components/Lage.jsx:432",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : chaîne de l'heure (clé zwilling:stundenkette_1213, AUS : rien) affichée en tête du Leitstand pour Geschäftsführung et Administrator seulement — Rolle = Entscheider laut Eigentümerin, comme les décisions M3 du 04.12. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/tagesbericht/schalter.js#vergleich#drole === \"chefin\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/tagesbericht/schalter.js:103",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : entrée de menu « Regler » (clé zwilling:regler_1213) : Geschäftsführung et Administrator seulement ; le serveur garde ses portes (zwilling_regler_garde / zwilling_regler_leitung). Rolle = Entscheider laut Eigentümerin, comme les décisions M3 du 04.12. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/tagesbericht/schalter.js#vergleich#drole === \"master\"#1",
+   "art": "vergleich",
+   "ort": "src/modules/tagesbericht/schalter.js:103",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : entrée de menu « Regler » (clé zwilling:regler_1213) : Geschäftsführung et Administrator seulement ; le serveur garde ses portes (zwilling_regler_garde / zwilling_regler_leitung). Rolle = Entscheider laut Eigentümerin, comme les décisions M3 du 04.12. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/components/VerteilungRegler.jsx#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/components/VerteilungRegler.jsx:24",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : LEITUNG (Geschäftsführung, Administrator) : qui voit la carte « Verteilung nach Katalog » ; le serveur refuse tout autre profil (zwilling_darf_regeln, 42501). Même porte que zwilling_regler_leitung. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/stand.js#konstante#BUERO_PROFILE = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/zwillingRegler/stand.js:19",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : BUERO_PROFILE : la liste des 15 profils de l'app (roles.js) que « cockpit » déplie dans le catalogue de répartition — inventaire de profils, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/tagesbericht/components/MeinZwilling.jsx#verwendung#LEITUNG.includes(ich && ich.drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tagesbericht/components/MeinZwilling.jsx:103",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : LEITUNG.includes(drole) : la carte « Verteilung nach Katalog » dans Mein Zwilling, pour Geschäftsführung et Administrator seulement (même porte serveur zwilling_darf_regeln). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/tutorial/kapitel/register.js#verwendung#BUERO_PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/tutorial/kapitel/register.js:54",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : BUERO_PROFILE de tutorial/kapitel/domaenen.js (homonyme de zwillingRegler/stand.js) : quels profils reçoivent des chapitres de tutoriel — aucun droit. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/stand.js#verwendung#BUERO_PROFILE.includes(x.profil)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/stand.js:54",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : filtre de la Vertretung lue au serveur : seuls des profils connus du bureau sont gardés — tri de données, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/stand.js#verwendung#BUERO_PROFILE.includes(x.durch)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/stand.js:54",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : filtre de la Vertretung lue au serveur : seuls des profils connus du bureau sont gardés — tri de données, ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_katalog_setzen#v_von := case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'inhaberin' else 'administrator' end;#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_katalog_setzen(p_id text, p_profile text[], p_grund text):18",
+   "rollen": [
+    "chefin",
+    "administrator"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : v_von = étiquette d'origine ('inhaberin' / 'administrator') écrite sur la ligne du catalogue, APRÈS la garde zwilling_darf_regeln (42501) — ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_regler_leitung#select case when 'chefin' = any (public.zwilling_konto_profile(p_uid)) then 'chefin'#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_regler_leitung(p_uid uuid):2",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : porte « Leitung » des Regler (Fristen, Soll, scénarios) : Geschäftsführung ou Administrator, autonomie à la Geschäftsführung seule — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin, comme tagesbericht_dialog_gf (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_regler_leitung#when 'master' = any (public.zwilling_konto_profile(p_uid)) then 'master' end;#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_regler_leitung(p_uid uuid):3",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : porte « Leitung » des Regler (Fristen, Soll, scénarios) : Geschäftsführung ou Administrator, autonomie à la Geschäftsführung seule — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin, comme tagesbericht_dialog_gf (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_soll_setzen#v_profil := case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end;#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_soll_setzen(p_ziel text, p_geste text, p_wert numeric, p_einheit text, p_abgeleitet jsonb):16",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : v_profil = étiquette du profil auteur écrite dans le journal, après la garde — ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_vertretung_setzen#case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end);#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_vertretung_setzen(p_profil text, p_vertretung text):19",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 (base z1/zwilling-fusion-1213) : von_profil = étiquette du profil auteur écrite dans zwilling_katalog_verlauf, après la garde zwilling_darf_regeln (42501) — ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/lib/assistent/wissen/szenario.js#konstante#BUERO_PROFILE = [\"master\", \"chefin\", \"teamleiter\", \"einsatzleiter\", \"statistiker\", \"kraftstoff\", \"fuhrpark\", \"verwaltung\", \"lohn\", \"material\", \"lnb\", \"projektmanager\", \"unterkunft\", \"fahrgemeinschaft\", \"qm\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/assistent/wissen/szenario.js:29",
+   "rollen": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "statistiker",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "lohn",
+    "material",
+    "lnb",
+    "projektmanager",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "qm"
+   ],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : BUERO_PROFILE (copie des 15 profils de roles.js) : écarte les profils de terrain ; le DROIT de faire un scénario vient de la table des vues (ansichtenVon(drole) contient « lage »), pas de cette liste. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/assistent/vollHandelnTueren.js#konstante#LEITUNG = [\"chefin\", \"master\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/assistent/vollHandelnTueren.js:22",
+   "rollen": [
+    "chefin",
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : LEITUNG (Geschäftsführung, Administrator) : choisit seulement le mode proposé (Entwurf pour la Leitung, Übung pour le reste du bureau) ; le serveur refuse l'Entwurf à tout autre profil (zwilling_regler_leitung, 42501). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/smart/components/Lage.jsx#vergleich#drole === \"chefin\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/smart/components/Lage.jsx:432",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : Leitstand du Zwilling (clé du lot, AUS : la chaîne de l'heure d'avant) en tête de la Lage pour Geschäftsführung et Administrator seulement — même porte que la chaîne de l'heure (#1). Rolle = Entscheider laut Eigentümerin, comme les décisions M3 du 04.12. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/smart/components/Lage.jsx#vergleich#drole === \"master\"#2",
+   "art": "vergleich",
+   "ort": "src/modules/smart/components/Lage.jsx:432",
+   "rollen": [
+    "master"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : Leitstand du Zwilling (clé du lot, AUS : la chaîne de l'heure d'avant) en tête de la Lage pour Geschäftsführung et Administrator seulement — même porte que la chaîne de l'heure (#1). Rolle = Entscheider laut Eigentümerin, comme les décisions M3 du 04.12. Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/lib/assistent/wissen/szenario.js#verwendung#BUERO_PROFILE.includes(d)#1",
+   "art": "verwendung",
+   "ort": "src/lib/assistent/wissen/szenario.js:84",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : BUERO_PROFILE (copie des 15 profils de roles.js) : écarte les profils de terrain ; le DROIT de faire un scénario vient de la table des vues (ansichtenVon(drole) contient « lage »), pas de cette liste. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/assistent/vollHandelnTueren.js#verwendung#LEITUNG.has(kontext.drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/assistent/vollHandelnTueren.js:56",
+   "rollen": [],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : LEITUNG (Geschäftsführung, Administrator) : choisit seulement le mode proposé (Entwurf pour la Leitung, Übung pour le reste du bureau) ; le serveur refuse l'Entwurf à tout autre profil (zwilling_regler_leitung, 42501). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/ueberall.js#verwendung#BUERO_PROFILE.includes(p)#1",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/ueberall.js:47",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : BUERO_PROFILE de zwillingRegler/stand.js : tri d'adresses (« dispo », « dispo:<profil> ») vers les profils connus du bureau — ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/ueberall.js#verwendung#BUERO_PROFILE.includes(p)#2",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/ueberall.js:78",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : BUERO_PROFILE de zwillingRegler/stand.js : tri d'adresses (« dispo », « dispo:<profil> ») vers les profils connus du bureau — ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "src/modules/zwillingRegler/ueberall.js#verwendung#BUERO_PROFILE.includes(p)#3",
+   "art": "verwendung",
+   "ort": "src/modules/zwillingRegler/ueberall.js:136",
+   "rollen": [],
+   "einordnung": "zuordnung",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : BUERO_PROFILE de zwillingRegler/stand.js : tri d'adresses (« dispo », « dispo:<profil> ») vers les profils connus du bureau — ne décide d'aucun accès. Aucun droit changé, rien d'élargi."
+  },
+  {
+   "sig": "sql:funktion:zwilling_katalog_setzen#if v_alt.herkunft = 'inhaberin' and not ('chefin' = any (public.zwilling_konto_profile(ich))) then#1",
+   "art": "sql",
+   "ort": "sql:funktion:zwilling_katalog_setzen(p_id text, p_profile text[], p_grund text):12",
+   "rollen": [
+    "chefin"
+   ],
+   "einordnung": "admin_fest",
+   "recht": "—",
+   "notiz": "13.12.2026 · rouge-t3 après merge de z1/zwilling-fusion-1213 : une ligne choisie par la Geschäftsführung (herkunft 'inhaberin') ne se change que par elle (42501 sinon) — restreint, n'élargit rien. Rolle = Entscheider laut Eigentümerin (décision M3 du 04.12). Passage à role_permissions : lot à part, avec l'accord de la propriétaire. Aucun droit changé, rien d'élargi."
   }
  ],
  "nachtraege": [
@@ -3172,6 +3462,18 @@
    "basis": "m3/rot-n-1211 (base m3/glocke-leicht-1210 54e8fb8b47 ; prod f3e9795535)",
    "stellen": 12,
    "grund": "Places nées du 04.12 au 08.12 (netz_verteilung_paie_vorsicht, PROFIL lots 1/2, glocke:noetig/push_noetig 1208, netz vorgang_eindeutig / frist_mindest 1208) : 6 kein_recht (filtre de sa propre cloche ×5 JS+SQL, code de motif 'lohn'), 2 zuordnung (ABLAUF_PROFILE), 4 admin_fest (Leitung destinataire ×2, gardes GF ×2, comme les décisions M3 du 04.12) ; aucun droit changé, rien d'élargi ; admin_fest 32 → 36, kein_recht 38 → 44, zuordnung 22 → 24"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/rouge-t3-1213 (base z1/zwilling-fusion-1213)",
+   "stellen": 15,
+   "grund": "Places nées avec le module Zwilling (étapes 3, 7, catalogue de répartition, Regler, Soll ; 13.12) : 8 admin_fest, 3 kein_recht, 4 zuordnung ; aucun droit changé, rien d'élargi ; admin_fest 36 → 44, kein_recht 44 → 47, zuordnung 24 → 28"
+  },
+  {
+   "am": "2026-12-13",
+   "basis": "z1/rouge-t3-1213 après merge de z1/zwilling-fusion-1213",
+   "stellen": 10,
+   "grund": "Places venues avec la fusion (Leitstand, Josan scénario/Entwurf, Zwilling überall, Ausfall) : 5 admin_fest, 5 zuordnung ; aucun droit changé, rien d'élargi ; admin_fest 44 → 49, zuordnung 28 → 33"
   }
  ]
 }

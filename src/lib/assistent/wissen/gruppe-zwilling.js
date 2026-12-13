@@ -15,12 +15,13 @@
 // ============================================================
 import { ABSICHT, antwort, nichtGemessen, quelleVon, zahlWort, woerter } from "./vertrag.js";
 import { DROLE_LABEL, ansichtenVon } from "../../roles.js";
+import { schalterAn } from "../../schalterKarte.js";
 import { berlinTag, dayDate, isoDay } from "../../dates.js";
 import { entscheidungen, entscheidungenFuer, entscheidungRang, ZWILLING_GESCHUETZT } from "../../entscheidungen.js";
 import { GESCHUETZT as ZUSTAND_GESCHUETZT, zustandAn } from "../../../modules/zwillingZustand/zustand.js";
 import { verteilungAn } from "../../../modules/zwillingRegler/stand.js";
 import {
-  GLIEDER, STARTWERTE, stundenKetteAn, ketteSumme, wochenMessen, bedingungenMessen, sollAbleiten, sollJeGlied, frische, frischeText,
+  GLIEDER, STARTWERTE, stundenKetteAn, ketteSumme, wochenMessen, bedingungenMessen, bedingungsEinsaetze, sollAbleiten, sollJeGlied, frische, frischeText,
 } from "../../../modules/zwillingRegler/stundenKette.js";
 import { montagVon } from "../../../modules/zwillingRegler/stundenKetteLaden.js";
 import { kontrolleAn, ART, befundZeile, traegerText, ursacheText, sortieren, profilName } from "../../../modules/zwillingRegler/etape6/kontrolle.js";
@@ -33,7 +34,7 @@ import { VORRAT_STANDARD } from "../../../modules/tagesbericht/vorrat.js";
 import { kettenLage, kettenSchritteWartend } from "../../ketten/ketteKompass.js";
 import { SCHRITT_WORT } from "../../../modules/ketten/wortlaut.js";
 import { lektionenFuerLage, baustellenDerWoche } from "../../../modules/erfahrung/lageQuellen.js";
-import { bilanzZeitraeume, bilanzDerWoche } from "../../smart/bilanzWoche.js";
+import { bilanzZeitraeume, bilanzDerWoche } from "../../smart/bilanzWoche.js"; import { vorausblickZusatz, teilweiseText, ablaufZeile } from "./vorausblickVoll.js";   // Z1 josan:voll_handeln_1213 (AUS : rien de plus)
 
 // ------------------------------------------------------------
 //  Petits outils (texte seulement).
@@ -127,13 +128,16 @@ export function leseStundenkette(p, welt) {
   }
   const zeilen = verlierer.map(zeile);
   // Les conditions (ch. 3) : les faits de la file traduits en heures bloquées quand ils touchent une Schicht du plan.
+  // J3 (13.12, reste de fix1) : sous josan:wissen_kette_1213, une condition bloque des heures À VENIR — les Schichten
+  // d'aujourd'hui aux 4 semaines suivantes (bedingungsEinsaetze, comme l'écran de la chaîne) ; AUS : les deux semaines passées.
+  const kommend = (() => { try { return schalterAn("josan:wissen_kette_1213") === true; } catch { return false; } })();
   let bedingungen;
   try {
     const faelle = welt.file ? entscheidungenFuer(p.drole, welt.file).filter((e) => !istGeschuetzt(e)) : [];
-    bedingungen = bedingungenMessen(faelle, m.einsaetze).filter((b) => b.faelle > 0);
+    bedingungen = bedingungenMessen(faelle, kommend ? bedingungsEinsaetze(weeks, heute, { lnState: welt.lnState && typeof welt.lnState === "object" ? welt.lnState : null, stand: q.stand || null }) : m.einsaetze).filter((b) => b.faelle > 0);
   } catch { bedingungen = []; }
   for (const b of bedingungen) {
-    zeilen.push({ text: `Bedingung ${b.label}: ${b.stunden != null ? `${std(b.stunden)} blockiert (${zahlWort(b.faelle, "Fall", "Fälle")})` : zahlWort(b.faelle, "Fall", "Fälle")} · zuständig: ${profil(b.profil)}`, ziel });
+    zeilen.push({ text: `Bedingung ${b.label}: ${b.stunden != null ? `${std(b.stunden)} blockiert (${zahlWort(b.faelle, "Fall", "Fälle")}${kommend ? ", nächste 4 Wochen" : ""})` : zahlWort(b.faelle, "Fall", "Fälle")} · zuständig: ${profil(b.profil)}`, ziel });
   }
   const kopf = kette.luecke > 0
     ? `${T} (diese und letzte Woche): ${std(basis)} beauftragt, ${std(kette.luecke)} verloren.${engpass ? ` Engpass: ${engpass.label} (${profil(engpass.profil)}).` : ""}`
@@ -155,7 +159,7 @@ export function leseVorausblick(p, welt) {
       abdeckung = abdeckung4Wochen(bedarfsprognose({
         weeks: data.weeks, sd: data.stammdaten || null, verf: welt.verfuegbarkeit || null,
         antraege: Array.isArray(welt.antraege) ? welt.antraege : null, qualis: Array.isArray(welt.qualis) ? welt.qualis : null,
-        projekte: null, jetzt: jetztVon(welt),
+        projekte: null, jetzt: jetztVon(welt), ...vorausblickZusatz(welt),
       }));
     } catch { abdeckung = { stand: "nicht_gemessen", wochen: [] }; }
   }
@@ -176,7 +180,7 @@ export function leseVorausblick(p, welt) {
   const grenzen = [
     !kontrolleGelesen ? "Die Ablauf-Kontrolle ist nicht gelesen." : "",
     !prognoseGelesen ? "Die Vorschau der nächsten vier Wochen ist nicht gelesen." : "",
-    abdeckung.stand === "teilweise" ? "Die Vorschau ist nur teilweise gemessen (nicht alle Quellen sind auf diesem Gerät geladen)." : "",
+    abdeckung.stand === "teilweise" ? (teilweiseText(abdeckung) || "Die Vorschau ist nur teilweise gemessen (nicht alle Quellen sind auf diesem Gerät geladen).") : "",
   ].filter(Boolean).join(" ");
   if (p.ueberblick) {
     const z = [...befunde.slice(0, 3).map(befundZ), ...defizitWochen.slice(0, 2).map(wocheZ)];
@@ -186,7 +190,7 @@ export function leseVorausblick(p, welt) {
   const kopfTeile = [];
   if (kontrolleGelesen) kopfTeile.push(befunde.length ? `${zahlWort(befunde.length, "Abweichung", "Abweichungen")} in laufenden Abläufen (${befunde.filter((b) => b.art === "verspaetet").length} in Verzug)` : "keine Abweichung in laufenden Abläufen");
   if (prognoseGelesen) kopfTeile.push(defizitWochen.length ? `in ${zahlWort(defizitWochen.length, "der nächsten vier Wochen", "der nächsten vier Wochen")} fehlt Personal` : "die nächsten vier Wochen sind gedeckt");
-  const zeilen = [...befunde.map(befundZ), ...(hat(p, ABSICHT.WER) ? [] : defizitWochen.map(wocheZ))];
+  const zeilen = [...befunde.map(befundZ), ...(hat(p, ABSICHT.WER) ? [] : defizitWochen.map(wocheZ)), ...((z) => (z ? [z] : []))(ablaufZeile(welt))];
   return antwort(`Was droht: ${kopfTeile.join("; ")}.`, zeilen, { ziel, ...(grenzen ? { grenze: grenzen } : {}) });
 }
 
@@ -213,6 +217,7 @@ export function leseMeinOffen(p, welt) {
     schritte: mzOk && mz.schritte_gelesen !== false ? liste(mz.schritte) : [],
     auftraege: mzOk ? liste(mz.auftraege) : [],
     katalog: katOk ? kat.schritte : [],
+    nurKatalog: katOk && rueckbauAn() && katalogVerteilungAn(),   // Z1 étape 8 : zwilling:alt_rueckbau_1213 — « Meine Schritte » lit le catalogue seul
   }, heute);
   const fristText = (f) => {
     const s = fristStatus(f, heute);
@@ -564,3 +569,6 @@ export const DOMAENEN = [
     leser: leseDiagnose,
   },
 ];
+// Z1 · étape 8 (13.12) : la même règle que l'écran « Mein Zwilling » (zwilling:alt_rueckbau_1213 + catalogue AN).
+import { rueckbauAn } from "../../../modules/zwillingRegler/etape8/schalter.js";
+import { verteilungAn as katalogVerteilungAn } from "../../../modules/zwillingRegler/stand.js";

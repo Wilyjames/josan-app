@@ -7,7 +7,7 @@
 // ============================================================
 import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import MonatFeld from "../../../components/MonatFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="month" natif
 import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
@@ -77,7 +77,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   // 05.09.2026 · S54 — le RESTE du mois et l'échéance qui le tient : la
   // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
   restMieteFuerMonat, faelligkeitFuerMonat, datumDe } from "../logic.js"; import { zahlungTeileFuer, einmal, zahlDe } from "../schirmRegeln.js";
-import MonatFeld from "../../../components/MonatFeld.jsx";   /* N2 13.12 : champ de la maison, plus de champ natif */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
 

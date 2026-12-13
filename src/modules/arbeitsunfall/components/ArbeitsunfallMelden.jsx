@@ -7,7 +7,7 @@
 //  peut rien garder, l'envoi refuse avec OHNE_NETZ_TEXT et la saisie reste à l'écran.
 // ============================================================
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N2 13.12 : date + heure de la maison, plus de datetime-local natif
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
 import { frage } from "../../../lib/frage.js";
 import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";

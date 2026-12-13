@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js";
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -395,7 +395,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   //  et l'ancre du registre au lieu d'une vue écrite en dur. Ce qu'il perd :
   //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
   // ============================================================
-  const radar = useMemo(() => radarSicht(akteur, welt), [akteur, welt]);
+  const effektPlan = useEffektPlan(); const radar = useMemo(() => radarNachEffekt(radarSicht(akteur, welt), effektPlan), [akteur, welt, effektPlan]);
   const lage = anfragenLage({ gelesen: kz.anfragenGelesen, laedt: kz.anfragenLaedt, kraftstoffOffen: kz.kraftstoffOffen, lnOffen: kz.lnOffen }); const anfragenAlleBeantwortet = lage === "beantwortet";
 
   return (

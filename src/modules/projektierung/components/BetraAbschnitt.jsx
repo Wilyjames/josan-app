@@ -8,7 +8,7 @@
 //  champ du dossier : `optionen.betra`, écrit en entier.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="time" natif
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { SPERR_ART, betraAbgleich, betraIstLeer, betraNormal } from "../betra.js";
@@ -17,7 +17,7 @@ import { mitPdfWorker } from "../pdfWorker.js";
 import { lfAbschnitt1An } from "../schalter.js";
 import { betraText } from "../hinweisTextBetra.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : champ de la maison, plus de champ natif
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const STUFE_CHIP = { abweichung: "kf-chip orange", offen: "kf-chip grau", info: "kf-chip gruen" };
 const STUFE_WORT = { abweichung: "Abweichung", offen: "offen", info: "Hinweis" };

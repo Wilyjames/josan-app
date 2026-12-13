@@ -9,9 +9,9 @@
 //  Ouverte hors de l'arbre de l'app (gespraechTerminFrage.js, gespraechTermin2Fragen) : App.jsx n'est pas touché.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local / time natifs
 import { clean } from "../../../lib/format.js";
-import { gespraechMaEingabe } from "../gespraechTermin.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N2 13.12 : plus de datetime-local natif (gabarit du navigateur, pas en allemand)
+import { gespraechMaEingabe } from "../gespraechTermin.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : le choix du compte était revenu natif)
 
 const GESPRAECH_ORT_MAX = 60;   // la borne du serveur

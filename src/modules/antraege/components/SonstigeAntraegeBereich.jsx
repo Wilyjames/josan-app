@@ -5,7 +5,7 @@
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
 import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
@@ -16,7 +16,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
 import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
-import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   /* N2 13.12 : champ de la maison, plus de champ natif */ import {
+import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
   antragOffen,
   // 06.09.2026 · S30 — ⑬ l'ordre d'une liste de demandes vit dans le module,

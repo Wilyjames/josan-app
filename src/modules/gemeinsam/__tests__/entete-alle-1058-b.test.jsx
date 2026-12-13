@@ -163,6 +163,11 @@ describe("n°1058-b · AUS = la base, octet pour octet", () => {
     if (process.env.ENTETE_1058B_SCHREIBEN === "1") { writeFileSync(FIX, JSON.stringify(jetzt, null, 1)); return; }
     expect(existsSync(FIX)).toBe(true);
     const basis = JSON.parse(readFileSync(FIX, "utf8"));
+    // Z1 audit-fix 13.12 (audit B HAUT 1) : un Leitstand pas encore lu dit « — » (phrase et chiffre), plus « Alles erledigt. » / « 0 offen » ;
+    // ces deux endroits, et seulement eux, ramenés ici (chacun une fois) — le reste octet pour octet.
+    const rueck = (h) => { const p = [['<p class="mod-kopf-satz">—</p>', '<p class="mod-kopf-satz">Alles erledigt.</p>'], ['aria-label="— offen"><b>—</b>', 'aria-label="0 offen"><b>0</b>']];
+      for (const [neu, alt] of p) { expect(h.split(neu).length - 1, neu).toBe(1); h = h.replace(neu, alt); } return h; };
+    jetzt.ks_leer = rueck(jetzt.ks_leer);
     for (const k of Object.keys(basis)) expect(jetzt[k], k).toBe(basis[k]);
     expect(Object.keys(jetzt).sort()).toEqual(Object.keys(basis).sort());
   });

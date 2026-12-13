@@ -21,7 +21,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { lvCockpitLesen, LV_COCKPIT_QK } from "../lvCockpit.js";
 import { lvAlarme, LV_ALARM_PRAEFIX, LV_ALARM_TYP } from "../lvLose.js"; import { trackerAn } from "../trackerEinstellungen.js"; import { lvAlarmeTracker } from "../alarmZentrale.js"; import { berlinTag } from "../../../lib/dates.js";   // T51 W6 + W4
-import { gesendetBereinigen } from "../lvGesendet.js";
+import { gesendetBereinigen } from "../lvGesendet.js"; import { verbrauchLauf } from "../lvVerbrauchLauf1213.js"; import { N3_SCHALTER, n3An } from "../../../lib/business1213.js";   // Z1 N3 (13.12) : HAUT 2 (business:lv_verbrauch_alarm_1213) et HAUT 3 (business:lv_alarm_server_1213), AUS = hier
 
 export default function LvWaechter({ drole = null }) {
   const rolle = drole || ((verlaufAkteur() || {}).drole) || null;
@@ -29,6 +29,7 @@ export default function LvWaechter({ drole = null }) {
   const q = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen, enabled: aktiv });
   const gesendet = useRef(new Set());
   const [tor] = useState(() => waechterTor());
+  const gesendetV = useRef(new Set());   // Z1 N3 : la famille lv-verbrauch:* (préfixe propre)
 
   useEffect(() => {
     if (!aktiv || !q.isSuccess || !q.data) return;
@@ -41,7 +42,9 @@ export default function LvWaechter({ drole = null }) {
       }
       await notificationsRepository.raeumeAuf({ praefix: LV_ALARM_PRAEFIX, typen: [LV_ALARM_TYP], sollIds: soll }); gesendetBereinigen(gesendet.current, soll);   // m1/ba-04 (revue H2)
     }).catch((e) => { if (!istVerweigerung(e)) console.warn("[projekte] LV-Alarm", e); });
+    if (n3An(N3_SCHALTER.lvVerbrauch)) verbrauchLauf(q.data, gesendetV.current).catch((e) => { if (!istVerweigerung(e)) console.warn("[projekte] LV-Verbrauch", e); });   // Z1 N3 HAUT 2/3
   }, [aktiv, q.isSuccess, q.data, tor]);
 
   return null;
 }
+

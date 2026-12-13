@@ -762,6 +762,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // __tests__/team-gruppen/gruppen-ui et modules/dispoteam/__tests__/team-chat-tab.
       "chat/AlleMitarbeiterKanal", "chat/Reaktionen", "chat/TeamGruppen", "dispoteam/TeamPushHinweis",
       // 08.11.2026 · MA-DESIGN (A 11:28Z, rouges hérités de 789859abbb) — six écrans MA muets PAR DESSEIN, sac vide :
+      // Z1 hotfix 5 (13.12) : `maHeute/DeinStand` (« Jetzt dran » : rien à faire, rien à dire — la carte se tait sans props).
       // `maHeute/FuerDichPlatz` (Für dich ne se lit pas sans compte Mitarbeiter : la requête n'a rien, `if (nurLesen) return null`
       // et la liste vide se tait) ; `maHeute/HeuteHeld` (`if (!schicht) return null` — pas de Schicht, pas de héros) ;
       // `maHeute/SchichtFahrgemeinschaft` (`if (!f) return null` — aucune FG pour ce jour) ; `anforderungen/MaFuerDich`
@@ -772,7 +773,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // KOMM-10, repris à l'identique, A 13:15Z) — et aussi ma-design/__tests__/vide-par-dessein-nourris et
       // vide-par-dessein-fg-nourrie ; HeuteHeld encore dans
       // maHeute/__tests__/ma-cablage-checkin et ma-cablage-held-unterschrift ; ChatStatus dans chat/__tests__/ma-chat-status-ui.
-      "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
+      "maHeute/DeinStand", "maHeute/FuerDichPlatz", "maHeute/HeuteHeld", "maHeute/SchichtFahrgemeinschaft",
       "anforderungen/MaFuerDich", "chat/ChatStatus", "chat/MaGesendet", "maHeute/TeamRestZaehler",   /* nuit 1121 (M8.ma) : `return null` TOUJOURS — un compteur sans dessin (reste de la pastille Team, sous team:pastille_vollstaendig_1121) ; il COMPTE nourri : src/__tests__/nuit-1121-ma/team-pastille-vollstaendig */
       // 09.11.2026 · G1 (Proprietaire : « Lohn/Büro importe le Rechnungsausgang chaque mois ») : `lohn/RechnungsausgangImport`
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.

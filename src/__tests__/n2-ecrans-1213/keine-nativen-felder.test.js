@@ -8,7 +8,7 @@
 //
 //  Ce banc lit toute la source (hors bancs) et rougit sur une balise neuve. Les seules exceptions sont NOMMÉES :
 //   · la paie, intouchable (src/modules/lohn/**, AbwesenheitenView.jsx) : signalées dans docs/z1-rapports/n2-ecrans-1213.md ;
-//   · le <select> de la cellule « Funktion » du Wochenplan (legacy/App.jsx), tenu par cinq bancs et le lecteur d'écran
+//   · (le <select> « Funktion » du Wochenplan dans legacy/App.jsx est parti avec la couche Z1AUDIT de la fusion : exception retirée, plafond 4)
 //     lauf4 (ecran-spieler) : sa conversion est un lot à part (rapport n2, « reste »).
 //  Le nombre d'exceptions ne peut que BAISSER.
 // ============================================================
@@ -24,9 +24,8 @@ const AUSNAHMEN = {
   "modules/lohn/components/LohnBereich.jsx": { date: 1 },           // paie intouchable
   "modules/lohn/einstellungen/LohnEinstellungen.jsx": { month: 1 }, // paie intouchable
   "modules/abwesenheit/components/AbwesenheitenView.jsx": { month: 1 },   // fichier intouchable (règles de la propriétaire)
-  "legacy/App.jsx": { select: 1 },                                  // cellule « Funktion » du Wochenplan : lot à part
 };
-const PLAFOND = 5;
+const PLAFOND = 4;
 
 function lister(d) {
   const aus = [];

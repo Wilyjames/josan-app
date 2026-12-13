@@ -16,10 +16,10 @@ describe("DatumZeitFeld", () => {
   it("① une valeur complète : date et heure dans les champs de la maison, aucun gabarit natif nu", () => {
     const x = r({ value: "2026-12-15T23:30", id: "f1", "data-anker": "a" });
     expect(x).not.toContain("datetime-local");
-    expect(x).toContain('class="datum-feld inp"'); expect(x).toContain('class="zeit-feld inp voll"');
+    expect(x).toMatch(/class="datum-feld inp[" ]/); expect(x).toMatch(/class="zeit-feld inp[" ]/);   // fusion 13.12 : DatumZeitFeld de N4 (feldKlasse « inp », grille)
     expect(x).toContain('value="2026-12-15"'); expect(x).toContain('value="23:30"');
     expect(x).toContain("23:30 Uhr"); expect(x).toMatch(/Di\., 15\.12\.2026/);
-    expect(x).toContain('id="f1"'); expect(x).toContain('data-anker="a-zeit"');
+    expect(x).toContain('id="f1"'); expect(x).toContain('data-anker="a"');   // fusion 13.12 : l'ancre est posée sur l'enveloppe (N4), plus de « -zeit »
   });
   it("② vide : les deux invitations allemandes", () => {
     const x = r({ value: "" });

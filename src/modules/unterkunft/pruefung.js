@@ -276,8 +276,12 @@ export function faelleAusPlan({
  *  inconnues et aucune orientation ne vaut mieux que « Angaben fehlen ». Les
  *  deux se lisent ici, à côté du résultat, jamais à la place. */
 export function praemissenLesen({ weeks = null, mitarbeiter = null, baustellenAdr = null,
-  unterkuenfte = null, tankAnfragen = null, regeln = null, distanzMatrix = null } = {}) {
+  unterkuenfte = null, tankAnfragen = null, regeln = null, distanzMatrix = null, fahrgemeinschaften, fgVorschlaege } = {}) {
   const fehlt = [];
+  // N4 (13.12, app-B MOYEN) : les Fahrgemeinschaften (et leurs Vorschläge) sont une prémisse quand l'appelant
+  // les a passées : `null` = lecture pas (encore) réussie. Absentes (`undefined`, bancs purs) : pas de prétention.
+  if (fahrgemeinschaften === null) fehlt.push("fahrgemeinschaften");
+  if (fgVorschlaege === null) fehlt.push("fg-vorschlaege");
   if (!Array.isArray(weeks)) fehlt.push("plan");
   if (!Array.isArray(mitarbeiter)) fehlt.push("mitarbeiter");
   if (!baustellenAdr || typeof baustellenAdr !== "object") fehlt.push("baustellen-adressen");
@@ -831,6 +835,10 @@ export function signalFuerFall({ fall = null, regeln = null } = {}) {
  *  Elle n'écrit RIEN : les portes du dépôt gardent leurs refus et écrivent
  *  leur Verlauf, et c'est le veilleur qui les franchit.
  */
+/** N4 (13.12) : les deux sources du covoiturage — sans elles, `fgRolle` vaudrait « pas de covoiturage » inventé. */
+export const FG_PRAEMISSEN = Object.freeze(["fahrgemeinschaften", "fg-vorschlaege"]);
+export function fgGelesen(praemissen) { return !!praemissen && !(praemissen.fehlt || []).some((f) => FG_PRAEMISSEN.includes(f)); }
+
 export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, ...quellen } = {}) {
   const praemissen = praemissenLesen({ ...quellen, regeln });
   if (!praemissen.tragfaehig)

@@ -54,7 +54,7 @@ export function BussgeldFormTeil({ form = {}, setForm, fp = {}, mitarbeiter = []
     <div className="fp-form" data-anker="fuhrpark-bussgeld-form" style={{ gridColumn: "1 / -1" }}>
       {form.typ === "bussgeld" &&
         <label className="lbl">{tt("Uhrzeit der Tat")} *
-          <ZeitFeld value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}{/* N2 13.12 : ZeitFeld de la maison (le paquet des bancs p099 rend les .css vides) */}
+          <ZeitFeld className="inp" value={form.uhrzeit || ""} onChange={(e) => setForm({ ...form, uhrzeit: e.target.value })} /></label>}{/* N4 (13.12, app-B BAS) : ZeitFeld — les paquets rolldown des bancs p099 rendent désormais les .css vides (plugin vite-suffixe) */}
       <div className="lbl" style={{ gridColumn: "1 / -1" }} data-testid="bussgeld-fahrer-vorschlag">
         {tt("Fahrer zu dieser Zeit")}:{" "}
         {vorschlag && vorschlag.maId
