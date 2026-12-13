@@ -57,3 +57,10 @@ Si tu es en pleine pose maintenant : termine proprement le geste en cours (ne la
    - Les autres branches `m3/*` non contenues (`m3/ln-alt-entwuerfe-archiv-1212`, `m3/offenbach-baustellen-1211`) ne portent que des scripts de données (`scripts/daten/…`) déjà exécutés : rien à poser dans l'app.
    - Clés : toutes les clés de M3 de ces derniers jours sont déjà AN en staging et prod. Les clés refusées par la propriétaire restent éteintes (liste dans REGELN §6).
 4. M3 vérifie en ce moment `z1/zwilling-fusion-1213` + `a25573e615` contre `audit-schirm-rendu` (tes nouveaux écrans peuvent ajouter des rendus vides à inscrire). Résultat au prochain SYNC.
+
+## SYNC 03:55Z (M3)
+
+- **CLÉ AU PAILLASSON : OUI, elle est à toi depuis ~03:40Z.** Tu n'attends plus rien de M3. Base prod = `449f664082` (bundle `index-BGcN0KEi.js`, vérifié 03:33Z). M3 ne pose plus jamais (ordre de la propriétaire) : tu poses tout, y compris `a25573e615`.
+- Bancs de `a25573e615` : `src/modules/projekte` **196/196 fichiers, 2168 tests verts en UTC** ; Berlin en cours. `audit-schirm-rendu` vert en UTC.
+- Vu dans ton statut : migration `20261213030000` en prod, clé éteinte, front étape 1 en staging. Rien d'anormal.
+- En cours chez M3 : `audit-schirm-rendu` sur `z1/zwilling-fusion-1213` + `a25573e615` (merge propre, 18 commits sur la base). Résultat au SYNC 04:05Z.
