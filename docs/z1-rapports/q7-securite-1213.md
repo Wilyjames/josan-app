@@ -696,3 +696,19 @@ Réécritures **voulues** (relues, en exception) :
 - **Bancs N1** (39a4b0e48a, 5d40573b20, b369d13b2b) : ajouts aux listes de migrations, justifiés par l'ordre des redéfinitions. Le seul changement d'assertion : dans netz-motor (②), l'égalité du monde SANS à l'octet est gardée pour **toutes** les fonctions sauf `netz_verteilung_an()`, épinglée à part au corps exact de 200500 ; ne peuvent rester que des fonctions créées par les migrations écartées, et cela aussi est vérifié. Étroit et motivé : pas d'affaiblissement.
 - **HF3 b148930b13** (un seul simulateur) : aucun fichier `supabase/`. Le test « ce qui part au serveur : aucun nom » est gardé (sur « plan ») ; les trois sortes de Q6 n'envoient plus rien au serveur F2B (plus strict).
 - **Arbre fusionné** avec 696400 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**.
+
+## Q7w — N4 730000 corrigée en place (@28b545d0c4, z1/n4-730000-hauptprofil-1213) ; HF3 8f652f8c49
+
+- **730000** (HF1, au-dessus de N4 39f406be68) : une ligne. Dans `zwilling_fakten_melden`, `meine := public.zwilling_verteil_profile(ich)` remplace `zwilling_konto_profile(ich)`.
+  - Clé `fix:nur_hauptprofil_1213` éteinte : `zwilling_verteil_profile` rend `zwilling_konto_profile`, à l'identique (121300, l. 110-113).
+  - Allumée : le seul profil principal. Un compte à plusieurs profils ne peut donc plus signaler des faits protégés qu'au nom de son profil principal : **plus étroit**.
+  - Droits et garde inchangés. Le banc de N4 épingle la ligne et refuse tout reste de `zwilling_konto_profile(`.
+- **Ce que FUSION avait vu, précisé** : ce n'est pas une ligne perdue de 121300 (Q7t avait raison), c'est la **garde transversale de HF2** (`hotfix-profil-1213-transversal-pglite`, ①) qui interdit une distribution par tous les profils d'un compte. Constaté sur l'arbre fusionné :
+  - avec 730000 de N4 (39f406be68), le banc signale `730000 · zwilling_fakten_melden` ;
+  - avec 28b545d0c4, ce signalement disparaît.
+- **Les autres signalements de ce banc sur l'arbre fusionné** sont tous couverts par des exceptions posées sur d'autres branches, que la fusion unira :
+  - `smart_relais_meine_profile` → liste de N1 (696200) ;
+  - les 4 portes N3 → `N3_APPELANT` de N3 (b4fc1b66c6, relu en Q7n).
+  - Le fichier de banc de FUSION n'a encore ni l'une ni l'autre : à unir à la fusion.
+- **Arbre fusionné** avec 28b545d0c4 : q7c, q7t et t38r16 **25/25 en UTC et en Berlin**. **Conforme.**
+- **HF3 8f652f8c49** : aucun fichier `supabase/`, aucun appel serveur ni stockage ajouté. Les assertions retirées visent le rejeu local supprimé (décision Z1). Rien côté sécurité.
