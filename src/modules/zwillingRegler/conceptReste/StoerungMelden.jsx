@@ -1,13 +1,11 @@
-// ============================================================
-//  t7 (13.12.2026) — StoerungMelden (R2, Z1 C-reste), sorti de ReglerReste.jsx À L'OCTET (voir reglerResteCss.js) :
-//  BandReste l'importe d'ici, sans tirer le Regler premium (cycle d'imports supprimé). ReglerReste.jsx le ré-exporte.
-// ============================================================
+// Z1-HF4 (13.12.2026) : R2 « Störung melden », déplacé de ReglerReste.jsx À L'IDENTIQUE (même rendu) pour que BandReste.jsx ne tire plus
+// ReglerReste.jsx (et, par lui, reglerPremium/index.jsx) : le cycle d'import qui cassait le paquet d'un seul tenant est rompu.
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { STOERUNGEN, stoerungMelden } from "./reglerReste.js";
-import { CSS } from "./reglerResteCss.js";
+import { ZRR_CSS as CSS } from "./reglerResteStil.js";
 
-/** Sous un fait qui porte une Schicht (ou un véhicule) : « Störung melden », en deux temps. */
+/** R2 : signaler une perturbation sur l'objet d'un fait (Schicht → Sperrpause ; véhicule → Panne). Deux temps. */
 export function StoerungMelden({ e, schutz = null, melden = stoerungMelden }) {
   const [art, setArt] = useState(null);
   const [laeuft, setLaeuft] = useState(false);

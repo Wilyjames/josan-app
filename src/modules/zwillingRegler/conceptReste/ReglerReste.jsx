@@ -18,7 +18,7 @@ const profilText = (p) => tt(DROLE_LABEL[p] || p || "");
 const zeit = (iso) => { try { return new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
 const zahl = (x) => String(Math.round(Number(x) * 10) / 10).replace(".", ",");
 
-import { CSS } from "./reglerResteCss.js";   // t7 (13.12) : la feuille sortie à l'octet (cycle BandReste supprimé)
+import { ZRR_CSS as CSS } from "./reglerResteStil.js";   // Z1-HF4 (13.12) : la feuille partagée avec StoerungMelden.jsx (cycle d'import rompu ; texte identique)
 
 /** Le grand écran (bureau 2560×1080, 1920×1080) : la page du Regler prend la largeur, la matrice passe à 4 puis 5 colonnes. */
 const BREIT = `
@@ -115,5 +115,4 @@ export function ZieleJeProfil({ profile = [] }) {
   );
 }
 
-/** R2 : signaler une perturbation sur l'objet d'un fait (Schicht → Sperrpause ; véhicule → Panne). Deux temps. */
-export { StoerungMelden } from "./StoerungMelden.jsx";   // t7 (13.12) : sorti dans son fichier, ré-exporté ici
+export { StoerungMelden } from "./StoerungMelden.jsx";   // Z1-HF4 (13.12) : R2 déplacé (BandReste n'importe plus ReglerReste → plus de cycle via reglerPremium/index.jsx)

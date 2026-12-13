@@ -1,10 +1,7 @@
-// ============================================================
-//  t7 (13.12.2026) — la feuille commune des écrans « C-reste » (sortie de ReglerReste.jsx À L'OCTET), pour que
-//  StoerungMelden vive dans son propre fichier : BandReste n'importe plus ReglerReste.jsx, et le cycle
-//  BandReste → ReglerReste → reglerPremium → … → PremiumReste → BandReste disparaît (rolldown, bundle sans découpage :
-//  « init_BandReste is not a function », banc kontoview-team-rollen-laedt-1207).
-// ============================================================
-export const CSS = `
+// Z1-HF4 (13.12.2026) : la feuille de ReglerReste.jsx, à l'octet, partagée avec StoerungMelden.jsx — sortie du module pour rompre le
+// cycle d'import BandReste → ReglerReste → reglerPremium/index.jsx → … → StundenKette → KettePremium → PremiumReste → BandReste
+// (paquet rolldown d'un seul tenant : « init_BandReste is not a function », banc anciens-39/a1-stamm-konten-404).
+export const ZRR_CSS = `
 .zrr-tit{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;min-width:0}
 .zrr-tit>span{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:999px;background:var(--tbd-bg);border:1px solid var(--tbd-line-weich);font-size:var(--tbd-t-sm);font-weight:600;color:var(--tbd-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zrr-tit>span[data-abwesend]{background:var(--tbd-warn-fl);border-color:transparent;color:var(--tbd-warn)}
