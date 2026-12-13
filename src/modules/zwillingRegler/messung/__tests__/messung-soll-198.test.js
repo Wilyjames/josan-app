@@ -61,3 +61,22 @@ describe("ligne 198", () => {
     expect(r.ziele.some((z) => z.sollQuelle)).toBe(false);
   });
 });
+
+describe("« Jetzt zuerst » (Z1 13:45, suite de 198)", () => {
+  // a1 (Mi, im Takt, 8 h) ; a2 (Mo 21., im Takt, 8 h) ; a3 (sans Schicht, Frist fixe : en retard, sans heures) ; a4 (Schicht passée : en retard, 8 h)
+  it("AN : les cas en retard d'abord — Frist du plan (a4), puis Frist fixe (a3) — ; un cas dans les temps jamais devant", async () => {
+    const Z = await ziele({ [KEY]: "an" });
+    const r = Z.profilZieleVoll("material", K, { heute: HEUTE, einsaetze: EINSAETZE, messung: MESSUNG });
+    expect(r.aktionen.map((a) => a.id)).toEqual(["a4", "a3", "a1"]);
+  });
+  it("AN, le mardi 15 : a1 tombe (Frist du plan) et passe devant la Frist fixe", async () => {
+    const Z = await ziele({ [KEY]: "an" });
+    const r = Z.profilZieleVoll("material", K, { heute: "2026-12-15", einsaetze: EINSAETZE, messung: MESSUNG });
+    expect(r.aktionen.map((a) => a.id)).toEqual(["a1", "a4", "a3"]);
+  });
+  it("AUS : le tri d'hier (par heures seules)", async () => {
+    const Z = await ziele({});
+    const r = Z.profilZieleVoll("material", K, { heute: HEUTE, einsaetze: EINSAETZE });
+    expect(r.aktionen.map((a) => a.id)).toEqual(["a1", "a2", "a4"]);
+  });
+});

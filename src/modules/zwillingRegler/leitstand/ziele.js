@@ -325,8 +325,20 @@ export function profilZieleVoll(profil, kompass, ctx = {}) {
   let stunden = null, stundenArt = null;
   for (const { hh } of gezaehlt.values()) { stunden = R1((stunden || 0) + hh.h); if (stundenArt !== "geschaetzt") stundenArt = hh.art === "geschaetzt" ? "geschaetzt" : (stundenArt || hh.art); }
   const faelle = aufgaben.reduce((s, a) => s + anzahl(a), 0);
-  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze) }))
-    .sort((x, y) => ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
+  // MESURE (Z1 13:45, suite de la ligne 198 ; clé zwilling:messung_alles_1213) : « Jetzt zuerst » range d'abord les cas en
+  // retard ou dont la Frist tombe — Frist du plan (0), puis Frist fixe (1) —, puis ceux encore dans les temps (2) ; ensuite
+  // seulement par heures. Un cas dans les temps ne passe jamais devant un cas en retard. AUS (M null) : le tri d'hier.
+  const dringRang = (a) => {
+    if (!M) return 0;
+    const zl = d.ziele.find((z) => z.regeln.includes(a.regel));
+    const pf = PROFIL_REGELKREISE[profil] && PROFIL_REGELKREISE[profil].bedingung && zl ? planFrist(a, einsaetze, heute) : null;
+    if (pf) return heute >= pf.frist ? 0 : 2;
+    if (!zl) return 1;
+    const sw = schwelleFuer(profil, zl.id, ctx.fristen) || (MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] ? { ...MESSUNG_SCHWELLEN[`${profil}:${zl.id}`] } : null);
+    return istSpaet(a, sw, { heute, jetzt: ctx.jetzt }).spaet ? 1 : 2;
+  };
+  const aktionen = aufgaben.map((a) => ({ a, hh: stundenVoll(a, einsaetze), dr: dringRang(a) }))
+    .sort((x, y) => (x.dr - y.dr) || ((y.hh ? y.hh.h : -1) - (x.hh ? x.hh.h : -1)) || ((y.a.rang || 0) - (x.a.rang || 0)) || String(x.a.id).localeCompare(String(y.a.id)))
     .slice(0, 3)
     .map(({ a, hh }) => ({ id: a.id, regel: a.regel, text: a.text, anzahl: anzahl(a), stunden: hh ? hh.h : null, stundenArt: hh ? hh.art : null, aktion: a.aktion || null }));
   const alleWahr = gelesen && !aufgaben.length && !stumm.size && ziele.every((x) => x.stand === "erreicht");
