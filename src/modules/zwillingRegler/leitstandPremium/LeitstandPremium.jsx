@@ -123,8 +123,8 @@ export function LeitstandPremiumAnsicht({ daten, faelle = [], heute, jetzt = new
     <Huelle>
       <Held auge={`${tt("Leitstand")} · ${tt("Gesamter Regelkreis")}`} anker="zwilling.leitstand.held"
         satz={h.art === "engpass" ? <>„{tt(h.eng.label)}“ {tt("verliert die meisten Stunden")}: − {std(h.eng.verlust)}.</>
-          : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.") : tt("Noch keine beauftragte Stunde gemessen.")}
-        text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}.</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
+          : h.art === "ok" ? tt("Die Kette hält: keine Stunde geht verloren.") : h.art === "offen" ? tt("Bisher kein Verlust festgestellt — ein Teil ist noch nicht erfasst.") : tt("Noch keine beauftragte Stunde gemessen.")}
+        text={<>{tt(ZR.satz)} {basis != null ? <>{tt("Von")} <b>{std(basis)}</b> {tt("beauftragt")} {h.luecke > 0 ? <>{tt("erreichen")} <b>{std(h.luecke)}</b> {tt("das Ende der Kette nicht")}.</> : h.art === "offen" ? <>{tt("sind")} <b>{std(h.offen)}</b> {tt("noch nicht erfasst")}.</> : tt("erreichen alle das Ende der Kette.")}</> : null}</>}
         zahl={h.anteil == null ? null : anteil(h.anteil)} zahlText={tt("bis zum Ende der Kette")}
         zahlFuss={`${tt("Stand")} ${tt(frischeText(f))}`} fussTon={f.stufe === "veraltet" ? "gefahr" : null}
         chips={<Filter label="Zeitraum" wert={zeitraum} setzen={(k) => { setZeitraum(k); setOffen(null); }} optionen={ZEITRAEUME.map((z) => [z.key, z.label])} />} />
