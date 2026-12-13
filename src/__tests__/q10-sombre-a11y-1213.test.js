@@ -112,6 +112,55 @@ describe("Q10 ① — Team (bureau) : les initiales des disques de la liste des 
   });
 });
 
+// sRGB ↔ OKLab (Björn Ottosson), pour rejouer `oklch(from var(--tm-av-i) L c h)` de kommRubriken.css.
+const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const delin = (v) => 255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+const zuOklab = (rgb) => { const [r, g, b] = rgb.map(lin); const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]; };
+const ausOklab = ([L, a, b]) => { const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map(delin); };
+const mitL = (hexFarbe, L) => { const [, a, b] = zuOklab(hex(hexFarbe)); return ausOklab([L, a, b]); };
+
+describe("Q10 ① — Team (bureau, clair) : les mini-avatars « Jetzt online »", () => {
+  const KOMM = lies("src/modules/dispoteam/komm/kommRahmen.css");
+  const RUB = lies("src/modules/dispoteam/komm/kommRubriken.css");
+  const NACHT = C.shell; // --tm-nacht
+  // De jour, --ab vaut --km-av-i = oklch(from var(--tm-av-i) L c h) (kommRubriken.css) ; on relit les douze L.
+  const L = Array.from({ length: 12 }, (_, i) => { const m = new RegExp(`--km-av-${i}:oklch\\(from var\\(--tm-av-${i}\\) ([0-9.]+) c h\\)`).exec(RUB); return m ? Number(m[1]) : null; });
+  const ab = L.map((l, i) => mitL(C["teamAv" + i], l));
+  const mix = (a, b, p) => a.map((v, i) => v * p + b[i] * (1 - p));
+  it("la règle est posée : un voile de nuit (90 % → 76 %) remplace l'éclaircissement vers le blanc", () => {
+    expect(KOMM).toContain("background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 90%,var(--tm-nacht)),color-mix(in srgb,var(--ab,var(--akzent)) 76%,var(--tm-nacht)));");
+    expect(L.every((l) => l !== null && l <= 0.6), "les douze --km-av-* du jour sont relus").toBe(true);
+  });
+  it("l'initiale blanche tient 4,5:1 au centre du disque (83 %) sur les douze couleurs du jour", () => {
+    for (const [i, c] of ab.entries()) expect(kontrast([255, 255, 255], mix(c, hex(NACHT), 0.83)), `--km-av-${i}`).toBeGreaterThanOrEqual(AA);
+  });
+  it("TÉMOIN : l'ancien disque (couleur éclaircie vers le blanc, ~93 % au centre) échoue sur la plupart", () => {
+    const alt = ab.filter((c) => kontrast([255, 255, 255], mix(c, [255, 255, 255], 0.93)) < AA);
+    expect(alt.length).toBeGreaterThanOrEqual(8);
+  });
+});
+
+describe("Q10 ① — MA › Team (clair) : « 4 überfällig » (décision Z1 : même teinte, plus sombre)", () => {
+  const T = lies("src/modules/maTeamB1/team-kontrast-1111.css");
+  const ma = JSON.parse(lies("src/modules/maTeamB1/werkzeug/ma-jetons-werte.json"));
+  const rot = C.teamRot, fond = "#F7E9E7"; // --st-gefahr de jour sous .mx-team (team.png) ; --st-gefahr-fl mesuré
+  const tinte = "#1A2738"; // --tinte de la MA, lu au navigateur (le relevé JSON donne #1C2027, à peine plus clair)
+  const neu = mischen(rot, tinte, 0.82);
+  it("la règle est posée, en clair, jetons MA seuls (--st-gefahr, --tinte)", () => {
+    expect(T).toContain('html:not([data-theme="dark"]) .maapp .mx-team-ueber{color:color-mix(in srgb,var(--st-gefahr) 82%,var(--tinte))}');
+    expect(ma["--tinte"]).toBeTruthy();
+  });
+  it("≥ 4,5:1 avec l'encre lue et avec celle du relevé ; la teinte reste celle de l'image (rouge, écart < 6°)", () => {
+    expect(kontrast(neu, fond)).toBeGreaterThanOrEqual(AA);
+    expect(kontrast(mischen(rot, "#1C2027", 0.82), fond)).toBeGreaterThanOrEqual(AA);
+    const hue = (c) => { const [, a, b] = zuOklab(c); return (Math.atan2(b, a) * 180) / Math.PI; };
+    expect(Math.abs(hue(neu) - hue(hex(rot)))).toBeLessThan(6);
+  });
+  it("TÉMOIN : le rouge vif de l'image seul échoue (3,87:1)", () => {
+    expect(kontrast(rot, fond)).toBeLessThan(AA);
+  });
+});
+
 describe("Q10 ① — MA › Team (clair) : la pastille « ⤢ Vollbild » (en-tête du fil et colonne de gauche)", () => {
   // La coque src/styles/ma-app.js est GÉNÉRÉE (mq2-generator-regen) : la correction vit dans la feuille de contraste
   // de Team, écrite à la main, jetons MA seuls (team-ma-jetons).
@@ -216,6 +265,14 @@ describe("Q10 ③ — moniteur 2560 : les deux écrans élargis, et seulement eu
     expect(m[1]).toContain('[data-anker="ma-antr"]>.antr-btns.four{grid-template-columns:repeat(3,minmax(0,1fr))}');
     // Hors de la requête média : pas une ligne neuve sur ma-antr (390, 1440 inchangés).
     expect(MA_PREMIUM_CSS.replace(m[0], "")).not.toContain('[data-anker="ma-antr"]');
+  });
+  it("Mein Konto : dès 1800 px seulement, les cartes en colonnes (640 px), la barre des rubriques sur toute la largeur", () => {
+    const V = lies("src/styles/refonte/verwaltung.js");
+    const m = /@media \(min-width:1800px\)\{\n\.konto-schirm\.rf-verwaltung-konto\{column-width:640px;column-gap:var\(--sp-5\)\}\n([\s\S]*?)\n\}/.exec(V);
+    expect(m).not.toBeNull();
+    expect(m[1]).toContain(".konto-schirm.rf-verwaltung-konto>.zentrale{column-span:all}");
+    expect(m[1]).toContain(".konto-schirm.rf-verwaltung-konto>.sec{break-inside:avoid;");
+    expect(V.replace(m[0], "")).not.toContain("column-width");
   });
   it("la clé interdite ui:responsive_gesamt n'est lue par aucune de ces règles", () => {
     for (const t of [REFONTE_PERSONAL_CSS, MA_PREMIUM_CSS, LN_MODUL_CSS]) expect(t).not.toContain("responsive_gesamt");
