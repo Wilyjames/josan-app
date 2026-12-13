@@ -18,8 +18,8 @@
 
 alter table public.zwilling_szenario drop constraint if exists zwilling_szenario_art_check;
 alter table public.zwilling_szenario add constraint zwilling_szenario_art_check
-  check (art in ('frist', 'vertretung', 'baustelle_stopp', 'ausfall_personal', 'plan_baustelle', 'ereignis',
-                 'fahrgemeinschaft', 'ablauf_ausfall', 'neue_baustelle'));
+  check (art in ('frist', 'vertretung', 'baustelle_stopp', 'ausfall_personal', 'plan_baustelle', 'ereignis', 'plan',
+                 'fahrgemeinschaft', 'ablauf_ausfall', 'neue_baustelle'));   -- l'UNION (« plan » : F2B 700000 ; arbitrage Z1)
 
 -- La base d'un « ablauf_ausfall » : qui tient et qui remplace la Funktion (Zuordnungen) et les absences de ces personnes
 -- (Fenster). Une empreinte, jamais un nom ni un identifiant en sortie.

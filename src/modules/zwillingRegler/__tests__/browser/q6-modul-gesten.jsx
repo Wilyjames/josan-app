@@ -3,7 +3,6 @@
 //   ?g=fg    la VRAIE carte « Szenarien vergleichen » (FgSzenarien) : A–D comparés, puis « Szenario B … » → Rückfrage ;
 //   ?g=netz  le VRAI onglet « Abläufe » (AblaufVerwaltung) : « Was wäre, wenn? » → « Jemand fällt aus » → Durchrechnen →
 //            « Vertretung dafür regeln … » → Rückfrage.
-//  ?g=netz : la capture est cadrée sur la carte « Was wäre, wenn? » (les autres cartes masquées).
 //  ?schritt=0 avant le geste · ?schritt=fertig après « Ja » · ?an=0 clé zwilling:q6_konzept_1213 éteinte (l'écran d'hier) ·
 //  ?dark=1. Le serveur est simulé (supabase.rpc remplacé ici seulement). DONNÉES INVENTÉES, aucun réseau.
 // ============================================================
@@ -44,7 +43,7 @@ let gespeichert = null;
 const antwort = (name, a) => {
   if (name === "zwilling_szenario_speichern") { gespeichert = a.p_eingaben; return { id: "s-1", ok: true }; }
   if (name === "zwilling_szenario_uebernehmen") {
-    if (!a.p_bestaetigt) return { rueckfrage: true, funktion_name: "Bauleitung (erfunden)" };
+    if (!a.p_bestaetigt) { const f = F.find((x) => x.id === (gespeichert || {}).funktion); return { rueckfrage: true, ...(f ? { funktion_name: f.name } : {}) }; }
     const e = gespeichert || {};
     return { angenommen: true, stufe: e.stufe, signatur: e.signatur, gruppen: e.gruppen, datum: e.datum, baustelle: e.baustelle };
   }
@@ -78,8 +77,6 @@ const findeText = (txt) => [...document.querySelectorAll("button")].find((b) => 
     await klick('[data-geste="fg-szenario-uebernehmen"]:nth-of-type(2)');
     if (schritt === "fertig") await klick('[data-geste="fg-szenario-ja"]');
   } else {
-    // la capture se cadre sur la carte « Was wäre, wenn? » (les autres cartes du Cockpit sont celles d'hier, inchangées)
-    const fokus = document.createElement("style"); fokus.textContent = '.tb-modul [data-cockpit]:not([data-cockpit="was-waere"]){display:none}'; document.head.appendChild(fokus);
     await klick('[data-wasw-szenario="ausfall"]');
     await warte(150);
     const rechne = findeText("Durchrechnen") || findeText("Durchspielen"); if (rechne) rechne.click();

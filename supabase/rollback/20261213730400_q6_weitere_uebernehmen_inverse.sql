@@ -1,13 +1,14 @@
 -- =============================================================================
 -- INVERSE de 20261213730400_q6_weitere_uebernehmen : rechnen reprend le texte de 640800, übernehmen et angewendet celui
--- de 640700, annehmen celui de 730300, au caractère près. La contrainte revient à la liste de 640800 en NOT VALID : les
+-- de 640700, annehmen celui de 730300, au caractère près. La contrainte revient à la liste de 700000 (l'union) en NOT VALID : les
 -- scénarios déjà enregistrés des trois sortes restent, avec leur Verlauf ; aucune ligne n'est effacée ni modifiée. Les
 -- deux fonctions neuves restent (rechnen ne les appelle plus). À ne jouer qu'à la main.
 -- =============================================================================
 
 alter table public.zwilling_szenario drop constraint if exists zwilling_szenario_art_check;
 alter table public.zwilling_szenario add constraint zwilling_szenario_art_check
-  check (art in ('frist', 'vertretung', 'baustelle_stopp', 'ausfall_personal', 'plan_baustelle', 'ereignis')) not valid;
+  check (art in ('frist', 'vertretung', 'baustelle_stopp', 'ausfall_personal', 'plan_baustelle', 'ereignis', 'plan',
+                 'ablauf_ausfall', 'fahrgemeinschaft')) not valid;
 
 create or replace function public.zwilling_szenario_rechnen(p_art text, p_eingaben jsonb)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$

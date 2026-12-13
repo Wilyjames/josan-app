@@ -30,6 +30,11 @@
 --   (greffe f2b:11 dans zwilling_szenario_speichern) : elles ne
 --   s'appliquent pas. Clé éteinte : 22023 « Unbekannte Szenario-Art », comme hier. La contrainte zwilling_szenario.art est
 --   élargie (elle garde « baustelle_stopp » de J3).
+--   HF3 (arbitrage Z1, 13.12, correction sur place : 700000 n'est posée nulle part) : ausfall_personal, ablauf_ausfall et
+--   fahrgemeinschaft sont les sortes de Q6 (640800, 730400 : simuler et exécuter par le même mécanisme) — les greffes f2b:10
+--   et f2b:11 ne traitent plus que « plan » (zwilling_f2b_szenario garde ses branches, que rechnen n'appelle plus pour les
+--   trois). La contrainte = l'UNION de toutes les sortes (plan_baustelle et ereignis de 640800 compris : une pose avec des
+--   lignes existantes ne casse pas). ④ zwilling_prognose_woche reçoit sa ligne tabellen_klassen (betrieb, règle T38/R16).
 -- ③ CINQUIÈME BOUCLE (clé zwilling:leitstand_voll_1213). zwilling_prognose_woche : la prévision de la chaîne d'une semaine À
 --   VENIR, écrite une fois ; zwilling_lernen_lesen() rend prévisions et Ist des 16 dernières semaines (le client compare,
 --   corrige ses seuils et propose un Soll général ; rien ne s'applique seul).
@@ -145,7 +150,8 @@ revoke all on function public.zwilling_f2b_greffen(text, text, text, text, int) 
 -- ② le simulateur commun : quatre sortes neuves ---------------------------------------------------------------------------
 alter table public.zwilling_szenario drop constraint if exists zwilling_szenario_art_check;
 alter table public.zwilling_szenario add constraint zwilling_szenario_art_check
-  check (art in ('frist', 'vertretung', 'baustelle_stopp', 'ausfall_personal', 'plan', 'ablauf_ausfall', 'fahrgemeinschaft'));
+  check (art in ('frist', 'vertretung', 'baustelle_stopp', 'ausfall_personal', 'plan_baustelle', 'ereignis', 'plan',
+                 'ablauf_ausfall', 'fahrgemeinschaft'));   -- HF3 (arbitrage Z1, 13.12) : l'UNION des sortes (640800 : plan_baustelle, ereignis)
 
 -- les profils du bureau touchés : les lignes du catalogue des modules nommés
 create or replace function public.zwilling_f2b_profile(p_module text[])
@@ -282,11 +288,11 @@ language sql immutable security definer set search_path = '' as $$
     '-- lot T6a : les paliers et la priorité réglés (zwilling:signal_regler_1204 AN seulement ; AUS : null, la règle d''hier) (hier : —)' || E'\n  v_rt := public.zwilling_frist_waechter_tage(''fuehrerschein_laeuft_ab'', v_rt);', '   -- f2b:9'),
     ('simulator', 'public.zwilling_szenario_rechnen(text,jsonb)',
     'raise exception ''Unbekannte Szenario-Art'' using errcode = ''22023'';',
-    'if p_art in (''ausfall_personal'', ''plan'', ''ablauf_ausfall'', ''fahrgemeinschaft'') and public.zwilling_leitstand_an() then return public.zwilling_f2b_szenario(p_art, p_eingaben); end if; raise exception ''Unbekannte Szenario-Art'' using errcode = ''22023'';',
+    'if p_art = ''plan'' and public.zwilling_leitstand_an() then return public.zwilling_f2b_szenario(p_art, p_eingaben); end if; raise exception ''Unbekannte Szenario-Art'' using errcode = ''22023'';',
     ' /* f2b:10 */'),
     ('simulator', 'public.zwilling_szenario_speichern(text,text,text,jsonb)',
     'v_erg := public.zwilling_szenario_rechnen(p_art, p_eingaben);',
-    'if p_art in (''ausfall_personal'', ''plan'', ''ablauf_ausfall'', ''fahrgemeinschaft'') and p_modus <> ''training'' then raise exception ''Nur als Übung'' using errcode = ''0A000''; end if; v_erg := public.zwilling_szenario_rechnen(p_art, p_eingaben);',
+    'if p_art = ''plan'' and p_modus <> ''training'' then raise exception ''Nur als Übung'' using errcode = ''0A000''; end if; v_erg := public.zwilling_szenario_rechnen(p_art, p_eingaben);',
     ' /* f2b:11 */')
   ) x(teil, fn, motiv, neu, marke);
 $$;
@@ -407,3 +413,15 @@ end;
 $$;
 revoke all on function public.zwilling_lernen_lesen() from public, anon;
 grant execute on function public.zwilling_lernen_lesen() to authenticated, service_role;
+
+-- ④ HF3 (arbitrage Z1, 13.12) : la classe de la table neuve (règle T38/R16 ; sans elle, werksreset() refuse — 23514).
+--   « betrieb », comme zwilling_kette_woche (20261213500610).
+do $kl$
+begin
+  if to_regclass('public.tabellen_klassen') is not null then
+    insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+      ('zwilling_prognose_woche', 'betrieb', 'Zwilling F2B (13.12) : Prognose der Kette je kommender Woche, einmal geschrieben, aus dem Betrieb.', null, 0)
+    on conflict (tabelle) do nothing;
+  end if;
+end
+$kl$;
