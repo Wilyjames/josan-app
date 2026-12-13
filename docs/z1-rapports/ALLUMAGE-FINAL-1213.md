@@ -50,7 +50,7 @@ Décision de Z1 (13.12, 12:36) : la pose qui vient porte la candidate ; les clé
 | 19 b | `zwilling:eine_verteilung_1213` | 3 ; la règle `zwilling_verteil_profile` (121300) | 690000 **absente** | **absente** | **non** | HF4 (181/182) |
 | 24 e | `zwilling:q1_konzept_1213` | 15 (Leitstand) ; 5 (chaîne) | — | **absente** | **non** | HF2 (Q1 : 33, 42, 47, 57) |
 | 25 | `zwilling:q2_konzept_1213` | 17 (Vergleich), 12 (Vorausblick) | — | **absente** | **non** |  |
-| 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente** | **absente** | **non** |  |
+| 26 | `zwilling:messung_alles_1213` | 8, 15 | 630000 **absente**, 630900 **absente**, 630950 **absente**, 631000 **absente** | **absente** | **non** |  |
 | 27 | `n3:q2_reste_1213` | 4, 12, 13 | voir la fiche N3 | **absente** | **non** |  |
 
 Plus, en pose 2 : les migrations 640100 à 640600 du 3e tour de `zwilling:q6_konzept_1213` (HF3), et le code des branches pas encore fusionnées sous des clés déjà en pose 1 (J2 sous `ma:zwilling_einfach_1213`, Q3 sous `zwilling:raccord_36_1213`). Sans elles, ces clés allumées donnent l'état de la candidate.
