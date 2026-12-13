@@ -780,3 +780,20 @@ Réécritures **voulues** (relues, en exception) :
 - **Note mineure** : une Krankmeldung émet dès « eingereicht », un Urlaub seulement à l'accord.
   - Un fait né avant tout accord trahit donc « krank » à qui saurait qu'aucun accord n'a eu lieu.
   - Les lecteurs des faits (einsatzleiter…) ne lisent pas `state:antraege` (0 ligne à la sonde) : risque faible, à garder en tête.
+
+## Q7y — t7 lignes 144 + 188 (z1/rouge-t7-1213 @0f9a68cd2d) : conforme
+
+- **731000** (migration et inverse) : identiques à l'octet aux fichiers relus en Q7q (md5 8b459b83 / 691b7b8a). Le verdict tient :
+  - lecture definer, search_path vide, gardes tagesbericht_konto puis zwilling_zustand_garde, clé AUS → 55000 ;
+  - miroir sans texte libre ni nom, aucun droit pour authenticated ;
+  - inverse sans effacement.
+- **Écran** (d71d0b69b6, 976ad839ed, 31f8ff193c, 4cabb6a81e) :
+  - une seule méthode de dépôt (`rpc("zwilling_mein_zwilling_profil_lesen")`, bloquée en démo) ;
+  - `meinZwillingProfil.js` n'affiche que des noms de **profil** ; aucun stockage navigateur ;
+  - App.jsx, lohn*, AbwesenheitenView et KATALOG ne sont pas touchés.
+- **Bancs** :
+  - d95a065ef1 : ajout trié au registre vertretung.
+  - ce5b40f632 : contrat RPC, ajout.
+  - **e5f01e4730** : la garde K2 de `rechte-ma ⑤` est bornée à la fenêtre de son lot (≤ 20261212235959), sur décision Z1 (voie b).
+    - Un témoin montre qu'une migration fictive dans la fenêtre la rend rouge.
+    - Les migrations « mein_zwilling » du 13.12 restent couvertes par q7c (Q7q). Ce n'est pas un affaiblissement de la couverture.
