@@ -30,7 +30,7 @@ import {
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
-import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js"; import { tauschPruefungAn, tauschPruefen, genehmigenFehler } from "../tauschPruefung1213.js"; import { TauschPruefungKarte } from "./TauschPruefung1213.jsx"; import { useTauschPruefungDaten } from "../useTauschPruefung1213.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js"; import { tauschPruefungAn, tauschPruefen, genehmigenFehler } from "../tauschPruefung1213.js"; import { TauschPruefungKarte } from "./TauschPruefung1213.jsx"; import { useTauschPruefungDaten } from "../useTauschPruefung1213.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import EinreichenImpakt from "./EinreichenImpakt1213.jsx";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213   // N3 Q2 6.T2 (13.12) : EinreichenImpakt, l'impact calculé au bureau, clé n3:q2_reste_1213 (AUS : jamais monté, rien lu)
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
@@ -233,7 +233,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.
-        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}{a.typ === "tausch" && ["beantragt", "pruefung", "rueckfrage"].includes(a.status) && kannBearbeiten(drole, a.typ) && <ImpaktVorschau geste="tausch" antrag={a} />}{/* Z1 5b (13.12) : aperçu d'impact du Schichttausch — clé zwilling:modul_band_1213 (AUS : rien). Vorschuss : jamais (paie). */}
+        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}{a.typ === "tausch" && ["beantragt", "pruefung", "rueckfrage"].includes(a.status) && kannBearbeiten(drole, a.typ) && <ImpaktVorschau geste="tausch" antrag={a} />}{/* Z1 5b (13.12) : aperçu d'impact du Schichttausch — clé zwilling:modul_band_1213 (AUS : rien). Vorschuss : jamais (paie). */}{["kollege", "beantragt", "pruefung", "rueckfrage"].includes(a.status) && kannBearbeiten(drole, a.typ) && tauschPruefungAn() && <EinreichenImpakt a={a} />}{/* N3 Q2 6.T2 : Schichten, Stunden, Besetzung, Ersatz — clé n3:q2_reste_1213 ; AUS : rien */}
       {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
           pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
           un bouton que le magasin refuserait. */}
