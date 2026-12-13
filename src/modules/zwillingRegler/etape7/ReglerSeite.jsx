@@ -155,8 +155,8 @@ export function ReglerKarte({ porten = null, offenStart = false } = {}) {
 
 /** Le panneau plein écran. `start` / `tabStart` : bancs et captures. */
 export function ReglerPanel({ porten = null, schliessen = () => {}, start = null, tabStart = "ziele", zielStart = null, autonomieStart = null, seite = false, kette = null } = {}) {
-  const P = useMemo(() => porten || reglerPorten(), [porten]);
-  const [daten, setDaten] = useState(start);
+  const P = useMemo(() => uebungsPorten(porten || reglerPorten()), [porten]);   // Q10 : dans l'Übungswelt du tutoriel, rien n'est annehmbar (leitstand/uebung.js ; clé éteinte : P lui-même)
+  const [daten, setDaten] = useState(() => (P.uebung ? ohneRechte(start) : start));
   const [tab, setTab] = useState(tabStart);
   const [meldung, setMeldung] = useState(null);
   const [fristStart, setFristStart] = useState(null);   // Z1 (13.12) : « Frist einstellen » depuis l'onglet Glieder
@@ -196,7 +196,7 @@ export function ReglerPanel({ porten = null, schliessen = () => {}, start = null
           {daten && daten.fehler ? <Wahl p={FehlerPremium} a={FehlerHeute} daten={daten} laden={laden} /> : null}
           {ok && tab === "ziele" ? <Wahl p={ZielePremium} a={Ziele} daten={daten} P={P} melden={melden} neu={laden} zielStart={zielStart} kette={kette} /> : null}
           {ok && tab === "szenarien" ? <Wahl p={SzenarienPremium} a={Szenarien} daten={daten} P={P} melden={melden} neu={laden} /> : null}
-          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={autonomieStart} /> : null}
+          {ok && tab === "autonomie" ? <Wahl p={AutonomiePremium} a={Autonomie} P={P} melden={melden} start={P.uebung ? ohneRechte(autonomieStart) : autonomieStart} /> : null}
           {ok && tab === "uebersicht" ? <Wahl p={UebersichtPremium} a={Uebersicht} daten={daten} /> : null}
           {ok && tab === "einstellen" && q6An() ? <EinstellenPremium daten={daten} P={P} melden={melden} neu={laden} zuTab={(k) => { setTab(k); setMeldung(null); }} /> : null}
           {ok && tab === "verlauf" ? (conceptResteAn() ? <DossierWahl ersatz={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} /> : <Wahl p={VerlaufPremium} a={Verlauf} liste={daten.verlauf || []} ziele={daten.ziele || []} heute={daten.tag || null} />) : null}
@@ -510,5 +510,5 @@ export function ReglerAnsicht(props = {}) {
   if (!reglerAn()) return null;
   return <ReglerPanel {...props} seite />;
 }
-import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
+import { leitstandAn, fristenWirkenAn } from "../leitstand/schalter.js"; import { uebungsPorten, ohneRechte } from "../leitstand/uebung.js"; import { FristenTab, GliederTab, VergleichTab } from "../leitstand/ReglerVoll.jsx"; import { useNetzStufen, NetzStufe } from "../leitstand/NetzStufe.jsx";   // Z1 corrections après l'audit (13.12) — import en bas
 import { q6An } from "../q6/schalter.js"; import EinstellenPremium from "../q6/Einstellen.jsx";   // Z1 · Q6 (13.12) : l'onglet « Einstellen » (≤ 3 réglages par profil)

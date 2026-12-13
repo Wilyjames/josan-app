@@ -53,6 +53,17 @@ function ketteZeilen(vor, nach) {
  * @returns { art, zeilen:[{key,label,einheit,heute,simuliert,hoeherBesser}], betroffen:[…], fehler? }
  */
 export function simulieren(art, eingaben = {}, ctx = {}) {
+  const r = simulierenRoh(art, eingaben, ctx || {});
+  return ctx && ctx.modus === SIM_UEBUNG ? alsUebung(r) : r;
+}
+
+// Q10 (13.12) · L'ÜBUNGSWELT DU TUTORIEL (audit konzept-A, organe simulation « Übungswelt », M4.7 « entraînement sans
+// modification ») : le même simulateur, en modus « training » = Übung. Une Übung n'est jamais annehmbar ; sans `ctx.modus`
+// le résultat est celui d'hier, au caractère près (qui décide du modus : leitstand/uebung.js, clé zwilling:leitstand_voll_1213).
+export const SIM_UEBUNG = "training";
+export const alsUebung = (r) => (r && typeof r === "object" ? { ...r, modus: SIM_UEBUNG, annehmbar: false } : r);
+
+function simulierenRoh(art, eingaben, ctx) {
   if (art === "ausfall_personal" || art === "plan_baustelle") {
     if (!ctx.week) return { art, fehler: "plan_fehlt", zeilen: [] };
     const vor = ketteVoll([ctx.week], { ...(ctx.opt || {}), vorschau: true });
@@ -105,7 +116,8 @@ export function simulieren(art, eingaben = {}, ctx = {}) {
 }
 
 /** Le résultat du serveur (frist, vertretung) mis dans la même forme. */
-export function vorschauZeilen(art, r) {
+export function vorschauZeilen(art, r, modus = null) {
+  if (modus === SIM_UEBUNG) return alsUebung(vorschauZeilen(art, r));
   if (!r || r.fehler) return { art, fehler: "nicht_gelesen", zeilen: [] };
   if (art === "vertretung") {
     const zeilen = [{ key: "ohne", label: "Zeilen ohne Empfänger", einheit: "", heute: r.heute.ohne_empfaenger, simuliert: r.simuliert.ohne_empfaenger, hoeherBesser: false }];

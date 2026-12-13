@@ -18,7 +18,7 @@ import { GLIEDER } from "../stundenKette.js";
 import { FRISTEN_KATALOG, fristGefunden } from "./fristenWirken.js";
 import { anteileAusHistorie, sollJeGliederVoll, ketteVoll } from "./kette.js";
 import { useLeitstandDaten } from "./laden.js";
-import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js";
+import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "./simulator.js"; import { simModus } from "./uebung.js";
 import { zeitraumFenster } from "./ausnahmen.js";
 
 const pz = (a) => (a == null ? "—" : `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(a * 100)} %`);
@@ -215,15 +215,15 @@ export function VergleichTab({ daten, P, lesen = null }) {
   }, [naechste]);
   const rechnen = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
-    if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
-    return simulieren(w.art, w, { week: naechste });
+    if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }), simModus());
+    { const m = simModus(); return simulieren(w.art, w, m ? { week: naechste, modus: m } : { week: naechste }); }
   };
   const beide = async () => { setLaeuft(true); try { setErg(vergleichen(await rechnen(a), await rechnen(b))); } finally { setLaeuft(false); } };
   const grund = !naechste && (a.art !== "vertretung" && a.art !== "gespeichert") ? "Der Plan der nächsten Woche ist nicht gelesen." : !bereit(a) || !bereit(b) ? "Zuerst beide Szenarien vollständig wählen." : null;
   if (!ls) return <p className="zrg-leer" role="status">{tt("Wird geladen …")}</p>;
   return (
     <>
-      <p className="zrg-hinweis">{tt("Zwei Szenarien nebeneinander, auf dem Plan der nächsten Woche. Durchspielen ändert nichts.")}</p>
+      <p className="zrg-hinweis">{tt(simModus() ? "Übung: zwei Szenarien nebeneinander, auf dem Plan der nächsten Woche. Eine Übung ändert nichts und lässt sich nicht übernehmen." : "Zwei Szenarien nebeneinander, auf dem Plan der nächsten Woche. Durchspielen ändert nichts.")}</p>
       <div className="zrg-raster" data-anker="zwilling.regler.vergleich">
         <Wahl name="A" w={a} setW={(x) => { setA(x); setErg(null); }} optionen={optionen} gespeichert={gespeichert} />
         <Wahl name="B" w={b} setW={(x) => { setB(x); setErg(null); }} optionen={optionen} gespeichert={gespeichert} />

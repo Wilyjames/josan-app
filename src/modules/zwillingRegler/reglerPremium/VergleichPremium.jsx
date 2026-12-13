@@ -14,7 +14,7 @@ import { berlinTag, dayDate, isoDay } from "../../../lib/dates.js";
 import { BUERO_PROFILE } from "../stand.js";
 import { ketteVoll } from "../leitstand/kette.js";
 import { useLeitstandDaten } from "../leitstand/laden.js";
-import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "../leitstand/simulator.js";
+import { SIM_ARTEN, simulieren, vorschauZeilen, vergleichen } from "../leitstand/simulator.js"; import { simModus } from "../leitstand/uebung.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { Held, Teil, Leer, Skelett } from "../premium/leitstandBausteine.jsx";
 import { ZpStatus } from "../premium/Teile.jsx";
@@ -122,9 +122,9 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
   }, [naechste]);
   const rechnen = async (w) => {
     if (w.art === "gespeichert") { const s = gespeichert.find((x) => x.id === w.id); return s ? vorschauZeilen(s.art, s.ergebnis) : null; }
-    if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }));
+    if (w.art === "vertretung") return vorschauZeilen("vertretung", await P.vorschau("vertretung", { abwesend: w.abwesend || [], vertretung: {} }), simModus());
     if (w.art === "neue_baustelle") return neueBaustelleSimulieren(w, { week: naechste });
-    return simulieren(w.art, w, { week: naechste });
+    { const m = simModus(); return simulieren(w.art, w, m ? { week: naechste, modus: m } : { week: naechste }); }
   };
   const beide = async () => { setLaeuft(true); try { setErg(vergleichen(await rechnen(a), await rechnen(b))); } finally { setLaeuft(false); } };
   const planNoetig = (w) => w.art !== "vertretung" && w.art !== "gespeichert";
@@ -135,7 +135,7 @@ export default function VergleichPremium({ daten, P, lesen = null }) {
     <ReglerHuelle anker="zwilling.regler.premium.vergleich">
       <Held auge="Vergleich" anker="zwilling.regler.vergleich.held"
         satz={u ? tt(u.satz) : tt("Zwei Szenarien nebeneinander — welches kostet weniger Stunden?")}
-        text={tt("Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
+        text={tt(simModus() ? "Übung auf dem Plan der nächsten Woche. Eine Übung ändert nichts und lässt sich nicht übernehmen." : "Auf dem Plan der nächsten Woche gerechnet. Durchspielen ändert nichts — weder Plan noch Fristen.")}
         zahl={u ? `${u.a} : ${u.b}` : null} zahlText={u ? tt("Messgrößen besser, A : B") : null} />
       <section className="zpl-karte" aria-label={tt("Szenarien wählen")} data-anker="zwilling.regler.vergleich">
         <Teil auge="Szenarien" titel={tt("A und B wählen")} />
