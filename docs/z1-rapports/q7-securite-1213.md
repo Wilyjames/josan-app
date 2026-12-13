@@ -524,3 +524,15 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
 - `ZWEIGE` couvre 73xxxx (les renommages du jour), sans recouvrir mon intervalle 72xxxx (FIX).
 - **Q7l** : une fonction re-posée doit garder une ligne posée avant elle. Exigé seulement si la migration d'origine est dans l'arbre, et jugé sur le catalogue final. Trois cas réels du jour : PT409 (627100), `n3_ereignis_start(v_id)` (661000), clé `netz:verteilung_1204` (200500, cas trouvé par N1).
 - Mon détecteur ne voyait pas ces pertes jusqu'ici. Sur l'arbre fusionné, Q7l restera rouge tant que 730700 et 696150 manquent : c'est voulu.
+
+## Q7m — HF3 730300, N4 730700, t2 730200, HF1 730500 (état)
+
+- **HF3 20261213730300 `q6_annehmen_t7`** (@2f3f253fb2) :
+  - 640700 est rendue à son texte fusionné (identique à 0fe73177e9) et la correction passe dans une migration neuve.
+  - Les trois corps de 730300 (`annehmen`, `zwilling_q5_t7_an`, `zwilling_szenario_veraltet`) sont identiques à ceux audités en Q7l (@874db5b3d0). Mêmes droits.
+  - L'inverse rend `annehmen` de 640700 fusionnée ; rien n'est effacé.
+  - Bancs `zwillingRegler/__tests__` avec mes migrations : 56 fichiers, 587/587 en UTC et en Berlin. **Conforme.**
+- **N4 20261213730700** (@40bf46ebee) : `zwilling_ereignis_melden` = corps de 661000 plus la seule clause « material », comparé par script. La ligne `n3_ereignis_start(v_id)` est là. Mêmes droits, inverse = corps de 730000, rien n'est effacé. **Conforme.** Q7l (ereignis_melden) repasse au vert sur l'arbre fusionné.
+- **t2 20261213730200** (@eb62a91b12) : identique à 628000 hors commentaires (migration et inverse). **Conforme.** Son banc doit toujours écrire comme chefin à la fusion ; transmis à t2.
+- **HF1 20261213730500** (@3b75a51151) : `search_path = public, pg_temp` toujours là (ligne 38). Transmis à HF1 directement ; j'attends son sha.
+- **Arbre fusionné** (toutes les branches + 730300 + 730700) : q7c 16/18 en UTC et en Berlin. Les 2 rouges restants sont attendus : `zwilling_echtzeit_melden` (search_path, HF1) et `netz_verteilung_an` (clé T16, N1 696150 pas encore poussée).
