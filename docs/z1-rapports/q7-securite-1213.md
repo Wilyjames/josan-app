@@ -461,3 +461,36 @@ HF3 6407xx (`zwilling_szenario_uebernehmen`) et N1 696000/696100 ne sont pas enc
   - t7 `l348-szenario-genau-pglite` avec mes migrations : 5/5 en UTC et en Berlin ;
   - q7c sur l'arbre avec toutes les branches et t7 : 13/13 en UTC et en Berlin.
 - **Aucune correction.**
+
+## Q7k — HF3 640800, MESURE 631500, F2b 700000 ; retour de N1 sur 696000
+
+**HF3 20261213640800 `q6_ereignis_simulation`** (@405cff162b, z1/hotfix-regler-1213) :
+- `zwilling_q6_ereignis_rechnen` : SECURITY DEFINER, search_path vide, service_role seulement.
+  - Clé q6 éteinte → 55000. Sortes krankmeldung et arbeitsunfall → 42501. Sorte hors liste blanche → 22023.
+  - Lit seulement les fiches d'Ablauf, l'état du Netz en mode simulation, les Fristen et les noms de Funktion. Rien sur la paie ni la santé ; n'écrit rien.
+- `zwilling_szenario_rechnen` : service_role seulement.
+- `zwilling_szenario_speichern` : garde du Regler. « ereignis » seulement en Übung (sinon 0A000) ; un brouillon exige la Leitung.
+- Contrainte `art` élargie à « ereignis ». L'inverse la repose en `not valid` et re-pose les corps de 640700 ; rien n'est effacé.
+- **Toujours ouvert** : à @405cff162b, 640700 ne contient pas encore le corps de t7 627100 (« PT409 » : 0 occurrence). L'ordre signalé en Q7j tient toujours ; je réaudite la correction de HF3 dès réception.
+- Bancs de HF3 (q6-ereignis pglite et jsx, q6-gemischt, q6-simulator) avec mes migrations : 30/30 en UTC et en Berlin. **Aucune correction.**
+
+**MESURE 20261213631500 `zwilling_messung_ln_stufen`** (@8c3edcb250, z1/mesure-1213) :
+- SECURITY DEFINER, search_path vide. Clé éteinte → 55000, puis `auth.uid()` et `authorize('dateien.select')`, le droit de la RLS du Postfach sur `ausgangsdokumente` (sans droit direct sur la table).
+- Rend une étape par sid. Pas de nom, de contenu, de signature ni de montant.
+- Exécuté sur les 18 comptes (Q7k) : les quinze profils (ils portent tous `dateien.select`) lisent les étapes ; MA1, MA2 et le compte sans profil → 42501. La marque « Q7GEHEIM » posée dans une signature ne sort jamais.
+- Note : le banc de MESURE attend 42501 pour lnb, mais dans le monde Q7, lnb porte `dateien.select` et lit. Cela dépend du monde de test, pas de la fonction.
+- Inverse : retire seulement le droit authenticated, n'efface rien.
+- Bancs de MESURE (messung-alles, messung-ln-stufen-30) à leur tête @77eca2a695 avec mes migrations : 39/39 en UTC et en Berlin. **Aucune correction.**
+
+**F2b 20261213700000 `zwilling_f2b_leitstand`** (z1/f2b-leitstand-1213, nouvelle depuis ma dernière passe) : q7c la signalait (« authenticated sans garde visible » pour `zwilling_f2b_anwenden` et `_zurueck`).
+- Lecture : la garde est réelle. C'est `netz_frist_mindest_gf()` (20261208021000) : service_role ou serveur → passe, Geschäftsführung → passe, tout autre compte → 42501. Le détecteur de q7c ne connaissait pas ce nom.
+- Les greffes (`execute replace(pg_get_functiondef…)`) prennent leur texte dans une liste figée (`zwilling_f2b_greffen_liste`, sans droit pour personne), jamais dans une saisie. Les aides de greffe : aucun droit, même pour service_role.
+- `zwilling_prognose_woche` : RLS, aucun droit direct. Écriture et lecture par la garde du Leitstand.
+- Banc Q7k : chacune des deux fonctions exécutée sur les 18 comptes. Geschäftsführung → passe la garde (55000 si les clés sont éteintes) ; les 17 autres → 42501. L'empreinte de tous les corps reste identique.
+- `_q7-migaudit.js` : `netz_frist_mindest_gf(` ajouté aux gardes reconnues. C'est une garde vérifiée et exécutée, pas un relâchement. **Aucune correction de migration.**
+
+**Retour de N1 sur 696000** : N1 a trouvé ce que mon audit n'avait pas vu. 696000 re-posait `netz_verteilung_an()`, la garde de la Verteilung T16 (200500, clé `netz:verteilung_1204`), sous sa propre clé.
+- Mon audit (droits, search_path, paie et santé) ne compare pas la clé qu'une fonction re-posée suit. C'est la limite du détecteur.
+- N1 corrige par 696150. Ma branche ne touche pas `netz_verteilung_an`. J'audite 696150 dès réception.
+
+**Bancs.** q7 (toutes les sections) sur l'arbre avec toutes les branches : q7c 15/15 en UTC et en Berlin. Q7b y rend 2 rouges que la fusion règle déjà : la liste partagée `SANTE_MOTIVEE` et la clé `messung_alles` (FUSION @eaa2884f34). Ma branche : voir le commit.
