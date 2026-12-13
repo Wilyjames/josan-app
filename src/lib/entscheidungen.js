@@ -93,8 +93,8 @@ import { DAYS, berlinTag } from "./dates.js";
 // la file reste celle d'avant.
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
-import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js";
-import { zustandAn, zustandMischen, zustandBeobachten, messungAus } from "../modules/zwillingZustand/zustand.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
+import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
+import { zustandAn, zustandMischen, zustandBeobachten, messungAus } from "../modules/zwillingZustand/zustand.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -1415,12 +1415,14 @@ function entscheidungenNachKatalog(p, alle, erreichbar, nurRechtEin, kat) {
   const empf = empfangsProfile(p, kat);
   const vertretene = empf.slice(1);
   const heim = erreichbar.has(ZWILLING_HEIM) ? ZWILLING_HEIM : null;
+  const rueckbau = rueckbauAn();   // Z1 étape 8 : AN — le catalogue seul décide d'une règle qu'il décrit (AUS : le chemin d'hier reste, en plus)
   const out = [];
   for (const e of alle) {
     const r = regelVon(e.regel);
     const fuerOk = (q) => !Array.isArray(e.fuer) || e.fuer.includes(q);
     const zielP = zielFuer(e.regel, p);
-    if (erreichbar.has(zielP) && regelDarf(r, p, nurRechtEin) && fuerOk(p)) {   // (1) le chemin d'hier
+    const altWeg = !rueckbau || ZWILLING_GESCHUETZT.includes(r && r.regel) || katalogProfileFuerRegel(e.regel, kat) === null;
+    if (altWeg && erreichbar.has(zielP) && regelDarf(r, p, nurRechtEin) && fuerOk(p)) {   // (1) le chemin d'hier
       out.push(zielP === e.ziel ? e : { ...e, ziel: zielP });
       continue;
     }
