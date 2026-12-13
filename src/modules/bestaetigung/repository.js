@@ -44,6 +44,7 @@ import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; i
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { nurAblehnungenBehalten } from "./zuruecknehmenRefus.js";   // n°181 (M8 nuit 21.11) : sous clé AUS, la reprise garde les refus
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
 import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
+import { ausfallRepoAnmelden } from "../zwillingZustand/ausfall.js";   // rouge-t3 (13.12) : sans effet au chargement
 
 /** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
  *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
@@ -1076,6 +1077,7 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
   }),
 });
 { const inDerFile = rueckRepository.abwesenheitAbgleichen; rueckRepository.abwesenheitAbgleichen = async (...a) => { await nachLadefenster(); return inDerFile(...a); }; }   // revue 11.11 (D5) : la fenêtre de chargement (≤ 8 s) s'attend DEVANT la file de state:conf2 — dedans, elle retenait toute confirmation et le verrou
+ausfallRepoAnmelden(rueckRepository);   // rouge-t3 (13.12) : le dépôt s'annonce au pont Ausfall du Zwilling ; rien n'est posé tant que la clé zwilling:ein_zustand_1213 n'a pas demandé le pont (AUS = hier)
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :
