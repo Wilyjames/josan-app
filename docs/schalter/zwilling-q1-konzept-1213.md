@@ -59,3 +59,8 @@ la condition System reste « nicht gemessen » (banc `q1-konzept-1213.test.jsx` 
 `q1-kapitel-*-1213` restent les témoins de l'écart clé éteinte.
 
 **Retour** : `read_from` sans la clé (ou ≠ "an") ; relu dans les 5 minutes.
+
+**Chantier ③ « Actionneurs »** — #17 : chaque option d'une exception porte `katalog`, la ligne du catalogue du geste
+(`q1Konzept/aktoren.js`, table `OPTION_ZEILE` ; « Jetzt lösen » = la ligne de la règle ; un geste sans ligne propre : `null`).
+Les quatre leviers du ch. 11 qui nommaient un avis (« meldung ») nomment le geste du même profil (`HEBEL_GESTE`). Clé AUS :
+options et leviers d'hier, sans champ neuf. Banc : `q1-aktoren-1213.test.js` ①.

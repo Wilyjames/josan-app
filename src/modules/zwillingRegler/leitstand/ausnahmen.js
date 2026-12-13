@@ -73,6 +73,7 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
       const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text, view, anker: null }));
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
+      if (q1KonzeptAn()) for (const o of optionen) o.katalog = optionZeile(g.regel, o.text, (REGEL_ANKER[g.regel] || {}).id);   // Q1 #17 : la ligne du geste ; AUS : rien
       return { regel: g.regel, text: g.text, ic: g.ic, stunden: g.stunden, stundenArt: g.stundenArt, faelle: g.faelle,
         profile: profileDerRegel(g.regel, { katalogProfile, verantwortlich: g.verantwortlich }), optionen, erste: g.erste };
     });
@@ -120,3 +121,5 @@ export function zeitraumFenster(key, heute) {
 export function wocheMitMontag(weeks, montag, isoVonWoche) {
   return (Array.isArray(weeks) ? weeks : []).find((w) => { try { return isoVonWoche(w) === montag; } catch { return false; } }) || null;
 }
+import { optionZeile } from "../q1Konzept/aktoren.js";   // Q1 #17 (zwilling:q1_konzept_1213)
+import { REGEL_ANKER } from "../anker.js";
