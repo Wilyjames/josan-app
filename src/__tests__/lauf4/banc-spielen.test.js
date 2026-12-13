@@ -24,6 +24,7 @@
 //  LAUF4_BANC_SCHREIBEN=1 elles s'écrivent sous docs/AUTOPILOT/VT2609/LAUF-4/
 //  (les essais dans BANC-ESSAI/, le Drehbuch au dossier du lauf).
 // ============================================================
+import { berlinZurueck } from "./_berlin.js";   // rouge-t1 (13.12) : en premier, comme M9 (01.12) — le joueur exige Europe/Berlin (spieler.mjs:92) ; sous TZ=UTC le banc tombait sur ce refus (hier : aucun fuseau posé)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -119,6 +120,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(() => {
   vi.useRealTimers();
+  berlinZurueck();   // rouge-t1 (13.12) : le fuseau d'avant le banc
   try { rmSync(TMP, { recursive: true, force: true }); } catch { /* le dossier temporaire part avec la machine */ }
 });
 

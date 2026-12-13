@@ -17,6 +17,7 @@
 //  La durée mesurée de ce jour est écrite dans la sortie du banc et reprise
 //  au compte rendu du lot (docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/K2.md).
 // ============================================================
+import { berlinZurueck } from "./_berlin.js";   // rouge-t1 (13.12) : en premier, comme M9 (01.12) — le joueur exige Europe/Berlin (spieler.mjs:92) ; sous TZ=UTC la charge du 26.11 tombait sur ce refus (hier : aucun fuseau posé)
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -117,6 +118,7 @@ beforeAll(async () => {
 }, 600000);
 afterAll(() => {
   vi.useRealTimers();
+  berlinZurueck();   // rouge-t1 (13.12) : le fuseau d'avant le banc
   try { rmSync(TMP, { recursive: true, force: true }); } catch { /* dossier temporaire */ }
 });
 
