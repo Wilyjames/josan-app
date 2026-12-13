@@ -93,13 +93,13 @@ describe("③ AN, constat partiel : seule une perte constatée est un Verlust ; 
     expect(g5.verlust).toBe(0);
     expect(g5.ist).toBe(Math.round((g5.wirksam - g5.offen) * 10) / 10);
   });
-  it("le pied du maillon dit « kein Verlust · X h noch nicht erfasst » (ligne 44, rapport MESURE : même formule que la Kette der Stunde) et le chiffre est la part prouvée (vue d'hier et premium)", async () => {
+  it("le pied du maillon dit « kein Verlust · X h offen » et le chiffre est la part prouvée (vue d'hier et premium)", async () => {
     for (const karte of [WAHR, PREM]) {
       const M = await lade(karte);
       const e = W.erfasst();
       const html = ansicht(M, daten({ durch: e.durch, ist: M.nurIstErfasst(e.ist), anwesen: e.anwesen }));
       const t = glied(html, "nachgewiesen");
-      expect(t).toMatch(/kein Verlust · [\d.,]+ h noch nicht erfasst/);
+      expect(t).toMatch(/kein Verlust · [\d.,]+ h offen/);
       expect(t).not.toMatch(/ohne Verlust/);
     }
   });

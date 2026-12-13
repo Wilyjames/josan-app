@@ -38,8 +38,5 @@ export function heldSatz(r) {
   const basis = k.glieder[0] && k.glieder[0].gemessen ? k.glieder[0].wirksam : null;
   const eng = k.engpass ? k.glieder[k.engpass - 1] : null;
   if (basis == null) return { art: "leer", basis: null, luecke: null, eng: null };
-  // HF1 ligne 44 (rapport MESURE, fix:stundenkette_wahrheit_1213) : sans perte constatée mais avec des heures encore
-  // « noch nicht erfasst », la chaîne ne « tient » pas encore — le héros le dit (clé AUS : d'hier).
-  const offen = wahrheitAn() && !eng ? Math.max(0, ...k.glieder.filter((g) => g.gemessen).map((g) => Number(g.offen) || 0)) : 0;
-  return { art: eng ? "engpass" : offen > 0 ? "offen" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null, ...(offen > 0 ? { offen } : null) };
+  return { art: eng ? "engpass" : "ok", basis, luecke: k.luecke, eng, anteil: basis > 0 && k.luecke != null ? Math.max(0, 1 - k.luecke / basis) : null };
 }

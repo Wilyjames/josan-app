@@ -283,7 +283,7 @@ export function gliedAnzeige(g, fmt) {
   const teile = [];
   if (g.verlust) teile.push(`− ${fmt(g.verlust)}`);
   else teile.push(offen ? "kein Verlust" : "ohne Verlust");
-  if (offen) teile.push(`${fmt(offen)} noch nicht erfasst`);   // HF1 ligne 44 (rapport MESURE) : la même formule que la Kette der Stunde
+  if (offen) teile.push(`${fmt(offen)} offen`);
   return { wert, fuss: teile.join(" · "), ton: g.verlust ? "gefahr" : offen ? "warn" : "ok" };
 }
 

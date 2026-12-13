@@ -8,7 +8,6 @@
 //  Pur : ni React, ni réseau. Aucune donnée de paie n'est lue : seuls le code de règle et le compte d'un fait comptent.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-const wahrheitSchalter = () => { try { return schalterAn("fix:stundenkette_wahrheit_1213") === true; } catch { return false; } };   // HF1 ligne 44
 
 export const REGELKREIS_SCHALTER = "zwilling:profil_regelkreis_1213";
 export function regelkreisAn() {
@@ -106,9 +105,6 @@ const zahl = (a) => (Number.isFinite(Number(a && a.anzahl)) && Number(a.anzahl) 
 export function stundenVon(a) {
   const echt = Number(a && a.stunden);
   if (Number.isFinite(echt) && echt >= 0) return { h: echt, geschaetzt: false };
-  // HF1 ligne 44 (rapport MESURE) : sous fix:stundenkette_wahrheit_1213, plus de forfait de 8 h par cas — sans heures
-  // portées, les heures sont inconnues (null), comme stundenVoll au Leitstand. Clé AUS : l'estimation d'hier.
-  if (wahrheitSchalter()) return null;
   const je = STUNDEN_JE_FALL[a && a.regel];
   return je == null ? null : { h: je * zahl(a), geschaetzt: true };
 }
