@@ -40,7 +40,9 @@ const AUTO = { zeilen: LEER ? [] : KATALOG.slice(0, 400).map((z, i) => ({ id: z.
 const porten = {
   lesen: async () => (q.get("fehler") === "1" ? { fehler: true, code: "" } : LESEN), ziel: async (m) => R.detail(m), autonomieLesen: async () => AUTO,
   vorschau: async (art, e) => R.vorschau(art, e), speichern: async () => ({ id: "neu" }), annehmen: async () => ({ angenommen: true }), verwerfen: async () => ({}),
-  fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),
+  fristSetzen: async () => ({}), sollSetzen: async () => ({}), autonomieSetzen: async () => ({}),   // Z1 Q2 ligne 68 : le rejeu serveur des Fristen (20261213731200), chiffres inventés
+  fristRejeu: async (_n, a) => (a.p_element === "vorschuss_2t" ? { quelle: false, grund: "keine_daten" } : { art: a.p_art, element: a.p_element, quelle: true, tage: a.p_art === "veraltet" ? 0 : 28,
+    heute: { anzahl: 12, spaet: 3, quote: 75 }, simuliert: a.p_neu < a.p_alt ? { anzahl: 13, spaet: 6, quote: 53.8 } : { anzahl: 11, spaet: 1, quote: 90.9 } }),
 };
 const kette = { heute: K.HEUTE, setzen: async () => ({}), lesen: async () => ({ weeks: K.wochen(), lnState: K.lnState(), soll: { soll: [], darf_regeln: LEITUNG }, stand: K.JETZT, durch: {}, ist: {}, anwesen: {}, zukunft: K.zukunft() }) };
 const tab = q.get("tab") || "ziele";

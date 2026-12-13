@@ -14,6 +14,7 @@ import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { Q2_SCHALTER } from "../q2/schalter.js";
 import { REJEU_FRISTEN, geltenderWert, rejeuEingabe, rejeuZeile, fristRejeuLesen } from "../q2/FristRejeu.jsx";
 import { FristenTab } from "../leitstand/ReglerVoll.jsx";
+import FristenPremium from "../reglerPremium/FristenPremium.jsx";
 
 const karte = (k) => { _readFromFuerBank(k || {}); schalterLeserSetzen(k ? () => k : null); };
 afterEach(() => karte(null));
@@ -73,6 +74,21 @@ describe("② l'onglet Fristen", () => {
     for (const x of [an]) { expect(x).not.toMatch(/<select/i); expect(x).not.toMatch(/type="date"/); }
     karte(BASIS);
     expect(tab({ art: "objektiv", element: "nk_5t", einheit: "werktage" })).toBe(aus);
+  });
+});
+
+describe("②b l'onglet Fristen premium", () => {
+  it("AUS à l'octet ; AN : le même bloc, aux classes premium", () => {
+    const p = () => r(h(FristenPremium, { daten: { darf_regeln: true, fristen: FRISTEN }, P: {}, melden: () => {}, neu: async () => {}, start: { art: "relance", element: "nachtrag", einheit: "tage" } }));
+    karte(BASIS);
+    const aus = p();
+    expect(aus).not.toMatch(/rejeu-q2/);
+    karte(AN);
+    const an = p();
+    expect(an).toMatch(/<section class="zrv-rejeu" data-anker="zwilling\.regler\.frist\.rejeu-q2"/);
+    expect(an).toMatch(/class="zpl-knopf" data-geste="frist-durchspielen-q2"/);
+    expect(an.replace(/<section class="zrv-rejeu" data-anker="zwilling\.regler\.frist\.rejeu-q2"[\s\S]*?<\/section>/, "")).toBe(aus);
+    expect(an).not.toMatch(/<select/i); expect(an).not.toMatch(/type="date"/);
   });
 });
 
