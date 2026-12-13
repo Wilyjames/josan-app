@@ -28,6 +28,13 @@ Part A — la coque et l'onglet Heute :
    - l'état vide « Noch kein Dauerauftrag auf diesem Gerät. » : un panneau plein avec un « + » ;
    - le formulaire « Anlegen » en panneau, une ligne en grand, empilé en étroit.
 
+6. **« Was kann ich dich fragen? »** (le Katalog sous l'écran, `KatalogSchirm.jsx`, racine `.kat-wrap`) — CSS seulement :
+   - le titre avec le filet d'or, la ligne « … Sätze für dein Profil » dessous ;
+   - la recherche et la case « Auch zeigen, was mein Profil nicht darf » dans un panneau ; la case est dessinée (nuit et or), pas la case du navigateur ;
+   - chaque domaine en carte repliable : le compteur en pastille COLLÉE au titre (plus perdu à droite), le chevron à droite ; ouvert, le compteur passe en nuit ;
+   - les phrases en lignes séparées, « Frage » / « Auftrag » en pastille, « noch nicht lesbar » en pastille pointillée ; les listes ne défilent plus dans un cadre ;
+   - deux colonnes de cartes dès 1920 px.
+
 Les parts B (`teil-gespraech.js`, Unterhaltung) et C (`teil-verlauf.js`, Verlauf/Favoriten) ajoutent leurs règles avec le même préfixe.
 
 ## AUS
