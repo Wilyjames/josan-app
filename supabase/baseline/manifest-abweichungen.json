@@ -4683,6 +4683,547 @@
     ],
     "20261213600300": [
       "index:zwilling_autonomie_messung_katalog_am_idx"
+    ],
+    "20261213200400": [
+      "funktion:n3_fz_tuev_aufraeumen(p_jetzt timestamp with time zone)",
+      "koerper:n3_fz_tuev_aufraeumen(p_jetzt timestamp with time zone)"
+    ],
+    "20261213200500": [
+      "koerper:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text)"
+    ],
+    "20261213200600": [
+      "funktion:n3_ln_kw_fehlt_alle_kaesten(p_montag date, p_proj jsonb, p_docs jsonb, p_ln jsonb)",
+      "funktion:n3_ln_kw_fehlt_alle_pruefen(p_heute date)",
+      "funktion:n3_ln_kw_fehlt_alle_ticken()",
+      "koerper:n3_ln_kw_fehlt_alle_kaesten(p_montag date, p_proj jsonb, p_docs jsonb, p_ln jsonb)",
+      "koerper:n3_ln_kw_fehlt_alle_pruefen(p_heute date)",
+      "koerper:n3_ln_kw_fehlt_alle_ticken()"
+    ],
+    "20261213210000": [
+      "constraint:q7_sperre_nachzug.q7_sperre_nachzug_pkey",
+      "index:q7_sperre_nachzug_pkey",
+      "koerper:konto_gueltig_sperre_nachziehen()",
+      "recht:q7_sperre_nachzug anon",
+      "recht:q7_sperre_nachzug authenticated",
+      "recht:q7_sperre_nachzug service_role",
+      "spalte:q7_sperre_nachzug.am",
+      "spalte:q7_sperre_nachzug.tabelle",
+      "tabelle:q7_sperre_nachzug"
+    ],
+    "20261213210100": [
+      "policy:notifications.notifications_select"
+    ],
+    "20261213600400": [
+      "constraint:client_fehler_zaehler.client_fehler_zaehler_meldung_laenge",
+      "funktion:client_fehler_meldung_saeubern(p text)",
+      "koerper:client_fehler_meldung_saeubern(p text)",
+      "koerper:client_fehler_meldungen(p_tage integer)",
+      "spalte:client_fehler_zaehler.meldung"
+    ],
+    "20261213610000": [
+      "funktion:zwilling_hp_hauptprofil(p_uid uuid)",
+      "koerper:zwilling_hp_hauptprofil(p_uid uuid)"
+    ],
+    "20261213620100": [
+      "funktion:zwilling_regler_tx()",
+      "koerper:zwilling_regler_tx()"
+    ],
+    "20261213627100": [
+      "funktion:zwilling_q5_t7_an()",
+      "funktion:zwilling_szenario_veraltet(p_art text, p_eingaben jsonb, p_seit timestamp with time zone)",
+      "koerper:zwilling_q5_t7_an()",
+      "koerper:zwilling_szenario_veraltet(p_art text, p_eingaben jsonb, p_seit timestamp with time zone)"
+    ],
+    "20261213630000": [
+      "constraint:zwilling_messung_beginn.zwilling_messung_beginn_pkey",
+      "constraint:zwilling_messung_beginn.zwilling_messung_beginn_quelle_check",
+      "constraint:zwilling_messung_geste.zwilling_messung_geste_art_check",
+      "constraint:zwilling_messung_geste.zwilling_messung_geste_pkey",
+      "constraint:zwilling_messung_geste.zwilling_messung_geste_profil_check",
+      "constraint:zwilling_messung_geste.zwilling_messung_geste_ref_check",
+      "funktion:zwilling_messung_darf(p_profil text)",
+      "funktion:zwilling_messung_geste_setzen(p_art text, p_ref text)",
+      "funktion:zwilling_messung_kv(p_key text)",
+      "funktion:zwilling_messung_lesen()",
+      "funktion:zwilling_messung_lesen(p_profil text)",
+      "funktion:zwilling_messung_seit(p_quelle text)",
+      "funktion:zwilling_messung_tag(p jsonb)",
+      "funktion:zwilling_messung_weg(p jsonb)",
+      "funktion:zwilling_messung_ziele(p_profil text)",
+      "index:zwilling_messung_beginn_pkey",
+      "index:zwilling_messung_geste_art_ref",
+      "index:zwilling_messung_geste_pkey",
+      "koerper:zwilling_messung_an()",
+      "koerper:zwilling_messung_darf(p_profil text)",
+      "koerper:zwilling_messung_geste_setzen(p_art text, p_ref text)",
+      "koerper:zwilling_messung_kv(p_key text)",
+      "koerper:zwilling_messung_lesen()",
+      "koerper:zwilling_messung_seit(p_quelle text)",
+      "koerper:zwilling_messung_tag(p jsonb)",
+      "koerper:zwilling_messung_weg(p jsonb)",
+      "recht:zwilling_messung_beginn anon",
+      "recht:zwilling_messung_beginn authenticated",
+      "recht:zwilling_messung_beginn service_role",
+      "recht:zwilling_messung_geste anon",
+      "recht:zwilling_messung_geste authenticated",
+      "recht:zwilling_messung_geste service_role",
+      "spalte:zwilling_messung_beginn.quelle",
+      "spalte:zwilling_messung_beginn.seit",
+      "spalte:zwilling_messung_geste.am",
+      "spalte:zwilling_messung_geste.art",
+      "spalte:zwilling_messung_geste.id",
+      "spalte:zwilling_messung_geste.profil",
+      "spalte:zwilling_messung_geste.ref",
+      "spalte:zwilling_messung_geste.von",
+      "tabelle:zwilling_messung_beginn",
+      "tabelle:zwilling_messung_geste"
+    ],
+    "20261213630100": [
+      "funktion:zwilling_messung_q_diagnose(p_profil text)",
+      "koerper:zwilling_messung_q_diagnose(p_profil text)"
+    ],
+    "20261213630200": [
+      "funktion:zwilling_messung_q_au_3t(p_profil text)",
+      "koerper:zwilling_messung_q_au_3t(p_profil text)"
+    ],
+    "20261213630300": [
+      "funktion:zwilling_messung_q_schaden(p_profil text)"
+    ],
+    "20261213630310": [
+      "funktion:zwilling_messung_q_unfall(p_profil text)",
+      "koerper:zwilling_messung_q_unfall(p_profil text)"
+    ],
+    "20261213630320": [
+      "funktion:zwilling_messung_q_unfall_ursache(p_profil text)",
+      "koerper:zwilling_messung_q_unfall_ursache(p_profil text)"
+    ],
+    "20261213630400": [
+      "funktion:zwilling_messung_q_miete(p_profil text)",
+      "koerper:zwilling_messung_q_miete(p_profil text)"
+    ],
+    "20261213630500": [
+      "funktion:zwilling_messung_q_leer(p_profil text)",
+      "koerper:zwilling_messung_q_leer(p_profil text)"
+    ],
+    "20261213630600": [
+      "funktion:zwilling_messung_q_anpassung(p_profil text)",
+      "koerper:zwilling_messung_q_anpassung(p_profil text)"
+    ],
+    "20261213630700": [
+      "funktion:zwilling_messung_q_fahrt_person(p_profil text)",
+      "koerper:zwilling_messung_q_fahrt_person(p_profil text)"
+    ],
+    "20261213630800": [
+      "funktion:zwilling_messung_q_wirtschaft(p_profil text)",
+      "koerper:zwilling_messung_q_wirtschaft(p_profil text)"
+    ],
+    "20261213630900": [
+      "funktion:zwilling_messung_q_vorschuss(p_profil text)",
+      "koerper:zwilling_messung_q_vorschuss(p_profil text)"
+    ],
+    "20261213630950": [
+      "funktion:zwilling_messung_q_notenpunkte(p_profil text)"
+    ],
+    "20261213631000": [
+      "constraint:zwilling_fakt_stunden.zwilling_fakt_stunden_fakt_id_fkey",
+      "constraint:zwilling_fakt_stunden.zwilling_fakt_stunden_h_check",
+      "constraint:zwilling_fakt_stunden.zwilling_fakt_stunden_pkey",
+      "constraint:zwilling_fakt_stunden.zwilling_fakt_stunden_schichten_check",
+      "funktion:zwilling_messung_fakt_sichtbar(p_fakt zwilling_fakten, p_profile text[])",
+      "funktion:zwilling_messung_im_spiel(p_profil text)",
+      "funktion:zwilling_messung_stunden_setzen(p_mess jsonb)",
+      "index:zwilling_fakt_stunden_pkey",
+      "koerper:zwilling_messung_fakt_sichtbar(p_fakt zwilling_fakten, p_profile text[])",
+      "koerper:zwilling_messung_im_spiel(p_profil text)",
+      "recht:zwilling_fakt_stunden anon",
+      "recht:zwilling_fakt_stunden authenticated",
+      "recht:zwilling_fakt_stunden service_role",
+      "spalte:zwilling_fakt_stunden.fakt_id",
+      "spalte:zwilling_fakt_stunden.gemessen_am",
+      "spalte:zwilling_fakt_stunden.h",
+      "spalte:zwilling_fakt_stunden.schichten",
+      "spalte:zwilling_fakt_stunden.von",
+      "tabelle:zwilling_fakt_stunden"
+    ],
+    "20261213631100": [
+      "funktion:zwilling_messung_stand(p_ziel text)",
+      "koerper:zwilling_messung_lesen(p_profil text)"
+    ],
+    "20261213631200": [
+      "koerper:zwilling_messung_q_notenpunkte(p_profil text)"
+    ],
+    "20261213631300": [
+      "constraint:zwilling_anker_entscheid.zwilling_anker_entscheid_art_check",
+      "constraint:zwilling_anker_entscheid.zwilling_anker_entscheid_beweis_check",
+      "constraint:zwilling_anker_entscheid.zwilling_anker_entscheid_element_check",
+      "constraint:zwilling_anker_entscheid.zwilling_anker_entscheid_katalog_id_fkey",
+      "constraint:zwilling_anker_entscheid.zwilling_anker_entscheid_pkey",
+      "constraint:zwilling_anker_entscheid.zwilling_anker_entscheid_weg_check",
+      "funktion:zwilling_anker_entscheid_lesen()",
+      "index:zwilling_anker_entscheid_pkey",
+      "koerper:zwilling_anker_entscheid_lesen()",
+      "recht:zwilling_anker_entscheid anon",
+      "recht:zwilling_anker_entscheid authenticated",
+      "recht:zwilling_anker_entscheid service_role",
+      "spalte:zwilling_anker_entscheid.am",
+      "spalte:zwilling_anker_entscheid.art",
+      "spalte:zwilling_anker_entscheid.beweis",
+      "spalte:zwilling_anker_entscheid.element",
+      "spalte:zwilling_anker_entscheid.katalog_id",
+      "spalte:zwilling_anker_entscheid.sicher",
+      "spalte:zwilling_anker_entscheid.weg",
+      "tabelle:zwilling_anker_entscheid"
+    ],
+    "20261213631400": [
+      "funktion:zwilling_messung_q_datenqualitaet(p_profil text)",
+      "funktion:zwilling_messung_q_lexoffice(p_profil text)",
+      "koerper:zwilling_messung_q_datenqualitaet(p_profil text)",
+      "koerper:zwilling_messung_q_lexoffice(p_profil text)",
+      "koerper:zwilling_messung_ziele(p_profil text)"
+    ],
+    "20261213631500": [
+      "funktion:zwilling_messung_ln_stufen(p_von date, p_bis date)",
+      "koerper:zwilling_messung_ln_stufen(p_von date, p_bis date)"
+    ],
+    "20261213640100": [
+      "funktion:zwilling_kette_woche_spanne(p_wochen integer)",
+      "funktion:zwilling_q6_an()",
+      "koerper:zwilling_kette_woche_spanne(p_wochen integer)",
+      "koerper:zwilling_q6_an()"
+    ],
+    "20261213640200": [
+      "funktion:zwilling_hebel_rejeu(p_element text, p_wert numeric, p_tage integer)"
+    ],
+    "20261213640300": [
+      "funktion:zwilling_ersatz_fuer_fakt(p_fakt text)",
+      "funktion:zwilling_ersatz_offene()",
+      "funktion:zwilling_ersatz_optionen(p_tag text, p_block integer, p_tagnr integer, p_pi integer)",
+      "funktion:zwilling_q6_json(p text)",
+      "funktion:zwilling_q6_kurz_hash(p text)",
+      "funktion:zwilling_q6_uhrzeit_stunden(p text)",
+      "koerper:zwilling_ersatz_fuer_fakt(p_fakt text)",
+      "koerper:zwilling_ersatz_offene()",
+      "koerper:zwilling_ersatz_optionen(p_tag text, p_block integer, p_tagnr integer, p_pi integer)",
+      "koerper:zwilling_q6_json(p text)",
+      "koerper:zwilling_q6_kurz_hash(p text)",
+      "koerper:zwilling_q6_uhrzeit_stunden(p text)"
+    ],
+    "20261213640400": [
+      "funktion:zwilling_vorausblick_fakten(p_wochen integer)",
+      "funktion:zwilling_vorwarnung_melden()",
+      "koerper:zwilling_vorausblick_fakten(p_wochen integer)",
+      "koerper:zwilling_vorwarnung_melden()"
+    ],
+    "20261213640500": [
+      "funktion:zwilling_q6_titulare()",
+      "koerper:zwilling_q6_titulare()"
+    ],
+    "20261213640600": [
+      "koerper:zwilling_hebel_rejeu(p_element text, p_wert numeric, p_tage integer)"
+    ],
+    "20261213640700": [
+      "funktion:zwilling_q6_plan_szenario_rechnen(p_art text, p_eingaben jsonb)",
+      "funktion:zwilling_q6_plan_woche(p_tag text)",
+      "funktion:zwilling_szenario_angewendet(p_id uuid, p_ok integer, p_fehler integer)",
+      "funktion:zwilling_szenario_uebernehmen(p_id uuid, p_bestaetigt boolean)",
+      "koerper:zwilling_q6_plan_szenario_rechnen(p_art text, p_eingaben jsonb)",
+      "koerper:zwilling_q6_plan_woche(p_tag text)"
+    ],
+    "20261213640800": [
+      "funktion:zwilling_q6_ereignis_rechnen(p_eingaben jsonb)",
+      "koerper:zwilling_q6_ereignis_rechnen(p_eingaben jsonb)"
+    ],
+    "20261213650000": [
+      "funktion:client_fehler_meldungen(p_tage integer)"
+    ],
+    "20261213650100": [
+      "constraint:zwilling_kette_woche_verlauf.zwilling_kette_woche_verlauf_glied_check",
+      "constraint:zwilling_kette_woche_verlauf.zwilling_kette_woche_verlauf_grund_check",
+      "constraint:zwilling_kette_woche_verlauf.zwilling_kette_woche_verlauf_montag_check",
+      "constraint:zwilling_kette_woche_verlauf.zwilling_kette_woche_verlauf_pkey",
+      "funktion:zwilling_kette_woche_korrigieren(p_montag date, p_glieder jsonb, p_grund text)",
+      "funktion:zwilling_messung_hand()",
+      "index:zwilling_kette_woche_verlauf_pkey",
+      "koerper:zwilling_kette_woche_korrigieren(p_montag date, p_glieder jsonb, p_grund text)",
+      "koerper:zwilling_messung_hand()",
+      "recht:zwilling_kette_woche_verlauf anon",
+      "recht:zwilling_kette_woche_verlauf authenticated",
+      "recht:zwilling_kette_woche_verlauf service_role",
+      "spalte:zwilling_kette_woche_verlauf.am",
+      "spalte:zwilling_kette_woche_verlauf.glied",
+      "spalte:zwilling_kette_woche_verlauf.grund",
+      "spalte:zwilling_kette_woche_verlauf.montag",
+      "spalte:zwilling_kette_woche_verlauf.nachher",
+      "spalte:zwilling_kette_woche_verlauf.nr",
+      "spalte:zwilling_kette_woche_verlauf.von",
+      "spalte:zwilling_kette_woche_verlauf.vorher",
+      "tabelle:zwilling_kette_woche_verlauf"
+    ],
+    "20261213650200": [
+      "funktion:zwilling_messung_an()",
+      "koerper:zwilling_messung_q_schaden(p_profil text)"
+    ],
+    "20261213650300": [
+      "funktion:zwilling_kette_woche_mahnen(p_jetzt timestamp with time zone)",
+      "koerper:zwilling_kette_woche_mahnen(p_jetzt timestamp with time zone)"
+    ],
+    "20261213660000": [
+      "constraint:n3_prognose_ist.n3_prognose_ist_art_check",
+      "constraint:n3_prognose_ist.n3_prognose_ist_iso_jahr_check",
+      "constraint:n3_prognose_ist.n3_prognose_ist_kw_check",
+      "constraint:n3_prognose_ist.n3_prognose_ist_montag_check",
+      "constraint:n3_prognose_ist.n3_prognose_ist_pkey",
+      "constraint:n3_prognose_ist.n3_prognose_ist_werte_check",
+      "funktion:n3_prognose_ist_an()",
+      "funktion:n3_prognose_ist_darf()",
+      "funktion:n3_prognose_ist_lesen(p_wochen integer)",
+      "funktion:n3_prognose_ist_merken(p_art text, p_zeilen jsonb)",
+      "index:n3_prognose_ist_pkey",
+      "koerper:n3_prognose_ist_an()",
+      "koerper:n3_prognose_ist_darf()",
+      "koerper:n3_prognose_ist_lesen(p_wochen integer)",
+      "koerper:n3_prognose_ist_merken(p_art text, p_zeilen jsonb)",
+      "policy:n3_prognose_ist.n3_prognose_ist_lesen",
+      "recht:n3_prognose_ist anon",
+      "recht:n3_prognose_ist authenticated",
+      "recht:n3_prognose_ist service_role",
+      "spalte:n3_prognose_ist.art",
+      "spalte:n3_prognose_ist.genommen_am",
+      "spalte:n3_prognose_ist.genommen_um",
+      "spalte:n3_prognose_ist.genommen_von",
+      "spalte:n3_prognose_ist.iso_jahr",
+      "spalte:n3_prognose_ist.kw",
+      "spalte:n3_prognose_ist.montag",
+      "spalte:n3_prognose_ist.werte",
+      "tabelle:n3_prognose_ist"
+    ],
+    "20261213660700": [
+      "funktion:n3_traeger_ohne_recht()",
+      "funktion:n3_traeger_ohne_recht_an()",
+      "funktion:n3_traeger_recht(p_funktion text)",
+      "koerper:n3_traeger_ohne_recht()",
+      "koerper:n3_traeger_ohne_recht_an()",
+      "koerper:n3_traeger_recht(p_funktion text)"
+    ],
+    "20261213660900": [
+      "funktion:n3_engpass_an()",
+      "funktion:n3_engpass_traeger()",
+      "koerper:n3_engpass_an()",
+      "koerper:n3_engpass_traeger()"
+    ],
+    "20261213661000": [
+      "constraint:n3_ereignis_start.n3_ereignis_start_ablauf_id_check",
+      "constraint:n3_ereignis_start.n3_ereignis_start_anlass_check",
+      "constraint:n3_ereignis_start.n3_ereignis_start_art_check",
+      "constraint:n3_ereignis_start.n3_ereignis_start_fakt_id_check",
+      "constraint:n3_ereignis_start.n3_ereignis_start_nr_check",
+      "constraint:n3_ereignis_start.n3_ereignis_start_pkey",
+      "constraint:n3_ereignis_start.n3_ereignis_start_stufe_check",
+      "constraint:n3_ereignis_start.n3_ereignis_start_tun_check",
+      "funktion:n3_ereignis_netz_liste()",
+      "funktion:n3_ereignis_objekt(p_ref text)",
+      "funktion:n3_ereignis_start(p_fakt_id text)",
+      "funktion:n3_ereignis_start_an()",
+      "funktion:n3_ereignis_start_ziel(p_art text)",
+      "funktion:n3_ereignis_starts_lesen()",
+      "index:n3_ereignis_start_pkey",
+      "koerper:n3_ereignis_netz_liste()",
+      "koerper:n3_ereignis_objekt(p_ref text)",
+      "koerper:n3_ereignis_start(p_fakt_id text)",
+      "koerper:n3_ereignis_start_an()",
+      "koerper:n3_ereignis_start_ziel(p_art text)",
+      "koerper:n3_ereignis_starts_lesen()",
+      "recht:n3_ereignis_start anon",
+      "recht:n3_ereignis_start authenticated",
+      "recht:n3_ereignis_start service_role",
+      "spalte:n3_ereignis_start.ablauf_id",
+      "spalte:n3_ereignis_start.angelegt_am",
+      "spalte:n3_ereignis_start.anlass",
+      "spalte:n3_ereignis_start.art",
+      "spalte:n3_ereignis_start.fakt_id",
+      "spalte:n3_ereignis_start.nr",
+      "spalte:n3_ereignis_start.stufe",
+      "spalte:n3_ereignis_start.tun",
+      "spalte:n3_ereignis_start.vorschlag_id",
+      "tabelle:n3_ereignis_start"
+    ],
+    "20261213670000": [
+      "koerper:glocke_empfaenger(p_an text)"
+    ],
+    "20261213680000": [
+      "koerper:konten_hotfix_akte_von(p_profil uuid)",
+      "koerper:konten_hotfix_garde()",
+      "koerper:konto_akte_verknuepfen(p_profil uuid, p_akte text)",
+      "koerper:konto_zweitkonto_deaktivieren(p_profil uuid)"
+    ],
+    "20261213690000": [
+      "funktion:zwilling_eine_verteilung_an()",
+      "koerper:zwilling_eine_verteilung_an()"
+    ],
+    "20261213691000": [
+      "funktion:zwilling_verteilung_sofort_an()",
+      "funktion:zwilling_verteilung_stempel()",
+      "koerper:zwilling_verteilung_sofort_an()",
+      "koerper:zwilling_verteilung_stempel()"
+    ],
+    "20261213696000": [
+      "funktion:netz_verteilung_konten(p_profil text)"
+    ],
+    "20261213696100": [
+      "koerper:notifications_waechter_schutz()"
+    ],
+    "20261213696150": [
+      "funktion:netz_eine_verteilung_an()",
+      "koerper:netz_eine_verteilung_an()"
+    ],
+    "20261213696200": [
+      "funktion:netz_eskalation_katalog_an()",
+      "koerper:netz_eskalation_katalog_an()",
+      "koerper:netz_verteilung_konten(p_profil text)",
+      "koerper:smart_relais_meine_profile()"
+    ],
+    "20261213696300": [
+      "funktion:eigene_meldungs_kanaele()",
+      "koerper:eigene_meldungs_kanaele()"
+    ],
+    "20261213700000": [
+      "constraint:zwilling_prognose_woche.zwilling_prognose_woche_glied_check",
+      "constraint:zwilling_prognose_woche.zwilling_prognose_woche_montag_check",
+      "constraint:zwilling_prognose_woche.zwilling_prognose_woche_pkey",
+      "constraint:zwilling_prognose_woche.zwilling_prognose_woche_stunden_check",
+      "funktion:zwilling_f2b_anwenden()",
+      "funktion:zwilling_f2b_entgreffen(p_fn text, p_motiv text, p_neu text, p_marke text)",
+      "funktion:zwilling_f2b_greffen(p_fn text, p_motiv text, p_neu text, p_marke text, p_soll integer)",
+      "funktion:zwilling_f2b_greffen_liste()",
+      "funktion:zwilling_f2b_profile(p_module text[])",
+      "funktion:zwilling_f2b_szenario(p_art text, p_eingaben jsonb)",
+      "funktion:zwilling_f2b_zeilen(p_z jsonb, p_nur_weniger boolean)",
+      "funktion:zwilling_f2b_zurueck()",
+      "funktion:zwilling_frist_netz_palier(p_ablauf text, p_nr integer, p_palier integer, p_hier integer)",
+      "funktion:zwilling_frist_waechter_tage(p_signal text, p_hier integer[])",
+      "funktion:zwilling_frist_wirkt_int(p_art text, p_element text, p_hier integer, p_einheit text, p_projekt text, p_profil text)",
+      "funktion:zwilling_frist_wirkt_num(p_art text, p_element text, p_hier numeric, p_einheit text, p_projekt text, p_profil text)",
+      "funktion:zwilling_lernen_lesen()",
+      "funktion:zwilling_prognose_schreiben(p_montag date, p_glieder jsonb)",
+      "index:zwilling_prognose_woche_pkey",
+      "koerper:zwilling_f2b_anwenden()",
+      "koerper:zwilling_f2b_entgreffen(p_fn text, p_motiv text, p_neu text, p_marke text)",
+      "koerper:zwilling_f2b_greffen(p_fn text, p_motiv text, p_neu text, p_marke text, p_soll integer)",
+      "koerper:zwilling_f2b_greffen_liste()",
+      "koerper:zwilling_f2b_profile(p_module text[])",
+      "koerper:zwilling_f2b_szenario(p_art text, p_eingaben jsonb)",
+      "koerper:zwilling_f2b_zeilen(p_z jsonb, p_nur_weniger boolean)",
+      "koerper:zwilling_f2b_zurueck()",
+      "koerper:zwilling_frist_netz_palier(p_ablauf text, p_nr integer, p_palier integer, p_hier integer)",
+      "koerper:zwilling_frist_waechter_tage(p_signal text, p_hier integer[])",
+      "koerper:zwilling_frist_wirkt_int(p_art text, p_element text, p_hier integer, p_einheit text, p_projekt text, p_profil text)",
+      "koerper:zwilling_frist_wirkt_num(p_art text, p_element text, p_hier numeric, p_einheit text, p_projekt text, p_profil text)",
+      "koerper:zwilling_lernen_lesen()",
+      "koerper:zwilling_prognose_schreiben(p_montag date, p_glieder jsonb)",
+      "recht:zwilling_prognose_woche anon",
+      "recht:zwilling_prognose_woche authenticated",
+      "recht:zwilling_prognose_woche service_role",
+      "spalte:zwilling_prognose_woche.geschrieben_am",
+      "spalte:zwilling_prognose_woche.geschrieben_von",
+      "spalte:zwilling_prognose_woche.glied",
+      "spalte:zwilling_prognose_woche.montag",
+      "spalte:zwilling_prognose_woche.stunden",
+      "tabelle:zwilling_prognose_woche"
+    ],
+    "20261213710000": [
+      "funktion:app_state_zwilling_vorhersage_wochen(p_wert jsonb)",
+      "koerper:app_state_zwilling_vorhersage_garde()",
+      "koerper:app_state_zwilling_vorhersage_wochen(p_wert jsonb)",
+      "trigger:app_state.trg_19v_app_state_zwilling_vorhersage",
+      "trigger:dokumente_wache_probe.probe_trg_19v_app_state_zwilling_vorhersage"
+    ],
+    "20261213720000": [
+      "funktion:glocke_empfaenger(p_an text)",
+      "funktion:konten_hotfix_akte_von(p_profil uuid)",
+      "funktion:konten_hotfix_garde()",
+      "funktion:konto_akte_verknuepfen(p_profil uuid, p_akte text)",
+      "funktion:konto_zweitkonto_deaktivieren(p_profil uuid)"
+    ],
+    "20261213720100": [
+      "constraint:zwilling_fakt_stunden_verlauf.zwilling_fakt_stunden_verlauf_pkey",
+      "index:zwilling_fakt_stunden_verlauf_pkey",
+      "koerper:zwilling_messung_stunden_setzen(p_mess jsonb)",
+      "recht:zwilling_fakt_stunden_verlauf anon",
+      "recht:zwilling_fakt_stunden_verlauf authenticated",
+      "recht:zwilling_fakt_stunden_verlauf service_role",
+      "spalte:zwilling_fakt_stunden_verlauf.am",
+      "spalte:zwilling_fakt_stunden_verlauf.fakt_id",
+      "spalte:zwilling_fakt_stunden_verlauf.nachher",
+      "spalte:zwilling_fakt_stunden_verlauf.nr",
+      "spalte:zwilling_fakt_stunden_verlauf.von",
+      "spalte:zwilling_fakt_stunden_verlauf.vorher",
+      "tabelle:zwilling_fakt_stunden_verlauf"
+    ],
+    "20261213720200": [
+      "koerper:zwilling_messung_stand(p_ziel text)"
+    ],
+    "20261213720300": [
+      "funktion:app_state_zwilling_vorhersage_garde()"
+    ],
+    "20261213720400": [
+      "funktion:notifications_waechter_schutz()"
+    ],
+    "20261213730000": [
+      "funktion:zwilling_material_objekt_an()",
+      "koerper:zwilling_material_objekt_an()"
+    ],
+    "20261213730400": [
+      "funktion:zwilling_q6_ablauf_stand(p_funktion text)",
+      "funktion:zwilling_q6_weitere_rechnen(p_art text, p_eingaben jsonb)",
+      "koerper:zwilling_q6_ablauf_stand(p_funktion text)",
+      "koerper:zwilling_q6_weitere_rechnen(p_art text, p_eingaben jsonb)",
+      "koerper:zwilling_szenario_angewendet(p_id uuid, p_ok integer, p_fehler integer)",
+      "koerper:zwilling_szenario_uebernehmen(p_id uuid, p_bestaetigt boolean)"
+    ],
+    "20261213730600": [
+      "funktion:zwilling_q3_konzept_an()",
+      "funktion:zwilling_q3_netz_wirkung()",
+      "koerper:zwilling_q3_konzept_an()",
+      "koerper:zwilling_q3_netz_wirkung()"
+    ],
+    "20261213730800": [
+      "funktion:team_unterweisung_offen_buero()",
+      "koerper:team_unterweisung_offen_buero()"
+    ],
+    "20261213731000": [
+      "funktion:zwilling_mein_zwilling_profil_lesen()",
+      "funktion:zwilling_mz_auftraege_spiegeln()",
+      "funktion:zwilling_q2_mz_an()",
+      "koerper:zwilling_mein_zwilling_profil_lesen()",
+      "koerper:zwilling_mz_auftraege_spiegeln()",
+      "koerper:zwilling_q2_mz_an()"
+    ],
+    "20261213731200": [
+      "funktion:zwilling_frist_rejeu(p_art text, p_element text, p_einheit text, p_alt numeric, p_neu numeric)",
+      "funktion:zwilling_frist_rejeu_zaehlen(p_art text, p_element text, p_einheit text, p_wert numeric)",
+      "koerper:zwilling_frist_rejeu(p_art text, p_element text, p_einheit text, p_alt numeric, p_neu numeric)",
+      "koerper:zwilling_frist_rejeu_zaehlen(p_art text, p_element text, p_einheit text, p_wert numeric)"
+    ],
+    "20261213731400": [
+      "funktion:n3_abwesenheit_ausfall()",
+      "funktion:n3_kurz_hash(p text)",
+      "koerper:n3_abwesenheit_ausfall()",
+      "koerper:n3_kurz_hash(p text)",
+      "trigger:app_state.trg_99n3_abwesenheit_ausfall"
+    ],
+    "20261213740200": [
+      "funktion:zwilling_q1_konzept_an()",
+      "koerper:zwilling_q1_konzept_an()"
+    ],
+    "20261213750000": [
+      "funktion:app_state_datei_waisen_berechnen()",
+      "funktion:arbzg_regelung_setzen(p_an boolean)",
+      "funktion:dokument_sperrregel()",
+      "funktion:konto_gueltig_sperre_nachziehen()",
+      "funktion:kv_zeilen_lesen(p_keys text[])",
+      "funktion:sicherung_taeglich(p_tag date)",
+      "funktion:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text)",
+      "funktion:wiederherstellung_tabellen(p_sicherung_id uuid, p_bestaetigt boolean)"
     ]
   },
   "jamais": {
